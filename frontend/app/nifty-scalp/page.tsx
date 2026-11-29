@@ -8,6 +8,7 @@ import ErrorBanner from "../../components/ErrorBanner";
 import PaperBook from "./PaperBook";
 import Top10Book from "../../components/Top10Book";
 import PickedAccounts from "./PickedAccounts";
+import ReadyLive from "./ReadyLive";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
 import {
   refreshing,
@@ -27,7 +28,7 @@ import {
 
 const REFRESH_MS = 30000;
 type Tab = "leaderboard" | "timeframes" | "open" | "closed" | "signals" | "daily" | "paper" | "top2L" | "top10L"
-  | "prem2L" | "prem50k" | "bands" | "pbtop4" | "each25" | "prime2L" | "prime10L";
+  | "prem2L" | "prem50k" | "bands" | "pbtop4" | "each25" | "prime2L" | "prime10L" | "ready";
 // The paper accounts on the shared book engine (app.services.top10_books): Top-10, Premium Strategy and
 // Prime Premium Strategies.
 const BOOK_TABS: Tab[] = ["top2L", "top10L", "prem2L", "prem50k", "prime2L", "prime10L"];
@@ -55,6 +56,8 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "each25", label: "Top 25 · ₹2 lakh each · 25 accounts" },
   { key: "prime2L", label: "Prime Premium Strategies · ₹2 lakh" },
   { key: "prime10L", label: "Prime Premium Strategies · ₹10 lakh" },
+  // 29 Nov 2026: the fifteen strategies you picked off these accounts, one account with ₹50,000 for each.
+  { key: "ready", label: "Ready to live strategies · ₹50k each" },
 ];
 // The timeframe and family chips filter the 504-strategy DESK. The paper book is a fixed
 // roster on one balance, so they mean nothing there and are hidden rather than left to
@@ -348,6 +351,7 @@ export default function NiftyScalpPage() {
       {tab === "bands" && <PickedAccounts key="bands" group="rank-band" />}
       {tab === "pbtop4" && <PickedAccounts key="pbtop4" group="paper-top4" />}
       {tab === "each25" && <PickedAccounts key="each25" group="top25-each" />}
+      {tab === "ready" && <ReadyLive />}
 
       <DeskHistory deskKey={"nifty-scalp"} />
 

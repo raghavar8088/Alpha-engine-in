@@ -84,8 +84,9 @@ def definitions():
           keys[:4] == ["top2L", "top10L", "prem2L", "prem50k"] and keys[4:32] == BAND_KEYS + PB_KEYS, str(keys[4:8]))
     check("no other desk gains a book", all(t10.book_keys(k) == ["top2L", "top10L"] for k in t10.DESKS if k != "nifty-scalp"))
     g = t10.groups("nifty-scalp")
+    # later groups (top25-each 18 Nov, ready-live 29 Nov) may follow; these two must stay as they are
     check("groups(): rank-band = 20 in band order, paper-top4 = 8", g.get("rank-band") == BAND_KEYS
-          and g.get("paper-top4") == PB_KEYS and set(g) == {"rank-band", "paper-top4", "top25-each"}, str(list(g)))
+          and g.get("paper-top4") == PB_KEYS and {"rank-band", "paper-top4", "top25-each"} <= set(g), str(list(g)))
     top50 = t10._NS_RANK_TOP50
     check("the frozen board: ranks 1-50 once each, ids unique", [p.rank for p in top50] == list(range(1, 51))
           and len({p.key for p in top50}) == 50)
@@ -128,7 +129,8 @@ async def trading():
     await N.insert_one(npos("x", "ns_5m_13", 70.0, NOW - timedelta(minutes=50), token="C1", ltp=71.0))       # in no new book
     out = await t10.sync(entries=True, only="nifty-scalp")
     errs = {k: v for k, v in out.items() if "error" in v}
-    check("one pass over all 59 books on the desk, no errors", len(out) == 59 and not errs, str(errs)[:300])
+    check("one pass over every book on the desk (59 or more), no errors",
+          len(out) == len(t10.book_keys("nifty-scalp")) >= 59 and not errs, str(errs)[:300])
     await t10.sync(entries=True, only="nifty-scalp")
 
     rows = [r async for r in t10.POSITIONS.find({})]

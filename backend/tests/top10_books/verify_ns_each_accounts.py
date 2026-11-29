@@ -77,8 +77,9 @@ def npos(pid, sid, entry, t_open, *, token, status="OPEN", exit_=None, t_close=N
 
 def definitions():
     keys = t10.book_keys("nifty-scalp")
+    # later books (the 15 ready-live accounts, 29 Nov) follow prime10L
     check("the 25 accounts come after the 32 earlier books, in Rank order, then prime2L and prime10L",
-          keys[32:57] == EACH_KEYS and keys[57:] == ["prime2L", "prime10L"], str(keys[30:34]))
+          keys[32:57] == EACH_KEYS and keys[57:59] == ["prime2L", "prime10L"], str(keys[30:34]))
     check("the earlier 32 are untouched and in place", keys[:4] == ["top2L", "top10L", "prem2L", "prem50k"]
           and keys[4] == "rank1_5_2L" and keys[31] == "pb4_10L")
     g = t10.groups("nifty-scalp")
@@ -129,7 +130,8 @@ async def trading():
     await N.insert_one(npos("t4", "ns_4h_28", 60.0, NOW - timedelta(minutes=75), token="A7", ltp=66.0))      # TTM 4h (prime #2)
     out = await t10.sync(entries=True, only="nifty-scalp")
     errs = {k: v for k, v in out.items() if "error" in v}
-    check("one pass over all 59 books on the desk, no errors", len(out) == 59 and not errs, str(errs)[:300])
+    check("one pass over every book on the desk (59 or more), no errors",
+          len(out) == len(t10.book_keys("nifty-scalp")) >= 59 and not errs, str(errs)[:300])
     await t10.sync(entries=True, only="nifty-scalp")
 
     rows = [r async for r in t10.POSITIONS.find({})]

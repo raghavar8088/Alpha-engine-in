@@ -6,6 +6,7 @@
   GET  /api/top10-books/{desk}/positions?book=&status= OPEN | CLOSED | ALL
   POST /api/top10-books/{desk}/run                     copy that desk once, now
   GET  /api/top10-books/{desk}/accounts?group=         one group of picked accounts, each summarised
+  GET  /api/top10-books/{desk}/accounts/positions?group=&status=   the positions of all of a group's accounts
 
 The books copy the desks' own trades (app.services.top10_books); nothing here places an order or
 asks a broker for a price. `book` is normalized rather than rejected, as on the other book APIs.
@@ -43,7 +44,7 @@ async def desks(_user: dict = Depends(get_current_user)):
 
 
 @router.get("/{desk}/accounts")
-async def accounts(desk: str, group: str = Query(..., description="rank-band | paper-top4"),
+async def accounts(desk: str, group: str = Query(..., description="rank-band | paper-top4 | top25-each | ready-live"),
                    _user: dict = Depends(get_current_user)):
     """One group of picked accounts with every account's summary (17 Nov 2026, nifty-scalp: the 20
     Rank-band accounts and the 8 Paper-book top-4 accounts). 404 for a group the desk does not have, so
@@ -52,6 +53,19 @@ async def accounts(desk: str, group: str = Query(..., description="rank-band | p
     if not rows:
         raise HTTPException(status_code=404, detail=f"No '{group}' accounts on '{desk}'")
     return {"desk": desk, "group": group, "groups": t10.groups(desk), "accounts": rows, "total": len(rows)}
+
+
+@router.get("/{desk}/accounts/positions")
+async def account_positions(desk: str, group: str = Query(..., description="ready-live | top25-each | ..."),
+                            status: str = Query("OPEN", description="OPEN | CLOSED | ALL"),
+                            limit: int = Query(200, ge=1, le=1000), _user: dict = Depends(get_current_user)):
+    """The positions of every account in one group together, newest first, each with its `book` (29 Nov 2026: the
+    Ready to live strategies account on nifty-scalp, fifteen strategies with Rs 50,000 each). 404 for a group the
+    desk does not have, as /accounts answers."""
+    if group not in t10.groups(_desk(desk)):
+        raise HTTPException(status_code=404, detail=f"No '{group}' accounts on '{desk}'")
+    return {"desk": desk, "group": group, "status": status.upper(),
+            "positions": await t10.group_positions(desk, group, status, limit)}
 
 
 @router.get("/{desk}/summary")

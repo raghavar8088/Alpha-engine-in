@@ -54,6 +54,11 @@ all-in as the desk sizes a strategy), shown in five sets of five (Top 1-5, 6-10 
 PRIME PREMIUM STRATEGIES (2026-11-18). The Paper book's top two by Rank (Round Number Break 5m, TTM Squeeze
 Release 4h) together in a Rs 2 lakh and a Rs 10 lakh account (prime2L, prime10L): one account, a slot each,
 each up to half of it - the same shape as the Premium Strategy books.
+
+READY TO LIVE STRATEGIES (2026-11-29). Also on NIFTY 50 Option Scalping: fifteen strategies the owner picked off
+this page's paper accounts, each trading Rs 50,000 of its own (ready1_50k ... ready15_50k, group "ready-live":
+one strategy, one slot, up to Rs 50,000 a trade). The page shows the fifteen as one account, "Ready to live
+strategies"; group_positions() lists the positions of all fifteen together.
 """
 
 from __future__ import annotations
@@ -666,6 +671,7 @@ class PickedBook:
     pick_rule: str            # what the picks are and where each was picked from
     notes: tuple[str, ...] = ()
     group: str = ""           # accounts a page shows together ("rank-band", "paper-top4", "top25-each"); "" = its own tab
+    source: str = ""          # where the owner saw it when picking it, shown beside it ("" = not recorded)
 
 
 _PREMIUM_NS_PICKS = _picks([
@@ -921,6 +927,108 @@ _NS_PRIME_NOTES = (
 )
 
 
+# -- Ready to live strategies (29 Nov 2026) -------------------------------------------------------------
+# The owner sent thirteen screenshots of this page's paper accounts on 29 Nov 2026 - the strategies making money
+# in them - and asked for one more tab holding one paper account, "Ready to live strategies", that gives each
+# strategy Rs 50,000 of paper money to trade as this desk trades. Fifteen strategies (four were on two or three of
+# the screenshots; each is in once), in the order of the screenshots.
+# Built as fifteen one-strategy books of Rs 50,000 (group "ready-live") that the page shows as one account. Each
+# strategy's money is its own: one strategy's losses never take another's cash, and two of them can hold the same
+# option at once, each with its own money. One shared Rs 7.5 lakh book could not do that: its one-contract rule
+# would skip the second strategy into an option the first already holds, which these fifteen buyers of the
+# near-expiry option nearest the money would want often.
+# Rank, score, trades, net return a trade and net P&L are the desk board's (/api/strategy-rank/nifty-scalp, 456
+# ranked; /api/nifty-scalp/leaderboard) at 22:27 IST on 29 Nov 2026. Ids checked by NAME against that leaderboard,
+# because an id is ns_<tf>_<template index>. Never re-pick these without the owner: a changed roster is a new book.
+
+NS_READY_PICKED_AT = "2026-11-29T22:27:00+05:30"
+NS_READY_CAPITAL = 50000.0
+NS_READY_RANKED = 456        # strategies on the desk's Rank board at the pick
+
+# ((key, Rank on the desk board, Rank score, trades there, net return a trade in bp, name, net P&L there on its
+#   Rs 2 lakh), where the owner saw it: the account on the screenshot and its figure there)
+_NS_READY = (
+    (("ns_4h_28", 31, 71.7, 43, 1047.26, "TTM Squeeze Release · 4 hours", 718188.47),
+     "Prime Premium Strategies · ₹2 lakh (+₹47,842 on 4 trades) and Paper book #2 · ₹2 lakh (₹3,01,860, +50.93%)"),
+    (("ns_10m_48", 5, 85.3, 70, 1226.3, "Fibonacci 61.8% Bounce · 10 minutes", 1143136.48),
+     "Top 25 #2 · ₹2 lakh (₹3,03,183, +51.59%)"),
+    (("ns_10m_31", 4, 86.0, 39, 1751.91, "Parabolic SAR Flip · 10 minutes", 1330144.14),
+     "Top 25 #3 · ₹2 lakh (₹4,10,189, +105.09%)"),
+    (("ns_5m_38", 1, 90.3, 34, 1036.91, "Outside Bar Reversal · 5 minutes", 680206.32),
+     "Top 25 #4 · ₹2 lakh (₹2,56,641, +28.32%)"),
+    (("ns_10m_26", 14, 77.4, 64, 926.06, "Donchian Slow Break · 10 minutes", 888429.53),
+     "Top 25 #5 · ₹2 lakh (₹2,78,258, +39.13%)"),
+    (("ns_10m_40", 2, 90.1, 28, 1934.61, "Morning / Evening Star · 10 minutes", 1026737.89),
+     "Top 25 #8 · ₹2 lakh (₹3,77,363, +88.68%)"),
+    (("ns_1m_46", 10, 80.6, 44, 771.91, "Round Number Break · 1 minute", 663997.67),
+     "Top 25 #10 · ₹2 lakh (₹2,92,359, +46.18%)"),
+    (("ns_10m_38", 7, 83.3, 35, 1296.51, "Outside Bar Reversal · 10 minutes", 838721.79),
+     "Top 25 #11 · ₹2 lakh (₹3,38,048, +69.02%)"),
+    (("ns_10m_44", 9, 80.9, 47, 1123.3, "Prior Extreme Breakout · 10 minutes", 785409.87),
+     "Top 25 #12 · ₹2 lakh (₹3,12,120, +56.06%), Top 10 Paper Trade · ₹10 lakh (+₹2,16,579 on 17 trades) and "
+     "Top 10 Paper Trade · ₹2 lakh (+₹51,114 on 11 trades)"),
+    (("ns_1h_40", 3, 86.2, 31, 2220.66, "Morning / Evening Star · 1 hour", 1235795.12),
+     "Top 25 #17 · ₹2 lakh (₹4,47,561, +123.78%) and Rank 16-20 · ₹2 lakh (+₹42,919 on 3 trades)"),
+    (("ns_15m_48", 13, 78.0, 65, 966.99, "Fibonacci 61.8% Bounce · 15 minutes", 887209.75),
+     "Top 25 #18 · ₹2 lakh (₹5,38,836, +169.42%) and Rank 16-20 · ₹2 lakh (+₹46,217 on 6 trades)"),
+    (("ns_30m_38", 20, 74.4, 38, 748.22, "Outside Bar Reversal · 30 minutes", 536362.83),
+     "Top 25 #20 · ₹2 lakh (₹3,14,522, +57.26%)"),
+    (("ns_1h_38", 22, 73.5, 34, 1123.84, "Outside Bar Reversal · 1 hour", 515253.13),
+     "Top 25 #21 · ₹2 lakh (₹3,40,860, +70.43%)"),
+    (("ns_1h_12", 199, 50.8, 58, -47.23, "RSI Divergence · 1 hour", -168417.75),
+     "Paper book #4 · ₹2 lakh (₹3,46,535, +73.27%)"),
+    (("ns_1m_14", 24, 73.2, 74, 603.57, "CCI Zero Cross · 1 minute", 803875.04),
+     "Rank 26-30 · ₹2 lakh (+₹44,118 on 6 trades)"),
+)
+_NS_READY_PICKS = _picks([row for row, _ in _NS_READY])
+_NS_READY_SEEN = {row[0]: seen for row, seen in _NS_READY}
+
+_NS_READY_NOTES = (
+    "Ready to live strategies is one account of fifteen strategies with ₹50,000 each, and each strategy trades only "
+    "its own: one position at a time, up to ₹50,000 a trade in whole lots of 65 (its profit is kept, not staked "
+    "again; after a loss it trades the cash it has left). One strategy's losses never take another's money, and two "
+    "of them may hold the same option at once, each with its own. A lot that costs more than its cash is skipped "
+    "and counted.",
+    "It copies the desk's own trades of its strategy - the desk's entry and exit, on live Angel One prices - from "
+    "the moment the account started, and pays Angel One's F&O charges on its own quantity. Nothing is backfilled, "
+    "so every strategy starts at ₹50,000.",
+    "Picked after the fact: each was making money in one of this page's paper accounts on 29 Nov 2026. Those "
+    "accounts had traded since 20 Nov, with 3-17 trades a strategy - few enough for luck to explain. This account "
+    "is the out-of-sample test before any of them trades real money.",
+)
+
+
+def _inr(v: float) -> str:
+    """Rupees in Indian digit grouping, no paise, signed: -168417.75 -> '-₹1,68,418'."""
+    s = str(abs(int(round(v))))
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        groups_ = []
+        while len(head) > 2:
+            groups_.insert(0, head[-2:])
+            head = head[:-2]
+        s = ",".join(([head] if head else []) + groups_) + "," + tail
+    return ("-" if v < 0 else "+") + "₹" + s
+
+
+def _ns_ready_books() -> dict[str, "PickedBook"]:
+    """15 accounts of Rs 50,000, one strategy each, in the order of the owner's screenshots (29 Nov 2026)."""
+    out: dict[str, PickedBook] = {}
+    for n, p in enumerate(_NS_READY_PICKS, 1):
+        seen = _NS_READY_SEEN[p.key]
+        rule = (f"{p.name} is #{n} of the fifteen in Ready to live strategies. You picked it on 29 Nov 2026 from "
+                f"this page's {seen}. On the desk itself at the pick: Rank {p.rank} of {NS_READY_RANKED} (score "
+                f"{p.score:.1f}), {p.trades} trades, {_inr(p.net or 0)} ({(p.net or 0) / 2000:+.1f}%) on its own "
+                f"₹2 lakh.")
+        if (p.net or 0) < 0:
+            rule += " It is the one of the fifteen that is down on the desk, though up in the account it came from."
+        key = f"ready{n}_50k"
+        out[key] = PickedBook(key=key, label=f"Ready to live · {_ns_short(p.name)} · ₹50k",
+                              capital=NS_READY_CAPITAL, picks=(p,), max_open=1, picked_at=NS_READY_PICKED_AT,
+                              pick_rule=rule, notes=_NS_READY_NOTES, group="ready-live", source=seen)
+    return out
+
+
 PICKED_BOOKS: dict[str, dict[str, PickedBook]] = {
     "nifty-scalp": {
         "prem2L": PickedBook(key="prem2L", label="Premium Strategy · ₹2 lakh", capital=200000.0,
@@ -937,6 +1045,7 @@ PICKED_BOOKS: dict[str, dict[str, PickedBook]] = {
         "prime10L": PickedBook(key="prime10L", label="Prime Premium Strategies · ₹10 lakh", capital=1000000.0,
                                picks=_NS_PRIME_PICKS, max_open=2, picked_at=NS_PRIME_PICKED_AT,
                                pick_rule=_NS_PRIME_RULE, notes=_NS_PRIME_NOTES),
+        **_ns_ready_books(),
     },
 }
 
@@ -1246,6 +1355,7 @@ async def summary(desk_key: str, book: str) -> dict:
         # a picked book: the owner's own picks, and where each came from (None on the Top-10 books)
         "picked": pb is not None, "pick_rule": pb.pick_rule if pb else None,
         "group": (pb.group or None) if pb else None,
+        "picked_from": (pb.source or None) if pb else None,
         "picked_at": pb.picked_at if pb else PICKED_AT, "roster": list(d.roster), "strategies": len(d.picks),
         "pick_names": [p.name for p in d.picks],
         "max_open_positions": d.max_open, "position_cap": round(position_cap(d, book), 2),
@@ -1324,6 +1434,19 @@ def _jsonable(doc: dict) -> dict:
 async def positions(desk_key: str, book: str, status: str = "OPEN", limit: int = 200) -> list[dict]:
     book = normalize_book(book, desk_key)
     q: dict = {"desk": desk_key, "book": book}
+    if status.upper() != "ALL":
+        q["status"] = status.upper()
+    sort_key = "opened_at" if status.upper() == "OPEN" else "closed_at"
+    return [_jsonable(r) async for r in POSITIONS.find(q).sort(sort_key, -1).limit(limit)]
+
+
+async def group_positions(desk_key: str, group: str, status: str = "OPEN", limit: int = 200) -> list[dict]:
+    """The positions of every account in one group, newest first, each carrying its `book` (29 Nov 2026: the
+    Ready to live strategies account, whose fifteen strategies each trade their own Rs 50,000)."""
+    keys = groups(desk_key).get(group, [])
+    if not keys:
+        return []
+    q: dict = {"desk": desk_key, "book": {"$in": keys}}
     if status.upper() != "ALL":
         q["status"] = status.upper()
     sort_key = "opened_at" if status.upper() == "OPEN" else "closed_at"
