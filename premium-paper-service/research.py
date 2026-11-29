@@ -35,6 +35,9 @@ import zt_strategies as ZTS  # noqa: E402,F401  (adds The Trade Room strategies 
 sys.path.insert(0, str(RESEARCH / "youtube_gold_2026_11"))
 import zg_strategies as ZGS  # noqa: E402,F401  (adds the gold channels 21-40 strategies to YCS.STRATEGIES)
 YM.SPLITS.setdefault("ETHUSD", YM.SPLITS["BTCUSD"])      # DR-04 trades ether (Delta ETHUSD) through the same engine
+YM.SPLITS.setdefault("AAPL", YM.SPLITS["NAS100"])      # QN-01 trades Apple: the engine labels every day by its
+#   study split and the top-20 table has no Apple row - without this every QN-01 cycle failed with KeyError 'AAPL'
+#   (29 Nov 2026). Apple keeps the Nasdaq 100's New York session dates; the paper desk never reads the splits.
 YM.COSTS.setdefault("ETHUSD", CPM.BTC_COST)                # as bitcoin: the same Delta fee and slippage model
 
 _spec = importlib.util.spec_from_file_location("ii_data", ROOT / "backend" / "app" / "services" / "index_intraday" / "data.py")

@@ -9,6 +9,7 @@ Sizing: 1% of current equity at risk per trade (0.25% in the NSE stock pools, as
 with a value cap of 125% of equity a position at 5x intraday leverage and 20% margin since 2026-11-16 - it was 25%, 1x;
 1% with a 10% cap in the daily stock pools), rounded down to whole lots or the market's smallest size, and never more
 than the free margin allows. A lot-sized market still takes one lot if that risks at most 5% of equity.
+Since 29 Nov 2026 a setup those limits refuse is still taken on paper (`paper_qty`, never `qty`): see OVER_LIMIT.
 Dollar markets convert at the USD/INR rate of the entry date.
 """
 
@@ -138,6 +139,25 @@ def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float,
     return q, q * entry * cfg.margin, None
 
 
+# 29 Nov 2026, the owner: "all the strategies should do the paper trading without miss". A setup the sizing rule refused
+# for the margin already in use or the one-lot limit ("below one lot", "below minimum size") is taken on paper anyway:
+# sized by the same rule as if no other position were open, and at least one lot or one smallest step. Its size is
+# kept OUT of `qty` (it is written as `paper_qty`, with `over_limit` = the refusal it overrode): both real-money desks
+# copy only trades with qty > 0 (premium_live._paper, live_trading_engine._paper_entries), so this paper-only rule
+# cannot add a single real order. The account's money counts it like any other trade.
+OVER_LIMIT = ("below one lot", "below minimum size")
+
+
+def _size_past_limits(d: dict, cash: float, rate: float) -> tuple[float, float]:
+    """(quantity, margin) for a setup the limits refused: the rule alone, then one lot / one step at least."""
+    q, margin, why = _size(d, cash, 0.0, rate)
+    if why is None and q > 0:
+        return q, margin
+    cfg = MONEY[d["mkt"]]
+    q = float(cfg.lot) if cfg.lot else float(cfg.step)
+    return q, q * d["entry"] * rate * cfg.margin
+
+
 def _pnl(d: dict, qty: float, rate: float) -> float:
     if d.get("vwap_costs"):
         return vwap_net(d["side"], qty, d["entry"], d["exit"], d["slip"])
@@ -163,6 +183,7 @@ def walk(trades: list[dict], rates: dict, today: str) -> dict:
     n_closed = wins = 0
     gross_win = gross_loss = 0.0
     skipped: dict[str, int] = {}
+    over_limit: dict[str, int] = {}
     today_pnl = 0.0
 
     def realise(p):
@@ -187,12 +208,20 @@ def walk(trades: list[dict], rates: dict, today: str) -> dict:
         cfg = MONEY[d["mkt"]]
         rate = _rate(rates, d["date"], fallback) if cfg.ccy == "USD" else 1.0
         q, margin, why = _size(d, cash, sum(p["margin"] for p in live), rate)
+        over = None
+        if why in OVER_LIMIT:
+            q, margin = _size_past_limits(d, cash, rate)
+            over, why = why, None
         if why:
             skipped[why] = skipped.get(why, 0) + 1
-            fields[d["_id"]] = {"qty": 0, "pnl": 0.0, "skip": why, "rate": rate}
+            fields[d["_id"]] = {"qty": 0, "pnl": 0.0, "skip": why, "rate": rate, "paper_qty": None, "over_limit": None}
             continue
         pnl = round(_pnl(d, q, rate), 2)
-        fields[d["_id"]] = {"qty": q, "pnl": pnl, "skip": None, "rate": rate}
+        if over:
+            over_limit[over] = over_limit.get(over, 0) + 1
+            fields[d["_id"]] = {"qty": 0, "pnl": pnl, "skip": None, "rate": rate, "paper_qty": q, "over_limit": over}
+        else:
+            fields[d["_id"]] = {"qty": q, "pnl": pnl, "skip": None, "rate": rate, "paper_qty": None, "over_limit": None}
         bm = by_market.setdefault(d["mkt"], {"market": LABEL.get(d["mkt"], d["mkt"]), "trades": 0, "pnl": 0.0})
         bm["trades"] += 1
         bm["pnl"] = round(bm["pnl"] + pnl, 2)
@@ -225,6 +254,7 @@ def walk(trades: list[dict], rates: dict, today: str) -> dict:
             "win_rate": round(100 * wins / n_closed, 1) if n_closed else None,
             "profit_factor": round(gross_win / gross_loss, 2) if gross_loss > 0 else None,
             "max_dd_pct": round(100 * dd, 2), "today_pnl": round(today_pnl + unrealised, 2), "skipped": skipped,
+            "over_limit": over_limit,
             "by_market": sorted(by_market.values(), key=lambda x: -x["trades"]), "last_trade_t": tr[-1]["entry_t"] if tr else None,
             # The margin account: what the open positions block and are worth, and what is left (realised money).
             "margin_used": round(margin_used, 2), "exposure": round(exposure, 2),

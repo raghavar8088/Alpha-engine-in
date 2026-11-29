@@ -296,9 +296,11 @@ def _refresh(db, group: str, info: dict) -> None:
     # 3. each book's trades
     blank = {"trades": 0, "closed": 0, "wins": 0, "pnl": 0.0, "open": 0, "unrealised": 0.0, "skipped": 0, "open_since": None}
     stats: dict = {}
-    for d in db.premium_trades.find({}, {"acct": 1, "mkt": 1, "pnl": 1, "qty": 1, "open": 1, "entry_t": 1, "skip": 1}):
+    # A trade taken on paper past the sizing limits (29 Nov 2026) carries paper_qty, never qty (see ledger.OVER_LIMIT).
+    for d in db.premium_trades.find({}, {"acct": 1, "mkt": 1, "pnl": 1, "qty": 1, "paper_qty": 1, "open": 1, "entry_t": 1,
+                                         "skip": 1}):
         s = stats.setdefault(f"{d['acct']}|{d['mkt']}", dict(blank))
-        if not d.get("qty"):
+        if not (d.get("qty") or d.get("paper_qty")):
             s["skipped"] += bool(d.get("skip"))
             continue
         s["trades"] += 1
@@ -338,12 +340,13 @@ def _refresh(db, group: str, info: dict) -> None:
             t["unrealised"] += s["unrealised"]
         books[a.id] = rows
     recent: dict = {}
-    for d in db.premium_trades.find({"open": False, "qty": {"$gt": 0}}, {"_id": 0}).sort("exit_t", -1).limit(800):
+    taken = {"$or": [{"qty": {"$gt": 0}}, {"paper_qty": {"$gt": 0}}]}
+    for d in db.premium_trades.find({"open": False, **taken}, {"_id": 0}).sort("exit_t", -1).limit(800):
         seg = SEGMENT.get(d.get("mkt"), "global")
         if len(recent.setdefault(seg, [])) < 40:
             recent[seg].append(_trade_row(d))
     positions: dict = {}
-    for d in db.premium_trades.find({"open": True, "qty": {"$gt": 0}}, {"_id": 0}).sort("entry_t", -1):
+    for d in db.premium_trades.find({"open": True, **taken}, {"_id": 0}).sort("entry_t", -1):
         positions.setdefault(SEGMENT.get(d.get("mkt"), "global"), []).append(_trade_row(d))
     segs = {seg: {**{k: (round(v, 2) if isinstance(v, float) else v) for k, v in t.items()},
                   "recent": recent.get(seg, []), "positions": positions.get(seg, [])} for seg, t in seg_tot.items()}
@@ -358,4 +361,5 @@ def _trade_row(d: dict) -> dict:
     return {"acct": d.get("acct"), "mkt": d.get("mkt"), "market": C.LABEL.get(d.get("mkt"), d.get("mkt")), "sym": d.get("sym"),
             "side": d.get("side"), "setup": d.get("setup"), "entry_t": d.get("entry_t"), "exit_t": d.get("exit_t"),
             "entry": d.get("entry"), "exit": d.get("exit"), "last": d.get("last"), "stop": d.get("stop"), "target": d.get("target"),
-            "qty": d.get("qty"), "pnl": d.get("pnl"), "reason": d.get("reason"), "sealed": d.get("sealed")}
+            "qty": d.get("qty") or d.get("paper_qty"), "pnl": d.get("pnl"), "reason": d.get("reason"), "sealed": d.get("sealed"),
+            "over_limit": d.get("over_limit")}

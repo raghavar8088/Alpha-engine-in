@@ -42,13 +42,21 @@ check("nifty margin cap", fields(res, 1)["qty"] == 5 * 65, fields(res, 1))
 # A 300-point stop: one lot risks 19,500 (1.95%), more than the 1% budget but under the 5% floor: one lot.
 res = L.walk([t(1, "NIFTY", 25000.0, 300.0, -1.0, 1000, 2000)], {}, "2026-11-09")
 check("one-lot floor", fields(res, 1)["qty"] == 65, fields(res, 1))
-# A 900-point unit: one lot risks 58,500 (5.85%): skipped.
+# A 900-point unit: one lot risks 58,500 (5.85%). The 5% rule refuses it, but since 29 Nov 2026 the paper account takes
+# it anyway at one lot (paper_qty), never as qty: the real-money desks copy qty > 0 only.
 res = L.walk([t(1, "NIFTY", 25000.0, 900.0, -1.0, 1000, 2000)], {}, "2026-11-09")
-check("too wide for one lot", fields(res, 1)["skip"] == "below one lot", fields(res, 1))
+f = fields(res, 1)
+check("too wide for one lot: taken on paper at one lot", f["skip"] is None and f["qty"] == 0 and f["paper_qty"] == 65
+      and f["over_limit"] == "below one lot", f)
+check("its loss counts in the account", res["summary"]["equity"] == 1_000_000 - 65 * 900.0
+      and res["summary"]["over_limit"] == {"below one lot": 1} and res["summary"]["skipped"] == {}, res["summary"])
 
-# Two positions at once share the margin; the second gets what is free.
+# Two positions at once share the margin; the second finds none free. On paper it is now sized as if it were alone
+# (1% risk wants 66 lots, the account's margin allows 4 of Bank Nifty's 2.16L) - as paper_qty, so qty stays 0.
 res = L.walk([t(1, "NIFTY", 25000.0, 5.0, 0.0, 1000, 5000), t(2, "BANKNIFTY", 60000.0, 5.0, 0.0, 2000, 6000)], {}, "2026-11-09")
 check("margin is shared", fields(res, 1)["qty"] == 5 * 65 and fields(res, 2)["qty"] == 0, (fields(res, 1), fields(res, 2)))
+check("the second is taken on paper, sized alone", fields(res, 2)["paper_qty"] == 4 * 30
+      and fields(res, 2)["over_limit"] == "below one lot" and fields(res, 2)["skip"] is None, fields(res, 2))
 
 # Equity compounds: a closed win raises the next trade's budget; a position still open does not.
 res = L.walk([t(1, "EURUSD", 1.08, 0.002, 5.0, 1000, 2000), t(2, "EURUSD", 1.08, 0.002, 0.0, 3000, 4000)], {"2026-11-09": 88.0}, "2026-11-09")
@@ -100,12 +108,26 @@ check("summary: margin used, exposure, available margin", s["margin_used"] == 25
 check("P&L is the per-unit result on the shares held", f["pnl"] == 1250 * 1.0 * 1.0, f)
 # Four such positions use the whole account as margin (exposure 5 x equity); a fifth finds no free margin.
 four = [t(i, "NSE15", 1000.0, 1.0, 0.0, 1000 + i, None) for i in range(1, 6)]
+s4 = L.walk(four[:4], {}, "2026-11-09")["summary"]
+check("four 5x positions: margin = the account, exposure = 5 x it", s4["margin_used"] == 1_000_000.0 and s4["exposure"] == 5_000_000.0
+      and s4["available_margin"] == 0.0, s4)
 res = L.walk(four, {}, "2026-11-09")
 s = res["summary"]
-check("four 5x positions: margin = the account, exposure = 5 x it", s["margin_used"] == 1_000_000.0 and s["exposure"] == 5_000_000.0, s)
-check("the fifth is refused: no free margin", fields(res, 5)["skip"] == "below minimum size" and s["available_margin"] == 0.0, fields(res, 5))
+check("the fifth finds no free margin: taken on paper, sized alone", fields(res, 5)["skip"] is None and fields(res, 5)["qty"] == 0
+      and fields(res, 5)["paper_qty"] == 1250 and fields(res, 5)["over_limit"] == "below minimum size"
+      and s["available_margin"] == -250_000.0, (fields(res, 5), s["available_margin"]))
 # A wide stop is still the risk rule's: Rs 10 stop -> 250 shares, as at 1x.
 check("wide stop unchanged by leverage", fields(L.walk([t(1, "NSE5", 1000.0, 10.0, 1.0, 1000, 2000)], {}, "x"), 1)["qty"] == 250)
+
+# The real-money guard: a trade taken past the limits is never a qty > 0 trade (what premium_live and the Live Trading
+# desk copy), and a normally sized one never carries paper_qty.
+every = [f for r in (L.walk([t(1, "NIFTY", 25000.0, 900.0, 1.0, 1000, 2000)], {}, "x"), res) for f in r["fields"].values()]
+check("over-limit trades keep qty 0; normal ones no paper_qty", all((f["qty"] == 0) == bool(f["over_limit"]) for f in every if f["skip"] is None)
+      and all(f["paper_qty"] is None for f in every if not f["over_limit"]), every)
+# Gold on XAUUSD buys whole ounces: a wide stop that wants under one ounce is taken at one ounce.
+res = L.walk([t(1, "XAUUSD", 4000.0, 200.0, 1.0, 1000, 2000)], {"2026-11-09": 88.0}, "2026-11-09")
+check("below one ounce: one ounce on paper", fields(res, 1)["paper_qty"] == 1.0 and fields(res, 1)["over_limit"] == "below minimum size",
+      fields(res, 1))
 
 # Replays agree: the same trades in any order give the same account.
 a = [t(1, "NIFTY", 25000.0, 50.0, 1.0, 1000, 2000), t(2, "NIFTY", 25000.0, 50.0, -1.0, 3000, 4000), t(3, "NIFTY", 25000.0, 50.0, 2.0, 5000, 6000)]

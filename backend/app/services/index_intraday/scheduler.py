@@ -1,19 +1,25 @@
 """Indian Index Intraday — the loops: the live feed, the minute engine and the after-close jobs.
 
   feed_loop    the module's own Angel connection (09:05-15:36 on NSE trading days) — only
-               while the module is ON in Main Control or a paper position is open
+               while the module or Premium Strategies is ON in Main Control, or a paper position is open
   engine_loop  09:00 warm-up (heal missing history days, load ~280 sessions per deployed
                index); then one tick five seconds after every completed minute, 09:16-15:20.
                Main Control ("index_intraday") gates NEW ENTRIES only — exits and the 15:12
                square-off always run
-  close_jobs   15:40, module ON: append the session's 1-minute candles to the history store,
+  close_jobs   15:40, module or Premium Strategies ON: append the session's 1-minute candles to the history store,
                retry at once any instrument Angel refused, heal older gaps, write the day's
                report (OFF: the report only — no broker call)
   history_loop three minutes after startup, then hourly OUTSIDE the trading day (before 09:00,
-               after 16:30, weekends and holidays), module ON: heal the store — a day whose
+               after 16:30, weekends and holidays), module or Premium Strategies ON: heal the store — a day whose
                append Angel refused is fetched again until it is complete, and its report says
                so. A heal with nothing missing makes no broker call.
 Started from main.py's startup hook; every task is held by a strong reference.
+
+THE DATA IS SHARED (29 Nov 2026). The history store and today's minutes are also the Premium Strategies paper desk's
+Nifty and Bank Nifty data (premium-paper-service reads /data/intraday/idx1m, and today's minutes through
+/api/premium-paper/today-bars), so the feed, the append and the heal run while EITHER switch is ON (`data_wanted`).
+With this module OFF from 17 Nov 2026, the store stopped at 17 Nov and 117 Premium index books traded nothing for eight
+sessions. This module's own NEW ENTRIES are still gated by its own switch alone (engine_loop).
 """
 
 from __future__ import annotations
@@ -29,6 +35,12 @@ IST = timezone(timedelta(hours=5, minutes=30))
 ENABLED = os.getenv("INDEX_INTRADAY_SCHEDULER", "1").lower() not in ("0", "false", "")
 HISTORY_EVERY_S = 3600.0
 _TASKS: set = set()
+
+
+async def data_wanted() -> bool:
+    """The feed, the after-close append and the history heal: while this module OR Premium Strategies is ON."""
+    from app.services.desk_switches import is_on
+    return await is_on("index_intraday") or await is_on("premium_strategies")
 
 
 def busy_hours(now: datetime) -> bool:
@@ -80,7 +92,7 @@ async def close_jobs() -> None:
         if market_calendar.is_trading_day(now) and now.strftime("%H:%M") >= "15:40" and done != day:
             try:
                 appended: dict = {}
-                if await is_on("index_intraday"):
+                if await data_wanted():
                     appended = await feed.append_today(now.date())
                     # today's refused instruments get a second attempt now, older gaps too
                     healed = await feed.heal(include_today=True, now=now)
@@ -97,13 +109,12 @@ async def close_jobs() -> None:
 
 
 async def history_pass(now: datetime | None = None) -> dict:
-    """One heal of the history store, outside busy hours, module ON. Returns what it filled."""
-    from app.services.desk_switches import is_on
-
+    """One heal of the history store, outside busy hours, this module or Premium Strategies ON. Returns what it
+    filled."""
     from .feed import STORE, feed
     from .report import note_history, reconcile
     now = now or datetime.now(IST)
-    if busy_hours(now) or not await is_on("index_intraday"):
+    if busy_hours(now) or not await data_wanted():
         return {}
     healed = await feed.heal(include_today=True, now=now)
     if healed:
@@ -125,11 +136,10 @@ async def history_loop(first_delay_s: float = 180.0) -> None:
 
 
 async def feed_wanted() -> bool:
-    """The stream runs while the module is ON, or while any paper position is open (exits need prices)."""
-    from app.services.desk_switches import is_on
-
+    """The stream runs while this module or Premium Strategies is ON (its index books read today's minutes), or
+    while any paper position is open (exits need prices)."""
     from .paper import POS
-    return await is_on("index_intraday") or bool(await POS.count_documents({"status": "OPEN"}, limit=1))
+    return await data_wanted() or bool(await POS.count_documents({"status": "OPEN"}, limit=1))
 
 
 def start() -> None:

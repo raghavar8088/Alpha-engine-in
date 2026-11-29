@@ -83,10 +83,13 @@ async def trades(account_id: str, limit: int = Query(100, ge=1, le=500), offset:
         return {"trades": [], "total": 0}
     q = {"acct": account_id}
     fields = {"sym": 1, "mkt": 1, "side": 1, "setup": 1, "date": 1, "entry_t": 1, "exit_t": 1, "entry": 1, "exit": 1, "stop": 1, "target": 1,
-              "reason": 1, "open": 1, "last": 1, "qty": 1, "pnl": 1, "skip": 1, "sealed": 1, "r_net": 1}
+              "reason": 1, "open": 1, "last": 1, "qty": 1, "pnl": 1, "skip": 1, "sealed": 1, "r_net": 1,
+              "paper_qty": 1, "over_limit": 1}
     rows = await db.premium_trades.find(q, fields).sort("entry_t", -1).skip(offset).limit(limit).to_list(limit)
     for r in rows:
         r["id"] = r.pop("_id")
+        if not r.get("qty") and r.get("paper_qty"):     # taken on paper past the sizing limits (29 Nov 2026,
+            r["qty"] = r["paper_qty"]                     # premium-paper-service ledger.OVER_LIMIT): shown at its paper size
     return {"trades": rows, "total": await db.premium_trades.count_documents(q)}
 
 
