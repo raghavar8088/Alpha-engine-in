@@ -111,15 +111,20 @@ def run(db, job: dict) -> str:
                          error=f"the knowledge base has {res.get('n_errors')} problems; nothing was imported")
                 return "failed"
         elif kind == "source_refresh":
-            res = I.source_refresh(db, asset, job.get("checkpoint") or {}, beat)
+            cp = dict(job.get("checkpoint") or {})
+            res = I.source_refresh(db, asset, cp, beat)
+            tot = dict(cp.get("totals") or {})            # totals over every pass of this job
+            for k, v in (res.get("counts") or {}).items():
+                tot[k] = tot.get(k, 0) + v
+            tot["checked"] = tot.get("checked", 0) + int(res.get("checked") or 0)
             if res.get("left") and not (ctl.get("cancel") or ctl.get("pause")):
                 # more to check: continue soon from the checkpoint (not counted as a failed attempt)
                 col(db, "jobs").update_one({"_id": job["_id"]}, {"$set": {
                     "state": "queued", "next_run_at": time.time() + 60, "attempts": 0, "lease_owner": None,
-                    "lease_until": 0.0, "checkpoint": {"todo": res["todo"]}, "result": {k: v for k, v in res.items()
-                                                                                      if k != "todo"}}})
+                    "lease_until": 0.0, "checkpoint": {"todo": res["todo"], "totals": tot},
+                    "result": {"so_far": tot, "left": res["left"]}}})
                 return "continued"
-            res.pop("todo", None)
+            res = {"checked": tot.pop("checked"), "left": int(res.get("left") or 0), "counts": tot}
         elif kind == "source_import":
             res = I.source_import(db, p["url"], asset, p.get("meta"), beat)
         elif kind == "youtube_import":

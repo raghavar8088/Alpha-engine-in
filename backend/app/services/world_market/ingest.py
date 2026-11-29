@@ -185,10 +185,11 @@ def source_refresh(db, asset: str, job_checkpoint: dict, beat, limit: int = 40) 
                                                                             "why": f"{type(exc).__name__}: {str(exc)[:240]}"}}})
         todo = todo[1:]
         done += 1
-        flags = beat(done=done, note=f"checked {sid}", checkpoint={"todo": todo})
+        flags = beat(done=done, note=f"checked {sid}", checkpoint={**job_checkpoint, "todo": todo})
         if flags.get("cancel") or flags.get("pause"):
             break
-    return {"checked": done, "left": len(todo), **out, "todo": todo}
+    # counts under their own key: a top-level "blocked" would read as "this JOB is blocked" to the worker
+    return {"checked": done, "left": len(todo), "counts": out, "todo": todo}
 
 
 # ---- YouTube -----------------------------------------------------------------------------------------------------
