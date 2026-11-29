@@ -45,6 +45,13 @@
 // under the rank, the chance after luck, trades since the pick against the trades needed, warnings (double costs, one
 // lucky trade, uneven weeks, fading, overlap with an ON strategy), dollars a day at its lots and its paper drawdown; a
 // line above it counts the tiers. A server without tiers shows the 23 Nov columns exactly as before.
+// 29 Nov 2026 (evening, the owner's ask): the gold desk's strategies in four more views, each a tab of its own beside
+// "Gold desk strategies" and "Premium Gold Strategies" (both unchanged): its Premium Strategies books, its Gold Desk
+// module strategies (the Strategy Factory picks and the H1 templates), and the best performers of each on real money so
+// far (SCOPES, scopePicks). A view is the same gold desk - its routes, each strategy's own switch, lots and note - shown
+// for those strategies only: the strategies table, their open positions, paper trades and decisions, and their results
+// added up from each one's own (only the figures that add up exactly). The desk's own switch, trade size and Flatten act
+// on every strategy of the desk, so a view shows the desk's state without them.
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { apiFetch } from "../../lib/api";
 
@@ -324,6 +331,86 @@ type PFilter = "all" | "inTrade" | "real" | "waiting" | "off";
 const inTrade = (p: Pick) => !!p.paper && p.paper.open.length > 0;
 const isOff = (p: Pick) => p.cfg?.on === false;
 const pkey = (p: Pick) => `${p.acct}|${p.mkt}`;
+
+// ── the gold desk's views (29 Nov 2026, evening) ────────────────────────────────────────────────────────────────────
+/** A view of the gold desk's strategies: its Premium Strategies books, its Gold Desk module strategies, or the best
+ *  performers of either. */
+export type ScopeKey = "books" | "module" | "best-module" | "best-books";
+export const SCOPE_KEYS: ScopeKey[] = ["books", "module", "best-module", "best-books"];
+type Group = "books" | "module";
+export const BEST_MIN_TRADES = 3;      // a best performer has this many closed real trades or more ...
+export const BEST_TOP = 10;            // ... and is one of the BEST_TOP with the most real profit after fees
+export const SCOPES: Record<ScopeKey, { label: string; group: Group; best: boolean; title: string }> = {
+  books: { label: "Premium Strategies books", group: "books", best: false, title: "Premium Strategies books" },
+  module: { label: "Gold Desk module (Factory + H1)", group: "module", best: false,
+    title: "Gold Desk module strategies (Strategy Factory and H1)" },
+  "best-module": { label: "Best performers: Gold Desk module", group: "module", best: true,
+    title: "best performers of the Gold Desk module" },
+  "best-books": { label: "Best performers: Premium Strategies books", group: "books", best: true,
+    title: "best performers of the Premium Strategies books" },
+};
+const GROUP_NAME: Record<Group, string> = { books: "Premium Strategies books", module: "Gold Desk module strategies" };
+/** A Gold Desk module strategy is a Strategy Factory pick or an H1 template; every other pick is a Premium Strategies book
+ *  (the Premium paper desk's, src "premium"). */
+const fromModule = (p: Pick) => p.src === "gold_sf" || p.src === "gold_h1";
+const inGroup = (p: Pick, g: Group) => (g === "module" ? fromModule(p) : !fromModule(p));
+/** A best performer: in profit on real money after Delta's fees, with BEST_MIN_TRADES or more closed trades. */
+const qualifies = (p: Pick) => (p.results?.trades ?? 0) >= BEST_MIN_TRADES && (p.results?.net_usd ?? 0) > 0;
+/** The most real profit first; equal ones by code. */
+const byNet = (a: Pick, b: Pick) => (b.results?.net_usd ?? 0) - (a.results?.net_usd ?? 0)
+  || a.acct.localeCompare(b.acct, "en", { numeric: true });
+/** The picks a view shows: its group's, or the group's best performers, the most profit first (BEST_TOP at most). */
+export function scopePicks(picks: Pick[], k: ScopeKey): Pick[] {
+  const sc = SCOPES[k];
+  const g = picks.filter((p) => inGroup(p, sc.group));
+  return sc.best ? g.filter(qualifies).sort(byNet).slice(0, BEST_TOP) : g;
+}
+/** What a view tells the page: which view, the desk's strategies and its group's, how many of the group qualify as best
+ *  performers now, and the way to the desk's own tab. */
+export type ScopeInfo = { key: ScopeKey; of: number; group: number; qualify: number; onMain?: () => void;
+  // the desk sends only its latest decisions and paper trades: how many, for a view's lists to say so
+  recentOf: number; signalsOf: number };
+/** A view's results, added up from each strategy's own - only what adds up exactly (trading days, the peak margin, the
+ *  t-stat and the drawdown need every trade's timing, which the server counts for the whole desk). */
+type ScopeSum = { strategies: number; traded: number; inProfit: number; trades: number; wins: number; net: number;
+  fees: number; won: number; lost: number; best: number | null; worst: number | null; hold: number | null;
+  invested: number | null; returns: number | null; first: number | null };
+export function scopeSum(picks: Pick[]): ScopeSum {
+  let trades = 0, wins = 0, net = 0, fees = 0, won = 0, lost = 0, holdS = 0, holdN = 0, inv = 0, ret = 0;
+  let traded = 0, inProfit = 0, hasInv = false;
+  let best: number | null = null, worst: number | null = null, first: number | null = null;
+  for (const p of picks) {
+    const r = p.results;
+    if (!r) continue;
+    if (r.first_at && (first === null || r.first_at < first)) first = r.first_at;
+    if (r.invested_usd !== undefined) { hasInv = true; inv += r.invested_usd; ret += r.returns_usd ?? 0; }
+    if (!r.trades) continue;
+    traded += 1;
+    if (r.net_usd > 0) inProfit += 1;
+    trades += r.trades; wins += r.wins; net += r.net_usd; fees += r.fees_usd; won += r.won_usd; lost += r.lost_usd;
+    if (r.best_usd !== null && (best === null || r.best_usd > best)) best = r.best_usd;
+    if (r.worst_usd !== null && (worst === null || r.worst_usd < worst)) worst = r.worst_usd;
+    if (r.avg_hold_s !== null) { holdS += r.avg_hold_s * r.trades; holdN += r.trades; }
+  }
+  return { strategies: picks.length, traded, inProfit, trades, wins, net, fees, won, lost, best, worst,
+    hold: holdN ? holdS / holdN : null, invested: hasInv ? inv : null, returns: hasInv ? ret : null, first };
+}
+/** The desk's status as one view sees it: only its strategies, and their open positions, latest decisions and paper
+ *  trades. The desk's own results and stop protection count every strategy, so they are left out; its state, wallet
+ *  and limits stay. */
+function scopeStatus(s: LiveStatus, k: ScopeKey): { s: LiveStatus; info: Omit<ScopeInfo, "onMain"> } {
+  const picks = scopePicks(s.picks, k);
+  const keys = new Set(picks.map(pkey));
+  const mine = (t: { acct: string; mkt: string }) => keys.has(`${t.acct}|${t.mkt}`);
+  const g = SCOPES[k].group;
+  return {
+    s: { ...s, picks, open: s.open.filter(mine), recent: s.recent.filter(mine),
+      signals: s.signals ? s.signals.filter(mine) : s.signals, results: null, protection: null },
+    info: { key: k, of: s.picks.length, group: s.picks.filter((p) => inGroup(p, g)).length,
+      qualify: s.picks.filter((p) => inGroup(p, g) && qualifies(p)).length,
+      recentOf: s.recent.length, signalsOf: s.signals?.length ?? 0 },
+  };
+}
 /** R with its sign, the page's minus: "+0.12R". */
 const sr = (v: number | null | undefined, d = 2) =>
   (v === null || v === undefined ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}R`);
@@ -764,7 +851,7 @@ const notCopied = (x: Signal) => ["before", "off", "missed"].includes(x.desk.sta
 /** What the page shows, given the desk's status: no state of its own beyond its props (and the trade-log filter). */
 export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, saved, ask, pendingRisk, busy, msg, onToggle,
   onShadow, onFlatten, onRisk, onSubmitPin, onCancel, onForgetPin, intro, onPick, pickBusy = null, pendingPick = null, pickMsg = null, notes = null, onNote, noteBusy = null,
-  noteMax = 1000 }: {
+  noteMax = 1000, scope = null }: {
   s: LiveStatus; now: number; pin: string; setPin: (v: string) => void; remember: boolean; setRemember: (v: boolean) => void;
   saved: boolean; ask: Ask; pendingRisk: number | "min" | null; busy: string | null; msg: string | null; onToggle: () => void;
   onShadow: () => void; onFlatten: () => void; onRisk: (r: number | "min") => void; onSubmitPin: () => void; onCancel: () => void;
@@ -775,6 +862,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   // each strategy's own note (24 Nov): null on a server without the notes routes, and then no note control is shown
   notes?: Record<string, Note> | null; onNote?: (p: Pick, text: string) => Promise<boolean>; noteBusy?: string | null;
   noteMax?: number;
+  // a view of the gold desk (29 Nov, evening): s then holds only its strategies and their trades; null = the whole desk
+  scope?: ScopeInfo | null;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const isLive = s.mode === "live";
@@ -868,10 +957,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   // 27 Nov 2026: capital invested, returns and the % on it, once the server sends them (an older one: no such columns)
   const hasInv = s.results?.invested_usd !== undefined || s.picks.some((p) => p.results?.invested_usd !== undefined);
   const fxNow = s.usd_inr?.rate ?? null;
-  // in rank order when the server ranks them (23 Nov); the app-wide sorter can re-sort by any column
+  // a view of the gold desk (29 Nov, evening): its results added up, and a best-performers view keeps its own order
+  const sc = scope ? SCOPES[scope.key] : null;
+  const sum = scope ? scopeSum(s.picks) : null;
+  const provenN = s.picks.filter((p) => p.rank?.tier === "proven").length;
+  // in rank order when the server ranks them (23 Nov), a best-performers view by real profit (29 Nov); the app-wide
+  // sorter can re-sort by any column
   const picksShown = picksN.filter((p) => pf === "all" ? true : pf === "inTrade" ? inTrade(p)
     : pf === "real" ? (p.live?.trades ?? 0) + (p.live?.open ?? 0) > 0 : pf === "off" ? isOff(p) : !inTrade(p))
-    .slice().sort((a, b) => (a.rank?.pos ?? 1e9) - (b.rank?.pos ?? 1e9));
+    .slice().sort(sc?.best ? byNet : (a, b) => (a.rank?.pos ?? 1e9) - (b.rank?.pos ?? 1e9));
   const sig = s.signals ?? [];
   const sOpts = optsOf(sig);
   const sigN = sm ? sig.filter((x) => sm(x.acct)) : sig;
@@ -901,7 +995,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           : `The size is the one chosen for this: ${sizeText} and a ${usd(L.daily_stop_usd)} daily loss stop.`}
       </div>
 
-      <section className={`ld-card ld-status ${m.cls}`} aria-label="Desk status and controls">
+      <section className={`ld-card ld-status ${m.cls}`} aria-label={scope ? "The gold desk's state" : "Desk status and controls"}>
         <div className="ld-status-top">
           <div className="ld-head">
             <span className={`ld-mode ${m.cls}`}>{m.label}</span>
@@ -922,6 +1016,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         ) : null}
 
         <div className="ld-ctl">
+          {scope && (
+            // a view (29 Nov, evening): the desk's own switch, trade size and Flatten act on every strategy of the desk,
+            // so they stay on its own tab; each strategy's own switch, lots and note work here as there
+            <div className="ld-scope" role="note">
+              <span>{`This tab shows ${s.picks.length} of the gold desk's ${scope.of} strategies. They trade on the gold desk itself, so its Live trading switch, trade size and Flatten act on all ${scope.of} at once: those stay on the Gold desk strategies tab. Each strategy's own Trading switch, Lots and Note below work here exactly as there.`}</span>
+              {scope.onMain ? <button type="button" className="ld-btn" onClick={scope.onMain}>Open the Gold desk strategies tab</button> : null}
+            </div>
+          )}
+          {!scope && (
           <div className="ld-switch-row">
             <button type="button" role="switch" aria-checked={isLive} aria-label="Live trading"
               className={`ld-switch${isLive ? " on" : ""}`} disabled={!!busy || (!isLive && (!s.keys || (pinNeeded && !s.pin_set)))} onClick={onToggle}>
@@ -936,7 +1039,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               </span>
             </div>
           </div>
-          {risks.length > 0 && (
+          )}
+          {risks.length > 0 && !scope && (
             <div className="ld-risk-row">
               <span className="ld-risk-k" id={`ld-risk-k-${s.desk ?? "desk"}`}>Trade size</span>
               <div className="ld-seg" role="radiogroup" aria-labelledby={`ld-risk-k-${s.desk ?? "desk"}`}>
@@ -976,6 +1080,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               <button className="ld-btn" disabled={!!busy} onClick={onCancel}>Cancel</button>
             </div>
           )}
+          {!scope && (
           <div className="ld-ctl-row ld-more">
             <button className="ld-btn" disabled={!!busy || isLive} onClick={onShadow} title={isLive ? "Switch live trading OFF first" : undefined}>
               {s.mode === "shadow" ? "Stop the shadow test" : "Test without orders (shadow)"}
@@ -985,23 +1090,34 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             </button>
             {saved && pinNeeded && <button className="ld-btn" disabled={!!busy} onClick={onForgetPin}>Forget the PIN saved on this device</button>}
           </div>
-          {(!s.keys || (pinNeeded && !s.pin_set)) && <p className="ld-dim">Delta API keys or the owner PIN are not on the server yet, so the switch cannot turn ON. The setup script sets both and keeps them off the repository.</p>}
+          )}
+          {!scope && (!s.keys || (pinNeeded && !s.pin_set)) && <p className="ld-dim">Delta API keys or the owner PIN are not on the server yet, so the switch cannot turn ON. The setup script sets both and keeps them off the repository.</p>}
           {msg && <p className="ld-msg" role="status">{msg}</p>}
         </div>
       </section>
 
       <div className="ld-tiles">
+        {!scope && (
         <div className="ld-tile">
           <span className="ld-k">Today, real money (IST)</span>
           <span className={`ld-v ${tone(s.today.live)}`}>{usd(s.today.live, true)}</span>
           <span className="ld-bar" aria-hidden="true"><span style={{ width: `${dayUsed}%` }} className={dayUsed >= 75 ? "hot" : ""} /></span>
           <span className="ld-s">{noDayStop ? "no daily loss stop: every signal is copied" : dayLeft > 0 ? `${usd(dayLeft)} left before the ${usd(L.daily_stop_usd)} daily stop` : "daily stop reached: no new trade today"}</span>
         </div>
+        )}
+        {sum ? (
+          <div className="ld-tile">
+            <span className="ld-k">Their real trades</span>
+            <span className={`ld-v ${sum.trades ? tone(sum.net) : ""}`}>{sum.trades ? usd(sum.net, true) : "—"}</span>
+            <span className="ld-s">{`${sum.trades} closed · ${sum.trades ? Math.round((100 * sum.wins) / sum.trades) : 0}% won · fees ${usd(sum.fees)}`}</span>
+          </div>
+        ) : (
         <div className="ld-tile">
           <span className="ld-k">All real trades</span>
           <span className={`ld-v ${tone(live.pnl_usd)}`}>{usd(live.pnl_usd, true)}</span>
           <span className="ld-s">{`${live.trades} closed · ${live.trades ? Math.round((100 * live.wins) / live.trades) : 0}% won · fees ${usd(live.fees_usd)}`}</span>
         </div>
+        )}
         <div className="ld-tile">
           <span className="ld-k">Open now</span>
           <span className={`ld-v ${s.open.length ? tone(openPnl) : ""}`}>{s.open.length ? usd(openPnl, true) : "0"}</span>
@@ -1015,17 +1131,25 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               : "the paper desk could not be read just now"}</span>
           </div>
         )}
+        {sum ? (
+          <div className="ld-tile">
+            <span className="ld-k">In profit</span>
+            <span className="ld-v">{`${sum.inProfit} / ${sum.traded}`}</span>
+            <span className="ld-s">{`of these ${sum.strategies === 1 ? "strategy" : "strategies"} with a closed real trade, after Delta's fees`}</span>
+          </div>
+        ) : (
         <div className="ld-tile">
           <span className="ld-k">Signals not taken</span>
           <span className="ld-v">{live.skipped}</span>
           <span className="ld-s">{`${L.follow_all ? (counts.before ? `all time · of the last ${counts.all} decisions, ${counts.before} were paper trades from before their strategy joined (never copyable) and ${counts.skipped} real skips` : "skipped: closed on paper first, too big or no balance") : "skipped as late, drifted or too big"}${live.errors ? ` · ${live.errors} error${live.errors === 1 ? "" : "s"}` : ""}`}</span>
         </div>
+        )}
         <div className="ld-tile">
           <span className="ld-k">Delta wallet</span>
           <span className="ld-v">{s.wallet ? usd(s.wallet.balance) : "—"}</span>
           <span className="ld-s">{s.wallet ? `${usd(s.wallet.available)} free · read ${ago(s.wallet_at, now)}` : "read when the desk goes live"}</span>
         </div>
-        {showShadow && (
+        {showShadow && !scope && (
           <div className="ld-tile">
             <span className="ld-k">Shadow (no orders)</span>
             <span className={`ld-v ${tone(s.totals.shadow.pnl_usd)}`}>{usd(s.totals.shadow.pnl_usd, true)}</span>
@@ -1057,10 +1181,34 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </section>
       )}
 
+      {sum && sum.trades > 0 && (
+        // a view's results (29 Nov, evening): each of its strategies' own results added up, only the figures that add up
+        <section className="ld-card ld-res" aria-label="These strategies' results, real money">
+          <div className="ld-res-head">
+            <b>{`Results of these ${sum.strategies} ${sum.strategies === 1 ? "strategy" : "strategies"}, real money`}</b>
+            <span>{`${sum.trades} closed trades since ${dateText(sum.first)} · each strategy's own results added up`}</span>
+          </div>
+          <dl className="ld-res-grid">
+            <div><dt>Strategies</dt><dd>{sum.strategies}</dd><dd className="ld-res-s">{`${sum.traded} with a closed real trade · ${sum.inProfit} in profit`}</dd></div>
+            <div><dt>Net P&amp;L</dt><dd className={tone(sum.net)}>{usd(sum.net, true)}</dd><dd className="ld-res-s">{`closed trades · fees ${usd(sum.fees)}`}</dd></div>
+            {sum.invested !== null && sum.invested > 0 && (
+              <div><dt>Return % on capital</dt><dd className={tone(sum.returns)}>{spct((100 * (sum.returns ?? 0)) / sum.invested)}</dd>
+                <dd className="ld-res-s">{`${usd(sum.returns, true)} on ${usd(sum.invested)} of margin, closed and open trades`}</dd></div>
+            )}
+            <div><dt>Avg a trade</dt><dd className={tone(sum.net)}>{usd(sum.net / sum.trades, true)}</dd><dd className="ld-res-s">after Delta&apos;s fees</dd></div>
+            <div><dt>Win rate</dt><dd>{`${((100 * sum.wins) / sum.trades).toFixed(1)}%`}</dd><dd className="ld-res-s">{`${sum.wins} of ${sum.trades} won`}</dd></div>
+            <div><dt>Profit factor</dt><dd>{sum.lost > 0 ? num(sum.won / sum.lost) : "—"}</dd><dd className="ld-res-s">{sum.lost > 0 ? `won ${usd(sum.won)} · lost ${usd(sum.lost)}` : "no losing trade yet"}</dd></div>
+            <div><dt>Best / worst trade</dt><dd>{`${usd(sum.best, true)} / ${usd(sum.worst, true)}`}</dd><dd className="ld-res-s">{`average hold ${holdText(sum.hold)}`}</dd></div>
+            <div><dt>Open now</dt><dd className={s.open.length ? tone(openPnl) : ""}>{s.open.length ? usd(openPnl, true) : "0"}</dd><dd className="ld-res-s">{s.open.length ? `${plural(s.open.length, "trade")}, not in the results yet` : "no trade open"}</dd></div>
+          </dl>
+          <p className="ld-res-note">Trading days, the return on peak margin, the t-stat, green days and the drawdown need the timing of every trade, which the server counts for the whole desk only: they are on the Gold desk strategies tab. Each strategy&apos;s own are in the table below.</p>
+        </section>
+      )}
+
       {(s.desk === "premium_gold" || s.desk === "premium_btc") && <SizePanel s={s} onPick={canPick ? onPick : undefined} busy={!!busy || !!pickBusy} />}
 
       <h4 className="ld-h ld-h-row">
-        <span>{`The ${s.picks.length} strategies, real-money results`}</span>
+        <span>{`The ${s.picks.length} ${sc ? sc.title : "strategies"}, real-money results`}</span>
         {(hasPaper || s.picks.length > 1 || pName) && (
           <span className="ld-filters" role="group" aria-label="Show strategies">
             {(s.picks.length > 1 || pName) && <StratFilter label="Filter the strategies by name" value={pName} onChange={setPName}
@@ -1073,6 +1221,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           </span>
         )}
       </h4>
+      {scope && sc?.best && (
+        <p className="ld-best-rule" role="note">
+          {`Best performers = in profit on real money after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades: the ${BEST_TOP} with the most profit, best first. ${scope.qualify} of the ${scope.group} ${GROUP_NAME[sc.group]} qualify now${scope.qualify > BEST_TOP ? `; the other ${scope.qualify - BEST_TOP} are on the ${SCOPES[sc.group].label} tab` : ""}. The list changes as their trades close. `}
+          {rank2 ? (provenN ? `${provenN} of them ${provenN === 1 ? "is" : "are"} Proven after the luck check.`
+            : "None of them is proven after the luck check: a short record can put a strategy here by luck.")
+            : "A short record can put a strategy here by luck."}
+        </p>
+      )}
       {pickMsg && <div className="ld-note ld-pickmsg" role="status">{pickMsg}</div>}
       {rank2 && (
         <div className="ld-tiers" role="note" aria-label="Strategies by tier">
@@ -1272,8 +1428,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             })}
           </tbody>
         </table>
-        {!picksShown.length && <p className="ld-dim ld-pad">{!pName ? "None of these strategies is in this state right now."
+        {!picksShown.length && <p className="ld-dim ld-pad">{!pName ? (sc?.best && !s.picks.length
+          ? `None of the ${GROUP_NAME[sc.group]} has ${BEST_MIN_TRADES} or more closed real trades and a profit yet.`
+          : "None of these strategies is in this state right now.")
           : picksN.length ? (isSearch(pName) ? `None of the ${who(pName)} is in this state right now.` : `${pName} is not in this state right now.`)
+          : scope ? (isSearch(pName) ? `No strategy on this tab matches “${pName.slice(1)}”.` : `${pName} is not one of this tab's strategies.`)
           : isSearch(pName) ? `No strategy on this desk matches “${pName.slice(1)}”.` : `${pName} is no longer one of this desk's strategies.`}</p>}
         <p className="ld-foot">
           Real money only, closed trades, after Delta&apos;s fees. Return % = net P&amp;L ÷ the most margin the strategy held at
@@ -1327,7 +1486,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       {s.signals !== undefined && (
         <>
           <h4 className="ld-h ld-h-row">
-            <span>The strategies&apos; paper trades, newest first, and what this desk did</span>
+            <span>{`The strategies' paper trades, newest first, and what this desk did${scope ? ` (theirs among the desk's latest ${scope.signalsOf})` : ""}`}</span>
             {s.signals ? (
               <span className="ld-filters" role="group" aria-label="Show paper trades">
                 {(sOpts.length > 1 || sName) && <StratFilter label="Filter the paper trades by strategy" value={sName}
@@ -1375,7 +1534,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             </div>
           ) : <p className="ld-dim ld-empty">{sName ? (sigN.length ? `None of the latest paper trades of ${who(sName)} is of this kind.`
             : `No paper trade of ${who(sName)} among the latest ${sig.length}.`)
-            : sig.length ? "Nothing of this kind in the latest paper trades." : "No paper trade from these strategies yet."}</p>}
+            : sig.length ? "Nothing of this kind in the latest paper trades."
+            : scope ? `None of the gold desk's latest ${scope.signalsOf} paper trades is from these strategies: the desk lists only its latest ${scope.signalsOf}.`
+            : "No paper trade from these strategies yet."}</p>}
         </>
       )}
 
@@ -1465,7 +1626,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       )}
 
       <h4 className="ld-h ld-h-row">
-        <span>Real-money decisions, newest first</span>
+        <span>{`Real-money decisions, newest first${scope ? ` (theirs among the desk's latest ${scope.recentOf})` : ""}`}</span>
         <span className="ld-filters" role="group" aria-label="Show">
           {(dOpts.length > 1 || dName) && <StratFilter label="Filter the decisions by strategy" value={dName}
             onChange={setDName} opts={dOpts} descOf={descOf} hayOf={hayOf} />}
@@ -1508,7 +1669,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </div>
       ) : <p className="ld-dim ld-empty">{dName ? (recentN.length ? `None of the latest decisions of ${who(dName)} is of this kind.`
         : `No decision of ${who(dName)} among the latest ${s.recent.length}.`)
-        : s.recent.length ? "Nothing of this kind in the latest decisions." : "No signal from these strategies yet."}</p>}
+        : s.recent.length ? "Nothing of this kind in the latest decisions."
+        : scope ? `None of the gold desk's latest ${scope.recentOf} decisions is from these strategies: the desk lists only its latest ${scope.recentOf}. Each strategy's own results are in the table above.`
+        : "No signal from these strategies yet."}</p>}
 
       <details className="ld-card ld-more-info">
         <summary>How this desk works, and its limits</summary>
@@ -1649,6 +1812,13 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld .ld-table tbody tr.ld-row-on:hover td { background: var(--brand-dim); }
         .ld .ld-chip-src { background: var(--warn-dim); border-color: var(--warn-border); color: var(--text-secondary); }
         .ld .ld-pad { padding: 12px 14px; }
+        /* 29 Nov 2026 (evening): a view of the gold desk - its note in place of the desk's switch, its results' note
+           and the best performers' rule */
+        .ld .ld-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 12.5px; line-height: 1.5;
+                        color: var(--text-secondary); }
+        .ld .ld-scope > span { flex: 1 1 320px; min-width: 0; }
+        .ld .ld-res-note { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); }
+        .ld .ld-best-rule { margin: 0 0 8px; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
         .ld .ld-res { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
         .ld .ld-res-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
         .ld .ld-res-head b { font-size: 14px; font-weight: 800; color: var(--text); }
@@ -1850,7 +2020,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   );
 }
 
-export default function LiveDelta({ desk = "gold", intro }: { desk?: "gold" | "crypto" | "premium_gold" | "premium_btc"; intro?: ReactNode }) {
+export default function LiveDelta({ desk = "gold", intro, scope = null, onMain }: {
+  desk?: "gold" | "crypto" | "premium_gold" | "premium_btc"; intro?: ReactNode;
+  // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
+  // strategies only; onMain opens the desk's own tab
+  scope?: ScopeKey | null; onMain?: () => void }) {
   // the gold desk keeps the original routes (they work on every server build); other desks use /live/desk/{desk}
   const base = desk === "gold" ? "/api/premium-paper/live" : `/api/premium-paper/live/desk/${desk}`;
   const [s, setS] = useState<LiveStatus | null>(null);
@@ -2054,6 +2228,9 @@ export default function LiveDelta({ desk = "gold", intro }: { desk?: "gold" | "c
   };
   const onCancel = () => { setAsk(null); setPendingRisk(null); setPendingPick(null); if (!saved) setPin(""); };
   const onForgetPin = () => { forget(); setMsg("The PIN saved on this device is forgotten."); };
+  // a view (29 Nov, evening): only its strategies and their trades are shown; every request above still uses the whole
+  // desk's status (s)
+  const scoped = useMemo(() => (s && scope ? scopeStatus(s, scope) : null), [s, scope]);
 
   if (err && !s) {
     return (
@@ -2065,9 +2242,10 @@ export default function LiveDelta({ desk = "gold", intro }: { desk?: "gold" | "c
   }
   if (!s) return <div style={{ fontSize: 13, color: "var(--text-muted)" }}>Loading the Delta desk…</div>;
   if (!s.configured_db) return <div style={{ fontSize: 13, color: "var(--loss)" }}>The paper desk&apos;s database is not configured on this server.</div>;
-  return <LiveDeltaView s={s} now={now} pin={pin} setPin={setPin} remember={remember} setRemember={setRemember} saved={saved} ask={ask}
+  return <LiveDeltaView s={scoped ? scoped.s : s} now={now} pin={pin} setPin={setPin} remember={remember} setRemember={setRemember} saved={saved} ask={ask}
     pendingRisk={pendingRisk} busy={busy} msg={msg} onToggle={onToggle} onShadow={onShadow} onFlatten={onFlatten} onRisk={onRisk}
     onSubmitPin={onSubmitPin} onCancel={onCancel} onForgetPin={onForgetPin} intro={intro}
     onPick={onPick} pickBusy={pickBusy} pendingPick={pendingPick} pickMsg={pickMsg}
-    notes={notes} onNote={onNote} noteBusy={noteBusy} noteMax={noteMax} />;
+    notes={notes} onNote={onNote} noteBusy={noteBusy} noteMax={noteMax}
+    scope={scoped ? { ...scoped.info, onMain } : null} />;
 }
