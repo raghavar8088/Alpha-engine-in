@@ -42,6 +42,9 @@ THE PICKS ARE FROZEN as they stood at each book's picked_at (PICKED_AT unless th
 they are not re-picked as the boards move. Never re-pick them without the owner: a changed roster is a
 new book.
 
+READY TO LIVE STRATEGIES (29 Nov 2026). ready50k: ten strategies from two desks - four from the NIFTY 50 tournament,
+six from the Strategy Factory tab - each with its own Rs 50,000, every pick copied from its own desk (_load_ready).
+
 MORE STRATEGY FACTORY ACCOUNTS (17 Nov 2026). The owner asked, on the same tab, for:
   sfb1_5_2L ... sfb46_50_10L   the tab's Rank in ten bands of five (1-5, 6-10 ... 46-50), each band in a
                                Rs 2 lakh and a Rs 10 lakh account (20 accounts). ONE shared account per band,
@@ -228,6 +231,7 @@ class Book:
     caveat: tuple[str, str] = ("Picked on a short, lucky-prone record, and none is validated.",   # (headline, body)
                                "This account is the out-of-sample test of whether they keep earning.")
     group: str = ""           # accounts the page shows together ("sf-bands"); "" = its own tab
+    picked_from: tuple[tuple[str, str], ...] = ()   # (strategy key, its record where it was picked) - ready50k
 
     @property
     def picks(self) -> tuple[t10.Pick, ...]:
@@ -523,6 +527,108 @@ def _sf_more_books() -> dict[str, Book]:
 
 
 BOOKS.update(_sf_more_books())
+
+
+# -- READY TO LIVE STRATEGIES · Rs 50k EACH (29 Nov 2026) ------------------------------------------
+# The owner asked for one more main tab on Index Option Buying, "Ready to Live Strategies", with a paper account that
+# gives each of these ten Rs 50,000 and trades them on the real market data as the module's own trades happen. They
+# are the leading rows of this page's paper accounts on the owner's screenshots of 29 Nov 2026: four NIFTY 50
+# tournament strategies (the Top 10 Paper Trade accounts) and six Strategy Factory tab strategies (Top 10 Performing
+# and the Rank-band accounts). Two desks, so each pick is copied from its own one: the tournament's trades of the four
+# (prelive_positions / prelive_trades, at its real-money ask/bid) and the tab's trades of the six (factory_desk_positions).
+# Each strategy has its own Rs 50,000, one position at a time, whole lots up to its free cash. Never re-pick them
+# without the owner: a changed roster is a new book.
+
+READY_PICKED_AT = "2026-11-29T22:30:00+05:30"   # the source accounts' leaderboards, read after the 27 Nov close
+_READY_TOURNAMENT = frozenset({"intra_ha_reversal@15m", "intra_adx_di@15m", "intra_orb30@15m", "it_fake_breakout@15m"})
+
+
+async def _load_ready(since: datetime, keys: set, pointed: list) -> list[dict]:
+    """Each pick from its own desk. A tournament parent's id is "key|entry time" and a Factory tab one's is twelve hex
+    digits, so an open copy's parent is looked up on the desk it came from."""
+    tk = {k for k in keys if k in _READY_TOURNAMENT}
+    fk = set(keys) - tk
+    out: list[dict] = []
+    if tk:
+        out += await t10._load_prelive(since, tk, [x for x in pointed if "|" in x])
+    if fk:
+        out += await _load_factory(since, fk, [x for x in pointed if "|" not in x])
+    return out
+
+
+# (key, its number in this list, no Rank score, closed trades and net P&L in the account it was picked from first, no
+# bp figure, name) - each record read at READY_PICKED_AT from the account on the owner's screenshot.
+_READY_PICKS = t10._picks([
+    ("intra_ha_reversal@15m", 1, None, 14, None, "intra_ha_reversal · 15m", 382594.66),
+    ("intra_adx_di@15m", 2, None, 25, None, "intra_adx_di · 15m", 374806.91),
+    ("intra_orb30@15m", 3, None, 34, None, "intra_orb30 · 15m", 301533.77),
+    ("it_fake_breakout@15m", 4, None, 16, None, "it_fake_breakout · 15m", 254913.79),
+    ("SF0107", 5, None, 7, None, "Engulfing Candle · 15m", 1948277.65),
+    ("SF0329", 6, None, 8, None, "Trend Pullback to EMA · 15m", 961623.82),
+    ("SF0473", 7, None, 4, None, "Pullback + EMA + RSI + VWAP · 15m", 82279.49),
+    ("SF0400", 8, None, 6, None, "MACD Histogram Turn · 5m", 39930.52),
+    ("SF0369", 9, None, 6, None, "RSI Trend Regime (40/60) · 15m", 74404.88),
+    ("SF0182", 10, None, 4, None, "Three Soldiers / Crows · 1h", 73177.53),
+])
+_READY_FROM = (
+    ("intra_ha_reversal@15m", "Top 10 Paper Trade · ₹10 lakh: 14 trades, +₹3,82,595 (+38.3% of the book); "
+                              "₹2 lakh: +₹74,360 (+37.2%)"),
+    ("intra_adx_di@15m", "Top 10 Paper Trade · ₹10 lakh: 25 trades, +₹3,74,807 (+37.5% of the book); "
+                         "₹2 lakh: 24 trades, +₹48,499 (+24.2%)"),
+    ("intra_orb30@15m", "Top 10 Paper Trade · ₹10 lakh: 34 trades, +₹3,01,534 (+30.2% of the book); "
+                        "₹2 lakh: +₹52,392 (+26.2%)"),
+    ("it_fake_breakout@15m", "Top 10 Paper Trade · ₹10 lakh: 16 trades, +₹2,54,914 (+25.5% of the book); "
+                             "₹2 lakh: +₹54,518 (+27.3%)"),
+    ("SF0107", "Top 10 Performing · ₹10 lakh each: 7 trades, +₹19,48,278 (+194.8%); "
+               "Factory Rank 1-5 · ₹2 lakh: 3 trades, −₹3,134"),
+    ("SF0329", "Top 10 Performing · ₹10 lakh each: 8 trades, +₹9,61,624 (+96.2%); "
+               "Factory Rank 1-5 · ₹2 lakh: 5 trades, +₹80,759 (+40.4% of the book)"),
+    ("SF0473", "Factory Rank 11-15 · ₹2 lakh: 4 trades, +₹82,279 (+41.1% of the book); "
+               "Top 10 Performing · ₹10 lakh each: 8 trades, +₹2,04,523 (+20.5%)"),
+    ("SF0400", "Factory Rank 1-5 · ₹2 lakh: 6 trades, +₹39,931 (+20.0% of the book); "
+               "Top 10 Performing · ₹10 lakh each: 12 trades, −₹3,94,953 (−39.5%)"),
+    ("SF0369", "Factory Rank 36-40 · ₹2 lakh: 6 trades, +₹74,405 (+37.2% of the book)"),
+    ("SF0182", "Factory Rank 41-45 · ₹2 lakh: 4 trades, +₹73,178 (+36.6% of the book)"),
+)
+_READY_NOTES = (
+    "Two desks, one account each. intra_ha_reversal, intra_adx_di, intra_orb30 and it_fake_breakout are the NIFTY 50 "
+    "tournament's, priced as its Top 10 accounts are: bought at the ask, sold at the bid (the tournament's real-money "
+    "estimate), not at the option's last traded price. The other six are the Strategy Factory tab's: its ATM option "
+    "bought at the ask and sold at the bid from Angel's quote, as the tab books them.",
+    "Both desks buy 1 lot a signal. These accounts buy whole lots up to the strategy's free cash: at the ₹2,300-18,000 "
+    "a lot these ten have paid since 27 Oct (a NIFTY lot is 65), that is 2 to 21 lots, priced at the desk's own 1-lot "
+    "fill. An option above about ₹769 cannot buy one lot within ₹50,000 and is skipped (price above the cap). "
+    "Angel's ₹20 an order is a bigger share of a position this size than in the ₹10 lakh accounts.",
+    "Almost the whole ₹50,000 rides on each trade: a stop that sells at half the premium paid takes about half of that "
+    "strategy's money, and its next position is smaller.",
+    "Trend Pullback to EMA · 15m and Pullback + EMA + RSI + VWAP · 15m took 6 of their 8 trades together in the Top 10 "
+    "Performing account, so these two accounts often hold the same option at the same time.",
+    "Started empty on its first cycle after the server was updated: nothing the desks did earlier is copied. "
+    "\"Picked from\" is each strategy's record in the accounts it was chosen from.",
+)
+_READY_DESK = t10.Desk(
+    key="ready:index-buying", label="Index Option Buying · NIFTY 50 tournament and Strategy Factory tab",
+    route="/prelive?index=ready",
+    instrument="ATM NIFTY options bought, a CE on a BUY signal and a PE on a SELL: the NIFTY 50 tournament's own "
+               "trades of its four strategies and the Strategy Factory tab's of its six",
+    cost_basis="the premium paid at the ask (premium x lot size a lot)",
+    board="the leading rows of this page's paper accounts on 29 Nov 2026: the Top 10 Paper Trade accounts (tournament) "
+          "and the Top 10 Performing and Rank-band accounts (Strategy Factory)",
+    picks=_READY_PICKS, load=_load_ready, pnl=t10._bought_option_pnl, mark=t10._bought_option_mark, max_open=1,
+    notes=_READY_NOTES,
+)
+BOOKS["ready50k"] = Book(
+    key="ready50k", label="Ready to Live Strategies · ₹50k each", desk=_READY_DESK,
+    capital=50000.0, slots=1, per_strategy=True, picked_at=READY_PICKED_AT, source="the two desks",
+    caveat=("Chosen from the best rows of other paper accounts, and none is validated.",
+            "Each led on 4 to 34 trades, and one strategy can look very different by account: Engulfing Candle · 15m "
+            "made +194.8% in Top 10 Performing but lost in Rank 1-5, and MACD Histogram Turn · 5m made +20% of the Rank "
+            "1-5 account but lost 39.5% in Top 10 Performing. This account is the forward test of whether they keep "
+            "earning, before any real money."),
+    picked_from=_READY_FROM,
+    pick_rule="the ten chosen on 29 Nov 2026 from the leading rows of this page's paper accounts - four NIFTY 50 "
+              "tournament strategies from the Top 10 Paper Trade accounts and six Strategy Factory strategies from the "
+              "Top 10 Performing and Rank-band accounts")
 BOOK_KEYS = list(BOOKS)
 BOOK_LABEL = {k: b.label for k, b in BOOKS.items()}
 
@@ -841,6 +947,7 @@ async def leaderboard(book: str) -> list[dict]:
     async for s in SCORES.find({"book": b.key}, {"key": 1, "skipped": 1}):
         sk[s["key"]] = {k: int((s.get("skipped") or {}).get(k, 0)) for k in SKIP_REASONS}
     base = b.capital if b.per_strategy else b.total_capital
+    picked_from = dict(b.picked_from)
     rows = []
     for p in b.picks:
         x = rec[p.key]
@@ -848,7 +955,7 @@ async def leaderboard(book: str) -> list[dict]:
         rows.append({
             "key": p.key, "strategy_id": p.key, "name": p.name,
             "picked_rank": p.rank, "picked_score": p.score, "picked_trades": p.trades,
-            "picked_bp": p.bp, "picked_net_pnl": p.net,
+            "picked_bp": p.bp, "picked_net_pnl": p.net, "picked_from": picked_from.get(p.key),
             "trades": x["trades"], "wins": x["wins"],
             "win_rate": round(x["wins"] / x["trades"], 4) if x["trades"] else 0.0,
             "net_pnl": round(x["net"], 2), "gross_pnl": round(x["gross"], 2), "fees": round(x["fees"], 2),
@@ -878,7 +985,8 @@ def books() -> list[dict]:
              "desk": b.desk.key, "pick_rule": b.pick_rule, "picked_at": b.picked_at, "group": b.group or None,
              "strategies": len(b.picks),
              "picks": [{"key": p.key, "rank": p.rank, "score": p.score, "trades": p.trades, "bp": p.bp,
-                        "name": p.name, "net": p.net} for p in b.picks] if len(b.picks) <= 50 else None}
+                        "name": p.name, "net": p.net, "from": dict(b.picked_from).get(p.key)}
+                       for p in b.picks] if len(b.picks) <= 50 else None}
             for b in BOOKS.values()]
 
 

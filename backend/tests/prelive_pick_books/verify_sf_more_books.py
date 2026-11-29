@@ -105,8 +105,8 @@ def roster():
     check("roster: the board's top 5 as read at 20:35 IST", [r[0] for r in SF546[:5]]
           == ["SF0107", "SF0327", "SF0400", "SF0329", "SF0471"])
 
-    check("22 new books: 20 bands then the two all-546 books, after the six earlier ones",
-          pb.BOOK_KEYS[6:] == BANDS + list(ALL) and len(pb.BOOKS) == 28, str(pb.BOOK_KEYS[6:9]))
+    check("22 new books: 20 bands then the two all-546 books, after the six earlier ones (ready50k, 29 Nov, follows)",
+          pb.BOOK_KEYS[6:28] == BANDS + list(ALL) and len(pb.BOOKS) >= 28, str(pb.BOOK_KEYS[6:9]))
     ok = True
     for lo in range(1, 51, 5):
         for s, cap in (("2L", 200_000), ("10L", 1_000_000)):
@@ -151,7 +151,7 @@ async def copies():
     ])
     out = await pb.sync(entries=True)
     check("first pass: every book ran, no account failed",
-          len(out) == 28 and all("error" not in v and not v["errors"] for v in out.values()), str(out)[:300])
+          len(out) == len(pb.BOOKS) and all("error" not in v and not v["errors"] for v in out.values()), str(out)[:300])
     check("all-546: one pass touches only the accounts with work (6 of 546), not all of them",
           out["sf_all_2L"]["accounts"] == 546 and out["sf_all_2L"]["active"] == 6, str(out["sf_all_2L"]))
     out2 = await pb.sync(entries=True)
@@ -206,8 +206,9 @@ async def copies():
     await pb.sync(entries=True)
     closed = {r["book"]: r async for r in pb.POSITIONS.find({"parent_position_id": "a1"})}
     want = {b: option_net(150.0, 170.0, closed[b]["qty"], day(NOW - timedelta(minutes=5)))[1] for b in closed}
-    check("the tab's close closes the copy in each of its books at the tab's exit (SF0107 was also #2 on 12 Nov)",
-          sorted(closed) == ["sf_all_10L", "sf_all_2L", "sf_top10", "sfb1_5_10L", "sfb1_5_2L"]
+    check("the tab's close closes the copy in each of its books at the tab's exit (SF0107 was also #2 on 12 Nov, "
+          "and is one of the Ready to Live ten since 29 Nov)",
+          sorted(closed) == ["ready50k", "sf_all_10L", "sf_all_2L", "sf_top10", "sfb1_5_10L", "sfb1_5_2L"]
           and all(r["status"] == "CLOSED" and abs(r["realized_pnl"] - want[b]) < 0.01 for b, r in closed.items()),
           str({b: (r["status"], r.get("realized_pnl"), want[b]) for b, r in closed.items()}))
     n_before = await pb.POSITIONS.count_documents({})
@@ -234,8 +235,9 @@ async def copies():
     check("accounts(sf-bands): the 20 band summaries, in band order", [x["book"] for x in acc] == BANDS)
     check("groups(): only the bands are grouped", pb.groups() == {"sf-bands": BANDS})
     books = pb.books()
-    check("books(): an all-546 book gives its count, not 546 picks", books[-1]["picks"] is None
-          and books[-1]["strategies"] == 546 and len(books[6]["picks"]) == 5)
+    b546 = next(b for b in books if b["book"] == "sf_all_10L")
+    check("books(): an all-546 book gives its count, not 546 picks", b546["picks"] is None
+          and b546["strategies"] == 546 and len(books[6]["picks"]) == 5)
 
 
 def routes():

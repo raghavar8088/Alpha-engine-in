@@ -9,7 +9,8 @@
 Books: best2L (Best Strategies of Top 10, Rs 2 lakh), sf_top10 and sf_top10_20 (the Strategy Factory tab's
 Rank 1-10 and 11-20, Rs 10 lakh each); since 17 Nov 2026 the tab's Rank bands 1-5 ... 46-50 in a Rs 2 lakh and
 a Rs 10 lakh account each (sfb1_5_2L ... sfb46_50_10L, group sf-bands) and all 546 of its strategies on Rs 2 lakh
-or Rs 10 lakh each (sf_all_2L, sf_all_10L). They copy the desks' own trades (app.services.prelive_pick_books);
+or Rs 10 lakh each (sf_all_2L, sf_all_10L); since 29 Nov 2026 ready50k (Ready to Live Strategies: four tournament
+and six Strategy Factory strategies, Rs 50,000 each). They copy the desks' own trades (app.services.prelive_pick_books);
 nothing here places an order. Paper only. The copy loop starts with this router.
 """
 

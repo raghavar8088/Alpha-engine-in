@@ -7,6 +7,8 @@
 // summary names the copied desk (source_label) and carries the book's own caveat.
 // Since 17 Nov 2026 also the Strategy Factory tab's Rank-band accounts (opened from PickBookBands) and its all-546 books
 // (₹2 lakh / ₹10 lakh for each of the 546): a roster that long lists the strategies that have traded, by default.
+// Since 29 Nov 2026 also Ready to Live Strategies (ready50k, its own main tab): ten strategies from two desks, ₹50,000
+// each; its rows say where each was picked from (picked_from), shown as a column.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "./GlassPanel";
 import ErrorBanner from "./ErrorBanner";
@@ -37,7 +39,7 @@ const px = (v: number | null | undefined) =>
 const WORDS: Record<number, string> = { 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 10: "ten" };
 const word = (n: number) => WORDS[n] ?? String(n);
 
-export default function PickBook({ book }: { book: PickBookKey }) {
+export default function PickBook({ book, refreshKey = 0 }: { book: PickBookKey; refreshKey?: number }) {
   const [summary, setSummary] = useState<PickBookSummary | null>(null);
   const [rows, setRows] = useState<PickBookRow[]>([]);
   const [posTab, setPosTab] = useState<"OPEN" | "CLOSED">("OPEN");
@@ -66,14 +68,15 @@ export default function PickBook({ book }: { book: PickBookKey }) {
     load();
     const id = setInterval(load, REFRESH_MS);
     return () => clearInterval(id);
-  }, [load]);
+  }, [load, refreshKey]);
 
   const label = summary?.label ?? PICK_BOOKS.find((b) => b.key === book)?.label ?? "Paper account";
   const band = book.startsWith("sfb");                             // a Rank band of five: one account, five slots
   const shared = book === "best2L" || book === "premium50k" || band;  // one account for its picks
   const perStrategy = summary?.per_strategy ?? !shared;
   const n = summary?.strategies ?? (band ? 5 : shared ? 2 : book.startsWith("sf_all") ? 546 : 10);
-  const each = summary?.per_strategy_capital ?? (book.endsWith("_2L") || book === "bn2L" ? 200000 : 1000000);
+  const each = summary?.per_strategy_capital
+    ?? (book === "ready50k" ? 50000 : book.endsWith("_2L") || book === "bn2L" ? 200000 : 1000000);
   const long = n > 50;                                             // the all-546 books
   // An older backend answers an unknown book with the first one (best2L): never show those numbers here.
   const notOnServer = summary !== null && summary.book !== book;
@@ -83,6 +86,9 @@ export default function PickBook({ book }: { book: PickBookKey }) {
     return xs;
   }, [rows, long, tradedOnly, order]);
   const src = summary?.source_label ?? "the tab";       // the desk this account copies, as the page names it
+  const many = src.endsWith("s");                       // "the two desks" (ready50k)
+  const srcs = many ? `${src}’` : `${src}’s`;
+  const fromCol = rows.some((r) => r.picked_from);      // ready50k: where each strategy was picked from
   const net = (summary?.realized_pnl ?? 0) + (summary?.unrealized_pnl ?? 0);
   const sk = summary?.skipped ?? {};
   const skippedTotal = Object.values(sk).reduce((a, b) => a + b, 0);
@@ -120,7 +126,7 @@ export default function PickBook({ book }: { book: PickBookKey }) {
           <p>
             <b>{label} · {summary?.module ?? "Index Option Buying"}.</b> {word(n).replace(/^./, (c) => c.toUpperCase())} strategies,
             each with its own {inr(each)} ({inr(summary?.desk_capital ?? each * n)} in all): {summary?.pick_rule ?? "a band of the tab’s Rank"},
-            picked on {pickedOn} and fixed — they are not re-picked as ranks move. It copies {src}’s own trades of those{" "}
+            picked on {pickedOn} and fixed — they are not re-picked as ranks move. It copies {srcs} own trades of those{" "}
             {word(n)}: {summary?.instrument ?? "NIFTY options bought"}.
           </p>
         ) : (
@@ -186,8 +192,11 @@ export default function PickBook({ book }: { book: PickBookKey }) {
           <table className="data-table">
             <thead>
               <tr>
-                <th title="Where it stood when this account was created: its rank (and Rank score, where it was picked by one)">Picked at</th>
+                <th title={fromCol ? "Its number in this list" : "Where it stood when this account was created: its rank (and Rank score, where it was picked by one)"}>
+                  {fromCol ? "#" : "Picked at"}
+                </th>
                 <th style={{ textAlign: "left" }}>Strategy</th>
+                {fromCol && <th style={{ textAlign: "left" }} title="Its record in the paper accounts it was chosen from, when this account was made">Picked from</th>}
                 {perStrategy && <th>Capital</th>}
                 {perStrategy && <th>Equity</th>}
                 <th title={perStrategy ? "Its net P&L, closed and open, on its own capital" : "Its net P&L, closed and open, as a share of the book"}>
@@ -204,7 +213,9 @@ export default function PickBook({ book }: { book: PickBookKey }) {
             <tbody>
               {shown.map((r) => (
                 <tr key={r.key}>
-                  <td className="rank-cell" title={r.picked_rank == null
+                  <td className="rank-cell" title={r.picked_from
+                    ? `#${r.picked_rank} in this list. Picked from ${r.picked_from}`
+                    : r.picked_rank == null
                     ? "Not ranked when picked: no closed trade on the tab yet"
                     : `#${r.picked_rank} when picked${r.picked_score != null ? `: score ${r.picked_score.toFixed(1)}` : ""}, ${r.picked_trades} trades`
                     + (r.picked_bp != null ? `, ${r.picked_bp >= 0 ? "+" : ""}${r.picked_bp.toFixed(0)} bp a trade` : "")
@@ -212,6 +223,7 @@ export default function PickBook({ book }: { book: PickBookKey }) {
                     {r.picked_rank ?? "—"}{r.picked_score != null && <span className="dim"> · {r.picked_score.toFixed(1)}</span>}
                   </td>
                   <td style={{ textAlign: "left" }}>{r.name}</td>
+                  {fromCol && <td className="from">{r.picked_from ?? "—"}</td>}
                   {perStrategy && <td>{inr(r.allocation)}</td>}
                   {perStrategy && <td>{inr(r.equity)}</td>}
                   <td className={tone(r.roi_pct)}>{r.trades || r.open_positions ? pctText(r.roi_pct, 3) : "—"}</td>
@@ -243,7 +255,7 @@ export default function PickBook({ book }: { book: PickBookKey }) {
           <div className="empty">
             {posTab === "OPEN"
               ? perStrategy
-                ? `Nothing open. A strategy’s account takes a position when ${src} opens one for it and it holds nothing.`
+                ? `Nothing open. A strategy’s account takes a position when ${many ? "its desk" : src} opens one for it and it holds nothing.`
                 : `Nothing open. The account takes a position when the desk opens one for ${n === 2 ? "either strategy" : `any of its ${word(n)}`} and a slot is free.`
               : "No closed trades yet. The account started empty and copies only trades from its start."}
           </div>
@@ -298,6 +310,7 @@ export default function PickBook({ book }: { book: PickBookKey }) {
         .note b { color: var(--text); }
         .dim { color: var(--text-faint); }
         .rank-cell { font-weight: 700; white-space: nowrap; cursor: help; }
+        .from { text-align: left; white-space: normal; min-width: 280px; max-width: 420px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); }
         .controls { display: flex; gap: 10px; align-items: center; padding-bottom: 10px; flex-wrap: wrap; }
         .toggle { background: var(--canvas-soft); border: 1px solid var(--panel-border); color: var(--text-muted); padding: 8px 13px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
         .toggle.on { background: var(--brand-dim); border-color: rgba(var(--brand-rgb), 0.35); color: var(--brand); }

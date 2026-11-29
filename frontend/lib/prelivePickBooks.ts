@@ -8,11 +8,13 @@
 //   sfb1_5_2L ... sfb46_50_10L  (17 Nov 2026) the Strategy Factory tab's Rank in bands of five (1-5 ... 46-50), each
 //                band in one ₹2 lakh and one ₹10 lakh account (five slots), shown together: fetchPickBookAccounts
 //   sf_all_2L, sf_all_10L       (17 Nov 2026) all 546 of the tab's strategies, ₹2 lakh / ₹10 lakh for each
+//   ready50k     (29 Nov 2026) Ready to Live Strategies: four NIFTY 50 tournament + six Strategy Factory strategies,
+//                ₹50,000 for each, every one copied from its own desk (its own main tab on the page)
 import { apiFetch } from "./api";
 
 export type SfBandBookKey = `sfb${number}_${number}_${"2L" | "10L"}`;
 export type PickBookKey = "best2L" | "premium50k" | "sf_top10" | "sf_top10_20" | "bn2L" | "bn10L"
-  | "sf_all_2L" | "sf_all_10L" | SfBandBookKey;
+  | "sf_all_2L" | "sf_all_10L" | "ready50k" | SfBandBookKey;
 export type PickBookGroup = "sf-bands";
 
 export const PICK_BOOKS: { key: PickBookKey; label: string }[] = [
@@ -24,6 +26,7 @@ export const PICK_BOOKS: { key: PickBookKey; label: string }[] = [
   { key: "bn10L", label: "NIFTY BANK Strategies · ₹10 lakh each" },
   { key: "sf_all_2L", label: "All 546 Factory Strategies · ₹2 lakh each" },
   { key: "sf_all_10L", label: "All 546 Factory Strategies · ₹10 lakh each" },
+  { key: "ready50k", label: "Ready to Live Strategies · ₹50k each" },
 ];
 
 export interface PickBookSummary {
@@ -80,6 +83,7 @@ export interface PickBookRow {
   picked_trades: number;
   picked_bp: number | null;
   picked_net_pnl: number | null;
+  picked_from?: string | null; // ready50k (29 Nov 2026): its record in the accounts it was chosen from; null elsewhere
   trades: number;
   wins: number;
   win_rate: number;
