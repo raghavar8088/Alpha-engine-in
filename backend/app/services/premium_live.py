@@ -263,6 +263,7 @@ import re
 import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
+from statistics import NormalDist
 
 from app.services import delta_rest as DR
 from app.services.delta_rest import Delta, DeltaError, Product, fmt_tick
@@ -328,7 +329,11 @@ LOTS_DEFAULT = 1
 LOTS_MAX = {"BTCUSD": 10, "ETHUSD": 30, "XAUTUSD": 250}
 PICK_LOG_N = 200               # the last changes to the strategies' sizes and switches kept in the desk's state
 # The rank (23 Nov 2026, _rank): expected net R a trade from the backtest, the paper record and the real copies.
-RANK_DRIFT_SD = 0.10           # how far (R a trade) a backtest's edge may drift before live trading, beyond its own noise
+# 29 Nov 2026 (the owner: "apply this ranking"): tier first - a luck check of the record since the pick - then that
+# expected R; a backtest discounted harder; warnings, paper risk, overlap and dollars a day beside it (see _rank).
+RANK_BT_KEEP = 0.5             # the share of a backtest's difference from its desk's average backtest that carries into
+#                                live trading (studies find live results well below their backtests)
+RANK_DRIFT_SD = 0.15           # how far (R a trade) a backtest's edge may drift before live trading, beyond its own noise
 RANK_UNTESTED_SD = 0.20        # an untested strategy's prior spread around its desk's typical backtest
 RANK_POOLED_SD = 0.15          # the H1 templates: only their pooled backtest is known
 RANK_PRE_W = 0.25              # paper trades closed before the pick count this much: their record is why it was picked
@@ -337,6 +342,17 @@ RANK_SD_DEFAULT = 1.3          # ... and before that, its desk's median (this wh
 RANK_R_CLIP = 10.0             # one trade counts at most this many R either way
 RANK_GAP_K = 10.0              # real-vs-paper gap: a strategy's own pairs weigh against this many of the desk's
 RANK_GAP_CLIP = 5.0
+RANK_PROVEN_P, RANK_PROMISING_P = 0.95, 0.80   # the chance after luck for Proven and for Promising ...
+RANK_PROVEN_N = 30             # ... each with at least this many paper trades since the pick
+RANK_RECENT_N = 100            # "fading": its last 100 trades (the last half under 200) against the ones before ...
+RANK_FADE_MIN_N = 20           # ... judged from this many trades
+RANK_WEEKS_MIN = 4             # "uneven": judged from this many IST weeks with a trade
+RANK_COST_MIN_N = 10           # "double costs": judged from this many trades whose costs the paper desk recorded
+RANK_LIKE_DAYS = 30            # "overlap": daily net R over the last 30 IST days ...
+RANK_LIKE_MIN_DAYS = 5         # ... of strategies with trades on at least this many of them ...
+RANK_LIKE_CORR = 0.7           # ... moving with an ON strategy's at this correlation or more
+RANK_TPD_DAYS = 30             # trades a day: over the last 30 days (fewer when the record is shorter)
+RANK_RISK_N = 30               # dollars at risk a trade: the median of its last 30 paper trades at today's size
 ERRORS_TO_STOP = 3
 PIN_TRIES = 5                  # wrong PINs an hour before going live is locked for the hour
 GST = 0.18                     # on Delta India's fees (shadow estimates only; live uses Delta's own figures)
@@ -1678,7 +1694,7 @@ PAPER_TTL_S = 30.0             # the paper view is re-read at most this often a 
 SIGNALS_N = 60                 # the latest paper trades the page lists, each with this desk's decision on it
 _PAPER_CACHE: dict[str, tuple[float, dict]] = {}
 _PAPER_FIELDS = {"acct": 1, "mkt": 1, "side": 1, "entry_t": 1, "entry": 1, "stop": 1, "target": 1, "open": 1, "exit": 1,
-                 "exit_t": 1, "reason": 1, "r_net": 1, "last": 1, "unit": 1, "qty": 1}
+                 "exit_t": 1, "reason": 1, "r_net": 1, "last": 1, "unit": 1, "qty": 1, "cost_r": 1}
 _REAL_FIELDS = {"status": 1, "reason": 1, "close_reason": 1, "pnl_usd": 1, "unrealised_usd": 1, "contracts": 1, "mode": 1}
 
 
@@ -1743,7 +1759,8 @@ async def _paper_view(db, st: dict) -> dict | None:
     try:
         rows = await _paper_rows(db)
         per: dict[str, dict] = {}
-        rs: dict[str, list] = {}                   # each closed paper trade (exit time, R, id), for the rank; not shown
+        # each closed paper trade (exit time, R, id, cost R, entry, risk a unit), for the rank; not shown
+        rs: dict[str, list] = {}
         for t in rows:
             key = f"{t.get('acct')}|{t.get('mkt')}"
             x = per.setdefault(key, {"trades": 0, "wins": 0, "sum_r": 0.0, "open": [], "last_t": None})
@@ -1758,7 +1775,12 @@ async def _paper_view(db, st: dict) -> dict | None:
                 x["wins"] += 1 if r > 0 else 0
                 x["sum_r"] += r
                 if math.isfinite(r):
-                    rs.setdefault(key, []).append((float(t.get("exit_t") or t.get("entry_t") or 0), r, t["_id"]))
+                    entry = _fnum(t.get("entry"))
+                    unit = _fnum(t.get("unit"))
+                    if not unit and entry is not None and _fnum(t.get("stop")) is not None:
+                        unit = abs(entry - _fnum(t.get("stop")))
+                    rs.setdefault(key, []).append((float(t.get("exit_t") or t.get("entry_t") or 0), r, t["_id"],
+                                                   _fnum(t.get("cost_r")), entry, unit))
         for x in per.values():
             x["sum_r"] = round(x["sum_r"], 2)
             x["open"].sort(key=lambda o: -o["entry_t"])
@@ -3702,9 +3724,13 @@ def _results(rows: list, prods: dict, now: float) -> dict:
     return {"desk": _record(live, prods, now, by_day=True), "per": {k: _record(v, prods, now) for k, v in per.items()}}
 
 
-# The rank (23 Nov 2026): every strategy of a desk in order of its EXPECTED net R a trade, best first, estimated from
-# all the evidence it has - and shrunk, because most of these records are short and many were picked for a lucky start:
-# 1. a prior from its own backtest: the R a trade it reported, trusted by its number of trades (sd 1.3 / sqrt(n)) plus
+# The rank (23 Nov 2026; tiers and the research's other criteria 29 Nov 2026, the owner's "apply this ranking"): every
+# strategy of a desk by TIER - Proven, Promising, Unproven, Likely losing - and within a tier by its EXPECTED net R a
+# trade, best first. Read only: it changes nothing the desk does.
+# The expected net R a trade is estimated from all the evidence a strategy has, and shrunk, because most of these records
+# are short and many were picked for a lucky start:
+# 1. a prior from its own backtest, discounted: RANK_BT_KEEP of its difference from its desk's average backtest (live
+#    results run well below backtests), trusted by its number of trades (sd 1.3 / sqrt(n), scaled the same) plus
 #    RANK_DRIFT_SD for the backtest-to-live drift; untested (or graded only by the Strategy Factory, whose replay reads
 #    future bars), it starts at its desk's average backtest with RANK_UNTESTED_SD; the H1 templates, whose only test is
 #    pooled, at 0 with RANK_POOLED_SD;
@@ -3712,13 +3738,24 @@ def _results(rows: list, prods: dict, now: float) -> dict:
 #    before at RANK_PRE_W (that record is what got it picked); a record's own spread of R once it has RANK_SD_N trades;
 # 3. how its real Delta copies did against their own paper twins (R real - R paper: fees, slippage, late copies), its
 #    own pairs weighed against RANK_GAP_K of the desk's.
-# Normal-normal: posterior mean = (prior / prior var + sum of R / spread^2) / (1 / prior var + n / spread^2). Rank by it;
-# "likely positive" = the chance the edge is above zero. Read only: it changes nothing the desk does.
-RANK_METHOD = ("Rank = expected net R a trade (R = what a trade risks at its stop), best first: each strategy's own "
-               "backtest as the starting point (trusted by its number of trades; an untested one starts at its desk's "
-               "average backtest), updated by its whole paper record (trades before it was picked count a quarter: a "
-               "good record is what got it picked), then corrected by how its real Delta copies did against their paper "
-               "twins. A short record stays near its starting point. % = how likely that edge is above zero.")
+# Normal-normal: posterior mean = (prior / prior var + sum of R / spread^2) / (1 / prior var + n / spread^2).
+# The tier: below zero, Likely losing. Otherwise the LUCK CHECK of its record since the pick (its paper trades since,
+# each moved by its real-vs-paper gap; not the ones before, which are what got it picked): the Deflated Sharpe Ratio -
+# the Probabilistic Sharpe Ratio against the t-stat that the luckiest of the desk's strategies would show with no edge
+# at all (the expected maximum of that many normals), allowing for the record's skew and fat tails. Proven = 95% or
+# more with RANK_PROVEN_N trades since the pick, Promising = 80% or more, else Unproven.
+# Beside it, never in the order: warnings (its expected R with the paper costs paid twice; its record without its best
+# trade; up in most of its IST weeks; its last trades against the ones before; an ON strategy whose daily results move
+# with its own), its paper risk (max drawdown, worst losing run, worst trade) and dollars a day at today's size.
+RANK_METHOD = ("Rank = tier first (Proven, Promising, Unproven, Likely losing), then the expected net R a trade (R = what "
+               "a trade risks at its stop), best first. Expected R: each strategy's own backtest as the starting point, "
+               "discounted (half of its difference from its desk's average backtest carries over; an untested one "
+               "starts at that average), updated by its whole paper record (trades before it was picked count a "
+               "quarter: a good record is what got it picked), then corrected by how its real Delta copies did against "
+               "their paper twins. A short record stays near its starting point. Below zero = Likely losing. Above "
+               "zero, the luck check: how likely its record since the pick is better than the best that luck alone "
+               "gives among this desk's strategies (the Deflated Sharpe Ratio). Proven = 95% or more with 30 or more "
+               "trades since the pick, Promising = 80% or more, Unproven = not shown yet.")
 _BT_RE = re.compile(r"([+-]?\d+(?:\.\d+)?)R a trade over ([\d,]+)")
 
 
@@ -3755,21 +3792,198 @@ def _real_r(t: dict) -> float | None:
     return r if r is not None and math.isfinite(r) else None
 
 
-def _rank(picks: list, rs: dict, rows: list) -> dict:
-    """Each pick's rank, keyed "acct|mkt": pos (1 = best), edge_r (expected net R a trade), p_pos and the parts."""
+_N01 = NormalDist()
+_EULER_GAMMA = 0.5772156649015329
+TIER_ORDER = {"proven": 0, "promising": 1, "unproven": 2, "losing": 3}
+IST_S = 19800                  # IST is UTC + 5:30: an IST day or week starts this many seconds earlier than UTC's
+
+
+def _fnum(v) -> float | None:
+    """A finite float, else None."""
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def _luck_bar(n: int) -> float:
+    """The t-stat the luckiest of n strategies with no edge at all shows, on average: the expected maximum of n standard
+    normals (Bailey and Lopez de Prado's approximation, as the Deflated Sharpe Ratio uses it); 0 for one strategy."""
+    if n < 2:
+        return 0.0
+    return (1 - _EULER_GAMMA) * _N01.inv_cdf(1 - 1 / n) + _EULER_GAMMA * _N01.inv_cdf(1 - 1 / (n * math.e))
+
+
+def _shape(xs: list) -> tuple[float, float]:
+    """A record's skewness and kurtosis; a normal record's (0, 3) under 20 trades, where they mean little."""
+    n = len(xs)
+    if n < 20:
+        return 0.0, 3.0
+    m = sum(xs) / n
+    v = sum((x - m) ** 2 for x in xs) / n
+    if v <= 0:
+        return 0.0, 3.0
+    return sum((x - m) ** 3 for x in xs) / n / v ** 1.5, sum((x - m) ** 4 for x in xs) / n / v ** 2
+
+
+def _luck(xs: list, s: float, bar: float) -> tuple[float | None, float | None]:
+    """(the chance a record's edge is real after luck, its t-stat): the Probabilistic Sharpe Ratio against the luck bar,
+    Phi((SR x sqrt(n - 1) - bar) / sqrt(1 - skew x SR + (kurtosis - 1) / 4 x SR^2)) with SR = its mean R a trade over the
+    spread s - the Deflated Sharpe Ratio. (None, None) under 2 trades."""
+    n = len(xs)
+    if n < 2 or s <= 0:
+        return None, None
+    sr = sum(xs) / n / s
+    g3, g4 = _shape(xs)
+    adj = max(0.25, 1.0 - g3 * sr + (g4 - 1.0) / 4.0 * sr * sr)
+    return _N01.cdf((sr * math.sqrt(n - 1) - bar) / math.sqrt(adj)), sr * math.sqrt(n)
+
+
+def _need(edge: float, s: float, bar: float) -> int | None:
+    """The trades since its pick that its expected edge needs to pass the luck check at RANK_PROVEN_P (the minimum track
+    record length of a normal record), at least RANK_PROVEN_N; None when the edge is not above zero."""
+    if edge <= 0 or s <= 0:
+        return None
+    sr = edge / s
+    z = _N01.inv_cdf(RANK_PROVEN_P)
+    return max(RANK_PROVEN_N, math.ceil(1 + ((z * math.sqrt(1 + sr * sr / 2) + bar) / sr) ** 2))
+
+
+def _checks(mine: list, edge: float) -> dict:
+    """A strategy's warnings and paper risk from its whole paper record (rs entries): each warning True or False, or
+    None while the record is too short to judge it."""
+    tr = sorted(mine, key=lambda x: x[0])
+    xs = [x[1] for x in tr]
+    n, tot = len(xs), sum(xs)
+    out: dict = {"n": n}
+    # one lucky trade: is its record still positive without its best trade?
+    out["wo_best_r"] = round(tot - max(xs), 4) if n >= 2 else None
+    out["best_trade"] = (tot > 0 and tot - max(xs) <= 0) if n >= 2 else None
+    # steady: up in most of its IST weeks (Monday to Sunday) with a trade
+    weeks: dict[int, float] = {}
+    for x in tr:
+        w = (int((x[0] + IST_S) // 86400) + 3) // 7
+        weeks[w] = weeks.get(w, 0.0) + x[1]
+    up = sum(1 for v in weeks.values() if v > 0)
+    out.update(weeks=len(weeks), weeks_up=up)
+    out["uneven"] = (tot > 0 and 2 * up < len(weeks)) if len(weeks) >= RANK_WEEKS_MIN else None
+    # fading: its last RANK_RECENT_N trades (the last half under twice that) against the ones before
+    if n >= RANK_FADE_MIN_N:
+        k = min(RANK_RECENT_N, n // 2)
+        rec, old = xs[-k:], xs[:-k]
+        out.update(recent_n=k, recent_r=round(sum(rec) / k, 4), older_r=round(sum(old) / len(old), 4))
+        out["fading"] = sum(old) > 0 and sum(rec) <= 0
+    else:
+        out["fading"] = None
+    # costs: its expected R with the costs the paper desk recorded paid twice
+    cs = [x[3] for x in tr if len(x) > 3 and x[3] is not None]
+    if len(cs) >= RANK_COST_MIN_N:
+        c = sum(cs) / len(cs)
+        out.update(cost_r=round(c, 4), edge_2x_r=round(edge - c, 4))
+        out["costs_2x"] = edge > 0 and edge - c <= 0
+    else:
+        out["costs_2x"] = None
+    # its paper risk, in R
+    cum = peak = dd = 0.0
+    run = worst_run = 0
+    for r in xs:
+        cum += r
+        peak = max(peak, cum)
+        dd = max(dd, peak - cum)
+        run = run + 1 if r < 0 else 0
+        worst_run = max(worst_run, run)
+    out.update(max_dd_r=round(dd, 4), worst_run=worst_run, worst_r=round(min(xs), 4) if xs else None)
+    return out
+
+
+def _overlap(picks: list, rs: dict, st: dict | None, now: float) -> dict[str, dict]:
+    """Each strategy's closest ON strategy on the desk: the highest correlation of their daily net R over the last
+    RANK_LIKE_DAYS IST days, both with trades on at least RANK_LIKE_MIN_DAYS of them. {} without numpy or a pair."""
+    try:
+        import numpy as np
+    except Exception:  # noqa: BLE001 - an extra for the page
+        return {}
+    d1 = int((now + IST_S) // 86400)
+    d0 = d1 - RANK_LIKE_DAYS + 1
+    ps, m = [], []
+    for p in picks:
+        v = [0.0] * RANK_LIKE_DAYS
+        for x in rs.get(_pkey(p), []):
+            d = int((x[0] + IST_S) // 86400)
+            if d0 <= d <= d1:
+                v[d - d0] += max(-RANK_R_CLIP, min(RANK_R_CLIP, x[1]))
+        if sum(1 for a in v if a) >= RANK_LIKE_MIN_DAYS:
+            ps.append(p)
+            m.append(v)
+    if len(ps) < 2:
+        return {}
+    a = np.asarray(m, dtype=float)
+    a -= a.mean(axis=1, keepdims=True)
+    norm = np.sqrt((a * a).sum(axis=1))
+    norm[norm == 0] = np.inf
+    c = (a @ a.T) / np.outer(norm, norm)
+    np.fill_diagonal(c, -np.inf)
+    on = np.array([st is None or _cfg(st, p)["on"] for p in ps])
+    c[:, ~on] = -np.inf
+    out = {}
+    for i, p in enumerate(ps):
+        j = int(np.argmax(c[i]))
+        if np.isfinite(c[i, j]):
+            out[_pkey(p)] = {"key": _pkey(ps[j]), "acct": ps[j].acct, "mkt": ps[j].mkt, "corr": round(float(c[i, j]), 3)}
+    return out
+
+
+def _dollars(st: dict | None, p: Pick, mine: list) -> float | None:
+    """What one of its trades risks at its stop in dollars at the desk's size today (its own lots, or the desk's dollar
+    risk), sized as an entry would size it: the median over its last RANK_RISK_N paper trades. None without the
+    product's contract value or a paper trade with an entry and a stop."""
+    if st is None:
+        return None
+    cv = _fnum((((st.get("products") or {}).get(p.product)) or {}).get("contract_value"))
+    if not cv or cv <= 0:
+        return None
+    sizing, lots = _sizing(st), _cfg(st, p)["contracts"]
+    vals = []
+    for x in sorted(mine, key=lambda x: x[0])[-RANK_RISK_N:]:
+        entry, unit = (x[4], x[5]) if len(x) > 5 else (None, None)
+        if not entry or not unit or entry <= 0 or unit <= 0:
+            continue
+        one = unit * cv
+        n = min(lots if sizing == "min" else math.floor(_risk(st) / one), math.floor(MAX_NOTIONAL_USD / (entry * cv)))
+        vals.append(one * max(n, 0))
+    if not vals:
+        return None
+    vals.sort()
+    return vals[len(vals) // 2]
+
+
+def _per_day(mine: list, now: float) -> float | None:
+    """Its paper trades a day: those closed in the last RANK_TPD_DAYS days (fewer when its record is shorter)."""
+    if not mine:
+        return None
+    span = min(float(RANK_TPD_DAYS), max(1.0, (now - min(x[0] for x in mine)) / 86400))
+    return sum(1 for x in mine if x[0] >= now - span * 86400) / span
+
+
+def _rank(picks: list, rs: dict, rows: list, st: dict | None = None) -> dict:
+    """Each pick's rank, keyed "acct|mkt": pos (1 = best), its tier, edge_r (expected net R a trade), p_pos, the luck
+    check (p_luck, t_post, need_n), the parts, the warnings, its paper risk and dollars a day. rs entries: (exit time,
+    net R, id[, cost R, entry, risk a unit]); st (the desk's state) gives each strategy's lots and switch and the
+    products' sizes - without it every strategy counts as ON and the dollars are None."""
     def clip(x: float, c: float) -> float:
         return max(-c, min(c, x))
     tested = [e for e in (_bt_edge(p.backtest) for p in picks) if e]
     desk_mu = sum(e[0] for e in tested) / len(tested) if tested else -0.10
     own_sd: dict[str, float] = {}
     for p in picks:
-        xs = [clip(r, RANK_R_CLIP) for _, r, _ in rs.get(_pkey(p), [])]
+        xs = [clip(x[1], RANK_R_CLIP) for x in rs.get(_pkey(p), [])]
         s = _sd(xs) if len(xs) >= RANK_SD_N else None
         if s:
             own_sd[_pkey(p)] = min(max(s, RANK_SD_MIN), RANK_SD_MAX)
     sds = sorted(own_sd.values())
     sd_desk = sds[len(sds) // 2] if sds else RANK_SD_DEFAULT
-    paper_r = {i: r for v in rs.values() for _, r, i in v}
+    paper_r = {x[2]: x[1] for v in rs.values() for x in v}
     gaps: dict[str, list] = {}
     for t in rows:
         if t.get("mode") != "live" or t.get("status") != "closed" or t.get("_id") not in paper_r:
@@ -3780,20 +3994,24 @@ def _rank(picks: list, rs: dict, rows: list) -> dict:
     allg = [g for v in gaps.values() for g in v]
     g_desk = sum(allg) / len(allg) if allg else 0.0
     sg = (_sd(allg) if len(allg) >= 3 else None) or 0.5
+    now, bar = _now(), _luck_bar(len(picks))
+    like = _overlap(picks, rs, st, now)
     out: dict[str, dict] = {}
     for p in picks:
         k = _pkey(p)
         bt = _bt_edge(p.backtest)
         if bt:
-            mu0, tau, kind = bt[0], math.sqrt(RANK_SD_DEFAULT ** 2 / max(bt[1], 1) + RANK_DRIFT_SD ** 2), "backtest"
+            mu0 = desk_mu + RANK_BT_KEEP * (bt[0] - desk_mu)
+            tau = math.sqrt((RANK_BT_KEEP * RANK_SD_DEFAULT) ** 2 / max(bt[1], 1) + RANK_DRIFT_SD ** 2)
+            kind = "backtest"
         elif str(p.backtest).startswith("pooled only"):
             mu0, tau, kind = 0.0, RANK_POOLED_SD, "pooled"
         else:
             mu0, tau, kind = desk_mu, RANK_UNTESTED_SD, "untested"
         t_pick = _iso_ts(p.picked_at or _d().picked_at) or 0.0
         mine = rs.get(k, [])
-        pre = [clip(r, RANK_R_CLIP) for x, r, _ in mine if x < t_pick]
-        post = [clip(r, RANK_R_CLIP) for x, r, _ in mine if x >= t_pick]
+        pre = [clip(x[1], RANK_R_CLIP) for x in mine if x[0] < t_pick]
+        post = [clip(x[1], RANK_R_CLIP) for x in mine if x[0] >= t_pick]
         s = own_sd.get(k, sd_desk)
         prec = 1.0 / tau ** 2 + (RANK_PRE_W * len(pre) + len(post)) / s ** 2
         mean = (mu0 / tau ** 2 + (RANK_PRE_W * sum(pre) + sum(post)) / s ** 2) / prec
@@ -3801,14 +4019,53 @@ def _rank(picks: list, rs: dict, rows: list) -> dict:
         gap = (sum(g) + RANK_GAP_K * g_desk) / (len(g) + RANK_GAP_K) if allg else 0.0
         var = 1.0 / prec + ((sg ** 2) / (len(g) + RANK_GAP_K) if allg else 0.0)
         edge, sd = mean + gap, math.sqrt(var)
+        # the luck check: the record since the pick, each trade as a real copy would have done (its gap); its chance only
+        # from RANK_PROVEN_N trades (a chance from a handful of trades is noise), its t-stat from 2
+        p_luck, t_post = _luck([x + gap for x in post], s, bar)
+        if len(post) < RANK_PROVEN_N:
+            p_luck = None
+        tier = ("losing" if edge < 0 else "proven" if p_luck is not None and p_luck >= RANK_PROVEN_P
+                else "promising" if p_luck is not None and p_luck >= RANK_PROMISING_P else "unproven")
+        chk = _checks(mine, edge)
+        lk = like.get(k)
+        flags = {f: chk.pop(f) for f in ("costs_2x", "best_trade", "uneven", "fading")}
+        flags["overlap"] = None if lk is None else lk["corr"] >= RANK_LIKE_CORR
+        risk = {f: chk.pop(f) for f in ("max_dd_r", "worst_run", "worst_r")}
+        usd_risk, per_day = _dollars(st, p, mine), _per_day(mine, now)
+        risk["max_dd_usd"] = None if usd_risk is None else round(risk["max_dd_r"] * usd_risk, 4)
         out[k] = {"edge_r": round(edge, 4), "sd_r": round(sd, 4),
                   "p_pos": round(0.5 * (1.0 + math.erf(edge / sd / math.sqrt(2.0))), 4) if sd > 0 else float(edge > 0),
-                  "prior_r": round(mu0, 4), "prior_sd": round(tau, 4), "prior": kind,
+                  "prior_r": round(mu0, 4), "prior_sd": round(tau, 4), "prior": kind, "bt_r": bt[0] if bt else None,
                   "pre_n": len(pre), "post_n": len(post), "post_r": round(sum(post) / len(post), 4) if post else None,
-                  "paper_r": round(mean, 4), "gap_r": round(gap, 4), "gap_n": len(g)}
-    order = sorted(out, key=lambda k: (-out[k]["edge_r"], -out[k]["p_pos"], k))
+                  "paper_r": round(mean, 4), "gap_r": round(gap, 4), "gap_n": len(g),
+                  "tier": tier, "p_luck": None if p_luck is None else round(p_luck, 4),
+                  "t_post": None if t_post is None else round(t_post, 3), "luck_n": len(picks), "luck_bar": round(bar, 3),
+                  "need_n": _need(edge, s, bar), "s_r": round(s, 3), "flags": flags, "checks": {**chk, "like": lk},
+                  "risk": risk, "usd_risk": None if usd_risk is None else round(usd_risk, 4),
+                  "per_day": None if per_day is None else round(per_day, 3),
+                  "usd_day": None if usd_risk is None or per_day is None else round(edge * per_day * usd_risk, 4)}
+    order = sorted(out, key=lambda k: (TIER_ORDER[out[k]["tier"]], -out[k]["edge_r"], -(out[k]["p_luck"] or 0.0),
+                                       -out[k]["p_pos"], k))
     for n, k in enumerate(order, start=1):
         out[k].update(pos=n, of=len(order))
+    return out
+
+
+async def _rank_cached(view: dict, rows: list, st: dict) -> dict:
+    """The desk's rank, worked out in a thread (the desks' loops share this event loop) and kept with the paper view it
+    was worked out from (a new one is read at most every PAPER_TTL_S) until anything else it reads changes: the picks,
+    the closed real trades, the lots and switches, the sizing, the products' sizes."""
+    closed = [t for t in rows if t.get("mode") == "live" and t.get("status") == "closed"]
+    sig = (tuple(_pkey(p) for p in _d().picks), len(closed),
+           max((float(t.get("closed_at") or t.get("updated_at") or 0) for t in closed), default=0.0),
+           json.dumps(st.get("pick_cfg") or {}, sort_keys=True, default=str), _sizing(st), _risk(st),
+           json.dumps({k: (v or {}).get("contract_value") for k, v in (st.get("products") or {}).items()},
+                      sort_keys=True, default=str))
+    hit = view.get("rank_memo")
+    if hit is not None and hit[0] == sig:
+        return hit[1]
+    out = await asyncio.to_thread(_rank, list(_d().picks), view.get("rs") or {}, rows, st)
+    view["rank_memo"] = (sig, out)
     return out
 
 
@@ -3920,7 +4177,7 @@ async def _status_one() -> dict:
     rank = None
     if view is not None:
         try:
-            rank = _rank(list(_d().picks), view.get("rs") or {}, rows)
+            rank = await _rank_cached(view, rows, st)
         except Exception:                              # an extra for the page: never let it break what it reads
             logger.exception("premium live %s: rank not computed", _d().key)
     empty = {"trades": 0, "wins": 0, "sum_r": 0.0, "open": [], "last_t": None}

@@ -40,6 +40,11 @@
 // description opens a box; once saved, a note icon beside its name and the note under the description (Edit changes or
 // deletes it). Stored by the server's /api/premium-paper/live/notes/{desk}, apart from the desks' state; a server
 // without those routes shows no note control.
+// 29 Nov 2026 (the owner's "apply this ranking", from the research): the server ranks by TIER first - Proven, Promising,
+// Unproven, Likely losing, from a luck check of each record since its pick - then by expected R. The table shows the tier
+// under the rank, the chance after luck, trades since the pick against the trades needed, warnings (double costs, one
+// lucky trade, uneven weeks, fading, overlap with an ON strategy), dollars a day at its lots and its paper drawdown; a
+// line above it counts the tiers. A server without tiers shows the 23 Nov columns exactly as before.
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { apiFetch } from "../../lib/api";
 
@@ -74,7 +79,18 @@ export type PickCfg = { contracts: number; on: boolean; max: number; at?: number
 /** The server's rank (23 Nov): pos 1 = best by edge_r, the expected net R a trade, and its parts. */
 export type Rank = { pos: number; of: number; edge_r: number; sd_r: number; p_pos: number; prior_r: number; prior_sd: number;
   prior: "backtest" | "untested" | "pooled"; pre_n: number; post_n: number; post_r: number | null; paper_r: number;
-  gap_r: number; gap_n: number };
+  gap_r: number; gap_n: number } & Partial<Rank2>;
+/** The research's criteria (29 Nov), absent on an older server: the tier (from the luck check of the record since the
+ *  pick: p_luck, worked out from 30 trades), the trades it needs at its expected edge, warnings, paper risk, money. */
+type Rank2 = { tier: Tier; p_luck: number | null; t_post: number | null; luck_n: number; luck_bar: number;
+  need_n: number | null; s_r: number; bt_r: number | null;
+  flags: Record<WarnKey, boolean | null>;
+  checks: { wo_best_r?: number | null; weeks?: number; weeks_up?: number; recent_n?: number; recent_r?: number;
+    older_r?: number; cost_r?: number; edge_2x_r?: number; like?: { acct: string; mkt: string; corr: number } | null };
+  risk: { max_dd_r: number; worst_run: number; worst_r: number | null; max_dd_usd: number | null };
+  usd_risk: number | null; per_day: number | null; usd_day: number | null };
+type Tier = "proven" | "promising" | "unproven" | "losing";
+type WarnKey = "costs_2x" | "best_trade" | "uneven" | "fading" | "overlap";
 /** One of the strategies' latest paper trades, with what this desk did with it (18 Nov). */
 export type Signal = { id: string; acct: string; mkt: string; src?: string; side: number; entry_t: number; entry: number | null;
   stop: number | null; target: number | null; open: boolean; exit: number | null; exit_t: number | null; reason: string | null;
@@ -323,6 +339,57 @@ const rankTip = (k: Rank) => [
     + ` and ${k.pre_n} before (counted a quarter): ${sr(k.paper_r)} a trade.`,
   `Real copies against their paper twins: ${sr(k.gap_r)} a trade${k.gap_n ? ` (${k.gap_n} of its own, pulled toward the desk's)` : " (the desk's average)"}.`,
 ].join("\n");
+/** The four tiers (29 Nov): name, colour and what each means. */
+const TIERS: Record<Tier, { label: string; cls: string; what: string }> = {
+  proven: { label: "Proven", cls: "t-proven", what: "95% or more likely real after the luck check, with 30 or more trades since its pick" },
+  promising: { label: "Promising", cls: "t-promising", what: "80% to 95% likely real after the luck check, with 30 or more trades since its pick" },
+  unproven: { label: "Unproven", cls: "t-unproven", what: "expected R above zero but not proven: under 30 trades since its pick, or under 80% after the luck check" },
+  losing: { label: "Likely losing", cls: "t-losing", what: "expected R below zero" },
+};
+const TIER_KEYS: Tier[] = ["proven", "promising", "unproven", "losing"];
+/** The warnings (29 Nov): a chip each, and what it found. They never move the order. */
+const WARNS: { key: WarnKey; label: string; what: string; say: (k: Rank) => string }[] = [
+  { key: "costs_2x", label: "2× costs", what: "its expected R is not above zero with the paper desk's costs paid twice",
+    say: (k) => `2× costs: with the paper desk's costs (${sr(k.checks?.cost_r)} a trade) paid twice, its expected R would be ${sr(k.checks?.edge_2x_r)}.` },
+  { key: "best_trade", label: "One trade", what: "its paper record is not positive without its best trade",
+    say: (k) => `One trade: without its best trade its paper record is ${sr(k.checks?.wo_best_r)}.` },
+  { key: "uneven", label: "Uneven", what: "up in under half of its weeks (from 4 weeks with a trade)",
+    say: (k) => `Uneven: up in ${k.checks?.weeks_up} of its ${k.checks?.weeks} weeks with a trade.` },
+  { key: "fading", label: "Fading", what: "its last trades lose while the ones before made money (from 20 trades)",
+    say: (k) => `Fading: its last ${k.checks?.recent_n} trades ${sr(k.checks?.recent_r)} each, against ${sr(k.checks?.older_r)} each before.` },
+  { key: "overlap", label: "Overlap", what: "its daily results move with an ON strategy's on this desk (correlation 0.7 or more)",
+    say: (k) => `Overlap: its daily results move with ${k.checks?.like?.acct} ${k.checks?.like?.mkt}'s (correlation ${num(k.checks?.like?.corr)}), an ON strategy here: it adds risk more than edge.` },
+];
+/** A chance as a percent: one decimal near 0 and 100, where a whole percent would read 0% or 100%. */
+const lpct = (p: number) => ((p > 0 && p < 0.01) || (p > 0.99 && p < 1) ? `${(100 * p).toFixed(1)}%` : `${Math.round(100 * p)}%`);
+const needText = (n: number) => (n >= 10000 ? "10,000+" : n.toLocaleString("en-US"));
+const warnsOf = (k: Rank) => WARNS.filter((w) => k.flags?.[w.key]);
+const rankTip2 = (k: Rank) => {
+  const t = TIERS[k.tier ?? "unproven"];
+  const r = k.risk;
+  const like = k.checks?.like;
+  const ws = warnsOf(k);
+  const judged = k.flags ? Object.values(k.flags).some((v) => v !== null) : false;
+  return [
+    `Rank ${k.pos} of ${k.of} · ${t.label}: ${t.what}.`,
+    `Expected ${sr(k.edge_r)} a trade (± ${k.sd_r.toFixed(2)}R), ${Math.round(100 * k.p_pos)}% likely above zero before the luck check.`,
+    !k.post_n ? "Luck check: no paper trade since its pick yet."
+      : k.p_luck === null || k.p_luck === undefined
+        ? `Luck check: ${plural(k.post_n, "trade")} since its pick${k.t_post !== null && k.t_post !== undefined ? ` (t ${k.t_post.toFixed(2)})` : ""}; it is worked out from 30.`
+        : `Luck check: ${k.post_n} trades since its pick, t ${num(k.t_post)}; the luckiest of ${k.luck_n} strategies with no edge would show t ${num(k.luck_bar)}: ${lpct(k.p_luck)} likely real.`,
+    k.need_n ? `To prove it at its expected R: about ${needText(k.need_n)} trades since its pick (it has ${k.post_n}).` : "",
+    `Starting point: ${k.prior === "backtest" ? `its own backtest, ${sr(k.bt_r)} a trade, discounted to ${sr(k.prior_r)} (half its difference from the desk's average backtest)`
+      : k.prior === "pooled" ? "the H1 templates' pooled test, 0R" : `untested, so its desk's average backtest, ${sr(k.prior_r)}`} (± ${k.prior_sd.toFixed(2)}R).`,
+    `Paper record: ${k.post_n} trade${k.post_n === 1 ? "" : "s"} since it was picked${k.post_r !== null ? ` (${sr(k.post_r)} each)` : ""}`
+      + ` and ${k.pre_n} before (counted a quarter): ${sr(k.paper_r)} a trade.`,
+    `Real copies against their paper twins: ${sr(k.gap_r)} a trade${k.gap_n ? ` (${k.gap_n} of its own, pulled toward the desk's)` : " (the desk's average)"}.`,
+    ws.length ? ws.map((w) => w.say(k)).join("\n") : judged ? "No warning." : "Warnings: too few trades to judge yet.",
+    r ? `Paper risk: worst drawdown ${r.max_dd_r.toFixed(1)}R${r.max_dd_usd !== null ? ` (${usd(-r.max_dd_usd)} at its lots now)` : ""}, ${r.worst_run} loss${r.worst_run === 1 ? "" : "es"} in a row at worst, worst trade ${sr(r.worst_r)}.` : "",
+    k.usd_day !== null && k.usd_day !== undefined && k.per_day !== null && k.per_day !== undefined
+      ? `Money: ${sr(k.edge_r)} × ${k.per_day.toFixed(2)} trades a day × ${usd(k.usd_risk)} at risk a trade at its lots = ${usd(k.usd_day, true)} a day (an estimate).` : "",
+    like && !k.flags?.overlap ? `Moves most with ${like.acct} ${like.mkt} (correlation ${num(like.corr)}).` : "",
+  ].filter(Boolean).join("\n");
+};
 
 /** A strategy's lots: − and + (or type a number), then Save; Undo puts it back. The visually hidden number keeps the
  *  cell sortable by the app-wide sorter (an input's value is not text). */
@@ -792,6 +859,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const picksN = pm ? s.picks.filter((p) => pm(p.acct)) : s.picks;
   const pfCounts = pm ? pickCounts(picksN) : pCounts;
   const hasRank = s.picks.some((p) => !!p.rank);
+  // 29 Nov 2026: a server that ranks by tier (the research's criteria); an older one keeps the 23 Nov columns
+  const rank2 = s.picks.some((p) => !!p.rank?.tier);
+  const tierCount = TIER_KEYS.reduce((m, t) => ({ ...m, [t]: s.picks.filter((p) => p.rank?.tier === t).length }),
+    {} as Record<Tier, number>);
+  const luck = s.picks.find((p) => p.rank?.luck_bar !== undefined)?.rank;
   const hasCfg = s.picks.some((p) => p.cfg !== undefined);
   // 27 Nov 2026: capital invested, returns and the % on it, once the server sends them (an older one: no such columns)
   const hasInv = s.results?.invested_usd !== undefined || s.picks.some((p) => p.results?.invested_usd !== undefined);
@@ -1002,15 +1074,35 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         )}
       </h4>
       {pickMsg && <div className="ld-note ld-pickmsg" role="status">{pickMsg}</div>}
+      {rank2 && (
+        <div className="ld-tiers" role="note" aria-label="Strategies by tier">
+          {TIER_KEYS.map((t) => (
+            <span key={t} className={`ld-tier ${TIERS[t].cls}`} title={TIERS[t].what}>{TIERS[t].label} <b>{tierCount[t]}</b></span>
+          ))}
+          {luck && luck.luck_bar !== undefined && (
+            <span className="ld-dim">{`Luck bar: with ${luck.luck_n} strategies on this desk, the luckiest with no edge would show t ${luck.luck_bar.toFixed(2)}.`}</span>
+          )}
+        </div>
+      )}
       <ScrollX className="ld-card ld-scroll">
         <table className="ld-table ld-strats">
           <thead>
-            <tr>{hasRank && <th title="1 = most likely to make money from here (see the note under the table)">Rank</th>}
+            <tr>{hasRank && <th title={rank2 ? "Tier first (Proven, Promising, Unproven, Likely losing), then expected R. Hover a rank for its parts; the note under the table says how."
+              : "1 = most likely to make money from here (see the note under the table)"}>Rank</th>}
               <th className="l">Strategy</th>
               {hasCfg && <th title="ON: every new signal of this strategy becomes a real trade. OFF: none; one already open still closes at its stop, target or exit.">Trading</th>}
               {hasCfg && <th title="Contracts a new real trade of this strategy takes">Lots</th>}
               {hasRank && <th title="Expected net R a trade (R = what a trade risks at its stop)">Exp. R / trade</th>}
-              {hasRank && <th title="How likely the expected R is above zero">Chance &gt; 0</th>}
+              {hasRank && !rank2 && <th title="How likely the expected R is above zero">Chance &gt; 0</th>}
+              {rank2 && (
+                <>
+                  <th title="How likely its record since the pick is real, not luck: compared with the best that luck alone gives among this desk's strategies (the Deflated Sharpe Ratio). Worked out from 30 trades since the pick.">Chance after luck</th>
+                  <th title="Paper trades since it was picked, and about how many its expected R needs to pass the luck check at 95%">Trades since pick</th>
+                  <th className="l" title="2× costs, One trade, Uneven, Fading, Overlap (see the note under the table). They never move the order.">Warnings</th>
+                  <th title="Expected R × its paper trades a day × what one of its trades risks at its stop at its lots now, in dollars and rupees. An estimate.">$ a day</th>
+                  <th title="Its paper record's worst fall from a peak, in R, and in dollars at its lots now: for sizing its lots, not for ranking">Paper drawdown (R)</th>
+                </>
+              )}
               {hasPaper && <th className="l">Paper now</th>}
               {hist && (
                 <>
@@ -1040,6 +1132,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               const net = r ? r.net_usd : lv?.pnl_usd ?? 0;
               const openN = r ? r.open : lv?.open ?? 0;
               const k = p.rank;
+              const k2 = rank2 && k?.tier ? k : null;     // the research's rank (29 Nov)
+              const tip = k ? (k2 ? rankTip2(k) : rankTip(k)) : undefined;
+              const ws = k2 ? warnsOf(k2) : [];
               const c = p.cfg;
               const key = pkey(p);
               const lock = !canPick || !c || !!busy || pickBusy === key;
@@ -1049,7 +1144,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               return (
                 <tr key={key} className={`${inTrade(p) ? "ld-row-on" : ""}${isOff(p) ? " ld-row-off" : ""}`}>
                   {hasRank && (
-                    <td className={k ? `ld-rk ${rankCls(k)}` : "ld-dim"} title={k ? rankTip(k) : "not ranked: the paper side could not be read"}>
+                    <td className={k2 ? `ld-rk ${TIERS[k2.tier ?? "unproven"].cls}` : k ? `ld-rk ${rankCls(k)}` : "ld-dim"}
+                      data-tier={k2 ? TIERS[k2.tier ?? "unproven"].label : undefined}
+                      title={tip ?? "not ranked: the paper side could not be read"}>
                       {k ? k.pos : "—"}</td>
                   )}
                   <td className="l ld-strat">
@@ -1079,9 +1176,28 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     </td>
                   )}
                   {hasRank && (
-                    <td className={`ld-num ${k ? tone(k.edge_r) : ""}`} title={k ? rankTip(k) : undefined}>{k ? sn(k.edge_r) : "—"}</td>
+                    <td className={`ld-num ${k ? tone(k.edge_r) : ""}`} title={tip}>{k ? sn(k.edge_r) : "—"}</td>
                   )}
-                  {hasRank && <td title={k ? rankTip(k) : undefined}>{k ? `${Math.round(100 * k.p_pos)}%` : "—"}</td>}
+                  {hasRank && !rank2 && <td title={tip}>{k ? `${Math.round(100 * k.p_pos)}%` : "—"}</td>}
+                  {rank2 && (
+                    <>
+                      <td className={`ld-pl ${k2?.p_luck === null || k2?.p_luck === undefined ? "ld-dim"
+                        : k2.p_luck >= 0.95 ? "hi" : k2.p_luck >= 0.8 ? "mid" : "lo"}`} title={tip}>
+                        {k2 && k2.p_luck !== null && k2.p_luck !== undefined ? lpct(k2.p_luck) : "—"}</td>
+                      <td className="ld-need" data-need={k2?.need_n ? `of ~${needText(k2.need_n)}` : undefined}
+                        title={k2 ? (k2.need_n ? `${plural(k2.post_n, "paper trade")} since its pick; at its expected ${sr(k2.edge_r)} it needs about ${needText(k2.need_n)} to pass the luck check at 95%`
+                          : `${plural(k2.post_n, "paper trade")} since its pick; its expected R is not above zero, so no number of trades would prove it`) : undefined}>
+                        {k2 ? k2.post_n : "—"}</td>
+                      <td className="l ld-warns" title={k2 ? (ws.length ? ws.map((w) => w.say(k2)).join("\n") : "No warning, or too few trades to judge one") : undefined}>
+                        {ws.length ? ws.map((w) => <span key={w.key} className="ld-wchip">{w.label}</span>) : <span className="ld-dim">—</span>}</td>
+                      <td className={`ld-num ${tone(k2?.usd_day)}`} title={tip}>
+                        {k2 && k2.usd_day !== null && k2.usd_day !== undefined
+                          ? <>{usd(k2.usd_day, true)}{fxNow ? <span className="ld-rs" data-r={inrSigned(k2.usd_day, fxNow)} /> : null}</> : "—"}</td>
+                      <td className="ld-num" title={k2?.risk ? `Worst ${k2.risk.worst_run} loss${k2.risk.worst_run === 1 ? "" : "es"} in a row; worst trade ${sr(k2.risk.worst_r)}` : undefined}>
+                        {k2?.risk ? <>{sn(-k2.risk.max_dd_r, 1)}{k2.risk.max_dd_usd !== null
+                          ? <span className="ld-rs" data-r={`${usd(-k2.risk.max_dd_usd)} at its lots`} /> : null}</> : "—"}</td>
+                    </>
+                  )}
                   {hasPaper && (
                     <>
                       <td className="l">
@@ -1166,8 +1282,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           and no profit factor before a losing trade.
           {hasInv ? ` Capital invested = every real trade's margin added up so far, closed and open (each trade's contracts × its fill ÷ ${L.leverage}x); Returns = the closed trades' net P&L plus the open trades' P&L now; Return % on capital = Returns ÷ Capital invested.${fxNow ? ` Rupees at ₹${fxNow.toFixed(2)} a dollar, today's rate.` : ""}` : null}
         </p>
-        {hasRank && s.rank_method && (
+        {hasRank && s.rank_method && !rank2 && (
           <p className="ld-foot">{`${s.rank_method} Hover a rank for its parts. Green = 70% or more likely positive, amber 50-70%, grey under 50%. It is an estimate from short records, not a promise.`}</p>
+        )}
+        {rank2 && s.rank_method && (
+          <p className="ld-foot">{`${s.rank_method} Hover a rank for its parts. Warnings never move the order: ${WARNS.map((w) => `${w.label} = ${w.what}`).join("; ")}. $ a day = expected R × its paper trades a day × what a trade risks at its stop at its lots now; the paper drawdown is its record's worst fall from a peak. Both are for sizing lots, not for ranking. Estimates from short records, not promises.`}</p>
         )}
         {hasCfg && (
           <p className="ld-foot">
@@ -1556,6 +1675,32 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld .ld-strats td.ld-rk.hi { color: var(--gain); }
         .ld .ld-strats td.ld-rk.mid { color: var(--warn); }
         .ld .ld-strats td.ld-rk.lo { color: var(--text-faint); }
+        /* 29 Nov: the tiers - a label under the rank, drawn from data-tier so the cell's text stays the rank number the
+           app-wide sorter reads - the chance after luck, the trades needed, the warning chips and the tier counts */
+        .ld .ld-strats td.ld-rk.t-proven { color: var(--gain); }
+        .ld .ld-strats td.ld-rk.t-promising { color: var(--warn); }
+        .ld .ld-strats td.ld-rk.t-unproven { color: var(--text-secondary); }
+        .ld .ld-strats td.ld-rk.t-losing { color: var(--loss); }
+        .ld .ld-strats td.ld-rk[data-tier]::after { content: attr(data-tier); display: block; font-family: var(--font-ui);
+                        font-size: 10px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+        .ld .ld-strats td.ld-pl { font-family: var(--font-data); font-weight: 700; }
+        .ld .ld-strats td.ld-pl.hi { color: var(--gain); }
+        .ld .ld-strats td.ld-pl.mid { color: var(--warn); }
+        .ld .ld-strats td.ld-pl.lo { color: var(--text-muted); }
+        .ld .ld-strats td.ld-need[data-need]::after { content: attr(data-need); display: block; font-size: 10.5px; line-height: 1.35;
+                        color: var(--text-muted); white-space: nowrap; }
+        .ld .ld-strats td.ld-warns { white-space: normal; min-width: 96px; }
+        .ld .ld-wchip { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; margin: 1px 4px 1px 0;
+                        border-radius: 999px; background: var(--warn-dim); border: 1px solid var(--warn-border);
+                        color: var(--text-secondary); white-space: nowrap; }
+        .ld .ld-tiers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; font-size: 12px; }
+        .ld .ld-tier { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-weight: 700;
+                       border: 1px solid var(--panel-border); background: var(--panel); cursor: help; }
+        .ld .ld-tier b { font-family: var(--font-data); }
+        .ld .ld-tier.t-proven { color: var(--gain); border-color: var(--gain); }
+        .ld .ld-tier.t-promising { color: var(--warn); border-color: var(--warn-border); }
+        .ld .ld-tier.t-unproven { color: var(--text-secondary); }
+        .ld .ld-tier.t-losing { color: var(--loss); border-color: rgba(var(--loss-rgb), 0.35); }
         .ld .ld-strats td.ld-onoff, .ld .ld-strats td.ld-lots-c { text-align: left; white-space: nowrap; }
         .ld .ld-mini { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 2px; border-radius: 999px; cursor: pointer;
                        border: 1px solid var(--panel-border); background: var(--canvas-soft); color: var(--text-muted);

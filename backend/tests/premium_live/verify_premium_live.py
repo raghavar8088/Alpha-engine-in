@@ -2079,12 +2079,17 @@ async def main():
           "D|BTCUSD": recs("D", good, before=True), "E|BTCUSD": recs("E", good)}
     with M._use("crypto"):
         rk = M._rank([A_, B_, C_, D_, E_, H_], rs, [])
-    tau_a = math.sqrt(1.3 ** 2 / 1000 + 0.1 ** 2)
+    # 29 Nov: a backtest is discounted - half of its difference from its desk's average backtest, (-0.20 + 0.10) / 2,
+    # carries over: -0.05 + 0.5 x (-0.20 + 0.05) = -0.125R, its noise scaled the same, plus 0.15R of drift
+    mu_a = -0.05 + 0.5 * (-0.20 + 0.05)
+    tau_a = math.sqrt((0.5 * 1.3) ** 2 / 1000 + 0.15 ** 2)
     sd_a = M._sd([1.0, -1.0] * 10)
-    mean_a = (-0.20 / tau_a ** 2) / (1 / tau_a ** 2 + 20 / sd_a ** 2)
-    check("a backtest of 1,000 trades at -0.20R and a flat 20-trade paper record: about -0.16R, as the formula says",
-          abs(rk["A|BTCUSD"]["edge_r"] - mean_a) < 1e-3 and rk["A|BTCUSD"]["prior"] == "backtest"
-          and rk["A|BTCUSD"]["post_n"] == 20, (rk["A|BTCUSD"], mean_a))
+    mean_a = (mu_a / tau_a ** 2) / (1 / tau_a ** 2 + 20 / sd_a ** 2)
+    check("a backtest of 1,000 trades at -0.20R, discounted to -0.125R (half its gap to the desk's average backtest), "
+          "and a flat 20-trade paper record: about -0.09R, as the formula says",
+          abs(rk["A|BTCUSD"]["prior_r"] + 0.125) < 1e-9 and rk["A|BTCUSD"]["bt_r"] == -0.20
+          and abs(rk["A|BTCUSD"]["edge_r"] - mean_a) < 1e-3 and rk["A|BTCUSD"]["prior"] == "backtest"
+          and rk["A|BTCUSD"]["post_n"] == 20 and abs(mean_a + 0.087) < 0.005, (rk["A|BTCUSD"], mean_a))
     check("no trades and no backtest: its desk's average backtest, (-0.20 + 0.10) / 2, about 40% likely positive",
           abs(rk["B|BTCUSD"]["edge_r"] + 0.05) < 1e-9 and rk["B|BTCUSD"]["prior"] == "untested"
           and 0.39 < rk["B|BTCUSD"]["p_pos"] < 0.41, rk["B|BTCUSD"])
@@ -3262,6 +3267,179 @@ async def main():
     check("48: only a book with a desk to draw from shows a history: the bitcoin desk and the Premium Gold book do not",
           c48.get("history") is None and g48.get("history") is None and M.DESKS["premium_btc"].history_from == "crypto",
           (c48.get("history"), g48.get("history")))
+
+    # ── 49. 29 Nov: the research's ranking ─────────────────────────────────────────────────────────────────────────────
+    section("49. 29 Nov: tier first (a luck check of the record since the pick), then the expected R; warnings, paper "
+            "risk, overlap and dollars a day beside it, never in the order")
+    import threading
+    nd = M.NormalDist()
+    CLOCK[0] = TP + 40 * 86400                                  # 40 days after the section-38 pick time
+
+    def exact_max(n):                                           # E[max of n standard normals], integrated
+        tot, x, step = 0.0, -9.0, 0.001
+        while x < 9.0:
+            tot += x * n * nd.pdf(x) * nd.cdf(x) ** (n - 1) * step
+            x += step
+        return tot
+    bars = {n: (M._luck_bar(n), exact_max(n)) for n in (2, 10, 32, 100, 344)}
+    check("the luck bar: the t-stat the luckiest of n no-edge strategies shows - 0 for one, then within 0.06 of the exact "
+          "expected maximum of n normals (about 2.1 for the bitcoin desk's 32, 2.9 for the gold desk's 344), rising with n",
+          M._luck_bar(1) == 0.0 and all(abs(a - b) < 0.06 for a, b in bars.values())
+          and all(bars[a][0] < bars[b][0] for a, b in ((2, 10), (10, 32), (32, 100), (100, 344)))
+          and abs(bars[32][0] - 2.1) < 0.05 and abs(bars[344][0] - 2.94) < 0.05,
+          {n: (round(a, 3), round(b, 3)) for n, (a, b) in bars.items()})
+
+    def recs49(acct, rs_, start, step=3600.0, cost=None, entry=None, unit=None):
+        return [(start + i * step, float(x), f"{acct}-49-{i}", cost, entry, unit) for i, x in enumerate(rs_)]
+
+    def pk(acct, bt, src=M.PREMIUM):                            # section 38's (that name was reused since)
+        return M.Pick(acct, "BTCUSD", "BTCUSD", acct, 0, 0.0, 0.0, 0, bt, AT, src, None if src == M.PREMIUM else "t")
+    T49 = TP + 3600
+    P1, P2, P3, P4 = (pk(a, "never backtested") for a in ("P1", "P2", "P3", "P4"))
+    P5 = pk("P5", "earns: +0.50R a trade over 3,000 trades")     # a good backtest, nothing since the pick
+    P6 = pk("P6", "loses: -0.50R a trade over 3,000 trades")     # a bad backtest, a losing record
+    rs49 = {"P1|BTCUSD": recs49("P1", [3.0, -1.0] * 30, T49),             # 60 trades at +1R since the pick
+            "P2|BTCUSD": recs49("P2", [1.5, -1.0] * 100, T49, step=600.0), # 200 at +0.25R since the pick
+            "P3|BTCUSD": recs49("P3", [3.0, -1.0] * 10, T49),              # 20 strong ones: too few to judge
+            "P4|BTCUSD": recs49("P4", [3.0, -1.0] * 30, TP - 3 * 86400),   # P1's 60, all before the pick
+            "P6|BTCUSD": recs49("P6", [1.0, -2.0] * 15, T49)}
+    with M._use("crypto"):
+        r49 = M._rank([P1, P2, P3, P4, P5, P6], rs49, [])
+    v = {k.split("|")[0]: x for k, x in r49.items()}
+    bar6 = M._luck_bar(6)
+    sd1 = M._sd([3.0, -1.0] * 30)
+    want1 = nd.cdf((1.0 / sd1) * math.sqrt(59) - bar6)          # a two-point record: no skew, kurtosis 1 - no adjustment
+    check("Proven: 60 trades since the pick at +1R; its chance after luck = Phi(SR x sqrt(59) - the bar for 6 strategies), "
+          "99%; t = SR x sqrt(60)",
+          v["P1"]["tier"] == "proven" and abs(v["P1"]["p_luck"] - want1) < 1e-3 and v["P1"]["p_luck"] > 0.99
+          and abs(v["P1"]["t_post"] - math.sqrt(60) / sd1) < 1e-2 and v["P1"]["luck_n"] == 6
+          and abs(v["P1"]["luck_bar"] - bar6) < 1e-3, v["P1"])
+    check("Promising: 200 trades since the pick at +0.25R, 80-95% after luck",
+          v["P2"]["tier"] == "promising" and 0.80 <= v["P2"]["p_luck"] < 0.95, v["P2"])
+    check("Unproven: 20 strong trades since the pick (under 30: no chance worked out - from so few it is noise - only "
+          "its t-stat), the same 60 trades from BEFORE the pick (nothing since), and a good backtest with no record",
+          v["P3"]["tier"] == v["P4"]["tier"] == v["P5"]["tier"] == "unproven" and v["P3"]["post_n"] == 20
+          and v["P3"]["p_luck"] is None and v["P3"]["t_post"] > 2 and v["P4"]["p_luck"] is None
+          and v["P4"]["t_post"] is None and v["P4"]["pre_n"] == 60 and v["P4"]["post_n"] == 0 and v["P5"]["p_luck"] is None
+          and all(v[a]["edge_r"] > 0 for a in ("P3", "P4", "P5")),
+          {a: (v[a]["tier"], v[a]["p_luck"], v[a]["t_post"]) for a in ("P3", "P4", "P5")})
+    check("Likely losing: an expected R below zero, whatever else", v["P6"]["tier"] == "losing" and v["P6"]["edge_r"] < 0,
+          v["P6"])
+    check("tier first, then expected R: Proven, Promising (+0.21R) ABOVE an Unproven +0.25R, the Unproven by expected R, "
+          "then Likely losing",
+          [a for a, _ in sorted(v.items(), key=lambda kv: kv[1]["pos"])] == ["P1", "P2", "P5", "P3", "P4", "P6"]
+          and v["P2"]["edge_r"] < v["P5"]["edge_r"], {a: (x["pos"], x["tier"], x["edge_r"]) for a, x in v.items()})
+    sr5 = v["P5"]["edge_r"] / v["P5"]["s_r"]
+    need5 = max(30, math.ceil(1 + ((nd.inv_cdf(0.95) * math.sqrt(1 + sr5 * sr5 / 2) + bar6) / sr5) ** 2))
+    check("trades needed: what its expected edge needs since the pick to pass the luck check at 95% (the minimum track "
+          "record), at least 30; none for an edge below zero",
+          v["P5"]["need_n"] == need5 and need5 > 300 and v["P6"]["need_n"] is None and v["P1"]["need_n"] >= 30,
+          (v["P5"]["need_n"], need5, v["P1"]["need_n"]))
+    check("the backtest's discount: +0.50R over 3,000 trades on a desk whose backtests average 0 starts at +0.25R",
+          abs(v["P5"]["prior_r"] - 0.25) < 1e-9 and v["P5"]["bt_r"] == 0.5 and abs(v["P6"]["prior_r"] + 0.25) < 1e-9,
+          (v["P5"]["prior_r"], v["P6"]["prior_r"]))
+
+    # the warnings
+    MON = datetime(2026, 12, 7, 6, 30, tzinfo=UTC).timestamp()   # a Monday, 12:00 IST
+    W = 7 * 86400
+    F1, F2, F3, F4, R1 = (pk(a, "never backtested") for a in ("F1", "F2", "F3", "F4", "R1"))
+    f1 = [(MON, 12.0, "f1-0", None, None, None)] + [(MON + w * W + i * 3600, -1.0, f"f1-{w}-{i}", None, None, None)
+                                                    for w in (1, 2, 3) for i in range(3)]
+    f2 = recs49("F2", [1.0] * 20 + [-0.5] * 20, MON, step=600.0)
+    f3 = recs49("F3", [1.0, -0.5] * 10, MON, step=600.0, cost=0.4)
+    f4 = [(MON + (i // 5) * W + (i % 5) * 3600, x, f"f4-{i}", 0.01, None, None) for i, x in enumerate([1.0, -0.5] * 10)]
+    r1 = recs49("R1", [1.0, -2.0, -1.0, 3.0, -4.0], MON)
+    with M._use("crypto"):
+        rf = M._rank([F1, F2, F3, F4, R1], {"F1|BTCUSD": f1, "F2|BTCUSD": f2, "F3|BTCUSD": f3, "F4|BTCUSD": f4,
+                                             "R1|BTCUSD": r1}, [])
+    f = {k.split("|")[0]: x for k, x in rf.items()}
+    check("'one trade': +12R then nine -1R: +3R in all, -9R without its best trade; 'uneven': up in 1 of its 4 weeks",
+          f["F1"]["flags"]["best_trade"] is True and f["F1"]["checks"]["wo_best_r"] == -9.0
+          and f["F1"]["flags"]["uneven"] is True and (f["F1"]["checks"]["weeks"], f["F1"]["checks"]["weeks_up"]) == (4, 1)
+          and f["F1"]["flags"]["fading"] is None and f["F1"]["flags"]["costs_2x"] is None, f["F1"])
+    check("'fading': 20 trades at +1R, then 20 at -0.5R - the last half against the first; one week only: 'uneven' not "
+          "judged",
+          f["F2"]["flags"]["fading"] is True and f["F2"]["checks"]["recent_n"] == 20 and f["F2"]["checks"]["recent_r"] == -0.5
+          and f["F2"]["checks"]["older_r"] == 1.0 and f["F2"]["flags"]["uneven"] is None
+          and f["F2"]["flags"]["best_trade"] is False, f["F2"])
+    check("'double costs': above zero, but not with the paper desk's 0.4R of costs a trade paid twice; with 0.01R it "
+          "still is",
+          f["F3"]["edge_r"] > 0 and f["F3"]["flags"]["costs_2x"] is True and f["F3"]["checks"]["cost_r"] == 0.4
+          and abs(f["F3"]["checks"]["edge_2x_r"] - (f["F3"]["edge_r"] - 0.4)) < 1e-3
+          and f["F4"]["flags"]["costs_2x"] is False, (f["F3"]["checks"], f["F4"]["checks"]))
+    check("a steady record: up in all 4 weeks, no lucky trade, not fading, costs fine - no warning",
+          f["F4"]["flags"] == {"costs_2x": False, "best_trade": False, "uneven": False, "fading": False, "overlap": None},
+          f["F4"]["flags"])
+    check("paper risk: +1, -2, -1, +3, -4 = a 4R drawdown, 2 losses in a row at worst, the worst trade -4R",
+          f["R1"]["risk"]["max_dd_r"] == 4.0 and f["R1"]["risk"]["worst_run"] == 2 and f["R1"]["risk"]["worst_r"] == -4.0
+          and f["R1"]["risk"]["max_dd_usd"] is None, f["R1"]["risk"])
+    check("warnings never move the order: within a tier, still by expected R",
+          [a for a, _ in sorted(f.items(), key=lambda kv: kv[1]["pos"])]
+          == sorted(f, key=lambda a: (M.TIER_ORDER[f[a]["tier"]], -f[a]["edge_r"])), {a: (x["pos"], x["edge_r"]) for a, x in f.items()})
+
+    # overlap: two strategies whose daily results move together; only an ON strategy counts
+    O1, O2, O3 = (pk(a, "never backtested") for a in ("O1", "O2", "O3"))
+    days = [CLOCK[0] - k * 86400 - 3600 for k in range(1, 7)]
+    o_rs = {"O1|BTCUSD": [(t, x, f"o1-{i}") for i, (t, x) in enumerate(zip(days, [1.0, -1.0, 2.0, -2.0, 0.5, 1.0]))],
+            "O2|BTCUSD": [(t, x, f"o2-{i}") for i, (t, x) in enumerate(zip(days, [1.0, -1.0, 2.0, -2.0, 0.5, 1.0]))],
+            "O3|BTCUSD": [(t, x, f"o3-{i}") for i, (t, x) in enumerate(zip(days, [-1.0, 1.0, 0.3, 2.0, -1.0, -0.2]))]}
+    with M._use("crypto"):
+        ro = M._rank([O1, O2, O3], o_rs, [])
+        ro_off = M._rank([O1, O2, O3], o_rs, [], {"pick_cfg": {"O2|BTCUSD": {"contracts": 1, "on": False}}})
+    check("'overlap': O1 and O2 had the same daily results on 6 days: each names the other, correlation 1.0",
+          ro["O1|BTCUSD"]["checks"]["like"]["acct"] == "O2" and ro["O1|BTCUSD"]["checks"]["like"]["corr"] == 1.0
+          and ro["O1|BTCUSD"]["flags"]["overlap"] is True and ro["O2|BTCUSD"]["checks"]["like"]["acct"] == "O1"
+          and ro["O3|BTCUSD"]["flags"]["overlap"] is False, {k: x["checks"]["like"] for k, x in ro.items()})
+    check("... with O2 switched OFF, O1 is compared only with the ON ones: no overlap",
+          ro_off["O1|BTCUSD"]["checks"]["like"]["acct"] == "O3" and ro_off["O1|BTCUSD"]["flags"]["overlap"] is False,
+          {k: x["checks"]["like"] for k, x in ro_off.items()})
+
+    # dollars: what a trade risks at today's size, trades a day, and the expected dollars a day
+    D1 = pk("D1", "never backtested")
+    d_rs = {"D1|BTCUSD": [(CLOCK[0] - (i + 1) * 43200, x, f"d1-{i}", None, 60000.0, 300.0)
+                          for i, x in enumerate([1.0, -0.5] * 5)]}      # 10 trades over the last 5 days
+    st_min = {"products": {"BTCUSD": {"contract_value": 0.001}}, "sizing": "min",
+              "pick_cfg": {"D1|BTCUSD": {"contracts": 2, "on": True}}}
+    st_risk = {"products": {"BTCUSD": {"contract_value": 0.001}}, "sizing": "risk", "risk_usd": 2.0}
+    with M._use("crypto"):
+        dm = M._rank([D1], d_rs, [], st_min)["D1|BTCUSD"]
+        dr = M._rank([D1], d_rs, [], st_risk)["D1|BTCUSD"]
+    check("dollars at 2 lots: a 300-dollar stop x 0.001 BTC x 2 = $0.60 a trade; 10 trades in its 5 days = 2 a day; "
+          "$ a day = expected R x 2 x $0.60; its 0.5R drawdown = $0.30",
+          dm["usd_risk"] == 0.6 and dm["per_day"] == 2.0 and abs(dm["usd_day"] - dm["edge_r"] * 2.0 * 0.6) < 1e-3
+          and dm["risk"]["max_dd_usd"] == round(dm["risk"]["max_dd_r"] * 0.6, 4), dm)
+    check("... and with the desk sizing $2 of risk a trade: floor(2 / 0.30) = 6 contracts, $1.80",
+          abs(dr["usd_risk"] - 1.8) < 1e-9, dr["usd_risk"])
+
+    # on the page: worked out in a thread, kept with the paper view until something it reads changes
+    db = fresh(btc=69000.0)
+    for i in range(12):
+        paper(db, "TH-05", "BTCUSD", 1, 69000.0, 68700.0, 69600.0, ago=40000 - i * 1000, open=False,
+              r_net=1.5 if i % 2 else -1.0, exit_t=int(CLOCK[0] - 30000 + i * 1000), cost_r=0.05, unit=300.0)
+    calls = []
+    real_rank = M._rank
+
+    def counting(*a, **kw):
+        calls.append(threading.current_thread() is threading.main_thread())
+        return real_rank(*a, **kw)
+    M._rank = counting
+    try:
+        s1 = await M.status("crypto")
+        s2 = await M.status("crypto")
+        off = await M.set_pick("TH-05|BTCUSD", on=False, desk="crypto")
+        s3 = await M.status("crypto")
+    finally:
+        M._rank = real_rank
+    th = next(p for p in s3["picks"] if p["acct"] == "TH-05" and p["mkt"] == "BTCUSD")["rank"]
+    poss = sorted(p["rank"]["pos"] for p in s1["picks"])
+    check("on the page: worked out once, in a thread off the event loop; kept while nothing changes; again after a switch",
+          calls == [False, False] and off["ok"] and s1["picks"][0]["rank"] == s2["picks"][0]["rank"], (calls, off))
+    check("... every strategy with its tier and luck check (the bar for the desk's 32), ranked 1..32 once; the paper "
+          "desk's recorded costs reach the rank (0.05R a trade)",
+          poss == list(range(1, 33)) and all(p["rank"]["tier"] in M.TIER_ORDER and p["rank"]["luck_n"] == 32
+                                             for p in s1["picks"])
+          and "tier first" in s1["rank_method"] and "expected net R a trade" in s1["rank_method"]
+          and th["checks"]["cost_r"] == 0.05 and th["post_n"] + th["pre_n"] == 12, th)
 
 
 if __name__ == "__main__":
