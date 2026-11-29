@@ -92,18 +92,22 @@ def _status_of(code: int) -> str:
         else "paywalled" if code == 402 else "failed"
 
 
-def source_import(db, url: str, asset: str, meta: dict | None = None, beat=lambda **k: {}) -> dict:
-    """Fetch one URL into a source (or a new version of the same source). Returns a result for the job."""
+def source_import(db, url: str, asset: str, meta: dict | None = None, beat=lambda **k: {},
+                  source_id: str | None = None) -> dict:
+    """Fetch one URL into a source (or a new version of the same source). Returns a result for the job.
+    `source_id` names the stored source being re-checked (the weekly refresh): its own record gets the new version and
+    the check result - a curated source is never duplicated under a URL-derived id, and its curated text is kept."""
     meta = meta or {}
     res = urlguard.fetch(url)
     beat(http=1 + len(res["redirects"]), note=f"fetched {res['status']} {res['content_type']}")
     final = res["final_url"]
-    sid = "src.web-" + sha(final)[:14]
+    sid = source_id or ("src.web-" + sha(final)[:14])
     t = time.time()
     parsed = _parse(res) if res["status"] < 400 else {"text": ""}
     text = parsed.get("text") or ""
     th, bh = sha(text), sha(res["body"])
-    old = col(db, "sources").find_one({"$or": [{"_id": sid}, {"canonical_url": final}]})
+    old = (col(db, "sources").find_one({"_id": source_id}) if source_id else
+           col(db, "sources").find_one({"$or": [{"_id": sid}, {"canonical_url": final}, {"url": url}]}))
     if old is not None:
         sid = old["_id"]
     last = col(db, "source_versions").find_one({"source_id": sid}, sort=[("version", -1)])
@@ -166,7 +170,7 @@ def source_refresh(db, asset: str, job_checkpoint: dict, beat, limit: int = 40) 
         s = col(db, "sources").find_one({"_id": sid}, {"url": 1, "origin": 1})
         t = time.time()
         try:
-            r = source_import(db, s["url"], asset, beat=beat) if s else None
+            r = source_import(db, s["url"], asset, beat=beat, source_id=sid) if s else None
             kind = "changed" if r and r["outcome"] == "new version" else r["access"] if r and r["access"] != "ok" else "unchanged"
             out[kind if kind in out else "error"] += 1
             col(db, "sources").update_one({"_id": sid}, {"$set": {"refresh": {"checked_at": t, "result": kind,

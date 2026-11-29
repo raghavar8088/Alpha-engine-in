@@ -373,6 +373,21 @@ def t_documents():
         check("documents: a refused page is recorded as blocked, with no text and no version",
               r5["access"] == "blocked" and d["access_status"] == "blocked" and not d["text_sample"]
               and col(db, "source_versions").count_documents({"source_id": r5["source_id"]}) == 0)
+        # the weekly refresh updates the curated record itself (found on the box, 29 Nov: it used to add a duplicate
+        # 'src.web-...' source for every curated page it re-checked)
+        state.update(gone=False, status=200, v=7)
+        n0 = col(db, "sources").count_documents({})
+        cur = col(db, "sources").find_one({"origin": "seed", "url": {"$regex": "^https://"}})
+        out = I.source_refresh(db, "BTC", {"todo": [cur["_id"]]}, beat=lambda **k: {})
+        after = col(db, "sources").find_one({"_id": cur["_id"]})
+        check("documents: the weekly refresh updates a curated source in place (no duplicate; curated text kept)",
+              col(db, "sources").count_documents({}) == n0 and out["checked"] == 1 and out["changed"] == 1
+              and after["refresh"]["result"] == "changed" and after["summary"] == cur["summary"]
+              and after["excerpts"] == cur["excerpts"] and after["access_status"] == cur["access_status"]
+              and col(db, "source_versions").count_documents({"source_id": cur["_id"]}) == 1)
+        r6 = I.source_import(db, cur["url"], "BTC")
+        check("documents: importing a URL that is already a curated source adds no duplicate",
+              r6["source_id"] == cur["_id"] and col(db, "sources").count_documents({}) == n0)
     finally:
         I.urlguard.fetch = orig
 
