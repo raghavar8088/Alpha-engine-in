@@ -52,7 +52,13 @@
 // for those strategies only: the strategies table, their open positions, paper trades and decisions, and their results
 // added up from each one's own (only the figures that add up exactly). The desk's own switch, trade size and Flatten act
 // on every strategy of the desk, so a view shows the desk's state without them.
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+// 29 Nov 2026 (night, the owner's order for the Delta Exchange Live Trading module, cols="delta"): its strategies tables
+// run Rank, Strategy, Trading, Lots, Capital invested, Returns, Return % on capital, the real results (Trades, Win %,
+// PF, t-stat, Net P&L, Return %, Trading days, Avg % / trading day, Open now), the rank's figures (Exp. R / trade,
+// Chance after luck, Trades since pick, Warnings, $ a day, Paper drawdown) and the paper side (Paper now, Paper so
+// far); a second book's history on the desk it came from comes last. The Premium Strategies page keeps the old order
+// (cols="classic", the default). The cells are the same either way: COL_ORDER only lays their groups out.
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { apiFetch } from "../../lib/api";
 
 type Rec = { trades: number; wins: number; pnl_usd: number; open: number };
@@ -848,10 +854,21 @@ type SFilter = "all" | "copied" | "skipped" | "not";
 const copied = (x: Signal) => ["open", "entering", "closing", "closed"].includes(x.desk.status);
 const notCopied = (x: Signal) => ["before", "off", "missed"].includes(x.desk.status);
 
+/** The strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night). */
+type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "inv" | "results" | "paperSoFar";
+/** "classic": the order of 21-29 Nov (the Premium Strategies page's copy of the gold desk keeps it). "delta": the owner's
+ *  order on the Delta Exchange Live Trading module - Capital invested, Returns, Return % on capital and the real results
+ *  first, then the rank's figures and the paper side; a second book's history on its other desk last. */
+export type ColOrder = "classic" | "delta";
+const COL_ORDER: Record<ColOrder, ColGroup[]> = {
+  classic: ["exp", "chance", "rank2", "paperNow", "hist", "inv", "results", "paperSoFar"],
+  delta: ["inv", "results", "exp", "chance", "rank2", "paperNow", "paperSoFar", "hist"],
+};
+
 /** What the page shows, given the desk's status: no state of its own beyond its props (and the trade-log filter). */
 export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, saved, ask, pendingRisk, busy, msg, onToggle,
   onShadow, onFlatten, onRisk, onSubmitPin, onCancel, onForgetPin, intro, onPick, pickBusy = null, pendingPick = null, pickMsg = null, notes = null, onNote, noteBusy = null,
-  noteMax = 1000, scope = null }: {
+  noteMax = 1000, scope = null, cols = "classic" }: {
   s: LiveStatus; now: number; pin: string; setPin: (v: string) => void; remember: boolean; setRemember: (v: boolean) => void;
   saved: boolean; ask: Ask; pendingRisk: number | "min" | null; busy: string | null; msg: string | null; onToggle: () => void;
   onShadow: () => void; onFlatten: () => void; onRisk: (r: number | "min") => void; onSubmitPin: () => void; onCancel: () => void;
@@ -864,6 +881,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   noteMax?: number;
   // a view of the gold desk (29 Nov, evening): s then holds only its strategies and their trades; null = the whole desk
   scope?: ScopeInfo | null;
+  // the strategies table's column order (29 Nov, night): "delta" on the Delta Exchange Live Trading module
+  cols?: ColOrder;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const isLive = s.mode === "live";
@@ -985,6 +1004,43 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const histShown = hist ? (hm ? hist.trades.filter((t) => hm(t.acct)) : hist.trades) : [];
   const HR = hist?.results ?? null;
   const pv = s.paper_view;
+  // the strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night): COL_ORDER[cols]
+  // lays them out - the owner's order on the Delta Exchange Live Trading module, the order of 21-29 Nov elsewhere
+  const heads: Record<ColGroup, ReactNode> = {
+    exp: hasRank ? <th title="Expected net R a trade (R = what a trade risks at its stop)">Exp. R / trade</th> : null,
+    chance: hasRank && !rank2 ? <th title="How likely the expected R is above zero">Chance &gt; 0</th> : null,
+    rank2: rank2 ? (
+                <>
+                  <th title="How likely its record since the pick is real, not luck: compared with the best that luck alone gives among this desk's strategies (the Deflated Sharpe Ratio). Worked out from 30 trades since the pick.">Chance after luck</th>
+                  <th title="Paper trades since it was picked, and about how many its expected R needs to pass the luck check at 95%">Trades since pick</th>
+                  <th className="l" title="2× costs, One trade, Uneven, Fading, Overlap (see the note under the table). They never move the order.">Warnings</th>
+                  <th title="Expected R × its paper trades a day × what one of its trades risks at its stop at its lots now, in dollars and rupees. An estimate.">$ a day</th>
+                  <th title="Its paper record's worst fall from a peak, in R, and in dollars at its lots now: for sizing its lots, not for ranking">Paper drawdown (R)</th>
+                </>
+    ) : null,
+    paperNow: hasPaper ? <th className="l">Paper now</th> : null,
+    hist: hist ? (
+                <>
+                  <th title={`Every real trade of the strategy on the ${histLabel}, closed (its open ones in the tooltip): its history there, not this book's own`}>{`Trades on the ${histLabel}`}</th>
+                  <th title={`Share of its closed real trades on the ${histLabel} that made money`}>Won there</th>
+                  <th title={`Net P&L of its closed real trades on the ${histLabel}, after Delta's fees, in dollars and rupees`}>Net P&amp;L there</th>
+                </>
+    ) : null,
+    inv: hasInv ? (
+                <>
+                  <th title="Every real trade's margin added up so far, closed and open (each trade's contracts × its fill price ÷ the leverage), in dollars and rupees">Capital invested</th>
+                  <th title="What that capital returned so far: the closed trades' net P&L after Delta's fees, plus the open trades' P&L now, in dollars and rupees">Returns</th>
+                  <th title="Returns ÷ Capital invested">Return % on capital</th>
+                </>
+    ) : null,
+    results: (
+      <>
+        <th>Trades</th><th>Win %</th><th>PF</th><th>t‑stat</th><th>Net P&amp;L</th><th>Return %</th><th>Trading days</th>
+        <th>Avg % / trading day</th><th>Open now</th>
+      </>
+    ),
+    paperSoFar: hasPaper ? <th className="l">Paper so far</th> : null,
+  };
   return (
     <div className="ld">
       <div className="ld-warn" role="note">
@@ -1248,34 +1304,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               <th className="l">Strategy</th>
               {hasCfg && <th title="ON: every new signal of this strategy becomes a real trade. OFF: none; one already open still closes at its stop, target or exit.">Trading</th>}
               {hasCfg && <th title="Contracts a new real trade of this strategy takes">Lots</th>}
-              {hasRank && <th title="Expected net R a trade (R = what a trade risks at its stop)">Exp. R / trade</th>}
-              {hasRank && !rank2 && <th title="How likely the expected R is above zero">Chance &gt; 0</th>}
-              {rank2 && (
-                <>
-                  <th title="How likely its record since the pick is real, not luck: compared with the best that luck alone gives among this desk's strategies (the Deflated Sharpe Ratio). Worked out from 30 trades since the pick.">Chance after luck</th>
-                  <th title="Paper trades since it was picked, and about how many its expected R needs to pass the luck check at 95%">Trades since pick</th>
-                  <th className="l" title="2× costs, One trade, Uneven, Fading, Overlap (see the note under the table). They never move the order.">Warnings</th>
-                  <th title="Expected R × its paper trades a day × what one of its trades risks at its stop at its lots now, in dollars and rupees. An estimate.">$ a day</th>
-                  <th title="Its paper record's worst fall from a peak, in R, and in dollars at its lots now: for sizing its lots, not for ranking">Paper drawdown (R)</th>
-                </>
-              )}
-              {hasPaper && <th className="l">Paper now</th>}
-              {hist && (
-                <>
-                  <th title={`Every real trade of the strategy on the ${histLabel}, closed (its open ones in the tooltip): its history there, not this book's own`}>{`Trades on the ${histLabel}`}</th>
-                  <th title={`Share of its closed real trades on the ${histLabel} that made money`}>Won there</th>
-                  <th title={`Net P&L of its closed real trades on the ${histLabel}, after Delta's fees, in dollars and rupees`}>Net P&amp;L there</th>
-                </>
-              )}
-              {hasInv && (
-                <>
-                  <th title="Every real trade's margin added up so far, closed and open (each trade's contracts × its fill price ÷ the leverage), in dollars and rupees">Capital invested</th>
-                  <th title="What that capital returned so far: the closed trades' net P&L after Delta's fees, plus the open trades' P&L now, in dollars and rupees">Returns</th>
-                  <th title="Returns ÷ Capital invested">Return % on capital</th>
-                </>
-              )}
-              <th>Trades</th><th>Win %</th><th>PF</th><th>t‑stat</th><th>Net P&amp;L</th><th>Return %</th><th>Trading days</th>
-              <th>Avg % / trading day</th><th>Open now</th>{hasPaper && <th className="l">Paper so far</th>}</tr>
+              {COL_ORDER[cols].map((g) => <Fragment key={g}>{heads[g]}</Fragment>)}</tr>
           </thead>
           <tbody>
             {picksShown.map((p) => {
@@ -1297,6 +1326,107 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               const lotsNote = !canPick ? "Shown read-only: the server does not take changes yet"
                 : !oneContract ? `Not used while the desk sizes every trade by ${usd(L.risk_usd)} of risk`
                 : `${c?.contracts ?? 1} contract${(c?.contracts ?? 1) === 1 ? "" : "s"} a trade; 1 to ${c?.max ?? 1}. A trade already open keeps its size.`;
+              // its cells after Lots, in the same groups as the header (29 Nov 2026, night)
+              const cells: Record<ColGroup, ReactNode> = {
+                exp: hasRank ? (
+                    <td className={`ld-num ${k ? tone(k.edge_r) : ""}`} title={tip}>{k ? sn(k.edge_r) : "—"}</td>
+                ) : null,
+                chance: hasRank && !rank2 ? <td title={tip}>{k ? `${Math.round(100 * k.p_pos)}%` : "—"}</td> : null,
+                rank2: rank2 ? (
+                    <>
+                      <td className={`ld-pl ${k2?.p_luck === null || k2?.p_luck === undefined ? "ld-dim"
+                        : k2.p_luck >= 0.95 ? "hi" : k2.p_luck >= 0.8 ? "mid" : "lo"}`} title={tip}>
+                        {k2 && k2.p_luck !== null && k2.p_luck !== undefined ? lpct(k2.p_luck) : "—"}</td>
+                      <td className="ld-need" data-need={k2?.need_n ? `of ~${needText(k2.need_n)}` : undefined}
+                        title={k2 ? (k2.need_n ? `${plural(k2.post_n, "paper trade")} since its pick; at its expected ${sr(k2.edge_r)} it needs about ${needText(k2.need_n)} to pass the luck check at 95%`
+                          : `${plural(k2.post_n, "paper trade")} since its pick; its expected R is not above zero, so no number of trades would prove it`) : undefined}>
+                        {k2 ? k2.post_n : "—"}</td>
+                      <td className="l ld-warns" title={k2 ? (ws.length ? ws.map((w) => w.say(k2)).join("\n") : "No warning, or too few trades to judge one") : undefined}>
+                        {ws.length ? ws.map((w) => <span key={w.key} className="ld-wchip">{w.label}</span>) : <span className="ld-dim">—</span>}</td>
+                      <td className={`ld-num ${tone(k2?.usd_day)}`} title={tip}>
+                        {k2 && k2.usd_day !== null && k2.usd_day !== undefined
+                          ? <>{usd(k2.usd_day, true)}{fxNow ? <span className="ld-rs" data-r={inrSigned(k2.usd_day, fxNow)} /> : null}</> : "—"}</td>
+                      <td className="ld-num" title={k2?.risk ? `Worst ${k2.risk.worst_run} loss${k2.risk.worst_run === 1 ? "" : "es"} in a row; worst trade ${sr(k2.risk.worst_r)}` : undefined}>
+                        {k2?.risk ? <>{sn(-k2.risk.max_dd_r, 1)}{k2.risk.max_dd_usd !== null
+                          ? <span className="ld-rs" data-r={`${usd(-k2.risk.max_dd_usd)} at its lots`} /> : null}</> : "—"}</td>
+                    </>
+                ) : null,
+                paperNow: hasPaper ? (
+                    <>
+                      <td className="l">
+                        {p.paper === null || p.paper === undefined ? <span className="ld-dim">—</span> : o ? (
+                          <>
+                            <span className="ld-badge open">In a trade</span>{" "}
+                            <span className={`ld-side ${o.side > 0 ? "long" : "short"}`}>{o.side > 0 ? "Long" : "Short"}</span>
+                            <div className="ld-sub">{`since ${ist(o.entry_t)} · ${o.r_now !== null ? `${rr(o.r_now)} now` : "marked at the next bar"}${p.paper.open.length > 1 ? ` · ${p.paper.open.length} open` : ""}`}</div>
+                          </>
+                        ) : (
+                          <>
+                            <span className="ld-badge skipped">Waiting</span>
+                            <div className="ld-sub">{p.paper.last_t ? `last signal ${ist(p.paper.last_t)}` : "no paper trade yet"}</div>
+                          </>
+                        )}
+                      </td>
+                    </>
+                ) : null,
+                hist:
+                  hist ? (() => {
+                    const h = p.history ?? null;
+                    const hn = h?.trades ?? 0;
+                    return (
+                      <>
+                        <td title={h?.open ? `${plural(h.open, "real trade")} open there now` : undefined}>{hn || (h?.open ? 0 : "—")}</td>
+                        <td>{hn && h ? `${(h.win_pct ?? 0).toFixed(1)}%` : "—"}</td>
+                        <td className={`ld-num ${hn && h ? tone(h.net_usd) : ""}`}>
+                          {hn && h ? <>{usd(h.net_usd, true)}{fxNow ? <span className="ld-rs" data-r={inrSigned(h.net_usd, fxNow)} /> : null}</> : "—"}</td>
+                      </>
+                    );
+                  })() : null,
+                inv:
+                  hasInv ? (() => {
+                    const inv = r?.invested_usd ?? 0;
+                    const ret = r?.returns_usd ?? 0;
+                    const has = !!r && inv > 0;
+                    const how = has ? `${plural(n + openN, "real trade")} (${n} closed, ${openN} open) at ${L.leverage}x` : undefined;
+                    return (
+                      <>
+                        <td className="ld-num" title={how}>
+                          {has ? <>{usd(inv)}{fxNow ? <span className="ld-rs" data-r={inr(inv, fxNow)} /> : null}</> : "—"}</td>
+                        <td className={`ld-num ${has ? tone(ret) : ""}`}
+                          title={has ? `closed ${usd(net, true)} + open ${usd(r?.open_usd ?? 0, true)}` : undefined}>
+                          {has ? <>{usd(ret, true)}{fxNow ? <span className="ld-rs" data-r={inrSigned(ret, fxNow)} /> : null}</> : "—"}</td>
+                        <td className={`ld-num ${has ? tone(r?.invested_return_pct) : ""}`}
+                          title={has ? `${usd(ret, true)} on ${usd(inv)}` : undefined}>
+                          {has ? spct(r?.invested_return_pct) : "—"}</td>
+                      </>
+                    );
+                  })() : null,
+                results: (
+                  <>
+                  <td>{n || openN ? n : "—"}</td>
+                  <td>{n ? `${(r?.win_pct ?? (100 * wins) / n).toFixed(1)}%` : "—"}</td>
+                  <td title={r && n && r.pf === null ? "no losing trade yet" : undefined}>{r && n && r.pf !== null ? num(r.pf) : "—"}</td>
+                  <td title={n && n < MIN_T ? `no t under ${MIN_T} trades` : undefined}>{r && n >= MIN_T && r.t !== null ? num(r.t) : "—"}</td>
+                  <td className={`ld-num ${n ? tone(net) : ""}`}>{n ? usd(net, true) : "—"}</td>
+                  <td className={`ld-num ${tone(r?.return_pct)}`} title={r && n ? `on ${usd(r.peak_margin_usd)} of peak margin` : undefined}>
+                    {r && n ? spct(r.return_pct) : "—"}</td>
+                  <td>{r && n ? r.days : "—"}</td>
+                  <td className={`ld-num ${tone(r?.avg_day_pct)}`}>{r && n ? spct(r.avg_day_pct, 3) : "—"}</td>
+                  <td className={`ld-num ${r && openN ? tone(r.open_usd) : ""}`} title={openN ? `${plural(openN, "real trade")} open` : undefined}>
+                    {openN ? (r ? usd(r.open_usd, true) : `${openN} open`) : "—"}</td>
+                  </>
+                ),
+                paperSoFar: hasPaper ? (
+                    <td className="l">
+                      {p.paper ? (
+                        <>
+                          <span className={`ld-num ${tone(p.paper.sum_r)}`}>{p.paper.trades ? rr(p.paper.sum_r) : "—"}</span>
+                          <div className="ld-sub">{p.paper.trades ? `${plural(p.paper.trades, "trade")} · ${pct(p.paper.wins, p.paper.trades)} won` : "no closed trade yet"}</div>
+                        </>
+                      ) : <span className="ld-dim">—</span>}
+                    </td>
+                ) : null,
+              };
               return (
                 <tr key={key} className={`${inTrade(p) ? "ld-row-on" : ""}${isOff(p) ? " ld-row-off" : ""}`}>
                   {hasRank && (
@@ -1331,98 +1461,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                         money={oneContract ? (n) => lotLine(lotMoney(s, p.product, n)) : undefined} />
                     </td>
                   )}
-                  {hasRank && (
-                    <td className={`ld-num ${k ? tone(k.edge_r) : ""}`} title={tip}>{k ? sn(k.edge_r) : "—"}</td>
-                  )}
-                  {hasRank && !rank2 && <td title={tip}>{k ? `${Math.round(100 * k.p_pos)}%` : "—"}</td>}
-                  {rank2 && (
-                    <>
-                      <td className={`ld-pl ${k2?.p_luck === null || k2?.p_luck === undefined ? "ld-dim"
-                        : k2.p_luck >= 0.95 ? "hi" : k2.p_luck >= 0.8 ? "mid" : "lo"}`} title={tip}>
-                        {k2 && k2.p_luck !== null && k2.p_luck !== undefined ? lpct(k2.p_luck) : "—"}</td>
-                      <td className="ld-need" data-need={k2?.need_n ? `of ~${needText(k2.need_n)}` : undefined}
-                        title={k2 ? (k2.need_n ? `${plural(k2.post_n, "paper trade")} since its pick; at its expected ${sr(k2.edge_r)} it needs about ${needText(k2.need_n)} to pass the luck check at 95%`
-                          : `${plural(k2.post_n, "paper trade")} since its pick; its expected R is not above zero, so no number of trades would prove it`) : undefined}>
-                        {k2 ? k2.post_n : "—"}</td>
-                      <td className="l ld-warns" title={k2 ? (ws.length ? ws.map((w) => w.say(k2)).join("\n") : "No warning, or too few trades to judge one") : undefined}>
-                        {ws.length ? ws.map((w) => <span key={w.key} className="ld-wchip">{w.label}</span>) : <span className="ld-dim">—</span>}</td>
-                      <td className={`ld-num ${tone(k2?.usd_day)}`} title={tip}>
-                        {k2 && k2.usd_day !== null && k2.usd_day !== undefined
-                          ? <>{usd(k2.usd_day, true)}{fxNow ? <span className="ld-rs" data-r={inrSigned(k2.usd_day, fxNow)} /> : null}</> : "—"}</td>
-                      <td className="ld-num" title={k2?.risk ? `Worst ${k2.risk.worst_run} loss${k2.risk.worst_run === 1 ? "" : "es"} in a row; worst trade ${sr(k2.risk.worst_r)}` : undefined}>
-                        {k2?.risk ? <>{sn(-k2.risk.max_dd_r, 1)}{k2.risk.max_dd_usd !== null
-                          ? <span className="ld-rs" data-r={`${usd(-k2.risk.max_dd_usd)} at its lots`} /> : null}</> : "—"}</td>
-                    </>
-                  )}
-                  {hasPaper && (
-                    <>
-                      <td className="l">
-                        {p.paper === null || p.paper === undefined ? <span className="ld-dim">—</span> : o ? (
-                          <>
-                            <span className="ld-badge open">In a trade</span>{" "}
-                            <span className={`ld-side ${o.side > 0 ? "long" : "short"}`}>{o.side > 0 ? "Long" : "Short"}</span>
-                            <div className="ld-sub">{`since ${ist(o.entry_t)} · ${o.r_now !== null ? `${rr(o.r_now)} now` : "marked at the next bar"}${p.paper.open.length > 1 ? ` · ${p.paper.open.length} open` : ""}`}</div>
-                          </>
-                        ) : (
-                          <>
-                            <span className="ld-badge skipped">Waiting</span>
-                            <div className="ld-sub">{p.paper.last_t ? `last signal ${ist(p.paper.last_t)}` : "no paper trade yet"}</div>
-                          </>
-                        )}
-                      </td>
-                    </>
-                  )}
-                  {hist && (() => {
-                    const h = p.history ?? null;
-                    const hn = h?.trades ?? 0;
-                    return (
-                      <>
-                        <td title={h?.open ? `${plural(h.open, "real trade")} open there now` : undefined}>{hn || (h?.open ? 0 : "—")}</td>
-                        <td>{hn && h ? `${(h.win_pct ?? 0).toFixed(1)}%` : "—"}</td>
-                        <td className={`ld-num ${hn && h ? tone(h.net_usd) : ""}`}>
-                          {hn && h ? <>{usd(h.net_usd, true)}{fxNow ? <span className="ld-rs" data-r={inrSigned(h.net_usd, fxNow)} /> : null}</> : "—"}</td>
-                      </>
-                    );
-                  })()}
-                  {hasInv && (() => {
-                    const inv = r?.invested_usd ?? 0;
-                    const ret = r?.returns_usd ?? 0;
-                    const has = !!r && inv > 0;
-                    const how = has ? `${plural(n + openN, "real trade")} (${n} closed, ${openN} open) at ${L.leverage}x` : undefined;
-                    return (
-                      <>
-                        <td className="ld-num" title={how}>
-                          {has ? <>{usd(inv)}{fxNow ? <span className="ld-rs" data-r={inr(inv, fxNow)} /> : null}</> : "—"}</td>
-                        <td className={`ld-num ${has ? tone(ret) : ""}`}
-                          title={has ? `closed ${usd(net, true)} + open ${usd(r?.open_usd ?? 0, true)}` : undefined}>
-                          {has ? <>{usd(ret, true)}{fxNow ? <span className="ld-rs" data-r={inrSigned(ret, fxNow)} /> : null}</> : "—"}</td>
-                        <td className={`ld-num ${has ? tone(r?.invested_return_pct) : ""}`}
-                          title={has ? `${usd(ret, true)} on ${usd(inv)}` : undefined}>
-                          {has ? spct(r?.invested_return_pct) : "—"}</td>
-                      </>
-                    );
-                  })()}
-                  <td>{n || openN ? n : "—"}</td>
-                  <td>{n ? `${(r?.win_pct ?? (100 * wins) / n).toFixed(1)}%` : "—"}</td>
-                  <td title={r && n && r.pf === null ? "no losing trade yet" : undefined}>{r && n && r.pf !== null ? num(r.pf) : "—"}</td>
-                  <td title={n && n < MIN_T ? `no t under ${MIN_T} trades` : undefined}>{r && n >= MIN_T && r.t !== null ? num(r.t) : "—"}</td>
-                  <td className={`ld-num ${n ? tone(net) : ""}`}>{n ? usd(net, true) : "—"}</td>
-                  <td className={`ld-num ${tone(r?.return_pct)}`} title={r && n ? `on ${usd(r.peak_margin_usd)} of peak margin` : undefined}>
-                    {r && n ? spct(r.return_pct) : "—"}</td>
-                  <td>{r && n ? r.days : "—"}</td>
-                  <td className={`ld-num ${tone(r?.avg_day_pct)}`}>{r && n ? spct(r.avg_day_pct, 3) : "—"}</td>
-                  <td className={`ld-num ${r && openN ? tone(r.open_usd) : ""}`} title={openN ? `${plural(openN, "real trade")} open` : undefined}>
-                    {openN ? (r ? usd(r.open_usd, true) : `${openN} open`) : "—"}</td>
-                  {hasPaper && (
-                    <td className="l">
-                      {p.paper ? (
-                        <>
-                          <span className={`ld-num ${tone(p.paper.sum_r)}`}>{p.paper.trades ? rr(p.paper.sum_r) : "—"}</span>
-                          <div className="ld-sub">{p.paper.trades ? `${plural(p.paper.trades, "trade")} · ${pct(p.paper.wins, p.paper.trades)} won` : "no closed trade yet"}</div>
-                        </>
-                      ) : <span className="ld-dim">—</span>}
-                    </td>
-                  )}
+                  {COL_ORDER[cols].map((g) => <Fragment key={g}>{cells[g]}</Fragment>)}
                 </tr>
               );
             })}
@@ -2020,11 +2059,13 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   );
 }
 
-export default function LiveDelta({ desk = "gold", intro, scope = null, onMain }: {
+export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic" }: {
   desk?: "gold" | "crypto" | "premium_gold" | "premium_btc"; intro?: ReactNode;
   // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
   // strategies only; onMain opens the desk's own tab
-  scope?: ScopeKey | null; onMain?: () => void }) {
+  scope?: ScopeKey | null; onMain?: () => void;
+  // the strategies table's column order (29 Nov, night): the Delta Exchange Live Trading module passes "delta"
+  cols?: ColOrder }) {
   // the gold desk keeps the original routes (they work on every server build); other desks use /live/desk/{desk}
   const base = desk === "gold" ? "/api/premium-paper/live" : `/api/premium-paper/live/desk/${desk}`;
   const [s, setS] = useState<LiveStatus | null>(null);
@@ -2247,5 +2288,5 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain }
     onSubmitPin={onSubmitPin} onCancel={onCancel} onForgetPin={onForgetPin} intro={intro}
     onPick={onPick} pickBusy={pickBusy} pendingPick={pendingPick} pickMsg={pickMsg}
     notes={notes} onNote={onNote} noteBusy={noteBusy} noteMax={noteMax}
-    scope={scoped ? { ...scoped.info, onMain } : null} />;
+    scope={scoped ? { ...scoped.info, onMain } : null} cols={cols} />;
 }

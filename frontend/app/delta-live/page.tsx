@@ -25,6 +25,8 @@
 // books", "Gold Desk module (Factory + H1)", "Best performers: Gold Desk module" and "Best performers: Premium
 // Strategies books" - the same gold desk shown for those strategies only (LiveDelta's scope). ?desk=gold&tab=books,
 // module, best-module or best-books opens one.
+// 29 Nov (night, the owner's order): every strategies table here runs Rank, Strategy, Trading, Lots, Capital invested,
+// Returns, Return % on capital, the real results, then the rank's figures and the paper side (LiveDelta cols="delta").
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
@@ -264,9 +266,9 @@ export default function DeltaLiveTradingPage() {
           aria-labelledby={desk === "gold" ? `dlx-book-${tab}` : `dlx-btc-${tab}`}>
           {scope ? (
             <LiveDelta key={`gold:${scope}`} desk="gold" scope={scope} intro={<>{SCOPE_INTRO[scope]}</>}
-              onMain={() => chooseTab("all")} />
+              onMain={() => chooseTab("all")} cols="delta" />
           ) : (
-            <LiveDelta key={view} desk={view} intro={<>{cur.intro}</>} />
+            <LiveDelta key={view} desk={view} intro={<>{cur.intro}</>} cols="delta" />
           )}
         </div>
       </div>
