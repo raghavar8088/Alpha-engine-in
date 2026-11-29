@@ -1,0 +1,20 @@
+{
+ "digest": "3ba8060cc0267d68b6afceac8258cf6b795813e084fcd9921493df2fcba08514",
+ "counts": {
+  "sources": 49,
+  "videos": 40,
+  "claims": 99,
+  "concepts": 36,
+  "techniques": 16,
+  "cards": 20,
+  "cases": 9,
+  "events": 26
+ },
+ "topics_covered": 66,
+ "topics_total": 69,
+ "topic_gaps": [
+  "derivatives.positioning_limits",
+  "onchain.activity",
+  "risk_process.discipline"
+ ]
+}

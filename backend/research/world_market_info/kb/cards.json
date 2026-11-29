@@ -1,0 +1,3182 @@
+[
+ {
+  "id": "card.atr-expansion-1h",
+  "asset": "BTC",
+  "name": "ATR-expansion candle on BTC 1h (Trading Uncovered)",
+  "family": "volatility breakout",
+  "technique": "tec.volatility-expansion",
+  "card_version": 1,
+  "instrument": "BTC (venue not named)",
+  "venue": "not stated",
+  "direction": "both",
+  "timeframes": [
+   "1h"
+  ],
+  "lifecycle": "research_ready",
+  "sources": [
+   {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "rules complete except sizing and costs; see the Delta researcher variant",
+  "normalized": {
+   "bar": "1h",
+   "signal": "high - low >= 1.5 * atr(14)",
+   "long_entry": "signal and close > open; buy at close",
+   "short_entry": "signal and close < open; sell at close",
+   "stop": "1 * atr(14)",
+   "target": "2 * atr(14)",
+   "unresolved": [
+    "position size",
+    "costs"
+   ]
+  },
+  "indicators": [
+   {
+    "name": "ATR",
+    "value": "length 14; trigger 1.5 x ATR",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.r-0gpBTHAKo",
+     "locator": "01:26",
+     "at_s": 86
+    }
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "03:41",
+    "at_s": 221,
+    "text": "The test runs from the 1st of January to the 1st of September 2026. The main settings are ATR length 14, the candle trigger will be 1.5 ATR, a stop loss at 1 ATR"
+   },
+   {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "05:02",
+    "at_s": 302,
+    "text": "The max draw down is 119, win rate 37%. So, we came from $10,000 to 10,292."
+   }
+  ],
+  "missing": [
+   "position size",
+   "fees, funding and slippage",
+   "the data venue"
+  ],
+  "ambiguities": [],
+  "creator_results": {
+   "label": "creator_claim",
+   "text": "1 Jan - 1 Sep 2026: $10,000 to $10,292, win rate 37%, max drawdown 119 (units as spoken)",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "05:02",
+    "at_s": 302
+   },
+   "note": "the creator's own reported result: not reproduced here"
+  },
+  "risks": [],
+  "chart_dependent": false,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "atr",
+   "volatility",
+   "breakout"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "value": "a candle whose range is at least 1.5 x ATR(14): buy if it is green, sell if it is red",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "01:26",
+    "at_s": 86
+   },
+   "note": "direction from 02:10"
+  },
+  "entry_timing": {
+   "value": "at the trigger candle's close",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "02:10",
+    "at_s": 130
+   }
+  },
+  "order_type": {
+   "value": "market order at the close",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "02:10",
+    "at_s": 130
+   },
+   "note": "'buy at the close'"
+  },
+  "stop": {
+   "value": "1 x ATR from entry",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "02:50",
+    "at_s": 170
+   }
+  },
+  "target": {
+   "value": "2 x ATR from entry",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "02:50",
+    "at_s": 170
+   }
+  },
+  "exit": {
+   "value": "at the stop or the target",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "02:50",
+    "at_s": 170
+   },
+   "note": "no other exit is described"
+  },
+  "sizing": {
+   "label": "unspecified",
+   "note": "only the $10,000 starting account is given"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "fees, funding and slippage are not stated"
+  },
+  "summary": "Entry: a candle whose range is at least 1.5 x ATR(14): buy if it is green, sell if it is red (stated). Stop: 1 x ATR from entry (stated). Target: 2 x ATR from entry (stated). Exit: at the stop or the target (inferred)."
+ },
+ {
+  "id": "card.atr-expansion-1h-delta",
+  "asset": "BTC",
+  "name": "ATR-expansion candle on Delta BTCUSD 1h with fixed risk (researcher variant)",
+  "family": "volatility breakout",
+  "technique": "tec.volatility-expansion",
+  "card_version": 1,
+  "instrument": "BTCUSD perpetual",
+  "venue": "Delta India",
+  "direction": "both",
+  "timeframes": [
+   "1h"
+  ],
+  "lifecycle": "backtest_ready",
+  "sources": [
+   {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "transcript"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable on Delta's hourly bars (liquid from 23 Mar 2024) with costs; not evaluated",
+  "normalized": {
+   "bar": "1h (UTC)",
+   "signal": "high - low >= 1.5 * atr(14)",
+   "entry": "next bar open in the candle's direction",
+   "stop": "1 * atr(14)",
+   "target": "2 * atr(14)",
+   "size": "contracts = floor(0.01 * equity / (stop_usd * 0.001))",
+   "costs": "Delta fees + GST + 2 bp slippage + funding",
+   "unresolved": []
+  },
+  "indicators": [
+   {
+    "name": "ATR",
+    "value": "length 14; trigger 1.5 x ATR",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.r-0gpBTHAKo",
+     "locator": "01:26",
+     "at_s": 86
+    }
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "05:02",
+    "at_s": 302,
+    "text": "The max draw down is 119, win rate 37%. So, we came from $10,000 to 10,292."
+   }
+  ],
+  "missing": [],
+  "ambiguities": [],
+  "risks": [
+   "about 400 trades in eight months: costs decide the result (clm.atr-expansion-fee-gap)"
+  ],
+  "chart_dependent": false,
+  "delta_fit": {
+   "data": "available",
+   "fees": "decisive at this trade count"
+  },
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "atr",
+   "variant",
+   "delta"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "value": "a candle whose range is at least 1.5 x ATR(14): buy if green, sell if red",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "01:26",
+    "at_s": 86
+   }
+  },
+  "entry_timing": {
+   "value": "the next hourly bar's open",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "a replay cannot trade at the close it measures; the source's 'at the close' is filled at the next open",
+   "changed": true
+  },
+  "order_type": {
+   "value": "market order (taker fee)",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "as the source"
+  },
+  "stop": {
+   "value": "1 x ATR from entry",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "02:50",
+    "at_s": 170
+   }
+  },
+  "target": {
+   "value": "2 x ATR from entry",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "02:50",
+    "at_s": 170
+   }
+  },
+  "exit": {
+   "value": "at the stop or the target; stops on the mark price",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the trigger price is the venue's choice",
+   "changed": true
+  },
+  "sizing": {
+   "value": "1% of equity at risk: whole contracts of 0.001 BTC",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the source gives only the account size",
+   "changed": true
+  },
+  "max_hold": {
+   "value": "none",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "not addressed"
+  },
+  "reentry": {
+   "value": "one position at a time",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "not addressed"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "value": "Delta India BTCUSD: taker 0.05% (maker 0.02%) of notional + 18% GST on each fill, 2 bp slippage a side, and funding at 00:00/08:00/16:00 UTC while a position is open; fees re-read from the instrument metadata at test time, never hard-coded",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the venue's current fee card"
+  },
+  "summary": "Entry: a candle whose range is at least 1.5 x ATR(14): buy if green, sell if red (stated). Stop: 1 x ATR from entry (stated). Target: 2 x ATR from entry (stated). Exit: at the stop or the target; stops on the mark price (proposed).",
+  "is_variant": true,
+  "parent": "card.atr-expansion-1h"
+ },
+ {
+  "id": "card.averaging-scalp-grid",
+  "asset": "BTC",
+  "name": "Trend long with averaging down and a short grid (Pushkar Raj Thakur, Hindi)",
+  "family": "grid / averaging",
+  "technique": "tec.position-sizing",
+  "card_version": 1,
+  "instrument": "BTCUSDT and BTCUSDC (Binance)",
+  "venue": "Binance",
+  "direction": "both",
+  "timeframes": [
+   "4h",
+   "intraday"
+  ],
+  "lifecycle": "rejected",
+  "lifecycle_note": "rejected for risk design, not after a test: an unbounded-loss structure fails this module's risk standard (a defined loss per position) before any data is needed",
+  "sources": [
+   {
+    "source_id": "yt.LH_0SxIoz8Y",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "rejected before testing: the structure has no stop, and averaging down makes the loss unbounded",
+  "normalized": {
+   "long": "4h trend signal -> long, target +10%, add every -0.5% to about -2.5%",
+   "short_grid": "short every +1% with 1% targets",
+   "stop": "none",
+   "unresolved": [
+    "stop",
+    "failure handling"
+   ]
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.LH_0SxIoz8Y",
+    "locator": "09:47",
+    "at_s": 587,
+    "text": "aapakaa shot maar maar ke skailping se paisaa banegaa hee banegaa",
+    "translation": "Taking shot after shot, scalping, you will certainly make money."
+   },
+   {
+    "source_id": "yt.LH_0SxIoz8Y",
+    "locator": "10:28",
+    "at_s": 628,
+    "text": "$500 har aadhe-aadhe pe daal denaa ... lagabhag 2.5% neeche jaane par aapake paas pooree $1000 se tred aa jaaegee",
+    "translation": "Put in $500 at every half percent; about 2.5% lower your full $1,000 is in the trade."
+   }
+  ],
+  "missing": [
+   "a stop for the structure",
+   "what happens when the 4-hour trend fails"
+  ],
+  "ambiguities": [],
+  "risks": [
+   "averaging down without a stop: a trend failure compounds the loss",
+   "Binance pairs, not Delta",
+   "the claim that scalping 'will make money' is a promise, not evidence (clm.profit-claims-not-evidence)"
+  ],
+  "chart_dependent": false,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "grid",
+   "averaging down",
+   "rejected",
+   "hindi"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "value": "on a 4-hour trend-indicator long signal, go long BTCUSDT with a 10% target",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.LH_0SxIoz8Y",
+    "locator": "04:56",
+    "at_s": 296
+   }
+  },
+  "entry_timing": {
+   "label": "unspecified"
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "label": "unspecified",
+   "note": "no stop-loss for the whole structure"
+  },
+  "target": {
+   "value": "10%",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.LH_0SxIoz8Y",
+    "locator": "04:56",
+    "at_s": 296
+   }
+  },
+  "exit": {
+   "label": "unspecified"
+  },
+  "sizing": {
+   "value": "add to the long every 0.5% down, up to about 2.5% (averaging)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.LH_0SxIoz8Y",
+    "locator": "10:28",
+    "at_s": 628
+   }
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "value": "short BTCUSDC in small steps every 1% up, each with a 1% target",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.LH_0SxIoz8Y",
+    "locator": "07:01",
+    "at_s": 421
+   }
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "fees of the many small trades are not counted"
+  },
+  "summary": "Entry: on a 4-hour trend-indicator long signal, go long BTCUSDT with a 10% target (stated). Stop: unspecified. Target: 10% (stated). Exit: unspecified."
+ },
+ {
+  "id": "card.bb-rsi-adx-mtf",
+  "asset": "BTC",
+  "name": "Bollinger reversion with 4h RSI and ADX filters (Quant Tactics, tested on NEAR)",
+  "family": "mean reversion",
+  "technique": "tec.band-mean-reversion",
+  "card_version": 1,
+  "instrument": "NEAR perpetual futures (the creator's test), not BTC",
+  "venue": "not stated",
+  "direction": "both",
+  "timeframes": [
+   "1h",
+   "4h"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "not testable as published: the optimised band and ATR settings are on screen only",
+  "normalized": {
+   "bar": "1h with 4h filters",
+   "filter_long": "rsi_4h > 55 and adx_1h > 20 and adx_4h > 25",
+   "filter_short": "rsi_4h < 45 and adx filters",
+   "long_entry": "close_1h < bb_lower(<len>, <dev>); enter next bar",
+   "stop": "signal_low - 4.5 * atr(<len>)",
+   "exit": "close > bb_upper",
+   "unresolved": [
+    "band settings",
+    "ATR length"
+   ]
+  },
+  "indicators": [
+   {
+    "name": "RSI (4h)",
+    "value": "55 / 45",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.c9-SIpy3dEw",
+     "locator": "02:05",
+     "at_s": 125
+    }
+   },
+   {
+    "name": "ADX",
+    "value": "20 (1h), 25 (4h)",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.c9-SIpy3dEw",
+     "locator": "03:26",
+     "at_s": 206
+    }
+   },
+   {
+    "name": "Bollinger Bands",
+    "label": "unspecified",
+    "note": "optimised settings on screen only"
+   },
+   {
+    "name": "ATR",
+    "value": "stop multiplier 4.5",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.c9-SIpy3dEw",
+     "locator": "04:06",
+     "at_s": 246
+    }
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "02:57",
+    "at_s": 177,
+    "text": "This helps us avoid trading in sideways or choppy markets."
+   },
+   {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "05:27",
+    "at_s": 327,
+    "text": "of sample 4 months for testing on unseen data"
+   },
+   {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "06:15",
+    "at_s": 375,
+    "text": "We ran the back test on near perpetual futures using the 1-hour time frame over the past year with the optimized settings."
+   }
+  ],
+  "missing": [
+   "band and ATR settings",
+   "fees",
+   "a BTC test"
+  ],
+  "ambiguities": [],
+  "creator_results": {
+   "label": "creator_claim",
+   "text": "an optimised 1-hour backtest on NEAR perpetuals over the past year with 4 months held out ('179% profit' in the title)",
+   "source_ref": {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "06:15",
+    "at_s": 375
+   },
+   "note": "the creator's own reported result: not reproduced here"
+  },
+  "risks": [
+   "parameters optimised on another coin"
+  ],
+  "chart_dependent": true,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "bollinger",
+   "adx",
+   "rsi"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "longs only if the 4-hour RSI is above 55, shorts only below 45; ADX above 20 on 1 hour and above 25 on 4 hours",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "02:05",
+    "at_s": 125
+   },
+   "note": "ADX at 03:26"
+  },
+  "entry": {
+   "value": "long on a 1-hour close below the lower Bollinger band",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "03:26",
+    "at_s": 206
+   },
+   "note": "the short side mirrors it by inference"
+  },
+  "entry_timing": {
+   "value": "on the candle after the signal close",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "03:26",
+    "at_s": 206
+   }
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "value": "the signal candle's low minus 4.5 x ATR",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "04:06",
+    "at_s": 246
+   }
+  },
+  "target": {
+   "value": "none besides the band exit",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "04:06",
+    "at_s": 246
+   },
+   "note": "only the band exit is described"
+  },
+  "exit": {
+   "value": "on a close above the upper band",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "04:06",
+    "at_s": 246
+   }
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "summary": "Entry: long on a 1-hour close below the lower Bollinger band (stated). Stop: the signal candle's low minus 4.5 x ATR (stated). Target: none besides the band exit (inferred). Exit: on a close above the upper band (stated)."
+ },
+ {
+  "id": "card.bb30-rsi13-reversion",
+  "asset": "BTC",
+  "name": "Bollinger (30, 2) + RSI (13) reversion (TradingLab)",
+  "family": "mean reversion",
+  "technique": "tec.band-mean-reversion",
+  "card_version": 1,
+  "instrument": "any market (not BTC-specific)",
+  "venue": "not stated",
+  "direction": "both",
+  "timeframes": [
+   "unspecified"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.pCmJ8wsAS_w",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable once a stop and a timeframe are chosen (researcher variant)",
+  "normalized": {
+   "bar": "<unspecified>",
+   "long_entry": "close < bb_lower(30, 2) and rsi(13) < 25",
+   "short_entry": "close > bb_upper(30, 2) and rsi(13) > 75",
+   "target": "bb_middle(30)",
+   "stop": "<unspecified>",
+   "unresolved": [
+    "stop",
+    "timeframe",
+    "entry at touch or close"
+   ]
+  },
+  "indicators": [
+   {
+    "name": "Bollinger Bands",
+    "value": "length 30, 2 standard deviations",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.pCmJ8wsAS_w",
+     "locator": "01:02",
+     "at_s": 62
+    }
+   },
+   {
+    "name": "RSI",
+    "value": "length 13; 25/75 used for entries",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.pCmJ8wsAS_w",
+     "locator": "01:02",
+     "at_s": 62
+    }
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.pCmJ8wsAS_w",
+    "locator": "02:49",
+    "at_s": 169,
+    "text": "if the price goes above the upper ballinger band, we want to enter a short trade"
+   },
+   {
+    "source_id": "yt.pCmJ8wsAS_w",
+    "locator": "03:30",
+    "at_s": 210,
+    "text": "For shorting, we will only enter a trade if the price goes above the upper ballinger band and the RSI goes over the value of 75"
+   },
+   {
+    "source_id": "yt.pCmJ8wsAS_w",
+    "locator": "04:17",
+    "at_s": 257,
+    "text": "Where this strategy has its faults is when the market is moving sideways."
+   }
+  ],
+  "missing": [
+   "a stop-loss",
+   "the timeframe",
+   "an objective definition of 'sideways'"
+  ],
+  "ambiguities": [
+   "the usual expectation is that reversion fails in strong trends, not in sideways markets (see clm.bb-rsi-sideways)"
+  ],
+  "risks": [],
+  "chart_dependent": false,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "bollinger",
+   "rsi",
+   "mean reversion"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "value": "long only below the lower band with RSI under 25; short only above the upper band with RSI over 75",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.pCmJ8wsAS_w",
+    "locator": "03:30",
+    "at_s": 210
+   }
+  },
+  "entry_timing": {
+   "label": "unspecified",
+   "note": "whether at the touch or at the close is not said"
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "label": "unspecified",
+   "note": "no stop-loss rule"
+  },
+  "target": {
+   "value": "the middle band (the average)",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.pCmJ8wsAS_w",
+    "locator": "02:45",
+    "at_s": 165
+   },
+   "note": "described as price returning to the mean"
+  },
+  "exit": {
+   "value": "at the middle band",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.pCmJ8wsAS_w",
+    "locator": "02:45",
+    "at_s": 165
+   },
+   "note": "the target is the only exit described"
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified",
+   "note": "the source says the strategy fails when the market moves sideways, without defining it"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "summary": "Entry: long only below the lower band with RSI under 25; short only above the upper band with RSI over 75 (stated). Stop: unspecified. Target: the middle band (the average) (inferred). Exit: at the middle band (inferred)."
+ },
+ {
+  "id": "card.calendar-spread-range",
+  "asset": "BTC",
+  "name": "Options calendar spread for a range (Delta Exchange, Hindi)",
+  "family": "options / volatility",
+  "technique": "tec.options-range-selling",
+  "card_version": 1,
+  "instrument": "BTC options",
+  "venue": "Delta India",
+  "direction": "both",
+  "timeframes": [
+   "expiry cycle"
+  ],
+  "lifecycle": "extracted",
+  "sources": [
+   {
+    "source_id": "yt.WD_1jKtU5VU",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "not testable here: no options data is collected",
+  "normalized": {
+   "structure": "sell near expiry, buy far expiry (same strike)",
+   "when": "range expected (support/resistance)",
+   "take_profit": "40-60% of the expected profit a day or two before expiry",
+   "unresolved": [
+    "strike choice",
+    "range-break rule"
+   ]
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.WD_1jKtU5VU",
+    "locator": "02:02",
+    "at_s": 122,
+    "text": "jo niyar eksapaayaree hotee hai usako ham sel karate hain veyar ej phaar eksapaayaree jo hotee hai usako ham baay karate hain",
+    "translation": "We sell the near expiry and buy the far expiry."
+   },
+   {
+    "source_id": "yt.WD_1jKtU5VU",
+    "locator": "04:42",
+    "at_s": 282,
+    "text": "agar aapako eksapaayaree de ke pahale ... 40 ah 50-60% mil rahaa hai to aap buk kar sakate ho",
+    "translation": "If you are getting 40-50-60% [of the expected profit] before expiry day, you can book it."
+   }
+  ],
+  "missing": [
+   "what to do when the range breaks",
+   "strike selection (partly by eye on the chart)"
+  ],
+  "ambiguities": [],
+  "risks": [],
+  "chart_dependent": true,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "options",
+   "calendar spread",
+   "delta",
+   "hindi"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "choose the range from support and resistance before deploying",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.WD_1jKtU5VU",
+    "locator": "01:09",
+    "at_s": 69
+   }
+  },
+  "entry": {
+   "value": "sell the near expiry and buy the far expiry (a calendar spread) when the market is expected to stay in a range",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.WD_1jKtU5VU",
+    "locator": "01:52",
+    "at_s": 112
+   }
+  },
+  "entry_timing": {
+   "label": "unspecified"
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "label": "unspecified",
+   "note": "no rule for a break of the range"
+  },
+  "target": {
+   "value": "book profit if 40-60% of the expected profit appears a day or two before expiry",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.WD_1jKtU5VU",
+    "locator": "04:39",
+    "at_s": 279
+   }
+  },
+  "exit": {
+   "label": "unspecified"
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "summary": "Entry: sell the near expiry and buy the far expiry (a calendar spread) when the market is expected to stay in a range (stated). Stop: unspecified. Target: book profit if 40-60% of the expected profit appears a day or two before expiry (stated). Exit: unspecified."
+ },
+ {
+  "id": "card.cash-and-carry-dated",
+  "asset": "BTC",
+  "name": "Cash and carry with dated futures (Deribit)",
+  "family": "carry / relative value",
+  "technique": "tec.cash-and-carry",
+  "card_version": 1,
+  "instrument": "BTC spot + a BTC dated future",
+  "venue": "Deribit",
+  "direction": "both",
+  "timeframes": [
+   "until expiry"
+  ],
+  "lifecycle": "extracted",
+  "sources": [
+   {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "not testable on the configured venue: Delta India listed no live dated futures on 28 Nov 2026, and Deribit data is not collected",
+  "normalized": {
+   "legs": "long spot, short dated future (same amount)",
+   "open": "premium high",
+   "close": "premium converged or zero before expiry",
+   "roll": "to the next expiry when its premium is attractive",
+   "unresolved": [
+    "minimum premium",
+    "costs"
+   ]
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "00:48",
+    "at_s": 48,
+    "text": "they will then short the same asset using a dated futures contract that is currently trading at a premium"
+   },
+   {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "01:29",
+    "at_s": 89,
+    "text": "the difference between the spot price and the futures price will tend towards zero as the time to expiry approaches zero"
+   },
+   {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "09:33",
+    "at_s": 573,
+    "text": "when the futures premium becomes negative this means the futures contract is trading at a discount"
+   },
+   {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "07:58",
+    "at_s": 478,
+    "text": "that does not mean it's a good idea to open the short position using the maximum leverage available"
+   }
+  ],
+  "missing": [
+   "a minimum premium (only 'a nice premium')",
+   "fees and collateral costs"
+  ],
+  "ambiguities": [],
+  "risks": [
+   "the premium can turn negative in fast crashes before expiry",
+   "venue and margin risk on the short leg"
+  ],
+  "chart_dependent": false,
+  "delta_fit": {
+   "availability": "no dated futures on Delta India (28 Nov 2026); BTC_INR spot is INR-quoted while the perpetual settles in USD"
+  },
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "basis",
+   "carry",
+   "deribit"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "value": "buy spot BTC and short the same amount of a dated future trading at a premium",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "00:48",
+    "at_s": 48
+   }
+  },
+  "entry_timing": {
+   "value": "when the futures premium is high (the chart's peaks)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "02:15",
+    "at_s": 135
+   }
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "label": "unspecified",
+   "note": "no loss stop: the risk sits in the short leg's margin"
+  },
+  "target": {
+   "value": "the premium, which tends to zero at expiry",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "03:47",
+    "at_s": 227
+   },
+   "note": "the convergence explanation"
+  },
+  "exit": {
+   "value": "close when the spot-futures difference has fallen; close early if the premium reaches zero well before expiry",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "03:47",
+    "at_s": 227
+   },
+   "note": "early close at 09:26"
+  },
+  "sizing": {
+   "value": "do not use the maximum leverage on the short leg; keep its liquidation price far away (about 50% above)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "07:58",
+    "at_s": 478
+   }
+  },
+  "max_hold": {
+   "value": "until expiry at most",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "03:47",
+    "at_s": 227
+   },
+   "note": "the future expires"
+  },
+  "reentry": {
+   "value": "roll the short to the next contract when its premium is attractive",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "10:49",
+    "at_s": 649
+   }
+  },
+  "no_trade": {
+   "value": "no trade when the future does not trade at a premium",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "02:15",
+    "at_s": 135
+   },
+   "note": "the entry needs a premium"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "exchange fees and funding of the collateral are not costed"
+  },
+  "summary": "Entry: buy spot BTC and short the same amount of a dated future trading at a premium (stated). Stop: unspecified. Target: the premium, which tends to zero at expiry (inferred). Exit: close when the spot-futures difference has fallen; close early if the premium reaches zero well before expiry (stated)."
+ },
+ {
+  "id": "card.champion-value-area-engulfing",
+  "asset": "BTC",
+  "name": "Value-area break + low-effort engulfing (Trading With Sidhant's replication)",
+  "family": "levels / confluence",
+  "technique": "tec.vwap-and-profile-levels",
+  "card_version": 1,
+  "instrument": "BTC (the creator's replication)",
+  "venue": "not stated",
+  "direction": "both",
+  "timeframes": [
+   "15m"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "partly testable: a true session volume profile needs intrabar volume by price, which this module does not store",
+  "normalized": {
+   "bar": "15m",
+   "levels": "session value area (Asia 05:30-14:30 IST, London 13:30-22:30 IST)",
+   "trigger": "after the value area breaks: engulfing candle with volume < sma(volume, 20)",
+   "entry": "close",
+   "stop": "candle low/high",
+   "target": "2R",
+   "unresolved": [
+    "value-area %",
+    "engulfing size",
+    "'trending'"
+   ]
+  },
+  "indicators": [
+   {
+    "name": "Volume moving average",
+    "value": "20 periods",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.alB20VpBk_A",
+     "locator": "11:48",
+     "at_s": 708
+    }
+   },
+   {
+    "name": "Session volume profile (value area)",
+    "label": "unspecified",
+    "note": "the value-area percentage is not stated"
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "00:16",
+    "at_s": 16,
+    "text": "teen saal kaa baik test detaa ran kiyaa. 142 treds aae aur ant men net rijalt los aaphtar phees",
+    "translation": "We ran three years of backtest data: 142 trades, and the net result was a loss after fees."
+   },
+   {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "13:27",
+    "at_s": 807,
+    "text": "entree jo hogee kloj pe hogee. usakaa jo stop rahegaa vo lo par rahegaa aur taaraget isakaa 2",
+    "translation": "Entry at the close; stop at the low; target 2 [R]."
+   }
+  ],
+  "missing": [
+   "the engulfing size threshold ('a difference of 6' on NASDAQ, translated by the creator to about $20 on BTC)",
+   "the full 142-trade table (behind a paid club)",
+   "a definition of 'trending'"
+  ],
+  "ambiguities": [],
+  "creator_results": {
+   "label": "creator_claim",
+   "text": "a three-year BTC replication: 142 trades, net loss after fees",
+   "source_ref": {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "00:16",
+    "at_s": 16
+   },
+   "note": "the creator's own reported result: not reproduced here"
+  },
+  "risks": [],
+  "chart_dependent": true,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "volume profile",
+   "engulfing",
+   "hindi"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "trade only in trending markets, not flat ones",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "06:11",
+    "at_s": 371
+   }
+  },
+  "entry": {
+   "value": "after the session value area breaks, a 'low-effort' engulfing candle (volume below its 20-period average)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "11:48",
+    "at_s": 708
+   },
+   "note": "sessions at 07:32"
+  },
+  "entry_timing": {
+   "value": "at the candle's close",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "13:27",
+    "at_s": 807
+   }
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "value": "at the candle's low (long) / high (short)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "13:27",
+    "at_s": 807
+   }
+  },
+  "target": {
+   "value": "2R",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "13:27",
+    "at_s": 807
+   }
+  },
+  "exit": {
+   "value": "at the stop or the target",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "13:27",
+    "at_s": 807
+   },
+   "note": "no other exit is described"
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "fees are included in the creator's net result, rate not stated"
+  },
+  "summary": "Entry: after the session value area breaks, a 'low-effort' engulfing candle (volume below its 20-period average) (stated). Stop: at the candle's low (long) / high (short) (stated). Target: 2R (stated). Exit: at the stop or the target (inferred)."
+ },
+ {
+  "id": "card.donchian-50-40-btc-daily",
+  "asset": "BTC",
+  "name": "Donchian breakout on Delta BTCUSD, daily (researcher variant)",
+  "family": "trend following / breakout",
+  "technique": "tec.trend-following-channels",
+  "card_version": 1,
+  "instrument": "BTCUSD perpetual",
+  "venue": "Delta India",
+  "direction": "long",
+  "timeframes": [
+   "1d"
+  ],
+  "lifecycle": "backtest_ready",
+  "sources": [
+   {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "transcript"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable on Delta's own hourly bars aggregated to UTC days (liquid from 23 Mar 2024); not evaluated",
+  "normalized": {
+   "bar": "1d (UTC)",
+   "filter": "close > sma(close, 100)",
+   "long_entry": "close > highest(high, 50)[1]; buy next open",
+   "exit": "close < lowest(low, 40)[1]; sell next open",
+   "size": "1x equity notional, one position",
+   "costs": "Delta fees + GST + 2 bp slippage + funding",
+   "unresolved": []
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:58",
+    "at_s": 178,
+    "text": "the exit of the trade would be when price closes below the 40 4 we low",
+    "note": "auto-captions garble it: the 40-week low"
+   }
+  ],
+  "missing": [],
+  "ambiguities": [
+   "a 1x-notional long pays or receives funding every 8 hours: holding periods of weeks make funding a material cost"
+  ],
+  "risks": [
+   "one market period only (2024-2026)",
+   "few trades: a daily trend system gives a handful a year"
+  ],
+  "chart_dependent": false,
+  "delta_fit": {
+   "data": "available (BTCUSD 1h, liquid from 23 Mar 2024 -> daily)",
+   "fees": "small relative to trend moves",
+   "funding": "material for multi-week holds"
+  },
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "donchian",
+   "variant",
+   "delta"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "BTC's own close above its 100-day simple moving average",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the source filters on an index's 100-week average; a single-instrument daily version",
+   "changed": true
+  },
+  "entry": {
+   "value": "a daily close above the prior 50-day high",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "50 weeks in the source: Delta's liquid BTCUSD history (from Mar 2024) holds about 140 weekly bars, too few for a 100-week filter plus a 50-week channel",
+   "changed": true
+  },
+  "entry_timing": {
+   "value": "the next UTC day's open",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the weekly 'following Monday open' mapped to daily bars",
+   "changed": true
+  },
+  "order_type": {
+   "value": "market order (taker fee)",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "as the source's open entry"
+  },
+  "stop": {
+   "value": "none besides the channel exit, as in the source",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "kept from the parent"
+  },
+  "target": {
+   "value": "none",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "kept from the parent"
+  },
+  "exit": {
+   "value": "a daily close below the prior 40-day low",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "40 weeks in the source",
+   "changed": true
+  },
+  "sizing": {
+   "value": "one position at 1x equity notional (single instrument)",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the source's 5%-of-portfolio rule assumes 20 stocks",
+   "changed": true
+  },
+  "max_hold": {
+   "value": "none",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "trend following holds until the exit"
+  },
+  "reentry": {
+   "value": "allowed on the next entry signal",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "not addressed by the source"
+  },
+  "no_trade": {
+   "value": "no new entries while the regime filter is off",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "as the parent"
+  },
+  "costs": {
+   "value": "Delta India BTCUSD: taker 0.05% (maker 0.02%) of notional + 18% GST on each fill, 2 bp slippage a side, and funding at 00:00/08:00/16:00 UTC while a position is open; fees re-read from the instrument metadata at test time, never hard-coded",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the venue's current fee card and funding schedule"
+  },
+  "summary": "Entry: a daily close above the prior 50-day high (proposed). Stop: none besides the channel exit, as in the source (proposed). Target: none (proposed). Exit: a daily close below the prior 40-day low (proposed).",
+  "is_variant": true,
+  "parent": "card.donchian-50-40-weekly"
+ },
+ {
+  "id": "card.donchian-50-40-weekly",
+  "asset": "BTC",
+  "name": "Donchian 50-week breakout with a 40-week exit (stocks)",
+  "family": "trend following / breakout",
+  "technique": "tec.trend-following-channels",
+  "card_version": 1,
+  "instrument": "US stocks (Russell 1000 constituents)",
+  "venue": "not stated (US equities)",
+  "direction": "long",
+  "timeframes": [
+   "1w"
+  ],
+  "lifecycle": "extracted",
+  "sources": [
+   {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "not on this module: the source trades US stocks; see the BTC researcher variant",
+  "normalized": {
+   "bar": "1w",
+   "universe": "Russell 1000 (survivorship handling unknown)",
+   "filter": "index_close > sma(index_close, 100)",
+   "long_entry": "close > highest(high, 50)[1]; buy next open",
+   "exit": "close < lowest(low, 40)[1]; sell next open",
+   "size": "5% of equity, at most 20 positions",
+   "unresolved": [
+    "ranking when more than 20 stocks qualify",
+    "costs and slippage",
+    "test period"
+   ]
+  },
+  "indicators": [
+   {
+    "name": "Donchian high",
+    "value": "50 weeks",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.r7gzyEnPTwg",
+     "locator": "02:58",
+     "at_s": 178
+    }
+   },
+   {
+    "name": "Donchian low",
+    "value": "40 weeks",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.r7gzyEnPTwg",
+     "locator": "02:58",
+     "at_s": 178
+    }
+   },
+   {
+    "name": "Simple moving average (index)",
+    "value": "100 weeks",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.r7gzyEnPTwg",
+     "locator": "02:12",
+     "at_s": 132
+    }
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "00:46",
+    "at_s": 46,
+    "text": "out of the 600 trades placed the average profit was over 62% and the average loss was under 12% whilst the win rate came to just under 49%"
+   },
+   {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:58",
+    "at_s": 178,
+    "text": "the exit of the trade would be when price closes below the 40 4 we low",
+    "note": "auto-captions garble it: the 40-week low"
+   },
+   {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "05:52",
+    "at_s": 352,
+    "text": "a breakdown of the data to a monthly level shows that there are considerable draw Downs"
+   }
+  ],
+  "missing": [
+   "the ranking rule when more stocks qualify than positions (cut off in the video)",
+   "the test period, costs and survivorship handling"
+  ],
+  "ambiguities": [],
+  "creator_results": {
+   "label": "creator_claim",
+   "text": "about 600 trades: average profit over 62%, average loss under 12%, win rate just under 49%; considerable drawdowns at a monthly level",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "00:46",
+    "at_s": 46
+   },
+   "note": "the creator's own reported result: not reproduced here"
+  },
+  "risks": [
+   "long losing streaks between rare large winners",
+   "survivorship bias if delisted stocks are missing"
+  ],
+  "chart_dependent": false,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "donchian",
+   "trend following",
+   "stocks"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "trade only while the index is above its 100-week moving average",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:12",
+    "at_s": 132
+   }
+  },
+  "entry": {
+   "value": "a weekly close above the 50-week high",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:58",
+    "at_s": 178
+   }
+  },
+  "entry_timing": {
+   "value": "at the following Monday's open",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:58",
+    "at_s": 178
+   }
+  },
+  "order_type": {
+   "value": "market order at the open",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:58",
+    "at_s": 178
+   },
+   "note": "'at the open' implies a market order"
+  },
+  "stop": {
+   "label": "unspecified",
+   "note": "no protective stop besides the 40-week-low exit"
+  },
+  "target": {
+   "value": "none",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:58",
+    "at_s": 178
+   },
+   "note": "the only exit is the 40-week-low close"
+  },
+  "exit": {
+   "value": "a weekly close below the 40-week low",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:58",
+    "at_s": 178
+   }
+  },
+  "sizing": {
+   "value": "5% of the portfolio a position, at most 20 positions",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:58",
+    "at_s": 178
+   }
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "value": "no new entries while the index is below its 100-week moving average",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "02:12",
+    "at_s": 132
+   },
+   "note": "the regime filter read as a no-trade rule"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "costs and slippage are not stated"
+  },
+  "summary": "Entry: a weekly close above the 50-week high (stated). Stop: unspecified. Target: none (inferred). Exit: a weekly close below the 40-week low (stated)."
+ },
+ {
+  "id": "card.event-wait-rule",
+  "asset": "BTC",
+  "name": "Wait 15-30 minutes after FOMC/CPI/PPI (Gift of Trading)",
+  "family": "event filter",
+  "technique": "tec.macro-event-handling",
+  "card_version": 1,
+  "instrument": "any market",
+  "venue": "not stated",
+  "direction": "both",
+  "timeframes": [
+   "intraday"
+  ],
+  "lifecycle": "research_ready",
+  "sources": [
+   {
+    "source_id": "yt.4EoGjX5FrNg",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable as an event study on Delta bars around the curated FOMC and CPI times",
+  "normalized": {
+   "blackout": "release time to +15..30 min",
+   "after": "the strategy's usual setup",
+   "measure": "BTC moves and reversals on Delta in the first 30 minutes vs after",
+   "unresolved": [
+    "the setup itself"
+   ]
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.4EoGjX5FrNg",
+    "locator": "04:14",
+    "at_s": 254,
+    "text": "I watch for the first 15 to 30 minutes"
+   },
+   {
+    "source_id": "yt.4EoGjX5FrNg",
+    "locator": "05:41",
+    "at_s": 341,
+    "text": "once a month, usually around the middle of the month at 8:30 a.m. Eastern time"
+   },
+   {
+    "source_id": "yt.4EoGjX5FrNg",
+    "locator": "03:29",
+    "at_s": 209,
+    "text": "30 minutes later, the Fed chair holds a press conference"
+   }
+  ],
+  "missing": [
+   "the setup taken after the wait",
+   "stops and targets",
+   "a BTC-specific test"
+  ],
+  "ambiguities": [],
+  "risks": [],
+  "chart_dependent": false,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "fomc",
+   "cpi",
+   "event risk"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "label": "unspecified",
+   "note": "'the usual setup' is not defined"
+  },
+  "entry_timing": {
+   "value": "only after the wait; a big first move may fully reverse",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.4EoGjX5FrNg",
+    "locator": "06:13",
+    "at_s": 373
+   }
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "label": "unspecified"
+  },
+  "target": {
+   "label": "unspecified"
+  },
+  "exit": {
+   "label": "unspecified"
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "value": "do not enter at the FOMC, CPI or PPI release; wait 15-30 minutes after it",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.4EoGjX5FrNg",
+    "locator": "04:11",
+    "at_s": 251
+   }
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not addressed"
+  },
+  "summary": "Entry: unspecified. Stop: unspecified. Target: unspecified. Exit: unspecified."
+ },
+ {
+  "id": "card.funding-crowding-filter",
+  "asset": "BTC",
+  "name": "Funding and open interest as a crowding warning (Trade Pro, Krown, TradingView)",
+  "family": "positioning filter",
+  "technique": "tec.funding-crowding-filter",
+  "card_version": 1,
+  "instrument": "BTC perpetuals",
+  "venue": "not stated (several venues shown)",
+  "direction": "both",
+  "timeframes": [
+   "1h",
+   "1d"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.GiYEAfJd24E",
+    "locator": "transcript"
+   },
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "transcript"
+   },
+   {
+    "source_id": "yt.Ks4G77CJMlE",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable on Delta's funding and open-interest history once 'very high' and 'stacked' have numbers (see the variant)",
+  "normalized": {
+   "flag_hot": "funding > <very high> and oi rising",
+   "action": "<expect a pullback / reduce size>",
+   "flag_low": "uptrend and funding < 0 -> added confidence for longs",
+   "unresolved": [
+    "thresholds",
+    "action"
+   ]
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.GiYEAfJd24E",
+    "locator": "05:44",
+    "at_s": 344,
+    "text": "when we see funding go into the negative that is a very good sign"
+   },
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "29:07",
+    "at_s": 1747,
+    "text": "hot funding plus stacked OI is a weather warning. It's not going to predict the exact day."
+   },
+   {
+    "source_id": "yt.Ks4G77CJMlE",
+    "locator": "07:01",
+    "at_s": 421,
+    "text": "when funding becomes a very high, okay, it can signal ... overcrowded long positions"
+   }
+  ],
+  "missing": [
+   "thresholds for 'very high' funding and 'stacked' open interest",
+   "what to do when flagged, beyond 'expect a pullback'"
+  ],
+  "ambiguities": [
+   "the examples were picked on past charts (hindsight, clm.negative-funding-marked-lows)"
+  ],
+  "risks": [],
+  "chart_dependent": false,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "funding",
+   "open interest",
+   "filter"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "treat very high positive funding as overly bullish sentiment: expect a pullback or shake-out",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.GiYEAfJd24E",
+    "locator": "09:51",
+    "at_s": 591
+   }
+  },
+  "entry": {
+   "value": "in an uptrend, treat negative funding as a sign of a nearby low (added confidence for a long setup)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.GiYEAfJd24E",
+    "locator": "05:42",
+    "at_s": 342
+   }
+  },
+  "entry_timing": {
+   "label": "unspecified"
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "label": "unspecified"
+  },
+  "target": {
+   "label": "unspecified"
+  },
+  "exit": {
+   "label": "unspecified"
+  },
+  "sizing": {
+   "value": "leverage of 3x or less",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "26:13",
+    "at_s": 1573
+   }
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "value": "check funding and open interest before sizing: hot funding plus stacked open interest is a warning, not a timing signal",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "28:15",
+    "at_s": 1695
+   }
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not addressed"
+  },
+  "summary": "Entry: in an uptrend, treat negative funding as a sign of a nearby low (added confidence for a long setup) (stated). Stop: unspecified. Target: unspecified. Exit: unspecified."
+ },
+ {
+  "id": "card.funding-crowding-filter-delta",
+  "asset": "BTC",
+  "name": "Funding-crowding flag on Delta BTCUSD: an event study (researcher variant)",
+  "family": "positioning filter",
+  "technique": "tec.funding-crowding-filter",
+  "card_version": 1,
+  "instrument": "BTCUSD perpetual",
+  "venue": "Delta India",
+  "direction": "both",
+  "timeframes": [
+   "1h"
+  ],
+  "lifecycle": "backtest_ready",
+  "sources": [
+   {
+    "source_id": "yt.GiYEAfJd24E",
+    "locator": "transcript"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable on Delta's FUNDING: and OI: hourly history (with price from 23 Mar 2024) as an event study; not evaluated",
+  "normalized": {
+   "flag": "funding > pct95(funding, trailing 90d) and oi / oi[7d] - 1 > 0",
+   "measure": "forward 24h and 72h returns, max adverse move, and realised volatility, flagged vs unflagged hours",
+   "control": "the same hours' unconditional distribution",
+   "unresolved": []
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "29:07",
+    "at_s": 1747,
+    "text": "hot funding plus stacked OI is a weather warning. It's not going to predict the exact day."
+   }
+  ],
+  "missing": [],
+  "ambiguities": [],
+  "risks": [
+   "one regime period (2024-2026); funding regimes differ by venue"
+  ],
+  "chart_dependent": false,
+  "delta_fit": {
+   "data": "available (FUNDING:BTCUSD and OI:BTCUSD hourly)"
+  },
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "funding",
+   "event study",
+   "variant"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "flagged while Delta's funding is above its trailing 90-day 95th percentile and open interest is higher than 7 days earlier",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the source's 'very high' and 'stacked' given numbers",
+   "changed": true
+  },
+  "entry": {
+   "value": "none: the study measures what follows flagged hours, it does not trade them",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the source frames it as a warning, not a signal",
+   "changed": true
+  },
+  "entry_timing": {
+   "label": "unspecified"
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "label": "unspecified"
+  },
+  "target": {
+   "label": "unspecified"
+  },
+  "exit": {
+   "value": "the flag ends when funding returns below its trailing 90-day median",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the researcher's choice",
+   "changed": true
+  },
+  "sizing": {
+   "value": "if used as a filter on a base strategy: halve its size while flagged",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the warning made operational",
+   "changed": true
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "value": "not applicable to the event study; a filter inherits the base strategy's costs",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "see the base card"
+  },
+  "summary": "Entry: none: the study measures what follows flagged hours, it does not trade them (proposed). Stop: unspecified. Target: unspecified. Exit: the flag ends when funding returns below its trailing 90-day median (proposed).",
+  "is_variant": true,
+  "parent": "card.funding-crowding-filter"
+ },
+ {
+  "id": "card.golden-hours-orb",
+  "asset": "BTC",
+  "name": "First 15-minute range of the 1:30 PM IST session (Neeraj Joshi, Hindi)",
+  "family": "session breakout",
+  "technique": "tec.session-opening-range",
+  "card_version": 1,
+  "instrument": "crypto (BTC charts)",
+  "venue": "not stated",
+  "direction": "both",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable once the stop buffer, both-sides rule and daylight-saving anchor are fixed (see the variant)",
+  "normalized": {
+   "session": "13:30 IST (winter)",
+   "range": "first 15-minute candle high/low",
+   "bar": "5m",
+   "long_entry": "close > range_high",
+   "short_entry": "close < range_low",
+   "stop": "beyond the opposite side + <buffer>",
+   "target": "2R (sometimes 3R)",
+   "unresolved": [
+    "stop buffer",
+    "both sides breaking",
+    "summer-time anchor"
+   ]
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "05:36",
+    "at_s": 336,
+    "text": "hamane shuroo ke 15 minat chhor denaa hai. aur usake baad jo hamaaraa pahalaa ghantaa hotaa hai vo hotaa hai 145 se leke 245 tak",
+    "translation": "We skip the first 15 minutes; then our first hour is 1:45 to 2:45."
+   },
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:26",
+    "at_s": 926,
+    "text": "jo hamaaraa nekst kaindal koee bhee kaindal usake oopar klojing degee to ham baay karane kee pojeeshan lenge. agar usake neeche klojing degee to ham short",
+    "translation": "When any next candle closes above it we buy; if it closes below, we short."
+   },
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:56",
+    "at_s": 956,
+    "text": "1:2 kaa aap taaraget lekar chal sakate hain",
+    "translation": "You can take a 1:2 target."
+   },
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "07:13",
+    "at_s": 433,
+    "text": "6:45 ke baad aap raat ke 10:30 tak tred kar sakate ho",
+    "translation": "after 6:45 you can trade until 10:30 at night"
+   }
+  ],
+  "missing": [
+   "the IST times are winter times: London and New York daylight saving shift them by an hour",
+   "'just beyond' is not quantified",
+   "no rule for both sides breaking",
+   "the 'backtest' covers about 12 days"
+  ],
+  "ambiguities": [],
+  "risks": [],
+  "chart_dependent": false,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "orb",
+   "sessions",
+   "hindi"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "trade in the golden hours (IST): 1:45-2:45 PM, 6:45-7:45 PM, and from 8:45 PM",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "07:07",
+    "at_s": 427
+   },
+   "note": "winter times"
+  },
+  "entry": {
+   "value": "on 5-minute bars, buy a close above the first 15-minute candle's high (of the 1:30 PM IST session), short a close below its low",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:06",
+    "at_s": 906
+   },
+   "note": "range at 14:24"
+  },
+  "entry_timing": {
+   "value": "at the close of the 5-minute candle beyond the range",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:06",
+    "at_s": 906
+   }
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "value": "just beyond the other side of the range",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:51",
+    "at_s": 951
+   }
+  },
+  "target": {
+   "value": "1:2 (sometimes 1:3)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:51",
+    "at_s": 951
+   }
+  },
+  "exit": {
+   "value": "at the stop or the target",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:51",
+    "at_s": 951
+   },
+   "note": "no other exit is described"
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "value": "skip the first 15 minutes after a session opens",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "05:36",
+    "at_s": 336
+   }
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "summary": "Entry: on 5-minute bars, buy a close above the first 15-minute candle's high (of the 1:30 PM IST session), short a close below its low (stated). Stop: just beyond the other side of the range (stated). Target: 1:2 (sometimes 1:3) (stated). Exit: at the stop or the target (inferred)."
+ },
+ {
+  "id": "card.golden-hours-orb-london",
+  "asset": "BTC",
+  "name": "London-open 15-minute range on Delta BTCUSD (researcher variant)",
+  "family": "session breakout",
+  "technique": "tec.session-opening-range",
+  "card_version": 1,
+  "instrument": "BTCUSD perpetual",
+  "venue": "Delta India",
+  "direction": "both",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "lifecycle": "backtest_ready",
+  "sources": [
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "transcript"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable on Delta 1-minute bars; this module keeps 30 days of them, about 30 sessions - too few for a conclusion; not evaluated",
+  "normalized": {
+   "session": "08:00 Europe/London (08:00 UTC in winter, 07:00 UTC in summer)",
+   "range": "first 15 minutes",
+   "bar": "5m from 1m",
+   "entry": "first 5m close beyond the range; next 1m open",
+   "stop": "opposite side +/- 0.5 USD",
+   "target": "2R",
+   "flat_by": "16:00 UTC",
+   "size": "1% risk",
+   "unresolved": []
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:26",
+    "at_s": 926,
+    "text": "jo hamaaraa nekst kaindal koee bhee kaindal usake oopar klojing degee to ham baay karane kee pojeeshan lenge. agar usake neeche klojing degee to ham short",
+    "translation": "When any next candle closes above it we buy; if it closes below, we short."
+   }
+  ],
+  "missing": [],
+  "ambiguities": [],
+  "risks": [
+   "the pre-registered session test of this project found ORB edges below costs after 2021 (clm.orb-crypto-disputed)"
+  ],
+  "chart_dependent": false,
+  "delta_fit": {
+   "data": "partial (1m rolling 30 days)",
+   "fees": "a 0.118% round trip against a short-range target",
+   "funding": "avoided by the 16:00 UTC exit"
+  },
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "orb",
+   "london open",
+   "variant",
+   "delta"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "trade only the London-open range; one session a day",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the source lists three windows; one pinned session keeps the test simple",
+   "changed": true
+  },
+  "entry": {
+   "value": "the first 15 minutes from 08:00 Europe/London; a 5-minute close beyond the range",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the source's 1:30 PM IST is the London open in winter; anchoring to London keeps it right in summer",
+   "changed": true
+  },
+  "entry_timing": {
+   "value": "the next 1-minute bar's open after the 5-minute close",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "replays fill after the close",
+   "changed": true
+  },
+  "order_type": {
+   "value": "market order (taker fee)",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "a close-confirmed entry"
+  },
+  "stop": {
+   "value": "one tick (0.5 USD) beyond the opposite side of the range",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the source's 'just beyond'",
+   "changed": true
+  },
+  "target": {
+   "value": "1:2",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:51",
+    "at_s": 951
+   }
+  },
+  "exit": {
+   "value": "at the stop, the target or 16:00 UTC, whichever comes first",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "flat before the 16:00 UTC funding snapshot",
+   "changed": true
+  },
+  "sizing": {
+   "value": "1% of equity at risk, whole contracts",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "not addressed by the source",
+   "changed": true
+  },
+  "max_hold": {
+   "value": "until 16:00 UTC",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "see exit"
+  },
+  "reentry": {
+   "value": "first break only; no trade if both sides break before an entry",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "not addressed",
+   "changed": true
+  },
+  "no_trade": {
+   "value": "skip the session if the range is wider than 1.5% of price",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "a researcher's guard against event days",
+   "changed": true
+  },
+  "costs": {
+   "value": "Delta India BTCUSD: taker 0.05% (maker 0.02%) of notional + 18% GST on each fill, 2 bp slippage a side, and funding at 00:00/08:00/16:00 UTC while a position is open; fees re-read from the instrument metadata at test time, never hard-coded",
+   "label": "proposed",
+   "by": "researcher",
+   "note": "the venue's current fee card"
+  },
+  "summary": "Entry: the first 15 minutes from 08:00 Europe/London; a 5-minute close beyond the range (proposed). Stop: one tick (0.5 USD) beyond the opposite side of the range (proposed). Target: 1:2 (stated). Exit: at the stop, the target or 16:00 UTC, whichever comes first (proposed).",
+  "is_variant": true,
+  "parent": "card.golden-hours-orb"
+ },
+ {
+  "id": "card.keltner-rsi-reversion",
+  "asset": "BTC",
+  "name": "Keltner + RSI reversion, 0.4% stop, 3.5R target (Quant Trading Strategy)",
+  "family": "mean reversion",
+  "technique": "tec.band-mean-reversion",
+  "card_version": 1,
+  "instrument": "BTC (177 trades; venue not spoken)",
+  "venue": "not stated",
+  "direction": "both",
+  "timeframes": [
+   "unspecified"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.nFv97OxfM1A",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "not testable as published: the indicator settings, timeframe and data venue are on screen only",
+  "normalized": {
+   "long_entry": "low <= keltner_lower(<len>, <mult>) and rsi(<len>) < <low>",
+   "stop": "0.4%",
+   "target": "3.5R",
+   "risk": "2% of equity",
+   "unresolved": [
+    "Keltner length/multiplier",
+    "RSI length/thresholds",
+    "timeframe"
+   ]
+  },
+  "indicators": [
+   {
+    "name": "Keltner Channel",
+    "label": "unspecified",
+    "note": "length and multiplier not spoken"
+   },
+   {
+    "name": "RSI",
+    "label": "unspecified",
+    "note": "length and thresholds not spoken"
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.nFv97OxfM1A",
+    "locator": "00:47",
+    "at_s": 47,
+    "text": "Take profit is set at 3.5R. Stop loss is tight at 0.4%. 2% risk per trade."
+   }
+  ],
+  "missing": [
+   "Keltner and RSI settings",
+   "the timeframe",
+   "the data venue",
+   "the results (shown in a table that was not inspected)"
+  ],
+  "ambiguities": [],
+  "creator_results": {
+   "label": "creator_claim",
+   "text": "177 bitcoin trades (the results table is visual only and was not inspected)",
+   "source_ref": {
+    "source_id": "yt.nFv97OxfM1A",
+    "locator": "00:47",
+    "at_s": 47
+   },
+   "note": "the creator's own reported result: not reproduced here"
+  },
+  "risks": [],
+  "chart_dependent": true,
+  "delta_fit": {
+   "fees": "a 0.4% stop against a 0.118% taker round trip: fees are about 30% of the risk on every trade"
+  },
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "keltner",
+   "rsi",
+   "mean reversion"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "value": "price touches a Keltner band while RSI is in an extreme zone: fade back toward the mean",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.nFv97OxfM1A",
+    "locator": "00:45",
+    "at_s": 45
+   }
+  },
+  "entry_timing": {
+   "label": "unspecified"
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "value": "0.4% from entry",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.nFv97OxfM1A",
+    "locator": "00:45",
+    "at_s": 45
+   }
+  },
+  "target": {
+   "value": "3.5R",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.nFv97OxfM1A",
+    "locator": "00:45",
+    "at_s": 45
+   }
+  },
+  "exit": {
+   "value": "at the stop or the target",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.nFv97OxfM1A",
+    "locator": "00:45",
+    "at_s": 45
+   },
+   "note": "no other exit is described"
+  },
+  "sizing": {
+   "value": "2% of equity at risk a trade",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.nFv97OxfM1A",
+    "locator": "00:45",
+    "at_s": 45
+   }
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not spoken"
+  },
+  "summary": "Entry: price touches a Keltner band while RSI is in an extreme zone: fade back toward the mean (stated). Stop: 0.4% from entry (stated). Target: 3.5R (stated). Exit: at the stop or the target (inferred)."
+ },
+ {
+  "id": "card.momentum-candle-breakout",
+  "asset": "BTC",
+  "name": "Momentum-candle breakout with a Chandelier exit (TradingLab)",
+  "family": "breakout",
+  "technique": "tec.range-breakout-confirmation",
+  "card_version": 1,
+  "instrument": "any market (charts shown; not BTC-specific)",
+  "venue": "not stated",
+  "direction": "both",
+  "timeframes": [
+   "unspecified"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable once 'several touches', 'most of the body' and the timeframe have numbers",
+  "normalized": {
+   "bar": "<unspecified>",
+   "level": "support/resistance with >= <n> touches",
+   "long_entry": "close > level and (close - max(open, level)) / (close - open) >= <body fraction>, or 3 closes > level",
+   "stop": "just below the level",
+   "target_1": "1.5R for half",
+   "trail": "Chandelier Exit (ATR x 2)",
+   "unresolved": [
+    "touch count",
+    "body fraction",
+    "timeframe",
+    "ATR length"
+   ]
+  },
+  "indicators": [
+   {
+    "name": "Chandelier Exit",
+    "value": "ATR multiplier 2 (ATR length not given)",
+    "label": "stated",
+    "source_ref": {
+     "source_id": "yt.ZudTPpJCbbA",
+     "locator": "06:00",
+     "at_s": 360
+    }
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "03:41",
+    "at_s": 221,
+    "text": "the majority of the body would have had to be crossing the resistance level"
+   },
+   {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "05:04",
+    "at_s": 304,
+    "text": "I will set my stop loss right below the resistance level"
+   },
+   {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "06:30",
+    "at_s": 390,
+    "text": "change the ATR multiplier to 2"
+   }
+  ],
+  "missing": [
+   "the timeframe",
+   "how much of the body is 'the majority'",
+   "the Chandelier ATR length",
+   "how levels are drawn (by eye on the chart)"
+  ],
+  "ambiguities": [],
+  "risks": [],
+  "chart_dependent": true,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "breakout",
+   "false breakout",
+   "chandelier"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "levels with several touches (the more the better)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "02:06",
+    "at_s": 126
+   }
+  },
+  "entry": {
+   "value": "count a breakout only when most of the candle's body closes beyond a level with several touches, or three candles in a row close beyond it",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "03:27",
+    "at_s": 207
+   }
+  },
+  "entry_timing": {
+   "value": "at the close of the momentum candle",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "04:48",
+    "at_s": 288
+   }
+  },
+  "order_type": {
+   "value": "market order at the candle close",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "04:48",
+    "at_s": 288
+   },
+   "note": "'enter at the close'"
+  },
+  "stop": {
+   "value": "just below the broken level (above it for a short)",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "04:48",
+    "at_s": 288
+   }
+  },
+  "target": {
+   "value": "take half the position at 1.5R",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "06:00",
+    "at_s": 360
+   }
+  },
+  "exit": {
+   "value": "move the stop to the first target; exit the rest when the Chandelier Exit (ATR x 2) changes colour",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "06:00",
+    "at_s": 360
+   }
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "summary": "Entry: count a breakout only when most of the candle's body closes beyond a level with several touches, or three candles in a row close beyond it (stated). Stop: just below the broken level (above it for a short) (stated). Target: take half the position at 1.5R (stated). Exit: move the stop to the first target; exit the rest when the Chandelier Exit (ATR x 2) changes colour (stated)."
+ },
+ {
+  "id": "card.stock-orb-inplay",
+  "asset": "BTC",
+  "name": "Opening-range breakout on in-play stocks (TheOneLanceB)",
+  "family": "session breakout",
+  "technique": "tec.session-opening-range",
+  "card_version": 1,
+  "instrument": "US stocks with fresh catalysts",
+  "venue": "not stated (US equities)",
+  "direction": "both",
+  "timeframes": [
+   "intraday"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "not on this module (stocks); the crypto adaptation needs a session anchor",
+  "normalized": {
+   "range": "high/low of about the first 30 minutes",
+   "entry": "break with momentum confirmation",
+   "filter": "in-play names only",
+   "unresolved": [
+    "confirmation rule",
+    "stop",
+    "target"
+   ]
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "01:04",
+    "at_s": 64,
+    "text": "You define a range during the opening period of the trading day, generally the first 30 minutes or so of trading"
+   },
+   {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "02:09",
+    "at_s": 129,
+    "text": "this strategy absolutely must be applied to in-play stocks only"
+   },
+   {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "08:44",
+    "at_s": 524,
+    "text": "No setup works 100% of the time."
+   }
+  ],
+  "missing": [
+   "the confirmation rule",
+   "stops and targets"
+  ],
+  "ambiguities": [],
+  "creator_results": {
+   "label": "creator_claim",
+   "text": "over a hundred million dollars in trading profits over 15 years (unverified)",
+   "source_ref": {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "00:05",
+    "at_s": 5
+   },
+   "note": "the creator's own reported result: not reproduced here"
+  },
+  "risks": [],
+  "chart_dependent": false,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "orb",
+   "stocks"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "value": "only in-play names with fresh news or catalysts",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "02:09",
+    "at_s": 129
+   }
+  },
+  "entry": {
+   "value": "the break of the range (the high and low, wicks included, of roughly the first 30 minutes) once price confirms momentum through it",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "00:46",
+    "at_s": 46
+   }
+  },
+  "entry_timing": {
+   "label": "unspecified"
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "target": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "exit": {
+   "label": "unspecified"
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "summary": "Entry: the break of the range (the high and low, wicks included, of roughly the first 30 minutes) once price confirms momentum through it (stated). Stop: unspecified. Target: unspecified. Exit: unspecified."
+ },
+ {
+  "id": "card.straddle-stoplimit-hedge",
+  "asset": "BTC",
+  "name": "Short straddle with stop-limit hedges (Pushkar Raj Thakur, Hindi)",
+  "family": "options / volatility",
+  "technique": "tec.options-range-selling",
+  "card_version": 1,
+  "instrument": "BTC options",
+  "venue": "not stated (a crypto options venue)",
+  "direction": "both",
+  "timeframes": [
+   "near expiry"
+  ],
+  "lifecycle": "extracted",
+  "sources": [
+   {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "not testable here: no options data is collected",
+  "normalized": {
+   "structure": "sell ATM straddle (near expiry)",
+   "hedge": "stop-limit buys of far OTM options",
+   "size": "about 1 lot per Rs 1 lakh (unclear)",
+   "unresolved": [
+    "exit",
+    "adjustments",
+    "hedge strikes"
+   ]
+  },
+  "indicators": [],
+  "original_wording": [
+   {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "09:46",
+    "at_s": 586,
+    "text": "slipej dephinetalee kripto ke andar ek baree problam hai",
+    "translation": "Slippage is definitely a big problem in crypto."
+   },
+   {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "17:22",
+    "at_s": 1042,
+    "text": "trigar ho jaaegaa, baay ho jaaegaa. to stradal kaa los protekt ho jaaegaa",
+    "translation": "It will trigger and buy, so the straddle's loss is protected."
+   },
+   {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "06:19",
+    "at_s": 379,
+    "text": "main sirph eksapekt karataa hoon maheene kee 2% kee ritarn",
+    "translation": "I only expect a 2% return a month."
+   }
+  ],
+  "missing": [
+   "exit and adjustment rules",
+   "hedge strike distances"
+  ],
+  "ambiguities": [],
+  "creator_results": {
+   "label": "creator_claim",
+   "text": "expects about 2% a month (an expectation, not a measured result)",
+   "source_ref": {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "06:19",
+    "at_s": 379
+   },
+   "note": "the creator's own reported result: not reproduced here"
+  },
+  "risks": [
+   "a stop-limit can trigger without filling in a gap, leaving the short straddle unhedged (clm.stop-limit-protection-gap)"
+  ],
+  "chart_dependent": true,
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "options",
+   "straddle",
+   "hindi"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "value": "sell an at-the-money straddle on a near BTC expiry",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "16:42",
+    "at_s": 1002
+   }
+  },
+  "entry_timing": {
+   "label": "unspecified"
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "value": "place stop-limit BUY orders on far out-of-the-money options so the hedge triggers only on a big move",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "17:22",
+    "at_s": 1042
+   }
+  },
+  "target": {
+   "label": "unspecified"
+  },
+  "exit": {
+   "label": "unspecified",
+   "note": "no exit or adjustment rule is written out"
+  },
+  "sizing": {
+   "value": "about 1 lot per Rs 1 lakh",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "04:54",
+    "at_s": 294
+   },
+   "note": "his example of 300 USD per 10,000 INR is unclear"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "not stated"
+  },
+  "summary": "Entry: sell an at-the-money straddle on a near BTC expiry (stated). Stop: place stop-limit BUY orders on far out-of-the-money options so the hedge triggers only on a big move (stated). Target: unspecified. Exit: unspecified."
+ },
+ {
+  "id": "card.supertrend-sar-delta",
+  "asset": "BTC",
+  "name": "Supertrend stop-and-reverse on Delta BTC (Saketh Ramakrishna)",
+  "family": "trend following",
+  "technique": "tec.trend-following-channels",
+  "card_version": 1,
+  "instrument": "BTCUSD (Delta India data, per the creator)",
+  "venue": "Delta India (the creator's data)",
+  "direction": "both",
+  "timeframes": [
+   "4h",
+   "30m"
+  ],
+  "lifecycle": "needs_clarification",
+  "sources": [
+   {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "transcript"
+   }
+  ],
+  "testability": "testable on Delta bars once the Supertrend period and multiplier are taken from the creator's linked code",
+  "normalized": {
+   "bar": "4h | 30m",
+   "signal": "supertrend(<period>, <mult>) flips",
+   "position": "always in: long on green, short on red",
+   "unresolved": [
+    "Supertrend period and multiplier"
+   ]
+  },
+  "indicators": [
+   {
+    "name": "Supertrend",
+    "label": "unspecified",
+    "note": "period and multiplier are in the linked code, not spoken"
+   }
+  ],
+  "original_wording": [
+   {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "02:24",
+    "at_s": 144,
+    "text": "we are going to buy whenever the super trend signal turns into green. So that means upon this candle closing"
+   },
+   {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "10:59",
+    "at_s": 659,
+    "text": "the data in delta is from December of 2023"
+   },
+   {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "13:22",
+    "at_s": 802,
+    "text": "after taking nearly 469 trades you have entered with a negative of 16,000 points"
+   }
+  ],
+  "missing": [
+   "Supertrend settings",
+   "fees, funding and slippage"
+  ],
+  "ambiguities": [],
+  "creator_results": {
+   "label": "creator_claim",
+   "text": "about +5,000 points on 4-hour bars; about -16,000 points over 469 trades on 30-minute bars; before fees",
+   "source_ref": {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "13:22",
+    "at_s": 802
+   },
+   "note": "the creator's own reported result: not reproduced here"
+  },
+  "risks": [],
+  "chart_dependent": false,
+  "delta_fit": {
+   "data": "available (the same venue)",
+   "fees": "469 round trips at taker rates add about 55% of one notional in fees"
+  },
+  "validation": {
+   "experiments": [],
+   "status": "not evaluated"
+  },
+  "tags": [
+   "supertrend",
+   "stop and reverse",
+   "delta"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "regime_filter": {
+   "label": "unspecified"
+  },
+  "entry": {
+   "value": "long at the close of the candle where Supertrend turns green; reverse to short where it turns red",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "02:14",
+    "at_s": 134
+   }
+  },
+  "entry_timing": {
+   "value": "when the signal candle closes",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "02:24",
+    "at_s": 144
+   }
+  },
+  "order_type": {
+   "label": "unspecified"
+  },
+  "stop": {
+   "value": "none besides the reversal",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "02:14",
+    "at_s": 134
+   },
+   "note": "stop-and-reverse: the opposite flip closes"
+  },
+  "target": {
+   "value": "none",
+   "label": "inferred",
+   "source_ref": {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "02:14",
+    "at_s": 134
+   },
+   "note": "always in the market"
+  },
+  "exit": {
+   "value": "the opposite signal reverses the position",
+   "label": "stated",
+   "source_ref": {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "02:14",
+    "at_s": 134
+   }
+  },
+  "sizing": {
+   "label": "unspecified"
+  },
+  "max_hold": {
+   "label": "unspecified"
+  },
+  "reentry": {
+   "label": "unspecified"
+  },
+  "no_trade": {
+   "label": "unspecified"
+  },
+  "costs": {
+   "label": "unspecified",
+   "note": "P&L in points: no fees, funding or slippage"
+  },
+  "summary": "Entry: long at the close of the candle where Supertrend turns green; reverse to short where it turns red (stated). Stop: none besides the reversal (inferred). Target: none (inferred). Exit: the opposite signal reverses the position (stated)."
+ }
+]

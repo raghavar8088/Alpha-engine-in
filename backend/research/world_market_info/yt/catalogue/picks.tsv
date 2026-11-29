@@ -1,0 +1,41 @@
+id	key	why	lang
+bBC-nXj3Ng4	3b1b_how_bitcoin_works	foundations: signatures, ledger, proof of work (education, very widely used)	en
+0_5wb5agLqE	unchained_utxo	foundations: UTXO and custody (a custody firm's education)	en
+Ye9ckbN_lqc	coingecko_halving	foundations: halving (data provider's education)	en
+5vW7hX6k5ho	coingecko_derivatives	market structure: futures vs perpetuals	en
+NFMqEgKpigM	a16z_perps	derivatives: perpetual futures mechanics (venture firm research channel)	en
+yvHa_VQkLvY	kraken_funding	derivatives: funding rate (exchange education)	en
+MMjR_LRhfK0	dydx_perps	derivatives: perpetuals and funding on a decentralised venue	en
+Udi8iWZAVg0	deribit_cash_carry	derivatives: cash-and-carry basis trade (options/futures exchange)	en
+Q57JUq0O1bk	deribit_delta	derivatives: option delta (exchange course)	en
+4LMvh-ZhrL8	ad_dvol	derivatives: DVOL implied-volatility index	en
+GgDLdZPAX8I	glassnode_sth_mvrv	on-chain: short-term holder realised price and MVRV (brief seed)	en
+3DijExIkark	cowen_mvrv_z	on-chain: MVRV Z-score	en
+OMVV2tD_aLg	checkonchain_mvrv	on-chain: MVRV momentum oscillators	en
+-ZwpExnh6oM	bookmap_live_orderflow	order flow: live order-flow strategies incl. bitcoin (brief seed)	en
+gOOeIe2lV20	brandon_bookmap	order flow: how to read Bookmap	en
+P3rDSh187TE	krown_liquidation_cascades	price behaviour: liquidation cascades (former market maker)	en
+GiYEAfJd24E	tradepro_funding_oi	derivatives: funding, open interest, spot premium	en
+Ks4G77CJMlE	tradingview_funding	derivatives: funding and crowding (charting platform education)	en
+aGTXZ3TJNjs	cryptotips_oi	derivatives: open interest	en
+4EoGjX5FrNg	giftoftrading_cpi_fomc	macro: CPI, FOMC, PPI explained	en
+u7OmaxXsaBc	binance_etfs	macro: crypto ETFs explained (exchange education)	en
+niZe_NiMkBQ	delta_funding_whales	Delta: funding rates explained (Delta Exchange channel)	en
+_Y6f7m0cQvk	deltaindia_first_trade	Delta India: first trade, stop-loss, fees, options	en
+tmOFycLjrA0	deltaindia_tp_sl_trailing	Delta India: automating TP, SL and trailing stops (order types)	en
+WD_1jKtU5VU	deltaindia_range_options	Delta India: BTC range options strategy	en
+zyAgy0jxN4c	neeraj_delta_demo	Delta India: live trading demo (Hindi, 1.8M views)	hi
+OnsOQ5MtuSo	pushkar_option_selling	Delta: crypto option selling, stop-limit to avoid liquidation (Hindi)	hi
+kD9TaX_FKhE	pushkar_funding	derivatives: how funding works (Hindi)	hi
+r7gzyEnPTwg	financialwisdom_donchian	technique: Donchian channel breakout	en
+ZudTPpJCbbA	tradinglab_false_breakouts	technique: avoiding false breakouts	en
+SeqVUNanFeY	tomcrown_vwap	technique: VWAP strategy	en
+pCmJ8wsAS_w	tradinglab_bb_rsi	technique: Bollinger + RSI mean reversion	en
+nFv97OxfM1A	keltner_rsi_btc	technique: Keltner + RSI mean reversion tested on bitcoin	en
+JJ4xlhsj2b4	saketh_supertrend_btc	technique: Supertrend on BTC, Python backtest	en
+alB20VpBk_A	sidhant_champion_btc	technique: a champion's strategy copied on bitcoin	en
+QmPUp9ISuDw	lanceb_orb	technique: opening-range breakout variants	en
+t_y7c4xsBlM	neeraj_golden_hours	price behaviour: best hours to trade crypto (Hindi)	hi
+LH_0SxIoz8Y	pushkar_btc_scalping	technique: bitcoin scalping setup with backtest (Hindi)	hi
+r-0gpBTHAKo	atr_btc_backtest	technique: ATR strategy backtested on bitcoin	en
+c9-SIpy3dEw	quanttactics_mean_reversion	technique: mean reversion explained and backtested	en

@@ -22,6 +22,7 @@
 // 27 Nov: the owner's fifth list - the gold desk 254 (152 more of the Gold Desk Factory board's top 209).
 // 28 Nov: the owner's sixth list - the gold desk 344 (the other 90 gold books of the Premium paper desk: all 127).
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
 import { apiFetch } from "../../lib/api";
 import LiveDelta, { MODE, ago, usd, tone, spct, type LiveStatus } from "../premium-strategies/LiveDelta";
@@ -116,6 +117,12 @@ export default function DeltaLiveTradingPage() {
         crumb="Delta Exchange Live Trading"
         title="Delta Exchange Live Trading"
         subtitle="Real money on Delta Exchange India for the bitcoin, ether and gold strategies you picked, traded on Delta's live BTCUSD, ETHUSD and XAUTUSD data."
+        actions={
+          // the research child module (28 Nov 2026): its own route, so its page never shows this desk's switch
+          <Link href="/world-market-info" prefetch={false} style={{ fontSize: 12.5, fontWeight: 700, color: "var(--brand)",
+            textDecoration: "none", padding: "6px 10px", border: "1px solid var(--panel-border)", borderRadius: 8,
+            background: "var(--panel)", whiteSpace: "nowrap" }}>World Market Info: BTC research ›</Link>
+        }
       />
 
       <section className="dlx-account" aria-label="Delta account">

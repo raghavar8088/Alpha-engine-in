@@ -1,0 +1,2365 @@
+[
+ {
+  "id": "src.baur-time-of-day",
+  "asset": "BTC",
+  "kind": "academic",
+  "title": "Bitcoin time-of-day, day-of-week and month-of-year effects in returns and trading volume",
+  "publisher": "Finance Research Letters 31, 78-92 (RePEc listing)",
+  "url": "https://ideas.repec.org/a/eee/finlet/v31y2019icp78-92.html",
+  "author": "Dirk G. Baur, Daniel Cahill, Keith Godfrey, Zhangxin (Frank) Liu",
+  "published": "2019",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "With over 15 million observations from seven exchanges, time-specific anomalies in returns appear but are not persistent across time; trading activity differs persistently (lower in local evenings and at weekends). Read through its abstract.",
+  "intended_use": "calendar-effect evidence",
+  "limitations": [
+   "abstract only; sample ends before 2019"
+  ],
+  "excerpts": [
+   {
+    "loc": "abstract",
+    "text": "we find time-specific anomalies in returns but no persistent effects across time"
+   },
+   {
+    "loc": "abstract",
+    "text": "we find persistent differences in trading activity across all exchanges"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "time of day",
+   "weekday",
+   "calendar effects"
+  ]
+ },
+ {
+  "id": "src.bis-aug-2024",
+  "asset": "BTC",
+  "kind": "central_bank",
+  "title": "The market turbulence and carry trade unwind of August 2024 (BIS Bulletin 90)",
+  "publisher": "Bank for International Settlements",
+  "url": "https://www.bis.org/publ/bisbull90.htm",
+  "author": "Matteo Aquilina, Marco Jacopo Lombardi, Andreas Schrimpf, Vladyslav Sushko",
+  "published": "2024-08-27",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Volatility returned in early August 2024 as leveraged positions in stocks and currencies were unwound (FX carry trades of roughly ¥40 trillion), amplifying the reaction to weak US data; markets stabilised quickly.",
+  "intended_use": "a cross-market deleveraging episode",
+  "limitations": [
+   "the summary does not mention crypto; BTC's move that week is measured from Delta data, not from this"
+  ],
+  "excerpts": [
+   {
+    "loc": "key takeaways",
+    "text": "FX carry trades were hit hard by the deleveraging pressures."
+   },
+   {
+    "loc": "key takeaways",
+    "text": "Markets then stabilised quickly, and volatility receded."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "carry trade",
+   "deleveraging",
+   "august 2024"
+  ]
+ },
+ {
+  "id": "src.bis-crypto-carry",
+  "asset": "BTC",
+  "kind": "academic",
+  "title": "Crypto carry (BIS Working Paper 1087)",
+  "publisher": "Bank for International Settlements",
+  "url": "https://www.bis.org/publ/work1087.htm",
+  "author": "Maik Schmeling, Andreas Schrimpf, Karamfil Todorov",
+  "published": "2023-04-04",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The futures basis ('carry') in crypto is large (up to 60% a year, averaging above 10%) and time-varying, driven by trend-chasing demand for leverage from smaller investors and scarce arbitrage capital; high carry predicts crashes, and the arbitrage is risky because margins and liquidations spike in drawdowns.",
+  "intended_use": "basis/carry evidence",
+  "limitations": [
+   "about dated futures (basis), not perpetual funding; sample ends 2022-23"
+  ],
+  "excerpts": [
+   {
+    "loc": "abstract",
+    "text": "can become very large (up to 60% p.a.)"
+   },
+   {
+    "loc": "findings",
+    "text": "a high crypto carry predicts future price crashes"
+   },
+   {
+    "loc": "abstract",
+    "text": "risky due to spikes in margins and liquidations amid drawdowns"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "derivatives",
+   "price_behavior"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "carry",
+   "basis",
+   "crash risk"
+  ]
+ },
+ {
+  "id": "src.bitcoin-core-chainparams",
+  "asset": "BTC",
+  "kind": "protocol_doc",
+  "title": "Bitcoin Core source: src/kernel/chainparams.cpp (mainnet)",
+  "publisher": "Bitcoin Core (GitHub, master branch)",
+  "url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/kernel/chainparams.cpp",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The reference implementation's mainnet consensus parameters: the subsidy halves every 210,000 blocks, the difficulty retarget timespan is two weeks and the target block spacing is ten minutes.",
+  "intended_use": "the exact consensus constants behind the halving and difficulty schedule",
+  "limitations": [
+   "read from the master branch on 28 Nov 2026; constants are consensus-critical and have not changed, but the file layout may"
+  ],
+  "excerpts": [
+   {
+    "loc": "CMainParams",
+    "text": "consensus.nSubsidyHalvingInterval = 210000;"
+   },
+   {
+    "loc": "CMainParams",
+    "text": "consensus.nPowTargetTimespan = 14 * 24 * 60 * 60; // two weeks"
+   },
+   {
+    "loc": "CMainParams",
+    "text": "consensus.nPowTargetSpacing = 10 * 60;"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "foundations"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "halving",
+   "difficulty",
+   "consensus"
+  ]
+ },
+ {
+  "id": "src.bitcoin-devguide-transactions",
+  "asset": "BTC",
+  "kind": "protocol_doc",
+  "title": "Transactions (Bitcoin developer guide)",
+  "publisher": "Bitcoin Project (developer.bitcoin.org)",
+  "url": "https://developer.bitcoin.org/devguide/transactions.html",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "How transactions spend unspent transaction outputs (UTXOs), why the full value of a spent output is used (change outputs), and that fees are paid by size.",
+  "intended_use": "UTXO model, change, fees",
+  "limitations": [
+   "undated (footer copyright 2009-2020); segwit-era fee units (vbytes) are described elsewhere"
+  ],
+  "excerpts": [
+   {
+    "loc": "The Parts Of A Transaction",
+    "text": "Each output then waits as an Unspent Transaction Output (UTXO) until a later input spends it."
+   },
+   {
+    "loc": "Transaction Fees And Change",
+    "text": "Change outputs are regular outputs which spend the surplus satoshis from the UTXOs back to the spender."
+   },
+   {
+    "loc": "Transaction Fees And Change",
+    "text": "Transactions pay fees based on the total byte size of the signed transaction."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "foundations"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "utxo",
+   "fees",
+   "change"
+  ]
+ },
+ {
+  "id": "src.bitcoin-org-paper-page",
+  "asset": "BTC",
+  "kind": "protocol_doc",
+  "title": "Bitcoin paper (bitcoin.org page and translations)",
+  "publisher": "bitcoin.org",
+  "url": "https://bitcoin.org/en/bitcoin-paper",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The landing page for the whitepaper with links to the original PDF and its translations; it carries no text of the paper itself.",
+  "intended_use": "pointer to the paper and its translations",
+  "limitations": [
+   "no paper text on the page; quotes come from the PDF"
+  ],
+  "excerpts": [],
+  "sections": [],
+  "categories": [
+   "foundations"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "whitepaper"
+  ]
+ },
+ {
+  "id": "src.bitcoin-whitepaper",
+  "asset": "BTC",
+  "kind": "protocol_doc",
+  "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+  "publisher": "bitcoin.org (hosted copy of the paper)",
+  "url": "https://bitcoin.org/bitcoin.pdf",
+  "author": "Satoshi Nakamoto",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "authority_note": "the protocol's original design document",
+  "summary": "The original design: ownership as a chain of digital signatures, a distributed timestamp server secured by hash-based proof-of-work, the longest chain as the record, a block reward and transaction fees as the incentive, simplified payment verification, and the probability that a slower attacker catches up.",
+  "intended_use": "protocol mechanics; not a source on prices or trading",
+  "limitations": [
+   "the paper is undated; the hosted PDF's metadata gives a creation date of 2009-03-24 (a file version, not the paper's date)",
+   "it does not state the 21 million cap or the halving interval: those are set in the software"
+  ],
+  "excerpts": [
+   {
+    "loc": "§2 Transactions, p.2",
+    "text": "We define an electronic coin as a chain of digital signatures."
+   },
+   {
+    "loc": "§4 Proof-of-Work, p.3",
+    "text": "Proof-of-work is essentially one-CPU-one-vote."
+   },
+   {
+    "loc": "§4 Proof-of-Work, p.3",
+    "text": "The majority decision is represented by the longest chain, which has the greatest proof-of-work effort invested in it."
+   },
+   {
+    "loc": "§4 Proof-of-Work, p.3",
+    "text": "the proof-of-work difficulty is determined by a moving average targeting an average number of blocks per hour."
+   },
+   {
+    "loc": "§6 Incentive, p.4",
+    "text": "By convention, the first transaction in a block is a special transaction that starts a new coin owned by the creator of the block."
+   },
+   {
+    "loc": "§6 Incentive, p.4",
+    "text": "The incentive can also be funded with transaction fees."
+   },
+   {
+    "loc": "§8 Simplified Payment Verification, p.5",
+    "text": "It is possible to verify payments without running a full network node."
+   },
+   {
+    "loc": "§11 Calculations, p.7",
+    "text": "Given our assumption that p > q, the probability drops exponentially as the number of blocks the attacker has to catch up with increases."
+   }
+  ],
+  "sections": [
+   "1 Introduction",
+   "2 Transactions",
+   "3 Timestamp Server",
+   "4 Proof-of-Work",
+   "5 Network",
+   "6 Incentive",
+   "7 Reclaiming Disk Space",
+   "8 Simplified Payment Verification",
+   "9 Combining and Splitting Value",
+   "10 Privacy",
+   "11 Calculations",
+   "12 Conclusion"
+  ],
+  "categories": [
+   "foundations"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "whitepaper",
+   "proof of work",
+   "double spending",
+   "longest chain",
+   "incentive"
+  ],
+  "retrieved_hash": "sha256 b1674191a88ec5cdd733e4240a81803105dc412d6c6708d53ab94fc248f4f553 (184,292 bytes, 9 pages)"
+ },
+ {
+  "id": "src.bitcoin-wiki-controlled-supply",
+  "asset": "BTC",
+  "kind": "education",
+  "title": "Controlled supply",
+  "publisher": "Bitcoin Wiki (en.bitcoin.it)",
+  "url": "https://en.bitcoin.it/wiki/Controlled_supply",
+  "updated": "2026-04-15",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "secondary",
+  "summary": "The issuance schedule: 50 BTC per block at the start, halving every 210,000 blocks (about four years), a cap of 20,999,999.9769 BTC, the past halvings with their block heights and dates, and the projection that issuance ends around 2140.",
+  "intended_use": "supply schedule figures and halving dates",
+  "limitations": [
+   "a community wiki: figures agree with the consensus code, the dates of future halvings are projections"
+  ],
+  "excerpts": [
+   {
+    "loc": "Currency with Finite Supply",
+    "text": "with a 50% reduction every 210,000 blocks"
+   },
+   {
+    "loc": "Projected Bitcoins Short Term",
+    "text": "Block 840,000 (2024-04-20): reward 3.125 BTC; next halving block 1,050,000"
+   },
+   {
+    "loc": "Projected Bitcoins Long Term",
+    "text": "total 20,999,999.9769 BTC"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "foundations"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "halving",
+   "supply",
+   "21 million"
+  ]
+ },
+ {
+  "id": "src.bitmex-ddos-2020",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "DDoS attack, 13 March 2020 (BitMEX announcement)",
+  "publisher": "BitMEX",
+  "url": "https://www.bitmex.com/blog/site-announcement/ddos-attack-13-march-2020",
+  "published": "2020-03-13",
+  "retrieved_at": "2026-11-28",
+  "access_status": "unchecked",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "BitMEX's account of two DDoS attacks at 02:16 and 12:56 UTC on 13 March 2020, during the 12-13 March crash.",
+  "intended_use": "the March 2020 crash's venue outage",
+  "limitations": [
+   "the venue's own account; outlets differ on the outage's length and the attack timing"
+  ],
+  "excerpts": [
+   {
+    "loc": "search summary",
+    "text": "We have identified the root cause of two DDoS attacks at 02:16 UTC and 12:56 UTC, 13 March 2020."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior",
+   "risk_process"
+  ],
+  "review": {
+   "status": "needs_check",
+   "verified_at": "2026-11-28",
+   "by": "researcher: seen only in a search result; the page refused the automated reader"
+  },
+  "tags": [
+   "march 2020",
+   "outage",
+   "bitmex"
+  ]
+ },
+ {
+  "id": "src.bls-cpi-schedule",
+  "asset": "BTC",
+  "kind": "statistics_agency",
+  "title": "Schedule of Releases for the Consumer Price Index",
+  "publisher": "U.S. Bureau of Labor Statistics",
+  "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "CPI release dates at 08:30 (ET): October 2026 CPI on 10 Nov 2026, November 2026 CPI on 10 Dec 2026, then monthly through November 2027.",
+  "intended_use": "the scheduled CPI calendar",
+  "limitations": [
+   "lists only upcoming releases (Oct 2026 onward); past release dates need the BLS archive"
+  ],
+  "excerpts": [
+   {
+    "loc": "schedule",
+    "text": "November 2026 | Dec. 10, 2026 | 08:30 AM"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "cpi",
+   "inflation",
+   "calendar"
+  ]
+ },
+ {
+  "id": "src.bookmap-content",
+  "asset": "BTC",
+  "kind": "education",
+  "title": "Explore Trading Techniques with Order Flow (Bookmap content hub)",
+  "publisher": "Bookmap",
+  "url": "https://bookmap.com/content",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "promotional",
+  "summary": "A vendor's order-flow education hub (futures, stocks, supply/demand, absorption and exhaustion), with one crypto page (BTCUSDT perpetuals: liquidations, exhaustion, liquidity sweeps).",
+  "intended_use": "order-flow vocabulary as taught by a tool vendor",
+  "limitations": [
+   "sells the tool it teaches; says nothing about the limits of order-book data"
+  ],
+  "excerpts": [
+   {
+    "loc": "BTCUSDT page summary",
+    "text": "liquidations, exhaustion, and liquidity sweeps shape BTCUSDT price action"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "order_flow"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "bookmap",
+   "order flow",
+   "heatmap"
+  ]
+ },
+ {
+  "id": "src.cftc-spoofing-guidance",
+  "asset": "BTC",
+  "kind": "regulator",
+  "title": "Antidisruptive Practices Authority (interpretive guidance, 2013)",
+  "publisher": "U.S. Commodity Futures Trading Commission (Federal Register 2013-12365)",
+  "url": "https://www.cftc.gov/LawRegulation/FederalRegister/finalrules/2013-12365.html",
+  "published": "2013-05-28",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Spoofing - bidding or offering with the intent to cancel the bid or offer before execution - is prohibited; a violation needs some degree of intent beyond recklessness; a partial fill does not automatically exempt an order.",
+  "intended_use": "why visible orders may not reflect intent to trade",
+  "limitations": [
+   "US futures law; crypto venues outside CFTC jurisdiction police (or not) under their own rules"
+  ],
+  "excerpts": [
+   {
+    "loc": "interpretive guidance",
+    "text": "bidding or offering with the intent to cancel the bid or offer before execution"
+   },
+   {
+    "loc": "interpretive guidance",
+    "text": "requiring a market participant to act with some degree of intent, or scienter, beyond recklessness"
+   },
+   {
+    "loc": "interpretive guidance",
+    "text": "the Commission does not interpret a partial fill as automatically exempt from being classified as \"spoofing\""
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "order_flow"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "spoofing",
+   "order book",
+   "manipulation"
+  ]
+ },
+ {
+  "id": "src.delta-api-docs",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "Delta Exchange API documentation",
+  "publisher": "Delta Exchange",
+  "url": "https://docs.delta.exchange/",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Delta's REST and websocket reference: the India production URL, rate limits (20,000 units in a fixed 5-minute window, weights per call), order and stop-order types, trigger methods (mark, last traded, spot index), the public channels, symbology for mark prices (MARK:BTCUSD) and the spot index (.DEXBTUSD).",
+  "intended_use": "venue mechanics, API limits, data channels",
+  "limitations": [
+   "the documentation page is very long; the candles endpoint's resolutions and row limit were not in the parts read (the module's own calls show about 4,000 rows a request)",
+   "the OI: and FUNDING: candle prefixes are not documented in the parts read; they answer on the India API (checked 28 Nov 2026)"
+  ],
+  "excerpts": [
+   {
+    "loc": "Rest Api",
+    "text": "Production (Delta India): https://api.india.delta.exchange"
+   },
+   {
+    "loc": "Rate Limits",
+    "text": "Default Quota is 20000 for a fixed 5 minute window."
+   },
+   {
+    "loc": "Rate Limits",
+    "text": "The current rate limit is set at 500 operations per second for each product."
+   },
+   {
+    "loc": "Orders > Place Order",
+    "text": "stop_trigger_method: mark_price, last_traded_price, spot_price"
+   },
+   {
+    "loc": "Symbology",
+    "text": "MARK: Contract_Symbol (MARK:BTCUSD)"
+   },
+   {
+    "loc": "Symbology",
+    "text": "The prices of the underlying assets for the contracts listed on Delta Exchange are obtained from various spot exchanges,"
+   },
+   {
+    "loc": "Symbology",
+    "text": "and are computed by averaging prices from multiple exchanges."
+   },
+   {
+    "loc": "Orders > Place Order: enumerated values",
+    "text": "limit_order: Order placed at a specified limit price"
+   },
+   {
+    "loc": "Orders > Place Order: enumerated values",
+    "text": "market_order: Order executed at the best available market price"
+   },
+   {
+    "loc": "Orders > Place Order: enumerated values",
+    "text": "stop_loss_order: Order triggered when stop price is hit to limit losses"
+   },
+   {
+    "loc": "Orders > Place Order: enumerated values",
+    "text": "take_profit_order: Order triggered when take profit price is hit to lock in gains"
+   },
+   {
+    "loc": "Orders > Place Order: enumerated values",
+    "text": "liquidation_order: Order automatically generated by the system to close a position during liquidation"
+   },
+   {
+    "loc": "Authentication > Common Errors",
+    "text": "the api url https://api.delta.exchange belongs to Delta Global and it can not used here."
+   }
+  ],
+  "sections": [
+   "Rate Limits",
+   "Symbology",
+   "Rest Api",
+   "Orders",
+   "Historical OHLC Candles/Sparklines",
+   "Websocket Feed: public channels ticker, ob_l1, ob_l2, ob_updates, trades, mark_price, candlesticks, spot_price, spot_30mtwap_price, funding_rate, product_updates, system_status"
+  ],
+  "categories": [
+   "delta_venue",
+   "market_structure"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "delta",
+   "api",
+   "rate limits",
+   "order types",
+   "websocket"
+  ]
+ },
+ {
+  "id": "src.delta-contracts-page",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "Contract Specifications (Delta Exchange India)",
+  "publisher": "Delta Exchange India",
+  "url": "https://www.delta.exchange/contracts",
+  "retrieved_at": "2026-11-28",
+  "access_status": "metadata_only",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The venue's contract specification page. Its values are drawn in the browser: an automated read on 28 Nov 2026 got placeholders (NaN, undefined) for the numbers, and its specification table names no product; one field that did render reads 'Margin & Effective Settlement Currency: INR'. This module takes the specification from the live product metadata instead.",
+  "intended_use": "where the venue publishes contract specifications",
+  "limitations": [
+   "numbers render client-side; read the live product metadata (src.delta-products-api) instead"
+  ],
+  "excerpts": [
+   {
+    "loc": "page footer",
+    "text": "Delta Exchange India is operated by Excelium Technologies Private Limited"
+   },
+   {
+    "loc": "contract fields",
+    "text": "Mark Method: Fair Price; Auto-Deleveraging Enabled: Yes"
+   },
+   {
+    "loc": "contract fields (table not labelled with a product)",
+    "text": "Margin & Effective Settlement Currency: INR"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "delta_venue"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "delta",
+   "contract specs"
+  ]
+ },
+ {
+  "id": "src.delta-fees-blog",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "How to Minimize Your Crypto Trading Fees and Keep More Profit",
+  "publisher": "Delta Exchange India (blog)",
+  "url": "https://www.delta.exchange/blog/how-to-minimize-your-crypto-trading-fees-and-keep-more-profit",
+  "published": "2026-10-13",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The venue's own statement of futures fees (0.02% maker, 0.05% taker on notional), that 18% GST applies on top (a 0.05% fee becomes about 0.059%), and that volume tiers lower fees.",
+  "intended_use": "fees and GST",
+  "limitations": [
+   "a marketing post: the tier thresholds are not given"
+  ],
+  "excerpts": [
+   {
+    "loc": "fees",
+    "text": "The base fees on Delta Exchange for futures is 0.02% for makers and 0.05% for takers."
+   },
+   {
+    "loc": "GST",
+    "text": "18% GST is levied on trading fees on FIU-registered Indian platforms."
+   },
+   {
+    "loc": "GST",
+    "text": "a stated fee of 0.05% effectively becomes ~0.059% after tax"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "delta_venue",
+   "risk_process"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "delta",
+   "fees",
+   "gst"
+  ]
+ },
+ {
+  "id": "src.delta-funding-article",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "Funding Rate Explanation (Delta help centre)",
+  "publisher": "Delta Exchange",
+  "url": "https://www.delta.exchange/support/solutions/articles/80001177906-what-is-funding-in-perpetual-contracts-",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Delta's help article on funding: it ties the perpetual to spot; positive funding (perpetual above spot) means longs pay shorts, negative means shorts pay longs; it describes funding as continuous payments.",
+  "intended_use": "the direction of funding payments",
+  "limitations": [
+   "no formula, interest component or clamp in the article; it says 'continuous' while the India product metadata gives a 28,800 s exchange interval - the India schedule notice (search result only) says funding is exchanged at the 8-hourly times"
+  ],
+  "excerpts": [
+   {
+    "loc": "article",
+    "text": "Funding is the primary mechanism which tethers price of a perpetual contract to spot."
+   },
+   {
+    "loc": "article",
+    "text": "Funding is a series of continuous payments that are exchanged between longs and shorts in a perpetual contract."
+   },
+   {
+    "loc": "article",
+    "text": "When a perpetual contract trades at a premium to spot, funding tends to be positive, i.e. longs pay funding to shorts."
+   },
+   {
+    "loc": "article",
+    "text": "When a perpetual contract trades at a discount to spot, funding tends to be negative, i.e. shorts pay funding to longs."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "derivatives",
+   "delta_venue"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "delta",
+   "funding"
+  ]
+ },
+ {
+  "id": "src.delta-india-funding-schedule",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "Update on Funding Exchange Schedule for Perpetual Contracts",
+  "publisher": "Delta Exchange India (help centre)",
+  "url": "https://deltaexchangeindia.freshdesk.com/support/solutions/articles/80001183756-update-on-funding-exchange-schedule-for-perpetual-contracts",
+  "retrieved_at": "2026-11-28",
+  "access_status": "blocked",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "A notice that the 8-hourly timestamps used to compute the funding rate also became the times funding is exchanged. Seen only through a search engine's result: the page answered 404 to the automated reader.",
+  "intended_use": "when funding is exchanged on Delta India",
+  "limitations": [
+   "the exact UTC times and the effective date were not readable: open the notice to confirm"
+  ],
+  "excerpts": [
+   {
+    "loc": "search result snippet",
+    "text": "These times were already being used to compute the 8-hourly funding rate. Going forward, the funding exchange will also take place at these times."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "delta_venue",
+   "derivatives"
+  ],
+  "review": {
+   "status": "needs_check",
+   "verified_at": "2026-11-28",
+   "by": "researcher: seen only in a search result; the page refused the automated reader"
+  },
+  "tags": [
+   "delta",
+   "funding",
+   "schedule"
+  ]
+ },
+ {
+  "id": "src.delta-india-insurance-fund",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "What Is the Insurance Fund on Delta Exchange and When Does It Apply?",
+  "publisher": "Delta Exchange India (help centre)",
+  "url": "https://deltaexchangeindia.freshdesk.com/support/solutions/articles/80001177931-what-is-the-insurance-fund-on-delta-exchange-and-when-does-it-apply-",
+  "retrieved_at": "2026-11-28",
+  "access_status": "blocked",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "When a liquidated position cannot be closed before its bankruptcy price, the insurance fund absorbs losses up to a threshold (5% on a contract per the search summary); beyond it auto-deleveraging (ADL) reduces profitable, highly leveraged opposite positions. Seen only through a search result.",
+  "intended_use": "loss sharing after liquidation",
+  "limitations": [
+   "the 5% figure comes from an article last modified June 2025 per the search summary: confirm"
+  ],
+  "excerpts": [
+   {
+    "loc": "search result summary",
+    "text": "a loss within that 5% threshold is covered by the Insurance Fund"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "derivatives",
+   "delta_venue"
+  ],
+  "review": {
+   "status": "needs_check",
+   "verified_at": "2026-11-28",
+   "by": "researcher: seen only in a search result; the page refused the automated reader"
+  },
+  "tags": [
+   "delta",
+   "insurance fund",
+   "adl",
+   "liquidation"
+  ]
+ },
+ {
+  "id": "src.delta-market-data-api",
+  "asset": "BTC",
+  "kind": "dataset",
+  "title": "Delta India public market data: /v2/tickers and /v2/history/candles",
+  "publisher": "Delta Exchange India (public REST API)",
+  "url": "https://api.india.delta.exchange/v2/history/candles",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The data this module collects: hourly candles of BTCUSD (rows from 29 Dec 2023; liquid trading from 23 Mar 2024), MARK:BTCUSD (from 18 Dec 2023), FUNDING:BTCUSD (percent per 8 hours), OI:BTCUSD (open interest in BTC), XAUTUSD, rolling 1-minute BTCUSD, and ticker snapshots (mark, spot index, last, best bid/ask and sizes, open interest, funding rate, mark basis, price band).",
+  "intended_use": "the measured data behind every analysis on the page",
+  "limitations": [
+   "one venue: Delta India's BTCUSD is a USD-settled perpetual with its own liquidity and wicks",
+   "no liquidation feed and no historical trades/order book through these endpoints"
+  ],
+  "excerpts": [
+   {
+    "loc": "1d candles BTCUSD from 2023-12-15, read 28 Nov 2026",
+    "text": "first row 2023-12-29; 28 rows with high == low, all between 2023-12-29 and 2024-01-30, on 0-21 contracts; first row with a range 2024-01-16"
+   },
+   {
+    "loc": "1d candles BTCUSD, median daily volume by month (contracts)",
+    "text": "Jan 2024: 0; Feb 2024: 3036; Mar 2024: 10720; Jun 2024: 1037456; Jan 2025: 9103821; Nov 2026: 19739901.5"
+   },
+   {
+    "loc": "1d candles BTCUSD, liquidity rule (quality.py)",
+    "text": "first of 30 consecutive days each with at least 100,000 contracts and a range: 2024-03-23"
+   },
+   {
+    "loc": "1d candles MARK:BTCUSD from 2023-12-15",
+    "text": "first row 2023-12-18; no rows with high == low"
+   },
+   {
+    "loc": "1d candles MARK:BTCUSD, Jan 2024",
+    "text": "11 Jan 2024 high 48963.8; lowest low from 11 to 31 Jan 38558.7 on 2024-01-23"
+   },
+   {
+    "loc": "1d candles BTCUSD, Mar-May 2024",
+    "text": "close 21 Mar 65517.5; 19 Apr 63826.0; 20 Apr 64941.5; 20 May 71495.5"
+   },
+   {
+    "loc": "1d and 1h candles BTCUSD, Aug 2024",
+    "text": "close 31 Jul 64634.0; 5 Aug open 58143.0, low 48980.0 (the 06:00 UTC hour), close 53994.0; close 8 Aug 61695.5"
+   },
+   {
+    "loc": "1d and 1h candles BTCUSD, Oct 2025",
+    "text": "10 Oct open 121596.5, low 101684.5, close 112725.5; the 21:00 UTC hour fell from 114221.5 to 101684.5 (-10.98%)"
+   },
+   {
+    "loc": "1h candles MARK:BTCUSD, 10 Oct 2025 21:00 UTC",
+    "text": "open 114215.76074717, low 101851.8662045, close 113305.31859095"
+   },
+   {
+    "loc": "probe 28 Nov 2026",
+    "text": "candles come back newest first; OI:BTCUSD values are in BTC"
+   },
+   {
+    "loc": "probe 28 Nov 2026",
+    "text": "the ticker's `time` field lagged by a day while `timestamp` (microseconds) was current"
+   },
+   {
+    "loc": "GET /v2/tickers/BTCUSD at 2026-11-28T15:10:58Z",
+    "text": "funding_rate 0.0038253562824399207; mark_price 59319.61808186"
+   },
+   {
+    "loc": "1d candles BTCUSD 2025-09-01..2026-11-28, read 28 Nov 2026",
+    "text": "high 126205.5 on 2025-10-06; lowest low after it 55129.0 on 2026-11-21; close 124628.0 on 2025-10-06; lowest close after it 58611.5 on 2026-06-30"
+   },
+   {
+    "loc": "1d candles MARK:BTCUSD, same window",
+    "text": "high 126186.96581292 on 2025-10-06; lowest low after it 55131.89164439 on 2026-11-21"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "delta_venue",
+   "price_behavior",
+   "derivatives"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "delta",
+   "candles",
+   "funding",
+   "open interest",
+   "ticker"
+  ]
+ },
+ {
+  "id": "src.delta-products-api",
+  "asset": "BTC",
+  "kind": "dataset",
+  "title": "Delta India product metadata: GET /v2/products/BTCUSD",
+  "publisher": "Delta Exchange India (public REST API)",
+  "url": "https://api.india.delta.exchange/v2/products/BTCUSD",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The live specification of the BTCUSD perpetual, read 28 Nov 2026: product id 27, launched 2023-12-18, 0.001 BTC per contract, tick 0.5 USD, USD quoted/settled/margined, maker 0.02% and taker 0.05% commission rates, funding by mark price exchanged every 28,800 s with a 0.05% clamp, a 5% price band, initial margin 0.5% and maintenance margin 0.25% at the base tier, spot index .DEXBTUSD. The module re-reads it daily and keeps every distinct version.",
+  "intended_use": "the venue's current instrument facts (dated)",
+  "limitations": [
+   "a snapshot: fees, margins and limits can change; the instrument versions table shows when",
+   "commission rates exclude India's 18% GST (src.delta-fees-blog)"
+  ],
+  "excerpts": [
+   {
+    "loc": "result.contract_value",
+    "text": "0.001"
+   },
+   {
+    "loc": "result.tick_size",
+    "text": "0.5"
+   },
+   {
+    "loc": "result.launch_time",
+    "text": "2023-12-18T13:10:39Z"
+   },
+   {
+    "loc": "result.maker_commission_rate / taker_commission_rate",
+    "text": "0.0002 / 0.0005"
+   },
+   {
+    "loc": "result.product_specs.rate_exchange_interval",
+    "text": "28800"
+   },
+   {
+    "loc": "result.product_specs.funding_clamp_value",
+    "text": "0.05"
+   },
+   {
+    "loc": "result.price_band",
+    "text": "5"
+   },
+   {
+    "loc": "result.initial_margin / maintenance_margin",
+    "text": "0.5 / 0.25"
+   },
+   {
+    "loc": "result.spot_index.symbol",
+    "text": ".DEXBTUSD"
+   },
+   {
+    "loc": "result.description",
+    "text": "Bitcoin Perpetual futures, quoted, settled & margined in US Dollar"
+   },
+   {
+    "loc": "result.contract_type",
+    "text": "perpetual_futures"
+   },
+   {
+    "loc": "result.funding_method",
+    "text": "mark_price"
+   },
+   {
+    "loc": "result.annualized_funding",
+    "text": "10.95"
+   },
+   {
+    "loc": "result.maintenance_margin",
+    "text": "0.25"
+   },
+   {
+    "loc": "result.default_leverage",
+    "text": "200.000000000000000000"
+   },
+   {
+    "loc": "result.maker_commission_rate",
+    "text": "0.0002"
+   },
+   {
+    "loc": "result.taker_commission_rate",
+    "text": "0.0005"
+   },
+   {
+    "loc": "GET /v2/products?contract_types=futures&states=live (28 Nov 2026)",
+    "text": "0 products"
+   },
+   {
+    "loc": "GET /v2/products?contract_types=spot&states=live (28 Nov 2026)",
+    "text": "XRP_INR, SOL_INR, ETH_INR, BTC_INR"
+   },
+   {
+    "loc": "GET /v2/products?contract_types=call_options&states=live (28 Nov 2026)",
+    "text": "C-BTC-62000-011226, C-BTC-58200-011226, C-BTC-58200-301126 (first page)"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "delta_venue",
+   "derivatives"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "delta",
+   "btcusd",
+   "contract",
+   "fees",
+   "funding"
+  ]
+ },
+ {
+  "id": "src.delta-userguide-liquidation",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "Liquidation - Delta User Documentation",
+  "publisher": "Delta Exchange (user guide)",
+  "url": "https://delta-exchange.github.io/user-guide/docs/trading-guide/Liquidation",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "How liquidation works: a position goes into liquidation when the mark price reaches its liquidation price; the liquidation engine takes it over at its bankruptcy price and works a limit order; failing that, it triggers auto-deleveraging.",
+  "intended_use": "liquidation mechanics",
+  "limitations": [
+   "undated and not specific to Delta India; its maintenance-margin example (0.5%) differs from the India BTCUSD metadata (0.25%)"
+  ],
+  "excerpts": [
+   {
+    "loc": "Liquidation",
+    "text": "A position goes into liquidation when Mark Price reaches the Liquidation Price of the position."
+   },
+   {
+    "loc": "Liquidation",
+    "text": "the Liquidation Engine always takes over a position at its bankruptcy price."
+   },
+   {
+    "loc": "Liquidation",
+    "text": "When position size < 5 BTC, MM% = 0.5%"
+   },
+   {
+    "loc": "Liquidation",
+    "text": "When position size > 5 BTC, MM% = 0.5% + 0.075% * (position size - 5)"
+   },
+   {
+    "loc": "Liquidation",
+    "text": "then the Liquidation Engine cancels the limit order and triggers auto-deleveraging."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "derivatives",
+   "delta_venue"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "delta",
+   "liquidation",
+   "mark price"
+  ]
+ },
+ {
+  "id": "src.delta-userguide-margin",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "Margin Explainer - Delta User Documentation",
+  "publisher": "Delta Exchange (user guide)",
+  "url": "https://delta-exchange.github.io/user-guide/docs/trading-guide/margin-explainer",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Initial and maintenance margin; requirements flat up to a position threshold, then rising linearly with size; isolated margin per position, with auto margin top-up for cross-like behaviour.",
+  "intended_use": "margin rules",
+  "limitations": [
+   "undated, not India-specific"
+  ],
+  "excerpts": [
+   {
+    "loc": "Margining Explainer",
+    "text": "Once position size crosses this threshold, margin requirement increases linearly with position size."
+   },
+   {
+    "loc": "Margining Explainer",
+    "text": "margin is explicitly assigned to each position and is not shared across positions."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "delta_venue",
+   "derivatives"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "delta",
+   "margin",
+   "isolated margin"
+  ]
+ },
+ {
+  "id": "src.deribit-dvol",
+  "asset": "BTC",
+  "kind": "vendor_methodology",
+  "title": "DVOL - Deribit Implied Volatility Index",
+  "publisher": "Deribit Insights",
+  "url": "https://insights.deribit.com/exchange-updates/dvol-deribit-implied-volatility-index/",
+  "published": "2021-03-31",
+  "updated": "2023-03-20",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "DVOL is the 30-day forward-looking annualised implied volatility from BTC options, built with a variance-swap method on the two expiries around 30 days; divide by sqrt(365) for an expected daily move.",
+  "intended_use": "implied volatility measurement",
+  "limitations": [
+   "Deribit's own index of its own options; parameters may change"
+  ],
+  "excerpts": [
+   {
+    "loc": "What it measures",
+    "text": "It gives the 30 day (forward-looking) annualised expectation of volatility."
+   },
+   {
+    "loc": "Interpretation",
+    "text": "you should divide DVOL by the square root of 365 to get an estimate of the expected daily move"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "derivatives"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "dvol",
+   "implied volatility",
+   "options"
+  ]
+ },
+ {
+  "id": "src.fed-fomc-calendar",
+  "asset": "BTC",
+  "kind": "central_bank",
+  "title": "Meeting calendars, statements, and minutes (FOMC)",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "updated": "2026-11-18",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The FOMC's scheduled meeting dates (2026: Jan 27-28, Mar 17-18*, Apr 28-29, Jun 16-17*, Jul 28-29, Sep 15-16*, Oct 27-28, Dec 8-9*; * = with a Summary of Economic Projections) and tentative 2027 dates.",
+  "intended_use": "the scheduled macro event calendar",
+  "limitations": [
+   "the calendar page gives no statement release time"
+  ],
+  "excerpts": [
+   {
+    "loc": "2026 meetings",
+    "text": "December 8-9*"
+   },
+   {
+    "loc": "note",
+    "text": "Each meeting date is tentative until confirmed at the meeting immediately preceding it."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "fomc",
+   "fed",
+   "calendar"
+  ]
+ },
+ {
+  "id": "src.fed-svb-stablecoins",
+  "asset": "BTC",
+  "kind": "central_bank",
+  "title": "In the Shadow of Bank Runs: Lessons from the Silicon Valley Bank Failure and Its Impact on Stablecoins (FEDS Notes)",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "url": "https://www.federalreserve.gov/econres/notes/feds-notes/in-the-shadow-of-bank-run-lessons-from-the-silicon-valley-bank-failure-and-its-impact-on-stablecoins-20251217.html",
+  "author": "Chuan Du, Ria Sonawane, Cy Watsky",
+  "published": "2025-12-17",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "A Federal Reserve staff note on the March 2023 run on USDC: Circle could not withdraw $3.3 billion of reserves from SVB (about 8%); at its trough USDC traded at 86 cents to the dollar; the price fully recovered once Circle began processing redemptions on Monday 13 March.",
+  "intended_use": "the de-peg's size and timing",
+  "limitations": [
+   "staff analysis, not an official Board position"
+  ],
+  "excerpts": [
+   {
+    "loc": "note",
+    "text": "At its trough, USDC traded at 86 cents to the dollar."
+   },
+   {
+    "loc": "note",
+    "text": "Circle announced that it was unable to withdraw $3.3 billion of USDC reserves from SVB"
+   },
+   {
+    "loc": "note",
+    "text": "fully recovered once Circle began processing redemptions on Monday, March 13."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "stablecoin",
+   "usdc",
+   "svb",
+   "bank run"
+  ]
+ },
+ {
+  "id": "src.glassnode-api",
+  "asset": "BTC",
+  "kind": "vendor_methodology",
+  "title": "API Setup (Glassnode docs)",
+  "publisher": "Glassnode",
+  "url": "https://docs.glassnode.com/basic-api/api",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Glassnode's API needs a key and a Professional plan; the Light API (Advanced plan) is capped at 50 calls a day, 14 days of history and daily resolution.",
+  "intended_use": "what on-chain data access would require",
+  "limitations": [
+   "no key is configured for this module: on-chain metrics are shown as unavailable"
+  ],
+  "excerpts": [
+   {
+    "loc": "API Setup",
+    "text": "The Glassnode API is available to Professional subscribers"
+   },
+   {
+    "loc": "Light API",
+    "text": "is capped at 50 calls per day"
+   },
+   {
+    "loc": "Light API",
+    "text": "is limited to 14 days of history"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "onchain"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "glassnode",
+   "on-chain",
+   "api"
+  ]
+ },
+ {
+  "id": "src.glassnode-finalization",
+  "asset": "BTC",
+  "kind": "vendor_methodology",
+  "title": "Datapoint Finalization (Glassnode docs)",
+  "publisher": "Glassnode",
+  "url": "https://docs.glassnode.com/data/data-finalization",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Why the latest on-chain datapoints change after release: block confirmations, BTC block timestamps that are not monotonic, late exchange data, retrospective corrections, refined methodologies and new address labels. BTC data converges in about 2 hours; values may change even later.",
+  "intended_use": "point-in-time caveats for on-chain data",
+  "limitations": [
+   "undated; gives no explicit backtesting rule (it points to point-in-time metrics)"
+  ],
+  "excerpts": [
+   {
+    "loc": "Datapoint Finalization",
+    "text": "The latest released datapoint can be subject to change."
+   },
+   {
+    "loc": "BTC",
+    "text": "more than 50% of all datapoints settle within the first 20 minutes"
+   },
+   {
+    "loc": "caveat",
+    "text": "metric values may change even beyond the timescales discussed above"
+   },
+   {
+    "loc": "Other reasons for data mutability",
+    "text": "there can be additional causes for mutable data: retrospective corrections, refined methodologies to compute a metric"
+   },
+   {
+    "loc": "Other reasons for data mutability",
+    "text": "or, in particular relevant for exchange-related metrics, additional address labels."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "onchain"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "glassnode",
+   "revisions",
+   "point in time"
+  ]
+ },
+ {
+  "id": "src.glassnode-realized-cap",
+  "asset": "BTC",
+  "kind": "vendor_methodology",
+  "title": "The Foundational On-chain Metric: The Realized Cap",
+  "publisher": "Glassnode Insights",
+  "url": "https://research.glassnode.com/the-realized-cap-foundation/",
+  "author": "Checkmate and Glassnode",
+  "published": "2023-09-13",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Realised cap values each coin at the price when it last transacted (its 'Pricestamp'); equivalently the cumulative realised profits minus losses. Old dormant coins (early miners, Satoshi) carry a realised value near zero.",
+  "intended_use": "definition of realised cap",
+  "limitations": [
+   "does not define MVRV here (a separate article); vendor education, not an independent test"
+  ],
+  "excerpts": [
+   {
+    "loc": "article",
+    "text": "computed from the Pricestamps assigned to each coin at the time when it last transacted"
+   },
+   {
+    "loc": "article",
+    "text": "early miner and Satoshi coins have a realized value of $0"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "onchain"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "realized cap",
+   "mvrv",
+   "on-chain"
+  ]
+ },
+ {
+  "id": "src.harvey-liu-zhu",
+  "asset": "BTC",
+  "kind": "academic",
+  "title": "... and the Cross-Section of Expected Returns",
+  "publisher": "NBER Working Paper 20592 (Review of Financial Studies 2016)",
+  "url": "https://www.nber.org/papers/w20592",
+  "author": "Campbell R. Harvey, Yan Liu, Heqing Zhu",
+  "published": "2014-10",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "After hundreds of tested factors, a new one needs a t-statistic above 3.0, not 2.0; most claimed findings in financial economics are likely false.",
+  "intended_use": "multiple-testing standard for strategy evidence",
+  "limitations": [
+   "about equity factors; the logic applies to any search over many strategies"
+  ],
+  "excerpts": [
+   {
+    "loc": "abstract",
+    "text": "needs to clear a much higher hurdle, with a t-ratio greater than 3.0"
+   },
+   {
+    "loc": "abstract",
+    "text": "most claimed research findings in financial economics are likely false"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "risk_process"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "multiple testing",
+   "overfitting"
+  ]
+ },
+ {
+  "id": "src.he-manela-perps",
+  "asset": "BTC",
+  "kind": "academic",
+  "title": "Fundamentals of Perpetual Futures",
+  "publisher": "arXiv (2212.06888)",
+  "url": "https://arxiv.org/abs/2212.06888",
+  "author": "Songrun He, Asaf Manela, Omri Ross, Victor von Wachter",
+  "published": "2022-12-13",
+  "updated": "2026-09-17",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "No-arbitrage prices for perpetual futures (frictionless) and bounds with trading costs; funding (longs pay shorts in proportion to the perpetual-spot gap) keeps the price anchored; crypto deviations are larger than in traditional currency markets; an implied arbitrage strategy has high Sharpe ratios.",
+  "intended_use": "the theory and evidence of funding and perpetual pricing",
+  "limitations": [
+   "a working paper (v7); gross of the costs a retail account pays"
+  ],
+  "excerpts": [
+   {
+    "loc": "abstract",
+    "text": "long investors periodically pay shorts a funding rate proportional to this difference"
+   },
+   {
+    "loc": "abstract",
+    "text": "deviations from these prices in crypto are larger than in traditional currency markets"
+   },
+   {
+    "loc": "abstract",
+    "text": "An implied arbitrage strategy yields high Sharpe ratios."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "derivatives"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "perpetual",
+   "funding",
+   "arbitrage"
+  ]
+ },
+ {
+  "id": "src.imf-crypto-stocks",
+  "asset": "BTC",
+  "kind": "central_bank",
+  "title": "Crypto Prices Move More in Sync With Stocks, Posing New Risks",
+  "publisher": "International Monetary Fund (blog)",
+  "url": "https://www.imf.org/en/Blogs/Articles/2022/01/11/crypto-prices-move-more-in-sync-with-stocks-posing-new-risks",
+  "author": "Tobias Adrian, Tara Iyer, Mahvash S. Qureshi",
+  "published": "2022-01-11",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "secondary",
+  "summary": "Bitcoin's daily correlation with the S&P 500 rose from 0.01 (2017-19) to 0.36 (2020-21); Bitcoin volatility explained about one-sixth of S&P 500 volatility during the pandemic.",
+  "intended_use": "cross-market correlation regime change",
+  "limitations": [
+   "a blog summary of IMF research; one period; correlation is not causation"
+  ],
+  "excerpts": [
+   {
+    "loc": "post",
+    "text": "a correlation coefficient of 0.01 in 2017–19"
+   },
+   {
+    "loc": "post",
+    "text": "That correlation jumped to 0.36 for 2020–21"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "correlation",
+   "equities"
+  ]
+ },
+ {
+  "id": "src.internal-bitcoin-desk-review",
+  "asset": "BTC",
+  "kind": "internal_study",
+  "title": "Bitcoin desk: real money vs paper, trade by trade (28 Nov 2026)",
+  "publisher": "this project (World Market Info build session)",
+  "url": "internal:delta-live/crypto-desk-review-2026-11-28",
+  "published": "2026-11-28",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "authority_note": "first-hand, on the configured venue, with real fills",
+  "summary": "The 32 picked bitcoin/ether strategies made +141.5R (+Rs 13.7 lakh) on paper before they were picked and -59.4R (-Rs 6.2 lakh) after; the 207 real copies on Delta followed their paper twins closely (paper -39.4R vs real -34.1R on the same trades); real P&L -$9.76 = paper price moves +$10.30, late switch-on copies -$14.18, other entries -$0.32, exits +$8.46, Delta fees -$14.01.",
+  "intended_use": "selection bias and costs measured on this venue",
+  "limitations": [
+   "the analysis inputs are a snapshot of the desk's records taken 28 Nov 2026"
+  ],
+  "excerpts": [
+   {
+    "loc": "analysis output (coverage)",
+    "text": "1 before its pick n 308 won 51% R +141.5 (+0.459/trade)"
+   },
+   {
+    "loc": "analysis output (coverage)",
+    "text": "2 after its pick, copied (real closed) n 198 won 27% R -54.5 (-0.275/trade)"
+   },
+   {
+    "loc": "analysis output (same trades)",
+    "text": "SAME TRADES, in paper R: paper net -39.4R real net -34.1R gap +5.3R"
+   },
+   {
+    "loc": "analysis output (dollars)",
+    "text": "DOLLARS at the real size: paper +21.13 real -9.76 (all 207: -9.76); real fees 14.01"
+   },
+   {
+    "loc": "analysis output (risk quartiles)",
+    "text": "risk quartile 1: 1-contract risk $0.05-$0.34 n 51 paper R -17.6 real R -13.2 real $ -3.45 fees/risk 0.28R"
+   },
+   {
+    "loc": "desk event, 28 Nov 2026",
+    "text": "TH-06 BTCUSD: its stop or target was refused (legs: the stop 60163.25 is on the wrong side of the fill 60159.0)"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "risk_process",
+   "delta_venue"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "internal",
+   "selection bias",
+   "fees"
+  ]
+ },
+ {
+  "id": "src.internal-box-disk-full",
+  "asset": "BTC",
+  "kind": "internal_study",
+  "title": "The data host's disk filled and its database stopped (23 Nov 2026)",
+  "publisher": "this project (operations)",
+  "url": "internal:ops/box-disk-full-2026-11-23",
+  "published": "2026-11-23",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "authority_note": "first-hand incident record",
+  "summary": "The app host's disk reached 0 bytes free; its local database exited with code 14 and stayed down for about 18.5 hours while the container list still showed it as up, so the desks and their records were blind for that time.",
+  "intended_use": "operational risk: stale or missing data",
+  "limitations": [
+   "an incident note, not a study"
+  ],
+  "excerpts": [
+   {
+    "loc": "incident note",
+    "text": "exited with code 14 and did not come back for about 18.5 h"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "risk_process"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "internal",
+   "operations",
+   "outage"
+  ]
+ },
+ {
+  "id": "src.internal-btc-deep-backtest",
+  "asset": "BTC",
+  "kind": "internal_study",
+  "title": "BTC deep backtest of 334 strategies (1 Nov 2026)",
+  "publisher": "this project (antigravity research)",
+  "url": "internal:engine/research/btc_deep_2026_10",
+  "published": "2026-11-01",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "authority_note": "first-hand measurement in this project; other venue's data (Binance), Delta's costs",
+  "summary": "334 OHLCV strategies on Binance BTCUSDT spot 1-minute data (2017-08 to 2026-10) with Delta India costs (taker 0.05% + 18% GST + 2 bp slippage = 7.9 bp a leg) and funding: the best full-period t-stat 2.84 was below the ~3.41 expected from luck alone; the train-picked top 10 went from +47% to -4.9% out of sample. It also found the engine's backtest harness used stale context and leaked forming 4-hour bars.",
+  "intended_use": "evidence on intraday BTC rules after costs",
+  "limitations": [
+   "Binance spot prices, not Delta's perpetual; the harness bugs it found mean earlier qualification runs are unreliable"
+  ],
+  "excerpts": [
+   {
+    "loc": "research note, result",
+    "text": "best full-period t 2.84 vs ~3.41 expected max under null (Bonferroni 3.62), so nothing beats luck."
+   },
+   {
+    "loc": "research note, result",
+    "text": "Same rule on 2018-22 only: top 10 +47.1% -> -4.9% in 2023-26 (3/10 stayed positive)."
+   },
+   {
+    "loc": "research note, summary",
+    "text": "the engine's backtest harness evaluates on 3h30m-stale context + leaks forming 4h bars"
+   },
+   {
+    "loc": "research note, engine finding 2",
+    "text": "BuildAt includes the 1h/4h candle still forming at its cut-off with FINAL OHLC -> 4h closes after the entry on 12.5% of evaluations."
+   },
+   {
+    "loc": "research note, engine finding 2",
+    "text": "Close_High_Range_ADX_Long +343% harness vs -97% corrected."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior",
+   "risk_process",
+   "technical_analysis"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "internal",
+   "backtest",
+   "no edge"
+  ]
+ },
+ {
+  "id": "src.internal-crypto-intraday20",
+  "asset": "BTC",
+  "kind": "internal_study",
+  "title": "Crypto Intraday 20 study (Oct-Nov 2026)",
+  "publisher": "this project",
+  "url": "internal:crypto_intraday20",
+  "published": "2026-11-01",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "authority_note": "first-hand measurement",
+  "summary": "Twenty intraday crypto strategies tested with Delta's taker fees: none passed; gross returns were smaller than the fees.",
+  "intended_use": "evidence that fees dominate short-horizon rules",
+  "limitations": [],
+  "excerpts": [
+   {
+    "loc": "research note, result",
+    "text": "all 20 = -$168,948 net on 8,942 trades but only -$3,029 BEFORE costs, so the losses are fees on rules with no edge."
+   },
+   {
+    "loc": "research note, result",
+    "text": "Nov 2025-Sep 2026: 0/20 profitable."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "risk_process"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "internal",
+   "fees"
+  ]
+ },
+ {
+  "id": "src.internal-delta-data-cutover",
+  "asset": "BTC",
+  "kind": "internal_study",
+  "title": "Crypto desks moved onto Delta market data (31 Jul 2026)",
+  "publisher": "this project (antigravity engines)",
+  "url": "internal:antigravity/delta-data-cutover-2026-07-31",
+  "published": "2026-07-31",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "authority_note": "first-hand engineering finding on the venue",
+  "summary": "When the crypto engines moved every input onto Delta's own feeds, Delta's websocket refused a liquidations subscription ('subscription forbidden on this invalid channel'), so liquidation-based strategies were switched off; Delta quotes sizes in contracts and funding as a percent, which silently breaks adapters that expect units or decimals.",
+  "intended_use": "what the venue's data does not provide, and unit pitfalls",
+  "limitations": [
+   "an engineering note, not a published study"
+  ],
+  "excerpts": [
+   {
+    "loc": "engineering note",
+    "text": "Delta refuses the subscription (`subscription forbidden on this invalid channel`) and has no equivalent."
+   },
+   {
+    "loc": "engineering note",
+    "text": "size is in CONTRACTS on trades, candles and depth (÷1000 for BTC); funding is a PERCENT not a decimal (÷100"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "delta_venue",
+   "order_flow"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "internal",
+   "liquidations",
+   "units"
+  ]
+ },
+ {
+  "id": "src.internal-session-lab",
+  "asset": "BTC",
+  "kind": "internal_study",
+  "title": "Session Strategy Lab: 880 intraday crypto variants (1 Nov 2026)",
+  "publisher": "this project (antigravity research)",
+  "url": "internal:engine/research/session_lab_2026_11",
+  "published": "2026-11-01",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "authority_note": "first-hand, pre-registered; other venue's data",
+  "summary": "A pre-registered search of 880 intraday variants on six perpetuals (Binance USDT-M 1m, 2021 to Oct 2026) with Delta costs including maker and stop entries: one variant was eligible in 2021-23 and it failed the unseen 2024-Sep 2025 hold-out (-$12.5k, t -2.15); opening-range breakouts were mostly gross-positive (481 of 648) but only 66 net-positive; intraday edges decayed after 2021.",
+  "intended_use": "evidence on session/ORB rules after costs",
+  "limitations": [],
+  "excerpts": [
+   {
+    "loc": "research note, summary",
+    "text": "1 eligible in 2021-23, it FAILED the unseen 2024-Sep 2025 hold-out (-$12.5k); intraday edges decayed since 2021"
+   },
+   {
+    "loc": "research note, result",
+    "text": "ORB 481/648 gross-positive but 66 net-positive"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior",
+   "risk_process"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "internal",
+   "orb",
+   "hold-out"
+  ]
+ },
+ {
+  "id": "src.katsiampa-garch",
+  "asset": "BTC",
+  "kind": "academic",
+  "title": "Volatility estimation for Bitcoin: A comparison of GARCH models",
+  "publisher": "Economics Letters 158, 3-6 (RePEc listing)",
+  "url": "https://ideas.repec.org/a/eee/ecolet/v158y2017icp3-6.html",
+  "author": "Paraskevi Katsiampa",
+  "published": "2017",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Among GARCH-family models compared on Bitcoin prices, the AR-CGARCH model fitted best, pointing to both a short-run and a long-run component of the conditional variance.",
+  "intended_use": "volatility clustering evidence",
+  "limitations": [
+   "abstract only (the author's repository refused the automated reader); model choice differs across later studies; Gaussian errors assumed"
+  ],
+  "excerpts": [
+   {
+    "loc": "abstract",
+    "text": "We explore the optimal conditional heteroskedasticity model with regards to goodness-of-fit to Bitcoin price data."
+   },
+   {
+    "loc": "abstract",
+    "text": "It is found that the best model is the AR-CGARCH model,"
+   },
+   {
+    "loc": "abstract",
+    "text": "highlighting the significance of including both a short-run and a long-run component of the conditional variance."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "volatility",
+   "garch",
+   "clustering"
+  ]
+ },
+ {
+  "id": "src.liu-tsyvinski",
+  "asset": "BTC",
+  "kind": "academic",
+  "title": "Risks and Returns of Cryptocurrency",
+  "publisher": "NBER Working Paper 24877 (Review of Financial Studies 34(6), 2021)",
+  "url": "https://www.nber.org/papers/w24877",
+  "author": "Yukun Liu, Aleh Tsyvinski",
+  "published": "2018-08",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Crypto returns have no exposure to most stock-market, macroeconomic, currency or commodity factors; there is a strong time-series momentum effect; investor-attention proxies forecast returns.",
+  "intended_use": "momentum and attention evidence (sample to 2018)",
+  "limitations": [
+   "sample ends around 2018, before institutional and ETF participation; later correlations rose (IMF)"
+  ],
+  "excerpts": [
+   {
+    "loc": "abstract",
+    "text": "there is a strong time-series momentum effect"
+   },
+   {
+    "loc": "abstract",
+    "text": "Cryptocurrencies have no exposure to most common stock market and macroeconomic factors."
+   },
+   {
+    "loc": "abstract",
+    "text": "proxies for investor attention strongly forecast cryptocurrency returns"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior",
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "momentum",
+   "factors"
+  ]
+ },
+ {
+  "id": "src.makarov-schoar",
+  "asset": "BTC",
+  "kind": "academic",
+  "title": "Trading and arbitrage in cryptocurrency markets",
+  "publisher": "Journal of Financial Economics 135(2), 293-319 (LSE Research Online)",
+  "url": "https://researchonline.lse.ac.uk/id/eprint/100409/",
+  "author": "Igor Makarov, Antoinette Schoar",
+  "published": "2020",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Large recurrent arbitrage gaps across exchanges, much larger across countries than within (capital controls); a common component of signed volume explains 80% of bitcoin returns.",
+  "intended_use": "fragmented liquidity and price discovery",
+  "limitations": [
+   "sample 2017-2018 (incl. the 'kimchi premium' period); venues and arbitrage have changed since"
+  ],
+  "excerpts": [
+   {
+    "loc": "abstract",
+    "text": "Cryptocurrency markets exhibit periods of large, recurrent arbitrage opportunities across exchanges."
+   },
+   {
+    "loc": "abstract",
+    "text": "The common component explains 80% of bitcoin returns."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "market_structure",
+   "order_flow"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "arbitrage",
+   "fragmentation",
+   "price discovery"
+  ]
+ },
+ {
+  "id": "src.news-nov-2026-bear",
+  "asset": "BTC",
+  "kind": "news",
+  "title": "Bitcoin's 2025-2026 decline (Crypto Briefing, November 2026)",
+  "publisher": "Crypto Briefing",
+  "url": "https://cryptobriefing.com/bitcoin-falls-23-november-2026-bear-market/",
+  "published": "2026-11",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "secondary",
+  "summary": "A news report of the 2026 bear market: bitcoin 'fell to roughly $62,000 in mid-November 2026', close to 50% below its October 2025 peak near $126,000, with US spot bitcoin ETF net outflows of around $1.9 billion during the sell-off. (A search result had attributed other figures to this page - a $55,254 low and $4.14 billion of outflows - that the page itself does not contain; they are not used.)",
+  "intended_use": "the current drawdown's context",
+  "limitations": [
+   "approximate figures; Delta's own BTCUSD daily bars (src.delta-market-data-api) show a lower low (55,129.0 on 21 Nov 2026), so the article is context only"
+  ],
+  "excerpts": [
+   {
+    "loc": "article",
+    "text": "fell to roughly $62,000 in mid-November 2026"
+   },
+   {
+    "loc": "article",
+    "text": "US spot Bitcoin ETFs saw net outflows of around $1.9 billion during the sell-off"
+   },
+   {
+    "loc": "article",
+    "text": "Bitcoin peaked near $126,000 in October 2025, which puts the current price close to 50% below that high."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior",
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "bear market",
+   "2026",
+   "etf outflows"
+  ]
+ },
+ {
+  "id": "src.news-oct-2025-ath",
+  "asset": "BTC",
+  "kind": "news",
+  "title": "Bitcoin hits new all-time high above $125,000 (The Block)",
+  "publisher": "The Block",
+  "url": "https://www.theblock.co/post/373369/bitcoin-hits-new-all-time-high-crosses-125000-for-the-first-time-as-uptober-momentum-builds",
+  "published": "2025-10-05",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "secondary",
+  "summary": "BTC set a record above $125,000 early on Sunday 5 Oct 2025 (The Block's report); on Delta India's own BTCUSD the daily high peaked at 126,205.5 on 6 Oct (src.delta-market-data-api).",
+  "intended_use": "the 2025 cycle high",
+  "limitations": [
+   "index and venue highs differ by a few hundred dollars"
+  ],
+  "excerpts": [
+   {
+    "loc": "article",
+    "text": "Bitcoin's price hit a new all-time high above $125,000 early Sunday morning"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "all-time high",
+   "october 2025"
+  ]
+ },
+ {
+  "id": "src.news-oct-2025-liquidations",
+  "asset": "BTC",
+  "kind": "news",
+  "title": "The October 10 crypto crash explained (CoinGecko, citing CoinGlass)",
+  "publisher": "CoinGecko (Learn)",
+  "url": "https://www.coingecko.com/learn/october-10-crypto-crash-explained",
+  "published": "2025-10",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "secondary",
+  "summary": "After a 100% tariff on Chinese imports was announced on 10 Oct 2025, forced closures across crypto derivatives venues exceeded $19 billion by CoinGlass's tally; by 11 Oct bitcoin had fallen to $104,782 in the article's figures. (Decrypt's report of the same event refused the automated reader.)",
+  "intended_use": "a dated liquidation-cascade case",
+  "limitations": [
+   "a data aggregator's article; liquidation totals are a vendor's tally of what venues publish, not measured events; the exact publication day was not shown"
+  ],
+  "excerpts": [
+   {
+    "loc": "article",
+    "text": "with total forced closures reaching over $19 billion according to data from Coinglass"
+   },
+   {
+    "loc": "article",
+    "text": "President Donald Trump posted on Truth Social announcing a 100% tariff on all Chinese imports"
+   },
+   {
+    "loc": "article",
+    "text": "By the time the dust settled on October 11, Bitcoin had fallen to $104,782 (down 14.5%)"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "price_behavior",
+   "derivatives"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "liquidations",
+   "october 2025"
+  ]
+ },
+ {
+  "id": "src.news-usdc-svb",
+  "asset": "BTC",
+  "kind": "news",
+  "title": "$3.3 Billion of USDC Reserve Risk Removed, Dollar De-peg Closes (Circle press release)",
+  "publisher": "Circle (press room)",
+  "url": "https://www.circle.com/pressroom/3-3-billion-of-usdc-reserve-risk-removed-dollar-de-peg-closes",
+  "published": "2023-03-13",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "authority_note": "the issuer's own statement about its reserves",
+  "summary": "The issuer's statement after the US authorities' backstop: the $3.3 billion USDC reserve deposit at Silicon Valley Bank (about 8% of reserves) would be fully available when US banks opened.",
+  "intended_use": "a stablecoin de-peg case",
+  "limitations": [
+   "an interested party's statement; the trading low is taken from the Federal Reserve note (src.fed-svb-stablecoins)"
+  ],
+  "excerpts": [
+   {
+    "loc": "press release",
+    "text": "The $3.3B USDC reserve deposit held at Silicon Valley Bank, about 8% of the USDC total reserve"
+   },
+   {
+    "loc": "press release",
+    "text": "will be fully available when U.S. banks open tomorrow morning."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "stablecoin",
+   "usdc",
+   "svb",
+   "de-peg"
+  ]
+ },
+ {
+  "id": "src.sec-ftx",
+  "asset": "BTC",
+  "kind": "regulator",
+  "title": "SEC Charges Samuel Bankman-Fried with Defrauding Investors in Crypto Asset Trading Platform FTX",
+  "publisher": "U.S. Securities and Exchange Commission (press release 2022-219)",
+  "url": "https://www.sec.gov/news/press-release/2022-219",
+  "published": "2022-12-13",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The SEC alleges the undisclosed diversion of FTX customers' funds to Alameda Research and a virtually unlimited line of credit funded by customers.",
+  "intended_use": "exchange failure and custody risk",
+  "limitations": [
+   "allegations in a complaint at the time; the collapse date itself is not in the release"
+  ],
+  "excerpts": [
+   {
+    "loc": "release",
+    "text": "the undisclosed diversion of FTX customers’ funds to Alameda Research LLC"
+   },
+   {
+    "loc": "release",
+    "text": "FTX’s collapse highlights the very real risks that unregistered crypto asset trading platforms can pose"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro",
+   "foundations"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "ftx",
+   "custody",
+   "exchange failure"
+  ]
+ },
+ {
+  "id": "src.sec-spot-etp-statement",
+  "asset": "BTC",
+  "kind": "regulator",
+  "title": "Statement on the Approval of Spot Bitcoin Exchange-Traded Products",
+  "publisher": "U.S. Securities and Exchange Commission",
+  "url": "https://www.sec.gov/news/statement/gensler-statement-spot-bitcoin-011023",
+  "author": "Chair Gary Gensler",
+  "published": "2024-01-10",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "On 10 Jan 2024 the SEC approved the listing and trading of spot bitcoin ETP shares, after the D.C. Circuit's Grayscale ruling; the Chair stressed this was not an approval or endorsement of bitcoin and listed its risks.",
+  "intended_use": "the ETF event and its regulatory basis",
+  "limitations": [],
+  "excerpts": [
+   {
+    "loc": "statement",
+    "text": "Today, the Commission approved the listing and trading of a number of spot bitcoin exchange-traded product (ETP) shares."
+   },
+   {
+    "loc": "statement",
+    "text": "we did not approve or endorse bitcoin"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "etf",
+   "sec",
+   "regulation"
+  ]
+ },
+ {
+  "id": "src.sec-terraform",
+  "asset": "BTC",
+  "kind": "regulator",
+  "title": "SEC Charges Terraform and CEO Do Kwon with Defrauding Investors in Crypto Schemes",
+  "publisher": "U.S. Securities and Exchange Commission (press release 2023-32)",
+  "url": "https://www.sec.gov/news/press-release/2023-32",
+  "published": "2023-02-16",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "The SEC alleges a multi-billion-dollar fraud around the 'algorithmic stablecoin' UST, which de-pegged in May 2022 with its sister tokens falling close to zero.",
+  "intended_use": "the Terra/UST collapse timeline",
+  "limitations": [
+   "allegations in a complaint, not findings; no market-value-lost figure"
+  ],
+  "excerpts": [
+   {
+    "loc": "release",
+    "text": "UST depegged from the U.S. dollar"
+   },
+   {
+    "loc": "release",
+    "text": "plummeted to close to zero"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "macro"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "stablecoin",
+   "terra",
+   "ust"
+  ]
+ },
+ {
+  "id": "src.tradingview-repainting",
+  "asset": "BTC",
+  "kind": "education",
+  "title": "Repainting (Pine Script v6 User Manual)",
+  "publisher": "TradingView",
+  "url": "https://www.tradingview.com/pine-script-docs/concepts/repainting/",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Repainting is script behaviour that makes historical and realtime calculations differ; a higher-timeframe request with lookahead and no offset returns future data on historical bars ('dangerously misleading'); confirmed bars and the [1] offset avoid it.",
+  "intended_use": "indicator look-ahead and repainting pitfalls",
+  "limitations": [],
+  "excerpts": [
+   {
+    "loc": "definition",
+    "text": "script behavior causing historical vs realtime calculations or plots to behave differently"
+   },
+   {
+    "loc": "Future leak with request.security()",
+    "text": "will return data from the future on historical bars, which is dangerously misleading"
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "technical_analysis"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "repainting",
+   "look-ahead",
+   "pine script"
+  ]
+ },
+ {
+  "id": "src.youtube-captions-api",
+  "asset": "BTC",
+  "kind": "exchange_doc",
+  "title": "Captions: download (YouTube Data API v3 reference)",
+  "publisher": "Google for Developers",
+  "url": "https://developers.google.com/youtube/data/reference/rest/v3/captions/download",
+  "retrieved_at": "2026-11-28",
+  "access_status": "ok",
+  "storage": "summary_and_excerpts",
+  "authority": "primary",
+  "summary": "Downloading a caption track through the official API requires the user to have permission to edit the video (scopes youtube.force-ssl or youtubepartner) and costs 200 quota units.",
+  "intended_use": "why the server cannot download other people's captions",
+  "limitations": [],
+  "excerpts": [
+   {
+    "loc": "Authorization",
+    "text": "This method requires the user to have permission to edit the video."
+   }
+  ],
+  "sections": [],
+  "categories": [
+   "risk_process"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build, 28 Nov 2026)"
+  },
+  "tags": [
+   "youtube",
+   "captions",
+   "api"
+  ]
+ }
+]

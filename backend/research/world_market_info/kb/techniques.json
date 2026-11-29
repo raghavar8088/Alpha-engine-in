@@ -1,0 +1,867 @@
+[
+ {
+  "id": "tec.band-mean-reversion",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "name": "Mean reversion with bands and oscillators",
+  "family": "mean reversion",
+  "summary": "Fade stretched moves - price outside a Bollinger or Keltner band with RSI at an extreme - expecting a return toward the mean, usually with a trend-strength filter such as ADX.",
+  "mechanism": "Short-term overshoots caused by temporary order imbalances may partly reverse; the filter tries to avoid fading real trends.",
+  "observations": [
+   "creators report backtests with fees unstated or with indices and stocks, not BTC",
+   "sources disagree on the failure regime: one says 'sideways', the usual expectation is strong trends"
+  ],
+  "conditions": [
+   "ranges and low trend strength (an ADX threshold)"
+  ],
+  "risk_controls": [
+   "a stop beyond the band extreme; time stop if no reversion"
+  ],
+  "failure_conditions": [
+   "strong trends keep price outside the bands",
+   "small targets leave little room for fees"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "limit entries can earn the maker fee but may not fill in fast moves"
+  ],
+  "data_needed": [
+   "closed bars with OHLC (available on Delta)"
+  ],
+  "evidence_level": "backtested",
+  "evidence_note": "creator backtests on other assets or with costs unstated; failure regime disputed",
+  "testability": "testable on Delta bars once the regime filter is numeric",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.bb-rsi-sideways",
+   "clm.atr-expansion-fee-gap"
+  ],
+  "source_ids": [
+   "yt.pCmJ8wsAS_w",
+   "yt.c9-SIpy3dEw",
+   "yt.nFv97OxfM1A"
+  ],
+  "tags": [
+   "mean reversion",
+   "bollinger",
+   "rsi",
+   "keltner"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.cash-and-carry",
+  "asset": "BTC",
+  "category": "derivatives",
+  "name": "Cash-and-carry and basis trades",
+  "family": "carry / relative value",
+  "summary": "Buy spot and sell a dated future (or a perpetual) to earn the basis or the funding, with little net price exposure.",
+  "mechanism": "The basis converges at expiry; perpetual funding pays the side opposite the crowd; arbitrage capital is scarce, so the spread can stay wide.",
+  "observations": [
+   "crypto carry reached 60% a year, averaging above 10%",
+   "an implied perpetual arbitrage earned high Sharpe ratios in research (before retail costs)"
+  ],
+  "conditions": [
+   "a basis or funding rate that covers fees on both legs",
+   "margin for the short leg"
+  ],
+  "risk_controls": [
+   "no more than modest leverage on the short leg",
+   "watch the margin of each leg separately"
+  ],
+  "failure_conditions": [
+   "the basis can turn negative in fast crashes",
+   "funding can flip",
+   "two venues add transfer and counterparty risk"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "Delta India listed no live dated futures on 28 Nov 2026; its BTC_INR spot pair is quoted in INR while the perpetual settles in USD, so a same-venue hedge carries currency risk; a second venue adds custody and counterparty risk"
+  ],
+  "data_needed": [
+   "basis and funding history (funding available on Delta; dated futures do not exist on the venue; the spot pair is not collected by this module)"
+  ],
+  "evidence_level": "backtested",
+  "evidence_note": "academic evidence on carry size and arbitrage returns; not reproduced at retail scale",
+  "testability": "partly testable: the funding leg on Delta; the spot leg is off-venue",
+  "data_status": "partial",
+  "claim_ids": [
+   "clm.basis-converges",
+   "clm.carry-large-time-varying",
+   "clm.perp-deviations-larger",
+   "clm.funding-capture-not-riskless"
+  ],
+  "source_ids": [
+   "src.bis-crypto-carry",
+   "src.he-manela-perps",
+   "yt.Udi8iWZAVg0",
+   "yt.Ks4G77CJMlE"
+  ],
+  "tags": [
+   "basis",
+   "carry",
+   "funding capture"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.funding-crowding-filter",
+  "asset": "BTC",
+  "category": "derivatives",
+  "name": "Funding and open interest as a crowding filter",
+  "family": "positioning",
+  "summary": "Treat extreme positive (or negative) funding with rising open interest as a crowded side: reduce size, tighten risk or avoid joining it, rather than as a timing signal.",
+  "mechanism": "A side paying high funding to stay leveraged is vulnerable to a squeeze; high futures carry has predicted crashes in research.",
+  "observations": [
+   "creators show negative funding near past lows (hindsight)",
+   "'hot funding plus stacked open interest' is called a weather warning, not a day predictor"
+  ],
+  "conditions": [
+   "a funding level far from its usual range",
+   "open interest rising with price"
+  ],
+  "risk_controls": [
+   "use as a size or risk filter; never as a stand-alone entry"
+  ],
+  "failure_conditions": [
+   "crowding can persist for weeks",
+   "funding regimes differ by venue and interval"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "funding settles at 00:00/08:00/16:00 UTC on Delta India"
+  ],
+  "data_needed": [
+   "funding history (available: Delta FUNDING:BTCUSD hourly)",
+   "open interest (available: OI:BTCUSD hourly)"
+  ],
+  "evidence_level": "anecdotal",
+  "evidence_note": "hindsight chart examples; academic carry evidence is for dated futures",
+  "testability": "testable on Delta's funding and OI history",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.funding-crowding-not-timing",
+   "clm.negative-funding-marked-lows",
+   "clm.carry-large-time-varying",
+   "clm.open-interest-definition"
+  ],
+  "source_ids": [
+   "yt.Ks4G77CJMlE",
+   "yt.GiYEAfJd24E",
+   "yt.P3rDSh187TE",
+   "src.bis-crypto-carry"
+  ],
+  "tags": [
+   "funding",
+   "open interest",
+   "crowding"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.liquidation-cascades",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "name": "Trading around liquidation cascades",
+  "family": "event / squeeze",
+  "summary": "Avoid being the cascade (low leverage, liquidation far from obvious levels), and some traders fade the end of a cascade once forced selling exhausts.",
+  "mechanism": "Forced exits are price-insensitive; when they stop, price can snap back.",
+  "observations": [
+   "two to three cascades a year (a former market maker's estimate)",
+   "10-11 Oct 2025: forced closures above $19 billion by CoinGlass's tally"
+  ],
+  "conditions": [
+   "a cascade visible in price, open interest and funding together"
+  ],
+  "risk_controls": [
+   "leverage of 3x or less (creator's rule); stop inside the liquidation price"
+  ],
+  "failure_conditions": [
+   "the end of a cascade is visible only afterwards",
+   "a second wave"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "venues may slow or fail during cascades"
+  ],
+  "data_needed": [
+   "liquidation events (NOT available: Delta has no liquidation feed); open interest and price (available)"
+  ],
+  "evidence_level": "anecdotal",
+  "evidence_note": "a practitioner's account and dated cases; no liquidation data on the venue",
+  "testability": "not testable as a liquidation strategy here; its proxies are",
+  "data_status": "partial",
+  "claim_ids": [
+   "clm.liquidation-cascade-mechanism",
+   "clm.cascades-per-year",
+   "clm.no-liquidation-feed",
+   "clm.low-leverage-rules"
+  ],
+  "source_ids": [
+   "yt.P3rDSh187TE",
+   "src.news-oct-2025-liquidations",
+   "src.internal-delta-data-cutover"
+  ],
+  "tags": [
+   "liquidations",
+   "cascade"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.macro-event-handling",
+  "asset": "BTC",
+  "category": "macro",
+  "name": "Handling scheduled macro releases",
+  "family": "event risk",
+  "summary": "Know the calendar (FOMC, CPI at 08:30 ET) and either stay flat through the release or wait 15-30 minutes after it before taking a setup.",
+  "mechanism": "Releases inject information at a known time; the first minutes reprice it, often with wide spreads.",
+  "observations": [
+   "an educator's rule: watch the first 15-30 minutes"
+  ],
+  "conditions": [
+   "a scheduled, high-importance release"
+  ],
+  "risk_controls": [
+   "no new positions in the window; reduce size of open ones"
+  ],
+  "failure_conditions": [
+   "unscheduled news",
+   "the calendar's dates are tentative until confirmed"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST"
+  ],
+  "data_needed": [
+   "the release calendar (available: curated events); Delta bars around releases (available)"
+  ],
+  "evidence_level": "anecdotal",
+  "evidence_note": "an educator's rule; untested",
+  "testability": "testable as an event study on Delta bars",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.wait-after-release",
+   "clm.fomc-2026-calendar",
+   "clm.cpi-release-time"
+  ],
+  "source_ids": [
+   "yt.4EoGjX5FrNg",
+   "src.fed-fomc-calendar",
+   "src.bls-cpi-schedule"
+  ],
+  "tags": [
+   "fomc",
+   "cpi",
+   "event risk"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.multi-timeframe-filter",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "name": "Higher-timeframe trend filters",
+  "family": "filter",
+  "summary": "Take lower-timeframe setups only in the direction of a higher-timeframe trend.",
+  "mechanism": "Aligning with the slower trend may avoid trading against the dominant flow.",
+  "observations": [
+   "widely taught; the base holds no test of the filter itself"
+  ],
+  "conditions": [
+   "a higher-timeframe trend defined by a stated rule"
+  ],
+  "risk_controls": [
+   "use only closed higher-timeframe bars"
+  ],
+  "failure_conditions": [
+   "look-ahead: reading the still-forming higher-timeframe bar is future data on historical bars"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST"
+  ],
+  "data_needed": [
+   "closed bars at two timeframes (available on Delta)"
+  ],
+  "evidence_level": "educational",
+  "evidence_note": "no test in the base; the main documented risk is look-ahead",
+  "testability": "testable on Delta bars with a truncation check",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.repainting-lookahead",
+   "clm.harness-leak-internal",
+   "clm.supertrend-timeframe"
+  ],
+  "source_ids": [
+   "src.tradingview-repainting",
+   "src.internal-btc-deep-backtest"
+  ],
+  "tags": [
+   "multi-timeframe",
+   "filter"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.onchain-valuation-context",
+  "asset": "BTC",
+  "category": "onchain",
+  "name": "On-chain valuation as context",
+  "family": "valuation / regime",
+  "summary": "Use realised price, MVRV and cohort cost bases as slow context (cheap or expensive versus the market's cost basis), not as entries.",
+  "mechanism": "When price is far above holders' average cost, many sit on profits; far below, many on losses.",
+  "observations": [
+   "MVRV Z-score marked bottoms fairly clearly and tops less clearly in hindsight; earlier top thresholds did not repeat in 2021"
+  ],
+  "conditions": [
+   "cycle-scale horizons"
+  ],
+  "risk_controls": [
+   "treat as context; combine with risk rules"
+  ],
+  "failure_conditions": [
+   "four cycles are too few; data revise; providers differ"
+  ],
+  "execution_requirements": [
+   "none on the venue: context only"
+  ],
+  "data_needed": [
+   "realised-cap and cohort data from a provider (NOT available: no key configured)"
+  ],
+  "evidence_level": "anecdotal",
+  "evidence_note": "hindsight chart readings by analysts",
+  "testability": "not testable here: no on-chain data",
+  "data_status": "unavailable",
+  "claim_ids": [
+   "clm.mvrv-z-thresholds-shift",
+   "clm.realized-cap-definition",
+   "clm.onchain-revisions",
+   "clm.onchain-access-gap"
+  ],
+  "source_ids": [
+   "yt.3DijExIkark",
+   "yt.GgDLdZPAX8I",
+   "yt.OMVV2tD_aLg",
+   "src.glassnode-realized-cap"
+  ],
+  "tags": [
+   "on-chain",
+   "mvrv",
+   "realized price"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.options-range-selling",
+  "asset": "BTC",
+  "category": "derivatives",
+  "name": "Selling option ranges with conditional hedges",
+  "family": "options / volatility",
+  "summary": "Sell a straddle or strangle when BTC is expected to stay in a range, protecting it with stop-limit orders that buy far out-of-the-money options only if price moves far.",
+  "mechanism": "Options decay with time; if realised volatility stays below what was sold, the seller keeps the premium.",
+  "observations": [
+   "Delta's own video shows a range-bound options structure with a capped maximum profit",
+   "a Hindi creator protects a sold straddle with stop-limit buys"
+  ],
+  "conditions": [
+   "implied volatility above expected realised volatility; no major scheduled event"
+  ],
+  "risk_controls": [
+   "define the maximum loss; size for a gap through the hedge"
+  ],
+  "failure_conditions": [
+   "a gap through the stop-limit leaves the position unhedged",
+   "volatility trades depend on the path"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "options on Delta India; stop-limit orders can trigger without filling"
+  ],
+  "data_needed": [
+   "options prices and implied volatility (NOT collected by this module)"
+  ],
+  "evidence_level": "educational",
+  "evidence_note": "venue and creator walkthroughs; no results",
+  "testability": "not testable here: no options data",
+  "data_status": "unavailable",
+  "claim_ids": [
+   "clm.vol-trades-path-dependent",
+   "clm.stop-limit-protection-gap",
+   "clm.option-delta",
+   "clm.dvol-definition"
+  ],
+  "source_ids": [
+   "yt.WD_1jKtU5VU",
+   "yt.OnsOQ5MtuSo",
+   "yt.4LMvh-ZhrL8",
+   "src.deribit-dvol"
+  ],
+  "tags": [
+   "options",
+   "straddle",
+   "volatility selling"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.order-flow-absorption",
+  "asset": "BTC",
+  "category": "order_flow",
+  "name": "Order-flow absorption and exhaustion at levels",
+  "family": "order flow",
+  "summary": "At a level that already matters, read the tape: heavy aggressive selling that fails to move price (absorption) or aggression fading after a move (exhaustion) is taken as a reversal cue.",
+  "mechanism": "Large passive orders absorbing aggression may show where a participant defends a price.",
+  "observations": [
+   "taught on Bookmap with heatmaps and footprint data; only at key levels"
+  ],
+  "conditions": [
+   "a pre-defined key level",
+   "live trade and book data"
+  ],
+  "risk_controls": [
+   "small stop beyond the level: the read is wrong if price trades through"
+  ],
+  "failure_conditions": [
+   "displayed liquidity can be pulled (spoofing)",
+   "an inference about intent, not an observation"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "fast execution; limit orders at the level"
+  ],
+  "data_needed": [
+   "trade-by-trade data with aggressor side and full book history (NOT available in this module)"
+  ],
+  "evidence_level": "educational",
+  "evidence_note": "teaching material; no test results",
+  "testability": "not testable here: needs a trade tape and book history",
+  "data_status": "unavailable",
+  "claim_ids": [
+   "clm.absorption-meaning",
+   "clm.visible-book-not-intent",
+   "clm.cvd-needs-trades"
+  ],
+  "source_ids": [
+   "yt.gOOeIe2lV20",
+   "yt.-ZwpExnh6oM",
+   "src.bookmap-content",
+   "src.cftc-spoofing-guidance"
+  ],
+  "tags": [
+   "absorption",
+   "order flow",
+   "tape reading"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.position-sizing",
+  "asset": "BTC",
+  "category": "risk_process",
+  "name": "Fixed-risk position sizing",
+  "family": "risk management",
+  "summary": "Risk a fixed fraction of equity per trade: size = amount at risk / stop distance; leverage only sets the margin blocked.",
+  "mechanism": "Keeping per-trade risk small makes losing streaks survivable; size follows the stop, not the leverage slider.",
+  "observations": [
+   "after 10 straight losses: about 90% kept at 1% risk, 60% at 5%, 35% at 10%"
+  ],
+  "conditions": [
+   "every strategy"
+  ],
+  "risk_controls": [
+   "stop inside the liquidation price with a buffer; low leverage"
+  ],
+  "failure_conditions": [
+   "a gap through the stop loses more than the planned risk",
+   "venue minimum size makes small risks impossible"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "sizes are whole contracts of 0.001 BTC on this app's desks; at tight stops fees are a large share of risk (0.28R a trade on the live desk's quarter of trades with the smallest risk)"
+  ],
+  "data_needed": [
+   "equity, stop distance, contract value (available)"
+  ],
+  "evidence_level": "educational",
+  "evidence_note": "arithmetic and the venue's own guidance",
+  "testability": "testable in any backtest",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.size-from-stop",
+   "clm.losing-streak-arithmetic",
+   "clm.liquidation-distance",
+   "clm.low-leverage-rules",
+   "clm.delta-cost-of-a-round-trip"
+  ],
+  "source_ids": [
+   "yt._Y6f7m0cQvk",
+   "yt.P3rDSh187TE"
+  ],
+  "tags": [
+   "position sizing",
+   "risk"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.range-breakout-confirmation",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "name": "Range breakouts with confirmation filters",
+  "family": "breakout",
+  "summary": "Trade the break of a well-tested range, but only on confirmation - a candle body mostly beyond the level, several closes, or rising open interest.",
+  "mechanism": "A level many traders watch can release stored orders when it breaks; confirmation filters try to separate breaks with follow-through from false ones, at the cost of a later entry.",
+  "observations": [
+   "the body-close filter and the rising-open-interest rule are taught without test results",
+   "breaks are described on hand-drawn levels"
+  ],
+  "conditions": [
+   "a clearly bounded range with several touches",
+   "a volatility expansion at the break"
+  ],
+  "risk_controls": [
+   "stop just inside the broken level",
+   "skip breaks that need an unusually wide stop"
+  ],
+  "failure_conditions": [
+   "false breakouts that reverse into the range",
+   "late entries after confirmation give back the move",
+   "levels drawn after the fact always look respected"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "stop-entry or market order at the close; mark-price stops avoid last-price wicks"
+  ],
+  "data_needed": [
+   "closed bars; open interest per bar for the OI filter (available: Delta OI:BTCUSD hourly)"
+  ],
+  "evidence_level": "educational",
+  "evidence_note": "creators' descriptions; no test results in the sources",
+  "testability": "testable once 'range', 'touch' and 'most of the body' are given numbers",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.momentum-candle-filter",
+   "clm.oi-breakout-claim",
+   "clm.hindsight-example-picking"
+  ],
+  "source_ids": [
+   "yt.ZudTPpJCbbA",
+   "yt.aGTXZ3TJNjs"
+  ],
+  "tags": [
+   "breakout",
+   "false breakout",
+   "open interest"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.session-opening-range",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "name": "Session opening-range breakouts",
+  "family": "session / time of day",
+  "summary": "Mark the high and low of the first minutes of a session (London, New York, the UTC day) and trade a break of that range.",
+  "mechanism": "On stocks the open concentrates overnight news and order imbalances; the crypto adaptation assumes the traditional sessions bring similar bursts to a 24/7 market.",
+  "observations": [
+   "in this project's pre-registered test, 481 of 648 session-range variants on six crypto perpetuals were profitable before costs and 66 after; the one eligible variant failed the unseen hold-out",
+   "the stock version is taught for 'in-play' names with fresh catalysts only"
+  ],
+  "conditions": [
+   "a catalyst or a session with strong participation"
+  ],
+  "risk_controls": [
+   "fixed risk per trade; skip the first minutes if spreads are wide"
+  ],
+  "failure_conditions": [
+   "no opening auction on a perpetual; costs exceed the average gross move",
+   "edges found in 2021 decayed"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "stop-entry orders at the range edges; taker fills on most entries"
+  ],
+  "data_needed": [
+   "1-minute bars by session (available: Delta 1m rolling 30 days; longer 1m history only from other venues, which this module does not mix in)"
+  ],
+  "evidence_level": "backtested",
+  "evidence_note": "this project's pre-registered test: no variant survived the hold-out after costs",
+  "testability": "testable on Delta 1m bars within the rolling window",
+  "data_status": "partial",
+  "claim_ids": [
+   "clm.orb-crypto-disputed",
+   "clm.intraday-edges-decayed",
+   "clm.golden-hours"
+  ],
+  "source_ids": [
+   "src.internal-session-lab",
+   "yt.QmPUp9ISuDw",
+   "yt.t_y7c4xsBlM"
+  ],
+  "tags": [
+   "orb",
+   "sessions"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.trailing-stop-exits",
+  "asset": "BTC",
+  "category": "risk_process",
+  "name": "Trailing stops and staged exits",
+  "family": "exit management",
+  "summary": "Let a winner run with a stop that follows the best price since entry, optionally activating only after a set favourable move; or take partial profits at fixed multiples of risk.",
+  "mechanism": "Exits shape the payoff distribution: a trailing stop keeps large winners large, partial profits raise the win rate at the cost of the tail.",
+  "observations": [
+   "Delta's TradingView template: trail distance must be smaller than the activation threshold"
+  ],
+  "conditions": [
+   "a strategy whose edge is in large moves"
+  ],
+  "risk_controls": [
+   "the initial stop defines the risk; the trail only reduces it"
+  ],
+  "failure_conditions": [
+   "noise stops a tight trail out early",
+   "a gap jumps the trail"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "trailing stops via Delta's template or app-side; triggers on mark/last/index"
+  ],
+  "data_needed": [
+   "bars at the trading timeframe (available)"
+  ],
+  "evidence_level": "educational",
+  "evidence_note": "the venue's own walkthrough of the mechanics",
+  "testability": "testable as an exit rule on Delta bars",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.delta-trailing-stop",
+   "clm.delta-order-types",
+   "clm.size-from-stop"
+  ],
+  "source_ids": [
+   "yt.tmOFycLjrA0",
+   "src.delta-api-docs"
+  ],
+  "tags": [
+   "trailing stop",
+   "exits"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.trend-following-channels",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "name": "Trend following with channels and trailing stops",
+  "family": "trend following",
+  "summary": "Enter in the direction of a sustained move (a new N-period high, a Supertrend flip, a moving-average cross) and exit on a trailing level; many small losses, a few large winners.",
+  "mechanism": "If moves persist (time-series momentum), a rule that joins a move late and exits late can still capture its middle; the edge, if any, is in the size of the rare large winners.",
+  "observations": [
+   "a 50-week-high / 40-week-low Donchian system on US stocks won 49% of ~600 trades with average wins far larger than losses (creator's backtest)",
+   "a Supertrend stop-and-reverse on Delta's BTC data gained on 4-hour bars and lost over 469 trades on 30-minute bars, before fees (creator's test)",
+   "weekly time-series momentum was found in crypto returns to 2018 (academic)"
+  ],
+  "conditions": [
+   "sustained directional regimes",
+   "slow timeframes, where fewer trades keep costs small"
+  ],
+  "risk_controls": [
+   "size from the trailing stop's distance",
+   "accept long losing streaks: per-trade risk decides survival"
+  ],
+  "failure_conditions": [
+   "choppy ranges produce repeated whipsaws",
+   "fast timeframes multiply trades and fees",
+   "a momentum effect found in 2011-2018 may not persist"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST",
+   "stop orders on mark or last price; a trailing stop as in Delta's TradingView template"
+  ],
+  "data_needed": [
+   "closed bars at the strategy's timeframe (available: Delta 1h, liquid from 23 Mar 2024; 1m rolling 30 days)"
+  ],
+  "evidence_level": "backtested",
+  "evidence_note": "creator backtests (one on another asset) and academic momentum evidence; nothing reproduced here",
+  "testability": "testable on Delta's hourly bars with confirmed-bar rules",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.donchian-stocks-backtest",
+   "clm.supertrend-timeframe",
+   "clm.time-series-momentum-weekly",
+   "clm.losing-streak-arithmetic"
+  ],
+  "source_ids": [
+   "yt.r7gzyEnPTwg",
+   "yt.JJ4xlhsj2b4",
+   "src.liu-tsyvinski",
+   "yt.tmOFycLjrA0"
+  ],
+  "tags": [
+   "trend following",
+   "donchian",
+   "supertrend"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.volatility-expansion",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "name": "Volatility compression and expansion",
+  "family": "volatility breakout",
+  "summary": "Wait for a quiet market (narrow bands, low ATR) and trade the expansion out of it - an ATR-multiple move or a band 'squeeze' breakout.",
+  "mechanism": "Volatility clusters: quiet periods end, and the first expansion bar may mark the start of a directional move.",
+  "observations": [
+   "an ATR-expansion rule on BTC 1-hour bars returned +2.9% over about 400 trades (Jan-Sep 2026) with fees unstated",
+   "volatility clustering in bitcoin is supported by GARCH-type model fits"
+  ],
+  "conditions": [
+   "a compression period followed by an expansion bar"
+  ],
+  "risk_controls": [
+   "ATR-based stop and size; cap trades per day"
+  ],
+  "failure_conditions": [
+   "expansion without direction (whipsaw both ways)",
+   "fees on hundreds of round trips exceed a small gross return"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST"
+  ],
+  "data_needed": [
+   "closed bars (available on Delta); realised-volatility history (computed here)"
+  ],
+  "evidence_level": "backtested",
+  "evidence_note": "one creator backtest with fees unstated; clustering supported academically",
+  "testability": "testable on Delta hourly bars",
+  "data_status": "available",
+  "claim_ids": [
+   "clm.atr-expansion-fee-gap",
+   "clm.volatility-clustering"
+  ],
+  "source_ids": [
+   "yt.r-0gpBTHAKo",
+   "src.katsiampa-garch",
+   "yt.-ZwpExnh6oM"
+  ],
+  "tags": [
+   "atr",
+   "squeeze",
+   "volatility"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "tec.vwap-and-profile-levels",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "name": "VWAP and volume-profile levels",
+  "family": "levels / confluence",
+  "summary": "Use VWAP as a trend filter and volume-profile areas (value area, point of control) as levels, entering on a reaction at a level (for example a low-effort engulfing candle).",
+  "mechanism": "Levels where much volume traded may attract repeat trading; VWAP is a benchmark that large traders execute against in equities.",
+  "observations": [
+   "a replication of a champion's volume-profile + engulfing strategy on BTC 15-minute bars lost after fees over three years (142 trades)",
+   "VWAP is taught as one confluence among several, never alone"
+  ],
+  "conditions": [
+   "a session anchor that is stated (a 24/7 perpetual has no natural session)"
+  ],
+  "risk_controls": [
+   "stop beyond the level; skip levels without a reaction"
+  ],
+  "failure_conditions": [
+   "the anchor choice changes every level",
+   "a champion's result is one draw; sizing streaks drove it"
+  ],
+  "execution_requirements": [
+   "Delta India BTCUSD: contracts of 0.001 BTC, tick 0.5 USD; taker 0.05% / maker 0.02% of notional + 18% GST"
+  ],
+  "data_needed": [
+   "bars with volume (available); intrabar volume by price for a true profile (NOT available: no trade tape - a profile from bars is an approximation)"
+  ],
+  "evidence_level": "backtested",
+  "evidence_note": "one independent replication with a net loss after fees",
+  "testability": "partly testable: VWAP from bars yes, true volume profiles no",
+  "data_status": "partial",
+  "claim_ids": [
+   "clm.vwap-confluence",
+   "clm.champion-replication-loss"
+  ],
+  "source_ids": [
+   "yt.SeqVUNanFeY",
+   "yt.alB20VpBk_A"
+  ],
+  "tags": [
+   "vwap",
+   "volume profile"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ }
+]

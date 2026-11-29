@@ -1,0 +1,4514 @@
+[
+ {
+  "id": "clm.absorption-meaning",
+  "asset": "BTC",
+  "category": "order_flow",
+  "class": "interpretation",
+  "text": "'Absorption' is the order-flow reading that aggressive buying or selling hits a level without moving price, inferred to mean large passive orders are taking the other side.",
+  "explanation": "An inference about who is trading, from what the tape shows; useful only at levels that already matter (per its teachers).",
+  "evidence": [
+   {
+    "source_id": "yt.gOOeIe2lV20",
+    "locator": "07:49",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "aggression doesn't always equal movement, and that's where we get into absorption",
+    "at_s": 469
+   },
+   {
+    "source_id": "yt.gOOeIe2lV20",
+    "locator": "09:42",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "If I see absorption somewhere in the middle of nowhere and not at my key level, I'm not taking the trade.",
+    "at_s": 582
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "absorption",
+   "order flow"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.atr-expansion-fee-gap",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "interpretation",
+  "text": "A creator's ATR-expansion rule on BTC 1-hour bars returned +2.9% over about 400 trades (Jan-Sep 2026) with fees unstated; at Delta's taker cost (0.118% a round trip) 400 round trips at full account notional would cost about 47% of the account, so the result depends entirely on how fees and size were modelled.",
+  "explanation": "Always read a backtest's fee model before its return.",
+  "evidence": [
+   {
+    "source_id": "yt.r-0gpBTHAKo",
+    "locator": "05:06",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "we came from $10,000 to 10,292",
+    "at_s": 306
+   },
+   {
+    "source_id": "src.delta-fees-blog",
+    "locator": "GST",
+    "stance": "context",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "a stated fee of 0.05% effectively becomes ~0.059% after tax"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [
+   "full-notional sizing (the video does not say); risk-based sizing would cost less"
+  ],
+  "limitations": [],
+  "tags": [
+   "fees",
+   "backtest reading",
+   "atr"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.aug-2024-deleveraging",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "empirical_observation",
+  "text": "Early August 2024 saw a cross-market deleveraging: FX carry trades (roughly ¥40 trillion) were unwound as weak US data hit leveraged positions; markets stabilised quickly.",
+  "explanation": "Crypto is part of global leverage: its large moves can start outside crypto.",
+  "evidence": [
+   {
+    "source_id": "src.bis-aug-2024",
+    "locator": "key takeaways",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "FX carry trades were hit hard by the deleveraging pressures."
+   },
+   {
+    "source_id": "src.bis-aug-2024",
+    "locator": "key takeaways",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Markets then stabilised quickly, and volatility receded."
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the summary does not mention bitcoin; its move is measured from Delta data"
+  ],
+  "tags": [
+   "carry trade",
+   "deleveraging"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.basis-converges",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "A dated future's premium over spot tends to zero at expiry; a cash-and-carry (long spot, short the future) earns it with no price exposure, but needs margin on the short, carries venue risk, and the premium can turn negative in fast crashes before expiry.",
+  "explanation": "A market-neutral yield, not a free one.",
+  "evidence": [
+   {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "01:29",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the difference between the spot price and the futures price will tend towards zero as the time to expiry approaches zero",
+    "at_s": 89
+   },
+   {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "09:33",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "when the futures premium becomes negative this means the futures contract is trading at a discount",
+    "at_s": 573
+   },
+   {
+    "source_id": "src.bis-crypto-carry",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "risky due to spikes in margins and liquidations amid drawdowns"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "basis",
+   "carry"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.bb-rsi-sideways",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "disputed",
+  "text": "A popular Bollinger + RSI mean-reversion video says the setup fails in sideways markets; reversion setups are usually expected to fail in strong trends instead.",
+  "explanation": "Shows how a strategy's stated failure condition needs an objective definition before testing.",
+  "evidence": [
+   {
+    "source_id": "yt.pCmJ8wsAS_w",
+    "locator": "04:17",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "Where this strategy has its faults is when the market is moving sideways.",
+    "at_s": 257
+   },
+   {
+    "source_id": "yt.c9-SIpy3dEw",
+    "locator": "02:57",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "This helps us avoid trading in sideways or choppy markets.",
+    "at_s": 177
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "neither source defines 'sideways' objectively"
+  ],
+  "tags": [
+   "mean reversion",
+   "regime"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.btc-equity-correlation-rose",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "empirical_observation",
+  "text": "Bitcoin's daily correlation with the S&P 500 rose from about 0.01 (2017-19) to 0.36 (2020-21).",
+  "explanation": "Cross-market correlations change across regimes; earlier 'no exposure to stock factors' findings (to 2018) did not hold later.",
+  "evidence": [
+   {
+    "source_id": "src.imf-crypto-stocks",
+    "locator": "post",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "That correlation jumped to 0.36 for 2020–21"
+   },
+   {
+    "source_id": "src.liu-tsyvinski",
+    "locator": "abstract",
+    "stance": "context",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Cryptocurrencies have no exposure to most common stock market and macroeconomic factors."
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "period": "2017-2021"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "correlation",
+   "equities",
+   "regimes"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.btc-intraday-no-edge-after-costs",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "empirical_observation",
+  "text": "334 OHLCV strategies on Binance BTC 1-minute data (2017-2026) with Delta's costs: the best t-statistic (2.84) was below the ~3.41 expected from luck alone, and the train-picked top 10 went from +47% to -4.9% out of sample.",
+  "explanation": "A strategy's best backtest out of hundreds is expected to look good by chance; out of sample is the test.",
+  "evidence": [
+   {
+    "source_id": "src.internal-btc-deep-backtest",
+    "locator": "research note, result",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "best full-period t 2.84 vs ~3.41 expected max under null"
+   },
+   {
+    "source_id": "src.internal-btc-deep-backtest",
+    "locator": "research note, result",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Same rule on 2018-22 only: top 10 +47.1% -> -4.9% in 2023-26"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Binance spot data, Delta India costs",
+   "period": "2017-08 to 2026-10"
+  },
+  "assumptions": [],
+  "limitations": [
+   "other venue's prices; funding from monthly files only"
+  ],
+  "tags": [
+   "backtest",
+   "multiple testing",
+   "no edge"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.calendar-effects-not-persistent",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "empirical_observation",
+  "text": "Bitcoin shows time-of-day and day-of-week patterns in returns in some samples, but they have not persisted over time; volume patterns are clearer.",
+  "explanation": "Calendar anomalies in returns are weak evidence for trading; this page measures hour and weekday effects on Delta's own data, in-sample.",
+  "evidence": [
+   {
+    "source_id": "src.baur-time-of-day",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "we find time-specific anomalies in returns but no persistent effects across time"
+   },
+   {
+    "source_id": "src.baur-time-of-day",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "we find persistent differences in trading activity across all exchanges"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "period": "to 2018 (paper)"
+  },
+  "assumptions": [],
+  "limitations": [
+   "read through the abstract"
+  ],
+  "tags": [
+   "calendar",
+   "time of day"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.carry-large-time-varying",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "empirical_observation",
+  "text": "Crypto carry (the futures basis) has been very large - up to 60% a year, averaging above 10% - and time-varying, driven by trend-chasing demand for leverage and scarce arbitrage capital; high carry predicted crashes.",
+  "explanation": "When carry is high the market is paying for leverage; that is when crash risk is highest.",
+  "evidence": [
+   {
+    "source_id": "src.bis-crypto-carry",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "can become very large (up to 60% p.a.)"
+   },
+   {
+    "source_id": "src.bis-crypto-carry",
+    "locator": "findings",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "a high crypto carry predicts future price crashes"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "period": "to 2022-23"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "carry",
+   "basis",
+   "crash risk"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.cascades-per-year",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "creator_claim",
+  "text": "'Bitcoin sees two to three liquidation cascades a year' (a former market maker's estimate).",
+  "explanation": "A rough base rate, not a measured one.",
+  "evidence": [
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "02:43",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "you see two to three of these events per year, typically",
+    "at_s": 163
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "no definition of a cascade and no count given"
+  ],
+  "tags": [
+   "liquidations",
+   "base rate"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.champion-replication-loss",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "empirical_observation",
+  "text": "A replication of a trading champion's volume-profile + 'low-effort engulfing' strategy on BTC (15-minute bars, three years, 142 trades) ended with a net loss after fees; the replicator attributes the champion's 104% quarter to position sizing by streaks.",
+  "explanation": "A champion's result is one draw: the same entries can lose; sizing and luck matter.",
+  "evidence": [
+   {
+    "source_id": "yt.alB20VpBk_A",
+    "locator": "00:16",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "142 treds aae aur ant men net rijalt los aaphtar phees",
+    "at_s": 16
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC",
+   "timeframe": "15m",
+   "period": "about 2023-2026"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the full trade table is behind a paid club; one replication"
+  ],
+  "tags": [
+   "replication",
+   "fees",
+   "volume profile"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.cpi-release-time",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "documented_fact",
+  "text": "US CPI is released monthly at 08:30 ET (the November 2026 CPI on 10 Dec 2026).",
+  "explanation": "08:30 ET is 19:00 IST in US winter (EST) and 18:00 IST in US summer (EDT).",
+  "evidence": [
+   {
+    "source_id": "src.bls-cpi-schedule",
+    "locator": "schedule",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "November 2026 | Dec. 10, 2026 | 08:30 AM"
+   },
+   {
+    "source_id": "yt.4EoGjX5FrNg",
+    "locator": "05:41",
+    "stance": "supports",
+    "authority": "tertiary",
+    "extraction": "verbatim",
+    "excerpt": "once a month, usually around the middle of the month at 8:30 a.m. Eastern time",
+    "at_s": 341
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "cpi",
+   "calendar"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.cvd-needs-trades",
+  "asset": "BTC",
+  "category": "order_flow",
+  "class": "interpretation",
+  "text": "Volume delta and CVD count aggressive buys minus sells trade by trade; they cannot be reconstructed from OHLCV bars, so a CVD 'measured' from candles is an estimate.",
+  "explanation": "This module stores no historical trade tape, so it reports CVD as unavailable.",
+  "evidence": [
+   {
+    "source_id": "yt.gOOeIe2lV20",
+    "locator": "07:31",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "aggressive buyers come in is they're buying the ask. And when the aggressive sellers come in, they're selling the bid",
+    "at_s": 451
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "cvd",
+   "data availability"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-btcusd-spec",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "documented_fact",
+  "text": "Delta India's BTCUSD perpetual (product 27, launched 18 Dec 2023): one contract is 0.001 BTC, tick 0.5 USD, quoted, settled and margined in USD, default leverage up to 200x at the base tier, price band 5%, spot index .DEXBTUSD.",
+  "explanation": "One contract at $60,000 is about $60 of notional; a 1-point move is $0.001 per contract.",
+  "evidence": [
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.contract_value",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "0.001"
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.tick_size",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "0.5"
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.launch_time",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "2023-12-18T13:10:39Z"
+   },
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "09:19",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "hamaaraa jo van lot oph beeteesee hai vo hai01 BTC dait meens ek lot $80 se banataa hai",
+    "at_s": 559
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India",
+   "instrument": "BTCUSD"
+  },
+  "assumptions": [],
+  "limitations": [
+   "read 28 Nov 2026; the instrument page keeps dated versions"
+  ],
+  "tags": [
+   "contract",
+   "specs"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-cost-of-a-round-trip",
+  "asset": "BTC",
+  "category": "market_structure",
+  "class": "documented_fact",
+  "text": "A taker round trip on Delta India costs about 0.118% of notional (0.05% a side plus 18% GST), a maker round trip about 0.047%, before any slippage or funding.",
+  "explanation": "On a 1-contract BTC trade (0.001 BTC, about $60 at $60,000) a taker round trip is about $0.07: a tight stop can risk less than the fees.",
+  "evidence": [
+   {
+    "source_id": "src.delta-fees-blog",
+    "locator": "fees",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The base fees on Delta Exchange for futures is 0.02% for makers and 0.05% for takers."
+   },
+   {
+    "source_id": "src.delta-fees-blog",
+    "locator": "GST",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "a stated fee of 0.05% effectively becomes ~0.059% after tax"
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.maker_commission_rate / taker_commission_rate",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "0.0002 / 0.0005"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [
+   "the round trip is two fills of the same size; volume tiers lower fees",
+   "the $0.07 example: 0.001 BTC x $60,000 x 0.118% = $0.071"
+  ],
+  "limitations": [],
+  "tags": [
+   "fees",
+   "gst",
+   "costs"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-fee-rates",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "documented_fact",
+  "text": "Delta India futures fees: maker 0.02% and taker 0.05% of notional (not of margin), plus 18% GST.",
+  "explanation": "At high leverage the notional is large, so fees can consume a large share of the margin quickly.",
+  "evidence": [
+   {
+    "source_id": "src.delta-fees-blog",
+    "locator": "fees",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The base fees on Delta Exchange for futures is 0.02% for makers and 0.05% for takers."
+   },
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "13:34",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "phyoochars pe phees aapake maarjin par naheen pooree pojeeshan vailyoo pe lagatee hai",
+    "at_s": 814
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.maker/taker_commission_rate",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "0.0002 / 0.0005"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "fees"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-funding-promotion",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "outdated",
+  "text": "A Delta tutorial mentions a time-limited fee offer (closing fees waived for futures closed within 30 minutes; a 'Diwali offer') - promotions expire and must not be built into cost assumptions.",
+  "explanation": "Cost models here use the standard fee card.",
+  "evidence": [
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "14:17",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "phyoochars tred 30 minat ke andar band kar dete ho to klojing phees jeero hai",
+    "at_s": 857
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India",
+   "period": "Oct-Nov 2026"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "fees",
+   "promotion"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-funding-schedule",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "On Delta India funding is settled at three snapshots a day - 5:30 AM, 1:30 PM and 9:30 PM IST (00:00, 08:00, 16:00 UTC): a position open at a snapshot pays or receives the full 8 hours however briefly it was held, and a trade opened and closed between snapshots pays none.",
+  "explanation": "Funding timing changes the cost of holding through a snapshot; a strategy test must charge it at these times.",
+  "evidence": [
+   {
+    "source_id": "yt.niZe_NiMkBQ",
+    "locator": "05:23",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "phanding snaipashots din men teen baar lie jaate hain. 5:30 am ... 1:30 PM end 9:30 PM",
+    "at_s": 323
+   },
+   {
+    "source_id": "yt.kD9TaX_FKhE",
+    "locator": "02:46",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "shaam ke 9:30 ... 1:30 ... 5:30",
+    "at_s": 166
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.product_specs.rate_exchange_interval",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "28800"
+   },
+   {
+    "source_id": "src.delta-india-funding-schedule",
+    "locator": "search result snippet",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "summary",
+    "excerpt": "Going forward, the funding exchange will also take place at these times."
+   },
+   {
+    "source_id": "src.delta-funding-article",
+    "locator": "article",
+    "stance": "contradicts",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "a series of continuous payments that are exchanged between longs and shorts"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the help-centre article (global site) calls funding 'continuous'; the India video, the second creator and the 28,800 s interval agree on 8-hour snapshots"
+  ],
+  "tags": [
+   "funding",
+   "schedule",
+   "delta"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "independence": "the second creator is a Delta affiliate repeating the venue's schedule"
+ },
+ {
+  "id": "clm.delta-history-depth",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "empirical_observation",
+  "text": "Delta India's BTCUSD trade candles begin on 29 Dec 2023, but the book was nearly empty for weeks: 28 daily bars up to 30 Jan 2024 had a single price on 0-21 contracts, and the median daily volume was 0 contracts in January 2024, about 3,000 in February and 10,700 in March, against about 20 million in November 2026. The mark-price series starts on 18 Dec 2023 without single-price bars.",
+  "explanation": "Analyses here start on 23 Mar 2024, the first of 30 straight days that each traded at least 100,000 contracts (100 BTC): earlier bars describe an empty book, not bitcoin. Older BTC history exists only on other venues and is not substituted. For early-2024 events the mark price (which follows the spot index) is used, labelled as such.",
+  "evidence": [
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "1d candles BTCUSD from 2023-12-15, read 28 Nov 2026",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "first row 2023-12-29; 28 rows with high == low, all between 2023-12-29 and 2024-01-30, on 0-21 contracts; first row with a range 2024-01-16"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "1d candles BTCUSD, median daily volume by month (contracts)",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Jan 2024: 0; Feb 2024: 3036; Mar 2024: 10720; Jun 2024: 1037456; Jan 2025: 9103821; Nov 2026: 19739901.5"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "1d candles BTCUSD, liquidity rule (quality.py)",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "first of 30 consecutive days each with at least 100,000 contracts and a range: 2024-03-23"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "1d candles MARK:BTCUSD from 2023-12-15",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "first row 2023-12-18; no rows with high == low"
+   },
+   {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "10:59",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "the data in delta is from December of 2023",
+    "at_s": 659
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India",
+   "instrument": "BTCUSD"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "history",
+   "data availability"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-liquidation-process",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "On Delta, a position is liquidated when the mark price reaches its liquidation price; the liquidation engine takes it over at its bankruptcy price and works it out, the insurance fund covers shortfalls within a threshold and auto-deleveraging (ADL) reduces profitable opposite positions beyond it.",
+  "explanation": "Even a winning position can be reduced by ADL in an extreme move.",
+  "evidence": [
+   {
+    "source_id": "src.delta-userguide-liquidation",
+    "locator": "Liquidation",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the Liquidation Engine always takes over a position at its bankruptcy price."
+   },
+   {
+    "source_id": "src.delta-userguide-liquidation",
+    "locator": "Liquidation",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "then the Liquidation Engine cancels the limit order and triggers auto-deleveraging."
+   },
+   {
+    "source_id": "src.delta-india-insurance-fund",
+    "locator": "search result summary",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "summary",
+    "excerpt": "a loss within that 5% threshold is covered by the Insurance Fund"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the user guide is not India-specific; the insurance-fund article was seen only in a search result"
+  ],
+  "tags": [
+   "liquidation",
+   "adl",
+   "insurance fund"
+  ],
+  "review": {
+   "status": "needs_check",
+   "verified_at": "2026-11-28",
+   "by": "researcher: part of the evidence was seen only in search results"
+  }
+ },
+ {
+  "id": "clm.delta-maintenance-margin",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "documented_fact",
+  "text": "BTCUSD maintenance margin is 0.25% of position value at the base tier and rises for larger positions; initial margin is 1/leverage.",
+  "explanation": "The user guide's example (0.5% below 5 BTC) is a generic illustration that differs from the India metadata.",
+  "evidence": [
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.maintenance_margin",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "0.25"
+   },
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "05:38",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "bitakoin yooesadee pe ye pojeeshan vailyoo kaa 0.25% hai",
+    "at_s": 338
+   },
+   {
+    "source_id": "src.delta-userguide-liquidation",
+    "locator": "Liquidation",
+    "stance": "contradicts",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "When position size < 5 BTC, MM% = 0.5%"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India",
+   "instrument": "BTCUSD"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "margin"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-margin-modes",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "documented_fact",
+  "text": "Delta India offers cross, isolated and portfolio margin; the mode applies to the whole account and can be changed only with no open position or order; isolated gives each position its own liquidation price.",
+  "explanation": "Cross margin lets one losing position draw on the whole balance.",
+  "evidence": [
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "00:55",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "maarjin mod poore akaaunt kaa hotaa hai. har tred kaa alag-alag naheen",
+    "at_s": 55
+   },
+   {
+    "source_id": "src.delta-userguide-margin",
+    "locator": "Margining Explainer",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "margin is explicitly assigned to each position and is not shared across positions."
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "margin modes"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-oi-candles",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "empirical_observation",
+  "text": "Delta's candle endpoint also answers OI:BTCUSD (open interest in BTC) and FUNDING:BTCUSD (percent per 8 hours) besides MARK:BTCUSD, though only MARK: is in the documentation parts read.",
+  "explanation": "Open-interest and funding histories can be collected from the venue itself.",
+  "evidence": [
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "probe 28 Nov 2026",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "candles come back newest first; OI:BTCUSD values are in BTC"
+   },
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Symbology",
+    "stance": "context",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "MARK: Contract_Symbol (MARK:BTCUSD)"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "open interest",
+   "funding",
+   "api"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-order-types",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "documented_fact",
+  "text": "Delta's orders: limit and market; stop orders as stop-loss or take-profit (and liquidation orders, which the system generates); stops trigger on the mark price, the last traded price or the spot index.",
+  "explanation": "Which trigger a stop uses decides whether a wick on one price stops the trade.",
+  "evidence": [
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Orders > Place Order",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "stop_trigger_method: mark_price, last_traded_price, spot_price"
+   },
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Orders > Place Order: enumerated values",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "limit_order: Order placed at a specified limit price"
+   },
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Orders > Place Order: enumerated values",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "market_order: Order executed at the best available market price"
+   },
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Orders > Place Order: enumerated values",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "stop_loss_order: Order triggered when stop price is hit to limit losses"
+   },
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Orders > Place Order: enumerated values",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "liquidation_order: Order automatically generated by the system to close a position during liquidation"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "orders",
+   "triggers"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-rate-limits",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "documented_fact",
+  "text": "Delta's REST quota is 20,000 units per fixed 5-minute window (reads like products, tickers and candles cost 3; order placement 5; history 10; batch orders 25), and 500 operations a second per product.",
+  "explanation": "A data collector stays far below this; an order bot must budget it.",
+  "evidence": [
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Rate Limits",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Default Quota is 20000 for a fixed 5 minute window."
+   },
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Rate Limits",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The current rate limit is set at 500 operations per second for each product."
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "api",
+   "rate limits"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-trailing-stop",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "documented_fact",
+  "text": "Delta's TradingView template trails a stop a set distance from the best price since entry, moving only on a new favourable extreme; with activation on, trailing starts after a set move, and the trail distance must be smaller than that activation threshold.",
+  "explanation": "Order mechanics a strategy card can specify exactly.",
+  "evidence": [
+   {
+    "source_id": "yt.tmOFycLjrA0",
+    "locator": "09:46",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "jab tak hamaaraa ek nayaa maiksimam reech naheen aayaa. hamaaraa treling stop los usee partikular leval par hai",
+    "at_s": 586
+   },
+   {
+    "source_id": "yt.tmOFycLjrA0",
+    "locator": "13:54",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "trel stop distens ko usase kam karanaa hogaa",
+    "at_s": 834
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "trailing stop",
+   "automation"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.delta-units-pitfalls",
+  "asset": "BTC",
+  "category": "delta_venue",
+  "class": "documented_fact",
+  "text": "Delta reports trade, candle and depth sizes in CONTRACTS (0.001 BTC each) and funding as a PERCENT; code that expects BTC units or decimals is silently wrong by 1,000x or 100x.",
+  "explanation": "Every Delta adapter must convert units explicitly.",
+  "evidence": [
+   {
+    "source_id": "src.internal-delta-data-cutover",
+    "locator": "engineering note",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "size is in CONTRACTS on trades, candles and depth (÷1000 for BTC); funding is a PERCENT not a decimal (÷100"
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.contract_value",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "0.001"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "units",
+   "data quality"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.difficulty-retarget",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "Mining difficulty adjusts so blocks arrive about every 10 minutes, retargeting over a two-week timespan (2,016 blocks).",
+  "explanation": "A rise in hash rate speeds blocks up only until the next retarget; issuance stays near schedule.",
+  "evidence": [
+   {
+    "source_id": "src.bitcoin-core-chainparams",
+    "locator": "CMainParams",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "consensus.nPowTargetTimespan = 14 * 24 * 60 * 60; // two weeks"
+   },
+   {
+    "source_id": "src.bitcoin-core-chainparams",
+    "locator": "CMainParams",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "consensus.nPowTargetSpacing = 10 * 60;"
+   },
+   {
+    "source_id": "src.bitcoin-whitepaper",
+    "locator": "§4 Proof-of-Work, p.3",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the proof-of-work difficulty is determined by a moving average targeting an average number of blocks per hour."
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [
+   "2,016 blocks = two weeks / ten minutes (the code states the timespan and spacing)"
+  ],
+  "limitations": [],
+  "tags": [
+   "difficulty",
+   "hash rate"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.donchian-stocks-backtest",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "creator_claim",
+  "text": "A Donchian 50-week-high / 40-week-low system on Russell 1000 stocks: about 600 trades, 49% winners, average win 62%, average loss 12% (the creator's backtest, a paid broker influencer).",
+  "explanation": "Classic trend following: few large winners pay for many small losers; stocks, weekly, not BTC.",
+  "evidence": [
+   {
+    "source_id": "yt.r7gzyEnPTwg",
+    "locator": "00:46",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "out of the 600 trades placed the average profit was over 62% and the average loss was under 12%",
+    "at_s": 46
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "US stocks",
+   "timeframe": "weekly"
+  },
+  "assumptions": [],
+  "limitations": [
+   "period, costs and survivorship not stated"
+  ],
+  "tags": [
+   "donchian",
+   "trend following"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.drawdown-2025-2026",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "empirical_observation",
+  "text": "On Delta India's BTCUSD daily bars the October 2025 high was 126,205.5 (6 Oct 2025) and the lowest low since is 55,129.0 (21 Nov 2026): a 56.3% fall from high to low. On daily closes the deepest fall was 53.0% (124,628.0 on 6 Oct 2025 to 58,611.5 on 30 Jun 2026).",
+  "explanation": "Deep drawdowns recur. The lowest close came in June 2026 and the lowest wick in November: which one a statistic uses changes the answer.",
+  "evidence": [
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "1d candles BTCUSD 2025-09-01..2026-11-28, read 28 Nov 2026",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "high 126205.5 on 2025-10-06; lowest low after it 55129.0 on 2026-11-21; close 124628.0 on 2025-10-06; lowest close after it 58611.5 on 2026-06-30"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "1d candles MARK:BTCUSD, same window",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "high 126186.96581292 on 2025-10-06; lowest low after it 55131.89164439 on 2026-11-21"
+   },
+   {
+    "source_id": "src.news-oct-2025-ath",
+    "locator": "article",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "Bitcoin's price hit a new all-time high above $125,000 early Sunday morning"
+   },
+   {
+    "source_id": "src.news-nov-2026-bear",
+    "locator": "article",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "Bitcoin peaked near $126,000 in October 2025, which puts the current price close to 50% below that high."
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India",
+   "instrument": "BTCUSD",
+   "period": "Oct 2025 - Nov 2026",
+   "timeframe": "1d (UTC days)"
+  },
+  "assumptions": [],
+  "limitations": [
+   "one venue's prices: other venues' highs and lows differ by a few hundred dollars",
+   "the drawdown is still open: a later low would deepen it"
+  ],
+  "tags": [
+   "drawdown",
+   "bear market",
+   "measured"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.dvol-definition",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "DVOL is Deribit's 30-day forward-looking annualised implied volatility of BTC options; an expected daily move is about DVOL / sqrt(365).",
+  "explanation": "Implied volatility is what options price in; realised volatility is what happens.",
+  "evidence": [
+   {
+    "source_id": "src.deribit-dvol",
+    "locator": "What it measures",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "It gives the 30 day (forward-looking) annualised expectation of volatility."
+   },
+   {
+    "source_id": "src.deribit-dvol",
+    "locator": "Interpretation",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "you should divide DVOL by the square root of 365 to get an estimate of the expected daily move"
+   },
+   {
+    "source_id": "yt.4LMvh-ZhrL8",
+    "locator": "04:51",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "we have a standardized 30-day volatility metric",
+    "at_s": 291
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "implied volatility",
+   "dvol"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.entity-labels-revise",
+  "asset": "BTC",
+  "category": "onchain",
+  "class": "documented_fact",
+  "text": "Exchange flow and balance metrics depend on address labels, and new labels revise past values.",
+  "explanation": "An 'exchange outflow' history can change after the fact.",
+  "evidence": [
+   {
+    "source_id": "src.glassnode-finalization",
+    "locator": "Other reasons for data mutability",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "or, in particular relevant for exchange-related metrics, additional address labels."
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "exchange flows",
+   "labels"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.etf-outflows-nov-2026",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "empirical_observation",
+  "text": "One news report puts US spot bitcoin ETF net outflows at around $1.9 billion during the November 2026 sell-off.",
+  "explanation": "Flows coincided with the decline; coincidence is not causation, and this module holds no issuer flow data.",
+  "evidence": [
+   {
+    "source_id": "src.news-nov-2026-bear",
+    "locator": "article",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "US spot Bitcoin ETFs saw net outflows of around $1.9 billion during the sell-off"
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC",
+   "period": "Nov 2026"
+  },
+  "assumptions": [],
+  "limitations": [
+   "one secondary report with an approximate figure and no stated window"
+  ],
+  "tags": [
+   "etf",
+   "flows"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.exchange-custody-counterparty",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "Coins left on a trading venue are a claim on that venue: in FTX's case the SEC alleged customer funds were diverted to its affiliate Alameda Research.",
+  "explanation": "Holding BTC in self-custody removes venue risk but adds key-management risk; trading on a venue (including Delta's margin) keeps counterparty risk.",
+  "evidence": [
+   {
+    "source_id": "src.sec-ftx",
+    "locator": "press release 2022-219",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the undisclosed diversion of FTX customers’ funds to Alameda Research LLC"
+   },
+   {
+    "source_id": "yt.0_5wb5agLqE",
+    "locator": "00:07",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "when you hold your Bitcoin in self-custody no one is responsible for maintaining your wallet but you",
+    "at_s": 7
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "allegations at the time of the release; the case's outcome is not covered here"
+  ],
+  "tags": [
+   "custody",
+   "counterparty",
+   "ftx"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.fees-by-size",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "Transaction fees are paid by the transaction's size in bytes, not by the amount sent; when blocks are full, users bid fees up to get in sooner.",
+  "explanation": "On-chain costs matter for moving coins to and from a venue, not for trading a perpetual.",
+  "evidence": [
+   {
+    "source_id": "src.bitcoin-devguide-transactions",
+    "locator": "Transaction Fees And Change",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Transactions pay fees based on the total byte size of the signed transaction."
+   },
+   {
+    "source_id": "src.bitcoin-whitepaper",
+    "locator": "§6 Incentive, p.4",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The incentive can also be funded with transaction fees."
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "fee-market dynamics (mempool congestion) are not measured in this module"
+  ],
+  "tags": [
+   "fees",
+   "mempool"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.fees-dominate-short-horizon",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "empirical_observation",
+  "text": "On short horizons fees decide: 0 of 20 intraday crypto strategies passed with Delta's taker fees (gross below fees), and the live bitcoin desk paid $14.01 of fees against $4.25 of gross profit.",
+  "explanation": "Before trusting an intraday rule, compare its average gross move per trade with the 0.118% round-trip cost.",
+  "evidence": [
+   {
+    "source_id": "src.internal-crypto-intraday20",
+    "locator": "research note, result",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "all 20 = -$168,948 net on 8,942 trades but only -$3,029 BEFORE costs, so the losses are fees on rules with no edge."
+   },
+   {
+    "source_id": "src.internal-bitcoin-desk-review",
+    "locator": "analysis output (dollars)",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "DOLLARS at the real size: paper +21.13 real -9.76 (all 207: -9.76); real fees 14.01"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [
+   "the desk's gross = its real P&L -$9.76 plus its fees $14.01 = +$4.25 (207 closed trades)"
+  ],
+  "limitations": [],
+  "tags": [
+   "fees",
+   "intraday"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.fomc-2026-calendar",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "documented_fact",
+  "text": "FOMC meetings in 2026: Jan 27-28, Mar 17-18*, Apr 28-29, Jun 16-17*, Jul 28-29, Sep 15-16*, Oct 27-28 and Dec 8-9* (* with a Summary of Economic Projections); dates are tentative until confirmed at the prior meeting.",
+  "explanation": "Known in advance: an event study must separate the scheduled date (known) from the decision (learned at release).",
+  "evidence": [
+   {
+    "source_id": "src.fed-fomc-calendar",
+    "locator": "2026 meetings",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "December 8-9*"
+   },
+   {
+    "source_id": "src.fed-fomc-calendar",
+    "locator": "note",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Each meeting date is tentative until confirmed at the meeting immediately preceding it."
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "fomc",
+   "calendar"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.fragmented-price-discovery",
+  "asset": "BTC",
+  "category": "market_structure",
+  "class": "empirical_observation",
+  "text": "Bitcoin trades on many venues at once: there have been large, recurring cross-venue price gaps, much larger across countries than within them, while a common component of order flow explained about 80% of price changes.",
+  "explanation": "A venue's own price (Delta's last, mark, index) can differ from others'; mixing venues' data silently changes results.",
+  "evidence": [
+   {
+    "source_id": "src.makarov-schoar",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Cryptocurrency markets exhibit periods of large, recurrent arbitrage opportunities across exchanges."
+   },
+   {
+    "source_id": "src.makarov-schoar",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The common component explains 80% of bitcoin returns."
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "period": "2017-2018"
+  },
+  "assumptions": [],
+  "limitations": [
+   "sample 2017-18; arbitrage capital and venues have changed"
+  ],
+  "tags": [
+   "fragmentation",
+   "arbitrage",
+   "venues"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.funding-capture-not-riskless",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "interpretation",
+  "text": "Long spot with short perpetual collects funding while price risk cancels, but it 'reduces risk, does not remove it': funding can flip, the legs need margin, and a hedge on two venues adds transfer and counterparty risk.",
+  "explanation": "Check costs at both venues and the funding history before calling it yield.",
+  "evidence": [
+   {
+    "source_id": "yt.Ks4G77CJMlE",
+    "locator": "06:30",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "this does reduce risk. It doesn't remove it.",
+    "at_s": 390
+   },
+   {
+    "source_id": "yt.Udi8iWZAVg0",
+    "locator": "07:58",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "that does not mean it's a good idea to open the short position using the maximum leverage available",
+    "at_s": 478
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "funding",
+   "hedged",
+   "basis"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.funding-crowding-not-timing",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "interpretation",
+  "text": "Extreme positive or negative funding shows a crowded side paying to stay leveraged, which raises the risk of a squeeze or a reversal - but it does not say when.",
+  "explanation": "Funding is a positioning and cost measure; the dated-futures analogue (carry) predicted crashes in research.",
+  "evidence": [
+   {
+    "source_id": "yt.Ks4G77CJMlE",
+    "locator": "07:01",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "when funding becomes a very high, okay, it can signal ... overcrowded long positions",
+    "at_s": 421
+   },
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "29:11",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "It's not going to predict the exact day.",
+    "at_s": 1751
+   },
+   {
+    "source_id": "src.bis-crypto-carry",
+    "locator": "findings",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "a high crypto carry predicts future price crashes"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the BIS result is for dated-futures basis, not perpetual funding"
+  ],
+  "tags": [
+   "funding",
+   "crowding"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.funding-direction",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "Positive funding (perpetual above the index) means longs pay shorts; negative funding means shorts pay longs.",
+  "explanation": "Funding is a cost or income on every open position at each settlement.",
+  "evidence": [
+   {
+    "source_id": "src.delta-funding-article",
+    "locator": "article",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "funding tends to be positive, i.e. longs pay funding to shorts"
+   },
+   {
+    "source_id": "yt.MMjR_LRhfK0",
+    "locator": "03:21",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the funding rate is said to be positive and long traders pay short traders",
+    "at_s": 201
+   },
+   {
+    "source_id": "yt.yvHa_VQkLvY",
+    "locator": "02:55",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the funding rate will be negative ... shorts will pay longs",
+    "at_s": 175
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "funding"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.funding-interval-varies",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "Funding schedules differ by venue: Kraken Futures resets every four hours, dYdX pays hourly but quotes an 8-hour rate, Delta India settles every 8 hours.",
+  "explanation": "Funding series of different venues are not comparable without converting to one interval.",
+  "evidence": [
+   {
+    "source_id": "yt.yvHa_VQkLvY",
+    "locator": "03:43",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the funding rate itself changes every four hours",
+    "at_s": 223
+   },
+   {
+    "source_id": "yt.MMjR_LRhfK0",
+    "locator": "03:58",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "represented as an eight-hour rate",
+    "at_s": 238
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.product_specs.rate_exchange_interval",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "28800"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "Kraken's statement dates from 2020; venues change schedules"
+  ],
+  "tags": [
+   "funding",
+   "venues"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.funding-no-venue-fee",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "Funding is exchanged between traders; the venue keeps none of it.",
+  "explanation": "Unlike trading fees, funding is zero-sum between longs and shorts.",
+  "evidence": [
+   {
+    "source_id": "yt.niZe_NiMkBQ",
+    "locator": "06:19",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "deltaa eksachenj yaa koee bhee brokar isamen kuchh bhee phee chaarj naheen karataa hai",
+    "at_s": 379
+   },
+   {
+    "source_id": "yt.yvHa_VQkLvY",
+    "locator": "05:03",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "funding rate is not a fee charged by the exchange",
+    "at_s": 303
+   },
+   {
+    "source_id": "yt.MMjR_LRhfK0",
+    "locator": "03:58",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "exchanged solely between traders",
+    "at_s": 238
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "funding"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.funding-units",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "Delta quotes funding as a percent per 8-hour interval (0.0038% when read at 15:10 UTC on 28 Nov 2026); an annualised figure multiplies by 1,095 (3 settlements x 365 days) - the product's 'annualized_funding' of 10.95 corresponds to 0.01% an interval.",
+  "explanation": "Reading 0.01 as a decimal instead of a percent is a 100x error.",
+  "evidence": [
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.annualized_funding",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "10.95"
+   },
+   {
+    "source_id": "src.delta-market-data-api",
+    "locator": "GET /v2/tickers/BTCUSD at 2026-11-28T15:10:58Z",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "funding_rate 0.0038253562824399207"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [
+   "annualisation assumes three settlements a day"
+  ],
+  "limitations": [],
+  "tags": [
+   "funding",
+   "units"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.golden-hours",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "creator_claim",
+  "text": "A large Hindi channel says the London and New York hours (in IST, about 1:45-2:45 PM, 6:45-7:45 PM and from 8:45 PM in winter) carry the volume and movement, the Asia session is thin, and the first 15 minutes after an open should be skipped.",
+  "explanation": "Testable: this page's hour-of-day analysis measures movement by hour on Delta's BTCUSD.",
+  "evidence": [
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "05:36",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "hamane shuroo ke 15 minat chhor denaa hai",
+    "at_s": 336
+   },
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "07:13",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "6:45 ke baad aap raat ke 10:30 tak tred kar sakate ho",
+    "at_s": 433
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC",
+   "timeframe": "intraday",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [
+   "winter IST times: UK/US daylight saving moves them an hour",
+   "'manipulation' in the first 15 minutes is asserted, not shown"
+  ],
+  "tags": [
+   "time of day",
+   "sessions",
+   "hindi"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.halving-every-210000",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "The block subsidy halves every 210,000 blocks, about every four years.",
+  "explanation": "Issuance falls in steps; the step dates are known years ahead (within weeks), so a halving is a scheduled event.",
+  "evidence": [
+   {
+    "source_id": "src.bitcoin-core-chainparams",
+    "locator": "CMainParams",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "consensus.nSubsidyHalvingInterval = 210000;"
+   },
+   {
+    "source_id": "src.bitcoin-wiki-controlled-supply",
+    "locator": "Currency with Finite Supply",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "with a 50% reduction every 210,000 blocks"
+   },
+   {
+    "source_id": "yt.Ye9ckbN_lqc",
+    "locator": "01:26",
+    "stance": "supports",
+    "authority": "tertiary",
+    "extraction": "verbatim",
+    "excerpt": "miners' rewards are cut in half for every 210,000 blocks",
+    "at_s": 86
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "halving",
+   "supply"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.halving-history",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "Halvings so far: block 210,000 (28 Nov 2012, to 25 BTC), 420,000 (9 Jul 2016, to 12.5), 630,000 (11 May 2020, to 6.25) and 840,000 (20 Apr 2024, to 3.125 BTC); the next is at block 1,050,000.",
+  "explanation": "Only the 2024 halving falls inside Delta India's BTCUSD history (liquid from March 2024).",
+  "evidence": [
+   {
+    "source_id": "src.bitcoin-wiki-controlled-supply",
+    "locator": "Projected Bitcoins Short Term",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "close_paraphrase",
+    "excerpt": "Block 840,000 (2024-04-20): reward 3.125 BTC"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "one secondary source; dates are UTC block dates"
+  ],
+  "tags": [
+   "halving",
+   "history"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.halving-price-argument",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "interpretation",
+  "text": "'A halving raises the price if demand holds' is a supply-and-demand argument, not an observed law: issuance after 2024 is under 1% a year, and the halving date is public years in advance.",
+  "explanation": "Whatever a halving does to price has to happen through expectations of a known event; the 2024 halving is a case study on this page.",
+  "evidence": [
+   {
+    "source_id": "yt.Ye9ckbN_lqc",
+    "locator": "02:07",
+    "stance": "context",
+    "authority": "tertiary",
+    "extraction": "verbatim",
+    "excerpt": "the Bitcoin halving tends to result in increased bitcoin prices if demand increases or remains constant",
+    "at_s": 127
+   },
+   {
+    "source_id": "src.bitcoin-core-chainparams",
+    "locator": "CMainParams",
+    "stance": "context",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "consensus.nSubsidyHalvingInterval = 210000;"
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "three earlier halvings are too few to estimate an effect; each fell in a different market"
+  ],
+  "tags": [
+   "halving",
+   "price"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.harness-leak-internal",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "empirical_observation",
+  "text": "This project's own crypto backtest harness evaluated rules on context 3.5 hours stale and included still-forming 4-hour bars with their final values on 12.5% of evaluations; one rule went from +343% (harness) to -97% (corrected).",
+  "explanation": "Look-ahead is a common, silent bug; corrected replays and truncation tests are required before trusting results.",
+  "evidence": [
+   {
+    "source_id": "src.internal-btc-deep-backtest",
+    "locator": "research note, summary",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the engine's backtest harness evaluates on 3h30m-stale context"
+   },
+   {
+    "source_id": "src.internal-btc-deep-backtest",
+    "locator": "research note, engine finding 2",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "4h closes after the entry on 12.5% of evaluations."
+   },
+   {
+    "source_id": "src.internal-btc-deep-backtest",
+    "locator": "research note, engine finding 2",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Close_High_Range_ADX_Long +343% harness vs -97% corrected."
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "look-ahead",
+   "backtest bugs",
+   "internal"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.hindsight-example-picking",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "interpretation",
+  "text": "Examples picked on past charts ('negative funding marked the bottom', 'this setup caught the move') show hits and hide misses; only a count over all cases measures a rule.",
+  "explanation": "Ask for every occurrence, not the best ones.",
+  "evidence": [
+   {
+    "source_id": "yt.GiYEAfJd24E",
+    "locator": "05:44",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "when we see funding go into the negative that is a very good sign",
+    "at_s": 344
+   },
+   {
+    "source_id": "src.harvey-liu-zhu",
+    "locator": "abstract",
+    "stance": "context",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "most claimed research findings in financial economics are likely false"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "hindsight",
+   "survivorship"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.holding-vs-derivatives",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "A perpetual or futures contract gives price exposure without owning any bitcoin: no coin moves on-chain, but the position carries margin, leverage, funding and liquidation.",
+  "explanation": "A BTCUSD perpetual on Delta India is a USD-settled contract on Delta's books.",
+  "evidence": [
+   {
+    "source_id": "yt.5vW7hX6k5ho",
+    "locator": "00:40",
+    "stance": "supports",
+    "authority": "tertiary",
+    "extraction": "verbatim",
+    "excerpt": "Crypto derivatives therefore derive their value from cryptocurrencies.",
+    "at_s": 40
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.description",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Bitcoin Perpetual futures, quoted, settled & margined in US Dollar"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "derivatives",
+   "custody"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.intraday-edges-decayed",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "empirical_observation",
+  "text": "In a pre-registered search of 880 intraday rules on six crypto perpetuals (2021 to Oct 2026, Delta's costs), one passed the 2021-23 discovery stage and it failed the unseen 2024-25 hold-out; opening-range breakouts were mostly profitable before costs (481 of 648) but rarely after (66).",
+  "explanation": "Intraday BTC patterns that look good gross mostly disappear after taker fees; edges were larger in 2021 and decayed.",
+  "evidence": [
+   {
+    "source_id": "src.internal-session-lab",
+    "locator": "research note, summary",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "1 eligible in 2021-23, it FAILED the unseen 2024-Sep 2025 hold-out (-$12.5k)"
+   },
+   {
+    "source_id": "src.internal-session-lab",
+    "locator": "research note, result",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "ORB 481/648 gross-positive but 66 net-positive"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "timeframe": "intraday (1-minute data)",
+   "period": "2021-2026",
+   "venue": "Binance data, Delta costs"
+  },
+  "assumptions": [],
+  "limitations": [
+   "another venue's prices (Binance USDT-M)",
+   "one project's study"
+  ],
+  "tags": [
+   "intraday",
+   "orb",
+   "hold-out"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.liquidation-cascade-mechanism",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "empirical_observation",
+  "text": "Leverage turns liquidation prices into stops that cannot be moved; when many such levels sit near the same obvious prices, forced exits push price into further forced exits - a liquidation cascade.",
+  "explanation": "Cascades explain sudden large moves; forced closures in the 10-11 Oct 2025 crash exceeded $19 billion by CoinGlass's tally.",
+  "evidence": [
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "05:28",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "your liquidation price is a stop-loss that is not adjustable unless if you add more equity to your account",
+    "at_s": 328
+   },
+   {
+    "source_id": "src.news-oct-2025-liquidations",
+    "locator": "article",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "with total forced closures reaching over $19 billion according to data from Coinglass"
+   },
+   {
+    "source_id": "src.bis-crypto-carry",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "risky due to spikes in margins and liquidations amid drawdowns"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "aggregated liquidation totals are vendor reconstructions and undercount"
+  ],
+  "tags": [
+   "liquidations",
+   "cascade",
+   "leverage"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.liquidation-distance",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "At leverage L the adverse move that liquidates is about 1/L minus the maintenance margin: on Delta India's BTCUSD (0.25% maintenance at the base tier) about 9.75% at 10x and 0.25% at 200x.",
+  "explanation": "High leverage leaves no room for normal noise; the stop must sit well inside the liquidation price.",
+  "evidence": [
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "06:22",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "sirph 0.25% ke moov se hee hamaaree pojeeshan jo hai likvidet ho sakatee hai",
+    "at_s": 382
+   },
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "10:35",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "10x par likvideshan raphalee 9.75% door hai",
+    "at_s": 635
+   },
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "04:43",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "if you're using 10x leverage then guess what a 10% move against you will liquidate",
+    "at_s": 283
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.maintenance_margin",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "0.25"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India",
+   "instrument": "BTCUSD"
+  },
+  "assumptions": [],
+  "limitations": [
+   "maintenance margin rises for large positions (risk limits)"
+  ],
+  "tags": [
+   "leverage",
+   "liquidation"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.liquidation-totals-are-tallies",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "interpretation",
+  "text": "Market-wide liquidation totals are a data vendor's tally of what venues choose to publish, not measured events: for 10-11 Oct 2025 the most cited figure is CoinGlass's 'over $19 billion', and Delta India publishes no liquidation feed at all.",
+  "explanation": "Treat aggregated liquidation numbers as estimates with unknown coverage, never as a venue's record.",
+  "evidence": [
+   {
+    "source_id": "src.news-oct-2025-liquidations",
+    "locator": "article",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "with total forced closures reaching over $19 billion according to data from Coinglass"
+   },
+   {
+    "source_id": "src.internal-delta-data-cutover",
+    "locator": "engineering note",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Delta refuses the subscription (`subscription forbidden on this invalid channel`) and has no equivalent."
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "liquidations",
+   "data quality"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.longest-chain-pow",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "Nodes accept the chain with the most proof-of-work as the valid history; changing a past block means redoing its work and all later blocks and outpacing the honest majority, and a slower attacker's chance falls exponentially with each new block.",
+  "explanation": "Why confirmations matter: each block added on top makes reversing a payment much harder.",
+  "evidence": [
+   {
+    "source_id": "src.bitcoin-whitepaper",
+    "locator": "§4 Proof-of-Work, p.3",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The majority decision is represented by the longest chain, which has the greatest proof-of-work effort invested in it."
+   },
+   {
+    "source_id": "src.bitcoin-whitepaper",
+    "locator": "§11 Calculations, p.7",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Given our assumption that p > q, the probability drops exponentially as the number of blocks the attacker has to catch up with increases."
+   },
+   {
+    "source_id": "yt.bBC-nXj3Ng4",
+    "locator": "20:58",
+    "stance": "supports",
+    "authority": "tertiary",
+    "extraction": "verbatim",
+    "excerpt": "unless she has close to 50% of the computing resources among all of the miners",
+    "at_s": 1258
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "proof of work",
+   "longest chain",
+   "confirmations"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.losing-streak-arithmetic",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "documented_fact",
+  "text": "After 10 straight losses an account keeps about 90% at 1% risk a trade, 60% at 5% and 35% at 10% (multiplicative).",
+  "explanation": "Losing streaks are normal; per-trade risk decides whether an account survives them.",
+  "evidence": [
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "08:20",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "1% liyaa hai aur meree 10 ksakyootiv treds los men chalee jaatee hain. to meraa kaipital raphlee $45,200",
+    "at_s": 500
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [
+   "each loss is the full per-trade risk; 0.99^10 = 0.904, 0.95^10 = 0.599, 0.9^10 = 0.349"
+  ],
+  "limitations": [],
+  "tags": [
+   "risk",
+   "streaks"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.low-leverage-rules",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "creator_claim",
+  "text": "A former market maker's defence against cascades: leverage 3x or less, a liquidation price far from obvious liquidity pools, and checking funding and open interest before sizing.",
+  "explanation": "Consistent with the venue's own guidance (stop inside the liquidation price, 1% risk).",
+  "evidence": [
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "26:22",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "low leverage I would define as three X or under",
+    "at_s": 1582
+   },
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "27:22",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "make sure your liquidation price is nowhere near an obvious liquidity pool",
+    "at_s": 1642
+   },
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "10:24",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "stop los hameshaa likvideshan praais se pahale honaa chaahie",
+    "at_s": 624
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "leverage",
+   "risk"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.march-2020-outage",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "empirical_observation",
+  "text": "During the March 2020 crash BitMEX reported two DDoS attacks (02:16 and 12:56 UTC on 13 March) - venues can fail exactly when prices move most.",
+  "explanation": "Operational risk is highest in tail events; a desk must survive venue outages.",
+  "evidence": [
+   {
+    "source_id": "src.bitmex-ddos-2020",
+    "locator": "announcement (search summary)",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "summary",
+    "excerpt": "two DDoS attacks at 02:16 UTC and 12:56 UTC, 13 March 2020"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "period": "March 2020",
+   "venue": "BitMEX"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "outage",
+   "march 2020"
+  ],
+  "review": {
+   "status": "needs_check",
+   "verified_at": "2026-11-28",
+   "by": "researcher: part of the evidence was seen only in search results"
+  }
+ },
+ {
+  "id": "clm.momentum-candle-filter",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "creator_claim",
+  "text": "'Count a breakout only if most of the candle's body closes beyond the level (or three candles do)' is said to avoid false breakouts.",
+  "explanation": "A plausible filter that is not tested in the source; it moves the entry later.",
+  "evidence": [
+   {
+    "source_id": "yt.ZudTPpJCbbA",
+    "locator": "03:41",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "the majority of the body would have had to be crossing the resistance level",
+    "at_s": 221
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "'majority' is not quantified; no results"
+  ],
+  "tags": [
+   "breakout",
+   "false breakout"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.multiple-testing-hurdle",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "empirical_observation",
+  "text": "After hundreds of tested factors, a new one needs a t-statistic above 3.0 rather than 2.0, and most claimed findings in financial economics are likely false.",
+  "explanation": "The same arithmetic applies to anyone who tries many strategies and keeps the best.",
+  "evidence": [
+   {
+    "source_id": "src.harvey-liu-zhu",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "needs to clear a much higher hurdle, with a t-ratio greater than 3.0"
+   },
+   {
+    "source_id": "src.harvey-liu-zhu",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "most claimed research findings in financial economics are likely false"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "multiple testing",
+   "overfitting"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.mvrv-z-thresholds-shift",
+  "asset": "BTC",
+  "category": "onchain",
+  "class": "interpretation",
+  "text": "The MVRV Z-score marked fairly clear cycle bottoms and somewhat clear tops in hindsight, but the 'tops near 10' pattern of earlier cycles did not repeat in 2021: thresholds learned from past cycles shift.",
+  "explanation": "A valuation context, not a timing rule; few cycles exist to learn from.",
+  "evidence": [
+   {
+    "source_id": "yt.3DijExIkark",
+    "locator": "02:22",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "we see fairly clear bottoms and we see somewhat clear tops",
+    "at_s": 142
+   },
+   {
+    "source_id": "yt.3DijExIkark",
+    "locator": "02:48",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "basically every other cycle has seen it go up to around 10 at some point but this one has not yet",
+    "at_s": 168
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "four cycles; read off charts"
+  ],
+  "tags": [
+   "mvrv",
+   "cycles"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.negative-funding-marked-lows",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "creator_claim",
+  "text": "'In an uptrend, negative funding has marked the lows' - shown on past charts.",
+  "explanation": "Picked on past charts: the lows it missed and the negative-funding periods that preceded further falls are not shown.",
+  "evidence": [
+   {
+    "source_id": "yt.GiYEAfJd24E",
+    "locator": "05:44",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "when we see funding go into the negative that is a very good sign",
+    "at_s": 344
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "hindsight example selection; no count of hits and misses"
+  ],
+  "tags": [
+   "funding",
+   "hindsight"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.no-liquidation-feed",
+  "asset": "BTC",
+  "category": "order_flow",
+  "class": "empirical_observation",
+  "text": "Delta's public data has no liquidation feed: its websocket refused a liquidations subscription, so 'liquidation maps' shown elsewhere are vendor estimates of where leverage might sit, not reported events.",
+  "explanation": "This page never shows estimated liquidation levels as events.",
+  "evidence": [
+   {
+    "source_id": "src.internal-delta-data-cutover",
+    "locator": "finding",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "subscription forbidden on this invalid channel"
+   },
+   {
+    "source_id": "yt.P3rDSh187TE",
+    "locator": "29:00",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "you even get a liquidation heat map as well",
+    "at_s": 1740
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "liquidations",
+   "data availability"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.oi-breakout-claim",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "creator_claim",
+  "text": "'Real breakouts come with rising open interest; fake-outs don't.'",
+  "explanation": "Testable on Delta's OI:BTCUSD history; not tested in the source.",
+  "evidence": [
+   {
+    "source_id": "yt.aGTXZ3TJNjs",
+    "locator": "04:13",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "Real breakouts come with rising open interest. Fake outs don't.",
+    "at_s": 253
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "open interest",
+   "breakout"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.onchain-access-gap",
+  "asset": "BTC",
+  "category": "onchain",
+  "class": "documented_fact",
+  "text": "Glassnode's API needs a Professional plan; its Light API allows 50 calls a day, 14 days of history and daily data only. No on-chain provider is configured for this module.",
+  "explanation": "On-chain metrics are shown as unavailable, with their methods documented.",
+  "evidence": [
+   {
+    "source_id": "src.glassnode-api",
+    "locator": "API Setup",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The Glassnode API is available to Professional subscribers"
+   },
+   {
+    "source_id": "src.glassnode-api",
+    "locator": "Light API",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "is capped at 50 calls per day"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "data availability",
+   "glassnode"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.onchain-manipulable",
+  "asset": "BTC",
+  "category": "onchain",
+  "class": "creator_claim",
+  "text": "'On-chain data can be somewhat manipulated' (an analyst's caveat on his own on-chain charts).",
+  "explanation": "Wallet shuffling and exchange-internal transfers can move cohort metrics without economic meaning.",
+  "evidence": [
+   {
+    "source_id": "yt.3DijExIkark",
+    "locator": "00:48",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "on-chain stuff can be can be somewhat manipulated",
+    "at_s": 48
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "on-chain",
+   "caveat"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.onchain-revisions",
+  "asset": "BTC",
+  "category": "onchain",
+  "class": "documented_fact",
+  "text": "On-chain datapoints are revised after release (block confirmations, non-monotonic block timestamps, late data, new address labels, refined methods); BTC data converges in about 2 hours but can change later.",
+  "explanation": "Backtests must use point-in-time (as-first-published) values, or they use information nobody had.",
+  "evidence": [
+   {
+    "source_id": "src.glassnode-finalization",
+    "locator": "Datapoint Finalization",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The latest released datapoint can be subject to change."
+   },
+   {
+    "source_id": "src.glassnode-finalization",
+    "locator": "caveat",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "metric values may change even beyond the timescales discussed above"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "revisions",
+   "point in time"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.open-interest-definition",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "Open interest counts open contracts: it rises when new positions open and falls when they close or are liquidated; rising open interest is not bullish by itself (every long has a short).",
+  "explanation": "Price up with OI down means positions closing; price up with OI up means new leverage on both sides.",
+  "evidence": [
+   {
+    "source_id": "yt.aGTXZ3TJNjs",
+    "locator": "01:27",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "It increases when new money enters, new long and short positions opening up. It decreases when positions close.",
+    "at_s": 87
+   },
+   {
+    "source_id": "yt.aGTXZ3TJNjs",
+    "locator": "03:27",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "they assume rising open interest always means bullish momentum, and it doesn't",
+    "at_s": 207
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "open interest"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.operational-risk-venues",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "empirical_observation",
+  "text": "Venues and pipelines fail under stress: BitMEX reported DDoS attacks during the March 2020 crash, and this project's desk lost 18.5 hours of data when its database host's disk filled (23 Nov 2026) and switched itself off after a fill landed past its own stop (28 Nov 2026).",
+  "explanation": "Plan for outages, stale data and refused orders, not only for price risk.",
+  "evidence": [
+   {
+    "source_id": "src.bitmex-ddos-2020",
+    "locator": "announcement (search summary)",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "summary",
+    "excerpt": "two DDoS attacks at 02:16 UTC and 12:56 UTC, 13 March 2020"
+   },
+   {
+    "source_id": "src.internal-bitcoin-desk-review",
+    "locator": "desk event, 28 Nov 2026",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "TH-06 BTCUSD: its stop or target was refused"
+   },
+   {
+    "source_id": "src.internal-box-disk-full",
+    "locator": "incident note",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "exited with code 14 and did not come back for about 18.5 h"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "operational risk",
+   "outages"
+  ],
+  "review": {
+   "status": "needs_check",
+   "verified_at": "2026-11-28",
+   "by": "researcher: part of the evidence was seen only in search results"
+  }
+ },
+ {
+  "id": "clm.option-delta",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "An option's delta is its expected price change for a $1 rise in the underlying: calls 0 to 1, puts 0 to -1, at-the-money about +/-0.5, and a seller's delta is the opposite of the buyer's.",
+  "explanation": "Futures and spot are delta-one; options let exposure change with price.",
+  "evidence": [
+   {
+    "source_id": "yt.Q57JUq0O1bk",
+    "locator": "03:41",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "at the money puts having delta of roughly minus 0.5",
+    "at_s": 221
+   },
+   {
+    "source_id": "yt.Q57JUq0O1bk",
+    "locator": "06:43",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "an options delta tells you how much the option price is expected to change if the underlying asset price increases by one dollar",
+    "at_s": 403
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "options",
+   "greeks"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.orb-crypto-disputed",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "disputed",
+  "text": "Opening-range breakouts are taught as a core edge for in-play stocks; on crypto (no opening bell) session-anchored ranges were mostly gross-positive but rarely net-positive in this project's pre-registered test.",
+  "explanation": "The stock ORB story depends on an opening auction and news catalysts that BTC lacks.",
+  "evidence": [
+   {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "02:09",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "this strategy absolutely must be applied to in-play stocks only",
+    "at_s": 129
+   },
+   {
+    "source_id": "yt.t_y7c4xsBlM",
+    "locator": "15:26",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "jo hamaaraa nekst kaindal koee bhee kaindal usake oopar klojing degee to ham baay karane kee pojeeshan lenge",
+    "at_s": 926
+   },
+   {
+    "source_id": "src.internal-session-lab",
+    "locator": "research note, result",
+    "stance": "contradicts",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "ORB 481/648 gross-positive but 66 net-positive"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "timeframe": "intraday"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "orb",
+   "sessions",
+   "disputed"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.order-flow-common-component",
+  "asset": "BTC",
+  "category": "order_flow",
+  "class": "empirical_observation",
+  "text": "Across exchanges, the common component of signed order flow explained about 80% of bitcoin returns (2017-18).",
+  "explanation": "Price moves where aggressive net flow goes - across venues, not on one book alone.",
+  "evidence": [
+   {
+    "source_id": "src.makarov-schoar",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The common component explains 80% of bitcoin returns."
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "period": "2017-2018"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "order flow",
+   "price discovery"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.ownership-chain-of-signatures",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "A bitcoin is defined by a chain of digital signatures: each owner transfers it by signing a hash of the previous transaction and the next owner's public key.",
+  "explanation": "Ownership is not an account balance kept by a bank: whoever can produce a valid signature controls the coins.",
+  "evidence": [
+   {
+    "source_id": "src.bitcoin-whitepaper",
+    "locator": "§2 Transactions, p.2",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "We define an electronic coin as a chain of digital signatures."
+   },
+   {
+    "source_id": "yt.bBC-nXj3Ng4",
+    "locator": "09:53",
+    "stance": "supports",
+    "authority": "tertiary",
+    "extraction": "close_paraphrase",
+    "excerpt": "The history of transactions is the currency.",
+    "at_s": 593
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "signatures",
+   "ownership"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "independence": "the video explains the paper's design; not independent"
+ },
+ {
+  "id": "clm.perp-deviations-larger",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "empirical_observation",
+  "text": "Perpetual prices in crypto deviate from their no-arbitrage values more than in traditional currency markets, and an implied arbitrage strategy earned high Sharpe ratios (before retail-scale costs).",
+  "explanation": "Funding arbitrage exists in research; costs, margin and venue risk decide whether a small account keeps any of it.",
+  "evidence": [
+   {
+    "source_id": "src.he-manela-perps",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "deviations from these prices in crypto are larger than in traditional currency markets"
+   },
+   {
+    "source_id": "src.he-manela-perps",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "An implied arbitrage strategy yields high Sharpe ratios."
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "perpetual",
+   "arbitrage"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.perpetual-no-expiry-funding",
+  "asset": "BTC",
+  "category": "market_structure",
+  "class": "documented_fact",
+  "text": "Perpetual futures never expire; a periodic funding payment between longs and shorts keeps their price near the spot index instead of an expiry.",
+  "explanation": "This is why a perpetual can be held indefinitely and why holding one costs (or earns) funding.",
+  "evidence": [
+   {
+    "source_id": "src.he-manela-perps",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "long investors periodically pay shorts a funding rate proportional to this difference"
+   },
+   {
+    "source_id": "src.delta-funding-article",
+    "locator": "article",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Funding is the primary mechanism which tethers price of a perpetual contract to spot."
+   },
+   {
+    "source_id": "yt.NFMqEgKpigM",
+    "locator": "02:17",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "The funding rate is a periodic payment between long positions and short positions.",
+    "at_s": 137
+   },
+   {
+    "source_id": "yt.yvHa_VQkLvY",
+    "locator": "02:13",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "encourage the price of the perpetual futures contract to stay near the underlying spot price",
+    "at_s": 133
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "perpetual",
+   "funding"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.perps-dominate-volume",
+  "asset": "BTC",
+  "category": "market_structure",
+  "class": "empirical_observation",
+  "text": "Perpetuals carry most crypto derivatives turnover: CoinGecko showed about $126B of daily perpetual volume against $5B for dated futures (mid-2022); a16z says the top 10 centralised exchanges processed over $86 trillion of volume in 2025.",
+  "explanation": "Most price discovery in BTC derivatives happens on perpetuals, whose funding and liquidations shape short-term moves.",
+  "evidence": [
+   {
+    "source_id": "yt.5vW7hX6k5ho",
+    "locator": "06:31",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "the 24 hour volume of perpetuals was over $126 billion compared to Futures’ $5billion",
+    "at_s": 391
+   },
+   {
+    "source_id": "yt.NFMqEgKpigM",
+    "locator": "00:06",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "The top ... 10 centralized exchanges alone processed over $86 trillion in trading volume",
+    "at_s": 6
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "single-date or annual figures from parties with an interest (a data aggregator, an investor); reported volumes include wash trading on some venues"
+  ],
+  "tags": [
+   "perpetual",
+   "volume"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "independence": "two interested sources, different dates"
+ },
+ {
+  "id": "clm.profit-claims-not-evidence",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "interpretation",
+  "text": "Leaderboards, copy-trading rankings, 'verified profits' and promised certainty are not evidence that a method works: they show survivors, not the method's distribution of outcomes.",
+  "explanation": "The page records such claims as creator claims and their sponsorships, never as results.",
+  "evidence": [
+   {
+    "source_id": "yt.LH_0SxIoz8Y",
+    "locator": "09:47",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "aapakaa shot maar maar ke skailping se paisaa banegaa hee banegaa",
+    "at_s": 587
+   },
+   {
+    "source_id": "yt.QmPUp9ISuDw",
+    "locator": "00:05",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "over a hundred million dollars in trading profits",
+    "at_s": 5
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "survivorship",
+   "marketing"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.realized-cap-definition",
+  "asset": "BTC",
+  "category": "onchain",
+  "class": "documented_fact",
+  "text": "Realised capitalisation values each coin at the price when it last moved (equivalently, cumulative realised profits minus losses); long-dormant coins carry a realised value near zero.",
+  "explanation": "It approximates the market's aggregate cost basis - with caveats about lost coins and exchange-internal moves.",
+  "evidence": [
+   {
+    "source_id": "src.glassnode-realized-cap",
+    "locator": "article",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "computed from the Pricestamps assigned to each coin at the time when it last transacted"
+   },
+   {
+    "source_id": "src.glassnode-realized-cap",
+    "locator": "article",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "early miner and Satoshi coins have a realized value of $0"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "realized cap",
+   "on-chain"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.repainting-lookahead",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "documented_fact",
+  "text": "A script that reads a higher timeframe with look-ahead on and no offset gets future data on historical bars ('dangerously misleading'); only confirmed bars avoid it.",
+  "explanation": "Backtests that use the still-forming higher-timeframe bar look better than anything tradable.",
+  "evidence": [
+   {
+    "source_id": "src.tradingview-repainting",
+    "locator": "Future leak with request.security()",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "will return data from the future on historical bars, which is dangerously misleading"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "repainting",
+   "look-ahead"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.reward-12-5-outdated",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "outdated",
+  "text": "'The block reward is 12.5 BTC' - true from July 2016 to May 2020 - is out of date: it is 3.125 BTC since April 2024.",
+  "explanation": "Older explainers keep circulating; their numbers need dating before use.",
+  "evidence": [
+   {
+    "source_id": "yt.bBC-nXj3Ng4",
+    "locator": "22:56",
+    "stance": "context",
+    "authority": "tertiary",
+    "extraction": "verbatim",
+    "excerpt": "right now, the reward is 12.5 Bitcoin per block",
+    "at_s": 1376
+   },
+   {
+    "source_id": "src.bitcoin-wiki-controlled-supply",
+    "locator": "Projected Bitcoins Short Term",
+    "stance": "contradicts",
+    "authority": "secondary",
+    "extraction": "close_paraphrase",
+    "excerpt": "Block 840,000 (2024-04-20): reward 3.125 BTC"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "outdated",
+   "halving"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.selection-bias-desk",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "empirical_observation",
+  "text": "Strategies picked for good recent paper records regressed: the 32 picked BTC/ETH strategies made +141.5R on paper before their picks and -59.4R after, and their real copies followed the paper (paper -39.4R vs real -34.1R on the same 207 trades).",
+  "explanation": "Picking on a short good run selects luck; the after-pick record is the honest one.",
+  "evidence": [
+   {
+    "source_id": "src.internal-bitcoin-desk-review",
+    "locator": "analysis output (coverage)",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "1 before its pick n 308 won 51% R +141.5 (+0.459/trade)"
+   },
+   {
+    "source_id": "src.internal-bitcoin-desk-review",
+    "locator": "analysis output (coverage)",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "2 after its pick, copied (real closed) n 198 won 27% R -54.5 (-0.275/trade)"
+   },
+   {
+    "source_id": "src.internal-bitcoin-desk-review",
+    "locator": "analysis output (same trades)",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "SAME TRADES, in paper R: paper net -39.4R real net -34.1R gap +5.3R"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India",
+   "period": "Nov 2026"
+  },
+  "assumptions": [
+   "'after' adds the four after-pick rows of the coverage output: copied -54.5R, no real row +2.3R, closed on paper before it could be copied +4.7R, skipped under the old rules -11.9R"
+  ],
+  "limitations": [],
+  "tags": [
+   "selection bias",
+   "regression to the mean"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.size-from-stop",
+  "asset": "BTC",
+  "category": "risk_process",
+  "class": "documented_fact",
+  "text": "Position size = the amount at risk / the stop distance; leverage changes only the margin blocked, not the risk.",
+  "explanation": "Risk is set by size and stop, never by the leverage slider.",
+  "evidence": [
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "09:47",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "pojeeshan saaij iज़ ikval too risk divaaided baay stop los distens",
+    "at_s": 587
+   },
+   {
+    "source_id": "yt._Y6f7m0cQvk",
+    "locator": "10:24",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "levarej sirph yah disaaid karataa hai ki kitanaa maarjin blok hogaa",
+    "at_s": 624
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "sizing",
+   "leverage"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.spot-etf-approval",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "documented_fact",
+  "text": "The SEC approved the listing and trading of spot bitcoin ETP shares on 10 Jan 2024, after the D.C. Circuit's Grayscale ruling, stating it did not approve or endorse bitcoin.",
+  "explanation": "A dated event inside Delta's data period (a case study).",
+  "evidence": [
+   {
+    "source_id": "src.sec-spot-etp-statement",
+    "locator": "statement",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Today, the Commission approved the listing and trading of a number of spot bitcoin exchange-traded product (ETP) shares."
+   },
+   {
+    "source_id": "yt.u7OmaxXsaBc",
+    "locator": "01:30",
+    "stance": "context",
+    "authority": "tertiary",
+    "extraction": "verbatim",
+    "excerpt": "The first breakthrough came in 2021 with futures-based crypto ETFs.",
+    "at_s": 90
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "etf",
+   "sec"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.sth-realized-price",
+  "asset": "BTC",
+  "category": "onchain",
+  "class": "documented_fact",
+  "text": "The short-term-holder realised price is the average acquisition price of that cohort; the cohort's MVRV shows its unrealised profit or loss.",
+  "explanation": "A vendor-defined cohort metric; the cohort cut-off is the vendor's choice.",
+  "evidence": [
+   {
+    "source_id": "yt.GgDLdZPAX8I",
+    "locator": "00:45",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "this pink line here represents their realized price so their average acquisition price",
+    "at_s": 45
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "Glassnode's definition and entity clustering; not available here without a paid key"
+  ],
+  "tags": [
+   "realized price",
+   "cohorts"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.stop-limit-protection-gap",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "interpretation",
+  "text": "Protecting a short option position with stop-limit orders that buy far out-of-the-money options only on a big move is a conditional hedge: in a gap the stop-limit can trigger without filling, leaving the position unprotected.",
+  "explanation": "On this project's desk a late market order filled beyond its own stop (the TH-06 trade, 28 Nov 2026).",
+  "evidence": [
+   {
+    "source_id": "yt.OnsOQ5MtuSo",
+    "locator": "17:22",
+    "stance": "context",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "trigar ho jaaegaa, baay ho jaaegaa. to stradal kaa los protekt ho jaaegaa",
+    "at_s": 1042
+   },
+   {
+    "source_id": "src.internal-bitcoin-desk-review",
+    "locator": "desk event, 28 Nov 2026",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "the stop 60163.25 is on the wrong side of the fill 60159.0"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "options",
+   "stop-limit",
+   "gap risk"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.supertrend-timeframe",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "empirical_observation",
+  "text": "A Supertrend stop-and-reverse on Delta's own BTC data made about +5,000 points on 4-hour bars (few trades) and lost about 16,000 points over 469 trades on 30-minute bars - before fees.",
+  "explanation": "The same rule can flip from gain to loss with the timeframe; faster timeframes add trades and therefore costs.",
+  "evidence": [
+   {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "13:22",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "after taking nearly 469 trades you have entered with a negative of 16,000 points",
+    "at_s": 802
+   },
+   {
+    "source_id": "yt.JJ4xlhsj2b4",
+    "locator": "10:59",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "the data in delta is from December of 2023",
+    "at_s": 659
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India data",
+   "period": "2024-2025",
+   "timeframe": "4h vs 30m"
+  },
+  "assumptions": [],
+  "limitations": [
+   "one creator's test, P&L in points without fees or slippage",
+   "parameters in the linked code, not read"
+  ],
+  "tags": [
+   "supertrend",
+   "timeframe",
+   "backtest"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.supply-cap",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "Total issuance converges to 20,999,999.9769 BTC - just under 21 million - with the last fractions issued around 2140.",
+  "explanation": "The cap follows from the halving schedule and integer satoshi rounding, not from a separate rule.",
+  "evidence": [
+   {
+    "source_id": "src.bitcoin-wiki-controlled-supply",
+    "locator": "Projected Bitcoins Long Term",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "total 20,999,999.9769 BTC"
+   },
+   {
+    "source_id": "yt.Ye9ckbN_lqc",
+    "locator": "00:50",
+    "stance": "supports",
+    "authority": "tertiary",
+    "extraction": "verbatim",
+    "excerpt": "the total supply of Bitcoin is capped at 21 million coins",
+    "at_s": 50
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the 2140 date is a projection that depends on block times"
+  ],
+  "tags": [
+   "21 million",
+   "supply"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.terra-collapse",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "documented_fact",
+  "text": "The algorithmic stablecoin UST de-pegged from the dollar in May 2022 and its sister tokens fell close to zero; the SEC later charged Terraform and Do Kwon with fraud (Feb 2023).",
+  "explanation": "A contagion case: crypto-wide deleveraging followed.",
+  "evidence": [
+   {
+    "source_id": "src.sec-terraform",
+    "locator": "release",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "UST depegged from the U.S. dollar"
+   },
+   {
+    "source_id": "src.sec-terraform",
+    "locator": "release",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "plummeted to close to zero"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the release states allegations"
+  ],
+  "tags": [
+   "stablecoin",
+   "terra",
+   "contagion"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.three-prices",
+  "asset": "BTC",
+  "category": "market_structure",
+  "class": "documented_fact",
+  "text": "Delta uses three prices: the last traded price, the mark (fair) price used for liquidations and funding, and the spot index (.DEXBTUSD), an average of prices on several exchanges; stop orders can trigger on mark, last traded or spot index.",
+  "explanation": "A wick on Delta's last price may not touch the mark price: which one a stop or liquidation uses changes outcomes.",
+  "evidence": [
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Symbology",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "MARK: Contract_Symbol (MARK:BTCUSD)"
+   },
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Symbology",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "and are computed by averaging prices from multiple exchanges."
+   },
+   {
+    "source_id": "src.delta-api-docs",
+    "locator": "Orders > Place Order",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "stop_trigger_method: mark_price, last_traded_price, spot_price"
+   },
+   {
+    "source_id": "src.delta-userguide-liquidation",
+    "locator": "Liquidation",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "A position goes into liquidation when Mark Price reaches the Liquidation Price of the position."
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.funding_method",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "mark_price"
+   },
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.spot_index.symbol",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": ".DEXBTUSD"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the index's constituent exchanges were not listed in the metadata read"
+  ],
+  "tags": [
+   "mark price",
+   "index price",
+   "triggers"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.time-series-momentum-weekly",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "empirical_observation",
+  "text": "In the 2011-2018 sample, cryptocurrency returns showed strong time-series momentum and were predicted by investor-attention proxies, with no exposure to most stock, currency or commodity factors.",
+  "explanation": "Momentum was found at weekly horizons in an early market; it is not evidence for intraday rules.",
+  "evidence": [
+   {
+    "source_id": "src.liu-tsyvinski",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "there is a strong time-series momentum effect"
+   },
+   {
+    "source_id": "src.liu-tsyvinski",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "proxies for investor attention strongly forecast cryptocurrency returns"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "period": "2011-2018",
+   "timeframe": "weekly"
+  },
+  "assumptions": [],
+  "limitations": [
+   "pre-ETF, pre-institutional sample; later correlation with equities rose (clm.btc-equity-correlation-rose)"
+  ],
+  "tags": [
+   "momentum",
+   "factors"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.usd-settled-contract",
+  "asset": "BTC",
+  "category": "market_structure",
+  "class": "disputed",
+  "text": "Delta India's BTCUSD perpetual is quoted, settled and margined in US dollars by its live metadata; the venue's contract page - whose numbers did not render for the reader and whose table names no product - shows INR as the 'Margin & Effective Settlement Currency'.",
+  "explanation": "The live metadata (USD) is what the API and the desks use; the INR label may be a display currency on the page.",
+  "evidence": [
+   {
+    "source_id": "src.delta-products-api",
+    "locator": "result.description",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Bitcoin Perpetual futures, quoted, settled & margined in US Dollar"
+   },
+   {
+    "source_id": "src.delta-contracts-page",
+    "locator": "contract fields (table not labelled with a product)",
+    "stance": "contradicts",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Margin & Effective Settlement Currency: INR"
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "venue": "Delta India"
+  },
+  "assumptions": [],
+  "limitations": [
+   "the contracts page did not load its values for an automated reader"
+  ],
+  "tags": [
+   "settlement",
+   "usd",
+   "inr"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.usdc-depeg-2023",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "empirical_observation",
+  "text": "In March 2023 Circle could not withdraw $3.3 billion (about 8%) of USDC's reserves from the failed Silicon Valley Bank; at its trough USDC traded at 86 cents to the dollar, and its price fully recovered once Circle began processing redemptions on Monday 13 March.",
+  "explanation": "Stablecoins carry bank and reserve risk; a de-peg moves every price quoted in that stablecoin.",
+  "evidence": [
+   {
+    "source_id": "src.fed-svb-stablecoins",
+    "locator": "note",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "At its trough, USDC traded at 86 cents to the dollar."
+   },
+   {
+    "source_id": "src.fed-svb-stablecoins",
+    "locator": "note",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Circle announced that it was unable to withdraw $3.3 billion of USDC reserves from SVB"
+   },
+   {
+    "source_id": "src.fed-svb-stablecoins",
+    "locator": "note",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "fully recovered once Circle began processing redemptions on Monday, March 13."
+   },
+   {
+    "source_id": "src.news-usdc-svb",
+    "locator": "press release",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "The $3.3B USDC reserve deposit held at Silicon Valley Bank, about 8% of the USDC total reserve"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC",
+   "period": "10-13 Mar 2023"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "stablecoin",
+   "usdc",
+   "de-peg"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.utxo-model",
+  "asset": "BTC",
+  "category": "foundations",
+  "class": "documented_fact",
+  "text": "A balance is a set of unspent transaction outputs (UTXOs); an output is spent in full, with any surplus returned as change.",
+  "explanation": "Nine 0.1 BTC deposits are nine coins, not one: spending them costs more in fees and links them.",
+  "evidence": [
+   {
+    "source_id": "src.bitcoin-devguide-transactions",
+    "locator": "The Parts Of A Transaction",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Each output then waits as an Unspent Transaction Output (UTXO) until a later input spends it."
+   },
+   {
+    "source_id": "src.bitcoin-devguide-transactions",
+    "locator": "Transaction Fees And Change",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "Change outputs are regular outputs which spend the surplus satoshis from the UTXOs back to the spender."
+   },
+   {
+    "source_id": "yt.0_5wb5agLqE",
+    "locator": "02:26",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "there's a fundamental difference between depositing 0.9 Bitcoin into your wallet in one transaction and depositing 0.1 Bitcoin into your wallet nine times",
+    "at_s": 146
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "utxo",
+   "change"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.visible-book-not-intent",
+  "asset": "BTC",
+  "category": "order_flow",
+  "class": "documented_fact",
+  "text": "Visible orders do not prove an intent to trade: spoofing - bidding or offering with the intent to cancel before execution - is a recognised and prohibited practice in US futures markets.",
+  "explanation": "A large resting order on a heatmap can be pulled; order-book observations are evidence of what was shown, not of intent.",
+  "evidence": [
+   {
+    "source_id": "src.cftc-spoofing-guidance",
+    "locator": "interpretive guidance",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "bidding or offering with the intent to cancel the bid or offer before execution"
+   },
+   {
+    "source_id": "src.cftc-spoofing-guidance",
+    "locator": "interpretive guidance",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "requiring a market participant to act with some degree of intent, or scienter, beyond recklessness"
+   }
+  ],
+  "strength": "strong",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [
+   "crypto venues outside CFTC jurisdiction police it by their own rules, or not"
+  ],
+  "tags": [
+   "spoofing",
+   "order book"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.vol-trades-path-dependent",
+  "asset": "BTC",
+  "category": "derivatives",
+  "class": "documented_fact",
+  "text": "The profit of an options volatility trade depends on the path of the underlying, not only on where it ends (gamma and theta effects), and volatility-index futures often carry a high cost for the 'obvious' trade.",
+  "explanation": "Selling or buying volatility is not a bet on one number.",
+  "evidence": [
+   {
+    "source_id": "yt.4LMvh-ZhrL8",
+    "locator": "01:53",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "the profitability of a volatility trade will be dependent on the path of the underlying price",
+    "at_s": 113
+   },
+   {
+    "source_id": "yt.4LMvh-ZhrL8",
+    "locator": "09:53",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "the obvious trade has a high carry-cost associated with it",
+    "at_s": 593
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "options",
+   "volatility"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.volatility-clustering",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "class": "empirical_observation",
+  "text": "Bitcoin's volatility clusters: calm and turbulent periods persist, and GARCH-type models with both a short-run and a long-run variance component fit its returns better than simple ones.",
+  "explanation": "Recent volatility is informative about near-future volatility (not about direction); this page measures it on Delta's data.",
+  "evidence": [
+   {
+    "source_id": "src.katsiampa-garch",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "It is found that the best model is the AR-CGARCH model,"
+   },
+   {
+    "source_id": "src.katsiampa-garch",
+    "locator": "abstract",
+    "stance": "supports",
+    "authority": "primary",
+    "extraction": "verbatim",
+    "excerpt": "highlighting the significance of including both a short-run and a long-run component of the conditional variance."
+   }
+  ],
+  "strength": "moderate",
+  "scope": {
+   "asset": "BTC",
+   "period": "to 2016 (paper)"
+  },
+  "assumptions": [],
+  "limitations": [
+   "read through the abstract; one model comparison on an early sample, with Gaussian errors"
+  ],
+  "tags": [
+   "volatility",
+   "clustering"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.vwap-confluence",
+  "asset": "BTC",
+  "category": "technical_analysis",
+  "class": "creator_claim",
+  "text": "VWAP is said to work as a trend filter and a level where large traders execute, used only with other levels.",
+  "explanation": "The institutional-execution story is plausible for equities; for a 24/7 perpetual the session anchor is a choice.",
+  "evidence": [
+   {
+    "source_id": "yt.SeqVUNanFeY",
+    "locator": "00:42",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "typical price by volume and then dividing it by the total volume",
+    "at_s": 42
+   },
+   {
+    "source_id": "yt.SeqVUNanFeY",
+    "locator": "02:54",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "it should not be used just by itself",
+    "at_s": 174
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "vwap"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "clm.wait-after-release",
+  "asset": "BTC",
+  "category": "macro",
+  "class": "creator_claim",
+  "text": "'Do not trade the release itself; wait 15-30 minutes after FOMC/CPI/PPI before taking a setup' (a trading educator).",
+  "explanation": "A plausible execution rule (spreads widen at releases); not tested here.",
+  "evidence": [
+   {
+    "source_id": "yt.4EoGjX5FrNg",
+    "locator": "04:14",
+    "stance": "supports",
+    "authority": "secondary",
+    "extraction": "verbatim",
+    "excerpt": "I watch for the first 15 to 30 minutes",
+    "at_s": 254
+   }
+  ],
+  "strength": "weak",
+  "scope": {
+   "asset": "BTC"
+  },
+  "assumptions": [],
+  "limitations": [],
+  "tags": [
+   "event risk",
+   "execution"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ }
+]

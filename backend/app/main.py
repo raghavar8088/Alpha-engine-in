@@ -1200,6 +1200,14 @@ app.include_router(diagnostics.router)
 app.include_router(intraday_data.router)
 app.include_router(intraday_ops.router)
 app.include_router(selection.router)
+# World Market Info (BTC research and knowledge, 28 Nov 2026; /api/wmi, a child of Delta Exchange Live Trading):
+# research only - it reads its own database (FACTORY_MONGO_URL), fetches nothing inside a request (its worker runs in
+# its own container) and imports no trading code. A failure here must not stop the app.
+try:
+    from app.api.routes.world_market import router as world_market_router
+    app.include_router(world_market_router)
+except Exception:  # noqa: BLE001
+    logger.exception("could not load the World Market Info router")
 
 if settings.enable_live_trading:
     app.include_router(live.router)

@@ -1,0 +1,552 @@
+[
+ {
+  "id": "evt.carry-unwind-2024",
+  "asset": "BTC",
+  "title": "Cross-market deleveraging; BTC's hourly low on Delta",
+  "kind": "shock",
+  "at": "2024-08-05",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.bis-aug-2024",
+   "src.delta-market-data-api"
+  ],
+  "tags": [
+   "deleveraging"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.cpi-2026-11-10",
+  "asset": "BTC",
+  "title": "US CPI for October 2026",
+  "kind": "cpi",
+  "at": "2026-11-10",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.bls-cpi-schedule"
+  ],
+  "tags": [
+   "cpi",
+   "inflation"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "time_local": "08:30 America/New_York",
+  "notes": "19:00 IST (US winter time)"
+ },
+ {
+  "id": "evt.cpi-2026-12-10",
+  "asset": "BTC",
+  "title": "US CPI for November 2026",
+  "kind": "cpi",
+  "at": "2026-12-10",
+  "status": "scheduled",
+  "importance": "high",
+  "source_ids": [
+   "src.bls-cpi-schedule"
+  ],
+  "tags": [
+   "cpi",
+   "inflation"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "time_local": "08:30 America/New_York",
+  "notes": "19:00 IST (US winter time)"
+ },
+ {
+  "id": "evt.delta-btcusd-listing",
+  "asset": "BTC",
+  "title": "Delta India lists the BTCUSD perpetual",
+  "kind": "venue",
+  "at": "2023-12-18",
+  "status": "past",
+  "importance": "medium",
+  "source_ids": [
+   "src.delta-products-api"
+  ],
+  "tags": [
+   "delta"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "launch_time 2023-12-18T13:10:39Z; the book stayed nearly empty until March 2024"
+ },
+ {
+  "id": "evt.delta-liquidity-start",
+  "asset": "BTC",
+  "title": "Delta BTCUSD's first of 30 straight days with 100,000+ contracts",
+  "kind": "data",
+  "at": "2024-03-23",
+  "status": "past",
+  "importance": "low",
+  "source_ids": [
+   "src.delta-market-data-api"
+  ],
+  "tags": [
+   "delta",
+   "data quality"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the start of this module's analyses (quality.py)"
+ },
+ {
+  "id": "evt.fomc-2026-01-28",
+  "asset": "BTC",
+  "title": "FOMC meeting ends",
+  "kind": "fomc",
+  "at": "2026-01-28",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-fomc-calendar"
+  ],
+  "tags": [
+   "fomc",
+   "rates"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the decision's content is learned at its release; dates stay tentative until confirmed at the preceding meeting"
+ },
+ {
+  "id": "evt.fomc-2026-03-18",
+  "asset": "BTC",
+  "title": "FOMC meeting ends (with a Summary of Economic Projections)",
+  "kind": "fomc",
+  "at": "2026-03-18",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-fomc-calendar"
+  ],
+  "tags": [
+   "fomc",
+   "rates"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the decision's content is learned at its release; dates stay tentative until confirmed at the preceding meeting"
+ },
+ {
+  "id": "evt.fomc-2026-04-29",
+  "asset": "BTC",
+  "title": "FOMC meeting ends",
+  "kind": "fomc",
+  "at": "2026-04-29",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-fomc-calendar"
+  ],
+  "tags": [
+   "fomc",
+   "rates"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the decision's content is learned at its release; dates stay tentative until confirmed at the preceding meeting"
+ },
+ {
+  "id": "evt.fomc-2026-06-17",
+  "asset": "BTC",
+  "title": "FOMC meeting ends (with a Summary of Economic Projections)",
+  "kind": "fomc",
+  "at": "2026-06-17",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-fomc-calendar"
+  ],
+  "tags": [
+   "fomc",
+   "rates"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the decision's content is learned at its release; dates stay tentative until confirmed at the preceding meeting"
+ },
+ {
+  "id": "evt.fomc-2026-07-29",
+  "asset": "BTC",
+  "title": "FOMC meeting ends",
+  "kind": "fomc",
+  "at": "2026-07-29",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-fomc-calendar"
+  ],
+  "tags": [
+   "fomc",
+   "rates"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the decision's content is learned at its release; dates stay tentative until confirmed at the preceding meeting"
+ },
+ {
+  "id": "evt.fomc-2026-09-16",
+  "asset": "BTC",
+  "title": "FOMC meeting ends (with a Summary of Economic Projections)",
+  "kind": "fomc",
+  "at": "2026-09-16",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-fomc-calendar"
+  ],
+  "tags": [
+   "fomc",
+   "rates"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the decision's content is learned at its release; dates stay tentative until confirmed at the preceding meeting"
+ },
+ {
+  "id": "evt.fomc-2026-10-28",
+  "asset": "BTC",
+  "title": "FOMC meeting ends",
+  "kind": "fomc",
+  "at": "2026-10-28",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-fomc-calendar"
+  ],
+  "tags": [
+   "fomc",
+   "rates"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the decision's content is learned at its release; dates stay tentative until confirmed at the preceding meeting"
+ },
+ {
+  "id": "evt.fomc-2026-12-09",
+  "asset": "BTC",
+  "title": "FOMC meeting ends (with a Summary of Economic Projections)",
+  "kind": "fomc",
+  "at": "2026-12-09",
+  "status": "scheduled",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-fomc-calendar"
+  ],
+  "tags": [
+   "fomc",
+   "rates"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "the decision's content is learned at its release; dates stay tentative until confirmed at the preceding meeting"
+ },
+ {
+  "id": "evt.ftx-collapse",
+  "asset": "BTC",
+  "title": "FTX collapses",
+  "kind": "venue_failure",
+  "at": "2022-11",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.sec-ftx"
+  ],
+  "tags": [
+   "venue risk"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.halving-2012",
+  "asset": "BTC",
+  "title": "Halving at block 210,000 (subsidy 50 -> 25 BTC)",
+  "kind": "halving",
+  "at": "2012-11-28",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.bitcoin-wiki-controlled-supply"
+  ],
+  "tags": [
+   "halving"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.halving-2016",
+  "asset": "BTC",
+  "title": "Halving at block 420,000 (25 -> 12.5 BTC)",
+  "kind": "halving",
+  "at": "2016-07-09",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.bitcoin-wiki-controlled-supply"
+  ],
+  "tags": [
+   "halving"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.halving-2020",
+  "asset": "BTC",
+  "title": "Halving at block 630,000 (12.5 -> 6.25 BTC)",
+  "kind": "halving",
+  "at": "2020-05-11",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.bitcoin-wiki-controlled-supply"
+  ],
+  "tags": [
+   "halving"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.halving-2024",
+  "asset": "BTC",
+  "title": "Halving at block 840,000 (6.25 -> 3.125 BTC)",
+  "kind": "halving",
+  "at": "2024-04-20",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.bitcoin-wiki-controlled-supply"
+  ],
+  "tags": [
+   "halving"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.liquidations-2025-10",
+  "asset": "BTC",
+  "title": "Tariff announcement and the largest liquidation wave",
+  "kind": "shock",
+  "at": "2025-10-10",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.news-oct-2025-liquidations",
+   "src.delta-market-data-api"
+  ],
+  "tags": [
+   "liquidations"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.low-2026-11",
+  "asset": "BTC",
+  "title": "Lowest low since the 2025 record on Delta (55,129.0)",
+  "kind": "market",
+  "at": "2026-11-21",
+  "status": "past",
+  "importance": "medium",
+  "source_ids": [
+   "src.delta-market-data-api"
+  ],
+  "tags": [
+   "drawdown"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.record-high-2025",
+  "asset": "BTC",
+  "title": "BTC record above $125,000",
+  "kind": "market",
+  "at": "2025-10-05",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.news-oct-2025-ath"
+  ],
+  "tags": [
+   "record high"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  },
+  "notes": "Delta BTCUSD daily high 126,205.5 on 6 Oct"
+ },
+ {
+  "id": "evt.sec-ftx-charges",
+  "asset": "BTC",
+  "title": "SEC charges FTX's founder",
+  "kind": "regulatory",
+  "at": "2022-12-13",
+  "status": "past",
+  "importance": "medium",
+  "source_ids": [
+   "src.sec-ftx"
+  ],
+  "tags": [
+   "sec"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.sec-terraform-charges",
+  "asset": "BTC",
+  "title": "SEC charges Terraform Labs and its CEO",
+  "kind": "regulatory",
+  "at": "2023-02-16",
+  "status": "past",
+  "importance": "medium",
+  "source_ids": [
+   "src.sec-terraform"
+  ],
+  "tags": [
+   "sec"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.spot-etf-approval",
+  "asset": "BTC",
+  "title": "SEC approves spot bitcoin ETPs",
+  "kind": "regulatory",
+  "at": "2024-01-10",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.sec-spot-etp-statement"
+  ],
+  "tags": [
+   "etf",
+   "sec"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.terra-depeg",
+  "asset": "BTC",
+  "title": "UST loses its dollar peg",
+  "kind": "shock",
+  "at": "2022-05",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.sec-terraform"
+  ],
+  "tags": [
+   "stablecoin"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "evt.usdc-svb",
+  "asset": "BTC",
+  "title": "USDC reserves stuck at Silicon Valley Bank; USDC trades down to 86 cents",
+  "kind": "shock",
+  "at": "2023-03-10",
+  "status": "past",
+  "importance": "high",
+  "source_ids": [
+   "src.fed-svb-stablecoins",
+   "src.news-usdc-svb"
+  ],
+  "tags": [
+   "stablecoin"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ }
+]

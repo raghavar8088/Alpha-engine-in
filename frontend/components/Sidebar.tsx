@@ -92,6 +92,23 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Child of Delta Exchange Live Trading (2026-11-28): World Market Info, a BTC research and knowledge platform
+        // (cited claims, videos, web sources, Delta India market data and descriptive analyses). Research only. Its
+        // route is /world-market-info, not under /delta-live, so its page never shows the real-money desk's switch.
+        // Never prefetched.
+        href: "/world-market-info",
+        label: "World Market Info",
+        child: true,
+        icon: (
+          <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18" />
+            <path d="M12 3a14 14 0 0 1 0 18" />
+            <path d="M12 3a14 14 0 0 0 0 18" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.

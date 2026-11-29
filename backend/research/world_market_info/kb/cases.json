@@ -1,0 +1,628 @@
+[
+ {
+  "id": "case.aug-2024-carry-unwind",
+  "asset": "BTC",
+  "category": "macro",
+  "title": "August 2024: a cross-market deleveraging",
+  "start": "2024-08-01",
+  "end": "2024-08-08",
+  "summary": "In early August 2024 leveraged positions in stocks and currencies were unwound, amplifying the reaction to weak US data. On Delta's BTCUSD the low came in one hour on 5 August, 24% below the 31 July close; within three days most of the fall was recovered.",
+  "timeline": [
+   {
+    "at": "2024-08",
+    "what": "leveraged positions in stocks and currencies, FX carry trades among them, are unwound, amplifying the reaction to weak US data; markets stabilise quickly (BIS)",
+    "source_ids": [
+     "src.bis-aug-2024"
+    ]
+   },
+   {
+    "at": "2024-07-31",
+    "what": "Delta BTCUSD daily close 64,634.0",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2024-08-05",
+    "what": "the 06:00 UTC hour reaches 48,980.0, 24.2% below the 31 July close; the day closes at 53,994.0",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2024-08-08",
+    "what": "daily close 61,695.5",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "the deleveraging as it happened across markets"
+  ],
+  "learned_after": [
+   "that markets stabilised within days",
+   "the BIS's account of the unwind (published 27 August)"
+  ],
+  "lessons": [
+   "a shock that starts outside crypto can reach BTC through the same deleveraging",
+   "the worst of the fall came within hours: daily closes understate intraday risk"
+  ],
+  "limits": [
+   "the BIS bulletin does not mention bitcoin: the link here is timing, not a measured cause",
+   "one venue's prices"
+  ],
+  "source_ids": [
+   "src.bis-aug-2024",
+   "src.delta-market-data-api"
+  ],
+  "claim_ids": [
+   "clm.aug-2024-deleveraging",
+   "clm.btc-equity-correlation-rose"
+  ],
+  "delta_window": {
+   "available": true,
+   "series": "BTCUSD (1d, 1h)",
+   "note": "within the liquid period"
+  },
+  "tags": [
+   "carry trade",
+   "deleveraging",
+   "august 2024"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "case.decline-2025-2026",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "title": "October 2025 to November 2026: a fall of more than half",
+  "start": "2025-10-06",
+  "end": "2026-11-28",
+  "summary": "From its 6 October 2025 high, Delta's BTCUSD fell 53% on daily closes by 30 June 2026 and 56% on daily lows by 21 November 2026. The drawdown is still open.",
+  "timeline": [
+   {
+    "at": "2025-10-06",
+    "what": "Delta BTCUSD daily high 126,205.5 (close 124,628.0)",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2026-06-30",
+    "what": "lowest daily close since the high: 58,611.5 (-53.0%)",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2026-11",
+    "what": "one report puts US spot ETF net outflows at around $1.9 billion during the November sell-off",
+    "source_ids": [
+     "src.news-nov-2026-bear"
+    ]
+   },
+   {
+    "at": "2026-11-21",
+    "what": "lowest daily low since the high: 55,129.0 (-56.3%)",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "each day's price and drawdown",
+   "ETF flow reports as they were published"
+  ],
+  "learned_after": [
+   "where (or whether) the drawdown ends"
+  ],
+  "lessons": [
+   "drawdowns of more than half have happened before and happened again: position size has to survive them",
+   "close-based and wick-based measures give different depths and dates"
+  ],
+  "limits": [
+   "open: a later low would deepen it",
+   "news figures differ from the venue's (src.news-nov-2026-bear)"
+  ],
+  "source_ids": [
+   "src.news-nov-2026-bear",
+   "src.delta-market-data-api"
+  ],
+  "claim_ids": [
+   "clm.drawdown-2025-2026",
+   "clm.etf-outflows-nov-2026"
+  ],
+  "delta_window": {
+   "available": true,
+   "series": "BTCUSD (1d)",
+   "note": "within the liquid period"
+  },
+  "tags": [
+   "drawdown",
+   "bear market"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "case.ftx-nov-2022",
+  "asset": "BTC",
+  "category": "risk_process",
+  "title": "November 2022: the FTX collapse",
+  "start": "2022-11",
+  "end": "2022-12-13",
+  "summary": "A large venue failed; the SEC later alleged that customer funds had been diverted to an affiliated trading firm.",
+  "timeline": [
+   {
+    "at": "2022-11",
+    "what": "FTX collapses (the SEC's release refers to the collapse)",
+    "source_ids": [
+     "src.sec-ftx"
+    ]
+   },
+   {
+    "at": "2022-12-13",
+    "what": "the SEC charges FTX's founder, alleging customer funds were diverted to Alameda Research",
+    "source_ids": [
+     "src.sec-ftx"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "that withdrawals were failing (the collapse itself)"
+  ],
+  "learned_after": [
+   "the alleged diversion of customer funds, set out by the SEC in December 2022"
+  ],
+  "lessons": [
+   "a balance on a venue is a claim on that venue, separate from the trade's own risk",
+   "venue failure hits every position and balance on the venue at once"
+  ],
+  "limits": [
+   "no Delta data (before the venue's listing)",
+   "the release states allegations"
+  ],
+  "source_ids": [
+   "src.sec-ftx"
+  ],
+  "claim_ids": [
+   "clm.exchange-custody-counterparty"
+  ],
+  "delta_window": {
+   "available": false,
+   "note": "before Delta India listed BTCUSD (18 Dec 2023)"
+  },
+  "tags": [
+   "ftx",
+   "venue risk",
+   "custody"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "case.halving-apr-2024",
+  "asset": "BTC",
+  "category": "foundations",
+  "title": "April 2024: the fourth halving",
+  "start": "2024-04-20",
+  "end": "2024-05-20",
+  "summary": "Block 840,000 cut the subsidy to 3.125 BTC on 20 April 2024, a date known years ahead. On Delta's BTCUSD the 30 days before fell slightly and the 30 days after rose about 10%.",
+  "timeline": [
+   {
+    "at": "2024-04-20",
+    "what": "block 840,000: the block subsidy halves to 3.125 BTC",
+    "source_ids": [
+     "src.bitcoin-wiki-controlled-supply"
+    ]
+   },
+   {
+    "at": "2024-03-21",
+    "what": "Delta BTCUSD daily close 65,517.5 (thirty days before)",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2024-04-20",
+    "what": "daily close 64,941.5 (19 April: 63,826.0)",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2024-05-20",
+    "what": "daily close 71,495.5, thirty days after: +10.1% from the halving-day close",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "the halving date, within weeks, years in advance",
+   "the issuance cut it implied"
+  ],
+  "learned_after": [
+   "the price path after it, on this venue"
+  ],
+  "lessons": [
+   "a halving is a scheduled event: whatever it does to price must work through expectations of a known date",
+   "one halving falls inside Delta's data; the 30-day window is a choice that changes the answer"
+  ],
+  "limits": [
+   "one observation; earlier halvings predate the venue",
+   "Delta's book had only just become liquid (23 March 2024)"
+  ],
+  "source_ids": [
+   "src.bitcoin-wiki-controlled-supply",
+   "src.delta-market-data-api"
+  ],
+  "claim_ids": [
+   "clm.halving-history",
+   "clm.halving-price-argument"
+  ],
+  "delta_window": {
+   "available": true,
+   "series": "BTCUSD (1d)",
+   "note": "within the liquid period (from 23 Mar 2024)"
+  },
+  "tags": [
+   "halving",
+   "supply"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "case.march-2020-crash",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "title": "March 2020: the crash and a venue outage",
+  "start": "2020-03-12",
+  "end": "2020-03-13",
+  "summary": "During the March 2020 crash a major derivatives venue reported denial-of-service attacks at two moments of the sell-off. Delta India's BTCUSD did not exist yet, so nothing is measured here.",
+  "timeline": [
+   {
+    "at": "2020-03-13",
+    "what": "BitMEX reports two DDoS attacks, at 02:16 and 12:56 UTC (its own account, read through a search result)",
+    "source_ids": [
+     "src.bitmex-ddos-2020"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "that the venue was slow or unreachable, as traders experienced it"
+  ],
+  "learned_after": [
+   "the venue's root-cause account, published afterwards"
+  ],
+  "lessons": [
+   "venues can fail when moves are largest: a stop or hedge that lives on one venue may not work then",
+   "operational failure belongs in any test of a strategy that relies on stops or liquidation distance"
+  ],
+  "limits": [
+   "no Delta data (the venue listed BTCUSD in December 2023)",
+   "the venue's account was seen only through a search result; the crash's price path is not stated here from a verified source"
+  ],
+  "source_ids": [
+   "src.bitmex-ddos-2020"
+  ],
+  "claim_ids": [
+   "clm.march-2020-outage",
+   "clm.operational-risk-venues"
+  ],
+  "delta_window": {
+   "available": false,
+   "note": "before Delta India listed BTCUSD (18 Dec 2023)"
+  },
+  "tags": [
+   "march 2020",
+   "outage"
+  ],
+  "review": {
+   "status": "needs_check",
+   "verified_at": "2026-11-28",
+   "by": "researcher: part of the timeline rests on a search result"
+  }
+ },
+ {
+  "id": "case.oct-2025-record-and-crash",
+  "asset": "BTC",
+  "category": "price_behavior",
+  "title": "October 2025: a record high, then the largest liquidation wave",
+  "start": "2025-10-05",
+  "end": "2025-10-11",
+  "summary": "BTC set a record above $125,000 on 5 October 2025 (126,205.5 on Delta on 6 October). On 10 October, after a 100% tariff on Chinese imports was announced, forced closures across venues exceeded $19 billion by CoinGlass's tally; on Delta one hour fell 11%.",
+  "timeline": [
+   {
+    "at": "2025-10-05",
+    "what": "BTC sets a record above $125,000 early on Sunday (The Block)",
+    "source_ids": [
+     "src.news-oct-2025-ath"
+    ]
+   },
+   {
+    "at": "2025-10-06",
+    "what": "Delta BTCUSD daily high 126,205.5",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2025-10-10",
+    "what": "a 100% tariff on all Chinese imports is announced (CoinGecko's account)",
+    "source_ids": [
+     "src.news-oct-2025-liquidations"
+    ]
+   },
+   {
+    "at": "2025-10-10",
+    "what": "on Delta the 21:00 UTC hour falls from 114,221.5 to 101,684.5 (-11.0%) on the last price; the mark price touches 101,851.9",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2025-10-11",
+    "what": "CoinGecko, citing CoinGlass, reports forced closures above $19 billion and BTC at $104,782 by its figures",
+    "source_ids": [
+     "src.news-oct-2025-liquidations"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "the record high",
+   "the tariff announcement",
+   "the price fall as it happened"
+  ],
+  "learned_after": [
+   "the size of the liquidation wave (vendor tallies published afterwards)"
+  ],
+  "lessons": [
+   "a record high and a record liquidation wave came within days: crowded leverage is the setting, not a timer",
+   "venue and aggregator lows differ: 101,684.5 on Delta against $104,782 in CoinGecko's account",
+   "Delta's mark price fell almost as far as its last price, so the low was not only a thin-book wick"
+  ],
+  "limits": [
+   "Delta publishes no liquidation feed: forced closures on this venue cannot be counted",
+   "the announcement's exact time is not in a stored source"
+  ],
+  "source_ids": [
+   "src.news-oct-2025-ath",
+   "src.news-oct-2025-liquidations",
+   "src.delta-market-data-api"
+  ],
+  "claim_ids": [
+   "clm.liquidation-cascade-mechanism",
+   "clm.liquidation-totals-are-tallies",
+   "clm.no-liquidation-feed",
+   "clm.three-prices"
+  ],
+  "delta_window": {
+   "available": true,
+   "series": "BTCUSD and MARK:BTCUSD (1d, 1h)",
+   "note": "within the liquid period"
+  },
+  "tags": [
+   "record high",
+   "liquidations",
+   "october 2025"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "case.spot-etf-jan-2024",
+  "asset": "BTC",
+  "category": "macro",
+  "title": "January 2024: spot bitcoin ETFs approved",
+  "start": "2024-01-10",
+  "end": "2024-01-31",
+  "summary": "The SEC approved spot bitcoin ETPs on 10 January 2024. On Delta's mark price BTC made its 8-12 January high on 11 January and then fell about a fifth by 23 January. Delta's own BTCUSD book was still nearly empty, so its trade prices are not used.",
+  "timeline": [
+   {
+    "at": "2024-01-10",
+    "what": "the SEC approves the listing and trading of spot bitcoin ETP shares",
+    "source_ids": [
+     "src.sec-spot-etp-statement"
+    ]
+   },
+   {
+    "at": "2024-01-11",
+    "what": "Delta's mark price reaches 48,963.8, the high of 8-12 January",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   },
+   {
+    "at": "2024-01-23",
+    "what": "the mark price's lowest low from 11 to 31 January: 38,558.7, about 21% below the 11 January high",
+    "source_ids": [
+     "src.delta-market-data-api"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "the approval, announced on 10 January",
+   "BTC's price into the decision"
+  ],
+  "learned_after": [
+   "the fall of about a fifth over the following two weeks, on this measure"
+  ],
+  "lessons": [
+   "a scheduled, widely followed event can be followed by a fall; one case says nothing about the next",
+   "a newly listed contract's trade prices are not market prices: Delta's BTCUSD traded a median 0 contracts a day that month"
+  ],
+  "limits": [
+   "measured on the mark price, which follows Delta's spot index, not on trades on Delta",
+   "a single event, with no counterfactual"
+  ],
+  "source_ids": [
+   "src.sec-spot-etp-statement",
+   "src.delta-market-data-api"
+  ],
+  "claim_ids": [
+   "clm.spot-etf-approval",
+   "clm.delta-history-depth"
+  ],
+  "delta_window": {
+   "available": true,
+   "series": "MARK:BTCUSD (1d)",
+   "note": "trade candles exist but the book was nearly empty: single-price bars on 0-21 contracts"
+  },
+  "tags": [
+   "etf",
+   "sec",
+   "sell the news"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "case.terra-may-2022",
+  "asset": "BTC",
+  "category": "macro",
+  "title": "May 2022: the UST de-peg",
+  "start": "2022-05",
+  "end": "2023-02-16",
+  "summary": "The algorithmic stablecoin UST lost its dollar peg in May 2022 and its sister token fell close to zero; nine months later the SEC charged its issuer and CEO with fraud.",
+  "timeline": [
+   {
+    "at": "2022-05",
+    "what": "UST loses its dollar peg; its sister token falls close to zero (as the SEC's release describes)",
+    "source_ids": [
+     "src.sec-terraform"
+    ]
+   },
+   {
+    "at": "2023-02-16",
+    "what": "the SEC charges Terraform Labs and its CEO with defrauding investors",
+    "source_ids": [
+     "src.sec-terraform"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "UST trading below one dollar on public venues",
+   "that UST was an algorithmic design, not backed by reserves"
+  ],
+  "learned_after": [
+   "the alleged fraud, set out by the SEC in February 2023"
+  ],
+  "lessons": [
+   "a stablecoin's peg is only as good as what backs it, and an algorithmic design can fail within days",
+   "allegations and facts arrive months later: an event study may use only what was public at the time"
+  ],
+  "limits": [
+   "no Delta data (before the venue's listing)",
+   "the release states allegations"
+  ],
+  "source_ids": [
+   "src.sec-terraform"
+  ],
+  "claim_ids": [
+   "clm.terra-collapse"
+  ],
+  "delta_window": {
+   "available": false,
+   "note": "before Delta India listed BTCUSD (18 Dec 2023)"
+  },
+  "tags": [
+   "stablecoin",
+   "terra"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ },
+ {
+  "id": "case.usdc-svb-mar-2023",
+  "asset": "BTC",
+  "category": "macro",
+  "title": "March 2023: USDC and Silicon Valley Bank",
+  "start": "2023-03-10",
+  "end": "2023-03-13",
+  "summary": "Circle could not withdraw $3.3 billion of USDC's reserves from the failed Silicon Valley Bank; USDC traded as low as 86 cents before recovering once redemptions resumed.",
+  "timeline": [
+   {
+    "at": "2023-03-10",
+    "what": "Circle cannot withdraw $3.3 billion of USDC reserves (about 8%) from the failed SVB",
+    "source_ids": [
+     "src.fed-svb-stablecoins",
+     "src.news-usdc-svb"
+    ]
+   },
+   {
+    "at": "2023-03",
+    "what": "at its trough USDC trades at 86 cents to the dollar",
+    "source_ids": [
+     "src.fed-svb-stablecoins"
+    ]
+   },
+   {
+    "at": "2023-03-13",
+    "what": "USDC's price fully recovers once Circle begins processing redemptions on Monday 13 March",
+    "source_ids": [
+     "src.fed-svb-stablecoins"
+    ]
+   }
+  ],
+  "knowable_then": [
+   "Circle's disclosure of its SVB exposure",
+   "USDC's trading price"
+  ],
+  "learned_after": [
+   "that depositors would be backstopped and the peg would recover"
+  ],
+  "lessons": [
+   "a price quoted in a de-pegged stablecoin is not a dollar price: with USDC at 86 cents, a BTC/USDC quote would sit about 16% above BTC's dollar price (1 / 0.86 = 1.16)",
+   "stablecoins carry bank and reserve risk like any deposit"
+  ],
+  "limits": [
+   "no Delta data (before the venue's listing)",
+   "the exact hour of the trough is not in a stored source"
+  ],
+  "source_ids": [
+   "src.fed-svb-stablecoins",
+   "src.news-usdc-svb"
+  ],
+  "claim_ids": [
+   "clm.usdc-depeg-2023"
+  ],
+  "delta_window": {
+   "available": false,
+   "note": "before Delta India listed BTCUSD (18 Dec 2023)"
+  },
+  "tags": [
+   "usdc",
+   "stablecoin"
+  ],
+  "review": {
+   "status": "reviewed",
+   "verified_at": "2026-11-28",
+   "by": "researcher (World Market Info build)"
+  }
+ }
+]
