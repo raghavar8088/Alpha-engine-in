@@ -6,6 +6,8 @@
 #   bash deploy_wmi.sh backend        copy the API into the RUNNING backend + ONE restart, now (refuses outside the
 #                                     window: weekdays 00:10-08:30 IST, never NSE or MCX hours)
 #   bash deploy_wmi.sh backend-wait   wait for that window (at most 40 h), then do `backend`
+#   bash deploy_wmi.sh backend-now    the same, now, when the owner asks - refused unless NSE and MCX are both closed
+#                                     (weekends, or the weekday 00:10-08:30 IST window)
 #   bash deploy_wmi.sh rollback DIR   put the backend's main.py back from a backup DIR and restart
 #
 # The worker is a separate container: the backend image, the module's code mounted READ-ONLY from the box tree, user
@@ -61,6 +63,10 @@ in_window() {    # weekdays 00:10-08:30 IST: NSE closed, MCX closed (it closes 2
   [ "$dow" -le 5 ] && [ "$((10#$hm))" -ge 10 ] && [ "$((10#$hm))" -le 830 ]
 }
 
+markets_closed() {   # NSE and MCX both closed: Saturday or Sunday, or the weekday window
+  [ "$(TZ=Asia/Kolkata date +%u)" -ge 6 ] || in_window
+}
+
 api_live() { curl -s -o /dev/null -w '%{http_code}' --max-time 20 http://127.0.0.1:8000/api/wmi/BTC/overview | grep -q '^200$'; }
 
 check() {
@@ -105,7 +111,9 @@ s = seed.load_seed(); print('seed items', sum(len(v) for v in s.values()), 'prob
 }
 
 backend() {
-  if ! in_window; then log "outside the window (weekdays 00:10-08:30 IST): not restarting"; exit 3; fi
+  if [ "${1:-window}" = "now" ]; then
+    if ! markets_closed; then log "NSE or MCX may be open (weekday outside 00:10-08:30 IST): not restarting"; exit 3; fi
+  elif ! in_window; then log "outside the window (weekdays 00:10-08:30 IST): not restarting"; exit 3; fi
   if api_live; then log "/api/wmi already answers 200: nothing to do"; exit 0; fi
   check
   local B="/home/ubuntu/backups/wmi_backend_$TS"
@@ -138,6 +146,12 @@ print('router routes:', len(r.router.routes))
   # the tree too, so a later rebuild keeps the module (another session's edits in the file are kept: anchored insert)
   if patch_main "$TREE/backend/app/main.py" "$B/main.py.tree.new"; then cp "$B/main.py.tree.new" $TREE/backend/app/main.py; fi
   md5sum $TREE/backend/app/main.py | tee -a "$LOG"
+  # the worker steps aside during the restart (memory headroom for the backend's warm-up); its jobs are durable and
+  # resume from their checkpoints when it starts again
+  local wk=0
+  if [ "$(sudo docker inspect -f '{{.State.Running}}' $WORKER 2>/dev/null || true)" = "true" ]; then
+    sudo docker stop -t 20 $WORKER >/dev/null && wk=1 && log "worker stopped for the restart"
+  fi
   log "restarting the backend (ONE restart)"
   sudo docker restart $BACK >/dev/null
   local ok=0
@@ -150,8 +164,10 @@ print('router routes:', len(r.router.routes))
     sudo docker cp "$B/main.py.container" $BACK:/app/backend/app/main.py
     cp "$B/main.py.tree" $TREE/backend/app/main.py
     sudo docker restart $BACK >/dev/null
+    [ $wk -eq 1 ] && sudo docker start $WORKER >/dev/null
     exit 5
   fi
+  [ $wk -eq 1 ] && sleep 60 && sudo docker start $WORKER >/dev/null && log "worker started again"
   log "backend healthy after ~$((i * 10)) s; /api/wmi/BTC/overview: $(curl -s -o /dev/null -w '%{http_code}' --max-time 30 http://127.0.0.1:8000/api/wmi/BTC/overview)"
   sudo dmesg 2>/dev/null | grep -i "killed process" | tail -3 | tee -a "$LOG" || true
   sudo docker stats --no-stream $BACK $WORKER 2>&1 | tee -a "$LOG"
@@ -188,7 +204,8 @@ case "${1:-check}" in
   check) check ;;
   worker) worker ;;
   backend) backend ;;
+  backend-now) backend now ;;
   backend-wait) backend_wait ;;
   rollback) rollback "${2:-}" ;;
-  *) echo "usage: $0 check|worker|backend|backend-wait|rollback DIR"; exit 1 ;;
+  *) echo "usage: $0 check|worker|backend|backend-now|backend-wait|rollback DIR"; exit 1 ;;
 esac
