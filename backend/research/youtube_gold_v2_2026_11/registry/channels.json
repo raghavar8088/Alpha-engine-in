@@ -1,0 +1,2862 @@
+{
+ "staceyburke": {
+  "key": "staceyburke",
+  "name": "Stacey Burke Trading",
+  "query": "Stacey Burke Trading",
+  "pos": 1,
+  "section": "S1",
+  "focus": "Gold session patterns, reversals, expansion setups",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCuc-v67SncAwFjXlFtWRSQA",
+    "title": "Stacey Burke Trading",
+    "followers": 101000,
+    "about": "Hi my name is Stacey Burke. I've spent over 20 years intensively studying and trading the markets. I have invested thousands of ...",
+    "score": 1
+   },
+   {
+    "id": "UCDvQ32VSW8kSlCb4R0SJNeQ",
+    "title": "Simplify Stacey",
+    "followers": 758,
+    "about": "Welcome to Simplify Stacey! This channel is dedicated to Forex trading using the Stacey trading style, where complex market ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCqYnlV0zmAjbkIRIa1stdjQ",
+    "title": "stacey burke trading process ",
+    "followers": 4,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCv_JpNgjWYklrRKXRDGI5cg",
+    "title": "Snip33r Trades",
+    "followers": 3860,
+    "about": "Hello, My name is Jeremiah, and I am a student of Stacey Burke Trading. Throughout my studies, I have gained a comprehensive ...",
+    "score": 0
+   },
+   {
+    "id": "UC8zSk7oCxYXNpsYXaEZUEEw",
+    "title": "Faze3Trading",
+    "followers": 16100,
+    "about": "Here, I document my journey flipping small accounts, growing funded accounts, and applying Stacey Burke-inspired concepts like ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCuc-v67SncAwFjXlFtWRSQA",
+  "pick_title": "Stacey Burke Trading",
+  "pick_followers": 101000,
+  "pick_score": 1
+ },
+ "traderdale": {
+  "key": "traderdale",
+  "name": "Trader Dale",
+  "pos": 2,
+  "section": "S1",
+  "focus": "Volume profile, VWAP, order-flow entries",
+  "earlier": "shortlist A37",
+  "pick": "UC1_SoqTCXaM8kk0SxkAyhcQ",
+  "pick_title": "Trader Dale",
+  "pick_followers": 166000
+ },
+ "vasilytrader": {
+  "key": "vasilytrader",
+  "name": "VasilyTrader",
+  "pos": 3,
+  "section": "S1",
+  "focus": "XAUUSD price action and multiple-timeframe analysis",
+  "earlier": "shortlist D27",
+  "pick": "UCFTBnYJjZFiT_znFiGgWpEA",
+  "pick_title": "VasilyTrader",
+  "pick_followers": 45100
+ },
+ "tradewithpat": {
+  "key": "tradewithpat",
+  "name": "Trade with Pat",
+  "pos": 4,
+  "section": "S1",
+  "focus": "Gold supply-and-demand and liquidity setups",
+  "earlier": "shortlist D34",
+  "pick": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "pick_title": "Trade with Pat",
+  "pick_followers": 446000
+ },
+ "arakerbabian": {
+  "key": "arakerbabian",
+  "name": "Ara Kerbabian",
+  "query": "Ara Kerbabian",
+  "pos": 5,
+  "section": "S1",
+  "focus": "Gold trade breakdowns and execution decisions",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCbFcKTYqZLnPMC6ZSWaMvmw",
+    "title": "Ara Kerbabian",
+    "followers": 117000,
+    "about": "Documenting my life as a trader & musician.",
+    "score": 1
+   },
+   {
+    "id": "UCL_tE8b_UsXzTatIgSMHgew",
+    "title": "Ara Kerbabian",
+    "followers": 143,
+    "about": "Guitarist from Toronto, just creating nice sounds.",
+    "score": 1
+   },
+   {
+    "id": "UCOVM9ddvCzSBqkCeWYa2teQ",
+    "title": "Ara Kerbabian - Topic",
+    "followers": null,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCbFcKTYqZLnPMC6ZSWaMvmw",
+  "pick_title": "Ara Kerbabian",
+  "pick_followers": 117000,
+  "pick_score": 1
+ },
+ "pavtrader": {
+  "key": "pavtrader",
+  "name": "Price Action Volume Trader",
+  "pos": 6,
+  "section": "S1",
+  "focus": "Gold futures, volume profile, absorption",
+  "earlier": "shortlist B83",
+  "pick": "UCM5fqsO2h75yrbKpYDLjR0Q",
+  "pick_title": "Price Action Volume Trader",
+  "pick_followers": 64500
+ },
+ "axiafutures": {
+  "key": "axiafutures",
+  "name": "Axia Futures",
+  "pos": 7,
+  "section": "S1",
+  "focus": "Gold breakouts, market profile, price ladder",
+  "earlier": "gold channels 21-40 (#21)",
+  "pick": "UCzFA5mCxXHSCCGxsDBSuRRw",
+  "pick_title": "Axia Futures",
+  "pick_followers": 78000
+ },
+ "bikotrading": {
+  "key": "bikotrading",
+  "name": "BikoTrading",
+  "pos": 8,
+  "section": "S1",
+  "focus": "Gold futures, anchored VWAP, order flow",
+  "earlier": "gold channels 21-40 (#22)",
+  "pick": "UCc07T7LZ-6kkitPGuuJmXwg",
+  "pick_title": "BikoTrading | Futures Trading",
+  "pick_followers": 38800
+ },
+ "propfirmtrader": {
+  "key": "propfirmtrader",
+  "name": "PropFirmTrader",
+  "pos": 9,
+  "section": "S1",
+  "focus": "Guest strategies and risk-management explanations",
+  "earlier": "gold channels 21-40 (#24)",
+  "pick": "UC1rLYUaIXsKROTqAJ-k882Q",
+  "pick_title": "PropFirmTrader",
+  "pick_followers": 40300
+ },
+ "themovingaverage": {
+  "key": "themovingaverage",
+  "name": "The Moving Average",
+  "pos": 10,
+  "section": "S1",
+  "focus": "Gold trend-following and Heikin-Ashi examples",
+  "earlier": "gold channels 21-40 (#25)",
+  "pick": "UCYFQzaZyTUzY-Tiytyv3HhA",
+  "pick_title": "The Moving Average",
+  "pick_followers": 1140000
+ },
+ "tradingorbit": {
+  "key": "tradingorbit",
+  "name": "Trading Orbit",
+  "pos": 11,
+  "section": "S1",
+  "focus": "Gold strategies and Delta-related demonstrations",
+  "earlier": "gold channels 21-40 (#23)",
+  "pick": "UCk_4QF2mL06QhEtbU74F_hQ",
+  "pick_title": "Trading Orbit",
+  "pick_followers": 5900
+ },
+ "simplyforex": {
+  "key": "simplyforex",
+  "name": "Simply Forex",
+  "query": "Simply Forex",
+  "pos": 12,
+  "section": "S1",
+  "focus": "Gold analysis, live commentary, trade planning",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCmiBtoAjcHrKSBY5v8DLPYA",
+    "title": "Simply Forex",
+    "followers": 25900,
+    "about": "FIND YOUR FREEDOM - Simply Forex is a channel and community dedicated to helping traders succeed in the Forex markets.",
+    "score": 1
+   },
+   {
+    "id": "UCpVQAo5lIweCTQCYRyeIeHg",
+    "title": "Simple Forex",
+    "followers": 67000,
+    "about": "",
+    "score": 0.5
+   },
+   {
+    "id": "UCHtotjpc0-410ejn-pDJ30A",
+    "title": "Simpy Gupta Live Trading",
+    "followers": 106000,
+    "about": "Welcome to Simpy Gupta Live Trading \u2013 Your Gateway to Smarter Trading! Whether you're taking your very first step into the ...",
+    "score": 0
+   },
+   {
+    "id": "UC7ox00nYWO0z3MfVT6CVDXA",
+    "title": "Simply Forex",
+    "followers": 5,
+    "about": "GBPUSD | Multi Time frame Analysis made simple - HTF Strategy(Weekly, Daily and 4hr) Daily analysis videos before and after ...",
+    "score": 1
+   },
+   {
+    "id": "UCfxiEem9g10gapB0taalBPw",
+    "title": "Simple Forex",
+    "followers": 25,
+    "about": "Simple Forex is a leading Forex Signal Provider and Forex Trading School that aims to empower individuals with the knowledge ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCmiBtoAjcHrKSBY5v8DLPYA",
+  "pick_title": "Simply Forex",
+  "pick_followers": 25900,
+  "pick_score": 1
+ },
+ "tradernick": {
+  "key": "tradernick",
+  "name": "TraderNick",
+  "pos": 13,
+  "section": "S1",
+  "focus": "Gold technical analysis and macro filters",
+  "earlier": "shortlist A30 D26",
+  "pick": "UCPCPE5MoI7DS1WiVB_-mzNw",
+  "pick_title": "TraderNick",
+  "pick_followers": 560000
+ },
+ "rajabanks": {
+  "key": "rajabanks",
+  "name": "Raja Banks",
+  "query": "Raja Banks",
+  "pos": 14,
+  "section": "S1",
+  "focus": "Session trading and candle-based execution",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UCebKD61pQspkOedEtFjUxSw",
+  "pick_title": "Raja Banks",
+  "pick_followers": null,
+  "pick_score": null,
+  "fixed": "found as the uploader of a video search \"Raja Banks trading\" (no channel or handle match)"
+ },
+ "toritrades": {
+  "key": "toritrades",
+  "name": "Tori Trades",
+  "pos": 15,
+  "section": "S1",
+  "focus": "Trendlines and discretionary trade management",
+  "earlier": "shortlist B84",
+  "pick": "UC0ep2A36j7gTFdqW2Yvngbg",
+  "pick_title": "Tori Trades",
+  "pick_followers": 743000
+ },
+ "hannahforex": {
+  "key": "hannahforex",
+  "name": "HANNAH FOREX",
+  "pos": 16,
+  "section": "S1",
+  "focus": "Trade reviews, gold examples, journaling",
+  "earlier": "gold channels 21-40 (#30)",
+  "pick": "UCqTeFwC8riZWFgXqpDluutg",
+  "pick_title": "HANNAH FOREX",
+  "pick_followers": 234000
+ },
+ "doyleexchange": {
+  "key": "doyleexchange",
+  "name": "Doyle Exchange",
+  "pos": 17,
+  "section": "S1",
+  "focus": "Supply-and-demand and intraday execution",
+  "earlier": "shortlist B74",
+  "pick": "UCR89eyGIfa2T6bGS-2r5KYQ",
+  "pick_title": "Doyle Exchange",
+  "pick_followers": 168000
+ },
+ "waqarasim": {
+  "key": "waqarasim",
+  "name": "Waqar Asim",
+  "query": "Waqar Asim",
+  "pos": 18,
+  "section": "S1",
+  "focus": "Market structure and liquidity-based analysis",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCAln8cncsISvvLl7NHSABEA",
+    "title": "Waqar Asim",
+    "followers": 158000,
+    "about": "Trading For 10 Years | Qualified Dr | Podcast Host. Here to make your trading journey easier with weekly educational videos.",
+    "score": 1
+   },
+   {
+    "id": "UCCJT5NPcIw78xNYTqjh4jJA",
+    "title": "Titans Of Tomorrow",
+    "followers": 260000,
+    "about": "Trading Is hard, this podcast should help. Your front row seat to practical trading education from world's top verified trading ...",
+    "score": 0
+   },
+   {
+    "id": "UCdnyzcJCLmWuHl4nC-jL8CQ",
+    "title": "Waqar Asim Talks",
+    "followers": 131,
+    "about": "Shorts Account For Waqar Asim My Youtube Channel: https://www.youtube.com/@WaqarAsim. My Instagram: ...",
+    "score": 1
+   },
+   {
+    "id": "UCIayf0_typnQ1gFMBKa5zoA",
+    "title": "Waqar Asim Extended",
+    "followers": 269,
+    "about": "Shorts Account For Waqar Asim.",
+    "score": 1
+   },
+   {
+    "id": "UCwvDgM-rLskblMlVBrZIK-A",
+    "title": "Waqar Asim Clips",
+    "followers": 256,
+    "about": "Shorts Account For Waqar Asim My Youtube Channel: https://www.youtube.com/@WaqarAsim. My Instagram: ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCAln8cncsISvvLl7NHSABEA",
+  "pick_title": "Waqar Asim",
+  "pick_followers": 158000,
+  "pick_score": 1
+ },
+ "tradingnut": {
+  "key": "tradingnut",
+  "name": "Trading Nut",
+  "pos": 19,
+  "section": "S1",
+  "focus": "Interviews and demonstrations by gold traders",
+  "earlier": "shortlist A29",
+  "pick": "UClyYQXuaV_74AiO1tHjQ5IQ",
+  "pick_title": "Trading Nut",
+  "pick_followers": 200000
+ },
+ "forexsignalstv": {
+  "key": "forexsignalstv",
+  "name": "ForexSignals TV",
+  "pos": 20,
+  "section": "S1",
+  "focus": "Technical setups and risk management",
+  "earlier": "shortlist A40",
+  "pick": "UCYBI0zHsYhXPvVWThQOXkGA",
+  "pick_title": "ForexSignals TV",
+  "pick_followers": 439000
+ },
+ "forexanalytix": {
+  "key": "forexanalytix",
+  "name": "ForexAnalytix",
+  "query": "ForexAnalytix",
+  "pos": 21,
+  "section": "S1",
+  "focus": "Gold levels, intermarket analysis, market bias",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCnAQSmtLxwt6ZMQ6V6pZw8w",
+    "title": "ForexAnalytix",
+    "followers": 12800,
+    "about": "ForexAnalytix is run by some of the sharpest trading minds in the market. A core group of 9 acknowledged traders with various ...",
+    "score": 1
+   },
+   {
+    "id": "UCbrcSpOTw2dB1JezGNtKfVQ",
+    "title": "FOREX ANALYTIX",
+    "followers": 119,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCoUXRziY0ADyryRyLd5ugew",
+    "title": "ForexAnalytic",
+    "followers": 2020,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UCaZw3IQIkLTMc6WQ30WF4Aw",
+    "title": "Ayonitemi S. #Forexanalytics",
+    "followers": 12,
+    "about": "Watch, while I show you how to connect point in Forex trading. And what the broker don't want you to know.",
+    "score": 0
+   },
+   {
+    "id": "UCSSBE1SVyLdjHDqh721oJ-Q",
+    "title": "Andr\u00e9 Cardoso || Harmonic Patterns",
+    "followers": 844,
+    "about": "\"Want to see the market like a professional? I'll show you how.\" I'm Andr\u00e9, and for over 12 years I've been analysing Forex, ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCnAQSmtLxwt6ZMQ6V6pZw8w",
+  "pick_title": "ForexAnalytix",
+  "pick_followers": 12800,
+  "pick_score": 1
+ },
+ "sisodiyatrades": {
+  "key": "sisodiyatrades",
+  "name": "The Sisodiya Trades",
+  "query": "The Sisodiya Trades",
+  "pos": 22,
+  "section": "S1",
+  "focus": "XAUUSD structure, liquidity, scalping",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UCaCPHEhiDv1dUUNlm0btd8Q",
+  "pick_title": "The Sisodiya Trades",
+  "pick_followers": 3880,
+  "pick_score": null,
+  "fixed": "found by handle @TheSisodiyaTrades (the channel search returned no channel)"
+ },
+ "forexsalary": {
+  "key": "forexsalary",
+  "name": "Forex Salary",
+  "query": "Forex Salary",
+  "pos": 23,
+  "section": "S1",
+  "focus": "Gold analysis and Hindi commentary",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UC-yDhOUeGmKqX0aTVn-fAMw",
+  "pick_title": "Forex Salary",
+  "pick_followers": 136000,
+  "pick_score": null,
+  "fixed": "found by handle @ForexSalary (the channel search returned no channel)"
+ },
+ "deltaexchange": {
+  "key": "deltaexchange",
+  "name": "Delta Exchange",
+  "pos": 24,
+  "section": "S1",
+  "focus": "Gold product education and platform execution",
+  "earlier": "shortlist A25",
+  "pick": "UCaw-1cUd74wvEatvZna0TzQ",
+  "pick_title": "Delta Exchange",
+  "pick_followers": 217000
+ },
+ "sahasra": {
+  "key": "sahasra",
+  "name": "Sahasra - A Trading Community",
+  "pos": 25,
+  "section": "S1",
+  "focus": "Delta gold explanations and instrument basics",
+  "earlier": "gold channels 21-40 (#38)",
+  "pick": "UCLGo5qU14grMVt-dHN4sTBQ",
+  "pick_title": "Finance with NK",
+  "pick_followers": 56800
+ },
+ "ukspreadbetting": {
+  "key": "ukspreadbetting",
+  "name": "UKspreadbetting",
+  "pos": 26,
+  "section": "S1",
+  "focus": "Gold trading approaches and risk education",
+  "earlier": "gold channels 21-40 (#39)",
+  "pick": "UCnKPQUoCRb1Vu-qWwWituGQ",
+  "pick_title": "UKspreadbetting",
+  "pick_followers": 425000
+ },
+ "karenfoo": {
+  "key": "karenfoo",
+  "name": "Karen Foo",
+  "pos": 27,
+  "section": "S1",
+  "focus": "Gold fundamentals and technical foundations",
+  "earlier": "gold channels 21-40 (#37)",
+  "pick": "UCcUOqJd-eRI3iVOBnPFpNdw",
+  "pick_title": "Karen Foo (Britney)",
+  "pick_followers": 555000
+ },
+ "fractalflow": {
+  "key": "fractalflow",
+  "name": "Fractal Flow",
+  "pos": 28,
+  "section": "S1",
+  "focus": "Price-action reasoning and gold examples",
+  "earlier": "gold channels 21-40 (#27)",
+  "pick": "UC8ue0lXRPv8cqyI9W26BtBg",
+  "pick_title": "Fractal Flow - Pro Trading Strategies",
+  "pick_followers": 527000
+ },
+ "ttrades": {
+  "key": "ttrades",
+  "name": "TTrades",
+  "pos": 29,
+  "section": "S1",
+  "focus": "Liquidity, market structure, futures examples",
+  "earlier": "gold channels 21-40 (#28)",
+  "pick": "UCQwUEVakiYDmNGe7UBza4sQ",
+  "pick_title": "TTrades",
+  "pick_followers": 551000
+ },
+ "verifiedinvesting": {
+  "key": "verifiedinvesting",
+  "name": "Verified Investing",
+  "query": "Verified Investing",
+  "pos": 30,
+  "section": "S1",
+  "focus": "Gold chart analysis, levels, scenario planning",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UCZ-J2m1AUSLnifUEKam5_dA",
+  "pick_title": "Verified Investing",
+  "pick_followers": 142000,
+  "pick_score": null,
+  "fixed": "found by handle @VerifiedInvesting (the channel search returned no channel)"
+ },
+ "raynerteo": {
+  "key": "raynerteo",
+  "name": "Rayner Teo",
+  "pos": 31,
+  "section": "S2",
+  "focus": "Trend-following, breakouts, position sizing",
+  "earlier": "shortlist A26 D41",
+  "pick": "UCFSn-h8wTnhpKJMteN76Abg",
+  "pick_title": "Rayner Teo",
+  "pick_followers": 2220000
+ },
+ "thetradingchannel": {
+  "key": "thetradingchannel",
+  "name": "The Trading Channel",
+  "pos": 32,
+  "section": "S2",
+  "focus": "Price action, support/resistance, trading rules",
+  "earlier": "shortlist A27 D42",
+  "pick": "UCGL9ubdGcvZh_dvSV2z1hoQ",
+  "pick_title": "The Trading Channel (The Trading Channel)",
+  "pick_followers": 2880000
+ },
+ "wysetrade": {
+  "key": "wysetrade",
+  "name": "Wysetrade",
+  "pos": 33,
+  "section": "S2",
+  "focus": "Market structure and chart-pattern frameworks",
+  "earlier": "shortlist B71",
+  "pick": "UC32oVb-nfyRBNlWzUw3dC5Q",
+  "pick_title": "Wysetrade",
+  "pick_followers": 1530000
+ },
+ "urbanforex": {
+  "key": "urbanforex",
+  "name": "Urban Forex",
+  "pos": 34,
+  "section": "S2",
+  "focus": "Price action and market context",
+  "earlier": "shortlist B72 D46",
+  "pick": "UCUy6cn93Nijaz1_Q_tbrPDg",
+  "pick_title": "Urban Forex",
+  "pick_followers": 196000
+ },
+ "akilstokes": {
+  "key": "akilstokes",
+  "name": "Akil Stokes",
+  "pos": 35,
+  "section": "S2",
+  "focus": "Rule-based trading and testing processes",
+  "earlier": "shortlist A39 D45",
+  "pick": "UCVveEks3MWZqOsvzTF_LGQg",
+  "pick_title": "Akil Stokes -  Trading Coach",
+  "pick_followers": 60200
+ },
+ "jasongraystone": {
+  "key": "jasongraystone",
+  "name": "Jason Graystone",
+  "query": "Jason Graystone",
+  "pos": 36,
+  "section": "S2",
+  "focus": "Systematic rules and risk management",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCCDu1S_OmR5XtM-AzL-_U1Q",
+    "title": "Jason Graystone",
+    "followers": 617000,
+    "about": "Financial Education, business, trading and wealth creation.",
+    "score": 1
+   },
+   {
+    "id": "UCiv4w45BWL8v8nKg8ue4KsA",
+    "title": "Jason Graystone ",
+    "followers": 13,
+    "about": "Financial Educati0n, business trading and wealth creati0n.",
+    "score": 1
+   },
+   {
+    "id": "UCJoLYqJ8y7uLrMDKHE1Qv0g",
+    "title": "Jason Graystone",
+    "followers": 2,
+    "about": "Financial Education, business, trading and wealth creation.",
+    "score": 1
+   },
+   {
+    "id": "UCixQx1hdy_f8c5yoEPD5d-A",
+    "title": "Jason Graystone",
+    "followers": 1,
+    "about": "Financial Education, business, trading and wealth creation Telegram Channel t.me/JasonGraystone_ReaI TIKTOK ...",
+    "score": 1
+   },
+   {
+    "id": "UCZAZUc70OemSwGmTvBC8VjA",
+    "title": "Jason Graystone",
+    "followers": 1,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCCDu1S_OmR5XtM-AzL-_U1Q",
+  "pick_title": "Jason Graystone",
+  "pick_followers": 617000,
+  "pick_score": 1
+ },
+ "adamkhoo": {
+  "key": "adamkhoo",
+  "name": "Adam Khoo",
+  "pos": 37,
+  "section": "S2",
+  "focus": "Trend analysis and trade planning",
+  "earlier": "shortlist A38 D47",
+  "pick": "UCK-aOjEvZNJl3HINja0gAiQ",
+  "pick_title": "Adam Khoo",
+  "pick_followers": 1110000
+ },
+ "nononsenseforex": {
+  "key": "nononsenseforex",
+  "name": "No Nonsense Forex",
+  "pos": 38,
+  "section": "S2",
+  "focus": "Indicator systems and testing discipline",
+  "earlier": "shortlist A32",
+  "pick": "UCc8IRYpgBr4NGbaQFnd2b-A",
+  "pick_title": "No Nonsense Forex",
+  "pick_followers": 306000
+ },
+ "mentfx": {
+  "key": "mentfx",
+  "name": "MentFX",
+  "query": "MentFX",
+  "pos": 39,
+  "section": "S2",
+  "focus": "Structure, supply/demand, execution models",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UCX18z3NICOnVhZUU-kyLFYg",
+  "pick_title": "mentfx",
+  "pick_followers": 158000,
+  "pick_score": null,
+  "fixed": "found by handle @mentfx (the channel search returned no channel)"
+ },
+ "ict": {
+  "key": "ict",
+  "name": "The Inner Circle Trader",
+  "pos": 40,
+  "section": "S2",
+  "focus": "Liquidity, session timing, fair-value-gap concepts",
+  "earlier": "shortlist A34",
+  "pick": "UCtjxa77NqamhVC8atV85Rog",
+  "pick_title": "The Inner Circle Trader",
+  "pick_followers": 2260000
+ },
+ "smartrisk": {
+  "key": "smartrisk",
+  "name": "SMARTRISK",
+  "pos": 41,
+  "section": "S2",
+  "focus": "Liquidity and smart-money-concept tutorials",
+  "earlier": "shortlist D35",
+  "pick": "UCX_LoZNPSLM4pm31TKDB6jw",
+  "pick_title": "Smart Risk",
+  "pick_followers": 1090000
+ },
+ "tradeciety": {
+  "key": "tradeciety",
+  "name": "Tradeciety",
+  "pos": 42,
+  "section": "S2",
+  "focus": "Price action, trend context, trade reviews",
+  "earlier": "shortlist A28 D43",
+  "pick": "UC9qrrcSPGThjS_YfuX_RGag",
+  "pick_title": "Tradeciety.com",
+  "pick_followers": 636000
+ },
+ "photontrading": {
+  "key": "photontrading",
+  "name": "Photon Trading",
+  "query": "Photon Trading",
+  "pos": 43,
+  "section": "S2",
+  "focus": "Market structure and entry refinement",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCh-r0YatL6wJLtPfXlfSUow",
+    "title": "Matt Donlevey - Photon Trading",
+    "followers": 306000,
+    "about": "Photon Trading - The Edge You've Been Missing. We are an education company who have a unique approach to trading the ...",
+    "score": 1
+   },
+   {
+    "id": "UCGd-NGbH9zaA2P5lcyXgWAQ",
+    "title": "Phantom Trading",
+    "followers": 63300,
+    "about": "Process over prediction. Phantom Trading (PTM) teaches one simple, repeatable way to read and trade the markets (currencies, ...",
+    "score": 0
+   },
+   {
+    "id": "UCCxo-DcSQxt_fdt6ucrAF9Q",
+    "title": "PHOTON TRADING ",
+    "followers": 22,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCH65XBJfDuuklph_PREljbA",
+    "title": "phoTon TrAding ",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCTyg8aG4B1qYQDDr_4B9Rdg",
+    "title": "PhotonTrading",
+    "followers": 2,
+    "about": "The Best Bot To Help You Buy and Sell! 0PSHhd.",
+    "score": 1
+   }
+  ],
+  "pick": "UCh-r0YatL6wJLtPfXlfSUow",
+  "pick_title": "Matt Donlevey - Photon Trading",
+  "pick_followers": 306000,
+  "pick_score": 1
+ },
+ "tradingrush": {
+  "key": "tradingrush",
+  "name": "Trading Rush",
+  "pos": 44,
+  "section": "S2",
+  "focus": "Indicator experiments and backtest hypotheses",
+  "earlier": "gold channels 21-40 (#31)",
+  "pick": "UCgY_eHY4NCTcRnU6CCZXWng",
+  "pick_title": "TRADING RUSH",
+  "pick_followers": 352000
+ },
+ "tradepro": {
+  "key": "tradepro",
+  "name": "Trade Pro",
+  "pos": 45,
+  "section": "S2",
+  "focus": "Indicator combinations and mechanical setups",
+  "earlier": "gold channels 21-40 (#32)",
+  "pick": "UCrXjzUN6EtlyhaaAerbPfkQ",
+  "pick_title": "Trade Pro",
+  "pick_followers": 220000
+ },
+ "bookmap": {
+  "key": "bookmap",
+  "name": "Bookmap",
+  "pos": 46,
+  "section": "S2",
+  "focus": "Liquidity heatmaps and order-book behaviour",
+  "earlier": "shortlist A44",
+  "pick": "UC3HKlZ_7gxRgef9SCxu54Lw",
+  "pick_title": "Bookmap",
+  "pick_followers": 95300
+ },
+ "atas": {
+  "key": "atas",
+  "name": "ATAS English",
+  "pos": 47,
+  "section": "S2",
+  "focus": "Footprints, volume analysis, auction theory",
+  "earlier": "gold channels 21-40 (#26)",
+  "pick": "UCblJh019D_VZVnkpvpOgcWA",
+  "pick_title": "ATAS - Platform for volume analysis for traders",
+  "pick_followers": 35500
+ },
+ "jigsawtrading": {
+  "key": "jigsawtrading",
+  "name": "Jigsaw Trading",
+  "pos": 48,
+  "section": "S2",
+  "focus": "Depth of market and order-flow execution",
+  "earlier": "gold channels 21-40 (#34)",
+  "pick": "UCEHjJdrOFvgPbmKLECrTqiw",
+  "pick_title": "Jigsaw Trading",
+  "pick_followers": 27200
+ },
+ "orderflows": {
+  "key": "orderflows",
+  "name": "Orderflows",
+  "pos": 49,
+  "section": "S2",
+  "focus": "Footprint imbalances and absorption",
+  "earlier": "gold channels 21-40 (#33)",
+  "pick": "UCI37HXPO1f4o9j4SA83-Iog",
+  "pick_title": "Orderflows",
+  "pick_followers": 53200
+ },
+ "optimusfutures": {
+  "key": "optimusfutures",
+  "name": "Optimus Futures",
+  "pos": 50,
+  "section": "S2",
+  "focus": "Futures execution and platform education",
+  "earlier": "gold channels 21-40 (#35)",
+  "pick": "UCvcSMynnOgjPrhk4GY5dFzw",
+  "pick_title": "Optimus Futures",
+  "pick_followers": 23400
+ },
+ "ninjatrader": {
+  "key": "ninjatrader",
+  "name": "NinjaTrader",
+  "pos": 51,
+  "section": "S2",
+  "focus": "Futures demonstrations and strategy implementation",
+  "earlier": "gold channels 21-40 (#36)",
+  "pick": "UCUXNA8JJOiMrqhB8NVNgClA",
+  "pick_title": "NinjaTrader",
+  "pick_followers": 267000
+ },
+ "quantower": {
+  "key": "quantower",
+  "name": "Quantower",
+  "query": "Quantower",
+  "pos": 52,
+  "section": "S2",
+  "focus": "Volume tools, footprints, execution workflows",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCxO4VyhIxVGI6s-5xxkgZFg",
+    "title": "Quantower India",
+    "followers": 8660,
+    "about": "Quantower is a broker neutral and powerful trading platform for active and professional traders. Quantower India connects to ...",
+    "score": 1
+   },
+   {
+    "id": "UCQfYohuVnHbFiLhO6pVdJLw",
+    "title": "Quantower trading platform",
+    "followers": 13100,
+    "about": "Recent news, updates, and manuals about Quantower trading platform. Please subscribe to not miss any updates from our team.",
+    "score": 1
+   },
+   {
+    "id": "UC8AbjHSQIRtHw-fLpdn-rEQ",
+    "title": "quantower how to trade ",
+    "followers": 1,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UC1wMu3UK6fdxDl7VbTCa30w",
+    "title": "Quantower Trading Plattform [DE]",
+    "followers": 22,
+    "about": "Willkommen auf dem Quantower Kanal in deutscher Sprache. Hier erscheinen in den n\u00e4chsten Wochen viele News, Updates und ...",
+    "score": 1
+   },
+   {
+    "id": "UCIXgRFSUxHpLR5vnqsqf5Hg",
+    "title": "\u041a\u043b\u0430\u0441\u0442\u0435\u0440\u043d\u044b\u0439 \u0430\u043d\u0430\u043b\u0438\u0437 \u0432 \u043a\u0440\u0438\u043f\u0442\u043e\u0442\u0440\u0435\u0439\u0434\u0438\u043d\u0433\u0435. Quantower.",
+    "followers": 187,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCQfYohuVnHbFiLhO6pVdJLw",
+  "pick_title": "Quantower trading platform",
+  "pick_followers": 13100,
+  "pick_score": 1
+ },
+ "aaronkorbs": {
+  "key": "aaronkorbs",
+  "name": "Aaron Korbs",
+  "pos": 53,
+  "section": "S2",
+  "focus": "Volume-profile methodology; often index futures",
+  "earlier": "shortlist B80",
+  "pick": "UCv8l2cNaZS15wFE_xcsvp0g",
+  "pick_title": "Korbs",
+  "pick_followers": 58400
+ },
+ "carminerosato": {
+  "key": "carminerosato",
+  "name": "Carmine Rosato",
+  "pos": 54,
+  "section": "S2",
+  "focus": "Order flow and supply/demand; often index futures",
+  "earlier": "shortlist B81",
+  "pick": "UC9KV4pshtiKoQF_IanKiT_w",
+  "pick_title": "Carmine Rosato",
+  "pick_followers": 231000
+ },
+ "futurestrader71": {
+  "key": "futurestrader71",
+  "name": "FuturesTrader71",
+  "pos": 55,
+  "section": "S2",
+  "focus": "Auction context, preparation, risk management",
+  "earlier": "shortlist A47",
+  "pick": "UCvG6WEPWwfx8ZDr52_hdVFA",
+  "pick_title": "FuturesTrader71",
+  "pick_followers": 25500
+ },
+ "fxstreet": {
+  "key": "fxstreet",
+  "name": "FXStreet",
+  "query": "FXStreet",
+  "pos": 56,
+  "section": "S3",
+  "focus": "Gold technical analysis and economic releases",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UC7xoPVyj6Av0deAoQqfeJZw",
+  "pick_title": "FXStreet",
+  "pick_followers": 149000,
+  "pick_score": null,
+  "fixed": "found by handle @FXStreet (the channel search returned no channel)"
+ },
+ "cmegroup": {
+  "key": "cmegroup",
+  "name": "CME Group",
+  "pos": 57,
+  "section": "S3",
+  "focus": "Gold futures mechanics and market education",
+  "earlier": "shortlist A41 D32",
+  "pick": "UCLC4PuFlyKwK03Sc29YLEGQ",
+  "pick_title": "CME Group",
+  "pick_followers": 49800
+ },
+ "ig": {
+  "key": "ig",
+  "name": "IG",
+  "query": "IG trading platform",
+  "pos": 58,
+  "section": "S3",
+  "focus": "Gold chart analysis and trading education",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCwvras8SRKKhx_cboj2p1nw",
+    "title": "IG UK",
+    "followers": 80400,
+    "about": "Unlock expert market analysis, practical trading and investing tips, interactive Q&As with industry leaders, and more.",
+    "score": 1
+   },
+   {
+    "id": "UCbI-D2pHYmRxH0cyMhnqHSA",
+    "title": "IG Trading Platform",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCITP2lPZ5A0UiIDL1dVTo4A",
+    "title": "IG Trading Platform",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCbu6fCk7apUH9f6DP9zSWKQ",
+    "title": "IG Bank",
+    "followers": 2990,
+    "about": "Welcome to the official IG Bank YouTube channel. Here you can learn about our products and financial markets. IG is a global ...",
+    "score": 1
+   },
+   {
+    "id": "UCZj-ae-S_X-mocAH3xQnpUw",
+    "title": "IG International",
+    "followers": 924,
+    "about": "Welcome to the official IG International YouTube channel. Here you will find everything you need to become a successful trader.",
+    "score": 1
+   }
+  ],
+  "pick": "UCwvras8SRKKhx_cboj2p1nw",
+  "pick_title": "IG UK",
+  "pick_followers": 80400,
+  "pick_score": 1
+ },
+ "cmcmarkets": {
+  "key": "cmcmarkets",
+  "name": "CMC Markets",
+  "query": "CMC Markets",
+  "pos": 59,
+  "section": "S3",
+  "focus": "Technical outlooks and trading scenarios",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC_Q-HdXuWScFretXS7GfEjw",
+    "title": "CMC Markets plc",
+    "followers": 20900,
+    "about": "Discover market insights with our midweek video, and learn more about trading on our powerful platform and app. Risk warning: ...",
+    "score": 1
+   },
+   {
+    "id": "UC_SxfCXZUfnqDlPDXXBLhNw",
+    "title": "CMC Markets Deutschland",
+    "followers": 18000,
+    "about": "Hier sind CFD-Trader am Puls der M\u00e4rkte. Sie erhalen auf diesem Kanal fortlaufende Updates zum Gesamtmarkt, Chartanalysen ...",
+    "score": 1
+   },
+   {
+    "id": "UCnUozPs9rzJ1VAskOjlmtOw",
+    "title": "CMC Markets Polska",
+    "followers": 22200,
+    "about": "Inwestuj na rynkach finansowych z prawdziwym, globalnym liderem CFD i Forex Zapraszamy do subskrypcji naszego kana\u0142u ...",
+    "score": 1
+   },
+   {
+    "id": "UCNvTNjJGXLkvKAKafQ2bBhg",
+    "title": "CMC Markets ANZ",
+    "followers": 8960,
+    "about": "CMC Markets is a leading global financial services provider who has been at the forefront of trading innovation since 1989.",
+    "score": 1
+   },
+   {
+    "id": "UCUJedDEBFdt2S4EMLU0l6EQ",
+    "title": "CMC Markets France",
+    "followers": 8700,
+    "about": "Les CFD et les options de gr\u00e9 \u00e0 gr\u00e9 sont des instruments complexes et pr\u00e9sentent un risque \u00e9lev\u00e9 de perte rapide en capital en ...",
+    "score": 1
+   }
+  ],
+  "pick": "UC_Q-HdXuWScFretXS7GfEjw",
+  "pick_title": "CMC Markets plc",
+  "pick_followers": 20900,
+  "pick_score": 1,
+  "fixed": "CMC Markets plc (the search picked CMC Markets Polska)"
+ },
+ "oanda": {
+  "key": "oanda",
+  "name": "OANDA",
+  "query": "OANDA",
+  "pos": 60,
+  "section": "S3",
+  "focus": "Gold drivers and market analysis",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC5bf6rhTuxxDLXpeWCMr7gw",
+    "title": "OANDA",
+    "followers": 77300,
+    "about": "OANDA Corporation is a trusted US provider of forex trading for US resident retail investors. OANDA combines award-winning ...",
+    "score": 1
+   },
+   {
+    "id": "UCJfPnv6gyjiDxCMBsdz8WJQ",
+    "title": "OANDA\u8a3c\u5238\u682a\u5f0f\u4f1a\u793e",
+    "followers": 4230,
+    "about": "OANDA\u8a3c\u5238\u682a\u5f0f\u4f1a\u793e \u516c\u5f0f\u30b5\u30a4\u30c8 http://www.oanda.jp \u3054\u4e0d\u660e\u306a\u70b9\u304c\u3054\u3056\u3044\u307e\u3057\u305f\u3089\u304a\u6c17\u8efd\u306bOANDA\u8a3c\u5238\u682a\u5f0f\u4f1a\u793e \u30ab\u30b9\u30bf\u30de\u30fc ...",
+    "score": 1
+   },
+   {
+    "id": "UCWT34vkoL4SlUFkzIu93hxg",
+    "title": "OANDA TMS Brokers",
+    "followers": 16700,
+    "about": "Witamy na oficjalnym kanale OANDA TMS Brokers! Jeste\u015bmy polskim domem maklerskim z ponad 25-letnim do\u015bwiadczeniem na ...",
+    "score": 1
+   },
+   {
+    "id": "UCDkAgnc3st_xEPU51ozSyKQ",
+    "title": "OANDA Asia Pacific",
+    "followers": 1350,
+    "about": "OANDA Asia Pacific is a trusted provider of CFD trading for Singapore resident investors. OANDA combines award-winning ...",
+    "score": 1
+   },
+   {
+    "id": "UCfTh_xKGLvgkdXxuP7Hl4BA",
+    "title": "OANDA ",
+    "followers": 344,
+    "about": "OANDA is one of the world's leading online trading groups, offering multi-asset trading services, currency data, corporate ...",
+    "score": 1
+   }
+  ],
+  "pick": "UC5bf6rhTuxxDLXpeWCMr7gw",
+  "pick_title": "OANDA",
+  "pick_followers": 77300,
+  "pick_score": 1
+ },
+ "forexcomme": {
+  "key": "forexcomme",
+  "name": "FOREX.com Middle East",
+  "query": "FOREX.com Middle East",
+  "pos": 61,
+  "section": "S3",
+  "focus": "Gold and commodities analysis",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCWO9wc2my-fC9kZwxV3Patw",
+    "title": "FOREXcom Middle East",
+    "followers": 249,
+    "about": "",
+    "score": 0.75
+   },
+   {
+    "id": "UCF-5Oow_CT3RG-rIEjoabrQ",
+    "title": "Batoor Traderz",
+    "followers": 29,
+    "about": "Gold (XAUUSD) trading education rooted in discipline and risk management. Batoor Traderz is built on one idea: trade with a ...",
+    "score": 0
+   },
+   {
+    "id": "UCrsODBZFAVaCkdLB6fUrjpw",
+    "title": "Middle East ",
+    "followers": 8,
+    "about": "HOPE, SMILE AND LOVE , GROW YOUR ENERGY Feel free to donate.",
+    "score": 0.5
+   },
+   {
+    "id": "UCmbgfVaRJ7UIorF2D64W62w",
+    "title": "Omani Forex",
+    "followers": 8,
+    "about": "Omani Forex is an International Trading Desk with more than 100 professional and experienced traders and a team of highly ...",
+    "score": 0.25
+   },
+   {
+    "id": "UC_6DN6aDqoxbrysTcc2ILWQ",
+    "title": "Forex Report",
+    "followers": 307,
+    "about": "Forex Report delivers quality currency trading analysis and insights into foreign exchange markets. Where other sites provide ...",
+    "score": 0.25
+   }
+  ],
+  "pick": "UCWO9wc2my-fC9kZwxV3Patw",
+  "pick_title": "FOREXcom Middle East",
+  "pick_followers": 249,
+  "pick_score": 0.75
+ },
+ "saxo": {
+  "key": "saxo",
+  "name": "Saxo",
+  "query": "Saxo Bank",
+  "pos": 62,
+  "section": "S3",
+  "focus": "Commodity outlooks and macro conditions",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UC9OtoV4e1p7QqpKFr8U0ALw",
+  "pick_title": "Saxo Bank",
+  "pick_followers": 8130,
+  "pick_score": null,
+  "fixed": "found by handle @SaxoBank (the channel search returned no channel)"
+ },
+ "swissquote": {
+  "key": "swissquote",
+  "name": "Swissquote",
+  "query": "Swissquote",
+  "pos": 63,
+  "section": "S3",
+  "focus": "Gold, currencies, rates, daily market commentary",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCAfldZCYr3Sfm_cDaZJm_EQ",
+    "title": "Swissquote (in English)",
+    "followers": 68000,
+    "about": "We are a leading digital bank offering our clients innovative and state-of-the-art financial solutions. Swissquote is the marketing ...",
+    "score": 1
+   },
+   {
+    "id": "UCdzJWqiG3jpnJNXMpz_l6Kg",
+    "title": "Swissquote (en fran\u00e7ais)",
+    "followers": 109000,
+    "about": "Banque digitale de r\u00e9f\u00e9rence, nous offrons des solutions financi\u00e8res innovantes et performantes. Swissquote est la marque de ...",
+    "score": 1
+   },
+   {
+    "id": "UC9cpFiBdx-sFVtdDRJXzbOA",
+    "title": "Swissquote (auf Deutsch)",
+    "followers": 68800,
+    "about": "Wir sind eine f\u00fchrende digitale Bank und bieten unserer Kundschaft innovative und hochmoderne Finanzl\u00f6sungen. Swissquote ...",
+    "score": 1
+   },
+   {
+    "id": "UCDqF5WwuwbGbM4VU623WzWA",
+    "title": "Swissquote Hispanoam\u00e9rica (en espa\u00f1ol)",
+    "followers": 163000,
+    "about": "Somos un banco digital l\u00edder que ofrece a nuestros clientes soluciones innovadoras y eficaces para satisfacer todas sus ...",
+    "score": 1
+   },
+   {
+    "id": "UCjnOVxtI5DZu6LPcSLgh2-g",
+    "title": "Swissquote Bank Europe",
+    "followers": 33600,
+    "about": "Swissquote Bank Europe is the EU bank of the Swissquote group, and has been at the forefront of online investing for 25 years.",
+    "score": 1
+   }
+  ],
+  "pick": "UCAfldZCYr3Sfm_cDaZJm_EQ",
+  "pick_title": "Swissquote (in English)",
+  "pick_followers": 68000,
+  "pick_score": 1,
+  "fixed": "Swissquote (in English) (the search picked the Spanish channel)"
+ },
+ "dukascopytv": {
+  "key": "dukascopytv",
+  "name": "Dukascopy TV",
+  "query": "Dukascopy TV",
+  "pos": 64,
+  "section": "S3",
+  "focus": "Gold interviews and market outlooks",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCdWfm3zOoZUrf5X4TLd4CPA",
+    "title": "Dukascopy TV (EN)",
+    "followers": 45100,
+    "about": "Established in 2008, Dukascopy TV is a global video platform delivering high-quality content on cryptocurrencies, blockchain, and ...",
+    "score": 1
+   },
+   {
+    "id": "UCVf40gREZYycdCaarBT2EOA",
+    "title": "Dukascopy TV (Fran\u00e7ais)",
+    "followers": 6800,
+    "about": "Actualit\u00e9s boursi\u00e8res, rapports sur les b\u00e9n\u00e9fices et tendances financi\u00e8res.",
+    "score": 1
+   },
+   {
+    "id": "UCUT-2kMWNQ_PB1-ll8zMJ9A",
+    "title": "Dukascopy TV (\u0440\u0443\u0441\u0441\u043a\u0438\u0439)",
+    "followers": 18000,
+    "about": "\u041c\u0435\u0436\u0434\u0443\u043d\u0430\u0440\u043e\u0434\u043d\u044b\u0439 \u0432\u0438\u0434\u0435\u043e\u0445\u0430\u0431 \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u0432 2008-\u043e\u043c \u0433\u043e\u0434\u0443, \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u044f\u044e\u0449\u0438\u0439 \u0432\u044b\u0441\u043e\u043a\u043e\u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0435\u043d\u0442 \u043e \u043a\u0440\u0438\u043f\u0442\u043e\u0432\u0430\u043b\u044e\u0442\u0430\u0445, ...",
+    "score": 1
+   },
+   {
+    "id": "UCfY39olAyPzZsFHnuNxDcCQ",
+    "title": "Dukascopy TV (Espa\u00f1ol)",
+    "followers": 9610,
+    "about": "Noticias del mercado, informes de ganancias y tendencias financieras.",
+    "score": 1
+   },
+   {
+    "id": "UChI8RwphbFCTp9ZSK7OI8bQ",
+    "title": "Dukascopy TV (Deutsch)",
+    "followers": 1560,
+    "about": "Ein internationales Videoportal, das 2008 gegr\u00fcndet wurde und hochwertigen Inhalt \u00fcber Kryptow\u00e4hrungen, Blockchain und ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCdWfm3zOoZUrf5X4TLd4CPA",
+  "pick_title": "Dukascopy TV (EN)",
+  "pick_followers": 45100,
+  "pick_score": 1
+ },
+ "admirals": {
+  "key": "admirals",
+  "name": "Admirals",
+  "query": "Admirals trading",
+  "pos": 65,
+  "section": "S3",
+  "focus": "Trading education and technical-analysis webinars",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCRfy2U9pQXD1xB-ZlmNuEsA",
+    "title": "Admirals in Russian",
+    "followers": 24300,
+    "about": "\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c \u043d\u0430 \u043d\u0430\u0448 \u043a\u0430\u043d\u0430\u043b \u043d\u0430 YouTube! \u041c\u044b Admirals. Admirals, \u0432 \u043f\u0440\u043e\u0448\u043b\u043e\u043c Admiral Markets, \u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u0433\u043b\u043e\u0431\u0430\u043b\u044c\u043d\u044b\u043c ...",
+    "score": 1
+   },
+   {
+    "id": "UCeuxY0a4E7OL05_bNrblyOA",
+    "title": "Admirals",
+    "followers": 38500,
+    "about": "Welcome to the Admirals YouTube Channel. With over 24 years of experience, Admirals is a global financial services provider.",
+    "score": 1
+   },
+   {
+    "id": "UCgGItZ-PwZU3W78S7Uo2R-Q",
+    "title": "Admirals Latinoam\u00e9rica",
+    "followers": 17400,
+    "about": "Bienvenido al canal de YouTube de Admirals. Con m\u00e1s de 24 a\u00f1os de experiencia, Admirals es un proveedor global de servicios ...",
+    "score": 1
+   },
+   {
+    "id": "UCXi1DqbPOLhqRwhu6FCmrIg",
+    "title": "Admirals France - Broker Trading",
+    "followers": 100000,
+    "about": "Bienvenue sur la cha\u00eene YouTube d'Admirals. Avec plus de 24 ans d'exp\u00e9rience, Admirals est un fournisseur mondial de services ...",
+    "score": 1
+   },
+   {
+    "id": "UCF-aoATuqPf1VsamkaEnQJQ",
+    "title": "Admirals \u010cesk\u00e1 Republika",
+    "followers": 3540,
+    "about": "My jsme Admirals. Admirals, d\u0159\u00edve zn\u00e1m\u00fd jako Admiral Markets, je glob\u00e1ln\u00ed broker, kter\u00fd V\u00e1m nab\u00edz\u00ed n\u011bkolik produkt\u016f a slu\u017eeb pro ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCeuxY0a4E7OL05_bNrblyOA",
+  "pick_title": "Admirals",
+  "pick_followers": 38500,
+  "pick_score": 1,
+  "fixed": "Admirals (the search picked Admirals France)"
+ },
+ "xm": {
+  "key": "xm",
+  "name": "XM",
+  "query": "XM forex broker",
+  "pos": 66,
+  "section": "S3",
+  "focus": "Gold volatility and live education",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCP-fT4LhpKEArkNROxJHktw",
+    "title": "XM",
+    "followers": 132000,
+    "about": "XM is the trading name of XM Group, a multi-awarded and internationally acknowledged financial services group that provides ...",
+    "score": 1
+   },
+   {
+    "id": "UCB-45ynEztxS7SE-uFsVgNw",
+    "title": "Ahmed XM",
+    "followers": 108000,
+    "about": "Professional SMC Trader Crypto and Forex Financial Market Analyst My mission is to make sure every Beginner is ...",
+    "score": 1
+   },
+   {
+    "id": "UCx9QxRXsnt3S0y5VyaJDM3A",
+    "title": "XM South Asia",
+    "followers": 12600,
+    "about": "XM is the trading name of XM Group, a multi-awarded and internationally acknowledged financial services group that provides ...",
+    "score": 1
+   },
+   {
+    "id": "UC_yz7N8q463Tq1sEPjV_yzg",
+    "title": "XM Mongolia",
+    "followers": 6290,
+    "about": "XM \u2013 \u0414\u044d\u043b\u0445\u0438\u0439\u0434 \u0445\u04af\u043b\u044d\u044d\u043d \u0437\u04e9\u0432\u0448\u04e9\u04e9\u0440\u04e9\u0433\u0434\u0441\u04e9\u043d \u0441\u0430\u043d\u0445\u04af\u04af\u0433\u0438\u0439\u043d \u04af\u0439\u043b\u0447\u0438\u043b\u0433\u044d\u044d\u043d\u0438\u0439 \u0431\u0440\u043e\u043a\u0435\u0440 XM \u043d\u044c \u043e\u043b\u043e\u043d \u0443\u043b\u0441\u044b\u043d \u0448\u0430\u0433\u043d\u0430\u043b \u0445\u04af\u0440\u0442\u0441\u044d\u043d, \u0441\u0430\u043d\u0445\u04af\u04af\u0433\u0438\u0439\u043d ...",
+    "score": 1
+   },
+   {
+    "id": "UCz8P6TZ_Y4V-Ace918nu-rw",
+    "title": "XM Europe",
+    "followers": 735,
+    "about": "XM, is the trading name of XM Group that offers online trading in forex, stocks, equity indices, commodities, precious metals, and ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCP-fT4LhpKEArkNROxJHktw",
+  "pick_title": "XM",
+  "pick_followers": 132000,
+  "pick_score": 1
+ },
+ "fxtm": {
+  "key": "fxtm",
+  "name": "FXTM",
+  "query": "FXTM",
+  "pos": 67,
+  "section": "S3",
+  "focus": "Gold outlooks and macro drivers",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UC_LHYywERHCnt_L5pvOen5A",
+  "pick_title": "FXTM",
+  "pick_followers": 56400,
+  "pick_score": null,
+  "fixed": "found by handle @FXTMGlobal (the channel search returned no channel)"
+ },
+ "hfm": {
+  "key": "hfm",
+  "name": "HFM",
+  "query": "HFM HF Markets",
+  "pos": 68,
+  "section": "S3",
+  "focus": "Gold analysis and beginner webinars",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCpDk2sR2Lac7jZPLcxH-x0w",
+    "title": "HFM",
+    "followers": 66900,
+    "about": "HFM is an award-winning multi asset broker, providing trading services and facilities to both retail and institutional clients. HFM is ...",
+    "score": 1
+   },
+   {
+    "id": "UCc0G5bJ8_lsbxiJDVyWhgOQ",
+    "title": "HFM Kenya",
+    "followers": 3690,
+    "about": "HFM is an award-winning multi asset broker, providing trading services and facilities to both retail and institutional clients. HFM is ...",
+    "score": 1
+   },
+   {
+    "id": "UCCZoqJdz9oO1iAqgZhW-Yjw",
+    "title": "HFM India",
+    "followers": 250,
+    "about": "Welcome to HFM \u2013 Where Creativity Meets Passion HFM is more than just a YouTube channel \u2014 it's a growing community built ...",
+    "score": 1
+   },
+   {
+    "id": "UCkge0FKdAg6Qw54fwPZaxWQ",
+    "title": "HFM Malaysia",
+    "followers": 2840,
+    "about": "HFM ialah broker pelbagai aset yang diiktiraf yang menawarkan perkhidmatan dan kemudahan dagangan kepada pelanggan ...",
+    "score": 1
+   },
+   {
+    "id": "UCoH89GJwn1IdB4J916jyBKA",
+    "title": "HFM Nigeria",
+    "followers": 7470,
+    "about": "HFM is an award-winning multi asset broker, providing trading services and facilities to both retail and institutional clients. HFM is ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCpDk2sR2Lac7jZPLcxH-x0w",
+  "pick_title": "HFM",
+  "pick_followers": 66900,
+  "pick_score": 1
+ },
+ "exness": {
+  "key": "exness",
+  "name": "Exness",
+  "query": "Exness",
+  "pos": 69,
+  "section": "S3",
+  "focus": "Trading education and market discussions",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC3G2LxdQoq5QwdeTWpiZ91g",
+    "title": "Exness",
+    "followers": 165000,
+    "about": "Exness is a global multi-asset online trading broker that leverages advanced algorithms to deliver superior trading conditions.",
+    "score": 1
+   },
+   {
+    "id": "UClYdxTD918Dcx8frw_xn4DQ",
+    "title": "Exness Asia",
+    "followers": 143000,
+    "about": "Exness is a global multi-asset online trading broker that leverages advanced algorithms to deliver superior trading conditions.",
+    "score": 1
+   },
+   {
+    "id": "UCvtt1l-b-HXjy0Me2zB3nTQ",
+    "title": "Exness LATAM",
+    "followers": 515000,
+    "about": "Exness es un br\u00f3ker global de trading online multi-activos que aprovecha algoritmos avanzados para ofrecer condiciones ...",
+    "score": 1
+   },
+   {
+    "id": "UCFPXIlji5xpJefbK458Z6kQ",
+    "title": "Exness Life",
+    "followers": 2170,
+    "about": "This is the official Exness Life Youtube Channel page. The Exness Group is an international award-winning multi-asset broker, ...",
+    "score": 1
+   },
+   {
+    "id": "UChjcWC7B7JnPwjrKa1OkFPQ",
+    "title": "Exness Forex Trading",
+    "followers": 1960,
+    "about": "Exness is one of the world's most trusted and popular Forex brokers, chosen by millions of traders globally. With over 53000 ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCvtt1l-b-HXjy0Me2zB3nTQ",
+  "pick_title": "Exness LATAM",
+  "pick_followers": 515000,
+  "pick_score": 1
+ },
+ "vantage": {
+  "key": "vantage",
+  "name": "Vantage",
+  "query": "Vantage Markets",
+  "pos": 70,
+  "section": "S3",
+  "focus": "Gold analysis and trading webinars",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC-6WpAgZ8HnOka_ImSvBj6Q",
+    "title": "Vantage Markets",
+    "followers": 62700,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UClcIRy3ujqlNR5hl3DdUZVQ",
+    "title": "Vantage Markets South Asia",
+    "followers": 2850,
+    "about": "Your Go-To Multi Asset Trading Partner.",
+    "score": 1
+   },
+   {
+    "id": "UCOMu3dJrtPD4B03MwP_bu2Q",
+    "title": "Vantage Markets Manager",
+    "followers": 21,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCYfom_b80iJuhYn2DjEqFIQ",
+    "title": "Vantage Markets MN",
+    "followers": 401,
+    "about": "\u0411\u0438\u0434 \u0431\u043e\u043b +1000 \u0431\u04af\u0442\u044d\u044d\u0433\u0434\u044d\u0445\u04af\u04af\u043d\u0438\u0439\u0433 \u043d\u044d\u0433 \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0434 \u0431\u0430\u0433\u0442\u0430\u0430\u0441\u0430\u043d \u043e\u043b\u043e\u043d \u0443\u043b\u0441\u044b\u043d CFD \u0431\u0440\u043e\u043a\u0435\u0440.",
+    "score": 1
+   },
+   {
+    "id": "UCOy9UB_pp-gxLBIwO-GWsCw",
+    "title": "Vantage Markets",
+    "followers": null,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UC-6WpAgZ8HnOka_ImSvBj6Q",
+  "pick_title": "Vantage Markets",
+  "pick_followers": 62700,
+  "pick_score": 1
+ },
+ "fpmarkets": {
+  "key": "fpmarkets",
+  "name": "FP Markets",
+  "query": "FP Markets",
+  "pos": 71,
+  "section": "S3",
+  "focus": "Gold structure, technical targets, macro drivers",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCSxiyi-39LQ1IrumxftSZUQ",
+    "title": "FP Markets",
+    "followers": 19600,
+    "about": "FP Markets is a global, multi-regulated and award-winning CFD and Forex Broker established in 2005 in Sydney, Australia.",
+    "score": 1
+   },
+   {
+    "id": "UCzB_4_yJwrnP_sjW5uJIaBg",
+    "title": "FP Markets Latam",
+    "followers": 2490,
+    "about": "FP Markets was established in Australia in 2005 and is a multi-regulated broker recognised for its excellence in the financial ...",
+    "score": 1
+   },
+   {
+    "id": "UCuxmlzXVjS7bphSpOrkJmuQ",
+    "title": "Fpmarkets Review",
+    "followers": 21,
+    "about": "TradingGator has written an unbias review of FP Markets which is a great Forex and CFD broker offering Forex, crypto, ...",
+    "score": 1
+   },
+   {
+    "id": "UCkHTwI7KA0Tq3nCjdyeL5sQ",
+    "title": "Open FP Markets Account",
+    "followers": 1,
+    "about": "TradingGator's guide on How to Open an FP Markets Account helps traders setting up with FP Markets online broker. This is a ...",
+    "score": 1
+   },
+   {
+    "id": "UC5P1NiQw-XYbKrzdPiegoUw",
+    "title": "FP Trading",
+    "followers": 2500,
+    "about": "FP Trading is a global Forex and CFD broker providing access to 1000+ financial instruments across Forex, Commodities, Indices, ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCSxiyi-39LQ1IrumxftSZUQ",
+  "pick_title": "FP Markets",
+  "pick_followers": 19600,
+  "pick_score": 1
+ },
+ "icmarkets": {
+  "key": "icmarkets",
+  "name": "IC Markets",
+  "query": "IC Markets",
+  "pos": 72,
+  "section": "S3",
+  "focus": "Gold webinars and live technical analysis",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCZh0uYGvBb4L63JRuDrIDKQ",
+    "title": "IC ( Formerly IC Markets)",
+    "followers": 24500,
+    "about": "Trading derivatives involves high risk to your capital. This content is not intended for EU residents.",
+    "score": 1
+   },
+   {
+    "id": "UCOYatppNGIaS0uEW3D6T8eg",
+    "title": "IC Markets AU",
+    "followers": 12800,
+    "about": "International Capital Markets Pty Ltd with registration number 123 289 109, is regulated by the Australian Securities and ...",
+    "score": 1
+   },
+   {
+    "id": "UC0YBriyWRxe8K-IA4Mgc_zQ",
+    "title": "IC en Espa\u00f1ol (Anteriormente IC Markets)",
+    "followers": 8150,
+    "about": "Este contenido no est\u00e1 dirigido a los residentes de Espa\u00f1a. Tu Ventaja en Trading Operar valores implica un riesgo significativo ...",
+    "score": 1
+   },
+   {
+    "id": "UC3q1w0wH3A89GdnIajwVBrg",
+    "title": "IC Markets em Portugu\u00eas",
+    "followers": 5450,
+    "about": "Provedor de Trading Online Conte\u00fado n\u00e3o destinado a residentes da UE. \u26a0\ufe0f Fazer Trading de CFDs envolve altos riscos.",
+    "score": 1
+   },
+   {
+    "id": "UCYL2DZgaegT2NYU0nljaoRg",
+    "title": "IC Markets",
+    "followers": null,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCZh0uYGvBb4L63JRuDrIDKQ",
+  "pick_title": "IC ( Formerly IC Markets)",
+  "pick_followers": 24500,
+  "pick_score": 1
+ },
+ "eightcap": {
+  "key": "eightcap",
+  "name": "Eightcap Global",
+  "query": "Eightcap",
+  "pos": 73,
+  "section": "S3",
+  "focus": "Gold outlooks and market education",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCa77H1ycVUAG_M3aToCPk8w",
+    "title": "Eightcap Global",
+    "followers": 7110,
+    "about": "Eightcap is a global trading fintech on a mission to empower traders with market-leading solutions. From an award winning ...",
+    "score": 1
+   },
+   {
+    "id": "UC2mWthxyQe9LInyr4mCz2-w",
+    "title": "Eightcap Challenges",
+    "followers": 765,
+    "about": "Eightcap Challenges Master your trading. Earn real money. Take on simulated trading challenges on leading trading platforms.",
+    "score": 1
+   },
+   {
+    "id": "UCsWGeIpZTJc99pv5je-L1JQ",
+    "title": "eightcap ",
+    "followers": 8,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCR2zOhaD-79SejhkLog2B5Q",
+    "title": "Eightcap Thailand",
+    "followers": 1170,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCc82ypgWFv0Z_IcfPzA8tVw",
+    "title": "Eightcap\u4e2d\u6587",
+    "followers": 545,
+    "about": "\u6b61\u8fce\u8a02\u95b1eightcap\u5b98\u65b9\u4e2d\u6587\u983b\u9053 \u5728eightcap\u4ea4\u6613\u7f8e\u80a1 \u4ee5\u5dee\u50f9\u5408\u7d04\uff08CFD\uff09\u5f62\u5f0f\u4ea4\u6613\u8d85\u904e200+\u7a2e\u7f8e\u80a1\u624b\u7e8c\u8cbb\u4f4e\u81f30.02\u7f8e\u91d1 \u7368\u5bb6 ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCa77H1ycVUAG_M3aToCPk8w",
+  "pick_title": "Eightcap Global",
+  "pick_followers": 7110,
+  "pick_score": 1
+ },
+ "axi": {
+  "key": "axi",
+  "name": "Axi",
+  "query": "Axi trading",
+  "pos": 74,
+  "section": "S3",
+  "focus": "Gold trading foundations",
+  "earlier": "",
+  "candidates": [],
+  "pick": null,
+  "pick_title": null,
+  "pick_followers": null,
+  "pick_score": null,
+  "fixed": "not found: the search found no channel and @AxiGlobal answered with a 3-follower channel, not the broker's",
+  "uncertain": false
+ },
+ "tickmill": {
+  "key": "tickmill",
+  "name": "Tickmill",
+  "query": "Tickmill",
+  "pos": 75,
+  "section": "S3",
+  "focus": "Commodity education and technical analysis",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UCygXlFW43dWBKnNty1s-W_g",
+  "pick_title": "Tickmill",
+  "pick_followers": 35600,
+  "pick_score": null,
+  "fixed": "found by handle @TickmillGlobal (the channel search returned no channel)"
+ },
+ "pepperstone": {
+  "key": "pepperstone",
+  "name": "Pepperstone",
+  "pos": 76,
+  "section": "S3",
+  "focus": "Gold, dollar, yields, event-risk analysis",
+  "earlier": "gold channels 21-40 (#40)",
+  "pick": "UCrNLfyB-wvPotj4RHR_dcSA",
+  "pick_title": "Pepperstone Australia",
+  "pick_followers": 420000
+ },
+ "tradestation": {
+  "key": "tradestation",
+  "name": "TradeStation",
+  "query": "TradeStation",
+  "pos": 77,
+  "section": "S3",
+  "focus": "Futures tools and strategy testing",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCkgawWP6JCrYhTARr8dXoIw",
+    "title": "TradeStation",
+    "followers": 68400,
+    "about": "Welcome to the home of those born to trade. This channel is where you'll find advanced trading insights, platform walkthroughs, ...",
+    "score": 1
+   },
+   {
+    "id": "UC9jGzQ3f5jvjLLax9vm3oRA",
+    "title": "TradeStation",
+    "followers": 2,
+    "about": "1. Warrior Trading: Known for day trading strategies and education. 2. TheChartGuys: Provides technical analysis and trading ...",
+    "score": 1
+   },
+   {
+    "id": "UCfTLouzzR3bBIRjUX9ucKqQ",
+    "title": "TradeStation",
+    "followers": 10,
+    "about": "TradeStation is your complete Finance Guide. Everything about money, investments & business is explained in the easiest way.",
+    "score": 1
+   },
+   {
+    "id": "UCYydVnZYK9mZBvhT83-QlDQ",
+    "title": "@TradeStation",
+    "followers": null,
+    "about": "Welcome to TradeStation, where we're focused on delivering the ultimate trading experience. We've got what you need from new ...",
+    "score": 1
+   },
+   {
+    "id": "UCQ24qx2cf8Eo6UrYkW30_4w",
+    "title": "Trade Station",
+    "followers": 18,
+    "about": "Disclaimer I am not Sebi registered analyst all posts are only for educational purposes so I am not responsible for any profit/loss ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCkgawWP6JCrYhTARr8dXoIw",
+  "pick_title": "TradeStation",
+  "pick_followers": 68400,
+  "pick_score": 1
+ },
+ "ampfutures": {
+  "key": "ampfutures",
+  "name": "AMP Futures",
+  "query": "AMP Futures",
+  "pos": 78,
+  "section": "S3",
+  "focus": "Futures platforms and execution education",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UCvuH8aXBp916uCsc-i8qj4A",
+  "pick_title": "AMP Futures",
+  "pick_followers": 16700,
+  "pick_score": null,
+  "fixed": "found by handle @AMPFutures (the channel search returned no channel)"
+ },
+ "stonex": {
+  "key": "stonex",
+  "name": "StoneX",
+  "query": "StoneX",
+  "pos": 79,
+  "section": "S3",
+  "focus": "Precious metals and macroeconomic analysis",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC5a8rKMaVmaViwJvmCMl-1Q",
+    "title": "StoneX",
+    "followers": 12400,
+    "about": "Connection isn't just something we provide \u2014 it's who we are. Welcome to the official StoneX YouTube channel, where we we ...",
+    "score": 1
+   },
+   {
+    "id": "UCfuify_OG9qpTcEPoRi2i5Q",
+    "title": "StoneX Global",
+    "followers": 362000,
+    "about": "StoneX Global has transformed into a lifestyle brand, dedicated to delivering enriching experiences. We celebrate natural stone ...",
+    "score": 1
+   },
+   {
+    "id": "UCC_WMKB9CqxkZ4ID47q7ZVQ",
+    "title": "STONEX TV",
+    "followers": 12900,
+    "about": "Hello guys, \u2764\ufe0f Welcome to my channel \u2764\ufe0f This is a entertainment channel where you will get all kinds of dramas romantic, ...",
+    "score": 1
+   },
+   {
+    "id": "UCUJ8IP6a1UjFYwmijR5W_wA",
+    "title": "Rms Stonex",
+    "followers": 14600,
+    "about": "RMS stonex was established in 1978 mentoring by Mr. Mahesh Chand Ladha. Then continued by Mr. Rohit Ladha & Mr.Rahul ...",
+    "score": 1
+   },
+   {
+    "id": "UC7xacYGmNHod0RCB-VuzPkQ",
+    "title": "STONEX FF ",
+    "followers": 1690,
+    "about": "Second Channel: STONEX 2.0 Business Email: stonexff69@gmail.com.",
+    "score": 1
+   }
+  ],
+  "pick": "UCfuify_OG9qpTcEPoRi2i5Q",
+  "pick_title": "StoneX Global",
+  "pick_followers": 362000,
+  "pick_score": 1
+ },
+ "fxcm": {
+  "key": "fxcm",
+  "name": "FXCM",
+  "query": "FXCM",
+  "pos": 80,
+  "section": "S3",
+  "focus": "Market analysis and trading education",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCEcTNlOJZSPEyNmQ9D1LNfg",
+    "title": "FXCM",
+    "followers": 20300,
+    "about": "Access global markets with FXCM: Forex, CFDs, all paired with advanced platforms, tools and education. Stratos Markets Limited: ...",
+    "score": 1
+   },
+   {
+    "id": "UCLtJbeosamyW5eKFbWJylqg",
+    "title": "FXCM Arabic",
+    "followers": 2510,
+    "about": "\u062a\u0645 \u062a\u0623\u0633\u064a\u0633 \u0634\u0631\u0643\u0629 (\u201cFXCM\u201d) Stratos Global LLC \u0641\u064a \u0633\u0627\u0646\u062a \u0641\u0646\u0633\u0646\u062a \u0648\u062c\u0632\u0631 \u063a\u0631\u064a\u0646\u0627\u062f\u064a\u0646 \u060c \u0645\u0639 \u0631\u0642\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u0634\u0631\u0643\u0629 1776 LLC 2022\u060c \u0648\u0647\u064a \u0634\u0631\u0643\u0629 ...",
+    "score": 1
+   },
+   {
+    "id": "UCJKOWjOmP-435YqZmoXZfig",
+    "title": "FXCM LATAM",
+    "followers": 8720,
+    "about": "Acceda a los mercados globales con FXCM: Forex, CFD, todo ello acompa\u00f1ado de plataformas avanzadas, herramientas y ...",
+    "score": 1
+   },
+   {
+    "id": "UChVSN5oK73BSZcWl0KZtxWQ",
+    "title": "FXCM Technical Support",
+    "followers": 1430,
+    "about": "The FXCM group of companies (collectively, the \"FXCM Group\") is a leading provider of online foreign exchange (forex) trading, ...",
+    "score": 1
+   },
+   {
+    "id": "UCI3Yvx1PCCKl9xXxN15ZHMg",
+    "title": "FXCM",
+    "followers": 33,
+    "about": "Forex Capital Market a diverse range of forex pairs and cryptocurrencies while also providing comprehensive training for traders.",
+    "score": 1
+   }
+  ],
+  "pick": "UCEcTNlOJZSPEyNmQ9D1LNfg",
+  "pick_title": "FXCM",
+  "pick_followers": 20300,
+  "pick_score": 1
+ },
+ "kitconews": {
+  "key": "kitconews",
+  "name": "Kitco NEWS",
+  "query": "Kitco NEWS",
+  "pos": 81,
+  "section": "S4",
+  "focus": "Gold-market interviews and expert outlooks",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC9ijza42jVR3T6b8bColgvg",
+    "title": "Kitco NEWS",
+    "followers": 791000,
+    "about": "Kitco News brings you interviews and market coverage on gold, silver, precious metals, mining, commodities, crypto and the ...",
+    "score": 1
+   },
+   {
+    "id": "UC5umxKHiae8vKnzH0HMhNMg",
+    "title": "KITCO NEWS ",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCEWyXYbIJGs1GX7VqKExjVg",
+    "title": "Kitco Mining",
+    "followers": 29500,
+    "about": "The Global Leader In Resource News Kitco Mining delivers the latest news, in-depth analysis and valuable insights into the ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCss_4qIltZ7DRDil4wJqBIw",
+    "title": "Kitco NEWS",
+    "followers": 11,
+    "about": "Bitcoin is the Future!!",
+    "score": 1
+   },
+   {
+    "id": "UCsu9p8rEo49bdf9A17KNvIw",
+    "title": "Kitco Metals Inc.",
+    "followers": 833,
+    "about": "Kitco Metals Inc. is a leading retailer of precious metals and the world's favorite provider of precious metals market information.",
+    "score": 0.5
+   }
+  ],
+  "pick": "UC9ijza42jVR3T6b8bColgvg",
+  "pick_title": "Kitco NEWS",
+  "pick_followers": 791000,
+  "pick_score": 1
+ },
+ "worldgoldcouncil": {
+  "key": "worldgoldcouncil",
+  "name": "World Gold Council",
+  "query": "World Gold Council",
+  "pos": 82,
+  "section": "S4",
+  "focus": "Gold demand, ETFs, central banks, market research",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UClnRIMiqpGha91ld0Zs4mwg",
+  "pick_title": "World Gold Council",
+  "pick_followers": 560000,
+  "pick_score": null,
+  "fixed": "found by handle @WorldGoldCouncil (the channel search returned no channel)"
+ },
+ "goldsilver": {
+  "key": "goldsilver",
+  "name": "GoldSilver",
+  "query": "GoldSilver",
+  "pos": 83,
+  "section": "S4",
+  "focus": "Monetary cycles and precious-metals commentary",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCThv5tYUVaG4ZPA3p6EXZbQ",
+    "title": "GoldSilver ",
+    "followers": 875000,
+    "about": "You have been living inside the biggest financial machine in human history, and nobody ever handed you a map. So we drew one ...",
+    "score": 1
+   },
+   {
+    "id": "UC3wKpUUmzePK1lFsY47EDkg",
+    "title": "Gold Silver Forecasting",
+    "followers": 33900,
+    "about": "Chartered Financial Analyst (CFA), ICFAI University Tripura (2013) \u202212+ Year of Experience with TCS on Bloomberg Project.",
+    "score": 1
+   },
+   {
+    "id": "UC7zAMkUwTpLCpZdfA7MJQ1w",
+    "title": "Gold Silver Diaries",
+    "followers": 272,
+    "about": "Welcome to Gold & Silver Diaries \u2014 your destination for precious metals, wealth preservation, and long-term investing. In a world ...",
+    "score": 1
+   },
+   {
+    "id": "UCHVw4MehmR74eypTp5JBVjQ",
+    "title": "Orchid Research - GOLD SILVER NIFTY",
+    "followers": 14700,
+    "about": "GOLD, SILVER and STOCKS Everyone has access to the same information, I just know where to look. Follow me if you like my ...",
+    "score": 1
+   },
+   {
+    "id": "UCn0apTk_7qa38ziF_WhYG5Q",
+    "title": "TheGoldAndSilverClub",
+    "followers": 96000,
+    "about": "The Gold & Silver Club is the world's leading authority on Commodities Trading, Research and Data-Intelligence specializing in ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCThv5tYUVaG4ZPA3p6EXZbQ",
+  "pick_title": "GoldSilver ",
+  "pick_followers": 875000,
+  "pick_score": 1
+ },
+ "bullionvault": {
+  "key": "bullionvault",
+  "name": "BullionVault",
+  "query": "BullionVault",
+  "pos": 84,
+  "section": "S4",
+  "focus": "Physical gold, market structure, investment context",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCgqfHwmYlpTKIE_V17e7bPg",
+    "title": "BullionVault",
+    "followers": 9890,
+    "about": "BullionVault is the world's largest online marketplace for gold, silver, platinum and palladium. Launched in 2005 and now caring ...",
+    "score": 1
+   },
+   {
+    "id": "UCeDPJQXiX39xtZryUx12uCg",
+    "title": "Bullion Vault",
+    "followers": 4240,
+    "about": "Welcome to Bullion Vault \u2014 your source for gold, silver, precious metals, mining, markets, and macroeconomic analysis. We cover ...",
+    "score": 1
+   },
+   {
+    "id": "UCzdtzleI09zA4HxrcHu6Fww",
+    "title": "The Bullion Vault UK",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCo7ZrcqKFawxmyEL-D_6sBg",
+    "title": "BullionVault Sponsor",
+    "followers": 1,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCZ_EiA-ajkVdf5_Eo94bdLg",
+    "title": "SILVERBULLIONVAULT",
+    "followers": 2,
+    "about": "WWW.SILVER-BULLIONVAULT.COM Private investors around the world have access to the professional bullion markets.",
+    "score": 0
+   }
+  ],
+  "pick": "UCgqfHwmYlpTKIE_V17e7bPg",
+  "pick_title": "BullionVault",
+  "pick_followers": 9890,
+  "pick_score": 1
+ },
+ "bullionstar": {
+  "key": "bullionstar",
+  "name": "BullionStar",
+  "query": "BullionStar",
+  "pos": 85,
+  "section": "S4",
+  "focus": "Bullion markets and physical demand",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCQ1bdAIVYp3uW2Ce1-Gl31w",
+    "title": "BullionStar",
+    "followers": 11200,
+    "about": "For more information, please visit https://www.bullionstar.com.",
+    "score": 1
+   },
+   {
+    "id": "UCNuRVMZyV0_smG5kVl5HZaQ",
+    "title": "Bullion Star \u2b50",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCAEnAJ6XOMIoFsjQO_x5XhA",
+    "title": "BullionStar Group Agency",
+    "followers": 201,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCY5jQSzx-TLP4H8fQ3OtWqw",
+    "title": "Bullion Epic",
+    "followers": 3,
+    "about": "A Bullion lover Bullion Star Singapore Online Store https://www.bullionstar.com/?r=1199.",
+    "score": 1
+   },
+   {
+    "id": "UCmZkXMS01ndA8UUBZ57Pppg",
+    "title": "Stacking Value",
+    "followers": null,
+    "about": "I live in Singapore, (but not born here). This channel is to help those who want to more intelligently buy, own and sell precious ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCQ1bdAIVYp3uW2Ce1-Gl31w",
+  "pick_title": "BullionStar",
+  "pick_followers": 11200,
+  "pick_score": 1
+ },
+ "goldcoretv": {
+  "key": "goldcoretv",
+  "name": "GoldCore TV",
+  "query": "GoldCore TV",
+  "pos": 86,
+  "section": "S4",
+  "focus": "Gold interviews and macroeconomic themes",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCFddgboLcMQ4IUE681qvcqg",
+    "title": "GoldCore TV",
+    "followers": 74100,
+    "about": "Founded in 2003, GoldCore are one of the leading gold brokers and storage providers in the world. We are international gold and ...",
+    "score": 1
+   },
+   {
+    "id": "UC2_WyhaEO7mv8uYcuUlRSPw",
+    "title": "@GoldCoreLab",
+    "followers": 25,
+    "about": "Welcome to GoldCore Lab! Discover the fascinating world of gold recovery from electronic waste through hyper-realistic industrial ...",
+    "score": 1
+   },
+   {
+    "id": "UCfW0cuzvO1DU7Za4k3t5q9Q",
+    "title": "Charles Nenner Research Center",
+    "followers": 5530,
+    "about": "Reliable & unique Charles Nenner's market forecast system, that makes difference in your investment decisions. Dr. Charles ...",
+    "score": 0
+   },
+   {
+    "id": "UC_8yAjlru6c1mUhPcZnD0HQ",
+    "title": "FQedits",
+    "followers": 647,
+    "about": "Edits n stuff.",
+    "score": 0
+   },
+   {
+    "id": "UCVXiNvCjBr2G77kRoMdudMA",
+    "title": "SKIBIDI KUN96",
+    "followers": 9,
+    "about": "DISCLAIMER This channel features creative, scripted simulations created in Garry's Mod. 100% Fictional & Game-Based All ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCFddgboLcMQ4IUE681qvcqg",
+  "pick_title": "GoldCore TV",
+  "pick_followers": 74100,
+  "pick_score": 1
+ },
+ "schiffgold": {
+  "key": "schiffgold",
+  "name": "SchiffGold",
+  "query": "SchiffGold",
+  "pos": 87,
+  "section": "S4",
+  "focus": "Monetary policy and precious-metals commentary",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC1VriYfbJSm2XT0fDW6-Zdw",
+    "title": "SchiffGold",
+    "followers": 52600,
+    "about": "Founded by renowned economic forecaster and gold expert Peter Schiff, SchiffGold is dedicated to the philosophy that owning ...",
+    "score": 1
+   },
+   {
+    "id": "UCIjuLiLHdFxYtFmWlbTGQRQ",
+    "title": "Peter Schiff",
+    "followers": 640000,
+    "about": "Peter Schiff is the Founder of Euro Pacific Asset Management and SchiffGold, a physical precious metals dealer. With nearly four ...",
+    "score": 1
+   },
+   {
+    "id": "UCPd9JlFz521cGRdTlZxBlfg",
+    "title": " Peter Schiff Gold",
+    "followers": 13,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCqTiWWBKYZ8tKOo4JkQOJIg",
+    "title": "Schiff Clips",
+    "followers": 11400,
+    "about": "Clips from The Peter Schiff Show Podcast as well as various podcast appearances. Follow my main YouTube channel for even ...",
+    "score": 1
+   },
+   {
+    "id": "UCSTESu9rDIhYxzmKEh1piaA",
+    "title": "Peter Schitt",
+    "followers": 615,
+    "about": "Peter Schitt \u2721 is a libertarian shill and hyperinflation scaremonger who has acquired a large following on Youtube. His followers ...",
+    "score": 0
+   }
+  ],
+  "pick": "UC1VriYfbJSm2XT0fDW6-Zdw",
+  "pick_title": "SchiffGold",
+  "pick_followers": 52600,
+  "pick_score": 1,
+  "fixed": "SchiffGold (the search picked Peter Schiff)"
+ },
+ "itmtrading": {
+  "key": "itmtrading",
+  "name": "ITM Trading",
+  "query": "ITM Trading",
+  "pos": 88,
+  "section": "S4",
+  "focus": "Gold, monetary conditions, economic interviews",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCom1i7_NVeSUNyJyuR_NbMQ",
+    "title": "ITM TRADING, INC.",
+    "followers": 637000,
+    "about": "Join Daniela Cambone of The Daniela Cambone Show and Taylor Kenney from Taylor Made Economics as they provide expert ...",
+    "score": 1
+   },
+   {
+    "id": "UCraobmW5aEASA18BT9Iz-fA",
+    "title": "In The Money by Zerodha",
+    "followers": 97900,
+    "about": "In The Money is an education initiative by Zerodha, built to explore trading and active investing with nuance, data, and depth.",
+    "score": 0
+   },
+   {
+    "id": "UC8v-Dwgnt5m9Omaubln4O0A",
+    "title": "TAYLOR KENNEY from ITM TRADING, INC.",
+    "followers": 194,
+    "about": "Monetary Analyst and host of Taylor Made Economics for ITM Trading. Breaking down complex economic topics so we can learn ...",
+    "score": 1
+   },
+   {
+    "id": "UCLrWGDqe2Sm4Z7RmlyUbAgg",
+    "title": "ITM Trading",
+    "followers": 1,
+    "about": "Welcome to our YouTube channel! We're Alan and Mark, your trading duo. Alan codes automated systems and trading robots, ...",
+    "score": 1
+   },
+   {
+    "id": "UCQ8r8q9vpNIFhsbXtzWOSHg",
+    "title": "ITM Trading Insights",
+    "followers": 2440,
+    "about": "For more than 28 years, Phoenix-based ITM Trading has been a nationally recognized organization for trusted, data-backed ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCom1i7_NVeSUNyJyuR_NbMQ",
+  "pick_title": "ITM TRADING, INC.",
+  "pick_followers": 637000,
+  "pick_score": 1
+ },
+ "thegoldadvisor": {
+  "key": "thegoldadvisor",
+  "name": "The Gold Advisor",
+  "query": "The Gold Advisor",
+  "pos": 89,
+  "section": "S4",
+  "focus": "Gold cycles and mining-sector research",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCjG_4Kg7ZWWs8o7EnfnDc9Q",
+    "title": "iGold Advisor",
+    "followers": 31700,
+    "about": "For gold, silver & mining investors -- contains access to all our trades, silver & gold mining investments, and physical metals ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC6pZ38O-M6sb10TB-m8PiHA",
+    "title": "Professional Golf Advisor",
+    "followers": 73400,
+    "about": "Business Contact: contact@professionalgolfadvisor.com.",
+    "score": 0.5
+   },
+   {
+    "id": "UCKLsVSkwk-zDvncl4miv1-A",
+    "title": "Plutus Advisors",
+    "followers": 12400,
+    "about": "Plutus Advisors - Research First, Invest Later Plutus Advisors, as a SEBI-registered Research Analyst (Reg. No.",
+    "score": 0.5
+   },
+   {
+    "id": "UCwih74ocIO-pZ5QrMTZG4UA",
+    "title": "Golden Advisor",
+    "followers": 10,
+    "about": "Gold, real estate and the stock market, tested with real numbers instead of hype. Golden Advisor breaks down where money ...",
+    "score": 1
+   },
+   {
+    "id": "UCVOTBwF0vnSxMRIbfSE_K_g",
+    "title": "Labour Law Advisor",
+    "followers": 5490000,
+    "about": "Labour Law Advisor (LLA) is one of India's biggest & most trusted platforms to learn personal finance, business, taxation & of ...",
+    "score": 0.5
+   }
+  ],
+  "pick": null,
+  "pick_title": null,
+  "pick_followers": null,
+  "pick_score": 1,
+  "fixed": "not found: the search's best match (Golden Advisor, 10 followers) is not it, and no handle answered",
+  "uncertain": false
+ },
+ "miningstockeducation": {
+  "key": "miningstockeducation",
+  "name": "Mining Stock Education",
+  "query": "Mining Stock Education",
+  "pos": 90,
+  "section": "S4",
+  "focus": "Mining economics and gold-sector interviews",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC9Xnap-g3EZuddiUeauMlNQ",
+    "title": "MiningStockEducation.com",
+    "followers": 51400,
+    "about": "MiningStockEducation.com exists to introduce the extreme profit potential of the natural resource sector to the investor.",
+    "score": 0.33
+   },
+   {
+    "id": "UCidsPv7XUqXch6fwCj0FqdQ",
+    "title": "Aussie stocks&Gold Analyst",
+    "followers": null,
+    "about": "Welcome to Aussie Stocks & Gold Analyst! Your guide to ASX Gold & Silver Mining Stocks. Explore the world of Australian mining ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCEAAzv2OBqxsSczKJ2QZyGQ",
+    "title": "Pushkar Raj Thakur: Stock Market Educator \ud83d\udcc8",
+    "followers": 15500000,
+    "about": "Pushkar Raj Thakur is India's Leading Stock Market Educator, Finance Influencer & Business Coach. He is a Guinness World ...",
+    "score": 0.33
+   },
+   {
+    "id": "UChEawVeS47jx9YsaoqokmuQ",
+    "title": "grace wang",
+    "followers": 2,
+    "about": "Welcome to Grace Wang! Learn about ASX gold and silver mining stocks, stock market basics, and smart investing principles.",
+    "score": 0
+   },
+   {
+    "id": "UC_HkKjpDcYbCQnkGGtO6_zA",
+    "title": "Investment Education",
+    "followers": 12,
+    "about": "Most Australians are never taught how to invest - and it costs them their financial future. IC&E was created by Martyn Goodger, ...",
+    "score": 0.33
+   }
+  ],
+  "pick": "UC9Xnap-g3EZuddiUeauMlNQ",
+  "pick_title": "MiningStockEducation.com",
+  "pick_followers": 51400,
+  "pick_score": 0.33,
+  "fixed": "MiningStockEducation.com (the search picked an unrelated channel)"
+ },
+ "palisadesgold": {
+  "key": "palisadesgold",
+  "name": "Palisades Gold Radio",
+  "query": "Palisades Gold Radio",
+  "pos": 91,
+  "section": "S4",
+  "focus": "Precious metals, macroeconomics, market cycles",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC6X0ttmzTAJt_2ebcqcIbYw",
+    "title": "Palisades Gold Radio",
+    "followers": 118000,
+    "about": "Palisades Gold Radio is the largest online discussion platform for junior mining, economics and commodities globally. Each week ...",
+    "score": 1
+   },
+   {
+    "id": "UCaoSDiNkFmGQfvhvZMWxOHw",
+    "title": "Martin Armstrong",
+    "followers": 55600,
+    "about": "Martin Armstrong is one of the most controversial yet accurate voices in economic forecasting. Founder of Armstrong Economics, ...",
+    "score": 0
+   },
+   {
+    "id": "UCEJR3OAeHBNz7aGtFRZXArQ",
+    "title": "Doug Casey's Take",
+    "followers": 81700,
+    "about": "Best-selling author, world-renowned speculator, and libertarian philosopher Doug Casey has garnered a well-earned reputation ...",
+    "score": 0
+   },
+   {
+    "id": "UCYFyHJMMKd7C8M0_TsleUQA",
+    "title": "Big Sean",
+    "followers": 4530000,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UC-6lA7uTxR1R0EDhf_JXlVA",
+    "title": "Dumb Money Media",
+    "followers": 481,
+    "about": "\"I Am The King Of Money!\" \"Donation Pile\" paypal.me/dumbmoneymedia venmo.com/DumbMoneyMedia BTC: ...",
+    "score": 0
+   }
+  ],
+  "pick": "UC6X0ttmzTAJt_2ebcqcIbYw",
+  "pick_title": "Palisades Gold Radio",
+  "pick_followers": 118000,
+  "pick_score": 1
+ },
+ "davidlin": {
+  "key": "davidlin",
+  "name": "David Lin",
+  "query": "David Lin",
+  "pos": 92,
+  "section": "S4",
+  "focus": "Gold interviews and contrasting market views",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UClBMLpP3UHXLmgEypMmXPuA",
+    "title": "David Lin ",
+    "followers": 343000,
+    "about": "Welcome to The David Lin Report! I'll be reporting on the most impactful market-moving events, as well as interviewing experts in ...",
+    "score": 1
+   },
+   {
+    "id": "UCNrrn5qbpGZZMjNv_xSlK2g",
+    "title": "David Lin",
+    "followers": 606,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UChLjQ7dvmDf4Tj1TaxnbpmQ",
+    "title": "The David Lin Report Clips",
+    "followers": 7210,
+    "about": "David Lin Report Clips features short, focused highlights from interviews on The David Lin Report, as well as original content, ...",
+    "score": 1
+   },
+   {
+    "id": "UCjk2nhPpSg8SzfhgyLFnu7Q",
+    "title": "David Lin",
+    "followers": 467,
+    "about": "I was born in China, raised in Per\u00fa, and educated in the US. I built and sold a $32M delivery startup in college, and now I'm ...",
+    "score": 1
+   },
+   {
+    "id": "UCehiYdbkvI4s2oj9xBsR07g",
+    "title": "David Lin",
+    "followers": 2060,
+    "about": "Salut, c'est David. Je suis conseiller en gestion de patrimoine depuis 9 ans et fondateur de Fyneo, un collectif de conseillers ...",
+    "score": 1
+   }
+  ],
+  "pick": "UClBMLpP3UHXLmgEypMmXPuA",
+  "pick_title": "David Lin ",
+  "pick_followers": 343000,
+  "pick_score": 1
+ },
+ "investingnews": {
+  "key": "investingnews",
+  "name": "Investing News Network",
+  "query": "Investing News Network",
+  "pos": 93,
+  "section": "S4",
+  "focus": "Gold-sector news and analyst interviews",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCFX1QGky8xI9BxIFwfskTcA",
+    "title": "Investing News",
+    "followers": 75200,
+    "about": "InvestingNews.com is where knowledge meets opportunity. We have team members across the globe, covering all areas of the ...",
+    "score": 0.67
+   },
+   {
+    "id": "UC1ygNgdpxdDRHBdu8gpwcaQ",
+    "title": "Economic News Ninja",
+    "followers": 36000,
+    "about": "This is a news channel that covers the economy and finance. If it has to do with investing and money I will talk about it. I follow the ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCvytPSAB4gTNli8Htjd5YwQ",
+    "title": "Investment News Network ",
+    "followers": 2,
+    "about": "",
+    "score": 0.67
+   },
+   {
+    "id": "UCq7gWVoeUqWZhPjiel9bAdg",
+    "title": "Tiger Financial News Network",
+    "followers": 20600,
+    "about": "Bringing to you what the competition can't. Decades of trading experience, direct interaction with our hosts via chat and phone.",
+    "score": 0.67
+   },
+   {
+    "id": "UC31ZxhvBA2o9YttJEhn_paQ",
+    "title": "The Investment Newz Network",
+    "followers": 1,
+    "about": "Providing investment strategies, investing ideas, market trends, investment news and analysis for the self-directed investor.",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCFX1QGky8xI9BxIFwfskTcA",
+  "pick_title": "Investing News",
+  "pick_followers": 75200,
+  "pick_score": 0.67
+ },
+ "cpmgroup": {
+  "key": "cpmgroup",
+  "name": "CPM Group",
+  "query": "CPM Group",
+  "pos": 94,
+  "section": "S4",
+  "focus": "Precious-metals research and market drivers",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC59ED7RkMYTD9eTGr1dn98A",
+    "title": "CPM Group",
+    "followers": 26100,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCaDhefMeloxNUjRerM4RtoQ",
+    "title": "CPM",
+    "followers": 9950,
+    "about": "From the food you eat to the fuels you require, CPM plays an important role in building a more efficient and sustainable world.",
+    "score": 0.5
+   },
+   {
+    "id": "UCK4oboA-1um5I3XWeSFnZ5Q",
+    "title": "CPM GROUP",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCwHixCranjWCPBtZbceAi2A",
+    "title": "CPM Dispatch Group",
+    "followers": 4,
+    "about": "Drivers First. Results Always. The first Dispatch Group with drivers behind the knowledge of dispatching. We were drivers First, ...",
+    "score": 1
+   },
+   {
+    "id": "UCFfnHqF3ej4T-uMT8zbZi_g",
+    "title": "CPM Group",
+    "followers": 2,
+    "about": "Your partner in superior asphalt & property maintenance in Southern Ontario, Canada. Safeguarding & enhancing your pavement ...",
+    "score": 1
+   }
+  ],
+  "pick": "UC59ED7RkMYTD9eTGr1dn98A",
+  "pick_title": "CPM Group",
+  "pick_followers": 26100,
+  "pick_score": 1
+ },
+ "kinesismoney": {
+  "key": "kinesismoney",
+  "name": "Kinesis Money",
+  "query": "Kinesis Money",
+  "pos": 95,
+  "section": "S4",
+  "focus": "Gold-market discussions and monetary themes",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCXJEH6DxUixkTYhH4XxI7kQ",
+    "title": "Kinesis Money",
+    "followers": 65500,
+    "about": "Kinesis is a revolutionary monetary system, based 1:1 on allocated gold and silver that provides users with a stable store of value, ...",
+    "score": 1
+   },
+   {
+    "id": "UC6jPiLd8gnfBuqq-BNWrZ0A",
+    "title": "Kinesis Money System",
+    "followers": 27,
+    "about": "At Kinesis we share a vision of a world where money is fair and honest. Where money holds value over time. And where ...",
+    "score": 1
+   },
+   {
+    "id": "UCEu7ioX35Bh-jM52xMEfZLQ",
+    "title": "Kinesis Ambassadors",
+    "followers": 348,
+    "about": "This channel contains Ambassador generated content related to the Kinesis Monetary System. We are supportive of the project, ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC_084i4km6_xE0SOjNrHWJQ",
+    "title": "Kinesis Referral Program",
+    "followers": 129,
+    "about": "... Kinesis Affiliate Marketing Platform (The KAMP), Kinesis Currency Exchange (KCX), Kinesis Coins (KYX), Kinesis Commercial ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCfJ4Fj6BSY6U-YpQrf7OGmw",
+    "title": "KinesisDaily",
+    "followers": 27,
+    "about": "Welcome to KinesisDaily \u2013 Your Daily Dose of Financial Revolution! **Pioneering Financial Insight:** Dive into the dynamic ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCXJEH6DxUixkTYhH4XxI7kQ",
+  "pick_title": "Kinesis Money",
+  "pick_followers": 65500,
+  "pick_score": 1
+ },
+ "sdbullion": {
+  "key": "sdbullion",
+  "name": "SD Bullion",
+  "query": "SD Bullion",
+  "pos": 96,
+  "section": "S4",
+  "focus": "Physical demand and precious-metals updates",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCUOFyNJ-2WrJ028wRbm2dAQ",
+    "title": "SD Bullion",
+    "followers": 91500,
+    "about": "This is the official YouTube channel for SDBullion.com We offer the USA's lowest-priced physical Gold, Platinum, & Silver ...",
+    "score": 1
+   },
+   {
+    "id": "UCxo5kQ1wDEn9DxXVMXs7XdQ",
+    "title": "SD.Bullion.Clipsz",
+    "followers": null,
+    "about": "Your go to source for trusted gold, silver, and precious metal investing. SD Bullion is one of the most well-known bullion dealers in ...",
+    "score": 1
+   },
+   {
+    "id": "UCDipaJ7SY6zv5bheGBa7ktQ",
+    "title": "SD Bullion Gold Clips",
+    "followers": 1,
+    "about": "CRATF95K.",
+    "score": 1
+   },
+   {
+    "id": "UCyp_Iza74yFFIt_pPrSr44A",
+    "title": "SD Bullion CEO",
+    "followers": 13,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCeVY57AJdg6QjFfNbjTBHrg",
+    "title": "BullionHunters",
+    "followers": 80,
+    "about": "... Metals Exchange Bullion Exchanges Bold Precious Metals Hero Bullion JM Bullion Money Metals Exchange SD Bullion Silver ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCUOFyNJ-2WrJ028wRbm2dAQ",
+  "pick_title": "SD Bullion",
+  "pick_followers": 91500,
+  "pick_score": 1
+ },
+ "moneymetals": {
+  "key": "moneymetals",
+  "name": "Money Metals",
+  "query": "Money Metals Exchange",
+  "pos": 97,
+  "section": "S4",
+  "focus": "Bullion markets and economic commentary",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCXPvtSNFvh9FJrwN02crJ_A",
+    "title": "Money Metals",
+    "followers": 18400,
+    "about": "Money Metals \u2013 The Smart Way to Buy, Sell & Store Precious Metals Looking to protect your wealth and diversify your portfolio ...",
+    "score": 1
+   },
+   {
+    "id": "UCWrZXppmEeor9ZVX-k9jddg",
+    "title": "Monetary Metals & Co.",
+    "followers": 12800,
+    "about": "Monetary Metals delivers a yield on gold, paid in gold, via its Gold Yield Marketplace\u2122 platform, by offering gold-denominated ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCXJEH6DxUixkTYhH4XxI7kQ",
+    "title": "Kinesis Money",
+    "followers": 65500,
+    "about": "Kinesis is a revolutionary monetary system, based 1:1 on allocated gold and silver that provides users with a stable store of value, ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC_Tkx3Sb6OfqFUTcHXtsvJQ",
+    "title": "Pound Of Gold",
+    "followers": 17600,
+    "about": "This channel breaks down what's really happening in the silver market using data and real-world behavior, not hype or clickbait.",
+    "score": 0
+   },
+   {
+    "id": "UC4yDxEjHHdas0pI233xle7w",
+    "title": "Morss Global Finance",
+    "followers": 48,
+    "about": "Morss Global Finance is a comprehensive financial advisory platform that specializes in providing guidance on money ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCXPvtSNFvh9FJrwN02crJ_A",
+  "pick_title": "Money Metals",
+  "pick_followers": 18400,
+  "pick_score": 1
+ },
+ "arcadiaeconomics": {
+  "key": "arcadiaeconomics",
+  "name": "Arcadia Economics",
+  "query": "Arcadia Economics",
+  "pos": 98,
+  "section": "S4",
+  "focus": "Precious-metals interviews; substantial silver coverage",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC0xbkSGGxkI4AVp0BQRjnAA",
+    "title": "Arcadia Economics",
+    "followers": 108000,
+    "about": "Welcome to Arcadia Economics, where we guide you through the daily news and events in the gold and silver markets!",
+    "score": 1
+   },
+   {
+    "id": "UCHNAc57dLXaB3AUbbPbfTpg",
+    "title": "Arcadia Capital Group",
+    "followers": 29,
+    "about": "",
+    "score": 0.5
+   },
+   {
+    "id": "UCYhpYwnKIVsuHZs1txP6biA",
+    "title": "Rafi Farber",
+    "followers": 37700,
+    "about": "Monetarily philosophizing as the global credit system implodes.",
+    "score": 0
+   },
+   {
+    "id": "UCa1TiB9hzuoQwIA74-MddaA",
+    "title": "Arcadia NIOS",
+    "followers": 90,
+    "about": "Arcadia was started as a beyond school concept By Hemalatha Muralidharan in the year 1999. Providing students with academic ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCfVYBVCAK4e842izFblfj7w",
+    "title": "Silver Stock Investor",
+    "followers": 310,
+    "about": "New! Silver focused newsletter presented by Resource Maven, written by Peter Krauth Silver Stock Investor launches January 1st, ...",
+    "score": 0
+   }
+  ],
+  "pick": "UC0xbkSGGxkI4AVp0BQRjnAA",
+  "pick_title": "Arcadia Economics",
+  "pick_followers": 108000,
+  "pick_score": 1
+ },
+ "soarfinancially": {
+  "key": "soarfinancially",
+  "name": "Soar Financially",
+  "query": "Soar Financially",
+  "pos": 99,
+  "section": "S4",
+  "focus": "Gold, mining, macroeconomic interviews",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCiq8gIFmHOAWjVoQPzJWwng",
+    "title": "Soar Financially",
+    "followers": 105000,
+    "about": "Welcome to Soar Financially, where we dive deep into the financial world to bring you insightful interviews and expert analysis.",
+    "score": 1
+   },
+   {
+    "id": "UCrkR8Ej0C3ziR3uDHBarYWA",
+    "title": "Soar Financially Clips",
+    "followers": 9,
+    "about": "Official Clips Channel of the Soar Financially Podcast. All of the Soar Financially Clips are posted here for your enjoyment!",
+    "score": 1
+   },
+   {
+    "id": "UCeqMeQ68DILeKK9Y8XmwAqg",
+    "title": "Soar & Save",
+    "followers": 856,
+    "about": "Welcome to **SOARING SMART!** \u2728 Your journey to a better financial future starts here! Our goal is to help you make smarter ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCOAoufBG6CHwYySWgwvWfEg",
+    "title": "save & soar tv 123",
+    "followers": 126,
+    "about": "Welcome to the channel where motivation meets money. Here we talk about saving, investing, financial discipline, and building ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCct9t8pyy4JUN-DDUSeAGnA",
+    "title": "SwanSoar Studios",
+    "followers": 1920,
+    "about": "Welcome to Swan Soar Studios, where we navigate the currents of financial growth together! Join us as we dive deep into ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCiq8gIFmHOAWjVoQPzJWwng",
+  "pick_title": "Soar Financially",
+  "pick_followers": 105000,
+  "pick_score": 1
+ },
+ "wallstreetsilver": {
+  "key": "wallstreetsilver",
+  "name": "Wall Street Silver",
+  "query": "Wall Street Silver",
+  "pos": 100,
+  "section": "S4",
+  "focus": "Precious-metals sentiment and interviews",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCXWoMTRWJTIZwUblljo5aDQ",
+    "title": "Wall Street Bullion ",
+    "followers": 108000,
+    "about": "We are a community that loves Silver & Gold, Period. SUBSCRIBE AND WELCOME!!",
+    "score": 0.67
+   },
+   {
+    "id": "UCJC34ShbOQv_eUdopVYCRcw",
+    "title": "r/WallStreetSilver",
+    "followers": 128,
+    "about": "Official YouTube Channel of the Wall Street Silver Reddit Community. Home of the #SilverSqueeze! Without EXTREME ...",
+    "score": 0.33
+   },
+   {
+    "id": "UC_5-fOs-175Wu7R7iVIwxzQ",
+    "title": "Irontrader.Wallstreet",
+    "followers": 951,
+    "about": "Trading with Technical Analysis.",
+    "score": 0.33
+   },
+   {
+    "id": "UCNVPeM791IZ34UBWMRz4jWw",
+    "title": "Wall Street Silver Latino",
+    "followers": 1350,
+    "about": "Canal de informaci\u00f3n sobre el futuro de la econom\u00eda, humanidad y la nueva era tecnol\u00f3gica.",
+    "score": 1
+   },
+   {
+    "id": "UCXvFqGXldwrMI2XT2jDoLuQ",
+    "title": "Wall Street Silverback",
+    "followers": 64,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCXWoMTRWJTIZwUblljo5aDQ",
+  "pick_title": "Wall Street Bullion ",
+  "pick_followers": 108000,
+  "pick_score": 1,
+  "fixed": "found by handle @WallStreetBullion (the search's pick was not this channel); uncertain identity (Wall Street Silver appears to have been renamed Wall Street Bullion)",
+  "uncertain": true
+ }
+}

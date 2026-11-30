@@ -1,0 +1,231 @@
+{
+ "results": {
+  "TNU-01": {
+   "signals": 52,
+   "trades": 30,
+   "reasons": {
+    "target": 15,
+    "stop": 15
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 1.6
+  },
+  "TNU-02": {
+   "signals": 210,
+   "trades": 118,
+   "reasons": {
+    "target": 37,
+    "time": 30,
+    "stop": 51
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 1.2
+  },
+  "VAS-01": {
+   "signals": 2,
+   "trades": 2,
+   "reasons": {
+    "stop": 2
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.3
+  },
+  "VAS-02": {
+   "signals": 20,
+   "trades": 17,
+   "reasons": {
+    "time": 9,
+    "target": 5,
+    "stop": 3
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.3
+  },
+  "VAS-03": {
+   "signals": 2,
+   "trades": 1,
+   "reasons": {
+    "stop": 1
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "TWP-01": {
+   "signals": 33,
+   "trades": 33,
+   "reasons": {
+    "stop": 26,
+    "target": 7
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 1.4
+  },
+  "TNK-01": {
+   "signals": 68,
+   "trades": 60,
+   "reasons": {
+    "trail_stop": 36,
+    "stop": 24
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.8
+  },
+  "DOY-01": {
+   "signals": 307,
+   "trades": 154,
+   "reasons": {
+    "stop": 100,
+    "target": 46,
+    "time": 8
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 2.2
+  },
+  "TNU-03": {
+   "signals": 243,
+   "trades": 176,
+   "reasons": {
+    "time": 3,
+    "exit_signal": 143,
+    "target": 28,
+    "stop": 2
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 2.0
+  },
+  "TNU-04": {
+   "signals": 101,
+   "trades": 93,
+   "reasons": {
+    "target": 17,
+    "be_stop": 26,
+    "stop": 50
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 1.2
+  },
+  "FST-01": {
+   "signals": 4231,
+   "trades": 330,
+   "reasons": {
+    "be_stop": 71,
+    "stop": 183,
+    "target": 72,
+    "time": 4
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 2.6
+  },
+  "PAV-01": {
+   "signals": 20,
+   "trades": 8,
+   "reasons": {
+    "time": 3,
+    "be_stop": 2,
+    "stop": 3
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.7
+  },
+  "SBT-01": {
+   "signals": 14,
+   "trades": 14,
+   "reasons": {
+    "stop": 10,
+    "target": 4
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.3
+  },
+  "ARA-01": {
+   "signals": 150,
+   "trades": 36,
+   "reasons": {
+    "target": 9,
+    "time": 7,
+    "stop": 20
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.6
+  },
+  "TTC-01": {
+   "signals": 9,
+   "trades": 9,
+   "reasons": {
+    "time": 4,
+    "stop": 3,
+    "target": 2
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "AKS-01": {
+   "signals": 4,
+   "trades": 2,
+   "reasons": {
+    "stop": 2
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "UKS-01": {
+   "signals": 1233,
+   "trades": 301,
+   "reasons": {
+    "exit_signal": 174,
+    "stop": 119,
+    "target": 8
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 1.8
+  },
+  "FXS-01": {
+   "signals": 22,
+   "trades": 14,
+   "reasons": {
+    "time": 6,
+    "stop": 5,
+    "target": 3
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.1
+  }
+ },
+ "problems": {}
+}

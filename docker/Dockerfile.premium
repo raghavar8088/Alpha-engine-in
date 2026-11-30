@@ -24,6 +24,7 @@ COPY backend/research/youtube_shortlist_2026_11/ze_common.py backend/research/yo
 COPY backend/research/youtube_shortlist_2026_11/cards /app/backend/research/youtube_shortlist_2026_11/cards
 COPY backend/research/youtube_traderoom_2026_11/zt_traderoom.py backend/research/youtube_traderoom_2026_11/zt_strategies.py /app/backend/research/youtube_traderoom_2026_11/
 COPY backend/research/youtube_gold_2026_11/zg_gold.py backend/research/youtube_gold_2026_11/zg_strategies.py /app/backend/research/youtube_gold_2026_11/
+COPY backend/research/youtube_gold_v2_2026_11/gv_gold.py backend/research/youtube_gold_v2_2026_11/gv_strategies.py /app/backend/research/youtube_gold_v2_2026_11/
 COPY backend/app/services/index_intraday/data.py /app/backend/app/services/index_intraday/data.py
 # The liquidity-sweep books run the app's own strategy classes (liquidity_sweep.py): the shared domain/contracts package and
 # the three strategy files they import. These are not the library's package __init__s, which import every strategy.

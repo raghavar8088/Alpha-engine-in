@@ -702,6 +702,36 @@ YC5_STRATEGIES = (
 )
 for _sid, _name, _ch, _mkts in YC5_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YC5, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+# Gold Version 2 (backend/research/youtube_gold_v2_2026_11, 29 Nov 2026): the owner's 100-channel gold list; the
+# videos read from their captions, each complete method written as exact rules (gv_spec.py: E stated, I inferred,
+# A assumed, each stated rule with its video time), checked for look-ahead and fills, version v1, not backtested
+# (the owner asked for no backtests). They trade from settings.YCG2_START_T, flat at the start, Rs 10 lakh each, on
+# Delta Exchange's XAUTUSD candles with simulated orders only; new entries obey the Version 2 switches
+# (cycle._ycg2_gate), exits never do.
+YCG2 = "youtube_gold_v2"
+YC_SOURCES = YC_SOURCES + (YCG2,)
+YCG2_STRATEGIES = (
+    ('TNU-01', 'Gold 15-minute close through a clean level, a retest candle that leaves a wick, a stop order at its break; stop beyond the wick, out at 0.8R', 'Trading Nut (Daniel Holmes)', ('XAUUSD',)),
+    ('TNU-02', 'Gold 15-minute range: a close outside it trades the breakout, a sweep that closes back inside trades the rejection; target the next two-candle liquidity', 'Trading Nut (Joe Trades)', ('XAUUSD',)),
+    ('VAS-01', 'Daily key level tested, a 30-minute range on it breaks; a limit on the retest of the broken edge, stop beyond the range, target the closest 4-hour structure, 1.2R or more', 'VasilyTrader', ('XAUUSD',)),
+    ('VAS-02', '1-hour break of structure in a bullish trend: a close above the last higher high, stop below the last higher low, 1R (long only)', 'VasilyTrader', ('XAUUSD',)),
+    ('VAS-03', '4-hour liquidity grab: a sweep of a key low (high) that closes back, a change of character, a limit on its retest; stop past the sweep, target the closest 4-hour structure (swing)', 'VasilyTrader', ('XAUUSD',)),
+    ('TWP-01', "1-minute ORB: the 9:30 New York 5-minute candle's range, a close out of it on the EMA 100 side with a 70% displacement, an engulfing candle back in its gap or demand; stop below the demand, 2R", 'Trade with Pat', ('XAUUSD',)),
+    ('TNK-01', '4-hour close through a trend line (the last two lower swing highs; mirror), in on the next bar, stop under the breakout bar, trailed along the 20 SMA with no target (swing)', 'TraderNick', ('XAUUSD',)),
+    ('DOY-01', "5-minute supply and demand: a break of structure, the 200 EMA beyond the zone the run started from, a wick into it that does not close inside, in on that candle's break; stop past the zone, target the run's high", 'Doyle Exchange', ('XAUUSD',)),
+    ('TNU-03', '15-minute liquidity grab of the last swing, a 5-minute close through the level built since and a retest that holds; stop past the grab, out on a close back through, target the next liquidity', 'Trading Nut (Aaron Luc)', ('XAUUSD',)),
+    ('TNU-04', 'London session sets the side; after 7:30 New York a 1-minute close out of the 7:00-7:30 accumulation, a limit back at its edge; 30-pip stop, half at 30 pips with break-even, the rest at 75 pips', 'Trading Nut (Manuel)', ('XAUUSD',)),
+    ('FST-01', '5-minute trend scalp: 1-hour EMA 8 / 21 side, 5-minute EMAs 8 / 13 / 21 fanned out, a pullback to the EMA 8; stop order 3 pips past the last five candles, stop 3 pips past the trigger bar, half at 1R, rest 2R', 'ForexSignals TV', ('XAUUSD',)),
+    ('PAV-01', "Volume profile rule: in a bullish (bearish) 1-hour structure a limit at the bottom (top) edge of yesterday's value area, stop past the low volume area, half at its point of control, the rest at the far edge", 'Price Action Volume Trader', ('XAUUSD',)),
+    ('SBT-01', 'New York open on gold: three pushes to a new high (low) of the day around 9:30, a break in structure inside; 50 pips with a stop of at most 20 pips, out when the 8:00-11:00 window ends', 'Stacey Burke Trading', ('XAUUSD',)),
+    ('ARA-01', "4-hour premium / discount side, a 15-minute sweep of a major high (low), a break of structure with an imbalance; a limit at the 71% retracement, stop at the leg's high (low), target its low (high)", 'Ara Kerbabian', ('XAUUSD',)),
+    ('TTC-01', 'Five-wick test (1 hour): in a downtrend the fifth wick through the highest body since the last swing high is sold (mirror); stop one ATR beyond the wicks, about 1:1', 'The Trading Channel', ('XAUUSD',)),
+    ('AKS-01', 'Cypher pattern (4 hours): a B retracement of about half of X-A, a C leg beyond A; a limit at the 0.786 of X-C, stop beyond X, half at the 0.382 of C-D and the rest at the 0.618 (swing)', 'Akil Stokes', ('XAUUSD',)),
+    ('UKS-01', '5-minute scalp: 200 EMA side, the Stochastic (14, 3, 3) turning out of oversold (overbought); stop 12.5% of the daily ATR, 2R, out when the Stochastic reaches the other extreme', 'UKspreadbetting', ('XAUUSD',)),
+    ('FXS-01', "Range breakout (1 hour): a range touched three times, a solid candle closing outside it, a limit back at the broken edge; stop at the range's middle, target the range's height beyond the edge", 'Forex Salary', ('XAUUSD',)),
+)
+for _sid, _name, _ch, _mkts in YCG2_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, YCG2, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

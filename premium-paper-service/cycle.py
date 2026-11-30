@@ -38,6 +38,7 @@ from settings import YC3I_START_DATE, YC3I_START_T  # noqa: E402
 from settings import YC3J_START_DATE, YC3J_START_T  # noqa: E402
 from settings import YC4_START_DATE, YC4_START_T  # noqa: E402
 from settings import YC5_START_DATE, YC5_START_T  # noqa: E402
+from settings import YCG2_START_DATE, YCG2_START_T  # noqa: E402
 
 log = logging.getLogger("premium.cycle")
 INDEX_WARM_DAYS, GLOBAL_WARM_DAYS = 95, 45
@@ -61,6 +62,8 @@ def _is_yc(a) -> bool:
 
 
 def _yc_start(a) -> tuple[int, date]:
+    if a.source == getattr(C, "YCG2", None):
+        return YCG2_START_T, YCG2_START_DATE
     if a.source == getattr(C, "YC5", None):
         return YC5_START_T, YC5_START_DATE
     if a.source == getattr(C, "YC4", None):
@@ -92,17 +95,36 @@ def _fresh_only(db, a, market: str, docs: list[dict]) -> list[dict]:
     """The 20-channel books enter only on fresh bars: a trade this desk has not recorded before is taken only if its entry
     bar is recent (settings.YC2_LATE_S for the market's group). After a stale or missing feed, or while the desk was down,
     bars that arrive late are used for indicators and exits, but never for new entries."""
-    if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None)) or not docs:
+    if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None)) or not docs:
         return docs
     known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
     late = time.time() - YC2_LATE_S.get(C.MONEY[market].group, 1200)
     return [d for d in docs if d["_id"] in known or d["entry_t"] >= late]
 
 
+def _ycg2_gate(db, a, market: str, docs: list[dict]) -> list[dict]:
+    """Gold Version 2 entry switches (premium_meta _id "ycg2_controls": {"master": {"off": [[from_t, to_t or None], ...]},
+    "books": {sid: {"off": [...]}}}): a trade this desk has not recorded yet is not taken when its entry falls inside an
+    'off' window of the master switch or of its own. Recorded trades always stay, so their stops, targets and forced
+    exits run unchanged. No document means every switch is on."""
+    if a.source != getattr(C, "YCG2", None) or not docs:
+        return docs
+    ctl = db.premium_meta.find_one({"_id": "ycg2_controls"}) or {}
+    wins = list((ctl.get("master") or {}).get("off") or []) + list(((ctl.get("books") or {}).get(a.id) or {}).get("off") or [])
+    if not wins:
+        return docs
+    known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
+
+    def off(t) -> bool:
+        return any(w[0] <= t and (w[1] is None or t < w[1]) for w in wins)
+    return [d for d in docs if d["_id"] in known or not off(d["entry_t"])]
+
+
 def _save_book(db, a, market, trades, m, overnight, start, final, live_day):
     to_docs = R.yc_docs if _is_yc(a) else R.docs_from
     docs = [d for d in to_docs(trades, m, a.id, market, overnight, live_day) if d["date"] >= start.isoformat()]
     docs = _fresh_only(db, a, market, docs)
+    docs = _ycg2_gate(db, a, market, docs)
     return L.persist(db, a.id, market, docs, start.isoformat(), final, overnight)
 
 

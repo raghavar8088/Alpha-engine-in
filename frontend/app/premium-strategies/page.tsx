@@ -24,6 +24,7 @@ import LiveDelta from "./LiveDelta";
 import YtChannels from "./YtChannels";
 import TradeRoom from "./TradeRoom";
 import GoldYt from "./GoldYt";
+import GoldV2 from "./GoldV2";
 
 type Tab = "indian" | "crypto" | "gold" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
 const TABS: { id: Tab; label: string }[] = [
@@ -142,8 +143,9 @@ export default function PremiumStrategiesPage() {
   const [tab, setTab] = useState<Tab>("indian");
   // A link on the 20-channel tab opens a market tab on the right sub-tab with that study's strategies shown.
   const [focus, setFocus] = useState<SegFocus | null>(null);
-  // The Gold tab opens on the gold channels 21-40 strategies (v2); all gold paper accounts are its other view.
-  const [goldView, setGoldView] = useState<"v2" | "accounts">("v2");
+  // The Gold tab opens on Version 2 (the 100-channel gold list); the gold channels 21-40 strategies (v2) and all gold
+  // paper accounts are its other views.
+  const [goldView, setGoldView] = useState<"gv2" | "v2" | "accounts">("gv2");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -201,8 +203,11 @@ export default function PremiumStrategiesPage() {
       {tab === "paper" && <PaperDesk summary={summary} error={error} />}
       {tab === "gold" && (
         <div className="ps-chips" role="tablist" aria-label="Gold views">
+          <button role="tab" aria-selected={goldView === "gv2"} className={`ps-chip${goldView === "gv2" ? " on" : ""}`} onClick={() => setGoldView("gv2")}>
+            Version 2 · 100-channel gold list (new)
+          </button>
           <button role="tab" aria-selected={goldView === "v2"} className={`ps-chip${goldView === "v2" ? " on" : ""}`} onClick={() => setGoldView("v2")}>
-            Gold strategies v2 · 20 channels (new)
+            Gold strategies v2 · 20 channels
           </button>
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts
@@ -210,6 +215,7 @@ export default function PremiumStrategiesPage() {
         </div>
       )}
       {tab === "gold" && goldView === "v2" && <GoldYt summary={summary} error={error} onOpen={openSeg} />}
+      {tab === "gold" && goldView === "gv2" && <GoldV2 summary={summary} error={error} onOpen={openSeg} />}
       {(tab === "indian" || tab === "crypto" || (tab === "gold" && goldView === "accounts") || tab === "global") && (
         <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus} />
       )}
