@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
 import DeskHistory from "../../components/DeskHistory";
@@ -10,6 +10,7 @@ import TradeHistory from "./TradeHistory";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
 import {
   refreshing,
+  type AngelAccount,
   LiveTradingArming,
   LiveTradingOpenPosition,
   LiveTradingScore,
@@ -29,6 +30,14 @@ import {
 } from "../../lib/api";
 
 const REFRESH_MS = 15000;
+
+// Angel turns down account reads that arrive too close together (an HTTP 403, "exceeding access
+// rate"), and every desk in the app calls Angel with the same API key, so one refused read is
+// routine (1 Dec 2026). For this long after a good reading the page keeps that reading on screen,
+// marked with its time; past it, the red "could not be read" banner shows, as before.
+const ANGEL_HOLD_MS = 3 * 60 * 1000;
+const RATE_LIMITED = /403|access rate|exceeding/i;    // the backend's angel_client.is_rate_limited
+const clock =(ms: number) => new Date(ms).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour12: false });
 
 const inr = (v: number | null | undefined) =>
   v === null || v === undefined ? "-" : `₹${v.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
@@ -72,6 +81,10 @@ export default function LiveTradingPage() {
   const [equity, setEquity] = useState<LiveTradingEquityPoint[]>([]);
   const [daily, setDaily] = useState<LiveTradingDay[]>([]);
   const [arming, setArming] = useState<LiveTradingArming | null>(null);
+  // The Angel reading on screen (see ANGEL_HOLD_MS): the latest one, or, while Angel is turning
+  // reads down, the last good one with the time it was read and the refusal.
+  const lastGoodAngel = useRef<{ data: AngelAccount; at: number } | null>(null);
+  const [angelView, setAngelView] = useState<{ data: AngelAccount; heldAt: number | null; refusal: string | null } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -86,6 +99,14 @@ export default function LiveTradingPage() {
       ]);
       setArming(arm);
       setSummary(s);
+      const now = Date.now();
+      const good = lastGoodAngel.current;
+      if (s.angel?.available) lastGoodAngel.current = { data: s.angel, at: now };
+      setAngelView(
+        !s.angel?.available && good && now - good.at < ANGEL_HOLD_MS
+          ? { data: good.data, heldAt: good.at, refusal: s.angel?.reason ?? null }
+          : { data: s.angel, heldAt: null, refusal: null },
+      );
       setBoard(lb);
       setPositions(pos.open ?? []);
       setEquity(eq);
@@ -114,7 +135,8 @@ export default function LiveTradingPage() {
 
   const armed = !!summary?.armed;
   const killed = !!summary?.kill_switch;
-  const angel = summary?.angel;
+  const angel = angelView?.data ?? summary?.angel;
+  const angelHeldAt = angelView?.heldAt ?? null;
   // Armed with no money in the account: every order will be rejected for insufficient
   // funds, so say so plainly rather than letting the user discover it via reject counts.
   const noFunds = !!angel?.available && (angel.available_cash ?? 0) <= 0;
@@ -241,6 +263,15 @@ export default function LiveTradingPage() {
           <b>Angel One account could not be read.</b> {angel.reason}
         </div>
       )}
+      {angelHeldAt !== null && (
+        <div className="angel-held">
+          {RATE_LIMITED.test(angelView?.refusal ?? "")
+            ? `Angel turned down the latest account read (${angelView?.refusal}): it limits how often an account can be read.`
+            : `Angel did not answer the latest account read (${angelView?.refusal || "no reason given"}).`}{" "}
+          Showing the reading from {clock(angelHeldAt)} IST. This page asks again every 15 seconds, and shows the red
+          notice if Angel stays unreadable for 3 minutes.
+        </div>
+      )}
 
       {/* The big green/red LIVE TRADING switch */}
       <div className={`arm-banner ${!summary ? "unknown" : armed ? "on" : "off"}`}>
@@ -337,7 +368,8 @@ export default function LiveTradingPage() {
           label="Angel balance"
           value={angel?.available ? inr(angel.available_cash) : "—"}
           tone={angel?.available && (angel.available_cash ?? 0) <= 0 ? "loss" : undefined}
-          sub={angel?.available ? "available cash · live account" : "account unavailable"}
+          sub={!angel?.available ? "account unavailable"
+            : angelHeldAt !== null ? `available cash · read at ${clock(angelHeldAt)}` : "available cash · live account"}
         />
         <Tile label="Today P&L" value={signed(summary?.today_pnl)} tone={(summary?.today_pnl ?? 0) >= 0 ? "gain" : "loss"} sub={`breaker at −${inr(summary?.daily_loss_limit)}`} />
         <Tile label="Realised P&L" value={signed(summary?.realized_pnl)} tone={(summary?.realized_pnl ?? 0) >= 0 ? "gain" : "loss"} sub={`${summary?.closed_positions ?? 0} closed`} />
@@ -422,6 +454,11 @@ export default function LiveTradingPage() {
           <div className="empty">{angel?.reason || "Loading account…"}</div>
         ) : (
           <>
+            {angelHeldAt !== null && (
+              <div className="who">
+                The reading from {clock(angelHeldAt)} IST: Angel turned down the latest read.
+              </div>
+            )}
             {angel.client_code && (
               <div className="who">
                 Connected account: <b>{angel.client_code}</b>
@@ -671,6 +708,7 @@ export default function LiveTradingPage() {
         .verdict.v-incubating { color: var(--text-muted); }
         .notice { padding: 10px 14px; border-radius: 9px; background: var(--canvas-soft); border: 1px solid var(--panel-border); font-size: 12.5px; cursor: pointer; }
         .warn { padding: 12px 16px; border-radius: 10px; background: var(--loss-dim); border: 1px solid rgba(224,49,49,0.35); color: var(--loss); font-size: 12.5px; line-height: 1.55; }
+        .angel-held { padding: 10px 14px; border-radius: 9px; background: var(--canvas-soft); border: 1px solid var(--panel-border); color: var(--text-muted); font-size: 12px; line-height: 1.55; }
         .who { font-size: 12px; color: var(--text-muted); padding: 2px 2px 12px; }
         .acct { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; padding: 4px 2px 14px; }
         .bpos { border-top: 1px solid var(--panel-border); padding-top: 12px; }
