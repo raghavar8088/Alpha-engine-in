@@ -27,11 +27,15 @@
 // module, best-module or best-books opens one.
 // 29 Nov (night, the owner's order): every strategies table here runs Rank, Strategy, Trading, Lots, Capital invested,
 // Returns, Return % on capital, the real results, then the rank's figures and the paper side (LiveDelta cols="delta").
+// 29 Nov (night, the owner: "the same kind of structuring in the btc desk"): four more bitcoin desk tabs after its two
+// (unchanged): "Bitcoin strategies (BTCUSD)", "Ether strategies (ETHUSD)", "Best performers: Bitcoin" and "Best
+// performers: Ether" - its strategies all come from Premium Strategies, so its views split them by coin. ?tab=btc, eth,
+// best-btc or best-eth opens one.
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
 import { apiFetch } from "../../lib/api";
-import LiveDelta, { MODE, ago, usd, tone, spct, SCOPES, SCOPE_KEYS, BEST_MIN_TRADES, BEST_TOP, scopePicks, type LiveStatus,
+import LiveDelta, { MODE, ago, usd, tone, spct, SCOPES, SCOPE_KEYS, DESK_SCOPES, BEST_MIN_TRADES, BEST_TOP, scopePicks, type LiveStatus,
   type ScopeKey } from "../premium-strategies/LiveDelta";
 
 type DeskKey = "crypto" | "gold";
@@ -44,6 +48,11 @@ const SCOPE_INTRO: Record<ScopeKey, string> = {
   module: "The gold desk's Gold Desk module strategies: the Gold Desk Strategy Factory board's picks (from 19 Nov, its whole top 209 since 27 Nov) and the templates of the Gold Desk's H1 test (from 18 Nov). They trade on the gold desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
   "best-module": `The Gold Desk module's best performers on real money so far: in profit after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades, the ${BEST_TOP} with the most profit first. They trade on the gold desk like every other strategy there; this tab shows only them.`,
   "best-books": `The Premium Strategies books' best performers on real money so far: in profit after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades, the ${BEST_TOP} with the most profit first. They trade on the gold desk like every other strategy there; this tab shows only them.`,
+  // the bitcoin desk's four views (29 Nov, night)
+  btc: "The bitcoin desk's strategies that trade bitcoin, on Delta's BTCUSD. Every strategy on the bitcoin desk is a Premium Strategies book, so its tabs split them by coin. They trade on the bitcoin desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
+  eth: "The bitcoin desk's strategies that trade ether, on Delta's ETHUSD (the ether books of DD-04, BX-02, DD-03 and BX-01 when this tab was made). Every strategy on the bitcoin desk is a Premium Strategies book, so its tabs split them by coin. They trade on the bitcoin desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
+  "best-btc": `The best performers on bitcoin (BTCUSD) on real money so far: in profit after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades, the ${BEST_TOP} with the most profit first. They trade on the bitcoin desk like every other strategy there; this tab shows only them.`,
+  "best-eth": `The best performers on ether (ETHUSD) on real money so far: in profit after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades, the ${BEST_TOP} with the most profit first. They trade on the bitcoin desk like every other strategy there; this tab shows only them.`,
 };
 const DESKS: { key: DeskKey; label: string; product: string; path: string; intro: string }[] = [
   { key: "crypto", label: "Bitcoin desk", product: "BTCUSD · ETHUSD", path: "/api/premium-paper/live/desk/crypto",
@@ -98,9 +107,10 @@ export default function DeltaLiveTradingPage() {
       // ?desk=gold&book=premium, or ?desk=premium_gold, opens the gold desk's Premium Gold Strategies tab
       if (q === "premium_gold" || (q === "gold" && sp.get("book") === "premium")) { setDesk("gold"); setTab("premium"); }
       if (q === "premium_btc" || ((q === "crypto" || !q) && sp.get("book") === "premium")) { setDesk("crypto"); setTab("premium"); }
-      // ?desk=gold&tab=books (module, best-module, best-books) opens one of the gold desk's four views (29 Nov)
+      // ?desk=gold&tab=books (module, best-module, best-books) opens one of the gold desk's four views (29 Nov), and
+      // ?tab=btc (eth, best-btc, best-eth) one of the bitcoin desk's (29 Nov, night)
       const v = sp.get("tab");
-      if (q === "gold" && isScope(v)) { setDesk("gold"); setTab(v); }
+      if (isScope(v) && (SCOPES[v].desk === "gold" ? q === "gold" : q === "crypto" || !q)) { setDesk(SCOPES[v].desk); setTab(v); }
     } catch { /* no URL */ }
   }, []);
   const toUrl = (k: DeskKey, t: GoldTab) => {
@@ -108,7 +118,7 @@ export default function DeltaLiveTradingPage() {
       const u = new URL(window.location.href);
       if (k === "crypto") u.searchParams.delete("desk"); else u.searchParams.set("desk", k);
       if (t === "premium") u.searchParams.set("book", "premium"); else u.searchParams.delete("book");
-      if (k === "gold" && isScope(t)) u.searchParams.set("tab", t); else u.searchParams.delete("tab");
+      if (isScope(t) && SCOPES[t].desk === k) u.searchParams.set("tab", t); else u.searchParams.delete("tab");
       window.history.replaceState(null, "", u.toString());
     } catch { /* no URL */ }
   };
@@ -126,7 +136,8 @@ export default function DeltaLiveTradingPage() {
   const openPnl = both.reduce((a, s) => a + s.open.reduce((b, t) => b + (t.unrealised_usd ?? 0), 0), 0);
   const view: BookKey = tab === "premium" ? (desk === "gold" ? "premium_gold" : "premium_btc") : desk;
   const cur = BOOKS.find((d) => d.key === view)!;
-  const scope: ScopeKey | null = desk === "gold" && isScope(tab) ? tab : null;   // one of the gold desk's four views (29 Nov)
+  // one of a desk's four views (the gold desk's 29 Nov, the bitcoin desk's 29 Nov night)
+  const scope: ScopeKey | null = isScope(tab) && SCOPES[tab].desk === desk ? tab : null;
   const pg = st.premium_gold;
   const pgState = pg ? (pg.mode === "live" ? "LIVE" : pg.mode === "shadow" ? "SHADOW" : "OFF") : null;
   const pgWhy = err.premium_gold === "Not Found" ? "not on the server yet" : err.premium_gold ? "could not be read" : "loading…";
@@ -240,6 +251,13 @@ export default function DeltaLiveTradingPage() {
               {PB.label} <span className="dlx-book-n">{st.premium_btc?.picks.length ?? "."}</span>
               {st.premium_btc && <span className={`dlx-pill ${(MODE[st.premium_btc.mode] ?? MODE.off).cls}`}>{st.premium_btc.mode.toUpperCase()}</span>}
             </button>
+            {DESK_SCOPES.crypto.map((k) => (
+              // the bitcoin desk's four views (29 Nov, night): the same desk, for those strategies only
+              <button key={k} type="button" role="tab" id={`dlx-btc-${k}`} aria-selected={tab === k} aria-controls="dlx-book-panel"
+                className={`dlx-book${tab === k ? " on" : ""}`} onClick={() => chooseTab(k)}>
+                {SCOPES[k].label} <span className="dlx-book-n">{st.crypto ? scopePicks(st.crypto.picks, k).length : "…"}</span>
+              </button>
+            ))}
           </div>
         )}
         {desk === "gold" && (
@@ -253,7 +271,7 @@ export default function DeltaLiveTradingPage() {
               {PG.label} <span className="dlx-book-n">{pg ? pg.picks.length : "…"}</span>
               {pg ? <span className={`dlx-pill ${(MODE[pg.mode] ?? MODE.off).cls}`}>{pgState}</span> : null}
             </button>
-            {SCOPE_KEYS.map((k) => (
+            {DESK_SCOPES.gold.map((k) => (
               // the gold desk's four views (29 Nov, evening): the same desk, for those strategies only
               <button key={k} type="button" role="tab" id={`dlx-book-${k}`} aria-selected={tab === k} aria-controls="dlx-book-panel"
                 className={`dlx-book${tab === k ? " on" : ""}`} onClick={() => chooseTab(k)}>
@@ -265,7 +283,7 @@ export default function DeltaLiveTradingPage() {
         <div id="dlx-book-panel" role="tabpanel"
           aria-labelledby={desk === "gold" ? `dlx-book-${tab}` : `dlx-btc-${tab}`}>
           {scope ? (
-            <LiveDelta key={`gold:${scope}`} desk="gold" scope={scope} intro={<>{SCOPE_INTRO[scope]}</>}
+            <LiveDelta key={`${desk}:${scope}`} desk={desk} scope={scope} intro={<>{SCOPE_INTRO[scope]}</>}
               onMain={() => chooseTab("all")} cols="delta" />
           ) : (
             <LiveDelta key={view} desk={view} intro={<>{cur.intro}</>} cols="delta" />

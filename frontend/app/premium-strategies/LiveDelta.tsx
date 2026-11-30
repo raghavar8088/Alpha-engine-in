@@ -58,6 +58,9 @@
 // Chance after luck, Trades since pick, Warnings, $ a day, Paper drawdown) and the paper side (Paper now, Paper so
 // far); a second book's history on the desk it came from comes last. The Premium Strategies page keeps the old order
 // (cols="classic", the default). The cells are the same either way: COL_ORDER only lays their groups out.
+// 29 Nov 2026 (night, the owner: "the same kind of structuring in the btc desk"): the bitcoin desk's four views, after
+// its two tabs (both unchanged). Its strategies all come from Premium Strategies, so its views split them by coin:
+// Bitcoin strategies (BTCUSD), Ether strategies (ETHUSD) and the best performers of each (DESK_SCOPES.crypto).
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { apiFetch } from "../../lib/api";
 
@@ -338,28 +341,48 @@ const inTrade = (p: Pick) => !!p.paper && p.paper.open.length > 0;
 const isOff = (p: Pick) => p.cfg?.on === false;
 const pkey = (p: Pick) => `${p.acct}|${p.mkt}`;
 
-// ── the gold desk's views (29 Nov 2026, evening) ────────────────────────────────────────────────────────────────────
-/** A view of the gold desk's strategies: its Premium Strategies books, its Gold Desk module strategies, or the best
- *  performers of either. */
-export type ScopeKey = "books" | "module" | "best-module" | "best-books";
-export const SCOPE_KEYS: ScopeKey[] = ["books", "module", "best-module", "best-books"];
-type Group = "books" | "module";
+// ── a desk's views (29 Nov 2026: the gold desk's in the evening, the bitcoin desk's at night) ──────────────────────────
+/** A view of a desk's strategies. The gold desk: its Premium Strategies books, its Gold Desk module strategies, or the
+ *  best performers of either. The bitcoin desk, whose strategies are all Premium Strategies books: its bitcoin (BTCUSD)
+ *  or ether (ETHUSD) strategies, or the best performers of either. */
+export type ScopeKey = "books" | "module" | "best-module" | "best-books" | "btc" | "eth" | "best-btc" | "best-eth";
+export type ScopeDesk = "gold" | "crypto";
+/** Each desk's views, in the order of their tabs. */
+export const DESK_SCOPES: Record<ScopeDesk, ScopeKey[]> = {
+  gold: ["books", "module", "best-module", "best-books"],
+  crypto: ["btc", "eth", "best-btc", "best-eth"],
+};
+export const SCOPE_KEYS: ScopeKey[] = [...DESK_SCOPES.gold, ...DESK_SCOPES.crypto];
+type Group = "books" | "module" | "btc" | "eth";
 export const BEST_MIN_TRADES = 3;      // a best performer has this many closed real trades or more ...
 export const BEST_TOP = 10;            // ... and is one of the BEST_TOP with the most real profit after fees
-export const SCOPES: Record<ScopeKey, { label: string; group: Group; best: boolean; title: string }> = {
-  books: { label: "Premium Strategies books", group: "books", best: false, title: "Premium Strategies books" },
-  module: { label: "Gold Desk module (Factory + H1)", group: "module", best: false,
+export const SCOPES: Record<ScopeKey, { label: string; desk: ScopeDesk; group: Group; best: boolean; title: string }> = {
+  books: { label: "Premium Strategies books", desk: "gold", group: "books", best: false, title: "Premium Strategies books" },
+  module: { label: "Gold Desk module (Factory + H1)", desk: "gold", group: "module", best: false,
     title: "Gold Desk module strategies (Strategy Factory and H1)" },
-  "best-module": { label: "Best performers: Gold Desk module", group: "module", best: true,
+  "best-module": { label: "Best performers: Gold Desk module", desk: "gold", group: "module", best: true,
     title: "best performers of the Gold Desk module" },
-  "best-books": { label: "Best performers: Premium Strategies books", group: "books", best: true,
+  "best-books": { label: "Best performers: Premium Strategies books", desk: "gold", group: "books", best: true,
     title: "best performers of the Premium Strategies books" },
+  btc: { label: "Bitcoin strategies (BTCUSD)", desk: "crypto", group: "btc", best: false, title: "bitcoin strategies (BTCUSD)" },
+  eth: { label: "Ether strategies (ETHUSD)", desk: "crypto", group: "eth", best: false, title: "ether strategies (ETHUSD)" },
+  "best-btc": { label: "Best performers: Bitcoin", desk: "crypto", group: "btc", best: true,
+    title: "best performers on bitcoin (BTCUSD)" },
+  "best-eth": { label: "Best performers: Ether", desk: "crypto", group: "eth", best: true,
+    title: "best performers on ether (ETHUSD)" },
 };
-const GROUP_NAME: Record<Group, string> = { books: "Premium Strategies books", module: "Gold Desk module strategies" };
+const GROUP_NAME: Record<Group, string> = { books: "Premium Strategies books", module: "Gold Desk module strategies",
+  btc: "bitcoin strategies", eth: "ether strategies" };
+/** Each desk's name and its own strategies tab, for a view's lines. */
+const DESK_NAME: Record<ScopeDesk, { name: string; tab: string }> = {
+  gold: { name: "gold desk", tab: "Gold desk strategies" },
+  crypto: { name: "bitcoin desk", tab: "Bitcoin desk strategies" },
+};
 /** A Gold Desk module strategy is a Strategy Factory pick or an H1 template; every other pick is a Premium Strategies book
- *  (the Premium paper desk's, src "premium"). */
+ *  (the Premium paper desk's, src "premium"). On the bitcoin desk a view's group is the coin a strategy trades. */
 const fromModule = (p: Pick) => p.src === "gold_sf" || p.src === "gold_h1";
-const inGroup = (p: Pick, g: Group) => (g === "module" ? fromModule(p) : !fromModule(p));
+const inGroup = (p: Pick, g: Group) => (g === "module" ? fromModule(p) : g === "books" ? !fromModule(p)
+  : g === "btc" ? p.product === "BTCUSD" : p.product === "ETHUSD");
 /** A best performer: in profit on real money after Delta's fees, with BEST_MIN_TRADES or more closed trades. */
 const qualifies = (p: Pick) => (p.results?.trades ?? 0) >= BEST_MIN_TRADES && (p.results?.net_usd ?? 0) > 0;
 /** The most real profit first; equal ones by code. */
@@ -375,7 +398,9 @@ export function scopePicks(picks: Pick[], k: ScopeKey): Pick[] {
  *  performers now, and the way to the desk's own tab. */
 export type ScopeInfo = { key: ScopeKey; of: number; group: number; qualify: number; onMain?: () => void;
   // the desk sends only its latest decisions and paper trades: how many, for a view's lists to say so
-  recentOf: number; signalsOf: number };
+  recentOf: number; signalsOf: number;
+  // the desk's name and its own strategies tab, for the view's lines (29 Nov, night: the bitcoin desk has views too)
+  deskName: string; mainTab: string };
 /** A view's results, added up from each strategy's own - only what adds up exactly (trading days, the peak margin, the
  *  t-stat and the drawdown need every trade's timing, which the server counts for the whole desk). */
 type ScopeSum = { strategies: number; traded: number; inProfit: number; trades: number; wins: number; net: number;
@@ -414,7 +439,8 @@ function scopeStatus(s: LiveStatus, k: ScopeKey): { s: LiveStatus; info: Omit<Sc
       signals: s.signals ? s.signals.filter(mine) : s.signals, results: null, protection: null },
     info: { key: k, of: s.picks.length, group: s.picks.filter((p) => inGroup(p, g)).length,
       qualify: s.picks.filter((p) => inGroup(p, g) && qualifies(p)).length,
-      recentOf: s.recent.length, signalsOf: s.signals?.length ?? 0 },
+      recentOf: s.recent.length, signalsOf: s.signals?.length ?? 0,
+      deskName: DESK_NAME[SCOPES[k].desk].name, mainTab: DESK_NAME[SCOPES[k].desk].tab },
   };
 }
 /** R with its sign, the page's minus: "+0.12R". */
@@ -1051,7 +1077,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           : `The size is the one chosen for this: ${sizeText} and a ${usd(L.daily_stop_usd)} daily loss stop.`}
       </div>
 
-      <section className={`ld-card ld-status ${m.cls}`} aria-label={scope ? "The gold desk's state" : "Desk status and controls"}>
+      <section className={`ld-card ld-status ${m.cls}`} aria-label={scope ? `The ${scope.deskName}'s state` : "Desk status and controls"}>
         <div className="ld-status-top">
           <div className="ld-head">
             <span className={`ld-mode ${m.cls}`}>{m.label}</span>
@@ -1076,8 +1102,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             // a view (29 Nov, evening): the desk's own switch, trade size and Flatten act on every strategy of the desk,
             // so they stay on its own tab; each strategy's own switch, lots and note work here as there
             <div className="ld-scope" role="note">
-              <span>{`This tab shows ${s.picks.length} of the gold desk's ${scope.of} strategies. They trade on the gold desk itself, so its Live trading switch, trade size and Flatten act on all ${scope.of} at once: those stay on the Gold desk strategies tab. Each strategy's own Trading switch, Lots and Note below work here exactly as there.`}</span>
-              {scope.onMain ? <button type="button" className="ld-btn" onClick={scope.onMain}>Open the Gold desk strategies tab</button> : null}
+              <span>{`This tab shows ${s.picks.length} of the ${scope.deskName}'s ${scope.of} strategies. They trade on the ${scope.deskName} itself, so its Live trading switch, trade size and Flatten act on all ${scope.of} at once: those stay on the ${scope.mainTab} tab. Each strategy's own Trading switch, Lots and Note below work here exactly as there.`}</span>
+              {scope.onMain ? <button type="button" className="ld-btn" onClick={scope.onMain}>{`Open the ${scope.mainTab} tab`}</button> : null}
             </div>
           )}
           {!scope && (
@@ -1257,7 +1283,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div><dt>Best / worst trade</dt><dd>{`${usd(sum.best, true)} / ${usd(sum.worst, true)}`}</dd><dd className="ld-res-s">{`average hold ${holdText(sum.hold)}`}</dd></div>
             <div><dt>Open now</dt><dd className={s.open.length ? tone(openPnl) : ""}>{s.open.length ? usd(openPnl, true) : "0"}</dd><dd className="ld-res-s">{s.open.length ? `${plural(s.open.length, "trade")}, not in the results yet` : "no trade open"}</dd></div>
           </dl>
-          <p className="ld-res-note">Trading days, the return on peak margin, the t-stat, green days and the drawdown need the timing of every trade, which the server counts for the whole desk only: they are on the Gold desk strategies tab. Each strategy&apos;s own are in the table below.</p>
+          <p className="ld-res-note">{`Trading days, the return on peak margin, the t-stat, green days and the drawdown need the timing of every trade, which the server counts for the whole desk only: they are on the ${scope?.mainTab ?? "desk's own"} tab. Each strategy's own are in the table below.`}</p>
         </section>
       )}
 
@@ -1574,7 +1600,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           ) : <p className="ld-dim ld-empty">{sName ? (sigN.length ? `None of the latest paper trades of ${who(sName)} is of this kind.`
             : `No paper trade of ${who(sName)} among the latest ${sig.length}.`)
             : sig.length ? "Nothing of this kind in the latest paper trades."
-            : scope ? `None of the gold desk's latest ${scope.signalsOf} paper trades is from these strategies: the desk lists only its latest ${scope.signalsOf}.`
+            : scope ? `None of the ${scope.deskName}'s latest ${scope.signalsOf} paper trades is from these strategies: the desk lists only its latest ${scope.signalsOf}.`
             : "No paper trade from these strategies yet."}</p>}
         </>
       )}
@@ -1709,7 +1735,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       ) : <p className="ld-dim ld-empty">{dName ? (recentN.length ? `None of the latest decisions of ${who(dName)} is of this kind.`
         : `No decision of ${who(dName)} among the latest ${s.recent.length}.`)
         : s.recent.length ? "Nothing of this kind in the latest decisions."
-        : scope ? `None of the gold desk's latest ${scope.recentOf} decisions is from these strategies: the desk lists only its latest ${scope.recentOf}. Each strategy's own results are in the table above.`
+        : scope ? `None of the ${scope.deskName}'s latest ${scope.recentOf} decisions is from these strategies: the desk lists only its latest ${scope.recentOf}. Each strategy's own results are in the table above.`
         : "No signal from these strategies yet."}</p>}
 
       <details className="ld-card ld-more-info">
