@@ -15,6 +15,10 @@
   GET  /api/premium-paper/live/notes/{desk}      each strategy's own note, {"notes": {"acct|mkt": {"text", "at"}}}
   POST /api/premium-paper/live/notes/{desk}      {"key": "acct|mkt", "text"}: set one (at most NOTE_MAX characters; an empty
        text removes it). Notes are the owner's words only: kept apart from the desks' state, never read by the engine.
+  GET  /api/premium-paper/version2/controls/{kind}   kind v2 | ycg2 | yci2: the Version 2 entry switches (master + one per
+       strategy) and their history
+  POST /api/premium-paper/version2/controls/{kind}   {"sid": null | "<id>", "on": true | false}: OFF stops new entries
+       from now (open trades keep their exits), ON lets them in again. Paper only.
 
 The desk itself runs in its own container (premium-paper-service), because this process sits at its memory cap; its
 records are in the box's second MongoDB (FACTORY_MONGO_URL), never on the near-quota Atlas cluster. Everything above
@@ -275,3 +279,80 @@ async def live_note_set(desk: str, payload: dict = Body(...), _user: dict = Depe
     await db.live_strategy_notes.update_one({"_id": _id}, {"$set": {"desk": desk, "key": key, "text": text, "at": at}},
                                             upsert=True)
     return {"ok": True, "key": key, "text": text, "at": at}
+
+
+# -- the Version 2 entry switches (2 Dec 2026) ------------------------------------------------------------------------
+# Three Version 2 collections paper trade on the desk, each with a master switch and one switch per strategy, kept as one
+# premium_meta document each: {"master": {"off": [[from_t, to_t or None], ...]}, "books": {sid: {"off": [...]}}} (epoch
+# seconds). The desk's cycle drops a NEW entry whose time falls inside an off window of the master switch or of its own
+# (cycle._v2_gate / _ycg2_gate / _yci2_gate); recorded trades always keep their stops, targets and forced exits, so
+# switching off never closes or abandons a position. Paper only: nothing here reaches a broker.
+V2_CONTROLS = {
+    "v2": ("v2_controls", "youtube_v2", "Version 2 - the 100-channel Indian list"),
+    "ycg2": ("ycg2_controls", "youtube_gold_v2", "Gold Version 2 - the 100-channel gold list"),
+    "yci2": ("yci2_controls", "youtube_index_v2", "Index option buying Version 2"),
+}
+
+
+def _open_window(w: dict | None) -> bool:
+    return any(x[1] is None for x in ((w or {}).get("off") or []))
+
+
+async def _v2_controls_view(db, kind: str) -> dict:
+    doc_id, source, label = V2_CONTROLS[kind]
+    doc = await db.premium_meta.find_one({"_id": doc_id}) or {}
+    sids = sorted(r["_id"] for r in await db.premium_accounts.find({"source": source}, {"_id": 1}).to_list(2000))
+    books = doc.get("books") or {}
+    return {"kind": kind, "source": source, "label": label, "configured": True,
+            "master": {"on": not _open_window(doc.get("master")), "off": (doc.get("master") or {}).get("off") or []},
+            "books": {s: {"on": not _open_window(books.get(s)), "off": (books.get(s) or {}).get("off") or []} for s in sids},
+            "log": (doc.get("log") or [])[-50:]}
+
+
+@router.get("/version2/controls/{kind}")
+async def v2_controls(kind: str, _user: dict = Depends(get_current_user)):
+    if kind not in V2_CONTROLS:
+        raise HTTPException(status_code=404, detail="Not Found")
+    db = _database()
+    if db is None:
+        return {"kind": kind, "configured": False}
+    return await _v2_controls_view(db, kind)
+
+
+@router.post("/version2/controls/{kind}")
+async def v2_controls_set(kind: str, payload: dict = Body(...), user: dict = Depends(get_current_user)):
+    """{"sid": null for the master switch or one strategy's id, "on": true | false}: OFF opens an off window from now,
+    ON closes the open one now. Setting a switch to the state it already has changes nothing."""
+    if kind not in V2_CONTROLS:
+        raise HTTPException(status_code=404, detail="Not Found")
+    on = payload.get("on")
+    if not isinstance(on, bool):
+        return {"ok": False, "why": "'on' must be true or false"}
+    db = _database()
+    if db is None:
+        return {"ok": False, "why": "the paper desk's database is not configured on this server"}
+    doc_id, source, _ = V2_CONTROLS[kind]
+    sid = payload.get("sid")
+    if sid is not None:
+        sid = str(sid)
+        if not await db.premium_accounts.find_one({"_id": sid, "source": source}, {"_id": 1}):
+            return {"ok": False, "why": f"{sid!r} is not one of this collection's strategies"}
+    path = "master" if sid is None else f"books.{sid}"
+    doc = await db.premium_meta.find_one({"_id": doc_id}) or {}
+    cur = doc.get("master") if sid is None else (doc.get("books") or {}).get(sid)
+    wins = [list(w) for w in ((cur or {}).get("off") or [])]
+    now = int(time.time())
+    changed = False
+    if not on and not _open_window(cur):
+        wins.append([now, None])
+        changed = True
+    elif on and _open_window(cur):
+        wins = [[w[0], now] if w[1] is None else w for w in wins]
+        changed = True
+    if changed:
+        u = user if isinstance(user, dict) else {}
+        who = str(u.get("email") or u.get("id") or "user")[:80]
+        await db.premium_meta.update_one({"_id": doc_id}, {"$set": {f"{path}.off": wins},
+                                                           "$push": {"log": {"t": now, "sid": sid, "on": on, "by": who}}},
+                                         upsert=True)
+    return {"ok": True, "changed": changed, **(await _v2_controls_view(db, kind))}
