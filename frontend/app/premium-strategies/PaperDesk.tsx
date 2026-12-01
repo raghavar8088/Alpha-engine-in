@@ -7,8 +7,7 @@ import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
-import { RankNote, RankTd, RankTh, rankOnClient, sortByRank } from "../../components/StrategyRank";
-import { ACCOUNT_RANK_NOTE, PREMIUM_RANK_FACTORS, accountRankRow } from "./rank";
+import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
 import MarginTiles from "../intraday-stocks/MarginTiles";
 import DayByDay, { type DbdTarget } from "./DayByDay";
@@ -257,9 +256,17 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
   const rows = useMemo(() => accounts.filter((a) => source === "all" || a.source === source)
     .sort((a, b) => b.return_pct - a.return_pct || a.id.localeCompare(b.id, "en", { numeric: true })), [accounts, source]);
   // Ranked among the accounts shown (the source chip picks the board), on the desk's account figures (rank.ts).
-  const board = useMemo(() => rankOnClient(rows.map(accountRankRow), PREMIUM_RANK_FACTORS,
-    { desk: `premium-${source}`, basisNote: ACCOUNT_RANK_NOTE }), [rows, source]);
-  const ranked = useMemo(() => sortByRank(rows, board, (a) => a.id), [rows, board]);
+  // The risk-adjusted rank (RiskRank.tsx, rankEngine.ts), among the accounts shown (the source chip picks the board):
+  // each account's whole day-by-day record, all its markets together.
+  const specs = useMemo<RiskSpec[]>(() => rows.map((a) => ({
+    key: a.id, acct: a, id: a.id, mkt: null,
+    markets: a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m })),
+    feeds: ((summary?.status as { books?: Record<string, { feed?: string }[]> } | undefined)?.books?.[a.id] ?? [])
+      .map((b) => b.feed ?? "").filter(Boolean),
+  })), [rows, summary]);
+  const risk = useRiskBoard(specs, summary?.status);
+  const board = risk.board;
+  const ranked = useMemo(() => sortByRisk(rows, board, (a) => a.id), [rows, board]);
   const start = summary?.status?.paper_start;
   const traded = accounts.filter((a) => a.closed + a.open > 0);
   const green = traded.filter((a) => a.equity > a.capital).length;
@@ -316,11 +323,12 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
             </button>
           ))}
         </div>
-        <RankNote board={board} />
+        <RiskRankNote board={board} loaded={risk.loaded} total={risk.total} failed={risk.failed}
+          scope={source === "all" ? "against every account on the desk (all markets together; each market tab ranks within one market)" : `against the other ${SOURCE_LABEL[source] ?? source} accounts`} />
         <ScrollBox className="ps-scroll">
           <table className="ps-table pd-table">
             <thead>
-              <tr><RankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="One box per day this strategy closed a trade, oldest first (the newest 12): green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
+              <tr><RiskRankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="One box per day this strategy closed a trade, oldest first (the newest 12): green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
             </thead>
             <tbody>
               {ranked.flatMap((a) => {
@@ -328,14 +336,15 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
                 const isOpen = openId === a.id;
                 return [
                   <tr key={a.id} className={`pd-row${isOpen ? " on" : ""}`} onClick={() => setOpenId(isOpen ? null : a.id)}>
-                    <RankTd board={board} id={a.id} />
+                    <RiskRankTd board={board} id={a.id} />
                     <td>
                       <button className="pd-name" aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpenId(isOpen ? null : a.id); }}>
                         <span className="pd-id">{a.id}</span> {a.name}
                       </button>
                       <div className="pd-sub">{a.channel}</div>
                       <button className="ps-chip dbd-open" title="Day-by-day P&L, cumulative curve, win rates, drawdown and projection"
-                        onClick={(e) => { e.stopPropagation(); setPnlOf({ id: a.id, name: a.name, capital: a.capital, channel: a.channel, stamp: a.updated_at }); }}>
+                        onClick={(e) => { e.stopPropagation(); setPnlOf({ id: a.id, name: a.name, capital: a.capital, channel: a.channel, stamp: a.updated_at,
+                          risk: board?.rows[a.id] ? { row: board.rows[a.id], n: board.n } : undefined }); }}>
                         View all details
                       </button>
                     </td>

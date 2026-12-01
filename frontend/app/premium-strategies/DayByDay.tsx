@@ -9,10 +9,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { REASON_LABEL, analyse, type DbdTrade } from "./dailyPnl";
 import { Consistency, DayStrip, WinLossBar, dayCounts, loadTrades } from "./dailyStrip";
 import { day, inr, istTime, pct, price, rupees, tone } from "./format";
+import { RiskBreakdown } from "./RiskRank";
+import type { RiskRow } from "./rankEngine";
 
 // stamp: the account's updated_at, so the panel shares the leaderboard column's read of the same account version
 export type DbdTarget = { id: string; name: string; capital: number; mkt?: string | null; market?: string | null; channel?: string;
-  stamp?: string };
+  stamp?: string;
+  // its place on the board it was opened from (the risk-adjusted rank), shown as the "Strategy ranking" section
+  risk?: { row: RiskRow; n: number } };
 
 export default function DayByDay({ target, onClose }: { target: DbdTarget; onClose: () => void }) {
   const [trades, setTrades] = useState<DbdTrade[] | null>(null);
@@ -99,6 +103,11 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
           <h4 className="dbd-h">Daily consistency</h4>
           <Consistency days={strip} title={`${target.id} — Daily consistency`} />
+
+          {target.risk && (<>
+            <h4 className="dbd-h">Strategy ranking</h4>
+            <RiskBreakdown row={target.risk.row} n={target.risk.n} />
+          </>)}
 
           <h4 className="dbd-h">1. Daily profit and return percentage</h4>
           <div className="ps-scroll dbd-scroll">

@@ -123,6 +123,25 @@ export function tradingDays(books: { start: string | null; market: string }[], n
   return n;
 }
 
+/** The trading days themselves (each date once, in order), by the same rule as tradingDays(): a session counts once it
+ *  has opened, if the strategy started before it closed. [] when none of its books has started. For the risk-adjusted
+ *  rank (rankEngine.ts), whose daily series has a zero for each of these days with no closed trade. */
+export function sessionDates(books: { start: string | null; market: string }[], now = Date.now()): string[] {
+  const live = books
+    .map((b) => ({ cal: calendarOf(b.market), at: b.start ? startAt(b.start) : NaN }))
+    .filter((b): b is { cal: Cal; at: number } => b.cal !== null && Number.isFinite(b.at) && b.at <= now);
+  if (!live.length) return [];
+  const last = isoOf(now + DAY);
+  const out: string[] = [];
+  for (let d = isoOf(Math.min(...live.map((b) => b.at)) - DAY), guard = 0; d <= last && guard < 4000; d = nextDay(d), guard++) {
+    if (live.some((b) => {
+      const s = session(b.cal, d);
+      return s !== null && s[0] <= now && s[1] > b.at;
+    })) out.push(d);
+  }
+  return out;
+}
+
 /** Total return (% of capital), and the arithmetic daily averages over the trading days. Null where not computable. */
 export function dailyFigures(net: number | null | undefined, capital: number | null | undefined, days: number | null) {
   const ret = net != null && capital ? (net / capital) * 100 : null;

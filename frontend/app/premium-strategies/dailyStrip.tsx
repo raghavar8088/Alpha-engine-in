@@ -4,12 +4,13 @@
 // left - green for a day in profit, red for a day in loss, grey for a flat day. Shown in the leaderboards' "Daily
 // performance" column and in "View all details".
 //
-// Where a row's days come from, with no new backend:
-//   - a whole account (All accounts, or a market tab row of a one-market strategy): the account's day-end equity curve
-//     (/api/premium-paper/accounts/{id}, ~1.5 KB); its steps equal the closed trades' P&L by day exactly;
-//   - one market of a multi-market strategy: that account's trades (/accounts/{id}/trades, 500 a page) for that market.
+// Where a row's days come from, with no new backend: the account's trades (/api/premium-paper/accounts/{id}/trades,
+// 500 a page), grouped by each trade's own session date - the day it was entered, its P&L counted in full on that day -
+// as View all details groups them, so the boxes, the panel and the rank always agree. (The account's own equity curve
+// books a trade on the day it CLOSED; for a position held overnight that can be a later day, and the page cannot
+// rebuild that day for every market, so it is not used here.) One market of an account: its trades on that market.
 // A row loads only once it is on screen, at most MAX_PARALLEL reads at a time, and once per account update (`stamp` =
-// the account's updated_at), shared with the details panel through one cache.
+// the account's updated_at), shared with the details panel and the rank through one cache.
 import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "../../lib/api";
 import { analyse, type DbdTrade } from "./dailyPnl";
@@ -17,7 +18,7 @@ import { day, inr } from "./format";
 
 export type StripDay = { date: string; pnl: number; trades?: number };
 
-const MAX_PARALLEL = 6;
+const MAX_PARALLEL = 8;
 let running = 0;
 const waiting: (() => void)[] = [];
 async function slot<T>(fn: () => Promise<T>): Promise<T> {
@@ -32,18 +33,20 @@ async function slot<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
-const cache = new Map<string, { stamp: string; p: Promise<unknown> }>();
-function cached<T>(key: string, stamp: string, load: () => Promise<T>): Promise<T> {
+const cache = new Map<string, { stamp: string; p: Promise<unknown>; at: number }>();
+// maxAgeMs > 0 (the risk-adjusted rank, which reads every strategy): a read younger than that is reused even after the
+// account's stamp moved on, so the whole board is re-read at most that often; the cells pass 0 and follow every update.
+function cached<T>(key: string, stamp: string, load: () => Promise<T>, maxAgeMs = 0): Promise<T> {
   const hit = cache.get(key);
-  if (hit && hit.stamp === stamp) return hit.p as Promise<T>;
+  if (hit && (hit.stamp === stamp || (maxAgeMs > 0 && Date.now() - hit.at < maxAgeMs))) return hit.p as Promise<T>;
   const p = load();
-  cache.set(key, { stamp, p });
+  cache.set(key, { stamp, p, at: Date.now() });
   p.catch(() => { if (cache.get(key)?.p === p) cache.delete(key); });
   return p;
 }
 
 /** Every trade of an account, all pages, newest first (as the API sorts them). */
-export function loadTrades(id: string, stamp: string): Promise<DbdTrade[]> {
+export function loadTrades(id: string, stamp: string, maxAgeMs = 0): Promise<DbdTrade[]> {
   return cached(`trades:${id}`, stamp, async () => {
     const out: DbdTrade[] = [];
     for (let offset = 0; offset <= 50000; offset += 500) {
@@ -52,24 +55,11 @@ export function loadTrades(id: string, stamp: string): Promise<DbdTrade[]> {
       if (!t.trades.length || out.length >= t.total) break;
     }
     return out;
-  });
+  }, maxAgeMs);
 }
 
-function loadCurveDays(id: string, stamp: string): Promise<StripDay[]> {
-  return cached(`curve:${id}`, stamp, async () => {
-    const a = await slot(() => apiFetch(`/api/premium-paper/accounts/${encodeURIComponent(id)}`));
-    let prev = a.capital as number;
-    return ((a.curve ?? []) as [string, number][]).map(([date, eq]) => {
-      const d = { date, pnl: eq - prev };
-      prev = eq;
-      return d;
-    });
-  });
-}
-
-/** One row's days: the whole account (mkt null) or one market of it. */
+/** One row's days, by each trade's session date: the whole account (mkt null) or one market of it. */
 export function loadDays(id: string, stamp: string, mkt: string | null): Promise<StripDay[]> {
-  if (!mkt) return loadCurveDays(id, stamp);
   return loadTrades(id, stamp).then((ts) => analyse(ts, 1, mkt).days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades })));
 }
 
