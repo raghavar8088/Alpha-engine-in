@@ -25,6 +25,7 @@ collection: the channel shortlist's NIFTY option books (list E), the Indian "Ver
 | Desk patch | `python -I iv_desk_patch.py <desk dir> <start ISO> [Dockerfile]` | catalog, cycle, settings, segments, research (YCI2 lines) |
 | Desk plumbing test | `premium-paper-service/test_yci2.py` | |
 | App data | `python -I iv_export.py` | `frontend/app/premium-strategies/indexV2Data.ts` |
+| Video Lab cards | `python -I iv_cards.py` (the Lab running on 127.0.0.1:8765) | the coded strategies as strategy cards in the Lab (rule kinds mapped to its schema; never overwrites a card) |
 
 **Data.** The app's backend records NIFTY's option chain every minute (Angel One full quote: best bid and ask, open
 interest, day volume; current and next weekly expiry, ATM +-12 strikes) since 5 Oct 2026. The books buy at the
