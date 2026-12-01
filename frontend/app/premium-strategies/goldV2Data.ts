@@ -12,7 +12,7 @@ export type GvVideo = { id: string; title: string; uploaded: string; minutes: nu
 export type GvChannel = { pos: number; key: string; name: string; found: string; channelId: string; section: string;
   focus: string; earlier: string; uncertain: boolean; videos: GvVideo[]; coded: string[]; skipped: string };
 
-export const GV_META = {"built": "2026-11-29", "paperStart": "2026-11-30T22:00:00Z", "channels": 100, "channelsFound": 98, "channelsWithPicks": 32, "videos": 65, "read": 64, "coded": 18, "notCoded": 37, "blocked": 3, "duplicates": 9, "concept": 17, "incomplete": 8, "checked": 18, "capital": 1000000, "source": "youtube_gold_v2"};
+export const GV_META = {"built": "2026-11-29", "paperStart": "2026-12-01T04:00:00Z", "channels": 100, "channelsFound": 98, "channelsWithPicks": 32, "videos": 65, "read": 64, "coded": 18, "notCoded": 37, "blocked": 3, "duplicates": 9, "concept": 17, "incomplete": 8, "checked": 18, "capital": 1000000, "source": "youtube_gold_v2"};
 export const GV: GyStrategy[] = [
  {
   "id": "TNU-01",
@@ -197,7 +197,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "no 15-minute break-and-retest stop-order strategy trades on the desk; Trading Nut's TN-02 is a Nasdaq opening-range double break",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -354,7 +354,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "range breakouts on the desk are opening-range ones (TP-04, TN-02); none trades both the breakout and the sweep of a rolling 15-minute range",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -569,7 +569,7 @@ export const GV: GyStrategy[] = [
    }
   ],
   "duplicateCheck": "the desk's VasilyTrader books are VS-02 (SMA 9 / EMA 20 on 4 hours) and VS-03 (weekend gap); no range-retest strategy on a daily key level",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -700,7 +700,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "break-of-structure entries exist as parts of other books (SMC studies) but none trades a 1-hour close above the last higher high with a 1R target",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -831,7 +831,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "the desk's sweep strategies (PT-01, TU-01, HF-01, LS liquidity-sweep books) are intraday; none waits for a 4-hour change of character and a limit on the retest",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1023,7 +1023,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "his ORB books on the desk (TP-03, TP-04, TP-05) use the 15-minute range and the 5-minute chart; none is the 1-minute version with the EMA 100 and displacement",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1180,7 +1180,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "trend-line breaks on the desk are 5-minute intraday parts of other books (TP-02, TP-04); none trails a 4-hour breakout along the SMA 20",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1342,7 +1342,7 @@ export const GV: GyStrategy[] = [
    }
   ],
   "duplicateCheck": "the desk's Doyle book DX-01 is a limit at 70% of a structure-breaking impulse; this zone-rejection entry with the 200 EMA is a different method",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1513,7 +1513,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "sweep-then-break books exist (TU-02's change of state, HF-01's sweep-break-retest in the 1-hour trend); none waits for the 5-minute range break and retest with the close-back exit",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1671,7 +1671,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "the desk's session books (TP-03 Asian range / London / New York reversal, PT-03 Asian sweep) trade other windows; none takes the London-bias breakout of the 7:00-7:30 range",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1860,7 +1860,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "the desk's ForexSignals book FS-01 is an RSI 70/30 and 9 EMA strategy; no EMA 8/13/21 pullback scalp trades gold",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1979,7 +1979,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "the desk's profile books CA-01 / CA-02 (Cammy Capital) trade the overnight POC and the prior value area high; none buys the value area low in a 1-hour uptrend",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2151,7 +2151,7 @@ export const GV: GyStrategy[] = [
    }
   ],
   "duplicateCheck": "no Stacey Burke strategy trades on the desk; the desk's opening-range books (TP-04, TP-05) buy or sell the break of the 9:30 range, not three pushes into a new extreme",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2327,7 +2327,7 @@ export const GV: GyStrategy[] = [
    }
   ],
   "duplicateCheck": "sweep-and-break books exist (TU-01, HF-01, PT-03); none uses the 4-hour premium / discount side and a 71% limit with the leg's extreme as target",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2463,7 +2463,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "no wick-count entry trades on the desk",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2599,7 +2599,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "no harmonic pattern trades on the desk",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2735,7 +2735,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "the desk's EMA 200 + Stochastic books are TQ-05 (triple Supertrend with the Stochastic RSI, 1 hour) and TK-07 (Stochastic divergence); none is this 5-minute oversold turn",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2871,7 +2871,7 @@ export const GV: GyStrategy[] = [
   "claims": [],
   "cites": [],
   "duplicateCheck": "range breakouts on the desk (TNU-02 here, TP-04 / TN-02 opening ranges) do not use a mid-range stop with a measured-move target",
-  "paperStart": "2026-11-30T22:00:00Z",
+  "paperStart": "2026-12-01T04:00:00Z",
   "checks": {
    "lookahead": true,
    "fills": true,

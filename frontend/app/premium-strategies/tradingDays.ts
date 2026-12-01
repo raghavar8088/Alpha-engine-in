@@ -33,7 +33,7 @@ const US_HOLIDAYS = new Set([
   "2026-11-26", "2026-12-25",
 ]);
 const YC_START = "2026-11-09T10:00:00Z";      // settings.PREMIUM_YC_START: the 11 YouTube channels
-const GV_START = "2026-11-30T22:00:00Z";      // settings.PREMIUM_YCG2_START: Gold Version 2 (the 100-channel list)
+const GV_START = "2026-12-01T04:00:00Z";      // settings.PREMIUM_YCG2_START: Gold Version 2 (the 100-channel list)
 const GY_START = "2026-11-22T22:00:00Z";      // settings.PREMIUM_YC5_START: the gold channels 21-40
 const SL_START = new Map(SL.map((s) => [s.id, s.paperStart]));
 

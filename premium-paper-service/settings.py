@@ -75,7 +75,7 @@ YC5_START_DATE = min(datetime.fromtimestamp(YC5_START_T, IST).date(), datetime.f
 # Gold Version 2 (catalog.YCG2_STRATEGIES; backend/research/youtube_gold_v2_2026_11): the owner's 100-channel gold
 # list of 29 Nov 2026. The books trade forward from their activation, flat at the start, entering only on fresh bars
 # like the other channel books; nothing before it is back-filled.
-YCG2_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YCG2_START", "2026-11-30T22:00:00+00:00")).timestamp())
+YCG2_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YCG2_START", "2026-12-01T04:00:00+00:00")).timestamp())
 YCG2_START_DATE = min(datetime.fromtimestamp(YCG2_START_T, IST).date(), datetime.fromtimestamp(YCG2_START_T, timezone.utc).date())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()

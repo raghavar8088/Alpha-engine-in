@@ -4,7 +4,7 @@ The owner's list of 100 YouTube channels for gold research ("list H"), worked th
 YouTube Analyzer's engine): channels resolved, uploads listed, videos already read by an earlier study left out, the
 picked videos read from their captions, every complete method written as exact rules, and each coded strategy paper
 trading its own Rs 10 lakh account on the Premium Strategies desk (source `youtube_gold_v2`, Delta Exchange XAUTUSD
-candles, from the gold day that opens Monday 30 Nov 2026 17:00 New York). None is backtested: the owner asked for no
+candles, from 1 Dec 2026 04:00 UTC = 09:30 IST, flat at the start). None is backtested: the owner asked for no
 backtests. It is kept apart from every earlier collection (the 21-40 gold study `youtube_gold` is untouched) and from
 the Indian-market "Version 2" list built in `../youtube_v2_2026_11` by another session.
 

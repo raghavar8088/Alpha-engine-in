@@ -1,6 +1,6 @@
 # Gold Version 2 (2026-11-29)
 
-100 channels listed (98 found on YouTube), 65 videos picked from 32 channels, 64 read from their captions. 18 strategies coded (version v1, Rs 10 lakh each on Delta XAUTUSD from 2026-11-30T22:00:00Z), 37 methods not coded (8 incomplete, 9 repeats, 17 concepts, 3 need data the desk lacks). None was backtested.
+100 channels listed (98 found on YouTube), 65 videos picked from 32 channels, 64 read from their captions. 18 strategies coded (version v1, Rs 10 lakh each on Delta XAUTUSD from 2026-12-01T04:00:00Z), 37 methods not coded (8 incomplete, 9 repeats, 17 concepts, 3 need data the desk lacks). None was backtested.
 
 ## TNU-01 15-minute breakout of a clean level, a retest candle with a wick, a stop order at its break
 Trading Nut (Daniel Holmes) - https://youtu.be/-S3Tlg_F-Oo (My 15-Minute Range Strategy for Gold (No Indicators))

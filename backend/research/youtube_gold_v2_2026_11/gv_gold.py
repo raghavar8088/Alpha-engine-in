@@ -875,7 +875,10 @@ def sbt01(m, B, p, cache):
             pushes, best = [], None
             for j in js:
                 hi, lo = float(b.h[j]), float(b.l[j])
-                day_ext = float(np.max(b.h[first:j])) if side < 0 else float(np.min(b.l[first:j]))
+                if j == first:                                   # the day's first bar: no earlier extreme to break
+                    day_ext = np.inf if side < 0 else -np.inf
+                else:
+                    day_ext = float(np.max(b.h[first:j])) if side < 0 else float(np.min(b.l[first:j]))
                 new = (best is None or hi > best) if side < 0 else (best is None or lo < best)
                 if new:
                     if (best is None or not pushes or j - pushes[-1] > 1) and ((hi > day_ext) if side < 0 else (lo < day_ext)):
