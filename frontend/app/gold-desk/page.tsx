@@ -331,6 +331,10 @@ export default function GoldDeskPage() {
           <span>H1 nine · 20 paper accounts</span>
           <span className="tv">all 9 strategies · ₹2L &amp; ₹10L shared + each</span>
         </button>
+        <a href="/gold-desk/version2" className="ptab" style={{ textDecoration: "none" }}>
+          <span>Version 2 · Indian list</span>
+          <span className="tv">its gold strategies · ₹10 lakh each</span>
+        </a>
         <a href="/gold-desk/ai-approved" className="ptab" style={{ textDecoration: "none" }}>
           <span>AI Approved</span>
           <span className="tv">positions the AI final gate approved</span>

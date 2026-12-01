@@ -605,6 +605,9 @@ export default function IntradayStocksPage() {
         <Link href="/intraday-stocks/ai-approved" className="tab">
           AI Approved
         </Link>
+        <Link href="/intraday-stocks/version2" className="tab">
+          Version 2 · 100-channel list
+        </Link>
         <button className={tab === "agrade" ? "tab active" : "tab"} onClick={() => setTab("agrade")}>
           A Grade Strategies · 7
         </button>

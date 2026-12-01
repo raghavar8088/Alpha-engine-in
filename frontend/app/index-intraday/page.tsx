@@ -26,8 +26,9 @@ import TradingTerminal from "./TradingTerminal";
 import BacktestLab from "./BacktestLab";
 import TradeJournal from "./TradeJournal";
 import RiskPanel from "./RiskPanel";
+import { IndiaV2Tab } from "../premium-strategies/IndiaV2";
 
-type Tab = "overview" | "strategies" | "factory" | "terminal" | "lab" | "journal" | "risk";
+type Tab = "overview" | "strategies" | "factory" | "terminal" | "lab" | "journal" | "risk" | "v2";
 const TABS: [Tab, string][] = [
   ["overview", "Market Overview"],
   ["strategies", "Strategy Dashboard"],
@@ -36,6 +37,7 @@ const TABS: [Tab, string][] = [
   ["lab", "Backtesting Lab"],
   ["journal", "Trade Journal"],
   ["risk", "Risk Management"],
+  ["v2", "Version 2 · 100-channel list"],
 ];
 
 export default function IndexIntradayPage() {
@@ -116,6 +118,7 @@ export default function IndexIntradayPage() {
         {tab === "lab" && <BacktestLab initialSid={labSid} />}
         {tab === "journal" && <TradeJournal />}
         {tab === "risk" && <RiskPanel />}
+        {tab === "v2" && <IndiaV2Tab modules={["index-intraday", "options"]} />}
       </div>
 
       <style jsx global>{`

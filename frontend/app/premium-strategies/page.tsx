@@ -26,6 +26,7 @@ import TradeRoom from "./TradeRoom";
 import GoldYt from "./GoldYt";
 import GoldV2 from "./GoldV2";
 import IndexV2 from "./IndexV2";
+import IndiaV2 from "./IndiaV2";
 
 type Tab = "indian" | "crypto" | "gold" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
 const TABS: { id: Tab; label: string }[] = [
@@ -151,7 +152,7 @@ export default function PremiumStrategiesPage() {
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
-  const [indianView, setIndianView] = useState<"iv2" | "accounts">("accounts");
+  const [indianView, setIndianView] = useState<"iv2" | "india2" | "accounts">("accounts");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -242,9 +243,13 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={indianView === "iv2"} className={`ps-chip${indianView === "iv2" ? " on" : ""}`} onClick={() => setIndianView("iv2")}>
             Version 2 · 100-channel index option-buying list (new){iv2Count ? ` · ${iv2Count}` : ""}
           </button>
+          <button role="tab" aria-selected={indianView === "india2"} className={`ps-chip${indianView === "india2" ? " on" : ""}`} onClick={() => setIndianView("india2")}>
+            Version 2 · 100-channel Indian list (new)
+          </button>
         </div>
       )}
       {tab === "indian" && indianView === "iv2" && <IndexV2 summary={summary} error={error} />}
+      {tab === "indian" && indianView === "india2" && <IndiaV2 summary={summary} error={error} />}
       {/* The two gold studies (1 Dec 2026, the owner's ask): the same live board as All gold paper accounts - market data,
           totals, the ranked table with every column, View all details, open positions and the latest trades - for that
           study's strategies only; the study's own write-up (its channels, every strategy's rules, the videos) folds below. */}

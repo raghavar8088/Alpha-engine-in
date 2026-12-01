@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T17:48:37Z",
+ "built": "2026-12-01T18:00:57Z",
  "sessions": [
   "2026-10-05",
   "2026-11-13"
@@ -14,7 +14,8 @@
     "stop": 5,
     "time": 7
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "EL2-06": {
    "days_picked": 11,
@@ -25,7 +26,8 @@
     "stop": 3,
     "exit_signal": 4
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "OP2-01": {
    "days_picked": 28,
@@ -35,7 +37,8 @@
     "stop": 20,
     "time": 36
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "OP2-02": {
    "days_picked": 28,
@@ -45,7 +48,8 @@
     "time": 32,
     "stop": 24
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "AT2-01": {
    "days_picked": 24,
@@ -55,7 +59,8 @@
     "time": 21,
     "stop": 9
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "AT2-03": {
    "days_picked": 27,
@@ -66,7 +71,8 @@
     "stop": 16,
     "time": 17
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "SM2-01": {
    "days_picked": 28,
@@ -76,7 +82,8 @@
     "stop": 27,
     "time": 24
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "SM2-02": {
    "days_picked": 28,
@@ -87,7 +94,8 @@
     "exit_signal": 77,
     "time": 6
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "QI2-01": {
    "days_picked": 28,
@@ -97,7 +105,8 @@
     "time": 50,
     "stop": 6
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "CF2-02": {
    "days_picked": 5,
@@ -106,7 +115,8 @@
    "reasons": {
     "exit_signal": 5
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "CF2-03": {
    "days_picked": 11,
@@ -115,7 +125,8 @@
    "reasons": {
     "exit_signal": 11
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   },
   "NM2-01": {
    "days_picked": 5,
@@ -127,10 +138,12 @@
     "target": 1,
     "time": 1
    },
-   "errors": []
+   "errors": [],
+   "fill_problems": 0
   }
  },
  "lookahead_problems": [],
  "lookahead_ok": true,
- "seconds": 7
+ "fill_problems": [],
+ "seconds": 4
 }

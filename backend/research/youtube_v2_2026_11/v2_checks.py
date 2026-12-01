@@ -32,6 +32,7 @@ def opt_checks() -> None:
     out, t0 = {}, time.time()
     ctx, picks = OP.CONTEXT(days)
     pool = O.pool_of(days, picks)
+    fill_bad: list = []
     for sid in OP.SELL_SIDS + OP.BUY_SIDS:
         n_sig = n_tr = 0
         errs = []
@@ -48,8 +49,15 @@ def opt_checks() -> None:
             n_tr += len(tr)
             for t in tr:
                 reasons[t.reason] = reasons.get(t.reason, 0) + 1
+                # fills: a buy at or above the recorded ask, a sale at or below the bid (mid +- half spread)
+                ask_in, bid_in = m.c[t.entry_k] + m.half[t.entry_k], m.c[t.entry_k] - m.half[t.entry_k]
+                ask_out, bid_out = m.c[t.exit_k] + m.half[t.exit_k], m.c[t.exit_k] - m.half[t.exit_k]
+                bad_in = t.entry < ask_in - 1e-6 if t.side > 0 else t.entry > bid_in + 1e-6
+                bad_out = t.exit > bid_out + 1e-6 if t.side > 0 else t.exit < ask_out - 1e-6
+                if bad_in or bad_out:
+                    fill_bad.append(f"{sid} {m.chain_date} {t.setup} entry {t.entry:.2f} exit {t.exit:.2f}")
         out[sid] = {"days_picked": len(ctx.get(sid, {})), "signals": n_sig, "trades": n_tr, "reasons": reasons,
-                    "errors": errs[:5]}
+                    "errors": errs[:5], "fill_problems": len([f for f in fill_bad if f.startswith(sid + " ")])}
         print(sid, out[sid], flush=True)
     # look-ahead: cut the newest session at random minutes; every decision made before the cut must be the same
     rng = np.random.default_rng(7)
@@ -73,7 +81,7 @@ def opt_checks() -> None:
                 if key not in full:
                     bad.append(f"{sid} cut {cut} {key}: only in the cut run")
     res = {"built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sessions": [days[0].date, days[-1].date],
-           "results": out, "lookahead_problems": bad[:40], "lookahead_ok": not bad, "seconds": round(time.time() - t0)}
+           "results": out, "lookahead_problems": bad[:40], "lookahead_ok": not bad, "fill_problems": fill_bad[:40], "seconds": round(time.time() - t0)}
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / "checks_opt.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print("option books: look-ahead", "OK" if not bad else f"{len(bad)} problems", flush=True)

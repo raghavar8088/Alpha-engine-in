@@ -8,6 +8,7 @@ import LineChart from "../../components/charts/LineChart";
 import SellingPaperBook from "../../components/SellingPaperBook";
 import FactoryDeskView from "../../components/FactoryDeskView";
 import SellingEachAccounts from "./SellingEachAccounts";
+import { IndiaV2Tab } from "../premium-strategies/IndiaV2";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
 import {
   refreshing,
@@ -59,17 +60,17 @@ export default function PreLiveSellingPage() {
   // top2L / top10L (2026-10-27): the Top-10 books - the desk's ten best by Rank, on the same book engine.
   // factory (2026-10-27): the Strategy Factory's 546 strategies as NIFTY credit spreads.
   // sf10 / desk10 (2026-11-13): Rs 10 lakh for EACH strategy - the top 10 of the 546 tab, and the desk's top 10.
-  const [tab, setTab] = useState<"desk" | "pt01" | "top2L" | "top10L" | "factory" | "sf10" | "desk10">("desk");
+  const [tab, setTab] = useState<"desk" | "pt01" | "top2L" | "top10L" | "factory" | "sf10" | "desk10" | "v2">("desk");
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("sellingDeskTab");
       if (saved === "pt01" || saved === "top2L" || saved === "top10L" || saved === "factory" ||
-          saved === "sf10" || saved === "desk10") setTab(saved);
+          saved === "sf10" || saved === "desk10" || saved === "v2") setTab(saved);
     } catch {
       /* storage blocked - start on the desk */
     }
   }, []);
-  const pickTab = (t: "desk" | "pt01" | "top2L" | "top10L" | "factory" | "sf10" | "desk10") => {
+  const pickTab = (t: "desk" | "pt01" | "top2L" | "top10L" | "factory" | "sf10" | "desk10" | "v2") => {
     setTab(t);
     try {
       window.localStorage.setItem("sellingDeskTab", t);
@@ -150,7 +151,8 @@ export default function PreLiveSellingPage() {
           ["factory", "Strategy Factory · 546"],
           ["sf10", "Top 10 of the 546 · ₹10 lakh each"],
           ["desk10", "Top 10 of the desk · ₹10 lakh each"],
-        ] as ["desk" | "pt01" | "top2L" | "top10L" | "factory" | "sf10" | "desk10", string][]).map(([k, label]) => (
+          ["v2", "Version 2 · 100-channel list"],
+        ] as ["desk" | "pt01" | "top2L" | "top10L" | "factory" | "sf10" | "desk10" | "v2", string][]).map(([k, label]) => (
           <button
             key={k}
             role="tab"
@@ -163,7 +165,9 @@ export default function PreLiveSellingPage() {
         ))}
       </div>
 
-      {tab === "factory" ? (
+      {tab === "v2" ? (
+        <IndiaV2Tab modules={["prelive-selling"]} />
+      ) : tab === "factory" ? (
         <FactoryDeskView desk="index-selling" />
       ) : tab === "sf10" || tab === "desk10" ? (
         <SellingEachAccounts key={tab} account={tab} />
