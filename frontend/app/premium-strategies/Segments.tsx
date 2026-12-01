@@ -277,8 +277,9 @@ function totalsOf(rows: { b: BookRow }[], positions: SegTrade[], recent: SegTrad
   return t;
 }
 
-function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
+function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked }: {
   seg: SegId; summary: Summary; now: number; study: string; setStudy: (s: string) => void; initialOpen?: string | null;
+  locked?: boolean;    // a study's own tab: this study only, no study filter (the gold study tabs, 1 Dec 2026)
 }) {
   const status = summary.status as SegStatus;
   const def = SEG[seg];
@@ -327,6 +328,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
     ...Object.keys(studies).filter((s) => !STUDY_ORDER.includes(s)).sort(),
     ...(study !== "all" && !STUDY_ORDER.includes(study) && !studies[study] ? [study] : [])];
   const inStudy = useMemo(() => (study === "all" ? rows : rows.filter((r) => (r.acct?.source ?? "other") === study)), [rows, study]);
+  const shownKeys = useMemo(() => (study === "all" ? undefined : inStudy.map((r) => `${r.id}|${r.b.mkt}`)), [study, inStudy]);
   const tot = useMemo(() => {
     if (study === "all" || !segTot) return segTot;
     const mine = (t: SegTrade) => byId[t.acct]?.source === study;
@@ -371,14 +373,16 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
         </p>
       </GlassPanel>
 
-      <div className="ps-chips sg-studies" role="group" aria-label="Study">
-        <span className="sg-chiplabel">Study</span>
-        {studyKeys.map((k) => (
-          <button key={k} className={`ps-chip${study === k ? " on" : ""}`} aria-pressed={study === k} onClick={() => setStudy(k)}>
-            {k === "all" ? `All studies · ${rows.length}` : `${studyLabel(k)} · ${studies[k] ?? 0}`}
-          </button>
-        ))}
-      </div>
+      {!locked && (
+        <div className="ps-chips sg-studies" role="group" aria-label="Study">
+          <span className="sg-chiplabel">Study</span>
+          {studyKeys.map((k) => (
+            <button key={k} className={`ps-chip${study === k ? " on" : ""}`} aria-pressed={study === k} onClick={() => setStudy(k)}>
+              {k === "all" ? `All studies · ${rows.length}` : `${studyLabel(k)} · ${studies[k] ?? 0}`}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="pd-tiles">
         <div className="pd-tile"><span className="ps-stat-label">Strategies</span><span className="pd-tile-val">{tot?.books ?? inStudy.length}</span><span className="pd-tile-sub">{active} live or in a trade now</span></div>
@@ -397,7 +401,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
         </div>
       )}
 
-      <GlassPanel title="Strategies" note="ranked · click a row for its trades">
+      <GlassPanel title={locked ? `Strategies · ${studyLabel(study)}` : "Strategies"} note="ranked · click a row for its trades">
         <div className="ps-chips">
           {(["all", "active", "idle"] as const).map((k) => (
             <button key={k} className={`ps-chip${filter === k ? " on" : ""}`} onClick={() => setFilter(k)}>
@@ -410,7 +414,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
           <p className="ps-foot">{study === "all" ? "No strategy trades this market." : `No strategy from ${studyLabel(study)} trades this market.`}</p>
         ) : (<>
           <RiskRankNote board={board} loaded={risk.loaded} total={risk.total} failed={risk.failed}
-            scope={`against the other strategies of ${def.label}`} />
+            scope={`against the other strategies of ${def.label}`} ids={shownKeys} />
           {study !== "all" && (
             <p className="ps-foot">{`Showing ${inStudy.length === 1 ? "the one strategy" : `the ${inStudy.length} strategies`} from ${studyLabel(study)}; each Rank is its place among all ${rows.length} strategies of this market.`}</p>
           )}
@@ -489,13 +493,17 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
   );
 }
 
-export default function Segments({ market, summary, error, focus }: {
+export default function Segments({ market, summary, error, focus, lockStudy }: {
   market: MarketTab; summary: Summary | null; error: string | null; focus?: SegFocus | null;
+  // one study's own tab (1 Dec 2026, the gold studies): the same board, that study's strategies only, no study filter;
+  // each rank stays its place among every strategy of the market
+  lockStudy?: string;
 }) {
   const segs = MARKET_SEGS[market];
   const [sub, setSub] = useState<SegId>(focus && segs.includes(focus.seg) ? focus.seg : segs[0]);
   // The study filter holds across Indian Market's sub-tabs, so a study opened from its own tab stays shown.
-  const [study, setStudy] = useState<string>(focus?.study ?? "all");
+  const [studyPicked, setStudy] = useState<string>(lockStudy ?? focus?.study ?? "all");
+  const study = lockStudy ?? studyPicked;
   // A book opened from a link shows its trades once, on its own sub-tab; switching sub-tabs drops it.
   const [pendingBook, setPendingBook] = useState<string | null>(focus?.book ?? null);
   const [now, setNow] = useState(() => Date.now());
@@ -540,7 +548,8 @@ export default function Segments({ market, summary, error, focus }: {
             </div>
           )}
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
-          <SegmentView key={seg} seg={seg} summary={summary} now={now} study={study} setStudy={setStudy} initialOpen={pendingBook} />
+          <SegmentView key={seg} seg={seg} summary={summary} now={now} study={study} setStudy={setStudy} initialOpen={pendingBook}
+            locked={!!lockStudy} />
         </>
       )}
       <style jsx global>{`

@@ -128,7 +128,16 @@ export function RiskRankTd({ board, id }: { board: RiskBoard | null; id: string 
 const TIER_KEYS: Tier[] = ["S", "A", "B", "C", "D", "F", "U"];
 
 /** Above a board: progress while it reads, then the tier counts and how the rank works. */
-export function RiskRankNote({ board, loaded, total, failed, scope }: { board: RiskBoard | null; loaded: number; total: number; failed: number; scope: string }) {
+export function RiskRankNote({ board, loaded, total, failed, scope, ids }: {
+  board: RiskBoard | null; loaded: number; total: number; failed: number; scope: string;
+  ids?: string[];   // the rows shown, when a study filter shows only some: the tier counts are theirs
+}) {
+  const counts = useMemo(() => {
+    if (!board || !ids) return board?.counts ?? null;
+    const c = { S: 0, A: 0, B: 0, C: 0, D: 0, F: 0, U: 0 } as Record<Tier, number>;
+    for (const id of ids) { const r = board.rows[id]; if (r) c[r.tier] += 1; }
+    return c;
+  }, [board, ids]);
   return (
     <div className="rrk-note">
       {!board ? (
@@ -139,10 +148,10 @@ export function RiskRankNote({ board, loaded, total, failed, scope }: { board: R
       ) : (
         <div className="rrk-counts">
           <b>Risk-adjusted rank</b>
-          <span className="rrk-faint">· {board.n} strategies, scored {scope}</span>
+          <span className="rrk-faint">· {ids ? `the ${ids.length} shown here, of ${board.n} strategies` : `${board.n} strategies`}, scored {scope}</span>
           {TIER_KEYS.map((t) => (
             <span key={t} className="rrk-count" title={`${TIERS[t].name}: ${TIERS[t].rule}`}>
-              <span className="rrk-badge" data-tier={t}>{t}</span> {board.counts[t]}
+              <span className="rrk-badge" data-tier={t}>{t}</span> {counts?.[t] ?? 0}
             </span>
           ))}
           {failed > 0 && <span className="rrk-faint">· {failed} could not be read and are not ranked</span>}
@@ -184,6 +193,9 @@ export function RiskRankNote({ board, loaded, total, failed, scope }: { board: R
       </details>
       <style jsx global>{`
         .rrk-note { margin: 4px 0 10px; font-size: 12.5px; color: var(--text-muted); }
+        /* the leaderboards keep the Strategy column readable; the table scrolls sideways instead of squeezing it (here,
+           above both boards, so it holds from the first paint, not only once a row's day boxes have loaded) */
+        .pd-table td:nth-child(2), .sg-table td:nth-child(2) { min-width: 250px; }
         .rrk-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
         .rrk-bar { display: inline-block; width: 220px; height: 6px; border-radius: 99px; background: var(--canvas-soft); overflow: hidden; }
         .rrk-bar i { display: block; height: 100%; background: var(--brand); }

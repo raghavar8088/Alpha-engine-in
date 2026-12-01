@@ -163,9 +163,18 @@ export default function PremiumStrategiesPage() {
   const [tradeFilter, setTradeFilter] = useState<string>("ALL");
   const [libSource, setLibSource] = useState<string>("all");
   const { summary, error } = usePaperSummary();
-  // every strategy's gold book on the desk: what the All gold paper accounts board lists
-  const goldBooks = useMemo(() => Object.values((summary?.status as { books?: Record<string, { segment?: string }[]> } | undefined)?.books ?? {})
-    .reduce((n, bs) => n + bs.filter((b) => b.segment === "gold").length, 0), [summary]);
+  // every strategy's gold book on the desk (what the All gold paper accounts board lists), and how many of them are
+  // each study's - the counts on the Gold tab's chips
+  const goldBooks = useMemo(() => {
+    const src: Record<string, string> = {};
+    (summary?.accounts ?? []).forEach((a) => { src[a.id] = a.source; });
+    const n: Record<string, number> = { all: 0 };
+    Object.entries((summary?.status as { books?: Record<string, { segment?: string }[]> } | undefined)?.books ?? {}).forEach(([id, bs]) => {
+      const k = bs.filter((b) => b.segment === "gold").length;
+      if (k) { n.all += k; n[src[id] ?? "other"] = (n[src[id] ?? "other"] ?? 0) + k; }
+    });
+    return n;
+  }, [summary]);
   const byId = useMemo(() => {
     const m: Record<string, Account> = {};
     (summary?.accounts ?? []).forEach((a) => { m[a.id] = a; });
@@ -214,13 +223,13 @@ export default function PremiumStrategiesPage() {
       {tab === "gold" && (
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
-            All gold paper accounts{goldBooks ? ` · ${goldBooks}` : ""}
+            All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "gv2"} className={`ps-chip${goldView === "gv2" ? " on" : ""}`} onClick={() => setGoldView("gv2")}>
-            Version 2 · 100-channel gold list (new)
+            Version 2 · 100-channel gold list (new){goldBooks.youtube_gold_v2 ? ` · ${goldBooks.youtube_gold_v2}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "v2"} className={`ps-chip${goldView === "v2" ? " on" : ""}`} onClick={() => setGoldView("v2")}>
-            Gold strategies v2 · 20 channels
+            Gold strategies v2 · 20 channels{goldBooks.youtube_gold ? ` · ${goldBooks.youtube_gold}` : ""}
           </button>
         </div>
       )}
@@ -235,8 +244,23 @@ export default function PremiumStrategiesPage() {
         </div>
       )}
       {tab === "indian" && indianView === "iv2" && <IndexV2 summary={summary} error={error} />}
-      {tab === "gold" && goldView === "v2" && <GoldYt summary={summary} error={error} onOpen={openSeg} />}
-      {tab === "gold" && goldView === "gv2" && <GoldV2 summary={summary} error={error} onOpen={openSeg} />}
+      {/* The two gold studies (1 Dec 2026, the owner's ask): the same live board as All gold paper accounts - market data,
+          totals, the ranked table with every column, View all details, open positions and the latest trades - for that
+          study's strategies only; the study's own write-up (its channels, every strategy's rules, the videos) folds below. */}
+      {tab === "gold" && (goldView === "gv2" || goldView === "v2") && (
+        <>
+          <Segments key={`gold-${goldView}`} market="gold" summary={summary} error={error}
+            lockStudy={goldView === "gv2" ? "youtube_gold_v2" : "youtube_gold"} />
+          <details style={{ marginTop: 4 }}>
+            <summary style={{ cursor: "pointer", fontWeight: 700, color: "var(--brand)", padding: "8px 0" }}>
+              {goldView === "gv2"
+                ? "About Version 2: the 100-channel list, every strategy's rules and the videos they come from"
+                : "About Gold strategies v2: the 20 channels (21-40), every strategy's rules and the videos they come from"}
+            </summary>
+            {goldView === "v2" ? <GoldYt summary={summary} error={error} onOpen={openSeg} /> : <GoldV2 summary={summary} error={error} onOpen={openSeg} />}
+          </details>
+        </>
+      )}
       {((tab === "indian" && indianView === "accounts") || tab === "crypto" || (tab === "gold" && goldView === "accounts") || tab === "global") && (
         <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus} />
       )}

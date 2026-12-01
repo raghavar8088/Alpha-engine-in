@@ -96,8 +96,6 @@ export function DayStrip({ days, max }: { days: StripDay[]; max?: number }) {
         .dst-wrap .dst-box { width: 16px; height: 16px; border-radius: 4px; }
         .dst-box.up { background: var(--gain); opacity: 1; }
         .dst-box.down { background: var(--loss); opacity: 1; }
-        /* the leaderboards keep the Strategy column readable; the table scrolls sideways instead of squeezing it */
-        .pd-table td:nth-child(2), .sg-table td:nth-child(2) { min-width: 250px; }
         .dst-more, .dst-count { font-size: 10.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
         .dst-num { font-weight: 700; font-variant-numeric: tabular-nums; }
         .dst-bar { display: flex; width: 110px; height: 8px; border-radius: 99px; overflow: hidden; background: var(--canvas-soft); }
