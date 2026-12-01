@@ -4,8 +4,9 @@
 // premium-paper-service/segments.py writes, after every desk cycle, each feed's source, last real bar and state, each
 // book's state with the reason, and each segment's totals, latest trades and open positions; this view only reads them
 // from /api/premium-paper/summary. Paper only: live prices feed simulated trades and nothing here can place an order.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
+import DayByDay, { type DbdTarget } from "./DayByDay";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
@@ -282,6 +283,9 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
   const segTot = status.segments?.[seg];
   const [filter, setFilter] = useState<"all" | "active" | "idle">("all");
   const [openKey, setOpenKey] = useState<string | null>(initialOpen ?? null);
+  // "View all details": this market's day-by-day P&L of one strategy, over the page (DayByDay.tsx)
+  const [pnlOf, setPnlOf] = useState<DbdTarget | null>(null);
+  const closePnl = useCallback(() => setPnlOf(null), []);
   // The book's trades open in a panel above the table, never as an extra table row: the app's SortableTables
   // reorders every row of a tbody, which would carry a detail row away from its strategy.
   const detailRef = useRef<HTMLDivElement>(null);
@@ -415,6 +419,13 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
                           <span className="pd-id">{id}</span> {acct?.name ?? ""}
                         </button>
                         <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter(Boolean).join(" · ")}</div>
+                        <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setPnlOf({ id, name: acct?.name ?? "", capital: acct?.capital ?? 1000000, mkt: b.mkt, market: b.market, channel: acct?.channel });
+                          }}>
+                          View all details
+                        </button>
                       </td>
                       <td className="pd-mkts">{b.market}</td>
                       <td className="sg-status"><Pill state={b.state} /><div className="sg-why">{b.reason}</div></td>
@@ -447,6 +458,8 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
           <p className="ps-foot">{DAYS_NOTE} A strategy that trades several markets shows each market's share of its account here; its whole account is on the All accounts tab.{lev ? ` ${lev.note}` : ""}</p>
         </>)}
       </GlassPanel>
+
+      {pnlOf && <DayByDay target={pnlOf} onClose={closePnl} />}
 
       <GlassPanel title={`Open positions (${tot?.positions.length ?? 0})`}>
         {tot && tot.positions.length ? <TradeTable rows={tot.positions} open /> : <p className="ps-foot">No open position.</p>}

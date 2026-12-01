@@ -11,6 +11,7 @@ import { RankNote, RankTd, RankTh, rankOnClient, sortByRank } from "../../compon
 import { ACCOUNT_RANK_NOTE, PREMIUM_RANK_FACTORS, accountRankRow } from "./rank";
 import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
 import MarginTiles from "../intraday-stocks/MarginTiles";
+import DayByDay, { type DbdTarget } from "./DayByDay";
 
 export type MarketPnl = { market: string; trades: number; pnl: number };
 export type Account = {
@@ -231,6 +232,9 @@ function AccountDetail({ a }: { a: Account }) {
 export default function PaperDesk({ summary, error }: { summary: Summary | null; error: string | null }) {
   const [source, setSource] = useState("all");
   const [openId, setOpenId] = useState<string | null>(null);
+  // "View all details": one account's day-by-day P&L analysis, over the page (DayByDay.tsx)
+  const [pnlOf, setPnlOf] = useState<DbdTarget | null>(null);
+  const closePnl = useCallback(() => setPnlOf(null), []);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30000);
@@ -329,6 +333,10 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
                         <span className="pd-id">{a.id}</span> {a.name}
                       </button>
                       <div className="pd-sub">{a.channel}</div>
+                      <button className="ps-chip dbd-open" title="Day-by-day P&L, cumulative curve, win rates, drawdown and projection"
+                        onClick={(e) => { e.stopPropagation(); setPnlOf({ id: a.id, name: a.name, capital: a.capital, channel: a.channel }); }}>
+                        View all details
+                      </button>
                     </td>
                     <td className="pd-mkts">{a.markets.join(", ")}</td>
                     <td>{a.capital ? rupees(a.capital) : "N/A"}</td>
@@ -361,6 +369,8 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
         </p>
         <p className="ps-foot">{DAYS_NOTE}</p>
       </GlassPanel>
+
+      {pnlOf && <DayByDay target={pnlOf} onClose={closePnl} />}
 
       <GlassPanel title="Feed status">
         <div className="pd-feeds">
