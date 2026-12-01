@@ -1,0 +1,13 @@
+video: X9xTpoE-Png
+topic: india_index
+module: index-intraday
+summary: AlgoTest automates Neeraj Joshi's scalp. Longs only while EMA 50 is above EMA 100; Stochastic below 20 with the blue line crossing above the orange; stop at the previous candle's low or on the Stochastic crossing back. Shorts mirror above 80. It runs from 9:20 to 15:15 on NIFTY (buying calls or puts). This is Neeraj Joshi's own strategy, already on the Premium desk as NJ-05.
+instruments: NIFTY (options bought on the signals)
+timeframes: 1m
+style: scalping
+= AT2-04 | EMA 50/100 side + Stochastic cross below 20 / above 80, previous-candle stop (Neeraj Joshi's scalp)
+R filter E 02:35 | Long trades only while the 50 EMA is above the 100 EMA. | "so the 50 EMA is above the 100 EMA which is the slow moving EMA so when this first condition has been satisfied we will only take long trades"
+R entry E 03:31 | Below 20, the blue Stochastic line crossing above the orange starts the long. | "Line crosses above the orange line then a long condition is initiated"
+R stop E 04:23 | The stop is the previous candle's low. | "the stop loss will be the low of this previous candle"
+T with_assumptions | as on the desk
+D NJ-05 | Neeraj Joshi's EMA 50/100 + Stochastic scalp is already on the Premium desk (11-channel study): not a new trading instance

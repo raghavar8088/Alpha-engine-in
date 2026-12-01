@@ -1,0 +1,20 @@
+video: 9qqcKUL-7bU
+topic: gold
+module: gold-desk
+summary: Bharat Jhunjhunwala's gold setup, from fair value gaps only (no indicators), in three timeframes. Bias: the trend's structure on a higher timeframe (daily for swings, one hour for intraday). Zone: a fair value gap or support/resistance on the middle timeframe (4 hours for swings, 15 minutes intraday). Trigger: an inverse FVG on the lowest timeframe (one hour for swings, 5 minutes intraday), meaning a fair value gap against the trade gets broken through. The stop goes beyond the inverse FVG with some room for liquidity grabs, the target is 2:1, then trail.
+instruments: gold (COMEX, Delta Exchange); silver; crude oil; NIFTY
+timeframes: 1d, 4h, 1h, 15m, 5m
+style: intraday
+= BJ2-03 | Gold three-timeframe FVG: 1-hour trend, a 15-minute FVG retest, a 5-minute inverse FVG trigger, stop beyond it, 2R
+R setup E 03:00 | Bias first: an uptrend (higher tops and higher bottoms) means long trades, read on the higher timeframe. | "hamen agar maarket ap trend men hai yaanee ki maarket kaa strakchar agar haayar top haayar botam banaa rahaa hai"
+R timeframe E 03:44 | The trend on the daily chart for swing trades and on the 1-hour chart for intraday. | "intraade kar rahe ho to ek ghante ke taaim phrem pe aap trend ditaramaain karoge"
+R entry E 04:38 | The trigger is an inverse FVG on the lowest timeframe: 1 hour for positional trades, 5 minutes intraday. | "agar aap intraade tred kar rahe ho to aap paanch minat ke taaim phrem pe khojoge"
+R setup E 13:39 | An inverse FVG: a fair value gap broken through, so it no longer acts as support or resistance; that is the trigger. | "ab ye inavars pheyar vailyoo gaip hamaaraa trigar hogaa"
+R stop E 24:17 | The stop goes below the inverse FVG, with some room for inducement and liquidity grabs. | "thoraa saa room chhor deejiegaa esael ke lie"
+R target E 22:13 | Entry on the inverse FVG, stop below it, target 2:1. | "stop los jo hai inavars ephaveejee ke neeche lagegaa aur taaraget ham 2:1 kaa lagaane kee koshish karenge"
+R entry E 26:32 | Intraday short: a 1-hour downtrend, a 15-minute FVG retest, then a 5-minute bullish FVG fails (the inverse FVG): short, stop above the swing, 2:1. | "15 minat ke chaart par ephaveejee jo hai, ephaveejee jo hai, vo reetest honaa chaahie"
+R market A - | Desk version: gold on Delta Exchange (XAUTUSD perpetual), the gold week only. | ""
+R setup A - | Trend: the last two 3-bar swing highs and lows on 1-hour bars both rising (long) or both falling (short). Zone: the most recent unfilled 15-minute FVG on the trend's side (bullish FVG = low of bar j+1 above the high of bar j-1, for longs), touched by price within the last 4 15-minute bars. | ""
+R entry A - | Trigger: on 5-minute bars, the most recent bearish FVG (for longs) is closed through (a close above its top) while the 15-minute zone touch holds: buy at the next open. Shorts mirror. One trade a day, 07:00-20:00 UTC. | ""
+R stop A - | Stop $1 below the lowest low of the 5-minute bars that formed the inverse FVG; target 2R; out at the gold session end (16:55 New York). | ""
+T with_assumptions | the FVG and swing definitions, the session window and the stop room are assumed

@@ -77,6 +77,10 @@ YC5_START_DATE = min(datetime.fromtimestamp(YC5_START_T, IST).date(), datetime.f
 # like the other channel books; nothing before it is back-filled.
 YCG2_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YCG2_START", "2026-12-01T04:00:00+00:00")).timestamp())
 YCG2_START_DATE = min(datetime.fromtimestamp(YCG2_START_T, IST).date(), datetime.fromtimestamp(YCG2_START_T, timezone.utc).date())
+# Version 2 (catalog.YC6_STRATEGIES; backend/research/youtube_v2_2026_11): the owner's 100-channel Indian list,
+# flat until this minute, then every book trades forward on real data (no backtests, the owner's instruction).
+YC6_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC6_START", "2026-12-02T03:30:00+00:00")).timestamp())
+YC6_START_DATE = min(datetime.fromtimestamp(YC6_START_T, IST).date(), datetime.fromtimestamp(YC6_START_T, timezone.utc).date())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

@@ -1,0 +1,11 @@
+video: gjzsz8ieK1A
+topic: india_stocks
+module: premium-strategies
+summary: Vivek Bajaj (Learn2Trade session 15) on exits. A moving-average crossover gives the exit: 9 below 21 for short trades, 21 below 55 for bigger swings. Supertrend is a second trend tool. Build a daily template of Supertrend, the crossover and a demand zone to see entry and exit points. No complete entry rule with a stop and target is given.
+instruments: NSE stocks (Tata Motors, Hindustan Unilever, Tata Steel)
+timeframes: 1d, 2h
+style: swing
+= VB2-01 | Exit on the 9/21 (or 21/55) moving-average cross; Supertrend as a trend template (no complete entry rule)
+R exit E 02:19 | Exit when the 9-period average goes below the 21 (short trades), or the 21 below the 55 (bigger trades). | "jabhee bhee 9 peeriyad mooving evarej 21 peeriyad mooving evarej ke neeche chalaa gayaa bech do"
+T concept_only | an exit lesson with a template; no stated entry trigger, stop or target (incomplete: kept inactive)
+D MC-01 | Supertrend and moving-average crossover templates are already on the Premium desk (MC-01, and the 20-channel study's crossover books)

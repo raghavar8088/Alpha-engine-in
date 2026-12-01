@@ -1,0 +1,10 @@
+video: YqBMB6paQGY
+topic: india_options
+module: options
+summary: A live Bank Nifty option trade from VP Financials, called the "GOT" (Game of Thrones) strategy. As far as the garbled Hindi auto-captions show: in Bank Nifty a failing move first shakes traders out, then the market runs the other way, which he says works 8 times out of 10. He enters after the trap with a small stop. A gap rule (trade the index only after a minimum gap) is also mentioned. Neither the pattern's definition nor the numbers can be read reliably.
+instruments: Bank Nifty options
+timeframes: -
+style: intraday
+= VP2-01 | GOT: after a failing Bank Nifty move traps traders, enter the opposite way with a small stop (definition unreadable)
+R setup E 04:49 | When the failing pattern appears in Bank Nifty, stops are taken first and then the move comes, 8 times out of 10. | "10 men se aath baar jab bhee aisaa phailin vaalaa per aataa hai"
+T not_testable | the captions are too garbled to define the pattern, the entry, the stop or the target; incomplete: kept inactive

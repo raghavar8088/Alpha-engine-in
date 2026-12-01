@@ -1,0 +1,17 @@
+video: w2HffuHhOwY
+topic: india_options
+module: prelive-selling
+summary: AlgoTest's VWAP straddle. On 5-minute candles of the NIFTY ATM straddle's combined premium (or a strangle's), plot the VWAP. Sell the straddle when a candle closes below the VWAP; the stop is a candle closing back above the VWAP. Close at 15:15 at the latest. Entry from 9:16. They automate it through a TradingView script and AlgoTest signals.
+instruments: NIFTY weekly options (ATM straddle; OTM strangle)
+timeframes: 5m
+style: intraday
+= AT2-03 | NIFTY ATM straddle: sell when the combined premium's 5-minute candle closes below its VWAP, out when one closes above it, re-enter on the next close below, out at 15:15
+R indicator E 01:57 | The candles are the total premium of the NIFTY ATM straddle (the 25,000 call and put when NIFTY is at 25,000). | "These candles represent the total premium of the Nifty ATM straddle"
+R entry E 02:17 | Whenever the candle goes below the VWAP line, enter: sell the straddle. | "whenever the candle goes below the VWAP line we will enter"
+R exit E 02:59 | Exits: the day's end (3:15 PM), or the price moving back up and crossing above the VWAP (the stop). | "the exit condition will be two things either the market is about to close so it's the day end let's say 3:15 p.m."
+R entry E 04:39 | For a strangle, the same rules on the net premium: entry when a candle closes below the VWAP. | "As soon as the candle closes below the VWAP line, we will take our entry"
+R session E 11:19 | Entry time 9:16, exit time 3:15. | "Entry time 9:16, exit time at 3:15"
+R market A - | Desk version: NIFTY weekly options from the recorded chain: the ATM strike (step 50) at 09:16, current expiry, fixed for the day; the combined premium = call mid + put mid each minute, 5-minute candles from 09:15; VWAP weighted by the two legs' recorded minute volumes. | ""
+R entry A - | Sell both legs (at their bids) at the minute after a 5-minute close below the VWAP, from 09:20; re-enter after each exit on a new close below; at most 6 entries a day. | ""
+R exit A - | Buy both legs back (at their asks) after a 5-minute close above the VWAP, or at 15:10 (the desk's cutoff, before their 15:15). | ""
+T with_assumptions | the straddle's VWAP volumes from the recorded legs; the strike fixed at 09:16

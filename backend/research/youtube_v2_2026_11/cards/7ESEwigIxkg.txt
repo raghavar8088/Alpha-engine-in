@@ -1,0 +1,12 @@
+video: 7ESEwigIxkg
+topic: india_options
+module: options
+summary: Intraday Hunter's VWAP + RSI setup: changed RSI settings and levels, the first RSI breakout of the morning, entry a few points beyond the VWAP value, a Rs 5 stop and a Rs 10 target on the option (1:2), one trade a day, no new signals after 12:00. The Hindi auto-captions are badly garbled, so the RSI period, its levels and the side rules cannot be read with certainty.
+instruments: NIFTY / Bank Nifty options; stocks
+timeframes: 5m
+style: intraday
+= IH2-02 | RSI breakout with the VWAP value as the trigger, Rs 5 stop and Rs 10 target, one trade a day before 12:00 (settings unreadable)
+R sizing E 02:24 | Only one trade a day. | "aapako keval ek hee tred karanee hai"
+R target E 05:01 | A 1:2 risk-reward: Rs 5 stop, Rs 10 target. | "₹5 kaa taaraget rakhaa hai yahaan par m ₹10 kaa"
+R no_trade E 07:16 | A breakout after 12:00 is not considered. | "12:00 ke baad kaa jo problam kanseedard naheen karenge"
+T not_testable | the captions garble the RSI period and levels ('6840', '7414') and the side rules; incomplete: kept inactive

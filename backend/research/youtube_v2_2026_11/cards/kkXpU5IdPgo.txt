@@ -1,0 +1,23 @@
+video: kkXpU5IdPgo
+topic: india_options
+module: prelive-selling
+summary: A Face2Face concept clip: directional option selling with Supertrend on Bank Nifty futures (5-minute chart, the expiry day and the day before). At 9:20, if Bank Nifty futures trade above the Supertrend line, he sells the put whose strike is the Supertrend value rounded to the nearest 100; below it, the call. The initial stop is 50% of the premium on the day before expiry and 100% on expiry day. A trailing stop exits when the option's own 5-minute chart closes above its Supertrend. On the day before expiry he books at 70% decay. Intraday only.
+instruments: Bank Nifty weekly options (on Bank Nifty futures' Supertrend); NIFTY weekly options*
+timeframes: 5m
+style: intraday
+= EL2-06 | At 9:20 sell the option on the Supertrend side, strike = the Supertrend value rounded to 100; 50% / 100% premium stop, option-chart Supertrend trail
+R indicator E 00:37 | Supertrend on Bank Nifty futures: price above the line is bullish, below it bearish. | "jabhee bhee baink niphtee kaa phyoochar supar trend ye jo laain hai supar trend ke oopar chalaa gayaa to vo bulish ho gayaa"
+R entry E 01:36 | Bullish: sell a put (bearish: sell a call). | "kol bechoongaa ki put bechoongaa put bechoongaa"
+R session E 02:00 | Only on the expiry day and the day before (Wednesday, Thursday then); intraday, never overnight. | "main kabhee bechoongaa khaalee venasade aur tharsade aur ye intraade stretejee hee hai its ovaranaait naheen lekar jaanaa hai"
+R timeframe E 02:20 | A 5-minute chart, the weekly expiry. | "taaim phrem 5 minat kaa chaart aur eksapaayaree kaun see le rahe hain"
+R entry E 02:41 | Nothing in the first five minutes; at 9:20, if Bank Nifty futures are above the Supertrend, sell the put. | "et 920 pahale paa minat aap kuchh naheen karoge"
+R entry E 03:02 | The strike: the Supertrend's value rounded to the nearest 100 (Supertrend 35,519 -> the 35,500 put). | "raaund too d niyarest 100 straaik oph d vailyoo oph a supar trend"
+R stop E 04:45 | Initial stop: 50% of the premium sold on the day before expiry (premiums are high), 100% on expiry day. | "mere ko 50 par par las buk karake nikal jaanaa hai"
+R exit E 05:09 | Trailing stop: a close above the Supertrend on the sold option's own chart. | "kloj abov supar trend vailyoo oph short put"
+R exit E 05:35 | On the day before expiry, book at 70% of the premium decayed. | "venasade ko ham log 70 par oph d opshan preemiyam pe bhee buk kar lete hain"
+R market A - | Desk version: NIFTY weekly options from the recorded chain (Bank Nifty options are not recorded and Bank Nifty has no weekly expiry now); the Supertrend (10, 3; the clip names 10 and 3 only as 'too too three') on 5-minute NIFTY index bars. Expiry day (Tuesday) and the day before. | ""
+R entry A - | At 09:20, sell one side only: index above the Supertrend -> sell the current-week put at the Supertrend value rounded to 100; below -> the call. Sold at the recorded bid, bought back at the ask. One trade a day. | ""
+R exit A - | Stop at 1.5x (day before) or 2x (expiry day) the sale price; exit on a 5-minute close of the option's mid above its own Supertrend (10, 3); take profit at 30% of the sale price on the day before expiry; out at 15:10. | ""
+T with_assumptions | moved from Bank Nifty to NIFTY (no Bank Nifty option quotes); Supertrend settings read as (10, 3)
+V supertrend setting | R1 | 00:23 | 'too too three taaims' is the only hint | (10, 3), the platform default
+U Which Supertrend period does he use?

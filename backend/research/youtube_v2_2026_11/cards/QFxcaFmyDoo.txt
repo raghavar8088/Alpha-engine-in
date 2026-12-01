@@ -1,0 +1,17 @@
+video: QFxcaFmyDoo
+topic: india_options
+module: prelive-selling
+summary: Stockmock's re-execute feature as a theta-capturing straddle. At 9:19, sell the call and the put whose premiums are closest to Rs 100, each with a 25% (or 25-point) stop. When either leg's stop triggers, square off both legs, since the other leg is usually in profit and pays for part of the loss, and re-enter the whole position the next minute at the new strikes nearest Rs 100. Re-execute up to two times a day. Their 3-year test shows a maximum day loss of Rs 1,993, a maximum profit of Rs 4,749 and a drawdown near Rs 3,000. It fails on trending days.
+instruments: Bank Nifty / NIFTY weekly options (strikes closest to Rs 100 premium)
+timeframes: 1m
+style: intraday
+= SM2-02 | Sell the call and put nearest Rs 100 at 9:19, 25% stops; when a stop hits, close both and re-enter the next minute (twice a day)
+R entry E 01:00 | Sell a Rs 100 call and a Rs 100 put with a 25-point or 25% stop each. | "let's say I've sold rupees call and 100 rupes put and 25 25 points or percentage"
+R management E 00:46 | When a leg's stop triggers, close everything and re-execute the entire strategy the next minute. | "immediately and I want to reexecute the entire strategy the next minute"
+R sizing E 02:33 | Re-execute the strategy a chosen number of times: two in the demo. | "let's say I want to do this two times let's say I select two times"
+R entry E 04:57 | The demo enters at 9:19. | "2019 so we entered at 919"
+R no_trade E 01:46 | It does not work on trend-following days, when one leg keeps losing. | "I think it will not work in the trend following days"
+R market A - | Desk version: NIFTY weekly options from the recorded chain, current expiry: at 09:19 the call and the put whose mids are nearest Rs 100; sold at the bids, bought back at the asks. | ""
+R exit A - | A leg's stop: its ask at 1.25x its sale price; when it triggers, both legs are bought back and the next minute two new legs (nearest Rs 100 then) are sold, at most twice a day; everything still open is bought back at 15:10. | ""
+T with_assumptions | the index (Bank Nifty or NIFTY) is not named on screen: NIFTY, the recorded chain; the exit time is assumed (15:10)
+C backtest | 04:24 | max day loss Rs 1,993, max profit Rs 4,749 | more than 3 years | "the max loss here is just 1993 that's less than 2,000 Rupees and the max profit is 4749"

@@ -1,0 +1,12 @@
+video: _nsWwFiQwxc
+topic: india_options
+module: options
+summary: Nitin Murarka's intraday NIFTY option plan from PCR, VWAP and data. It is the same framework as his five-step video (z10Eda903Ck): PCR above 1.5 bullish, 0.75-1.5 neutral, below about 0.75 bearish; top-10 stocks against their VWAPs, breadth and sectors for confirmation; VWAP, support/resistance, pullback or 38-65% retracement entries before 13:00, breakouts only after 13:00; a 20-25% premium stop, a technical stop, or a one-hour time stop.
+instruments: NIFTY weekly options
+timeframes: 5m
+style: intraday
+= NM2-02 | The same PCR + VWAP framework as NM2-01 (second video)
+R filter E 14:20 | PCR above 1.5 is the positive signal, 0.75-1.5 neutral, below about 0.75 bearish (puts). | "peeseeaar maan leejie agar gretar dain 1.5 hai to yah hamaaraa pojitiv signal hogaa"
+R stop E 24:47 | A time stop: if the trade does not work within about an hour, exit. | "hamaaree treding tred holding peeriyad agar 1 ghante ke andar-andar hamaaraa tred maichyor naheen hotaa hai"
+T with_assumptions | the same rules as NM2-01
+D NM2-01 | the same creator's same framework: NM2-01 is the record that trades (its one-hour time stop comes from this video)

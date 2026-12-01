@@ -1,0 +1,18 @@
+video: 69_GrhuRuAg
+topic: india_index
+module: index-intraday
+summary: Ghanshyam Tech's big-gap setup for NIFTY on 15-minute candles. After a gap of more than about 1% (300-400 points) up or down, the first 15-minute candle is a panic candle. If the market then stays inside that candle's range for at least 45 minutes (three more candles), trade the side it breaks, without waiting for the 15-minute close: a 5-minute candle closing beyond the range is the entry. The first move is about the size of the first candle and the second about half of it. Trail the stop, or book half, as 15-minute candles close beyond the range. It works 7-8 times out of 10.
+instruments: NIFTY
+timeframes: 15m, 5m
+style: intraday
+= GT2-01 | Big gap (1%+), then 45 minutes inside the first 15-minute candle: trade a 5-minute close beyond it, first target = the first candle's size, half then trail
+R setup E 02:55 | A gap of more than about 1% (300-350 points); the first candle after it, on the 15-minute chart. | "maarket 300 350 point yaanee 1% se jyaadaa maarket kyaa ho gayaa? gaip daaun opan ho gayaa"
+R setup E 06:44 | When two or three candles stay inside the first one, the market has decided: it moves the side it leaves, 7-8 times out of 10. | "log yahaan pe vet kar rahe hain ki jis saaid men nikalegaa us saaid men ek moovament maarket men dekhane ko milegee"
+R filter E 08:15 | The market must stay stuck in that range for at least 45 minutes. | "kam se kam 45 minat maarket ek renj men phansanaa chaahie"
+R entry E 08:53 | Do not wait for the 15-minute close: a 5-minute candle closing beyond the range is the trigger. | "to aapako klojing vet naheen karanee hai. isake neeche aapako kyaa karanaa hai ki 5 minat kee kaindal ko dekhanaa hai"
+R target E 09:23 | The first move is the size of the first candle (a 50-point candle gives a 50-point move), the second about half of that. | "maan leejie agar pahalee kaindal 50 point kee banee hai to pahalaa moov hamaaraa yahaan pe 50 point kaa banegaa"
+R exit E 09:42 | As 15-minute candles close beyond it, trail the stop, or book 50% of the position. | "hameshaa apane stop los ko trel karate jaanaa hai"
+R market A - | Desk version: NIFTY and BANKNIFTY index points; the gap measured from the previous close to the 09:15 open, at least 1.0%. | ""
+R entry A - | The range is the 09:15-09:30 candle; the candles of 09:30-10:15 must all stay within it (no 5-minute close outside). After 10:15, the first 5-minute close beyond the range: enter at the next open, before 13:00; one trade a day. | ""
+R stop A - | Stop at the range's middle; half out at a move equal to the range's size from the range edge, the rest at 1.5x that or on a 15-minute close back inside the range; out at 15:10. | ""
+T with_assumptions | the stop is not stated (the range's middle is assumed); 'half the first move' read as a second target of 1.5x

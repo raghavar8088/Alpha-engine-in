@@ -1,0 +1,11 @@
+video: vaV88W6BLGY
+topic: india_stocks
+module: intraday-stocks
+summary: Nitin Bhatia tests the popular OHL strategy (buy stocks whose open equals the day's low, sell those whose open equals the high) and finds it works on paper but not in practice. By the time the sheet is read at 9:45-10:00 the move is already in the price, and several listed stocks closed below the entry (UltraTech about Rs 69 lower, Bharti Airtel from 430 to 408). He prefers a technical reason for each trade. His own UltraTech short: a sale when MACD crossed down, with the 38.2% Fibonacci retracement of the move on 15-minute charts as the target.
+instruments: NSE stocks (UltraTech, Bharti Airtel, Tata Motors)
+timeframes: 15m
+style: intraday
+= NB2-01 | OHL: buy open = low, sell open = high stocks after 9:45-10:00 (tested by the creator and shown to fail in practice)
+R entry E 03:05 | The common advice: execute the OHL list at 9:45 or after 10:00. | "aap yah stretajee yaa 10:00 baje ke baad aap isako egjeekyoot karen"
+R no_trade E 05:16 | It works 100% on paper, but compared with the price at which you can really execute, the results are shocking. | "yah stretajee pepar par 100% kaam karatee hai"
+T not_testable | the creator presents OHL as a strategy that fails in practice; his own example (MACD cross + Fibonacci 38.2% target) is a single discretionary trade; kept inactive

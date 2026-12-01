@@ -1,0 +1,16 @@
+video: fMCronFHcNk
+topic: india_options
+module: prelive-selling
+summary: AlgoTest's previous-day high-low strategy as a two-day sell-today-buy-tomorrow (BTST in reverse) on NIFTY options. On day 1, mark the full-day range of the ATM call's premium (and the ATM put's) from 9:16 to 15:29, on the option chart, not the spot. On day 2, sell the option when its premium breaks below that range's low, with the stop at the range's high. Entries and exits use limit prices. Entry time 9:16, exit 9:15 the next day.
+instruments: NIFTY weekly options (ATM call and put)
+timeframes: 1m
+style: positional
+= AT2-02 | Day 1: the ATM call's (put's) full-day premium range; day 2: sell when the premium breaks its low, stop at its high, out at 9:15 the next day
+R setup E 01:54 | A range on day 1 from 9:16 to 15:29, on the option's premium rather than the index. | "main renj banaaoongaa on de van phrom 9:16 too 329 PM"
+R entry E 02:34 | On day 2, if the range breaks from the lower side, take the trade (sell), with the stop at the range. | "on de too iph d renj ij brokan phrom d loar saaid den aaee vil tek d tred in d kol end aaee vil put en esael oph d oaarabee renj"
+R stop E 03:29 | Example: day-1 high Rs 200, low Rs 150; on day 2 sell below 150 with the stop at the range's high, Rs 200. | "aur esael kyaa hogaa? renj kaa haaee yaanee ₹200"
+R timeframe E 00:57 | A sell-today-buy-tomorrow setup: entry time 9:16, exit time 9:15 (the next day). | "maay entree taaim vil bee 9:16 end maay egjit taaim vil bee 9:15"
+R market A - | Desk version: NIFTY weekly options from the recorded chain; the ATM strike at day 1's 09:16 spot in the expiry current then, the call and the put as separate legs; day 2 is the next trading session (skipped if that contract expires on day 2). Sold at the recorded bid, bought back at the ask. | ""
+R entry A - | On day 2 from 09:16 to 15:20, sell when the leg's bid trades below day 1's lowest mid; one entry per leg. | ""
+R exit A - | Buy back when the ask reaches day 1's highest mid, or at day 3's first recorded quote at or after 09:15 (overnight hold allowed for this book). | ""
+T with_assumptions | the strike is fixed from day 1's 09:16 spot; the overnight exit at the next session's first quote

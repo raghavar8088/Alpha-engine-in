@@ -1,0 +1,16 @@
+video: xKSMZwMer6Y
+topic: india_index
+module: index-intraday
+summary: Pivot Call explains why he trades only pivot points and price action. CPR plus daily, weekly and monthly pivots mark support and resistance before the open. Price "plays from one pivot to the next": when a pivot range breaks on a candle close he trades towards the next pivot, with the stop beyond the breakout candle. He never goes long or short until a candle closes above or below the whole CPR, not just the central pivot. A daily and weekly pivot at the same level is a stronger zone. He avoids event days.
+instruments: NIFTY; Bank Nifty
+timeframes: 5m, 15m
+style: intraday
+= PC2-03 | Pivot to pivot: a 5-minute close beyond a pivot level (beyond the whole CPR for the central range), stop beyond the candle, target the next pivot
+R indicator E 04:22 | CPR (central pivot range) is the most important pivot; with daily, weekly and monthly pivots. | "one of the most important PE is Central PE ring or CPR"
+R entry E 19:37 | When a pivot range breaks, go short (long) with the stop above (below) the breakout candle and book at the next pivot. | "once it broken this PE and this range so I can go short okay and I keep my stop loss above this candle and where is my target booking level next p"
+R filter E 26:29 | Never long or short until a candle closes above or below the CPR (not just the central pivot). | "don't short or don't long until and unless it closes below or above the CPR"
+R no_trade E 17:59 | On event days (RBI policy) price respects no level: avoid trading or trade after the event. | "events day and all this better avoid trading"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 5-minute bars; daily floor pivots from the previous session (P, BC, TC, R1-R3, S1-S3). | ""
+R entry A - | Long: a 5-minute close above a level (TC for the CPR, else R1, R2 or S1-S3 from below) after the previous close was below it; buy at the next open. Short: the mirror. 09:25-14:30; at most 2 trades a day. | ""
+R stop A - | Stop 1 point beyond the breakout candle's far end; target the next pivot level in the trade's direction (at least 1R away, else skip); out at 15:10. Event days are not filtered. | ""
+T with_assumptions | the levels and the breakout rule are coded from the chart examples; no event-day calendar

@@ -1,0 +1,20 @@
+video: QT4hhXlTHQw
+topic: india_index
+module: index-intraday
+summary: Pivot Call's 1-minute scalp from his paid course, given free: the counter bull trader trap. In a downtrend on NIFTY or Bank Nifty (the 20 MA sloping down on 1-minute candles), counter-trend traders buy when a big green candle breaks above the 20 MA. Wait for a powerful red candle that pierces and closes below that green candle's close, and short it with the stop above the entry candle. Take profit at the green candle's low or the swing low, or at 1:2. It is more likely to work when the entry candle's high meets resistance (a swing high, CPR, pivots, the previous day's high).
+instruments: NIFTY; Bank Nifty
+timeframes: 1m
+style: scalping
+= PC2-02 | Counter bull trap (1-minute): in a falling 20 MA trend a green candle breaks above it, short the red candle that closes below that green candle's close, stop above it, 1:2
+R market E 04:33 | NIFTY or Bank Nifty in a downtrend, on the 1-minute timeframe; the trend from the 20 MA's slope. | "instrument has to be in downtrend especially Nifty Bank Nifty that is what I discuss it has to be in downtrend and you have to choose one minute time frame"
+R setup E 05:26 | A green candle breaks above the 20 MA (the counter traders' long). | "we'll wait for this green candle to break the 20m and then we will wait for a bearish candle"
+R entry E 04:59 | Short entry on the red candle that pierces and closes below the green candle's close. | "short entry on the red candle which pierced and closed below extreme green candle"
+R stop E 08:27 | Stop above the red entry candle. | "stop loss above the entry candle so above that red candle"
+R target E 08:27 | Take profit at the green candle's low or the swing low, or book at 1:2. | "take profit green candle low or swing low"
+R filter E 11:27 | Only powerful red candles, not small pin bars or dojis. | "don't just enter short on this kind of pin bar small small pin bar"
+R filter E 08:48 | Higher probability when the entry candle's high meets resistance (swing high, CPR, pivots, previous day's high). | "high probability if entry candle High also meet some resistance"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 1-minute bars, short only (the video teaches the downtrend case only); 20-period SMA. | ""
+R setup A - | Downtrend: the SMA(20) lower than 10 bars before. Trap: a green candle whose close is above the SMA(20) while the previous close was below it. | ""
+R entry A - | Within 5 bars of the trap, a red candle whose body is at least 1.5x the mean body of the last 20 candles and which closes below the trap candle's close: sell at the next open, 09:20-14:45; at most 4 trades a day. | ""
+R stop A - | Stop 1 point above the entry candle's high; target 2R; out at 15:10. | ""
+T with_assumptions | 'powerful candle' coded as 1.5x the mean body; the resistance confluence is not coded

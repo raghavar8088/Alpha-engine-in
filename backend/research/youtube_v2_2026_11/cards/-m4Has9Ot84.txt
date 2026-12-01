@@ -1,0 +1,18 @@
+video: -m4Has9Ot84
+topic: india_options
+module: options
+summary: Trading Cafe India trades a NIFTY gap day by buying a put. The first 5-minute candle sets the opening range, inside candles form inside it, and the range breaks down. The broken first-5-minute support becomes resistance, and when price comes back to it with a pin bar he buys the put, risking about one candle (10-12 points). The target is the gap fill (the previous close). He books most of the quantity at about 1:3 and trails the rest on 1-minute candles with a 6-point buffer. His paid "TCI institutional levels" mark the zones.
+instruments: NIFTY weekly options (ATM put); Sensex
+timeframes: 5m, 1m
+style: intraday
+= CF2-02 | Gap day: the first 5-minute candle's support breaks, the retest from below is a short (buy the ATM put), stop over the retest candle, target the gap fill
+R setup E 00:15 | A 5-minute opening range with inside candles in it, broken; the broken level becomes resistance and is also the stop. | "ek achchhaa khaasaa renj yaanee 5 minat kee opaning renj banee"
+R target E 01:21 | The target is the gap fill. | "taaraget mere lie gaip philing kaa rahane vaalaa hai"
+R entry E 10:39 | The pin bar at the retest closed too low to fill, so the short came on the next candle near the level. | "iseelie mainne nekst kaindal men apane lie aporchunitee dekhee"
+R stop E 02:11 | Risk about 10-12 points: the base candle at the retest. | "et moment mere paas men olamost 10 se 12 point kee risk hai"
+R exit E 06:04 | Book the major quantity once a decent reward (about 1:3) is there, then trail the rest on 1-minute candles with a 6-point buffer. | "chhah point ke baphar ke saath men main pahale to esael put kar letaa hoon"
+R market A - | Desk version: NIFTY weekly options from the recorded chain, the strike nearest the spot at the signal, current expiry; bought at the ask, sold at the bid. Signals and exits from the NIFTY index minutes. | ""
+R setup A - | A gap day: the 09:15 open at least 0.3% away from the previous close. The 09:15-09:20 candle's low (high) is the level. A 5-minute close below the low on a gap-up day (above the high on a gap-down day) breaks it, before 10:30. | ""
+R entry A - | After the break, the first 5-minute candle whose high reaches within 3 points of the level (from the side the gap is to be filled) and closes back away from it: buy the ATM put (call) at the next minute; one trade a day, before 11:30. | ""
+R exit A - | Exit when the index touches the previous close (the gap fill) or trades 1 point beyond the retest candle's high (low); out at 15:10. Partials and the 1-minute trail are not coded. | ""
+T with_assumptions | the TCI institutional levels (paid) are not used; the gap size, retest tolerance and windows are assumed

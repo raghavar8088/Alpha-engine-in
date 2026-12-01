@@ -1,0 +1,13 @@
+video: PU1U3AeNb50
+topic: india_options
+module: options
+summary: Trading Cafe India (Gaurav) shows a live NIFTY option-buying scalp from a new system: a 1-minute opening range breaks on a closing basis, price pulls back to the "base" the move started from, and a buy signal from his own indicator (the TradeStom tool, not disclosed) confirms the long. He buys the ATM call there with the stop at the pullback's low (about 25-30 spot points) and exits on momentum, at about 1:2. The bias signal is a proprietary indicator whose rules are not shown.
+instruments: NIFTY weekly options (ATM call)
+timeframes: 1m
+style: scalping
+= CF2-01 | 1-minute opening range break, pullback to its base, a proprietary bias signal, ATM option bought, pullback-low stop, about 1:2
+R setup E 00:07 | A one-minute opening range on the spot chart broken on a closing basis gives the direction; then work the pullback to the zone where the move began. | "1 minat pe spot kaa chaart hai aur us pe 1 minat men ek opaning renj banee jo tootee aur tootee hai klojing besis pe"
+R entry E 12:05 | The long is taken at the pullback when his indicator confirms the bias. | "ye jo indiketar hai ye mujhe kleritee detaa hai ki mujhe ab kyaa baayasanes ke saath maarket men jaanaa chaahie"
+R stop E 12:32 | The stop is the low of the pullback's initial move. | "jo ye pulabaik kaa jo inishiyal moov thee usake paas kaa lo mere lie stop los thaa"
+R exit E 08:02 | Exit if price reverses a little below the entry, or at a clear 1:2. | "yaa phir ek kliyar 1:2 kaa apanaa prophit aa jaataa hai"
+T not_testable | the bias signal comes from his own indicator (TradeStom), whose rules are not disclosed

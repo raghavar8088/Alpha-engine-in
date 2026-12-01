@@ -1,0 +1,22 @@
+video: xzR6bwNgb18
+topic: india_stocks
+module: intraday-stocks
+summary: Raunak A's Ichimoku Kumo breakout for short-term trading in NSE stocks, shown on Reliance 5-minute charts. Four conditions: volume expands as price moves above the Kumo cloud; the stock's relative strength line against the Nifty 500 is rising; Tenkan and Kijun both trend up; Chikou is clearly above price. The stop is the lowest low before the Kumo twist. Exit half when Chikou moves below price and the rest when price closes below Tenkan and Kijun. Longs on 5- or 15-minute charts, shorts on 10 or 15 minutes; only top-50 stocks with 90-day beta above 1.2.
+instruments: NSE top-50 stocks, high beta (Reliance example)
+timeframes: 5m, 10m, 15m
+style: intraday
+= TW2-03 | Kumo breakout on 5 minutes: close above the cloud on rising volume, Tenkan and Kijun rising, Chikou above price; stop at the low before the twist; out on Chikou below price, then below Tenkan and Kijun
+R filter E 00:57 | Condition 1: volume expands as price moves above the Kumo cloud. | "The first condition to check for Kumo breakout is to check for volume expansion in the direction of price movement"
+R filter E 02:07 | Condition 2: the relative strength line (stock / Nifty 500) is trending up. | "you have to ensure that trend of relative strength line is clearly up"
+R filter E 03:53 | Condition 3: Tenkan and Kijun clearly trend up (Senkou A and B may be flat). | "trend of Tenkan and Kijun has to be clearly visible on the upside"
+R filter E 04:40 | Condition 4: Chikou clearly above price. | "When you are trying to trade over short term, make sure Chikou is clearly above or below price"
+R entry E 05:38 | Enter where price decisively moves above the Kumo cloud with Tenkan and Kijun trending up, on a 5-minute chart. | "I marked the entry on the chart where price decisively moves above the Kumo cloud"
+R stop E 05:54 | Stop at the lowest low before the Kumo twist. | "I will prefer keeping stop loss at the lowest low point before the Kumo twist happened"
+R exit E 06:16 | Exit in two stages: first when Chikou moves below price, then when price clearly moves below Tenkan and Kijun. | "The first exit I would take when Chikou moves below price and the second exit I would do when price clearly moves below Tankan and Kijun"
+R timeframe E 06:56 | Longs on 5- or 15-minute charts; shorts on 10 or 15 minutes, not 5. | "prefer using five minute and 15 minute time frame to go long in the market with this strategy"
+R filter E 07:19 | Only the top 50 stocks by market value, with 90-day beta above 1.2. | "opt for only high beta stocks where beta value is clearly greater than 1.2 over the last 90 days"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), long only (the 10-minute short variant is not coded); Ichimoku (9, 26, 52) on 5-minute bars, the cloud displaced 26 bars ahead, Chikou = the close compared with the close 26 bars back. | ""
+R entry A - | Buy at the next open after the first 5-minute close above both Senkou lines, with Tenkan and Kijun each higher than 3 bars before, the close above the close 26 bars back, and the bar's volume at least 1.5x the mean of the previous 10 bars; 09:45-14:30; one trade per stock a day. Relative strength and beta filters are not coded. | ""
+R stop A - | Stop at the lowest low of the 26 bars before the entry (the low before the twist); if wider than 2%, skip. | ""
+R exit A - | Half out at the next open after the close falls below the close 26 bars back (Chikou below price); the rest after a close below both Tenkan and Kijun; out at 15:10. | ""
+T with_assumptions | the lowest low before the twist is approximated by the 26-bar low; relative strength and beta not coded

@@ -1,0 +1,7 @@
+video: 1s3sFUQfKBs
+topic: india_options
+module: options
+summary: Subasish Pani explains how he plans an intraday day, not a setup: journal after 15:30, plan the next day from 8:00 with a written trade plan (analysis, risk per trade, risk per day, whether the day suits option buying), allow at most three stop-outs on a directional day, and risk 1-2% of capital (or up to 50% of recent profit). No entry, stop or target rule for a strategy is given.
+instruments: NIFTY, Sensex weekly options; NSE stocks
+timeframes: -
+style: intraday

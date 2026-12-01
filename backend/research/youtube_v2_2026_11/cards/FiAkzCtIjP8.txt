@@ -1,0 +1,21 @@
+video: FiAkzCtIjP8
+topic: india_stocks
+module: intraday-stocks
+summary: Intraday Hunter's updated two-Supertrend system, now on 5-minute candles (3 minutes before) and with VWAP added. On a futures chart, because the spot index has no volume for the VWAP; it can be used on the index and on stocks. Trade only the first time in the morning that both Supertrends change signal. Sell when both turn red with price below the VWAP; buy when both turn green with price above it, entering as price takes out the signal candle. After a stop-loss, one more trade is allowed; after a target, none; after two stop-losses, stop for the day.
+instruments: NIFTY / Bank Nifty futures; NSE stocks
+timeframes: 5m
+style: intraday
+= IH2-01 | Two Supertrends both turning (the first change of the day) on the VWAP's side, enter above (below) the signal candle; one more trade only after a stop (5-minute)
+R indicator E 00:49 | Two Supertrends: the first with length 13 and factor 2, the second with its own length and factor 4 (the captions garble the second length). | "pahale aapako mainne lenth kyaa kiyaa hai yahaan pe set 13 kiyaa hai aur phaiktar kitanaa set kar diyaa hai too kar diyaa hai"
+R timeframe E 01:46 | The timeframe moves from 3 to 5 minutes. | "phaaiv minats kaa taaim phrem yooj karanaa"
+R indicator E 02:56 | The VWAP is read on the futures chart because the spot chart has no volume; the setup works on the index and on stocks. | "agar main saport chaart ko yooj karoongaa to usake andar volyoom naheen hogaa aur agar volyoom naheen hogaa to usamen vee veb najar naheen aaegaa"
+R entry E 03:57 | Trade where both Supertrends first change their signal in the morning, not while they stay the same. | "aapako tred kahaan naa hai jahaan pe pahalee baar supar trend apanee signal ko chenj kar rahaa hai"
+R entry E 04:28 | Buy when both turn green and price is above the VWAP; sell when both are red and price is below it. | "pahalee baar jab yah signal chenj ho jaaen aur doosaraa praais hai jo vee vep ke oopar aa jaae tab aapako yahaan pe baaing saaid kee entree le lenee hai"
+R sizing E 05:16 | After a stop-loss, take one more trade; after a target, only the one trade. | "jab aapako stop los mil jaae tred men to aapako do tred lenee hai"
+R no_trade E 06:31 | After both trades stop out, no more trading that day. | "aapake donon hee stop los hit ho gae to aapako nekst phard treding isamen naheen karanee"
+R entry E 07:09 | When the signal candle closes, the entry is at its high. | "jab ye kaindal kloj hogaa tab isakaa haaee pe aapako entree milegee"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5, real volume for the VWAP); Supertrend (13, 2) and Supertrend (10, 4). | ""
+R entry A - | From 09:20, on the first 5-minute close of the day where both Supertrends have just turned the same direction (one of them on this bar) and the close is on that side of the session VWAP: stop-buy 0.05% above the bar's high (stop-sell below its low), valid 2 bars; before 13:30. | ""
+R stop A - | Stop at the signal bar's other end; target 2R; at most 2 trades per stock a day and the second only after a stop; out at 15:10. | ""
+T with_assumptions | the second Supertrend's length and the stop and target are not in the videos (assumed); the first video's 3-minute version is superseded
+V second Supertrend length | R1 | 00:49 | 'lenth ko n karanaa hai' is garbled | 10

@@ -1,0 +1,30 @@
+video: 9-eeEfIg9KA
+topic: india_options
+module: prelive-selling
+summary: A Definedge guest trader (a doctor turned full-time options trader) sells intraday straddles on the weekly-expiry index: NIFTY on Friday, Monday and Tuesday (Tuesday is NIFTY's expiry), Sensex on Wednesday and Thursday. Three straddles are watched: the ATM one at the strike nearest the opening spot and two 200 points either side. On a one-minute Point & Figure chart of each straddle's combined premium with its VWAP, he sells on a P&F sell signal below the VWAP, stops above the last column high over the VWAP (about 10 points), books one lot every 10 points, moves the stop to cost after 10 + 20 points, and exits the rest when the straddle goes back above its VWAP. Camarilla S3-R3 with the VWAP in the middle is a neutral zone where only the ATM straddle is traded.
+instruments: NIFTY weekly options (ATM straddle and the straddles 200 points either side); Sensex weekly options*
+timeframes: 1m
+style: intraday
+= DE2-01 | NIFTY ATM straddle sold on a Point & Figure sell signal of the combined premium below its VWAP, 10-point scale-outs, out above the VWAP
+R market E 34:00 | NIFTY weekly options: the ATM straddle at the strike nearest the opening spot, a lower straddle 200 points below and a higher one 200 above. | "niphtee ke lie meraa loar stradal hogaa 200"
+R session E 34:55 | NIFTY straddles are traded on Friday, Monday and Tuesday (the days up to NIFTY's Tuesday expiry); Sensex straddles on Wednesday and Thursday. | "phraaide, mande aur tyoosade ke din niphtee ke teen stradal"
+R timeframe E 35:16 | A Point & Figure chart of the straddle's combined premium on one-minute data. | "kanbaaind preemiyam kaa peeenaeph chaart05% pe 1"
+R indicator E 35:48 | One indicator only: the VWAP of the straddle's combined premium. | "main isamen ek hee indiketar plot karoongaa vo hai veevap"
+R entry E 36:00 | Sell the straddle on any P&F sell signal below the VWAP: a double bottom sell, an anchor follow-through, a high pole follow-through or a turtle, as long as it closes below the VWAP. | "enee sel signal bilo d veevap vo dabal botam sel ho sakataa hai"
+R stop E 36:18 | The stop is the high of the column above the VWAP (the swing high above it), typically about 10 points. | "kaa jo haaee hogaa usake kolam kaa main chaart men abhee aapako dikhaaoongaa. vo meraa stop los hogaa"
+R exit E 36:42 | No final target: with several lots, book one lot every 10 points of fall in the combined premium. | "aaee dont vet phor enee phaainal taaraget. phor niphtee phor evree 10 point aaee keep buking prophits"
+R management E 37:44 | After 10 and then 20 points have been booked, the stop moves to the selling price or a level below it. | "mainne 10 + 20 main apane stop los ko jo oopar thaa usako apane baaing praais pe"
+R exit E 38:56 | The last lot is cut when the straddle rebounds above its VWAP; a new sell signal after the rebound is a fresh entry. | "us kes men main veevap ke oopar kaat detaa hoon"
+R sizing E 40:15 | Half the deployed capital goes on the ATM straddle; the other half on the higher or lower straddle when that one gives its own sell signal. | "meraa jo diployad kaipital rahataa hai vo main aadhaa lagaataa hoon eteeem pe"
+R filter E 47:55 | Camarilla S3-R3 with the VWAP in the middle is a neutral zone: only the ATM straddle is traded until the index goes above R3/R4 or below S3 and the day's low. | "deeज़ too levals phor mee iज़ nyootral ज़on"
+R market A - | Desk version: NIFTY only (Sensex options are not recorded). The ATM straddle only; the higher and lower straddles and the Camarilla zone switch are not coded. The straddle is the CE and PE of the strike nearest the 09:15 spot (step 100) in the current weekly expiry, sold at the recorded bids and bought back at the asks. | ""
+R timeframe A - | Point & Figure of the combined mid premium from one-minute snapshots: a box of 0.5% of the 09:16 premium, three-box reversal (the caption of the box setting is garbled). | ""
+R indicator A - | VWAP of the combined premium weighted by the two legs' recorded one-minute volumes, from 09:15. | ""
+R entry A - | Sell when a new O column falls one box below the previous O column's low (a double bottom sell) while the combined premium is below its VWAP, 09:20-14:30, Friday, Monday and Tuesday; one position at a time, at most 3 entries a day. The other three P&F patterns are not coded. | ""
+R stop A - | Stop at the top of the last X column that rose above the VWAP, or the VWAP + 10 points if no column did; capped at 15 points. | ""
+R exit A - | Thirds: one at 10 points, one at 20 points (the stop then moves to the entry), the rest when the premium closes above its VWAP; out at 15:10. | ""
+T with_assumptions | the box size is garbled in the captions (assumed 0.5%, 3-box reversal); only the double bottom sell is coded; NIFTY ATM only
+V box size | R3 | 35:16 | caption "chaart05%" lost the number before 05 | 0.5% of the opening premium, three-box reversal
+C return | 34:30 | 12-20% | a year | "12 15 20% jo aapako chaahie"
+X 2026-07-27 | 43:28 | NIFTY ATM straddle | short | double bottom sell just below the VWAP | 166 | above the VWAP | 10-point scale-outs | about +14 points on average | from the guest's chart
+U Which box size and reversal does he use for the one-minute P&F chart?

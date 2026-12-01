@@ -1,0 +1,17 @@
+video: 2-d0hS4LGuU
+topic: india_index
+module: index-intraday
+summary: Rajandran (Marketcalls) codes an intraday Donchian Channel breakout in AmiBroker with intraday controls: a signal start time (9:30 by default), a signal end time and a square-off time; at most three signals a day; and a stop and target that can be in points (50 and 100 by default), percent, or volatility (an ATR multiple, 1.5 by default), rounded to the tick size. Buy on a break of the upper channel, short on a break of the lower, reverse on the opposite signal.
+instruments: NIFTY / Bank Nifty futures; Indian stocks
+timeframes: 5m
+style: intraday
+= MC2-01 | Donchian Channel breakout from 9:30, at most 3 signals a day, 50-point stop and 100-point target, square-off at the day's end
+R indicator E 18:41 | The indicator is a simple Donchian Channel, its length a parameter. | "so next one is like building the intra indicator so we're going to build the simple donchain Channel"
+R session E 07:27 | The default signal start time is 9:30. | "so the default signal start time I'm going to give like 9:30"
+R sizing E 09:31 | Allow only three signals per day by default. | "allow only three signals per day"
+R stop E 15:15 | Point mode by default: a 50-point stop and a 100-point target. | "I'm going to give like 50 points stop loss 100 points Target is what I'm going to give"
+R stop E 19:27 | Volatility mode: an ATR stop with a 1.5 multiplier by default. | "volatility multiplier comma and I'm going to say like 1.5 is a default value"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 5-minute bars; Donchian (20) of the previous 20 bars' highs and lows. | ""
+R entry A - | Buy at the next open after a 5-minute close above the previous bar's 20-bar high; short after a close below the 20-bar low; signals 09:30-14:30, at most 3 a day; an opposite signal reverses. | ""
+R exit A - | Stop 50 points and target 100 points on NIFTY (BANKNIFTY: 110 and 220, the same share of price); square-off at 15:10. | ""
+T with_assumptions | the channel length and the end time are not stated (20, 14:30); BANKNIFTY points scaled

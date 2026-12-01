@@ -1,0 +1,136 @@
+{
+ "built": "2026-12-01T17:48:37Z",
+ "sessions": [
+  "2026-10-05",
+  "2026-11-13"
+ ],
+ "results": {
+  "DE2-01": {
+   "days_picked": 13,
+   "signals": 68,
+   "trades": 68,
+   "reasons": {
+    "exit_signal": 56,
+    "stop": 5,
+    "time": 7
+   },
+   "errors": []
+  },
+  "EL2-06": {
+   "days_picked": 11,
+   "signals": 11,
+   "trades": 11,
+   "reasons": {
+    "time": 4,
+    "stop": 3,
+    "exit_signal": 4
+   },
+   "errors": []
+  },
+  "OP2-01": {
+   "days_picked": 28,
+   "signals": 56,
+   "trades": 56,
+   "reasons": {
+    "stop": 20,
+    "time": 36
+   },
+   "errors": []
+  },
+  "OP2-02": {
+   "days_picked": 28,
+   "signals": 56,
+   "trades": 56,
+   "reasons": {
+    "time": 32,
+    "stop": 24
+   },
+   "errors": []
+  },
+  "AT2-01": {
+   "days_picked": 24,
+   "signals": 30,
+   "trades": 30,
+   "reasons": {
+    "time": 21,
+    "stop": 9
+   },
+   "errors": []
+  },
+  "AT2-03": {
+   "days_picked": 27,
+   "signals": 200,
+   "trades": 200,
+   "reasons": {
+    "exit_signal": 167,
+    "stop": 16,
+    "time": 17
+   },
+   "errors": []
+  },
+  "SM2-01": {
+   "days_picked": 28,
+   "signals": 51,
+   "trades": 51,
+   "reasons": {
+    "stop": 27,
+    "time": 24
+   },
+   "errors": []
+  },
+  "SM2-02": {
+   "days_picked": 28,
+   "signals": 162,
+   "trades": 160,
+   "reasons": {
+    "stop": 77,
+    "exit_signal": 77,
+    "time": 6
+   },
+   "errors": []
+  },
+  "QI2-01": {
+   "days_picked": 28,
+   "signals": 56,
+   "trades": 56,
+   "reasons": {
+    "time": 50,
+    "stop": 6
+   },
+   "errors": []
+  },
+  "CF2-02": {
+   "days_picked": 5,
+   "signals": 5,
+   "trades": 5,
+   "reasons": {
+    "exit_signal": 5
+   },
+   "errors": []
+  },
+  "CF2-03": {
+   "days_picked": 11,
+   "signals": 11,
+   "trades": 11,
+   "reasons": {
+    "exit_signal": 11
+   },
+   "errors": []
+  },
+  "NM2-01": {
+   "days_picked": 5,
+   "signals": 5,
+   "trades": 5,
+   "reasons": {
+    "stop": 2,
+    "be_stop": 1,
+    "target": 1,
+    "time": 1
+   },
+   "errors": []
+  }
+ },
+ "lookahead_problems": [],
+ "lookahead_ok": true,
+ "seconds": 7
+}

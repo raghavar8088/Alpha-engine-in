@@ -1,0 +1,18 @@
+video: d_8gjPhtkas
+topic: india_options
+module: prelive-selling
+summary: AlgoTest builds a Sensex option-selling ORB with a "simple momentum" filter. On the ATM weekly call (the put separately), mark the premium's 9:20-9:55 range. When the premium breaks below the range low, do not sell at once: sell only after it falls a further 10% (100 -> 90). The stop is 40% and everything is closed at 15:14. Their backtest since 2023, with 0.5% slippage and charges, gives about a 57% win rate and a maximum drawdown of about Rs 48,000. Trading only 0-3 days to expiry improves it.
+instruments: Sensex weekly options (ATM call and put); NIFTY weekly options*
+timeframes: 1m
+style: intraday
+= AT2-01 | Option-selling ORB: the ATM call's (put's) 9:20-9:55 premium range, sell after a further 10% fall below its low, 40% stop, out at 15:14, 0-3 days to expiry
+R timeframe E 00:47 | Fully intraday: close everything at 3:14 PM; sell the ATM call of the weekly expiry (the put the same way). | "3:14 PM par hee main apanee pooree tred kloj kar doongaa"
+R setup E 01:27 | The range is the option premium's high and low from 9:20 to 9:55; the entry is on the break of the low. | "renj banegee haaee end lo kee den usake brekaaaut pe ham tred karane vaale hain"
+R entry E 04:02 | After the break below the low, wait for a further 10% fall (100 -> 90) before selling: it filters false breakouts. | "raadar ₹100 se jab vah aur 10%ej phol karegaa matalab jab vo ₹90 kaa hogaa"
+R stop E 04:52 | A 40% stop; the put leg follows the same rules. | "hamane stop los bhee daalaa hai ye stretajee men jo hai 40%ej kaa"
+R filter E 08:48 | Restricting it to 0-3 days to expiry improved the results (4 DTE was negative in most years). | "agar is stretajee ko main sirph 0 1 2 end 3 deetee par chalaaoon"
+R market A - | Desk version: NIFTY weekly options from the recorded chain (Sensex options are not recorded): the ATM strike (step 50) at 09:20, current expiry, the call and the put each run as its own leg; sold at the recorded bid, bought back at the ask. Only on days 0-3 calendar days before the expiry. | ""
+R entry A - | For each leg: the range is the high and low of the leg's mid from 09:20 to 09:55; after 09:55, when the bid trades at or below 0.9x the range low, sell; at most one entry per leg a day. | ""
+R exit A - | Buy back when the ask reaches 1.4x the sale price, or at 15:10 (the desk's cutoff, before his 15:14). | ""
+T with_assumptions | moved from Sensex to NIFTY (the only recorded chain); the expiry filter in calendar days
+C backtest | 06:14 | about 57% win rate, max drawdown about Rs 48,000 | 2023-2026, one lot, 0.5% slippage | "olamost 57%ej kaa vin ret hai"

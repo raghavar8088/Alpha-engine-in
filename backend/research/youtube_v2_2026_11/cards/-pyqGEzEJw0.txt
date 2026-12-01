@@ -1,0 +1,11 @@
+video: -pyqGEzEJw0
+topic: india_stocks
+module: intraday-stocks
+summary: Intraday Hunter's first version of the two-Supertrend system, on 3-minute charts without VWAP: buy when both Supertrends are green, sell when both are red, a stop sized to the candle or a support/resistance level, and an exit when the signal changes. The channel's later video (FiAkzCtIjP8) updates it to 5 minutes with a VWAP filter. That version is coded as IH2-01; this one is not run separately.
+instruments: NIFTY / Bank Nifty; NSE stocks
+timeframes: 3m
+style: intraday
+= IH2-00 | Two Supertrends on 3 minutes (the first version of IH2-01)
+R entry E 07:58 | Enter when both signals agree (both red: sell). | "entree karanee aapako dham jab donon signal ho jaaen red jab donon se bhinn ho jaae red tab aapako entree kar lene"
+T with_assumptions | superseded by the channel's own update
+D IH2-01 | the same channel's updated version (5 minutes + VWAP) is the record that trades

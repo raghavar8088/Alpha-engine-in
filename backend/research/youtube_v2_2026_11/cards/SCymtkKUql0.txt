@@ -1,0 +1,7 @@
+video: SCymtkKUql0
+topic: india_stocks
+module: intraday-stocks
+summary: Vivek Bajaj on whether to trade intraday at all: it is a full-time occupation that needs a defined framework. Avoid 9:15-10:00 when the big players fight, trade 10:00-11:00 and 14:00-15:00, and commodities in the evening for people with day jobs. No setup with entry, stop or target is given.
+instruments: NSE stocks; options; MCX commodities
+timeframes: -
+style: intraday

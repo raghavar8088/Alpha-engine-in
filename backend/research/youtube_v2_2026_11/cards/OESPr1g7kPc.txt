@@ -1,0 +1,7 @@
+video: OESPr1g7kPc
+topic: india_stocks
+module: intraday-stocks
+summary: Trade Achievers (Deepak Kumar, Tamil) explains breakout trading against buying at support. Breakout traders enter as a level breaks, but often the break corrects or turns into a fakeout, and breakouts against the larger trend usually fail. A spinning top at resistance warns of a fall. Advice: if you cannot take the risk, buy at the support level instead. No setup with entry, stop or target is given.
+instruments: NIFTY; Bank Nifty options; stocks
+timeframes: -
+style: intraday

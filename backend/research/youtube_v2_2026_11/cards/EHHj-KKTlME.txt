@@ -1,0 +1,24 @@
+video: EHHj-KKTlME
+topic: india_index
+module: index-intraday
+summary: Subasish Pani's RSI setup for the index: RSI with levels 70 and 40 on 5- to 15-minute charts intraday (30 minutes to daily for swings). After RSI has been above 70, an M pattern in price is a sell below the red candle that turns it, with a stop of at most 50 points. He holds the short until RSI reaches 40. The mirror (RSI near 40, a W pattern, buy above the green candle) is a long. At most three trades a day; smaller accounts trade only Wednesday and Thursday.
+instruments: NIFTY; Bank Nifty; F&O stocks; option buying and selling
+timeframes: 5m, 15m, 1h, 1d, 1w
+style: intraday
+= PS2-01 | RSI 70/40: after RSI above 70 an M top, sell below its red candle, stop at most 50 points, hold to RSI 40 (W bottom mirror), 3 trades a day (5-minute NIFTY)
+R indicator E 06:51 | RSI with its upper level at 70 and the lower level at 40 on the index (not 30), so entries come faster. | "Upper range, lower range, if we work in index, then I put 40. So that we get entry fast"
+R timeframe E 05:39 | Intraday: a 5-minute chart, at most 15 minutes; not one minute. | "If you want to trade intra-day in time frame then your time frame should be around 5 minutes"
+R setup E 08:55 | Wait until RSI goes above 70; then watch for an M pattern in price (a W pattern at the low for buys). | "Until it comes above 70,"
+R entry E 11:28 | When the M pattern has formed, sell when the candle that marks it breaks, one or two candles later. | "After 1-2 candle, when it will break, we will sell"
+R stop E 11:37 | Intraday stop: at most 50 points; the candle's size if smaller, but at least 20-25 points if the candle is tiny. | "maximum Sl will be 50"
+R target E 12:31 | Hold a short from RSI 70 until RSI reaches at least 40. | "If you sell from top to 70, we will keep minimum 40"
+R entry E 13:47 | Long: at RSI 40 a W pattern; buy above the middle of the double bottom, the stop below it. | "Imagine it has come to 40 level"
+R sizing E 14:28 | At most three trades a day. | "You have to take maximum 3 trades in a day"
+R session E 16:05 | With little capital, trade only on Wednesday and Thursday (expiry days then). | "then trade on Wednesday and Thursday"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 5-minute bars, RSI (14). | ""
+R setup A - | M top: RSI(14) closed above 70 within the last 12 bars; two 2-bar swing highs within 0.15% of each other with a pullback swing low between them; the setup candle is the first red candle after the second high. W bottom: the mirror with RSI below 40. | ""
+R entry A - | Stop-sell 1 point below the setup candle's low (stop-buy above the green candle's high), valid for 2 candles, 09:20-14:45. | ""
+R stop A - | Stop beyond the setup candle's other end, at least 20 and at most 50 points on NIFTY (BANKNIFTY: 45-110). | ""
+R exit A - | Exit a short at the next open after RSI(14) closes at or below 40 (a long at or above 70); out at 15:10. At most 3 trades a day, every day. | ""
+T with_assumptions | the M and W patterns are read by eye in the video: coded as double swings within 0.15%; the 'one or two candles' wait as a 2-candle stop order
+V M pattern | R3 | 06:56 | a chart pattern without a number | two swing highs within 0.15%, a swing low between, RSI above 70 in the last 12 bars

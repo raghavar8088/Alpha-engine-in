@@ -1,0 +1,22 @@
+video: nAdvQh4jN5Y
+topic: india_index
+module: index-intraday
+summary: Pivot Call's initial-balance strategy for NIFTY and Bank Nifty on 5-minute candles. The initial balance is the high and low of the first hour (09:15-10:15, 12 candles); only a wide one counts, a narrow one is skipped. On sideways days, short when price comes back to the IB high and prints a bearish confirmation candle; go long at the IB low on a bullish candle that closes back above it. The stop goes beyond that candle (about 50 points in his example). Target at least twice the risk, or the other side of the day. Risk 1% of capital to make 2%. Never on trending days.
+instruments: NIFTY; Bank Nifty
+timeframes: 5m
+style: intraday
+= PC2-01 | Wide first-hour initial balance on a sideways day: fade the IB high (low) on a confirmation candle, stop beyond it, 2R or the day's other side
+R setup E 00:58 | The initial balance is the high and low of the first hour, 09:15-10:15. | "it's about the high and low of first 1 hour between 9:15 to 10:15 that is known as initial balance of the day"
+R filter E 02:59 | Only a wide initial balance counts; a narrow one is not traded. | "first one only wide initial balance should be considered"
+R filter E 02:04 | Only on sideways days, never on trending days. | "this strategy can work only when Market stay sideways"
+R market E 06:20 | NIFTY and Bank Nifty only (not backtested on stocks). | "app able only Nifty and B Nifty"
+R entry E 10:08 | Short when price comes back and retests the IB high, on a bearish confirmation candle. | "you will short here when price comes and retest the initial balance high"
+R entry E 11:42 | Long at the IB low only on a bullish candle that has closed back above it. | "once it closed above the initial balance low now you can go long"
+R target E 11:52 | Stop below that candle; take profit at double the stop or back at the day's other side. | "stop loss may be below that candle take profit either double of whatever the stop loss you have taken or back to the day side"
+R sizing E 07:07 | Risk 1% of capital, aim for 2%: reward at least twice the risk. | "risk should be just 1% of your Capital reward should be at least 2%"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 5-minute bars. | ""
+R filter A - | Wide: the 09:15-10:15 range is at least 0.45% of the 09:15 open (NIFTY's example was about 100 points). Sideways: no 5-minute close beyond the IB by more than 0.1% before the signal. | ""
+R entry A - | Short: after 10:15, a red candle whose high is within 0.05% of the IB high (or above it) and which closes back below it; sell at the next open. Long: the mirror at the IB low with a green candle closing back above it. 10:15-14:30; at most one trade per side a day. | ""
+R stop A - | Stop beyond the signal candle's extreme (at least 0.1% of price); target 2R; out at 15:10. | ""
+T with_assumptions | 'wide' and 'sideways' are judged by eye in the video: coded with the thresholds above
+C win_rate | 00:07 | about 70% | not stated | "day trading strategy with a 70% probability"

@@ -39,6 +39,7 @@ from settings import YC3J_START_DATE, YC3J_START_T  # noqa: E402
 from settings import YC4_START_DATE, YC4_START_T  # noqa: E402
 from settings import YC5_START_DATE, YC5_START_T  # noqa: E402
 from settings import YCG2_START_DATE, YCG2_START_T  # noqa: E402
+from settings import YC6_START_DATE, YC6_START_T  # noqa: E402
 
 log = logging.getLogger("premium.cycle")
 INDEX_WARM_DAYS, GLOBAL_WARM_DAYS = 95, 45
@@ -62,6 +63,8 @@ def _is_yc(a) -> bool:
 
 
 def _yc_start(a) -> tuple[int, date]:
+    if a.source == getattr(C, "YC6", None):
+        return YC6_START_T, YC6_START_DATE
     if a.source == getattr(C, "YCG2", None):
         return YCG2_START_T, YCG2_START_DATE
     if a.source == getattr(C, "YC5", None):
@@ -95,7 +98,7 @@ def _fresh_only(db, a, market: str, docs: list[dict]) -> list[dict]:
     """The 20-channel books enter only on fresh bars: a trade this desk has not recorded before is taken only if its entry
     bar is recent (settings.YC2_LATE_S for the market's group). After a stale or missing feed, or while the desk was down,
     bars that arrive late are used for indicators and exits, but never for new entries."""
-    if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None)) or not docs:
+    if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None)) or not docs:
         return docs
     known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
     late = time.time() - YC2_LATE_S.get(C.MONEY[market].group, 1200)
@@ -120,11 +123,30 @@ def _ycg2_gate(db, a, market: str, docs: list[dict]) -> list[dict]:
     return [d for d in docs if d["_id"] in known or not off(d["entry_t"])]
 
 
+def _v2_gate(db, a, market: str, docs: list[dict]) -> list[dict]:
+    """Version 2 entry switches (premium_meta _id "v2_controls", the same shape as "ycg2_controls": {"master": {"off":
+    [[from_t, to_t or None], ...]}, "books": {sid: {"off": [...]}}}): a trade this desk has not recorded yet is not taken
+    when its entry falls inside an 'off' window of the master switch or of its own. Recorded trades always stay, so their
+    stops, targets and forced exits (15:10 for Indian intraday) run unchanged. No document means every switch is on."""
+    if a.source != getattr(C, "YC6", None) or not docs:
+        return docs
+    ctl = db.premium_meta.find_one({"_id": "v2_controls"}) or {}
+    wins = list((ctl.get("master") or {}).get("off") or []) + list(((ctl.get("books") or {}).get(a.id) or {}).get("off") or [])
+    if not wins:
+        return docs
+    known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
+
+    def off(t) -> bool:
+        return any(w[0] <= t and (w[1] is None or t < w[1]) for w in wins)
+    return [d for d in docs if d["_id"] in known or not off(d["entry_t"])]
+
+
 def _save_book(db, a, market, trades, m, overnight, start, final, live_day):
     to_docs = R.yc_docs if _is_yc(a) else R.docs_from
     docs = [d for d in to_docs(trades, m, a.id, market, overnight, live_day) if d["date"] >= start.isoformat()]
     docs = _fresh_only(db, a, market, docs)
     docs = _ycg2_gate(db, a, market, docs)
+    docs = _v2_gate(db, a, market, docs)
     return L.persist(db, a.id, market, docs, start.isoformat(), final, overnight)
 
 
@@ -146,8 +168,8 @@ def _from(db, a, market: str, overnight: bool = False) -> date:
 
 def run_index(db, now: datetime) -> dict:
     books = [(a, mk, v, _from(db, a, mk)) for a, mk, v in C.books_in("index")]
-    opt_books = [b for b in books if b[1] == "NIFTY_OPT"]           # the recorded option chain: _run_options
-    books = [b for b in books if b[1] != "NIFTY_OPT"]
+    opt_books = [b for b in books if b[1] in ("NIFTY_OPT", "NIFTY_OPTS")]           # the recorded option chain: _run_options
+    books = [b for b in books if b[1] not in ("NIFTY_OPT", "NIFTY_OPTS")]
     first = min(b[3] for b in books)
     live = F.today_bars("index")
     since = first - timedelta(days=INDEX_WARM_DAYS)
@@ -215,6 +237,15 @@ def _run_options(db, books, live_day, final, errors: dict, touched: set) -> tupl
         return 0, None
     last_t = int(days[-1].t[-1]) if len(days[-1].t) else None
     ctx, picks = X9.CONTEXT(days)
+    try:                                                      # the Version 2 option books (v2_opt.CONTEXT)
+        import v2_opt as V2O
+        c2, p2 = V2O.CONTEXT(days)
+        ctx.update(c2)
+        for _d, _ks in p2.items():
+            picks.setdefault(_d, set()).update(_ks)
+    except Exception as exc:  # noqa: BLE001 - the Version 2 context must never stop the other option books
+        log.exception("v2 option context")
+        errors["v2 option context"] = str(exc)[:200]
     pool = [m for m in O.pool_of(days, picks) if m.chain_date >= first.isoformat()]
     caches = {id(m): {} for m in pool}
     n_docs = 0
@@ -226,7 +257,7 @@ def _run_options(db, books, live_day, final, errors: dict, touched: set) -> tupl
                     continue
                 tr, _ = R.run_yc(a.id, market, m, caches[id(m)], {"ctx": ctx}, since_t=_yc_start(a)[0])
                 docs += [d for d in R.yc_docs(tr, m, a.id, market, False, live_day) if d["date"] >= start.isoformat()]
-            docs = _fresh_only(db, a, market, R.take_slots(docs, C.MONEY[market].max_open))
+            docs = _v2_gate(db, a, market, _fresh_only(db, a, market, R.take_slots(docs, C.MONEY[market].max_open)))
             n_docs += L.persist(db, a.id, market, docs, start.isoformat(), final, False)
             touched.add(a.id)
         except Exception as exc:  # noqa: BLE001 - one broken book must not stop the others
@@ -306,7 +337,7 @@ def _stock_pass(db, now: datetime, panel, final: str, only: set | None = None,
                     ov = _is_yc(a) and R.is_overnight(a.id, mk)           # AB-04 holds stocks overnight (BTST / swing)
                     collected[(a.id, mk)] += [d for d in to_docs(tr, m, a.id, mk, ov, panel.live_day, rank) if d["date"] >= start.isoformat()]
         for a, mk, v, start in pool_books:
-            docs = _fresh_only(db, a, mk, R.take_slots(collected[(a.id, mk)], C.MONEY[mk].max_open))
+            docs = _v2_gate(db, a, mk, _fresh_only(db, a, mk, R.take_slots(collected[(a.id, mk)], C.MONEY[mk].max_open)))
             n_docs += L.persist(db, a.id, mk, docs, start.isoformat(), final, bool(_is_yc(a) and R.is_overnight(a.id, mk)))
             touched.add(a.id)
     vw_books = {a.id: replay_from(db, a.id, "VWAP", False) for a, mk, _ in C.books_in("stocks")
@@ -821,7 +852,7 @@ def run_daily(db, now: datetime) -> dict:
                 log.exception("%s NSED", a.id)
                 errors[f"{a.id}|NSED"] = str(exc)[:200]
         for a, mk, _ in pool:
-            docs = _fresh_only(db, a, "NSED", R.take_slots(collected[a.id], C.MONEY["NSED"].max_open))
+            docs = _v2_gate(db, a, "NSED", _fresh_only(db, a, "NSED", R.take_slots(collected[a.id], C.MONEY["NSED"].max_open)))
             first = _yc_start(a)[1] if _is_yc(a) else PAPER_START
             n_docs += L.persist(db, a.id, mk, docs, first.isoformat(), final, True)
             touched.add(a.id)

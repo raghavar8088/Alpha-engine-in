@@ -1,0 +1,17 @@
+video: NXE7KFxmH7I
+topic: india_options
+module: prelive-selling
+summary: Optionables' intraday NIFTY short strangle. At 12:30 every day, sell a call about 100 points above and a put about 100 points below the spot (15,300 call and 15,100 put in the example). Each leg's stop is 30% of its premium, and everything is closed at 14:55. Their backtest from February 2019 (the start of NIFTY weekly options) claims about Rs 6.1 lakh on 10 lots in 2.5 years with 0.5% slippage, profitable on about 73% of days. The 30% stops cut the drawdown to about Rs 34,000.
+instruments: NIFTY weekly options (OTM call and put about 100 points away)
+timeframes: -
+style: intraday
+= OP2-02 | Sell a NIFTY strangle 100 points either side at 12:30, a 30% stop on each leg, close at 14:55
+R entry E 09:12 | Enter at 12:30 every day and exit exactly at 14:55. | "see intar aate 12:30 p.m. evareede not evan singal de"
+R setup E 12:23 | The put sold about 100 points below the spot (the call about 100 above): 15,300 calls and 15,100 puts in the example. | "100 points daaun end short hai put opshan"
+R stop E 18:42 | The first modification: a stop for each leg, 30%. | "aaphtar krieting shot traaeeng vith ples top loses phor ech leg"
+R exit E 09:23 | Exit at 14:55. | "egjaikt hai ₹255 p.m."
+R market A - | Desk version: NIFTY weekly options from the recorded chain, current expiry: the call at the first strike at least 100 points above the 12:30 spot, the put at the first strike at least 100 points below; each leg sold at its bid and bought back at its ask. | ""
+R stop A - | Each leg is bought back when its ask reaches 1.3x its sale price; the other leg keeps running. | ""
+R exit A - | Whatever is open is bought back at 14:55; one strangle a day. | ""
+T with_assumptions | the strike distance is read from the example (about 100 points)
+C backtest | 13:47 | about Rs 6.1 lakh on 10 lots, about 73% profitable | Feb 2019 - mid 2021 | "ovar ol prophit is sameer araaund 6.1 lak phor dee phor dee kors oph 2.5 iyars"

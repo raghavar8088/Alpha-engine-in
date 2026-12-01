@@ -1,0 +1,7 @@
+video: PpavrpMKvy8
+topic: india_options
+module: options
+summary: Trade For Sure interviews Manish Maheshwari ("Ghost Trader's" community) on how institutions hunt retail stops: liquidity zones on 4-hour charts, volume profile, a "double trap" read of failed selling, and at least 1:2 reward to risk. The ideas are discretionary chart reading; no setup with defined entry, stop and target is given.
+instruments: NIFTY options; bitcoin
+timeframes: 4h, 5m
+style: intraday

@@ -1,0 +1,17 @@
+video: k9HmCHvgS-w
+topic: india_index
+module: index-intraday
+summary: Trading Chanakya's "double check" RSI strategy, for traders who want one trade a day or fewer: the same RSI (14) with a 21-period smoothing line on two charts. The 1-hour chart gives the zone: bullish while RSI is above its smoothing line, bearish below. On the 5-minute chart, take mean reversions in that direction: in a bullish zone, when RSI dips to about 20 and crosses back above its smoothing line, buy. In a bearish zone, when RSI rises to about 75-80 and crosses below it, sell. The exit is not stated beyond taking the move (two candles were enough in one example).
+instruments: NIFTY
+timeframes: 1h, 5m
+style: intraday
+= CH2-02 | 1-hour RSI above (below) its 21 smoothing; on 5 minutes RSI near 20 (80) crosses back over its smoothing: buy (sell)
+R indicator E 07:12 | RSI 14 with a smoothing line of 21; levels 80 and 20. | "smoothing lenth ko ham 21 karenge"
+R filter E 12:31 | The zone: bullish while RSI is above its line on the higher timeframe, bearish below. | "bes hai vo bulish hai aur neeche chal rahee hai to beyarish hai"
+R entry E 13:19 | In a bullish zone, take the mean reversion when the 5-minute RSI reverses near 20 (the market dipping on the small timeframe). | "agar yah yahaan par bulish chal rahaa hai aur ye 20 ke aasapaas rivars karane kee koshish kar rahaa hai"
+R entry E 18:26 | Short: the market must first rise, RSI near 75-80, then cross its moving average; then sell on the break. | "oopar 80 ke leval ke aasapaas aaegaa phir mooving evarej ko kaategaa tab ham tred lenge"
+R timeframe E 06:14 | The trading chart is 5 minutes; the zone chart one hour. | "to 5 minat kaa taaim phrem hamane is vindo men chooj kar liyaa hai"
+R market A - | Desk version: NIFTY and BANKNIFTY index points; RSI (14) with an SMA (21) of RSI on 60-minute and 5-minute bars. | ""
+R entry A - | Long: the last closed 60-minute RSI is above its SMA; on 5 minutes, RSI was at or below 25 within the last 6 bars and now crosses above its SMA: buy at the next open. Short: the mirror with 60-minute RSI below its SMA and 5-minute RSI at or above 75. 09:30-14:30; at most 2 trades a day. | ""
+R stop A - | Stop beyond the extreme of the last 6 bars; target 2R; out at 15:10. | ""
+T with_assumptions | the exit is not stated in the video (2R assumed); 'about 20 / 80' coded as 25 / 75

@@ -1,0 +1,19 @@
+video: 4fXJRcCfWqA
+topic: india_index
+module: index-intraday
+summary: Subasish Pani's trend-reversal entries at support and resistance: draw support and resistance on the daily chart, then on a 60-minute chart over the last five days. On 5-minute candles, wait at those levels for an M pattern at resistance (sell) or a W pattern at support (buy). Put the stop just beyond the pattern, not at the full low, and the target at twice the stop. For stocks, keep to the most liquid ones. The Hindi auto-captions are partly garbled.
+instruments: NIFTY; Bank Nifty; liquid NSE stocks (Reliance, Infosys, HDFC Bank)
+timeframes: 1d, 1h, 5m
+style: intraday
+= PS2-02 | Daily and last-5-days hourly support / resistance, a 5-minute W (M) pattern there, stop just beyond the pattern, target twice the stop
+R setup E 01:37 | Support and resistance from the daily chart: where price took U-turns. | "abhee tak ham log saport aur rejistens ke oopar kaam karenge"
+R timeframe E 03:35 | Then the last five days on a 60-minute chart for nearer support and resistance. | "laast phaaiv dej kaa laast phaaiv dej men jahaan par aapako saport end rejistens nikhaar dikh rahaa hogaa"
+R entry E 04:50 | Intraday on 5 minutes: when the market reaches a resistance and builds the pattern, sell; at a support with a W pattern, buy. | "janaral ham log 5 minat meetaret karate hain to maarkit koee disaaid karane do maarket gayaa hai rajistar point par hit to phir yahaan par aakar agar yah paitarn banaa"
+R stop E 07:58 | The stop goes a little beyond the pattern, not at its full low, so it stays small. | "main pooraa lo par naheen rakhataa hoon"
+R target E 12:59 | The target is twice the stop. | "jitanaa aap kaa stopalos hogaa oopar dabal taaim aaph kaa taaraget hogee"
+R filter E 10:31 | For stocks, only the top 10-15 liquid names that move. | "top-15 likvid otometik ho gayaa rilaayans ho gayaa inphosis ho gayaa"
+R market A - | Desk version: NIFTY and BANKNIFTY index points; levels = 3-bar swing highs and lows of the daily bars of the last 60 sessions and of the 60-minute bars of the last 5 sessions. | ""
+R setup A - | W at support: two 2-bar swing lows on 5-minute bars within 0.15% of each other, both within 0.2% of a support level, a swing high between them; M at resistance: the mirror. | ""
+R entry A - | Stop-buy one point above the W's middle swing high (stop-sell below the M's middle swing low), valid 6 candles, 09:30-14:30; one trade a day. | ""
+R stop A - | Stop 0.05% beyond the pattern's lower low (higher high); target 2R; out at 15:10. | ""
+T with_assumptions | the captions are partly garbled; levels and the W/M shapes are read by eye in the video and coded with the numbers above

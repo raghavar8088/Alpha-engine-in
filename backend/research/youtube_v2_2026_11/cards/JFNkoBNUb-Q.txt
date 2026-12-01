@@ -1,0 +1,18 @@
+video: JFNkoBNUb-Q
+topic: india_stocks
+module: premium-strategies
+summary: Brijesh Bhatia (Definedge) builds a long-only Donchian Channel breakout. It needs a rising upper band of the 20-period channel, the day's high testing that upper band, and MACD above zero with the MACD line above its signal line. The exit is the channel's lower band. He backtests it on Nifty 200 stocks from 2015 to 2024 on daily bars (about 6,500 trades, 31% average annualised) and on weekly bars (about 1,300 trades, about 40%).
+instruments: NSE stocks (Nifty 200); sector indices; commodity futures
+timeframes: 1d, 1w
+style: swing
+= DE2-05 | Donchian (20) rising upper band tested by the high, MACD above zero and above its signal; out at the lower band (daily, long only)
+R indicator E 00:35 | Donchian Channel, default period 20: the upper band is the highest high of the last 20 bars, the lower the lowest low, the middle their average. | "to dipholt peeriyad iज़ 20"
+R entry E 08:28 | Entry when the high tests the upper band, which must be rising. | "jab vo praais aaj kaa haaee yaa aaj kaa veek dis veek kaa haaee yaa dis manth vhaataevar taaim phrem yoo aar yooज़ing aur aaralee usakaa haaee apar baind ko test honaa chaahie"
+R filter E 08:51 | MACD above the zero line and above its signal line (a positive crossover). | "pharst emaeseedee shud bee in a pojitiv vhich meens vo ज़eero laain ke oopar honaa chaahie"
+R exit E 12:28 | Exit: the Donchian lower band (the 20-bar low); an exit on a MACD negative cross was tested and left too early. | "donach chainal kaa jo lo hai vah meraa egjit kraaiteriyaa hogaa sinpal tarm men"
+R market E 13:16 | Backtest: Nifty 200 stocks, 2015-2024, long only. | "lets tek a niphtee 200 grup ovar hiyar"
+R market A - | Desk version: the NSE daily stock pool (NSED), long only, overnight. MACD (12, 26, 9). | ""
+R entry A - | Enter at the next open after a day whose high reaches the previous day's 20-day high (the upper band) while that band rose and MACD > 0 and MACD > signal. | ""
+R exit A - | Exit at the next open after a day whose low reaches the 20-day low. | ""
+T with_assumptions | MACD settings not stated (12, 26, 9); next-open fills
+C backtest | 13:27 | about 31% average annualised return, about 6,500 trades | 2015-2024, Nifty 200, daily | "vee haiv got en evarej enalaaiज़ ritarn araaund 31% vee got araaund 6500 treds"

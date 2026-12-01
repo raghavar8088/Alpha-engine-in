@@ -1,0 +1,14 @@
+video: kY7KweiMQbc
+topic: crypto
+module: crypto-trading
+summary: Trading Cafe India sells bitcoin on Delta Exchange on a 5-minute chart after a buyer zone (a base that held several times) finally breaks. On the pullback, a pin bar, he goes short with a stop just above it. The target is the next buyer zone below (where a big up candle started), and he wants at least 1:2. He trims the risk and moves the target as price reacts at the zone. The zones come from his paid TCI institutional levels.
+instruments: BTCUSD perpetual (Delta Exchange); Indian index options
+timeframes: 5m, 3m, 1m
+style: scalping
+= CF2-04 | Bitcoin 5-minute: a support zone that held several times breaks, short the pin-bar pullback, stop above it, target the next buyer zone (at least 1:2)
+R setup E 01:19 | A base that held before has broken. | "isee bes ko brek karake ab maarket neeche aayaa huaa hai"
+R entry E 14:35 | When the level breaks and a pullback with a pin bar comes, enter with a very small stop. | "jab bhee maarket neeche aataa hai aur pulabaik leke neeche aataa hai to ham bahut chhote stop los ke saath"
+R target E 15:00 | The target is the earlier buyer zone below, where a big up candle came and was tested without a close below. | "yahee ज़on mere lie taaraget kaa ज़on kaam karegaa"
+R filter E 02:26 | At least 1:2 reward to risk must be available before the trade. | "minimam 1:2 kaaind oph risk rivord reshiyo hamako mil rahaa hai"
+T with_assumptions | the zones come from the paid TCI institutional levels
+D BG-09 | a break of a tested level, a confirmation (pin bar) on the retest, a small stop and a 2-3R target repeat BG-09 (The Trading Geek) and CP-10 already on the Premium desk

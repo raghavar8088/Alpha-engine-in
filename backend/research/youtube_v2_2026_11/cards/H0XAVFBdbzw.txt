@@ -1,0 +1,19 @@
+video: H0XAVFBdbzw
+topic: india_stocks
+module: premium-strategies
+summary: Raunak A's Heikin Ashi + Stochastic strategy on daily charts (60 minutes possible). Buy a pullback only when the Stochastic (15, 3, 3) is below 30 (both lines), price is above the 100-period moving average, and the pullback comes on narrow-range Heikin Ashi candles. Narrow candles mean no supply; one wide-range counter-trend candle is acceptable, more is not. For stocks, prefer a rising relative-strength line and low volume on the pullback. Shorts are the mirror below the 100-period average. The stop and exit are not stated in this part (his gold video in the series puts the stop at the major swing and exits on wide bearish candles).
+instruments: NSE and US stocks (Grasim, AT&T, American Express); gold; USDINR; index futures
+timeframes: 1d, 1h
+style: swing
+= TW2-01 | Heikin Ashi pullback on narrow candles with Stochastic (15, 3, 3) below 30 above the 100-day average (daily stocks, long)
+R indicator E 00:42 | Stochastic (15, 3, 3) on the daily chart (8, 3, 3 gives more trades and more whipsaws). | "with 15 comma three comma three as parameter, and the time frame for this strategy is daily time frame chart"
+R setup E 06:55 | Rule 1: the pullback must show no downside momentum, measured by the Heikin Ashi candles' range. | "make sure momentum is absent on the down side. Always measure this with range of the Candle"
+R entry E 07:02 | Rule 2: Stochastic below 30, preferably both the slow and the fast line. | "Stochastic Indicator should be below 30 and preferably both Slow and fast Stochastic should be below the 30 level"
+R filter E 07:21 | Rule 3: strong relative strength and price above the 100-period moving average; shorts only below it. | "Price should also be above the 100-period Moving Average"
+R filter E 16:19 | One wide-range counter-trend candle is acceptable; more than one, skip the trade. | "But if you spot more than one wide-range candle, then avoid taking the trade"
+R filter E 17:10 | The pullback should come on low volume. | "Make sure that retracement happens on back of low volumes"
+R market A - | Desk version: the NSE daily stock pool (NSED), long only, overnight. Heikin Ashi from daily bars; a wide-range candle has a high-low range above 1.5x the mean range of the previous 20 Heikin Ashi candles. | ""
+R entry A - | Buy at the next open when %K and %D (15, 3, 3) are both below 30, the close is above the 100-day SMA, and among the last 5 Heikin Ashi candles at most one is a wide red one. Relative strength and volume filters are not coded. | ""
+R stop A - | Stop at the lowest low of the last 10 days. | ""
+R exit A - | Exit at the next open after the first wide red Heikin Ashi candle (I: his gold video exits on bearish initiation candles), or a close below the 100-day SMA. | ""
+T with_assumptions | the stop and exit come from the series' gold video (I) and the numbers are assumed (A)

@@ -1,0 +1,17 @@
+video: 8i-eCbGznbo
+topic: india_options
+module: prelive-selling
+summary: Optionables (Sakit) teaches a time-based intraday short straddle on Bank Nifty. At 13:00, sell the ATM call and the ATM put; each leg gets its own stop at 30% above the premium collected; whatever is left is closed at 14:55. Their data says Bank Nifty is range-bound or only slightly trending on most days, and they want to profit in two of the three cases. Their backtest claims 761 profitable days against 311 losing (about 71%), roughly 1:1 reward to risk, about Rs 16,000 a week and a maximum drawdown of about Rs 2.79 lakh.
+instruments: Bank Nifty weekly options (ATM call and put); NIFTY weekly options*
+timeframes: -
+style: intraday
+= OP2-01 | Sell the ATM straddle at 13:00, a 30% stop on each leg, close at 14:55 (Bank Nifty in the video; NIFTY on the desk)
+R entry E 12:56 | At 1 o'clock, see where Bank Nifty trades and sell the ATM call and the ATM put. | "at one o'clock see what level bank nifty is trading do a short straddle sell atm call atm put"
+R stop E 12:20 | Keep 30% of the premium collected as each leg's stop (sold at 300 -> stop at 390). | "keep 30 percent of the premium collected for each leg as the stop class"
+R exit E 15:21 | Exit the trade at 2:55 whatever the profit or loss. | "exit your trade at 255 whatever is the profit or loss just look at it and close it"
+R filter E 10:01 | The strategy aims to profit in two of three day types (range-bound and slightly trending). | "we will build a strategy such that we profit out of two of three cases"
+R market A - | Desk version: NIFTY weekly options from the recorded chain (Bank Nifty options are not recorded and Bank Nifty has no weekly expiry now): the ATM strike (step 50) at 13:00, current expiry; each leg sold at its recorded bid and bought back at the ask. | ""
+R stop A - | Each leg is bought back when its recorded ask reaches 1.3x its sale price; the other leg keeps running. | ""
+R exit A - | Whatever is open is bought back at 14:55 (before the desk's 15:10 cutoff); one straddle a day, every trading day. | ""
+T with_assumptions | moved from Bank Nifty to NIFTY (the only recorded option chain); otherwise the creator's rules
+C backtest | 20:42 | 761 profitable days, 311 losing (about 71%) | about 228 weeks | "761 trading days has been profitable and 3 11 trading days have been loss making"

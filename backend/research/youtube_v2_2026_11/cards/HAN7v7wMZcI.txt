@@ -1,0 +1,15 @@
+video: HAN7v7wMZcI
+topic: india_options
+module: prelive-selling
+summary: QuantInsti (Mohak) backtests a plain intraday Bank Nifty short straddle in Python on one-minute option data (Q1 2022). At 9:20, sell the ATM call and put (the strike rounded to the nearest 100) of the nearest expiry; no stops, no discretion; exit everything at 15:15. The point of the test is the structure: frequent small gains, occasional large losses (negative skew), and a drawdown of about 1,040 points in the sample.
+instruments: Bank Nifty weekly options (ATM straddle); NIFTY weekly options*
+timeframes: 1m
+style: intraday
+= QI2-01 | Plain 9:20 ATM straddle, nearest expiry, no stop, out at 15:15 (QuantInsti's structural test)
+R entry E 07:39 | Entry at 9:20 (the market settles in the first 5 minutes): sell the ATM call and the ATM put. | "the entry of this strategy is going to be at 9:20 a.m."
+R exit E 09:05 | Exit the straddle at 3:15 regardless of anything else; no overnight exposure. | "selling options at 9:20 and exiting my short straddle at 3:15"
+R setup E 10:34 | The ATM strike: the nearest round 100 for Bank Nifty. | "what we want to do with Bank Nifty is that we're going to take a nearest round figure of 100"
+R setup E 12:50 | The earliest expiry is used. | "we want to pull out the earliest expiry"
+R market A - | Desk version: NIFTY weekly options from the recorded chain (Bank Nifty options are not recorded): the strike nearest the 09:20 spot (step 50), current expiry; sold at the bids at 09:20, bought back at the asks at 15:10 (the desk's cutoff, before his 15:15). No stop, as in the test. | ""
+T with_assumptions | moved from Bank Nifty to NIFTY; the exit five minutes earlier (the desk's equity cutoff)
+C backtest | 00:04 | drawdown about 1,040 points | Q1 2022, Bank Nifty | "The drawdown as we just saw around 1,040 points"

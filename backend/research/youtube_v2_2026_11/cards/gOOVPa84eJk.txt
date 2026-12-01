@@ -1,0 +1,16 @@
+video: gOOVPa84eJk
+topic: india_index
+module: index-intraday
+summary: Rajandran (Marketcalls) builds a "Hull of RSI" system in AmiBroker: RSI smoothed with a 36-period Hull moving average, rescaled to -100..+100 (2 x value - 50) and coloured green while rising, red while falling. Go long while it rises and exit and reverse short when it falls: an always-in stop-and-reverse system on Bank Nifty (25 shares, one lot then). It is shown on hourly charts, with excess signals removed.
+instruments: Bank Nifty futures
+timeframes: 1h
+style: swing
+= MC2-02 | Hull (36) of RSI: long while it rises, reverse to short when it falls (hourly Bank Nifty, always in the market)
+R indicator E 07:37 | The RSI smoothed by a Hull moving average of 36 periods. | "i'm just gonna give a value i'm gonna say like 36 is the value"
+R indicator E 11:21 | Normalise it to oscillate between -100 and +100: 2 x RSI - 50. | "my new computed of rsi is nothing but 2 times of rsi minus 50"
+R entry E 18:56 | Enter long when the Hull-of-RSI value is increasing. | "if the rsa value is increasing then i want to enter long"
+R exit E 19:08 | Exit the long (sell) when it is declining. | "i want to sell whenever the rsi is in a declining mode"
+R entry E 19:46 | At the same time short: a stop-and-reverse system. | "whenever i am exiting my lungs at the same time i also want to short the system so means kind of a stop and reverse"
+R market A - | Desk version: BANKNIFTY and NIFTY index points on 60-minute bars from 09:15, RSI (14), positions held overnight (always in the market from the first signal). | ""
+R entry A - | Long at the next bar's open after the Hull(36) of RSI(14) rises (HRSI > its previous value) while the position is flat or short; short after it falls; each change of direction reverses. No stop or target (the opposite signal exits). | ""
+T with_assumptions | the RSI period is not stated (14); hourly bars from 09:15

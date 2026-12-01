@@ -1,0 +1,18 @@
+video: JSEjmObICFQ
+topic: india_index
+module: index-intraday
+summary: Ghanshyam Tech's inside-candle setup on NIFTY's 15-minute chart. Where and when the inside candle forms matters. His best case: NIFTY has fallen for four to six days, opens with a gap down of more than half a percent near daily support, and an inside candle forms early. A break of the inside candle upward is taken with the full planned quantity, without waiting for the close; a break downward gets only a quarter of the quantity. The longer price stays inside (up to 45 minutes), the faster the move. Quantity follows the day's planned loss.
+instruments: NIFTY; stocks
+timeframes: 15m
+style: intraday
+= GT2-02 | After 4+ falling days and a gap down over 0.5%, the first 15-minute inside candle broken upward: buy the break (full size), stop below it (NIFTY)
+R timeframe E 01:05 | The inside candle on the 15-minute chart (daily and 5-minute exist too). | "ham baat kar rahe hain abhee 15 minat kee"
+R setup E 05:11 | The trend is down for 4-6 days and NIFTY opens with a gap down of more than half a percent. | "1/2% se jyaadaa niphtee yahaan pe gaip daaun opan ho rahaa hai. lekin ye 4 din se kantinyoo girate hue aa rahaa hai"
+R entry E 07:24 | After such a fall and gap down, an inside candle breaking upward usually works well: take the planned quantity on the upside break. | "gaip daaun opaning ke baad inasaaid kaindal oopar kee taraph brek karatee hai to ye achchhaa karatee hai"
+R sizing E 12:14 | The downside break gets only a quarter of the quantity. | "main sirph yahaan pe ₹2500 lagaaoongaa. yaanee jitanaa main delee tred karataa hoon, isakaa 1/4 hee tred karoongaa"
+R entry E 14:28 | Enter as price goes above the level: no waiting for the close, because it is the first momentum. | "hamen isamen klojing kaa vet naheen karanaa hai kyonki ye pharst momentam hotaa hai"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 15-minute bars, long only (the quarter-size short is not coded). | ""
+R setup A - | At least 4 of the last 5 sessions closed lower than they opened, and the 09:15 open is at least 0.5% below the previous close. The inside candle: the 09:30 or 09:45 15-minute candle whose high and low are inside the 09:15 candle's. | ""
+R entry A - | Buy when the index trades 1 point above the inside candle's high, before 11:30; one trade a day. | ""
+R stop A - | Stop 1 point below the inside candle's low; target 2R; out at 15:10. | ""
+T with_assumptions | the stop and the exit are not stated (the inside candle's low and 2R are assumed)

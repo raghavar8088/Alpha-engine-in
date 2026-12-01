@@ -1,0 +1,20 @@
+video: a1rgE4_lmWo
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Chanakya's RSI "contra" day trade on stocks. A scanner keeps stocks whose RSI is above its own moving average on the monthly, weekly and daily charts, a bullish bias on all three. On the 15-minute chart, after a pullback of several falling candles, buy when a candle's high is broken (the contra trade), with the stop just below that candle's low and the target at three times the stop. Only one attempt per stock a day, at most 1% of capital at risk per stock, and the trade is closed by the 15:15 candle.
+instruments: NSE stocks (Jubilant Pharmova, OFSS, Bandhan Bank, Kalyan Jewellers)
+timeframes: 1M, 1w, 1d, 15m
+style: intraday
+= CH2-01 | Monthly, weekly and daily RSI above its average; on 15 minutes, after a pullback, buy the break of a candle's high, stop under it, 3R, one attempt a day
+R filter E 01:42 | The stock's RSI must be above its moving average on the monthly chart, then weekly, then daily: all three bullish. | "stok manthalee taaim phrem ke andar usakaa jo aaraesaaaeesee mooving evarej se oopar honaa chaahie"
+R timeframe E 03:17 | The contra trade is taken on the 15-minute chart. | "ham taaim phrem yooj karate hain 15 minat kaa"
+R entry E 03:45 | After the market falls for a while, a candle's high is broken: that is the contra trade. | "maarket kanteenyooasalee neeche gir rahaa thaa to yahaan par jaakar ke ek haaee brek karane kee koshish karee"
+R sizing E 03:57 | Only one attempt a day per stock; if it stops out, the day is over for that stock. | "ek din men ek hee atenpt lenaa hai do atenpt lene naheen hote"
+R stop E 06:34 | Buy on the break, stop a little below the low; the target is three times the stop. | "lo ke thoraa saa neeche esal lagaayaa hogaa"
+R target E 06:42 | Target 3x the stop. | "mujhe 3x paisaa chaahie yaanee jitanaa main yahaan par esal lagaa rahaa hoon usake 3x paisaa chaahie"
+R sizing E 07:08 | Risk at most 1% of capital in one stock; quantity = that amount divided by the stop. | "1 par se jyaadaa ek stok men naheen pe kar sakataa"
+R exit E 08:02 | Otherwise out at the second-last candle, 3:15. | "315 par jo hamaaree sekand laast kaindal hogee"
+R market A - | Desk version: the NSE 15-minute stock pool (NSE15), long only. RSI (14) and its 14-period SMA from the pool's own history resampled to daily, weekly and monthly closes (all three above at the previous session's close). | ""
+R entry A - | After at least 3 consecutive 15-minute candles with lower highs, buy when price trades above the previous candle's high, 09:45-14:30; one attempt per stock a day. | ""
+R stop A - | Stop 0.05% below the trigger candle's low; target 3R; out at 15:10 (the desk's equity cutoff, before his 15:15). | ""
+T with_assumptions | the pullback ('a fall') is coded as 3 lower highs; the RSI average period is not stated (14)

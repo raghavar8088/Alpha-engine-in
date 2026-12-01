@@ -1,0 +1,14 @@
+video: Wt6_fw0K65k
+topic: india_index
+module: index-intraday
+summary: Dr. Jignesh Shah's "RS-ADX" system, an 8-minute Face2Face clip of a longer talk: the bias comes from RSI against a 45-55 band (long only above 55, short only below 45, no position in between) and the exposure from RSI's strength (25% at 55-60, 50% at 60-65, 75% at 65-70, 100% above 70). Options traders should use 15-minute or hourly charts and stick to one timeframe. The ADX trend part, the entry trigger and the exits are not in this clip.
+instruments: Bank Nifty, Nifty weekly options; stocks (HDFC Bank, Yes Bank examples)
+timeframes: 15m, 1h, 1d, 1w
+style: intraday
+= EL2-04 | RSI 45-55 bias band with RSI-strength exposure (25-100%); the ADX trend rule and the exits are not in the clip
+R indicator E 01:02 | Two indicators: RSI for momentum and ADX for trend. | "itas momentam indiketar end edee i trend indiketar"
+R filter E 01:43 | Long bias while RSI is above 55, short bias below 45, neutral (no position) in between. | "to aapako lang hee lenaa hai shart phal jaanaa hai nyootral rahane kaa bhool jaanaa hai agar aaras 4 chal jaataa hai 35 chal rahaa hai yaanee ki 45 ke neeche chal rahaa hai to aapako shart hee rahanaa hai"
+R timeframe E 04:04 | For Bank Nifty and Nifty weekly options, use 15-minute or hourly charts, and only one timeframe. | "15 minat yaa varalee chaart ko aapako yooj karanaa hai"
+R sizing E 05:38 | Exposure by RSI: 55-60 = 25%, 60-65 = 50%, 65-70 = 75%, above 70 = 100% (mirror for shorts). | "agar aar esaaaee 55 se 60 ke beech men hai to aapako maarket ke andar jo bhee aap pojeeshan lenaa chaahate usakaa 25 parahee eksapojar lenaa chaahie"
+T concept_only | the clip stops before the ADX trend rule; no entry trigger, stop, target or exit is stated (incomplete: kept inactive)
+U What ADX level and what entry trigger complete the system in the full talk?

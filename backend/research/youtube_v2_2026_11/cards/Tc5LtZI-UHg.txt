@@ -1,0 +1,17 @@
+video: Tc5LtZI-UHg
+topic: india_options
+module: prelive-selling
+summary: Stockmock's "Wait & Trade" feature on the popular 9:20 Bank Nifty ATM straddle. Note each leg's premium at the entry time, but sell a leg only when its premium has fallen by a set amount (5 points in the demo: the market has found its direction against that leg). Each leg enters independently, possibly at different times or not at all. Each leg has a 25% stop and everything exits at the end of the session. In their backtest the 5-point wait improved the total and cut the maximum drawdown from about Rs 15,000 to Rs 3,900.
+instruments: Bank Nifty weekly options (ATM call and put); NIFTY weekly options*
+timeframes: 1m
+style: intraday
+= SM2-01 | 9:20 ATM straddle with Wait & Trade: sell each leg only after its premium falls 5 points from its 9:20 value, 25% stop per leg, out at the day's exit time
+R setup E 01:40 | Note the premiums of both strikes at the entry time, then wait for each premium to rise or fall by a set percentage or number of points before entering. | "now you will just observe at 957 what was the premium of your strikes"
+R entry E 11:05 | For selling, wait for the premium to decrease: a 5-point condition in the demo. | "since we are selling we want our premium to actually decrease by some point so that we enter into the trade"
+R entry E 06:16 | The two legs then work independently: one may enter before the other, or one may never enter. | "obviously these both legs will not touch this 220 and 198 at the same time obviously one will happen before the other"
+R stop E 18:10 | The demo strategy: the popular 9:20 Bank Nifty straddle with a 25% stop. | "920 bank nifty straddle okay exit directly then stop loss is 25"
+R market A - | Desk version: NIFTY weekly options from the recorded chain (Bank Nifty options are not recorded): the ATM strike at 09:20, current expiry; each leg's reference is its 09:20 mid. | ""
+R entry A - | Sell a leg (at its bid) the first time its bid is at least 5 points below its 09:20 mid, before 15:00; each leg at most once a day. | ""
+R exit A - | Buy a leg back (at its ask) when the ask reaches 1.25x its sale price, or at 15:10. | ""
+T with_assumptions | moved from Bank Nifty to NIFTY; the demo's exit time read as the session end (15:10 on the desk)
+C backtest | 11:49 | max drawdown from about Rs 15,000 to Rs 3,900 with the 5-point wait | not stated | "average day profit in mdd is also reduced from 15 to 3900"

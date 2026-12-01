@@ -1,0 +1,47 @@
+video: 2VQc7HwgS7M
+topic: india_index
+module: index-intraday
+summary: Yashraj Rana (Face2Face with Vivek Bajaj) trades NIFTY on 3-minute candles at two decision points only, the previous day's high and low, in the direction of a trend read from daily closes (a downtrend lasts until a day closes above the previous day's high, an uptrend until a close below the previous day's low). He takes the continuation after a level breaks and is accepted, never the direct breakout, books half at 1R, moves the stop to cost and exits at 2R, and is usually done by 11:00. He adds a trend-consolidation-continuation breakout after a range of at least two hours and a "virgin VWAP" return, which he calls the hardest.
+instruments: NIFTY (index); Bank Nifty
+timeframes: 3m, 1d
+style: intraday
+= EL2-01 | Daily-close trend, continuation through the previous day's high (low) after acceptance, half at 1R, stop to cost, rest at 2R (3-minute NIFTY)
+R market E 31:40 | NIFTY on intraday charts. | "so 23 ke lie mere ko 20 sekand kaa preeviyas de lo hai ye oke"
+R setup E 13:41 | The decision points are the previous day's high and low (of high, low, close and the day's open he keeps only those two) and he trades nowhere else. | "van ij preeviyas de haaee end preeviyas de lo"
+R filter E 18:59 | Trend from daily closes: a downtrend lasts until a day closes above the previous day's high; an uptrend until a day closes below the previous day's low. Trade only on the trend's side. | "daaun trend jab tak preeviyas de haaee ke oopar kisee din ne klojing naheen diyaa naa tab tak yah daaun trend chaaloo hai"
+R timeframe E 24:56 | He trades 3-minute candles. | "teen minat ke oopar tred karataa hoon"
+R session E 27:42 | No trade before 9:30: the first 15 minutes are volatile. | "pharst 15 minats thoraa voletaail hotaa hai to 93 tak aaee vil not tek a tred"
+R entry E 24:50 | Take the continuation after the level breaks, not the direct breakout: wait for trading beyond the level and acceptance, then enter. | "aaee janaralee vud prephar too tek a tred onalee on d kantinyooeshan"
+R no_trade E 26:59 | A direct breakout in a straight move is rarely traded: it is dangerous. | "daayarekt brek aaut bahut reyaralee tred karataa hoon baj it veree denjaras"
+R stop E 28:29 | The stop level comes from the chart: beyond the swing formed around the break. | "ek stop los kaa leval agar dhoondhanaa hai aapako to yah aapako chaart hee bataataa hai"
+R exit E 18:21 | Book half at 1R and move the stop to cost; exit the rest at 2R. | "maarket aapako de rahaa hai saamane se aapako utanaa buk karanaa hai aur phir stop los ko ye main karataa thaa stop los ko kost p laa detaa"
+R no_trade E 35:35 | Skip a trade whose stop would be 35-40 points. | "agar vo 35 point kaa stop los hai 40 point kaa stop los hai to aap mat leejie"
+R session E 36:02 | The trade is usually over by about 11:00. | "motaa matee 11 tak to skvaayar ap ho hee jaataa hai"
+R sizing E 44:34 | Risk at most 1% of capital on a trade (5,000 on 5 lakh). | "aapakaa 5 laakh kaa kaipital hai to aapako ek tred men 5000 se jyaadaa naheen jaanaa chaahie"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 3-minute bars from 09:15; daily trend from the previous sessions' closes against each previous day's high and low (no trend until the first flip). | ""
+R entry A - | Long (uptrend days only): a 3-minute close above the previous day's high, then the next candle also closes above it (acceptance); buy at the following open, 09:30-11:00. Short (downtrend days): the mirror at the previous day's low. One trade a day. | ""
+R stop A - | Stop at the lowest low (highest high) of the last 5 candles, at least 0.05% beyond the level; skip if the stop is more than 35 points on NIFTY or 80 on BANKNIFTY. | ""
+R exit A - | Half at 1R, the stop then moves to the entry, the rest at 2R; out at 15:10. | ""
+T with_assumptions | 'acceptance' is coded as two closes beyond the level; the stop as the 5-candle swing
+V acceptance | R6 | 29:22 | never quantified | two consecutive 3-minute closes beyond the level
+C win_rate | 21:45 | 13 winners, 3 losers, 2 scratches | 18 Nov - 12 Jan, 40 sessions | "13 vinars hai three loojars end too skraich"
+= EL2-02 | Trend, consolidation of at least two hours, continuation breakout of the range (3-minute NIFTY)
+R setup E 40:49 | Trend-consolidation-continuation: after a one-sided move the market must consolidate in a range of at least 2-2.5 hours; a shorter range is not traded. | "minimam tootoo e haaph aavar kaa renj minimam oke do ghante se yaa dhaaee"
+R timeframe E 41:50 | On 3-minute candles two hours is about 40 candles. | "120 divaaid baay 3 matalab 40 kaindal kaa kansolideshan honaa chaahie"
+R filter E 41:59 | A one-sided move must come before the range. | "par usake pahale ek saaid kaa moov chaahie"
+R entry E 41:06 | Enter when the range breaks. | "aaphtar dait n it breks on d saaid oph d renj aap yahaan p entree le sakate ho"
+R stop E 41:22 | Stop inside the range. | "renj ke andar kaa yahaan kaa stop los rakh do"
+R management E 41:26 | The longer the range, the better the breakout. | "jitanee lanbee renj hotee hai naa utanaa achchhaa brek aaut milataa hai"
+R market A - | Desk version: NIFTY and BANKNIFTY on 3-minute bars. | ""
+R setup A - | The move: the first hour (09:15-10:15) moves at least 0.6% (NIFTY; 0.8% BANKNIFTY) from the open; the range: the high and low of every candle from the end of that move, holding at least 40 candles (2 hours) and narrower than the move. | ""
+R entry A - | Enter on a 3-minute close beyond the range in the move's direction, up to 14:30; one trade a day. | ""
+R stop A - | Stop at the range's middle; target 2R; out at 15:10. | ""
+T with_assumptions | the size of the first move and the target are not stated; the stop "inside the range" is coded as the middle
+= EL2-03 | Virgin VWAP: the first touch of the VWAP after two hours away, rejection to the day's extreme
+R indicator E 46:45 | VWAP is switched on at 10:15, after the first hour's heavy volume. | "main savaa ko hee vap chaaloo karataa h"
+R setup E 47:42 | A virgin VWAP: price stays on one side of the VWAP without touching it, then comes back to it after two to two and a half hours. | "agar praais ek hee saaid chal rahaa hai vap ke it dajan tach d vap aur usake baad do dhaaee ghante ke baad"
+R target E 47:55 | If it is rejected there, the first target is the day's high (low) it came from. | "vahaan se rijekt hotaa hai seedhaa aur aapakaa pharst taaraget hogaa de haaee yaa de lo"
+R stop E 49:50 | Stop beyond the VWAP. | "aapakaa stop los isamen aap vavaa ke neeche rakh sakate ho"
+R no_trade E 48:51 | The reversal through the VWAP is against the day's trend: new traders should avoid it. | "rivarsal tred olavej diphikalt hote hain to yah baad men hee lenaa ye pahale mat lenaa"
+T not_testable | the VWAP needs real traded volume: the desk's NIFTY index minutes carry none (futures volume is not recorded)
+U How far beyond the previous day's level must price trade before he calls the break "accepted"?

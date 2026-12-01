@@ -1,0 +1,17 @@
+video: jzKxSJglY8c
+topic: india_options
+module: options
+summary: A live NIFTY option-buying trade from Trading Cafe India (the title says Supertrend, but the video never uses one). After a 5-minute opening-range breakout to a new day high, he skips the breakout candle and enters on the continuation: a small inside "squeeze" candle that then expands (the 9:34 candle). The stop is the breakout candle's base with an 8-point buffer. He trails under each candle's bottom and books most of the quantity within two minutes. His paid "TCI institutional levels" mark the zones.
+instruments: NIFTY weekly options (ATM call); stocks
+timeframes: 5m
+style: intraday
+= CF2-03 | New day high on a breakout candle, then an inside (squeeze) candle: buy its break (ATM call), stop at the breakout candle's base, trail under each candle
+R entry E 00:30 | The day's high broke; no entry on the breakout candle itself, the entry came on the small retracement and continuation. | "chhotaa ritresament aur kantinyooeshan aayaa. to kantinyooeshan men mujhe paartisipet karanaa thaa"
+R setup E 08:09 | The breakout candle made a high, a small squeeze candle formed inside it, and it blasted: participate in that candle. | "isakaa ek haaee banaa. usee ke andar aur ek chhotee kaindal banee skveeज़ kaindal banee aur usakaa blaast huaa hai"
+R stop E 03:06 | The trailing stop sits at the breakout candle's base, with an 8-point buffer. | "aath point kaa baphar rakh rahaa hoon main yahaan pe"
+R exit E 03:33 | Then trail at the bottom of the running candle. | "main onagoing kaindal ke botam ke paas men treling esael rakh rahaa hoon"
+R market A - | Desk version: NIFTY weekly options from the recorded chain (strike nearest the spot, current expiry, bought at the ask, sold at the bid); signals from 5-minute NIFTY index bars. | ""
+R entry A - | Long: a 5-minute candle closes above the day's earlier high (from 09:25); the next candle is inside it; buy the ATM call when the index trades above the inside candle's high, within 2 candles, before 13:00 (puts: the mirror at a new day low). One trade a day. | ""
+R exit A - | Exit when the index trades 8 points below the breakout candle's low; once in profit, when a 5-minute candle closes below the previous candle's low; out at 15:10. | ""
+T with_assumptions | the TCI institutional levels are not used; the trail is coded on 5-minute closes
+D EL2-01 | close to EL2-01's break-and-continue, but entered on an inside candle at a new day high, not at the previous day's level: kept separate

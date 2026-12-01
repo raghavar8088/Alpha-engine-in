@@ -732,6 +732,56 @@ YCG2_STRATEGIES = (
 )
 for _sid, _name, _ch, _mkts in YCG2_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YCG2, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+# Version 2 (backend/research/youtube_v2_2026_11, 29 Nov - 1 Dec 2026): the owner's 100-channel Indian list
+# (list G; batch 1 = channels 1-25), each video read from its captions with the Trading Video Lab and every
+# complete method written as exact rules (cards/<video>.txt: E stated in the video with its time, A assumed),
+# checked for look-ahead and fills, version v1, not backtested (the owner asked for no backtests). Rs 10 lakh each,
+# flat at settings.YC6_START_T, on the desk's own feeds; option books on the recorded NIFTY chain (NIFTY_OPT bought,
+# NIFTY_OPTS sold with a margin near SPAN). New entries obey the Version 2 switches (cycle._v2_gate); exits never do.
+YC6 = "youtube_v2"
+YC_SOURCES = YC_SOURCES + (YC6,)
+MONEY["NIFTY_OPTS"] = Money("index", margin=20.0, lot=65, max_open=2)   # sold options: about 20x the premium (~SPAN)
+LABEL["NIFTY_OPTS"] = "Nifty options sold (recorded quotes)"
+YC6_STRATEGIES = (
+    ('EL2-01', "Daily-close trend, continuation through the previous day's high (low) after two closes, half at 1R, rest at 2R (3-minute)", 'Elearnmarkets', ('NIFTY', 'BANKNIFTY')),
+    ('EL2-02', "A one-sided first hour, a range of at least two hours, the range's breakout in the move's direction, 2R (3-minute)", 'Elearnmarkets', ('NIFTY', 'BANKNIFTY')),
+    ('DE2-04', 'RSI divergence at the 1.27-1.618 extension, an engulfing or hammer candle broken, 1:2 (60-minute, up to 2 sessions)', 'Definedge', ('NIFTY', 'BANKNIFTY')),
+    ('PS2-01', 'RSI 70/40: an M top after RSI above 70 (W bottom below 40), its turning candle broken, 20-50 point stop, out at RSI 40 (70)', 'Power of Stocks', ('NIFTY', 'BANKNIFTY')),
+    ('PS2-02', 'Daily and last-5-days hourly support / resistance, a 5-minute W (M) there, its middle broken, 2R', 'Power of Stocks', ('NIFTY', 'BANKNIFTY')),
+    ('PC2-01', 'Wide first-hour initial balance on a sideways day: fade its high (low) on a rejection candle, 2R', 'Pivot Call', ('NIFTY', 'BANKNIFTY')),
+    ('PC2-02', "Counter bull trap (1-minute, short only): a falling 20 MA, a green candle above it, a strong red candle closing below that candle's close, 2R", 'Pivot Call', ('NIFTY', 'BANKNIFTY')),
+    ('PC2-03', 'Pivot to pivot: a 5-minute close through a floor-pivot level (the whole CPR), the next level as target', 'Pivot Call', ('NIFTY', 'BANKNIFTY')),
+    ('BJ2-02', 'Parabolic SAR flip with the SMA 20/40 cross and price above both, half at 2R, rest on the SAR flip (15-minute)', 'Bharat Jhunjhunwala', ('NIFTY', 'BANKNIFTY')),
+    ('GT2-01', 'A gap over 1%, 45 minutes inside the first 15-minute candle, a 5-minute close beyond it, target its size', 'Ghanshyam Tech', ('NIFTY', 'BANKNIFTY')),
+    ('GT2-02', 'After 4 falling sessions and a 0.5% gap down, the early 15-minute inside candle broken upward, 2R', 'Ghanshyam Tech', ('NIFTY', 'BANKNIFTY')),
+    ('CH2-02', '1-hour RSI zone (RSI vs its 21 smoothing) + 5-minute RSI back across its smoothing from 25 (75), 2R', 'Trading Chanakya', ('NIFTY', 'BANKNIFTY')),
+    ('MC2-01', 'Donchian (20) breakout from 9:30, at most 3 signals a day, 50-point stop, 100-point target (5-minute)', 'Marketcalls', ('NIFTY', 'BANKNIFTY')),
+    ('MC2-02', 'Hull (36) of RSI (14): long while it rises, reverse to short when it falls (60-minute, always in)', 'Marketcalls', ('NIFTY', 'BANKNIFTY')),
+    ('TW2-03', 'Ichimoku Kumo breakout on rising volume with Tenkan, Kijun and Chikou agreeing; out on Chikou, then on Tenkan-Kijun (5-minute, long)', 'Trade With Trend', ('NSE5',)),
+    ('BJ2-01', 'RSI (9) above 70 over the 50 EMA, a tight consolidation broken on a momentum candle, 2R (15-minute; shorts mirror)', 'Bharat Jhunjhunwala', ('NSE15',)),
+    ('IH2-01', "Supertrend (13, 2) and (10, 4) turning together on the VWAP's side, the signal candle broken, 2R; a second trade only after a stop (5-minute)", 'Intraday Hunter', ('NSE5',)),
+    ('CH2-01', "Daily RSI above its average; after three lower 15-minute highs buy the break of a candle's high, 3R", 'Trading Chanakya', ('NSE15',)),
+    ('DE2-02', 'BB (20, 2 EMA) all bands rising with the 1.5-band, a high above the upper band; out under the lower 1.5-band on lows (daily)', 'Definedge', ('NSED',)),
+    ('DE2-03', 'Weekly BB (50, 1.65): all bands rising, a high above the upper band; out under the lower band on lows', 'Definedge', ('NSED',)),
+    ('DE2-05', 'Donchian (20) rising upper band touched, MACD above zero and its signal; out at the 20-day low (daily)', 'Definedge', ('NSED',)),
+    ('TW2-01', 'Heikin Ashi pullback on narrow candles, Stochastic (15, 3, 3) below 30, above the 100-day SMA (daily)', 'Trade With Trend', ('NSED',)),
+    ('TW2-02', 'Gold: daily Heikin Ashi uptrend, a narrow 60-minute pullback with Stochastic below 30, out on a wide red candle', 'Trade With Trend', ('XAUUSD',)),
+    ('BJ2-03', 'Gold: 1-hour structure, a 15-minute FVG retest, a 5-minute inverse FVG closed through, 2R', 'Bharat Jhunjhunwala', ('XAUUSD',)),
+    ('CF2-02', "Gap day: the first 5-minute candle's level broken and retested, the ATM option bought toward the gap fill (real NIFTY premiums)", 'Trading Cafe India', ('NIFTY_OPT',)),
+    ('CF2-03', 'New day high (low) and an inside candle broken: the ATM call (put) bought, out 8 points beyond the breakout candle or on a 5-minute close against it (real premiums)', 'Trading Cafe India', ('NIFTY_OPT',)),
+    ('NM2-01', 'PCR above 1.5 (below 0.70): the ATM call (put) bought at its own VWAP after a pullback, 25% stop, half at 1:1, rest at 1:3 (real premiums)', 'Nitin Murarka', ('NIFTY_OPT',)),
+    ('DE2-01', 'ATM straddle sold on a combined-premium Point & Figure double-bottom sell below its VWAP; out above the VWAP or at the P&F stop (Fri, Mon, Tue)', 'Definedge', ('NIFTY_OPTS',)),
+    ('EL2-06', "At 9:20 sell the put (call) at the Supertrend strike on the trend's side, 50%/100% stop, out on the option's own Supertrend (expiry day and the day before)", 'Elearnmarkets', ('NIFTY_OPTS',)),
+    ('OP2-01', 'ATM straddle sold at 13:00, a 30% stop on each leg, out at 14:55', 'Optionables', ('NIFTY_OPTS',)),
+    ('OP2-02', 'Strangle 100 points either side sold at 12:30, a 30% stop on each leg, out at 14:55', 'Optionables', ('NIFTY_OPTS',)),
+    ('AT2-01', 'Option-selling ORB: each ATM leg sold after a further 10% fall below its 9:20-9:55 premium low, 40% stop (0-3 days to expiry)', 'AlgoTest', ('NIFTY_OPTS',)),
+    ('AT2-03', 'VWAP straddle: the ATM straddle sold on a 5-minute close of its combined premium below its VWAP, bought back on a close above it, re-entered', 'AlgoTest', ('NIFTY_OPTS',)),
+    ('SM2-01', 'Wait & Trade straddle: each ATM leg sold after its premium falls 5 points from 9:20, 25% stop', 'Stockmock', ('NIFTY_OPTS',)),
+    ('SM2-02', 'Rs 100 call and put sold at 9:19 with 25% stops; a stop closes both and re-enters the next minute, twice a day', 'Stockmock', ('NIFTY_OPTS',)),
+    ('QI2-01', 'Plain 9:20 ATM straddle sold, no stop (a 3x safety stop for sizing), out at 15:10', 'QuantInsti', ('NIFTY_OPTS',)),
+)
+for _sid, _name, _ch, _mkts in YC6_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, YC6, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

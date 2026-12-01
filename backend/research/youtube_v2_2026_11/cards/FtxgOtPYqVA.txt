@@ -1,0 +1,17 @@
+video: FtxgOtPYqVA
+topic: gold
+module: gold-desk
+summary: Raunak A applies Heikin Ashi to gold across two timeframes: read the trend on the daily chart, enter on the 60-minute chart (60 minutes and 5 minutes for shorter trades). He gives three entries in the trend's direction: initiation candles followed by a confirmation candle after a correction, a double bottom whose second low comes on narrow candles, and a retracement on narrow candles with Stochastic below 30. The stop goes at the major swing. Opposite candles are used to exit, never to reverse.
+instruments: gold
+timeframes: 1d, 1h, 5m
+style: swing
+= TW2-02 | Gold: daily Heikin Ashi uptrend, a 60-minute retracement on narrow candles with Stochastic below 30, stop at the swing, out on wide bearish candles
+R timeframe E 01:41 | Analyse the trend on the daily chart and enter on the 60-minute chart (60 and 5 minutes for short-term trades). | "So what I do is I take combination of Daily time frame and 60-minute time frame together"
+R exit E 05:03 | Opposite (bearish) candles are used to exit the trade, not to start short sells, because the daily trend is the reference. | "These set of bearish candles have to be used to exit the trade and not to initiate short sell trades"
+R entry E 07:31 | The retracement entry needs narrow-range candles and Stochastic below 30. | "Number one, retracement needs to happen on back of narrow range candlesticks, and number two, Stochastic Indicator needs to be below the 30 level"
+R stop E 08:18 | Place the stop at the major swing point. | "place the stop-loss at major swing point level to avoid getting stopped out of a trade"
+R market A - | Desk version: gold on Delta Exchange (XAUTUSD perpetual), long only. Daily uptrend: the last 3 daily Heikin Ashi candles green, or the close above the 20-day SMA. Stochastic (15, 3, 3) as in his Heikin Ashi strategy video. | ""
+R entry A - | On 60-minute bars: %K and %D below 30 while the last 4 Heikin Ashi candles of the pullback are narrow (range at most 1.5x the 20-bar mean); buy at the next open. | ""
+R stop A - | Stop at the lowest low of the last 20 60-minute bars. | ""
+R exit A - | Exit at the next open after a wide red 60-minute Heikin Ashi candle (range above 1.5x the 20-bar mean), or at the stop; positions may run overnight. | ""
+T with_assumptions | the daily trend test, the narrow/wide thresholds and the swing stop are assumed

@@ -1,0 +1,23 @@
+video: 5FiDE8Yt9hw
+topic: india_stocks
+module: intraday-stocks
+summary: Bharat Jhunjhunwala's intraday RSI momentum method, learned from Andrew Cardwell. RSI above 70 means strength, not a sell, and below 30 means weakness. On 15-minute charts with a 9-period RSI and a 50-period EMA: once RSI goes above 70 and price is above the 50 EMA, let the pullback trap the counter-traders. Buy the breakout from that consolidation on a momentum candle, with the stop just below the consolidation, then trail. Shorts are the mirror (RSI below 30, price below the 50 EMA). The best entry is the consolidation after the "first cut", the first time RSI reaches 70 after its bearish phase; the second is acceptable, the third is skipped.
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 15m
+style: intraday
+= BJ2-01 | RSI (9) above 70 with price above the 50 EMA, the pullback consolidation, buy its breakout on a momentum candle, stop below it (15-minute; shorts mirror)
+R indicator E 28:12 | RSI with period 9 (not 14) and the 50-period EMA. | "ham logon ne yahaan par naain peeriyad kaa aar es aaee liyaa hai 14 bred kaa ras hai ham logon ne naheen liyaa hai ye aar es aaee kee seting aur doosaraa ham stretajee men 50 din kaa eksaplen mooving evarej bhee istemaal karenge"
+R setup E 35:44 | Step 1: momentum, RSI above 70. | "aar es aaee jo hai vo 70 ke oopar honaa chaahie"
+R filter E 37:13 | Step 2: price above the 50 EMA. | "doosaraa praais jo hai vah 50 em e ke oopar chalee jaanee chaahie"
+R entry E 36:45 | Let the pullback trap the uninformed; enter when price breaks out of the consolidation with a momentum candle. | "jab kansolideshan se brek aaut hogaa koee momentam kaindal ke saath jab hamen entree karanee hai"
+R stop E 36:50 | The stop goes just below the consolidation. | "use kansolideshan ke neeche hamen apanaa stok los lagaa denaa hai"
+R exit E 37:57 | Then trail the price. | "phir yahaan se aap praais ko tel kar sakate ho"
+R timeframe E 38:03 | Use it on the 15-minute chart. | "15 ke chaart pe yah stretajee aap istemaal kar sakate"
+R entry E 41:03 | Short: 15 minutes, RSI (9) first below 30, price below the 50 EMA, a pullback, then the consolidation's break; stop above it. | "nekst shot kaa dekhate hain se short ke lie se hai 15 minat kaa taaim phrem 9 peeriyad see 50 men see ko pahale 30 ke neeche jaan"
+R filter E 44:38 | The 'first cut', the first time RSI changes nature (bear to bull), gives the best entry on the following consolidation. | "jab see apanaa nechar chenj karataa hai pahale baar pahale baar tred chenj hote samay"
+R no_trade E 47:58 | The second consolidation can be taken; avoid the third. | "teesaraa kansolideshan jab aae to usamen aap avoid karegaa"
+R market A - | Desk version: the NSE 15-minute stock pool (NSE15), long and short; RSI (9) and EMA (50) on 15-minute closes. | ""
+R setup A - | Long: RSI(9) closed above 70 within the last 8 bars and the close is above the EMA(50); the consolidation is the last 3 to 8 bars, whose high-low range is within 1.5x the 20-bar mean range and whose lows stay above the EMA(50). Shorts mirror with RSI below 30. | ""
+R entry A - | Buy at the next open after a close above the consolidation's high on a candle whose body is at least the 20-bar mean body; at most the first two consolidations after RSI crossed 70; 09:45-14:30; one trade per stock a day. | ""
+R exit A - | Stop 0.05% below the consolidation's low; after 1R the stop moves to the entry; exit at 2R or on a 15-minute close below the EMA(50); out at 15:10. | ""
+T with_assumptions | the consolidation, the momentum candle and the trail are not quantified: coded as above

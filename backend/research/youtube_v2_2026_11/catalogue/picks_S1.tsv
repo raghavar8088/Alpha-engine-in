@@ -1,0 +1,58 @@
+video	key	role	reason
+2VQc7HwgS7M	elearnmarkets	primary	Face2Face: "Simple Intraday Trading Strategies" by a named trader (Yashraj Rana), most-viewed strategy title
+Wt6_fw0K65k	elearnmarkets	primary	RSI + ADX trading strategy (Dr. Jignesh Shah), a named two-indicator rule set
+JiAIjGIbHwI	elearnmarkets	primary	Morning gap strategies (opening gap rules, intraday)
+kkXpU5IdPgo	elearnmarkets	backup	directional option selling with Supertrend
+9-eeEfIg9KA	definedge	primary	ATM intraday straddles strategy explained (index option selling, timed)
+QMZ_C1qIwaw	definedge	primary	Bollinger Band breakout strategy with a backtest result
+YZZUvc2N2nQ	definedge	primary	intraday and swing strategy: Fibonacci + RSI (Brijesh Bhatia)
+JFNkoBNUb-Q	definedge	backup	Donchian Channel breakout for F&O traders
+1s3sFUQfKBs	powerofstocks	primary	"Intraday Trading Plan" (Subasish Pani), an index intraday plan
+EHHj-KKTlME	powerofstocks	primary	"RSI Trading Strategy - Most Simple way"
+4fXJRcCfWqA	powerofstocks	backup	top and bottom of the market in intraday
+PU1U3AeNb50	tradingcafeindia	primary	"New Way Of Systematic Scalp Trading" (NIFTY option buying)
+-m4Has9Ot84	tradingcafeindia	primary	gap trading strategy in option buying
+jzKxSJglY8c	tradingcafeindia	primary	Supertrend trick, NIFTY option buying
+kY7KweiMQbc	tradingcafeindia	primary	crypto scalping setups (BTC, ETH)
+H0XAVFBdbzw	tradewithtrend	primary	Heikin Ashi + Stochastic strategy
+FtxgOtPYqVA	tradewithtrend	primary	Heikin Ashi strategy applied to gold
+xzR6bwNgb18	tradewithtrend	backup	short-term Ichimoku Kumo breakout
+xKSMZwMer6Y	pivotcall	primary	Pivot Points & CPR strategy (1.1M views)
+nAdvQh4jN5Y	pivotcall	primary	day trading strategy "with 70% probability"
+QT4hhXlTHQw	pivotcall	primary	scalping: counter bull traders' trap strategy
+gjzsz8ieK1A	vivekbajaj	primary	Supertrend indicator: when to exit (Learn2Trade session 15)
+SCymtkKUql0	vivekbajaj	primary	intraday strategies and rules ("why 70% of intraday traders fail")
+5FiDE8Yt9hw	bharatjhunjhunwala	primary	RSI intraday momentum the right way
+Lr5oKNd_uVg	bharatjhunjhunwala	primary	scalping with VWAP, pivot points and RSI
+cliiA1xODM4	bharatjhunjhunwala	primary	day trading with PSAR, moving average and ADX
+9qqcKUL-7bU	bharatjhunjhunwala	primary	gold FVG + inverse FVG setup, intraday
+ZqgRSShDF2Q	tradeachievers	primary	Tamil: "intraday strategy without loss", institutional method (408k views)
+OESPr1g7kPc	tradeachievers	primary	Tamil: breakout and fakeout trading explained
+-pyqGEzEJw0	intradayhunter	primary	Supertrend intraday strategy with entry and exit signals
+FiAkzCtIjP8	intradayhunter	primary	VWAP + Supertrend intraday strategy
+7ESEwigIxkg	intradayhunter	primary	VWAP + RSI intraday setup
+YqBMB6paQGY	vpfinancials	primary	the channel's named "GOT" (Game of Thrones) strategy
+m-ijk6nGhyw	vpfinancials	primary	intraday trading strategy, "trade with pro traders"
+JSEjmObICFQ	ghanshyamtech	primary	inside candle price-action strategy, intraday
+69_GrhuRuAg	ghanshyamtech	primary	gap down trading, full strategy
+nr5cM-1EadM	ghanshyamtech	backup	"Best Jackpot Intraday Trading Formula"
+tT5zA0o0Zzs	boomingbulls	primary	fair value gap and inverse FVG (919k views; not in the Booming Bulls study)
+vaV88W6BLGY	nitinbhatia	primary	OHL (open = high / low) strategy for day trading
+jId9pDRXnpo	nitinbhatia	primary	"My 7 Rules for Intraday Trading"
+a1rgE4_lmWo	tradingchanakya	primary	RSI 15-minute contra day-trading strategy
+k9HmCHvgS-w	tradingchanakya	primary	RSI with dual-timeframe confirmation, intraday
+LamnAq4vueg	tradingchanakya	primary	day trading with Bollinger Band
+PpavrpMKvy8	tradeforsure	primary	NIFTY intraday options interview (the channel's only strategy-type title)
+z10Eda903Ck	nitinmurarka	primary	"My 5-Step Intraday Options Setup"
+_nsWwFiQwxc	nitinmurarka	primary	intraday NIFTY option plan from PCR + VWAP + data
+8i-eCbGznbo	optionables	primary	intraday short straddle, detailed explanation
+NXE7KFxmH7I	optionables	primary	intraday NIFTY short strangle, detailed explanation
+d_8gjPhtkas	algotest	primary	ORB with a filter against false breakouts
+fMCronFHcNk	algotest	primary	previous day high-low algo strategy (ORB + BTST)
+w2HffuHhOwY	algotest	primary	VWAP on a straddle, option selling
+X9xTpoE-Png	algotest	primary	EMA + Stochastic intraday scalping (Neeraj Joshi)
+Tc5LtZI-UHg	stockmock	primary	"Wait & Trade" trend-following options strategy, no indicators
+QFxcaFmyDoo	stockmock	primary	theta-capturing strategy, re-execute after the stop
+HAN7v7wMZcI	quantinsti	primary	intraday Bank Nifty short straddle backtest in Python
+2-d0hS4LGuU	marketcalls	primary	intraday system with stop-loss and target (Amibroker AFL)
+gOOVPa84eJk	marketcalls	primary	Hull of RSI trend trading system (Amibroker)

@@ -1,0 +1,2997 @@
+{
+ "elearnmarkets": {
+  "key": "elearnmarkets",
+  "name": "Elearnmarkets by StockEdge",
+  "query": "Elearnmarkets",
+  "pos": 1,
+  "section": "S1",
+  "focus": "Detailed trader interviews; complete intraday systems",
+  "existing": true,
+  "pick": "UCMec1m9iUC3agiEK-nsndSg",
+  "pick_title": "Elearnmarkets (Trading & Investing 1M+)",
+  "lists": "A1 C3 E23 F27",
+  "group": "in",
+  "earlier": "top20",
+  "sure": true
+ },
+ "definedge": {
+  "key": "definedge",
+  "name": "Definedge",
+  "query": "Definedge",
+  "pos": 2,
+  "section": "S1",
+  "focus": "Rule-based technical systems, breadth, options",
+  "existing": true,
+  "pick": "UCICfD1symX5FjUyaZkZEQKg",
+  "pick_title": "Definedge",
+  "lists": "A3 C2 E6 F16",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "powerofstocks": {
+  "key": "powerofstocks",
+  "name": "POWER OF STOCKS - Subasish Pani",
+  "query": "Power of Stocks Subasish Pani",
+  "pos": 3,
+  "section": "S1",
+  "focus": "Index price action, entries and trade management",
+  "existing": true,
+  "pick": "UCE5wDMNEZElnuRDk6TDPOYg",
+  "pick_title": "POWER OF STOCKS",
+  "lists": "A4 C22 E8 F9",
+  "group": "in",
+  "earlier": "top20",
+  "sure": true
+ },
+ "tradingcafeindia": {
+  "key": "tradingcafeindia",
+  "name": "Trading Cafe India",
+  "query": "Trading Cafe India",
+  "pos": 4,
+  "section": "S1",
+  "focus": "Intraday setups and systematic trading",
+  "existing": true,
+  "pick": "UCCW6WdKJfqFUfoio0Lr0iHw",
+  "pick_title": "TRADING CAFE INDIA",
+  "lists": "B54 C23 F10",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "tradewithtrend": {
+  "key": "tradewithtrend",
+  "name": "Trade With Trend - Raunak A",
+  "query": "Trade With Trend Raunak",
+  "pos": 5,
+  "section": "S1",
+  "focus": "Stock selection, trend and momentum",
+  "existing": true,
+  "pick": "UCPgT-N-DQ0K0H88skjaDgkA",
+  "pick_title": "Trade With Trend - Raunak A",
+  "lists": "A2 C1 E20 F5",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "pivotcall": {
+  "key": "pivotcall",
+  "name": "Pivot Call",
+  "query": "Pivot Call Vikram Prabhu",
+  "pos": 6,
+  "section": "S1",
+  "focus": "CPR, pivots and intraday structure",
+  "existing": true,
+  "pick": "UCoFSwfRGHru5K82atxgsLGA",
+  "pick_title": "Pivot Call",
+  "lists": "B51 C13 E15 F8",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "vivekbajaj": {
+  "key": "vivekbajaj",
+  "name": "Vivek Bajaj",
+  "query": "Vivek Bajaj",
+  "pos": 7,
+  "section": "S1",
+  "focus": "Trading process, screening and market context",
+  "existing": true,
+  "pick": "UCBnG19e3YPT3OTMY7uFfu7A",
+  "pick_title": "Vivek Bajaj : Trader + Investor ",
+  "lists": "A5 C11 F29",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "bharatjhunjhunwala": {
+  "key": "bharatjhunjhunwala",
+  "name": "Bharat Jhunjhunwala",
+  "query": "Bharat Jhunjhunwala",
+  "pos": 8,
+  "section": "S1",
+  "focus": "RSI, momentum and technical setups",
+  "existing": true,
+  "pick": "UCiyqiag20iAsOwL9SHJMQ4g",
+  "pick_title": "Bharat Jhunjhunwala",
+  "lists": "C31 E11 F3",
+  "group": "in",
+  "earlier": "channels20-skipped",
+  "sure": true
+ },
+ "tradeachievers": {
+  "key": "tradeachievers",
+  "name": "Trade Achievers",
+  "query": "Trade Achievers",
+  "pos": 9,
+  "section": "S1",
+  "focus": "Tamil intraday lessons and risk management",
+  "existing": true,
+  "pick": "UCzk4zJEoZMnjvpoN0HlKjHQ",
+  "pick_title": "Trade Achievers",
+  "lists": "A13 C8 F34",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "intradayhunter": {
+  "key": "intradayhunter",
+  "name": "Intraday Hunter",
+  "query": "Intraday Hunter",
+  "pos": 10,
+  "section": "S1",
+  "focus": "Index-options trade explanations",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCJq6I2JomkH1V9Arzv9VKyg",
+    "title": "Intraday Hunter",
+    "followers": 254000,
+    "about": "Welcome to \"Intraday Hunter\" - your go-to destination for insightful content on intraday trading and mastering the art of navigating ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCMV3-NaSi6E_HcqoTKTeIYQ",
+    "title": "Intraday Hunter free member only videos ",
+    "followers": 35,
+    "about": "For more intraday hunter member only videos please contact on telegram -- @Intradayhunter88 all trading videos available crypto ...",
+    "score": 1
+   },
+   {
+    "id": "UCLxo4tIxATEVvnXVH9Mr-zw",
+    "title": "Intraday Hunter Member Only",
+    "followers": 17,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCuJSyrWgnN9ef_aTRPiM02w",
+    "title": "Intraday Hunter ka Chela ",
+    "followers": 16,
+    "about": "Mera Guru Intraday Hunter ko mera koti koti naman Hello Everyone, jaise ki ap sab log jante hi honge, Intraday Hunter sir daily ...",
+    "score": 1
+   },
+   {
+    "id": "UCnZP-E66htVVCpOQtDRY9pg",
+    "title": "YZ INTRADAY HUNTER",
+    "followers": 13,
+    "about": "Hi My name is Yuvrajsinh If you're interested in learning about how to actually become a successful and profitable trader, you've ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCJq6I2JomkH1V9Arzv9VKyg",
+  "pick_title": "Intraday Hunter",
+  "pick_followers": 254000,
+  "sure": true
+ },
+ "vpfinancials": {
+  "key": "vpfinancials",
+  "name": "VP Financials",
+  "query": "VP Financials",
+  "pos": 11,
+  "section": "S1",
+  "focus": "Archived intraday execution examples",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCSyhu4VGGxWhsqDxqnsG7vw",
+    "title": "V.P FINANCIALS",
+    "followers": 394000,
+    "about": "Hey Trader's, Welcome to V.P Financials, The only channel which share the best way of trading on naked charts. Types of videos ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC25uLwcaxdMZDlqIZeD0Eww",
+    "title": "VP Live Trading Desk",
+    "followers": 2020,
+    "about": "We go live every trading day to help you stay ahead of the markets with real-time analysis, key levels, and market updates.",
+    "score": 0.5
+   },
+   {
+    "id": "UCjUvVxdSis68-SZqN6jvdzw",
+    "title": "VP Financials Paid Course",
+    "followers": 93,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UC-zR6mLEUCfuVfHpvdP0BNg",
+    "title": "VB Capital",
+    "followers": 188000,
+    "about": "Welcome to VB Capital नमस्कार! मैं Ashwani Upadhyay हूँ, VB Capital YouTube चैनल का Creator, Host ...",
+    "score": 0
+   },
+   {
+    "id": "UCmKKN8CW3dk5OgysejYxWXQ",
+    "title": "Trader Insights",
+    "followers": 19200,
+    "about": "I'm here to help you become a profitable trader while keeping things realistic and to the point. My focus is on creating rigid, ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCSyhu4VGGxWhsqDxqnsG7vw",
+  "pick_title": "V.P FINANCIALS",
+  "pick_followers": 394000,
+  "sure": false
+ },
+ "thetraderoom": {
+  "key": "thetraderoom",
+  "name": "The Trade Room",
+  "query": "The Trade Room Mayank Raj",
+  "pos": 12,
+  "section": "S1",
+  "focus": "Index trading and trade-management reviews",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UC9zh516XCUhN1EVIdblTXXQ",
+    "title": "The Trade Room",
+    "followers": 2350000,
+    "about": "Educational Content for investing and stock market. I/We are not SEBI Registered Advisors. We don't provide any types of stock ...",
+    "score": 1.5
+   },
+   {
+    "id": "UC_H_cZVPO73fUDZ_O90XDiQ",
+    "title": "Mayank Raj ",
+    "followers": 178000,
+    "about": "Trading, markets, and the life behind the charts. I'm Mayank a full-time trader sharing real setups, market breakdowns, and the ...",
+    "score": 0
+   },
+   {
+    "id": "UCqwIi3VemoMMYk8ssmrio1Q",
+    "title": "Trade Room 2.2",
+    "followers": 23200,
+    "about": "मयंक राज भाई, प्रणाम यह चैनल ('ट्रेड रूम 2.2 आपको पूरे दिल से समर्पित ...",
+    "score": 1
+   },
+   {
+    "id": "UCrMpaHntAVD2P1qV7q4_KuA",
+    "title": "Mayank Raj 1.0",
+    "followers": 725,
+    "about": "Welcome to Mayank Raj 1.0 Everything is free. No tips, No call Only learn and go. No telegram no WhatsApp tips We all need to ...",
+    "score": 0
+   },
+   {
+    "id": "UC4BOBCIl4O1ca4CE4GHJucA",
+    "title": "The Trad Room ",
+    "followers": 8,
+    "about": "All video Credits & man channel is The Trad Room (Mayank Raj Bhaiya) go & subscribe . If mayank bhaiya or team notice this ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UC9zh516XCUhN1EVIdblTXXQ",
+  "pick_title": "The Trade Room",
+  "pick_followers": 2350000,
+  "sure": true
+ },
+ "ghanshyamtech": {
+  "key": "ghanshyamtech",
+  "name": "Ghanshyam Tech",
+  "query": "Ghanshyam Tech",
+  "pos": 13,
+  "section": "S1",
+  "focus": "Index price-action examples",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCw4496t84F_8HvhQPwtmWpQ",
+    "title": "Ghanshyam Tech",
+    "followers": 1550000,
+    "about": "Zerodha Broking Ltd. SEBI Registration no.: INZ000031633 • GHANSHYAM RAMSINGAR YADAV • NSE AP reg. no.",
+    "score": 1.5
+   },
+   {
+    "id": "UCN3DuDf9Abnksfkh8aXyLcw",
+    "title": "Art of Option Learning",
+    "followers": 1470000,
+    "about": "Zerodha Broking Ltd. SEBI Registration no.: INZ000031633 • GHANSHYAM RAMSINGAR YADAV • NSE AP reg. no.",
+    "score": 0
+   },
+   {
+    "id": "UCnjJKv85ZqjADUEm9qc-7xA",
+    "title": "GHANSHYAM  TECH ANALYSIS ",
+    "followers": 572,
+    "about": "OPTION TRADING FREE TRAINING GHANSHYAM TRADING COURSE WE WILL RECORD VIDEO FOR EDUCATION RELATED ...",
+    "score": 1
+   },
+   {
+    "id": "UColhuDsDmbU0C1JMSQwPvcw",
+    "title": "Ghanshyam Tech",
+    "followers": 88,
+    "about": "Ghanshyam tech.",
+    "score": 1.5
+   },
+   {
+    "id": "UCK3hSJypAM_7jC9wR4jbOEA",
+    "title": "Ghanshyam Tech",
+    "followers": 4,
+    "about": "",
+    "score": 1.5
+   }
+  ],
+  "pick": "UCw4496t84F_8HvhQPwtmWpQ",
+  "pick_title": "Ghanshyam Tech",
+  "pick_followers": 1550000,
+  "sure": true
+ },
+ "boomingbulls": {
+  "key": "boomingbulls",
+  "name": "Booming Bulls",
+  "query": "Booming Bulls",
+  "pos": 14,
+  "section": "S1",
+  "focus": "Price-action setups and trading discipline",
+  "existing": true,
+  "pick": "UC2sIhf108S02F0Qlb2a88eQ",
+  "pick_title": "Booming Bulls",
+  "lists": "A6 C21 E16 F13",
+  "group": "in",
+  "earlier": "booming_bulls",
+  "sure": true
+ },
+ "nitinbhatia": {
+  "key": "nitinbhatia",
+  "name": "Nitin Bhatia",
+  "query": "Nitin Bhatia",
+  "pos": 15,
+  "section": "S1",
+  "focus": "Market data, positioning and trading filters",
+  "existing": true,
+  "pick": "UCqvVj1LkOpA8tjb7RadTvOg",
+  "pick_title": "Nitin Bhatia",
+  "lists": "C6 E50 F32",
+  "group": "in",
+  "earlier": "top20",
+  "sure": true
+ },
+ "tradingchanakya": {
+  "key": "tradingchanakya",
+  "name": "Trading Chanakya",
+  "query": "Trading Chanakya",
+  "pos": 16,
+  "section": "S1",
+  "focus": "Indicator and chart-based strategy candidates",
+  "existing": true,
+  "pick": "UCUgUjyt6jcyxfM4FCmxZcgw",
+  "pick_title": "Trading Chanakya",
+  "lists": "A9 C9 E37 F1",
+  "group": "in",
+  "earlier": "channels20-skipped",
+  "sure": true
+ },
+ "tradeforsure": {
+  "key": "tradeforsure",
+  "name": "Trade For Sure - Rahul Singh",
+  "query": "Trade For Sure Rahul Singh",
+  "pos": 17,
+  "section": "S1",
+  "focus": "Opening structure, options and execution",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCwcQYgaopJNEc-_7PxGgr6A",
+    "title": "Trade For Sure",
+    "followers": 98400,
+    "about": "Description Hey Traders My Self Rahul Singh, I am A Youtuber and Stock Market Trader. If you are willing to learn Stock Market ...",
+    "score": 0.6
+   },
+   {
+    "id": "UC1qiXQaoxXz__o4WuY2UHLw",
+    "title": "Trade For Sure 2.0",
+    "followers": 22200,
+    "about": "Description Hey Traders My Self Rahul Singh, I am A Youtuber and Stock Market Trader. If you are willing to learn Stock Market ...",
+    "score": 0.6
+   },
+   {
+    "id": "UC-nrJOZH6kZiQbypoCAv7eA",
+    "title": "Trade With Singh",
+    "followers": 88200,
+    "about": "Description Hey Traders My Self Rahul Singh, I am A Youtuber and Stock Market Trader. If you are willing to learn Stock Market ...",
+    "score": 0.4
+   },
+   {
+    "id": "UCE5wDMNEZElnuRDk6TDPOYg",
+    "title": "POWER OF STOCKS",
+    "followers": 2160000,
+    "about": "I am a FullTime Trader, My main motive is to teach you how to trade, because when I started my journey of trading, there was no ...",
+    "score": 0
+   },
+   {
+    "id": "UCEAAzv2OBqxsSczKJ2QZyGQ",
+    "title": "Pushkar Raj Thakur: Stock Market Educator 📈",
+    "followers": 15500000,
+    "about": "Pushkar Raj Thakur is India's Leading Stock Market Educator, Finance Influencer & Business Coach. He is a Guinness World ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCwcQYgaopJNEc-_7PxGgr6A",
+  "pick_title": "Trade For Sure",
+  "pick_followers": 98400,
+  "sure": false
+ },
+ "finallynitin": {
+  "key": "finallynitin",
+  "name": "finallynitin",
+  "query": "finallynitin",
+  "pos": 18,
+  "section": "S1",
+  "focus": "CPR entries, exits and volume-profile context",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCXL5Sq4wm8nvg43KSOhVAiA",
+    "title": "finallynitin",
+    "followers": 574,
+    "about": "Charts & Chartbusters.",
+    "score": 1.5
+   },
+   {
+    "id": "UCiUvYC_EYiRvli8S9Ds1Nkg",
+    "title": "Nitin R",
+    "followers": 5130,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UCd9PvlbhP7SMVm7nz_HyDKw",
+    "title": "finallynitin - Topic",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UC7qeIc1qXK_hW0Jp0-KGSrw",
+    "title": "Rok star",
+    "followers": 3,
+    "about": "Thenks for Love.",
+    "score": 0
+   },
+   {
+    "id": "UCYYBBkhrLc0bfhYzJtp5VKw",
+    "title": "Rashmika",
+    "followers": null,
+    "about": "HEY GUYS I AM FREE FIRE NEW. EDITOR I HOPE YOU WILL SUBSCRIBE MY CHANNEL AND ENJOY MY SHORTS.",
+    "score": 0
+   }
+  ],
+  "pick": "UCXL5Sq4wm8nvg43KSOhVAiA",
+  "pick_title": "finallynitin",
+  "pick_followers": 574,
+  "sure": true
+ },
+ "nitinmurarka": {
+  "key": "nitinmurarka",
+  "name": "Nitin Murarka",
+  "query": "Nitin Murarka",
+  "pos": 19,
+  "section": "S1",
+  "focus": "Index derivatives data and options setups",
+  "existing": true,
+  "pick": "UCJ7M28IPpHU3cUMEnXPGZFQ",
+  "pick_title": "Nitin Murarka Nifty ke Nishanebaaz",
+  "lists": "E35",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "optionables": {
+  "key": "optionables",
+  "name": "Optionables",
+  "query": "Optionables",
+  "pos": 20,
+  "section": "S1",
+  "focus": "Options structures and risk management",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCDK_CtYQpnMpu-s4kOxlsog",
+    "title": "Optionables",
+    "followers": 351000,
+    "about": "In 2017, as friends spent their free hours in college discussing and trading in stock market. They came up with an idea to trade ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCtf77zdrGTGZP1NtpT2RHsg",
+    "title": "Saketh Ramakrishna",
+    "followers": 61900,
+    "about": "Hey There, Welcome to my channel on trading stocks and options! If you're interested in learning about options, then you're in the ...",
+    "score": 0
+   },
+   {
+    "id": "UCO4f8ynLrA8ROM7aBuQRryw",
+    "title": "Optionables Tamil",
+    "followers": 6300,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCkK3-JyQkVMXXwcR3dhzXEQ",
+    "title": "Optionables Hindi",
+    "followers": 3030,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCSqXBYIP34eIJBlSY_bC3Fw",
+    "title": "Optionables Telugu",
+    "followers": 4070,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCDK_CtYQpnMpu-s4kOxlsog",
+  "pick_title": "Optionables",
+  "pick_followers": 351000,
+  "sure": true
+ },
+ "sensibull": {
+  "key": "sensibull",
+  "name": "Be Sensibull",
+  "query": "Sensibull",
+  "pos": 21,
+  "section": "S1",
+  "focus": "Options mechanics, strategies and scenarios",
+  "existing": true,
+  "pick": "UCZSgm98OLObgY3D7sn7z2Wg",
+  "pick_title": "Be Sensibull",
+  "lists": "A10 E34",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "algotest": {
+  "key": "algotest",
+  "name": "AlgoTest",
+  "query": "AlgoTest",
+  "pos": 22,
+  "section": "S1",
+  "focus": "Explicit strategy settings and backtesting",
+  "existing": true,
+  "pick": "UCXzgi7C8cmzy9ovY6JigpUg",
+  "pick_title": "AlgoTest",
+  "lists": "E2",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "stockmock": {
+  "key": "stockmock",
+  "name": "Stockmock",
+  "query": "Stockmock",
+  "pos": 23,
+  "section": "S1",
+  "focus": "Time-based options systems and simulation",
+  "existing": true,
+  "pick": "UCrVbka1uy5CpeKI295LPGVQ",
+  "pick_title": "Stockmock (Backtesting & Strategy Builder)",
+  "lists": "E10",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "quantinsti": {
+  "key": "quantinsti",
+  "name": "QuantInsti",
+  "query": "QuantInsti",
+  "pos": 24,
+  "section": "S1",
+  "focus": "Quantitative research and validation methods",
+  "existing": true,
+  "pick": "UC8kXgHG13XdgsigIPRmrIyA",
+  "pick_title": "QuantInsti Quantitative Learning",
+  "lists": "B91 C49 D90",
+  "group": "sys",
+  "earlier": "",
+  "sure": true
+ },
+ "marketcalls": {
+  "key": "marketcalls",
+  "name": "Marketcalls - Rajandran",
+  "query": "Marketcalls Rajandran",
+  "pos": 25,
+  "section": "S1",
+  "focus": "Systematic trading, market profile and automation",
+  "existing": true,
+  "pick": "UCuC5IWGS0dczdfSkpEJdh4Q",
+  "pick_title": "marketcalls",
+  "lists": "C48 E21 F7",
+  "group": "sys",
+  "earlier": "",
+  "sure": true
+ },
+ "tradingwithvivek": {
+  "key": "tradingwithvivek",
+  "name": "Trading With Vivek",
+  "query": "Trading With Vivek",
+  "pos": 26,
+  "section": "S2",
+  "focus": "Technical setups and stock selection",
+  "existing": true,
+  "pick": "UCihPYlorLXjroDGnQL17YvQ",
+  "pick_title": "Trading With Vivek",
+  "lists": "E38",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "siddharthbhanushali": {
+  "key": "siddharthbhanushali",
+  "name": "Siddharth Bhanushali",
+  "query": "Siddharth Bhanushali",
+  "pos": 27,
+  "section": "S2",
+  "focus": "Moving averages and risk frameworks; separate swing content",
+  "existing": true,
+  "pick": "UCoi7mlbUebBpQmDtB3L557A",
+  "pick_title": "SIDDHARTH BHANUSHALI ",
+  "lists": "A7 C10 E26 F2",
+  "group": "in",
+  "earlier": "top20",
+  "sure": true
+ },
+ "sunilminglani": {
+  "key": "sunilminglani",
+  "name": "Sunil Minglani",
+  "query": "Sunil Minglani",
+  "pos": 28,
+  "section": "S2",
+  "focus": "Market behaviour and discretionary setups",
+  "existing": true,
+  "pick": "UCS8WLwuVszq1g2oeBzboUmQ",
+  "pick_title": "Sunil Minglani",
+  "lists": "C32 F44",
+  "group": "in",
+  "earlier": "top20",
+  "sure": true
+ },
+ "marketgurukul": {
+  "key": "marketgurukul",
+  "name": "MarketGurukul",
+  "query": "Market Gurukul",
+  "pos": 29,
+  "section": "S2",
+  "focus": "Technical-analysis foundations",
+  "existing": true,
+  "pick": "UC6ZkHcW5QQubZ-Q6XYINE3Q",
+  "pick_title": "MarketGurukul",
+  "lists": "A14 C28 F43",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "neerajjoshi": {
+  "key": "neerajjoshi",
+  "name": "Neeraj Joshi",
+  "query": "Neeraj Joshi trading",
+  "pos": 30,
+  "section": "S2",
+  "focus": "Price action and indicator lessons",
+  "existing": true,
+  "pick": "UCfYHvYyFICHwHVO9lHwmiig",
+  "pick_title": "Neeraj joshi",
+  "lists": "F41",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "pushkarrajthakur": {
+  "key": "pushkarrajthakur",
+  "name": "Pushkar Raj Thakur",
+  "query": "Pushkar Raj Thakur",
+  "pos": 31,
+  "section": "S2",
+  "focus": "Trading lessons and guest strategy explanations",
+  "existing": true,
+  "pick": "UCEAAzv2OBqxsSczKJ2QZyGQ",
+  "pick_title": "Pushkar Raj Thakur: Stock Market Educator 📈",
+  "lists": "C33 E27 F42",
+  "group": "in",
+  "earlier": "top20+channels11",
+  "sure": true
+ },
+ "tradewithpurab": {
+  "key": "tradewithpurab",
+  "name": "Trade with Purab",
+  "query": "Trade with Purab",
+  "pos": 32,
+  "section": "S2",
+  "focus": "Candlesticks, price action and risk",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCnE12EN_NGKrOn6bMs0Cwuw",
+    "title": "Trade with Purab",
+    "followers": 3230000,
+    "about": "WELCOME TO FAMILY❤️ For Business & Collabs Email: contact@tradewithpurab.com.",
+    "score": 1.5
+   },
+   {
+    "id": "UCYwVCNmKmLuh2tnAxg4U6uw",
+    "title": "Life of Purab",
+    "followers": 264000,
+    "about": "Hey Everyone! Welcome to my new vlogging channel! As demanded by my Sigma family, you're about to see a whole new ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCJsptLfnA0JQUU8Hs0Qqakw",
+    "title": "Umar Punjabi",
+    "followers": 2360000,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UCcQRrGiYUBRK1T_u31CAR6Q",
+    "title": "Trading with purab",
+    "followers": 4,
+    "about": "",
+    "score": 0.5
+   },
+   {
+    "id": "UCDizzA1EIMRbxJmswqtkw7g",
+    "title": "Trading with purab",
+    "followers": 2,
+    "about": "Here's a catchy and viral-friendly description for your channel **\"Trading with Purab\"**: **Master the Markets with Purab!** Your ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCnE12EN_NGKrOn6bMs0Cwuw",
+  "pick_title": "Trade with Purab",
+  "pick_followers": 3230000,
+  "sure": true
+ },
+ "learningmarketsmanish": {
+  "key": "learningmarketsmanish",
+  "name": "Learning Markets With Manish",
+  "query": "Learning Markets With Manish",
+  "pos": 33,
+  "section": "S2",
+  "focus": "Technical education and trading examples",
+  "existing": false,
+  "candidates": [],
+  "pick": null,
+  "pick_title": null,
+  "pick_followers": null,
+  "sure": false
+ },
+ "stockburner": {
+  "key": "stockburner",
+  "name": "Stock Burner",
+  "query": "Stock Burner",
+  "pos": 34,
+  "section": "S2",
+  "focus": "Index-options setups",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCJrAfJ39rplnIFssSedUQOQ",
+    "title": "Stock Burner",
+    "followers": 1340000,
+    "about": "Welcome to my YouTube channel! My name is Dinesh Kirola and I'm a full-time professional trader. I do intraday trading of Bank ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCg3LNMpW2sgZc3nthsbsfzQ",
+    "title": "Stock Learners",
+    "followers": 1350000,
+    "about": "STOCK MARKET TRADING AND FINANCE RELATED INFORMATION For Business Enquiries EMAIL ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCuya80W2OLxeZebdDUghFEA",
+    "title": "Dinesh Kirola",
+    "followers": 192000,
+    "about": "This channel is your ultimate destination for Vlogs, Travel, Lifestyle, and Motivation. Whether you're looking for real-life ...",
+    "score": 0
+   },
+   {
+    "id": "UClWokSktwoB2oB8tWlEbzdA",
+    "title": "Arjun Kirola",
+    "followers": 21900,
+    "about": "Arjun Kirola is the brother of Dinesh Kirola (AKA Stock Burner), the founder of the popular Stock Burner trading community.",
+    "score": 0
+   },
+   {
+    "id": "UC4f-eX5Blv7mkLYS7YrmJ_A",
+    "title": "Stocks Cartel",
+    "followers": 12600,
+    "about": "Dive into the world of trading with expert insights on Forex, the Indian stock market, and index stocks. I'm the creator of CST ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCg3LNMpW2sgZc3nthsbsfzQ",
+  "pick_title": "Stock Learners",
+  "pick_followers": 1350000,
+  "sure": false
+ },
+ "gautamjha": {
+  "key": "gautamjha",
+  "name": "Gautam Jha",
+  "query": "Gautam Jha trading",
+  "pos": 35,
+  "section": "S2",
+  "focus": "Trading systems and options lessons",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCTS8wjQ3Ivzh4q99QMiZchQ",
+    "title": "Gautam Jha",
+    "followers": 472000,
+    "about": "",
+    "score": 1.5
+   },
+   {
+    "id": "UCVM5KzrurS81PTysWsfOGJA",
+    "title": "Gautam Jha Trader",
+    "followers": 15100,
+    "about": "Founder: Stock Learners Official Editor of \"Stock Learners\"",
+    "score": 1
+   },
+   {
+    "id": "UCg3LNMpW2sgZc3nthsbsfzQ",
+    "title": "Stock Learners",
+    "followers": 1350000,
+    "about": "STOCK MARKET TRADING AND FINANCE RELATED INFORMATION For Business Enquiries EMAIL ...",
+    "score": 0
+   },
+   {
+    "id": "UCAOfX_o9MZDOhwOt3UwbeHQ",
+    "title": "Stock Learners (Gautam Jha)",
+    "followers": 599,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCpcupt0W_8PFfvT6WiG2WEg",
+    "title": "Gautam trader",
+    "followers": 11800,
+    "about": "Welcome Dosto ❤️ Subscribe Join Daily live at 9pm on channel Stock Learners OFFICIAL CHANNEL - Stock Learners ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCTS8wjQ3Ivzh4q99QMiZchQ",
+  "pick_title": "Gautam Jha",
+  "pick_followers": 472000,
+  "sure": true
+ },
+ "harshbhagat": {
+  "key": "harshbhagat",
+  "name": "Harsh Bhagat",
+  "query": "Harsh Bhagat trading",
+  "pos": 36,
+  "section": "S2",
+  "focus": "Trade setups and execution reviews",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCf4Fz3WKKeMuNtistrqwPyQ",
+    "title": "Harsh Bhagat",
+    "followers": 365000,
+    "about": "I'm Harsh Bhagat, Principal Officer at VITTAARA Research Services LLP, a SEBI-registered Non-Individual Research Analyst, ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCLtKkT9kC0Tq6CMmiUOp6UQ",
+    "title": "THE COURSE  SELLER",
+    "followers": 1510,
+    "about": "FULL COURSE AVAILABLE IN TELEGRAM Telegram - https://t.me/TCS279.",
+    "score": 0
+   },
+   {
+    "id": "UCNKyZaaHYoAZVUuDlLOTc8w",
+    "title": "Investing with Harsh & Apoorva",
+    "followers": 27500,
+    "about": "SEBI Registered Research Analyst | SEBI Registration number : INH000026804 Stock Market Investing | Swing Trading | Wealth ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCBA9McOO_Cv4FeZ0R8msJ7w",
+    "title": "tradingx company",
+    "followers": 927,
+    "about": "FREE TELEGRAM OPEN GROUP DAILY FREE TRADES & DAILY ACCURATE LEVEL PROVIDING CHANNEL Join group ...",
+    "score": 0
+   },
+   {
+    "id": "UCku6v3GBY55AMUdBOI1XjsQ",
+    "title": "HarshTrades",
+    "followers": 10800,
+    "about": "Documenting my journey ‍",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCf4Fz3WKKeMuNtistrqwPyQ",
+  "pick_title": "Harsh Bhagat",
+  "pick_followers": 365000,
+  "sure": true
+ },
+ "apnatrader": {
+  "key": "apnatrader",
+  "name": "Apna Trader",
+  "query": "Apna Trader",
+  "pos": 37,
+  "section": "S2",
+  "focus": "Intraday and options education",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCuhjoaggLnXRGEztM-EjywA",
+    "title": "Apna Trader",
+    "followers": 326000,
+    "about": "Indian stock market trading and investment channel in Hindi for people of India who wants to trade or invest in Indian share market ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCnM_vgIotqEYzl5OiPSJNEg",
+    "title": "Apna Trader Deepanshu ",
+    "followers": 2160,
+    "about": "Apna Trader Deepanshu Dubey Official youtube Group Learn Market Together !! 6 Years Experience Note :- Hum Koi Course nahi ...",
+    "score": 1
+   },
+   {
+    "id": "UCfUPZ_LPVk70eFEqBvFDz5Q",
+    "title": "Apni Wali Trading",
+    "followers": 16600,
+    "about": "ट्रेडिंग एक तपस्या है, और हम ट्रेडर साधक हैं। मैं जीतू भैया हूँ। लोग ...",
+    "score": 0
+   },
+   {
+    "id": "UC_xAo9tmHI2UPyFkXwySGcQ",
+    "title": "Apna Trader Deepanshu ",
+    "followers": 183,
+    "about": "भारत का N0.1 शेयर मार्केट चैनल यहां आपको रोजाना #Nifty #Banknifty, #Sensex, #Finnifty ...",
+    "score": 1
+   },
+   {
+    "id": "UChhg7Ku3Cpqz8qmwVoZXIbw",
+    "title": "Aapka Investments",
+    "followers": 29200,
+    "about": "Welcome to Aapka Investments, SEBI REGISTERED RESEARCH ANALYST SEBI REGD. RESEARCH ANALYST NUMBER ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCuhjoaggLnXRGEztM-EjywA",
+  "pick_title": "Apna Trader",
+  "pick_followers": 326000,
+  "sure": true
+ },
+ "pricelessonhindi": {
+  "key": "pricelessonhindi",
+  "name": "Price Lesson Hindi",
+  "query": "Price Lesson Hindi",
+  "pos": 38,
+  "section": "S2",
+  "focus": "Price-action frameworks",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCdNc-81q_LeJ0ErrAOYEELQ",
+    "title": "Price Lesson हिंदी",
+    "followers": 263000,
+    "about": "Welcome to Price Lesson - Your Guide to Stock Market Success! We're passionate about helping you navigate the exciting ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCAam6jFqOP8MbZPl_rZbowA",
+    "title": "Price lesson Hindi",
+    "followers": 60,
+    "about": "Trader with MP.",
+    "score": 1.5
+   },
+   {
+    "id": "UCUMccND2H_CVS0dMZKCPCXA",
+    "title": "FinnovationZ by Prasad",
+    "followers": 2680000,
+    "about": "We are SEBI Registered Research Analyst. Our mission is to make India financially literate and create an army of long term ...",
+    "score": 0
+   },
+   {
+    "id": "UCkxfbAky2v0yXuKWOKCDy1w",
+    "title": "TicTacLearn Hindi",
+    "followers": 699000,
+    "about": "We firmly believe that education is the greatest equalizer of all! But unfortunately, we live in a world where access to quality ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCEAAzv2OBqxsSczKJ2QZyGQ",
+    "title": "Pushkar Raj Thakur: Stock Market Educator 📈",
+    "followers": 15500000,
+    "about": "Pushkar Raj Thakur is India's Leading Stock Market Educator, Finance Influencer & Business Coach. He is a Guinness World ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCdNc-81q_LeJ0ErrAOYEELQ",
+  "pick_title": "Price Lesson हिंदी",
+  "pick_followers": 263000,
+  "sure": false
+ },
+ "pkrtrading": {
+  "key": "pkrtrading",
+  "name": "PKR Trading",
+  "query": "PKR Trading",
+  "pos": 39,
+  "section": "S2",
+  "focus": "Index trading examples",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCclPUjjKRLmr2-ESYVkbcdw",
+    "title": "Pkr Trading",
+    "followers": 216000,
+    "about": "PKR Trading – Your ultimate destination for mastering Price Action, Smart Money Concepts (SMC), ICT, Crypto, Forex, and Stock ...",
+    "score": 1.5
+   },
+   {
+    "id": "UC-i0wCVhQvtZZKuPDvG7Tlw",
+    "title": "PKR ",
+    "followers": 560000,
+    "about": "GOOD THINGS TAKE TIME.",
+    "score": 0.5
+   },
+   {
+    "id": "UC7QqMi_dhkGuFaA0TrYJTAw",
+    "title": "Soheil PKO",
+    "followers": 223000,
+    "about": "Welcome To My YouTube Channel This channel is dedicated to providing useful information and education about trading and ...",
+    "score": 0
+   },
+   {
+    "id": "UCpUpZ7T8-4xmvJphRD_8nwg",
+    "title": "PKR",
+    "followers": 55,
+    "about": "",
+    "score": 0.5
+   },
+   {
+    "id": "UCNc2cFy7_fRlcD0x-ddMFlQ",
+    "title": "Waqar Zaka",
+    "followers": 1900000,
+    "about": "Media Entrepreneur | Winner of WEEX Live Futures Trading Contest 2026, 3rd in Bitget Futures Trading Competition 2022 and 5th ...",
+    "score": 0
+   }
+  ],
+  "pick": "UC-i0wCVhQvtZZKuPDvG7Tlw",
+  "pick_title": "PKR ",
+  "pick_followers": 560000,
+  "sure": false
+ },
+ "ayushthakur": {
+  "key": "ayushthakur",
+  "name": "Ayush Thakur",
+  "query": "Ayush Thakur trading",
+  "pos": 40,
+  "section": "S2",
+  "focus": "Technical setups and trade reviews",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCXaJUOiZCm64bArK1uY-sfw",
+    "title": "AYUSH THAKUR",
+    "followers": 215000,
+    "about": "",
+    "score": 1.5
+   },
+   {
+    "id": "UCGqprKydLIxW_thOTVfJrLQ",
+    "title": "Ayush Thakur Crypto",
+    "followers": 3080,
+    "about": "Hey everyone this is a new channel by Ayush Thakur specially created for crypto videos from now all crypto content videos will be ...",
+    "score": 1
+   },
+   {
+    "id": "UCJCo1T8GPWTSK8S3mkz2lgw",
+    "title": "trading with Ayush Thakur",
+    "followers": 1710,
+    "about": "Welcome to Ayush Thakur's Official Channel! I'm Ayush Thakur — a CA Final student and full-time trader with 5+ years of ...",
+    "score": 1
+   },
+   {
+    "id": "UCCM6zd8SeWrPVOyOS9jhq4Q",
+    "title": "ayush thakur",
+    "followers": 1,
+    "about": "",
+    "score": 1.5
+   },
+   {
+    "id": "UCkUihW-yl4rYdZ6-dy1yv_A",
+    "title": "Ayush Thakur",
+    "followers": 147,
+    "about": "",
+    "score": 1.5
+   }
+  ],
+  "pick": "UCXaJUOiZCm64bArK1uY-sfw",
+  "pick_title": "AYUSH THAKUR",
+  "pick_followers": 215000,
+  "sure": true
+ },
+ "iitiantrader": {
+  "key": "iitiantrader",
+  "name": "IITian Trader - Saurabh Maurya",
+  "query": "IITian Trader Saurabh Maurya",
+  "pos": 41,
+  "section": "S2",
+  "focus": "Intraday/options strategy lessons",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCDMXq5B7zaiM3AxIG-kQHiw",
+    "title": "IITian Trader ",
+    "followers": 1210000,
+    "about": "Educational Content for Money Earning and Management. I/We are not SEBI Registered Advisors. We don't provide any types of ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCLnULfpyn9pkCwP50wb-nQw",
+    "title": "Saurabh maurya ",
+    "followers": 23,
+    "about": "I try to profit daily in day trading, i trade HFT zones with small risk and reward and manage risk according to trades and I am quite ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCdOsCyQAMSKzZ1bU-pzjLbg",
+    "title": "Saurabh Trading ",
+    "followers": 3000,
+    "about": "Hello trader i am Saurabh kumar and i have 4 years experience in binary trading if you want daily live free signals with 100% ...",
+    "score": 0.25
+   },
+   {
+    "id": "UC3Rpr46uNDPEb4qyB9kym6A",
+    "title": "Saurabh Maurya",
+    "followers": 11200,
+    "about": "Set Goals Not Limits.",
+    "score": 0.5
+   },
+   {
+    "id": "UCyJ4KcU-8O7g8F3e2mnzkOA",
+    "title": "Saurabh Maurya",
+    "followers": 2,
+    "about": "Welcome to [SAURABH MAURYA]! ​In a world full of noise and misleading narratives, our mission is simple: To present unbiased ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCDMXq5B7zaiM3AxIG-kQHiw",
+  "pick_title": "IITian Trader ",
+  "pick_followers": 1210000,
+  "sure": false
+ },
+ "prssundar": {
+  "key": "prssundar",
+  "name": "PRS Sundar",
+  "query": "PR Sundar",
+  "pos": 42,
+  "section": "S2",
+  "focus": "Screen for explicit intraday rules",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCS2NdYUmv_PUyyKeDAo5zYA",
+    "title": "P R Sundar",
+    "followers": 1220000,
+    "about": "Options Trader. Market Analyst. Not SEBI registered.",
+    "score": 0.5
+   },
+   {
+    "id": "UCxTh_MkXJdbhayK3N64YBhA",
+    "title": "P R Sundar Tamil",
+    "followers": 296000,
+    "about": "பு. இரா. சுந்தர் - பங்குச்சந்தை வர்த்தகர் Options Trader, Trainer, Market Analyst.",
+    "score": 0.5
+   },
+   {
+    "id": "UCmk-bz1MUpj8lE8keRSDYvw",
+    "title": "Pr Sundersingh ",
+    "followers": 1860,
+    "about": "Pr Sundar Singh born in brought up from INDIA , trained in Hindustan Bible Institute, Chennai and worked as a Pastor in many ...",
+    "score": 0
+   },
+   {
+    "id": "UCcMYNdVsnBLZxnt9oarpENg",
+    "title": "Dr. P R Sundhar Raja",
+    "followers": 183,
+    "about": "PR Sundhar Raja is a leading expert in the science of Astro-Nameology. A successful practitioner of Astrology & Numerology, PR ...",
+    "score": 0
+   },
+   {
+    "id": "UCvh02LheVKQE6GuDK3FUn2Q",
+    "title": "Rev. Pr. Sundar Babu S",
+    "followers": 396,
+    "about": "GLORY TO OUR LORD JESUS.",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCS2NdYUmv_PUyyKeDAo5zYA",
+  "pick_title": "P R Sundar",
+  "pick_followers": 1220000,
+  "sure": false
+ },
+ "trendtraderkaran": {
+  "key": "trendtraderkaran",
+  "name": "Trend Trader Karan",
+  "query": "Trend Trader Karan",
+  "pos": 43,
+  "section": "S2",
+  "focus": "Trend setups; exclude crypto-only videos",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCxpKViMUaXFQ6yWzr7TCkVA",
+    "title": "TREND TRADER KARAN",
+    "followers": 296000,
+    "about": "Hello my name is Karan , an independent Professional trader . This channel was started with a concept to make simple videos on ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCPP5gTbkzbHd6FEwNnBMEjw",
+    "title": "PRO TRADER KARAN",
+    "followers": 3870,
+    "about": "Hello my name is Karan , an independent Professional Stock Market Trader . This channel was started with a concept to make ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCr2i3PgjwoYUt8I_5_7PUKw",
+    "title": "Karan Gulati",
+    "followers": 103000,
+    "about": "I love living the slow life and advocate the importance of movement. Will keep sharing my thoughts through Vlogs which give you ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCg83L0IHZWp6YlqEZxwj6lA",
+    "title": "Karan Yadav ",
+    "followers": 37700,
+    "about": "Vlog , mini vlog , trading , share market For Collaboration & Business Enquiries: karanyadav6694@gmail.com mostly meri Short ...",
+    "score": 0.33
+   },
+   {
+    "id": "UC4aE9Qtaszyxjq8uzmd3Jow",
+    "title": "TradingScans",
+    "followers": 476,
+    "about": "TradingScans is one stop page which shows best learning videos on Trading, TradingView, Indicators and codes.",
+    "score": 0
+   }
+  ],
+  "pick": "UCxpKViMUaXFQ6yWzr7TCkVA",
+  "pick_title": "TREND TRADER KARAN",
+  "pick_followers": 296000,
+  "sure": true
+ },
+ "vijaythakkar": {
+  "key": "vijaythakkar",
+  "name": "Vijay Thakkar",
+  "query": "Vijay Thakkar",
+  "pos": 44,
+  "section": "S2",
+  "focus": "Stock selection; separate positional systems",
+  "existing": true,
+  "pick": "UCHvscyzKoKxhLcaz1LQ6mHg",
+  "pick_title": "Vijay Thakkar",
+  "lists": "C30 F4",
+  "group": "in",
+  "earlier": "channels20",
+  "sure": true
+ },
+ "kunalsaraogi": {
+  "key": "kunalsaraogi",
+  "name": "Kunal Saraogi",
+  "query": "Kunal Saraogi",
+  "pos": 45,
+  "section": "S2",
+  "focus": "Technical structure and momentum",
+  "existing": true,
+  "pick": "UCEk5D5RfUgAJd3VfCz3vWTw",
+  "pick_title": "Kunal Saraogi",
+  "lists": "C7",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "nooreshmerani": {
+  "key": "nooreshmerani",
+  "name": "Nooresh Merani - Analyse India",
+  "query": "Nooresh Merani Analyse India",
+  "pos": 46,
+  "section": "S2",
+  "focus": "Breadth, relative strength and screening",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCOnkVl9v_R9dfjbvT5dUImw",
+    "title": "NooreshTech",
+    "followers": 10100,
+    "about": "Hi - This is Nooresh Merani an Engineer by Qualification but a Blogger/Educator/Trader/Investor and a SEBI Registered Research ...",
+    "score": 0.25
+   },
+   {
+    "id": "UCg2_hpbalhkItcJBLsI_ZeA",
+    "title": "TradeGyani",
+    "followers": 3270,
+    "about": "Unlock the secrets of investing. Get access to certified investment advisors. Exchange investment ideas with your friends. Manage ...",
+    "score": 0
+   },
+   {
+    "id": "UCO6qqKOt_X0i8AK_TdkDg2w",
+    "title": "ATMA INDIA",
+    "followers": 1500,
+    "about": "",
+    "score": 0.25
+   },
+   {
+    "id": "UChay3zbUEnI-d0C7hD24ZXg",
+    "title": "TCIC_India",
+    "followers": 836,
+    "about": "Mission of TCIC: Continuous Learning | Breaking Mental Barriers | Supporting Society. We support SRATRC's Mission2020: ...",
+    "score": 0.25
+   },
+   {
+    "id": "UCiOKN6VIa5yZt5BXRuvX6JQ",
+    "title": "Finvents Network",
+    "followers": 2620,
+    "about": "Welcome to Finvents Network. We are trying to reinvent financial literacy and build India's Most Unique Investor Community.",
+    "score": 0
+   }
+  ],
+  "pick": "UCOnkVl9v_R9dfjbvT5dUImw",
+  "pick_title": "NooreshTech",
+  "pick_followers": 10100,
+  "sure": false
+ },
+ "ashishkyal": {
+  "key": "ashishkyal",
+  "name": "Ashish Kyal - Waves Strategy Advisors",
+  "query": "Ashish Kyal Waves Strategy",
+  "pos": 47,
+  "section": "S2",
+  "focus": "Wave-based and technical trading",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCymL7aQEK9oHZtjv6wGa4gw",
+    "title": "Ashish Kyal, CMT, Author",
+    "followers": 107000,
+    "about": "Waves Strategy Advisors | SEBI RA INH000001097 Ashish Kyal is a globally recognized Chartered Market Technician (CMT), ...",
+    "score": 0.4
+   },
+   {
+    "id": "UCX13Oi0yvdSiBySYAUhOELg",
+    "title": "Ashish Kyal",
+    "followers": 52,
+    "about": "Ashish Kyal is a globally recognized Chartered Market Technician (CMT), SEBI-Registered Research Analyst, and author of a ...",
+    "score": 0.4
+   },
+   {
+    "id": "UCFoHuA5mRcg7dK8BCAPZp-w",
+    "title": "share market courses ",
+    "followers": 2,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UClAGlyrtgBaIjP1j4ATvxHw",
+    "title": "Bogu Forum",
+    "followers": 55,
+    "about": "Bogu International forum is the best of this type of forum in China and Asia. It brings together local and foreign experts to discuss ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCymL7aQEK9oHZtjv6wGa4gw",
+  "pick_title": "Ashish Kyal, CMT, Author",
+  "pick_followers": 107000,
+  "sure": false
+ },
+ "abhijitpaul": {
+  "key": "abhijitpaul",
+  "name": "Abhijit Paul",
+  "query": "Abhijit Paul trading",
+  "pos": 48,
+  "section": "S2",
+  "focus": "Technical systems and stock selection",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCD8G7iThW6iW61Kfyx1tWZg",
+    "title": "Nexxt",
+    "followers": 35800,
+    "about": "21 Years in the Markets. Trader. Mentor. Educator. Welcome to my official channel, where I simplify trading, chart analysis, market ...",
+    "score": 0
+   },
+   {
+    "id": "UCcanCrgSWVYW7ZFNKQZso0g",
+    "title": "Abhishek Kar",
+    "followers": 2160000,
+    "about": "Abhishek Kar - Mentor and Educator Hi, I am Abhishek Kar,an investor by profession and educator by passion. I am the owner of ...",
+    "score": 0
+   },
+   {
+    "id": "UCd30qeK1H_zRv5-yw3XHvfg",
+    "title": "Abhijit paul",
+    "followers": 1330,
+    "about": "I am Abhijit Paul, an English faculty with 18 years of teaching experience across all age groups. As a mentor at Teomal World ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCw_msC6ZkVtdPluC2BG5KHA",
+    "title": "Abhijit Paul",
+    "followers": 24,
+    "about": "",
+    "score": 1.5
+   },
+   {
+    "id": "UCPe0I16ER9JW0EtPpDQGAOQ",
+    "title": "Stock Market course",
+    "followers": 2,
+    "about": "",
+    "score": 0
+   }
+  ],
+  "pick": "UCd30qeK1H_zRv5-yw3XHvfg",
+  "pick_title": "Abhijit paul",
+  "pick_followers": 1330,
+  "sure": true
+ },
+ "malkansview": {
+  "key": "malkansview",
+  "name": "Vishal Malkan - Malkansview",
+  "query": "Malkansview Vishal Malkan",
+  "pos": 49,
+  "section": "S2",
+  "focus": "RSI and technical-analysis setups",
+  "existing": true,
+  "pick": "UCKxWWqBQZYKTA01GkyQdMHA",
+  "pick_title": "Malkansview",
+  "lists": "A8 C12 F31",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "vishalmehta": {
+  "key": "vishalmehta",
+  "name": "Vishal B. Mehta",
+  "query": "Vishal B Mehta",
+  "pos": 50,
+  "section": "S2",
+  "focus": "Systematic trading and backtesting",
+  "existing": true,
+  "pick": "UC5nWXBal6X_FJS24dQHP_bQ",
+  "pick_title": "Vishal Mehta,CMT",
+  "lists": "F15",
+  "group": "sys",
+  "earlier": "",
+  "sure": true
+ },
+ "itjegan": {
+  "key": "itjegan",
+  "name": "IT Jegan - Capitalzone",
+  "query": "IT Jegan Capitalzone",
+  "pos": 51,
+  "section": "S3",
+  "focus": "Systematic options selling",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCke6ygIkcouKm7R3nLSyalA",
+    "title": "CapitalZone தமிழ்",
+    "followers": 36700,
+    "about": "CapitalZone – Active Option Trading.",
+    "score": 0.67
+   },
+   {
+    "id": "UC90iiY7trxkj76h-8PN6XoQ",
+    "title": "IT Jegan Option Workshop ",
+    "followers": 42,
+    "about": "",
+    "score": 0.67
+   },
+   {
+    "id": "UCcif286Qk9hCklJp5YhCM-w",
+    "title": "ITJEGAN",
+    "followers": 2100,
+    "about": "Jegathesan Durairaj (IT JEGAN) founder and CEO I am Jegathesan (Popularly known as ITJEGAN in X (earlier as Twitter), Risk ...",
+    "score": 0.67
+   },
+   {
+    "id": "UC6xrH2K74rxHw0pTI4umy2Q",
+    "title": "IT Jegan",
+    "followers": 7,
+    "about": "",
+    "score": 0.67
+   }
+  ],
+  "pick": "UCke6ygIkcouKm7R3nLSyalA",
+  "pick_title": "CapitalZone தமிழ்",
+  "pick_followers": 36700,
+  "sure": false
+ },
+ "algobaba": {
+  "key": "algobaba",
+  "name": "AlgoBaba",
+  "query": "AlgoBaba",
+  "pos": 52,
+  "section": "S3",
+  "focus": "Rules-based options systems",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UC_oQEVS1Ytamlyw72oxa8Pg",
+    "title": "Algobaba Stoxxo Intelligent Trading Bridge",
+    "followers": 6780,
+    "about": "The Channel Stoxxo Intelligent Trading Bridge Highlights the technological advancements and capabilities with Our Version Of ...",
+    "score": 1
+   },
+   {
+    "id": "UCO6n6M-oM0QqykCUZnoNe-g",
+    "title": "Algobaba",
+    "followers": 8,
+    "about": "Is channel par aap dekhenge AI sad hulk shorts jo emotions dikhate hain. Hulk aur uske maa aur bapu ke heart touching AI ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCkFYe68EITNXsq5JdGwmxCQ",
+    "title": "Algobaba",
+    "followers": 5,
+    "about": "",
+    "score": 1.5
+   },
+   {
+    "id": "UC7Ps0-f2mJYQZBiSNWCM1KA",
+    "title": "AlgoBaba",
+    "followers": null,
+    "about": "",
+    "score": 1.5
+   },
+   {
+    "id": "UCJejxTUzHcteCoj8EHz-ZzQ",
+    "title": "Algo Baba ",
+    "followers": 4,
+    "about": "",
+    "score": 0
+   }
+  ],
+  "pick": "UC_oQEVS1Ytamlyw72oxa8Pg",
+  "pick_title": "Algobaba Stoxxo Intelligent Trading Bridge",
+  "pick_followers": 6780,
+  "sure": true
+ },
+ "thetagainers": {
+  "key": "thetagainers",
+  "name": "Theta Gainers",
+  "query": "Theta Gainers",
+  "pos": 53,
+  "section": "S3",
+  "focus": "Options-selling frameworks",
+  "existing": true,
+  "pick": "UCuiMhf2qe2sA0kCDOTl1dow",
+  "pick_title": "Theta Gainers",
+  "lists": "B53",
+  "group": "in",
+  "earlier": "channels11",
+  "sure": true
+ },
+ "theoptionschool": {
+  "key": "theoptionschool",
+  "name": "The Option School",
+  "query": "The Option School",
+  "pos": 54,
+  "section": "S3",
+  "focus": "Hedged options and adjustments",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCO58BCT-aHHcm6L0tOF4DrQ",
+    "title": "THE OPTION SCHOOL",
+    "followers": 49100,
+    "about": "Welcome to safe and conservative way of trading options. his channel is for educating on derivative markets with main focus on ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCfXMbSnevLV34NfHY7au2WQ",
+    "title": "THE OPTION SCHOOL (HINDI)",
+    "followers": 4240,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCJTY6z_SrU39MIcJxEtmduA",
+    "title": "The Valuation School",
+    "followers": 997000,
+    "about": "We at The Valuation School are determined to democratize financial skills and learning to make you ready for your dream role in ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCKZozRVHRYsYHGEyNKuhhdA",
+    "title": "Think School",
+    "followers": 6630000,
+    "about": "The Indian education system is broken built to produce workers, not thinkers. At Think School, we're on a mission to change that.",
+    "score": 0.5
+   },
+   {
+    "id": "UC9oFNldbCmKHi_Fmsg7XeAw",
+    "title": "The Option School Shorts",
+    "followers": 8,
+    "about": "Shorts from our Option Strategy videos.",
+    "score": 1
+   }
+  ],
+  "pick": "UCKZozRVHRYsYHGEyNKuhhdA",
+  "pick_title": "Think School",
+  "pick_followers": 6630000,
+  "sure": false
+ },
+ "optionsoracle": {
+  "key": "optionsoracle",
+  "name": "Options Oracle",
+  "query": "Options Oracle",
+  "pos": 55,
+  "section": "S3",
+  "focus": "Options structures and risk",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UC9Wky0j6WFWMP0-DRXG5X_A",
+    "title": "Option Trading Only",
+    "followers": 117000,
+    "about": "https://www.optiontradingonly.in Making Trading Simple with Logic and Reasoning. Learn proper setup based trading with a win ...",
+    "score": 0
+   },
+   {
+    "id": "UCol8uA8DsZrUaw1hEkuFBKA",
+    "title": "Options Oracle",
+    "followers": 6,
+    "about": "We make it everyday ♟️ Trading.Learning.Documenting.",
+    "score": 1.5
+   },
+   {
+    "id": "UCdHgi6ANxuX4dLpQcPYgEGQ",
+    "title": "Options oracle",
+    "followers": null,
+    "about": "I'll give you the correct direction to trade,how you can trade like operators, You'll get to know how to trade fake breakouts And ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCi15WojY8N4AmvRgEaGtL9Q",
+    "title": "The Options Oracle",
+    "followers": 10,
+    "about": "Option trading #Swing trading #Thursday expirey special video #Investing plane #stocks #stockmarket #investing #trading ...",
+    "score": 1
+   },
+   {
+    "id": "UCI2bpU5HsuMo4iKomnd_UgA",
+    "title": "Options Oracle",
+    "followers": 254,
+    "about": "",
+    "score": 1.5
+   }
+  ],
+  "pick": "UCI2bpU5HsuMo4iKomnd_UgA",
+  "pick_title": "Options Oracle",
+  "pick_followers": 254,
+  "sure": true
+ },
+ "quantsapp": {
+  "key": "quantsapp",
+  "name": "Option Alpha - Shubham Agarwal / Quantsapp",
+  "query": "Quantsapp",
+  "pos": 56,
+  "section": "S3",
+  "focus": "Locate official Quantsapp material; options analytics",
+  "existing": true,
+  "pick": "UCKO21sN386P_8h713o6nkGA",
+  "pick_title": "Quantsapp",
+  "lists": "E4 F47",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "sensibullkannada": {
+  "key": "sensibullkannada",
+  "name": "Sensibull Kannada",
+  "query": "Sensibull Kannada",
+  "pos": 57,
+  "section": "S3",
+  "focus": "Kannada options education; check for a distinct official channel",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCZSgm98OLObgY3D7sn7z2Wg",
+    "title": "Be Sensibull",
+    "followers": 410000,
+    "about": "Sensibull is India's No:1 Options Trading platform. Try our Hindi Channel here - https://sbull.co/s/ZWXQeJ3r/ Check out our ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCSVrqZB5rCn9bEAANrBEOhw",
+    "title": "Sumne Thilkoli",
+    "followers": 5630,
+    "about": "JOIN OUR TELEGRAM CHANNEL https://t.me/+G8b_mr-M-GA3Mzc1 Follow on Instagram:- sumne_thilkoli ...",
+    "score": 0
+   },
+   {
+    "id": "UCA6GJCtcxF4Ck7G0PakCEsw",
+    "title": "CA DAYANAND BONGALE",
+    "followers": 104000,
+    "about": "This youtube channel is created with the intention to share the ...",
+    "score": 0
+   },
+   {
+    "id": "UCE5wDMNEZElnuRDk6TDPOYg",
+    "title": "POWER OF STOCKS",
+    "followers": 2160000,
+    "about": "I am a FullTime Trader, My main motive is to teach you how to trade, because when I started my journey of trading, there was no ...",
+    "score": 0
+   },
+   {
+    "id": "UC_M0zKNVP4Wt5QUEfcd46Tg",
+    "title": "Optionables Kannada",
+    "followers": 4290,
+    "about": "",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCZSgm98OLObgY3D7sn7z2Wg",
+  "pick_title": "Be Sensibull",
+  "pick_followers": 410000,
+  "sure": false
+ },
+ "squareoff": {
+  "key": "squareoff",
+  "name": "SquareOff",
+  "query": "SquareOff trading",
+  "pos": 58,
+  "section": "S3",
+  "focus": "Systematic intraday research",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCwXyprHOFXB_GdbJjUqbONw",
+    "title": "Square Off Trading",
+    "followers": 7,
+    "about": "NOTE: THIS IS NOT OFFICIAL CHANNEL OF GHANSHYAM TECH..this Channel Create Educational Purposes and free Learning ...",
+    "score": 0
+   },
+   {
+    "id": "UCDOGn9ZG0Rjb-tsq0KqR1Xg",
+    "title": "Kirubakaran Rajendran",
+    "followers": 88000,
+    "about": "Whether you're a complete beginner or an experienced trader, this channel covers options trading, rule-based strategies, ...",
+    "score": 0
+   },
+   {
+    "id": "UCZVKmQabz4HS98VRYTcWKXw",
+    "title": "Cirrus – Trading Execution Layer",
+    "followers": 348,
+    "about": "Welcome to Cirrus.trade – Future of Multi-Account Trading! Your one-stop destination to manage, trade and invest across multiple ...",
+    "score": 0
+   },
+   {
+    "id": "UCM15RS5G02xLvHgZ_QSfR9g",
+    "title": "Square Off",
+    "followers": 1,
+    "about": "In this channel we learn and test option buying strategies. what i have learn in the market i have post it on video form i always ...",
+    "score": 0
+   },
+   {
+    "id": "UCQifvRjO49I2dGvvzQLBQcA",
+    "title": "SquareOff",
+    "followers": 4,
+    "about": "",
+    "score": 1.5
+   }
+  ],
+  "pick": "UCQifvRjO49I2dGvvzQLBQcA",
+  "pick_title": "SquareOff",
+  "pick_followers": 4,
+  "sure": true
+ },
+ "tradewithpython": {
+  "key": "tradewithpython",
+  "name": "AlgoTrading with Python - TradeWithPython",
+  "query": "TradeWithPython",
+  "pos": 59,
+  "section": "S3",
+  "focus": "Coding and execution research",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCFGPA5ZV9BZIhR7w8EbS-hg",
+    "title": "Python for Trading",
+    "followers": 5510,
+    "about": "This is Python tutorial channel with a special focus on Bitcoin and other cryptocurrencies. My goal is to teach Python for ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCRD5FvpsPY8_lsnyC9qtaxw",
+    "title": "Kuldeep Singh Rathore | AI Trading Automation",
+    "followers": 14500,
+    "about": "Unlock Intelligent #QuantitativeTrading! Learn practical #AlgorithmicTrading with #Python, #AI & #ML. I'm Kuldeep (Singapore), ...",
+    "score": 0
+   },
+   {
+    "id": "UC6M_soyxgrBczwWQFO4kpMw",
+    "title": "Python for Traders",
+    "followers": 1140,
+    "about": "Learn Python for Algorithmic Trading.",
+    "score": 0.33
+   },
+   {
+    "id": "UCP7GU8awozElC70LoRTXxjQ",
+    "title": "Algo-trading with Saleh",
+    "followers": 49500,
+    "about": "Practical tutorials about algo-trading with Python.",
+    "score": 0
+   },
+   {
+    "id": "UC0NMUnVNn7c97V-jCALGL-w",
+    "title": "Python Trading",
+    "followers": 186,
+    "about": "Welcome to my channel, where i blend the power of coding with the art of trading. Dive into a world of Python tutorials specifically ...",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCP7GU8awozElC70LoRTXxjQ",
+  "pick_title": "Algo-trading with Saleh",
+  "pick_followers": 49500,
+  "sure": false
+ },
+ "unofficed": {
+  "key": "unofficed",
+  "name": "Unofficed",
+  "query": "Unofficed",
+  "pos": 60,
+  "section": "S3",
+  "focus": "Strategy research and automation",
+  "existing": false,
+  "candidates": [],
+  "pick": null,
+  "pick_title": null,
+  "pick_followers": null,
+  "sure": false
+ },
+ "learnapp": {
+  "key": "learnapp",
+  "name": "LearnApp",
+  "query": "LearnApp",
+  "pos": 61,
+  "section": "S3",
+  "focus": "Expert lessons and trading frameworks",
+  "existing": true,
+  "pick": "UC-tDQ1jXnJ27Ll85xNSn9sQ",
+  "pick_title": "Prateek Singh - LearnApp",
+  "lists": "B56 C14 F21",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "upsurgeclub": {
+  "key": "upsurgeclub",
+  "name": "Upsurge.club",
+  "query": "Upsurge Club",
+  "pos": 62,
+  "section": "S3",
+  "focus": "Structured trading education",
+  "existing": true,
+  "pick": "UCQQojT_AmVWGb4Eg-QniuBA",
+  "pick_title": "Upsurge Club",
+  "lists": "B55 C4 E18 F22",
+  "group": "in",
+  "earlier": "channels20",
+  "sure": true
+ },
+ "tradingqna": {
+  "key": "tradingqna",
+  "name": "Trading QnA",
+  "query": "Trading QnA",
+  "pos": 63,
+  "section": "S3",
+  "focus": "Trading education; verify channel identity",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCW7AjtzG0WOLLobAdUh3gpA",
+    "title": "Manu Bhatia",
+    "followers": 35500,
+    "about": "Manu Bhatia is one of the top successful Traders in India. An engineer by qualification, Manu Bhatia did his B.Tech from IIT, ...",
+    "score": 0
+   },
+   {
+    "id": "UC6aH9Q28k8eTemChSdUtGpw",
+    "title": "Trade QnA",
+    "followers": 10,
+    "about": "Daily Stock Market Analysis | Nifty | Bank Nifty | Sensex | Best Stocks We deliver precise, system-driven stock market analysis with ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCx5DlLlHVTxKmVNvZ3RJbsA",
+    "title": "AZFK",
+    "followers": 623000,
+    "about": "AzFk content is not intended for human consumption. AzFk content is a known memetic cognitohazard masquerading as horror ...",
+    "score": 0
+   },
+   {
+    "id": "UC4liKigJGYQyBiN-6olT_0Q",
+    "title": "Trading 500 QnA",
+    "followers": 368,
+    "about": "Hello Everyone, This is Raman Kumar Verma A SEBI Registered Investment Advisor Bringing Daily New Stock Analysis Videos ...",
+    "score": 1
+   },
+   {
+    "id": "UC7_NvzwAph5ZO8LIJDZFn-A",
+    "title": "Trading Psychology Q&A",
+    "followers": null,
+    "about": "Have you ever… closed a trade too early out of fear? held onto a losing position because your ego said “it'll come back”? or ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UC4liKigJGYQyBiN-6olT_0Q",
+  "pick_title": "Trading 500 QnA",
+  "pick_followers": 368,
+  "sure": true
+ },
+ "adigitalblogger": {
+  "key": "adigitalblogger",
+  "name": "A Digital Blogger",
+  "query": "A Digital Blogger",
+  "pos": 64,
+  "section": "S3",
+  "focus": "Trader interviews and strategy discovery",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCksVr8lIwOPd1UtJkE3mdJQ",
+    "title": "A Digital Blogger",
+    "followers": 1240000,
+    "about": "We don't do review videos. We do investigations. A Digital Blogger exposes financial frauds with real proofs and formal SEBI ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCAhK9rBZwUUmaD4RLiX4LMg",
+    "title": "A Digital Vlogger",
+    "followers": 1960,
+    "about": "This channel is all about what happens inside the small world of A Digital Blogger. The world may be small but the dreams are big ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCMTDWG_-W5MPJXQkpZsTxVg",
+    "title": "Anastasia Blogger",
+    "followers": 240000,
+    "about": "I share all things digital marketing, online business, software, tech tutorials and reviews of the latest AI tools. If you represent a ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC6KjPxGF2bMTjhY749NyyQA",
+    "title": "Aseem Juneja",
+    "followers": 7570,
+    "about": "You might have seen me on A Digital Blogger Youtube channel or adigitalbloggerinsta on Instagram. Through this channel, I want ...",
+    "score": 0
+   },
+   {
+    "id": "UCsG_dqeO2GaursWEY18W9Tw",
+    "title": "Akarsha Digital blogger",
+    "followers": 4,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCksVr8lIwOPd1UtJkE3mdJQ",
+  "pick_title": "A Digital Blogger",
+  "pick_followers": 1240000,
+  "sure": true
+ },
+ "joshtalksstockmarket": {
+  "key": "joshtalksstockmarket",
+  "name": "Josh Talks Stock Market",
+  "query": "Josh Talks Stock Market",
+  "pos": 65,
+  "section": "S3",
+  "focus": "Guest discovery; distinguish stories from rules",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCg_Jd7CKe5D5AFeHmwXhmNw",
+    "title": "Josh Talks Stock Market",
+    "followers": 933000,
+    "about": "1 Billion+ Views | 12 भाषा | 13,50000+ Downloads प्रेरणा, सीखना और आगे बढ़ना क्या आपने ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCTOWKyc49SY32OYtXontXoQ",
+    "title": "ஜோஷ் TALKS",
+    "followers": 1110000,
+    "about": "1+ Billion Views | 10 Languages | 13,50000+ Downloads Inspiring, Informing, Upskilling “If you want to do something big in life, ...",
+    "score": 0.25
+   },
+   {
+    "id": "UC5MaEdGrolKRJXFdXgD7RAA",
+    "title": "जोश Talks",
+    "followers": 11600000,
+    "about": "1 Billion+ Views | 10 भाषा | 13,50000+ Downloads प्रेरणा, सीखना और आगे बढ़ना “ज़िंदगी ...",
+    "score": 0.25
+   },
+   {
+    "id": "UC-VaFvrWzzyhBjDGbTzBrOg",
+    "title": "Kavitastocks",
+    "followers": 54500,
+    "about": "I am(Kavita) SEBI Registered Stock Market Research Analyst(INH000017134) with an financial industry experience of 14+ years.",
+    "score": 0.25
+   },
+   {
+    "id": "UChiJI6aZx9XflzWBg98p6TA",
+    "title": "Tanisha Garg",
+    "followers": 215000,
+    "about": "For collaborations and business inquiries, please contact: collab@pehchaanmedia.com I'm Tanisha Garg, a certified Research ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCg_Jd7CKe5D5AFeHmwXhmNw",
+  "pick_title": "Josh Talks Stock Market",
+  "pick_followers": 933000,
+  "sure": true
+ },
+ "daytradertelugu": {
+  "key": "daytradertelugu",
+  "name": "DAY TRADER Telugu",
+  "query": "Day Trader Telugu",
+  "pos": 66,
+  "section": "S3",
+  "focus": "Telugu trading education",
+  "existing": true,
+  "pick": "UCeEP6GESh2t4-e2132uj3Sg",
+  "pick_title": "DAY TRADER తెలుగు",
+  "lists": "E39",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "sahasra": {
+  "key": "sahasra",
+  "name": "Sahasra - A Trading Community",
+  "query": "Sahasra A Trading Community",
+  "pos": 67,
+  "section": "S3",
+  "focus": "Telugu Indian-market lessons",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCLGo5qU14grMVt-dHN4sTBQ",
+    "title": "Market talks telugu",
+    "followers": 56900,
+    "about": "Disclaimer We are not SEBI registered and not financial advisers. This content is for education and general information only.",
+    "score": 0
+   }
+  ],
+  "pick": "UCLGo5qU14grMVt-dHN4sTBQ",
+  "pick_title": "Market talks telugu",
+  "pick_followers": 56900,
+  "sure": false
+ },
+ "tradingsecretstelugu": {
+  "key": "tradingsecretstelugu",
+  "name": "Trading Secrets - Telugu",
+  "query": "Trading Secrets Telugu",
+  "pos": 68,
+  "section": "S3",
+  "focus": "Regional strategy discovery; verify identity",
+  "existing": false,
+  "candidates": [],
+  "pick": null,
+  "pick_title": null,
+  "pick_followers": null,
+  "sure": false
+ },
+ "moneypurse": {
+  "key": "moneypurse",
+  "name": "Money Purse",
+  "query": "Money Purse",
+  "pos": 69,
+  "section": "S3",
+  "focus": "Telugu market education and guest lessons",
+  "existing": true,
+  "pick": "UChBT5TlUeG68PKvJSg6MkqQ",
+  "pick_title": "Money Purse { మనీ పర్స్ }",
+  "lists": "E40",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "shariquesamsudheen": {
+  "key": "shariquesamsudheen",
+  "name": "Sharique Samsudheen",
+  "query": "Sharique Samsudheen",
+  "pos": 70,
+  "section": "S3",
+  "focus": "Malayalam trading process and market context",
+  "existing": true,
+  "pick": "UC9CKy1ai9qI8p6_Oh0Qa3Rg",
+  "pick_title": "Sharique Samsudheen",
+  "lists": "E43",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "marketfeed": {
+  "key": "marketfeed",
+  "name": "marketfeed",
+  "query": "marketfeed",
+  "pos": 71,
+  "section": "S3",
+  "focus": "Trading education and systematic approaches",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCmapkf4A5883lT90j86WXFg",
+    "title": "marketfeed",
+    "followers": 582000,
+    "about": "Welcome to marketfeed. We are building a community of informed investors and financially empowered individuals. Our mission is ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCL6of0Gyetn190RepMVfX_A",
+    "title": "marketfeed telugu",
+    "followers": 217000,
+    "about": "marketfeed Telugu is the best channel to learn about Stock Market, Trading, and Investing in Telugu. From stock market basics, ...",
+    "score": 1
+   },
+   {
+    "id": "UC8SlI0vhr69dWwWVRI2JWSw",
+    "title": "marketfeed telugu 2.0",
+    "followers": 16700,
+    "about": "At marketfeed, we're on a mission to help every Indian understand what's wrong with their money—and fix it. We're building a new ...",
+    "score": 1
+   },
+   {
+    "id": "UCI3xglPwpwFwtEuCdyv6SpA",
+    "title": "marketfeed malayalam",
+    "followers": 104000,
+    "about": "സ്റ്റോക്ക് മാർക്കറ്റ് ലളിതമായി സാധാരണക്കാരിലേക്ക്; ...",
+    "score": 1
+   },
+   {
+    "id": "UC9CKy1ai9qI8p6_Oh0Qa3Rg",
+    "title": "Sharique Samsudheen",
+    "followers": 1720000,
+    "about": "The name is Sharique Samsudheen. Born and raised in Kollam, Kerala. Attended NIT Jamshedpur. To put in simple words, I am a ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCmapkf4A5883lT90j86WXFg",
+  "pick_title": "marketfeed",
+  "pick_followers": 582000,
+  "sure": true
+ },
+ "arunishoptionbuyer": {
+  "key": "arunishoptionbuyer",
+  "name": "Arunish - Nifty Intraday Option Buyer",
+  "query": "Arunish Nifty Intraday Option Buyer",
+  "pos": 72,
+  "section": "S3",
+  "focus": "Malayalam options-buying lessons",
+  "existing": true,
+  "pick": "UC_6IEA9G2wnBUMHuzO4aprA",
+  "pick_title": "Arunish Intraday Option Buyer",
+  "lists": "E44",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "tamilshare": {
+  "key": "tamilshare",
+  "name": "Tamil Share",
+  "query": "Tamil Share",
+  "pos": 73,
+  "section": "S3",
+  "focus": "Tamil technical-analysis education",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCaGwH4JooqsvBt-gJtB85Lg",
+    "title": "Tamil Share",
+    "followers": 338000,
+    "about": "Hi, I Just Share My Experience and My Thoughts about Share Market, Trading and investment experience, Spiritual Science, Jobs ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCKt6ODtApwgVsyELWRQuWyQ",
+    "title": "TamilShare dotcom (sharemarket-tamil)",
+    "followers": 6,
+    "about": "This channel is to learn share market for only learning. this channel is not for calls or tips.",
+    "score": 1
+   },
+   {
+    "id": "UCsv9uKTMVLSDlkZrdzqYWgQ",
+    "title": "Tamil Selvan - தமிழ் செல்வன்",
+    "followers": 831000,
+    "about": "Tamil Selvan (M.Tech - IT) , Founder of TamilTech ~ MrTamilTech One of Top Technology channel (UNBIASED⚖️) in INDIA ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC4uiYfdIRh3fI6MwLxr7xCA",
+    "title": "Paisa Master Tamil",
+    "followers": 43900,
+    "about": "For Online Consulting click here https://wa.me/919840400308?text=Hi%20Ezhil%0ANeed%20investment%20support ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCft3VdKoq4HNBYd4MRnQF6Q",
+    "title": "TAMIL NIFTY ANALYSIS",
+    "followers": 49500,
+    "about": "AN INDEPENDENT STOCK MARKET ANALYST..WHO PROVIDES INFORMATION AND KNOWLEDGE ABOUT STOCK MARKET ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCsv9uKTMVLSDlkZrdzqYWgQ",
+  "pick_title": "Tamil Selvan - தமிழ் செல்வன்",
+  "pick_followers": 831000,
+  "sure": false
+ },
+ "tradingpanthulu": {
+  "key": "tradingpanthulu",
+  "name": "Trading Panthulu",
+  "query": "Trading Panthulu",
+  "pos": 74,
+  "section": "S3",
+  "focus": "Telugu technical setups",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCI9cqO-Jm1gEMFX6LzWDC8w",
+    "title": "Trading Panthulu",
+    "followers": 130000,
+    "about": "Hi everyone, This Channel is only for Educational Purpose! I'm not a SEBi registered Analyst. If anyone find someone is giving ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCmxWDhxO7jpv5XvNp4FMSTw",
+    "title": "POSITIVE PANTHULU",
+    "followers": 4290,
+    "about": "Accept the Negative. Stay Positive.”",
+    "score": 0.5
+   },
+   {
+    "id": "UCd_1dZIfjBsCBtIRaOkg5zQ",
+    "title": "Kpr Panthulu",
+    "followers": 1100,
+    "about": "",
+    "score": 0.5
+   },
+   {
+    "id": "UCQ3LNJLN9THzAyIVNvWp1lQ",
+    "title": "Trading Panthulu Scam",
+    "followers": 143,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCXD3XIu1HiapXFCQbSC4XXw",
+    "title": "ఫణి స్వామి @ Phani pantulu ( మీ ఫణి ఆచార్య )",
+    "followers": 16700,
+    "about": "ఫణి స్వామి పంతులు గారు @ శ్రీ మారుతి జ్యోతిష్యాలయం Phani Swami పంతులు ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCI9cqO-Jm1gEMFX6LzWDC8w",
+  "pick_title": "Trading Panthulu",
+  "pick_followers": 130000,
+  "sure": true
+ },
+ "learnwithmishan": {
+  "key": "learnwithmishan",
+  "name": "Learn With Mishan",
+  "query": "Learn With Mishan",
+  "pos": 75,
+  "section": "S3",
+  "focus": "Nifty scalping, pullbacks and RSI setups",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UC3JG0Hw7X84rreb34KFSf3w",
+    "title": "Learn With Mishan",
+    "followers": 26400,
+    "about": "I have 6 years experience in Stock Market. Specially in Option Buying. Will share my journey everyday with verified pnl.",
+    "score": 1.5
+   },
+   {
+    "id": "UC16BtdBILZXh-w2OD1kjULQ",
+    "title": "Trade Like Mishann",
+    "followers": 2660,
+    "about": "... will learn all about Option Trading and Crypto Trading. This is the Backup Channel of mine main channel Learn With Mishan.",
+    "score": 0.5
+   },
+   {
+    "id": "UC6JjfTvHUMJrWiZHNPpSMVQ",
+    "title": "Learn With Mishan Offical ",
+    "followers": 90,
+    "about": "Welcome to Learn With Mishan Offical! Learn stock market concepts, trading strategies, options, technical analysis, and market ...",
+    "score": 1
+   },
+   {
+    "id": "UCwhvGE9CwwN0Iy4q_i2e1zg",
+    "title": "LEARN WITH GYB, Mission School Dalwal",
+    "followers": 1800,
+    "about": "This channel #GYB, LEARN WITH GYB (#missionschooldalwal) is for teachers, parents, and students to benefit from the material I ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC3SHAFzyX1gAiVkTwncqLPA",
+    "title": "Learn with Mission",
+    "followers": 10,
+    "about": "Welcome to my Channel.",
+    "score": 0.5
+   }
+  ],
+  "pick": "UC3JG0Hw7X84rreb34KFSf3w",
+  "pick_title": "Learn With Mishan",
+  "pick_followers": 26400,
+  "sure": true
+ },
+ "dhan": {
+  "key": "dhan",
+  "name": "Dhan",
+  "query": "Dhan",
+  "pos": 76,
+  "section": "S4",
+  "focus": "Strategy webinars and execution",
+  "existing": true,
+  "pick": "UCEzHCpvFWoF85UabbzKTkOQ",
+  "pick_title": "Dhan ⚡",
+  "lists": "A12 C16 E13 F19",
+  "group": "broker",
+  "earlier": "channels20",
+  "sure": true
+ },
+ "fyers": {
+  "key": "fyers",
+  "name": "FYERS",
+  "query": "FYERS",
+  "pos": 77,
+  "section": "S4",
+  "focus": "Charting, API and trading education",
+  "existing": true,
+  "pick": "UCCOTK4jjJp97YUFfPzKAfbA",
+  "pick_title": "FYERS Platforms",
+  "lists": "B57 C17 E33 F23",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "zerodhavarsity": {
+  "key": "zerodhavarsity",
+  "name": "Zerodha Varsity",
+  "query": "Zerodha Varsity",
+  "pos": 78,
+  "section": "S4",
+  "focus": "Market mechanics and derivatives foundations",
+  "existing": true,
+  "pick": "UCQXwgooTlP6tk2a-u6vgyUA",
+  "pick_title": "Zerodha Varsity",
+  "lists": "A11 C46",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "marketsbyzerodha": {
+  "key": "marketsbyzerodha",
+  "name": "Markets by Zerodha",
+  "query": "Markets by Zerodha",
+  "pos": 79,
+  "section": "S4",
+  "focus": "Market context and educational interviews",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCXbKJML9pVclFHLFzpvBgWw",
+    "title": "Markets by Zerodha",
+    "followers": 256000,
+    "about": "Markets by Zerodha is an education initiative by Zerodha. The idea is simple: explain what's happening in markets, business and ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCorKX0CAjQh0SnflWPnnI9w",
+    "title": "Markets by Zerodha Hindi",
+    "followers": 215000,
+    "about": "Markets by Zerodha Hindi is an education initiative by Zerodha. Every day we put out a video on one big story from the markets or ...",
+    "score": 1
+   },
+   {
+    "id": "UCraobmW5aEASA18BT9Iz-fA",
+    "title": "In The Money by Zerodha",
+    "followers": 97900,
+    "about": "In The Money is an education initiative by Zerodha, built to explore trading and active investing with nuance, data, and depth.",
+    "score": 0.5
+   },
+   {
+    "id": "UCQXwgooTlP6tk2a-u6vgyUA",
+    "title": "Zerodha Varsity",
+    "followers": 800000,
+    "about": "Varsity is an extensive and in-depth collection of stock market and financial lessons created by Karthik Rangappa at Zerodha.",
+    "score": 0.5
+   },
+   {
+    "id": "UCUUlw3anBIkbW9W44Y-eURw",
+    "title": "Zero1 by Zerodha",
+    "followers": 871000,
+    "about": "Making money & wealth part of pop culture. LearnApp X Zerodha (Joint Venture). Zerodha is building Zero1 (financial media ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCUUlw3anBIkbW9W44Y-eURw",
+  "pick_title": "Zero1 by Zerodha",
+  "pick_followers": 871000,
+  "sure": false
+ },
+ "upstox": {
+  "key": "upstox",
+  "name": "Upstox",
+  "query": "Upstox",
+  "pos": 80,
+  "section": "S4",
+  "focus": "Trading education and order mechanics",
+  "existing": true,
+  "pick": "UCOBm5PAfMS7wy_WYPvGjSiQ",
+  "pick_title": "Upstox",
+  "lists": "C20 E5 F38",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "angelone": {
+  "key": "angelone",
+  "name": "Angel One",
+  "query": "Angel One",
+  "pos": 81,
+  "section": "S4",
+  "focus": "Technical and derivatives webinars",
+  "existing": true,
+  "pick": "UCHzAyAwFbp2KVwvZ_fJuH0Q",
+  "pick_title": "Angel One",
+  "lists": "C36 F24",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "icicidirect": {
+  "key": "icicidirect",
+  "name": "ICICI Direct",
+  "query": "ICICI Direct",
+  "pos": 82,
+  "section": "S4",
+  "focus": "Derivatives and trading workshops",
+  "existing": true,
+  "pick": "UCS60mGL4Gj-reXpogjGqt2w",
+  "pick_title": "ICICI Direct",
+  "lists": "C37",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "kotakstockshaala": {
+  "key": "kotakstockshaala",
+  "name": "Kotak Securities",
+  "query": "Kotak Securities",
+  "pos": 83,
+  "section": "S4",
+  "focus": "Options and technical education",
+  "existing": true,
+  "pick": "UClZQD6J6olgHvRvLMjcG2iQ",
+  "pick_title": "Kotak Stockshaala",
+  "lists": "C43",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "hdfcsec": {
+  "key": "hdfcsec",
+  "name": "HDFC Securities",
+  "query": "HDFC Securities",
+  "pos": 84,
+  "section": "S4",
+  "focus": "Trading and derivatives webinars",
+  "existing": true,
+  "pick": "UCPicfXzzaSQ0S97WDSbNPcA",
+  "pick_title": "HDFC securities",
+  "lists": "C41",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "sharekhan": {
+  "key": "sharekhan",
+  "name": "Sharekhan",
+  "query": "Sharekhan",
+  "pos": 85,
+  "section": "S4",
+  "focus": "Technical-analysis workshops",
+  "existing": true,
+  "pick": "UC40nk9kM2Ue8XQ9LsHQlKPA",
+  "pick_title": "Mirae Asset Sharekhan",
+  "lists": "C40",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "motilaloswal": {
+  "key": "motilaloswal",
+  "name": "Motilal Oswal",
+  "query": "Motilal Oswal",
+  "pos": 86,
+  "section": "S4",
+  "focus": "Derivatives and market analysis",
+  "existing": true,
+  "pick": "UCk8EZaxKvAi1a5AEe4Hobmg",
+  "pick_title": "Motilal Oswal Financial Services",
+  "lists": "C42",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "5paisa": {
+  "key": "5paisa",
+  "name": "5paisa",
+  "query": "5paisa",
+  "pos": 87,
+  "section": "S4",
+  "focus": "Trading basics and options lessons",
+  "existing": true,
+  "pick": "UCXcPmSjgThvZ5U69Z3B8tlQ",
+  "pick_title": "5paisa",
+  "lists": "C38 F50",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "aliceblue": {
+  "key": "aliceblue",
+  "name": "Alice Blue",
+  "query": "Alice Blue",
+  "pos": 88,
+  "section": "S4",
+  "focus": "Technical setups and platform education",
+  "existing": true,
+  "pick": "UCrAM1_NV3j5_l8VoukiXv2g",
+  "pick_title": "Alice Blue",
+  "lists": "C39 F39",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "tradesmart": {
+  "key": "tradesmart",
+  "name": "TradeSmart",
+  "query": "TradeSmart",
+  "pos": 89,
+  "section": "S4",
+  "focus": "Trading webinars and execution",
+  "existing": true,
+  "pick": "UCuDaryI8mRDaIAZF1a-CNHg",
+  "pick_title": "TradeSmart",
+  "lists": "C45",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "samco": {
+  "key": "samco",
+  "name": "Samco Securities",
+  "query": "Samco Securities",
+  "pos": 90,
+  "section": "S4",
+  "focus": "Trading analytics and risk",
+  "existing": true,
+  "pick": "UC7fF2yVUbUIpPghpkbmfGPw",
+  "pick_title": "Samco Securities",
+  "lists": "B58 C19 F18",
+  "group": "broker",
+  "earlier": "",
+  "sure": true
+ },
+ "stoxbox": {
+  "key": "stoxbox",
+  "name": "StoxBox",
+  "query": "StoxBox",
+  "pos": 91,
+  "section": "S4",
+  "focus": "Technical education and market structure",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCcjjmUfxKshLFHZTtYEl7Aw",
+    "title": "stock_market_wala ",
+    "followers": 30,
+    "about": "Subscribe my channel.",
+    "score": 0
+   },
+   {
+    "id": "UCEgDNEmOZfa9ytxnqMh68TQ",
+    "title": "StoxBox",
+    "followers": 25400,
+    "about": "StoxBox, a value broker and subsidiary of BP Wealth, one of India's oldest stockbroking firms, addresses challenges like biased ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCY5I0V-T6ZOXvShSKp_sgMQ",
+    "title": "Stoxbox io",
+    "followers": 35,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCcjcyAgayebACLsrhYFvQtg",
+    "title": "Stox Box",
+    "followers": 2,
+    "about": "Gasttozz.",
+    "score": 0
+   },
+   {
+    "id": "UCHEvIHaHJP9Y16FS9uq1PuQ",
+    "title": "eVo_MoNKeY_x",
+    "followers": 19,
+    "about": "Just your typical gamer check out https://youtu.be/2tUaNpyf7sk.",
+    "score": 0
+   }
+  ],
+  "pick": "UCEgDNEmOZfa9ytxnqMh68TQ",
+  "pick_title": "StoxBox",
+  "pick_followers": 25400,
+  "sure": true
+ },
+ "tradingcampus": {
+  "key": "tradingcampus",
+  "name": "Trading Campus",
+  "query": "Trading Campus",
+  "pos": 92,
+  "section": "S4",
+  "focus": "Trading systems and technical lessons",
+  "existing": true,
+  "pick": "UCIr_O0ig4Us_POBQ5JoEybQ",
+  "pick_title": "Trading Campus",
+  "lists": "C35",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "nseindia": {
+  "key": "nseindia",
+  "name": "NSE India",
+  "query": "NSE India",
+  "pos": 93,
+  "section": "S4",
+  "focus": "Contract mechanics and market education",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCjDnt2b8-I7bu4MRF9Uwf-A",
+    "title": "NSE India",
+    "followers": 158000,
+    "about": "India's markets move here. NSE is India's largest multi-asset class exchange. We power millions of investors with transparent, ...",
+    "score": 1.5
+   },
+   {
+    "id": "UChlcmFYMBdidAZgdFbr7m1w",
+    "title": "NSE360° by Sikkankr 1M",
+    "followers": 27100,
+    "about": "subscribe, like, share and comment. 1) Technical Anal - https://youtu.be/Yz-CllI8XUc 2) 1crore project ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCN0kjgz-xSZwMtIB0LZLpYQ",
+    "title": "Stock Market Unlimited",
+    "followers": 51000,
+    "about": "Welcome to our YouTube channel dedicated to providing comprehensive analysis and predictions for Nifty, Bank Nifty, and Fin ...",
+    "score": 0
+   },
+   {
+    "id": "UCjvkba0ApcSVxBzxrmFA5yQ",
+    "title": "niftymillionaire",
+    "followers": 51100,
+    "about": "We are India' Largest Trading Community with 40000+ Registered Traders Who have Helped 1700+ Investors to start their ...",
+    "score": 0
+   },
+   {
+    "id": "UCgS8a3y5g1aHFqASbn9zK5Q",
+    "title": "NSE Bull",
+    "followers": 108,
+    "about": "I would to share my knowledge and experience about Indian stock market to my dear one. Thank you for visiting my channel and ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCjDnt2b8-I7bu4MRF9Uwf-A",
+  "pick_title": "NSE India",
+  "pick_followers": 158000,
+  "sure": true
+ },
+ "nseacademy": {
+  "key": "nseacademy",
+  "name": "NSE Academy",
+  "query": "NSE Academy",
+  "pos": 94,
+  "section": "S4",
+  "focus": "Quantitative and derivatives education",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCjDnt2b8-I7bu4MRF9Uwf-A",
+    "title": "NSE India",
+    "followers": 158000,
+    "about": "India's markets move here. NSE is India's largest multi-asset class exchange. We power millions of investors with transparent, ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCual_P_eQvhLllXRvSdZtxw",
+    "title": "Nairobi Securities Exchange PLC",
+    "followers": 23800,
+    "about": "The Nairobi Securities Exchange (NSE) is a leading African Exchange, based in Kenya – one of the fastest-growing economies in ...",
+    "score": 0
+   },
+   {
+    "id": "UCPohbSYq4IXhv0yxiy-sT4g",
+    "title": "Yadnya Investment Academy",
+    "followers": 946000,
+    "about": "Yadnya Academy Private Limited | SEBI registered Research Analyst, Registration no : INH000008349 | SEBI registered ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCp153_S5N3gkukRfD1ZH2TA",
+    "title": "NAL Academy",
+    "followers": 1260,
+    "about": "NAL Academy Limited (formerly known as NSE Academy Limited) offers programs in various aspects of #Banking, #Financial ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCbOmlH7q8GaDkK7i8T7BINA",
+    "title": "GuiNet NetSec Academy",
+    "followers": 1600,
+    "about": "Welcome to GuiNet NetSec Academy– your trusted place to learn Cisco Networking, Cybersecurity, Firewalls, SD-WAN, and more ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCPohbSYq4IXhv0yxiy-sT4g",
+  "pick_title": "Yadnya Investment Academy",
+  "pick_followers": 946000,
+  "sure": false
+ },
+ "bseindia": {
+  "key": "bseindia",
+  "name": "BSE India",
+  "query": "BSE India",
+  "pos": 95,
+  "section": "S4",
+  "focus": "Exchange products and mechanics",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UC26AqprjUnguEQgHIXLSzRg",
+    "title": "BSEIndia",
+    "followers": 121000,
+    "about": "BSE Ltd. is one of India's leading exchange groups and has played a pre-eminent role in the development of the Indian capital ...",
+    "score": 1
+   },
+   {
+    "id": "UCIsEhwBMPkRHsEgqYAPQHsA",
+    "title": "ChessBase India",
+    "followers": 3090000,
+    "about": "ChessBase India is the \"Most Popular\" chess platform in India and one of the biggest chess media houses in the world. It is the ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCEV-MiugBggJ8EImBMUQKyw",
+    "title": "NSE BSE Official",
+    "followers": 25200,
+    "about": "Hello Everyone This Is Manitosh Owner Of This YT Channel, This is our secondary Channel & Our Main Channel is \"The ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCjDnt2b8-I7bu4MRF9Uwf-A",
+    "title": "NSE India",
+    "followers": 158000,
+    "about": "India's markets move here. NSE is India's largest multi-asset class exchange. We power millions of investors with transparent, ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCK8go6fCYqIdtfeAgKOVXcQ",
+    "title": "bbfindia",
+    "followers": 5770,
+    "about": "The Bombay Stock Exchange Brokers Forum (BBF) is a not-for-profit, association of intermediaries of Indian Capital Market.",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCIsEhwBMPkRHsEgqYAPQHsA",
+  "pick_title": "ChessBase India",
+  "pick_followers": 3090000,
+  "sure": false
+ },
+ "tradetron": {
+  "key": "tradetron",
+  "name": "Tradetron",
+  "query": "Tradetron",
+  "pos": 96,
+  "section": "S4",
+  "focus": "Strategy conditions and automation",
+  "existing": true,
+  "pick": "UCvw85AMGH07-1J_VVEx0Txg",
+  "pick_title": "Tradetron",
+  "lists": "E32",
+  "group": "in",
+  "earlier": "",
+  "sure": true
+ },
+ "quantiply": {
+  "key": "quantiply",
+  "name": "Quantiply",
+  "query": "Quantiply",
+  "pos": 97,
+  "section": "S4",
+  "focus": "Options-system settings and execution",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCPaNGK6io6-1HtFPLRLO8ng",
+    "title": "Quantiply",
+    "followers": 4290,
+    "about": "",
+    "score": 1.5
+   },
+   {
+    "id": "UCFn2s2XjoW0S0ezBXpd62Vw",
+    "title": "QUANTIPLY",
+    "followers": 2,
+    "about": "Today we learn how to master Energy and apply it into our Life. I now use Energy to bring more Love and Money into my Life.",
+    "score": 1.5
+   },
+   {
+    "id": "UCXzgi7C8cmzy9ovY6JigpUg",
+    "title": "AlgoTest",
+    "followers": 33400,
+    "about": "AlgoTest is the most complete algo trading software in India for systematic and discretionary traders, built on one principle: test ...",
+    "score": 0
+   },
+   {
+    "id": "UCkjdDYEqb74V9paN3F6BKXg",
+    "title": "Dprofits",
+    "followers": 65,
+    "about": "Dprofits #intraday profit's #banknifty #today profits https://app.quantiply.tech/auth/signup?referral=KQ8P8VAO.",
+    "score": 0
+   },
+   {
+    "id": "UC1InCm8WqLMUr3t-yQ_FU6g",
+    "title": "Bullish Daddy Algo",
+    "followers": 54,
+    "about": "Welcome to Bullish Daddy Algo — your go-to hub for mastering Algo Trading Hey Traders! I'm Vivek, an active stock market ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCPaNGK6io6-1HtFPLRLO8ng",
+  "pick_title": "Quantiply",
+  "pick_followers": 4290,
+  "sure": true
+ },
+ "algobulls": {
+  "key": "algobulls",
+  "name": "AlgoBulls",
+  "query": "AlgoBulls",
+  "pos": 98,
+  "section": "S4",
+  "focus": "Algorithmic strategy implementation",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCuuNzoICTKC6t-H5XwUImmg",
+    "title": "AlgoBulls",
+    "followers": 2960,
+    "about": "Trading meets Automation & Intelligence AlgoBulls is a trading platform that provides 100% automated trading algorithms and has ...",
+    "score": 1.5
+   },
+   {
+    "id": "UCP1j-kiYXgARCS3Mm1gnSUA",
+    "title": "Algo marketplace",
+    "followers": 81,
+    "about": "Welcome to Algo Marketplace – Custom Algo Trading Software Development! Have your own trading strategy? We help you turn ...",
+    "score": 0
+   },
+   {
+    "id": "UCOwqU8YlxxH__6g2t7t9Mqw",
+    "title": "Quant Insider (Quant Finance & Algo trading) ",
+    "followers": 3970,
+    "about": "Welcome to Quant Insider – Your Gateway to Quantitative Finance and Algorithmic Trading! At Quant Insider, we help aspiring ...",
+    "score": 0
+   },
+   {
+    "id": "UCYSh5ygMm0ZJQTSnSq1TSKA",
+    "title": "Pratham Dangol",
+    "followers": 6,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UC6r5hDXJu0VKPLu34M86OWw",
+    "title": "Elitebrokedge",
+    "followers": 19,
+    "about": "Let's grow together\" Elitebrokerage securities is a prominent Indian stock brokerage firm. It provides a range of financial services ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCuuNzoICTKC6t-H5XwUImmg",
+  "pick_title": "AlgoBulls",
+  "pick_followers": 2960,
+  "sure": true
+ },
+ "streak": {
+  "key": "streak",
+  "name": "Streak",
+  "query": "Streak",
+  "pos": 99,
+  "section": "S4",
+  "focus": "Indicator conditions and backtesting",
+  "existing": true,
+  "pick": "UC4O3-nepc3H7emiIoAmj-Zg",
+  "pick_title": "Streak",
+  "lists": "C47 F20",
+  "group": "sys",
+  "earlier": "",
+  "sure": true
+ },
+ "tradetiger": {
+  "key": "tradetiger",
+  "name": "Tradetiger - Sharekhan tutorials",
+  "query": "Sharekhan Tradetiger",
+  "pos": 100,
+  "section": "S4",
+  "focus": "Execution and screening tutorials; may overlap Sharekhan",
+  "existing": false,
+  "candidates": [
+   {
+    "id": "UCi1dCaJfgzvIkwPZudztPGw",
+    "title": "TRADETIGER",
+    "followers": 9890,
+    "about": "TradeTiger, an online trading application launched by Sharekhan in August of 2007 has made the life of our clients a lot easier by ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCzJs3ahnhwnrS11Jpaot-OA",
+    "title": "Trade2Rich",
+    "followers": 171,
+    "about": "Trade2Rich mission is to educate, empower and enrich traders. We make videos to help traders with trading strategies, money ...",
+    "score": 0
+   },
+   {
+    "id": "UC6GQrR05DVWSHT50773lPog",
+    "title": "Mirae Asset Sharekhan With Amol",
+    "followers": null,
+    "about": "Welcome to **Mirae Asset Sharekhan with Amol** On this channel, you'll find: Market & trading insights Equity, F&O and ...",
+    "score": 0.33
+   },
+   {
+    "id": "UC6AeLKmQKQYG-1sO1le05Wg",
+    "title": "Knowing Market",
+    "followers": 276,
+    "about": "Positional Trader, Future & Option Trader, Open a Free* Demat and Trading Account in Sharekhan in our Branch (Branch Code ...",
+    "score": 0
+   },
+   {
+    "id": "UCuH4fEwQ2_zgwNG90K15WGA",
+    "title": "Tarang Solani",
+    "followers": 61,
+    "about": "",
+    "score": 0
+   }
+  ],
+  "pick": "UCi1dCaJfgzvIkwPZudztPGw",
+  "pick_title": "TRADETIGER",
+  "pick_followers": 9890,
+  "sure": false
+ }
+}

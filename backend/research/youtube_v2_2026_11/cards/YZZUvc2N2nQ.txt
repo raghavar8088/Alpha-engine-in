@@ -1,0 +1,20 @@
+video: YZZUvc2N2nQ
+topic: india_index
+module: index-intraday
+summary: Brijesh Bhatia (Definedge) trades one- to two-day swings on NIFTY and Bank Nifty hourly charts (also 30 and 15 minutes). He wants three things: price makes a lower low while RSI makes a higher low (a positive divergence), price reverses near the 1.27 or 1.618 Fibonacci extension of the last swing, and a bullish reversal candle (hammer, engulfing) prints there. He buys above that candle's high with the stop at its low, targets 1:2 or trails, and mirrors the setup for shorts.
+instruments: NIFTY; Bank Nifty; stocks (Yes Bank example); option charts
+timeframes: 1h, 30m, 15m
+style: swing
+= DE2-04 | RSI divergence at the 1.27 / 1.618 Fibonacci extension with a reversal candle, buy above its high, stop at its low, 1:2 (hourly NIFTY, 1-2 days)
+R indicator E 02:29 | Fibonacci levels 1.13, 1.27 and 1.618 only, and RSI divergence. | "113 127 161 main usase jyaadaa koee ritresament naheen le rahaa hoon"
+R setup E 02:38 | Positive divergence: price makes a lower low (below the previous swing) while RSI makes a higher low; negative divergence is the mirror. | "vhen yor praais hit loar lo matalab vo preeviyas sving ke neeche jaa chukaa hai end aar esaaaee ij meking haayar lo"
+R timeframe E 03:08 | The hourly chart of NIFTY, for one to two days (30 or 15 minutes also work). | "aap isako 30 minat 15 minat kisee men bhee tred kar sakate ho"
+R setup E 05:16 | 1.27 and 1.618 are the strong levels: take the buy when a positive divergence shows there. | "1271 yah do in do levals hai jahaan par agar aapako pojitiv daayavarjens dikhataa hai tek a baay trend"
+R entry E 05:32 | A bullish reversal candle (hammer, engulfing); buy above its high with the stop at its low. | "usake haaee ke oopar aapako haaee ke oopar jaake le leejie vith a stop los oph lo"
+R target E 09:21 | Target 1:2 (or trail): a 200-point stop, a 400-point target. | "200 kaa stop los 00 kaa taaraget 1:2 kaa tred men yahaan par le rahaa hoon"
+R management E 06:45 | A trailing system can be used instead. | "agar aapako treling sistam yooj karanee hai yoo kain ivan yooj treling sistam"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 60-minute bars from 09:15; held up to 2 sessions. RSI (14); swings are 3-bar pivots. | ""
+R setup A - | Long: a confirmed swing low below the previous swing low while RSI at it is above RSI at the previous one; the swing's depth below the prior swing high measured from the prior leg must reach the 1.27-1.618 extension band (within 0.1% of 1.27 or 1.618 of the prior leg). Mirror for shorts. | ""
+R entry A - | A bullish engulfing or hammer bar within 3 bars of the swing low: stop-buy one tick above its high, valid 3 bars; stop at its low; target 2R. | ""
+T with_assumptions | the RSI period is garbled ('tenth'); the extension's swing anchors and the candle shapes are assumed
+V RSI period | R2 | 03:41 | 'aar esaaaee tenth indiketar' | RSI (14)

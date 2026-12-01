@@ -1,0 +1,22 @@
+video: cliiA1xODM4
+topic: india_index
+module: index-intraday
+summary: Bharat Jhunjhunwala's PSAR + moving-average system, for any timeframe from 5 minutes to daily (requested for NIFTY and Bank Nifty intraday). It needs three things: the Parabolic SAR dot flips below the candles (a possible trend change), the 20-period SMA crosses above the 40-period SMA, and price is above both averages with the SAR below it. Enter above the signal candle (an aggressive entry inside it is possible). The stop goes below the candle or the swing, risking at most 1%. Exit half at 2R and move the rest to breakeven, exit again when the SAR flips, or on the averages' negative cross. ADX sloping up confirms a strong trend. Shorts mirror.
+instruments: NIFTY; Bank Nifty; stocks (Reliance); forex; crypto; commodities
+timeframes: 5m, 15m, 1h, 1d
+style: intraday
+= BJ2-02 | Parabolic SAR flip with the 20/40 SMA cross and price above both: enter above the candle, stop below it, half at 2R, rest on the SAR flip (15-minute index)
+R indicator E 09:18 | Two simple moving averages, 20 and 40 periods, with the Parabolic SAR. | "ek hogaa 40 peeriyad mooving evarej aur ek hogaa 20 peeriyad mooving evarej"
+R setup E 11:36 | Rule 1 (long): the SAR dot is below a candle. | "to pahale hamen chaahie rool nanbar van aise aar jo hai vo apar honaa chaahie kisee kaindal ke neeche"
+R setup E 12:28 | Rule 2: the 20-period average crosses over the 40. | "jahaan par 20 peeriyad jo mooving evarej hai vo 40 peeriyad mooving evarej ko krosaovar kar de usakaa vet karenge"
+R entry E 13:00 | With the three in line (SAR below price, the cross, price above the averages), enter on the next candle above; the stop below this candle, or below the swing. | "jaise hee ye teenon cheej laain men honge ham nekst kaindal ke oopar entree kar lenge"
+R sizing E 16:29 | Risk at most 1%. | "1% se jyaadaa risk aapakaa honaa hee naheen chaahie"
+R exit E 17:53 | First exit: book half (or 60%) at 2:1 and put the rest at breakeven. | "prophit ko aadhe pojeeshan ko buk kar lo raait yaa aage pojeeshan ko brek evan pe lagaa do"
+R exit E 19:03 | Second exit: when the SAR dot comes above price. | "jo aise aaegaa dot jo hai oopar kee taraph e jaae to aap apanaa altaranet egjit yahaan par kar sakate ho"
+R exit E 21:01 | Third, alternate exit: the averages' negative cross. | "mooving evarej men negetiv kros ho rahee hai to ye teesaraa altaranet egjit hai"
+R filter E 39:49 | ADX's slope turning up shows the trend is strong. | "id kaa slop jo oopar kee taraph e gayaa thaa"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 15-minute bars from 09:15; Parabolic SAR (0.02, 0.02, 0.2). Long and short (mirror). | ""
+R entry A - | Long: on a 15-minute close where SMA(20) > SMA(40) with the cross in the last 3 bars, the SAR is below the bar and flipped there within the last 3 bars, and the close is above both SMAs: stop-buy 1 point above the bar's high, valid 2 bars, 09:45-14:30; at most 2 trades a day. ADX is not coded. | ""
+R stop A - | Stop 1 point below the signal bar's low. | ""
+R exit A - | Half at 2R (the stop then moves to the entry); the rest at the next open after the SAR flips above the bar; out at 15:10. | ""
+T with_assumptions | the cross and the flip need not fall on the same bar: coded as within 3 bars; SAR defaults

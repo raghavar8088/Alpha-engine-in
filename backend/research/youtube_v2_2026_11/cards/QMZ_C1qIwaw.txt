@@ -1,0 +1,27 @@
+video: QMZ_C1qIwaw
+topic: india_stocks
+module: premium-strategies
+summary: Brijesh Bhatia (Definedge) builds two long-only Bollinger Band systems in Definedge's system builder. The daily "BB rising" system needs all three bands of a 20-period, 2-deviation EMA band and the upper band of a 20, 1.5 band rising. It enters when the high trades above the upper (20, 2) band and exits when the low trades below the lower (20, 1.5) band calculated on lows; he backtests it on Midcap 150 stocks since 2015. The weekly investment system uses a 50-period, 1.65-deviation band: all bands rising, enter on a high above the upper band, exit on the low below the lower band (calculated on lows).
+instruments: NSE stocks (Midcap 150, Nifty 50, ETFs)
+timeframes: 1d, 1w
+style: swing
+= DE2-02 | Daily BB rising: all bands of BB (20, 2 EMA) and the upper BB (20, 1.5 EMA) rising, a high above the upper band; out when the low breaks the lower BB (20, 1.5) on lows
+R indicator E 08:56 | Bollinger Band on an EMA basis instead of SMA; upper, middle and lower bands all rising (a strong bullish trend). | "I want upper band to be rising. So upper band rising I have taken EMA instead of SMA"
+R indicator E 09:31 | A second band of 20 periods and 1.5 deviations (EMA) with its upper band rising: a squeeze between the two bands before the breakout. | "I'm taking 20 and 1.5 over here. I'm looking at EMA"
+R entry E 10:01 | Entry when the high is above the upper band of the 2-deviation band. | "as an entry I will take bowlinger band high should be above my upper bowlinger band"
+R exit E 10:54 | Exit when the low reaches the lower band of the 20, 1.5 band, the band calculated on lows (not closes) to avoid whipsaws. | "I am considering low of 20 period bowlinger band at 1.5"
+R stop E 12:41 | The stop is that lower band (20, 1.5 on lows). | "So whenever you have a long trade, red line will be my stop loss"
+R timeframe E 13:40 | Not an intraday setup: daily bars (an hourly chart can be tried). | "I'm not looking for an intraday setup over here"
+R market E 11:14 | Backtested on Midcap 150 stocks since 2015. | "let's say midcap 150. Let's look at look at midcap 150 stock this time"
+R market A - | Desk version: the NSE daily stock pool (NSED), long only, positions held overnight. | ""
+R entry A - | The bands use the close for the 2-deviation band; enter at the next open after a day whose high is above the upper (20, 2) band while the upper, middle and lower (20, 2) bands and the upper (20, 1.5) band all rose that day. | ""
+R exit A - | Exit at the next open after a day whose low is below the lower band of a (20, 1.5) EMA band computed on daily lows. | ""
+T with_assumptions | the band period is heard as "22" in one place and "20" elsewhere (20 used); next-open fills
+C backtest | 13:53 | Dixon: about 15 trades since 2017 | 2015-2025 | "So we got somewhere around 15 trades based on this"
+= DE2-03 | Weekly BB (50, 1.65): all bands rising, a high above the upper band; out when the low breaks the lower band on lows (investment)
+R indicator E 15:30 | A 50-period average with 1.65 deviations, chosen by testing 1.5 to 2.5. | "instead of 20 uh period ballinger band 20 period average I have taken 50 period average right and instead of two standard deviation I'm taking 1.65"
+R entry E 15:58 | All three bands rising; enter when the high is above the upper band. | "All the bands should be rising first. Upper band, lower band, and middle band"
+R exit E 16:07 | Exit at the low of the lower band, calculated on lows. | "And exit at the low of the lower band"
+R timeframe E 16:44 | Weekly bars, long only (an investment strategy). | "I would prefer try with weekly because this is again an investment strategy"
+R market A - | Desk version: weekly bars built from the NSE daily pool (NSED), long only; signals on the week's last session, fills at the next open. | ""
+T with_assumptions | weekly bars from the daily pool; next-open fills

@@ -1,0 +1,19 @@
+video: z10Eda903Ck
+topic: india_options
+module: options
+summary: Nitin Murarka's five steps for intraday NIFTY option buying. (1) Direction from data: PCR above 1.5 is bullish, 0.75-1.25 sideways, below about 0.7 bearish; plus breadth, sectors and volume. Avoid trading when calls and puts both decay around the VWAP. (2) Strike: ATM or slightly ITM. (3) Entry: wait for NIFTY futures to come to their VWAP, when the option trades below its own VWAP. Support for calls, resistance for puts, pullbacks and 61.8-66% retracements also work. Avoid breakouts before 13:00. (4) Stop: premium-based (100 to 75), technical (below the option's day low) or time-based. (5) Profit: half at 1:1, a quarter at 1:2, a quarter at 1:3 with a trailing stop. His second video (_nsWwFiQwxc) repeats the framework.
+instruments: NIFTY weekly options (ATM / ITM)
+timeframes: 5m
+style: intraday
+= NM2-01 | Data direction (PCR > 1.5 calls, < 0.7 puts), ATM option bought at its VWAP on a pullback, 25% premium stop, half at 1:1, quarter at 1:2 and 1:3
+R setup E 01:51 | Step 1: the market's direction (call or put); give the market at least an hour after 9:15. | "step nanbar van step nanbar van maarket kaa daayarekshan"
+R filter E 16:34 | PCR above 1.5 is bullish; 0.75-1.25 sideways; below 0.7 bearish. When both call and put decay around the VWAP, avoid intraday trading. | "agar peeseeaar kee vailyoo peeseeaar kee vailyoo 1.5 se oopar hai to ise bulish signal maanaa jaaegaa"
+R entry E 07:58 | Entry near the average price (VWAP) gives a smaller stop and a better reward to risk: wait for the market to come to the VWAP. | "jo bhee tred agar evarej praais ke aasapaas aap entree karenge to aapakaa stop los bhee chhotaa hogaa"
+R entry E 08:39 | Use the NIFTY futures VWAP: when NIFTY comes to its VWAP, the option trades below its own VWAP (time decay), so it is cheaper. | "jab niphtee apane veevap pe aaegee phyoochar to opshans veevap ke neeche chalee jaaegee"
+R no_trade E 19:24 | Avoid breakout entries (a bigger stop); pullback and retracement entries are fine. | "brekaaaut entree ekadam avoid keejie"
+R stop E 19:57 | A premium-based stop (bought at 100, stop 75), a technical one (the previous candle's or the day's low) or a time-based one. | "mainne ₹100 men liyaa hai to ₹75 kaa meraa stop los ho gayaa preemiyam bes stop los"
+R exit E 20:43 | Book 50% at 1:1, 25% at 1:2 and ride the last 25% to 1:3 with a trailing stop. | "50% pojeeshan aap 1:1 pe keejie"
+R market A - | Desk version: NIFTY weekly options from the recorded chain (ATM, current expiry), bought at the ask and sold at the bid. PCR = put OI / call OI over the recorded strikes (ATM +/- 12), a narrower PCR than the exchange's; breadth and sector data are not used. | ""
+R entry A - | From 10:15 to 13:00: if PCR >= 1.5, buy the ATM call when its mid trades at or below its own VWAP (from the recorded volumes) after being at least 5% above it earlier in the day; if PCR <= 0.70, the ATM put likewise; one trade a day. | ""
+R exit A - | Stop at 75% of the entry premium; half out at 1:1 (premium + the stop distance), a quarter at 1:2, the rest at 1:3 or the trailing stop (the entry once 1:2 is reached); out after 60 minutes without reaching 1:1 (his time stop), and at 15:10. | ""
+T with_assumptions | NIFTY futures VWAP is not recorded: the option's own VWAP stands in, as the creator says they coincide; PCR from the recorded strikes only
