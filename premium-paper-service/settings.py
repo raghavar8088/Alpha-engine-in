@@ -72,6 +72,11 @@ YC4_START_DATE = min(datetime.fromtimestamp(YC4_START_T, IST).date(), datetime.f
 # opens on Sunday 22 Nov 2026 at 17:00 New York. Nothing before it is back-filled.
 YC5_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC5_START", "2026-11-22T22:00:00+00:00")).timestamp())
 YC5_START_DATE = min(datetime.fromtimestamp(YC5_START_T, IST).date(), datetime.fromtimestamp(YC5_START_T, timezone.utc).date())
+# Index option buying, Version 2 (catalog.YCI2_STRATEGIES; backend/research/youtube_index_v2_2026_12): the
+# owner's 100-channel index option-buying list. The books trade forward from their activation, flat at the start,
+# entering only on fresh minutes like the other channel books; nothing before it is back-filled.
+YCI2_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YCI2_START", "2026-12-02T03:45:00+00:00")).timestamp())
+YCI2_START_DATE = min(datetime.fromtimestamp(YCI2_START_T, IST).date(), datetime.fromtimestamp(YCI2_START_T, timezone.utc).date())
 # Gold Version 2 (catalog.YCG2_STRATEGIES; backend/research/youtube_gold_v2_2026_11): the owner's 100-channel gold
 # list of 29 Nov 2026. The books trade forward from their activation, flat at the start, entering only on fresh bars
 # like the other channel books; nothing before it is back-filled.

@@ -24,6 +24,7 @@ import PickBookBands from "../../components/PickBookBands";
 import FactoryDeskView from "../../components/FactoryDeskView";
 import LivePaperBuying from "../../components/LivePaperBuying";
 import BankNiftyDesk from "./BankNiftyDesk";
+import dynamic from "next/dynamic";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
 import {
   refreshing,
@@ -50,6 +51,14 @@ import {
   killRealMoney,
 } from "../../lib/api";
 
+// Version 2 (1 Dec 2026): the owner's 100-channel index option-buying list - its coded strategies, each paper trading
+// its own Rs 10 lakh account on the Premium paper desk (source youtube_index_v2), the same records Premium Strategies
+// shows. Loaded only when the tab opens. ?index=v2.
+const IndexV2Module = dynamic(() => import("../premium-strategies/IndexV2").then((m) => m.IndexV2Module), {
+  ssr: false,
+  loading: () => <p style={{ fontSize: 13, color: "var(--text-muted)" }}>Loading Version 2…</p>,
+});
+
 const inr = (v: number | null | undefined) =>
   v === null || v === undefined ? "–" : v.toLocaleString("en-IN", { maximumFractionDigits: 0 });
 const signed = (v: number | null | undefined) =>
@@ -75,7 +84,8 @@ export default function PreLivePage() {
   // BANKNIFTY research and its paper desk). ?index=banknifty links straight to the second.
   // READY (29 Nov 2026): the "Ready to Live Strategies" main tab - one paper account, ₹50,000 for each of ten strategies
   // (four NIFTY 50 tournament, six Strategy Factory), book ready50k in app.services.prelive_pick_books. ?index=ready.
-  const [index, setIndex] = useState<"NIFTY" | "BANKNIFTY" | "READY">("NIFTY");
+  const [index, setIndex] = useState<"NIFTY" | "BANKNIFTY" | "READY" | "V2">("NIFTY");
+  const [v2Refresh, setV2Refresh] = useState(0);
   const [bnRefresh, setBnRefresh] = useState(0);
   const [readyRefresh, setReadyRefresh] = useState(0);
   const [status, setStatus] = useState<PreLiveStatus | null>(null);
@@ -120,10 +130,12 @@ export default function PreLivePage() {
     const q = new URLSearchParams(window.location.search).get("index");
     if (q === "banknifty") setIndex("BANKNIFTY");
     else if (q === "ready") setIndex("READY");
+    else if (q === "v2") setIndex("V2");
   }, []);
-  const chooseIndex = (i: "NIFTY" | "BANKNIFTY" | "READY") => {
+  const chooseIndex = (i: "NIFTY" | "BANKNIFTY" | "READY" | "V2") => {
     setIndex(i);
-    window.history.replaceState(null, "", i === "BANKNIFTY" ? "?index=banknifty" : i === "READY" ? "?index=ready" : window.location.pathname);
+    window.history.replaceState(null, "", i === "BANKNIFTY" ? "?index=banknifty" : i === "READY" ? "?index=ready"
+      : i === "V2" ? "?index=v2" : window.location.pathname);
   };
 
   useEffect(() => {
@@ -141,6 +153,10 @@ export default function PreLivePage() {
     }
     if (index === "READY") {
       setReadyRefresh((n) => n + 1);
+      return;
+    }
+    if (index === "V2") {
+      setV2Refresh((n) => n + 1);       // remounts the tab: a fresh read of the paper desk
       return;
     }
     setBusy(true);
@@ -171,7 +187,9 @@ export default function PreLivePage() {
         refreshing={busy}
         crumb="Index Option Buying"
         title="Index Option Buying"
-        subtitle={index === "BANKNIFTY"
+        subtitle={index === "V2"
+          ? "Version 2 — the strategies found in the owner's 100-channel list of NIFTY 50, Bank Nifty and Sensex option-buying channels, each written as exact rules from its video and paper trading its own ₹10 lakh on the recorded NIFTY option quotes. Paper only: nothing here places an order, and none of them is proven."
+          : index === "BANKNIFTY"
           ? "BANKNIFTY option buying — the ten strategies a 297-strategy study of 2016–2026 chose at real option prices, traded on paper at the real order book. None is statistically proven: read the verdict before the numbers."
           : index === "READY"
           ? "Ready to Live Strategies — the ten chosen from this page's best paper accounts, four from the NIFTY 50 tournament and six from the Strategy Factory, each paper-trading its own ₹50,000 on the desks' live NIFTY option trades at real premiums. Paper only: nothing here places an order."
@@ -182,9 +200,11 @@ export default function PreLivePage() {
         <button role="tab" aria-selected={index === "NIFTY"} className={index === "NIFTY" ? "it active" : "it"} onClick={() => chooseIndex("NIFTY")}>NIFTY 50</button>
         <button role="tab" aria-selected={index === "BANKNIFTY"} className={index === "BANKNIFTY" ? "it active" : "it"} onClick={() => chooseIndex("BANKNIFTY")}>NIFTY BANK</button>
         <button role="tab" aria-selected={index === "READY"} className={index === "READY" ? "it active" : "it"} onClick={() => chooseIndex("READY")}>Ready to Live Strategies</button>
+        <button role="tab" aria-selected={index === "V2"} className={index === "V2" ? "it active" : "it"} onClick={() => chooseIndex("V2")}>Version 2 · 100 channels</button>
       </div>
 
-      {index === "BANKNIFTY" ? <BankNiftyDesk refreshKey={bnRefresh} />
+      {index === "V2" ? <IndexV2Module key={v2Refresh} />
+        : index === "BANKNIFTY" ? <BankNiftyDesk refreshKey={bnRefresh} />
         : index === "READY" ? <PickBook key="ready50k" book="ready50k" refreshKey={readyRefresh} /> : (<>
       <div className="desk-tabs">
         <button className={tab === "tournament" ? "dt active" : "dt"} onClick={() => setTab("tournament")}>Tournament · research records</button>

@@ -1,0 +1,106 @@
+{
+ "DDN-01": {
+  "signals": 68,
+  "trades": 21,
+  "reasons": {
+   "exit_signal": 17,
+   "time": 4
+  },
+  "lookahead_ok": true,
+  "cuts": 60,
+  "seed": 23,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 14,
+  "differs": []
+ },
+ "SBH-01": {
+  "signals": 13,
+  "trades": 8,
+  "reasons": {
+   "target": 3,
+   "time": 1,
+   "stop": 4
+  },
+  "lookahead_ok": true,
+  "cuts": 60,
+  "seed": 23,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 0,
+  "differs": []
+ },
+ "MKV-01": {
+  "signals": 47,
+  "trades": 33,
+  "reasons": {
+   "trail_stop": 30,
+   "time": 2,
+   "stop": 1
+  },
+  "lookahead_ok": true,
+  "cuts": 60,
+  "seed": 23,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 6,
+  "differs": []
+ },
+ "ALG-01": {
+  "signals": 141,
+  "trades": 141,
+  "reasons": {
+   "exit_signal": 120,
+   "time": 20,
+   "stop": 1
+  },
+  "lookahead_ok": true,
+  "cuts": 60,
+  "seed": 23,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 26,
+  "differs": []
+ },
+ "RSN-01": {
+  "signals": 48,
+  "trades": 48,
+  "reasons": {
+   "exit_signal": 47,
+   "time": 1
+  },
+  "lookahead_ok": true,
+  "cuts": 60,
+  "seed": 23,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 6,
+  "differs": []
+ },
+ "LWM-01": {
+  "signals": 10,
+  "trades": 10,
+  "reasons": {
+   "exit_signal": 7,
+   "stop": 1,
+   "time": 2
+  },
+  "lookahead_ok": true,
+  "cuts": 60,
+  "seed": 23,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 7,
+  "differs": []
+ },
+ "_meta": {
+  "built": "2026-12-01T17:54:57+00:00",
+  "chain": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+ }
+}

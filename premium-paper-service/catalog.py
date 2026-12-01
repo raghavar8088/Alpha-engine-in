@@ -782,6 +782,25 @@ YC6_STRATEGIES = (
 )
 for _sid, _name, _ch, _mkts in YC6_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YC6, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+# Index option buying, Version 2 (backend/research/youtube_index_v2_2026_12, 1 Dec 2026): the owner's 100-channel
+# list for NIFTY 50, Bank Nifty and Sensex option buying; the videos read from their captions, each complete method
+# written as exact rules (iv_spec.py: E stated, I inferred, A assumed, each stated rule with its video time),
+# checked for look-ahead and fills and backtested on the recorded chain, version v1. They trade from
+# settings.YCI2_START_T, flat at the start, Rs 10 lakh each, on the app's recorded NIFTY option quotes (buys at the
+# ask, sales at the bid) with simulated orders only, in their own run (cycle._run_iv2); new entries obey the
+# Version 2 switches (cycle._yci2_gate), exits never do.
+YCI2 = "youtube_index_v2"
+YC_SOURCES = YC_SOURCES + (YCI2,)
+YCI2_STRATEGIES = (
+    ('DDN-01', "DD Nifty's four indicators on the option's own 5-minute chart: a close above the Supertrend (10, 3), RSI (14) above 70, above the option's R1 and the upper Bollinger Band (20, 2); the call priced nearest 1% of NIFTY; the Supertrend is the stop and the trailing exit", 'Upsurge Club (DD Nifty)', ('NIFTY_OPT',)),
+    ('SBH-01', "22 SMA on the option's own chart: NIFTY's second out-of-the-money call and put, a rising 22 SMA with ADX (8) back above 20, a red then a green 5-minute candle held on the MA; buy above its high, stop below its low, 1:2", 'Siddharth Bhanushali', ('NIFTY_OPT',)),
+    ('MKV-01', "RSI 60 alert candle on the option's own 15-minute chart: the candle on which RSI (14) breaks above 60, buy above it, stop below it, trail below each candle's low; morning and afternoon zones (ATM call and put)", 'Malkansview (Vishal Malkan)', ('NIFTY_OPT',)),
+    ('ALG-01', "VWAP on the option charts: the ATM call and put fixed at 10:00; a 5-minute close above the premium's own VWAP buys, a close below exits; re-entries allowed", 'AlgoTest', ('NIFTY_OPT',)),
+    ('RSN-01', "RSI (14) against its 20 EMA on NIFTY's 15-minute and 5-minute charts: both above, the signal candle's high broken buys a Rs 60-100 call on a 100-point strike (both below: a put); out when the 5-minute RSI crosses back, 30% once the 15-minute turns, done by 11:30", 'DeepakWadhwa.Official (Roshan)', ('NIFTY_OPT',)),
+    ('LWM-01', "Magic pivot: daily Fibonacci pivots on NIFTY's 5-minute chart; a bullish engulfing at a support buys the ATM call, a bearish engulfing at a resistance the ATM put; stop at the candle's other end, target two levels away and at least 1:2", 'Learn With Mishan', ('NIFTY_OPT',)),
+)
+for _sid, _name, _ch, _mkts in YCI2_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, YCI2, _name, _ch, *[(_m, "V0") for _m in _mkts]))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

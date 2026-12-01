@@ -25,6 +25,7 @@ import YtChannels from "./YtChannels";
 import TradeRoom from "./TradeRoom";
 import GoldYt from "./GoldYt";
 import GoldV2 from "./GoldV2";
+import IndexV2 from "./IndexV2";
 
 type Tab = "indian" | "crypto" | "gold" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
 const TABS: { id: Tab; label: string }[] = [
@@ -146,10 +147,14 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on Version 2 (the 100-channel gold list); the gold channels 21-40 strategies (v2) and all gold
   // paper accounts are its other views.
   const [goldView, setGoldView] = useState<"gv2" | "v2" | "accounts">("gv2");
+  // The Indian Market tab opens on Version 2 (the 100-channel index option-buying list, 1 Dec 2026); all Indian paper
+  // accounts are its other view. The same accounts also show in Index Option Buying -> Version 2.
+  const [indianView, setIndianView] = useState<"iv2" | "accounts">("iv2");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
     if (SEG_PLACE[f.seg].tab === "gold") setGoldView("accounts");
+    if (SEG_PLACE[f.seg].tab === "indian") setIndianView("accounts");
     setTab(SEG_PLACE[f.seg].tab);
     tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -214,9 +219,20 @@ export default function PremiumStrategiesPage() {
           </button>
         </div>
       )}
+      {tab === "indian" && (
+        <div className="ps-chips" role="tablist" aria-label="Indian market views">
+          <button role="tab" aria-selected={indianView === "iv2"} className={`ps-chip${indianView === "iv2" ? " on" : ""}`} onClick={() => setIndianView("iv2")}>
+            Version 2 · 100-channel index option-buying list (new)
+          </button>
+          <button role="tab" aria-selected={indianView === "accounts"} className={`ps-chip${indianView === "accounts" ? " on" : ""}`} onClick={() => setIndianView("accounts")}>
+            All Indian paper accounts
+          </button>
+        </div>
+      )}
+      {tab === "indian" && indianView === "iv2" && <IndexV2 summary={summary} error={error} />}
       {tab === "gold" && goldView === "v2" && <GoldYt summary={summary} error={error} onOpen={openSeg} />}
       {tab === "gold" && goldView === "gv2" && <GoldV2 summary={summary} error={error} onOpen={openSeg} />}
-      {(tab === "indian" || tab === "crypto" || (tab === "gold" && goldView === "accounts") || tab === "global") && (
+      {((tab === "indian" && indianView === "accounts") || tab === "crypto" || (tab === "gold" && goldView === "accounts") || tab === "global") && (
         <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus} />
       )}
 

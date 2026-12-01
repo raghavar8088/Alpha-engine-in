@@ -38,6 +38,7 @@ from settings import YC3I_START_DATE, YC3I_START_T  # noqa: E402
 from settings import YC3J_START_DATE, YC3J_START_T  # noqa: E402
 from settings import YC4_START_DATE, YC4_START_T  # noqa: E402
 from settings import YC5_START_DATE, YC5_START_T  # noqa: E402
+from settings import YCI2_START_DATE, YCI2_START_T  # noqa: E402
 from settings import YCG2_START_DATE, YCG2_START_T  # noqa: E402
 from settings import YC6_START_DATE, YC6_START_T  # noqa: E402
 
@@ -63,6 +64,8 @@ def _is_yc(a) -> bool:
 
 
 def _yc_start(a) -> tuple[int, date]:
+    if a.source == getattr(C, "YCI2", None):
+        return YCI2_START_T, YCI2_START_DATE
     if a.source == getattr(C, "YC6", None):
         return YC6_START_T, YC6_START_DATE
     if a.source == getattr(C, "YCG2", None):
@@ -168,6 +171,8 @@ def _from(db, a, market: str, overnight: bool = False) -> date:
 
 def run_index(db, now: datetime) -> dict:
     books = [(a, mk, v, _from(db, a, mk)) for a, mk, v in C.books_in("index")]
+    iv_books = [b for b in books if b[0].source == getattr(C, "YCI2", None)]   # Version 2: _run_iv2
+    books = [b for b in books if b[0].source != getattr(C, "YCI2", None)]
     opt_books = [b for b in books if b[1] in ("NIFTY_OPT", "NIFTY_OPTS")]           # the recorded option chain: _run_options
     books = [b for b in books if b[1] not in ("NIFTY_OPT", "NIFTY_OPTS")]
     first = min(b[3] for b in books)
@@ -211,6 +216,14 @@ def run_index(db, now: datetime) -> dict:
     if opt_books:
         n_opt, opt_to = _run_options(db, opt_books, mk["NIFTY"][1], final, errors, touched)
         n_docs += n_opt
+    if iv_books:                      # the Version 2 books must never stop the others
+        try:
+            n_iv, iv_to = _run_iv2(db, iv_books, mk["NIFTY"][1], final, errors, touched)
+            n_docs += n_iv
+            opt_to = opt_to or iv_to
+        except Exception as exc:  # noqa: BLE001
+            log.exception("index v2")
+            errors["index v2"] = str(exc)[:200]
     L.update_accounts(db, sorted(touched))
     L.set_signature(db, "index", sig)
     return {"trades": n_docs, "final": final, "live_day": mk["NIFTY"][1], "bars_to": int(mk["NIFTY"][0].t[-1]), "errors": errors,
@@ -258,6 +271,77 @@ def _run_options(db, books, live_day, final, errors: dict, touched: set) -> tupl
                 tr, _ = R.run_yc(a.id, market, m, caches[id(m)], {"ctx": ctx}, since_t=_yc_start(a)[0])
                 docs += [d for d in R.yc_docs(tr, m, a.id, market, False, live_day) if d["date"] >= start.isoformat()]
             docs = _v2_gate(db, a, market, _fresh_only(db, a, market, R.take_slots(docs, C.MONEY[market].max_open)))
+            n_docs += L.persist(db, a.id, market, docs, start.isoformat(), final, False)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001 - one broken book must not stop the others
+            log.exception("%s %s", a.id, market)
+            errors[f"{a.id}|{market}"] = str(exc)[:200]
+    return n_docs, last_t
+
+
+def _yci2_gate(db, a, market: str, docs: list[dict]) -> list[dict]:
+    """Index option buying Version 2 entry switches (premium_meta _id "yci2_controls": {"master": {"off": [[from_t,
+    to_t or None], ...]}, "books": {sid: {"off": [...]}}}): a trade this desk has not recorded yet is not taken when its
+    entry falls inside an 'off' window of the master switch or of its own. Recorded trades always stay, so their stops,
+    targets and forced exits run unchanged. No document means every switch is on."""
+    if a.source != getattr(C, "YCI2", None) or not docs:
+        return docs
+    ctl = db.premium_meta.find_one({"_id": "yci2_controls"}) or {}
+    wins = list((ctl.get("master") or {}).get("off") or []) + list(((ctl.get("books") or {}).get(a.id) or {}).get("off") or [])
+    if not wins:
+        return docs
+    known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
+
+    def off(t) -> bool:
+        return any(w[0] <= t and (w[1] is None or t < w[1]) for w in wins)
+    return [d for d in docs if d["_id"] in known or not off(d["entry_t"])]
+
+
+def _iv2_fresh(db, a, market: str, docs: list[dict]) -> list[dict]:
+    """Like the channel books: a trade this desk has not recorded before is taken only if its entry minute is recent
+    (settings.YC2_LATE_S for the index group); quotes that arrive late feed indicators and exits, never new entries."""
+    if not docs:
+        return docs
+    known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
+    late = time.time() - YC2_LATE_S.get(C.MONEY[market].group, 1200)
+    return [d for d in docs if d["entry_t"] >= late or d["_id"] in known]
+
+
+def _run_iv2(db, books, live_day, final, errors: dict, touched: set) -> tuple[int, int | None]:
+    """The Index option buying Version 2 books (source youtube_index_v2) on the recorded NIFTY option chain: the
+    strategies' own context (iv_opt.CONTEXT: which contracts each one watches, and for the index-chart rules when each
+    position opens and closes, using only the snapshots known at each minute) over the chain from two weeks before the
+    books' first unsealed day (indicator history), each picked contract-day run through the channel books' engine,
+    at most MONEY.max_open contracts at once, new entries only on fresh minutes and inside the Version 2 switches. Buys
+    fill at the recorded ask, sales at the bid. With no chain at all nothing is replayed (a missing file never erases a
+    book). Returns (documents written, the time of the last recorded snapshot)."""
+    import iv_opt as IV
+    import ze_opt as O
+    first = min(b[3] for b in books)
+    try:
+        days = O.load_days(since=first - timedelta(days=14))
+    except Exception as exc:  # noqa: BLE001
+        log.exception("option chain (index v2)")
+        errors["feed NIFTY_OPT"] = str(exc)[:200]
+        return 0, None
+    if not days:
+        errors["feed NIFTY_OPT"] = f"no recorded option chain since {first - timedelta(days=14)} in {O.CHAIN_DIR}"
+        return 0, None
+    last_t = int(days[-1].t[-1]) if len(days[-1].t) else None
+    ctx, picks = IV.CONTEXT(days)
+    pool = [m for m in O.pool_of(days, picks) if m.chain_date >= first.isoformat()]
+    caches = {id(m): {} for m in pool}
+    n_docs = 0
+    for a, market, v, start in books:
+        try:
+            docs = []
+            for m in pool:
+                if m.chain_date < start.isoformat():
+                    continue
+                tr, _ = R.run_yc(a.id, market, m, caches[id(m)], {"ctx": ctx}, since_t=_yc_start(a)[0])
+                docs += [d for d in R.yc_docs(tr, m, a.id, market, False, live_day) if d["date"] >= start.isoformat()]
+            docs = _iv2_fresh(db, a, market, R.take_slots(docs, C.MONEY[market].max_open))
+            docs = _yci2_gate(db, a, market, docs)
             n_docs += L.persist(db, a.id, market, docs, start.isoformat(), final, False)
             touched.add(a.id)
         except Exception as exc:  # noqa: BLE001 - one broken book must not stop the others

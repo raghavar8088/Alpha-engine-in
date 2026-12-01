@@ -1,0 +1,627 @@
+"""Index option buying, Version 2 (1 Dec 2026): the coded strategies of the owner's 100-channel index option-buying list
+("list I"), on the app's recorded option chains (Angel One best bid / ask, open interest and day volume, every minute).
+Rules are in iv_spec.py (E = stated in the video, I = inferred, A = our assumption so the rule can run); this file is the
+code of those rules, version v1.
+
+Two kinds of strategy:
+- premium-chart strategies (the video reads the option's own chart): the strategy function runs on each picked
+  contract-day (its quotes plus the previous session's, so indicators have their history at the open) with the
+  engine's own bars, as the channel-shortlist study's QM-01 / QM-02 do;
+- index-chart strategies (the video reads NIFTY): CONTEXT walks each recorded session minute by minute, builds the
+  index bars from the recorder's own NIFTY prints, decides when a position opens and closes using only what was known
+  at that minute, and picks the contract; the strategy function places those decisions on the contract's rows.
+
+Either way an order decided at minute t fills at the next recorded minute: buys at the recorded ask, sales at the bid,
+with NSE option costs (ze_opt). A bar counts as closed only once its last minute (or a later minute) is recorded, so a
+live cycle and a later replay take the same decisions; nothing is invented when a quote is missing.
+"""
+
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+import numpy as np
+
+import yc_ind as I
+import yt_ind as YI
+import ze_more9 as X9
+import ze_opt as O
+from yc_common import ctx, sig
+from yc_engine import XExits
+from ze_common import sorted_out
+from ze_more4 import _cached, _fin
+
+T = lambda h, m: h * 60 + m  # noqa: E731
+OPT_STEP = 50.0                       # NIFTY strike step
+SIDS_PREMIUM = ("DDN-01", "SBH-01", "MKV-01", "ALG-01")
+SIDS_INDEX = ("RSN-01", "LWM-01")
+SIDS = SIDS_PREMIUM + SIDS_INDEX
+
+
+# ── chain helpers (i = a minute of the chain day) ────────────────────────────────────────────────────────────────────
+
+def _q(day, key, i, col):
+    a = day.q.get(key)
+    if a is None or i < 0 or i >= len(a):
+        return float("nan")
+    v = float(a[i, col])
+    return v if np.isfinite(v) and v > 0 else float("nan")
+
+
+def ask(day, key, i):
+    return _q(day, key, i, 2)
+
+
+def bid(day, key, i):
+    return _q(day, key, i, 1)
+
+
+def mid(day, key, i):
+    return O.mid_of(day, key, i)
+
+
+def _idx(day, hhmm: int) -> int:
+    """The snapshot for hh:mm IST (the first at or after it, at most 3 minutes late), else -1."""
+    i = O.at_minute(day, hhmm)
+    return i if i >= 0 and O.ist_ok(day, i, hhmm) else -1
+
+
+def _atm(day, i, step=OPT_STEP) -> float:
+    s = float(day.spot[i]) if 0 <= i < len(day.spot) else float("nan")
+    return float(round(s / step) * step) if np.isfinite(s) else float("nan")
+
+
+def _key(day, strike, cp, exp_i=0):
+    if not day.exp or not np.isfinite(strike):
+        return None
+    k = (day.exp[min(exp_i, len(day.exp) - 1)], float(strike), cp)
+    return k if k in day.q else None
+
+
+def _mids(day, key) -> np.ndarray:
+    return np.array([mid(day, key, i) for i in range(len(day.t))])
+
+
+def _minute_vol(day, key) -> np.ndarray:
+    """Each minute's traded volume from the recorded cumulative day volume (never negative)."""
+    a = day.q[key][:, 4].astype(float)
+    v = np.maximum.accumulate(np.nan_to_num(np.where(np.isfinite(a), a, np.nan), nan=0.0))
+    return np.r_[v[:1], np.diff(v)]
+
+
+# ── bars from minute snapshots, closed only when known to be closed ──────────────────────────────────────────────────
+
+def _bars(t, x, minutes: int):
+    """`minutes`-bars of a minute series from 09:15 IST (o, h, l, c, dec, start): `dec` is the index of the snapshot at
+    which the bar is known to be closed - its last minute if that was recorded, else the first snapshot of a later bar,
+    else -1 (still forming); `start` is the bar's first IST minute. Snapshots without a value are skipped."""
+    t = np.asarray(t, np.int64)
+    mins = ((t + 19800) // 60) % 1440
+    slot = (mins - T(9, 15)) // minutes
+    o, h, l, c, dec, start = [], [], [], [], [], []
+    keys = np.unique(slot[slot >= 0])
+    for n, s in enumerate(keys):
+        idx = np.flatnonzero(slot == s)
+        seg = x[idx]
+        ok = np.isfinite(seg)
+        if not ok.any():
+            continue
+        v = seg[ok]
+        last_min = T(9, 15) + (int(s) + 1) * minutes - 1
+        if int(mins[idx[-1]]) >= last_min:
+            d = int(idx[-1])
+        else:
+            later = np.flatnonzero(slot > s)
+            d = int(later[0]) if len(later) else -1
+        o.append(v[0]); h.append(v.max()); l.append(v.min()); c.append(v[-1]); dec.append(d)
+        start.append(T(9, 15) + int(s) * minutes)
+    return (np.array(o, float), np.array(h, float), np.array(l, float), np.array(c, float), np.array(dec, np.int64),
+            np.array(start, np.int64))
+
+
+def _series(days, di, minutes, n_prev=6):
+    """Index bars over the previous `n_prev` recorded sessions and day di, for indicators that need history: a
+    namespace of arrays (o, h, l, c) plus, per bar, its day offset (0 = day di) and its decision snapshot on day di
+    (-1 on earlier days or while forming)."""
+    O_, H_, L_, C_, D_, S_, OFF = [], [], [], [], [], [], []
+    for k in range(max(0, di - n_prev), di + 1):
+        day = days[k]
+        o, h, l, c, dec, st = _bars(day.t, np.asarray(day.spot, float), minutes)
+        off = k - di
+        if off < 0:
+            dec = np.where(dec >= 0, -2, -2)         # earlier sessions: closed, no decision on day di
+        O_.append(o); H_.append(h); L_.append(l); C_.append(c); D_.append(dec); S_.append(st); OFF.append(np.full(len(c), off))
+    cat = lambda xs, dt=float: np.concatenate(xs).astype(dt) if xs else np.zeros(0, dt)  # noqa: E731
+    return SimpleNamespace(o=cat(O_), h=cat(H_), l=cat(L_), c=cat(C_), dec=cat(D_, np.int64), start=cat(S_, np.int64),
+                           off=cat(OFF, np.int64))
+
+
+def _closed(b, j) -> bool:
+    """Bar j of a _series is closed (earlier sessions always; day di once its decision snapshot exists)."""
+    return int(b.off[j]) < 0 or int(b.dec[j]) >= 0
+
+
+def _leg(ctx_, picks, sid, day, key, t_in, t_out=None, **info):
+    """One position decided at minute t_in (it fills at the next recorded minute), closed at the next minute after
+    t_out (None: the strategy's stop, target or the session's end decides)."""
+    ctx_.setdefault(sid, {}).setdefault(day.date, {}).setdefault(key, []).append(
+        {"t": int(t_in), "t_out": None if t_out is None else int(t_out), **info})
+    picks.setdefault(day.date, set()).add(key)
+
+
+MIN_RISK_FRAC = 0.10                  # sizing floor: a trade is sized as if its stop were at least 10% of the premium away
+
+
+def _unit(px: float, risk: float) -> float:
+    """The risk unit a trade is sized on: its own risk, never under MIN_RISK_FRAC of the premium (so one trade never
+    stakes most of the account on a stop a few paise away)."""
+    return max(float(risk), MIN_RISK_FRAC * float(px), 0.05)
+
+
+def _pick(ctx_, picks, sid, day, key, **info):
+    """A contract a premium-chart strategy watches that day (its info: what the strategy needs from the context)."""
+    ctx_.setdefault(sid, {}).setdefault(day.date, {})[key] = info
+    picks.setdefault(day.date, set()).add(key)
+
+
+# ═══ DDN-01 DD Nifty (Upsurge Club): on the option's own 5-minute chart, a close above the Supertrend (10, 3) with RSI
+#     (14) above 70, above the option's R1 pivot and above the upper Bollinger Band (20, 2); the Supertrend is the stop
+#     and the trailing exit; the call priced nearest 1% of NIFTY (calls only: the video keeps the put side for a course) ═
+
+def _ddn01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    i = _idx(day, T(9, 16))
+    if i < 0 or not day.exp:
+        return
+    s = float(day.spot[i])
+    if not np.isfinite(s):
+        return
+    k = O.closest_premium(day, i, 0.01 * s, "C")
+    if k is None:
+        return
+    r1 = X9._pivot_r1(O.previous_session(days, di), k)
+    if np.isfinite(r1):
+        _pick(ctx_, picks, "DDN-01", day, k, r1=float(r1))
+
+
+def ddn01(m, B, p, cache):
+    info = X9._info(p, "DDN-01", m)
+    if info is None:
+        return []
+    r1 = float(info["r1"])
+    last = m.n_days - 1
+    b = B[5]
+    cx = ctx(m, B, 5, cache)
+    st, _ = cx.supertrend(10, 3.0)
+    r14 = cx.rsi(14)
+    _, up, _ = cx.bollinger(20, 2.0)
+    c = b.c
+    out = []
+    for j in range(len(c)):
+        if int(b.day[j]) != last or int(b.ist0[j]) < T(9, 20) or int(b.ist0[j]) >= T(15, 0):
+            continue
+        if not _fin(st[j], r14[j], up[j]):
+            continue
+        if c[j] > st[j] and r14[j] > 70 and c[j] > r1 and c[j] > up[j]:
+            out.append(sig(b, j, 1, float(c[j]) * 0.5, "DDN01_ST_RSI_R1_BB_CE",
+                           info={"risk_unit": _unit(float(c[j]), float(c[j]) - float(st[j]))}))
+    return out
+
+
+def ddn01_x(m, B, p, cache):
+    b = B[5]
+    st, _ = ctx(m, B, 5, cache).supertrend(10, 3.0)
+    c = np.asarray(b.c, float)
+    with np.errstate(invalid="ignore"):
+        x = c < st
+    return XExits(target_r=None, xbars=b, xlong=x, xshort=np.zeros(len(x), bool))
+
+
+# ═══ SBH-01 Siddharth Bhanushali: NIFTY's second out-of-the-money call and put, each on its own 5-minute chart; a rising
+#     22 SMA with ADX (8) back above 20 after being below it; a red then a green candle held on the MA; buy above the
+#     green candle's high, stop below its low, 1:2 ═══════════════════════════════════════════════════════════════════
+
+def _sbh01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    i = _idx(day, T(9, 16))
+    if i < 0:
+        return
+    atm = _atm(day, i)
+    for cp, strike in (("C", atm + 2 * OPT_STEP), ("P", atm - 2 * OPT_STEP)):
+        k = _key(day, strike, cp)
+        if k is not None:
+            _pick(ctx_, picks, "SBH-01", day, k, cp=cp)
+
+
+def sbh01(m, B, p, cache):
+    info = X9._info(p, "SBH-01", m)
+    if info is None:
+        return []
+    last = m.n_days - 1
+    b = B[5]
+    cx = ctx(m, B, 5, cache)
+    ma = cx.sma(22)
+    adx = _cached(cache, ("iv_adx8_5",), lambda: I.adx(b, 8)[0])
+    o, h, l, c = b.o, b.h, b.l, b.c
+    out = []
+    for j in range(13, len(c) - 1):
+        if int(b.day[j]) != last or int(b.ist0[j]) < T(9, 20) or int(b.ist0[j]) >= T(15, 0):
+            continue
+        if not _fin(ma[j], ma[j - 1], adx[j]):
+            continue
+        rising = ma[j] > ma[j - 1]
+        strong = adx[j] > 20 and np.nanmin(adx[max(0, j - 12):j]) < 20       # back above 20 within the last hour
+        pull = c[j - 1] < o[j - 1] and c[j] > o[j]                            # a red then a green candle
+        held = l[j] <= ma[j] * 1.01 and c[j] > ma[j]                         # the green candle tested the MA and held
+        if rising and strong and pull and held:
+            trig = float(h[j]) + 0.05
+            stop = float(l[j]) - 0.05
+            exp_k = int(b.i1[min(j + 1, len(c) - 1)])                       # the buy stop lives for the next candle
+            out.append(sig(b, j, 1, stop, "SBH01_22SMA_ADX8_" + info["cp"] + "E", entry_stop=trig, expire_k=exp_k,
+                           info={"risk_unit": _unit(trig, trig - stop)}))
+    return sorted_out(out)
+
+
+def sbh01_x(m, B, p, cache):
+    return XExits(target_r=2.0)
+
+
+# ═══ MKV-01 Malkansview (Vishal Malkan): the option's own 15-minute chart with RSI (14); the candle on which RSI breaks
+#     above 60 is the alert candle: buy above its high, stop below its low, then hold candle by candle until one breaks
+#     the previous candle's low; morning (9:15-11:30) and afternoon (13:30-15:30) zones ═══════════════════════════════
+
+def _mkv01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    i = _idx(day, T(9, 16))
+    if i < 0:
+        return
+    atm = _atm(day, i)
+    for cp in "CP":
+        k = _key(day, atm, cp)
+        if k is not None:
+            _pick(ctx_, picks, "MKV-01", day, k, cp=cp)
+
+
+def mkv01(m, B, p, cache):
+    info = X9._info(p, "MKV-01", m)
+    if info is None:
+        return []
+    last = m.n_days - 1
+    b = B[15]
+    r14 = ctx(m, B, 15, cache).rsi(14)
+    h, l = b.h, b.l
+    out = []
+    for j in range(1, len(b.c) - 1):
+        if int(b.day[j]) != last:
+            continue
+        t0 = int(b.ist0[j])
+        if not (T(9, 15) <= t0 < T(11, 30) or T(13, 30) <= t0 < T(15, 0)):
+            continue
+        if not _fin(r14[j], r14[j - 1]):
+            continue
+        if r14[j] > 60 >= r14[j - 1]:
+            exp_k = int(b.i1[min(j + 1, len(b.c) - 1)])
+            trig, stop = float(h[j]) + 0.05, float(l[j]) - 0.05
+            out.append(sig(b, j, 1, stop, "MKV01_RSI60_ALERT_" + info["cp"] + "E", entry_stop=trig, expire_k=exp_k,
+                           info={"risk_unit": _unit(trig, trig - stop)}))
+    return sorted_out(out)
+
+
+def mkv01_x(m, B, p, cache):
+    b = B[15]
+    lvl = np.asarray(b.l, float) - 0.05
+    return XExits(target_r=None, trail=("level", b, lvl, np.full(len(lvl), np.nan)))
+
+
+# ═══ ALG-01 AlgoTest: VWAP on the option charts - the ATM call and put fixed at 10:00; on each one's 5-minute premium
+#     chart a close above the premium's own VWAP buys it, a close below exits; trades from 10:00, re-entries allowed ═══
+
+def _alg01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    i = _idx(day, T(10, 0))
+    if i < 0:
+        return
+    atm = _atm(day, i)
+    for cp in "CP":
+        k = _key(day, atm, cp)
+        if k is not None:
+            _pick(ctx_, picks, "ALG-01", day, k, cp=cp)
+
+
+def _session_vwap_bars(m, b):
+    """Each bar's VWAP of the picked day's premium (mid x minute volume, from the day's first recorded minute);
+    NaN on the previous session's bars."""
+    last = m.n_days - 1
+    rows = np.asarray(m.day) == last
+    px = np.where(rows, np.asarray(m.c, float), np.nan)
+    v = np.where(rows, np.asarray(m.vol, float), 0.0)
+    num = np.cumsum(np.nan_to_num(px) * v)
+    den = np.cumsum(v)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        vw_rows = np.where(den > 0, num / den, np.nan)
+    out = np.full(len(b.c), np.nan)
+    for j in range(len(b.c)):
+        if int(b.day[j]) == last:
+            out[j] = vw_rows[int(b.i1[j])]
+    return out
+
+
+def alg01(m, B, p, cache):
+    info = X9._info(p, "ALG-01", m)
+    if info is None:
+        return []
+    last = m.n_days - 1
+    b = B[5]
+    vw = _cached(cache, ("iv_vwap_5",), lambda: _session_vwap_bars(m, b))
+    c = b.c
+    out = []
+    for j in range(1, len(c)):
+        if int(b.day[j]) != last or int(b.ist0[j]) + 5 <= T(10, 0) or int(b.ist0[j]) >= T(15, 0):
+            continue
+        if not _fin(vw[j], vw[j - 1]):
+            continue
+        if c[j] > vw[j] and c[j - 1] <= vw[j - 1]:
+            out.append(sig(b, j, 1, float(c[j]) * 0.5, "ALG01_PREMIUM_VWAP_" + info["cp"] + "E",
+                           info={"risk_unit": _unit(float(c[j]), float(c[j]) - float(vw[j]))}))
+    return out
+
+
+def alg01_x(m, B, p, cache):
+    b = B[5]
+    vw = _cached(cache, ("iv_vwap_5",), lambda: _session_vwap_bars(m, b))
+    c = np.asarray(b.c, float)
+    with np.errstate(invalid="ignore"):
+        x = c < vw
+    return XExits(target_r=None, xbars=b, xlong=x, xshort=np.zeros(len(x), bool))
+
+
+# ═══ RSN-01 Roshan (Deepak Wadhwa's podcast): RSI (14) of NIFTY against its 20 EMA on both the 15-minute and the
+#     5-minute chart; when both are above, the signal candle's high broken buys a call (both below: a put), the strike a
+#     100-point one priced Rs 60-100; out when the 5-minute RSI crosses back (or takes 30% once the 15-minute turns),
+#     trades done by 11:30 ═══════════════════════════════════════════════════════════════════════════════════════════
+
+def _rsi_state(b, n=14, m_=20):
+    r = I.rsi(b.c, n)
+    e = I.ema(r, m_)
+    return r, e
+
+
+def _premium_pick(day, i, cp, lo=60.0, hi=100.0, aim=80.0, step=100.0):
+    """The current expiry's cp contract on a `step`-point strike whose ask at minute i is within [lo, hi], nearest `aim`."""
+    if not day.exp:
+        return None
+    best, bd = None, float("inf")
+    for key in day.q:
+        if key[0] != day.exp[0] or key[2] != cp or (key[1] % step) != 0:
+            continue
+        a = ask(day, key, i)
+        if np.isfinite(a) and lo <= a <= hi and abs(a - aim) < bd:
+            best, bd = key, abs(a - aim)
+    return best
+
+
+def _rsn01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    b5, b15 = _series(days, di, 5), _series(days, di, 15)
+    # history from earlier sessions only: a guard on today's own minutes would change as the day fills (look-ahead)
+    if int((b5.off < 0).sum()) < 60 or int((b15.off < 0).sum()) < 40:
+        return
+    r5, e5 = _rsi_state(b5)
+    r15, e15 = _rsi_state(b15)
+    day_bars = np.flatnonzero(b5.off == 0)
+    t15 = np.flatnonzero(b15.off == 0)
+    ist = ((day.t + 19800) // 60) % 1440
+
+    def side15(at_i):
+        """The latest closed 15-minute state known at snapshot at_i (+1 / -1 / 0)."""
+        s = 0
+        for j in range(len(b15.c)):
+            if int(b15.off[j]) < 0:
+                ok = True
+            else:
+                ok = 0 <= int(b15.dec[j]) <= at_i
+            if not ok:
+                break
+            if _fin(r15[j], e15[j]):
+                s = 1 if r15[j] > e15[j] else -1 if r15[j] < e15[j] else 0
+        return s
+    del t15
+    busy_until = -1
+    prev_both = 0
+    for j in day_bars:
+        d = int(b5.dec[j])
+        if d < 0:
+            break
+        if not _fin(r5[j], e5[j]):
+            continue
+        s5 = 1 if r5[j] > e5[j] else -1 if r5[j] < e5[j] else 0
+        s15 = side15(d)
+        both = s5 if (s5 != 0 and s5 == s15) else 0
+        fresh = both != 0 and both != prev_both
+        prev_both = both
+        if not fresh or d <= busy_until or int(ist[d]) >= T(11, 25) or int(b5.start[j]) < T(9, 15):
+            continue
+        side = both
+        lvl = float(b5.h[j]) if side > 0 else float(b5.l[j])
+        nxt_end = int(b5.start[j]) + 10 - 1                               # the high must break within the next candle
+        i_in = None
+        for i in range(d + 1, len(day.t)):
+            if int(ist[i]) > nxt_end:
+                break
+            s = float(day.spot[i])
+            if np.isfinite(s) and ((side > 0 and s > lvl) or (side < 0 and s < lvl)):
+                i_in = i
+                break
+        if i_in is None:
+            continue
+        cp = "C" if side > 0 else "P"
+        k = _premium_pick(day, i_in, cp)
+        if k is None:
+            continue
+        a_in = ask(day, k, i_in)
+        i_out = None
+        for jj in day_bars[day_bars > j]:
+            dd = int(b5.dec[jj])
+            if dd < 0:
+                break
+            if _fin(r5[jj], e5[jj]) and ((side > 0 and r5[jj] < e5[jj]) or (side < 0 and r5[jj] > e5[jj])):
+                i_out = dd
+                break
+        # the 30% take once the 15-minute turns against the trade, minute by minute until the RSI exit
+        last_i = i_out if i_out is not None else len(day.t) - 1
+        for i in range(i_in + 1, last_i + 1):
+            bd = bid(day, k, i)
+            if np.isfinite(bd) and bd >= 1.30 * a_in and side15(i) == -side:
+                i_out = i
+                break
+        # trades are done by 11:30: out at the 11:30 snapshot (set only once that minute is recorded)
+        i1130 = _idx(day, T(11, 30))
+        if i1130 >= 0 and (i_out is None or i_out > i1130):
+            i_out = i1130
+        _leg(ctx_, picks, "RSN-01", day, k, day.t[i_in], None if i_out is None else day.t[i_out], frac=0.5,
+             risk_frac=0.30)
+        busy_until = i_out if i_out is not None else len(day.t)
+
+
+# ═══ LWM-01 Learn With Mishan: the magic pivot - daily Fibonacci pivot points; at a support (S1-S3, or the pivot when
+#     price comes down to it) only calls, on a bullish engulfing candle; at a resistance (R1-R3, or the pivot from below)
+#     only puts, on a bearish engulfing; in on the break of the engulfing candle, stop at its other end, target two
+#     levels away and never under 1:2 ═══════════════════════════════════════════════════════════════════════════════
+
+def _fib_levels(H, L, C):
+    P = (H + L + C) / 3.0
+    r = H - L
+    return {"S3": P - r, "S2": P - 0.618 * r, "S1": P - 0.382 * r, "P": P, "R1": P + 0.382 * r, "R2": P + 0.618 * r,
+            "R3": P + r}
+
+
+LADDER = ("S3", "S2", "S1", "P", "R1", "R2", "R3")
+
+
+def _lwm01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    prev = O.previous_session(days, di)
+    if prev is None:
+        return
+    sp = np.asarray(prev.spot, float)
+    sp = sp[np.isfinite(sp)]
+    if len(sp) < 200:
+        return
+    lv = _fib_levels(float(sp.max()), float(sp.min()), float(sp[-1]))
+    o, h, l, c, dec, start = _bars(day.t, np.asarray(day.spot, float), 5)
+    ist = ((day.t + 19800) // 60) % 1440
+    busy_until = -1
+    for j in range(1, len(c) - 1):
+        d = int(dec[j])
+        if d < 0:
+            break
+        if d <= busy_until or int(start[j]) < T(9, 20) or int(start[j]) >= T(14, 30):
+            continue
+        bull = c[j] > o[j] and c[j - 1] < o[j - 1] and c[j] >= o[j - 1] and o[j] <= c[j - 1] and (c[j] - o[j]) > (o[j - 1] - c[j - 1])
+        bear = c[j] < o[j] and c[j - 1] > o[j - 1] and c[j] <= o[j - 1] and o[j] >= c[j - 1] and (o[j] - c[j]) > (c[j - 1] - o[j - 1])
+        if not (bull or bear):
+            continue
+        lo2, hi2 = min(l[j], l[j - 1]), max(h[j], h[j - 1])
+        side, at = 0, None
+        for name in LADDER:
+            x = lv[name]
+            if not (lo2 <= x <= hi2):
+                continue
+            if bull and (name.startswith("S") or (name == "P" and c[max(0, j - 3)] > x)):
+                side, at = 1, name
+            elif bear and (name.startswith("R") or (name == "P" and c[max(0, j - 3)] < x)):
+                side, at = -1, name
+            if side:
+                break
+        if not side:
+            continue
+        trig = float(h[j]) if side > 0 else float(l[j])
+        stop = float(l[j]) if side > 0 else float(h[j])
+        risk = abs(trig - stop)
+        if risk <= 0:
+            continue
+        pos = LADDER.index(at)
+        two = pos + 2 * side
+        lvl_tgt = lv[LADDER[two]] if 0 <= two < len(LADDER) else None
+        tgt = trig + side * 2.0 * risk
+        if lvl_tgt is not None and side * (lvl_tgt - trig) > 2.0 * risk:
+            tgt = float(lvl_tgt)
+        nxt_end = int(start[j]) + 10 - 1
+        i_in = None
+        for i in range(d + 1, len(day.t)):
+            if int(ist[i]) > nxt_end:
+                break
+            s = float(day.spot[i])
+            if np.isfinite(s) and ((side > 0 and s > trig) or (side < 0 and s < trig)):
+                i_in = i
+                break
+        if i_in is None:
+            continue
+        cp = "C" if side > 0 else "P"
+        k = _key(day, _atm(day, i_in), cp)
+        if k is None or not np.isfinite(ask(day, k, i_in)):
+            continue
+        i_out = None
+        for i in range(i_in + 1, len(day.t)):
+            s = float(day.spot[i])
+            if not np.isfinite(s):
+                continue
+            if (side > 0 and (s <= stop or s >= tgt)) or (side < 0 and (s >= stop or s <= tgt)):
+                i_out = i
+                break
+        _leg(ctx_, picks, "LWM-01", day, k, day.t[i_in], None if i_out is None else day.t[i_out], frac=0.5,
+             risk_frac=0.25, level=at)
+        busy_until = i_out if i_out is not None else len(day.t)
+
+
+# ═══ context and the thin signal functions of the index-chart strategies ════════════════════════════════════════════
+
+def CONTEXT(days):
+    """(context, picks) of every strategy here over the given NIFTY chain days: context = {sid: {date: {contract: info
+    (premium-chart) or [legs] (index-chart)}}}, picks = {date: {contract, ...}} (the contract-days the pool needs)."""
+    ctx_: dict = {sid: {} for sid in SIDS}
+    picks: dict = {}
+    for di, day in enumerate(days):
+        if not len(day.t) or not day.exp:
+            continue
+        for fn in (_ddn01_ctx, _sbh01_ctx, _mkv01_ctx, _alg01_ctx, _rsn01_ctx, _lwm01_ctx):
+            try:
+                fn(ctx_, picks, days, di)
+            except Exception:  # noqa: BLE001 - one day's odd quotes must not stop the other days or the desk
+                continue
+    return ctx_, picks
+
+
+def _legs_of(p, sid, m):
+    return (((p or {}).get("ctx") or {}).get(sid) or {}).get(getattr(m, "chain_date", None), {}).get(
+        getattr(m, "contract", None)) or []
+
+
+def _place(sid):
+    def fn(m, B, p, cache):
+        b = B[1]
+        out = []
+        for leg in _legs_of(p, sid, m):
+            j = X9._row_at(m, leg["t"])
+            if j < 0 or j + 1 >= len(m.t):
+                continue
+            px = float(b.c[j])
+            stop = px * (1 - float(leg.get("frac") or 0.5))
+            info = {"risk_unit": max(px * float(leg.get("risk_frac") or 0.3), 0.05)}
+            out.append(sig(b, j, 1, stop, sid.replace("-", "") + "_" + ("CE" if m.contract[2] == "C" else "PE"), info=info))
+        return sorted_out(out)
+
+    def ex(m, B, p, cache):
+        b = B[1]
+        flag = np.zeros(len(b.c), bool)
+        for leg in _legs_of(p, sid, m):
+            if leg.get("t_out") is not None:
+                j = X9._row_at(m, leg["t_out"])
+                if j >= 0:
+                    flag[j] = True
+        return XExits(target_r=None, xbars=b, xlong=flag, xshort=np.zeros(len(b.c), bool))
+    return fn, ex
+
+
+rsn01, rsn01_x = _place("RSN-01")
+lwm01, lwm01_x = _place("LWM-01")
