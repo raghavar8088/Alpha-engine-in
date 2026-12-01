@@ -163,6 +163,7 @@ export default function PremiumStrategiesPage() {
   const [tradeFilter, setTradeFilter] = useState<string>("ALL");
   const [libSource, setLibSource] = useState<string>("all");
   const { summary, error } = usePaperSummary();
+  const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   // every strategy's gold book on the desk (what the All gold paper accounts board lists), and how many of them are
   // each study's - the counts on the Gold tab's chips
   const goldBooks = useMemo(() => {
@@ -239,7 +240,7 @@ export default function PremiumStrategiesPage() {
             All Indian paper accounts
           </button>
           <button role="tab" aria-selected={indianView === "iv2"} className={`ps-chip${indianView === "iv2" ? " on" : ""}`} onClick={() => setIndianView("iv2")}>
-            Version 2 · 100-channel index option-buying list (new)
+            Version 2 · 100-channel index option-buying list (new){iv2Count ? ` · ${iv2Count}` : ""}
           </button>
         </div>
       )}

@@ -8,11 +8,16 @@
 // youtube_index_v2, Rs 10 lakh each, simulated orders on the recorded NIFTY option quotes); each card shows its account
 // through ShortlistPaper. Shown in two places from the same records: Index Option Buying > Version 2 (the module) and
 // Premium Strategies > Indian Market > Version 2. Paper only: nothing here can place an order.
+// 2 Dec 2026 (the owner's ask): both places open on the live trading board - the same board as Indian Market > Options &
+// F&O, each strategy a ranked row trading its own Rs 10 lakh - for this collection's strategies only; this study's
+// write-up (rules, sources, checks, channels) folds below it.
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { usePaperSummary, type Account, type Summary } from "./PaperDesk";
 import ShortlistPaper, { type ShortlistBook } from "./ShortlistPaper";
+import Segments from "./Segments";
+import PsBoardStyles from "./PsBoardStyles";
 import { IV, IV_CHANNELS, IV_META, IV_NOT, type IvStrategy, type IvTime } from "./indexV2Data";
 
 type Rule = IvStrategy["rules"][number];
@@ -162,8 +167,8 @@ function Card({ s, account, books }: { s: IvStrategy; account?: Account; books?:
   );
 }
 
-/** The Version 2 collection. `inModule`: rendered inside Index Option Buying (else inside Premium Strategies, with a link to the module). */
-export default function IndexV2({ summary, error, inModule = false }: { summary: Summary | null; error?: string | null; inModule?: boolean }) {
+/** The study's write-up (folded under the board): channels, videos, every strategy's rules and checks, the methods without an account. */
+function IndexV2About({ summary, error, inModule = false }: { summary: Summary | null; error?: string | null; inModule?: boolean }) {
   const byId = useMemo(() => Object.fromEntries((summary?.accounts ?? []).map((a) => [a.id, a])) as Record<string, Account>, [summary]);
   const booksById = ((summary?.status as { books?: Record<string, ShortlistBook[]> } | undefined)?.books ?? {});
   const [chan, setChan] = useState<string>("all");
@@ -310,8 +315,33 @@ export default function IndexV2({ summary, error, inModule = false }: { summary:
   );
 }
 
-/** Index Option Buying → Version 2: the same collection and accounts, with its own read of the paper desk. */
+/** The Version 2 collection: the live board of its strategies (every column of the main board, ranked among all of
+ *  Options & F&O, View all details, open positions, latest trades), then the write-up folded. `inModule`: rendered
+ *  inside Index Option Buying (else inside Premium Strategies, where the write-up links to the module). */
+export default function IndexV2({ summary, error, inModule = false }: { summary: Summary | null; error?: string | null; inModule?: boolean }) {
+  return (
+    <>
+      <Segments market="indian" summary={summary} error={error ?? null} lockStudy="youtube_index_v2" />
+      <details className="ivx-about">
+        <summary>About Version 2: the 100-channel list, every strategy&apos;s rules and the videos they come from</summary>
+        <IndexV2About summary={summary} error={error} inModule={inModule} />
+      </details>
+      <style jsx global>{`
+        .ivx-about { margin-top: 4px; }
+        .ivx-about > summary { cursor: pointer; font-weight: 700; color: var(--brand); padding: 8px 0; }
+      `}</style>
+    </>
+  );
+}
+
+/** Index Option Buying → Version 2: the same board and accounts, with its own read of the paper desk. The board's table
+ *  and chip styles live on the Premium Strategies page, so this tab brings its own copy (PsBoardStyles). */
 export function IndexV2Module() {
   const { summary, error } = usePaperSummary();
-  return <IndexV2 summary={summary} error={error} inModule />;
+  return (
+    <div className="ps-page">
+      <PsBoardStyles />
+      <IndexV2 summary={summary} error={error} inModule />
+    </div>
+  );
 }

@@ -57,11 +57,11 @@ export const SEG_PLACE: Record<SegId, { tab: MarketTab; label: string }> = {
  *  (`acct|mkt`). `at` makes every click a fresh open. */
 export type SegFocus = { seg: SegId; study: string; book?: string; at: number };
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["youtube_gold_v2", "youtube_gold", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
-const studyLabel = (s: string) => (s === "youtube_gold_v2" ? "Version 2 · 100-channel gold list" : s === "youtube_gold" ? "Gold strategies v2 · 20 channels (21-40)" : s === "youtube_traderoom" ? "The Trade Room (new)" : s === "youtube_shortlist" ? "Channel shortlist (new)" : s === "youtube_channels20" ? "20 channels" : SOURCE_LABEL[s] ?? s.replace(/^youtube_/, "YouTube ").replace(/_/g, " "));
+const studyLabel = (s: string) => (s === "youtube_gold_v2" ? "Version 2 · 100-channel gold list" : s === "youtube_index_v2" ? "Version 2 · 100-channel index option-buying list" : s === "youtube_gold" ? "Gold strategies v2 · 20 channels (21-40)" : s === "youtube_traderoom" ? "The Trade Room (new)" : s === "youtube_shortlist" ? "Channel shortlist (new)" : s === "youtube_channels20" ? "20 channels" : SOURCE_LABEL[s] ?? s.replace(/^youtube_/, "YouTube ").replace(/_/g, " "));
 
 const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
   in_options: {
@@ -523,11 +523,13 @@ export default function Segments({ market, summary, error, focus, lockStudy }: {
   const countIn = (s: SegId) => (study === "all" ? status.segments?.[s]?.books ?? 0
     : Object.entries(status.books ?? {}).reduce((n, [id, bs]) => n + (srcOf[id] === study ? bs.filter((b) => b.segment === s).length : 0), 0));
   const deskMin = at ? Math.round((now - Date.parse(at)) / 60000) : null;
+  // A study's own tab shows only the sub-tabs where that study has strategies (2 Dec 2026).
+  const segsShown = lockStudy ? segs.filter((s) => s === seg || countIn(s) > 0) : segs;
   return (
     <>
-      {segs.length > 1 && (
+      {segsShown.length > 1 && (
         <div className="sg-subtabs" role="tablist">
-          {segs.map((s) => (
+          {segsShown.map((s) => (
             <button key={s} role="tab" aria-selected={seg === s} className={`sg-subtab${seg === s ? " on" : ""}`}
               onClick={() => { setSub(s); setPendingBook(null); }}>
               {SEG[s].label}<span className="sg-count">{countIn(s)}</span>
