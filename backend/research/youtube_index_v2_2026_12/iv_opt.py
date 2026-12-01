@@ -33,7 +33,7 @@ from ze_more4 import _cached, _fin
 
 T = lambda h, m: h * 60 + m  # noqa: E731
 OPT_STEP = 50.0                       # NIFTY strike step
-SIDS_PREMIUM = ("DDN-01", "SBH-01", "MKV-01", "ALG-01")
+SIDS_PREMIUM = ("DDN-01", "SBH-01", "MKV-01", "ALG-01", "AMT-01")
 SIDS_INDEX = ("RSN-01", "LWM-01")
 SIDS = SIDS_PREMIUM + SIDS_INDEX
 
@@ -574,6 +574,68 @@ def _lwm01_ctx(ctx_, picks, days, di):
         busy_until = i_out if i_out is not None else len(day.t)
 
 
+# ═══ AMT-01 Algo Trading Marathi: NIFTY's first in-the-money call and put noted at the open; when either premium has
+#     risen 10% from its opening price it is bought, with a 10% stop trailed point for point; out by 15:15 ════════════
+
+AMT_RISE = 0.10                        # "10%chaa momentam" (03:04): 100 -> 110 buys
+AMT_STOP = 0.10                        # "10%chaa stopalos" (04:06-04:26), trailed one point for one point (04:18)
+
+
+def _amt01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    i = _idx(day, T(9, 16))
+    if i < 0:
+        return
+    atm = _atm(day, i)
+    for cp, strike in (("C", atm - OPT_STEP), ("P", atm + OPT_STEP)):   # 26000 -> the 25950 call (03:14-03:17)
+        k = _key(day, strike, cp)
+        if k is not None:
+            _pick(ctx_, picks, "AMT-01", day, k, cp=cp)
+
+
+def _amt01_ref(m, b):
+    """(first bar of the picked day, its opening premium = the close of the day's first recorded 1-minute bar), or None."""
+    last = m.n_days - 1
+    for j in range(len(b.c)):
+        if int(b.day[j]) == last and np.isfinite(b.c[j]) and b.c[j] > 0:
+            return j, float(b.c[j])
+    return None
+
+
+def amt01(m, B, p, cache):
+    info = X9._info(p, "AMT-01", m)
+    if info is None:
+        return []
+    b = B[1]
+    ref = _cached(cache, ("iv_amt_ref",), lambda: _amt01_ref(m, b))
+    if ref is None:
+        return []
+    j0, px0 = ref
+    if j0 + 1 >= len(b.c) or int(b.ist0[j0]) >= T(15, 0):
+        return []
+    trig = round(px0 * (1 + AMT_RISE), 2)
+    stop = round(trig * (1 - AMT_STOP), 2)
+    last_ok = [j for j in range(j0 + 1, len(b.c)) if int(b.day[j]) == m.n_days - 1 and int(b.ist0[j]) < T(15, 0)]
+    if not last_ok:
+        return []
+    exp_k = int(b.i1[last_ok[-1]])                         # the buy-stop rests until 15:00 (one entry a side a day)
+    return [sig(b, j0, 1, stop, "AMT01_MOMENTUM10_" + info["cp"] + "E", entry_stop=trig, expire_k=exp_k,
+                info={"risk_unit": _unit(trig, trig - stop)})]
+
+
+def amt01_x(m, B, p, cache):
+    b = B[1]
+    ref = _cached(cache, ("iv_amt_ref",), lambda: _amt01_ref(m, b))
+    lvl = np.full(len(b.c), np.nan)
+    if ref is not None:
+        j0, px0 = ref
+        trig = round(px0 * (1 + AMT_RISE), 2)
+        c = np.where(np.isfinite(b.c), b.c, -np.inf)
+        run = np.maximum.accumulate(c[j0:])                # the highest premium so far today (known at each bar)
+        lvl[j0:] = np.where(np.isfinite(run), run - AMT_STOP * trig, np.nan)
+    return XExits(target_r=None, trail=("level", b, lvl, np.full(len(lvl), np.nan)))
+
+
 # ═══ context and the thin signal functions of the index-chart strategies ════════════════════════════════════════════
 
 def CONTEXT(days):
@@ -584,7 +646,7 @@ def CONTEXT(days):
     for di, day in enumerate(days):
         if not len(day.t) or not day.exp:
             continue
-        for fn in (_ddn01_ctx, _sbh01_ctx, _mkv01_ctx, _alg01_ctx, _rsn01_ctx, _lwm01_ctx):
+        for fn in (_ddn01_ctx, _sbh01_ctx, _mkv01_ctx, _alg01_ctx, _rsn01_ctx, _lwm01_ctx, _amt01_ctx):
             try:
                 fn(ctx_, picks, days, di)
             except Exception:  # noqa: BLE001 - one day's odd quotes must not stop the other days or the desk

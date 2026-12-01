@@ -300,3 +300,93 @@ SKIPPED.update({
     "marketsecrets": "the channel search found only 'The Market Secrets', a Brazilian channel; no Indian MarketSecrets channel was found",
     "sensibullhindi": "15 uploads, all daily NIFTY outlooks",
 })
+
+
+# ══ second reading pass (1 Dec 2026, 23:20-23:55 IST): the 35 picked videos no record had cited - the regional-language
+#    set (native-script auto-captions read as they are) and six Hindi / English ones ═════════════════════════════════════
+
+AMT = "QNXpjov4uGk"
+
+STRATEGIES += [
+    {"id": "AMT-01", "channel": "Algo Trading Marathi", "video": AMT, "cites": [], "status": "coded", "market": "NIFTY options",
+     "name": "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its opening price buys that option, a 10% stop trailed point for point, out by 15:15",
+     "timeframes": ["1m"],
+     "summary": "A no-indicator NIFTY option-buying algo shown in Marathi: when the market opens the algo notes the premium of the first in-the-money call (NIFTY at 26,000: the 25,950 call) and put; whichever premium then rises 10% (Rs 100 to Rs 110) is bought, with a 10% stop that is trailed one point for every point the premium rises; both sides may trigger the same day; everything is closed by 15:15. His one-year test (48% winners, Rs 21,000 to Rs 64,000) is his claim, not checked.",
+     "rules": [
+         R("market", "Index", "E", "An option-buying strategy on NIFTY.", "opshan baaing ch stretajee osalee niphtee madhye aapan karatoyan", [(AMT, "00:01:52")]),
+         R("exit", "Close", "E", "An intraday strategy: the exit is at 15:15 at the latest.", "teen 15 chee ekjhit aahe mekjhimam intraade ch stretajee", [(AMT, "00:01:58")]),
+         R("strike", "Strike", "E", "The first in-the-money strike: NIFTY opening at 26,000 makes the 25,950 call the in-the-money one.", "26 haj laa theek aahe kolachaa in d manee van aahe", [(AMT, "00:03:14")]),
+         R("setup", "Opening price", "E", "When the market opens the algo notes that option's premium.", "jevhaa maarket opan hoeel tevhaa algo", [(AMT, "00:03:24")]),
+         R("entry", "10% momentum", "E", "It is bought only when the strike's premium shows a 10% move.", "10%chaa momentam aalaa tarach to baay honaar", [(AMT, "00:03:04")]),
+         R("entry", "Example", "E", "A Rs 100 premium becoming Rs 110 buys it.", "100 chee kinmat 110 hoeel tevhaa to baay honaar", [(AMT, "00:03:52")]),
+         R("stop", "Stop", "E", "Once bought, a 10% stop is placed.", "tyaalaa stopalos laaganaar 10%chaa", [(AMT, "00:04:06")]),
+         R("stop", "Trail", "E", "The stop trails: as the premium rises one point, the stop rises one point.", "esel trel kar maarket varatee jaaeel ek poeet t tumase ek pot", [(AMT, "00:04:18")]),
+         R("entry", "Both sides", "E", "The put side works the same way; if both premiums rise 10%, both can be bought.", "donhee opshan tumache baay hooo shakataat", [(AMT, "00:05:05")]),
+         R("size", "Size", "E", "He trades one lot.", "mee simpal ek lotane tred karatoy", [(AMT, "00:02:10")]),
+         R("strike", "Contract", "A", "At 9:16 IST, NIFTY's ATM strike from the recorder's NIFTY print; the call one strike (50 points) below it and the put one strike above, current weekly expiry."),
+         R("setup", "Opening price", "A", "The opening premium = the mid of the contract's first recorded minute of the day."),
+         R("entry", "Entry", "A", "A buy-stop at 110% of the opening premium, resting until 15:00; it fills at the recorded ask once the premium reaches it (at or above the trigger). One entry per side per day."),
+         R("exit", "Exit", "A", "Stop 10% of the trigger below it, raised after every recorded minute to the day's highest premium minus that same 10%; sold at the recorded bid; flat at 15:14 IST (the desk's NIFTY option close, a minute before his 15:15). Sized at 1% of equity at risk with the 10% stop, whole lots of 65, not his one lot."),
+     ],
+     "vague": [["the premium noted at the open", [AMT, "00:03:24"], "which price at the open (first trade, first minute's close) is not said", "the mid of the contract's first recorded minute"],
+               ["ek poeet t tumase ek pot", [AMT, "00:04:18"], "the trail is described in points, without saying whether it follows the last price or the high", "the highest recorded mid since the open, minute by minute"]],
+     "duplicateCheck": "Apna Trader's Bank Nifty momentum algo (APT-1: a 10% rise buys, an 8% trailed stop) is the same idea on Bank Nifty and is blocked for data; no premium-momentum book trades on the Premium paper desk"},
+]
+
+NOT_CODED += [
+    ("TPL-1", "Traders Paradise: option scalping on 15-minute levels (levels marked on 15 minutes, entries on 1 minute, target the next level)", "Traders Paradise Live", ["BxaxP9q67bI"], "incomplete",
+     "the support and resistance levels are marked by eye; the stop is 5-10 NIFTY points with no rule for the entry candle", None),
+    ("VOT-2", "Voice of Traders: a long call butterfly on the monthly expiry, plus open-interest and PCR reading in Spider software", "Voice of Traders by Spider Software", ["6oRHzaYwsVI"], "concept",
+     "a monthly spread with no exit rule, not intraday option buying", None),
+    ("DDN-2", "DD Nifty's 1-hour masterclass on Dhan Tamil: the same four conditions (Supertrend 10,3, RSI above 70, above R1, outside the upper Bollinger band), the Supertrend as the trailing stop on a candle close, the Rs 250 (~1% of NIFTY) premium, flat by 15:28", "Dhan Tamil (DD Nifty)", ["Fo1lk7t2G7w"], "duplicate",
+     "the same system as DDN-01 (it confirms DDN-01's close-below-Supertrend exit)", "DDN-01"),
+    ("MDT-1", "The Madras Trader: one live NIFTY trade (three rejections, a trendline break)", "The Madras Trader", ["RY4C9vhRvJI"], "concept", "one discretionary trade", None),
+    ("TTA-1", "Trading Tamil: NIFTY scalping on 1-hour zones, a 5-minute trendline and a spinning top, 15-20 points", "Trading Tamil - Azar", ["ltpoMxAY88s"], "incomplete",
+     "the zones and the trendline are drawn by eye and no stop is given", None),
+    ("SLT-1", "SRILAKSHMI Trading Academy: one SENSEX 83,000 call trade (75 points) and trading emotions", "SRILAKSHMI Trading Academy", ["AutcoBKLmY4"], "concept", "one trade and psychology", None),
+    ("SMV-1", "Stock Market Vidyalay: Bank Nifty triple-candlestick patterns (three white soldiers / three black crows) on 15 minutes", "Stock Market Vidyalay Odia", ["cVQ_LvEYEZI"], "incomplete",
+     "Odia speech with Hindi auto-captions, mostly garbled: no stop or exit can be read (and Bank Nifty)", None),
+    ("MTJ-1", "MTJ: the opening range (the first 15 minutes up to an hour), narrow and wide ranges, breakouts and failed-breakout traps", "MTJ", ["lZxWDU1IjAY"], "incomplete",
+     "the range's length is chosen by eye and no stop or target is given", None),
+    ("ZEB-1", "Zebu: wait until 9:30, then a candle closing above the 20 EMA with price above the pivot and above VWAP buys a call (below all three: a put); targets by the pivot levels; out by 9:45 (else trade at 13:30 or 14:30)", "Zebu", ["b_mEcAjFTtg"], "incomplete",
+     "no stop loss, no chart timeframe and no strike are given", None),
+    ("TMS-1", "TamilStock: 'Sniper theory' - the ATM premium's previous close, the next square number above it as the entry (64) and the next as the target (81)", "TamilStock", ["MAtM4xqLzS4"], "incomplete",
+     "no stop; the 'sniper point' average and the four divisions are members' content, not explained", None),
+    ("TGS-1", "Telugu Trader Shyam: the first 15-minute candle's range broken after 9:30, a ~50-point stop and 1:2", "Telugu Trader Shyam", ["yO2Ca7O5lVc"], "incomplete",
+     "Telugu speech with Hindi auto-captions, garbled: the entry and exit details cannot be read (the opening-range family trades on the desk as IM-02)", None),
+    ("KBT-1", "LearnTradingWith KB: a 'smart data' line and an EMA crossover on a 10-minute option chart, targets 10-15 points", "LearnTradingWith KB", ["4uKjtSMyGEU"], "incomplete",
+     "garbled captions: the data tool and the EMA lengths cannot be read", None),
+    ("DHT-1", "Dhan Tamil: SENSEX 3-minute pivot strategy - reversals at R2/R3 (puts) and S2/S3 (calls) when a consolidation breaks, stop beyond the last rejection, trendline breakouts at the R levels", "Dhan Tamil", ["FnkiYvqP7Go"], "blocked",
+     "SENSEX options are not recorded (and the consolidations and trendlines are judged by eye)", None),
+    ("ITT-1", "Inside Trader Telugu: Bank Nifty weekly review - gap up buys, gap down sells, the Fibonacci 50% zone, 1-minute entries at levels posted on Telegram", "Inside Trader Telugu", ["CMbfM6_Drag"], "concept",
+     "the levels come from his Telegram channel", None),
+    ("MFM-1", "marketfeed malayalam: the 5 EMA strategy (a candle not touching the 5 EMA; puts on 5 minutes, calls on 15 minutes, 1:3)", "marketfeed malayalam", ["LsYC5Mv7L0I"], "duplicate",
+     "Power of Stocks' 5 EMA alert candle, on the desk as YT-01 (the top-20 study)", "YT-01"),
+    ("MFT-1", "marketfeed telugu: can option buying make money? (time decay, SEBI's 90% losers)", "marketfeed telugu", ["-cQr0n2frFw"], "concept", "option-buying education", None),
+    ("MMI-1", "MAHA MARKET INSIGHT: a three-screen set-up (index, the strike with VWAP from futures, the option chain), 9:20-9:35 observe, 9:35-10:50 decide", "MAHA MARKET INSIGHT TAMIL", ["m8XOReXMLrI"], "concept",
+     "the stop, target and breakout level are left to the viewer", None),
+    ("MMI-2", "MAHA MARKET INSIGHT: option-buying basics (ATM or one strike OTM, a volume breakout closing on 15 minutes, strict stops)", "MAHA MARKET INSIGHT TAMIL", ["cXLwt6rI058"], "concept", "basics", None),
+    ("OPP-1", "Option Premium: a call butterfly around the budget day, held for two days", "Option Premium", ["KUPlZAYSBWw"], "concept", "a spread, not intraday option buying", None),
+    ("OTT-1", "OPTION TRICKY TRADE: how option buyers win (time decay, OTM vs ITM, one-sided markets)", "OPTION TRICKY TRADE", ["JiRCzqyy6Iw"], "concept", "option-buying education", None),
+    ("UPT-1", "Upsurge - Tamil: his own TradingView scalping indicator; Bank Nifty ATM put example, take 10-12%", "Upsurge - Tamil", ["CqtUmfWumiE"], "incomplete",
+     "the indicator's rules are not shown (a link to it)", None),
+    ("OPS-1", "Options Scalping (OI Pulse): 'Open = High' on Bank Nifty premiums - open equal to high on futures and several call strikes (puts: open = low), premium not down 50% and OI not up 50%, entry on momentum (a swing high broken with volume, RSI above 60), target the strike's open-high", "Options Scalping", ["b2yQB4jAhZU"], "blocked",
+     "Bank Nifty (its weekly options were discontinued and its chain is not recorded); the swing high and 'significant volume' are judged by eye", None),
+    ("ZBT-1", "Zebu Telugu: how to pick the right strike (ATM, ITM, OTM, strike steps)", "Zebu Telugu", ["nBnToK5eHgA"], "concept", "strike-selection basics", None),
+    ("ZBT-2", "Zebu Telugu: advance-decline, the day's range from India VIX (VIX / 15.87 = % of NIFTY) and CPR, with Zebu's own indicator", "Zebu Telugu", ["e5g8wlFKa4w"], "incomplete",
+     "no entry or stop rule; the indicator is not shown", None),
+    ("WTK-1", "Wavetraderkannada: one live NIFTY trade on a level breakdown, a 24-25 point target", "Wavetraderkannada", ["SPyE7CKOAN0"], "concept", "one discretionary trade", None),
+    ("BOB-1", "Bull Of Bengal: on a narrow-CPR day, a green trigger candle's breakout and a close above its high buys (bearish mirror), stop at its low, first target the next pivot level", "Bull Of Bengal", ["gHkdcSDmX9I"], "incomplete",
+     "how narrow a 'narrow CPR' must be is judged by eye, and part 1 (not in the list) holds the base rules", None),
+    ("SNM-1", "Study Nifty Malayalam: a weekly hedge - buy the ATM put, a one-step ITM put and NIFTY futures the day after expiry; exit at +5%, cut at -10%", "Study Nifty Malayalam", ["e7G3p7BQbPo"], "blocked",
+     "needs NIFTY futures prices (not recorded with the chain); positional, not intraday buying", None),
+    ("SHQ-1", "Sharique Samsudheen interviews Shijumon Antony: an option buyer's journey", "Sharique Samsudheen", ["0z6TyUASJqw"], "concept", "an interview: discretionary direction calls, no stated rules", None),
+]
+
+READ_NOTES = {
+    "VMK4uP_9ZX8": "not readable: English auto-captions of Tamil speech (fragments: a course offer, support turned resistance)",
+    "Wh3WdyhYL6A": "not readable: English auto-captions of Kannada speech (fragments: a bullish engulfing on expiry day)",
+    "CzeK0HENbDk": "not readable: English auto-captions of Tamil speech, garbled (a demand-zone live session)",
+    "wrsM2a54uCI": "not readable: English auto-captions of Tamil speech (fragments: supply and demand on 5/15/30 minutes)",
+    "0JaFtrp3nQw": "not readable: Hindi auto-captions of Gujarati speech, garbled (fragments: levels, ATM strikes)",
+}

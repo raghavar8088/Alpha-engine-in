@@ -798,6 +798,7 @@ YCI2_STRATEGIES = (
     ('ALG-01', "VWAP on the option charts: the ATM call and put fixed at 10:00; a 5-minute close above the premium's own VWAP buys, a close below exits; re-entries allowed", 'AlgoTest', ('NIFTY_OPT',)),
     ('RSN-01', "RSI (14) against its 20 EMA on NIFTY's 15-minute and 5-minute charts: both above, the signal candle's high broken buys a Rs 60-100 call on a 100-point strike (both below: a put); out when the 5-minute RSI crosses back, 30% once the 15-minute turns, done by 11:30", 'DeepakWadhwa.Official (Roshan)', ('NIFTY_OPT',)),
     ('LWM-01', "Magic pivot: daily Fibonacci pivots on NIFTY's 5-minute chart; a bullish engulfing at a support buys the ATM call, a bearish engulfing at a resistance the ATM put; stop at the candle's other end, target two levels away and at least 1:2", 'Learn With Mishan', ('NIFTY_OPT',)),
+    ('AMT-01', "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its opening price buys that option, a 10% stop trailed point for point, out by 15:15; both sides may trade", 'Algo Trading Marathi', ('NIFTY_OPT',)),
 )
 for _sid, _name, _ch, _mkts in YCI2_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YCI2, _name, _ch, *[(_m, "V0") for _m in _mkts]))

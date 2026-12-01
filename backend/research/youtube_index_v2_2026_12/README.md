@@ -60,3 +60,13 @@ safe), with no restart: each pass is a fresh `cycle.py` process, and the six acc
 `ledger.update_accounts` (what `main.py` does at start-up). Paper start: 2 Dec 2026 09:15 IST
 (`PREMIUM_YCI2_START` / `settings.YCI2_START_T`), flat, nothing back-filled. The box tree (`~/alpha-engine`) was not
 changed; a rebuild of the image from origin/main brings the same lines in.
+
+**Second reading pass and AMT-01 (1 Dec 2026, 23:20-23:47 IST).** The 35 picked videos no record had cited (mostly the
+regional-language set: Tamil, Telugu, Malayalam, Kannada, Marathi, Bengali, Gujarati, Odia auto-captions, read in their
+own script or Latin letters) were read: 97 of the 98 picks are now read (Vipul Bhojani's has no captions; five others'
+captions are English or Hindi auto-captions of another language and cannot be read - `iv_spec.READ_NOTES`). One more
+complete method: AMT-01 (Algo Trading Marathi, QNXpjov4uGk) - NIFTY's first in-the-money call and put noted at the
+open, a 10% rise buys, a 10% stop trailed point for point, out by 15:15. It passed the same look-ahead (134 cuts) and
+fill checks and was added to the running container by `docker cp` (research files first, one catalog row last, no
+restart; backup `~/backups/premium-paper-20261201T181513Z-amt`). The other 28 videos of the pass are listed in
+`iv_spec.NOT_CODED` (incomplete, concept, duplicate or blocked).

@@ -21,7 +21,7 @@ export type IvVideo = { id: string; title: string; uploaded: string; minutes: nu
 export type IvChannel = { pos: number; key: string; name: string; found: string; channelId: string; section: string;
   focus: string; earlier: string; uncertain: boolean; videos: IvVideo[]; coded: string[]; skipped: string };
 
-export const IV_META = {"built": "2026-12-01", "paperStart": "2026-12-02T03:45:00Z", "channels": 100, "channelsFound": 100, "channelsWithPicks": 85, "videos": 98, "read": 63, "captioned": 96, "coded": 6, "notCoded": 69, "blocked": 12, "duplicates": 17, "concept": 17, "incomplete": 23, "checked": 6, "capital": 1000000, "source": "youtube_index_v2", "module": "/prelive?index=v2", "chain": {"first": "2026-10-05", "last": "2026-11-30", "sessions": 38}, "sizing": "desk ledger.walk: Rs 10 lakh, 1% risk a trade, whole lots of 65, premium paid in full, at most 2 open", "costs": "recorded ask in, recorded bid out, NSE option charges, one tick of slippage per side"};
+export const IV_META = {"built": "2026-12-01", "paperStart": "2026-12-02T03:45:00Z", "channels": 100, "channelsFound": 100, "channelsWithPicks": 85, "videos": 98, "read": 97, "captioned": 96, "coded": 7, "notCoded": 97, "blocked": 15, "duplicates": 19, "concept": 29, "incomplete": 34, "checked": 7, "capital": 1000000, "source": "youtube_index_v2", "module": "/prelive?index=v2", "chain": {"first": "2026-10-05", "last": "2026-11-30", "sessions": 38}, "sizing": "desk ledger.walk: Rs 10 lakh, 1% risk a trade, whole lots of 65, premium paid in full, at most 2 open", "costs": "recorded ask in, recorded bid out, NSE option charges, one tick of slippage per side"};
 export const IV: IvStrategy[] = [
  {
   "id": "DDN-01",
@@ -1780,6 +1780,380 @@ export const IV: IvStrategy[] = [
    ]
   },
   "paperStart": "2026-12-02T03:45:00Z"
+ },
+ {
+  "id": "AMT-01",
+  "version": "v1",
+  "name": "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its opening price buys that option, a 10% stop trailed point for point, out by 15:15",
+  "full": "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its opening price buys that option, a 10% stop trailed point for point, out by 15:15; both sides may trade",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Algo Trading Marathi",
+  "market": "NIFTY options",
+  "video": "QNXpjov4uGk",
+  "title": "Nifty Option Buying Algo Trading Strategy | Algo Trading Marathi",
+  "uploaded": "2026-01-12",
+  "minutes": 9,
+  "summary": "A no-indicator NIFTY option-buying algo shown in Marathi: when the market opens the algo notes the premium of the first in-the-money call (NIFTY at 26,000: the 25,950 call) and put; whichever premium then rises 10% (Rs 100 to Rs 110) is bought, with a 10% stop that is trailed one point for every point the premium rises; both sides may trigger the same day; everything is closed by 15:15. His one-year test (48% winners, Rs 21,000 to Rs 64,000) is his claim, not checked.",
+  "timeframes": [
+   "1m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Index",
+    "tag": "E",
+    "text": "An option-buying strategy on NIFTY.",
+    "quote": "opshan baaing ch stretajee osalee niphtee madhye aapan karatoyan",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:01:52"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Close",
+    "tag": "E",
+    "text": "An intraday strategy: the exit is at 15:15 at the latest.",
+    "quote": "teen 15 chee ekjhit aahe mekjhimam intraade ch stretajee",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:01:58"
+     }
+    ]
+   },
+   {
+    "kind": "strike",
+    "label": "Strike",
+    "tag": "E",
+    "text": "The first in-the-money strike: NIFTY opening at 26,000 makes the 25,950 call the in-the-money one.",
+    "quote": "26 haj laa theek aahe kolachaa in d manee van aahe",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:03:14"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Opening price",
+    "tag": "E",
+    "text": "When the market opens the algo notes that option's premium.",
+    "quote": "jevhaa maarket opan hoeel tevhaa algo",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:03:24"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "10% momentum",
+    "tag": "E",
+    "text": "It is bought only when the strike's premium shows a 10% move.",
+    "quote": "10%chaa momentam aalaa tarach to baay honaar",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:03:04"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Example",
+    "tag": "E",
+    "text": "A Rs 100 premium becoming Rs 110 buys it.",
+    "quote": "100 chee kinmat 110 hoeel tevhaa to baay honaar",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:03:52"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "Once bought, a 10% stop is placed.",
+    "quote": "tyaalaa stopalos laaganaar 10%chaa",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:04:06"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Trail",
+    "tag": "E",
+    "text": "The stop trails: as the premium rises one point, the stop rises one point.",
+    "quote": "esel trel kar maarket varatee jaaeel ek poeet t tumase ek pot",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:04:18"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Both sides",
+    "tag": "E",
+    "text": "The put side works the same way; if both premiums rise 10%, both can be bought.",
+    "quote": "donhee opshan tumache baay hooo shakataat",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:05:05"
+     }
+    ]
+   },
+   {
+    "kind": "size",
+    "label": "Size",
+    "tag": "E",
+    "text": "He trades one lot.",
+    "quote": "mee simpal ek lotane tred karatoy",
+    "times": [
+     {
+      "v": "QNXpjov4uGk",
+      "t": "00:02:10"
+     }
+    ]
+   },
+   {
+    "kind": "strike",
+    "label": "Contract",
+    "tag": "A",
+    "text": "At 9:16 IST, NIFTY's ATM strike from the recorder's NIFTY print; the call one strike (50 points) below it and the put one strike above, current weekly expiry.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Opening price",
+    "tag": "A",
+    "text": "The opening premium = the mid of the contract's first recorded minute of the day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "A buy-stop at 110% of the opening premium, resting until 15:00; it fills at the recorded ask once the premium reaches it (at or above the trigger). One entry per side per day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Stop 10% of the trigger below it, raised after every recorded minute to the day's highest premium minus that same 10%; sold at the recorded bid; flat at 15:14 IST (the desk's NIFTY option close, a minute before his 15:15). Sized at 1% of equity at risk with the 10% stop, whole lots of 65, not his one lot.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the premium noted at the open",
+    "at": {
+     "v": "QNXpjov4uGk",
+     "t": "00:03:24"
+    },
+    "why": "which price at the open (first trade, first minute's close) is not said",
+    "coded": "the mid of the contract's first recorded minute"
+   },
+   {
+    "term": "ek poeet t tumase ek pot",
+    "at": {
+     "v": "QNXpjov4uGk",
+     "t": "00:04:18"
+    },
+    "why": "the trail is described in points, without saying whether it follows the last price or the high",
+    "coded": "the highest recorded mid since the open, minute by minute"
+   }
+  ],
+  "duplicateCheck": "Apna Trader's Bank Nifty momentum algo (APT-1: a 10% rise buys, an 8% trailed stop) is the same idea on Bank Nifty and is blocked for data; no premium-momentum book trades on the Premium paper desk",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 74,
+   "trades": 56,
+   "cuts": 134,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 56,
+   "wins": 24,
+   "win_rate": 42.9,
+   "net": 153588.19,
+   "return_pct": 15.359,
+   "profit_factor": 1.39,
+   "max_dd_pct": 8.47,
+   "days_traded": 37,
+   "green_days": 19,
+   "curve": [
+    [
+     "2026-10-05",
+     1002326.97
+    ],
+    [
+     "2026-10-06",
+     992060.72
+    ],
+    [
+     "2026-10-07",
+     978526.08
+    ],
+    [
+     "2026-10-08",
+     954358.86
+    ],
+    [
+     "2026-10-09",
+     951241.49
+    ],
+    [
+     "2026-10-12",
+     978644.41
+    ],
+    [
+     "2026-10-13",
+     954684.06
+    ],
+    [
+     "2026-10-14",
+     917437.45
+    ],
+    [
+     "2026-10-15",
+     919597.15
+    ],
+    [
+     "2026-10-16",
+     946370.85
+    ],
+    [
+     "2026-10-19",
+     1035336.49
+    ],
+    [
+     "2026-10-21",
+     1035722.73
+    ],
+    [
+     "2026-10-22",
+     1028630.39
+    ],
+    [
+     "2026-10-23",
+     1009967.89
+    ],
+    [
+     "2026-10-26",
+     1069543.66
+    ],
+    [
+     "2026-10-27",
+     1032257.57
+    ],
+    [
+     "2026-10-28",
+     1012147.35
+    ],
+    [
+     "2026-10-29",
+     1013446.32
+    ],
+    [
+     "2026-10-30",
+     1000557.71
+    ],
+    [
+     "2026-11-02",
+     994958.5
+    ],
+    [
+     "2026-11-03",
+     1087989.75
+    ],
+    [
+     "2026-11-04",
+     1135912.25
+    ],
+    [
+     "2026-11-05",
+     1116457.23
+    ],
+    [
+     "2026-11-06",
+     1118525.19
+    ],
+    [
+     "2026-11-09",
+     1141362.31
+    ],
+    [
+     "2026-11-11",
+     1136866.14
+    ],
+    [
+     "2026-11-12",
+     1157432.03
+    ],
+    [
+     "2026-11-13",
+     1142219.76
+    ],
+    [
+     "2026-11-16",
+     1113207.84
+    ],
+    [
+     "2026-11-17",
+     1129010.93
+    ],
+    [
+     "2026-11-18",
+     1129405.72
+    ],
+    [
+     "2026-11-19",
+     1099445.38
+    ],
+    [
+     "2026-11-20",
+     1129327.21
+    ],
+    [
+     "2026-11-25",
+     1138036.37
+    ],
+    [
+     "2026-11-26",
+     1141141.6
+    ],
+    [
+     "2026-11-27",
+     1125431.7
+    ],
+    [
+     "2026-11-30",
+     1153588.19
+    ]
+   ]
+  },
+  "paperStart": "2026-12-02T03:45:00Z"
  }
 ];
 export const IV_NOT: IvNotCoded[] = [
@@ -2758,6 +3132,398 @@ export const IV_NOT: IvNotCoded[] = [
   "status": "duplicate",
   "reason": "read by the Booming Bulls study as a money-management concept",
   "duplicateOf": null
+ },
+ {
+  "id": "TPL-1",
+  "name": "Traders Paradise: option scalping on 15-minute levels (levels marked on 15 minutes, entries on 1 minute, target the next level)",
+  "channel": "Traders Paradise Live",
+  "videos": [
+   {
+    "v": "BxaxP9q67bI",
+    "title": "Option Scalping Strategy | Complete Guide for Option Scalping"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the support and resistance levels are marked by eye; the stop is 5-10 NIFTY points with no rule for the entry candle",
+  "duplicateOf": null
+ },
+ {
+  "id": "VOT-2",
+  "name": "Voice of Traders: a long call butterfly on the monthly expiry, plus open-interest and PCR reading in Spider software",
+  "channel": "Voice of Traders by Spider Software",
+  "videos": [
+   {
+    "v": "6oRHzaYwsVI",
+    "title": "OPTIONS BUYING STRATEGY | COMPLETE TUTORIAL | SPIDER SOFTWARE HINDI"
+   }
+  ],
+  "status": "concept",
+  "reason": "a monthly spread with no exit rule, not intraday option buying",
+  "duplicateOf": null
+ },
+ {
+  "id": "DDN-2",
+  "name": "DD Nifty's 1-hour masterclass on Dhan Tamil: the same four conditions (Supertrend 10,3, RSI above 70, above R1, outside the upper Bollinger band), the Supertrend as the trailing stop on a candle close, the Rs 250 (~1% of NIFTY) premium, flat by 15:28",
+  "channel": "Dhan Tamil (DD Nifty)",
+  "videos": [
+   {
+    "v": "Fo1lk7t2G7w",
+    "title": "FREE 1Hr Option Buying Masterclass தமிழில் ! | DD Nifty REVEALED His Strategy 🤯"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the same system as DDN-01 (it confirms DDN-01's close-below-Supertrend exit)",
+  "duplicateOf": "DDN-01"
+ },
+ {
+  "id": "MDT-1",
+  "name": "The Madras Trader: one live NIFTY trade (three rejections, a trendline break)",
+  "channel": "The Madras Trader",
+  "videos": [
+   {
+    "v": "RY4C9vhRvJI",
+    "title": "Nifty Price Action Strategy |  Profit of 7500"
+   }
+  ],
+  "status": "concept",
+  "reason": "one discretionary trade",
+  "duplicateOf": null
+ },
+ {
+  "id": "TTA-1",
+  "name": "Trading Tamil: NIFTY scalping on 1-hour zones, a 5-minute trendline and a spinning top, 15-20 points",
+  "channel": "Trading Tamil - Azar",
+  "videos": [
+   {
+    "v": "ltpoMxAY88s",
+    "title": "Nifty 50 Scalping Strategy using Trendline |spinning Top Trick! | Simple Technical Analysis in Tamil"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the zones and the trendline are drawn by eye and no stop is given",
+  "duplicateOf": null
+ },
+ {
+  "id": "SLT-1",
+  "name": "SRILAKSHMI Trading Academy: one SENSEX 83,000 call trade (75 points) and trading emotions",
+  "channel": "SRILAKSHMI Trading Academy",
+  "videos": [
+   {
+    "v": "AutcoBKLmY4",
+    "title": "Options Trading Money Making Strategy in Kannada | 75 Points Profit Proof | Best Entry & Stop Loss"
+   }
+  ],
+  "status": "concept",
+  "reason": "one trade and psychology",
+  "duplicateOf": null
+ },
+ {
+  "id": "SMV-1",
+  "name": "Stock Market Vidyalay: Bank Nifty triple-candlestick patterns (three white soldiers / three black crows) on 15 minutes",
+  "channel": "Stock Market Vidyalay Odia",
+  "videos": [
+   {
+    "v": "cVQ_LvEYEZI",
+    "title": "Banknifty Option Buying Strategy In Odia - Option Trading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "Odia speech with Hindi auto-captions, mostly garbled: no stop or exit can be read (and Bank Nifty)",
+  "duplicateOf": null
+ },
+ {
+  "id": "MTJ-1",
+  "name": "MTJ: the opening range (the first 15 minutes up to an hour), narrow and wide ranges, breakouts and failed-breakout traps",
+  "channel": "MTJ",
+  "videos": [
+   {
+    "v": "lZxWDU1IjAY",
+    "title": "Secret of Opening range in nifty and Bank nifty"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the range's length is chosen by eye and no stop or target is given",
+  "duplicateOf": null
+ },
+ {
+  "id": "ZEB-1",
+  "name": "Zebu: wait until 9:30, then a candle closing above the 20 EMA with price above the pivot and above VWAP buys a call (below all three: a put); targets by the pivot levels; out by 9:45 (else trade at 13:30 or 14:30)",
+  "channel": "Zebu",
+  "videos": [
+   {
+    "v": "b_mEcAjFTtg",
+    "title": "9:15 to 9:30 Trade எப்படி Work ஆகும்? | 1 VWAP Rule & Pivot Point Option Buying Setup in Tamil"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop loss, no chart timeframe and no strike are given",
+  "duplicateOf": null
+ },
+ {
+  "id": "TMS-1",
+  "name": "TamilStock: 'Sniper theory' - the ATM premium's previous close, the next square number above it as the entry (64) and the next as the target (81)",
+  "channel": "TamilStock",
+  "videos": [
+   {
+    "v": "MAtM4xqLzS4",
+    "title": "Nifty Option Trading | SNiper Theory Entry Exit & Stoploss | Maths Based Option Trading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop; the 'sniper point' average and the four divisions are members' content, not explained",
+  "duplicateOf": null
+ },
+ {
+  "id": "TGS-1",
+  "name": "Telugu Trader Shyam: the first 15-minute candle's range broken after 9:30, a ~50-point stop and 1:2",
+  "channel": "Telugu Trader Shyam",
+  "videos": [
+   {
+    "v": "yO2Ca7O5lVc",
+    "title": "BEST Options Buying Strategy | No Indicators | Low Risk | Bank Nifty & Nifty | #telugutradershyam"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "Telugu speech with Hindi auto-captions, garbled: the entry and exit details cannot be read (the opening-range family trades on the desk as IM-02)",
+  "duplicateOf": null
+ },
+ {
+  "id": "KBT-1",
+  "name": "LearnTradingWith KB: a 'smart data' line and an EMA crossover on a 10-minute option chart, targets 10-15 points",
+  "channel": "LearnTradingWith KB",
+  "videos": [
+   {
+    "v": "4uKjtSMyGEU",
+    "title": "No loss Intraday option trading strategy for option buyers using smart data and EMA."
+   }
+  ],
+  "status": "incomplete",
+  "reason": "garbled captions: the data tool and the EMA lengths cannot be read",
+  "duplicateOf": null
+ },
+ {
+  "id": "DHT-1",
+  "name": "Dhan Tamil: SENSEX 3-minute pivot strategy - reversals at R2/R3 (puts) and S2/S3 (calls) when a consolidation breaks, stop beyond the last rejection, trendline breakouts at the R levels",
+  "channel": "Dhan Tamil",
+  "videos": [
+   {
+    "v": "FnkiYvqP7Go",
+    "title": "Sensex 3min Option Buying Pivot strategy எப்படி பயன்படுத்த வேண்டும் ? முழு விளக்கம் தமிழில்​"
+   }
+  ],
+  "status": "blocked",
+  "reason": "SENSEX options are not recorded (and the consolidations and trendlines are judged by eye)",
+  "duplicateOf": null
+ },
+ {
+  "id": "ITT-1",
+  "name": "Inside Trader Telugu: Bank Nifty weekly review - gap up buys, gap down sells, the Fibonacci 50% zone, 1-minute entries at levels posted on Telegram",
+  "channel": "Inside Trader Telugu",
+  "videos": [
+   {
+    "v": "CMbfM6_Drag",
+    "title": "BankNifty Weekly Analysis | Trap Strategy in Telugu"
+   }
+  ],
+  "status": "concept",
+  "reason": "the levels come from his Telegram channel",
+  "duplicateOf": null
+ },
+ {
+  "id": "MFM-1",
+  "name": "marketfeed malayalam: the 5 EMA strategy (a candle not touching the 5 EMA; puts on 5 minutes, calls on 15 minutes, 1:3)",
+  "channel": "marketfeed malayalam",
+  "videos": [
+   {
+    "v": "LsYC5Mv7L0I",
+    "title": "ക്യാപ്പിറ്റൽ കുറവാണോ? ഇനി ഓപ്ഷൻ വാങ്ങിയും കാശുണ്ടാക്കാം | Option Buying Strategy Malayalam Video"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "Power of Stocks' 5 EMA alert candle, on the desk as YT-01 (the top-20 study)",
+  "duplicateOf": "YT-01"
+ },
+ {
+  "id": "MFT-1",
+  "name": "marketfeed telugu: can option buying make money? (time decay, SEBI's 90% losers)",
+  "channel": "marketfeed telugu",
+  "videos": [
+   {
+    "v": "-cQr0n2frFw",
+    "title": "Option Buying చేసి డబ్బులు సంపాదించగలమా? Most People Ignore this | marketfeed telugu"
+   }
+  ],
+  "status": "concept",
+  "reason": "option-buying education",
+  "duplicateOf": null
+ },
+ {
+  "id": "MMI-1",
+  "name": "MAHA MARKET INSIGHT: a three-screen set-up (index, the strike with VWAP from futures, the option chain), 9:20-9:35 observe, 9:35-10:50 decide",
+  "channel": "MAHA MARKET INSIGHT TAMIL",
+  "videos": [
+   {
+    "v": "m8XOReXMLrI",
+    "title": "🔥 Pro Options Buying Setup Tamil | 99% Retailers Miss பண்ணுற Secrets Revealed!"
+   }
+  ],
+  "status": "concept",
+  "reason": "the stop, target and breakout level are left to the viewer",
+  "duplicateOf": null
+ },
+ {
+  "id": "MMI-2",
+  "name": "MAHA MARKET INSIGHT: option-buying basics (ATM or one strike OTM, a volume breakout closing on 15 minutes, strict stops)",
+  "channel": "MAHA MARKET INSIGHT TAMIL",
+  "videos": [
+   {
+    "v": "cXLwt6rI058",
+    "title": "“How to Buy Options Like a Pro | Full  Option Trading Class in Tamil | Step-by-Step Explained”"
+   }
+  ],
+  "status": "concept",
+  "reason": "basics",
+  "duplicateOf": null
+ },
+ {
+  "id": "OPP-1",
+  "name": "Option Premium: a call butterfly around the budget day, held for two days",
+  "channel": "Option Premium",
+  "videos": [
+   {
+    "v": "KUPlZAYSBWw",
+    "title": "LIVE Day Trading Option Strategy Example - Reduce Risk Now"
+   }
+  ],
+  "status": "concept",
+  "reason": "a spread, not intraday option buying",
+  "duplicateOf": null
+ },
+ {
+  "id": "OTT-1",
+  "name": "OPTION TRICKY TRADE: how option buyers win (time decay, OTM vs ITM, one-sided markets)",
+  "channel": "OPTION TRICKY TRADE",
+  "videos": [
+   {
+    "v": "JiRCzqyy6Iw",
+    "title": "OPTION BUYER வெற்றி பெறுவது எப்படி..?|#optionbuyingstrategy  #optiontrickytrade #optionbuyer #option"
+   }
+  ],
+  "status": "concept",
+  "reason": "option-buying education",
+  "duplicateOf": null
+ },
+ {
+  "id": "UPT-1",
+  "name": "Upsurge - Tamil: his own TradingView scalping indicator; Bank Nifty ATM put example, take 10-12%",
+  "channel": "Upsurge - Tamil",
+  "videos": [
+   {
+    "v": "CqtUmfWumiE",
+    "title": "I Create The BEST Option Buying Indicator on TradingView [MUST-HAVE for All Scalpers]"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the indicator's rules are not shown (a link to it)",
+  "duplicateOf": null
+ },
+ {
+  "id": "OPS-1",
+  "name": "Options Scalping (OI Pulse): 'Open = High' on Bank Nifty premiums - open equal to high on futures and several call strikes (puts: open = low), premium not down 50% and OI not up 50%, entry on momentum (a swing high broken with volume, RSI above 60), target the strike's open-high",
+  "channel": "Options Scalping",
+  "videos": [
+   {
+    "v": "b2yQB4jAhZU",
+    "title": "Open & High Banknifty Strategy || Options Trading Strategy ||Hindi||"
+   }
+  ],
+  "status": "blocked",
+  "reason": "Bank Nifty (its weekly options were discontinued and its chain is not recorded); the swing high and 'significant volume' are judged by eye",
+  "duplicateOf": null
+ },
+ {
+  "id": "ZBT-1",
+  "name": "Zebu Telugu: how to pick the right strike (ATM, ITM, OTM, strike steps)",
+  "channel": "Zebu Telugu",
+  "videos": [
+   {
+    "v": "nBnToK5eHgA",
+    "title": "Options Trading లో Right Strike Price ఎలా Select చేయాలి? | Trading Strategy Telugu"
+   }
+  ],
+  "status": "concept",
+  "reason": "strike-selection basics",
+  "duplicateOf": null
+ },
+ {
+  "id": "ZBT-2",
+  "name": "Zebu Telugu: advance-decline, the day's range from India VIX (VIX / 15.87 = % of NIFTY) and CPR, with Zebu's own indicator",
+  "channel": "Zebu Telugu",
+  "videos": [
+   {
+    "v": "e5g8wlFKa4w",
+    "title": "Option Buying Complete Guide in Telugu | Advance Decline, India VIX & CPR Setup | Zebu Telugu"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no entry or stop rule; the indicator is not shown",
+  "duplicateOf": null
+ },
+ {
+  "id": "WTK-1",
+  "name": "Wavetraderkannada: one live NIFTY trade on a level breakdown, a 24-25 point target",
+  "channel": "Wavetraderkannada",
+  "videos": [
+   {
+    "v": "SPyE7CKOAN0",
+    "title": "Option Buying in Nifty sideways Market | Live Trade | Trading Kannada | Wavetraderkannada"
+   }
+  ],
+  "status": "concept",
+  "reason": "one discretionary trade",
+  "duplicateOf": null
+ },
+ {
+  "id": "BOB-1",
+  "name": "Bull Of Bengal: on a narrow-CPR day, a green trigger candle's breakout and a close above its high buys (bearish mirror), stop at its low, first target the next pivot level",
+  "channel": "Bull Of Bengal",
+  "videos": [
+   {
+    "v": "gHkdcSDmX9I",
+    "title": "Option Buying কীভাবে করবো?🔥Best Intraday Trading Strategy Bangla | Stock Market | Bull Of Bengal"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "how narrow a 'narrow CPR' must be is judged by eye, and part 1 (not in the list) holds the base rules",
+  "duplicateOf": null
+ },
+ {
+  "id": "SNM-1",
+  "name": "Study Nifty Malayalam: a weekly hedge - buy the ATM put, a one-step ITM put and NIFTY futures the day after expiry; exit at +5%, cut at -10%",
+  "channel": "Study Nifty Malayalam",
+  "videos": [
+   {
+    "v": "e7G3p7BQbPo",
+    "title": "Option Trading Strategy  Beginners Must Watch | മലയാളം | Study Nifty Malayalam"
+   }
+  ],
+  "status": "blocked",
+  "reason": "needs NIFTY futures prices (not recorded with the chain); positional, not intraday buying",
+  "duplicateOf": null
+ },
+ {
+  "id": "SHQ-1",
+  "name": "Sharique Samsudheen interviews Shijumon Antony: an option buyer's journey",
+  "channel": "Sharique Samsudheen",
+  "videos": [
+   {
+    "v": "0z6TyUASJqw",
+    "title": "ഇടുക്കിയിൽ നിന്ന് കോടികൾ അമ്മാനമാടുന്ന ട്രേഡർ 🚀Option Buying Journey & Strategies - Shijumon Antony"
+   }
+  ],
+  "status": "concept",
+  "reason": "an interview: discretionary direction calls, no stated rules",
+  "duplicateOf": null
  }
 ];
 export const IV_CHANNELS: IvChannel[] = [
@@ -2875,7 +3641,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-07-24",
     "minutes": 66,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "DDN-2: already read / on the desk",
     "why": "DD Nifty's own system in full (Dhan Tamil's 1-hour masterclass); The Simple Trade's uploads are option selling and indicator explainers"
    }
   ],
@@ -3456,7 +4222,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2020-12-26",
     "minutes": 46,
     "captions": "YouTube auto-captions (hi-orig)",
-    "what": "captions saved, not read yet",
+    "what": "VOT-2: no testable rule",
     "why": "'Options buying strategy, complete tutorial' (Spider Software)"
    }
   ],
@@ -3480,7 +4246,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2023-06-29",
     "minutes": 17,
     "captions": "YouTube auto-captions (hi-orig)",
-    "what": "captions saved, not read yet",
+    "what": "TPL-1: rules incomplete (kept inactive)",
     "why": "the owner's pointer: an option-buying lesson (complete option scalping guide)"
    }
   ],
@@ -3972,7 +4738,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2020-03-30",
     "minutes": 12,
     "captions": "YouTube auto-captions (en-orig)",
-    "what": "captions saved, not read yet",
+    "what": "MDT-1: no testable rule",
     "why": "'Nifty price action strategy' (his trade breakdowns are results, this one states the method)"
    }
   ],
@@ -3996,7 +4762,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2022-03-18",
     "minutes": 16,
     "captions": "YouTube auto-captions (en-orig)",
-    "what": "captions saved, not read yet",
+    "what": "not readable: English auto-captions of Tamil speech (fragments: a course offer, support turned resistance)",
     "why": "the owner's pointer: an introduction to option buying (Tamil)"
    }
   ],
@@ -4048,7 +4814,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2023-05-19",
     "minutes": 17,
     "captions": "YouTube auto-captions (hi-orig)",
-    "what": "captions saved, not read yet",
+    "what": "TGS-1: rules incomplete (kept inactive)",
     "why": "the owner's pointer: his options-buying strategy for Bank Nifty and Nifty, no indicators"
    }
   ],
@@ -4072,7 +4838,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2025-11-01",
     "minutes": 13,
     "captions": "YouTube auto-captions (te-orig)",
-    "what": "captions saved, not read yet",
+    "what": "ITT-1: no testable rule",
     "why": "the owner's pointer: the Bank Nifty trap strategy"
    }
   ],
@@ -4096,7 +4862,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2024-05-10",
     "minutes": 11,
     "captions": "YouTube auto-captions (ml-orig)",
-    "what": "captions saved, not read yet",
+    "what": "MFM-1: already read / on the desk",
     "why": "the owner's pointer: option buying with low capital (Malayalam)"
    }
   ],
@@ -4120,7 +4886,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-02-15",
     "minutes": 17,
     "captions": "YouTube auto-captions (en)",
-    "what": "captions saved, not read yet",
+    "what": "MFT-1: no testable rule",
     "why": "the owner's pointer: can option buying make money, what most people ignore"
    }
   ],
@@ -4144,7 +4910,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2024-02-17",
     "minutes": 20,
     "captions": "YouTube auto-captions (ml-orig)",
-    "what": "captions saved, not read yet",
+    "what": "MTJ-1: rules incomplete (kept inactive)",
     "why": "the owner's pointer (a NIFTY option-buying session): the opening range in Nifty and Bank Nifty"
    }
   ],
@@ -4168,7 +4934,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2023-10-30",
     "minutes": 12,
     "captions": "YouTube auto-captions (en-orig)",
-    "what": "captions saved, not read yet",
+    "what": "not readable: English auto-captions of Kannada speech (fragments: a bullish engulfing on expiry day)",
     "why": "the owner's pointer: NIFTY expiry option-buying strategy (Kannada)"
    }
   ],
@@ -4192,7 +4958,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2025-10-04",
     "minutes": 14,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "DHT-1: needs data the desk lacks",
     "why": "the owner's pointer: the Sensex 3-minute option-buying pivot strategy"
    }
   ],
@@ -4216,7 +4982,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2025-10-22",
     "minutes": 6,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "MMI-2: no testable rule",
     "why": "the owner's pointer: a full option-buying class with entry and exit"
    },
    {
@@ -4225,7 +4991,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2025-12-13",
     "minutes": 11,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "MMI-1: no testable rule",
     "why": "'Pro options buying setup' (the same channel's setup video)"
    }
   ],
@@ -4249,7 +5015,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2022-12-14",
     "minutes": 69,
     "captions": "YouTube auto-captions (en-orig)",
-    "what": "captions saved, not read yet",
+    "what": "not readable: English auto-captions of Tamil speech, garbled (a demand-zone live session)",
     "why": "the owner's pointer: demand zones and the best entry point"
    }
   ],
@@ -4273,7 +5039,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2022-05-17",
     "minutes": 74,
     "captions": "YouTube auto-captions (en)",
-    "what": "captions saved, not read yet",
+    "what": "SHQ-1: no testable rule",
     "why": "the owner's pointer: an interview with a NIFTY / Bank Nifty trader (Malayalam)"
    }
   ],
@@ -4297,7 +5063,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-08-14",
     "minutes": 19,
     "captions": "YouTube auto-captions (te-orig)",
-    "what": "captions saved, not read yet",
+    "what": "ZBT-1: no testable rule",
     "why": "the owner's pointer: how to select the right strike price"
    },
    {
@@ -4306,7 +5072,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-11-12",
     "minutes": 10,
     "captions": "YouTube auto-captions (te-orig)",
-    "what": "captions saved, not read yet",
+    "what": "ZBT-2: rules incomplete (kept inactive)",
     "why": "the advance-decline, India VIX and CPR option-buying guide (picked by list E on 15 Nov, never read)"
    }
   ],
@@ -4344,7 +5110,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-08-16",
     "minutes": 11,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "UPT-1: rules incomplete (kept inactive)",
     "why": "the owner's pointer: the option-scalping indicator framework"
    }
   ],
@@ -4368,7 +5134,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-01-29",
     "minutes": 15,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "OPP-1: no testable rule",
     "why": "a live day-trading option strategy example (the channel has 6 uploads)"
    }
   ],
@@ -4392,7 +5158,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2024-05-25",
     "minutes": 26,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "OTT-1: no testable rule",
     "why": "how to become a successful option buyer (Tamil)"
    }
   ],
@@ -4416,7 +5182,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2025-10-08",
     "minutes": 19,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "TMS-1: rules incomplete (kept inactive)",
     "why": "'Sniper theory': entry, exit and stop-loss for Nifty options"
    }
   ],
@@ -4440,7 +5206,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2025-04-05",
     "minutes": 7,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "TTA-1: rules incomplete (kept inactive)",
     "why": "a Nifty 50 scalping strategy with a trendline (the channel match is unconfirmed)"
    }
   ],
@@ -4478,7 +5244,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2022-03-26",
     "minutes": 59,
     "captions": "YouTube auto-captions (en-orig)",
-    "what": "captions saved, not read yet",
+    "what": "OPS-1: needs data the desk lacks",
     "why": "'Open & High' Bank Nifty options strategy (his trending-OI video was read as OS-01)"
    }
   ],
@@ -4502,7 +5268,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2023-09-03",
     "minutes": 12,
     "captions": "YouTube auto-captions (hi-orig)",
-    "what": "captions saved, not read yet",
+    "what": "SMV-1: rules incomplete (kept inactive)",
     "why": "the owner's pointer: Bank Nifty option-buying strategy (Odia)"
    }
   ],
@@ -4526,11 +5292,13 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-01-12",
     "minutes": 9,
     "captions": "YouTube auto-captions (mr-orig)",
-    "what": "captions saved, not read yet",
+    "what": "AMT-01: coded, paper trading",
     "why": "the owner's pointer: a systematic NIFTY option-buying algo strategy"
    }
   ],
-  "coded": [],
+  "coded": [
+   "AMT-01"
+  ],
   "skipped": ""
  },
  {
@@ -4550,7 +5318,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2025-10-23",
     "minutes": 35,
     "captions": "YouTube auto-captions (bn-orig)",
-    "what": "captions saved, not read yet",
+    "what": "BOB-1: rules incomplete (kept inactive)",
     "why": "the owner's pointer: intraday option buying (Bengali)"
    }
   ],
@@ -4574,7 +5342,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2022-12-30",
     "minutes": 29,
     "captions": "YouTube auto-captions (hi-orig)",
-    "what": "captions saved, not read yet",
+    "what": "not readable: Hindi auto-captions of Gujarati speech, garbled (fragments: levels, ATM strikes)",
     "why": "the owner's pointer: entry and exit in options buying (Gujarati)"
    }
   ],
@@ -4622,7 +5390,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2024-07-04",
     "minutes": 6,
     "captions": "YouTube auto-captions (kn-orig)",
-    "what": "captions saved, not read yet",
+    "what": "WTK-1: no testable rule",
     "why": "option buying in a sideways Nifty, live trade (Kannada)"
    }
   ],
@@ -4646,7 +5414,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2025-12-12",
     "minutes": 23,
     "captions": "YouTube auto-captions (ml-orig)",
-    "what": "captions saved, not read yet",
+    "what": "SNM-1: needs data the desk lacks",
     "why": "the owner's pointer: an option trading strategy for beginners (Malayalam)"
    }
   ],
@@ -5078,7 +5846,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-09-01",
     "minutes": 23,
     "captions": "YouTube auto-captions (en-orig)",
-    "what": "captions saved, not read yet",
+    "what": "not readable: English auto-captions of Tamil speech (fragments: supply and demand on 5/15/30 minutes)",
     "why": "the owner's pointer: option-buying rules (no entry, no trade)"
    },
    {
@@ -5087,7 +5855,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-05-30",
     "minutes": 23,
     "captions": "YouTube auto-captions (ta-orig)",
-    "what": "captions saved, not read yet",
+    "what": "ZEB-1: rules incomplete (kept inactive)",
     "why": "the 9:15-9:30 trade with one VWAP rule and a pivot-point option-buying setup"
    }
   ],
@@ -5111,7 +5879,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2021-08-21",
     "minutes": 20,
     "captions": "YouTube auto-captions (hi-orig)",
-    "what": "captions saved, not read yet",
+    "what": "KBT-1: rules incomplete (kept inactive)",
     "why": "the owner's pointer: intraday option buying with smart (option-chain) data and an EMA"
    }
   ],
@@ -5135,7 +5903,7 @@ export const IV_CHANNELS: IvChannel[] = [
     "uploaded": "2026-02-25",
     "minutes": 4,
     "captions": "YouTube auto-captions (kn-orig)",
-    "what": "captions saved, not read yet",
+    "what": "SLT-1: no testable rule",
     "why": "the owner's pointer: an option-trading money-making strategy, best entry and stop loss (Kannada)"
    }
   ],

@@ -80,6 +80,9 @@ _NEW = [
     _r("LWM-01", "Magic pivot: daily Fibonacci pivots on NIFTY's 5-minute chart; a bullish engulfing at a support buys "
        "the ATM call, a bearish engulfing at a resistance the ATM put; stop at the candle's other end, target two "
        "levels away and at least 1:2", OP.lwm01, OP.lwm01_x, NIFTY, (1,), L3, "Learn With Mishan", "LwcSxhBwhNs"),
+    _r("AMT-01", "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its "
+       "opening price buys that option, a 10% stop trailed point for point, out by 15:15; both sides may trade",
+       OP.amt01, OP.amt01_x, NIFTY, (1,), L3, "Algo Trading Marathi", "QNXpjov4uGk"),
 ]
 NEW = [r.sid for r in _NEW]
 VIDEO = {r.sid: r.video for r in _NEW}
