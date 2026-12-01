@@ -414,7 +414,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
           )}
           <ScrollBox className="ps-scroll">
             <table className="ps-table sg-table">
-              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th><th>Win rate</th><th>P&amp;L</th><th title="One box per day this strategy closed a trade on this market, oldest first (the newest 12): green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title="Net P&L divided by the trading days">Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}<th>Open</th></tr></thead>
+              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th><th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title="Net P&L divided by the trading days">Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}<th title="One box per day this strategy closed a trade on this market, oldest first (the newest 12): green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th>Open</th></tr></thead>
               <tbody>
                 {shown.map(({ acct, id, b }) => {
                   const key = `${id}|${b.mkt}`;
@@ -441,8 +441,6 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
                       <td>{b.closed + b.open}{b.skipped ? <div className="pd-sub">{b.skipped} not sized</div> : null}</td>
                       <td>{b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—"}</td>
                       <td className={tone(b.pnl)}>{b.trades ? inr(b.pnl) : "—"}</td>
-                      {/* this market's trades of the strategy, by their session date */}
-                      <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} />
                       {(() => {
                         // this book alone: its market's calendar from its own start; capital is the account's
                         const cap = acct?.capital || null;
@@ -459,6 +457,8 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen }: {
                           {lev && <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(rupeesTimesShown(f.avgRs, lev.x))}</td>}
                         </>);
                       })()}
+                      {/* this market's trades of the strategy, by their session date */}
+                      <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} />
                       <td>{b.open || "—"}</td>
                     </tr>
                   );

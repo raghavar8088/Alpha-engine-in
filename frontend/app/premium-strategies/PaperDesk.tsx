@@ -328,7 +328,7 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
         <ScrollBox className="ps-scroll">
           <table className="ps-table pd-table">
             <thead>
-              <tr><RiskRankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="One box per day this strategy closed a trade, oldest first (the newest 12): green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
+              <tr><RiskRankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th><th title="One box per day this strategy closed a trade, oldest first (the newest 12): green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
             </thead>
             <tbody>
               {ranked.flatMap((a) => {
@@ -352,7 +352,6 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
                     <td>{a.capital ? rupees(a.capital) : "N/A"}</td>
                     <td>{rupees(a.equity)}</td>
                     <td className={tone(pnl)}>{inr(pnl)}</td>
-                    <DayCells id={a.id} stamp={a.updated_at} mkt={null} />
                     <td className={`ps-strong ${tone(a.return_pct)}`}>{a.capital ? pct(a.return_pct) : "N/A"}</td>
                     {(() => {
                       // every market of the account, each from its own start; a day counts once if any traded
@@ -364,6 +363,7 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
                         <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
                       </>);
                     })()}
+                    <DayCells id={a.id} stamp={a.updated_at} mkt={null} />
                     <td className={tone(a.today_pnl)}>{a.today_pnl ? inr(a.today_pnl) : "—"}</td>
                     <td>{a.closed + a.open}</td>
                     <td>{a.win_rate == null ? "—" : `${a.win_rate.toFixed(1)}%`}</td>
