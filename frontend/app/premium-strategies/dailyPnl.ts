@@ -7,7 +7,17 @@
 // to the account's realised P&L exactly. Open positions are not in any day; they are reported beside it. A skipped
 // signal is not a trade.
 
-export type DbdTrade = { date: string; pnl?: number | null; open?: boolean; skip?: string | null; mkt?: string; sealed?: boolean };
+export type DbdTrade = {
+  date: string; pnl?: number | null; open?: boolean; skip?: string | null; mkt?: string; sealed?: boolean;
+  // shown in the trade history (View all details)
+  id?: string; sym?: string; side?: number; qty?: number | null; entry?: number | null; exit?: number | null;
+  last?: number | null; entry_t?: number | null; exit_t?: number | null; reason?: string | null;
+};
+
+/** How a trade left, in words (the desk's reason codes; the same words as the paper desk's tables). */
+export const REASON_LABEL: Record<string, string> = { stop: "Stop", stop_gap: "Stop (gap)", be_stop: "Breakeven stop",
+  target: "Target", time: "Session end", exit_signal: "Exit signal", vwap_trail: "VWAP trail", open: "Open",
+  trail_stop: "Trailing stop", flip: "Trend flip", tp_close: "Take-profit close", next_open: "Next open" };
 
 export type DbdDay = {
   date: string; trades: number; wins: number; losses: number; pnl: number;

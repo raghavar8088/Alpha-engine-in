@@ -6,13 +6,13 @@
 // from /api/premium-paper/accounts/{id}/trades (500 a page) and computes in the browser (dailyPnl.ts); on a market tab
 // it is that market's share of the account. Opens over the page, never as a table row: SortableTables reorders rows.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { apiFetch } from "../../lib/api";
-import { analyse, type DbdTrade } from "./dailyPnl";
-import { day, inr, pct, rupees, tone } from "./format";
+import { REASON_LABEL, analyse, type DbdTrade } from "./dailyPnl";
+import { Consistency, DayStrip, WinLossBar, dayCounts, loadTrades } from "./dailyStrip";
+import { day, inr, istTime, pct, price, rupees, tone } from "./format";
 
-export type DbdTarget = { id: string; name: string; capital: number; mkt?: string | null; market?: string | null; channel?: string };
-
-const PAGE = 500;
+// stamp: the account's updated_at, so the panel shares the leaderboard column's read of the same account version
+export type DbdTarget = { id: string; name: string; capital: number; mkt?: string | null; market?: string | null; channel?: string;
+  stamp?: string };
 
 export default function DayByDay({ target, onClose }: { target: DbdTarget; onClose: () => void }) {
   const [trades, setTrades] = useState<DbdTrade[] | null>(null);
@@ -22,21 +22,11 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
   useEffect(() => {
     let live = true;
-    (async () => {
-      try {
-        const out: DbdTrade[] = [];
-        for (let offset = 0; ; offset += PAGE) {
-          const t = await apiFetch(`/api/premium-paper/accounts/${encodeURIComponent(target.id)}/trades?limit=${PAGE}&offset=${offset}`);
-          out.push(...(t.trades as DbdTrade[]));
-          if (!t.trades.length || out.length >= t.total || offset > 50000) break;
-        }
-        if (live) { setTrades(out); setError(null); }
-      } catch (e) {
-        if (live) setError(e instanceof Error ? e.message : "Could not read this account's trades.");
-      }
-    })();
+    loadTrades(target.id, target.stamp ?? "")
+      .then((out) => { if (live) { setTrades(out); setError(null); } })
+      .catch((e) => { if (live) setError(e instanceof Error ? e.message : "Could not read this account's trades."); });
     return () => { live = false; };
-  }, [target.id]);
+  }, [target.id, target.stamp]);
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -50,6 +40,13 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
   const lakh = cap % 100000 === 0 ? ` (${cap / 100000} lakh)` : "";
   const year = r?.last ? r.last.slice(0, 4) : "";
   const maxAbs = r ? Math.max(1, ...r.days.map((d) => Math.abs(d.pnl))) : 1;
+  // the trade history: every trade taken (this market's on a market tab), newest first; skipped signals only counted
+  const history = useMemo(() => (trades ?? []).filter((t) => !t.skip && (!target.mkt || t.mkt === target.mkt))
+    .sort((a, b) => (b.entry_t ?? 0) - (a.entry_t ?? 0)), [trades, target.mkt]);
+  const skippedN = useMemo(() => (trades ?? []).filter((t) => t.skip && (!target.mkt || t.mkt === target.mkt)).length, [trades, target.mkt]);
+  const manyMarkets = useMemo(() => new Set(history.map((t) => t.mkt)).size > 1, [history]);
+  const strip = useMemo(() => (r ? r.days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades })) : []), [r]);
+  const counts = dayCounts(strip);
 
   // the cumulative curve: equity from the capital at the start through each day's end
   const W = 680, H = 200, L = 78, R = 14, T = 14, B = 26;
@@ -92,6 +89,16 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <div className="pd-tile"><span className="ps-stat-label">Trading days</span><span className="pd-tile-val">{r.days.length}</span></div>
             <div className="pd-tile"><span className="ps-stat-label">Average daily profit</span><span className={`pd-tile-val ${tone(r.avgDay)}`}>{inr(r.avgDay ?? 0)}</span></div>
           </div>
+
+          <h4 className="dbd-h">Daily performance</h4>
+          <div className="dbd-strip-row">
+            <DayStrip days={strip} />
+            <span className="dbd-wl"><b className="ps-pos">{counts.up} win days</b> · <b className="ps-neg">{counts.down} loss days</b> <WinLossBar days={strip} /></span>
+          </div>
+          <p className="ps-foot dbd-tight">One box per trading day, oldest first: green a day in profit, red a day in loss, grey a flat day. Hover a box for its day.</p>
+
+          <h4 className="dbd-h">Daily consistency</h4>
+          <Consistency days={strip} title={`${target.id} — Daily consistency`} />
 
           <h4 className="dbd-h">1. Daily profit and return percentage</h4>
           <div className="ps-scroll dbd-scroll">
@@ -210,6 +217,38 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             </li>
             {r.open > 0 && <li>{r.open} position{r.open === 1 ? " is" : "s are"} still open ({inr(r.openPnl)} at the last price); they count in no day until they close.</li>}
           </ul>
+
+          <h4 className="dbd-h">7. Trade history ({history.length})</h4>
+          <div className="ps-scroll dbd-scroll">
+            <table className="ps-table dbd-table">
+              <thead>
+                <tr>
+                  <th>Entered (IST)</th><th>Instrument</th>{manyMarkets && <th>Market</th>}<th>Side</th><th>Qty</th><th>Entry</th>
+                  <th>Exit / last</th><th>Left (IST)</th><th>Why</th><th>Net P&amp;L</th>
+                </tr>
+              </thead>
+              <tbody>
+                {history.map((t) => (
+                  <tr key={t.id ?? `${t.mkt}-${t.sym}-${t.entry_t}-${t.side}`}>
+                    <td>{istTime(t.entry_t)}</td>
+                    <td>{t.sym ?? "—"}</td>
+                    {manyMarkets && <td>{t.mkt ?? "—"}</td>}
+                    <td>{(t.side ?? 0) > 0 ? "Long" : "Short"}</td>
+                    <td>{t.qty ?? "—"}</td>
+                    <td>{price(t.entry)}</td>
+                    <td>{price(t.open ? t.last : t.exit)}</td>
+                    <td>{t.open ? "—" : istTime(t.exit_t)}</td>
+                    <td>{t.open ? "Open" : `${REASON_LABEL[t.reason ?? ""] ?? t.reason ?? "—"}${t.sealed === false ? " (provisional)" : ""}`}</td>
+                    <td className={tone(t.pnl)}>{inr(t.pnl ?? 0)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="ps-foot">
+            Every trade this strategy took{target.market ? ` on ${target.market}` : ""}, newest first, net of all costs; an open one shows its last price.
+            {skippedN ? ` ${skippedN} signal${skippedN === 1 ? " was" : "s were"} not taken (the account could not size ${skippedN === 1 ? "it" : "them"}) and ${skippedN === 1 ? "is" : "are"} not listed.` : ""}
+          </p>
           <p className="ps-foot">
             Calculated from this account&apos;s own paper trades as the desk recorded them. Days marked provisional hold trades of a session whose bars are
             not final yet; they are sealed after the close and never rewritten.
@@ -246,6 +285,8 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
         .dbd-bar.pos { background: var(--gain); }
         .dbd-bar.neg { background: var(--loss); }
         .dbd-bar-val { text-align: right; font-variant-numeric: tabular-nums; }
+        .dbd-strip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+        .dbd-wl { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; }
         .dbd-obs { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.65; }
         .dbd-open { margin-top: 5px; padding: 3px 10px !important; font-size: 11px !important; }
         @media (max-width: 600px) {
