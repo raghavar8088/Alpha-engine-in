@@ -60,6 +60,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 os.environ["MONGO_URL"] = "mongodb://127.0.0.1:1/?serverSelectionTimeoutMS=200"   # Main Control's store: never the real one
+os.environ.setdefault("PREMIUM_LIVE_STAYS_ON", "0")   # this suite tests the rules before 1 Dec 2026; verify_stays_on.py the new one
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gold_desk"))
 from _harness import Coll, check, finish, section  # noqa: E402
 

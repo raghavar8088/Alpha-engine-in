@@ -70,6 +70,14 @@ const PB = { key: "premium_btc" as const, label: "Premium 7 Strategies", product
   intro: "DT-05, TH-05, TL-03, DT-02, TH-01, PV-04 and TD-02 in a separate BTC book. It has its own lots, switches, notes, trades and results. It starts OFF. When both books are enabled, a shared signal can open a separate copy in each book, using the same Delta wallet." };
 const BOOKS: { key: BookKey; label: string; product: string; path: string; intro: string }[] = [...DESKS, PG, PB];
 const POLL_MS = 15000;
+// 1 Dec 2026, the owner: "if anything is not matching with this module's trades, show it there at the top, like a
+// caution". Every desk's status carries `books` (premium_live.books_report, read at most every 20 s): per product, what
+// the Delta account holds against the sum of every desk's open real trades, whatever the desks' modes. A gap shows once
+// it has lasted 30 s and no order is in flight on that product; the desks keep trading either way (the owner's choice).
+type BooksRow = { product: string; account: number; trades: number; diff: number; left: number; since: number;
+  settling: boolean; show: boolean; fix: string; desks: { desk: string; title: string; net: number; trades: number }[] };
+type AccountBooks = { at: number; ok: boolean | null; rows: BooksRow[]; why?: string | null };
+const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
 function useDesks() {
   const [st, setSt] = useState<Record<BookKey, LiveStatus | null>>({ crypto: null, gold: null, premium_gold: null, premium_btc: null });
@@ -141,6 +149,10 @@ export default function DeltaLiveTradingPage() {
   const pg = st.premium_gold;
   const pgState = pg ? (pg.mode === "live" ? "LIVE" : pg.mode === "shadow" ? "SHADOW" : "OFF") : null;
   const pgWhy = err.premium_gold === "Not Found" ? "not on the server yet" : err.premium_gold ? "could not be read" : "loading…";
+  // the account against every desk's trades: the newest report any desk's status carried (they share one read)
+  const books = BOOKS.map((d) => (st[d.key] as (LiveStatus & { books?: AccountBooks | null }) | null)?.books)
+    .filter((b): b is AccountBooks => !!b && Array.isArray(b.rows)).sort((a, b) => b.at - a.at)[0];
+  const caution = (books?.rows ?? []).filter((r) => r.show);
 
   return (
     <div className="dlx">
@@ -155,6 +167,31 @@ export default function DeltaLiveTradingPage() {
             background: "var(--panel)", whiteSpace: "nowrap" }}>World Market Info: BTC research ›</Link>
         }
       />
+
+      {caution.length ? (
+        <section className="dlx-caution" role="alert" aria-label="Caution: the Delta account does not match the desks' trades">
+          <div className="dlx-caution-h">
+            <span aria-hidden="true">⚠</span> Caution: the Delta account does not match this module&apos;s trades
+          </div>
+          <ul>
+            {caution.map((r) => (
+              <li key={r.product}>
+                <b>{r.product}</b>: Delta holds <b>{signed(r.account)}</b> contracts, the desks&apos; open trades{" "}
+                <b>{signed(r.trades)}</b>
+                {r.desks.length
+                  ? ` (${r.desks.map((x) => `${BOOKS.find((b) => b.key === x.desk)?.label ?? x.title} ${signed(x.net)} in ${x.trades} trade${x.trades === 1 ? "" : "s"}`).join(", ")})`
+                  : " (no open trade)"}
+                , since {ago(r.since, now)}. <b>To make them match: {r.fix}.</b> Left as it is, once these trades have
+                closed the account keeps <b>{signed(r.left)} {r.product}</b> that no desk manages.
+              </li>
+            ))}
+          </ul>
+          <div className="dlx-caution-s">
+            The desks keep trading (your choice, 1 Dec); this check only reads Delta and never changes anything there.
+            Checked {ago(books?.at, now)}.
+          </div>
+        </section>
+      ) : null}
 
       <section className="dlx-account" aria-label="Delta account">
         <div className="dlx-stat">
@@ -337,6 +374,13 @@ export default function DeltaLiveTradingPage() {
         .dlx-v.gain, .dlx-desk-nums b.gain { color: var(--gain); }
         .dlx-v.loss, .dlx-desk-nums b.loss, .dlx-desk-foot .loss { color: var(--loss); }
         .dlx-s { font-size: 12px; color: var(--text-muted); }
+        .dlx-caution { padding: 12px 16px; border-radius: 14px; background: var(--warn-dim); border: 1px solid var(--warn-border);
+          color: var(--text); }
+        .dlx-caution-h { font-size: 14px; font-weight: 800; color: var(--warn); }
+        .dlx-caution ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px;
+          line-height: 1.55; color: var(--text-secondary); }
+        .dlx-caution li b { color: var(--text); }
+        .dlx-caution-s { margin-top: 8px; font-size: 12px; color: var(--text-muted); }
         .dlx-desks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
         .dlx-desk { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 14px 16px; border-radius: 14px;
           background: var(--panel); border: 1px solid var(--panel-border); color: var(--text); cursor: pointer; font: inherit;

@@ -354,7 +354,15 @@ RANK_LIKE_CORR = 0.7           # ... moving with an ON strategy's at this correl
 RANK_TPD_DAYS = 30             # trades a day: over the last 30 days (fewer when the record is shorter)
 RANK_RISK_N = 30               # dollars at risk a trade: the median of its last 30 paper trades at today's size
 ERRORS_TO_STOP = 3
-PIN_TRIES = 5                  # wrong PINs an hour before going live is locked for the hour
+# 1 Dec 2026, the owner: "at whatever condition I want to turn it on ... let it on, rest I will take care". A desk the
+# owner switches ON stays ON: nothing switches it off by itself any more - not venue errors in a row, not the account's
+# position differing from the desks' trades, not a refused stop or target - and switching on is never refused for those.
+# Each of them is still written to the page (last_error, shown as "Last venue message"), and every protective action
+# still happens (a copy whose stop is refused is closed at once; an opposite position is left untouched). A mismatch no
+# longer makes new entries wait either. Only the owner's own switch (OFF) or Flatten turns a desk off.
+# PREMIUM_LIVE_STAYS_ON=0 brings back the old behaviour (switch off after ERRORS_TO_STOP, refuse to arm on a mismatch).
+STAYS_ON = os.getenv("PREMIUM_LIVE_STAYS_ON", "1").strip() != "0"
+PIN_TRIES = 5                 # wrong PINs an hour before going live is locked for the hour
 GST = 0.18                     # on Delta India's fees (shadow estimates only; live uses Delta's own figures)
 PICKED_AT = "2026-11-13T23:00:00+05:30"        # the gold desk
 CRYPTO_PICKED_AT = "2026-11-14T09:44:00+05:30"
@@ -1451,7 +1459,7 @@ async def _venue_error(db, st: dict, what: str) -> None:
     n = int(st.get("errors_in_row") or 0) + 1
     st["errors_in_row"] = n
     fields = {"errors_in_row": n, "last_error": what, "last_error_at": _now()}
-    if n >= ERRORS_TO_STOP and st.get("mode") == "live":
+    if n >= ERRORS_TO_STOP and st.get("mode") == "live" and not STAYS_ON:
         fields.update(mode="off", switched_off=f"{n} venue errors in a row: {what}")
         st["mode"] = "off"
     await _set_state(db, **fields)
@@ -1459,6 +1467,12 @@ async def _venue_error(db, st: dict, what: str) -> None:
 
 
 async def _switch_off(db, st: dict, why: str) -> None:
+    """What used to switch the desk off. Under STAYS_ON (the owner, 1 Dec 2026) it is a warning on the page only: the
+    desk keeps its mode, and the caller's own protective action (closing the trade at once) still runs."""
+    if STAYS_ON:
+        await _set_state(db, last_error=f"(the desk stays on) {why}", last_error_at=_now())
+        logger.error("[premium live %s] would have switched off, stays on: %s", _d().key, why)
+        return
     st["mode"] = "off"
     await _set_state(db, mode="off", switched_off=why, last_error=why, last_error_at=_now())
     logger.error("[premium live %s] switched off: %s", _d().key, why)
@@ -2832,7 +2846,7 @@ async def _check_books(db, st: dict, products: dict, positions: dict) -> dict[st
     seen on three checks in a row (about a minute), the desk switches off and touches nothing: someone looks at Delta."""
     want = await _expected_net(db)
     flight = await _in_flight_elsewhere(db)        # another desk's trade in flight: wait, never counted (24 Nov)
-    out, bad = {}, []
+    out, bad, nums = {}, [], []
     for sym in _d().products:
         p = products.get(sym)
         if p is None:
@@ -2841,14 +2855,107 @@ async def _check_books(db, st: dict, products: dict, positions: dict) -> dict[st
         out[sym] = have == want.get(sym, 0)
         if not out[sym] and sym not in flight:
             bad.append(f"{sym}: the account holds {have:+d} contracts, the trades {want.get(sym, 0):+d}")
+            nums.append((sym, have, want.get(sym, 0)))
+        if STAYS_ON:
+            out[sym] = True                         # the owner, 1 Dec 2026: entries never wait on a mismatch
     n = int(st.get("mismatch_checks") or 0) + 1 if bad else 0
     if n != int(st.get("mismatch_checks") or 0):
         st["mismatch_checks"] = n
         await _set_state(db, mismatch_checks=n, mismatch="; ".join(bad) or None)
+    if STAYS_ON:
+        if bad and n == ERRORS_TO_STOP and st.get("mode") == "live":   # once a streak, after about a minute
+            fixes = [await _mismatch_why(db, s, h, w) for s, h, w in nums]
+            await _set_state(db, last_error=f"the account's position has not matched the desks' trades for {n} checks; "
+                                            f"the desk stays on (the owner's choice): {'; '.join(fixes)}",
+                             last_error_at=_now())
+            logger.warning("[premium live %s] position mismatch, stays on: %s", _d().key, "; ".join(bad))
+        return out
     if bad and n >= ERRORS_TO_STOP and st.get("mode") == "live":
         await _switch_off(db, st, f"the account's position has not matched this desk's trades for {n} checks "
                                   f"({'; '.join(bad)}): nothing was touched - check Delta")
     return out
+
+
+# ── the books, for the page's caution (1 Dec 2026) ─────────────────────────────────────────────────────────────────
+BOOKS_TTL_S = 20.0          # one signed positions read, shared by the page's four desk calls, at most this often
+BOOKS_SHOW_AFTER_S = 30.0   # a difference is a caution once it has lasted this long (Delta's positions can lag ~10 s)
+BOOKS_FLIGHT_S = 120.0      # a trade entering or closing for less than this makes its product "settling", not a caution
+_BOOKS: dict = {"at": 0.0, "out": None, "seen": {}}
+_BOOKS_LOCK = asyncio.Lock()
+
+
+async def books_report(db=None) -> dict:
+    """The owner, 1 Dec 2026: "if anything is not matching with this module's trades, show it there at the top, like a
+    caution". For every product a desk trades: what the account holds on Delta against the sum of every desk's open
+    live trades (what _check_books compares), whatever the desks' modes. Read only - it never sends an order.
+
+    A product with a trade entering or closing (for under BOOKS_FLIGHT_S) is "settling", never a caution; a difference
+    is one (`show`) once it has lasted BOOKS_SHOW_AFTER_S. `fix` is the order on Delta that makes the account match
+    the trades; `left` is what the account keeps, managed by no desk, once those trades have closed if nothing is done
+    (every close moves the netted position by the trade's own contracts, so the gap never closes by itself)."""
+    async with _BOOKS_LOCK:
+        now = _now()
+        if _BOOKS["out"] is not None and now - _BOOKS["at"] < BOOKS_TTL_S:
+            return _BOOKS["out"]
+        db = db if db is not None else _db()
+        if db is None or not DR.configured():
+            return {"at": now, "ok": None, "rows": [], "why": "not configured"}
+        per: dict[str, dict] = {}
+        settling: set[str] = set()
+        for d in DESKS.values():
+            async for t in getattr(db, d.trades_coll).find(
+                    {"mode": "live", "status": {"$in": list(OPEN_STATUSES)}},
+                    {"product": 1, "side": 1, "contracts": 1, "status": 1, "updated_at": 1, "created_at": 1}):
+                sym = t.get("product")
+                if not sym:
+                    continue
+                if t.get("status") in ("entering", "closing") and \
+                        now - float(t.get("updated_at") or t.get("created_at") or 0) < BOOKS_FLIGHT_S:
+                    settling.add(sym)
+                if t.get("status") == "entering":       # not on the account yet (as _expected_net)
+                    continue
+                x = per.setdefault(sym, {}).setdefault(d.key, {"desk": d.key, "title": d.title, "net": 0, "trades": 0})
+                x["net"] += int(t["side"]) * int(t.get("contracts") or 0)
+                x["trades"] += 1
+        try:
+            pos = await D.positions()
+        except DeltaError as exc:
+            out = {**(_BOOKS["out"] or {"rows": []}), "at": now, "ok": None, "why": f"Delta did not answer: {exc}"[:240]}
+            _BOOKS.update(at=now, out=out)
+            return out
+        have: dict[str, int] = {}
+        for v in pos.values():
+            if v.get("symbol"):
+                have[v["symbol"]] = have.get(v["symbol"], 0) + int(v.get("size") or 0)
+        seen: dict = _BOOKS["seen"]
+        rows = []
+        for sym in sorted({s for d in DESKS.values() for s in d.products} | set(per)):
+            h = have.get(sym, 0)
+            w = sum(x["net"] for x in per.get(sym, {}).values())
+            if h == w:
+                seen.pop(sym, None)
+                continue
+            diff = w - h
+            if seen.get(sym, (None,))[0] != diff:       # the same gap keeps its start while trades open and close
+                seen[sym] = (diff, now)
+            since = seen[sym][1]
+            busy = sym in settling
+            rows.append({"product": sym, "account": h, "trades": w, "diff": diff, "left": h - w,
+                         "desks": sorted(per.get(sym, {}).values(), key=lambda x: x["desk"]), "since": since,
+                         "settling": busy, "show": (not busy) and now - since >= BOOKS_SHOW_AFTER_S,
+                         "fix": f"{'buy' if diff > 0 else 'sell'} {abs(diff)} {sym} on Delta"})
+        out = {"at": now, "ok": not any(r["show"] for r in rows), "rows": rows, "why": None}
+        _BOOKS.update(at=now, out=out)
+        return out
+
+
+async def _books_safe(db) -> dict | None:
+    """books_report for the page: never lets it break what the page reads."""
+    try:
+        return await books_report(db)
+    except Exception:                                  # noqa: BLE001
+        logger.exception("premium live: the books report failed")
+        return None
 
 
 def _is_lev(v) -> bool:
@@ -3449,6 +3556,8 @@ async def _set_mode_one(mode: str, pin: str | None = None, confirm: str | None =
         return {"ok": False, "why": f"type {CONFIRM} to confirm real orders"}
     if not DR.configured():
         return {"ok": False, "why": "Delta API keys are not set on the server (the deploy script sets them)"}
+    if STAYS_ON:
+        return await _arm_stays_on(db, st)
     try:
         products = await _products(db, st)
         w = await D.wallet()
@@ -3476,6 +3585,52 @@ async def _set_mode_one(mode: str, pin: str | None = None, confirm: str | None =
     await _set_state(db, mode="live", since=_now(), armed_at=_now(), errors_in_row=0, switched_off=None,
                      mismatch_checks=0, mismatch=None, products=cached, wallet=w, wallet_at=_now())
     return {"ok": True, "mode": "live", "wallet": w, "leverage": lev}
+
+
+async def _arm_stays_on(db, st: dict) -> dict:
+    """Going live under STAYS_ON (the owner, 1 Dec 2026): never refused for the account's position or for a check
+    Delta did not answer - those become warnings, returned and written to the page. Leverage is still set where Delta
+    lets it be; a product not confirmed at LEVERAGE takes no new entry until the cycle confirms it (_confirm_leverage),
+    so nothing is ever traded at the wrong leverage."""
+    warn: list[str] = []
+    products: dict = {}
+    w = positions = None
+    lev: dict = {}
+    try:
+        products = await _products(db, st)
+        w = await D.wallet()
+        positions = await D.positions()
+        for sym, p in products.items():
+            read = await D.leverage(p.id)
+            if not _is_lev(read):        # set only when needed (24 Nov: another book may hold this product's positions)
+                got = await D.set_leverage(p.id, LEVERAGE)
+                read = await D.leverage(p.id) or got
+            if _is_lev(read):
+                lev[sym] = LEVERAGE
+            else:
+                warn.append(f"{sym}: leverage reads {read}x, not {LEVERAGE}x - its new entries wait until it is")
+    except DeltaError as exc:
+        warn.append(f"Delta did not answer the switch-on check ({exc}); the desk checks again every cycle")
+    if positions is not None:
+        want = await _expected_net(db)
+        for sym, p in products.items():
+            have = int((positions.get(p.id) or {}).get("size") or 0)
+            if have != want.get(sym, 0):
+                warn.append(await _mismatch_why(db, sym, have, want.get(sym, 0)))
+    cached = st.get("products") or {}
+    for sym in lev:
+        cached.setdefault(sym, {})["leverage"] = lev[sym]
+    fields = dict(mode="live", since=_now(), armed_at=_now(), errors_in_row=0, switched_off=None, mismatch_checks=0,
+                  mismatch=None, products=cached)
+    if w is not None:
+        fields.update(wallet=w, wallet_at=_now())
+    if warn:
+        fields.update(last_error="switched on by the owner, who chose to trade anyway: " + "; ".join(warn),
+                      last_error_at=_now())
+        logger.warning("[premium live %s] switched on despite: %s", _d().key, "; ".join(warn))
+    await _set_state(db, **fields)
+    st.update(fields)
+    return {"ok": True, "mode": "live", "wallet": w, "leverage": lev, "warnings": warn}
 
 
 async def _flatten_one(pin: str | None = None) -> dict:
@@ -4228,6 +4383,7 @@ async def _status_one() -> dict:
         "quotes": await _prices(db, _d().products), "usd_inr": await _usd_inr(),   # the page's lot conversions (24 Nov)
         "protection": await _protection(db),
         "history": None if hist is None else {k: hist[k] for k in ("desk", "title", "results", "trades")},
+        "books": await _books_safe(db),        # the account vs every desk's trades: the page's caution (1 Dec 2026)
     }
 
 
