@@ -12,8 +12,9 @@
 // F&O, each strategy a ranked row trading its own Rs 10 lakh - for this collection's strategies only; this study's
 // write-up (rules, sources, checks, channels) folds below it.
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
+import { apiFetch } from "../../lib/api";
 import { usePaperSummary, type Account, type Summary } from "./PaperDesk";
 import ShortlistPaper, { type ShortlistBook } from "./ShortlistPaper";
 import Segments from "./Segments";
@@ -201,7 +202,7 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
           {error ? ` The paper desk could not be read: ${error}` : ""}
         </p>
         <p className="ivx-intro">
-          {"Switches: Version 2 has a master switch and one switch per strategy on the paper desk (all on). Switching off stops new entries only — open trades keep their stops, targets and the 15:14 exit. The on/off buttons on this page arrive with the next backend update; until then a switch is set on request."}
+          {"Switches: the bar above the board holds Version 2's master switch and one switch per strategy (all on at the start). Switching off stops new entries only — open trades keep their stops, targets and the 15:14 exit."}
         </p>
       </GlassPanel>
       <div className="ps-chips ivx-chips">
@@ -315,12 +316,92 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
   );
 }
 
+// ── the Version 2 entry switches (premium_meta yci2_controls, read by the desk's cycle._yci2_gate) ─────────────────────
+const CTL = "/api/premium-paper/version2/controls/yci2";
+type Controls = { configured?: boolean; master?: { on: boolean }; books?: Record<string, { on: boolean }> };
+
+/** GET on mount and every 30 s (fresh: past the server's GET cache), POST on a click. Before the route exists: `missing`. */
+function useControls() {
+  const [ctl, setCtl] = useState<Controls | null>(null);
+  const [missing, setMissing] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    try {
+      const r = (await apiFetch(`${CTL}?fresh=true`)) as Controls;
+      setCtl(r);
+      setMissing(r.configured === false);
+    } catch {
+      setMissing(true);
+    }
+  }, []);
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 30_000);
+    return () => clearInterval(t);
+  }, [load]);
+  const flip = useCallback(async (sid: string | null, on: boolean) => {
+    setBusy(sid ?? "master");
+    try {
+      const r = (await apiFetch(CTL, { method: "POST", body: JSON.stringify({ sid, on }) })) as Controls & { ok?: boolean; why?: string };
+      if (r.ok === false) setNote(r.why ?? "The switch was not changed.");
+      else { setCtl(r); setNote(null); }
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : "The switch was not changed.");
+    } finally {
+      setBusy(null);
+    }
+  }, []);
+  return { ctl, missing, busy, note, flip };
+}
+
+function Switch({ on, disabled, onClick, label }: { on: boolean; disabled?: boolean; onClick: () => void; label: string }) {
+  return (
+    <button className={`ivx-switch ${on ? "on" : "off"}`} disabled={disabled} onClick={onClick}
+      title={on ? `${label}: new entries allowed — click to stop new entries` : `${label}: new entries stopped — click to allow them`}>
+      {on ? "Entries ON" : "Entries OFF"}
+    </button>
+  );
+}
+
+/** One bar above the board: the master switch and the seven strategies' own switches. OFF stops NEW entries only. */
+function SwitchBar() {
+  const c = useControls();
+  const masterOn = c.ctl?.master?.on ?? true;
+  const locked = c.missing || !c.ctl;
+  return (
+    <div className="ivx-bar">
+      <div className="ivx-bar-row">
+        <b>Version 2 · index option buying</b>
+        <span className="ivx-dim">{`${IV.length} strategies · ₹10 lakh each · paper only · from ${istTime(IV_META.paperStart)} IST`}</span>
+        <Switch on={masterOn} disabled={locked || c.busy === "master"} label="All of Version 2" onClick={() => c.flip(null, !masterOn)} />
+        <span className="ivx-dim">{c.missing ? "The switches arrive with the next backend update."
+          : "Master: off stops new entries in every strategy below; open trades keep their stops, targets and the 15:14 exit."}</span>
+      </div>
+      <div className="ivx-bar-row">
+        {IV.map((s) => {
+          const on = c.ctl?.books?.[s.id]?.on ?? true;
+          return (
+            <span key={s.id} className="ivx-sw">
+              <b>{s.id}</b>
+              <Switch on={on} disabled={locked || c.busy === s.id} label={s.id} onClick={() => c.flip(s.id, !on)} />
+              {on && !masterOn ? <span className="ivx-dim">master off</span> : null}
+            </span>
+          );
+        })}
+      </div>
+      {c.note && <p className="ivx-dim ivx-neg">{c.note}</p>}
+    </div>
+  );
+}
+
 /** The Version 2 collection: the live board of its strategies (every column of the main board, ranked among all of
  *  Options & F&O, View all details, open positions, latest trades), then the write-up folded. `inModule`: rendered
  *  inside Index Option Buying (else inside Premium Strategies, where the write-up links to the module). */
 export default function IndexV2({ summary, error, inModule = false }: { summary: Summary | null; error?: string | null; inModule?: boolean }) {
   return (
     <>
+      <SwitchBar />
       <Segments market="indian" summary={summary} error={error ?? null} lockStudy="youtube_index_v2" />
       <details className="ivx-about">
         <summary>About Version 2: the 100-channel list, every strategy&apos;s rules and the videos they come from</summary>
@@ -329,6 +410,16 @@ export default function IndexV2({ summary, error, inModule = false }: { summary:
       <style jsx global>{`
         .ivx-about { margin-top: 4px; }
         .ivx-about > summary { cursor: pointer; font-weight: 700; color: var(--brand); padding: 8px 0; }
+        .ivx-bar { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; border-radius: 12px; background: var(--panel);
+          border: 1px solid var(--panel-border); font-size: 12.5px; }
+        .ivx-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+        .ivx-sw { display: inline-flex; align-items: center; gap: 6px; }
+        .ivx-switch { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; cursor: pointer; background: transparent;
+          border: 1px solid var(--panel-border); }
+        .ivx-switch.on { border-color: var(--gain); color: var(--gain); }
+        .ivx-switch.off { border-color: var(--loss); color: var(--loss); }
+        .ivx-switch:disabled { opacity: 0.55; cursor: default; }
+        .ivx-neg { color: var(--loss); margin: 0; }
       `}</style>
     </>
   );
