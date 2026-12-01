@@ -144,9 +144,10 @@ export default function PremiumStrategiesPage() {
   const [tab, setTab] = useState<Tab>("indian");
   // A link on the 20-channel tab opens a market tab on the right sub-tab with that study's strategies shown.
   const [focus, setFocus] = useState<SegFocus | null>(null);
-  // The Gold tab opens on Version 2 (the 100-channel gold list); the gold channels 21-40 strategies (v2) and all gold
-  // paper accounts are its other views.
-  const [goldView, setGoldView] = useState<"gv2" | "v2" | "accounts">("gv2");
+  // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
+  // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
+  // tabs are the other two views.
+  const [goldView, setGoldView] = useState<"gv2" | "v2" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -162,6 +163,9 @@ export default function PremiumStrategiesPage() {
   const [tradeFilter, setTradeFilter] = useState<string>("ALL");
   const [libSource, setLibSource] = useState<string>("all");
   const { summary, error } = usePaperSummary();
+  // every strategy's gold book on the desk: what the All gold paper accounts board lists
+  const goldBooks = useMemo(() => Object.values((summary?.status as { books?: Record<string, { segment?: string }[]> } | undefined)?.books ?? {})
+    .reduce((n, bs) => n + bs.filter((b) => b.segment === "gold").length, 0), [summary]);
   const byId = useMemo(() => {
     const m: Record<string, Account> = {};
     (summary?.accounts ?? []).forEach((a) => { m[a.id] = a; });
@@ -209,14 +213,14 @@ export default function PremiumStrategiesPage() {
       {tab === "paper" && <PaperDesk summary={summary} error={error} />}
       {tab === "gold" && (
         <div className="ps-chips" role="tablist" aria-label="Gold views">
+          <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
+            All gold paper accounts{goldBooks ? ` · ${goldBooks}` : ""}
+          </button>
           <button role="tab" aria-selected={goldView === "gv2"} className={`ps-chip${goldView === "gv2" ? " on" : ""}`} onClick={() => setGoldView("gv2")}>
             Version 2 · 100-channel gold list (new)
           </button>
           <button role="tab" aria-selected={goldView === "v2"} className={`ps-chip${goldView === "v2" ? " on" : ""}`} onClick={() => setGoldView("v2")}>
             Gold strategies v2 · 20 channels
-          </button>
-          <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
-            All gold paper accounts
           </button>
         </div>
       )}
