@@ -147,9 +147,10 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on Version 2 (the 100-channel gold list); the gold channels 21-40 strategies (v2) and all gold
   // paper accounts are its other views.
   const [goldView, setGoldView] = useState<"gv2" | "v2" | "accounts">("gv2");
-  // The Indian Market tab opens on Version 2 (the 100-channel index option-buying list, 1 Dec 2026); all Indian paper
-  // accounts are its other view. The same accounts also show in Index Option Buying -> Version 2.
-  const [indianView, setIndianView] = useState<"iv2" | "accounts">("iv2");
+  // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
+  // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
+  // Option Buying -> Version 2.
+  const [indianView, setIndianView] = useState<"iv2" | "accounts">("accounts");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -221,11 +222,11 @@ export default function PremiumStrategiesPage() {
       )}
       {tab === "indian" && (
         <div className="ps-chips" role="tablist" aria-label="Indian market views">
-          <button role="tab" aria-selected={indianView === "iv2"} className={`ps-chip${indianView === "iv2" ? " on" : ""}`} onClick={() => setIndianView("iv2")}>
-            Version 2 · 100-channel index option-buying list (new)
-          </button>
           <button role="tab" aria-selected={indianView === "accounts"} className={`ps-chip${indianView === "accounts" ? " on" : ""}`} onClick={() => setIndianView("accounts")}>
             All Indian paper accounts
+          </button>
+          <button role="tab" aria-selected={indianView === "iv2"} className={`ps-chip${indianView === "iv2" ? " on" : ""}`} onClick={() => setIndianView("iv2")}>
+            Version 2 · 100-channel index option-buying list (new)
           </button>
         </div>
       )}
