@@ -72,21 +72,24 @@ function grouped(rules: Rule[]): [string, Rule[]][] {
   return out;
 }
 
-/** The Version 2 switches: GET on mount and every 30 s, POST on a click. Before the backend route exists, `missing`. */
-function useControls() {
+/** A Version 2 collection's entry switches (kind v2 = this list, ycg2 = the gold list, yci2 = the index option-buying list):
+ * GET /api/premium-paper/version2/controls/{kind} on mount and every 30 s, POST {sid, on} on a click. `missing` when the
+ * route cannot be read. Off stops NEW entries only; open trades keep their exits. Exported for the other Version 2 views. */
+export type V2Kind = "v2" | "ycg2" | "yci2";
+export function useV2Controls(kind: V2Kind = "v2") {
   const [ctl, setCtl] = useState<Controls | null>(null);
   const [missing, setMissing] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const load = useCallback(async () => {
     try {
-      const r = (await apiFetch("/api/premium-paper/version2/controls/v2")) as Controls;
+      const r = (await apiFetch(`/api/premium-paper/version2/controls/${kind}`)) as Controls;
       setCtl(r);
       setMissing(false);
     } catch {
       setMissing(true);
     }
-  }, []);
+  }, [kind]);
   useEffect(() => {
     load();
     const t = setInterval(load, 30_000);
@@ -95,7 +98,7 @@ function useControls() {
   const flip = useCallback(async (sid: string | null, on: boolean) => {
     setBusy(sid ?? "master");
     try {
-      const r = (await apiFetch("/api/premium-paper/version2/controls/v2", {
+      const r = (await apiFetch(`/api/premium-paper/version2/controls/${kind}`, {
         method: "POST", body: JSON.stringify({ sid, on }),
       })) as Controls & { ok?: boolean; why?: string };
       if (r.ok === false) setNote(r.why ?? "The switch was not changed.");
@@ -105,21 +108,32 @@ function useControls() {
     } finally {
       setBusy(null);
     }
-  }, []);
+  }, [kind]);
   return { ctl, missing, busy, note, flip };
 }
 
-function Switch({ on, disabled, onClick, label }: { on: boolean; disabled?: boolean; onClick: () => void; label: string }) {
+/** One entry switch, styled by itself (usable outside this view). */
+export function V2Switch({ on, disabled, onClick, label }: { on: boolean; disabled?: boolean; onClick: () => void; label: string }) {
   return (
-    <button className={`iv2-switch ${on ? "on" : "off"}`} disabled={disabled} onClick={onClick}
-      title={on ? `${label}: new entries allowed — click to stop new entries` : `${label}: new entries stopped — click to allow them`}>
-      {on ? "Entries ON" : "Entries OFF"}
-    </button>
+    <>
+      <button className={`iv2-switch ${on ? "on" : "off"}`} disabled={disabled} onClick={onClick}
+        title={on ? `${label}: new entries allowed — click to stop new entries` : `${label}: new entries stopped — click to allow them`}>
+        {on ? "Entries ON" : "Entries OFF"}
+      </button>
+      <style jsx>{`
+        .iv2-switch { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; cursor: pointer; background: transparent;
+          border: 1px solid var(--panel-border); }
+        .iv2-switch.on { border-color: var(--gain); color: var(--gain); }
+        .iv2-switch.off { border-color: var(--loss); color: var(--loss); }
+        .iv2-switch:disabled { opacity: 0.55; cursor: default; }
+      `}</style>
+    </>
   );
 }
+const Switch = V2Switch;
 
 function Card({ s, account, books, ctl }: { s: Iv2Strategy; account?: Account; books?: ShortlistBook[];
-  ctl: ReturnType<typeof useControls> }) {
+  ctl: ReturnType<typeof useV2Controls> }) {
   const stated = s.rules.filter((r) => r.tag !== "A");
   const ours = s.rules.filter((r) => r.tag === "A");
   const own = ctl.ctl?.books?.[s.id];
@@ -199,7 +213,7 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
   const module = modules?.[0];
   const byId = useMemo(() => Object.fromEntries((summary?.accounts ?? []).map((a) => [a.id, a])) as Record<string, Account>, [summary]);
   const booksById = ((summary?.status as { books?: Record<string, ShortlistBook[]> } | undefined)?.books ?? {});
-  const ctl = useControls();
+  const ctl = useV2Controls("v2");
   const [mod, setMod] = useState<string>("all");
   const m = IV2_META;
   const mine = modules ? IV2.filter((s) => modules.includes(s.module)) : IV2;
@@ -214,7 +228,7 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
         <b>Version 2 · the 100-channel Indian list</b>
         <span className="iv2-dim">{`${mine.length} strategies · ₹10 lakh each · paper only · from ${istTime(m.paperStart)} IST`}</span>
         <Switch on={masterOn} disabled={ctl.busy === "master" || ctl.missing || !ctl.ctl} label="Version 2" onClick={() => ctl.flip(null, !masterOn)} />
-        <span className="iv2-dim">{ctl.missing ? "Master switch: arrives with the next backend update (set on request until then)."
+        <span className="iv2-dim">{ctl.missing ? "Master switch: the server could not be read just now; it retries every 30 seconds."
           : "Master switch: off stops new entries in every strategy of this list; open trades keep their exits."}</span>
       </div>
       <Segments market={module === "gold-desk" ? "gold" : "indian"} summary={summary} error={error ?? null} lockStudy="youtube_v2" />
@@ -314,11 +328,6 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
         .iv2-tag.ok { border-color: var(--gain); color: var(--gain); }
         .iv2-tag.warn { border-color: var(--warn-border); color: var(--warn); }
         .iv2-tag.bad { border-color: var(--loss); color: var(--loss); }
-        .iv2-switch { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; cursor: pointer; background: transparent;
-          border: 1px solid var(--panel-border); }
-        .iv2-switch.on { border-color: var(--gain); color: var(--gain); }
-        .iv2-switch.off { border-color: var(--loss); color: var(--loss); }
-        .iv2-switch:disabled { opacity: 0.55; cursor: default; }
         .iv2-pill { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--panel-border); color: var(--text-muted); white-space: nowrap; }
         .iv2-pill.bad { border-color: var(--loss); color: var(--loss); }
         .iv2-sec { font-size: 12.5px; }
