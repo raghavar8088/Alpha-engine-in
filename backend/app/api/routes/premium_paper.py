@@ -231,6 +231,14 @@ async def live_desk_pick(desk: str, payload: dict = Body(...), _user: dict = Dep
     return {**r, "status": await premium_live.status(desk)}
 
 
+@router.get("/live/desk/{desk}/days")
+async def live_desk_days(desk: str, key: str | None = None, _user: dict = Depends(get_current_user)):
+    """Each strategy's real-money P&L by IST day, and with ?key=acct|mkt its real trades (2 Dec 2026; read only)."""
+    from app.services import premium_live
+    _desk_or_404(desk)
+    return await premium_live.days(desk, key)
+
+
 # -- each strategy's own note (24 Nov 2026) ---------------------------------------------------------------------------
 # The owner asked for a note per strategy in the Delta desks' strategies tables. Kept in its own collection of this
 # database (live_strategy_notes, _id "<desk>|<acct>|<mkt>"), apart from the desks' state: the trading engine never reads

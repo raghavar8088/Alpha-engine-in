@@ -4445,3 +4445,49 @@ async def status(desk: str = "gold") -> dict:
         return {"error": f"unknown desk {desk!r}"}
     with _use(desk):
         return await _status_one()
+
+
+# Each strategy's real-money days (2 Dec 2026, the owner's ask: the Premium Strategies leaderboard's daily boxes, win and
+# loss days and "View all details" on the Delta Exchange Live Trading module's strategies tables). READ ONLY: it reads the
+# desk's trade rows and changes nothing. A day = the IST day a real trade CLOSED, as Results counts its trading days, so
+# a strategy's days add up to its Net P&L and their number is its Trading days. With `key` ("acct|mkt"), also that
+# strategy's every real trade (closed and held), newest first, for its details panel.
+DAYS_FIELDS = ("acct", "mkt", "product", "side", "contracts", "fill", "exit_price", "mark", "status", "pnl_usd", "fees",
+               "unrealised_usd", "close_reason", "opened_at", "closed_at", "created_at", "day_closed")
+
+
+def _days_of(rows: list, now: float) -> dict[str, list]:
+    """Closed real trades by strategy and IST close day: {"acct|mkt": [[day, trades, wins, net_usd], ...]}, oldest first."""
+    per: dict[str, dict[str, list]] = {}
+    for t in rows:
+        if t.get("mode") != "live" or t.get("status") != "closed":
+            continue
+        x = float(t.get("pnl_usd") or 0.0)
+        d = per.setdefault(f"{t.get('acct')}|{t.get('mkt')}", {}).setdefault(
+            t.get("day_closed") or _day(float(t.get("closed_at") or now)), [0, 0, 0.0])
+        d[0] += 1
+        d[1] += 1 if x > 0 else 0
+        d[2] += x
+    return {k: [[d, v[0], v[1], round(v[2], 4)] for d, v in sorted(m.items())] for k, m in per.items()}
+
+
+async def days(desk: str = "gold", key: str | None = None) -> dict:
+    """Every strategy's real-money days on a desk, and with `key` that strategy's real trades (read only)."""
+    if desk not in DESKS:
+        return {"error": f"unknown desk {desk!r}"}
+    with _use(desk):
+        db = _db()
+        if db is None:
+            return {"configured_db": False}
+        now = _now()
+        proj = {f: 1 for f in DAYS_FIELDS} | {"mode": 1}
+        rows = [t async for t in _tc(db).find({"mode": "live", "status": "closed"}, proj)]
+        out: dict = {"configured_db": True, "desk": desk, "at": now, "days": _days_of(rows, now)}
+        if key:
+            acct, _, mkt = str(key).partition("|")
+            mine = [t async for t in _tc(db).find({"mode": "live", "status": {"$in": ["closed", *HELD]}, "acct": acct,
+                                                    "mkt": mkt}, proj)]
+            mine.sort(key=lambda t: -float(t.get("opened_at") or t.get("created_at") or 0))
+            out["key"] = f"{acct}|{mkt}"
+            out["trades"] = [_clean(t) for t in mine]
+        return out

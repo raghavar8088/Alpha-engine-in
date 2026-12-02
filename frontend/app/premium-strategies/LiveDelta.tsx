@@ -61,8 +61,19 @@
 // 29 Nov 2026 (night, the owner: "the same kind of structuring in the btc desk"): the bitcoin desk's four views, after
 // its two tabs (both unchanged). Its strategies all come from Premium Strategies, so its views split them by coin:
 // Bitcoin strategies (BTCUSD), Ether strategies (ETHUSD) and the best performers of each (DESK_SCOPES.crypto).
+// 2 Dec 2026 (the owner: "all the features we added for the Premium Strategies leaderboard ... for both btc and the gold
+// desk"), the Delta Exchange Live Trading module only (cols="delta"): the strategies tables gain Daily performance (one
+// box per IST day a real trade closed, numbered, oldest to latest, the latest outlined, hover for the day), Win days, Loss
+// days and Win/Loss % after the real results, and "View all details" under each strategy opens its day-by-day record
+// (DayByDay in its real-money mode). Read from GET /live/desk/{desk}/days (deltaDays.ts); a server without that route
+// shows the tables as before. The Premium Strategies page's copy (cols="classic") is unchanged.
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
+import DayByDay, { type DbdTarget } from "./DayByDay";
+import { DayLegend, DayStrip, WinLossBar, dayCounts } from "./dailyStrip";
+import { loadRealTrades, useDeskDays } from "./deltaDays";
+import { dollars } from "./format";
 
 type Rec = { trades: number; wins: number; pnl_usd: number; open: number };
 /** A pick's own paper trades now (18 Nov): its closed record since the paper desk started it, and its open trades. */
@@ -881,14 +892,14 @@ const copied = (x: Signal) => ["open", "entering", "closing", "closed"].includes
 const notCopied = (x: Signal) => ["before", "off", "missed"].includes(x.desk.status);
 
 /** The strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night). */
-type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "inv" | "results" | "paperSoFar";
+type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "inv" | "results" | "days" | "paperSoFar";
 /** "classic": the order of 21-29 Nov (the Premium Strategies page's copy of the gold desk keeps it). "delta": the owner's
  *  order on the Delta Exchange Live Trading module - Capital invested, Returns, Return % on capital and the real results
  *  first, then the rank's figures and the paper side; a second book's history on its other desk last. */
 export type ColOrder = "classic" | "delta";
 const COL_ORDER: Record<ColOrder, ColGroup[]> = {
   classic: ["exp", "chance", "rank2", "paperNow", "hist", "inv", "results", "paperSoFar"],
-  delta: ["inv", "results", "exp", "chance", "rank2", "paperNow", "paperSoFar", "hist"],
+  delta: ["inv", "results", "days", "exp", "chance", "rank2", "paperNow", "paperSoFar", "hist"],
 };
 
 /** What the page shows, given the desk's status: no state of its own beyond its props (and the trade-log filter). */
@@ -1030,6 +1041,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const histShown = hist ? (hm ? hist.trades.filter((t) => hm(t.acct)) : hist.trades) : [];
   const HR = hist?.results ?? null;
   const pv = s.paper_view;
+  // 2 Dec 2026: each strategy's real-money days (deltaDays.ts), on this module only; read again when a shown strategy
+  // closes a real trade. A server without the route ("missing"): no such columns, as before.
+  const isDelta = cols === "delta";
+  const closedN = s.picks.reduce((a, p) => a + (p.results?.trades ?? 0), 0);
+  const dd = useDeskDays(isDelta ? s.desk : undefined, String(closedN));
+  const showDays = isDelta && !!s.desk && dd.state !== "missing";
+  const [dbd, setDbd] = useState<DbdTarget | null>(null);
+  const closeDbd = useCallback(() => setDbd(null), []);
   // the strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night): COL_ORDER[cols]
   // lays them out - the owner's order on the Delta Exchange Live Trading module, the order of 21-29 Nov elsewhere
   const heads: Record<ColGroup, ReactNode> = {
@@ -1065,6 +1084,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         <th>Avg % / trading day</th><th>Open now</th>
       </>
     ),
+    days: showDays ? (
+                <>
+                  <th className="l" title="One box per IST day on which one of its real trades closed, numbered with the day of the month and read oldest to latest: green in profit after Delta's fees, red in loss, grey flat; the latest day is outlined. The latest 12 show; +N more days shows the rest.">Daily performance</th>
+                  <th title="Days in profit, of the days with a closed real trade">Win days</th>
+                  <th title="Days in loss, of the days with a closed real trade">Loss days</th>
+                  <th title="Days in profit as a share of the days with a closed real trade; the bar shows profit, flat and loss days">Win/Loss %</th>
+                </>
+    ) : null,
     paperSoFar: hasPaper ? <th className="l">Paper so far</th> : null,
   };
   return (
@@ -1442,6 +1469,21 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     {openN ? (r ? usd(r.open_usd, true) : `${openN} open`) : "—"}</td>
                   </>
                 ),
+                days: showDays ? (() => {
+                    const ds = dd.days?.[key] ?? null;
+                    const dc = ds ? dayCounts(ds) : null;
+                    return (
+                      <>
+                        <td className="l ld-dayc">
+                          {ds && ds.length ? <DayStrip days={ds} max={12} capital={r?.peak_margin_usd || undefined} money={dollars} />
+                            : <span className="ld-dim">{dd.days ? "no closed real trade yet" : dd.state === "error" ? "could not read" : "…"}</span>}
+                        </td>
+                        <td className="ld-num gain">{dc && dc.n ? dc.up : "—"}</td>
+                        <td className="ld-num loss">{dc && dc.n ? dc.down : "—"}</td>
+                        <td className="ld-dayc">{ds && ds.length ? <WinLossBar days={ds} /> : "—"}</td>
+                      </>
+                    );
+                  })() : null,
                 paperSoFar: hasPaper ? (
                     <td className="l">
                       {p.paper ? (
@@ -1468,6 +1510,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     {p.src === "gold_sf" ? <span className="ld-chip ld-chip-src">Strategy Factory</span> : null}
                     <div className="ld-sub">{p.name}</div>
                     {notes && onNote ? <NoteCtl note={notes[key]} max={noteMax} busy={noteBusy === key} onSave={(v) => onNote(p, v)} /> : null}
+                    {showDays ? (
+                      <button type="button" className="ld-dbd"
+                        title="Its day-by-day real-money P&L: the daily boxes, win and loss days, the daily table, cumulative curve, overall figures, a projection and every real trade"
+                        onClick={() => setDbd({ id: p.acct, name: p.name, capital: r?.peak_margin_usd ?? 0,
+                          market: `${p.product}${s.title ? ` · ${s.title}` : ""}`, real: { load: () => loadRealTrades(s.desk!, key) } })}>
+                        View all details
+                      </button>
+                    ) : null}
                   </td>
                   {hasCfg && (
                     <td className="ld-onoff">
@@ -1506,6 +1556,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           and no profit factor before a losing trade.
           {hasInv ? ` Capital invested = every real trade's margin added up so far, closed and open (each trade's contracts × its fill ÷ ${L.leverage}x); Returns = the closed trades' net P&L plus the open trades' P&L now; Return % on capital = Returns ÷ Capital invested.${fxNow ? ` Rupees at ₹${fxNow.toFixed(2)} a dollar, today's rate.` : ""}` : null}
         </p>
+        {showDays && (
+          <p className="ld-foot">
+            {"Daily performance, Win days, Loss days and Win/Loss %: one box per IST day on which one of its real trades closed, that "
+              + "day's net P&L after Delta's fees (the same days as Trading days); hovering a box also shows the day's return on the "
+              + "most margin the strategy held at one time (its Return % basis). View all details opens its day-by-day record and "
+              + `every real trade.${dd.state === "error" ? " The days could not be read just now; they are read again with the next closed trade." : ""}`}
+            <br /><DayLegend />
+          </p>
+        )}
         {hasRank && s.rank_method && !rank2 && (
           <p className="ld-foot">{`${s.rank_method} Hover a rank for its parts. Green = 70% or more likely positive, amber 50-70%, grey under 50%. It is an estimate from short records, not a promise.`}</p>
         )}
@@ -1746,9 +1805,18 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </ul>
       </details>
 
+      {/* View all details (2 Dec 2026): over the page, outside the desk's styles */}
+      {dbd && typeof document !== "undefined" && createPortal(<DayByDay target={dbd} onClose={closeDbd} />, document.body)}
+
       {/* global: every selector is under .ld, so nothing outside the desk is touched */}
       <style jsx global>{`
         .ld { display: flex; flex-direction: column; gap: 14px; }
+        .ld .ld-strats td.ld-dayc { min-width: 150px; }
+        .ld .ld-dayc .ps-pos { color: var(--gain); }
+        .ld .ld-dayc .ps-neg { color: var(--loss); }
+        .ld .ld-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;
+          background: var(--canvas-soft); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; }
+        .ld .ld-dbd:hover { border-color: var(--panel-border-hover); color: var(--text); }
         .ld .gain { color: var(--gain); }
         .ld .loss { color: var(--loss); }
         .ld .ld-card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }

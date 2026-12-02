@@ -21,6 +21,14 @@ export function inr(n: number): string {
   return `${sign(n)}₹${parts.join(",")},${s.slice(-3)}`;
 }
 
+/** Dollars, the Delta real-money desks' unit (2 Dec 2026): signed like inr, cents, or 4 decimals under a cent (a
+ *  one-contract gold trade moves fractions of one). `signed` false: a balance, no sign unless it is negative. */
+export function dollars(n: number, signed = true): string {
+  const a = Math.abs(n);
+  const s = signed ? sign(n) : n < 0 ? "−" : "";
+  return `${s}$${a > 0 && a < 0.01 ? a.toFixed(4) : a.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
 /** A balance rather than a gain: no sign unless it is negative. */
 export const rupees = (n: number) => (n < 0 ? inr(n) : inr(n).replace("+", ""));
 

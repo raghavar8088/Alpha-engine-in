@@ -12,9 +12,10 @@
 // A row loads only once it is on screen, at most MAX_PARALLEL reads at a time, and once per account update (`stamp` =
 // the account's updated_at), shared with the details panel and the rank through one cache.
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import { analyse, type DbdTrade } from "./dailyPnl";
-import { day, inr } from "./format";
+import { MONTHS, day, inr, pct } from "./format";
 
 export type StripDay = { date: string; pnl: number; trades?: number };
 
@@ -73,30 +74,123 @@ export function dayCounts(days: StripDay[]) {
   return { n, up, down, flat: n - up - down, winPct: n ? (100 * up) / n : null, lossPct: n ? (100 * down) / n : null };
 }
 
-/** The boxes themselves. `max` keeps the newest that many and wraps them into short rows (the leaderboard column);
- *  the panel shows every day. */
-export function DayStrip({ days, max }: { days: StripDay[]; max?: number }) {
-  const shown = max && days.length > max ? days.slice(-max) : days;
-  const hidden = days.length - shown.length;
+const FULL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** "2026-11-10" as "Tue, 10 November 2026" (the date string's own calendar day, whatever the viewer's clock). */
+function fullDate(iso: string): string {
+  const y = +iso.slice(0, 4), m = +iso.slice(5, 7), d = +iso.slice(8, 10);
+  return `${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${d} ${FULL_MONTHS[m - 1]} ${y}`;
+}
+const monthLabel = (ym: string) => `${MONTHS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
+
+type Tip = { i: number; x: number; y: number; below: boolean };
+
+/** The boxes themselves (2 Dec 2026 rework, the owner's ask): each box carries its day of the month, the boxes read
+ *  oldest to latest - left to right, then the next row - under a "Nov 2026" heading per month, the latest day is
+ *  outlined, and hovering a box shows its full date, its trading-day number, net P&L, return on `capital` and trades.
+ *  `max` keeps the latest that many (the leaderboard column) behind a "+N more days" control that shows the rest;
+ *  the panel shows every day. Display only: the days, their order and their colours are the records as handed in.
+ *  `money` formats the P&L (rupees unless given: the Delta desks pass dollars). */
+export function DayStrip({ days, max, capital, money = inr }: { days: StripDay[]; max?: number; capital?: number;
+  money?: (n: number) => string }) {
+  const [all, setAll] = useState(false);
+  const [tip, setTip] = useState<Tip | null>(null);
+  const cut = max && !all && days.length > max ? days.length - max : 0;
+  const n = days.length;
+  const latest = n ? days[n - 1].date : null;
+  // the shown days, each with its place in the whole record (1 = the first day with a closed trade), grouped by month
+  const groups: { ym: string; items: { d: StripDay; seq: number }[] }[] = [];
+  days.slice(cut).forEach((d, k) => {
+    const ym = d.date.slice(0, 7);
+    if (groups[groups.length - 1]?.ym !== ym) groups.push({ ym, items: [] });
+    groups[groups.length - 1].items.push({ d, seq: cut + k + 1 });
+  });
+  // a scrolled table moves the box away from the card: drop the card on any scroll
+  useEffect(() => {
+    if (!tip) return;
+    const off = () => setTip(null);
+    window.addEventListener("scroll", off, true);
+    return () => window.removeEventListener("scroll", off, true);
+  }, [tip]);
+  const show = (seq: number, el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    const below = r.top < 150;
+    setTip({ i: seq - 1, x: r.left + r.width / 2, y: below ? r.bottom + 8 : r.top - 8, below });
+  };
+  const word = (k: number) => `${k} more day${k === 1 ? "" : "s"}`;
+  const t = tip ? days[tip.i] : null;
   return (
     <span className={`dst ${max ? "dst-row" : "dst-wrap"}`}>
-      {hidden > 0 && <span className="dst-more" title={`${hidden} earlier day${hidden === 1 ? "" : "s"} not shown; View all details has every day`}>+{hidden}</span>}
-      <span className="dst-boxes">
-        {shown.map((d) => (
-          <i key={d.date} className={`dst-box ${kind(d.pnl)}`}
-            title={`${day(d.date)}: ${inr(d.pnl)}${d.trades != null ? ` (${d.trades} trade${d.trades === 1 ? "" : "s"})` : ""}`} />
+      <span className="dst-months">
+        {groups.map((g) => (
+          <span key={g.ym} className="dst-month">
+            <span className="dst-mlabel">{monthLabel(g.ym)}</span>
+            <span className="dst-boxes">
+              {g.items.map(({ d, seq }) => (
+                <span key={d.date} className={`dst-box ${kind(d.pnl)}${d.date === latest ? " latest" : ""}`}
+                  aria-label={`Day ${seq} of ${n}, ${fullDate(d.date)}: ${money(d.pnl)}${d.trades != null ? `, ${d.trades} trade${d.trades === 1 ? "" : "s"}` : ""}`}
+                  onMouseEnter={(e) => show(seq, e.currentTarget)} onMouseLeave={() => setTip(null)}>
+                  {+d.date.slice(8, 10)}
+                </span>
+              ))}
+            </span>
+          </span>
         ))}
       </span>
+      {max && n > max && (
+        <button type="button" className="dst-more"
+          title={all ? `Show only the latest ${max} days` : `${word(cut)} before ${day(days[cut].date)}: show every day`}
+          onClick={(e) => { e.stopPropagation(); setAll(!all); setTip(null); }}>
+          {all ? "Show fewer days" : `+${word(cut)}`}
+        </button>
+      )}
+      {t && tip && typeof document !== "undefined" && createPortal(
+        <span className={`dst-tip${tip.below ? " below" : ""}`} style={{ left: tip.x, top: tip.y }} role="tooltip">
+          <span className="dst-tip-head">
+            <b className="dst-tip-date">{fullDate(t.date)}</b>
+            <span className={`dst-tip-kind ${kind(t.pnl)}`}>{kind(t.pnl) === "up" ? "Profit" : kind(t.pnl) === "down" ? "Loss" : "Flat"}</span>
+          </span>
+          <span className="dst-tip-seq">Trading day {tip.i + 1} of {n}{tip.i + 1 === n ? " · latest" : tip.i === 0 ? " · oldest" : ""}</span>
+          <span className="dst-tip-row"><span>Net P&amp;L</span><b>{money(t.pnl)}</b></span>
+          {capital ? <span className="dst-tip-row"><span>Daily return</span><b>{pct((100 * t.pnl) / capital, 4)}</b></span> : null}
+          {t.trades != null && <span className="dst-tip-row"><span>Trades</span><b>{t.trades}</b></span>}
+        </span>,
+        document.body,
+      )}
       <style jsx global>{`
-        .dst { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
-        .dst-wrap { flex-wrap: wrap; }
-        .dst-boxes { display: inline-flex; flex-wrap: wrap; gap: 3px; }
-        .dst-row .dst-boxes { max-width: 104px; }
-        .dst-box { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--text-faint); opacity: .55; }
-        .dst-wrap .dst-box { width: 16px; height: 16px; border-radius: 4px; }
-        .dst-box.up { background: var(--gain); opacity: 1; }
-        .dst-box.down { background: var(--loss); opacity: 1; }
-        .dst-more, .dst-count { font-size: 10.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+        .dst { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5px; vertical-align: middle; }
+        .dst-months { display: flex; flex-direction: column; gap: 6px; }
+        .dst-wrap .dst-months { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; }
+        .dst-month { display: flex; flex-direction: column; gap: 3px; }
+        .dst-mlabel { font-size: 10px; font-weight: 700; letter-spacing: .02em; color: var(--text-muted); white-space: nowrap; }
+        .dst-boxes { display: flex; flex-wrap: wrap; gap: 4px; padding: 1px; }
+        .dst-row .dst-boxes { max-width: 142px; }
+        .dst-box { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; font-style: normal;
+          font-size: 10px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; cursor: default;
+          background: var(--canvas-soft); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--panel-border); }
+        .dst-wrap .dst-box { width: 24px; height: 24px; border-radius: 5px; font-size: 11px; }
+        .dst-box.up { background: var(--gain-solid); color: var(--on-accent); box-shadow: none; }
+        .dst-box.down { background: var(--loss-solid); color: var(--on-accent); box-shadow: none; }
+        .dst-box.latest { outline: 2px solid var(--text); outline-offset: 1px; }
+        .dst-more { padding: 1px 7px; border: 1px solid var(--panel-border); border-radius: 99px; background: var(--panel);
+          font-size: 10.5px; font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+        .dst-more:hover { border-color: var(--panel-border-hover); color: var(--text); }
+        .dst-tip { position: fixed; z-index: 1100; transform: translate(-50%, -100%); pointer-events: none; display: flex; flex-direction: column;
+          gap: 3px; min-width: 178px; padding: 9px 11px; border-radius: 8px; background: var(--tooltip); color: var(--tooltip-text);
+          box-shadow: var(--shadow-lg); font-size: 11.5px; line-height: 1.35; }
+        .dst-tip.below { transform: translate(-50%, 0); }
+        .dst-tip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .dst-tip-date { font-size: 12.5px; white-space: nowrap; }
+        .dst-tip-kind { padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 800; color: var(--on-accent);
+          background: var(--tooltip-muted); }
+        .dst-tip-kind.up { background: var(--gain-solid); }
+        .dst-tip-kind.down { background: var(--loss-solid); }
+        .dst-tip-kind.flat { color: var(--tooltip); }
+        .dst-tip-seq { color: var(--tooltip-muted); margin-bottom: 2px; }
+        .dst-tip-row { display: flex; justify-content: space-between; gap: 14px; }
+        .dst-tip-row > span { color: var(--tooltip-muted); }
+        .dst-tip-row b { font-variant-numeric: tabular-nums; }
+        .dst-count { font-size: 10.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
         .dst-num { font-weight: 700; font-variant-numeric: tabular-nums; }
         .dst-bar { display: flex; width: 110px; height: 8px; border-radius: 99px; overflow: hidden; background: var(--canvas-soft); }
         .dst-bar i { display: block; height: 100%; }
@@ -106,8 +200,7 @@ export function DayStrip({ days, max }: { days: StripDay[]; max?: number }) {
         .dst-pct { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; text-align: left; }
         .dst-legend { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 11.5px; color: var(--text-muted); }
         .dst-legend span { display: inline-flex; align-items: center; gap: 5px; }
-        .dst-legend .dst-box { opacity: 1; }
-        .dst-legend .dst-box.flat { opacity: .55; }
+        .dst-legend .dst-box { width: 18px; height: 18px; font-size: 9.5px; }
       `}</style>
     </span>
   );
@@ -133,10 +226,15 @@ export function WinLossBar({ days }: { days: StripDay[] }) {
 export function DayLegend() {
   return (
     <span className="dst-legend">
-      <span><i className="dst-box up" /> Profitable day</span>
-      <span><i className="dst-box down" /> Loss-making day</span>
-      <span><i className="dst-box flat" /> Flat day</span>
-      <span>Win/Loss % = days in profit ÷ days with a closed trade; the boxes show the newest 12 days</span>
+      <span><i className="dst-box up">10</i> Profitable day</span>
+      <span><i className="dst-box down">11</i> Loss-making day</span>
+      <span><i className="dst-box flat">12</i> Flat day</span>
+      <span><i className="dst-box up latest">13</i> Latest day (outlined)</span>
+      <span>
+        The number is the day of the month; boxes read oldest → latest, left to right and then the next row, under each
+        month. A row shows its latest 12 days: &quot;+N more days&quot; shows the earlier ones. Hover a box for its date,
+        trading-day number, net P&amp;L, daily return and trades. Win/Loss % = days in profit ÷ days with a closed trade.
+      </span>
     </span>
   );
 }
@@ -195,7 +293,7 @@ export function Consistency({ days, title }: { days: StripDay[]; title?: string 
 }
 
 /** A leaderboard row's four cells - Daily performance, Win days, Loss days, Win/Loss % - loaded once the row is on screen. */
-export function DayCells({ id, stamp, mkt, max = 12 }: { id: string; stamp: string; mkt: string | null; max?: number }) {
+export function DayCells({ id, stamp, mkt, capital, max = 12 }: { id: string; stamp: string; mkt: string | null; capital?: number; max?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [seen, setSeen] = useState(false);
   const [days, setDays] = useState<StripDay[] | null>(null);
@@ -218,7 +316,7 @@ export function DayCells({ id, stamp, mkt, max = 12 }: { id: string; stamp: stri
   return (<>
     <td className="dst-td">
       <span ref={ref}>
-        {days ? (days.length ? <DayStrip days={days} max={max} /> : <span className="dst-count">no closed trade yet</span>)
+        {days ? (days.length ? <DayStrip days={days} max={max} capital={capital} /> : <span className="dst-count">no closed trade yet</span>)
           : <span className="dst-count">{err ? "could not read" : "…"}</span>}
       </span>
     </td>

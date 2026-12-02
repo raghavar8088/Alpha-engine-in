@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { REASON_LABEL, analyse, type DbdTrade } from "./dailyPnl";
 import { Consistency, DayStrip, WinLossBar, dayCounts, loadTrades } from "./dailyStrip";
-import { day, inr, istTime, pct, price, rupees, tone } from "./format";
+import { day, dollars, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskBreakdown } from "./RiskRank";
 import type { RiskRow } from "./rankEngine";
 
@@ -16,7 +16,11 @@ import type { RiskRow } from "./rankEngine";
 export type DbdTarget = { id: string; name: string; capital: number; mkt?: string | null; market?: string | null; channel?: string;
   stamp?: string;
   // its place on the board it was opened from (the risk-adjusted rank), shown as the "Strategy ranking" section
-  risk?: { row: RiskRow; n: number } };
+  risk?: { row: RiskRow; n: number };
+  // a REAL-MONEY strategy of a Delta desk (2 Dec 2026, the Delta Exchange Live Trading module): its trades come from
+  // `load` (deltaDays.ts), money is in dollars, a day is the IST day a real trade closed, and returns are on `capital` =
+  // the most margin it held at one time (the desk's Return % basis). Absent: a Premium paper account, as before.
+  real?: { load: () => Promise<DbdTrade[]> } };
 
 export default function DayByDay({ target, onClose }: { target: DbdTarget; onClose: () => void }) {
   const [trades, setTrades] = useState<DbdTrade[] | null>(null);
@@ -24,13 +28,18 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
   const [hover, setHover] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
+  const real = target.real ?? null;
   useEffect(() => {
     let live = true;
-    loadTrades(target.id, target.stamp ?? "")
+    (real ? real.load() : loadTrades(target.id, target.stamp ?? ""))
       .then((out) => { if (live) { setTrades(out); setError(null); } })
-      .catch((e) => { if (live) setError(e instanceof Error ? e.message : "Could not read this account's trades."); });
+      .catch((e) => { if (live) setError(e instanceof Error ? e.message : `Could not read this ${real ? "strategy" : "account"}'s trades.`); });
     return () => { live = false; };
-  }, [target.id, target.stamp]);
+  }, [target.id, target.stamp, real]);
+  // money: rupees on a paper account; dollars on a real-money Delta strategy
+  const money = real ? (n: number) => dollars(n) : inr;
+  const bal = real ? (n: number) => dollars(n, false) : rupees;
+  const zero = real ? "$0" : "₹0";
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -39,7 +48,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
     return () => window.removeEventListener("keydown", k);
   }, [onClose]);
 
-  const cap = target.capital || 1000000;
+  const cap = real ? target.capital : target.capital || 1000000;
   const r = useMemo(() => (trades ? analyse(trades, cap, target.mkt) : null), [trades, cap, target.mkt]);
   const lakh = cap % 100000 === 0 ? ` (${cap / 100000} lakh)` : "";
   const year = r?.last ? r.last.slice(0, 4) : "";
@@ -64,7 +73,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
   return (
     <div className="dbd-back" onClick={onClose} role="presentation">
-      <div className="dbd-box" ref={box} tabIndex={-1} role="dialog" aria-modal="true"
+      <div className={`dbd-box${real ? " dbd-real" : ""}`} ref={box} tabIndex={-1} role="dialog" aria-modal="true"
         aria-label={`Day-by-day P&L of ${target.id}`} onClick={(e) => e.stopPropagation()}>
         <div className="dbd-head">
           <div>
@@ -74,32 +83,45 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
           <button className="ps-chip" onClick={onClose}>Close</button>
         </div>
 
-        {error ? <p className="ps-foot ps-neg">{error}</p> : !r ? <p className="ps-foot">Reading every trade of this account…</p> : r.days.length === 0 ? (
-          <p className="ps-foot">No closed trade yet{target.market ? ` on ${target.market}` : ""}, so there is no day to show.{r.open ? ` ${r.open} position${r.open === 1 ? " is" : "s are"} open (${inr(r.openPnl)}).` : ""}</p>
+        {error ? <p className="ps-foot ps-neg">{error}</p> : !r ? <p className="ps-foot">{`Reading every trade of this ${real ? "strategy" : "account"}…`}</p> : r.days.length === 0 ? (
+          <p className="ps-foot">No closed trade yet{target.market ? ` on ${target.market}` : ""}, so there is no day to show.{r.open ? ` ${r.open} position${r.open === 1 ? " is" : "s are"} open (${money(r.openPnl)}).` : ""}</p>
         ) : (<>
           <p className="dbd-lead">
-            Daily deployed capital: <b>{rupees(cap)}{lakh}</b>
+            {real ? <>Capital basis: <b>{bal(cap)}</b>, the most margin this strategy held on Delta at one time</>
+              : <>Daily deployed capital: <b>{bal(cap)}{lakh}</b></>}
             <br />Period: <b>{day(r.first!)} – {day(r.last!)} {year}</b>
           </p>
-          <p className="ps-foot">
-            Returns use the net P&amp;L, after all costs, of all {r.trades} closed trades{target.market ? ` on ${target.market}` : ""}, with the daily
-            capital fixed at {rupees(cap)} and no compounding. A day is a day this strategy closed a trade; days with no trade are left out.
-          </p>
+          {real ? (
+            <p className="ps-foot">
+              {`Real money on Delta Exchange. Returns use the net P&L, after Delta's fees, of all ${r.trades} closed real trades, on `
+                + "that capital basis (the desk's Return % basis) with no compounding. A day is an IST day on which one of its real trades "
+                + "closed, as the desk counts its Trading days; days with none are left out."}
+            </p>
+          ) : (
+            <p className="ps-foot">
+              Returns use the net P&amp;L, after all costs, of all {r.trades} closed trades{target.market ? ` on ${target.market}` : ""}, with the daily
+              capital fixed at {bal(cap)} and no compounding. A day is a day this strategy closed a trade; days with no trade are left out.
+            </p>
+          )}
 
           <div className="pd-tiles dbd-tiles">
-            <div className="pd-tile"><span className="ps-stat-label">Total net profit</span><span className={`pd-tile-val ${tone(r.total)}`}>{inr(r.total)}</span></div>
+            <div className="pd-tile"><span className="ps-stat-label">Total net profit</span><span className={`pd-tile-val ${tone(r.total)}`}>{money(r.total)}</span></div>
             <div className="pd-tile"><span className="ps-stat-label">Total return</span><span className={`pd-tile-val ${tone(r.totalRet)}`}>{pct(r.totalRet, 4)}</span></div>
             <div className="pd-tile"><span className="ps-stat-label">Average daily return</span><span className={`pd-tile-val ${tone(r.avgDayRet)}`}>{pct(r.avgDayRet, 4)}</span></div>
             <div className="pd-tile"><span className="ps-stat-label">Trading days</span><span className="pd-tile-val">{r.days.length}</span></div>
-            <div className="pd-tile"><span className="ps-stat-label">Average daily profit</span><span className={`pd-tile-val ${tone(r.avgDay)}`}>{inr(r.avgDay ?? 0)}</span></div>
+            <div className="pd-tile"><span className="ps-stat-label">Average daily profit</span><span className={`pd-tile-val ${tone(r.avgDay)}`}>{money(r.avgDay ?? 0)}</span></div>
           </div>
 
           <h4 className="dbd-h">Daily performance</h4>
           <div className="dbd-strip-row">
-            <DayStrip days={strip} />
+            <DayStrip days={strip} capital={cap} money={money} />
             <span className="dbd-wl"><b className="ps-pos">{counts.up} win days</b> · <b className="ps-neg">{counts.down} loss days</b> <WinLossBar days={strip} /></span>
           </div>
-          <p className="ps-foot dbd-tight">One box per trading day, oldest first: green a day in profit, red a day in loss, grey a flat day. Hover a box for its day.</p>
+          <p className="ps-foot dbd-tight">
+            One box per {real ? "IST day on which one of its real trades closed" : "trading day with a closed trade"}, numbered with its day of the month and read oldest to latest - left
+            to right, then the next row, under each month; the latest day is outlined. Green a day in profit, red a day in
+            loss, grey a flat day. Hover a box for its date, trading-day number, net P&amp;L, daily return and trades.
+          </p>
 
           <h4 className="dbd-h">Daily consistency</h4>
           <Consistency days={strip} title={`${target.id} — Daily consistency`} />
@@ -118,13 +140,13 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                   <tr key={d.date}>
                     <td>{day(d.date)}{d.provisional ? <span className="dbd-prov" title="Today's bars are not final yet"> provisional</span> : null}</td>
                     <td>{d.trades}</td><td>{d.wins}</td>
-                    <td className={tone(d.pnl)}>{inr(d.pnl)}</td>
+                    <td className={tone(d.pnl)}>{money(d.pnl)}</td>
                     <td className={tone(d.ret)}>{pct(d.ret, 4)}</td>
-                    <td className={tone(d.cum)}>{inr(d.cum)}</td>
+                    <td className={tone(d.cum)}>{money(d.cum)}</td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot><tr><td>Total</td><td>{r.trades}</td><td>{r.wins}</td><td className={tone(r.total)}>{inr(r.total)}</td><td className={tone(r.totalRet)}>{pct(r.totalRet, 4)}</td><td /></tr></tfoot>
+              <tfoot><tr><td>Total</td><td>{r.trades}</td><td>{r.wins}</td><td className={tone(r.total)}>{money(r.total)}</td><td className={tone(r.totalRet)}>{pct(r.totalRet, 4)}</td><td /></tr></tfoot>
             </table>
           </div>
 
@@ -137,24 +159,24 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                   <span className="dbd-bar-half dbd-left">{d.pnl < 0 && <i className="dbd-bar neg" style={{ width: `${(100 * -d.pnl) / maxAbs}%` }} />}</span>
                   <span className="dbd-bar-half">{d.pnl > 0 && <i className="dbd-bar pos" style={{ width: `${(100 * d.pnl) / maxAbs}%` }} />}</span>
                 </span>
-                <span className={`dbd-bar-val ${tone(d.pnl)}`}>{inr(d.pnl)}</span>
+                <span className={`dbd-bar-val ${tone(d.pnl)}`}>{money(d.pnl)}</span>
               </div>
             ))}
           </div>
 
           <h4 className="dbd-h">3. Cumulative profit growth</h4>
-          <p className="ps-foot dbd-tight">Starting capital {rupees(cap)} → {rupees(cap + r.total)}</p>
+          <p className="ps-foot dbd-tight">{real ? "Capital basis" : "Starting capital"} {bal(cap)} → {bal(cap + r.total)}</p>
           <svg viewBox={`0 0 ${W} ${H}`} className="ps-curve-svg" role="img"
-            aria-label={`Equity from ${rupees(cap)} to ${rupees(cap + r.total)}`}
+            aria-label={`Equity from ${bal(cap)} to ${bal(cap + r.total)}`}
             onMouseMove={(e) => {
               const b = e.currentTarget.getBoundingClientRect();
               const px = ((e.clientX - b.left) / b.width) * W;
               setHover(Math.max(0, Math.min(pts.length - 1, Math.round(((px - L) / (W - L - R)) * (pts.length - 1)))));
             }} onMouseLeave={() => setHover(null)}>
             <line x1={L} x2={W - R} y1={Y(cap)} y2={Y(cap)} className="ps-zero" />
-            <text x={L - 6} y={Y(hi) + 3} textAnchor="end" className="ps-tick">{inr(hi - cap)}</text>
-            <text x={L - 6} y={Y(cap) + 3} textAnchor="end" className="ps-tick">₹0</text>
-            {lo < cap && <text x={L - 6} y={Y(lo) + 3} textAnchor="end" className="ps-tick">{inr(lo - cap)}</text>}
+            <text x={L - 6} y={Y(hi) + 3} textAnchor="end" className="ps-tick">{money(hi - cap)}</text>
+            <text x={L - 6} y={Y(cap) + 3} textAnchor="end" className="ps-tick">{zero}</text>
+            {lo < cap && <text x={L - 6} y={Y(lo) + 3} textAnchor="end" className="ps-tick">{money(lo - cap)}</text>}
             <path d={path} className="ps-line" />
             <text x={X(0)} y={H - 7} className="ps-tick">Start</text>
             {tickIdx.map((i) => <text key={i} x={X(i)} y={H - 7} textAnchor={i === pts.length - 1 ? "end" : "middle"} className="ps-tick">{day(pts[i].date)}</text>)}
@@ -164,7 +186,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             </>)}
           </svg>
           <div className="ps-curve-tip">
-            {hover != null ? (<><b>{hover === 0 ? "Start" : day(pts[hover].date)}</b>: {rupees(pts[hover].v)}, {inr(pts[hover].v - cap)} since the start</>)
+            {hover != null ? (<><b>{hover === 0 ? "Start" : day(pts[hover].date)}</b>: {bal(pts[hover].v)}, {money(pts[hover].v - cap)} since the start</>)
               : <span className="ps-faint">Hover the line for any day</span>}
           </div>
 
@@ -173,21 +195,21 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <table className="ps-table dbd-table dbd-metrics">
               <thead><tr><th>Metric</th><th>Result</th></tr></thead>
               <tbody>
-                <tr><td>Daily capital</td><td>{rupees(cap)}</td></tr>
+                <tr><td>{real ? "Capital basis (most margin held at once)" : "Daily capital"}</td><td>{bal(cap)}</td></tr>
                 <tr><td>Total trading days</td><td>{r.days.length}</td></tr>
                 <tr><td>Total trades</td><td>{r.trades}</td></tr>
                 <tr><td>Winning trades</td><td>{r.wins}</td></tr>
-                <tr><td>Losing trades</td><td>{r.losses}{r.flat ? ` (and ${r.flat} at exactly ₹0)` : ""}</td></tr>
+                <tr><td>Losing trades</td><td>{r.losses}{r.flat ? ` (and ${r.flat} at exactly ${zero})` : ""}</td></tr>
                 <tr><td>Trade win rate</td><td>{r.winRate == null ? "—" : `${r.winRate.toFixed(2)}%`}</td></tr>
                 <tr><td>Profitable days</td><td>{r.upDays}</td></tr>
                 <tr><td>Loss-making days</td><td>{r.downDays}{r.flatDays ? ` (and ${r.flatDays} flat)` : ""}</td></tr>
                 <tr><td>Daily win rate</td><td>{r.dayWinRate == null ? "—" : `${r.dayWinRate.toFixed(2)}%`}</td></tr>
-                <tr><td>Best day{r.best ? ` – ${day(r.best.date)}` : ""}</td><td className={tone(r.best?.pnl)}>{r.best ? inr(r.best.pnl) : "—"}</td></tr>
-                <tr><td>Worst day{r.worst ? ` – ${day(r.worst.date)}` : ""}</td><td className={tone(r.worst?.pnl)}>{r.worst ? inr(r.worst.pnl) : "—"}</td></tr>
-                <tr><td>Peak cumulative profit</td><td className={tone(r.peak)}>{r.peak > 0 ? `${inr(r.peak)} (${day(r.peakDate!)})` : "never above the start"}</td></tr>
-                <tr><td>Current cumulative profit</td><td className={tone(r.total)}>{inr(r.total)}</td></tr>
-                <tr><td>Maximum day-end drawdown</td><td className={r.maxDd > 0 ? "ps-neg" : ""}>{rupees(r.maxDd)}</td></tr>
-                <tr><td>Drawdown relative to initial capital</td><td>{r.maxDdPct.toFixed(4)}%</td></tr>
+                <tr><td>Best day{r.best ? ` – ${day(r.best.date)}` : ""}</td><td className={tone(r.best?.pnl)}>{r.best ? money(r.best.pnl) : "—"}</td></tr>
+                <tr><td>Worst day{r.worst ? ` – ${day(r.worst.date)}` : ""}</td><td className={tone(r.worst?.pnl)}>{r.worst ? money(r.worst.pnl) : "—"}</td></tr>
+                <tr><td>Peak cumulative profit</td><td className={tone(r.peak)}>{r.peak > 0 ? `${money(r.peak)} (${day(r.peakDate!)})` : "never above the start"}</td></tr>
+                <tr><td>Current cumulative profit</td><td className={tone(r.total)}>{money(r.total)}</td></tr>
+                <tr><td>Maximum day-end drawdown</td><td className={r.maxDd > 0 ? "ps-neg" : ""}>{bal(r.maxDd)}</td></tr>
+                <tr><td>{real ? "Drawdown relative to the capital basis" : "Drawdown relative to initial capital"}</td><td>{r.maxDdPct.toFixed(4)}%</td></tr>
                 <tr><td>Total return</td><td className={tone(r.totalRet)}>{pct(r.totalRet, 4)}</td></tr>
                 <tr><td>Average daily return</td><td className={tone(r.avgDayRet)}>{pct(r.avgDayRet, 4)}</td></tr>
               </tbody>
@@ -201,7 +223,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
               <thead><tr><th>Trading period</th><th>Estimated profit</th><th>Return</th></tr></thead>
               <tbody>
                 {r.projection.map((p) => (
-                  <tr key={p.days}><td>{p.days} day{p.days === 1 ? "" : "s"}</td><td className={tone(p.pnl)}>{inr(p.pnl)}</td><td className={tone(p.ret)}>{pct(p.ret, 4)}</td></tr>
+                  <tr key={p.days}><td>{p.days} day{p.days === 1 ? "" : "s"}</td><td className={tone(p.pnl)}>{money(p.pnl)}</td><td className={tone(p.ret)}>{pct(p.ret, 4)}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -213,18 +235,18 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <li>
               {r.total > 0 ? "The strategy is in profit over these days" : r.total < 0 ? "The strategy is in loss over these days" : "The strategy is flat over these days"}
               {r.streak && r.streak.days > 1 && r.streak.kind !== "flat"
-                ? `, and its last ${r.streak.days} trading days were all ${r.streak.kind === "up" ? "profitable" : "loss-making"} (${inr(r.streak.pnl)}).`
-                : r.streak ? `; its latest day (${day(r.last!)}) was ${r.streak.kind === "up" ? "profitable" : r.streak.kind === "down" ? "loss-making" : "flat"} (${inr(r.days[r.days.length - 1].pnl)}).` : "."}
+                ? `, and its last ${r.streak.days} trading days were all ${r.streak.kind === "up" ? "profitable" : "loss-making"} (${money(r.streak.pnl)}).`
+                : r.streak ? `; its latest day (${day(r.last!)}) was ${r.streak.kind === "up" ? "profitable" : r.streak.kind === "down" ? "loss-making" : "flat"} (${money(r.days[r.days.length - 1].pnl)}).` : "."}
             </li>
-            {r.peak > 0 && <li>Peak profit on {day(r.peakDate!)}: {inr(r.peak)}.</li>}
+            {r.peak > 0 && <li>Peak profit on {day(r.peakDate!)}: {money(r.peak)}.</li>}
             {r.peak > 0 && r.givenBack > 0 && (
-              <li>Given back since that peak: {rupees(r.givenBack)}, {r.givenBackPct!.toFixed(2)}% of it; {r.total >= 0 ? `profit left: ${inr(r.total)}` : `now ${inr(r.total)} below the start`}.</li>
+              <li>Given back since that peak: {bal(r.givenBack)}, {r.givenBackPct!.toFixed(2)}% of it; {r.total >= 0 ? `profit left: ${money(r.total)}` : `now ${money(r.total)} below the start`}.</li>
             )}
             <li>
               Trade win rate {r.winRate == null ? "—" : `${r.winRate.toFixed(2)}%`} and daily win rate {r.dayWinRate == null ? "—" : `${r.dayWinRate.toFixed(2)}%`}.
               {r.days.length < 60 ? ` ${r.days.length} trading day${r.days.length === 1 ? " is" : "s is"} a small sample for judging whether this lasts.` : ""}
             </li>
-            {r.open > 0 && <li>{r.open} position{r.open === 1 ? " is" : "s are"} still open ({inr(r.openPnl)} at the last price); they count in no day until they close.</li>}
+            {r.open > 0 && <li>{r.open} position{r.open === 1 ? " is" : "s are"} still open ({money(r.openPnl)} at the last price); they count in no day until they close.</li>}
           </ul>
 
           <h4 className="dbd-h">7. Trade history ({history.length})</h4>
@@ -248,24 +270,58 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                     <td>{price(t.open ? t.last : t.exit)}</td>
                     <td>{t.open ? "—" : istTime(t.exit_t)}</td>
                     <td>{t.open ? "Open" : `${REASON_LABEL[t.reason ?? ""] ?? t.reason ?? "—"}${t.sealed === false ? " (provisional)" : ""}`}</td>
-                    <td className={tone(t.pnl)}>{inr(t.pnl ?? 0)}</td>
+                    <td className={tone(t.pnl)}>{money(t.pnl ?? 0)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="ps-foot">
-            Every trade this strategy took{target.market ? ` on ${target.market}` : ""}, newest first, net of all costs; an open one shows its last price.
+            {real ? "Every real trade of this strategy on this desk, newest first, after Delta's fees; an open one shows its P&L now at the last mark."
+              : `Every trade this strategy took${target.market ? ` on ${target.market}` : ""}, newest first, net of all costs; an open one shows its last price.`}
             {skippedN ? ` ${skippedN} signal${skippedN === 1 ? " was" : "s were"} not taken (the account could not size ${skippedN === 1 ? "it" : "them"}) and ${skippedN === 1 ? "is" : "are"} not listed.` : ""}
           </p>
-          <p className="ps-foot">
-            Calculated from this account&apos;s own paper trades as the desk recorded them. Days marked provisional hold trades of a session whose bars are
-            not final yet; they are sealed after the close and never rewritten.
-          </p>
+          {real ? (
+            <p className="ps-foot">{"Calculated from the desk's own records of this strategy's real trades on Delta Exchange."}</p>
+          ) : (
+            <p className="ps-foot">
+              Calculated from this account&apos;s own paper trades as the desk recorded them. Days marked provisional hold trades of a session whose bars are
+              not final yet; they are sealed after the close and never rewritten.
+            </p>
+          )}
         </>)}
       </div>
 
       <style jsx global>{`
+        /* the real-money (Delta) modal opens on a page without the Premium page's styles: the ones it uses, copied here.
+           :where() adds no weight, so the .dbd-* rules below still win, and on the Premium page nothing here matches. */
+        :where(.dbd-real) .ps-foot { margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
+        :where(.dbd-real) .ps-faint { color: var(--text-faint); }
+        :where(.dbd-real) .ps-pos { color: var(--gain) !important; }
+        :where(.dbd-real) .ps-neg { color: var(--loss) !important; }
+        :where(.dbd-real) .ps-chip { background: var(--canvas-soft); border: 1px solid var(--panel-border); color: var(--text-muted);
+          padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        :where(.dbd-real) .ps-stat-label { font-size: 10.5px; color: var(--text-faint); font-weight: 700; }
+        :where(.dbd-real) .pd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+        :where(.dbd-real) .pd-tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px;
+          background: var(--panel); border: 1px solid var(--panel-border); }
+        :where(.dbd-real) .pd-tile-val { font-size: 22px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+        :where(.dbd-real) .ps-scroll { overflow-x: auto; }
+        :where(.dbd-real) .ps-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+        :where(.dbd-real) .ps-table th { text-align: right; font-size: 10.5px; font-weight: 800; color: var(--text-muted);
+          text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px; border-bottom: 1px solid var(--panel-border);
+          white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
+        :where(.dbd-real) .ps-table td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--panel-border);
+          white-space: nowrap; color: var(--text); }
+        :where(.dbd-real) .ps-table th:first-child, :where(.dbd-real) .ps-table td:first-child { text-align: left; }
+        :where(.dbd-real) .ps-table tbody tr:hover td { background: var(--canvas-soft); }
+        :where(.dbd-real) .ps-curve-svg { width: 100%; height: auto; display: block; margin-top: 6px; cursor: crosshair; }
+        :where(.dbd-real) .ps-zero { stroke: var(--panel-border-hover); stroke-width: 1; }
+        :where(.dbd-real) .ps-line { fill: none; stroke: var(--purple); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        :where(.dbd-real) .ps-cross { stroke: var(--text-faint); stroke-width: 1; }
+        :where(.dbd-real) .ps-dot { fill: var(--purple); stroke: var(--panel); stroke-width: 2; }
+        :where(.dbd-real) .ps-tick { font-size: 9.5px; fill: var(--text-faint); font-variant-numeric: tabular-nums; }
+        :where(.dbd-real) .ps-curve-tip { min-height: 18px; margin-top: 4px; font-size: 11.5px; color: var(--text-muted); }
         .dbd-back { position: fixed; inset: 0; z-index: 1000; background: rgba(8, 14, 30, 0.55); display: flex; justify-content: center;
                     align-items: flex-start; overflow-y: auto; padding: 32px 16px; }
         .dbd-box { width: 100%; max-width: 900px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
@@ -294,7 +350,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
         .dbd-bar.pos { background: var(--gain); }
         .dbd-bar.neg { background: var(--loss); }
         .dbd-bar-val { text-align: right; font-variant-numeric: tabular-nums; }
-        .dbd-strip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+        .dbd-strip-row { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
         .dbd-wl { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; }
         .dbd-obs { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.65; }
         .dbd-open { margin-top: 5px; padding: 3px 10px !important; font-size: 11px !important; }
