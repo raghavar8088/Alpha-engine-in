@@ -3667,6 +3667,76 @@ async def flatten(pin: str | None = None, desk: str = "gold") -> dict:
         return await _flatten_one(pin)
 
 
+# -- one trade closed now (2 Dec 2026) --------------------------------------------------------------------------------
+# The owner's ask: close some open real trades of the bitcoin desk now, and only those - Flatten closes every trade of a
+# desk and switches it off. The trade is marked closing and this desk's pass closes it the way a paper exit closes one
+# (_close_own): its own stop and target on Delta cancelled first, then only its own contracts closed at the market (a
+# leg that filled meanwhile counts), the close recorded. The desk's switch and every strategy's own switch and lots stay
+# as they are; its paper trade is never copied again (one paper trade, one real trade). It sends a real order, so it
+# needs the words REAL MONEY (and the PIN when the server requires one).
+OWNER_CLOSE = "closed by the owner"
+
+
+async def _close_trade_one(tid, confirm: str | None = None, pin: str | None = None) -> dict:
+    db = _db()
+    if db is None:
+        return {"ok": False, "why": "the paper desk's database is not configured on this server"}
+    if str(confirm or "").strip().upper() != CONFIRM:
+        return {"ok": False, "why": f"closing a real trade sends a market order to Delta: it needs the words {CONFIRM}"}
+    tid = str(tid or "").strip()
+    if not tid:
+        return {"ok": False, "why": "which trade? Its id is missing"}
+    st = await _state(db)
+    why = await _check_pin(db, st, pin)
+    if why:
+        return {"ok": False, "why": why}
+    async with _LOCKS[_d().key]:                    # no pass of this desk between the read and the mark
+        t = await _tc(db).find_one({"_id": tid})
+        if t is None:
+            return {"ok": False, "why": f"{tid!r} is not one of this desk's trades"}
+        async with _plock(t["product"]):            # nor the watcher, which closes only a trade it re-reads open
+            t = await _tc(db).find_one({"_id": tid}) or t
+            name, status = f"{t.get('acct')} {t.get('product')}", t.get("status")
+            if status == "closed":
+                return {"ok": False, "why": f"{name} is already closed ({t.get('close_reason') or 'closed'})"}
+            if status == "entering":
+                return {"ok": False, "why": f"{name} is still being entered on Delta: try again in a few seconds"}
+            if status not in ("open", "closing"):
+                return {"ok": False, "why": f"{name} is not an open trade ({status})"}
+            if t.get("mode") != "live":
+                return {"ok": False, "why": f"{name} is a shadow trade: nothing is held on Delta for it"}
+            if not _own(t):
+                return {"ok": False, "why": f"{name} is a trade from before 15 Nov whose bracket covers the whole "
+                                            "position: only Flatten closes it"}
+            already = status == "closing"           # being closed already (its own reason kept): only tried again
+            if not already:
+                await _set_trade(db, tid, status="closing", close_reason=OWNER_CLOSE)
+    logger.info("[premium live %s] %s: %s", _d().key, name, "closing, tried again on the owner's ask" if already
+                else OWNER_CLOSE)
+    try:
+        cyc = await _cycle_one()
+    except Exception as exc:  # noqa: BLE001 - it is marked closing: every pass of the loop closes it
+        logger.warning("[premium live %s] the pass closing %s failed", _d().key, name, exc_info=True)
+        cyc = {"error": f"the pass failed: {exc}"[:300]}
+    t = await _tc(db).find_one({"_id": tid}) or {}
+    done = t.get("status") == "closed"
+    return {"ok": True, "id": tid, "acct": t.get("acct"), "product": t.get("product"), "status": t.get("status"),
+            "closed": done, "already_closing": already, "exit_price": t.get("exit_price"), "pnl_usd": t.get("pnl_usd"),
+            "close_reason": t.get("close_reason"),
+            **({} if done else {"note": f"Delta did not confirm the close in this pass: it stays closing and every "
+                                        f"pass (each {TICK_S} s) tries again"}),
+            "cycle": cyc}
+
+
+async def close_trade(tid, confirm: str | None = None, pin: str | None = None, desk: str = "gold") -> dict:
+    """Close one open real trade of one desk (the gold desk unless named) now, at the market, after cancelling its own
+    stop and target on Delta. Needs confirm=REAL MONEY (and the PIN when one is required). Nothing else changes."""
+    if desk not in DESKS:
+        return {"ok": False, "why": f"unknown desk {desk!r}"}
+    with _use(desk):
+        return await _close_trade_one(tid, confirm, pin)
+
+
 async def _set_risk_one(risk_usd, pin: str | None = None) -> dict:
     db = _db()
     if db is None:
@@ -4370,7 +4440,8 @@ async def _status_one() -> dict:
                    "drift_frac": DRIFT_FRAC, "tick_s": TICK_S, "follow_all": _d().follow_all,
                    "daily_stop_on": not _d().follow_all, "contract_cap_on": not _d().follow_all,
                    "waiting": len(_WAITING.get(_d().key, {})),
-                   "pick_cfg": True, "lots_default": LOTS_DEFAULT, "lots_max": dict(LOTS_MAX)},
+                   "pick_cfg": True, "lots_default": LOTS_DEFAULT, "lots_max": dict(LOTS_MAX),
+                   "close_trade": True},       # this server closes one trade on the owner's ask (2 Dec 2026)
         "pick_log": [x for x in (st.get("pick_log") or []) if isinstance(x, dict)][-30:], "rank_method": RANK_METHOD,
         "today": today, "totals": totals, "picked_at": _d().picked_at, "picks": picks,
         "results": None if res is None else res["desk"],

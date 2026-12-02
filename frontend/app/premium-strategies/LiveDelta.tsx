@@ -144,7 +144,9 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
     // false on a desk that copies every signal (19 Nov): no daily loss stop, no cap on what one contract may lose
     daily_stop_on?: boolean; contract_cap_on?: boolean;
     // true on a server that takes each strategy's own lots and switch (23 Nov)
-    pick_cfg?: boolean; lots_default?: number; lots_max?: Record<string, number> };
+    pick_cfg?: boolean; lots_default?: number; lots_max?: Record<string, number>;
+    // true on a server that closes one trade on the owner's ask (2 Dec 2026)
+    close_trade?: boolean };
   rank_method?: string;
   pick_log?: { key: string; at: number; from: { contracts: number; on: boolean }; to: { contracts: number; on: boolean } }[];
   today: { live: number; shadow: number }; totals: { live: Totals; shadow: Totals }; picked_at: string; picks: Pick[];
@@ -905,7 +907,7 @@ const COL_ORDER: Record<ColOrder, ColGroup[]> = {
 /** What the page shows, given the desk's status: no state of its own beyond its props (and the trade-log filter). */
 export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, saved, ask, pendingRisk, busy, msg, onToggle,
   onShadow, onFlatten, onRisk, onSubmitPin, onCancel, onForgetPin, intro, onPick, pickBusy = null, pendingPick = null, pickMsg = null, notes = null, onNote, noteBusy = null,
-  noteMax = 1000, scope = null, cols = "classic" }: {
+  noteMax = 1000, scope = null, cols = "classic", onCloseTrade, closeBusy = null, closeMsg = null }: {
   s: LiveStatus; now: number; pin: string; setPin: (v: string) => void; remember: boolean; setRemember: (v: boolean) => void;
   saved: boolean; ask: Ask; pendingRisk: number | "min" | null; busy: string | null; msg: string | null; onToggle: () => void;
   onShadow: () => void; onFlatten: () => void; onRisk: (r: number | "min") => void; onSubmitPin: () => void; onCancel: () => void;
@@ -920,6 +922,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   scope?: ScopeInfo | null;
   // the strategies table's column order (29 Nov, night): "delta" on the Delta Exchange Live Trading module
   cols?: ColOrder;
+  // one open real trade closed now (2 Dec 2026, the owner's ask): the Delta Exchange Live Trading module passes it;
+  // absent, the open positions show no Close now button
+  onCloseTrade?: (t: LiveTrade) => void; closeBusy?: string | null; closeMsg?: string | null;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const isLive = s.mode === "live";
@@ -934,6 +939,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
     ? (lotsSet ? `each strategy's own lots, 1 contract unless set higher in the strategies table (${lotsSet} ${lotsSet === 1 ? "strategy" : "strategies"} set higher)`
       : "1 contract a trade (the smallest order Delta allows)")
     : `${usd(L.risk_usd)} risked a trade`;
+  const canClose = !!L.close_trade && !!onCloseTrade;   // a server that closes one trade, on the Delta module (2 Dec)
   const canPick = !!L.pick_cfg && !!onPick;     // a server that takes each strategy's own lots and switch
   const noDayStop = L.daily_stop_on === false;   // a desk that copies every signal (19 Nov)
   const noCap = L.contract_cap_on === false;
@@ -1679,6 +1685,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         ) : null}
       </h4>
       {s.protection ? <ProtectionLine p={s.protection} /> : null}
+      {closeMsg && <div className="ld-note ld-pickmsg" role="status">{closeMsg}</div>}
       {s.open.length && !openShown.length ? (
         <p className="ld-dim ld-empty">{isSearch(oName) ? `No real position is open now for ${who(oName)}.` : `${oName} has no real position open now.`}</p>
       ) : s.open.length ? (
@@ -1699,6 +1706,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 <div><dt>Since</dt><dd>{ist(t.opened_at ?? t.created_at)}</dd></div>
               </dl>
               <div className="ld-sub">{t.mode === "shadow" ? "shadow · " : ""}{happened(t)}</div>
+              {canClose && t.mode === "live" && (t.status === "open" || t.status === "closing") ? (
+                <button type="button" className="ld-btn ld-btn-warn ld-pos-close"
+                  disabled={!!busy || !!pickBusy || !!closeBusy || t.status === "closing"}
+                  title="Close this trade only, now: its stop and target on Delta Exchange are cancelled and its contracts closed at the market price, with real money. The desk and every strategy's switch stay as they are."
+                  onClick={() => onCloseTrade?.(t)}>
+                  {closeBusy === t.id ? "Closing…" : t.status === "closing" ? "Closing on Delta…" : "Close now"}
+                </button>
+              ) : null}
             </div>
           ))}
         </div>
@@ -1901,6 +1916,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld .ld-pos-pnl { font-family: var(--font-data); font-size: 20px; font-weight: 700; }
         .ld .ld-pos-dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; margin: 0; }
         .ld .ld-pos-dl dt { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); }
+        .ld .ld-pos-close { align-self: flex-start; padding: 6px 12px; }
         .ld .ld-pos-dl dd { margin: 0; font-family: var(--font-data); font-size: 12.5px; color: var(--text); overflow-wrap: anywhere; }
         .ld .ld-filters { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
         .ld .ld-fchip { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; background: var(--panel);
@@ -2179,6 +2195,8 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
   const [notes, setNotes] = useState<Record<string, Note> | null>(null);
   const [noteMax, setNoteMax] = useState(1000);
   const [noteBusy, setNoteBusy] = useState<string | null>(null);
+  const [closeBusy, setCloseBusy] = useState<string | null>(null);    // the trade being closed now (2 Dec 2026)
+  const [closeMsg, setCloseMsg] = useState<string | null>(null);      // the last close, shown over the open positions
   const notesUrl = `/api/premium-paper/live/notes/${desk}`;
 
   const load = useCallback(async () => {
@@ -2363,6 +2381,46 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
   };
   const onCancel = () => { setAsk(null); setPendingRisk(null); setPendingPick(null); if (!saved) setPin(""); };
   const onForgetPin = () => { forget(); setMsg("The PIN saved on this device is forgotten."); };
+  // one open real trade closed now (2 Dec 2026, the owner's ask): its stop and target on Delta cancelled, its own
+  // contracts closed at the market; the desk and every strategy's switch stay as they are. It asks once, and sends the
+  // words the server needs (and the PIN, when the server requires one).
+  const onCloseTrade = async (t: LiveTrade) => {
+    if (!s || busy || pickBusy || closeBusy) return;
+    const n = t.contracts ?? 0;
+    const p = s.picks.find((x) => x.acct === t.acct && x.mkt === t.mkt);
+    const on = p?.cfg ? p.cfg.on !== false : true;
+    const desk_ = s.mode === "live" ? "ON" : s.mode === "shadow" ? "in its shadow test" : "OFF";
+    if (!window.confirm(`Close ${t.acct}'s ${t.side > 0 ? "long" : "short"} ${t.product} trade now, with real money? `
+      + `Its stop and target on Delta Exchange are cancelled and its ${n} contract${n === 1 ? " is" : "s are"} closed at the `
+      + `market price (open P&L now ${usd(t.unrealised_usd, true)}). Only this trade: the desk stays ${desk_} and ${t.acct} `
+      + `stays ${on ? "ON, so its next signal still trades" : "OFF"}.`)) return;
+    let usePin = "";
+    if (s.pin_required !== false) {          // a server that requires the PIN (none since the owner's choice of 15 Nov)
+      usePin = saved && pin ? pin : (window.prompt(`Your PIN, to close ${t.acct}`) ?? "").trim();
+      if (!usePin) return;
+    }
+    setCloseBusy(t.id);
+    setCloseMsg(null);
+    try {
+      const r = await apiFetch(`/api/premium-paper/live/desk/${desk}/close`, { method: "POST",
+        body: JSON.stringify({ id: t.id, confirm: "REAL MONEY", pin: usePin }) });
+      if (r?.status) setS(r.status);
+      if (r?.ok) {
+        setCloseMsg(r.closed
+          ? `${t.acct} ${t.product} closed at ${px(r.exit_price)}: ${usd(r.pnl_usd, true)} after Delta's fees.`
+          : `${t.acct} ${t.product} is closing: ${r.note ?? "Delta did not confirm it yet; the desk tries again every pass."}`);
+      } else {
+        const why = r?.why ?? "Refused.";
+        setCloseMsg(`${t.acct}: ${why}`);
+        if (/wrong PIN|locked/i.test(why)) forget();
+      }
+    } catch (e) {
+      setCloseMsg(`${t.acct}: ${e instanceof Error ? e.message : "The request failed."}`);
+    } finally {
+      setCloseBusy(null);
+      setNow(Date.now() / 1000);
+    }
+  };
   // a view (29 Nov, evening): only its strategies and their trades are shown; every request above still uses the whole
   // desk's status (s)
   const scoped = useMemo(() => (s && scope ? scopeStatus(s, scope) : null), [s, scope]);
@@ -2382,5 +2440,6 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     onSubmitPin={onSubmitPin} onCancel={onCancel} onForgetPin={onForgetPin} intro={intro}
     onPick={onPick} pickBusy={pickBusy} pendingPick={pendingPick} pickMsg={pickMsg}
     notes={notes} onNote={onNote} noteBusy={noteBusy} noteMax={noteMax}
-    scope={scoped ? { ...scoped.info, onMain } : null} cols={cols} />;
+    scope={scoped ? { ...scoped.info, onMain } : null} cols={cols}
+    onCloseTrade={cols === "delta" ? onCloseTrade : undefined} closeBusy={closeBusy} closeMsg={closeMsg} />;
 }

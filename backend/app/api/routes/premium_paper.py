@@ -231,6 +231,17 @@ async def live_desk_pick(desk: str, payload: dict = Body(...), _user: dict = Dep
     return {**r, "status": await premium_live.status(desk)}
 
 
+@router.post("/live/desk/{desk}/close")
+async def live_desk_close(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """One open real trade closed now (2 Dec 2026, the owner's ask): {"id": the trade, "confirm": "REAL MONEY"}. Its own
+    stop and target on Delta are cancelled and only its own contracts closed at the market; the desk's switch and every
+    strategy's own switch stay as they are."""
+    from app.services import premium_live
+    _desk_or_404(desk)
+    r = await premium_live.close_trade(payload.get("id"), payload.get("confirm"), payload.get("pin"), desk=desk)
+    return {**r, "status": await premium_live.status(desk)}
+
+
 @router.get("/live/desk/{desk}/days")
 async def live_desk_days(desk: str, key: str | None = None, _user: dict = Depends(get_current_user)):
     """Each strategy's real-money P&L by IST day, and with ?key=acct|mkt its real trades (2 Dec 2026; read only)."""
