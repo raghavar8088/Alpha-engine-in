@@ -158,13 +158,14 @@ export function DayStrip({ days, max, capital, money = inr }: { days: StripDay[]
         document.body,
       )}
       <style jsx global>{`
-        .dst { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5px; vertical-align: middle; }
+        .dst { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5px; vertical-align: middle; text-align: left; }
         .dst-months { display: flex; flex-direction: column; gap: 6px; }
         .dst-wrap .dst-months { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; }
         .dst-month { display: flex; flex-direction: column; gap: 3px; }
         .dst-mlabel { font-size: 10px; font-weight: 700; letter-spacing: .02em; color: var(--text-muted); white-space: nowrap; }
         .dst-boxes { display: flex; flex-wrap: wrap; gap: 4px; padding: 1px; }
-        .dst-row .dst-boxes { max-width: 142px; }
+        /* a leaderboard cell: always six boxes a row (6 x 20 + 5 x 4 = 140 inside the 1px padding), whatever the table squeezes */
+        .dst-row .dst-boxes { width: 144px; }
         .dst-box { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; font-style: normal;
           font-size: 10px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; cursor: default;
           background: var(--canvas-soft); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--panel-border); }
