@@ -25,6 +25,7 @@ import YtChannels from "./YtChannels";
 import TradeRoom from "./TradeRoom";
 import GoldYt from "./GoldYt";
 import GoldV2 from "./GoldV2";
+import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
 import IndiaV2 from "./IndiaV2";
 
@@ -271,12 +272,29 @@ export default function PremiumStrategiesPage() {
         <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus} />
       )}
 
-      {tab === "channels20" && <Channels20 summary={summary} error={error} onOpen={openSeg} />}
+      {/* The study tabs (2 Dec 2026, the owner's ask): each opens on the live trading board of its own strategies, one chip
+          per market it trades in, its write-up folded below (StudyBoards). */}
+      {tab === "channels20" && (
+        <StudyBoards source="youtube_channels20" summary={summary} error={error}
+          about="About the 20 channels: every strategy's rules, its backtest and the videos it comes from">
+          <Channels20 summary={summary} error={error} onOpen={openSeg} />
+        </StudyBoards>
+      )}
 
       {tab === "intraday4" && <Intraday4 />}
 
-      {tab === "shortlist" && <Shortlist summary={summary} error={error} />}
-      {tab === "traderoom" && <TradeRoom summary={summary} error={error} onOpen={openSeg} />}
+      {tab === "shortlist" && (
+        <StudyBoards source="youtube_shortlist" summary={summary} error={error}
+          about="About the channel shortlist: the channels, every strategy's rules and the videos they come from">
+          <Shortlist summary={summary} error={error} />
+        </StudyBoards>
+      )}
+      {tab === "traderoom" && (
+        <StudyBoards source="youtube_traderoom" summary={summary} error={error}
+          about="About The Trade Room: every strategy's rules and the videos they come from">
+          <TradeRoom summary={summary} error={error} onOpen={openSeg} />
+        </StudyBoards>
+      )}
       {tab === "websources" && <WebSources />}
       {tab === "ytchannels" && <YtChannels />}
       {tab === "live" && <LiveDelta />}
