@@ -19,6 +19,8 @@ July-August 2026. Every lesson that client documents is kept:
   take_profit_order, a stop-limit triggered on the last traded price) of the trade's own size, NOT reduce-only, so
   several trades can share one netted position. A bracket covers the whole position, and Delta allows one per
   position. Their ids are kept on the trade; one is cancelled by id when the other fills.
+- From 3 Dec 2026 the order history (order_history, read only) tells apart an order this app did not send: every
+  order this app sends carries a client order id starting "p5"; an order placed by hand on Delta's site has none.
 
 Keys are never in the repository. They come from the environment (DELTA_API_KEY, DELTA_API_SECRET) or from the
 secrets file the deploy script writes inside the container (DELTA_LIVE_SECRETS, one KEY=value per line). Nothing
@@ -34,6 +36,7 @@ import logging
 import os
 import time
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -88,6 +91,23 @@ def num(v, default: float = 0.0) -> float:
         return float(v) if v not in (None, "") else default
     except (TypeError, ValueError):
         return default
+
+
+_EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def _iso_us(v) -> int | None:
+    """A time Delta sent as ISO text ("2026-12-03T14:21:53.842640Z") in exact integer microseconds since the epoch (a
+    float would round them, and the order history pages by them); None when it cannot be read."""
+    if not v:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(v).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return (dt - _EPOCH) // timedelta(microseconds=1)
 
 
 def sign(secret: str, method: str, timestamp: str, path: str, body: str) -> str:
@@ -322,4 +342,34 @@ class Delta:
             o = _order(r)
             if o["id"]:
                 out[o["id"]] = o
+        return out
+
+    async def order_history(self, product_id: int, since_s: float, pages: int = 4, page_size: int = 500) -> list[dict]:
+        """The product's past orders (filled, cancelled or closed) from `since_s` until now, newest first, each with its
+        client order id, side, sizes, fill price, commission, reduce-only flag and time (`at`, epoch seconds): how an
+        order this app did not send is told apart (3 Dec 2026). Read only. Delta sends the newest page first; an older
+        page is asked for with end_time just below the oldest order read so far, at most `pages` pages (one page of
+        500 held about 8 hours of the gold desks' XAUTUSD orders on 3 Dec)."""
+        out: list[dict] = []
+        seen: set[str] = set()
+        end_us: int | None = None
+        for _ in range(max(1, int(pages))):
+            path = (f"/v2/orders/history?product_ids={int(product_id)}&start_time={int(since_s * 1e6)}"
+                    f"&page_size={int(page_size)}" + (f"&end_time={end_us}" if end_us is not None else ""))
+            rows = await self.request("GET", path) or []
+            oldest_us: int | None = None
+            for r in rows:
+                o = _order(r)
+                us = _iso_us(r.get("created_at"))
+                if us is not None and (oldest_us is None or us < oldest_us):
+                    oldest_us = us
+                if not o["id"] or o["id"] in seen:
+                    continue
+                seen.add(o["id"])
+                o.update(created_at=r.get("created_at"), at=None if us is None else us / 1e6,
+                         reduce_only=bool(r.get("reduce_only")), order_type=r.get("order_type"))
+                out.append(o)
+            if len(rows) < int(page_size) or oldest_us is None:
+                break
+            end_us = oldest_us - 1
         return out

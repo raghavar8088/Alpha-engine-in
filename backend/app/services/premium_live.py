@@ -246,6 +246,28 @@ the Booming Bulls and top-20 books the study's hold-out of the variant on paper 
 were never backtested. The 27 Nov Factory names carried a mis-encoded middle dot (an A-circumflex before each one),
 mended here: a pick's name is only shown and stamped on its trades, never matched. With 344 strategies on XAUTUSD,
 more trades than the 80 resting slots may be open at once: the hybrid stops above cover that.
+
+3 DEC 2026: MATCHING THE ACCOUNT FROM THE PAGE. At 19:51 IST the whole BTCUSD and ETHUSD positions were closed on
+Delta's own site (reduce-only market buys of 9 BTCUSD and 2 ETHUSD, no client order id), while four trades here stayed
+open, their own stops still resting on Delta (not reduce-only: one that fired would open a position nobody holds); and
+XAUTUSD held 22 contracts no trade owned. The owner asked for both directions on the page:
+- "positions closed on Delta: list those trades here and allow closing them here too" - book_closed: one open trade
+  that Delta no longer holds is booked closed with NO order: its own stop and target on Delta are cancelled first, and
+  its exit is the newest order on Delta not sent by this app that closed its side after it opened (the order history;
+  every order this app sends has a client order id starting "p5"), else the market price then. It is allowed only
+  when the account, read again under the product's lock, shows Delta does not hold it (_bookable: the trades' net
+  differs from the account's and booking it moves the net toward the account's without passing it; trades of both
+  sides that net to the account are all held). When Delta holds nothing on a product while the trades' net is not
+  zero, book_all_closed books every open trade on it, on every desk (one at a time could stall with both sides open).
+  Close now (2 Dec) refuses a trade when Delta holds none of the trades' side it is on (_side_unheld) and none of its
+  own legs filled, since its market order would then open a position instead of closing one.
+- "trades closed here but still open on Delta: an option to close them on Delta" - close_unmanaged: ONE reduce-only
+  market order for contracts Delta holds beyond every desk's open trades (_split), never more than that number read
+  again first, so it can only take the account toward the trades, never open or flip a position.
+Neither acts while a trade on the product is being entered or closed (the account may not show it yet). Both need the
+words REAL MONEY (and the PIN when the server requires one), change no switch, and are logged (live_books_fixes, which
+the page lists; nothing that trades reads it). books_report gives each row the split, the trades with whether each may
+be booked, the outside order and the close order.
 """
 
 from __future__ import annotations
@@ -2892,7 +2914,13 @@ async def books_report(db=None) -> dict:
     A product with a trade entering or closing (for under BOOKS_FLIGHT_S) is "settling", never a caution; a difference
     is one (`show`) once it has lasted BOOKS_SHOW_AFTER_S. `fix` is the order on Delta that makes the account match
     the trades; `left` is what the account keeps, managed by no desk, once those trades have closed if nothing is done
-    (every close moves the netted position by the trade's own contracts, so the gap never closes by itself)."""
+    (every close moves the netted position by the trade's own contracts, so the gap never closes by itself).
+
+    3 Dec 2026 (the owner: closed on Delta -> list those trades and close them here; closed here but open on Delta ->
+    close them on Delta): each row also carries _split's figures; with `unheld`, `book` - every open trade on the
+    product, oldest first, with whether book_closed may book it (`bookable`) - and `outside`, the newest order on Delta
+    not sent by this app that closed that side; with `unmanaged`, `close` - the reduce-only order close_unmanaged
+    sends. `fixes`: what the owner matched from the page, newest first. `actions`: this server has both controls."""
     async with _BOOKS_LOCK:
         now = _now()
         if _BOOKS["out"] is not None and now - _BOOKS["at"] < BOOKS_TTL_S:
@@ -2902,10 +2930,13 @@ async def books_report(db=None) -> dict:
             return {"at": now, "ok": None, "rows": [], "why": "not configured"}
         per: dict[str, dict] = {}
         settling: set[str] = set()
+        held_rows: dict[str, list] = {}                  # product -> [(desk, trade)]: its open trades, for `book`
         for d in DESKS.values():
             async for t in getattr(db, d.trades_coll).find(
                     {"mode": "live", "status": {"$in": list(OPEN_STATUSES)}},
-                    {"product": 1, "side": 1, "contracts": 1, "status": 1, "updated_at": 1, "created_at": 1}):
+                    {"product": 1, "side": 1, "contracts": 1, "status": 1, "updated_at": 1, "created_at": 1,
+                     "acct": 1, "mkt": 1, "fill": 1, "opened_at": 1, "mark": 1, "unrealised_usd": 1, "legs": 1,
+                     "stop": 1, "target": 1, "protect": 1}):
                 sym = t.get("product")
                 if not sym:
                     continue
@@ -2917,6 +2948,7 @@ async def books_report(db=None) -> dict:
                 x = per.setdefault(sym, {}).setdefault(d.key, {"desk": d.key, "title": d.title, "net": 0, "trades": 0})
                 x["net"] += int(t["side"]) * int(t.get("contracts") or 0)
                 x["trades"] += 1
+                held_rows.setdefault(sym, []).append((d.key, t))
         try:
             pos = await D.positions()
         except DeltaError as exc:
@@ -2940,11 +2972,22 @@ async def books_report(db=None) -> dict:
                 seen[sym] = (diff, now)
             since = seen[sym][1]
             busy = sym in settling
-            rows.append({"product": sym, "account": h, "trades": w, "diff": diff, "left": h - w,
-                         "desks": sorted(per.get(sym, {}).values(), key=lambda x: x["desk"]), "since": since,
-                         "settling": busy, "show": (not busy) and now - since >= BOOKS_SHOW_AFTER_S,
-                         "fix": f"{'buy' if diff > 0 else 'sell'} {abs(diff)} {sym} on Delta"})
-        out = {"at": now, "ok": not any(r["show"] for r in rows), "rows": rows, "why": None}
+            row = {"product": sym, "account": h, "trades": w, "diff": diff, "left": h - w,
+                   "desks": sorted(per.get(sym, {}).values(), key=lambda x: x["desk"]), "since": since,
+                   "settling": busy, "show": (not busy) and now - since >= BOOKS_SHOW_AFTER_S,
+                   "fix": f"{'buy' if diff > 0 else 'sell'} {abs(diff)} {sym} on Delta"}
+            sp = _split(h, w)
+            row.update(sp)
+            if sp["unmanaged"]:                         # Delta holds contracts no trade owns: closed on Delta
+                row["close"] = {"side": "sell" if h > 0 else "buy", "size": sp["unmanaged"], "reduce_only": True}
+            if sp["unheld"]:                            # trades Delta no longer holds: booked closed here
+                mine = sorted(held_rows.get(sym, []), key=lambda kt: _opened(kt[1]))
+                row["book"] = [_book_row(k, t, h, w) for k, t in mine]
+                row["outside"] = await _outside_safe(db, sym, min((_opened(t) for _k, t in mine), default=now),
+                                                     sp["unheld_side"])
+            rows.append(row)
+        out = {"at": now, "ok": not any(r["show"] for r in rows), "rows": rows, "why": None, "actions": True,
+               "fixes": await _fixes(db)}
         _BOOKS.update(at=now, out=out)
         return out
 
@@ -2956,6 +2999,213 @@ async def _books_safe(db) -> dict | None:
     except Exception:                                  # noqa: BLE001
         logger.exception("premium live: the books report failed")
         return None
+
+
+# ── matching the account from the page (3 Dec 2026; see the module docstring) ───────────────────────────────────────
+OUTSIDE_CLOSE = "closed on Delta outside this app"
+OUTSIDE_TTL_S = 120.0         # the page's read of a product's order history is reused this long
+OUTSIDE_MAX_S = 7 * 86400     # ... and looks back at most this far (and at most OUTSIDE_PAGES pages of 500 orders)
+OUTSIDE_PAGES = 4
+FIXES_COLL = "live_books_fixes"   # what the owner matched from the page: the page lists it, nothing that trades reads it
+FIXES_SHOW_S = 7 * 86400
+FIXES_SHOW_N = 40
+_OUTSIDE: dict[str, dict] = {}   # product -> {"at", "since", "orders"}: the order history's outside orders, cached
+
+
+def _sgn(v: int) -> int:
+    return (v > 0) - (v < 0)
+
+
+def _split(have: int, want: int) -> dict:
+    """The account's net position on a product (`have`) against the sum of the desks' open trades on it (`want`), split
+    three ways - Delta nets a product into one position, so only the nets are known: `held`, the trades' contracts the
+    account holds; `unheld` (on `unheld_side`), the trades' contracts it does not hold - closed on Delta outside this
+    app; `unmanaged` (on `unmanaged_side`), contracts the account holds that no trade owns."""
+    held = min(abs(have), abs(want)) if have * want > 0 else 0
+    return {"held": held, "unheld": abs(want) - held, "unheld_side": _sgn(want) if abs(want) > held else 0,
+            "unmanaged": abs(have) - held, "unmanaged_side": _sgn(have) if abs(have) > held else 0}
+
+
+def _bookable(have: int, want: int, side: int, contracts: int) -> bool:
+    """May this trade be booked closed with no order? Only when the account shows Delta does not hold it: the trades'
+    net differs from the account's, and booking this one moves it toward the account's without passing it. (Trades on
+    both sides that net to what the account holds are all held, whatever each one's side: Delta nets them.)"""
+    c, gap = int(side) * int(contracts), int(want) - int(have)
+    return int(contracts) > 0 and gap != 0 and c * gap > 0 and abs(c) <= abs(gap)
+
+
+def _side_unheld(have: int, want: int, side: int) -> bool:
+    """Delta holds none of the trades' side this trade is on: the trades' net is on its side and the account holds
+    nothing there (nothing at all, or only the other side). Closing it with a market order would then open or grow a
+    position instead of closing one (Close now refuses it, unless its own stop or target has filled)."""
+    sp = _split(int(have), int(want))
+    return sp["unheld"] > 0 and sp["held"] == 0 and sp["unheld_side"] == _sgn(int(side))
+
+
+def _opened(t: dict) -> float:
+    return float(t.get("opened_at") or t.get("created_at") or 0)
+
+
+def _held_on(positions: dict, product: Product) -> int:
+    return int((positions.get(product.id) or {}).get("size") or 0)
+
+
+def _book_row(desk: str, t: dict, have: int, want: int) -> dict:
+    """One open trade on a product with a gap, for the page's list (books_report's `book`)."""
+    legs = t.get("legs") or {}
+    n, side = int(t.get("contracts") or 0), int(t["side"])
+    return {"desk": desk, "id": t["_id"], "acct": t.get("acct"), "mkt": t.get("mkt"), "side": side, "contracts": n,
+            "fill": t.get("fill"), "opened_at": t.get("opened_at") or t.get("created_at"), "status": t.get("status"),
+            "mark": t.get("mark"), "unrealised_usd": t.get("unrealised_usd"),
+            "stop": legs.get("stop") or legs.get("stop_app") or t.get("stop"),
+            "target": legs.get("target") or legs.get("target_app") or t.get("target"),
+            "orders_on_delta": sum(1 for k in ("stop_id", "target_id") if legs.get(k)),
+            "bookable": t.get("status") == "open" and _own(t) and _bookable(have, want, side, n),
+            "side_unheld": _side_unheld(have, want, side)}
+
+
+async def _pid_of(db, sym: str) -> int:
+    """A product's id on Delta: from a desk's cached specs, else Delta's public product read."""
+    for d in DESKS.values():
+        if sym in d.products:
+            st = await getattr(db, d.state_coll).find_one({"_id": "state"}) or {}
+            c = (st.get("products") or {}).get(sym) or {}
+            if c.get("id"):
+                return int(c["id"])
+    return int((await D.product(sym)).id)
+
+
+async def _outside_orders(db, sym: str, since: float, fresh: bool = False) -> list[dict]:
+    """The filled orders on a product since `since` that this app did not send (no client order id starting "p5": an
+    order placed by hand on Delta's site, or Delta's own), newest first. The page's read is reused OUTSIDE_TTL_S;
+    `fresh` (a booking) reads again. Raises DeltaError."""
+    c = _OUTSIDE.get(sym)
+    if not fresh and c is not None and _now() - c["at"] < OUTSIDE_TTL_S and c["since"] <= since:
+        return c["orders"]
+    since = max(since, _now() - OUTSIDE_MAX_S)
+    rows = await D.order_history(await _pid_of(db, sym), since - 5, pages=OUTSIDE_PAGES)
+    orders = [o for o in rows if not str(o.get("client_order_id") or "").startswith("p5")
+              and int(o.get("filled") or 0) > 0 and float(o.get("avg_price") or 0) > 0]
+    orders.sort(key=lambda o: -(o.get("at") or 0))
+    _OUTSIDE[sym] = {"at": _now(), "since": since, "orders": orders}
+    return orders
+
+
+def _outside_for(orders: list[dict], side: int, opened: float) -> dict | None:
+    """The newest of those orders that could have closed a trade of `side` opened at `opened`: on the closing side,
+    placed after it opened."""
+    out = "sell" if int(side) > 0 else "buy"
+    c = [o for o in orders if str(o.get("side") or "").lower() == out and float(o.get("at") or 0) >= opened - 2]
+    return max(c, key=lambda o: float(o.get("at") or 0)) if c else None
+
+
+def _outside_view(o: dict) -> dict:
+    return {k: o.get(k) for k in ("id", "side", "size", "filled", "avg_price", "commission", "at", "created_at",
+                                   "reduce_only", "order_type")}
+
+
+async def _outside_safe(db, sym: str, since: float, side: int) -> dict | None:
+    """For the page: the newest outside order that closed trades of `side` on the product since `since`; never raises."""
+    try:
+        o = _outside_for(await _outside_orders(db, sym, since), side, since)
+    except Exception:                                  # noqa: BLE001 - an extra for the page
+        logger.warning("[premium live] %s: Delta's order history could not be read for the page", sym, exc_info=True)
+        return None
+    return None if o is None else _outside_view(o)
+
+
+def _hm(t: float | None) -> str:
+    return datetime.fromtimestamp(float(t), IST).strftime("%d %b %H:%M IST") if t else "an unknown time"
+
+
+async def _outside_exit(db, t: dict, product: Product, orders: list | None = None) -> dict:
+    """The exit of a trade closed on Delta outside this app: the newest outside order on its closing side after it
+    opened (from `orders`, else read fresh), its price and its commission's share; else the price a market close would
+    get now (the bid for a long, the ask for a short) and the taker fee, said so; else its last mark."""
+    n, side = int(t.get("contracts") or 0), int(t["side"])
+    if orders is None:
+        try:
+            orders = await _outside_orders(db, product.symbol, _opened(t), fresh=True)
+        except Exception:                              # noqa: BLE001 - the history is a help, never a blocker
+            logger.warning("[premium live] %s: Delta's order history could not be read", product.symbol, exc_info=True)
+            orders = []
+    o = _outside_for(orders, side, _opened(t))
+    if o is not None:
+        filled, px = int(o["filled"]), float(o["avg_price"])
+        fee = float(o.get("commission") or 0.0) * min(n, filled) / filled
+        if n > filled:                                  # a smaller order than the trade: the rest at the taker rate
+            fee += _fee(px * (n - filled) * product.contract_value, product.taker_rate)
+        return {"price": px, "fee": round(fee, 8), "order": _outside_view(o),
+                "basis": f"Delta order {o['id']} not sent by this app ({o.get('side')} {filled} at {px:g}, "
+                         f"{_hm(o.get('at'))})"}
+    try:
+        q = await D.ticker(product.symbol)
+        px, basis = float(q["bid"] if side > 0 else q["ask"]), ("the market price when booked: no order on Delta "
+                                                                "that closed it was found")
+    except DeltaError:
+        px, basis = float(t.get("mark") or t.get("fill") or 0.0), "its last mark: Delta could not be read"
+    return {"price": px, "fee": _fee(px * n * product.contract_value, product.taker_rate), "order": None,
+            "basis": basis}
+
+
+def _batch_exit(o: dict | None, px_now: float, t: dict, product: Product, net_side: int) -> dict:
+    """The exit of one trade in book_all_closed: ONE price for every trade on the product - the outside order that left
+    Delta holding none (on the side that closes the trades' net), else the market's mid then - so trades of both sides
+    book together exactly what the account realised (contracts that offset each other were never on Delta, so their
+    pair's result is the same at any common price). That order's commission is shared by the trades on the side it
+    closed, by contracts; the other side's trades paid none."""
+    n, side = int(t.get("contracts") or 0), int(t["side"])
+    if o is not None:
+        filled = int(o["filled"])
+        fee = float(o.get("commission") or 0.0) * min(n, filled) / filled if side == net_side else 0.0
+        return {"price": float(o["avg_price"]), "fee": round(fee, 8), "order": _outside_view(o),
+                "basis": f"Delta order {o['id']} not sent by this app ({o.get('side')} {filled} at "
+                         f"{float(o['avg_price']):g}, {_hm(o.get('at'))}), which left Delta holding none; one price for "
+                         f"every trade on {product.symbol}"}
+    return {"price": px_now, "fee": _fee(px_now * n * product.contract_value, product.taker_rate) if side == net_side
+            else 0.0, "order": None, "basis": f"the market's mid price when booked, one price for every trade on "
+                                              f"{product.symbol}: no order on Delta that closed them was found"}
+
+
+async def _in_flight(db, sym: str) -> str | None:
+    """A live trade on the product being entered or closed on Delta right now (for under BOOKS_FLIGHT_S, as the page's
+    "settling"): the account may not show it yet, so nothing is decided against the account until it settles."""
+    now = _now()
+    for d in DESKS.values():
+        async for t in getattr(db, d.trades_coll).find({"mode": "live", "product": sym,
+                                                        "status": {"$in": ["entering", "closing"]}},
+                                                       {"acct": 1, "status": 1, "updated_at": 1, "created_at": 1}):
+            if now - float(t.get("updated_at") or t.get("created_at") or 0) < BOOKS_FLIGHT_S:
+                return f"{t.get('acct')} ({d.title}) is {t.get('status')} on Delta right now"
+    return None
+
+
+async def _log_fix(db, doc: dict) -> None:
+    """One thing the owner matched from the page, for the page's list (never read by anything that trades)."""
+    coll = getattr(db, FIXES_COLL, None)
+    if coll is None:
+        return
+    at = _now()
+    try:                                            # one paper trade can be booked on two desks in the same instant
+        await coll.insert_one({"_id": f"{doc.get('kind')}|{doc.get('desk') or ''}|{doc.get('id') or doc.get('product')}|"
+                                      f"{at:.6f}|{os.urandom(3).hex()}", "at": at, **doc})
+    except Exception:                                  # noqa: BLE001 - the action is done; only its log line failed
+        logger.exception("premium live: the page's fix could not be logged")
+
+
+async def _fixes(db) -> list[dict]:
+    """The latest things the owner matched from the page (FIXES_SHOW_S back, at most FIXES_SHOW_N), newest first."""
+    coll = getattr(db, FIXES_COLL, None)
+    if coll is None:
+        return []
+    try:
+        rows = [r async for r in coll.find({"at": {"$gte": _now() - FIXES_SHOW_S}}).sort("at", -1).limit(FIXES_SHOW_N)]
+    except Exception:                                  # noqa: BLE001 - an extra for the page
+        logger.warning("premium live: the page's fixes could not be read", exc_info=True)
+        return []
+    for r in rows:
+        r.pop("_id", None)
+    return rows
 
 
 def _is_lev(v) -> bool:
@@ -3708,6 +3958,31 @@ async def _close_trade_one(tid, confirm: str | None = None, pin: str | None = No
             if not _own(t):
                 return {"ok": False, "why": f"{name} is a trade from before 15 Nov whose bracket covers the whole "
                                             "position: only Flatten closes it"}
+            if status == "open":
+                # 3 Dec 2026: Delta holds none of this side of the trades (closed there outside this app): its market
+                # order would open a position instead of closing one, so none is sent - unless its own stop or target
+                # filled (then the close below books that fill and sends nothing). The owner books it closed instead.
+                try:
+                    product = (await _products(db, st, {t["product"]}))[t["product"]]
+                    have = _held_on(await D.positions(), product)
+                except (DeltaError, KeyError) as exc:
+                    return {"ok": False, "why": f"Delta did not answer the check of the account ({exc}): nothing was "
+                                                "sent; try again"}
+                want = (await _expected_net(db)).get(t["product"], 0)
+                if _side_unheld(have, want, int(t["side"])):
+                    legs = t.get("legs") or {}
+                    filled = False
+                    for k in ("stop", "target"):
+                        if legs.get(f"{k}_id"):
+                            kind, _o = await _leg(product, legs[f"{k}_id"], {})
+                            filled = filled or kind == "filled"
+                    if not filled:
+                        return {"ok": False, "not_held": True, "account": have, "trades": want,
+                                "why": f"Delta does not hold {name} any more: the account holds {have:+d} "
+                                       f"{t.get('product')} and the desks' open trades come to {want:+d}, so it was closed "
+                                       "on Delta outside this app. A market order now would open a new position instead "
+                                       "of closing it, so none was sent. Book it closed here instead (no order is sent; "
+                                       "its stop and target on Delta are cancelled)."}
             already = status == "closing"           # being closed already (its own reason kept): only tried again
             if not already:
                 await _set_trade(db, tid, status="closing", close_reason=OWNER_CLOSE)
@@ -3735,6 +4010,284 @@ async def close_trade(tid, confirm: str | None = None, pin: str | None = None, d
         return {"ok": False, "why": f"unknown desk {desk!r}"}
     with _use(desk):
         return await _close_trade_one(tid, confirm, pin)
+
+
+# -- matching the account from the page (3 Dec 2026; see the module docstring) ------------------------------------------
+def _refuse(why: str, **extra) -> dict:
+    return {"ok": False, "why": why, **extra}
+
+
+async def _legs_settled(product: Product, legs: dict) -> str | None:
+    """A trade's own stop and target on Delta, read and then cancelled (they are not reduce-only: one left resting could
+    open a position nobody holds). None when both are gone; else why not (a leg that filled means the account moved,
+    and the desk's next pass books that close itself)."""
+    for cancel in (False, True):                    # all read first, so a filled leg stops it before anything changes
+        for k in ("stop", "target"):
+            oid = legs.get(f"{k}_id")
+            if not oid:
+                continue
+            kind, o = await (_cancel_leg(product, oid) if cancel else _leg(product, oid, {}))
+            if kind == "filled":
+                return (f"its {k} on Delta has filled ({o.get('filled')} at {o.get('avg_price')}): the desk books that "
+                        "close itself at its next check, and the account has moved - look at the caution again")
+            if kind == "unknown" or (cancel and kind != "cancelled"):
+                return f"its {k} on Delta could not be {'cancelled' if cancel else 'read'}: try again in a minute"
+    return None
+
+
+async def _book_closed_one(tid, confirm: str | None = None, pin: str | None = None) -> dict:
+    db = _db()
+    if db is None:
+        return _refuse("the paper desk's database is not configured on this server")
+    if str(confirm or "").strip().upper() != CONFIRM:
+        return _refuse(f"booking a real trade closed cancels its own stop and target on Delta: it needs the words {CONFIRM}")
+    tid = str(tid or "").strip()
+    if not tid:
+        return _refuse("which trade? Its id is missing")
+    st = await _state(db)
+    why = await _check_pin(db, st, pin)
+    if why:
+        return _refuse(why)
+    async with _LOCKS[_d().key]:                    # no pass of this desk between the checks and the booking
+        t = await _tc(db).find_one({"_id": tid})
+        if t is None:
+            return _refuse(f"{tid!r} is not one of this desk's trades")
+        sym = str(t.get("product") or "")
+        async with _plock(sym):                     # nor any desk's pass, entry or the watcher on this product
+            t = await _tc(db).find_one({"_id": tid}) or t
+            name, status = f"{t.get('acct')} {sym}", t.get("status")
+            if status == "closed":
+                return _refuse(f"{name} is already closed ({t.get('close_reason') or 'closed'})")
+            if status != "open":
+                return _refuse(f"{name} is {status} on Delta right now: only an open trade is booked closed here; "
+                               "try again in a minute")
+            if t.get("mode") != "live":
+                return _refuse(f"{name} is a shadow trade: nothing was ever held on Delta for it")
+            if not _own(t):
+                return _refuse(f"{name} is a trade from before 15 Nov whose bracket covers the whole position: only "
+                               "Flatten closes it")
+            busy = await _in_flight(db, sym)
+            if busy:
+                return _refuse(f"{busy}, so the account may not show it yet: nothing was booked; try again in a minute")
+            try:
+                product = (await _products(db, st, {sym}))[sym]
+                have = _held_on(await D.positions(), product)
+            except (DeltaError, KeyError) as exc:
+                return _refuse(f"Delta did not answer the check of the account ({exc}): nothing was booked")
+            want = (await _expected_net(db)).get(sym, 0)
+            n, side = int(t.get("contracts") or 0), int(t["side"])
+            if not _bookable(have, want, side, n):
+                return _refuse(f"Delta still holds {name} as far as the account shows: it holds {have:+d} {sym} and the "
+                               f"desks' open trades come to {want:+d}, so booking this {'long' if side > 0 else 'short'} "
+                               f"of {n} closed here would leave {side * n:+d} on Delta that no trade manages. Close now "
+                               "closes it on Delta as well.", held=True, account=have, trades=want)
+            why = await _legs_settled(product, t.get("legs") or {})
+            if why:
+                return _refuse(f"{name}: {why}. Nothing was booked.")
+            ex = await _outside_exit(db, t, product)
+            await _record_close(db, t, ex, OUTSIDE_CLOSE, product)
+            await _set_trade(db, tid, booked_here={"at": _now(), "account": have, "trades": want,
+                                                   "order": ex.get("order")})
+            _GAP_SEEN.pop(tid, None)
+            _WATCH_ROWS["at"] = 0.0                 # the watcher reads the open trades again
+            t = await _tc(db).find_one({"_id": tid}) or t
+    _BOOKS["at"] = 0.0                              # the page's caution reads the account again
+    await _log_fix(db, {"kind": "booked", "desk": _d().key, "title": _d().title, "id": tid, "acct": t.get("acct"),
+                        "mkt": t.get("mkt"), "product": sym, "side": side, "contracts": n, "fill": t.get("fill"),
+                        "opened_at": t.get("opened_at"), "exit_price": t.get("exit_price"), "fees": t.get("fees"),
+                        "pnl_usd": t.get("pnl_usd"), "basis": ex.get("basis"),
+                        "order_id": (ex.get("order") or {}).get("id"), "account": have, "trades": want})
+    logger.warning("[premium live %s] %s booked closed with no order (%s): exit %s from %s; account %+d, trades %+d",
+                   _d().key, name, OUTSIDE_CLOSE, t.get("exit_price"), ex.get("basis"), have, want)
+    return {"ok": True, "closed": True, "id": tid, "acct": t.get("acct"), "product": sym, "side": side, "contracts": n,
+            "exit_price": t.get("exit_price"), "pnl_usd": t.get("pnl_usd"), "basis": ex.get("basis"),
+            "close_reason": OUTSIDE_CLOSE, "account": have, "trades": want}
+
+
+async def book_closed(tid, confirm: str | None = None, pin: str | None = None, desk: str = "gold") -> dict:
+    """Book one open real trade of one desk closed with NO order, because Delta no longer holds it (closed there outside
+    this app): its own stop and target on Delta cancelled first, its exit the outside order that closed it (else the
+    market price then). Refused unless the account, read again, shows Delta does not hold it. Needs confirm=REAL MONEY
+    (and the PIN when one is required). No switch changes."""
+    if desk not in DESKS:
+        return _refuse(f"unknown desk {desk!r}")
+    with _use(desk):
+        return await _book_closed_one(tid, confirm, pin)
+
+
+async def book_all_closed(product, confirm: str | None = None, pin: str | None = None) -> dict:
+    """Delta holds NOTHING on a product while trades here are open on it: every one of them, on every desk, was closed
+    on Delta outside this app, so all are booked closed with no order - each one's own stop and target on Delta
+    cancelled first, its exit the outside order that closed its side (else the market price then). Booking one at a time
+    can stall when trades of both sides are open (one could pass the account's net); booking them all cannot. Refused
+    unless the account holds nothing on the product while the trades' net is not zero, read again before each desk's
+    turn; it stops at the first change. Needs confirm=REAL MONEY (and the PIN when one is required)."""
+    db = _db()
+    if db is None:
+        return _refuse("the paper desk's database is not configured on this server")
+    sym = str(product or "").strip().upper()
+    if not any(sym in d.products for d in DESKS.values()):
+        return _refuse(f"{product!r} is not a product these desks trade")
+    if str(confirm or "").strip().upper() != CONFIRM:
+        return _refuse(f"booking real trades closed cancels their own stops and targets on Delta: it needs the words "
+                       f"{CONFIRM}")
+    with _use(_owner(sym)):
+        st = await _state(db)
+        why = await _check_pin(db, st, pin)
+        if why:
+            return _refuse(why)
+        async with _plock(sym):
+            busy = await _in_flight(db, sym)
+            if busy:
+                return _refuse(f"{busy}, so the account may not show it yet: nothing was booked; try again in a minute")
+            try:
+                prod = (await _products(db, st, {sym}))[sym]
+                have = _held_on(await D.positions(), prod)
+            except (DeltaError, KeyError) as exc:
+                return _refuse(f"Delta did not answer the check of the account ({exc}): nothing was booked")
+            want = (await _expected_net(db)).get(sym, 0)
+            if have != 0 or want == 0:
+                return _refuse(f"the account holds {have:+d} {sym} and the desks' open trades come to {want:+d}: booking "
+                               "them all is only for a product Delta holds nothing of while the trades say otherwise; "
+                               "book the trades one at a time", account=have, trades=want)
+            first = min([_opened(t) for d in DESKS.values() async for t in getattr(db, d.trades_coll).find(
+                {"mode": "live", "product": sym, "status": "open"}, {"opened_at": 1, "created_at": 1})] or [_now()])
+    net_side = _sgn(want)                            # the side whose contracts the outside order closed
+    try:
+        o = _outside_for(await _outside_orders(db, sym, first, fresh=True), net_side, first)
+    except Exception:                                # noqa: BLE001 - the history is a help, never a blocker
+        logger.warning("[premium live] %s: Delta's order history could not be read", sym, exc_info=True)
+        o = None
+    px_now = 0.0
+    if o is None:                                    # no such order found: the market's mid, one price for them all
+        try:
+            q = await D.ticker(sym)
+            px_now = (float(q["bid"]) + float(q["ask"])) / 2
+        except DeltaError as exc:
+            return _refuse(f"no order on Delta that closed them was found and no price could be read ({exc}): nothing "
+                           "was booked")
+    booked: list[dict] = []
+    stopped: str | None = None
+    for k in DESKS:
+        if stopped:
+            break
+        with _use(k):
+            async with _LOCKS[k]:                   # the order every pass takes them in: the desk, then the product
+                async with _plock(sym):
+                    rows = sorted([t async for t in _tc(db).find({"mode": "live", "product": sym, "status": "open"})],
+                                  key=_opened)
+                    if not rows:
+                        continue
+                    st = await _state(db)
+                    try:
+                        prod = (await _products(db, st, {sym}))[sym]
+                        now_have = _held_on(await D.positions(), prod)
+                    except (DeltaError, KeyError) as exc:
+                        stopped = f"Delta did not answer the check of the account ({exc})"
+                        break
+                    if now_have != 0:
+                        stopped = f"the account now holds {now_have:+d} {sym}"
+                        break
+                    for t in rows:
+                        name = f"{t.get('acct')} {sym} ({_d().title})"
+                        if not _own(t):
+                            stopped = f"{name} is a trade from before 15 Nov: only Flatten closes it"
+                            break
+                        why = await _legs_settled(prod, t.get("legs") or {})
+                        if why:
+                            stopped = f"{name}: {why}"
+                            break
+                        ex = _batch_exit(o, px_now, t, prod, net_side)
+                        await _record_close(db, t, ex, OUTSIDE_CLOSE, prod)
+                        await _set_trade(db, t["_id"], booked_here={"at": _now(), "account": 0, "trades": want,
+                                                                    "all": True, "order": ex.get("order")})
+                        _GAP_SEEN.pop(t["_id"], None)
+                        t = await _tc(db).find_one({"_id": t["_id"]}) or t
+                        b = {"kind": "booked", "desk": k, "title": _d().title, "id": t["_id"], "acct": t.get("acct"),
+                             "mkt": t.get("mkt"), "product": sym, "side": int(t["side"]),
+                             "contracts": int(t.get("contracts") or 0), "fill": t.get("fill"),
+                             "opened_at": t.get("opened_at"), "exit_price": t.get("exit_price"), "fees": t.get("fees"),
+                             "pnl_usd": t.get("pnl_usd"), "basis": ex.get("basis"),
+                             "order_id": (ex.get("order") or {}).get("id"), "account": 0, "trades": want, "all": True}
+                        booked.append(b)
+                        await _log_fix(db, b)
+                    _WATCH_ROWS["at"] = 0.0
+    _BOOKS["at"] = 0.0
+    logger.warning("[premium live] %s: Delta held none; %d trades booked closed with no order%s", sym, len(booked),
+                   f"; stopped: {stopped}" if stopped else "")
+    return {"ok": bool(booked) or not stopped, "product": sym, "booked": booked, "n": len(booked),
+            "pnl_usd": round(sum(float(b.get("pnl_usd") or 0) for b in booked), 4), "stopped": stopped,
+            **({"why": f"stopped: {stopped}"} if stopped else {})}
+
+
+async def close_unmanaged(product, size, confirm: str | None = None, pin: str | None = None) -> dict:
+    """Close on Delta `size` contracts of a product that no trade of these desks owns: ONE reduce-only market order (so
+    it can only take the position toward flat, never open or flip one), never more than the account holds beyond every
+    desk's open trades at that moment, read again first under the product's lock. No trade, switch or P&L here changes:
+    those contracts were nobody's. Needs confirm=REAL MONEY (and the PIN when one is required)."""
+    db = _db()
+    if db is None:
+        return _refuse("the paper desk's database is not configured on this server")
+    sym = str(product or "").strip().upper()
+    if not any(sym in d.products for d in DESKS.values()):
+        return _refuse(f"{product!r} is not a product these desks trade")
+    try:
+        n = int(size)
+    except (TypeError, ValueError):
+        return _refuse("how many contracts? A whole number is needed")
+    if n < 1:
+        return _refuse("how many contracts? At least 1")
+    if str(confirm or "").strip().upper() != CONFIRM:
+        return _refuse(f"closing contracts on Delta sends a real market order: it needs the words {CONFIRM}")
+    with _use(_owner(sym)):
+        st = await _state(db)
+        why = await _check_pin(db, st, pin)
+        if why:
+            return _refuse(why)
+        async with _plock(sym):                     # no desk's trade on the product changes between the check and the order
+            busy = await _in_flight(db, sym)
+            if busy:
+                return _refuse(f"{busy}, so the account may not show it yet: nothing was sent; try again in a minute")
+            try:
+                prod = (await _products(db, st, {sym}))[sym]
+                have = _held_on(await D.positions(), prod)
+            except (DeltaError, KeyError) as exc:
+                return _refuse(f"Delta did not answer the check of the account ({exc}): nothing was sent")
+            want = (await _expected_net(db)).get(sym, 0)
+            sp = _split(have, want)
+            if not sp["unmanaged"]:
+                return _refuse(f"Delta holds no {sym} beyond these desks' open trades now (the account {have:+d}, the "
+                               f"trades {want:+d}): nothing was sent", account=have, trades=want, unmanaged=0)
+            if n > sp["unmanaged"]:
+                return _refuse(f"only {sp['unmanaged']} {sym} on Delta belong to no trade now (the account {have:+d}, the "
+                               f"trades {want:+d}): nothing was sent; the page shows the new number",
+                               account=have, trades=want, unmanaged=sp["unmanaged"])
+            side = "sell" if have > 0 else "buy"
+            cid = _cid(f"fix|{sym}|{_now():.6f}|{os.urandom(4).hex()}", "u")   # "p5...": this app's own from now on
+            try:
+                o = await D.market(prod.id, n, side, reduce_only=True, client_order_id=cid)
+            except DeltaError as exc:
+                o = None
+                if exc.ambiguous:                   # the answer was lost: it may have gone through
+                    try:
+                        o = await D.order_by_client_id(cid)
+                    except DeltaError:
+                        o = None
+                if not o or not o.get("filled"):
+                    _BOOKS["at"] = 0.0
+                    await _log_fix(db, {"kind": "close_failed", "product": sym, "side": side, "size": n, "cid": cid,
+                                        "error": str(exc)[:240], "account": have, "trades": want})
+                    return _refuse(f"Delta {'did not answer' if exc.ambiguous else 'refused the order'} ({str(exc)[:200]}): "
+                                   "look at the account on Delta before trying again")
+    filled = int(o.get("filled") or 0)
+    fix = {"kind": "closed_on_delta", "product": sym, "side": side, "size": n, "filled": filled,
+           "avg_price": o.get("avg_price"), "fee": o.get("commission"), "order_id": o.get("id"), "cid": cid,
+           "account": have, "trades": want}
+    _BOOKS["at"] = 0.0                              # the page's caution reads the account again
+    await _log_fix(db, fix)
+    logger.warning("[premium live] %s: %s %d on Delta, reduce-only, %d filled at %s (no trade owned them: account %+d, "
+                   "trades %+d)", sym, side, n, filled, o.get("avg_price"), have, want)
+    return {"ok": True, **fix, "account_after": have + (filled if side == "buy" else -filled)}
 
 
 async def _set_risk_one(risk_usd, pin: str | None = None) -> dict:
@@ -4441,7 +4994,8 @@ async def _status_one() -> dict:
                    "daily_stop_on": not _d().follow_all, "contract_cap_on": not _d().follow_all,
                    "waiting": len(_WAITING.get(_d().key, {})),
                    "pick_cfg": True, "lots_default": LOTS_DEFAULT, "lots_max": dict(LOTS_MAX),
-                   "close_trade": True},       # this server closes one trade on the owner's ask (2 Dec 2026)
+                   "close_trade": True,        # this server closes one trade on the owner's ask (2 Dec 2026)
+                   "book_closed": True, "close_unmanaged": True},   # ... and matches the account from the page (3 Dec)
         "pick_log": [x for x in (st.get("pick_log") or []) if isinstance(x, dict)][-30:], "rank_method": RANK_METHOD,
         "today": today, "totals": totals, "picked_at": _d().picked_at, "picks": picks,
         "results": None if res is None else res["desk"],

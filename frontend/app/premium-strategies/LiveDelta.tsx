@@ -146,7 +146,10 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
     // true on a server that takes each strategy's own lots and switch (23 Nov)
     pick_cfg?: boolean; lots_default?: number; lots_max?: Record<string, number>;
     // true on a server that closes one trade on the owner's ask (2 Dec 2026)
-    close_trade?: boolean };
+    close_trade?: boolean;
+    // true on a server that matches the account from the page (3 Dec 2026): a trade Delta no longer holds booked closed
+    // here with no order, and contracts no trade owns closed on Delta
+    book_closed?: boolean; close_unmanaged?: boolean };
   rank_method?: string;
   pick_log?: { key: string; at: number; from: { contracts: number; on: boolean }; to: { contracts: number; on: boolean } }[];
   today: { live: number; shadow: number }; totals: { live: Totals; shadow: Totals }; picked_at: string; picks: Pick[];
@@ -159,7 +162,33 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
   // how a gold desk's stops and targets are watched (28 Nov 2026); absent on an older server, null on the bitcoin desk
   protection?: Protection | null;
   // a second book's strategies' real trades on the desk they came from (28 Nov 2026: the Premium 7 tab), read only
-  history?: { desk: string; title: string; results: DeskResults | null; trades: LiveTrade[] } | null };
+  history?: { desk: string; title: string; results: DeskResults | null; trades: LiveTrade[] } | null;
+  // the Delta account against every desk's open trades (1 Dec 2026; the lists and controls from 3 Dec)
+  books?: AccountBooks | null };
+/** One open trade on a product whose account and trades differ (3 Dec 2026): `bookable` = the server may book it closed
+ *  with no order (Delta does not hold it); `side_unheld` = Delta holds none of its side, so Close now would open a position. */
+export type BookTrade = { desk: string; id: string; acct: string; mkt: string; side: number; contracts: number;
+  fill: number | null; opened_at: number | null; status: string; mark: number | null; unrealised_usd: number | null;
+  stop: string | number | null; target: string | number | null; orders_on_delta: number; bookable: boolean;
+  side_unheld: boolean };
+/** A filled order on Delta that this app did not send (no "p5" client order id): by hand on Delta's site, or Delta's own. */
+export type OutsideOrder = { id: string; side: string; size: number; filled: number; avg_price: number; commission: number;
+  at: number | null; created_at?: string | null; reduce_only?: boolean; order_type?: string | null };
+/** One product where the Delta account and the sum of every desk's open trades differ (premium_live.books_report). */
+export type BooksRow = { product: string; account: number; trades: number; diff: number; left: number; since: number;
+  settling: boolean; show: boolean; fix: string; desks: { desk: string; title: string; net: number; trades: number }[];
+  // 3 Dec 2026: the gap split - `unheld` contracts of the trades Delta does not hold (closed there outside this app) and
+  // `unmanaged` contracts Delta holds that no trade owns - with the trades to book and the order that closes the rest
+  held?: number; unheld?: number; unheld_side?: number; unmanaged?: number; unmanaged_side?: number;
+  book?: BookTrade[]; outside?: OutsideOrder | null; close?: { side: "buy" | "sell"; size: number; reduce_only?: boolean } };
+/** Something the owner matched from the page (3 Dec 2026): a trade booked closed here, or contracts closed on Delta. */
+export type BookFix = { at: number; kind: "booked" | "closed_on_delta" | "close_failed"; product: string; desk?: string;
+  title?: string; id?: string; acct?: string; mkt?: string; side?: number | string; contracts?: number; size?: number;
+  filled?: number; fill?: number | null; exit_price?: number | null; avg_price?: number | null; fee?: number | null;
+  fees?: number | null; pnl_usd?: number | null; basis?: string | null; error?: string; all?: boolean;
+  account?: number; trades?: number };
+export type AccountBooks = { at: number; ok: boolean | null; rows: BooksRow[]; why?: string | null; actions?: boolean;
+  fixes?: BookFix[] };
 /** A hybrid desk's protection (28 Nov 2026): per product, the stops resting on Delta (the nearest, up to `slots`) and
  *  the ones this server watches, the one safety stop for the whole net position, and the watcher's last look. */
 export type Protection = { slots: number;
@@ -245,7 +274,7 @@ function ProtectionLine({ p }: { p: Protection }) {
   );
 }
 const sizeLabel = (r: number | "min" | null) => (r === "min" ? "1 contract a trade" : `${usd(r)} a trade`);
-const px = (v: number | null | undefined) =>
+export const px = (v: number | null | undefined) =>
   v === null || v === undefined ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: v > 1000 ? 1 : 2 });
 export const tone = (v: number | null | undefined) => (!v ? "" : v > 0 ? "gain" : "loss");
 /** A signed percent with the U+2212 minus (the app's table sorter reads both). */
@@ -279,6 +308,25 @@ export const MODE: Record<string, { label: string; cls: string; what: string }> 
   shadow: { label: "SHADOW — no orders", cls: "shadow", what: "Every decision is made and logged with simulated fills; nothing is sent." },
   off: { label: "OFF", cls: "off", what: "No new trade. Anything still open is managed to its close." },
 };
+// matching the account from the page (3 Dec 2026): the words the Delta module's page and its position cards share
+export const signedN = (n: number | null | undefined) => (n === null || n === undefined ? "—" : n > 0 ? `+${n}` : `${n}`);
+export const sideWord = (side: number | null | undefined) => (side && side > 0 ? "long" : "short");
+/** The confirmation before booking a trade closed with no order: what happens on Delta and the price it is booked at. */
+export function bookConfirmText(x: BookTrade, r: BooksRow, deskLabel: string): string {
+  const o = r.outside;
+  const legs = x.orders_on_delta;
+  return `Book ${x.acct}'s ${sideWord(x.side)} ${r.product} trade (${deskLabel}, ${x.contracts} contract${x.contracts === 1 ? "" : "s"}) `
+    + `closed here, with NO order sent? Delta no longer holds it: the account holds ${signedN(r.account)} ${r.product} and `
+    + `this module's open trades come to ${signedN(r.trades)}. `
+    + (legs ? `Its own ${legs === 1 ? "stop" : "stop and target"} on Delta ${legs === 1 ? "is" : "are"} cancelled first `
+      + `(left resting, ${legs === 1 ? "it" : "one"} could open a new position). ` : "")
+    + (o ? `Its result is booked at ${px(o.avg_price)}, the price of the ${o.side} of ${o.filled} on Delta at ${ist(o.at)} `
+      + "that this app did not send." : "No order on Delta that closed it was found, so its result is booked at the market price now.")
+    + " The server reads the account again first and refuses if Delta still holds it.";
+}
+/** The line shown once a trade is booked closed with no order. */
+export const bookedText = (r: { acct?: string; product?: string; exit_price?: number | null; pnl_usd?: number | null }) =>
+  `${r.acct} ${r.product} booked closed at ${px(r.exit_price ?? null)}: ${usd(r.pnl_usd ?? null, true)} after Delta's fees. No order was sent.`;
 export type Ask = null | "live" | "flatten" | "risk" | "pick";
 /** A change to one strategy's own lots or switch (23 Nov), waiting for the PIN when the server asks for one. */
 export type PickChange = { key: string; acct: string; contracts?: number; on?: boolean; raises?: boolean };
@@ -907,7 +955,8 @@ const COL_ORDER: Record<ColOrder, ColGroup[]> = {
 /** What the page shows, given the desk's status: no state of its own beyond its props (and the trade-log filter). */
 export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, saved, ask, pendingRisk, busy, msg, onToggle,
   onShadow, onFlatten, onRisk, onSubmitPin, onCancel, onForgetPin, intro, onPick, pickBusy = null, pendingPick = null, pickMsg = null, notes = null, onNote, noteBusy = null,
-  noteMax = 1000, scope = null, cols = "classic", onCloseTrade, closeBusy = null, closeMsg = null }: {
+  noteMax = 1000, scope = null, cols = "classic", onCloseTrade, closeBusy = null, closeMsg = null, onBookClosed,
+  bookBusy = null }: {
   s: LiveStatus; now: number; pin: string; setPin: (v: string) => void; remember: boolean; setRemember: (v: boolean) => void;
   saved: boolean; ask: Ask; pendingRisk: number | "min" | null; busy: string | null; msg: string | null; onToggle: () => void;
   onShadow: () => void; onFlatten: () => void; onRisk: (r: number | "min") => void; onSubmitPin: () => void; onCancel: () => void;
@@ -925,6 +974,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   // one open real trade closed now (2 Dec 2026, the owner's ask): the Delta Exchange Live Trading module passes it;
   // absent, the open positions show no Close now button
   onCloseTrade?: (t: LiveTrade) => void; closeBusy?: string | null; closeMsg?: string | null;
+  // an open trade Delta no longer holds booked closed with no order (3 Dec 2026): the Delta Exchange Live Trading module
+  // passes it; absent, the open positions are shown as before
+  onBookClosed?: (t: LiveTrade, x: BookTrade, r: BooksRow) => void; bookBusy?: string | null;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const isLive = s.mode === "live";
@@ -940,6 +992,18 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       : "1 contract a trade (the smallest order Delta allows)")
     : `${usd(L.risk_usd)} risked a trade`;
   const canClose = !!L.close_trade && !!onCloseTrade;   // a server that closes one trade, on the Delta module (2 Dec)
+  // 3 Dec 2026: this desk's open trades that Delta no longer holds (closed there outside this app), from the account
+  // check every desk's status carries; only on the Delta module and a server that books them
+  const canBook = !!L.book_closed && !!onBookClosed;
+  const notOnDelta = useMemo(() => {
+    const m = new Map<string, { x: BookTrade; r: BooksRow }>();
+    if (!canBook) return m;
+    for (const r of s.books?.rows ?? []) {
+      if (!r.show) continue;
+      for (const x of r.book ?? []) if (x.desk === s.desk && x.bookable) m.set(x.id, { x, r });
+    }
+    return m;
+  }, [canBook, s.books, s.desk]);
   const canPick = !!L.pick_cfg && !!onPick;     // a server that takes each strategy's own lots and switch
   const noDayStop = L.daily_stop_on === false;   // a desk that copies every signal (19 Nov)
   const noCap = L.contract_cap_on === false;
@@ -1745,9 +1809,31 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 <div><dt>Since</dt><dd>{ist(t.opened_at ?? t.created_at)}</dd></div>
               </dl>
               <div className="ld-sub">{t.mode === "shadow" ? "shadow · " : ""}{happened(t)}</div>
-              {canClose && t.mode === "live" && (t.status === "open" || t.status === "closing") ? (
+              {(() => {
+                // 3 Dec 2026: closed on Delta outside this app - booked closed here with no order
+                const g = notOnDelta.get(t.id);
+                if (!g) return null;
+                const o = g.r.outside;
+                return (
+                  <>
+                    <div className="ld-pos-gone" role="note">
+                      <span className="ld-chip ld-chip-warn">Not on Delta</span>
+                      {o ? ` Closed on Delta at ${px(o.avg_price)} (${ist(o.at)}) by an order this app did not send.`
+                        : " Delta no longer holds it: it was closed there outside this app."}
+                    </div>
+                    <button type="button" className="ld-btn ld-pos-close"
+                      disabled={!!busy || !!pickBusy || !!closeBusy || !!bookBusy}
+                      title="Book this trade closed here, with no order sent: Delta already closed it. Its stop and target on Delta are cancelled first, and its result is booked at the price of the order that closed it."
+                      onClick={() => onBookClosed?.(t, g.x, g.r)}>
+                      {bookBusy === t.id ? "Booking…" : "Book closed here"}
+                    </button>
+                  </>
+                );
+              })()}
+              {canClose && t.mode === "live" && (t.status === "open" || t.status === "closing")
+                && !notOnDelta.get(t.id)?.x.side_unheld ? (
                 <button type="button" className="ld-btn ld-btn-warn ld-pos-close"
-                  disabled={!!busy || !!pickBusy || !!closeBusy || t.status === "closing"}
+                  disabled={!!busy || !!pickBusy || !!closeBusy || !!bookBusy || t.status === "closing"}
                   title="Close this trade only, now: its stop and target on Delta Exchange are cancelled and its contracts closed at the market price, with real money. The desk and every strategy's switch stay as they are."
                   onClick={() => onCloseTrade?.(t)}>
                   {closeBusy === t.id ? "Closing…" : t.status === "closing" ? "Closing on Delta…" : "Close now"}
@@ -1958,6 +2044,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld .ld-pos-dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; margin: 0; }
         .ld .ld-pos-dl dt { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); }
         .ld .ld-pos-close { align-self: flex-start; padding: 6px 12px; }
+        .ld .ld-pos-gone { font-size: 12px; line-height: 1.45; color: var(--text-secondary); padding: 6px 8px; border-radius: 8px;
+                           background: var(--warn-dim); border: 1px solid var(--warn-border); }
+        .ld .ld-chip.ld-chip-warn { margin-left: 0; color: var(--warn); border-color: var(--warn-border); background: var(--panel); }
         .ld .ld-pos-dl dd { margin: 0; font-family: var(--font-data); font-size: 12.5px; color: var(--text); overflow-wrap: anywhere; }
         .ld .ld-filters { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
         .ld .ld-fchip { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; background: var(--panel);
@@ -2238,6 +2327,7 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
   const [noteBusy, setNoteBusy] = useState<string | null>(null);
   const [closeBusy, setCloseBusy] = useState<string | null>(null);    // the trade being closed now (2 Dec 2026)
   const [closeMsg, setCloseMsg] = useState<string | null>(null);      // the last close, shown over the open positions
+  const [bookBusy, setBookBusy] = useState<string | null>(null);      // the trade being booked closed (3 Dec 2026)
   const notesUrl = `/api/premium-paper/live/notes/${desk}`;
 
   const load = useCallback(async () => {
@@ -2462,6 +2552,36 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
       setNow(Date.now() / 1000);
     }
   };
+  // an open trade Delta no longer holds (closed there outside this app) booked closed here with NO order (3 Dec 2026, the
+  // owner's ask): its stop and target on Delta are cancelled and its result booked at the order that closed it. It asks
+  // once, and sends the words the server needs (and the PIN, when the server requires one).
+  const onBookClosed = async (t: LiveTrade, x: BookTrade, r: BooksRow) => {
+    if (!s || busy || pickBusy || closeBusy || bookBusy) return;
+    if (!window.confirm(bookConfirmText(x, r, s.title ?? desk))) return;
+    let usePin = "";
+    if (s.pin_required !== false) {          // a server that requires the PIN (none since the owner's choice of 15 Nov)
+      usePin = saved && pin ? pin : (window.prompt(`Your PIN, to book ${t.acct} closed`) ?? "").trim();
+      if (!usePin) return;
+    }
+    setBookBusy(t.id);
+    setCloseMsg(null);
+    try {
+      const res = await apiFetch(`/api/premium-paper/live/desk/${desk}/book-closed`, { method: "POST",
+        body: JSON.stringify({ id: t.id, confirm: "REAL MONEY", pin: usePin }) });
+      if (res?.status) setS(res.status);
+      if (res?.ok) setCloseMsg(bookedText(res));
+      else {
+        const why = res?.why ?? "Refused.";
+        setCloseMsg(`${t.acct}: ${why}`);
+        if (/wrong PIN|locked/i.test(why)) forget();
+      }
+    } catch (e) {
+      setCloseMsg(`${t.acct}: ${e instanceof Error ? e.message : "The request failed."}`);
+    } finally {
+      setBookBusy(null);
+      setNow(Date.now() / 1000);
+    }
+  };
   // a view (29 Nov, evening): only its strategies and their trades are shown; every request above still uses the whole
   // desk's status (s)
   const scoped = useMemo(() => (s && scope ? scopeStatus(s, scope) : null), [s, scope]);
@@ -2482,5 +2602,6 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     onPick={onPick} pickBusy={pickBusy} pendingPick={pendingPick} pickMsg={pickMsg}
     notes={notes} onNote={onNote} noteBusy={noteBusy} noteMax={noteMax}
     scope={scoped ? { ...scoped.info, onMain } : null} cols={cols}
-    onCloseTrade={cols === "delta" ? onCloseTrade : undefined} closeBusy={closeBusy} closeMsg={closeMsg} />;
+    onCloseTrade={cols === "delta" ? onCloseTrade : undefined} closeBusy={closeBusy} closeMsg={closeMsg}
+    onBookClosed={cols === "delta" ? onBookClosed : undefined} bookBusy={bookBusy} />;
 }

@@ -35,8 +35,9 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
 import { apiFetch } from "../../lib/api";
-import LiveDelta, { MODE, ago, usd, tone, spct, SCOPES, SCOPE_KEYS, DESK_SCOPES, BEST_MIN_TRADES, BEST_TOP, scopePicks, type LiveStatus,
-  type ScopeKey } from "../premium-strategies/LiveDelta";
+import LiveDelta, { MODE, ago, usd, tone, spct, px, ist, signedN, sideWord, bookConfirmText, bookedText, SCOPES, SCOPE_KEYS,
+  DESK_SCOPES, BEST_MIN_TRADES, BEST_TOP, scopePicks, type LiveStatus, type ScopeKey, type AccountBooks, type BooksRow,
+  type BookTrade, type BookFix } from "../premium-strategies/LiveDelta";
 import { DayBlock, DayCalendar } from "../premium-strategies/dailyStrip";
 import { dollars } from "../premium-strategies/format";
 
@@ -76,10 +77,17 @@ const POLL_MS = 15000;
 // caution". Every desk's status carries `books` (premium_live.books_report, read at most every 20 s): per product, what
 // the Delta account holds against the sum of every desk's open real trades, whatever the desks' modes. A gap shows once
 // it has lasted 30 s and no order is in flight on that product; the desks keep trading either way (the owner's choice).
-type BooksRow = { product: string; account: number; trades: number; diff: number; left: number; since: number;
-  settling: boolean; show: boolean; fix: string; desks: { desk: string; title: string; net: number; trades: number }[] };
-type AccountBooks = { at: number; ok: boolean | null; rows: BooksRow[]; why?: string | null };
-const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+// 3 Dec 2026, the owner: "if the positions are closed [on Delta] give one list of the closed trades in this module, allow
+// to close in this application also; and if the trades are closed in this application but still open on Delta, give an
+// option to close them on Delta in this module". Each caution now lists the trades Delta no longer holds, each with "Book
+// closed here" (no order: its own stop and target on Delta cancelled, its result booked at the order that closed it, which
+// the server finds in Delta's order history), "Book all closed here" when Delta holds none of the product, and "Close N on
+// Delta" for contracts Delta holds that no trade owns (one reduce-only market order). The server reads the account again
+// before each and refuses when it no longer applies; everything matched here is listed below the caution.
+const signed = (n: number) => signedN(n);
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const FIX_WHAT: Record<BookFix["kind"], string> = { booked: "Booked closed here, no order", closed_on_delta: "Closed on Delta",
+  close_failed: "Close on Delta failed" };
 
 function useDesks() {
   const [st, setSt] = useState<Record<BookKey, LiveStatus | null>>({ crypto: null, gold: null, premium_gold: null, premium_btc: null });
@@ -102,11 +110,14 @@ function useDesks() {
     const t = setInterval(load, POLL_MS);
     return () => clearInterval(t);
   }, [load]);
-  return { st, err, now };
+  return { st, err, now, load };
 }
 
 export default function DeltaLiveTradingPage() {
-  const { st, err, now } = useDesks();
+  const { st, err, now, load } = useDesks();
+  // matching the account from the caution (3 Dec 2026): the action being sent, and its result
+  const [fixBusy, setFixBusy] = useState<string | null>(null);
+  const [fixMsg, setFixMsg] = useState<string | null>(null);
   const [desk, setDesk] = useState<DeskKey>("crypto");
   const [tab, setTab] = useState<GoldTab>("all");    // the gold desk's tab: its own strategies, or Premium Gold (24 Nov)
   useEffect(() => {                                   // ?desk=gold opens the gold desk (a link can name one)
@@ -155,6 +166,64 @@ export default function DeltaLiveTradingPage() {
   const books = BOOKS.map((d) => (st[d.key] as (LiveStatus & { books?: AccountBooks | null }) | null)?.books)
     .filter((b): b is AccountBooks => !!b && Array.isArray(b.rows)).sort((a, b) => b.at - a.at)[0];
   const caution = (books?.rows ?? []).filter((r) => r.show);
+  const canFix = !!books?.actions;                     // a server that books and closes from here (3 Dec 2026)
+  const fixes = books?.fixes ?? [];
+  const deskLabel = (k?: string) => BOOKS.find((b) => b.key === k)?.label ?? k ?? "—";
+  // the PIN only when a server requires one (none since the owner's choice of 15 Nov); null = the owner cancelled
+  const pinFor = (what: string): string | null => {
+    if (!BOOKS.some((d) => st[d.key]?.pin_required === true)) return "";
+    const p = (window.prompt(`Your PIN, to ${what}`) ?? "").trim();
+    return p || null;
+  };
+  const send = async (key: string, path: string, body: Record<string, unknown>, done: (r: Record<string, unknown>) => string,
+    who: string) => {
+    setFixBusy(key);
+    setFixMsg(null);
+    try {
+      const r = await apiFetch(path, { method: "POST", body: JSON.stringify(body) });
+      setFixMsg(r?.ok ? done(r) : `${who}: ${r?.why ?? "Refused."}`);
+    } catch (e) {
+      setFixMsg(`${who}: ${e instanceof Error ? e.message : "the request failed"}`);
+    } finally {
+      setFixBusy(null);
+      await load();
+    }
+  };
+  const bookOne = (r: BooksRow, x: BookTrade) => {
+    if (fixBusy || !window.confirm(bookConfirmText(x, r, deskLabel(x.desk)))) return;
+    const pin = pinFor(`book ${x.acct} closed`);
+    if (pin === null) return;
+    send(x.id, `/api/premium-paper/live/desk/${x.desk}/book-closed`, { id: x.id, confirm: "REAL MONEY", pin },
+      (res) => bookedText(res as Parameters<typeof bookedText>[0]), `${x.acct} ${r.product}`);
+  };
+  const bookAll = (r: BooksRow) => {
+    const n = r.book?.length ?? 0;
+    const o = r.outside;
+    if (fixBusy || !window.confirm(`Delta holds no ${r.product}. Book all ${n} open ${r.product} trades of this module `
+      + `(${(r.book ?? []).map((x) => `${x.acct} ${sideWord(x.side)} ${x.contracts}, ${deskLabel(x.desk)}`).join("; ")}) closed `
+      + `here, with NO order sent? Each one's own stop and target on Delta are cancelled first, and all are booked at one `
+      + `price: ${o ? `${px(o.avg_price)}, the ${o.side} of ${o.filled} on Delta at ${ist(o.at)} that this app did not send` : "the market's mid price now (no order that closed them was found)"}. `
+      + "The server reads the account again first and stops if Delta holds any.")) return;
+    const pin = pinFor(`book the ${r.product} trades closed`);
+    if (pin === null) return;
+    send(`all:${r.product}`, "/api/premium-paper/live/books/book-all", { product: r.product, confirm: "REAL MONEY", pin },
+      (res) => `${plural(Number(res.n) || 0, `${r.product} trade`)} booked closed here: ${usd(Number(res.pnl_usd) || 0, true)} in all `
+        + `after Delta's fees. No order was sent.${res.stopped ? ` Stopped: ${res.stopped}.` : ""}`, r.product);
+  };
+  const closeOnDelta = (r: BooksRow) => {
+    const c = r.close;
+    if (!c || fixBusy) return;
+    if (!window.confirm(`Close ${c.size} ${r.product} on Delta now, with real money? Delta holds ${signed(r.account)} `
+      + `${r.product} and this module's open trades come to ${signed(r.trades)}, so ${plural(c.size, "contract")} on Delta `
+      + `${c.size === 1 ? "is" : "are"} owned by no trade here. One reduce-only market ${c.side} of ${c.size} is sent: it can `
+      + "only reduce the position, never open one, and no trade, switch or P&L of this module changes. The server reads "
+      + "the account again first and refuses if the number has changed.")) return;
+    const pin = pinFor(`close ${c.size} ${r.product} on Delta`);
+    if (pin === null) return;
+    send(`close:${r.product}`, "/api/premium-paper/live/books/close", { product: r.product, size: c.size, confirm: "REAL MONEY", pin },
+      (res) => `${res.side === "sell" ? "Sold" : "Bought"} ${res.filled} ${r.product} on Delta at ${px(Number(res.avg_price) || null)}, `
+        + `reduce-only: the account now holds ${signed(Number(res.account_after) || 0)} ${r.product}.`, r.product);
+  };
 
   return (
     <div className="dlx">
@@ -175,24 +244,144 @@ export default function DeltaLiveTradingPage() {
           <div className="dlx-caution-h">
             <span aria-hidden="true">⚠</span> Caution: the Delta account does not match this module&apos;s trades
           </div>
+          {fixMsg ? <div className="dlx-fix-msg" role="status">{fixMsg}</div> : null}
           <ul>
-            {caution.map((r) => (
-              <li key={r.product}>
-                <b>{r.product}</b>: Delta holds <b>{signed(r.account)}</b> contracts, the desks&apos; open trades{" "}
-                <b>{signed(r.trades)}</b>
-                {r.desks.length
-                  ? ` (${r.desks.map((x) => `${BOOKS.find((b) => b.key === x.desk)?.label ?? x.title} ${signed(x.net)} in ${x.trades} trade${x.trades === 1 ? "" : "s"}`).join(", ")})`
-                  : " (no open trade)"}
-                , since {ago(r.since, now)}. <b>To make them match: {r.fix}.</b> Left as it is, once these trades have
-                closed the account keeps <b>{signed(r.left)} {r.product}</b> that no desk manages.
-              </li>
-            ))}
+            {caution.map((r) => {
+              const unheld = r.unheld ?? 0;
+              const unmanaged = r.unmanaged ?? 0;
+              const list = r.book ?? [];
+              const o = r.outside;
+              return (
+                <li key={r.product}>
+                  <b>{r.product}</b>: Delta holds <b>{signed(r.account)}</b> contracts, the desks&apos; open trades{" "}
+                  <b>{signed(r.trades)}</b>
+                  {r.desks.length
+                    ? ` (${r.desks.map((x) => `${BOOKS.find((b) => b.key === x.desk)?.label ?? x.title} ${signed(x.net)} in ${x.trades} trade${x.trades === 1 ? "" : "s"}`).join(", ")})`
+                    : " (no open trade)"}
+                  {`, since ${ago(r.since, now)}.`}
+                  {!canFix ? (
+                    <>
+                      {" "}<b>To make them match: {r.fix}.</b> Left as it is, once these trades have
+                      closed the account keeps <b>{signed(r.left)} {r.product}</b> that no desk manages.
+                    </>
+                  ) : null}
+                  {canFix && unheld > 0 && list.length ? (
+                    <div className="dlx-fix" aria-label={`${r.product}: trades closed on Delta, still open here`}>
+                      <div className="dlx-fix-h">
+                        {`Closed on Delta, still open here: ${plural(unheld, `${sideWord(r.unheld_side)} contract`)} of these trades`}
+                      </div>
+                      <p className="dlx-fix-p">
+                        {o ? `Delta closed them with an order this app did not send: a ${o.side} of ${o.filled} at ${px(o.avg_price)} on ${ist(o.at)}${o.reduce_only ? ", reduce-only" : ""}. `
+                          : "No order on Delta that closed them was found; a booking uses the market price then. "}
+                        {"Book them closed here: no order is sent, each trade's own stop and target on Delta are cancelled first (left resting, one could open a new position), and its result is booked at that price. "}
+                        {`Left as it is, each is closed with a market order when its strategy exits, which opens a position on Delta that no trade owns (${signed(r.left)} ${r.product} in all).`}
+                      </p>
+                      <div className="dlx-fix-scroll">
+                        <table className="dlx-fix-t">
+                          <thead>
+                            <tr><th className="l">Strategy</th><th className="l"><span className="dlx-sr">Action</span></th>
+                              <th className="l">Desk</th><th className="l">Side</th><th>Contracts</th>
+                              <th>Filled</th><th className="l">Opened (IST)</th><th>Orders on Delta</th></tr>
+                          </thead>
+                          <tbody>
+                            {list.map((x) => (
+                              <tr key={`${x.desk}|${x.id}`} className={x.bookable ? "" : "dim"}>
+                                <td className="l"><b>{x.acct}</b></td>
+                                <td className="l">
+                                  {x.bookable ? (
+                                    <button type="button" className="dlx-fix-btn" disabled={!!fixBusy}
+                                      aria-label={`Book ${x.acct} ${r.product} (${deskLabel(x.desk)}) closed here, no order`}
+                                      onClick={() => bookOne(r, x)}>
+                                      {fixBusy === x.id ? "Booking…" : "Book closed here"}
+                                    </button>
+                                  ) : (
+                                    <span className="dlx-fix-no" title={x.status !== "open" ? `It is ${x.status} on Delta right now.`
+                                      : "Booking this one would pass what Delta holds: Delta may still hold it."}>
+                                      {x.status !== "open" ? x.status : "Delta may hold it"}
+                                    </span>
+                                  )}
+                                </td>
+                                <td className="l">{deskLabel(x.desk)}</td>
+                                <td className="l"><span className={`dlx-side ${x.side > 0 ? "long" : "short"}`}>{x.side > 0 ? "Long" : "Short"}</span></td>
+                                <td>{x.contracts}</td>
+                                <td>{px(x.fill)}</td>
+                                <td className="l">{ist(x.opened_at)}</td>
+                                <td>{x.orders_on_delta}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      {r.account === 0 && list.length > 1 ? (
+                        <button type="button" className="dlx-fix-btn dlx-fix-all" disabled={!!fixBusy} onClick={() => bookAll(r)}>
+                          {fixBusy === `all:${r.product}` ? "Booking…" : `Book all ${list.length} closed here`}
+                        </button>
+                      ) : null}
+                      <p className="dlx-fix-s">{`To keep them instead, put them back on Delta: ${r.fix} (not from this page).`}</p>
+                    </div>
+                  ) : null}
+                  {canFix && unmanaged > 0 && r.close ? (
+                    <div className="dlx-fix" aria-label={`${r.product}: contracts open on Delta that no trade owns`}>
+                      <div className="dlx-fix-h">
+                        {`Open on Delta, owned by no trade here: ${unmanaged} ${sideWord(r.unmanaged_side)} ${r.product}`}
+                      </div>
+                      <p className="dlx-fix-p">
+                        {`Delta holds ${plural(unmanaged, "contract")} beyond every desk's open trades: closed in this app or placed by hand, but still open on Delta. Close them on Delta: one reduce-only market ${r.close.side} of ${r.close.size}, which can only reduce the position, never open one; no trade, switch or P&L of this module changes. Left as it is, the account keeps them after every trade here has closed.`}
+                      </p>
+                      <button type="button" className="dlx-fix-btn dlx-fix-order" disabled={!!fixBusy} onClick={() => closeOnDelta(r)}>
+                        {fixBusy === `close:${r.product}` ? "Closing on Delta…" : `Close ${r.close.size} ${r.product} on Delta`}
+                      </button>
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
           </ul>
           <div className="dlx-caution-s">
-            The desks keep trading (your choice, 1 Dec); this check only reads Delta and never changes anything there.
-            Checked {ago(books?.at, now)}.
+            {canFix
+              ? "The desks keep trading (your choice, 1 Dec). Nothing here changes Delta until you press a button; each one reads the account again first."
+              : "The desks keep trading (your choice, 1 Dec); this check only reads Delta and never changes anything there."}
+            {` Checked ${ago(books?.at, now)}.`}
           </div>
         </section>
+      ) : null}
+
+      {fixMsg && !caution.length ? <div className="dlx-fix-msg" role="status">{fixMsg}</div> : null}
+      {canFix && fixes.length ? (
+        <details className="dlx-fixes" open={!!caution.length || now - (fixes[0]?.at ?? 0) < 3600}>
+          <summary>
+            Matched with Delta from this page <span className="dlx-book-n">{fixes.length}</span>
+            <span className="dlx-fixes-sub"> last 7 days, newest first</span>
+          </summary>
+          <div className="dlx-fix-scroll">
+            <table className="dlx-fix-t">
+              <thead>
+                <tr><th className="l">When (IST)</th><th className="l">What</th><th className="l">Desk</th><th className="l">Strategy</th>
+                  <th className="l">Product</th><th className="l">Side</th><th>Contracts</th><th>Price</th><th>P&amp;L</th>
+                  <th className="l">How the price was found</th></tr>
+              </thead>
+              <tbody>
+                {fixes.map((f, i) => {
+                  const bookedRow = f.kind === "booked";
+                  return (
+                    <tr key={`${f.at}|${f.id ?? f.product}|${i}`}>
+                      <td className="l">{ist(f.at)}</td>
+                      <td className="l">{FIX_WHAT[f.kind] ?? f.kind}{f.all ? " (all)" : ""}</td>
+                      <td className="l">{bookedRow ? deskLabel(f.desk) : "—"}</td>
+                      <td className="l">{bookedRow ? <b>{f.acct}</b> : "no trade"}</td>
+                      <td className="l">{f.product}</td>
+                      <td className="l">{bookedRow ? sideWord(Number(f.side)) : String(f.side ?? "—")}</td>
+                      <td>{bookedRow ? f.contracts : f.kind === "closed_on_delta" ? f.filled : f.size}</td>
+                      <td>{px(bookedRow ? f.exit_price : f.avg_price)}</td>
+                      <td className={bookedRow ? tone(f.pnl_usd) : ""}>{bookedRow ? usd(f.pnl_usd, true) : "—"}</td>
+                      <td className="l dlx-fix-how">{bookedRow ? f.basis : f.kind === "closed_on_delta" ? "a reduce-only market order on Delta" : f.error}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </details>
       ) : null}
 
       <section className="dlx-account" aria-label="Delta account">
@@ -399,6 +588,41 @@ export default function DeltaLiveTradingPage() {
           line-height: 1.55; color: var(--text-secondary); }
         .dlx-caution li b { color: var(--text); }
         .dlx-caution-s { margin-top: 8px; font-size: 12px; color: var(--text-muted); }
+        .dlx-fix { margin: 8px 0 2px; padding: 10px 12px; border-radius: 10px; background: var(--panel);
+          border: 1px solid var(--warn-border); display: flex; flex-direction: column; gap: 8px; }
+        .dlx-fix-h { font-size: 13px; font-weight: 800; color: var(--text); }
+        .dlx-fix-p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text-secondary); }
+        .dlx-fix-s { margin: 0; font-size: 12px; color: var(--text-muted); }
+        .dlx-fix-scroll { overflow-x: auto; }
+        .dlx-fix-t { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+        .dlx-fix-t th { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+          color: var(--text-faint); text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--panel-border); white-space: nowrap; }
+        .dlx-fix-t td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--panel-border); color: var(--text);
+          white-space: nowrap; }
+        .dlx-fix-t .l { text-align: left; }
+        .dlx-fix-t tr.dim td { color: var(--text-muted); }
+        .dlx-fix-t td.gain { color: var(--gain); }
+        .dlx-fix-t td.loss { color: var(--loss); }
+        .dlx-fix-how { white-space: normal !important; min-width: 220px; color: var(--text-secondary) !important; }
+        .dlx-fix-btn { font: inherit; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 8px; cursor: pointer;
+          background: var(--panel); color: var(--brand); border: 1px solid var(--brand); white-space: nowrap; }
+        .dlx-fix-btn:hover:not(:disabled) { background: var(--brand-dim); }
+        .dlx-fix-btn:disabled { opacity: 0.55; cursor: default; }
+        .dlx-fix-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .dlx-fix-btn.dlx-fix-order { color: var(--loss); border-color: var(--loss); align-self: flex-start; }
+        .dlx-fix-btn.dlx-fix-order:hover:not(:disabled) { background: rgba(var(--loss-rgb), 0.08); }
+        .dlx-fix-all { align-self: flex-start; }
+        .dlx-fix-no { font-size: 11.5px; color: var(--text-faint); }
+        .dlx-fix-msg { margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13px; background: var(--panel);
+          border: 1px solid var(--panel-border); color: var(--text); }
+        .dlx-side { font-weight: 700; }
+        .dlx-side.long { color: var(--gain); }
+        .dlx-side.short { color: var(--loss); }
+        .dlx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .dlx-fixes { padding: 12px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--panel-border); }
+        .dlx-fixes summary { cursor: pointer; font-size: 13px; font-weight: 800; color: var(--text); }
+        .dlx-fixes-sub { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+        .dlx-fixes .dlx-fix-scroll { margin-top: 10px; }
         .dlx-desks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
         .dlx-desk { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 14px 16px; border-radius: 14px;
           background: var(--panel); border: 1px solid var(--panel-border); color: var(--text); cursor: pointer; font: inherit;

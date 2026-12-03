@@ -12,6 +12,14 @@
   POST /api/premium-paper/live/desk/{desk}/mode, /live/desk/{desk}/flatten   the same controls, per desk
   POST /api/premium-paper/live/pick, /live/desk/{desk}/pick   {"key": "acct|mkt", "contracts", "on", "confirm"}: one
        strategy's own lot size and ON/OFF (raising or switching on needs confirm "REAL MONEY")
+  POST /api/premium-paper/live/desk/{desk}/close  {"id", "confirm"}: one open real trade closed now at the market
+  POST /api/premium-paper/live/desk/{desk}/book-closed  {"id", "confirm"}: one open real trade Delta no longer holds
+       (closed there outside this app) booked closed with no order, its own stop and target on Delta cancelled
+  GET  /api/premium-paper/live/books             the Delta account against every desk's open real trades, per product
+  POST /api/premium-paper/live/books/close       {"product", "size", "confirm"}: contracts no trade owns closed on Delta
+       (one reduce-only market order)
+  POST /api/premium-paper/live/books/book-all    {"product", "confirm"}: Delta holds none of a product: every open
+       trade on it, on every desk, booked closed with no order
   GET  /api/premium-paper/live/notes/{desk}      each strategy's own note, {"notes": {"acct|mkt": {"text", "at"}}}
   POST /api/premium-paper/live/notes/{desk}      {"key": "acct|mkt", "text"}: set one (at most NOTE_MAX characters; an empty
        text removes it). Notes are the owner's words only: kept apart from the desks' state, never read by the engine.
@@ -240,6 +248,44 @@ async def live_desk_close(desk: str, payload: dict = Body(...), _user: dict = De
     _desk_or_404(desk)
     r = await premium_live.close_trade(payload.get("id"), payload.get("confirm"), payload.get("pin"), desk=desk)
     return {**r, "status": await premium_live.status(desk)}
+
+
+@router.post("/live/desk/{desk}/book-closed")
+async def live_desk_book_closed(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """One open real trade that Delta no longer holds (closed there outside this app) booked closed here with NO order
+    (3 Dec 2026, the owner's ask): {"id", "confirm": "REAL MONEY"}. Its own stop and target on Delta are cancelled
+    first; refused unless the account, read again, shows Delta does not hold it."""
+    from app.services import premium_live
+    _desk_or_404(desk)
+    r = await premium_live.book_closed(payload.get("id"), payload.get("confirm"), payload.get("pin"), desk=desk)
+    return {**r, "status": await premium_live.status(desk)}
+
+
+@router.get("/live/books")
+async def live_books(_user: dict = Depends(get_current_user)):
+    """The Delta account against every desk's open real trades, per product (the page's caution; read only)."""
+    from app.services import premium_live
+    return await premium_live.books_report()
+
+
+@router.post("/live/books/close")
+async def live_books_close(payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """Contracts on Delta that no trade of these desks owns, closed on Delta (3 Dec 2026, the owner's ask):
+    {"product", "size", "confirm": "REAL MONEY"}. One reduce-only market order, never more than the account holds
+    beyond every desk's open trades at that moment."""
+    from app.services import premium_live
+    r = await premium_live.close_unmanaged(payload.get("product"), payload.get("size"), payload.get("confirm"),
+                                           payload.get("pin"))
+    return {**r, "books": await premium_live.books_report()}
+
+
+@router.post("/live/books/book-all")
+async def live_books_book_all(payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """Delta holds nothing on a product while trades here are open on it: every one of them, on every desk, booked
+    closed with no order (3 Dec 2026): {"product", "confirm": "REAL MONEY"}."""
+    from app.services import premium_live
+    r = await premium_live.book_all_closed(payload.get("product"), payload.get("confirm"), payload.get("pin"))
+    return {**r, "books": await premium_live.books_report()}
 
 
 @router.get("/live/desk/{desk}/days")
