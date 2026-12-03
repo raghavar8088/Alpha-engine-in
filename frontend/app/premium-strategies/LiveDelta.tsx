@@ -71,7 +71,7 @@ import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, typ
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import DayByDay, { type DbdTarget } from "./DayByDay";
-import { DayLegend, DayStrip, WinLossBar, dayCounts } from "./dailyStrip";
+import { DayBlock, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import { loadRealTrades, useDeskDays } from "./deltaDays";
 import { dollars } from "./format";
 
@@ -1053,6 +1053,23 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const closedN = s.picks.reduce((a, p) => a + (p.results?.trades ?? 0), 0);
   const dd = useDeskDays(isDelta ? s.desk : undefined, String(closedN));
   const showDays = isDelta && !!s.desk && dd.state !== "missing";
+  // 3 Dec 2026 (the owner): the whole group's daily performance at the top of each tab - a desk's own tab from the
+  // desk's record (the server's by_day, every trade of the desk), a view from its strategies' own days added up
+  const groupDays = useMemo<StripDay[] | null>(() => {
+    if (!isDelta) return null;
+    if (!scope) return R?.by_day?.length ? R.by_day.map((d) => ({ date: d.day, pnl: d.pnl_usd, trades: d.trades })) : null;
+    if (!dd.days) return null;
+    const m = new Map<string, StripDay>();
+    for (const p of s.picks) {
+      for (const d of dd.days[pkey(p)] ?? []) {
+        const x = m.get(d.date) ?? { date: d.date, pnl: 0, trades: 0 };
+        x.pnl += d.pnl;
+        x.trades = (x.trades ?? 0) + (d.trades ?? 0);
+        m.set(d.date, x);
+      }
+    }
+    return m.size ? [...m.values()].sort((a, b) => a.date.localeCompare(b.date)) : null;
+  }, [isDelta, scope, R, dd.days, s.picks]);
   const [dbd, setDbd] = useState<DbdTarget | null>(null);
   const closeDbd = useCallback(() => setDbd(null), []);
   // the strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night): COL_ORDER[cols]
@@ -1293,6 +1310,12 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div><dt>Best / worst trade</dt><dd>{`${usd(R.best_usd, true)} / ${usd(R.worst_usd, true)}`}</dd><dd className="ld-res-s">{`average hold ${holdText(R.avg_hold_s)}`}</dd></div>
             <div><dt>Open now</dt><dd className={R.open ? tone(R.open_usd) : ""}>{R.open ? usd(R.open_usd, true) : "0"}</dd><dd className="ld-res-s">{R.open ? `${plural(R.open, "trade")}, not in the results yet` : "no trade open"}</dd></div>
           </dl>
+          {groupDays && (
+            <div className="ld-res-days">
+              <DayBlock days={groupDays} capital={R.peak_margin_usd || undefined} money={dollars}
+                note="every strategy of this desk together: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day" />
+            </div>
+          )}
         </section>
       )}
 
@@ -1316,7 +1339,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div><dt>Best / worst trade</dt><dd>{`${usd(sum.best, true)} / ${usd(sum.worst, true)}`}</dd><dd className="ld-res-s">{`average hold ${holdText(sum.hold)}`}</dd></div>
             <div><dt>Open now</dt><dd className={s.open.length ? tone(openPnl) : ""}>{s.open.length ? usd(openPnl, true) : "0"}</dd><dd className="ld-res-s">{s.open.length ? `${plural(s.open.length, "trade")}, not in the results yet` : "no trade open"}</dd></div>
           </dl>
-          <p className="ld-res-note">{`Trading days, the return on peak margin, the t-stat, green days and the drawdown need the timing of every trade, which the server counts for the whole desk only: they are on the ${scope?.mainTab ?? "desk's own"} tab. Each strategy's own are in the table below.`}</p>
+          {groupDays && (
+            <div className="ld-res-days">
+              <DayBlock days={groupDays} money={dollars}
+                note={`these ${sum.strategies} ${sum.strategies === 1 ? "strategy" : "strategies"} together: each day is their own days added up, one box per IST day a real trade closed, net of Delta's fees`} />
+            </div>
+          )}
+          <p className="ld-res-note">{groupDays
+            ? `The return on peak margin, the t-stat and the drawdown need the timing of every trade, which the server counts for the whole desk only: they are on the ${scope?.mainTab ?? "desk's own"} tab. Each strategy's own are in the table below.`
+            : `Trading days, the return on peak margin, the t-stat, green days and the drawdown need the timing of every trade, which the server counts for the whole desk only: they are on the ${scope?.mainTab ?? "desk's own"} tab. Each strategy's own are in the table below.`}</p>
         </section>
       )}
 
@@ -1827,6 +1858,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       <style jsx global>{`
         .ld { display: flex; flex-direction: column; gap: 14px; }
         .ld .ld-strats td.ld-dayc { min-width: 150px; }
+        .ld .ld-res-days { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--panel-border); }
         .ld .ld-dayc .ps-pos { color: var(--gain); }
         .ld .ld-dayc .ps-neg { color: var(--loss); }
         .ld .ld-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;

@@ -37,6 +37,8 @@ import PageHeader from "../../components/PageHeader";
 import { apiFetch } from "../../lib/api";
 import LiveDelta, { MODE, ago, usd, tone, spct, SCOPES, SCOPE_KEYS, DESK_SCOPES, BEST_MIN_TRADES, BEST_TOP, scopePicks, type LiveStatus,
   type ScopeKey } from "../premium-strategies/LiveDelta";
+import { DayBlock } from "../premium-strategies/dailyStrip";
+import { dollars } from "../premium-strategies/format";
 
 type DeskKey = "crypto" | "gold";
 type BookKey = DeskKey | "premium_gold" | "premium_btc";
@@ -251,6 +253,14 @@ export default function DeltaLiveTradingPage() {
                       <span className="dlx-st"><span className="dlx-st-k">Max drawdown</span><b className={tone(s.results.max_dd_usd)}>{usd(s.results.max_dd_usd, true)}</b></span>
                     </span>
                   ) : null}
+                  {/* 3 Dec 2026 (the owner): the desk's daily performance, from its own record (every real trade of the desk,
+                      by the IST day it closed: the same days as its Trading days) */}
+                  {s.results?.by_day?.length ? (
+                    <span className="dlx-desk-days">
+                      <DayBlock days={s.results.by_day.map((x) => ({ date: x.day, pnl: x.pnl_usd, trades: x.trades }))}
+                        capital={s.results.peak_margin_usd || undefined} money={dollars} />
+                    </span>
+                  ) : null}
                   <span className="dlx-desk-foot">
                     {s.switched_off ? <span className="loss">Switched off: {s.switched_off}</span>
                       : `checked ${ago(s.last_cycle_at, now)}${s.errors_in_row ? ` · ${s.errors_in_row} venue error${s.errors_in_row === 1 ? "" : "s"} in a row` : ""}`}
@@ -411,6 +421,7 @@ export default function DeltaLiveTradingPage() {
         .dlx-how { padding: 12px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--panel-border); }
         .dlx-how summary { cursor: pointer; font-size: 13px; font-weight: 800; color: var(--text); }
         .dlx-how p { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+        .dlx-desk-days { display: block; padding: 10px 0 2px; border-top: 1px solid var(--panel-border); }
         .dlx-desk-book { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-top: 8px; font-size: 12px;
           color: var(--text-muted); border-top: 1px solid var(--panel-border); }
         .dlx-desk-book-k { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); }

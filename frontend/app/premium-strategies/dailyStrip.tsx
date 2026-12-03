@@ -64,7 +64,9 @@ export function loadDays(id: string, stamp: string, mkt: string | null): Promise
   return loadTrades(id, stamp).then((ts) => analyse(ts, 1, mkt).days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades })));
 }
 
-const kind = (p: number) => (Math.abs(p) < 0.005 ? "flat" : p > 0 ? "up" : "down");
+// a flat day is one that made exactly nothing (3 Dec 2026: it was "under half a unit", which turned a gold day of a
+// fraction of a cent grey while the Delta desk counted it green); 1e-9 only absorbs floating-point dust
+const kind = (p: number) => (Math.abs(p) < 1e-9 ? "flat" : p > 0 ? "up" : "down");
 
 /** Win days, loss days, flat days and the daily win rate (win days / all days with a closed trade). */
 export function dayCounts(days: StripDay[]) {
@@ -219,6 +221,39 @@ export function WinLossBar({ days }: { days: StripDay[] }) {
         <i className="down" style={{ width: `${(100 * c.down) / c.n}%` }} />
       </span>
       <span className={`dst-pct ${c.winPct >= 50 ? "ps-pos" : "ps-neg"}`}>{c.winPct.toFixed(0)}%</span>
+    </span>
+  );
+}
+
+/** A whole group's daily performance (3 Dec 2026, the owner: the Delta desks' cards and every tab of theirs): a title,
+ *  every day's box, and its win and loss days with the win/loss bar, as View all details shows one strategy's. Spans only,
+ *  so it can sit inside a card that is itself a button. */
+export function DayBlock({ days, capital, money, title = "Daily performance", note }: { days: StripDay[]; capital?: number;
+  money?: (n: number) => string; title?: string; note?: string }) {
+  const c = dayCounts(days);
+  return (
+    <span className="dbk">
+      <span className="dbk-h"><b>{title}</b>{note ? <span className="dbk-note">{note}</span> : null}</span>
+      <DayStrip days={days} capital={capital} money={money} />
+      <span className="dbk-wl">
+        <b className="dbk-up">{`${c.up} win day${c.up === 1 ? "" : "s"}`}</b>
+        <span>{" · "}</span>
+        <b className="dbk-down">{`${c.down} loss day${c.down === 1 ? "" : "s"}`}</b>
+        {c.flat ? <span>{` · ${c.flat} flat`}</span> : null}
+        <WinLossBar days={days} />
+      </span>
+      <style jsx global>{`
+        .dbk { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; text-align: left; }
+        .dbk-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+        .dbk-h b { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); }
+        .dbk-note { font-size: 11px; color: var(--text-faint); }
+        .dbk-wl { display: inline-flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 6px; font-size: 12.5px; color: var(--text-muted); }
+        .dbk-wl > span[title] { margin-left: 8px; }
+        .dbk-up { color: var(--gain); }
+        .dbk-down { color: var(--loss); }
+        .dbk .dst-pct.ps-pos { color: var(--gain); }
+        .dbk .dst-pct.ps-neg { color: var(--loss); }
+      `}</style>
     </span>
   );
 }
