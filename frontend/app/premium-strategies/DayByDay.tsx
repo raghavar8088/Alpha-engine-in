@@ -7,7 +7,7 @@
 // it is that market's share of the account. Opens over the page, never as a table row: SortableTables reorders rows.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { REASON_LABEL, analyse, type DbdTrade } from "./dailyPnl";
-import { Consistency, DayStrip, WinLossBar, dayCounts, loadTrades } from "./dailyStrip";
+import { Consistency, DayCalendar, DayStrip, WinLossBar, dayCounts, loadTrades } from "./dailyStrip";
 import { day, dollars, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskBreakdown } from "./RiskRank";
 import type { RiskRow } from "./rankEngine";
@@ -122,6 +122,10 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             to right, then the next row, under each month; the latest day is outlined. Green a day in profit, red a day in
             loss, grey a flat day. Hover a box for its date, trading-day number, net P&amp;L, daily return and trades.
           </p>
+
+          <h4 className="dbd-h">Trading calendar</h4>
+          <DayCalendar days={strip} capital={cap || undefined} money={money}
+            basis={real ? `its most margin held at one time (${bal(cap)}, its Return % basis)` : `the daily capital (${bal(cap)})`} />
 
           <h4 className="dbd-h">Daily consistency</h4>
           <Consistency days={strip} title={`${target.id} — Daily consistency`} />

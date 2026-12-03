@@ -71,7 +71,7 @@ import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, typ
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import DayByDay, { type DbdTarget } from "./DayByDay";
-import { DayBlock, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
+import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import { loadRealTrades, useDeskDays } from "./deltaDays";
 import { dollars } from "./format";
 
@@ -1314,6 +1314,10 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div className="ld-res-days">
               <DayBlock days={groupDays} capital={R.peak_margin_usd || undefined} money={dollars}
                 note="every strategy of this desk together: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day" />
+              <div className="ld-res-cal">
+                <DayCalendar days={groupDays} capital={R.peak_margin_usd || undefined} money={dollars}
+                  basis={`the desk's peak margin (${usd(R.peak_margin_usd)}, its Total return basis)`} />
+              </div>
             </div>
           )}
         </section>
@@ -1341,8 +1345,12 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           </dl>
           {groupDays && (
             <div className="ld-res-days">
-              <DayBlock days={groupDays} money={dollars}
+              <DayBlock days={groupDays} money={dollars} capital={sum.invested && sum.invested > 0 ? sum.invested : undefined}
                 note={`these ${sum.strategies} ${sum.strategies === 1 ? "strategy" : "strategies"} together: each day is their own days added up, one box per IST day a real trade closed, net of Delta's fees`} />
+              <div className="ld-res-cal">
+                <DayCalendar days={groupDays} money={dollars} capital={sum.invested && sum.invested > 0 ? sum.invested : undefined}
+                  basis={`their capital invested (${usd(sum.invested)}, the Return % on capital basis above)`} />
+              </div>
             </div>
           )}
           <p className="ld-res-note">{groupDays
@@ -1859,6 +1867,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld { display: flex; flex-direction: column; gap: 14px; }
         .ld .ld-strats td.ld-dayc { min-width: 150px; }
         .ld .ld-res-days { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--panel-border); }
+        .ld .ld-res-cal { margin-top: 16px; }
         .ld .ld-dayc .ps-pos { color: var(--gain); }
         .ld .ld-dayc .ps-neg { color: var(--loss); }
         .ld .ld-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;

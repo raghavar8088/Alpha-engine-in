@@ -37,7 +37,7 @@ import PageHeader from "../../components/PageHeader";
 import { apiFetch } from "../../lib/api";
 import LiveDelta, { MODE, ago, usd, tone, spct, SCOPES, SCOPE_KEYS, DESK_SCOPES, BEST_MIN_TRADES, BEST_TOP, scopePicks, type LiveStatus,
   type ScopeKey } from "../premium-strategies/LiveDelta";
-import { DayBlock } from "../premium-strategies/dailyStrip";
+import { DayBlock, DayCalendar } from "../premium-strategies/dailyStrip";
 import { dollars } from "../premium-strategies/format";
 
 type DeskKey = "crypto" | "gold";
@@ -255,12 +255,20 @@ export default function DeltaLiveTradingPage() {
                   ) : null}
                   {/* 3 Dec 2026 (the owner): the desk's daily performance, from its own record (every real trade of the desk,
                       by the IST day it closed: the same days as its Trading days) */}
-                  {s.results?.by_day?.length ? (
-                    <span className="dlx-desk-days">
-                      <DayBlock days={s.results.by_day.map((x) => ({ date: x.day, pnl: x.pnl_usd, trades: x.trades }))}
-                        capital={s.results.peak_margin_usd || undefined} money={dollars} />
-                    </span>
-                  ) : null}
+                  {s.results?.by_day?.length ? (() => {
+                    const byDay = s.results.by_day.map((x) => ({ date: x.day, pnl: x.pnl_usd, trades: x.trades }));
+                    const cap = s.results.peak_margin_usd || undefined;
+                    return (
+                      <span className="dlx-desk-days">
+                        <DayBlock days={byDay} capital={cap} money={dollars} />
+                        {/* 3 Dec 2026 (the owner): the calendar heatmap, its latest two months here; every month on the tab */}
+                        <span className="dlx-desk-cal">
+                          <DayCalendar days={byDay} capital={cap} money={dollars} months={2}
+                            basis={`the desk's peak margin (${usd(s.results.peak_margin_usd)}, its Total return basis)`} />
+                        </span>
+                      </span>
+                    );
+                  })() : null}
                   <span className="dlx-desk-foot">
                     {s.switched_off ? <span className="loss">Switched off: {s.switched_off}</span>
                       : `checked ${ago(s.last_cycle_at, now)}${s.errors_in_row ? ` · ${s.errors_in_row} venue error${s.errors_in_row === 1 ? "" : "s"} in a row` : ""}`}
@@ -422,6 +430,7 @@ export default function DeltaLiveTradingPage() {
         .dlx-how summary { cursor: pointer; font-size: 13px; font-weight: 800; color: var(--text); }
         .dlx-how p { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
         .dlx-desk-days { display: block; padding: 10px 0 2px; border-top: 1px solid var(--panel-border); }
+        .dlx-desk-cal { display: block; margin-top: 14px; }
         .dlx-desk-book { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-top: 8px; font-size: 12px;
           color: var(--text-muted); border-top: 1px solid var(--panel-border); }
         .dlx-desk-book-k { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); }
