@@ -1173,3 +1173,1176 @@ def fxs01(m, B, p, cache):
 
 def fxs01_x(m, B, p, cache):
     return XExits(target_r=None)
+
+
+# ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Batch 2 (2 Dec 2026): strategies found with YouTube searches for gold intraday methods
+# ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+def _rows_ny(m, d, lo_min: int, hi_min: int):
+    """Minute rows of gold day d whose New York clock is in [lo_min, hi_min), with a window crossing midnight allowed
+    (lo_min > hi_min); None when there are none."""
+    a, z = int(m.d0[d]), int(m.d1[d])
+    ny = np.asarray(m.ny[a:z], np.int64)
+    sel = ((ny >= lo_min) | (ny < hi_min)) if lo_min > hi_min else ((ny >= lo_min) & (ny < hi_min))
+    idx = np.flatnonzero(sel)
+    return (a + idx) if len(idx) else None
+
+
+# ═══ TSH-01  Tradesharpe: the London open scalp on gold - the Asian session's last half sets the side, the hour before
+#     London pulls back, then at the London open a 30-minute candle and its last 15-minute candle close together that
+#     way; a stop order at the candle's low (high), the stop past its other end, 1R ═════════════════════════════════
+
+def tsh01(m, B, p, cache):
+    b15, b30 = B[15], B[30]
+    out = []
+    for d in range(m.n_days):
+        half = _rows_ny(m, d, T(22, 0), T(2, 0))              # the Asian session's last half (A: 22:00-02:00 New York)
+        pre = _rows_ny(m, d, T(2, 0), T(3, 0))                # the hour before London opens
+        if half is None or pre is None or len(half) < 120 or len(pre) < 40:
+            continue
+        side = -1 if m.c[half[-1]] < m.o[half[0]] else 1 if m.c[half[-1]] > m.o[half[0]] else 0
+        if side == 0:
+            continue
+        pulled = (m.c[pre[-1]] > m.o[pre[0]]) if side < 0 else (m.c[pre[-1]] < m.o[pre[0]])
+        if not pulled:
+            continue
+        for j in _day_bars(b30, d):
+            if not (T(2, 30) <= _ny(b30, j) < T(4, 0)):
+                continue
+            k15 = _last_done(b15, b30, j)                      # the 15-minute candle ending with this 30-minute one
+            both = (b30.c[j] < b30.o[j] and b15.c[k15] < b15.o[k15]) if side < 0 else (b30.c[j] > b30.o[j] and b15.c[k15] > b15.o[k15])
+            if not both:
+                continue
+            trig = float(b30.l[j]) - TICK if side < 0 else float(b30.h[j]) + TICK
+            stop = float(b30.h[j]) + TICK if side < 0 else float(b30.l[j]) - TICK
+            nxt = [x for x in _day_bars(b30, d) if x > j]
+            if nxt:
+                out.append(sig(b30, j, side, stop, "TSH01_LONDON_OPEN_" + ("SELL" if side < 0 else "BUY"),
+                               entry_stop=trig, expire_k=int(b30.i1[nxt[0]])))
+            break
+    return out
+
+
+def tsh01_x(m, B, p, cache):
+    return XExits(target_r=1.0)
+
+
+# ═══ UMR-01  Umar Punjabi: gold in London only - the Asian session's high or low must be swept before London opens
+#     ("no sweep, no setup"); in London's first hour a 5-minute break of structure the other way; stop past the last
+#     swing, 1:2 ═══════════════════════════════════════════════════════════════════════════════════════════════════
+
+def umr01(m, B, p, cache):
+    b = B[5]
+    hv, hi, lv, li, _, _ = _swings(b, cache, 5)
+    out = []
+    for d in range(m.n_days):
+        asia = _rows_ny(m, d, T(19, 0), T(1, 0))               # A: Asia 19:00-01:00, pre-London 01:00-03:00 New York
+        pre = _rows_ny(m, d, T(1, 0), T(3, 0))
+        if asia is None or pre is None or len(asia) < 200 or len(pre) < 60:
+            continue
+        AH, AL = float(np.max(m.h[asia])), float(np.min(m.l[asia]))
+        up_sw, dn_sw = bool(np.max(m.h[pre]) > AH), bool(np.min(m.l[pre]) < AL)
+        if up_sw == dn_sw:
+            continue                                           # no sweep, or both sides swept: no setup
+        side = 1 if dn_sw else -1                              # the low swept -> buy the break up
+        for j in _day_bars(b, d):
+            if not (T(3, 0) <= _ny(b, j) < T(4, 0)):
+                continue
+            lvl, piv = (hv[j - 1], lv[j - 1]) if side > 0 else (lv[j - 1], hv[j - 1])
+            if not _fin(lvl, piv):
+                continue
+            if (b.c[j] > lvl and b.c[j - 1] <= lvl) if side > 0 else (b.c[j] < lvl and b.c[j - 1] >= lvl):
+                stop = float(piv) - TICK if side > 0 else float(piv) + TICK
+                if (float(b.c[j]) - stop) * side > 0:
+                    out.append(sig(b, j, side, stop, "UMR01_ASIA_SWEEP_BOS_" + ("LONG" if side > 0 else "SHORT")))
+                break
+    return out
+
+
+def umr01_x(m, B, p, cache):
+    return XExits(target_r=2.0)
+
+
+# ═══ SPK-01  Soheil PKO: price-action scalp on 1 minute - the five candles of each 5-minute block make a box; the next
+#     candle that closes outside the latest box is traded at the next open, stop past the breaking candle, 1.5R; no new
+#     box is counted while a position is open ═══════════════════════════════════════════════════════════════════════
+
+def spk01(m, B, p, cache):
+    b, b5 = B[1], B[5]
+    out = []
+    for d in range(m.n_days):
+        js = [j for j in _day_bars(b5, d) if T(2, 0) <= _ny(b5, j) < T(15, 0)]
+        for q in js[:-1]:                                     # the box: 5-minute bar q; its breakout is looked for in q+1
+            H, L = float(b5.h[q]), float(b5.l[q])
+            k0 = int(np.searchsorted(b.i1, int(b5.i1[q]), "right"))
+            for j in range(k0, min(k0 + 5, len(b.c))):
+                if int(b.day[j]) != d:
+                    break
+                if b.c[j] > H:
+                    out.append(sig(b, j, 1, float(b.l[j]) - TICK, "SPK01_BOX_BREAK_LONG"))
+                    break
+                if b.c[j] < L:
+                    out.append(sig(b, j, -1, float(b.h[j]) + TICK, "SPK01_BOX_BREAK_SHORT"))
+                    break
+    return out
+
+
+def spk01_x(m, B, p, cache):
+    return XExits(target_r=1.5)
+
+
+# ═══ DTR-01  Data Trader: Bollinger Band squeeze breakout (15 minutes) - a flat middle line and narrow bands, then the
+#     bands widening with the money flow index past 50 and a candle closing outside the band that way; out on a close
+#     back through the middle line (no stop in the video: the studies' 2% guard stop) ════════════════════════════════
+
+def _bb(b, cache, key, n=20, k=2.0):
+    def calc():
+        mid = I.sma(b.c, n)
+        sd = np.full(len(b.c), np.nan)
+        for i in range(n - 1, len(b.c)):
+            sd[i] = float(np.std(b.c[i - n + 1:i + 1]))
+        return mid, mid + k * sd, mid - k * sd
+    return _cached(cache, ("gv_bb", key, n, k), calc)
+
+
+def _mfi(m, b, n=14):
+    """Money flow index of the bars, each bar's volume the sum of its minute rows' (Delta) volume."""
+    vol = np.asarray(m.vol, float)
+    vol = np.where(np.isfinite(vol) & (vol > 0), vol, 0.0)
+    v = np.add.reduceat(vol, np.asarray(b.i0, np.int64))
+    v = np.where(v > 0, v, 1.0)
+    tp = (b.h + b.l + b.c) / 3.0
+    flow = tp * v
+    out = np.full(len(b.c), np.nan)
+    for i in range(n, len(b.c)):
+        up = sum(flow[x] for x in range(i - n + 1, i + 1) if tp[x] > tp[x - 1])
+        dn = sum(flow[x] for x in range(i - n + 1, i + 1) if tp[x] < tp[x - 1])
+        out[i] = 100.0 if dn == 0 else 100.0 - 100.0 / (1.0 + up / dn)
+    return out
+
+
+def dtr01(m, B, p, cache):
+    b = B[15]
+    mid, up, lo = _bb(b, cache, 15)
+    mfi = _cached(cache, ("gv_mfi", 15), lambda: _mfi(m, b))
+    atr = _atr(b, cache, 15)
+    width = (up - lo) / mid
+    out = []
+    for j in range(60, len(b.c)):
+        if not (_in(b, j, T(2, 0), T(15, 0)) and _fin(mid[j], mid[j - 10], width[j], width[j - 1], width[j - 2], mfi[j], atr[j])):
+            continue
+        flat = abs(mid[j - 1] - mid[j - 10]) <= 0.5 * atr[j]               # A: the middle line moved under half an ATR in 10 bars
+        narrow = width[j - 2] <= float(np.nanpercentile(width[j - 50:j - 1], 25))   # A: the bands in their narrowest quarter
+        widening = width[j] > width[j - 1] > width[j - 2]
+        if not (flat and narrow and widening):
+            continue
+        if b.c[j] > up[j] and mfi[j] > 50:
+            out.append(sig(b, j, 1, float(b.c[j]) * (1 - CATASTROPHE), "DTR01_SQUEEZE_BREAK_LONG"))
+        elif b.c[j] < lo[j] and mfi[j] < 50:
+            out.append(sig(b, j, -1, float(b.c[j]) * (1 + CATASTROPHE), "DTR01_SQUEEZE_BREAK_SHORT"))
+    return out
+
+
+def dtr01_x(m, B, p, cache):
+    b = B[15]
+    mid, _, _ = _bb(b, cache, 15)
+    return XExits(target_r=None, xbars=b, xlong=b.c < mid, xshort=b.c > mid)
+
+
+# ═══ TLB-01  TradingLab: 1-minute scalp - the 20 / 50 / 100 moving averages stacked in order, a pullback under the 20,
+#     a Williams fractal arrow; stop under the 50 (under the 100 when the pullback went past the 50), 1.5R; no trade once
+#     price has closed past the 100 ═════════════════════════════════════════════════════════════════════════════════
+
+def tlb01(m, B, p, cache):
+    b = B[1]
+    s20, s50, s100 = (_cached(cache, ("gv_sma", 1, n), lambda n=n: I.sma(b.c, n)) for n in (20, 50, 100))
+    up, dn = _cached(cache, ("gv_fract", 1), lambda: YI.fractals(b, 2))
+    out = []
+    for j in range(110, len(b.c)):
+        if not _in(b, j, T(2, 0), T(15, 0)):
+            continue
+        q = j - 2                                            # a fractal at q is known when bar j closes
+        if not _same(b, q - 2, j):
+            continue
+        for side in (1, -1):
+            stacked = (s20[j] > s50[j] > s100[j]) if side > 0 else (s20[j] < s50[j] < s100[j])
+            arrow = dn[q] if side > 0 else up[q]
+            if not (stacked and arrow):
+                continue
+            seg = slice(max(int(b.b0[int(b.day[j])]), q - 10), j + 1)
+            ext = float(np.min(b.l[seg])) if side > 0 else float(np.max(b.h[seg]))
+            if (ext >= s20[q]) if side > 0 else (ext <= s20[q]):
+                continue                                     # no pullback past the 20
+            if np.any(b.c[seg] < s100[seg]) if side > 0 else np.any(b.c[seg] > s100[seg]):
+                continue                                     # closed past the 100: disregard the arrow
+            deep = (ext < s50[q]) if side > 0 else (ext > s50[q])
+            ma = s100[j] if deep else s50[j]
+            stop = float(ma) - TICK if side > 0 else float(ma) + TICK
+            if (float(b.c[j]) - stop) * side > 0:
+                out.append(sig(b, j, side, stop, "TLB01_FRACTAL_PULLBACK_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def tlb01_x(m, B, p, cache):
+    return XExits(target_r=1.5)
+
+
+# ═══ TMA-01  The Moving Average: 1-minute Fibonacci scalp - a micro trend, a break of structure, a limit at the 0.618
+#     retracement of the leg, stop at its 1.0, target the leg's end (the previous swing) ═══════════════════════════
+
+TMA01_WAIT = 15
+
+
+def tma01(m, B, p, cache):
+    b = B[1]
+    hv, hi, lv, li, phv, plv = _swings(b, cache, 1)
+    out, used = [], set()
+    N = len(b.c)
+    for j in range(10, N - 3):
+        if not _in(b, j, T(2, 0), T(15, 0)):
+            continue
+        for side in (-1, 1):                                 # -1: lower highs, a close under the last low -> sell
+            if side < 0:
+                if not (_fin(hv[j - 1], phv[j - 1], lv[j - 1]) and hv[j - 1] < phv[j - 1]):
+                    continue
+                lvl, q, top_i = lv[j - 1], int(li[j - 1]), int(hi[j - 1])
+                brk = b.c[j] < lvl and b.c[j - 1] >= lvl
+            else:
+                if not (_fin(lv[j - 1], plv[j - 1], hv[j - 1]) and lv[j - 1] > plv[j - 1]):
+                    continue
+                lvl, q, top_i = hv[j - 1], int(hi[j - 1]), int(li[j - 1])
+                brk = b.c[j] > lvl and b.c[j - 1] <= lvl
+            if not brk or (side, q) in used or top_i < 0 or not _same(b, top_i, j):
+                continue
+            used.add((side, q))
+            top = float(b.h[top_i]) if side < 0 else float(b.l[top_i])
+            for e in range(j + 2, min(j + 12, N - 1)):       # the leg ends: its extreme followed by two bars that do not pass it
+                if not _same(b, j, e):
+                    break
+                seg = range(j, e - 1)
+                x = min(seg, key=lambda k: b.l[k]) if side < 0 else max(seg, key=lambda k: b.h[k])
+                end = float(b.l[x]) if side < 0 else float(b.h[x])
+                ok = (b.l[e - 1] > end and b.l[e] > end) if side < 0 else (b.h[e - 1] < end and b.h[e] < end)
+                if not ok:
+                    continue
+                entry = end + 0.618 * (top - end)
+                if (side < 0 and np.max(b.h[x:e + 1]) >= entry) or (side > 0 and np.min(b.l[x:e + 1]) <= entry):
+                    break
+                last = min(e + TMA01_WAIT, int(b.b1[int(b.day[e])]) - 1)
+                if last > e:
+                    stop = top + TICK if side < 0 else top - TICK
+                    out.append(sig(b, e, side, stop, "TMA01_FIB618_" + ("SHORT" if side < 0 else "LONG"),
+                                   entry_limit=float(entry), expire_k=int(b.i1[last]), target_px=float(end)))
+                break
+    return sorted(out, key=lambda s: (s.k, s.side))
+
+
+def tma01_x(m, B, p, cache):
+    return XExits(target_r=None)
+
+
+# ═══ FXP-01  FX Playbook: London and New York ORB - the first 15-minute candle of each session, a buy stop above it and
+#     a sell stop below it (one cancels the other), stop on the range's other side, 1:2; one trade a session ═════════
+
+SESSIONS = ((T(3, 0), "LONDON"), (T(8, 0), "NEWYORK"))     # A: London opens 03:00, New York 08:00 New York time
+
+
+def fxp01(m, B, p, cache):
+    b = B[15]
+    out = []
+    for d in range(m.n_days):
+        js = list(_day_bars(b, d))
+        for t0, name in SESSIONS:
+            first = [j for j in js if _ny(b, j) == t0]
+            if not first:
+                continue
+            j = first[0]
+            H, L = float(b.h[j]), float(b.l[j])
+            if not H > L:
+                continue
+            later = [x for x in js if t0 + 15 <= _ny(b, x) < t0 + 120]
+            if not later:
+                continue
+            exp = int(b.i1[later[-1]])
+            short = sig(b, j, -1, H + TICK, f"FXP01_{name}_ORB_SHORT", entry_stop=L - TICK, expire_k=exp)
+            out.append(sig(b, j, 1, L - TICK, f"FXP01_{name}_ORB_LONG", entry_stop=H + TICK, expire_k=exp, alt=short))
+    return out
+
+
+def fxp01_x(m, B, p, cache):
+    return XExits(target_r=2.0)
+
+
+# ═══ DHN-01  Commodities by Dhan: gold mean reversion with an anchored VWAP (1 hour, held overnight) - the VWAP anchored
+#     at a major swing high (low) with 1-3 standard-deviation bands; between the -2 and -3 bands (shorts: at +2 or beyond)
+#     a close back across the Kaufman adaptive moving average; the stop on that average, trailed with it, out at the VWAP
+
+DHN_PIVOT = 10              # A: a major swing: a 1-hour pivot with 10 candles on each side
+DHN_REACH = 240             # A: anchors at most 240 one-hour candles old (about ten trading days)
+
+
+def _kama(x, n=10, fast=2, slow=30):
+    out = np.full(len(x), np.nan)
+    fsc, ssc = 2.0 / (fast + 1), 2.0 / (slow + 1)
+    for i in range(n, len(x)):
+        if not np.isfinite(out[i - 1]):
+            out[i - 1] = x[i - 1]
+        change = abs(x[i] - x[i - n])
+        vol = float(np.sum(np.abs(np.diff(x[i - n:i + 1]))))
+        er = change / vol if vol > 0 else 0.0
+        sc = (er * (fsc - ssc) + ssc) ** 2
+        out[i] = out[i - 1] + sc * (x[i] - out[i - 1])
+    return out
+
+
+def _wsums(m, cache):
+    """Running sums over the minute rows of volume, volume x typical price and volume x typical price squared (Delta
+    volume; 1 where missing), so a VWAP and its standard deviation from any anchor row cost two lookups."""
+    def calc():
+        tp = (np.asarray(m.h, float) + np.asarray(m.l, float) + np.asarray(m.c, float)) / 3
+        v = np.asarray(m.vol, float)
+        v = np.where(np.isfinite(v) & (v > 0), v, 1.0)
+        return np.r_[0.0, np.cumsum(v)], np.r_[0.0, np.cumsum(v * tp)], np.r_[0.0, np.cumsum(v * tp * tp)]
+    return _cached(cache, ("gv_wsums",), calc)
+
+
+def dhn01(m, B, p, cache):
+    b = B[60]
+    kama = _cached(cache, ("gv_kama", 60), lambda: _kama(b.c))
+    ph, pl = _cached(cache, ("gv_fract", 60, DHN_PIVOT), lambda: YI.fractals(b, DHN_PIVOT))
+    W, S1, S2 = _wsums(m, cache)
+    out, last_hi, last_lo, used = [], None, None, set()
+    for j in range(2 * DHN_PIVOT + 2, len(b.c)):
+        q = j - DHN_PIVOT                                    # a pivot at q is known when bar j closes
+        if ph[q]:
+            last_hi = q
+        if pl[q]:
+            last_lo = q
+        if not _fin(kama[j], kama[j - 1]):
+            continue
+        for side, anchor in ((1, last_hi), (-1, last_lo)):  # longs: the VWAP of the fall from the last major high
+            if anchor is None or (side, anchor) in used or j - anchor > DHN_REACH:
+                continue
+            a, z = int(b.i0[anchor]), int(b.i1[j]) + 1
+            w = W[z] - W[a]
+            if not w > 0:
+                continue
+            vw = (S1[z] - S1[a]) / w
+            var = (S2[z] - S2[a]) / w - vw * vw
+            if not var > 0:
+                continue
+            sd = float(np.sqrt(var))
+            two, three = vw - side * 2 * sd, vw - side * 3 * sd
+            # longs: between the -2 and -3 bands; shorts: at the +2 band or beyond it (as the video says each side)
+            was_in = any(((b.l[k] <= two and b.l[k] >= three) or (b.c[k] <= two and b.c[k] >= three)) if side > 0 else
+                         (b.h[k] >= two) for k in range(j - 3, j + 1))
+            cross = (b.c[j] > kama[j] and b.c[j - 1] <= kama[j - 1]) if side > 0 else (b.c[j] < kama[j] and b.c[j - 1] >= kama[j - 1])
+            if was_in and cross:
+                stop = float(min(kama[j], b.l[j])) - TICK if side > 0 else float(max(kama[j], b.h[j])) + TICK
+                if (float(b.c[j]) - stop) * side > 0 and (vw - float(b.c[j])) * side > 0:
+                    out.append(sig(b, j, side, stop, "DHN01_AVWAP_REVERSION_" + ("LONG" if side > 0 else "SHORT"),
+                                   target_px=float(vw)))
+                    used.add((side, anchor))
+    return sorted(out, key=lambda s: (s.k, s.side))
+
+
+def dhn01_x(m, B, p, cache):
+    b = B[60]
+    kama = _cached(cache, ("gv_kama", 60), lambda: _kama(b.c))
+    return XExits(target_r=None, trail=("level", b, kama, kama))
+
+
+# ── batch 2 helpers ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+def _wr(b, n):
+    """Williams %R (n): -100 x (highest high - close) / (highest high - lowest low); 0 at the top, -100 at the bottom."""
+    hh, ll = I.highest(b.h, n), I.lowest(b.l, n)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = np.where(hh > ll, -100.0 * (hh - b.c) / (hh - ll), -50.0)
+    return np.where(np.isfinite(hh) & np.isfinite(ll), r, np.nan)
+
+
+def _cci(b, n=20):
+    """Commodity Channel Index (n) of the typical price, as TradingView: (tp - SMA) / (0.015 x mean absolute deviation)."""
+    tp = (b.h + b.l + b.c) / 3
+    out = np.full(len(tp), np.nan)
+    if len(tp) < n:
+        return out
+    w = np.lib.stride_tricks.sliding_window_view(tp, n)
+    mu = w.mean(axis=1)
+    md = np.abs(w - mu[:, None]).mean(axis=1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        v = (tp[n - 1:] - mu) / (0.015 * md)
+    out[n - 1:] = np.where(md > 0, v, 0.0)
+    return out
+
+
+def _day_vwap(m, b, cache, tf):
+    """The session VWAP (from the gold day's first row, 17:00 New York) at the close of each bar."""
+    def calc():
+        S, V = _vwap_sums(m, cache)
+        i1 = np.asarray(b.i1, np.int64)
+        d0 = np.asarray(m.d0, np.int64)[np.asarray(b.day, np.int64)]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return (S[i1 + 1] - S[d0]) / (V[i1 + 1] - V[d0])
+    return _cached(cache, ("gv_dvwap", tf), calc)
+
+
+def _tv_pivots(H, L, C):
+    """TradingView's Traditional daily pivots P, R1-R4 and S1-S4 from the previous day's high, low and close."""
+    P = (H + L + C) / 3
+    R = [2 * P - L, P + (H - L), H + 2 * (P - L), P * 3 + (H - 3 * L)]
+    S = [2 * P - H, P - (H - L), L - 2 * (H - P), P * 3 - (3 * H - L)]
+    return [P] + R + S
+
+
+def _leg_gap(b, piv, ext_i, j, side, a0):
+    """The last fair value gap of the leg that made the extreme at bar ext_i (a low for side +1, a high for -1): the leg
+    runs from the last pivot high (low) before the extreme, as known by bar j. (gap low, gap high, its third candle)."""
+    top = next((q for q in range(ext_i - 1, a0 - 1, -1) if piv[q] and q + 2 <= j), None)
+    if top is None:
+        return None
+    for k in range(ext_i, top + 1, -1):
+        if k - 2 < top:
+            break
+        if side > 0 and b.h[k] < b.l[k - 2]:              # a bearish gap of the falling leg
+            return float(b.h[k]), float(b.l[k - 2]), k
+        if side < 0 and b.l[k] > b.h[k - 2]:              # a bullish gap of the rising leg
+            return float(b.h[k - 2]), float(b.l[k]), k
+    return None
+
+
+def _first_tf_bar(b, big, q):
+    """Index of the first bar of `b` inside the `big` bar q."""
+    return int(np.searchsorted(b.i1, int(big.i0[q]), "left"))
+
+
+# ═══ SCF-01  Scarface Trades: the 9:30 candle - the first 5-minute candle's high and low; a 1-minute close beyond one
+#     side sets the way; on the retest of that side a candle that trades back to it and closes away from it in the
+#     trade's colour is the entry; stop past the candle that broke the level, 2R; the first 90 minutes only ═══════════
+
+SCF_LAST = T(11, 0)
+
+
+def scf01(m, B, p, cache):
+    b, b5 = B[1], B[5]
+    out = []
+    for d in range(m.n_days):
+        first = [q for q in _day_bars(b5, d) if _ny(b5, q) == T(9, 30)]
+        if not first:
+            continue
+        H, L = float(b5.h[first[0]]), float(b5.l[first[0]])
+        side, kb = 0, -1
+        for j in _day_bars(b, d):
+            if not (T(9, 35) <= _ny(b, j) < SCF_LAST):
+                continue
+            c = float(b.c[j])
+            if c > H and side != 1:                            # a close above the 9:30 high: the long side (or a flip)
+                side, kb = 1, j
+                continue
+            if c < L and side != -1:
+                side, kb = -1, j
+                continue
+            if side == 0 or j <= kb:
+                continue
+            lvl = H if side > 0 else L
+            touched = (b.l[j] <= lvl) if side > 0 else (b.h[j] >= lvl)
+            held = (c > lvl and c > b.o[j]) if side > 0 else (c < lvl and c < b.o[j])
+            if touched and held:
+                stop = float(b.l[kb]) - TICK if side > 0 else float(b.h[kb]) + TICK
+                if (c - stop) * side > 0:
+                    out.append(sig(b, j, side, stop, "SCF01_930_RETEST_" + ("LONG" if side > 0 else "SHORT")))
+                    break
+    return out
+
+
+def scf01_x(m, B, p, cache):
+    return XExits(target_r=2.0)
+
+
+# ═══ JGM-01  Jooviers Gems: Heikin Ashi scalp on 1 minute, 10:00-12:00 New York - the EMA 100 side, a clean pullback
+#     of two flat-sided Heikin Ashi candles against it, then a "high-volume" doji (bigger than one of the two candles
+#     before it); in at its close, stop past its wick, 1:1 ═══════════════════════════════════════════════════════════
+
+JGM_BODY = 0.30             # A: a doji's body is at most 30% of its range
+JGM_WICK = 0.20             # A: and each wick at least 20% of it
+
+
+def jgm01(m, B, p, cache):
+    b = B[1]
+    ho, hh, hl, hc = _cached(cache, ("gv_ha_ohlc", 1), lambda: I.ha_ohlc(b))
+    ema = _cached(cache, ("gv_ha_ema", 1, 100), lambda: I.ema(hc, 100))
+    rng, body = hh - hl, np.abs(hc - ho)
+    top, bot = np.maximum(ho, hc), np.minimum(ho, hc)
+    out = []
+    for j in range(110, len(b.c)):
+        if not (_in(b, j, T(10, 0), T(12, 0)) and _fin(ema[j])):
+            continue
+        r = float(rng[j])
+        if not r > 0:
+            continue
+        doji = body[j] <= JGM_BODY * r and hh[j] - top[j] >= JGM_WICK * r and bot[j] - hl[j] >= JGM_WICK * r
+        if not (doji and (r > rng[j - 1] or r > rng[j - 2])):
+            continue
+        side = 1 if hc[j] > ema[j] else -1 if hc[j] < ema[j] else 0
+        if side == 0:
+            continue
+        if side > 0:
+            flat = lambda k: hc[k] < ho[k] and hh[k] - top[k] <= TICK      # red with no upper wick  # noqa: E731
+        else:
+            flat = lambda k: hc[k] > ho[k] and bot[k] - hl[k] <= TICK      # green with no lower wick  # noqa: E731
+        if not any(flat(q) and flat(q - 1) and _same(b, q - 1, j) for q in range(j - 1, j - 4, -1)):
+            continue
+        stop = float(hl[j]) - TICK if side > 0 else float(hh[j]) + TICK
+        if (float(b.c[j]) - stop) * side > 0:
+            out.append(sig(b, j, side, stop, "JGM01_HA_DOJI_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def jgm01_x(m, B, p, cache):
+    return XExits(target_r=1.0)
+
+
+# ═══ TST-01  Trading Strategy Testing: London breakout - the range of the four hours before London opens; the first
+#     30-minute close outside it is traded at once; stop 2 range-widths from the entry, target 3 ═══════════════════
+
+def tst01(m, B, p, cache):
+    b = B[30]
+    out = []
+    for d in range(m.n_days):
+        rows = _rows_ny(m, d, T(23, 0), T(3, 0))               # A: London opens 03:00 New York (08:00 London)
+        if rows is None or len(rows) < 180:
+            continue
+        H, L = float(np.max(m.h[rows])), float(np.min(m.l[rows]))
+        w = H - L
+        if not w > 0:
+            continue
+        for j in _day_bars(b, d):
+            if not (T(3, 0) <= _ny(b, j) < T(11, 0)):
+                continue
+            c = float(b.c[j])
+            side = 1 if c > H else -1 if c < L else 0
+            if side:
+                out.append(sig(b, j, side, c - side * 2 * w, "TST01_LONDON_BREAKOUT_" + ("LONG" if side > 0 else "SHORT"),
+                               info={"stop_dist": 2 * w}))
+                break
+    return out
+
+
+def tst01_x(m, B, p, cache):
+    return XExits(target_r=1.5)            # 3 range-widths over a 2-width stop
+
+
+# ═══ RBF-01  RBI Forex: New York session gold - the 06:00-10:00 four-hour candle's high and low; after 10:00 one side
+#     is taken; the last fair value gap of the 1-minute leg that took it, closed through by the first candle back into
+#     it (an inverse FVG), is the entry; stop past the leg's extreme, 1:3, break-even at 1:1.5 ════════════════════
+
+def rbf01(m, B, p, cache):
+    b = B[1]
+    ph, pl = _cached(cache, ("gv_fract", 1), lambda: YI.fractals(b, 2))
+    out = []
+    for d in range(m.n_days):
+        rows = _rows_ny(m, d, T(6, 0), T(10, 0))
+        if rows is None or len(rows) < 180:
+            continue
+        H, L = float(np.max(m.h[rows])), float(np.min(m.l[rows]))
+        js = [j for j in _day_bars(b, d) if T(10, 0) <= _ny(b, j) < T(14, 0)]
+        a0 = int(b.b0[d])
+        for side in (1, -1):
+            ext_i, state = -1, None
+            for j in js:
+                new = (b.l[j] < L and (ext_i < 0 or b.l[j] < b.l[ext_i])) if side > 0 else \
+                      (b.h[j] > H and (ext_i < 0 or b.h[j] > b.h[ext_i]))
+                if new:
+                    ext_i, state = j, None                     # the sweep runs on: a new leg
+                    continue
+                if ext_i < 0 or state == "dead":
+                    continue
+                if state is None:
+                    state = _leg_gap(b, ph if side > 0 else pl, ext_i, j, side, a0) or "dead"
+                    if state == "dead":
+                        continue
+                g_lo, g_hi, kg = state
+                if not ((b.h[j] >= g_lo) if side > 0 else (b.l[j] <= g_hi)):
+                    continue
+                if (b.c[j] > g_hi) if side > 0 else (b.c[j] < g_lo):
+                    stop = float(b.l[ext_i]) - TICK if side > 0 else float(b.h[ext_i]) + TICK
+                    if (float(b.c[j]) - stop) * side > 0:
+                        out.append(sig(b, j, side, stop, "RBF01_SWEEP_IFVG_" + ("LONG" if side > 0 else "SHORT")))
+                    break
+                state = "dead"                                 # tapped and rejected: not a high-probability entry
+    return sorted(out, key=lambda s: (s.k, s.side))
+
+
+def rbf01_x(m, B, p, cache):
+    return XExits(target_r=3.0, be_at_r=1.5)
+
+
+# ═══ DTR-02  Data Trader: Supertrend (10, 3) with the 200 EMA - a long when the Supertrend is green with price above
+#     the EMA (whichever comes second), out when the Supertrend turns red; mirror for shorts ═══════════════════════
+
+def dtr02(m, B, p, cache):
+    b = B[15]
+    line, dirn = _cached(cache, ("gv_st", 15, 10, 3.0), lambda: YI.supertrend(b, 10, 3.0))
+    ema = _cached(cache, ("gv_ema", 15, 200), lambda: I.ema(b.c, 200))
+    out = []
+    for j in range(210, len(b.c)):
+        if not (_in(b, j, T(2, 0), T(15, 0)) and _fin(ema[j], ema[j - 1], line[j])):
+            continue
+        for side in (1, -1):
+            now = dirn[j] == side and (b.c[j] - ema[j]) * side > 0
+            before = dirn[j - 1] == side and (b.c[j - 1] - ema[j - 1]) * side > 0
+            if now and not before:
+                out.append(sig(b, j, side, float(b.c[j]) * (1 - side * CATASTROPHE),
+                               "DTR02_SUPERTREND_EMA200_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def dtr02_x(m, B, p, cache):
+    b = B[15]
+    _, dirn = _cached(cache, ("gv_st", 15, 10, 3.0), lambda: YI.supertrend(b, 10, 3.0))
+    return XExits(target_r=None, xbars=b, xlong=dirn == -1, xshort=dirn == 1)
+
+
+# ═══ BBM-01  Bullish Bull Master: VWAP break and retest on gold (5 minutes) - a strong candle closes through the session
+#     VWAP, price comes back to it and is rejected, a candle closes beyond the rejection candle: in; stop under the
+#     retest's low, 1:2 ════════════════════════════════════════════════════════════════════════════════════════════
+
+BBM_LOOK = 12               # A: the retest within 12 candles of the break
+BBM_CHOP = 4                # A: more than 4 VWAP crossings in the last 12 candles = sideways around the VWAP: no trade
+
+
+def bbm01(m, B, p, cache):
+    b = B[5]
+    vw = _day_vwap(m, b, cache, 5)
+    atr = _atr(b, cache, 5)
+    out, free_from = [], 0
+    N = len(b.c)
+    for j in range(20, N - 2):
+        if j < free_from or not (_in(b, j, T(3, 0), T(15, 0)) and _fin(vw[j], atr[j])):
+            continue
+        d0 = int(b.b0[int(b.day[j])])
+        for side in (1, -1):
+            body = (b.c[j] - b.o[j]) * side
+            if not ((b.o[j] - vw[j]) * side < 0 < (b.c[j] - vw[j]) * side and body >= 0.5 * atr[j]
+                    and body >= 0.6 * (b.h[j] - b.l[j])):
+                continue
+            seg = range(max(d0 + 1, j - 11), j + 1)
+            if sum(1 for k in seg if (b.c[k] - vw[k]) * (b.c[k - 1] - vw[k - 1]) < 0) > BBM_CHOP:
+                continue
+            r = None
+            for k in range(j + 1, min(j + 1 + BBM_LOOK, N)):
+                if not _same(b, k, j) or not _fin(vw[k]):
+                    break
+                if (b.c[k] - vw[k]) * side < 0:
+                    break                                      # closed back through: the break failed
+                touch = (b.l[k] <= vw[k]) if side > 0 else (b.h[k] >= vw[k])
+                if touch and (b.c[k] - b.o[k]) * side > 0:
+                    r = k
+                    break
+            if r is None:
+                continue
+            for y in range(r + 1, min(r + 4, N)):
+                if not _same(b, y, r) or (b.c[y] - vw[y]) * side < 0:
+                    break
+                if (b.c[y] - (b.h[r] if side > 0 else b.l[r])) * side > 0:
+                    lo = float(np.min(b.l[r:y + 1])) if side > 0 else float(np.max(b.h[r:y + 1]))
+                    stop = lo - TICK if side > 0 else lo + TICK
+                    if (float(b.c[y]) - stop) * side > 0 and _in(b, y, T(3, 0), T(15, 0)):
+                        out.append(sig(b, y, side, stop, "BBM01_VWAP_RETEST_" + ("LONG" if side > 0 else "SHORT")))
+                        free_from = y + 1
+                    break
+            if free_from > j:
+                break
+    return out
+
+
+def bbm01_x(m, B, p, cache):
+    return XExits(target_r=2.0)
+
+
+# ═══ HWP-01  HOLD with Priyank: candle range on 4 hours - a 4-hour candle sweeps the previous one's low (high) and closes
+#     back inside it; on 15 minutes the break of the high made just before the lowest low is the entry (at once if it
+#     already broke); stop past that low; 60% at the previous 4-hour candle's high, stop to entry, the rest at the last
+#     4-hour swing high; at least 1:1 to the first target ════════════════════════════════════════════════════════════
+
+def hwp01(m, B, p, cache):
+    b4, b = B[240], B[15]
+    hs4, ls4 = _pivot_lists(b4, cache, 240)
+    ph, pl = _cached(cache, ("gv_fract", 15), lambda: YI.fractals(b, 2))
+    out = []
+    for q in range(1, len(b4.c)):
+        if b4.day[q] != b4.day[q - 1]:
+            continue
+        for side in (1, -1):
+            if side > 0:
+                ok = b4.l[q] < b4.l[q - 1] and b4.l[q - 1] < b4.c[q] < b4.h[q - 1]
+            else:
+                ok = b4.h[q] > b4.h[q - 1] and b4.l[q - 1] < b4.c[q] < b4.h[q - 1]
+            if not ok:
+                continue
+            t1 = float(b4.h[q - 1]) if side > 0 else float(b4.l[q - 1])
+            ext = float(b4.l[q]) if side > 0 else float(b4.h[q])
+            stop = ext - TICK if side > 0 else ext + TICK
+            a15, z15 = _first_tf_bar(b, b4, q), _last_done(b, b4, q)
+            if not (0 <= a15 <= z15 < len(b.c)):
+                continue
+            seg = range(a15, z15 + 1)
+            xi = min(seg, key=lambda k: b.l[k]) if side > 0 else max(seg, key=lambda k: b.h[k])
+            piv = ph if side > 0 else pl
+            sw = next((k for k in range(xi - 1, max(a15 - 16, 0) - 1, -1) if piv[k] and k + 2 <= z15), None)
+            if sw is None:
+                continue
+            lvl = float(b.h[sw]) if side > 0 else float(b.l[sw])
+            ent = None
+            for k in range(xi + 1, min(z15 + 17, len(b.c))):
+                if not _same(b, k, z15):
+                    break
+                if (b.c[k] - lvl) * side > 0:
+                    ent = max(k, z15)                          # broken before the 4-hour close: in at that close
+                    break
+            if ent is None or not _in(b, ent, T(2, 0), T(15, 0)):
+                continue
+            entry = float(b.c[ent])
+            risk = (entry - stop) * side
+            if not risk > 0 or (t1 - entry) * side < risk:
+                continue                                       # less than 1:1 to the first target
+            t2 = _nearest_beyond(hs4 if side > 0 else ls4, q, t1, side, TICK)
+            setup = "HWP01_CANDLE_RANGE_" + ("LONG" if side > 0 else "SHORT")
+            if _fin(t2):
+                out.append(sig(b, ent, side, stop, setup, target_px=float(t2), info={"partial_px": t1}))
+            else:
+                out.append(sig(b, ent, side, stop, setup, target_px=t1))
+    return sorted(out, key=lambda s: (s.k, s.side))
+
+
+def hwp01_x(m, B, p, cache):
+    return XExits(target_r=None, partial_px=True)
+
+
+# ═══ TDN-01  Trader DNA: EMA 10 / 30 with Heikin Ashi (1 hour) - higher highs and lows with the EMA 10 over the 30 on
+#     4 hours and on 1 hour; after a pullback that touched an EMA the first Heikin Ashi candle of the trend's colour at a
+#     higher low: in at its close; stop under the swing low, out at the close of the first opposite candle ═══════════
+
+def tdn01(m, B, p, cache):
+    b, b4 = B[60], B[240]
+    e10, e30 = (_cached(cache, ("gv_ema", 60, n), lambda n=n: I.ema(b.c, n)) for n in (10, 30))
+    f10, f30 = (_cached(cache, ("gv_ema", 240, n), lambda n=n: I.ema(b4.c, n)) for n in (10, 30))
+    hv, hi, lv, li, phv, plv = _swings(b, cache, 60)
+    gv, _, kv, _, pgv, pkv = _swings(b4, cache, 240)
+    ho, hc = _cached(cache, ("gv_ha2", 60), lambda: YI.heikin_ashi(b))
+    out = []
+    for j in range(40, len(b.c)):
+        if not _in(b, j, T(2, 0), T(15, 0)):
+            continue
+        q = _last_done(b4, b, j)
+        if q < 35:
+            continue
+        for side in (1, -1):
+            if not ((hc[j] - ho[j]) * side > 0 and (hc[j - 1] - ho[j - 1]) * side < 0):
+                continue
+            if not (_fin(hv[j], phv[j], lv[j], plv[j], gv[q], pgv[q], kv[q], pkv[q], e30[j], f30[q])):
+                continue
+            trend = ((hv[j] - phv[j]) * side > 0 and (lv[j] - plv[j]) * side > 0 and (gv[q] - pgv[q]) * side > 0
+                     and (kv[q] - pkv[q]) * side > 0 and (e10[j] - e30[j]) * side > 0 and (f10[q] - f30[q]) * side > 0)
+            if not trend:
+                continue
+            pull = []
+            k = j - 1
+            while k > 0 and (hc[k] - ho[k]) * side < 0 and len(pull) < 8:
+                pull.append(k)
+                k -= 1
+            bars = pull + [j]
+            touched = any((b.l[x] <= max(e10[x], e30[x])) if side > 0 else (b.h[x] >= min(e10[x], e30[x])) for x in bars)
+            ext = min(float(b.l[x]) for x in bars) if side > 0 else max(float(b.h[x]) for x in bars)
+            start = pull[-1]
+            ref = (lv[j] if li[j] < start else plv[j]) if side > 0 else (hv[j] if hi[j] < start else phv[j])
+            if not (touched and _fin(ref) and (ext - ref) * side > 0):
+                continue
+            stop = ext - TICK if side > 0 else ext + TICK
+            if (float(b.c[j]) - stop) * side > 0:
+                out.append(sig(b, j, side, stop, "TDN01_EMA_HA_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def tdn01_x(m, B, p, cache):
+    b = B[60]
+    ho, hc = _cached(cache, ("gv_ha2", 60), lambda: YI.heikin_ashi(b))
+    return XExits(target_r=None, xbars=b, xlong=hc < ho, xshort=hc > ho)
+
+
+# ═══ TSM-01  The Secret Mindset: the MACD money map - the daily MACD's side of zero, a 4-hour MACD cross far from zero
+#     (beyond 0.5) at least two candles old, then a 1-hour histogram flip the same way: in at its close; stop at the
+#     recent swing; half at 2R with the stop to break-even, the rest out on the opposite MACD cross (swing) ════════════
+
+TSM_FAR = 0.5               # E: crossovers above +0.5 / below -0.5 (on gold, in dollars)
+TSM_AGE = 6                 # A: the 4-hour cross is at most 6 four-hour candles old
+
+
+def tsm01(m, B, p, cache):
+    bd, b4, b = _daily(m, cache), B[240], B[60]
+    dl = _cached(cache, ("gv_macd_d",), lambda: I.macd(bd.c))[0]
+    l4, s4, _ = _cached(cache, ("gv_macd", 240), lambda: I.macd(b4.c))
+    h1 = _cached(cache, ("gv_macd", 60), lambda: I.macd(b.c))[2]
+    hv, _, lv, _, _, _ = _swings(b, cache, 60)
+    out = []
+    for j in range(60, len(b.c)):
+        if not _fin(h1[j], h1[j - 1]):
+            continue
+        for side in (1, -1):
+            if not ((h1[j] > 0 >= h1[j - 1]) if side > 0 else (h1[j] < 0 <= h1[j - 1])):
+                continue
+            dq, q = _last_done(bd, b, j), _last_done(b4, b, j)
+            if dq < 35 or q < 40 or not _fin(dl[dq], l4[q], s4[q]):
+                continue
+            if dl[dq] * side <= 0 or (l4[q] - s4[q]) * side <= 0:
+                continue
+            c = q
+            while c > q - TSM_AGE - 1 and (l4[c - 1] - s4[c - 1]) * side > 0:
+                c -= 1
+            if not ((l4[c - 1] - s4[c - 1]) * side <= 0 and 2 <= q - c <= TSM_AGE and l4[c] * side >= TSM_FAR):
+                continue
+            stop = (lv[j] - TICK) if side > 0 else (hv[j] + TICK)
+            if not (_fin(stop) and (b.c[j] - stop) * side > 0):
+                seg = slice(max(0, j - 10), j + 1)
+                stop = float(np.min(b.l[seg])) - TICK if side > 0 else float(np.max(b.h[seg])) + TICK
+            if (float(b.c[j]) - stop) * side > 0:
+                out.append(sig(b, j, side, float(stop), "TSM01_MACD_STACK_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def tsm01_x(m, B, p, cache):
+    b = B[60]
+    l1, s1, _ = _cached(cache, ("gv_macd", 60), lambda: I.macd(b.c))
+    with np.errstate(invalid="ignore"):
+        dn = np.r_[False, (l1[1:] < s1[1:]) & (l1[:-1] >= s1[:-1])]
+        up = np.r_[False, (l1[1:] > s1[1:]) & (l1[:-1] <= s1[:-1])]
+    return XExits(target_r=None, partial_at_r=2.0, xbars=b, xlong=dn, xshort=up, x_from_r=2.0)
+
+
+# ═══ TST-02  Trading Strategy Testing: daily pivots with RSI 80 / 20 (15 minutes) - RSI at 80 sells (20 buys) with a
+#     stop order at the next candle's low (high); stop at the nearest pivot level beyond (the next one when it is very
+#     close), 1.2R ═══════════════════════════════════════════════════════════════════════════════════════════════════
+
+TST2_NEAR = 0.5             # A: a pivot level within half an ATR of the entry is "very close"
+
+
+def tst02(m, B, p, cache):
+    b = B[15]
+    bd = _daily(m, cache)
+    rsi = _cached(cache, ("gv_rsi", 15, 14), lambda: I.rsi(b.c, 14))
+    atr = _atr(b, cache, 15)
+    out = []
+    N = len(b.c)
+    for j in range(20, N - 2):
+        if not (_in(b, j, T(2, 0), T(15, 0)) and _fin(rsi[j], rsi[j - 1])):
+            continue
+        side = -1 if rsi[j] >= 80 > rsi[j - 1] else 1 if rsi[j] <= 20 < rsi[j - 1] else 0
+        n = j + 1
+        if not side or not _same(b, n, j) or not _fin(atr[n]):
+            continue
+        d = int(b.day[n])
+        if d < 1:
+            continue
+        lv = _tv_pivots(float(bd.h[d - 1]), float(bd.l[d - 1]), float(bd.c[d - 1]))
+        trig = float(b.l[n]) - TICK if side < 0 else float(b.h[n]) + TICK
+        beyond = sorted((x for x in lv if (x - trig) * (-side) > 0), key=lambda x: abs(x - trig))
+        if not beyond:
+            continue
+        stop = beyond[1] if abs(beyond[0] - trig) < TST2_NEAR * atr[n] and len(beyond) > 1 else beyond[0]
+        stop = stop + TICK if side < 0 else stop - TICK
+        nxt = [x for x in range(n + 1, min(n + 3, N)) if _same(b, x, n)]
+        if nxt:
+            out.append(sig(b, n, side, float(stop), "TST02_PIVOT_RSI_" + ("SHORT" if side < 0 else "LONG"),
+                           entry_stop=trig, expire_k=int(b.i1[nxt[-1]])))
+    return out
+
+
+def tst02_x(m, B, p, cache):
+    return XExits(target_r=1.2)
+
+
+# ═══ TGG-01  Tanisha Garg: the 20 EMA scalp (5 minutes) - a green candle closes up through the EMA, one of the next two
+#     candles is red without closing back under it, a stop order at that red candle's high; her stop is a close under
+#     the EMA (no entry if that comes first), her target 1:3 of the entry's distance to the EMA ═══════════════════════
+
+TGG_WAIT = 6                # A: the stop order waits at most 6 candles
+
+
+def tgg01(m, B, p, cache):
+    b = B[5]
+    ema = _cached(cache, ("gv_ema", 5, 20), lambda: I.ema(b.c, 20))
+    out = []
+    N = len(b.c)
+    j = 25
+    while j < N - 2:
+        if not (_in(b, j, T(2, 0), T(15, 0)) and _fin(ema[j], ema[j - 1])):
+            j += 1
+            continue
+        nxt_j = j + 1
+        for side in (1, -1):
+            cross = ((b.c[j] - ema[j]) * side > 0 and (b.c[j] - b.o[j]) * side > 0
+                     and ((b.o[j] - ema[j]) * side < 0 or (b.c[j - 1] - ema[j - 1]) * side <= 0))
+            if not cross:
+                continue
+            r = None
+            for k in (j + 1, j + 2):
+                if k >= N or not _same(b, k, j) or not _fin(ema[k]) or (b.c[k] - ema[k]) * side <= 0:
+                    break
+                if (b.c[k] - b.o[k]) * side < 0:
+                    r = k
+                    break
+            if r is None:
+                continue
+            trig = float(b.h[r]) + TICK if side > 0 else float(b.l[r]) - TICK
+            last = r
+            for k in range(r + 1, min(r + 1 + TGG_WAIT, N)):
+                if not _same(b, k, r):
+                    break
+                last = k
+                if (b.c[k] - ema[k]) * side <= 0:
+                    break                                      # her stop came first: the order is cancelled at this close
+            ref = float(ema[r])
+            dist = (trig - ref) * side
+            if last == r or not dist > 0:
+                continue
+            hard = (min(float(b.l[j]), float(b.l[r]), ref) - TICK) if side > 0 else (max(float(b.h[j]), float(b.h[r]), ref) + TICK)
+            out.append(sig(b, r, side, hard, "TGG01_EMA20_" + ("LONG" if side > 0 else "SHORT"), entry_stop=trig,
+                           expire_k=int(b.i1[last]), target_px=float(trig + side * 3 * dist)))
+            nxt_j = r + 1
+            break
+        j = nxt_j
+    return out
+
+
+def tgg01_x(m, B, p, cache):
+    b = B[5]
+    ema = _cached(cache, ("gv_ema", 5, 20), lambda: I.ema(b.c, 20))
+    with np.errstate(invalid="ignore"):
+        return XExits(target_r=None, xbars=b, xlong=b.c < ema, xshort=b.c > ema)
+
+
+# ═══ FSE-01  Forex Strategy Explorer: 1-minute Parabolic SAR with Williams %R (140) - %R leaves the -95 (-5) zone, then
+#     the SAR flips under (over) price and the candle has the trade's colour: in at its close; stop at the SAR, 1:1.5 ══
+
+FSE_WAIT = 30               # A: the SAR flip within 30 candles of %R leaving the zone
+
+
+def fse01(m, B, p, cache):
+    b = B[1]
+    sar, tr = _cached(cache, ("gv_psar", 1), lambda: I.psar(b, 0.02, 0.2))
+    wr = _cached(cache, ("gv_wr", 1, 140), lambda: _wr(b, 140))
+    out = []
+    armed = {1: -1, -1: -1}
+    for j in range(150, len(b.c)):
+        if not _fin(wr[j], wr[j - 1]):
+            continue
+        if wr[j] < -95:
+            armed[1] = -1
+        if wr[j] > -5:
+            armed[-1] = -1
+        if wr[j - 1] < -95 <= wr[j]:
+            armed[1] = j
+        if wr[j - 1] > -5 >= wr[j]:
+            armed[-1] = j
+        if not _in(b, j, T(2, 0), T(15, 0)):
+            continue
+        for side in (1, -1):
+            u = armed[side]
+            if u < 0 or j - u > FSE_WAIT or not _same(b, u, j) or tr[j] != side:
+                continue
+            f = j
+            while f > u and tr[f - 1] == side and j - f < 3:
+                f -= 1
+            if not (f >= u and tr[f] == side and tr[f - 1] == -side):
+                continue
+            if any((b.c[x] - b.o[x]) * side > 0 for x in range(f, j)) or (b.c[j] - b.o[j]) * side <= 0:
+                continue
+            stop = float(sar[j]) - side * TICK
+            if _fin(stop) and (float(b.c[j]) - stop) * side > 0:
+                out.append(sig(b, j, side, stop, "FSE01_PSAR_WPR_" + ("LONG" if side > 0 else "SHORT")))
+                armed[side] = -1
+    return out
+
+
+def fse01_x(m, B, p, cache):
+    return XExits(target_r=1.5)
+
+
+# ═══ TIQ-01  TradeIQ: Supertrend with CCI (5 minutes) - price on the Supertrend's side, a pullback that takes the CCI
+#     beyond -100 (+100) and back, then a candle of the trend's colour closing past the body of the last opposite
+#     candle: in; stop just beyond the Supertrend line, 1.5R ══════════════════════════════════════════════════════════
+
+def tiq01(m, B, p, cache):
+    b = B[5]
+    line, dirn = _cached(cache, ("gv_st", 5, 10, 3.0), lambda: YI.supertrend(b, 10, 3.0))
+    cci = _cached(cache, ("gv_cci", 5, 20), lambda: _cci(b, 20))
+    atr = _atr(b, cache, 5)
+    out, used = [], set()
+    for j in range(30, len(b.c)):
+        if not (_in(b, j, T(2, 0), T(15, 0)) and _fin(line[j], atr[j])):
+            continue
+        for side in (1, -1):
+            if dirn[j] != side or (b.c[j] - b.o[j]) * side <= 0:
+                continue
+            x = next((k for k in range(j, j - 6, -1) if _fin(cci[k], cci[k - 1]) and
+                      ((cci[k] > -100 >= cci[k - 1]) if side > 0 else (cci[k] < 100 <= cci[k - 1]))), None)
+            if x is None or (side, x) in used or not _same(b, x - 1, j) or any(dirn[k] != side for k in range(x - 1, j + 1)):
+                continue
+            r = next((k for k in range(j - 1, j - 11, -1) if (b.c[k] - b.o[k]) * side < 0), None)
+            if r is None:
+                continue
+            edge = max(b.o[r], b.c[r]) if side > 0 else min(b.o[r], b.c[r])
+            if (b.c[j] - edge) * side <= 0:
+                continue
+            stop = float(line[j]) - side * 0.1 * float(atr[j])
+            if (float(b.c[j]) - stop) * side > 0:
+                out.append(sig(b, j, side, stop, "TIQ01_SUPERTREND_CCI_" + ("LONG" if side > 0 else "SHORT")))
+                used.add((side, x))
+    return out
+
+
+def tiq01_x(m, B, p, cache):
+    return XExits(target_r=1.5)
+
+
+# ═══ TDN-02  Trader DNA: the MADX Cobra (1 hour) - SMA 200 bands of the highs and lows, EMA 10 bands of the highs and
+#     lows, ADX (5); beyond the 200 zone a close out of the 10 zone with ADX over 40: in; stop on the 10 zone's far
+#     side, out on a close on its far side ═══════════════════════════════════════════════════════════════════════════
+
+def _madx(b):
+    return I.sma(b.h, 200), I.sma(b.l, 200), I.ema(b.h, 10), I.ema(b.l, 10), I.adx(b, 5)[0]
+
+
+def tdn02(m, B, p, cache):
+    b = B[60]
+    s_h, s_l, e_h, e_l, ax = _cached(cache, ("gv_madx", 60), lambda: _madx(b))
+    out = []
+    for j in range(210, len(b.c)):
+        if not (_in(b, j, T(2, 0), T(15, 0)) and _fin(s_h[j], s_l[j], e_h[j], e_l[j], e_h[j - 1], e_l[j - 1], ax[j])):
+            continue
+        if ax[j] <= 40:
+            continue
+        for side in (1, -1):
+            if side > 0:
+                ok = b.c[j] > s_h[j] and b.c[j] > e_h[j] and b.c[j - 1] <= e_h[j - 1]
+                stop = float(e_l[j]) - TICK
+            else:
+                ok = b.c[j] < s_l[j] and b.c[j] < e_l[j] and b.c[j - 1] >= e_l[j - 1]
+                stop = float(e_h[j]) + TICK
+            if ok and (float(b.c[j]) - stop) * side > 0:
+                out.append(sig(b, j, side, stop, "TDN02_MADX_COBRA_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def tdn02_x(m, B, p, cache):
+    b = B[60]
+    s_h, s_l, e_h, e_l, ax = _cached(cache, ("gv_madx", 60), lambda: _madx(b))
+    with np.errstate(invalid="ignore"):
+        return XExits(target_r=None, xbars=b, xlong=b.c < e_l, xshort=b.c > e_h)
+
+
+# ═══ TPR-01  Trade Pro: Ichimoku - a close beyond the cloud with the cloud 26 periods ahead of that colour, the conversion
+#     line beyond the baseline and the lagging span beyond the cloud: in at the close where all four agree; stop just
+#     past the cloud, 2R ══════════════════════════════════════════════════════════════════════════════════════════
+
+def tpr01(m, B, p, cache):
+    b = B[15]
+    tk, kj, ca, cb = _cached(cache, ("gv_ichi", 15), lambda: I.ichimoku(b.h, b.l, b.c))
+    a_now = (tk + kj) / 2                                      # the spans as computed now (plotted 26 bars ahead)
+    b_now = _cached(cache, ("gv_ichi_b", 15), lambda: (I.highest(b.h, 52) + I.lowest(b.l, 52)) / 2)
+
+    def ok(j, side):
+        if j < 27 or not _fin(ca[j], cb[j], tk[j], kj[j], a_now[j], b_now[j], ca[j - 26], cb[j - 26]):
+            return False
+        if side > 0:
+            return (b.c[j] > max(ca[j], cb[j]) and a_now[j] > b_now[j] and tk[j] > kj[j]
+                    and b.c[j] > max(ca[j - 26], cb[j - 26]))
+        return (b.c[j] < min(ca[j], cb[j]) and a_now[j] < b_now[j] and tk[j] < kj[j]
+                and b.c[j] < min(ca[j - 26], cb[j - 26]))
+
+    out = []
+    for j in range(110, len(b.c)):
+        if not _in(b, j, T(2, 0), T(15, 0)):
+            continue
+        for side in (1, -1):
+            if ok(j, side) and not ok(j - 1, side):
+                stop = (min(ca[j], cb[j]) - TICK) if side > 0 else (max(ca[j], cb[j]) + TICK)
+                if (float(b.c[j]) - stop) * side > 0:
+                    out.append(sig(b, j, side, float(stop), "TPR01_ICHIMOKU_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def tpr01_x(m, B, p, cache):
+    return XExits(target_r=2.0)
+
+
+# ═══ TED-01  Trading Edge (PhonePe): the EMA 8 / 9 crossing the EMA 21 / 22 (15 minutes) with RSI beyond 60 (40) on
+#     the 200 EMA's side: in; stop at the Bollinger (21, 1) band, 1:6, out early when the 8 crosses back over the 21 ═
+
+def ted01(m, B, p, cache):
+    b = B[15]
+    e = {n: _cached(cache, ("gv_ema", 15, n), lambda n=n: I.ema(b.c, n)) for n in (8, 9, 21, 22, 200)}
+    rsi = _cached(cache, ("gv_rsi", 15, 14), lambda: I.rsi(b.c, 14))
+    _, up, lo = _cached(cache, ("gv_bb2", 15, 21, 1.0), lambda: YI.bollinger(b.c, 21, 1.0))
+
+    def aligned(j, side):
+        if side > 0:
+            return min(e[8][j], e[9][j]) > max(e[21][j], e[22][j])
+        return max(e[8][j], e[9][j]) < min(e[21][j], e[22][j])
+
+    out = []
+    for j in range(210, len(b.c)):
+        if not (_in(b, j, T(2, 0), T(15, 0)) and _fin(e[200][j], rsi[j], up[j], lo[j], e[8][j - 1], e[22][j - 1])):
+            continue
+        for side in (1, -1):
+            if not (aligned(j, side) and not aligned(j - 1, side)):
+                continue
+            if not ((rsi[j] > 60) if side > 0 else (rsi[j] < 40)) or (b.c[j] - e[200][j]) * side <= 0:
+                continue
+            stop = float(lo[j]) - TICK if side > 0 else float(up[j]) + TICK
+            if (float(b.c[j]) - stop) * side > 0:
+                out.append(sig(b, j, side, stop, "TED01_EMA_RSI_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def ted01_x(m, B, p, cache):
+    b = B[15]
+    e8 = _cached(cache, ("gv_ema", 15, 8), lambda: I.ema(b.c, 8))
+    e21 = _cached(cache, ("gv_ema", 15, 21), lambda: I.ema(b.c, 21))
+    with np.errstate(invalid="ignore"):
+        return XExits(target_r=6.0, xbars=b, xlong=e8 < e21, xshort=e8 > e21)
+
+
+# ═══ SKM-01  Straight Kim: the double Bollinger breakout on 1 minute - Bollinger (20, 2) on the close and (4, 4) on the
+#     open; in the first two hours after the Asian, European or US open a candle closing beyond both bands at once: in
+#     on the next candle; stop at the candle's far end, 1:2, break-even at 1:1 (again after a stop-out) ═══════════════
+
+SKM_SESSIONS = ((T(19, 0), T(21, 0)), (T(3, 0), T(5, 0)), (T(9, 30), T(11, 30)))   # A: Tokyo, London, New York stocks
+
+
+def skm01(m, B, p, cache):
+    b = B[1]
+    _, u1, l1 = _cached(cache, ("gv_bb2", 1, 20, 2.0), lambda: YI.bollinger(b.c, 20, 2.0))
+    _, u2, l2 = _cached(cache, ("gv_bbo", 1, 4, 4.0), lambda: YI.bollinger(b.o, 4, 4.0))
+    out = []
+    for j in range(25, len(b.c)):
+        t = _ny(b, j)
+        if not any(a <= t < z for a, z in SKM_SESSIONS) or not _fin(u1[j], u2[j], l1[j], l2[j], u1[j - 1], u2[j - 1],
+                                                                     l1[j - 1], l2[j - 1]):
+            continue
+        for side in (1, -1):
+            if side > 0:
+                now, before = b.c[j] > max(u1[j], u2[j]), b.c[j - 1] > max(u1[j - 1], u2[j - 1])
+                stop = float(b.l[j]) - TICK
+            else:
+                now, before = b.c[j] < min(l1[j], l2[j]), b.c[j - 1] < min(l1[j - 1], l2[j - 1])
+                stop = float(b.h[j]) + TICK
+            if now and not before and (float(b.c[j]) - stop) * side > 0:
+                out.append(sig(b, j, side, stop, "SKM01_DOUBLE_BB_" + ("LONG" if side > 0 else "SHORT")))
+    return out
+
+
+def skm01_x(m, B, p, cache):
+    return XExits(target_r=2.0, be_at_r=1.0)

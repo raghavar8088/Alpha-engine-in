@@ -4,10 +4,11 @@
 1. the catalog's YCG2 accounts are the registry's strategies (ids, names, channels; gold on Delta XAUTUSD), every market
    has money rules and a segment, ids are unique across the desk, the source is a YouTube-channel source;
 2. every book runs through runner.run_yc, its documents have unique ids, the ledger sizes them; VAS-03, TNK-01 and AKS-01
-   are the overnight books, the others intraday;
+   (and batch 2's DHN-01 and TSM-01) are the overnight books, the others intraday;
 3. a book that starts mid-way starts flat;
-4. the YCG2 books get their own start (cycle and segments alike), the channel books' states, and enter only on fresh
-   bars like the other channel books;
+4. the YCG2 books get their own start (cycle and segments alike) - batch 2 (catalog.YCG2B_IDS, the YouTube searches of
+   2 Dec 2026) a later one of its own - the channel books' states, and enter only on fresh bars like the other channel
+   books;
 5. the Version 2 switches: an 'off' window drops new entries inside it, never a trade the desk already recorded."""
 
 import os
@@ -81,12 +82,13 @@ for label, m in markets.items():
         sized = sum(1 for f in res["fields"].values() if f["qty"] > 0)
         check(f"{sid} runs and sizes", len(ids) == len(set(ids)) and np.isfinite(res["summary"]["equity"])
               and (sized > 0 or not docs), f"trades {len(docs)} sized {sized}")
-check("VAS-03, TNK-01 and AKS-01 are the overnight books",
-      sorted(s for s in ys if R.is_overnight(s, "XAUTUSD")) == ["AKS-01", "TNK-01", "VAS-03"])
+B2IDS = frozenset(getattr(C, "YCG2B_IDS", ()))
+over = sorted(["AKS-01", "TNK-01", "VAS-03"] + (["DHN-01", "TSM-01"] if B2IDS else []))
+check(f"{', '.join(over)} are the overnight books", sorted(s for s in ys if R.is_overnight(s, "XAUTUSD")) == over)
 
 m = markets["research gold (60 days)"]
 t_mid = int(m.t[len(m.t) // 2])
-for sid in ("TNU-01", "VAS-01", "TNK-01", "PAV-01", "UKS-01"):
+for sid in ("TNU-01", "VAS-01", "TNK-01", "PAV-01", "UKS-01") + (("SKM-01", "DHN-01", "HWP-01") if B2IDS else ()):
     tr, _ = R.run_yc(sid, "XAUTUSD", m, {}, {}, None, since_t=t_mid)
     check(f"{sid} starts flat at its start minute", all(int(m.t[t.entry_k]) >= t_mid for t in tr), f"{len(tr)} trades")
 
@@ -95,6 +97,14 @@ for sid in ("TNU-02", "VAS-03", "FXS-01"):
     a = C.BY_ID[sid]
     check(f"{sid} starts at YCG2_START_T (cycle and segments)", CY._yc_start(a) == (S.YCG2_START_T, S.YCG2_START_DATE)
           and SG._start_of("XAUTUSD", a) == start)
+check("batch 2 is the registry's batch 2", set(B2IDS) == set(getattr(GV, "B2", [])), f"{len(B2IDS)} accounts")
+if B2IDS:
+    start2 = datetime.fromtimestamp(S.YCG2B_START_T, timezone.utc)
+    check("batch 2 starts after batch 1", S.YCG2B_START_T > S.YCG2_START_T, start2.isoformat())
+    for sid in ("TSH-01", "DHN-01", "SKM-01"):
+        a = C.BY_ID[sid]
+        check(f"{sid} starts at YCG2B_START_T (cycle and segments)", CY._yc_start(a) == (S.YCG2B_START_T, S.YCG2B_START_DATE)
+              and SG._start_of("XAUTUSD", a) == start2)
 check("a YC5 book keeps its own start", CY._yc_start(C.BY_ID["AF-03"]) == (S.YC5_START_T, S.YC5_START_DATE))
 acct = C.BY_ID["DOY-01"]
 now = datetime.now(timezone.utc)

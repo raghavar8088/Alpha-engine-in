@@ -2,18 +2,698 @@
 // Gold Version 2 (the owner's 100-channel gold list, 29 Nov 2026): every channel, every video read, the strategies
 // found with their rules (E stated / I inferred / A our assumption, each stated rule with its quote and video time),
 // what was not coded and why, and the code checks of the coded ones. Each coded strategy paper trades Rs 10 lakh on
-// Delta XAUTUSD (desk source youtube_gold_v2). Not backtested: the owner asked for no backtests.
+// Delta XAUTUSD (desk source youtube_gold_v2). Not backtested: the owner asked for no backtests. Batch 2 (2 Dec
+// 2026): strategies found with YouTube searches, in the same collection with their own paper start.
 
 import type { GyStrategy, GyTime } from "./goldYtData";
-export type { GyStrategy as GvStrategy, GyTime as GvTime };
+export type { GyTime as GvTime };
+/** batch 1: the owner's 100-channel list (29 Nov); batch 2: the YouTube searches (2 Dec), with its own paper start. */
+export type GvStrategy = GyStrategy & { batch: number };
 export type GvNotCoded = { id: string; name: string; channel: string; videos: { v: string; title: string }[];
-  status: "blocked" | "duplicate" | "concept" | "incomplete"; reason: string; duplicateOf: string | null };
+  status: "blocked" | "duplicate" | "concept" | "incomplete"; reason: string; duplicateOf: string | null; batch: number };
 export type GvVideo = { id: string; title: string; uploaded: string; minutes: number; captions: string; what: string };
 export type GvChannel = { pos: number; key: string; name: string; found: string; channelId: string; section: string;
   focus: string; earlier: string; uncertain: boolean; videos: GvVideo[]; coded: string[]; skipped: string };
+export type GvSearchVideo = GvVideo & { coded: string[] };
 
 export const GV_META = {"built": "2026-11-29", "paperStart": "2026-12-01T04:00:00Z", "channels": 100, "channelsFound": 98, "channelsWithPicks": 32, "videos": 65, "read": 64, "coded": 18, "notCoded": 37, "blocked": 3, "duplicates": 9, "concept": 17, "incomplete": 8, "checked": 18, "capital": 1000000, "source": "youtube_gold_v2"};
-export const GV: GyStrategy[] = [
+export const GV_SEARCH = {"built": "2026-12-02", "paperStart": "2026-12-03T17:00:00Z", "queries": ["XAUUSD scalping strategy rules", "gold scalping strategy 1 minute", "gold scalping strategy 5 minute chart", "gold day trading strategy entry stop loss take profit", "XAUUSD London session breakout strategy", "XAUUSD New York session strategy", "gold opening range breakout strategy", "XAUUSD Asian range breakout strategy", "gold trading strategy backtested rules", "XAUUSD EMA crossover strategy", "gold RSI strategy XAUUSD", "XAUUSD bollinger bands strategy", "gold supertrend strategy", "XAUUSD VWAP strategy", "gold fair value gap strategy", "XAUUSD break and retest strategy", "gold mean reversion intraday strategy", "XAUUSD 15 minute strategy", "gold trading strategy hindi", "XAUUSD price action strategy simple rules", "gold MACD strategy", "XAUUSD pivot point strategy", "gold heikin ashi strategy", "XAUUSD order block strategy", "gold intraday trading strategy delta exchange", "XAUUSD trend following strategy intraday", "gold inside bar strategy", "XAUUSD engulfing candle strategy", "XAUUSD 3 EMA scalping strategy", "gold stochastic strategy", "XAUUSD ATR stop loss strategy", "gold ichimoku strategy", "XAUUSD donchian channel breakout", "gold keltner channel strategy", "XAUUSD parabolic SAR strategy", "gold CCI strategy", "XAUUSD ADX strategy", "gold williams percent range strategy", "XAUUSD double top double bottom strategy", "gold first candle strategy", "XAUUSD 9 EMA 21 EMA scalping", "gold 200 EMA strategy", "XAUUSD support resistance breakout rules", "gold liquidity sweep strategy rules", "XAUUSD monday gap strategy", "gold fibonacci retracement strategy", "gold trading strategy telugu", "gold trading strategy tamil", "XAUUSD tradingview strategy backtest", "gold range trading strategy", "XAUUSD momentum strategy intraday", "gold hammer candle strategy", "XAUUSD SMC strategy simple"], "hits": 1009, "videos": 69, "read": 69, "coded": 25, "notCoded": 45, "blocked": 11, "duplicates": 10, "concept": 8, "incomplete": 16, "checked": 25};
+export const GV_SEARCH_VIDEOS: GvSearchVideo[] = [
+ {
+  "id": "ci24AdpcRaA",
+  "title": "I Use This Entry Strategy Almost Every London Session! (Live Trade)",
+  "uploaded": "2026-03-08",
+  "minutes": 11,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "TSH-01: the London-open scalp on gold (Asian last half, pre-London pullback, 15 + 30-minute close)",
+  "coded": [
+   "TSH-01"
+  ]
+ },
+ {
+  "id": "q5SYM2zIw-k",
+  "title": "Learn My Best Gold Trading Strategy in 8 Minutes (Perfect for Beginners)",
+  "uploaded": "2025-07-19",
+  "minutes": 8,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "UMR-01: the Asian high or low swept before London, a 5-minute break of structure in London's first hour",
+  "coded": [
+   "UMR-01"
+  ]
+ },
+ {
+  "id": "GEYCVmH5AbQ",
+  "title": "EASY Scalping Strategy with NO Indicator! ONLY Price Action! [Nobody Knows This NEW Strategy]",
+  "uploaded": "2024-04-10",
+  "minutes": 7,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "SPK-01: the 1-minute box of each 5-minute block, broken by a 1-minute candle, 1.5R",
+  "coded": [
+   "SPK-01"
+  ]
+ },
+ {
+  "id": "APSkB4hP73M",
+  "title": "BEST Bollinger Bands Breakout Strategy For Daytrading Forex (Bollinger Bands Tutorial)",
+  "uploaded": "2020-12-19",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "DTR-01: the Bollinger squeeze breakout with the money flow index, out at the middle line",
+  "coded": [
+   "DTR-01"
+  ]
+ },
+ {
+  "id": "bKPs2aOsvsk",
+  "title": "EASY Scalping Strategy For Day Trading (High Win Rate Strategy)",
+  "uploaded": "2021-10-14",
+  "minutes": 5,
+  "captions": "YouTube captions (en)",
+  "what": "TLB-01: moving averages 20 / 50 / 100 with the Williams fractal on 1 minute",
+  "coded": [
+   "TLB-01"
+  ]
+ },
+ {
+  "id": "AlsXNhTm4AA",
+  "title": "The 1-Minute Fibonacci Scalping Strategy (That Actually Works)",
+  "uploaded": "2025-06-27",
+  "minutes": 7,
+  "captions": "YouTube captions (en-US)",
+  "what": "TMA-01: the 1-minute Fibonacci 0.618 scalp after a break of structure",
+  "coded": [
+   "TMA-01"
+  ]
+ },
+ {
+  "id": "mB41oa2y0-k",
+  "title": "I Tried The \"London & New York ORB\" Strategy For A Week... And It Shocked Me",
+  "uploaded": "2025-11-18",
+  "minutes": 12,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "FXP-01: the London and New York first 15-minute candle, stop orders both ways, a week's test",
+  "coded": [
+   "FXP-01"
+  ]
+ },
+ {
+  "id": "9Mq77h4vtQs",
+  "title": "Gold Mean Reversion Strategy Using Anchored VWAP | Entry, Stop Loss and Exit",
+  "uploaded": "2026-10-29",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "DHN-01: gold mean reversion to an anchored VWAP with the Kaufman adaptive average (Hindi)",
+  "coded": [
+   "DHN-01"
+  ]
+ },
+ {
+  "id": "jq-fpkPv3-A",
+  "title": "My Simple \"9:30AM Candle\" Scalping Strategy (Backtested 1000 Times)",
+  "uploaded": "2025-12-16",
+  "minutes": 18,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "SCF-01: the 9:30 candle, a 1-minute close beyond it, the retest; stop past the breaking candle, 2R",
+  "coded": [
+   "SCF-01"
+  ]
+ },
+ {
+  "id": "FEmD-hK1-yU",
+  "title": "My Simple 5 Minute \"First Candle\" Scalping Strategy (Backtested 1000 Times)",
+  "uploaded": "2026-02-17",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "the same 9:30 box scalp on 5 minutes (repeats SCF-01); its retest candle patterns are used there",
+  "coded": [
+   "SCF-01"
+  ]
+ },
+ {
+  "id": "_q-VI9hGNTE",
+  "title": "The Heikin Ashi Scalping Strategy (Stupid Simple And Proven)",
+  "uploaded": "2026-05-15",
+  "minutes": 32,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "JGM-01: the 1-minute Heikin Ashi doji scalp with the EMA 100, 10:00-12:00 New York",
+  "coded": [
+   "JGM-01"
+  ]
+ },
+ {
+  "id": "UXN50MOGDmA",
+  "title": "I Tested London Breakout Trading Strategy x100 Times with FREE INDICATOR - London Breakout Strategy😱",
+  "uploaded": "2021-10-03",
+  "minutes": 9,
+  "captions": "YouTube captions (en)",
+  "what": "TST-01: the London breakout of the four pre-London hours tested 100 times (2L stop, 3L target)",
+  "coded": [
+   "TST-01"
+  ]
+ },
+ {
+  "id": "WvClVAQQaBA",
+  "title": "Pivot Point Trading Strategy + RSI Easy Forex Scalping Strategy TESTED 100 TIMES - UNEXPECTED",
+  "uploaded": "2020-09-13",
+  "minutes": 12,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "TST-02: daily pivots with RSI 80 / 20 on 15 minutes tested 100 times",
+  "coded": [
+   "TST-02"
+  ]
+ },
+ {
+  "id": "HLLWXjZ_iAc",
+  "title": "XAUUSD New York Session Strategy | Gold Trading Setup & Entry Rules",
+  "uploaded": "2026-09-20",
+  "minutes": 23,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "RBF-01: the 06:00-10:00 New York candle swept after 10:00, a 1-minute inverse FVG, 1:3",
+  "coded": [
+   "RBF-01"
+  ]
+ },
+ {
+  "id": "peCdKOcD8iM",
+  "title": "BEST Supertrend Strategy for Daytrading Forex (Supertrend Tutorial)",
+  "uploaded": "2020-11-14",
+  "minutes": 9,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "DTR-02: the Supertrend with the 200 EMA (the triple-Supertrend variant gives no exit)",
+  "coded": [
+   "DTR-02"
+  ]
+ },
+ {
+  "id": "taKfPCTvIuA",
+  "title": "VWAP Trading Strategy 🔥 | XAUUSD Gold Scalping Strategy | VWAP Break & Retest",
+  "uploaded": "2026-09-06",
+  "minutes": 18,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "BBM-01: the VWAP break and retest on gold (Hindi)",
+  "coded": [
+   "BBM-01"
+  ]
+ },
+ {
+  "id": "aydJQQuyB-w",
+  "title": "Candle Range Strategy! एक ही Strategy से Crypto, Gold और Forex Trade करें? Priyank Sharma",
+  "uploaded": "2026-07-30",
+  "minutes": 21,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "HWP-01: the 4-hour candle range (a sweep of the previous candle) with a 15-minute entry (Hindi)",
+  "coded": [
+   "HWP-01"
+  ]
+ },
+ {
+  "id": "p7ZYrxZo_38",
+  "title": "🔴 EMA-Heiken Ashi | This is The Trading Strategy The Top 5% Use (and it makes trading way too EASY!)",
+  "uploaded": "2021-04-23",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "TDN-01: EMA 10 / 30 with Heikin Ashi candles on 1 hour",
+  "coded": [
+   "TDN-01"
+  ]
+ },
+ {
+  "id": "XCVgwFgjx3s",
+  "title": "🔴The Only MA & ADX Indicator Trading Strategy You Will Ever Need (FULL TUTORIAL) - MADX Cobra System",
+  "uploaded": "2021-07-02",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "TDN-02: the MADX Cobra (SMA 200 and EMA 10 zones, ADX 5)",
+  "coded": [
+   "TDN-02"
+  ]
+ },
+ {
+  "id": "S2HaCa0b-bY",
+  "title": "My Boring MACD Trading Strategy Just Hit 71% Win Rate This Month",
+  "uploaded": "2025-11-01",
+  "minutes": 15,
+  "captions": "YouTube captions (en)",
+  "what": "TSM-01: the MACD money map (daily side, 4-hour cross, 1-hour histogram flip)",
+  "coded": [
+   "TSM-01"
+  ]
+ },
+ {
+  "id": "KjPH6Fv1T6M",
+  "title": "The Best 5-Minute Scalping Strategy (Simple & Profitable)",
+  "uploaded": "2026-11-14",
+  "minutes": 22,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TGG-01: the 20 EMA scalp on 5 minutes (Hindi, shown on Indian stocks)",
+  "coded": [
+   "TGG-01"
+  ]
+ },
+ {
+  "id": "--2sQGm_zK0",
+  "title": "Easy 1-Minute Forex Scalping Strategy | Sniper Entry Strategy Using Parabolic SAR",
+  "uploaded": "2024-04-08",
+  "minutes": 5,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "FSE-01: the 1-minute Parabolic SAR with Williams %R (140)",
+  "coded": [
+   "FSE-01"
+  ]
+ },
+ {
+  "id": "p6H_pgga0rE",
+  "title": "Supertrend + CCI: The Only Trading Strategy That 100% Works",
+  "uploaded": "2022-09-27",
+  "minutes": 8,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "TIQ-01: the Supertrend with the CCI on 5 minutes",
+  "coded": [
+   "TIQ-01"
+  ]
+ },
+ {
+  "id": "KE_SAzserLE",
+  "title": "Complete Ichimoku Cloud Trading Strategy - Simply Explained",
+  "uploaded": "2021-02-28",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "TPR-01: the Ichimoku cloud entry (four agreeing conditions), stop past the cloud, 2R",
+  "coded": [
+   "TPR-01"
+  ]
+ },
+ {
+  "id": "EZ-r2zJnAqQ",
+  "title": "The Only Moving Average Pullback Strategy You’ll Ever Need! (9 EMA + 21 EMA)",
+  "uploaded": "2026-11-12",
+  "minutes": 22,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TED-01: EMA 8 / 9 over 21 / 22 with RSI 60 / 40 and the EMA 200, a Bollinger (21, 1) stop, 1:6 (Hindi)",
+  "coded": [
+   "TED-01"
+  ]
+ },
+ {
+  "id": "BqnCy9krk2k",
+  "title": "The 1 Minute Scalping Strategy That Made Me $660,000 (Step by Step)",
+  "uploaded": "2026-07-29",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "SKM-01: the double Bollinger breakout on 1 minute at the session opens",
+  "coded": [
+   "SKM-01"
+  ]
+ },
+ {
+  "id": "WEhmadJArQo",
+  "title": "The Best FVG Trading Strategy (That Actually Works)",
+  "uploaded": "2025-10-19",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Casper Trading's two 9:30 fair value gap entries: both already trade on gold (JR-05, JR-01)",
+  "coded": []
+ },
+ {
+  "id": "jlShztsY3oA",
+  "title": "15-Min ORB Strategy: Why Most Traders Lose (And How to Fix It)",
+  "uploaded": "2025-06-06",
+  "minutes": 5,
+  "captions": "YouTube captions (en-US)",
+  "what": "The Moving Average's 15-minute opening range: repeats TP-04",
+  "coded": []
+ },
+ {
+  "id": "T06ayy3-zs8",
+  "title": "Why Most Traders Fail The ORB Trading Strategy (And How To Fix It)",
+  "uploaded": "2026-07-02",
+  "minutes": 17,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Raghee Horner on the opening range breakout: no stop given",
+  "coded": []
+ },
+ {
+  "id": "2G78zkuQSc0",
+  "title": "The Heikin Ashi Trading Strategy (Simple & Effective)",
+  "uploaded": "2021-10-17",
+  "minutes": 6,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "TradingLab's Heikin Ashi strategy: no stop or target given",
+  "coded": []
+ },
+ {
+  "id": "oljg7vh22u4",
+  "title": "High Accuracy Strategy  | London and New York Session Strategy Explained",
+  "uploaded": "2025-09-07",
+  "minutes": 41,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "MS Trading's London and New York session sweep: repeats PT-03",
+  "coded": []
+ },
+ {
+  "id": "bITIVwysCzM",
+  "title": "This 1 Minute Scalping Strategy Works Everyday (Stupid Simple and Proven)",
+  "uploaded": "2025-07-16",
+  "minutes": 15,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Jdub Trades' 1-minute opening scalp: repeats TP-04",
+  "coded": []
+ },
+ {
+  "id": "etCWLTLa6wA",
+  "title": "🔴 3 EMA Strategies That NEVER LOSE — EVER!",
+  "uploaded": "2025-11-06",
+  "minutes": 25,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Trader DNA's three EMA uses: an overview",
+  "coded": []
+ },
+ {
+  "id": "qShed6dyrQY",
+  "title": "MACD Indicator Explained: 4 Advanced Strategies",
+  "uploaded": "2023-05-06",
+  "minutes": 27,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Trade Prime's four MACD uses: no target given",
+  "coded": []
+ },
+ {
+  "id": "UdGXYHp1nYA",
+  "title": "I Backtested Gautam Jha's Gold Strategy | Honest Review",
+  "uploaded": "2026-08-31",
+  "minutes": 35,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Trading With Sidhant tests Gautam Jha's gold method: repeats BO-02",
+  "coded": []
+ },
+ {
+  "id": "8KBGqFwqWqc",
+  "title": "The Easiest Forex Scalping Strategy I Use Daily",
+  "uploaded": "2025-10-14",
+  "minutes": 11,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Kristina Forex's 'easiest scalping': an approach without fixed exits",
+  "coded": []
+ },
+ {
+  "id": "AoO5zhfJIHc",
+  "title": "My Gold Trading Strategy for Beginners: RSI + MACD + EMA",
+  "uploaded": "2026-11-21",
+  "minutes": 7,
+  "captions": "YouTube captions (en)",
+  "what": "Katie Tutorials' gold RSI + MACD + EMA: no stop or target given",
+  "coded": []
+ },
+ {
+  "id": "6ob-XA-fcR0",
+  "title": "💎XAUUSD Scalping Strategy: RSI + MACD for 1 & 5 Minute Charts",
+  "uploaded": "2026-09-05",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "RSI Pro's gold RSI (8) + MACD (8, 17, 5) scalp: the target is offered three ways",
+  "coded": []
+ },
+ {
+  "id": "v4qwe618tuw",
+  "title": "Copy This 5 Rule SMC Trading Strategy (Backtested Results)",
+  "uploaded": "2025-09-08",
+  "minutes": 27,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Lewis Kelly's 5-rule SMC model: repeats MH-03",
+  "coded": []
+ },
+ {
+  "id": "dAH1mcmRUwM",
+  "title": "Huge Profit With SuperTrend Indicator Strategy",
+  "uploaded": "2022-09-29",
+  "minutes": 15,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Trading With Vivek's SuperTrend: no stop or target given",
+  "coded": []
+ },
+ {
+  "id": "fIAPfomosUs",
+  "title": "How to Improve your Trading Strategy by using the Asian Session Range | FOREX",
+  "uploaded": "2022-03-10",
+  "minutes": 39,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Iliya Sivkov on the Asian session range: a framework (areas of value by eye)",
+  "coded": []
+ },
+ {
+  "id": "S2WqgXnhb1g",
+  "title": "Double Confirmation EMA Trading Strategy | EMA Strategy For Every Trader | Trading Strategies",
+  "uploaded": "2026-04-03",
+  "minutes": 9,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Neeraj Joshi's double-confirmation EMA (Hindi): no target given",
+  "coded": []
+ },
+ {
+  "id": "9_XF1CkOnPk",
+  "title": "Dual Supertrend Alignment Scalping Trading Strategy (Dhan Power Scalper Setup)",
+  "uploaded": "2026-03-18",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Dhan's dual Supertrend scalper (Hindi): exits on Indian option premiums",
+  "coded": []
+ },
+ {
+  "id": "s3J6vs22hH8",
+  "title": "1-Minute or 5-Minute Scalping? I Tested Both EMA 9/21 + VWAP on Gold to Find Out!",
+  "uploaded": "2026-10-06",
+  "minutes": 9,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Modern Scalping's EMA 9 / 21 + VWAP on gold: the 'predefined' risk and target are never given",
+  "coded": []
+ },
+ {
+  "id": "1NNNuwwzYpA",
+  "title": "BEST FIBONACCI + SESSION STRATEGY FOR XAUUSD / HIGH ACCURACY ENTRY STRATEGY",
+  "uploaded": "2026-02-18",
+  "minutes": 19,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Trading World Fx's Fibonacci + session levels (Hindi): levels only on screen, no stop",
+  "coded": []
+ },
+ {
+  "id": "KwURWXmyBkM",
+  "title": "XAUUSD EMA Strategy Explained | Best Gold Scalping Setup for Beginners",
+  "uploaded": "2025-12-07",
+  "minutes": 10,
+  "captions": "YouTube captions (en-US)",
+  "what": "The High Probability Trading's EMA 8 / 20 / 50 gold flow: three exits offered, no timeframe",
+  "coded": []
+ },
+ {
+  "id": "AZXmHorgbz8",
+  "title": "I Finally Revealed My Most Effective Scalping Strategy (For FREE)",
+  "uploaded": "2026-11-13",
+  "minutes": 36,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Brad Goh's market-shift entry model: zones by eye, setups graded by judgement",
+  "coded": []
+ },
+ {
+  "id": "-FCNwoQ_ARs",
+  "title": "The Only 2 Indicators I've Used For 10 Years - Nothing Else(Full Strategy)",
+  "uploaded": "2026-03-05",
+  "minutes": 17,
+  "captions": "YouTube auto-captions (ko-orig)",
+  "what": "Straight Kim's two Bollinger Bands for reversals and breakouts: zones by eye",
+  "coded": []
+ },
+ {
+  "id": "F9rF3s6ySVY",
+  "title": "Inside Bar candle Strategy | Intraday & Positional Trading strategy | inside bar free screener",
+  "uploaded": "2022-02-28",
+  "minutes": 29,
+  "captions": "YouTube captions (hi)",
+  "what": "Vibhor Varshney's inside bar: entries only, no stop or target",
+  "coded": []
+ },
+ {
+  "id": "vLbLZWi_Ypc",
+  "title": "BEST Stochastic Indicator Strategy for Daytrading Forex & Stocks (Easy Pullback Strategy)",
+  "uploaded": "2021-02-21",
+  "minutes": 9,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Data Trader's Stochastic pullback with the 200 EMA: repeats UKS-01",
+  "coded": []
+ },
+ {
+  "id": "Bb7qP1LycT4",
+  "title": "Advance Scalping Using EMA | 9 & 50 EMA Strategy Explained",
+  "uploaded": "2024-09-13",
+  "minutes": 24,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "The Trading Femme's 9 / 50 EMA scalping (Hindi): targets at zones drawn by eye",
+  "coded": []
+ },
+ {
+  "id": "bAMlaZC5-TY",
+  "title": "Gold Intraday Momentum Strategy Using Ichimoku & CCI",
+  "uploaded": "2026-09-12",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Dhan's gold Ichimoku + CCI momentum (Hindi): no stop, exits booked at discretion",
+  "coded": []
+ },
+ {
+  "id": "Qy_5SVuHmYI",
+  "title": "Best ATR Strategy for Day trading Forex (ATR indicator Tutorial)",
+  "uploaded": "2020-10-18",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Data Trader's ATR timing: a low ATR read by eye, the entry left to another indicator",
+  "coded": []
+ },
+ {
+  "id": "4rn1vw3kGuU",
+  "title": "ADX DMI Day Trading Strategy | How To Use The ADX Indicator",
+  "uploaded": "2019-03-22",
+  "minutes": 11,
+  "captions": "YouTube captions (en)",
+  "what": "The Secret Mindset's ADX / DMI with OBV: no stop given",
+  "coded": []
+ },
+ {
+  "id": "PdJ5X0exfdU",
+  "title": "Learn The 9 EMA Intraday Trading Strategy In Under 10 Minutes! (Live Examples!)",
+  "uploaded": "2024-09-27",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "HowToTrade's 9 EMA: the exit is a choice of three",
+  "coded": []
+ },
+ {
+  "id": "Ks15mZQYWuk",
+  "title": "Keltner Channel Strategy Hindi/Urdu | How to Trade Keltner Channel | Best Keltner Channel Indicator",
+  "uploaded": "2023-01-10",
+  "minutes": 8,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Easy Trading Tips' Keltner reversal (Hindi / Urdu): no stop given",
+  "coded": []
+ },
+ {
+  "id": "6dpiGLN4Ovc",
+  "title": "Learn The 9-20 EMA Crossover Intraday Trading Strategy In 11 Minutes (Live Examples!)",
+  "uploaded": "2024-12-13",
+  "minutes": 11,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "HowToTrade's 9-20 EMA crossover: 'the exit rules are up to the trader'",
+  "coded": []
+ },
+ {
+  "id": "RbPqjBpmYac",
+  "title": "My SUPER SIMPLE Stochastic Indicator Forex Strategy! (Full Strategy Guide)",
+  "uploaded": "2021-04-16",
+  "minutes": 23,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "ForexSignals TV's Stochastic uses: no stop or target",
+  "coded": []
+ },
+ {
+  "id": "ixH00MEhoJ4",
+  "title": "Reversal Trading Strategy Special || Keltner Channels Indicator + RSI Indicator",
+  "uploaded": "2024-10-21",
+  "minutes": 7,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Angel One's Keltner + RSI reversal (Hindi): no target, the stop not placed",
+  "coded": []
+ },
+ {
+  "id": "IWgOfwSUH2o",
+  "title": "This Keltner + Stochastic Combo Could Change the Way You Trade FOREVER!",
+  "uploaded": "2025-06-04",
+  "minutes": 6,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "TonnyTrades' Keltner + Stochastic: no stop or target",
+  "coded": []
+ },
+ {
+  "id": "NMmPO7E3bDc",
+  "title": "1-Minute Scalping Strategy That Prints Money (EMA 9/21 VS CCI Setup)",
+  "uploaded": "2025-10-26",
+  "minutes": 10,
+  "captions": "YouTube captions (en-US)",
+  "what": "Modern Scalping's EMA 9 / 21 with two CCIs: no stop or target",
+  "coded": []
+ },
+ {
+  "id": "gqtCE7KG8CA",
+  "title": "Gold 1 Hour Timeframe Strategy 🔥 XAUUSD Trading Strategy | 200 EMA + Retest Entry",
+  "uploaded": "2026-10-24",
+  "minutes": 12,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "Bullish Master FX's gold 1-hour 200 EMA retest (Hindi): range and target by eye",
+  "coded": []
+ },
+ {
+  "id": "Om-Y2vDskJ4",
+  "title": "5 EMA Strategy Modified & It's Better than Original (Seriously)",
+  "uploaded": "2023-05-08",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "The Trading Guy's modified 5 EMA (Hindi): no stop stated, two targets offered",
+  "coded": []
+ },
+ {
+  "id": "WodHEy7zuCk",
+  "title": "Donchian Channel Scalping Strategy Explained (+ Backtest)",
+  "uploaded": "2023-05-03",
+  "minutes": 9,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "René Balke's Donchian scalping robot: optimisation inputs, not rules",
+  "coded": []
+ },
+ {
+  "id": "UGkR7_tq9ZA",
+  "title": "Backtesting Gold with my Day Trading Strategy (SMC)",
+  "uploaded": "2024-01-12",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "JeaFx backtesting gold (SMC): trade-by-trade judgement",
+  "coded": []
+ },
+ {
+  "id": "uOWLL9TxvZE",
+  "title": "3 Scalping Strategies That Work Every Day (Backtested & Proven)",
+  "uploaded": "2025-09-13",
+  "minutes": 21,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Asia Forex Mentor's three scalps: the EMA stack one repeats TLB-01, the rest by eye",
+  "coded": []
+ },
+ {
+  "id": "UK7xioIPpS4",
+  "title": "The MOST Profitable CCI + EMA trading strategy for Scalping, Day trade and Swing trade",
+  "uploaded": "2022-10-20",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "exTRADING's CCI + EMA 20 / 50: two stops and two targets offered",
+  "coded": []
+ },
+ {
+  "id": "CA7OXjZvp2c",
+  "title": "The \"Sniper\" Ichimoku Strategy: 1-Hour Chiko span breakout + 5-Minute Entry",
+  "uploaded": "2026-03-20",
+  "minutes": 24,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Japanese Ichimoku Trader Kei's Chikou breakout with a 5-minute entry: candles read by eye",
+  "coded": []
+ },
+ {
+  "id": "MaDNoHplj2U",
+  "title": "I Backtested The Best CCI Indicator Strategy (Full Tutorial)",
+  "uploaded": "2025-01-09",
+  "minutes": 7,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "Quant Tactics' dual CCI: the ATR stop's values are optimised and only shown on screen",
+  "coded": []
+ }
+];
+export const GV: GvStrategy[] = [
  {
   "id": "TNU-01",
   "version": "v1",
@@ -198,6 +878,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "no 15-minute break-and-retest stop-order strategy trades on the desk; Trading Nut's TN-02 is a Nasdaq opening-range double break",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -355,6 +1036,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "range breakouts on the desk are opening-range ones (TP-04, TN-02); none trades both the breakout and the sweep of a rolling 15-minute range",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -570,6 +1252,7 @@ export const GV: GyStrategy[] = [
   ],
   "duplicateCheck": "the desk's VasilyTrader books are VS-02 (SMA 9 / EMA 20 on 4 hours) and VS-03 (weekend gap); no range-retest strategy on a daily key level",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -701,6 +1384,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "break-of-structure entries exist as parts of other books (SMC studies) but none trades a 1-hour close above the last higher high with a 1R target",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -832,6 +1516,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "the desk's sweep strategies (PT-01, TU-01, HF-01, LS liquidity-sweep books) are intraday; none waits for a 4-hour change of character and a limit on the retest",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1024,6 +1709,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "his ORB books on the desk (TP-03, TP-04, TP-05) use the 15-minute range and the 5-minute chart; none is the 1-minute version with the EMA 100 and displacement",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1181,6 +1867,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "trend-line breaks on the desk are 5-minute intraday parts of other books (TP-02, TP-04); none trails a 4-hour breakout along the SMA 20",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1343,6 +2030,7 @@ export const GV: GyStrategy[] = [
   ],
   "duplicateCheck": "the desk's Doyle book DX-01 is a limit at 70% of a structure-breaking impulse; this zone-rejection entry with the 200 EMA is a different method",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1514,6 +2202,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "sweep-then-break books exist (TU-02's change of state, HF-01's sweep-break-retest in the 1-hour trend); none waits for the 5-minute range break and retest with the close-back exit",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1672,6 +2361,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "the desk's session books (TP-03 Asian range / London / New York reversal, PT-03 Asian sweep) trade other windows; none takes the London-bias breakout of the 7:00-7:30 range",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1861,6 +2551,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "the desk's ForexSignals book FS-01 is an RSI 70/30 and 9 EMA strategy; no EMA 8/13/21 pullback scalp trades gold",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -1980,6 +2671,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "the desk's profile books CA-01 / CA-02 (Cammy Capital) trade the overnight POC and the prior value area high; none buys the value area low in a 1-hour uptrend",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2152,6 +2844,7 @@ export const GV: GyStrategy[] = [
   ],
   "duplicateCheck": "no Stacey Burke strategy trades on the desk; the desk's opening-range books (TP-04, TP-05) buy or sell the break of the 9:30 range, not three pushes into a new extreme",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2328,6 +3021,7 @@ export const GV: GyStrategy[] = [
   ],
   "duplicateCheck": "sweep-and-break books exist (TU-01, HF-01, PT-03); none uses the 4-hour premium / discount side and a 71% limit with the leg's extreme as target",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2464,6 +3158,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "no wick-count entry trades on the desk",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2600,6 +3295,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "no harmonic pattern trades on the desk",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2736,6 +3432,7 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "the desk's EMA 200 + Stochastic books are TQ-05 (triple Supertrend with the Stochastic RSI, 1 hour) and TK-07 (Stochastic divergence); none is this 5-minute oversold turn",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
@@ -2872,11 +3569,3852 @@ export const GV: GyStrategy[] = [
   "cites": [],
   "duplicateCheck": "range breakouts on the desk (TNU-02 here, TP-04 / TN-02 opening ranges) do not use a mid-range stop with a measured-move target",
   "paperStart": "2026-12-01T04:00:00Z",
+  "batch": 1,
   "checks": {
    "lookahead": true,
    "fills": true,
    "signals": 22,
    "trades": 14
+  }
+ },
+ {
+  "id": "TSH-01",
+  "version": "v1",
+  "name": "London open scalp: the Asian session's last half sets the side, a pre-London pullback, a 30- and 15-minute candle closing together, a stop order at its far end",
+  "full": "London open scalp: the Asian session's last half sets the side, the hour before London pulls back, a 30- and 15-minute candle close together that way; stop order at its far end, 1R",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Tradesharpe",
+  "video": "ci24AdpcRaA",
+  "title": "I Use This Entry Strategy Almost Every London Session! (Live Trade)",
+  "uploaded": "2026-03-08",
+  "minutes": 11,
+  "summary": "Gold at the London open as a scalp: the last half of the Asian session shows the direction, the hour before London pulls back against it, then a 30-minute candle and the 15-minute candle inside it close together in that direction. A sell stop goes at that candle's low (a buy stop at its high), the stop beyond its other end, and the first target is at least 1:1. He holds 15 to 30 minutes.",
+  "timeframes": [
+   "15m",
+   "30m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Bias",
+    "tag": "E",
+    "text": "The last half of the Asian session sets the side: bearish there means looking to continue bearish in London.",
+    "quote": "So if we're looking at Asian session moving bearish during the last half of Asian, that means we're getting bearish price action from Asian",
+    "times": [
+     {
+      "v": "ci24AdpcRaA",
+      "t": "02:51"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Pullback",
+    "tag": "E",
+    "text": "The hour before the London open gives the pullback against that side.",
+    "quote": "An hour before London open, right? This here this dark black space here, this is where we can get the pullback",
+    "times": [
+     {
+      "v": "ci24AdpcRaA",
+      "t": "04:33"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Signal",
+    "tag": "E",
+    "text": "A 30-minute and a 15-minute candle close together in the trade's direction.",
+    "quote": "I am looking for a bearish candle close on the 15 and 30 minute together",
+    "times": [
+     {
+      "v": "ci24AdpcRaA",
+      "t": "07:10"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "The entry is the break of that candle's low (high), the stop beyond its high (low).",
+    "quote": "I'm going to enter with breaking the low with my stop loss above the high",
+    "times": [
+     {
+      "v": "ci24AdpcRaA",
+      "t": "07:26"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The first target is at least 1:1.",
+    "quote": "I can target to begin with at least a one to one",
+    "times": [
+     {
+      "v": "ci24AdpcRaA",
+      "t": "08:42"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The entry is on the 15-minute chart.",
+    "quote": "I'm talking about a 15-minute time frame. That is where my entry is going to be",
+    "times": [
+     {
+      "v": "ci24AdpcRaA",
+      "t": "02:19"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Sessions",
+    "tag": "A",
+    "text": "New York times: the Asian session's last half is 22:00-02:00 and the pre-London hour 02:00-03:00; the side is the sign of the last half's move (close minus open); the pullback is a pre-London hour that moved the other way.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "Between 02:30 and 04:00 New York, the first 30-minute candle that closes in the trade's colour together with its last 15-minute candle; a stop order one tick beyond its low (high), valid through the next 30-minute candle; the stop one tick beyond its other end.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Target 1R (his 'at least one to one'); one trade a day; flat at 16:55 New York.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the next support",
+    "at": {
+     "v": "ci24AdpcRaA",
+     "t": "08:36"
+    },
+    "why": "he may also hold for the range's bottom or the next support, drawn by eye",
+    "coded": "the stated minimum, 1:1"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's London books (PT-03's sweep and flip, FZ-02's FVG inversion, TNU-04's 7:00-7:30 range) use other triggers; none waits for a pre-London pullback and a 15- and 30-minute close together",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 41,
+   "trades": 28
+  }
+ },
+ {
+  "id": "UMR-01",
+  "version": "v1",
+  "name": "London only: the Asian high (low) swept before London opens, a 5-minute break of structure the other way in London's first hour; stop past the last swing, 1:2",
+  "full": "London only: the Asian high (low) swept before London opens, a 5-minute break of structure the other way in London's first hour; stop past the last swing, 1:2",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Umar Punjabi",
+  "video": "q5SYM2zIw-k",
+  "title": "Learn My Best Gold Trading Strategy in 8 Minutes (Perfect for Beginners)",
+  "uploaded": "2025-07-19",
+  "minutes": 8,
+  "summary": "No sweep, no setup (Hindi): in the two hours between the Asian close and the London open, the Asian session's high or low must be swept. In London's first hour a 5-minute break of structure in the other direction is the entry; the stop goes below the previous swing low (above the high) and the target is a simple 1:2. No entry after London's first hour.",
+  "timeframes": [
+   "5m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "entry",
+    "label": "Window",
+    "tag": "E",
+    "text": "Entries only in the first hour of the London session.",
+    "quote": "isamen ham sirph aur sirph landan seshan ke pahale 1 ghante men entree lenge",
+    "times": [
+     {
+      "v": "q5SYM2zIw-k",
+      "t": "01:12"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Pre-London",
+    "tag": "E",
+    "text": "Pre-London is the two-hour gap between the Asian close and the London open.",
+    "quote": "so landan opan aur eshiyaa kloj men 2 ghante kaa gaip hotaa hai jise ham kahate hain pree landan",
+    "times": [
+     {
+      "v": "q5SYM2zIw-k",
+      "t": "01:03"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Sweep",
+    "tag": "E",
+    "text": "The Asian session's high or low must be swept there.",
+    "quote": "eshiyaa seshan kaa jo haaee yaa lo hai usakaa likviditee sveep honaa bahut jyaadaa jarooree hai",
+    "times": [
+     {
+      "v": "q5SYM2zIw-k",
+      "t": "01:29"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Sweep",
+    "tag": "E",
+    "text": "No sweep, no setup.",
+    "quote": "no sveep no setaap",
+    "times": [
+     {
+      "v": "q5SYM2zIw-k",
+      "t": "03:55"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "The entry is a break of structure on the 5-minute chart.",
+    "quote": "us brek oph strakchar ke besis pe aap 5 minat ke taaim phrem pe entree le sakate ho",
+    "times": [
+     {
+      "v": "q5SYM2zIw-k",
+      "t": "02:50"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop goes below the previous swing low.",
+    "quote": "stop los sinpal stop los rahegaa pichhale sving lo ke neeche",
+    "times": [
+     {
+      "v": "q5SYM2zIw-k",
+      "t": "03:18"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The target is a simple 1:2.",
+    "quote": "so stop los hamaaraa yah rahegaa end hamaaraa taaraget rahegaa sinpal 1:2",
+    "times": [
+     {
+      "v": "q5SYM2zIw-k",
+      "t": "02:10"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Sessions",
+    "tag": "A",
+    "text": "New York times: Asia 19:00-01:00, pre-London 01:00-03:00, London's first hour 03:00-04:00; exactly one side swept (both or neither: no trade); a swept low buys, a swept high sells.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "Break of structure: a 5-minute close through the last confirmed swing high (low), 2 bars each side; stop one tick past the last confirmed swing on the other side; one trade a day; flat at 16:55 New York.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "brek oph strakchar",
+    "at": {
+     "v": "q5SYM2zIw-k",
+     "t": "02:25"
+    },
+    "why": "a new higher high (lower low) on the chart",
+    "coded": "a 5-minute close through the last confirmed swing"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "PT-03 (gold) fades the sweeping 15-minute candle itself and MH-03 enters on a 1-minute FVG; none waits for a 5-minute break of structure in London's first hour after a pre-London sweep",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 40,
+   "trades": 40
+  }
+ },
+ {
+  "id": "SPK-01",
+  "version": "v1",
+  "name": "1-minute box scalp: each 5-minute block's high and low, the first 1-minute close outside it, stop past the breaking candle, 1.5R",
+  "full": "1-minute box scalp: each 5-minute block's high and low; the next candle closing outside it, stop past the breaking candle, 1.5R",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Soheil PKO",
+  "video": "GEYCVmH5AbQ",
+  "title": "EASY Scalping Strategy with NO Indicator! ONLY Price Action! [Nobody Knows This NEW Strategy]",
+  "uploaded": "2024-04-10",
+  "minutes": 7,
+  "summary": "No indicators: on the 1-minute chart the five candles of each 5-minute block (counted from multiples of five) make a box from their highest high to their lowest low. If one of the next five candles breaks the box he enters at the next open, the stop past the breaking candle and the target at 1.5R; while a position is open no new box is counted.",
+  "timeframes": [
+   "1m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The 1-minute chart.",
+    "quote": "this trading strategy is run on 1 minute time frame",
+    "times": [
+     {
+      "v": "GEYCVmH5AbQ",
+      "t": "00:19"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Box",
+    "tag": "E",
+    "text": "The box spans the five candles' highest high and lowest low.",
+    "quote": "based on these five candles we draw a box from the highest high of these candles to the lowest low of these five candles",
+    "times": [
+     {
+      "v": "GEYCVmH5AbQ",
+      "t": "01:15"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "A break of the box within the next five candles is the entry.",
+    "quote": "but before reaching to five If the previous box is broken we enter a trade",
+    "times": [
+     {
+      "v": "GEYCVmH5AbQ",
+      "t": "01:33"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop goes below the breaking candle's low.",
+    "quote": "the stop loss is placed below the low of the breaking candle",
+    "times": [
+     {
+      "v": "GEYCVmH5AbQ",
+      "t": "01:50"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The target is 1.5 times the risk.",
+    "quote": "and the profit at 1.5 risk to reward ratio",
+    "times": [
+     {
+      "v": "GEYCVmH5AbQ",
+      "t": "02:01"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "One at a time",
+    "tag": "E",
+    "text": "No counting while a position is open.",
+    "quote": "while the position is open we don't count until the position is closed",
+    "times": [
+     {
+      "v": "GEYCVmH5AbQ",
+      "t": "02:04"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "The box is the 5-minute bar (the same five 1-minute candles); 'broken' is a 1-minute close beyond it; entry at the next open; the stop one tick past the breaking candle; entries 02:00-15:00 New York with no daily cap (the desk holds one position at a time); flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "broken",
+    "at": {
+     "v": "GEYCVmH5AbQ",
+     "t": "01:30"
+    },
+    "why": "a break shown on the chart",
+    "coded": "a 1-minute close beyond the box"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "DH-08's 1-minute box breakout (stop orders both ways) trades NIFTY only; no box scalp trades gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 12723,
+   "trades": 7291
+  }
+ },
+ {
+  "id": "DTR-01",
+  "version": "v1",
+  "name": "15-minute Bollinger squeeze: a flat middle line and narrow bands, then widening bands, the money flow index past 50 and a close outside the band; out on a close back through the middle line",
+  "full": "15-minute Bollinger squeeze: a flat middle line and narrow bands, then widening bands, the money flow index past 50 and a close outside the band; out on a close back through the middle line",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Data Trader",
+  "video": "APSkB4hP73M",
+  "title": "BEST Bollinger Bands Breakout Strategy For Daytrading Forex (Bollinger Bands Tutorial)",
+  "uploaded": "2020-12-19",
+  "minutes": 10,
+  "summary": "Bollinger Bands (20, 2) for breakouts, not reversals: the market must be ranging (a flat middle line, bands close together); then the bands start to widen, the money flow index crosses its 50 line and a big candle closes outside the band - the entry in its direction. The trade runs until a candle breaks back through the middle line. The video gives no stop.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Bands",
+    "tag": "E",
+    "text": "A 20-period SMA with bands two standard deviations away.",
+    "quote": "a 20 period simple moving average in the middle and two standard deviation lines above and below it",
+    "times": [
+     {
+      "v": "APSkB4hP73M",
+      "t": "01:11"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Range",
+    "tag": "E",
+    "text": "The middle line must be relatively flat.",
+    "quote": "the line needs to be relatively flat like this however it doesn't have to be perfectly flat",
+    "times": [
+     {
+      "v": "APSkB4hP73M",
+      "t": "03:51"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Squeeze",
+    "tag": "E",
+    "text": "The bands must be close to each other.",
+    "quote": "next the two bands must be close to each other",
+    "times": [
+     {
+      "v": "APSkB4hP73M",
+      "t": "03:51"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Expansion",
+    "tag": "E",
+    "text": "The bands start to widen.",
+    "quote": "you can see that the bands are starting to expand and the bbw is rising",
+    "times": [
+     {
+      "v": "APSkB4hP73M",
+      "t": "07:11"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "MFI",
+    "tag": "E",
+    "text": "The money flow index with a single 50 line.",
+    "quote": "first you need to change the indicator value to both 50",
+    "times": [
+     {
+      "v": "APSkB4hP73M",
+      "t": "06:31"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Breakout",
+    "tag": "E",
+    "text": "The MFI crosses its middle line and a big candle closes beyond the band.",
+    "quote": "the mfi crosses above the middle line which means that it's a bullish signal plus a big green candle broke out of the upper standard deviation line",
+    "times": [
+     {
+      "v": "APSkB4hP73M",
+      "t": "07:17"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Close the trade when price breaks back through the middle line.",
+    "quote": "you want to close your trade once the price broke below the middle sma line",
+    "times": [
+     {
+      "v": "APSkB4hP73M",
+      "t": "08:55"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Squeeze",
+    "tag": "A",
+    "text": "15-minute bars (no timeframe stated); flat: the middle line moved less than 0.5 ATR(14) over 10 bars; narrow: the band width two bars earlier in the lowest quarter of the prior 50 bars; widening for two bars; MFI(14) beyond 50; a close beyond the band.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "A",
+    "text": "No stop in the video: a far guard stop 2% from the entry; out at the next open after a close back through the middle line; up to two trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "relatively flat",
+    "at": {
+     "v": "APSkB4hP73M",
+     "t": "03:44"
+    },
+    "why": "judged by eye",
+    "coded": "a middle-line move under 0.5 ATR over 10 bars"
+   },
+   {
+    "term": "close to each other",
+    "at": {
+     "v": "APSkB4hP73M",
+     "t": "03:44"
+    },
+    "why": "judged by eye (or a low BBW)",
+    "coded": "the width in the lowest quarter of the prior 50 bars"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's Bollinger books (NK-01, DD-04, TC-04, DH-11) use other triggers; none waits for a squeeze and a money-flow cross and exits at the middle line",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 107,
+   "trades": 68
+  }
+ },
+ {
+  "id": "TLB-01",
+  "version": "v1",
+  "name": "1-minute scalp: 20 / 50 / 100 moving averages stacked, a pullback under the 20 and a Williams fractal arrow; stop under the 50 (or the 100), 1.5R",
+  "full": "1-minute scalp: 20 / 50 / 100 moving averages stacked, a pullback under the 20 and a Williams fractal arrow; stop under the 50 (or the 100), 1.5R",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "TradingLab",
+  "video": "bKPs2aOsvsk",
+  "title": "EASY Scalping Strategy For Day Trading (High Win Rate Strategy)",
+  "uploaded": "2021-10-14",
+  "minutes": 5,
+  "summary": "Moving averages 20, 50 and 100 stacked in order (not crossing). Price pulls back under the 20; the Williams fractal's arrow in the trend's direction is the entry, with the stop under the 50 and a 1.5 reward-to-risk target. If the pullback crossed the 50 the stop goes under the 100; if price closed beyond the 100 the next arrow is ignored.",
+  "timeframes": [
+   "1m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The 1-minute chart.",
+    "quote": "a simple scalping strategy that works perfect for the 1 minute time frame",
+    "times": [
+     {
+      "v": "bKPs2aOsvsk",
+      "t": "00:00"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Averages",
+    "tag": "E",
+    "text": "Lengths 20, 50 and 100.",
+    "quote": "Change length 1 to 20, Length 2 to 50, and length 3 to 100",
+    "times": [
+     {
+      "v": "bKPs2aOsvsk",
+      "t": "01:04"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Stack",
+    "tag": "E",
+    "text": "No trade while the averages cross each other.",
+    "quote": "If they are crossing each other like this, then you should not enter the trade",
+    "times": [
+     {
+      "v": "bKPs2aOsvsk",
+      "t": "01:30"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Pullback",
+    "tag": "E",
+    "text": "Price crosses under the 20.",
+    "quote": "Then we wait for price to cross under the 20 day moving average",
+    "times": [
+     {
+      "v": "bKPs2aOsvsk",
+      "t": "02:11"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "The Williams fractal's arrow is the entry.",
+    "quote": "We keep waiting till the Williams fractals indicator gives us the green arrow",
+    "times": [
+     {
+      "v": "bKPs2aOsvsk",
+      "t": "02:14"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop and target",
+    "tag": "E",
+    "text": "The stop below the 50, the target 1.5 times the risk.",
+    "quote": "put the stop loss right below the 50 day, and the have a 1.5 profit ratio",
+    "times": [
+     {
+      "v": "bKPs2aOsvsk",
+      "t": "02:21"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Deep pullback",
+    "tag": "E",
+    "text": "If the pullback crossed the 50: the stop below the 100, still 1.5.",
+    "quote": "you are going to add a stop loss right below the 100 day and still set a 1.5 ratio",
+    "times": [
+     {
+      "v": "bKPs2aOsvsk",
+      "t": "02:39"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "100 line",
+    "tag": "E",
+    "text": "A close below the 100 cancels the next arrow.",
+    "quote": "So if the price ever closes below the 100 just disregard the next green arrow",
+    "times": [
+     {
+      "v": "bKPs2aOsvsk",
+      "t": "03:10"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "Simple moving averages; the fractal is the 2-bars-each-side pivot, known two bars after it; the pullback within the last 10 bars; entry at the next open after the close that confirms the arrow; the stop one tick beyond the average; up to three trades a day, 02:00-15:00 New York; flat at 16:55. Mirror for shorts.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "three moving averages",
+    "at": {
+     "v": "bKPs2aOsvsk",
+     "t": "00:42"
+    },
+    "why": "the indicator's average type is not said",
+    "coded": "simple moving averages"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "DE-02 (EMA 20/50/100 stack + Williams fractal, 1 minute) trades bitcoin only; no fractal pullback scalp trades gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 6698,
+   "trades": 355
+  }
+ },
+ {
+  "id": "TMA-01",
+  "version": "v1",
+  "name": "1-minute Fibonacci scalp: a break of structure, a limit at the 0.618 retracement, stop at the 1.0, target the previous swing",
+  "full": "1-minute Fibonacci scalp: a break of structure, a limit at the 0.618 retracement, stop at the 1.0, target the previous swing",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "The Moving Average",
+  "video": "AlsXNhTm4AA",
+  "title": "The 1-Minute Fibonacci Scalping Strategy (That Actually Works)",
+  "uploaded": "2025-06-27",
+  "minutes": 7,
+  "summary": "In a 1-minute micro trend (lower highs for shorts) wait for a break of structure, draw the Fibonacci from the last lower high to the end of the break, and sell at the 0.618 'gold zone' (a limit order is fine). The stop is the 1.0 level, the target the previous swing low (the 0). Trades last minutes.",
+  "timeframes": [
+   "1m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Zone",
+    "tag": "E",
+    "text": "The 0.5-0.618 retracement, the 'gold zone'.",
+    "quote": "in this strategy we focus on the 0.5 to 618 retracement range also called the gold zone",
+    "times": [
+     {
+      "v": "AlsXNhTm4AA",
+      "t": "01:27"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Trend",
+    "tag": "E",
+    "text": "A short-term trend: lower highs in a downtrend.",
+    "quote": "first identify a short-term trend in a downtrend you're looking for lower highs forming",
+    "times": [
+     {
+      "v": "AlsXNhTm4AA",
+      "t": "01:47"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Fibonacci",
+    "tag": "E",
+    "text": "Draw from the last lower high past the break to the start of the retracement.",
+    "quote": "take your Fibonacci tool and draw from the last lower high in a downtrend past the break to the start of the retracement",
+    "times": [
+     {
+      "v": "AlsXNhTm4AA",
+      "t": "02:04"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Rules",
+    "tag": "E",
+    "text": "The 1-minute chart, with the micro trend, after a break of structure.",
+    "quote": "only trade on the one minute chart trade with the current micro trend wait for a break of structure",
+    "times": [
+     {
+      "v": "AlsXNhTm4AA",
+      "t": "02:29"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop and target",
+    "tag": "E",
+    "text": "The stop at the 1 level, the target at the previous swing low.",
+    "quote": "your stop loss is at the one level and your take-profit is at the previous swing low",
+    "times": [
+     {
+      "v": "AlsXNhTm4AA",
+      "t": "03:29"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "Ideally the entry is at the 0.618.",
+    "quote": "ideally you want to enter in on the 618 because it's going to give you the best risk-to-reward ratio",
+    "times": [
+     {
+      "v": "AlsXNhTm4AA",
+      "t": "03:41"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Limit",
+    "tag": "E",
+    "text": "A limit order at the 0.618.",
+    "quote": "I really like entering on the 618 even with a limit order",
+    "times": [
+     {
+      "v": "AlsXNhTm4AA",
+      "t": "04:21"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "Micro trend: the last two confirmed 1-minute swing highs falling (lows rising), 2 bars each side; the break: a close through the last swing low (high); the leg ends at its extreme once two candles fail to pass it; a limit at its 0.618, valid 15 candles; the stop one tick beyond the 1.0; the target the leg's end; up to three trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the start of the retracement",
+    "at": {
+     "v": "AlsXNhTm4AA",
+     "t": "02:04"
+    },
+    "why": "where the pullback begins, by eye",
+    "coded": "the leg's extreme once two candles fail to pass it"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the same channel's MA-01 (the 0.618 one-minute model) trades EURUSD and GBPUSD only; no Fibonacci scalp trades gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 3207,
+   "trades": 357
+  }
+ },
+ {
+  "id": "FXP-01",
+  "version": "v1",
+  "name": "London and New York ORB: the first 15-minute candle of each session, stop orders both ways (one cancels the other), stop on the far side, 1:2",
+  "full": "London and New York ORB: the first 15-minute candle of each session, stop orders both ways (one cancels the other), stop on the far side, 1:2",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "FX Playbook",
+  "video": "mB41oa2y0-k",
+  "title": "I Tried The \"London & New York ORB\" Strategy For A Week... And It Shocked Me",
+  "uploaded": "2025-11-18",
+  "minutes": 12,
+  "summary": "A plain opening range breakout run for a week: at the London and at the New York open mark the first 15-minute candle's high and low and place a buy stop above and a sell stop below; when one fills, the other is deleted. The stop is the opposite side of the range and the target 1:2. At most one trade per session.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Sessions",
+    "tag": "E",
+    "text": "Two trades at most a day: one in London, one in New York.",
+    "quote": "Every day, we'll take two trades max. One during the London session and one during the New York session",
+    "times": [
+     {
+      "v": "mB41oa2y0-k",
+      "t": "00:17"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Range",
+    "tag": "E",
+    "text": "The first 15-minute candle's high and low.",
+    "quote": "On the M15 chart, I'll mark the high and low of the very first 15minute candle of the session",
+    "times": [
+     {
+      "v": "mB41oa2y0-k",
+      "t": "00:20"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Orders",
+    "tag": "E",
+    "text": "Two pending orders.",
+    "quote": "I place two pending orders, a buy stop at the high and a sell stop at the low",
+    "times": [
+     {
+      "v": "mB41oa2y0-k",
+      "t": "03:57"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "One cancels the other",
+    "tag": "E",
+    "text": "When one fills, the other is deleted.",
+    "quote": "the sell stop was the one that triggered. I immediately deleted the buy stop",
+    "times": [
+     {
+      "v": "mB41oa2y0-k",
+      "t": "03:06"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop and target",
+    "tag": "E",
+    "text": "The stop on the range's other side, the target 1:2.",
+    "quote": "Stop loss goes on the opposite side of the range. target is a clean 1:2 riskto-reward",
+    "times": [
+     {
+      "v": "mB41oa2y0-k",
+      "t": "00:45"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Sessions",
+    "tag": "A",
+    "text": "London opens 03:00 and New York 08:00 New York time (first candles 03:00-03:15 and 08:00-08:15); orders one tick beyond the range, valid for two hours; the stop one tick beyond the far side; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "fixed 10 pip stop-loss",
+    "at": {
+     "v": "mB41oa2y0-k",
+     "t": "01:26"
+    },
+    "why": "his forex test used a fixed 10-pip stop and a 20-pip target",
+    "coded": "the stated rule: the range's far side and 1:2"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "TP-04 (gold) trades the New York 15-minute range with limit orders by impulse; no book places stop orders both ways on the London and New York first candles",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 238,
+   "trades": 226
+  }
+ },
+ {
+  "id": "DHN-01",
+  "version": "v1",
+  "name": "Gold mean reversion (1 hour): VWAP anchored at a major swing, beyond the 2nd deviation band a close back across the Kaufman adaptive average; stop on it and trailed, out at the VWAP",
+  "full": "Gold mean reversion (1 hour): VWAP anchored at a major swing, beyond the 2nd deviation band a close back across the Kaufman adaptive average; stop on it and trailed, out at the VWAP (swing)",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Commodities by Dhan",
+  "video": "9Mq77h4vtQs",
+  "title": "Gold Mean Reversion Strategy Using Anchored VWAP | Entry, Stop Loss and Exit",
+  "uploaded": "2026-10-29",
+  "minutes": 14,
+  "summary": "Mean reversion on gold with an anchored VWAP (Hindi): anchor the VWAP at a major high in a falling market, with bands 1, 2 and 3 standard deviations away. Buy between the -2 and -3 bands when price turns up across the Kaufman adaptive moving average; that average is the stop and the trailing stop; exit at the VWAP or on a break of the average, whichever comes first. Shorts mirror it from a major low, sold at the +2 band or beyond. Any timeframe works; he finds 1 hour best.",
+  "timeframes": [
+   "1h"
+  ],
+  "overnight": true,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Anchor",
+    "tag": "E",
+    "text": "Start from a major high or low.",
+    "quote": "hamen ek mejar haaee yaa mejar lo ke saath staart karanaa hotaa hai",
+    "times": [
+     {
+      "v": "9Mq77h4vtQs",
+      "t": "02:40"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Bands",
+    "tag": "E",
+    "text": "Bands at 1, 2 and 3 standard deviations either side.",
+    "quote": "aur plas maainas van, too aur three staindard devieshan ho gae",
+    "times": [
+     {
+      "v": "9Mq77h4vtQs",
+      "t": "04:08"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Zone",
+    "tag": "E",
+    "text": "Buy between the -2 and -3 bands.",
+    "quote": "hamen tab baay karanaa hai jab ye -2 aur -3 ke beech men ho",
+    "times": [
+     {
+      "v": "9Mq77h4vtQs",
+      "t": "04:31"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Trigger",
+    "tag": "E",
+    "text": "Long when price turns up from there and crosses the red line (the KAMA).",
+    "quote": "jaise hee ye vaapas oopar kee taraph jaaegaa aur red laain ko kros karegaa. yahaan par hamen long le lenaa hai",
+    "times": [
+     {
+      "v": "9Mq77h4vtQs",
+      "t": "06:22"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop is the KAMA, and the trailing stop too.",
+    "quote": "imeedietalee hamaaraa jo stop los hogaa vo yahee mooving evarej ban jaaegaa aur hamaaraa treling stop los bhee yahee rahegaa",
+    "times": [
+     {
+      "v": "9Mq77h4vtQs",
+      "t": "06:28"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Exit at the VWAP or on a break below the red line.",
+    "quote": "yaa to yah bilkul veevap ke paas men pahunch jaae yaa phir yah red laain ke neeche brek kar jaae",
+    "times": [
+     {
+      "v": "9Mq77h4vtQs",
+      "t": "06:47"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Shorts",
+    "tag": "E",
+    "text": "Shorts when price touches the +2 band or is above it.",
+    "quote": "hamen tab short karanaa hai jab ye olamost too staindard devieshan ke ko tach kar rahaa ho yaa usake oopar ho",
+    "times": [
+     {
+      "v": "9Mq77h4vtQs",
+      "t": "09:29"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The 1-hour chart is the most effective for him.",
+    "quote": "lekin treding ke lie mere lie sabase jyaadaa iphektiv jo mainne phaaind kiyaa hai vo hai van ovar kaa taaim phrem",
+    "times": [
+     {
+      "v": "9Mq77h4vtQs",
+      "t": "01:37"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Anchor",
+    "tag": "A",
+    "text": "A major swing: a 1-hour pivot with 10 candles on each side, at most 240 candles old; the VWAP and its deviation from that candle's first minute (Delta volume); KAMA (10, 2, 30); the signal: a 1-hour close across the KAMA with price between the -2 and -3 bands (shorts: at +2 or beyond) in the last four candles; one trade per anchor.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "The stop one tick beyond the KAMA or the signal candle's extreme, whichever is further, then moved to the KAMA after each candle; the target the VWAP at the signal; held overnight (swing); up to two trades a day.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "mejar haaee",
+    "at": {
+     "v": "9Mq77h4vtQs",
+     "t": "02:30"
+    },
+    "why": "the major high is chosen on the chart",
+    "coded": "a 1-hour pivot with 10 candles on each side"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "BO-01 (gold) buys an anchored-VWAP retest in a 4-hour trend; no book fades to an anchored VWAP from its deviation bands",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 33,
+   "trades": 31
+  }
+ },
+ {
+  "id": "SCF-01",
+  "version": "v1",
+  "name": "9:30 candle: a 1-minute close beyond the first 5-minute candle's high (low), a retest candle that trades back to it and closes away in the trade's colour; stop past the breaking candle, 2R",
+  "full": "9:30 candle: a 1-minute close beyond the first 5-minute candle's high (low), a retest candle that trades back to it and closes away in the trade's colour; stop past the breaking candle, 2R",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Scarface Trades",
+  "video": "jq-fpkPv3-A",
+  "title": "My Simple \"9:30AM Candle\" Scalping Strategy (Backtested 1000 Times)",
+  "uploaded": "2025-12-16",
+  "minutes": 18,
+  "summary": "The first 5-minute candle at 9:30 New York gives a box. A 1-minute close above (below) it sets the direction; price must come back and retest that edge, and a candle there that shows the buyers (sellers) winning is the entry. The stop is the far end of the candle that broke the edge, the target at least 2R. He trades only the first 90 minutes.",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Box",
+    "tag": "E",
+    "text": "Wait for the first 5-minute candle at 9:30 Eastern.",
+    "quote": "we wait for the market to open at 9:30 a.m. Eastern, and we wait for the first 5minute candle to develop",
+    "times": [
+     {
+      "v": "jq-fpkPv3-A",
+      "t": "06:42"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Box",
+    "tag": "E",
+    "text": "Mark its high and low.",
+    "quote": "We want to mark out the high and the low of the first fiveminute candle",
+    "times": [
+     {
+      "v": "jq-fpkPv3-A",
+      "t": "06:52"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Break",
+    "tag": "E",
+    "text": "On 1 minute a candle must close beyond the box.",
+    "quote": "on the one minute, we simply need the candle to close below or above the five-minute high",
+    "times": [
+     {
+      "v": "jq-fpkPv3-A",
+      "t": "07:17"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Retest",
+    "tag": "E",
+    "text": "Price comes back to retest that edge.",
+    "quote": "To focus on the retest, all we're looking for is the stock to now come back into the 5-minute low",
+    "times": [
+     {
+      "v": "jq-fpkPv3-A",
+      "t": "07:36"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Retest candle",
+    "tag": "E",
+    "text": "At the retest he needs a big candle of the trade's colour or a hammer-type candle (his 5-minute version).",
+    "quote": "I need a big red candle for this retest or I need a hammerstick candle",
+    "times": [
+     {
+      "v": "FEmD-hK1-yU",
+      "t": "06:56"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop goes past the candle that broke the edge, as in every example.",
+    "quote": "I would put my stop loss below the candle that broke above the 5-minute high. Once again, like every example we've done",
+    "times": [
+     {
+      "v": "jq-fpkPv3-A",
+      "t": "15:11"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The target is at least 2R ('2-hour multiple' in the captions).",
+    "quote": "our profit target simply needs to be at least a 2-hour multiple",
+    "times": [
+     {
+      "v": "jq-fpkPv3-A",
+      "t": "10:36"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Window",
+    "tag": "E",
+    "text": "Only the first 90 minutes.",
+    "quote": "we only want to trade the first 90 minutes of the market open",
+    "times": [
+     {
+      "v": "jq-fpkPv3-A",
+      "t": "11:14"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "The retest candle: a 1-minute candle that trades back to the edge and closes beyond it in the trade's colour; a close beyond the other edge first switches the side; entry at the next open; the stop one tick past the breaking candle; target 2R; one trade a day, 9:35-11:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "a break back above the candle that we're entering in on",
+    "at": {
+     "v": "jq-fpkPv3-A",
+     "t": "07:57"
+    },
+    "why": "his first summary puts the stop at the entry candle",
+    "coded": "the breaking candle's end, as in every example"
+   },
+   {
+    "term": "weak price action",
+    "at": {
+     "v": "jq-fpkPv3-A",
+     "t": "07:57"
+    },
+    "why": "read from the candles",
+    "coded": "a candle trading back to the edge and closing beyond it in the trade's colour"
+   }
+  ],
+  "claims": [],
+  "cites": [
+   {
+    "v": "FEmD-hK1-yU",
+    "title": "My Simple 5 Minute \"First Candle\" Scalping Strategy (Backtested 1000 Times)"
+   }
+  ],
+  "duplicateCheck": "JR-04 (gold) retests the 9:30-9:35 range on 5 minutes with the stop at the range's middle and TWP-01 adds the EMA 100 and a 70% displacement; none stops past the breaking 1-minute candle",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 105,
+   "trades": 104
+  }
+ },
+ {
+  "id": "JGM-01",
+  "version": "v1",
+  "name": "1-minute Heikin Ashi scalp, 10:00-12:00 New York: EMA 100 side, two flat-sided candles against it, a big doji; in at its close, stop past its wick, 1:1",
+  "full": "1-minute Heikin Ashi scalp, 10:00-12:00 New York: EMA 100 side, two flat-sided candles against it, a big doji; in at its close, stop past its wick, 1:1",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Jooviers Gems",
+  "video": "_q-VI9hGNTE",
+  "title": "The Heikin Ashi Scalping Strategy (Stupid Simple And Proven)",
+  "uploaded": "2026-05-15",
+  "minutes": 32,
+  "summary": "A six-step checklist on Heikin Ashi candles: trade 10:00-12:00 New York only, with the EMA 100 as the trend line (above it, buys only). Wait for a clean pullback - at least two flat-sided Heikin Ashi candles against the trend - then a 'high-volume' doji, one bigger than one of the two candles before it. Enter when it closes, the stop past its wick, take 1:1.",
+  "timeframes": [
+   "1m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "EMA",
+    "tag": "E",
+    "text": "One indicator: the EMA set to 100.",
+    "quote": "By default, you'll be on the 9 EMA, but you'll go into settings and switch that to 100",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "05:19"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Window",
+    "tag": "E",
+    "text": "He trades 10:00 a.m. to 12:00 p.m.",
+    "quote": "the time window I like to trade it from is from 10:00 a.m. up until 12:00 p.m.",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "06:12"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Trend",
+    "tag": "E",
+    "text": "Below the EMA, sells only (above, buys only).",
+    "quote": "we're below the EMA, so we would only be looking for sells",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "07:27"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Pullback",
+    "tag": "E",
+    "text": "A clean pullback: at least two flat-sided Heikin Ashi candles of one colour against the trend.",
+    "quote": "it looks like at least two of the same color flat side Heikin-Ashi candlesticks against the trend",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "07:41"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Doji",
+    "tag": "E",
+    "text": "A doji: a small body with long wicks on both sides.",
+    "quote": "a doji is simply a candlestick that has a small body with long wicks on the top and the bottom",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "08:40"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "High volume",
+    "tag": "E",
+    "text": "High volume: the doji is bigger than the candle before it or the one before that.",
+    "quote": "what signifies it as high volume is when that doji candlestick is bigger than the candlestick before it or the one before that one",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "08:47"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "Enter on the 1-minute chart as soon as the doji closes.",
+    "quote": "we're entering on the 1-minute time frame as soon as that doji candlestick, the high volume doji candlestick, closes",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "09:47"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop goes past the doji's wick.",
+    "quote": "the stop loss is going to go below the dojis that we actually entered on, the lowest wick of the doji",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "10:04"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "At least 1:1.",
+    "quote": "for our take profit, which is step six, we're going for at least a 1:1 risk-to-reward ratio",
+    "times": [
+     {
+      "v": "_q-VI9hGNTE",
+      "t": "10:26"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Candles",
+    "tag": "A",
+    "text": "The EMA 100 of the Heikin Ashi close (TradingView computes it on the chart's candles); a doji: body at most 30% of its range, each wick at least 20%; a flat side: a wick of at most one tick; the two flat candles end within the three candles before the doji.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Entry at the next open; the stop one tick past the Heikin Ashi doji's wick; target 1R; up to three trades a day; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "a small body with long wicks",
+    "at": {
+     "v": "_q-VI9hGNTE",
+     "t": "08:40"
+    },
+    "why": "judged by eye",
+    "coded": "body at most 30% of the range, each wick at least 20%"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "DH-03's 3-minute Heikin Ashi pullback with the EMA 100 trades NIFTY only; no Heikin Ashi doji scalp trades gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 429,
+   "trades": 290
+  }
+ },
+ {
+  "id": "TST-01",
+  "version": "v1",
+  "name": "London breakout: the four hours before London's open make the range, the first 30-minute close outside it; stop 2 range-widths away, target 3",
+  "full": "London breakout: the four hours before London's open make the range, the first 30-minute close outside it; stop 2 range-widths away, target 3",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Trading Strategy Testing",
+  "video": "UXN50MOGDmA",
+  "title": "I Tested London Breakout Trading Strategy x100 Times with FREE INDICATOR - London Breakout Strategy😱",
+  "uploaded": "2021-10-03",
+  "minutes": 9,
+  "summary": "A subscriber's London breakout, tested 100 times: the range is the last four hours before the London open, wicks included. From the open, the first 30-minute candle that closes above the range buys (below it sells) at once. With L the range's width, the stop is 2L from the entry and the target 3L.",
+  "timeframes": [
+   "30m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Range",
+    "tag": "E",
+    "text": "Only the last four hours before the London open.",
+    "quote": "will only take into consideration the last four hours before the opening of the london session",
+    "times": [
+     {
+      "v": "UXN50MOGDmA",
+      "t": "02:05"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "London",
+    "tag": "E",
+    "text": "London opens at 8 GMT.",
+    "quote": "at 8 am gmt according to this strategy",
+    "times": [
+     {
+      "v": "UXN50MOGDmA",
+      "t": "02:02"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Signal",
+    "tag": "E",
+    "text": "A 30-minute candle closing beyond the range.",
+    "quote": "we should immediately go down to the 30 minutes time frame and wait for any candle that closes either above or below our price range",
+    "times": [
+     {
+      "v": "UXN50MOGDmA",
+      "t": "03:43"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "In at once.",
+    "quote": "if a candle closes above the price range we immediately go long",
+    "times": [
+     {
+      "v": "UXN50MOGDmA",
+      "t": "03:51"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The target 3L from the entry.",
+    "quote": "initially we'll have the first take profit at 3l distance from our entry point",
+    "times": [
+     {
+      "v": "UXN50MOGDmA",
+      "t": "05:30"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop 2L from the entry.",
+    "quote": "regarding the stop loss we'll just place it at a 2l distance from our entry",
+    "times": [
+     {
+      "v": "UXN50MOGDmA",
+      "t": "05:40"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "The range is 23:00-03:00 New York (London's 08:00 = 03:00 New York); the first 30-minute close beyond it between 03:00 and 11:00 New York, entry at the next open; the stop 2 widths and the target 3 widths from the fill (1.5R); one trade a day; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "FXP-01 here trades the first 15-minute candle and PT-03 fades the Asian range at London; no book breaks out of the four pre-London hours with width-based exits",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 109,
+   "trades": 109
+  }
+ },
+ {
+  "id": "RBF-01",
+  "version": "v1",
+  "name": "New York gold: the 06:00-10:00 candle's high (low) taken after 10:00, the sweep leg's last 1-minute fair value gap closed through (inverse FVG); stop past the sweep, 1:3, break-even at 1:1.5",
+  "full": "New York gold: the 06:00-10:00 candle's high (low) taken after 10:00, the sweep leg's last 1-minute fair value gap closed through (inverse FVG); stop past the sweep, 1:3, break-even at 1:1.5",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "RBI Forex",
+  "video": "HLLWXjZ_iAc",
+  "title": "XAUUSD New York Session Strategy | Gold Trading Setup & Entry Rules",
+  "uploaded": "2026-09-20",
+  "minutes": 23,
+  "summary": "A mechanical New York model for gold: mark the 4-hour candle from 06:00 to 10:00 New York. After 10:00 wait for price to take its high or low; on 1 minute take the last fair value gap inside the leg that made the sweep. When the market breaks through that gap with strong delivery (an inverse FVG), enter; the stop goes past the sweep's swing, the target is a fixed 1:3, and at 1:1.5 the stop moves to break-even. A tap that is rejected first is not taken.",
+  "timeframes": [
+   "1m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Candle",
+    "tag": "E",
+    "text": "Mark the 06:00-10:00 New York 4-hour candle's high and low.",
+    "quote": "you will mark the 4-hour candles highs and lows between 6:00 to 10:00 a.m. New York time",
+    "times": [
+     {
+      "v": "HLLWXjZ_iAc",
+      "t": "07:09"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Sweep",
+    "tag": "E",
+    "text": "From 10:00, wait for the market to take its high or low.",
+    "quote": "you will wait for the 10:00 a.m. session to start and you will wait for market to either manipulate the high or the low of the 4-hour candle that we have marked",
+    "times": [
+     {
+      "v": "HLLWXjZ_iAc",
+      "t": "07:30"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Signal",
+    "tag": "E",
+    "text": "An inverse fair value gap (or a market structure shift).",
+    "quote": "you will look for an inverse fair value gap or a market structure shift",
+    "times": [
+     {
+      "v": "HLLWXjZ_iAc",
+      "t": "07:49"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Gap",
+    "tag": "E",
+    "text": "Always the last fair value gap inside the last 1-minute swing that made the sweep.",
+    "quote": "we will always consider the last fair value gap inside the last 1-minute swing, which has manipulated either the low or the high",
+    "times": [
+     {
+      "v": "HLLWXjZ_iAc",
+      "t": "10:27"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Break",
+    "tag": "E",
+    "text": "The market must break the gap with strong delivery.",
+    "quote": "market needs to break this fair value gap with strong delivery",
+    "times": [
+     {
+      "v": "HLLWXjZ_iAc",
+      "t": "10:56"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Rejection",
+    "tag": "E",
+    "text": "A tap, a rejection and then a break is not a high-probability entry.",
+    "quote": "market will tap here, market will give you a rejection, and then market will break it",
+    "times": [
+     {
+      "v": "HLLWXjZ_iAc",
+      "t": "11:07"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop and target",
+    "tag": "E",
+    "text": "The stop below the last swing low, a mechanical 1:3.",
+    "quote": "Stop loss will go below the last swing low, and our target according to the strategy is going to be a mechanical 1:3",
+    "times": [
+     {
+      "v": "HLLWXjZ_iAc",
+      "t": "12:47"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Break-even",
+    "tag": "E",
+    "text": "At 50% of the way (1:1.5) the stop goes to break-even.",
+    "quote": "once the market has gone 50% towards our target, what you can do is you can move your stop loss to break even",
+    "times": [
+     {
+      "v": "HLLWXjZ_iAc",
+      "t": "08:12"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "Entries 10:00-14:00 New York (the 10:00 four-hour candle); the leg runs from the last confirmed 1-minute pivot (2 bars each side) before the sweep's extreme; the entry: the first candle back into the gap closes through its far side (a candle that touches it without closing through spoils the leg); the stop one tick past the extreme; one trade a day; flat at 16:55.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Not coded",
+    "tag": "A",
+    "text": "His market-structure-shift alternative needs a displacement judged by eye and is not coded.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "strong delivery",
+    "at": {
+     "v": "HLLWXjZ_iAc",
+     "t": "10:40"
+    },
+    "why": "judged by eye",
+    "coded": "the first candle into the gap closes through it"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's inverse-FVG books (DT-08's swing sweep on 5 and 15 minutes, FZ-02 in London, BJ2-03) do not use the 06:00-10:00 candle or the 10:00 New York window",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 49,
+   "trades": 42
+  }
+ },
+ {
+  "id": "DTR-02",
+  "version": "v1",
+  "name": "Supertrend (10, 3) and the 200 EMA agreeing (15 minutes); out when the Supertrend turns",
+  "full": "Supertrend (10, 3) and the 200 EMA agreeing (15 minutes); out when the Supertrend turns",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Data Trader",
+  "video": "peCdKOcD8iM",
+  "title": "BEST Supertrend Strategy for Daytrading Forex (Supertrend Tutorial)",
+  "uploaded": "2020-11-14",
+  "minutes": 9,
+  "summary": "The Supertrend for the short-term trend and the 200 EMA for the long-term one: take the Supertrend's buys only above the 200 EMA (sells only below); the entry comes when both agree, whichever happens second. The trade closes when the Supertrend turns.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Supertrend",
+    "tag": "E",
+    "text": "The Supertrend at its default settings.",
+    "quote": "the default settings of the super trend indicator",
+    "times": [
+     {
+      "v": "peCdKOcD8iM",
+      "t": "04:57"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Trend",
+    "tag": "E",
+    "text": "Buys only above the 200 EMA.",
+    "quote": "you only take buy signals from the super trend when the price is above the 200 ema line",
+    "times": [
+     {
+      "v": "peCdKOcD8iM",
+      "t": "05:05"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "Price crossing above the EMA while the Supertrend is green is the buy.",
+    "quote": "once the price crosses above the 200 ema line while the super trend is still colored green that is the time where you want to take a buy position",
+    "times": [
+     {
+      "v": "peCdKOcD8iM",
+      "t": "05:31"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Close the trade when the Supertrend turns.",
+    "quote": "you close your trade here when the super trend turns red",
+    "times": [
+     {
+      "v": "peCdKOcD8iM",
+      "t": "05:45"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "15-minute bars (no timeframe given); Supertrend (10, 3), TradingView's default; entry at the next open after the close where both first agree; no stop besides the flip: a far guard stop 2% away; out at the next open after the Supertrend turns; up to three trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "TL-03 (DEMA 200 + Supertrend (12, 3)) trades bitcoin only; no Supertrend and 200 EMA book trades gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 214,
+   "trades": 110
+  }
+ },
+ {
+  "id": "BBM-01",
+  "version": "v1",
+  "name": "VWAP break and retest (5 minutes): a strong candle through the session VWAP, a rejection back at it, a close beyond the rejection candle; stop under the retest, 1:2",
+  "full": "VWAP break and retest (5 minutes): a strong candle through the session VWAP, a rejection back at it, a close beyond the rejection candle; stop under the retest, 1:2",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Bullish Bull Master",
+  "video": "taKfPCTvIuA",
+  "title": "VWAP Trading Strategy 🔥 | XAUUSD Gold Scalping Strategy | VWAP Break & Retest",
+  "uploaded": "2026-09-06",
+  "minutes": 18,
+  "summary": "Gold scalping around the VWAP (Hindi): above the VWAP the bias is bullish, but he never buys for that alone. He waits for a strong candle to close through the VWAP, a retest of the VWAP with a bullish rejection and a confirming close, then enters; the stop goes under the retest's swing low and the target is at least 1:2. Price weaving sideways through the VWAP is avoided.",
+  "timeframes": [
+   "5m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "filter",
+    "label": "Bias",
+    "tag": "E",
+    "text": "Price above the VWAP: a bullish base.",
+    "quote": "jab praais vee veb ke oopar tred kar rahaa hai to hamaaraa bes bulish rahegaa",
+    "times": [
+     {
+      "v": "taKfPCTvIuA",
+      "t": "01:21"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Sequence",
+    "tag": "E",
+    "text": "Wait for the break's close, the retest, the confirmation, then the entry.",
+    "quote": "ham vet karenge brek kaa kloj kaa reeitest, kanpharmeshan aur entree",
+    "times": [
+     {
+      "v": "taKfPCTvIuA",
+      "t": "01:34"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Break",
+    "tag": "E",
+    "text": "A strong candle must close above the VWAP.",
+    "quote": "straang kaindal vee veb ke abav kloj honee chaahie",
+    "times": [
+     {
+      "v": "taKfPCTvIuA",
+      "t": "03:37"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Retest",
+    "tag": "E",
+    "text": "A rejection at the retest: bullish confirmation.",
+    "quote": "yaad ritest par rijekshan bulish kanpharmeshan",
+    "times": [
+     {
+      "v": "taKfPCTvIuA",
+      "t": "04:00"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop below the retest's swing low.",
+    "quote": "esael ritest sving lo ke neeche",
+    "times": [
+     {
+      "v": "taKfPCTvIuA",
+      "t": "04:11"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "At least 1:2 (the next resistance if further).",
+    "quote": "nekst rejistens minimam van 2 kaa taaraget honaa chaahie",
+    "times": [
+     {
+      "v": "taKfPCTvIuA",
+      "t": "04:21"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "A 10-point stop wants a 20-point target.",
+    "quote": "esael agar meraa 10 point kaa hai to teepee mujhe 20 point kaa honaa chaahie",
+    "times": [
+     {
+      "v": "taKfPCTvIuA",
+      "t": "04:37"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Sideways",
+    "tag": "E",
+    "text": "Price weaving around the VWAP (sideways) is avoided.",
+    "quote": "isako ham avoid karate hain",
+    "times": [
+     {
+      "v": "taKfPCTvIuA",
+      "t": "02:57"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "5-minute bars and the session VWAP from the gold day's start (17:00 New York); strong: a body of at least 0.5 ATR(14) and 60% of the candle, opening on the other side of the VWAP; the retest within 12 candles: a candle touching the VWAP and closing in the trade's colour beyond it; the entry: a close beyond that candle's high (low) within 3 candles; the stop one tick under the low from the rejection candle to the entry.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "filter",
+    "label": "Sideways",
+    "tag": "A",
+    "text": "Sideways: more than four VWAP crossings in the last 12 candles; a close back through the VWAP before the retest voids the break; target 2R; up to two trades a day, 03:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "straang kaindal",
+    "at": {
+     "v": "taKfPCTvIuA",
+     "t": "03:10"
+    },
+    "why": "a strong candle, judged by eye",
+    "coded": "a body of at least 0.5 ATR(14) and 60% of the candle"
+   },
+   {
+    "term": "nekst rejistens",
+    "at": {
+     "v": "taKfPCTvIuA",
+     "t": "03:54"
+    },
+    "why": "the next resistance, drawn by eye",
+    "coded": "not used: the stated 1:2 minimum"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's VWAP retest books trade other markets (CH-01 Nasdaq, CR-02 NSE stocks, CD-01 and CT-02 bitcoin); BO-01 (gold) uses an anchored VWAP in a 4-hour trend",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 38,
+   "trades": 38
+  }
+ },
+ {
+  "id": "HWP-01",
+  "version": "v1",
+  "name": "4-hour candle range: a sweep of the previous 4-hour candle's low (high) closing back inside, a 15-minute break of the high made before the low; stop past the low, 60% at the previous candle's high, the rest at the 4-hour swing",
+  "full": "4-hour candle range: a sweep of the previous 4-hour candle's low (high) closing back inside, a 15-minute break of the high made before the low; stop past the low, half at the previous candle's high, the rest at the 4-hour swing",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "HOLD with Priyank",
+  "video": "aydJQQuyB-w",
+  "title": "Candle Range Strategy! एक ही Strategy से Crypto, Gold और Forex Trade करें? Priyank Sharma",
+  "uploaded": "2026-07-30",
+  "minutes": 21,
+  "summary": "Candle range (Hindi): when a 4-hour candle wicks below the previous 4-hour candle's low and closes back above it, there is a good chance of a move up to that candle's high. On 15 minutes, enter as soon as the high made just before the lowest low breaks (at once if it already broke); the stop goes below that low. 60% comes off at the previous 4-hour candle's high with the stop moved to the entry; the rest runs to the previous swing high. The first target must be at least 1:1.",
+  "timeframes": [
+   "15m",
+   "4h"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Candle range",
+    "tag": "E",
+    "text": "The 4-hour candle goes below the previous one, fakes out and closes back above.",
+    "quote": "neeche gaee, phek aaut karaa aur oopar kloj ho gaee",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "04:36"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "4 hours",
+    "tag": "E",
+    "text": "The 4-hour chart.",
+    "quote": "main 4 ghante kaa chaart jo hai is par lagaa rahaa hoon",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "05:25"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Entry chart",
+    "tag": "E",
+    "text": "He takes the entry on 15 minutes.",
+    "quote": "jaise mujhe 15 minat pasand hai, main hameshaa bolataa hoon to main 15 minat pe karataa hoon",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "08:41"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Level",
+    "tag": "E",
+    "text": "The high made just before the lowest low.",
+    "quote": "jo hamaaraa loest lo hai, isase theek pahale banaa huaa haaee",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "09:34"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "As soon as that high breaks, enter.",
+    "quote": "jaise hee vah haaee brek ho turant aap tred men entree kar lenaa",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "09:52"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Already broken",
+    "tag": "E",
+    "text": "If it already broke, enter straight away.",
+    "quote": "agar kar chukee hai to yahaan pe seedhaa entree kar lo",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "10:14"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop is that low.",
+    "quote": "stop los yah vaalaa lo rahegaa",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "10:37"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Reward",
+    "tag": "E",
+    "text": "At least 1:1 to the first target.",
+    "quote": "risk too rivord hai vo minimam 1:1 to ho",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "11:27"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target 1",
+    "tag": "E",
+    "text": "The first target: the previous 4-hour candle's high.",
+    "quote": "taaraget pahale 4 ghante kaa haaee kahaan par hai",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "11:20"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Partial",
+    "tag": "E",
+    "text": "60% booked at the first target.",
+    "quote": "pahale taaraget par ham log 60% pojeeshan buk kar lenge",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "11:48"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Break-even",
+    "tag": "E",
+    "text": "Then the stop goes to the entry.",
+    "quote": "apanaa stop los entree par kar lenge",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "11:58"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target 2",
+    "tag": "E",
+    "text": "The rest can run to the previous swing high.",
+    "quote": "ho sakataa hai ki vo pichhale haaee tak bhee chalaa jaae jo pichhalaa sving haaee ho",
+    "times": [
+     {
+      "v": "aydJQQuyB-w",
+      "t": "07:21"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "The sweeping and the previous 4-hour candle in the same gold day; the 15-minute level: the last 15-minute pivot high (2 bars each side) before the lowest low, confirmed by the 4-hour close; a 15-minute close beyond it up to the next 4-hour candle's close (before the 4-hour close: in at that close); entries 02:00-15:00 New York; the stop one tick past the low.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Half (the desk's partial) instead of 60% at the first target, the stop then to the entry; the rest at the nearest confirmed 4-hour pivot beyond the first target (all at the first target when there is none); up to two trades a day; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "agar yah bahut chhotaa lag rahaa hai to yah vaalaa dekh lo",
+    "at": {
+     "v": "aydJQQuyB-w",
+     "t": "09:42"
+    },
+    "why": "he lets the trader pick another high if one looks too small",
+    "coded": "the last 15-minute pivot high before the low"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "TU-02 (gold) is the 1-hour candle version with a 5-minute entry and a 2R target; no book trades the 4-hour candle range to the previous candle's far side",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 25,
+   "trades": 23
+  }
+ },
+ {
+  "id": "TDN-01",
+  "version": "v1",
+  "name": "EMA 10 / 30 with Heikin Ashi (1 hour, 4-hour trend): after a pullback to an EMA the first Heikin Ashi candle of the trend's colour at a higher low; stop under the swing, out on the first opposite candle",
+  "full": "EMA 10 / 30 with Heikin Ashi (1 hour, 4-hour trend): after a pullback to an EMA the first Heikin Ashi candle of the trend's colour at a higher low; stop under the swing, out on the first opposite candle",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Trader DNA",
+  "video": "p7ZYrxZo_38",
+  "title": "🔴 EMA-Heiken Ashi | This is The Trading Strategy The Top 5% Use (and it makes trading way too EASY!)",
+  "uploaded": "2021-04-23",
+  "minutes": 16,
+  "summary": "Heikin Ashi candles to time entries and exits: the higher timeframe (4 hours for a 1-hour chart) must make higher highs and higher lows with the EMA 10 above the EMA 30, and the trading chart too. When price bounces off either EMA and the first bullish Heikin Ashi candle forms at a higher low, buy at its close; the stop goes under the current swing low; the trade ends at the close of the first opposite-colour candle.",
+  "timeframes": [
+   "1h",
+   "4h"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "filter",
+    "label": "Trend",
+    "tag": "E",
+    "text": "The higher timeframe makes higher highs and higher lows.",
+    "quote": "the higher time frame must be in an uptrend what this means is that the high time frame has to be making higher highs and higher lows",
+    "times": [
+     {
+      "v": "p7ZYrxZo_38",
+      "t": "07:55"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframes",
+    "tag": "E",
+    "text": "For a 1-hour chart the higher timeframe is 4 hours.",
+    "quote": "if you're trading the one hour chart then the higher time frame would be the four-hour chart",
+    "times": [
+     {
+      "v": "p7ZYrxZo_38",
+      "t": "08:01"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "Nothing below the 1-hour chart.",
+    "quote": "i don't like to trade any time frame lower than the one hour chart",
+    "times": [
+     {
+      "v": "p7ZYrxZo_38",
+      "t": "08:09"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "EMAs",
+    "tag": "E",
+    "text": "EMA 10 and 30 for the trend's momentum.",
+    "quote": "i use the 10 email and 30 ema to determine the momentum of the trend",
+    "times": [
+     {
+      "v": "p7ZYrxZo_38",
+      "t": "08:41"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Both charts",
+    "tag": "E",
+    "text": "The trading chart must meet both criteria too.",
+    "quote": "the time frame you're trading on must have both criteria one and two as well",
+    "times": [
+     {
+      "v": "p7ZYrxZo_38",
+      "t": "08:50"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "A bounce off either EMA and the first bullish Heikin Ashi candle at a higher low.",
+    "quote": "i will look to go long when the price bounces off either of the exponential moving averages and the first bullish high kanasi is formed at a higher low",
+    "times": [
+     {
+      "v": "p7ZYrxZo_38",
+      "t": "08:50"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop below the current swing low.",
+    "quote": "then place stop loss below the low of the current swing low",
+    "times": [
+     {
+      "v": "p7ZYrxZo_38",
+      "t": "09:05"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Out at the close of the first opposite Heikin Ashi candle.",
+    "quote": "a bullish hikanasi bar was formed and that means to get out of the trade at the close of the bar",
+    "times": [
+     {
+      "v": "p7ZYrxZo_38",
+      "t": "11:42"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Trend",
+    "tag": "A",
+    "text": "Higher highs and lows: the last two confirmed pivots (2 bars each side) rising on both charts; the pullback: up to 8 Heikin Ashi candles of the other colour before the signal, one of them touching the 10 or 30 EMA; the higher low: above the last confirmed swing low before the pullback.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Entry at the next open; the stop one tick under the pullback's low; out at the next open after the first opposite candle; up to two trades a day, 02:00-15:00 New York; flat at 16:55 (the desk's intraday exit).",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "bounces off either of the exponential moving averages",
+    "at": {
+     "v": "p7ZYrxZo_38",
+     "t": "08:41"
+    },
+    "why": "read from the chart",
+    "coded": "a pullback candle touched the 10 or 30 EMA"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's Heikin Ashi books (SP-02, TW2-02, BI-09, DE-09) use other filters; none times EMA 10 / 30 pullbacks with the first Heikin Ashi candle and its first opposite one",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 20,
+   "trades": 20
+  }
+ },
+ {
+  "id": "TSM-01",
+  "version": "v1",
+  "name": "MACD money map: daily MACD side, a 4-hour cross beyond 0.5 at least two candles old, a 1-hour histogram flip; swing stop, half at 2R and break-even, the rest out on the opposite cross (swing)",
+  "full": "MACD money map: daily MACD side, a 4-hour cross beyond 0.5 at least two candles old, a 1-hour histogram flip; swing stop, half at 2R and break-even, the rest out on the opposite cross (swing)",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "The Secret Mindset",
+  "video": "S2HaCa0b-bY",
+  "title": "My Boring MACD Trading Strategy Just Hit 71% Win Rate This Month",
+  "uploaded": "2025-11-01",
+  "minutes": 15,
+  "summary": "The MACD as three systems in one routine: the daily MACD's side of zero is the day's bias; a 4-hour crossover far from zero (beyond 0.5) is the setup, entered only two or three candles after it; a 1-hour histogram flip is the trigger, entered at the candle's close. The stop goes at the recent swing; at 2R half comes off and the stop goes to break-even; the rest trails until the opposite MACD cross. A system for moves that run for days.",
+  "timeframes": [
+   "1h",
+   "4h",
+   "1d"
+  ],
+  "overnight": true,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "filter",
+    "label": "Zero line",
+    "tag": "E",
+    "text": "Above zero buys only, below zero sells only.",
+    "quote": "ONLY look for buys. Below zero equals I ONLY look for sells",
+    "times": [
+     {
+      "v": "S2HaCa0b-bY",
+      "t": "02:09"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Distance",
+    "tag": "E",
+    "text": "Only crossovers far from zero: beyond 0.5.",
+    "quote": "Only take crossovers that happen far from the zero line. Above 0.5 or below minus 0.5 on most charts",
+    "times": [
+     {
+      "v": "S2HaCa0b-bY",
+      "t": "03:58"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Wait",
+    "tag": "E",
+    "text": "Wait 2 or 3 candles after the crossover.",
+    "quote": "wait 2 or 3 candles after the crossover before entering",
+    "times": [
+     {
+      "v": "S2HaCa0b-bY",
+      "t": "05:02"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Daily",
+    "tag": "E",
+    "text": "The daily chart's MACD side is the trend.",
+    "quote": "Daily tells me the trend—which side of zero is MACD on?",
+    "times": [
+     {
+      "v": "S2HaCa0b-bY",
+      "t": "09:44"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Trigger",
+    "tag": "E",
+    "text": "The 1-hour histogram flip is the entry.",
+    "quote": "1-hour gives me the entry—is the histogram confirming with a flip?",
+    "times": [
+     {
+      "v": "S2HaCa0b-bY",
+      "t": "09:59"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Entry, stop, target",
+    "tag": "E",
+    "text": "Entry at the candle close; stop at the recent swing; target 2R.",
+    "quote": "Entry happens at candle close, never mid-candle. Stop goes at the recent swing high or low. Target is always 2 times my risk",
+    "times": [
+     {
+      "v": "S2HaCa0b-bY",
+      "t": "13:17"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Half and trail",
+    "tag": "E",
+    "text": "Half off at the target, the stop to break-even, the rest trailed to the opposite MACD cross.",
+    "quote": "When price hits my target, I take half off. Move my stop to breakeven on the rest. Trail the remaining position with the opposite MACD cross",
+    "times": [
+     {
+      "v": "S2HaCa0b-bY",
+      "t": "13:30"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Holding",
+    "tag": "E",
+    "text": "The trend system catches moves that run for days or weeks.",
+    "quote": "This catches the big moves that run for days or weeks",
+    "times": [
+     {
+      "v": "S2HaCa0b-bY",
+      "t": "01:34"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Settings",
+    "tag": "A",
+    "text": "MACD (12, 26, 9), the default; the distance read in dollars on gold; the 4-hour cross two to six 4-hour candles old and still standing; the stop one tick beyond the last confirmed 1-hour swing (2 bars each side), else the last 10 candles' extreme; the opposite cross on the 1-hour chart; held overnight (swing); one trade a day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "filter",
+    "label": "Not coded",
+    "tag": "A",
+    "text": "His 'price at a key level' check is drawn by eye and is not coded.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "Above 0.5 or below minus 0.5 on most charts",
+    "at": {
+     "v": "S2HaCa0b-bY",
+     "t": "03:39"
+    },
+    "why": "the distance depends on the chart's units",
+    "coded": "0.5 dollars on gold"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's MACD books (DT-01, DT-02, DT-05, KT-01, MB-01) work on one timeframe; none stacks the daily side, a far-from-zero 4-hour cross and a 1-hour flip",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 4,
+   "trades": 4
+  }
+ },
+ {
+  "id": "TST-02",
+  "version": "v1",
+  "name": "Daily pivots with RSI 80 / 20 (15 minutes): a stop order at the next candle's low (high), stop at the nearest pivot beyond (the next one when very close), 1.2R",
+  "full": "Daily pivots with RSI 80 / 20 (15 minutes): a stop order at the next candle's low (high), stop at the nearest pivot beyond (the next one when very close), 1.2R",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Trading Strategy Testing",
+  "video": "WvClVAQQaBA",
+  "title": "Pivot Point Trading Strategy + RSI Easy Forex Scalping Strategy TESTED 100 TIMES - UNEXPECTED",
+  "uploaded": "2020-09-13",
+  "minutes": 12,
+  "summary": "Pivot points (traditional, daily) with the RSI at 80 / 20, tested 100 times on 15 minutes: when the RSI reaches 80, sell at the bottom of the next candle; at 20, buy at its top. The stop is the closest pivot level beyond the entry - the following one when price is very close to it - and the target 1.2 times the risk.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Pivots",
+    "tag": "E",
+    "text": "Traditional pivots on the daily timeframe.",
+    "quote": "we will use the traditional type in the daily time frame",
+    "times": [
+     {
+      "v": "WvClVAQQaBA",
+      "t": "01:39"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "RSI",
+    "tag": "E",
+    "text": "The RSI's 80 and 20 levels.",
+    "quote": "we will use the 80 and 20 levels of the rsi",
+    "times": [
+     {
+      "v": "WvClVAQQaBA",
+      "t": "02:15"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The 15-minute chart.",
+    "quote": "we will use the 15 minutes time frame today",
+    "times": [
+     {
+      "v": "WvClVAQQaBA",
+      "t": "02:22"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Short",
+    "tag": "E",
+    "text": "RSI at 80: sell at the bottom of the next candle.",
+    "quote": "when the price gets to 80 rsi we will consider going short as the market is overbought we will enter the market at the bottom of the next candlestick",
+    "times": [
+     {
+      "v": "WvClVAQQaBA",
+      "t": "03:09"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop and target",
+    "tag": "E",
+    "text": "The stop at the closest support or resistance level, the target 1.2 times the risk.",
+    "quote": "the stop loss will be set at the closest supporter resistance level and the take profit is 1.2 time the risk involved",
+    "times": [
+     {
+      "v": "WvClVAQQaBA",
+      "t": "03:14"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Long",
+    "tag": "E",
+    "text": "RSI at 20: buy at the top of the following candle.",
+    "quote": "our entry will be at the top of the following candle",
+    "times": [
+     {
+      "v": "WvClVAQQaBA",
+      "t": "03:24"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Close level",
+    "tag": "E",
+    "text": "When price is very close to a level, the next one is the stop.",
+    "quote": "if the price is very close to a certain pivot point key level we will consider the following one as our stop loss level",
+    "times": [
+     {
+      "v": "WvClVAQQaBA",
+      "t": "03:35"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "RSI(14); pivots P, R1-R4 and S1-S4 (TradingView's traditional formulas) from the previous gold day; the signal: RSI crossing to 80 or above (20 or below); a stop order one tick beyond the next candle's low (high), valid for two candles; 'very close': within half an ATR(14); the stop one tick beyond the level; up to two trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "not 100 systematic",
+    "at": {
+     "v": "WvClVAQQaBA",
+     "t": "04:07"
+    },
+    "why": "they admit a discretionary choice between the closest and the second level",
+    "coded": "the second level only when the closest is within half an ATR"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's pivot books (US-02's 15-minute candle pivots, TC-02's daily pivot with a London breakout, LWM-01 on NIFTY) do not fade RSI 80 / 20 with pivot stops",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 21,
+   "trades": 14
+  }
+ },
+ {
+  "id": "TGG-01",
+  "version": "v1",
+  "name": "20 EMA scalp (5 minutes): a green candle up through the EMA, a red one after it that holds, a stop order at its high; out on a close under the EMA, 1:3 of the distance to the EMA",
+  "full": "20 EMA scalp (5 minutes): a green candle up through the EMA, a red one after it that holds, a stop order at its high; out on a close under the EMA, 1:3 of the distance to the EMA",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Tanisha Garg",
+  "video": "KjPH6Fv1T6M",
+  "title": "The Best 5-Minute Scalping Strategy (Simple & Profitable)",
+  "uploaded": "2026-11-14",
+  "minutes": 22,
+  "summary": "One indicator, the 20 EMA (Hindi, shown on Indian stocks): a green candle closes up through the EMA; within the next two candles a red one forms that does not close back below it; any candle that breaks that red candle's high is the entry, at once. Her stop is a candle closing below the EMA (if it comes before the entry, no trade); the target is 1:3 of the entry's distance to the EMA. Mirror for sells.",
+  "timeframes": [
+   "5m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "EMA",
+    "tag": "E",
+    "text": "The 20 EMA.",
+    "quote": "hamen yooज़ karanaa hai 20 eeemae",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "05:50"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "A 5-minute scalping strategy.",
+    "quote": "dis ij a phaaiv minat skailping stretajee",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "05:56"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Steps",
+    "tag": "E",
+    "text": "Step one a green candle; step two one of the next two candles red; step three the red candle's high breaks: entry.",
+    "quote": "step van, hamen ek green kaindal chaahie. step too, usakee agalee do kaindal men se koee bhee ek red bananee chaahie. step three, us red kaa jab bhee haaee tootaa, entree",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "12:26"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Green candle",
+    "tag": "E",
+    "text": "The green candle closes from below up above the EMA.",
+    "quote": "chaahie jo neeche se oopar kee taraph eeemae ke oopar kloj ho",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "12:09"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Red candle",
+    "tag": "E",
+    "text": "The red candle must not close below (that is the stop).",
+    "quote": "bat vo neeche kloj naheen karanee chaahie kyonki vahee to hamaaraa esael hai",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "13:36"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "Not on a close: the moment the high breaks, enter.",
+    "quote": "ham klojing pe naheen haaee tootaa imeedietalee yoo need too entar",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "08:33"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "A candle closing below the EMA is the stop.",
+    "quote": "is mooving evarej ke neeche agar koee bhee kaindal kloj ho jaatee to vo hamaaraa esael hotaa",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "15:07"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Stop first",
+    "tag": "E",
+    "text": "If the stop comes before the entry, no entry.",
+    "quote": "yaanee entree ke pahale hee esael aa gayaa, to yahaan pe hamen entree naheen karanee hai",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "18:45"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Risk",
+    "tag": "E",
+    "text": "The EMA's level at the time is the stop for the 1:3.",
+    "quote": "jahaan hamaaraa mooving evarej is taaim chal rahaa hai vo hamaaraa esael ho jaataa hai",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "17:26"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The target is 1:3.",
+    "quote": "yahaan pe 1:11 hai hamen chaahie 1:3",
+    "times": [
+     {
+      "v": "KjPH6Fv1T6M",
+      "t": "17:38"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "The green candle opens below the EMA or follows a close below it; the stop order one tick beyond the red candle, valid 6 candles and cancelled at a close back through the EMA; the target three times the trigger's distance to the EMA at the red candle.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "A",
+    "text": "A hard stop one tick under the setup's two candles and the EMA (her stop is a close, which the desk applies as an exit at the next open after a 5-minute close through the EMA); up to three trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "aap baakee raaid kar sakate ho",
+    "at": {
+     "v": "KjPH6Fv1T6M",
+     "t": "14:59"
+    },
+    "why": "she lets the trader ride the rest of the rally",
+    "coded": "the stated 1:3 target"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's EMA 20 books (BN-01's fanned trend, UP-05's stretch, VT-03's swing) are other methods; no 5-minute EMA 20 retest with a stop order trades gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 1133,
+   "trades": 348
+  }
+ },
+ {
+  "id": "FSE-01",
+  "version": "v1",
+  "name": "1-minute Parabolic SAR with Williams %R (140): %R leaves the -95 (-5) zone, the SAR flips, a candle of the trade's colour; stop at the SAR, 1:1.5",
+  "full": "1-minute Parabolic SAR with Williams %R (140): %R leaves the -95 (-5) zone, the SAR flips, a candle of the trade's colour; stop at the SAR, 1:1.5",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Forex Strategy Explorer",
+  "video": "--2sQGm_zK0",
+  "title": "Easy 1-Minute Forex Scalping Strategy | Sniper Entry Strategy Using Parabolic SAR",
+  "uploaded": "2024-04-08",
+  "minutes": 5,
+  "summary": "A 1-minute 'sniper entry': Williams %R (140) with levels -5 and -95, and the Parabolic SAR at its defaults. For a buy, %R is below -95 and then moves out upward; wait for the SAR to flip below the candles and for that candle to be bullish, and buy after it closes. The stop is the SAR dot, the target 1:1.5.",
+  "timeframes": [
+   "1m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The 1-minute chart.",
+    "quote": "set the time frame to 1 minute",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "00:41"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "SAR",
+    "tag": "E",
+    "text": "The Parabolic SAR at its default settings.",
+    "quote": "leave the settings at default in the input tab",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "01:01"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "%R",
+    "tag": "E",
+    "text": "Williams %R with a length of 140.",
+    "quote": "change the length of the indicator to 140",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "02:04"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Levels",
+    "tag": "E",
+    "text": "Levels -5 and -95.",
+    "quote": "change the upper band number to minus5 and the lower band number to - 95",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "02:16"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Exit from the zone",
+    "tag": "E",
+    "text": "Wait for %R to move up out of -95.",
+    "quote": "wait for the percenter line to move out of the minus 95 level upwards",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "03:06"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "SAR flip",
+    "tag": "E",
+    "text": "Then the SAR shifts below the candles.",
+    "quote": "wait for the parabolic S point to shift and be below the price Candlestick",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "03:14"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Candle",
+    "tag": "E",
+    "text": "That candle must be bullish.",
+    "quote": "ensure that the formed Candlestick is bullish",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "03:24"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "Buy after the bullish candle closes.",
+    "quote": "place a buy order after the bullish Candlestick is",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "03:32"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop at the SAR point.",
+    "quote": "place a stop loss at the parabolic ASR point",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "03:39"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "A target at 1 to 1.5.",
+    "quote": "use a Target take profit with a risk and reward ratio of 1 to",
+    "times": [
+     {
+      "v": "--2sQGm_zK0",
+      "t": "03:43"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "SAR (0.02, 0.02, 0.2), TradingView's default; %R must stay out of the zone until the entry; the SAR's flip within 30 candles of %R's exit and after it; the first candle of the trade's colour within 3 candles of the flip; entry at the next open; the stop one tick beyond the SAR dot; target 1.5R; up to three trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's SAR books (DT-02 with MACD and the EMA 200 on 30 minutes, BJ2-02 with SMA 20 / 40) do not use Williams %R (140) on 1 minute",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 1757,
+   "trades": 357
+  }
+ },
+ {
+  "id": "TIQ-01",
+  "version": "v1",
+  "name": "Supertrend with CCI (5 minutes): a pullback that takes the CCI beyond -100 (+100) and back, a candle past the last opposite candle's body; stop beyond the Supertrend, 1.5R",
+  "full": "Supertrend with CCI (5 minutes): a pullback that takes the CCI beyond -100 (+100) and back, a candle past the last opposite candle's body; stop beyond the Supertrend, 1.5R",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "TradeIQ",
+  "video": "p6H_pgga0rE",
+  "title": "Supertrend + CCI: The Only Trading Strategy That 100% Works",
+  "uploaded": "2022-09-27",
+  "minutes": 8,
+  "summary": "The Supertrend for the trend, the CCI to confirm the pullback: with price above the Supertrend, a pullback must take the CCI into oversold and back above -100; then a bullish candle that closes above the body of the most recent bearish candle is the entry. The stop goes slightly below the Supertrend line, the target 1.5 times the risk.",
+  "timeframes": [
+   "5m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "It works on the 5-minute chart.",
+    "quote": "It works crazy well in a 5minute time frame",
+    "times": [
+     {
+      "v": "p6H_pgga0rE",
+      "t": "00:07"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Trend and pullback",
+    "tag": "E",
+    "text": "Price above the Supertrend, then a pullback.",
+    "quote": "First, the price action must be moving above the super trend. Second, the market needs to make a pullback",
+    "times": [
+     {
+      "v": "p6H_pgga0rE",
+      "t": "03:29"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "CCI",
+    "tag": "E",
+    "text": "The CCI must get oversold.",
+    "quote": "Third, the CCI indicator must get oversold",
+    "times": [
+     {
+      "v": "p6H_pgga0rE",
+      "t": "03:42"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "CCI back",
+    "tag": "E",
+    "text": "Then the CCI line breaks back above the level.",
+    "quote": "Fourth, the CCI blue line must break above the 100 level",
+    "times": [
+     {
+      "v": "p6H_pgga0rE",
+      "t": "03:45"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "A bullish candle closing above the body of the most recent bearish candle.",
+    "quote": "we're going to enter a long trade as soon as we have a bullish candlestick that closes above the body of the most recent bearish candlestick",
+    "times": [
+     {
+      "v": "p6H_pgga0rE",
+      "t": "03:55"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop slightly below the Supertrend line.",
+    "quote": "Our stop loss will be set slightly below the super trend line",
+    "times": [
+     {
+      "v": "p6H_pgga0rE",
+      "t": "04:04"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "1.5 times the risk.",
+    "quote": "And for this strategy, we're going to be targeting one and a half times the risk",
+    "times": [
+     {
+      "v": "p6H_pgga0rE",
+      "t": "04:04"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Settings",
+    "tag": "A",
+    "text": "Supertrend (10, 3) (his script's settings are not read out); CCI (20), TradingView's default; oversold: below -100 (the captions' '100 level' read as -100 for buys); the CCI's return within the 5 candles before the entry, the Supertrend not flipped since; one entry per CCI return.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Entry at the next open; the stop 0.1 ATR(14) beyond the line; target 1.5R; up to three trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the 100 level",
+    "at": {
+     "v": "p6H_pgga0rE",
+     "t": "03:42"
+    },
+    "why": "the captions drop the minus sign",
+    "coded": "-100 for buys, +100 for sells"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's CCI books (AO-01's divergence, US-01's CCI 200 with a Supertrend trail) are other methods; no Supertrend pullback with a CCI return trades gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 308,
+   "trades": 230
+  }
+ },
+ {
+  "id": "TDN-02",
+  "version": "v1",
+  "name": "MADX Cobra (1 hour): beyond the SMA 200 high / low zone a close out of the EMA 10 zone with ADX (5) over 40; stop and exit on the EMA 10 zone's far side",
+  "full": "MADX Cobra (1 hour): beyond the SMA 200 high / low zone a close out of the EMA 10 zone with ADX (5) over 40; stop and exit on the EMA 10 zone's far side",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Trader DNA",
+  "video": "XCVgwFgjx3s",
+  "title": "🔴The Only MA & ADX Indicator Trading Strategy You Will Ever Need (FULL TUTORIAL) - MADX Cobra System",
+  "uploaded": "2021-07-02",
+  "minutes": 13,
+  "summary": "Two moving-average zones and the ADX: SMA 200 lines of the highs and lows (the black zone) and EMA 10 lines of the highs and lows (the blue zone), with a 5-period ADX. Above the black zone only longs; a candle that breaks out of the blue zone and closes above its outer edge, with the ADX above 40, is the entry. The stop sits just outside the blue zone's far side; the trade exits when price closes on the other side of the blue zone. Inside either zone: no trade.",
+  "timeframes": [
+   "1h"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Black zone",
+    "tag": "E",
+    "text": "SMA 200 of the highs and of the lows.",
+    "quote": "200 period sma calculated off the high of each candle 200 period sma calculated off the low of each candle",
+    "times": [
+     {
+      "v": "XCVgwFgjx3s",
+      "t": "01:44"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Blue zone and ADX",
+    "tag": "E",
+    "text": "EMA 10 of the highs and of the lows; a 5-period ADX.",
+    "quote": "ten period ema calculated off the high of each candle ten period ema calculated off the low of each candle third five period adx",
+    "times": [
+     {
+      "v": "XCVgwFgjx3s",
+      "t": "02:02"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "No-trade zone",
+    "tag": "E",
+    "text": "Inside either zone: no trade.",
+    "quote": "if the price is ever inside the buffer zone of either moving average it's classed as a no trade zone",
+    "times": [
+     {
+      "v": "XCVgwFgjx3s",
+      "t": "06:56"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Side",
+    "tag": "E",
+    "text": "Above the black zone, longs only.",
+    "quote": "the price has moved above the black zone which means we are now only going to take long trades",
+    "times": [
+     {
+      "v": "XCVgwFgjx3s",
+      "t": "07:28"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "A candle breaks out of the blue zone and closes above its outer edge.",
+    "quote": "we then get a candle which breaks out of the blue buffer zone and closes above the outside edge of the blue zone",
+    "times": [
+     {
+      "v": "XCVgwFgjx3s",
+      "t": "07:36"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "ADX",
+    "tag": "E",
+    "text": "Only with the ADX above 40.",
+    "quote": "we only consider entering a trade if the adx line is above the 40",
+    "times": [
+     {
+      "v": "XCVgwFgjx3s",
+      "t": "08:38"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop just outside the blue zone's far side.",
+    "quote": "i draw a straight line back to the blue zone and place my stop at the outside the blue zone",
+    "times": [
+     {
+      "v": "XCVgwFgjx3s",
+      "t": "09:29"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Out on a close on the other side of the blue zone.",
+    "quote": "the exit is simply signaled when the price crosses and closes on the other side of the blue zone",
+    "times": [
+     {
+      "v": "XCVgwFgjx3s",
+      "t": "09:29"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "A",
+    "text": "1-hour bars (no timeframe stated; his other video trades nothing under 1 hour); the signal: the first close beyond the blue zone's outer edge with the close beyond the black zone; the stop one tick beyond the blue zone's far edge at the signal; out at the next open after a close beyond that edge; up to two trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "the desk's ADX books (RU-03, SA-01, TD-05, UP-03, WT-02) use other averages; no SMA 200 / EMA 10 band system trades gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 37,
+   "trades": 31
+  }
+ },
+ {
+  "id": "TPR-01",
+  "version": "v1",
+  "name": "Ichimoku: a close beyond the cloud, the cloud ahead of that colour, conversion over base and the lagging span beyond the cloud; stop past the cloud, 2R",
+  "full": "Ichimoku: a close beyond the cloud, the cloud ahead of that colour, conversion over base and the lagging span beyond the cloud; stop past the cloud, 2R",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Trade Pro",
+  "video": "KE_SAzserLE",
+  "title": "Complete Ichimoku Cloud Trading Strategy - Simply Explained",
+  "uploaded": "2021-02-28",
+  "minutes": 16,
+  "summary": "A complete Ichimoku rule set: for a long, price closes above the cloud, the cloud 26 periods ahead is green, the conversion line is above the baseline and the lagging span is above the cloud. The candle close at which the last of these comes true is the entry; the stop goes just below the cloud and the target is twice the risk. Mirror for shorts.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "entry",
+    "label": "Close",
+    "tag": "E",
+    "text": "For a long, price must close above the cloud.",
+    "quote": "for a long trade price must close above the cloud",
+    "times": [
+     {
+      "v": "KE_SAzserLE",
+      "t": "01:44"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Cloud ahead",
+    "tag": "E",
+    "text": "The cloud 26 periods ahead must have the trade's colour.",
+    "quote": "the cloud must be read 26 periods in front of the current candle",
+    "times": [
+     {
+      "v": "KE_SAzserLE",
+      "t": "01:53"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Lines",
+    "tag": "E",
+    "text": "The conversion line crossed the baseline the trade's way.",
+    "quote": "the conversion line has crossed below the baseline",
+    "times": [
+     {
+      "v": "KE_SAzserLE",
+      "t": "02:22"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Lagging span",
+    "tag": "E",
+    "text": "The lagging span beyond the cloud too.",
+    "quote": "all the criteria is met except for the lagging span is not below the cloud",
+    "times": [
+     {
+      "v": "KE_SAzserLE",
+      "t": "03:09"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop and target",
+    "tag": "E",
+    "text": "The stop just beyond the cloud, the target twice the risk.",
+    "quote": "what you can do is set your stop loss just above the cloud and target two times your risk",
+    "times": [
+     {
+      "v": "KE_SAzserLE",
+      "t": "03:52"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "The close at which all criteria are met is the entry.",
+    "quote": "so this was the candle closed that did it so this would be our entry for a long position",
+    "times": [
+     {
+      "v": "KE_SAzserLE",
+      "t": "05:36"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "A",
+    "text": "15-minute bars (no timeframe given); Ichimoku (9, 26, 52, 26); the lagging span compared with the cloud plotted 26 candles back; entry at the next open; the stop one tick beyond the cloud's far edge at the signal; up to two trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "JO-01 (gold) trades edge to edge inside the cloud, MN-05 a 4-hour long-only breakout on crypto and TW2-03 a 5-minute NSE breakout; none uses this four-condition entry with a cloud stop on gold",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 238,
+   "trades": 149
+  }
+ },
+ {
+  "id": "TED-01",
+  "version": "v1",
+  "name": "EMA 8 / 9 crossing the 21 / 22 (15 minutes) with RSI beyond 60 (40) on the 200 EMA's side; stop at the Bollinger (21, 1) band, 1:6, out early on the 8 / 21 cross back",
+  "full": "EMA 8 / 9 crossing the 21 / 22 (15 minutes) with RSI beyond 60 (40) on the 200 EMA's side; stop at the Bollinger (21, 1) band, 1:6, out early on the 8 / 21 cross back",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Trading Edge (PhonePe)",
+  "video": "EZ-r2zJnAqQ",
+  "title": "The Only Moving Average Pullback Strategy You’ll Ever Need! (9 EMA + 21 EMA)",
+  "uploaded": "2026-11-12",
+  "minutes": 22,
+  "summary": "A moving-average pullback system in Hindi, tested on NIFTY's 15-minute chart: when the EMAs 8 and 9 both align above the 21 and 22 it is a buy signal - with the RSI above 60 and price above the 200 EMA. The hard stop is the lower band of a Bollinger (21, 1); the target is 1:6; if the 8 EMA crosses back below the 21 first, the trade is closed. Mirror for sells (RSI below 40).",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "EMAs",
+    "tag": "E",
+    "text": "Blue EMAs 8 and 9, orange 21 and 22.",
+    "quote": "bloo kalar ke jo evarej hai vo et aur naain hai. orenj kalar ke jo evarej aapako dikh rahe hain vo 21 aur 22 hai",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "02:41"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Bollinger",
+    "tag": "E",
+    "text": "Bollinger length 21.",
+    "quote": "mainne setings men jaakar isakee lenth ko 21 kar dee hai",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "03:40"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Bollinger",
+    "tag": "E",
+    "text": "Multiplier 1.",
+    "quote": "mainne isakaa malteeplikeshan van kar diyaa hai",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "03:46"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "RSI",
+    "tag": "E",
+    "text": "RSI levels moved to 60 and 40.",
+    "quote": "mainne unako chenj karake besikalee 60 aur 40 kar diyaa hai",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "04:27"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Signal",
+    "tag": "E",
+    "text": "EMAs 8 and 9 both align above 21 and 22: the buy signal.",
+    "quote": "et aur naain jo hai vo donon alaain ho jaate hain 21 aur 22 eeemae ke oopar men. to hamaare lie besikalee baay signal hogaa",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "04:45"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "RSI",
+    "tag": "E",
+    "text": "The RSI above 60 at the signal.",
+    "quote": "hamaaree aaraesaaaee bhee jo hai vo 60 ke oopar honee chaahie",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "04:50"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Trend",
+    "tag": "E",
+    "text": "Price above the 200 EMA at the signal.",
+    "quote": "hamaaraa jo praais hai vo 200 eksaponenshiyal mooving evarej ke oopar honaa chaahie",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "05:02"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The lower 1-standard-deviation band is the hard stop.",
+    "quote": "neeche van staindard devieshan hai naa vo meraa haard stop los ho jaaegaa",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "06:53"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The target is 1:6.",
+    "quote": "aur taaraget jo hai vo main rakhoongaa 1:6",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "07:19"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Trailing exit",
+    "tag": "E",
+    "text": "If the 8 EMA crosses below the 21, exit.",
+    "quote": "meraa et kaa jo eeemae hai, vo agar mere 21 ke neeche kros kar jaaegaa, to main vahaan pe egjit kar doongaa",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "08:07"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "Tested on the 15-minute chart.",
+    "quote": "main isako spesiphikalee 15 minats ke chaart men test karane vaalaa hoon",
+    "times": [
+     {
+      "v": "EZ-r2zJnAqQ",
+      "t": "02:02"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "RSI(14); the signal: the first close where both fast EMAs are above both slow ones (below for sells); entry at the next open; the stop one tick beyond the band at the signal; out at the next open after the 8 / 21 cross back; up to two trades a day, 02:00-15:00 New York; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "no EMA 8 / 9 over 21 / 22 system trades on the desk; the desk's RSI 60 / 40 filters belong to other methods",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 35,
+   "trades": 35
+  }
+ },
+ {
+  "id": "SKM-01",
+  "version": "v1",
+  "name": "Double Bollinger breakout (1 minute): in the two hours after the Asian, European or US open a close beyond both Bollinger (20, 2) and (4, 4 on the open); stop at the candle's end, 1:2, break-even at 1:1",
+  "full": "Double Bollinger breakout (1 minute): in the two hours after the Asian, European or US open a close beyond both Bollinger (20, 2) and (4, 4 on the open); stop at the candle's end, 1:2, break-even at 1:1",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Straight Kim",
+  "video": "BqnCy9krk2k",
+  "title": "The 1 Minute Scalping Strategy That Made Me $660,000 (Step by Step)",
+  "uploaded": "2026-07-29",
+  "minutes": 14,
+  "summary": "Two Bollinger Bands on 1 minute - (20, 2) on the close and (4, 4) on the open, the 'double B'. Only in the first two hours after the Asian, European or US session opens: when a candle closes beyond both upper (lower) bands at once, enter on the next candle; the stop is the breakout candle's low (high), the target 1:2, and at 1:1 the stop goes to break-even. After a stop-out, a new breakout either way is taken again.",
+  "timeframes": [
+   "1m"
+  ],
+  "overnight": false,
+  "market": "Gold (Delta Exchange XAUTUSD)",
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Bands",
+    "tag": "E",
+    "text": "Two Bollinger Bands are enough.",
+    "quote": "Two Bollinger Bands are enough",
+    "times": [
+     {
+      "v": "BqnCy9krk2k",
+      "t": "01:39"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Second band",
+    "tag": "E",
+    "text": "The second band: length 4, deviation 4, on the open.",
+    "quote": "Length four, standard deviation four, source open, color red",
+    "times": [
+     {
+      "v": "BqnCy9krk2k",
+      "t": "02:06"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Window",
+    "tag": "E",
+    "text": "Only the first two hours after a session opens.",
+    "quote": "I only trade within the first two hours after Asian, European, or US session opens",
+    "times": [
+     {
+      "v": "BqnCy9krk2k",
+      "t": "04:56"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "A candle closing beyond both bands at once: enter on the next candle.",
+    "quote": "When a candle appears both the upper or both the lower double BB bands at once and close outside the band, you enter right on the next candle",
+    "times": [
+     {
+      "v": "BqnCy9krk2k",
+      "t": "05:52"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Re-entry",
+    "tag": "E",
+    "text": "After a stop-out, the next breakout is taken again.",
+    "quote": "The second case is the catching it at the moment price re-breaks out after case one stopped you out",
+    "times": [
+     {
+      "v": "BqnCy9krk2k",
+      "t": "06:00"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop and target",
+    "tag": "E",
+    "text": "The stop at the breakout candle's low ('row'), the target 1:2.",
+    "quote": "The stop loss is the row of the breakout candle, and the target is 1:2",
+    "times": [
+     {
+      "v": "BqnCy9krk2k",
+      "t": "08:00"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Break-even",
+    "tag": "E",
+    "text": "At 1:1 the stop goes to break-even.",
+    "quote": "The moment it reaches 1:1, we move the stop up the break even",
+    "times": [
+     {
+      "v": "BqnCy9krk2k",
+      "t": "08:23"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Settings",
+    "tag": "A",
+    "text": "The first band (20, 2) on the close (its settings are cut off in the captions); session opens: Asia 19:00, Europe 03:00 and US 09:30 New York, two hours each; 'at once': the previous candle had not closed beyond both; entry at the next open; the stop one tick beyond; re-entries by the same rule with no daily cap; flat at 16:55.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "Length 20, stan",
+    "at": {
+     "v": "BqnCy9krk2k",
+     "t": "01:25"
+    },
+    "why": "the first band's deviation is cut off",
+    "coded": "the default 2"
+   }
+  ],
+  "claims": [],
+  "cites": [],
+  "duplicateCheck": "no double Bollinger breakout trades on the desk; its Bollinger books use one band set",
+  "paperStart": "2026-12-03T17:00:00Z",
+  "batch": 2,
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 1144,
+   "trades": 962
   }
  }
 ];
@@ -2893,7 +7431,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "the same creator's moving-average cross on gold is already on the desk as VS-02 (SMA 9 over EMA 20, 4 hours); only the lengths and the stop differ",
-  "duplicateOf": "VS-02"
+  "duplicateOf": "VS-02",
+  "batch": 1
  },
  {
   "id": "VAS-05",
@@ -2907,7 +7446,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "the patterns are recognised by eye; the video defines none of them as a rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "VAS-06",
@@ -2921,7 +7461,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "the breakout leg is VAS-01's range break and retest; the in-range leg waits for an unspecified 'bullish signal'",
-  "duplicateOf": "VAS-01"
+  "duplicateOf": "VAS-01",
+  "batch": 1
  },
  {
   "id": "TDL-01",
@@ -2939,7 +7480,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "incomplete",
   "reason": "the entry is clear but no stop or target is given (he says he will not teach the stop and target in this video)",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "TDL-02",
@@ -2953,7 +7495,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "incomplete",
   "reason": "no stop or target is given; a long-term daily swing method",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "TWP-02",
@@ -2967,7 +7510,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "his support-zone and trend-line-break gold strategy is already on the desk as TP-02",
-  "duplicateOf": "TP-02"
+  "duplicateOf": "TP-02",
+  "batch": 1
  },
  {
   "id": "TWP-03",
@@ -2989,7 +7533,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "his New York 15-minute ORB is already on the desk as TP-04 / TP-05",
-  "duplicateOf": "TP-04"
+  "duplicateOf": "TP-04",
+  "batch": 1
  },
  {
   "id": "TWP-04",
@@ -3003,7 +7548,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "the micro range is TP-04's ORB; the macro range is drawn by eye",
-  "duplicateOf": "TP-04"
+  "duplicateOf": "TP-04",
+  "batch": 1
  },
  {
   "id": "TWP-05",
@@ -3017,7 +7563,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "blocked",
   "reason": "needs US dollar index minutes, which the desk does not record",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "TNK-02",
@@ -3031,7 +7578,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "general advice; no entry or exit rule is stated",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "TNK-03",
@@ -3045,7 +7593,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "blocked",
   "reason": "the video has no captions; reading it needs an audio transcription, which needs the owner's OK",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "TOR-01",
@@ -3059,7 +7608,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "incomplete",
   "reason": "no timeframe is given (her example runs for weeks) and the exit line is drawn by eye as the move develops",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "TOR-02",
@@ -3073,7 +7623,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "a way to draw lines; no entry, stop or exit rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "DOY-02",
@@ -3087,7 +7638,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "the zones are drawn by eye; the structure-break entry is DOY-01's",
-  "duplicateOf": "DOY-01"
+  "duplicateOf": "DOY-01",
+  "batch": 1
  },
  {
   "id": "TNU-05",
@@ -3101,7 +7653,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "incomplete",
   "reason": "the zone is chosen by eye ('areas where there's been big moves') and the direction at a zone is not given",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "TNU-06",
@@ -3115,7 +7668,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "no rule says which trend line, where the stop goes or where to exit",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "SBT-02",
@@ -3129,7 +7683,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "a framework for picking markets and days; no entry, stop or target rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "ARA-02",
@@ -3143,7 +7698,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "an older version of the same model; the newer 71% version is coded",
-  "duplicateOf": "ARA-01"
+  "duplicateOf": "ARA-01",
+  "batch": 1
  },
  {
   "id": "SFX-01",
@@ -3157,7 +7713,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "incomplete",
   "reason": "no stop or target is given in the interview",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "WAQ-01",
@@ -3175,7 +7732,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "a reading framework; entries, stops and targets are discretionary",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "BIK-01",
@@ -3189,7 +7747,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "blocked",
   "reason": "needs order-flow absorption, which the desk does not record; the VWAP plan repeats BO-01",
-  "duplicateOf": "BO-01"
+  "duplicateOf": "BO-01",
+  "batch": 1
  },
  {
   "id": "PFT-01",
@@ -3203,7 +7762,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "incomplete",
   "reason": "the structure setups are not given and the levels belong to the Nasdaq's price ladder",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "TTR-01",
@@ -3217,7 +7777,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "the Silver Bullet already trades on the desk (CP-28 on gold, YT-04)",
-  "duplicateOf": "CP-28"
+  "duplicateOf": "CP-28",
+  "batch": 1
  },
  {
   "id": "ICT-01",
@@ -3231,7 +7792,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "a chart drill; no rule is stated",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "SMR-01",
@@ -3245,7 +7807,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "the same sweep, break and retracement model as ARA-01",
-  "duplicateOf": "ARA-01"
+  "duplicateOf": "ARA-01",
+  "batch": 1
  },
  {
   "id": "PHO-01",
@@ -3259,7 +7822,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "a framework; no complete entry and exit rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "PHO-02",
@@ -3273,7 +7837,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "the zones are chosen and refined by eye",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "KOR-01",
@@ -3287,7 +7852,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "duplicate",
   "reason": "the value-area edge entry and far-side target are PAV-01's",
-  "duplicateOf": "PAV-01"
+  "duplicateOf": "PAV-01",
+  "batch": 1
  },
  {
   "id": "CRO-01",
@@ -3301,7 +7867,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "the zones and lines are drawn by eye; no target rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "VAN-01",
@@ -3315,7 +7882,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "a webinar; no complete rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "PEP-01",
@@ -3329,7 +7897,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "a general webinar; no rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "EIG-01",
@@ -3343,7 +7912,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "market commentary; no entry rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "SIS-01",
@@ -3365,7 +7935,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "incomplete",
   "reason": "the levels are mechanical, but which level is traded and in which direction comes from his 'pending movement' and stop-hunting reading, not a rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "RAJ-01",
@@ -3383,7 +7954,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "entries and stops are chosen on the chart; no target rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "FXS-02",
@@ -3397,7 +7969,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "the zones are drawn by eye",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "VIN-01",
@@ -3411,7 +7984,8 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "incomplete",
   "reason": "the stop and target come from 'previous data' per asset; the examples are daily stock charts",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
  },
  {
   "id": "MEN-01",
@@ -3425,7 +7999,683 @@ export const GV_NOT: GvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "a framework; no complete rule",
-  "duplicateOf": null
+  "duplicateOf": null,
+  "batch": 1
+ },
+ {
+  "id": "CSP-01",
+  "name": "1-minute FVG through the 9:30 five-minute candle, a retest into the gap and an engulfing candle, 3R",
+  "channel": "Casper Trading (Jesse Rogers)",
+  "videos": [
+   {
+    "v": "WEhmadJArQo",
+    "title": "The Best FVG Trading Strategy (That Actually Works)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the same rules already trade on gold as JR-05 (9:30-9:35 range, 1-minute FVG pullback and engulfing, 3R)",
+  "duplicateOf": "JR-05",
+  "batch": 2
+ },
+ {
+  "id": "CSP-02",
+  "name": "5-minute FVG through the 9:30-9:45 candle, a limit at the gap, stop under its first candle, 2R",
+  "channel": "Casper Trading (Jesse Rogers)",
+  "videos": [
+   {
+    "v": "WEhmadJArQo",
+    "title": "The Best FVG Trading Strategy (That Actually Works)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the same rules already trade on gold as JR-01 (the First Candle Rule)",
+  "duplicateOf": "JR-01",
+  "batch": 2
+ },
+ {
+  "id": "TMA-02",
+  "name": "The 15-minute opening range and its fix",
+  "channel": "The Moving Average",
+  "videos": [
+   {
+    "v": "jlShztsY3oA",
+    "title": "15-Min ORB Strategy: Why Most Traders Lose (And How to Fix It)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the New York 15-minute opening range trades on gold as TP-04",
+  "duplicateOf": "TP-04",
+  "batch": 2
+ },
+ {
+  "id": "RGH-01",
+  "name": "The opening range breakout and how to fix it",
+  "channel": "Raghee Horner",
+  "videos": [
+   {
+    "v": "T06ayy3-zs8",
+    "title": "Why Most Traders Fail The ORB Trading Strategy (And How To Fix It)"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "TLB-02",
+  "name": "A Heikin Ashi strategy",
+  "channel": "TradingLab",
+  "videos": [
+   {
+    "v": "2G78zkuQSc0",
+    "title": "The Heikin Ashi Trading Strategy (Simple & Effective)"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop or target is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "MST-01",
+  "name": "London and New York session strategy",
+  "channel": "MS Trading",
+  "videos": [
+   {
+    "v": "oljg7vh22u4",
+    "title": "High Accuracy Strategy  | London and New York Session Strategy Explained"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the Asian-range sweep at the London open trades on gold as PT-03",
+  "duplicateOf": "PT-03",
+  "batch": 2
+ },
+ {
+  "id": "JDB-01",
+  "name": "A 1-minute opening scalp",
+  "channel": "Jdub Trades",
+  "videos": [
+   {
+    "v": "bITIVwysCzM",
+    "title": "This 1 Minute Scalping Strategy Works Everyday (Stupid Simple and Proven)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the New York opening-range scalp trades on gold as TP-04",
+  "duplicateOf": "TP-04",
+  "batch": 2
+ },
+ {
+  "id": "TDN-03",
+  "name": "Three EMA strategies",
+  "channel": "Trader DNA",
+  "videos": [
+   {
+    "v": "etCWLTLa6wA",
+    "title": "🔴 3 EMA Strategies That NEVER LOSE — EVER!"
+   }
+  ],
+  "status": "concept",
+  "reason": "an overview of EMA uses with no complete rule set",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "TPM-01",
+  "name": "Four MACD strategies",
+  "channel": "Trade Prime",
+  "videos": [
+   {
+    "v": "qShed6dyrQY",
+    "title": "MACD Indicator Explained: 4 Advanced Strategies"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no target is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "SDT-01",
+  "name": "Gautam Jha's gold strategy, backtested",
+  "channel": "Trading With Sidhant",
+  "videos": [
+   {
+    "v": "UdGXYHp1nYA",
+    "title": "I Backtested Gautam Jha's Gold Strategy | Honest Review"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the same gold method trades on the desk as BO-02",
+  "duplicateOf": "BO-02",
+  "batch": 2
+ },
+ {
+  "id": "KRF-01",
+  "name": "The easiest scalping strategy",
+  "channel": "Kristina Forex",
+  "videos": [
+   {
+    "v": "8KBGqFwqWqc",
+    "title": "The Easiest Forex Scalping Strategy I Use Daily"
+   }
+  ],
+  "status": "concept",
+  "reason": "a general approach with no fixed stop or target",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "KTT-01",
+  "name": "Gold RSI + MACD + EMA",
+  "channel": "Katie Tutorials",
+  "videos": [
+   {
+    "v": "AoO5zhfJIHc",
+    "title": "My Gold Trading Strategy for Beginners: RSI + MACD + EMA"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop or target is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "RSP-01",
+  "name": "Gold 5-minute scalp: EMA 50 side, RSI (8) back across 50, a MACD (8, 17, 5) cross, a swing stop",
+  "channel": "RSI Pro",
+  "videos": [
+   {
+    "v": "6ob-XA-fcR0",
+    "title": "💎XAUUSD Scalping Strategy: RSI + MACD for 1 & 5 Minute Charts"
+   }
+  ],
+  "status": "blocked",
+  "reason": "ambiguous target: the next resistance area or a fixed 1:1.5 or 1:2, with no default in the examples",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "LKS-01",
+  "name": "The 5-rule SMC strategy",
+  "channel": "Lewis Kelly",
+  "videos": [
+   {
+    "v": "v4qwe618tuw",
+    "title": "Copy This 5 Rule SMC Trading Strategy (Backtested Results)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the Asian-high sweep, the 1-minute shift and the 5-minute FVG / order-block entry are MH-03's model on gold; his entry zone is picked among an order block, an FVG or an inverse FVG",
+  "duplicateOf": "MH-03",
+  "batch": 2
+ },
+ {
+  "id": "TWV-01",
+  "name": "A SuperTrend strategy",
+  "channel": "Trading With Vivek",
+  "videos": [
+   {
+    "v": "dAH1mcmRUwM",
+    "title": "Huge Profit With SuperTrend Indicator Strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop or target is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "ILS-01",
+  "name": "Trading with the Asian session range",
+  "channel": "Iliya Sivkov",
+  "videos": [
+   {
+    "v": "fIAPfomosUs",
+    "title": "How to Improve your Trading Strategy by using the Asian Session Range | FOREX"
+   }
+  ],
+  "status": "concept",
+  "reason": "a framework: the entries come from areas of value (supply and demand, trend lines) drawn by eye",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "NJT-01",
+  "name": "Double-confirmation EMA strategy (Hindi)",
+  "channel": "Neeraj Joshi Talks",
+  "videos": [
+   {
+    "v": "S2WqgXnhb1g",
+    "title": "Double Confirmation EMA Trading Strategy | EMA Strategy For Every Trader | Trading Strategies"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no target is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "DHN-02",
+  "name": "Dual Supertrend alignment scalping (Hindi)",
+  "channel": "Dhan",
+  "videos": [
+   {
+    "v": "9_XF1CkOnPk",
+    "title": "Dual Supertrend Alignment Scalping Trading Strategy (Dhan Power Scalper Setup)"
+   }
+  ],
+  "status": "blocked",
+  "reason": "its exits are 10% of an Indian index option's premium, with no rule for the underlying",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "MSC-01",
+  "name": "EMA 9 / 21 + VWAP on gold, 1 vs 5 minutes",
+  "channel": "Modern Scalping",
+  "videos": [
+   {
+    "v": "s3J6vs22hH8",
+    "title": "1-Minute or 5-Minute Scalping? I Tested Both EMA 9/21 + VWAP on Gold to Find Out!"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "'our predefined risk and target' is never given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "TWF-01",
+  "name": "Fibonacci + session strategy for XAUUSD (Hindi)",
+  "channel": "Trading World Fx",
+  "videos": [
+   {
+    "v": "1NNNuwwzYpA",
+    "title": "BEST FIBONACCI + SESSION STRATEGY FOR XAUUSD / HIGH ACCURACY ENTRY STRATEGY"
+   }
+  ],
+  "status": "blocked",
+  "reason": "the Fibonacci levels are shown only on screen and no stop is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "HPT-01",
+  "name": "EMA 8 / 20 / 50 'structure flow' on gold",
+  "channel": "The High Probability Trading",
+  "videos": [
+   {
+    "v": "KwURWXmyBkM",
+    "title": "XAUUSD EMA Strategy Explained | Best Gold Scalping Setup for Beginners"
+   }
+  ],
+  "status": "blocked",
+  "reason": "ambiguous: the confirmation can be any of four candle patterns, three exit styles are offered and no timeframe is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "BGH-01",
+  "name": "The market-shift entry model",
+  "channel": "Brad Goh (The Trading Geek)",
+  "videos": [
+   {
+    "v": "AZXmHorgbz8",
+    "title": "I Finally Revealed My Most Effective Scalping Strategy (For FREE)"
+   }
+  ],
+  "status": "concept",
+  "reason": "the 15-minute zones are drawn by eye and setups are graded A+ / B / C by judgement",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "SKM-02",
+  "name": "Two Bollinger Bands for reversals and breakouts",
+  "channel": "Straight Kim",
+  "videos": [
+   {
+    "v": "-FCNwoQ_ARs",
+    "title": "The Only 2 Indicators I've Used For 10 Years - Nothing Else(Full Strategy)"
+   }
+  ],
+  "status": "concept",
+  "reason": "whether a band touch is a reversal or a breakout is read from support and resistance zones by eye",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "VBV-01",
+  "name": "The inside bar strategy",
+  "channel": "Vibhor Varshney",
+  "videos": [
+   {
+    "v": "F9rF3s6ySVY",
+    "title": "Inside Bar candle Strategy | Intraday & Positional Trading strategy | inside bar free screener"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the entry is given (a close beyond the mother candle in its colour) but no stop or target",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "DTR-03",
+  "name": "Stochastic pullback with the 200 EMA, a swing stop, 2R",
+  "channel": "Data Trader",
+  "videos": [
+   {
+    "v": "vLbLZWi_Ypc",
+    "title": "BEST Stochastic Indicator Strategy for Daytrading Forex & Stocks (Easy Pullback Strategy)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the same 200 EMA side and Stochastic turn out of oversold with a 2R target as UKS-01 (batch 1); only the stop differs",
+  "duplicateOf": "UKS-01",
+  "batch": 2
+ },
+ {
+  "id": "TFM-01",
+  "name": "9 and 50 EMA scalping (Hindi)",
+  "channel": "The Trading Femme",
+  "videos": [
+   {
+    "v": "Bb7qP1LycT4",
+    "title": "Advance Scalping Using EMA | 9 & 50 EMA Strategy Explained"
+   }
+  ],
+  "status": "blocked",
+  "reason": "the target is the next demand or supply zone, drawn by eye",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "DHN-03",
+  "name": "Gold intraday momentum with Ichimoku and CCI (Hindi)",
+  "channel": "Commodities by Dhan",
+  "videos": [
+   {
+    "v": "bAMlaZC5-TY",
+    "title": "Gold Intraday Momentum Strategy Using Ichimoku & CCI"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop is given; profits are booked in parts at discretion",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "DTR-05",
+  "name": "ATR breakout timing",
+  "channel": "Data Trader",
+  "videos": [
+   {
+    "v": "Qy_5SVuHmYI",
+    "title": "Best ATR Strategy for Day trading Forex (ATR indicator Tutorial)"
+   }
+  ],
+  "status": "concept",
+  "reason": "the low-ATR level is read by eye and the entry is left to another indicator",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "TSM-02",
+  "name": "ADX / DMI with OBV",
+  "channel": "The Secret Mindset",
+  "videos": [
+   {
+    "v": "4rn1vw3kGuU",
+    "title": "ADX DMI Day Trading Strategy | How To Use The ADX Indicator"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop is given",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "HTT-01",
+  "name": "The 9 EMA intraday strategy",
+  "channel": "HowToTrade",
+  "videos": [
+   {
+    "v": "PdJ5X0exfdU",
+    "title": "Learn The 9 EMA Intraday Trading Strategy In Under 10 Minutes! (Live Examples!)"
+   }
+  ],
+  "status": "blocked",
+  "reason": "ambiguous exits: a fixed 1:1 or 1:3, or a close back across the EMA, with no default",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "HTT-02",
+  "name": "The 9-20 EMA crossover",
+  "channel": "HowToTrade",
+  "videos": [
+   {
+    "v": "6dpiGLN4Ovc",
+    "title": "Learn The 9-20 EMA Crossover Intraday Trading Strategy In 11 Minutes (Live Examples!)"
+   }
+  ],
+  "status": "blocked",
+  "reason": "'the exit rules are up to the trader'",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "ETT-01",
+  "name": "Keltner Channel reversal (Hindi / Urdu)",
+  "channel": "Easy Trading Tips",
+  "videos": [
+   {
+    "v": "Ks15mZQYWuk",
+    "title": "Keltner Channel Strategy Hindi/Urdu | How to Trade Keltner Channel | Best Keltner Channel Indicator"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop is given (the target is 1:2, or 1:1.5)",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "SCF-02",
+  "name": "5-minute first candle scalping",
+  "channel": "Scarface Trades",
+  "videos": [
+   {
+    "v": "FEmD-hK1-yU",
+    "title": "My Simple 5 Minute \"First Candle\" Scalping Strategy (Backtested 1000 Times)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the same 9:30 box, 1-minute close and retest as SCF-01; its retest candle patterns are used there",
+  "duplicateOf": "SCF-01",
+  "batch": 2
+ },
+ {
+  "id": "FST-02",
+  "name": "The Stochastic strategy",
+  "channel": "ForexSignals TV",
+  "videos": [
+   {
+    "v": "RbPqjBpmYac",
+    "title": "My SUPER SIMPLE Stochastic Indicator Forex Strategy! (Full Strategy Guide)"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "several uses of the Stochastic; no stop or target",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "AOK-01",
+  "name": "Keltner Channels + RSI reversal (Hindi)",
+  "channel": "Angel One",
+  "videos": [
+   {
+    "v": "ixH00MEhoJ4",
+    "title": "Reversal Trading Strategy Special || Keltner Channels Indicator + RSI Indicator"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no target, and the stop is not placed",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "TNT-01",
+  "name": "Keltner + Stochastic combination",
+  "channel": "TonnyTrades",
+  "videos": [
+   {
+    "v": "IWgOfwSUH2o",
+    "title": "This Keltner + Stochastic Combo Could Change the Way You Trade FOREVER!"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop or target",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "MSC-02",
+  "name": "1-minute EMA 9 / 21 with two CCIs",
+  "channel": "Modern Scalping",
+  "videos": [
+   {
+    "v": "NMmPO7E3bDc",
+    "title": "1-Minute Scalping Strategy That Prints Money (EMA 9/21 VS CCI Setup)"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop or target",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "BMF-01",
+  "name": "Gold 1-hour 200 EMA and retest entry (Hindi)",
+  "channel": "Bullish Master FX",
+  "videos": [
+   {
+    "v": "gqtCE7KG8CA",
+    "title": "Gold 1 Hour Timeframe Strategy 🔥 XAUUSD Trading Strategy | 200 EMA + Retest Entry"
+   }
+  ],
+  "status": "blocked",
+  "reason": "the sideways range and the target (the next resistance) are read by eye",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "TTG-01",
+  "name": "The 5 EMA strategy, modified (Hindi)",
+  "channel": "The Trading Guy",
+  "videos": [
+   {
+    "v": "Om-Y2vDskJ4",
+    "title": "5 EMA Strategy Modified & It's Better than Original (Seriously)"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the stop is not given and two targets are offered (the far Bollinger band or 1:2)",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "RBK-01",
+  "name": "Donchian Channel scalping robot",
+  "channel": "René Balke - Fx Bot Trading",
+  "videos": [
+   {
+    "v": "WodHEy7zuCk",
+    "title": "Donchian Channel Scalping Strategy Explained (+ Backtest)"
+   }
+  ],
+  "status": "blocked",
+  "reason": "an expert advisor whose take-profit, stop and trailing values are optimisation inputs in points on another pair",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "JFX-01",
+  "name": "Backtesting gold with an SMC day-trading strategy",
+  "channel": "JeaFx",
+  "videos": [
+   {
+    "v": "UGkR7_tq9ZA",
+    "title": "Backtesting Gold with my Day Trading Strategy (SMC)"
+   }
+  ],
+  "status": "concept",
+  "reason": "trade-by-trade commentary; zones, targets and stops are chosen by judgement",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "AFM-01",
+  "name": "Three scalping strategies (an EMA 25 / 50 / 100 trend zone, structure zones, a trend-line trap)",
+  "channel": "Asia Forex Mentor",
+  "videos": [
+   {
+    "v": "uOWLL9TxvZE",
+    "title": "3 Scalping Strategies That Work Every Day (Backtested & Proven)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "the first (an EMA stack pullback, stop under the 50, 1.5R) is TLB-01's rules with 25 / 50 / 100 EMAs and two stop choices; the other two draw their zones by eye",
+  "duplicateOf": "TLB-01",
+  "batch": 2
+ },
+ {
+  "id": "EXT-01",
+  "name": "CCI + EMA 20 / 50",
+  "channel": "exTRADING",
+  "videos": [
+   {
+    "v": "UK7xioIPpS4",
+    "title": "The MOST Profitable CCI + EMA trading strategy for Scalping, Day trade and Swing trade"
+   }
+  ],
+  "status": "blocked",
+  "reason": "ambiguous: two stops (a few pips past the entry candle, or the previous swing) and two targets (at least 2R, or the previous swing)",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "JIK-01",
+  "name": "1-hour Chikou span breakout with a 5-minute entry",
+  "channel": "Japanese Ichimoku Trader Kei",
+  "videos": [
+   {
+    "v": "CA7OXjZvp2c",
+    "title": "The \"Sniper\" Ichimoku Strategy: 1-Hour Chiko span breakout + 5-Minute Entry"
+   }
+  ],
+  "status": "concept",
+  "reason": "the 5-minute entry is read from candle patterns by judgement; no fixed stop or target",
+  "duplicateOf": null,
+  "batch": 2
+ },
+ {
+  "id": "QTC-01",
+  "name": "Dual CCI (110 / 5) with an ATR stop",
+  "channel": "Quant Tactics",
+  "videos": [
+   {
+    "v": "MaDNoHplj2U",
+    "title": "I Backtested The Best CCI Indicator Strategy (Full Tutorial)"
+   }
+  ],
+  "status": "blocked",
+  "reason": "the ATR stop's period and multiplier are optimised values shown only on screen (tested on a crypto pair)",
+  "duplicateOf": null,
+  "batch": 2
  }
 ];
 export const GV_CHANNELS: GvChannel[] = [

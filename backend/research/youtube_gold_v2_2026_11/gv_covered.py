@@ -83,6 +83,15 @@ def build() -> dict:
             add(v, "youtube_v2", "selected")
         for f in (V2 / "cards").glob("*.txt"):
             add(f.stem, "youtube_v2", "analyzed")
+    for d in sorted(R.iterdir()):                      # every study's picks and cards (studies added after this file too)
+        if not d.is_dir() or d.name in ("youtube_shortlist_2026_11",):
+            continue
+        for v in _tsv_ids(d / "catalogue", "picks*.tsv") + _tsv_ids(d / "catalogue" / "selection", "picks*.tsv"):
+            add(v, d.name, "selected")
+        for f in (d / "cards").glob("*.txt") if (d / "cards").exists() else []:
+            add(f.stem, d.name, "analyzed")
+    for v in _first_strings(HERE / "gv_spec.py", "VIDEOS"):
+        add(v, "youtube_gold_v2", "analyzed")
     for study in ("web_sources_2026_11", "premium_intraday_2026_11", "world_market_info"):
         for f in (R / study).rglob("*"):
             if f.is_file() and f.suffix in (".py", ".json", ".md", ".tsv", ".txt", ".mjs"):

@@ -82,6 +82,9 @@ YCI2_START_DATE = min(datetime.fromtimestamp(YCI2_START_T, IST).date(), datetime
 # like the other channel books; nothing before it is back-filled.
 YCG2_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YCG2_START", "2026-12-01T04:00:00+00:00")).timestamp())
 YCG2_START_DATE = min(datetime.fromtimestamp(YCG2_START_T, IST).date(), datetime.fromtimestamp(YCG2_START_T, timezone.utc).date())
+# Gold Version 2, batch 2 (catalog.YCG2B_IDS: YouTube searches of 2 Dec 2026) starts later, also flat.
+YCG2B_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YCG2B_START", "2026-12-03T17:00:00+00:00")).timestamp())
+YCG2B_START_DATE = min(datetime.fromtimestamp(YCG2B_START_T, IST).date(), datetime.fromtimestamp(YCG2B_START_T, timezone.utc).date())
 # Version 2 (catalog.YC6_STRATEGIES; backend/research/youtube_v2_2026_11): the owner's 100-channel Indian list,
 # flat until this minute, then every book trades forward on real data (no backtests, the owner's instruction).
 YC6_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC6_START", "2026-12-02T03:30:00+00:00")).timestamp())

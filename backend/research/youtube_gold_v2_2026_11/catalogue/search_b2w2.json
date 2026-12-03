@@ -1,0 +1,5540 @@
+{
+ "built": "2026-12-02T16:10:54.262Z",
+ "queries": [
+  "XAUUSD 3 EMA scalping strategy",
+  "gold stochastic strategy",
+  "XAUUSD ATR stop loss strategy",
+  "gold ichimoku strategy",
+  "XAUUSD donchian channel breakout",
+  "gold keltner channel strategy",
+  "XAUUSD parabolic SAR strategy",
+  "gold CCI strategy",
+  "XAUUSD ADX strategy",
+  "gold williams percent range strategy",
+  "XAUUSD double top double bottom strategy",
+  "gold first candle strategy",
+  "XAUUSD 9 EMA 21 EMA scalping",
+  "gold 200 EMA strategy",
+  "XAUUSD support resistance breakout rules",
+  "gold liquidity sweep strategy rules",
+  "XAUUSD monday gap strategy",
+  "gold fibonacci retracement strategy",
+  "gold trading strategy telugu",
+  "gold trading strategy tamil",
+  "XAUUSD tradingview strategy backtest",
+  "gold range trading strategy",
+  "XAUUSD momentum strategy intraday",
+  "gold hammer candle strategy",
+  "XAUUSD SMC strategy simple"
+ ],
+ "n": 30,
+ "hits": [
+  {
+   "id": "2G78zkuQSc0",
+   "title": "The Heikin Ashi Trading Strategy (Simple & Effective)",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 6,
+   "views": 1023087,
+   "queries": [
+    "gold stochastic strategy",
+    "gold ichimoku strategy",
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "bAMlaZC5-TY",
+   "title": "Gold Intraday Momentum Strategy Using Ichimoku & CCI",
+   "channel": "Commodities by Dhan",
+   "channelId": "UCrcRyyblnDiI4YBDcigQMEg",
+   "minutes": 10,
+   "views": 9802,
+   "queries": [
+    "gold ichimoku strategy",
+    "gold CCI strategy",
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "990oOC-bHxA",
+   "title": "Every Candlestick Tells a Story... Here's how to read them like a pro",
+   "channel": "JeaFx",
+   "channelId": "UC1Jp-8YnEz3pjPkhCC555gA",
+   "minutes": 28,
+   "views": 3065470,
+   "queries": [
+    "gold first candle strategy",
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "rIHcv2fdom8",
+   "title": "Inside Candle Strategy for Trading in Stock Market by Power of Stocks Subasish Pani",
+   "channel": "Pushkar Raj Thakur: Stock Market Educator 📈",
+   "channelId": "UCEAAzv2OBqxsSczKJ2QZyGQ",
+   "minutes": 14,
+   "views": 1344467,
+   "queries": [
+    "gold first candle strategy",
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "etCWLTLa6wA",
+   "title": "🔴 3 EMA Strategies That NEVER LOSE — EVER!",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 25,
+   "views": 785635,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy",
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "q5SYM2zIw-k",
+   "title": "Learn My Best Gold Trading Strategy in 8 Minutes (Perfect for Beginners)",
+   "channel": "Umar Punjabi",
+   "channelId": "UCJsptLfnA0JQUU8Hs0Qqakw",
+   "minutes": 8,
+   "views": 736841,
+   "queries": [
+    "gold range trading strategy",
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "v4qwe618tuw",
+   "title": "Copy This 5 Rule SMC Trading Strategy (Backtested Results)",
+   "channel": "Lewis Kelly",
+   "channelId": "UCRqber9SjCK7TtX_PqV87Pg",
+   "minutes": 27,
+   "views": 614196,
+   "queries": [
+    "XAUUSD tradingview strategy backtest",
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "Qy_5SVuHmYI",
+   "title": "Best ATR Strategy for Day trading Forex (ATR indicator Tutorial)",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 10,
+   "views": 473518,
+   "queries": [
+    "XAUUSD ATR stop loss strategy",
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "PdJ5X0exfdU",
+   "title": "Learn The 9 EMA Intraday Trading Strategy In Under 10 Minutes! (Live Examples!)",
+   "channel": "HowToTrade",
+   "channelId": "UC3ekhyL7yagCZZ3QDxgZywg",
+   "minutes": 10,
+   "views": 296977,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping",
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "8KBGqFwqWqc",
+   "title": "The Easiest Forex Scalping Strategy I Use Daily",
+   "channel": "Kristina Forex",
+   "channelId": "UCYF69q413eR8YsSuuIInPkA",
+   "minutes": 11,
+   "views": 276186,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy",
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "6dpiGLN4Ovc",
+   "title": "Learn The 9-20 EMA Crossover Intraday Trading Strategy In 11 Minutes (Live Examples!)",
+   "channel": "HowToTrade",
+   "channelId": "UC3ekhyL7yagCZZ3QDxgZywg",
+   "minutes": 11,
+   "views": 195707,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping",
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "IWgOfwSUH2o",
+   "title": "This Keltner + Stochastic Combo Could Change the Way You Trade FOREVER!",
+   "channel": "TonnyTrades",
+   "channelId": "UCs8dL2gkd3AzFuDb8sKlBkw",
+   "minutes": 6,
+   "views": 123420,
+   "queries": [
+    "gold stochastic strategy",
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "UGkR7_tq9ZA",
+   "title": "Backtesting Gold with my Day Trading Strategy (SMC)",
+   "channel": "JeaFx",
+   "channelId": "UC1Jp-8YnEz3pjPkhCC555gA",
+   "minutes": 14,
+   "views": 86464,
+   "queries": [
+    "XAUUSD tradingview strategy backtest",
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "Yinhff6uLyw",
+   "title": "Stupid Simple Gold Trading Strategy That Works Everyday!",
+   "channel": "Faiz SMC",
+   "channelId": "UC9N9JnSg9aL2w4D0kITQcaw",
+   "minutes": 14,
+   "views": 68280,
+   "queries": [
+    "gold range trading strategy",
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "b3QPY08kxOc",
+   "title": "I Tried This EMA Trading Strategy for 30 Days (Results)",
+   "channel": "Trading Data",
+   "channelId": "UCV9hkwgSFkAwS4hN_0oxinA",
+   "minutes": 10,
+   "views": 48615,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping",
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "8qJSWxJhUtw",
+   "title": "XAUUSD Strategy That Actually Works!",
+   "channel": "Tamil Traders Academy",
+   "channelId": "UCA6x8qx5r_DE14CEK7gsdlg",
+   "minutes": 30,
+   "views": 10521,
+   "queries": [
+    "gold trading strategy tamil",
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "tW13N4Hll88",
+   "title": "The ONLY Candlestick Pattern Guide You'll EVER NEED",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 12,
+   "views": 7657690,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "aRlWle9smww",
+   "title": "Ultimate Chart Patterns Trading Course (EXPERT INSTANTLY)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 38,
+   "views": 6596504,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "BfopLn_IoFM",
+   "title": "ULTIMATE Candlestick Patterns Trading Guide *EXPERT INSTANTLY*",
+   "channel": "Brad Goh (The Trading Geek)",
+   "channelId": "UC2I5dxN4qhaV1dw55u31JWw",
+   "minutes": 38,
+   "views": 3041965,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "8-x2S8owxYQ",
+   "title": "How to Master Support & Resistance Levels (All You Need to Know)",
+   "channel": "Brad Goh (The Trading Geek)",
+   "channelId": "UC2I5dxN4qhaV1dw55u31JWw",
+   "minutes": 11,
+   "views": 2608109,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "bITIVwysCzM",
+   "title": "This 1 Minute Scalping Strategy Works Everyday (Stupid Simple and Proven)",
+   "channel": "Jdub Trades",
+   "channelId": "UCp90hB8_sqLcEEXVgiUCbcw",
+   "minutes": 15,
+   "views": 2084028,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "mRuohN6NzBA",
+   "title": "MASTER Smart Money Concepts in 49 Minutes (Complete SMC Course)",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 49,
+   "views": 1621364,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "6GNfCpyPawo",
+   "title": "Smart Money Concept Full Course For FREE! | SMC Trading Strategy",
+   "channel": "Neeraj joshi",
+   "channelId": "UCfYHvYyFICHwHVO9lHwmiig",
+   "minutes": 33,
+   "views": 1255758,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "fUKhwqOIggo",
+   "title": "How Pro Trader Draw & Find Level On Chart - Trading Basics",
+   "channel": "Stock Learners",
+   "channelId": "UCg3LNMpW2sgZc3nthsbsfzQ",
+   "minutes": 21,
+   "views": 1130128,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "CuWzDo72-Rk",
+   "title": "🔴 CCI Indicator Strategy for Winning Trades | Better than RSI..?",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 11,
+   "views": 1075613,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "FsrKOqRlXMo",
+   "title": "Master The ATR Indicator (Most Useful Indicator On The PLANET!)",
+   "channel": "The Trading Channel (The Trading Channel)",
+   "channelId": "UCGL9ubdGcvZh_dvSV2z1hoQ",
+   "minutes": 23,
+   "views": 1049959,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "hFtq1SDoiEE",
+   "title": "Parabolic SAR Strategy - Secret Revealed | Trade with Javier #expertoption #eobroker",
+   "channel": " Irwin Javier Trading",
+   "channelId": "UCjZz4u0Ep3TARyR1bN1jsnQ",
+   "minutes": 5,
+   "views": 1023342,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "cfOITddizSc",
+   "title": "Fibonacci Retracement Trading For Beginners (Go Pro FAST!)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 9,
+   "views": 1008345,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "wEwvE6Ditms",
+   "title": "Chart Pattern Analysis FREE COURSE Part 1 | Double Top | Double Bottom | Head and Shoulder Pattern",
+   "channel": "Neeraj joshi",
+   "channelId": "UCfYHvYyFICHwHVO9lHwmiig",
+   "minutes": 52,
+   "views": 914326,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "WbMnfiknBoc",
+   "title": "The BEST Guide to CHART PATTERNS Price Action",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 9,
+   "views": 888206,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "bAV8_Of7nLU",
+   "title": "Easy Trading Strategy for Beginners in 2025 – Perfect for Students & Job Holders (Proven Results)",
+   "channel": "Umar Punjabi",
+   "channelId": "UCJsptLfnA0JQUU8Hs0Qqakw",
+   "minutes": 17,
+   "views": 863590,
+   "queries": [
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "THKFlE3119E",
+   "title": "Stochastic Indicator Secrets: Trading Strategies To Profit In Bull & Bear Markets",
+   "channel": "Rayner Teo",
+   "channelId": "UCFSn-h8wTnhpKJMteN76Abg",
+   "minutes": 11,
+   "views": 856164,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "z_D7hYoGILw",
+   "title": "How to BACKTEST on Trading View?",
+   "channel": "Booming Bulls",
+   "channelId": "UC2sIhf108S02F0Qlb2a88eQ",
+   "minutes": 19,
+   "views": 829769,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "AlsXNhTm4AA",
+   "title": "The 1-Minute Fibonacci Scalping Strategy (That Actually Works)",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 7,
+   "views": 819227,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "OwvElpGjLKI",
+   "title": "How to Backtest a Trading Strategy on Tradingview",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 8,
+   "views": 757792,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "bKPs2aOsvsk",
+   "title": "EASY Scalping Strategy For Day Trading (High Win Rate Strategy)",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 5,
+   "views": 713713,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "jbKaGpqEMoo",
+   "title": "BEST William's Fractal Indicator Strategy for Daytrading Stocks & Forex",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 9,
+   "views": 682086,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "7KedELXv68I",
+   "title": "Support & Resistance Trading Strategy Was Hard, Until I Understood This",
+   "channel": "fxalexg ",
+   "channelId": "UCgPeeHdxYRal0HTNeAkjqLg",
+   "minutes": 22,
+   "views": 679180,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "vLbLZWi_Ypc",
+   "title": "BEST Stochastic Indicator Strategy for Daytrading Forex & Stocks (Easy Pullback Strategy)",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 9,
+   "views": 655214,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "cnHZIxHFtXo",
+   "title": "🔴 The Only \"ICHIMOKU CLOUD\" Day Trading Strategy You Will Ever Need (FULL TUTORIAL)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 14,
+   "views": 611864,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "KE_SAzserLE",
+   "title": "Complete Ichimoku Cloud Trading Strategy - Simply Explained",
+   "channel": "Trade Pro",
+   "channelId": "UCrXjzUN6EtlyhaaAerbPfkQ",
+   "minutes": 16,
+   "views": 601468,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "R1cKTKV6-gc",
+   "title": "🔴 The \"RSI-MACD-STOCHASTIC\" PRICE ACTION SECRET That No One Will Tell You...(BEGINNER TO EXPERT)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 11,
+   "views": 576559,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "C0_eCrhQkDg",
+   "title": "Master Support & Resistance Levels (ALL YOU NEED TO KNOW)",
+   "channel": "Price Lesson हिंदी",
+   "channelId": "UCdNc-81q_LeJ0ErrAOYEELQ",
+   "minutes": 13,
+   "views": 549150,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "FPxX4znCK_o",
+   "title": "🔴 The Easiest 3 EMA Technique (High WinRate SCALPING Strategy)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 9,
+   "views": 539906,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "RjR2kTErlq4",
+   "title": "Smart Money Concepts: How I Combine Liquidity Sweeps, FVGs & Order Blocks (Full Strategy)",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 13,
+   "views": 523844,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "AZXmHorgbz8",
+   "title": "I Finally Revealed My Most Effective Scalping Strategy (For FREE)",
+   "channel": "Brad Goh (The Trading Geek) and 2 more",
+   "channelId": "",
+   "minutes": 36,
+   "views": 517954,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "zTYjC5MfGUI",
+   "title": "The Easiest Trading Strategy for Beginners (Explained in 20 Mins)",
+   "channel": "Umar Punjabi",
+   "channelId": "UCJsptLfnA0JQUU8Hs0Qqakw",
+   "minutes": 22,
+   "views": 494214,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "oc2zqnvsqi0",
+   "title": "3 Key Tips for Trading Gold!",
+   "channel": "TraderNick",
+   "channelId": "UCPCPE5MoI7DS1WiVB_-mzNw",
+   "minutes": 9,
+   "views": 481757,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "KjPH6Fv1T6M",
+   "title": "The Best 5-Minute Scalping Strategy (Simple & Profitable)",
+   "channel": "Tanisha Garg",
+   "channelId": "UChiJI6aZx9XflzWBg98p6TA",
+   "minutes": 22,
+   "views": 476979,
+   "queries": [
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "CwL0fRQdar8",
+   "title": "Candlestick Advanced | Episode 2",
+   "channel": "DAY TRADER తెలుగు 2.0",
+   "channelId": "UC0jB9fB5gzCplA3-2pGw6ag",
+   "minutes": 47,
+   "views": 466861,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "RyTlRkMujuk",
+   "title": "Best Candle Formation for 5 Minute Scalping",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 7,
+   "views": 466463,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "WEhmadJArQo",
+   "title": "The Best FVG Trading Strategy (That Actually Works)",
+   "channel": "Jesse Rogers | Casper Trading",
+   "channelId": "UCEAq-8Ih0WI6R7wYoCFiWmA",
+   "minutes": 10,
+   "views": 460625,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "jq-fpkPv3-A",
+   "title": "My Simple \"9:30AM Candle\" Scalping Strategy (Backtested 1000 Times)",
+   "channel": "Scarface Trades",
+   "channelId": "UCI7bfebbOWLqw3m4zW7XjIg",
+   "minutes": 18,
+   "views": 459772,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "CE5xH2Fzf9A",
+   "title": "🔴 The Only \"CCI SCALPING\" & Day Trading Strategy You Will Ever Need (Full Tutorial)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 11,
+   "views": 456067,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "pCzrmr0s8Zw",
+   "title": "The 1D Pattern I Will Use For Life (The 3-Step Strategy, 1D, 15M, 5M)",
+   "channel": "Jdub Trades",
+   "channelId": "UCp90hB8_sqLcEEXVgiUCbcw",
+   "minutes": 19,
+   "views": 439284,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "4rn1vw3kGuU",
+   "title": "ADX DMI Day Trading Strategy | How To Use The ADX Indicator",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 11,
+   "views": 437160,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "TUke1NybhrM",
+   "title": "Best Top Down Analysis Strategy (SMC + Price Action)",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 15,
+   "views": 429330,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "iHVomaO4hP8",
+   "title": "Best SMC Entry Techniques for Low-Risk Trades. #smc #forex #financialfreedom",
+   "channel": "HCNFXACADEMY",
+   "channelId": "UCo0X0qtUcTP0Y4j_dIP10Mg",
+   "minutes": 37,
+   "views": 410038,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "EVIaG18pQ9Y",
+   "title": "Top 3 FREE TradingView BuySell Indicators RANKED (With Proof!)",
+   "channel": "Trading Notes",
+   "channelId": "UCgljZoL6QzWRzFnfaxRgZ1g",
+   "minutes": 24,
+   "views": 389651,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "dfijk5dkito",
+   "title": "The Best ATR Indicator for Setting Stoploss",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 8,
+   "views": 389028,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "XCVgwFgjx3s",
+   "title": "🔴The Only MA & ADX Indicator Trading Strategy You Will Ever Need (FULL TUTORIAL) - MADX Cobra System",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 13,
+   "views": 381444,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "qkChxbuUqvU",
+   "title": "This Gap Trading Strategy Prints You Money (Gap Up, Gap Down, Gap Fill)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 10,
+   "views": 380022,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "9e7OUfKTw6Y",
+   "title": "Ichimoku Trading Was Hard, Until I Found This Powerful Strategy (Cloud Trading Strategies)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 16,
+   "views": 374911,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "Om-Y2vDskJ4",
+   "title": "5 EMA Strategy Modified & It's Better than Original (Seriously)",
+   "channel": "The Trading Guy",
+   "channelId": "UCbd8mblKquQmKahx_2cQTmQ",
+   "minutes": 14,
+   "views": 371185,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "zm2CyPrD5Uk",
+   "title": "High-Quality Fair Value Gap Trading Strategy",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 13,
+   "views": 366829,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "08mQdMmAMT4",
+   "title": "How Pro Trader Do Breakout Trading - Trading Strategy",
+   "channel": "Stock Learners",
+   "channelId": "UCg3LNMpW2sgZc3nthsbsfzQ",
+   "minutes": 19,
+   "views": 360024,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "FEmD-hK1-yU",
+   "title": "My Simple 5 Minute \"First Candle\" Scalping Strategy (Backtested 1000 Times)",
+   "channel": "Scarface Trades",
+   "channelId": "UCI7bfebbOWLqw3m4zW7XjIg",
+   "minutes": 16,
+   "views": 357590,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "iDizjCGafyI",
+   "title": "It Took Me 10 Years to Perfect This 9-21 EMA Strategy | Ft. Dhananjay Pawar",
+   "channel": "Upsurge Club and Trade Hunter",
+   "channelId": "",
+   "minutes": 54,
+   "views": 357037,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "faQo6ctk3e4",
+   "title": "Hammer Candle Strategy : The Only Guide You Need (95% Traders Get This Wrong)",
+   "channel": "The Brain Titans",
+   "channelId": "UC40f8_PO3IawJPM1-sV7gXw",
+   "minutes": 9,
+   "views": 351628,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "rr8gRzM4Ngk",
+   "title": "BEST Parabolic SAR Indicator Strategy for Daytrading Crypto, Forex & Stocks (High Profit Strategy)",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 11,
+   "views": 332411,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "OdMVGnI6gAs",
+   "title": "How to Trade a Double Top and Double Bottom Correctly",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 5,
+   "views": 332215,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "pAFJmmjY9K8",
+   "title": "I TESTED a 92% Win Rate ADX Trading Strategy with an Expert Advisor - SURPRISING RESULTS 😲",
+   "channel": "Trading Strategy Testing",
+   "channelId": "UCWeqA6O3quJZNwZWsnZrivg",
+   "minutes": 9,
+   "views": 329163,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "WIXWrh1fHxg",
+   "title": "The Hidden Language of Candlesticks ( Traders Don’t Know This)",
+   "channel": "The Trading School",
+   "channelId": "UCUzGUWt1zx8krC5i3Lzv7rA",
+   "minutes": 38,
+   "views": 322508,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "eTUYXkAr6Pc",
+   "title": "The Ultimate Step-by-Step Moving Average Trading Guide (Full Training)",
+   "channel": "Ross Cameron - Warrior Trading",
+   "channelId": "UCBayuhgYpKNbhJxfExYkPfA",
+   "minutes": 41,
+   "views": 298739,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "98HGZq8stag",
+   "title": "Shooting Star Vs Inverted Hammer Trading Strategy | Free Candlestick Patterns Guide",
+   "channel": "Pushkar Raj Thakur: Stock Market Educator 📈",
+   "channelId": "UCEAAzv2OBqxsSczKJ2QZyGQ",
+   "minutes": 13,
+   "views": 298624,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "Rw7j9rm888Y",
+   "title": "🔴 Best \"EMA Parabolic SAR\" Trading Strategy | Insanely Simple & Profitable Forex & Stocks Trading",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 10,
+   "views": 288138,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "-ujZ8CzEZ7A",
+   "title": "Introduction To Candle Stick Pattern In Tamil | தமிழில் முழு வீடியோ | Jegatheesh Waran",
+   "channel": "Jegatheesh Stocks",
+   "channelId": "UCBqK1hIUvQGNcdtX-EiaoiQ",
+   "minutes": 39,
+   "views": 280717,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "cxpezc2B3AU",
+   "title": "The ONLY Support & Resistance Trick You Need to Master in Trading 💰",
+   "channel": "The Trading School",
+   "channelId": "UCUzGUWt1zx8krC5i3Lzv7rA",
+   "minutes": 25,
+   "views": 276866,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "yhC8pEkR-Wk",
+   "title": "One Candle Is All You Need.",
+   "channel": "Jesse Rogers | Casper Trading",
+   "channelId": "UCEAq-8Ih0WI6R7wYoCFiWmA",
+   "minutes": 16,
+   "views": 264657,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "38yZ7ETnnis",
+   "title": "Support & Resistance Trading: The Only Strategy You’ll Ever Need!",
+   "channel": "Pro Trading School",
+   "channelId": "UCB5dISM93_Vr5i5AvZgTGFg",
+   "minutes": 16,
+   "views": 256277,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "Bb7qP1LycT4",
+   "title": "Advance Scalping Using EMA | 9 & 50 EMA Strategy Explained",
+   "channel": "The Trading Femme",
+   "channelId": "UC06YZTXjYYdpn7z9rOGSI2A",
+   "minutes": 24,
+   "views": 254926,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "y2vK2NNBOTg",
+   "title": "ULTIMATE Double Top And Double Bottom Pattern Trading Strategy (SNIPER ENTRIES)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 12,
+   "views": 247990,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "01HWfhlme3k",
+   "title": "This NEW TradingView Indicator Pinpoints EXACT BUY & SELL Levels (LATEST UPDATE)",
+   "channel": "STOCK MARKET US",
+   "channelId": "UCDGSGvVSJZ5nVyVTrcRLbog",
+   "minutes": 8,
+   "views": 247990,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "H9eILCI5nJo",
+   "title": "Ichimoku Cloud: What It Means and How to Use It",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 9,
+   "views": 244854,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "yR8PJZR6KIY",
+   "title": "BEST Hammer Candlestick & Shooting Star Candlestick Pattern Trading Strategy (Pro Instantly)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 10,
+   "views": 242694,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "VhPz82M_9tg",
+   "title": "STOP Losing: The Real Reason Your Trades Reverse 90% of the Time (Secret Indicator Revealed)",
+   "channel": "Umar Punjabi",
+   "channelId": "UCJsptLfnA0JQUU8Hs0Qqakw",
+   "minutes": 8,
+   "views": 241671,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "rbcLFn07z4k",
+   "title": "Perfect Entry Strategy For Smart Money Concepts | High Probability Entries In SMC & ICT",
+   "channel": "MS Trading",
+   "channelId": "UCmpuGAfQQ0ljdBiVxieAENg",
+   "minutes": 44,
+   "views": 233407,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "rJrkfLRBkao",
+   "title": "Ultimate Stochastic Oscillator Indicator Trading Strategy (This Changes Everything!)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 13,
+   "views": 229007,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "YpkzP8L2SS4",
+   "title": "Four golden inside bar trading strategy you never ignore",
+   "channel": "Aliakbar",
+   "channelId": "UCggr4iEyuwPd6nr4ouUzntQ",
+   "minutes": 30,
+   "views": 228607,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "vNzsmCyWV_g",
+   "title": "Master Support & Resistance Trading Strategy (The EASY Way!)",
+   "channel": "JeaFx",
+   "channelId": "UC1Jp-8YnEz3pjPkhCC555gA",
+   "minutes": 6,
+   "views": 227561,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "r2xVkdz8slM",
+   "title": "Steal This Stupid Simple 5 step SMC Trading Strategy",
+   "channel": "Lewis Kelly",
+   "channelId": "UCRqber9SjCK7TtX_PqV87Pg",
+   "minutes": 18,
+   "views": 225741,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "PMkKSGUrznM",
+   "title": "Momentum Trading using Price Action | Price Action Strategy",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 35,
+   "views": 224575,
+   "queries": [
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "Tt96pG9s8Co",
+   "title": "Advanced Trading Strategy: EMA and ADX for Pro Traders 📈✨",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 37,
+   "views": 223180,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "tqB_NPRz3GQ",
+   "title": "The Only Double Top Trading Strategy You Will Ever Need... (For Beginners)",
+   "channel": "The Trading Channel (The Trading Channel)",
+   "channelId": "UCGL9ubdGcvZh_dvSV2z1hoQ",
+   "minutes": 21,
+   "views": 222781,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "oxZj1kSye-g",
+   "title": "I Backtested This Viral Trading Strategy",
+   "channel": "LuxAlgo",
+   "channelId": "UC-luaBAGSqZ---25Wifnnhg",
+   "minutes": 33,
+   "views": 212367,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "3oo2uiYGVjg",
+   "title": "How to Backtest Your Trading STRATEGY (2025) | Uncut Trading EP11",
+   "channel": "Brad Goh (The Trading Geek)",
+   "channelId": "UC2I5dxN4qhaV1dw55u31JWw",
+   "minutes": 30,
+   "views": 212215,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "9sCxzNrudPE",
+   "title": "GOLD F&O | Stock Market Basics",
+   "channel": "DAY TRADER తెలుగు 2.0",
+   "channelId": "UC0jB9fB5gzCplA3-2pGw6ag",
+   "minutes": 25,
+   "views": 211342,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "1sdYRBpthnM",
+   "title": "Easy MONEY With Easy 1-Minute Scalping Strategy [Most Accurate Signals Ever]",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 10,
+   "views": 211148,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "DR6-62VUA7k",
+   "title": "3 PROVEN Trailing Stop loss Strategies that MAXIMIZE Profits",
+   "channel": "Riley Coleman",
+   "channelId": "UCZZzo055Pg5z4i5wB9-wVUA",
+   "minutes": 12,
+   "views": 204818,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "ibaiF6jLGSs",
+   "title": "🔴 3 Best SCALPING Signals… This 'EMA SCALPING' Catch Every MOVE Before It Explodes",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 21,
+   "views": 200499,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "R4sbyk5uUb8",
+   "title": "📈 Keltner Channel + Moving Average + Vortex | Triple Indicator Strategy for Accurate Entries",
+   "channel": "TonnyTrades",
+   "channelId": "UCs8dL2gkd3AzFuDb8sKlBkw",
+   "minutes": 5,
+   "views": 197177,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "ifPVy7Tqq2M",
+   "title": "The Secret to Williams R That NO ONE Has Told You About",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 9,
+   "views": 194484,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "h6TnE7QClJg",
+   "title": "The Best Trading Strategy I Use Every Day | 15M, 1H, 4H",
+   "channel": "Trading Data",
+   "channelId": "UCV9hkwgSFkAwS4hN_0oxinA",
+   "minutes": 13,
+   "views": 187989,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "749DyLprirs",
+   "title": "How To Set A Correct Stop Loss And Avoid Stop Hunting (Video 9 Of 12)",
+   "channel": "Rayner Teo",
+   "channelId": "UCFSn-h8wTnhpKJMteN76Abg",
+   "minutes": 12,
+   "views": 184961,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "0kl47rZZ4SQ",
+   "title": "The Stop Loss Strategy That Can 10X Your Profits",
+   "channel": "JeaFx",
+   "channelId": "UC1Jp-8YnEz3pjPkhCC555gA",
+   "minutes": 23,
+   "views": 182808,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "mz8OH8q8S3M",
+   "title": "The \"One Box\" Scalping Strategy I Will Use For Life (5M Candle)",
+   "channel": "Scarface Trades",
+   "channelId": "UCI7bfebbOWLqw3m4zW7XjIg",
+   "minutes": 20,
+   "views": 180621,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "QH3WN2mnSX8",
+   "title": "How to use the Stochastic RSI for Trading: Best Strategy and More",
+   "channel": "Quantifica",
+   "channelId": "UC7ZkiR-9m-7AZGYsGxxK7Nw",
+   "minutes": 5,
+   "views": 180421,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "AZ95cTD9DZE",
+   "title": "The \"First Candle\" Scalping Strategy Nobody Talks About (1M Rules Based)",
+   "channel": "Scarface Trades",
+   "channelId": "UCI7bfebbOWLqw3m4zW7XjIg",
+   "minutes": 20,
+   "views": 179192,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "aRiLCgpHUnc",
+   "title": "The Only 3 GOLD Trading Patterns That Works (Step-by-Step Guide)",
+   "channel": "Tony snip3r",
+   "channelId": "UCDYdjcFANlYjy7p9N0qrAlA",
+   "minutes": 17,
+   "views": 178151,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "uOWLL9TxvZE",
+   "title": "3 Scalping Strategies That Work Every Day (Backtested & Proven)",
+   "channel": "Asia Forex Mentor – Ezekiel Chew",
+   "channelId": "UCkfxUoN3MoZosHVA3Ugambg",
+   "minutes": 21,
+   "views": 178024,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "_dcYd5T1Lyg",
+   "title": "Look for THIS SETUP every Monday...",
+   "channel": "JeaFx",
+   "channelId": "UC1Jp-8YnEz3pjPkhCC555gA",
+   "minutes": 19,
+   "views": 175675,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "hJOD6pWiARA",
+   "title": "HOW TO USE FIBONACCI RETRACEMENT | TOPGTRADERS",
+   "channel": "Topgtraders",
+   "channelId": "UC7wXCd3dEzEgrJr_iQLrxfQ",
+   "minutes": 17,
+   "views": 174683,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "-QkFsIBmqSA",
+   "title": "The BEST Support & Resistance Trading Strategy (17 Year Professional)",
+   "channel": "Trade with Pat",
+   "channelId": "UC04-HvUvHG4hpMnQx07ObYQ",
+   "minutes": 15,
+   "views": 172825,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "T06ayy3-zs8",
+   "title": "Why Most Traders Fail The ORB Trading Strategy (And How To Fix It)",
+   "channel": "Raghee Horner",
+   "channelId": "UC8YRFsqXIjtDIpfpfqyC0hg",
+   "minutes": 17,
+   "views": 168462,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "PgcQWm_a1tY",
+   "title": "Master The 9/21 + VWAP Strategy (Live Coaching Session)",
+   "channel": "American Dream Trading",
+   "channelId": "UCY8ahQBocg3lY3azka2RUgA",
+   "minutes": 4,
+   "views": 165808,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "eeCEUA7wgkU",
+   "title": "The Best Support and Resistance Trading Strategy",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 7,
+   "views": 165129,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "TSffAeDxoiw",
+   "title": "The Most Powerful Fibonacci Trading Strategy (Smart Money Edition)",
+   "channel": "Pro Trading School",
+   "channelId": "UCB5dISM93_Vr5i5AvZgTGFg",
+   "minutes": 22,
+   "views": 165094,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "ZZ-e9wxARSI",
+   "title": "The Bollinger Band Edge Most Traders Never Discover",
+   "channel": "TheOneLanceB",
+   "channelId": "UCzksXiC-Ju-DTIZmMiaOVfQ",
+   "minutes": 9,
+   "views": 156748,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "AgL01-aAT5k",
+   "title": "Steal My SMC Strategy to Get Funded (Full Guide)",
+   "channel": "Lewis Kelly",
+   "channelId": "UCRqber9SjCK7TtX_PqV87Pg",
+   "minutes": 20,
+   "views": 156458,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "RbPqjBpmYac",
+   "title": "My SUPER SIMPLE Stochastic Indicator Forex Strategy! (Full Strategy Guide)",
+   "channel": "ForexSignals TV",
+   "channelId": "UCYBI0zHsYhXPvVWThQOXkGA",
+   "minutes": 23,
+   "views": 155958,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "tPxdzR8n2-o",
+   "title": "Ichimoku Cloud Trading | Ichimoku Cloud Entry And Exit Criteria | Bazaar Ke Mahir| BKM",
+   "channel": "Bazaar Ke Mahir and AbhishekXTrades",
+   "channelId": "",
+   "minutes": 24,
+   "views": 151227,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "53RCHKQfbWQ",
+   "title": "TRADED ICHIMOKU + PARABOLIC SAR 100 TIMES (Results Revealed)",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 12,
+   "views": 147915,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "EJVQQWohqUg",
+   "title": "The Trick to Make \"Parabolic SAR\" Profitable!",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 8,
+   "views": 147646,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "BX-62SY1lmE",
+   "title": "The ‘ONE CANDLE’ Trading Strategy That Made Me $94,357 Last Month",
+   "channel": "Jdub Trades",
+   "channelId": "UCp90hB8_sqLcEEXVgiUCbcw",
+   "minutes": 20,
+   "views": 144320,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "kuzYxzSxEAg",
+   "title": "Moving Average Trading Strategy EXPOSED (The 3-EMA Trading Strategy)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 15,
+   "views": 137236,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "WX0nV7mHxis",
+   "title": "The ULTIMATE Break & Retest Strategy (Most Traders Fail Without This)",
+   "channel": "Pro Trading School",
+   "channelId": "UCB5dISM93_Vr5i5AvZgTGFg",
+   "minutes": 17,
+   "views": 133997,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "8HC6Cv0y9oQ",
+   "title": "The Gold Strategy That Took 8 Years to Perfect",
+   "channel": "Wayond",
+   "channelId": "UCJRBZYajCxiT-r95QcKJXXA",
+   "minutes": 21,
+   "views": 132224,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "p6H_pgga0rE",
+   "title": "Supertrend + CCI: The Only Trading Strategy That 100% Works",
+   "channel": "TradeIQ ",
+   "channelId": "UClZ5L3WaEnQE0eERGMtmhlA",
+   "minutes": 8,
+   "views": 132149,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "l5VVp4xvqpA",
+   "title": "I Found a SECRET Method that Perfectly PREDICTS Reversals! [Nobody Knows This Strategy!]",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 6,
+   "views": 125044,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "zyrFvpzDAwI",
+   "title": "Stochastic Secrets - How To Pick Tops & Bottoms With Ease",
+   "channel": "Click Trade Profit",
+   "channelId": "UCas4XZuL34kAh2plJPbpbPg",
+   "minutes": 32,
+   "views": 122054,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "BqnCy9krk2k",
+   "title": "The 1 Minute Scalping Strategy That Made Me $660,000 (Step by Step)",
+   "channel": "Straight Kim",
+   "channelId": "UCdrDCdhxDFMoSMe59cViKxQ",
+   "minutes": 14,
+   "views": 121756,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "oW4DIBGX7XU",
+   "title": "🔴 The FASTEST Way to Become Profitable... (Advanced EMA-CCI Strategy)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 12,
+   "views": 118512,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "rLmrJqlARQ0",
+   "title": "The Dark Side of the 9:30AM Candle (Most Traders NEVER Learn This)",
+   "channel": "The Simplified Trader",
+   "channelId": "UCZyY3tBHGPQ7FoEMLffNMeA",
+   "minutes": 17,
+   "views": 117690,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "MiqUQ4P2cpI",
+   "title": "With THIS Settings of EMA, It's EASY to Find Accurate Buy/Sell Signals!",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 12,
+   "views": 115648,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "Z52d-_p5DXM",
+   "title": "The Dark Side Of The “First Candle” Scalping Strategy (Nobody Teaches This)",
+   "channel": "Jdub Trades",
+   "channelId": "UCp90hB8_sqLcEEXVgiUCbcw",
+   "minutes": 19,
+   "views": 114774,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "CPpSOqgi9iI",
+   "title": "The Breakout Strategy I’m Using in 2026 (Step-By-Step)",
+   "channel": "Daniel Holmes",
+   "channelId": "UCxTf_B-sjOc5YQKBzLvZuTA",
+   "minutes": 24,
+   "views": 112650,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "_OH9u4V_xMY",
+   "title": "🔴 98% Accuracy \"Multiple EMA-CCI\" Technique (High WinRate SCALPING & SWING TRADING Strategy)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 7,
+   "views": 111350,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "ntI63DjWYuY",
+   "title": "The Most Accurate SCALPING Indicator Ever Created on TradingView!",
+   "channel": "TRADING OF DK",
+   "channelId": "UCboibG5_8646-4qE5plMbaA",
+   "minutes": 8,
+   "views": 110858,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "W8XueRV63Ao",
+   "title": "Master Chart Patterns in Trading | Complete Chart Pattern Guide",
+   "channel": "Booming Bulls",
+   "channelId": "UC2sIhf108S02F0Qlb2a88eQ",
+   "minutes": 16,
+   "views": 109716,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "B4FxWsf8Uo8",
+   "title": "PARABOLIC SAR Scalping Strategy For 1 and 5 Minute chart",
+   "channel": "Daily Investments",
+   "channelId": "UCOqC1IDkQMaytFBMCS38_zw",
+   "minutes": 13,
+   "views": 109116,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "UeMlhPyNR7A",
+   "title": "Commodity Trading Explained in Telugu | marketfeed telugu",
+   "channel": "marketfeed telugu",
+   "channelId": "UCL6of0Gyetn190RepMVfX_A",
+   "minutes": 21,
+   "views": 104174,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "q0oAwBKDuFg",
+   "title": "This “First Candle” Strategy Is Boring, But It Will Turn You Profitable",
+   "channel": "Jesse Rogers | Casper Trading",
+   "channelId": "UCEAq-8Ih0WI6R7wYoCFiWmA",
+   "minutes": 9,
+   "views": 103542,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "6-2WXJFyBhE",
+   "title": "The CRT Trading Strategy That Actually Works (Candle Range Theory Explained)",
+   "channel": "Raghee Horner",
+   "channelId": "UC8YRFsqXIjtDIpfpfqyC0hg",
+   "minutes": 21,
+   "views": 101198,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "MR3Zjk8IScY",
+   "title": "The “ONE CANDLE” Day Trading Strategy I Use Everyday",
+   "channel": "Craig Percoco",
+   "channelId": "UCL-QLzGmf468WAL1U-9g0qA",
+   "minutes": 15,
+   "views": 99672,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "2Ti2QTLH08Y",
+   "title": "ADX and DMI Indicator for Trading: Best Strategies and Finding Trends",
+   "channel": "Quantifica",
+   "channelId": "UC7ZkiR-9m-7AZGYsGxxK7Nw",
+   "minutes": 5,
+   "views": 98770,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "c2Q6HnTs7d0",
+   "title": "No Loss Ichimoku Cloud Trading Strategy for Nifty & Banknifty | Dhan",
+   "channel": "Dhan ⚡",
+   "channelId": "UCEzHCpvFWoF85UabbzKTkOQ",
+   "minutes": 10,
+   "views": 98693,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "bFY_M4BZmVU",
+   "title": "NEVER Use Stochastic RSI Again – This Tool is 10x Better!",
+   "channel": "Trading Notes",
+   "channelId": "UCgljZoL6QzWRzFnfaxRgZ1g",
+   "minutes": 7,
+   "views": 93460,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "w5oiRi-swng",
+   "title": "Keltner Channels Explained: Keltner Channels vs Bollinger Bands 📈",
+   "channel": "UKspreadbetting",
+   "channelId": "UCnKPQUoCRb1Vu-qWwWituGQ",
+   "minutes": 7,
+   "views": 91327,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "A5ve3IrebRY",
+   "title": "How to Use the Williams %R Indicator 📈",
+   "channel": "UKspreadbetting",
+   "channelId": "UCnKPQUoCRb1Vu-qWwWituGQ",
+   "minutes": 7,
+   "views": 90352,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "T8rBjP1SLko",
+   "title": "This Simple ORB Strategy makes me $1657/Day on Gold",
+   "channel": "Peachy Investor",
+   "channelId": "UCr9PVIuy5OEsu8QxqQ5AaVg",
+   "minutes": 15,
+   "views": 88832,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "NcwWVI_3zG0",
+   "title": "Try this 5-8-13 Day Trading Strategy (Step by Step guide)",
+   "channel": "MAFFMARKET",
+   "channelId": "UC-Dj6a3kGoHxlNqhDdxbSYQ",
+   "minutes": 13,
+   "views": 86239,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "yrqd15Ph-tw",
+   "title": "Best Forex CCI Trading Strategy (Commodity Channel Index Explained For Beginners)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 10,
+   "views": 85515,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "x6i_aJomAOw",
+   "title": "🔴 LARRY WILLIAMS Sniper Entries - Best Momentum Trading Strategy for Quick Profits",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 14,
+   "views": 83614,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "yuGZZEArBks",
+   "title": "The Simplest Gold Trading Strategy Using Two Fibonacci Levels",
+   "channel": "Wayond and Charts With Prasad - Official",
+   "channelId": "",
+   "minutes": 19,
+   "views": 82608,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "cnmdwSyierQ",
+   "title": "The ONLY ADX Strategy that Works Now",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 8,
+   "views": 81832,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "TTcizgmaEPw",
+   "title": "The “First Candle Rule” Is The Easiest Way To Make F*ck You Money",
+   "channel": "Jesse Rogers | Casper Trading",
+   "channelId": "UCEAq-8Ih0WI6R7wYoCFiWmA",
+   "minutes": 11,
+   "views": 77682,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "cKuTSFwUpPE",
+   "title": "Crazy 78% Win Rate Proven Trading Strategy Revealed - ADX + BB %B + AO + EMA",
+   "channel": "Trade Pro",
+   "channelId": "UCrXjzUN6EtlyhaaAerbPfkQ",
+   "minutes": 12,
+   "views": 77181,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "lpbhButGZyk",
+   "title": "TradingView + Claude Code 4.7 Built a Pro SMC Indicator — Full AI Automation 2026",
+   "channel": "Power of Trading",
+   "channelId": "UC6RzhpVvcxwW-oZ9oYiXO0Q",
+   "minutes": 22,
+   "views": 75075,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "VWPfnKE48OA",
+   "title": "🔴 Jesse Livermore \"DOUBLE  TOP\" Chart Pattern Strategy (Your COMPLETE GUIDE to CONSISTENT PROFITS)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 13,
+   "views": 74445,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "UiVtWd2U8UU",
+   "title": "The Best Fibonacci Scalping Strategy (Stacking Confluence)",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 7,
+   "views": 73644,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "PLqPSoasWK0",
+   "title": "Best Candle Range Theory Trading Strategy (CRT 2.0)",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 12,
+   "views": 73091,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "LfBTXKks4V0",
+   "title": "How To Backtest On Tradingview In 2026 | No Coding",
+   "channel": "Trade With Jem",
+   "channelId": "UCj9B1T9tK42tj4eT8AKCx8Q",
+   "minutes": 10,
+   "views": 72843,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "X4l8cDZ8Vf0",
+   "title": "CCI Indicator Trading Strategies",
+   "channel": "NetPicks Smart Trading Made Simple",
+   "channelId": "UCPStUMUt7044v46Sqc8jviw",
+   "minutes": 13,
+   "views": 72738,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "tD5apb1P55E",
+   "title": "My Simple 15 Minute Gold Trading Strategy (Rules Based)",
+   "channel": "Mulham Trading",
+   "channelId": "UCJFDZ3Xab4vXDSQJrvaFXIw",
+   "minutes": 21,
+   "views": 71885,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "epRF8hoDeWw",
+   "title": "10 Years of Gold Trading Distilled Into One Strategy",
+   "channel": "Wayond",
+   "channelId": "UCJRBZYajCxiT-r95QcKJXXA",
+   "minutes": 23,
+   "views": 70725,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "yvKUZnntLGI",
+   "title": "Gold Trading-ல 90% Traders இங்க தான் Fail ஆகுறாங்க! ⚠️",
+   "channel": "Trade Achievers",
+   "channelId": "UCzk4zJEoZMnjvpoN0HlKjHQ",
+   "minutes": 16,
+   "views": 70454,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "M3PkRjB3G-E",
+   "title": "XAUUSD One Candle Scalping (5 Min a Day)",
+   "channel": "RamtinFX",
+   "channelId": "UCOqPgAvR9VPFSN6P7VzOwHw",
+   "minutes": 12,
+   "views": 70176,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "IlfFo_3exos",
+   "title": "The Only Fibonacci Video You'll Ever Need",
+   "channel": "BrandonTrades",
+   "channelId": "UCNuU4q4XLKyqAHQ3-zwHIkw",
+   "minutes": 15,
+   "views": 69233,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "Jw4woeigTYM",
+   "title": "My '1 CANDLE' Scalping Strategy Works Everyday (Stupid Simple & Verified)",
+   "channel": "Trade with Pat",
+   "channelId": "UC04-HvUvHG4hpMnQx07ObYQ",
+   "minutes": 16,
+   "views": 66522,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "PnA3LqZV1GM",
+   "title": "How to Make Your Own Trading Strategy From Scratch Like 200 Ema Complete Guide How to Build Strategy",
+   "channel": "Devansh Rai",
+   "channelId": "UCRem0cxZp0CNrJaFGRB2Tpw",
+   "minutes": 17,
+   "views": 66211,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "4yn_3rUQr3c",
+   "title": "Catch Big Momentum Trades with the ADX Indicator | Momentum Trading Strategy | Dhan",
+   "channel": "Dhan ⚡",
+   "channelId": "UCEzHCpvFWoF85UabbzKTkOQ",
+   "minutes": 26,
+   "views": 65890,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "UxBKn2mq0vA",
+   "title": "How To Use A 200 EMA",
+   "channel": "Trading Mastery with Andrew Barnett",
+   "channelId": "UCq04pzuUUeOcfanixGrOYXA",
+   "minutes": 9,
+   "views": 65624,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "uEYdTJhWAwc",
+   "title": "Scalping Trading Strategy Explained in Tamil | Beginner to Pro",
+   "channel": "The Simple Trade",
+   "channelId": "UCYRB8kDbaW6a1Gufr_qwVTA",
+   "minutes": 7,
+   "views": 65614,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "UK7xioIPpS4",
+   "title": "The MOST Profitable CCI + EMA trading strategy for Scalping, Day trade and Swing trade",
+   "channel": "exTRADING",
+   "channelId": "UCz7CM_HNmvld-Q1UBgm-fIQ",
+   "minutes": 10,
+   "views": 64757,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "pZzhUaJ1e0c",
+   "title": "ADX & DMI Mastery 🔥 2 Proven Setups for Reversals & Continuations | Explosive Trades Ahead 💥",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 29,
+   "views": 64719,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "71UjAMeScyk",
+   "title": "🔴 All Traders WANT This EASY INDICATOR & TRICK... (Full Tutorial: Beginner To Advanced)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 13,
+   "views": 63791,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "qvAHgzcmbaI",
+   "title": "No loss Parabolic sar strategy for intraday live trading (1)",
+   "channel": "ajay raipuriya",
+   "channelId": "UCv7_8_HnXAadqvcMEaMiXRg",
+   "minutes": 12,
+   "views": 63473,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "QClj7uQ8hqo",
+   "title": "Ichimoku Cloud Trading Strategy: The Only 3 Setups You Need",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 34,
+   "views": 62782,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "iAgRoQFIqVE",
+   "title": "The ONLY Profitable Way to Trade Keltner Channels",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 11,
+   "views": 62533,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "qJ_0VhzB0kI",
+   "title": "The ONLY 2 Indicators I Used to Make $27,380 Trading",
+   "channel": "Trade with Pat",
+   "channelId": "UC04-HvUvHG4hpMnQx07ObYQ",
+   "minutes": 11,
+   "views": 60016,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "_BP8Ay08Nzs",
+   "title": "Keltner Channel Trading Strategy",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 9,
+   "views": 59893,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "Ce_5sElercU",
+   "title": "The FREE TradingView Indicator That Feels Illegal to Use 😳",
+   "channel": "The Trade Trekker",
+   "channelId": "UC89DGnj3rFC0iXgOlFqIuWw",
+   "minutes": 8,
+   "views": 59798,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "a3SZ_uii3mw",
+   "title": "9-21 EMA Intraday Trading Strategy Indicator | BUY SELL Indicator",
+   "channel": "Trade Hunter",
+   "channelId": "UCaGUkOqMP1ECFtJjvvfhIfg",
+   "minutes": 28,
+   "views": 59252,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "EpFv0L0sz9c",
+   "title": "The Only Ichimoku Setup I Trade (Explained in 10 Minutes)",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 10,
+   "views": 55402,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "dasyGbGuwbs",
+   "title": "Why Pro Traders Don’t Use Stop Losses",
+   "channel": "Etienne Crete - Desire To TRADE",
+   "channelId": "UCFuAUJU4xDLBbztemX9Qu7A",
+   "minutes": 6,
+   "views": 55337,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "aydJQQuyB-w",
+   "title": "Candle Range Strategy! Trade Crypto, Gold, and Forex with the same Strategy? Priyank Sharma",
+   "channel": "HOLD with Priyank",
+   "channelId": "UCRI4NNcBZzBdVzfSlXdGwCw",
+   "minutes": 21,
+   "views": 55222,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "XAY5WhsblvA",
+   "title": "🔴 The ADVANCED SIMPLIFIED \"Goichi Hosoda\" GENIUS Ichimoku and KUMO Trading Strategy",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 11,
+   "views": 54958,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "u-YHmVWjYI8",
+   "title": "price range trading strategy in Hindi || simple trading strategy",
+   "channel": "Technical Kewat ji",
+   "channelId": "UCO1XUOg7thuz0YkS_GEbgmg",
+   "minutes": 4,
+   "views": 54470,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "CCQNTpfr5Wg",
+   "title": "2025 की सबसे आसान Gold Trading Strategy | Fiis का Top Secret #goldtrading #tradingstrategy",
+   "channel": "Forex Dham",
+   "channelId": "UClGtmn9ViMVHXIga-7Effzg",
+   "minutes": 10,
+   "views": 53747,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "bQP-hyXwHTU",
+   "title": "#1 PARABOLIC SAR Trading Strategy: FOR PROS",
+   "channel": "Asia Forex Mentor – Ezekiel Chew",
+   "channelId": "UCkfxUoN3MoZosHVA3Ugambg",
+   "minutes": 16,
+   "views": 53608,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "ajsUrsg9_OI",
+   "title": "ICHIMOKU TRADING STRATEGIES| ICHIMOKU CLOUD INTRADAY TRADING STRATEGY|ICHIMOKU CLOUD INDICATOR HINDI",
+   "channel": "Equity2Commodity",
+   "channelId": "UCfJDLFYo0sSdBTGnrJGyCjw",
+   "minutes": 23,
+   "views": 53399,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "XbUl9kQnIrc",
+   "title": "Buying Gold Here Is a Trap (Simple XAUUSD SMC Strategy)",
+   "channel": "Justin Bennett",
+   "channelId": "UCaWQprRy3TgktPvsyBLUNxw",
+   "minutes": 15,
+   "views": 52878,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "GpsyUeVjk2c",
+   "title": "🔴 [90% WIN RATE] with a 1:5 Risk-Reward Ratio Using CCI, EMA, and MACD",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 16,
+   "views": 51947,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "WwL4JoYmi-4",
+   "title": "Forex Trading Strategy: How to Trade the 200 Period Moving Average like a PRO! 🏄📈",
+   "channel": "TraderNick",
+   "channelId": "UCPCPE5MoI7DS1WiVB_-mzNw",
+   "minutes": 9,
+   "views": 51519,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "FqKZ1-I2__4",
+   "title": "The Most Powerful Moving Average Strategy for Intraday Trading",
+   "channel": "Dhan ⚡",
+   "channelId": "UCEzHCpvFWoF85UabbzKTkOQ",
+   "minutes": 12,
+   "views": 51012,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "fujDriarsSQ",
+   "title": "New CCI Indicator Strategy!",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 9,
+   "views": 51011,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "d0kLmbKtSpg",
+   "title": "How to Use Ichimoku Cloud (Step-By-Step) – Beginner Friendly!",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 8,
+   "views": 50285,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "D04gg1pMgu0",
+   "title": "9-21 EMA Intraday Trading Strategy - Lesson 1 | Secret to avoid Stoploss",
+   "channel": "Trade Hunter",
+   "channelId": "UCaGUkOqMP1ECFtJjvvfhIfg",
+   "minutes": 18,
+   "views": 49807,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "230qJyO3vYI",
+   "title": "🔴 (1 Minute SCALPING) Best CCI-MACD Strategies for SCALPING Forex & Stocks (High Win Rate Strategy)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 12,
+   "views": 48089,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "-bHzjPWO0Ck",
+   "title": "Master Smart Money Concepts in 5 Simple Steps (Full Trading Strategy)",
+   "channel": "Lewis Kelly",
+   "channelId": "UCRqber9SjCK7TtX_PqV87Pg",
+   "minutes": 37,
+   "views": 45912,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "ixH00MEhoJ4",
+   "title": "Reversal Trading Strategy Special || Keltner Channels Indicator + RSI Indicator",
+   "channel": "Angel One",
+   "channelId": "UCHzAyAwFbp2KVwvZ_fJuH0Q",
+   "minutes": 7,
+   "views": 45212,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "EVCXasEAarQ",
+   "title": "5 Minute ADX Day Trading Strategy \"Built by Professional Traders\" Tested 100 Trades",
+   "channel": "Trade Pro",
+   "channelId": "UCrXjzUN6EtlyhaaAerbPfkQ",
+   "minutes": 8,
+   "views": 44642,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "F5EgU-P0C5A",
+   "title": "The Dark Side of The \"First Candle\" Scalping Strategy (Nobody Teaches This)",
+   "channel": "Scarface Trades",
+   "channelId": "UCI7bfebbOWLqw3m4zW7XjIg",
+   "minutes": 22,
+   "views": 43092,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "NxhzUWzXGKE",
+   "title": "First Candle Trading Strategy for Nifty & Bank Nifty | High Accuracy",
+   "channel": "Kumar Singh",
+   "channelId": "UCSpVo25u6chATZGaLIClw0Q",
+   "minutes": 29,
+   "views": 42500,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "hRAMoknRbqQ",
+   "title": "How to Trade the Weekend Forex Gap Successfully 🙏📈",
+   "channel": "TraderNick",
+   "channelId": "UCPCPE5MoI7DS1WiVB_-mzNw",
+   "minutes": 11,
+   "views": 41921,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "V8lEx4MODFw",
+   "title": "My Simple “First Candle” 5 Minute Scalping Strategy (Stupid Simple)",
+   "channel": "Jdub Trades",
+   "channelId": "UCp90hB8_sqLcEEXVgiUCbcw",
+   "minutes": 14,
+   "views": 41344,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "4PEsb7O5xsA",
+   "title": "Boost Your Gold Trading Wins with Initial Balance Strategy",
+   "channel": "Trader Drysdale",
+   "channelId": "UCxGX_A0NZ-NP06072FcF4sw",
+   "minutes": 20,
+   "views": 39684,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "ePQJK_R5h_E",
+   "title": "ATR Indicator Explained in Tamil | Smart Stop Loss Technique",
+   "channel": "The Simple Trade",
+   "channelId": "UCYRB8kDbaW6a1Gufr_qwVTA",
+   "minutes": 10,
+   "views": 39612,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "CA7OXjZvp2c",
+   "title": "The \"Sniper\" Ichimoku Strategy: 1-Hour Chiko span breakout + 5-Minute Entry",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 24,
+   "views": 38651,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "NC8-iqmSiyw",
+   "title": "This Gold Asia Strategy Hasn't Had A Losing Day This Year (So Far)",
+   "channel": "jayway",
+   "channelId": "UC8ou1fPiRnRUnmNxZCM4dpA",
+   "minutes": 25,
+   "views": 37041,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "4fcM-9BNOXQ",
+   "title": "Commodity Channel Index (CCI) - Best Settings And Trading Strategy",
+   "channel": "ForexSignals TV",
+   "channelId": "UCYBI0zHsYhXPvVWThQOXkGA",
+   "minutes": 6,
+   "views": 36859,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "vILrdWWuOjY",
+   "title": "9-21 EMA Strategy Tested on 100 Trades | REAL Results",
+   "channel": "Trade Hunter",
+   "channelId": "UCaGUkOqMP1ECFtJjvvfhIfg",
+   "minutes": 46,
+   "views": 35384,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "9BCYTJA4mK0",
+   "title": "The Ultimate 200 EMA Strategy for Day Traders and Swing Traders",
+   "channel": "sixlots ",
+   "channelId": "UCdesP33Vw52nFqMWyP-XKEA",
+   "minutes": 6,
+   "views": 35257,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "hyHtsDKhy8U",
+   "title": "ONLY Fibonacci Strategy You Need! 📈🤯",
+   "channel": "Wizard Trader",
+   "channelId": "UCbqjNSNncLmHIOfoCgSzhoQ",
+   "minutes": 33,
+   "views": 34996,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "bUomY2-EOlk",
+   "title": "CCI Indicator for Beginners | ULTIMATE In-Depth Guide! (Commodity Channel Index)",
+   "channel": "Elliott Wave Options",
+   "channelId": "UCSdmV9HW3ou301MBTSGxbjg",
+   "minutes": 23,
+   "views": 34753,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "65OP77QgWy4",
+   "title": "Master the 9-21 EMA Strategy | Entry & Re-Entry Secrets",
+   "channel": "Trade Hunter",
+   "channelId": "UCaGUkOqMP1ECFtJjvvfhIfg",
+   "minutes": 17,
+   "views": 32274,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "4BUlQebc6bQ",
+   "title": "Secret Settings that Give Exact ENTR & EXIT Signals! [Mind-Blowing]",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 11,
+   "views": 32111,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "V6ZLz0rDmc8",
+   "title": "The Only Pattern That Is 99% Win. DOUBLE TOP FOREX TRADING STRATEGY",
+   "channel": "Esther Mofrey",
+   "channelId": "UCmVjYcuoHK0-AtGH3FDQcQA",
+   "minutes": 10,
+   "views": 31795,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "bfRaZq5NMz4",
+   "title": "Build, Backtest & Automate ANY Trading Strategy With Claude AI (TradingView + AlphaInsider)",
+   "channel": "AlphaInsider",
+   "channelId": "UC4QnJ_AhYMgALFUraWlm3JA",
+   "minutes": 21,
+   "views": 31097,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "9J2fkhpyHdA",
+   "title": "The ULTIMATE Gold Scalping Strategy (15 Minute ORB)",
+   "channel": "Trade with Pat",
+   "channelId": "UC04-HvUvHG4hpMnQx07ObYQ",
+   "minutes": 10,
+   "views": 30854,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "a-n-b6Gp8bU",
+   "title": "9-21 EMA Intraday Trading Strategy - Lesson 4 | Selection of Pullback & Swing",
+   "channel": "Trade Hunter",
+   "channelId": "UCaGUkOqMP1ECFtJjvvfhIfg",
+   "minutes": 27,
+   "views": 30107,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "64gzLpg1Tj8",
+   "title": "🔥 Best Liquidity Strategy for XAUUSD (Gold) | Liquidity Sweep Trading Strategy in Marathi",
+   "channel": "VIP Trader",
+   "channelId": "UCztrpf7pdsiy7UTz9IYqeMw",
+   "minutes": 13,
+   "views": 29265,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "q97suzp351c",
+   "title": "#1 STOCHASTIC OSCILLATOR Trading Strategy: FOR PROS",
+   "channel": "Asia Forex Mentor – Ezekiel Chew",
+   "channelId": "UCkfxUoN3MoZosHVA3Ugambg",
+   "minutes": 19,
+   "views": 29028,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "-rtHjvY-XU0",
+   "title": "Bollinger Bands + Stochastic RSI | High-Probability Live Trading Strategy",
+   "channel": "GeekOnDaily",
+   "channelId": "UCfNDZqsoNS8J6OfIabg52rw",
+   "minutes": 9,
+   "views": 28888,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "3fmxMCh3fnc",
+   "title": "XAUUSD GOLD FORECAST: Monday's Market Opening Could Bring a HUGE Move!",
+   "channel": "Kenzo Explains Money and 2 more",
+   "channelId": "",
+   "minutes": 15,
+   "views": 28205,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "HQr-vqfVg_M",
+   "title": "Parabolic SAR Trading Strategy for 2025 | Best Settings, Backtest & +400% ROI Revealed!",
+   "channel": "AlgoTrade Pro",
+   "channelId": "UC1DSaMtiJf1w7yOEI1ePkuQ",
+   "minutes": 11,
+   "views": 26405,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "52bFnIXslPA",
+   "title": "CCI Indicator",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 9,
+   "views": 25346,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "FDsmBnH4AEM",
+   "title": "How to use the Williams Percentage Range (%R) Indicator on MT4",
+   "channel": "Investoo.com",
+   "channelId": "UCwLnfmVcDXkeCoQ2AYlqS6A",
+   "minutes": 7,
+   "views": 24395,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "P8cvgWjQfyw",
+   "title": "Structured Intraday Trading Strategy Using Williams %R, EMA & ATR",
+   "channel": "adib noorani",
+   "channelId": "UC6dNDWaLhz2HuAGdHpzfiSA",
+   "minutes": 37,
+   "views": 23713,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "MaDNoHplj2U",
+   "title": "I Backtested The Best CCI Indicator Strategy (Full Tutorial)",
+   "channel": "Quant Tactics",
+   "channelId": "UCxj7XclnSCcw7AnxKPs04DA",
+   "minutes": 7,
+   "views": 23267,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "n-0OaOoq8MA",
+   "title": "9-21 EMA Trading Strategy || Part 3 || Intraday trading Strategy || Trade Hunter",
+   "channel": "Trade Hunter",
+   "channelId": "UCaGUkOqMP1ECFtJjvvfhIfg",
+   "minutes": 22,
+   "views": 22978,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "UG9lY_LF_mw",
+   "title": "The 3-Step A+ ICT Gold Strategy (that actually works)",
+   "channel": "Faiz SMC",
+   "channelId": "UC9N9JnSg9aL2w4D0kITQcaw",
+   "minutes": 15,
+   "views": 22781,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "8MOGmCmJvw0",
+   "title": "🎯 How to Trade the Double Bottom Pattern CORRECTLY (Chart Pattern Trading Strategy)",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 5,
+   "views": 22575,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "O3vwPXBHJgY",
+   "title": "200ema and 50ema Cross Forex Strategy For Beginners!",
+   "channel": "The Profitable Traders",
+   "channelId": "UCdzdeTkhm28XUIofEXEnSDQ",
+   "minutes": 18,
+   "views": 22476,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "ECpwcezKRMo",
+   "title": "ADX Indicator: The Secret to Spotting REAL Trends in Trading!",
+   "channel": "Ben's AI Trading Lab",
+   "channelId": "UCZ-f3u15d2eLwe_s0uGMqpA",
+   "minutes": 9,
+   "views": 22041,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "AwuzeCG9bs0",
+   "title": "This 9 EMA Strategy Finds High-Probability Crypto Trades",
+   "channel": "CoinSwitch ",
+   "channelId": "UCcut1207KRCj6McKa9AHA2g",
+   "minutes": 13,
+   "views": 21664,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "A-7l31__-P0",
+   "title": "Ichimoku Sanyaku Strategy. Robot Backtest by FTO (No Guessing)",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 15,
+   "views": 21632,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "w0CnXh_IOmM",
+   "title": "How to Set Perfect Stop Losses 🎯 ATR Strategy | Ep 32 | DK Sinha Zero to Hero",
+   "channel": "D K SINHA ",
+   "channelId": "UCGFfgErLhxCXrg9mIrkIwRw",
+   "minutes": 32,
+   "views": 21465,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "rWrqz7YtV4M",
+   "title": "ATR Indicator Trading Strategy (TradingView Indicator)",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 6,
+   "views": 21274,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "sJcpx4IIGjE",
+   "title": "Catch Every Swing Move- This Stochastic + EMA Combo Nails Perfect Swing Entries! | Dhan",
+   "channel": "Dhan ⚡",
+   "channelId": "UCEzHCpvFWoF85UabbzKTkOQ",
+   "minutes": 13,
+   "views": 20779,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "mS5Z_BhWJJg",
+   "title": "Gap up and gap down trading strategy in stock market for intraday & swing traders",
+   "channel": "Rutvik and paresh",
+   "channelId": "UCiXJelGUInO__nlhH-IzRCg",
+   "minutes": 11,
+   "views": 20735,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "kwynT99g0Qw",
+   "title": "XAUUSD Trading Strategy",
+   "channel": "Kirubakaran Rajendran",
+   "channelId": "UCDOGn9ZG0Rjb-tsq0KqR1Xg",
+   "minutes": 13,
+   "views": 20055,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "EZ-r2zJnAqQ",
+   "title": "The Only Moving Average Pullback Strategy You’ll Ever Need! (9 EMA + 21 EMA)",
+   "channel": "Trading Edge by PhonePe Invest",
+   "channelId": "UC7ifk3ef-i6BE0TrSJmdNMw",
+   "minutes": 22,
+   "views": 19007,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "Er7rWHlwlqU",
+   "title": "GOLD LIQUIDITY + FIBONACCI STRATEGY 🔥 | The Ultimate XAUUSD Trading Strategy",
+   "channel": "Vivaan Traders ",
+   "channelId": "UCykQFapeVN863Rbi5UrPeng",
+   "minutes": 16,
+   "views": 18488,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "tfocJIHu7rg",
+   "title": "Gold & Silver Trading Explained | marketfeed telugu",
+   "channel": "marketfeed telugu",
+   "channelId": "UCL6of0Gyetn190RepMVfX_A",
+   "minutes": 30,
+   "views": 17279,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "Tibyfrx2s3A",
+   "title": "🔥 this 1-Min Scalping Strategy That NEVER Wrong (EMA 9 + 21 vs RSI)",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 9,
+   "views": 16904,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "SY7_dr_Z_Cc",
+   "title": "Gold Option Trading with 10k Capital",
+   "channel": "Kirubakaran Rajendran",
+   "channelId": "UCDOGn9ZG0Rjb-tsq0KqR1Xg",
+   "minutes": 8,
+   "views": 16587,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "5L8yvwaRsy8",
+   "title": "XAUUSD A+ Gold Model Strategy Explained | ICT Tamil",
+   "channel": "Royale Speed ⚡ ",
+   "channelId": "UCNU_L0ExZWO2L3PtoNB3FiA",
+   "minutes": 10,
+   "views": 16447,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "pgkQgstnrLc",
+   "title": "New York GOLD Strategy– Secret SMC + ICT Method in Tamil",
+   "channel": "Royale Speed ⚡ ",
+   "channelId": "UCNU_L0ExZWO2L3PtoNB3FiA",
+   "minutes": 9,
+   "views": 16043,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "yXuaSYcszeo",
+   "title": "3 EMA Intraday High Accuracy Strategy | Win Rate 90% |",
+   "channel": "Options 2.0",
+   "channelId": "UCBzj6PmQx7pEuxb7Y4E5vEQ",
+   "minutes": 16,
+   "views": 15930,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "6jLa6vKd56s",
+   "title": "My best profitable intraday trading strategy | Bollinger band and keltner channel best strategy",
+   "channel": "The blogging finance",
+   "channelId": "UCpTjEOh4K9xFtL2GACimv9g",
+   "minutes": 18,
+   "views": 15796,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "VM3BCrmWaW8",
+   "title": "Gold Trading Trick | ₹2000తో రోజుకు ₹500 ఎలా సంపాదించాలి? | ZEE Telugu News",
+   "channel": "Zee Telugu News",
+   "channelId": "UCfWo0Z5PKYd86JfQ5ZE5cWg",
+   "minutes": 5,
+   "views": 15458,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "awbnjB5CLfE",
+   "title": "The Ultimate Ichimoku Sniper Entry For Professional Traders (Tenkan sen bounce)",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 41,
+   "views": 15372,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "zG1IaYVsQNY",
+   "title": "How to Trade Gold Using Fibonacci & Support-Resistance?",
+   "channel": "Charts With Prasad - Official",
+   "channelId": "UCMEiNjdi6i2Of1cQ2GLIQrA",
+   "minutes": 6,
+   "views": 15054,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "O1v4vyObTDE",
+   "title": "🔥 200 EMA Strategy Explained | Best Trading Strategy for Gold, Forex & Crypto (2027)",
+   "channel": "Bullish Master FX",
+   "channelId": "UCqAp2ZBo9pWZAUODe0OiJCw",
+   "minutes": 22,
+   "views": 14542,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "mtnWn9C1kdc",
+   "title": "Ichimoku Cloud Trading Strategy: How To Use It  - PART 2",
+   "channel": "Stock Pro",
+   "channelId": "UCQIRijkQ8zNDe_jR0RhZpVA",
+   "minutes": 15,
+   "views": 14335,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "unJeicaWRk8",
+   "title": "What is GAP? Gap Trading STRATEGY with Examples (works on Forex, Gold, Commodities)",
+   "channel": "VasilyTrader",
+   "channelId": "UCFTBnYJjZFiT_znFiGgWpEA",
+   "minutes": 9,
+   "views": 13776,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "uAOM9kgQvLE",
+   "title": "🔥 I Found Money Printer! Best EMA Settings WITH 9/21-200 EMA Scalping ?",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 8,
+   "views": 13731,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "PyJMKOmDL3c",
+   "title": "The Secret AOX Strategy to Trade Gold || How to use AOX || High-Probability AOX Zones",
+   "channel": "Logicwicks ",
+   "channelId": "UCb9GpsZWLxAjULSsV7yP44g",
+   "minutes": 18,
+   "views": 13728,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "NhCXG8gwdXA",
+   "title": "GOLD TRADING వచ్చేసింది 🔥| Gold Trading In Telugu | How To Do Gold Trading In Telugu",
+   "channel": "Go Gyan - తెలుగు ",
+   "channelId": "UCRDO7SA-y7eAhAkfYTsBypw",
+   "minutes": 8,
+   "views": 13497,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "yDFXLRZX1mc",
+   "title": "THE BEST Stochastic Strategy Ever... Stochastic Pop Trading Strategy",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 6,
+   "views": 12849,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "7Zvt6efiHME",
+   "title": "The 200 EMA Order Block Strategy That Quietly Prints Profits",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 11,
+   "views": 12515,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "E-MWUuKEbp0",
+   "title": "BEST GOLD SCALPING STRATEGY 💥தமிழ்  | High Probability Setup",
+   "channel": "Royale Speed ⚡ ",
+   "channelId": "UCNU_L0ExZWO2L3PtoNB3FiA",
+   "minutes": 6,
+   "views": 12419,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "3-4kW6EYXfY",
+   "title": "Gold Trading For Beginners | Gold Trading Strategy in Telugu | How to Trade Gold in India 2025? |GVS",
+   "channel": "SumanTV Money Management",
+   "channelId": "UCH7nWf-GJF925OhMgshO5oQ",
+   "minutes": 10,
+   "views": 12334,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "ADgYrz-IyFI",
+   "title": "Ichimoku and Fibonacci: A High-Precision Scalping Strategy Explained.",
+   "channel": "PHOENIX TRADES",
+   "channelId": "UCoTgYjBJCjRrz5TCTn03J9g",
+   "minutes": 9,
+   "views": 12312,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "9vIHs29CVAw",
+   "title": "How to trade Double Tops and Double Bottoms in Forex",
+   "channel": "Jason Graystone",
+   "channelId": "UCCDu1S_OmR5XtM-AzL-_U1Q",
+   "minutes": 16,
+   "views": 12298,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "N4fEvqEeAm8",
+   "title": "Double CCI Trading Strategy Scalping Trading Strategy",
+   "channel": "TQFM Trading Strategies",
+   "channelId": "UCKhsT1qLyTJV8vmGOO8jQvA",
+   "minutes": 5,
+   "views": 12136,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "ZtNQf9nNWVg",
+   "title": "The Ichimoku Setup That Spots Breakouts Before They Happen [Part 3]",
+   "channel": "FXStreet",
+   "channelId": "UC7xoPVyj6Av0deAoQqfeJZw",
+   "minutes": 7,
+   "views": 12057,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "gEQRh5GrNrs",
+   "title": "Parabolic SAR Strategy | Master Parabolic SAR Indicator in Tamil",
+   "channel": "The Simple Trade",
+   "channelId": "UCYRB8kDbaW6a1Gufr_qwVTA",
+   "minutes": 9,
+   "views": 11998,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "yGJkaQIhBqY",
+   "title": "My Simple 4H Gold Trading Strategy (Easy and Repeatable)",
+   "channel": "pipwhiz",
+   "channelId": "UCTWZZB8OUujGyqt4TBjVy0A",
+   "minutes": 13,
+   "views": 11920,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "yQBdnuz3-GU",
+   "title": "Secrets Of 200 Moving Average In Trading - Gold Analysis Example",
+   "channel": "Vikinsa Capital Management",
+   "channelId": "UCpc8VMY5S-F7z6WCpi6OUZw",
+   "minutes": 7,
+   "views": 11899,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "hnv2G0bjAHg",
+   "title": "RSI + CCI Strategy for Insane Accuracy (Boost Your Win Rate!) | ep18",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 5,
+   "views": 11885,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "VBOSABe0u2M",
+   "title": "HOW TO TRADE DOUBLE BOTTOM CHART PATTERNS //Forex Price Action Trading  strategies",
+   "channel": "PRICE ACTION EXPERT",
+   "channelId": "UCzpcBH-GXzCduviyDedIm5Q",
+   "minutes": 4,
+   "views": 11497,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "VfadYfUGB7o",
+   "title": "First 4H Candle Strategy 🔥💰 | RI 3.0 | SMC",
+   "channel": "RALLYTOP INVESTING",
+   "channelId": "UCIQnVw7x2xPYIU25HQuZR3g",
+   "minutes": 21,
+   "views": 11440,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "Ks15mZQYWuk",
+   "title": "Keltner Channel Strategy Hindi/Urdu | How to Trade Keltner Channel | Best Keltner Channel Indicator",
+   "channel": "Easy Trading Tips",
+   "channelId": "UCgVKjqEo9skEQIsTRpgb7Aw",
+   "minutes": 8,
+   "views": 11326,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "NMp-s_A68qs",
+   "title": "Best GOLD Strategy 🚀 ICT iFVG New York Session | Tamil",
+   "channel": "Royale Speed ⚡ ",
+   "channelId": "UCNU_L0ExZWO2L3PtoNB3FiA",
+   "minutes": 9,
+   "views": 11279,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "NMmPO7E3bDc",
+   "title": "1-Minute Scalping Strategy That Prints Money (EMA 9/21 VS CCI Setup)",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 10,
+   "views": 11217,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "WODrxQ1c4Ls",
+   "title": "Brahmastra Intraday Trading Strategy for Gold (XAUUSD) | Simple and Powerful",
+   "channel": "Dr Devendra : The Renko King",
+   "channelId": "UCOcYrkQKZuHjEY7rix2FqHg",
+   "minutes": 11,
+   "views": 11182,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "xAX_C0u--RM",
+   "title": "GOLD XAUUSD Trading Strategy MONDAY 30 NOV | XAUUSD Analysis MONDAY 30 NOV | GOLD Forecast MONDAY",
+   "channel": "The Trader Next Door",
+   "channelId": "UCfXPmva20Mc7Jx2zGwY9VYg",
+   "minutes": 9,
+   "views": 11169,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "6-uynMcWphk",
+   "title": "🚀 200 EMA Retest Strategy | Perfect Entry Kaise Le? Best Trading Strategy for Gold & Crypto (2026)",
+   "channel": "Bullish Master FX",
+   "channelId": "UCqAp2ZBo9pWZAUODe0OiJCw",
+   "minutes": 15,
+   "views": 11157,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "5S1yyrjmlcQ",
+   "title": "Every 1HR Candle Contains This Hidden 1MIN Setup",
+   "channel": "Stockraft",
+   "channelId": "UCEf5TGahU9gd72tUAGgouEw",
+   "minutes": 15,
+   "views": 11043,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "KEBUUx1gl4U",
+   "title": "The ONLY Candle Range Theory Strategy You Need in ICT 🔥 | Live Trade In Gold | First Mind",
+   "channel": "First Mind ",
+   "channelId": "UCFF5FBDm00vv8QSqpBkTSQA",
+   "minutes": 6,
+   "views": 10959,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "0Or3iLDXoqk",
+   "title": "🔥 BEST GOLD Trading Strategy 🔥 75% Win Rate | Tamil #xauusd",
+   "channel": "Tamil Traders Academy",
+   "channelId": "UCA6x8qx5r_DE14CEK7gsdlg",
+   "minutes": 16,
+   "views": 10890,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "gqtCE7KG8CA",
+   "title": "Gold 1 Hour Timeframe Strategy 🔥 XAUUSD Trading Strategy | 200 EMA + Retest Entry",
+   "channel": "Bullish Master FX",
+   "channelId": "UCqAp2ZBo9pWZAUODe0OiJCw",
+   "minutes": 12,
+   "views": 10850,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "1Mvk6arnnUI",
+   "title": "The Only 9 EMA Strategy You Need | My Profitable 9 EMA Setup",
+   "channel": "ProfiTrader",
+   "channelId": "UC3Hfmpa2YiVywJSAJZpYwRA",
+   "minutes": 9,
+   "views": 10837,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "qfqo8JWczZU",
+   "title": "The BEST ATR Indicator for Setting Stoploss Like a Pro! 🚀 Pro-Level Trading Secret 💡",
+   "channel": "Syed Aun - Official",
+   "channelId": "UCGeO2nNnWqYpSZyORa55MLA",
+   "minutes": 17,
+   "views": 10664,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "pgGN3kWvGUE",
+   "title": "How to Use Fibonacci Levels in Gold Trading. Fib Retracement, Confluence Zones Explained XAUUSD",
+   "channel": "VasilyTrader",
+   "channelId": "UCFTBnYJjZFiT_znFiGgWpEA",
+   "minutes": 7,
+   "views": 10611,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "Un9tBXidTVc",
+   "title": "This Gold Scalping Strategy Wins 70% of Trades (Fixed Range Volume Profile)",
+   "channel": "Alexander Schmeichel",
+   "channelId": "UCE-r2X6RRCR5g7cL6J0ZLoQ",
+   "minutes": 26,
+   "views": 10494,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "q3fR7qmNyTg",
+   "title": "BEST RSI + William's Fractal Strategy | Stop Losing Trades!",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 9,
+   "views": 10441,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "xx-NNciOYRk",
+   "title": "9-21 EMA Intraday Trading Strategy Indicator | BUY SELL Indicator | Complete Lesson",
+   "channel": "Trade Hunter",
+   "channelId": "UCaGUkOqMP1ECFtJjvvfhIfg",
+   "minutes": 18,
+   "views": 10308,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "Phmse1s2eOI",
+   "title": "🚀 A MELHOR ESTRATÉGIA do Indicador Williams Percent Range (%R) 🔥 Gerou um lucro de +1000% em 1 ano!",
+   "channel": "Silvio Toledo - Trader",
+   "channelId": "UCFkNocUDbHELMCxOyPI6NTw",
+   "minutes": 8,
+   "views": 10305,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "cGs6bACdq4Y",
+   "title": "Profitable Williams Percent Range Strategy | How to Use in Bollinger Bands Forex Scalping Strategy",
+   "channel": "Forex Pasha",
+   "channelId": "UC8UYDnGqxlUzHD5ACWPdJwQ",
+   "minutes": 7,
+   "views": 10182,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "zjH5WB4qXpk",
+   "title": "Backtesting XAUUSD | SMC Trading Strategy (High Win-Rate)",
+   "channel": "Baileysforex",
+   "channelId": "UCCMMTUupJmXyahRaiPs5tJw",
+   "minutes": 27,
+   "views": 10023,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "--2sQGm_zK0",
+   "title": "Easy 1-Minute Forex Scalping Strategy | Sniper Entry Strategy Using Parabolic SAR",
+   "channel": "Forex Strategy Explorer",
+   "channelId": "UCKHwAg59k32d7ovGJHFxYpg",
+   "minutes": 5,
+   "views": 9864,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "HxA1-yYZhko",
+   "title": "How to Trade Gold Using CRT | XAUUSD Strategy",
+   "channel": "Royale Speed ⚡ ",
+   "channelId": "UCNU_L0ExZWO2L3PtoNB3FiA",
+   "minutes": 11,
+   "views": 9602,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "eCz_16zw7iw",
+   "title": "Gold Scalping Strategy Telugu || How to Trade Gold Futures ? బంగారం లాంటి PRICE ACTION స్ట్రాటజీ",
+   "channel": "Telugu Trader Shyam",
+   "channelId": "UCI7qwTSk9wkCXd2XxOPuqjw",
+   "minutes": 13,
+   "views": 9418,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "o8ffzjdmT-c",
+   "title": "5 Minute Scalping Strategy தமிழில் | Simple Forex Gold Strategy for Beginners #forextamil #forex",
+   "channel": "Tamil Traders Academy",
+   "channelId": "UCA6x8qx5r_DE14CEK7gsdlg",
+   "minutes": 15,
+   "views": 9293,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "5mPIs1m3jCg",
+   "title": "My Simple 5 Minute \"First Candle\" Scalping Strategy (Backtested 1000 Times)",
+   "channel": "Deevestments",
+   "channelId": "UCI98GvPwBzz8lKRwgvDF0ew",
+   "minutes": 19,
+   "views": 9271,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "LvF1svMZLyQ",
+   "title": "WILLIAMS % R Indicator - Trading Secrets + Top Strategy Ideas!",
+   "channel": "TheStopHunter",
+   "channelId": "UCJ4E4iWCPqp5S-A0Kf5h-IQ",
+   "minutes": 22,
+   "views": 9228,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "TNtUG9aSqes",
+   "title": "Parabolic SAR + Fractals Strategy for Pocket Option | High Accuracy 1-Minute Setup 🚀",
+   "channel": "SAM Trading Strategies",
+   "channelId": "UCNu9tguuOeR3eokqbRMT1cQ",
+   "minutes": 6,
+   "views": 9176,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "7sTL48NXMcc",
+   "title": "​How to Backtest your strategy for FREE? Tradingக்கு Backtest மிக முக்கியம்! முழு விளக்கம்",
+   "channel": "Dhan Tamil",
+   "channelId": "UCuF8XLks1Dp-dU9lRzMdloA",
+   "minutes": 11,
+   "views": 9159,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "HyXMOAr6kTs",
+   "title": "These EMA Settings Made Me Profitable – Scalping Trading Strategy",
+   "channel": "Trading Data",
+   "channelId": "UCV9hkwgSFkAwS4hN_0oxinA",
+   "minutes": 11,
+   "views": 9036,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "GujnDsXo3Xc",
+   "title": "Easiest & Probably The Most Effective Ichimoku Strategy!",
+   "channel": "PHOENIX TRADES",
+   "channelId": "UCoTgYjBJCjRrz5TCTn03J9g",
+   "minutes": 6,
+   "views": 8805,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "jFECp-6EphE",
+   "title": "High Accuracy 200 EMA & RSI Strategy for Intraday Traders | 15-Min Setup For Daily Profits | CoinDCX",
+   "channel": "CoinDCX and adib noorani",
+   "channelId": "",
+   "minutes": 19,
+   "views": 8699,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "mEng6VeqqpI",
+   "title": "XAUUSD ICT Strategy 🔥 Gold Moves Explained in தமிழ்",
+   "channel": "Royale Speed ⚡ ",
+   "channelId": "UCNU_L0ExZWO2L3PtoNB3FiA",
+   "minutes": 10,
+   "views": 8699,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "BnvV1ZZZamg",
+   "title": "How to do Gold Trading with just Rs.1500? Gold Trading Strategy Tamil",
+   "channel": "Karthick The Trader",
+   "channelId": "UCMyGWNuUM0JF3mC8Nhs9gRw",
+   "minutes": 21,
+   "views": 8620,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "cbU6ZacdaPY",
+   "title": "Candlestick Pattern Masterclass | Hammer vs Hanging Man | Shooting Star vs Inverted Hammer ",
+   "channel": "TIME TO GROW",
+   "channelId": "UCfW2OrMXikSwx89yVHxJtlQ",
+   "minutes": 8,
+   "views": 8163,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "8ApYHDoEVrE",
+   "title": "Parabolic SAR + EMA Strategy Explained | Adib Noorani",
+   "channel": "adib noorani",
+   "channelId": "UC6dNDWaLhz2HuAGdHpzfiSA",
+   "minutes": 17,
+   "views": 7754,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "fpcPX7f_o8s",
+   "title": "Stop Losing in Gold ❌ Use This Range Strategy Instead (XAUUSD) | RANGE CALCULATION IN GOLD",
+   "channel": "Mayank Shukla",
+   "channelId": "UC5a-xKj4RSq5F3wRaez55fg",
+   "minutes": 29,
+   "views": 7384,
+   "queries": [
+    "gold range trading strategy"
+   ]
+  },
+  {
+   "id": "VMSLEFg8hzQ",
+   "title": "TOP 3 XAU/USD Trading Strategies for Beginners |  XAUUSD Live Forex Trading Tamil #forexgold #gold",
+   "channel": "Tamil Traders Academy",
+   "channelId": "UCA6x8qx5r_DE14CEK7gsdlg",
+   "minutes": 37,
+   "views": 7164,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "a1fQlYNsO84",
+   "title": "Catch 2-3 Points Daily with This Gold Scalping Strategy",
+   "channel": "CoinSwitch  and Nifty Technicals by AK",
+   "channelId": "",
+   "minutes": 11,
+   "views": 7116,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "lI5GsTbGrOU",
+   "title": "Best Strategy for Everyone | 200 EMA + Trendline Trading Strategy",
+   "channel": "CAPITAL CHASE ",
+   "channelId": "UC5udKUfHp1oRrWCqaH8fhgg",
+   "minutes": 33,
+   "views": 7101,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "_eF8BdfdcDg",
+   "title": "Big Moves with Pivot + Fibonacci: The Confluence Strategy for Crypto & Gold",
+   "channel": "CoinSwitch  and Nifty Technicals by AK",
+   "channelId": "",
+   "minutes": 19,
+   "views": 6835,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "jIvosVVF8bo",
+   "title": "1 Min Gold Scalping - xauusd Scalping Makes 1350% Profit - Tradingview Indicator Backtest",
+   "channel": "scalping day trading fx",
+   "channelId": "UCFqXza4QdjBVlUS62di_K1g",
+   "minutes": 8,
+   "views": 6811,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "XmZVXh-1roA",
+   "title": "I Tested 1-Minute EMA 9 + 21 + 50 on the Scalping … Does It Actually Work?",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 8,
+   "views": 6767,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "HsPRDoNh4_A",
+   "title": "Gold strategy with low margin| Anyone Can Trade risk reward 1:4 | Tamil Retail Trader - Share Market",
+   "channel": "TAMIL RETAIL TRADER",
+   "channelId": "UC3PW0w9t9Axo6W5r6sAl3oA",
+   "minutes": 10,
+   "views": 6762,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "ZMMuQ2xezns",
+   "title": "How to Trade Double Top and Double Bottom - Forex Trading",
+   "channel": "ForexDoc",
+   "channelId": "UCY8pUHqsa-MZXNpgADSq2UQ",
+   "minutes": 14,
+   "views": 6722,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "oFEVWGMJOVA",
+   "title": "The ONLY ADX Strategy that Works Now",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 8,
+   "views": 6569,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "N-Xh7dklaHg",
+   "title": "RSI + Parabolic SAR Strategy Is So Simple... It Actually Works! 🤯",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 5,
+   "views": 6374,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "19mZnAj23po",
+   "title": "Keltner Channel Strategy made 126% Profit! (Full Tutorial)",
+   "channel": "Quant Tactics",
+   "channelId": "UCxj7XclnSCcw7AnxKPs04DA",
+   "minutes": 8,
+   "views": 6364,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "JU3l2qbqt4Y",
+   "title": "Gold Scalping Strategy for Beginners | தமிழில்",
+   "channel": "Tamil Traders Academy",
+   "channelId": "UCA6x8qx5r_DE14CEK7gsdlg",
+   "minutes": 18,
+   "views": 6310,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "W-ktZGvVPp8",
+   "title": "XAUUSD లో మళ్ళీ TARGET HIT 🔥 | Gold Trading Telugu",
+   "channel": "Go Gyan - తెలుగు ",
+   "channelId": "UCRDO7SA-y7eAhAkfYTsBypw",
+   "minutes": 9,
+   "views": 6299,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "zvP-NIpfN_I",
+   "title": "XAUUSD Volume Strategy | How I Trade Using Volume",
+   "channel": "Royale Speed ⚡ ",
+   "channelId": "UCNU_L0ExZWO2L3PtoNB3FiA",
+   "minutes": 12,
+   "views": 6273,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "Jz-LlIl96NE",
+   "title": "Master Double Bottom Candlestick Chart Pattern I Price action step by step Lesson 17",
+   "channel": "Telugu Stock Channel",
+   "channelId": "UC2qZdIMgg4W6JEnSduyH1cw",
+   "minutes": 12,
+   "views": 6267,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "nDV2qMCRVr0",
+   "title": "Master Gold Trading Strategy | XAUUSD Weekly Analysis #2 | SMC & ICT Hindi",
+   "channel": "FrontMan",
+   "channelId": "UC8mqliSZrxSOttKbV1dCCfQ",
+   "minutes": 19,
+   "views": 6263,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "gI6Piakf05E",
+   "title": "Stop Misusing Keltner Channels ❌ (You’re Doing It Wrong)",
+   "channel": "Ali Casey | StatOasis",
+   "channelId": "UCVt7xaVWsr5Etz6kwwGN9Fg",
+   "minutes": 13,
+   "views": 6246,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "CATfQpOx1Lc",
+   "title": "Double Top Vs Double Bottom: The #1 Trick No One Tells You",
+   "channel": "Genius Trader",
+   "channelId": "UCCgcrnBVyhz4TOsu9p7tlJg",
+   "minutes": 24,
+   "views": 6212,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "4Y3UaNp6iIw",
+   "title": "Forex Trading Entry Setup | High Win Rate Entry Setup Malayalam | Simple SMC Strategy |XAUUSD and FX",
+   "channel": "A2Z Tricks",
+   "channelId": "UC5cEM9qiDsY8wUpUJ1FAuBg",
+   "minutes": 12,
+   "views": 6171,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "XEpXLgS7Z70",
+   "title": "How to Master the art of Daytrading Gold (FIBONACCI FULL GUIDE)",
+   "channel": "Kommon Forex",
+   "channelId": "UCqFQq0D1trrdEYOT2KGJiHg",
+   "minutes": 13,
+   "views": 6145,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "-RxscPo2PPI",
+   "title": "Forex XAUUSD Trading Strategy Tamil | Gold Trading Strategy for Beginners| Forex Trading Tamil #gold",
+   "channel": "Tamil Traders Academy",
+   "channelId": "UCA6x8qx5r_DE14CEK7gsdlg",
+   "minutes": 10,
+   "views": 6118,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "D-VBUcDules",
+   "title": "🔥Gold Trading Strategy in Telugu | Beginners కోసం Powerful Strategy | BTC",
+   "channel": "Go Gyan - తెలుగు ",
+   "channelId": "UCRDO7SA-y7eAhAkfYTsBypw",
+   "minutes": 23,
+   "views": 6112,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "mapHAnqS9nA",
+   "title": "Master Gold Trading (XAU/USD) Like a Pro | Complete A to Z Guide in Telugu",
+   "channel": "TRADER28",
+   "channelId": "UCRmpmzdcutgGtgQ0PwZGDxQ",
+   "minutes": 31,
+   "views": 6045,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "0mRcHti9WZU",
+   "title": "🔥 MASTER CHART FLOW & CANDLE TACTICS | parabolic sar | parabolic sar strategy",
+   "channel": "Russian trader 😎",
+   "channelId": "UCFJtIb6cmnafE2uoJoJfzow",
+   "minutes": 13,
+   "views": 5937,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "HW1mZb38A5E",
+   "title": "Winning Keltner Channel Strategy | Forex Strategies",
+   "channel": "The Academy of Forex",
+   "channelId": "UC_D4Luzz4YNK7GAylSificg",
+   "minutes": 38,
+   "views": 5781,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "Xm6KnUPiMpA",
+   "title": "TLM Strategy Backtest Live | Real-Time Gold Trading Analysis | XAUUSD 1-Minute Chart",
+   "channel": "Trade Like manu",
+   "channelId": "UC-fXgJS3_yzDtBwwvJiz8Ww",
+   "minutes": 13,
+   "views": 5781,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "9D4gJ9LdOvA",
+   "title": "Is this an Insane 1-Minute Scalping Strategy (EMA 9 & 21 + RSI) with a 90% Win Rate???",
+   "channel": "The Academy of Forex",
+   "channelId": "UC_D4Luzz4YNK7GAylSificg",
+   "minutes": 10,
+   "views": 5683,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "gni1d4ylogI",
+   "title": "Master Double Top Candlestick Pattern I Price Action Step by Step Lesson 18",
+   "channel": "Telugu Stock Channel",
+   "channelId": "UC2qZdIMgg4W6JEnSduyH1cw",
+   "minutes": 9,
+   "views": 5594,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "xk3m6Y3-VYY",
+   "title": "XAUUSD Golden Strategy in Telugu – Complete Trade in 30 Minutes!",
+   "channel": "Hey Trader",
+   "channelId": "UCNNGquylWmBrBhdemw1Ki0w",
+   "minutes": 11,
+   "views": 5344,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "Kr5d0Dg1EXU",
+   "title": "DOUBLE TOP & DOUBLE BOTTOM PATTERNS 🔥 | Master These Reversal Patterns",
+   "channel": "Tradewith Sudharshan",
+   "channelId": "UCXJIEHEjvyibllntJGlok6A",
+   "minutes": 20,
+   "views": 5270,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "88xAJCkB6SI",
+   "title": "Monday का Gap Up/ Gap Down पता करो Secret Tool से 🔥 #forextrading ",
+   "channel": "Forex Dham and Trade with Sanchit",
+   "channelId": "",
+   "minutes": 8,
+   "views": 5067,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "za6pnh7eqWQ",
+   "title": "Gold Petal Tradingக்கு இந்த ஒரு Retest Strategy போதும் ! இந்த Timeல தான் Entry ஆ ?",
+   "channel": "Dhan Tamil",
+   "channelId": "UCuF8XLks1Dp-dU9lRzMdloA",
+   "minutes": 14,
+   "views": 5000,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "edkFnZ0_1LU",
+   "title": "Simple GOLD XAUUSD Fibonacci Trading Strategy",
+   "channel": "VasilyTrader",
+   "channelId": "UCFTBnYJjZFiT_znFiGgWpEA",
+   "minutes": 7,
+   "views": 4801,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "gRsr_t0hOrk",
+   "title": "The Stochastic Strategy That Actually Works — Proven in 2,440 Trades",
+   "channel": "Asia Forex Mentor – Ezekiel Chew",
+   "channelId": "UCkfxUoN3MoZosHVA3Ugambg",
+   "minutes": 16,
+   "views": 4694,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "mcOK5PfzkvQ",
+   "title": "This Indicator Tells Me Everything Before It Happens",
+   "channel": "CoinDCX and adib noorani",
+   "channelId": "",
+   "minutes": 35,
+   "views": 4462,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "E0czJOjPpCQ",
+   "title": "Hammer Candle Strategy with 9 SMA (High Win Rate Setup)",
+   "channel": "Pipshere",
+   "channelId": "UCSBfj1KNDes3B7rfIB_it3Q",
+   "minutes": 4,
+   "views": 4358,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "oET5fYFOw2o",
+   "title": "How to Decide Entry, 5 Points SL, and Target in GOLD Trading? | Unique Telugu Trader",
+   "channel": "Unique Telugu Trader.(UTT)",
+   "channelId": "UCLhHZdQS4yZj7AOwDk7rLKw",
+   "minutes": 9,
+   "views": 4324,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "JxgCXibp_nA",
+   "title": "Williams % R indicator | Best Scalping Indicator| Best Intraday trading indicator |",
+   "channel": "Dr. Harish shahi market expert",
+   "channelId": "UCizDdfE2MuD5Fitx-J9E1Sg",
+   "minutes": 6,
+   "views": 4308,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "8PJaTHsOh1w",
+   "title": "Vinod Kumar : Gold Trading for Beginners | Gold Trading Strategy | Gold Rate Today #gold #investment",
+   "channel": "SumanTV Business",
+   "channelId": "UCTsDJZgK5KEa8F1Fneycwlw",
+   "minutes": 8,
+   "views": 4243,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "8VvTF4gK81U",
+   "title": "🟢Don’t Scalp Gold Until You Add This ADX Rule",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 9,
+   "views": 4183,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "i79n6MSPGSo",
+   "title": "I Tried 3 EMA Scalping Strategy… The Results Were Insane!",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 9,
+   "views": 4171,
+   "queries": [
+    "XAUUSD 3 EMA scalping strategy"
+   ]
+  },
+  {
+   "id": "1yZmBnCKkBU",
+   "title": "Best Gold Strategy on TradingView? 6 Stochastic Indicators, 1 Matters",
+   "channel": "Technical Trading",
+   "channelId": "UCRZ1A3Q6h7ZtROT42mFNt3g",
+   "minutes": 12,
+   "views": 4148,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "B6qpB7NYrKM",
+   "title": "Best Parabolic SAR Settings for 4-Hour Chart Revealed!",
+   "channel": "The Professor Trades",
+   "channelId": "UCIJYJqWt0qHZnqVvnmuL0OA",
+   "minutes": 9,
+   "views": 4036,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "3OBF0wisyAQ",
+   "title": "⭐I Scalped 100 Trades Using 1MINUTE EMA 9/21 + VWAP! (Here’s What Happened)!",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 8,
+   "views": 3755,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "SWgEzlc0VY8",
+   "title": "XAUUSD Scalping Strategy 🔥 | Live Gold Trade | High Accuracy Forex Strategy #sruthanstox",
+   "channel": "SRUTHAN STOX",
+   "channelId": "UClf53a1pbZ1mVBu_HBiNXhg",
+   "minutes": 8,
+   "views": 3741,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "sQOYULLSsP0",
+   "title": "“1 Minute Scalping Strategy EMA 9 + CCI  The Secret Combo You’ve Never Tried!”",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 5,
+   "views": 3409,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "ksG21T6rT54",
+   "title": "EMA SECRET! 🔥 Find Perfect Entries With EMA 50 & 200 | EMA Trading Strategy",
+   "channel": "Trade with Nauman",
+   "channelId": "UChgK7veY8n19EoXT-S8JZDg",
+   "minutes": 14,
+   "views": 3373,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "zvwzyY9Iq3Q",
+   "title": "5Min Gold Miniக்கான CPR Trading strategy தெளிவான Entry, Target & Stop loss ! முழு விளக்கம் தமிழில்",
+   "channel": "Dhan Tamil",
+   "channelId": "UCuF8XLks1Dp-dU9lRzMdloA",
+   "minutes": 15,
+   "views": 3284,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "6RAowoGx3A0",
+   "title": "Gold Awesome Strategy for Intraday Trading | எப்படி Trade பண்ணவேண்டும் ? Strategy விளக்கம் தமிழில்",
+   "channel": "Dhan Tamil",
+   "channelId": "UCuF8XLks1Dp-dU9lRzMdloA",
+   "minutes": 14,
+   "views": 3197,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "rAu6CcU_VF0",
+   "title": "The \"First Candle Rule\" Is The Easiest Way To Become Profitable FAST (ORB)",
+   "channel": "CeeWilli ",
+   "channelId": "UCAJxW3ES7crphV_ctcDbcVw",
+   "minutes": 17,
+   "views": 3170,
+   "queries": [
+    "gold first candle strategy"
+   ]
+  },
+  {
+   "id": "QJZIAzAqgzM",
+   "title": "Winning Gold Strategy Using Keltner Channel",
+   "channel": "Ashish Kyal, CMT, Author",
+   "channelId": "UCymL7aQEK9oHZtjv6wGa4gw",
+   "minutes": 11,
+   "views": 3062,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "C_eL-jEZwwA",
+   "title": "I Tested the 9, 21, 50 EMA Scalping 1Minute Strategy 100 Times — Is It Profitable?",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 8,
+   "views": 2972,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "xBQkzDkz9HA",
+   "title": "Gold Trading For Beginners | How to Trade Gold in India 2025?| Gold Trading Strategy in Telugu | GVS",
+   "channel": "SumanTV Money",
+   "channelId": "UC6LBfb9FJELcQ8UZsfylATg",
+   "minutes": 7,
+   "views": 2833,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "r9RNnt3Ar-E",
+   "title": "Gold Trading for Beginners 2025 | How to Build Your Gold Trading Strategy | GVS | SumanTV Business",
+   "channel": "SumanTV Business",
+   "channelId": "UCTsDJZgK5KEa8F1Fneycwlw",
+   "minutes": 7,
+   "views": 2804,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "F4rpASNrG44",
+   "title": "How to start Gold trading with 40,000 Capital ? தெளிவான Strategy ! Entry & Exit rules இதுதான் !",
+   "channel": "Dhan Tamil",
+   "channelId": "UCuF8XLks1Dp-dU9lRzMdloA",
+   "minutes": 17,
+   "views": 2712,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "P2blwlBNJiE",
+   "title": "Best Gold Trading Strategy 2026 🔥 | High Probability XAUUSD Setup | Telugu",
+   "channel": "TRADER ANIL",
+   "channelId": "UCmKOYmjb5owydmgj8uI28Eg",
+   "minutes": 10,
+   "views": 2637,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "3BV2HI6PJL4",
+   "title": "Best Trading strategy for Gold Trader !Open = High / Low எளிமையான Strategy தமிழில் முழு விளக்கம்",
+   "channel": "Dhan Tamil",
+   "channelId": "UCuF8XLks1Dp-dU9lRzMdloA",
+   "minutes": 14,
+   "views": 2616,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "Tqk9DEcsw5U",
+   "title": "Gold Trading For Beginners | Gold Trading Strategy in Telugu | How to Trade Gold in India 2025? |GVS",
+   "channel": "SumanTV Money Management",
+   "channelId": "UCH7nWf-GJF925OhMgshO5oQ",
+   "minutes": 11,
+   "views": 2530,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "f334Shoo_EM",
+   "title": "Gold Secret Trading Strategy",
+   "channel": "Yours Telugu Trader",
+   "channelId": "UC5BNLQLWNW68G0gz6hv0z9Q",
+   "minutes": 12,
+   "views": 2439,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "G4Pol3LTc_s",
+   "title": "This Fibonacci Strategy on Gold Is Crazy Profitable (1Minute Scalping)",
+   "channel": "Hector ",
+   "channelId": "UCkIygDBRg_XMFT4CtCNZasg",
+   "minutes": 6,
+   "views": 2431,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "wb09xNtWV3k",
+   "title": "Why Gold Scalping Fails (It's Not the Strategy) | EMA 9/21 + RSI Fix",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 8,
+   "views": 2425,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "FbfdzpKSxLA",
+   "title": "Most Traders Use ADX Wrong | Pocket Option 1-Minute Strategy That Makes Sense",
+   "channel": "SAM Trading Strategies",
+   "channelId": "UCNu9tguuOeR3eokqbRMT1cQ",
+   "minutes": 8,
+   "views": 2400,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "nEAENxwFg9g",
+   "title": "How to Trade Gold Mini? VWAP + EMA Strategy முழுவிளக்கம் தமிழில்",
+   "channel": "Dhan Tamil",
+   "channelId": "UCuF8XLks1Dp-dU9lRzMdloA",
+   "minutes": 20,
+   "views": 2393,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "7hffjYaXX2E",
+   "title": "Best Stochastic RSI Settings and Strategy (Full Setup)",
+   "channel": "Michael Whitman",
+   "channelId": "UCnf_4MBIr--PcLdQyKuGzPQ",
+   "minutes": 8,
+   "views": 2376,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "rsIJhdn17RE",
+   "title": "What I’m Watching as December Begins | Ichimoku Weekly Forecast | Forex, Gold, NVDA, BTCUSD etc",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 23,
+   "views": 2346,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "oIYR8ewmBqg",
+   "title": "Mastering Gold Trading: Using Stochastic Oscillator Effectively",
+   "channel": "Jason Sen - Day Trade Ideas",
+   "channelId": "UCsiNuCV2Dyc-i8uVL1koPiA",
+   "minutes": 7,
+   "views": 2170,
+   "queries": [
+    "gold stochastic strategy"
+   ]
+  },
+  {
+   "id": "IP-NzdKd0r4",
+   "title": "Gold Trend Following Strategy | 3 EMA + ADX Trend Trading Setup",
+   "channel": "Commodities by Dhan",
+   "channelId": "UCrcRyyblnDiI4YBDcigQMEg",
+   "minutes": 11,
+   "views": 2118,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "EIy0zBKjrNY",
+   "title": "“Live Gold Trade Using Order Block Strategy 🔥 2 Weeks P&L Revealed | Forex Telugu” #sruthanstox",
+   "channel": "SRUTHAN STOX",
+   "channelId": "UClf53a1pbZ1mVBu_HBiNXhg",
+   "minutes": 7,
+   "views": 1999,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "iRu-gfsJG24",
+   "title": "Keltner Channel Breakout Strategy |  High Probability Intraday Setup",
+   "channel": "Ecom Udaan",
+   "channelId": "UC2edblmezUn1Aj4YCiyunZg",
+   "minutes": 22,
+   "views": 1928,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "6MObmLz0GWs",
+   "title": "I Tested the EMA 9/21 + 50 Scalping Strategy: The Truth About Win Rates!",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 8,
+   "views": 1921,
+   "queries": [
+    "XAUUSD 9 EMA 21 EMA scalping"
+   ]
+  },
+  {
+   "id": "kVp22GYONm8",
+   "title": "Gold Trading Strategy In Telugu #goldtrading #sruthanstox",
+   "channel": "SRUTHAN STOX",
+   "channelId": "UClf53a1pbZ1mVBu_HBiNXhg",
+   "minutes": 8,
+   "views": 1804,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "ad8PzBASh_s",
+   "title": "1-Minute Scalping Strategy: ADX & Keltner Channels (High Win Rate!)",
+   "channel": "Trade Snipe",
+   "channelId": "UCYaFJO3eY3C7_TCkcH3E8wA",
+   "minutes": 8,
+   "views": 1774,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "83fH4j385o8",
+   "title": "Renko Fibonacci Strategy on Gold… Every Single Trade Won",
+   "channel": "Renko Trader",
+   "channelId": "UCkWg-Q1yHg2XVen10kJZh_g",
+   "minutes": 6,
+   "views": 1716,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "icWgq140eeE",
+   "title": "XAUUSD Gold Scalping Strategy Explained",
+   "channel": "Forex Worker",
+   "channelId": "UCk8U7_Kpk5CHlHFYavhgr5g",
+   "minutes": 4,
+   "views": 1675,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "lPhQUUxK62Y",
+   "title": "Average Directional Index(ADX) Strategy EA: Advanced Trading Strategy with Features for MT4 & MT5",
+   "channel": "TradecianAlgo",
+   "channelId": "UCR9nSp6aIvR7cunH2utg7aQ",
+   "minutes": 11,
+   "views": 1625,
+   "queries": [
+    "XAUUSD ADX strategy"
+   ]
+  },
+  {
+   "id": "wK36VyTv0Zc",
+   "title": "Discover the Most Powerful Williams Percent Range Strategy for Trading Bullion Twins",
+   "channel": "Rayna Insights",
+   "channelId": "UCr8lbEfiN9kMdzFPRtcOtCw",
+   "minutes": 6,
+   "views": 1553,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "Ph6Pzr9saEQ",
+   "title": "9, 15 + 200 EMA Strategy Complete Guide | Complete Rules & Entry Logic 📊⚡",
+   "channel": "Trader Sumedh",
+   "channelId": "UCf_TAuLty98Zdx1I67ktoJQ",
+   "minutes": 22,
+   "views": 1488,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "tSF6NWajJGg",
+   "title": "The Simplest Ichimoku Strategy for Gold | 12 Years Backtest & Optimization",
+   "channel": "TradeGar Ali",
+   "channelId": "UCaJHs8_Hl_Hg4vp6kKFuFag",
+   "minutes": 14,
+   "views": 1315,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "H0aCG0kZlug",
+   "title": "Inducement Structure Mapping in Gold 🔥 SMC XAUUSD Trading Strategy (Telugu)",
+   "channel": "DP The Trader SMC",
+   "channelId": "UCJBdWQh5TNHZZ96jinwAqBw",
+   "minutes": 29,
+   "views": 1251,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "xjImcmXIjMs",
+   "title": "HOW TO TRADE GOLD (XAUUSD) SMC",
+   "channel": "PRINCE FOREX ",
+   "channelId": "UCbCAKxsELe8pZ5llHtb_63A",
+   "minutes": 15,
+   "views": 1105,
+   "queries": [
+    "XAUUSD SMC strategy simple"
+   ]
+  },
+  {
+   "id": "VOzEKGv-8eI",
+   "title": "Master Double Top & Double Bottom | Full Strategy + Entry, Stop Loss, & Target | Time to grow ",
+   "channel": "TIME TO GROW",
+   "channelId": "UCfW2OrMXikSwx89yVHxJtlQ",
+   "minutes": 21,
+   "views": 1093,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "P-YdCEyOUkI",
+   "title": "XAUUSD Analysis Today : Gap Trading Strategy on GOLD",
+   "channel": "ForexWizard",
+   "channelId": "UCmS9_AgMmhUKHvWjPJEc3cQ",
+   "minutes": 5,
+   "views": 1076,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "KG6UGaxEbi4",
+   "title": "Ichimoku Cloud Strategy on Gold: Simple Forex Trade Setup for Consistent Profits",
+   "channel": "The Scruffy Trader",
+   "channelId": "UCC5gLHCPz_49xt2CDraKCnQ",
+   "minutes": 15,
+   "views": 1051,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "pCqONpSvpn8",
+   "title": "The Only Keltner Channel Strategy You Will Ever Need",
+   "channel": "Michael Whitman",
+   "channelId": "UCnf_4MBIr--PcLdQyKuGzPQ",
+   "minutes": 6,
+   "views": 988,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "X70OxPtd35A",
+   "title": "One Fibonacci Setup That Changed My Gold Trading || 30M Fibonacci Strategy for XAUUSD",
+   "channel": "Trade With Ankush",
+   "channelId": "UC915bhkRPNE__jsvV3GOYZA",
+   "minutes": 16,
+   "views": 977,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "75A6IZ7xN9o",
+   "title": "Stochastic + Parabolic SAR: The Most Accurate Forex Entry Strategy (92% Precision Setup)",
+   "channel": "Lexyducation",
+   "channelId": "UCG1b6152umBe-Mvn5n_EP-Q",
+   "minutes": 7,
+   "views": 912,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "njamb7YME9g",
+   "title": "Gold Breakout Strategy | Easy to Execute | தமிழில் | Tamil Retail Trader - Share Market",
+   "channel": "TAMIL RETAIL TRADER",
+   "channelId": "UC3PW0w9t9Axo6W5r6sAl3oA",
+   "minutes": 13,
+   "views": 907,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "iwjJk79Vooo",
+   "title": "How to Use ATR Indicator for Perfect Stoploss | Volatility Trading Guide",
+   "channel": "TIME TO GROW",
+   "channelId": "UCfW2OrMXikSwx89yVHxJtlQ",
+   "minutes": 5,
+   "views": 903,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "4_OlvrrGYBw",
+   "title": "GOLD BEST TIME BASED NEW YORK SESSION STRATEGY IN TAMIL | ZENO FX",
+   "channel": "ZENO FX",
+   "channelId": "UCRJrcKx0chgRYJESSND19jw",
+   "minutes": 12,
+   "views": 854,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "C9dfB22KVaU",
+   "title": "Williams %R Indicator: Complete Trading Guide & Strategy",
+   "channel": "WaveLabs",
+   "channelId": "UC2BRSbirIsBWDLuLIsWT84A",
+   "minutes": 6,
+   "views": 832,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "EY3QyMhXF6c",
+   "title": "Hammer Candle Strategy: The Only Guide You Need (95% Trader's Get This Wrong) || Ahmed Xm",
+   "channel": "MOBILE FOREX",
+   "channelId": "UCxY8SEjowjkEECMWmxrv-Wg",
+   "minutes": 7,
+   "views": 815,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "H2QLMvoZM5w",
+   "title": "High-Win Rate Gold Scalping: The CCI + ATR Secret",
+   "channel": "Street Scalper",
+   "channelId": "UCdkhDNUj9ZwpZXcns019P5w",
+   "minutes": 5,
+   "views": 663,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "-QRwkIyD_rk",
+   "title": "Gold Mini Reversal Strategy అస్సలు మిస్ అవ్వొదు | Gold Mini Strategy | Gold trading in Telugu",
+   "channel": "Dhan Telugu",
+   "channelId": "UCjcqlv6rUoSTtbVurlqcQHg",
+   "minutes": 8,
+   "views": 659,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "nPhw3ZvalJs",
+   "title": "How to Use Fibonacci Retracement in Gold XAUUSD Trading",
+   "channel": "VasilyTrader",
+   "channelId": "UCFTBnYJjZFiT_znFiGgWpEA",
+   "minutes": 8,
+   "views": 654,
+   "queries": [
+    "gold fibonacci retracement strategy"
+   ]
+  },
+  {
+   "id": "Bl8pUm1M9Y4",
+   "title": "I Tried This 1Minute EMA 9/21 + Keltner Channel Scalping (Shocking Results ,WIN 75%)!",
+   "channel": "Modern Scalping ",
+   "channelId": "UCb7vfYMYJZ1l577t28v2dqA",
+   "minutes": 8,
+   "views": 611,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "-xeWEKt-p80",
+   "title": "How to Trade NFP in XAUUSD Gold | Gold Analysing in Tamil | தமிழில் #nfp #xauusd #majestictrader",
+   "channel": "Majestic Trader",
+   "channelId": "UCLHixx46lYZP6nZ_Fa3Om0A",
+   "minutes": 21,
+   "views": 588,
+   "queries": [
+    "gold trading strategy tamil"
+   ]
+  },
+  {
+   "id": "EoXNhdP3SQQ",
+   "title": "XAUUSD Gold Trading 🔥 Stop Loss எங்கே வைக்க வேண்டும்? | Smart SL Strategy for Forex Traders (Tamil)",
+   "channel": "Rangish FX Trader ",
+   "channelId": "UCZk_HhBzL-ej_7wM7Vp80MQ",
+   "minutes": 13,
+   "views": 536,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "aN6dVC4R58c",
+   "title": "Is This Williams %R Moving Average Strategy Actually Profitable on Gold?",
+   "channel": "TakePropips Trading Solutions",
+   "channelId": "UC005Ccc15JWbKXp2KFXz5Rg",
+   "minutes": 4,
+   "views": 535,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "4-ltlSSPK0E",
+   "title": "XAUUSD Analysis Today : Gap Trading Strategy",
+   "channel": "ForexWizard",
+   "channelId": "UCmS9_AgMmhUKHvWjPJEc3cQ",
+   "minutes": 5,
+   "views": 495,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "EPn4qD9HHaE",
+   "title": "I Tested the MACD + Parabolic SAR Strategy on Gold... Does It Actually Work?",
+   "channel": "TakePropips Trading Solutions",
+   "channelId": "UC005Ccc15JWbKXp2KFXz5Rg",
+   "minutes": 4,
+   "views": 470,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "EadEsI4WPGg",
+   "title": "I Tested the CCI + MACD Strategy on Gold... Here’s What Happened #ForexTrading",
+   "channel": "TakePropips Trading Solutions",
+   "channelId": "UC005Ccc15JWbKXp2KFXz5Rg",
+   "minutes": 4,
+   "views": 468,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "UsQxWFQJ2xc",
+   "title": "I Tested the Moving Average ATR Strategy on Gold and Here’s What Happened",
+   "channel": "TakePropips Trading Solutions",
+   "channelId": "UC005Ccc15JWbKXp2KFXz5Rg",
+   "minutes": 4,
+   "views": 466,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "32v11SFrtIY",
+   "title": "MA Tunnel Strategy Explained LIVE | GOLD Buy on Dip, Breakout & Ichimoku Analysis",
+   "channel": "Forex Trader Waqas | Crenza Forex ",
+   "channelId": "UCHHxL7TUMVG2vCUctggLQXg",
+   "minutes": 39,
+   "views": 458,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "G7uaJ_r526s",
+   "title": "1 Min Scalping On Gold & Ethereum: 9, 15 + 200 EMA Combination Strategy! 📈💥",
+   "channel": "Trader Sumedh",
+   "channelId": "UCf_TAuLty98Zdx1I67ktoJQ",
+   "minutes": 11,
+   "views": 442,
+   "queries": [
+    "gold 200 EMA strategy"
+   ]
+  },
+  {
+   "id": "IjKIGcNFj7o",
+   "title": "BEST GOLD FUNDED ACCOUNT STRATEGY | XAUUSD Best Trading Strategy | Funded Account Challenge Telugu",
+   "channel": "TRADER ANIL",
+   "channelId": "UCmKOYmjb5owydmgj8uI28Eg",
+   "minutes": 12,
+   "views": 377,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "JSRds3M4_4A",
+   "title": "Gold Open = High or Low Intraday Strategy || Dhan Telugu",
+   "channel": "Dhan Telugu",
+   "channelId": "UCjcqlv6rUoSTtbVurlqcQHg",
+   "minutes": 6,
+   "views": 351,
+   "queries": [
+    "gold trading strategy telugu"
+   ]
+  },
+  {
+   "id": "bwaqnuKQnqY",
+   "title": "Williams %R and MACD Duo for Swing Trading | Trading Core",
+   "channel": "Trader Core",
+   "channelId": "UC-6MtiFKCdwXdABAcnnLKsg",
+   "minutes": 9,
+   "views": 315,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "TqzrHanQOgQ",
+   "title": "How to Trade Gold Using Fair Value Gaps (FVG) | XAUUSD (2026)",
+   "channel": "Moe",
+   "channelId": "UCzy05WFTiOHkfbxb7WfwL0g",
+   "minutes": 26,
+   "views": 298,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "SrDRXOhdpZA",
+   "title": "The Best Williams Percentage Range Scalping Strategy ｜ Better than RSI and Stochastic #000",
+   "channel": "Lauren Hoffner ",
+   "channelId": "UCKaj9Bl8wIlPb3sK--f3t9A",
+   "minutes": 7,
+   "views": 288,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "Rtrs3IotnJw",
+   "title": "Can This Simple 2-Indicator Gold Trading Strategy Actually Work? | XAUUSD",
+   "channel": "TakePropips Trading Solutions",
+   "channelId": "UC005Ccc15JWbKXp2KFXz5Rg",
+   "minutes": 4,
+   "views": 278,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "O1jmF0Y90xw",
+   "title": "Best Free TradingView Strategy 2026 | Gold & Crypto Backtest + Settings Tutorial",
+   "channel": "Ario PineLab",
+   "channelId": "UC863slH1Q4PbJbT2SBWr2Vg",
+   "minutes": 15,
+   "views": 278,
+   "queries": [
+    "XAUUSD tradingview strategy backtest"
+   ]
+  },
+  {
+   "id": "pa5EWF1fBGo",
+   "title": "How to trade with Williams %R",
+   "channel": "Michael Nauss CMT (StatsEdgeTrading)",
+   "channelId": "UCbWneBjJmBUCVmD-rJ8YNmQ",
+   "minutes": 5,
+   "views": 258,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "dwvLnvUm57w",
+   "title": "Parabolic SAR Scalping - Entry & Exit Strategy For Quick Trades",
+   "channel": "The Forex Geek",
+   "channelId": "UCiCOv9sF7pMPbcxhVKnWE4Q",
+   "minutes": 10,
+   "views": 252,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "MIWKGExMcFY",
+   "title": "Trendspider backtesting Gold futures - Hammer strategy",
+   "channel": "Hawaii Trading Academy",
+   "channelId": "UCuAC5TsSIfd33XlKMuPvxcw",
+   "minutes": 4,
+   "views": 252,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "Kv0i2yWbxbk",
+   "title": "WHEN THE CHARTS ALIGN RIGHT ! Xauusd Trading Strategy ! Forex Trading",
+   "channel": "Trading with Emma | Signals & Strategies⭐️",
+   "channelId": "UC20vosQl0neZukRd9WT-jWA",
+   "minutes": 7,
+   "views": 219,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "RyqeloDU1LU",
+   "title": "Double Top & Double Bottom Explained in Telugu | Buy & Sell Signals | Stock Market Chart Patterns",
+   "channel": "Money Edge",
+   "channelId": "UCy5sUL9rkxf44kIjVJCJlMA",
+   "minutes": 13,
+   "views": 217,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "pNS3Ci5FSDM",
+   "title": "Best Indicator for Gold Scalping | XAUUSD Intraday Trading Setup",
+   "channel": "XM South Asia",
+   "channelId": "UCx9QxRXsnt3S0y5VyaJDM3A",
+   "minutes": 7,
+   "views": 186,
+   "queries": [
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "hBmqqv7jJPU",
+   "title": "A Deep Dive Williams Percentage Range - A New Way",
+   "channel": "SPX Income System - AntiVestor",
+   "channelId": "UCSdDs7-S3S0_G7uCEjKhf-Q",
+   "minutes": 37,
+   "views": 135,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "m-W0CsQ9uhQ",
+   "title": "Gold Price Action Strategy: How to Trade the XAUUSD \"Wick Trap\"",
+   "channel": "FXNX",
+   "channelId": "UCS6unVelYbZkUrTrvAJ2P4A",
+   "minutes": 4,
+   "views": 121,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "6MqNy0IgaPk",
+   "title": "Williams & Williams M5 Strategy - Part 2 | Trading Highlights",
+   "channel": "Project Trade",
+   "channelId": "UCT7uOrCibbAFPCJ9QjtBhkQ",
+   "minutes": 18,
+   "views": 109,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "gxu7zC3xjgQ",
+   "title": "XAUUSD Technical Analysis in Hindi | Gold Trading Strategy, Momentum Breakout & Stop Loss",
+   "channel": "M R Associates",
+   "channelId": "UCYvVZ3klhxeBsn8XUK96RqQ",
+   "minutes": 16,
+   "views": 106,
+   "queries": [
+    "XAUUSD support resistance breakout rules"
+   ]
+  },
+  {
+   "id": "4F_5PEwBU54",
+   "title": "Parabolic SAR And Williams%R 2 Minute Scalp Trading Strategy For Beginners Top Forex Strategy 2026",
+   "channel": "Gus Schmidt",
+   "channelId": "UCP7QrI61WwqPZnzBFWnd5EA",
+   "minutes": 12,
+   "views": 98,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "CFone3L5LcM",
+   "title": "Fair Value Gap Trading Strategy Explained (XAUUSD Gold) - Micro Forex",
+   "channel": "Micro Forex",
+   "channelId": "UC1vVt9qHBNd74I-xrEWUbAQ",
+   "minutes": 13,
+   "views": 95,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "y73AJDznkEY",
+   "title": "How to Trade Fair Value Gap in Gold (XAU/USD Strategy) #goldtrading",
+   "channel": "Beginners Trading With Shubham",
+   "channelId": "UC10-X5h_UPjargwI_K1yCOw",
+   "minutes": 15,
+   "views": 71,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "OS8MQSQqUZs",
+   "title": "Hammer Candlestick Pattern Explained | Best Buy Signal? | Forex & Forex trading video For Beginners ",
+   "channel": "RKB Trading World",
+   "channelId": "UCcyH37eXrAdewB0_zGGP6cw",
+   "minutes": 9,
+   "views": 63,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "gpObTiDmJew",
+   "title": "The ATR Stop Loss Trick Pro Traders Never Reveal | Profit Charts",
+   "channel": "Profit Charts",
+   "channelId": "UCPZICIJMu-Q1bHab4uZcLzg",
+   "minutes": 7,
+   "views": 61,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "cp2bnIhKq-I",
+   "title": "Gold Trading Strategy: How to Master XAUUSD Volatility & Institutional Traps",
+   "channel": "FXNX",
+   "channelId": "UCS6unVelYbZkUrTrvAJ2P4A",
+   "minutes": 5,
+   "views": 56,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "Q2zCOzQ0xgw",
+   "title": "Hammer Candle Strategy for Gold Trading | High-Probability XAU/USD Entry Setup",
+   "channel": "Logicaltraper",
+   "channelId": "UCIJBNxUZyKQHguQ1vVxHbPA",
+   "minutes": 20,
+   "views": 50,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "IZ6scZCeySE",
+   "title": "CCI Trend on Gold: Real Tick Backtest, Every Setting Shown ($3,000 → $20,778)",
+   "channel": "Real Tick Lab",
+   "channelId": "UCwjY72TwfW0nJRz-HsUA9dQ",
+   "minutes": 6,
+   "views": 49,
+   "queries": [
+    "gold CCI strategy"
+   ]
+  },
+  {
+   "id": "1PKr8nHpmt0",
+   "title": "Price Gap Strategy on XAUUSD: 475 Trades Selling Gold (6-Year Backtest)",
+   "channel": "Alpha Unpacked",
+   "channelId": "UCVgbVOnuoGUblBQ8K2OsTmg",
+   "minutes": 9,
+   "views": 48,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "wugii1u5US8",
+   "title": "Heikin Ashi + Parabolic SAR on Gold: Real Tick Backtest, Every Setting Shown ($2,000 → $26,297)",
+   "channel": "Real Tick Lab",
+   "channelId": "UCwjY72TwfW0nJRz-HsUA9dQ",
+   "minutes": 7,
+   "views": 45,
+   "queries": [
+    "XAUUSD parabolic SAR strategy"
+   ]
+  },
+  {
+   "id": "V0MuKMtT4HQ",
+   "title": "Where to Put Your Stop Loss on Gold: The ATR Method (XAUUSD)",
+   "channel": "Smartomatic",
+   "channelId": "UCkq5IAprMwXNe1OO2T4V_0Q",
+   "minutes": 9,
+   "views": 34,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "6aRKULfhHlA",
+   "title": "Gold Scalping Indicator Full Tutorial: 7-Rule Checklist, Stop Loss + 4 Take Profits (XAUUSD 5m)",
+   "channel": "Beyond the Markets Trading",
+   "channelId": "UCfejVXT-3adrMqEBQ9-MoxQ",
+   "minutes": 11,
+   "views": 30,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "JTWzRQPBXBU",
+   "title": "Xauusd sell at  fair value gap, break out trading strategy ,smart money concept ,,,fair value gap.",
+   "channel": "Ningaraj trades",
+   "channelId": "UCgMT8TNH_XHjNLbft89ho0Q",
+   "minutes": 8,
+   "views": 29,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "w-JXQPGwgUE",
+   "title": "How to Trade the Opening Gap on XAUUSD (Gold) – Monday Strategy",
+   "channel": "Thabiso Moloi",
+   "channelId": "UCGGJMIi0ORV2qkzdFEp3NZw",
+   "minutes": 4,
+   "views": 27,
+   "queries": [
+    "XAUUSD monday gap strategy"
+   ]
+  },
+  {
+   "id": "hG3EHbsDlB4",
+   "title": "Keltner Channel Trading Strategy: 5 High-Probability Setups",
+   "channel": "FXNX",
+   "channelId": "UCS6unVelYbZkUrTrvAJ2P4A",
+   "minutes": 5,
+   "views": 25,
+   "queries": [
+    "gold keltner channel strategy"
+   ]
+  },
+  {
+   "id": "xp-d2sQcj3Y",
+   "title": "Williams %R on TradingView: The Teenage Trading Champion",
+   "channel": "TrendWise",
+   "channelId": "UCo374qad40e23PXml4k9PSA",
+   "minutes": 7,
+   "views": 22,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "Na2FuivBa8o",
+   "title": "Ichimoku Cloud Strategy Indicator Full Tutorial: Cloud Rider Pullback Trades on Gold (2 Targets)",
+   "channel": "Beyond the Markets Trading",
+   "channelId": "UCfejVXT-3adrMqEBQ9-MoxQ",
+   "minutes": 8,
+   "views": 20,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "RVvDV4Ktp38",
+   "title": "XAUUSD Intraday Trading Performance | $182,149 Profit #trading  #tradingxauusd  #scalping",
+   "channel": "dip's trade",
+   "channelId": "UCKPMmgqjB1AgJIE6vLiYn-A",
+   "minutes": 10,
+   "views": 20,
+   "queries": [
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "vsvlrKDOZFw",
+   "title": "How To Read Candlestick Charts - Hammer Candle Strategy | Candlesticks Patterns",
+   "channel": "Rowan's Gold Trading",
+   "channelId": "UCjL5z4v3Y47mF3yEyXFYLEA",
+   "minutes": 7,
+   "views": 20,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "l1RwIkT_Fy4",
+   "title": "XAUUSD Scalping & Intraday Analysis 🚀 1 Min + 15 Min Breakout Setup",
+   "channel": "PradeepRoboTrader",
+   "channelId": "UCYeYMowd2vZX_TIwYD1Susg",
+   "minutes": 10,
+   "views": 15,
+   "queries": [
+    "XAUUSD momentum strategy intraday"
+   ]
+  },
+  {
+   "id": "CDsNTwQYb3A",
+   "title": "H4 Hammer Secret 🔨 | How to Spot the Perfect Hammer Candle for Gold Trading | Must Watch",
+   "channel": "Trade2Verse",
+   "channelId": "UCjy2RlsbxG2lv9n3QrGGVLw",
+   "minutes": 11,
+   "views": 12,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "KHTJnQNinWU",
+   "title": "Hammer Candle Full Breakdown | XAUUSD Gold Reversal Strategy",
+   "channel": "TradeVibeFX",
+   "channelId": "UCqnX9wfn1V8oaW5y3g5F3oQ",
+   "minutes": 6,
+   "views": 10,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "wNXNZHpWN1Q",
+   "title": "$1,000 → $36,171: Ichimoku Cloud Trend Gold EA (Real Tick Backtest)",
+   "channel": "Real Tick Lab",
+   "channelId": "UCwjY72TwfW0nJRz-HsUA9dQ",
+   "minutes": 6,
+   "views": 9,
+   "queries": [
+    "gold ichimoku strategy"
+   ]
+  },
+  {
+   "id": "bxRGph7tmoc",
+   "title": "Hammer Candle Strategy : The Only Guide You Need (95% Traders Get This Wrong) | Hammer Candlestick",
+   "channel": "Scalper Gold Nexus",
+   "channelId": "UCJ1mQQiwzFPzwRwOtiIOiZA",
+   "minutes": 7,
+   "views": 5,
+   "queries": [
+    "gold hammer candle strategy"
+   ]
+  },
+  {
+   "id": "K45baoxb9hE",
+   "title": "Стратегия XAUUSD: Как перестать постоянно получать стоп-лосс на золоте",
+   "channel": "Crypto Guru Pro",
+   "channelId": "UC3pgBNJlYNGhh12yQmULxIQ",
+   "minutes": 9,
+   "views": 4,
+   "queries": [
+    "XAUUSD ATR stop loss strategy"
+   ]
+  },
+  {
+   "id": "PQNkrglEViM",
+   "title": "Williams %R: 78,391 Trades Tested | Quantum Algo",
+   "channel": "Quantum Algo",
+   "channelId": "UCiC-7YRWuAPnW3tw5BMssUg",
+   "minutes": 9,
+   "views": 3,
+   "queries": [
+    "gold williams percent range strategy"
+   ]
+  },
+  {
+   "id": "zXp3wZvZAxY",
+   "title": "Double Top & Double Bottom Strategy Step by Step 📈",
+   "channel": "Philane FX Academy",
+   "channelId": "UCdP1GGBBa3A6RwTrmNhMcTQ",
+   "minutes": 6,
+   "views": 2,
+   "queries": [
+    "XAUUSD double top double bottom strategy"
+   ]
+  },
+  {
+   "id": "UKUTDpjFq1k",
+   "title": "I TESTED Donchian Channels Strategy 200 TIMES (High Win Rate?)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 11,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "wWubClWwUHA",
+   "title": "This Donchian Channel Strategy BEATS AI Indicators - Live Results on Crypto, Forex & Stocks!",
+   "channel": "",
+   "channelId": "",
+   "minutes": 10,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "bV0rA2zBJ-k",
+   "title": "Incredible 1 Minute Forex Scalping Strategy | Donchian Channels",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "PuE3WwdKtC8",
+   "title": "Advanced Donchian Channel SECRET Setup 🔥 | Powerful Quotex Trading Strategy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 18,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "CgYdfwrL1VQ",
+   "title": "Donchian Channel Strategy made 140% Profit! (Full Tutorial)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "WodHEy7zuCk",
+   "title": "Donchian Channel Scalping Strategy Explained (+ Backtest)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 9,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "3Z9GHMwol2U",
+   "title": "Donchian Channel on Pocket Option Removed Every Question I Ever Had About Entry",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "9JEmsSItdt4",
+   "title": "The Strategy That Made Him $1.1 Million In 12 Months",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "9DE12RwWx7A",
+   "title": "Donchian Channel Breakout Trading Model using MS Excel",
+   "channel": "",
+   "channelId": "",
+   "minutes": 19,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "ncJKep-6vU8",
+   "title": "Donchian Channel Crypto Trading Strategy That Works at Every Parameter",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "HFdJAd7vNOQ",
+   "title": "Donchian Studies - Automated EA Hedger Meta Trader 4",
+   "channel": "",
+   "channelId": "",
+   "minutes": 13,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "0GR1mCdjzeE",
+   "title": "3 Powerful Ways to Use the Donchian Channel (#3 Help You Ride Trends & Maximize Your Trading Profit)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 12,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "Gn8E6dwFPRg",
+   "title": "Donchian Channel Trading Strategy | When It Works and When It Fails",
+   "channel": "",
+   "channelId": "",
+   "minutes": 33,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "KLTaCh0jt7o",
+   "title": "Donchian Channel Strategy | Stocks | Forex | Day Trading | Technical Analysis",
+   "channel": "",
+   "channelId": "",
+   "minutes": 10,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "4gUPB8Avmbg",
+   "title": "Donchian Channel Scalping Strategy EA for Metatreader4 free to download",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "f9J8sf1NWRY",
+   "title": "MT4 Donchian Channel Expert Advisor 15 Jahre Backtest XAUUSD",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "IPcKW-o3sXQ",
+   "title": "Donchian channel strategy in tamil| Tamil Share",
+   "channel": "",
+   "channelId": "",
+   "minutes": 11,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "d4_u49iWet0",
+   "title": "26th June 2014 FX Pairs with Donchian Channels  DNC on Higher Time Frames",
+   "channel": "",
+   "channelId": "",
+   "minutes": 14,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "9T6C3gQ8bxk",
+   "title": "Series-1:(Part-11)- Donchian channel-Technical indicator& its usage.How you will lose,if used alone.",
+   "channel": "",
+   "channelId": "",
+   "minutes": 12,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "mOUW65fC1vI",
+   "title": "Gold Turtle Breakout: 10 Years, $10K to $429K?",
+   "channel": "",
+   "channelId": "",
+   "minutes": 10,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "ekRkC_BcWYg",
+   "title": "Best Donchian Channel Scalping Trading Strategy *Win More Trades*",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "d4OiRNmyaio",
+   "title": "Donchian Channel Zig-Zag Indicator - 56% Win Rate Over 100 Trades (LuxAlgo)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 4,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "xz1M4xG_0bw",
+   "title": "This Gold EA Turned $100K Into $207K! | 107% Verified XAUUSD MT5 Robot",
+   "channel": "",
+   "channelId": "",
+   "minutes": 20,
+   "views": null,
+   "queries": [
+    "XAUUSD donchian channel breakout"
+   ]
+  },
+  {
+   "id": "lmGJ2OxBzP0",
+   "title": "Liquidity Inducement Trading On GOLD",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "Y7jUenv1D9M",
+   "title": "Secret Liquidity Sweep Setup - Scalping Strategy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 17,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "Vulini8xbB0",
+   "title": "The ONLY Liquidity Guide You’ll Ever Need",
+   "channel": "",
+   "channelId": "",
+   "minutes": 49,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "Skn0eSmryO8",
+   "title": "Liquidity Sweep Trading Strategy Explained",
+   "channel": "",
+   "channelId": "",
+   "minutes": 12,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "PxBbTvu-xTQ",
+   "title": "How to Read Liquidity on Charts (Master It in 15 Minutes)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 16,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "RnP08K2SAZs",
+   "title": "My Best Liquidity Sweep Trading Strategy (Full Guide)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 15,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "RfmZPuM3mDo",
+   "title": "10 Year Gold Trader Reveals His Liquidity Sweep Trading Strategy",
+   "channel": "Wayond",
+   "channelId": "",
+   "minutes": 28,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "xvt5AH17KEo",
+   "title": "How to Trade Liquidity Sweeps (Beginner's Guide)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 15,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "pQ4WTVQnwBc",
+   "title": "ADVANCED Liquidity Concepts ON GOLD",
+   "channel": "",
+   "channelId": "",
+   "minutes": 11,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "7ooVl0tqhNE",
+   "title": "Liquidity Strategy For Gold || Major Liquidity Sweep - Pranjal Pratap Singh",
+   "channel": "",
+   "channelId": "",
+   "minutes": 21,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "ddM8U79r-EE",
+   "title": "Best ICT Gold Trading Strategy Using Liquidity & Inducement (FULL COURSE)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 45,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "WNkFCv0CJvI",
+   "title": "Stop Trading Liquidity Sweeps Until You Watch This!",
+   "channel": "",
+   "channelId": "",
+   "minutes": 12,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "WPZeUVy_NPo",
+   "title": "STEAL This EASY Liquidity TRAP Trading Strategy",
+   "channel": "Brad Goh (The Trading Geek)",
+   "channelId": "",
+   "minutes": 39,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "rqwiL8aNYHY",
+   "title": "How to Master Liquidity Concepts (COMPLETE Beginner to Advanced Course)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 26,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "LD1FEbwXU4o",
+   "title": "How to Trade Liquidity on the 5 Minute Chart Day Trading Strategy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 5,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "LivWGyobZcA",
+   "title": "The Only Liquidity Strategy You'll Ever Need",
+   "channel": "",
+   "channelId": "",
+   "minutes": 18,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "LnVRWQqfIZs",
+   "title": "What is Liquidity in Trading? || Liquidity Sweep Explained",
+   "channel": "",
+   "channelId": "",
+   "minutes": 17,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "lgJ0m7zl4t0",
+   "title": "How to Trade Liquidity Sweep Like Banks | Liquidity Trading Strategy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 9,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  },
+  {
+   "id": "nwWn85GuiR8",
+   "title": "Trading Liquidity ~ How It Works (& how to profit from it)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "gold liquidity sweep strategy rules"
+   ]
+  }
+ ]
+}

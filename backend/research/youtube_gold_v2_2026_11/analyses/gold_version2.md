@@ -2,6 +2,8 @@
 
 100 channels listed (98 found on YouTube), 65 videos picked from 32 channels, 64 read from their captions. 18 strategies coded (version v1, Rs 10 lakh each on Delta XAUTUSD from 2026-12-01T04:00:00Z), 37 methods not coded (8 incomplete, 9 repeats, 17 concepts, 3 need data the desk lacks). None was backtested.
 
+Batch 2 (2026-12-02): 53 YouTube searches (1009 results); 69 videos picked, 69 read; 25 strategies coded (Rs 10 lakh each from 2026-12-03T17:00:00Z), 45 not coded (16 incomplete, 10 repeats, 8 concepts, 11 ambiguous or needing data the desk lacks).
+
 ## TNU-01 15-minute breakout of a clean level, a retest candle with a wick, a stop order at its break
 Trading Nut (Daniel Holmes) - https://youtu.be/-S3Tlg_F-Oo (My 15-Minute Range Strategy for Gold (No Indicators))
 
@@ -324,6 +326,435 @@ A range needs at least three touches. When a solid candle (no big wick) closes o
 
 Code check: look-ahead ok, fills ok; 22 signals, 14 simulated fills on research data.
 
+## TSH-01 London open scalp: the Asian session's last half sets the side, a pre-London pullback, a 30- and 15-minute candle closing together, a stop order at its far end
+Tradesharpe - https://youtu.be/ci24AdpcRaA (I Use This Entry Strategy Almost Every London Session! (Live Trade)) - batch 2 (YouTube search)
+
+Gold at the London open as a scalp: the last half of the Asian session shows the direction, the hour before London pulls back against it, then a 30-minute candle and the 15-minute candle inside it close together in that direction. A sell stop goes at that candle's low (a buy stop at its high), the stop beyond its other end, and the first target is at least 1:1. He holds 15 to 30 minutes.
+
+- [E] Bias: The last half of the Asian session sets the side: bearish there means looking to continue bearish in London. "So if we're looking at Asian session moving bearish during the last half of Asian, that means we're getting bearish price action from Asian" (ci24AdpcRaA 02:51)
+- [E] Pullback: The hour before the London open gives the pullback against that side. "An hour before London open, right? This here this dark black space here, this is where we can get the pullback" (ci24AdpcRaA 04:33)
+- [E] Signal: A 30-minute and a 15-minute candle close together in the trade's direction. "I am looking for a bearish candle close on the 15 and 30 minute together" (ci24AdpcRaA 07:10)
+- [E] Entry: The entry is the break of that candle's low (high), the stop beyond its high (low). "I'm going to enter with breaking the low with my stop loss above the high" (ci24AdpcRaA 07:26)
+- [E] Target: The first target is at least 1:1. "I can target to begin with at least a one to one" (ci24AdpcRaA 08:42)
+- [E] Timeframe: The entry is on the 15-minute chart. "I'm talking about a 15-minute time frame. That is where my entry is going to be" (ci24AdpcRaA 02:19)
+- [A] Sessions: New York times: the Asian session's last half is 22:00-02:00 and the pre-London hour 02:00-03:00; the side is the sign of the last half's move (close minus open); the pullback is a pre-London hour that moved the other way.
+- [A] Entry: Between 02:30 and 04:00 New York, the first 30-minute candle that closes in the trade's colour together with its last 15-minute candle; a stop order one tick beyond its low (high), valid through the next 30-minute candle; the stop one tick beyond its other end.
+- [A] Exit: Target 1R (his 'at least one to one'); one trade a day; flat at 16:55 New York.
+
+Code check: look-ahead ok, fills ok; 41 signals, 28 simulated fills on research data.
+
+## UMR-01 London only: the Asian high (low) swept before London opens, a 5-minute break of structure the other way in London's first hour; stop past the last swing, 1:2
+Umar Punjabi - https://youtu.be/q5SYM2zIw-k (Learn My Best Gold Trading Strategy in 8 Minutes (Perfect for Beginners)) - batch 2 (YouTube search)
+
+No sweep, no setup (Hindi): in the two hours between the Asian close and the London open, the Asian session's high or low must be swept. In London's first hour a 5-minute break of structure in the other direction is the entry; the stop goes below the previous swing low (above the high) and the target is a simple 1:2. No entry after London's first hour.
+
+- [E] Window: Entries only in the first hour of the London session. "isamen ham sirph aur sirph landan seshan ke pahale 1 ghante men entree lenge" (q5SYM2zIw-k 01:12)
+- [E] Pre-London: Pre-London is the two-hour gap between the Asian close and the London open. "so landan opan aur eshiyaa kloj men 2 ghante kaa gaip hotaa hai jise ham kahate hain pree landan" (q5SYM2zIw-k 01:03)
+- [E] Sweep: The Asian session's high or low must be swept there. "eshiyaa seshan kaa jo haaee yaa lo hai usakaa likviditee sveep honaa bahut jyaadaa jarooree hai" (q5SYM2zIw-k 01:29)
+- [E] Sweep: No sweep, no setup. "no sveep no setaap" (q5SYM2zIw-k 03:55)
+- [E] Entry: The entry is a break of structure on the 5-minute chart. "us brek oph strakchar ke besis pe aap 5 minat ke taaim phrem pe entree le sakate ho" (q5SYM2zIw-k 02:50)
+- [E] Stop: The stop goes below the previous swing low. "stop los sinpal stop los rahegaa pichhale sving lo ke neeche" (q5SYM2zIw-k 03:18)
+- [E] Target: The target is a simple 1:2. "so stop los hamaaraa yah rahegaa end hamaaraa taaraget rahegaa sinpal 1:2" (q5SYM2zIw-k 02:10)
+- [A] Sessions: New York times: Asia 19:00-01:00, pre-London 01:00-03:00, London's first hour 03:00-04:00; exactly one side swept (both or neither: no trade); a swept low buys, a swept high sells.
+- [A] Entry: Break of structure: a 5-minute close through the last confirmed swing high (low), 2 bars each side; stop one tick past the last confirmed swing on the other side; one trade a day; flat at 16:55 New York.
+
+Code check: look-ahead ok, fills ok; 40 signals, 40 simulated fills on research data.
+
+## SPK-01 1-minute box scalp: each 5-minute block's high and low, the first 1-minute close outside it, stop past the breaking candle, 1.5R
+Soheil PKO - https://youtu.be/GEYCVmH5AbQ (EASY Scalping Strategy with NO Indicator! ONLY Price Action! [Nobody Knows This NEW Strategy]) - batch 2 (YouTube search)
+
+No indicators: on the 1-minute chart the five candles of each 5-minute block (counted from multiples of five) make a box from their highest high to their lowest low. If one of the next five candles breaks the box he enters at the next open, the stop past the breaking candle and the target at 1.5R; while a position is open no new box is counted.
+
+- [E] Timeframe: The 1-minute chart. "this trading strategy is run on 1 minute time frame" (GEYCVmH5AbQ 00:19)
+- [E] Box: The box spans the five candles' highest high and lowest low. "based on these five candles we draw a box from the highest high of these candles to the lowest low of these five candles" (GEYCVmH5AbQ 01:15)
+- [E] Entry: A break of the box within the next five candles is the entry. "but before reaching to five If the previous box is broken we enter a trade" (GEYCVmH5AbQ 01:33)
+- [E] Stop: The stop goes below the breaking candle's low. "the stop loss is placed below the low of the breaking candle" (GEYCVmH5AbQ 01:50)
+- [E] Target: The target is 1.5 times the risk. "and the profit at 1.5 risk to reward ratio" (GEYCVmH5AbQ 02:01)
+- [E] One at a time: No counting while a position is open. "while the position is open we don't count until the position is closed" (GEYCVmH5AbQ 02:04)
+- [A] Entry: The box is the 5-minute bar (the same five 1-minute candles); 'broken' is a 1-minute close beyond it; entry at the next open; the stop one tick past the breaking candle; entries 02:00-15:00 New York with no daily cap (the desk holds one position at a time); flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 12723 signals, 7291 simulated fills on research data.
+
+## DTR-01 15-minute Bollinger squeeze: a flat middle line and narrow bands, then widening bands, the money flow index past 50 and a close outside the band; out on a close back through the middle line
+Data Trader - https://youtu.be/APSkB4hP73M (BEST Bollinger Bands Breakout Strategy For Daytrading Forex (Bollinger Bands Tutorial)) - batch 2 (YouTube search)
+
+Bollinger Bands (20, 2) for breakouts, not reversals: the market must be ranging (a flat middle line, bands close together); then the bands start to widen, the money flow index crosses its 50 line and a big candle closes outside the band - the entry in its direction. The trade runs until a candle breaks back through the middle line. The video gives no stop.
+
+- [E] Bands: A 20-period SMA with bands two standard deviations away. "a 20 period simple moving average in the middle and two standard deviation lines above and below it" (APSkB4hP73M 01:11)
+- [E] Range: The middle line must be relatively flat. "the line needs to be relatively flat like this however it doesn't have to be perfectly flat" (APSkB4hP73M 03:51)
+- [E] Squeeze: The bands must be close to each other. "next the two bands must be close to each other" (APSkB4hP73M 03:51)
+- [E] Expansion: The bands start to widen. "you can see that the bands are starting to expand and the bbw is rising" (APSkB4hP73M 07:11)
+- [E] MFI: The money flow index with a single 50 line. "first you need to change the indicator value to both 50" (APSkB4hP73M 06:31)
+- [E] Breakout: The MFI crosses its middle line and a big candle closes beyond the band. "the mfi crosses above the middle line which means that it's a bullish signal plus a big green candle broke out of the upper standard deviation line" (APSkB4hP73M 07:17)
+- [E] Exit: Close the trade when price breaks back through the middle line. "you want to close your trade once the price broke below the middle sma line" (APSkB4hP73M 08:55)
+- [A] Squeeze: 15-minute bars (no timeframe stated); flat: the middle line moved less than 0.5 ATR(14) over 10 bars; narrow: the band width two bars earlier in the lowest quarter of the prior 50 bars; widening for two bars; MFI(14) beyond 50; a close beyond the band.
+- [A] Stop: No stop in the video: a far guard stop 2% from the entry; out at the next open after a close back through the middle line; up to two trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 107 signals, 68 simulated fills on research data.
+
+## TLB-01 1-minute scalp: 20 / 50 / 100 moving averages stacked, a pullback under the 20 and a Williams fractal arrow; stop under the 50 (or the 100), 1.5R
+TradingLab - https://youtu.be/bKPs2aOsvsk (EASY Scalping Strategy For Day Trading (High Win Rate Strategy)) - batch 2 (YouTube search)
+
+Moving averages 20, 50 and 100 stacked in order (not crossing). Price pulls back under the 20; the Williams fractal's arrow in the trend's direction is the entry, with the stop under the 50 and a 1.5 reward-to-risk target. If the pullback crossed the 50 the stop goes under the 100; if price closed beyond the 100 the next arrow is ignored.
+
+- [E] Timeframe: The 1-minute chart. "a simple scalping strategy that works perfect for the 1 minute time frame" (bKPs2aOsvsk 00:00)
+- [E] Averages: Lengths 20, 50 and 100. "Change length 1 to 20, Length 2 to 50, and length 3 to 100" (bKPs2aOsvsk 01:04)
+- [E] Stack: No trade while the averages cross each other. "If they are crossing each other like this, then you should not enter the trade" (bKPs2aOsvsk 01:30)
+- [E] Pullback: Price crosses under the 20. "Then we wait for price to cross under the 20 day moving average" (bKPs2aOsvsk 02:11)
+- [E] Entry: The Williams fractal's arrow is the entry. "We keep waiting till the Williams fractals indicator gives us the green arrow" (bKPs2aOsvsk 02:14)
+- [E] Stop and target: The stop below the 50, the target 1.5 times the risk. "put the stop loss right below the 50 day, and the have a 1.5 profit ratio" (bKPs2aOsvsk 02:21)
+- [E] Deep pullback: If the pullback crossed the 50: the stop below the 100, still 1.5. "you are going to add a stop loss right below the 100 day and still set a 1.5 ratio" (bKPs2aOsvsk 02:39)
+- [E] 100 line: A close below the 100 cancels the next arrow. "So if the price ever closes below the 100 just disregard the next green arrow" (bKPs2aOsvsk 03:10)
+- [A] Entry: Simple moving averages; the fractal is the 2-bars-each-side pivot, known two bars after it; the pullback within the last 10 bars; entry at the next open after the close that confirms the arrow; the stop one tick beyond the average; up to three trades a day, 02:00-15:00 New York; flat at 16:55. Mirror for shorts.
+
+Code check: look-ahead ok, fills ok; 6698 signals, 355 simulated fills on research data.
+
+## TMA-01 1-minute Fibonacci scalp: a break of structure, a limit at the 0.618 retracement, stop at the 1.0, target the previous swing
+The Moving Average - https://youtu.be/AlsXNhTm4AA (The 1-Minute Fibonacci Scalping Strategy (That Actually Works)) - batch 2 (YouTube search)
+
+In a 1-minute micro trend (lower highs for shorts) wait for a break of structure, draw the Fibonacci from the last lower high to the end of the break, and sell at the 0.618 'gold zone' (a limit order is fine). The stop is the 1.0 level, the target the previous swing low (the 0). Trades last minutes.
+
+- [E] Zone: The 0.5-0.618 retracement, the 'gold zone'. "in this strategy we focus on the 0.5 to 618 retracement range also called the gold zone" (AlsXNhTm4AA 01:27)
+- [E] Trend: A short-term trend: lower highs in a downtrend. "first identify a short-term trend in a downtrend you're looking for lower highs forming" (AlsXNhTm4AA 01:47)
+- [E] Fibonacci: Draw from the last lower high past the break to the start of the retracement. "take your Fibonacci tool and draw from the last lower high in a downtrend past the break to the start of the retracement" (AlsXNhTm4AA 02:04)
+- [E] Rules: The 1-minute chart, with the micro trend, after a break of structure. "only trade on the one minute chart trade with the current micro trend wait for a break of structure" (AlsXNhTm4AA 02:29)
+- [E] Stop and target: The stop at the 1 level, the target at the previous swing low. "your stop loss is at the one level and your take-profit is at the previous swing low" (AlsXNhTm4AA 03:29)
+- [E] Entry: Ideally the entry is at the 0.618. "ideally you want to enter in on the 618 because it's going to give you the best risk-to-reward ratio" (AlsXNhTm4AA 03:41)
+- [E] Limit: A limit order at the 0.618. "I really like entering on the 618 even with a limit order" (AlsXNhTm4AA 04:21)
+- [A] Entry: Micro trend: the last two confirmed 1-minute swing highs falling (lows rising), 2 bars each side; the break: a close through the last swing low (high); the leg ends at its extreme once two candles fail to pass it; a limit at its 0.618, valid 15 candles; the stop one tick beyond the 1.0; the target the leg's end; up to three trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 3207 signals, 357 simulated fills on research data.
+
+## FXP-01 London and New York ORB: the first 15-minute candle of each session, stop orders both ways (one cancels the other), stop on the far side, 1:2
+FX Playbook - https://youtu.be/mB41oa2y0-k (I Tried The "London & New York ORB" Strategy For A Week... And It Shocked Me) - batch 2 (YouTube search)
+
+A plain opening range breakout run for a week: at the London and at the New York open mark the first 15-minute candle's high and low and place a buy stop above and a sell stop below; when one fills, the other is deleted. The stop is the opposite side of the range and the target 1:2. At most one trade per session.
+
+- [E] Sessions: Two trades at most a day: one in London, one in New York. "Every day, we'll take two trades max. One during the London session and one during the New York session" (mB41oa2y0-k 00:17)
+- [E] Range: The first 15-minute candle's high and low. "On the M15 chart, I'll mark the high and low of the very first 15minute candle of the session" (mB41oa2y0-k 00:20)
+- [E] Orders: Two pending orders. "I place two pending orders, a buy stop at the high and a sell stop at the low" (mB41oa2y0-k 03:57)
+- [E] One cancels the other: When one fills, the other is deleted. "the sell stop was the one that triggered. I immediately deleted the buy stop" (mB41oa2y0-k 03:06)
+- [E] Stop and target: The stop on the range's other side, the target 1:2. "Stop loss goes on the opposite side of the range. target is a clean 1:2 riskto-reward" (mB41oa2y0-k 00:45)
+- [A] Sessions: London opens 03:00 and New York 08:00 New York time (first candles 03:00-03:15 and 08:00-08:15); orders one tick beyond the range, valid for two hours; the stop one tick beyond the far side; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 238 signals, 226 simulated fills on research data.
+
+## DHN-01 Gold mean reversion (1 hour): VWAP anchored at a major swing, beyond the 2nd deviation band a close back across the Kaufman adaptive average; stop on it and trailed, out at the VWAP
+Commodities by Dhan - https://youtu.be/9Mq77h4vtQs (Gold Mean Reversion Strategy Using Anchored VWAP | Entry, Stop Loss and Exit) - batch 2 (YouTube search)
+
+Mean reversion on gold with an anchored VWAP (Hindi): anchor the VWAP at a major high in a falling market, with bands 1, 2 and 3 standard deviations away. Buy between the -2 and -3 bands when price turns up across the Kaufman adaptive moving average; that average is the stop and the trailing stop; exit at the VWAP or on a break of the average, whichever comes first. Shorts mirror it from a major low, sold at the +2 band or beyond. Any timeframe works; he finds 1 hour best.
+
+- [E] Anchor: Start from a major high or low. "hamen ek mejar haaee yaa mejar lo ke saath staart karanaa hotaa hai" (9Mq77h4vtQs 02:40)
+- [E] Bands: Bands at 1, 2 and 3 standard deviations either side. "aur plas maainas van, too aur three staindard devieshan ho gae" (9Mq77h4vtQs 04:08)
+- [E] Zone: Buy between the -2 and -3 bands. "hamen tab baay karanaa hai jab ye -2 aur -3 ke beech men ho" (9Mq77h4vtQs 04:31)
+- [E] Trigger: Long when price turns up from there and crosses the red line (the KAMA). "jaise hee ye vaapas oopar kee taraph jaaegaa aur red laain ko kros karegaa. yahaan par hamen long le lenaa hai" (9Mq77h4vtQs 06:22)
+- [E] Stop: The stop is the KAMA, and the trailing stop too. "imeedietalee hamaaraa jo stop los hogaa vo yahee mooving evarej ban jaaegaa aur hamaaraa treling stop los bhee yahee rahegaa" (9Mq77h4vtQs 06:28)
+- [E] Exit: Exit at the VWAP or on a break below the red line. "yaa to yah bilkul veevap ke paas men pahunch jaae yaa phir yah red laain ke neeche brek kar jaae" (9Mq77h4vtQs 06:47)
+- [E] Shorts: Shorts when price touches the +2 band or is above it. "hamen tab short karanaa hai jab ye olamost too staindard devieshan ke ko tach kar rahaa ho yaa usake oopar ho" (9Mq77h4vtQs 09:29)
+- [E] Timeframe: The 1-hour chart is the most effective for him. "lekin treding ke lie mere lie sabase jyaadaa iphektiv jo mainne phaaind kiyaa hai vo hai van ovar kaa taaim phrem" (9Mq77h4vtQs 01:37)
+- [A] Anchor: A major swing: a 1-hour pivot with 10 candles on each side, at most 240 candles old; the VWAP and its deviation from that candle's first minute (Delta volume); KAMA (10, 2, 30); the signal: a 1-hour close across the KAMA with price between the -2 and -3 bands (shorts: at +2 or beyond) in the last four candles; one trade per anchor.
+- [A] Exit: The stop one tick beyond the KAMA or the signal candle's extreme, whichever is further, then moved to the KAMA after each candle; the target the VWAP at the signal; held overnight (swing); up to two trades a day.
+
+Code check: look-ahead ok, fills ok; 33 signals, 31 simulated fills on research data.
+
+## SCF-01 9:30 candle: a 1-minute close beyond the first 5-minute candle's high (low), a retest candle that trades back to it and closes away in the trade's colour; stop past the breaking candle, 2R
+Scarface Trades - https://youtu.be/jq-fpkPv3-A (My Simple "9:30AM Candle" Scalping Strategy (Backtested 1000 Times)) - batch 2 (YouTube search)
+
+The first 5-minute candle at 9:30 New York gives a box. A 1-minute close above (below) it sets the direction; price must come back and retest that edge, and a candle there that shows the buyers (sellers) winning is the entry. The stop is the far end of the candle that broke the edge, the target at least 2R. He trades only the first 90 minutes.
+
+- [E] Box: Wait for the first 5-minute candle at 9:30 Eastern. "we wait for the market to open at 9:30 a.m. Eastern, and we wait for the first 5minute candle to develop" (jq-fpkPv3-A 06:42)
+- [E] Box: Mark its high and low. "We want to mark out the high and the low of the first fiveminute candle" (jq-fpkPv3-A 06:52)
+- [E] Break: On 1 minute a candle must close beyond the box. "on the one minute, we simply need the candle to close below or above the five-minute high" (jq-fpkPv3-A 07:17)
+- [E] Retest: Price comes back to retest that edge. "To focus on the retest, all we're looking for is the stock to now come back into the 5-minute low" (jq-fpkPv3-A 07:36)
+- [E] Retest candle: At the retest he needs a big candle of the trade's colour or a hammer-type candle (his 5-minute version). "I need a big red candle for this retest or I need a hammerstick candle" (FEmD-hK1-yU 06:56)
+- [E] Stop: The stop goes past the candle that broke the edge, as in every example. "I would put my stop loss below the candle that broke above the 5-minute high. Once again, like every example we've done" (jq-fpkPv3-A 15:11)
+- [E] Target: The target is at least 2R ('2-hour multiple' in the captions). "our profit target simply needs to be at least a 2-hour multiple" (jq-fpkPv3-A 10:36)
+- [E] Window: Only the first 90 minutes. "we only want to trade the first 90 minutes of the market open" (jq-fpkPv3-A 11:14)
+- [A] Entry: The retest candle: a 1-minute candle that trades back to the edge and closes beyond it in the trade's colour; a close beyond the other edge first switches the side; entry at the next open; the stop one tick past the breaking candle; target 2R; one trade a day, 9:35-11:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 105 signals, 104 simulated fills on research data.
+
+## JGM-01 1-minute Heikin Ashi scalp, 10:00-12:00 New York: EMA 100 side, two flat-sided candles against it, a big doji; in at its close, stop past its wick, 1:1
+Jooviers Gems - https://youtu.be/_q-VI9hGNTE (The Heikin Ashi Scalping Strategy (Stupid Simple And Proven)) - batch 2 (YouTube search)
+
+A six-step checklist on Heikin Ashi candles: trade 10:00-12:00 New York only, with the EMA 100 as the trend line (above it, buys only). Wait for a clean pullback - at least two flat-sided Heikin Ashi candles against the trend - then a 'high-volume' doji, one bigger than one of the two candles before it. Enter when it closes, the stop past its wick, take 1:1.
+
+- [E] EMA: One indicator: the EMA set to 100. "By default, you'll be on the 9 EMA, but you'll go into settings and switch that to 100" (_q-VI9hGNTE 05:19)
+- [E] Window: He trades 10:00 a.m. to 12:00 p.m. "the time window I like to trade it from is from 10:00 a.m. up until 12:00 p.m." (_q-VI9hGNTE 06:12)
+- [E] Trend: Below the EMA, sells only (above, buys only). "we're below the EMA, so we would only be looking for sells" (_q-VI9hGNTE 07:27)
+- [E] Pullback: A clean pullback: at least two flat-sided Heikin Ashi candles of one colour against the trend. "it looks like at least two of the same color flat side Heikin-Ashi candlesticks against the trend" (_q-VI9hGNTE 07:41)
+- [E] Doji: A doji: a small body with long wicks on both sides. "a doji is simply a candlestick that has a small body with long wicks on the top and the bottom" (_q-VI9hGNTE 08:40)
+- [E] High volume: High volume: the doji is bigger than the candle before it or the one before that. "what signifies it as high volume is when that doji candlestick is bigger than the candlestick before it or the one before that one" (_q-VI9hGNTE 08:47)
+- [E] Entry: Enter on the 1-minute chart as soon as the doji closes. "we're entering on the 1-minute time frame as soon as that doji candlestick, the high volume doji candlestick, closes" (_q-VI9hGNTE 09:47)
+- [E] Stop: The stop goes past the doji's wick. "the stop loss is going to go below the dojis that we actually entered on, the lowest wick of the doji" (_q-VI9hGNTE 10:04)
+- [E] Target: At least 1:1. "for our take profit, which is step six, we're going for at least a 1:1 risk-to-reward ratio" (_q-VI9hGNTE 10:26)
+- [A] Candles: The EMA 100 of the Heikin Ashi close (TradingView computes it on the chart's candles); a doji: body at most 30% of its range, each wick at least 20%; a flat side: a wick of at most one tick; the two flat candles end within the three candles before the doji.
+- [A] Exit: Entry at the next open; the stop one tick past the Heikin Ashi doji's wick; target 1R; up to three trades a day; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 429 signals, 290 simulated fills on research data.
+
+## TST-01 London breakout: the four hours before London's open make the range, the first 30-minute close outside it; stop 2 range-widths away, target 3
+Trading Strategy Testing - https://youtu.be/UXN50MOGDmA (I Tested London Breakout Trading Strategy x100 Times with FREE INDICATOR - London Breakout Strategy😱) - batch 2 (YouTube search)
+
+A subscriber's London breakout, tested 100 times: the range is the last four hours before the London open, wicks included. From the open, the first 30-minute candle that closes above the range buys (below it sells) at once. With L the range's width, the stop is 2L from the entry and the target 3L.
+
+- [E] Range: Only the last four hours before the London open. "will only take into consideration the last four hours before the opening of the london session" (UXN50MOGDmA 02:05)
+- [E] London: London opens at 8 GMT. "at 8 am gmt according to this strategy" (UXN50MOGDmA 02:02)
+- [E] Signal: A 30-minute candle closing beyond the range. "we should immediately go down to the 30 minutes time frame and wait for any candle that closes either above or below our price range" (UXN50MOGDmA 03:43)
+- [E] Entry: In at once. "if a candle closes above the price range we immediately go long" (UXN50MOGDmA 03:51)
+- [E] Target: The target 3L from the entry. "initially we'll have the first take profit at 3l distance from our entry point" (UXN50MOGDmA 05:30)
+- [E] Stop: The stop 2L from the entry. "regarding the stop loss we'll just place it at a 2l distance from our entry" (UXN50MOGDmA 05:40)
+- [A] Entry: The range is 23:00-03:00 New York (London's 08:00 = 03:00 New York); the first 30-minute close beyond it between 03:00 and 11:00 New York, entry at the next open; the stop 2 widths and the target 3 widths from the fill (1.5R); one trade a day; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 109 signals, 109 simulated fills on research data.
+
+## RBF-01 New York gold: the 06:00-10:00 candle's high (low) taken after 10:00, the sweep leg's last 1-minute fair value gap closed through (inverse FVG); stop past the sweep, 1:3, break-even at 1:1.5
+RBI Forex - https://youtu.be/HLLWXjZ_iAc (XAUUSD New York Session Strategy | Gold Trading Setup & Entry Rules) - batch 2 (YouTube search)
+
+A mechanical New York model for gold: mark the 4-hour candle from 06:00 to 10:00 New York. After 10:00 wait for price to take its high or low; on 1 minute take the last fair value gap inside the leg that made the sweep. When the market breaks through that gap with strong delivery (an inverse FVG), enter; the stop goes past the sweep's swing, the target is a fixed 1:3, and at 1:1.5 the stop moves to break-even. A tap that is rejected first is not taken.
+
+- [E] Candle: Mark the 06:00-10:00 New York 4-hour candle's high and low. "you will mark the 4-hour candles highs and lows between 6:00 to 10:00 a.m. New York time" (HLLWXjZ_iAc 07:09)
+- [E] Sweep: From 10:00, wait for the market to take its high or low. "you will wait for the 10:00 a.m. session to start and you will wait for market to either manipulate the high or the low of the 4-hour candle that we have marked" (HLLWXjZ_iAc 07:30)
+- [E] Signal: An inverse fair value gap (or a market structure shift). "you will look for an inverse fair value gap or a market structure shift" (HLLWXjZ_iAc 07:49)
+- [E] Gap: Always the last fair value gap inside the last 1-minute swing that made the sweep. "we will always consider the last fair value gap inside the last 1-minute swing, which has manipulated either the low or the high" (HLLWXjZ_iAc 10:27)
+- [E] Break: The market must break the gap with strong delivery. "market needs to break this fair value gap with strong delivery" (HLLWXjZ_iAc 10:56)
+- [E] Rejection: A tap, a rejection and then a break is not a high-probability entry. "market will tap here, market will give you a rejection, and then market will break it" (HLLWXjZ_iAc 11:07)
+- [E] Stop and target: The stop below the last swing low, a mechanical 1:3. "Stop loss will go below the last swing low, and our target according to the strategy is going to be a mechanical 1:3" (HLLWXjZ_iAc 12:47)
+- [E] Break-even: At 50% of the way (1:1.5) the stop goes to break-even. "once the market has gone 50% towards our target, what you can do is you can move your stop loss to break even" (HLLWXjZ_iAc 08:12)
+- [A] Entry: Entries 10:00-14:00 New York (the 10:00 four-hour candle); the leg runs from the last confirmed 1-minute pivot (2 bars each side) before the sweep's extreme; the entry: the first candle back into the gap closes through its far side (a candle that touches it without closing through spoils the leg); the stop one tick past the extreme; one trade a day; flat at 16:55.
+- [A] Not coded: His market-structure-shift alternative needs a displacement judged by eye and is not coded.
+
+Code check: look-ahead ok, fills ok; 49 signals, 42 simulated fills on research data.
+
+## DTR-02 Supertrend (10, 3) and the 200 EMA agreeing (15 minutes); out when the Supertrend turns
+Data Trader - https://youtu.be/peCdKOcD8iM (BEST Supertrend Strategy for Daytrading Forex (Supertrend Tutorial)) - batch 2 (YouTube search)
+
+The Supertrend for the short-term trend and the 200 EMA for the long-term one: take the Supertrend's buys only above the 200 EMA (sells only below); the entry comes when both agree, whichever happens second. The trade closes when the Supertrend turns.
+
+- [E] Supertrend: The Supertrend at its default settings. "the default settings of the super trend indicator" (peCdKOcD8iM 04:57)
+- [E] Trend: Buys only above the 200 EMA. "you only take buy signals from the super trend when the price is above the 200 ema line" (peCdKOcD8iM 05:05)
+- [E] Entry: Price crossing above the EMA while the Supertrend is green is the buy. "once the price crosses above the 200 ema line while the super trend is still colored green that is the time where you want to take a buy position" (peCdKOcD8iM 05:31)
+- [E] Exit: Close the trade when the Supertrend turns. "you close your trade here when the super trend turns red" (peCdKOcD8iM 05:45)
+- [A] Exit: 15-minute bars (no timeframe given); Supertrend (10, 3), TradingView's default; entry at the next open after the close where both first agree; no stop besides the flip: a far guard stop 2% away; out at the next open after the Supertrend turns; up to three trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 214 signals, 110 simulated fills on research data.
+
+## BBM-01 VWAP break and retest (5 minutes): a strong candle through the session VWAP, a rejection back at it, a close beyond the rejection candle; stop under the retest, 1:2
+Bullish Bull Master - https://youtu.be/taKfPCTvIuA (VWAP Trading Strategy 🔥 | XAUUSD Gold Scalping Strategy | VWAP Break & Retest) - batch 2 (YouTube search)
+
+Gold scalping around the VWAP (Hindi): above the VWAP the bias is bullish, but he never buys for that alone. He waits for a strong candle to close through the VWAP, a retest of the VWAP with a bullish rejection and a confirming close, then enters; the stop goes under the retest's swing low and the target is at least 1:2. Price weaving sideways through the VWAP is avoided.
+
+- [E] Bias: Price above the VWAP: a bullish base. "jab praais vee veb ke oopar tred kar rahaa hai to hamaaraa bes bulish rahegaa" (taKfPCTvIuA 01:21)
+- [E] Sequence: Wait for the break's close, the retest, the confirmation, then the entry. "ham vet karenge brek kaa kloj kaa reeitest, kanpharmeshan aur entree" (taKfPCTvIuA 01:34)
+- [E] Break: A strong candle must close above the VWAP. "straang kaindal vee veb ke abav kloj honee chaahie" (taKfPCTvIuA 03:37)
+- [E] Retest: A rejection at the retest: bullish confirmation. "yaad ritest par rijekshan bulish kanpharmeshan" (taKfPCTvIuA 04:00)
+- [E] Stop: The stop below the retest's swing low. "esael ritest sving lo ke neeche" (taKfPCTvIuA 04:11)
+- [E] Target: At least 1:2 (the next resistance if further). "nekst rejistens minimam van 2 kaa taaraget honaa chaahie" (taKfPCTvIuA 04:21)
+- [E] Target: A 10-point stop wants a 20-point target. "esael agar meraa 10 point kaa hai to teepee mujhe 20 point kaa honaa chaahie" (taKfPCTvIuA 04:37)
+- [E] Sideways: Price weaving around the VWAP (sideways) is avoided. "isako ham avoid karate hain" (taKfPCTvIuA 02:57)
+- [A] Entry: 5-minute bars and the session VWAP from the gold day's start (17:00 New York); strong: a body of at least 0.5 ATR(14) and 60% of the candle, opening on the other side of the VWAP; the retest within 12 candles: a candle touching the VWAP and closing in the trade's colour beyond it; the entry: a close beyond that candle's high (low) within 3 candles; the stop one tick under the low from the rejection candle to the entry.
+- [A] Sideways: Sideways: more than four VWAP crossings in the last 12 candles; a close back through the VWAP before the retest voids the break; target 2R; up to two trades a day, 03:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 38 signals, 38 simulated fills on research data.
+
+## HWP-01 4-hour candle range: a sweep of the previous 4-hour candle's low (high) closing back inside, a 15-minute break of the high made before the low; stop past the low, 60% at the previous candle's high, the rest at the 4-hour swing
+HOLD with Priyank - https://youtu.be/aydJQQuyB-w (Candle Range Strategy! एक ही Strategy से Crypto, Gold और Forex Trade करें? Priyank Sharma) - batch 2 (YouTube search)
+
+Candle range (Hindi): when a 4-hour candle wicks below the previous 4-hour candle's low and closes back above it, there is a good chance of a move up to that candle's high. On 15 minutes, enter as soon as the high made just before the lowest low breaks (at once if it already broke); the stop goes below that low. 60% comes off at the previous 4-hour candle's high with the stop moved to the entry; the rest runs to the previous swing high. The first target must be at least 1:1.
+
+- [E] Candle range: The 4-hour candle goes below the previous one, fakes out and closes back above. "neeche gaee, phek aaut karaa aur oopar kloj ho gaee" (aydJQQuyB-w 04:36)
+- [E] 4 hours: The 4-hour chart. "main 4 ghante kaa chaart jo hai is par lagaa rahaa hoon" (aydJQQuyB-w 05:25)
+- [E] Entry chart: He takes the entry on 15 minutes. "jaise mujhe 15 minat pasand hai, main hameshaa bolataa hoon to main 15 minat pe karataa hoon" (aydJQQuyB-w 08:41)
+- [E] Level: The high made just before the lowest low. "jo hamaaraa loest lo hai, isase theek pahale banaa huaa haaee" (aydJQQuyB-w 09:34)
+- [E] Entry: As soon as that high breaks, enter. "jaise hee vah haaee brek ho turant aap tred men entree kar lenaa" (aydJQQuyB-w 09:52)
+- [E] Already broken: If it already broke, enter straight away. "agar kar chukee hai to yahaan pe seedhaa entree kar lo" (aydJQQuyB-w 10:14)
+- [E] Stop: The stop is that low. "stop los yah vaalaa lo rahegaa" (aydJQQuyB-w 10:37)
+- [E] Reward: At least 1:1 to the first target. "risk too rivord hai vo minimam 1:1 to ho" (aydJQQuyB-w 11:27)
+- [E] Target 1: The first target: the previous 4-hour candle's high. "taaraget pahale 4 ghante kaa haaee kahaan par hai" (aydJQQuyB-w 11:20)
+- [E] Partial: 60% booked at the first target. "pahale taaraget par ham log 60% pojeeshan buk kar lenge" (aydJQQuyB-w 11:48)
+- [E] Break-even: Then the stop goes to the entry. "apanaa stop los entree par kar lenge" (aydJQQuyB-w 11:58)
+- [E] Target 2: The rest can run to the previous swing high. "ho sakataa hai ki vo pichhale haaee tak bhee chalaa jaae jo pichhalaa sving haaee ho" (aydJQQuyB-w 07:21)
+- [A] Entry: The sweeping and the previous 4-hour candle in the same gold day; the 15-minute level: the last 15-minute pivot high (2 bars each side) before the lowest low, confirmed by the 4-hour close; a 15-minute close beyond it up to the next 4-hour candle's close (before the 4-hour close: in at that close); entries 02:00-15:00 New York; the stop one tick past the low.
+- [A] Exit: Half (the desk's partial) instead of 60% at the first target, the stop then to the entry; the rest at the nearest confirmed 4-hour pivot beyond the first target (all at the first target when there is none); up to two trades a day; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 25 signals, 23 simulated fills on research data.
+
+## TDN-01 EMA 10 / 30 with Heikin Ashi (1 hour, 4-hour trend): after a pullback to an EMA the first Heikin Ashi candle of the trend's colour at a higher low; stop under the swing, out on the first opposite candle
+Trader DNA - https://youtu.be/p7ZYrxZo_38 (🔴 EMA-Heiken Ashi | This is The Trading Strategy The Top 5% Use (and it makes trading way too EASY!)) - batch 2 (YouTube search)
+
+Heikin Ashi candles to time entries and exits: the higher timeframe (4 hours for a 1-hour chart) must make higher highs and higher lows with the EMA 10 above the EMA 30, and the trading chart too. When price bounces off either EMA and the first bullish Heikin Ashi candle forms at a higher low, buy at its close; the stop goes under the current swing low; the trade ends at the close of the first opposite-colour candle.
+
+- [E] Trend: The higher timeframe makes higher highs and higher lows. "the higher time frame must be in an uptrend what this means is that the high time frame has to be making higher highs and higher lows" (p7ZYrxZo_38 07:55)
+- [E] Timeframes: For a 1-hour chart the higher timeframe is 4 hours. "if you're trading the one hour chart then the higher time frame would be the four-hour chart" (p7ZYrxZo_38 08:01)
+- [E] Timeframe: Nothing below the 1-hour chart. "i don't like to trade any time frame lower than the one hour chart" (p7ZYrxZo_38 08:09)
+- [E] EMAs: EMA 10 and 30 for the trend's momentum. "i use the 10 email and 30 ema to determine the momentum of the trend" (p7ZYrxZo_38 08:41)
+- [E] Both charts: The trading chart must meet both criteria too. "the time frame you're trading on must have both criteria one and two as well" (p7ZYrxZo_38 08:50)
+- [E] Entry: A bounce off either EMA and the first bullish Heikin Ashi candle at a higher low. "i will look to go long when the price bounces off either of the exponential moving averages and the first bullish high kanasi is formed at a higher low" (p7ZYrxZo_38 08:50)
+- [E] Stop: The stop below the current swing low. "then place stop loss below the low of the current swing low" (p7ZYrxZo_38 09:05)
+- [E] Exit: Out at the close of the first opposite Heikin Ashi candle. "a bullish hikanasi bar was formed and that means to get out of the trade at the close of the bar" (p7ZYrxZo_38 11:42)
+- [A] Trend: Higher highs and lows: the last two confirmed pivots (2 bars each side) rising on both charts; the pullback: up to 8 Heikin Ashi candles of the other colour before the signal, one of them touching the 10 or 30 EMA; the higher low: above the last confirmed swing low before the pullback.
+- [A] Exit: Entry at the next open; the stop one tick under the pullback's low; out at the next open after the first opposite candle; up to two trades a day, 02:00-15:00 New York; flat at 16:55 (the desk's intraday exit).
+
+Code check: look-ahead ok, fills ok; 20 signals, 20 simulated fills on research data.
+
+## TSM-01 MACD money map: daily MACD side, a 4-hour cross beyond 0.5 at least two candles old, a 1-hour histogram flip; swing stop, half at 2R and break-even, the rest out on the opposite cross (swing)
+The Secret Mindset - https://youtu.be/S2HaCa0b-bY (My Boring MACD Trading Strategy Just Hit 71% Win Rate This Month) - batch 2 (YouTube search)
+
+The MACD as three systems in one routine: the daily MACD's side of zero is the day's bias; a 4-hour crossover far from zero (beyond 0.5) is the setup, entered only two or three candles after it; a 1-hour histogram flip is the trigger, entered at the candle's close. The stop goes at the recent swing; at 2R half comes off and the stop goes to break-even; the rest trails until the opposite MACD cross. A system for moves that run for days.
+
+- [E] Zero line: Above zero buys only, below zero sells only. "ONLY look for buys. Below zero equals I ONLY look for sells" (S2HaCa0b-bY 02:09)
+- [E] Distance: Only crossovers far from zero: beyond 0.5. "Only take crossovers that happen far from the zero line. Above 0.5 or below minus 0.5 on most charts" (S2HaCa0b-bY 03:58)
+- [E] Wait: Wait 2 or 3 candles after the crossover. "wait 2 or 3 candles after the crossover before entering" (S2HaCa0b-bY 05:02)
+- [E] Daily: The daily chart's MACD side is the trend. "Daily tells me the trend—which side of zero is MACD on?" (S2HaCa0b-bY 09:44)
+- [E] Trigger: The 1-hour histogram flip is the entry. "1-hour gives me the entry—is the histogram confirming with a flip?" (S2HaCa0b-bY 09:59)
+- [E] Entry, stop, target: Entry at the candle close; stop at the recent swing; target 2R. "Entry happens at candle close, never mid-candle. Stop goes at the recent swing high or low. Target is always 2 times my risk" (S2HaCa0b-bY 13:17)
+- [E] Half and trail: Half off at the target, the stop to break-even, the rest trailed to the opposite MACD cross. "When price hits my target, I take half off. Move my stop to breakeven on the rest. Trail the remaining position with the opposite MACD cross" (S2HaCa0b-bY 13:30)
+- [E] Holding: The trend system catches moves that run for days or weeks. "This catches the big moves that run for days or weeks" (S2HaCa0b-bY 01:34)
+- [A] Settings: MACD (12, 26, 9), the default; the distance read in dollars on gold; the 4-hour cross two to six 4-hour candles old and still standing; the stop one tick beyond the last confirmed 1-hour swing (2 bars each side), else the last 10 candles' extreme; the opposite cross on the 1-hour chart; held overnight (swing); one trade a day.
+- [A] Not coded: His 'price at a key level' check is drawn by eye and is not coded.
+
+Code check: look-ahead ok, fills ok; 4 signals, 4 simulated fills on research data.
+
+## TST-02 Daily pivots with RSI 80 / 20 (15 minutes): a stop order at the next candle's low (high), stop at the nearest pivot beyond (the next one when very close), 1.2R
+Trading Strategy Testing - https://youtu.be/WvClVAQQaBA (Pivot Point Trading Strategy + RSI Easy Forex Scalping Strategy TESTED 100 TIMES - UNEXPECTED) - batch 2 (YouTube search)
+
+Pivot points (traditional, daily) with the RSI at 80 / 20, tested 100 times on 15 minutes: when the RSI reaches 80, sell at the bottom of the next candle; at 20, buy at its top. The stop is the closest pivot level beyond the entry - the following one when price is very close to it - and the target 1.2 times the risk.
+
+- [E] Pivots: Traditional pivots on the daily timeframe. "we will use the traditional type in the daily time frame" (WvClVAQQaBA 01:39)
+- [E] RSI: The RSI's 80 and 20 levels. "we will use the 80 and 20 levels of the rsi" (WvClVAQQaBA 02:15)
+- [E] Timeframe: The 15-minute chart. "we will use the 15 minutes time frame today" (WvClVAQQaBA 02:22)
+- [E] Short: RSI at 80: sell at the bottom of the next candle. "when the price gets to 80 rsi we will consider going short as the market is overbought we will enter the market at the bottom of the next candlestick" (WvClVAQQaBA 03:09)
+- [E] Stop and target: The stop at the closest support or resistance level, the target 1.2 times the risk. "the stop loss will be set at the closest supporter resistance level and the take profit is 1.2 time the risk involved" (WvClVAQQaBA 03:14)
+- [E] Long: RSI at 20: buy at the top of the following candle. "our entry will be at the top of the following candle" (WvClVAQQaBA 03:24)
+- [E] Close level: When price is very close to a level, the next one is the stop. "if the price is very close to a certain pivot point key level we will consider the following one as our stop loss level" (WvClVAQQaBA 03:35)
+- [A] Entry: RSI(14); pivots P, R1-R4 and S1-S4 (TradingView's traditional formulas) from the previous gold day; the signal: RSI crossing to 80 or above (20 or below); a stop order one tick beyond the next candle's low (high), valid for two candles; 'very close': within half an ATR(14); the stop one tick beyond the level; up to two trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 21 signals, 14 simulated fills on research data.
+
+## TGG-01 20 EMA scalp (5 minutes): a green candle up through the EMA, a red one after it that holds, a stop order at its high; out on a close under the EMA, 1:3 of the distance to the EMA
+Tanisha Garg - https://youtu.be/KjPH6Fv1T6M (The Best 5-Minute Scalping Strategy (Simple & Profitable)) - batch 2 (YouTube search)
+
+One indicator, the 20 EMA (Hindi, shown on Indian stocks): a green candle closes up through the EMA; within the next two candles a red one forms that does not close back below it; any candle that breaks that red candle's high is the entry, at once. Her stop is a candle closing below the EMA (if it comes before the entry, no trade); the target is 1:3 of the entry's distance to the EMA. Mirror for sells.
+
+- [E] EMA: The 20 EMA. "hamen yooज़ karanaa hai 20 eeemae" (KjPH6Fv1T6M 05:50)
+- [E] Timeframe: A 5-minute scalping strategy. "dis ij a phaaiv minat skailping stretajee" (KjPH6Fv1T6M 05:56)
+- [E] Steps: Step one a green candle; step two one of the next two candles red; step three the red candle's high breaks: entry. "step van, hamen ek green kaindal chaahie. step too, usakee agalee do kaindal men se koee bhee ek red bananee chaahie. step three, us red kaa jab bhee haaee tootaa, entree" (KjPH6Fv1T6M 12:26)
+- [E] Green candle: The green candle closes from below up above the EMA. "chaahie jo neeche se oopar kee taraph eeemae ke oopar kloj ho" (KjPH6Fv1T6M 12:09)
+- [E] Red candle: The red candle must not close below (that is the stop). "bat vo neeche kloj naheen karanee chaahie kyonki vahee to hamaaraa esael hai" (KjPH6Fv1T6M 13:36)
+- [E] Entry: Not on a close: the moment the high breaks, enter. "ham klojing pe naheen haaee tootaa imeedietalee yoo need too entar" (KjPH6Fv1T6M 08:33)
+- [E] Stop: A candle closing below the EMA is the stop. "is mooving evarej ke neeche agar koee bhee kaindal kloj ho jaatee to vo hamaaraa esael hotaa" (KjPH6Fv1T6M 15:07)
+- [E] Stop first: If the stop comes before the entry, no entry. "yaanee entree ke pahale hee esael aa gayaa, to yahaan pe hamen entree naheen karanee hai" (KjPH6Fv1T6M 18:45)
+- [E] Risk: The EMA's level at the time is the stop for the 1:3. "jahaan hamaaraa mooving evarej is taaim chal rahaa hai vo hamaaraa esael ho jaataa hai" (KjPH6Fv1T6M 17:26)
+- [E] Target: The target is 1:3. "yahaan pe 1:11 hai hamen chaahie 1:3" (KjPH6Fv1T6M 17:38)
+- [A] Entry: The green candle opens below the EMA or follows a close below it; the stop order one tick beyond the red candle, valid 6 candles and cancelled at a close back through the EMA; the target three times the trigger's distance to the EMA at the red candle.
+- [A] Stop: A hard stop one tick under the setup's two candles and the EMA (her stop is a close, which the desk applies as an exit at the next open after a 5-minute close through the EMA); up to three trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 1133 signals, 348 simulated fills on research data.
+
+## FSE-01 1-minute Parabolic SAR with Williams %R (140): %R leaves the -95 (-5) zone, the SAR flips, a candle of the trade's colour; stop at the SAR, 1:1.5
+Forex Strategy Explorer - https://youtu.be/--2sQGm_zK0 (Easy 1-Minute Forex Scalping Strategy | Sniper Entry Strategy Using Parabolic SAR) - batch 2 (YouTube search)
+
+A 1-minute 'sniper entry': Williams %R (140) with levels -5 and -95, and the Parabolic SAR at its defaults. For a buy, %R is below -95 and then moves out upward; wait for the SAR to flip below the candles and for that candle to be bullish, and buy after it closes. The stop is the SAR dot, the target 1:1.5.
+
+- [E] Timeframe: The 1-minute chart. "set the time frame to 1 minute" (--2sQGm_zK0 00:41)
+- [E] SAR: The Parabolic SAR at its default settings. "leave the settings at default in the input tab" (--2sQGm_zK0 01:01)
+- [E] %R: Williams %R with a length of 140. "change the length of the indicator to 140" (--2sQGm_zK0 02:04)
+- [E] Levels: Levels -5 and -95. "change the upper band number to minus5 and the lower band number to - 95" (--2sQGm_zK0 02:16)
+- [E] Exit from the zone: Wait for %R to move up out of -95. "wait for the percenter line to move out of the minus 95 level upwards" (--2sQGm_zK0 03:06)
+- [E] SAR flip: Then the SAR shifts below the candles. "wait for the parabolic S point to shift and be below the price Candlestick" (--2sQGm_zK0 03:14)
+- [E] Candle: That candle must be bullish. "ensure that the formed Candlestick is bullish" (--2sQGm_zK0 03:24)
+- [E] Entry: Buy after the bullish candle closes. "place a buy order after the bullish Candlestick is" (--2sQGm_zK0 03:32)
+- [E] Stop: The stop at the SAR point. "place a stop loss at the parabolic ASR point" (--2sQGm_zK0 03:39)
+- [E] Target: A target at 1 to 1.5. "use a Target take profit with a risk and reward ratio of 1 to" (--2sQGm_zK0 03:43)
+- [A] Entry: SAR (0.02, 0.02, 0.2), TradingView's default; %R must stay out of the zone until the entry; the SAR's flip within 30 candles of %R's exit and after it; the first candle of the trade's colour within 3 candles of the flip; entry at the next open; the stop one tick beyond the SAR dot; target 1.5R; up to three trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 1757 signals, 357 simulated fills on research data.
+
+## TIQ-01 Supertrend with CCI (5 minutes): a pullback that takes the CCI beyond -100 (+100) and back, a candle past the last opposite candle's body; stop beyond the Supertrend, 1.5R
+TradeIQ - https://youtu.be/p6H_pgga0rE (Supertrend + CCI: The Only Trading Strategy That 100% Works) - batch 2 (YouTube search)
+
+The Supertrend for the trend, the CCI to confirm the pullback: with price above the Supertrend, a pullback must take the CCI into oversold and back above -100; then a bullish candle that closes above the body of the most recent bearish candle is the entry. The stop goes slightly below the Supertrend line, the target 1.5 times the risk.
+
+- [E] Timeframe: It works on the 5-minute chart. "It works crazy well in a 5minute time frame" (p6H_pgga0rE 00:07)
+- [E] Trend and pullback: Price above the Supertrend, then a pullback. "First, the price action must be moving above the super trend. Second, the market needs to make a pullback" (p6H_pgga0rE 03:29)
+- [E] CCI: The CCI must get oversold. "Third, the CCI indicator must get oversold" (p6H_pgga0rE 03:42)
+- [E] CCI back: Then the CCI line breaks back above the level. "Fourth, the CCI blue line must break above the 100 level" (p6H_pgga0rE 03:45)
+- [E] Entry: A bullish candle closing above the body of the most recent bearish candle. "we're going to enter a long trade as soon as we have a bullish candlestick that closes above the body of the most recent bearish candlestick" (p6H_pgga0rE 03:55)
+- [E] Stop: The stop slightly below the Supertrend line. "Our stop loss will be set slightly below the super trend line" (p6H_pgga0rE 04:04)
+- [E] Target: 1.5 times the risk. "And for this strategy, we're going to be targeting one and a half times the risk" (p6H_pgga0rE 04:04)
+- [A] Settings: Supertrend (10, 3) (his script's settings are not read out); CCI (20), TradingView's default; oversold: below -100 (the captions' '100 level' read as -100 for buys); the CCI's return within the 5 candles before the entry, the Supertrend not flipped since; one entry per CCI return.
+- [A] Exit: Entry at the next open; the stop 0.1 ATR(14) beyond the line; target 1.5R; up to three trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 308 signals, 230 simulated fills on research data.
+
+## TDN-02 MADX Cobra (1 hour): beyond the SMA 200 high / low zone a close out of the EMA 10 zone with ADX (5) over 40; stop and exit on the EMA 10 zone's far side
+Trader DNA - https://youtu.be/XCVgwFgjx3s (🔴The Only MA & ADX Indicator Trading Strategy You Will Ever Need (FULL TUTORIAL) - MADX Cobra System) - batch 2 (YouTube search)
+
+Two moving-average zones and the ADX: SMA 200 lines of the highs and lows (the black zone) and EMA 10 lines of the highs and lows (the blue zone), with a 5-period ADX. Above the black zone only longs; a candle that breaks out of the blue zone and closes above its outer edge, with the ADX above 40, is the entry. The stop sits just outside the blue zone's far side; the trade exits when price closes on the other side of the blue zone. Inside either zone: no trade.
+
+- [E] Black zone: SMA 200 of the highs and of the lows. "200 period sma calculated off the high of each candle 200 period sma calculated off the low of each candle" (XCVgwFgjx3s 01:44)
+- [E] Blue zone and ADX: EMA 10 of the highs and of the lows; a 5-period ADX. "ten period ema calculated off the high of each candle ten period ema calculated off the low of each candle third five period adx" (XCVgwFgjx3s 02:02)
+- [E] No-trade zone: Inside either zone: no trade. "if the price is ever inside the buffer zone of either moving average it's classed as a no trade zone" (XCVgwFgjx3s 06:56)
+- [E] Side: Above the black zone, longs only. "the price has moved above the black zone which means we are now only going to take long trades" (XCVgwFgjx3s 07:28)
+- [E] Entry: A candle breaks out of the blue zone and closes above its outer edge. "we then get a candle which breaks out of the blue buffer zone and closes above the outside edge of the blue zone" (XCVgwFgjx3s 07:36)
+- [E] ADX: Only with the ADX above 40. "we only consider entering a trade if the adx line is above the 40" (XCVgwFgjx3s 08:38)
+- [E] Stop: The stop just outside the blue zone's far side. "i draw a straight line back to the blue zone and place my stop at the outside the blue zone" (XCVgwFgjx3s 09:29)
+- [E] Exit: Out on a close on the other side of the blue zone. "the exit is simply signaled when the price crosses and closes on the other side of the blue zone" (XCVgwFgjx3s 09:29)
+- [A] Timeframe: 1-hour bars (no timeframe stated; his other video trades nothing under 1 hour); the signal: the first close beyond the blue zone's outer edge with the close beyond the black zone; the stop one tick beyond the blue zone's far edge at the signal; out at the next open after a close beyond that edge; up to two trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 37 signals, 31 simulated fills on research data.
+
+## TPR-01 Ichimoku: a close beyond the cloud, the cloud ahead of that colour, conversion over base and the lagging span beyond the cloud; stop past the cloud, 2R
+Trade Pro - https://youtu.be/KE_SAzserLE (Complete Ichimoku Cloud Trading Strategy - Simply Explained) - batch 2 (YouTube search)
+
+A complete Ichimoku rule set: for a long, price closes above the cloud, the cloud 26 periods ahead is green, the conversion line is above the baseline and the lagging span is above the cloud. The candle close at which the last of these comes true is the entry; the stop goes just below the cloud and the target is twice the risk. Mirror for shorts.
+
+- [E] Close: For a long, price must close above the cloud. "for a long trade price must close above the cloud" (KE_SAzserLE 01:44)
+- [E] Cloud ahead: The cloud 26 periods ahead must have the trade's colour. "the cloud must be read 26 periods in front of the current candle" (KE_SAzserLE 01:53)
+- [E] Lines: The conversion line crossed the baseline the trade's way. "the conversion line has crossed below the baseline" (KE_SAzserLE 02:22)
+- [E] Lagging span: The lagging span beyond the cloud too. "all the criteria is met except for the lagging span is not below the cloud" (KE_SAzserLE 03:09)
+- [E] Stop and target: The stop just beyond the cloud, the target twice the risk. "what you can do is set your stop loss just above the cloud and target two times your risk" (KE_SAzserLE 03:52)
+- [E] Entry: The close at which all criteria are met is the entry. "so this was the candle closed that did it so this would be our entry for a long position" (KE_SAzserLE 05:36)
+- [A] Timeframe: 15-minute bars (no timeframe given); Ichimoku (9, 26, 52, 26); the lagging span compared with the cloud plotted 26 candles back; entry at the next open; the stop one tick beyond the cloud's far edge at the signal; up to two trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 238 signals, 149 simulated fills on research data.
+
+## TED-01 EMA 8 / 9 crossing the 21 / 22 (15 minutes) with RSI beyond 60 (40) on the 200 EMA's side; stop at the Bollinger (21, 1) band, 1:6, out early on the 8 / 21 cross back
+Trading Edge (PhonePe) - https://youtu.be/EZ-r2zJnAqQ (The Only Moving Average Pullback Strategy You’ll Ever Need! (9 EMA + 21 EMA)) - batch 2 (YouTube search)
+
+A moving-average pullback system in Hindi, tested on NIFTY's 15-minute chart: when the EMAs 8 and 9 both align above the 21 and 22 it is a buy signal - with the RSI above 60 and price above the 200 EMA. The hard stop is the lower band of a Bollinger (21, 1); the target is 1:6; if the 8 EMA crosses back below the 21 first, the trade is closed. Mirror for sells (RSI below 40).
+
+- [E] EMAs: Blue EMAs 8 and 9, orange 21 and 22. "bloo kalar ke jo evarej hai vo et aur naain hai. orenj kalar ke jo evarej aapako dikh rahe hain vo 21 aur 22 hai" (EZ-r2zJnAqQ 02:41)
+- [E] Bollinger: Bollinger length 21. "mainne setings men jaakar isakee lenth ko 21 kar dee hai" (EZ-r2zJnAqQ 03:40)
+- [E] Bollinger: Multiplier 1. "mainne isakaa malteeplikeshan van kar diyaa hai" (EZ-r2zJnAqQ 03:46)
+- [E] RSI: RSI levels moved to 60 and 40. "mainne unako chenj karake besikalee 60 aur 40 kar diyaa hai" (EZ-r2zJnAqQ 04:27)
+- [E] Signal: EMAs 8 and 9 both align above 21 and 22: the buy signal. "et aur naain jo hai vo donon alaain ho jaate hain 21 aur 22 eeemae ke oopar men. to hamaare lie besikalee baay signal hogaa" (EZ-r2zJnAqQ 04:45)
+- [E] RSI: The RSI above 60 at the signal. "hamaaree aaraesaaaee bhee jo hai vo 60 ke oopar honee chaahie" (EZ-r2zJnAqQ 04:50)
+- [E] Trend: Price above the 200 EMA at the signal. "hamaaraa jo praais hai vo 200 eksaponenshiyal mooving evarej ke oopar honaa chaahie" (EZ-r2zJnAqQ 05:02)
+- [E] Stop: The lower 1-standard-deviation band is the hard stop. "neeche van staindard devieshan hai naa vo meraa haard stop los ho jaaegaa" (EZ-r2zJnAqQ 06:53)
+- [E] Target: The target is 1:6. "aur taaraget jo hai vo main rakhoongaa 1:6" (EZ-r2zJnAqQ 07:19)
+- [E] Trailing exit: If the 8 EMA crosses below the 21, exit. "meraa et kaa jo eeemae hai, vo agar mere 21 ke neeche kros kar jaaegaa, to main vahaan pe egjit kar doongaa" (EZ-r2zJnAqQ 08:07)
+- [E] Timeframe: Tested on the 15-minute chart. "main isako spesiphikalee 15 minats ke chaart men test karane vaalaa hoon" (EZ-r2zJnAqQ 02:02)
+- [A] Entry: RSI(14); the signal: the first close where both fast EMAs are above both slow ones (below for sells); entry at the next open; the stop one tick beyond the band at the signal; out at the next open after the 8 / 21 cross back; up to two trades a day, 02:00-15:00 New York; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 35 signals, 35 simulated fills on research data.
+
+## SKM-01 Double Bollinger breakout (1 minute): in the two hours after the Asian, European or US open a close beyond both Bollinger (20, 2) and (4, 4 on the open); stop at the candle's end, 1:2, break-even at 1:1
+Straight Kim - https://youtu.be/BqnCy9krk2k (The 1 Minute Scalping Strategy That Made Me $660,000 (Step by Step)) - batch 2 (YouTube search)
+
+Two Bollinger Bands on 1 minute - (20, 2) on the close and (4, 4) on the open, the 'double B'. Only in the first two hours after the Asian, European or US session opens: when a candle closes beyond both upper (lower) bands at once, enter on the next candle; the stop is the breakout candle's low (high), the target 1:2, and at 1:1 the stop goes to break-even. After a stop-out, a new breakout either way is taken again.
+
+- [E] Bands: Two Bollinger Bands are enough. "Two Bollinger Bands are enough" (BqnCy9krk2k 01:39)
+- [E] Second band: The second band: length 4, deviation 4, on the open. "Length four, standard deviation four, source open, color red" (BqnCy9krk2k 02:06)
+- [E] Window: Only the first two hours after a session opens. "I only trade within the first two hours after Asian, European, or US session opens" (BqnCy9krk2k 04:56)
+- [E] Entry: A candle closing beyond both bands at once: enter on the next candle. "When a candle appears both the upper or both the lower double BB bands at once and close outside the band, you enter right on the next candle" (BqnCy9krk2k 05:52)
+- [E] Re-entry: After a stop-out, the next breakout is taken again. "The second case is the catching it at the moment price re-breaks out after case one stopped you out" (BqnCy9krk2k 06:00)
+- [E] Stop and target: The stop at the breakout candle's low ('row'), the target 1:2. "The stop loss is the row of the breakout candle, and the target is 1:2" (BqnCy9krk2k 08:00)
+- [E] Break-even: At 1:1 the stop goes to break-even. "The moment it reaches 1:1, we move the stop up the break even" (BqnCy9krk2k 08:23)
+- [A] Settings: The first band (20, 2) on the close (its settings are cut off in the captions); session opens: Asia 19:00, Europe 03:00 and US 09:30 New York, two hours each; 'at once': the previous candle had not closed beyond both; entry at the next open; the stop one tick beyond; re-entries by the same rule with no daily cap; flat at 16:55.
+
+Code check: look-ahead ok, fills ok; 1144 signals, 962 simulated fills on research data.
+
 ## Not coded
 
 - VAS-04 SMA 9 crossing above an EMA 30 with a close above both, stop at the nearest support (VasilyTrader): duplicate - the same creator's moving-average cross on gold is already on the desk as VS-02 (SMA 9 over EMA 20, 4 hours); only the lengths and the stop differ
@@ -363,6 +794,51 @@ Code check: look-ahead ok, fills ok; 22 signals, 14 simulated fills on research 
 - FXS-02 15-minute supply and demand entries on gold (Forex Salary): concept - the zones are drawn by eye
 - VIN-01 A close outside the Bollinger Bands, faded (Verified Investing): incomplete - the stop and target come from 'previous data' per asset; the examples are daily stock charts
 - MEN-01 The 3-box smart-money strategy (mentfx): concept - a framework; no complete rule
+- CSP-01 1-minute FVG through the 9:30 five-minute candle, a retest into the gap and an engulfing candle, 3R (Casper Trading (Jesse Rogers)): duplicate - the same rules already trade on gold as JR-05 (9:30-9:35 range, 1-minute FVG pullback and engulfing, 3R)
+- CSP-02 5-minute FVG through the 9:30-9:45 candle, a limit at the gap, stop under its first candle, 2R (Casper Trading (Jesse Rogers)): duplicate - the same rules already trade on gold as JR-01 (the First Candle Rule)
+- TMA-02 The 15-minute opening range and its fix (The Moving Average): duplicate - the New York 15-minute opening range trades on gold as TP-04
+- RGH-01 The opening range breakout and how to fix it (Raghee Horner): incomplete - no stop is given
+- TLB-02 A Heikin Ashi strategy (TradingLab): incomplete - no stop or target is given
+- MST-01 London and New York session strategy (MS Trading): duplicate - the Asian-range sweep at the London open trades on gold as PT-03
+- JDB-01 A 1-minute opening scalp (Jdub Trades): duplicate - the New York opening-range scalp trades on gold as TP-04
+- TDN-03 Three EMA strategies (Trader DNA): concept - an overview of EMA uses with no complete rule set
+- TPM-01 Four MACD strategies (Trade Prime): incomplete - no target is given
+- SDT-01 Gautam Jha's gold strategy, backtested (Trading With Sidhant): duplicate - the same gold method trades on the desk as BO-02
+- KRF-01 The easiest scalping strategy (Kristina Forex): concept - a general approach with no fixed stop or target
+- KTT-01 Gold RSI + MACD + EMA (Katie Tutorials): incomplete - no stop or target is given
+- RSP-01 Gold 5-minute scalp: EMA 50 side, RSI (8) back across 50, a MACD (8, 17, 5) cross, a swing stop (RSI Pro): blocked - ambiguous target: the next resistance area or a fixed 1:1.5 or 1:2, with no default in the examples
+- LKS-01 The 5-rule SMC strategy (Lewis Kelly): duplicate - the Asian-high sweep, the 1-minute shift and the 5-minute FVG / order-block entry are MH-03's model on gold; his entry zone is picked among an order block, an FVG or an inverse FVG
+- TWV-01 A SuperTrend strategy (Trading With Vivek): incomplete - no stop or target is given
+- ILS-01 Trading with the Asian session range (Iliya Sivkov): concept - a framework: the entries come from areas of value (supply and demand, trend lines) drawn by eye
+- NJT-01 Double-confirmation EMA strategy (Hindi) (Neeraj Joshi Talks): incomplete - no target is given
+- DHN-02 Dual Supertrend alignment scalping (Hindi) (Dhan): blocked - its exits are 10% of an Indian index option's premium, with no rule for the underlying
+- MSC-01 EMA 9 / 21 + VWAP on gold, 1 vs 5 minutes (Modern Scalping): incomplete - 'our predefined risk and target' is never given
+- TWF-01 Fibonacci + session strategy for XAUUSD (Hindi) (Trading World Fx): blocked - the Fibonacci levels are shown only on screen and no stop is given
+- HPT-01 EMA 8 / 20 / 50 'structure flow' on gold (The High Probability Trading): blocked - ambiguous: the confirmation can be any of four candle patterns, three exit styles are offered and no timeframe is given
+- BGH-01 The market-shift entry model (Brad Goh (The Trading Geek)): concept - the 15-minute zones are drawn by eye and setups are graded A+ / B / C by judgement
+- SKM-02 Two Bollinger Bands for reversals and breakouts (Straight Kim): concept - whether a band touch is a reversal or a breakout is read from support and resistance zones by eye
+- VBV-01 The inside bar strategy (Vibhor Varshney): incomplete - the entry is given (a close beyond the mother candle in its colour) but no stop or target
+- DTR-03 Stochastic pullback with the 200 EMA, a swing stop, 2R (Data Trader): duplicate - the same 200 EMA side and Stochastic turn out of oversold with a 2R target as UKS-01 (batch 1); only the stop differs
+- TFM-01 9 and 50 EMA scalping (Hindi) (The Trading Femme): blocked - the target is the next demand or supply zone, drawn by eye
+- DHN-03 Gold intraday momentum with Ichimoku and CCI (Hindi) (Commodities by Dhan): incomplete - no stop is given; profits are booked in parts at discretion
+- DTR-05 ATR breakout timing (Data Trader): concept - the low-ATR level is read by eye and the entry is left to another indicator
+- TSM-02 ADX / DMI with OBV (The Secret Mindset): incomplete - no stop is given
+- HTT-01 The 9 EMA intraday strategy (HowToTrade): blocked - ambiguous exits: a fixed 1:1 or 1:3, or a close back across the EMA, with no default
+- HTT-02 The 9-20 EMA crossover (HowToTrade): blocked - 'the exit rules are up to the trader'
+- ETT-01 Keltner Channel reversal (Hindi / Urdu) (Easy Trading Tips): incomplete - no stop is given (the target is 1:2, or 1:1.5)
+- SCF-02 5-minute first candle scalping (Scarface Trades): duplicate - the same 9:30 box, 1-minute close and retest as SCF-01; its retest candle patterns are used there
+- FST-02 The Stochastic strategy (ForexSignals TV): incomplete - several uses of the Stochastic; no stop or target
+- AOK-01 Keltner Channels + RSI reversal (Hindi) (Angel One): incomplete - no target, and the stop is not placed
+- TNT-01 Keltner + Stochastic combination (TonnyTrades): incomplete - no stop or target
+- MSC-02 1-minute EMA 9 / 21 with two CCIs (Modern Scalping): incomplete - no stop or target
+- BMF-01 Gold 1-hour 200 EMA and retest entry (Hindi) (Bullish Master FX): blocked - the sideways range and the target (the next resistance) are read by eye
+- TTG-01 The 5 EMA strategy, modified (Hindi) (The Trading Guy): incomplete - the stop is not given and two targets are offered (the far Bollinger band or 1:2)
+- RBK-01 Donchian Channel scalping robot (René Balke - Fx Bot Trading): blocked - an expert advisor whose take-profit, stop and trailing values are optimisation inputs in points on another pair
+- JFX-01 Backtesting gold with an SMC day-trading strategy (JeaFx): concept - trade-by-trade commentary; zones, targets and stops are chosen by judgement
+- AFM-01 Three scalping strategies (an EMA 25 / 50 / 100 trend zone, structure zones, a trend-line trap) (Asia Forex Mentor): duplicate - the first (an EMA stack pullback, stop under the 50, 1.5R) is TLB-01's rules with 25 / 50 / 100 EMAs and two stop choices; the other two draw their zones by eye
+- EXT-01 CCI + EMA 20 / 50 (exTRADING): blocked - ambiguous: two stops (a few pips past the entry candle, or the previous swing) and two targets (at least 2R, or the previous swing)
+- JIK-01 1-hour Chikou span breakout with a 5-minute entry (Japanese Ichimoku Trader Kei): concept - the 5-minute entry is read from candle patterns by judgement; no fixed stop or target
+- QTC-01 Dual CCI (110 / 5) with an ATR stop (Quant Tactics): blocked - the ATR stop's period and multiplier are optimised values shown only on screen (tested on a crypto pair)
 
 ## Channels without a picked video
 

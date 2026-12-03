@@ -59,8 +59,8 @@ check("book markets: sellers on NIFTY_OPTS, gold on XAUTUSD", all(tuple(mk for m
 check("every market has money rules and a segment", all(mk in C.MONEY and mk in SG.SEGMENT for a in ys.values() for mk, _ in a.books))
 check("ids unique across the desk", len(C.BY_ID) == len(C.ACCOUNTS), f"{len(C.ACCOUNTS)} accounts")
 check("YC6 is a YouTube-channel source", C.YC6 in C.YC_SOURCES and all(CY._is_yc(a) for a in ys.values()))
-check("the gold sources are untouched", len([a for a in C.ACCOUNTS if a.source == C.YC5]) == 16
-      and len([a for a in C.ACCOUNTS if a.source == C.YCG2]) == 18)
+check("the gold sources are untouched", len([a for a in C.ACCOUNTS if a.source == C.YC5]) == 16      # Gold Version 2's batch 2
+      and len([a for a in C.ACCOUNTS if a.source == C.YCG2 and a.id not in getattr(C, "YCG2B_IDS", ())]) == 18)  # has its own ids
 check("the bought-option money is unchanged", C.MONEY["NIFTY_OPT"].margin == 1.0 and C.MONEY["NIFTY_OPTS"].margin == 20.0)
 
 rates = {"2026-10-01": 94.0}

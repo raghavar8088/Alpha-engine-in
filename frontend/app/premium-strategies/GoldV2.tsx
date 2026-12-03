@@ -6,19 +6,26 @@
 // backend/research/youtube_gold_v2_2026_11/gv_export.py. The coded strategies paper trade on the desk (source
 // youtube_gold_v2, Rs 10 lakh each, simulated orders on Delta Exchange's XAUTUSD candles), kept apart from every earlier
 // gold collection; each card shows its account through ShortlistPaper. Paper only: nothing here can place an order.
+// Batch 2 (2 Dec 2026): strategies found with YouTube searches join the same collection with their own paper start
+// (GV_SEARCH); their videos are listed in their own table.
 import { useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import type { Account, Summary } from "./PaperDesk";
 import { SEG_PLACE, type SegFocus, type SegId } from "./Segments";
 import ShortlistPaper, { type ShortlistBook } from "./ShortlistPaper";
-import { GV, GV_CHANNELS, GV_META, GV_NOT, type GvStrategy, type GvTime } from "./goldV2Data";
+import { useV2Controls, V2Switch } from "./IndiaV2";
+import { GV, GV_CHANNELS, GV_META, GV_NOT, GV_SEARCH, GV_SEARCH_VIDEOS, type GvStrategy, type GvTime } from "./goldV2Data";
 
 const STUDY = "youtube_gold_v2";
 type OpenFn = (f: Omit<SegFocus, "at">) => void;
 type Book = ShortlistBook & { segment?: string };
 type Rule = GvStrategy["rules"][number];
 const isSeg = (s?: string): s is SegId => !!s && s in SEG_PLACE;
-const TITLE = Object.fromEntries(GV_CHANNELS.flatMap((c) => c.videos.map((v) => [v.id, v.title]))) as Record<string, string>;
+const TITLE = Object.fromEntries([
+  ...GV_CHANNELS.flatMap((c) => c.videos.map((v) => [v.id, v.title])),
+  ...GV_SEARCH_VIDEOS.map((v) => [v.id, v.title]),
+]) as Record<string, string>;
+const BATCH: Record<number, string> = { 1: "100-channel list", 2: "YouTube searches" };
 const STATUS: Record<string, { label: string; cls: string }> = {
   incomplete: { label: "Rules incomplete (kept inactive)", cls: "bad" },
   blocked: { label: "Needs data the desk lacks", cls: "bad" },
@@ -65,7 +72,11 @@ function grouped(rules: Rule[]): [string, Rule[]][] {
   return out;
 }
 
-function Card({ s, account, books, onOpen }: { s: GvStrategy; account?: Account; books?: Book[]; onOpen?: OpenFn }) {
+type Ctl = ReturnType<typeof useV2Controls>;
+
+function Card({ s, account, books, onOpen, ctl }: { s: GvStrategy; account?: Account; books?: Book[]; onOpen?: OpenFn; ctl: Ctl }) {
+  const own = ctl.ctl?.books?.[s.id];
+  const masterOn = ctl.ctl?.master?.on ?? true;
   const stated = s.rules.filter((r) => r.tag !== "A");
   const ours = s.rules.filter((r) => r.tag === "A");
   const segs = Array.from(new Set((books ?? []).map((b) => b.segment).filter(isSeg)));
@@ -73,7 +84,7 @@ function Card({ s, account, books, onOpen }: { s: GvStrategy; account?: Account;
     <div className="ps-card gyt-card">
       <div className="ps-card-top">
         <span className="ps-fam up">{s.id} · {s.version}</span>
-        <span className="gyt-dim">{s.channel}</span>
+        <span className="gyt-dim">{s.batch === 2 ? `${s.channel} · YouTube search` : s.channel}</span>
       </div>
       <div className="ps-card-name">{s.name}</div>
       <div className="gyt-line">{s.market} · {s.timeframes.join(", ")} · {s.overnight ? "swing (may hold overnight)" : "intraday (flat by 16:55 New York)"}</div>
@@ -96,6 +107,8 @@ function Card({ s, account, books, onOpen }: { s: GvStrategy; account?: Account;
           {s.checks.lookahead && s.checks.fills ? "Look-ahead and fill checks passed" : "Code check failed"}
         </span>
         <span className="gyt-tag">Not backtested</span>
+        {own && <V2Switch on={own.on} disabled={ctl.busy === s.id || ctl.missing} label={s.id} onClick={() => ctl.flip(s.id, !own.on)} />}
+        {own && own.on && !masterOn && <span className="gyt-tag bad">Master switch is off</span>}
       </div>
       <ShortlistPaper status="coded" account={account} books={books} start={s.paperStart ?? GV_META.paperStart} />
       {onOpen && segs.length > 0 && (
@@ -156,40 +169,61 @@ export default function GoldV2({ summary, onOpen }: { summary: Summary | null; e
   const byId = useMemo(() => Object.fromEntries((summary?.accounts ?? []).map((a) => [a.id, a])) as Record<string, Account>, [summary]);
   const booksById = ((summary?.status as { books?: Record<string, Book[]> } | undefined)?.books ?? {});
   const [chan, setChan] = useState<string>("all");
+  const [batch, setBatch] = useState<number>(0);
+  const ctl = useV2Controls("ycg2");
+  const masterOn = ctl.ctl?.master?.on ?? true;
   const m = GV_META;
+  const q = GV_SEARCH;
   const onDesk = GV.filter((s) => byId[s.id]).length;
-  const shown = chan === "all" ? GV : GV.filter((s) => s.channel === chan);
-  const chans = Array.from(new Set(GV.map((s) => s.channel)));
+  const inBatch = batch ? GV.filter((s) => s.batch === batch) : GV;
+  const chans = Array.from(new Set(inBatch.map((s) => s.channel)));
+  const shown = chan === "all" || !chans.includes(chan) ? inBatch : inBatch.filter((s) => s.channel === chan);
   return (
     <>
-      <GlassPanel title="Version 2 — the 100-channel gold list" note={`${m.coded} coded · paper trading · ₹10 lakh each`}>
+      <GlassPanel title="Version 2 — gold strategies from YouTube" note={`${GV.length} coded · paper trading · ₹10 lakh each`}>
         <p className="gyt-intro">
-          {`The owner's list of ${m.channels} YouTube channels for gold research (${m.channelsFound} found on YouTube). Their titles were screened, videos already read by an earlier study were left out, and ${m.videos} videos from ${m.channelsWithPicks} channels were picked; ${m.read} were read from their captions with the Trading Video Lab (the YouTube Analyzer's engine). `}
+          {`Batch 1 — the owner's list of ${m.channels} YouTube channels for gold research (${m.channelsFound} found on YouTube). Their titles were screened, videos already read by an earlier study were left out, and ${m.videos} videos from ${m.channelsWithPicks} channels were picked; ${m.read} were read from their captions with the Trading Video Lab (the YouTube Analyzer's engine). `}
           {`They hold ${m.coded} strategies complete enough to trade — an entry, a stop and an exit stated in the video — each written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption. `}
-          {`${m.notCoded} more methods have no account: ${m.incomplete} leave out the stop, the exit or how a level is chosen (kept inactive, as the brief asks), ${m.duplicates} repeat a strategy already on the desk, ${m.concept} teach no testable rule and ${m.blocked} need data the desk does not have. `}
-          {`All ${m.checked} coded strategies passed the look-ahead and fill checks; none is backtested (the owner asked for none). Each paper trades its own ₹10 lakh account on Delta Exchange's XAUTUSD 1-minute candles from ${istTime(m.paperStart)} IST, flat at the start, risking 1% of its equity a trade, net of Delta's fee, the spread and slippage, entering only on fresh bars — no fabricated or stale price can open a trade. No real order is ever placed.`}
-          {summary ? ` ${onDesk} of ${m.coded} accounts are on the desk.` : ""}
+          {`${m.notCoded} more methods have no account: ${m.incomplete} leave out the stop, the exit or how a level is chosen (kept inactive, as the brief asks), ${m.duplicates} repeat a strategy already on the desk, ${m.concept} teach no testable rule and ${m.blocked} need data the desk does not have. They paper trade from ${istTime(m.paperStart)} IST.`}
         </p>
         <p className="gyt-intro">
-          {"Switches: Version 2 has a master switch and one switch per strategy on the paper desk. Switching off stops new entries only — open trades keep their stops, targets and the 16:55 New York exit. Ask to switch one off or on; a button on this page comes with the next backend restart."}
+          {`Batch 2 — ${q.queries.length} YouTube searches for gold intraday methods (${q.hits} results; the full list is below the channels). ${q.videos} videos no study had read were picked and ${q.read} read from their captions. They hold ${q.coded} more complete strategies; ${q.notCoded} methods were not coded: ${q.incomplete} incomplete, ${q.duplicates} repeat a strategy already on the desk, ${q.concept} teach no testable rule and ${q.blocked} are ambiguous (several exits with no default) or need data the desk lacks. They paper trade from ${istTime(q.paperStart)} IST.`}
         </p>
+        <p className="gyt-intro">
+          {`All ${m.checked + q.checked} of ${GV.length} coded strategies passed the look-ahead and fill checks; none is backtested (the owner asked for none). Each paper trades its own ₹10 lakh account on Delta Exchange's XAUTUSD 1-minute candles, flat at its start, risking 1% of its equity a trade, net of Delta's fee, the spread and slippage, entering only on fresh bars — no fabricated or stale price can open a trade. No real order is ever placed.`}
+          {summary ? ` ${onDesk} of ${GV.length} accounts are on the desk.` : ""}
+        </p>
+        <div className="gyt-master">
+          <b>Gold Version 2 switch</b>
+          <V2Switch on={masterOn} disabled={ctl.busy === "master" || ctl.missing || !ctl.ctl} label="Gold Version 2" onClick={() => ctl.flip(null, !masterOn)} />
+          <span className="gyt-dim">{ctl.missing ? "The switches could not be read just now; they retry every 30 seconds."
+            : "Off stops new entries in every Gold Version 2 strategy; each card also has its own switch. Open trades always keep their stops, targets and the 16:55 New York exit."}</span>
+          {ctl.note && <span className="gyt-tag bad">{ctl.note}</span>}
+        </div>
       </GlassPanel>
       <div className="ps-chips gyt-chips">
-        <button className={`ps-chip${chan === "all" ? " on" : ""}`} onClick={() => setChan("all")}>{`All · ${GV.length}`}</button>
+        {[0, 1, 2].map((b) => (
+          <button key={`b${b}`} className={`ps-chip${batch === b ? " on" : ""}`} onClick={() => { setBatch(b); setChan("all"); }}>
+            {`${b ? BATCH[b] : "All"} · ${b ? GV.filter((s) => s.batch === b).length : GV.length}`}
+          </button>
+        ))}
+      </div>
+      <div className="ps-chips gyt-chips">
+        <button className={`ps-chip${chan === "all" ? " on" : ""}`} onClick={() => setChan("all")}>{`Every channel · ${inBatch.length}`}</button>
         {chans.map((c) => (
           <button key={c} className={`ps-chip${chan === c ? " on" : ""}`} onClick={() => setChan(c)}>
-            {`${c} · ${GV.filter((s) => s.channel === c).length}`}
+            {`${c} · ${inBatch.filter((s) => s.channel === c).length}`}
           </button>
         ))}
       </div>
       <div className="ps-cards gyt-cards">
-        {shown.map((s) => <Card key={s.id} s={s} account={byId[s.id]} books={booksById[s.id]} onOpen={onOpen} />)}
+        {shown.map((s) => <Card key={s.id} s={s} account={byId[s.id]} books={booksById[s.id]} onOpen={onOpen} ctl={ctl} />)}
       </div>
       <GlassPanel title="Methods without an account" note="incomplete rules, repeats, no testable rule, or data the desk lacks">
         <ul className="gyt-list">
           {GV_NOT.map((x) => (
             <li key={x.id}>
-              <b>{`${x.id} ${x.name}`}</b> <span className="gyt-dim">({x.channel})</span>{" "}
+              <b>{`${x.id} ${x.name}`}</b> <span className="gyt-dim">({x.batch === 2 ? `${x.channel} · YouTube search` : x.channel})</span>{" "}
               <span className={`gyt-pill ${STATUS[x.status]?.cls ?? "idle"}`}>{STATUS[x.status]?.label ?? x.status}</span>
               {` ${x.reason}${x.duplicateOf ? ` (see ${x.duplicateOf})` : ""}. `}
               {x.videos.map((v, i) => (
@@ -239,10 +273,29 @@ export default function GoldV2({ summary, onOpen }: { summary: Summary | null; e
         ))}
         <p className="gyt-dim">{"Channels already in earlier studies were read again only for videos no study had read. Every row of a channel repeats its name, so the table sorts cleanly."}</p>
       </details>
+      <details className="gyt-sec gyt-wide">
+        <summary>{`Batch 2: the ${q.videos} videos found with YouTube searches, and what each gave`}</summary>
+        <table className="gyt-table">
+          <thead><tr><th>Video</th><th>Date</th><th>Min</th><th>What it gave</th><th>Coded</th></tr></thead>
+          <tbody>
+            {GV_SEARCH_VIDEOS.map((v) => (
+              <tr key={v.id}>
+                <td><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer">{v.title || v.id}</a></td>
+                <td>{v.uploaded || "—"}</td>
+                <td>{v.minutes || "—"}</td>
+                <td>{v.what}{v.captions ? "" : " (no captions)"}</td>
+                <td>{v.coded.length ? v.coded.join(", ") : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="gyt-dim">{`The searches (${q.queries.length}): ${q.queries.join(" · ")}. Videos any earlier study had read were left out; titles were ranked, at most two per channel.`}</p>
+      </details>
       {/* global: the cards are child components; every selector is gyt-prefixed (the same look as the 21-40 view). */}
       <style jsx global>{`
         .gyt-intro { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 0 8px; }
         .gyt-chips { margin-top: 12px; }
+        .gyt-master { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
         .gyt-cards { align-items: start; margin: 12px 0 16px; }
         .gyt-line { font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
         .gyt-dim { color: var(--text-muted); font-size: 11.5px; }

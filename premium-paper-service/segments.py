@@ -37,6 +37,7 @@ from settings import YC4_START_T  # noqa: E402
 from settings import YC5_START_T  # noqa: E402
 from settings import YCI2_START_T  # noqa: E402
 from settings import YCG2_START_T  # noqa: E402
+from settings import YCG2B_START_T  # noqa: E402
 from settings import YC6_START_T  # noqa: E402
 
 log = logging.getLogger("premium.segments")
@@ -202,6 +203,8 @@ def _start_of(mk: str, acct=None) -> datetime:
         return datetime.fromtimestamp(YCI2_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YC6", None):
         return datetime.fromtimestamp(YC6_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "YCG2", None) and acct.id in getattr(C, "YCG2B_IDS", ()):
+        return datetime.fromtimestamp(YCG2B_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YCG2", None):
         return datetime.fromtimestamp(YCG2_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YC5", None):

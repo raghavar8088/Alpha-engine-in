@@ -732,6 +732,38 @@ YCG2_STRATEGIES = (
 )
 for _sid, _name, _ch, _mkts in YCG2_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YCG2, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+# Gold Version 2, batch 2 (2 Dec 2026): strategies found with YouTube searches for gold intraday methods
+# (gv_spec.py block 4); the same source, rules and switches, trading from settings.YCG2B_START_T.
+YCG2B_STRATEGIES = (
+    ('TSH-01', "London open scalp: the Asian session's last half sets the side, the hour before London pulls back, a 30- and 15-minute candle close together that way; stop order at its far end, 1R", 'Tradesharpe', ('XAUUSD',)),
+    ('UMR-01', "London only: the Asian high (low) swept before London opens, a 5-minute break of structure the other way in London's first hour; stop past the last swing, 1:2", 'Umar Punjabi', ('XAUUSD',)),
+    ('SPK-01', "1-minute box scalp: each 5-minute block's high and low; the next candle closing outside it, stop past the breaking candle, 1.5R", 'Soheil PKO', ('XAUUSD',)),
+    ('DTR-01', '15-minute Bollinger squeeze: a flat middle line and narrow bands, then widening bands, the money flow index past 50 and a close outside the band; out on a close back through the middle line', 'Data Trader', ('XAUUSD',)),
+    ('TLB-01', '1-minute scalp: 20 / 50 / 100 moving averages stacked, a pullback under the 20 and a Williams fractal arrow; stop under the 50 (or the 100), 1.5R', 'TradingLab', ('XAUUSD',)),
+    ('TMA-01', '1-minute Fibonacci scalp: a break of structure, a limit at the 0.618 retracement, stop at the 1.0, target the previous swing', 'The Moving Average', ('XAUUSD',)),
+    ('FXP-01', 'London and New York ORB: the first 15-minute candle of each session, stop orders both ways (one cancels the other), stop on the far side, 1:2', 'FX Playbook', ('XAUUSD',)),
+    ('DHN-01', 'Gold mean reversion (1 hour): VWAP anchored at a major swing, beyond the 2nd deviation band a close back across the Kaufman adaptive average; stop on it and trailed, out at the VWAP (swing)', 'Commodities by Dhan', ('XAUUSD',)),
+    ('SCF-01', "9:30 candle: a 1-minute close beyond the first 5-minute candle's high (low), a retest candle that trades back to it and closes away in the trade's colour; stop past the breaking candle, 2R", 'Scarface Trades', ('XAUUSD',)),
+    ('JGM-01', '1-minute Heikin Ashi scalp, 10:00-12:00 New York: EMA 100 side, two flat-sided candles against it, a big doji; in at its close, stop past its wick, 1:1', 'Jooviers Gems', ('XAUUSD',)),
+    ('TST-01', "London breakout: the four hours before London's open make the range, the first 30-minute close outside it; stop 2 range-widths away, target 3", 'Trading Strategy Testing', ('XAUUSD',)),
+    ('RBF-01', "New York gold: the 06:00-10:00 candle's high (low) taken after 10:00, the sweep leg's last 1-minute fair value gap closed through (inverse FVG); stop past the sweep, 1:3, break-even at 1:1.5", 'RBI Forex', ('XAUUSD',)),
+    ('DTR-02', 'Supertrend (10, 3) and the 200 EMA agreeing (15 minutes); out when the Supertrend turns', 'Data Trader', ('XAUUSD',)),
+    ('BBM-01', 'VWAP break and retest (5 minutes): a strong candle through the session VWAP, a rejection back at it, a close beyond the rejection candle; stop under the retest, 1:2', 'Bullish Bull Master', ('XAUUSD',)),
+    ('HWP-01', "4-hour candle range: a sweep of the previous 4-hour candle's low (high) closing back inside, a 15-minute break of the high made before the low; stop past the low, half at the previous candle's high, the rest at the 4-hour swing", 'HOLD with Priyank', ('XAUUSD',)),
+    ('TDN-01', "EMA 10 / 30 with Heikin Ashi (1 hour, 4-hour trend): after a pullback to an EMA the first Heikin Ashi candle of the trend's colour at a higher low; stop under the swing, out on the first opposite candle", 'Trader DNA', ('XAUUSD',)),
+    ('TSM-01', 'MACD money map: daily MACD side, a 4-hour cross beyond 0.5 at least two candles old, a 1-hour histogram flip; swing stop, half at 2R and break-even, the rest out on the opposite cross (swing)', 'The Secret Mindset', ('XAUUSD',)),
+    ('TST-02', "Daily pivots with RSI 80 / 20 (15 minutes): a stop order at the next candle's low (high), stop at the nearest pivot beyond (the next one when very close), 1.2R", 'Trading Strategy Testing', ('XAUUSD',)),
+    ('TGG-01', '20 EMA scalp (5 minutes): a green candle up through the EMA, a red one after it that holds, a stop order at its high; out on a close under the EMA, 1:3 of the distance to the EMA', 'Tanisha Garg', ('XAUUSD',)),
+    ('FSE-01', "1-minute Parabolic SAR with Williams %R (140): %R leaves the -95 (-5) zone, the SAR flips, a candle of the trade's colour; stop at the SAR, 1:1.5", 'Forex Strategy Explorer', ('XAUUSD',)),
+    ('TIQ-01', "Supertrend with CCI (5 minutes): a pullback that takes the CCI beyond -100 (+100) and back, a candle past the last opposite candle's body; stop beyond the Supertrend, 1.5R", 'TradeIQ', ('XAUUSD',)),
+    ('TDN-02', "MADX Cobra (1 hour): beyond the SMA 200 high / low zone a close out of the EMA 10 zone with ADX (5) over 40; stop and exit on the EMA 10 zone's far side", 'Trader DNA', ('XAUUSD',)),
+    ('TPR-01', 'Ichimoku: a close beyond the cloud, the cloud ahead of that colour, conversion over base and the lagging span beyond the cloud; stop past the cloud, 2R', 'Trade Pro', ('XAUUSD',)),
+    ('TED-01', "EMA 8 / 9 crossing the 21 / 22 (15 minutes) with RSI beyond 60 (40) on the 200 EMA's side; stop at the Bollinger (21, 1) band, 1:6, out early on the 8 / 21 cross back", 'Trading Edge (PhonePe)', ('XAUUSD',)),
+    ('SKM-01', "Double Bollinger breakout (1 minute): in the two hours after the Asian, European or US open a close beyond both Bollinger (20, 2) and (4, 4 on the open); stop at the candle's end, 1:2, break-even at 1:1", 'Straight Kim', ('XAUUSD',)),
+)
+YCG2B_IDS = frozenset(_r[0] for _r in YCG2B_STRATEGIES)
+for _sid, _name, _ch, _mkts in YCG2B_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, YCG2, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
 # Version 2 (backend/research/youtube_v2_2026_11, 29 Nov - 1 Dec 2026): the owner's 100-channel Indian list
 # (list G; batch 1 = channels 1-25), each video read from its captions with the Trading Video Lab and every
 # complete method written as exact rules (cards/<video>.txt: E stated in the video with its time, A assumed),

@@ -40,6 +40,7 @@ from settings import YC4_START_DATE, YC4_START_T  # noqa: E402
 from settings import YC5_START_DATE, YC5_START_T  # noqa: E402
 from settings import YCI2_START_DATE, YCI2_START_T  # noqa: E402
 from settings import YCG2_START_DATE, YCG2_START_T  # noqa: E402
+from settings import YCG2B_START_DATE, YCG2B_START_T  # noqa: E402
 from settings import YC6_START_DATE, YC6_START_T  # noqa: E402
 
 log = logging.getLogger("premium.cycle")
@@ -69,6 +70,8 @@ def _yc_start(a) -> tuple[int, date]:
     if a.source == getattr(C, "YC6", None):
         return YC6_START_T, YC6_START_DATE
     if a.source == getattr(C, "YCG2", None):
+        if a.id in getattr(C, "YCG2B_IDS", ()):
+            return YCG2B_START_T, YCG2B_START_DATE
         return YCG2_START_T, YCG2_START_DATE
     if a.source == getattr(C, "YC5", None):
         return YC5_START_T, YC5_START_DATE
