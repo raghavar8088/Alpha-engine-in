@@ -67,7 +67,7 @@ const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
   in_options: {
     label: "Options & F&O",
     feeds: ["NIFTY", "BANKNIFTY", "NIFTY_D"],
-    note: "Nifty and Bank Nifty strategies on 1-minute index bars, priced as one index-futures lot (Nifty 65, Bank Nifty 30) with Angel One's futures charges. None of them buys or sells option premiums yet.",
+    note: "Nifty and Bank Nifty strategies. Most run on 1-minute index bars, priced as one index-futures lot (Nifty 65, Bank Nifty 30) with Angel One's futures charges. The Version 2 strategies trade real Nifty option contracts on the recorded option chain instead: every buy at the ask, every sale at the bid.",
   },
   in_equity: {
     label: "Equity intraday",
