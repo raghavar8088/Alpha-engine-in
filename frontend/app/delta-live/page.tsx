@@ -249,7 +249,10 @@ export default function DeltaLiveTradingPage() {
             {caution.map((r) => {
               const unheld = r.unheld ?? 0;
               const unmanaged = r.unmanaged ?? 0;
-              const list = r.book ?? [];
+              const list = canFix ? (r.book ?? []) : [];
+              const sure = unheld > 0;                    // some of the trades' net is certainly not on Delta; else `maybe`
+              const bkSide = sideWord(r.trades - r.account);   // the side whose trades may be booked
+              const nBook = list.filter((x) => x.bookable).length;
               const o = r.outside;
               return (
                 <li key={r.product}>
@@ -265,17 +268,24 @@ export default function DeltaLiveTradingPage() {
                       closed the account keeps <b>{signed(r.left)} {r.product}</b> that no desk manages.
                     </>
                   ) : null}
-                  {canFix && unheld > 0 && list.length ? (
+                  {canFix && list.length ? (
                     <div className="dlx-fix" aria-label={`${r.product}: trades closed on Delta, still open here`}>
                       <div className="dlx-fix-h">
-                        {`Closed on Delta, still open here: ${plural(unheld, `${sideWord(r.unheld_side)} contract`)} of these trades`}
+                        {sure ? `Closed on Delta, still open here: ${plural(unheld, `${sideWord(r.unheld_side)} contract`)} of these trades`
+                          : `Closed on Delta? ${plural(nBook, `${bkSide} trade`)} here may no longer be on Delta`}
                       </div>
-                      <p className="dlx-fix-p">
-                        {o ? `Delta closed them with an order this app did not send: a ${o.side} of ${o.filled} at ${px(o.avg_price)} on ${ist(o.at)}${o.reduce_only ? ", reduce-only" : ""}. `
-                          : "No order on Delta that closed them was found; a booking uses the market price then. "}
-                        {"Book them closed here: no order is sent, each trade's own stop and target on Delta are cancelled first (left resting, one could open a new position), and its result is booked at that price. "}
-                        {`Left as it is, each is closed with a market order when its strategy exits, which opens a position on Delta that no trade owns (${signed(r.left)} ${r.product} in all).`}
-                      </p>
+                      {sure ? (
+                        <p className="dlx-fix-p">
+                          {o ? `Delta closed them with an order this app did not send: a ${o.side} of ${o.filled} at ${px(o.avg_price)} on ${ist(o.at)}${o.reduce_only ? ", reduce-only" : ""}. `
+                            : "No order on Delta that closed them was found; a booking uses the market price then. "}
+                          {"Book them closed here: no order is sent, each trade's own stop and target on Delta are cancelled first (left resting, one could open a new position), and its result is booked at that price. "}
+                          {`Left as it is, each is closed with a market order when its strategy exits, which opens a position on Delta that no trade owns (${signed(r.left)} ${r.product} in all).`}
+                        </p>
+                      ) : (
+                        <p className="dlx-fix-p">
+                          {`Delta nets ${r.product} into one position, so the gap between ${signed(r.account)} and ${signed(r.trades)} can be contracts no trade owns (below), or ${bkSide} trades here that were closed on Delta outside this app${o ? `: after they opened, an order this app did not send closed that side (a ${o.side} of ${o.filled} at ${px(o.avg_price)} on ${ist(o.at)}${o.reduce_only ? ", reduce-only" : ""})` : ""}. If that order closed one of these, book it closed here first: no order is sent, its own stop on Delta is cancelled first, and its result is booked at that order's price. Then close what is left on Delta. If it was not closed there, leave it: its strategy still manages it.`}
+                        </p>
+                      )}
                       <div className="dlx-fix-scroll">
                         <table className="dlx-fix-t">
                           <thead>
@@ -317,7 +327,7 @@ export default function DeltaLiveTradingPage() {
                           {fixBusy === `all:${r.product}` ? "Booking…" : `Book all ${list.length} closed here`}
                         </button>
                       ) : null}
-                      <p className="dlx-fix-s">{`To keep them instead, put them back on Delta: ${r.fix} (not from this page).`}</p>
+                      {sure ? <p className="dlx-fix-s">{`To keep them instead, put them back on Delta: ${r.fix} (not from this page).`}</p> : null}
                     </div>
                   ) : null}
                   {canFix && unmanaged > 0 && r.close ? (
@@ -327,6 +337,7 @@ export default function DeltaLiveTradingPage() {
                       </div>
                       <p className="dlx-fix-p">
                         {`Delta holds ${plural(unmanaged, "contract")} beyond every desk's open trades: closed in this app or placed by hand, but still open on Delta. Close them on Delta: one reduce-only market ${r.close.side} of ${r.close.size}, which can only reduce the position, never open one; no trade, switch or P&L of this module changes. Left as it is, the account keeps them after every trade here has closed.`}
+                        {!sure && nBook ? ` If one of the ${bkSide} trades above was closed on Delta, book it first: this number then drops by its contracts.` : ""}
                       </p>
                       <button type="button" className="dlx-fix-btn dlx-fix-order" disabled={!!fixBusy} onClick={() => closeOnDelta(r)}>
                         {fixBusy === `close:${r.product}` ? "Closing on Delta…" : `Close ${r.close.size} ${r.product} on Delta`}

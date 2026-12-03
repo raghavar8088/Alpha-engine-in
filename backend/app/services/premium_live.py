@@ -267,7 +267,10 @@ XAUTUSD held 22 contracts no trade owned. The owner asked for both directions on
 Neither acts while a trade on the product is being entered or closed (the account may not show it yet). Both need the
 words REAL MONEY (and the PIN when the server requires one), change no switch, and are logged (live_books_fixes, which
 the page lists; nothing that trades reads it). books_report gives each row the split, the trades with whether each may
-be booked, the outside order and the close order.
+be booked, the outside order and the close order. The same night TL-03's paper exit closed its two copies with market
+buys on an account that held no BTCUSD, opening 2 contracts, so the account read +4 against the trades' +1 and TH-04's
+short (closed by the 19:51 buy) no longer showed as missing: such a trade is now listed as `maybe`, only when the
+order history shows an order not sent by this app that closed its side after it opened (_maybe_book).
 """
 
 from __future__ import annotations
@@ -2920,7 +2923,9 @@ async def books_report(db=None) -> dict:
     close them on Delta): each row also carries _split's figures; with `unheld`, `book` - every open trade on the
     product, oldest first, with whether book_closed may book it (`bookable`) - and `outside`, the newest order on Delta
     not sent by this app that closed that side; with `unmanaged`, `close` - the reduce-only order close_unmanaged
-    sends. `fixes`: what the owner matched from the page, newest first. `actions`: this server has both controls."""
+    sends. `fixes`: what the owner matched from the page, newest first. `actions`: this server has both controls.
+    Without `unheld`, a trade may still have been closed on Delta (a later order opened as much again): `book` then
+    lists, as `maybe`, only trades with evidence in Delta's order history (_maybe_book)."""
     async with _BOOKS_LOCK:
         now = _now()
         if _BOOKS["out"] is not None and now - _BOOKS["at"] < BOOKS_TTL_S:
@@ -2980,11 +2985,13 @@ async def books_report(db=None) -> dict:
             row.update(sp)
             if sp["unmanaged"]:                         # Delta holds contracts no trade owns: closed on Delta
                 row["close"] = {"side": "sell" if h > 0 else "buy", "size": sp["unmanaged"], "reduce_only": True}
+            mine = sorted(held_rows.get(sym, []), key=lambda kt: _opened(kt[1]))
             if sp["unheld"]:                            # trades Delta no longer holds: booked closed here
-                mine = sorted(held_rows.get(sym, []), key=lambda kt: _opened(kt[1]))
                 row["book"] = [_book_row(k, t, h, w) for k, t in mine]
                 row["outside"] = await _outside_safe(db, sym, min((_opened(t) for _k, t in mine), default=now),
                                                      sp["unheld_side"])
+            else:
+                await _maybe_book(db, row, sym, mine, h, w)
             rows.append(row)
         out = {"at": now, "ok": not any(r["show"] for r in rows), "rows": rows, "why": None, "actions": True,
                "fixes": await _fixes(db)}
@@ -3075,19 +3082,21 @@ async def _pid_of(db, sym: str) -> int:
     return int((await D.product(sym)).id)
 
 
-async def _outside_orders(db, sym: str, since: float, fresh: bool = False) -> list[dict]:
+async def _outside_orders(db, sym: str, since: float, fresh: bool = False, pages: int = OUTSIDE_PAGES) -> list[dict]:
     """The filled orders on a product since `since` that this app did not send (no client order id starting "p5": an
-    order placed by hand on Delta's site, or Delta's own), newest first. The page's read is reused OUTSIDE_TTL_S;
-    `fresh` (a booking) reads again. Raises DeltaError."""
+    order placed by hand on Delta's site, or Delta's own), newest first, from at most `pages` pages of the history. The
+    page's read is reused OUTSIDE_TTL_S (when it reached as far back, over as many pages); `fresh` (a booking) reads
+    again. Raises DeltaError."""
     c = _OUTSIDE.get(sym)
-    if not fresh and c is not None and _now() - c["at"] < OUTSIDE_TTL_S and c["since"] <= since:
+    if not fresh and c is not None and _now() - c["at"] < OUTSIDE_TTL_S and c["since"] <= since \
+            and int(c.get("pages") or 0) >= pages:
         return c["orders"]
     since = max(since, _now() - OUTSIDE_MAX_S)
-    rows = await D.order_history(await _pid_of(db, sym), since - 5, pages=OUTSIDE_PAGES)
+    rows = await D.order_history(await _pid_of(db, sym), since - 5, pages=pages)
     orders = [o for o in rows if not str(o.get("client_order_id") or "").startswith("p5")
               and int(o.get("filled") or 0) > 0 and float(o.get("avg_price") or 0) > 0]
     orders.sort(key=lambda o: -(o.get("at") or 0))
-    _OUTSIDE[sym] = {"at": _now(), "since": since, "orders": orders}
+    _OUTSIDE[sym] = {"at": _now(), "since": since, "orders": orders, "pages": pages}
     return orders
 
 
@@ -3102,6 +3111,33 @@ def _outside_for(orders: list[dict], side: int, opened: float) -> dict | None:
 def _outside_view(o: dict) -> dict:
     return {k: o.get(k) for k in ("id", "side", "size", "filled", "avg_price", "commission", "at", "created_at",
                                    "reduce_only", "order_type")}
+
+
+async def _maybe_book(db, row: dict, sym: str, mine: list, have: int, want: int) -> None:
+    """3 Dec 2026 (night): the account holds MORE than the trades on its own side, yet a trade here may still be one
+    closed on Delta - a later order opened as much again (TL-03's closes at its paper exit bought 2 BTCUSD on an account
+    that held none, after a hand buy at 19:51 had closed TH-04's short, so the account read +4 against the trades' +1).
+    Delta nets the product, so only evidence tells: a trade on the side whose booking moves the trades toward the account
+    (_bookable) is listed, as `maybe`, only when an order on Delta not sent by this app closed that side after it opened
+    (the order history's latest page: about 8 hours of the gold desks' orders). Without such an order nothing is listed
+    (the gold desks' many shorts against XAUTUSD's unowned longs are not suspects)."""
+    side = _sgn(want - have)
+    cand = [(k, t) for k, t in mine if t.get("status") == "open" and _own(t) and int(t["side"]) == side
+            and _bookable(have, want, side, int(t.get("contracts") or 0))]
+    if not cand:
+        return
+    try:
+        orders = await _outside_orders(db, sym, min(_opened(t) for _k, t in cand), pages=1)
+    except Exception:                                  # noqa: BLE001 - an extra for the page
+        logger.warning("[premium live] %s: Delta's order history could not be read for the page", sym, exc_info=True)
+        return
+    ev = {t["_id"]: o for _k, t in cand if (o := _outside_for(orders, side, _opened(t))) is not None}
+    if not ev:
+        return
+    book = [_book_row(k, t, have, want) for k, t in mine]
+    for x in book:
+        x["bookable"] = bool(x["bookable"]) and x["id"] in ev
+    row.update(book=book, maybe=True, outside=_outside_view(max(ev.values(), key=lambda o: float(o.get("at") or 0))))
 
 
 async def _outside_safe(db, sym: str, since: float, side: int) -> dict | None:

@@ -565,6 +565,67 @@ async def main():
     check("at most `pages` pages", len(got) == 1000 and len(p.asks) == 2, (len(got), len(p.asks)))
     check("each order's time in seconds", abs(got[0]["at"] - (1796300000000000 + 1199 * 1000) / 1e6) < 1e-6, got[0].get("at"))
 
+    section("S14. The same night: TL-03's paper exit bought 2 on a flat account, TD-02 entered: TH-04 hidden, listed as maybe")
+    db = scene()
+    tl3 = V.paper(db, "TL-03", "BTCUSD", -1, 69000.0, 69400.0, None)       # the bitcoin desk and the Premium 7 book
+    th4 = V.paper(db, "TH-04", "BTCUSD", -1, 69000.0, 69500.0, None, ago=40)
+    await V.cyc(db)
+    V.advance(600)
+    hb = M.D.hand("BTCUSD", "buy", 3, price=52829.5)                       # 19:51: everything closed by hand on Delta
+    V.advance(600)
+    V.close_paper(db, tl3, "exit_signal", 53850.0)                          # 21:02: TL-03's strategy exits ...
+    td2 = V.paper(db, "TD-02", "BTCUSD", 1, 53850.0, 52460.0, None, ago=5)  # ... and TD-02 enters long on both books
+    await V.cyc(db)
+    check("as on the box: TL-03's two closes BOUGHT 2 on the flat account, TD-02 two longs: account +4, trades +1",
+          pos(BTC) == 4 and net(db, "BTCUSD") == 1 and all(tr(db, c, tl3)["status"] == "closed"
+                                                            for c in ("live_crypto_trades", "live_pbtc_trades")),
+          (pos(BTC), net(db, "BTCUSD")))
+    r = await books(db)
+    V.advance(31)
+    r = await books(db)
+    rb = row_of(r, "BTCUSD")
+    check("the split alone hides TH-04 (unheld 0, unmanaged 3) ...", rb and rb["unheld"] == 0 and rb["unmanaged"] == 3, rb)
+    check("... but the history shows the 19:51 buy after it opened: TH-04 listed as maybe, the only one bookable",
+          rb and rb.get("maybe") is True and [x["acct"] for x in rb["book"] if x["bookable"]] == ["TH-04"]
+          and not any(x["bookable"] for x in rb["book"] if x["acct"] == "TD-02") and str(rb["outside"]["id"]) == str(hb["id"])
+          and not any(x["side_unheld"] for x in rb["book"]), rb and rb.get("book"))
+    calls = M.D.hist_calls
+    await M._outside_orders(db, "BTCUSD", V.CLOCK[0] - 60, pages=1)
+    check("the page's one-page read is reused for another one-page read from later on", M.D.hist_calls == calls, M.D.hist_calls - calls)
+    await M._outside_orders(db, "BTCUSD", V.CLOCK[0] - 60)
+    check("... but not for a full one (four pages)", M.D.hist_calls == calls + 1, M.D.hist_calls - calls)
+    rk = await M.book_closed(th4, WORDS, desk="crypto")
+    t = tr(db, "live_crypto_trades", th4)
+    check("TH-04 booked closed at the 19:51 buy (52829.5), no order sent", rk.get("ok") and t["exit_price"] == 52829.5
+          and t["close_reason"] == M.OUTSIDE_CLOSE and pos(BTC) == 4, (rk.get("why"), t.get("exit_price")))
+    r = await books(db)
+    rb = row_of(r, "BTCUSD")
+    check("then 2 on Delta are owned by no trade: a reduce-only sell of 2, no booking list", rb and rb["unmanaged"] == 2
+          and rb["close"]["size"] == 2 and not rb.get("book"), rb)
+    rc = await M.close_unmanaged("BTCUSD", 2, WORDS)
+    r = await books(db)
+    check("closed on Delta: the account holds TD-02's two, the trades say +2; nothing left to match",
+          rc.get("ok") and pos(BTC) == 2 == net(db, "BTCUSD") and row_of(r, "BTCUSD") is None, (rc, pos(BTC), net(db, "BTCUSD")))
+
+    section("S15. No evidence, no suspect: longs bought by hand BEFORE a short opened leave the short alone")
+    db = scene()
+    db.live_pbtc_state.docs[0]["mode"] = "off"
+    M.D.hand("BTCUSD", "buy", 3, reduce_only=False, price=69000.0)       # the owner's own longs first ...
+    V.advance(60)
+    s4 = V.paper(db, "TH-04", "BTCUSD", -1, 69000.0, 69500.0, None)       # ... then a short and a long here
+    l1 = V.paper(db, "TD-02", "BTCUSD", 1, 69000.0, 68600.0, None, ago=20)
+    await V.cyc(db)
+    V.advance(31)
+    r = await books(db)
+    r = await books(db)
+    rb = row_of(r, "BTCUSD")
+    check("account +3, trades 0: 3 unmanaged, and TH-04 (bookable by the rule) is NOT listed: no outside order after it",
+          rb and pos(BTC) == 3 and net(db, "BTCUSD") == 0 and rb["unmanaged"] == 3 and not rb.get("book")
+          and not rb.get("maybe"), rb)
+    check("a direct call may still book it (the rule allows it; the page just does not suggest it)",
+          M._bookable(3, 0, -1, 1) and tr(db, "live_crypto_trades", s4)["status"] == "open"
+          and tr(db, "live_crypto_trades", l1)["status"] == "open")
+
     finish()
 
 

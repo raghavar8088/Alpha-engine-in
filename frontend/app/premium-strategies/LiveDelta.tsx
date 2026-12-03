@@ -180,7 +180,10 @@ export type BooksRow = { product: string; account: number; trades: number; diff:
   // 3 Dec 2026: the gap split - `unheld` contracts of the trades Delta does not hold (closed there outside this app) and
   // `unmanaged` contracts Delta holds that no trade owns - with the trades to book and the order that closes the rest
   held?: number; unheld?: number; unheld_side?: number; unmanaged?: number; unmanaged_side?: number;
-  book?: BookTrade[]; outside?: OutsideOrder | null; close?: { side: "buy" | "sell"; size: number; reduce_only?: boolean } };
+  book?: BookTrade[]; outside?: OutsideOrder | null; close?: { side: "buy" | "sell"; size: number; reduce_only?: boolean };
+  // the account holds MORE than the trades, yet an order this app did not send closed a side after these trades opened:
+  // they are listed as maybe closed on Delta (only those with that evidence may be booked)
+  maybe?: boolean };
 /** Something the owner matched from the page (3 Dec 2026): a trade booked closed here, or contracts closed on Delta. */
 export type BookFix = { at: number; kind: "booked" | "closed_on_delta" | "close_failed"; product: string; desk?: string;
   title?: string; id?: string; acct?: string; mkt?: string; side?: number | string; contracts?: number; size?: number;
@@ -315,14 +318,18 @@ export const sideWord = (side: number | null | undefined) => (side && side > 0 ?
 export function bookConfirmText(x: BookTrade, r: BooksRow, deskLabel: string): string {
   const o = r.outside;
   const legs = x.orders_on_delta;
+  const sure = (r.unheld ?? 0) > 0;
   return `Book ${x.acct}'s ${sideWord(x.side)} ${r.product} trade (${deskLabel}, ${x.contracts} contract${x.contracts === 1 ? "" : "s"}) `
-    + `closed here, with NO order sent? Delta no longer holds it: the account holds ${signedN(r.account)} ${r.product} and `
-    + `this module's open trades come to ${signedN(r.trades)}. `
+    + `closed here, with NO order sent? ${sure ? "Delta no longer holds it" : "Do this only if it was closed on Delta outside this app"}: `
+    + `the account holds ${signedN(r.account)} ${r.product} and this module's open trades come to ${signedN(r.trades)}. `
     + (legs ? `Its own ${legs === 1 ? "stop" : "stop and target"} on Delta ${legs === 1 ? "is" : "are"} cancelled first `
       + `(left resting, ${legs === 1 ? "it" : "one"} could open a new position). ` : "")
     + (o ? `Its result is booked at ${px(o.avg_price)}, the price of the ${o.side} of ${o.filled} on Delta at ${ist(o.at)} `
-      + "that this app did not send." : "No order on Delta that closed it was found, so its result is booked at the market price now.")
-    + " The server reads the account again first and refuses if Delta still holds it.";
+      + "that this app did not send."
+      : o === null ? "No order on Delta that closed it was found, so its result is booked at the market price now."
+      : "Its result is booked at the price of the latest order on Delta not sent by this app that closed its side after it "
+        + "opened (the server looks it up in Delta's order history), else at the market price then.")
+    + " The server reads the account again first and refuses if booking it would no longer match the account.";
 }
 /** The line shown once a trade is booked closed with no order. */
 export const bookedText = (r: { acct?: string; product?: string; exit_price?: number | null; pnl_usd?: number | null }) =>
@@ -1814,16 +1821,18 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 const g = notOnDelta.get(t.id);
                 if (!g) return null;
                 const o = g.r.outside;
+                const sure = g.x.side_unheld;     // Delta holds none of this side: certainly closed there
                 return (
                   <>
                     <div className="ld-pos-gone" role="note">
-                      <span className="ld-chip ld-chip-warn">Not on Delta</span>
-                      {o ? ` Closed on Delta at ${px(o.avg_price)} (${ist(o.at)}) by an order this app did not send.`
-                        : " Delta no longer holds it: it was closed there outside this app."}
+                      <span className="ld-chip ld-chip-warn">{sure ? "Not on Delta" : "Maybe not on Delta"}</span>
+                      {sure ? (o ? ` Closed on Delta at ${px(o.avg_price)} (${ist(o.at)}) by an order this app did not send.`
+                        : " Delta no longer holds it: it was closed there outside this app.")
+                        : ` Delta holds ${signedN(g.r.account)} ${g.r.product} against this module's ${signedN(g.r.trades)}${o ? `, and after this trade opened an order this app did not send closed its side (a ${o.side} of ${o.filled} at ${px(o.avg_price)}, ${ist(o.at)})` : ""}. If that closed this trade, book it closed here; if not, Close now closes it with an order.`}
                     </div>
                     <button type="button" className="ld-btn ld-pos-close"
                       disabled={!!busy || !!pickBusy || !!closeBusy || !!bookBusy}
-                      title="Book this trade closed here, with no order sent: Delta already closed it. Its stop and target on Delta are cancelled first, and its result is booked at the price of the order that closed it."
+                      title="Book this trade closed here, with no order sent, because it was closed on Delta outside this app. Its stop and target on Delta are cancelled first, and its result is booked at the price of the order that closed it."
                       onClick={() => onBookClosed?.(t, g.x, g.r)}>
                       {bookBusy === t.id ? "Booking…" : "Book closed here"}
                     </button>
