@@ -35,7 +35,8 @@ T = lambda h, m: h * 60 + m  # noqa: E731
 OPT_STEP = 50.0                       # NIFTY strike step
 SIDS_PREMIUM = ("DDN-01", "SBH-01", "MKV-01", "ALG-01", "AMT-01")
 SIDS_INDEX = ("RSN-01", "LWM-01")
-SIDS = SIDS_PREMIUM + SIDS_INDEX
+SIDS_B2 = ("TDH-01", "PHN-01", "PRB-01", "ATN-01", "MKR-01", "ABX-01", "HMA-01", "STS-01", "VJI-01", "DKN-01", "DKN-02")   # batch 2 (YouTube search)
+SIDS = SIDS_PREMIUM + SIDS_INDEX + SIDS_B2
 
 
 # ── chain helpers (i = a minute of the chain day) ────────────────────────────────────────────────────────────────────
@@ -636,6 +637,462 @@ def amt01_x(m, B, p, cache):
     return XExits(target_r=None, trail=("level", b, lvl, np.full(len(lvl), np.nan)))
 
 
+# ═══ batch 2 (YouTube search, 2 Dec 2026): eight strategies read on NIFTY's own chart - decided on the recorder's NIFTY
+#     prints with the candles closed at each minute, traded through the current expiry's ATM call or put (our
+#     assumption where a video names no strike), exits checked on the prints minute by minute ════════════════════════
+
+B2_LAST_ENTRY = T(15, 0)               # no new entry from 15:00 (A: the desk's NIFTY option books are flat by 15:14)
+
+
+def _ist_min(day) -> np.ndarray:
+    return ((np.asarray(day.t, np.int64) + 19800) // 60) % 1440
+
+
+def _first(day, i0, i1, cond):
+    """The first snapshot i in (i0, i1] whose NIFTY print satisfies cond, else None."""
+    for i in range(i0 + 1, min(i1, len(day.t) - 1) + 1):
+        s = float(day.spot[i])
+        if np.isfinite(s) and cond(s):
+            return i
+    return None
+
+
+def _spot_exit(day, i_in, side, stop, tgt=None, be_at=None, upto=None):
+    """The first snapshot after i_in at which NIFTY's print reaches the stop or the target; with be_at the stop moves to
+    the entry print once price has gone be_at points the trade's way. None: nothing hit by `upto` (or the session's end)."""
+    s_in = float(day.spot[i_in])
+    st = float(stop)
+    last = len(day.t) - 1 if upto is None else min(int(upto), len(day.t) - 1)
+    for i in range(i_in + 1, last + 1):
+        s = float(day.spot[i])
+        if not np.isfinite(s):
+            continue
+        if side * (s - st) <= 0:
+            return i
+        if tgt is not None and side * (s - tgt) >= 0:
+            return i
+        if be_at is not None and side * (s - s_in) >= be_at:
+            st = max(st, s_in) if side > 0 else min(st, s_in)
+    return None
+
+
+def _atm_leg(ctx_, picks, sid, day, i_in, side, i_out, risk_pts, i_half=None, itm=0, **extra):
+    """Buys the current expiry's ATM call (side +1) or put (-1), decided at snapshot i_in (filled at the next recorded
+    minute); sized as if the option risked half the index points to the stop (an ATM delta near 0.5), never under 10%
+    of the premium. i_half: the snapshot after which half is booked (the rest's stop then moves to the entry)."""
+    cp = "C" if side > 0 else "P"
+    k = _key(day, _atm(day, i_in) - side * OPT_STEP * itm, cp)     # itm: strikes in the money (0 = ATM)
+    if k is None:
+        return None
+    a = ask(day, k, i_in)
+    if not np.isfinite(a) or a <= 0:
+        return None
+    rf = min(max(0.5 * float(risk_pts) / a, MIN_RISK_FRAC), 1.0)
+    if i_half is not None:
+        extra["t_half"] = int(day.t[i_half])
+    _leg(ctx_, picks, sid, day, k, day.t[i_in], None if i_out is None else day.t[i_out], frac=0.5, risk_frac=rf, **extra)
+    return k
+
+
+def _closed_today(b):
+    """(bar index, decision snapshot) of a _series' bars on day di that are known closed, in order (stops at the first
+    still-forming bar)."""
+    out = []
+    for j in np.flatnonzero(b.off == 0):
+        d = int(b.dec[j])
+        if d < 0:
+            break
+        out.append((int(j), d))
+    return out
+
+
+# ── TDH-01 TradeHull: the 30-minute opening range with a 40% buffer ────────────────────────────────────────────────
+def _tdh01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    o, h, l, c, dec, start = _bars(day.t, np.asarray(day.spot, float), 30)
+    if len(c) < 2 or int(start[0]) != T(9, 15) or int(dec[0]) < 0:
+        return
+    H, L = float(h[0]), float(l[0])
+    R = H - L
+    if not R > 0:
+        return
+    up, dn = H + 0.4 * R, L - 0.4 * R
+    ist = _ist_min(day)
+    for j in range(1, len(c)):
+        d = int(dec[j])
+        if d < 0 or int(ist[d]) >= B2_LAST_ENTRY:
+            break
+        side = 1 if c[j] > up else -1 if c[j] < dn else 0
+        if not side:
+            continue
+        stop = L if side > 0 else H                         # the range's other end
+        i_out = _spot_exit(day, d, side, stop)
+        _atm_leg(ctx_, picks, "TDH-01", day, d, side, i_out, abs(float(day.spot[d]) - stop))
+        return                                             # one breakout a day (A)
+
+
+# ── PHN-01 Trading Edge by PhonePe: the 9:30 "make-or-break" ───────────────────────────────────────────────────────
+def _phn01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    o, h, l, c, dec, start = _bars(day.t, np.asarray(day.spot, float), 5)
+    if len(c) < 4 or [int(x) for x in start[:3]] != [T(9, 15), T(9, 20), T(9, 25)] or int(dec[2]) < 0:
+        return
+    H, L = float(max(h[:3])), float(min(l[:3]))
+    ist = _ist_min(day)
+    trades, busy = 0, -1
+    for j in range(3, len(c)):
+        if trades >= 2:                                    # at most two attempts a day
+            break
+        d = int(dec[j])
+        if d < 0 or int(ist[d]) >= B2_LAST_ENTRY:
+            break
+        if d <= busy:
+            continue
+        side = 1 if c[j] >= H + 5 else -1 if c[j] <= L - 5 else 0      # a full close 5 points beyond the range
+        if not side:
+            continue
+        lvl = H if side > 0 else L
+        inval, trig = lvl - 5 * side, lvl + 15 * side
+        # the retest: back within 5 points of the broken level; then the entry 15 points beyond it - a print back 5
+        # points inside the range first voids the setup
+        i_rt = _first(day, d, len(day.t) - 1, lambda s: side * (s - lvl) <= 5)
+        if i_rt is None or int(ist[i_rt]) >= B2_LAST_ENTRY:
+            break
+        i_in, void = None, None
+        for i in range(i_rt, len(day.t)):
+            s = float(day.spot[i])
+            if not np.isfinite(s):
+                continue
+            if int(ist[i]) >= B2_LAST_ENTRY:
+                void = i
+                break
+            if side * (s - inval) <= 0:
+                void = i
+                break
+            if side * (s - trig) >= 0:
+                i_in = i
+                break
+        if i_in is None:
+            if void is None:
+                break
+            busy = void
+            continue
+        i_out = _spot_exit(day, i_in, side, inval, trig + 40 * side)           # risk 20 points, 1:2
+        _atm_leg(ctx_, picks, "PHN-01", day, i_in, side, i_out, 20.0)
+        trades += 1
+        busy = i_out if i_out is not None else len(day.t)
+
+
+# ── PRB-01 Prabhat Sir: the smaller body of the first two 3-minute candles, 9:21-9:30 ──────────────────────────────
+def _prb01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    o, h, l, c, dec, start = _bars(day.t, np.asarray(day.spot, float), 3)
+    if len(c) < 3 or int(start[0]) != T(9, 15) or int(start[1]) != T(9, 18) or int(dec[1]) < 0:
+        return
+    k = 1 if abs(c[1] - o[1]) <= abs(c[0] - o[0]) else 0  # the smaller body (a tie: the later candle, A)
+    top, bot = float(max(o[k], c[k])), float(min(o[k], c[k]))
+    i930 = _idx(day, T(9, 30))
+    for j in range(2, len(c)):
+        d = int(dec[j])
+        if d < 0 or int(start[j]) > T(9, 24):              # the 9:21 and 9:24 candles (a later close leaves no time)
+            break
+        side = 1 if (c[j] > o[j] and c[j] > top) else -1 if (c[j] < o[j] and c[j] < bot) else 0
+        if not side:
+            continue
+        i_out = None
+        for jj in range(j + 1, len(c)):                    # a whole body closed beyond the other line
+            dd = int(dec[jj])
+            if dd < 0:
+                break
+            if (side > 0 and max(o[jj], c[jj]) < bot) or (side < 0 and min(o[jj], c[jj]) > top):
+                i_out = dd
+                break
+        if i930 >= 0 and (i_out is None or i_out > i930):  # positions cut by 9:30
+            i_out = i930
+        _atm_leg(ctx_, picks, "PRB-01", day, d, side, i_out, abs(float(day.spot[d]) - (bot if side > 0 else top)))
+        return                                             # once a day
+
+
+# ── ATN-01 AlgoTRONN (Tradetron): the Supertrend crossover candle's high or low broken ─────────────────────────────
+def _atn01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    b = _series(days, di, 5, n_prev=3)
+    if int((b.off < 0).sum()) < 40:
+        return
+    st, sd = YI.supertrend(b, 10, 3.0)
+    ist = _ist_min(day)
+    bars = _closed_today(b)
+    for n, (j, d) in enumerate(bars):
+        if int(ist[d]) >= B2_LAST_ENTRY:
+            break
+        if j < 1 or not (np.isfinite(st[j]) and np.isfinite(st[j - 1])):
+            continue
+        side = 1 if (sd[j] > 0 and sd[j - 1] < 0) else -1 if (sd[j] < 0 and sd[j - 1] > 0) else 0
+        if not side:
+            continue
+        lvl = float(b.h[j]) if side > 0 else float(b.l[j])
+        flip = next((dd for jj, dd in bars[n + 1:] if sd[jj] == -side), None)        # the Supertrend turned back
+        i_end = (flip if flip is not None else len(day.t) - 1)
+        i_in = _first(day, d, i_end, lambda s: side * (s - lvl) > 0)
+        if i_in is None or int(ist[i_in]) >= B2_LAST_ENTRY:
+            continue
+        # out on a 5-minute close back across the Supertrend; the 20-point premium stop rides on the fill (stop_dist)
+        _atm_leg(ctx_, picks, "ATN-01", day, i_in, side, flip if (flip is not None and flip > i_in) else None, 40.0,
+                 stop_dist=20.0)
+        return                                             # one entry a day
+
+
+# ── MKR-01 MarketubeRR: the previous two days' highs and lows ──────────────────────────────────────────────────────
+def _mkr01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    if di < 2:
+        return
+    levels = []
+    for back in (1, 2):
+        sp = np.asarray(days[di - back].spot, float)
+        sp = sp[np.isfinite(sp)]
+        if len(sp) < 200:
+            return
+        levels += [float(sp.max()), float(sp.min())]
+    o, h, l, c, dec, start = _bars(day.t, np.asarray(day.spot, float), 5)
+    ist = _ist_min(day)
+    busy = -1
+    for j in range(len(c)):
+        d = int(dec[j])
+        if d < 0 or int(ist[d]) >= B2_LAST_ENTRY:
+            break
+        if d <= busy:
+            continue
+        side = 0
+        for x in levels:                                   # a 5-minute candle closing across a level
+            if o[j] < x < c[j]:
+                side = 1
+            elif o[j] > x > c[j]:
+                side = -1
+            if side:
+                break
+        if not side:
+            continue
+        trig = float(h[j]) + 5 if side > 0 else float(l[j]) - 5
+        stop = float(l[j]) - 4 if side > 0 else float(h[j]) + 4
+        nxt_end = int(start[j]) + 10 - 1                   # the break within the next candle (A)
+        i_in = None
+        for i in range(d + 1, len(day.t)):
+            if int(ist[i]) > nxt_end or int(ist[i]) >= B2_LAST_ENTRY:
+                break
+            s = float(day.spot[i])
+            if np.isfinite(s) and side * (s - trig) >= 0:
+                i_in = i
+                break
+        if i_in is None:
+            continue
+        s_in = float(day.spot[i_in])
+        # half at +50 points; the rest's stop then sits at the entry (cost) for the rest of the day
+        i_half = _spot_exit(day, i_in, side, stop, s_in + 50 * side)
+        if i_half is not None and side * (float(day.spot[i_half]) - s_in) >= 50:
+            i_out = _spot_exit(day, i_half, side, s_in)
+            _atm_leg(ctx_, picks, "MKR-01", day, i_in, side, i_out, abs(s_in - stop), i_half=i_half)
+        else:
+            i_out = i_half
+            _atm_leg(ctx_, picks, "MKR-01", day, i_in, side, i_out, abs(s_in - stop))
+        busy = i_out if i_out is not None else len(day.t)
+
+
+# ── ABX-01 AbhishekXTrades: Supertrend side, RSI crossing 50, ADX above 20 ─────────────────────────────────────────
+def _abx01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    b = _series(days, di, 5, n_prev=3)
+    if int((b.off < 0).sum()) < 40:
+        return
+    st, sd = YI.supertrend(b, 10, 3.0)
+    r = I.rsi(b.c, 14)
+    ax, _, _ = I.adx(b, 14)
+    ist = _ist_min(day)
+    busy = -1
+    for j, d in _closed_today(b):
+        if int(ist[d]) >= B2_LAST_ENTRY:
+            break
+        if d <= busy or j < 1 or not _fin(r[j], r[j - 1], ax[j], st[j]):
+            continue
+        side = 1 if (sd[j] > 0 and r[j - 1] <= 50 < r[j] and ax[j] > 20) else \
+            -1 if (sd[j] < 0 and r[j - 1] >= 50 > r[j] and ax[j] > 20) else 0
+        if not side:
+            continue
+        trig = float(b.h[j]) if side > 0 else float(b.l[j])
+        stop = float(b.l[j]) if side > 0 else float(b.h[j])
+        risk = abs(trig - stop)
+        if not risk > 0:
+            continue
+        nxt_end = int(b.start[j]) + 10 - 1                 # the trigger candle's high broken within the next candle (A)
+        i_in = None
+        for i in range(d + 1, len(day.t)):
+            if int(ist[i]) > nxt_end or int(ist[i]) >= B2_LAST_ENTRY:
+                break
+            s = float(day.spot[i])
+            if np.isfinite(s) and side * (s - trig) > 0:
+                i_in = i
+                break
+        if i_in is None:
+            continue
+        i_out = _spot_exit(day, i_in, side, stop, trig + 2 * risk * side, be_at=risk)     # 1:2, break-even at 1:1
+        _atm_leg(ctx_, picks, "ABX-01", day, i_in, side, i_out, risk)
+        busy = i_out if i_out is not None else len(day.t)
+
+
+# ── HMA-01 Himanshu Arora: Bollinger (50, 2), RSI 60/40, MACD, 9:20-13:00 ──────────────────────────────────────────
+def _hma01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    b = _series(days, di, 5, n_prev=3)
+    if int((b.off < 0).sum()) < 60:
+        return
+    _mid, upb, lob = YI.bollinger(b.c, 50, 2.0)
+    r = I.rsi(b.c, 14)
+    ml, _sg, _ = I.macd(b.c, 12, 26, 9)
+    e5, e15 = I.ema(b.c, 5), I.ema(b.c, 15)
+    width = upb - lob
+    ist = _ist_min(day)
+    bars = _closed_today(b)
+    busy, prev = -1, 0
+    for n, (j, d) in enumerate(bars):
+        if j < 1 or not _fin(upb[j], lob[j], width[j - 1], r[j], ml[j]):
+            prev = 0
+            continue
+        expanding = width[j] > width[j - 1]
+        side = 1 if (b.h[j] > upb[j] and r[j] > 60 and ml[j] > 0 and expanding) else \
+            -1 if (b.l[j] < lob[j] and r[j] < 40 and ml[j] < 0 and expanding) else 0
+        fresh = side != 0 and side != prev
+        prev = side
+        t_dec = int(ist[d])
+        if not fresh or d <= busy or t_dec < T(9, 20) or t_dec >= T(13, 0):
+            continue
+        # out when the 5 EMA crosses the 15 EMA against the trade (a closed candle); half at +35 points, the rest at +75
+        i_x = next((dd for jj, dd in bars[n + 1:] if _fin(e5[jj], e15[jj]) and side * (e5[jj] - e15[jj]) < 0), None)
+        s_in = float(day.spot[d])
+        upto = i_x if i_x is not None else len(day.t) - 1
+        i_a = _first(day, d, upto, lambda s: side * (s - s_in) >= 35)
+        i_b = _first(day, d, upto, lambda s: side * (s - s_in) >= 75)
+        i_out = i_b if i_b is not None else i_x
+        _atm_leg(ctx_, picks, "HMA-01", day, d, side, i_out, 35.0, i_half=i_a)
+        busy = i_out if i_out is not None else len(day.t)
+
+
+# ── STS-01 Strategic Stocks: Supertrend on 3 minutes, calls only ───────────────────────────────────────────────────
+def _sts01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    b = _series(days, di, 3, n_prev=2)
+    if int((b.off < 0).sum()) < 40:
+        return
+    st, sd = YI.supertrend(b, 10, 3.0)
+    ist = _ist_min(day)
+    bars = _closed_today(b)
+    busy = -1
+    for n, (j, d) in enumerate(bars):
+        if int(ist[d]) >= B2_LAST_ENTRY:
+            break
+        if d <= busy or j < 1 or not (np.isfinite(st[j]) and np.isfinite(st[j - 1])):
+            continue
+        if not (sd[j] > 0 and sd[j - 1] < 0):              # the close goes above the Supertrend
+            continue
+        i_out = next((dd for jj, dd in bars[n + 1:] if sd[jj] < 0), None)          # out when it turns red
+        _atm_leg(ctx_, picks, "STS-01", day, d, 1, i_out, abs(float(day.spot[d]) - float(st[j])))
+        busy = i_out if i_out is not None else len(day.t)
+
+
+# ── VJI-01 VJINVESTMENT: 5 and 20 EMA cross on 3 minutes, stop at the candle, 1:1 ──────────────────────────────────
+def _vji01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    b = _series(days, di, 3, n_prev=2)
+    if int((b.off < 0).sum()) < 40:
+        return
+    e5, e20 = I.ema(b.c, 5), I.ema(b.c, 20)
+    ist = _ist_min(day)
+    busy = -1
+    for j, d in _closed_today(b):
+        if int(ist[d]) >= B2_LAST_ENTRY:
+            break
+        if d <= busy or j < 1 or int(b.start[j]) < T(9, 21) or not _fin(e5[j], e20[j], e5[j - 1], e20[j - 1]):
+            continue                                       # the first 5-minute candle (9:15-9:20) is skipped
+        up = e5[j - 1] <= e20[j - 1] and e5[j] > e20[j] and b.c[j] > e20[j]
+        dn = e5[j - 1] >= e20[j - 1] and e5[j] < e20[j] and b.c[j] < e20[j]
+        side = 1 if up else -1 if dn else 0
+        if not side:
+            continue
+        stop = float(b.l[j]) if side > 0 else float(b.h[j])
+        s_in = float(day.spot[d])
+        risk = side * (s_in - stop)
+        if not risk > 0:
+            continue
+        i_out = _spot_exit(day, d, side, stop, s_in + side * risk)                    # 1:1
+        _atm_leg(ctx_, picks, "VJI-01", day, d, side, i_out, risk)
+        busy = i_out if i_out is not None else len(day.t)
+
+
+def _after(day, i, seconds):
+    """The first snapshot at least `seconds` after snapshot i, else None (not yet recorded)."""
+    k = int(np.searchsorted(day.t, int(day.t[i]) + int(seconds), "left"))
+    return k if k < len(day.t) else None
+
+
+# ── DKN-01 Dhan Kannada: the 10:00 candle's high or low broken, 1:1; a stopped first trade reverses at 1:1.5 ───────
+def _dkn01_ctx(ctx_, picks, days, di):
+    day = days[di]
+    o, h, l, c, dec, start = _bars(day.t, np.asarray(day.spot, float), 15)
+    if len(c) < 5 or int(start[3]) != T(10, 0) or int(dec[3]) < 0:
+        return
+    H, L = float(h[3]), float(l[3])
+    buf = 5.0                                              # "a little buffer" (A)
+    ist = _ist_min(day)
+    i_in = _first(day, int(dec[3]), len(day.t) - 1, lambda s: s > H or s < L)
+    if i_in is None or int(ist[i_in]) > T(11, 15):         # setups that come late are skipped (A: within an hour)
+        return
+    side = 1 if float(day.spot[i_in]) > H else -1
+    for n, rr in enumerate((1.0, 1.5)):                    # the first trade at 1:1; a stopped one reverses at 1:1.5
+        stop = L - buf if side > 0 else H + buf
+        s_in = float(day.spot[i_in])
+        risk = side * (s_in - stop)
+        if not risk > 0:
+            return
+        lim = _after(day, i_in, 2 * 3600)                  # out after two hours whatever happens
+        i_out = _spot_exit(day, i_in, side, stop, s_in + side * rr * risk, upto=lim)
+        if i_out is None and lim is not None:
+            i_out = lim
+        _atm_leg(ctx_, picks, "DKN-01", day, i_in, side, i_out, risk)
+        if n == 1 or i_out is None or side * (float(day.spot[i_out]) - stop) > 0 or int(ist[i_out]) >= B2_LAST_ENTRY:
+            return                                         # a target or time exit, or the second trade: done
+        side, i_in = -side, i_out                          # stopped beyond the other side: the reverse starts there
+
+
+# ── DKN-02 Dhan Kannada: 9 / 20 EMA on 2 minutes, the pullback into the gap, ADX 25-50 ─────────────────────────────
+def _dkn02_ctx(ctx_, picks, days, di):
+    day = days[di]
+    b = _series(days, di, 2, n_prev=2)
+    if int((b.off < 0).sum()) < 60:
+        return
+    e9, e20 = I.ema(b.c, 9), I.ema(b.c, 20)
+    ax, _, _ = I.adx(b, 14)
+    ist = _ist_min(day)
+    busy, armed = -1, 0
+    for j, d in _closed_today(b):
+        if j < 1 or not _fin(e9[j], e20[j], e9[j - 1], e20[j - 1]):
+            continue
+        if e9[j - 1] <= e20[j - 1] and e9[j] > e20[j]:
+            armed = 1                                      # a cross up: wait for the pullback (not the cross candle)
+            continue
+        if e9[j - 1] >= e20[j - 1] and e9[j] < e20[j]:
+            armed = -1
+            continue
+        if not armed or d <= busy or int(ist[d]) >= B2_LAST_ENTRY:
+            continue
+        side = armed
+        back = (b.l[j] <= e9[j]) if side > 0 else (b.h[j] >= e9[j])          # price back into the gap
+        if not back or not _fin(ax[j]) or not (25 <= ax[j] <= 50):
+            continue
+        s_in = float(day.spot[d])
+        i_out = _spot_exit(day, d, side, s_in - side * 15, s_in + side * 15)  # stop 15, target 15
+        _atm_leg(ctx_, picks, "DKN-02", day, d, side, i_out, 15.0, itm=1)
+        busy = i_out if i_out is not None else len(day.t)
+        armed = 0                                          # one entry per cross (A)
+
 # ═══ context and the thin signal functions of the index-chart strategies ════════════════════════════════════════════
 
 def CONTEXT(days):
@@ -646,7 +1103,9 @@ def CONTEXT(days):
     for di, day in enumerate(days):
         if not len(day.t) or not day.exp:
             continue
-        for fn in (_ddn01_ctx, _sbh01_ctx, _mkv01_ctx, _alg01_ctx, _rsn01_ctx, _lwm01_ctx, _amt01_ctx):
+        for fn in (_ddn01_ctx, _sbh01_ctx, _mkv01_ctx, _alg01_ctx, _rsn01_ctx, _lwm01_ctx, _amt01_ctx, _tdh01_ctx, _phn01_ctx,
+                   _prb01_ctx, _atn01_ctx, _mkr01_ctx, _abx01_ctx, _hma01_ctx, _sts01_ctx, _vji01_ctx, _dkn01_ctx,
+                   _dkn02_ctx):
             try:
                 fn(ctx_, picks, days, di)
             except Exception:  # noqa: BLE001 - one day's odd quotes must not stop the other days or the desk
@@ -687,3 +1146,58 @@ def _place(sid):
 
 rsn01, rsn01_x = _place("RSN-01")
 lwm01, lwm01_x = _place("LWM-01")
+
+
+def _row_from(m, t) -> int:
+    """The contract's first row at or after t (a minute without its quote moves the order to its next quote), else -1."""
+    j = int(np.searchsorted(m.t, int(t), "left"))
+    return j if j < len(m.t) else -1
+
+
+def _place2(sid):
+    """Batch 2's legs: as _place, but a decision or exit minute without this contract's quote acts on its next quote;
+    leg["stop_dist"]: a stop that many premium points under the actual fill (sized on it); leg["t_half"]: half booked
+    after that minute, the rest's stop then at the entry (the engine's partial_flag)."""
+    def fn(m, B, p, cache):
+        b = B[1]
+        out = []
+        for leg in _legs_of(p, sid, m):
+            j = _row_from(m, leg["t"])
+            if j < 0 or j + 1 >= len(m.t) or int(m.day[j]) != m.n_days - 1:
+                continue
+            px = float(b.c[j])
+            if leg.get("stop_dist"):
+                sd_ = float(leg["stop_dist"])
+                stop, info = px - sd_, {"risk_unit": sd_, "stop_dist": sd_}
+            else:
+                stop = px * (1 - float(leg.get("frac") or 0.5))
+                info = {"risk_unit": max(px * float(leg.get("risk_frac") or 0.3), 0.05)}
+            out.append(sig(b, j, 1, stop, sid.replace("-", "") + "_" + ("CE" if m.contract[2] == "C" else "PE"), info=info))
+        return sorted_out(out)
+
+    def ex(m, B, p, cache):
+        b = B[1]
+        flag = np.zeros(len(b.c), bool)
+        half = np.zeros(len(b.c), bool)
+        for leg in _legs_of(p, sid, m):
+            for key, arr in (("t_out", flag), ("t_half", half)):
+                if leg.get(key) is not None:
+                    j = _row_from(m, leg[key])
+                    if j >= 0:
+                        arr[j] = True
+        kw = {"partial_flag": (b, half, np.zeros(len(b.c), bool))} if half.any() else {}
+        return XExits(target_r=None, xbars=b, xlong=flag, xshort=np.zeros(len(b.c), bool), **kw)
+    return fn, ex
+
+
+tdh01, tdh01_x = _place2("TDH-01")
+phn01, phn01_x = _place2("PHN-01")
+prb01, prb01_x = _place2("PRB-01")
+atn01, atn01_x = _place2("ATN-01")
+mkr01, mkr01_x = _place2("MKR-01")
+abx01, abx01_x = _place2("ABX-01")
+hma01, hma01_x = _place2("HMA-01")
+sts01, sts01_x = _place2("STS-01")
+vji01, vji01_x = _place2("VJI-01")
+dkn01, dkn01_x = _place2("DKN-01")
+dkn02, dkn02_x = _place2("DKN-02")

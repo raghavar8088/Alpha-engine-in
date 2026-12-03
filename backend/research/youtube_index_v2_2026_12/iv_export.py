@@ -19,6 +19,7 @@ ROOT = HERE.parents[2]
 LAB = ROOT / "youtube-video-explainer-reviewed" / "evidence"
 OUT = ROOT / "frontend" / "app" / "premium-strategies" / "indexV2Data.ts"
 DEFAULT_START = "2026-12-02T03:45:00Z"
+SEARCH_START = "2026-12-04T03:45:00Z"     # batch 2 (the YouTube search): added to the desk on 3 Dec at night
 
 import iv_quotes as Q  # noqa: E402
 import iv_spec as SP  # noqa: E402
@@ -53,12 +54,17 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     start = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_START
     reg = json.loads((HERE / "registry" / "channels.json").read_text(encoding="utf-8"))
+    s5 = HERE / "registry" / "search_S5.json"
+    hits = (json.loads(s5.read_text(encoding="utf-8")).get("videos") or {}) if s5.exists() else {}
+    global SEARCH_HITS, SEARCH_NEW, SEARCH_QUERIES
+    SEARCH_HITS, SEARCH_NEW = len(hits), sum(1 for v in hits.values() if not v.get("covered"))
+    SEARCH_QUERIES = len({q for v in hits.values() for q in v.get("queries", [])})
     picks = []
     for f in sorted((HERE / "catalogue").glob("picks_*.tsv")):
         for line in f.read_text(encoding="utf-8").splitlines()[1:]:
             c = line.split("\t")
             if len(c) >= 4 and re.fullmatch(r"[A-Za-z0-9_-]{11}", c[0]):
-                picks.append({"v": c[0], "key": c[1], "why": c[3]})
+                picks.append({"v": c[0], "key": c[1], "why": c[3], "batch": "search" if f.stem == "picks_S5" else "list"})
     checks = json.loads((HERE / "results" / "checks.json").read_text(encoding="utf-8"))
     morning = json.loads((HERE / "results" / "checks_morning.json").read_text(encoding="utf-8")) if (HERE / "results" / "checks_morning.json").exists() else {}
     bt = json.loads((HERE / "results" / "backtest.json").read_text(encoding="utf-8"))
@@ -85,7 +91,7 @@ def main() -> None:
             times = [t_of(v, r["quote"], t) for v, t in r["times"]]
             rules.append({"kind": r["kind"], "label": r["label"], "tag": r["tag"], "text": r["text"], "quote": r["quote"], "times": times})
         strategies.append({
-            "id": s["id"], "version": "v1", "name": s["name"], "full": full.get(s["id"], s["name"]), "status": "coded",
+            "id": s["id"], "version": "v1", "batch": s.get("batch", "list"), "name": s["name"], "full": full.get(s["id"], s["name"]), "status": "coded",
             "readiness": "assumptions", "channel": s["channel"], "market": s["market"], "video": s["video"], "title": mv["title"],
             "uploaded": mv["uploaded"], "minutes": mv["minutes"], "summary": s["summary"], "timeframes": s["timeframes"],
             "cites": [{"v": v, "title": vmeta(v)["title"]} for v in s["cites"]], "rules": rules,
@@ -96,14 +102,16 @@ def main() -> None:
                        "cuts": (ck.get("cuts") or 0) + (mk.get("cuts") or 0), "days": ck.get("days")},
             "backtest": {k: b.get(k) for k in ("trades", "wins", "win_rate", "net", "return_pct", "profit_factor", "max_dd_pct",
                                                 "days_traded", "green_days")} | {"curve": b.get("curve") or []},
-            "paperStart": start,
+            # batch 2 went onto the desk on 3 Dec at night: its first session is 4 Dec (the desk never back-fills)
+            "paperStart": start if s.get("batch") != "search" else SEARCH_START,
         })
     not_coded = [{"id": nid, "name": name, "channel": ch, "videos": [{"v": v, "title": vmeta(v)["title"]} for v in vids],
                   "status": status, "reason": why, "duplicateOf": dup} for (nid, name, ch, vids, status, why, dup) in SP.NOT_CODED]
     channels = []
     by_key: dict = {}
     for p in picks:
-        by_key.setdefault(p["key"], []).append(p)
+        if p["batch"] == "list":                            # the 100-channel table: the list's own picks only
+            by_key.setdefault(p["key"], []).append(p)
     for r in sorted(reg.values(), key=lambda r: r["pos"]):
         vids = []
         coded = []
@@ -119,11 +127,26 @@ def main() -> None:
                          "channelId": r.get("pick") or "", "section": r["section"], "focus": r.get("focus") or "",
                          "earlier": r.get("earlier") or "", "uncertain": bool(r.get("unsure")), "videos": vids, "coded": sorted(set(coded)),
                          "skipped": "" if vids else SP.SKIPPED.get(r["key"], "no strategy-titled video found in the channel's uploads")})
+    # batch 2: the videos found by the YouTube search (picks_S5.tsv), each with what it gave
+    search = []
+    for p in (q for q in picks if q["batch"] == "search"):
+        mv = vmeta(p["v"])
+        man = manifest(p["v"])
+        recs = cites.get(p["v"], [])
+        what = ("; ".join(f"{i}: {LABEL.get(st, st)}" for i, st, _n in recs) or READ_NOTES.get(p["v"])
+                or ("not read: no readable captions" if not mv["captions"] else "captions saved, not read yet"))
+        search.append({"id": p["v"], "title": mv["title"], "channel": ((man.get("meta") or {}).get("channel") or "").strip(),
+                       "uploaded": mv["uploaded"], "minutes": mv["minutes"], "captions": mv["captions"], "what": what,
+                       "coded": [i for i, st, _n in recs if st == "coded"]})
     n_read = sum(1 for p in picks if p["v"] in cites or p["v"] in READ_NOTES)
     n_captioned = sum(1 for p in picks if vmeta(p["v"])["captions"])
     cnt = Counter(x["status"] for x in not_coded)
     meta = {"built": SP.BUILT, "paperStart": start, "channels": len(reg), "channelsFound": sum(1 for r in reg.values() if r.get("pick")),
             "channelsWithPicks": len(by_key), "videos": len(picks), "read": n_read, "captioned": n_captioned, "coded": len(strategies),
+            "listVideos": sum(1 for p in picks if p["batch"] == "list"), "searchVideos": len(search),
+            "searchRead": sum(1 for x in search if x["what"] not in ("captions saved, not read yet",) and not x["what"].startswith("not read")),
+            "searchCoded": sum(1 for s in strategies if s.get("batch") == "search"),
+            "searchHits": SEARCH_HITS, "searchNew": SEARCH_NEW, "searchQueries": SEARCH_QUERIES,
             "notCoded": len(not_coded), "blocked": cnt.get("blocked", 0), "duplicates": cnt.get("duplicate", 0),
             "concept": cnt.get("concept", 0), "incomplete": cnt.get("incomplete", 0),
             "checked": sum(1 for s in strategies if s["checks"]["lookahead"] and s["checks"]["fills"]),
@@ -138,7 +161,7 @@ def main() -> None:
             "// option quotes (desk source youtube_index_v2).\n\n"
             "export type IvTime = { v: string; t: string };\n"
             "export type IvRule = { kind: string; label: string; tag: \"E\" | \"I\" | \"A\"; text: string; quote: string; times: IvTime[] };\n"
-            "export type IvStrategy = { id: string; version: string; name: string; full: string; status: string; readiness: string;\n"
+            "export type IvStrategy = { id: string; version: string; batch: string; name: string; full: string; status: string; readiness: string;\n"
             "  channel: string; market: string; video: string; title: string; uploaded: string; minutes: number; summary: string;\n"
             "  timeframes: string[]; cites: { v: string; title: string }[]; rules: IvRule[];\n"
             "  vague: { term: string; at: IvTime; why: string; coded: string }[]; duplicateCheck: string;\n"
@@ -150,11 +173,14 @@ def main() -> None:
             "  status: \"blocked\" | \"duplicate\" | \"concept\" | \"incomplete\"; reason: string; duplicateOf: string | null };\n"
             "export type IvVideo = { id: string; title: string; uploaded: string; minutes: number; captions: string; what: string; why: string };\n"
             "export type IvChannel = { pos: number; key: string; name: string; found: string; channelId: string; section: string;\n"
-            "  focus: string; earlier: string; uncertain: boolean; videos: IvVideo[]; coded: string[]; skipped: string };\n\n")
+            "  focus: string; earlier: string; uncertain: boolean; videos: IvVideo[]; coded: string[]; skipped: string };\n"
+            "export type IvSearch = { id: string; title: string; channel: string; uploaded: string; minutes: number; captions: string;\n"
+            "  what: string; coded: string[] };\n\n")
     body = (f"export const IV_META = {json.dumps(meta, ensure_ascii=False)};\n"
             f"export const IV: IvStrategy[] = {json.dumps(strategies, ensure_ascii=False, indent=1)};\n"
             f"export const IV_NOT: IvNotCoded[] = {json.dumps(not_coded, ensure_ascii=False, indent=1)};\n"
-            f"export const IV_CHANNELS: IvChannel[] = {json.dumps(channels, ensure_ascii=False, indent=1)};\n")
+            f"export const IV_CHANNELS: IvChannel[] = {json.dumps(channels, ensure_ascii=False, indent=1)};\n"
+            f"export const IV_SEARCH: IvSearch[] = {json.dumps(search, ensure_ascii=False, indent=1)};\n")
     OUT.write_text(head + body, encoding="utf-8", newline="\n")
     print(f"written {OUT} ({len(strategies)} coded, {len(not_coded)} not coded, {len(channels)} channels, {len(picks)} picks, {n_read} read)")
     (HERE / "analyses").mkdir(exist_ok=True)

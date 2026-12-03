@@ -83,6 +83,38 @@ _NEW = [
     _r("AMT-01", "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its "
        "opening price buys that option, a 10% stop trailed point for point, out by 15:15; both sides may trade",
        OP.amt01, OP.amt01_x, NIFTY, (1,), L3, "Algo Trading Marathi", "QNXpjov4uGk"),
+    # batch 2 (2 Dec 2026): found by YouTube search beyond the 100-channel list
+    _r("TDH-01", "30-minute opening range with a 40% buffer: a candle closing beyond the range plus 40% of its width buys "
+       "the ATM call (put below), stop at the range's other end, out by 15:15", OP.tdh01, OP.tdh01_x, NIFTY, (1,), L3,
+       "TradeHull", "jppmjKx9GOc"),
+    _r("PHN-01", "9:30 make-or-break: a 5-minute close 5 points beyond the 9:15-9:30 range, a retest of the level, entry "
+       "15 points beyond it, stop 5 points inside, 1:2 target, two attempts a day", OP.phn01, OP.phn01_x, NIFTY, (1,), L3,
+       "Trading Edge by PhonePe Invest", "vgb-ygb6isM"),
+    _r("PRB-01", "3-minute opening scalp: the smaller body of the first two 3-minute candles, a candle breaking it buys the "
+       "call or put, stop on a body closed beyond the other side, out by 9:30, once a day", OP.prb01, OP.prb01_x, NIFTY,
+       (1,), L3, "Nifty Trading by Prabhat Sir", "sGLJUZaHdCg"),
+    _r("ATN-01", "Supertrend crossover candle on 5 minutes: its high broken buys the ATM call (low: the put), a 20-point "
+       "premium stop, out on a close back across the Supertrend, one entry a day", OP.atn01, OP.atn01_x, NIFTY, (1,), L3,
+       "AlgoTRONN", "9BshTch15QE"),
+    _r("MKR-01", "Previous two days' highs and lows: a 5-minute candle closing across one, its high (low) broken by 5 points "
+       "enters, stop at its other end, half at 50 points, the rest at cost", OP.mkr01, OP.mkr01_x, NIFTY, (1,), FREE,
+       "MarketubeRR", "Vn1flQ9rAss"),
+    _r("ABX-01", "Supertrend side, RSI crossing 50 and ADX above 20 on 5 minutes: the trigger candle's high broken buys, stop "
+       "below it, 1:2, break-even at 1:1", OP.abx01, OP.abx01_x, NIFTY, (1,), FREE, "AbhishekXTrades", "MEO2rZQkczM"),
+    _r("HMA-01", "Bollinger (50, 2) touch with RSI above 60 (below 40), MACD and widening bands on 5 minutes, 9:20-13:00; "
+       "half at 35 points, the rest at 75, out on the 5/15 EMA cross", OP.hma01, OP.hma01_x, NIFTY, (1,), FREE,
+       "Himanshu Arora", "SbO3Dc6ckhw"),
+    _r("STS-01", "Supertrend on 3 minutes, calls only: a close above it buys the ATM call, out when it turns red",
+       OP.sts01, OP.sts01_x, NIFTY, (1,), FREE, "Strategic Stocks", "_IiquET-V5o"),
+    _r("VJI-01", "5 and 20 EMA cross on 3 minutes: the cross with a candle closing beyond the 20 EMA buys the ATM call (put "
+       "below), stop at that candle's low (high), target 1:1, the first 5 minutes skipped", OP.vji01, OP.vji01_x, NIFTY, (1,),
+       FREE, "VJINVESTMENT", "ejQiprVeitI"),
+    _r("DKN-01", "10 AM candle: the 10:00-10:15 candle's high or low broken buys the ATM call or put, stop beyond its other "
+       "side, 1:1; a stopped first trade reverses at once with 1:1.5; two stops end the day", OP.dkn01, OP.dkn01_x, NIFTY,
+       (1,), L3, "Dhan Kannada", "bRC_IPcuhwI"),
+    _r("DKN-02", "9 / 20 EMA on 2 minutes: after a cross, price back into the gap between the averages buys the slightly "
+       "in-the-money option, ADX 25-50, stop 15 points, target 15", OP.dkn02, OP.dkn02_x, NIFTY, (1,), FREE,
+       "Dhan Kannada", "9NNyiNIPoVc"),
 ]
 NEW = [r.sid for r in _NEW]
 VIDEO = {r.sid: r.video for r in _NEW}

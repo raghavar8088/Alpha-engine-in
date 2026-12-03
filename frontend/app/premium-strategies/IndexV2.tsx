@@ -19,7 +19,7 @@ import { usePaperSummary, type Account, type Summary } from "./PaperDesk";
 import ShortlistPaper, { type ShortlistBook } from "./ShortlistPaper";
 import Segments from "./Segments";
 import PsBoardStyles from "./PsBoardStyles";
-import { IV, IV_CHANNELS, IV_META, IV_NOT, type IvStrategy, type IvTime } from "./indexV2Data";
+import { IV, IV_CHANNELS, IV_META, IV_NOT, IV_SEARCH, type IvStrategy, type IvTime } from "./indexV2Data";
 
 type Rule = IvStrategy["rules"][number];
 const TITLE = Object.fromEntries(IV_CHANNELS.flatMap((c) => c.videos.map((v) => [v.id, v.title]))) as Record<string, string>;
@@ -118,6 +118,7 @@ function Card({ s, account, books }: { s: IvStrategy; account?: Account; books?:
       )}
       <p className="ivx-sum">{s.summary}</p>
       <div className="ivx-tags">
+        {s.batch === "search" && <span className="ivx-tag">Batch 2 · YouTube search</span>}
         <span className={`ivx-tag ${s.readiness === "ready" ? "ok" : "warn"}`}>{s.readiness === "ready" ? "Every rule stated" : "Coded with documented assumptions"}</span>
         <span className={`ivx-tag ${s.checks.lookahead && s.checks.fills ? "ok" : "bad"}`}>
           {s.checks.lookahead && s.checks.fills ? `Look-ahead (${s.checks.cuts} cuts) and fill checks passed` : "Code check failed: not trading"}
@@ -192,8 +193,8 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
           </p>
         )}
         <p className="ivx-intro">
-          {`The owner's list of ${m.channels} YouTube channels for NIFTY 50, Bank Nifty and Sensex option buying (${m.channelsFound} found on YouTube). For each channel the video the owner pointed at was looked for first; videos an earlier study had already read were not read again (their strategies are listed with the record that has them). ${m.videos} videos from ${m.channelsWithPicks} channels were picked and ${m.read} were read from their captions with the Trading Video Lab (the YouTube Analyzer's engine). `}
-          {`They hold ${m.coded} strategies complete enough to trade on the desk's data — an entry, a stop and an exit stated in the video — each written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption. `}
+          {`The owner's list of ${m.channels} YouTube channels for NIFTY 50, Bank Nifty and Sensex option buying (${m.channelsFound} found on YouTube). For each channel the video the owner pointed at was looked for first; videos an earlier study had already read were not read again (their strategies are listed with the record that has them). ${m.listVideos} videos from ${m.channelsWithPicks} channels were picked; a YouTube search then added ${m.searchVideos} more (batch 2, below). ${m.read} of the ${m.videos} were read from their captions with the Trading Video Lab (the YouTube Analyzer's engine). `}
+          {`They hold ${m.coded} strategies (${m.coded - m.searchCoded} from the list, ${m.searchCoded} from the search) complete enough to trade on the desk's data — an entry, a stop and an exit stated in the video — each written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption. `}
           {`${m.notCoded} more methods have no account: ${m.incomplete} leave out the stop, the exit or how a level is chosen (kept inactive, as the brief asks), ${m.duplicates} repeat a strategy already read or on the desk, ${m.concept} teach no testable rule and ${m.blocked} need data the desk does not have yet — among them the complete Bank Nifty and Sensex methods, which wait for those option chains to be recorded. `}
         </p>
         <p className="ivx-intro">
@@ -230,6 +231,23 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
           ))}
         </ul>
       </GlassPanel>
+      <details className="ivx-sec ivx-wide">
+        <summary>{`Batch 2 - the YouTube search (2 Dec 2026): ${m.searchQueries} searches for NIFTY option buying, ${m.searchHits} videos found, ${m.searchNew} not read by any earlier study, ${m.searchVideos} picked, ${m.searchCoded} coded`}</summary>
+        <table className="ivx-table">
+          <thead><tr><th>Video</th><th>Channel</th><th>Date</th><th>Min</th><th>What it gave</th></tr></thead>
+          <tbody>
+            {IV_SEARCH.map((v) => (
+              <tr key={v.id}>
+                <td><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer">{v.title || v.id}</a></td>
+                <td>{v.channel || "-"}</td>
+                <td>{v.uploaded || "-"}</td>
+                <td>{v.minutes || "-"}</td>
+                <td>{v.what}{v.captions ? "" : " (no readable captions)"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
       <details className="ivx-sec ivx-wide">
         <summary>{`All ${m.channels} channels: the videos picked and what they gave, or why none was picked`}</summary>
         {Object.entries(SECTION).map(([sk, label]) => (

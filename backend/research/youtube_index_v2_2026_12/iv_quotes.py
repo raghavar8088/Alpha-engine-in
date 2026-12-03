@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 LAB = HERE.parents[2] / "youtube-video-explainer-reviewed" / "evidence"
-_W = re.compile(r"[a-z0-9]+")
+_W = re.compile(r"[a-z0-9ऀ-෿]+")   # Latin letters and the Indic scripts (Devanagari to Malayalam)
 
 
 def _folder(video: str) -> Path | None:

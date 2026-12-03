@@ -7,7 +7,7 @@
 
 export type IvTime = { v: string; t: string };
 export type IvRule = { kind: string; label: string; tag: "E" | "I" | "A"; text: string; quote: string; times: IvTime[] };
-export type IvStrategy = { id: string; version: string; name: string; full: string; status: string; readiness: string;
+export type IvStrategy = { id: string; version: string; batch: string; name: string; full: string; status: string; readiness: string;
   channel: string; market: string; video: string; title: string; uploaded: string; minutes: number; summary: string;
   timeframes: string[]; cites: { v: string; title: string }[]; rules: IvRule[];
   vague: { term: string; at: IvTime; why: string; coded: string }[]; duplicateCheck: string;
@@ -20,12 +20,15 @@ export type IvNotCoded = { id: string; name: string; channel: string; videos: { 
 export type IvVideo = { id: string; title: string; uploaded: string; minutes: number; captions: string; what: string; why: string };
 export type IvChannel = { pos: number; key: string; name: string; found: string; channelId: string; section: string;
   focus: string; earlier: string; uncertain: boolean; videos: IvVideo[]; coded: string[]; skipped: string };
+export type IvSearch = { id: string; title: string; channel: string; uploaded: string; minutes: number; captions: string;
+  what: string; coded: string[] };
 
-export const IV_META = {"built": "2026-12-01", "paperStart": "2026-12-02T03:45:00Z", "channels": 100, "channelsFound": 100, "channelsWithPicks": 85, "videos": 98, "read": 97, "captioned": 96, "coded": 7, "notCoded": 97, "blocked": 15, "duplicates": 19, "concept": 29, "incomplete": 34, "checked": 7, "capital": 1000000, "source": "youtube_index_v2", "module": "/prelive?index=v2", "chain": {"first": "2026-10-05", "last": "2026-11-30", "sessions": 38}, "sizing": "desk ledger.walk: Rs 10 lakh, 1% risk a trade, whole lots of 65, premium paid in full, at most 2 open", "costs": "recorded ask in, recorded bid out, NSE option charges, one tick of slippage per side"};
+export const IV_META = {"built": "2026-12-01", "paperStart": "2026-12-02T03:45:00Z", "channels": 100, "channelsFound": 100, "channelsWithPicks": 85, "videos": 161, "read": 160, "captioned": 159, "coded": 18, "listVideos": 98, "searchVideos": 63, "searchRead": 61, "searchCoded": 11, "searchHits": 821, "searchNew": 673, "searchQueries": 32, "notCoded": 147, "blocked": 18, "duplicates": 19, "concept": 40, "incomplete": 70, "checked": 18, "capital": 1000000, "source": "youtube_index_v2", "module": "/prelive?index=v2", "chain": {"first": "2026-10-05", "last": "2026-11-30", "sessions": 38}, "sizing": "desk ledger.walk: Rs 10 lakh, 1% risk a trade, whole lots of 65, premium paid in full, at most 2 open", "costs": "recorded ask in, recorded bid out, NSE option charges, one tick of slippage per side"};
 export const IV: IvStrategy[] = [
  {
   "id": "DDN-01",
   "version": "v1",
+  "batch": "list",
   "name": "Four indicators on the option's own 5-minute chart: above the Supertrend (10, 3), RSI (14) over 70, above R1 and the upper Bollinger Band (20, 2); the Supertrend is the stop and the trail",
   "full": "DD Nifty's four indicators on the option's own 5-minute chart: a close above the Supertrend (10, 3), RSI (14) above 70, above the option's R1 and the upper Bollinger Band (20, 2); the call priced nearest 1% of NIFTY; the Supertrend is the stop and the trailing exit",
   "status": "coded",
@@ -333,6 +336,7 @@ export const IV: IvStrategy[] = [
  {
   "id": "SBH-01",
   "version": "v1",
+  "batch": "list",
   "name": "22 SMA on the option's own chart: the second out-of-the-money call and put, a rising 22 SMA, ADX (8) back above 20, a red then a green candle held on the MA; buy above its high, stop below its low, 1:2",
   "full": "22 SMA on the option's own chart: NIFTY's second out-of-the-money call and put, a rising 22 SMA with ADX (8) back above 20, a red then a green 5-minute candle held on the MA; buy above its high, stop below its low, 1:2",
   "status": "coded",
@@ -634,6 +638,7 @@ export const IV: IvStrategy[] = [
  {
   "id": "MKV-01",
   "version": "v1",
+  "batch": "list",
   "name": "RSI 60 alert candle on the option's own 15-minute chart: the candle on which RSI (14) breaks above 60; buy above it, stop below it, trail under each candle's low",
   "full": "RSI 60 alert candle on the option's own 15-minute chart: the candle on which RSI (14) breaks above 60, buy above it, stop below it, trail below each candle's low; morning and afternoon zones (ATM call and put)",
   "status": "coded",
@@ -889,6 +894,7 @@ export const IV: IvStrategy[] = [
  {
   "id": "ALG-01",
   "version": "v1",
+  "batch": "list",
   "name": "VWAP on the option charts: the ATM call and put fixed at 10:00; a 5-minute close above the premium's own VWAP buys, a close below exits; re-entries allowed",
   "full": "VWAP on the option charts: the ATM call and put fixed at 10:00; a 5-minute close above the premium's own VWAP buys, a close below exits; re-entries allowed",
   "status": "coded",
@@ -1178,6 +1184,7 @@ export const IV: IvStrategy[] = [
  {
   "id": "RSN-01",
   "version": "v1",
+  "batch": "list",
   "name": "RSI (14) against its 20 EMA on NIFTY's 15-minute and 5-minute charts: both above, the signal candle's high broken buys a Rs 60-100 call on a 100-point strike (both below: a put); out when the 5-minute RSI crosses back",
   "full": "RSI (14) against its 20 EMA on NIFTY's 15-minute and 5-minute charts: both above, the signal candle's high broken buys a Rs 60-100 call on a 100-point strike (both below: a put); out when the 5-minute RSI crosses back, 30% once the 15-minute turns, done by 11:30",
   "status": "coded",
@@ -1526,6 +1533,7 @@ export const IV: IvStrategy[] = [
  {
   "id": "LWM-01",
   "version": "v1",
+  "batch": "list",
   "name": "Magic pivot: daily Fibonacci pivots; a bullish engulfing at a support buys the ATM call, a bearish engulfing at a resistance the ATM put; stop at the candle's other end, target two levels away and at least 1:2",
   "full": "Magic pivot: daily Fibonacci pivots on NIFTY's 5-minute chart; a bullish engulfing at a support buys the ATM call, a bearish engulfing at a resistance the ATM put; stop at the candle's other end, target two levels away and at least 1:2",
   "status": "coded",
@@ -1784,6 +1792,7 @@ export const IV: IvStrategy[] = [
  {
   "id": "AMT-01",
   "version": "v1",
+  "batch": "list",
   "name": "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its opening price buys that option, a 10% stop trailed point for point, out by 15:15",
   "full": "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its opening price buys that option, a 10% stop trailed point for point, out by 15:15; both sides may trade",
   "status": "coded",
@@ -2154,6 +2163,3151 @@ export const IV: IvStrategy[] = [
    ]
   },
   "paperStart": "2026-12-02T03:45:00Z"
+ },
+ {
+  "id": "TDH-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "30-minute opening range with a 40% buffer: a candle closing beyond the range plus 40% of its width enters, stop at the range's other end, out at 15:15",
+  "full": "30-minute opening range with a 40% buffer: a candle closing beyond the range plus 40% of its width buys the ATM call (put below), stop at the range's other end, out by 15:15",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "TradeHull",
+  "market": "NIFTY options",
+  "video": "jppmjKx9GOc",
+  "title": "I Backtested a Strategy on 5 Years of Nifty Data: One Small Change Made It Work | @TradeHull",
+  "uploaded": "2026-11-27",
+  "minutes": 8,
+  "summary": "TradeHull backtested the opening-range breakout on five years of NIFTY (Dhan API) and kept the 30-minute range, with a buffer of 40% of the range's width added above its high and below its low to skip false breakouts: a candle closing above the buffered high buys, below the buffered low sells; the stop is the range's other end and the trade is closed at 15:15. His result (51.6% winners, profit factor 1.24) is his claim, and the 30 minutes and 40% were chosen by that same backtest.",
+  "timeframes": [
+   "30m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "entry",
+    "label": "Long",
+    "tag": "E",
+    "text": "A candle closing above the range high is a buy.",
+    "quote": "jab hamaaree kaindal renj haaee ke oopar kloj hotee hai, tab ham baay tred karate hain",
+    "times": [
+     {
+      "v": "jppmjKx9GOc",
+      "t": "00:00:43"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Short",
+    "tag": "E",
+    "text": "A candle closing below the range low is a sell.",
+    "quote": "maarket renj lo ke neeche kaindal kloj hotee hai to ham sel tred karate hain",
+    "times": [
+     {
+      "v": "jppmjKx9GOc",
+      "t": "00:00:48"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop is the range's other end (the range low for a buy).",
+    "quote": "hamaaraa jo stop los rahegaa vo rahegaa hamaaree renj kaa renj lo",
+    "times": [
+     {
+      "v": "jppmjKx9GOc",
+      "t": "00:01:02"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Range and buffer",
+    "tag": "E",
+    "text": "The 30-minute range plus a buffer of 40% of it.",
+    "quote": "hamaaraa 30 minat taaim phrem plas 40% kaa baphar",
+    "times": [
+     {
+      "v": "jppmjKx9GOc",
+      "t": "00:03:27"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Close",
+    "tag": "E",
+    "text": "The exit is at 15:15.",
+    "quote": "egjit hamaaraa 3:15 pe rahegaa",
+    "times": [
+     {
+      "v": "jppmjKx9GOc",
+      "t": "00:04:21"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Chart",
+    "tag": "A",
+    "text": "NIFTY's 30-minute candles from 09:15 built from the recorder's NIFTY prints; the first candle (09:15-09:44) is the range; buffered levels = high + 40% of (high - low) and low - 40%.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "The first later 30-minute candle that closes beyond a buffered level, decided once its last minute is recorded; one breakout a day; none from 15:00.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "strike",
+    "label": "Contract",
+    "tag": "A",
+    "text": "The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST. The video trades NIFTY itself; buying the ATM option on its signal is our assumption.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the candle that closes",
+    "at": {
+     "v": "jppmjKx9GOc",
+     "t": "00:00:43"
+    },
+    "why": "the closing candle's timeframe is not said (the range is the 30-minute one)",
+    "coded": "a 30-minute candle close"
+   }
+  ],
+  "duplicateCheck": "In The Money's ORB (IM-02, on the desk) takes the 15-minute range on the option premium; this one is the 30-minute range on NIFTY with a 40% buffer",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 31,
+   "trades": 31,
+   "cuts": 245,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 31,
+   "wins": 15,
+   "win_rate": 48.4,
+   "net": 27787.27,
+   "return_pct": 2.779,
+   "profit_factor": 1.47,
+   "max_dd_pct": 1.54,
+   "days_traded": 31,
+   "green_days": 15,
+   "curve": [
+    [
+     "2026-10-05",
+     995134.58
+    ],
+    [
+     "2026-10-06",
+     994939.12
+    ],
+    [
+     "2026-10-07",
+     986963.52
+    ],
+    [
+     "2026-10-08",
+     990573.04
+    ],
+    [
+     "2026-10-09",
+     990864.6
+    ],
+    [
+     "2026-10-12",
+     995063.47
+    ],
+    [
+     "2026-10-13",
+     1000031.65
+    ],
+    [
+     "2026-10-14",
+     997195.69
+    ],
+    [
+     "2026-10-15",
+     997135.34
+    ],
+    [
+     "2026-10-16",
+     996180.1
+    ],
+    [
+     "2026-10-19",
+     991731.03
+    ],
+    [
+     "2026-10-21",
+     999414.54
+    ],
+    [
+     "2026-10-22",
+     997050.02
+    ],
+    [
+     "2026-10-23",
+     994953.07
+    ],
+    [
+     "2026-10-26",
+     988914.66
+    ],
+    [
+     "2026-10-27",
+     984629.24
+    ],
+    [
+     "2026-10-28",
+     988258.22
+    ],
+    [
+     "2026-10-29",
+     991012.43
+    ],
+    [
+     "2026-10-30",
+     988025.83
+    ],
+    [
+     "2026-11-03",
+     991022.17
+    ],
+    [
+     "2026-11-05",
+     1001605.74
+    ],
+    [
+     "2026-11-06",
+     1016234.13
+    ],
+    [
+     "2026-11-11",
+     1018021.62
+    ],
+    [
+     "2026-11-17",
+     1012416.39
+    ],
+    [
+     "2026-11-18",
+     1010127.56
+    ],
+    [
+     "2026-11-19",
+     1018435.97
+    ],
+    [
+     "2026-11-20",
+     1028342.86
+    ],
+    [
+     "2026-11-25",
+     1019104.85
+    ],
+    [
+     "2026-11-26",
+     1016656.6
+    ],
+    [
+     "2026-11-27",
+     1026847.41
+    ],
+    [
+     "2026-11-30",
+     1027787.27
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "PHN-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "9:30 make-or-break: a 5-minute close 5 points beyond the 9:15-9:30 range, a retest of the broken level, entry 15 points beyond it, stop 5 points inside, 1:2, two attempts a day",
+  "full": "9:30 make-or-break: a 5-minute close 5 points beyond the 9:15-9:30 range, a retest of the level, entry 15 points beyond it, stop 5 points inside, 1:2 target, two attempts a day",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Trading Edge by PhonePe Invest",
+  "market": "NIFTY options",
+  "video": "vgb-ygb6isM",
+  "title": "The 9:30 AM \"Make-or-Break\" (MOB) Strategy: Exact Rules for High-Probability Nifty Moves",
+  "uploaded": "2026-11-28",
+  "minutes": 17,
+  "summary": "Trading Edge by PhonePe waits out the first 15 minutes: the high and low of the 9:15, 9:20 and 9:25 five-minute candles make the range. After 9:30 a candle must close beyond it (wicks don't count) by a 5-10 point buffer; price must come back to the broken level and fail there; the trade then enters about 15 points beyond the level, with the invalidation 5 points back inside and a 1:2 target on that 20-point risk. Back inside the range after the retest voids it; at most two attempts a day. He calls these proposed testing rules, not proven values.",
+  "timeframes": [
+   "5m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Chart",
+    "tag": "E",
+    "text": "NIFTY 50 on the 5-minute chart.",
+    "quote": "taaim phrem selekt karanaa hai 5 minat kaa",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:02:51"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Range",
+    "tag": "E",
+    "text": "Watch the three candles 9:15-9:20, 9:20-9:25 and 9:25-9:30; their highest high and lowest low.",
+    "quote": "teen kaindals objarv karanee hai",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:02:55"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Close, not wick",
+    "tag": "E",
+    "text": "A wick is not enough: the whole candle must close.",
+    "quote": "hamen pooree kaindal klojing chaahie",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:07:26"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Condition 1",
+    "tag": "E",
+    "text": "After 9:30 a 5-minute candle closes beyond the range (below the low for a put).",
+    "quote": "kandeeshan nanbar van 9:30 ke baad 5 minat kaindal renj lo ke neeche kloj karanaa chaahie",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:11:28"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Condition 2",
+    "tag": "E",
+    "text": "By a 5 or 10 point buffer.",
+    "quote": "kaindal 5 point yaa 10 point baphar ke neeche kloj karen",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:11:36"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Condition 3",
+    "tag": "E",
+    "text": "Price comes back around the broken level and shows resistance (a failed retest).",
+    "quote": "praais brekadaaun leval ke aasapaas vaapas aae aur rejistens sho karen",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:11:43"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry level",
+    "tag": "E",
+    "text": "Breakout level 26,100: the entry confirms around 26,115.",
+    "quote": "maan lo brekaaaut leval 26100 hai. entree kanpharmeshan milegee 26115 ke aasapaas",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:10:36"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Invalidation",
+    "tag": "E",
+    "text": "The underlying invalidation at 26,095.",
+    "quote": "andaralaaing inavailideshan milegee 26095",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:10:42"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Risk and 1:2",
+    "tag": "E",
+    "text": "A 20-point NIFTY risk; with 1:2 the target is 26,155.",
+    "quote": "risk distens aapako rakhanaa hai 20 niphtee points kaa",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:10:46"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Void",
+    "tag": "E",
+    "text": "Back inside the range after the retest voids the setup.",
+    "quote": "agar praais reetest ke baad vaapas renj men entar karataa hai to berish setaap inavailid ho jaaegaa",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:12:12"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Two attempts",
+    "tag": "E",
+    "text": "At most two trade attempts a day.",
+    "quote": "ek din men maiksimam do tred atempt hee karanaa",
+    "times": [
+     {
+      "v": "vgb-ygb6isM",
+      "t": "00:15:52"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Levels",
+    "tag": "A",
+    "text": "Breakout = a closed 5-minute candle 5 points beyond the range (his smaller buffer); retest = a NIFTY print back within 5 points of the level; entry when a print reaches 15 points beyond it; stop 5 points inside; target 40 points past the entry (1:2 on 20); a print 5 points inside before the entry voids it. Entries until 15:00.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "filter",
+    "label": "Filters left out",
+    "tag": "A",
+    "text": "His VWAP, range-width and previous-day filters have no thresholds (and the index has no volume for a VWAP), so none is applied.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "strike",
+    "label": "Contract",
+    "tag": "A",
+    "text": "The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "around the broken level",
+    "at": {
+     "v": "vgb-ygb6isM",
+     "t": "00:11:43"
+    },
+    "why": "how close the retest must come is not given",
+    "coded": "within 5 points of the level"
+   }
+  ],
+  "duplicateCheck": "no retest-of-the-opening-range book trades on the desk (IM-02 enters on the breakout itself)",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 30,
+   "trades": 30,
+   "cuts": 245,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 30,
+   "wins": 17,
+   "win_rate": 56.7,
+   "net": 62388.03,
+   "return_pct": 6.239,
+   "profit_factor": 1.42,
+   "max_dd_pct": 6.01,
+   "days_traded": 23,
+   "green_days": 13,
+   "curve": [
+    [
+     "2026-10-05",
+     998979.21
+    ],
+    [
+     "2026-10-07",
+     997135.41
+    ],
+    [
+     "2026-10-08",
+     989202.37
+    ],
+    [
+     "2026-10-15",
+     1000375.34
+    ],
+    [
+     "2026-10-19",
+     1015681.4
+    ],
+    [
+     "2026-10-22",
+     1013429.6
+    ],
+    [
+     "2026-10-27",
+     990715.93
+    ],
+    [
+     "2026-10-28",
+     992787.77
+    ],
+    [
+     "2026-10-29",
+     1005566.47
+    ],
+    [
+     "2026-10-30",
+     1011569.72
+    ],
+    [
+     "2026-11-02",
+     1048218.9
+    ],
+    [
+     "2026-11-03",
+     1066805.09
+    ],
+    [
+     "2026-11-05",
+     1068387.48
+    ],
+    [
+     "2026-11-09",
+     1039435.1
+    ],
+    [
+     "2026-11-11",
+     1039510.21
+    ],
+    [
+     "2026-11-12",
+     1029381.73
+    ],
+    [
+     "2026-11-13",
+     1017207.69
+    ],
+    [
+     "2026-11-16",
+     1004210.48
+    ],
+    [
+     "2026-11-17",
+     1022587.93
+    ],
+    [
+     "2026-11-20",
+     1025570.22
+    ],
+    [
+     "2026-11-25",
+     1021327.96
+    ],
+    [
+     "2026-11-26",
+     1036690.63
+    ],
+    [
+     "2026-11-30",
+     1062388.03
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "PRB-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "3-minute opening scalp: the smaller body of the first two 3-minute candles, a candle breaking it buys the call or put, stop on a body closed beyond the other side, out by 9:30, once a day",
+  "full": "3-minute opening scalp: the smaller body of the first two 3-minute candles, a candle breaking it buys the call or put, stop on a body closed beyond the other side, out by 9:30, once a day",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Nifty Trading by Prabhat Sir",
+  "market": "NIFTY options",
+  "video": "sGLJUZaHdCg",
+  "title": "Scalping Strategy | 3 Minute Option Buying Strategy | Master Scalping for Intraday | Nifty Sensex",
+  "uploaded": "2026-02-15",
+  "minutes": 25,
+  "summary": "Prabhat Sir scalps the opening volatility on the 3-minute chart: wait for the first two candles (to 9:21), take the one with the smaller body (open to close, not high to low) and mark its body's top and bottom. A green candle breaking above the top buys a call, a red one breaking below the bottom a put; the stop is a candle whose whole body closes beyond the other line; the position is cut by 9:30, and the setup is used once a day.",
+  "timeframes": [
+   "3m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Chart",
+    "tag": "E",
+    "text": "The 3-minute chart (NIFTY or Sensex).",
+    "quote": "3 minat kaa taaim chaart hamako yahaan pe lagaanaa hai",
+    "times": [
+     {
+      "v": "sGLJUZaHdCg",
+      "t": "00:03:06"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Wait",
+    "tag": "E",
+    "text": "Nothing until 9:21 (the first two 3-minute candles).",
+    "quote": "9:21 tak hamen kuchh naheen karanaa",
+    "times": [
+     {
+      "v": "sGLJUZaHdCg",
+      "t": "00:03:43"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Body",
+    "tag": "E",
+    "text": "The smaller candle is judged by its body (open and close), not its high and low.",
+    "quote": "ham isako haaee lo ke besis pe kaam naheen karenge. ham isako bodee saaij pe kaam karenge",
+    "times": [
+     {
+      "v": "sGLJUZaHdCg",
+      "t": "00:05:40"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Calls",
+    "tag": "E",
+    "text": "A green candle breaking the top line: the up side.",
+    "quote": "agar green kaindal se brekaaaut kiyaa to ham apasaaid ke lie maarket ko chek aaut karenge",
+    "times": [
+     {
+      "v": "sGLJUZaHdCg",
+      "t": "00:09:27"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Puts",
+    "tag": "E",
+    "text": "A red candle breaking the bottom line within its 3 minutes: the down side.",
+    "quote": "ek red kaindal ke saath men aise 3 minat men brekau kiyaa to ham daaun saaid ke lie maarket ko dekhenge",
+    "times": [
+     {
+      "v": "sGLJUZaHdCg",
+      "t": "00:09:39"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop only when a whole body closes beyond the other line.",
+    "quote": "jab pooraa tarah se bodee yahaan pe aise karake kloj hogaa tab jaakar ke ham apanaa esael denge",
+    "times": [
+     {
+      "v": "sGLJUZaHdCg",
+      "t": "00:10:36"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Once a day",
+    "tag": "E",
+    "text": "Used once a day.",
+    "quote": "is stretajee ko ham din bhar men ek baar",
+    "times": [
+     {
+      "v": "sGLJUZaHdCg",
+      "t": "00:11:32"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "9:30",
+    "tag": "E",
+    "text": "Positions cut by 9:30.",
+    "quote": "9:30 tak apanaa pojeeshan ko kaat denaa hai",
+    "times": [
+     {
+      "v": "sGLJUZaHdCg",
+      "t": "00:18:29"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "A closed 3-minute candle of that colour closing beyond the line (the 9:21 or 9:24 candle; a later close leaves no time before 9:30); a tie in body size takes the later candle.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "strike",
+    "label": "Contract",
+    "tag": "A",
+    "text": "The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST. Out at the 9:30 snapshot.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "breaking with a green candle",
+    "at": {
+     "v": "sGLJUZaHdCg",
+     "t": "00:09:27"
+    },
+    "why": "whether the break counts intrabar or on the close is not said",
+    "coded": "the 3-minute close"
+   }
+  ],
+  "duplicateCheck": "no first-candles body-breakout book trades on the desk",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 33,
+   "trades": 33,
+   "cuts": 245,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 33,
+   "wins": 12,
+   "win_rate": 36.4,
+   "net": -112820.63,
+   "return_pct": -11.282,
+   "profit_factor": 0.32,
+   "max_dd_pct": 11.28,
+   "days_traded": 33,
+   "green_days": 12,
+   "curve": [
+    [
+     "2026-10-05",
+     990945.31
+    ],
+    [
+     "2026-10-06",
+     995559.87
+    ],
+    [
+     "2026-10-07",
+     988888.35
+    ],
+    [
+     "2026-10-08",
+     997462.41
+    ],
+    [
+     "2026-10-09",
+     980406.66
+    ],
+    [
+     "2026-10-12",
+     978995.73
+    ],
+    [
+     "2026-10-13",
+     984343.6
+    ],
+    [
+     "2026-10-14",
+     966986.67
+    ],
+    [
+     "2026-10-15",
+     957001.71
+    ],
+    [
+     "2026-10-19",
+     959284.32
+    ],
+    [
+     "2026-10-21",
+     959017.58
+    ],
+    [
+     "2026-10-22",
+     949742.96
+    ],
+    [
+     "2026-10-26",
+     940949.66
+    ],
+    [
+     "2026-10-27",
+     951672.32
+    ],
+    [
+     "2026-10-28",
+     956716.94
+    ],
+    [
+     "2026-10-29",
+     946460.99
+    ],
+    [
+     "2026-10-30",
+     941184.46
+    ],
+    [
+     "2026-11-02",
+     929946.73
+    ],
+    [
+     "2026-11-03",
+     929784.71
+    ],
+    [
+     "2026-11-04",
+     935453.29
+    ],
+    [
+     "2026-11-05",
+     933983.98
+    ],
+    [
+     "2026-11-09",
+     926760.93
+    ],
+    [
+     "2026-11-11",
+     927053.75
+    ],
+    [
+     "2026-11-12",
+     925623.79
+    ],
+    [
+     "2026-11-16",
+     923076.04
+    ],
+    [
+     "2026-11-17",
+     930448.53
+    ],
+    [
+     "2026-11-18",
+     930473.41
+    ],
+    [
+     "2026-11-19",
+     932170.81
+    ],
+    [
+     "2026-11-20",
+     916341.41
+    ],
+    [
+     "2026-11-25",
+     909771.8
+    ],
+    [
+     "2026-11-26",
+     905489.76
+    ],
+    [
+     "2026-11-27",
+     906314.62
+    ],
+    [
+     "2026-11-30",
+     887179.37
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "ATN-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "Supertrend crossover candle on 5 minutes: its high broken buys the ATM call (low: the put), a 20-point premium stop, out on a close back across, one entry a day",
+  "full": "Supertrend crossover candle on 5 minutes: its high broken buys the ATM call (low: the put), a 20-point premium stop, out on a close back across the Supertrend, one entry a day",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "AlgoTRONN",
+  "market": "NIFTY options",
+  "video": "9BshTch15QE",
+  "title": "Nifty Supertrend Option Buying Strategy on Tradetron",
+  "uploaded": "2022-11-06",
+  "minutes": 28,
+  "summary": "AlgoTRONN builds a Tradetron strategy on NIFTY 50's 5-minute chart: the ATM strike from the spot rounded to 50; when the close crosses the Supertrend, the crossover candle is marked and the trade enters only when the price breaks that candle's high (a call; the low for a put). The option is closed 20 points below its entry price, or when the close crosses back to the other side of the Supertrend; one entry a day. The Supertrend's numbers are on screen only.",
+  "timeframes": [
+   "5m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "strike",
+    "label": "Strike",
+    "tag": "E",
+    "text": "NIFTY spot rounded to the nearest 50: the ATM strike.",
+    "quote": "niftee spot kaa vailyoo milegaa usako ham log nerest 50 malteepal men raaund oph karenge",
+    "times": [
+     {
+      "v": "9BshTch15QE",
+      "t": "00:03:47"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Chart",
+    "tag": "E",
+    "text": "A 5-minute time frame on NIFTY 50.",
+    "quote": "5 minat kaa taaim phrem chaahie",
+    "times": [
+     {
+      "v": "9BshTch15QE",
+      "t": "00:18:20"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "Once the price goes above the crossover candle's high, the entry is taken.",
+    "quote": "kros aur kaindal ke haaee ke oopar chalaa gayaa turant tab ham log yahaan par entree karenge",
+    "times": [
+     {
+      "v": "9BshTch15QE",
+      "t": "00:19:23"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "Out when the option is 20 points below its entry.",
+    "quote": "ham log 20 points neeche khare hain to ham log egjit karenge",
+    "times": [
+     {
+      "v": "9BshTch15QE",
+      "t": "00:22:29"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "One entry",
+    "tag": "E",
+    "text": "Only one entry.",
+    "quote": "hamako sirph ek hee entree lenaa hai",
+    "times": [
+     {
+      "v": "9BshTch15QE",
+      "t": "00:24:40"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Supertrend",
+    "tag": "A",
+    "text": "Supertrend (10, 3) on NIFTY's 5-minute candles from the recorder's prints with three earlier sessions of history (his settings are on screen only); a closed candle on which the direction flips is the crossover candle.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Out after a closed 5-minute candle with the Supertrend flipped back; a crossover candle not broken before that is dropped; the 20-point stop is placed from the actual fill. The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the Supertrend settings",
+    "at": {
+     "v": "9BshTch15QE",
+     "t": "00:18:20"
+    },
+    "why": "shown on screen, not spoken",
+    "coded": "(10, 3)"
+   }
+  ],
+  "duplicateCheck": "DDN-01 uses the Supertrend on the option's own chart with three other indicators; no NIFTY-chart Supertrend-crossover book trades on the desk",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 33,
+   "trades": 33,
+   "cuts": 245,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 33,
+   "wins": 8,
+   "win_rate": 24.2,
+   "net": -132505.49,
+   "return_pct": -13.251,
+   "profit_factor": 0.5,
+   "max_dd_pct": 17.69,
+   "days_traded": 33,
+   "green_days": 8,
+   "curve": [
+    [
+     "2026-10-07",
+     989831.77
+    ],
+    [
+     "2026-10-09",
+     1002868.67
+    ],
+    [
+     "2026-10-12",
+     1053903.65
+    ],
+    [
+     "2026-10-13",
+     1042853.22
+    ],
+    [
+     "2026-10-14",
+     1030702.41
+    ],
+    [
+     "2026-10-15",
+     1037490.73
+    ],
+    [
+     "2026-10-16",
+     1026862.24
+    ],
+    [
+     "2026-10-19",
+     1012177.16
+    ],
+    [
+     "2026-10-21",
+     1001136.35
+    ],
+    [
+     "2026-10-22",
+     989924.22
+    ],
+    [
+     "2026-10-23",
+     1013966.2
+    ],
+    [
+     "2026-10-26",
+     1004146.83
+    ],
+    [
+     "2026-10-27",
+     993706.85
+    ],
+    [
+     "2026-10-28",
+     981809.11
+    ],
+    [
+     "2026-10-29",
+     991613.63
+    ],
+    [
+     "2026-10-30",
+     981028.01
+    ],
+    [
+     "2026-11-02",
+     979896.03
+    ],
+    [
+     "2026-11-03",
+     970040.55
+    ],
+    [
+     "2026-11-04",
+     956441.7
+    ],
+    [
+     "2026-11-06",
+     965975.8
+    ],
+    [
+     "2026-11-09",
+     955652.87
+    ],
+    [
+     "2026-11-11",
+     967309.46
+    ],
+    [
+     "2026-11-12",
+     963216.81
+    ],
+    [
+     "2026-11-13",
+     951211.5
+    ],
+    [
+     "2026-11-16",
+     941102.6
+    ],
+    [
+     "2026-11-17",
+     930967.12
+    ],
+    [
+     "2026-11-19",
+     920356.68
+    ],
+    [
+     "2026-11-20",
+     908453.83
+    ],
+    [
+     "2026-11-23",
+     912610.41
+    ],
+    [
+     "2026-11-25",
+     901700.92
+    ],
+    [
+     "2026-11-26",
+     889335.01
+    ],
+    [
+     "2026-11-27",
+     877520.19
+    ],
+    [
+     "2026-11-30",
+     867494.51
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "MKR-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "Previous two days' highs and lows: a 5-minute candle closing across one, its high (low) broken by 5 points enters, stop at its other end, 50 points then the rest at cost",
+  "full": "Previous two days' highs and lows: a 5-minute candle closing across one, its high (low) broken by 5 points enters, stop at its other end, half at 50 points, the rest at cost",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "MarketubeRR",
+  "market": "NIFTY options",
+  "video": "Vn1flQ9rAss",
+  "title": "Easy 40-50 Points Daily With This Simple Nifty Intraday Trading Strategy",
+  "uploaded": "2022-10-23",
+  "minutes": 14,
+  "summary": "MarketubeRR marks only four levels each evening: the previous day's and the day before's highs and lows. On NIFTY's 5-minute chart a candle that closes across one of them is traded on the break of its low (short) or high (long) with a 5-point buffer, the stop just beyond its other end; take at least 40-50 points, then move the stop to cost so the trade cannot lose. More than one trade a day can come.",
+  "timeframes": [
+   "5m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Chart",
+    "tag": "E",
+    "text": "NIFTY's 5-minute chart.",
+    "quote": "5 minat kaa chaart rahegaa niftee kaa chaart",
+    "times": [
+     {
+      "v": "Vn1flQ9rAss",
+      "t": "00:01:42"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Levels",
+    "tag": "E",
+    "text": "The previous two days' data (their highs and lows).",
+    "quote": "aapako pichhale do din kaa daataa chaahie",
+    "times": [
+     {
+      "v": "Vn1flQ9rAss",
+      "t": "00:02:30"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "Whenever a 5-minute candle forms across these levels, trade below its low (above its high).",
+    "quote": "jab bhee is levals ke oopar neeche hamen 5 minat ke kaindal hotee dikhegee",
+    "times": [
+     {
+      "v": "Vn1flQ9rAss",
+      "t": "00:03:35"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Buffer",
+    "tag": "E",
+    "text": "5 points beyond the candle.",
+    "quote": "isee kaindal se 5 point",
+    "times": [
+     {
+      "v": "Vn1flQ9rAss",
+      "t": "00:04:32"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "Take 50 points at least.",
+    "quote": "50 point minimam lene",
+    "times": [
+     {
+      "v": "Vn1flQ9rAss",
+      "t": "00:04:44"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Cost",
+    "tag": "E",
+    "text": "After that the stop to cost: no loss after that.",
+    "quote": "usake baad aap los naheen doge",
+    "times": [
+     {
+      "v": "Vn1flQ9rAss",
+      "t": "00:04:44"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Cross",
+    "tag": "A",
+    "text": "A closed 5-minute candle that opens on one side of a level and closes on the other; the break must come within the next candle; stop 4 points beyond the candle's other end (his 17,614 -> 17,618 example); one position at a time; entries until 15:00.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Half is booked once NIFTY is 50 points the trade's way; the rest's stop then sits at the entry and it runs to the session's end. The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "50 point minimum, then cost",
+    "at": {
+     "v": "Vn1flQ9rAss",
+     "t": "00:04:44"
+    },
+    "why": "whether all or part is booked at 50 is not said",
+    "coded": "half at 50 points, the rest at cost"
+   }
+  ],
+  "duplicateCheck": "no previous-days high/low book trades on the desk",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 39,
+   "trades": 39,
+   "cuts": 245,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 39,
+   "wins": 20,
+   "win_rate": 51.3,
+   "net": 27312.87,
+   "return_pct": 2.731,
+   "profit_factor": 1.14,
+   "max_dd_pct": 7.63,
+   "days_traded": 22,
+   "green_days": 12,
+   "curve": [
+    [
+     "2026-10-07",
+     984139.23
+    ],
+    [
+     "2026-10-12",
+     1009045.06
+    ],
+    [
+     "2026-10-13",
+     1035382.49
+    ],
+    [
+     "2026-10-14",
+     1018786.69
+    ],
+    [
+     "2026-10-15",
+     1045690.45
+    ],
+    [
+     "2026-10-16",
+     1057532.08
+    ],
+    [
+     "2026-10-19",
+     1039063.55
+    ],
+    [
+     "2026-10-22",
+     996247.27
+    ],
+    [
+     "2026-10-23",
+     1004643.95
+    ],
+    [
+     "2026-10-26",
+     1001585.32
+    ],
+    [
+     "2026-10-27",
+     978702.74
+    ],
+    [
+     "2026-10-28",
+     976872.72
+    ],
+    [
+     "2026-10-29",
+     998521.86
+    ],
+    [
+     "2026-10-30",
+     987937.22
+    ],
+    [
+     "2026-11-04",
+     987650.8
+    ],
+    [
+     "2026-11-06",
+     996021.28
+    ],
+    [
+     "2026-11-09",
+     996131.59
+    ],
+    [
+     "2026-11-13",
+     985314.42
+    ],
+    [
+     "2026-11-16",
+     1001449.76
+    ],
+    [
+     "2026-11-17",
+     1010792.08
+    ],
+    [
+     "2026-11-27",
+     1016536.81
+    ],
+    [
+     "2026-11-30",
+     1027312.87
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "ABX-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "Supertrend side, RSI crossing 50 and ADX above 20 on 5 minutes: the trigger candle's high broken buys, stop below it, 1:2, break-even at 1:1",
+  "full": "Supertrend side, RSI crossing 50 and ADX above 20 on 5 minutes: the trigger candle's high broken buys, stop below it, 1:2, break-even at 1:1",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "AbhishekXTrades",
+  "market": "NIFTY options",
+  "video": "MEO2rZQkczM",
+  "title": "Stop Losing in Intraday Trading | Try this Secret Setup #OptionBuying",
+  "uploaded": "2026-11-26",
+  "minutes": 20,
+  "summary": "AbhishekXTrades reads three doors on NIFTY's own 5-minute chart, never the option's: the Supertrend gives the side, RSI crossing its 50 line the momentum, ADX above 20 the strength. When all three agree the candle is the trigger: its high broken buys a call (its low a put), the stop is the trigger candle's other end, the target 1:2, and at 1:1 the stop moves to break-even.",
+  "timeframes": [
+   "5m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Chart",
+    "tag": "E",
+    "text": "The 5-minute time frame.",
+    "quote": "vo hotaa hai 5 minat kaa taaim phrem",
+    "times": [
+     {
+      "v": "MEO2rZQkczM",
+      "t": "00:02:14"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Index chart",
+    "tag": "E",
+    "text": "All the analysis and indicators on NIFTY's chart, not the option's.",
+    "quote": "aapako niphtee ke chaart par ye enaalisis aur yah indiketars lagaane hain",
+    "times": [
+     {
+      "v": "MEO2rZQkczM",
+      "t": "00:03:25"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Trend",
+    "tag": "E",
+    "text": "Supertrend up: the first condition for a buy.",
+    "quote": "socho supar trend oopar kee taraph hai. yah pahalee kandeeshan hai ki ham baay karenge",
+    "times": [
+     {
+      "v": "MEO2rZQkczM",
+      "t": "00:06:17"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Momentum and strength",
+    "tag": "E",
+    "text": "RSI crosses above 50 and ADX is above 20: the trigger candle.",
+    "quote": "50 ke oopar aaraesaaaee kros kar gayaa aur edeeeks 20 ke oopar hai",
+    "times": [
+     {
+      "v": "MEO2rZQkczM",
+      "t": "00:10:33"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The target is 1:2.",
+    "quote": "taaraget aapakaa ho jaaegaa 1:2",
+    "times": [
+     {
+      "v": "MEO2rZQkczM",
+      "t": "00:11:19"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Break-even",
+    "tag": "E",
+    "text": "Once the trade reaches 1:1, the stop moves to break-even.",
+    "quote": "jabhee bhee tred 1:1 jaae, to aapako brek ivan pe apanaa risk shipht kar denaa hai",
+    "times": [
+     {
+      "v": "MEO2rZQkczM",
+      "t": "00:11:19"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Indicators",
+    "tag": "A",
+    "text": "Supertrend (10, 3), RSI 14 and ADX 14 on NIFTY's 5-minute candles with three earlier sessions of history; RSI crossing 50 on the trigger candle's close.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "The trigger candle's high (low) broken by a NIFTY print within the next candle; stop at its other end; one position at a time; entries until 15:00. The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the Supertrend settings",
+    "at": {
+     "v": "MEO2rZQkczM",
+     "t": "00:06:17"
+    },
+    "why": "not spoken",
+    "coded": "(10, 3)"
+   }
+  ],
+  "duplicateCheck": "no Supertrend + RSI 50 + ADX book trades on the desk",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 39,
+   "trades": 39,
+   "cuts": 245,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 39,
+   "wins": 19,
+   "win_rate": 48.7,
+   "net": 19676.39,
+   "return_pct": 1.968,
+   "profit_factor": 1.08,
+   "max_dd_pct": 7.46,
+   "days_traded": 26,
+   "green_days": 12,
+   "curve": [
+    [
+     "2026-10-07",
+     990936.27
+    ],
+    [
+     "2026-10-09",
+     972328.96
+    ],
+    [
+     "2026-10-12",
+     992924.18
+    ],
+    [
+     "2026-10-13",
+     976565.0
+    ],
+    [
+     "2026-10-16",
+     958270.66
+    ],
+    [
+     "2026-10-19",
+     954074.92
+    ],
+    [
+     "2026-10-21",
+     937268.46
+    ],
+    [
+     "2026-10-22",
+     925419.44
+    ],
+    [
+     "2026-10-23",
+     943663.17
+    ],
+    [
+     "2026-10-27",
+     949768.45
+    ],
+    [
+     "2026-10-28",
+     957774.66
+    ],
+    [
+     "2026-10-30",
+     943633.34
+    ],
+    [
+     "2026-11-02",
+     971814.72
+    ],
+    [
+     "2026-11-03",
+     959135.04
+    ],
+    [
+     "2026-11-04",
+     971755.16
+    ],
+    [
+     "2026-11-06",
+     983308.36
+    ],
+    [
+     "2026-11-09",
+     993085.55
+    ],
+    [
+     "2026-11-11",
+     1020104.07
+    ],
+    [
+     "2026-11-13",
+     992497.75
+    ],
+    [
+     "2026-11-16",
+     975593.7
+    ],
+    [
+     "2026-11-17",
+     956977.21
+    ],
+    [
+     "2026-11-23",
+     946934.88
+    ],
+    [
+     "2026-11-25",
+     967100.09
+    ],
+    [
+     "2026-11-26",
+     959016.87
+    ],
+    [
+     "2026-11-27",
+     999371.28
+    ],
+    [
+     "2026-11-30",
+     1019676.39
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "HMA-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "Bollinger (50, 2) touch with RSI above 60 (below 40), MACD and widening bands on 5 minutes, 9:20-13:00; first profit at 30-40 points, all out at 70-80, else on the 5/15 EMA cross",
+  "full": "Bollinger (50, 2) touch with RSI above 60 (below 40), MACD and widening bands on 5 minutes, 9:20-13:00; half at 35 points, the rest at 75, out on the 5/15 EMA cross",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Himanshu Arora",
+  "market": "NIFTY options",
+  "video": "SbO3Dc6ckhw",
+  "title": "Scalping Nifty Using RSI, MACD, & Bollinger Bands | Himanshu Arora",
+  "uploaded": "2026-01-02",
+  "minutes": 14,
+  "summary": "Himanshu Arora's NIFTY scalping momentum: on the 5-minute chart, price going above the upper Bollinger band (50, 2 - a touch is enough, no close needed), RSI 14 above 60, MACD confirming and the bands opening up; the trade is taken on that candle's close (puts: the lower band, RSI below 40). Trades from 9:20, no new ones after 13:00; the first profit is booked at 30-40 points and the rest trailed, everything out at 70-80 points, or earlier when the 5 EMA falls under the 15 EMA.",
+  "timeframes": [
+   "5m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Chart",
+    "tag": "E",
+    "text": "NIFTY's 5-minute chart.",
+    "quote": "niphtee kaa 5 minats chaart opan kar leejie",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:02:38"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "From 9:20",
+    "tag": "E",
+    "text": "Trading starts after 9:20.",
+    "quote": "ham 9:20 ke baad se hee treding karanaa staart kar denge",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:02:57"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Until 13:00",
+    "tag": "E",
+    "text": "No new trade after 13:00.",
+    "quote": "1:00 baje ke baad koee bhee nayaa tred inishiet naheen karenge",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:02:57"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Bollinger",
+    "tag": "E",
+    "text": "The Bollinger band at 50, 2.",
+    "quote": "isako 50 2 kar doongaa",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:04:35"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "RSI",
+    "tag": "E",
+    "text": "RSI above its 60 line (below 40 for puts).",
+    "quote": "60 kee jo apar laain hai usase oopar jaaenge",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:05:44"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Touch",
+    "tag": "E",
+    "text": "Price only has to go above the band, not close above it.",
+    "quote": "mainne yah naheen bolaa ki kloj honge. sirph jaaenge yah bhee kaaphee hai",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:06:02"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "The trade on that candle's close.",
+    "quote": "us kaindal ke kloj ke oopar tred lenaa hai",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:12:30"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "First profit",
+    "tag": "E",
+    "text": "First profit at about 30-40 points.",
+    "quote": "30 35 40 points pe pahalaa prophit buk karanaa hai",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:12:36"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "All out",
+    "tag": "E",
+    "text": "At 70-80 points the whole profit is booked.",
+    "quote": "70-80 points aaenge to pooraa prophit buk kar lenaa hai",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:12:39"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "EMA exit",
+    "tag": "E",
+    "text": "Otherwise out when the 5 EMA goes below the 15.",
+    "quote": "5 eeem men 15 ke neeche jaaegee to vahaan par aapane egjit kar denaa hai",
+    "times": [
+     {
+      "v": "SbO3Dc6ckhw",
+      "t": "00:12:39"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Conditions",
+    "tag": "A",
+    "text": "MACD (12, 26, 9) line above zero for calls, below for puts; bands widening = the band's width larger than on the previous candle; a setup counts on the first candle all conditions agree; one position at a time.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Half at +35 points (his first booking), the rest at +75 points; the stop then at the entry (his trail); both out after a closed 5-minute candle with the 5 EMA crossed through the 15 EMA. The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "MACD in bullish territory",
+    "at": {
+     "v": "SbO3Dc6ckhw",
+     "t": "00:06:02"
+    },
+    "why": "the MACD settings and condition are not exact",
+    "coded": "MACD (12, 26, 9) above zero"
+   }
+  ],
+  "duplicateCheck": "the 11-channel and 20-channel studies hold Bollinger and RSI strategies on other markets; no Bollinger-50 momentum book trades on NIFTY options",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 31,
+   "trades": 31,
+   "cuts": 245,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 31,
+   "wins": 24,
+   "win_rate": 77.4,
+   "net": 133218.63,
+   "return_pct": 13.322,
+   "profit_factor": 1.59,
+   "max_dd_pct": 8.2,
+   "days_traded": 26,
+   "green_days": 20,
+   "curve": [
+    [
+     "2026-10-06",
+     1004947.16
+    ],
+    [
+     "2026-10-07",
+     989303.36
+    ],
+    [
+     "2026-10-08",
+     1030943.8
+    ],
+    [
+     "2026-10-09",
+     1050347.22
+    ],
+    [
+     "2026-10-12",
+     1071013.77
+    ],
+    [
+     "2026-10-13",
+     1084315.21
+    ],
+    [
+     "2026-10-14",
+     1105401.34
+    ],
+    [
+     "2026-10-15",
+     1133659.86
+    ],
+    [
+     "2026-10-16",
+     1154580.44
+    ],
+    [
+     "2026-10-19",
+     1137726.8
+    ],
+    [
+     "2026-10-21",
+     1141419.08
+    ],
+    [
+     "2026-10-22",
+     1087830.39
+    ],
+    [
+     "2026-10-23",
+     1104164.46
+    ],
+    [
+     "2026-10-26",
+     1115981.47
+    ],
+    [
+     "2026-10-27",
+     1070677.58
+    ],
+    [
+     "2026-10-28",
+     1073714.85
+    ],
+    [
+     "2026-10-29",
+     1099196.31
+    ],
+    [
+     "2026-10-30",
+     1124774.88
+    ],
+    [
+     "2026-11-06",
+     1130986.03
+    ],
+    [
+     "2026-11-09",
+     1104577.88
+    ],
+    [
+     "2026-11-13",
+     1059890.66
+    ],
+    [
+     "2026-11-17",
+     1076596.44
+    ],
+    [
+     "2026-11-20",
+     1106655.07
+    ],
+    [
+     "2026-11-26",
+     1122866.59
+    ],
+    [
+     "2026-11-27",
+     1125990.77
+    ],
+    [
+     "2026-11-30",
+     1133218.63
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "STS-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "Supertrend on 3 minutes, calls only: a close above it buys the ATM call, out when it turns red",
+  "full": "Supertrend on 3 minutes, calls only: a close above it buys the ATM call, out when it turns red",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Strategic Stocks",
+  "market": "NIFTY options",
+  "video": "_IiquET-V5o",
+  "title": "Ultra Low Capital Options Buying Supertrend Strategy Backtest",
+  "uploaded": "2024-02-03",
+  "minutes": 10,
+  "summary": "A low-capital call-buying system Strategic Stocks backtests on the NIFTY futures chart: on 3-minute candles, when the close is above the Supertrend a call is bought, and the trade is closed when the Supertrend turns red. Calls only; the Supertrend's numbers are on screen only.",
+  "timeframes": [
+   "3m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Chart",
+    "tag": "E",
+    "text": "The NIFTY futures chart.",
+    "quote": "niphtee phyoochar kaa chaart ham selekt kar lete hain",
+    "times": [
+     {
+      "v": "_IiquET-V5o",
+      "t": "00:02:17"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The 3-minute time frame.",
+    "quote": "3 minats ke taaim phrem men",
+    "times": [
+     {
+      "v": "_IiquET-V5o",
+      "t": "00:03:43"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Out when the Supertrend turns red.",
+    "quote": "supar trend jab red hotaa hai tab ham egjit kar jaaenge",
+    "times": [
+     {
+      "v": "_IiquET-V5o",
+      "t": "00:03:36"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Supertrend",
+    "tag": "A",
+    "text": "Supertrend (10, 3) on NIFTY's 3-minute candles from the recorder's index prints (no futures prices are recorded; the index stands in for the future) with two earlier sessions of history.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "A",
+    "text": "A closed 3-minute candle on which the Supertrend turns green (the close goes above it) buys; out after the first closed candle with it red; entries until 15:00. The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the Supertrend settings",
+    "at": {
+     "v": "_IiquET-V5o",
+     "t": "00:02:17"
+    },
+    "why": "shown on screen only",
+    "coded": "(10, 3)"
+   }
+  ],
+  "duplicateCheck": "ATN-01 waits for the crossover candle's high to break on 5 minutes; this one buys the flip itself on 3 minutes, calls only",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 82,
+   "trades": 82,
+   "cuts": 245,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 82,
+   "wins": 38,
+   "win_rate": 46.3,
+   "net": 327077.49,
+   "return_pct": 32.708,
+   "profit_factor": 1.99,
+   "max_dd_pct": 6.75,
+   "days_traded": 36,
+   "green_days": 20,
+   "curve": [
+    [
+     "2026-10-06",
+     987193.34
+    ],
+    [
+     "2026-10-07",
+     976589.52
+    ],
+    [
+     "2026-10-08",
+     968311.0
+    ],
+    [
+     "2026-10-09",
+     980033.49
+    ],
+    [
+     "2026-10-12",
+     959858.03
+    ],
+    [
+     "2026-10-13",
+     1027924.49
+    ],
+    [
+     "2026-10-14",
+     1003276.5
+    ],
+    [
+     "2026-10-15",
+     1021398.95
+    ],
+    [
+     "2026-10-16",
+     1015370.59
+    ],
+    [
+     "2026-10-19",
+     999160.72
+    ],
+    [
+     "2026-10-21",
+     992477.61
+    ],
+    [
+     "2026-10-22",
+     976874.89
+    ],
+    [
+     "2026-10-23",
+     973371.7
+    ],
+    [
+     "2026-10-26",
+     977195.68
+    ],
+    [
+     "2026-10-27",
+     958581.98
+    ],
+    [
+     "2026-10-28",
+     964327.87
+    ],
+    [
+     "2026-10-29",
+     1011197.35
+    ],
+    [
+     "2026-10-30",
+     1029335.05
+    ],
+    [
+     "2026-11-02",
+     1032569.43
+    ],
+    [
+     "2026-11-03",
+     1031891.26
+    ],
+    [
+     "2026-11-04",
+     1045583.57
+    ],
+    [
+     "2026-11-05",
+     1087179.83
+    ],
+    [
+     "2026-11-06",
+     1171126.48
+    ],
+    [
+     "2026-11-09",
+     1175401.46
+    ],
+    [
+     "2026-11-11",
+     1169098.8
+    ],
+    [
+     "2026-11-12",
+     1158968.74
+    ],
+    [
+     "2026-11-13",
+     1165629.72
+    ],
+    [
+     "2026-11-16",
+     1172968.07
+    ],
+    [
+     "2026-11-17",
+     1175197.14
+    ],
+    [
+     "2026-11-18",
+     1170142.16
+    ],
+    [
+     "2026-11-19",
+     1207562.5
+    ],
+    [
+     "2026-11-20",
+     1284228.17
+    ],
+    [
+     "2026-11-25",
+     1305078.33
+    ],
+    [
+     "2026-11-26",
+     1309964.06
+    ],
+    [
+     "2026-11-27",
+     1290213.73
+    ],
+    [
+     "2026-11-30",
+     1327077.49
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "VJI-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "5 and 20 EMA cross on 3 minutes: the cross with a candle closing beyond the 20 EMA enters, stop at that candle's low (high), target 1:1, the first 5 minutes skipped",
+  "full": "5 and 20 EMA cross on 3 minutes: the cross with a candle closing beyond the 20 EMA buys the ATM call (put below), stop at that candle's low (high), target 1:1, the first 5 minutes skipped",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "VJINVESTMENT",
+  "market": "NIFTY options",
+  "video": "ejQiprVeitI",
+  "title": "3-Min  Scalping Strategy | Moving Average Crossover | NIFTY यह 3 मिनट स्कैल्पिंग तकनीक अपनाओ",
+  "uploaded": "2025-11-11",
+  "minutes": 16,
+  "summary": "VJINVESTMENT's 3-minute NIFTY scalp: two EMAs, 5 and 20; price above the 20 EMA means the trend is up and only buys are taken. When the 5 crosses the 20 and a candle closes above the 20 EMA the trade enters, with the stop at that candle's low and a 1:1 target (1:2 when the move is fast). The first 5-minute candle of the day is noise and is skipped.",
+  "timeframes": [
+   "3m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Two EMAs",
+    "tag": "E",
+    "text": "Two EMAs: one 20, one 5.",
+    "quote": "ek hai 20 vaalaa aur ek hai phaaiv",
+    "times": [
+     {
+      "v": "ejQiprVeitI",
+      "t": "00:04:29"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Trend",
+    "tag": "E",
+    "text": "Price above the 20 EMA: the trend is up (buys only).",
+    "quote": "20 mooving eeemae ke oopar oopar praais hai isakaa matalab hai ki trend jo hai vo pojitiv hai",
+    "times": [
+     {
+      "v": "ejQiprVeitI",
+      "t": "00:05:01"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry",
+    "tag": "E",
+    "text": "The averages cross and a candle closes above the 20 EMA: the entry.",
+    "quote": "ek kaindal jo hai vo 20 mooving evarej ke oopar kloj bhee ho rahee hai",
+    "times": [
+     {
+      "v": "ejQiprVeitI",
+      "t": "00:06:24"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop at this candle's low.",
+    "quote": "is kaindal ke lo pe aapakaa banegaa es",
+    "times": [
+     {
+      "v": "ejQiprVeitI",
+      "t": "00:06:35"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "Target 1:1, or 1:2 when the move is fast.",
+    "quote": "taaraget rahegaa 1:1 kaa yaa agar moovament phaast hai to 1:2 kaa",
+    "times": [
+     {
+      "v": "ejQiprVeitI",
+      "t": "00:06:51"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Skip the open",
+    "tag": "E",
+    "text": "The first 5-minute candle is avoided.",
+    "quote": "ek 5 minat kaa kaindal aapako jo hai vo avoid karanaa hai",
+    "times": [
+     {
+      "v": "ejQiprVeitI",
+      "t": "00:10:26"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Chart",
+    "tag": "A",
+    "text": "NIFTY's 3-minute candles from the recorder's prints with two earlier sessions of EMA history; the cross and the close on the same candle; the 9:15 and 9:18 candles skipped; one position at a time; entries until 15:00.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Stop at the candle's low (high for puts), target 1:1 (his 'fast move' 1:2 is a judgement and is left out). The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "if the move is fast",
+    "at": {
+     "v": "ejQiprVeitI",
+     "t": "00:06:51"
+    },
+    "why": "when 1:2 applies is not defined",
+    "coded": "1:1 always"
+   }
+  ],
+  "duplicateCheck": "no 5/20 EMA crossover book trades NIFTY options on the desk",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 150,
+   "trades": 150,
+   "cuts": 319,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 150,
+   "wins": 68,
+   "win_rate": 45.3,
+   "net": -145603.31,
+   "return_pct": -14.56,
+   "profit_factor": 0.75,
+   "max_dd_pct": 14.56,
+   "days_traded": 35,
+   "green_days": 14,
+   "curve": [
+    [
+     "2026-10-06",
+     958331.37
+    ],
+    [
+     "2026-10-07",
+     950862.88
+    ],
+    [
+     "2026-10-08",
+     953321.52
+    ],
+    [
+     "2026-10-09",
+     951038.54
+    ],
+    [
+     "2026-10-12",
+     925468.1
+    ],
+    [
+     "2026-10-13",
+     898837.53
+    ],
+    [
+     "2026-10-14",
+     912228.6
+    ],
+    [
+     "2026-10-15",
+     916119.08
+    ],
+    [
+     "2026-10-16",
+     939444.72
+    ],
+    [
+     "2026-10-19",
+     927868.24
+    ],
+    [
+     "2026-10-21",
+     923092.69
+    ],
+    [
+     "2026-10-22",
+     934839.14
+    ],
+    [
+     "2026-10-23",
+     927433.21
+    ],
+    [
+     "2026-10-26",
+     929388.96
+    ],
+    [
+     "2026-10-27",
+     939977.83
+    ],
+    [
+     "2026-10-28",
+     942908.66
+    ],
+    [
+     "2026-10-29",
+     952768.29
+    ],
+    [
+     "2026-10-30",
+     948989.93
+    ],
+    [
+     "2026-11-02",
+     959279.96
+    ],
+    [
+     "2026-11-03",
+     927196.19
+    ],
+    [
+     "2026-11-04",
+     910914.32
+    ],
+    [
+     "2026-11-05",
+     909060.79
+    ],
+    [
+     "2026-11-06",
+     917913.3
+    ],
+    [
+     "2026-11-09",
+     950950.25
+    ],
+    [
+     "2026-11-11",
+     953153.03
+    ],
+    [
+     "2026-11-12",
+     948437.35
+    ],
+    [
+     "2026-11-13",
+     924268.41
+    ],
+    [
+     "2026-11-16",
+     923741.73
+    ],
+    [
+     "2026-11-17",
+     921261.73
+    ],
+    [
+     "2026-11-19",
+     922258.1
+    ],
+    [
+     "2026-11-20",
+     906504.86
+    ],
+    [
+     "2026-11-25",
+     898850.58
+    ],
+    [
+     "2026-11-26",
+     896048.86
+    ],
+    [
+     "2026-11-27",
+     864581.21
+    ],
+    [
+     "2026-11-30",
+     854396.69
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "DKN-01",
+  "version": "v1",
+  "batch": "search",
+  "name": "10 AM candle: the 10:00-10:15 candle's high or low broken buys the ATM call or put, stop beyond its other side, 1:1; a stopped first trade reverses at 1:1.5; two stops end the day",
+  "full": "10 AM candle: the 10:00-10:15 candle's high or low broken buys the ATM call or put, stop beyond its other side, 1:1; a stopped first trade reverses at once with 1:1.5; two stops end the day",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Dhan Kannada",
+  "market": "NIFTY options",
+  "video": "bRC_IPcuhwI",
+  "title": "10 AM Nifty Option Buying Strategy ಕನ್ನಡದಲ್ಲಿ | One Trade a Day | ಮೊದಲ 1 Hour Wait ಮಾಡಿ!",
+  "uploaded": "2026-08-24",
+  "minutes": 15,
+  "summary": "Dhan Kannada's one-trade-a-day setup: let the first hour's four 15-minute candles form and mark the 10:00 candle's high and low. Price simply breaking below the low buys the ATM put (above the high: the call); the stop sits just beyond the candle's other side; take 1:1, no greed. If that first trade is stopped, the opposite side is taken at once with a 1:1.5 target; two stops and the day is done. Setups that come late are avoided, and a trade still open after an hour or two is closed whatever it shows.",
+  "timeframes": [
+   "15m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "setup",
+    "label": "Wait",
+    "tag": "E",
+    "text": "Wait the first 45 minutes (the fourth 15-minute candle).",
+    "quote": "ಫಸ್ಟ್ 45 ಮಿನಿಟ್ಸ್ ವೇಟ್ ಮಾಡಬೇಕು",
+    "times": [
+     {
+      "v": "bRC_IPcuhwI",
+      "t": "00:07:19"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Break",
+    "tag": "E",
+    "text": "Just a price break of the level is enough (no candle pattern needed).",
+    "quote": "ಜಸ್ಟ್ ಪ್ರೈಸ್ ಬ್ರೇಕ್ಡೌನ್ ಇಲ್ಲಿ ಆದ್ರೆ ಸಾಕು",
+    "times": [
+     {
+      "v": "bRC_IPcuhwI",
+      "t": "00:05:57"
+     }
+    ]
+   },
+   {
+    "kind": "strike",
+    "label": "Strike",
+    "tag": "E",
+    "text": "The at-the-money put (call).",
+    "quote": "ಅಟ್ ದ ಮನಿ ಪುಟ್ ಆಪ್ಷನ್",
+    "times": [
+     {
+      "v": "bRC_IPcuhwI",
+      "t": "00:06:10"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "The stop a little beyond the candle's other end, with a buffer.",
+    "quote": "ಸ್ವಲ್ಪ ಬಫರ್ ಕೊಟ್ಟು ನಿಮ್ಮ ಸ್ಟಾಪ್ ಲಾಸ್ ಇಡಬೇಕು",
+    "times": [
+     {
+      "v": "bRC_IPcuhwI",
+      "t": "00:06:29"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "A minimum risk to reward of 1:1.",
+    "quote": "ಮಿನಿಮಮ್ ರಿಸ್ಕ್ ಟು ರಿವಾರ್ಡ್ ಏನು ನಾನು ಹೇಳೋದು ಮಿನಿಮಮ್ 1:1",
+    "times": [
+     {
+      "v": "bRC_IPcuhwI",
+      "t": "00:06:46"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Reverse",
+    "tag": "E",
+    "text": "After a stopped trade, the reverse trade's target is 1:1.5 instead of 1:1.",
+    "quote": "ಟಾರ್ಗೆಟ್ 1:1 ಬದಲು ಇವಾಗ 1:1.5 ಇಡಿ",
+    "times": [
+     {
+      "v": "bRC_IPcuhwI",
+      "t": "00:09:43"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Two stops",
+    "tag": "E",
+    "text": "Two stopped trades: done for the day.",
+    "quote": "ಎರಡು ಟ್ರೇಡ್ ಸ್ಟಾಪ್ ಲಾಸ್ ಇಟ್ಟ ಇದ್ರೆ ಡನ್ ಫಾರ್ ದ ಡೇ",
+    "times": [
+     {
+      "v": "bRC_IPcuhwI",
+      "t": "00:12:20"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Time",
+    "tag": "E",
+    "text": "Neither target nor stop after an hour or two: close the trade.",
+    "quote": "ಟ್ರೇಡ್ ನ ಕ್ಲೋಸ್ ಮಾಡಿ",
+    "times": [
+     {
+      "v": "bRC_IPcuhwI",
+      "t": "00:13:19"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Levels",
+    "tag": "A",
+    "text": "NIFTY's 15-minute candles from the recorder's prints; the 10:00-10:14 candle's high and low, known once it closes; the first print beyond either enters (by 11:15 - his 'a setup that comes late is avoided'); stop 5 points beyond the other side; out two hours after the entry at the latest; the reverse enters at the stop minute.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "strike",
+    "label": "Contract",
+    "tag": "A",
+    "text": "The current expiry's ATM call (put for a short signal) at the decision minute, bought at the next recorded ask and sold at the bid; sized at 1% of equity as if the option risked half the index points to the stop (never under 10% of the premium); flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "a little buffer",
+    "at": {
+     "v": "bRC_IPcuhwI",
+     "t": "00:06:29"
+    },
+    "why": "the buffer's size is not given",
+    "coded": "5 NIFTY points"
+   },
+   {
+    "term": "after an hour or one and a half, two hours",
+    "at": {
+     "v": "bRC_IPcuhwI",
+     "t": "00:13:19"
+    },
+    "why": "the time exit is given as a range",
+    "coded": "two hours"
+   }
+  ],
+  "duplicateCheck": "no 10 AM candle book trades on the desk (the opening-range books use the 9:15 candles)",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 49,
+   "trades": 49,
+   "cuts": 319,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 49,
+   "wins": 27,
+   "win_rate": 55.1,
+   "net": 108170.4,
+   "return_pct": 10.817,
+   "profit_factor": 1.45,
+   "max_dd_pct": 3.02,
+   "days_traded": 36,
+   "green_days": 27,
+   "curve": [
+    [
+     "2026-10-05",
+     1011064.33
+    ],
+    [
+     "2026-10-06",
+     1018109.27
+    ],
+    [
+     "2026-10-07",
+     1027541.34
+    ],
+    [
+     "2026-10-08",
+     1037301.73
+    ],
+    [
+     "2026-10-09",
+     1028393.86
+    ],
+    [
+     "2026-10-12",
+     1039495.29
+    ],
+    [
+     "2026-10-13",
+     1051425.24
+    ],
+    [
+     "2026-10-14",
+     1030159.77
+    ],
+    [
+     "2026-10-15",
+     1040376.67
+    ],
+    [
+     "2026-10-16",
+     1041607.35
+    ],
+    [
+     "2026-10-19",
+     1046232.76
+    ],
+    [
+     "2026-10-21",
+     1055955.99
+    ],
+    [
+     "2026-10-22",
+     1070909.17
+    ],
+    [
+     "2026-10-23",
+     1070715.1
+    ],
+    [
+     "2026-10-26",
+     1053518.85
+    ],
+    [
+     "2026-10-27",
+     1040542.34
+    ],
+    [
+     "2026-10-28",
+     1054930.8
+    ],
+    [
+     "2026-10-29",
+     1074850.74
+    ],
+    [
+     "2026-10-30",
+     1076612.67
+    ],
+    [
+     "2026-11-02",
+     1055871.42
+    ],
+    [
+     "2026-11-03",
+     1064393.22
+    ],
+    [
+     "2026-11-04",
+     1074914.0
+    ],
+    [
+     "2026-11-05",
+     1075410.5
+    ],
+    [
+     "2026-11-06",
+     1081466.91
+    ],
+    [
+     "2026-11-09",
+     1053276.55
+    ],
+    [
+     "2026-11-11",
+     1062911.48
+    ],
+    [
+     "2026-11-12",
+     1075213.91
+    ],
+    [
+     "2026-11-13",
+     1048771.61
+    ],
+    [
+     "2026-11-16",
+     1060956.27
+    ],
+    [
+     "2026-11-17",
+     1076650.46
+    ],
+    [
+     "2026-11-19",
+     1053822.17
+    ],
+    [
+     "2026-11-20",
+     1058537.65
+    ],
+    [
+     "2026-11-25",
+     1074369.84
+    ],
+    [
+     "2026-11-26",
+     1079734.66
+    ],
+    [
+     "2026-11-27",
+     1097584.85
+    ],
+    [
+     "2026-11-30",
+     1108170.4
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
+ },
+ {
+  "id": "DKN-02",
+  "version": "v1",
+  "batch": "search",
+  "name": "9 / 20 EMA on 2 minutes: after a cross, price back into the gap between the averages buys the slightly in-the-money option, ADX 25-50, stop 15 points, target 15",
+  "full": "9 / 20 EMA on 2 minutes: after a cross, price back into the gap between the averages buys the slightly in-the-money option, ADX 25-50, stop 15 points, target 15",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Dhan Kannada",
+  "market": "NIFTY options",
+  "video": "9NNyiNIPoVc",
+  "title": "2-Minute Nifty Scalping Strategy ಕನ್ನಡದಲ್ಲಿ | 9 & 20 EMA",
+  "uploaded": "2026-10-09",
+  "minutes": 20,
+  "summary": "Dhan Kannada's beginner scalp on NIFTY's 2-minute chart with the 9 and 20 EMAs: entering on the cross itself is risky, so after the 9 crosses above the 20 he waits for price to come back into the gap between the two averages (the cross still standing) and buys a slightly in-the-money call (a put after a cross down). The stop is 10-15 points (he uses 15), the target at least 15. ADX filters the market: below 25 is sideways (no trade), 25-50 trending, above 50 a strong trend where repeated trades are avoided.",
+  "timeframes": [
+   "2m"
+  ],
+  "cites": [],
+  "rules": [
+   {
+    "kind": "timeframe",
+    "label": "Chart",
+    "tag": "E",
+    "text": "The chart on 2 minutes.",
+    "quote": "ಚಾರ್ಟ್ ನ್ನ ಟು ಮಿನಿಟ್ಸ್ ಮಾಡ್ಕೋಬೇಕು",
+    "times": [
+     {
+      "v": "9NNyiNIPoVc",
+      "t": "00:04:03"
+     }
+    ]
+   },
+   {
+    "kind": "strike",
+    "label": "Strike",
+    "tag": "E",
+    "text": "Take in the money (premium decays slower).",
+    "quote": "ಇನ್ ದ ಮನಿ ತಗೊಳ್ಳಿ",
+    "times": [
+     {
+      "v": "9NNyiNIPoVc",
+      "t": "00:05:50"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Not the cross",
+    "tag": "E",
+    "text": "Taking the trade on the cross itself is a little risky.",
+    "quote": "ಕ್ರಾಸ್ ಆದಕೂಡೇ ಟ್ರೇಡ್ ತಗೊಳೋದು ಸ್ವಲ್ಪ ರಿಸ್ಕಿ ಅಟೆಂಪ್ಟ್",
+    "times": [
+     {
+      "v": "9NNyiNIPoVc",
+      "t": "00:09:16"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "The gap",
+    "tag": "E",
+    "text": "Enter when price comes into the gap between the 9 EMA and the 20 EMA.",
+    "quote": "9ಎಂಎ ಮತ್ತೆ 20ಎಂಎ ಗ್ಯಾಪಿನಲ್ಲಿ",
+    "times": [
+     {
+      "v": "9NNyiNIPoVc",
+      "t": "00:09:34"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop",
+    "tag": "E",
+    "text": "A 10-15 point stop.",
+    "quote": "ಸ್ಟಾಪ್ ಲಾಸ್ 10ರಿಂದ 15 ಪಾಯಿಂಟ್",
+    "times": [
+     {
+      "v": "9NNyiNIPoVc",
+      "t": "00:09:53"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "At least 15 points.",
+    "quote": "ಅಟ್ಲೀಸ್ಟ್ 15 ಪಾಯಿಂಟ್ಸ್ ಇರಬೇಕು",
+    "times": [
+     {
+      "v": "9NNyiNIPoVc",
+      "t": "00:10:23"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "ADX below 25",
+    "tag": "E",
+    "text": "ADX 0-25: no trend, no trade.",
+    "quote": "0 ಟು 25 ಇದ್ರೆ ಟ್ರೆಂಡ್ ಇಲ್ಲ",
+    "times": [
+     {
+      "v": "9NNyiNIPoVc",
+      "t": "00:17:16"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "ADX 25-50",
+    "tag": "E",
+    "text": "ADX 25-50: trending, trade.",
+    "quote": "25 ಟು 50 ಇದ್ರೆ ಏನು",
+    "times": [
+     {
+      "v": "9NNyiNIPoVc",
+      "t": "00:17:41"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Indicators",
+    "tag": "A",
+    "text": "EMA 9 and 20 and ADX 14 on NIFTY's 2-minute candles from the recorder's prints with two earlier sessions of history; a cross inside the session arms the side; the first later closed candle reaching back to the 9 EMA (the cross still standing, ADX 25-50) enters; one entry per cross; entries until 15:00.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Stop 15 NIFTY points, target 15 points (his minimum). The current expiry's call one strike (50 points) in the money (the put one strike above), bought at the next recorded ask, sold at the bid; sized at 1% of equity as if the option risked half the stop; flat by 15:14 IST.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "the gap between the averages",
+    "at": {
+     "v": "9NNyiNIPoVc",
+     "t": "00:09:34"
+    },
+    "why": "how deep into the gap is not said",
+    "coded": "a candle reaching the 9 EMA"
+   }
+  ],
+  "duplicateCheck": "no 9/20 EMA pullback book trades NIFTY options on the desk (VJI-01 enters the 5/20 cross itself on 3 minutes)",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 76,
+   "trades": 76,
+   "cuts": 319,
+   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
+  },
+  "backtest": {
+   "trades": 76,
+   "wins": 36,
+   "win_rate": 47.4,
+   "net": -80143.9,
+   "return_pct": -8.014,
+   "profit_factor": 0.73,
+   "max_dd_pct": 9.29,
+   "days_traded": 34,
+   "green_days": 13,
+   "curve": [
+    [
+     "2026-10-06",
+     982887.89
+    ],
+    [
+     "2026-10-07",
+     979024.11
+    ],
+    [
+     "2026-10-08",
+     970223.26
+    ],
+    [
+     "2026-10-12",
+     969263.55
+    ],
+    [
+     "2026-10-13",
+     1014037.74
+    ],
+    [
+     "2026-10-14",
+     1005065.83
+    ],
+    [
+     "2026-10-15",
+     987192.87
+    ],
+    [
+     "2026-10-16",
+     953010.95
+    ],
+    [
+     "2026-10-19",
+     960623.81
+    ],
+    [
+     "2026-10-21",
+     952784.23
+    ],
+    [
+     "2026-10-22",
+     944542.51
+    ],
+    [
+     "2026-10-23",
+     949454.48
+    ],
+    [
+     "2026-10-26",
+     958872.13
+    ],
+    [
+     "2026-10-27",
+     951320.05
+    ],
+    [
+     "2026-10-28",
+     950214.31
+    ],
+    [
+     "2026-10-29",
+     966527.83
+    ],
+    [
+     "2026-10-30",
+     980754.31
+    ],
+    [
+     "2026-11-02",
+     999115.43
+    ],
+    [
+     "2026-11-03",
+     988900.35
+    ],
+    [
+     "2026-11-04",
+     980605.09
+    ],
+    [
+     "2026-11-05",
+     979511.19
+    ],
+    [
+     "2026-11-06",
+     983233.67
+    ],
+    [
+     "2026-11-09",
+     1012950.99
+    ],
+    [
+     "2026-11-11",
+     1003897.53
+    ],
+    [
+     "2026-11-12",
+     1002632.08
+    ],
+    [
+     "2026-11-13",
+     994324.91
+    ],
+    [
+     "2026-11-16",
+     977856.29
+    ],
+    [
+     "2026-11-17",
+     926866.99
+    ],
+    [
+     "2026-11-19",
+     936741.45
+    ],
+    [
+     "2026-11-20",
+     944366.53
+    ],
+    [
+     "2026-11-25",
+     947527.92
+    ],
+    [
+     "2026-11-26",
+     948840.47
+    ],
+    [
+     "2026-11-27",
+     940520.85
+    ],
+    [
+     "2026-11-30",
+     919856.1
+    ]
+   ]
+  },
+  "paperStart": "2026-12-04T03:45:00Z"
  }
 ];
 export const IV_NOT: IvNotCoded[] = [
@@ -3523,6 +6677,706 @@ export const IV_NOT: IvNotCoded[] = [
   ],
   "status": "concept",
   "reason": "an interview: discretionary direction calls, no stated rules",
+  "duplicateOf": null
+ },
+ {
+  "id": "KML-1",
+  "name": "Kamlainstitute: 9 EMA scalping on 5 minutes - a candle crossing the 9 EMA, a second breaking it, stop at the first's low",
+  "channel": "Kamlainstitute",
+  "videos": [
+   {
+    "v": "fJ_PTOfj2vY",
+    "title": "Nifty 1 Lot Setup | 9 EMA Scalping Strategy (Beginner Friendly)"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the target is only '1:2 or 1:3' and the 15-minute trend and the sideways filter are judged by eye",
+  "duplicateOf": null
+ },
+ {
+  "id": "DEV-1",
+  "name": "Dr Devendra: 1-minute option-buying scalps at a 5-minute structure's 50% level",
+  "channel": "Trade With Dr Devendra",
+  "videos": [
+   {
+    "v": "sQ39_9fZLD8",
+    "title": "Option Buying Scalping Strategy | Nifty & Sensex 1 Min / 5 Min SetupScalping"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the structure and its levels are drawn by hand",
+  "duplicateOf": null
+ },
+ {
+  "id": "PHN-2",
+  "name": "Trading Edge by PhonePe: a 'Structure Adaptive Trend' indicator and the Supertrend, pullback entries",
+  "channel": "Trading Edge by PhonePe Invest",
+  "videos": [
+   {
+    "v": "BjfEAxRWz0w",
+    "title": "Stop Losing in Intraday Option Buying: The High-Probability 3-Indicator Setup"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the indicator is a TradingView script not explained, and the target is left to the trader ('15-20 or 50 points')",
+  "duplicateOf": null
+ },
+ {
+  "id": "DHV-1",
+  "name": "Dhruv is Trading: liquidity points, a market-structure shift and a 50% zone on 15 minutes",
+  "channel": "Dhruv is Trading",
+  "videos": [
+   {
+    "v": "b6b6MXpU2eo",
+    "title": "Best Intraday Liquidity Trading Strategy 2025 | Nifty Options | Hindi"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "liquidity, swings and the structure shift are judged on the chart",
+  "duplicateOf": null
+ },
+ {
+  "id": "P2D-1",
+  "name": "Profit2day: the 9:15-10:15 candle against yesterday's close (gap fill before 14:00)",
+  "channel": "Profit2day",
+  "videos": [
+   {
+    "v": "Tb8bZbsPgfI",
+    "title": "9:15 से 10:15 ⚫️ Candle नहीं पासों की मशीन बोलो इसको | Nifty Banknifty Secret candle Strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop, and the level the market should reach is not defined",
+  "duplicateOf": null
+ },
+ {
+  "id": "VGD-1",
+  "name": "vinay gaddad: ORB 9:15-9:30 with VWAP and volume above its 20-bar average on one 5-minute close, 20-30% premium target or 14:45",
+  "channel": "vinay gaddad",
+  "videos": [
+   {
+    "v": "r_Te-gevqQs",
+    "title": "ORB + VWAP + VOLUME: NIFTY AND BANK NIFTY OPTIONS 3-CONDITION INTRADAY SETUP HINDI VERSION"
+   }
+  ],
+  "status": "blocked",
+  "reason": "NIFTY's index has no volume and its VWAP needs futures volume, which the app does not record",
+  "duplicateOf": null
+ },
+ {
+  "id": "OMJ-1",
+  "name": "Options Money Jain: the 14:55 candle's high or low broken by the 15:00 candle, out by 15:25",
+  "channel": "Options Money Jain",
+  "videos": [
+   {
+    "v": "iUGa13m-yXw",
+    "title": "Nifty Option 2:55 Trading strategy | advanced trading strategies and techniques | #intradaytrading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the stop is stated as both 'no more than 10 points' and 'at least 10 points', and the trade runs past the desk's 15:14 close",
+  "duplicateOf": null
+ },
+ {
+  "id": "OP2-1",
+  "name": "Options 2.0: two Supertrends agreeing on Bank Nifty's 15-minute chart, 300-point targets",
+  "channel": "Options 2.0",
+  "videos": [
+   {
+    "v": "wg55bLjOco4",
+    "title": "New Double SuperTrend Options Buying Strategy |Win Rate 93% |"
+   }
+  ],
+  "status": "blocked",
+  "reason": "Bank Nifty options are not recorded; the Supertrend settings are on screen only",
+  "duplicateOf": null
+ },
+ {
+  "id": "TSW-1",
+  "name": "Trader Swami: 1-minute 'sniper' scalping",
+  "channel": "Trader Swami",
+  "videos": [
+   {
+    "v": "6R7SG54FhT8",
+    "title": "1 Minute Sniper Scalping strategy | Nifty & Bank nifty | No loss in option buying | Part-1"
+   }
+  ],
+  "status": "concept",
+  "reason": "entries on candle closes judged live",
+  "duplicateOf": null
+ },
+ {
+  "id": "DEV-2",
+  "name": "Dr Devendra: the 9:45 15-minute setup",
+  "channel": "Trade With Dr Devendra",
+  "videos": [
+   {
+    "v": "0pWbe-Z-5Lg",
+    "title": "Advanced 09:45 Strategy for Nifty & Bank Nifty | 15-Min Option Trading Setup"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "formations and breakouts judged by eye",
+  "duplicateOf": null
+ },
+ {
+  "id": "ECU-1",
+  "name": "Ecom Udaan: the 9:15-9:30 range broken by a 5-minute candle above VWAP, 9:30-11:00 only",
+  "channel": "Ecom Udaan",
+  "videos": [
+   {
+    "v": "RmkQUmRuwwQ",
+    "title": "15 Minutes Morning  Breakout Trading Setup 🔥 | Nifty & Bank Nifty Strategy for Intraday (Hindi)"
+   }
+  ],
+  "status": "blocked",
+  "reason": "it needs VWAP (index volume is not recorded)",
+  "duplicateOf": null
+ },
+ {
+  "id": "E2C-1",
+  "name": "Equity2Commodity: the 9:15-9:20 strategy with open-interest build-up",
+  "channel": "Equity2Commodity",
+  "videos": [
+   {
+    "v": "r9rpXQSo-0E",
+    "title": "9:15-9:20 TRADING STRATEGY INTRADAY | TRADING STRATEGY FOR OPTIONS| INTRADAY NIFTY TRADING STRATEGY"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the OI build-up and 'power transfer' are judged",
+  "duplicateOf": null
+ },
+ {
+  "id": "PRJ-1",
+  "name": "Prajwaltrades01: VWAP trades at hand-drawn levels",
+  "channel": "Prajwaltrades01",
+  "videos": [
+   {
+    "v": "AmXKcxrVhFU",
+    "title": "Intraday Profit 32,000 | Vwap strategy power | Nifty 50 Trading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the levels are drawn by hand",
+  "duplicateOf": null
+ },
+ {
+  "id": "KSG-1",
+  "name": "Kumar Singh: the first candle's open and close lines, the second candle's side gives the view",
+  "channel": "Kumar Singh",
+  "videos": [
+   {
+    "v": "NxhzUWzXGKE",
+    "title": "First Candle Trading Strategy for Nifty & Bank Nifty | High Accuracy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop or target sizes",
+  "duplicateOf": null
+ },
+ {
+  "id": "MMR-1",
+  "name": "Market Maharathi: daily trend with a 15-minute Stochastic (7, 3, 2) at support and resistance",
+  "channel": "Market Maharathi - ( By Sujeet Singh )",
+  "videos": [
+   {
+    "v": "RNJ9obMJ4WE",
+    "title": "MY OPTION BUYING SETUP | ऑप्शन Buy करने का आसान तरीका | OPTION BUYING STRATEGY |#optionstrading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the trend and the support and resistance are judged on the chart",
+  "duplicateOf": null
+ },
+ {
+  "id": "TCH-2",
+  "name": "Trading Chanakya: pivots and Supertrend for selling ATM options",
+  "channel": "Trading Chanakya",
+  "videos": [
+   {
+    "v": "BMK76zyBNfc",
+    "title": "Pivot Point + Supertrend Trading Strategy | आसानी से मिलेंगे Option Trade | Trading Chanakya"
+   }
+  ],
+  "status": "concept",
+  "reason": "option selling, not buying",
+  "duplicateOf": null
+ },
+ {
+  "id": "UPS-1",
+  "name": "Upsurge Club with Priyank Sharma: 1-minute scalping, stop hunts and the 3-drive pattern",
+  "channel": "Upsurge Club",
+  "videos": [
+   {
+    "v": "ygk0xsV8pSc",
+    "title": "1 Minute SCALPING Strategy in Nifty | ft. Priyank Sharma"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the patterns are judged on the chart",
+  "duplicateOf": null
+ },
+ {
+  "id": "LMN-1",
+  "name": "Lemonn: 1-minute 10/20 or 20/50 EMA by India VIX, crossover then pullback",
+  "channel": "Lemonn",
+  "videos": [
+   {
+    "v": "2AVwrXEAr8I",
+    "title": "Win 8 Out of 10 Trades — 1-Min Nifty Scalping Setup"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the pullback entry is where the market 'pauses', judged live",
+  "duplicateOf": null
+ },
+ {
+  "id": "TCI-3",
+  "name": "Trading Cafe India: 1-minute range breakouts for option buying",
+  "channel": "TRADING CAFE INDIA",
+  "videos": [
+   {
+    "v": "wqBdp6fwwGY",
+    "title": "1 Minute Range Breakout Strategy For Option Buying"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the ranges are drawn live",
+  "duplicateOf": null
+ },
+ {
+  "id": "CSP-3",
+  "name": "CashParency: AlgoTest ORB on the ATM option's 9:15-9:20 high, 25-point target, trailing 5 per 10",
+  "channel": "CashParency Tv",
+  "videos": [
+   {
+    "v": "-1LMileWPF0",
+    "title": "Nifty option buying intraday algo trading strategy | trailing SL & backtest #algotrading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the stop ('the first candle plus 20 points') and the Rs 1,000 daily loss on two lots (under 7 points) contradict each other",
+  "duplicateOf": null
+ },
+ {
+  "id": "KRA-1",
+  "name": "King Research Academy: time-based call buying tuned by an AI search (9:45 in, 15:00 out, 30% stop, 80% target, 14% wait-and-trade)",
+  "channel": "King Research Academy",
+  "videos": [
+   {
+    "v": "cB55KRJ6-zg",
+    "title": "“IMPOSSIBLE” NIFTY OPTION BUYING ALGO STRATEGY 🤯 | Time-Based Best Algo strategy for Options Buying"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "three parameter sets are offered ('pick the one you like'), the strike is unclear, and every number was tuned on the same backtest",
+  "duplicateOf": null
+ },
+ {
+  "id": "CSP-4",
+  "name": "CashParency: a modified option-buying algo with brokerage",
+  "channel": "CashParency Tv",
+  "videos": [
+   {
+    "v": "0Fc3xbeYNjk",
+    "title": "Nifty option buying algo trading strategy | best option buying algo strategy #algotrading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "its settings are not readable from the captions",
+  "duplicateOf": null
+ },
+ {
+  "id": "TNC-1",
+  "name": "Techno Charts: the option's 9:17-9:35 range breakout in AlgoTest, 25-point stop and trail",
+  "channel": "Techno Charts",
+  "videos": [
+   {
+    "v": "cxYZF69n280",
+    "title": "9:35 AM Option Buying Strategy | Algotrading in Algotest"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the premium picked at 9:17 is heard as Rs 1, Rs 10 and Rs 50",
+  "duplicateOf": null
+ },
+ {
+  "id": "ALG-3",
+  "name": "AlgoTest: 9:18 short call and put at Rs 70 with re-entry on stop",
+  "channel": "AlgoTest",
+  "videos": [
+   {
+    "v": "ixaEPjs9eAA",
+    "title": "Intraday Algo Trading Strategy for Nifty | Rules + Backtest"
+   }
+  ],
+  "status": "concept",
+  "reason": "option selling",
+  "duplicateOf": null
+ },
+ {
+  "id": "TRI-1",
+  "name": "Trader Insights: Supertrend + pivot R1 tested on stocks (swing)",
+  "channel": "Trader Insights",
+  "videos": [
+   {
+    "v": "tOP5TjGFhoA",
+    "title": "Supertrend + Pivot R1 Strategy | CA Rachana Ranade | Nifty & Banknifty | Full Results"
+   }
+  ],
+  "status": "concept",
+  "reason": "stocks, positional",
+  "duplicateOf": null
+ },
+ {
+  "id": "FTS-1",
+  "name": "Fearless Trader Shivam: levels, breakouts and retests for NIFTY, Bank Nifty and Sensex",
+  "channel": "Fearless Trader Shivam",
+  "videos": [
+   {
+    "v": "p-6BDQWo5tY",
+    "title": "I Finally Discovered Best Nifty Option Trading Strategy for 2027 | Bank nifty | Sensex Option Buying"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "levels and retests judged on the chart",
+  "duplicateOf": null
+ },
+ {
+  "id": "DHN-3",
+  "name": "Dhan: price above the 10 MA above the 20 MA above a DEMA, pullback entries",
+  "channel": "Dhan",
+  "videos": [
+   {
+    "v": "9PZ80V3L59I",
+    "title": "This Nifty & Bank Nifty Intraday Strategy Will Change Your Trading | Trading Strategies for 2026"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the pullback entry is 'a W, an engulfing, a morning star - anything like that', and no target is given",
+  "duplicateOf": null
+ },
+ {
+  "id": "OP2-2",
+  "name": "Options 2.0: MACD and Supertrend signals within a few candles of each other",
+  "channel": "Options 2.0",
+  "videos": [
+   {
+    "v": "okGzwXAUZ7c",
+    "title": "MACD + Supertrend Intraday Options Buying Strategy |"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "'within 4-5 candles' and the exits are not exact",
+  "duplicateOf": null
+ },
+ {
+  "id": "JBD-1",
+  "name": "Jyoti Budhia: RSI and a MACD crossover with the 21 EMA",
+  "channel": "Jyoti Budhia",
+  "videos": [
+   {
+    "v": "BbajVr2Mms4",
+    "title": "RSI & MACD Options Trading Strategy | Most Accurate Setup for Nifty"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop or target sizes",
+  "duplicateOf": null
+ },
+ {
+  "id": "TWJ-1",
+  "name": "Trade With Jitesh: Camarilla H3/L3 reversals and H4/L4 breakouts with the weekly CPR, hourly",
+  "channel": "Trade With Jitesh",
+  "videos": [
+   {
+    "v": "-J0jxkNZkBs",
+    "title": "The Most Powerful Strategy For Intraday for Nifty and Bank Nifty | Camarilla + CPR intraday Strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the entries are judged at the levels",
+  "duplicateOf": null
+ },
+ {
+  "id": "CSP-5",
+  "name": "CashParency: the Rs 180 (ITM) NIFTY option momentum algo in AlgoTest",
+  "channel": "CashParency Tv",
+  "videos": [
+   {
+    "v": "qpP5vEY_1yY",
+    "title": "best algorithmic trading strategy for Nifty option buying | algorithmic trading strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the entry time, stop and target are on screen, not spoken",
+  "duplicateOf": null
+ },
+ {
+  "id": "SIN-1",
+  "name": "Strategy in minutes: the '9:20 time machine' candles",
+  "channel": "Strategy in minutes",
+  "videos": [
+   {
+    "v": "MUBJ4vSgR_M",
+    "title": "9:20 AM Time Machine Strategy for Option Buying | Ft. Shaikh Mursid Ali"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the candle times come from their own indicator and are not given",
+  "duplicateOf": null
+ },
+ {
+  "id": "KML-2",
+  "name": "Kamlainstitute: 20 EMA and pivots on 5 minutes, retest and a strong candle",
+  "channel": "Kamlainstitute",
+  "videos": [
+   {
+    "v": "X6AuARByQZo",
+    "title": "👉 Nifty 1 Lot Strategy 🔥 | 20 EMA + Pivot Points Se Daily Profit Kaise Kare😱"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the retest and the 'strong candle' are judged",
+  "duplicateOf": null
+ },
+ {
+  "id": "OFU-1",
+  "name": "Options for U: Bollinger and RSI 65 on the futures chart, ITM call bought and ITM put sold (Quantman)",
+  "channel": "Options for U",
+  "videos": [
+   {
+    "v": "l9hQ7J5U6cc",
+    "title": "95% Winning Probability - Nifty Algo Strategy #algotrading #quantman #trading"
+   }
+  ],
+  "status": "concept",
+  "reason": "a buy-sell hedge on monthly options",
+  "duplicateOf": null
+ },
+ {
+  "id": "MGK-1",
+  "name": "MANGARAJKAR: a Quantman NIFTY option-buying algo",
+  "channel": "MANGARAJKAR",
+  "videos": [
+   {
+    "v": "xqSG7BoeYtU",
+    "title": "Live Algo Trading Strategy   Nifty Option Buying Strategy   Best Algo Trading Strategy Quantman"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the settings are on screen only (563 words of captions)",
+  "duplicateOf": null
+ },
+ {
+  "id": "LMN-2",
+  "name": "Lemonn: Hull MA 200 on hourly Heikin Ashi, futures stop-and-reverse, options as credit spreads",
+  "channel": "Lemonn and Rathod Darshan",
+  "videos": [
+   {
+    "v": "z2Lydo9p7N4",
+    "title": "Hull Moving Average Strategy | Capture Big Nifty Trends on the Hourly Chart"
+   }
+  ],
+  "status": "concept",
+  "reason": "positional, sold spreads",
+  "duplicateOf": null
+ },
+ {
+  "id": "GRW-1",
+  "name": "Trading with Groww: backtests of a short straddle, a strangle and an iron condor",
+  "channel": "Trading with Groww",
+  "videos": [
+   {
+    "v": "KMY6Lia03Lk",
+    "title": "We Backtested 3 NIFTY Option Strategies Across 6.5 Years—Which did best?"
+   }
+  ],
+  "status": "concept",
+  "reason": "option selling",
+  "duplicateOf": null
+ },
+ {
+  "id": "FNT-1",
+  "name": "Fin Tricks: the 9:15 morning momentum",
+  "channel": "Fin Tricks",
+  "videos": [
+   {
+    "v": "Av74JhFObSQ",
+    "title": "9:15 Nifty Strategy | Earn Money in  Morning Momentum | Bank nifty Daily Strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the entries and exits are judged",
+  "duplicateOf": null
+ },
+ {
+  "id": "P2D-2",
+  "name": "Profit2day: the first 30-minute candle's break",
+  "channel": "Profit2day",
+  "videos": [
+   {
+    "v": "YTpOS3uzMh0",
+    "title": "Nifty Banknifty Sensex 🔥 30 Minute Candle Strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "no stop or target sizes",
+  "duplicateOf": null
+ },
+ {
+  "id": "TST-1",
+  "name": "The smart trader: an EMA crossover on the option's premium chart, high-break entry",
+  "channel": "The smart trader",
+  "videos": [
+   {
+    "v": "egX-tKFLTOE",
+    "title": "|| PREMIUM CHART TRADING STRATEGY || #strategy #optionstrading #optionpremium #PREMIUMSTATEGY#TRADER"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the EMA lengths are not spoken and two different stops are offered",
+  "duplicateOf": null
+ },
+ {
+  "id": "IBB-1",
+  "name": "IBBM Academy: RSI 52/32 for monthly option spreads",
+  "channel": "IBBM Academy",
+  "videos": [
+   {
+    "v": "mA1xCQxsDaY",
+    "title": "RSI 52-32 Options Trading Strategy | Best Strategy for Option Trading | RSI Trading Strategy"
+   }
+  ],
+  "status": "concept",
+  "reason": "monthly sold spreads",
+  "duplicateOf": null
+ },
+ {
+  "id": "MYT-1",
+  "name": "Market Yaatra: the first 15-minute candle's break, target twice its size",
+  "channel": "Market Yaatra",
+  "videos": [
+   {
+    "v": "PreUHNtMAPs",
+    "title": "NIFTY, BANK NIFTY 9:30 एक पॉवरफुल स्ट्रेटजी, जो निफ़्टी,बैंकनिफ़्टी में ज़बरदस्त प्रोफ़िट बनाकर देगी"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the entry is 'on the break, or wait for a close or a retest', and the 20/50-day averages' role is unclear (the opening-range family trades on the desk as IM-02)",
+  "duplicateOf": null
+ },
+ {
+  "id": "E2C-2",
+  "name": "Equity2Commodity: the expiry-day '70% rule' inside yesterday's high and low",
+  "channel": "Equity2Commodity",
+  "videos": [
+   {
+    "v": "AvL9EJe0RtY",
+    "title": "EXPIRY DAY 70% RULE STRATEGY| EXPIRY DAY OPTION TRADING STRATEGIES|EXPIRY DAY OPTION BUYING STRATEGY"
+   }
+  ],
+  "status": "concept",
+  "reason": "an expiry-day selling discussion",
+  "duplicateOf": null
+ },
+ {
+  "id": "ASK-1",
+  "name": "Ashish Kyal: three-candle rules with time",
+  "channel": "Ashish Kyal, CMT, Author",
+  "videos": [
+   {
+    "v": "jmrnTkjGYy8",
+    "title": "#Nifty 3 Candlestick Rules with Time | Ashish Kyal"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the candle rules are read live",
+  "duplicateOf": null
+ },
+ {
+  "id": "ISM-1",
+  "name": "Indian Institute of Stock Market: a monthly NIFTY option strategy",
+  "channel": "Indian Institute of Stock Market",
+  "videos": [
+   {
+    "v": "GtnDIxniDkc",
+    "title": "Nifty's BEST Monthly Option Buying Strategy EXPOSED!"
+   }
+  ],
+  "status": "concept",
+  "reason": "positional premium collection",
+  "duplicateOf": null
+ },
+ {
+  "id": "AMP-1",
+  "name": "Algo marketplace: a backtested NIFTY option-buying strategy on Tradetron",
+  "channel": "Algo marketplace",
+  "videos": [
+   {
+    "v": "FA-49vZghsw",
+    "title": "NIFTY Options Buying Strategy on Tradetron | Backtested Strategy with Equity Curve"
+   }
+  ],
+  "status": "concept",
+  "reason": "only its results are shown; the rules are given on request",
+  "duplicateOf": null
+ },
+ {
+  "id": "VVS-1",
+  "name": "Vibhor Varshney: Bank Nifty option buying at levels and sellers' stop zones",
+  "channel": "Vibhor Varshney",
+  "videos": [
+   {
+    "v": "rlaE1SruPZw",
+    "title": "Profitable Option Buyer ki secret Strategy (No Fake P&L) | Bank nifty Intraday Option Buying"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the levels are judged, and it is Bank Nifty",
+  "duplicateOf": null
+ },
+ {
+  "id": "TSC-1",
+  "name": "Telugu Stock Channel: the first 5-minute candle smaller than the first two (under 25 points) as the opening range",
+  "channel": "Telugu Stock Channel",
+  "videos": [
+   {
+    "v": "NCtuhOhyYc8",
+    "title": "Opening Range Breakout Strategy in Nifty 50 (Telugu) | 5 Min Candlestick Trading Explained"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "three entry methods are offered and no stop or target size was given",
+  "duplicateOf": null
+ },
+ {
+  "id": "OPT-1",
+  "name": "OPTION PREMIUM TRADING: the first 5-minute premium candle and levels from the open",
+  "channel": "OPTION PREMIUM TRADING",
+  "videos": [
+   {
+    "v": "jipuENyoLgQ",
+    "title": "Option Premium Method 1st 5-Minute candle understanding.#optionbuying #nifty #optiontrading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the entry, stop and target are not stated as rules",
+  "duplicateOf": null
+ },
+ {
+  "id": "OTA-1",
+  "name": "OPTION TAMIL TRADER: premium 'magic levels' calculated from the open",
+  "channel": "OPTION TAMIL TRADER",
+  "videos": [
+   {
+    "v": "GqRgJ3VMi70",
+    "title": "👉 \"Options Trading Open Strategy in Tamil | Premium Secret Magic Levels Calculation 🔥#nifty #trading"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the levels are arithmetic on the open; the trade rules are not stated",
   "duplicateOf": null
  }
 ];
@@ -5909,5 +9763,659 @@ export const IV_CHANNELS: IvChannel[] = [
   ],
   "coded": [],
   "skipped": ""
+ }
+];
+export const IV_SEARCH: IvSearch[] = [
+ {
+  "id": "MEO2rZQkczM",
+  "title": "Stop Losing in Intraday Trading | Try this Secret Setup #OptionBuying",
+  "channel": "AbhishekXTrades",
+  "uploaded": "2026-11-26",
+  "minutes": 20,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "ABX-01: coded, paper trading",
+  "coded": [
+   "ABX-01"
+  ]
+ },
+ {
+  "id": "BjfEAxRWz0w",
+  "title": "Stop Losing in Intraday Option Buying: The High-Probability 3-Indicator Setup",
+  "channel": "Trading Edge by PhonePe Invest",
+  "uploaded": "2026-12-02",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "PHN-2: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "p-6BDQWo5tY",
+  "title": "I Finally Discovered Best Nifty Option Trading Strategy for 2027 | Bank nifty | Sensex Option Buying",
+  "channel": "Fearless Trader Shivam",
+  "uploaded": "2026-11-21",
+  "minutes": 27,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "FTS-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "rlaE1SruPZw",
+  "title": "Profitable Option Buyer ki secret Strategy (No Fake P&L) | Bank nifty Intraday Option Buying",
+  "channel": "Vibhor Varshney",
+  "uploaded": "2026-03-25",
+  "minutes": 47,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "VVS-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "b6b6MXpU2eo",
+  "title": "Best Intraday Liquidity Trading Strategy 2025 | Nifty Options | Hindi",
+  "channel": "Dhruv is Trading",
+  "uploaded": "2025-08-16",
+  "minutes": 6,
+  "captions": "YouTube captions (hi)",
+  "what": "DHV-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "NCtuhOhyYc8",
+  "title": "Opening Range Breakout Strategy in Nifty 50 (Telugu) | 5 Min Candlestick Trading Explained",
+  "channel": "Telugu Stock Channel",
+  "uploaded": "2025-11-06",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (te-orig)",
+  "what": "TSC-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "ygk0xsV8pSc",
+  "title": "1 Minute SCALPING Strategy in Nifty | ft. Priyank Sharma",
+  "channel": "Upsurge Club",
+  "uploaded": "2025-08-24",
+  "minutes": 31,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "UPS-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "9PZ80V3L59I",
+  "title": "This Nifty & Bank Nifty Intraday Strategy Will Change Your Trading | Trading Strategies for 2026",
+  "channel": "Dhan ⚡",
+  "uploaded": "2025-12-26",
+  "minutes": 18,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "DHN-3: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "NxhzUWzXGKE",
+  "title": "First Candle Trading Strategy for Nifty & Bank Nifty | High Accuracy",
+  "channel": "Kumar Singh",
+  "uploaded": "2025-03-01",
+  "minutes": 29,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "KSG-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "cB55KRJ6-zg",
+  "title": "“IMPOSSIBLE” NIFTY OPTION BUYING ALGO STRATEGY 🤯 | Time-Based Best Algo strategy for Options Buying",
+  "channel": "King Research Academy",
+  "uploaded": "2026-10-03",
+  "minutes": 45,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "KRA-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "AmXKcxrVhFU",
+  "title": "Intraday Profit 32,000 | Vwap strategy power | Nifty 50 Trading",
+  "channel": "Prajwaltrades01",
+  "uploaded": "2026-11-03",
+  "minutes": 9,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "PRJ-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "bRC_IPcuhwI",
+  "title": "10 AM Nifty Option Buying Strategy ಕನ್ನಡದಲ್ಲಿ | One Trade a Day | ಮೊದಲ 1 Hour Wait ಮಾಡಿ!",
+  "channel": "Dhan Kannada",
+  "uploaded": "2026-08-24",
+  "minutes": 15,
+  "captions": "YouTube auto-captions (kn-orig)",
+  "what": "DKN-01: coded, paper trading",
+  "coded": [
+   "DKN-01"
+  ]
+ },
+ {
+  "id": "9NNyiNIPoVc",
+  "title": "2-Minute Nifty Scalping Strategy ಕನ್ನಡದಲ್ಲಿ | 9 & 20 EMA",
+  "channel": "Dhan Kannada",
+  "uploaded": "2026-10-09",
+  "minutes": 20,
+  "captions": "YouTube auto-captions (kn-orig)",
+  "what": "DKN-02: coded, paper trading",
+  "coded": [
+   "DKN-02"
+  ]
+ },
+ {
+  "id": "SbO3Dc6ckhw",
+  "title": "Scalping Nifty Using RSI, MACD, & Bollinger Bands | Himanshu Arora",
+  "channel": "Himanshu Arora",
+  "uploaded": "2026-01-02",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "HMA-01: coded, paper trading",
+  "coded": [
+   "HMA-01"
+  ]
+ },
+ {
+  "id": "sQ39_9fZLD8",
+  "title": "Option Buying Scalping Strategy | Nifty & Sensex 1 Min / 5 Min SetupScalping",
+  "channel": "Trade With Dr Devendra",
+  "uploaded": "2026-05-20",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "DEV-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "Tb8bZbsPgfI",
+  "title": "9:15 से 10:15 ⚫️ Candle नहीं पासों की मशीन बोलो इसको | Nifty Banknifty Secret candle Strategy",
+  "channel": "Profit2day",
+  "uploaded": "2023-01-19",
+  "minutes": 20,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "P2D-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "Ow3YkBfuanA",
+  "title": "NIFTY ORB strategy with Entry and Exit Secrets | No Loss Guarantee | Manually Backtested",
+  "channel": "Tamil Brush Up",
+  "uploaded": "2022-12-18",
+  "minutes": 19,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "not readable: 12 words of English auto-captions",
+  "coded": []
+ },
+ {
+  "id": "fJ_PTOfj2vY",
+  "title": "Nifty 1 Lot Setup | 9 EMA Scalping Strategy (Beginner Friendly)",
+  "channel": "Kamlainstitute",
+  "uploaded": "2026-01-20",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "KML-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "Vn1flQ9rAss",
+  "title": "Easy 40-50 Points Daily With This Simple Nifty Intraday Trading Strategy",
+  "channel": "MarketubeRR",
+  "uploaded": "2022-10-23",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "MKR-01: coded, paper trading",
+  "coded": [
+   "MKR-01"
+  ]
+ },
+ {
+  "id": "wqBdp6fwwGY",
+  "title": "1 Minute Range Breakout Strategy For Option Buying",
+  "channel": "TRADING CAFE INDIA",
+  "uploaded": "2025-10-06",
+  "minutes": 18,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TCI-3: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "jppmjKx9GOc",
+  "title": "I Backtested a Strategy on 5 Years of Nifty Data: One Small Change Made It Work | @TradeHull",
+  "channel": "TradeHull",
+  "uploaded": "2026-11-27",
+  "minutes": 8,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TDH-01: coded, paper trading",
+  "coded": [
+   "TDH-01"
+  ]
+ },
+ {
+  "id": "RNJ9obMJ4WE",
+  "title": "MY OPTION BUYING SETUP | ऑप्शन Buy करने का आसान तरीका | OPTION BUYING STRATEGY |#optionstrading",
+  "channel": "Market Maharathi - ( By Sujeet Singh )",
+  "uploaded": "2026-11-27",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "MMR-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "_IiquET-V5o",
+  "title": "Ultra Low Capital Options Buying Supertrend Strategy Backtest",
+  "channel": "Strategic Stocks",
+  "uploaded": "2024-02-03",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "STS-01: coded, paper trading",
+  "coded": [
+   "STS-01"
+  ]
+ },
+ {
+  "id": "2AVwrXEAr8I",
+  "title": "Win 8 Out of 10 Trades — 1-Min Nifty Scalping Setup",
+  "channel": "Lemonn",
+  "uploaded": "2026-04-10",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "LMN-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "vgb-ygb6isM",
+  "title": "The 9:30 AM \"Make-or-Break\" (MOB) Strategy: Exact Rules for High-Probability Nifty Moves",
+  "channel": "Trading Edge by PhonePe Invest",
+  "uploaded": "2026-11-28",
+  "minutes": 17,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "PHN-01: coded, paper trading",
+  "coded": [
+   "PHN-01"
+  ]
+ },
+ {
+  "id": "BMK76zyBNfc",
+  "title": "Pivot Point + Supertrend Trading Strategy | आसानी से मिलेंगे Option Trade | Trading Chanakya",
+  "channel": "Trading Chanakya",
+  "uploaded": "2026-08-13",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TCH-2: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "okGzwXAUZ7c",
+  "title": "MACD + Supertrend Intraday Options Buying Strategy |",
+  "channel": "Options 2.0",
+  "uploaded": "2022-11-29",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "OP2-2: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "sGLJUZaHdCg",
+  "title": "Scalping Strategy | 3 Minute Option Buying Strategy | Master Scalping for Intraday | Nifty Sensex",
+  "channel": "Nifty Trading by Prabhat Sir G",
+  "uploaded": "2026-02-15",
+  "minutes": 25,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "PRB-01: coded, paper trading",
+  "coded": [
+   "PRB-01"
+  ]
+ },
+ {
+  "id": "BbajVr2Mms4",
+  "title": "RSI & MACD Options Trading Strategy | Most Accurate Setup for Nifty",
+  "channel": "Jyoti Budhia",
+  "uploaded": "2025-12-05",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "JBD-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "0Fc3xbeYNjk",
+  "title": "Nifty option buying algo trading strategy | best option buying algo strategy #algotrading",
+  "channel": "CashParency Tv",
+  "uploaded": "2025-05-11",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "CSP-4: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "oUOmpjBNOx8",
+  "title": "3 min Nifty Option Scalping Strategy Revealed ! எளிமையான Strategy முழு விளக்கம் தமிழில்",
+  "channel": "Dhan Tamil",
+  "uploaded": "2026-06-05",
+  "minutes": 9,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "not readable: English auto-captions of Tamil speech (fragments: the previous day's high and low, the first 15-minute candle, a 3-minute break)",
+  "coded": []
+ },
+ {
+  "id": "-J0jxkNZkBs",
+  "title": "The Most Powerful Strategy For Intraday for Nifty and Bank Nifty | Camarilla + CPR intraday Strategy",
+  "channel": "Trade With Jitesh",
+  "uploaded": "2024-07-12",
+  "minutes": 15,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TWJ-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "RmkQUmRuwwQ",
+  "title": "15 Minutes Morning  Breakout Trading Setup 🔥 | Nifty & Bank Nifty Strategy for Intraday (Hindi)",
+  "channel": "Ecom Udaan",
+  "uploaded": "2026-01-30",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "ECU-1: needs data the desk lacks",
+  "coded": []
+ },
+ {
+  "id": "GtnDIxniDkc",
+  "title": "Nifty's BEST Monthly Option Buying Strategy EXPOSED!",
+  "channel": "Indian Institute of Stock Market",
+  "uploaded": "2025-01-15",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "ISM-1: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "FA-49vZghsw",
+  "title": "NIFTY Options Buying Strategy on Tradetron | Backtested Strategy with Equity Curve",
+  "channel": "Algo marketplace",
+  "uploaded": "2026-08-01",
+  "minutes": 6,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "AMP-1: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "r_Te-gevqQs",
+  "title": "ORB + VWAP + VOLUME: NIFTY AND BANK NIFTY OPTIONS 3-CONDITION INTRADAY SETUP HINDI VERSION",
+  "channel": "vinay gaddad",
+  "uploaded": "2026-12-02",
+  "minutes": 9,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "VGD-1: needs data the desk lacks",
+  "coded": []
+ },
+ {
+  "id": "jipuENyoLgQ",
+  "title": "Option Premium Method 1st 5-Minute candle understanding.#optionbuying #nifty #optiontrading",
+  "channel": "OPTION PREMIUM TRADING",
+  "uploaded": "2026-01-27",
+  "minutes": 38,
+  "captions": "YouTube auto-captions (ta-orig)",
+  "what": "OPT-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "0pWbe-Z-5Lg",
+  "title": "Advanced 09:45 Strategy for Nifty & Bank Nifty | 15-Min Option Trading Setup",
+  "channel": "Trade With Dr Devendra",
+  "uploaded": "2023-04-08",
+  "minutes": 25,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "DEV-2: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "6R7SG54FhT8",
+  "title": "1 Minute Sniper Scalping strategy | Nifty & Bank nifty | No loss in option buying | Part-1",
+  "channel": "Trader Swami",
+  "uploaded": "2022-09-20",
+  "minutes": 26,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TSW-1: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "iUGa13m-yXw",
+  "title": "Nifty Option 2:55 Trading strategy | advanced trading strategies and techniques | #intradaytrading",
+  "channel": "Options Money Jain",
+  "uploaded": "2022-12-05",
+  "minutes": 14,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "OMJ-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "r9rpXQSo-0E",
+  "title": "9:15-9:20 TRADING STRATEGY INTRADAY | TRADING STRATEGY FOR OPTIONS| INTRADAY NIFTY TRADING STRATEGY",
+  "channel": "Equity2Commodity",
+  "uploaded": "2022-11-07",
+  "minutes": 8,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "E2C-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "wg55bLjOco4",
+  "title": "New Double SuperTrend Options Buying Strategy |Win Rate 93% |",
+  "channel": "Options 2.0",
+  "uploaded": "2023-01-14",
+  "minutes": 12,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "OP2-1: needs data the desk lacks",
+  "coded": []
+ },
+ {
+  "id": "9BshTch15QE",
+  "title": "Nifty Supertrend Option Buying Strategy on Tradetron",
+  "channel": "AlgoTRONN",
+  "uploaded": "2022-11-06",
+  "minutes": 28,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "ATN-01: coded, paper trading",
+  "coded": [
+   "ATN-01"
+  ]
+ },
+ {
+  "id": "-1LMileWPF0",
+  "title": "Nifty option buying intraday algo trading strategy | trailing SL & backtest #algotrading",
+  "channel": "CashParency Tv",
+  "uploaded": "2025-03-28",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "CSP-3: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "qpP5vEY_1yY",
+  "title": "best algorithmic trading strategy for Nifty option buying | algorithmic trading strategy",
+  "channel": "CashParency Tv",
+  "uploaded": "2025-08-30",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "CSP-5: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "ixaEPjs9eAA",
+  "title": "Intraday Algo Trading Strategy for Nifty | Rules + Backtest",
+  "channel": "AlgoTest",
+  "uploaded": "2026-11-20",
+  "minutes": 10,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "ALG-3: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "cxYZF69n280",
+  "title": "9:35 AM Option Buying Strategy | Algotrading in Algotest",
+  "channel": "Techno Charts",
+  "uploaded": "2024-12-05",
+  "minutes": 8,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TNC-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "tOP5TjGFhoA",
+  "title": "Supertrend + Pivot R1 Strategy | CA Rachana Ranade | Nifty & Banknifty | Full Results",
+  "channel": "Trader Insights",
+  "uploaded": "2022-12-10",
+  "minutes": 12,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TRI-1: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "MUBJ4vSgR_M",
+  "title": "9:20 AM Time Machine Strategy for Option Buying | Ft. Shaikh Mursid Ali",
+  "channel": "Strategy in minutes",
+  "uploaded": "2026-10-03",
+  "minutes": 23,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "SIN-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "X6AuARByQZo",
+  "title": "👉 Nifty 1 Lot Strategy 🔥 | 20 EMA + Pivot Points Se Daily Profit Kaise Kare😱",
+  "channel": "Kamlainstitute",
+  "uploaded": "2026-03-15",
+  "minutes": 20,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "KML-2: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "ejQiprVeitI",
+  "title": "3-Min  Scalping Strategy | Moving Average Crossover | NIFTY यह 3 मिनट स्कैल्पिंग तकनीक अपनाओ",
+  "channel": "VJINVESTMENT",
+  "uploaded": "2025-11-11",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "VJI-01: coded, paper trading",
+  "coded": [
+   "VJI-01"
+  ]
+ },
+ {
+  "id": "l9hQ7J5U6cc",
+  "title": "95% Winning Probability - Nifty Algo Strategy #algotrading #quantman #trading",
+  "channel": "Options for U",
+  "uploaded": "2024-03-02",
+  "minutes": 15,
+  "captions": "YouTube auto-captions (en-orig)",
+  "what": "OFU-1: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "xqSG7BoeYtU",
+  "title": "Live Algo Trading Strategy   Nifty Option Buying Strategy   Best Algo Trading Strategy Quantman",
+  "channel": "MANGARAJKAR",
+  "uploaded": "2023-09-23",
+  "minutes": 15,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "MGK-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "z2Lydo9p7N4",
+  "title": "Hull Moving Average Strategy | Capture Big Nifty Trends on the Hourly Chart",
+  "channel": "Lemonn",
+  "uploaded": "2026-11-30",
+  "minutes": 13,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "LMN-2: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "KMY6Lia03Lk",
+  "title": "We Backtested 3 NIFTY Option Strategies Across 6.5 Years—Which did best?",
+  "channel": "Trading with Groww",
+  "uploaded": "2026-10-17",
+  "minutes": 18,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "GRW-1: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "Av74JhFObSQ",
+  "title": "9:15 Nifty Strategy | Earn Money in  Morning Momentum | Bank nifty Daily Strategy",
+  "channel": "Fin Tricks",
+  "uploaded": "2023-12-27",
+  "minutes": 12,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "FNT-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "YTpOS3uzMh0",
+  "title": "Nifty Banknifty Sensex 🔥 30 Minute Candle Strategy",
+  "channel": "Profit2day",
+  "uploaded": "2023-01-20",
+  "minutes": 12,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "P2D-2: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "egX-tKFLTOE",
+  "title": "|| PREMIUM CHART TRADING STRATEGY || #strategy #optionstrading #optionpremium #PREMIUMSTATEGY#TRADER",
+  "channel": "The smart trader",
+  "uploaded": "2023-11-25",
+  "minutes": 18,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "TST-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "mA1xCQxsDaY",
+  "title": "RSI 52-32 Options Trading Strategy | Best Strategy for Option Trading | RSI Trading Strategy",
+  "channel": "IBBM Academy",
+  "uploaded": "2025-07-16",
+  "minutes": 31,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "IBB-1: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "PreUHNtMAPs",
+  "title": "NIFTY, BANK NIFTY 9:30 एक पॉवरफुल स्ट्रेटजी, जो निफ़्टी,बैंकनिफ़्टी में ज़बरदस्त प्रोफ़िट बनाकर देगी",
+  "channel": "Market Yaatra",
+  "uploaded": "2022-09-17",
+  "minutes": 35,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "MYT-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "AvL9EJe0RtY",
+  "title": "EXPIRY DAY 70% RULE STRATEGY| EXPIRY DAY OPTION TRADING STRATEGIES|EXPIRY DAY OPTION BUYING STRATEGY",
+  "channel": "Equity2Commodity",
+  "uploaded": "2026-01-21",
+  "minutes": 16,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "E2C-2: no testable rule",
+  "coded": []
+ },
+ {
+  "id": "jmrnTkjGYy8",
+  "title": "#Nifty 3 Candlestick Rules with Time | Ashish Kyal",
+  "channel": "Ashish Kyal, CMT, Author",
+  "uploaded": "2023-01-16",
+  "minutes": 7,
+  "captions": "YouTube auto-captions (hi-orig)",
+  "what": "ASK-1: rules incomplete (kept inactive)",
+  "coded": []
+ },
+ {
+  "id": "GqRgJ3VMi70",
+  "title": "👉 \"Options Trading Open Strategy in Tamil | Premium Secret Magic Levels Calculation 🔥#nifty #trading",
+  "channel": "OPTION TAMIL TRADER",
+  "uploaded": "2025-09-07",
+  "minutes": 28,
+  "captions": "YouTube auto-captions (ta-orig)",
+  "what": "OTA-1: rules incomplete (kept inactive)",
+  "coded": []
  }
 ];

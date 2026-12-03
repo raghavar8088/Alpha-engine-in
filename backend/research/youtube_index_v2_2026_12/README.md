@@ -71,3 +71,15 @@ open, a 10% rise buys, a 10% stop trailed point for point, out by 15:15. It pass
 fill checks and was added to the running container by `docker cp` (research files first, one catalog row last, no
 restart; backup `~/backups/premium-paper-20261201T181513Z-amt`). The other 28 videos of the pass are listed in
 `iv_spec.NOT_CODED` (incomplete, concept, duplicate or blocked).
+
+**Batch 2: the YouTube search (2 Dec 2026, the owner's ask "search YouTube more, pull more strategy videos").**
+`node iv_search.mjs` ran 32 searches for NIFTY option buying (setups, indicators, times, expiry, algos, Hindi wording):
+821 videos, 148 already read by an earlier study (`registry/search_S5.json`). 63 were picked by title
+(`catalogue/picks_S5.tsv`: strategy-like, 4-75 minutes, no live P&L streams, no selling), their captions saved and
+read (`iv_triage.py` ranks transcripts by rule words; Tamil / Telugu / Kannada read in their own script - the quote
+checker now matches Indic scripts). 11 complete methods were coded on NIFTY's own chart (`iv_opt.py` batch-2 block,
+`_place2`: a decision or exit minute without the contract's quote acts on its next quote; `stop_dist` premium stops;
+half-bookings through the engine's `partial_flag`): TDH-01, PHN-01, PRB-01, ATN-01, MKR-01, ABX-01, HMA-01, STS-01,
+VJI-01, DKN-01, DKN-02. The other 52 are in `iv_spec.NOT_CODED` (or `READ_NOTES` when the captions are another
+language's auto-captions). Same look-ahead (random + morning cuts, with 9:22-10:31 minutes for the opening strategies)
+and fill checks; first paper session 4 Dec 2026 (added to the desk on 3 Dec at night; it never back-fills).

@@ -831,6 +831,17 @@ YCI2_STRATEGIES = (
     ('RSN-01', "RSI (14) against its 20 EMA on NIFTY's 15-minute and 5-minute charts: both above, the signal candle's high broken buys a Rs 60-100 call on a 100-point strike (both below: a put); out when the 5-minute RSI crosses back, 30% once the 15-minute turns, done by 11:30", 'DeepakWadhwa.Official (Roshan)', ('NIFTY_OPT',)),
     ('LWM-01', "Magic pivot: daily Fibonacci pivots on NIFTY's 5-minute chart; a bullish engulfing at a support buys the ATM call, a bearish engulfing at a resistance the ATM put; stop at the candle's other end, target two levels away and at least 1:2", 'Learn With Mishan', ('NIFTY_OPT',)),
     ('AMT-01', "10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its opening price buys that option, a 10% stop trailed point for point, out by 15:15; both sides may trade", 'Algo Trading Marathi', ('NIFTY_OPT',)),
+    ('TDH-01', "30-minute opening range with a 40% buffer: a candle closing beyond the range plus 40% of its width buys the ATM call (put below), stop at the range's other end, out by 15:15", 'TradeHull', ('NIFTY_OPT',)),
+    ('PHN-01', '9:30 make-or-break: a 5-minute close 5 points beyond the 9:15-9:30 range, a retest of the level, entry 15 points beyond it, stop 5 points inside, 1:2 target, two attempts a day', 'Trading Edge by PhonePe Invest', ('NIFTY_OPT',)),
+    ('PRB-01', '3-minute opening scalp: the smaller body of the first two 3-minute candles, a candle breaking it buys the call or put, stop on a body closed beyond the other side, out by 9:30, once a day', 'Nifty Trading by Prabhat Sir', ('NIFTY_OPT',)),
+    ('ATN-01', 'Supertrend crossover candle on 5 minutes: its high broken buys the ATM call (low: the put), a 20-point premium stop, out on a close back across the Supertrend, one entry a day', 'AlgoTRONN', ('NIFTY_OPT',)),
+    ('MKR-01', "Previous two days' highs and lows: a 5-minute candle closing across one, its high (low) broken by 5 points enters, stop at its other end, half at 50 points, the rest at cost", 'MarketubeRR', ('NIFTY_OPT',)),
+    ('ABX-01', "Supertrend side, RSI crossing 50 and ADX above 20 on 5 minutes: the trigger candle's high broken buys, stop below it, 1:2, break-even at 1:1", 'AbhishekXTrades', ('NIFTY_OPT',)),
+    ('HMA-01', 'Bollinger (50, 2) touch with RSI above 60 (below 40), MACD and widening bands on 5 minutes, 9:20-13:00; half at 35 points, the rest at 75, out on the 5/15 EMA cross', 'Himanshu Arora', ('NIFTY_OPT',)),
+    ('STS-01', 'Supertrend on 3 minutes, calls only: a close above it buys the ATM call, out when it turns red', 'Strategic Stocks', ('NIFTY_OPT',)),
+    ('VJI-01', "5 and 20 EMA cross on 3 minutes: the cross with a candle closing beyond the 20 EMA buys the ATM call (put below), stop at that candle's low (high), target 1:1, the first 5 minutes skipped", 'VJINVESTMENT', ('NIFTY_OPT',)),
+    ('DKN-01', "10 AM candle: the 10:00-10:15 candle's high or low broken buys the ATM call or put, stop beyond its other side, 1:1; a stopped first trade reverses at once with 1:1.5; two stops end the day", 'Dhan Kannada', ('NIFTY_OPT',)),
+    ('DKN-02', '9 / 20 EMA on 2 minutes: after a cross, price back into the gap between the averages buys the slightly in-the-money option, ADX 25-50, stop 15 points, target 15', 'Dhan Kannada', ('NIFTY_OPT',)),
 )
 for _sid, _name, _ch, _mkts in YCI2_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YCI2, _name, _ch, *[(_m, "V0") for _m in _mkts]))
