@@ -94,6 +94,11 @@ _MODULES: list[Module] = [
     _m("fundamentals", "Fundamental Rating", "Trading", "/fundamentals",
        ["/api/fundamentals"],
        note="OFF stops new screener.in lookups; ratings already stored still read back."),
+    # a submodule of Fundamental Rating with its own switch; the longer prefix makes these paths its own
+    _m("bull_run", "Fundamentally Strong Bull-Run Stocks", "Trading", "/bull-run-stocks",
+       ["/api/fundamentals/bull-run"],
+       note="OFF stops its daily scan and intraday prices; the table already built still reads back. "
+            "Fundamental Rating's own switch is separate."),
     _m("swing_trading", "Swing Trading", "Trading", "/swing-trading",
        ["/api/swing", "/api/swing-signals"]),
     _m("live_trading", "Live Trading (REAL MONEY)", "Trading", "/live-trading",

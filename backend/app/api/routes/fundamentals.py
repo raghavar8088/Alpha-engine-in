@@ -66,6 +66,13 @@ async def _start_nse_ratings_loop() -> None:
 
 router.add_event_handler("startup", _start_nse_ratings_loop)
 
+# Fundamentally Strong Bull-Run Stocks (Dec 2026): a submodule with its own Main Control switch ("bull_run" owns
+# /api/fundamentals/bull-run by the longer prefix) and its own daily scan. Included here, ahead of the /{symbol}
+# catch-all, so it ships inside this router; its startup handler (the scan loop) is handed on with it.
+from app.api.routes.bull_run import router as _bull_run_router  # noqa: E402
+
+router.include_router(_bull_run_router)
+
 
 def _clean(doc: dict | None) -> dict | None:
     if doc:

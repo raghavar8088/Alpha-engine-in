@@ -276,6 +276,21 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Child of Fundamental Rating (Dec 2026): Fundamentally Strong Bull-Run Stocks. Its route is
+        // /bull-run-stocks, not under /fundamentals, so its page shows its own Main Control switch ("bull_run").
+        // A rising arrow off a base. Never prefetched.
+        href: "/bull-run-stocks",
+        label: "Fundamentally Strong Bull-Run Stocks",
+        child: true,
+        icon: (
+          <>
+            <path d="M4 19h16" />
+            <path d="M6 15l4-4 3 3 5-6" />
+            <path d="M15 8h3v3" />
+          </>
+        ),
+      },
+      {
         // Directly under Market Data: this is the one desk driven by prices the USER
         // names rather than by a strategy, so it belongs with the data tools.
         href: "/swing-trading",
