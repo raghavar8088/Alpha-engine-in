@@ -459,6 +459,12 @@ export default function StockPage({ symbol }: { symbol: string }) {
           <h3>What changed for this stock</h3>
           {(d.events ?? []).length ? <ul className="facts">{d.events.map((e: Any, i: number) => <li key={i}>{day(e.day)}: {e.label}{e.detail ? ` (${e.detail})` : ""}</li>)}</ul>
             : <p className="note">Nothing recorded yet.</p>}
+          <h3>Paper trades<span className="sub">₹10 lakh each; stop −10%, half at +10%, the rest at +20%</span></h3>
+          {(d.paper ?? []).length ? <ul className="facts">{d.paper.map((p: Any) => (
+            <li key={p._id}>{p.status === "PENDING" ? `qualified ${day(p.signal_day)}: buys at the next open`
+              : p.status === "CANCELLED" ? `not bought: ${p.cancel_reason}`
+              : `bought ${day(p.entry_day)} at ${inr(p.entry_px)} × ${fmt(p.qty, 0)}; ${(p.exits ?? []).map((e: Any) => `${e.reason} ${fmt(e.qty, 0)} @ ${inr(e.px)}`).join(", ") || "nothing sold yet"}; ${p.status === "OPEN" ? "open" : `closed ${day(p.close_day)}`}, P&L ${pct(p.ret_pct, 2)}`}</li>
+          ))}</ul> : <p className="note">No paper trade in this stock.</p>}
           <h3>Qualification history</h3>
           {(d.episodes ?? []).length ? <ul className="facts">{d.episodes.map((e: Any, i: number) => (
             <li key={i}>{day(e.start)} at {inr(e.start_px)} → {e.end ? `${day(e.end)} at ${inr(e.end_px)} (${pct(e.ret)}; ${e.end_reason || "—"})` : `open (${pct(e.ret)})`}</li>

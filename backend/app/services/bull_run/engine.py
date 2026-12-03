@@ -554,6 +554,11 @@ async def _run(force: bool, reason: str, t0: float) -> dict:
         await store.refresh_actions(now.date())
     except Exception as exc:              # noqa: BLE001 - yesterday's actions still adjust correctly
         logger.warning("bull_run: corporate actions not refreshed: %s", exc)
+    try:                                  # the paper book's day: NSE's bar settles what the minute prices missed
+        from app.services.bull_run import paper
+        await paper.eod(latest)
+    except Exception:                     # noqa: BLE001 - never stops the scan
+        logger.exception("bull_run: paper end-of-day failed")
     renames = await store.refresh_renames()
     st = await meta.find_one({"_id": "status"}) or {}
     days = store.stored_days()
@@ -714,6 +719,11 @@ async def _run(force: bool, reason: str, t0: float) -> dict:
     if ev:
         await events.insert_many(ev, ordered=False)
     await _snapshot(out_rows, as_of)
+    try:                                  # newly qualified stocks: a Rs 10 lakh paper purchase at the next open
+        from app.services.bull_run import paper
+        await paper.sync_signals(out_rows, as_of)
+    except Exception:                     # noqa: BLE001
+        logger.exception("bull_run: paper signals failed")
     summary = _summary(out_rows, header, ev, cfg)
     status = {"_id": "status", "ok": True, "as_of": as_of, "at": datetime.now(timezone.utc), "reason": reason,
               "seconds": round(time.time() - t0, 1), "store": {**store.status(), **synced}, "fund": fr,

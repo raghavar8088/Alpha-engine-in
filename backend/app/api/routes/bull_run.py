@@ -9,6 +9,7 @@ so every path is /api/fundamentals/bull-run/... ; Main Control's "bull_run" swit
   GET  /events?days=            what changed (new qualifications, stage moves, upgrades...)
   GET  /record                  the live record of every qualification since the first run
   GET  /backtest                the 2016-2026 backtest of the price rules (research/bull_run_2026_12)
+  GET  /paper                   the paper book: Rs 10 lakh per qualified stock, stop -10%, half at +10%, rest at +20%
   GET  /config  POST /config    weights and qualification thresholds (saving re-scores every stock)
   POST /refresh                 run now (in the background); GET /status for progress
   GET/POST/DELETE /watchlist
@@ -39,6 +40,8 @@ async def _start_loop() -> None:
         return
     try:
         asyncio.create_task(E.loop())
+        from app.services.bull_run import paper
+        asyncio.create_task(paper.loop())
     except Exception:                                    # a startup hook must never raise
         logger.exception("Bull-Run loop failed to start")
 
@@ -129,6 +132,13 @@ async def record(_u: dict = Depends(get_current_user)):
 @router.get("/backtest")
 async def backtest(_u: dict = Depends(get_current_user)):
     return E.backtest()
+
+
+@router.get("/paper")
+async def paper_book(_u: dict = Depends(get_current_user)):
+    """The paper book: Rs 10 lakh per qualified stock, stop -10%, half at +10%, the rest at +20%."""
+    from app.services.bull_run import paper
+    return await paper.book()
 
 
 @router.get("/config")

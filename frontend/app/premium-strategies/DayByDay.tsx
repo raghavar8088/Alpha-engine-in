@@ -20,7 +20,12 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // a REAL-MONEY strategy of a Delta desk (2 Dec 2026, the Delta Exchange Live Trading module): its trades come from
   // `load` (deltaDays.ts), money is in dollars, a day is the IST day a real trade closed, and returns are on `capital` =
   // the most margin it held at one time (the desk's Return % basis). Absent: a Premium paper account, as before.
-  real?: { load: () => Promise<DbdTrade[]> } };
+  real?: { load: () => Promise<DbdTrade[]> };
+  // an account outside the Premium desk with its own trades in rupees (4 Dec 2026, the Fundamentally Strong Bull-Run
+  // Stocks paper desk): its trades come from `load`, the paper wording and the rupee figures stay, and the modal brings
+  // the same copied styles as the Delta one (it opens off the Premium page). `source` replaces the closing line about
+  // where the figures come from. Absent: as before.
+  own?: { load: () => Promise<DbdTrade[]>; source?: string } };
 
 export default function DayByDay({ target, onClose }: { target: DbdTarget; onClose: () => void }) {
   const [trades, setTrades] = useState<DbdTrade[] | null>(null);
@@ -29,13 +34,14 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
   const box = useRef<HTMLDivElement>(null);
 
   const real = target.real ?? null;
+  const own = target.own ?? null;
   useEffect(() => {
     let live = true;
-    (real ? real.load() : loadTrades(target.id, target.stamp ?? ""))
+    (real ? real.load() : own ? own.load() : loadTrades(target.id, target.stamp ?? ""))
       .then((out) => { if (live) { setTrades(out); setError(null); } })
       .catch((e) => { if (live) setError(e instanceof Error ? e.message : `Could not read this ${real ? "strategy" : "account"}'s trades.`); });
     return () => { live = false; };
-  }, [target.id, target.stamp, real]);
+  }, [target.id, target.stamp, real, own]);
   // money: rupees on a paper account; dollars on a real-money Delta strategy
   const money = real ? (n: number) => dollars(n) : inr;
   const bal = real ? (n: number) => dollars(n, false) : rupees;
@@ -73,7 +79,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
   return (
     <div className="dbd-back" onClick={onClose} role="presentation">
-      <div className={`dbd-box${real ? " dbd-real" : ""}`} ref={box} tabIndex={-1} role="dialog" aria-modal="true"
+      <div className={`dbd-box${real ? " dbd-real" : own ? " dbd-own" : ""}`} ref={box} tabIndex={-1} role="dialog" aria-modal="true"
         aria-label={`Day-by-day P&L of ${target.id}`} onClick={(e) => e.stopPropagation()}>
         <div className="dbd-head">
           <div>
@@ -287,6 +293,8 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
           </p>
           {real ? (
             <p className="ps-foot">{"Calculated from the desk's own records of this strategy's real trades on Delta Exchange."}</p>
+          ) : own?.source ? (
+            <p className="ps-foot">{own.source}</p>
           ) : (
             <p className="ps-foot">
               Calculated from this account&apos;s own paper trades as the desk recorded them. Days marked provisional hold trades of a session whose bars are
@@ -297,35 +305,36 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
       </div>
 
       <style jsx global>{`
-        /* the real-money (Delta) modal opens on a page without the Premium page's styles: the ones it uses, copied here.
-           :where() adds no weight, so the .dbd-* rules below still win, and on the Premium page nothing here matches. */
-        :where(.dbd-real) .ps-foot { margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
-        :where(.dbd-real) .ps-faint { color: var(--text-faint); }
-        :where(.dbd-real) .ps-pos { color: var(--gain) !important; }
-        :where(.dbd-real) .ps-neg { color: var(--loss) !important; }
-        :where(.dbd-real) .ps-chip { background: var(--canvas-soft); border: 1px solid var(--panel-border); color: var(--text-muted);
+        /* the real-money (Delta) modal and an own-account one (.dbd-own) open on pages without the Premium page's styles:
+           the ones they use, copied here. :where() adds no weight, so the .dbd-* rules below still win, and on the Premium
+           page nothing here matches. */
+        :where(.dbd-real, .dbd-own) .ps-foot { margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
+        :where(.dbd-real, .dbd-own) .ps-faint { color: var(--text-faint); }
+        :where(.dbd-real, .dbd-own) .ps-pos { color: var(--gain) !important; }
+        :where(.dbd-real, .dbd-own) .ps-neg { color: var(--loss) !important; }
+        :where(.dbd-real, .dbd-own) .ps-chip { background: var(--canvas-soft); border: 1px solid var(--panel-border); color: var(--text-muted);
           padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-        :where(.dbd-real) .ps-stat-label { font-size: 10.5px; color: var(--text-faint); font-weight: 700; }
-        :where(.dbd-real) .pd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-        :where(.dbd-real) .pd-tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px;
+        :where(.dbd-real, .dbd-own) .ps-stat-label { font-size: 10.5px; color: var(--text-faint); font-weight: 700; }
+        :where(.dbd-real, .dbd-own) .pd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+        :where(.dbd-real, .dbd-own) .pd-tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px;
           background: var(--panel); border: 1px solid var(--panel-border); }
-        :where(.dbd-real) .pd-tile-val { font-size: 22px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-        :where(.dbd-real) .ps-scroll { overflow-x: auto; }
-        :where(.dbd-real) .ps-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-        :where(.dbd-real) .ps-table th { text-align: right; font-size: 10.5px; font-weight: 800; color: var(--text-muted);
+        :where(.dbd-real, .dbd-own) .pd-tile-val { font-size: 22px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+        :where(.dbd-real, .dbd-own) .ps-scroll { overflow-x: auto; }
+        :where(.dbd-real, .dbd-own) .ps-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+        :where(.dbd-real, .dbd-own) .ps-table th { text-align: right; font-size: 10.5px; font-weight: 800; color: var(--text-muted);
           text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px; border-bottom: 1px solid var(--panel-border);
           white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
-        :where(.dbd-real) .ps-table td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--panel-border);
+        :where(.dbd-real, .dbd-own) .ps-table td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--panel-border);
           white-space: nowrap; color: var(--text); }
-        :where(.dbd-real) .ps-table th:first-child, :where(.dbd-real) .ps-table td:first-child { text-align: left; }
-        :where(.dbd-real) .ps-table tbody tr:hover td { background: var(--canvas-soft); }
-        :where(.dbd-real) .ps-curve-svg { width: 100%; height: auto; display: block; margin-top: 6px; cursor: crosshair; }
-        :where(.dbd-real) .ps-zero { stroke: var(--panel-border-hover); stroke-width: 1; }
-        :where(.dbd-real) .ps-line { fill: none; stroke: var(--purple); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-        :where(.dbd-real) .ps-cross { stroke: var(--text-faint); stroke-width: 1; }
-        :where(.dbd-real) .ps-dot { fill: var(--purple); stroke: var(--panel); stroke-width: 2; }
-        :where(.dbd-real) .ps-tick { font-size: 9.5px; fill: var(--text-faint); font-variant-numeric: tabular-nums; }
-        :where(.dbd-real) .ps-curve-tip { min-height: 18px; margin-top: 4px; font-size: 11.5px; color: var(--text-muted); }
+        :where(.dbd-real, .dbd-own) .ps-table th:first-child, :where(.dbd-real, .dbd-own) .ps-table td:first-child { text-align: left; }
+        :where(.dbd-real, .dbd-own) .ps-table tbody tr:hover td { background: var(--canvas-soft); }
+        :where(.dbd-real, .dbd-own) .ps-curve-svg { width: 100%; height: auto; display: block; margin-top: 6px; cursor: crosshair; }
+        :where(.dbd-real, .dbd-own) .ps-zero { stroke: var(--panel-border-hover); stroke-width: 1; }
+        :where(.dbd-real, .dbd-own) .ps-line { fill: none; stroke: var(--purple); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        :where(.dbd-real, .dbd-own) .ps-cross { stroke: var(--text-faint); stroke-width: 1; }
+        :where(.dbd-real, .dbd-own) .ps-dot { fill: var(--purple); stroke: var(--panel); stroke-width: 2; }
+        :where(.dbd-real, .dbd-own) .ps-tick { font-size: 9.5px; fill: var(--text-faint); font-variant-numeric: tabular-nums; }
+        :where(.dbd-real, .dbd-own) .ps-curve-tip { min-height: 18px; margin-top: 4px; font-size: 11.5px; color: var(--text-muted); }
         .dbd-back { position: fixed; inset: 0; z-index: 1000; background: rgba(8, 14, 30, 0.55); display: flex; justify-content: center;
                     align-items: flex-start; overflow-y: auto; padding: 32px 16px; }
         .dbd-box { width: 100%; max-width: 900px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;

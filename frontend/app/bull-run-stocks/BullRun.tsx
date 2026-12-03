@@ -11,6 +11,7 @@ import {
 import Backtest from "./Backtest";
 import Dashboard from "./Dashboard";
 import Leaderboard from "./Leaderboard";
+import PaperTrading from "./PaperTrading";
 import BrsStyles from "./styles";
 
 type TabDef = { key: string; label: string; note?: string; universe?: boolean };
@@ -18,6 +19,7 @@ const TABS: TabDef[] = [
   { key: "dashboard", label: "Dashboard" },
   { key: "qualified", label: "All Qualified Stocks", universe: false,
     note: "Every gate passed: fundamental score, bull-run strength and combined score at their thresholds, a confirmed trend (stages 3-7), liquidity, current financial data and no critical red flag. Click any stock for the full analysis." },
+  { key: "paper", label: "Paper Trading" },
   { key: "early", label: "Early Bull-Run Stocks",
     note: "Stage 2: a new uptrend (price above a rising-or-flat 200-day with the 50-day above it) that the 8-point trend template has not confirmed yet. Unconfirmed setups, kept apart from the confirmed runs. In 10 years of history stage 2 on its own did not beat the median stock; treat these as a watchlist." },
   { key: "confirmed", label: "Confirmed Bull-Run Stocks", note: "Stage 3: at least 7 of the 8 trend-template points hold." },
@@ -211,7 +213,8 @@ export default function BullRun() {
       </nav>
       {tab === "dashboard" && <Dashboard s={s} go={go} backtest={bt} />}
       {tab === "backtest" && <Backtest bt={bt} />}
-      {tab !== "dashboard" && tab !== "backtest" && (
+      {tab === "paper" && <PaperTrading nonce={nonce} />}
+      {tab !== "dashboard" && tab !== "backtest" && tab !== "paper" && (
         <Leaderboard key={tab} tab={tab} facets={facets} watch={watch} onWatch={loadWatch} extraNote={cur.note}
           universeToggle={cur.universe !== false} nonce={nonce} />
       )}

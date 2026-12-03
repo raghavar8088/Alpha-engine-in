@@ -144,6 +144,14 @@ export default function BrsStyles() {
       .brs .stagebar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 1px; }
       .brs .split { display: flex; gap: 8px; flex-wrap: wrap; }
       .brs details summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--brand); }
+      .brs dl.dres { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px 18px; margin: 10px 0 16px; }
+      .brs dl.dres > div { border-left: 2px solid var(--panel-border); padding-left: 12px; }
+      .brs dl.dres dt { font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+      .brs dl.dres dd { margin: 3px 0 0; font-size: 21px; font-weight: 800; font-family: var(--font-data, inherit); }
+      .brs dl.dres dd.s { font-size: 12px; font-weight: 500; color: var(--text-muted); font-family: inherit; line-height: 1.4; }
+      .brs .dres-days { border-top: 1px solid var(--panel-border); padding-top: 14px; }
+      .brs .tile .v.up { color: var(--gain); }
+      .brs .tile .v.down { color: var(--loss); }
     `}</style>
   );
 }

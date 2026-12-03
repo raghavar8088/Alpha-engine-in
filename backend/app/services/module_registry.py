@@ -291,6 +291,8 @@ _OFF_BEHAVIOUR: dict[str, tuple[tuple[str, ...], bool]] = {
     "commodity_positions": (("commodity_pos_positions",), False),
     "fno_positions": (("fno_positions", "manual_positions"), False),
     "fundamentals": (("fundamental_paper_positions",), False),
+    # OFF drains: no new paper purchases (pending ones are cancelled); stops and targets keep working until flat
+    "bull_run": (("bull_run_paper_positions",), True),
 }
 
 # Pages a module also lives on, beyond its own href.

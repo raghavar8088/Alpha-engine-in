@@ -66,6 +66,8 @@ export const fetchStock = (sym: string) => apiFetch(`${BR}/stock/${encodeURIComp
 export const fetchEvents = (days = 30) => apiFetch(`${BR}/events${qs({ days })}`);
 export const fetchRecord = () => apiFetch(`${BR}/record`);
 export const fetchBacktest = () => apiFetch(`${BR}/backtest`, { timeoutMs: 30000 });
+/** The paper book: Rs 10 lakh per qualified stock, stop -10%, half at +10%, the rest at +20%. */
+export const apiFetchPaper = () => apiFetch(`${BR}/paper`, { timeoutMs: 30000 });
 export const fetchConfig = () => apiFetch(`${BR}/config`);
 export const fetchStatus = () => apiFetch(`${BR}/status`);
 export const saveConfig = (body: Any) => apiFetch(`${BR}/config`, { method: "POST", body: JSON.stringify(body) });

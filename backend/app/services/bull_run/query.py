@@ -233,6 +233,8 @@ async def stock(sym: str) -> dict | None:
     eps = [e async for e in E.episodes.find({"sym": sym}, {"_id": 0}).sort("start", -1).limit(20)]
     evs = [e async for e in E.events.find({"sym": sym}, {"_id": 0}).sort("day", -1).limit(40)]
     wl = await E.watchlist.find_one({"_id": sym})
+    from app.services.bull_run import paper
+    paper_pos = [p async for p in paper.positions.find({"sym": sym}).sort("signal_day", -1).limit(10)]
     return {
         "row": row, "detail": {k.lstrip("_"): v for k, v in detail.items()}, "features": f,
         "statements": {"quarters": _tbl(page, "quarters"), "annual": _tbl(page, "profit_loss"),
@@ -244,7 +246,7 @@ async def stock(sym: str) -> dict | None:
                    "basis_note": page.get("basis_note")},
         "peers": peers, "sector": sector, "market": (st.get("header") or {}).get("market"),
         "strengths": strong, "weaknesses": weak, "thresholds": cfg["thresholds"], "weights": cfg["weights"],
-        "episodes": eps, "events": evs, "watch": bool(wl), "watch_note": (wl or {}).get("note"),
+        "episodes": eps, "events": evs, "watch": bool(wl), "watch_note": (wl or {}).get("note"), "paper": paper_pos,
         "category_labels": S.CATEGORY_LABELS,
         "not_available": [
             "gross margin (no cost-of-goods line in screener.in's summary statements)",

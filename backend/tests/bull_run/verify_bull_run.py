@@ -20,6 +20,7 @@ from xml.etree import ElementTree as ET
 import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+sys.path.insert(1, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "shared")))
 
 from app.services.bull_run import fund as F  # noqa: E402
 from app.services.bull_run import score as S  # noqa: E402
@@ -216,6 +217,78 @@ byh = {x["h"]: x for x in fc}
 check("forecast: 1D from the volatility model", byh["1d"]["status"] == "ok" and byh["1d"]["rr"] == 1.0)
 check("forecast: 6M from the stage history", byh["6m"]["status"] == "ok" and close(byh["6m"]["base"], round(math.expm1(0.05) * 100, 1)))
 check("forecast: missing horizons say insufficient", byh["1y"]["status"] == "insufficient" and byh["1w"]["status"] == "insufficient")
+
+# ── paper trading rules ──────────────────────────────────────────────────────────
+try:
+    from app.services.bull_run import paper as P
+except Exception:                         # a local interpreter without the app's database settings
+    import types
+    _db = types.ModuleType("app.core.db")
+
+    class _Stub(dict):
+        def __getitem__(self, k):
+            return None
+    _db.db = _Stub()
+    sys.modules["app.core.db"] = _db
+    if "pymongo" not in sys.modules:
+        try:
+            import pymongo  # noqa: F401
+        except ImportError:
+            _pm = types.ModuleType("pymongo")
+            _pm.UpdateOne = lambda *a, **k: None
+            sys.modules["pymongo"] = _pm
+    from app.services.bull_run import paper as P
+
+lv = P.levels(1000.0)
+check("paper levels: stop -10%, targets +10% / +20%", lv == {"sl_px": 900.0, "t1_px": 1100.0, "t2_px": 1200.0})
+fb, fs = P.leg_fees(1_000_000, "BUY"), P.leg_fees(1_000_000, "SELL")
+check("delivery buy charges on Rs 10 lakh about Rs 1,211", 1200 < fb < 1225, str(fb))
+check("delivery sell charges on Rs 10 lakh about Rs 1,085 (incl. DP)", 1075 < fs < 1095, str(fs))
+pos0 = {"_id": "X-2026-12-03", "sym": "X", "status": "PENDING", "signal_day": "2026-12-03"}
+op = P.open_position(pos0, 1000.0, "2026-12-04T09:16:00+05:30", "2026-12-04")
+check("bought Rs 10 lakh in whole shares at the price + slippage", op["entry_px"] == 1000.5 and op["qty"] == 999)
+check("levels from the fill price", op["sl_px"] == round(1000.5 * 0.9, 2) and op["t2_px"] == round(1000.5 * 1.2, 2))
+a = P.on_price(op, 1105.0, "t1", "2026-12-05", False)
+check("target 1 sells half at the target price", a["t1_done"] and a["qty_open"] == 500 and a["exits"][0]["px"] == op["t1_px"]
+      and a["exits"][0]["qty"] == 499)
+b = P.on_price(a, 1210.0, "t2", "2026-12-08", False)
+check("target 2 sells the rest; the trade closes in profit", b["status"] == "CLOSED" and b["close_reason"] == "Target 2"
+      and b["pnl"] > 0 and b["exits"][1]["px"] == op["t2_px"])
+expect = 499 * (op["t1_px"] - 1000.5) + 500 * (op["t2_px"] - 1000.5) - op["buy_fees"] - b["exits"][0]["fees"] - b["exits"][1]["fees"]
+check("P&L = price gains less every charge", abs(b["pnl"] - expect) < 0.05, f"{b['pnl']} vs {expect:.2f}")
+s1 = P.on_price(op, 899.0, "sl", "2026-12-05", False)
+check("stop sells everything at the seen price less slippage", s1["status"] == "CLOSED" and s1["exits"][0]["qty"] == 999
+      and abs(s1["exits"][0]["px"] - 899.0 * (1 - P.SLIP)) < 0.01 and s1["pnl"] < 0)
+g = P.on_price(op, 1130.0, "open", "2026-12-05", True)
+check("a gap above target 1 fills at the opening price", g["exits"][0]["px"] == 1130.0)
+r_after = P.on_price(a, 899.0, "sl2", "2026-12-06", False)
+check("after target 1 the rest keeps the -10% stop", r_after["status"] == "CLOSED" and r_after["exits"][1]["qty"] == 500
+      and r_after["close_reason"] == "Stop loss")
+amb = P.on_day_bar(op, 1000.0, 1150.0, 880.0, 1010.0, "2026-12-05")
+check("a day touching the stop and a target takes the stop first", amb["status"] == "CLOSED"
+      and amb["close_reason"] == "Stop loss" and len(amb["exits"]) == 1)
+both = P.on_day_bar(op, 1000.0, 1250.0, 950.0, 1240.0, "2026-12-05")
+check("a day through both targets fills each at its price", both["status"] == "CLOSED" and
+      [e["reason"] for e in both["exits"]] == ["Target 1", "Target 2"] and both["exits"][0]["px"] == op["t1_px"])
+gd = P.on_day_bar(op, 850.0, 870.0, 840.0, 860.0, "2026-12-05")
+check("a gap below the stop fills at the open", gd["close_reason"] == "Stop loss (gap)" and abs(gd["exits"][0]["px"] - 850 * (1 - P.SLIP)) < 0.01)
+quiet = P.on_day_bar(op, 1000.0, 1050.0, 960.0, 1040.0, "2026-12-05")
+check("a quiet day only marks the close", quiet["status"] == "OPEN" and quiet["last_px"] == 1040.0)
+rb = P.restate(op, 0.5, "2026-12-10")
+check("a 1:1 bonus doubles the shares and halves every level", rb["qty"] == 1998 and rb["qty_open"] == 1998
+      and abs(rb["sl_px"] - op["sl_px"] * 0.5) < 0.01 and abs(rb["entry_px"] - 500.25) < 0.01)
+mk = P.mark({**op, "last_px": 1050.0})
+check("mark: unrealised P&L after the buy charges", abs(mk["unrealized"] - (999 * (1050 - 1000.5) - op["buy_fees"])) < 0.05)
+check("too dear for Rs 10 lakh is refused", P.open_position(pos0, 2_000_000.0, "t", "d") is None)
+from datetime import datetime as _dt
+_td = lambda d: d.weekday() < 5                          # noqa: E731 - weekdays as trading days for the test
+_ist = P.IST
+check("purchase day is the next session (Thu -> Fri)", P.first_session("2026-12-03", _td) == date(2026, 12, 4))
+check("purchase day skips the weekend (Fri -> Mon)", P.first_session("2026-12-04", _td) == date(2026, 12, 7))
+check("the live loop buys at the open (09:20)", P.live_fill_allowed("2026-12-03", _dt(2026, 12, 4, 9, 20, tzinfo=_ist), _td))
+check("not before 09:16", not P.live_fill_allowed("2026-12-03", _dt(2026, 12, 4, 9, 15, tzinfo=_ist), _td))
+check("a late start leaves it to the official open (11:00)", not P.live_fill_allowed("2026-12-03", _dt(2026, 12, 4, 11, 0, tzinfo=_ist), _td))
+check("never on the qualifying day itself", not P.live_fill_allowed("2026-12-03", _dt(2026, 12, 3, 9, 20, tzinfo=_ist), _td))
 
 # ── xlsx ─────────────────────────────────────────────────────────────────────────
 blob = xlsx.build(["Stock", "Score", "Flag"], [["ABC & Co <x>", 81.5, True], ["DEF", None, False]])
