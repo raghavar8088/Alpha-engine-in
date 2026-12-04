@@ -149,7 +149,9 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
     close_trade?: boolean;
     // true on a server that matches the account from the page (3 Dec 2026): a trade Delta no longer holds booked closed
     // here with no order, and contracts no trade owns closed on Delta
-    book_closed?: boolean; close_unmanaged?: boolean };
+    book_closed?: boolean; close_unmanaged?: boolean;
+    // true on a server that matches the account to the trades with one order for the difference (4 Dec 2026)
+    match_account?: boolean };
   rank_method?: string;
   pick_log?: { key: string; at: number; from: { contracts: number; on: boolean }; to: { contracts: number; on: boolean } }[];
   today: { live: number; shadow: number }; totals: { live: Totals; shadow: Totals }; picked_at: string; picks: Pick[];
@@ -183,15 +185,20 @@ export type BooksRow = { product: string; account: number; trades: number; diff:
   book?: BookTrade[]; outside?: OutsideOrder | null; close?: { side: "buy" | "sell"; size: number; reduce_only?: boolean };
   // the account holds MORE than the trades, yet an order this app did not send closed a side after these trades opened:
   // they are listed as maybe closed on Delta (only those with that evidence may be booked)
-  maybe?: boolean };
-/** Something the owner matched from the page (3 Dec 2026): a trade booked closed here, or contracts closed on Delta. */
-export type BookFix = { at: number; kind: "booked" | "closed_on_delta" | "close_failed"; product: string; desk?: string;
+  maybe?: boolean;
+  // 4 Dec 2026: the ONE order on Delta that makes the account hold what the trades hold (reduce-only when it only
+  // reduces), and with `unheld` whether Delta's order history was read (true with no `outside`: no order closed them)
+  match?: { side: "buy" | "sell"; size: number; reduce_only: boolean } | null; history_read?: boolean };
+/** Something the owner matched from the page (3 Dec 2026): a trade booked closed here, contracts closed on Delta, or
+ *  (4 Dec) the account matched to the trades with one order for the difference. */
+export type BookFix = { at: number; kind: "booked" | "closed_on_delta" | "close_failed" | "matched_on_delta" | "match_failed";
+  product: string; desk?: string;
   title?: string; id?: string; acct?: string; mkt?: string; side?: number | string; contracts?: number; size?: number;
   filled?: number; fill?: number | null; exit_price?: number | null; avg_price?: number | null; fee?: number | null;
   fees?: number | null; pnl_usd?: number | null; basis?: string | null; error?: string; all?: boolean;
-  account?: number; trades?: number };
+  account?: number; trades?: number; reduce_only?: boolean };
 export type AccountBooks = { at: number; ok: boolean | null; rows: BooksRow[]; why?: string | null; actions?: boolean;
-  fixes?: BookFix[] };
+  match?: boolean; fixes?: BookFix[] };
 /** A hybrid desk's protection (28 Nov 2026): per product, the stops resting on Delta (the nearest, up to `slots`) and
  *  the ones this server watches, the one safety stop for the whole net position, and the watcher's last look. */
 export type Protection = { slots: number;

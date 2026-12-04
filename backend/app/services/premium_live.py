@@ -271,6 +271,19 @@ be booked, the outside order and the close order. The same night TL-03's paper e
 buys on an account that held no BTCUSD, opening 2 contracts, so the account read +4 against the trades' +1 and TH-04's
 short (closed by the 19:51 buy) no longer showed as missing: such a trade is now listed as `maybe`, only when the
 order history shows an order not sent by this app that closed its side after it opened (_maybe_book).
+
+4 DEC 2026: MATCH THE ACCOUNT TO THE TRADES. The owner, on XAUTUSD at 10:03 IST: "trades in the application and delta
+exchange are not matching, fix this". Delta held -26 and the trades -48: the same 22 contracts Delta has held beyond the
+trades since 1 Dec (+192 against +170 the night before), now that the trades' net is short. _split reads a gap only by
+the nets' signs, so the page called them 22 short contracts "closed on Delta", with no order on Delta to show for it,
+and offered to book shorts. A gap with no such order is contracts no trade owns netted into the position. The fix the
+caution has named since 1 Dec (`fix`) is to trade the difference on Delta, and match_account now sends it from the
+page: ONE market order of the difference (_match_order), reduce-only whenever it only takes the position toward flat,
+else a plain market order (it then opens or adds the contracts the trades already hold and the account does not).
+Refused unless the difference, read again under the product's lock with no trade on it entering or closing, is
+exactly the side and size the page showed. No trade, switch or P&L here changes; it is logged like the others.
+books_report gives each row `match` (that order) and, with `unheld`, `history_read` (the order history was read: an
+`outside` of None then means no order closed them).
 """
 
 from __future__ import annotations
@@ -2925,7 +2938,9 @@ async def books_report(db=None) -> dict:
     not sent by this app that closed that side; with `unmanaged`, `close` - the reduce-only order close_unmanaged
     sends. `fixes`: what the owner matched from the page, newest first. `actions`: this server has both controls.
     Without `unheld`, a trade may still have been closed on Delta (a later order opened as much again): `book` then
-    lists, as `maybe`, only trades with evidence in Delta's order history (_maybe_book)."""
+    lists, as `maybe`, only trades with evidence in Delta's order history (_maybe_book). 4 Dec 2026: every row also
+    carries `match`, the one order match_account sends to make the account hold what the trades hold, and with `unheld`
+    `history_read` (False: the order history could not be read, so `outside` None says nothing)."""
     async with _BOOKS_LOCK:
         now = _now()
         if _BOOKS["out"] is not None and now - _BOOKS["at"] < BOOKS_TTL_S:
@@ -2983,18 +2998,19 @@ async def books_report(db=None) -> dict:
                    "fix": f"{'buy' if diff > 0 else 'sell'} {abs(diff)} {sym} on Delta"}
             sp = _split(h, w)
             row.update(sp)
+            row["match"] = _match_order(h, w)           # the one order on Delta that makes them match (4 Dec 2026)
             if sp["unmanaged"]:                         # Delta holds contracts no trade owns: closed on Delta
                 row["close"] = {"side": "sell" if h > 0 else "buy", "size": sp["unmanaged"], "reduce_only": True}
             mine = sorted(held_rows.get(sym, []), key=lambda kt: _opened(kt[1]))
             if sp["unheld"]:                            # trades Delta no longer holds: booked closed here
                 row["book"] = [_book_row(k, t, h, w) for k, t in mine]
-                row["outside"] = await _outside_safe(db, sym, min((_opened(t) for _k, t in mine), default=now),
-                                                     sp["unheld_side"])
+                row["outside"], row["history_read"] = await _outside_read(
+                    db, sym, min((_opened(t) for _k, t in mine), default=now), sp["unheld_side"])
             else:
                 await _maybe_book(db, row, sym, mine, h, w)
             rows.append(row)
         out = {"at": now, "ok": not any(r["show"] for r in rows), "rows": rows, "why": None, "actions": True,
-               "fixes": await _fixes(db)}
+               "match": True, "fixes": await _fixes(db)}
         _BOOKS.update(at=now, out=out)
         return out
 
@@ -3047,6 +3063,20 @@ def _side_unheld(have: int, want: int, side: int) -> bool:
     position instead of closing one (Close now refuses it, unless its own stop or target has filled)."""
     sp = _split(int(have), int(want))
     return sp["unheld"] > 0 and sp["held"] == 0 and sp["unheld_side"] == _sgn(int(side))
+
+
+def _match_order(have: int, want: int) -> dict | None:
+    """The ONE market order on Delta that makes the account (`have`) hold what the desks' trades hold (`want`), 4 Dec
+    2026: the side and size of the difference, and whether it can go reduce-only - only when it takes the position
+    toward flat without passing it (with `unmanaged` alone that is close_unmanaged's order). Otherwise it opens or adds
+    the contracts the trades hold and the account does not (a short the trades hold that Delta's netted position hides
+    behind contracts no trade owns, as XAUTUSD's 22 since 1 Dec). None when they already match."""
+    have, want = int(have), int(want)
+    diff = want - have
+    if not diff:
+        return None
+    return {"side": "buy" if diff > 0 else "sell", "size": abs(diff),
+            "reduce_only": have != 0 and _sgn(diff) == -_sgn(have) and abs(diff) <= abs(have)}
 
 
 def _opened(t: dict) -> float:
@@ -3140,14 +3170,21 @@ async def _maybe_book(db, row: dict, sym: str, mine: list, have: int, want: int)
     row.update(book=book, maybe=True, outside=_outside_view(max(ev.values(), key=lambda o: float(o.get("at") or 0))))
 
 
-async def _outside_safe(db, sym: str, since: float, side: int) -> dict | None:
-    """For the page: the newest outside order that closed trades of `side` on the product since `since`; never raises."""
+async def _outside_read(db, sym: str, since: float, side: int) -> tuple[dict | None, bool]:
+    """For the page: the newest outside order that closed trades of `side` on the product since `since`, and whether
+    the order history could be read at all (None with True = read, and no order not sent by this app closed them);
+    never raises."""
     try:
         o = _outside_for(await _outside_orders(db, sym, since), side, since)
     except Exception:                                  # noqa: BLE001 - an extra for the page
         logger.warning("[premium live] %s: Delta's order history could not be read for the page", sym, exc_info=True)
-        return None
-    return None if o is None else _outside_view(o)
+        return None, False
+    return (None if o is None else _outside_view(o)), True
+
+
+async def _outside_safe(db, sym: str, since: float, side: int) -> dict | None:
+    """For the page: the newest outside order that closed trades of `side` on the product since `since`; never raises."""
+    return (await _outside_read(db, sym, since, side))[0]
 
 
 def _hm(t: float | None) -> str:
@@ -4326,6 +4363,84 @@ async def close_unmanaged(product, size, confirm: str | None = None, pin: str | 
     return {"ok": True, **fix, "account_after": have + (filled if side == "buy" else -filled)}
 
 
+async def match_account(product, side, size, confirm: str | None = None, pin: str | None = None) -> dict:
+    """The owner, 4 Dec 2026: "trades in the application and delta exchange are not matching, fix this". ONE market
+    order on Delta for the difference between every desk's open trades and the account on a product (_match_order), so
+    the account then holds exactly what the trades hold - the fix the caution has named since 1 Dec. Reduce-only when it
+    only takes the position toward flat; otherwise a plain market order, which opens or adds the contracts the trades
+    hold and the account does not (XAUTUSD: -26 against -48, the trades' shorts hidden behind 22 contracts no trade owns:
+    sell 22). Refused unless the difference, read again under the product's lock with no trade on it entering or
+    closing, is exactly `side` and `size` as the page showed them. No trade, switch or P&L here changes. Needs
+    confirm=REAL MONEY (and the PIN when one is required)."""
+    db = _db()
+    if db is None:
+        return _refuse("the paper desk's database is not configured on this server")
+    sym = str(product or "").strip().upper()
+    if not any(sym in d.products for d in DESKS.values()):
+        return _refuse(f"{product!r} is not a product these desks trade")
+    sd = str(side or "").strip().lower()
+    if sd not in ("buy", "sell"):
+        return _refuse("buy or sell? The side is missing")
+    try:
+        n = int(size)
+    except (TypeError, ValueError):
+        return _refuse("how many contracts? A whole number is needed")
+    if n < 1:
+        return _refuse("how many contracts? At least 1")
+    if str(confirm or "").strip().upper() != CONFIRM:
+        return _refuse(f"matching the account sends a real market order on Delta: it needs the words {CONFIRM}")
+    with _use(_owner(sym)):
+        st = await _state(db)
+        why = await _check_pin(db, st, pin)
+        if why:
+            return _refuse(why)
+        async with _plock(sym):                     # no desk's trade on the product changes between the check and the order
+            busy = await _in_flight(db, sym)
+            if busy:
+                return _refuse(f"{busy}, so the account may not show it yet: nothing was sent; try again in a minute")
+            try:
+                prod = (await _products(db, st, {sym}))[sym]
+                have = _held_on(await D.positions(), prod)
+            except (DeltaError, KeyError) as exc:
+                return _refuse(f"Delta did not answer the check of the account ({exc}): nothing was sent")
+            want = (await _expected_net(db)).get(sym, 0)
+            m = _match_order(have, want)
+            if m is None:
+                return _refuse(f"the account already matches the trades on {sym} (both {have:+d}): nothing was sent",
+                               account=have, trades=want, match=None)
+            if m["side"] != sd or m["size"] != n:
+                return _refuse(f"the difference has changed: the account holds {have:+d} {sym} and the desks' open trades "
+                               f"come to {want:+d}, so the order that matches them is now {m['side']} {m['size']}: nothing "
+                               "was sent; the page shows the new one", account=have, trades=want, match=m)
+            cid = _cid(f"match|{sym}|{_now():.6f}|{os.urandom(4).hex()}", "m")   # "p5...": this app's own order
+            try:
+                o = await D.market(prod.id, n, sd, reduce_only=m["reduce_only"], client_order_id=cid)
+            except DeltaError as exc:
+                o = None
+                if exc.ambiguous:                   # the answer was lost: it may have gone through
+                    try:
+                        o = await D.order_by_client_id(cid)
+                    except DeltaError:
+                        o = None
+                if not o or not o.get("filled"):
+                    _BOOKS["at"] = 0.0
+                    await _log_fix(db, {"kind": "match_failed", "product": sym, "side": sd, "size": n, "cid": cid,
+                                        "reduce_only": m["reduce_only"], "error": str(exc)[:240], "account": have,
+                                        "trades": want})
+                    return _refuse(f"Delta {'did not answer' if exc.ambiguous else 'refused the order'} ({str(exc)[:200]}): "
+                                   "look at the account on Delta before trying again")
+    filled = int(o.get("filled") or 0)
+    fix = {"kind": "matched_on_delta", "product": sym, "side": sd, "size": n, "filled": filled,
+           "avg_price": o.get("avg_price"), "fee": o.get("commission"), "order_id": o.get("id"), "cid": cid,
+           "reduce_only": m["reduce_only"], "account": have, "trades": want}
+    _BOOKS["at"] = 0.0                              # the page's caution reads the account again
+    await _log_fix(db, fix)
+    logger.warning("[premium live] %s: matched the account to the trades: %s %d on Delta%s, %d filled at %s (account "
+                   "%+d, trades %+d)", sym, sd, n, ", reduce-only" if m["reduce_only"] else "", filled,
+                   o.get("avg_price"), have, want)
+    return {"ok": True, **fix, "account_after": have + (filled if sd == "buy" else -filled)}
+
+
 async def _set_risk_one(risk_usd, pin: str | None = None) -> dict:
     db = _db()
     if db is None:
@@ -5031,7 +5146,8 @@ async def _status_one() -> dict:
                    "waiting": len(_WAITING.get(_d().key, {})),
                    "pick_cfg": True, "lots_default": LOTS_DEFAULT, "lots_max": dict(LOTS_MAX),
                    "close_trade": True,        # this server closes one trade on the owner's ask (2 Dec 2026)
-                   "book_closed": True, "close_unmanaged": True},   # ... and matches the account from the page (3 Dec)
+                   "book_closed": True, "close_unmanaged": True,    # ... and matches the account from the page (3 Dec)
+                   "match_account": True},     # ... with one order for the difference (4 Dec)
         "pick_log": [x for x in (st.get("pick_log") or []) if isinstance(x, dict)][-30:], "rank_method": RANK_METHOD,
         "today": today, "totals": totals, "picked_at": _d().picked_at, "picks": picks,
         "results": None if res is None else res["desk"],

@@ -11,6 +11,10 @@ id) while four trades here stayed open with their stops resting on Delta; XAUTUS
 - close_unmanaged: ONE reduce-only market order for contracts Delta holds that no trade owns, never more than that.
 - Close now refuses a trade whose side Delta holds none of (its market order would open a position), unless a leg filled.
 - books_report lists it all for the page; the fixes are logged and listed.
+- 4 Dec 2026 (S16-S17), the owner: "trades in the application and delta exchange are not matching, fix this" - XAUTUSD
+  -26 against the trades' -48, the same 22 contracts Delta held beyond the trades since 1 Dec, now behind a short net.
+  match_account: ONE market order for the difference (reduce-only only when it only reduces), refused unless the
+  difference read again is exactly what the page showed.
 
 Run:  python backend/tests/premium_live/verify_books_fix.py
 It reuses verify_premium_live's fake exchange (faked at the HTTP layer), clock and helpers - no network, no database -
@@ -625,6 +629,141 @@ async def main():
     check("a direct call may still book it (the rule allows it; the page just does not suggest it)",
           M._bookable(3, 0, -1, 1) and tr(db, "live_crypto_trades", s4)["status"] == "open"
           and tr(db, "live_crypto_trades", l1)["status"] == "open")
+
+    section("S16. The owner's 4 Dec case: Delta longer than gold trades that net short, nothing closed there: sell the gap")
+    db = scene(gold=True)
+    M.D.hand("XAUTUSD", "buy", 2, reduce_only=False, price=3885.0)    # contracts no trade owns, from before (since 1 Dec)
+    V.advance(120)
+    ids = [V.paper(db, a, m, -1, 3885.0, 3900.0, 3860.0, ago=30 + i) for i, (a, m) in
+           enumerate((("DR-01", "XAUTUSD"), ("TL-04", "XAUTUSD"), ("DT-01", "XAUTUSD"), ("RU-02", "XAUTUSD")))]
+    lg = V.paper(db, "YT-14", "XAUUSD", 1, 3885.0, 3870.0, 3910.0, ago=25)
+    await V.cyc(db)
+    check("set up: four gold shorts and one long open here (net -3), the account -1 (two longs no trade owns)",
+          net(db, "XAUTUSD") == -3 and pos(GOLD) == -1
+          and all(tr(db, "live_delta_trades", i)["status"] == "open" for i in ids + [lg]), (net(db, "XAUTUSD"), pos(GOLD)))
+    r = await books(db)
+    V.advance(31)
+    r = await books(db)
+    rg = row_of(r, "XAUTUSD")
+    check("the row: account -1, trades -3 - by the nets alone 2 shorts 'unheld', nothing unmanaged, no close order",
+          rg and rg["show"] and rg["account"] == -1 and rg["trades"] == -3 and rg["unheld"] == 2
+          and rg["unheld_side"] == -1 and rg["unmanaged"] == 0 and "close" not in rg, rg)
+    check("but no order on Delta closed them: the history was read, nothing found",
+          rg and rg.get("history_read") is True and rg.get("outside") is None, rg and (rg.get("history_read"), rg.get("outside")))
+    check("the order that matches them: sell 2, NOT reduce-only (it adds to the short the trades hold)",
+          rg and rg.get("match") == {"side": "sell", "size": 2, "reduce_only": False}, rg and rg.get("match"))
+    check("the shorts are bookable by the rule, the long is not (the page lists only the bookable ones)",
+          rg and sorted((x["side"], x["bookable"]) for x in rg["book"]) == [(-1, True)] * 4 + [(1, False)], rg and rg["book"])
+    check("the server says it can send it", r.get("match") is True
+          and (await M.status("gold"))["limits"].get("match_account") is True)
+    sent = len(M.D.orders)
+    for args, frag in ((("XAUTUSD", "sell", 3, WORDS), "now sell 2"), (("XAUTUSD", "buy", 2, WORDS), "now sell 2"),
+                       (("XAUTUSD", "sell", 2, "no"), "REAL MONEY"), (("XAUUSD", "sell", 2, WORDS), "not a product"),
+                       (("XAUTUSD", "hold", 2, WORDS), "buy or sell"), (("XAUTUSD", "sell", 0, WORDS), "At least 1"),
+                       (("XAUTUSD", "sell", "x", WORDS), "whole number")):
+        rr = await M.match_account(*args)
+        check(f"refused, nothing sent: {frag}", not rr.get("ok") and frag in (rr.get("why") or "")
+              and len(M.D.orders) == sent, rr)
+    cfg0 = dict(V.st_of(db, "gold").get("pick_cfg") or {})
+    stops0, calls0 = len(M.D.stop_orders), len(M.D.calls)
+    rr = await M.match_account("xautusd", "SELL", 2, " real money ")
+    o = M.D.orders[sent:]
+    check("matched: ONE market sell of 2, not reduce-only, with this app's client id", rr.get("ok") and rr.get("filled") == 2
+          and len(o) == 1 and o[0]["side"] == "sell" and o[0]["size"] == 2 and not o[0].get("reduce_only")
+          and o[0]["product_id"] == GOLD and str(o[0].get("client_order_id") or "").startswith("p5"), (rr, o))
+    check("the account now holds what the trades hold (-3); every trade still open",
+          pos(GOLD) == -3 == net(db, "XAUTUSD") and rr.get("account_after") == -3
+          and all(tr(db, "live_delta_trades", i)["status"] == "open" for i in ids + [lg]),
+          (pos(GOLD), net(db, "XAUTUSD"), rr.get("account_after")))
+    check("no leg placed or cancelled, no switch or lots changed, the desk live", len(M.D.stop_orders) == stops0
+          and not any(c == ("DELETE", "/v2/orders") for c in M.D.calls[calls0:])
+          and dict(V.st_of(db, "gold").get("pick_cfg") or {}) == cfg0 and V.st_of(db, "gold").get("mode") == "live")
+    r = await books(db)
+    f0 = (r.get("fixes") or [{}])[0]
+    check("no gold row now; the list has the match with its fill, side and the numbers before",
+          row_of(r, "XAUTUSD") is None and f0.get("kind") == "matched_on_delta" and f0.get("filled") == 2
+          and f0.get("side") == "sell" and f0.get("reduce_only") is False and f0.get("account") == -1
+          and f0.get("trades") == -3, f0)
+    rr = await M.match_account("XAUTUSD", "sell", 2, WORDS)
+    check("again: refused, they already match; nothing sent", not rr.get("ok") and "already matches" in (rr.get("why") or "")
+          and len(M.D.orders) == sent + 1, rr)
+    check("this app's own match order is never taken for an outside one",
+          not any(str(x.get("client_order_id") or "").startswith("p5")
+                  for x in await M._outside_orders(db, "XAUTUSD", V.CLOCK[0] - 3600, fresh=True)))
+    await V.cyc(db)
+    check("the desk's next pass counts no mismatch", int(V.st_of(db, "gold").get("mismatch_checks") or 0) == 0,
+          V.st_of(db, "gold").get("mismatch"))
+    V.close_paper(db, ids[0], "target", 3860.0)
+    V.advance(5)
+    await V.cyc(db)
+    check("a short's strategy exits: closed with a buy of 1, and the account still equals the trades (-2)",
+          tr(db, "live_delta_trades", ids[0])["status"] == "closed" and pos(GOLD) == -2 == net(db, "XAUTUSD"),
+          (tr(db, "live_delta_trades", ids[0])["status"], pos(GOLD), net(db, "XAUTUSD")))
+
+    section("S17. Matching: reduce-only when it only reduces, across zero a plain order, never while a trade is in flight")
+    db = scene(gold=True)
+    V.paper(db, "RU-02", "XAUTUSD", 1, 3885.0, 3872.0, 3905.0)
+    await V.cyc(db)
+    M.D.hand("XAUTUSD", "buy", 4, reduce_only=False)                  # account +5, the trades +1
+    r = await books(db)
+    rg = row_of(r, "XAUTUSD")
+    check("account +5, trades +1: the match is close_unmanaged's own order, a reduce-only sell of 4",
+          rg and rg["match"] == {"side": "sell", "size": 4, "reduce_only": True}
+          and rg["close"] == {"side": "sell", "size": 4, "reduce_only": True}, rg)
+    sent = len(M.D.orders)
+    rr = await M.match_account("XAUTUSD", "sell", 4, WORDS)
+    check("sent reduce-only; the account +1 = the trades", rr.get("ok") and M.D.orders[sent].get("reduce_only") is True
+          and pos(GOLD) == 1 == net(db, "XAUTUSD"), (rr, pos(GOLD)))
+    M.D.hand("XAUTUSD", "sell", 4, reduce_only=False)                 # account -3, the trades +1: across zero
+    r = await books(db)
+    rg = row_of(r, "XAUTUSD")
+    check("account -3, trades +1: buy 4, not reduce-only (3 close the short, 1 opens the trade's long)",
+          rg and rg["match"] == {"side": "buy", "size": 4, "reduce_only": False}, rg and rg.get("match"))
+    db.live_delta_trades.docs.append({"_id": "x-closing", "mode": "live", "status": "closing", "product": "XAUTUSD",
+                                      "side": 1, "contracts": 1, "acct": "DR-01", "mkt": "XAUTUSD", "protect": "own",
+                                      "created_at": V.CLOCK[0], "updated_at": V.CLOCK[0]})
+    sent = len(M.D.orders)
+    rr = await M.match_account("XAUTUSD", "buy", 4, WORDS)
+    check("a trade closing on the product right now: refused, nothing sent", not rr.get("ok")
+          and "right now" in (rr.get("why") or "") and len(M.D.orders) == sent, rr)
+    db.live_delta_trades.docs[:] = [d for d in db.live_delta_trades.docs if d["_id"] != "x-closing"]
+    M.D.fail["market"] = "ambiguous"
+    rr = await M.match_account("XAUTUSD", "buy", 4, WORDS)
+    M.D.fail.pop("market")
+    check("Delta's answer lost but the order went through: found by its client id, matched",
+          rr.get("ok") and rr.get("filled") == 4 and pos(GOLD) == 1 == net(db, "XAUTUSD"), (rr, pos(GOLD)))
+    M.D.hand("XAUTUSD", "buy", 2, reduce_only=False)                  # account +3 against +1
+    V.advance(1)                                                      # the list is newest first
+    M.D.fail["market"] = "definite"
+    sent = len(M.D.orders)
+    rr = await M.match_account("XAUTUSD", "sell", 2, WORDS)
+    M.D.fail.pop("market")
+    check("Delta refuses the order: said so, the account unchanged", not rr.get("ok")
+          and "refused the order" in (rr.get("why") or "") and pos(GOLD) == 3, rr)
+    r = await books(db)
+    check("the list shows the failed match", (r.get("fixes") or [{}])[0].get("kind") == "match_failed",
+          (r.get("fixes") or [None])[0])
+    M.REQUIRE_PIN = True
+    rs = await M.match_account("XAUTUSD", "sell", 2, WORDS, "0000")
+    check("a PIN required: a wrong one refused, nothing sent", not rs.get("ok") and "wrong PIN" in (rs.get("why") or "")
+          and len(M.D.orders) == sent + 1, rs)
+    rs = await M.match_account("XAUTUSD", "sell", 2, WORDS, V.PIN)
+    check("the right PIN taken: account +1 = the trades", rs.get("ok") and pos(GOLD) == 1, rs)
+    M.REQUIRE_PIN = False
+    paths = {(next(iter(x.methods)), x.path) for x in R.router.routes}
+    check("POST /api/premium-paper/live/books/match is routed", ("POST", "/api/premium-paper/live/books/match") in paths)
+    M.D.hand("XAUTUSD", "sell", 3, reduce_only=False)                 # account -2 against +1
+    rr = await R.live_books_match({"product": "XAUTUSD", "side": "buy", "size": 3, "confirm": WORDS})
+    check("through the route: matched, with the fresh report", rr.get("ok") and isinstance(rr.get("books"), dict)
+          and pos(GOLD) == 1 == net(db, "XAUTUSD"), {k: rr.get(k) for k in ("ok", "why", "filled")})
+    rr = await R.live_books_match({"product": "XAUTUSD", "side": "buy", "size": 3})
+    check("through the route without the words: refused", not rr.get("ok") and "REAL MONEY" in (rr.get("why") or ""), rr)
+    check("the units: _match_order", M._match_order(-26, -48) == {"side": "sell", "size": 22, "reduce_only": False}
+          and M._match_order(192, 170) == {"side": "sell", "size": 22, "reduce_only": True}
+          and M._match_order(0, -3) == {"side": "sell", "size": 3, "reduce_only": False}
+          and M._match_order(-2, 0) == {"side": "buy", "size": 2, "reduce_only": True}
+          and M._match_order(5, -3) == {"side": "sell", "size": 8, "reduce_only": False}
+          and M._match_order(7, 7) is None)
 
     finish()
 

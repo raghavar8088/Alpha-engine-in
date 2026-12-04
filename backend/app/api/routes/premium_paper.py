@@ -20,6 +20,8 @@
        (one reduce-only market order)
   POST /api/premium-paper/live/books/book-all    {"product", "confirm"}: Delta holds none of a product: every open
        trade on it, on every desk, booked closed with no order
+  POST /api/premium-paper/live/books/match       {"product", "side", "size", "confirm"}: ONE market order on Delta for
+       the difference, so the account holds what every desk's open trades hold (reduce-only when it only reduces)
   GET  /api/premium-paper/live/notes/{desk}      each strategy's own note, {"notes": {"acct|mkt": {"text", "at"}}}
   POST /api/premium-paper/live/notes/{desk}      {"key": "acct|mkt", "text"}: set one (at most NOTE_MAX characters; an empty
        text removes it). Notes are the owner's words only: kept apart from the desks' state, never read by the engine.
@@ -285,6 +287,17 @@ async def live_books_book_all(payload: dict = Body(...), _user: dict = Depends(g
     closed with no order (3 Dec 2026): {"product", "confirm": "REAL MONEY"}."""
     from app.services import premium_live
     r = await premium_live.book_all_closed(payload.get("product"), payload.get("confirm"), payload.get("pin"))
+    return {**r, "books": await premium_live.books_report()}
+
+
+@router.post("/live/books/match")
+async def live_books_match(payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """The account matched to the desks' trades on a product (4 Dec 2026, the owner: "trades in the application and
+    delta exchange are not matching, fix this"): {"product", "side", "size", "confirm": "REAL MONEY"}. ONE market order
+    for the difference, refused unless the difference read again is exactly that side and size."""
+    from app.services import premium_live
+    r = await premium_live.match_account(payload.get("product"), payload.get("side"), payload.get("size"),
+                                         payload.get("confirm"), payload.get("pin"))
     return {**r, "books": await premium_live.books_report()}
 
 
