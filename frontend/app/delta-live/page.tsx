@@ -45,6 +45,7 @@ import LiveDelta, { MODE, ago, usd, tone, spct, px, ist, signedN, sideWord, book
   type BookTrade, type BookFix } from "../premium-strategies/LiveDelta";
 import { DayBlock, DayCalendar } from "../premium-strategies/dailyStrip";
 import { dollars } from "../premium-strategies/format";
+import { deltaSplit } from "./deltaSplit";
 
 type DeskKey = "crypto" | "gold";
 type BookKey = DeskKey | "premium_gold" | "premium_btc" | "premium_set01";
@@ -83,6 +84,11 @@ const PS1 = { key: "premium_set01" as const, label: "Premium Strategies Set 01",
   intro: "The four strategies you picked on 5 Dec from the Premium Strategies Crypto tab that were not already here: TD-11 (the first pullback to the previous session's point of control) and CP-14 (order-flow absorption) on bitcoin, and the ether books of SA-02 (KAMA trend) and DD-01 (over-extended RSI) on Delta's ETHUSD. The other eight you sent (DT-05, RU-06, TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) were already on the bitcoin desk, so they trade there, at its switches and lots. This is a separate real-money book with its own switch, lots, notes, trades and results; their records were frozen at 5 Dec 17:30 IST (5 to 35 closed paper trades each, t-stats 0.2 to 1.4, never backtested): none is proven to make money. It starts OFF, and its own Live trading switch turns it on." };
 const BOOKS: { key: BookKey; label: string; product: string; path: string; intro: string }[] = [...DESKS, PG, PB, PS1];
 const POLL_MS = 15000;
+// 5 Dec 2026 (the owner): Delta's own figure under "Open now" (see deltaSplit.ts)
+const SPLIT_TIP = "Delta adds up each coin's trades into one position. When one strategy buys while others are short (or "
+  + "the other way round), Delta books that part as realized at once - that money has already moved in the wallet - and "
+  + "shows only the rest as unrealized. The app keeps each strategy's trade open at its own price until it exits. Open "
+  + "now = Delta's unrealized + what Delta already realized from these same trades - their entry fees.";
 // 1 Dec 2026, the owner: "if anything is not matching with this module's trades, show it there at the top, like a
 // caution". Every desk's status carries `books` (premium_live.books_report, read at most every 20 s): per product, what
 // the Delta account holds against the sum of every desk's open real trades, whatever the desks' modes. A gap shows once
@@ -197,6 +203,12 @@ export default function DeltaLiveTradingPage() {
   const canFix = !!books?.actions;                     // a server that books and closes from here (3 Dec 2026)
   const canMatch = canFix && !!books?.match;           // ... and matches the account with one order (4 Dec 2026)
   const fixes = books?.fixes ?? [];
+  // 5 Dec 2026 (the owner): Delta's own figure under "Open now", split the way Delta books it (deltaSplit.ts); it adds
+  // up every desk's open trades against the account, so only with every desk read and a fresh account read
+  const allRead = BOOKS.every((d) => !!st[d.key] || (d.key === "premium_set01" && ps1Missing));
+  const cvOf = (p: string) => both.map((s) => Number((s.products?.[p] as { contract_value?: number } | undefined)?.contract_value))
+    .find((v) => v > 0);
+  const split = allRead && books && !books.why ? deltaSplit(both.flatMap((s) => s.open), books.account, cvOf) : null;
   const deskLabel = (k?: string) => BOOKS.find((b) => b.key === k)?.label ?? k ?? "—";
   // the PIN only when a server requires one (none since the owner's choice of 15 Nov); null = the owner cancelled
   const pinFor = (what: string): string | null => {
@@ -515,6 +527,11 @@ export default function DeltaLiveTradingPage() {
           <span className="dlx-k">Open now</span>
           <span className={`dlx-v ${open ? tone(openPnl) : ""}`}>{open ? usd(openPnl, true) : "0"}</span>
           <span className="dlx-s">{`${open} position${open === 1 ? "" : "s"} across all desks`}</span>
+          {split && open ? (
+            <span className="dlx-s" title={SPLIT_TIP}>
+              {`On Delta: ${usd(split.unrealised, true)} unrealized · ${usd(split.realised, true)} already realized · ${usd(-split.fees, true)} fees`}
+            </span>
+          ) : null}
         </div>
       </section>
 
@@ -700,6 +717,14 @@ export default function DeltaLiveTradingPage() {
             + "TD-11 and CP-14 on bitcoin, and the ether books of SA-02 and DD-01. The other eight you sent (DT-05, RU-06, "
             + "TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) trade on the bitcoin desk, at its switches and lots. The book "
             + "has its own switch (it starts OFF), lots, trades and results, on the same Delta account and wallet."}
+        </p>
+        <p>
+          {"Open now and Delta's Positions page: Delta adds up each coin's trades into one position, at one average "
+            + "entry. When one strategy buys while others are short (or the other way round), Delta books that part as "
+            + "realized at once and shows only the rest as unrealized; the app keeps each strategy's trade open at its "
+            + "own price until that strategy exits. The line under Open now splits it the same way: Delta's "
+            + "unrealized, what Delta has already realized from these same trades, and their entry fees. The three "
+            + "add up to Open now."}
         </p>
       </details>
 

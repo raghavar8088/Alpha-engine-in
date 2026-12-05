@@ -53,6 +53,12 @@ eight already on the bitcoin desk skipped. Pinned: the list, its records and set
 in it, the other desks unchanged and first; it starts OFF; switching it on confirms 10x on both products; its
 signals traded in it alone with its own order ids, the account checked against every book's trades; a close of
 its own; the paper desk told the four; its strategies' switches its own.
+
+5 Dec 2026, evening (section 51): the books report carries Delta's own net position per product (size and average
+entry) for the page's split of "Open now": pinned against the fake's Delta-like netting - two shorts and a long
+leave the shorts' average entry; what Delta realized = contract value x (size x entry - signed contracts x fill),
+whatever the price; the trades' open P&L = Delta's unrealized + that, at any price; every desk's page carries it;
+none when Delta does not answer.
 """
 
 import asyncio
@@ -3588,6 +3594,63 @@ async def main():
     check("50: a strategy of this book switched off is off here only (each book keeps its own switches and lots)",
           off50.get("ok") and next(p for p in s50c["picks"] if p["acct"] == "CP-14")["cfg"]["on"] is False
           and all(p["cfg"]["on"] for p in c50s["picks"] if p["acct"] in SKIPPED), off50)
+
+
+
+    # ── 51. 5 Dec: Delta's own figure under the page's "Open now" ─────────────────────────────────────────────────
+    section("51. 5 Dec: the books report carries Delta's own net position per product (size and average entry), so the "
+            "page can split Open now into Delta's unrealized, what Delta already realized when trades netted, and fees")
+    db = fresh()
+    for coll in (db.live_delta_state, db.live_crypto_state):
+        coll.docs[0].pop("sizing", None)                     # one contract a trade, as the desks trade now
+    M._BOOKS.update(at=0.0, out=None, seen={})
+    a51 = paper(db, "RU-06", "BTCUSD", -1, 69000.0, 69800.0, 68400.0, ago=10)
+    await cyc(db)
+    advance(20)
+    M.D.mid["BTCUSD"] = 69100.0
+    b51 = paper(db, "DT-01", "BTCUSD", -1, 69100.0, 69900.0, 68500.0, ago=10)
+    await cyc(db)
+    advance(20)
+    M.D.mid["BTCUSD"] = 69400.0
+    c51 = paper(db, "DT-05", "BTCUSD", 1, 69400.0, 68800.0, 70200.0, ago=10)
+    await cyc(db)
+    t51 = {k: trade(db, k) for k in (a51, b51, c51)}
+    M._BOOKS.update(at=0.0, out=None)
+    rep51 = await M.books_report(db)
+    acct51 = (rep51.get("account") or {}).get("BTCUSD")
+    cv51 = 0.001                                             # one BTCUSD contract
+    fa, fb, fc = (float((t51[k] or {}).get("fill") or 0) for k in (a51, b51, c51))
+    check("51: two bitcoin shorts, then a long, one contract each: Delta holds the net (short 1) at the shorts' average "
+          "entry - a buy against a short closes part of it and leaves the entry as it was - and the report carries "
+          "that, beside no difference",
+          all(t and t["status"] == "open" and t["contracts"] == 1 for t in t51.values())
+          and acct51 == {"size": -1, "entry": M.D.pos[BTC]["entry"]} and abs(acct51["entry"] - (fa + fb) / 2) < 1e-6
+          and rep51.get("ok") is True and not rep51.get("rows"),
+          (acct51, {k: (v or {}).get("status") for k, v in t51.items()}, rep51.get("rows")))
+    netted51 = cv51 * (acct51["size"] * acct51["entry"] - (-fa - fb + fc)) if acct51 else None
+    check("51: what Delta already realized when the long netted against the shorts = contract value x (Delta's size x "
+          "its entry - the trades' signed contracts x fill), whatever the price: here (the shorts' average - the long's "
+          "fill) x 1 contract, a loss",
+          netted51 is not None and abs(netted51 - ((fa + fb) / 2 - fc) * cv51) < 1e-9 and netted51 < 0,
+          (netted51, fa, fb, fc))
+    for m51 in (69400.0, 68000.0, 71000.0):
+        gross51 = sum(int(t["side"]) * int(t["contracts"]) * (m51 - float(t["fill"])) * cv51 for t in t51.values())
+        if abs(gross51 - (acct51["size"] * (m51 - acct51["entry"]) * cv51 + netted51)) > 1e-9:
+            break
+    else:
+        m51 = None
+    check("51: at any price, the trades' open P&L before fees = what Delta shows as unrealized (its size x (mark - "
+          "entry)) + what it already realized - so the page's three figures add up to Open now", m51 is None, m51)
+    s51 = await M.status("crypto")
+    check("51: every desk's page carries it with the books (the page needs no other read)",
+          ((s51.get("books") or {}).get("account") or {}).get("BTCUSD") == acct51, (s51.get("books") or {}).get("account"))
+    advance(30)                                              # past the report's 20 s
+    M.D.fail["positions"] = "definite"
+    rep51b = await M.books_report(db)
+    M.D.fail.pop("positions", None)
+    check("51: when Delta does not answer, the report carries no account (the page then shows no split, never an old one)",
+          rep51b.get("ok") is None and rep51b.get("account") is None and "did not answer" in (rep51b.get("why") or ""),
+          (rep51b.get("ok"), rep51b.get("account"), rep51b.get("why")))
 
 
 if __name__ == "__main__":

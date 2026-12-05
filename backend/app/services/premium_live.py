@@ -3005,7 +3005,13 @@ async def books_report(db=None) -> dict:
     Without `unheld`, a trade may still have been closed on Delta (a later order opened as much again): `book` then
     lists, as `maybe`, only trades with evidence in Delta's order history (_maybe_book). 4 Dec 2026: every row also
     carries `match`, the one order match_account sends to make the account hold what the trades hold, and with `unheld`
-    `history_read` (False: the order history could not be read, so `outside` None says nothing)."""
+    `history_read` (False: the order history could not be read, so `outside` None says nothing).
+
+    5 Dec 2026 (the owner: Delta's own figure under the page's "Open now"): `account` is Delta's own net position
+    per product as read here, {"size", "entry"} (its average entry; a product Delta holds none of is absent), and
+    None when Delta did not answer. With it the page splits Open now the way Delta books it: what Delta shows as
+    unrealized, what Delta already realized from these same trades when opposite ones netted (contract value x
+    (size x entry - the open trades' signed contracts x fill), whatever the price) and the trades' entry fees."""
     async with _BOOKS_LOCK:
         now = _now()
         if _BOOKS["out"] is not None and now - _BOOKS["at"] < BOOKS_TTL_S:
@@ -3037,13 +3043,16 @@ async def books_report(db=None) -> dict:
         try:
             pos = await D.positions()
         except DeltaError as exc:
-            out = {**(_BOOKS["out"] or {"rows": []}), "at": now, "ok": None, "why": f"Delta did not answer: {exc}"[:240]}
+            out = {**(_BOOKS["out"] or {"rows": []}), "at": now, "ok": None, "why": f"Delta did not answer: {exc}"[:240],
+                   "account": None}                # never an old read beside a failed one
             _BOOKS.update(at=now, out=out)
             return out
         have: dict[str, int] = {}
+        account: dict[str, dict] = {}                  # Delta's own net position per product, for the page (5 Dec)
         for v in pos.values():
             if v.get("symbol"):
                 have[v["symbol"]] = have.get(v["symbol"], 0) + int(v.get("size") or 0)
+                account[v["symbol"]] = {"size": have[v["symbol"]], "entry": float(v.get("entry") or 0.0) or None}
         seen: dict = _BOOKS["seen"]
         rows = []
         for sym in sorted({s for d in DESKS.values() for s in d.products} | set(per)):
@@ -3075,7 +3084,7 @@ async def books_report(db=None) -> dict:
                 await _maybe_book(db, row, sym, mine, h, w)
             rows.append(row)
         out = {"at": now, "ok": not any(r["show"] for r in rows), "rows": rows, "why": None, "actions": True,
-               "match": True, "fixes": await _fixes(db)}
+               "match": True, "fixes": await _fixes(db), "account": account}
         _BOOKS.update(at=now, out=out)
         return out
 

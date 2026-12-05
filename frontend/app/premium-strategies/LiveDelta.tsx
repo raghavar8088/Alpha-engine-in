@@ -132,7 +132,7 @@ export type LiveTrade = { id: string; acct: string; mkt: string; product: string
   // stop_id: the stop rests on Delta; stop_app: this server watches it (28 Nov 2026, gold); target_app: likewise (25 Nov)
   legs?: { stop?: string; stop_limit?: string; target?: string; stop_id?: string | null; stop_app?: string | null;
     target_app?: string | null };
-  paper_entry_t?: number | null };
+  paper_entry_t?: number | null; entry_fee?: number };
 type Totals = { trades: number; wins: number; pnl_usd: number; fees_usd: number; skipped: number; errors: number };
 export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boolean; pin_required?: boolean; mode: "off" | "shadow" | "live"; since?: number;
   armed_at?: number; switched_off?: string | null; last_error?: string | null; last_error_at?: number; errors_in_row?: number;
@@ -198,7 +198,9 @@ export type BookFix = { at: number; kind: "booked" | "closed_on_delta" | "close_
   fees?: number | null; pnl_usd?: number | null; basis?: string | null; error?: string; all?: boolean;
   account?: number; trades?: number; reduce_only?: boolean };
 export type AccountBooks = { at: number; ok: boolean | null; rows: BooksRow[]; why?: string | null; actions?: boolean;
-  match?: boolean; fixes?: BookFix[] };
+  match?: boolean; fixes?: BookFix[];
+  // Delta's own net position per product, {size, entry} (5 Dec 2026): the page's split of Open now (deltaSplit.ts)
+  account?: Record<string, { size: number; entry: number | null }> | null };
 /** A hybrid desk's protection (28 Nov 2026): per product, the stops resting on Delta (the nearest, up to `slots`) and
  *  the ones this server watches, the one safety stop for the whole net position, and the watcher's last look. */
 export type Protection = { slots: number;
