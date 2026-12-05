@@ -1647,8 +1647,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     {showDays ? (
                       <button type="button" className="ld-dbd"
                         title="Its day-by-day real-money P&L: the daily boxes, win and loss days, the daily table, cumulative curve, overall figures, a projection and every real trade"
-                        onClick={() => setDbd({ id: p.acct, name: p.name, capital: r?.peak_margin_usd ?? 0,
-                          market: `${p.product}${s.title ? ` · ${s.title}` : ""}`, real: { load: () => loadRealTrades(s.desk!, key) } })}>
+                        onClick={() => setDbd({ id: p.acct, name: p.name,
+                          // 5 Dec 2026: its trades on every book that lists it, so its return basis is the most margin it held on any
+                          capital: Math.max(r?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0),
+                          market: `${p.product}${s.title ? ` · ${s.title}` : ""}${p.history ? " · with its trades on the other books" : ""}`,
+                          real: { load: () => loadRealTrades(s.desk!, key, bookLabel) } })}>
                         View all details
                       </button>
                     ) : null}

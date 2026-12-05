@@ -14,7 +14,7 @@ import type { StripDay } from "./dailyStrip";
 type RealTrade = { id: string; acct: string; mkt: string; product?: string; side?: number; contracts?: number | null;
   fill?: number | null; exit_price?: number | null; mark?: number | null; status: string; pnl_usd?: number | null;
   unrealised_usd?: number | null; close_reason?: string | null; opened_at?: number | null; closed_at?: number | null;
-  created_at?: number | null; day_closed?: string | null };
+  created_at?: number | null; day_closed?: string | null; book?: string | null };
 type DaysResp = { configured_db?: boolean; days?: Record<string, [string, number, number, number][]>; trades?: RealTrade[] };
 export type DeskDays = { days: Record<string, StripDay[]> | null; state: "loading" | "ok" | "missing" | "error" };
 
@@ -55,13 +55,15 @@ export function useDeskDays(desk: string | undefined, stamp: string): DeskDays {
 const istDay = (t: number | null | undefined) => (t ? new Date((t + 19800) * 1000).toISOString().slice(0, 10) : "");
 
 /** A strategy's every real trade on a desk, newest first, as View all details reads trades: a closed one on the IST day
- *  it closed with its net P&L after Delta's fees, an open one with its P&L now (it counts in no day). */
-export async function loadRealTrades(desk: string, key: string): Promise<DbdTrade[]> {
+ *  it closed with its net P&L after Delta's fees, an open one with its P&L now (it counts in no day). Since 5 Dec 2026
+ *  the server sends its trades on every book that lists it: `label` names another book's after the symbol. */
+export async function loadRealTrades(desk: string, key: string, label?: (book: string) => string): Promise<DbdTrade[]> {
   const r = (await apiFetch(url(desk, key))) as DaysResp;
   return (r?.trades ?? []).map((t) => {
     const open = t.status !== "closed";
     return {
-      id: t.id, date: t.day_closed || istDay(t.closed_at), open, mkt: t.mkt, sym: t.product ?? t.mkt,
+      id: t.id, date: t.day_closed || istDay(t.closed_at), open, mkt: t.mkt,
+      sym: `${t.product ?? t.mkt}${t.book && t.book !== desk ? ` · ${label ? label(t.book) : t.book}` : ""}`,
       pnl: open ? (t.unrealised_usd ?? 0) : (t.pnl_usd ?? 0),
       side: t.side, qty: t.contracts ?? null, entry: t.fill ?? null, exit: t.exit_price ?? null, last: t.mark ?? null,
       entry_t: t.opened_at ?? t.created_at ?? null, exit_t: t.closed_at ?? null,

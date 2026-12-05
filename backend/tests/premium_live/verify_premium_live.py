@@ -75,6 +75,9 @@ real trades on the other desks, each row naming its book. Sections 40 and 48 fol
 5 Dec 2026, night, last (section 54): one real trade a signal across the books that list a strategy - on the first
 live book with it ON; the others copy nothing of it and show it on another book; a book with the strategy OFF
 passes it on. Sections 1-53 run with ONE_TRADE_A_SIGNAL off: each book copied a shared signal on its own until then.
+
+5 Dec 2026, night (section 55): a strategy's View all details list is the same on every book that lists it - its
+real trades on each of them, newest first, each naming its book; the desks' daily boxes stay their own.
 """
 
 import asyncio
@@ -3980,6 +3983,37 @@ async def main():
           any(x["_id"] == d54 and x.get("status") == "open" for x in db.live_pgset01_trades.docs)
           and (M.D.pos.get(GOLD) or {}).get("size", 0) == 0 and (await M._expected_net(db)).get("XAUTUSD", 0) == 0,
           ([(x["_id"], x.get("status")) for x in db.live_pgset01_trades.docs], M.D.pos.get(GOLD)))
+
+
+
+    # ── 55. 5 Dec (night): a strategy's trade list the same on every book that lists it ─────────────────────────────
+    section("55. 5 Dec (night): a strategy's View all details lists its real trades on every book that lists it, each "
+            "naming its book - the same list on each of them; the desks' daily boxes stay their own")
+    db = fresh()
+    db.live_delta_trades.docs += [
+        row48("TF-01", "closed", 1, 1, 3880.0, CLOCK[0] - 9000, CLOCK[0] - 8000, 1.2, mkt="XAUTUSD"),
+        row48("TF-01", "open", -1, 1, 3890.0, CLOCK[0] - 2000, mkt="XAUTUSD"),
+        row48("TC-11", "closed", 1, 1, 3880.0, CLOCK[0] - 7000, CLOCK[0] - 6500, 0.3, mkt="XAUTUSD")]   # another strategy
+    db.live_pgset01_trades.docs += [
+        row48("TF-01", "closed", -1, 2, 3895.0, CLOCK[0] - 6000, CLOCK[0] - 5000, -0.4, mkt="XAUTUSD")]
+    d55g = await M.days("gold", "TF-01|XAUTUSD")
+    d55s = await M.days("premium_gold_set01", "TF-01|XAUTUSD")
+    ids55g = [t["id"] for t in d55g.get("trades") or []]
+    ids55s = [t["id"] for t in d55s.get("trades") or []]
+    check("55: TF-01's list is the same on the gold desk and on the gold Set 01 - its two gold desk trades and its Set 01 "
+          "trade, newest first, each naming its book; another strategy's trade never in it",
+          ids55g == ids55s and len(ids55g) == 3 and [t["status"] for t in d55g["trades"]] == ["open", "closed", "closed"]
+          and [t["book"] for t in d55g["trades"]] == ["gold", "premium_gold_set01", "gold"]
+          and d55g.get("books") == d55s.get("books") == ["gold", "premium_gold_set01"]
+          and all(t["acct"] == "TF-01" for t in d55g["trades"]),
+          (ids55g, ids55s, d55g.get("books")))
+    d55n = await M.days("premium_gold_set01", "TNU-02|XAUTUSD")
+    d55d = await M.days("gold")
+    check("55: a strategy with no real trade anywhere: an empty list; each desk's daily boxes stay its own record (the gold "
+          "desk's TF-01 day counts its one closed trade, not the Set 01's)",
+          d55n.get("trades") == [] and d55n.get("books") == []
+          and sum(x[1] for x in (d55d.get("days") or {}).get("TF-01|XAUTUSD") or []) == 1,
+          (d55n.get("trades"), (d55d.get("days") or {}).get("TF-01|XAUTUSD")))
 
 
 if __name__ == "__main__":

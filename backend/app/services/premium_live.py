@@ -5667,7 +5667,11 @@ def _days_of(rows: list, now: float) -> dict[str, list]:
 
 
 async def days(desk: str = "gold", key: str | None = None) -> dict:
-    """Every strategy's real-money days on a desk, and with `key` that strategy's real trades (read only)."""
+    """Every strategy's real-money days on a desk, and with `key` that strategy's real trades (read only).
+
+    5 Dec 2026 (the owner: a strategy's trade list is the same in every set that has it): with `key`, its real
+    trades on EVERY desk that lists it (this one too), newest first, each naming its desk (`book`); `books` the desks
+    they came from. The days (each strategy's daily boxes) stay this desk's own record."""
     if desk not in DESKS:
         return {"error": f"unknown desk {desk!r}"}
     with _use(desk):
@@ -5680,9 +5684,18 @@ async def days(desk: str = "gold", key: str | None = None) -> dict:
         out: dict = {"configured_db": True, "desk": desk, "at": now, "days": _days_of(rows, now)}
         if key:
             acct, _, mkt = str(key).partition("|")
-            mine = [t async for t in _tc(db).find({"mode": "live", "status": {"$in": ["closed", *HELD]}, "acct": acct,
-                                                    "mkt": mkt}, proj)]
+            mine: list = []
+            books: list[str] = []
+            for k, d in DESKS.items():         # this desk and every other desk that lists the strategy (5 Dec)
+                if k != desk and (acct, mkt) not in d.pick:
+                    continue
+                part = [dict(t, book=k) async for t in getattr(db, d.trades_coll).find(
+                    {"mode": "live", "status": {"$in": ["closed", *HELD]}, "acct": acct, "mkt": mkt}, proj)]
+                if part:
+                    books.append(k)
+                    mine += part
             mine.sort(key=lambda t: -float(t.get("opened_at") or t.get("created_at") or 0))
             out["key"] = f"{acct}|{mkt}"
             out["trades"] = [_clean(t) for t in mine]
+            out["books"] = books
         return out
