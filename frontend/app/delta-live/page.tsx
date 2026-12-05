@@ -31,6 +31,11 @@
 // (unchanged): "Bitcoin strategies (BTCUSD)", "Ether strategies (ETHUSD)", "Best performers: Bitcoin" and "Best
 // performers: Ether" - its strategies all come from Premium Strategies, so its views split them by coin. ?tab=btc, eth,
 // best-btc or best-eth opens one.
+// 5 Dec 2026 (the owner's ask): the bitcoin desk's third tab, "Premium Strategies Set 01" - a SEPARATE real-money
+// book (premium_live's desk premium_set01) of the four new strategies among the twelve Premium Crypto rows the owner
+// sent (TD-11 and CP-14 on bitcoin, the ether books of SA-02 and DD-01; the other eight were bitcoin desk picks, so
+// they were skipped). It starts OFF. ?book=set01 (or ?desk=premium_set01) opens it; the tab shows once the server has
+// the book (before that its route answers 404 and the page looks as it did).
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
@@ -42,8 +47,8 @@ import { DayBlock, DayCalendar } from "../premium-strategies/dailyStrip";
 import { dollars } from "../premium-strategies/format";
 
 type DeskKey = "crypto" | "gold";
-type BookKey = DeskKey | "premium_gold" | "premium_btc";
-type GoldTab = "all" | "premium" | ScopeKey;
+type BookKey = DeskKey | "premium_gold" | "premium_btc" | "premium_set01";
+type GoldTab = "all" | "premium" | "set01" | ScopeKey;
 const isScope = (t: string | null): t is ScopeKey => !!t && (SCOPE_KEYS as string[]).includes(t);
 // the four views' own lines at the top of their tab (29 Nov, evening)
 const SCOPE_INTRO: Record<ScopeKey, string> = {
@@ -71,7 +76,12 @@ const PG = { key: "premium_gold" as const, label: "Premium Gold Strategies", pro
 const PB = { key: "premium_btc" as const, label: "Premium 7 Strategies", product: "BTCUSD",
   path: "/api/premium-paper/live/desk/premium_btc",
   intro: "DT-05, TH-05, TL-03, DT-02, TH-01, PV-04 and TD-02 in a separate BTC book. It has its own lots, switches, notes, trades and results. It starts OFF. When both books are enabled, a shared signal can open a separate copy in each book, using the same Delta wallet." };
-const BOOKS: { key: BookKey; label: string; product: string; path: string; intro: string }[] = [...DESKS, PG, PB];
+// the bitcoin desk's third tab (5 Dec 2026): the four of the owner's twelve Premium Crypto picks that were not already
+// here, as a SEPARATE real-money book (premium_live's desk premium_set01); the other eight are bitcoin desk picks
+const PS1 = { key: "premium_set01" as const, label: "Premium Strategies Set 01", product: "BTCUSD · ETHUSD",
+  path: "/api/premium-paper/live/desk/premium_set01",
+  intro: "The four strategies you picked on 5 Dec from the Premium Strategies Crypto tab that were not already here: TD-11 (the first pullback to the previous session's point of control) and CP-14 (order-flow absorption) on bitcoin, and the ether books of SA-02 (KAMA trend) and DD-01 (over-extended RSI) on Delta's ETHUSD. The other eight you sent (DT-05, RU-06, TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) were already on the bitcoin desk, so they trade there, at its switches and lots. This is a separate real-money book with its own switch, lots, notes, trades and results; their records were frozen at 5 Dec 17:30 IST (5 to 35 closed paper trades each, t-stats 0.2 to 1.4, never backtested): none is proven to make money. It starts OFF, and its own Live trading switch turns it on." };
+const BOOKS: { key: BookKey; label: string; product: string; path: string; intro: string }[] = [...DESKS, PG, PB, PS1];
 const POLL_MS = 15000;
 // 1 Dec 2026, the owner: "if anything is not matching with this module's trades, show it there at the top, like a
 // caution". Every desk's status carries `books` (premium_live.books_report, read at most every 20 s): per product, what
@@ -100,8 +110,10 @@ type MatchOrder = NonNullable<BooksRow["match"]>;
 const matchLabel = (m: MatchOrder, product: string) => `${m.side === "sell" ? "Sell" : "Buy"} ${m.size} ${product} on Delta`;
 
 function useDesks() {
-  const [st, setSt] = useState<Record<BookKey, LiveStatus | null>>({ crypto: null, gold: null, premium_gold: null, premium_btc: null });
-  const [err, setErr] = useState<Record<BookKey, string | null>>({ crypto: null, gold: null, premium_gold: null, premium_btc: null });
+  const [st, setSt] = useState<Record<BookKey, LiveStatus | null>>({ crypto: null, gold: null, premium_gold: null, premium_btc: null,
+    premium_set01: null });
+  const [err, setErr] = useState<Record<BookKey, string | null>>({ crypto: null, gold: null, premium_gold: null, premium_btc: null,
+    premium_set01: null });
   const [now, setNow] = useState(() => Date.now() / 1000);
   const load = useCallback(async () => {
     await Promise.all(BOOKS.map(async (d) => {
@@ -138,6 +150,8 @@ export default function DeltaLiveTradingPage() {
       // ?desk=gold&book=premium, or ?desk=premium_gold, opens the gold desk's Premium Gold Strategies tab
       if (q === "premium_gold" || (q === "gold" && sp.get("book") === "premium")) { setDesk("gold"); setTab("premium"); }
       if (q === "premium_btc" || ((q === "crypto" || !q) && sp.get("book") === "premium")) { setDesk("crypto"); setTab("premium"); }
+      // ?book=set01, or ?desk=premium_set01, opens the bitcoin desk's third tab, Premium Strategies Set 01 (5 Dec)
+      if (q === "premium_set01" || ((q === "crypto" || !q) && sp.get("book") === "set01")) { setDesk("crypto"); setTab("set01"); }
       // ?desk=gold&tab=books (module, best-module, best-books) opens one of the gold desk's four views (29 Nov), and
       // ?tab=btc (eth, best-btc, best-eth) one of the bitcoin desk's (29 Nov, night)
       const v = sp.get("tab");
@@ -148,13 +162,16 @@ export default function DeltaLiveTradingPage() {
     try {
       const u = new URL(window.location.href);
       if (k === "crypto") u.searchParams.delete("desk"); else u.searchParams.set("desk", k);
-      if (t === "premium") u.searchParams.set("book", "premium"); else u.searchParams.delete("book");
+      if (t === "premium" || t === "set01") u.searchParams.set("book", t); else u.searchParams.delete("book");
       if (isScope(t) && SCOPES[t].desk === k) u.searchParams.set("tab", t); else u.searchParams.delete("tab");
       window.history.replaceState(null, "", u.toString());
     } catch { /* no URL */ }
   };
   const choose = (k: DeskKey) => { setDesk(k); setTab("all"); toUrl(k, "all"); };
   const chooseTab = (t: GoldTab) => { setTab(t); toUrl(desk, t); };
+  // 5 Dec 2026: Premium Strategies Set 01 shows once the server has the book (before that its route answers 404)
+  const ps1Missing = err.premium_set01 === "Not Found";
+  useEffect(() => { if (ps1Missing && tab === "set01") setTab("all"); }, [ps1Missing, tab]);
 
   // every real-money book on the account: the two desks and, from 24 Nov, the Premium Gold book (once the server has it)
   const both = BOOKS.map((d) => st[d.key]).filter((x): x is LiveStatus => !!x);
@@ -165,7 +182,8 @@ export default function DeltaLiveTradingPage() {
   const wins = both.reduce((a, s) => a + s.totals.live.wins, 0);
   const open = both.reduce((a, s) => a + s.open.length, 0);
   const openPnl = both.reduce((a, s) => a + s.open.reduce((b, t) => b + (t.unrealised_usd ?? 0), 0), 0);
-  const view: BookKey = tab === "premium" ? (desk === "gold" ? "premium_gold" : "premium_btc") : desk;
+  const view: BookKey = tab === "set01" && desk === "crypto" ? "premium_set01"
+    : tab === "premium" ? (desk === "gold" ? "premium_gold" : "premium_btc") : desk;
   const cur = BOOKS.find((d) => d.key === view)!;
   // one of a desk's four views (the gold desk's 29 Nov, the bitcoin desk's 29 Nov night)
   const scope: ScopeKey | null = isScope(tab) && SCOPES[tab].desk === desk ? tab : null;
@@ -571,6 +589,12 @@ export default function DeltaLiveTradingPage() {
                   <span>{`${PB.label} · ${st.premium_btc ? `${st.premium_btc.picks.length} strategies · ${st.premium_btc.mode.toUpperCase()} · ${st.premium_btc.open.length} open` : err.premium_btc ? "could not be read" : "loading"}`}</span>
                 </span>
               )}
+              {d.key === "crypto" && !ps1Missing && (
+                <span className="dlx-desk-book">
+                  <span className="dlx-desk-book-k">Third tab</span>
+                  <span>{`${PS1.label} · ${st.premium_set01 ? `${st.premium_set01.picks.length} strategies · ${st.premium_set01.mode.toUpperCase()} · ${st.premium_set01.open.length} open` : err.premium_set01 ? "could not be read" : "loading"}`}</span>
+                </span>
+              )}
             </button>
           );
         })}
@@ -588,6 +612,14 @@ export default function DeltaLiveTradingPage() {
               {PB.label} <span className="dlx-book-n">{st.premium_btc?.picks.length ?? "."}</span>
               {st.premium_btc && <span className={`dlx-pill ${(MODE[st.premium_btc.mode] ?? MODE.off).cls}`}>{st.premium_btc.mode.toUpperCase()}</span>}
             </button>
+            {!ps1Missing && (
+              // 5 Dec 2026: the bitcoin desk's third tab, a real-money book of its own (premium_set01)
+              <button type="button" role="tab" id="dlx-btc-set01" aria-selected={tab === "set01"} aria-controls="dlx-book-panel"
+                className={`dlx-book${tab === "set01" ? " on" : ""}`} onClick={() => chooseTab("set01")}>
+                {PS1.label} <span className="dlx-book-n">{st.premium_set01?.picks.length ?? "."}</span>
+                {st.premium_set01 && <span className={`dlx-pill ${(MODE[st.premium_set01.mode] ?? MODE.off).cls}`}>{st.premium_set01.mode.toUpperCase()}</span>}
+              </button>
+            )}
             {DESK_SCOPES.crypto.map((k) => (
               // the bitcoin desk's four views (29 Nov, night): the same desk, for those strategies only
               <button key={k} type="button" role="tab" id={`dlx-btc-${k}`} aria-selected={tab === k} aria-controls="dlx-book-panel"
@@ -661,6 +693,13 @@ export default function DeltaLiveTradingPage() {
           switch (it starts OFF), lots, trades and results, and its tab shows what any number of lots is worth in dollars
           and rupees. Every desk&apos;s strategies table shows the same under each strategy&apos;s lots. All of them share
           the one Delta account and its wallet.
+        </p>
+        <p>
+          {"The bitcoin desk's third tab, "}<b>Premium Strategies Set 01</b>{" (5 Dec), is a separate real-money book of "
+            + "the four strategies you picked that day from the Premium Strategies Crypto tab that were not already here: "
+            + "TD-11 and CP-14 on bitcoin, and the ether books of SA-02 and DD-01. The other eight you sent (DT-05, RU-06, "
+            + "TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) trade on the bitcoin desk, at its switches and lots. The book "
+            + "has its own switch (it starts OFF), lots, trades and results, on the same Delta account and wallet."}
         </p>
       </details>
 

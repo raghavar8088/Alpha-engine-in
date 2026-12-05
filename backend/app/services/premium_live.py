@@ -284,6 +284,28 @@ Refused unless the difference, read again under the product's lock with no trade
 exactly the side and size the page showed. No trade, switch or P&L here changes; it is logged like the others.
 books_report gives each row `match` (that order) and, with `unheld`, `history_read` (the order history was read: an
 `outside` of None then means no order closed them).
+
+5 DEC 2026: A FIFTH BOOK, "PREMIUM STRATEGIES SET 01" (premium_set01), THE BITCOIN DESK'S THIRD TAB. The owner sent
+twelve rows of the Premium Strategies board's Crypto tab (every one in profit on paper) and asked for them on real money
+as a new group, "Premium Strategies Set 01", skipping any already here. Eight are the bitcoin desk's own picks on BTCUSD
+(DT-05, RU-06, TH-05, SC-02, TH-06, DT-02, SB-04, DT-01; DT-05, TH-05 and DT-02 are also in the Premium 7 book), so they
+stay where they are, at the switches and lots the owner set there (on 5 Dec five of them were switched OFF on the
+bitcoin desk). The other four are this book: TD-11 and CP-14 on BTCUSD, and the ETHER books of SA-02 and DD-01 on ETHUSD
+(DD-01's bitcoin book is a bitcoin desk pick; a pick is (account, market)).
+- Same engine and rules as the Premium 7 book: follow_all (every paper trade copied, however late, with its own stop and
+  target on Delta, the 7% stop cap), one contract a strategy until its lots are changed; its own state and trades
+  (live_pset01_*), switch (it starts OFF), lots, notes, records and tab. Order ids salted "pset01|", as every book that
+  shares a product. No history_from: none of the four has traded on another desk.
+- Its products are the bitcoin desk's, so the account check (_expected_net, books_report) sums its trades with that
+  desk's and the Premium 7 book's, and each trade closes only its own contracts. Going live reads both products'
+  leverage and sets 10x only where it is not already.
+- Added LAST in DESKS: every other desk's loop order and order ids, and the hybrid products' owner (_owner), unchanged.
+- The paper desk is told the four (live_priority): its quick pass runs TD-11's bitcoin book (a channel book); CP-14 (a
+  Crypto-playlist book) and the two ether books run in every full pass, as the bitcoin desk's ether books do.
+Records at NEW_PICKED_AT_9 (17:30 IST 5 Dec) by the Premium method above, re-proven first on three frozen records (TH-05,
+DT-05 and DD-04's ether book) through the app's read API: closed paper trades with qty > 0. TD-11's board shows 9 trades:
+one more was taken on paper past the sizing limits (paper_qty, qty 0), which no real-money desk copies. None of the four
+was ever backtested (Channel shortlist and Crypto playlist strategies).
 """
 
 from __future__ import annotations
@@ -416,6 +438,7 @@ NEW_PICKED_AT_5 = "2026-11-24T00:30:00+05:30"  # the owner's 24 Nov screenshots 
 NEW_PICKED_AT_6 = "2026-11-24T20:30:00+05:30"  # the Premium Gold book's six (24 Nov evening): their records as of this time
 NEW_PICKED_AT_7 = "2026-11-27T00:15:00+05:30"  # the Factory board's top 209 (27 Nov): the 152 new ones' records as of this time
 NEW_PICKED_AT_8 = "2026-11-28T00:40:00+05:30"  # every other Premium gold book (28 Nov): the 90 new ones' records as of this time
+NEW_PICKED_AT_9 = "2026-12-05T17:30:00+05:30"  # Premium Strategies Set 01 (the owner's 5 Dec screenshots): their records as of this time
 CONFIRM = "REAL MONEY"
 D = Delta()
 
@@ -1280,6 +1303,43 @@ PREMIUM_GOLD_NOTES = (
     "and recorded as \"Delta's 100-order limit full\", and the book stays on.",
     "Fees and funding are Delta's own, read from its fills. Profit and loss are in US dollars.",
 )
+# 5 Dec 2026, the owner's ask: the Premium Strategies board's Crypto rows they sent, on real money as a group of their
+# own, "Premium Strategies Set 01", skipping any already here. Eight of the twelve are the bitcoin desk's own picks
+# (DT-05, RU-06, TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01 on BTCUSD); these four are new: two bitcoin books and two
+# ether books (DD-01's bitcoin book is the bitcoin desk's; a pick is (account, market)). Records = their closed paper
+# trades with qty > 0 at NEW_PICKED_AT_9 (17:30 IST), in R, by the Premium method; none was ever backtested.
+PREMIUM_SET01_PICKS: tuple[Pick, ...] = (
+    Pick("TD-11", "BTCUSD", "BTCUSD", "First pullback to the previous session's point of control after price moves "
+         "away, 1:1 at 15% of ADR", 8, 0.64, 0.22, 62, "never backtested", NEW_PICKED_AT_9),
+    Pick("CP-14", "BTCUSD", "BTCUSD", "Order-flow absorption", 15, 5.52, 1.15, 60, "never backtested", NEW_PICKED_AT_9),
+    Pick("SA-02", "ETHUSD", "ETHUSD", "KAMA trend on 15 minutes and 4 hours, ADX over 50, choppiness under 50, narrow "
+         "bands, 2.5 ATR, 10-bar wait", 5, 2.74, 1.37, 80, "never backtested", NEW_PICKED_AT_9),
+    Pick("DD-01", "ETHUSD", "ETHUSD", "Over-extended RSI: RSI (14) crossing above 70 with the SSL trend and the TDFI, 1% "
+         "stop, half at 1%, rest at 2%", 35, 1.37, 0.21, 40, "never backtested", NEW_PICKED_AT_9),
+)
+PREMIUM_SET01_NOTES = (
+    "Real money on four strategies you picked on 5 Dec 2026 from the Premium Strategies board's Crypto tab, as a group "
+    "of their own: TD-11 (Trader Dale: the first pullback to the previous session's point of control) and CP-14 "
+    "(Booming Bulls: order-flow absorption) on bitcoin, and the ether books of SA-02 (Algo-trading with Saleh: KAMA "
+    "trend) and DD-01 (Trading with DaviddTech: over-extended RSI) on Delta's ETHUSD. The other eight rows you sent "
+    "(DT-05, RU-06, TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) were already on the bitcoin desk, so they were "
+    "skipped: they trade there, at that desk's switches and lots.",
+    "None is proven: none was ever backtested, and 5 to 35 paper trades picked them (TD-11 8, CP-14 15, SA-02's ether "
+    "book 5, DD-01's ether book 35; t-stats 0.2 to 1.4).",
+    "EVERY signal becomes a real position, as on the bitcoin desk: an open paper trade of the four is copied however "
+    "late this book sees it and however far the price has moved, with the paper's own stop and target on Delta (a stop "
+    "more than 7% away is pulled in to 7%). A copy waits while the price is not inside its stop and target with room, "
+    "while the paper desk is silent, while Delta gives no quote, or while the wallet has too little free margin. No "
+    "daily loss stop.",
+    "Size: each strategy's own lots, 1 until changed in this book's table (one bitcoin contract is 0.001 BTC, one "
+    "ether contract 0.01 ETH); every trade is capped at $2,500 of notional and at the product's most lots a trade.",
+    "This book starts OFF: its own switch, on this tab, turns it on (one confirmation). The bitcoin desk's switch does "
+    "not move it, nor this one the bitcoin desk.",
+    "Delta shows all of the account's BTCUSD trades, and all of its ETHUSD trades, as one position each: this book, the "
+    "bitcoin desk and the Premium 7 book are checked together against the account, and each trade closes only its own "
+    "contracts.",
+    "Fees and funding are Delta's own, read from its fills. Profit and loss are in US dollars.",
+)
 
 
 @dataclass(frozen=True)
@@ -1325,6 +1385,11 @@ DESKS: dict[str, Desk] = {
                          "PV-04 frozen paper R snapshot was not captured; see its current paper record. "
                          "Shared signals can create a separate copy in each enabled book.",),
                         CRYPTO_MAX_LAG_S, follow_all=True, cid_salt="pbtc|", history_from="crypto"),
+    # 5 Dec 2026: the bitcoin desk's third tab, the owner's "Premium Strategies Set 01" (two bitcoin and two ether
+    # books); LAST, so every other desk's loop order and each product's safety-stop owner (_owner) stay as they were
+    "premium_set01": Desk("premium_set01", "Premium Strategies Set 01", PREMIUM_SET01_PICKS, "live_pset01_state",
+                          "live_pset01_trades", CRYPTO_RISK_USD, CRYPTO_DAILY_STOP_USD, NEW_PICKED_AT_9,
+                          PREMIUM_SET01_NOTES, CRYPTO_MAX_LAG_S, follow_all=True, cid_salt="pset01|"),
 }
 if set(DESKS["gold"].products) & set(DESKS["crypto"].products):
     raise RuntimeError("two desks may never trade the same product")

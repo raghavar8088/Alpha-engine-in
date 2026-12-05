@@ -2316,7 +2316,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
 }
 
 export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic" }: {
-  desk?: "gold" | "crypto" | "premium_gold" | "premium_btc"; intro?: ReactNode;
+  desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01"; intro?: ReactNode;
   // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
   // strategies only; onMain opens the desk's own tab
   scope?: ScopeKey | null; onMain?: () => void;
