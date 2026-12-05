@@ -22,6 +22,9 @@ WHY THIS EXISTS (measured 2026-10-10, see INTRADAY_STOCKS_RESEARCH_AND_UPGRADE_P
 - 25 Nov 2026: the desk copies six Premium Strategies equity-intraday books instead (YT-23, SS-03,
   VWAP-U4, TW-01, DH-05, UP-03) from the paper desk's premium_trades, a fake here; the five tournament
   strategies are gone. The copy sections at the end are rewritten for that source.
+- 5 Dec 2026: three books only, TW-01 (kept), VB-01 and NJ-18 (added); YT-23, SS-03, VWAP-U4, DH-05 and
+  UP-03 were removed. Their paper trades are never copied again, their saved switches are ignored, and
+  their real records stay.
 """
 
 import asyncio
@@ -268,7 +271,16 @@ def run(coro):
     return asyncio.run(coro)
 
 
-# The desk's own strategies trade by the owner's override of the gate (since 25 Nov 2026 the six Premium
+def run_raises(coro):
+    """The exception the coroutine raised, or None when it returned."""
+    try:
+        asyncio.run(coro)
+    except Exception as exc:  # noqa: BLE001
+        return exc
+    return None
+
+
+# The desk's own strategies trade by the owner's override of the gate (since 5 Dec 2026 the three Premium
 # books). The gate's own machinery is checked on eight stand-ins with no override: it must still hold for
 # anything added.
 REAL_DESK = (LT.SELECTED, LT.SELECTED_BY_ID, dict(LT.OWNER_OVERRIDE))
@@ -624,26 +636,38 @@ check("the summary reports how much of the record is the broker's truth",
 check("…and how many closed trades still have no charges", h["charges_missing"] == 1)
 
 # ═════════════════════════════════════════════════════════════════════════════════
-section("THE OWNER'S DECISION (25 Nov 2026): SIX PREMIUM BOOKS")
+section("THE OWNER'S DECISION (5 Dec 2026): THREE PREMIUM BOOKS")
 
 use_real_desk()
-SIXIDS = ["YT-23", "SS-03", "VWAP-U4", "TW-01", "DH-05", "UP-03"]
-MKT = {"YT-23": "NSE15", "SS-03": "NSE5", "VWAP-U4": "VWAP", "TW-01": "NSE15", "DH-05": "NSE5", "UP-03": "NSE15"}
-SEL = "YT-23"
-check("the desk lists the six Premium books, in the order of the owner's screenshot",
-      [ls.strategy_id for ls in LT.SELECTED] == SIXIDS, [ls.strategy_id for ls in LT.SELECTED])
+DESKIDS = ["TW-01", "VB-01", "NJ-18"]
+REMOVED = ["YT-23", "SS-03", "VWAP-U4", "DH-05", "UP-03"]
+MKT = {"TW-01": "NSE15", "VB-01": "NSE5", "NJ-18": "NSE15"}
+SEL = "TW-01"
+check("the desk lists the three Premium books, in the order of the owner's screenshot",
+      [ls.strategy_id for ls in LT.SELECTED] == DESKIDS, [ls.strategy_id for ls in LT.SELECTED])
 check("…each with its paper book's market", {ls.strategy_id: ls.mkt for ls in LT.SELECTED} == MKT,
       {ls.strategy_id: ls.mkt for ls in LT.SELECTED})
 check("none of the five tournament strategies is left on the desk",
       not any(s.startswith("iv2_") for s in LT.SELECTED_BY_ID) and LT.COPY_SOURCE == SEL, list(LT.SELECTED_BY_ID))
-check("each override is written down, dated 25 Nov 2026, and only for the six",
-      set(LT.OWNER_OVERRIDE) == set(SIXIDS) and all("25 Nov 2026" in LT.OWNER_OVERRIDE[s] for s in SIXIDS),
-      LT.OWNER_OVERRIDE)
+check("none of the five Premium books removed on 5 Dec 2026 is left on the desk",
+      not set(REMOVED) & set(LT.SELECTED_BY_ID) and LT.COPY_SOURCES == tuple(DESKIDS), LT.COPY_SOURCES)
+check("each override is written down, dated 5 Dec 2026 (TW-01 also 25 Nov), and only for the three",
+      set(LT.OWNER_OVERRIDE) == set(DESKIDS) and all("5 Dec 2026" in LT.OWNER_OVERRIDE[s] for s in DESKIDS)
+      and "25 Nov" in LT.OWNER_OVERRIDE["TW-01"] and "CONFIRMED" in LT.OWNER_OVERRIDE["NJ-18"], LT.OWNER_OVERRIDE)
 check("the tournament's positions are no longer read at all", not hasattr(LT, "intraday_lab_positions_collection"))
 fresh()
-check("with no saved switch all six are on, and the desk itself stays disarmed",
-      run(LT._enabled_map()) == {s: True for s in SIXIDS} and run(LT.get_state())["armed"] is False,
+check("with no saved switch all three are on, and the desk itself stays disarmed",
+      run(LT._enabled_map()) == {s: True for s in DESKIDS} and run(LT.get_state())["armed"] is False,
       run(LT._enabled_map()))
+fresh(flags=[{"strategy_id": "DH-05", "enabled": False}, {"strategy_id": "YT-23", "enabled": True}])
+check("saved switches of removed strategies are ignored (the box holds DH-05 OFF): the three stay on",
+      run(LT._enabled_map()) == {s: True for s in DESKIDS}, run(LT._enabled_map()))
+check("…and a removed strategy's switch can no longer be set",
+      isinstance(run_raises(LT.set_strategy_enabled("YT-23", True)), LT.LiveTradingError))
+fresh(flags=[{"strategy_id": "VB-01", "enabled": False}])
+check("a saved switch of a desk strategy is kept (VB-01 OFF stays OFF)",
+      run(LT._enabled_map()) == {"TW-01": True, "VB-01": False, "NJ-18": True}, run(LT._enabled_map()))
+fresh()
 check("size unchanged: up to five at once, about Rs 30,000 each on 5x (Rs 1.5 lakh across the desk)",
       LT.MAX_OPEN_POSITIONS == 5 and LT.COPY_NOTIONAL == 30000.0 and LT.MIS_LEVERAGE == 5.0
       and LT.DESK_CEILING == 150000.0 and LT.PER_STRATEGY_ALLOCATION == 150000.0)
@@ -651,25 +675,25 @@ check("the copy window fits the paper desk's delay: 20 minutes", LT.COPY_WINDOW_
 
 fresh()
 chk = run(LT.arming_check())
-check("with no verdict on file, the six may be armed by the override", chk["allowed"] is True, chk["blockers"])
+check("with no verdict on file, the three may be armed by the override", chk["allowed"] is True, chk["blockers"])
 check("…the override is announced for each of them",
-      sum("OVERRIDDEN" in w for w in chk["warnings"]) == 6, chk["warnings"])
+      sum("OVERRIDDEN" in w for w in chk["warnings"]) == 3, chk["warnings"])
 check("…every row keeps its real verdict and says why it may trade",
       all(r["verdict"] == "NOT_REGISTERED" and r["validated"] is True and "overridden" in r["reason"]
           for r in chk["strategies"]), chk["strategies"][:1])
-check("…and the overridden count is reported apart", chk.get("overridden_enabled") == 6, chk.get("overridden_enabled"))
+check("…and the overridden count is reported apart", chk.get("overridden_enabled") == 3, chk.get("overridden_enabled"))
 run(LT.set_armed(True))
 check("set_armed(True) succeeds", run(LT.get_state())["armed"] is True)
 
 fresh(positions=[pos(opened_on=YESTERDAY, strategy_id=SEL)])
 check("the override never bypasses the ledger: a stale OPEN position still blocks arming",
       run(LT.arming_check())["allowed"] is False)
-fresh(flags=[{"strategy_id": s, "enabled": False} for s in SIXIDS])
-check("all six switched off: there is nothing to arm", run(LT.arming_check())["allowed"] is False)
+fresh(flags=[{"strategy_id": s, "enabled": False} for s in DESKIDS])
+check("all three switched off: there is nothing to arm", run(LT.arming_check())["allowed"] is False)
 fresh()
 board = run(LT.leaderboard())
-check("the leaderboard shows the override beside the verdict, for all six",
-      len(board) == 6 and all(b["validated"] is True and b["override"] and b["verdict"] == "NOT_REGISTERED" for b in board))
+check("the leaderboard shows the override beside the verdict, for all three",
+      len(board) == 3 and all(b["validated"] is True and b["override"] and b["verdict"] == "NOT_REGISTERED" for b in board))
 
 # ═════════════════════════════════════════════════════════════════════════════════
 section("COPYING THE PAPER DESK — copy_check")
@@ -679,7 +703,7 @@ NOW = datetime.now(timezone.utc)
 
 def parent(**kw):
     """A paper trade as _paper_parent gives it to the copy code."""
-    base = {"position_id": "YT-23|NSE15|INFY|1|1", "strategy_id": SEL, "book": "YT-23|NSE15", "symbol": "INFY",
+    base = {"position_id": "TW-01|NSE15|INFY|1|1", "strategy_id": SEL, "book": "TW-01|NSE15", "symbol": "INFY",
             "side": "BUY", "entry_price": 1500.0, "stoploss": 1485.0, "target": None, "status": "OPEN",
             "opened_on": TODAY, "opened_at": NOW - timedelta(seconds=420)}
     base.update(kw)
@@ -737,7 +761,7 @@ p = LT._paper_parent(t)
 check("a paper trade becomes a parent the copy code reads",
       p["position_id"] == t["_id"] and p["strategy_id"] == SEL and p["symbol"] == "INFY" and p["side"] == "BUY"
       and p["entry_price"] == 1500.0 and p["stoploss"] == 1485.0 and p["target"] == 1530.0 and p["status"] == "OPEN"
-      and p["book"] == "YT-23|NSE15" and p["opened_at"] == datetime.fromtimestamp(t["entry_t"], timezone.utc), p)
+      and p["book"] == "TW-01|NSE15" and p["opened_at"] == datetime.fromtimestamp(t["entry_t"], timezone.utc), p)
 check("…a short (-1) is a SELL", LT._paper_parent(ptrade(side=-1))["side"] == "SELL")
 check("…a closed one says so, with the paper's reason",
       LT._paper_parent(ptrade(open_=False))["status"] == "CLOSED" and LT._paper_parent(ptrade(open_=False))["exit_reason"] == "stop")
@@ -799,9 +823,9 @@ check("…same side, MIS market order", a.orders[0]["transactiontype"] == "BUY"
 check("…sized to about Rs 30,000 at the live price", a.orders[0]["quantity"] == int(30000 // 1501.0),
       a.orders[0]["quantity"])
 check("…recorded with its paper trade, book, stop and no fixed target",
-      rows and rows[0]["parent_id"] == t1["_id"] and rows[0]["parent_book"] == "YT-23|NSE15"
+      rows and rows[0]["parent_id"] == t1["_id"] and rows[0]["parent_book"] == "TW-01|NSE15"
       and rows[0]["stoploss"] == 1485.0 and rows[0]["target"] is None and rows[0]["copied_from"] == "premium_paper"
-      and rows[0]["strategy_id"] == SEL and rows[0]["strategy_name"].startswith("YT-23"),
+      and rows[0]["strategy_id"] == SEL and rows[0]["strategy_name"].startswith("TW-01"),
       rows and {k: rows[0].get(k) for k in ("parent_id", "parent_book", "copied_from", "strategy_name")})
 check("…and the decision is claimed in the ledger", (claim(t1["_id"]) or {}).get("decision") == "opened", claim(t1["_id"]))
 run(LT.scan_cycle(None))
@@ -873,17 +897,20 @@ run(LT.scan_cycle(None))
 check("the kill switch places no order", a.orders == [])
 
 never = [ptrade(acct="NJ-14", mkt="NSE5"),            # a Premium book that is not on the desk
+         ptrade(sym="TCS", acct="YT-23", mkt="NSE15"),  # books removed on 5 Dec 2026
+         ptrade(sym="INFY", acct="DH-05", mkt="NSE5", age=400),
+         ptrade(sym="SBIN", acct="VWAP-U4", mkt="VWAP", age=410),
          ptrade(sym="SBIN", open_=False),             # closed on paper
          ptrade(sym="ITC", day=YESTERDAY),            # an earlier session's
          ptrade(sym="LT", qty=0, skip="no cash left"),  # the paper account did not take it
-         ptrade(sym="WIPRO", mkt="NIFTY"),            # YT-23's OTHER book (index futures), not the one on the desk
+         ptrade(sym="WIPRO", mkt="NIFTY"),            # another market of a picked account: not its book on the desk
          ptrade(sym="HDFC", side=0)]                  # no side
 a = copy_desk(never)
 LT.instruments_collection = FakeCollection(SIX_INST + [{**INST, "symbol": "HDFC", "security_id": "1333"}])
 LT._equity_quote_map = lambda dhan, eqs: _async(({("NSE_EQ", i["security_id"]): {"last_price": 1501.0}
                                                   for i in SIX_INST}, {}))
 run(LT.scan_cycle(None))
-check("never copied: other books, closed, earlier-day, untaken (qty 0), another market of a picked account",
+check("never copied: other books (removed ones too), closed, earlier-day, untaken (qty 0), another market of a picked account",
       a.orders == [] and real_rows() == [], a.orders)
 
 a = copy_desk([t1], angel=CashAngel(cash="1500"))
@@ -1066,9 +1093,9 @@ section("THE PAPER DESK IS TOLD WHICH BOOKS TO RUN FIRST")
 fresh()
 ok1 = run(LT.publish_priority(force=True))
 doc = next((d for d in PAPER.premium_meta.docs if d["_id"] == LT.PRIORITY_DOC), None)
-check("the desk names its six books to the paper desk (premium_meta 'live_priority_nse')",
-      ok1 and doc and doc["books"] == [f"{s}|{MKT[s]}" for s in SIXIDS], doc)
-check("…switched on or not (the paper record is the strategy's own either way)", len(doc["books"]) == 6)
+check("the desk names its three books to the paper desk (premium_meta 'live_priority_nse')",
+      ok1 and doc and doc["books"] == ["TW-01|NSE15", "VB-01|NSE5", "NJ-18|NSE15"], doc)
+check("…switched on or not (the paper record is the strategy's own either way)", len(doc["books"]) == 3)
 check("…and not again until the refresh interval has passed", run(LT.publish_priority()) is False)
 LT._priority_at -= LT.PRIORITY_REFRESH_S + 1
 check("…then again", run(LT.publish_priority()) is True)
@@ -1191,7 +1218,7 @@ check("today's signals are listed for the page, with what happened",
       and ct[0]["strategy_id"] == SEL and ct[0]["parent_id"] == t1["_id"], ct)
 
 # ═════════════════════════════════════════════════════════════════════════════════
-section("SIX STRATEGIES, ONE POOL")
+section("THREE STRATEGIES, ONE POOL")
 
 
 def switch_on(*sids, off=()):
@@ -1206,7 +1233,7 @@ def multi_quotes(insts, ltp=1501.0):
         {("NSE_EQ", i["security_id"]): "test" for i in insts}))
 
 
-for sid in SIXIDS:
+for sid in DESKIDS:
     tr = ptrade(acct=sid, target=1530.0)
     a = copy_desk([tr])
     run(LT.scan_cycle(None))
@@ -1224,29 +1251,29 @@ run(LT.scan_cycle(None))
 check("one strategy switched off: its paper trade places no order and is not claimed",
       a.orders == [] and claim(tr["_id"]) is None)
 
-u1 = ptrade(acct="SS-03", age=430)
-u2 = ptrade(acct="DH-05", age=420, target=1530.0)
+u1 = ptrade(acct="VB-01", age=430)
+u2 = ptrade(acct="NJ-18", age=420, target=1530.0)
 a = copy_desk([u1, u2])
 run(LT.scan_cycle(None))
 check("two strategies, one stock: only the earlier entry is ordered",
-      len(a.orders) == 1 and [r["strategy_id"] for r in real_rows()] == ["SS-03"], [r["strategy_id"] for r in real_rows()])
+      len(a.orders) == 1 and [r["strategy_id"] for r in real_rows()] == ["VB-01"], [r["strategy_id"] for r in real_rows()])
 check("…the second is final, and says the desk already holds the stock",
       "already holds" in (claim(u2["_id"]) or {}).get("decision", ""), claim(u2["_id"]))
 run(LT.scan_cycle(None))
 check("…and it is never ordered later", len(a.orders) == 1)
 
-b2 = ptrade(acct="UP-03", side=-1, stop=1515.0, target=1490.0)
+b2 = ptrade(acct="NJ-18", side=-1, stop=1515.0, target=1490.0)
 a = copy_desk([b2], positions=[copied(entry_confirmed=True)])
 run(LT.scan_cycle(None))
 check("an opposite-side signal in a stock the desk holds is never ordered (Angel nets the stock)",
       a.orders == [] and "already holds" in (claim(b2["_id"]) or {}).get("decision", ""), claim(b2["_id"]))
 
-mix = ["YT-23", "SS-03", "VWAP-U4", "TW-01", "DH-05", "UP-03"]
+mix = ["TW-01", "VB-01", "NJ-18", "TW-01", "VB-01", "NJ-18"]
 mixed = [ptrade(sym=s, acct=mix[i], age=430 - i, target=None if i % 2 else 1530.0) for i, s in enumerate(SIX)]
 a = copy_desk(mixed, angel=CashAngel(cash="34272"))
 multi_quotes(SIX_INST)
 run(LT.scan_cycle(None))
-check("six strategies share ONE pool: six entries at once -> the first five are ordered",
+check("three strategies share ONE pool: six entries at once -> the first five are ordered",
       [o["tradingsymbol"] for o in a.orders] == [f"{s}-EQ" for s in SIX[:5]], [o["tradingsymbol"] for o in a.orders])
 check("…each real position carries its own strategy",
       [r["strategy_id"] for r in real_rows()] == mix[:5], [r["strategy_id"] for r in real_rows()])
@@ -1262,21 +1289,28 @@ a = copy_desk([t1], positions=[copied()])
 sm = run(LT.summary())
 check("the summary names where it copies from, the size and the override",
       sm["copy_from"] == "premium_paper" and sm["copy_source"] == SEL and sm["copy_notional"] == 30000.0
-      and sm["max_open_positions"] == 5 and set(sm["gate_override"]) == set(SIXIDS) and sm["copy_window_s"] == 1200.0,
+      and sm["max_open_positions"] == 5 and set(sm["gate_override"]) == set(DESKIDS) and sm["copy_window_s"] == 1200.0,
       {k: sm.get(k) for k in ("copy_from", "copy_source", "copy_notional", "copy_window_s")})
-check("…every strategy it can copy, with its switch, paper book and category (all six on)",
+check("…every strategy it can copy, with its switch, paper book and category (all three on)",
       [(c["strategy_id"], c["enabled"], c["book"]) for c in sm.get("copy_strategies", [])]
-      == [(s, True, f"{s}|{MKT[s]}") for s in SIXIDS] and sm.get("copy_sources") == SIXIDS
+      == [(s, True, f"{s}|{MKT[s]}") for s in DESKIDS] and sm.get("copy_sources") == DESKIDS
+      and sm.get("strategy_count") == 3
       and all(c.get("category") for c in sm["copy_strategies"]), sm.get("copy_strategies"))
 check("…and today's paper signals", isinstance(sm.get("copy_today"), list))
 op = run(LT.open_positions())
 check("open positions carry their paper trade and no target", op[0]["parent_id"] == t1["_id"] and op[0]["target"] is None)
-LT.live_trading_state_collection.docs.append({"_id": "copy|DH-05|NSE5|SBIN|1|1", "at": datetime.now(timezone.utc),
+LT.live_trading_state_collection.docs.append({"_id": "copy|NJ-18|NSE15|SBIN|1|1", "at": datetime.now(timezone.utc),
                                                "symbol": "SBIN", "side": "BUY", "decision": "opened",
-                                               "strategy_id": "DH-05", "strategy_name": LT.SELECTED_BY_ID["DH-05"].name})
+                                               "strategy_id": "NJ-18", "strategy_name": LT.SELECTED_BY_ID["NJ-18"].name})
+LT.live_trading_state_collection.docs.append({"_id": "copy|DH-05|NSE5|ITC|1|1", "at": datetime.now(timezone.utc),
+                                               "symbol": "ITC", "side": "SELL", "decision": "opened",
+                                               "strategy_id": "DH-05",
+                                               "strategy_name": "DH-05 · 9:15-9:20 opening range breakout, RSI 55, rising ADX"})
 ct = {c["parent_id"]: c for c in run(LT.copy_decisions_today())}
 check("today's signals name their strategy and keep the paper trade's whole id",
-      ct["DH-05|NSE5|SBIN|1|1"]["strategy_name"].startswith("DH-05"), ct)
+      ct["NJ-18|NSE15|SBIN|1|1"]["strategy_name"].startswith("NJ-18"), ct)
+check("…a claim of a strategy removed from the desk keeps its own saved name",
+      ct["DH-05|NSE5|ITC|1|1"]["strategy_name"].startswith("DH-05") and ct["DH-05|NSE5|ITC|1|1"]["strategy_id"] == "DH-05", ct)
 
 print()
 if FAILURES:

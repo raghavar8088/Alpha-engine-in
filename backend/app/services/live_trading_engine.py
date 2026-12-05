@@ -1,18 +1,21 @@
-"""Live Trading desk — REAL MONEY: six Premium Strategies equity-intraday books, copied from the paper desk.
+"""Live Trading desk — REAL MONEY: three Premium Strategies equity-intraday books, copied from the paper desk.
 
 Since 25 Nov 2026 (the owner's decision) this desk copies the Premium Strategies paper desk's NSE
 stock trades into REAL orders. When the paper desk (premium-paper-service, its `premium_trades`)
-records a new trade in one of this desk's six strategies (SELECTED) that is switched on, this desk
+records a new trade in one of this desk's strategies (SELECTED) that is switched on, this desk
 places the same-side REAL Angel One MIS market order (`copy_loop`), holds it to the paper trade's
 stop and target, and squares it off with the session (15:05 in closing-auction stocks, 15:12
 otherwise), or as soon as the paper trade closes.
 
-The six are the Equity intraday tab's top six by total return on 25 Nov 2026: YT-23, SS-03,
-VWAP-U4, TW-01, DH-05 and UP-03. None of them passed its test (the paper desk says so); the owner
-chose them for real money anyway. They replaced the five Intraday Stocks tournament strategies the
+Since 5 Dec 2026 (the owner's decision) the desk copies three books: TW-01, VB-01 and NJ-18, the
+top three of the Equity intraday tab's risk-adjusted rank that day. TW-01 was already on the desk;
+the five others it copied from 25 Nov 2026 (YT-23, SS-03, VWAP-U4, DH-05 and UP-03, that tab's
+top six by total return on 25 Nov with TW-01) were removed. Their real trades stay in the desk's
+records. None of the three passed its test (the paper desk says so); the owner chose them for real
+money anyway. The six of 25 Nov had replaced the five Intraday Stocks tournament strategies the
 desk copied until then (Selected ORB 15-min since 10 Nov 2026; Gap and Go, RSI(2) Extreme 15-min,
 Supertrend Flip 45-min and 1-hour since 16 Nov), and every record of the desk was deleted at the
-owner's request the same night (backed up on the server first).
+owner's request that night (backed up on the server first).
 
 All strategies share one pool: up to five real positions at a time, about Rs 30,000 each on
 Angel's 5x intraday leverage (Rs 6,000 of margin each), first come first served, and never two
@@ -80,19 +83,21 @@ STATE_ID = "engine"
 
 # ── the strategies, copied from the Premium Strategies paper desk ─────────────────────────
 #
-# THE OWNER'S DECISION (25 Nov 2026): this desk trades six of the Premium Strategies paper desk's
-# Equity intraday books, that tab's top six by total return on the day (the owner's screenshot; asked
-# "the 6 in the screenshot, all 14 in profit, or all 53?", they chose the six). Paper records then,
-# Rs 10 lakh accounts, 9-25 Nov 2026:
-#   YT-23    Vortex crossover outside congestion              NSE 15m  114 trades  +Rs 63,090
-#   SS-03    Lowest-volume opposite candle (Kushal Varshney)  NSE 5m    24 trades  +Rs 21,944
-#   VWAP-U4  U4: first-hour trend                             NSE 5m    32 trades  +Rs 16,735
-#   TW-01    15-minute ORB on a volume expansion, VWAP side   NSE 15m   16 trades  +Rs 12,905
-#   DH-05    9:15-9:20 ORB, RSI 55, rising ADX, Supertrend    NSE 5m    20 trades  +Rs 10,958
-#   UP-03    15-minute ADX curve: ADX through the DI lines    NSE 15m   28 trades  +Rs 10,318
-# None passed its test, and the paper desk's own banner says none is approved for real money. They
-# replace the five tournament strategies (Selected ORB 15-min, Gap and Go, RSI(2) Extreme 15-min,
-# Supertrend Flip 45-min and 1-hour), which were removed with all of the desk's records.
+# THE OWNER'S DECISION (5 Dec 2026): this desk trades three of the Premium Strategies paper desk's
+# Equity intraday books, the top three of that tab's risk-adjusted rank on the day (the owner's
+# screenshot: "remove the existing strategies, keep TW-01, add the remaining 2, let these 3 trade with
+# real money"). Paper records then, Rs 10 lakh accounts:
+#   TW-01    15-minute ORB on a volume expansion, VWAP side, session-low stop   NSE 15m  36 trades  +Rs 30,799
+#   VB-01    High-activity stock, first 15-minute high/low break on 5 minutes   NSE 5m   41 trades  +Rs 21,284
+#            before 2 PM, entry-candle stop (Vivek Bajaj)
+#   NJ-18    Gap of 0.3% + first 15-minute range breakout (Neeraj Joshi)         NSE 15m  89 trades  +Rs 19,594
+# None passed its test, and the paper desk's own banner says none is approved for real money.
+#
+# REMOVED ON 5 DEC 2026: YT-23, SS-03, VWAP-U4, DH-05 and UP-03, the rest of the six the owner chose on
+# 25 Nov 2026 (that tab's top six by total return then). Their real trades stay in the desk's records
+# (positions, trades, daily P&L); only new copies stop. The six had replaced the five tournament strategies
+# (Selected ORB 15-min, Gap and Go, RSI(2) Extreme 15-min, Supertrend Flip 45-min and 1-hour), which
+# were removed with all of the desk's records on 25 Nov.
 #
 # WHERE THE TRADES COME FROM. The paper desk replays each book over the day's finished 5-minute bars
 # of every NSE stock it follows and writes each trade to `premium_trades`, in the box's own MongoDB
@@ -102,7 +107,7 @@ STATE_ID = "engine"
 # trade the paper account took, of a switched-on strategy, entered today and still open.
 #
 # A PAPER TRADE ARRIVES MINUTES AFTER ITS ENTRY. It fills at the open of a 5-minute bar, and the
-# paper desk only sees that bar once it has finished; its quick pass then runs these six books right
+# paper desk only sees that bar once it has finished; its quick pass then runs this desk's books right
 # away (they are named to it in premium_meta 'live_priority_nse', see `publish_priority`). So a paper
 # entry reaches this desk about 6 to 10 minutes after its fill, and the copy is at the price then.
 # COPY_WINDOW_S is sized for that delay; a trade the price has already run away from (more than half
@@ -118,7 +123,7 @@ STATE_ID = "engine"
 # first served. The desk never holds two positions in one stock, because Angel nets a stock's MIS
 # position across strategies.
 #
-# SIZE (the owner's choice, 11 Nov 2026, with Rs 34,272 in the Angel account; kept on 25 Nov): up to
+# SIZE (the owner's choice, 11 Nov 2026, with Rs 34,272 in the Angel account; kept on 25 Nov and 5 Dec): up to
 # five positions at once, about Rs 30,000 each (Rs 6,000 of margin each at 5x; Rs 1.5 lakh and about
 # Rs 30,000 of margin with all five open), never more than MIS_LEVERAGE x the cash Angel reports.
 # Angel charges about Rs 58 a round trip on Rs 30,000 (0.19%). The paper accounts hold positions of
@@ -139,15 +144,13 @@ class CopyStrategy:
         return f"{self.strategy_id}|{self.mkt}"
 
 
-COPY_SOURCE = "YT-23"                # the desk's first strategy (main.py logs it at startup)
+COPY_SOURCE = "TW-01"                # the desk's first strategy (main.py logs it at startup)
 SELECTED = [
-    CopyStrategy(COPY_SOURCE, "YT-23 · Vortex crossover outside congestion", "15-min · YouTube top 20", "NSE15"),
-    CopyStrategy("SS-03", "SS-03 · Lowest-volume opposite candle", "5-min · 11 YouTube channels", "NSE5"),
-    CopyStrategy("VWAP-U4", "VWAP-U4 · First-hour trend", "5-min · VWAP study", "VWAP"),
-    CopyStrategy("TW-01", "TW-01 · 15-min opening range breakout on a volume expansion", "15-min · Channel shortlist",
+    CopyStrategy(COPY_SOURCE, "TW-01 · 15-min opening range breakout on a volume expansion", "15-min · Channel shortlist",
                  "NSE15"),
-    CopyStrategy("DH-05", "DH-05 · 9:15-9:20 opening range breakout, RSI 55, rising ADX", "5-min · 20 channels", "NSE5"),
-    CopyStrategy("UP-03", "UP-03 · 15-min ADX curve: ADX rising through the DI lines", "15-min · 20 channels", "NSE15"),
+    CopyStrategy("VB-01", "VB-01 · High-activity stock, first 15-min high/low break before 2 PM", "5-min · Channel shortlist",
+                 "NSE5"),
+    CopyStrategy("NJ-18", "NJ-18 · Gap of 0.3% + first 15-min range breakout", "15-min · 11 YouTube channels", "NSE15"),
 ]
 SELECTED_BY_ID = {ls.strategy_id: ls for ls in SELECTED}
 COPY_SOURCES = tuple(ls.strategy_id for ls in SELECTED)
@@ -173,11 +176,16 @@ PRODUCT_TYPE = "INTRADAY"          # MIS: intraday shorts allowed, everything sq
 DAILY_LOSS_BREAKER_PCT = 0.03      # same 3% desk breaker as the paper desk
 INITIAL_CAPITAL = DESK_CEILING     # the desk's notional ceiling, not money held (the real account is reported apart)
 
-# THE ARMING GATE IS OVERRIDDEN FOR THESE STRATEGIES by the owner's explicit decision of 25 Nov 2026:
-# they may place real orders without a CONFIRMED forward verdict. The override is per strategy and
-# written here, so the gate still stands for anything added later, and the page shows it.
-_OVERRIDE_25NOV = "the owner's decision of 25 Nov 2026 (real orders without a CONFIRMED forward verdict)"
-OWNER_OVERRIDE = {ls.strategy_id: _OVERRIDE_25NOV for ls in SELECTED}
+# THE ARMING GATE IS OVERRIDDEN FOR THESE STRATEGIES by the owner's explicit decisions (TW-01 on 25 Nov
+# 2026 and again on 5 Dec; VB-01 and NJ-18 on 5 Dec 2026): they may place real orders without a
+# CONFIRMED forward verdict. The override is per strategy and written here, so the gate still stands
+# for anything added later, and the page shows it.
+_WHY = "(real orders without a CONFIRMED forward verdict)"
+OWNER_OVERRIDE = {
+    "TW-01": f"the owner's decisions of 25 Nov and 5 Dec 2026 {_WHY}",
+    "VB-01": f"the owner's decision of 5 Dec 2026 {_WHY}",
+    "NJ-18": f"the owner's decision of 5 Dec 2026 {_WHY}",
+}
 
 class LiveTradingError(Exception):
     def __init__(self, detail: str):
@@ -232,8 +240,9 @@ async def get_state() -> dict:
 # That is the intended outcome. A strategy reaches real money by running as a paper
 # strategy, passing the walk-forward gate, being registered, and confirming forward.
 # (Until 10 Nov 2026. The owner then overrode the gate, by name in OWNER_OVERRIDE: for Selected ORB
-# on 10 Nov, the four tournament strategies added on 16 Nov, and since 25 Nov 2026 for the six Premium
-# Strategies books that replaced them. Everything else still needs its verdict.)
+# on 10 Nov, the four tournament strategies added on 16 Nov, from 25 Nov 2026 for the six Premium
+# Strategies books that replaced them, and since 5 Dec 2026 for TW-01, VB-01 and NJ-18. Everything else
+# still needs its verdict.)
 #
 # The verdict is re-checked on EVERY scan, not only when arming: a CONFIRMED strategy can
 # later FAIL its forward test, and the desk must stop ordering it on the cycle that happens.
@@ -443,8 +452,9 @@ async def _clear_rejects() -> None:
 
 async def _enabled_map() -> dict[str, bool]:
     flags = {f["strategy_id"]: bool(f.get("enabled", True)) async for f in live_trading_flags_collection.find({})}
-    # No saved flag: the strategy's own default (the six Premium books of 25 Nov 2026 start ON; the desk itself
-    # stays disarmed until the owner arms it).
+    # No saved flag: the strategy's own default (the Premium books start ON: the six of 25 Nov 2026, and VB-01 and
+    # NJ-18 on 5 Dec 2026; arming the desk is the owner's own click). Flags of strategies no longer on the desk are
+    # ignored.
     return {ls.strategy_id: flags.get(ls.strategy_id, ls.default_enabled) for ls in SELECTED}
 
 
@@ -1658,7 +1668,7 @@ async def summary() -> dict:
         "copy_source": COPY_SOURCE, "copy_sources": list(COPY_SOURCES),
         # Where the desk copies from (25 Nov 2026): the Premium Strategies paper desk's books.
         "copy_from": "premium_paper", "copy_window_s": COPY_WINDOW_S,
-        # Each strategy the desk can copy, with its switch and its paper book (six, one shared pool).
+        # Each strategy the desk can copy, with its switch and its paper book (three since 5 Dec 2026, one shared pool).
         "copy_strategies": [{"strategy_id": ls.strategy_id, "name": ls.name, "category": ls.category,
                              "book": ls.book,
                              "enabled": enabled_now.get(ls.strategy_id, ls.default_enabled),
@@ -1887,7 +1897,8 @@ async def copy_decisions_today() -> list[dict]:
             {"_id": {"$regex": "^copy\\|"}, "at": {"$gte": _session_start_utc()}}).sort("at", 1):
         if not str(d.get("_id", "")).startswith("copy|"):
             continue
-        # Every claim names its strategy (since 16 Nov 2026; the records before 25 Nov were deleted).
+        # Every claim names its strategy (since 16 Nov 2026; the records before 25 Nov were deleted). A strategy removed
+        # from the desk keeps the name saved in its claims.
         sid = d.get("strategy_id") or COPY_SOURCE
         known = SELECTED_BY_ID.get(sid)
         rows.append({"at": _iso(d.get("at")), "paper_opened_at": _iso(d.get("parent_opened_at")),

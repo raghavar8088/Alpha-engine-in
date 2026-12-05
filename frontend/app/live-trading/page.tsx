@@ -55,12 +55,12 @@ const pct = (v: number | null | undefined) =>
 const rs = (v: number) =>
   `${v > 0 ? "+" : v < 0 ? "−" : ""}₹${Math.abs(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-// Since 25 Nov 2026 the desk copies six Premium Strategies equity-intraday books (the Intraday Stocks
-// tournament's strategies from 10 to 25 Nov); these fields come with it.
+// Since 25 Nov 2026 the desk copies Premium Strategies equity-intraday books (the Intraday Stocks tournament's
+// strategies from 10 to 25 Nov): six until 5 Dec 2026, then TW-01, VB-01 and NJ-18; these fields come with it.
 type CopyDesk = {
   copy_notional?: number; mis_leverage?: number; max_open_positions?: number;
   copy_from?: string; copy_window_s?: number;
-  // Every strategy the desk can copy, with its switch and its paper book (six sharing one pool).
+  // Every strategy the desk can copy, with its switch and its paper book (three since 5 Dec 2026, sharing one pool).
   copy_strategies?: { strategy_id: string; name: string; enabled: boolean; override?: string | null; category?: string; book?: string }[];
   // Today's paper signals and what the desk did with each (since 12 Nov 2026).
   copy_today?: {
@@ -159,9 +159,25 @@ export default function LiveTradingPage() {
     return () => { live = false; };
   }, [closedN, realizedNow]);
   const stratDays = useMemo(() => (closed ? daysByStrategy(closed) : null), [closed]);
+  // Strategies no longer on the desk (5 Dec 2026: YT-23, SS-03, VWAP-U4, DH-05 and UP-03): their closed real trades,
+  // which stay in the desk's totals, so the table's rows and the desk's realised P&L can be told apart.
+  const removed = useMemo(() => {
+    if (!closed || !board.length) return null;
+    const onDesk = new Set(board.map((s) => s.strategy_id));
+    const by = new Map<string, { n: number; pnl: number }>();
+    for (const t of closed) {
+      if (onDesk.has(t.strategy_id)) continue;
+      const r = by.get(t.strategy_id) ?? { n: 0, pnl: 0 };
+      r.n += 1;
+      r.pnl += t.realized_pnl ?? 0;
+      by.set(t.strategy_id, r);
+    }
+    return by.size ? [...by.entries()].sort((a, b) => b[1].n - a[1].n) : null;
+  }, [closed, board]);
   const deskStrip = useMemo(() => deskDays(daily), [daily]);
 
   const armed = !!summary?.armed;
+  const deskCount = (summary as (LiveTradingSummary & CopyDesk) | null)?.copy_strategies?.length ?? 0;
   const killed = !!summary?.kill_switch;
   const angel = angelView?.data ?? summary?.angel;
   const angelHeldAt = angelView?.heldAt ?? null;
@@ -280,7 +296,7 @@ export default function LiveTradingPage() {
         refreshing={isRefreshing}
         crumb="Live Trading"
         title="Live Trading"
-        subtitle={`REAL-MONEY desk: when ARMED, copies the Premium Strategies paper desk's Equity intraday trades in the strategies switched on below (now: ${onNames(summary as (LiveTradingSummary & CopyDesk) | null)}) into real Angel One orders, a few minutes after each paper fill (the paper desk sees a 5-minute bar only once it has finished) — up to ${(summary as (LiveTradingSummary & CopyDesk) | null)?.max_open_positions ?? 5} positions at a time across them, one per stock, about ${inr((summary as (LiveTradingSummary & CopyDesk) | null)?.copy_notional ?? summary?.position_notional)} each on ${(summary as (LiveTradingSummary & CopyDesk) | null)?.mis_leverage ?? 5}x intraday (MIS) leverage, closed at the same stop or target, when the paper trade closes, or at the session square-off. Every order is INTRADAY (MIS). The forward-test gate is overridden for these six by your decision of 25 Nov 2026; none of them passed its test.`}
+        subtitle={`REAL-MONEY desk: when ARMED, copies the Premium Strategies paper desk's Equity intraday trades in the strategies switched on below (now: ${onNames(summary as (LiveTradingSummary & CopyDesk) | null)}) into real Angel One orders, a few minutes after each paper fill (the paper desk sees a 5-minute bar only once it has finished) — up to ${(summary as (LiveTradingSummary & CopyDesk) | null)?.max_open_positions ?? 5} positions at a time across them, one per stock, about ${inr((summary as (LiveTradingSummary & CopyDesk) | null)?.copy_notional ?? summary?.position_notional)} each on ${(summary as (LiveTradingSummary & CopyDesk) | null)?.mis_leverage ?? 5}x intraday (MIS) leverage, closed at the same stop or target, when the paper trade closes, or at the session square-off. Every order is INTRADAY (MIS). The forward-test gate is overridden for ${deskCount ? `all ${deskCount} of them` : "them"} by your decision of 5 Dec 2026 (TW-01 since 25 Nov 2026); none of them passed its test.`}
       />
 
       {error && <ErrorBanner message={error} />}
@@ -365,9 +381,9 @@ export default function LiveTradingPage() {
             A strategy reaches real money by running as a paper strategy, passing a walk-forward
             test, and then confirming its pre-registered expectation over at least 40 forward paper
             trades. Disable a strategy below to arm without it. The strategies here trade without
-            that confirmation: on 25 Nov 2026 you chose six Premium Strategies Equity intraday books
-            and overrode the gate for them (each only while its switch is on). None of them passed
-            its own test.
+            that confirmation: on 5 Dec 2026 you chose three Premium Strategies Equity intraday books,
+            TW-01 (on the desk since 25 Nov 2026), VB-01 and NJ-18, and overrode the gate for them (each
+            only while its switch is on). None of them passed its own test.
           </p>
         </div>
       )}
@@ -667,6 +683,13 @@ export default function LiveTradingPage() {
             </tbody>
           </table>
         </div>
+        {removed && (
+          <p className="muted pool-note removed-note">
+            {`No longer on this desk, so they place no new trades: ${removed
+              .map(([id, r]) => `${id} ${r.n} closed trade${r.n === 1 ? "" : "s"} ${signed(r.pnl)}`)
+              .join(" · ")}. Their real trades stay in the desk's totals, the daily P&L and the Trade history.`}
+          </p>
+        )}
       </GlassPanel>
 
       {(() => {
@@ -852,6 +875,7 @@ export default function LiveTradingPage() {
         .mini-switch.off .mini-label { right: 8px; }
         .muted { color: var(--text-faint); }
         .pool-note { margin: 0 0 10px; font-size: 12px; line-height: 1.5; }
+        .removed-note { margin: 10px 0 0; }
         .arm-banner.unknown { background: var(--canvas-soft); border-color: var(--panel-border); }
         .arm-banner.unknown .arm-title { color: var(--text-muted); }
         .switch.unknown { background: var(--text-faint); justify-content: center; }
