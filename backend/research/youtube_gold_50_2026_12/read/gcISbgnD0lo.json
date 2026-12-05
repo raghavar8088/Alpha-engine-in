@@ -1,0 +1,35 @@
+{
+  "video": "gcISbgnD0lo", "channel": "The Forex Geek", "title": "How to Trade RSI Divergence on GOLD – XAUUSD Strategy That Works", "language": "en",
+  "verdict": "ambiguous",
+  "why": "RSI divergence with a candlestick confirmation and a stop beyond the recent high/low are stated, but the confirmation is 'any' bullish/bearish candle pattern, timeframes are a menu (15m, 1h, 4h, daily), RSI length is 14 or 21, and the exit is offered as swing points, measured moves or a trailing stop with no default. No chart trade is walked through to a result.",
+  "gave": "Regular RSI divergence reversal on gold with candle confirmation, supply/demand or Fibonacci confluence, stop beyond the recent high/low, several target options",
+  "strategies": [
+    {
+      "name": "Gold RSI (14 or 21) regular divergence + candlestick confirmation, stop beyond the recent high/low, target swing points / measured move / trail (15m-daily)",
+      "category": "price_action",
+      "timeframes": ["15m", "1h", "4h", "1d"],
+      "indicators": [{"name": "RSI", "settings": "14 or 21"}],
+      "summary": "Wait for price to make a new high (low) while RSI makes a lower high (higher low), then a confirming candle pattern, then trade in the direction of the divergence. Stop goes just beyond the recent high or low; targets are previous swing points, measured moves or a trailing stop.",
+      "long_entry": "Price makes a new low while RSI makes a higher low (bullish regular divergence), then a bullish candlestick pattern (pin bar, bullish engulfing or any other)",
+      "short_entry": "Price makes a new high while RSI makes a lower high (bearish regular divergence), then a bearish pattern (bearish engulfing or any other)",
+      "confirmation": "A candlestick pattern; confluence with a supply/demand zone, Fibonacci and previous structure",
+      "stop": "Just beyond the recent high (sell) or recent low (buy)",
+      "target": "Previous swing points, measured moves, or trail the stop (no default)",
+      "rr": "not stated", "trailing": "Trail the stop to follow the move (one of the target options)", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "Works best when the market is overextended", "avoid": "Do not take every divergence blindly",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "Always manage your risk first",
+      "claims": "none with numbers",
+      "rules": [
+        {"kind": "setup", "label": "RSI length", "tag": "E", "text": "RSI length 14 or 21", "quote": "You can use 14 or you can use 21.", "t": "00:06:23"},
+        {"kind": "setup", "label": "Divergence", "tag": "E", "text": "Wait for price to make a new high or low while RSI does the opposite (regular divergence)", "quote": "Then you wait for price to make a new high or a new low.", "t": "00:06:23"},
+        {"kind": "entry", "label": "Candle confirm", "tag": "E", "text": "Enter in the direction of the divergence once a candlestick pattern confirms (bearish engulfing for a bearish divergence, pin bar or bullish engulfing for a bullish one)", "quote": "basically when you get your confirmation, then you can go ahead to execute", "t": "00:07:06"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop just beyond the recent high (sell) or recent low (buy)", "quote": "you place your stop loss just beyond the recent high or low depending on the direction.", "t": "00:07:48"},
+        {"kind": "target", "label": "Target options", "tag": "E", "text": "Targets: previous swing points, or measured moves, or trail the stop", "quote": "you can use previous swing points, can use measured moves.", "t": "00:08:30"},
+        {"kind": "management", "label": "Trail", "tag": "E", "text": "Alternatively trail the stop to follow the move", "quote": "You know, you can just trail your stop to follow the move.", "t": "00:08:30"},
+        {"kind": "timeframe", "label": "Timeframes", "tag": "E", "text": "Gold works with RSI on 15m (scalping), 1h or 4h (swing), daily (reversals)", "quote": "key time frames like you know 15 minutes for scalping, 1 hour or 4 hours for swing setups and the daily for trend reversals.", "t": "00:04:58"}
+      ],
+      "gaps": ["Which candlestick patterns count ('any other bearish candlestick pattern')", "How many bars/swings define a divergence; no minimum RSI difference", "Which timeframe to run (15m, 1h, 4h, daily offered)", "RSI 14 versus 21 with no default", "Target is three alternatives with no default (swing points, measured moves, trailing)", "Confluence (supply/demand, Fibonacci, structure) is advised but not defined as a rule", "Stop buffer beyond the high/low not given"],
+      "similar_existing": ["PT-02"], "similar_note": "PT-02 is RSI divergence + engulfing with the 1-hour trend and a 2R target; this one has no trend filter and no fixed target"
+    }
+  ]
+}

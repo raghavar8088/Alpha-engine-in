@@ -1,0 +1,38 @@
+{
+  "video": "zPo2sxvfrfY", "channel": "Trading World Fx", "title": "🚨 How I Catch GOLD (XAUUSD) Reversals Using RSI | High RR Trading Strategy | Gold Reversal Strategy", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Demonstrated on live gold (XAUUSD) charts. The trigger is an RSI(14) close back through 40 (60) on a confirming candle, but it only counts at a hand-drawn supply or demand zone the speaker never defines (he says he will teach zone marking in a later video), so the setup depends on a judgement.",
+  "gave": "RSI 40/60 lines; a candle closing back across 40 (60) at a supply/demand zone; stop at the swing low/high, 1:2 minimum, 5 or 15 minute charts",
+  "strategies": [
+    {
+      "name": "Gold 5/15-minute RSI 40/60 reversal at a drawn demand (supply) zone, confirmation candle, swing stop, 1:2",
+      "category": "price_action",
+      "timeframes": ["15m", "5m"],
+      "indicators": [{"name": "RSI", "settings": "default 14 on close, horizontal lines at 40 and 60"}],
+      "summary": "Price drops to a hand-drawn demand zone with RSI below 40. A bullish candle closes with RSI back above 40; buy at that close with the stop under the swing low and a first target of 1:2. Sells mirror this with RSI closing back below 60 at a supply zone.",
+      "long_entry": "Price at a demand zone, RSI came from below 40, a bullish (green) candle closes and RSI closes above 40; enter at that candle's close.",
+      "short_entry": "Price at a supply zone, RSI came from above 60, a bearish (red) candle closes and RSI closes below 60; enter at that candle's close.",
+      "confirmation": "Bullish engulfing or hammer (bearish engulfing / shooting star for sells) is a bonus; the RSI close through the line is the key.",
+      "stop": "Long: below the swing low. Short: above the zone or the swing high, whichever is nearest. Option: below the signal candle's low when the swing stop is large.",
+      "target": "Minimum first target 1:2; he says holding can give 1:3 or 1:4.",
+      "rr": "1:2 minimum",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Needs momentum (consecutive same-colour candles, higher highs or lower lows into the zone); do not trade sideways drift.",
+      "avoid": "Sideways market; RSI that has not come from beyond 40/60; 1 or 3 minute charts (noise); zones where no zone touch occurred.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Examples of 200-580 pips on 15 minute and 5 minute charts; no win rate given.",
+      "rules": [
+        {"kind": "setup", "label": "RSI lines", "tag": "E", "text": "Use RSI with horizontal lines at 40 and 60 instead of 30/70.", "quote": "rivarsal setaap ke lie aapako sabase pahale isakaa vailyoo rakhanaa hai 40 aur 60 jaisaa ki mainne bataayaa", "t": "00:04:12"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "Buy when a green candle closes with RSI back above 40 at a demand zone; entry at the candle's close.", "quote": "aap jaise hee green kaindal ke haaee pe aap rakhoge apanaa long entree sving lo ke neeche stop los rakhoge", "t": "00:08:28"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "First target at least 1:2.", "quote": "minimam pahalaa taaraget ej a biginar aapako 1:2 kaa rakhanaa hai", "t": "00:08:28"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Sell when a red candle closes and RSI closes below 60 at a supply zone.", "quote": "kaindal ke saath agar agar 60 ke neeche klojing detaa hai aur saath men aapakaa ek berish kaindal yahaan par kloj ho gayaa", "t": "00:09:13"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the zone or the swing high, whichever is nearest.", "quote": "haaee jo bhee najadeekee stop los hai vahaan par aapakaa esael rahegaa", "t": "00:09:53"},
+        {"kind": "timeframe", "label": "Timeframe", "tag": "E", "text": "Use 15 or 5 minutes; avoid 1 and 3 minutes.", "quote": "so betar hai aap 15 minats men tred karo yaa 5 minat men tred karo. 3 minat yaa 1 minat ko avoid karo.", "t": "00:09:53"},
+        {"kind": "filter", "label": "Zone only", "tag": "E", "text": "A trade is only taken when price taps a proper supply or demand zone; any setup elsewhere is skipped.", "quote": "kaheen bhee agar ban gayaa, kaheen bhee aapako setaap mil gayaa vo naheen lenaa hai.", "t": "00:12:04"}
+      ],
+      "gaps": ["How a supply or demand zone is drawn is not defined (promised for a later video)", "Whether RSI must have been beyond 40/60 or beyond 30/70 first", "Exact swing-low / swing-high lookback", "What counts as momentum or sideways", "Which bullish candle patterns are required", "Session and trade limits"],
+      "similar_existing": ["MA-04", "RU-07"], "similar_note": "differs: RSI lines are 40/60 with a zone filter, not 30/70 re-entry or Bollinger middle band"
+    }
+  ]
+}

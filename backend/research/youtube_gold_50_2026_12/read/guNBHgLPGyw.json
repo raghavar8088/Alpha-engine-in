@@ -1,0 +1,49 @@
+{
+  "video": "guNBHgLPGyw", "channel": "The Trading Tiger", "title": "Trade Gold With This ICT Silver Bullet Trading Strategy (XAUUSD) | Complete Trading Plan", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (5-minute swing sweep, then 1-minute market structure shift with displacement and a fair value gap inside 10:00-11:00 New York), stop (beyond the recent swing point) and exit (1:2 or the closest opposing liquidity, 75% off at 0.75R) are all spoken. The entry price and the target are each offered as options and the worked examples say 'one to risk to reward' (unclear 1:1 vs 1:2), listed in gaps.",
+  "gave": "A 'Diamond Bullet' gold method: 5-minute swing sweep, 1-minute structure shift in the 10:00-11:00 New York window, FVG/OB/market entry, swing stop, 1:2 or nearest liquidity, 75% off at 0.75R",
+  "strategies": [
+    {
+      "name": "Diamond Bullet: 5-minute swing sweep, 1-minute structure shift + FVG, 10:00-11:00 New York, swing stop, 1:2, 75% off at 0.75R",
+      "category": "smc",
+      "timeframes": ["5m", "1m"],
+      "indicators": [],
+      "summary": "At 9:30 New York mark the recent swing highs and lows on the 5-minute chart and wait for one to be swept with a rejection (no candle body close beyond it). Inside 10:00-11:00 drop to 1 minute and wait for a close beyond the recent swing (market structure shift) with displacement leaving a fair value gap, then enter and place the stop beyond the swing.",
+      "long_entry": "After a swing low is swept: 1-minute candle closes above the recent swing high with displacement leaving a fair value gap; enter at the FVG, an order block, their overlap, or at market",
+      "short_entry": "Mirror: after a swing high is swept, a 1-minute close below the recent swing low with displacement and an FVG",
+      "confirmation": "5-minute sweep must reject the level without a candle body closing beyond it; 1-minute candle must close (not just wick) beyond the swing",
+      "stop": "Beyond the recent swing point with a little room for spread; in examples sometimes just beyond the displacement candle",
+      "target": "1:2 risk to reward, or the closest opposing liquidity",
+      "rr": "1:2 (stated); worked examples say 'one to risk to reward'",
+      "trailing": "Optional: stop to the most recent protected swing point after the partial",
+      "breakeven": "not stated",
+      "sizing": "Speaker risks 2% per trade, any amount you are comfortable with",
+      "session": "Entries only 10:00-11:00 New York time; setup marked from 9:30; all times New York (UTC-4)",
+      "market_conditions": "Not stated; works on all pairs; no daily bias needed",
+      "avoid": "Beginners avoid days with high impact news at 10:00; no trade if nothing forms by 11:00; do not force trades",
+      "reentry": "not stated",
+      "max_trades": "not stated (trade for one hour a day)",
+      "risk_rules": "Take 75% off at 0.75R, rest runs to the final target",
+      "claims": "Calls it exceptionally high win rate; no figures",
+      "rules": [
+        {"kind": "setup", "label": "Mark swings", "tag": "E", "text": "At 9:30 New York on the 5-minute chart mark the recent swing highs and swing lows", "quote": "first you need to open the charts at 9:30 a.m. on the 5 minute time frame Mark all the recent swing highs and swing lows", "t": "00:02:00"},
+        {"kind": "setup", "label": "Swing sweep", "tag": "E", "text": "Wait for a swing high or low to be swept and the price to reject it without a candle body closing beyond", "quote": "next wait for either a swing high or swing low to be swept make sure the price rejects the level without closing with a candle body", "t": "00:00:50"},
+        {"kind": "session", "label": "Window", "tag": "E", "text": "Entries only between 10:00 and 11:00 New York time", "quote": "our trading window is from 10:00 a.m. to 11:00 a.m. which is when we look for trade entries", "t": "00:00:50"},
+        {"kind": "timeframe", "label": "1-minute shift", "tag": "E", "text": "After the sweep drop to 1 minute and wait for a market structure shift with displacement that leaves a fair value gap", "quote": "drop down to the 1 minute time frame and wait for a market structure shift with displacement which leaves be behind a fair value gap", "t": "00:01:32"},
+        {"kind": "setup", "label": "MSS definition", "tag": "E", "text": "Market structure shift = price closes beyond the recent swing point", "quote": "Market structure shift is when the price closes beyond the recent swing Point", "t": "00:01:32"},
+        {"kind": "entry", "label": "Entry price", "tag": "E", "text": "Enter at the FVG, an order block, or their overlap (the trader's preference)", "quote": "you'll enter the trade using the fvg an order block or the overlap of both whichever is your preferred entry pattern", "t": "00:02:21"},
+        {"kind": "entry", "label": "Market entry", "tag": "E", "text": "When the leg has no fair value gap the speaker enters with a market order", "quote": "since there's no fair value Gap in this leg to trade from I'll execute a market order", "t": "00:07:18"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop beyond the recent swing point", "quote": "place your stop loss beyond the recent swing point", "t": "00:02:21"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target 1:2 risk to reward", "quote": "aim for a one two risk to reward ratio which is sufficient to be profitable", "t": "00:02:21"},
+        {"kind": "target", "label": "Opposing liquidity", "tag": "E", "text": "Alternative target: the closest opposing liquidity", "quote": "you can also Target the closest opposing liquidity", "t": "00:02:21"},
+        {"kind": "management", "label": "Partial", "tag": "E", "text": "At 0.75R take 75% off and let the remaining 25% run to the final target", "quote": "once your trade reaches a 0.75 risk to reward ratio take 75% of your position off the table and let the remaining 25% run", "t": "00:03:05"},
+        {"kind": "management", "label": "Stop move", "tag": "E", "text": "Optionally move the stop to the most recent protected swing point after the partial", "quote": "you may also move your stop loss to the most recent protected swing point", "t": "00:03:05"},
+        {"kind": "risk", "label": "Risk 2%", "tag": "E", "text": "Speaker risks 2% per trade, any amount you are comfortable with", "quote": "take profit will be at a one to risk to reward ratio and I'll again be risking 2% this is what I prefer for this strategy", "t": "00:07:18"},
+        {"kind": "filter", "label": "News", "tag": "E", "text": "Beginners avoid days with high impact news at 10:00", "quote": "I suggest avoiding trading on days with high impact news at 10:00 a.m.", "t": "00:10:12"}
+      ],
+      "gaps": ["Worked examples say 'one to risk to reward' (heard as 1:1 or 1:2); the stated rule is 1:2", "No default among FVG / order block / overlap / market entry", "How much room for spread beyond the swing is not stated", "Which swing (nearest vs displacement candle) for the stop varies between examples", "How far back the swings marked at 9:30 go is not stated", "Whether the 75% partial applies with the 1:2 target and what happens to the stop by default not stated", "Whether the sweep must occur before 10:00 or only the entry is bound to the window is loosely stated"],
+      "similar_existing": ["JR-03", "FZ-01"], "similar_note": "Like the 1-minute FVG-break entries of JR-03 and FZ-01 but marks 5-minute swing highs/lows for the sweep, not a 9:30 range, and takes 75% at 0.75R"
+    }
+  ]
+}

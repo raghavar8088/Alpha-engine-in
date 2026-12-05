@@ -1,0 +1,42 @@
+{
+  "video": "ysW2HA_-z3w", "channel": "Forex Tester Online - Best Backtesting Software", "title": "This Is The Best Trading Strategy For Scalping On Gold (XAUUSD)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Entry (15-minute big engulfing zone, then a 1-minute structure break through a stop order), a stop above the zone and a 1:1 target are all spoken, but 'really big' engulfing and which micro-structure level counts are judgement calls he never defines, and the stop is placed variously above the zone, the candles or a level.",
+  "gave": "A 15-minute engulfing-candle zone traded on a 1-minute structure break with a sell/buy stop, stop above the zone, 1:1 target, demonstrated on gold",
+  "strategies": [
+    {
+      "name": "15-minute big engulfing zone, 1-minute structure break stop order, stop above the zone, 1:1",
+      "category": "price_action",
+      "timeframes": ["15m", "1m"],
+      "indicators": [{"name": "Engulfing bar", "settings": "candle pattern, only big ones"}],
+      "summary": "Mark a big 15-minute engulfing candle as a zone. When price returns into it, wait on the 1-minute chart for a market structure break and enter with a stop order. Stop goes above (below) the zone, target 1:1.",
+      "long_entry": "Mirror: a buy stop above the 1-minute structure high after price returns into a bullish zone (a buy stop is shown in the long example)",
+      "short_entry": "Price enters the 15-minute zone, then a sell stop under the last small 1-minute structure low; the level is updated as price makes new small highs",
+      "confirmation": "1-minute market structure break after price enters the zone",
+      "stop": "Above the zone (also placed above the candles or a structure level in examples)",
+      "target": "Risk reward 1:1",
+      "rr": "1:1 (he says any ratio can be used but tests with 1:1)",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "1% risk per trade",
+      "session": "London open mainly; examples also run into New York",
+      "market_conditions": "not stated",
+      "avoid": "Small engulfing candles; zone is dropped once price breaks it or after one trade is taken from it; late-session trades",
+      "reentry": "A used zone is not traded again; next engulfing candle gives the next zone",
+      "max_trades": "Preferably once or twice a day",
+      "risk_rules": "not stated",
+      "claims": "11 trades in 2 days, 73% win rate at 1:1, 5% profit on 1% risk (replay)",
+      "rules": [
+        {"kind": "timeframe", "label": "Timeframes", "tag": "E", "text": "15-minute chart for zones, 1-minute chart for entries", "quote": "So, we're going to be using the 15-minute and the 1-minute time frame.", "t": "00:00:43"},
+        {"kind": "session", "label": "London", "tag": "E", "text": "Zones are found at the London open", "quote": "we're going to go to the London open because obviously we're not going to be trading New York and the Asian session.", "t": "00:02:50"},
+        {"kind": "setup", "label": "Big engulfing", "tag": "E", "text": "Only really big engulfing candles are used as zones", "quote": "I personally only take the ones that are really big engulfing candles.", "t": "00:04:20"},
+        {"kind": "setup", "label": "1m watch", "tag": "E", "text": "After an engulfing candle, go to the 1-minute chart and watch price action at the zone", "quote": "So, once we've got an engulfing candle, we are going to come to the 1-minute time frame to see if we can see some price action happening.", "t": "00:05:05"},
+        {"kind": "entry", "label": "Structure break", "tag": "E", "text": "Enter when price breaks the small structure zone after entering the engulfing zone", "quote": "If the price breaks this zone here, I'm going to be entering", "t": "00:06:35"},
+        {"kind": "target", "label": "1:1", "tag": "E", "text": "Take profit at risk reward 1:1", "quote": "and the take profit is going to come down here to a risk reward of 1:1.", "t": "00:08:01"},
+        {"kind": "management", "label": "Zone used once", "tag": "E", "text": "A zone is dropped after one trade", "quote": "I'm going to not use this zone anymore because obviously I've already got a trade out of it.", "t": "00:08:45"},
+        {"kind": "stop", "label": "Above zone", "tag": "E", "text": "Stop loss above the zone", "quote": "the stop loss is going to be above the zone. I think that's a secure place.", "t": "00:10:48"}
+      ],
+      "gaps": ["How big an engulfing candle must be (ratio, ATR) is not defined", "Which 1-minute swing counts as the structure level is discretionary", "Stop alternatives: above the zone, above the candles, or above a structure level, no default beyond 'above the zone'", "How far above (buffer) not stated", "Exact zone boundaries (wick high of engulfed candle to candle low) only shown by drawing", "Zone invalidation distance ('if it goes too high up') not defined", "Long side only shown as mirror, session cut-off for late trades not defined", "Optional 24-minute max hold from the tester optimisation is a side remark"],
+      "similar_existing": ["BG-05"], "similar_note": "Related to supply/demand zone plus engulfing; differs by 15-minute engulfing zone with a 1-minute structure-break stop order and 1:1"
+    }
+  ]
+}

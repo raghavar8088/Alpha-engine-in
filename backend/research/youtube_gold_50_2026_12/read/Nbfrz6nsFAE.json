@@ -1,0 +1,95 @@
+{
+ "video": "Nbfrz6nsFAE",
+ "channel": "Atif Hussain",
+ "title": "The XAUUSD/Gold Strategy That Repeats Every Day",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Idea is clear (London high swept in New York, stop at the swept high) but the entry is left to the viewer ('use whatever entry you want ... fair value gap, order block, EMA'; he uses a Fibonacci with no level given), and the reward is 'a fixed risk-to-reward ratio' with no number, or the old low.",
+ "gave": "A New York session trade after the London high is swept: enter on the retracement, stop at the swept high, a fixed R or the old low as target",
+ "strategies": [
+  {
+   "long_entry": "mirror not demonstrated",
+   "short_entry": "After a sweep of London's high that quickly and aggressively reverses, enter on a retracement (any entry: FVG, order block, EMA; he uses a Fibonacci, level not given)",
+   "confirmation": "not stated",
+   "stop": "at the high that was swept",
+   "target": "the old low, or a fixed risk-to-reward ratio (number not stated)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "New York 7:00 to 10:00 or 11:00 Eastern, previous session London 2:00-5:00 Eastern",
+   "market_conditions": "not stated",
+   "avoid": "price that sweeps the high and then consolidates is not a sweep",
+   "reentry": "not stated",
+   "max_trades": "a setup every day",
+   "risk_rules": "not stated",
+   "claims": "indicator shows a 92% win rate",
+   "name": "New York short after London's high is swept and price drops sharply; limit on the retracement, stop at the swept high, fixed R or the old low",
+   "category": "smc",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Flux Charts liquidity sweep indicator",
+     "settings": "closed-source, only a marker"
+    }
+   ],
+   "summary": "Trade the New York session (best 7:00-10:00 Eastern) by reading London (2:00-5:00 Eastern). If London's high is taken out with a quick wick and an aggressive drop, bias is bearish; sell on a retracement with the stop at the swept high.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Sessions",
+     "tag": "E",
+     "text": "Trade New York by reading the London session first.",
+     "quote": "So, if you're trading New York session, you want to look at London session",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "setup",
+     "label": "Sweep",
+     "tag": "E",
+     "text": "A sweep is price taking out the high and quickly dropping; a consolidation above the high is not one.",
+     "quote": "It's a sweep when price comes up, takes out liquidity, and quickly drops",
+     "t": "00:04:54"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Enter on the retracement after the sweep; the entry method is the viewer's choice.",
+     "quote": "Use whatever entry you want, right? Does not matter. Fair value gap, order block, EMA, whatever you like",
+     "t": "00:07:45"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop goes at the swept high.",
+     "quote": "Your stop has to be at this high, right? Really important.",
+     "t": "00:07:45"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the old low or a fixed risk-to-reward ratio (ratio never stated).",
+     "quote": "you can target this old low, and a lot of traders do this, which is absolutely fine",
+     "t": "00:08:25"
+    }
+   ],
+   "gaps": [
+    "entry method is left open (Fibonacci level never named)",
+    "the risk-to-reward ratio is never given",
+    "how far the drop must go to count as aggressive is judgement",
+    "sweep detection used a closed-source Flux Charts indicator",
+    "long side not demonstrated"
+   ],
+   "similar_existing": [
+    "BB-07",
+    "SB-06"
+   ],
+   "similar_note": "Same sweep-of-prior-session-high idea as BB-07 / SB-06 but with an undefined entry"
+  }
+ ]
+}

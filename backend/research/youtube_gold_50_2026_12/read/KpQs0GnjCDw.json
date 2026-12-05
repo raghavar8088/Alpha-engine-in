@@ -1,0 +1,71 @@
+{
+  "video": "KpQs0GnjCDw",
+  "channel": "The High Probability Trading",
+  "title": "XAUUSD | The Best Time to Trade Gold (London–New York Overlap Strategy)",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Gold in the London-New York overlap. The side (15-minute EMA 200), the RSI 50 filter, the stop ('below structure') and the target ('next high, minimum 1:2') are spoken, but the trigger is a judgement he never defines: after a pullback 'into the EMA zone', on an unnamed lower timeframe, 'volume suddenly increases' and 'a strong candle forms' - no volume threshold, candle rule or entry timeframe is given.",
+  "gave": "a London-New York overlap gold pullback: the 15-minute EMA 200 sets the side, RSI holds above 50 in the pullback, a lower-timeframe volume surge with a strong candle is the entry; stop below structure, target the next high with at least 1:2",
+  "strategies": [
+    {
+      "name": "London-New York overlap: 15-minute EMA 200 side, a pullback with RSI holding 50, a lower-timeframe volume surge and strong candle; stop below structure, next high (at least 1:2)",
+      "category": "intraday",
+      "timeframes": ["15m", "1h"],
+      "indicators": [
+        {"name": "EMA", "settings": "200 on the 15-minute chart (trend side)"},
+        {"name": "RSI", "settings": "period not stated; level 50"},
+        {"name": "Volume", "settings": "standard volume bars; a sudden increase (no average or threshold given)"}
+      ],
+      "summary": "Trade gold in the London-New York overlap. On the 15-minute chart price above the EMA 200 means buys only (below, sells only), and flat EMAs mean no trade. Wait for a pullback back into 'the EMA zone' with RSI staying above 50 or quickly back above it, then on a lower timeframe enter when volume suddenly increases and a strong candle forms; stop below structure, target the next high with a minimum of 1:2. Beginners: 1-hour chart for the trend, 15-minute for entries.",
+      "long_entry": "Price above the 15-minute EMA 200; a pullback into the EMA zone in which RSI stays above 50 (or quickly returns above 50) and turns back up; then on a lower timeframe buy when volume suddenly increases and a strong candle forms",
+      "short_entry": "Mirror below the EMA 200 (sells only); the RSI and volume rules are only described for buys",
+      "confirmation": "RSI holding above 50 during the pullback and turning up, then a volume surge with a strong candle on the lower timeframe",
+      "stop": "Below structure (which swing, and any buffer, not said)",
+      "target": "The next high, with a minimum of 1:2 risk to reward",
+      "rr": "minimum 1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "London-New York overlap (clock times not given)",
+      "market_conditions": "A clear direction; no trade when the EMAs are flat; overbought / oversold ignored in strong trends",
+      "avoid": "Chasing a strong move; flat EMAs or no clear direction; a pullback that takes RSI below 50 (warning, not a strong setup); low volume in the pullback (wait); entering before volume confirms",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "None (calls it a high-probability 'sniper' entry)",
+      "rules": [
+        {"kind": "session", "label": "Overlap", "tag": "E", "text": "Trade the London-New York overlap, when volume and moves are strongest.", "quote": "That's why gold moves faster during the session. So if you want good entries. This is one of the best times to trade.", "t": "00:01:20"},
+        {"kind": "timeframe", "label": "EMA 200 15m", "tag": "E", "text": "Direction comes from the EMA 200 on the 15-minute chart.", "quote": "Trend EMA 200 Direction 15 minute timeframe Now before we enter any trade, we need direction", "t": "00:01:20"},
+        {"kind": "filter", "label": "Buys above", "tag": "E", "text": "Price above the EMA 200: bullish, buys only.", "quote": "line, the market is bullish. That means. I only look for by trades.", "t": "00:02:02"},
+        {"kind": "filter", "label": "Sells below", "tag": "E", "text": "Price below the EMA 200: bearish, sells only.", "quote": "When price is below this line, the market is bearish. That means. I only look for cell traits.", "t": "00:02:02"},
+        {"kind": "filter", "label": "No flat EMA", "tag": "E", "text": "No trade when the EMAs are flat or there is no clear direction.", "quote": "Very simple. No direction, no trade. Void entries when Emmas are flat or no clear direction.", "t": "00:02:02"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Do not chase; wait for price to pull back into value, into the EMA zone.", "quote": "I wait for price to come back back into value. Back into the Emma zone.", "t": "00:02:44"},
+        {"kind": "filter", "label": "RSI 50", "tag": "E", "text": "For a buy, RSI stays above 50 in the pullback or quickly returns above 50.", "quote": "So for by setup. I want RSI to stay above 50 or quickly return above 50 after pullback.", "t": "00:04:06"},
+        {"kind": "filter", "label": "RSI under 50", "tag": "E", "text": "A pullback that takes RSI below 50 is a warning, not a strong setup.", "quote": "below 50. This is a warning. Momentum is weakening. This is not a strong setup.", "t": "00:04:06"},
+        {"kind": "setup", "label": "RSI turns", "tag": "E", "text": "When RSI starts moving back up, prepare for the entry.", "quote": "RSI starts moving back up, momentum returns. This is where I prepare for entry.", "t": "00:04:06"},
+        {"kind": "filter", "label": "No OB / OS", "tag": "E", "text": "Overbought / oversold readings are ignored in strong trends.", "quote": "In in strong trends. I don't worry about overbought or oversold.", "t": "00:04:06"},
+        {"kind": "timeframe", "label": "Lower TF", "tag": "E", "text": "The entry is timed on a lower timeframe (not named).", "quote": "But I don't enter yet. Now I shift to a lower timeframe to find a precise entry.", "t": "00:04:49"},
+        {"kind": "filter", "label": "Low volume", "tag": "E", "text": "While volume is low in the pullback, wait.", "quote": "Price is pulling back. But volume is low. This tells me there is no strong", "t": "00:04:49"},
+        {"kind": "entry", "label": "Volume surge", "tag": "E", "text": "Volume suddenly increases and a strong candle forms.", "quote": "Now watch this. Volume suddenly increases. A strong candle forms. This tells me real traders are entering the market.", "t": "00:05:29"},
+        {"kind": "entry", "label": "Enter", "tag": "E", "text": "Enter then - only when volume confirms the move.", "quote": "Now I have confirmation. This is where I enter the trade. Not before, not guessing, only when volume confirms the move.", "t": "00:05:29"},
+        {"kind": "timeframe", "label": "Beginners", "tag": "E", "text": "Beginners: the 1-hour chart for the trend, the 15-minute chart for entries (not 1-minute scalping).", "quote": "Use one hour time frame to understand the trend. Then use 15 minute for entry.", "t": "00:06:51"},
+        {"kind": "stop", "label": "Below structure", "tag": "E", "text": "Stop below structure.", "quote": "Risk management, stop loss and take profit. Most traders miss this. My stop goes below structure.", "t": "00:07:33"},
+        {"kind": "target", "label": "Next high, 1:2", "tag": "E", "text": "Target the next high, minimum 1:2 risk to reward.", "quote": "My stop goes below structure. Target profit next high minimum one to two risk to reward ratio.", "t": "00:07:33"}
+      ],
+      "gaps": [
+        "The lower (entry) timeframe is never named (only the beginners' version names 15-minute entries with a 1-hour trend).",
+        "'Back into the EMA zone': only the EMA 200 is named, yet he speaks of 'EMAs'; how close counts as a pullback is not said.",
+        "'Volume suddenly increases': no average period or multiple.",
+        "'A strong candle': no body size or close rule.",
+        "'Flat' EMAs: no slope threshold.",
+        "RSI period not stated.",
+        "Stop 'below structure': which swing (presumably the pullback low) and any buffer.",
+        "Target 'next high minimum 1:2': whether 1:2 is a floor on the next-high target, a fallback, or a filter that skips trades whose next high is under 2R.",
+        "The sell side is only the implied mirror (RSI below 50, a bearish strong candle).",
+        "The overlap's clock times, a last entry time and an end-of-session exit are not given."
+      ],
+      "similar_existing": ["TL-04", "CD-02"],
+      "similar_note": "Same EMA 200 side + pullback + RSI 50 idea as TL-04 (EMA 200 + RSI 50 + engulfing, 2R) and CD-02 (pullback touching the 200 EMA, engulfing close, 2R); this one triggers on a lower-timeframe volume surge with a strong candle in the London-New York overlap, stop below structure, the next high with at least 1:2."
+    }
+  ]
+}

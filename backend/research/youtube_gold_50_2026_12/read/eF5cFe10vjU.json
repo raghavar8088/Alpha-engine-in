@@ -1,0 +1,48 @@
+{
+  "video": "eF5cFe10vjU", "channel": "CapMint Trading", "title": "I Backtested This Viral Gold Strategy, The Results Shocked Me | CapMint Trading", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Booming Bulls' fixed-range volume profile (value area high/low) trap after 4 PM: entry on a close back inside the line is clear, but the stop is a judgement ('just above the big candle', or a smaller timeframe's candle) and the target is offered as 1:1, 1:2 or 1:3 with no single default, plus optional 50% booking and trailing.",
+  "gave": "A fixed-range volume profile from the day start (12:00) to the next day 4 PM, then after 4 PM a move beyond the value area high/low that closes back inside is faded; stop above/below the large candle, targets 1:1 / 1:2 / 1:3.",
+  "strategies": [
+    {
+      "name": "Fixed-range volume profile VAH/VAL trap after 4 PM, close back inside, stop past the large candle, 1:1 to 1:3 (5 or 15 minutes)",
+      "category": "intraday",
+      "timeframes": ["5m", "15m"],
+      "indicators": [{"name": "Fixed range volume profile", "settings": "from 12:00 AM of the day to 4 PM of the next day; value area high and low lines (70% of volume)"}],
+      "summary": "A fixed-range volume profile is drawn from the start of one day (12:00) stretched to 4 PM of the next day, giving a value area high and low. After 4 PM, price that goes beyond a line and comes back inside is traded back toward the other side. The stop goes past the large candle that made the move and the target is 1:1, 1:2 or 1:3.",
+      "long_entry": "After 4 PM price goes below the lower line (VAL) and then comes back up above it; enter long on the close back above the line.",
+      "short_entry": "After 4 PM price goes above the upper line (VAH) and then comes back down below it; enter short on the close back below the line.",
+      "confirmation": "Both the move beyond the line and the return must happen after 4 PM.",
+      "stop": "Just beyond the large candle that made the move (above it for a short); on a 15-minute chart he recommends using a smaller timeframe's candle for a tighter stop.",
+      "target": "1:1, 1:2 or 1:3 (no single default stated); 1:1 is used in the first worked examples.",
+      "rr": "1:1, 1:2 or 1:3",
+      "trailing": "Start trailing once 1:1 is reached; after 1:2 a stop goes at 1:2 level.",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Only after 4 PM (evening)",
+      "market_conditions": "Price rotating around the profile; not momentum days with a one-sided move",
+      "avoid": "Do not take a third trade after two consecutive misses (no revenge trading).",
+      "reentry": "A second trade in the day is allowed if the first misses.",
+      "max_trades": "Two losing trades in a row end the day.",
+      "risk_rules": "Close the position after 1:3 and do not get greedy.",
+      "claims": "Says it shows results across several random dates; some days no trade, some days 1:1, 1:2, 1:3 or more.",
+      "rules": [
+        {"kind": "setup", "label": "Profile range", "tag": "E", "text": "Fixed-range volume profile starts at 12:00 of the day and is stretched to the next day.", "quote": "to yahaan pe 12:00 baje ham log yahaan se staart karenge aur isako strech karate hue le jaaenge nekst de", "t": "00:00:41"},
+        {"kind": "session", "label": "After 4 PM", "tag": "E", "text": "Trade only after 4 PM in the evening, on gold.", "quote": "ab is stretajee men men cheej yah hai ki aapako 4:00 baje ke baad shaam ko tred karanaa staart karanaa hai vo bhee gold men", "t": "00:01:22"},
+        {"kind": "entry", "label": "Short trigger", "tag": "E", "text": "Price goes above the upper line (VAH) and comes back below it: sell.", "quote": "agar isake oopar chalee jaatee hai aur phir dobaaraa neeche aatee hai yahaan pe to ham log yahaan pe sel saaid ke tred men entar karanaa staart karenge", "t": "00:01:22"},
+        {"kind": "entry", "label": "Long trigger", "tag": "E", "text": "Mirror: price goes below the lower line (VAL) after 4 PM and comes back above it: buy.", "quote": "similaralee agar maarket neeche se yahaan pe agar maan lo tred karate-karate yahaan pe neeche chalee jaatee hai 4:00 baje ke baad", "t": "00:01:22"},
+        {"kind": "entry", "label": "Close back inside", "tag": "E", "text": "Enter near the point where a candle closes back inside the line.", "quote": "ab jab maarket yahaan pe is laain ke neeche aake dobaaraa kloj ho jaae to ham log kaheen naa kaheen is point pe entar karenge", "t": "00:03:33"},
+        {"kind": "stop", "label": "Stop past candle", "tag": "E", "text": "Stop just beyond the large candle (above it for a short).", "quote": "to ham log stop los kyonki ek baree kaindal hai to jast usake oopar lagaa sakate hain", "t": "00:03:33"},
+        {"kind": "stop", "label": "Smaller timeframe stop", "tag": "E", "text": "On a big 15-minute candle, take the stop from a smaller timeframe.", "quote": "ham rikamend karenge ki aap smolar taaim phrem pe stop los lagaao", "t": "00:04:18"},
+        {"kind": "target", "label": "1:1 / 1:2 / 1:3", "tag": "E", "text": "Targets of 1:1, 1:2 or 1:3 can be taken.", "quote": "ab risk ravord reshiyo ke lie ham log yahaan pe yoojalee 1:1, 1:2 aur 1:3 kee tred yahaan pe le sakate hain", "t": "00:03:33"},
+        {"kind": "management", "label": "Book 50%", "tag": "E", "text": "At 1:1 book half the position and trail the rest.", "quote": "to sabase pahale ham yahaan pe apanee 50% pojeeshan hataa sakate hain", "t": "00:05:43"},
+        {"kind": "management", "label": "Stop at 1:2", "tag": "E", "text": "After 1:2 is reached a stop goes in so the trade exits if price returns to that level.", "quote": "1:2 ke baad vahaan pe ek stop los lag jaanaa chaahie ki agar maarket dobaaraa is leval pe aatee hai", "t": "00:08:31"},
+        {"kind": "exit", "label": "Close at 1:3", "tag": "E", "text": "Close the position after 1:3 at the latest.", "quote": "bat et maiks hamen yahaan pe 1:3 ke baad apanee pojeeshan kloj kar denee hai", "t": "00:08:31"},
+        {"kind": "risk", "label": "Two misses", "tag": "E", "text": "A second trade is allowed after a miss, but two consecutive misses end the day.", "quote": "par agar do tred yahaan par lagaataar mis ho jaatee hai to usake baad aapako de end kar denaa hai", "t": "00:06:25"},
+        {"kind": "timeframe", "label": "5 minute preferred", "tag": "E", "text": "5-minute chart used for most examples as it gives better accuracy than 15 minutes.", "quote": "ham 5 minat taaim phrem pe hee saare egjaanpals dete hain", "t": "00:07:06"}
+      ],
+      "gaps": ["Stop is 'just above the large candle': buffer and which candle (the one that crossed the line, or the biggest) are not defined", "Target default among 1:1, 1:2, 1:3 not given", "Profile start time (12:00) and 4 PM: time zone not stated (chart times appear to be IST)", "How the profile is anchored each day (start at 12:00 of day D, stretched to 4 PM of D+1) is shown on screen only", "Exact entry price (close of the re-entry candle vs next open) not stated", "Whether trailing method is a candle or a fixed rule not stated"],
+      "similar_existing": ["BB-09"], "similar_note": "Same family as the value-area trap; this one uses a fixed range from day start to the next 4 PM and a large-candle stop with 1:1-1:3."
+    }
+  ]
+}

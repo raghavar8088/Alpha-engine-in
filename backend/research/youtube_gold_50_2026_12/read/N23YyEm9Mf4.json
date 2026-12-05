@@ -1,0 +1,92 @@
+{
+ "video": "N23YyEm9Mf4",
+ "channel": "Rayner Teo",
+ "title": "Inside Bar Trading Strategy: How to capture momentum and ride trends (with low risk)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Entry (stop order beyond the larger bar) and stop (beyond the inside bar) are stated, but no target or exit rule is ever given. Generic across markets; no gold example identified.",
+ "gave": "Inside-bar breakout with a buy/sell stop beyond the mother bar, stop at the inside bar's far end, taken after a consolidation breakout or with the 10-period MA respected; ranges avoided.",
+ "strategies": [
+  {
+   "name": "Inside bar breakout: stop order beyond the larger bar, stop beyond the inside bar (exit not stated)",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "SMA/MA",
+     "settings": "10 period (optional filter)"
+    }
+   ],
+   "summary": "Place a stop order beyond the larger bar's extreme with the stop at the opposite extreme of the inside bar. Trade it only after a breakout from consolidation or when price respects the 10-period moving average, not in a range.",
+   "long_entry": "buy stop above the larger bar's high",
+   "short_entry": "sell stop below the larger bar's low",
+   "confirmation": "not stated",
+   "stop": "beyond the inside bar's opposite extreme",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "Buy stop above the high of the larger bar.",
+     "quote": "place a buy stop order above the highs of the larger bar the bigger bar and my stop loss will be below the low of the inside bar",
+     "t": "00:02:12"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Sell stop below the low of the larger bar, stop above the inside bar high.",
+     "quote": "if I want to go short my stop my my sell stop will be below the low of the larger bar and my stops will be above the high of the inside bar",
+     "t": "00:02:12"
+    },
+    {
+     "kind": "filter",
+     "label": "Breakout",
+     "tag": "E",
+     "text": "Best taken when the market breaks out of consolidation.",
+     "quote": "when the market breaks out of consolidation right this is a is a optimal time to trade it",
+     "t": "00:05:06"
+    },
+    {
+     "kind": "filter",
+     "label": "10 MA",
+     "tag": "E",
+     "text": "Or when price respects the 10-period moving average.",
+     "quote": "when price is respecting the 10 period moving average",
+     "t": "00:05:06"
+    },
+    {
+     "kind": "filter",
+     "label": "No range",
+     "tag": "E",
+     "text": "Do not trade inside bars in a ranging market.",
+     "quote": "my take on this is you know not to trade inside bar when Market is ranging",
+     "t": "00:04:21"
+    }
+   ],
+   "gaps": [
+    "No target or exit rule",
+    "Timeframe not stated",
+    "Whether the breakout or 10 MA filter is required or optional",
+    "No stop buffer beyond the inside bar",
+    "How 'respecting the 10 MA' is measured"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match"
+  }
+ ]
+}

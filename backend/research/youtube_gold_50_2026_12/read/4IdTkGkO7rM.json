@@ -1,0 +1,35 @@
+{
+  "video": "4IdTkGkO7rM", "channel": "Ali Casey | StatOasis", "title": "Gold Scalping Strategy That Actually Works ⚡ (2-Hour Test Results)”", "language": "en",
+  "verdict": "incomplete",
+  "why": "Demonstrated on gold (XAUUSD), 2-hour bars; the speaker says the bar size is not fixed (45 minutes, 1 hour, 2.5 hours also possible) and suggests trying 1, 2 or 4 hours. No trading-hours window stated. Entry (fast %D crosses above slow %D, long only) and exit (ATR trailing stop, multiplier 2.5) are given, but the stochastic length, the first smoothing value and the ATR look-back are only optimisation ranges, never fixed; the filter is unspecified.",
+  "gave": "a long-only 2-hour stochastic %D crossover with an ATR trailing stop (multiplier 2.5, smoothing 5) from an optimisation run, with a vague directional/volatility filter",
+  "strategies": [
+    {
+      "name": "Gold 2-hour fast %D over slow %D (long only), ATR trailing stop 2.5, exit when it is breached",
+      "category": "intraday",
+      "timeframes": ["2h"],
+      "indicators": [{"name": "Stochastic", "settings": "length 5-25 optimised (not fixed); two smoothings, one fixed at 5, the other tested 2-5"}, {"name": "ATR trailing stop", "settings": "look-back 5-15 optimised; multiplier 2.5"}],
+      "summary": "Go long when the fast %D crosses above the slow %D on 2-hour gold bars; exit only when price breaches an ATR trailing stop, then wait for the next cross. Parameters came from a 1,600-combination optimisation.",
+      "long_entry": "fast %D crosses above slow %D on the 2-hour bar",
+      "short_entry": "not stated (strategy is long only on gold)",
+      "confirmation": "a filter (direction and volatility) improves it; not defined",
+      "stop": "the ATR trailing stop (multiplier 2.5, look-back not fixed)",
+      "target": "none; single exit by the trailing stop",
+      "rr": "not stated", "trailing": "ATR trailing stop", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "gold bullish bias", "avoid": "not stated", "reentry": "next crossover after a stop-out", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "about 270,000 profit, 6.4 return to drawdown, 2,600 trades, about 40% win rate on the top setting; the filter version reaches about 9 return to drawdown",
+      "rules": [
+        {"kind": "timeframe", "label": "2-hour", "tag": "E", "text": "The strategy trades 2-hour bars (120 minutes).", "quote": "Regardless, the strategy that I'm going to show you today trades a 2hour bar time frame", "t": "00:01:23"},
+        {"kind": "entry", "label": "Cross up long", "tag": "E", "text": "Go long when the fast %D crosses above the slow %D.", "quote": "When the green line which is the fast percent D cross above the red line which is the slow percent D, we go long", "t": "00:02:44"},
+        {"kind": "setup", "label": "Long only", "tag": "E", "text": "The crossover is used to trade gold on the long side only.", "quote": "And basically we will use the crossover to trade gold long intraday.", "t": "00:02:44"},
+        {"kind": "exit", "label": "ATR trail", "tag": "E", "text": "The only exit is a trailing stop based on ATR; after the breach wait for the next cross.", "quote": "So it's a single exit. The trailing stop is based on average true range and this indicator", "t": "00:02:44"},
+        {"kind": "setup", "label": "Smoothing 5", "tag": "E", "text": "One smoothing average is fixed at five.", "quote": "So I fixed the second smoothing average at five.", "t": "00:04:07"},
+        {"kind": "exit", "label": "ATR 2.5", "tag": "E", "text": "The ATR multiplier of two and a half showed up most in the best results and is then fixed.", "quote": "So now the smoothing is fixed at five and the trailing ATR trailing is fixed at 2 and a half.", "t": "00:05:29"},
+        {"kind": "filter", "label": "Filter vague", "tag": "E", "text": "A filter (direction or volatility) is said to help, but no filter is defined.", "quote": "Now, every strategy, especially with one like this where we have thousands of trades, it will definitely benefit from a filter.", "t": "00:06:09"}
+      ],
+      "gaps": ["Stochastic length: only the range 5-25 step 5 is optimised, the chosen value is never said", "The other smoothing value (range 2-5) is never given", "ATR look-back for the trailing stop: only range 5-15 is given", "Whether the ATR trailing stop follows the highest high / close and where the initial stop sits", "The directional/volatility filter used is never defined", "Entry at the close of the cross bar or the next open", "Short side never discussed", "Hours not stated"],
+      "similar_existing": [], "similar_note": "No existing gold book uses a 2-hour stochastic %D cross with an ATR trail; nearest ideas are DT-03/RU-02 (stochastic + MACD) but they differ.",
+      "verdict": "incomplete"
+    }
+  ]
+}

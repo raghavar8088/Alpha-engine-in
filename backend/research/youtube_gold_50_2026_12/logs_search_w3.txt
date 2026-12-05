@@ -1,0 +1,29 @@
+scalping-w3  1 gold scalping strategy backtest results win rate: 30 results, 16 new
+scalping-w3  2 XAUUSD 5 minute strategy backtested: 30 results, 11 new
+scalping-w3  3 XAUUSD 1 minute strategy tested 100 times: 30 results, 19 new
+scalping-w3  4 gold scalping strategy exact entry stop loss take profit: 30 results, 10 new
+scalping-w3  5 XAUUSD scalping EMA RSI strategy rules explained: 30 results, 18 new
+scalping-w3  6 gold 5 minute EMA crossover strategy: 30 results, 17 new
+scalping-w3  7 XAUUSD scalping strategy tradingview backtest: 30 results, 10 new
+scalping-w3  8 gold scalping strategy that actually works tested: 30 results, 11 new
+scalping-w3  9 XAUUSD m5 strategy ema 200: 30 results, 16 new
+scalping-w3 10 gold scalping keltner channel strategy: 30 results, 19 new
+scalping-w3 11 XAUUSD scalping donchian channel strategy: 30 results, 24 new
+scalping-w3 12 gold scalping CCI strategy: 30 results, 19 new
+scalping-w3 13 XAUUSD scalping williams %R strategy: 30 results, 20 new
+scalping-w3 14 XAUUSD 3 minute chart strategy: 30 results, 9 new
+scalping-w3 15 gold scalping momentum candle 1 minute: 30 results, 15 new
+scalping-w3: 450 results, 192 distinct new videos from 137 channels
+intraday-w3  1 XAUUSD 15 minute strategy backtested 100 trades: 30 results, 8 new
+intraday-w3  2 gold 1 hour strategy backtest win rate: 30 results, 13 new
+intraday-w3  3 XAUUSD intraday strategy exact rules stop loss target: 30 results, 6 new
+intraday-w3  4 gold trading strategy tested 100 times: 30 results, 19 new
+intraday-w3  5 XAUUSD 30 minute EMA strategy: 30 results, 10 new
+intraday-w3  6 gold keltner channel strategy: 30 results, 19 new
+intraday-w3  7 XAUUSD donchian channel strategy: 30 results, 24 new
+intraday-w3  8 XAUUSD ichimoku strategy 1 hour: 30 results, 15 new
+intraday-w3  9 gold CCI strategy: 30 results, 21 new
+intraday-w3 10 XAUUSD williams %R strategy: 30 results, 16 new
+intraday-w3 11 gold 15 minute breakout pullback strategy rules: 30 results, 14 new
+intraday-w3 12 XAUUSD trading strategy python results: 30 results, 17 new
+intraday-w3: 360 results, 173 distinct new videos from 100 channels

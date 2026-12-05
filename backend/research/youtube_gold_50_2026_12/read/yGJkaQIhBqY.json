@@ -1,0 +1,40 @@
+{
+  "video": "yGJkaQIhBqY", "channel": "pipwhiz", "title": "My Simple 4H Gold Trading Strategy (Easy and Repeatable)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Entry (previous 4-hour candle colour, then a 5-minute break of the last low/high), stop (beyond the opposing swing) and a 1:2 target are spoken, but the trade only qualifies on judgement calls the speaker never defines: a 'strong body' on the 4-hour candle, 'room' before support/resistance levels he marks by eye, and 'sideways' conditions.",
+  "gave": "a 4-hour candle-continuation method traded at the 6:00, 10:00 and 14:00 UK opens with a 5-minute break entry and 1:2 target, gated by discretionary support/resistance and candle-quality checks",
+  "strategies": [
+    {
+      "name": "Previous 4h candle direction, 5-minute break of the last low (high) at the new 4h open, stop beyond the opposing swing, 1:2",
+      "category": "intraday",
+      "timeframes": ["4h", "5m"],
+      "indicators": [],
+      "summary": "At the 6:00, 10:00 and 14:00 UK 4-hour opens, trade in the direction of the just-closed 4-hour candle (with a strong body and no wick against it) by placing a stop order at the break of the last 5-minute low (sell) or high (buy), stop beyond the last opposing swing, target 1:2.",
+      "long_entry": "Previous 4h candle bullish; buy stop at the break of the last 5-minute high after the new 4h candle opens",
+      "short_entry": "Previous 4h candle bearish; sell stop at the break of the last 5-minute low after the new 4h candle opens (5-minute lower lows and lower highs)",
+      "confirmation": "Candle wick on the side of the trade is fine; a wick against it is avoided; price must break out soon after the open",
+      "stop": "Above the last 5-minute high for a sell (below the low for a buy); includes the wicks to the left",
+      "target": "1:2 (his personal choice)", "rr": "1:2", "trailing": "not stated",
+      "breakeven": "Optional: break even at 1.5R, especially when a support/resistance level is near",
+      "sizing": "not stated", "session": "6:00, 10:00 and 14:00 UK time 4-hour candles", "market_conditions": "Trending; skip sideways ranges",
+      "avoid": "Pushing into a marked 4h support/resistance level; top wick before buys / bottom wick before sells; weak-bodied or indecision 4h candles; ranging price",
+      "reentry": "not stated", "max_trades": "Three 4-hour candles a day",
+      "risk_rules": "Cancel the pending order if the opposing swing is violated first",
+      "claims": "none with numbers",
+      "rules": [
+        {"kind": "setup", "label": "4h direction", "tag": "E", "text": "Buy after a bullish previous 4-hour candle, sell after a bearish one.", "quote": "if we have a bullish candle, I'm looking to buy. If we have a bearish candle, I'm looking to sell", "t": "00:02:11"},
+        {"kind": "session", "label": "Three opens", "tag": "E", "text": "Trade only the 6:00, 10:00 and 14:00 UK time 4-hour candles.", "quote": "there are three 4-hour candles that I trade every day. So, it's the 6:00 a.m. candle, the 10:00 a.m. candle, and then the 2:00 p.m. candle", "t": "00:05:39"},
+        {"kind": "entry", "label": "Break stop order", "tag": "E", "text": "After the new 4-hour candle opens, place a sell stop at the break of the last 5-minute low (buy stop at the break of the high).", "quote": "we want to see a low get broken, so we could have a sell stop order ready to go at the break of this low", "t": "00:03:34"},
+        {"kind": "stop", "label": "Swing stop", "tag": "E", "text": "Stop above the last 5-minute high for a sell.", "quote": "the stop loss is above this high, and we want to see price respect this high", "t": "00:04:16"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Take profit at 1:2.", "quote": "I like to just go for a 1:2 personally", "t": "00:04:56"},
+        {"kind": "management", "label": "Break even option", "tag": "E", "text": "Optionally move to break even at 1.5R, mainly when a level is near.", "quote": "you may want to go break even at a 1.5", "t": "00:04:56"},
+        {"kind": "filter", "label": "Wick against", "tag": "E", "text": "Skip buys after a 4-hour candle with a top wick and sells after one with a bottom wick.", "quote": "I'd stay away from candles that have top wicks if I'm looking to buy or bottom wicks if I'm looking to sell", "t": "00:03:34"},
+        {"kind": "filter", "label": "Levels", "tag": "E", "text": "Do not trade continuation when price is pushing into a marked 4-hour support/resistance level (levels are marked by eye).", "quote": "if we are pushing into one of these levels, I wouldn't necessarily be looking for a continuation", "t": "00:02:11"},
+        {"kind": "filter", "label": "No ranges", "tag": "E", "text": "Avoid trading when price moves sideways.", "quote": "we want to avoid trading when price is moving sideways", "t": "00:10:03"},
+        {"kind": "management", "label": "Cancel", "tag": "E", "text": "If the opposing swing is hit before entry, delete the order and wait for the next 4-hour open.", "quote": "we just delete the trade, come back on the next 4-hour opening", "t": "00:08:33"}
+      ],
+      "gaps": ["What counts as a 'strong' 4-hour body (no size given)", "How support/resistance levels are chosen and how close is 'room'", "Which low/high on the 5-minute chart (last swing) and how many bars define it", "Whether the pending order expires if not triggered within an hour or so (he prefers a quick trigger but gives no limit)", "Stop buffer in pips (he just includes the wicks)", "Order is placed whether or not he is at the chart (market entry on break is an alternative)", "Break even at 1.5R is optional with no rule for when"],
+      "similar_existing": [], "similar_note": "no close match; nearest is general 4-hour continuation ideas, none uses the previous 4h candle colour with a 5-minute break"
+    }
+  ]
+}

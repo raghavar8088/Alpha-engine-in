@@ -1,0 +1,123 @@
+{
+ "video": "bl2aj8VyMkY",
+ "channel": "InvestSign",
+ "title": "The 15M A+ GOLD Strategy EXPLAINED | Complete XAUUSD Forex Trading Setup",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "The sequence (sweep, a market structure shift with a body close, a POI, a swing-high stop, left-side low targets) is stated, but the POI is any of four types with no default and the entry timing at the POI is not given. Market demonstrated is gold (XAUUSD) on 15 minutes, with pip counts quoted.",
+ "gave": "A 15-minute liquidity sweep and market structure shift model with an order block / FVG point of interest, swing stop and swing targets.",
+ "strategies": [
+  {
+   "name": "15m A+ gold: a sweep of a swing high, a market structure shift closing through the low, a point of interest in the fake buying leg, targets at the left-side lows",
+   "category": "smc",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Market structure (swing highs/lows), order block, fair value gap",
+     "settings": "by eye"
+    }
+   ],
+   "summary": "On the 15-minute chart a liquidity sweep of a swing high is followed by a candle body close below the swing low (MSS); mark an order block, fair value gap, RDRB or breaker in that fake-buying leg and trade the retest, stopping at the swing high with targets at the previous swing lows (mirror for longs).",
+   "verdict": "ambiguous",
+   "long_entry": "Mirror: sweep of a swing low, a close above the high",
+   "short_entry": "After the sweep of a swing high and a close through the low, from the POI",
+   "confirmation": "not stated",
+   "stop": "At the swing high (mirror: swing low)",
+   "target": "First swing lows on the left side, 1:3 to 1:5 in examples",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Liquidity sweep",
+     "tag": "E",
+     "text": "The market first sweeps a swing high (15m liquidity) before the shift.",
+     "quote": "yahaan paas sveep huaa hai jisako ham bol dete hain 15 minat pe aapakaa elakyoo. yahaan paas likviditee sveep huee hai.",
+     "t": "00:09:52"
+    },
+    {
+     "kind": "setup",
+     "label": "MSS closes through the low",
+     "tag": "E",
+     "text": "The swing low must be broken by a close, not just swept.",
+     "quote": "aur jab seling ke strakchar banate hain to jo aapakaa loar sving paart hai ye loar sving paart aaj jo hai vo aapakaa brek honaa chaahie. sveep naheen honaa chaahie.",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "setup",
+     "label": "Whole body closes beyond",
+     "tag": "E",
+     "text": "The candle must close with its whole body below the low.",
+     "quote": "big banaa ke oopar naheen kloj honaa chaahie big vo pooree bodee neeche kloj honee chaahie",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "entry",
+     "label": "Point of interest",
+     "tag": "E",
+     "text": "Mark an order block, fair value gap, breaker or RDRB as the point of interest in the leg and trade from it.",
+     "quote": "peeaaee kaa matalab hotaa hai point oph intarest ab usamen aapakaa peyar vailyoo gaip bhee ho sakataa hai aapakaa ordar blok bhee ho sakataa hai",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing high",
+     "tag": "E",
+     "text": "The stop goes at the swing high.",
+     "quote": "lepht saaid ke jitane bhee loar sving porshan hai vo aapake taaraget honge aur stop los jo hogaa vo sving haaee kaa aapako maark karanaa paregaa.",
+     "t": "00:04:12"
+    },
+    {
+     "kind": "target",
+     "label": "Left-side swing lows",
+     "tag": "E",
+     "text": "Targets are the swing lows on the left side; the first swing is the first target.",
+     "quote": "lepht saaid ke jitane bhee loar sving porshan hai vo aapake taaraget honge aur stop los jo hogaa vo sving haaee kaa aapako maark karanaa paregaa.",
+     "t": "00:04:12"
+    },
+    {
+     "kind": "timeframe",
+     "label": "15 minutes",
+     "tag": "E",
+     "text": "Switch the chart to 15 minutes.",
+     "quote": "dhyaan rakhiegaa chaart ko 15 minat par svich karanaa hai.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "target",
+     "label": "About 1:3 first target",
+     "tag": "I",
+     "text": "In an example the first target is about 1:3.",
+     "quote": "aur taaraget jo hogaa pharst taaraget aapakaa ye hogaa jo ki 1:3 ke aasapaas aa rahaa hai.",
+     "t": "00:09:09"
+    }
+   ],
+   "gaps": [
+    "Which swing high is the stop (the swept one) and the exact buffer are not stated.",
+    "POI choice among order block, FVG, breaker and RDRB has no default and 'refining' is by eye.",
+    "Entry timing (limit at the POI or on a reaction candle) is not spoken as a rule.",
+    "Which swing counts as the one to mark is by eye.",
+    "Partial exits and trailing are not defined (TP1/TP2/TP3 and 'trail' only mentioned).",
+    "The trend (uptrend/downtrend) is not defined numerically."
+   ],
+   "similar_existing": [
+    "XS-10",
+    "XM-05",
+    "BJ2-03",
+    "BG-01"
+   ],
+   "similar_note": "Sweep, shift, then POI is the same family as XS-10 and BJ2-03 but on the 15-minute chart with no entry trigger."
+  }
+ ]
+}

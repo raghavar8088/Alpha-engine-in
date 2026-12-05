@@ -1,0 +1,399 @@
+{
+ "video": "EVIaG18pQ9Y",
+ "channel": "Trading Notes",
+ "title": "Top 3 FREE TradingView BuySell Indicators RANKED (With Proof!)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Four of the five methods use free but closed-source TradingView scripts (Two-Pole Oscillator, VIDYA, Zero Lag Trend Signals, Momentum Bias Index) whose formulas are not given, so they are blocked; only the strategy-builder example (Supertrend, 200 EMA, MACD) uses standard indicators but leaves the MACD condition and settings open. Markets are unnamed pairs on 1h and 15m, no gold shown.",
+ "gave": "Two-Pole + VIDYA entry, Zero Lag reversal and pullback entries, a Momentum Bias confirmation, and a Supertrend + 200 EMA + MACD builder example.",
+ "strategies": [
+  {
+   "name": "Two-Pole Oscillator buy signal under 0.5 with a green VIDYA (length 34, delta volume 20%), entered after the second candle, stop at the invalidation level, 1.5R",
+   "category": "intraday",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Two-Pole Oscillator (Big Beluga)",
+     "settings": "defaults"
+    },
+    {
+     "name": "Volumatic VIDYA",
+     "settings": "length 34"
+    }
+   ],
+   "summary": "Long when the Two-Pole oscillator prints a buy signal below +0.5 while the Volumatic VIDYA ribbon is green with delta volume at least 20%; entry after the close of the second candle, stop at the dotted invalidation level, target 1.5 times risk.",
+   "verdict": "blocked",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Under the invalidation level (script)",
+   "target": "1.5R",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Signal plus trend",
+     "tag": "E",
+     "text": "A buy signal prints only valid under the 0.5 line, with the VIDYA green and delta volume at least 20%.",
+     "quote": "For a long trade, you need a buy signal printed with a strong bullish trend.",
+     "t": "00:05:47"
+    },
+    {
+     "kind": "filter",
+     "label": "Delta volume",
+     "tag": "E",
+     "text": "A trend counts as strong only if delta volume reaches at least 20%.",
+     "quote": "A trend is considered strong enough only if the delta volume reaches at least 20%.",
+     "t": "00:05:05"
+    },
+    {
+     "kind": "entry",
+     "label": "After second candle",
+     "tag": "E",
+     "text": "Do not enter on the signal candle; enter after the close of the second candle.",
+     "quote": "We're not entering on the signal candle. Instead, we enter after the close of the second candle.",
+     "t": "00:06:30"
+    },
+    {
+     "kind": "stop",
+     "label": "Invalidation level",
+     "tag": "E",
+     "text": "Stop right under the dotted invalidation level.",
+     "quote": "Take the long position, place your stop-loss right under the invalidation level, that dotted line right there. Set your take profit at 1.5 times the risk.",
+     "t": "00:06:30"
+    },
+    {
+     "kind": "target",
+     "label": "1.5R",
+     "tag": "E",
+     "text": "Take profit at 1.5 times the risk.",
+     "quote": "Take the long position, place your stop-loss right under the invalidation level, that dotted line right there. Set your take profit at 1.5 times the risk.",
+     "t": "00:06:30"
+    }
+   ],
+   "gaps": [
+    "The oscillator formula is not given ('price deviations from a mean value, then two-pole filtering'); invalidation levels and signal delay come from the script.",
+    "VIDYA delta volume is script internal.",
+    "Blocked: Needs a TradingView script whose formula is not given."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  },
+  {
+   "name": "Zero Lag Trend Signals reversal arrow with all five dashboard timeframes aligned, stop under the ribbon, 1.5R",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Zero Lag Trend Signals (AlgoAlpha)",
+     "settings": "defaults"
+    }
+   ],
+   "summary": "A green reversal arrow with all five dashboard timeframes bullish is a long; stop under the trend ribbon, target 1.5 times the risk.",
+   "verdict": "blocked",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Under the trend ribbon",
+   "target": "1.5R",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Reversal arrow",
+     "tag": "E",
+     "text": "Take the green reversal arrow when all five dashboard timeframes are bullish.",
+     "quote": "For a bullish reversal trade, wait for that beautiful green upward arrow.",
+     "t": "00:11:31"
+    },
+    {
+     "kind": "filter",
+     "label": "All timeframes bullish",
+     "tag": "E",
+     "text": "All five dashboard timeframes must be bullish.",
+     "quote": "All five time frames should show bullish. If even one is bearish, stay out.",
+     "t": "00:11:31"
+    },
+    {
+     "kind": "stop",
+     "label": "Under ribbon",
+     "tag": "E",
+     "text": "Stop under the trend ribbon.",
+     "quote": "stop loss under the trend ribbon, usually just above the buy signal. Set your profit to 1.5 times your risk.",
+     "t": "00:12:13"
+    },
+    {
+     "kind": "setup",
+     "label": "ATR script",
+     "tag": "E",
+     "text": "The ribbon is ATR-based (formula inside the script).",
+     "quote": "It's powered by ATR technology that eliminates those account-killing false signals.",
+     "t": "00:10:10"
+    }
+   ],
+   "gaps": [
+    "Ribbon and arrow formulas are not given (ATR band, multiplier) so cannot be coded.",
+    "'Usually just above the buy signal' for the stop is loose.",
+    "Blocked: Needs a TradingView script whose formula is not given."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  },
+  {
+   "name": "Zero Lag pullback mini arrow, 15m/1h/4h/daily bullish, stop under the swing low, 1:1.5",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Zero Lag Trend Signals (AlgoAlpha)",
+     "settings": "defaults"
+    }
+   ],
+   "summary": "In a green ribbon trend, take the green mini arrow printed when price touches the ribbon and closes back above; the 15m, 1h, 4h and daily must be bullish.",
+   "verdict": "blocked",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Under the most recent swing low",
+   "target": "1:1.5",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Mini arrow",
+     "tag": "E",
+     "text": "Wait for the green mini arrow after price touches the ribbon and closes back above.",
+     "quote": "Wait for that green mini arrow. This appears when price touches the ribbon and closes back above.",
+     "t": "00:12:13"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing low",
+     "tag": "E",
+     "text": "Stop under the most recent swing low; target 1:1.5.",
+     "quote": "Stop loss goes under the most recent swing low. Target that 1:1.5 risk-reward ratio and watch the profits roll in.",
+     "t": "00:12:54"
+    },
+    {
+     "kind": "filter",
+     "label": "Timeframes",
+     "tag": "E",
+     "text": "Bullish on 15-minute, 1-hour, 4-hour and daily; the 5-minute may be bearish.",
+     "quote": "You need bullish on the 15-minute, 1-hour, 4-hour, and daily.",
+     "t": "00:12:54"
+    }
+   ],
+   "gaps": [
+    "Ribbon formula is not given; the arrow is a script output.",
+    "Swing low lookback is not defined.",
+    "Blocked: Needs a TradingView script whose formula is not given."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  },
+  {
+   "name": "Zero Lag reversal plus Momentum Bias Index bright histogram beyond the threshold, stop at the signal peak, 2R",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Zero Lag Trend Signals",
+     "settings": "defaults"
+    },
+    {
+     "name": "Momentum Bias Index (AlgoAlpha)",
+     "settings": "defaults"
+    }
+   ],
+   "summary": "After a bullish Zero Lag reversal signal, require a bright green Momentum Bias Index bar closing beyond the dotted threshold; stop at the signal peak, target two times the risk.",
+   "verdict": "blocked",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "At the signal peak",
+   "target": "2R",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Bright histogram",
+     "tag": "E",
+     "text": "Need a bright green histogram bar aligned with the buy signal.",
+     "quote": "First condition, we require a bright green histogram bar that aligns with the buy signal.",
+     "t": "00:13:35"
+    },
+    {
+     "kind": "stop",
+     "label": "Signal peak",
+     "tag": "E",
+     "text": "Stop at the peak of the buy signal.",
+     "quote": "We initiate a long position with the stop loss positioned precisely at the peak of the buy signal.",
+     "t": "00:13:35"
+    },
+    {
+     "kind": "target",
+     "label": "2R",
+     "tag": "E",
+     "text": "Target two times the risk instead of 1.5.",
+     "quote": "rather than using the standard 1.5 times the risk, we'll set it at two times the risk.",
+     "t": "00:13:35"
+    }
+   ],
+   "gaps": [
+    "Both indicators are closed-source scripts with no formula; bright versus dark and the threshold are internal.",
+    "Blocked: Needs a TradingView script whose formula is not given."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  },
+  {
+   "name": "Supertrend flip with the close above the 200 EMA and a MACD condition, stop below the swing, 1.5R, break-even at 1R",
+   "category": "intraday",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Supertrend",
+     "settings": "not stated"
+    },
+    {
+     "name": "EMA",
+     "settings": "200"
+    },
+    {
+     "name": "MACD",
+     "settings": "standard"
+    }
+   ],
+   "summary": "Using a strategy builder as an example, a buy signal fires on the candle close when Supertrend flips bullish, price closes above the 200 EMA and MACD meets its condition; stop below the recent swing low, target 1.5R, stop to break-even at 1R.",
+   "verdict": "ambiguous",
+   "long_entry": "Supertrend flips bullish, close above the 200 EMA, MACD bullish condition",
+   "short_entry": "Mirror",
+   "confirmation": "not stated",
+   "stop": "Just below the recent swing low",
+   "target": "At least 1.5R",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "At 1R",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Three-condition signal",
+     "tag": "E",
+     "text": "Buy when Supertrend flips bullish, price closes above the 200 EMA and the MACD condition is met on the candle close.",
+     "quote": "it means that on that specific candle's close, three critical events occurred simultaneously. The super trend flipped bullish, the price closed above our 200 EMA, and the MACD met our",
+     "t": "00:20:53"
+    },
+    {
+     "kind": "filter",
+     "label": "MACD condition",
+     "tag": "E",
+     "text": "The MACD condition is chosen as either a crossover or a histogram state.",
+     "quote": "then enable the precise condition we want, whether that's a crossover signal or a specific histogram state.",
+     "t": "00:18:44"
+    },
+    {
+     "kind": "filter",
+     "label": "Signal expiry",
+     "tag": "E",
+     "text": "The confirmations may follow the leading signal within a few candles (default about three).",
+     "quote": "By default, it might be configured to something like three candles",
+     "t": "00:19:30"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing low",
+     "tag": "E",
+     "text": "Stop just below the recent swing low (above the swing high for shorts).",
+     "quote": "Place your stop loss just below the recent swing low to protect your capital from unexpected reversals.",
+     "t": "00:22:18"
+    },
+    {
+     "kind": "target",
+     "label": "1.5R",
+     "tag": "E",
+     "text": "Target at least 1.5 times the risk.",
+     "quote": "For your take profit target, consider aiming for at least 1.5 times your risk.",
+     "t": "00:22:18"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "Move the stop to break-even at a one-to-one gain.",
+     "quote": "Consider moving your stop loss to break even once the price moves in your favor by a one-to-one ratio.",
+     "t": "00:22:18"
+    }
+   ],
+   "gaps": [
+    "Supertrend length and multiplier not given.",
+    "MACD condition is crossover or histogram with no default.",
+    "Signal expiry (0 to 3 candles) is a choice.",
+    "Swing lookback not defined; 'at least 1.5' is an open-ended target.",
+    "Timeframe not stated; chart pair is not named."
+   ],
+   "similar_existing": [
+    "TQ-05",
+    "DTR-02"
+   ],
+   "similar_note": "Supertrend plus 200 EMA like DTR-02 and TQ-05; this adds a MACD condition and the builder's signal window."
+  }
+ ]
+}

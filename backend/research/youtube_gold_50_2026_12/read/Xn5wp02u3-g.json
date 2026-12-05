@@ -1,0 +1,5 @@
+{"video":"Xn5wp02u3-g","channel":"School of Pro Analysis","title":"80% win rate trading strategy  work in gold and forex","language":"hi",
+"verdict":"ambiguous",
+"why":"Chart market not named (title says gold and forex; ticker not shown in the transcript). Entry is a bullish candle close in a trend that has not been closed below, exit when a candle closes below the last candle, but 'trend' is never defined, the timeframe is not stated and the stop is only described as 'this stop loss' (past the candle).",
+"gave":"Candle-close trend following: enter on a bullish candle close, hold until a candle closes below the last candle, mirror for shorts, 1:2 or more",
+"strategies":[]}

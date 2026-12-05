@@ -1,0 +1,36 @@
+{
+ "video":"zCnAzVSIGIA","channel":"RBI FOREX","title":"Best Asian Session Strategy for Gold (XAUUSD) – Simple & Profitable!","language":"en",
+ "verdict":"complete",
+ "why":"States an objective trigger (sweep of the pre-Asian 4-hour candle's high/low, 1-minute market structure shift with a fair value gap, enter from the gap), a stop beyond the swept extreme and a mechanical 1:3 target with break-even at 1:1.",
+ "gave":"Asian session (8 PM NY) gold: 4-hour candle high/low sweep, 1-minute MSS + FVG entry, stop beyond the extreme, 1:3, break-even at 1:1",
+ "strategies":[{
+  "name":"Gold Asian session (8 PM NY): sweep of the 4-hour candle before it, 1-minute structure shift with FVG, enter the gap, 1:3, break-even at 1:1",
+  "category":"smc","timeframes":["4h","1m"],
+  "indicators":[{"name":"Fair value gap","settings":"1-minute, created by the structure break"}],
+  "summary":"Mark the high and low of the 4-hour candle just before the Asian session starts (8 PM New York). After the session starts, wait for one of them to be swept, drop to 1 minute, wait for a structure break with a fair value gap, and enter from that gap. Stop beyond the sweep extreme, target 1:3, stop to break-even at 1:1.",
+  "long_entry":"Low of the pre-Asian 4-hour candle swept, then price breaks the last high on 1 minute with a fair value gap; buy from the gap.",
+  "short_entry":"High swept, then structure break down with a fair value gap; sell from the gap.",
+  "confirmation":"Market must give the entry from the gap immediately, without first taking the next high/low.",
+  "stop":"Below the low (long) / above the high (short); in examples 'below the last low'.",
+  "target":"Mechanical 1:3","rr":"1:3","trailing":"not stated",
+  "breakeven":"At 1:1 move the stop to break-even and hold.",
+  "sizing":"not stated","session":"Asian session 8 PM to 12 AM New York; chart in New York time","market_conditions":"not stated",
+  "avoid":"Skip the trade if price continues and takes the next swing high/low before pulling back to the gap.",
+  "reentry":"not stated","max_trades":"not stated","risk_rules":"not stated",
+  "claims":"Says it works very well and guarantees good profits; no figures.",
+  "rules":[
+   {"kind":"session","label":"Timezone","tag":"E","text":"Chart in New York time; the Asian session starts 8 PM New York.","quote":"the Asian session actually begins at 8:00 p.m. New York","t":"00:00:45"},
+   {"kind":"setup","label":"Mark 4h","tag":"E","text":"Mark the high and low of the 4-hour candle just before the Asian session starts.","quote":"mark the high and low of the 4-hour candle, which is just before the Asian","t":"00:02:05"},
+   {"kind":"setup","label":"Sweep","tag":"E","text":"Wait for the high or the low of that candle to be swept after the session starts.","quote":"we are going to wait for either the high or the low to be swept","t":"00:02:46"},
+   {"kind":"timeframe","label":"Drop to 1m","tag":"E","text":"After the sweep go to the 1-minute chart.","quote":"what we will do is we will move to the 1-minute time frame","t":"00:03:27"},
+   {"kind":"setup","label":"Structure shift","tag":"E","text":"After the low is swept, price must break the last high with a fair value gap (mirror for highs).","quote":"market breaks the last high. Along with fair value gap, that's very, very important","t":"00:04:11"},
+   {"kind":"entry","label":"Enter gap","tag":"E","text":"Take the entry from the fair value gap.","quote":"once we see that, then we are going to take our entry from the fair value gap","t":"00:04:11"},
+   {"kind":"stop","label":"Stop long","tag":"E","text":"Stop below the low, target 1:3.","quote":"Stop loss will go below the low and our target is going to be a mechanical 1:3","t":"00:04:11"},
+   {"kind":"stop","label":"Stop short","tag":"E","text":"Short: stop above the high, target 1:3.","quote":"Stop loss will go above the high and our target is going to be a mechanical 1:3","t":"00:04:54"},
+   {"kind":"filter","label":"Immediate entry","tag":"E","text":"Only take it if price returns to the gap right after the structure shift, without taking the next high/low first.","quote":"market should give entry immediately from the fair value gap without taking the next high and low","t":"00:05:34"},
+   {"kind":"management","label":"Break-even","tag":"E","text":"At 1:1 move the stop to break-even and hold to the target.","quote":"you are going to move your stop loss to break even immediately and you are going to hold the trade","t":"00:06:56"}
+  ],
+  "gaps":["Which low/high the stop goes beyond is only shown as 'the last low' / the swept extreme; buffer not stated","How many bars/time a structure break may take, and the definition of the 'last high' to break, not stated","Whether the entry is a limit at the gap edge, midpoint or a market order is not stated","Session end exit for an open trade not stated (session given only as 8 PM to 12 AM NY)","Maximum trades per day not stated","In one example (29 April) he enters at once on the break without waiting for a gap retest; the default stays 'from the gap'"],
+  "similar_existing":["RBF-01","MH-03"],"similar_note":"Related to the Asian sweep + 1-minute shift books; differs by using the pre-Asian 4-hour candle's high/low as the level, 1:3 and break-even at 1:1."
+ }]
+}

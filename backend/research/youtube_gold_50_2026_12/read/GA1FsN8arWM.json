@@ -1,0 +1,24 @@
+{
+"video":"GA1FsN8arWM","channel":"HOLD with Priyank","title":"Liquidity Sweep के बाद BEST Scalping Strategy? GOLD, Bitcoin, NIFTY!","language":"hi",
+"verdict":"ambiguous",
+"why":"Demonstrated on Bitcoin (daily chart level, then 4-hour, 1-hour, 15-minute and 5-minute); he says the same concept works on gold, forex, MCX and Indian stocks. Entry is a break of any one swing low on the lower timeframe or an FVG, stop is the high of the fake-out or the setup stop, target liquidity; these are alternatives with no default.",
+"gave":"A higher-timeframe liquidity sweep, then a 15 or 5-minute structure shift or fair value gap entry, with the invalidation at the sweep high",
+"strategies":[{
+"name":"Higher-timeframe liquidity sweep then 15/5-minute swing-low break or FVG entry, invalidation above the sweep, target the next liquidity (Bitcoin demo, any market)",
+"category":"smc","timeframes":["1d","4h","1h","15m","5m"],
+"indicators":[{"name":"Fair value gap","settings":"candle-defined"}],
+"summary":"After a daily level's liquidity is swept and price closes back, drop to the 15 or 5-minute chart, wait for a structure shift (a swing low break) and enter; stop at the top of the fake-out if the target is the far liquidity, or at the setup's own stop if the target is in the middle.",
+"long_entry":"mirror not demonstrated","short_entry":"After the higher-timeframe sweep, the first break of a swing low on the 15 or 5-minute chart; or a limit at the bearish fair value gap that the break leaves.",
+"confirmation":"A structure shift is needed before trading; do not short the first fair value gap before a breakout","stop":"Above the highest point of the fake-out (the sweep) for a far target; the setup's own stop for a middle target","target":"The nearest liquidity first, then the next one; far target uses the highest stop","rr":"not stated","trailing":"not stated","breakeven":"not stated","sizing":"Fixed position size for 1% risk","session":"not stated","market_conditions":"Useful in sideways months","avoid":"Do not enter inside FOMO; do not trade shorts while price is below 50% of the range","reentry":"Re-enter at the fair value gap if stopped out and the gap is still unused, same stop and target","max_trades":"not stated","risk_rules":"1% risk per trade, size fixed in advance",
+"claims":"none",
+"rules":[
+{"kind":"setup","label":"sweep then LTF","tag":"E","text":"After a higher timeframe liquidity sweep, wait for a swing break on the lower timeframe and then enter.","quote":"bare taaim phrem kee likviditee sveep huee hai to chhote taaim phrem par ek bhee sving lo brek karegaa to main tred men entree kar loongaa","t":"00:06:28"},
+{"kind":"timeframe","label":"trade chart","tag":"E","text":"Trade on the 15-minute or the 5-minute chart.","quote":"jaao 15 minat ke chaart par yaa 5 minat ke chaart par jahaan par aapako tred karanaa hai","t":"00:05:45"},
+{"kind":"stop","label":"invalidation","tag":"E","text":"The invalidation sits above the highest point of the fake-out.","quote":"isalie ham log apanaa inavailideshan bhee yahaan kaa jo phek aaut hogaa sabase oopar vaalaa usako rakhenge","t":"00:07:10"},
+{"kind":"target","label":"middle target","tag":"E","text":"If the stop is the setup's own, the target is placed in the middle instead of the far low.","quote":"agar ham neeche kaa koee stop los kanseedar karenge to taaraget beech men set karenge","t":"00:07:10"},
+{"kind":"entry","label":"structure shift","tag":"E","text":"Only after the first structure shift can you take the trade, not before.","quote":"ab mujhe pahalaa strakchar shipht mil gayaa. ab aap kar sakate hain tred","t":"00:07:53"},
+{"kind":"risk","label":"1 percent","tag":"E","text":"Position size is fixed so the stop costs 1%.","quote":"mainne apanaa risk phiks karake rakhaa huaa hai. 1% kaa risk honaa hai","t":"00:13:40"}
+],
+"gaps":["Which higher timeframe level (daily shown) and how sweep is defined","Break of 'any' swing low versus the fair value gap entry: both offered, no default","Stop is two alternatives (fake-out high or setup stop) tied to target choice","Target is the next visible liquidity, not a number","The 50% range filter is described loosely","No R multiple, no break-even or trailing"],
+"similar_existing":["XS-13","XS-10","BJ2-03","HF-01","VAS-03"],"similar_note":"Same family as the 1-minute smart-money sweep methods XS-10 and XS-13 but on 15/5 minutes with a higher timeframe sweep and no fixed window; not coded."
+}]}

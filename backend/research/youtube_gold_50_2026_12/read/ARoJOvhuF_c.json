@@ -1,0 +1,39 @@
+{
+  "video": "ARoJOvhuF_c", "channel": "Greg Is Trading", "title": "This BORING 1 Minute GOLD Scalping Strategy PRINTED in 2026 - 70% WIN RATE", "language": "en",
+  "verdict": "incomplete",
+  "why": "Demonstrated on gold futures (GC, COMEX), entry on the 1-minute chart after confirmation on a higher chart (timeframe of the box/VWAP stage not named). Hours stated: a box 7:30-8:25 (the Asian first hour), a close beyond it after 8:30, and a confirmation needed by 9:30; the time zone is never named. The stop is never put into words ('We put our stop right here'), so the method is incomplete; it also uses a paid/third-party Defined Range indicator whose box times are given.",
+  "gave": "a gold futures VWAP + Asian opening range model: a close beyond the 7:30-8:25 box after 8:30 shows a trending day, wait for a pullback into the VWAP band, enter on a 1-minute fair value gap, aim at 1R",
+  "strategies": [
+    {
+      "name": "Gold futures: close beyond the 7:30-8:25 box after 8:30, pullback into the session VWAP band, 1-minute fair value gap entry, 1R",
+      "category": "breakout",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "Defined Range (DR/IDR) box", "settings": "Asia session only, box 7:30-8:25"}, {"name": "VWAP", "settings": "auto anchored, session, with bands"}, {"name": "Fair value gap", "settings": "visible gaps, on the 1-minute chart"}],
+      "summary": "Wait for the first Asian hour box to finish, then for a close beyond it after 8:30; that marks a trending day. Wait for price to close or wick back into the VWAP band on the near side, drop to 1 minute, and trade the obvious fair value gap that closes through; aim for 1R.",
+      "long_entry": "mirror of the short: a close above the box high after 8:30, then a move back into the upper VWAP band's side as stated, then a 1-minute fair value gap trade in the up direction",
+      "short_entry": "a close below the box low after 8:30, price closes or wicks back into the lower band of the VWAP, a clear 1-minute fair value gap is closed through; sell",
+      "confirmation": "a close beyond the box by 9:30; the first tap after the confirmation only",
+      "stop": "put at a spot on the chart ('right here'), never described in words",
+      "target": "two styles: the new low every time (negative R) or 1R every time; he uses 1R",
+      "rr": "1R", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "Asian box 7:30-8:25; confirmation after 8:30 and by 9:30 (zone not named)",
+      "market_conditions": "a trending day",
+      "avoid": "second or later tap; no confirmation by 9:30; a choppy gap that does not look obvious",
+      "reentry": "none: first tap only", "max_trades": "one per day", "risk_rules": "not stated",
+      "claims": "70% win rate in 2026",
+      "rules": [
+        {"kind": "setup", "label": "DR box", "tag": "E", "text": "Draw the Asian defined-range box between 7:30 and 8:25.", "quote": "Then, a box will appear between 7:30 and 8:25.", "t": "00:00:47"},
+        {"kind": "setup", "label": "Close beyond", "tag": "E", "text": "After 8:30 we want a close beyond the box low or high.", "quote": "After 8:30, we want a close below this low or this", "t": "00:01:33"},
+        {"kind": "setup", "label": "VWAP band", "tag": "E", "text": "Wait for price to close or wick back into the lower VWAP band (upper band for longs).", "quote": "for price to close or wick back into the lower band of the Vwap.", "t": "00:02:13"},
+        {"kind": "entry", "label": "1m FVG", "tag": "E", "text": "On the 1-minute chart find a clear fair value gap.", "quote": "that we have a fair value gap right here.", "t": "00:02:57"},
+        {"kind": "entry", "label": "Close through", "tag": "I", "text": "Once price has closed through the gap, take the trade with the stop at the marked spot.", "quote": "We have closed through this gap here. We move up. We put our stop right here.", "t": "00:02:57"},
+        {"kind": "target", "label": "1R", "tag": "E", "text": "Exit at 1R on every trade (alternative: the new low).", "quote": "What I do is I just aim for 1R every time.", "t": "00:02:57"},
+        {"kind": "filter", "label": "First tap", "tag": "E", "text": "Only the first tap after the confirmation is taken.", "quote": "You only take the first tap after the confirmation.", "t": "00:03:57"},
+        {"kind": "filter", "label": "9:30 cutoff", "tag": "E", "text": "If there is no confirmation by 9:30, do not trade.", "quote": "The second caveat is that if we don't get a confirmation", "t": "00:03:57"}
+      ],
+      "gaps": ["Stop location is never stated in words (shown on screen only)", "Time zone of 7:30-8:25 / 8:30 / 9:30 not named", "VWAP band multiplier not stated", "Which timeframe the box close is judged on", "'Looks obvious' fair value gap not defined", "Whether entry is on the close through the gap or a retest", "DR indicator is a third-party script (box times given, so reproducible)"],
+      "similar_existing": ["JR-03"], "similar_note": "Opening-range idea like the JR/TP opening range books, but this one adds the VWAP band and gap; no book uses the VWAP band pullback.",
+      "verdict": "incomplete"
+    }
+  ]
+}

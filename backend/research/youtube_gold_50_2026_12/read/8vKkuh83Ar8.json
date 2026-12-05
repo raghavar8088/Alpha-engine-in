@@ -1,0 +1,44 @@
+{
+  "video": "8vKkuh83Ar8", "channel": "SimplySafeFx", "title": "Best 5 minute Gold Scalping Strategy (ONE Candle)", "language": "en",
+  "verdict": "complete",
+  "why": "Demonstrated on gold (XAUUSD) on the 5-minute chart (stated). The window is the New York open: the first 5-minute candle of the New York session; the speaker gives no clock time, and says only 'the entry window' without its length. Entry (first close outside the first candle), stop (the opposite end of that candle) and a 7R target are all spoken; gaps are the entry-window length and the undefined 'preset exit rule' that closed most of the tested trades.",
+  "gave": "A 5-minute New York-open candle breakout: first close outside the candle's range, stop at the other end, 7R target, one trade per session (results from a 120-combination test).",
+  "strategies": [
+    {
+      "name": "Gold 5-minute New York-open candle: first close outside its high (low) in the entry window, stop at the opposite end, 7R, one trade a session",
+      "verdict": "complete",
+      "category": "breakout",
+      "timeframes": ["5m"],
+      "indicators": [],
+      "summary": "Mark the high and low of the first 5-minute candle at the New York open. The first later candle that closes outside the range is the entry at its close; the stop is the opposite end of the opening candle and one R is that distance. The best-ranked version targets 7R and also uses an unspecified preset exit rule.",
+      "long_entry": "Enter at the close of the first 5-minute candle that closes above the opening candle's high.",
+      "short_entry": "Enter at the close of the first 5-minute candle that closes below the opening candle's low.",
+      "confirmation": "A wick outside the range with a close back inside does not count; keep waiting.",
+      "stop": "Buy: the low of the opening candle. Sell: the high of the opening candle.",
+      "target": "7R from the entry (R = entry to stop distance); a preset exit rule closes any trade still open (not defined).",
+      "rr": "7R target (1R to 10R tested)",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "Account model risked 2% of the current balance per trade (1R = 2%).",
+      "session": "First 5-minute candle of the New York open and an 'entry window' after it (length not stated)",
+      "market_conditions": "not stated",
+      "avoid": "If every eligible candle closes at or between the two lines, skip the session.",
+      "reentry": "none: one trade per session", "max_trades": "One per session",
+      "risk_rules": "2% of balance per trade in the account model",
+      "claims": "Model test over 1,689 sessions: 94.46R over 1,683 trades, $10,000 to about $23,126, 61.29% closed-trade drawdown; only 37 trades hit 7R, most gains came from trades closed by the preset exit rule; costs excluded.",
+      "rules": [
+        {"kind": "setup", "label": "Opening candle", "tag": "E", "text": "On the 5-minute chart find the first candle at the New York open.", "quote": "Pull up a 5-minut chart of gold and find the first candle at the New York open.", "t": "00:00:42"},
+        {"kind": "setup", "label": "Range lines", "tag": "E", "text": "After it closes, mark its high and low (wick to wick); the lines stay fixed for the session.", "quote": "Once that candle closes, draw a line at the top of its wick and another at the bottom.", "t": "00:00:42"},
+        {"kind": "entry", "label": "Close outside", "tag": "E", "text": "Buy needs a close above the high; sell needs a close below the low.", "quote": "For a buy, I want price to close above its high. For a sell, I want price to close below its low.", "t": "00:00:42"},
+        {"kind": "filter", "label": "Wick not enough", "tag": "E", "text": "A wick outside the range that closes back inside is not a signal; keep waiting.", "quote": "The closing price is still between the lines. So, I keep waiting.", "t": "00:01:27"},
+        {"kind": "entry", "label": "Buy entry", "tag": "E", "text": "Enter at the closing price of the candle that closed above the high.", "quote": "Once a candle closes above the high, the buy entry is the closing price of that candle.", "t": "00:01:27"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Buy stop at the opening candle's low; sell enters at the close below the low with the stop at the opening candle's high.", "quote": "For a sell, I enter at the close below the low with the stop at the original opening high.", "t": "00:01:27"},
+        {"kind": "entry", "label": "First close only", "tag": "E", "text": "Take the first qualifying close inside the entry window and only one trade per session.", "quote": "I use the first qualifying close within the entry window and take a maximum of one trade per session.", "t": "00:02:09"},
+        {"kind": "target", "label": "7R", "tag": "E", "text": "The target is seven times the entry-to-stop distance from the entry.", "quote": "Project that distance seven times above the entry to place the target.", "t": "00:02:50"},
+        {"kind": "exit", "label": "Preset exit", "tag": "E", "text": "The top version also follows a preset exit rule for positions still open; the rule is never described.", "quote": "The top ranked version sets the target 7R away and follows the preset exit rule for any position that remains open.", "t": "00:11:17"},
+        {"kind": "risk", "label": "2% risk", "tag": "E", "text": "Each trade risks 2% of the current balance (account model).", "quote": "Before each entry, calculate 2% of the current balance.", "t": "00:08:18"}
+      ],
+      "gaps": ["Length of the entry window is never stated", "Clock time of the New York open (9:30 New York is not said) and time zone", "The 'preset exit rule' (six exit settings) is never described and it closed 596 of 1,683 trades", "Whether a trade is held past the session end", "Also tested: only the very next candle may break the range (worse); the first-close-in-window version is the default used here"],
+      "similar_existing": ["JR-04", "TP-04", "SCF-01"], "similar_note": "Same opening-candle idea as JR-04 / TP-04 / SCF-01 but this one is the first 5-minute candle only, market entry at the first close outside, stop at the far end of the candle and a 7R target"
+    }
+  ]
+}

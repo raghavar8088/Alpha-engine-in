@@ -1,0 +1,10 @@
+{
+ "video": "b3dG0EwzVxs",
+ "channel": "EmmyNiceFx",
+ "title": "Let Backtest XAUUSD together, using SLP strategy",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD). A live walkthrough of a discretionary SMC method (daily/4h bias, point of interest, MSS, inducement, order or breaker block, stop below the wick, target nearest liquidity); no mechanical definitions, several targets offered (nearest liquidity or overall) and timeframe for entry varies (3/5/15 min).",
+ "gave": "A discretionary SMC backtest of the week with bias from higher timeframes, confirmation entry on 3-15 minute charts, stop below the wick, target nearest liquidity",
+ "strategies": []
+}

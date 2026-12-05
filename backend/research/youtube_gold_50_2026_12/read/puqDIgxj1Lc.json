@@ -1,0 +1,5 @@
+{"video":"puqDIgxj1Lc","channel":"SCIPIO TRADING","title":"Strategia XAUUSD GOLD a 5 Minuti con Bande di Bollinger – Tutorial passo passo","language":"it",
+"verdict":"blocked",
+"why":"Demonstrated on gold (XAUUSD) on the 5-minute chart (speaker says it also works on other timeframes, indexes and forex). Every entry signal needs the speaker's own closed-source Trend Master indicator (colour bars, sold on mql5.com, no formula given); Bollinger alone does not give the trigger.",
+"gave":"A 5-minute gold method: Trend Master coloured bar closing outside the Bollinger Bands (trend), band-touch swings while the bands narrow, and a false-high signal; exit on the first bar closing back inside the bands, stop at the bar extreme or the 20 MA.",
+"strategies":[]}

@@ -1,0 +1,57 @@
+{
+  "video": "tD5apb1P55E", "channel": "Mulham Trading", "title": "My Simple 15 Minute Gold Trading Strategy (Rules Based)", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (15-minute close outside a respected fair value gap in the direction of a fresh high probability range), stop (beyond the confirmation candle) and target (2:1) are all spoken. The 'strong invalidation point' part of the range definition and the moving-average direction filter are loose and are listed as gaps.",
+  "gave": "A 15-minute fresh-range fair value gap strategy: respect with a wick, entry on the first close outside the gap, stop past that candle, 2:1, in the Asia / London / New York windows",
+  "strategies": [
+    {
+      "name": "Gold 15-minute fresh high probability range, FVG respected then closed outside, stop past the confirmation candle, 2R",
+      "category": "smc",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "Fair value gap (three-candle imbalance)", "settings": "15-minute"}, {"name": "Moving average", "settings": "type and length not stated, used for direction in the examples"}],
+      "summary": "Find a fresh range with a real break of structure that left a fair value gap. When price retraces into the gap and candle bodies do not close beyond it (wick respect), the first candle that closes outside the gap in the range's direction is the entry. Stop goes past that confirmation candle, target 2:1, only in the Asia, London and New York windows.",
+      "long_entry": "In a bullish fresh high probability range, after price has come into the fair value gap without a body closing below it, enter when a candle closes outside (above) the gap.",
+      "short_entry": "Mirror: in a bearish fresh range, enter when a candle closes below the gap after wick respect.",
+      "confirmation": "A candle closing outside the fair value gap in the direction of the range; a candle that never closes inside the gap and closes away at once (liquidity sweep style) is a stronger version, and 50% of a big gap respected by a wick is preferred.",
+      "stop": "Below (long) or above (short) the confirmation candle.",
+      "target": "2:1 (the video says it takes 2:1 for the video although its own style is higher).",
+      "rr": "2:1",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated (1% risk used to quote a weekly result)",
+      "session": "Only Asia 8:00 pm to midnight, London 2:00 to 5:00, New York 7:00 to 10:00 (New York time).",
+      "market_conditions": "Fresh range only: break of structure with price not yet having changed direction; a real displacement.",
+      "avoid": "Unfilled ranges, no real break of structure or displacement, no imbalance, old (not fresh) structure, gaps that are too big (poor reward to risk), setups outside the three windows, a gap whose body closes inside/outside before the respect.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "One example week: six winners and one loser, 12R minus 1R = 11R, about 11% at 1% risk.",
+      "rules": [
+        {"kind": "setup", "label": "Break of structure", "tag": "E", "text": "A high probability range needs a real break of structure (the trend still continuing).", "quote": "The first one is a breaker structure because a breaker structure means that the trend is still continuing.", "t": "00:02:09"},
+        {"kind": "setup", "label": "Imbalance", "tag": "E", "text": "The move that broke structure must have left a fair value gap (three-candle imbalance).", "quote": "We need a displacement or an imbalance. Now, for today's video, we need an imbalance.", "t": "00:02:09"},
+        {"kind": "filter", "label": "Real displacement", "tag": "E", "text": "Displacement should be about twice the range (20-pip range needs 40 pips beyond).", "quote": "So, if this range is, let's say, 20 pips, I need 40 pips to the upside", "t": "00:04:55"},
+        {"kind": "filter", "label": "Fresh range", "tag": "E", "text": "Only trade a fresh range: break of structure and price carries on or retraces without having changed direction.", "quote": "a fresh is a break of structure and price immediately go on lower or a retracement, but still did not change the direction", "t": "00:05:36"},
+        {"kind": "setup", "label": "Respect", "tag": "E", "text": "Price retraces into the gap and respects it: no candle body closes beyond the gap, a wick is fine.", "quote": "And when I say respect, what I mean is a candle body does not close above the fair value gap.", "t": "00:06:59"},
+        {"kind": "entry", "label": "Close outside", "tag": "E", "text": "Enter on the close of the candle that closes outside the gap in the range's direction.", "quote": "So, the moment we have a closure below, that is our entry.", "t": "00:07:41"},
+        {"kind": "filter", "label": "50% of gap", "tag": "E", "text": "When the gap is big, prefer a wick respecting the 50% level of it (optional extra for higher probability).", "quote": "When the fair value gap is big, I'll be focusing on 50% of it, and", "t": "00:08:21"},
+        {"kind": "session", "label": "Time windows", "tag": "E", "text": "Trade only the Asia, London and New York windows: 20:00-24:00, 02:00-05:00, 07:00-10:00 (New York time).", "quote": "And these are the timings, 8:00 p.m. to midnight, 2:00 to 5:00, 7:00 to 10:00.", "t": "00:08:21"},
+        {"kind": "stop", "label": "Confirmation candle", "tag": "E", "text": "Stop goes beyond the confirmation candle (below for longs, above for shorts).", "quote": "Stop loss goes below the confirmation candle, so somewhere in here", "t": "00:10:25"},
+        {"kind": "target", "label": "2:1", "tag": "E", "text": "Target 2:1.", "quote": "We're going to be targeting, you know, I'll take it safe, and I'll go 2:1.", "t": "00:10:25"},
+        {"kind": "filter", "label": "Extreme gap", "tag": "E", "text": "With several gaps, use the extreme (highest) one to stay mechanical.", "quote": "we're going to be sticking to the extreme ones in order to make it more mechanical", "t": "00:11:55"},
+        {"kind": "filter", "label": "Big gap skip", "tag": "E", "text": "Skip a gap that is very large because the reward to risk is low and noisy.", "quote": "this big, if I trade it, it's going to give me a low reward to risk and it's going to have a lot of noise.", "t": "00:19:05"}
+      ],
+      "gaps": [
+        "'Strong invalidation point' of a high probability range is never defined as a rule",
+        "The moving average used 'for the direction' in the examples: type, length and how it is applied are not stated",
+        "How a swing / break of structure is detected (bars either side) is not stated",
+        "'Big' fair value gap threshold is not stated",
+        "Order type for entry: it says entry on the close, price taken as that close is implied",
+        "Whether trades are held past the window end, and break-even / trailing, not stated",
+        "Gap upper/lower boundary when several gaps in a row: 'extreme one' only shown by example",
+        "Time zone for windows is New York time by implication only"
+      ],
+      "similar_existing": [],
+      "similar_note": "No existing book trades a respected-then-closed-through fair value gap in a fresh range; nearest in spirit are the 15-minute FVG books BG-01 / BJ2-03 but the trigger differs."
+    }
+  ]
+}

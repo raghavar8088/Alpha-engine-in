@@ -1,0 +1,73 @@
+{
+  "video": "xfZIpe12xiI",
+  "channel": "Upsurge Club",
+  "title": "RSI Is the “God Indicator”? Here's How to Read It | Ft. Chirag Rathod",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "A generic RSI + candle-close swing method taught on Indian stocks and futures (no gold example; it counts as generic). Entry (daily RSI under 30, hourly RSI under 25, an hourly green candle closing above the previous red candle's high), stop (a daily close under the red candle's low; an hourly close as the conservative choice) and exit (trailing: out when a red candle closes under a green candle's low) are all spoken; a 3-4% one-day exit, a resistance / first-pivot booking and the 20 MA for longer holds are optional extras. Long side only: the short side's RSI levels are never given.",
+  "gave": "an RSI oversold swing (3-4 days): daily RSI under 30 and hourly RSI under 25, buy the hourly green close above the last red candle's high, stop on a daily close under the red candle's low, trail out when a red candle closes under a green one's low; optional 3-4% day exit, first Fibonacci pivot for a 1:1 check",
+  "strategies": [
+    {
+      "name": "Daily RSI under 30 and hourly RSI under 25: a 1-hour green close above the last red candle's high; stop on a daily close under the red candle's low, out when a red candle closes under a green one's low (long only, swing)",
+      "category": "swing",
+      "timeframes": ["1d", "1h"],
+      "indicators": [
+        {"name": "RSI", "settings": "period not stated; daily below 30, hourly below 25 (below 15 the strongest case)"},
+        {"name": "Pivot points (Fibonacci)", "settings": "standard pivots, Fibonacci type; first pivot used for the risk-reward check / first target (optional)"},
+        {"name": "Bollinger Band middle line (20 MA)", "settings": "20; optional exit for longer holds"}
+      ],
+      "summary": "Buy a deep oversold market: the daily RSI must be under 30 and the hourly RSI under 25. On the hourly chart, the entry is the first green candle that closes above the high of the previous red candle (optionally wait for one more green candle). The stop is a daily close under the red candle's low (an hourly close is the conservative choice) and the trade is held for days until a red candle closes under a green candle's low, which acts as the trailing exit.",
+      "long_entry": "On a day when the daily RSI is below 30 and the hourly RSI is below 25, buy when an hourly green candle closes above the high of the previous red candle (closing basis, not a wick). Optional: wait for one more green candle as confirmation.",
+      "short_entry": "Only the candle rule is stated (a red candle closing below the previous green candle's low, with RSI above 70 meaning overbought); the RSI thresholds and examples for shorts are deferred to another video. Not usable as stated.",
+      "confirmation": "Closing basis only, not a wick; the conservative trader waits for one more green candle.",
+      "stop": "Best: a daily close below the low of the (daily) red candle. Conservative alternative: an hourly close below the entry red candle's low. 'You can choose either.'",
+      "target": "Trailing exit: out when a red candle closes below a green candle's low. Optional extras: exit when the trade makes 3-4% in a single day; book at a resistance or at the first Fibonacci pivot; for longer holds exit on a close below the 20 MA (Bollinger middle line).",
+      "rr": "Not fixed; take the trade when the first Fibonacci pivot gives at least 1:1 (example about 1:3).",
+      "trailing": "A red candle closing below a green candle's low is the trailing stop exit.",
+      "breakeven": "not stated",
+      "sizing": "Stresses position sizing and risk management but gives no rule.",
+      "session": "not stated",
+      "market_conditions": "Deep oversold only: daily RSI under 30 and hourly RSI under 25 (under 15 'a gold mine'). For stocks he skips falls caused by news, fraud or bad results.",
+      "avoid": "Buying just because RSI is under 30 on one timeframe; days when the daily RSI is not under 30; wick-only breaks.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Keep the position size proper; oversized positions make you exit on the first red candle.",
+      "claims": "Strategy accuracy 70-75%, '90-95%' with proper position sizing; hourly signals run 3-4 days, daily ones 5-6 days.",
+      "rules": [
+        {"kind": "timeframe", "label": "daily + hourly", "tag": "E", "text": "Hourly closes give a trend of three to four days; the analysis uses the daily and the hourly chart.", "quote": "to agar aavaralee pe klojing de rahaa hai green red ke oopar yaa red green ke neeche matalab ye trend chalegaa teen-chaar din ke lie chal sakataa hai", "t": "00:08:21"},
+        {"kind": "setup", "label": "RSI levels", "tag": "E", "text": "The daily RSI must be below 30 and the hourly RSI below 25.", "quote": "shud bee les den 30 oke oke aavaralee aaraesaaaee shud bee les den 25", "t": "00:09:04"},
+        {"kind": "filter", "label": "daily RSI day", "tag": "E", "text": "Ignore an hourly signal on a day when the daily RSI is not below 30.", "quote": "is din delee ke neeche delee men aaraesaaaee 30 ke neeche naheen naheen to ham ise ignor karenge", "t": "00:12:32"},
+        {"kind": "entry", "label": "candle rule", "tag": "E", "text": "For a buy the previous candle must be red and a green candle must close above its high.", "quote": "sirph kraaiteriyaa ye hai ki preeviyas kaindal red honee chaahie aur usake haaee ke oopar green kaindal klojing honee chaahie", "t": "00:06:58"},
+        {"kind": "entry", "label": "close only", "tag": "E", "text": "It must be a close beyond the level, not a wick.", "quote": "klojing chaahie vik naheen chaahie yahaan par klojing likhaa hai mainne", "t": "00:07:38"},
+        {"kind": "entry", "label": "hourly trigger", "tag": "E", "text": "On the hourly chart look for a green candle closing above the red candle's high.", "quote": "phir aavaralee chaart pe ye dekhenge ki koee bhee ek green kaindal jo hai vo red ke haaee ke oopar kloj ho rahee ho", "t": "00:10:24"},
+        {"kind": "entry", "label": "entry point", "tag": "E", "text": "That close above the previous red candle's high is the entry point.", "quote": "pichhale red kaindal ke haaee ke oopar kloj ho rahee hai. oopar kloj ho rahee hai. oke bas vo hamaaraa entree point hai", "t": "00:10:24"},
+        {"kind": "entry", "label": "optional wait", "tag": "E", "text": "Optional: wait for one more green candle as confirmation.", "quote": "yaa kisee ko kanpharmeshan chaahie to nekst green kaindal kaa ek aur vet kar sakataa hai", "t": "00:11:07"},
+        {"kind": "stop", "label": "stop choice", "tag": "E", "text": "Exit on a close below the red candle: either the daily red candle or the entry (hourly) red candle's low.", "quote": "red ke kaindal ke neeche agar kloj ho jaataa hai to ham us din nikal jaaenge. vo delee kaindal kaa red yaa jo hamaaree entree red kaindal hai usakaa lo", "t": "00:16:05"},
+        {"kind": "stop", "label": "daily stop", "tag": "E", "text": "Best: a daily close below the daily candle's low.", "quote": "sabase best kes sineriyo delee kaindal pe aanaa hai aapako. delee kaindal kaa jo lo hai usake neeche klojing ho", "t": "00:16:05"},
+        {"kind": "stop", "label": "hourly stop", "tag": "E", "text": "Conservative alternative: keep the stop on the hourly chart.", "quote": "agar aapako kanjarvetiv rahanaa hai to aap aavaralee pe aa jaao. aavaralee pe aap ek esael rakh lo", "t": "00:16:05"},
+        {"kind": "exit", "label": "trailing exit", "tag": "E", "text": "The trailing stop exit comes when a red candle closes below the green candle.", "quote": "kaindal ke neeche kloj huee hai aur yah yahaan par hamen treling stop los men hamaaraa egjit mil jaaegaa", "t": "00:13:58"},
+        {"kind": "exit", "label": "red under green", "tag": "E", "text": "Simple rule: when a red candle closes below a green one, the trailing stop is hit and the trade is closed.", "quote": "par aapako sinpal see cheej agar aapako seekhanee hai ke red ke neeche green ke neeche red kloj huaa. meraa treling stop los hit huaa", "t": "00:23:11"},
+        {"kind": "exit", "label": "hourly trail", "tag": "I", "text": "In the hourly example the trailing exit is a red hourly candle closing below the green one (the same chart as the entry).", "quote": "usake baad red jo hai green ke neeche kloj hogaa. meraa treling stop los hit ho gayaa", "t": "00:23:11"},
+        {"kind": "exit", "label": "3-4% day", "tag": "E", "text": "Optional: if the trade makes 3-4% in a single day you can exit.", "quote": "so iph yoo aar geting 3 too 4% in a de oke den yoo kain egjit it", "t": "00:14:40"},
+        {"kind": "exit", "label": "resistance", "tag": "E", "text": "Optional: exit at a resistance if you know support and resistance.", "quote": "agar aap saport rejistens jaanate ho to yahaan par aap nikal sakate ho", "t": "00:22:27"},
+        {"kind": "exit", "label": "20 MA hold", "tag": "E", "text": "Optional for longer holds: exit on a close below the Bollinger Band middle line (20 MA).", "quote": "to yahaan par ek aap bolinjar baind lagaa sakate ho. bolinjar baind bolinjar baind ke neeche kloj ho tab aap nikal jaao", "t": "00:23:11"},
+        {"kind": "target", "label": "pivot", "tag": "E", "text": "Use standard pivots set to Fibonacci to see the first target and the risk-reward.", "quote": "isako aap yahaan par phibonaachee selekt karenge aur oke kar denge bas itanee see seting hai", "t": "00:24:37"},
+        {"kind": "filter", "label": "1:1 minimum", "tag": "E", "text": "Take the trade when the risk-reward to the first pivot is above 1:1.", "quote": "aaidiyalee agar hamen 1 ke oopar mil rahaa hai to hamen tred le lenaa hai", "t": "00:26:05"}
+      ],
+      "gaps": [
+        "RSI period (not stated)",
+        "When exactly the hourly RSI must be under 25 (on the signal candle, the red candle before it, or anywhere in the fall)",
+        "Which daily candle's low is the stop (the last red daily candle or the entry day's candle) and any buffer; whether 'that day' means exit at the daily close",
+        "Whether the trailing exit needs the red candle to close below the immediately previous green candle's low and on which timeframe (hourly shown)",
+        "The optional 3-4% one-day exit: which number and how 'in a day' is measured",
+        "Whether the first Fibonacci pivot is a target (and for how much of the position) or only the 1:1 check",
+        "Short side: RSI thresholds and rules never given (bearish examples deferred to another video)",
+        "The daily-chart version (a daily green close above the daily red high, 5-6 day hold) is mentioned but not specified separately",
+        "The news / results filter is stock-specific; no gold equivalent",
+        "Position size, session, number of trades"
+      ],
+      "similar_existing": ["RU-07", "NK-02", "MA-04"],
+      "similar_note": "Same RSI-oversold buying idea as RU-07 / NK-02 but needs both daily RSI under 30 and hourly RSI under 25, triggers on an hourly green close above the prior red high and exits on a red close under a green low."
+    }
+  ]
+}

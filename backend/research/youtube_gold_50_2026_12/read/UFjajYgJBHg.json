@@ -1,0 +1,47 @@
+{
+  "video": "UFjajYgJBHg", "channel": "IRONCLAD TRADING", "title": "Backtested Opening Range Breakout : Here's the Truth", "language": "en",
+  "verdict": "ambiguous",
+  "why": "A backtest review of 9:30 ORB variants (retest, FVG, candlestick, basic). The basic ORB offers 1:2 or 1:3 and a 15-minute range with no default; the best-found parameters on gold are only described loosely (RR below 1:2, range of 10 or 15 minutes, no retest) with no numbers. The guru variants shown are already on the desk (retest = JR-04). Gold is one of four futures markets tested.",
+  "gave": "Basic 9:30 ORB definition and Casper's retest variant (5-minute everything, stop at midpoint, 1:2); the author's finding that the plain limit-at-the-edge version works best on gold but with no exact parameters",
+  "strategies": [
+    {
+      "name": "9:30 New York opening range breakout, limit at the range edge, stop on the opposite side, risk-reward chosen (1:2 or 1:3), no default",
+      "category": "breakout",
+      "timeframes": ["15m", "5m"],
+      "indicators": [],
+      "summary": "Mark the high and low of the 9:30 candle (for example 15 minutes). When a candle closes outside it, enter in that direction with a limit at the edge of the range, stop on the opposite side and a fixed risk-reward target. The best settings found on gold are described only as a risk-reward lower than 1:2 and a 10 or 15-minute range.",
+      "long_entry": "After a candle closes out of the range upward (same or lower timeframe), a limit order at the edge of the range.",
+      "short_entry": "Mirror of the long.",
+      "confirmation": "none in the basic version; Casper's variant waits for a retest candle that closes outside the range",
+      "stop": "Opposite side of the range (basic version); midpoint of the range in Casper's retest version; also tested: wick of the retest candle",
+      "target": "Predefined risk-reward such as 1:2 or 1:3 (basic); 1:2 in Casper's version; best on gold found lower than 1:2",
+      "rr": "1:2 or 1:3 (no default); 1:1 to 1:4 tested",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "9:30 a.m. Eastern; cutoff for entries tested at 10:00, 11:00, 12:00 and 13:00",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Author reports 431% over 5 years on gold with his best parameters (not given), minus 50% over 10 years for Casper's retest version on gold; claims, not results for us",
+      "rules": [
+        {"kind": "setup", "label": "Opening range", "tag": "E", "text": "At 9:30 Eastern mark the high and low of a specific candle, for example the 15-minute candle.", "quote": "you mark the high and low of a specific candle. For example, a 15-minute candle. That high and low range is called the opening range.", "t": "00:00:47"},
+        {"kind": "entry", "label": "Limit at edge", "tag": "E", "text": "Enter in the breakout direction with a limit order at the edge of the range.", "quote": "Place a limit order at the edge of the range. Stop loss goes on the opposite side of the range", "t": "00:00:47"},
+        {"kind": "stop", "label": "Opposite side", "tag": "E", "text": "Stop on the opposite side of the range.", "quote": "Stop loss goes on the opposite side of the range, and take profit is set at a predefined risk-reward ratio, like 1:2 or 1:3.", "t": "00:00:47"},
+        {"kind": "target", "label": "RR 1:2 or 1:3", "tag": "E", "text": "Target is a predefined risk-reward, 1:2 or 1:3, no default.", "quote": "take profit is set at a predefined risk-reward ratio, like 1:2 or 1:3.", "t": "00:00:47"},
+        {"kind": "entry", "label": "Retest close", "tag": "E", "text": "Casper's variant: wait for a retest of the range and enter once the retest candle closes outside the range.", "quote": "Wait for price to come back, retest the range, and only enter once that retest candle closes outside the range.", "t": "00:02:12"},
+        {"kind": "stop", "label": "Midpoint", "tag": "E", "text": "Casper's variant stops at the midpoint of the range with 1:2.", "quote": "Put stop loss at the midpoint of the range and uses a 1:2 risk to reward.", "t": "00:02:12"},
+        {"kind": "target", "label": "Best on gold", "tag": "E", "text": "For gold the best risk-reward found was lower than 1:2 (no number given).", "quote": "For both Euro and gold, the best ratio was lower than 1:2, so that always use 1:2 rule every guru pushes, wrong.", "t": "00:13:48"}
+      ],
+      "gaps": [
+        "Which range timeframe and entry timeframe is the default (10 or 15 minute range, entry timeframe 'higher than 1 or 5 minute' with no exact value)",
+        "The risk-reward default (stated only as lower than 1:2 on gold, no number)",
+        "Which cutoff time was best",
+        "Whether the limit order is placed after the close outside the range or at the breakout bar",
+        "Which stop placement was best",
+        "Whether the optimised result was long and short both"
+      ],
+      "similar_existing": ["JR-04", "JR-03"], "similar_note": "Casper's retest version equals JR-04 (retest close outside, midpoint stop, 2R); the basic version is a plain ORB, not coded because no defaults are given."
+    }
+  ]
+}

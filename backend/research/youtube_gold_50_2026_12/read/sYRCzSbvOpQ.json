@@ -1,0 +1,24 @@
+{
+ "video":"sYRCzSbvOpQ","channel":"Trading Heroes","title":"I Backtested 21 Years of Market Data in 6 Seconds with ChatGPT: This Changes Everything","language":"en",
+ "verdict":"incomplete",
+ "why":"A tutorial on backtesting with ChatGPT using an on-the-fly daily SMA 8/25 idea on EURUSD. Entry and exit (close back above/below the 8 SMA) are stated, but no stop belongs to the rule; 600 and 400 pip stops are only tested variants. Not shown on gold.",
+ "gave":"daily SMA 8/25 filter, enter when price closes below the 8 SMA (buy) and exit on a close above it; tested on EURUSD",
+ "strategies":[{
+  "name":"Daily SMA 8 / SMA 25: buy a close under the 8 with 8 over 25, exit on a close back above the 8",
+  "category":"swing","timeframes":["1d"],
+  "indicators":[{"name":"SMA","settings":"8 and 25, close"}],
+  "summary":"Host's improvised idea: with the 8 SMA above the 25, buy when price closes below the 8 and close the trade when price closes above it; sells are the mirror.",
+  "long_entry":"price closes below the 8 SMA while the 8 SMA is above the 25 SMA",
+  "short_entry":"price closes above the 8 SMA while the 8 is below the 25; close when price closes below the 8",
+  "confirmation":"not stated","stop":"not stated (none in the base test; 600 and 400 pip stops only tested)","target":"not stated (exit by rule; 800 pip target only tested)","rr":"not stated","trailing":"not stated","breakeven":"not stated","sizing":"0.1 lots on a 10,000 account in the test","session":"not stated","market_conditions":"not stated","avoid":"not stated","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated",
+  "claims":"EURUSD daily 2003-2025: 697 trades, 68.87% win rate, 27,990 profit, max drawdown 67.63%",
+  "rules":[
+   {"kind":"filter","label":"8 over 25","tag":"E","text":"Only buy when the 8 SMA is above the 25 SMA","quote":"a buy can only open if the 8 SMA is above the 25 SMA","t":"00:10:35"},
+   {"kind":"entry","label":"Close under 8","tag":"E","text":"Buy when price closes below the 8 SMA","quote":"I would like like to buy when price closes below the 8 SMA and close the","t":"00:09:53"},
+   {"kind":"exit","label":"Close over 8","tag":"E","text":"Close the buy when price closes above the 8 SMA","quote":"I simply sell when it closes above the eight simple moving average","t":"00:07:46"},
+   {"kind":"entry","label":"Sell side","tag":"E","text":"Sell only if the 8 is below the 25, when price closes above the 8; close when price closes below the 8","quote":"for a sell trade. Uh first check to see that the 8 is below the 25","t":"00:11:17"}
+  ],
+  "gaps":["No stop stated as part of the strategy","Only a daily EURUSD test is shown, no gold","Host says he made the idea up on the fly and had no idea if it works","Mirror/sell wording is garbled in the captions"],
+  "similar_existing":[],"similar_note":"no close match"
+ }]
+}

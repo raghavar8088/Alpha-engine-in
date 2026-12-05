@@ -1,0 +1,120 @@
+{
+ "video": "MCnRBtcccE8",
+ "channel": "The Sisodiya Trades",
+ "title": "1 Minute Gold Scalping Strategy  | BCG Strategy | Birthday Special Strategy",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Shown on gold (XAUUSD) on the 1-minute chart only; he says it works on the 1-minute and he says it can be used at any time ('aap kabhee bhee kar sakate ho'), no trading-hours window. Entry (break of the high of the candle that took the wick liquidity), stop (below it) and a 1:2-1:4 target are spoken; the stop position and R choice leave small gaps.",
+ "gave": "A 1-minute wick-liquidity scalp: a candle's lower (upper) wick is swept by the next candle that closes inside it; enter when that candle's high (low) is broken, stop beyond it, 1:2 to 1:4.",
+ "strategies": [
+  {
+   "long_entry": "Candle B's low trades below candle A's low and B closes inside A's lower wick (not below the wick's end); buy as B's high is broken.",
+   "short_entry": "Mirror: B takes the high of candle A and closes back inside the upper wick; sell when B's low is broken.",
+   "confirmation": "B's close must be inside the wick, not below it; B's colour does not matter.",
+   "stop": "Below the entry candle (the one that took the liquidity).",
+   "target": "1:2, 1:3 or 1:4 by risk to reward; he mostly follows 1:3.",
+   "rr": "1:3 default (1:2 to 1:4)",
+   "trailing": "He warns not to move the stop after reaching 1:3/1:4 targets.",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "no hours stated; usable at any time",
+   "market_conditions": "He prefers trades in the direction of a higher-timeframe pending level (daily candle liquidity, Fibonacci buy area) but says it can be used directly.",
+   "avoid": "not stated",
+   "reentry": "Trade again only after the market takes the liquidity of that area once more.",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Says the back-test results are very good; no figures given.",
+   "name": "Gold 1-minute wick-liquidity scalp: next candle sweeps the wick and closes inside it, entry on its high, stop below, 1:3",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "Take a 1-minute candle's lower wick. If the next candle takes that wick's liquidity (trades below its low) and closes inside the wick, buy when that candle's high is broken with the stop below it. Sells mirror it off an upper wick.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1 minute",
+     "tag": "E",
+     "text": "Works on the 1-minute chart.",
+     "quote": "yah stretajee 1 minat par kaam karegee gold men",
+     "t": "00:00:04"
+    },
+    {
+     "kind": "setup",
+     "label": "Wick liquidity",
+     "tag": "E",
+     "text": "For buys, the next candle must take the liquidity of the lower wick.",
+     "quote": "maarket men agar baaing karanee hai to maarket men kyaa hai? loar veek kee likviditee lenaa chaahie.",
+     "t": "00:02:12"
+    },
+    {
+     "kind": "filter",
+     "label": "Close inside",
+     "tag": "E",
+     "text": "The taking candle must close inside the wick area.",
+     "quote": "nekst kaindal isakee likviditee le pahale daaun saaid ke lie aur jo klojing degaa vo is veek ke andar denaa chaahie.",
+     "t": "00:02:12"
+    },
+    {
+     "kind": "filter",
+     "label": "Not below wick",
+     "tag": "E",
+     "text": "The close must not be below the wick.",
+     "quote": "nekst kaindal ne. is veek ke neeche naheen honee chaahie klojing.",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "entry",
+     "label": "High break",
+     "tag": "E",
+     "text": "Enter as the high of that candle is broken.",
+     "quote": "jaise hee isakaa ye kaindal kaa haaee nikalegaa yahaan pe ham entree maaranaa staart kar denge",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "stop",
+     "label": "Below candle",
+     "tag": "E",
+     "text": "Stop-loss goes below that same candle.",
+     "quote": "esael isee ke neeche lagaanaa hai aur yahaan se ham 1 2 1 3 1 4",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "target",
+     "label": "1:2-1:4",
+     "tag": "E",
+     "text": "Targets 1:2, 1:3 or 1:4; he mostly uses 1:3.",
+     "quote": "besikalee main to 1 3 hee pholo karataa hoon jyaadaatar aap apanaa dekh lenaa",
+     "t": "00:08:40"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell mirror",
+     "tag": "E",
+     "text": "For sells, the same on a top candle's high.",
+     "quote": "maan lo top par koee kaindal banaa maitar naheen karataa hai ki red banaa yaa green banaae",
+     "t": "00:03:38"
+    },
+    {
+     "kind": "management",
+     "label": "Re-entry",
+     "tag": "E",
+     "text": "After a trade, trade again only once liquidity of the area is taken again.",
+     "quote": "to aapako phir kab tred karanaa hai jab isakee likviditee ek baar le le maarket",
+     "t": "00:09:21"
+    }
+   ],
+   "gaps": [
+    "Meaning of 'isee ke neeche': below the sweeping candle's low or below the wick's low, assumed the sweeping candle",
+    "Entry order type (stop order vs market on the break) and buffer not stated",
+    "Minimum wick size not stated",
+    "Higher-timeframe direction filter (daily liquidity, Fibonacci area, 'pending level') uses a Fibonacci setting shown only on screen and a separate video",
+    "Which of 1:2/1:3/1:4 to use is left to the trader",
+    "Sell setup shown with little numeric detail"
+   ],
+   "similar_existing": [],
+   "similar_note": "closest are the 1-minute smart-money sweeps XS-10 / XS-13 but those need a structure shift or FVG; this one uses only the wick sweep and a close inside it"
+  }
+ ]
+}

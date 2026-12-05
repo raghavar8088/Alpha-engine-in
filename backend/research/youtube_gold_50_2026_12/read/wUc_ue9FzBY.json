@@ -1,0 +1,44 @@
+{
+  "video": "wUc_ue9FzBY", "channel": "Trader Ralf", "title": "The ONLY XAUUSD Trading Strategy You Will Ever Need", "language": "en",
+  "verdict": "complete",
+  "why": "Entry chain (session/HTF liquidity sweep, 1-minute change of character, retrace into a fair value gap or order block, rejection candle), stop (beyond the sweep extreme) and target (next major liquidity) are all stated. Rejection candle type and zone type are offered as stated options. Shown on XAUUSD.",
+  "gave": "A liquidity-sweep reversal: Asia/London or HTF high-low swept, 1-minute change of character, FVG/order block retest with an engulfing, hammer or big-volume candle; stop beyond the sweep, target the next major liquidity",
+  "strategies": [
+    {
+      "name": "Liquidity sweep, 1-minute change of character, FVG/OB retest rejection, stop beyond the sweep, target next liquidity (London / New York)",
+      "category": "smc",
+      "timeframes": ["1m", "5m", "1h", "4h", "1d"],
+      "indicators": [{"name": "Fair value gap / order block", "settings": "standard definitions"}],
+      "summary": "Wait for price to sweep a session high or low (Asia in London, London in New York) or a 1h/4h/daily high or low. Then on the 1-minute chart wait for a change of character, a retrace into a fair value gap or order block, and a rejection candle there, and enter in the reversal direction.",
+      "long_entry": "after a sweep of a low and a 1-minute change of character up, enter on the rejection candle (engulfing, hammer or big volume) at the retrace into a fair value gap or order block",
+      "short_entry": "mirror: after a sweep of a high and a 1-minute change of character down, enter at the rejection from the fair value gap / order block",
+      "confirmation": "rejection candle: engulfing, hammer, or big volume candle",
+      "stop": "above the high that swept the liquidity (short); below the low (long)",
+      "target": "the next major point of liquidity",
+      "rr": "not stated as a fixed multiple",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "London 7-11 a.m. GMT and New York from 1:30 p.m. to about 5-6 p.m. GMT",
+      "market_conditions": "in a consolidation range he sells the top and buys the bottom",
+      "avoid": "price that takes the liquidity and then simply continues as a breakout",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "$2,125 last week, three wins in a row, a 1:5 trade (claims)",
+      "rules": [
+        {"kind": "session", "label": "Trading hours", "tag": "E", "text": "Trade London 7-11 GMT and New York from 1:30 pm GMT until about 5-6 pm.", "quote": "between 7 and 11:00 a.m. and then take a little bit break for New York lunch and then New York session starts at 1:30 p.m.", "t": "00:01:23"},
+        {"kind": "setup", "label": "Session liquidity", "tag": "E", "text": "In London look at Asia highs/lows, in New York at London highs/lows.", "quote": "If we're trading during London session, then we're going to look for Asia highs or lows.", "t": "00:01:58"},
+        {"kind": "setup", "label": "HTF liquidity", "tag": "E", "text": "Higher time frame highs and lows on the 1-hour, 4-hour or daily chart also count.", "quote": "for higher time frame highs and lows, we are going to be looking at the 1 hour chart, the 4hour chart, or the daily chart.", "t": "00:02:05"},
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Price must break a high or low of the previous session to take the liquidity, then violently reverse.", "quote": "we want to see price break a high or a low of the previous session.", "t": "00:03:27"},
+        {"kind": "entry", "label": "1m CHoCH", "tag": "E", "text": "After the sweep wait for a one-minute change of character.", "quote": "we are going to wait very simply for a one minute change of character.", "t": "00:05:32"},
+        {"kind": "entry", "label": "Retrace to FVG/OB", "tag": "E", "text": "Then wait for a retrace into a fair value gap or an order block.", "quote": "step four is a retrace into a continuation confluence. Now a continuation confluence can be one of two things, okay?", "t": "00:08:30"},
+        {"kind": "entry", "label": "Rejection candle", "tag": "E", "text": "Enter on a rejection: an engulfing candle, a hammer candle or a big volume candle.", "quote": "I want to see an engulfing candle, I want to see a hammer candle, or I want to see big volume candle.", "t": "00:10:44"},
+        {"kind": "stop", "label": "Stop beyond sweep", "tag": "E", "text": "Stop above the high that swept the liquidity (short); mirror for long.", "quote": "We put our stop loss below, sorry, above the high that swept the liquidity.", "t": "00:12:09"},
+        {"kind": "target", "label": "Next liquidity", "tag": "E", "text": "Take profit at the next major point of liquidity.", "quote": "And then we put our takerit at an area of the next major point of liquidity.", "t": "00:12:09"}
+      ],
+      "gaps": ["Which FVG when several exist in the reversal leg is not defined", "How many candles or how far a change of character may lag the sweep is not defined", "Whether the entry is at the close of the rejection candle or at the zone is only 'enter at the hammer candle'", "'Big volume candle' size is not defined", "Which higher time frame level is chosen among several is judgement", "Next major liquidity is not defined numerically", "Minimum risk-reward not stated"],
+      "similar_existing": ["MH-03", "PT-03", "FZ-01"], "similar_note": "Sweep plus 1-minute shift and FVG entry like MH-03; differs by the rejection-candle trigger at the FVG/order block and next-liquidity target"
+    }
+  ]
+}

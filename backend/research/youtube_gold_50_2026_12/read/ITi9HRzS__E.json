@@ -1,0 +1,72 @@
+{
+  "video": "ITi9HRzS__E",
+  "channel": "The Moving Average",
+  "title": "Heikin Ashi Scalping Strategy",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Entry, stop and exit are spoken for the trend-continuation trade on the 15-minute chart: with the 50 MA sloping one way, after price rejects off the 50 the first no-wick Heikin Ashi candle is entered at the next candle's open, the stop goes at the 50 and the target is the previous swing (an optional 80-90% partial there with the rest held until an opposite-colour candle). The 'no big divergence' filter, the wick side and the swing are not defined; the trend-reversal variant (trend-line break and retest, stop on the line, target the 50) is not listed because the trend line and the 'big enough' move are judged by eye.",
+  "gave": "a 15-minute Heikin Ashi trend-continuation trade: 50 EMA / smoothed MA slope, a rejection off the 50, the first no-wick candle, in at the next open, stop at the 50, target the previous swing (optional 80-90% partial and a trail until the opposite colour); plus a trend-line break-and-retest reversal to the 50 judged by eye",
+  "strategies": [
+    {
+      "name": "15-minute Heikin Ashi pullback: 50 MA slope, a rejection off the 50, the first no-wick candle, in at the next open; stop at the 50, target the previous swing",
+      "category": "intraday",
+      "timeframes": ["15m"],
+      "indicators": [
+        {"name": "Heikin Ashi", "settings": "standard Heikin Ashi candles for the signal; stop and target read on normal candles"},
+        {"name": "EMA or SMMA", "settings": "50 period, exponential or smoothed ('it does not matter')"}
+      ],
+      "summary": "Switch the chart to Heikin Ashi and add a 50-period exponential or smoothed moving average; trade only the way the line is sloping. When price comes to the 50 and rejects off it, wait for the first Heikin Ashi candle with no wick and enter at the open of the next candle. Back on normal candles the stop goes at the 50 and the target at the previous swing (just inside its extreme); optionally close 80-90% there and trail the rest until an opposite-colour Heikin Ashi candle appears.",
+      "long_entry": "Mirror of the short (the examples are shorts): 50 MA sloping up, a pullback that rejects off the 50, the first no-wick green Heikin Ashi candle, buy at the next candle's open.",
+      "short_entry": "50 MA sloping down; price crosses up through the 50 and rejects off it; the first no-wick (red) Heikin Ashi candle forms; sell at the open of the next candle.",
+      "confirmation": "The no-wick Heikin Ashi candle itself ('a change of momentum'), typically after the candles get smaller.",
+      "stop": "At the 50 moving average (read on normal candles).",
+      "target": "The previous swing low (high) to the left, placed where price crossed the most, not at the swing's absolute edge.",
+      "rr": "not stated (example: a 160-point move with a 46-point stop on 15 minutes)",
+      "trailing": "Optional, 'if you feel really confident': close 80-90% at the first target and trail the rest until the opposite-colour Heikin Ashi candle forms.",
+      "breakeven": "not stated",
+      "sizing": "not stated (optional 80-90% partial at the first target)",
+      "session": "not stated",
+      "market_conditions": "A trend shown by the 50 MA's slope; any rejection off the 50 in that trend can be taken.",
+      "avoid": "A big divergence before the rejection.",
+      "reentry": "Every new rejection off the 50 in the trend is another trade.",
+      "max_trades": "not stated",
+      "risk_rules": "Set the trade and leave it; do not watch it.",
+      "claims": "Example 15-minute trade: 160 points with a 46-point stop; the reversal example: 177 points with a 64-point stop. No win rate.",
+      "rules": [
+        {"kind": "timeframe", "label": "15 minutes", "tag": "E", "text": "The example trade is on the 15-minute chart.", "quote": "with this one trade on a 15 minute time frame that's 160 points with a 46 point stop loss", "t": "00:02:41"},
+        {"kind": "setup", "label": "Heikin Ashi", "tag": "E", "text": "Switch the chart from normal candles to Heikin Ashi candles.", "quote": "the first thing that you need to do is change your charts from normal japanese candlesticks right here to hike and ashy candlesticks", "t": "00:01:21"},
+        {"kind": "setup", "label": "50 MA", "tag": "E", "text": "Add a 50-period moving average, exponential or smoothed.", "quote": "add a 50 period moving average whether it's exponential or smoothed it does not matter", "t": "00:01:21"},
+        {"kind": "filter", "label": "MA slope", "tag": "E", "text": "The line sloping down means a downtrend: look for shorts (mirror for longs).", "quote": "as you can see the line is going down we are in a downtrend we should be looking for short positions", "t": "00:02:01"},
+        {"kind": "setup", "label": "no-wick signal", "tag": "E", "text": "Candles getting smaller and then a no-wick candle is the signal to get ready to enter.", "quote": "as we start getting smaller candles and then we get a no wick candle that is your signal to get ready to enter", "t": "00:01:21"},
+        {"kind": "setup", "label": "rejection", "tag": "E", "text": "After price crosses through the 50 and rejects off it, wait for the first no-wick candle.", "quote": "as price crossed through the 50 and rejected off of the 50 we are looking for that first no wick candle to form", "t": "00:02:01"},
+        {"kind": "entry", "label": "next open", "tag": "E", "text": "Once that candle has formed, enter at the open of the next candle.", "quote": "once it is formed on the open of the next candle you enter your position", "t": "00:02:01"},
+        {"kind": "entry", "label": "both sides", "tag": "I", "text": "Longs mirror the shorts shown (sell or buy whichever way the trade goes).", "quote": "pull up your mt4 and click sell or buy whatever way you're going", "t": "00:02:01"},
+        {"kind": "entry", "label": "candle colour", "tag": "I", "text": "The no-wick candle is in the trade's colour (red for shorts, green for longs); the move usually comes in one colour.", "quote": "will happen all in one solid color of height and ash it'll all be red or it'll all be green depending on the direction you're going", "t": "00:03:22"},
+        {"kind": "management", "label": "normal candles", "tag": "E", "text": "Switch back to normal candles to place the stop and the take profit.", "quote": "switching back to traditional japanese candlesticks to find your take profit as well as your", "t": "00:02:01"},
+        {"kind": "stop", "label": "at the 50", "tag": "E", "text": "The stop goes at the 50 moving average.", "quote": "what i want you to do is target that 50 as your stop loss", "t": "00:02:41"},
+        {"kind": "target", "label": "previous swing", "tag": "E", "text": "The take profit is the previous swing to the left.", "quote": "your take profit is going to be just look left find that previous swing", "t": "00:02:41"},
+        {"kind": "target", "label": "inside the edge", "tag": "E", "text": "Place it where price crossed the most, not at the swing's absolute edge.", "quote": "your take profit level should be right where the price has crossed the most not at the absolute edge of it", "t": "00:02:41"},
+        {"kind": "target", "label": "swing low", "tag": "E", "text": "For the shorts the target is the previous swing low, read on normal candles.", "quote": "adjusting your stop loss and take profit with what you see on a normal japanese candlestick and simply just target the previous swing low", "t": "00:03:22"},
+        {"kind": "management", "label": "leave it", "tag": "E", "text": "Set the trade and leave it.", "quote": "set your trade and leave it don't look at it", "t": "00:02:41"},
+        {"kind": "filter", "label": "divergence", "tag": "E", "text": "Any rejection off the 50 in the trend can be taken, as long as there was no big divergence before it.", "quote": "with trend continuation trades you can basically take any time that it rejects off of the 50 as long as there was no big divergence beforehand", "t": "00:03:22"},
+        {"kind": "management", "label": "partial + trail", "tag": "E", "text": "Optional: close 80-90% at the first target and trail the rest until the opposite colour appears.", "quote": "close 80 to 90 percent of your trade at your first take profit level and then basically trailing stop loss the rest until you start seeing the opposite color", "t": "00:04:02"},
+        {"kind": "setup", "label": "why no-wick", "tag": "E", "text": "A no-wick Heikin Ashi candle marks a change of momentum.", "quote": "if you look at hike and ashy candles and you see a no-wick candle that is a change of momentum", "t": "00:05:22"}
+      ],
+      "gaps": [
+        "Which moving average (EMA or smoothed, 'it does not matter'), its source, and how 'the line is going down' is measured",
+        "'Rejected off of the 50': how close price must come (a touch, or a cross and a close back) and how many candles later the no-wick candle may come; whether Heikin Ashi or normal candles judge it",
+        "'No wick': which side must be wickless and with what tolerance (the side against the trade is the usual reading; he only says 'no wick')",
+        "In the second short example he says 'first no wick bullish candle' while targeting the previous swing low (a slip or caption error); the candle is read here as the trade's colour",
+        "'No big divergence beforehand': the indicator and what 'big' means are not given",
+        "Stop 'at the 50': the MA's value at entry or a moving stop, any buffer, and what to do if the MA is very close to the entry",
+        "Target: how swings are defined and how far inside the extreme 'where the price has crossed the most' is",
+        "The optional 80-90% partial ('if you feel really confident') has no rule for when to use it; the trail 'until the opposite color' gives no stop distance",
+        "Session, end-of-day exit, number of trades and position size are not stated",
+        "The market on screen is never named (MT4, results in points)",
+        "The trend-reversal variant (trend-line break and retest, the first no-wick candle, stop on the trend line, target the 50) is not coded: the trend line and the 'big enough' move are judged by eye"
+      ],
+      "similar_existing": ["MA-02", "TDN-01"],
+      "similar_note": "Same channel and the same no-wick Heikin Ashi trigger as MA-02 (daily HA direction, 1-hour no-wick candle beyond the previous day's extreme, held to an opposite-colour candle), here on 15 minutes with a 50 MA rejection, a stop at the 50 and the previous swing as target; close in shape to TDN-01 (pullback to an EMA, the first HA candle of the trend's colour, out on the first opposite candle)."
+    }
+  ]
+}

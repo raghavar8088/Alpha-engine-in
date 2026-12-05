@@ -1,0 +1,8 @@
+{
+  "video": "6O15uUE9yLo", "channel": "PineTrades", "title": "I Found the Best 15 Minute MACD Strategy Ever!", "language": "en",
+  "verdict": "blocked",
+  "why": "Needs the closed-source AK MACD BB (algocade) dots and the SSL Hybrid baseline colour changes (blue/grey/red); neither formula is given. Rules otherwise stated: pullback to baseline, dots flip beyond zero, volume above its 9 MA, stop at baseline or swing (the wider), 1.5R.",
+  "gave": "Long/short pullback rules on the SSL baseline (EMA 30) with AK MACD BB dot flip and volume filter, wider-of-two stop, 1.5R",
+  "strategies": [],
+  "gaps": ["AK MACD BB formula not given (third-party indicator)", "SSL Hybrid baseline colour logic not given", "Demonstrated on EURUSD 5-minute although the title says 15 minute and he says any timeframe"]
+}

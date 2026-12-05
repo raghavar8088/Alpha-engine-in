@@ -1,0 +1,342 @@
+{
+ "video": "PF4XUgXInkw",
+ "channel": "MAFFMARKET",
+ "title": "Bollinger Bands Explained - 5 Strategies That ACTUALLY WORK",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Strategy 5 (double Bollinger) states entry, stop and exit; strategies 1-4 give an entry and an exit idea but no stop. The video is generic and shows no specific market (chart appears to be a stock); it is usable on gold only through the stated rules.",
+ "gave": "Five Bollinger Band methods: mean reversion, band + RSI, squeeze, middle-band pullback and a double Bollinger (20,1 and 20,2) momentum entry.",
+ "strategies": [
+  {
+   "name": "Bollinger mean reversion: price back inside the band after a close outside, exit at the middle line",
+   "category": "scalping",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20 SMA, 2 standard deviations (second set 20, 1)"
+    }
+   ],
+   "summary": "After price touches or closes outside a band, watch for exhaustion, then trade back toward the 20 SMA when price closes back inside the band. Works in flat, tight-band markets.",
+   "verdict": "incomplete",
+   "long_entry": "Mirror of the short: close back inside the lower band",
+   "short_entry": "Close back inside the upper band",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "Middle line",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Sideways markets, bands tight and flat",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Close back inside",
+     "tag": "E",
+     "text": "Short when price closes back inside the upper band after being outside (long mirrored); exhaustion sign such as a doji or falling volume is looked for.",
+     "quote": "when the price closes back inside the upper band, you could consider going short and again exit when the price hits the middle line.",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "filter",
+     "label": "Exhaustion",
+     "tag": "E",
+     "text": "Look for a doji candle or a drop in volume while price is outside the band.",
+     "quote": "watch for signs of exhaustion like a dogey candle or a drop in volume and then wait for the price to start reverting back toward the middle line",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "target",
+     "label": "Middle line",
+     "tag": "E",
+     "text": "Exit at the 20 SMA middle line.",
+     "quote": "when the price closes back inside the upper band, you could consider going short and again exit when the price hits the middle line.",
+     "t": "00:02:52"
+    }
+   ],
+   "gaps": [
+    "No stop is stated.",
+    "Doji and volume-drop tests are not defined numerically.",
+    "Long side only implied by 'upper or lower band'."
+   ],
+   "similar_existing": [
+    "TL-02",
+    "RU-07"
+   ],
+   "similar_note": "Bollinger reversion to the middle band like TL-02 (which adds RSI 13); this one has no RSI and no stop."
+  },
+  {
+   "name": "Bollinger band touch with RSI beyond 30/70, exit at the middle band or opposite band",
+   "category": "scalping",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20 SMA, 2 standard deviations (second set 20, 1)"
+    },
+    {
+     "name": "RSI",
+     "settings": "default (14 not stated), 70/30"
+    }
+   ],
+   "summary": "Long when price touches the lower band while RSI is below 30; short at the upper band with RSI above 70. Exit at the middle band, or the opposite band in a strong trend.",
+   "verdict": "incomplete",
+   "long_entry": "Price touches lower band and RSI below 30",
+   "short_entry": "Price touches upper band and RSI above 70",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "Middle band (or opposite band in a strong trend)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Band touch plus RSI",
+     "tag": "E",
+     "text": "Long when price touches the lower Bollinger band and RSI is below 30; short at the upper band with RSI above 70.",
+     "quote": "you look for when the price touches the lower Ballinger band and if the RSI is below 30, then that would be a good indication to go long.",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "target",
+     "label": "Middle or opposite band",
+     "tag": "E",
+     "text": "Exit when price returns to the middle band, or at the opposite band if the trend is strong.",
+     "quote": "A good time to exit the trade would be when the price returns to the middle band or if you believe the trend is strong enough, then exit at the opposite band.",
+     "t": "00:04:18"
+    }
+   ],
+   "gaps": [
+    "No stop is stated.",
+    "RSI period not stated.",
+    "Middle band exit versus opposite band is left to a judgement of trend strength.",
+    "Optional extra confirmation (price passes the middle line before entry) is offered without a default."
+   ],
+   "similar_existing": [
+    "TL-02",
+    "RU-07"
+   ],
+   "similar_note": "Same idea as TL-02 (Bollinger + RSI to the middle band) but with 20/2 bands and RSI 30/70, no stop."
+  },
+  {
+   "name": "Bollinger squeeze breakout: close above the upper band after tight flat bands, volume confirms",
+   "category": "breakout",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20 SMA, 2 standard deviations (second set 20, 1)"
+    }
+   ],
+   "summary": "When the bands are tight and the middle SMA is flat, enter long on a close above the upper band, and use volume to filter fake breakouts.",
+   "verdict": "incomplete",
+   "long_entry": "Close above the upper band after a squeeze, volume high",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Squeeze",
+     "tag": "E",
+     "text": "Bands tight together with a fairly flat middle SMA signal low volatility.",
+     "quote": "look for areas where the bands are tight together and the middle SMA line is fairly flat.",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "entry",
+     "label": "Close above upper band",
+     "tag": "E",
+     "text": "Enter long when price closes above the upper band after the squeeze.",
+     "quote": "So watch out for a breakout above the upper band and enter long when the price closes above the upper band.",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "filter",
+     "label": "Volume",
+     "tag": "E",
+     "text": "Cross reference the breakout with volume; low-volume breakouts are skipped.",
+     "quote": "That's why it's always good to cross reference a breakout with volume.",
+     "t": "00:05:00"
+    }
+   ],
+   "gaps": [
+    "No stop is stated.",
+    "No exit is stated.",
+    "Squeeze width and flatness are not defined numerically.",
+    "Volume threshold not defined (a volume oscillator is used).",
+    "Short mirror not spoken."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  },
+  {
+   "name": "Bollinger trend pullback to the middle band then a candle in the trend direction",
+   "category": "intraday",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20 SMA, 2 standard deviations (second set 20, 1)"
+    }
+   ],
+   "summary": "In a strong trend the 20 SMA acts as support or resistance: in an uptrend wait for a pullback to the middle band and a bullish candle to go long (mirror in a downtrend).",
+   "verdict": "incomplete",
+   "long_entry": "Pullback to the middle band and a bullish candle in an uptrend",
+   "short_entry": "Pullback up to the middle band and a bearish candle in a downtrend",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Middle band pullback",
+     "tag": "E",
+     "text": "In an uptrend, buy when price pulls back to the middle band and a bullish candle appears; mirror for shorts.",
+     "quote": "back to the middle band. And when you see a bullish candle again, that's your indication of a good time to go long.",
+     "t": "00:05:44"
+    }
+   ],
+   "gaps": [
+    "No stop is stated.",
+    "No exit is stated.",
+    "'Strong trend' is not defined.",
+    "Which candle counts as the bullish candle is not defined."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  },
+  {
+   "name": "Double Bollinger (20, 1) and (20, 2): close above the 1-deviation line, stop under the 20 SMA, exit at the 2-deviation band",
+   "category": "intraday",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20 SMA, 2 standard deviations (second set 20, 1)"
+    }
+   ],
+   "summary": "Two Bollinger sets share a 20 SMA; the zone between 1 and 2 deviations is the momentum zone. Enter when price closes above the 1-deviation line, stop just below the 20 SMA, exit at the 2-deviation band or when it slows.",
+   "verdict": "complete",
+   "long_entry": "Close above the 1 SD upper line",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Just below the 20 SMA",
+   "target": "2 SD band or signs of slowing",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Two bands",
+     "tag": "E",
+     "text": "Add a second Bollinger band with the same 20-period average but 1 standard deviation (the first is 2).",
+     "quote": "both Ballinger bands will be using the same moving average length of 20, but each will have different standard deviation settings.",
+     "t": "00:06:24"
+    },
+    {
+     "kind": "filter",
+     "label": "No trade inside 1 SD",
+     "tag": "E",
+     "text": "Inside one standard deviation is low volatility and is not a time to enter.",
+     "quote": "Zone one inside one standard deviation. This is a low volatility area and would not be a great time to enter trades.",
+     "t": "00:06:24"
+    },
+    {
+     "kind": "entry",
+     "label": "Close above 1 SD line",
+     "tag": "E",
+     "text": "Enter long when price closes above the 1-standard-deviation upper line (the momentum zone); short is the mirror below the lower 1-SD line.",
+     "quote": "where you need to look for when the price closes above the one standard deviation line, the upper momentum zone to place an",
+     "t": "00:07:10"
+    },
+    {
+     "kind": "stop",
+     "label": "Under 20 SMA",
+     "tag": "E",
+     "text": "Stop just below the 20-period SMA middle line.",
+     "quote": "Place your stop just below the 20 period SMA, the middle line, and exit the trade when the price reaches the two standard deviation band or when it shows signs of slowing.",
+     "t": "00:07:52"
+    },
+    {
+     "kind": "target",
+     "label": "2 SD band",
+     "tag": "E",
+     "text": "Exit when price reaches the 2-standard-deviation band, or earlier when it shows signs of slowing.",
+     "quote": "Place your stop just below the 20 period SMA, the middle line, and exit the trade when the price reaches the two standard deviation band or when it shows signs of slowing.",
+     "t": "00:07:52"
+    }
+   ],
+   "gaps": [
+    "Short side is not spoken (mirror inferred).",
+    "Buffer below the 20 SMA is not given.",
+    "'Signs of slowing' is not defined; the 2 SD band is the only firm exit.",
+    "Whether to re-enter while price stays in the zone is not stated.",
+    "Volume condition for breakouts beyond 2 SD is mentioned but not used in the entry."
+   ],
+   "similar_existing": [
+    "TC-04",
+    "SKM-01"
+   ],
+   "similar_note": "Differs from SKM-01 (double Bollinger 20,2 and 4,4 breakout) and TC-04 (20,1 reversal); this one trades momentum inside 1-2 SD with a 20 SMA stop."
+  }
+ ]
+}

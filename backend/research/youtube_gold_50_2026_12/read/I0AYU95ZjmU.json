@@ -1,0 +1,43 @@
+{
+  "video": "I0AYU95ZjmU", "channel": "Shaquel Samaai", "title": "My 5 Minute GOLD Scalping Strategy That Tells Me When To BUY OR SELL VERY Profitable (LIVE RESULTS )", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Entry, stop (box middle line) and 1:4 target are spoken, but the trigger depends on a hand-drawn trend line and a hand-drawn box with a middle line, with no objective definition of which highs or lows the trend line joins or which candle counts as the breakout.",
+  "gave": "A 5-minute London-session scalp: trend-line break by one candle, box the candle, break and retest of the box, stop at the box middle line, 1:4",
+  "strategies": [
+    {
+      "name": "5-minute London trend-line break: box the breakout candle, break and retest of the box, stop at the box middle, 1:4",
+      "category": "price_action",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "Box with middle line (drawing tool)", "settings": "drawn over the high to low of the breakout candle, middle line shown"}],
+      "summary": "A trend line is drawn on the highs (or lows) of the move before London. One candle body closes outside it; that candle is boxed high to low. Price must break out of the box, retest it, and the trade is taken on the retest with the stop at the box middle line and a 1:4 target.",
+      "long_entry": "After a downtrend with a trend line on the highs, one bullish candle breaks above it; box that candle high to low; buy the retest after a break of the box",
+      "short_entry": "After an uptrend with a trend line, one candle body closes below it; box that candle; sell the retest after a break below the box",
+      "confirmation": "Break of the box first, then a retest of it",
+      "stop": "Just above (sell) or just under (buy) the box middle line",
+      "target": "1:4 (minimum one to four)",
+      "rr": "1:4",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "London session; start analysing 9:50 South African time and expect an entry between 9:50 and about 11:00",
+      "market_conditions": "Trend before London to be broken by the candle",
+      "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Says a setup hit 1:7 live and that it works every single time",
+      "rules": [
+        {"kind": "timeframe", "label": "5-minute", "tag": "E", "text": "Only the 5-minute chart is used", "quote": "we only use the fivem minute time frame, guys", "t": "00:00:41"},
+        {"kind": "session", "label": "London", "tag": "E", "text": "Trade in the London session", "quote": "we're going to trade it in the London session", "t": "00:00:41"},
+        {"kind": "session", "label": "Window", "tag": "E", "text": "Entry expected between 9:50 and about 11 a.m. (South African time)", "quote": "between 9:50 right and about say about 11 a.m.", "t": "00:01:25"},
+        {"kind": "setup", "label": "Trend line", "tag": "E", "text": "A trend line identifies the trend before London", "quote": "we're going to use a trend line to identify the trend", "t": "00:01:25"},
+        {"kind": "setup", "label": "Break candle", "tag": "E", "text": "Once a candle closes out of the trend line to the downside, look for the sell", "quote": "Once the candle close out to the downside, right, then we're going to look for the sell down", "t": "00:02:05"},
+        {"kind": "setup", "label": "Box", "tag": "E", "text": "Box off the breakout candle", "quote": "we're going to have to box off the candle like this", "t": "00:02:05"},
+        {"kind": "entry", "label": "Break retest", "tag": "E", "text": "Wait for a clear break out of the box, then a retest, and take the trade", "quote": "all we're waiting for is a clear break out of this candle right here, this box, a retest right here, and we're taking a trade down", "t": "00:02:05"},
+        {"kind": "stop", "label": "Sell stop", "tag": "E", "text": "Stop just above the box middle line; target 1:4", "quote": "just above that that middle line and we're going to take it for a one to four", "t": "00:02:49"},
+        {"kind": "setup", "label": "Buy trend", "tag": "E", "text": "For buys the market must be trending down first", "quote": "The market needs to be trending down", "t": "00:02:49"},
+        {"kind": "setup", "label": "Buy box", "tag": "E", "text": "Box the bullish breakout candle from high to low", "quote": "box that candle from the high to the low", "t": "00:02:49"},
+        {"kind": "stop", "label": "Buy stop", "tag": "E", "text": "Buy stop exactly under the middle line", "quote": "Your stop loss will be exactly under the middle line", "t": "00:03:34"}
+      ],
+      "gaps": ["Which swing highs/lows the trend line joins is not defined", "Is the trend-line break measured on body close only (stated for sells) or also for buys", "Whether the breakout candle must be the first close outside the line", "Box break: by close or by touch not stated", "How long the retest may take / entry order type not stated", "Whether the retest entry is limit at the box edge or a candle close", "Exact meaning of the '1:4' beyond the stop to the middle line", "Time zone conversion of 9:50 South African time to the desk clock", "Exit if neither stop nor target is hit not stated"],
+      "similar_existing": ["MH-02"], "similar_note": "Loosely related to break-and-retest scalps; no existing book uses a boxed breakout candle midline stop with 1:4"
+    }
+  ]
+}

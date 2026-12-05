@@ -1,0 +1,131 @@
+{
+ "video": "peu86GBxMng",
+ "channel": "Baileysforex",
+ "title": "A Simple XAUUSD Strategy That Actually Works (Proven)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD). Entry (M5 change of character with imbalance, limit at 50%), stop and 1:3 target are spoken, but higher timeframe direction and the point of interest (imbalanced demand/supply with liquidity taken) are judgement calls with no numeric definition.",
+ "gave": "A five-step SMC routine: higher timeframe bias, point of interest, M5 change of character with imbalance, 50% limit, 1:3",
+ "strategies": [
+  {
+   "long_entry": "Bullish higher timeframe bias; price taps a demand point of interest; M5 higher high (change of character) leaves imbalance; buy limit at the 50% of the low-to-high leg.",
+   "short_entry": "Mirror: bearish bias, supply point of interest, M5 lower low with imbalance, sell limit at the 50% of the high-to-low leg.",
+   "confirmation": "M5 change of character plus imbalance; point of interest needs imbalanced supply/demand and liquidity taken into it.",
+   "stop": "Below the low of the M5 leg (above the high for shorts).",
+   "target": "Mechanical 1:3",
+   "rr": "1:3",
+   "trailing": "none",
+   "breakeven": "none",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "says a 1:3 was the best ratio on his data and that he went full-time trading",
+   "name": "Gold 5-minute change of character with imbalance inside an hourly/4-hour point of interest, limit at 50% of the leg, stop beyond the low, 1:3",
+   "category": "smc",
+   "timeframes": [
+    "1d",
+    "4h",
+    "1h",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci",
+     "settings": "drawn low to high of the 5-minute leg, 50% level"
+    }
+   ],
+   "summary": "Find higher timeframe direction, mark a supply/demand point of interest that has taken liquidity, wait for a 5-minute change of character with imbalance, then place a limit at the 50% of that leg with the stop beyond its low (high) and a 1:3 target, no partials or break-even.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "HTF bias",
+     "tag": "E",
+     "text": "Start from higher timeframe market structure and direction.",
+     "quote": "step one, which is always to make sure we're aware of higher time frame market structure and direction.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "setup",
+     "label": "POI",
+     "tag": "E",
+     "text": "Point of interest needs imbalanced supply/demand in the bias direction.",
+     "quote": "I need to see an imbalanced supply or demand. Obviously, if price is bullish, we're looking to buy from demand.",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "filter",
+     "label": "Liquidity",
+     "tag": "E",
+     "text": "Liquidity must have been taken into the zone.",
+     "quote": "if liquidity is not taken out, you probably are the liquidity, which either means you are early into the trade",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "M5 CHoCH",
+     "tag": "E",
+     "text": "Wait for an M5 flip in the bias direction.",
+     "quote": "all I'm looking for is waiting for price to flip back bullish on the M5 time frame for a buy or flip back bearish for a sell.",
+     "t": "00:05:43"
+    },
+    {
+     "kind": "filter",
+     "label": "Imbalance",
+     "tag": "E",
+     "text": "Need imbalance in that move.",
+     "quote": "Once I see this, the only other factor I want to consider is do we have any imbalance. If the answer is yes, we can look for a potential entry.",
+     "t": "00:06:24"
+    },
+    {
+     "kind": "entry",
+     "label": "50% limit",
+     "tag": "E",
+     "text": "Fib from low to high, limit at 50%.",
+     "quote": "I'm going to draw the fib tool from the low to the high and I'm going to set my buy",
+     "t": "00:06:24"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the low.",
+     "quote": "limit on 50% stops below the low. And this brings us over to step four, which is the TP rule",
+     "t": "00:07:04"
+    },
+    {
+     "kind": "target",
+     "label": "1:3",
+     "tag": "E",
+     "text": "Fixed 1:3.",
+     "quote": "to mechanically target a one to three risk-to-reward on all of my trades.",
+     "t": "00:07:04"
+    },
+    {
+     "kind": "management",
+     "label": "No BE",
+     "tag": "E",
+     "text": "No break-even and no partials.",
+     "quote": "we're not making the trades break even and we're not taking partials.",
+     "t": "00:08:30"
+    }
+   ],
+   "gaps": [
+    "Higher timeframe direction and 'where it is likely to head' are judgement",
+    "Which demand/supply zone is the point of interest is chosen by eye (two candidate zones, the first discarded when price does not react)",
+    "Imbalance size not defined",
+    "Limit order expiry if not tagged not stated",
+    "Which low counts as the leg start for the fib not defined",
+    "Session not stated"
+   ],
+   "similar_existing": [
+    "HF-01",
+    "XM-05"
+   ],
+   "similar_note": "Limit at half of the entry leg like HF-01; differs by a supply/demand point of interest and fixed 1:3."
+  }
+ ]
+}

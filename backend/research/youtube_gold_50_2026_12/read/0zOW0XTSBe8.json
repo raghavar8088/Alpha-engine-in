@@ -1,0 +1,141 @@
+{
+ "video": "0zOW0XTSBe8",
+ "channel": "TradeSmart",
+ "title": "15 minute GOLD Trading Strategy | Proven 1000 Trades",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Demonstrated on gold (XAU/USD), 15-minute chart (speaker once says 50-minute, then 15-minute); the method is limited to the London session, hours not stated (taken from the session indicator). Entry, stop (NNFX ATR line) and 1.5R target are stated; some indicator numbers and the weekday rule are unclear and listed as gaps.",
+ "gave": "a London-session DI cross with Chande momentum and Keltner filters, ATR-line stop and 1.5R target",
+ "strategies": [
+  {
+   "long_entry": "+DI crosses above -DI, momentum line above its EMA 50, close inside Keltner",
+   "short_entry": "-DI crosses above +DI, momentum line below its EMA 50, close inside Keltner",
+   "confirmation": "momentum above/below its EMA; close between the Keltner lines",
+   "stop": "lower (long) / upper (short) NNFX ATR line, stop multiplier 3",
+   "target": "1.5 times the risk",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London session only (hours come from the session indicator, not stated); not on the days the speaker lists",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "100 manual trades: 50 winners and 50 losers, +25%; 2006-2022: 1369 trades, 44% win rate, +239%",
+   "name": "Gold 15-minute DI cross in London with Chande momentum (50) vs its EMA and Keltner close inside; stop NNFX ATR line (x3), 1.5R",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "DMI / ADX (ADX line hidden)",
+     "settings": "default, +DI/-DI cross"
+    },
+    {
+     "name": "Chande Momentum Oscillator",
+     "settings": "length 50, with EMA 50 of it"
+    },
+    {
+     "name": "Keltner Channel",
+     "settings": "ATR period 50, no basis line, multiplier not stated"
+    },
+    {
+     "name": "NNFX ATR stop/target lines",
+     "settings": "SL value 3"
+    }
+   ],
+   "summary": "In the London session, a +DI/-DI cross in the direction of the Chande momentum versus its EMA, with the signal candle closing inside the Keltner channel. Enter at the close, stop at the ATR line, target 1.5 times risk.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "London",
+     "tag": "E",
+     "text": "Take signals only on candles inside the London session.",
+     "quote": "taking trades in the London session gives the best results so go into its settings and tick every session except the London one",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "filter",
+     "label": "Day",
+     "tag": "E",
+     "text": "Trade only on allowed weekdays; the speaker's list reads Saturday, Sunday, Monday, Tuesday as excluded (examples were Wednesday and Thursday).",
+     "quote": "if the day that the trade is took is not on a Saturday Sunday Monday or Tuesday as you can see this trade was took on a Wednesday",
+     "t": "00:03:41"
+    },
+    {
+     "kind": "entry",
+     "label": "DI cross long",
+     "tag": "E",
+     "text": "Long when +DI crosses above -DI.",
+     "quote": "the positive di which is the blue line just crossed above the negative di which is the Orange Line meaning it is a possible long entry",
+     "t": "00:03:41"
+    },
+    {
+     "kind": "filter",
+     "label": "Momentum",
+     "tag": "E",
+     "text": "Long only if the Chande Momentum Oscillator (50) is above its EMA 50; short only if below.",
+     "quote": "if the channel momentum line is above the EMA we can only enter into a long position if the opposite is true",
+     "t": "00:01:32"
+    },
+    {
+     "kind": "filter",
+     "label": "Keltner",
+     "tag": "E",
+     "text": "Signal candle must close between the two Keltner Channel lines (ATR period 50, no middle line).",
+     "quote": "we can only enter into any trade if the close of the signal candle is between the two Curtner Channel lines",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry price",
+     "tag": "E",
+     "text": "Enter at the close of the signal candle.",
+     "quote": "entry level will be at the closing price of the signal candle Stop Plus will go to the lower nnfx ATR line",
+     "t": "00:04:23"
+    },
+    {
+     "kind": "stop",
+     "label": "ATR line",
+     "tag": "E",
+     "text": "Stop at the NNFX ATR line (stop value set to 3) on the trade side.",
+     "quote": "go into its settings change the SL or stop plus value to 3 then go to the style settings",
+     "t": "00:03:01"
+    },
+    {
+     "kind": "target",
+     "label": "1.5R",
+     "tag": "E",
+     "text": "Take profit at 1.5 times the risk.",
+     "quote": "the take profit will be a 1 to 1.5 times risk to reward ratio the trade setup is complete",
+     "t": "00:04:23"
+    },
+    {
+     "kind": "entry",
+     "label": "Short mirror",
+     "tag": "I",
+     "text": "Short is the mirror: -DI crosses above +DI, momentum under its EMA, stop at the upper ATR line.",
+     "quote": "the momentum indicators blue line is under the EMA line meaning all of the conditions are met for short entry",
+     "t": "00:05:04"
+    }
+   ],
+   "gaps": [
+    "London session clock hours not stated (indicator default)",
+    "Speaker says set up the '50-minute' chart in one line and 15-minute elsewhere",
+    "Weekday rule is garbled: 'not on a Saturday Sunday Monday or Tuesday' while only Wednesday and Thursday examples are shown",
+    "DI length not stated (default)",
+    "Keltner multiplier not stated (only ATR period 50)",
+    "NNFX ATR period and what the 3 multiplies are not stated beyond 'SL value 3'",
+    "Whether to wait for an unfilled position or skip a signal when a trade is open is not stated"
+   ],
+   "similar_existing": [
+    "XI-03"
+   ],
+   "similar_note": "Different indicators from XI-03 (EMA/CCI); no existing DI plus Chande book",
+   "verdict": "complete"
+  }
+ ]
+}

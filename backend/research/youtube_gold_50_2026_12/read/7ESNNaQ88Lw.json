@@ -1,0 +1,39 @@
+{
+  "video": "7ESNNaQ88Lw", "channel": "Andrew Arms", "title": "BEst  3-Candle GOLD Entry Strategy! 5M, 3M & 1M Confirmations Explained 🔥 #xauusd", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Demonstrated on gold (XAUUSD; the speaker says it works on any pair), with zones drawn on larger timeframes (a 4-hour chart is shown), then 5-minute, 3-minute and 1-minute confirmations. No trading-hours window is stated. The zones are judgement ('areas where price has previously reacted strongly', touched once, twice or three times), the stop is 'generally' beyond the zone, and the target is 'towards the next important' level plus an exit on an opposite engulfing candle, so none are exact.",
+  "gave": "Support / resistance zones from larger timeframes, then a 5-minute, 3-minute and 1-minute candle each closing beyond the zone and the previous candle; stop beyond the zone, target the next level.",
+  "strategies": [
+    {
+      "name": "Gold zone rejection with three confirmations: 5m, 3m and 1m candles each close out of the zone and past the previous candle, stop beyond the zone, target the next level",
+      "verdict": "ambiguous",
+      "category": "price_action",
+      "timeframes": ["4h", "5m", "3m", "1m"],
+      "indicators": [],
+      "summary": "Mark buy and sell zones where price reversed more than once on larger timeframes. When price enters a zone, wait for a 5-minute candle, then a 3-minute candle, to close out of the zone and beyond the previous candle, then enter on the 1-minute candle that does the same. Stop beyond the zone, take profit towards the next support or resistance.",
+      "long_entry": "Mirror of the sell: price enters the buy zone, a 5-minute and a 3-minute candle close back above the zone and above the previous candle, then enter on a 1-minute candle closing above the previous candle.",
+      "short_entry": "Price enters the sell zone; a 5-minute then a 3-minute bearish candle closes below the zone and below the previous candle; enter on the 1-minute candle that closes below the previous candle.",
+      "confirmation": "All three timeframes must confirm; if they do not, no trade.",
+      "stop": "Buys: generally below the support zone or the low that invalidates the setup; sells: generally above the resistance zone or the high that invalidates it.",
+      "target": "Planned before entry, towards the next important support or resistance; on a smaller timeframe exit buys on a bearish engulfing candle.",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "2% of the balance per trade",
+      "session": "not stated", "market_conditions": "not stated", "avoid": "Entering without all three confirmations.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "Only 2% of the balance per trade; set stop and take profit before entering.",
+      "claims": "Talks of 900 pips in a morning and a 1,400-pip move; no tested statistics.",
+      "rules": [
+        {"kind": "setup", "label": "Zones", "tag": "E", "text": "Buy zones are support areas where price has bounced more than once; the more touches, the stronger the zone.", "quote": "than once or twice, okay? It becomes as an important support area.", "t": "00:01:26"},
+        {"kind": "entry", "label": "5m close", "tag": "E", "text": "Price must enter the sell zone, reject it, and a 5-minute candle must close below the zone and below the previous candle.", "quote": "the price reaches our sale zone, thing number one. It rejects the higher price and produces a strong bearish candle that closes lower.", "t": "00:04:56"},
+        {"kind": "entry", "label": "3m close", "tag": "E", "text": "A 3-minute candle must also close below the zone and below the previous candle.", "quote": "sell zone. And you want to make sure it's also closed below the previous candle.", "t": "00:06:25"},
+        {"kind": "entry", "label": "1m trigger", "tag": "E", "text": "Enter on the 1-minute candle that closes below the previous candle.", "quote": "it closed below the previous candle right here. So ideally, we would enter right here.", "t": "00:07:06"},
+        {"kind": "filter", "label": "All three", "tag": "E", "text": "Without the three confirmations there is no entry.", "quote": "Ideally, when we don't get three confirmations, we don't enter.", "t": "00:07:06"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop generally goes beyond the zone, or the extreme that invalidates the setup.", "quote": "the the support zone or low that invalidates your setup. For the sale, your stop loss should be generally above the resistance zone or the high that invalidates your setup.", "t": "00:07:50"},
+        {"kind": "target", "label": "Next level", "tag": "E", "text": "Take profit is planned before entry, towards the next important support or resistance.", "quote": "Look at towards the next important support and resistance area and please don't risk too much of your account per trade.", "t": "00:07:50"},
+        {"kind": "exit", "label": "Engulfing exit", "tag": "E", "text": "For buys, exit when a bearish engulfing candle appears on a smaller timeframe.", "quote": "In this case, whenever you see bearish engulfing candle, okay? That's where you exit the trade.", "t": "00:02:11"},
+        {"kind": "risk", "label": "2%", "tag": "E", "text": "Risk only 2% of the balance per trade.", "quote": "Make sure that you place only 2% per trade of your", "t": "00:07:50"}
+      ],
+      "gaps": ["Which larger timeframe makes the zones is not fixed (a 4-hour chart is shown)", "Zone width and how many touches qualify (once, twice, three times) are judgement", "'Strong' candle is undefined", "Whether the 5-minute and 3-minute confirmations must come in order or the 1-minute entry must happen within a time", "Stop distance beyond the zone is 'generally', no buffer", "Target distance and the exit rule (next level or opposite engulfing) are alternatives with no default", "No hours, no break-even or trailing"],
+      "similar_existing": ["MH-02"], "similar_note": "Related to multi-timeframe confirmation entries such as MH-02 but uses plain support / resistance zones with three same-direction closes (5m, 3m, 1m)"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "video": "3ZM2b-Sdg2A",
+ "channel": "Justin Bennett",
+ "title": "SMC Trading Strategy Explained Step by Step (Full Entry Model)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Mechanical bias, OTE zone, stop at the invalidation high and a 3R minimum are stated, but he calls the 5-minute entry step 'the most subjective part' (wait for a rebalance up into an FVG or short on the CHoCH), and targets are marked liquidity levels chosen by eye. Demonstrated on EURUSD; generic, applied to gold only by the search.",
+ "gave": "1-hour CHoCH sets bias, 62-79% OTE and FVGs mark the area, a 5-minute CHoCH in that area triggers the short, stop at the lower high before the CHoCH, two liquidity targets (half at the first), minimum 3R",
+ "strategies": [
+  {
+   "name": "1h CHoCH bias, OTE/FVG area, 5-minute CHoCH entry, stop at the invalidation high, half at target 1, min 3R",
+   "category": "smc",
+   "timeframes": [
+    "1h",
+    "15m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "OTE 62%-79%, 50% premium/discount"
+    }
+   ],
+   "summary": "After a 1-hour change of character, wait for price to retrace into the 62-79% OTE with 1h and 15m FVGs, then drop to 5 minutes and enter when a 5-minute CHoCH confirms. Stop at the level that invalidates the idea; two targets at marked liquidity; at least 3R.",
+   "long_entry": "Mirror of the short (shown only as a short on EURUSD)",
+   "short_entry": "After a 1h bearish CHoCH and a pullback into the OTE, a 5-minute close below the external low confirms the short",
+   "confirmation": "5-minute CHoCH, stronger if a lower high precedes it",
+   "stop": "At the invalidation level, the lower high before the 5-minute CHoCH",
+   "target": "T1 at the nearest marked low, T2 at the equal-lows liquidity below; half off at T1",
+   "rr": "minimum 3R (example 2.86R accepted)",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Trend context in line with the 1h/4h structure",
+   "avoid": "Shorting in the discount side below 50%; counter-structure entries",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "Minimum 3R",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "OTE",
+     "tag": "E",
+     "text": "The optimal trade entry is 62% to 79% of the move that made the CHoCH.",
+     "quote": "this is a 62% to 79% of this recent move",
+     "t": "00:04:04"
+    },
+    {
+     "kind": "filter",
+     "label": "Premium side",
+     "tag": "E",
+     "text": "After a bearish CHoCH only shorts in the premium half.",
+     "quote": "because we have a bearish change of character, we need to see the market come up here into this premium area to look for shorts",
+     "t": "00:04:44"
+    },
+    {
+     "kind": "entry",
+     "label": "5m CHoCH",
+     "tag": "E",
+     "text": "Need a 5-minute change of character before shorting inside the area.",
+     "quote": "I need to see now a five minute change of character to tell me that this area up here is likely to hold as the high",
+     "t": "00:10:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Enter on CHoCH",
+     "tag": "I",
+     "text": "In the example the entry is taken on the 5-minute confirmed CHoCH.",
+     "quote": "this is enough for me right here to start considering an entry",
+     "t": "00:13:31"
+    },
+    {
+     "kind": "stop",
+     "label": "Invalidation",
+     "tag": "E",
+     "text": "Stop sits at the invalidation level, the lower high before the CHoCH.",
+     "quote": "my stop loss is always going to go. at an invalidation level",
+     "t": "00:14:12"
+    },
+    {
+     "kind": "target",
+     "label": "Two targets",
+     "tag": "E",
+     "text": "Target one the nearest marked low, target two the equal lows below.",
+     "quote": "this down here would be target one, potentially down here. And then we have target two being these lows",
+     "t": "00:14:12"
+    },
+    {
+     "kind": "risk",
+     "label": "Min 3R",
+     "tag": "E",
+     "text": "Minimum reward is three times the risk.",
+     "quote": "So that also fits within my rules because my minimum is 3R",
+     "t": "00:16:13"
+    },
+    {
+     "kind": "management",
+     "label": "Half off",
+     "tag": "E",
+     "text": "Half off at the first target.",
+     "quote": "Okay, 50% there at that first target",
+     "t": "00:16:53"
+    }
+   ],
+   "gaps": [
+    "Entry step is admitted subjective: market entry on the 5-minute CHoCH versus a limit in a 15-minute FVG above",
+    "No stated handling of the remaining half after T1",
+    "Targets chosen by eye on the 1h/15m chart",
+    "How 'external' low is picked is judgement",
+    "Long side not shown",
+    "Stop buffer not stated",
+    "Gold not shown (EURUSD)"
+   ],
+   "similar_existing": [
+    "BG-01"
+   ],
+   "similar_note": "Same family (HTF structure, sweep/CHoCH, 5m trigger); differs by OTE 62-79% and 3R minimum"
+  }
+ ]
+}

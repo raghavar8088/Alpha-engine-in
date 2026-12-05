@@ -1,0 +1,36 @@
+{
+ "video":"nkMzaQqpFbw","channel":"Trade with Pat","title":"The 3 Step A+ Supply & Demand Strategy (That Actually Works)","language":"en",
+ "verdict":"ambiguous",
+ "why":"Supply/demand long (mirror short implied) with a defined trigger, but the stop is 'tight to the zone or beneath a wick', the target is 1:1, 1.5 or recent price with no default, the zone body vs wick-to-wick choice is judgment, and exits include a trailing-stop indicator.",
+ "gave":"H1 or 5-minute demand zone after an impulsive push with FVG, trend by swings/EMA, wait for a close or wick into the fresh zone and a green candle, stop under the zone or wick, target 1:1 to 1.5 or recent price",
+ "strategies":[{
+  "name":"Demand zone (any timeframe, shown H1/5m): fresh zone after impulse + FVG, close or wick into zone, green candle entry, stop under zone/wick, 1.5R or recent price",
+  "category":"price_action","timeframes":["5m","1h"],
+  "indicators":[{"name":"EMA","settings":"length not stated"},{"name":"Fib retracement","settings":"entry below 50% of swing"},{"name":"Fair value gap","settings":"three-candle imbalance"}],
+  "summary":"After a big impulsive push leaving a fair value gap, draw the demand zone on the candle body before the push. Trade with the trend; enter on a green candle after price closes in or wicks into the untested zone with slowing momentum.",
+  "long_entry":"After price closes in or wicks into a fresh demand zone, enter on the green (positive) candle that follows.",
+  "short_entry":"Mirror at supply (video demonstrates demand only).",
+  "confirmation":"Fair value gap with the impulse; uptrend by swing structure or price above an EMA with separation; break of structure; entry below 50% of the swing (discount); slow momentum into the zone.",
+  "stop":"Tight to the zone, or beneath a wick below the zone (also below the EMA); other examples: below the zone.",
+  "target":"1:1 (many use), 1.5 on the main example, or recent price; trailing-stop indicator on a 5-minute example.",
+  "rr":"1:1 or 1.5 or recent price - no default","trailing":"Trailing stop indicator on 5-minute, exit on a close beneath the line (one example)","breakeven":"not stated","sizing":"not stated","session":"any; prefers London and New York",
+  "market_conditions":"trade with the trend; avoid when price crosses the EMA up and down without separation","avoid":"zone already used; candle closing beyond the zone; one big candle into the zone; no break of structure; entry above 50%",
+  "reentry":"not stated","max_trades":"not stated","risk_rules":"not stated","claims":"121-trade backtest, 79% win rate, over 2,100% P&L (claim)",
+  "rules":[
+   {"kind":"setup","label":"Demand zone","tag":"E","text":"After a big impulsive up move, draw the demand zone on the body of the candle before the push.","quote":"we draw that on the candle body before the big push up because we had this huge impulsive move up.","t":"00:01:29"},
+   {"kind":"filter","label":"FVG","tag":"E","text":"Need a fair value gap with the impulse for momentum confirmation.","quote":"The next thing we're looking for is a fair value gap, which is exactly what we get here.","t":"00:02:09"},
+   {"kind":"filter","label":"Trend","tag":"E","text":"Trade with the trend, judged by swing structure or an EMA with price separated from it.","quote":"if the price is above that EMA and creating a big gap off of that EMA then we have that trend confirmation.","t":"00:04:14"},
+   {"kind":"filter","label":"Slow momentum","tag":"E","text":"Price should slow into the zone, not arrive on one big candle.","quote":"If it's just one big candle, you're not going to be able to catch that.","t":"00:05:40"},
+   {"kind":"filter","label":"Close or wick","tag":"E","text":"The candle must close in or wick into the zone; a close beneath the zone invalidates it.","quote":"the candle to close in the zone or wick into the zone. We do not want the candle to close beneath the zone.","t":"00:06:22"},
+   {"kind":"entry","label":"Green candle","tag":"E","text":"Once a candle closes in the zone, enter on the next positive green candle.","quote":"Now, once we're closed into the zone on this candle and then we get the positive green candle right here, we can enter our trade","t":"00:06:22"},
+   {"kind":"stop","label":"Stop","tag":"E","text":"Stop tight to the zone, or beneath a wick (here also beneath the EMA); two placements offered.","quote":"Your stop loss, you can put it tight to the zone or in this case, look, there's a wick over here.","t":"00:06:22"},
+   {"kind":"target","label":"Target","tag":"E","text":"Targets offered: 1:1 (common) or recent price, about 1.5 in the main example.","quote":"A lot of people just go one one. Nothing wrong with that. On this one, I'm going to target some recent price.","t":"00:06:22"},
+   {"kind":"filter","label":"Fresh zone","tag":"E","text":"Only trade an untested zone; a used zone is skipped.","quote":"You only use that demand zone when it's fresh.","t":"00:09:18"},
+   {"kind":"filter","label":"Discount","tag":"E","text":"Entry must be below 50% of the swing fib retracement.","quote":"just make sure that your entry always comes below 50%.","t":"00:10:44"},
+   {"kind":"filter","label":"Break of structure","tag":"E","text":"Require a break of structure; without it the zone is bad.","quote":"We do not get a break of structure of this high. So, what do you think's going to happen?","t":"00:11:28"},
+   {"kind":"exit","label":"Trail","tag":"E","text":"In one example a trailing stop indicator (5-minute) is used and exit is a candle close beneath its line.","quote":"we're not going to close until price closes beneath the pink line.","t":"00:14:18"}
+  ],
+  "gaps":["Stop: tight to zone vs beneath wick - no default","Target: 1:1, 1.5 or recent price - no default","Zone drawn on body vs wick-to-wick vs grouped candles is judgment","Number of candles that make an 'impulse' (examples 3-5) and minimum size","EMA length not stated","Trailing stop indicator settings unknown","Market of each example not stated (pips and dollars mentioned; gold only listed as tradable)","Short side not demonstrated"],
+  "similar_existing":["TP-01","DOY-01"],"similar_note":"Same channel as TP-01 (impulsive FVG + discount + EMA); this one adds the fresh-zone close/wick rule and green-candle entry."
+ }]
+}

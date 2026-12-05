@@ -1,0 +1,65 @@
+{
+  "video": "-Y26fS3DSB8", "channel": "Asia Forex Mentor – Ezekiel Chew", "title": "Want Explosive Trading Gains? Master this 50 EMA Secret That Works on Forex, Stocks, AND Crypto!", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (any market) 50 EMA pullback with a defined engulfing entry at its close, stop at the swing high/low and a target of at least 1:2; two models stated. Found by the gold search; no market demonstrated.",
+  "gave": "1-hour or 4-hour EMA 50 pullback: two opposite candles then an engulfing swing candle, enter at close, stop beyond swing, at least 1:2; second model pulls back into the EMA 50",
+  "strategies": [
+    {
+      "name": "1h EMA 50 trend, two-candle pullback, engulfing swing candle at its close, stop at the swing, at least 1:2",
+      "category": "price_action",
+      "timeframes": ["1h", "4h"],
+      "indicators": [{"name": "EMA", "settings": "50"}],
+      "summary": "Price breaks above (below) the EMA 50 and makes a new high (low). After an impulse, at least two opposite candles pull back. An engulfing candle with a larger body and a swing low (high) is entered at its close with the stop beyond that swing.",
+      "long_entry": "Bullish market (price broke above EMA 50 and made a new high); two or more red pullback candles; a green engulfing candle with a larger body, colour change and a lower low than the previous candle; enter at its close",
+      "short_entry": "Mirror: price below EMA 50 with a new low; two green pullback candles; a red engulfing candle forming a new lower high; enter at its close",
+      "confirmation": "Two engulfing patterns allowed (the engulfing candle's low below the previous candle, as stated); other patterns do not qualify",
+      "stop": "Below the swing low (buy) or above the swing high (sell)",
+      "target": "At least 1:2 risk to reward, or the previous low or next rejection level (trailing mentioned)",
+      "rr": "at least 1:2",
+      "trailing": "Mentioned as an option, not defined", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Trending market; only enter if there is sufficient space before the next higher time frame key level",
+      "avoid": "Reversal chart patterns on the higher time frame (double top, head and shoulders, triangle); no room to the next key level",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "None with numbers",
+      "rules": [
+        {"kind": "timeframe", "label": "1h/4h", "tag": "E", "text": "Preferred time frames are 1 hour or 4 hours", "quote": "you can use the 1 hour time frame for this case all the four hours", "t": "00:00:54"},
+        {"kind": "setup", "label": "Trend", "tag": "E", "text": "Bullish when price breaks above the 50 EMA and forms a new high", "quote": "if the price breaks above the 50 EMA and forms a new high this indicates a bullish market", "t": "00:03:00"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Pullback is at least two opposite coloured candles after an impulse move", "quote": "we look for price to print at least two opposite colored candles following an Impulse move", "t": "00:04:20"},
+        {"kind": "entry", "label": "Engulf 1", "tag": "E", "text": "Entry candle: larger body, colour change, lower low than the previous candle (a swing low)", "quote": "number two there must be color change right number three the green candle should form a lower low compared to the previous candle", "t": "00:07:07"},
+        {"kind": "entry", "label": "At close", "tag": "E", "text": "Open the trade at the close of the engulfing candle with the stop just below the swing low", "quote": "we open the trade at the close of the green candle set your stop loss just below it right which represents the latest swing low", "t": "00:07:07"},
+        {"kind": "entry", "label": "Engulf 2", "tag": "E", "text": "Second pattern: the engulfed candle created the lower low, the engulfing candle itself is not the swing low", "quote": "number two the green candle is not a swing low however this pattern can also be used as an entry reason if the red candle has created a lower low than the previous candle", "t": "00:07:47"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Bearish mirror: red engulfing at a swing high, enter at its close, stop above the swing high", "quote": "enter at the close of this candle place your stop loss above the swing high right", "t": "00:08:30"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Aim at least 1:2 or the next rejection level", "quote": "we will aim for at least one is to two risk to reward Ratio or more or at the next rejection level", "t": "00:09:57"},
+        {"kind": "filter", "label": "Space", "tag": "E", "text": "Only enter if there is room to the next key higher time frame level", "quote": "sufficient space before reaching the next key level right", "t": "00:14:05"}
+      ],
+      "gaps": ["Impulse move size and what counts as the initial high not defined", "'Swing low' definition (bars each side) not given", "Trailing method not defined", "How far room to the key level must be not stated", "Gold not demonstrated; session not stated", "Whether the pullback candles must be consecutive not stated"],
+      "similar_existing": ["TL-04"], "similar_note": "Related to TL-04 (EMA trend + engulfing, 2R) but uses the EMA 50, a two-candle pullback and a swing-point stop"
+    },
+    {
+      "name": "1h EMA 50 pullback into the EMA (two candles long, rejected at once), engulfing at its close, stop at the swing, at least 1:2",
+      "category": "price_action",
+      "timeframes": ["1h", "4h"],
+      "indicators": [{"name": "EMA", "settings": "50"}],
+      "summary": "Same engulfing entry, but the market must have made a new high above the EMA 50, and the pullback must retrace all the way to the EMA over at least two candles and reject it immediately.",
+      "long_entry": "Above EMA 50 with a new high; a pullback of at least two candles down to the EMA 50 that returns above it almost immediately; then the engulfing entry pattern, in at its close",
+      "short_entry": "Mirror below the EMA 50",
+      "confirmation": "A wick or a single close beyond the EMA is fine only if price returns above it immediately",
+      "stop": "At the swing low (as in model 1)",
+      "target": "At least 1:2 (as in model 1)",
+      "rr": "at least 1:2",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Trending",
+      "avoid": "A pullback of a single big candle that touches the EMA; a close beyond the EMA that does not return at once",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "None",
+      "rules": [
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "The pullback must reach the EMA 50 and last at least two candles", "quote": "the 50 EMA H should retrace all the way down to the 50 EMA and B at least two candles long", "t": "00:11:58"},
+        {"kind": "filter", "label": "Rejection", "tag": "E", "text": "If price does not return at once, the trade is invalid", "quote": "if price does not immediately returns to the range then this trade is invalid", "t": "00:11:58"},
+        {"kind": "entry", "label": "Engulfing", "tag": "E", "text": "Enter with the same engulfing candle pattern once these conditions are met", "quote": "once these conditions are met that's where you can enter the trade using the previous discuss Eng guling Candlestick pattern", "t": "00:12:38"}
+      ],
+      "gaps": ["Stop and target are not restated for model 2 (the 'mirrors model 1' claim is the only link)", "Meaning of 'immediately' (bars) not defined"],
+      "similar_existing": ["TL-04"], "similar_note": "Variant of model 1 with an EMA touch"
+    }
+  ]
+}

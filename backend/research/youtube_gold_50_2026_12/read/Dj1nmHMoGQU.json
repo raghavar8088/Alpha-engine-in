@@ -1,0 +1,55 @@
+{
+  "video": "Dj1nmHMoGQU", "channel": "HASAN TRADES", "title": "The Easiest Gold Trading Strategy to Become Profitable (2026)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "A London 3 AM New York time model on Asia's range, but the direction depends on an undefined higher-time-frame bias, the trigger is 'a single candle rejection or a 1-minute or 5-minute breaker block' at a supply/demand zone left to judgement, and the stop and target are shown by example with several alternatives (50-pip stop, 2.4R, 3R, nearest liquidity).",
+  "gave": "A time-based London session idea: mark the Asian high and low, expect a sweep after 3 AM New York time, sell (or buy) on a rejection or breaker block, stop beyond the zone, target the opposite Asian extreme / 1:3",
+  "strategies": [
+    {
+      "name": "London 3 AM New York Asian-range sweep, rejection / breaker block entry, stop beyond the zone, 1:3 or nearest liquidity",
+      "category": "smc",
+      "timeframes": ["1m", "5m"],
+      "indicators": [{"name": "Session ranges", "settings": "Asian high and low"}],
+      "summary": "On days Asia ranges, mark its high and low; after about 3 AM New York time (12:00 Pakistan) wait for a sweep of one side and a breakdown the other way, then enter on a rejection or breaker block at a zone. Bias comes from higher-time-frame analysis.",
+      "long_entry": "Mirror of the short: a sweep of the Asian low after 3 AM then a buy on a rejection candle or breaker block at the zone.",
+      "short_entry": "After 3 AM New York time, price sweeps the Asian high and breaks down; sell on a single candle rejection or a 1- or 5-minute breaker block at a supply zone.",
+      "confirmation": "Single candle rejection or a 1-minute or 5-minute breaker block setup.",
+      "stop": "Above the supply zone (sell) / at the low of the zone (buy); example 50 pips.",
+      "target": "Asian lows (sell) / Asian highs (buy), or the nearest liquidity; first target often 2.4R, full 3R.",
+      "rr": "1 to 3R most of the time",
+      "trailing": "not stated",
+      "breakeven": "Move to break even once price reaches 1:1 to the nearest liquidity point, or hold at break-even into New York.",
+      "sizing": "not stated",
+      "session": "London, setup after about 03:00 New York time (12:00 Pakistan), plus or minus 10-20 minutes; no trades before.",
+      "market_conditions": "Asia ranging (range model) or one-sided (then only an internal high or low is expected).",
+      "avoid": "No trades before 12:00 Pakistan time; days without a setup.",
+      "reentry": "not stated",
+      "max_trades": "Two to three setups a week.",
+      "risk_rules": "Back-test at least three months first.",
+      "claims": "Creator says it made 40 to 50 thousand dollars in 2026; no win rate given.",
+      "rules": [
+        {"kind": "setup", "label": "Asian range", "tag": "E", "text": "On a ranging Asia, mark the Asian high and the Asian low.", "quote": "We will simply mark the Asian high and mark the Asian low.", "t": "00:05:08"},
+        {"kind": "setup", "label": "London sweep", "tag": "E", "text": "In London wait for the market to sweep the Asian high then break down (bearish case).", "quote": "we will wait for the market to sweep the Asian high, put in a high, and start showing a breakdown here", "t": "00:05:08"},
+        {"kind": "session", "label": "After 3 AM NY", "tag": "E", "text": "The high or low should form around 3 AM New York time (12:00 Pakistan) with 10-20 minutes variation.", "quote": "should be 10-20 minutes plus or minus around 3:00 AM New York Standard Time", "t": "00:05:49"},
+        {"kind": "filter", "label": "No trades before", "tag": "E", "text": "Do not trade before 12:00 Pakistan time.", "quote": "Number two, wait for 12:00 Pakistan time, no trades before.", "t": "00:15:56"},
+        {"kind": "entry", "label": "Rejection / breaker", "tag": "E", "text": "After the tap of a zone, enter on a single-candle rejection or a 1- or 5-minute breaker block setup.", "quote": "execute based on a single candle rejection or a 1-minute or 5-minute breaker block setup", "t": "00:15:56"},
+        {"kind": "setup", "label": "Bias", "tag": "E", "text": "Direction comes from a higher-time-frame bias using structure, liquidity and supply/demand zones (not defined further).", "quote": "using your basic market understanding, where you identify structure, liquidity, and high time frame demand and supply zones", "t": "00:04:25"},
+        {"kind": "stop", "label": "Above the zone", "tag": "E", "text": "Stop above the supply zone for a sell (example 50 pips).", "quote": "Place your stop loss above the supply, and your first target", "t": "00:11:36"},
+        {"kind": "target", "label": "Asian low", "tag": "E", "text": "Target the opposite Asian extreme.", "quote": "We will position ourselves in sells until the London session plays out, and our target will be the Asian lows from here", "t": "00:05:08"},
+        {"kind": "target", "label": "1 to 3R", "tag": "E", "text": "Reward to risk is mostly 1:3.", "quote": "My risk-to-reward is always 1 to 3R most of the time, but I always try", "t": "00:12:19"},
+        {"kind": "management", "label": "Break even", "tag": "E", "text": "Make the trade risk-free or break even when price reaches 1:1 at the nearest liquidity point.", "quote": "so I can either make my trade risk-free or break even to remove risk from the market", "t": "00:12:19"},
+        {"kind": "filter", "label": "One-sided Asia", "tag": "E", "text": "If Asia was one-sided, only an internal high or low is expected in London, not the day's extreme.", "quote": "we only look for an internal high or low, nothing more from the market", "t": "00:08:49"}
+      ],
+      "gaps": [
+        "Higher-time-frame bias is judgement ('basic market understanding'), no rule",
+        "Zone (order block, supply zone, breaker block) is never defined by candles",
+        "'Single candle rejection' and 'breaker block' are not defined numerically",
+        "Stop and target alternatives (50 pips, zone edge, 2.4R, 3R, nearest liquidity) have no stated default",
+        "Whether Asia range days only, or one-sided days too, are traded with different targets is shown only by example",
+        "Hold-to-New-York rule when the day's high is set is not a defined exit",
+        "Buy-side stop and entry rules are only given by one example"
+      ],
+      "similar_existing": ["PT-03", "MH-03"],
+      "similar_note": "Related to the Asian-range sweep at London books PT-03 / MH-03 but timed to 03:00 New York and entered on a zone rejection."
+    }
+  ]
+}

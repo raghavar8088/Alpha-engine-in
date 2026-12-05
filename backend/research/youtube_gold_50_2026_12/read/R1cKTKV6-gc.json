@@ -1,0 +1,40 @@
+{
+  "video": "R1cKTKV6-gc", "channel": "Trader DNA", "title": "🔴 The \"RSI-MACD-STOCHASTIC\" PRICE ACTION SECRET That No One Will Tell You...(BEGINNER TO EXPERT)", "language": "en",
+  "verdict": "incomplete",
+  "why": "Generic (any market) Stochastic + RSI 50 + MACD cross entry with a swing-point stop, but no profit target or exit rule is ever stated. Stochastic, RSI and MACD periods are also not given for the trade.",
+  "gave": "an entry checklist (Stochastic in the zone, RSI 50 side, MACD line crossing the signal line) and a swing stop, with no exit",
+  "strategies": [
+    {
+      "name": "Stochastic in the zone, RSI 50 side, MACD line cross; stop at the nearest swing; exit not stated",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [
+        {"name": "Stochastic", "settings": "not stated, zones 20 and 80"},
+        {"name": "RSI", "settings": "not stated, middle line 50"},
+        {"name": "MACD", "settings": "not stated, line crossing signal line"}
+      ],
+      "summary": "Buy when both Stochastic lines are oversold, RSI is above 50 and the MACD line crosses above its signal line, with the Stochastic not yet overbought. Sell is the mirror. The stop goes at the nearest swing low (high).",
+      "long_entry": "Both Stochastic K and D in oversold, RSI above 50, MACD line crosses above signal line, Stochastic lines have not hit overbought yet",
+      "short_entry": "Both Stochastic K and D in overbought, RSI below 50, MACD line crosses below signal line, Stochastic lines have not hit oversold yet",
+      "confirmation": "RSI side of 50 and MACD cross",
+      "stop": "nearest swing low for a long, nearest swing high for a short",
+      "target": "not stated", "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "never more than one percent of the account in one trade",
+      "session": "not stated", "market_conditions": "MACD cross only works in trending markets", "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated",
+      "risk_rules": "no more than 1 percent of capital per trade",
+      "claims": "none with numbers",
+      "rules": [
+        {"kind": "setup", "label": "Stochastic zone", "tag": "E", "text": "For a buy, both Stochastic K and D lines are in the oversold region.", "quote": "step one look at stochastic then make sure both K and D lines are in oversold regions", "t": "00:04:25"},
+        {"kind": "filter", "label": "RSI 50", "tag": "E", "text": "RSI must be above the middle line 50 for a long.", "quote": "use RSI to confirm the upward Trend by making sure it is above the middle line 50", "t": "00:04:25"},
+        {"kind": "entry", "label": "MACD cross", "tag": "E", "text": "MACD line must cross above the signal line for a long.", "quote": "you have to make sure the macd line crosses above the signal line", "t": "00:04:25"},
+        {"kind": "filter", "label": "Not overbought", "tag": "E", "text": "Both Stochastic lines must not have reached overbought yet.", "quote": "ensure that both of the stochastic lines has not hit overbought levels yet", "t": "00:04:25"},
+        {"kind": "entry", "label": "Short mirror", "tag": "E", "text": "Short: Stochastic overbought, RSI below 50, MACD line crosses below the signal line.", "quote": "use the macd to confirm the downward movement you have to make sure the macd line crosses below the signal line", "t": "00:06:06"},
+        {"kind": "stop", "label": "Swing stop", "tag": "E", "text": "Stop at the nearest swing low for a long, above the nearest swing high for a short.", "quote": "you would want to place your stop loss at the nearest swing low while if you took a long position", "t": "00:06:46"},
+        {"kind": "risk", "label": "1 percent", "tag": "E", "text": "Never risk more than 1 percent of the account in a single trade.", "quote": "you should never put more than one percent of your capital or your trading account into a single trade", "t": "00:06:46"}
+      ],
+      "gaps": ["no profit target, R multiple or exit rule is stated", "timeframe not stated", "Stochastic, RSI and MACD period settings not stated for the trade (MACD described as 12/26 only in passing)", "how recently the MACD cross must have happened relative to the Stochastic zone is not stated", "swing lookback for the nearest swing not defined"],
+      "similar_existing": ["DT-03", "RU-02"], "similar_note": "same family as DT-03 (Stochastic oversold, RSI 50, MACD cross) but this one states no 1.5R target and uses a swing stop"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "video": "gj8XGrWmlj0",
+  "channel": "Modern Scalping",
+  "title": "1-Minute Gold Scalping Strateg With EMA 34 & ZLEMA (Low Risk, Fast Results)",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Entry (price beyond EMA 34 plus a ZLEMA cross of price) and exits (ZLEMA reversal, price back across EMA 34) are spoken, but the stop is only 'use ATR' with no multiple and the ZLEMA length is never given. Market: no chart is walked through in the captions (title says gold, speaker says 'on a 1 minute chart'); timeframe stated is 1 minute ('designed for one minute scalping'); no trading-hours window. Different entry model from XS-02 (dual RSI 5/21) and XS-05 (Heikin Ashi + Supertrend): this one is price crossing a ZLEMA on the EMA 34 side.",
+  "gave": "A 1-minute EMA 34 side + ZLEMA price-cross entry with ZLEMA-flip or EMA 34 exits, stop only 'based on ATR'",
+  "strategies": [
+    {
+      "name": "Gold 1-minute EMA 34 side with a ZLEMA cross of price; out on a ZLEMA reversal or price back across the EMA 34 (stop by ATR, size not given)",
+      "verdict": "incomplete",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [
+        {"name": "EMA", "settings": "34, close"},
+        {"name": "ZLEMA", "settings": "length not stated"},
+        {"name": "ATR", "settings": "length and multiple not stated"}
+      ],
+      "summary": "Trade only in the direction of price relative to the EMA 34. Enter when the ZLEMA crosses the price in that direction. Exit when the ZLEMA turns back or price crosses back through the EMA 34.",
+      "long_entry": "Price above EMA 34 and the ZLEMA crosses the price from bottom to top",
+      "short_entry": "Price below EMA 34 and the ZLEMA crosses the price from top to bottom",
+      "confirmation": "not stated",
+      "stop": "ATR-based distance, multiple not stated",
+      "target": "ATR-based take profit, multiple not stated; or exit by the reversal rules",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Open 10 demo trades first and go live after at least six or seven profitable ones",
+      "claims": "none with numbers",
+      "rules": [
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Designed for the 1-minute chart", "quote": "This strategy is designed for one minute scalping.", "t": "00:04:23"},
+        {"kind": "filter", "label": "EMA 34 side", "tag": "E", "text": "Longs only with price above EMA 34", "quote": "Condition one, uptrend with EMA34. First, the price must be above EMA34.", "t": "00:02:08"},
+        {"kind": "entry", "label": "ZLEMA long", "tag": "E", "text": "Buy when the ZLEMA crosses the price from below to above", "quote": "If Zimma crosses the prices from bottom to top, this means the start of a rapid uptrend.", "t": "00:02:58"},
+        {"kind": "filter", "label": "EMA 34 side", "tag": "E", "text": "Shorts only with price below EMA 34", "quote": "First, the price must be below EMA34.", "t": "00:03:41"},
+        {"kind": "entry", "label": "ZLEMA short", "tag": "E", "text": "Sell when the ZLEMA crosses the price from above to below", "quote": "If ZLMA crosses the prices from top to bottom, this means the start of a rapid downtrend.", "t": "00:03:41"},
+        {"kind": "stop", "label": "ATR stop", "tag": "E", "text": "Stop and target distance are set from ATR, no multiple given", "quote": "you can use ATR as we explained earlier with the help of ATR, you can set the distance between the stop-loss and take profit.", "t": "00:05:45"},
+        {"kind": "exit", "label": "ZLEMA flip", "tag": "E", "text": "Exit a long when the ZLEMA turns down through price (mirror for shorts)", "quote": "If you are currently in a long position and Zimma starts to change direction and crosses from top to bottom, this is a signal to exit a long trade.", "t": "00:06:28"},
+        {"kind": "exit", "label": "EMA 34 exit", "tag": "E", "text": "Exit a long when price goes back below the EMA 34 (mirror for shorts)", "quote": "If you are in a long position and the price goes back below the EMA 34, this is a sign that the market trend has changed and it may be time to exit the trade.", "t": "00:07:11"}
+      ],
+      "gaps": [
+        "ZLEMA length is never given",
+        "ATR length and the stop and target multiples are never given",
+        "Whether the ZLEMA cross must be the first after the EMA side changes, or any cross, is not said",
+        "Whether the EMA 34 exit and the ZLEMA exit are alternatives or both apply is not said",
+        "No session, spread or trade limit"
+      ],
+      "similar_existing": ["XS-05"],
+      "similar_note": "Not the same as XS-02 or XS-05. Shares only the idea of trading on the side of an EMA at 1 minute; the trigger here is price crossing a ZLEMA, which no existing book uses."
+    }
+  ]
+}

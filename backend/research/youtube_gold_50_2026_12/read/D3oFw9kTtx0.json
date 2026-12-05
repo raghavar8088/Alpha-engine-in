@@ -1,0 +1,113 @@
+{
+ "video": "D3oFw9kTtx0",
+ "channel": "Trade with setup",
+ "title": "NY Opening Setup for Gold (XAUUSD) | Complete Entry Strategy",
+ "language": "hi",
+ "verdict": "blocked",
+ "why": "The levels (-1, -2, -4) come from the speaker's own customised standard-deviation indicator whose settings are on screen only and not spoken, so the trigger cannot be coded; stop (20 pips) and target (-2 or 1:2) are loosely given. Market demonstrated is gold (XAUUSD) on the 1-minute chart at the New York open.",
+ "gave": "A New York open manipulation model: custom deviation levels, an inverse FVG entry on 1 minute, 20-pip stop, target -2 or 1:2.",
+ "strategies": [
+  {
+   "name": "NY open manipulation: standard-deviation levels -1/-2/-4, 1-minute inverse FVG at the level, 20-pip stop, target -2 or 1:2",
+   "category": "smc",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "Standard deviation levels (custom settings, on screen only)",
+     "settings": "levels -1, -2, -4"
+    }
+   ],
+   "summary": "From the 7:00 New York (UTC-4) 1-minute open, mark the swing high and low of the manipulation leg and project standard-deviation levels; a 1-minute inverse fair value gap at the -1, -2 or -4 level is sold (or bought), with a stop of about 20 pips and a take profit at -2 or 1:2 to 1:3.",
+   "verdict": "blocked",
+   "long_entry": "not stated",
+   "short_entry": "Inverse FVG at the -1/-2 level after the manipulation up",
+   "confirmation": "not stated",
+   "stop": "20 pips",
+   "target": "-2 level; 1:2 to 1:3",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "7:00 AM New York (UTC-4), 1-minute",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "7 AM New York",
+     "tag": "E",
+     "text": "The setup is run on the 1-minute chart at the 7:00 AM New York open.",
+     "quote": "yah mainne 7:00 am par laain klik kar dee.",
+     "t": "00:12:18"
+    },
+    {
+     "kind": "setup",
+     "label": "Mark swing high and low",
+     "tag": "E",
+     "text": "After the manipulation, mark its swing high and swing low; the deviation levels appear from them.",
+     "quote": "jaise hee yah mainapuleshan karegaa isakaa sving haaee aur sving lo yaanee jise aaeedeeem pataa hai indyoosament pataa hai",
+     "t": "00:12:18"
+    },
+    {
+     "kind": "entry",
+     "label": "Inverse FVG at a level",
+     "tag": "E",
+     "text": "Trade where an inverse fair value gap forms at a deviation level, with 1:2 or more.",
+     "quote": "yah entree modyool aaeeephabeejee jahaan par mere ko ek aaeeephabeejee banegaa ham vahaan par tred karenge aur 1:2 tred eejeelee le lenge.",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "filter",
+     "label": "Inversion needs a body close",
+     "tag": "E",
+     "text": "The gap counts as inverted only after a candle body closes through it.",
+     "quote": "jab tak pheyar vailyoo gaip toote naa bodee kloj naa ho inavars men ginatee naheen aaegaa.",
+     "t": "00:18:07"
+    },
+    {
+     "kind": "stop",
+     "label": "20 pips",
+     "tag": "E",
+     "text": "Stop of 20 pips above the entry area.",
+     "quote": "naau aapakaa esael kahaan hogaa? esael isee ke oopar 20 peep kaa esael rakho aap.",
+     "t": "00:19:32"
+    },
+    {
+     "kind": "target",
+     "label": "-2 level",
+     "tag": "E",
+     "text": "Hold to the -2 level as the target.",
+     "quote": "to isakaa matalab kyaa hai? ki -2 aur -4 ke paas maarket aa jaaegee. to aap -2 tak rakho.",
+     "t": "00:20:56"
+    },
+    {
+     "kind": "setup",
+     "label": "Levels are custom",
+     "tag": "E",
+     "text": "The deviation settings are customised and shown on screen only.",
+     "quote": "aap isakee setings kuchh main apanaa kastamaaij kar rakhaa hoon. aapako chaahie aap yahaan pe le lo.",
+     "t": "00:02:12"
+    }
+   ],
+   "gaps": [
+    "The standard-deviation level formula and settings are shown only on screen (screenshot), not in the captions, so the -1/-2/-4 prices cannot be rebuilt.",
+    "Stop is 20 pips in one example and 'safe' variants are mentioned without a default.",
+    "Target -2, -4 or 1:2 to 1:3 is chosen by feel.",
+    "Which manipulation leg (opening candle or overall) is marked varies by example.",
+    "Direct (no inversion) entries are mentioned as an option.",
+    "Blocked: the course material holding the settings is paid."
+   ],
+   "similar_existing": [
+    "XM-04",
+    "XS-10"
+   ],
+   "similar_note": "Session-open manipulation plus an inverse FVG like RBF-01 and XM-04, but trading projected deviation levels."
+  }
+ ]
+}

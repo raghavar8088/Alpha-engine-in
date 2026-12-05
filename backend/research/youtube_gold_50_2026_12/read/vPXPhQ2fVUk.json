@@ -1,0 +1,7 @@
+{
+  "video": "vPXPhQ2fVUk", "channel": "Daily Risk", "title": "XAUUSD Scalping Strategy- 5 min scalping -2 day backtest +430pip-recover your loses", "language": "en",
+  "verdict": "blocked",
+  "why": "Demonstrated on gold (XAUUSD) 5-minute chart (also a backtest on GBPUSD); no trading-hours window. The trend colour comes from an unnamed 'X trend' indicator (a red/green line) whose formula is never given, so it cannot be coded; the rest is a WMA 27 close cross with a stop beyond the candle and an exit when the line changes colour.",
+  "gave": "a 5-minute scalp: a WMA 27 plus a paid/unnamed red-green trend line; trade a candle crossing and closing beyond the WMA in the line's colour direction, stop beyond the candle, exit when the line changes colour",
+  "strategies": []
+}

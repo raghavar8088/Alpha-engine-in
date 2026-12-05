@@ -1,0 +1,15 @@
+{"video":"jSv-rx8qEv0","channel":"Trading Strategy Testing","title":"I TESTED a \"92% win rate\" Bollinger Bands Trading Strategy with NO STOP LOSS - Scalping Strategy","language":"en",
+"verdict":"incomplete","why":"Entry (close beyond a Bollinger band, fade) and exit (price touches/closes beyond the opposite band) are stated, but the video states there is no stop loss; it shown on EURUSD daily and the test shows it fails in trends. Not gold.",
+"gave":"A daily Bollinger (20, 2) band-close fade exited at the opposite band with no stop; the backtest later collapsed",
+"strategies":[{"name":"Daily Bollinger (20, 2) close beyond band fade, exit at opposite band, no stop","category":"swing","timeframes":["1d"],
+"indicators":[{"name":"Bollinger Bands","settings":"20, 2 (default)"}],
+"summary":"Go short when price touches the upper band and closes above it; exit when price touches and closes below the lower band. Longs mirror. No stop loss is used.",
+"long_entry":"Price closes below the lower Bollinger band","short_entry":"Price touches the upper band and closes above it","confirmation":"not stated","stop":"none (stated: no stop loss)","target":"opposite band","rr":"not stated","trailing":"not stated","breakeven":"not stated","sizing":"not stated","session":"not stated","market_conditions":"daily time frame; fails in strong trends","avoid":"not stated","reentry":"not stated","max_trades":"not stated","risk_rules":"none; presenter advises against the unfiltered version","claims":"submitter claims about 90% success; EA test over 3 years gave more than 80% wins, 10-year test dropped dramatically",
+"rules":[
+{"kind":"entry","label":"Short","tag":"E","text":"Short when price touches the upper band and closes above it","quote":"when the price touches the upper band and closes above it we go short and we remain in the market","t":"00:02:03"},
+{"kind":"entry","label":"Long","tag":"E","text":"Long when price closes below the band (lower band)","quote":"on the other hand we go long when the price closes below the bollinger band we place a buy order","t":"00:02:43"},
+{"kind":"exit","label":"Opposite band","tag":"E","text":"Exit a short when price touches and closes below the lower band; longs exit at the upper band","quote":"exit the trade when the price touches the lower band and closes below it","t":"00:02:43"},
+{"kind":"stop","label":"No stop","tag":"E","text":"The strategy has no stop loss","quote":"there is no stop loss in this bollinger bands trading strategy","t":"00:02:43"},
+{"kind":"timeframe","label":"Daily","tag":"E","text":"Works best on the daily time frame","quote":"works best on the daily time frame as the entry signals are more reliable in this setup","t":"00:04:05"}],
+"gaps":["no stop loss","touch or close beyond the band for longs stated loosely","not demonstrated on gold (EURUSD daily)","trend filter not given"],
+"similar_existing":["TL-02"],"similar_note":"differs: fades band close to opposite band, no RSI, daily, no stop"}]}

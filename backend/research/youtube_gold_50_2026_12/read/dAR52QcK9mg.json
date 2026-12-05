@@ -1,0 +1,37 @@
+{
+  "video": "dAR52QcK9mg", "channel": "TraderNick", "title": "Best Gold Trading Strategy? Backtesting a XAU/USD Trend Trading Strategy!", "language": "en",
+  "verdict": "complete",
+  "why": "Gold 4-hour: all three moving averages (200/100/50) lined up in the trend direction plus the RSI (7) at an oversold/overbought reading is the entry; stop on the nearest structure/swing; fixed 3:1 target; no breakeven. Order of the lines and the stop buffer are left to the chart.",
+  "gave": "A 4-hour gold trend pullback: MAs 200/100/50 stacked, RSI(7) 30/70 reading, structure stop, 3R target, backtested by replay over 11 trades",
+  "strategies": [
+    {
+      "name": "Gold 4h: MA 200/100/50 lined up with RSI (7) at 30 (70) in the trend, swing/structure stop, 3R",
+      "category": "swing",
+      "timeframes": ["4h"],
+      "indicators": [{"name": "MA", "settings": "200, 100 and 50 (type not stated)"}, {"name": "RSI", "settings": "7, levels 70 and 30"}],
+      "summary": "Wait until the 200, 100 and 50 moving averages line up in one direction, then buy the dip when RSI (7) reaches oversold (sell the rally when it reaches overbought). Stop under the nearest structure or swing; take profit at 3 times the risk; no breakeven.",
+      "long_entry": "All three MAs lined up to the upside and RSI (7) at an oversold reading (30 or below)",
+      "short_entry": "All three MAs lined up to the downside and RSI (7) at an overbought reading (70 or above)",
+      "confirmation": "not stated",
+      "stop": "Just below structure / the swing low that started the move (buy); above the matching structure (sell)",
+      "target": "3 to 1",
+      "rr": "3:1", "trailing": "not stated", "breakeven": "no breakeven; trades run to the target or the stop",
+      "sizing": "Risk 1% per trade", "session": "not stated", "market_conditions": "Trending market with the MAs lined up; waits when they are bundled", "avoid": "No entry when the MAs are not lined up even if RSI is extreme",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "Risk 1 percent, win 3 percent",
+      "claims": "Replay of 11 trades ended up 1 percent in total (25 percent win rate after the first four trades); he says it is too few trades to decide",
+      "rules": [
+        {"kind": "timeframe", "label": "Gold 4h", "tag": "E", "text": "Gold on the four hour chart", "quote": "we are specifically doing the gold market on the four hour chart", "t": "00:00:44"},
+        {"kind": "setup", "label": "MAs", "tag": "E", "text": "Moving averages 200, 100 and 50 must line up", "quote": "we're using the 200 the 100 and the 50 and then we are also going to be using this rsi down here at the bottom", "t": "00:01:24"},
+        {"kind": "setup", "label": "RSI levels", "tag": "E", "text": "RSI period 7 with 70 overbought and 30 oversold", "quote": "we're using the seven period rsi we're using an overbought and oversold reading of 70 and 30.", "t": "00:01:24"},
+        {"kind": "entry", "label": "Entry", "tag": "E", "text": "Enter when all three MAs line up and RSI is at an oversold (long) or overbought (short) reading", "quote": "we need to see all three moving averages lining up and we need to see the rsi coming into a oversold or overbought reading", "t": "00:02:05"},
+        {"kind": "entry", "label": "Direction", "tag": "I", "text": "Uptrend alignment means longs on oversold, downtrend alignment means shorts on overbought", "quote": "we have all three moving averages lining up to the upside so we do have a trending upward market", "t": "00:02:47"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop under structure / the swing low", "quote": "i like the idea of putting my stop underneath this swing low", "t": "00:12:09"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Take profit at three times the risk", "quote": "so let's do three to one now we're gonna just see if we can get some profit on this position", "t": "00:07:42"},
+        {"kind": "management", "label": "No breakeven", "tag": "E", "text": "No breakeven; the trade runs to profit or loss", "quote": "we're not going to actually set any breakeven trades so we're going to let trades run", "t": "00:02:05"},
+        {"kind": "risk", "label": "Risk", "tag": "E", "text": "Risk one percent per trade", "quote": "i'm going to be risking one percent in this video", "t": "00:01:24"}
+      ],
+      "gaps": ["MA type (SMA/EMA) not stated", "Order of the lines for 'lined up' (50 over 100 over 200) is shown on the chart, not spoken", "Whether the entry is on the bar that closes with RSI at 30/70 or on the first bar after, not stated (he enters on the signal bar)", "Stop is a discretionary 'structure' or swing; no buffer or swing definition", "Whether RSI at 30 means below or equal not stated", "No time-stop or session filter"],
+      "similar_existing": ["NK-02"], "similar_note": "NK-02 is a daily SMA 20/50 with RSI (7) 30 dip; this one is the 4-hour 200/100/50 stack with a 3R target"
+    }
+  ]
+}

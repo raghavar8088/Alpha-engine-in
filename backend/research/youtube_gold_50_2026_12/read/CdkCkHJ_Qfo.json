@@ -1,0 +1,136 @@
+{
+ "video": "CdkCkHJ_Qfo",
+ "channel": "not printed",
+ "title": "The Best Gold Trading Strategy I Have Tested(with Results)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Demonstrated on gold (XAUUSD) in FX Replay: the daily candle gives the previous day's range, orders are placed on the 15-minute chart (not claimed to work on any timeframe). Hours stated: a new daily candle opens at 6:00 p.m. on gold (chart time); orders are placed then and cancelled at 12:00 p.m. the next day if untriggered.",
+ "gave": "A previous-day range Fibonacci with buy stop at the high and sell stop at the low, stop 0.9 / 0.1, target 1.25 / -0.25, one cancels the other, cancel at 12:00",
+ "strategies": [
+  {
+   "long_entry": "Buy stop at the 1 level (price breaking above the previous day's high); stop at 0.9; take profit at 1.25",
+   "short_entry": "Sell stop at the 0 level (previous day's low); stop at 0.1; take profit at -0.25",
+   "confirmation": "None; stop orders placed at the daily open",
+   "stop": "Buy: 0.9 level. Sell: 0.1 level",
+   "target": "Buy: 1.25 level. Sell: -0.25 level",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Orders placed at the 6:00 p.m. gold daily open; cancelled at 12:00 p.m. next day",
+   "market_conditions": "not stated",
+   "avoid": "Skip the day when the new daily candle already opens beyond Friday's range so the orders could not be placed in time",
+   "reentry": "One cancels the other when one triggers; nothing more until the next daily open",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Creator reports about 42% win rate and about 22% gain on a 100-trade backtest at 0.5% risk",
+   "name": "Gold daily open: stop orders at the previous day's high and low, stop 10% of the range back, target 25% beyond, cancelled at 12:00 next day",
+   "category": "breakout",
+   "timeframes": [
+    "1d",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci",
+     "settings": "drawn high to low on the previous day with levels 0, 0.1, 0.9, 1, -0.25, 1.25"
+    }
+   ],
+   "summary": "When the new daily candle opens at 6:00 p.m. draw the Fibonacci over the previous day from high to low. Place a buy stop at the 1 level (previous high) with stop at 0.9 and target at 1.25, and a sell stop at the 0 level (previous low) with stop at 0.1 and target at -0.25. When one fills cancel the other; cancel both at 12:00 p.m. next day if neither fired.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Daily open",
+     "tag": "E",
+     "text": "Wait for the new daily candle, which opens at 6:00 p.m. on gold",
+     "quote": "what we're waiting for on the daily time frame is until the new daily candle opens at 6:00 p.m. on gold.",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "setup",
+     "label": "Fib range",
+     "tag": "E",
+     "text": "Once the new daily candle opens, measure the previous day with the Fibonacci tool",
+     "quote": "Once the new daily candle opens, we are going to grab our Fibonacci tool, and we are going to measure out the previous day.",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "setup",
+     "label": "Levels",
+     "tag": "E",
+     "text": "Fibonacci levels used: 0, 0.1, 0.9, 1, -0.25 and 1.25",
+     "quote": "We have our zero. We need a point one. We need a minus 0.25. We need a point nine, and we need a",
+     "t": "00:01:30"
+    },
+    {
+     "kind": "setup",
+     "label": "Direction",
+     "tag": "I",
+     "text": "The buy stop is the previous day's high and the sell stop is its low",
+     "quote": "We're essentially buying if price breaks above the previous day's high and",
+     "t": "00:03:36"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy stop",
+     "tag": "E",
+     "text": "Buy stop at the 1 level, take profit 1.25, stop loss 0.9",
+     "quote": "we're going to place a buy stop at the one, take profit at the 1.25, stop loss at the 0.9.",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell stop",
+     "tag": "E",
+     "text": "Sell stop at the 0 level, stop loss 0.1, take profit -0.25",
+     "quote": "Then we're going to place a sell stop at the zero, stop loss at the 0.1, take profit at the -0.25.",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "management",
+     "label": "OCO",
+     "tag": "E",
+     "text": "When one order triggers, cancel the other",
+     "quote": "Once one of these orders triggers, we immediately cancel the other one.",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "session",
+     "label": "12:00 cutoff",
+     "tag": "E",
+     "text": "If neither order has triggered by 12:00 p.m. the next day cancel both",
+     "quote": "If neither order has been triggered by 12:00 p.m. the next day, we cancel both",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "filter",
+     "label": "Gap skip",
+     "tag": "E",
+     "text": "If the day opens already beyond the prior range and orders cannot be placed in time, skip the day",
+     "quote": "If that happens, I just go ahead and skip the day.",
+     "t": "00:07:10"
+    },
+    {
+     "kind": "timeframe",
+     "label": "15m",
+     "tag": "E",
+     "text": "Orders placed from the 15-minute chart",
+     "quote": "We're going to drop down onto a lower time frame, let's say the 15-minute, and we're going to place two stop-limit orders",
+     "t": "00:03:36"
+    }
+   ],
+   "gaps": [
+    "Orientation of the Fibonacci numbers is implied: 1 = previous high and 0 = previous low (buy stop at 1, stop 0.9)",
+    "Timezone of the 6:00 p.m. open and 12:00 p.m. cutoff (New York gold daily rollover implied, not stated)",
+    "Exact rule for the skip: how far past the previous range the open must be",
+    "Whether an open position is held past 12:00 p.m. (only the pending orders are cancelled) and until when",
+    "Slippage or spread on stop orders; whether stop-limit means a limit price",
+    "Range filter: no minimum or maximum previous-day range"
+   ],
+   "similar_existing": [
+    "XB-03"
+   ],
+   "similar_note": "Same rules as XB-03 (previous day's high / low stop orders at the new day's start, one cancels the other, stop 10% and target 25% of the previous day's range); this video adds the 12:00 p.m. cancel and the gap-skip."
+  }
+ ]
+}

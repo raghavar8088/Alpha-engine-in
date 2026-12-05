@@ -1,0 +1,32 @@
+{
+ "video":"oxZj1kSye-g","channel":"LuxAlgo","title":"I Backtested This Viral Trading Strategy","language":"en",
+ "verdict":"complete",
+ "why":"The quoted 4-hour manipulation-engulf strategy states a sweep-and-engulf entry, a stop at the low (high) of the manipulation, and a 1 to 2 target; the host then backtests it on XAUUSD 4h. Same-direction and EMA 200 are optional filters the host tests, not part of the original rule.",
+ "gave":"4-hour candle sweeps the previous candle's low (high) and closes engulfing it; stop at that low (high); 1:2; backtested on XAUUSD 4h",
+ "strategies":[{
+  "name":"Gold 4-hour sweep-and-engulf (manipulation) candle, stop at the sweep extreme, 1:2",
+  "category":"smc","timeframes":["4h"],
+  "indicators":[{"name":"EMA","settings":"200, optional trend filter tested by the host"},{"name":"ATR","settings":"14, only for the host's ATR stop variant"}],
+  "summary":"On the 4-hour chart a candle sweeps below (above) the previous candle and closes back up (down) engulfing it. Trade in the engulfing direction into the next candle with the stop at the sweep extreme and a 1 to 2 target.",
+  "long_entry":"4-hour candle opens, trades below the previous candle's low, closes higher engulfing the previous candle; trade into the next candle",
+  "short_entry":"mirror: new high above the previous 4-hour candle, closes lower engulfing the previous candle",
+  "confirmation":"none in the original; host tests 'same direction' (previous candle same direction) and EMA 200 trend filter as options",
+  "stop":"below the manipulation low (above the high for shorts); host also offers an ATR stop (14 length, multiplier) as an alternative",
+  "target":"1 to 2 risk to reward","rr":"1:2","trailing":"not stated","breakeven":"not stated","sizing":"not stated",
+  "session":"not stated","market_conditions":"4-hour timeframe stated as best; host found lower timeframes worse","avoid":"not stated",
+  "reentry":"host's indicator prints no new signal until the previous trade hits target or stop","max_trades":"one trade at a time in the host's backtest",
+  "risk_rules":"not stated",
+  "claims":"Host backtest on XAUUSD 4h of the candle high/low stop, 2R version: about 46% win rate, 1600 max drawdown, about 5-6K net on 10 lots; says gold was by far the best market",
+  "rules":[
+   {"kind":"setup","label":"Sweep engulf","tag":"E","text":"A new 4-hour candle sweeps below the previous candle's low but closes higher, engulfing the previous candle (long)","quote":"a new candle would open, come lower, sweeping below the previous candle, but closing higher, engulfing the previous candle","t":"00:00:02"},
+   {"kind":"setup","label":"Short mirror","tag":"E","text":"Mirror for shorts: a new high above the previous 4-hour candle, closing lower and engulfing the previous candle","quote":"manipulation above the previous 4hour candle, creating a new high with a candle that closes lower engulfing the previous candle","t":"00:00:42"},
+   {"kind":"timeframe","label":"4-hour","tag":"E","text":"The 4-hour chart is the best timeframe","quote":"The best place to find this is on a 4hour time frame because once you spot that manipulation","t":"00:00:42"},
+   {"kind":"entry","label":"Next candle","tag":"E","text":"After the signal candle closes, trade into the next candle","quote":"if you get a signal, you trade into the next candle","t":"00:05:45"},
+   {"kind":"stop","label":"Sweep extreme","tag":"E","text":"Stop below the manipulation low (above the high for shorts)","quote":"place a trade with a stop loss below the manipulation low","t":"00:00:02"},
+   {"kind":"target","label":"1 to 2","tag":"E","text":"Target 1 to 2 risk to reward","quote":"you can enter with a stop loss at the low targeting a 1 to two","t":"00:00:42"},
+   {"kind":"filter","label":"EMA 200 option","tag":"E","text":"Optional trend filter: EMA 200 side, host's own addition","quote":"add a trend filter by just using the 200 EMA or an EMA","t":"00:06:27"}
+  ],
+  "gaps":["Entry price (next candle open vs. a limit) not stated beyond 'trade into the next candle'","Whether the previous candle must be same direction is left as a host option, no default for the original rule","EMA 200 filter is the host's addition, off by default","How far below the low (buffer) the stop sits","Session or news filters not stated"],
+  "similar_existing":["MH-02"],"similar_note":"loosely related sweep-reversal entries; this one is a pure 4-hour engulf with stop at the sweep extreme and no 15m/1m refinement"
+ }]
+}

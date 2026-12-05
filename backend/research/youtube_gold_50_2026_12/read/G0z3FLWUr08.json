@@ -1,0 +1,23 @@
+{"video":"G0z3FLWUr08","channel":"TradeSmart AI","title":"I Optimized This Gold Breakout Strategy: +532% in 4 Years + FREE CODE!","language":"en",
+"verdict":"ambiguous",
+"why":"Three different optimized parameter sets (range hours, stop and target multiples, force-exit hours) are shown with no single default; the 'best' one needs the TDFI filter (formula not given), range hours and time zone are stated inconsistently, and the stop/target 'multiplier' definition is unclear. Demonstrated on gold (XAUUSD) on 1-hour and 30-minute charts.",
+"gave":"A long-only opening-range breakout on gold with optimized range windows, range-multiple stop/target and a forced exit time, in three variants.",
+"strategies":[{
+"name":"Gold long-only range breakout (1h/30m): range-multiple stop and target, force exit (three optimized sets)",
+"category":"breakout","timeframes":["1h","30m"],"indicators":[{"name":"TDFI","settings":"look back 5, filter height -0.05 (set 1 only; formula not given)"}],
+"summary":"A time window's high and low is the range. Price breaking above it enters long; the stop and target are multiples of the range height and a force exit closes the trade at a set hour. Three parameter sets are given.",
+"long_entry":"price goes above the range high (set 1 only when TDFI is green)","short_entry":"long only","confirmation":"set 1: TDFI above -0.05",
+"stop":"set 1: 3.8 range multiples; set 2: 1x range distance; set 3: 1.1 multiples","target":"set 1: 3.3 multiples; set 2: 7.5; set 3: 3.8","rr":"not stated","trailing":"not stated","breakeven":"not stated","sizing":"70K USD on a 10K account (set 1)","session":"range 11-13 / 9-10 / 6:30-13:30 New York time (as stated)","market_conditions":"not stated","avoid":"not stated","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated",
+"claims":"set 1: +532% over 4 years, 17.5% max drawdown, 53% wins, PF 1.555 (backtest claims)",
+"rules":[
+{"kind":"setup","label":"Range set 1","tag":"E","text":"Set 1 range is the 11:00 to 13:00 window on the 1-hour chart.","quote":"the range start R is 11 and the range end R is 13","t":"00:02:50"},
+{"kind":"entry","label":"Break above","tag":"E","text":"Enter long as soon as price breaks above the range.","quote":"Whenever the price goes above this range, we immediately enter into a long position.","t":"00:03:31"},
+{"kind":"filter","label":"TDFI","tag":"E","text":"Set 1 uses the TDFI with look back 5 and filter height -0.05.","quote":"Set it look back to five and its filter height to negative0.05","t":"00:02:10"},
+{"kind":"stop","label":"Stop set 1","tag":"E","text":"Set 1 stop is a 3.8 multiplier of the range distance.","quote":"And for the stop loss, we are going to use a 3.8 multiplier.","t":"00:04:11"},
+{"kind":"target","label":"Target set 1","tag":"E","text":"Set 1 take profit is a 3.3 multiple.","quote":"Now for take profit we are going to use 3.3","t":"00:04:11"},
+{"kind":"exit","label":"Force exit","tag":"E","text":"Set 1 exits at the next candle's open after the 10 p.m. candle closes.","quote":"when the 10 p.m. candle closes, we exit at the open of the next candle","t":"00:04:52"},
+{"kind":"stop","label":"Stop set 2","tag":"E","text":"Set 2 (1-hour, range 9 to 10, no TDFI) stop 1x range, target 7.5x range.","quote":"The stop is now a one times range distance stop loss and a 7.5 times distance takeprofit.","t":"00:09:07"},
+{"kind":"setup","label":"Range set 3","tag":"E","text":"Set 3 (30-minute) range runs 6:30 to 13:30.","quote":"For this one, the range start is 6:30 a.m. and the range end is 1:30 p.m.","t":"00:11:20"},
+{"kind":"stop","label":"Stop set 3","tag":"E","text":"Set 3 stop multiplier 1.1, target 3.8.","quote":"The stop-loss multiplier distance is 1.1 and the take-profit distance is 3.8.","t":"00:11:20"}],
+"gaps":["no default among the three sets","TDFI formula not given","exact meaning of the range multiplier for stop and target (measured from which edge)","range hours and time zone inconsistent (New York vs exchange time, 11-13 vs candles 11 and 12)","set 2 and 3 force-exit hours spoken loosely (9 p.m., 9:30)","what happens with repeated breaks the same day"],
+"similar_existing":["FXP-01"],"similar_note":"range breakout like FXP-01 but long only with range-multiple stop/target and a forced exit"}]}

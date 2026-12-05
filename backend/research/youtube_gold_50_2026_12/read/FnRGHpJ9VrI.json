@@ -1,0 +1,136 @@
+{
+ "video": "FnRGHpJ9VrI",
+ "channel": "pipwhiz",
+ "title": "The Only Strategy You Need to Trade Gold - 1H Chart Only",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD) 1-hour. Entry, stop and 1:2 target are spoken, but the candle-quality filter (not too big / too small / no wick) and support/resistance avoidance are judgement calls with no numbers, and entry timing has two alternatives.",
+ "gave": "A 1-hour previous-candle direction trade with a stop beyond that candle (50-60% when large) and a 1:2 target",
+ "strategies": [
+  {
+   "long_entry": "Previous hourly candle bullish, then buy when the new hourly candle opens (or after it flips bullish).",
+   "short_entry": "Previous hourly candle bearish, then sell when the new hourly candle opens (or after it flips bearish).",
+   "confirmation": "Candle of good size, not too big, not too small, no top wick for buys / no bottom wick for sells; not pushing into a marked support or resistance.",
+   "stop": "Beyond the previous hourly candle; if over about 20 (pips) use about 50-60% of the previous candle.",
+   "target": "1:2",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "optional at 1.5, not used by the speaker",
+   "sizing": "not stated",
+   "session": "London start 6:00 a.m. onward in his examples; stops after the Asian session begins",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "after two winners (2%) he stops for the day",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 1-hour previous-candle direction: buy (sell) at the next hour's open after a good bullish (bearish) candle, stop beyond that candle, 1:2",
+   "category": "price_action",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [],
+   "summary": "After each closed hourly candle of acceptable size and without a wick against the trade, trade its direction at the next hourly open. Stop beyond the previous candle (or 50-60% of it when large), target 1:2. Skip trades into clear support or resistance.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "After a bullish hourly close buy at the open of the next hourly candle.",
+     "quote": "if we get a bullish candle, I'll be looking to buy when the new hourly candle opens",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "After a bearish hourly close sell at the next open.",
+     "quote": "If we get a bearish candle, I will be looking to sell when the new hourly candle opens.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "filter",
+     "label": "Wick",
+     "tag": "E",
+     "text": "No top wick against a buy, no bottom wick against a sell.",
+     "quote": "if I'm looking to buy, I don't want to see a top wick rejection on the candle.",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "filter",
+     "label": "Too big",
+     "tag": "E",
+     "text": "Skip candles that are overextended.",
+     "quote": "we don't want to be trading after candles that are too big because in my opinion, they are overextended.",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "filter",
+     "label": "Too small",
+     "tag": "E",
+     "text": "Skip small candles.",
+     "quote": "if we have a candle close like this, this for me is just too small.",
+     "t": "00:03:33"
+    },
+    {
+     "kind": "filter",
+     "label": "Levels",
+     "tag": "E",
+     "text": "Do not trade into a clear support/resistance area.",
+     "quote": "I wouldn't be looking to take a sell if we come down into this level and I wouldn't be looking to take a buy if we push up into this level.",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop beyond the previous hourly candle.",
+     "quote": "we are looking to go either above the previous hourly candle, depending on the size of the stop loss.",
+     "t": "00:06:33"
+    },
+    {
+     "kind": "stop",
+     "label": "Large candle",
+     "tag": "E",
+     "text": "If the stop gets over about 20, use 50-60% of the previous candle.",
+     "quote": "if we start to go over 20, I probably would go around 50 to 60% of the previous hourly candle.",
+     "t": "00:10:52"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1:2.",
+     "quote": "I'm going to go for a 1:2 target. You might want to go break even at 1.5.",
+     "t": "00:09:22"
+    },
+    {
+     "kind": "entry",
+     "label": "Early entry",
+     "tag": "E",
+     "text": "Entry may be instant at the open or after the candle flips toward the trade (his choice).",
+     "quote": "we can either enter the trade instantly. So, as soon as that candle opens, we can take a sell.",
+     "t": "00:07:18"
+    },
+    {
+     "kind": "risk",
+     "label": "Day limit",
+     "tag": "E",
+     "text": "Stops after two winners for the day.",
+     "quote": "if you're risking 1%, you take 2% out of the markets for the day and you walk away.",
+     "t": "00:08:41"
+    }
+   ],
+   "gaps": [
+    "Candle 'too big' and 'too small' are never given in pips, ATR or % of range",
+    "How large a wick counts as a rejection is not defined",
+    "Support/resistance levels are judged by eye; he says taking a trade into a level is up to your discretion",
+    "Stop is 'above the previous candle' vs 50-60% of it only 'if over 20' (unit not stated; body versus wick also optional)",
+    "Entry at open vs wait for the wick flip is left to the trader",
+    "Break-even optional"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match on the desk; nearest idea is VAS-02 / MA-02 (hourly candle direction) but those use different triggers."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+"video":"EpmNNATDxyg","channel":"Faiz SMC","title":"GOLD 1 Minute Trading Strategy That Actually Works..","language":"en",
+"verdict":"complete",
+"why":"Demonstrated on gold (XAUUSD) only; levels marked on the 15-minute chart, entries on the 1-minute chart, session 8 PM New York. Entry (sweep, market structure shift with a fair value gap, entry from the gap or a breaker block), stop (beyond the breaker block) and a 1:3 target are spoken; the window after 8 PM and the stop for a gap entry are not.",
+"gave":"The Midas model: 15-minute high and low before the 8 PM New York open, 1-minute sweep, structure shift with a fair value gap, entry from the gap or breaker block, 1:3, break-even at 1:1.5",
+"strategies":[{
+"name":"Gold 1-minute Midas model: after 8 PM New York the 15-minute high/low before it is swept, a 1-minute structure shift leaves a fair value gap, entry in the gap (or breaker block), stop beyond, 1:3",
+"category":"smc","timeframes":["15m","1m"],
+"indicators":[{"name":"Fair value gap / breaker block","settings":"candle-defined"},{"name":"Fibonacci (optional 4-hour premium/discount filter)","settings":"0.5 of the 4-hour dealing range"}],
+"summary":"Mark the most recent 15-minute high and low before 8 PM New York. After 8 PM on the 1-minute chart wait for one of them to be swept, then a market structure shift (body close) that leaves a fair value gap below the shift level. Enter from the gap, or from a breaker block if price does not return to the gap, and aim for 1:3.",
+"long_entry":"Low swept after 8 PM, 1-minute structure shift up with a fair value gap formed before the shift; enter from that gap (or the breaker block).",
+"short_entry":"High swept after 8 PM, structure shift down with a fair value gap; enter from the gap or the breaker block.",
+"confirmation":"Fair value gap must be present and form before (below, for longs) the shift level; wait for a body close beyond the structure. Optional: trade only with the 4-hour order flow, longs below the 0.5 of the 4-hour range, shorts above it.",
+"stop":"Above (shorts) / below (longs) the breaker block; in the last example slightly above the fair value gap.",
+"target":"1:3 (alternative stated: the most recent high formed before the 8 PM open)",
+"rr":"1:3","trailing":"not stated","breakeven":"Break even at 1:1.5 (or 1:1 for the cautious); optional partial at 1:2",
+"sizing":"not stated","session":"After the 8 PM New York open (start of Asia); time zone set to New York UTC-4","market_conditions":"not stated",
+"avoid":"Setup loses probability if the draw on liquidity (the opposite recent low/high) is hit before the entry","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated",
+"claims":"Says it is very profitable for his members and 'one to three with ease'; no numbers.",
+"rules":[
+{"kind":"timeframe","label":"time zone","tag":"E","text":"Chart time zone is New York (UTC-4); all times are New York.","quote":"you have to set your time zone to New York UTC 4 okay this is very important","t":"00:00:46"},
+{"kind":"timeframe","label":"15m levels","tag":"E","text":"Use the 15-minute chart to find the levels before 8 PM.","quote":"go to the 15minute time frame right so let's just go to the 15 minute time frame here","t":"00:00:46"},
+{"kind":"setup","label":"mark high low","tag":"E","text":"Mark the most recent high and low formed before 8 PM New York.","quote":"Mark out the most recent low and the most recent high that formed before the 8:00 p.m. New York time","t":"00:01:27"},
+{"kind":"timeframe","label":"1m after 8pm","tag":"E","text":"After 8 PM drop to the 1-minute chart.","quote":"after 8:00 p.m. open you have to drop down to 1 minute time frame so right now","t":"00:01:27"},
+{"kind":"setup","label":"sweep","tag":"E","text":"Wait for price to sweep the marked low or high.","quote":"you have to wait for price to either sweep out the most recent low or the most recent high","t":"00:01:27"},
+{"kind":"entry","label":"structure shift gap","tag":"E","text":"After the sweep, a structure shift is valid only if it leaves a fair value gap (displacement).","quote":"a market structure shift with displacement is called a breaking structure where it has a fair value Gap","t":"00:02:08"},
+{"kind":"filter","label":"gap position","tag":"E","text":"The gap must form before the shift, below the shift level for longs, not above it.","quote":"the fair value Gap must form before the market structure shift it cannot form above the market structure shift","t":"00:02:08"},
+{"kind":"filter","label":"body close","tag":"E","text":"The structure shift needs a body close beyond the level.","quote":"want to wait for a body closure this is very important so we have a body closure right there","t":"00:12:45"},
+{"kind":"entry","label":"enter from gap","tag":"E","text":"Take the entry from the fair value gap.","quote":"take your entry from that fair value Gap right and basically you can Target the most recent high that formed before the 800m open","t":"00:02:52"},
+{"kind":"entry","label":"breaker block","tag":"E","text":"If price does not return into the gap, enter from a breaker block instead.","quote":"use a breaker block uh if you don't want to miss out on an entry cuz it's going to happen","t":"00:04:58"},
+{"kind":"stop","label":"stop breaker","tag":"E","text":"Stop beyond the breaker block, target 1:3.","quote":"I'm going to put my stop above the breaker block and we can go for one to three as simple as that","t":"00:09:11"},
+{"kind":"target","label":"1:3","tag":"E","text":"Target 1:3 (or the most recent high before the 8 PM open).","quote":"or what I do is I go for one to three for this strategy because when you get this setup right you will get one to three with ease","t":"00:02:52"},
+{"kind":"management","label":"break even","tag":"E","text":"Move to break even at 1:1.5; partial at 1:2.","quote":"you got to go break even at 1 to 1.5 and you you can take a partial at 1 to two to secure in some profits","t":"00:11:19"},
+{"kind":"filter","label":"4h premium discount","tag":"E","text":"Optional win-rate filter: with the 4-hour order flow up and price below 0.5 of its range, look for longs after a low sweep.","quote":"okay are we below the 50% if we are then we can look for Longs so we would look for a sweep of the low here","t":"00:03:34"}
+],
+"gaps":["How long after 8 PM a sweep still counts (no window end stated)","Stop for a fair-value-gap entry is only shown in an example (slightly beyond the gap), not stated as a rule","Exact breaker block definition on the 1-minute chart and which gap/breaker to use when several exist","How the 4-hour order flow is judged (optional filter)","Standard deviation projection tips (-2, -2.5, -4) are optional and not defined further","Whether partial size and break-even are mandatory"],
+"similar_existing":["FZ-01","XS-13","XS-10","XM-04"],"similar_note":"Same model and levels as FZ-01 (Faiz SMC, 8 PM New York, 15-minute levels, 1-minute shift). XS-09/XS-10/XS-13 use session / 5-minute swing levels instead; XM-04 uses the pre-Asian 4-hour high/low."
+}]}

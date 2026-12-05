@@ -1,0 +1,44 @@
+{
+  "video": "GmbGLZk9eDY", "channel": "The Secret Mindset", "title": "I Hated Bollinger Bands Until I Learned This One Strategy", "language": "en",
+  "verdict": "incomplete",
+  "why": "Triple Bollinger (200, 1/2/3 SD) trend zones with a pullback bounce off a band that coincides with a support/resistance level; targets are the next bands, but the main trade never states a stop, and the 'confluence' / optional rejection candle is left to judgement. The divergence trade gives a stop above the third band but relies on a trendline break and several targets.",
+  "gave": "a triple Bollinger (200; 1, 2, 3 SD) trend-strength map, band-to-band targets and a divergence fade",
+  "strategies": [
+    {
+      "name": "Triple Bollinger 200 (1/2/3 SD): pullback bounce at a band meeting a level, next bands as targets",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Bollinger Bands", "settings": "period 200, SD 1, 2 and 3, close"}, {"name": "MACD histogram", "settings": "divergence only, settings not stated"}],
+      "summary": "The three bands around a 200-period middle line grade the trend. In the strong zone (between the first and second band) a pullback to a band that lines up with a former support/resistance level is traded as a bounce, aiming for the next bands.",
+      "long_entry": "Price above the middle band, a recent support/resistance level aligns with one of the standard-deviation bands: trade the bounce, right after the touch or after a rejection signal (engulfing or pin bar).",
+      "short_entry": "Mirror below the middle band.",
+      "confirmation": "Optional: engulfing candle or pin bar; optional Heikin Ashi big-body candles.",
+      "stop": "not stated for the trend trade; for the divergence trade, above the third band.",
+      "target": "First target the second band, next the third band; take partial profits at each band. Divergence trade: second band, first band, middle band.",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Strong trend zone between the first and second band; avoid buying outside the third band.",
+      "avoid": "Avoid buying when price is outside the bands (overextended).",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "not stated",
+      "rules": [
+        {"kind": "setup", "label": "Three bands", "tag": "E", "text": "Three Bollinger Bands, period 200, SD 1, 2 and 3.", "quote": "First Bollinger Band indicator will have a period of 200 and a standard deviation of 1.", "t": "00:00:41"},
+        {"kind": "filter", "label": "Strong trend zone", "tag": "E", "text": "Strong uptrend when price is between the first and second band above the middle.", "quote": "When price is located between the first band and the second Bollinger band, we have a strong uptrend.", "t": "00:02:05"},
+        {"kind": "entry", "label": "Confluence bounce", "tag": "E", "text": "In an uptrend, a recent level aligning with one of the bands is traded as a bounce.", "quote": "you find a confluence between a recent support or resistance level and one of the standard", "t": "00:04:55"},
+        {"kind": "entry", "label": "Touch or rejection", "tag": "E", "text": "Enter right after the band touch or wait for a rejection candle (engulfing or pin bar); left to the trader.", "quote": "You can enter right after the price touches the band, or you can wait for a rejection signal, maybe an engulfing candle or a pin bar.", "t": "00:07:41"},
+        {"kind": "target", "label": "Next bands", "tag": "E", "text": "First target the second band, then the third band.", "quote": "The first take profit is at the second band.", "t": "00:06:20"},
+        {"kind": "management", "label": "Partials", "tag": "E", "text": "Take partial profit at each band.", "quote": "Always take a part of your profit at these levels, so you don't give it back", "t": "00:07:00"},
+        {"kind": "stop", "label": "Divergence stop", "tag": "E", "text": "For the divergence fade only: stop above the third band, entry near the second after a trendline break.", "quote": "You want to enter after a trendline breakout, somewhere around the second Bollinger band, with a stop loss above the third band.", "t": "00:13:20"}
+      ],
+      "gaps": [
+        "No stop is stated for the trend-continuation bounce trade",
+        "What counts as 'confluence' or a level is a judgement; no timeframe is stated",
+        "Whether to enter on touch or on a rejection candle is left open",
+        "No risk-reward, trailing or break-even rule",
+        "Divergence trade: trendline break, MACD settings and which of three targets are not fixed"
+      ],
+      "similar_existing": ["not stated"],
+      "similar_note": "no existing gold book uses a triple Bollinger 200 band ladder; TL-02 uses Bollinger mean reversion with different settings"
+    }
+  ]
+}

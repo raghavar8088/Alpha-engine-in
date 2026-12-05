@@ -1,0 +1,113 @@
+{
+ "video": "faQo6ctk3e4",
+ "channel": "The Brain Titans",
+ "title": "Hammer Candle Strategy : The Only Guide You Need (95% Traders Get This Wrong)",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Long-only hammer plan with a confirmation break, stop under the wick and 1:2 target, but the trigger depends on an undefined 'strong support area / demand zone / moving average' and the target is offered as the nearest swing high, at least 1:2, or a trailing stop with no default.",
+ "gave": "A bullish hammer (wick at least twice the body) at support, entry when the next bullish candle breaks the hammer's high, stop just under the wick, target nearest swing high or at least 1:2, optional trail",
+ "strategies": [
+  {
+   "name": "Hammer at support, next candle breaks the hammer high, stop under the wick, nearest swing high or 1:2 (long only)",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "A hammer (small body, lower wick at least twice the body) forms after a down move at a support area, demand zone or moving average. Long when the next bullish candle breaks the hammer's high; stop under the hammer's low.",
+   "long_entry": "Next bullish candle breaks the high of the hammer",
+   "short_entry": "not stated",
+   "confirmation": "Next candle must be bullish and break the hammer's high",
+   "stop": "A little below the hammer's lower wick; below a support level if one sits just under the wick",
+   "target": "Nearest swing high as first target, at least 1:2 risk to reward",
+   "rr": "at least 1:2",
+   "trailing": "Optional dynamic trailing stop moved up until hit",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "After a short-term down move at a key level (support, demand zone, moving average); also pullbacks in an uptrend",
+   "avoid": "Hammer alone with no key level; entering before the confirmation candle; strong bearish momentum before a swing high is broken",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Hammer",
+     "tag": "E",
+     "text": "Hammer needs a lower wick at least twice the body.",
+     "quote": "yaanee ki loar vik kaindal bodee se kam se kam do gunee yaa usase jyaadaa lanbee honee chaahie",
+     "t": "00:00:45"
+    },
+    {
+     "kind": "filter",
+     "label": "Key level",
+     "tag": "E",
+     "text": "Hammer counts only at a strong support level.",
+     "quote": "kaindal kisee straang saport leval ke paas ban rahee hai, tabhee yah ek rilaayabal signal hotaa hai",
+     "t": "00:04:12"
+    },
+    {
+     "kind": "entry",
+     "label": "Confirm break",
+     "tag": "E",
+     "text": "Long only after the next bullish candle breaks the hammer's high.",
+     "quote": "agar nekst kaindal ek bulish kaindal banatee hai aur haimar kaindal ke haaee ko brek karatee hai tabhee yah ek kanpharmd bulish signal banataa hai",
+     "t": "00:04:12"
+    },
+    {
+     "kind": "stop",
+     "label": "Under wick",
+     "tag": "E",
+     "text": "Stop a little below the hammer's lowest point.",
+     "quote": "haimar kaindal ke loar vik yaanee sabase neeche ke point se thoraa neeche aap apanaa stop los lagaakar long tred",
+     "t": "00:06:57"
+    },
+    {
+     "kind": "stop",
+     "label": "Under support",
+     "tag": "E",
+     "text": "If a support level sits just below the wick, put the stop under that area.",
+     "quote": "to aapako apanaa stop los is saport eriyaa ke neeche rakhanaa chaahie jisase stop los hanting se aap apane stop los ko bachaa sakenge",
+     "t": "00:07:37"
+    },
+    {
+     "kind": "target",
+     "label": "Swing high",
+     "tag": "E",
+     "text": "Nearest swing high is the first target.",
+     "quote": "aap sabase najadeekee sving haaee ko apanaa pahalaa taaraget maan sakate hain",
+     "t": "00:07:37"
+    },
+    {
+     "kind": "target",
+     "label": "Min 1:2",
+     "tag": "E",
+     "text": "Target must give at least 1:2.",
+     "quote": "aapakaa taaraget kam se kam 1:2 ke risk too rivord reshyo ko pholo karane vaalaa honaa chaahie",
+     "t": "00:07:37"
+    },
+    {
+     "kind": "management",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Optionally trail the stop upward until it is hit.",
+     "quote": "stop los ko oopar kee taraph trel karate hue jab tak treling stop los hit naheen hotaa tab tak",
+     "t": "00:07:37"
+    }
+   ],
+   "gaps": [
+    "Timeframe never stated",
+    "What counts as a strong support area / demand zone is not defined",
+    "No default between swing-high target, 1:2, and trailing",
+    "Trailing method not defined",
+    "Short side (shooting star) not taught",
+    "Number of candles in the prior down move not defined",
+    "Market not shown in transcript; generic"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close existing book"
+  }
+ ]
+}

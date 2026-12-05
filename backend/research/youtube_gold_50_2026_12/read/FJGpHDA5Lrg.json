@@ -1,0 +1,31 @@
+{
+  "video": "FJGpHDA5Lrg", "channel": "Inter Equity Trading", "title": "The ONLY Strategy You Need to Trade GOLD (2026)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "A liquidity/bias-driven gold short: entry above a taken high, stop above that high, targets lows or a higher-timeframe level. The bias, 'liquidity block' and trapped-seller judgement are never defined objectively and the target is offered as two options with no default.",
+  "gave": "A discretionary 5-minute short on gold after a high is taken with the stop above the high, stop rolled lower, targets the lows below",
+  "strategies": [
+    {
+      "name": "Bearish bias, sell above a taken high, stop above the high, target the lows",
+      "category": "smc",
+      "timeframes": ["1h", "15m", "5m"],
+      "indicators": [],
+      "summary": "Build a bearish bias from the 1-hour liquidity. On the 5-minute chart sell once a high is taken and sellers are trapped; stop above that high, roll the stop as lows are taken, target the lows below or a higher-timeframe level.",
+      "long_entry": "not stated", "short_entry": "Sell right above the high once it is taken and sellers are trapped",
+      "confirmation": "high taken (blue line at the high) after buyer liquidity builds at the lows",
+      "stop": "Above the high", "target": "The lows to the downside, or optionally the higher-time-frame target on the left",
+      "rr": "not stated", "trailing": "Roll the stop when a low is taken out (160 pips risk cut to 40)", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "Bearish bias after a big sell-off", "avoid": "Selling at retail break-of-structure pullback areas",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "13,000 dollars in a single trade",
+      "rules": [
+        {"kind": "setup", "label": "Bias first", "tag": "E", "text": "Direction/bias from higher-time-frame liquidity is the hard part, entry is easy", "quote": "building that bias, that logic, that reasoning, identifying all the liquidity on the higher time frame. That's the difficult part.", "t": "00:08:48"},
+        {"kind": "entry", "label": "Sell above high", "tag": "E", "text": "Sell right above the taken high once sellers are trapped", "quote": "Sell is going to be above the high. Once sellers are trapped, we're going to enter the market.", "t": "00:08:48"},
+        {"kind": "stop", "label": "Above high", "tag": "E", "text": "Stop loss above the high", "quote": "Stop loss again always above the high. I want you guys to understand that.", "t": "00:07:23"},
+        {"kind": "target", "label": "Lows", "tag": "E", "text": "Target the lows below, or optionally the higher-time-frame target", "quote": "We have these lows to the downside as being one target and then of course you have the option of holding to the higher time frame target", "t": "00:08:06"},
+        {"kind": "management", "label": "Roll stop", "tag": "E", "text": "Roll the stop once a low is taken out", "quote": "As soon as this low gets taken out, you have every reason to roll", "t": "00:08:48"}
+      ],
+      "gaps": ["Bias is discretionary", "What counts as a liquidity block / trapped sellers is undefined", "Target is lows or higher-time-frame level with no default", "Stop buffer not stated", "Rolled-stop placement rule not stated", "Timeframe of entry only shown as 5 minutes"],
+      "similar_existing": ["BG-01"], "similar_note": "Related to liquidity-sweep concepts; no fixed rules"
+    }
+  ]
+}

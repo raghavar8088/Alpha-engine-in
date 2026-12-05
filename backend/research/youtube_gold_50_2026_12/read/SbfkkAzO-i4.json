@@ -1,0 +1,165 @@
+{
+ "video": "SbfkkAzO-i4",
+ "channel": "ForexMindsHub",
+ "title": "The Ultimate Gold Scalping Strategy for London & NY Sessions!",
+ "language": "ar",
+ "verdict": "complete",
+ "why": "Demonstrated on gold (XAU/USD) on the 2-minute chart (stated). Hours stated: the first two and a half hours of the London session and the first two and a half to three hours of the New York session, waiting 10-15 minutes after the New York open (speaker's examples are in Central time: London about 2:00, New York 7:00). Entry (candle close beyond EMA 21 after a pullback between EMA 21 and 50, RSI 14 beyond 50), stop (a few points beyond the candle) and exit (1.5x risk) are all spoken.",
+ "gave": "A 2-minute EMA 21 / EMA 50 pullback scalp with RSI 14 on the 50 side, stop a few points beyond the signal candle, 1.5R target, break-even at 1R, in the first 2.5 hours of London and 2.5-3 hours of New York.",
+ "strategies": [
+  {
+   "name": "Gold 2-minute EMA 21/50 pullback: close back beyond the EMA 21 with RSI (14) beyond 50, stop a few points past the candle, 1.5R, London and New York opening hours",
+   "verdict": "complete",
+   "category": "scalping",
+   "timeframes": [
+    "2m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "21 and 50, close"
+    },
+    {
+     "name": "RSI",
+     "settings": "14"
+    }
+   ],
+   "summary": "In an uptrend (EMA 21 above EMA 50) wait for price to pull back between the two EMAs, then enter when a candle closes back above the EMA 21 while RSI is above 50. Sells are the mirror. The stop sits a few points beyond the signal candle and the target is 1.5 times the risk.",
+   "long_entry": "EMA 21 above EMA 50; price pulls back between the two EMAs; enter at the close of a candle that closes above the EMA 21 with RSI above 50.",
+   "short_entry": "EMA 21 below EMA 50; pullback between the EMAs; enter at the close of a candle that closes below the EMA 21 with RSI below 50.",
+   "confirmation": "RSI 14 on the side of 50; momentum candle, not one with wicks on both ends.",
+   "stop": "A few points below (above for sells) the signal candle.",
+   "target": "1.5 times the risk (at least 1:1.5).",
+   "rr": "at least 1:1.5",
+   "trailing": "not stated",
+   "breakeven": "Move the stop to break-even when price is 1R in profit.",
+   "sizing": "Risk 1-2% of capital per trade",
+   "session": "First 2.5 hours of the London session and the first 2.5-3 hours of the New York session; wait 10-15 minutes after the New York open",
+   "market_conditions": "Needs a clear angle between the EMAs",
+   "avoid": "Do not trade when the moving averages are flat; avoid candles with wicks on both ends; check major support / resistance and round numbers first.",
+   "reentry": "Add to a winning position after another valid pullback to the EMAs",
+   "max_trades": "not stated",
+   "risk_rules": "Never more than 1-2% per trade",
+   "claims": "Shows five and six February examples, nearly all reaching 1.5x; no statistics.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "2-minute",
+     "tag": "E",
+     "text": "Use the 2-minute (M2) chart of gold.",
+     "quote": "سأستخدم الإطار الزمني M2 كما ترون هنا هذا",
+     "t": "00:00:00"
+    },
+    {
+     "kind": "setup",
+     "label": "Indicators",
+     "tag": "E",
+     "text": "Only three indicators: EMA 21, EMA 50 and RSI 14.",
+     "quote": "سأستخدم فقط ثلاثة مؤشرات EMA 21 هذا هو Ema 21 EMA 50",
+     "t": "00:00:41"
+    },
+    {
+     "kind": "session",
+     "label": "Hours",
+     "tag": "E",
+     "text": "Trade the first two and a half hours of London and the first two and a half to three hours of New York.",
+     "quote": "14 كما ترون هنا RSI 14 لذا بما أن هذه الإستراتيجية تعتمد على الزخم و التقلب، لذلك هذا هو ما سأستخدمه مثل أول ساعتين ونصف من جلسة لندن وأيضًا",
+     "t": "00:01:00"
+    },
+    {
+     "kind": "session",
+     "label": "NY wait",
+     "tag": "E",
+     "text": "Give the session 10-15 minutes to settle before trading the New York open.",
+     "quote": "يرجى التأكد دائمًا من إعطائك 10 15 دقيقة للجلسة أو السعر حتى يستقر لذلك لا أقوم بالتداول على الفور",
+     "t": "00:06:30"
+    },
+    {
+     "kind": "filter",
+     "label": "Short trend",
+     "tag": "E",
+     "text": "For sells EMA 21 must be below EMA 50.",
+     "quote": "EMA 21 يجب أن يكون أقل من EMA 50 كما ترون هنا EMA 21 أقل من EMA 50",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "Wait for a pullback between EMA 21 and EMA 50.",
+     "quote": "انتظر التراجع بين EMA 21 و EMA 50 لذلك نحن ننتظر التراجع",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Buy when a candle closes above the EMA 21 after the pullback and RSI is above 50.",
+     "quote": "انتظر حتى تغلق الشمعة فوق EMA 21، لذلك بعد التراجع نرى هذه الشمعة قد أغلقت فوق EMA 21 ويجب أن يكون مؤشر القوة النسبية أعلى من 50",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "Sell when a candle closes below the EMA 21 and RSI is below 50.",
+     "quote": "انتظر حتى تغلق الشمعة تحت EMA 21 حتى تتمكن من رؤية هذه الشمعة الهابطة مغلقة تحت EMA 21 ويجب أن يكون مؤشر القوة النسبية أقل من مستوى 50",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "filter",
+     "label": "Flat EMAs",
+     "tag": "E",
+     "text": "Do not trade when the moving averages are flat.",
+     "quote": "أقل من مستوى 50، لذا فهذه نصيحتنا الأولى لا تقم بالتداول عندما تكون المتوسطات المتحركة مسطحة",
+     "t": "00:02:27"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop and target",
+     "tag": "E",
+     "text": "Stop a few points beyond the signal candle; take profit at 1.5x the risk.",
+     "quote": "وسيكون وقف الخسارة الخاص بي بضع نقاط أسفل الشمعة وسيكون جني الربح الخاص بي 1.5x",
+     "t": "00:04:59"
+    },
+    {
+     "kind": "target",
+     "label": "Minimum RR",
+     "tag": "E",
+     "text": "Use at least 1 to 1.5 reward to risk.",
+     "quote": "لذا استخدم على الأقل 1 إلى 1.5 إلى نسبة مكافأة مخاطرة واحدة",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "Move the stop to break-even when the trade is 1R in profit.",
+     "quote": "تأكد من تحريك وقف الخسارة الخاص بك إلى نقطة التعادل عندما يكون السعر في الربح عند 1X",
+     "t": "00:04:59"
+    },
+    {
+     "kind": "risk",
+     "label": "1-2%",
+     "tag": "E",
+     "text": "Risk 1-2% of trading capital per trade.",
+     "quote": "بنسبة مخاطرة تتراوح بين 1 إلى 2٪ من رأس مال التداول",
+     "t": "00:02:54"
+    }
+   ],
+   "gaps": [
+    "'A few points' of stop buffer is not a number",
+    "Whether only the first pullback after an EMA cross counts is judgement; he prefers a clear pullback after trending candles, not entering right at a cross",
+    "Candle quality (pin bar, good momentum, avoid wicks both ends) is a judgement",
+    "'Flat' and 'good angle' for the EMAs are not quantified",
+    "Break-even and partial profit are optional ('you can')",
+    "Hours are given in Central time examples only; no fixed clock times",
+    "Adding to winners is mentioned without rules"
+   ],
+   "similar_existing": [
+    "XS-01"
+   ],
+   "similar_note": "Closest is XS-01 (1-minute EMA cross with RSI beyond 50 in London / New York) but this one is a 2-minute pullback between EMA 21 and 50 with a close back beyond the 21 and a fixed 1.5R"
+  }
+ ]
+}

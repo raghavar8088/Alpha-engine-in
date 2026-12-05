@@ -1,0 +1,51 @@
+{
+  "video": "RyTlRkMujuk", "channel": "The Moving Average", "title": "Best Candle Formation for 5 Minute Scalping", "language": "en",
+  "verdict": "complete",
+  "why": "Three-line-strike entry at the candle close with the trend, a 10-pip stop and a 20-pip target are all stated. The video is generic and demonstrated on forex pairs; it counts for gold as a generic method.",
+  "gave": "A 5-minute three-line strike with the market-structure trend, entry at the engulfing candle's close, 10 pip stop, 20 pip target, London 6-10 am window",
+  "strategies": [
+    {
+      "name": "5-minute three-line strike with the market-structure trend, in at the close, 10 pip stop, 20 pip target",
+      "category": "price_action",
+      "timeframes": ["5m"],
+      "indicators": [],
+      "summary": "In a trend defined by higher highs and higher lows (or lower lows and lower highs), a pullback of three candles against it followed by one engulfing candle back with the trend is entered at that candle's close. The stop is 10 pips and the target 20 pips; the engulfing candle should fit within 10 pips.",
+      "long_entry": "In an uptrend: three bearish candles then one bullish engulfing candle; enter at the close of the engulfing candle (three candles up one down in a downtrend for shorts)",
+      "short_entry": "In a downtrend: three bullish candles and one bearish engulfing candle; enter at the close of that candle",
+      "confirmation": "always wait for the close of the candle; trade only with the trend",
+      "stop": "10 pips (placed beyond the engulfing candle which should fit within 10 pips)",
+      "target": "20 pips",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "example: risk 1% for a 2% gain",
+      "session": "London session, 6 a.m. to 10 a.m. London time (London opens 9:00)",
+      "market_conditions": "trend defined by market structure; when structure breaks, look for the opposite trend",
+      "avoid": "three-line strikes against the trend; an engulfing candle too big to fit within 10 pips (11 pips skipped)",
+      "reentry": "take every qualifying three-line strike while the trend lasts",
+      "max_trades": "not stated",
+      "risk_rules": "1% risk for a 2% gain in the example",
+      "claims": "70 to 75 percent win rate in his market hours (claim, not a result)",
+      "rules": [
+        {"kind": "setup", "label": "Three-line strike", "tag": "E", "text": "Pattern is three candles one way followed by one big candle engulfing the other way (a retracement ending).", "quote": "three candles in one direction faking out the move and then one big candle engulfing down or up", "t": "00:00:41"},
+        {"kind": "filter", "label": "Trend only", "tag": "E", "text": "Only take strikes in the direction of the trend; ignore those against it.", "quote": "ignore three line strikes in the opposite direction of a trend you are only trading with the trend with this strategy", "t": "00:03:22"},
+        {"kind": "filter", "label": "Market structure", "tag": "E", "text": "The trend is up while price keeps making higher highs and higher lows; a break of that structure ends it and the opposite trend is looked for.", "quote": "it continued to make higher highs and higher lows once it got to here it broke market structure", "t": "00:02:02"},
+        {"kind": "entry", "label": "In at close", "tag": "E", "text": "Enter at the close of the engulfing candle, never earlier.", "quote": "three candles up one engulfing candle down enter trade at close of candle always wait for close of candle", "t": "00:03:22"},
+        {"kind": "stop", "label": "10 pips", "tag": "E", "text": "Stop loss is 10 pips.", "quote": "every single one of these trades entered at the close of a three line strike with a 10 pip stop loss and a 20 pip take profit", "t": "00:02:02"},
+        {"kind": "target", "label": "20 pips", "tag": "E", "text": "Take profit is 20 pips (1:2).", "quote": "every single one of these trades entered at the close of a three line strike with a 10 pip stop loss and a 20 pip take profit", "t": "00:02:02"},
+        {"kind": "filter", "label": "Candle size", "tag": "E", "text": "Skip a setup whose engulfing candle is larger than about 10 pips, because the stop would have to be wider.", "quote": "i like it to fit within 10 pips this one candle was 11 pips which means my stop loss would have to be up here", "t": "00:04:02"},
+        {"kind": "session", "label": "London 6-10", "tag": "E", "text": "Trade London time 6 a.m. to 10 a.m. only.", "quote": "from 6 a.m till 10 a.m that is my trading window", "t": "00:02:42"}
+      ],
+      "gaps": [
+        "How the trend is measured when no market structure break has happened yet (the first trend of the day) is not stated",
+        "Whether the three counter candles must all be of one colour with no overlap rules, or can be any size, is not stated",
+        "The stop is 10 pips with the engulfing candle sized to fit; whether the stop is placed beyond the candle or at a fixed 10 pips from entry is not clearly stated",
+        "Pip values were shown on forex pairs (AUD/USD, USD, GBP/USD); the equivalent in gold points is not stated",
+        "How many bars of retracement count as the third counter candle being 'in a row' (the fourth must engulf the three or only the last) is not defined",
+        "Trading window is London time and for gold the New York session is not covered"
+      ],
+      "similar_existing": ["MA-03", "YT-14"],
+      "similar_note": "Same three-line strike entry as MA-03 / YT-14 but with market-structure trend instead of smoothed MAs and RSI, and a fixed 10/20 pip stop and target"
+    }
+  ]
+}

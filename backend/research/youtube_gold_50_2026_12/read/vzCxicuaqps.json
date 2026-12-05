@@ -1,0 +1,35 @@
+{
+  "video": "vzCxicuaqps", "channel": "The Trading Academy", "title": "This 15-Min Gold Strategy Is Stupidly Simple (Copy It)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Stop (above the highs) and target (0.5 fib, 1:2) are stated, but the entry is offered as two alternatives with no default (sell the internal liquidity high, or wait for a market-structure shift and sell the low break) and the liquidity high / market structure / impulse are judgement-based, not defined by numbers.",
+  "gave": "4h/1h bearish structure with liquidity highs, 15-minute premium above 0.5 fib; sell the internal liquidity high or the low break, stop above the highs, target the 0.5 fib for 1:2",
+  "strategies": [
+    {
+      "name": "Gold 15-minute short: 4h/1h bearish structure, premium above 0.5 fib, sell the internal liquidity high, stop above the highs, 1:2",
+      "category": "smc",
+      "timeframes": ["4h", "1h", "15m"],
+      "indicators": [{"name": "Fibonacci retracement (premium/discount)", "settings": "0, 0.5, 1 on the 15-minute impulse"}],
+      "summary": "Bearish 4-hour and 1-hour market structure with liquidity highs inside the impulses, plus a bullish 15-minute leg trading in premium above the 0.5 fib, give a short. Sell the small pullback high (internal liquidity high), or wait for a break of the low.",
+      "long_entry": "not stated (mirror is not taught; for longs he only describes the earlier bullish impulse)",
+      "short_entry": "Option A: sell the overall internal liquidity high in premium. Option B: wait for the market structure shift and sell the break of the low that took out the high.",
+      "confirmation": "Higher-timeframe bearish structure, liquidity above small pullbacks, price above the 0.5 fib of the 15-minute impulse.",
+      "stop": "Above the highs.",
+      "target": "The 0.5 fib for a 1:2 risk to reward.",
+      "rr": "1:2",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Higher timeframes bearish with the 15-minute in premium.",
+      "avoid": "not stated", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Says 1:2 works best on the 15-minute.",
+      "rules": [
+        {"kind": "filter", "label": "HTF bearish", "tag": "E", "text": "4-hour market structure turned bearish by a break of structure; only look for shorts.", "quote": "a nice break of structure confirming the overall trend shift and that we could see potential further downside", "t": "00:40"},
+        {"kind": "filter", "label": "Premium", "tag": "E", "text": "On the 15-minute, price must be above the 0.5 fib of the impulse to look for a short.", "quote": "whenever the market is trading at a premium, so above the 0.5 Fibonacci retracement, I'm happy to look for a potential short position", "t": "04:50"},
+        {"kind": "entry", "label": "Sell liquidity high", "tag": "E", "text": "Sell the small pullback high (internal liquidity high) in the downward push.", "quote": "aim of the game is to always sell on that overall liquidity high", "t": "06:12"},
+        {"kind": "entry", "label": "Alt: MSS", "tag": "E", "text": "Alternatively wait for the market structure shift and sell the break of the low.", "quote": "you wait for the market structure shift to take place, where you for example sell on the overall low break", "t": "06:55"},
+        {"kind": "stop", "label": "Above highs", "tag": "E", "text": "Stop loss above the highs.", "quote": "Stop loss above the highs, target the", "t": "06:12"},
+        {"kind": "target", "label": "0.5 fib 1:2", "tag": "E", "text": "Target the 0.5 fib, which gives 1:2; the shift entry also targets 1:2.", "quote": "0.5 fib for a 1:2 risk to reward", "t": "06:55"}
+      ],
+      "gaps": ["Which of the two entries is the default", "Objective definition of impulse, swing high/low and liquidity high (judgement)", "Exact stop level: which high, and any buffer", "What a market structure shift means in numbers", "Longs are not taught", "No session, no limit orders vs market order stated"],
+      "similar_existing": ["HF-01"], "similar_note": "Related to HF-01 and the multi-timeframe sweep books (higher-timeframe side, 15-minute premium/discount), but no default entry here."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "video": "UYXaiDRUsug", "channel": "Data Trading", "title": "Magic RSI Strategy & buy sell : 1 minute scalping strategy day trading : forex, bitcoin", "language": "en",
+  "verdict": "incomplete",
+  "why": "Entry is stated (Chandelier Exit signal agreeing with the RSI/MA cross and, for the momentum version, the 200 MA side), but the stop is only shown on the chart ('I set the stop loss to here') and the exit is 'till the end of this momentum'; neither is defined in words.",
+  "gave": "1-minute Chandelier Exit (1, 2 then 1.85) signal confirmed by an RSI (24) crossing its MA (150) and the 200 MA side; stop and exit left to the chart",
+  "strategies": [],
+  "gaps": ["Stop placement never stated in words", "Exit never stated ('follow the trade till the end of this momentum')", "Chandelier Exit period 1 with multiplier 2, later 1.85; RSI 24 with MA length 150 as stated, but no exit rule from them", "Demonstrated on bitcoin and forex, not gold"]
+}

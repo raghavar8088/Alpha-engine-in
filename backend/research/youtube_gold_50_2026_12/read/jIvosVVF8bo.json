@@ -1,0 +1,10 @@
+{
+  "video": "jIvosVVF8bo",
+  "channel": "scalping day trading fx",
+  "title": "1 Min Gold Scalping - xauusd Scalping Makes 1350% Profit - Tradingview Indicator Backtest",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "The trigger is the buy/sell arrow of the third-party TradingView script 'FTU Pivot Scalper Strategy' (FTU Trading) and the trend is the cloud/candle colour of 'LNL Trend System' (LNL Capital); neither formula is given and the inputs are only shown ('configure the settings as I do'), so the signals cannot be rebuilt. The stop (most recent swing high/low) and the 1:1.5 target are stated.",
+  "gave": "a 1-minute gold scalp: LNL Trend System cloud and candle both green (red), then an FTU Pivot Scalper buy (sell) arrow, in after the candle closes, stop at the most recent swing low (high), 1:1.5; claimed backtest 37 of 60 signals hit the target",
+  "strategies": []
+}

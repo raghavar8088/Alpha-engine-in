@@ -1,0 +1,41 @@
+{
+  "video": "H2QLMvoZM5w", "channel": "Street Scalper", "title": "High-Win Rate Gold Scalping: The CCI + ATR Secret", "language": "en",
+  "verdict": "complete",
+  "why": "Demonstrated on gold (XAUUSD), 1-minute chart (no claim for other timeframes). Hours stated: the New York open at 8:00 a.m. Eastern, the US/London overlap and high-impact news; never the Asian session. Entry (CCI 20 crosses +100 / -100), stop (10 pips) and exit (2x ATR(14) trailing) are all stated.",
+  "gave": "a 1-minute CCI (20) +/-100 momentum break with a 10-pip stop and a 2x ATR (14) trailing exit, in the New York open / London overlap only",
+  "strategies": [
+    {
+      "name": "Gold 1-minute CCI (20) cross of +100 (-100), 10-pip stop, 2 x ATR (14) trail, New York open and London overlap",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "CCI", "settings": "20"}, {"name": "ATR", "settings": "14, trailing distance 2 x ATR"}],
+      "summary": "Buy at market the moment the CCI (20) crosses above +100, sell when it breaks below -100, with a 10-pip hard stop. Then trail the trade with a distance of 2 x ATR(14) until it is hit. Only trade in volatile sessions.",
+      "long_entry": "CCI (20) crosses above +100: market buy as the threshold is breached",
+      "short_entry": "CCI (20) breaks below -100 (spoken as 'below 100'): market sell",
+      "confirmation": "none; do not enter before the line actually crosses",
+      "stop": "hard 10 pip stop loss at entry",
+      "target": "none fixed; trailing stop at 2 x ATR(14) ratchets with price",
+      "rr": "asymmetric, not a fixed ratio", "trailing": "2 x ATR(14) trailing stop", "breakeven": "not stated", "sizing": "not stated",
+      "session": "New York open 8:00 a.m. Eastern, US-London overlap, high-impact news; never Asia",
+      "market_conditions": "high volatility and volume", "avoid": "Asian session; anticipating the cross",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "10 pip stop caps downside",
+      "claims": "title claims high win rate; none quantified",
+      "rules": [
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Use a 1-minute gold chart.", "quote": "Open a high contrast one minute chart for gold.", "t": "00:00:45"},
+        {"kind": "setup", "label": "CCI 20", "tag": "E", "text": "CCI with a 20 period.", "quote": "You need to configure this specifically to a 20 period cycle.", "t": "00:00:45"},
+        {"kind": "setup", "label": "ATR 14", "tag": "E", "text": "ATR with a 14 period.", "quote": "We apply the average true range or ATR and set it to a standard 14 period cycle.", "t": "00:01:30"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "Buy when the CCI line crosses the +100 level.", "quote": "You enter a buy order only when the CCI line physically breaks and completely crosses the positive 100 threshold.", "t": "00:01:30"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Sell when the CCI breaks below -100; do not anticipate.", "quote": "you wait for a break below 100. Do not anticipate the break.", "t": "00:02:11"},
+        {"kind": "entry", "label": "Market order", "tag": "E", "text": "Enter at market the moment the threshold is breached.", "quote": "You trigger a market order the exact millisecond the numerical threshold is breached.", "t": "00:02:11"},
+        {"kind": "stop", "label": "10 pips", "tag": "E", "text": "Hard stop of 10 pips behind the entry.", "quote": "Place a strict hard 10 pip stop loss directly behind your entry point.", "t": "00:02:11"},
+        {"kind": "exit", "label": "2 ATR trail", "tag": "E", "text": "Exit by a trailing stop at twice the ATR.", "quote": "We take the live fluctuating ATR reading and multiply it by exactly two.", "t": "00:02:53"},
+        {"kind": "management", "label": "Ratchet", "tag": "E", "text": "The trailing stop moves up (down for shorts) with price.", "quote": "As the price column expands, the 2x ATR trailing stop automatically adjusts.", "t": "00:02:53"},
+        {"kind": "session", "label": "NY open", "tag": "E", "text": "Run it at the New York open, 8:00 a.m. Eastern, with the London overlap.", "quote": "Run the setup during the New York open at 8:00 a.m. Eastern.", "t": "00:03:35"},
+        {"kind": "session", "label": "No Asia", "tag": "E", "text": "Never trade this in the Asian session.", "quote": "Never deploy this system during the Asian session.", "t": "00:03:35"}
+      ],
+      "gaps": ["Cross judged intrabar or on the bar close (he says the exact millisecond, so intrabar)", "How a 10 pip stop translates in gold price (pip definition)", "Whether the 2 x ATR trailing starts at entry or after a profit", "Whether the 10 pip stop stays until the trail overtakes it", "End of the trading window", "No breakeven, no re-entry or daily limit"],
+      "similar_existing": [], "similar_note": "Not covered: no gold book trades a CCI +/-100 break; XI-03 uses CCI with an EMA cross on 15 minutes.",
+      "verdict": "complete"
+    }
+  ]
+}

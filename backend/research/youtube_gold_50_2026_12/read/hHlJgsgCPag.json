@@ -1,0 +1,7 @@
+{
+ "video":"hHlJgsgCPag","channel":"Data Trader","title":"STOP Using The MACD! Try THIS Indicator Instead","language":"en",
+ "verdict":"blocked",
+ "why":"Both strategies rest on the LazyBear Impulse MACD, a public TradingView indicator whose formula the video never states (only that it goes flat in ranges and that overbought/oversold levels are drawn by eye). The overbought level is also a hand-placed judgement per market.",
+ "gave":"Impulse MACD crossover only outside hand-drawn overbought/oversold lines, stop at the nearest swing, 1.5R; plus a flat-then-rising breakout with a 3:1 target",
+ "strategies":[]
+}

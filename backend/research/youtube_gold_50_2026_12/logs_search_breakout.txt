@@ -1,0 +1,13 @@
+breakout  1 XAUUSD breakout strategy rules: 30 results, 14 new
+breakout  2 gold london breakout strategy rules: 30 results, 17 new
+breakout  3 XAUUSD new york open breakout strategy: 30 results, 22 new
+breakout  4 gold asian session range breakout strategy: 30 results, 19 new
+breakout  5 XAUUSD opening range breakout 15 minute: 30 results, 20 new
+breakout  6 gold momentum strategy XAUUSD: 30 results, 9 new
+breakout  7 XAUUSD volatility breakout strategy ATR: 30 results, 17 new
+breakout  8 gold box breakout strategy: 30 results, 15 new
+breakout  9 XAUUSD consolidation breakout strategy: 30 results, 23 new
+breakout 10 gold momentum candle strategy: 30 results, 12 new
+breakout 11 XAUUSD first hour breakout strategy: 30 results, 19 new
+breakout 12 XAUUSD range breakout retest strategy: 30 results, 23 new
+breakout: 360 results, 165 distinct new videos from 126 channels

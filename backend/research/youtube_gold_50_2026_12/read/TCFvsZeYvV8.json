@@ -1,0 +1,32 @@
+{
+  "video": "TCFvsZeYvV8", "channel": "TTrades", "title": "ICT Power Of 3 - AMD", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Teaches accumulation, manipulation, distribution on 1 and 5 minutes, but the consolidation is picked by eye, the entry is offered as an inversion or the Box setup or a continuation, and the target is 2R or the old high, with no default.",
+  "gave": "Power of three: a range, a false breakout out and back in, then entry on an inversion or Box setup with the stop at the extreme and 2R or an old high",
+  "strategies": [
+    {
+      "name": "Power of three: false breakout of a range then inversion or Box entry, stop at the extreme, 2R or old high (1m / 5m)",
+      "category": "smc",
+      "timeframes": ["1m", "5m"],
+      "indicators": [],
+      "summary": "Mark a consolidation, wait for an aggressive move out of it that returns into the range, then enter on a reversal pattern inside the manipulation. Stop at the extreme made by the manipulation, target 2R or the opposite high.",
+      "long_entry": "After a sweep below the range and an aggressive return into it, enter on an inversion or the Box setup (previous body's low)",
+      "short_entry": "Mirror: sweep above the range and an aggressive return, then the same entries",
+      "confirmation": "Higher-time-frame order flow or draw on liquidity",
+      "stop": "On the manipulation low (high for shorts)", "target": "2R in one example; the old high in another; standard-deviation projections in later ones", "rr": "2R in one example", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "London and New York mentioned", "market_conditions": "A consolidation with a fakeout out of it", "avoid": "Trading patterns without a higher-time-frame narrative",
+      "reentry": "Continuation entry in the distribution if the reversal is missed", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "not stated",
+      "rules": [
+        {"kind": "filter", "label": "Narrative", "tag": "E", "text": "Need a higher-time-frame order flow or draw on liquidity before trading", "quote": "the most important part is to have some higher time frame order flow or Draw on liquidity", "t": "00:00:12"},
+        {"kind": "setup", "label": "Manipulation", "tag": "E", "text": "Manipulation is a false breakout outside the accumulation range", "quote": "now when we enter manipulation it is a false breakout outside of this range", "t": "00:00:55"},
+        {"kind": "entry", "label": "Entry style", "tag": "E", "text": "Enter on a reversal pattern inside the manipulation, or on a continuation in the distribution", "quote": "within the manipulation I'm going to be looking for reversal patterns here in the manipulation looking to catch this whole distribution", "t": "00:02:27"},
+        {"kind": "entry", "label": "Inversion or Box", "tag": "E", "text": "Look for an inversion or the Box setup after the return into the range", "quote": "look for for an inversion or I can also look for the Box setup", "t": "00:03:50"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop on the low (high) of the manipulation", "quote": "looking to take an entry here my stop on this low and then my target on this High", "t": "00:05:55"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Target 2R in the first example", "quote": "now that it is closed over my stop on this low and let's say I'm looking for 2 R", "t": "00:04:33"}
+      ],
+      "gaps": ["How the consolidation is chosen (by eye)", "Inversion versus Box setup, no default", "Target 2R versus old high versus standard deviations, no default", "No instrument stated; shown on a futures-style chart, not named as gold", "Minimum displacement size for aggressive"],
+      "similar_existing": ["DT-08", "BG-03"], "similar_note": "Like DT-08 (sweep plus inverse FVG, 2R) but this video does not fix the entry or target"
+    }
+  ]
+}

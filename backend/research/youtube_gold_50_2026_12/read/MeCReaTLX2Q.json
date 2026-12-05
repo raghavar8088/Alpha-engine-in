@@ -1,0 +1,33 @@
+{
+ "video":"MeCReaTLX2Q","channel":"Trading Steady","title":"How to Day Trade Forex Using The London Breakout Strategy (300+ Trades Backtested)","language":"en",
+ "verdict":"complete",
+ "why":"Generic London breakout (demonstrated and backtested on GBPJPY, not gold) with objective range, close-outside trigger, stop at the opposite range side and 1.5R target. The ATR candle-size filter is stated two different ways (spoken at most 2x ATR; code 1x to 2.5x ATR), listed under gaps.",
+ "gave":"Hourly London breakout: 4-8 AM London range, close above, enter the next candle, stop at the range bottom, 1.5R, candle-size filter by ATR",
+ "strategies":[{
+  "name":"London hourly breakout: 4-8 AM range, close beyond it, next candle in, stop at the opposite side, 1.5R, ATR size filter",
+  "category":"breakout","timeframes":["1h"],
+  "indicators":[{"name":"ATR","settings":"period not stated; breakout candle high-low versus previous ATR"}],
+  "summary":"Build the range from the 4 AM to 8 AM London hourly candles. When an hourly candle opens inside and closes outside the range, enter on the next candle with the stop at the other side of the range and a 1.5 reward-to-risk target. Skip breakouts whose candle is too big compared with ATR.",
+  "long_entry":"An hourly candle closes above the range high (opens below it); open the trade on the next candle.",
+  "short_entry":"Reverse of the long (stated as just the reverse); video says the short side performed poorly in the backtest.",
+  "confirmation":"Close must be outside the range; a wick outside that closes back inside is not a breakout.",
+  "stop":"Bottom of the range (long).","target":"1.5 times the risk","rr":"1:1.5","trailing":"not stated","breakeven":"not stated",
+  "sizing":"Backtest risked 2% per trade","session":"London time; range 4:00-8:00, 9:00 candle used as the open","market_conditions":"Early hours have small candles and low volume, which is why they define the range",
+  "avoid":"Breakout candle with high-low greater than two times the previous ATR (spoken); code limits it to between 1x and 2.5x ATR.",
+  "reentry":"Mentions a retest entry as another possible strategy, not tested","max_trades":"not stated","risk_rules":"2% per trade in the backtest",
+  "claims":"Backtest on GBPJPY since 2020: about 48% annual return, 14% drawdown, win rate just over 50% (long only); did not work well on GBPUSD or EURUSD.",
+  "rules":[
+   {"kind":"timeframe","label":"Hourly","tag":"E","text":"Hourly chart with the time zone set to London.","quote":"so here I'm on the hourly chart and I am on the pound Yen cross","t":"00:00:02"},
+   {"kind":"setup","label":"Range","tag":"E","text":"Opening range is the hourly candles from 4:00 to 8:00 London time, inclusive.","quote":"between the hours of 4:00 a.m. and 8:00 a.m. inclusively","t":"00:00:43"},
+   {"kind":"setup","label":"Close outside","tag":"E","text":"Breakout needs a close beyond the range; a wick that closes back inside does not count.","quote":"waiting for price to break out and then close Above This range","t":"00:00:43"},
+   {"kind":"entry","label":"Next candle","tag":"E","text":"Open the trade on the candle after the breakout candle.","quote":"the next candle is where I open a trade","t":"00:01:23"},
+   {"kind":"stop","label":"Range stop","tag":"E","text":"Stop at the opposite side of the range (bottom for a long).","quote":"the stop loss just goes at the bottom of the range and then I iner for a 1.5 takeprofit","t":"00:01:23"},
+   {"kind":"target","label":"1.5R","tag":"E","text":"Take profit at 1.5 times the risk.","quote":"the stop loss just goes at the bottom of the range and then I iner for a 1.5 takeprofit","t":"00:01:23"},
+   {"kind":"filter","label":"ATR size","tag":"E","text":"Skip if the breakout candle's high minus low is more than two times the previous ATR.","quote":"the size of this candle if I take the high minus the low is no greater than two times the previous ATR","t":"00:03:31"},
+   {"kind":"entry","label":"Short mirror","tag":"E","text":"Short is the reverse of the long conditions.","quote":"short is just a reverse of that same thing","t":"00:04:56"},
+   {"kind":"risk","label":"2% risk","tag":"E","text":"Backtest risks 2% per trade.","quote":"starting balance of 100 risking 2% per trade","t":"00:04:15"}
+  ],
+  "gaps":["Demonstrated on GBPJPY only; gold never tested, and he says it did not work well on other pairs","ATR size filter conflicts: spoken 'no greater than two times the previous ATR' versus code 'no bigger than 2.5 x ATR and no smaller than 1 x ATR'; ATR period not stated","Whether only the 9:00 candle may break out or any later candle is not clear (code uses 9:00 as the open time)","Exit if neither stop nor target is hit by day end not stated","Short side performed poorly, no rule for whether to trade it","Gold London-time clock (DST) mapping not stated"],
+  "similar_existing":["TST-01"],"similar_note":"Close to TST-01 (London range breakout); differs by a 4-8 AM hourly range, close-outside trigger, stop at the opposite side and 1.5R."
+ }]
+}

@@ -1,0 +1,40 @@
+{
+  "video": "cxhIEtGNHhk", "channel": "Jooviers Gems", "title": "My Super Easy Scalping Strategy I Use Every Day (Backtested Results)", "language": "en",
+  "verdict": "complete",
+  "why": "Complete rules: London-session box, first 5-minute candle body close outside it enters, stop beyond that candle, 2:1 target, one trade a day, none after 11:00 New York. The video trades NQ only (not gold) and gives the box end as 9:00 in the checklist but 8:00 in its examples; the rules are generic enough to code on gold.",
+  "gave": "A 5-minute London-session breakout: the 3:00-9:00 (examples 8:00) New York time box, entry on a body close outside, stop beyond the signal candle, 2R, one trade a day",
+  "strategies": [
+    {
+      "name": "5m London-session box (03:00 to 09:00 or 08:00 New York) body-close breakout, stop beyond the candle, 2R, one trade a day, none after 11:00",
+      "category": "breakout",
+      "timeframes": ["5m"],
+      "indicators": [],
+      "summary": "Box the London session high and low (3:00 New York to 9:00 per the checklist, 8:00 in the examples). Enter at the close of the first 5-minute candle whose body closes outside the box; stop beyond that candle; target 2R. One trade per day, none after 11:00 New York.",
+      "long_entry": "A 5-minute candle body closes above the London session high; buy at its close",
+      "short_entry": "A 5-minute candle body closes below the London session low; sell at its close",
+      "confirmation": "Body close only; a wick outside does not count",
+      "stop": "Just below the signalling candle (buy) or just above it (sell)",
+      "target": "2:1 risk to reward",
+      "rr": "2:1", "trailing": "not stated (taking the 2:1 is fine even if the move runs)", "breakeven": "not stated",
+      "sizing": "not stated", "session": "London box 03:00 to 09:00 New York (examples use 08:00); entries until 11:00 New York", "market_conditions": "Needs volume, he says; stops entering after 11:00 because volume dies",
+      "avoid": "Entries after 11:00 New York; the second break of the box",
+      "reentry": "none: one entry per day, the first side to break", "max_trades": "one per day",
+      "risk_rules": "Always use a stop-loss",
+      "claims": "July: 18 trades, 8 wins, 44 percent win rate, average 2.02R, $18,600 on 5 NQ contracts (his claim, NQ only)",
+      "rules": [
+        {"kind": "setup", "label": "Instrument", "tag": "E", "text": "Video trades NQ only, on the 5-minute chart", "quote": "We're only trading one pair which is NQ.", "t": "00:00:49"},
+        {"kind": "setup", "label": "London box", "tag": "E", "text": "Box the London session price action from 3:00 to 9:00 New York time", "quote": "from when London starts, which is at 3:00 a.m. Eastern Standard Time, all the way up to 9:00 a.m. Eastern Standard Time.", "t": "00:01:32"},
+        {"kind": "setup", "label": "Box in examples", "tag": "E", "text": "In the worked chart examples the box runs 3:00 to 8:00 (option used in examples)", "quote": "from 3:00 a.m. all the way up until 8 a.m., which is right here.", "t": "00:04:23"},
+        {"kind": "entry", "label": "Body close", "tag": "E", "text": "Wait for a 5-minute candle body to close above the high or below the low of the box", "quote": "we want a candlestick to close outside of the box that we're going to draw.", "t": "00:02:18"},
+        {"kind": "entry", "label": "Enter at close", "tag": "E", "text": "Enter as soon as that candle closes", "quote": "Once we have that close, we're entering the trade.", "t": "00:02:18"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop just beyond the candle that triggered the entry", "quote": "We're placing the stop loss just below slashabove the candle that we triggered on.", "t": "00:02:18"},
+        {"kind": "target", "label": "Target 2:1", "tag": "E", "text": "Take profit at 2:1", "quote": "Step five, our take-profit is always going to be a 2:1.", "t": "00:03:02"},
+        {"kind": "risk", "label": "One a day", "tag": "E", "text": "Only one entry per day, the first side to break", "quote": "You're only taking one entry per day.", "t": "00:03:02"},
+        {"kind": "session", "label": "Cutoff", "tag": "E", "text": "No entries after 11:00 New York time", "quote": "you don't take any entries after 11:00 a.m. EST.", "t": "00:03:42"},
+        {"kind": "filter", "label": "Wick not enough", "tag": "E", "text": "A wick outside the box does not count; the body must close outside", "quote": "It wicked outside of it, but the body did not close outside of it.", "t": "00:07:12"}
+      ],
+      "gaps": ["London box end is 9:00 in the checklist but 8:00 in the examples, no default stated", "Buffer beyond the candle for the stop not given", "No stop-size cap, so a wide signal candle gives a wide stop", "Demonstrated on NQ only, not gold", "Box time in New York time; gold needs the same clock conversion"],
+      "similar_existing": ["PT-03", "FXP-01"], "similar_note": "FXP-01 is a London/New York 15-minute ORB with stop orders; this one is the whole London session box with a candle-body close and a 2R target"
+    }
+  ]
+}

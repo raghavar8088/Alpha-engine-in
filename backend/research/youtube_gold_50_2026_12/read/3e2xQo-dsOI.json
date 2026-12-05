@@ -1,0 +1,170 @@
+{
+ "video": "3e2xQo-dsOI",
+ "channel": "Faiz SMC",
+ "title": "Gold Scalping Strategy For Beginners (FULL GUIDE)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD) on the 5-minute chart for entries with 1-hour key levels; the speaker says it is a 5-minute strategy and not the 1-minute. Hours: one trade each in the Asia, London and New York sessions (no clock times given); trade after, not before, high-impact news. This is NOT the 8 PM / 9 PM Midas model of FZ-01. 'Dealing range' is never defined and the target is 'one to 1.5 or 1:2'.",
+ "gave": "a 5-minute fair-value-gap inversion model off a 1-hour key level (1h high/low or FVG), stop under the bodies, break-even at the closest liquidity, 30 percent partial at 1:1, target 1:2",
+ "strategies": [
+  {
+   "long_entry": "Price in a 1-hour bullish FVG or after a sweep of a 1-hour low; enter when price closes above every 5-minute FVG in the dealing range.",
+   "short_entry": "Mirror: bearish 1-hour FVG or 1-hour high swept; enter when price closes below every 5-minute FVG.",
+   "confirmation": "All 5-minute FVGs in the dealing range must be inverted.",
+   "stop": "Below (above) the bodies of the candles, not the wicks.",
+   "target": "1:1.5 or 1:2 (examples use 1:2); or 1-hour equal highs",
+   "rr": "1:2 (also 1:1.5)",
+   "trailing": "Take about 30 percent off at 1:1",
+   "breakeven": "Break-even when price reaches the closest liquidity level (high or low) after entry, however near it is; not at 1R",
+   "sizing": "not stated",
+   "session": "One trade in Asia, one in London, one in New York; stop for the day after a win in Asia",
+   "market_conditions": "not stated",
+   "avoid": "Setup invalid if the break-even zone is taken out before the entry; trade after high-impact news",
+   "reentry": "not stated",
+   "max_trades": "3 per day",
+   "risk_rules": "not stated",
+   "claims": "Says it is consistent and 'like 50/50' with the break-even rule (claim)",
+   "name": "Gold 5-minute FVG inversion from a 1-hour key level: all 5-minute FVGs in the dealing range closed through, stop under the bodies, break-even at the nearest liquidity, 1:2",
+   "category": "smc",
+   "timeframes": [
+    "1h",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "1-hour and 5-minute"
+    }
+   ],
+   "summary": "Mark 1-hour highs, lows and fair value gaps. When price taps a 1-hour FVG or sweeps a 1-hour high or low, drop to 5 minutes, mark the 5-minute FVGs inside the dealing range, and enter when price closes through all of them (inverts them). Stop beyond the bodies, move to break-even at the closest liquidity, partial at 1:1, target 1:2.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "5-minute",
+     "tag": "E",
+     "text": "Entries on the 5-minute chart with 1-hour levels.",
+     "quote": "And we're going to be sculping on the 5minut time frame.",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "Key levels",
+     "tag": "E",
+     "text": "Key levels are 1-hour highs, lows and fair value gaps.",
+     "quote": "key levels are basically highs and lows on the 1 hour time frame and fair value gaps.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "setup",
+     "label": "Trigger",
+     "tag": "E",
+     "text": "Needs a sweep of a 1-hour high/low or a tap into a 1-hour FVG.",
+     "quote": "we need a sweep of high or low or we tap into some form of fair value gap",
+     "t": "00:09:19"
+    },
+    {
+     "kind": "setup",
+     "label": "5m FVGs",
+     "tag": "E",
+     "text": "Mark 5-minute fair value gaps inside the dealing range.",
+     "quote": "dealing range high to this dealing range low you are identifying fair value gaps. Okay. So 5m minute fair value gaps inside this dealing range.",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "entry",
+     "label": "Inversion",
+     "tag": "E",
+     "text": "With several FVGs, wait for all to invert before entering.",
+     "quote": "You have to wait for both of them to get inversed.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Short mirrors it: tap a bearish 1-hour FVG, then a 5-minute inversion.",
+     "quote": "Price taps into the 1 hour bearish for gap. We get 500 inversion, right?",
+     "t": "00:05:45"
+    },
+    {
+     "kind": "stop",
+     "label": "Bodies",
+     "tag": "E",
+     "text": "Stop beyond the candle bodies, not the low.",
+     "quote": "Your stop loss is going to go below the bodies of the candle.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Target 1:1.5 or 1:2.",
+     "quote": "And then we can go for 1 to 1.5 or 1:2 risk-to-reward ratio.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "Move to break-even when price hits the closest liquidity level.",
+     "quote": "So this is the closest liquidity level after your entry. So we took our entry here.",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "management",
+     "label": "Partial",
+     "tag": "E",
+     "text": "Close about 30 percent at 1:1 and hold to 1:2.",
+     "quote": "you can either take one partial at 1:1. So close around 30% of your position here",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "filter",
+     "label": "Invalid",
+     "tag": "E",
+     "text": "If price takes the break-even zone before the entry, skip.",
+     "quote": "let's assume that price takes out the break even zone before your entry. Well, in that case, unfortunately, the setup becomes invalid",
+     "t": "00:05:01"
+    },
+    {
+     "kind": "risk",
+     "label": "Max trades",
+     "tag": "E",
+     "text": "Three trades a day.",
+     "quote": "Now we can only take trades uh three trades per day.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "session",
+     "label": "Sessions",
+     "tag": "E",
+     "text": "One trade per session: Asia, London, New York.",
+     "quote": "one is going to be during Asia, one is going to be during London session and your last trade could be during New York.",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "filter",
+     "label": "News",
+     "tag": "E",
+     "text": "Trade after, not before, high-impact news.",
+     "quote": "Make sure you're not trading before high impact news. Always after high impact news.",
+     "t": "00:11:29"
+    }
+   ],
+   "gaps": [
+    "'dealing range' high and low never defined (the swing from which high to which low)",
+    "target given as 1:1.5 or 1:2 with no default stated outright (examples use 1:2)",
+    "which candles' bodies set the stop when several FVGs are inverted",
+    "clock times of the Asia, London and New York sessions",
+    "whether the close has to be a body close beyond the gap's far edge",
+    "hold to equal highs or 1:2, whichever first not stated"
+   ],
+   "similar_existing": [
+    "BJ2-03",
+    "DT-08",
+    "TU-01"
+   ],
+   "similar_note": "Not FZ-01 (Midas model, 8/9 PM New York, 15-minute sweep, 1-minute shift). Closest are BJ2-03 (1-hour structure, FVG, 5-minute inverse FVG, 2R) and DT-08 (sweep plus inverse FVG); differs by the 1-hour FVG tap key level, the all-gaps-inverted rule and the break-even at nearest liquidity."
+  }
+ ]
+}

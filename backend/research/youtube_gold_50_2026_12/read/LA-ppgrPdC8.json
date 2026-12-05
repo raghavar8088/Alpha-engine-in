@@ -1,0 +1,193 @@
+{
+ "video": "LA-ppgrPdC8",
+ "channel": "SMB Capital",
+ "title": "Top 3 Strategies to Profit From the ATR Indicator (Prop Trader Secrets)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "The video teaches three uses of ATR (target, stop distance and trailing, over-extension) with stock examples, never a full rule set: the best, an earnings day-three breakout with an ATR target, has a judged entry, an undefined key level and a target of 1 to 3 ATR by judgement. Market demonstrated is US stocks (AFRM, PDD, VFS), no gold.",
+ "gave": "Daily-ATR targets from the open, an ATR trailing stop, an ATR margin for stops, and a 4.5-ATR over-extension level.",
+ "strategies": [
+  {
+   "name": "Daily-ATR target from the open on a day-three breakout, stop under a pre-market level plus 10% of ATR",
+   "category": "breakout",
+   "timeframes": [
+    "1m",
+    "daily"
+   ],
+   "indicators": [
+    {
+     "name": "ATR",
+     "settings": "daily ATR (period not stated)"
+    }
+   ],
+   "summary": "On a day-three breakout (break of the earnings-day high after an inside day) bought at the open, one daily ATR from the open is used as the scale-out level, more with heavy volume. The stop sits below the pre-market level with a margin of a percentage of daily ATR.",
+   "verdict": "ambiguous",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Below the pre-market level minus 10% of daily ATR",
+   "target": "One daily ATR from the open (more with volume)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Day-three breakout",
+     "tag": "E",
+     "text": "The setup is a break above the earnings-day high after an inside day.",
+     "quote": "and then day three a continuation breakout right and at the firm we'll call this a day three breakout where it breaks above uh the the earnings day",
+     "t": "00:11:06"
+    },
+    {
+     "kind": "target",
+     "label": "One daily ATR",
+     "tag": "E",
+     "text": "Take scales one daily ATR above the open; a stronger day-one move can run to 1.5, 2 or 3 ATR.",
+     "quote": "we took one daily ATR and we extended it from the open right so we went to the daily chart right we went into our indicator",
+     "t": "00:11:50"
+    },
+    {
+     "kind": "filter",
+     "label": "Volume widens target",
+     "tag": "E",
+     "text": "More relative volume means a higher chance of passing one ATR and reaching multiples.",
+     "quote": "the more volume it's doing the more likelihood it it's going to surpass one ATR and it could do multiples of an ATR",
+     "t": "00:12:38"
+    },
+    {
+     "kind": "stop",
+     "label": "Level plus ATR percentage",
+     "tag": "E",
+     "text": "Place the stop below the key level plus a percentage of daily ATR so it is not wicked out.",
+     "quote": "and you can use a percentage of that ATR and actually extend your stop below that level so it's like giving giving the stock a little bit of extra room below the level",
+     "t": "00:18:12"
+    },
+    {
+     "kind": "stop",
+     "label": "10% of daily ATR",
+     "tag": "E",
+     "text": "The example margin is 10% of the daily ATR.",
+     "quote": "in this case 10 of a daily ATR below this level is going to represent 10 of pdd's typical daily range",
+     "t": "00:18:53"
+    }
+   ],
+   "gaps": [
+    "The target multiple (1, 1.5, 2 or 3 ATR) depends on volume and catalyst with no rule.",
+    "The key pre-market level is a judgement.",
+    "Entry is 'bought the breakout off the open' with no precise trigger.",
+    "ATR period not stated.",
+    "Examples are earnings stocks, not gold."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  },
+  {
+   "name": "ATR trailing stop: three one-minute bar ATRs below the lowest close of the last three bars",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "ATR trailing stop",
+     "settings": "3-period, platform indicator (multiple not stated)"
+    }
+   ],
+   "summary": "An ATR trailing stop follows price at a number of ATRs below the lowest close of the last three bars, loosening in volatility and tightening in quiet markets. It is shown only as an exit, with no entry.",
+   "verdict": "concept",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "3-bar ATR trailing stop",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "exit",
+     "label": "ATR trail",
+     "tag": "E",
+     "text": "Trail the stop a number of ATRs below the lowest close over the last three one-minute bars.",
+     "quote": "what it does is that it Trails a stop a certain amount of atrs below the close from the last in this case the last three bars",
+     "t": "00:14:01"
+    }
+   ],
+   "gaps": [
+    "No entry rule.",
+    "The ATR multiple is not given.",
+    "Initial stop not stated."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  },
+  {
+   "name": "Over-extension level: four and a half daily ATRs above the five-day low",
+   "category": "swing",
+   "timeframes": [
+    "daily",
+    "1h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "ATR",
+     "settings": "daily ATR (period not stated)"
+    }
+   ],
+   "summary": "To gauge an over-extended run, extend a multiple of daily ATR (4.5, speaker likes 5) from the lowest low of the last five days; the stock topped out at that level in the example.",
+   "verdict": "incomplete",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "ATR from 5-day low",
+     "tag": "E",
+     "text": "Measure how many daily ATRs the stock has gone in five days from the five-day low; the level 4.5 ATR above it marked the top.",
+     "quote": "if you extend four and a half daily atrs in five days like from that five day low you're gonna get that level where it topped out at",
+     "t": "00:19:33"
+    }
+   ],
+   "gaps": [
+    "No entry trigger (fade or take profit is not stated).",
+    "No stop and no exit.",
+    "The multiple is to be studied per setup; 5 is a preference.",
+    "The example is a stock."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "video": "aN6dVC4R58c",
+ "channel": "TakePropips Trading Solutions",
+ "title": "Is This Williams %R Moving Average Strategy Actually Profitable on Gold?",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Demonstrated on gold (XAUUSD) on the 30-minute chart; no trading-hours window. Entry is clear but the stop and target are only listed as EA options (support/resistance or ATR multiplier, ATR or chosen ratio) without values.",
+ "gave": "a Williams %R (-80/-20) cross plus SMA 50 side entry; the stop and target are not defined",
+ "strategies": [
+  {
+   "long_entry": "Williams %R crosses above -80 and the close is above the SMA 50",
+   "short_entry": "Williams %R crosses below -20 and the close is below the SMA 50",
+   "confirmation": "not stated",
+   "stop": "EA-based: support/resistance zones or an ATR multiplier, none chosen",
+   "target": "EA ATR or chosen risk to reward, none chosen",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "results not given in the transcript",
+   "name": "Gold 30-minute Williams %R crossing -80 (-20) with the close beyond the SMA 50 (stop and target not defined)",
+   "category": "intraday",
+   "timeframes": [
+    "30m"
+   ],
+   "indicators": [
+    {
+     "name": "Williams %R",
+     "settings": "period not stated"
+    },
+    {
+     "name": "SMA",
+     "settings": "50, close"
+    }
+   ],
+   "summary": "Buy when Williams %R crosses above -80 with the close above the 50 SMA; sell when it crosses below -20 with the close below it. Stops and targets are left to the EA's ATR or support settings.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Buy",
+     "tag": "E",
+     "text": "Buy when Williams %R crosses above -80 and the close is above the 50 SMA.",
+     "quote": "For a buy signal, the Williams percent R must cross above -80, indicating that the market is recovering from oversold conditions",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "Sell when Williams %R crosses below -20 and the close is below the 50 SMA.",
+     "quote": "Williams percent R must cross below -20, suggesting that the market is moving away from overbought conditions",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "filter",
+     "label": "SMA",
+     "tag": "E",
+     "text": "50-period simple moving average side.",
+     "quote": "The second indicator is the 50-period simple moving average",
+     "t": "00:00:43"
+    }
+   ],
+   "gaps": [
+    "Williams %R period not stated",
+    "Stop rule and target rule not chosen",
+    "Results are not in the transcript"
+   ],
+   "similar_existing": [],
+   "similar_note": "no existing Williams %R book",
+   "verdict": "incomplete"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "video": "QJZIAzAqgzM",
+ "channel": "Ashish Kyal, CMT, Author",
+ "title": "Winning Gold Strategy Using Keltner Channel",
+ "language": "hi",
+ "verdict": "incomplete",
+ "why": "Demonstrated on the Delta Exchange gold token (price about 5185, a crypto tracking gold) and silver; the hourly chart for the price-action level and the 15-minute chart for the Keltner entry; no trading-hours window. Entry trigger is a close above the Keltner upper band but no settings, stop or exit is given for it.",
+ "gave": "a level-break example (long above 5218, stop 5174) and a 15-minute Keltner close-above entry without stop or exit",
+ "strategies": [
+  {
+   "long_entry": "15-minute close above the upper Keltner band",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "only the example 5174 for the 5218 level break",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "gaps in equity markets motivate trading overnight crypto-gold with stops",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 15-minute close above the Keltner Channel upper band (stop and exit not defined)",
+   "category": "intraday",
+   "timeframes": [
+    "15m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Keltner Channel",
+     "settings": "not stated"
+    }
+   ],
+   "summary": "Speaker shows a 1-hour price-action level (long above 5218, stop 5174) on Delta Exchange gold token and says the 15-minute entry is a close above the Keltner upper band; no exit or stop rule for the Keltner entry is given.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Level break",
+     "tag": "E",
+     "text": "Example: long above 5218 on the hourly chart with the stop at 5174.",
+     "quote": "5218 ke oopar long pojeeshans kriet kar sakate hain. neeche men 5174 kaa stop los lagaanaa hai",
+     "t": "00:04:59"
+    },
+    {
+     "kind": "entry",
+     "label": "Keltner close",
+     "tag": "E",
+     "text": "On the 15-minute chart a close above the upper end of the Keltner Channel gives the long entry.",
+     "quote": "gold pe agar main jaake dekhataa hoon gold pe yahaan par mujhe kailtanar ke oopar kloj chaahie",
+     "t": "00:07:06"
+    },
+    {
+     "kind": "timeframe",
+     "label": "15m",
+     "tag": "E",
+     "text": "Entry signal is taken on the 15-minute chart.",
+     "quote": "entree signal mujhe 15 minat chaart par lenee hai",
+     "t": "00:07:50"
+    },
+    {
+     "kind": "filter",
+     "label": "Short side",
+     "tag": "I",
+     "text": "Silver was 'in sell' by the Keltner method so avoided; the opposite side is a close below the lower end (inferred).",
+     "quote": "yoo kain yooj a keltanar chainal methad on a 15 minat chaart. vo methad ke hisaab se silvar sel men hai",
+     "t": "00:07:06"
+    }
+   ],
+   "gaps": [
+    "Keltner settings not stated",
+    "Stop for the Keltner entry not stated",
+    "Exit not stated",
+    "Short rule only implied",
+    "Prices are for the Delta gold token on one day"
+   ],
+   "similar_existing": [],
+   "similar_note": "no existing Keltner book",
+   "verdict": "incomplete"
+  }
+ ]
+}

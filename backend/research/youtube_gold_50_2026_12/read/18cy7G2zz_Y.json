@@ -1,0 +1,24 @@
+{"video":"18cy7G2zz_Y","channel":"Sean Solano","title":"BEST VWAP Trading Strategy [87% Win Rate]","language":"en",
+"verdict":"ambiguous",
+"why":"Generic (any market; shown on a Tesla option chart, 5-minute). The trigger rests on an undefined judgement ('candle failure', a long wick), two entries (risky and safe) are given with no default, and the target is only 'the next highs/lows'. Found for gold but not demonstrated on gold.",
+"gave":"Session VWAP line only: bounce / reject / break-and-retest at VWAP with a candle-failure wick, a risky or a safer entry, stop beyond the wick or VWAP, target the next high/low",
+"strategies":[{
+"name":"5-minute VWAP bounce/reject/break-retest with candle-failure wick; stop beyond wick or VWAP; target next high/low",
+"category":"price_action","timeframes":["5m"],"indicators":[{"name":"VWAP","settings":"session VWAP, bands off, line only"}],
+"summary":"Trade only at the VWAP line: price bounces off it or rejects it, or breaks it and retests. A long wick showing a failed break is the confirmation, then enter on the break of the recent high/low in the trend direction.",
+"long_entry":"Price breaks VWAP, comes back to retest, wick shows failure to continue lower and price reclaims VWAP; risky entry on the reclaim, safer entry after a 5-minute close above VWAP and a break of the highs","short_entry":"Mirror: wick up at VWAP rejected, then a break of the lows","confirmation":"candle failure: a long wick at VWAP (small body)",
+"stop":"risky: below the low reached when it tried to break; safe: below VWAP; short: over VWAP","target":"the next highs (lows)","rr":"not stated as a rule (examples 5:1 and 3.42:1)","trailing":"let the trade run","breakeven":"not stated",
+"sizing":"not stated","session":"not stated","market_conditions":"VWAP sloping with a trend","avoid":"days when VWAP is a flat line; counter-trend trades against the VWAP side","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated",
+"claims":"87% win rate in the title; a student made almost $4,000 in two days",
+"rules":[
+{"kind":"setup","label":"VWAP only","tag":"E","text":"Use a single session VWAP line, bands and fill disabled","quote":"disable upper band One disable lower band one and disable bands fill one this should leave you with a blue line","t":"00:02:10"},
+{"kind":"setup","label":"Four reactions","tag":"E","text":"Enter only at VWAP: bounce, reject, or break and retest","quote":"you're going to look for a bounce and a reject or a break in a retest","t":"00:02:52"},
+{"kind":"entry","label":"Risky entry","tag":"E","text":"Risky entry: when price breaks above VWAP again after failing below it; stop below the low it reached","quote":"you are going to enter this position when we break above vwap and set your stop loss below the low","t":"00:06:19"},
+{"kind":"entry","label":"Safe entry","tag":"E","text":"Safer entry: wait for a 5-minute close over VWAP, then a break of the highs","quote":"wait for the 5- minute close to be over the the vwap line","t":"00:06:19"},
+{"kind":"stop","label":"Below VWAP","tag":"E","text":"For the safer entry, stop below VWAP, target the highs","quote":"you can set your stop loss below vwap and set your target to the exact same spot","t":"00:07:40"},
+{"kind":"entry","label":"Reject short","tag":"E","text":"For a rejection, look for a break of the lows with a stop over VWAP and a target at the lows","quote":"you're going to be looking for is a break in lows with a stop loss over vwap","t":"00:09:05"},
+{"kind":"filter","label":"Flat VWAP","tag":"E","text":"Avoid days when VWAP is flat","quote":"you want to be avoiding the days where vwap is just a flat line","t":"00:11:17"},
+{"kind":"filter","label":"VWAP side","tag":"E","text":"No shorts above VWAP and no longs below it","quote":"if you are above this line you should not be taking positions to the downside","t":"00:11:17"}
+],
+"gaps":["Two entries (risky, safe) offered with no default","'Candle failure' / long wick has no size definition","Target is 'the next highs' with no definition of which swing","Stop for the bounce/reject is only shown on examples","VWAP anchor/session on gold not stated","Not demonstrated on gold (Tesla options)"],
+"similar_existing":["BBM-01"],"similar_note":"BBM-01 is a VWAP break and retest on 5 minutes with 1:2; this has no fixed R and a judgement trigger"}]}

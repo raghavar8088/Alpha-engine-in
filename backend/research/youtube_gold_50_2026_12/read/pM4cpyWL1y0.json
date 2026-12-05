@@ -1,0 +1,70 @@
+{
+  "video": "pM4cpyWL1y0",
+  "channel": "Trade Maven",
+  "title": "GOLD Scalping Trading Strategy 🔥 XAUUSD 1 Minute Trading Strategy #goldstrategy #trading",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Entry, stop and target are all spoken, but the entry zone is 'a point of interest' that may be an order block, a fair value gap, a rejection block, an IFC candle or an inducement sweep, chosen by SMC structure rules he says are taught in his other videos / mentorship and never defines here; which zone to take is a judgement.",
+  "gave": "a 15-minute + 1-minute SMC gold scalp: 4-hour levels once a day, a 15-minute point of interest in the 15-minute bias, a 1-minute order block / FVG with a bullish candle close, stop below the zone, half off at the 50% liquidity with break-even, the rest at the swing",
+  "strategies": [
+    {
+      "name": "15-minute point of interest in the 15-minute bias, a 1-minute order block / fair value gap and a bullish (bearish) candle close; stop beyond the zone, half at the 50% liquidity with break-even, the rest at the swing",
+      "category": "smc",
+      "timeframes": ["4h", "15m", "1m"],
+      "indicators": [
+        {"name": "Session boxes (FX Asian session range indicator, used only to draw the kill zones)", "settings": "New York time: Asia 20:00-00:00, London 02:00-05:00, New York 07:00-10:00"}
+      ],
+      "summary": "Once a day the 4-hour chart gives the important levels and liquidity. The 15-minute chart gives the bias and the point of interest (a fair value gap or order block); when price reaches it he drops to the 1-minute chart, marks SMC structure (inducement, order blocks, fair value gaps) and enters when a bullish candle confirms at one of those zones. Half is closed at the liquidity near 50% of the range with the stop moved to break-even, the rest runs to the swing; he re-enters every time price returns to a zone and confirms until the target is reached.",
+      "long_entry": "15-minute bias bullish and price at a 15-minute point of interest (fair value gap / order block); on the 1-minute chart price comes into a 1-minute order block, fair value gap or rejection block and a bullish candle confirms (single candle order block format); enter on that bullish candle's close (in one example on the retest after the confirmation).",
+      "short_entry": "Not stated as a rule; one example sells from a rejection block down to the next zone after a 15-minute zone failed.",
+      "confirmation": "A bullish candle forming at the zone, in the 'single candle order block' format; no direct entry at a zone without it.",
+      "stop": "Below the level / zone the entry came from, taken on a closing basis; examples show 20-25 pips.",
+      "target": "Full target: the swing high of the SMC break of structure / the nearby liquidity. Half target: the liquidity or point of interest near 50% of that range.",
+      "rr": "Not fixed; examples of 20-25 pips risk for 160-180 pips, and '12-14 times the risk'.",
+      "trailing": "After the half target the rest is trailed for the full target (how is not stated).",
+      "breakeven": "At the half target (about 50% of the range) close 50% and move the stop of the rest to break-even.",
+      "sizing": "not stated",
+      "session": "Kill zones in New York time: Asia 20:00-00:00, London 02:00-05:00, New York 07:00-10:00. Asia down + London down means New York bullish; Asia up + London up means New York down; London is the manipulation session.",
+      "market_conditions": "Trade only in the 15-minute bias direction; zones that come from a proper point of interest, not from mid-range reversals.",
+      "avoid": "Trading against the trend because of a chart pattern / trend-line break; direct entries without confirmation.",
+      "reentry": "Every time price returns to a zone and confirms before the target is reached, enter again; if a trade fails go back to the 15-minute chart and mark the next level.",
+      "max_trades": "No cap; he says four to seven trades form in a day.",
+      "risk_rules": "Keep losses minor; book profit on time and let the rest stop at break-even.",
+      "claims": "Stops of 20-25 pips against targets of 160-180 pips; target 12-14 times the risk; '90% surety' of direction.",
+      "rules": [
+        {"kind": "timeframe", "label": "4-hour once", "tag": "E", "text": "Look at the 4-hour chart once a day for the day's important levels and how far price can reach.", "quote": "4 aavars ek baar dekh lenaa hai ki poore din ke lie jo hai maarket men inportent levals kaun se rahenge", "t": "00:03:32"},
+        {"kind": "session", "label": "Asia zone", "tag": "E", "text": "Asia kill zone is 20:00 to 00:00 New York time.", "quote": "8 raat ke 8:00 baje se 12:00 baje tak jo hai aapakaa eshiyaa kaa chalataa hai", "t": "00:02:08"},
+        {"kind": "session", "label": "London, New York", "tag": "E", "text": "London kill zone is 02:00-05:00 and the New York kill zone 07:00-10:00, New York time.", "quote": "matalab jo nyooyork ke raat ke 2:00 se 5:00 baje tak. phir subah jab 7:00 bajate hain aur 10:00 baje tak", "t": "00:02:08"},
+        {"kind": "filter", "label": "session bias", "tag": "E", "text": "If Asia and London both fell, New York is bullish; if both rose, New York is bearish.", "quote": "agar eshiyan daaun hai, landan daaun hai to thard seshan nyooyork bulish hogaa. agar eshiyan bulish hai, landan bulish hai to nyooyork daaun", "t": "00:06:57"},
+        {"kind": "filter", "label": "15m bias", "tag": "E", "text": "Take the direction from the 15-minute bias and trade the 1-minute SMC structure only that way.", "quote": "15 minat kaa janaralee baayas daayarekshan ko samajho aur 1 minat kaa esaemasee strakchar samajho", "t": "00:25:25"},
+        {"kind": "setup", "label": "15m zone", "tag": "E", "text": "Wait for price to reach a 15-minute point of interest and confirm bullish, then move to the 1-minute chart.", "quote": "15 minat point oph intarest eriyaa pe maarket aake bulish kanpharmeshan de de to usake baad 1 minat men shipht ho jaao", "t": "00:08:22"},
+        {"kind": "entry", "label": "confirmation", "tag": "E", "text": "Confirmation is a bullish candle forming at the zone in the single candle order block format.", "quote": "kanpharmeshan matalab bulish kaindal kaa kanpharmeshan bananaa. singal kaindal ordar blok kaa phormet bananaa", "t": "00:09:05"},
+        {"kind": "entry", "label": "entry", "tag": "E", "text": "When price comes to the entry zone and gives the confirmation, enter (on the bullish candle's close).", "quote": "aapake entree point pe maarket aayaa kanpharmeshan diyaa entree banaa do", "t": "00:09:47"},
+        {"kind": "entry", "label": "candle close", "tag": "E", "text": "The execution is on the close of the bullish candle at the fair value gap / entry point.", "quote": "maarket yahaan pe aayaa. hamane bulish kaindal klojing pe entree egjeekyooshan", "t": "00:14:52"},
+        {"kind": "stop", "label": "stop", "tag": "E", "text": "Stop below the level the trade came from, on a closing basis.", "quote": "agar aap stop los isake jo leval hai usake bilo kaa klojing kaa leke chalate to ye taaraget aapake lie hotaa", "t": "00:09:05"},
+        {"kind": "target", "label": "full target", "tag": "E", "text": "Full target is the swing of the SMC break of structure.", "quote": "ek to phul taaraget aapane rakhaa ki jo sving aaee hai jo aapakaa phul taaraget hai esaemasee ke bos usake hisaab se", "t": "00:09:47"},
+        {"kind": "target", "label": "half target", "tag": "E", "text": "Half target is the point of interest or liquidity level near 50% of the range.", "quote": "50% kee renj ke aasapaas men koee point oph intarest eriyaa ho, koee likviditee leval ho, to usase maark karo", "t": "00:09:47"},
+        {"kind": "management", "label": "break-even", "tag": "E", "text": "At the half target close 50% and move the stop of the rest to break-even.", "quote": "hamane 50% prophit nikaalaa aur baakee ko hamane brek ivan pe stop los lagaa diyaa", "t": "00:09:47"},
+        {"kind": "management", "label": "trail", "tag": "E", "text": "After break-even the rest is trailed for the full target.", "quote": "agalaa jo hai aapakaa brek ivan pe karo stop los aur baakee phul taaraget ke lie aap usako trel karo", "t": "00:11:13"},
+        {"kind": "management", "label": "re-entry", "tag": "E", "text": "Enter again every time price returns to a level and gives an entry.", "quote": "maarket jitanee baar bhee aapako entree de rahaa hai, leval pe aa rahaa hai, usamen kriet karo", "t": "00:14:06"},
+        {"kind": "management", "label": "failed trade", "tag": "E", "text": "Only when a 1-minute trade goes wrong go back to the 15-minute chart for the next zone.", "quote": "agar yah tred pojeeshan galat jaataa hai to aapako 15 minat men shipht hone kee jaroorat hai", "t": "00:24:39"},
+        {"kind": "filter", "label": "no counter-trend", "tag": "E", "text": "Do not trade against the trend on a chart pattern or trend-line break.", "quote": "to ye point kaa aap dhyaan rakhen aur naheen hogaa to phir chalane do vo taaraget tak reech ho gayaa bat agenst d trend men naa jaae", "t": "00:18:21"},
+        {"kind": "risk", "label": "stop size", "tag": "I", "text": "Example stop of 20-25 pips against a target of about 160-180 pips.", "quote": "itanaa saa stop los 20 pips 25 pips taaraget kitanaa hai araaund 180 pips ke aasapaas 160 pips ke aasapaas", "t": "00:23:55"}
+      ],
+      "gaps": [
+        "Which zone counts as a valid point of interest (order block, fair value gap, rejection block, IFC candle, inducement sweep) and which one to take when several exist - he refers to other videos",
+        "How SMC structure, inducement and a valid pullback are marked on the 1-minute chart",
+        "How the 15-minute bias is defined (he speaks of a 'bias change' on a candle close without a rule)",
+        "Entry at the confirmation candle's close or on a retest after it (both shown)",
+        "Exact stop placement and buffer below the zone; 'closing basis' is not defined further",
+        "How the remainder is trailed after break-even",
+        "Whether trades are limited to the kill zones and how the session bias rule is applied",
+        "Short-side rules (only one example)",
+        "How the 4-hour levels are chosen and used",
+        "Position size"
+      ],
+      "similar_existing": ["BG-03", "BG-01"],
+      "similar_note": "Same family as BG-03 (15-minute point of interest, 1-minute entry) but the 1-minute trigger here is a bullish candle at any SMC zone, with a half exit at 50% and break-even; zone choice is discretionary."
+    }
+  ]
+}

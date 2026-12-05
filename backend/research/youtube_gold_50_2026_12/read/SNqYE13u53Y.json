@@ -1,0 +1,36 @@
+{
+  "video": "SNqYE13u53Y", "channel": "The Trading Pinnacle", "title": "💎Best 5-Minute Forex Scalping Strategy for XAUUSD Gold | This Gold Scalping Setup Works Every Day!🚀📈", "language": "hi",
+  "verdict": "complete",
+  "why": "Entry (5-minute candle after the 7:00 PM India candle that does not touch the 7:00 candle's box at all, entered at its close), stop (just beyond the 50% of the box, optionally a safer stop he never defines) and exit (minimum 1:2, more in momentum) are spoken. The 'safer stop' and the extra target are left open and listed as gaps.",
+  "gave": "7:00 PM IST 5-minute candle box, first candle fully outside the box, entry at its close, stop just past the box midpoint, at least 1:2",
+  "strategies": [
+    {
+      "name": "7:00 PM IST 5-minute candle box: first candle fully above/below it, in at its close, stop past the box 50%, 1:2",
+      "category": "breakout",
+      "timeframes": ["5m"],
+      "indicators": [],
+      "summary": "At 7:00 PM India time mark the high and low of the 5-minute candle in a box and its 50% line. When a candle forms completely outside the box (wick and body not touching it), enter at its close; stop just past the 50% line, target at least 1:2.",
+      "long_entry": "A candle forms above the box and does not touch it (not even with its wick); enter long immediately at its close.",
+      "short_entry": "A candle forms below the box and does not touch it (not even with its wick); enter short immediately at its close.",
+      "confirmation": "none beyond the candle not touching the box; colour does not matter.",
+      "stop": "For a short just above the 50% area of the box; for a long just below the 50% area. He also says a safer stop can be placed elsewhere but does not define it.",
+      "target": "Minimum 1:2; beyond that as much as momentum gives.",
+      "rr": "minimum 1:2",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "Starting with 0.1 lot is mentioned as an example only.",
+      "session": "7:00 PM India time candle (5-minute).",
+      "market_conditions": "not stated", "avoid": "Candles that touch the box with wick or body are not entries.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Win rate over 90%; says a stop loss is hit once in about 10 trades.",
+      "rules": [
+        {"kind": "setup", "label": "7 PM box", "tag": "E", "text": "Open the chart at 7:00 PM India time, take the 5-minute candle of 7:00 and box its high and low.", "quote": "shaam ko 7:00 baje 5 minat kee kaindal ko opan karanaa hai aur haaee aur lo ko maark karanaa hai", "t": "00:45"},
+        {"kind": "setup", "label": "50% line", "tag": "E", "text": "Mark the 50% level in the middle of the box.", "quote": "isako aap beech men ek 50% eriyaa maark kar lenaa", "t": "01:29"},
+        {"kind": "entry", "label": "No-touch candle", "tag": "E", "text": "Wait for a candle that forms entirely above or below the box without touching it, wick included; colour is irrelevant.", "quote": "koee bhee ek aisee kaindal bane jo ki is boks ko tach naa kare. usakee vikak bhee phrends is boks ko tach naheen karanee chaahie", "t": "01:29"},
+        {"kind": "entry", "label": "In at close", "tag": "E", "text": "Enter immediately at the close of that candle, long if above the box, short if below.", "quote": "usakee klojing pe imeedietalee aapakee phrends entree plaan hogee", "t": "02:14"},
+        {"kind": "stop", "label": "Past 50%", "tag": "E", "text": "For a short the stop sits a little above the 50% area; for a long it sits below the 50% area.", "quote": "stop los rahegaa agar daaun saaid hai to is 50% ke eriyaa ke thoraa saa oopar", "t": "02:14"},
+        {"kind": "target", "label": "1:2 minimum", "tag": "E", "text": "Take at least 1:2; more can be captured in momentum.", "quote": "taaraget aap minimam 1:2 to phrends le sakate ho", "t": "02:58"}
+      ],
+      "gaps": ["The 'safer' stop alternative (shown at an unnamed place) is not defined", "How the rest of the move beyond 1:2 is exited (no trail or level)", "Buffer size past the 50% line (he says 'a little', one or two pips would be too tight)", "The 'golden point' he promises at the end of the video is not in the transcript", "Whether the trade can be taken at any time of day after 7:00 PM or only for a limited window, and whether only the first qualifying candle is traded", "Gold time zone: 7:00 PM India time (13:30 UTC) as spoken", "Whether the box may be breached by earlier candles before the no-touch candle (he says earlier candles touch it, then one that does not appears)"],
+      "similar_existing": [], "similar_note": "No close match: a fixed-clock 5-minute box with a no-touch candle outside it and a midpoint stop; nearest family is the 9:30 range books (JR-04) but the trigger and clock differ."
+    }
+  ]
+}

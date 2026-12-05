@@ -1,0 +1,17 @@
+{"video":"mq01qKvqgP8","channel":"The Trading Academy","title":"Ultimate GOLD Trading Strategy For 2026 (4 Simple Steps)","language":"en",
+"verdict":"ambiguous",
+"why":"Entry (buy stop over the break of the high), stop (under the swing low) and 1:2 target are spoken, but the setup relies on undefined judgement: which bearish candles count as liquidity points, what a market structure shift is, and which demand zone to use. Only the long side is shown.",
+"gave":"1-hour buy stop over a structure-shift high after a liquidity grab and a retrace to the 0.5 fib, stop under the swing low, 1:2",
+"strategies":[{"name":"Daily/4h bullish bias, liquidity grab, 0.5 discount, 1h structure shift buy stop, swing-low stop, 1:2","category":"smc","timeframes":["1d","4h","1h"],
+"indicators":[{"name":"Fibonacci retracement","settings":"0.5 level of the swing"}],
+"summary":"Daily structure bullish; a liquidity point (small bearish candles in the impulse) taken on 4h with a structure shift; price retraces to at least the 0.5 and into demand; on 1h a buy stop is placed over the break of the high after the same sequence.",
+"long_entry":"Buy stop above the 1h overall high break after liquidity grab, 0.5 retrace and structure shift","short_entry":"not stated (mirror implied only)","confirmation":"4h structure shift bearish to bullish; liquidity taken; retrace to at least 0.5; demand zone",
+"stop":"Under the overall swing low","target":"1:2 risk to reward","rr":"1:2","trailing":"not stated","breakeven":"not stated","sizing":"not stated","session":"not stated","market_conditions":"Bullish daily trend","avoid":"not stated","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated","claims":"not stated",
+"rules":[
+{"kind":"filter","label":"Daily bias","tag":"E","text":"Daily market structure must be bullish with higher highs and higher lows","quote":"gold is trending in towards the upside, putting in higher highs and higher lows","t":"00:00:00"},
+{"kind":"setup","label":"Premium discount","tag":"E","text":"Price should retrace at least to the 0.5 Fibonacci level","quote":"we want to see the market at least retrace into, let's say, the 0.5 Fibonacci retracement level","t":"00:02:54"},
+{"kind":"entry","label":"Buy stop","tag":"E","text":"Buy stop above the overall high break","quote":"I'm going to place a buy stop on top of the overall high break with my stop loss underneath the overall swing low","t":"00:05:01"},
+{"kind":"stop","label":"Swing low","tag":"E","text":"Stop under the overall swing low","quote":"with my stop loss underneath the overall swing low and we're going to target a one to two risk to reward","t":"00:05:01"},
+{"kind":"target","label":"1:2","tag":"E","text":"Target 1:2","quote":"we're going to target a one to two risk to reward","t":"00:05:01"}],
+"gaps":["Which bearish candles are liquidity points is judged by eye","Market structure shift not defined in bars","Which demand zone is not defined","Which swing low (4h or 1h) not stated","Short side not shown","Session not stated"],
+"similar_existing":["TP-01H"],"similar_note":"not the same; discount + structure shift buy stop with swing stop 1:2"}]}

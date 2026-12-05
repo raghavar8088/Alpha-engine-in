@@ -1,0 +1,42 @@
+{
+  "video": "jSce35pRyCA", "channel": "HOLD with Priyank Live", "title": "Bas 1 Indicator Strategy Sikh Lo Gold & Silver Scalping Aasan Ho Jayegi | Priyank Sharma", "language": "hi",
+  "verdict": "complete",
+  "why": "Demonstrated on the gold token on Delta Exchange India (gold and silver tokens) on the 15-minute chart. Entry (neckline break after a Bollinger band touch, a swing low, a fake-out and a W or M), stop (below the swept low) and exit (1:1.25 for 60 percent, rest trailed on the Bollinger middle line or 2.25-2.5R) are spoken, with some gaps on the exact first target and the immediate fake-out rule.",
+  "gave": "a 15-minute Bollinger (20, 2) double bottom/top with a fake-out of the first low (high), a neckline break entry, stop below the swept low, 60 percent at 1.25R and the rest trailed",
+  "strategies": [
+    {
+      "name": "Gold 15-minute Bollinger (20, 2) W / M: band touch, swing low swept by the second low, neckline break, stop under the low, 1.25R then trail",
+      "category": "price_action",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "Bollinger Bands", "settings": "length 20, deviation 2 (middle line is an SMA 20)"}],
+      "summary": "Price first touches the lower (upper) band; the swing low (high) after that touch is marked. Price makes a swing high (low), then falls back and sweeps the first low (right-hand low goes below it), forming a W (M). The neckline break is the entry with the stop under the swept low and a first target of 1.25R.",
+      "long_entry": "Price at the lower band, first swing low marked, a swing high between, then a second low that fakes out (sweeps) the first; buy when price breaks above the swing high between them (the neckline).",
+      "short_entry": "Mirror at the upper band: an M whose right-hand high sweeps above the first high; sell the break of the low between.",
+      "confirmation": "Wait for the fake-out candle to close; he later waits for two candle closes beyond the neckline before entering at the next candle's open.",
+      "stop": "Below the low that was swept (long); mirror above for shorts.",
+      "target": "First target 1.25R with 60 percent of the position booked; second target at 2.25-2.5R or trail.",
+      "rr": "first target 1:1.25 (he also says 1.125 once)", "trailing": "Hold while price does not close beyond the Bollinger middle line (SMA 20); can also move the stop to a swing low.",
+      "breakeven": "not stated", "sizing": "Book 60 percent at the first target", "session": "London or New York; avoid the weekend because the contracts do not trade",
+      "market_conditions": "not stated", "avoid": "Skip if the fake-out is immediate and the neckline is not broken soon after; skip weekends", "reentry": "If an immediate fake-out is followed by a break of the high within one or two candles, entry is allowed again",
+      "max_trades": "not stated", "risk_rules": "paper trade at least 30 trades of the strategy",
+      "claims": "setup appears about once or twice in 10 days on 15 minutes; 3-4 times a week on 5 minutes",
+      "rules": [
+        {"kind": "timeframe", "label": "15 minute", "tag": "E", "text": "Use the 15-minute chart.", "quote": "to 15 minat kaa taaim phrem ham logon ne chaart par lagaa liyaa", "t": "00:03:26"},
+        {"kind": "setup", "label": "Bollinger", "tag": "E", "text": "Bollinger Bands with length 20 and a deviation of 2.", "quote": "yahaan par aapako do hee rakhanaa hai. isako naa teen keejie naa ek keejie.", "t": "00:04:51"},
+        {"kind": "setup", "label": "At the band", "tag": "E", "text": "Price must be near the lower or upper band.", "quote": "yaa to loar baind ke paas yaa apar baind ke paas.", "t": "00:10:16"},
+        {"kind": "setup", "label": "W or M", "tag": "E", "text": "A W or M must form whose right-hand point fakes out the first.", "quote": "dabloo yaa em bananaa chaahie. lekin jisamen raait vaalaa phek aaut honaa chaahie.", "t": "00:10:16"},
+        {"kind": "setup", "label": "Fake-out wick", "tag": "E", "text": "Fake-out by a wick: price goes beyond the swing low with a wick and closes back.", "quote": "pahalaa phek aaut hogaa kab? jab maarket vik maar ke neeche aa jaaegee.", "t": "00:11:45"},
+        {"kind": "entry", "label": "Neckline break", "tag": "E", "text": "Entry when price breaks the high between the two lows; the stop sits at the low and the minimum is about 1.125R.", "quote": "usake baad jaise hee nek laain tootegee ham log yahaan par entree karenge. ye hamaaraa stop los hogaa aur minimam 1.125 hamaaraa aar hogaa.", "t": "00:07:33"},
+        {"kind": "entry", "label": "Two closes", "tag": "I", "text": "In his live example he waits for two closes above the neckline, then enters at the next candle's open.", "quote": "do kaindal stik oopar ban gaee. maarket kee klojing doosaree isake oopar ho gaee.", "t": "00:18:09"},
+        {"kind": "stop", "label": "Stop under low", "tag": "I", "text": "Stop is below the low that was swept.", "quote": "stop los aapakaa jo rahegaa vah yah jo lo gayaa", "t": "00:18:09"},
+        {"kind": "target", "label": "First target", "tag": "E", "text": "First target 1:1.25 on the break; trail the second part.", "quote": "jaise hee maarket isake oopar brekau kare aapakaa 1:1.25 pahalaa taaraget aur doosaraa taaraget to aap trel kar lo", "t": "00:13:55"},
+        {"kind": "management", "label": "Book 60%", "tag": "E", "text": "After the first target book 60 percent of the position.", "quote": "lekin pahalaa taaraget hone ke baad aapako 60% pojeeshan ko buk kar lenaa hai", "t": "00:20:13"},
+        {"kind": "exit", "label": "Trail on SMA 20", "tag": "E", "text": "Trail with the middle Bollinger line, SMA 20, and hold while price does not close beyond it.", "quote": "treling ke lie aapako yooz karanaa hai aapakaa ye esaemae 20 jo ye beech vaalaa baind hai ye vaalaa", "t": "00:19:33"},
+        {"kind": "filter", "label": "Immediate fake-out", "tag": "E", "text": "If an immediate fake-out happens the trade can be cancelled.", "quote": "bat agar imeediet phek aaut ho jaae to aap imeedietalee kainsil kar sakate ho tred ko aur egjit kar sakate ho.", "t": "00:14:36"},
+        {"kind": "session", "label": "London / New York", "tag": "E", "text": "Trade between the London and New York sessions only.", "quote": "tred hameshaa hee aap log landan seshan yaa nyooyork seshan ke beech men hee tred karane kee koshish karen", "t": "00:16:42"}
+      ],
+      "gaps": ["exact first target: said 1.125, 1:1.25 and 1.25R", "whether the stop is under the wick low or the close low of the sweep not exact ('jo lo gaya hua hai isake neeche')", "'immediate fake-out' is described as a valid fake-out (two closes) and also as a reason to cancel", "entry as a stop order through the neckline vs after one or two closes beyond it", "short side only by mirror", "second target is either 2.25-2.5R or a trail on the SMA 20 close", "session times not given", "re-entry rule after immediate fake-out is loose (one or two candles)"],
+      "similar_existing": [], "similar_note": "no Bollinger double-bottom fake-out on the desk; TC-04 and TL-02 use Bollinger bands differently"
+    }
+  ]
+}

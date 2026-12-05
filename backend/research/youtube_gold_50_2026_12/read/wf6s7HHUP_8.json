@@ -1,0 +1,68 @@
+{
+  "video": "wf6s7HHUP_8",
+  "channel": "Trader DNA",
+  "title": "🔴 These Settings NEVER FAIL! - This Strategy Makes Losing IMPOSSIBLE!",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "The exit is never stated for the main setup: he gives the entry (EMA 25 / 75 / 140 trend, pullback to an EMA, RSI 75 on the trend's side of 50, Stochastic 14,3,3 crossing inside the 80 / 20 zone) and a stop ('right above the 140 EMA'), but the only target words are '1:1.5 or 1:2 max' for the weaker setup where the Stochastic never reached the zone, and '1:5, even 1:10' as a promise. The timeframe is never stated either. Generic (any market), not gold-specific.",
+  "gave": "an EMA 25 / 75 / 140 trend pullback with RSI (75) above / below 50 and a Stochastic (14, 3, 3) cross in the overbought / oversold zone, stop beyond the EMA 140, no target and no timeframe",
+  "strategies": [
+    {
+      "name": "EMA 25 / 75 / 140 trend, a pullback to an EMA with RSI (75) on the trend's side of 50 and the Stochastic (14, 3, 3) crossing inside 80 / 20; stop beyond the EMA 140, target not stated",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [
+        {"name": "EMA", "settings": "25, 75 and 140 (his case-study numbers; he says to test per market - an earlier example uses 50, 110, 250)"},
+        {"name": "RSI", "settings": "75, level 50"},
+        {"name": "Stochastic", "settings": "14, 3, 3 with levels 80 and 20"}
+      ],
+      "summary": "The three EMAs set the trend: price below all three and all sloping down is bearish (mirror for bullish). On a pullback up to one of the EMAs the RSI (75) must still be below 50, and the sell comes when the Stochastic (14, 3, 3) lines are inside the overbought zone and cross down. The stop goes right above the EMA 140. No target or exit is given for this main setup.",
+      "long_entry": "Price above the EMA 25, 75 and 140, all sloping up; price pulls back to one of the EMAs; RSI (75) still above 50; the Stochastic (14, 3, 3) is in the oversold zone below 20 (given as the mirror; the cross up is not demonstrated).",
+      "short_entry": "Price below the EMA 25, 75 and 140, all sloping down; price pulls back up to one of the EMAs (his clean example reaches the 75 and the 140); RSI (75) still below 50; the Stochastic (14, 3, 3) lines are inside the overbought zone above 80 and cross downward - sell.",
+      "confirmation": "All three must line up: EMAs for direction, RSI (75) vs 50 for strength, Stochastic in the zone for timing. A pullback where the Stochastic turns before reaching the zone is a weaker signal.",
+      "stop": "Right above the EMA 140 (stated for the sell that formed at the EMA 140; mirror below it for a buy is not spoken).",
+      "target": "not stated (only '1:1.5 or 1:2 max' for the weaker setup where the Stochastic has not reached the overbought zone)",
+      "rr": "not stated for the main setup; 1:1.5 or 1:2 max for the weaker one; '1:5, even 1:10' is a promise, not a rule",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "For the weaker signal: 'maybe you don't go full position' or skip it.",
+      "session": "not stated",
+      "market_conditions": "Trending markets only: EMAs lined up and clearly sloping, price respecting them.",
+      "avoid": "Sideways markets (EMAs flat, price slicing through them); Stochastic signals when the EMAs and RSI do not confirm.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "'Almost every signal becomes shockingly accurate', 'risk reward ratios of 1:5, even 1:10', '100% mechanical' - claims only; no test or results shown.",
+      "rules": [
+        {"kind": "setup", "label": "three EMAs", "tag": "E", "text": "The trend is read from three EMAs: 25, 75 and 140.", "quote": "We're using our three custom EMA lines. the 25 period EMA, the 75 period EMA, and the 140 period EMA", "t": "00:14:25"},
+        {"kind": "filter", "label": "trend side", "tag": "E", "text": "Price above the EMAs with the EMAs sloping up is bullish; price below with the EMAs sloping down is bearish.", "quote": "If price is above and EMAs are sloping up, you're in a bullish market. If price is below and EMAs are sloping down, it's bearish", "t": "00:16:33"},
+        {"kind": "filter", "label": "EMA order", "tag": "E", "text": "In an uptrend the EMAs are stacked short over medium over long with price above them.", "quote": "with the short-term on top, medium in the middle, and long-term on the bottom, and prices staying above them", "t": "00:15:06"},
+        {"kind": "filter", "label": "trend only", "tag": "E", "text": "Trade only when the market is trending.", "quote": "you only want to trade when the market is trending", "t": "00:16:33"},
+        {"kind": "setup", "label": "pullback zones", "tag": "E", "text": "The pullback is expected to turn at the EMA 25; if that breaks, at the 75; if that breaks, at the 140.", "quote": "First, check the 25. If that breaks, watch the 75. If that breaks, the 140 is your final barrier", "t": "00:20:52"},
+        {"kind": "filter", "label": "RSI length", "tag": "E", "text": "RSI with a period of 75 (matched to the middle EMA).", "quote": "We're using the 75 period RSI. Why 75? Because it matches the middle EMA in our setup", "t": "00:25:44"},
+        {"kind": "filter", "label": "RSI 50", "tag": "E", "text": "When price touches an EMA the RSI must still be above 50 for a buy or below 50 for a sell.", "quote": "the RSI is still above 50 for bullish or below 50 for bearish. That's your green light", "t": "00:27:09"},
+        {"kind": "setup", "label": "stochastic", "tag": "E", "text": "Stochastic oscillator with the standard 14, 3, 3 settings.", "quote": "We're using the classic stochastic settings, the 1433", "t": "00:29:58"},
+        {"kind": "setup", "label": "80 / 20", "tag": "E", "text": "80 is the overbought level and 20 the oversold level.", "quote": "We use level 80 as the overbought zone and level 20 as the oversold zone", "t": "00:29:58"},
+        {"kind": "entry", "label": "sell watch", "tag": "E", "text": "In a bearish trend the Stochastic lines entering the zone above 80 starts the watch for a sell.", "quote": "When the stochcastic lines enter the overbought zone above 80 during a bearish trend, we start watching for a sell entry", "t": "00:30:38"},
+        {"kind": "entry", "label": "buy watch", "tag": "E", "text": "In a bullish trend the Stochastic lines entering the zone below 20 starts the watch for a buy.", "quote": "When they enter the oversold zone below 20 during a bullish trend, we watch for a buy entry", "t": "00:30:38"},
+        {"kind": "entry", "label": "cross", "tag": "E", "text": "The sell is taken when the Stochastic lines cross downward inside the overbought zone after price has reached the EMA (the 140 in his example) with the RSI still bearish.", "quote": "When that cross happens after price hits the 140 EMA and the RSI still says bearish, that's when you hit that sell button like a pro", "t": "00:34:06"},
+        {"kind": "stop", "label": "stop", "tag": "E", "text": "Stop right above the EMA 140.", "quote": "where should you place your stop loss? Easy. right above the 140 EMA", "t": "00:34:06"},
+        {"kind": "target", "label": "weak setup", "tag": "E", "text": "Only for the weaker setup (price at the EMA, RSI on side, Stochastic not yet in the zone): a tight 1:1.5 or at most 1:2.", "quote": "tight riskreward ratio, like 1:1.5 or 1:2 max. That way, even if the trade only goes a short distance before turning back", "t": "00:33:25"},
+        {"kind": "management", "label": "weak signal", "tag": "E", "text": "A Stochastic turn that never reached the zone is not the clean setup: reduce the position or skip it.", "quote": "So maybe you don't go full position here, or maybe you skip it and wait for the next golden setup", "t": "00:35:31"}
+      ],
+      "gaps": [
+        "Target / exit for the main setup is never stated (the incomplete part)",
+        "Timeframe is never stated",
+        "Stop for an entry at the EMA 25 or EMA 75 is not stated (only 'right above the 140 EMA' in the example that reached the 140); the buy-side stop is not spoken",
+        "How near the EMA counts as a touch, and whether the entry needs a close back beyond the EMA",
+        "How the slope of the EMAs is measured and whether all three must be stacked in order",
+        "Whether the cross is %K through %D inside the zone or the lines leaving the zone; how many bars after the touch it may come",
+        "The EMA periods are meant to be found by testing per market (25 / 75 / 140 here, 50 / 110 / 250 in the first example)",
+        "Buffer beyond the EMA 140 for the stop",
+        "Session, sizing, re-entry and maximum trades are not stated"
+      ],
+      "similar_existing": ["UKS-01", "DT-03", "TDN-01"],
+      "similar_note": "Same family as UKS-01 (EMA side plus the Stochastic 14,3,3 turning out of the zone) and DT-03 (Stochastic with RSI 50); differs by the EMA 25 / 75 / 140 stack with a pullback to one of them, RSI (75) at 50 and a stop beyond the EMA 140 with no target. Same channel as TDN-01 and TDN-02."
+    }
+  ]
+}

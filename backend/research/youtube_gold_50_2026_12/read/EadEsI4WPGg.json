@@ -1,0 +1,97 @@
+{
+ "video": "EadEsI4WPGg",
+ "channel": "TakePropips Trading Solutions",
+ "title": "I Tested the CCI + MACD Strategy on Gold... Here's What Happened #ForexTrading",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Demonstrated on gold (XAUUSD) on the 1-hour chart, said to suit H1, H4 and D1 (medium to higher timeframes). No trading-hours window. The entry is stated but the stop and target are only listed as EA options (support/resistance zones, ATR multiple, risk-to-reward or fixed points) with no default or values, and the results are never shown in the transcript.",
+ "gave": "A CCI (14) cross of -100 / +100 together with a MACD (12, 26, 9) line cross as the entry; stop and exit left to an EA's options",
+ "strategies": [
+  {
+   "long_entry": "CCI crosses above -100 from below while the MACD line crosses above its signal line",
+   "short_entry": "CCI crosses below +100 from above while the MACD line crosses below its signal line",
+   "confirmation": "Both crosses together; otherwise no signal",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 1-hour CCI (14) crossing back over -100 (+100) on the same bar as a MACD line cross (entry only; stop and exit not stated)",
+   "category": "intraday",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "CCI",
+     "settings": "14, levels -100 and +100"
+    },
+    {
+     "name": "MACD",
+     "settings": "12, 26, 9"
+    }
+   ],
+   "summary": "Buy when the CCI crosses above -100 from below and the MACD line crosses above its signal line at the same time; sell when the CCI crosses below +100 from above and the MACD crosses below its signal. The stop and take profit are only described as EA options.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Settings",
+     "tag": "E",
+     "text": "CCI period 14, MACD 12/26/9",
+     "quote": "the CCI uses a 14-period setting while the MACD uses the standard 12, 26, and 9 settings.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "CCI up",
+     "tag": "E",
+     "text": "Buy needs the CCI to cross above -100 from below",
+     "quote": "For a buy signal, the CCI first needs to cross above the minus 100 level from below.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "MACD up",
+     "tag": "E",
+     "text": "At the same time the MACD line crosses above its signal line",
+     "quote": "At the same time, the MACD line also needs to cross above its signal line, confirming a bullish shift in momentum.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "Sell needs the CCI to cross below +100 from above and the MACD below its signal",
+     "quote": "The CCI needs to cross below the positive 100 level from above, suggesting that bullish momentum may be weakening",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "timeframe",
+     "label": "H1",
+     "tag": "E",
+     "text": "Tested on XAUUSD 1-hour; suited to H1, H4, D1",
+     "quote": "I'm going to run the strategy through 100 trades on XAUUSD using the 1-hour time frame to see how it actually performs.",
+     "t": "00:00:02"
+    }
+   ],
+   "gaps": [
+    "Stop loss placement: only 'support and resistance zones or an ATR multiplier' offered, no default or value",
+    "Take profit: ATR multiple, risk-to-reward or fixed points offered, no default or value",
+    "No exit rule (opposite signal) stated",
+    "Whether 'at the same time' means the same bar or within a few bars",
+    "Trading hours",
+    "Results are never shown in the transcript"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match on the desk."
+  }
+ ]
+}

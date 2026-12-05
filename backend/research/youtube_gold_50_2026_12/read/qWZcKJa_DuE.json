@@ -1,0 +1,5 @@
+{"video":"qWZcKJa_DuE","channel":"Ztech","title":"Gold Trading Strategy for Beginners 2026 | TradingView Free Indicator | Ztech","language":"hi",
+"verdict":"blocked",
+"why":"Demonstrated on gold 1-minute charts. The entry is the first signal of a TradingView 'Q Trend' indicator after an EMA 50/200 cross, and its formula and settings are not given (only 'leave as is'), so the trigger cannot be coded; stop is below the EMA or swing and target 1:3.",
+"gave":"EMA 50/200 cross for side, first Q Trend signal after the cross, stop under the EMA or swing, 1:3",
+"strategies":[]}

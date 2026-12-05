@@ -1,0 +1,94 @@
+{
+ "video": "h7if01KgygY",
+ "channel": "Forex Salary",
+ "title": "PART-2 15-Minute Trading Strategy for GOLD, Forex & Crypto | Scalping & Intraday Tips\"#xauusd",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Generic (gold/forex/crypto, he demonstrates on a gold-style chart); timeframes are the 1-hour trend with a 15-minute entry chart (5-minute not used here); he does not say it works on any timeframe and gives no trading-hours window. The counter-trend plan (wait for 15-minute structure break, then a retest at support) is described, but the stop and target are only loosely located and the levels are drawn by eye.",
+ "gave": "Scenario 2: 1-hour uptrend with the 15-minute trend down; wait for the 15-minute structure to break, then buy a retest of the support level with volume confirmation.",
+ "strategies": [
+  {
+   "long_entry": "After the 15-minute structure breaks, buy a retest of the support level.",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Beyond where the market started the move (his preference).",
+   "target": "Around the previous high.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 1-hour uptrend with 15-minute downtrend: buy the retest after the 15-minute structure breaks (stop and target by eye)",
+   "category": "price_action",
+   "timeframes": [
+    "1h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Volume",
+     "settings": "rising volume on the break"
+    }
+   ],
+   "summary": "Trade in the 1-hour direction. If the 15-minute is moving against it, do not buy until the 15-minute swing level is broken, then buy the retest of the support level.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "1h direction",
+     "tag": "E",
+     "text": "Buy only if the 1-hour trend is up, sell if it is down.",
+     "quote": "agar hamen ap trend hai to ham baay ke lie dekhenge agar daaun tred hai to ham sel ke lie dekhen",
+     "t": "00:02:23"
+    },
+    {
+     "kind": "entry",
+     "label": "Break first",
+     "tag": "E",
+     "text": "Do not buy until the 15-minute level breaks, then buy the retest.",
+     "quote": "par maarket agar yahaan par gaee aur is leval ko brek kiyaa tabhee phir ham yahaan par reetest ke saath baay",
+     "t": "00:08:03"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Wait for price to come back to the support level and enter there.",
+     "quote": "hamen entree lenee hai etaleest maarket dobaaraa se is saport leval pe aae to phir ham yahaan par isamen entree le sakate hain",
+     "t": "00:12:31"
+    },
+    {
+     "kind": "stop",
+     "label": "Start of move",
+     "tag": "E",
+     "text": "Stop on the safe side, ideally where the market started.",
+     "quote": "stop los seph saaid men aap yaa to yahaan par rakh sakate hain par jo jahaan se maarket ne staart kiyaa thaa agar aap vahaan par rakhenge to betar rahegaa",
+     "t": "00:13:15"
+    },
+    {
+     "kind": "target",
+     "label": "Previous high",
+     "tag": "E",
+     "text": "Target near the previous high.",
+     "quote": "aur ham preeviyas aaee ke aasapaas yahaan par taaraget dekh sakate hain",
+     "t": "00:13:15"
+    }
+   ],
+   "gaps": [
+    "Level and structure drawn by eye, no swing definition",
+    "Stop is 'safe side' or where the move started, not one fixed rule",
+    "Target is 'around the previous high' with no R multiple",
+    "Volume confirmation is not defined",
+    "Sell side only mirrored",
+    "Scenario 1 (trends agree) is in Part 1, not covered here"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match"
+  }
+ ]
+}

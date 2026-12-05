@@ -38,6 +38,8 @@ sys.path.insert(0, str(RESEARCH / "youtube_index_v2_2026_12"))
 import iv_strategies as IVS  # noqa: E402,F401  (adds the Index option buying Version 2 strategies to YCS.STRATEGIES)
 sys.path.insert(0, str(RESEARCH / "youtube_gold_v2_2026_11"))
 import gv_strategies as GVS  # noqa: E402,F401  (adds the Gold Version 2 strategies to YCS.STRATEGIES)
+sys.path.insert(0, str(RESEARCH / "youtube_gold_50_2026_12"))
+import g50_strategies as G50S  # noqa: E402,F401  (adds the YouTube 50 gold strategies to YCS.STRATEGIES)
 sys.path.insert(0, str(RESEARCH / "youtube_v2_2026_11"))
 import v2_strategies as V2S  # noqa: E402,F401  (adds the Version 2 strategies to YCS.STRATEGIES)
 YM.SPLITS.setdefault("ETHUSD", YM.SPLITS["BTCUSD"])      # DR-04 trades ether (Delta ETHUSD) through the same engine

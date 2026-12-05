@@ -1,0 +1,59 @@
+{
+  "video": "5wWvw8TK7UM",
+  "channel": "Forex Worker",
+  "title": "XAU/USD (GOLD) 5 minute Scalping Trading Strategy | support and resistance zones | Price Action 2022",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Shown on the XAUUSD 5-minute chart (about 400 words, mostly music). The target (1:2) is spoken on every trade, but the trigger is a 'confirmation' / 'rejection' at hand-drawn support and resistance zones or trend lines that is never defined (the only concrete cases: a red candle after resistance rejects price a second time, a trend line's third touch), and the stop is either the last low (high) of the candle or the zone itself, with no default.",
+  "gave": "a 5-minute gold scalp: draw support / resistance zones and two-point trend lines, trade the rejection there (or the retest of a broken trend line), stop at the candle's last low (high) or at the zone, 1:2",
+  "strategies": [
+    {
+      "name": "5-minute gold: a rejection candle at a drawn support / resistance zone or a trend line's third touch; stop at the candle's low (high) or the zone, 1:2",
+      "category": "price_action",
+      "timeframes": ["5m"],
+      "indicators": [],
+      "summary": "On the 5-minute XAUUSD chart he draws support and resistance zones and trend lines through two lows (highs), then waits for the market to reject them. A 'confirmation' there (a red candle after resistance rejects price for the second time, the trend line's third touch, or a retest after a trend line breaks) is traded with the stop at the last low (high) of the candle or at the zone, for 1:2.",
+      "long_entry": "A rejection / 'confirmation' at a drawn support zone, at a rising trend line's third touch, or after a broken trend line is retested: buy (the exact candle trigger is not defined)",
+      "short_entry": "Price rejected from a resistance zone (in the example for the second time) and a red candle forms: sell; also a sell 'confirmation' after a retest",
+      "confirmation": "'Rejection' / 'confirmation' at the zone or line - not defined beyond the example of a red candle forming after the second rejection at resistance",
+      "stop": "At the last low (high) of the candle, or at the support (resistance) area - both are used, no default",
+      "target": "1:2 risk to reward",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated (several trades on the same zones are shown in one session)",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Every trade shown is called a win ('we won the trade', 'we won this trade too'); no statistics",
+      "rules": [
+        {"kind": "timeframe", "label": "5 minutes", "tag": "E", "text": "Gold (XAUUSD) on the 5-minute chart.", "quote": "today we are going to trade on xa usd asset in five minute time frame", "t": "00:00:05"},
+        {"kind": "setup", "label": "Zones", "tag": "E", "text": "Draw support zones and wait for the market's rejection there.", "quote": "we will make support zone and wait for markets rejection to take profitable trades", "t": "00:00:05"},
+        {"kind": "entry", "label": "Buy at support", "tag": "E", "text": "A confirmation from the support area: buy.", "quote": "once again we got confirmation from our support area we take by trade", "t": "00:00:52"},
+        {"kind": "stop", "label": "Candle low", "tag": "E", "text": "Buy stop at the last low of the candle; risk to reward 1:2.", "quote": "we set stop loss at last low of the candle and risk to reward well one is to two", "t": "00:00:52"},
+        {"kind": "entry", "label": "Sell at resistance", "tag": "E", "text": "Resistance rejects price for the second time and a red candle forms: sell.", "quote": "market got rejection from resistance zone second time and a red candle formed we will take cell trade", "t": "00:01:40"},
+        {"kind": "stop", "label": "Candle high", "tag": "E", "text": "Sell stop at the last high of the candle; take profit 1:2.", "quote": "we set stop loss at last high of the candle and take profit one is to two", "t": "00:01:40"},
+        {"kind": "stop", "label": "Zone stop", "tag": "E", "text": "In another buy the stop is set at the support area itself.", "quote": "market face rejection so we take by trade we will set stop loss at support area", "t": "00:01:40"},
+        {"kind": "setup", "label": "Trend lines", "tag": "E", "text": "Trend lines are drawn through two lows and through two highs, and a rejection on them is awaited.", "quote": "now we will place a trendline from two highs of the market and wait for market rejection on it to take profitable trades", "t": "00:02:22"},
+        {"kind": "entry", "label": "Third touch", "tag": "E", "text": "The trend line's third touch (rejection) confirms a buy.", "quote": "we got a confirmation from the trendline for the third time it's a confirmation of by trade", "t": "00:03:14"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Risk to reward 1:2 on every trade.", "quote": "we will set stop loss at last low of the candle and risk to reward will one is to two", "t": "00:03:14"},
+        {"kind": "entry", "label": "Broken line", "tag": "E", "text": "When the market does not respect (breaks) the trend line, a retest gives a buy confirmation.", "quote": "the market didn't respect the trend line after a retest we got a confirmation of by trade", "t": "00:03:59"},
+        {"kind": "stop", "label": "Resistance stop", "tag": "E", "text": "A sell after a retest, stop at the resistance area, 1:2.", "quote": "after a re-test of the market we got a confirmation of cell trade we will set stock loss at resistance area", "t": "00:04:41"}
+      ],
+      "gaps": [
+        "How to draw a support / resistance zone (number of touches, width, lookback) is never stated.",
+        "'Rejection' / 'confirmation' is never defined; the only concrete case is a red candle after the second rejection at resistance.",
+        "Which touch is traded: the second (resistance example) or the third (trend-line example).",
+        "Stop: the last low (high) of the candle or the zone itself - no default and no buffer; 'the candle' is presumably the confirmation candle.",
+        "Entry price (the confirmation candle's close or the next open) is not stated.",
+        "The broken-trend-line retest variant is shown once without its own rules.",
+        "No trend filter, session, maximum trades or invalidation rule is given."
+      ],
+      "similar_existing": ["SB-06", "PT-01"],
+      "similar_note": "Same level-rejection idea as SB-06 (sweep at a tested level, pause-candle or rejection trigger) and PT-01 (stop hunt at a tested level with the 1-hour trend, 2R); this one needs no sweep and no trend filter - a plain rejection at a hand-drawn zone or trend line, stop at the candle or the zone, 1:2."
+    }
+  ]
+}

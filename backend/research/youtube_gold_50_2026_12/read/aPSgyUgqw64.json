@@ -1,0 +1,41 @@
+{
+  "video": "aPSgyUgqw64", "channel": "Mulham Trading", "title": "BEST Gold Scalping Strategy (1 Candle)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Demonstrated on gold (XAUUSD), mostly 1-hour structure with 5-minute entries; the speaker says it works on almost all timeframes and other volatile pairs as long as a higher/lower pair is aligned (4h with 15m, 1h with 5m, 15m with 1m). No trading-hours window is stated. The entry is 'any confirmation you use' (market structure shift, break, or an engulfing inside the zone) and the target is a list of alternatives (a high, an imbalance, another engulfing, fixed RR) with no default, so it cannot be coded without choosing; only the stop (below the engulfing candle) is firm.",
+  "gave": "A fresh break of structure, the engulfed candle inside that move as a zone, an immediate pullback into it, then a lower-timeframe confirmation of the trader's choice; stop below the zone, target flexible.",
+  "strategies": [
+    {
+      "name": "Fresh break of structure, engulfed-candle zone retest, lower-timeframe confirmation (1h zone / 5m entry), stop below the zone, target open",
+      "verdict": "ambiguous",
+      "category": "price_action",
+      "timeframes": ["1h", "5m", "4h", "15m", "1m"],
+      "indicators": [],
+      "summary": "After a fresh break of structure the candle(s) that were engulfed in the move are marked as a zone. When price pulls straight back into the zone the trader drops to the aligned lower timeframe and takes any confirmation. Sells are the mirror.",
+      "long_entry": "Price returns into the marked engulfed candle after a fresh bullish break of structure; on the lower timeframe enter on a market structure shift then continuation, a break, or an engulfing inside the engulfing (the speaker leaves the confirmation to the trader).",
+      "short_entry": "Mirror: fresh bearish break of structure, bearish engulfed zone, price returns, lower-timeframe confirmation.",
+      "confirmation": "Any lower-timeframe confirmation (structure shift, break, engulfing inside the zone); not fixed.",
+      "stop": "Below the engulfing candle (below the entry if the entry is made on a rejection the trader trusts).",
+      "target": "Not fixed: fixed reward to risk, another break of structure, a high, an imbalance, or the next engulfing.",
+      "rr": "not stated as a rule (examples of 2:1 to 12:1 shown)",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Prefers fresh structure with price position that supports the bias; the zone is more valid with the overall trend.",
+      "avoid": "A break with no momentum / price not staying above; zones that are not fresh; zones price has already reacted to.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Examples shown with 2.6:1, 5:1, up to 12:1 reward to risk (selected examples).",
+      "rules": [
+        {"kind": "setup", "label": "Fresh BoS", "tag": "E", "text": "Start with a fresh break of structure: a break above the previous high after a pullback.", "quote": "Step one is finding a fresh break of structure and put two lines below fresh, because that's a major thing that we need to apply here", "t": "00:00:45"},
+        {"kind": "filter", "label": "BoS validity", "tag": "E", "text": "More than one candle must close beyond the level (one to three) and price must stay beyond it, otherwise the break is not valid.", "quote": "And we need more than just one candle closing above. So one, maybe two, maybe three.", "t": "00:01:31"},
+        {"kind": "setup", "label": "Engulfed zone", "tag": "E", "text": "Mark the candle (or one to three candles) that was engulfed inside the move as the zone to trade from.", "quote": "Not the one that engulfed. No, it's the one that was engulfed, which is this one right here.", "t": "00:03:41"},
+        {"kind": "filter", "label": "Immediate pullback", "tag": "E", "text": "After the break of structure price must pull back immediately into the zone so it stays fresh.", "quote": "after the break of structure, I want to see a pullback, an immediate one, so this remains fresh", "t": "00:04:24"},
+        {"kind": "timeframe", "label": "TF alignment", "tag": "E", "text": "Switch to the aligned lower timeframe once price reaches the zone: 4h zone with 15m entry, 1h zone with 5m entry.", "quote": "If you're using 4 hour for example, then 15 minute will be for the entry. If you're looking for an engulfing candle on the 1 hour", "t": "00:05:09"},
+        {"kind": "entry", "label": "Any confirmation", "tag": "E", "text": "The lower-timeframe entry is any confirmation the trader uses; no rigid rule is given.", "quote": "you want to wait for any confirmation you use. I don't want to give a rigid and fixed rules here because it's actually more flexible.", "t": "00:05:09"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop goes below the engulfing candle (below the entry for a rejection-based entry).", "quote": "The stop loss will go below the engulfing candle", "t": "00:05:55"},
+        {"kind": "target", "label": "Target open", "tag": "E", "text": "Targets are several alternatives: a high, an imbalance, another engulfing, a new break of structure or a fixed RR.", "quote": "Sometime we'll be targeting a high, sometime we'll be targeting an imbalance, other time you'll be targeting another engulfing", "t": "00:06:39"},
+        {"kind": "setup", "label": "Sells", "tag": "E", "text": "Sells are the same pattern flipped.", "quote": "Actually, it's the same thing. It just flipped.", "t": "00:07:19"}
+      ],
+      "gaps": ["Entry trigger on the lower timeframe is not defined (structure shift, break or engulfing are all offered)", "Target has no default", "Number of candles that makes the engulfed zone is 1, 2 or 3 and which to use is a judgement (one candle 'might be the best')", "How far a break must stay beyond the level is not quantified", "Which zone is stronger depends on 'price position' and experience", "No session window, no break-even or trailing rule"],
+      "similar_existing": ["BJ2-03", "BG-03"], "similar_note": "Nearest are BJ2-03 / BG-03 (higher-timeframe zone with lower-timeframe entry) but those use FVG / sweep zones; this one uses an engulfed candle after a break of structure"
+    }
+  ]
+}

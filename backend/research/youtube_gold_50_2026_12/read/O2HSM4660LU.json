@@ -1,0 +1,23 @@
+{
+"video":"O2HSM4660LU","channel":"Forex Trading Lions","title":"How To Scalp GOLD In Forex | Gold Trading Strategy In 5 Minutes","language":"en",
+"verdict":"ambiguous",
+"why":"Demonstrated on gold; the chart timeframe is never stated. The trigger depends on hand-drawn resistance and trend lines, a consolidation and 'area of sensitivity', and the stochastic RSI reading is called 'probably', so the entry is judgement based, though stop (below the 100 MA) and 2:1 are spoken.",
+"gave":"A gold long with a 100 MA break and trend-line break, stochastic RSI oversold, a bullish engulfing candle, stop below the MA, 2:1",
+"strategies":[{
+"name":"Gold scalp (timeframe not stated): 100 MA and trend line crossed up, stochastic RSI oversold, bullish engulfing, stop below the MA, 2:1",
+"category":"scalping","timeframes":["not stated"],
+"indicators":[{"name":"Stochastic RSI","settings":"default"},{"name":"Moving average","settings":"period 100"}],
+"summary":"Price crosses above the 100 moving average and a drawn trend line, then consolidates; when the stochastic RSI is oversold a bullish engulfing candle is the entry, with the stop just under the moving average and a 2:1 target.",
+"long_entry":"Bullish engulfing candle after price crossed the 100 MA and the trend line, stochastic RSI recently oversold, not while still sitting on resistance.",
+"short_entry":"not stated","confirmation":"Stochastic RSI oversold; price above 100 MA","stop":"Just below the moving average","target":"2:1 (he says 3:1 to 2:1 and picks 2:1 for gold)","rr":"2:1","trailing":"not stated","breakeven":"not stated","sizing":"not stated","session":"not stated","market_conditions":"Gold is influenced by fundamentals, hence the lower ratio","avoid":"Do not enter while price is still at the resistance zone","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated","claims":"none",
+"rules":[
+{"kind":"setup","label":"indicators","tag":"E","text":"Stochastic RSI with default values and a moving average of period 100.","quote":"we're gonna change the period of the moving average from nine to one hundred there we go we press ok","t":"00:00:44"},
+{"kind":"filter","label":"MA cross","tag":"E","text":"Price crossing above the 100 MA shows bullish momentum.","quote":"as you can see it just crossed the moving average of 100","t":"00:00:44"},
+{"kind":"filter","label":"stoch rsi","tag":"E","text":"Stochastic RSI has been oversold during the consolidation.","quote":"also another thing stochastic rsi has been recently oversold at the moment","t":"00:02:15"},
+{"kind":"entry","label":"engulfing","tag":"E","text":"Enter long after the bullish engulfing candle confirms.","quote":"after we see this bullish engulfing candle we can go towards the upside with definite certainty","t":"00:02:56"},
+{"kind":"stop","label":"below MA","tag":"E","text":"Stop just below the moving average.","quote":"open up a long position over here and go long stop-loss just below the moving average","t":"00:02:56"},
+{"kind":"target","label":"2:1","tag":"E","text":"Take 2:1 on gold.","quote":"risk to reward of three to one to two to one uh because it's gold i would go with two to one","t":"00:02:56"}
+],
+"gaps":["Chart timeframe never stated","Which resistance / trend line counts is hand drawn","How long the consolidation lasts and what counts as oversold on the stochastic RSI","Short side not taught","Whether the engulfing must close above the MA"],
+"similar_existing":["TL-04","DR-02"],"similar_note":"Resembles TL-04 (EMA 200 + RSI 50 + engulfing, 2R) in using an engulfing with a moving average stop, but uses a 100 MA and stochastic RSI; not the same."
+}]}

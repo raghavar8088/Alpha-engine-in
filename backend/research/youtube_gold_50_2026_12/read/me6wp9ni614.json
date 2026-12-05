@@ -1,0 +1,54 @@
+{
+  "video": "me6wp9ni614", "channel": "Trading Journal", "title": "The Easiest 1-Minute Scalping Strategy: 3-EMA Trading Strategy", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (first candle opening back above/below the EMA 50 after a pullback that holds the EMA 100), stop (just beyond the pullback candles) and two stated exits (1.5R, or a break-even then trailing stop) are given. Generic method shown on EURUSD; no default exit is named but 1.5R is used in the worked examples.",
+  "gave": "A 1-minute pullback to the EMA 50 / 100 / 150 stack, entry on the first candle opening back past the EMA 50, 1.5R or a stop trailed to break-even",
+  "strategies": [
+    {
+      "name": "1-minute EMA 50/100/150 fanned out: pullback through the EMA 50 holding the 100, in at the first candle back past the 50, 1.5R",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "EMA", "settings": "50, 100 and 150, close"}],
+      "summary": "In a strong trend where the three EMAs are spread apart and sloped, wait for price to dip through the EMA 50, test the EMA 100 without breaking it, and trade the first candle that opens back above the EMA 50. Stop just beyond the pullback candles; exit at 1.5R or by trailing the stop.",
+      "long_entry": "Uptrend (all EMAs sloped up, apart): price moves below the EMA 50, tests the EMA 100 without breaking it, then buy at the first candle that opens above the EMA 50",
+      "short_entry": "Downtrend: price moves above the EMA 50, tests the EMA 100, then sell at the first candle that opens below the EMA 50",
+      "confirmation": "price may test the EMA 100 and even break it and test the 150; the trade is skipped if price (even a shadow) breaks through the EMA 150",
+      "stop": "just a little bit below the low of the pullback candles (above the highs for sells)",
+      "target": "1.5 risk-reward (option 1); or no target, stop to break-even and trailed to each new high (option 2)",
+      "rr": "1.5 (used in examples)",
+      "trailing": "option 2: once price moves in favour move the stop to break-even, then move it each time price makes a new high (low)",
+      "breakeven": "option 2: stop to break-even as soon as price moves in favour",
+      "sizing": "never risk more than 2 percent of capital",
+      "session": "not stated",
+      "market_conditions": "strong trend: all three EMAs in a row with a big slope (above 30 degrees in a strong trend), lines apart from each other; avoid ranging markets with the lines touching",
+      "avoid": "ranging markets; any signal that touches or breaks the EMA 150",
+      "reentry": "multiple entries on the same trend are taken",
+      "max_trades": "not stated",
+      "risk_rules": "never risk more than 2% of capital",
+      "claims": "examples shown were winners; no win rate given",
+      "rules": [
+        {"kind": "setup", "label": "3 EMAs", "tag": "E", "text": "Use three EMAs: 50, 100 and 150 periods on the 1-minute chart.", "quote": "We will use 50, 100, and 150-period moving averages.", "t": "00:02:08"},
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Chart is the 1-minute timeframe.", "quote": "This strategy is fit for scalpers, because we will use a 1-minute timeframe.", "t": "00:00:43"},
+        {"kind": "filter", "label": "Trend side", "tag": "E", "text": "Only long when the trend is positive, only short when it is negative; the EMAs all sloping the same way show the trend.", "quote": "we will only open long positions if there is a positive trend. And we will only look to go short, if the trend is negative.", "t": "00:02:49"},
+        {"kind": "filter", "label": "Lines apart", "tag": "E", "text": "Need a strong trend: all EMAs in a row with a big slope, lines apart, not touching; avoid ranges.", "quote": "All of the moving averages should be in a row, with a big slope. So, we want the lines apart from each other.", "t": "00:03:32"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Price moves below the EMA 50 and tests the EMA 100 without breaking it.", "quote": "the price moves below the 50-period moving average. It tests the 100-period E.M.A., it can't break it", "t": "00:03:32"},
+        {"kind": "entry", "label": "First candle", "tag": "E", "text": "Go long at the first candle that opens above the EMA 50 after the pullback; mirror for shorts at the first candle opening below it.", "quote": "we will go long at the first candle that opens above the 50 moving average.", "t": "00:03:32"},
+        {"kind": "filter", "label": "Skip EMA 150", "tag": "E", "text": "Price can test the EMA 100 and even the 150, but skip the trade if price breaks through the EMA 150, even by a shadow.", "quote": "But it shouldn't break above the 150 E.M.A., even if a shadow moves above the 150 E.M.A., you should skip the trade.", "t": "00:07:06"},
+        {"kind": "stop", "label": "Below candles", "tag": "E", "text": "Stop just a little below the low of the pullback candles.", "quote": "I will put my stop-loss just a little bit below the low of the candles.", "t": "00:03:32"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Target 1.5 times the risk.", "quote": "I will aim for a 1.5 risk-reward ratio. It means I will try to win 1.5 times more than I risk.", "t": "00:03:32"},
+        {"kind": "management", "label": "Break-even trail", "tag": "E", "text": "Alternative exit: move the stop to break-even when price moves in favour, then move it at each new high.", "quote": "I immediately move my stop-loss to breakeven point. And I keep moving my stop-loss at each time the price makes a new high.", "t": "00:05:39"},
+        {"kind": "risk", "label": "2% max", "tag": "E", "text": "Never risk more than 2 percent of capital when scalping.", "quote": "While scalping you should never risk more than 2% of your capital.", "t": "00:09:08"}
+      ],
+      "gaps": [
+        "Which exit is the default is not stated: fixed 1.5R or the break-even-and-trail; the worked examples use 1.5R, and he says he himself prefers the trailing exit and that both are profitable",
+        "How big a pullback must be (does the dip below the EMA 50 need to touch the EMA 100, or only 'test' it) is not defined",
+        "'Test' of the EMA 100 is not defined (touch, close near, within how many points)",
+        "Slope threshold is given only as 'higher than 30 degrees' in a strong trend, which depends on chart scaling",
+        "Which swing high/low trails the stop in the trailing option is not defined (each new high is not tied to a bar count)",
+        "Demonstrated on EURUSD; gold not shown; session not stated"
+      ],
+      "similar_existing": ["MA-03", "TLB-01"],
+      "similar_note": "Close to TLB-01 (1-minute stacked MAs with a pullback) but the trigger is the first candle back over the EMA 50 and the MAs are 50/100/150, not 20/50/100 with a fractal arrow"
+    }
+  ]
+}

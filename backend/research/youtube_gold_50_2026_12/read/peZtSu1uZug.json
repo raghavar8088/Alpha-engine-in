@@ -1,0 +1,24 @@
+{"video":"peZtSu1uZug","channel":"RSI Pro","title":"BEST RSI Settings for Gold Scalping (1–5 Min Timeframes)","language":"en",
+"verdict":"incomplete",
+"why":"Demonstrated on gold, 1-minute chart for the RSI source comparison; entries on 1 or 5 minutes with the trend read on the 30-minute or 1-hour chart. The entry trigger is stated, but no stop and no target or exit are given.",
+"gave":"An RSI (8, HLC3 source) pullback scalp: trend from 30m/1h structure, RSI turns up from 40 (down from 60) and a bullish (bearish) candle closes.",
+"strategies":[{
+"name":"Gold RSI (8, HLC3) pullback scalp: 30m/1h trend, RSI turns up from 40 (down from 60), enter on the next bullish (bearish) close; stop and exit not stated",
+"category":"scalping","timeframes":["1m","5m","30m","1h"],
+"indicators":[{"name":"RSI","settings":"period 8 (7 to 9), source HLC3"}],
+"summary":"Read the trend on the 30-minute or 1-hour chart from higher highs/lows or lower highs/lows. On the 1 or 5 minute chart wait for a small pullback where RSI drops to 40 (rises to 60), turns, and a candle in the trend's direction closes.",
+"long_entry":"1h/30m uptrend; pullback with RSI to 40, RSI turns up, a bullish candle closes",
+"short_entry":"1h/30m downtrend; pullback with RSI to 60, RSI turns down, a bearish candle closes",
+"confirmation":"candle close in trend direction after the RSI turn",
+"stop":"not stated","target":"not stated","rr":"not stated","trailing":"not stated","breakeven":"not stated","sizing":"not stated","session":"not stated","market_conditions":"trade only with the higher-timeframe trend","avoid":"counter-trend RSI signals; default 70/30 levels","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated","claims":"not stated",
+"rules":[
+{"kind":"setup","label":"RSI period","tag":"E","text":"RSI period 8 (range 7 to 9)","quote":"the best RSI period for gold scalping is somewhere between 7 and 9.","t":"00:01:56"},
+{"kind":"setup","label":"RSI source","tag":"E","text":"RSI source is the average of high, low and close","quote":"That's why we use the average of the high and low and close as the RSI source.","t":"00:05:43"},
+{"kind":"filter","label":"Trend","tag":"E","text":"Trend from 30-minute or 1-hour higher highs and higher lows (up) or lower highs and lower lows (down)","quote":"Is the price making higher highs and higher lows? If yes, the trend is up.","t":"00:05:43"},
+{"kind":"timeframe","label":"Frames","tag":"E","text":"Trend on 30-minute or 1-hour, entries on 1 or 5 minutes","quote":"First, we determine the trend on a higher time frame like 30-minute or 1-hour chart.","t":"00:00:44"},
+{"kind":"setup","label":"RSI 40 / 60","tag":"E","text":"In an uptrend RSI stopping at 40 and turning up is the buy signal; in a downtrend RSI at 60 turning down is the sell signal","quote":"In an uptrend, watch the 40 level. This is where RSI is likely to stop falling and start turning up, giving us a buy signal.","t":"00:03:33"},
+{"kind":"entry","label":"Buy close","tag":"E","text":"Buy when a bullish candle closes after the bounce","quote":"When a bullish candle closes after this bounce, this is our buy entry.","t":"00:07:07"},
+{"kind":"entry","label":"Sell close","tag":"E","text":"Sell when a bearish candle closes after the bounce","quote":"When a bearish candle closes after this bounce, this is your sell entry.","t":"00:07:53"}
+],
+"gaps":["stop loss never stated","target or exit never stated","how far RSI must reach (touch 40 exactly or near) and how many bars after the turn","which moving average or structure rule defines the higher-timeframe trend","1 minute vs 5 minute choice not fixed"],
+"similar_existing":["MA-04"],"similar_note":"not the same: MA-04 fades RSI 70/30 exits; this is a with-trend RSI 40/60 pullback"}]}

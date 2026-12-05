@@ -1,0 +1,59 @@
+{
+  "video": "Pb5SQll8mqk", "channel": "Switch Stats", "title": "99% Winrate RSI, MACD & Stochastic 5 Minute Scalping Strategy BACKTESTED!", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (Stochastic oversold, RSI through 50, MACD cross, all before Stochastic reaches the other extreme), stop (recent swing) and target (1.5R) are all spoken. Generic method (stocks, crypto, gold, forex); found by the gold search. Stochastic/RSI/MACD periods are only 'defaults' and are listed in gaps.",
+  "gave": "a 5-minute Stochastic + RSI 50 + MACD cross scalp with a recent-swing stop and 1.5R, plus an optional volume filter",
+  "strategies": [
+    {
+      "name": "5-minute Stochastic oversold, RSI through 50, MACD cross, swing stop, 1.5R",
+      "category": "scalping",
+      "timeframes": ["5m"],
+      "indicators": [
+        {"name": "Stochastic", "settings": "TradingView standard, K smoothing 3, bands 20/80 (default)"},
+        {"name": "RSI", "settings": "TradingView standard, middle band 50"},
+        {"name": "MACD", "settings": "TradingView standard, line vs signal cross"},
+        {"name": "Volume", "settings": "optional filter, moving average length 30"}
+      ],
+      "summary": "Buy when the Stochastic has been oversold, then RSI breaks above 50 and MACD crosses up, all before the Stochastic becomes overbought. Stop at the recent swing low, target 1.5 times the risk. Sell is the mirror.",
+      "long_entry": "Stochastic lines both crossed below the lower band; then RSI breaks above its middle band (50); then MACD line crosses above signal line; RSI and MACD conditions met before the Stochastic becomes overbought.",
+      "short_entry": "Mirror: Stochastic lines crossed above the upper band; RSI crossed below 50; MACD line crosses below signal; all before the Stochastic becomes oversold.",
+      "confirmation": "Optional upgrade: volume bar green (red for sell) and above its 30-period moving average.",
+      "stop": "Recent swing low (buy) / recent swing high (sell).",
+      "target": "1.5 times risk-to-reward.",
+      "rr": "1.5",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Volume upgrade is meant to filter out ranging markets.",
+      "avoid": "If the Stochastic becomes overbought before the RSI and MACD conditions are met, the signal is void and a new one is awaited.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "TradeIQ original: 70% win rate, profit factor 3.5; volume-improved version 74% win rate in the channel's backtest (claims).",
+      "rules": [
+        {"kind": "timeframe", "label": "5 minute", "tag": "E", "text": "Chart on the 5-minute timeframe.", "quote": "first change the timeframe of the chart to the 5-minute timeframe", "t": "00:00:00"},
+        {"kind": "setup", "label": "Stoch K smoothing", "tag": "E", "text": "Stochastic with K smoothing 3.", "quote": "click on the inputs tab and change the K smoothing to 3", "t": "00:01:25"},
+        {"kind": "setup", "label": "Stoch oversold", "tag": "E", "text": "Buy setup starts with the Stochastic oversold.", "quote": "Firstly the stochastic indicator must have been oversold.", "t": "00:02:06"},
+        {"kind": "setup", "label": "Oversold test", "tag": "E", "text": "Oversold means both Stochastic lines have crossed below the lower band.", "quote": "making sure that both of the stochastic lines have crossed below the lower band", "t": "00:02:48"},
+        {"kind": "entry", "label": "RSI 50 break", "tag": "E", "text": "RSI breaks above its middle band.", "quote": "wait for the RSI line to break above the middle RSI band", "t": "00:02:48"},
+        {"kind": "entry", "label": "MACD cross up", "tag": "E", "text": "MACD line crosses above the signal line.", "quote": "This is the case whenever the blue MACD line crosses above the orange signal line.", "t": "00:02:48"},
+        {"kind": "filter", "label": "Before overbought", "tag": "E", "text": "RSI and MACD conditions must be met before the Stochastic becomes overbought, else the signal is void.", "quote": "we will need to make sure that the conditions for the RSI and MACD were met before the stochastic becomes overbought", "t": "00:02:48"},
+        {"kind": "stop", "label": "Swing low stop", "tag": "E", "text": "Buy stop at the recent swing low.", "quote": "We will place the stop loss at the recent swing low.", "t": "00:03:28"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Target 1.5 times risk.", "quote": "For the take profit we will target a 1.5 times risk-to-reward ratio.", "t": "00:03:28"},
+        {"kind": "setup", "label": "Stoch overbought", "tag": "E", "text": "Sell setup starts with the Stochastic overbought.", "quote": "First the stochastic must be overbought.", "t": "00:03:28"},
+        {"kind": "entry", "label": "RSI below 50", "tag": "E", "text": "RSI crosses below 50 for sells.", "quote": "We will need to make sure that the RSI line has crossed below the 50 level.", "t": "00:04:09"},
+        {"kind": "entry", "label": "MACD cross down", "tag": "E", "text": "Bearish MACD crossover for sells.", "quote": "Thirdly we will need the MACD lines to make a bearish crossover.", "t": "00:04:09"},
+        {"kind": "stop", "label": "Swing high stop", "tag": "E", "text": "Sell stop at the recent swing high.", "quote": "We will place the stop loss at the recent swing high.", "t": "00:04:09"},
+        {"kind": "target", "label": "1.5R sell", "tag": "E", "text": "Sell target 1.5 times risk.", "quote": "For the take profit we will be targeting a 1.5 times risk-to-reward ratio.", "t": "00:04:50"},
+        {"kind": "filter", "label": "Volume (optional)", "tag": "E", "text": "Optional upgrade: volume bar green and above its moving average for buys (mirror red for sells).", "quote": "We will need to make sure that the volume was green and above the blue moving average.", "t": "00:06:54"}
+      ],
+      "gaps": [
+        "Stochastic %K and %D lengths and the 20/80 band levels are not spoken (TradingView defaults assumed)",
+        "RSI length and MACD periods are not spoken (standard defaults)",
+        "How many bars back the 'recent swing' is, and how a swing is defined, is not stated",
+        "Whether RSI/MACD must occur in a given order or within how many bars is not stated",
+        "No session, trade cap or exit other than stop/target",
+        "The video never says which instrument the chart shows (generic: stocks, crypto, gold, forex)"
+      ],
+      "similar_existing": ["DT-03", "RU-02"],
+      "similar_note": "DT-03/RU-02 also use Stochastic oversold + MACD cross + 1.5R on 30 minutes; this one adds RSI 50 and is on 5 minutes with a swing stop"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "video": "aHbP0lXLZOs", "channel": "Trading Steady", "title": "Backtesting a Previous Day High and Low Breakout Strategy on XAUUSD", "language": "en",
+  "verdict": "complete",
+  "why": "Stop orders at the previous day's high and low, stop 10% of that day's range, target 25% of the range (2.5R), one order cancels the other. The cutoff time is mentioned but its value is not given. Rampton FX's rules as re-coded and backtested on XAUUSD by the presenter.",
+  "gave": "a previous-day high/low stop-order breakout with a 10%-of-range stop and 25%-of-range target (2.5:1), backtested on gold",
+  "strategies": [
+    {
+      "name": "Previous-day high/low stop orders, stop 10% of the day's range, target 25% of the range (2.5R)",
+      "category": "breakout",
+      "timeframes": ["daily", "15m"],
+      "indicators": [{"name": "Previous day high/low", "settings": "daily candle; range = high minus low"}],
+      "summary": "When the day closes, place a buy stop at its high and a sell stop at its low. Stop is 10% of the day's range inside the level, target 25% of the range beyond it. One fill cancels the other; unfilled orders are cancelled at a cutoff time.",
+      "long_entry": "Buy stop at the previous day's high.",
+      "short_entry": "Sell stop at the previous day's low.",
+      "confirmation": "not stated",
+      "stop": "10% of the previous day's range back from the entry (the 0.1 / 0.9 Fibonacci level).",
+      "target": "25% of the previous day's range beyond the entry (the -0.25 / 1.25 level).",
+      "rr": "2.5 to 1 (as drawn); the presenter also tests 0.15/0.3 (2:1) and 0.1/0.3",
+      "trailing": "not stated (presenter suggests adding one)", "breakeven": "not stated",
+      "sizing": "1% risk per trade in the backtest",
+      "session": "Orders placed when the day closes and left for the next day; cutoff time cancels unfilled orders.",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "One trade triggering cancels the other order.",
+      "risk_rules": "1% per trade in the backtest.",
+      "claims": "Backtest 2020 to present on gold: profit factor 1.11, drawdown about 52%, win rate 28% short / 35% long; losing until mid 2023 then profitable (presenter's own test, not a claim of edge).",
+      "rules": [
+        {"kind": "setup", "label": "Daily range", "tag": "E", "text": "Use the previous day's high and low, drawn on the daily candle.", "quote": "It looks at the previous day's high and low.", "t": "00:01:22"},
+        {"kind": "entry", "label": "Stop orders", "tag": "E", "text": "As soon as the day closes, stop orders at both the high and the low.", "quote": "as soon as the day closes, I mark these levels with a Fibonacci tool, and then immediately place stop orders at both high and low.", "t": "00:01:22"},
+        {"kind": "entry", "label": "Entry level", "tag": "E", "text": "The high and low are the entry levels.", "quote": "It uses the high and low as the entry positions with a stop order", "t": "00:02:04"},
+        {"kind": "stop", "label": "10% of range", "tag": "E", "text": "Stop is 10% of the day's range.", "quote": "10% of that range is the stop loss and 25% of that range is the take profit.", "t": "00:03:32"},
+        {"kind": "target", "label": "25% of range", "tag": "E", "text": "Target is 25% of the day's range, a 2.5 to 1 ratio.", "quote": "which gives a take profit ratio of 2 and 1/2 to 1.", "t": "00:02:04"},
+        {"kind": "management", "label": "One cancels other", "tag": "E", "text": "When one order triggers the other is cancelled.", "quote": "one trade triggering will cancel the other order, and if neither trade is triggered by a certain time, then they're both canceled anyway.", "t": "00:02:04"},
+        {"kind": "risk", "label": "1% risk", "tag": "E", "text": "Risk 1% per trade in the test.", "quote": "I'll risk 1% per trade, and then the stop loss should be 0.1%, and the take profit is 0.25.", "t": "00:03:32"}
+      ],
+      "gaps": [
+        "The cutoff time that cancels unfilled orders is not given",
+        "What time the 'day' closes (broker server day) is not stated",
+        "Whether the stop is placed at 10% inside the range from the entry is only implied by the Fibonacci levels; the 5:1, 3:1 and 2:1 optimised variants have no default",
+        "No filter, trailing or break-even rule"
+      ],
+      "similar_existing": ["FXP-01"],
+      "similar_note": "FXP-01 is an opening-range stop-order breakout with 1:2; this one uses the previous day's range with a stop of 10% and target of 25% of that range"
+    }
+  ]
+}

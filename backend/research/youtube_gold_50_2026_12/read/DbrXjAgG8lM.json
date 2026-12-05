@@ -1,0 +1,113 @@
+{
+ "video": "DbrXjAgG8lM",
+ "channel": "Atif Hussain",
+ "title": "The 4H + 15M FVG Strategy That Actually Works on Gold",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD) 4-hour and 15-minute. Stop (gap candle's low) and 3:1 target are spoken, but 'price holds the gap' is judgement and the exact entry point inside the 15-minute gap is not given.",
+ "gave": "A 4-hour FVG touch, first same-direction 15-minute FVG entry, stop at the gap candle's extreme, 3:1 target",
+ "strategies": [
+  {
+   "long_entry": "4-hour bullish FVG touched; the first 15-minute bullish FVG that forms: enter on it.",
+   "short_entry": "4-hour bearish FVG touched; first 15-minute bearish FVG: enter on it.",
+   "confirmation": "Price must hold the 4-hour gap on the 15-minute chart; no trade if it smashes through or consolidates for ages.",
+   "stop": "At least at the low of the lowest candle of the three that form the 15-minute FVG (mirror for shorts).",
+   "target": "3:1 (alternative: previous session/day liquidity)",
+   "rr": "3:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "'works and is proven'; example about 4.74 risk to reward",
+   "name": "Gold 4-hour fair value gap, first same-direction 15-minute fair value gap after price reacts, stop at the gap's lowest candle, 3:1",
+   "category": "smc",
+   "timeframes": [
+    "4h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "three-candle gap on 4h and 15m"
+    }
+   ],
+   "summary": "Mark the most recent 4-hour fair value gap, wait for price to hit it and hold on the 15-minute chart, then enter on the first 15-minute fair value gap in the same direction. Stop at the extreme of the candle that forms the gap, target 3:1 (or the previous day's liquidity).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "4h FVG",
+     "tag": "E",
+     "text": "Mark the most recent 4-hour fair value gap, bullish or bearish.",
+     "quote": "just simply mark out the most recent fair value gap that forms in price action. It can be a bullish or bearish fair value gap.",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "filter",
+     "label": "Hold",
+     "tag": "E",
+     "text": "No trade if price smashes through or consolidates in the gap.",
+     "quote": "the market just consolidates for ages, if that happens, we're not trading that either.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "15m FVG",
+     "tag": "E",
+     "text": "Enter on the first 15-minute fair value gap that forms.",
+     "quote": "simply to mark out the first 15-minute bullish fair value gap that forms, right?",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "filter",
+     "label": "Same direction",
+     "tag": "E",
+     "text": "15-minute gap must match the 4-hour gap's direction.",
+     "quote": "if you have a 4-hour bullish fair value gap, you want to see a 15-minute bullish fair value gap.",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at least at the low of the lowest candle forming the gap.",
+     "quote": "This is the lowest candle that forms it, so our stop has to be minimum at this low here",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "target",
+     "label": "3:1",
+     "tag": "E",
+     "text": "Target three to one.",
+     "quote": "All we need to do is target either three to one.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "target",
+     "label": "Alt target",
+     "tag": "E",
+     "text": "Optional: previous day's liquidity.",
+     "quote": "just target previous day's liquidity, and you're done for a what, 4.74 risk to reward ratio?",
+     "t": "00:03:35"
+    }
+   ],
+   "gaps": [
+    "'Holds, shoots off and retraces' on the 15-minute is not defined",
+    "Where inside the 15-minute FVG to enter (edge, midpoint, market) not stated",
+    "Stop is a 'minimum' with the buffer left open",
+    "Whether the 4-hour gap must be untested, and how long it stays valid, not stated",
+    "Session: mentions a key time of day (8 PM Asia) but gives no filter",
+    "3:1 versus previous-day liquidity are two offered targets (3:1 is his own)"
+   ],
+   "similar_existing": [
+    "BJ2-03",
+    "FZ-02"
+   ],
+   "similar_note": "Uses FVGs on two timeframes like BJ2-03 but enters on the gap with a 3:1 target, no inverse FVG."
+  }
+ ]
+}

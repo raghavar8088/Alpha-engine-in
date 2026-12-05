@@ -1,0 +1,31 @@
+{
+  "video": "kNsaEf-Tvuo", "channel": "Jonny Mitchell", "title": "RSI Trading Strategy: 3 Ways I Use It Every Day on Gold", "language": "en",
+  "verdict": "incomplete",
+  "why": "Demonstrated on gold (XAU/USD) 15-minute charts. The RSI 30/70 cross-back needs undefined 'confluence' and has no stop (only that it should be liberal) and only a loose 40-50 pip target; the divergence method has no exit at all; the third method is his own free-in-community Jets RSI indicator (closed source: RSI 75/15 plus engulfing).",
+  "gave": "three RSI uses on gold: a cross back inside 30/70, RSI divergence, and a closed-source RSI scalping indicator",
+  "strategies": [
+    {
+      "name": "Gold 15-minute RSI (14) cross back inside 30 (70) with some confluence, 40-50 pip target (stop not stated)",
+      "category": "scalping",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "RSI", "settings": "30 / 70 levels, length not stated"}],
+      "summary": "Wait for RSI to be below 30 (above 70) and cross back up through it (down through 70), with some other confirmation such as an engulfing candle, a double top or a key level. Take profit quickly at 40-50 pips or less.",
+      "long_entry": "RSI below 30 then crosses back above 30, plus some confluence.",
+      "short_entry": "RSI above 70 then crosses back below 70, plus some confluence.",
+      "confirmation": "Some kind of confluence: chart pattern, candlestick pattern or support/resistance (undefined).",
+      "stop": "not stated",
+      "target": "Conservative: about 40 pips, 50 pips, maybe a little lower; may layer positions or trail.",
+      "rr": "not stated", "trailing": "optionally trail stops (not detailed)", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "not in the middle of the 30-70 zone", "avoid": "Do not trade while RSI is moving in the middle zone", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "stop should be liberal on gold because a wick can stop a tight stop",
+      "claims": "60 to 70 percent win rate for this method (claim)",
+      "rules": [
+        {"kind": "entry", "label": "Cross back", "tag": "E", "text": "Wait for RSI below 30 then back above 30 as the entry signal.", "quote": "we wait for it to be below the 30 and travel back up uh above the 30 and that would be our signal to enter the trade.", "t": "00:05:38"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Crossing back below 70 is the sell signal.", "quote": "once we cross back below the 70, that's our signal to take a sell trade.", "t": "00:06:22"},
+        {"kind": "target", "label": "Small target", "tag": "E", "text": "Aim for about 40-50 pips or a little less.", "quote": "You have to be quite conservative with your take profits and you have to be aiming for like the, you know, 40 pips, the 50 pips, maybe even a little bit lower.", "t": "00:07:08"},
+        {"kind": "filter", "label": "No middle zone", "tag": "E", "text": "Do not trade while RSI sits between 30 and 70.", "quote": "We wouldn't take it when it's sort of messing around in the middle here.", "t": "00:07:50"}
+      ],
+      "gaps": ["no stop loss distance or location", "'confluence' undefined", "RSI length not stated", "target 'about 40-50 pips' not a rule; remainder 'layer or trail' not specified", "no session"],
+      "similar_existing": ["MA-04"], "similar_note": "MA-04 is RSI leaving 70/30 with a swing stop and 2R; this one lacks a stop"
+    }
+  ]
+}

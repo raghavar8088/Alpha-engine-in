@@ -1,0 +1,32 @@
+{
+  "video": "Yc-fwhNz8do", "channel": "FTMO", "title": "Scalping XAUUSD without failing a single account? FTMO Trader shares his strategy!", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Interview with a gold (XAUUSD) scalper. The entry depends on hand-drawn lines from the 30-minute 'first boom' and on hammers seen by eye on the 5-minute chart, plus Bollinger and RSI that are only a bonus; no objective trigger or exact stop and target numbers are given beyond a fixed 200-pip 1:1.",
+  "gave": "30-minute lines at the first boom's body close and first retrace, a short only from the resistance line on the 5-minute with hammers, 200 pip stop and 200 pip target (1:1), market order",
+  "strategies": [
+    {
+      "name": "Gold 30-minute boom lines, 5-minute hammer at the line, market entry, 200 pip stop and target",
+      "category": "price_action",
+      "timeframes": ["30m", "5m"],
+      "indicators": [{"name": "Bollinger Bands", "settings": "not stated"}, {"name": "RSI", "settings": "not stated"}],
+      "summary": "On the 30-minute chart he draws a line at the body close of the first boom and another at the first retrace. On the 5-minute chart he trades the opposite side of price from that line, when he sees hammers at the line, with a 1:1 trade of 200 pips.",
+      "long_entry": "not stated (he says he only trades from the side opposite the current level)",
+      "short_entry": "Price at the resistance line on the 30-minute chart, hammers or price action there on the 5-minute chart, market order.",
+      "confirmation": "Bollinger overbought and RSI divergence make it better but are not required.",
+      "stop": "200 pips (about 2 dollars) from entry; example 7575 target, stop 77.",
+      "target": "200 pips, 1:1",
+      "rr": "1:1",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "10 lots fixed, risk set in money not percent",
+      "session": "Prefers the New York open", "market_conditions": "Prefers sideways consolidation; trades less in strong trends.",
+      "avoid": "Does not trade when the line is not touched that day.", "reentry": "not stated", "max_trades": "two to four a day", "risk_rules": "Stop at most 200 pips",
+      "claims": "Win rate above 70% on FTMO accounts, risk to reward near 1:1.",
+      "rules": [
+        {"kind": "setup", "label": "Lines", "tag": "E", "text": "On the 30-minute chart draw a line at the first boom's body close and a second at its first retrace.", "quote": "I draw two lines so the first is when I see the first boom I would draw one light at the body at the closing", "t": "00:09:07"},
+        {"kind": "entry", "label": "Hammer at line", "tag": "E", "text": "Enter on the 5-minute chart when price shows hammers at the resistance line.", "quote": "I need to see the price action around here as you can see a lot of the hammer near near by the line the resistance", "t": "00:09:48"},
+        {"kind": "target", "label": "1:1", "tag": "E", "text": "Risk and reward 1:1, about 200 pips each way.", "quote": "so usually I will do the one to one risk and re uh rewards so usually I will end for the 200 Pips for the reward", "t": "00:10:29"}
+      ],
+      "gaps": ["What counts as the first boom and first retrace", "Which hammers or candle patterns qualify and how many", "Entry for longs (only the short example shown)", "Bollinger and RSI settings", "Whether the stop is always 200 pips", "Session hours"],
+      "similar_existing": ["TC-04"], "similar_note": "no close match; Bollinger plus RSI confluence is only optional"
+    }
+  ]
+}

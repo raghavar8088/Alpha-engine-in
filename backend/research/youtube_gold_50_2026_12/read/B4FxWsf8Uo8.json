@@ -1,0 +1,69 @@
+{
+  "video": "B4FxWsf8Uo8",
+  "channel": "Daily Investments",
+  "title": "PARABOLIC SAR Scalping Strategy For 1 and 5 Minute chart",
+  "language": "en",
+  "verdict": "complete",
+  "why": "A generic scalp (shown and tested on Bybit crypto charts, symbol not named; no gold shown) found for gold. Entry (price beyond both the EMA 50 and 200, with the 50 over the 200 for longs, and the Parabolic SAR flipping to that side; in at the close of the flip candle, 'on the second dot'), stop (the first dot) and exit (1.5R, the tested default) are spoken; the SAR flip-back exit for live trading is an optional extra. The timeframe is only in the title (1 and 5 minutes).",
+  "gave": "a Parabolic SAR (default inputs) flip scalp in the EMA 50 / 200 trend: in at the close of the flip candle, stop at the first dot, 1.5R (optional exit on the next flip)",
+  "strategies": [
+    {
+      "name": "Parabolic SAR flip with price beyond the EMA 50 and 200 (the 50 over the 200 for longs): in when the flip candle closes ('second dot'), stop at the first dot, 1.5R (1 / 5 minutes)",
+      "category": "scalping",
+      "timeframes": ["1m", "5m"],
+      "indicators": [
+        {"name": "Parabolic SAR", "settings": "TradingView built-in, inputs left at default (start 0.02, increment 0.02, maximum 0.2)"},
+        {"name": "EMA", "settings": "50 and 200 (source not stated)"}
+      ],
+      "summary": "Two EMAs (50, 200) decide the side: only shorts below both, only longs above both with the EMA 50 above the EMA 200; ranges and consolidation are no-trade zones because the Parabolic SAR works only in strong trends. When the SAR flips to the trend side (often after a few counter-trend dots), he enters once the first new dot's candle has closed (on the 'second dot'), puts the stop at the first dot and takes profit at 1.5 times the risk.",
+      "long_entry": "Price above both the EMA 50 and the EMA 200, with the EMA 50 above the EMA 200. The Parabolic SAR dots move from above the candles to below them; when the candle with that first dot below closes, buy (the entry is 'on the second dot').",
+      "short_entry": "Price below both the EMA 50 and the EMA 200 (downtrend). The SAR dots flip from below the candles (bullish) to above them; when the candle with that first dot above closes, sell (on the second dot).",
+      "confirmation": "not stated (the EMA side is the only filter)",
+      "stop": "At the first dot of the new SAR side (the flip dot): under the candle for longs, above it for shorts.",
+      "target": "1.5 times the risk (his backtest default; he says 1.5 'or whatever you want'). Optional live-trading extra: exit when the SAR dot flips to the other side (momentum changes direction).",
+      "rr": "1:1.5",
+      "trailing": "Optional (live trading): get out when the next SAR dot flips against the trade.",
+      "breakeven": "not stated",
+      "sizing": "Not stated as a rule; the results count each loss as -1% and each win as +1.5%, with leverage used to get those percentages.",
+      "session": "not stated",
+      "market_conditions": "Strong trend only, judged by price being beyond both EMAs (and their order).",
+      "avoid": "Ranges and consolidation (no-trade zone; the SAR gives false signals there).",
+      "reentry": "Every new SAR flip to the trend side is a new trade (several shorts in a row in the examples).",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "100 test trades on Bybit: 63% win rate with 1.5 take profit and 1 stop; $783 profit on a $1k start without leverage ($400 with Binance fees), 'about 40K' with 10x leverage. He says the best trades come just after the EMAs cross.",
+      "rules": [
+        {"kind": "setup", "label": "indicators", "tag": "E", "text": "Parabolic SAR for the signal; the EMAs only for the trend.", "quote": "for this strategy we are using the parabolic SAR indicator and the EMA. And the EMA is just clear purely to tell us the trend.", "t": "00:00:03"},
+        {"kind": "setup", "label": "SAR default", "tag": "E", "text": "The SAR inputs stay at their defaults.", "quote": "For us, the inputs are going to stay [music] the same.", "t": "00:00:44"},
+        {"kind": "setup", "label": "EMA 200 / 50", "tag": "E", "text": "EMAs 200 and 50, because the SAR works only in strong trends.", "quote": "for the EMA, we are going to use the 200 and [music] the uh 50 because the parabolic S only works in strong trends.", "t": "00:00:44"},
+        {"kind": "filter", "label": "strong trend", "tag": "E", "text": "The two EMAs decide whether the market is in a strong trend.", "quote": "So we have to see with two EMAs if we are in a strong trend or not.", "t": "00:00:44"},
+        {"kind": "filter", "label": "short side", "tag": "E", "text": "Below both the EMA 50 and EMA 200: shorts only.", "quote": "When we are below the 50 and the 200 EMA, then we can only take short positions.", "t": "00:02:55"},
+        {"kind": "filter", "label": "long side", "tag": "E", "text": "Above both EMAs and the EMA 50 above the EMA 200: longs only.", "quote": "And when we are above it and the blue line the 50 EMA is above the 200 EMA we can only take long positions.", "t": "00:02:55"},
+        {"kind": "filter", "label": "both EMAs", "tag": "E", "text": "Check only whether price is below both or above both EMAs, then look for that side's entries.", "quote": "You just have to check the EMAs. Are you below both or above both? And then you only check for short or long entries.", "t": "00:08:52"},
+        {"kind": "filter", "label": "no range", "tag": "E", "text": "Consolidation is a no-trade zone.", "quote": "But when the price is um consolidating like here this is a no trade zone for us.", "t": "00:02:55"},
+        {"kind": "filter", "label": "no range", "tag": "E", "text": "A strong trend is needed; no entries in a range.", "quote": "You really need need a strong trend. So when it's in a range like this, please don't do not take an entry.", "t": "00:03:36"},
+        {"kind": "entry", "label": "SAR long", "tag": "E", "text": "Dots coming underneath the candles signal a long (dots above = short; he misspeaks 'below' for the short side).", "quote": "And when it comes uh below underneath a candle,", "t": "00:01:31"},
+        {"kind": "setup", "label": "pullback dots", "tag": "I", "text": "In a downtrend the dots had turned bullish (a pullback); the first dot back above the candles is the short signal (mirror for longs).", "quote": "We are in a big downtrend here and um these dots are saying that it is bullish and here we have a first dot that is", "t": "00:03:36"},
+        {"kind": "entry", "label": "on the close", "tag": "E", "text": "When the candle with that first new dot closes, take the trade.", "quote": "saying hey we're going back. So when this candle closes you take a short position that would be here.", "t": "00:04:17"},
+        {"kind": "entry", "label": "second dot", "tag": "E", "text": "The entry is on the second dot, because the first dot only appears once its candle has closed.", "quote": "So we would enter on the second dot because the first dot um only comes when the candle is closed. Then we can take an entry.", "t": "00:04:57"},
+        {"kind": "stop", "label": "first dot", "tag": "E", "text": "Stop at the first dot of the new side.", "quote": "you can exit the trade when the next dot is above it or uh when you just set a stop loss towards the uh first dot underneath the candle", "t": "00:02:13"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Target 1.5 times the risk, the tested default ('or whatever you want').", "quote": "your target profit is going to be 1.5 or something just whatever you want. I'm going to test it with 1.5 riskreward so it's easier for back testing.", "t": "00:02:13"},
+        {"kind": "target", "label": "1.5R example", "tag": "E", "text": "The examples take the 1.5 ratio.", "quote": "And you would take a [music] ratio with 1.5.", "t": "00:04:17"},
+        {"kind": "management", "label": "example", "tag": "E", "text": "Each example: short on the second dot, stop there, 1.5.", "quote": "Short here again. The second one. Stop loss there. 1.5. We hit this one as well.", "t": "00:08:10"},
+        {"kind": "exit", "label": "SAR flip", "tag": "E", "text": "Optional live-trading exit: get out when the dots change direction.", "quote": "check when the next dot is, check the the momentum and get out of it when it changes direction.", "t": "00:02:13"},
+        {"kind": "risk", "label": "1% / 1.5%", "tag": "I", "text": "Results counted as -1% per loss and +1.5% per win, with leverage used to reach those percentages.", "quote": "um to get to the this these percentages um you can just use leverage to always get the 1.5 and 1%.", "t": "00:10:37"},
+        {"kind": "filter", "label": "fresh cross", "tag": "E", "text": "Preferred (not required): trades just after the EMAs cross.", "quote": "I think if you use it especially when the EMA just crossed for uh going bearish or", "t": "00:12:02"}
+      ],
+      "gaps": [
+        "The chart timeframe is never spoken (the title says 1 and 5 minutes); the test market is not named (Bybit, crypto).",
+        "For shorts only 'below the 50 and the 200' is stated; the EMA 50 under the EMA 200 is the mirror of the long rule.",
+        "'Consolidation' / 'range' beyond the EMA filter is not defined.",
+        "Discretionary skips in the examples ('You could take the entry, but I wouldn't'; a trade taken on the 50 EMA because the 50 / 200 gap is big) have no rule.",
+        "No stop buffer beyond the first dot; whether the 1.5R distance uses the entry price at the second dot's open is not stated.",
+        "Whether to require a fresh EMA cross is only a preference."
+      ],
+      "similar_existing": ["DT-02", "FSE-01"],
+      "similar_note": "DT-02 also stops at the SAR dot in an EMA 200 trend but adds MACD and takes 1:1 on 30 minutes; FSE-01 is a 1-minute SAR flip with Williams %R (140) and 1:1.5. This one uses only the SAR flip with price beyond both the EMA 50 and 200, entry at the flip candle's close and the stop at the first dot, 1.5R."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "video": "lSTHNrl-ZoM", "channel": "Hitesh Thakran Unfiltered", "title": "How to Trade Gold Using Previous Day High & Low | Daily Gold Strategy #trading #viral #goldstrategy", "language": "hi",
+  "verdict": "complete",
+  "why": "Gold: mark the previous daily candle's high and low; when the current day sweeps one side and a 1-hour candle closes back, trade the opposite way with the stop slightly beyond the sweep and the target at the previous day's other extreme. The close-back quality ('good red candle') and the stop buffer are loose. A second no-sweep variant (15-minute double top inside the previous candle) is only sketched.",
+  "gave": "Previous day high/low liquidity sweep on gold with a 1-hour close-back entry, stop beyond the sweep, target the previous day's opposite extreme, optional half-off and trail",
+  "strategies": [
+    {
+      "name": "Gold: sweep of the previous day's high (low) with a 1-hour close back inside, stop just beyond the sweep, target the previous day's low (high)",
+      "category": "smc",
+      "timeframes": ["1d", "1h"],
+      "indicators": [],
+      "summary": "Mark the previous daily candle's high and low. When today's price sweeps one of them and a 1-hour candle closes back inside, trade the opposite way on that candle. Stop just beyond the swept extreme; target the previous day's opposite extreme; optionally trail and take half off on the way.",
+      "long_entry": "Price sweeps below the previous day's low and a 1-hour candle closes back above it (a good green candle)",
+      "short_entry": "Price sweeps above the previous day's high and a 1-hour candle closes back below it (a good red candle)",
+      "confirmation": "A well-closing 1-hour candle; for buys he waits for one more green candle in the live example",
+      "stop": "A little beyond the liquidity sweep, adjusted by the trader",
+      "target": "Previous day's low (for shorts) or high (for longs)",
+      "rr": "About 1:1.5 or better in the shown example", "trailing": "Trail and take half the quantity off as price moves in favour", "breakeven": "not stated",
+      "sizing": "not stated", "session": "Weekdays only; skips Sunday trading, he says", "market_conditions": "Days when previous day's extreme is swept", "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Says the target is hit about 80% of the time and that the setup works daily (not tested)",
+      "rules": [
+        {"kind": "setup", "label": "Previous day", "tag": "E", "text": "Mark the previous daily candle's high and low", "quote": "preeviyas de kee kaindal kaa haaee lo maark karanaa hai.", "t": "00:03:38"},
+        {"kind": "setup", "label": "Sweep and close", "tag": "E", "text": "Trade when the next day sweeps either side and then closes back", "quote": "aur phir sveep karake oopar jo hai klojing detaa hai to aapako jo hai yahaan pe tred plaan karanaa hai.", "t": "00:01:26"},
+        {"kind": "entry", "label": "Opposite side", "tag": "E", "text": "Sweep above means sell, sweep below means buy", "quote": "agar oopar se likviditee sveep ho to neeche kaa tred lenaa hai. neeche se likviditee sveep ho to oopar kaa tred lenaa hai.", "t": "00:02:11"},
+        {"kind": "timeframe", "label": "1 hour", "tag": "E", "text": "Read the entry on the 1-hour chart", "quote": "main janaralee 1 ovar aur 15 minat se oopar neeche naheen jaataa hoon.", "t": "00:05:10"},
+        {"kind": "entry", "label": "Good close", "tag": "I", "text": "Entry is the 1-hour candle that closes back inside after the sweep (a good red candle for shorts)", "quote": "van ovar ke taaim phrem men. kaaphee achchhee red kaindal hai.", "t": "00:02:11"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop a little beyond the sweep, adjusted if wider", "quote": "aur jo hamaaraa esael hogaa vo thoraa saa likviditee sveep ke oopar yaa aur jyaadaa hai to edajast kar lenge usako", "t": "00:02:52"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target the previous day candle's other extreme (the low when selling)", "quote": "aur jo hamaaraa taaraget hogaa vah hogaa de lo preeviyas kaindal de lo", "t": "00:02:52"},
+        {"kind": "target", "label": "Buy target", "tag": "E", "text": "For buys the target is the previous day's high", "quote": "taaraget hamaaraa hogaa preeviyas de haaee end stop los hogaa hamaaraa matalab edajast kar lenge stop los ko", "t": "00:08:40"},
+        {"kind": "management", "label": "Trail and half", "tag": "E", "text": "Optionally trail and take half the quantity off as it moves in favour", "quote": "dheere-dheere ham karake isako trel bhee kar sakate hain aur aadhee kvaantitee ham isamen nikaal sakate hain.", "t": "00:02:52"}
+      ],
+      "gaps": ["How strong the closing candle must be ('good', 'nice close')", "Stop buffer beyond the sweep not given", "Whether entry is at the close of the 1-hour candle or later not stated", "Weekend / Sunday handling only mentioned loosely", "When there is no sweep the video moves to 15-minute chart patterns inside the previous candle (double top; stop above half the candle) without full rules", "No time-of-day filter", "Half-off and trail points not specified"],
+      "similar_existing": ["TS-04", "SB-06"], "similar_note": "Related to sweep books TS-04 (previous-day wick zones, 15-minute sweep) and SB-06; this one uses the previous day's high/low and a 1-hour close-back"
+    }
+  ]
+}

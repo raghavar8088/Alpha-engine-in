@@ -1,0 +1,55 @@
+{
+  "video": "h6TnE7QClJg",
+  "channel": "Trading Data",
+  "title": "The Best Trading Strategy I Use Every Day | 15M, 1H, 4H",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Generic EMA 10/20 cross with CCI (20) above zero, but the stop is offered as swing low or just below the EMA 20 and the entry as the confirmation close or a pullback to the EMA 10, with no default for either. Target at least 1.5 to 2 times the stop. Generic video (Forex, crypto, indices), no gold demonstration in the transcript.",
+  "gave": "EMA 10 over EMA 20 cross with CCI (20) above zero at or shortly before the cross; stop at swing low or EMA 20; target at least 1.5-2R; 15m, 1h or 4h",
+  "strategies": [
+    {
+      "name": "EMA 10/20 cross with CCI (20) above/below zero, stop at swing or EMA 20, 1.5-2R (15m, 1h, 4h)",
+      "category": "intraday",
+      "timeframes": ["15m", "1h", "4h"],
+      "indicators": [{"name": "EMA", "settings": "10 and 20, close"}, {"name": "CCI", "settings": "20, signal SMA line off"}],
+      "summary": "Buy when the EMA 10 crosses above the EMA 20 and the CCI is above zero at the cross or crossed above zero shortly before. Enter on the confirmation candle close or on a pullback to the EMA 10. Sell is the mirror.",
+      "long_entry": "EMA 10 crosses above EMA 20 and CCI is above zero at the crossover or crossed above zero shortly before; enter on the close of the confirmation candle or on a slight pullback to the EMA 10",
+      "short_entry": "EMA 10 crosses below EMA 20 and CCI is below zero at the crossover or shortly before; enter when both align",
+      "confirmation": "CCI side of zero",
+      "stop": "below the most recent swing low or just below the EMA 20 (buy); above the recent swing high or above the EMA 20 (sell); choice depends on risk tolerance and volatility",
+      "target": "at least 1.5 to 2 times the stop distance",
+      "rr": "1.5 to 2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "one minute chart; trading a crossover without CCI confirmation",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "always aim for positive risk to reward",
+      "claims": "none with numbers",
+      "rules": [
+        {"kind": "entry", "label": "EMA cross", "tag": "E", "text": "Buy when the EMA 10 crosses above the EMA 20 (sell: below).", "quote": "wait for the EMA10 to cross above the EMA 20. This signals bullish short-term momentum", "t": "00:10:36"},
+        {"kind": "filter", "label": "CCI side", "tag": "E", "text": "CCI (20) must be above zero at the cross or have crossed above zero shortly before (mirror below zero for sells).", "quote": "It must be above zero at the time of the crossover or it must have crossed above zero shortly before.", "t": "00:10:36"},
+        {"kind": "entry", "label": "Entry close", "tag": "E", "text": "Enter on the close of the confirmation candle.", "quote": "You can enter on the close of the confirmation candle or if you want a better entry, wait for price to pull back slightly to the EMA10", "t": "00:10:36"},
+        {"kind": "entry", "label": "Entry pullback", "tag": "E", "text": "Alternative entry: wait for a slight pullback to the EMA 10 and enter there.", "quote": "wait for price to pull back slightly to the EMA10", "t": "00:10:36"},
+        {"kind": "stop", "label": "Stop swing/EMA20", "tag": "E", "text": "Stop below the recent swing low or just below the EMA 20 (buy); above swing high or EMA 20 (sell).", "quote": "place your stop loss below the most recent swing low or just below the EMA 20 depending on your risk tolerance", "t": "00:11:16"},
+        {"kind": "target", "label": "1.5-2R", "tag": "E", "text": "Target at least 1.5 to 2 times the stop distance.", "quote": "set your takeprofit at least 1 and a half to two times the distance of your stop loss", "t": "00:11:16"},
+        {"kind": "timeframe", "label": "Timeframes", "tag": "E", "text": "Works best on the 15-minute, 1-hour and 4-hour charts; avoid the 1-minute.", "quote": "This strategy performs best on the 15minut, 1 hour, and 4hour charts.", "t": "00:11:58"},
+        {"kind": "setup", "label": "CCI settings", "tag": "E", "text": "CCI length 20 with the SMA signal line switched off; EMAs close source.", "quote": "Trading View sets the CCI length to 20. That's perfect. Leave it at 20.", "t": "00:08:29"}
+      ],
+      "gaps": [
+        "how many bars 'shortly before' means for the CCI zero cross",
+        "stop: swing low or EMA 20 offered with no default",
+        "entry: confirmation close or EMA 10 pullback offered with no default",
+        "swing lookback for the stop",
+        "buffer beyond the stop level",
+        "target multiple is 1.5 to 2 with no default between them",
+        "no gold demonstration in the transcript"
+      ],
+      "similar_existing": ["TD-02"],
+      "similar_note": "Same channel family as TD-02 (EMA cross with a momentum filter) but uses EMA 10/20 with CCI 20 instead of EMA 9/15 with SMI"
+    }
+  ]
+}

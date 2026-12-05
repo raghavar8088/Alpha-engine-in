@@ -1,0 +1,67 @@
+{
+  "video": "FhlREgb_nT4",
+  "channel": "Pipshere",
+  "title": "Best 1-Minute Gold Scalping Strategy (High Win-Rate Setup)",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "The stop is stated (right below the entry candle) but the exit is explicitly left open ('I don't want to set a fixed rule ... wherever you feel comfortable', then 1:3, 1:4 or higher, or exit when the trend behaviour breaks, or trail), and the entry rests on judging 'trend behaviour' and 'strong volume', neither of which is defined.",
+  "gave": "a gold 1-minute / 5-minute trend scalp: 9-period SMA rising with a volume surge, a rejection candle (hammer, bullish engulfing, morning star) at the SMA or at the pullback distance the trend has been showing, stop below the entry candle, a partial at 1:1 and an open-ended target",
+  "strategies": [
+    {
+      "name": "Gold 1-minute trend scalp: volume surge, 9 SMA rising, a rejection candle at the SMA (or at the trend's usual pullback distance); stop below the entry candle, a part at 1:1, the rest open-ended",
+      "category": "scalping",
+      "timeframes": ["1m", "5m"],
+      "indicators": [
+        {"name": "SMA", "settings": "9 period, simple"},
+        {"name": "Volume", "settings": "standard volume bars; no threshold given"}
+      ],
+      "summary": "During London, New York or their overlap, watch gold on the 1- or 5-minute chart with a 9-period SMA and volume. When volume suddenly increases and a trend forms, classify how it pulls back (along the SMA, small gaps above it, or a big move then a pullback) and enter on a rejection candle at the SMA or at the same distance the earlier pullbacks held. Stop below the entry candle; a portion is booked at 1:1 and the rest is left to the trader (1:3, 1:4, trailing with the SMA, or out when the trend behaviour breaks).",
+      "long_entry": "Strong volume at the bottom, 9 SMA clearly rising, trend following a recognisable pullback behaviour; enter on a rejection candle (hammer, bullish engulfing, morning star or any strong rejection candle) at the 9 SMA, or at a similar distance from the SMA as the previous pullbacks.",
+      "short_entry": "not stated (only the uptrend case is described)",
+      "confirmation": "Volume increasing with the move; SMA direction; the pullback behaving like the previous ones.",
+      "stop": "Right below the entry candle.",
+      "target": "No fixed rule: book a portion at 1:1, then 1:3, 1:4 or higher 'wherever you feel comfortable'; or exit when price stops respecting the trend behaviour.",
+      "rr": "Not fixed (1:1 for a partial; 1:3, 1:4 or higher for the rest).",
+      "trailing": "Optional: trail the stop upward with the trend / 9 SMA and move the take profit higher.",
+      "breakeven": "not stated",
+      "sizing": "Partial at 1:1 of 10%, 30% or whatever the trader prefers.",
+      "session": "Only high-volatility hours: London session, New York session and especially their overlap.",
+      "market_conditions": "A trending market with strong volume and momentum; gold only.",
+      "avoid": "Low-volatility hours; choppy, sideways price.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Always book some profit once price moves in favour; never let a winner turn into a loser.",
+      "claims": "'Very high win rate'; no numbers or backtest given.",
+      "rules": [
+        {"kind": "filter", "label": "gold only", "tag": "E", "text": "The strategy is designed for gold only.", "quote": "This strategy is designed specifically for gold. So you must trade gold only", "t": "00:04:28"},
+        {"kind": "session", "label": "sessions", "tag": "E", "text": "Trade only in the London session, the New York session and especially their overlap.", "quote": "The best volatility comes during the London session, the New York session, and especially when both sessions overlap", "t": "00:03:42"},
+        {"kind": "timeframe", "label": "1m or 5m", "tag": "E", "text": "Use the 1-minute or 5-minute gold chart.", "quote": "open your gold chart on the 1 minute or 5 minute time frame and sit with it", "t": "00:05:11"},
+        {"kind": "setup", "label": "indicators", "tag": "E", "text": "Apply the 9-period (simple) moving average and the volume indicator.", "quote": "You have applied the 9- period moving average on the chart and you have added the volume indicator", "t": "00:06:35"},
+        {"kind": "setup", "label": "volume surge", "tag": "E", "text": "A sudden increase in volume while price moves signals a strong one-direction move / trend.", "quote": "If suddenly volume increases while the market is moving, it means the market can now move strongly in one direction and create a trend", "t": "00:06:35"},
+        {"kind": "filter", "label": "criteria", "tag": "E", "text": "Criteria: strong volume at the bottom, the moving average clearly rising, and the trend following a proper behaviour.", "quote": "We have strong volume at the bottom. The moving average direction is clearly upward and the trend is moving up while following a proper behavior", "t": "00:07:19"},
+        {"kind": "entry", "label": "at the SMA", "tag": "E", "text": "First option: when price comes to the 9-period moving average and prints a rejection candle, enter there.", "quote": "When price comes to the dynamic support, the 9 period moving average and we see a rejection candle there. We can take our entry from that point", "t": "00:08:00"},
+        {"kind": "entry", "label": "candle types", "tag": "E", "text": "The entry candle can be a hammer, a bullish engulfing, a morning star or any strong rejection candle.", "quote": "It can be a hammer candle. You can also enter on a bullish engulfing candle, a morning star pattern or any strong rejection candle", "t": "00:08:00"},
+        {"kind": "entry", "label": "at a distance", "tag": "E", "text": "Second option: when the trend keeps a gap above the moving average, take the rejection candle at a similar distance, like the previous pullbacks.", "quote": "we will look for a rejection candle at a similar distance from the moving average. Just like previous trend movements", "t": "00:08:42"},
+        {"kind": "stop", "label": "stop", "tag": "E", "text": "Stop right below the entry candle.", "quote": "For the stop loss, you will simply place it right below your entry candle", "t": "00:09:25"},
+        {"kind": "target", "label": "no fixed target", "tag": "E", "text": "No fixed take-profit rule; take profit wherever comfortable.", "quote": "As for take profit, I don't want to set a fixed rule for you because market conditions change. You can take profit wherever you feel comfortable", "t": "00:09:25"},
+        {"kind": "management", "label": "partial 1:1", "tag": "E", "text": "Book some portion of the position at 1:1.", "quote": "since we are scalping, you must book some portion of your position at 1 one riskreward", "t": "00:09:25"},
+        {"kind": "target", "label": "1:3 or more", "tag": "E", "text": "After the partial, target 1:3, 1:4 or higher depending on the trader and momentum.", "quote": "After that, you can target 1.3, 1:4, or higher. It completely depends on you and the momentum of the market", "t": "00:10:07"},
+        {"kind": "exit", "label": "behaviour breaks", "tag": "E", "text": "Exit when price pulls back deeper than normal or breaks the structure it was following.", "quote": "Maybe price pulls back deeper than normal or breaks the structure it was following. When that happens, you exit", "t": "00:10:49"},
+        {"kind": "management", "label": "trail", "tag": "E", "text": "Option: while price respects the 9-period moving average trail the stop up with it and move the take profit higher.", "quote": "respects the 9 period moving average, you trail your stop- loss upward with it, and you adjust your take-profit higher as well", "t": "00:11:31"}
+      ],
+      "gaps": [
+        "Take profit: no default among 1:3, 1:4, 'wherever comfortable', trailing and the behaviour-break exit",
+        "What counts as 'strong' or 'suddenly increased' volume",
+        "How the trend behaviour is classified and how the pullback distance from the SMA is measured",
+        "Objective definitions of the rejection candles",
+        "Size of the 1:1 partial",
+        "How the stop is trailed (what distance from the SMA)",
+        "Short-side rules (only the uptrend is described)",
+        "Session clock times",
+        "Whether 1 minute or 5 minutes is the default chart"
+      ],
+      "similar_existing": [],
+      "similar_note": "No close match; loosely like FST-01 and TGG-01 (pullback to a short moving average in a trend) but with volume and no fixed exit."
+    }
+  ]
+}

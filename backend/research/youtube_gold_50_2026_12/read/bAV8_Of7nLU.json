@@ -1,0 +1,72 @@
+{
+  "video": "bAV8_Of7nLU",
+  "channel": "Umar Punjabi",
+  "title": "Easy Trading Strategy for Beginners in 2025 – Perfect for Students & Job Holders (Proven Results)",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Gold, New York session: stop (the 15-minute entry candle's low) and exit (1:2, trade closed at 12:00) are spoken, but the direction comes from a 4-hour 'bias' read from market structure by judgement (taught in a separate course), and the entry model is left 'completely up to you' (5-minute break of structure recommended, a 15- or 30-minute close allowed; the checklist asks for both a 5-minute break and a 15-minute rejection close). The entry window is given as 7:00-8:00 and later as 6:00-8:00.",
+  "gave": "a New York-session gold liquidity sweep: 4-hour bias, Asia / London session highs and lows marked after London closes, a sweep against the bias, a 5-minute break of structure and a 15-minute rejection close for entry, stop at that candle's low, 1:2, out by 12:00",
+  "strategies": [
+    {
+      "name": "New York session: an Asia or London session low (high) swept with the 4-hour bias, a 5-minute break of structure and a 15-minute rejection close; stop at that candle's low (high), 1:2, out at 12:00",
+      "category": "smc",
+      "timeframes": ["4h", "15m", "5m"],
+      "indicators": [
+        {"name": "Session boxes (FX Asian session range indicator)", "settings": "Asia, London and New York session boxes; times not stated"}
+      ],
+      "summary": "Decide the bias from the 4-hour market structure. After London closes, mark the Asia and London session highs and lows as liquidity pools. In the New York session, when a pool on the side against the bias is swept (a low for a bullish bias), wait for a 5-minute break of structure and a 15-minute rejection candle close and enter; the stop is that 15-minute candle's low and the target 1:2, with no trade held after 12:00.",
+      "long_entry": "Bullish 4-hour bias; in the New York session (window 7:00-8:00, or 6:00-8:00 in the checklist) price sweeps the Asia or London session low, then a 5-minute break of structure and a bullish 15-minute rejection candle close; enter on that close.",
+      "short_entry": "Bearish 4-hour bias; a sweep of the Asia or London session high, a 5-minute break of structure down and a bearish 15-minute rejection close (only described, no example taken).",
+      "confirmation": "Entry model is the trader's choice: 5-minute break of structure (recommended), 15-minute close or 30-minute close; the closing checklist asks for a 5-minute break of structure and a 15-minute rejection close.",
+      "stop": "The low (high) of the 15-minute entry candle.",
+      "target": "1:2; any open trade is closed at 12:00 (no hold after 12:00).",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "Optional rule you may add: at 1:1 move the stop to break-even or book half.",
+      "sizing": "not stated",
+      "session": "New York session only; entry window 7:00-8:00 (6:00-8:00 in the checklist), an earlier entry is allowed; no trade held after 12:00. Time zone not stated (New York implied).",
+      "market_conditions": "Trade only with the 4-hour structure; a sweep of the Asia or London liquidity is required (no sweep, no trade).",
+      "avoid": "Days right after the 4-hour structure flips (wait one or two days); strongly trending Asia and London sessions (New York usually continues without a sweep); moves caused by news.",
+      "reentry": "not stated",
+      "max_trades": "not stated; he expects one or two trades a week",
+      "risk_rules": "Do not risk too much; backtest 100 trades over a year before trading it.",
+      "claims": "70-80% accurate when a trade comes; one or two trades a week; in the 10 days shown: two 1:2 winners, three break-evens at 12:00, one near-target loss, the rest no trade.",
+      "rules": [
+        {"kind": "session", "label": "New York only", "tag": "E", "text": "Trade this only in the New York session.", "quote": "isako ham sirph aur sirph nyooyork seshan men tred karane vaale hain", "t": "00:02:56"},
+        {"kind": "setup", "label": "edge", "tag": "E", "text": "New York usually moves after sweeping the London and Asia liquidity.", "quote": "nyooyork seshan 80 too 90% oफ़ taaim jab moov detaa hai landan aur eshiyaa kee likviditee ko sveep karane ke baad moov detaa hai", "t": "00:02:56"},
+        {"kind": "filter", "label": "4h bias", "tag": "E", "text": "Decide the bias on the 4-hour chart from whether the structure is bullish or bearish.", "quote": "ab jo hai hamen phor aavar pe baayas disaaid karanaa hai. baayas disaaid karanaa hai ki oke strakchar bulish hai yaa berish hai", "t": "00:03:38"},
+        {"kind": "setup", "label": "wait sessions", "tag": "E", "text": "Wait until the Asia and London sessions have ended.", "quote": "usake baad aapako eshiyaa landan seshan khatm hone tak vet karanaa hai", "t": "00:03:38"},
+        {"kind": "setup", "label": "pools", "tag": "E", "text": "Liquidity rests at the session highs and lows; mark them as liquidity pools.", "quote": "mainne aapako ye sikhaayaa thaa ki seshans ke haaeeज़ aur los par likviditee rest kar rahee hotee hai", "t": "00:04:22"},
+        {"kind": "setup", "label": "fake move", "tag": "E", "text": "Before the New York session, before 7:00, a fake move takes out a high or a low.", "quote": "nyooyork seshan ke pahale 7:00 baje ke pahale ek phek moov aataa hai", "t": "00:04:22"},
+        {"kind": "filter", "label": "sweep side", "tag": "E", "text": "With a bullish bias, wait for a bearish sweep (of a low) and then a trade.", "quote": "meraa baayas bulish hai. to main ye chaahoongaa ki berish sveep ho aur mujhe kuchh aisaa tred mile", "t": "00:05:04"},
+        {"kind": "filter", "label": "sweep needed", "tag": "E", "text": "Asia or London liquidity must be swept (either one, both is better).", "quote": "eshiyaa aur landan kaa likviditee jab tak sveep naheen hogaa aur van oफ़ dem. landan kaa bhee hogaa to chalegaa. eshiyaa kaa hogaa to bhee chalegaa", "t": "00:06:26"},
+        {"kind": "entry", "label": "model choice", "tag": "E", "text": "The entry model is the trader's choice.", "quote": "agen entree modal kanpleetalee ap too yoo. aapako kaun saa entree pholo karanaa hai", "t": "00:05:04"},
+        {"kind": "entry", "label": "5m BOS", "tag": "E", "text": "Recommended: enter on a 5-minute break of structure.", "quote": "main aapako ye rekamend karoongaa ki aap 5 minat ke brek oph strakchar pe entree pholo karoge to behatar hai", "t": "00:05:04"},
+        {"kind": "entry", "label": "15m close", "tag": "E", "text": "Waiting for a 15-minute candle close is also allowed.", "quote": "agar aapako 15 minat kee kaindal klojing ke lie vet karanaa hai aap vo bhee kar sakate ho", "t": "00:05:04"},
+        {"kind": "entry", "label": "checklist", "tag": "E", "text": "Checklist: between 6:00 and 8:00, after a sweep wait for a 5-minute break of structure and a 15-minute candle close.", "quote": "6:00 se 8 ke beech men jab bhee likviditee sveep hotaa hai vet phor a 5 minat brek oph strakchar aur a 15 minat kaindal kloj", "t": "00:16:31"},
+        {"kind": "entry", "label": "rejection close", "tag": "E", "text": "Enter on the 15-minute rejection close; stop at that candle's low; target 1:2.", "quote": "15 minat kaindal kloj ke rijekshan pe aapako entree lenee hai. stop los rahegaa 15 minat kaindal kaa lo aur taaraget rahegaa sinpal 1:2", "t": "00:16:31"},
+        {"kind": "stop", "label": "candle stop", "tag": "E", "text": "Stop below the entry candle.", "quote": "to yahaan pe main isako isake kaindal ke neeche stop los rakh detaa hoon", "t": "00:07:10"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Aim for a simple 1:2.", "quote": "ye meraa stop los hai. aapako sinpal 1:2 ke lie aim karanaa hai", "t": "00:05:44"},
+        {"kind": "session", "label": "entry window", "tag": "E", "text": "Entry window 7:00 to 8:00 (an earlier entry is allowed).", "quote": "matalab aapakaa entree vindo hogaa 7:00 baje se leke 8:00 baje ke beech men", "t": "00:05:44"},
+        {"kind": "exit", "label": "12:00 out", "tag": "E", "text": "Do not hold the trade after 12:00.", "quote": "bat aapako apanaa tred 12:00 baje ke baad hold naheen karanaa hai", "t": "00:05:44"},
+        {"kind": "management", "label": "optional BE", "tag": "E", "text": "Optional added rule: at 1:1 move the stop to break-even or book half.", "quote": "agar 1:1 acheev ho jaataa hai to aap us stop los ko brek ivan pe leke aa jaao yaa phir haaph buk kar lo", "t": "00:09:23"},
+        {"kind": "filter", "label": "no sweep", "tag": "E", "text": "If price continues without a sweep, there is no trade.", "quote": "ab agar vaisaa naheen hotaa hai vidaaut sveep praais oopar kantinyoo karataa hai dait ij not aavar kansarn", "t": "00:06:26"},
+        {"kind": "filter", "label": "structure flip", "tag": "E", "text": "After the structure changes direction, wait one or two days.", "quote": "to main ek-d din vet karane kaa rekamendeshan detaa hoon", "t": "00:10:47"},
+        {"kind": "filter", "label": "trending days", "tag": "E", "text": "When Asia and London both trend strongly, New York usually continues and gives no trade.", "quote": "normalee kyaa hotaa hai ki jab eshiyaa aur landan donon bahut jyaadaa trending hote hain to nyooyork bhee trend kantinyoo karataa hai", "t": "00:13:40"},
+        {"kind": "filter", "label": "news moves", "tag": "E", "text": "A sweep caused by news is not taken.", "quote": "bat main isako kanseedar naheen karoongaa bikoज़ vo nyooज़ kee vajah se moov aayaa thaa", "t": "00:13:40"}
+      ],
+      "gaps": [
+        "How the 4-hour bias is read (market structure judgement; he points to a separate course)",
+        "Which entry model is the default: 5-minute break of structure (recommended), a 15- or 30-minute close (allowed), or both as in the checklist; what a 15-minute 'rejection' candle is",
+        "Entry window 7:00-8:00 or 6:00-8:00, and the time zone (New York implied)",
+        "Which pools count (today's Asia and London highs / lows, the previous London session) and how a sweep is measured",
+        "Stop buffer below the 15-minute candle's low",
+        "Optional break-even or half at 1:1",
+        "The skip rules (structure flip, strongly trending sessions, news) are judgement calls",
+        "Trades per day and position size"
+      ],
+      "similar_existing": ["UMR-01", "TP-03", "PT-03"],
+      "similar_note": "The New York version of the same creator's UMR-01 (London session, Asian sweep, 5-minute break, 1:2); here Asia or London pools are swept in New York and the stop is the 15-minute entry candle, with a 12:00 time exit."
+    }
+  ]
+}

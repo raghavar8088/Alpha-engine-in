@@ -1,0 +1,40 @@
+{
+  "video": "2G93Ypq4kG4", "channel": "CEO Trades", "title": "ICT said USE THIS STRATEGY and QUIT YOUR JOB in 90 DAYS!", "language": "en",
+  "verdict": "complete",
+  "why": "A New York-session checklist: sweep of a 5-minute liquidity swing, 1-minute market structure shift with displacement and a fair value gap, limit order at the gap, stop beyond the swing/candle, target opposing liquidity. The video does not name the market (generic ICT method; found by the gold search); the stop has two offered placements (just beyond the gap, or beyond the candle / swing of the shift) and the speaker uses the candle.",
+  "gave": "a 9:30-11:00 New York 1-minute sweep, structure shift and FVG limit entry with a candle stop and an opposing-liquidity target",
+  "strategies": [
+    {
+      "name": "NY 9:30-11:00: 5-min liquidity sweep, 1-min MSS with displacement + FVG, limit at the FVG, stop beyond candle, target opposite liquidity",
+      "category": "smc",
+      "timeframes": ["5m", "1m"],
+      "indicators": [],
+      "summary": "Mark the 5-minute buy-side and sell-side liquidity swings made before 9:30 New York time. When one is run in the 9:30-11:00 window, drop to the 1-minute and wait for a market structure shift with displacement that leaves a fair value gap. Put a limit order at the gap, a stop beyond the candle (or the swing of the shift) and target the opposite liquidity.",
+      "long_entry": "After sell-side liquidity is taken, a 1-minute market structure shift up with displacement that leaves a fair value gap; limit order just above the fair value gap",
+      "short_entry": "Mirror: after buy-side liquidity is taken, a shift down with displacement and a fair value gap; limit order just below the gap",
+      "confirmation": "a fair value gap in the displacement is mandatory, no gap means no trade",
+      "stop": "just beyond the fair value gap, or (the speaker's preference) beyond the candle; the checklist says beyond the swing point of the market structure shift",
+      "target": "the opposing liquidity",
+      "rr": "worked example about 1:1.8 at the target, 1:3.38 if held",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "9:30 to 11:00 New York time",
+      "market_conditions": "not stated",
+      "avoid": "a move that does not break the swing point is noise, no trade; no fair value gap means no trade",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "one trade per week of this kind is claimed to be about 3 percent a week",
+      "rules": [
+        {"kind": "session", "label": "NY window", "tag": "E", "text": "Trade only inside 9:30 to 11:00 New York time.", "quote": "what you want to do is Mark out the zones between 9 30 a.m and 11 A.M New York time", "t": "00:00:42"},
+        {"kind": "setup", "label": "Liquidity swings", "tag": "E", "text": "Mark the 5-minute buy-side and sell-side liquidity swings before 9:30 that price can run out.", "quote": "identify and annotate the five minute buy side and sales side liquidity swings before 9 30 that price can run out", "t": "00:00:42"},
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Wait for price to take out either the buy-side or sell-side liquidity, on the 1-minute.", "quote": "as soon as either buy side or sell side liquidity gets run out we want to drop to the one minute", "t": "00:02:03"},
+        {"kind": "setup", "label": "Structure shift", "tag": "E", "text": "Wait for the swing point to break (market structure shift with displacement); without a break there is no valid shift.", "quote": "if we get something like this and it fails to break this high that means we do not have a market structure shift", "t": "00:03:30"},
+        {"kind": "filter", "label": "FVG required", "tag": "E", "text": "After the shift, mark the displacement high and low and require a fair value gap; with no gap there is no trade.", "quote": "if there's no fair value Gap we do not have a trade that is a very key step", "t": "00:03:30"},
+        {"kind": "entry", "label": "Limit at FVG", "tag": "E", "text": "Place a limit order just above (below for a short) the fair value gap, expecting price to come back to fill it.", "quote": "we set a limit order just slightly above or below the fair value Gap because we anticipate price will come back to fill", "t": "00:05:42"},
+        {"kind": "stop", "label": "Candle stop", "tag": "E", "text": "Stop just below (above for a short) the fair value gap, but the speaker prefers just beyond the candle there.", "quote": "you can put your stop loss just below however to be safe I like to put it just below that candle right there", "t": "00:06:22"},
+        {"kind": "stop", "label": "Checklist stop", "tag": "E", "text": "Checklist wording: the stop goes above or below the swing point of the market structure shift.", "quote": "stop loss will go above or below the swing point of the market structure shift and the target will be opposing liquidity", "t": "00:06:22"},
+        {"kind": "target", "label": "Opposing liquidity", "tag": "E", "text": "Target the opposing liquidity.", "quote": "the target will be opposing liquidity so let's tick those off go back to the chart", "t": "00:06:22"}
+      ],
+      "gaps": ["market not named in the video (generic ICT method)", "which of the stop placements is the default: beyond the gap, beyond the candle, or beyond the swing of the shift", "which candle counts as 'that candle'", "exact limit offset from the gap", "how many 5-minute swings to mark and which of several counts as the target liquidity", "no cancel rule if price does not return", "whether more than one trade per day is allowed", "minimum size of displacement not defined"],
+      "similar_existing": ["JR-03", "BG-03"], "similar_note": "same family as the New York 1-minute FVG entries (JR-03, BG-03) but the trigger here is a sweep of pre-9:30 5-minute swings and the target is opposing liquidity"
+    }
+  ]
+}

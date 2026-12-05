@@ -1,0 +1,100 @@
+{
+ "video": "ksNzTK6uOos",
+ "channel": "Straight Kim",
+ "title": "The Only Strategy I’ve Used For 10 Years (Proven)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Gives a custom Bollinger band set (high/low EMA and WMA), an MA-slope direction and a band-touch plus hammer entry on 1-5 minutes, but never states a stop distance or a target/exit. Demonstrated mostly on Nasdaq, also gold and Bitcoin by claim.",
+ "gave": "Higher-timeframe 20 MA slope and band touch for direction, then a 1-5 minute touch of the buy (high-based) or sell (low-based) Bollinger bands with the 20 MA slope and a rejection wick; stop and exit unstated.",
+ "strategies": [
+  {
+   "name": "Custom Bollinger buy/sell bands with 20 MA slope and rejection wick (1-5m, 1h-4h direction) - stop and exit not stated",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m",
+    "1h",
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20, buy side high EMA + high WMA, sell side low EMA + low WMA"
+    },
+    {
+     "name": "MA",
+     "settings": "20 slope"
+    }
+   ],
+   "summary": "Direction comes from the higher-timeframe 20 MA slope; on the 1-5 minute chart a touch of the matching colour band, with the 20 MA slope agreeing and a wick rejection, is the entry.",
+   "long_entry": "20 MA up, touch of the bottom of the green buy band",
+   "short_entry": "20 MA down, touch of the top of the red sell band",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Bands",
+     "tag": "E",
+     "text": "Buy bands use high-based EMA and WMA Bollingers; sell bands use low-based ones.",
+     "quote": "When I set up for buy positions, I use a combo of high EMA and high WMA.",
+     "t": "00:08:22"
+    },
+    {
+     "kind": "filter",
+     "label": "HTF slope",
+     "tag": "E",
+     "text": "Higher-timeframe 20 MA slope sets buys or sells.",
+     "quote": "If the moving average is pointing up, I look for buys. If it is pointing down, I look for sells.",
+     "t": "00:11:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "20 MA up and price touches the bottom of the green buy band: buy.",
+     "quote": "If the 20 MA is pointing up and price touches the bottom of the green buy band, I take a buy position there.",
+     "t": "00:12:36"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "20 MA down and price touches the top of the red band: sell.",
+     "quote": "If the 20 MA is pointing down and price touches the top of the red band, I take a sell position from there.",
+     "t": "00:12:36"
+    },
+    {
+     "kind": "risk",
+     "label": "Tight stop",
+     "tag": "E",
+     "text": "Counter-trend trades get a very tight stop; no distance given.",
+     "quote": "then set a very tight stop loss line before you enter",
+     "t": "00:25:02"
+    }
+   ],
+   "gaps": [
+    "No stop distance or placement",
+    "No target or exit rule",
+    "Exact hammer/wick definition",
+    "Which 1m or 5m chart (and 10m/1h used in examples)",
+    "How many higher timeframes must agree (one is enough)",
+    "Breakout variant (band break plus the day's high/low) is only partly specified"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match"
+  }
+ ]
+}

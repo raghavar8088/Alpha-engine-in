@@ -1,0 +1,57 @@
+{
+  "video": "6U68Y5csc7k",
+  "channel": "Solo E TV",
+  "title": "1-Minute Scalping Strategy That Prints on GOLD (XAUUSD 2025)",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Entry zone depends on an undefined 'POI' (supply, demand or imbalance) inside the 44-61.8 fib, and the 9 EMA cross is 'before or after within an engulfing candle'; three exit models (scalp, intraday, swing) and three session windows are offered with only the quick scalp matching the 1-minute title. Stop and target numbers are stated.",
+  "gave": "1-5 minute gold scalp: Asian high/low sweep in London or New York, break of structure, pullback into 44-61.8 fib POI, engulfing candle with 9 EMA cross; stop 10 pips behind the entry wick, 20 pip target, 1:2",
+  "strategies": [
+    {
+      "name": "1-5m gold scalp: Asian sweep, break of lows, 44-61.8 fib POI pullback, engulfing + 9 EMA cross, stop 10 pips behind wick, 20 pips (1:2)",
+      "category": "smc",
+      "timeframes": ["1m", "5m"],
+      "indicators": [{"name": "EMA", "settings": "9"}, {"name": "Fibonacci retracement", "settings": "44 to 61.8 of the swing high to swing low"}],
+      "summary": "Mark the Asian session high and low, wait for a sweep of them during one chosen London or New York window, then for price to break the previous low (or high). Sell on a pullback into the 44-61.8 fib zone where a POI sits, on an engulfing candle with a 9 EMA cross.",
+      "long_entry": "mirror of the short (not demonstrated; video shows the sell case)",
+      "short_entry": "after an Asian high sweep and a break of the previous lows, price pulls back into the 44 to 61.8 fib of the swing high to swing low inside a POI; enter on an engulfing candle with a 9 EMA crossing before or after it",
+      "confirmation": "POI (supply, demand or imbalance) inside the fib zone",
+      "stop": "10 pips behind the entry wick (quick scalp); 15 pips for the day scalp; 20 pips for the swing version",
+      "target": "quick scalp: 20 plus pips, no second target; day scalp: 30 pips partial and 60 plus pips on the rest; swing: 40 pips then 80-100",
+      "rr": "at least 1:2; skip the trade if the setup gives 1:1 or lower",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "one of: London open 3:00-5:00 ET, New York pre-market 7:00-9:20 ET, New York open 8:30-10:00 ET; pick one, he uses New York open",
+      "market_conditions": "not stated",
+      "avoid": "a trade that gives 1:1 or lower; trading outside the chosen window",
+      "reentry": "not stated",
+      "max_trades": "two perfect setups is all you need",
+      "risk_rules": "no revenge trading after spikes",
+      "claims": "says his account made 45K profit last month with the take-half model; students' results shown",
+      "rules": [
+        {"kind": "setup", "label": "Asian range", "tag": "E", "text": "Mark the Asian session high and low as liquidity targets.", "quote": "the first step is we need to identify the Asian session high and the Asian session lows", "t": "00:04:23"},
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Wait for a liquidity sweep of the Asian extremes during the London or New York window.", "quote": "the second step is wait for liquidity sweeps during the London or New York open", "t": "00:05:05"},
+        {"kind": "setup", "label": "Break of lows", "tag": "E", "text": "Price must break the previous lows before selling (mirror for buys).", "quote": "wait for price to break the previous lows before selling", "t": "00:05:47"},
+        {"kind": "entry", "label": "Fib zone", "tag": "E", "text": "The pullback must reach the 44 to 61.8 fib zone drawn on the swing high to swing low.", "quote": "We mark our fib levels looking for the 44 to the 618", "t": "00:05:47"},
+        {"kind": "filter", "label": "POI", "tag": "E", "text": "Inside the fib zone a POI (supply, demand or imbalance) must be present.", "quote": "Within that, you're going to see a POI level. This can be anything from supply or demand or even an imbalance.", "t": "00:06:30"},
+        {"kind": "entry", "label": "Engulfing + 9 EMA", "tag": "E", "text": "Enter on an engulfing candle with a 9 EMA cross before or after it.", "quote": "you're going to be looking for a 9 EMA crossing before or after within an engulfing candle", "t": "00:07:54"},
+        {"kind": "stop", "label": "Stop 10 pips", "tag": "E", "text": "Quick scalp stop 10 pips behind the entry candle wick.", "quote": "The stop loss, you want to put it 10 pips behind the entry wick.", "t": "00:08:36"},
+        {"kind": "target", "label": "Target 20 pips", "tag": "E", "text": "Quick scalp target is 20 plus pips with no second target.", "quote": "For a quick scalp, 20 plus pips is all you need for target one.", "t": "00:08:36"},
+        {"kind": "target", "label": "Risk reward", "tag": "E", "text": "Ideal risk to reward 1:2; skip if lower.", "quote": "the ideal risk to reward is what you want is a 1 to 2", "t": "00:08:36"},
+        {"kind": "session", "label": "Pick one window", "tag": "E", "text": "Trade only one of the three windows.", "quote": "pick one of these three for your trading plan to help grow this account", "t": "00:03:38"}
+      ],
+      "gaps": [
+        "POI (supply, demand, imbalance) is not defined by candle rules",
+        "which swing high/low the fib is drawn on and the exact break-of-structure rule",
+        "whether the 9 EMA cross is before or after the engulfing candle (both allowed)",
+        "long side not demonstrated",
+        "which of the three exit models applies on the 1-minute chart beyond the quick scalp",
+        "whether the entry is at the close of the engulfing candle",
+        "how long the sweep stays valid"
+      ],
+      "similar_existing": ["MH-03", "BG-03"],
+      "similar_note": "Close to MH-03 (Asian sweep into a PD array) but entry is a fib 44-61.8 POI with an engulfing 9 EMA cross and a fixed 10-pip stop"
+    }
+  ]
+}

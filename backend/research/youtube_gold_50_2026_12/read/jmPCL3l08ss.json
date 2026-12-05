@@ -1,0 +1,33 @@
+{
+  "video": "jmPCL3l08ss", "channel": "BKTraders - Boris Schlossberg", "title": "I Fixed MACD: Here's How to Make It Work for GOLD", "language": "en",
+  "verdict": "complete",
+  "why": "States a 15-minute gold trigger (close beyond the 20 EMA with the MACD having turned within five bars), a stop at the recent swing, and an exit (price closes back through the 20 EMA or MACD reverses). The MACD turn is shown as histogram colour and as a signal-line cross, left to the gaps.",
+  "gave": "A 15-minute gold 20 EMA close with a fresh MACD turn (within 5 bars), swing stop, exit on a close back through the EMA",
+  "strategies": [
+    {
+      "name": "Gold 15-minute close beyond EMA 20 with a MACD turn within 5 bars, swing stop, exit on close back through EMA",
+      "category": "intraday",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "EMA", "settings": "20, close"}, {"name": "MACD", "settings": "default (not stated)"}],
+      "summary": "Price closes above (below) the 20 EMA while the MACD has turned positive (negative) within the last five or six bars, buying a fresh change of momentum. Stop beyond the recent swing, exit when the MACD flattens or reverses or price closes back through the 20 EMA.",
+      "long_entry": "Price closes above the 20 EMA when the MACD turned from negative to positive five bars or less ago",
+      "short_entry": "Price closes below the 20 EMA when the MACD turned from positive to negative within about five bars (six was accepted)",
+      "confirmation": "MACD line crosses the signal line in the bias direction; no trade if the histogram is still the wrong colour",
+      "stop": "Beyond the recent swing low (long) or swing high (short)", "target": "No fixed target; exit when the MACD flattens or reverses or price closes back through the 20 EMA", "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "1 to 2% risk per trade", "session": "not stated", "market_conditions": "Trend and momentum in agreement; the EMA keeps you out of chop", "avoid": "Trades where the MACD is still the wrong way when price crosses the EMA",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "1 to 2% risk per trade",
+      "claims": "not stated",
+      "rules": [
+        {"kind": "timeframe", "label": "Timeframe", "tag": "E", "text": "Used on the 15-minute gold chart", "quote": "remember this is a 15minute chart in gold", "t": "00:05:09"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "Buy when price closes above the 20 EMA and the MACD turned positive five bars or less ago", "quote": "when you see the price close above the 20 EMA, if the MACD has been turned from negative to positive five bars or less ago", "t": "00:05:09"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Sell when price drops below the EMA and the MACD turned from positive to negative within a few bars", "quote": "We see that MACD has moved um from positive to negative within 3 4 5", "t": "00:06:31"},
+        {"kind": "filter", "label": "Signal cross", "tag": "E", "text": "Wait for the MACD line to cross the signal line in the bias direction", "quote": "wait for the MACD line to cross the signal line in your bias direction", "t": "00:08:36"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop beyond the recent swing", "quote": "make sure you place your stop loss below the recent swing high or swing low", "t": "00:09:21"},
+        {"kind": "exit", "label": "Exit", "tag": "E", "text": "Exit when the MACD flattens or reverses or price closes back through the 20 EMA", "quote": "consider exiting either when the MAD flattens or reverses or price closes back through the 20 EMA", "t": "00:09:21"},
+        {"kind": "risk", "label": "Risk", "tag": "E", "text": "Risk 1 to 2 percent per trade", "quote": "Use a 1 to 2% risk per trade", "t": "00:09:21"}
+      ],
+      "gaps": ["MACD settings not stated", "Whether the turn means the histogram sign, the zero line or the signal-line cross (all shown)", "Stop distance beyond the swing (swing lookback not defined)", "When the MACD counts as flat", "Exact six-bar tolerance versus five", "No fixed target"],
+      "similar_existing": ["TL-01", "RU-01"], "similar_note": "MACD with a trend filter like TL-01 but the filter is a 20 EMA on 15 minutes, and the exit is a close back through the EMA"
+    }
+  ]
+}

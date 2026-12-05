@@ -1,0 +1,65 @@
+{
+  "video": "y1yvfBjgOPU",
+  "channel": "trader misterius",
+  "title": "Strategi Scalping Gold M1 Super Profit | Backtest 100x | Scalping Gold 1 Menit | Scalping XAUUSD",
+  "language": "id",
+  "verdict": "complete",
+  "why": "Entry (candle in the outer Bollinger zone with a Stochastic cross out of overbought/oversold and a candle of the trade's colour), stop (the second Bollinger band) and target (1:1.5) are all spoken. Market: gold (XAUUSD) on TradingView replay. Timeframe stated: M1 (1 minute); the speaker does not say it works on any timeframe. No trading-hours window is stated.",
+  "gave": "A 1-minute EMA 200 side, double Bollinger (25,2 and 25,3) and Stochastic (10,3,3) mean-reversion scalp, stop at the outer band, 1:1.5, with an optional break-even ladder",
+  "strategies": [
+    {
+      "name": "Gold 1-minute EMA 200 side, candle in the outer Bollinger zone, Stochastic (10,3,3) cross out of the extreme, stop at the 3-deviation band, 1:1.5",
+      "verdict": "complete",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [
+        {"name": "EMA", "settings": "200, close, TradingView default"},
+        {"name": "Bollinger Bands", "settings": "length 25, deviation 2 (default)"},
+        {"name": "Bollinger Bands", "settings": "length 25, deviation 3"},
+        {"name": "Stochastic", "settings": "%K 10, smoothing 3, %D 3"}
+      ],
+      "summary": "Candles above the EMA 200 are bullish, below are bearish, and he trades only with that side. After price enters the outer Bollinger zone on the opposite side (lower zone for buys), the Stochastic %K must cross %D upward having been oversold, and the candle must be bullish. Enter after that candle closes with the stop at the outer (3-deviation) band and a target at 1.5 times the risk.",
+      "long_entry": "Candle above EMA 200; price enters the lower Bollinger area; Stochastic %K crosses %D upward after the signal line was in oversold; a bullish candle closes; buy",
+      "short_entry": "Candle below EMA 200; price enters the upper Bollinger area; %K crosses %D downward after being overbought; a bearish candle closes; sell",
+      "confirmation": "Candle of the trade's colour closed",
+      "stop": "The second (3-deviation) lower band for buys, the second upper band for sells",
+      "target": "1:1.5 risk to reward by default; 1:1 and 1:2 tested",
+      "rr": "1:1.5",
+      "trailing": "Optional: after TP1 at 1:1 move the stop to entry, TP2 at 1:1.5, TP3 at 1:2",
+      "breakeven": "Optional: stop to entry once 1:1 is reached",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Spread matters on such a small timeframe",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "100 trades 7-16 Aug 2023: 64 wins, 36 losses (64%), 526 pips at 1:1.5; 793 pips with the 1:1 / 1:1.5 / 1:2 break-even ladder (his backtest, a claim)",
+      "rules": [
+        {"kind": "timeframe", "label": "M1", "tag": "E", "text": "Run on the 1-minute chart", "quote": "atur timeframe menjadi M1 ataupun 1", "t": "00:00:46"},
+        {"kind": "filter", "label": "EMA 200", "tag": "E", "text": "EMA 200 on close is the trend guide: candles above it bullish, below it bearish", "quote": "atur link Ema menjadi 200", "t": "00:01:28"},
+        {"kind": "setup", "label": "Bollinger 25,2", "tag": "E", "text": "First Bollinger Band with length 25 and the default deviation", "quote": "pada kolom bollinger band yang pertama atur linknya menjadi 25", "t": "00:02:09"},
+        {"kind": "setup", "label": "Bollinger 25,3", "tag": "E", "text": "Second Bollinger Band with length 25 and deviation 3", "quote": "ganti juga standar deviation menjadi 3", "t": "00:02:49"},
+        {"kind": "setup", "label": "Stochastic", "tag": "E", "text": "Stochastic with %K 10, smoothing 3, %D smoothing 3", "quote": "ganti angka persen kaleng menjadi 10 Kemudian pada persen kasmoothing ganti angkanya menjadi 3", "t": "00:04:12"},
+        {"kind": "entry", "label": "Buy zone", "tag": "E", "text": "Above the EMA 200, wait for price to enter the lower Bollinger area, with the Stochastic %K crossing %D upward", "quote": "tunggu hingga candlestick memasuki area lower band dari bollinger Band setelah itu pastikan bahwa stokastik osilator persenkah telah memotong garis", "t": "00:05:39"},
+        {"kind": "filter", "label": "Oversold", "tag": "E", "text": "The Stochastic signal line was in oversold before the cross", "quote": "namun pastikan bahwa sebelumnya garis sinyal stokastik berada atau sedang berada pada area oversold ataupun jenuh jual", "t": "00:05:39"},
+        {"kind": "entry", "label": "Bullish candle", "tag": "E", "text": "The candle must be bullish; enter after it closes", "quote": "Langkah terakhir pastikan bahwa candlestick yang terbentuk adalah candlestick bullish", "t": "00:05:39"},
+        {"kind": "stop", "label": "Buy stop", "tag": "E", "text": "Stop at the second lower Bollinger band", "quote": "setelah candlestick bully selesai ditutup tempatkan stop loss pada garis flower", "t": "00:05:39"},
+        {"kind": "target", "label": "1:1.5", "tag": "E", "text": "Take profit at 1:1.5", "quote": "band yang kedua kemudian gunakan target TP dengan RR 1 banding 1 setengah", "t": "00:06:25"},
+        {"kind": "entry", "label": "Sell zone", "tag": "E", "text": "Below the EMA 200, wait for price to enter the upper Bollinger area, with %K crossing %D downward", "quote": "tunggu hingga candlestick memasuki area upper band dari bollinger band", "t": "00:06:25"},
+        {"kind": "stop", "label": "Sell stop", "tag": "E", "text": "Stop at the second upper Bollinger band after the bearish candle closes", "quote": "setelah candlestick bearis selesai ditutup tempatkan stop loss pada garis upper band yang kedua", "t": "00:07:05"},
+        {"kind": "management", "label": "Break-even ladder", "tag": "E", "text": "Optional: after 1:1 move the stop to entry and aim at 1:1.5 and 1:2", "quote": "ketika tp1 dengan rr1 banding 1 sudah tercapai maka segera pindahkan SL ke entry break even point", "t": "00:10:38"}
+      ],
+      "gaps": [
+        "Whether 'entering the area' means between the 2- and 3-deviation bands or beyond both is unclear (he says candle enters the two outer lines)",
+        "How far back the Stochastic must have been overbought/oversold is not said (same bar or any bar before the cross)",
+        "Stochastic overbought / oversold levels are not given (default 80/20 assumed by the chart)",
+        "Which Bollinger deviation the first band uses is only 'default' (TradingView default is 2)",
+        "No session, no maximum trades, no spread limit although he warns about spread",
+        "Position sizing not stated"
+      ],
+      "similar_existing": ["XS-14", "UKS-01"],
+      "similar_note": "XS-14 is a 1-minute Bollinger close beyond the band then a reversal bar; UKS-01 is a 5-minute EMA 200 side with the Stochastic turning out of the extreme. This one combines the EMA 200 side, a double Bollinger zone, Stochastic (10,3,3), a stop at the 3-deviation band and 1:1.5."
+    }
+  ]
+}

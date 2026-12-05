@@ -1,0 +1,65 @@
+{
+  "video": "wb09xNtWV3k",
+  "channel": "Modern Scalping",
+  "title": "Why Gold Scalping Fails (It's Not the Strategy) | EMA 9/21 + RSI Fix",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "The filters (EMA 21 slope, EMA 9 gap, higher highs and lows, RSI beyond 50) and the pullback-to-EMA 9 idea are taught, but slope, gap and the 'candlestick confirmation' are never given thresholds and the stop is offered as two alternatives. Market: gold, 1-minute (speaker: 'trading 1-minute gold'); no trading-hours window. Different entry model from XS-02 (dual RSI 5/21) and XS-05 (Heikin Ashi + Supertrend): this one is an EMA 9/21 cross filtered by structure and RSI 50, entered on a pullback to the EMA 9. Closest existing book is XS-01 (EMA cross + RSI 50 beyond).",
+  "gave": "A 1-minute EMA 9/21 cross filter set (slope, gap, structure, RSI 50) with a pullback entry, stop beyond EMA 21 or the last swing, target the previous high",
+  "strategies": [
+    {
+      "name": "Gold 1-minute EMA 9/21 cross with a sloping 21, a gap, higher highs and lows and RSI beyond 50; pullback to the EMA 9, stop at the EMA 21 or last swing",
+      "verdict": "ambiguous",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [
+        {"name": "EMA", "settings": "9 and 21, source high as the speaker says"},
+        {"name": "RSI", "settings": "length not stated, level 50"}
+      ],
+      "summary": "After an EMA 9/21 cross, take the trade only when the EMA 21 clearly slopes, the EMA 9 has moved away from it, structure is bullish (bearish) and RSI is beyond 50. Wait for a pullback to the EMA 9 area and a confirming candle, then enter with the stop beyond the EMA 21 or last swing and the target at the previous high.",
+      "long_entry": "EMA 9 above EMA 21 after the cross, EMA 21 sloping up, a gap between them, higher high and higher low, RSI above 50; buy after a pullback to the EMA 9 range and a confirming candle",
+      "short_entry": "Mirror: EMA 9 below EMA 21, lower high and lower low, RSI below 50",
+      "confirmation": "candlestick confirmation at the pullback (undefined)",
+      "stop": "Below EMA 21 or below the last higher low (above EMA 21 or the last lower high for sells)",
+      "target": "The previous ceiling (previous high), as in his example",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Risk 0.5% to a maximum of 1% of capital per trade",
+      "session": "not stated",
+      "market_conditions": "Trend only; no trade when the EMAs are flat and close together",
+      "avoid": "Entering only on the cross, entering on an emotional candle, entering before the EMAs diverge, trading in the range, RSI reversing against the trade",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Fixed risk of 0.5% to 1% per trade; the stop goes where structure is violated",
+      "claims": "Adding smart-money concepts improved the win rate by 5% (no numbers shown)",
+      "rules": [
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Used on the 1-minute gold chart", "quote": "One day I was trading 1-minute gold. On the 1-minute time frame, EMA9 crossed", "t": "00:02:06"},
+        {"kind": "setup", "label": "EMA setup", "tag": "E", "text": "EMA 9 and EMA 21 with source set to high", "quote": "Set both sources to high. This will make it pay more attention to the cross.", "t": "00:01:26"},
+        {"kind": "filter", "label": "Three filters", "tag": "E", "text": "Angle, distance and structure must all be present or no entry", "quote": "The angle of the EMAs, the distance between the EMAs, the price structure. If all three are not at the same time, then entry is prohibited.", "t": "00:01:26"},
+        {"kind": "filter", "label": "Slope", "tag": "E", "text": "EMA 21 must have a clear slope", "quote": "should have a clear slope, not flat, not semi-flat.", "t": "00:02:06"},
+        {"kind": "filter", "label": "Gap", "tag": "E", "text": "EMA 9 must pull away from EMA 21 after the cross", "quote": "After the cross, EMA9 should distance itself from 21.", "t": "00:02:06"},
+        {"kind": "filter", "label": "Structure", "tag": "E", "text": "Longs need a higher high and a higher low (lower high and low for shorts)", "quote": "We must have a higher high and a higher low.", "t": "00:02:06"},
+        {"kind": "filter", "label": "Range", "tag": "E", "text": "No trading while the EMAs are close together and flat", "quote": "EMA 9 and EMA 21 are close together, almost flat.", "t": "00:00:43"},
+        {"kind": "entry", "label": "Pullback", "tag": "E", "text": "Wait for a pullback to the EMA 9 area, not deeper, then a confirming candle", "quote": "I waited for the price to pull back to the EMA9 range, not deeper.", "t": "00:03:27"},
+        {"kind": "filter", "label": "RSI long", "tag": "E", "text": "RSI above 50 and rising for buys", "quote": "should be above 50. It is better to move up, not flat or bearish.", "t": "00:04:50"},
+        {"kind": "filter", "label": "RSI short", "tag": "E", "text": "RSI below 50 for sells", "quote": "In sell position, when EMA 9 is below EMA 21 and the structure is bearish, RSI should be below 50.", "t": "00:04:50"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below EMA 21 or the last higher low for buys, above EMA 21 or the last lower high for sells", "quote": "In this strategy, buy stop below EMA 21 or below the last higher low sell.", "t": "00:06:55"},
+        {"kind": "target", "label": "Target", "tag": "I", "text": "Target the previous high, inferred from his worked example", "quote": "The stop was placed below the EMA 21 and the TP was set at the previous ceiling.", "t": "00:03:27"},
+        {"kind": "risk", "label": "Risk", "tag": "E", "text": "Risk 0.5% to 1% of capital per trade", "quote": "A fixed risk per trade. Between 0.5% and a maximum of 1% of your total capital per trade.", "t": "00:06:15"}
+      ],
+      "gaps": [
+        "EMA 21 slope has no number (degrees or points per bar)",
+        "How big the gap between EMA 9 and 21 must be is not given",
+        "How a higher high / higher low is measured (bars, fractals) is not given",
+        "RSI length is not given; 60 to 65 is only called healthy, not required",
+        "'The candlestick gave confirmation' is never defined",
+        "The stop is two alternatives (EMA 21 or last swing) with no default and no buffer",
+        "The target is only 'the previous ceiling' in an example, no R multiple",
+        "No session hours, no exit if neither stop nor target is hit"
+      ],
+      "similar_existing": ["XS-01"],
+      "similar_note": "XS-01 also trades an EMA cross with RSI beyond 50 on 1 minute but on the EMA 200 side with different EMAs. Not the same as XS-02 or XS-05."
+    }
+  ]
+}

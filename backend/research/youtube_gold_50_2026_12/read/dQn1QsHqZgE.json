@@ -1,0 +1,33 @@
+{
+  "video": "dQn1QsHqZgE", "channel": "The Secret Mindset", "title": "I Found The Most Accurate Gold Trading Strategy | XAUUSD Trading Course", "language": "en",
+  "verdict": "ambiguous",
+  "why": "He says he trades it on gold but shows charts without naming the market or timeframe (any timeframe). Trendline and 'significant' horizontal level are drawn by eye, the entry is 'consider entering' after a bounce, and the target is 'may take partial profits' at the next major level.",
+  "gave": "a trendline break plus horizontal level break, then a retest of the confluence zone; stop just beyond the retest, targets at the next swing or major level",
+  "strategies": [
+    {
+      "name": "Trendline + horizontal level double break and retest of the confluence zone, stop beyond the retest, next major level",
+      "category": "price_action",
+      "timeframes": ["any (not stated)"],
+      "indicators": [{"name": "Volume", "settings": "higher than average on the break, lower on the retest (optional)"}],
+      "summary": "In a downtrend, price breaks both the downward trendline and a significant resistance; the retest of that confluence zone is where a long is taken, with the stop just below the retest low. Sells mirror it with a stop above the confluence zone and the previous swing lows as targets.",
+      "long_entry": "After the break of the trendline and a significant resistance level, price pulls back to the confluence zone and bounces off it; consider entering long.",
+      "short_entry": "In an uptrend (or a pullback in a downtrend), price breaks the trendline and a support level; on the retest of the zone it fails and a short is taken.",
+      "confirmation": "Optional: strong break candle with higher volume, lower volume on the retest, bullish (bearish) candle or engulfing / long upper wick at the retest.",
+      "stop": "Long: just below the retest low. Short: just above the confluence zone.",
+      "target": "Long: partial profit at the next major resistance with the stop moved to breakeven. Short: previous swing lows.",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "Move the stop to breakeven at the first partial", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "also traded as a continuation after a complex pullback", "avoid": "not stated", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "says it has a decent win rate on crude oil and blue-chip stocks too; no figures",
+      "rules": [
+        {"kind": "setup", "label": "Both breaks", "tag": "E", "text": "Draw the trendline, mark key horizontal levels, wait for a break of both the trendline and a significant level.", "quote": "Then wait for a break of both the trendline and a significant resistance level.", "t": "00:11:06"},
+        {"kind": "entry", "label": "Retest bounce", "tag": "E", "text": "Look for a pullback that retests the broken trendline and old level; if price bounces, consider a long.", "quote": "If price bounces off this retest level,", "t": "00:11:06"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop just below the retest low.", "quote": "You place your stop loss just below the retest low.", "t": "00:11:47"},
+        {"kind": "target", "label": "Partial", "tag": "E", "text": "Partial profit at the next major resistance with the stop to breakeven.", "quote": "And you may taking partial profits at the next major resistance level, while also moving your stop to breakeven.", "t": "00:11:47"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Short stop just above the confluence zone; target previous swing lows.", "quote": "You can place it just above the confluence zone. For profit targets, look at the previous swing lows.", "t": "00:25:50"},
+        {"kind": "filter", "label": "Candle", "tag": "E", "text": "At the sell retest, bearish patterns such as an engulfing candle or long upper wicks add confirmation.", "quote": "Look for bearish patterns at the retest point, such as engulfing patterns, or even just long upper wicks on candles.", "t": "00:16:42"}
+      ],
+      "gaps": ["how to draw the trendline (which swing points)", "'significant' horizontal level undefined", "entry trigger after the bounce is not a defined candle or price", "no timeframe", "target when no 'next major resistance' exists; long target is partial only, remainder not stated", "volume conditions are optional with no thresholds"],
+      "similar_existing": ["DR-01"], "similar_note": "DR-01 is a counter-trend-line breakout with the EMA 200 side and 1:2; this one uses a level flip retest and no fixed R"
+    }
+  ]
+}

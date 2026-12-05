@@ -1,0 +1,17 @@
+{"video":"PJ_VbiZDdYc","channel":"RSI Pro","title":"Gold Scalping 2026: Why RSI 14 Fails on XAUUSD (Use This RSI Setting Instead)","language":"en",
+"verdict":"incomplete",
+"why":"Entry is stated (higher-time-frame trend, price over EMA 50, RSI 8 HLC3 pullback to 40/60, turn, confirming candle) but neither a stop nor any exit or target is ever given.",
+"gave":"A 1/5-minute RSI (8, HLC3) pullback to 40 (60) with EMA 50 side and a 30m/1h structure trend; no stop, no exit",
+"strategies":[{"name":"Gold 5-minute RSI (8, HLC3) pullback to 40/60 with EMA 50 side and 30m/1h trend, confirming candle; stop and exit not stated","category":"scalping","timeframes":["1m","5m","30m","1h"],
+"indicators":[{"name":"RSI","settings":"period 8, source HLC3, levels 40 and 60"},{"name":"EMA","settings":"50"}],
+"summary":"Check a 30-minute or 1-hour higher-high/higher-low trend, then on the 5-minute chart with price above the EMA 50 wait for RSI to pull back to about 40, turn up and a bullish candle to confirm. Sells mirror at 60.",
+"long_entry":"Higher-timeframe uptrend, price above EMA 50, RSI pulls to about 40 and turns up, bullish candle confirms","short_entry":"Mirror: downtrend, price below EMA 50, RSI rises toward 60 and turns down, bearish candle confirms","confirmation":"bullish (bearish) candle","stop":"not stated","target":"not stated","rr":"not stated","trailing":"not stated","breakeven":"not stated","sizing":"not stated","session":"not stated","market_conditions":"skip when the higher-timeframe trend is unclear","avoid":"trades against the trend","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated","claims":"not stated",
+"rules":[
+{"kind":"setup","label":"RSI","tag":"E","text":"RSI period 8 with HLC3 source","quote":"For this setup, I use an RSI period of eight.","t":"00:02:08"},
+{"kind":"setup","label":"RSI levels","tag":"E","text":"Use 40 and 60 as levels instead of 70/30","quote":"Instead of using the traditional 70 and 30 levels, this","t":"00:02:48"},
+{"kind":"filter","label":"EMA 50","tag":"E","text":"Only buys above the EMA 50, only sells below","quote":"When price is above the EMA 50, we focus only on buy opportunities because the market has bullish momentum.","t":"00:04:10"},
+{"kind":"filter","label":"HTF trend","tag":"E","text":"Higher timeframe 30m or 1h must show higher highs and higher lows (mirror for sells)","quote":"we switch to a higher time frame such as a 30-minute or 1-hour chart. We want to see an uptrend.","t":"00:05:32"},
+{"kind":"entry","label":"Buy","tag":"E","text":"RSI pulls back around 40, turns up, bullish candle confirms","quote":"RSI should stop falling and start turning upward, and we want to see a bullish candle showing that buyers are returning.","t":"00:06:15"},
+{"kind":"entry","label":"Sell","tag":"E","text":"RSI rises toward 60, turns down, bearish candle confirms","quote":"The RSI should stop rising and begin turning downward, and we want to see a bearish candle showing that sellers are stepping back in.","t":"00:08:28"}],
+"gaps":["stop loss never stated","exit / target never stated","RSI turn definition (one bar?) not defined","how close to 40/60 counts as pullback","speaker says RSI pulls back to around the 50 level in the sell recap (conflicts with 60)","higher-timeframe swing detection not defined"],
+"similar_existing":["TIQ-01"],"similar_note":"not the same; no existing RSI 8 pullback book"}]}

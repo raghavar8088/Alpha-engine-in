@@ -1,0 +1,37 @@
+{
+"video":"b3QPY08kxOc","channel":"Trading Data","title":"I Tried This EMA Trading Strategy for 30 Days (Results)","language":"en",
+"verdict":"complete",
+"why":"EMA 9/20 cross with both lines sloping and separating, first pullback into the zone, entry on the first close beyond the nearest minor swing, stop beyond the pullback extreme, minimum 1:2 target. Short example is gold on the 1-hour chart.",
+"gave":"1-hour EMA 9/20 cross, first pullback into the EMA zone, entry on a close beyond the minor swing, stop beyond the pullback, 1:2",
+"strategies":[{
+"name":"1-hour EMA 9/20 cross, first pullback to the zone, close beyond the minor swing body, stop past pullback, 2R",
+"category":"intraday","timeframes":["1h","15m"],
+"indicators":[{"name":"EMA","settings":"9 (green) and 20 (white), close"}],
+"summary":"Wait for the EMA 9 to cross the 20 with both lines sloping and separating, skip the extended run, then take the first controlled pullback into the zone. Enter on the first candle closing beyond the nearest minor swing (drawn at the body). Stop beyond the pullback extreme, target twice the stop distance.",
+"long_entry":"9 crosses above 20, both slope up and separate; price runs, then first pullback touches the 9 or goes into the 9-20 zone and holds; enter on the first candle closing above the last high before the pullback (line at the candle body).",
+"short_entry":"Mirror: 9 crosses below 20, both slope down and separate; pullback up into the zone is rejected; enter on a candle closing below the nearest minor swing low.",
+"confirmation":"Zone holds; small-candle controlled pullback; close (not wick) beyond the level; 15-minute trades only with the 1-hour trend",
+"stop":"Long: below the pullback low just before entry. Short: above the pullback high with a small buffer.",
+"target":"Stop distance measured twice from entry (minimum 1:2)","rr":"1:2 minimum","trailing":"not stated","breakeven":"not stated","sizing":"not stated",
+"session":"not stated","market_conditions":"Avoid flat tangled EMAs; avoid entering inside an extended move","avoid":"1-minute and 5-minute charts; 15-minute signals against the 1-hour trend",
+"reentry":"not stated","max_trades":"not stated","risk_rules":"not stated",
+"claims":"Says it traded 30 days with the same rules; no numbers given",
+"rules":[
+{"kind":"setup","label":"Cross","tag":"E","text":"EMA 9 crossing the 20 is only the first clue.","quote":"When the 9 crosses above the 20, that only tells us one thing, short-term momentum has shifted","t":"00:02:09"},
+{"kind":"filter","label":"Slope and separation","tag":"E","text":"Both EMAs must slope in the cross direction and separate.","quote":"Both of them must slope in the direction of the cross, and they must separate from each other.","t":"00:03:33"},
+{"kind":"filter","label":"No flat EMAs","tag":"E","text":"Flat tangled EMAs give no setup.","quote":"If they had stayed flat and tangled together, there would be no setup here.","t":"00:04:13"},
+{"kind":"filter","label":"Skip extension","tag":"E","text":"No entry in the extended run away from the EMAs; wait for the first pullback.","quote":"an entry inside an extended move gives us a bad price and a very wide stop, so we skip this section of the chart completely","t":"00:04:13"},
+{"kind":"setup","label":"Pullback","tag":"E","text":"First pullback may touch the 9 or go a little deeper into the 9-20 zone.","quote":"That pullback can touch the nine, or it can go a little deeper into the zone between the nine and the 20.","t":"00:04:13"},
+{"kind":"setup","label":"Level","tag":"E","text":"Mark the last high before the pullback (nearest minor swing high) at the candle body, not the wick.","quote":"go back to the last high price made before the pullback started. And that is our nearest minor swing high","t":"00:04:56"},
+{"kind":"entry","label":"Long trigger","tag":"E","text":"Enter on the first candle that closes above the level.","quote":"and our entry is the first candle that closes above it","t":"00:05:39"},
+{"kind":"entry","label":"Short trigger","tag":"E","text":"Short: mark the nearest minor swing low, enter on a candle closing below it.","quote":"and this candle closes below it, so that is our entry.","t":"00:09:09"},
+{"kind":"stop","label":"Long stop","tag":"E","text":"Stop below the pullback low just before entry.","quote":"Our stop loss goes below the pullback low, this low right here, just before our entry.","t":"00:07:00"},
+{"kind":"stop","label":"Short stop","tag":"E","text":"Stop above the pullback high with a small buffer.","quote":"Our stop loss goes above the pullback high with a small buffer right here, and our 1:2 target sits down here.","t":"00:09:09"},
+{"kind":"target","label":"2R","tag":"E","text":"Measure stop distance twice above entry for the target.","quote":"we measure it twice above our entry. That gives us our target right here and that is our minimum 1 to 2.","t":"00:07:00"},
+{"kind":"timeframe","label":"1-hour","tag":"E","text":"1-hour chart gives the cleanest signals.","quote":"The 1-hour chart gives the cleanest signals with this strategy.","t":"00:07:45"},
+{"kind":"filter","label":"15m with 1h","tag":"E","text":"On 15 minutes only trade with the 1-hour trend.","quote":"If the 1-hour is bullish, we only take long setups on the 15-minute.","t":"00:07:45"},
+{"kind":"filter","label":"Avoid 1m/5m","tag":"E","text":"Do not use the 1 or 5 minute charts.","quote":"Avoid the 1-minute and 5-minute charts. The noise and fake crossovers increase heavily there.","t":"00:08:28"}
+],
+"gaps":["Buffer size on the short stop not given","'Slope' and 'separate' not quantified","How far back the 'last high before the pullback' goes not defined; 'controlled pullback' is visual","'Extended move' not defined","1-hour trend definition for the 15-minute rule not stated","No session, max trades, break-even or trailing","Minimum 1:2 - 2R used as the default"],
+"similar_existing":["TD-01"],"similar_note":"Same family as TD-01 (EMA cross + tested level) but different EMAs (9/20 with pullback and swing-close) and no discount filter"}]
+}

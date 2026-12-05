@@ -1,0 +1,8 @@
+{
+  "video": "5HIJtXp0o1M", "channel": "Lux IQ Trading", "title": "Is This the Best 1-Minute Gold Scalping Indicator on TradingView?", "language": "en",
+  "verdict": "blocked",
+  "why": "Every entry and exit trigger (strong buy/sell signal, Trend Catcher, Smart Trail cloud, blue/orange X exit) comes from the paid, closed-source LuxAlgo Signals and Overlays indicator whose formulas are not given. The stop (recent swing), half at 1R and exit signal are stated, but the entry cannot be coded without the indicator.",
+  "gave": "LuxAlgo Signals and Overlays 1-minute gold rules: four confirmations, five-candle window, swing stop, half at 1R, rest on the X exit",
+  "strategies": [],
+  "gaps": ["LuxAlgo strong signal, Trend Catcher, Smart Trail cloud and exit X formulas are closed source", "swing low/high lookback not defined"]
+}

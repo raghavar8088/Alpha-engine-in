@@ -1,0 +1,119 @@
+{
+ "video": "T8rBjP1SLko",
+ "channel": "Peachy Investor",
+ "title": "This Simple ORB Strategy makes me $1657/Day on Gold",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry is a retrace to the 50% of the 8:20 ET 30-minute opening range, taken on a 'candlestick reaction' / 'reversal signal' that is never defined; the stop is offered two ways (bottom of ORB or just under the reaction area) with no default.",
+ "gave": "A gold 30-minute opening-range (8:20 ET) breakout-then-retrace to the 50% line, long toward the ORB high, stop at the ORB low or under the reaction",
+ "strategies": [
+  {
+   "long_entry": "After a break above the ORB high, retrace to the 50% of ORB and a bullish reaction (wicks, bodies closing above) or reversal signal such as a downtrend-line break",
+   "short_entry": "Mirror stated only for a ranging day (bearish reaction at the ORB 50 trades to the bottom of ORB)",
+   "confirmation": "candlestick reaction at the 50% level; a larger time frame bias (1-hour trend) as extra confluence",
+   "stop": "Option A: bottom of ORB. Option B: just under the reaction area once a reversal signal prints. Example trade used option B (wide manual stop, close if candle bodies close under the level).",
+   "target": "top of ORB (the other side of the range); no take profit order, closes by hand near the level",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "8:20 Eastern gold open, first 30-minute range",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "example trade of about 3,700 dollars",
+   "name": "Gold 30-minute ORB (8:20 ET): after a break of the range, buy the retrace to its 50% on a bullish reaction; stop ORB low or under the reaction, target ORB high",
+   "category": "breakout",
+   "timeframes": [
+    "5m",
+    "30m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Opening range box",
+     "settings": "first 30 minutes from 8:20 Eastern, high/low and 50% line"
+    }
+   ],
+   "summary": "Mark the high and low of the first 30 minutes after the 8:20 Eastern gold open. After price breaks out of one side, wait for a retrace to the 50% of the range and enter on a candle reaction there, aiming back at the range extreme.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "ORB time",
+     "tag": "E",
+     "text": "Gold ORB starts at the 8:20 Eastern open.",
+     "quote": "the gold open is going to be at 8:20 Eastern, all right? 8:20 Eastern time is when you are going to start the orb for gold",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "setup",
+     "label": "ORB range",
+     "tag": "E",
+     "text": "Range = high and low of the first 30 minutes (15 minutes also common; 30 preferred).",
+     "quote": "you're going to mark the high and the low of that first 30-minute range, which can be seen by this box",
+     "t": "00:04:17"
+    },
+    {
+     "kind": "filter",
+     "label": "Bias",
+     "tag": "E",
+     "text": "A break of the range top gives a bullish bias for the day (bottom, bearish).",
+     "quote": "if we're going to break the top of that range, we should have a bullish biased day",
+     "t": "00:04:57"
+    },
+    {
+     "kind": "entry",
+     "label": "50% retrace",
+     "tag": "E",
+     "text": "Enter on a retrace to the 50% of the ORB range.",
+     "quote": "using the 50% of that orb range for entries",
+     "t": "00:04:57"
+    },
+    {
+     "kind": "entry",
+     "label": "Reaction",
+     "tag": "E",
+     "text": "At the 50% level watch the candles and take the entry on the reaction (trigger undefined).",
+     "quote": "I set an alert and then when we got to that 50% range, I watched the candlestick reactions to then take my entry",
+     "t": "00:05:41"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop ORB low",
+     "tag": "E",
+     "text": "One stop option: the bottom of ORB.",
+     "quote": "So, if you're entering 50%, you want to risk the bottom of orb",
+     "t": "00:06:22"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop under reaction",
+     "tag": "E",
+     "text": "Other stop option: right under the reaction area after a reversal signal.",
+     "quote": "I can put my stop, once we have a reversal signal, right underneath that reaction area",
+     "t": "00:07:04"
+    },
+    {
+     "kind": "target",
+     "label": "Target ORB high",
+     "tag": "E",
+     "text": "Target is the top of ORB from the 50%.",
+     "quote": "usually if you're trading at 50% of orb, you can trade then from 50% of orb back to the top of orb",
+     "t": "00:07:44"
+    }
+   ],
+   "gaps": [
+    "what counts as a bullish reaction / reversal signal at the 50% line is never defined (wicks, body closes, trend-line break all mentioned)",
+    "stop default between bottom of ORB and under the reaction area is not stated; the example used the tight one",
+    "whether a break of the ORB must happen before the retrace is stated for the trend day, but a ranging-day variant skips it",
+    "exit is by hand at the level; no order-based target",
+    "short side only mentioned in passing",
+    "how many candles/how long to wait for the retrace"
+   ],
+   "similar_existing": [],
+   "similar_note": "No existing ORB uses the 8:20 ET gold open with a 50% retrace entry"
+  }
+ ]
+}

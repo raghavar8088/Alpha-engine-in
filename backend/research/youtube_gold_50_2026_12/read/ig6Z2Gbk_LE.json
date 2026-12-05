@@ -1,0 +1,30 @@
+{
+  "video": "ig6Z2Gbk_LE", "channel": "fxalexg ", "title": "How To Trade Gold in 2026 | The Easiest Strategy to Become Profitable", "language": "en",
+  "verdict": "incomplete",
+  "why": "A trade diary of a discretionary gold short (area of interest, higher-time-frame structure, bearish engulfing rejection). The 'perfect trade checklist' is never given, the stop is never stated, and the 1:2 close is only shown after the fact.",
+  "gave": "A walk through one gold short: rejection of an area of interest with a bearish engulfing candle, partial close near 1:2 (stop not stated)",
+  "strategies": [
+    {
+      "name": "Discretionary gold short at an area of interest with bearish engulfing (stop not stated)",
+      "category": "price_action",
+      "timeframes": ["daily", "4h", "1h"],
+      "indicators": [{"name": "EMA", "settings": "not stated"}],
+      "summary": "Bearish structure on higher time frames, price pulls back to an area of interest, waits for a rejection such as a bearish engulfing candle with momentum in the London session, then sells. Closed one position at 1:2.",
+      "long_entry": "not stated", "short_entry": "Bearish engulfing candlestick rejection of the area after a retest",
+      "confirmation": "Waits for the market to show it is rejecting the area, with momentum, in session",
+      "stop": "not stated", "target": "1:2 on the main position",
+      "rr": "1:2 closed, he aims for 1:3 or 1:4", "trailing": "not stated", "breakeven": "No break-even, either stop or target",
+      "sizing": "not stated", "session": "Enter in London, not out of session", "market_conditions": "not stated", "avoid": "Entering out of session or without momentum",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "up 136,000 dollars on gold",
+      "rules": [
+        {"kind": "entry", "label": "Confirmation", "tag": "E", "text": "Wait for confirmation that the area is rejecting rather than anticipating", "quote": "I want the market to confirm to me that it is indeed rejecting this area of interest.", "t": "00:05:37"},
+        {"kind": "session", "label": "In session", "tag": "E", "text": "Do not enter out of session, wait for London", "quote": "I also don't want to enter a trade out of session just because I'm going to be some potential unnecessary drawdown.", "t": "00:09:10"},
+        {"kind": "management", "label": "No break-even", "tag": "E", "text": "No break-even move, the trade hits stop or target", "quote": "I am either going to have my trade hit my stop loss or have my trade hit my take profit.", "t": "00:18:26"},
+        {"kind": "target", "label": "1:2", "tag": "I", "text": "Main position closed at 1:2", "quote": "I decided to close out one of my positions on one of my accounts", "t": "00:18:26"}
+      ],
+      "gaps": ["Stop placement never stated", "The perfect trade checklist is not shown", "Area of interest is discretionary (minimum three touches only mentioned)", "Timeframe of entry candle not clear", "Exit target only seen in hindsight"],
+      "similar_existing": [], "similar_note": "no close match"
+    }
+  ]
+}

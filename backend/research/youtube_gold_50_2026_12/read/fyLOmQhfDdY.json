@@ -1,0 +1,97 @@
+{
+ "video": "fyLOmQhfDdY",
+ "channel": "VasilyTrader",
+ "title": "How to Trade Sideways Price Action on GOLD. Profitable XAUUSD Day Trading Strategy (ranging market)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Shown on gold (XAUUSD): 4-hour chart for the range, 1-hour chart for the wedge/channel confirmation; he says consolidation can occur on any timeframe but picks the 4-hour for this strategy. No trading-hours window. Entry, stop and target are stated, but the range edges ('significant' support/resistance) and the wedge/channel are judged by eye with no definition, and a news check needs a calendar.",
+ "gave": "Range fade: test of a 4-hour range edge, then a break of a 1-hour wedge/channel boundary, stop beyond the wedge extreme, target the other range edge.",
+ "strategies": [
+  {
+   "long_entry": "Mirror: buy from the range support after a break of the wedge/channel (stated only as 'buying from the support').",
+   "short_entry": "After a test of the range resistance, sell the break of the 1-hour wedge support.",
+   "confirmation": "not stated",
+   "stop": "Above the highest high within the wedge.",
+   "target": "The support of the consolidation (opposite range edge).",
+   "rr": "not stated as a number",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Check the news; if high-impact US news is due he does not expect the consolidation to continue.",
+   "reentry": "If the stop is hit at a wide resistance, look for a similar confirmation higher in the zone.",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 4-hour range edge test, 1-hour wedge support break, stop above the wedge high, target range support",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "1h"
+   ],
+   "indicators": [],
+   "summary": "Find a 4-hour consolidation between a significant resistance and support. After a test of an edge, look on the 1-hour for a wedge or channel and trade its break back toward the range.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "4h range",
+     "tag": "E",
+     "text": "Trade the consolidation on the 4-hour chart.",
+     "quote": "For this strategy, we will trade the consolidation on a 4hour time frame because it provides very nice day trading opportunities.",
+     "t": "00:00:40"
+    },
+    {
+     "kind": "setup",
+     "label": "Range edges",
+     "tag": "E",
+     "text": "Sell from range resistance, buy from range support.",
+     "quote": "You should look for selling from the resistance of the range and you should look for buying from the support of the range.",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Wedge break",
+     "tag": "E",
+     "text": "Entry is the break of the wedge support on the 1-hour after the edge test.",
+     "quote": "Your confirmation will be a breakout of a support of the wedge.",
+     "t": "00:04:17"
+    },
+    {
+     "kind": "stop",
+     "label": "Wedge high",
+     "tag": "E",
+     "text": "Stop above the highest high in the wedge.",
+     "quote": "Stop loss should lie above the highs of the wedge. Just find the highest high within the wedge and set your stop loss above that.",
+     "t": "00:05:02"
+    },
+    {
+     "kind": "target",
+     "label": "Range support",
+     "tag": "E",
+     "text": "Target is the opposite edge of the range.",
+     "quote": "And your take profit for the trade will be a support of our consolidation.",
+     "t": "00:05:02"
+    },
+    {
+     "kind": "filter",
+     "label": "News",
+     "tag": "E",
+     "text": "Check the news after identifying the consolidation.",
+     "quote": "After you identify the consolidation on gold, check the news.",
+     "t": "00:02:48"
+    }
+   ],
+   "gaps": [
+    "'Significant' support/resistance has no objective definition",
+    "Wedge/channel has no objective definition (touch counts, slope)",
+    "Which break counts as the signal (close or touch) not stated",
+    "High-impact news needs a calendar the desk lacks",
+    "Short side fully shown; long side only mirrored in words",
+    "No R multiple or max trades"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match on the desk"
+  }
+ ]
+}

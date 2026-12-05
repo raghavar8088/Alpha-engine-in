@@ -1,0 +1,301 @@
+{
+ "video": "BZzCidd52DY",
+ "channel": "AS BULLION",
+ "title": "Gold (XAUUSD) Trend Lines: 4 Strategies That Actually Work | Full Masterclass 2026",
+ "language": "en",
+ "verdict": "complete",
+ "why": "The trend line breakout (close beyond the line, 1.5-2 x hourly ATR stop, at least 1:2) is the only fully stated method; bounce, retest and channel leave the confirmation, tighter stop or choice among alternatives open. The video is about gold (XAUUSD) and ends on a live daily gold chart near 4,365, but the strategies are shown as drawings not traded examples.",
+ "gave": "Four gold trend-line methods: bounce, breakout, break and retest, and channels and flags, with ATR stops and 1:2 reward to risk.",
+ "strategies": [
+  {
+   "name": "Trend line bounce: a validated line rejected, a confirmation candle, stop just beyond the line",
+   "category": "price_action",
+   "timeframes": [
+    "daily",
+    "4h",
+    "1h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Trend line",
+     "settings": "drawn through at least 3 touches on swing lows (highs); ATR for stops"
+    }
+   ],
+   "summary": "Buy a rejection off a validated ascending line or sell a rejection off a descending line, after a confirmation candle, with the stop just beyond the line.",
+   "verdict": "ambiguous",
+   "long_entry": "Rejection off the ascending line, confirmation candle",
+   "short_entry": "Rejection off the descending line",
+   "confirmation": "not stated",
+   "stop": "Just beyond the line",
+   "target": "not stated",
+   "rr": "at least 1:2 (general rule)",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Validated line",
+     "tag": "E",
+     "text": "A line counts as tradable after three or more touches.",
+     "quote": "Three or more touches build a credible, validated, tradable line.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "entry",
+     "label": "Bounce",
+     "tag": "E",
+     "text": "Buy the bounce off support or sell the rejection off resistance after a confirmation candle.",
+     "quote": "Buy the bounce off support, sell the rejection off resistance. Wait for a confirmation candle and place your stop just beyond the line.",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond the line",
+     "tag": "E",
+     "text": "Stop just beyond the trend line.",
+     "quote": "Buy the bounce off support, sell the rejection off resistance. Wait for a confirmation candle and place your stop just beyond the line.",
+     "t": "00:02:07"
+    }
+   ],
+   "gaps": [
+    "Confirmation candle is never defined.",
+    "Buffer beyond the line is not given and conflicts with the general 1.5-2 x hourly ATR stop rule.",
+    "Target is only the general 1:2 minimum.",
+    "Line drawing (anchors, wicks versus bodies) is a judgement."
+   ],
+   "similar_existing": [
+    "TNK-01",
+    "DR-01"
+   ],
+   "similar_note": "Trend-line trades like TNK-01 and DR-01 but this is a bounce, not a break."
+  },
+  {
+   "name": "Trend line breakout: a candle close beyond the line, 1.5-2 hourly ATR stop, at least 1:2",
+   "category": "breakout",
+   "timeframes": [
+    "daily",
+    "4h",
+    "1h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Trend line",
+     "settings": "drawn through at least 3 touches on swing lows (highs); ATR for stops"
+    }
+   ],
+   "summary": "When price closes beyond a validated trend line (not a wick), trade in the break direction; the stop is sized with gold's hourly ATR and the target is at least 1:2, with $50-$100 of follow-through expected.",
+   "verdict": "complete",
+   "long_entry": "Close above a descending line",
+   "short_entry": "Close below an ascending line",
+   "confirmation": "Candle close, not a wick",
+   "stop": "1.5 to 2 times the hourly ATR",
+   "target": "At least 1:2",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London and New York",
+   "market_conditions": "not stated",
+   "avoid": "High-impact news, wick pokes, single-touch lines",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Validated line",
+     "tag": "E",
+     "text": "Use a line with three or more touches.",
+     "quote": "Three or more touches build a credible, validated, tradable line.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "entry",
+     "label": "Close beyond line",
+     "tag": "E",
+     "text": "Enter when a candle closes beyond the line; a close above a descending line is long, below an ascending line is short. A wick does not count.",
+     "quote": "The golden rule, wait for a candle to close beyond it. Don't react to a wick.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "stop",
+     "label": "ATR stop",
+     "tag": "I",
+     "text": "Stop sized to volatility, 1.5 to 2 times the hourly ATR on gold.",
+     "quote": "Gold is volatile, so size your stops to volatility, not a fixed number of pips. A common rule is 1 and a half to two times the hourly ATR",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "target",
+     "label": "1:2 minimum",
+     "tag": "E",
+     "text": "Target at least 1:2 reward to risk.",
+     "quote": "Aim for at least a 1 to2 reward to risk.",
+     "t": "00:05:39"
+    },
+    {
+     "kind": "management",
+     "label": "Expected move",
+     "tag": "E",
+     "text": "Expect $50 to $100 of follow-through once a real line breaks on gold.",
+     "quote": "On gold, expect $50 to $100 of follow-through once a real line gives way.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "session",
+     "label": "London and New York",
+     "tag": "E",
+     "text": "Trade the London and New York sessions.",
+     "quote": "A common rule is 1 and a half to two times the hourly ATR trade, the London and New York sessions, and stack confluence",
+     "t": "00:04:58"
+    }
+   ],
+   "gaps": [
+    "Range 1.5-2 x hourly ATR has no default; ATR period and where the stop is measured from are not given.",
+    "How the line is drawn objectively (the swing anchors) is not specified in the rules.",
+    "Whether to enter at the close or a retest is not stated.",
+    "Extra confluence (MA, round number, RSI) is suggested but not defined.",
+    "Avoid high-impact news (calendar not usable)."
+   ],
+   "similar_existing": [
+    "TNK-01",
+    "DR-01"
+   ],
+   "similar_note": "Close-through of a trend line like TNK-01 (4-hour, trailed, no target); this one uses an ATR stop and a 1:2 minimum."
+  },
+  {
+   "name": "Trend line break and retest: wait for the retouch of the broken line, a tighter stop",
+   "category": "price_action",
+   "timeframes": [
+    "daily",
+    "4h",
+    "1h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Trend line",
+     "settings": "drawn through at least 3 touches on swing lows (highs); ATR for stops"
+    }
+   ],
+   "summary": "After a break, wait for price to come back and retouch the broken line; if the flip holds, enter with a tighter stop and better reward to risk.",
+   "verdict": "ambiguous",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "Retouch of the broken line, flip holds",
+   "stop": "Tighter than the breakout stop (no number)",
+   "target": "not stated",
+   "rr": "at least 1:2 (general rule)",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Wait for price to retouch the broken line instead of chasing the break; enter if the flip holds.",
+     "quote": "Instead of chasing the break, you wait for price to come back and retouch the broken line.",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "stop",
+     "label": "Tighter stop",
+     "tag": "E",
+     "text": "The retest entry allows a tighter stop than the break entry.",
+     "quote": "If that flip holds, you enter with a tighter stop",
+     "t": "00:03:32"
+    }
+   ],
+   "gaps": [
+    "'If the flip holds' is not defined.",
+    "The tighter stop size is not given.",
+    "Target not stated beyond the general 1:2.",
+    "Timeframe mix (mark the higher timeframe, trigger lower) is not given as numbers."
+   ],
+   "similar_existing": [
+    "TNK-01",
+    "DR-01"
+   ],
+   "similar_note": "Retest version of the trend-line break; no coded equivalent."
+  },
+  {
+   "name": "Trend line channel and flag: buy the lower rail, sell the upper rail, or trade the break (50 MA filter)",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Trend line",
+     "settings": "drawn through at least 3 touches on swing lows (highs); ATR for stops"
+    },
+    {
+     "name": "SMA",
+     "settings": "50 period (flag filter)"
+    }
+   ],
+   "summary": "Copy the trend line to the other side to form a channel and buy the lower rail, sell the upper, or trade the break; a flag breakout in the original trend direction is filtered by the 50 period moving average.",
+   "verdict": "ambiguous",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Channel rails",
+     "tag": "E",
+     "text": "Copy the line to the opposite side to build a channel and buy the lower rail, sell the upper, or trade the break.",
+     "quote": "Copy your line to the opposite side of price to build a channel, buy the lower rail, sell the upper, or trade the break.",
+     "t": "00:04:13"
+    },
+    {
+     "kind": "filter",
+     "label": "Flag filter",
+     "tag": "E",
+     "text": "Trade the flag breakout in the original trend direction, often filtered by the 50 period moving average.",
+     "quote": "You trade the breakout in the direction of the original trend, often filtered by the 50 period moving average.",
+     "t": "00:04:13"
+    }
+   ],
+   "gaps": [
+    "Three alternatives (rail bounce, break, flag) with no default.",
+    "Stop and target are not stated for it.",
+    "Flag shape and the 50 MA rule ('often') are loose."
+   ],
+   "similar_existing": [],
+   "similar_note": "not similar to any existing book"
+  }
+ ]
+}

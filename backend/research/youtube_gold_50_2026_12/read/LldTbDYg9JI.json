@@ -1,0 +1,65 @@
+{
+  "video": "LldTbDYg9JI",
+  "channel": "Bankswithsam",
+  "title": "Best Gold Trading Strategy 2026 | Trade XAUUSD Step By Step",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "On gold: the entry (after the daily high breaks, a 1-minute close below the second fair value gap that lies above the level; mirror at the daily low), the stop (at the high made above the level) and the target (1:2) are all spoken, with four worked days including two losers.",
+  "gave": "a gold liquidity reversal: mark the daily candle's high and low, after one breaks go to the 1-minute chart, skip the first fair value gap and enter when price closes back through the second one beyond the level, stop at the high (low), 1:2",
+  "strategies": [
+    {
+      "name": "Previous day's high (low) broken: the second 1-minute fair value gap beyond it closed back through (the first is skipped); stop at the sweep's high (low), 1:2",
+      "category": "smc",
+      "timeframes": ["1d", "1m"],
+      "indicators": [
+        {"name": "Fair value gap", "settings": "a gap between candles on the 1-minute chart; must lie beyond the daily level, not on it"}
+      ],
+      "summary": "Mark the daily candle's high and low (in the examples the previous day's). When price breaks the daily high, go to the 1-minute chart and mark the fair value gaps that form above the level. The first gap is never traded; when price closes below the second gap (or the next one after it) enter short with the stop at the high and a 1:2 target. The mirror applies after the daily low breaks.",
+      "long_entry": "The daily low is broken; on 1 minute the fair value gaps below the level are marked, the first one skipped; buy when price closes above the second fair value gap.",
+      "short_entry": "The daily high is broken; on 1 minute the fair value gaps above the level are marked, the first one skipped; sell when price closes below the second fair value gap (if it does not close below the second, the next gap it closes below is taken).",
+      "confirmation": "Three conditions: a close below the fair value gap, it must be the second gap, and the gap must be above the level.",
+      "stop": "At / above the high made after the break (short); mirrored at the low for a long.",
+      "target": "1:2 (a liquidity low is mentioned as an alternative, but he says to stick with 1:2).",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Not stated as a rule; his tally (two losses and one 1:2 win = break-even, the next win = 2% up) implies 1% risk per trade.",
+      "session": "not stated",
+      "market_conditions": "Reversal after the daily high or low has been broken (liquidity taken).",
+      "avoid": "The first fair value gap; a fair value gap that sits on or inside the level.",
+      "reentry": "not stated",
+      "max_trades": "not stated (one trade per day in the examples)",
+      "risk_rules": "Accept stop-loss days and move on to the next day.",
+      "claims": "About 50% accuracy; four example days: two stops, then winners at 1:2; says he withdrew $138,000 from prop firms.",
+      "rules": [
+        {"kind": "setup", "label": "daily high / low", "tag": "E", "text": "Mark the daily candle's high (and low).", "quote": "to aapako stretajee men karanaa kyaa hai? aapako delee kaindal kaa haaee maark karanaa hai", "t": "00:01:23"},
+        {"kind": "setup", "label": "previous day", "tag": "I", "text": "The level used on the trading day is the last (previous) day's daily high.", "quote": "to laast de kaa hamaaraa delee haaee thaa yah", "t": "00:05:37"},
+        {"kind": "setup", "label": "high broken", "tag": "E", "text": "As soon as the daily high is broken look for the pattern to take a short position.", "quote": "jaise hee delee haaee tootaa ham apanaa paitarn dhoondhenge taaki ham shorts pojeeshan le paaen", "t": "00:02:08"},
+        {"kind": "setup", "label": "reversal", "tag": "E", "text": "After the high breaks the trade is a reversal trade.", "quote": "haaee tootaa. usake baad ham isako rivarsal tred lenge", "t": "00:02:49"},
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "After marking the high and low go to a small timeframe, the 1-minute chart.", "quote": "jaise ki 1 minat taaim phrem. mujhe pataa hai 1 minat taaim phrem thoraa agresiv taaim phrem hai", "t": "00:03:29"},
+        {"kind": "setup", "label": "fair value gap", "tag": "E", "text": "A fair value gap is the gap between the candles.", "quote": "pheyar vailyoo gaips hote hain gaip bitaveen dee kaindals", "t": "00:03:29"},
+        {"kind": "entry", "label": "close below gap", "tag": "E", "text": "Enter (short) when price closes below the fair value gap.", "quote": "jab praais pheyar vailyoo gaip ke neeche kloj ho jaae. not dait pheyar vailyoo gaip ke neeche kloj ho jaae to hamen entree banaanee hai", "t": "00:04:12"},
+        {"kind": "filter", "label": "second gap", "tag": "E", "text": "Never take the first fair value gap; always take the second.", "quote": "aapako pahalaa pheyar vailyoo gaip naheen lenaa hai. aapako hameshaa doosaraa pheyar vailyoo gaip lenaa hai", "t": "00:04:53"},
+        {"kind": "filter", "label": "later gap", "tag": "I", "text": "If price does not close below the second gap, the next gap that it closes below is taken (he calls it technically the second).", "quote": "doosaraa pheyar vailyoo gaip yah banaa par praais isake neeche naheen kloj huaa. doosaraa teesaraa pheyar vailyoo gaip ye banaa end praais isake neeche", "t": "00:05:37"},
+        {"kind": "filter", "label": "beyond level", "tag": "E", "text": "The fair value gaps must be above the liquidity level, not below it (for shorts).", "quote": "jo pheyar vailyoo gaips bane vo hamaare likviditee levals ke oopar hone chaahie. usake neeche naheen hone chaahie", "t": "00:05:37"},
+        {"kind": "filter", "label": "not on level", "tag": "E", "text": "A fair value gap that falls on / inside the level is not considered.", "quote": "yah pheyar vailyoo gaip leval pe hee aa rahaa hai. leval vaalaa naheen lenaa hamen", "t": "00:09:02"},
+        {"kind": "filter", "label": "conditions", "tag": "E", "text": "Conditions: a close below the fair value gap, and it must be the second fair value gap.", "quote": "pahalee kandeeshan hai pheyar vailyoo gaip ke neeche kloj honaa chaahie. doosaree kandeeshan hai doosaraa pheyar vailyoo gaip honaa chaahie", "t": "00:07:41"},
+        {"kind": "stop", "label": "stop", "tag": "E", "text": "Stop at the high (the high made above the level).", "quote": "stop los daal denge is haaee pe end teepee rakh denge ham van too too", "t": "00:04:12"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target 1:2; a liquidity low could be targeted but stick with 1:2.", "quote": "taaraget kyaa hai hamaaraa? van too too yaa phir koee likviditee lo. yah lo bhee taaraget kar sakate the. par lets jast stik vid van too too", "t": "00:08:21"},
+        {"kind": "entry", "label": "long mirror", "tag": "I", "text": "After the daily low breaks, the trade is a long when price closes above the second fair value gap, with the stop at the low.", "quote": "yah thaa sekand pheyar vailyoo gaip. praais isake oopar kloj huaa. hamane hamaaree tred stop los rakhaa yahaan pe", "t": "00:10:23"}
+      ],
+      "gaps": [
+        "Which daily candle and which day boundary (previous completed day inferred from the examples); time zone not stated",
+        "Exact fair value gap definition (three-candle gap) and any minimum size",
+        "How the gaps are counted: only those formed beyond the level after the break, and whether 'second' means the second gap formed or the second one closed through",
+        "Whether the close below must be below the gap's lower edge",
+        "Stop buffer above the high",
+        "Session or time filter (the description mentions London and New York, the talk does not)",
+        "Maximum trades per day and what to do after a stop the same day",
+        "Position size (1% risk is only implied by his tally)"
+      ],
+      "similar_existing": ["DT-08", "RBF-01", "BB-07"],
+      "similar_note": "Sweep plus inverse fair value gap like DT-08 and RBF-01, but the level is the previous day's high / low (as in BB-07), the first gap is deliberately skipped and the target is 1:2."
+    }
+  ]
+}

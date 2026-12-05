@@ -1,0 +1,58 @@
+{
+  "video": "lYThcYGUw7I",
+  "channel": "Jdub Trades",
+  "title": "My Secret “9:30 AM” 1 Minute Scalping Strategy (Simple & Proven)",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Generic opening-range method (shown on Tesla; he says it works on stocks, futures, crypto and forex; the search found it for gold). All three rules are spoken: mark the 9:30 ET first 5-minute candle, wait for a 1-minute close beyond it and a retest of the broken edge, enter at that edge, stop just beyond the range's far edge, 1:2, within the first 90 minutes. The worked examples enter on a confirmation candle after the retest instead of at the level (noted as the variant).",
+  "gave": "a 9:30 New York first-5-minute-candle breakout and retest on the 1-minute: close outside, retest of the broken high (low), entry at it, stop past the other side of the range, 1:2",
+  "strategies": [
+    {
+      "name": "New York 9:30 first 5-minute candle: a 1-minute close beyond its high (low), entry on the retest of that edge; stop beyond the far edge, 1:2 (first 90 minutes)",
+      "category": "breakout",
+      "timeframes": ["5m", "1m"],
+      "indicators": [],
+      "summary": "At 9:30 a.m. Eastern he marks the high and low of the first 5-minute candle (or five 1-minute candles). On the 1-minute chart he waits for a candle to close above the high (below the low), then for price to come back and retest that broken edge, and enters at the edge with the stop just beyond the opposite edge of the range and a 1:2 target. The setup is looked for in the first 90 minutes after the open.",
+      "long_entry": "A 1-minute candle closes above the first 5-minute candle's high; price comes back to retest that high; buy at the range high (examples: on the candle that reacts up off the retest).",
+      "short_entry": "A 1-minute candle closes below the first 5-minute candle's low; price comes back to retest that low; sell at the range low (examples: on the confirmation candle down off the retest).",
+      "confirmation": "The 1-minute close outside the range, then the retest of the broken edge; the examples wait for a reaction / confirmation candle off the level",
+      "stop": "Just beyond the opposite edge of the first 5-minute range (short: just above the range high; long: just below the range low)",
+      "target": "1:2 ('preferably', 'a minimum of a one to two')",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated (example: risk $100 to make $200)",
+      "session": "New York open: the first 5-minute candle from 9:30 a.m. Eastern; trades in the first 90 minutes after the open",
+      "market_conditions": "Every day ('it sets up every single day'); no daily bias needed",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Used for over five years; 'simple and proven', 'repeatable and mechanical'; the four Tesla examples shown all win. No numbers given.",
+      "rules": [
+        {"kind": "session", "label": "9:30 candle", "tag": "E", "text": "Use the first candle of the New York session, the one that forms at 9:30 a.m. Eastern.", "quote": "we also want to focus in on that first candle which forms at 9:30 a.m. Eastern Standard Time", "t": "00:05:45"},
+        {"kind": "session", "label": "90 minutes", "tag": "E", "text": "The trades are looked for within the first 90 minutes after the open.", "quote": "the goal is to identify winning trades within the first 90 minutes of market open", "t": "00:03:40"},
+        {"kind": "setup", "label": "Mark range", "tag": "E", "text": "Step one: mark the high and the low of the first 5-minute candle of the New York open.", "quote": "Step one, mark out the high and low of the first 5-minute candle", "t": "00:06:28"},
+        {"kind": "entry", "label": "1-minute close", "tag": "E", "text": "Step two: wait for a 1-minute candle to close above or below the 5-minute range.", "quote": "step number two is wait for a one minute candle close above or below the 5minute range", "t": "00:07:11"},
+        {"kind": "entry", "label": "Retest", "tag": "E", "text": "Then wait for price to retest the broken range high (or low).", "quote": "Next, what we want to do is wait for a retest of the 5minute range high or the 5mm range low", "t": "00:07:54"},
+        {"kind": "entry", "label": "At the edge", "tag": "E", "text": "Step three: the entry is right at the broken edge (short example: at the range low).", "quote": "But what we want to do is have our entry right at our 5mm range low", "t": "00:08:40"},
+        {"kind": "entry", "label": "Confirm variant", "tag": "E", "text": "Variant from the examples: after price taps back into the range edge, enter on the next confirmation candle in the trade's direction.", "quote": "Next candle is a confirmation candle towards the downside. This is where we can go looking short with a stop loss just to break above", "t": "00:12:57"},
+        {"kind": "entry", "label": "Close variant", "tag": "E", "text": "First example: after sellers show at the retest, a candle closes back under the range low and the short is taken.", "quote": "You have a nice candle close right here underneath that 5m minute range low. This is where we can go looking short", "t": "00:10:02"},
+        {"kind": "stop", "label": "Far edge", "tag": "E", "text": "Short: stop just above the range high (the far side of the 5-minute range).", "quote": "We can have our stop just to break above our 5mm range high", "t": "00:08:40"},
+        {"kind": "stop", "label": "Far edge long", "tag": "E", "text": "Long: stop just below the range low.", "quote": "This is where we can look long with a stop just to break underneath their 5minute range low", "t": "00:10:46"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target 1:2 risk to reward.", "quote": "Preferably, we're going to be looking for a 1:2 risk-to-reward ratio", "t": "00:08:40"},
+        {"kind": "target", "label": "Minimum 1:2", "tag": "E", "text": "At least 1:2.", "quote": "And now we're going to be looking for a minimum of a one to two towards the downside", "t": "00:10:02"}
+      ],
+      "gaps": [
+        "Shown on Tesla (stocks); never on gold. For gold the 9:30 New York stock open has to be assumed as the anchor.",
+        "Entry: step three says at the broken edge (a limit), the examples enter on a confirmation candle after the retest; how close the retest must come (touch or a tap inside the range).",
+        "The buffer for 'just to break above / below' the far edge; in the first example the stop is above 'this key high' (not named).",
+        "Whether 90 minutes is the last entry time or also closes open trades; what to do if the 1:2 is not reached.",
+        "What happens if price closes back inside the range before the retest, or breaks both sides; trades per day.",
+        "No break-even, trailing or risk per trade."
+      ],
+      "similar_existing": ["SCF-01", "JR-04"],
+      "similar_note": "Same 9:30 first-5-minute range, 1-minute close out and retest as SCF-01 (stop past the breaking candle, 2R) and JR-04 (retest close outside, stop at the midpoint, 2R); this one enters at the edge and puts the stop past the range's far side, 1:2."
+    }
+  ]
+}

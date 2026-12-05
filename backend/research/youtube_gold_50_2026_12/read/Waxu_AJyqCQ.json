@@ -1,0 +1,121 @@
+{
+ "video": "Waxu_AJyqCQ",
+ "channel": "Finance Pulse",
+ "title": "Easy 1-Hour Gold Trading Strategy (Works on All Time Frames)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Demonstrated on gold (XAUUSD) on the 1-hour chart; the title and the opening claim it works across all time frames and assets, but the video sets up the 1-hour chart. No trading-hours window stated. Entry, swing stop and 1.5R target are all spoken.",
+ "gave": "an SSL Channel (EMA 20) trend plus Sniper Stochastic zone exit entry with swing stop and 1.5R",
+ "strategies": [
+  {
+   "long_entry": "both Sniper Stochastic lines exit oversold upward, SSL green, bullish candle closes",
+   "short_entry": "both lines exit overbought downward, SSL red, bearish candle closes",
+   "confirmation": "not stated",
+   "stop": "last swing low (long) / last swing high (short)",
+   "target": "1.5 times risk",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 1-hour SSL Channel (EMA 20) color with Sniper Stochastic leaving the zone and a candle in the direction; swing stop, 1.5R",
+   "category": "intraday",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "SSL Channel",
+     "settings": "MA high EMA 20, MA low EMA 20"
+    },
+    {
+     "name": "Sniper Stochastic",
+     "settings": "smooth K 3, smooth D 3"
+    }
+   ],
+   "summary": "Both stochastic lines leave the oversold (overbought) zone, the SSL channel shows green (red) and the candle is bullish (bearish); enter after the candle closes with a swing stop and 1.5R target.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1h",
+     "tag": "E",
+     "text": "Use the 1-hour chart of gold.",
+     "quote": "we will focus on trading gold using the 1hour time frame",
+     "t": "00:00:05"
+    },
+    {
+     "kind": "filter",
+     "label": "SSL",
+     "tag": "E",
+     "text": "SSL Channel with MA high and MA low set to EMA 20; green is bullish, red bearish.",
+     "quote": "in the input tab change ma High to Ema and set the value to 20",
+     "t": "00:00:49"
+    },
+    {
+     "kind": "setup",
+     "label": "Oversold",
+     "tag": "E",
+     "text": "Both Sniper Stochastic signal lines in the oversold area, then both exit upward.",
+     "quote": "wait until both sniper stochastic lines exit the oversold area moving upwards",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "filter",
+     "label": "SSL green",
+     "tag": "E",
+     "text": "SSL channel must have turned green.",
+     "quote": "confirm the trend direction by checking the SSL Channel indicator make sure it turns green",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "entry",
+     "label": "Bull candle",
+     "tag": "E",
+     "text": "Buy right after a bullish candle closes once the conditions align.",
+     "quote": "place your buy order immediately after the bullish Candlestick closes",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing",
+     "tag": "E",
+     "text": "Stop at the last swing low (high for sells).",
+     "quote": "set a stop loss at the last swing low",
+     "t": "00:04:56"
+    },
+    {
+     "kind": "target",
+     "label": "1.5R",
+     "tag": "E",
+     "text": "Target is 1.5 times the stop distance.",
+     "quote": "set a take-profit Target using a risk to reward ratio of 1 to 1.5",
+     "t": "00:04:56"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "Sell when both lines exit overbought downward, SSL red, bearish candle closes; stop at last swing high.",
+     "quote": "wait until both sniper stochastic lines exit the overbought area downwards indicating a potential downward move",
+     "t": "00:05:38"
+    }
+   ],
+   "gaps": [
+    "Sniper Stochastic main length and overbought/oversold levels not stated (defaults)",
+    "SSL channel length other than the EMA 20 for both lines not stated",
+    "How far back 'last swing' goes is not defined",
+    "No trading-hours window",
+    "Video says it works on all time frames; demonstrated on 1 hour"
+   ],
+   "similar_existing": [],
+   "similar_note": "no existing SSL / Sniper Stochastic book",
+   "verdict": "complete"
+  }
+ ]
+}

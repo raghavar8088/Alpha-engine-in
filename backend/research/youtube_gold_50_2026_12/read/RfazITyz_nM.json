@@ -1,0 +1,24 @@
+{"video":"RfazITyz_nM","channel":"Trade with Sanchit","title":"GOLD की SECRET SCALPING STRATEGY #goldtrading #tradingstrategy","language":"hi",
+"verdict":"complete",
+"why":"Entry (close of the 4th same-colour 5-minute candle), stop (beyond that 4th candle) and exit (minimum 1:2, optional step-up trailing) are all spoken. Demonstrated on gold.",
+"gave":"A 5-minute gold scalp: after four red (green) candles in a row, sell (buy) at the 4th candle's close, stop beyond it, 1:2 target",
+"strategies":[{
+"name":"5-minute gold four-candle run: enter at the 4th same-colour close, stop beyond that candle, 1:2",
+"category":"scalping","timeframes":["5m"],"indicators":[],
+"summary":"On the 5-minute gold chart, when four red or four green candles form in a row, a trade is taken at the close of the fourth candle in the direction of the run. The stop goes just beyond the fourth candle and the target is at least 1:2.",
+"long_entry":"After four green candles in a row, buy at the close of the fourth candle","short_entry":"After four red candles in a row, sell at the close of the fourth candle","confirmation":"none; candle shape does not matter",
+"stop":"just beyond the fourth candle (above a red one, below a green one)","target":"minimum 1:2","rr":"1:2 minimum",
+"trailing":"optional: at 1:1 move to cost, at 1:2 move to 1, at 1:3 move to 1:2, and so on","breakeven":"at 1 move to cost (optional, for pro traders)",
+"sizing":"not stated","session":"not stated; says it works every day","market_conditions":"gold only","avoid":"not stated","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated",
+"claims":"about 8 of 10 trades hit target, 2 stop out; a single trade reached 1:7",
+"rules":[
+{"kind":"timeframe","label":"5-minute gold","tag":"E","text":"Use the 5-minute chart on gold only","quote":"aapako 5 minat kaa taaim phrem lagaa denaa hai","t":"00:01:24"},
+{"kind":"setup","label":"Four candles","tag":"E","text":"Look for four red or four green candles formed together; candle type does not matter","quote":"aapako dekhanaa hai gold ke chaart pe chaar red kaindals yaa chaar green kaindals ikatthee kab phorm hotee hai","t":"00:02:04"},
+{"kind":"entry","label":"4th close","tag":"E","text":"Enter at the close of the fourth candle, in the direction of the run (sell after four red)","quote":"chaar red kaindals banate saath aapane chaar chauthee red kaindal kee klojing pe ek tred entar karanaa hai","t":"00:02:47"},
+{"kind":"entry","label":"Bullish mirror","tag":"E","text":"For four green candles, plan the buy at the fourth bullish candle's close with the stop under the candle","quote":"phorth bulish kaindal kee klojing pe tred plaan karanaa hai. kaindal ke neeche apanaa stop los rakhanaa hai.","t":"00:04:20"},
+{"kind":"stop","label":"Beyond 4th","tag":"E","text":"Stop just above the fourth red candle (below a green one)","quote":"stop los kahaan pe rakhanaa hai? chhotaa saa phorth red kaindal ke oopar","t":"00:02:47"},
+{"kind":"target","label":"1:2","tag":"E","text":"Target at least 1:2","quote":"aur taaraget mujhe minimam 1:2 denaa hai","t":"00:02:47"},
+{"kind":"management","label":"Step trail","tag":"E","text":"Optional for experienced traders: at 1R move the stop to cost; at 1:2 move to 1; at 1:3 move to 1:2","quote":"jaise hee aapakaa tred 1:3 pe aaegaa aap isako 1:2 pe le aaoge","t":"00:03:33"}
+],
+"gaps":["Whether a doji or mixed candle breaks the run is not stated (says any candle type counts)","Whether a run of five or more candles gives one or several entries is not stated","Whether the trade is entered at the close with a market order is implied only","Session and news filters not stated","Which of 1:2 fixed or the step trail is the default is not stated (1:2 minimum stated)","Position sizing not stated"],
+"similar_existing":[],"similar_note":"no existing gold strategy uses a consecutive-candle count trigger"}]}

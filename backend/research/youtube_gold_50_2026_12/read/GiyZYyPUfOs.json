@@ -1,0 +1,10 @@
+{
+ "video": "GiyZYyPUfOs",
+ "channel": "Trade Beta",
+ "title": "The ONLY Tradingview Indicators for Scalping Gold/USD Market (Easy and Effective)",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Entry needs two closed-source TradingView indicators (Oscillator Workbench divergence channel, Extreme Trend Reversal Points) whose formulas are not given; stop is said to be the higher divergence level and no target is defined.",
+ "gave": "A 30-minute gold breakout of the Oscillator Workbench divergence channel after an Extreme Trend Reversal signal, stop at the divergence level.",
+ "strategies": []
+}

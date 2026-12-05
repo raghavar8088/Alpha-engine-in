@@ -1,0 +1,91 @@
+{
+ "video": "5cmSUn0rwC0",
+ "channel": "Upstox",
+ "title": "Catch Gold's Big Moves with This Simple EMA + SMA Strategy | Upstox",
+ "language": "hi",
+ "verdict": "incomplete",
+ "why": "Demonstrated on MCX Gold 10 (applies to Gold Petal, Guinea, Mini) on the daily chart for the first examples, and intraday on 5, 10 or 15 minutes (any of them, 'according to your trading style'); no trading hours stated. A direction zone (EMA 100 versus SMA 100, both sloping) is given, but no entry moment, stop or exit.",
+ "gave": "a momentum-zone definition: EMA 100 over SMA 100 with both rising is bullish, below with both falling is bearish; nothing on entry trigger, stop or exit",
+ "strategies": [
+  {
+   "long_entry": "EMA above SMA, both pointing up (zone, no exact trigger moment).",
+   "short_entry": "EMA below SMA, both pointing down.",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "7.6 percent in 6 days up, 18 percent in 6 days down, 700 points in 4 hours (examples)",
+   "name": "Gold EMA 100 / SMA 100 momentum zone: EMA over SMA with both sloping the same way (daily or 5-15 minute), no stop or exit given",
+   "category": "swing",
+   "timeframes": [
+    "1d",
+    "15m",
+    "10m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "100"
+    },
+    {
+     "name": "SMA",
+     "settings": "100"
+    }
+   ],
+   "summary": "When the 100 EMA is above the 100 SMA and both slope up it is a bullish momentum zone, and when it is below and both slope down it is bearish. Examples are shown of 7.6 and 18 percent moves on the daily chart and intraday moves in hours.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "SMA",
+     "tag": "E",
+     "text": "Simple moving average with period 100 (can change, but above 20).",
+     "quote": "ab isakaa peeriyad ham 100 set kar dete hain",
+     "t": "00:02:14"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA",
+     "tag": "E",
+     "text": "EMA with period 100.",
+     "quote": "main yahaan 100 peeriyad eeemae aplaaee kar detaa hoon aur isakaa kalar bloo kar detaa hoon",
+     "t": "00:02:58"
+    },
+    {
+     "kind": "filter",
+     "label": "Same side",
+     "tag": "E",
+     "text": "EMA and SMA must slope the same way and the EMA must lead the SMA.",
+     "quote": "bas aapako do cheejen yaad rakhanee hai. eeemae aur esaemae sem daayarekshan men honaa chaahie aur eeemae ko esaemae ko leed karanaa chaahie.",
+     "t": "00:04:23"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Any",
+     "tag": "E",
+     "text": "Works on the daily chart and intraday on 15, 10 or 5 minutes, chosen by trading style.",
+     "quote": "to aap 15 minat, 10 minats yaa 5 minats chaarts kaa",
+     "t": "00:04:23"
+    }
+   ],
+   "gaps": [
+    "no entry trigger beyond 'the zone' (cross, close, retest not given)",
+    "no stop",
+    "no exit or target",
+    "what counts as sloping up (how many bars) not defined",
+    "hours not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "Not coded; trend-zone only."
+  }
+ ]
+}

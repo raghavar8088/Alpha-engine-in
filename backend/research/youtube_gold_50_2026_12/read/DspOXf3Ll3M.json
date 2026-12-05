@@ -1,0 +1,32 @@
+{
+  "video": "DspOXf3Ll3M", "channel": "P7FX", "title": "Accurate Forex Scalping Strategy for Day Trading Gold | XAU/USD", "language": "en",
+  "verdict": "incomplete",
+  "why": "Entry is a bullish candle close above a higher-time-frame support with engulfing/close confirmation, and the target is a prior structure level, but no stop loss is ever stated and the support level is chosen by eye.",
+  "gave": "A 5-minute gold buy at a higher-time-frame support with Fibonacci 38-50 confluence; target prior structure (2809 to 2823 example); stop never given",
+  "strategies": [
+    {
+      "name": "Gold 5-minute buy at a higher-time-frame support with candle confirmation, target prior structure (stop not stated)",
+      "category": "price_action",
+      "timeframes": ["5m", "15m"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "from start of pullback to latest high; 38 to 50 zone"}, {"name": "RSI", "settings": "optional confluence, divergence or oversold; not applicable in the example"}],
+      "summary": "Find the higher-time-frame trend, mark a key support from the higher time frame, add a confluence tool, then on 5 minutes wait for a bullish engulfing or a bullish close above the support and buy at the close of the following candle. Target the prior level of structure.",
+      "long_entry": "Buy at the close of the candle following a bullish engulfing or a bullish candle closing above the support",
+      "short_entry": "not stated (mirror implied only)",
+      "confirmation": "Fibonacci 38-50 zone lining up with the support; RSI divergence or oversold as optional extra",
+      "stop": "not stated", "target": "Prior level of structure (example 2809 to 2823, about 140 pips)", "rr": "about 1:4 in the example only", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "higher-time-frame bullish structure", "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "About 150 pips and over 8,000 dollars in the session",
+      "rules": [
+        {"kind": "filter", "label": "Bias", "tag": "E", "text": "Trade with the higher-time-frame structure; if it is bullish look only for buys", "quote": "if the overall structure is bullish, I want to be looking for buys", "t": "00:03:34"},
+        {"kind": "setup", "label": "Support", "tag": "E", "text": "Mark a key support from a higher time frame as the point of interest", "quote": "identify a key level of support from a higher time frame to mark our point of interest", "t": "00:07:19"},
+        {"kind": "filter", "label": "Fib", "tag": "E", "text": "Fibonacci retracement of the pullback should have its 38 to 50 zone line up with the support", "quote": "the zone between the 38 and 50 level aligns perfectly with our key level of support", "t": "00:07:19"},
+        {"kind": "setup", "label": "Candle", "tag": "E", "text": "On the lower time frame wait for a bullish engulfing or a bullish close above the support", "quote": "some sort of either a bullish engulfing candle or a bullish candle closing above our support", "t": "00:08:03"},
+        {"kind": "entry", "label": "Entry", "tag": "E", "text": "Enter at the close of the candle that follows the confirming candle", "quote": "bringing us to our entry point at 2809 at the close of the following candle just to ensure that price is going to remain above support", "t": "00:05:42"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target prior levels of structure", "quote": "make sure you're targeting prior levels of structure", "t": "00:06:32"}
+      ],
+      "gaps": ["Stop loss is never stated", "How a key support is chosen is by eye", "Which higher time frame is used (15 minute shown for the Fibonacci)", "Sell side only implied", "Which prior structure level if several"],
+      "similar_existing": ["TF-01"], "similar_note": "Loosely like TF-01 (Fibonacci confluence at support) but entry is a candle close at support and target is structure, not -0.272"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "video": "UbCZAcfqqc4", "channel": "Jooviers Gems", "title": "The 1 Minute Scalping Strategy (That Actually Works)", "language": "en",
+  "verdict": "complete",
+  "why": "Six-step checklist with objective entry (high-volume Heikin Ashi doji after at least two wickless pullback candles on the EMA 100 side), stop beyond the doji and a 1:1 minimum target. Generic for any pair; found by the gold search.",
+  "gave": "1-minute Heikin Ashi EMA 100 scalp: two clean pullback candles, a doji bigger than one of the previous two, enter at its close, stop beyond it, 1:1",
+  "strategies": [
+    {
+      "name": "1-minute Heikin Ashi, EMA 100 side, two wickless pullback candles, big doji, stop past the doji, 1:1",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "EMA", "settings": "100, close"}, {"name": "Heikin Ashi candles", "settings": "default"}],
+      "summary": "On Heikin Ashi candles, trade only with the EMA 100 side. Wait for a pullback of at least two clean opposite-colour candles, then a doji that is bigger than one of the two candles before it. Enter at its close, stop beyond the doji, target 1:1.",
+      "long_entry": "Price above EMA 100; at least two clean pullback candles with no wicks on top; then a doji bigger than one of the last two candles; enter when the doji closes",
+      "short_entry": "Price below EMA 100; at least two clean pullback candles with no wicks on the bottom; then a doji bigger than one of the last two candles; enter when the doji closes",
+      "confirmation": "The doji must be larger than the candle before it or the one before that",
+      "stop": "Below the entry doji for buys, above it for sells",
+      "target": "1:1 risk to reward minimum (students may hold 2:1 or 3:1 with a lower win rate)",
+      "rr": "1:1",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trend side by the EMA 100",
+      "avoid": "Do not enter on a small doji or before the checklist is complete",
+      "reentry": "not stated", "max_trades": "Roughly one or two trades a day in his test",
+      "risk_rules": "not stated",
+      "claims": "Month test of 32 trades, 24 wins, about 75 percent win rate, average 1.4R; says 68 percent usual",
+      "rules": [
+        {"kind": "timeframe", "label": "1-minute", "tag": "E", "text": "All on the 1-minute chart", "quote": "This is all done on the 1-minute timeframe.", "t": "00:12:09"},
+        {"kind": "setup", "label": "Heikin Ashi", "tag": "E", "text": "Use Heikin Ashi candles", "quote": "we need to switch from regular candlesticks to Heikin-Ashi candlesticks", "t": "00:02:10"},
+        {"kind": "setup", "label": "EMA 100", "tag": "E", "text": "Add an EMA with length 100", "quote": "We need to turn this into a 100 EMA", "t": "00:02:52"},
+        {"kind": "filter", "label": "Buys side", "tag": "E", "text": "Only buys when candles are above the EMA", "quote": "If the candlesticks are above our EMA, we're only looking for buys", "t": "00:05:01"},
+        {"kind": "filter", "label": "Sells side", "tag": "E", "text": "Only sells when candles are below the EMA", "quote": "If candlesticks are below our EMA, we're only looking for sells.", "t": "00:05:01"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "A clean pullback is at least two clean opposite-colour candles", "quote": "a clean pullback in words is simply at least two clean", "t": "00:05:45"},
+        {"kind": "setup", "label": "Clean buy", "tag": "E", "text": "For a buy pullback the candles have no wick on top", "quote": "there are candlesticks that have no wicks on the top if we're looking for a buy pullback", "t": "00:06:25"},
+        {"kind": "setup", "label": "Clean sell", "tag": "E", "text": "For a sell pullback the candles have no wick on the bottom", "quote": "if we're looking for a sell pullback, meaning price is pulling up, we want candlesticks that have no wicks on the bottom", "t": "00:06:25"},
+        {"kind": "entry", "label": "Doji", "tag": "E", "text": "The entry signal is a high volume doji candle", "quote": "And our entry is a high volume doji candlestick.", "t": "00:06:25"},
+        {"kind": "filter", "label": "Doji size", "tag": "E", "text": "High volume doji means bigger than one of the two candles before it", "quote": "We just need it to be bigger than at least one of the two last candlesticks that were printed", "t": "00:13:32"},
+        {"kind": "entry", "label": "At close", "tag": "E", "text": "Enter when the doji closes", "quote": "as soon as that candlestick closes, that's when we're entering the trade", "t": "00:07:49"},
+        {"kind": "stop", "label": "Buy stop", "tag": "E", "text": "Stop below the doji for buys", "quote": "our stop loss is always going to be below the doji that we entered on if we entered for buys", "t": "00:07:49"},
+        {"kind": "stop", "label": "Sell stop", "tag": "E", "text": "Stop above the doji for sells", "quote": "above the doji that we entered on if we entered for sells", "t": "00:07:49"},
+        {"kind": "target", "label": "1:1", "tag": "E", "text": "Target at least 1:1", "quote": "we're always going for a one-to-one risk-to-reward ratio minimum", "t": "00:07:49"}
+      ],
+      "gaps": ["Doji body-size limit not defined (small body with wicks both sides)", "Whether stop is at the doji wick extreme or body not stated (examples show past the doji high/low)", "Whether the risk for 1:1 is measured from the doji tip or the actual fill (he draws it from the doji tip)", "Trade expiry or session filter not stated", "No re-entry or daily limit stated"],
+      "similar_existing": ["JGM-01"], "similar_note": "Same method as JGM-01 (1-minute Heikin Ashi, EMA 100, flat-sided candles, big doji, 1:1); this video adds the bigger-than-one-of-two-candles size test and drops the 10:00-12:00 window"
+    }
+  ]
+}

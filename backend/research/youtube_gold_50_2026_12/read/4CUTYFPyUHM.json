@@ -1,0 +1,9 @@
+{
+"video":"4CUTYFPyUHM","channel":"Transparent Fx Academy","title":"The Ultimate Step-by-Step Guide to Scalping Gold !!!","language":"en",
+"verdict":"concept",
+"why":"Explains that gold alternates between range and breakout, so breakout strategies suit it (gold shown, 5-minute used as an illustration). The Bollinger-band breakout example is 'made up right now' and the speaker's real Donchian EA is not given in rules (backtest on gold, 2009 to 2025, timeframe not stated).",
+"gave":"A market-dynamics talk and an EA backtest with no entry, stop or exit rules for the real strategy",
+"strategies":[],
+"gaps":["Donchian period, entry trigger, stop and exit of the EA are not stated","The invented Bollinger example is not a taught method","Timeframe of the backtest not stated"],
+"similar_existing":["RU-10"],"similar_note":"Only the Donchian idea overlaps RU-10; no rules given here."
+}

@@ -1,0 +1,27 @@
+{
+"video":"ffqs_TdNOyo","channel":"WFRX","title":"How I trade London session 2026","language":"en",
+"verdict":"ambiguous",
+"why":"The trigger depends on undefined judgement: 'bank zones' from the previous London/Asia lows, a 4-hour zone and bias, and a 'rejection candle' on 5 minutes. Stop is 'just below the zone' and the target is the Asia high bank zone or 'the next high', with the speaker also skipping valid trades by feel.",
+"gave":"London 08:00-12:00 UK: 4-hour bullish bias, buy a 5-minute rejection at a previous London / Asia low zone, stop under the zone, target the Asia high zone",
+"strategies":[{
+"name":"London 8-12 UK: 4h bias, 5-minute rejection at the Asia/London low bank zone, stop under the zone, target the Asia high zone",
+"category":"smc","timeframes":["4h","5m"],
+"indicators":[{"name":"Zones (visual)","settings":"previous London and Asia session low / high 'bank zones'"}],
+"summary":"Take a bullish 4-hour bias (higher legs, pullback not breaking the low), then in London look for a fake drop into the previous London / Asia low zone and buy a 5-minute rejection candle. Stop just below the zone, target the Asia high zone or the next high.",
+"long_entry":"4-hour bias bullish; at London open price reaches the previous London / Asia low bank zone and a 5-minute rejection (bullish close) forms; buy.",
+"short_entry":"not stated (all examples are buys)","confirmation":"A 5-minute rejection candle at the zone",
+"stop":"just below the zone","target":"the Asia high bank zone (or the next high)","rr":"examples 1:4.67, 1:4.7, 1:9-10 (results, not a rule)","trailing":"not stated","breakeven":"not stated","sizing":"reduces risk near a 4-hour zone, no amounts",
+"session":"London 08:00 to 12:00 UK time (UTC+1)","market_conditions":"Needs a 4-hour bullish bias","avoid":"Skips trades when the 4-hour zone is rejecting against the bias (discretion)",
+"reentry":"not stated","max_trades":"not stated","risk_rules":"not stated",
+"claims":"Shows three winning trades at 92 pips, 78 pips and about 1:10",
+"rules":[
+{"kind":"session","label":"London","tag":"E","text":"Only enter from 8:00 to 12:00 British time.","quote":"I only enter using the strategy from 8am which is the start of London until 12.","t":"00:00:01"},
+{"kind":"filter","label":"4h bias","tag":"E","text":"Bias is bullish after a break above a high; wait for a pullback that does not break the low.","quote":"so our only bias is bullish and we're looking for that next upper leg","t":"00:00:44"},
+{"kind":"entry","label":"5m rejection","tag":"E","text":"Enter on a 5-minute rejection candle at the zone.","quote":"on the five minute which is the entry time frame so if I","t":"00:01:29"},
+{"kind":"stop","label":"Stop","tag":"E","text":"Stop just below the zone.","quote":"I took my buy with my stop just below the Zone","t":"00:05:43"},
+{"kind":"target","label":"Asia high","tag":"E","text":"Target the Asia high bank zone.","quote":"the point I was targeting was the Asia High Bank zone","t":"00:02:09"},
+{"kind":"exit","label":"End of London","tag":"E","text":"Closes the trade at the end of London if still open.","quote":"I usually close at the end of London anyway","t":"00:02:09"}
+],
+"gaps":["'Bank zone' and 'strong higher time frame zone' are not defined by candles or levels","'Rejection candle' not defined","When a 4-hour zone makes him skip a trade is discretionary","Target alternates between Asia high zone and 'next high'","Short side never shown","Market not named (pips quoted), possibly forex"],
+"similar_existing":["PT-03"],"similar_note":"Close to PT-03 / MH-03 style session liquidity zones but uses a zone rejection, not a sweep and flip"}]
+}

@@ -1,0 +1,31 @@
+{
+  "video": "P5ssmewUFNA", "channel": "MOBILE FOREX", "title": "EMA + RSI + MACD | Most Powerful Strategy For Scalping Gold in  Lower Timeframe | hcn fx academy", "language": "en",
+  "verdict": "incomplete",
+  "why": "Entry (EMA 5 side, MACD 9/15/5 bars beyond zero, RSI pointing with the trade and short of 70/30) and an RSI-turn exit are spoken, but no stop loss is ever stated, the RSI period is withheld ('comment below RSI'), and the chart timeframe is not named (title says lower timeframe).",
+  "gave": "an EMA 5 + MACD (9, 15, 5) + RSI scalp whose exit is the RSI turning, with no stop and no RSI period",
+  "strategies": [
+    {
+      "name": "EMA 5 side + MACD (9,15,5) bars beyond zero + RSI pointing with the trade; exit when RSI turns (timeframe, stop not stated)",
+      "category": "scalping",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "EMA", "settings": "5, close"}, {"name": "MACD", "settings": "fast 9, slow 15, signal SMA 5, close"}, {"name": "RSI", "settings": "period not stated (withheld)"}],
+      "summary": "Buy when price is above the 5 EMA, the MACD bars are above zero and the RSI points up but is still under 70; sell on the mirror. Exit when the RSI turns back before reaching the extreme.",
+      "long_entry": "Market above EMA 5 (entered as a green candle crosses it), MACD bars above zero at the starting point, RSI pointing up but below 70",
+      "short_entry": "Market below EMA 5, MACD bars below zero, RSI pointing down but not yet at the lower level (stated as 'third level', a caption error for 30)",
+      "confirmation": "RSI direction",
+      "stop": "not stated", "target": "not stated", "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "not stated", "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "100% accuracy on 29 trades, expects 90% for followers",
+      "rules": [
+        {"kind": "entry", "label": "EMA 5 side", "tag": "E", "text": "Buy when price is above the 5 EMA (close), sell when below.", "quote": "when the market is below this indicator, you sell. When the market's above this indicator, you buy", "t": "00:00:42"},
+        {"kind": "filter", "label": "MACD zero", "tag": "E", "text": "Enter buys only when the MACD (9, 15, 5) bars are above the zero line.", "quote": "you only enter by trades when you have the market above this auto indicator and also when the MACD bars are above the zero line", "t": "00:01:22"},
+        {"kind": "filter", "label": "RSI up", "tag": "E", "text": "For a buy the RSI must point up but still be below 70.", "quote": "you want to have his actual indicator pointing up but still below the 70 level", "t": "00:02:10"},
+        {"kind": "filter", "label": "RSI down", "tag": "E", "text": "For a sell the RSI must point down and not yet have reached the lower level.", "quote": "This indicator must be pointing down but not yet reach the third level", "t": "00:03:38"},
+        {"kind": "exit", "label": "RSI turn", "tag": "E", "text": "Exit when the RSI starts to turn against the trade.", "quote": "when you start to see it starting to turn and actually pointing down this where you exit", "t": "00:02:54"}
+      ],
+      "gaps": ["No stop loss stated", "No profit target; only the RSI turn", "RSI period not given (withheld for comments)", "Chart timeframe not stated", "Lower RSI level for sells is a caption error ('third level'), presumably 30", "How the RSI 'turn' is detected (one bar?)"],
+      "similar_existing": [], "similar_note": "no close match"
+    }
+  ]
+}

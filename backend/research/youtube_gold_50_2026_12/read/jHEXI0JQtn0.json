@@ -1,0 +1,43 @@
+{
+  "video": "jHEXI0JQtn0", "channel": "QuantCrawler", "title": "I Found an Asia Gold Opening Range Strategy That Works (7.29 Profit Factor)", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (5-minute body close outside the 18:00-18:30 ET 30-minute range), stop (range midpoint) and exit (take profit 2.2 or session end 01:00 ET) are all spoken. The unit of the 2.2 take profit is not said (gap). Demonstrated on MGC micro gold futures, same gold price series.",
+  "gave": "An Asia-session opening range break: 18:00-18:30 ET 30-minute range, 5-minute body close outside, stop at the range midpoint, take profit 2.2 or out at 01:00 ET, no Sundays",
+  "strategies": [
+    {
+      "name": "Asia opening range break: 18:00-18:30 ET 30-minute range, 5-minute close outside, stop at midpoint, TP 2.2 or out 01:00 ET",
+      "category": "breakout",
+      "timeframes": ["30m", "5m"],
+      "indicators": [],
+      "summary": "Mark the high and low (wick to wick) of the first 30-minute candle at 18:00 Eastern. On the 5-minute chart, when a candle body closes outside the range (part of the body outside is enough), trade in that direction with the stop at the range midpoint and a take profit of 2.2, or close at 01:00 Eastern.",
+      "long_entry": "5-minute candle whose body closes (at least partly) above the 18:00-18:30 ET range high",
+      "short_entry": "5-minute candle whose body closes (at least partly) below the range low",
+      "confirmation": "not stated",
+      "stop": "midpoint (50%) of the 30-minute opening range",
+      "target": "take profit setting of 2.2 (unit not stated); otherwise closed at the session end 01:00 ET",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "one contract in the backtest, no scale out; can be scaled",
+      "session": "18:00 to 01:00 Eastern, five days a week, Sundays excluded",
+      "market_conditions": "not stated",
+      "avoid": "Sundays (he does not trade the Sunday opening range)",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "30-day backtest on 2 contracts: $10,046, 70.59% win rate, profit factor 7.294; 365-day profit factor 1.3, he says it will not work long term and re-optimises weekly",
+      "rules": [
+        {"kind": "setup", "label": "Range start", "tag": "E", "text": "The range starts at 18:00 Eastern when the market reopens.", "quote": "The starting hour is at 1,800. Right when everything opens back up", "t": "00:00:44"},
+        {"kind": "setup", "label": "Range period", "tag": "E", "text": "The range is the first 30-minute candle; mark top wick to bottom wick.", "quote": "the opening range break period that I'm marking the high and the low on is over 30 minutes, and it's taking the first candle", "t": "00:00:44"},
+        {"kind": "entry", "label": "Body close outside", "tag": "E", "text": "On the 5-minute chart wait for a candle body to close outside the range, above or below.", "quote": "You wait for a candle body closure to be outside the zone, whether it's below or above.", "t": "00:02:06"},
+        {"kind": "entry", "label": "Partial body ok", "tag": "E", "text": "Only part of the body has to be outside the range at the close.", "quote": "Part of the body needs to be outside of the zone when it closes.", "t": "00:02:06"},
+        {"kind": "stop", "label": "Midpoint stop", "tag": "E", "text": "Stop loss at the midpoint (50%) of the 30-minute opening range.", "quote": "these back test results are with the stop-loss at the midpoint of that 30 minute range", "t": "00:02:47"},
+        {"kind": "target", "label": "TP 2.2", "tag": "E", "text": "Take profit setting of 2.2 for a full close-out (unit not said).", "quote": "my bull take profit is 2.2", "t": "00:04:11"},
+        {"kind": "exit", "label": "Session end", "tag": "E", "text": "The strategy runs 18:00 to 01:00 Eastern and closes at the end unless the take profit is hit.", "quote": "this is running from 1,800 to 1:00 a.m. No longer than that, no earlier than that, unless my TP gets hit.", "t": "00:02:47"},
+        {"kind": "session", "label": "No Sundays", "tag": "E", "text": "Sunday sessions are excluded.", "quote": "I excluded Sundays from this opening range break strategy", "t": "00:08:16"}
+      ],
+      "gaps": ["Unit of the 2.2 take profit (R multiple, points, or percent of range) is not stated", "Whether a second signal after the first is traded is not stated", "Whether trades are taken in both directions on one day is not stated", "Handling of a position still open at 01:00 is stated only as closed at session end", "Time zone is Eastern; daylight saving handling not stated"],
+      "similar_existing": ["PT-03", "MH-03"], "similar_note": "Opening range break with a midpoint stop, like JR-04's midpoint stop, but on the 18:00 ET Asia open with a 30-minute range and 5-minute body close"
+    }
+  ]
+}

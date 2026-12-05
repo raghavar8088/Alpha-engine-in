@@ -1,0 +1,29 @@
+{
+  "video": "89hmHzif9sc", "channel": "Nial Fuller", "title": "How I Trade The Inside Bar Trading Strategy", "language": "en",
+  "verdict": "incomplete",
+  "why": "Entry (stop order at the break of the mother candle after an inside-bar combo or in a trend) and stop (beyond the most recent bar's extreme) are stated, but no target or exit is given beyond riding the move.",
+  "gave": "Inside bar / pin bar combo sell-stop at the mother candle break with a stop above the recent bar high; no exit (daily forex chart, not gold)",
+  "strategies": [
+    {
+      "name": "Inside bar combo break of the mother candle, stop beyond the recent bar (exit not stated)",
+      "category": "price_action",
+      "timeframes": ["1d", "4h"],
+      "indicators": [],
+      "summary": "After a mother candle followed by inside bars and a pin bar (the combo), or an inside bar with the trend, place a stop order beyond the mother candle in the direction the pin bar points away from. The stop goes beyond the most recent bar's extreme.",
+      "long_entry": "Mirror: buy on stop above the mother candle's high after a bullish combo (tail down)",
+      "short_entry": "Sell on stop at the break below the mother candle low after a combo with the pin bar's tail up, or in a downtrend",
+      "confirmation": "Inside bar must be with the existing trend or form a combo with a pin bar",
+      "stop": "Above the most recent bar's high (short)", "target": "not stated", "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "existing trend or pin bar combo", "avoid": "Treating every inside bar as a plain breakout pattern",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "not stated",
+      "rules": [
+        {"kind": "filter", "label": "Condition", "tag": "E", "text": "Trade an inside-bar break only with the trend or after the pin bar combo", "quote": "we only want it to be in an existing Trend or after the pin bar combo combination", "t": "00:02:18"},
+        {"kind": "entry", "label": "Entry", "tag": "E", "text": "Once the combo is seen, wait for the break of the mother candle and enter on a stop order", "quote": "the strategy is to just wait for the break of the mother candle once you see the combo", "t": "00:02:18"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop above the most recent bar's high for a sell", "quote": "place it above the most relevant bars uh the most recent bars High rather", "t": "00:03:01"}
+      ],
+      "gaps": ["No target or exit rule", "Which bar counts as most recent for the stop", "Long side only implied", "Number of inside bars not fixed", "Shown on a daily forex chart, not gold"],
+      "similar_existing": ["PT-04", "AF-03"], "similar_note": "Related to inside-bar breakouts (PT-04, AF-03) but without target and with a pin bar combo"
+    }
+  ]
+}

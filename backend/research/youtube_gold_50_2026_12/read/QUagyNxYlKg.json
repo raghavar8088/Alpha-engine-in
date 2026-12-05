@@ -1,0 +1,62 @@
+{
+  "video": "QUagyNxYlKg",
+  "channel": "Sean Solano",
+  "title": "The ONLY 2 Indicators I Use to Make $1,000/Day Trading",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Generic day-trading video (no market or timeframe named; the search found it for gold). The VWAP side and the '9 EMA close to VWAP' filter are stated, but the trigger is his reading of wicks and 'momentum' candles (a 'clean' candle, EMA and VWAP 'close together'), the stop is 'above the highs or above the VWAP, either one works', and the target is a higher-timeframe area, a Fibonacci 50%, a fair value gap or 'a low of some sort' with no default.",
+  "gave": "a VWAP + 9 EMA day-trading idea: trade on VWAP's side only where the EMA and VWAP sit together, on a break-and-retest or a rejection read from the candles; stop over the highs or the VWAP, target by discretion",
+  "strategies": [
+    {
+      "name": "VWAP with the 9 EMA: on VWAP's side, where the two lines meet, a break and retest or a rejection read from wicks and momentum candles; stop over the highs or the VWAP, target a low / higher-timeframe area",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [
+        {"name": "VWAP", "settings": "standard session VWAP, the single line only (bands off)"},
+        {"name": "EMA", "settings": "9"}
+      ],
+      "summary": "Price above VWAP means longs only and below it shorts only, and trades are taken only where the 9 EMA and VWAP are close together. At that meeting point he reads the candles for one of two things: a break of both lines, a retest and continuation, or a push into the lines that is rejected. Stops go beyond the recent highs or the VWAP and targets are picked from a higher-timeframe area, a Fibonacci level, a fair value gap or a prior low.",
+      "long_entry": "not stated (only shorts are walked through; above VWAP he wants trades to the upside)",
+      "short_entry": "Below VWAP with the 9 EMA and VWAP close together: (A) a break under VWAP, a retest of the VWAP and EMA and a momentum candle that breaks the lows; or (B) repeated selling wicks at VWAP, a clean selling candle closing below the 9 EMA and a break of the low.",
+      "confirmation": "Wicks showing pressure at the lines and large candle bodies showing momentum; a break of the lows",
+      "stop": "Over both the EMA and VWAP, or over the recent highs ('either one works')",
+      "target": "A higher-timeframe liquidity / demand area, a Fibonacci 50%, a fair value gap, or a prior low - whichever the trader prefers",
+      "rr": "not stated (examples of 3:1, 6:1 and 11:1)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Only where the 9 EMA and VWAP are together; not when the EMA has moved far away from VWAP later in the day",
+      "avoid": "Taking a plain EMA / VWAP crossover without reading the candles; trades when the EMA is far from VWAP",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Over $10,000 a month and $1,000 a day; trading it for over five years; a student funded with over a million dollars",
+      "rules": [
+        {"kind": "setup", "label": "Indicators", "tag": "E", "text": "Two indicators only: the 9 EMA and the standard VWAP line.", "quote": "these are the two indicators that you need to have on your chart. Your 9 EMA and your VWAP", "t": "00:01:24"},
+        {"kind": "filter", "label": "VWAP side", "tag": "E", "text": "Above VWAP trade only to the upside; below VWAP only to the downside.", "quote": "If we are above VWOP, I want to be trading to the upside", "t": "00:02:06"},
+        {"kind": "filter", "label": "Lines together", "tag": "E", "text": "Trades are taken only where VWAP and the 9 EMA are close together.", "quote": "I only want to be taking trades if VWOP and the EMA are close together", "t": "00:02:47"},
+        {"kind": "entry", "label": "Break and retest", "tag": "E", "text": "Setup A (short): a break under VWAP, a retest of the VWAP and EMA, then a continuation down.", "quote": "a break under VWOP, a retest of the VWOP and EMA, and then some sort of continuation down", "t": "00:05:37"},
+        {"kind": "entry", "label": "Break of lows", "tag": "E", "text": "The confirmation to enter is a momentum candle that breaks the lows.", "quote": "Once we get a break in lows, that is my overall confirmation that we are probably going to make that continuation", "t": "00:07:49"},
+        {"kind": "target", "label": "HTF area", "tag": "E", "text": "For the target he goes to a higher timeframe and marks a liquidity / demand area below.", "quote": "we can go ahead and mark out an area down here that we can use for our target", "t": "00:07:49"},
+        {"kind": "stop", "label": "Over the lines", "tag": "E", "text": "The stop goes over both the EMA and VWAP (the point that invalidates the short).", "quote": "let's go ahead and put our stop loss over both the EMA and VWOP", "t": "00:08:35"},
+        {"kind": "stop", "label": "Over the highs", "tag": "E", "text": "Alternatively the stop goes over the recent highs.", "quote": "you can put your stop loss over these highs here and have a pretty decently good stop", "t": "00:09:17"},
+        {"kind": "entry", "label": "Rejection", "tag": "E", "text": "Setup B (short): after selling wicks at VWAP, wait for a clean selling candle (closing below the EMA) before deciding.", "quote": "wait for a clean selling candle and once you get a smooth selling candle here, you can start to really make your decision", "t": "00:10:46"},
+        {"kind": "stop", "label": "Either stop", "tag": "E", "text": "In the rejection setup the stop is above the highs or above the VWAP - either.", "quote": "Stop losses in this situation can be set above these highs or above the VWAP. Either one works", "t": "00:10:46"},
+        {"kind": "target", "label": "A prior low", "tag": "E", "text": "Targets can be a Fibonacci 50% or fair value gaps; without those, a low of some sort.", "quote": "if you don't have an understanding of targets, I would use a low of some sort", "t": "00:11:32"}
+      ],
+      "gaps": [
+        "No market or timeframe is named (the example prices he reads out, '62650' and '63145', are not gold's).",
+        "How close the 9 EMA and VWAP must be to count as 'together'.",
+        "What a 'clean' selling candle, 'pressure' wicks and 'enough momentum' are in numbers.",
+        "Which lows / highs must break for the confirmation.",
+        "Stop: over the lines or over the highs - no default.",
+        "Target: higher-timeframe area, Fibonacci 50%, fair value gap or a prior low - no default.",
+        "The long side is never shown.",
+        "Session, trade count and risk per trade are not stated."
+      ],
+      "similar_existing": ["BBM-01"],
+      "similar_note": "BBM-01 is the rule-based version of the same VWAP break-and-retest (5 minutes, stop under the retest, 1:2); this video adds a 9 EMA and leaves trigger, stop and target to the trader."
+    }
+  ]
+}

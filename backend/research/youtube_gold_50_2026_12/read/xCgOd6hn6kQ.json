@@ -1,0 +1,70 @@
+{
+  "video": "xCgOd6hn6kQ",
+  "channel": "Aval",
+  "title": "This Asia Session Strategy Made Me $137,000 In 30 Days",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "The entry (limit at the 0.705 OTE of a Fibonacci drawn over a range) and the stop (beyond the 0.79) are spoken, but which range to draw (Asia open range, whole Asia or New York session, New York low to the PM high) and the trade direction come from 'the narrative of the market', and the target is offered as several alternatives with no default (an unfilled 15-minute FVG, session highs / lows as the draw on liquidity, a candle body, or managed by hand). Generic futures video (contracts), not gold-specific; found by the gold search.",
+  "gave": "an ICT OTE limit: Fibonacci over the session range, a limit at 0.705 (best with a 15-minute FVG beside it), stop beyond 0.79, target an unfilled FVG or the session liquidity, traded around the 8 pm New York Asia open in the market's narrative",
+  "strategies": [
+    {
+      "name": "Asia-session OTE: Fibonacci over the session range, limit at 0.705 in the narrative's direction, stop past 0.79, target an unfilled FVG / session liquidity",
+      "category": "smc",
+      "timeframes": ["15m", "5m", "1m"],
+      "indicators": [
+        {"name": "Fibonacci retracement", "settings": "levels 0 / 0.5 equilibrium / 0.705 (OTE) / 0.79 / 1 drawn over the range"},
+        {"name": "Fair value gap", "settings": "15-minute (also 5-minute) gaps used as confluence and as targets"}
+      ],
+      "summary": "Draw a Fibonacci over the range price is in (the range made overnight, in Asia or in the New York session, or spanning several sessions), top to bottom for a short and bottom to top for a long, with the direction taken from the market's overall narrative. Set a limit order exactly at the 0.705 OTE level, preferably where a 15-minute fair value gap sits next to it, with the stop at or just beyond the 0.79. Take profit at an unfilled fair value gap or the session highs / lows the market is drawing toward, trailing the stop as it moves.",
+      "long_entry": "Narrative bullish: Fibonacci from the range low to the range high; a buy limit at the 0.705 OTE retracement (ideally with a 15-minute fair value gap at the level).",
+      "short_entry": "Narrative bearish: Fibonacci from the range high to the range low; a sell limit at the 0.705 OTE retracement (ideally with a 15-minute fair value gap at the level).",
+      "confirmation": "None; a plain limit order with no entry trigger. A higher-timeframe fair value gap, order block or liquidity sweep at the OTE is extra confluence.",
+      "stop": "At or a little beyond the 0.79 level (one example also beyond a 5-minute fair value gap).",
+      "target": "Not fixed: an unfilled 15-minute fair value gap, or the session highs / lows that are the draw on liquidity (e.g., the New York lows), aimed at candle bodies rather than wicks; when no clear target exists the trade is managed by hand.",
+      "rr": "Not fixed; examples finish at 4.4R, 8R and 3.8R.",
+      "trailing": "Trails the stop when price moves his way (method not given).",
+      "breakeven": "Says he dislikes break-even at key levels, but with runners goes break-even at certain points (one example after the first partial, one after a 5-minute FVG is inversed).",
+      "sizing": "not stated",
+      "session": "Asia session, watched from its 8:00 (pm New York) open; the first example is the New York session.",
+      "market_conditions": "Bigger ranges (a whole Asia or New York session) give the clearest reactions; trade only with the market's narrative.",
+      "avoid": "Trades against the market's narrative; targets placed at wicks.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "If price goes past the 0.79 and lingers there the trade is probably wrong; be aggressive with management, take partials.",
+      "claims": "Over $137,000 from trading in August ($124,600 in live-account withdrawals shown), and trades of 4.4R and 8R.",
+      "rules": [
+        {"kind": "setup", "label": "range", "tag": "E", "text": "Draw the Fibonacci over a range made overnight or during the New York session and trade off its levels.", "quote": "we're taking this Fibonacci tool and looking at the ranges that we create overnight or even during New York session to then take trades off of", "t": "00:02:59"},
+        {"kind": "setup", "label": "multi-session range", "tag": "E", "text": "The range may span earlier sessions (e.g., the New York low to the New York PM high) for Asia to manipulate into.", "quote": "You can use the range of all the sessions before it to then see if Asia session wants to manipulate into it.", "t": "00:15:08"},
+        {"kind": "setup", "label": "draw direction", "tag": "E", "text": "For a short draw the Fibonacci from the range top to its bottom; for a long from the bottom to the top.", "quote": "I'd mark it out from the top to bottom in this case because I'm looking for a bearish trade.", "t": "00:07:17"},
+        {"kind": "entry", "label": "OTE level", "tag": "E", "text": "The entry level is the OTE, the 0.705 of the range.", "quote": "this is what you call OTE. It's the 0.705 of the range that you are trading in.", "t": "00:02:59"},
+        {"kind": "entry", "label": "limit order", "tag": "E", "text": "Enter only with a limit order at the OTE, with no entry trigger.", "quote": "I'm only doing limit orders when I'm trading OTE. Some people like to wait for entry triggers. I literally just set limit order.", "t": "00:07:17"},
+        {"kind": "stop", "label": "0.79", "tag": "E", "text": "The stop goes at the 0.79 level (at it or a little beyond).", "quote": "the reason why I have a 79, like I showed you guys before, is because that is actually where I rate where I put my stop loss", "t": "00:07:17"},
+        {"kind": "stop", "label": "takeaway", "tag": "E", "text": "Summary: the 0.705 is the entry and the stop is protected by the 0.79.", "quote": "knowing that the 705 is your entry, that your stop loss is going to be relatively protected by the 79", "t": "00:22:12"},
+        {"kind": "filter", "label": "FVG confluence", "tag": "E", "text": "An OTE with a higher-timeframe fair value gap beside it is stronger than a stand-alone OTE.", "quote": "OTE level plus higher time frame fair value gaps. They are much stronger than stand-alone OTE levels.", "t": "00:06:33"},
+        {"kind": "filter", "label": "narrative", "tag": "E", "text": "Take the direction from the market's overall narrative, where price is trading toward.", "quote": "look at the overall narrative of the market and where are we trading towards overall?", "t": "00:12:54"},
+        {"kind": "filter", "label": "bigger range", "tag": "E", "text": "The bigger the range, the clearer the reaction at the OTE.", "quote": "typically the bigger the range is, the more obvious the reaction is whenever we actually end up coming down into it.", "t": "00:10:47"},
+        {"kind": "session", "label": "Asia open", "tag": "E", "text": "Wait for the Asia session open at 8:00 and see which way price manipulates first.", "quote": "I'd wait for the Asia session open, which is 8:00, and I would take a look where are we manipulating to first.", "t": "00:12:54"},
+        {"kind": "target", "label": "unfilled FVG", "tag": "E", "text": "Take profit at an unfilled 15-minute fair value gap.", "quote": "for my take profit, I can put it down here. This is an unfilled 15-minute gap.", "t": "00:07:59"},
+        {"kind": "target", "label": "liquidity", "tag": "E", "text": "Or target the draw on liquidity, e.g., the New York lows.", "quote": "My overall draw on liquidity is going to be these New York lows.", "t": "00:13:41"},
+        {"kind": "target", "label": "no wicks", "tag": "E", "text": "Place targets at candle bodies, not wicks.", "quote": "when I'm doing take profits, I really try not to target wicks because within the wick there's a lot of orders", "t": "00:10:03"},
+        {"kind": "management", "label": "trail", "tag": "E", "text": "Does not like break-even; trails the stop once the trade moves his way.", "quote": "I'm not a big fan of going break even. However, I will trail my stop if I notice it's going in my direction.", "t": "00:08:39"},
+        {"kind": "management", "label": "runners", "tag": "E", "text": "With runners, manage aggressively: break-even at points and partials.", "quote": "Really try to be aggressive with your management on your trades. Go break even at certain points. Even take partials if you have to.", "t": "00:13:41"},
+        {"kind": "management", "label": "break-even cue", "tag": "I", "text": "In one example break-even once price inverses the 5-minute fair value gap.", "quote": "I'm pretty confident that if we can inverse this 5-minute, I'd be good with going break even on this trade.", "t": "00:16:35"},
+        {"kind": "exit", "label": "invalidation", "tag": "E", "text": "If price goes past the 0.79 and lingers there, the trade is probably wrong.", "quote": "If it goes above the 709 and kind of lingers around that area, that's the best way to know that maybe it's not the best trade", "t": "00:14:25"}
+      ],
+      "gaps": [
+        "Which range to draw (Asia opening range, whole Asia session, New York session, New York low to the PM high, overnight) and when it counts as final",
+        "How the market 'narrative' / draw on liquidity decides long or short",
+        "Which target to use - unfilled 15-minute FVG, session highs / lows, a candle body - no default and no R multiple; with no clear target he manages by hand",
+        "Whether the fair value gap (or order block) confluence at the OTE is required",
+        "Stop buffer beyond the 0.79 ('at it or a little above')",
+        "Trailing method and when to go break-even (he says both that he avoids break-even and that he uses it)",
+        "How long the limit order stays live and whether trades are limited to the Asia session window",
+        "Partial sizes and position size",
+        "Instrument: shown on futures with contracts; nothing gold-specific"
+      ],
+      "similar_existing": ["DX-01", "ARA-01", "TMA-01"],
+      "similar_note": "Same Fibonacci-retracement limit family (DX-01 at 70%, ARA-01 at 71%, TMA-01 at 0.618) but drawn over a session range instead of a structure-breaking leg, stop at 0.79 instead of 100%, and the target is a fair value gap / session liquidity chosen by eye."
+    }
+  ]
+}

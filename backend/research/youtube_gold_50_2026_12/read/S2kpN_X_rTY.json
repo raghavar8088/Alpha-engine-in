@@ -1,0 +1,130 @@
+{
+ "video": "S2kpN_X_rTY",
+ "channel": "Forex Trading Lions",
+ "title": "Gold Scalping Is Hard — Until This Setup Made Me $10K",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD) with the 4-hour chart for trend, 15 minutes for the entry (the speaker prefers it to 5 or 1 minute); no trading-hours window stated. The supply and demand zones are judged by eye (a small candle then a sharp candle, with a gap) and no stop buffer is given.",
+ "gave": "a supply (demand) zone sold in a 4-hour downtrend on 15 minutes, above the 50 percent equilibrium, stop a little above the zone, target the start of the next demand zone (2.33R in the example)",
+ "strategies": [
+  {
+   "long_entry": "4-hour uptrend; price touches a demand zone below the 50 percent line; buy on the touch.",
+   "short_entry": "4-hour downtrend; price touches a supply zone above the 50 percent line; sell on the touch.",
+   "confirmation": "A good zone has a fair value gap; the zone must be above (below) the equilibrium.",
+   "stop": "A little above the previous area of supply (below demand); buffer not stated.",
+   "target": "The very start of the nearest opposite zone (example 2.33R); not the moving averages",
+   "rr": "2.33 in the example",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Do not sell a zone not above the 50 percent line, or where there is no supply zone",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "One trade made 10 thousand dollars (claim)",
+   "name": "Gold 4-hour trend, 15-minute supply (demand) zone above (below) the 50 percent line: enter on touch, stop above the zone, target the next opposite zone",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci",
+     "settings": "0.5 equilibrium line of the swing"
+    }
+   ],
+   "summary": "Trade with the 4-hour trend: in a downtrend sell a 15-minute supply zone that lies above the 0.5 equilibrium of the swing, once price touches it. Stop sits a little above the supply zone; the target is the start of the nearest demand zone. Mirror for buys below the equilibrium in an uptrend.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "4h trend",
+     "tag": "E",
+     "text": "Trade the direction of the 4-hour trend (lower lows for sells).",
+     "quote": "the overall market direction currently is dropping down, making lows over here.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "timeframe",
+     "label": "15-minute",
+     "tag": "E",
+     "text": "Entries are on the 15-minute chart.",
+     "quote": "We actually are scalping this on the 15-minute time frame, by the way.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "filter",
+     "label": "Counter-trend",
+     "tag": "E",
+     "text": "The 15-minute trend does not matter while the 4-hour trend and a zone agree.",
+     "quote": "as long as the higher time frame like the 4-hour is going down, you're good to go.",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "filter",
+     "label": "Equilibrium",
+     "tag": "E",
+     "text": "Buy below the 0.5 Fibonacci level, sell above it.",
+     "quote": "Now, the most important thing is you can buy over here below the middle line.",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "entry",
+     "label": "Short touch",
+     "tag": "E",
+     "text": "Short once price touches the supply zone.",
+     "quote": "all we do now, short position once the price touches our supply area zone.",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "stop",
+     "label": "Above zone",
+     "tag": "E",
+     "text": "Stop a little above the supply zone.",
+     "quote": "Stop loss to a little bit above, you know, the previous area of supply, of course.",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "target",
+     "label": "Demand zone",
+     "tag": "E",
+     "text": "Target is the start of the nearest demand zone, not the moving averages.",
+     "quote": "So, all we do, drag this position at the very start of the demand area zone.",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "target",
+     "label": "2.33R",
+     "tag": "I",
+     "text": "The example works out at 2.33 risk to reward.",
+     "quote": "This trade gives us 2.33 risk to reward, meaning every $100 we are risking",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "filter",
+     "label": "Gap",
+     "tag": "E",
+     "text": "A good zone will always have a fair value gap.",
+     "quote": "A good supply or demand area zone will always have a gap.",
+     "t": "00:04:14"
+    }
+   ],
+   "gaps": [
+    "how to find a supply or demand zone objectively (the example: small candle body then a sharp candle)",
+    "which swing is used for the Fibonacci 0.5 line",
+    "stop buffer size",
+    "what 'touch' means (wick or close)",
+    "how the 4-hour trend is defined beyond lower lows",
+    "target is a zone start, so no fixed R; minimum R not stated",
+    "hours not stated"
+   ],
+   "similar_existing": [
+    "DOY-01",
+    "BG-05"
+   ],
+   "similar_note": "Loosely like DOY-01 and BG-05 (supply and demand zones) but this has no EMA or engulfing trigger and uses the 4-hour trend and 50 percent line."
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "video": "yHAC0xtBR2Q",
+ "channel": "Tori Trades",
+ "title": "How To Trade TRENDLINES In UNDER 17 Minutes",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Generic trend-line bounce and breakout entries with a stop on the other side of the line, but the line drawing is judgement-based (ray tool, touch points, multi-timeframe top-down) and the exit is offered as a support/resistance target or a trail with no default. Demonstrated on the micro Dow (YM) and crude oil, not gold.",
+ "gave": "Two trend-line trades (bounce off the line, break of the line) with the stop beyond the line and either a support/resistance target or a trailed stop; generic, any market.",
+ "strategies": [
+  {
+   "name": "Trend-line bounce or break, stop beyond the line, trail along the line or take profit at support/resistance (1h)",
+   "category": "price_action",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [],
+   "summary": "Draw trend lines from touch points; either trade the first touch as a bounce or trade the break of the line as a reversal. Stop sits on the other side of the line; exit is trailed along the line or a nearby support/resistance level.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "other side of the trend line",
+   "target": "support/resistance area or trail",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Bounce",
+     "tag": "E",
+     "text": "Bounce: expect price to bounce off the trend line and continue the trend.",
+     "quote": "price gets to one of our trend lines we're anticipating that the price is going to bounce off of that trend line",
+     "t": "00:07:45"
+    },
+    {
+     "kind": "entry",
+     "label": "Breakout",
+     "tag": "E",
+     "text": "Breakout: enter when price breaks through the trend line instead of bouncing.",
+     "quote": "using the breakout strategy with trend lines we enter when price breaks a trend line instead of bouncing",
+     "t": "00:11:27"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop on the other side of the trend line.",
+     "quote": "our stop loss is going to go on the other side of our downward trend line",
+     "t": "00:08:29"
+    },
+    {
+     "kind": "exit",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Option one: trail the stop into profit along the trend line.",
+     "quote": "able to take our stop loss and Trail it into profit",
+     "t": "00:09:58"
+    },
+    {
+     "kind": "target",
+     "label": "S/R target",
+     "tag": "E",
+     "text": "Option two: take profit at a support or resistance area.",
+     "quote": "an area of support or resistance where the price is likely to hit and turn around multiple times",
+     "t": "00:09:16"
+    }
+   ],
+   "gaps": [
+    "How the lines are drawn is judgement (which lows/highs, steeper lines, adjusting)",
+    "No default between the support/resistance target and the trailing exit",
+    "No stop buffer beyond the line",
+    "No rule for how often to redraw the lines",
+    "Timeframe is whichever the trader commits to; 1h used in the example"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match"
+  }
+ ]
+}

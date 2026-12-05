@@ -1,0 +1,34 @@
+{
+  "video": "q97suzp351c", "channel": "Asia Forex Mentor – Ezekiel Chew", "title": "#1 STOCHASTIC OSCILLATOR Trading Strategy: FOR PROS", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Generic (not gold-specific, no timeframe, no chart trade shown) Stochastic + 200 EMA + MACD cross idea with a swing stop; the target is 'the next rejection level' (a judgement) or at least 1:2, and the Stochastic/MACD settings are never given.",
+  "gave": "Three Stochastic add-ons (200 EMA filter, divergence, MACD cross); the Stochastic + MACD version has entry, a swing stop and a target as next rejection level or 1:2",
+  "strategies": [
+    {
+      "name": "Stochastic pullback back inside the zone in the 200 EMA trend + MACD signal cross, swing stop, next rejection level or at least 1:2 (timeframe not stated)",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Stochastic", "settings": "not stated"}, {"name": "EMA", "settings": "200"}, {"name": "MACD", "settings": "not stated"}],
+      "summary": "Trade only with the 200 EMA side. After the Stochastic dips into oversold (overbought) and its lines cross back inside the zone, enter when the MACD line crosses its signal line the same way. Stop beyond the recent swing; target the next rejection level or at least 1:2.",
+      "long_entry": "Price above the 200 EMA, Stochastic dips into oversold and its lines cross back inside the zone, then the MACD line crosses above its signal line",
+      "short_entry": "Price below the 200 EMA, Stochastic rises into overbought and crosses back down, then the MACD line crosses below its signal line",
+      "confirmation": "MACD signal-line cross",
+      "stop": "Just below the recent swing low (buy); above the latest swing high (sell)",
+      "target": "The next rejection level, or a risk-to-reward of at least 1:2 (sell side wording)",
+      "rr": "at least 1:2 (stated for the sell setup)", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "Trend side by the 200 EMA", "avoid": "Do not sell just because the Stochastic is overbought in an uptrend",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "none with numbers",
+      "rules": [
+        {"kind": "filter", "label": "200 EMA side", "tag": "E", "text": "Below the 200 EMA only sell setups; above it only buy setups", "quote": "if the market is below the 200 EMA, that's where we'll be looking to what? To sell", "t": "00:04:16"},
+        {"kind": "setup", "label": "Stoch back inside", "tag": "E", "text": "After the Stochastic dips into oversold, wait for its lines to cross back inside the zone (mirror for sells)", "quote": "Wait for the lines to cross back inside the zone.", "t": "00:04:57"},
+        {"kind": "entry", "label": "MACD cross", "tag": "E", "text": "Buy when the MACD line crosses above its signal line after the Stochastic oversold dip", "quote": "When the MACD line crosses above its signal line, this is your green light", "t": "00:14:44"},
+        {"kind": "stop", "label": "Stop buy", "tag": "E", "text": "Stop just below the recent swing low", "quote": "you place your stop loss where just below your recent swing low right", "t": "00:15:24"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Aim for the next rejection level", "quote": "you aim for the next rejection level right", "t": "00:15:24"},
+        {"kind": "stop", "label": "Stop sell", "tag": "E", "text": "For sells the stop goes above the latest swing high", "quote": "you set your stop loss above the latest swing high and then for your take profit", "t": "00:16:08"}
+      ],
+      "gaps": ["No timeframe, no instrument shown (generic talk, no gold chart)", "Stochastic settings never given", "MACD settings never given", "Oversold/overbought levels not given", "How long after the Stochastic cross the MACD cross may come", "Target is 'next rejection level' (judgement) or at least 1:2 with no default", "Swing definition for the stop not given"],
+      "similar_existing": ["DT-03", "RU-02"], "similar_note": "DT-03 / RU-02 are Stochastic below 20 then a MACD cross with 1.5R on 30 minutes; this one adds the 200 EMA filter and has no fixed R"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "video": "qXelaVMAx44",
+  "channel": "XAUUSD STRATEGY",
+  "title": "7-Rule Gold Scalping Strategy Tested on 190 Trades (XAUUSD)",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Entry, stop, two targets and break-even are all spoken with numbers. Market: gold (XAUUSD) with real-chart examples. Timeframes stated: 1-hour and 15-minute trend, 15-minute EMA 50 touch, 5-minute trigger; this is not described as working on any timeframe. Hours stated: London 08:00-11:00 UK time or New York 08:30-11:30 New York time.",
+  "gave": "A session pullback scalp: 1h and 15m EMA 50 vs 200 trend, 15m EMA 50 touch, 5m rejection wick or engulfing, stop past the last three candles, 30-pip partial and 2R",
+  "strategies": [
+    {
+      "name": "Gold London/New York open pullback: 1h and 15m EMA 50/200 agree, 15m EMA 50 touch, 5m 60% wick or engulfing; stop past 3 candles, $3 partial, 2R",
+      "verdict": "complete",
+      "category": "scalping",
+      "timeframes": ["1h", "15m", "5m"],
+      "indicators": [
+        {"name": "EMA", "settings": "50 and 200 on 1h and 15m, close"}
+      ],
+      "summary": "Only in the first three hours of London or New York, and only when the EMA 50 is on the same side of the EMA 200 on the 1-hour and 15-minute charts. When price touches the 15-minute EMA 50 and a 5-minute candle rejects it with a 60% wick or an engulfing, enter at that candle's close. Stop beyond the last three candles plus 50 cents (skip if over $12), 60% off at $3 with the stop moved to entry, the rest at 2R.",
+      "long_entry": "1h and 15m EMA 50 above EMA 200; price pulls back to touch the 15m EMA 50; a 5-minute candle with a rejection wick of at least 60% of its range or a clean bullish engulfing; buy at its close",
+      "short_entry": "Mirror: both EMA 50 below EMA 200, price pops up into the 15m EMA 50, bearish rejection or engulfing, sell at its close",
+      "confirmation": "The 5-minute trigger candle must have closed before entry",
+      "stop": "Just beyond the last three candles plus 50 cents; skip the trade if the stop is bigger than $12",
+      "target": "TP1 $3 (30 pips): close 60%; TP2 two times the risk",
+      "rr": "TP2 at 2R",
+      "trailing": "Stop moved to entry after TP1, never wider",
+      "breakeven": "After TP1 the stop goes to entry",
+      "sizing": "Risk at most 1% per trade; lot size from the stop",
+      "session": "London 08:00-11:00 UK, New York 08:30-11:30 New York",
+      "market_conditions": "Both trends must agree",
+      "avoid": "Entering before the trigger candle closes, trading against the 1-hour trend, moving the stop further away",
+      "reentry": "not stated",
+      "max_trades": "One trade per session, two a day",
+      "risk_rules": "Done for the day if down 2%",
+      "claims": "190 trades Jan 2025 to Oct 2026: TP1 hit 67%, TP2 22%, 33% full stop, longest losing streak 4, about +7% of risk per trade after spread (his backtest, a claim)",
+      "rules": [
+        {"kind": "session", "label": "Open only", "tag": "E", "text": "Trade only London 08:00-11:00 UK or New York 08:30-11:30 New York time", "quote": "London from 8:00 to 11:00 UK time, or New York from 8:30 to 11:30 New York time.", "t": "00:00:04"},
+        {"kind": "filter", "label": "Trend", "tag": "E", "text": "EMA 50 above EMA 200 for buys, below for sells, on 1h and 15m", "quote": "the 50 EMA has to be above the 200 for buys, below it for sells.", "t": "00:00:44"},
+        {"kind": "filter", "label": "Both agree", "tag": "E", "text": "Both timeframes must agree or no trade", "quote": "Both of them have to agree. If they don't, no trade.", "t": "00:00:44"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Price must touch the 15-minute EMA 50", "quote": "Price has to come back and touch the 15-minute 50 EMA.", "t": "00:00:44"},
+        {"kind": "entry", "label": "5m trigger", "tag": "E", "text": "A 5-minute candle with a wick of at least 60% or a clean engulfing", "quote": "A long wick, at least 60% of the candle, or a clean engulfing candle.", "t": "00:00:44"},
+        {"kind": "entry", "label": "Enter on close", "tag": "E", "text": "Enter at the close of the trigger candle", "quote": "Rule five, enter at the close of that candle.", "t": "00:01:25"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop just beyond the last three candles plus 50 cents", "quote": "The stop goes just beyond the last three candles plus 50 cents.", "t": "00:01:25"},
+        {"kind": "filter", "label": "Max stop", "tag": "E", "text": "Skip the trade if the stop is bigger than $12", "quote": "And if that stop is bigger than $12, skip the trade.", "t": "00:01:25"},
+        {"kind": "target", "label": "TP1", "tag": "E", "text": "At $3 (30 pips) close 60% and move the stop to entry", "quote": "$3 when it hits, close 60% and move your stop to entry.", "t": "00:01:25"},
+        {"kind": "target", "label": "TP2", "tag": "E", "text": "Second target at two times the risk", "quote": "Rule seven, TP2 is two times your risk, and one trade per session max.", "t": "00:01:25"},
+        {"kind": "management", "label": "Stop never wider", "tag": "E", "text": "The stop only ever moves to entry", "quote": "Your stop only ever moves to entry, never wider.", "t": "00:03:31"},
+        {"kind": "risk", "label": "Daily limits", "tag": "E", "text": "Maximum two trades a day, one per session; stop for the day at -2%", "quote": "Max two trades a day, one per session. And if you're down 2% on the day, you're done.", "t": "00:03:31"}
+      ],
+      "gaps": [
+        "'Touch' of the 15-minute EMA 50 is not defined (wick touch or close)",
+        "Rejection wick direction and the 60% of what (range of the candle) are inferred as the candle's full range",
+        "Whether trend is checked on the closed candle of the 1h and 15m is not said",
+        "What happens to the last 40% if neither TP2 nor the stop is reached before the session ends is not said",
+        "Spread handling beyond the 50-cent buffer is not stated"
+      ],
+      "similar_existing": ["FST-01", "CD-02"],
+      "similar_note": "FST-01 is also a 5-minute pullback trend scalp with half at 1R and the rest at 2R but uses EMA 8/13/21 and a 1-hour EMA 8/21. CD-02 is an EMA 200 pullback with an engulfing close and 2R. This one differs by the EMA 50/200 on two timeframes, the 15-minute EMA 50 touch and the $3 partial."
+    }
+  ]
+}

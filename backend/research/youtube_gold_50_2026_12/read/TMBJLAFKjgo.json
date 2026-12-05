@@ -1,0 +1,36 @@
+{
+  "video": "TMBJLAFKjgo", "channel": "Trend Hunter Pro", "title": "“Perfect Entry & Exit Using Multi Time Frame Analysis”", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Generic multi-time-frame method (1h direction, 15m behaviour, 5m entry) for Indian index intraday, not gold-specific and no chart trade shown. Entry (a strong bullish candle close when the 5-minute trend shifts up) depends on undefined judgement ('trend', 'shift', 'strong'); stop and target are stated.",
+  "gave": "1h trend filter, wait for 15m and 5m to turn the same way, enter on a strong candle close, stop under the swing low, target the 1h last swing high, minimum 1:2",
+  "strategies": [
+    {
+      "name": "Multi-time-frame 1h / 15m / 5m: 5-minute trend shift with a strong candle close, swing stop, target the 1h swing, at least 1:2",
+      "category": "intraday",
+      "timeframes": ["1h", "15m", "5m"],
+      "indicators": [],
+      "summary": "Read the 1-hour trend and trade only that way. Wait on the 15- and 5-minute charts until the pullback ends and the 5-minute turns back with the 1-hour; enter on a strong candle close. Stop under the swing low; target the 1-hour last swing high or supply zone; at least 1:2.",
+      "long_entry": "1h in an uptrend, 15m and 5m pulled back then turned up: buy on the close of a strong bullish 5-minute candle",
+      "short_entry": "1h in a downtrend: only sells, mirror of the long (not walked through)",
+      "confirmation": "All three time frames pointing the same way; optionally candle patterns on 15m and volume",
+      "stop": "Below the swing low from which price started moving up",
+      "target": "1h last swing high or a strong supply zone; always the bigger time frame's swing high / low",
+      "rr": "at least 1:2", "trailing": "Book one lot at the first move, trail the second (partial booking)", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "Trend on the 1h", "avoid": "Do not enter while the small time frames still go against the 1h trend; no tiny stops; no over-trading",
+      "reentry": "not stated", "max_trades": "Good setups come only two to three times a day",
+      "risk_rules": "Know stop and target before entering",
+      "claims": "none",
+      "rules": [
+        {"kind": "timeframe", "label": "Three frames", "tag": "E", "text": "Use 1 hour (direction), 15 minute (behaviour), 5 minute (entry)", "quote": "stretajee 1 ghantaa, 15 minat aur 5 minat ke taaim phrem par samajhaaoongaa taaki aap ise aasaanee se intraade", "t": "00:02:48"},
+        {"kind": "filter", "label": "1h direction", "tag": "E", "text": "If the 1h is in an uptrend look only for buys; downtrend only sells", "quote": "yaanee agar 1 ghante ke taaim phrem par maarket ap trend men hai to hamen sirph baay tred kee talaash karanee hai.", "t": "00:03:33"},
+        {"kind": "entry", "label": "Strong candle", "tag": "E", "text": "When the 5-minute shifts from a downtrend to an uptrend, buy on the close of a strong bullish candle", "quote": "tab aap ek straang bulish kaindal kee klojing par baay tred men entree karenge.", "t": "00:05:43"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the swing low from which the up move began", "quote": "aap us sving lo ke neeche stop los lagaaenge jahaan se praais ne oopar kee taraph moovament shuroo kiyaa hai.", "t": "00:05:43"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Take the bigger time frame's swing high / low as target", "quote": "hameshaa bare taaim phrem ke sving haaee yaa sving lo ko apanaa taaraget rakhen.", "t": "00:05:43"},
+        {"kind": "risk", "label": "Min 1:2", "tag": "E", "text": "At least 1:2 risk to reward", "quote": "hamen kisee bhee tred men kam se kam 1:2 kaa risk too rivord paalan karanaa chaahie.", "t": "00:10:02"},
+        {"kind": "management", "label": "Partial", "tag": "E", "text": "Book one lot early and run the second with a trailing stop", "quote": "jab praais aapake phevar men thoraa barhe to ek lot buk kar leejie aur doosaraa lot treling stop los ke saath chalane", "t": "00:10:02"}
+      ],
+      "gaps": ["No definition of trend on any time frame (no indicator, no swing rule)", "'Strong bullish candle' undefined", "How far the 5m must trend before entry ('higher highs begin')", "Target is the 1h last swing high, or a supply zone; 'minimum 1:2' conflicts if the swing is closer", "Partial booking point and trailing method not given", "Sell side not walked through", "Not a gold demonstration; examples mention Bank Nifty"],
+      "similar_existing": [], "similar_note": "No close gold book; closest in spirit are the trend-filtered pullbacks such as HF-01 (1-hour trend, 5-minute entry)"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "video": "W2--ucPBTDg",
+ "channel": "Mr P Fx",
+ "title": "The Only Trading Strategy You Need For XAUUSD (GOLD) In 9 Minutes",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Shown on gold (XAUUSD), 15-minute chart for the analysis; no timeframe rule and no trading-hours window stated, and he does not say it works on any timeframe. The entry is a break above rejection candles then a retest, and take profits are named, but the stop is never stated and the zones are drawn by eye.",
+ "gave": "A live-trade commentary: 15-minute build-up, break above rejection candles, retest entry, added trades, three take profits.",
+ "strategies": [
+  {
+   "long_entry": "Enter on a retest of the broken level after price pushes above the rejection candles.",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "Three take profits at marked levels; locks in profit after the third.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 15-minute break above rejection candles and retest entry, three take profits (stop not stated)",
+   "category": "price_action",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [],
+   "summary": "After a build-up of structure and a triangle, he waits for price to push above the rejection candles, then enters on a retest of the level. Take profits one to three are marked but their distances and the stop are not given.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Break",
+     "tag": "E",
+     "text": "Wait for price to push above the rejection candlesticks.",
+     "quote": "So all we just had to wait for was for the chart to just push above this rejection candlesticks here which is actually nice.",
+     "t": "00:07:06"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Then enter on a retest of the broken level.",
+     "quote": "And from there we just waited for a nice retest of our level around this spot.",
+     "t": "00:07:06"
+    },
+    {
+     "kind": "target",
+     "label": "TP3",
+     "tag": "I",
+     "text": "Three take profits; after the third he locks in profit.",
+     "quote": "Now, we just wait for our third take profit to get smashed and from there, we'll just start locking in our profit smoothly like that.",
+     "t": "00:05:40"
+    }
+   ],
+   "gaps": [
+    "Stop loss never stated",
+    "Take-profit distances not stated",
+    "Which candles count as rejection and how the level is drawn is by eye",
+    "Added trades have no stated rule",
+    "Long side only shown; short side not covered"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match"
+  }
+ ]
+}

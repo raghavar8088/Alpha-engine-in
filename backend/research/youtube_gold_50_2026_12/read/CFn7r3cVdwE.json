@@ -1,0 +1,47 @@
+{
+  "video": "CFn7r3cVdwE", "channel": "Navi Trades", "title": "A+ Gold & NQ Scalping Strategy (Real Results & Rules)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "A virgin-wick break-and-retest model (strong 'Chad' candle closing through a virgin wick, hourly point of interest, 1-minute inverse FVG, limit, stop below the IFVG, 2R cap). The virgin wick and the 'strong enough' Chad candle are judgement calls the speaker says he cannot mechanise, and it relies on his own indicators (CCT, VWT, iFVG with set minimum size). Demonstrated on gold and NQ.",
+  "gave": "A daily review of one strategy: hourly Chad candle through a virgin wick makes a point of interest, a 1-minute inverse FVG after price engages it gives the limit entry, stop below the IFVG or entry candle, target highs capped at 2R",
+  "strategies": [
+    {
+      "name": "Virgin wick break and retest: hourly strong close through a virgin wick, 1-minute inverse FVG at the point of interest, stop under the IFVG, target capped at 2R",
+      "category": "smc",
+      "timeframes": ["1h", "1m"],
+      "indicators": [{"name": "Inverse FVG (his indicator)", "settings": "minimum FVG size 0.1, other settings in a separate video"}],
+      "summary": "A strong hourly candle closes through a virgin wick, which makes the wick level a point of interest in that candle's direction. In the next hour on the 1-minute chart, once price trades through the point of interest and an inverse fair value gap forms, a limit order is set at the IFVG confirmation level with the stop beyond the IFVG or entry candle and a target at the highs.",
+      "long_entry": "Bullish hourly candle closes through virgin wicks; in the next hour on 1 minute, price trades below the POI, an inverse FVG confirms, limit at the IFVG confirmation level.",
+      "short_entry": "Mirror of the long (bearish candle, POIs bearish).",
+      "confirmation": "Strong close of the hourly candle (undefined); IFVG confirmed on either side of the POI; no entry in the last 10 minutes of the POI hour",
+      "stop": "Just below the IFVG or the entry candle",
+      "target": "The highs (draw on liquidity), always capped at 2R",
+      "rr": "capped at 2",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Traded around Asia, London and New York; the speaker's own hours exclude 7 a.m. New York",
+      "market_conditions": "Works best when price is trending",
+      "avoid": "Weak or small Chad candle; entries in the last 10 minutes of a POI hour",
+      "reentry": "not stated", "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Backtest shows long losing streaks of 5 but a rising running total; no numbers",
+      "rules": [
+        {"kind": "setup", "label": "Virgin wick break", "tag": "E", "text": "Wait for a strong candle to close through a virgin wick; the level becomes a point of interest in the candle's direction.", "quote": "we want to break virgin wick levels and then once they become broken they become bullish pewise if the chad candle is bullish.", "t": "00:00:46"},
+        {"kind": "filter", "label": "Strong close", "tag": "E", "text": "The candle must be strong with a big close, not weak (no objective measure given).", "quote": "we want the Chad candle to be pretty strong like this one here in this example.", "t": "00:00:46"},
+        {"kind": "entry", "label": "1m IFVG", "tag": "E", "text": "In the next hour on the 1-minute chart, wait for price to trade through the POI and form an inverse fair value gap, then place a limit at the IFVG confirmation level.", "quote": "look for price to trade below the POI, and then form an inverse fair value gap. Once the IFVG is confirmed, you set a limit order at the IFG confirmation level.", "t": "00:01:32"},
+        {"kind": "stop", "label": "Below IFVG", "tag": "E", "text": "Stop just below the IFVG or the entry candle.", "quote": "you target the highs stop loss just below the IFG or the entry candle.", "t": "00:01:32"},
+        {"kind": "target", "label": "Highs, cap 2R", "tag": "E", "text": "Target the highs, always capped at 2R.", "quote": "targeting these highs or these highs. But of course, we always cap it at 2.", "t": "00:12:11"},
+        {"kind": "filter", "label": "Late entry", "tag": "E", "text": "No entries in the last 10 minutes of the POI hour.", "quote": "we no longer consider entries in the last 10 minutes of a POI because it's just lower probability.", "t": "00:13:35"},
+        {"kind": "filter", "label": "Discretion", "tag": "E", "text": "Whether the Chad candle is valid takes discretion the speaker cannot mechanise.", "quote": "it does take a bit of discretion and subjectivity to see if the Chad candle is actually a valid Chad candle.", "t": "00:06:36"}
+      ],
+      "gaps": [
+        "Definition of a virgin wick (how far back, untouched by which candles)",
+        "How strong a Chad candle must be (size of body and size of close past the wick); the speaker says it is subjective",
+        "IFVG formula and settings (own indicator; only minimum size 0.1 mentioned)",
+        "Whether the limit sits at the IFVG edge or the close that confirms it; IFVG confirmed on either side of the POI",
+        "Exact stop buffer and the draw-on-liquidity target choice before the 2R cap",
+        "Sessions and trade count rules"
+      ],
+      "similar_existing": ["DT-08", "BG-01"], "similar_note": "Related to the inverse FVG models but the trigger is the virgin wick point of interest; not the same rules."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{"video":"HtjHo8W1i0Q","channel":"tomtrades","title":"How I trade London Session (84% WR Strategy)","language":"en",
+"verdict":"ambiguous",
+"why":"A three-step method (direction, area of interest, entry model) with the entry at the third hour of London, but areas of interest are drawn by eye, the structure-shift entry is shown only on charts, the stop is 'below the previous 15-minute candle' or above a high, and the target is 'around the area of interest'; DXY is also used as confirmation.",
+"gave":"London third hour (new 4h candle) pullback trade: Asia-range side, area of interest, market structure shift entry, stop beyond the 15-minute candle, target the area of interest, about 1.5R average",
+"strategies":[{"name":"London third hour: Asia range half sets the side, area of interest, structure shift entry, stop past the 15m candle","category":"intraday","timeframes":["4h","1h","15m","5m"],
+"indicators":[],
+"summary":"At the new 4-hour candle (third hour of London) look at where price sits in the Asia range: top half sells, bottom half buys. Pick an area of interest where price reacted before and enter on a structure shift (break a low then a high) with higher timeframes aligned.",
+"long_entry":"Break a low then a high at an area of interest in the lower half of the Asia range, higher timeframe candles bullish","short_entry":"Mirror in the upper half","confirmation":"Aligned 4h, 1h, 15m, 5m closes; DXY shift used as extra confirmation",
+"stop":"Below the previous 15-minute candle (buy); above that high (sell)","target":"Around the area of interest or the Asia range low","rr":"1.5 risk to reward on average","trailing":"not stated","breakeven":"not stated","sizing":"not stated","session":"Third hour of London, new 4-hour candle open","market_conditions":"Pullback trader","avoid":"not stated","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated","claims":"84% win rate, 1.5 RR average",
+"rules":[
+{"kind":"filter","label":"Asia range half","tag":"E","text":"Near the top half of the Asia range look for sells, bottom half for buys","quote":"if you're kind of near the bottom half of that range I tend to look for buyers with in the upper half I tend to look for sells","t":"00:01:25"},
+{"kind":"entry","label":"Structure shift","tag":"E","text":"Entry model is a break of a low then a break of a high","quote":"my favorite entry model is just a simple um shift in Market structure where you break a low then break a high","t":"00:07:07"},
+{"kind":"stop","label":"15m candle","tag":"E","text":"Stop below the previous 15-minute candle for the buy","quote":"I'll just place it below that previous 15-minute candle","t":"00:07:51"},
+{"kind":"session","label":"Third hour","tag":"E","text":"Trade the new 4-hour candle open at the third hour of London","quote":"trading around that new 4-Hour candle open at that third hour using that simple threep approach","t":"00:11:22"}],
+"gaps":["Area of interest is drawn by eye","Target is only 'around the area of interest'","Structure shift lookback not defined","Exact clock time of the third hour not stated","DXY confirmation needs a second market"],
+"similar_existing":["PT-03"],"similar_note":"Asia-range London idea but different trigger"}]}

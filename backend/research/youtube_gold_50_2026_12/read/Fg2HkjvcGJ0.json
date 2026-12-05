@@ -1,0 +1,164 @@
+{
+ "video": "Fg2HkjvcGJ0",
+ "channel": "Trading with FYERS",
+ "title": "Gold Trading After Work: Entry, Stop-Loss & Target Explained",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on Indian (MCX) gold priced in rupees (about 14,000 in the example): daily trend, 15 or 30 minute entry (the speaker picks one beforehand and does not say which), exit by 11 PM. Levels are the previous day high/low plus 'important swing' zones, and the stop buffer is not a number.",
+ "gave": "a reversal at the previous day's high or low in the daily trend: RSI divergence plus an engulfing candle closed back through the level, stop beyond the setup extreme, 2R, skip if resistance is nearer, out at 11 PM",
+ "strategies": [
+  {
+   "long_entry": "Daily uptrend; price breaks the previous day's low and the candle closes back above it with bullish RSI divergence and a bullish engulfing; enter on the next candle.",
+   "short_entry": "Mirror: daily downtrend, rally to resistance making a new high with lower RSI high, bearish engulfing, close back below.",
+   "confirmation": "RSI divergence and engulfing must both be present; if the signal appears later on the chart, do not enter the old candle.",
+   "stop": "Below the reversal setup's low with a buffer (buffer size not stated); the setup must fail there.",
+   "target": "2R (twice the risk); skipped if the next resistance is closer than the 2R target",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "One lot to start",
+   "session": "Exit at 11 PM if neither stop nor target; no overnight positions",
+   "market_conditions": "not stated",
+   "avoid": "Skip the trade when divergence and engulfing exist but the next resistance leaves less than 2R; skip when daily trend disagrees",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold daily-trend reversal: price reacts at the previous day's low (high), RSI divergence plus an engulfing close back through it (15 or 30 min), stop past the setup, 2R, out 11 PM",
+   "category": "intraday",
+   "timeframes": [
+    "1d",
+    "30m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "222 (200 is common; he prefers 222)"
+    },
+    {
+     "name": "RSI momentum divergence",
+     "settings": "period not stated"
+    }
+   ],
+   "summary": "Bias is the daily trend (last closed daily candle above the 222 EMA with higher highs and lows favours buys; below with lower highs and lows favours sells). On the 15 or 30 minute chart, wait for price to reach the previous day's high/low, an RSI divergence, and an engulfing candle that closes back beyond the level; enter at the next candle if the stop and 2R target fit.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Daily trend",
+     "tag": "E",
+     "text": "Buys favoured when the last closed daily candle is above the EMA and structure makes higher highs and higher lows.",
+     "quote": "ho aur strakchar haayar haaeej haayar los kaa ho to baay saaid prepharens rahegee",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA",
+     "tag": "E",
+     "text": "He uses a 222 EMA rather than the common 200.",
+     "quote": "200 eeemae jyaadaa koman hai.",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "setup",
+     "label": "Levels",
+     "tag": "E",
+     "text": "Mark the previous day's high and low and watch price's response.",
+     "quote": "ab preeviyas de kaa haaee aur lo maark karate hain.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Entry TF",
+     "tag": "E",
+     "text": "Entry on 15 or 30 minutes; decide first and do not switch.",
+     "quote": "entree ke lie main 15 yaa 30 minats yooz karataa hoon.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "entry",
+     "label": "Divergence",
+     "tag": "E",
+     "text": "Need bullish RSI divergence (new low in price, higher low in the oscillator).",
+     "quote": "lekin unheen praais svings ke karesponding moovament los dekhie. doosaraa lo pahale se oopar hai. yah bulish daayavarjens hai.",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "Confirmation is a bullish engulfing whose body covers the previous bearish body, judged at the candle close.",
+     "quote": "main kaindal ke kloj kaa vet karataa hoon",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "entry",
+     "label": "Close back",
+     "tag": "E",
+     "text": "After the previous day's low breaks, the confirming close must be back above that level.",
+     "quote": "preeviyas de lo brek huaa to kanpharmeshan kloj us leval ke vaapas oopar bhee honee chaahie.",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "entry",
+     "label": "Next candle",
+     "tag": "E",
+     "text": "Enter on the next candle, not the signal candle.",
+     "quote": "ab main nekst kaindal par entree ivailyooet karoongaa.",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the reversal setup's low with a buffer.",
+     "quote": "stop los rivarsal setaap ke loest ke neeche baphar ke saath.",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "target",
+     "label": "2R",
+     "tag": "E",
+     "text": "Target is twice the risk.",
+     "quote": "is varjan men taaraget 2 aar hai.",
+     "t": "00:03:31"
+    },
+    {
+     "kind": "filter",
+     "label": "Skip",
+     "tag": "E",
+     "text": "Skip if the next resistance is closer than the 2R target.",
+     "quote": "main 440 points taaraget phors naheen karoongaa.",
+     "t": "00:03:31"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "Sells are the reverse of the same process.",
+     "quote": "sel men isee proses kaa ultaa dekhataa hoon.",
+     "t": "00:04:12"
+    },
+    {
+     "kind": "exit",
+     "label": "Time exit",
+     "tag": "E",
+     "text": "Exit by 11 PM if neither stop nor target hit; no overnight positions.",
+     "quote": "stop los yaa taaraget naheen aayaa to 11 PM tak egjit.",
+     "t": "00:04:52"
+    }
+   ],
+   "gaps": [
+    "15 or 30 minute chart not decided (said to be chosen first, not given a default)",
+    "which swing high/low zones besides the previous day's high/low count",
+    "RSI period and divergence swing-lookback not stated",
+    "buffer size on the stop",
+    "the sample numbers (entry 14120, setup 14840) are garbled in the captions",
+    "time zone of 11 PM (MCX gold hours) not named",
+    "what happens if a retest candle is missed"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match; partly like TC-11 (RSI divergence, close beyond) and TC-10, which differ in level and exit."
+  }
+ ]
+}

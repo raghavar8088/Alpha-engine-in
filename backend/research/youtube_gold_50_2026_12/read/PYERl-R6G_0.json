@@ -1,0 +1,57 @@
+{
+  "video": "PYERl-R6G_0", "channel": "CoinSwitch  and Nifty Technicals by AK", "title": "Trade Gold Like a Pro with This Simple Strategy", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Entry is a close back across the EMA 10 with the Stochastic RSI turning, then a retest and break of that candle's high; but the stop is offered as the candle low or the swing low (swing low preferred) and the target as 1:1.5, 1:2 or 1:2.5 with a trail, none fixed as a default.",
+  "gave": "A 1- or 5-minute gold reversal scalp using EMA 10 and Stochastic RSI (10): close back across the EMA, StochRSI turning, retest, stop at candle or swing extreme, 1:1.5 to 1:2.5",
+  "strategies": [
+    {
+      "name": "1/5-minute EMA 10 reclaim with Stochastic RSI (10) turning and a retest, stop candle/swing low, 1:2 (options 1:1.5-1:2.5)",
+      "category": "scalping",
+      "timeframes": ["1m", "5m"],
+      "indicators": [{"name": "EMA", "settings": "10, close"}, {"name": "Stochastic RSI", "settings": "RSI length 10, stochastic length 10, smooth K 3, D 3"}],
+      "summary": "After a fall, a green candle closes above the EMA 10 while the Stochastic RSI turns up; wait for a small retest and enter when price moves up out of it (above the candle's high). Sells mirror it. Stop at the candle or swing extreme, 1:1.5 to 1:2.5 targets with partial booking.",
+      "long_entry": "Price falling, then a green candle closes above the EMA 10 with the Stochastic RSI turning up; after a small retracement (retest) price breaks above that candle's high - buy.",
+      "short_entry": "Price above the EMA 10, a candle closes below the EMA 10, Stochastic RSI turning down, retest, then sell on the break; stop at that candle's high.",
+      "confirmation": "Retest: price pulls back a little and tries to go up again; entries without a retest are skipped by the speaker's recommendation.",
+      "stop": "Either the low of the candle or the swing low (swing low preferred); for sells the high of the candle.",
+      "target": "1:2 in the buy example; 1:1.5 or 1:2 on sells; 1:2.5 also mentioned.",
+      "rr": "1:1.5, 1:2 or 1:2.5",
+      "trailing": "After 1:2 book partial profit and trail.",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Suggested: early morning Indian time 6:00-9:00/10:00, or after 3:00 pm to midnight.",
+      "market_conditions": "Check the 15-minute chart: trade only buys when it is bullish, only sells when bearish.",
+      "avoid": "Entries without a retest; candles where the Stochastic RSI is not in favour.",
+      "reentry": "not stated",
+      "max_trades": "About one trade an hour.",
+      "risk_rules": "Small positions.",
+      "claims": "Examples of $2 to $4 moves; no win rate given.",
+      "rules": [
+        {"kind": "setup", "label": "Settings", "tag": "E", "text": "Stochastic RSI length 10 (RSI length 10, stochastic length 10, smoothing 3 and 3) and EMA 10.", "quote": "aaraesaaaee kee lenth bhee 10 hai aur stocstik kee lenth bhee 10 hai. smooth ke aur dee ye three hee rahegaa.", "t": "00:02:13"},
+        {"kind": "timeframe", "label": "1 or 5 minute", "tag": "E", "text": "Use the 1-minute chart, the 5-minute chart is also usable.", "quote": "taaim phrem jo ham yahaan par yooj kar rahe hain, vah 1 minat kar rahe hain aur 5 minats kaa bhee taaim phrem", "t": "00:01:28"},
+        {"kind": "setup", "label": "EMA reclaim", "tag": "E", "text": "After price falls, a green candle closes above the EMA 10.", "quote": "aur neeche jaate-jaate praais koee aisee green kaindal banaa rahaa hai jo 10 eeemae ke oopar kloj kar rahee hai", "t": "00:02:13"},
+        {"kind": "filter", "label": "StochRSI turning", "tag": "E", "text": "The Stochastic RSI should be turning up (trending in favour) after that close.", "quote": "aap neeche dekhen stocstik kuchh is tarah se oopar kee taraph ho pairelal aur trending yaanee yah hamaaraa signal hai", "t": "00:02:53"},
+        {"kind": "entry", "label": "Retest", "tag": "E", "text": "If price retests (a small move down, then tries to go up) buy there.", "quote": "agar aap ek ritest dekhen ki praais thoraa saa moov kar rahaa hai aur usake baad oopar jaane kee koshish kar rahaa hai to aap vahaan par baaing kar sakate hain", "t": "00:02:53"},
+        {"kind": "entry", "label": "Break of candle high", "tag": "E", "text": "On a large trigger candle wait for the retracement and enter when price breaks above that candle's high.", "quote": "ritresament ke baad is kaindal ke haaee ke oopar nikal jaae. entree kar lo.", "t": "00:05:38"},
+        {"kind": "stop", "label": "Candle or swing low", "tag": "E", "text": "Stop at the candle's low or at the swing low; the swing low is the better one.", "quote": "stop los isee yaa to kaindal ke lo kaa aap lagaa lenge yaa phir is sving lo kaa stop los lagaa lenge", "t": "00:02:53"},
+        {"kind": "stop", "label": "Swing low preferred", "tag": "E", "text": "Swing low stop is preferred.", "quote": "is sving lo kaa stop los lagaanaa jyaadaa betar hai", "t": "00:02:53"},
+        {"kind": "target", "label": "1:2 and trail", "tag": "E", "text": "1:2 ratio in the buy example; book partial profit and trail for more.", "quote": "1:2 kaa reshiyo yahaan par aapako mil rahaa hai. paarshiyal buk karake aap trel bhee kar sakate hain", "t": "00:04:15"},
+        {"kind": "entry", "label": "Sell mirror", "tag": "E", "text": "Sell when a candle closes below the EMA 10 after trading above it, StochRSI turning down, then a retest.", "quote": "10 eeemae ke neeche kloj karatee hai. is 10 eeemae ke neeche agar aapako klojing mil jaatee hai.", "t": "00:07:43"},
+        {"kind": "target", "label": "Sell stop / target", "tag": "E", "text": "On sells the stop sits at that candle's high with a 1:1.5 or 1:2 target.", "quote": "isee kaindal ke haaee kaa stop los rakh sakate ho aur 1:1.5 1:2 kaa taaraget kaa aap vet kar sakate ho", "t": "00:07:43"},
+        {"kind": "filter", "label": "15-minute trend", "tag": "E", "text": "Check the 15-minute chart: take buys only when it is bullish, sells only when bearish.", "quote": "agar aisaa hai to sirph aur sirph thoree der ke lie baay saaid ke treds lo", "t": "00:09:12"},
+        {"kind": "session", "label": "Best times", "tag": "E", "text": "Early morning during the Asian session (6:00 to 9-10) or after 3 pm / evening.", "quote": "yaa to arlee morning tred karo jis taaim eshiyan seshans chal rahe hote hain", "t": "00:09:57"}
+      ],
+      "gaps": [
+        "Stop: candle low or swing low, no fixed default (swing low is 'better')",
+        "Target: 1:1.5, 1:2 or 1:2.5 with a trail, no default; 1:2 is used in the buy example",
+        "What 'Stochastic RSI turning up' means numerically (cross, level) is not stated",
+        "Retest is described loosely (small move then up); how many bars, and whether it may touch the EMA, not stated",
+        "The 15-minute trend filter: the level used ('this level') is not named",
+        "Trail method after partial booking not stated",
+        "Swing low detection not stated"
+      ],
+      "similar_existing": [],
+      "similar_note": "No existing book uses EMA 10 with a Stochastic RSI (10) reclaim and retest."
+    }
+  ]
+}

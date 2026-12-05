@@ -1,0 +1,37 @@
+{
+  "video": "9KVvwJHvcyE", "channel": "Data Trader", "title": "EASY RSI Divergence Strategy for Daytrading Forex & Stocks (High Winrate Strategy)", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (hidden RSI divergence in the 200 EMA side, then a stochastic cross), stop (nearest swing) and target (1.5 times the stop) are all spoken. Generic video (forex and stocks), found for gold; indicator settings and timeframe are not given.",
+  "gave": "200 EMA side picks the direction, RSI hidden divergence found with horizontal lines, stochastic cross confirms, swing stop, 1.5R target",
+  "strategies": [
+    {
+      "name": "RSI hidden divergence in the 200 EMA trend, stochastic cross entry, nearest swing stop, 1.5R",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "RSI", "settings": "not stated"}, {"name": "EMA", "settings": "200"}, {"name": "Stochastic", "settings": "not stated"}],
+      "summary": "Price above the 200 EMA means only bullish hidden divergences are looked for, below it only bearish ones. A hidden divergence is price holding a higher low while RSI makes a lower low (mirror for shorts). After it, the entry is the stochastic crossing in the trade direction, with the stop at the nearest swing and a 1.5R target.",
+      "long_entry": "Price above the 200 EMA, bullish hidden divergence (RSI crosses below its swing-low line while price does not), then the stochastic crosses over upwards: buy.",
+      "short_entry": "Price below the 200 EMA, bearish hidden divergence (RSI crosses above its swing-high line while price does not), then the stochastic crosses over downwards: sell.",
+      "confirmation": "Stochastic cross in the trade direction after the divergence.",
+      "stop": "Buy: below the nearest swing low. Sell: above the nearest swing high.",
+      "target": "1.5 times the stop distance",
+      "rr": "1:1.5", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Price on one side of the 200 EMA", "avoid": "Taking a position on the divergence alone, before the stochastic cross",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Called a high win rate strategy; mentions an Excel back-test sheet but gives no figures in the transcript",
+      "rules": [
+        {"kind": "filter", "label": "EMA side", "tag": "E", "text": "Only bullish hidden divergences above the 200 EMA, only bearish below it.", "quote": "if the price is above the 200 ema you only look for bullish hidden divergences and if the price is below the 200 ema you only look for bearish hidden divergences", "t": "00:03:40"},
+        {"kind": "setup", "label": "Swing lines", "tag": "E", "text": "Mark the latest RSI swing low and the same swing low on price with horizontal lines.", "quote": "identify the latest swing low then you place a horizontal line at the swing low of the rsi and the same swing low of the price", "t": "00:03:40"},
+        {"kind": "setup", "label": "Bullish hidden div", "tag": "E", "text": "RSI crosses below its line while price has not: price higher low, RSI lower low.", "quote": "you want to wait for a setup where the rsi crossed below the line but the price hasn't", "t": "00:04:21"},
+        {"kind": "setup", "label": "Bearish hidden div", "tag": "E", "text": "RSI crosses above its swing-high line while price has not.", "quote": "you wait for a setup where the rsi crosses above the line but the price hasn't", "t": "00:05:02"},
+        {"kind": "entry", "label": "Long trigger", "tag": "E", "text": "Buy when the stochastic crosses over upwards after the divergence.", "quote": "waiting for it to cross over upwards once this happens you take a buy position", "t": "00:05:44"},
+        {"kind": "entry", "label": "Short trigger", "tag": "E", "text": "Sell when the stochastic crosses over downwards after the divergence.", "quote": "waiting for the stochastics to cross over downwards once this happens you take a sell position", "t": "00:06:28"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop below the nearest swing low, target 1.5 times the stop.", "quote": "place your stop loss below the nearest swing low and set your profit target at 1.5 times your stop loss", "t": "00:06:28"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the nearest swing high, target 1.5 times the stop.", "quote": "place your stop loss above the nearest swing high and set your profit target at 1.5 times your stop loss", "t": "00:06:28"},
+        {"kind": "filter", "label": "Need confirmation", "tag": "E", "text": "A divergence alone is not an entry; the stochastic must confirm.", "quote": "you cannot simply take a position just because a divergence appears because it doesn't guarantee that the continuation pattern will form", "t": "00:05:02"}
+      ],
+      "gaps": ["Timeframe not stated", "RSI period not stated", "Stochastic settings and what 'cross over' means (%K over %D, or out of a zone) not stated", "How far back the 'latest' swing is and how a swing is defined not stated", "Whether a stochastic cross must happen within some bars of the divergence not stated", "Line chart is used to read price; which price (close) assumed", "Breakeven, trailing, sizing, session not stated"],
+      "similar_existing": ["PT-02", "DT-03"], "similar_note": "PT-02 uses regular RSI divergence plus an engulfing; DT-03 uses stochastic oversold, RSI 50 and MACD. This one is hidden divergence plus stochastic cross in the EMA 200 trend."
+    }
+  ]
+}

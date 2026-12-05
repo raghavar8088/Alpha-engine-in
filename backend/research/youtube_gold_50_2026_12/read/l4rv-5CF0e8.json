@@ -1,0 +1,150 @@
+{
+ "video": "l4rv-5CF0e8",
+ "channel": "Pipnotion | Forex & Trading",
+ "title": "62.5% Win Rate on Gold? Heikin Ashi + EMA Backtest",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Demonstrated on gold (XAU/USD) only. Stated timeframes: 4-hour chart for the trend, 1-hour chart for entries (not claimed to work on any timeframe). No trading-hours window stated; one example trade is held over a weekend.",
+ "gave": "A 4-hour EMA 20/50 trend filter with a 1-hour Heikin Ashi pullback entry, stop beyond the pullback extreme and a 1:2 target",
+ "strategies": [
+  {
+   "long_entry": "4h and 1h EMA 20 above EMA 50 (4h both sloping up with a clear gap); 1h price pulls back into the area between the EMAs; buy at the close of a green Heikin Ashi candle",
+   "short_entry": "Reverse: EMA 20 below EMA 50 on both timeframes, pullback into the EMA zone, sell at the close of a red Heikin Ashi candle",
+   "confirmation": "Heikin Ashi candle of the trade colour, ideally with no lower wick (upper wick for sells); wait for it to close",
+   "stop": "Slightly below the lowest point of the pullback (buy) / slightly above the highest point (sell)",
+   "target": "Twice the entry-to-stop distance",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Skip when the 4-hour EMAs are sideways or sitting close together",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Creator reports 8 trades Jan 2 to Nov 11 2026 on a Heikin Ashi chart, 5 wins (62.5%), net about 698 dollars, about +7R; says luck cannot be ruled out and Heikin Ashi tests are unrealistic",
+   "name": "Gold 4-hour EMA 20/50 trend, 1-hour pullback into the EMAs, first Heikin Ashi candle of the trend colour at its close, stop past the pullback, 1:2",
+   "category": "intraday",
+   "timeframes": [
+    "4h",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "20 and 50 on both 4h and 1h"
+    },
+    {
+     "name": "Heikin Ashi",
+     "settings": "1h candles"
+    }
+   ],
+   "summary": "Buy only when the 4-hour and 1-hour EMA 20 are above EMA 50 and sloping up. When 1-hour price pulls back into the band between the two EMAs, buy at the close of the next green Heikin Ashi candle (ideally with no lower wick). Stop slightly below the pullback low, target twice the stop distance. Sells mirror this.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "4h trend",
+     "tag": "E",
+     "text": "On the 4-hour chart buy only when EMA 20 is above EMA 50, both pointing up with a clear gap",
+     "quote": "For a potential buy opportunity, EMA 20 must be above EMA 50. Both lines should also be pointing upward, with a clear gap between them.",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "filter",
+     "label": "No trend",
+     "tag": "E",
+     "text": "Skip when the 4-hour EMAs are sideways or close together",
+     "quote": "But what happens when the two EMAs are moving sideways or sitting very close together? That's a sign that the market direction isn't clear enough.",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "filter",
+     "label": "1h align",
+     "tag": "E",
+     "text": "On the 1-hour chart EMA 20 must also be above EMA 50",
+     "quote": "The EMA alignment must match the higher timeframe. For a buy, we need three conditions. First, EMA 20 must be above EMA 50 on both charts.",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "Price pulls back into the area between the two EMAs on the 1-hour chart",
+     "quote": "Second, price must pull back into the area between the two EMAs.",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "entry",
+     "label": "HA candle",
+     "tag": "E",
+     "text": "Wait for a green Heikin Ashi candle (red for sells) after the pullback",
+     "quote": "And third, we wait for a green Heikin Ashi candle to appear.",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "entry",
+     "label": "At close",
+     "tag": "E",
+     "text": "Enter only after the Heikin Ashi candle has closed",
+     "quote": "Wait until the candle actually closes. Only then do we open a buy position.",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "No wick",
+     "tag": "E",
+     "text": "Ideally the candle has no lower wick (optional)",
+     "quote": "Ideally, this candle should have no lower wick.",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell side",
+     "tag": "E",
+     "text": "Sells are the reverse of buys on both timeframes",
+     "quote": "For a sell, the rules are reversed.",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "stop",
+     "label": "Pullback stop",
+     "tag": "E",
+     "text": "Buy stop slightly below the pullback low; sell stop slightly above the pullback high",
+     "quote": "For a buy position, place the stop loss slightly below the lowest point of the pullback.",
+     "t": "00:04:57"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Take profit at twice the entry-to-stop distance",
+     "quote": "Next, measure the distance between our entry and stop loss. Then, set the take profit at twice that distance.",
+     "t": "00:05:39"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Gold 1h",
+     "tag": "E",
+     "text": "Tested on XAU/USD 1-hour with Heikin Ashi, EMA 20 and EMA 50",
+     "quote": "We'll use XAU/USD, or gold, on the 1-hour timeframe.",
+     "t": "00:06:19"
+    }
+   ],
+   "gaps": [
+    "How far 'slightly' beyond the pullback extreme the stop sits",
+    "Exact definition of 'pullback into the area between the EMAs' (touch, close inside, or full entry) and whether only the first such candle counts",
+    "How many bars the pullback may last, and whether the Heikin Ashi lower-wick condition is required or optional",
+    "Slope test for the 4-hour EMAs (how steep, how big a 'clear gap')",
+    "Whether the 1-hour EMAs must also slope",
+    "Pullback extreme measured on Heikin Ashi or normal candles",
+    "No session window and no weekend rule (a trade was held across a weekend)"
+   ],
+   "similar_existing": [
+    "XI-01",
+    "TDN-01"
+   ],
+   "similar_note": "XI-01 is also a Heikin Ashi pullback to an EMA on 15 minutes with the EMA 50 sloping; TDN-01 is EMA 10/30 with Heikin Ashi on 1 hour. This one differs by the 4-hour/1-hour EMA 20/50 pair, the pullback into the band and the 1:2 target."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "video": "d1kWchO5IBY",
+ "channel": "DAN FX",
+ "title": "My 15 Minute High Win Rate GOLD Scalping Strategy - 70% Win Rate",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD) charts, title says 15 minute but the speaker never states the chart timeframe in the talk; trades the start of the New York session (Asian and New York named the best times; clock times given only in West African time). The M/W formation is a judgement shown by drawings, the stop is only 'above/below' with no anchor, and the target is offered as 1:1, 1:1.5 or 1:2 with no default.",
+ "gave": "a New York open M/W formation at the London high, low or middle with a stop above/below and a 1:1 to 1:2 target",
+ "strategies": [
+  {
+   "long_entry": "W formation at the London low, below it, or at the London middle, buy the second leg",
+   "short_entry": "M formation at the London high, above it, or at the London middle, sell the second leg",
+   "confirmation": "not stated",
+   "stop": "above (sells) / below (buys) the formation; the distance is not stated; a tighter stop gives a larger ratio",
+   "target": "1:1, 1:1.5 or 1:2 maximum",
+   "rr": "1:1 to 1:2, no default",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "New York session open (London high/low taken from the finished London session)",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "80% win rate on 10 trades; says 60-85% in backtests",
+   "name": "Gold 15-minute New York open: M/W double formation at the London high/low, above it, or at its middle; stop beyond, 1:1 to 1:2",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Session boxes (Asia/London/New York) with session highs and lows",
+     "settings": "not stated"
+    }
+   ],
+   "summary": "After the London session ends, mark its high, low and middle. At the New York open look for an M (sell) or W (buy) formation at the London high or low, beyond it, or at the middle of the London range, and trade the second leg.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "London range",
+     "tag": "E",
+     "text": "Use the finished London session high, low and middle as the reference range.",
+     "quote": "we're going to be looking for the London session to conf to finish and then we're going to look for the start of the New York session",
+     "t": "00:04:20"
+    },
+    {
+     "kind": "entry",
+     "label": "M at high",
+     "tag": "E",
+     "text": "Sell on an M formation at the London high.",
+     "quote": "if we're looking for sells, we're going to be looking for an M formation at this high here",
+     "t": "00:05:42"
+    },
+    {
+     "kind": "entry",
+     "label": "W at low",
+     "tag": "E",
+     "text": "Buy on a W formation at the London low.",
+     "quote": "If we're looking for buys, we're going to be looking for a W formation at this low here",
+     "t": "00:05:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Second leg",
+     "tag": "E",
+     "text": "Enter on the second leg of the formation.",
+     "quote": "going to be looking to buy this on the second leg here. Stop loss goes below",
+     "t": "00:08:33"
+    },
+    {
+     "kind": "entry",
+     "label": "Middle",
+     "tag": "E",
+     "text": "Third variation: the formation at the middle of the London range.",
+     "quote": "we're going to be looking at the middle of this London range of this London session",
+     "t": "00:08:33"
+    },
+    {
+     "kind": "target",
+     "label": "Ratio",
+     "tag": "E",
+     "text": "Target 1:1, 1:1.5 or 1:2 at most.",
+     "quote": "You're meant to go with a 1 to one or 1 to 1.5 or a 1 to2 max",
+     "t": "00:06:26"
+    },
+    {
+     "kind": "session",
+     "label": "NY open",
+     "tag": "E",
+     "text": "Trade at the start of the New York session.",
+     "quote": "What exactly are we looking for at the start of New York session?",
+     "t": "00:05:42"
+    }
+   ],
+   "gaps": [
+    "How an M / W is defined (swing sizes, bars) is shown only by drawings",
+    "Stop distance is only 'above' or 'below' the formation, no buffer or anchor",
+    "No default target among 1:1, 1:1.5, 1:2",
+    "Session clock times are given only in West African time and loosely (New York about 8:00 am Eastern)",
+    "Whether the New York open is a fixed window is not stated",
+    "Timeframe of the chart is not spoken (title says 15 minute)"
+   ],
+   "similar_existing": [
+    "XM-03",
+    "BG-08"
+   ],
+   "similar_note": "Related to session-box fake-outs (XM-03) but uses M/W formations at the London range; no existing book matches",
+   "verdict": "ambiguous"
+  }
+ ]
+}

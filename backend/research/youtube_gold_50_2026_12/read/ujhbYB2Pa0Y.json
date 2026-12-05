@@ -1,0 +1,39 @@
+{
+  "video": "ujhbYB2Pa0Y", "channel": "Lexi Simister", "title": "1 Minute Scalping： EMA & CCI Divergence Trading Strategy For Forex, Gold, And Crypto Markets", "language": "en",
+  "verdict": "complete",
+  "why": "Demonstrated on gold (XAUUSD), 1-minute chart; the speaker adds it is also applicable for daily or swing trading and on forex or crypto (any-timeframe claim is loose). No trading-hours window stated. Entry (CCI divergence then the EMA 5/8 cross over 13 and a bullish candle), stop (recent swing) and exit (1:2) are spoken; the divergence is a judgement drawn with trend lines (gap).",
+  "gave": "a 1-minute scalp: CCI (default) divergence, then the EMA 5 and 8 cross the 13 in order, a bullish (bearish) candle, entry at its close, stop at the last swing, 1:2",
+  "strategies": [
+    {
+      "name": "Gold 1-minute CCI divergence then EMA 5/8 cross of EMA 13 and a candle in the direction, stop at the last swing, 1:2",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "EMA", "settings": "5, 8 and 13 (order 5 top, 8 middle, 13 bottom for buys)"}, {"name": "CCI", "settings": "default (20), used for divergence"}],
+      "summary": "Spot a regular divergence between price and CCI, then wait for the EMA 5 and 8 to cross the EMA 13 in the divergence direction with the lines properly stacked, and a candle of that colour. Enter after that candle completes, stop at the latest swing, target 1:2.",
+      "long_entry": "price makes a lower low while CCI makes a higher low (bullish divergence); then EMA 5 and EMA 8 cross above EMA 13 (5 on top, 8 middle, 13 bottom); the candle is bullish; buy after it completes",
+      "short_entry": "price makes a higher high while CCI makes a lower high (bearish divergence); EMA 5 and 8 cross below EMA 13; bearish candle; sell after it completes",
+      "confirmation": "draw a trend line on price and on CCI to confirm the divergence",
+      "stop": "most recent swing low (high for shorts)",
+      "target": "1:2 risk to reward (the sell text is cut off: 'ratio of 1')",
+      "rr": "1:2", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "a strong trend that makes a new low/high before the divergence", "avoid": "not stated", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "keep money management; retest first",
+      "claims": "called highly effective and profitable, no numbers",
+      "rules": [
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Applied to gold on the 1-minute timeframe.", "quote": "we will apply this trading strategy to the gold pair or X USD with a 1 minute time frame", "t": "00:05:07"},
+        {"kind": "setup", "label": "EMAs", "tag": "E", "text": "Use EMA 5, 8 and 13.", "quote": "change the short length to five the intermediate length to 8 and the long length to 13", "t": "00:00:42"},
+        {"kind": "setup", "label": "Bull diverge", "tag": "E", "text": "Bullish divergence: price lower low, CCI higher low.", "quote": "bullish Divergence occurs when the price forms a new lower low but the indicator forms a new higher low", "t": "00:03:34"},
+        {"kind": "setup", "label": "Bear diverge", "tag": "E", "text": "Bearish divergence: price higher high, CCI lower high.", "quote": "bearish Divergence occurs when the price forms a new higher high but the indicator forms a new lower high", "t": "00:04:20"},
+        {"kind": "entry", "label": "Long cross", "tag": "E", "text": "After the bullish divergence wait for EMA 5 and 8 to cross above EMA 13.", "quote": "once bullish Divergence is confirmed wait for the five period exponential moving average EMA and 8 period EMA to cross above the 13 period EMA", "t": "00:05:48"},
+        {"kind": "filter", "label": "EMA order", "tag": "E", "text": "Stack order for buys: 5 on top, 8 in the middle, 13 at the bottom.", "quote": "EMA 5 at the top EMA 8 in the middle and EMA 13 at the bottom", "t": "00:01:26"},
+        {"kind": "entry", "label": "Candle close", "tag": "E", "text": "With a bullish candle formed, enter after it completes.", "quote": "after all conditions are met enter a bu position after the completion of the bullish Candlestick", "t": "00:05:48"},
+        {"kind": "entry", "label": "Short cross", "tag": "E", "text": "After bearish divergence wait for EMA 5 and 8 to cross below the 13.", "quote": "wait for the five period exponential moving average or EMA and 8 period EMA to cross below the 13 period EMA", "t": "00:07:11"},
+        {"kind": "stop", "label": "Swing stop long", "tag": "E", "text": "Long stop at the most recent swing low.", "quote": "most recent swing low seven use a Target take profit based on a risk and reward ratio of one", "t": "00:06:31"},
+        {"kind": "stop", "label": "Swing stop short", "tag": "E", "text": "Short stop at the most recent swing high.", "quote": "place a stop loss at the most recent swing High seven use a", "t": "00:07:11"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Take profit at a 1:2 risk to reward ratio.", "quote": "use a Target take profit based on a risk and reward ratio of one", "t": "00:06:31"}
+      ],
+      "gaps": ["How many bars after the divergence the EMA cross may come", "Divergence swing definition and lookback (trend lines drawn by eye)", "CCI period is 'default' (20 implied, not spoken)", "Entry at the close of the bullish candle or next open", "Sell target text is cut ('ratio of 1'), assumed the same 1:2 as the buy", "Whether the cross must be fresh within the candle", "Hours not stated"],
+      "similar_existing": [], "similar_note": "No gold book pairs CCI divergence with an EMA 5/8/13 cross; XI-03 uses CCI and an EMA cross without divergence, and XI-11 is RSI divergence on 1 hour.",
+      "verdict": "complete"
+    }
+  ]
+}

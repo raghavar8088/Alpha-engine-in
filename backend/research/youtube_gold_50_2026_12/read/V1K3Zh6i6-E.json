@@ -1,0 +1,93 @@
+{
+ "video": "V1K3Zh6i6-E",
+ "channel": "DeepakWadhwa.Official",
+ "title": "Gold, Silver & Bitcoin: Does This EMA Strategy Actually Work? Proof with Full Backtest Results!",
+ "language": "hi",
+ "verdict": "incomplete",
+ "why": "Demonstrated on Bitcoin and Ethereum (CoinDCX futures chart) on the daily time frame, with one gold example on CoinDCX's tokenised gold coin whose time frame is not stated; no trading hours stated. A 9/20 EMA crossover is held until the next cross; no stop is ever stated, and the exit is only implied.",
+ "gave": "a daily EMA 9/20 crossover system (buy a cross, hold until the opposite cross) shown on BTC, ETH and a gold token, with no stop and loose colour wording",
+ "strategies": [
+  {
+   "long_entry": "On the EMA crossover (as spoken: when the red line comes above the green line, buy).",
+   "short_entry": "Sell on the opposite crossover (shown with sells on gold and ETH).",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "Hold until the opposite crossover marker.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Examples of 5000 to 12000 dollar BTC moves, 750 dollars on ETH (claims)",
+   "name": "Daily EMA 9/20 crossover: trade each cross, hold until the opposite cross, no stop stated",
+   "category": "swing",
+   "timeframes": [
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "EMA crossover",
+     "settings": "9 and 20 (default 9/26 changed to 9/20)"
+    }
+   ],
+   "summary": "Add the EMA cross indicator on CoinDCX, set it to 9 and 20, and trade the crossovers on the daily chart; he says to stay in the long trades until the cross marker for the opposite side appears. Losses are accepted as small and no stop is described.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Indicator",
+     "tag": "I",
+     "text": "EMA crossover indicator changed from 9/26 to 9/20.",
+     "quote": "926 isakaa dipholt hai doston. isako 920 kar leejie.",
+     "t": "00:08:30"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Daily",
+     "tag": "E",
+     "text": "Chart shown is the daily time frame.",
+     "quote": "ab doston yah delee taaim phrem kaa chaart hai. aap log dekh sakate hain yahaan pe kyaa ho rahaa hai",
+     "t": "00:07:43"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy on cross",
+     "tag": "E",
+     "text": "Buy when the cross puts the red line above the green line (colour wording as spoken; direction unclear).",
+     "quote": "jaise hee ye haree laain ke oopar laal laain aa jaae, aapako baay karanaa hai",
+     "t": "00:09:51"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell on cross",
+     "tag": "I",
+     "text": "Opposite cross is a sell (gold and ETH examples).",
+     "quote": "yahaan se hamane sel kiyaa to doston yahaan tak aa gae ham $400",
+     "t": "00:13:18"
+    },
+    {
+     "kind": "exit",
+     "label": "Hold to opposite",
+     "tag": "I",
+     "text": "Stay in the trade until the opposite cross marker appears.",
+     "quote": "jab tak yah nikaale naheen doston, nikaliegaa mat. dekhie kitane",
+     "t": "00:09:51"
+    }
+   ],
+   "gaps": [
+    "no stop loss at all",
+    "exit is only implied (stay until the cross marker); never stated as a rule",
+    "colour wording: red above green is a buy, but the speaker earlier says 'first it is green and red', so cross direction is unclear",
+    "EMA 9/20 stated only as a setting change, price source not stated",
+    "gold example time frame and hours not stated",
+    "no sizing, no re-entry rule"
+   ],
+   "similar_existing": [],
+   "similar_note": "Not coded; a 9/20 EMA cross appears in XI-05 (15-minute 9/30) and TD-01 (9/20 at a level) but both add other rules."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "video": "r4jFwxqAKrA", "channel": "Dhan ⚡", "title": "The Ultimate Bollinger Bands Scalping Trading Strategy for Sensex", "language": "hi",
+  "verdict": "complete",
+  "why": "Rule-based 1-minute mean reversion with Bollinger (30) and RSI: close beyond the band, a reversal bar closing at least 60% into the previous bar, RSI crossing back through 25 (75/80); stop 2 ATR, target 4 ATR (1:2), 3 trades a day. Taught on Sensex with Indian session hours, so only the price rules transfer to gold; the clock window must be re-chosen.",
+  "gave": "1-minute Bollinger (30) + RSI (14, 80/25) mean reversion with a bullish engulfing or 60% reversal bar, ATR stop and 1:2 target, max 3 trades, 10:15-14:00 IST",
+  "strategies": [
+    {
+      "name": "1m Bollinger (30, 2) close beyond the band + engulfing/60% reversal bar + RSI (14) back through 25 / 80, stop 2 ATR, 4 ATR target, 3 trades a day",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "Bollinger Bands", "settings": "length 30, standard deviation 2 (stated as 'multiplier' two)"}, {"name": "RSI", "settings": "14, upper 80, lower 25"}, {"name": "ATR", "settings": "14 default"}],
+      "summary": "Mean reversion on a sideways day: after price closes beyond a Bollinger band and an engulfing or strong reversal bar forms while RSI is crossing back from its extreme, enter against the move. Stop is 2 ATR, target 4 ATR (1:2). At most three trades a day, none before 10:15 IST.",
+      "long_entry": "Price crosses and closes below the lower band, then a bullish engulfing or a bullish bar closing above 50 percent (about 60 percent) of the red bar, with RSI crossing below 25",
+      "short_entry": "Price crosses and closes above the upper band, then a bearish engulfing or a bearish bar closing below 60 percent of the green bar, with RSI crossing above 80",
+      "confirmation": "Reversal bar within 2 to 3 bars of the band close; if the bar does not come in that time skip the trade",
+      "stop": "2 ATR (14)",
+      "target": "4 ATR, which is 1:2; can be extended by judgement (1:3) or half exited at the first target",
+      "rr": "1:2", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "Smaller quantity because this fights expansion", "session": "10:15 to about 14:00 IST (Sensex); not before 10:15", "market_conditions": "Sideways / range days; he says it fails in strong trend phases", "avoid": "Before 10:15 (gap opens); late trades after 14:00; chasing losses",
+      "reentry": "not stated", "max_trades": "3 trades a day",
+      "risk_rules": "Three trades maximum; do not chase loss recovery; low quantity",
+      "claims": "Shows a backtest on Sensex spot with one lakh capital (numbers not clearly stated)",
+      "rules": [
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Use only the 1-minute chart", "quote": "5 minat, 2 minat, 3 minat naheen chalegaa. 1 minat.", "t": "00:02:12"},
+        {"kind": "setup", "label": "BB length", "tag": "E", "text": "Bollinger Bands length changed from 20 to 30, nothing else changed", "quote": "aap isako 30 kar denge. bas aapane aur koee seting naheen chheranee hai.", "t": "00:04:18"},
+        {"kind": "setup", "label": "RSI levels", "tag": "E", "text": "RSI 14 with the upper limit 80 and lower limit 25", "quote": "apar limit 80, loar limit 25.", "t": "00:04:18"},
+        {"kind": "entry", "label": "Band close", "tag": "E", "text": "Buy: price crosses and closes below the lower band", "quote": "jab bhee praais is staindard devieshan ke neeche kloj hoegee naa yahaan par jab kloj karegee to ye kandeeshan aaegee.", "t": "00:07:52"},
+        {"kind": "entry", "label": "60% bar", "tag": "E", "text": "Plus a bullish engulfing or a bullish bar that closes at least 60 percent of the red bar", "quote": "aur bulish baar shud bee 60% oph d red baar. yah bahut jarooree hai.", "t": "00:08:34"},
+        {"kind": "entry", "label": "RSI buy", "tag": "E", "text": "RSI should cross below 25 for the buy", "quote": "aaraesaaaee shud kros bilo 25 agar yah oke hai den aap baay karoge", "t": "00:09:18"},
+        {"kind": "entry", "label": "Sell mirror", "tag": "E", "text": "Sell: price closes above the upper band with a bearish engulfing or a bearish bar closing 60 percent of the green bar, and RSI crossing above 80", "quote": "vhen praais kroses end klojes abav apar malteeplaayar yaa apar staindard devieshan plas berish engalph", "t": "00:10:45"},
+        {"kind": "stop", "label": "Stop 2 ATR", "tag": "E", "text": "Stop is 2 ATR with the default 14 length (the transcript prints '280R')", "quote": "ye idhar aapakaa eteeaar hai lagabhag 26 kaa. to 280R kaa aapakaa stop los rahegaa.", "t": "00:20:30"},
+        {"kind": "target", "label": "Target 4 ATR", "tag": "E", "text": "Stop is 2 ATR and target 4 ATR (1:2)", "quote": "stop los hameshaa 280R kaa hotaa hai aur taaraget 480R kaa hotaa hai.", "t": "00:13:34"},
+        {"kind": "risk", "label": "3 trades", "tag": "E", "text": "At most three trades a day", "quote": "aapako yahaan par three karane hain. three treds.", "t": "00:03:37"},
+        {"kind": "session", "label": "After 10:15", "tag": "E", "text": "Trade only after 10:15 IST (Indian market)", "quote": "jab tak 10:15 ke baad hee saare kaam karane hain.", "t": "00:14:16"},
+        {"kind": "session", "label": "Cutoff", "tag": "E", "text": "Stop opening trades around 14:00 to 14:30 IST", "quote": "baje maiksimam kat oph kar deejie. usake baad tred mat liyaa.", "t": "00:21:13"}
+      ],
+      "gaps": ["Bollinger deviation multiplier is only implied as 2", "Whether the RSI cross below 25 must happen on the same bar or may precede it", "Wait window for the reversal bar is 2 to 3 bars (advice to beginners), not a firm rule", "Time window is Indian market hours (10:15-14:00 IST), no gold equivalent given", "Target can be extended by judgement; the backtest uses 1:2", "Stop reference when ATR is read (signal bar close) not stated", "Instrument is Sensex spot/options; not shown on gold"],
+      "similar_existing": ["TL-02", "RU-07"], "similar_note": "Related to TL-02 (Bollinger + RSI mean reversion) and RU-07 (RSI under 30 then a candle above the middle band); differs by the 1-minute band close + 60% bar and ATR stop / 4 ATR target"
+    }
+  ]
+}

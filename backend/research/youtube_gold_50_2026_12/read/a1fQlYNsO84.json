@@ -1,0 +1,122 @@
+{
+ "video": "a1fQlYNsO84",
+ "channel": "CoinSwitch  and Nifty Technicals by AK",
+ "title": "Catch 2-3 Points Daily with This Gold Scalping Strategy",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Entry (a rejection candle off the Linear Regression Curve (21) or EMA 21, in the 15-minute trend direction) is fairly clear, but the stop is offered as two places (above/below the LRC or the candle's high/low) and the exit as 1:1, trailing, or 1:2 with no default; the linear regression curve indicator is also not defined beyond length 21.",
+ "gave": "A 1-minute Linear Regression Curve (21) + EMA 21 pullback-rejection scalp in the 15-minute trend direction, stop at the LRC or the candle extreme, 1:1 / trail / 1:2",
+ "strategies": [
+  {
+   "long_entry": "mirror: LRC above the EMA, candle rejects upward off the line, buy at its close; stop under the EMA below (as shown in the buy example)",
+   "short_entry": "1-minute LRC below, EMA above both pointing down; candle that rejects off either one and falls; sell at its close",
+   "confirmation": "15-minute trend agrees: LRC pointing down with EMA above it (bearish)",
+   "stop": "Option A: above the LRC. Option B: above the high of the rejection candle (buy example: under the EMA below)",
+   "target": "1:1 booked, or trailed while price stays under the line / EMA; 1:2 shown as a good result",
+   "rr": "1:1 or 1:2 (both mentioned)",
+   "trailing": "trail while price stays below the LRC / EMA (short)",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "with the 15-minute trend; counter-trend trades possible but only quick scalps",
+   "avoid": "not stated",
+   "reentry": "re-entry allowed after a new retracement; preferably one trade per crossover",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "1-minute LRC (21) + EMA 21 rejection scalp with the 15-minute LRC/EMA trend; stop at LRC or candle extreme; 1:1, trail or 1:2",
+   "category": "scalping",
+   "timeframes": [
+    "15m",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "Linear Regression Curve",
+     "settings": "length 21"
+    },
+    {
+     "name": "EMA",
+     "settings": "21, close"
+    }
+   ],
+   "summary": "Trend on 15 minutes is bearish when the regression curve points down with the EMA above it; trade only that way on 1 minute. Sell on the close of a candle that rejects down from the regression curve or EMA, stop above it.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "15m trend",
+     "tag": "E",
+     "text": "Set the trend on 15 minutes first, then trade only in its direction on 1 minute.",
+     "quote": "15 minats par jab ham trend set kar lenge tab usake baad ham tred lenge 1 minat taaim phrem par",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "setup",
+     "label": "Indicator",
+     "tag": "E",
+     "text": "Linear regression curve with length 21 plus an EMA of 21 on close.",
+     "quote": "isake saath-saath leeniyar rigreshan karv jo indiketar ham plot karenge usakee seting rahegee 21",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "filter",
+     "label": "Bearish trend",
+     "tag": "E",
+     "text": "Bearish = regression curve pointing down with the EMA above it.",
+     "quote": "aap dekh rahe ho ki aapakaa jo leeniyar rigreshan hai vo neeche kee taraph hai aur eeemae usake oopar hai",
+     "t": "00:04:59"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell trigger",
+     "tag": "E",
+     "text": "Sell at the close of a candle that rejects down off the regression curve or the EMA.",
+     "quote": "jo bhee kaindal rijekshan leke neeche kee taraph jaa rahee hai. us kaindal ke kloj par ham yahaan par sel karenge",
+     "t": "00:05:41"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop options",
+     "tag": "E",
+     "text": "Stop above the regression curve, or above the high of that candle.",
+     "quote": "aur isee elaaarasee ke oopar yaa usee kaindal ke haaee ke oopar apanaa stop los rakh lenge",
+     "t": "00:05:41"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "1:1 booked, or trail.",
+     "quote": "1:1 kaa taaraget agar mil rahaa hai usako buk karenge yaa phir trel karate chalenge",
+     "t": "00:05:41"
+    },
+    {
+     "kind": "exit",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Trail while price stays below the line or EMA.",
+     "quote": "jab tak praais is leval ke neeche hai yaa aapake eeemae ke neeche hai",
+     "t": "00:05:41"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy example",
+     "tag": "E",
+     "text": "Buy side: entry on the close after the retest, stop at the EMA below.",
+     "quote": "ham stop los agar dekhenge to baay saaid ke lie yahaan par entree karenge aur isake neeche vaalaa jo eeemae hai yahaan par apanaa stop los rakhenge",
+     "t": "00:08:24"
+    }
+   ],
+   "gaps": [
+    "stop default (LRC vs candle high/low) and a buffer are not stated",
+    "exit default (1:1, trail, or 1:2) is not stated",
+    "the linear regression curve indicator's exact formula/variant (TradingView 'LRC') is not given beyond length 21",
+    "what counts as rejection (wick size) is a visual judgement",
+    "the buy-side rules are shown only in examples, with the stop at the EMA instead of the candle high",
+    "no time-of-day filter or trade limit beyond one trade per crossover preference"
+   ],
+   "similar_existing": [],
+   "similar_note": "Nothing existing uses a linear regression curve"
+  }
+ ]
+}

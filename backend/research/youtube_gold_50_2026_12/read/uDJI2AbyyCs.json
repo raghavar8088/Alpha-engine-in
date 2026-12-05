@@ -1,0 +1,75 @@
+{
+ "video": "uDJI2AbyyCs",
+ "channel": "TTrades",
+ "title": "Inversion Fair Value Gaps (IFVG) - ICT Concepts",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Teaches the inversion fair value gap (a close through a gap) with several entry options (market, retest, consequent encroachment) and discretionary liquidity context, with no default and no fixed target. Demonstrated on EURUSD 5m, NQ 2m and a gold daily example.",
+ "gave": "Definition of an inversion fair value gap, entry options at the inversion or its 50%, stop at the swept low/opposing candle, target the other side of the range; judgement-based.",
+ "strategies": [
+  {
+   "name": "Inversion FVG after a liquidity sweep: market or retest entry, stop at the sweep, target the range's other side",
+   "category": "smc",
+   "timeframes": [
+    "5m",
+    "1h"
+   ],
+   "indicators": [],
+   "summary": "After a sweep of external liquidity, a fair value gap that gets closed through becomes an inversion; enter on it or on its retest or its 50% and aim at the other side of the range.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "above an opposing candle / at the swept extreme",
+   "target": "other side of the range",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Inversion",
+     "tag": "E",
+     "text": "An inversion is a fair value gap that gets closed over.",
+     "quote": "an inversion is when a fair value Gap and in this case a CBI or a bearish fair value",
+     "t": "00:00:12"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry options",
+     "tag": "E",
+     "text": "Enter at market or on a retest of the inversion.",
+     "quote": "I can look to just market sell this or I can look for a retest of this inversion my stop above an opposing candle and then looking to Target these lows",
+     "t": "00:02:22"
+    },
+    {
+     "kind": "entry",
+     "label": "CE entry",
+     "tag": "E",
+     "text": "Alternatively enter at the consequent encroachment (50%) of the old gap.",
+     "quote": "I can look to take an entry at the consequent encroachment of that old civy or the inversion",
+     "t": "00:03:48"
+    }
+   ],
+   "gaps": [
+    "No default between market, retest and consequent-encroachment entries",
+    "Stop is 'above an opposing candle' or at the sweep low, not defined",
+    "Target is the lows or the other side of the range; no number",
+    "Requires a judged liquidity-sweep narrative and a minimum reward the speaker says he needs",
+    "Higher timeframe context is discretionary"
+   ],
+   "similar_existing": [
+    "DT-08",
+    "BJ2-03"
+   ],
+   "similar_note": "related to inverse FVG books; less defined"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+"video":"Baa6Ysja22c","channel":"Mr P Fx","title":"I Made GOLD Scalping Look TOO EASY (Anyone can do it!)","language":"en",
+"verdict":"ambiguous",
+"why":"Demonstrated on gold; higher time frame 1-hour breakout, 15-minute stacked candles and a 1-minute retest. The three rules are judgement terms (solid momentum, solid push, solid breakout) with no numbers, the stop is 'around the range' and the exit is a dollar profit chosen live.",
+"gave":"Three conditions (momentum, stacked candles, higher time frame breakout) then a retest entry on the 1-minute chart",
+"strategies":[{
+"name":"Gold retest after a stacked-candle breakout (1-hour breakout, 15-minute stack, 1-minute retest), stop around the range, dollar target",
+"category":"breakout","timeframes":["1h","15m","1m"],
+"indicators":[],
+"summary":"When momentum, a run of same-colour candles and a breakout from a range on a higher time frame all line up, wait for the retest of the broken range and enter in the breakout direction with the stop around the range.",
+"long_entry":"mirror not demonstrated","short_entry":"After a breakdown from a range on 1h with stacked bearish candles on 15m, enter on the retest of the range on the 1-minute chart.",
+"confirmation":"All three rules together","stop":"Around the broken range","target":"A profit figure set live in dollars (3,000 then 5,000, closed at 4,500)","rr":"not stated","trailing":"Stop moved in to protect profit","breakeven":"not stated","sizing":"One to three lots; risks 20-30% of the account on a first entry","session":"not stated","market_conditions":"Not slow charts","avoid":"Not scalping gold at just any time","reentry":"Enters again on the next retest","max_trades":"not stated","risk_rules":"Says he risks only the profit after the first win",
+"claims":"Account from 500 to about 4.5K in the session.",
+"rules":[
+{"kind":"filter","label":"momentum","tag":"E","text":"The chart must have very solid momentum.","quote":"Rule number one, the chart must have a very solid momentum.","t":"00:00:02"},
+{"kind":"setup","label":"stacked candles","tag":"E","text":"A solid push or drop with several same-colour candles stacked.","quote":"Rule number two, we must have a solid push or a solid drop on a multiple continuation.","t":"00:00:02"},
+{"kind":"setup","label":"breakout","tag":"E","text":"A solid breakout on a higher time frame.","quote":"Rule number three, we must have a solid breakout indicating a consummation of these are multiple bullish or multiple bearish candlesticks","t":"00:00:45"},
+{"kind":"entry","label":"retest","tag":"E","text":"Wait for the retest of the range before continuing.","quote":"Now, we're expecting the chart to just give us a retest here before a continuation towards the bottom.","t":"00:02:09"},
+{"kind":"stop","label":"around range","tag":"E","text":"Stop around the range.","quote":"Our stop loss is around this range and we are good to go, right?","t":"00:02:09"},
+{"kind":"target","label":"dollar target","tag":"E","text":"Target is a dollar profit chosen on the day.","quote":"I'm targeting like $3,000 because we're having three positions.","t":"00:04:16"}
+],
+"gaps":["Solid momentum / solid push / solid breakout have no numbers","Range definition and size","Stop distance beyond the range","Target in R or pips (only account dollars)","Position size relies on the account and leverage","Higher time frame size is stated only by the example"],
+"similar_existing":["XB-01"],"similar_note":"Loosely like a break-and-retest breakout; not the same as XB-01 (Williams fractal break of structure)."
+}]}

@@ -1,0 +1,63 @@
+scalping  1 XAUUSD 1 minute scalping strategy rules: 30 results, 14 new
+scalping  2 gold 1 minute scalping strategy EMA: 30 results, 20 new
+scalping  3 XAUUSD m1 scalping strategy stop loss take profit: 30 results, 12 new
+scalping  4 XAUUSD 5 minute scalping strategy rules: 30 results, 9 new
+scalping  5 gold m5 scalping strategy step by step: 30 results, 7 new
+scalping  6 gold 3 minute scalping strategy: 30 results, 10 new
+scalping  7 XAUUSD scalping strategy RSI: 30 results, 24 new
+scalping  8 XAUUSD scalping strategy stochastic: 30 results, 25 new
+scalping  9 XAUUSD scalping bollinger bands: 30 results, 25 new
+scalping 10 gold scalping VWAP strategy: 30 results, 22 new
+scalping 11 XAUUSD scalping MACD strategy: 30 results, 18 new
+scalping 12 gold scalping supertrend 5 minute: 30 results, 19 new
+scalping 13 XAUUSD scalping strategy backtested 100 trades: 30 results, 10 new
+scalping 14 gold scalping strategy prop firm rules: 30 results, 8 new
+scalping 15 XAUUSD scalping strategy london session: 30 results, 13 new
+scalping 16 XAUUSD scalping strategy new york session: 30 results, 15 new
+scalping 17 gold scalping heikin ashi strategy: 30 results, 23 new
+scalping 18 XAUUSD scalping price action 1 minute: 30 results, 13 new
+scalping 19 XAUUSD scalping strategy hindi: 30 results, 15 new
+scalping 20 XAUUSD scalping EMA 9 20 50: 30 results, 18 new
+scalping 21 XAUUSD scalping strategy 3 EMA: 30 results, 11 new
+scalping 22 gold scalping order block 1 minute: 30 results, 21 new
+scalping 23 XAUUSD quick scalping strategy 20 pips: 30 results, 13 new
+scalping 24 XAUUSD scalping strategy ADX: 30 results, 17 new
+scalping 25 gold scalping strategy for beginners simple: 30 results, 9 new
+scalping 26 XAUUSD scalping moving average crossover: 30 results, 10 new
+scalping 27 gold scalping strategy 15 minute trend 1 minute entry: 30 results, 14 new
+scalping 28 XAUUSD scalping parabolic sar: 30 results, 24 new
+scalping 29 XAUUSD scalping strategy high win rate tested: 30 results, 13 new
+scalping 30 gold scalping strategy tradingview indicator settings: 30 results, 16 new
+scalping: 900 results, 346 distinct new videos from 205 channels
+intraday  1 XAUUSD intraday strategy 15 minute rules: 30 results, 13 new
+intraday  2 gold day trading strategy 15 minute chart: 30 results, 11 new
+intraday  3 XAUUSD 30 minute strategy: 30 results, 14 new
+intraday  4 XAUUSD 1 hour strategy gold rules: 30 results, 16 new
+intraday  5 gold day trading strategy for beginners step by step: 30 results, 14 new
+intraday  6 XAUUSD day trading strategy backtest results: 30 results, 16 new
+intraday  7 XAUUSD one trade a day strategy: 30 results, 12 new
+intraday  8 gold trading strategy one trade per day: 30 results, 13 new
+intraday  9 XAUUSD daily bias strategy: 30 results, 26 new
+intraday 10 XAUUSD previous day high low strategy: 30 results, 27 new
+intraday 11 gold EMA 50 200 strategy intraday: 30 results, 12 new
+intraday 12 XAUUSD RSI divergence strategy: 30 results, 24 new
+intraday 13 XAUUSD multi timeframe strategy: 30 results, 25 new
+intraday 14 gold strategy 4 hour trend 15 minute entry: 30 results, 14 new
+intraday 15 XAUUSD trend following moving average strategy: 30 results, 14 new
+intraday 16 gold mean reversion strategy bollinger RSI: 30 results, 19 new
+intraday 17 gold trading strategy python backtest: 30 results, 24 new
+intraday 18 XAUUSD expert advisor strategy rules explained: 30 results, 18 new
+intraday 19 gold trading bot strategy explained rules: 30 results, 6 new
+intraday 20 pine script gold strategy XAUUSD: 30 results, 15 new
+intraday 21 XAUUSD MACD RSI strategy: 30 results, 18 new
+intraday 22 XAUUSD supertrend strategy rules: 30 results, 21 new
+intraday 23 gold VWAP intraday strategy rules: 30 results, 17 new
+intraday 24 XAUUSD stochastic RSI strategy: 30 results, 17 new
+intraday 25 XAUUSD strategy simple 3 rules: 30 results, 12 new
+intraday 26 gold intraday strategy hindi XAUUSD: 30 results, 12 new
+intraday 27 XAUUSD strategy tested 1 year: 30 results, 16 new
+intraday 28 gold reversal strategy intraday: 30 results, 12 new
+intraday: 840 results, 388 distinct new videos from 254 channels
+price_action: already searched (D:\INDIAN MARKET\backend\research\youtube_gold_50_2026_12\catalogue\search_price_action.json)
+breakout: already searched (D:\INDIAN MARKET\backend\research\youtube_gold_50_2026_12\catalogue\search_breakout.json)
+smc: already searched (D:\INDIAN MARKET\backend\research\youtube_gold_50_2026_12\catalogue\search_smc.json)

@@ -1,0 +1,36 @@
+{
+  "video": "f9e8q2U-Ow4", "channel": "Apna Trader", "title": "RSI Trading Strategy - RSI and EMA Trading Strategy for Intraday", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "EMA 9 (or 10) / 20 crossover plus an RSI (14, 75/25) cross is the entry idea, but what the RSI crosses (its 50 line or its own band) is not defined, the stop is only 'behind the base' shown on a chart, and the target is 1.5x or 2x with no default. Taught on Indian stocks/indices, not gold.",
+  "gave": "EMA 9/20 crossover with RSI direction on 3/5-minute charts, stop at the base behind the crossover, target 1.5x or 2x the risk",
+  "strategies": [
+    {
+      "name": "3/5m EMA 9 / 20 cross with RSI (14) turn, stop at the base behind the cross, target 1.5x or 2x (stocks/indices)",
+      "category": "intraday",
+      "timeframes": ["3m", "5m"],
+      "indicators": [{"name": "EMA", "settings": "9 (or 10) and 20"}, {"name": "RSI", "settings": "14, levels 75 and 25, middle 50"}],
+      "summary": "Short (EMA 9) crossing the long (EMA 20) with the RSI turning the same way marks the trend start. Enter on the cross, stop at the base behind it, target 1.5x or 2x the stop distance. Avoid the last half hour of the day.",
+      "long_entry": "EMA 9 crosses above the EMA 20 and RSI turns bullish (crosses up)",
+      "short_entry": "EMA 9 crosses below the EMA 20 and RSI crosses down (bullish to bearish)",
+      "confirmation": "RSI direction agreeing with the EMA cross",
+      "stop": "The base / swing behind the crossover candle (shown on the chart, not given in numbers)",
+      "target": "1.5 times or 2 times the entry-to-stop gap",
+      "rr": "1.5 or 2", "trailing": "Hold while the gap widens and exit when it narrows / RSI shows overbought / reversal", "breakeven": "not stated",
+      "sizing": "not stated", "session": "Avoid the last half hour of the day", "market_conditions": "not stated", "avoid": "New trades in the last half hour",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "Be consistent and always use a stop-loss",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "RSI levels", "tag": "E", "text": "RSI length 14 with the levels 75 and 25", "quote": "main yahaan par prephar karataa hoon ki isako 75 aur 25 rakhoon.", "t": "00:01:25"},
+        {"kind": "setup", "label": "Fast EMA", "tag": "E", "text": "Short EMA at 9 or 10", "quote": "pahalaa eeemae main naain par yaa 10 par rakhataa hoon.", "t": "00:04:12"},
+        {"kind": "entry", "label": "EMA cross", "tag": "E", "text": "Sell when the fast (red) EMA crosses down through the slow EMA; buy on the opposite cross", "quote": "red eeemae oopar se neeche ko kros kar rahaa hai green ko.", "t": "00:04:53"},
+        {"kind": "entry", "label": "RSI agrees", "tag": "E", "text": "RSI crossing from above to below marks bearish at the same time", "quote": "aapakaa aaraesaaaee oopar se neeche ko kros kar rahaa hai. matalab bulish se biyarish ho rahaa hai.", "t": "00:04:53"},
+        {"kind": "timeframe", "label": "3 or 5 min", "tag": "E", "text": "Intraday on a 3 or 5 minute candle", "quote": "main teen yaa paanch kee rakhataa hoon.", "t": "00:05:33"},
+        {"kind": "stop", "label": "Stop at base", "tag": "E", "text": "Stop behind the base that formed before the entry", "quote": "isake jo peechhe aap dekhenge ki kahaan pe bes banaa hai to aapakaa bes yah hai.", "t": "00:06:57"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target 1.5x or 2x of the entry-to-stop gap", "quote": "usakaa 1.5 yaa 2x aap taaraget rakh sakate hain.", "t": "00:06:13"},
+        {"kind": "session", "label": "Avoid late", "tag": "E", "text": "No new trades in the last half hour of the day", "quote": "koshish karo ki din ke aakhiree aadhe ghante men aap isamen tred is besis pe tred naa lo.", "t": "00:07:38"}
+      ],
+      "gaps": ["What the RSI crosses is never defined (50 line, 75/25 band or a signal line)", "Stop is a chart judgement ('the base'), no swing rule or buffer", "Target 1.5x or 2x with no default", "EMA 9 versus 10 not settled", "3-minute versus 5-minute not settled", "No exit rule apart from the target, other than a loose 'exit when the gap closes / RSI shows overbought'", "Not shown on gold (Indian stocks and NIFTY)"],
+      "similar_existing": ["TR-03", "TD-01"], "similar_note": "Close to the EMA 9/15 or 9/20 cross books TD-01 / TR-03; this video has no fixed stop and adds RSI direction"
+    }
+  ]
+}

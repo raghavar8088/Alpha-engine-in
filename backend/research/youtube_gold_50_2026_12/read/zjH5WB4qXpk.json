@@ -1,0 +1,124 @@
+{
+ "video": "zjH5WB4qXpk",
+ "channel": "Baileysforex",
+ "title": "Backtesting XAUUSD | SMC Trading Strategy (High Win-Rate)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry (a 5-minute change of character at a higher-timeframe supply/demand), stop and a fixed 1:3 target are stated, but the higher-timeframe bias and the zone choice are visual judgements and the entry is market or limit by feel. Market demonstrated is gold (XAUUSD) in a replay backtest.",
+ "gave": "A mechanical SMC routine on gold: higher-timeframe bias, hourly/4h supply, a 5-minute change of character, 1% risk for 3% reward, backtested over a few days.",
+ "strategies": [
+  {
+   "name": "Gold SMC: 4h bias, hourly supply or liquidity sweep, a 5-minute change of character close, market or limit entry, 1:3",
+   "category": "smc",
+   "timeframes": [
+    "4h",
+    "1h",
+    "15m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Market structure / supply zones",
+     "settings": "by eye"
+    }
+   ],
+   "summary": "Trade only with the higher-timeframe bearish (or bullish) bias: wait for price to retrace into an hourly or 4-hour supply, ideally sweeping liquidity, then enter after a 5-minute close through the structure (change of character), with a mechanical 1:3 target and 1% risk.",
+   "verdict": "ambiguous",
+   "long_entry": "Mirror in a bullish bias",
+   "short_entry": "After a retracement into supply, an M5 close below structure",
+   "confirmation": "not stated",
+   "stop": "Just above the highs (swing), no buffer given",
+   "target": "1:3",
+   "rr": "1:3",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Not after about 17:00 UK",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "1% risk per trade",
+   "claims": "5 trades, 80% win rate in the sample, only a few trades",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Higher timeframe bias",
+     "tag": "E",
+     "text": "Only trade in the direction of the higher-timeframe trend; do not buy every liquidity level.",
+     "quote": "rather than you know buying from every liquidity level you see. Just align yourself with the higher time frame.",
+     "t": "00:02:46"
+    },
+    {
+     "kind": "entry",
+     "label": "M5 change of character",
+     "tag": "E",
+     "text": "Entry confirmation is a 5-minute close beyond the structure; no close means no trade.",
+     "quote": "we need to see a closure below the structure. If we can get that, we can look to enter the position. If not, there's no trade.",
+     "t": "00:04:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Market execution",
+     "tag": "E",
+     "text": "He enters at market after the close when the reward to risk is already worth it.",
+     "quote": "With this one, I am just going to do market execution because the riskreward is already worth it.",
+     "t": "00:04:49"
+    },
+    {
+     "kind": "entry",
+     "label": "Limit alternative",
+     "tag": "E",
+     "text": "When the stop would be too big he sets a limit on the supply or the imbalance instead.",
+     "quote": "So I'm going to set a limit directly from the supply.",
+     "t": "00:11:39"
+    },
+    {
+     "kind": "stop",
+     "label": "Above the highs",
+     "tag": "E",
+     "text": "Stop just above the swing high that made the zone.",
+     "quote": "I'm going to enter straight from here. Stops just above and as always mechanical one to three.",
+     "t": "00:16:03"
+    },
+    {
+     "kind": "target",
+     "label": "1:3",
+     "tag": "E",
+     "text": "Fixed mechanical take profit of 1:3.",
+     "quote": "Enter in on the whole imbalance. Mechanical 1 to3 take profit. Again like I said very simple mechanical set of rules.",
+     "t": "00:05:34"
+    },
+    {
+     "kind": "risk",
+     "label": "1% risk",
+     "tag": "E",
+     "text": "Each trade risks 1% and wins 3%.",
+     "quote": "trades are either a minus 1% loss or a plus 3% win.",
+     "t": "00:08:00"
+    },
+    {
+     "kind": "session",
+     "label": "No late trades",
+     "tag": "E",
+     "text": "He does not trade after about 5 p.m. UK time.",
+     "quote": "Typically, I'm not going to look to trade after around 5:00 p.m. UK time because the volume dies down",
+     "t": "00:10:59"
+    }
+   ],
+   "gaps": [
+    "Higher-timeframe bias and which supply or liquidity counts as the point of interest are visual judgements.",
+    "Market versus limit entry (supply, imbalance or refined) has no rule.",
+    "Stop buffer and swing choice not defined.",
+    "Change of character level choice is discretionary.",
+    "Rules for cancelling an unfilled limit are informal."
+   ],
+   "similar_existing": [
+    "XS-10",
+    "XS-13",
+    "BJ2-03"
+   ],
+   "similar_note": "Close to the existing 5-minute-confirmation smart-money books (XS-10, XS-13) but with no fixed zone rule."
+  }
+ ]
+}

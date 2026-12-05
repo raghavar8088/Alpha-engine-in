@@ -1,0 +1,7 @@
+{
+  "video": "c99kHzHg01w", "channel": "not available", "title": "not available (no transcript saved)", "language": "en",
+  "verdict": "blocked",
+  "why": "No saved transcript exists: the evidence folder D:/INDIAN MARKET/youtube-video-explainer-reviewed/evidence/c99kHzHg01w-1796426433411 is empty (no manifest.json), so g50_read.mjs fails and the video cannot be read. Market, timeframe and hours are unknown.",
+  "gave": "nothing readable; the transcript has to be fetched again before this video can be read",
+  "strategies": []
+}

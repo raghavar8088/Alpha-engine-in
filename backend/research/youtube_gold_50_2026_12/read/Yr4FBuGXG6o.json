@@ -1,0 +1,10 @@
+{
+  "video": "Yr4FBuGXG6o",
+  "channel": "scalping day trading fx",
+  "title": "Advanced 1 Minute Gold Scalping Using Reversal Trading Strategy",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "The plan itself is spoken in full (all three Sniper Stochastic lines into overbought / oversold and back out, then the Follow Line turning red (blue) and a bearish (bullish) candle close; stop at the last swing high (low), 1:1.5), but both signals come from TradingView community scripts used at their default settings - 'Follow Line' by Dreadblitz (captions: 'dread Blitz') and the three-line 'Sniper Stochastic' by Spread Eagle - with no formula given, and neither is one of the desk's standard indicators.",
+  "gave": "a 1-minute gold reversal scalp (also for 5 and 15 minutes): all three Sniper Stochastic lines enter above 80 (below 20) and all exit, the Follow Line flips from blue to red (red to blue), sell (buy) after a bearish (bullish) candle closes, stop at the last swing high (low), take profit 1:1.5",
+  "strategies": []
+}

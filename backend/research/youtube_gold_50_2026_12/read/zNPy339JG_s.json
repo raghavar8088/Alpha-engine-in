@@ -1,0 +1,84 @@
+{
+  "video": "zNPy339JG_s",
+  "channel": "The Chart Decoder",
+  "title": "Master Candle & Inside Candle Strategy | XAUUSD Gold Scalping | Complete Trading Setup",
+  "language": "ta",
+  "verdict": "ambiguous",
+  "why": "A master candle / inside candle break is taught with a minimum 1:4 target, but the stop is offered as two alternatives with no default ('choose either'), and the 'rally' / bullish or bearish bias and the 'good volume' break are never defined. Market: gold (title and live examples), the captions are Tamil (not Korean). Timeframe: the speaker says he mostly uses it on 1 minute and tells others to back test other timeframes. No trading-hours window is stated.",
+  "gave": "Inside-candle break entered at the close of the breaking candle, stop under the inside candle or the master range, minimum 1:4, break-even after 1:2, trailing",
+  "strategies": [
+    {
+      "name": "Gold 1-minute master candle and inside candle: a close out of the inside candle, stop under it or the whole range, minimum 1:4, break-even past 1:2",
+      "verdict": "ambiguous",
+      "category": "price_action",
+      "timeframes": [
+        "1m"
+      ],
+      "indicators": [],
+      "summary": "A master candle is followed by candles whose highs and lows (wicks included) stay inside its range. When a candle breaks out of the inside candle and closes outside it, enter in that direction at the close. Stop under the inside candle or the whole master range, target at least 1:4 or the nearest liquidity, break-even after 1:2.",
+      "long_entry": "A candle closes above the inside candle (above the master range) after a bullish move, entry at that closing",
+      "short_entry": "Mirror: a candle closes below the inside candle, entry at that close",
+      "confirmation": "Wait for the candle to close outside; a wick through is not an entry",
+      "stop": "Below the inside candle, or below the overall master candle range (his choice; two alternatives, no default)",
+      "target": "Minimum 1:4; alternatives: nearest liquidity or higher-timeframe support / resistance",
+      "rr": "Minimum 1:4",
+      "trailing": "Trail on long targets; do not just hold",
+      "breakeven": "Past 1:2, moving to break-even is suggestible",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "In a rally (bullish or bearish bias), not in a no-volume zone",
+      "avoid": "Inside candles in no-volume zones; entering late after a big-volume break candle; a second trade while one is open",
+      "reentry": "If price returns into the master candle range later it can offer a second entry (needs confirmation)",
+      "max_trades": "One trade at a time",
+      "risk_rules": "Plan with 1:4 and a 30-40% win rate; do not trade the setup blindly, back test first",
+      "claims": "His win rate is 55-70% and about 15-25 R a week (claims)",
+      "rules": [
+        {
+          "kind": "entry",
+          "label": "Break entry",
+          "tag": "I",
+          "text": "Enter at the break of the inside candle (on the candle's close), stop under the inside candle, target at the liquidity nearby or 1:4, as in his worked example",
+          "quote": "பிரேக் ஆன உடனே இங்க என்ட்ரி எல் வந்து இன்டர் கேண்டல் கீழ டிபி வந்து இங்க கிட்ட இருக்கு லிகட்டி இங்க 1:4 ஆ வரல.",
+          "t": "00:10:05"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "I",
+          "text": "Stop under the inside candle (his other option, under the whole range, is stated at 03:03 in Tamil but cannot be quote-checked)",
+          "quote": "பிரேக் ஆன உடனே இங்க என்ட்ரி எல் வந்து இன்டர் கேண்டல் கீழ டிபி வந்து இங்க கிட்ட இருக்கு லிகட்டி இங்க 1:4 ஆ வரல.",
+          "t": "00:10:05"
+        },
+        {
+          "kind": "target",
+          "label": "Min 1:4",
+          "tag": "E",
+          "text": "Minimum target of 1:4",
+          "quote": "டிபி யூசுவலாவே இந்த செட்டப் பொறுத்தவரைக்கும் மினிமம் 1:4 ஹர் மினிமம் 1:4 ஹர் கிடைக்கும்",
+          "t": "00:05:53"
+        },
+        {
+          "kind": "management",
+          "label": "Break-even",
+          "tag": "E",
+          "text": "Moving to break-even past 1:2 is suggestible",
+          "quote": "மேக்ஸிமம் ஒரு 1:2 ஹர் தாண்டும் போது பிரேக்வன் பண்றது சஜஸ்டபிள்",
+          "t": "00:06:33"
+        }
+      ],
+      "gaps": [
+        "Stop is two alternatives (inside candle or the whole range) with no default",
+        "What counts as a rally or bullish / bearish bias is never defined",
+        "How much volume is a 'good volume' breaking candle, and how late is too late, is never defined",
+        "Target alternatives (nearest liquidity, higher-timeframe level, structure break exit) beyond the 1:4 minimum are judgement",
+        "No master candle size filter, no session hours, no spread rule",
+        "The engulfing variant (candle bigger than the previous and taking its low or high) is mentioned but not given rules",
+        "Rules stated in Tamil without any Latin letters or digits (rally only, no-volume zones, wait for the candle close, trail long targets, one trade at a time, 1-minute use) are described in the summary but have no quote because the quote checker only matches Latin letters and digits"
+      ],
+      "similar_existing": [
+        "not stated"
+      ],
+      "similar_note": "No existing book trades an inside-candle break; closest in spirit is PT-04 (4-hour inside-bar breakout) and AF-03 (inside-day break) at other timeframes."
+    }
+  ]
+}

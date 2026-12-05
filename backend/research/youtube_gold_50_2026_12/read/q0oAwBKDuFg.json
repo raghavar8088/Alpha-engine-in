@@ -1,0 +1,39 @@
+{
+  "video": "q0oAwBKDuFg", "channel": "Jesse Rogers | Casper Trading", "title": "This “First Candle” Strategy Is Boring, But It Will Turn You Profitable", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (5-minute close through the first 5-minute candle's level, then a retest candle that does not close back inside), stop (midpoint of the range) and target (fixed 2:1) are all spoken. Generic video (shown on Nasdaq futures, says it works in any market), so it counts for gold.",
+  "gave": "9:30 New York first 5-minute candle range, close outside + retest candle, stop at the range midpoint, 2:1",
+  "strategies": [
+    {
+      "name": "9:30 ET first 5-minute candle: close through its edge, retest candle holding outside, stop at the midpoint, 2R",
+      "category": "breakout",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "Fibonacci retracement (0, 0.5, 1) used only to mark the range midpoint", "settings": "high to low of the first candle"}],
+      "summary": "Mark the high and low of the first 5-minute candle at 9:30 New York. Wait for a 5-minute close outside it, then a candle that trades back into the level without closing inside; enter then, stop at the range midpoint, target 2:1.",
+      "long_entry": "Mirror of the short: a 5-minute close above the first candle's high, then a candle that trades back into that high but does not close inside the range, then buy.",
+      "short_entry": "A 5-minute candle closes below the first candle's low; a later candle trades back into that low but does not close inside the range; then sell.",
+      "confirmation": "The retest candle (trades into the broken level, closes outside the range).",
+      "stop": "At the middle (0.5) of the range between the first candle's high and low.",
+      "target": "Fixed 2:1 reward to risk.",
+      "rr": "2:1",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "Chart at 9:30 a.m. Eastern; first 5-minute candle after that.",
+      "market_conditions": "If price keeps failing to close outside the range the market is chopping; wait for a valid close and retest.",
+      "avoid": "Entering on the first close outside the range (fakeout) and entering on a close outside without a valid retest.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "One-month Nasdaq backtest: 20 trades, 70% winners, about $10,000.",
+      "rules": [
+        {"kind": "setup", "label": "First candle", "tag": "E", "text": "After the first 5-minute candle (9:30 ET) closes, mark its high and low as the day's two levels.", "quote": "waited for this first 5-minute candle to close, we want to mark out the high and low", "t": "00:43"},
+        {"kind": "session", "label": "9:30 ET", "tag": "E", "text": "Start at 9:30 a.m. Eastern.", "quote": "you're going to get to your desk right at 9:30 a.m.", "t": "00:02"},
+        {"kind": "timeframe", "label": "5-minute", "tag": "E", "text": "Stay on the 5-minute chart for the whole strategy.", "quote": "for this entire strategy, we're going to stay on the 5-minute chart", "t": "00:43"},
+        {"kind": "entry", "label": "Close through", "tag": "E", "text": "First wait for a 5-minute candle to close through one of the two levels.", "quote": "wait for a 5-minute candle closure through one of our levels", "t": "00:43"},
+        {"kind": "entry", "label": "Retest", "tag": "E", "text": "A candle must trade back into the broken level without closing inside the range; then enter in the breakout direction.", "quote": "we need a candle to trade back into the level, but not close inside of it", "t": "01:26"},
+        {"kind": "stop", "label": "Midpoint", "tag": "E", "text": "Stop at the middle of the range between the first candle's high and low.", "quote": "our stop loss is going to go right at the middle of the range that's", "t": "01:26"},
+        {"kind": "target", "label": "2:1", "tag": "E", "text": "Target a fixed 2:1 reward to risk.", "quote": "to place our target, we're going to go for a fixed 2:1 return", "t": "02:12"},
+        {"kind": "filter", "label": "No FOMO", "tag": "E", "text": "Do not enter on the first close outside the range; it is the fakeout loss he warns about.", "quote": "senseless losses will kill you as a trader. So, you have to avoid FOMO.", "t": "04:23"}
+      ],
+      "gaps": ["Entry price on the retest candle: its close, or the next candle's open (shown as clicking sell right after the retest candle)", "How far the retest candle must trade into the level (touch vs. beyond)", "How many bars may pass between the close and the retest, and the cut-off time for taking the trade", "Whether the trade is dropped after the opposite side of the range breaks first", "Time zone mapping for gold (stated only as 9:30 Eastern)", "Daily trade limit and what happens if the stop is hit and a new setup forms"],
+      "similar_existing": ["JR-04"], "similar_note": "Same close-outside, retest-candle, midpoint-stop, 2R idea as JR-04 but on the first 5-minute candle of 9:30 (JR-04 uses 9:30-9:35, the same range); likely a near duplicate."
+    }
+  ]
+}

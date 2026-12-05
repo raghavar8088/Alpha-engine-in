@@ -1,0 +1,69 @@
+{
+  "video": "9-bbMUHqGBs",
+  "channel": "EZ Forex",
+  "title": "The EASIEST 20 Pips a DAY Gold Scalping Forex Trading Strategy For BEGINNER Traders",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Shown on gold, 15-minute. All three rules are given: a candle that breaks market structure (the last swing; he points to Williams fractals to see the breaks) is traded on the next candle in the direction of the break, the take profit is a fixed 20 pips and trades are taken at 1:2, which puts the stop 10 pips away. The 10 pips is derived (tag I), never said as a number; an example that ran 'about 9.7' against the trade nearly stopped out, which fits. He re-enters after a stop while the losing candle still closed with the structure.",
+  "gave": "a 15-minute gold break-of-structure trade: in on the candle after the break, either direction, fixed 20-pip target at 1:2 (so a 10-pip stop), re-entry after a stop while the structure holds, in whichever session suits you",
+  "strategies": [
+    {
+      "name": "Gold 15-minute break of structure (last swing, Williams fractals): in on the next candle either way; 10-pip stop, 20-pip target (1:2), re-entry while the structure holds",
+      "category": "breakout",
+      "timeframes": ["15m"],
+      "indicators": [
+        {"name": "Williams Fractals", "settings": "not stated (offered as a help to see the structure breaks)"},
+        {"name": "FXN Asian Range (TradingView)", "settings": "added to the chart, settings only shown on screen; never used in a stated rule"}
+      ],
+      "summary": "On the 15-minute gold chart he waits for a candle to break market structure (the last swing high or low; Williams fractals can mark the swings) and enters on the next candle in the direction of the break. The take profit is a fixed 20 pips at 1:2 risk to reward, so the stop is 10 pips. After a stop-out he enters again on the next candle if the losing candle still closed in the trade's direction and structure has not broken the other way; trade whichever session (Asian, London or New York) suits you.",
+      "long_entry": "A 15-minute candle breaks structure upward (through the last swing high); buy on the next candle (at its open, i.e. the break candle's close).",
+      "short_entry": "A 15-minute candle breaks structure downward (through the last swing low), e.g. an engulfing bearish candle; sell on the next candle.",
+      "confirmation": "not stated (nothing beyond the break of structure itself)",
+      "stop": "10 pips from the entry (derived from the 20-pip target at 1:2; not said as a number)",
+      "target": "Fixed 20 pips",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "One session the trader picks (Asian, London or New York); the examples trade all three. Asian is the least volatile, New York the most. No clock times given.",
+      "market_conditions": "not stated",
+      "avoid": "not stated (he warns that a wide broker spread can hit the stop on trades that later reach the target)",
+      "reentry": "After a stop, if the candle that stopped the trade still closed in the trade's direction and price has not broken structure the other way, enter again on the next candle; a stop-out candle that itself breaks structure is also a new signal; a new break right after a target is traded too.",
+      "max_trades": "not stated (title says '20 pips a day', but the examples take every break, several a day)",
+      "risk_rules": "not stated",
+      "claims": "'20 pips a day'; 'a viable strategy'. The Monday-Tuesday walk-through shows a mix of wins and stop-outs; no count or win rate given.",
+      "rules": [
+        {"kind": "timeframe", "label": "15 minutes", "tag": "E", "text": "Gold on the 15-minute chart.", "quote": "first and foremost we are on gold the 15 minute time frame this is a 15 minute trading strategy", "t": "00:01:23"},
+        {"kind": "setup", "label": "Structure break", "tag": "E", "text": "The only thing watched is a break of market structure on the 15-minute chart; entries are taken from it.", "quote": "just when the market breaks structure on the 15 minute time frame and we're going to be looking for entries based on that", "t": "00:01:23"},
+        {"kind": "setup", "label": "Fractals", "tag": "E", "text": "Williams fractals can be used to see the structure breaks (the swing points that get broken).", "quote": "so you can use the William fractals that can help you see Market structure breaks", "t": "00:10:23"},
+        {"kind": "entry", "label": "Next candle", "tag": "E", "text": "Enter on the candle after the break-of-structure candle.", "quote": "with this break of structure on this candle here we would have been entering the market on the next candle that appears so that was our entry candle", "t": "00:02:46"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "A downward break (example: an engulfing bearish candle through structure) is sold on the next candle.", "quote": "we had a breakup structure with this engulfing bearish candle in London session here and we would have entered the market on this next candle", "t": "00:03:37"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "An upward break of structure is bought on the next candle.", "quote": "when the market broke structure up here we would have entered on this candle", "t": "00:08:00"},
+        {"kind": "entry", "label": "Both ways", "tag": "I", "text": "A break back the other way through a structure level is traded too, so reversal breaks count as well as continuation breaks.", "quote": "then this candle did break back through this level of structure here and we would have entered on the next candle here", "t": "00:03:37"},
+        {"kind": "target", "label": "20 pips", "tag": "E", "text": "Take profit is a fixed 20 pips.", "quote": "we can see the market did actually hit our 20 pip TP right over here", "t": "00:02:46"},
+        {"kind": "stop", "label": "10 pips", "tag": "I", "text": "Trades are 1:2 with a 20-pip target, so the stop is 10 pips from the entry (the number itself is never said).", "quote": "a one to two risk to reward ratio I have shown you in a video before", "t": "00:02:06"},
+        {"kind": "stop", "label": "Near-stop", "tag": "I", "text": "A short that ran about 9.7 pips against it survived only if the spread was small, consistent with a 10-pip stop.", "quote": "so this probably went about 9.7 and if your spread was too big you would have got taken out of that trade", "t": "00:05:46"},
+        {"kind": "session", "label": "Pick one", "tag": "E", "text": "Pick the session that suits you: Asian, London or New York.", "quote": "make sure you pick a session that's good for you to trade there is Asian session London session or New York", "t": "00:02:06"},
+        {"kind": "session", "label": "Volatility", "tag": "E", "text": "The Asian session is the least volatile, London more, New York the most.", "quote": "basically Asian session has less volatility in the market but London session has a bit more", "t": "00:04:17"},
+        {"kind": "management", "label": "Re-entry", "tag": "E", "text": "After a stop-out, if the losing candle still closed in the trade's direction, enter again on the next candle.", "quote": "even though this was a losing candle it did close bearish so it did give us the indication that the market could still be pushing to the downside", "t": "00:05:46"},
+        {"kind": "management", "label": "Re-entry long", "tag": "E", "text": "Long side of the same rule: the stopped candle closed bullish, so enter again on the next candle.", "quote": "it did close bullish so we would still be entering on the next candle", "t": "00:09:36"},
+        {"kind": "management", "label": "Structure holds", "tag": "E", "text": "The re-entry stands only while structure has not broken back the other way.", "quote": "even though this one hit our stop loss remember the candle did close bullish and we're waiting to see if the market was going to break structure back down", "t": "00:08:00"},
+        {"kind": "entry", "label": "Stop candle break", "tag": "E", "text": "A losing candle that itself breaks structure is a new signal, traded on the next candle.", "quote": "we also have a breakup structure with this same losing candle right over here in the market let's see what happens on this next candle", "t": "00:08:45"},
+        {"kind": "exit", "label": "Market close", "tag": "E", "text": "A trade still open close to the market close may be closed before it, at the trader's discretion.", "quote": "you was very close to the close of market so you might have actually closed that trade just beforehand", "t": "00:06:30"},
+        {"kind": "risk", "label": "Spread", "tag": "E", "text": "A wide broker spread can hit the stop on a trade that later reaches the target.", "quote": "if you're spreading your broker it's wide that might have hit your stop loss", "t": "00:02:46"}
+      ],
+      "gaps": [
+        "Break of structure is not defined in this video (he refers to a separate 30-minute course): which swings count (Williams fractals suggested, period not stated) and whether the break needs a candle close beyond the swing or only a wick.",
+        "Whether every break counts in both directions (the examples trade continuation and reversal breaks) or only breaks with the prevailing structure.",
+        "The stop distance is derived from 1:2 and the 20-pip target, never said; the pip size on gold is not defined (common XAUUSD convention 1 pip = $0.10, so 20 pips = $2.00 and the stop $1.00).",
+        "Session: 'pick a session that's good for you'; no clock times; the examples trade Asian, London and New York.",
+        "Trades per day: the title promises '20 pips a day' but the examples take every break, several a day; whether to stop after the first win is not said.",
+        "What to do when a new break comes while a trade is open (one position at a time?) and when the stopped-out candle closed against the trade.",
+        "The FXN Asian range indicator is added but its role is never explained.",
+        "Closing before the market (weekend) close is left to discretion; no break-even, trailing or risk per trade."
+      ],
+      "similar_existing": ["RU-04", "VAS-02"],
+      "similar_note": "RU-04 also trades a break of the last Williams fractal but only with the 200 MA trend and 1.5R; VAS-02 is a 1-hour close above the last higher high (long only, 1R). This one trades every 15-minute structure break both ways with a fixed 10-pip stop and 20-pip target and re-enters after a stop while the structure holds."
+    }
+  ]
+}

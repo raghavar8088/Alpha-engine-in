@@ -764,6 +764,70 @@ YCG2B_STRATEGIES = (
 YCG2B_IDS = frozenset(_r[0] for _r in YCG2B_STRATEGIES)
 for _sid, _name, _ch, _mkts in YCG2B_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YCG2, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+# YouTube 50 gold strategies (backend/research/youtube_gold_50_2026_12, 4 Dec 2026): the owner's brief - 20 scalping, 15 intraday,
+# 5 price-action, 5 breakout / momentum and 5 SMC / ICT methods found with YouTube searches, each video read from
+# its captions and written as exact rules (read/<video>.json: E stated, I inferred, each with its video time;
+# the A rules the code assumed are in each record's assume list), checked for look-ahead and fills, version v1,
+# backtested on five years of spot gold
+# (g50_backtest.py). They trade from settings.YG50_START_T, flat at the start, Rs 10 lakh each, on Delta
+# Exchange's XAUTUSD candles with simulated orders only; new entries obey their own switches
+# (cycle._yg50_gate, premium_meta yg50_controls), exits never do.
+YG50 = "youtube_gold_50"
+YC_SOURCES = YC_SOURCES + (YG50,)
+YG50_STRATEGIES = (
+    ('XS-01', "Gold 1-minute EMA 5 / 12 cross on the EMA 200's side with RSI (21) beyond 50, London and New York only, the first four setups of a trending move; stop a few pips past the EMA 12, 1.5R", 'The Trade Meta', ('XAUUSD',)),
+    ('XS-02', "Gold 1-minute dual RSI: RSI 5 out of a dip under 30 (over 70) crossing RSI 21 beyond 50, on the EMA 21's side with the EMA 9 agreeing; stop past the pullback low (above the candle for sells), out on the RSI cross back", 'Modern Scalping', ('XAUUSD',)),
+    ('XS-03', "Gold 5-minute four green (red) candles in a row, buy (sell) the break of the last candle's high (low); stop just past its other end; stop to cost at 1:1, then trailed one R behind; 12:00-22:00 IST", 'Forex Dham', ('XAUUSD',)),
+    ('XS-04', 'Gold 1-minute EMA 50/100/150 fanned and sloped: pullback through the 50 testing the 100 (never the 150), buy (sell) the first candle back past the 50; stop just beyond the pullback, 1.5R', 'Trading Journal', ('XAUUSD',)),
+    ('XS-05', 'Gold 1-minute Heikin Ashi: price on the EMA 21 side, Supertrend (21, 2.2) and two candles agreeing, enter after the first strong candle following a pullback to the EMA 21; stop behind the last swing, 1:1', 'Modern Scalping', ('XAUUSD',)),
+    ('XS-06', 'Gold 1-minute EMA 50/150 trend: pullback to the EMA 150, Stochastic (5,5,5) cross in the zone, close back beyond the EMA 50; stop at the recent swing, 1.5R', 'Switch Stats', ('XAUUSD',)),
+    ('XS-07', 'Gold 1-minute Parabolic SAR flip with price beyond the EMA 50 and 200 (50 over 200 for longs); stop at the first dot of the new side, 1.5R', 'Daily Investments', ('XAUUSD',)),
+    ('XS-08', 'Gold 5-minute New York open fade, short only: price above its level 3 hours before the open yet below the EMA 150, red close below the EMA in the first 15 minutes; stop and target 3 ATR', 'Transparent Fx Academy', ('XAUUSD',)),
+    ('XS-09', "Gold 1-minute smart-money session sweep: London sweeps the Asia high (low), New York sweeps London's; close back beyond the last candle run of the extreme (CISD), limit at 50% of the leg, stop past the extreme, 1:2", 'The Simplified Trader', ('XAUUSD',)),
+    ('XS-10', 'Gold smart-money 1-minute entry after a 5-minute swing sweep: structure shift with a fair value gap, entry at the gap, 10:00-11:00 New York; stop beyond the swing, 1:2, half off at 0.75R', 'The Trading Tiger', ('XAUUSD',)),
+    ('XS-11', "Gold 1-minute close back across the 10 EMA with the Stochastic RSI turning, retest then break of that candle's high (low); stop at the swing low (high), 1:2", 'CoinSwitch  and Nifty Technicals by AK', ('XAUUSD',)),
+    ('XS-12', 'Gold 1-minute rejection off the Linear Regression Curve (21) or EMA 21 in the 15-minute LRC/EMA trend; stop beyond the LRC, 1:1', 'CoinSwitch  and Nifty Technicals by AK', ('XAUUSD',)),
+    ('XS-13', 'Gold smart-money method on 1-minute entries: Asia/London/previous-day liquidity swept, 1-minute change of character, retrace into the fair value gap with a rejection candle; stop beyond the sweep, target the next liquidity', 'Trader Ralf', ('XAUUSD',)),
+    ('XS-14', 'Gold 1-minute Bollinger (30, 2) close beyond the band, then an engulfing or 60% reversal bar with RSI (14) crossing 25 / 80, against the move; stop 2 ATR, target 4 ATR, 3 trades a day from 10:15 to 14:00 IST', 'Dhan', ('XAUUSD',)),
+    ('XS-15', "Gold 1-minute wick-liquidity scalp: the next candle takes a candle's wick and closes inside it, enter as its high (low) breaks, stop beyond it, 1:3", 'The Sisodiya Trades', ('XAUUSD',)),
+    ('XS-16', "Gold 1-minute EMA 200 side, candle in the outer Bollinger (25, 2) zone, Stochastic (10, 3, 3) cross out of the extreme with a candle of the trade's colour; stop at the 3-deviation band, 1:1.5", 'trader misterius', ('XAUUSD',)),
+    ('XS-17', 'Gold London / New York open pullback: 1h and 15m EMA 50/200 agree, 15m EMA 50 touch, 5-minute 60% wick or engulfing at the close; stop past 3 candles + 50 cents, $3 partial, 2R', 'XAUUSD STRATEGY', ('XAUUSD',)),
+    ('XS-18', 'Gold 2-minute EMA 21/50 pullback: close back beyond the EMA 21 with RSI (14) beyond 50, stop one tick past the candle, 1.5R, first 2.5 hours of London and 3 hours of New York (10 minutes after its open)', 'ForexMindsHub', ('XAUUSD',)),
+    ('XS-19', 'Gold 5-minute New York-open candle: first close outside its range, stop at the far end, 7R, one trade a session', 'SimplySafeFx', ('XAUUSD',)),
+    ('XS-20', 'Gold 1-minute CCI (20) cross of +100 (-100) at market, 10-pip hard stop, then a 2 x ATR (14) trailing stop; New York open and London overlap only', 'Street Scalper', ('XAUUSD',)),
+    ('XI-01', 'Gold 15-minute Heikin Ashi pullback: the EMA 50 sloping, price comes to the 50 and the first no-wick candle closes back past it, in at the next open; stop at the 50, target the previous swing', 'The Moving Average', ('XAUUSD',)),
+    ('XI-02', 'Gold 30-minute 5/8/13 EMA: the 5 crosses the 8, then a bar closes beyond all three EMAs; stop at the last swing, 1:2', 'HowToTrade', ('XAUUSD',)),
+    ('XI-03', 'Gold 15-minute EMA 10/20 cross with CCI (20) on the same side of zero; entry at the close, stop at the last swing, 1.5R', 'Trading Data', ('XAUUSD',)),
+    ('XI-04', 'Gold 15-minute Supertrend (10, 3) buy/sell flip with Supertrend (20, 5) already agreeing; stop at the recent swing, 1:1.5', 'TradeIQ', ('XAUUSD',)),
+    ('XI-05', "Gold 15-minute EMA 9/30 re-cross with the EMA 200 trend, buy (sell) the first close beyond the pullback's last swing; stop at the EMA 30, 1.5R", 'Soheil PKO', ('XAUUSD',)),
+    ('XI-06', "Gold 1-hour EMA 9/20 cross, sloping and separating, first pullback into the zone; enter the first close beyond the minor swing's body; stop past the pullback, 2R", 'Trading Data', ('XAUUSD',)),
+    ('XI-07', 'Gold Asia opening range: first 30 minutes after 18:00 New York, a 5-minute close outside it, stop at the range midpoint, take profit 2.2, closed at 01:00 New York; no Sundays', 'QuantCrawler', ('XAUUSD',)),
+    ('XI-08', 'Gold smart-money 15-minute fresh range: structure break leaving a fair value gap, the gap respected by wicks, enter the close outside it; stop past that candle, 2:1; Asia, London and New York windows', 'Mulham Trading', ('XAUUSD',)),
+    ('XI-09', 'Gold 15-minute close beyond the EMA 20 with a MACD turn within 5 bars; stop beyond the recent swing, out on a close back through the EMA', 'BKTraders - Boris Schlossberg', ('XAUUSD',)),
+    ('XI-10', "Gold smart-money liquidity sweep of the previous day's high (low) on 1-hour closes: a 1-hour close back inside, stop just beyond the sweep, target the previous day's low (high)", 'Hitesh Thakran Unfiltered', ('XAUUSD',)),
+    ('XI-11', 'Gold 1-hour RSI (14) regular divergence (new high / low, RSI lower high / higher low) with an engulfing or pin-bar confirmation; stop just beyond the divergence high / low, target the previous swing point', 'The Forex Geek', ('XAUUSD',)),
+    ('XI-12', 'Gold 15-minute Bollinger (20, 2) W/M: band touch, second low sweeps the first, entry after two closes beyond the neckline, stop under the low, 1.25R on half, then trail on the middle line', 'HOLD with Priyank', ('XAUUSD',)),
+    ('XI-13', 'Gold 15-minute +DI/-DI cross in the London session with Chande momentum (50) over its EMA 50 and a close inside the Keltner lines; stop at the NNFX ATR line (3 x ATR), 1.5R', 'TradeSmart', ('XAUUSD',)),
+    ('XI-14', 'Gold 1-hour Heikin Ashi entry after a pullback into the EMA 20 / 50 band, 4-hour EMA 20 / 50 trend; stop one tick past the pullback extreme, 1:2', 'Pipnotion', ('XAUUSD',)),
+    ('XI-15', 'Gold 30-minute change of character: a close over the last lower high (1-hour EMA 200 side), limit buy at the broken level, stop below the lower low, target half the risk', 'Backtest Lab', ('XAUUSD',)),
+    ('XP-01', 'Gold 5-minute structure scalp: after the second break of structure, an engulfing candle back between the broken level and the low (high) before the break; stop past that low (high), half at 1:1 with break-even, the rest at 1:2', 'P4 Provider', ('XAUUSD',)),
+    ('XP-02', 'Gold 5-minute long run on one side of the 50 EMA, break through it, change of structure, then the retest of the broken swing; stop past the last structure, target the extreme the break made', 'SamTeeTrades', ('XAUUSD',)),
+    ('XP-03', 'Gold 1-hour EMA 50 trend, two or more pullback candles, engulfing swing candle entered at its close; stop beyond its swing, 1:2, only with room to the next 4-hour level', 'Asia Forex Mentor - Ezekiel Chew', ('XAUUSD',)),
+    ('XP-04', 'Gold 1-minute three-drive stop hunt at support: price sweeps below the support after a second bullish touch, then closes above the high it was pushed down from; stop at the support, target the previous high', 'Stock Menthol', ('XAUUSD',)),
+    ('XP-05', 'Gold 1-hour pin bar (wick at least twice the body, body under 33%) with EMA 50/200 trend, 1.5 ATR stop beyond the candle, 2:1, out after 50 candles', 'CodeTrading', ('XAUUSD',)),
+    ('XB-01', 'Gold 15-minute break of structure (the last Williams fractal) either way, in on the next candle; 10-pip stop, 20-pip target (1:2), in again after a stop while the structure holds', 'EZ Forex', ('XAUUSD',)),
+    ('XB-02', 'Gold Asian box (20:00 to midnight New York) broken by a 1-hour close, an hour back within $5 of the edge closing outside again; stop $3 past the retest inside the box, target the box height', 'XAUUSD Global', ('XAUUSD',)),
+    ('XB-03', "Gold previous day's high / low stop orders at the new day's start (one cancels the other); stop 10% and target 25% of the previous day's range from the entry", 'Trading Steady', ('XAUUSD',)),
+    ('XB-04', 'Gold hourly breakout of the London 4-8 AM range: a candle opens inside and closes beyond it, enter on the next candle, stop at the opposite side of the range, 1.5R, skip a candle over 2x the previous ATR', 'Trading Steady', ('XAUUSD',)),
+    ('XB-05', "Gold 5-minute 7:00 PM IST candle box: the first candle wholly outside it, enter at its close, stop just past the box's 50% line, 1:2", 'The Trading Pinnacle', ('XAUUSD',)),
+    ('XM-01', "Gold previous day's high (low) broken, a 1-minute close back through the second fair value gap formed beyond it; stop past the high (low) since the break, 1:2", 'Bankswithsam', ('XAUUSD',)),
+    ('XM-02', "Gold previous day's high (low) crossed: the first 1-minute red (green) candle at each fresh extreme beyond it, sold (bought) when the next candle breaks its low (high); stop past that candle, half at the swing the run started from, the rest at the next swing", 'Stock Learners', ('XAUUSD',)),
+    ('XM-03', "Gold Asian range (05:30-09:30 IST) fake-out on 15 minutes in the 11:30-14:30 or 16:30-19:30 IST window, in on a 5-minute close through the last swing; stop past the fake-out, half at 2R with break-even, the rest at the range's far side, out by 21:30 IST", 'Satish K Finances', ('XAUUSD',)),
+    ('XM-04', 'Gold Asian session (8 PM New York): the pre-Asian 4-hour high (low) swept, a 1-minute break of the last low (high) with a fair value gap, in from the gap, stop beyond the sweep, 1:3, break-even at 1:1', 'RBI FOREX', ('XAUUSD',)),
+    ('XM-05', 'Gold 15-minute fair value gap short after a swing high is taken and the swing low broken: limit at the first touch of the gap, stop above the gap, target the swing low (long side mirrored)', 'Tom Crown', ('XAUUSD',)),
+)
+for _sid, _name, _ch, _mkts in YG50_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, YG50, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
 # Version 2 (backend/research/youtube_v2_2026_11, 29 Nov - 1 Dec 2026): the owner's 100-channel Indian list
 # (list G; batch 1 = channels 1-25), each video read from its captions with the Trading Video Lab and every
 # complete method written as exact rules (cards/<video>.txt: E stated in the video with its time, A assumed),

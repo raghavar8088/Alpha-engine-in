@@ -1,0 +1,81 @@
+{
+ "video": "HeL61evZSjA",
+ "channel": "Kingjum Production",
+ "title": "35% Win Rate but Still Making Money? Gold XAUUSD Backtest Shocked Me",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD) manual backtest of February 2026; no chart timeframe is stated. The entry is a break of a support or resistance level by a big-volume candle that is never defined (which level, how many candles, how much volume), and he prefers the Asian or US session but gives no hours. The only fixed numbers are a 100-pip stop and a 200-pip target.",
+ "gave": "A level-break entry on judgement with a 100-pip stop and 200-pip target, shown over a month of manual trades",
+ "strategies": [
+  {
+   "long_entry": "Buy when a resistance level is broken by a strong candle (judgement)",
+   "short_entry": "Sell when a support level is broken",
+   "confirmation": "not stated",
+   "stop": "100 pips",
+   "target": "200 pips",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "He prefers entering in the Asian or US session",
+   "market_conditions": "not stated",
+   "avoid": "He does not trade high-impact news",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Creator reports about 15 wins and 28 trades in February 2026, net about 300 pips",
+   "name": "Gold break of a support / resistance level by a strong candle, stop 100 pips, target 200 pips (level and candle undefined)",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "Buy when price breaks a resistance level with one to three strong candles and sell when it breaks a support level, with a 100-pip stop and 200-pip target. Which levels count and what makes the candle strong are not defined.",
+   "rules": [
+    {
+     "kind": "stop",
+     "label": "SL 100",
+     "tag": "E",
+     "text": "Stop loss 100 pips",
+     "quote": "Profits uh SL 100 pips Take profit is 200 pips profit.",
+     "t": "00:01:40"
+    },
+    {
+     "kind": "target",
+     "label": "TP 200",
+     "tag": "E",
+     "text": "Take profit 200 pips",
+     "quote": "Profits uh SL 100 pips Take profit is 200 pips profit.",
+     "t": "00:01:40"
+    },
+    {
+     "kind": "entry",
+     "label": "Break",
+     "tag": "E",
+     "text": "Buy when a resistance level is broken",
+     "quote": "We got confirmation to buy the position in here when the break out the level resistance in here.",
+     "t": "00:03:56"
+    },
+    {
+     "kind": "session",
+     "label": "Asian or US",
+     "tag": "E",
+     "text": "He prefers to enter in the Asian or US session",
+     "quote": "when I have the confirmation, my setup is enter the Asian session or US session.",
+     "t": "00:17:01"
+    }
+   ],
+   "gaps": [
+    "How a support or resistance level is identified",
+    "What counts as a strong breaking candle (volume, body size, number of candles, close beyond)",
+    "Chart timeframe never stated",
+    "Whether entry is at market or on a stop order",
+    "Session hours and time zone",
+    "Pips on gold are not defined (price units)",
+    "News avoidance rule is only said, not defined"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match; too undefined."
+  }
+ ]
+}

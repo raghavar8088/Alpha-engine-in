@@ -1,0 +1,48 @@
+{
+  "video": "PSbjFBGT42U", "channel": "Transparent Fx Academy", "title": "I Tested One 5-Minute Gold Scalping Strategy for 5 Years", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (red 5-minute close below the EMA 150 in the first 15 minutes after the New York cash open, with price above its level 3 hours earlier), stop (3 ATR) and target (3 ATR) are all spoken. Demonstrated on XAUUSD.",
+  "gave": "A short-only 5-minute gold scalp at the 9:30 New York open: price above its 3-hours-ago level but below the EMA 150, first red close, 3 ATR (14) stop and 3 ATR target",
+  "strategies": [
+    {
+      "name": "Gold 5-minute New York open fade: above the 3-hours-ago price but below the EMA 150, first red close in 15 minutes, short only, 3 ATR stop and target",
+      "category": "intraday",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "EMA", "settings": "150, close"}, {"name": "ATR", "settings": "14"}],
+      "summary": "Short only around the 9:30 New York cash open. If price is higher than it was three hours earlier yet still below the EMA 150, a red 5-minute close below the EMA within the first three candles after the open is a sell. Stop and target are both 3 ATR away.",
+      "long_entry": "not stated (short only)",
+      "short_entry": "Sell when one of the three 5-minute candles in the 15 minutes after the 9:30 New York cash open closes red below the EMA 150, while price is above where it was 3 hours before the open.",
+      "confirmation": "Price now higher than 3 hours before the open, and price below the EMA 150.",
+      "stop": "3 times ATR (14).",
+      "target": "3 times ATR (14), the same distance as the stop.",
+      "rr": "1:1 (both 3 ATR)",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "1% risk per trade in the baseline test; scaled up for a 30% maximum drawdown in the second test",
+      "session": "New York cash open 9:30 a.m. New York time, 15 minutes (three 5-minute candles)",
+      "market_conditions": "A market that looks strong into the open (above its 3-hours-ago level) but still under the EMA 150",
+      "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated",
+      "risk_rules": "1% per trade baseline",
+      "claims": "5-year XAUUSD backtest, 185 trades, 10,000 to 74,127.65 when scaled, 29.88% max relative drawdown, every year profitable; the speaker says it is not yet validated",
+      "rules": [
+        {"kind": "session", "label": "NY open", "tag": "E", "text": "Trade the 5-minute chart at the 9:30 New York cash open.", "quote": "Now, of course, we are on the five minutes time frame, and we are on gold.", "t": "00:00:46"},
+        {"kind": "filter", "label": "Above 3h ago", "tag": "E", "text": "Price now must be above where it was three hours before the cash open.", "quote": "Just are we above where we were three hours ago before the New York cash open. That is the first rule", "t": "00:01:28"},
+        {"kind": "filter", "label": "Below EMA150", "tag": "E", "text": "Price must be below the 150-period EMA.", "quote": "we want the price to be above what we were three hours ago, but we want the price to be below that moving average", "t": "00:02:11"},
+        {"kind": "setup", "label": "Short only", "tag": "E", "text": "Only shorts are traded.", "quote": "That is why this is a short only strategy.", "t": "00:02:54"},
+        {"kind": "entry", "label": "Red close", "tag": "E", "text": "Within the three 5-minute candles of the first 15 minutes after the open, a candle closing red below the EMA 150 is the sell signal.", "quote": "So if a a candle closes red below the 150 moving average, that is our entry signal", "t": "00:03:35"},
+        {"kind": "stop", "label": "3 ATR stop", "tag": "E", "text": "Stop loss is 3 times ATR.", "quote": "We have a stop loss which is three times the ATR and we have a take profit", "t": "00:03:35"},
+        {"kind": "target", "label": "3 ATR target", "tag": "E", "text": "Take profit is 3 times ATR, same distance as the stop.", "quote": "essentially we have a the same distance to the stop and the take profit and both of them are three ATR", "t": "00:04:20"},
+        {"kind": "setup", "label": "ATR period", "tag": "E", "text": "ATR period is the standard 14.", "quote": "The standard one, the standard ATR if you pull it up on any charting software is usually 14.", "t": "00:04:20"}
+      ],
+      "gaps": [
+        "Which price three hours earlier is compared (open or close of the candle, which exact bar) and at what moment it is compared (at 9:30 or on each candle)",
+        "Whether the red candle must also have closed below the EMA only (stated) or its open must be below it too",
+        "Entry price (assumed the close of the red candle), whether a limit or market order",
+        "Maximum trades per day if a second red close appears in the 15 minutes",
+        "Whether the ATR is read at the signal candle",
+        "Time-based exit, trailing and break-even: not stated; trade ends at stop or target only"
+      ],
+      "similar_existing": ["TP-05"], "similar_note": "Related only by the 9:30 New York open; different trigger (EMA 150 and 3-hour comparison, short only, ATR stop and target)."
+    }
+  ]
+}

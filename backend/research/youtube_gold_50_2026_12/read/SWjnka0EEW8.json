@@ -1,0 +1,66 @@
+{
+  "video": "SWjnka0EEW8",
+  "channel": "The Trade Meta",
+  "title": "1 Minute RSI Scalping Strategy (SUPER ACCURATE)",
+  "language": "en",
+  "verdict": "complete",
+  "why": "States an objective trigger (market order at the close of the candle on which the EMA 5 crosses the EMA 12, price on the EMA 200's side, RSI (21) on the same side of 50), the stop (a few points beyond the EMA 12) and the exit (1.5 times the risk); London and New York sessions only. Demonstrated on GBPUSD 1-minute and presented as working on any liquid market (generic; found by the gold search); the gold stop buffer is open.",
+  "gave": "a 1-minute EMA 5 / 12 cross on the EMA 200 side with RSI (21) above / below 50, market at the candle close, stop a few points beyond the EMA 12, 1.5R, London and New York only, 2-4 trades per trend move",
+  "strategies": [
+    {
+      "name": "1-minute EMA 5 / 12 cross on the EMA 200 side with RSI (21) beyond 50; stop a few points past the EMA 12, 1.5R (London / New York)",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [
+        {"name": "EMA", "settings": "5, 12 and 200 (source not stated)"},
+        {"name": "RSI", "settings": "length 21, middle line 50"}
+      ],
+      "summary": "Trend-following pullback scalp on the 1-minute chart: longs only above the EMA 200, shorts only below it. The trigger is the close of the candle on which the EMA 5 crosses the EMA 12 in the trend's direction with RSI (21) on the same side of 50; enter with a market order at that close, stop a few points beyond the EMA 12 (4-6 pips on GBPUSD), target 1.5 times the risk. Trade only in London and New York and only the first few pullbacks (2-4 trades) of a trend move.",
+      "long_entry": "At the close of the candle on which the EMA 5 crosses above the EMA 12, with price above the EMA 200 and RSI (21) above 50: buy with a market order.",
+      "short_entry": "At the close of the candle on which the EMA 5 crosses below the EMA 12, with price below the EMA 200 and RSI (21) below 50: sell with a market order.",
+      "confirmation": "RSI (21) above 50 for longs, below 50 for shorts (momentum on the cross's side); price on the EMA 200's side.",
+      "stop": "A few points below (long) / above (short) the EMA 12 - about 4-6 pips on GBPUSD.",
+      "target": "1.5 times the risk.",
+      "rr": "1:1.5",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "London and New York sessions only.",
+      "market_conditions": "Trending market (trend-following pullback); the trend eventually consolidates or reverses, so only its first few pullbacks are traded.",
+      "avoid": "Trading outside London / New York; pullbacks after the first two to four trades of a trend move.",
+      "reentry": "If already in a trade and another valid setup appears, it can be taken too.",
+      "max_trades": "About two to four trades at most on any one trending move.",
+      "risk_rules": "not stated",
+      "claims": "'crazy high win rate'; walkthrough tallies of four wins and one loss in under two hours, three wins in under an hour, four winning trades in a row (claims, not results)",
+      "rules": [
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Shown on the 1-minute GBPUSD chart.", "quote": "for this strategy we're going to be on the British pound versus the US Dollar on the one minute chart", "t": "00:00:02"},
+        {"kind": "setup", "label": "RSI 21", "tag": "E", "text": "RSI length 21 (middle band at 50 made visible).", "quote": "under the inputs tab we're going to change the RSI length to 21.", "t": "00:00:45"},
+        {"kind": "filter", "label": "EMA 200 side", "tag": "E", "text": "Buys only when price is above the EMA 200, sells only when it is below.", "quote": "we only look for by setups when price is above the 200 period EMA and cell setups when price is below the 200 period EMA", "t": "00:02:08"},
+        {"kind": "filter", "label": "RSI 50", "tag": "E", "text": "Bullish momentum = RSI above 50, bearish = RSI below 50.", "quote": "bullish momentum is when the RSI is above the 50 line and bearish momentum is when the RSI is below the 50 Line", "t": "00:02:08"},
+        {"kind": "entry", "label": "Long trigger", "tag": "E", "text": "Long at the close of the candle on which the EMA 5 crosses above the EMA 12.", "quote": "we enter a long trade at the close of the candle when the five period EMA crosses the 12th period EMA to the upside", "t": "00:02:49"},
+        {"kind": "filter", "label": "Long filters", "tag": "E", "text": "For the long: price above the EMA 200 and RSI above 50.", "quote": "we make sure price is above the 200 period EMA and the RSI must be above the 50 level", "t": "00:02:49"},
+        {"kind": "entry", "label": "Market at close", "tag": "E", "text": "With all conditions met, enter with a market order at the candle close.", "quote": "when all conditions are met we enter the trade with a market order at the candle close", "t": "00:02:49"},
+        {"kind": "stop", "label": "Past EMA 12", "tag": "E", "text": "Long stop a few points below the EMA 12 (about 4-6 pips on GBPUSD).", "quote": "we place our stop loss a few points below the 12 period EMA this would be about a four to six pip stop loss", "t": "00:02:49"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Target 1.5 times the risk.", "quote": "stop loss a few points below the 12 EMA and we shoot for one and a half times our risk", "t": "00:03:31"},
+        {"kind": "entry", "label": "Short trigger", "tag": "E", "text": "Shorts are the mirror: the EMA 5 crossing below the EMA 12.", "quote": "the same rules for entering a trade is the same but opposite we enter a silt read when the five period EMA crosses the 12th period eme", "t": "00:05:01"},
+        {"kind": "filter", "label": "Short filters", "tag": "E", "text": "For the short: price below the EMA 200 and RSI below 50.", "quote": "to the downside we make sure price is below the 200 period EMA and the RSI must be below the 50 level", "t": "00:05:43"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Short stop a few points above the EMA 12 (about 4-6 pips).", "quote": "we place our stop loss a few points above the 12 period EMA about a four to six pip stop loss in total", "t": "00:05:43"},
+        {"kind": "management", "label": "Stacking", "tag": "E", "text": "A new valid setup may be taken while already in a trade.", "quote": "if you're already in a trade and you see another setup you can go ahead and take it", "t": "00:05:01"},
+        {"kind": "session", "label": "London / NY", "tag": "E", "text": "Trade only during the London and New York sessions.", "quote": "you only want to trade this trading strategy during the London and New York sessions when spreads are the lowest", "t": "00:07:13"},
+        {"kind": "risk", "label": "Max per trend", "tag": "E", "text": "Trade only the first few pullbacks of a trend - about two to four trades at most per trending move.", "quote": "consider trading only the first few pullbacks of the trend about two to four trades Max on any one trending move", "t": "00:07:53"}
+      ],
+      "gaps": [
+        "'A few points' beyond the EMA 12: the buffer for gold is not given (4-6 pips on GBPUSD).",
+        "Whether the stop uses the EMA 12 value at the signal candle is not stated.",
+        "Price source of the EMAs and RSI is not stated.",
+        "'Price above the 200 EMA' - close or the whole candle - is not stated.",
+        "Exact London and New York hours are not stated (a third-party sessions indicator is only used to display them).",
+        "What ends a 'trending move' for the two-to-four-trade cap is not defined.",
+        "No break-even, trailing, time exit or end-of-session close.",
+        "Shown on GBPUSD; nothing is said about gold."
+      ],
+      "similar_existing": ["TED-01", "TD-01"],
+      "similar_note": "TED-01 is the same family (fast EMA cross + RSI filter + EMA 200 side) but on 15 minutes with EMA 8 / 21, RSI 60 / 40, a Bollinger stop and 1:6; TD-01 is a 9 / 20 cross at a tested level, 1.5R. This one is a 1-minute EMA 5 / 12 cross, RSI (21) 50, stop past the EMA 12, 1.5R, London / New York, 2-4 trades per trend."
+    }
+  ]
+}

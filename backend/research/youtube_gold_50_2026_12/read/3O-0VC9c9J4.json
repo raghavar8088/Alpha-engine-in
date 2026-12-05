@@ -1,0 +1,56 @@
+{
+  "video": "3O-0VC9c9J4", "channel": "VasilyTrader", "title": "Top 5 Best Candlestick Patterns for Gold XAUUSD Trading", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Shown on gold (XAUUSD) charts, one example named as hourly. Doji, rejection and momentum candles are explained as context only. Engulfing and inside-bar have an entry and a stop, but the target is 'the closest strong resistance/support', a judgement he never defines, and no timeframe or size filter is given.",
+  "gave": "five candlestick patterns; two (engulfing, inside bar) come with entry at the close / breakout, stop beyond the pattern, target the nearest strong level",
+  "strategies": [
+    {
+      "name": "Gold engulfing candle: enter at its close, stop beyond its extreme, target the closest strong level (hourly example)",
+      "category": "price_action",
+      "timeframes": ["1h"],
+      "indicators": [],
+      "summary": "A candle whose body engulfs the whole previous opposite candle and closes strictly beyond it signals the side. Enter at the close of the engulfing candle with the stop beyond its far end and aim at the nearest strong support or resistance.",
+      "long_entry": "Bullish engulfing candle closes strictly above the previous bearish candle's range; enter after it closes.",
+      "short_entry": "Bearish engulfing candle closes strictly below the previous bullish candle's range; enter at the level of its close.",
+      "confirmation": "not stated",
+      "stop": "Long: below the low of the engulfing candle. Short: above its high.",
+      "target": "At least the closest strong resistance (long) / support (short).",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "not stated", "avoid": "not stated", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "Bull engulf", "tag": "E", "text": "A bullish engulfing candle engulfs the whole previous bearish candle's range and closes strictly above it.", "quote": "A bullish engulfing candle should engulf the entire range of a previous bearish candle and strictly close above that.", "t": "00:05:42"},
+        {"kind": "entry", "label": "Entry at close", "tag": "E", "text": "Enter after the engulfing candle closes.", "quote": "The best entry for trading bullish engulfing candle is to enter the trade after the engulfing candle closes.", "t": "00:06:26"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop below the engulfing candle's low; target the closest strong resistance.", "quote": "Your stop loss should lie below the low of the engulfing candle and you should aim at the closest strong resistance.", "t": "00:06:26"},
+        {"kind": "setup", "label": "Bear engulf", "tag": "E", "text": "A bearish engulfing candle engulfs the previous bullish candle's range and closes strictly below it.", "quote": "A bearish engulfing candle should engulf the entire range of a previous bullish candle with its body and strictly close below that.", "t": "00:06:26"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the engulfing candle's high; take profit at least at the closest strong support.", "quote": "Your stop loss should lie above its high and your take profit should be at least the closest strong support.", "t": "00:07:10"}
+      ],
+      "gaps": ["'closest strong resistance/support' is a judgement with no definition", "no timeframe rule (only one hourly example)", "no minimum candle size, no trend or location filter", "'engulf' by range vs by body is stated both ways (entire range / with its body)", "no rule for stop distance too large"],
+      "similar_existing": ["TL-04", "YT-14"], "similar_note": "TL-04 adds EMA 200 and RSI 50; this is the bare engulfing candle with a nearest-level target"
+    },
+    {
+      "name": "Gold inside bar: mother bar breakout close, stop beyond the mother bar, target the next strong level",
+      "category": "price_action",
+      "timeframes": ["not stated"],
+      "indicators": [],
+      "summary": "A mother bar followed by at least one candle closing inside its range is a consolidation. A candle closing beyond the mother bar's range gives the signal; stop goes on the far side of the mother bar.",
+      "long_entry": "A candle closes above the mother bar's range; enter immediately after that breakout candle closes.",
+      "short_entry": "A candle closes below the mother bar's range; enter on the level of the lows of the breakout candle.",
+      "confirmation": "not stated",
+      "stop": "Long: below the lows of the mother bar. Short: above the highs of the mother bar's range.",
+      "target": "The closest / next strong support (short) or resistance (long).",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "after a strong move, price consolidates", "avoid": "not stated", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "Inside bars", "tag": "E", "text": "Candles after the mother bar that close strictly inside its range are inside bars.", "quote": "Consequent candles that strictly close within the range of the mother's bar will be called inside bars.", "t": "00:07:56"},
+        {"kind": "entry", "label": "Breakout", "tag": "E", "text": "A candle closing above or below the mother bar's range is the signal.", "quote": "a breakout and the candle close above or below the range of the mother's bar will be a strong signal.", "t": "00:07:56"},
+        {"kind": "entry", "label": "Short entry", "tag": "E", "text": "Short entry on the level of the lows of the breakout candle.", "quote": "The best entry for trading this candlestick pattern is to open the trade on the level of the lows of a breakout candle.", "t": "00:08:39"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Short stop above the highs of the mother bar's range.", "quote": "Set your stop loss above the highs of the range of the mother's", "t": "00:08:39"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Long: stop below the lows of the mother bar; target the next strong resistance.", "quote": "Set your stop loss below the leaves of the mother bar and aim at the next strong resistance.", "t": "00:10:01"}
+      ],
+      "gaps": ["target 'closest strong support/resistance' undefined", "no timeframe stated", "long entry given as 'immediately after the breakout candle closes' while the short is 'the level of the lows of the breakout candle'; the two differ", "no minimum number of inside bars beyond 'at least three candles' in total", "no trend or location filter"],
+      "similar_existing": ["PT-04", "AF-03"], "similar_note": "PT-04 is a 4-hour inside bar in the trend with 2R; AF-03 is the inside day"
+    }
+  ]
+}

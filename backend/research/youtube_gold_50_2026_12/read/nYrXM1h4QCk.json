@@ -1,0 +1,72 @@
+{
+  "video": "nYrXM1h4QCk",
+  "channel": "exTRADING",
+  "title": "The BEST Heiken Ashi + 3 EMA Scalping Trading Strategy || Very High Winrate",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "The entry is objective: the EMA 9 and then the EMA 21 cross above the 55, and the buy is the close of the candle that breaks the previous swing high (shorts mirror it). The stop is offered two ways with no default (the previous swing, or a few pips past the entry candle), and so is the exit (the previous swing high/low as the target, or a trailing stop behind each swing). No timeframe is stated, and Heikin Ashi is only the chart type, not a rule. Generic video (it mentions a 'currency pair', no market named), found by the gold search.",
+  "gave": "a Heikin Ashi chart with EMA 9/21/55. After the 9 and then the 21 cross above (below) the 55, buy (sell) the close of the candle that breaks the previous swing high (low) of the range. Stop at the previous swing or a few pips past the entry candle; target the previous swing or trail behind swings",
+  "strategies": [
+    {
+      "name": "Heikin Ashi chart: EMA 9, then 21, crossed above (below) the 55, a close through the range's swing high (low); stop at the swing or a few pips past the entry candle; swing target or trail",
+      "category": "scalping",
+      "timeframes": ["not stated"],
+      "indicators": [
+        {"name": "EMA", "settings": "9, 21 and 55 (source not stated)"},
+        {"name": "Heikin Ashi", "settings": "the chart's candles"}
+      ],
+      "summary": "The chart uses Heikin Ashi candles to read the trend: a strong bullish trend is mostly bullish candles with few or no lower wicks. A long needs the EMA 9 and then the EMA 21 to cross above the EMA 55, and is bought at the close of the candle that breaks the previous swing high (the highest swing high of the range must break). Shorts mirror it, and the stop and the exit are each offered two ways.",
+      "long_entry": "Mark the highest swing high of the range; it must be broken before a long. The EMA 9 crosses above the EMA 55, then the EMA 21 also crosses above the 55, so both are above it. Buy at the close of the candle, after the crossover, that breaks the previous swing high on the left.",
+      "short_entry": "Mirror: mark the lowest swing low of the range; the EMA 9 and then the EMA 21 cross below the 55; sell at the close of the candle that breaks the previous swing low (here the captions say 'swing High').",
+      "confirmation": "EMA order: for an uptrend the 21 is below the 9 and above the 55, and the 55 is below both; reversed for a downtrend.",
+      "stop": "Two ways, no default: the previous swing low (high) as the reference, or a few pips below the entry candle's low (above its high). Not exactly 'on the line', and not too far.",
+      "target": "Two ways, no default: the previous swing high (low), or no fixed target and a trailing stop behind each swing.",
+      "rr": "not stated",
+      "trailing": "Option: trail the stop behind each swing as price moves in favour, until stopped out.",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trending markets; it performs poorly in ranges (many false signals).",
+      "avoid": "Ranging markets.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Title says 'Very High Winrate'; no numbers are given.",
+      "rules": [
+        {"kind": "setup", "label": "Heikin Ashi", "tag": "E", "text": "Trade on a Heikin Ashi chart instead of regular candles.", "quote": "so instead of buying and selling anywhere on the regular Candlestick chart we are going to use the hiking ashy", "t": "00:00:43"},
+        {"kind": "setup", "label": "HA trend", "tag": "E", "text": "A bullish Heikin Ashi trend is built mainly from bullish candles with no lower wicks.", "quote": "the hiking ashy trend is built primarily by bullish candles and is absent of lower candle wicks", "t": "00:03:31"},
+        {"kind": "setup", "label": "EMA 9 / 21", "tag": "E", "text": "EMA 9 is the short-term trend, EMA 21 the medium-term.", "quote": "nine period exponential moving average the shorter term Trend indicator 21 period exponential moving average the medium-term trend indicator", "t": "00:05:34"},
+        {"kind": "setup", "label": "EMA 55", "tag": "E", "text": "EMA 55 is the longer-term trend direction.", "quote": "55 period exponential moving average the longer term Trend Direction indicator", "t": "00:06:17"},
+        {"kind": "setup", "label": "range high", "tag": "E", "text": "Buy step 1: mark the highest swing high of the range; it must break before a long.", "quote": "pay attention to the highest swing high of the range because it needs to be broken to consider opening a long or by position", "t": "00:07:02"},
+        {"kind": "entry", "label": "9 over 55", "tag": "E", "text": "Buy step 2: the EMA 9 crosses above the EMA 55.", "quote": "step number two the nine exponential moving average must cross above the 55 exponential moving average", "t": "00:07:02"},
+        {"kind": "entry", "label": "21 over 55", "tag": "E", "text": "Buy step 3: wait for the EMA 21 to cross above the 55 as well.", "quote": "step number three wait for 21 exponential moving averages to cross above also the 55 exponential moving average", "t": "00:07:43"},
+        {"kind": "entry", "label": "both above", "tag": "E", "text": "The 9 and the 21 must both have crossed and be above the 55.", "quote": "that means the 9 and the 21 exponential moving averages must cross and be above the 55 exponential moving average", "t": "00:07:43"},
+        {"kind": "entry", "label": "close", "tag": "E", "text": "Buy step 4: buy at the close of the candle after the crossover.", "quote": "Step number four buy at the close of the Candlestick following the moving average crossover", "t": "00:07:43"},
+        {"kind": "entry", "label": "swing break", "tag": "E", "text": "Only buy at the close of the candle that breaks the previous swing high on the left.", "quote": "before buying watch for the previous swing high on the left side we should only buy from the close of the Candlestick that breaks the previous swing High", "t": "00:07:43"},
+        {"kind": "setup", "label": "range low", "tag": "E", "text": "Sell step 1: mark the lowest swing low of the range; it must break before a short.", "quote": "pay attention to the lowest swing low of the range because it needs to be broken to consider opening a a short or cell position", "t": "00:07:43"},
+        {"kind": "entry", "label": "9 under 55", "tag": "E", "text": "Sell step 2: the EMA 9 crosses below the EMA 55.", "quote": "step number two the nine exponential moving average must cross below the 55 exponential moving average", "t": "00:08:23"},
+        {"kind": "entry", "label": "both below", "tag": "E", "text": "Sell step 3: the 9 and the 21 must both have crossed and be below the 55.", "quote": "the 9 and the 21 exponential moving averages must cross and be below the 55 exponential moving average", "t": "00:08:23"},
+        {"kind": "entry", "label": "sell close", "tag": "E", "text": "Sell step 4: sell at the close of the candle after the crossover, watching the previous swing low on the left.", "quote": "Step number four sell at the close of the Candlestick following the moving average crossover before selling watch for the previous swing low on the left side", "t": "00:08:23"},
+        {"kind": "entry", "label": "sell break", "tag": "I", "text": "The sell is the close of the candle that breaks the previous swing low; the captions say 'swing High', but the line before names the swing low.", "quote": "we should only sell from the close of the Candlestick that breaks the previous swing High", "t": "00:08:23"},
+        {"kind": "stop", "label": "swing", "tag": "E", "text": "Stop option 1: the previous swing low (high) as the reference.", "quote": "you can use previous swing low or high as your reference to place your stop loss", "t": "00:09:04"},
+        {"kind": "stop", "label": "entry candle", "tag": "E", "text": "Stop option 2: a few pips below the entry candle's low for a buy (above its high for a sell).", "quote": "as for the Buy trade you can place your stop loss at a few Pips below the low of the entry candlestick", "t": "00:09:04"},
+        {"kind": "stop", "label": "room", "tag": "E", "text": "Give price room: not exactly on the line, not too far away.", "quote": "you must allow room for the price to move so don't place it exactly on the line but also don't put it too far away either", "t": "00:09:04"},
+        {"kind": "target", "label": "swing", "tag": "E", "text": "Target option 1: the previous swing high (low).", "quote": "when it comes to take profit you must be very consistent you can use previous swing low or high as your profit targets", "t": "00:09:04"},
+        {"kind": "exit", "label": "trail", "tag": "E", "text": "Target option 2: no fixed target; trail the stop behind each swing until stopped out.", "quote": "trailing stop behind each lower swing highs or lows when the price moves in your favor this way you can get maximum profits until you get stopped out", "t": "00:09:44"},
+        {"kind": "filter", "label": "no ranges", "tag": "E", "text": "Not for ranging markets (many false signals).", "quote": "in ranging markets this scalping strategy won't perform well because it can give you many false trading signals", "t": "00:05:34"}
+      ],
+      "gaps": [
+        "Timeframe never stated (it is called a scalping strategy only)",
+        "Stop: the previous swing or a few pips past the entry candle, with no default; 'a few pips' has no number",
+        "Exit: the previous swing as the target or a trailing stop behind swings, with no default. For a buy entered on the break of the previous swing high, which higher swing is the target is not said",
+        "'The range' and its highest swing high (lowest swing low) are not defined: swing size, lookback",
+        "How long after the crosses the swing break may come; what happens if the 21 crosses before the 9 or the 9 drops back under the 21",
+        "Whether the EMAs use Heikin Ashi or regular prices, and whether the fill is at the Heikin Ashi close or the real price",
+        "The Heikin Ashi trend reading (bullish candles without lower wicks) is described but not made part of the entry rules",
+        "Session, position size, R multiple, maximum trades"
+      ],
+      "similar_existing": ["TDN-01", "TED-01"],
+      "similar_note": "TDN-01 also pairs Heikin Ashi with EMAs (10/30), but enters on the first trend-colour candle after a pullback. TED-01 trades a fast EMA crossing a slower one with RSI and the 200 EMA. Here the 9 and the 21 must both cross the 55, then a close must break the previous swing."
+    }
+  ]
+}

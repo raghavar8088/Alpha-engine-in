@@ -1,0 +1,7 @@
+{
+  "video": "O6dZ8zfwhmA", "channel": "LamboRaul", "title": "The Only Gold Scalping Strategy You Need in 2027", "language": "en",
+  "verdict": "blocked",
+  "why": "The entry model is absorption followed by initiation read on the Deepcharts big trades (aggressive buying/selling) indicator, which is order-flow data the desk lacks; the volume-profile levels (VAH/VAL, POC target) alone are not the trigger.",
+  "gave": "Fixed-range volume profile of a 30-minute consolidation; fade the value area high/low with order-flow absorption then initiation, stop beyond the absorption candle, target the point of control.",
+  "strategies": []
+}

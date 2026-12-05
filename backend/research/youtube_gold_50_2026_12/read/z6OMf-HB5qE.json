@@ -1,0 +1,129 @@
+{
+ "video": "z6OMf-HB5qE",
+ "channel": "CodeTrading",
+ "title": "A Simple Trend Filter and a Candle to Beat Gold? Python will Decide",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Demonstrated on gold (XAUUSD) 1-hour, 6-year Python backtest. Entry (pin bar in EMA 50/200 trend, at the close), stop (1.5 ATR beyond the candle), exit (2:1 or 50 candles) are all spoken; ATR period is the only open number.",
+ "gave": "A 1-hour pin bar with an EMA 50/200 trend filter, 1.5 ATR stop, 2:1 target and a 50-candle time exit",
+ "strategies": [
+  {
+   "long_entry": "EMA 50 above EMA 200, close above EMA 50, and a bullish rejection pin bar (long lower wick): buy at that candle's close.",
+   "short_entry": "EMA 50 below EMA 200, price below both, and a bearish rejection pin bar (long upper wick): sell at its close.",
+   "confirmation": "Pin bar: one wick at least twice the body, body below 33% of high-low range, smaller wick below the body size.",
+   "stop": "Beyond the pin candle's low (long) or high (short) by an ATR distance, multiplier 1.5.",
+   "target": "2:1 reward to risk",
+   "rr": "2:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Trend filter by EMA 50/200; ranging trades are closed after 50 candles",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "One position at a time not stated",
+   "risk_rules": "not stated",
+   "claims": "Python backtest on 6 years of gold: unfiltered -2% with 38% win rate; with the trend filter +31%, 40% win rate, profit factor about 1.15 (his claim, not our result)",
+   "name": "Gold 1-hour pin bar (wick at least twice the body, body under 33%) with EMA 50/200 trend, ATR stop beyond the candle, 2:1, out after 50 candles",
+   "category": "price_action",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "50 and 200, close"
+    },
+    {
+     "name": "ATR",
+     "settings": "period not stated; stop multiplier 1.5"
+    }
+   ],
+   "summary": "A closed 1-hour pin bar (long wick at least twice the body, body under 33% of the range, other wick smaller than the body) in the direction of the EMA 50/200 trend is traded at the close. Stop sits an ATR distance (1.5 ATR) beyond the candle's extreme, target is 2:1, and the trade closes after 50 candles if neither is hit.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Pin bar",
+     "tag": "E",
+     "text": "One wick at least twice the body.",
+     "quote": "A pin bar is identified when one of the wicks is at least twice the size of the body of the candle.",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "Body size",
+     "tag": "E",
+     "text": "Body under 33% of the range and the smaller wick below the body.",
+     "quote": "than 33% of the total candle range, so we're trying to avoid very short bodies, and the smaller wick must stay below the size of the body as well.",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "filter",
+     "label": "Uptrend",
+     "tag": "E",
+     "text": "Longs only when EMA 50 is above EMA 200 and price closes above EMA 50.",
+     "quote": "If the EMA 50, for example, is above the EMA 200, and the price is also closing above the EMA 50, we consider the market to be in an uptrend",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "filter",
+     "label": "Downtrend",
+     "tag": "E",
+     "text": "Shorts only when EMA 50 is below EMA 200 and price is below both.",
+     "quote": "EMA 200, and price is trading below both curves, then we are in a downtrend, and we keep bearish rejections.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Trade on the close of the signal candle.",
+     "quote": "we're going to trade on close, so at the closing price of each candle after the candle is closed.",
+     "t": "00:06:20"
+    },
+    {
+     "kind": "stop",
+     "label": "ATR stop",
+     "tag": "E",
+     "text": "Stop beyond the pin candle's extreme at an ATR distance, multiplier 1.5.",
+     "quote": "we're using the ATR to set the stop loss below the low of the current candle or the high or above the high of the current candle",
+     "t": "00:05:37"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at 2:1.",
+     "quote": "The take profit is set using a 2:1 reward-to-risk ratio as a first example.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "exit",
+     "label": "Time exit",
+     "tag": "E",
+     "text": "Close after 50 candles if neither stop nor target is hit.",
+     "quote": "50 candles, which is, if I'm working in the hourly time frame, it's around 2 days, so a bit more than 48 hours.",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "timeframe",
+     "label": "1 hour",
+     "tag": "E",
+     "text": "1-minute data resampled to 1 hour.",
+     "quote": "I'm loading the 1-minute data, but then I'm going to resample into 1 hour.",
+     "t": "00:02:48"
+    }
+   ],
+   "gaps": [
+    "ATR period not stated",
+    "Whether the 1.5 ATR is added to the candle's extreme or measured from entry is not spelled out (he says beyond the candle using an ATR-based distance)",
+    "Wick ratio orientation inferred: bullish = long lower wick",
+    "Colour of the candle does not matter (he says so)",
+    "Overlapping signals while in a trade not stated",
+    "Session filter not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "No existing pin-bar or EMA 50/200 pin-bar strategy; TQ-02 uses EMA 50/200 but a different trigger."
+  }
+ ]
+}

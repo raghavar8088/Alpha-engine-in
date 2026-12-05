@@ -1,0 +1,68 @@
+{
+  "video": "NC8-iqmSiyw",
+  "channel": "jayway",
+  "title": "This Gold Asia Strategy Hasn't Had A Losing Day This Year (So Far)",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "The two fair-value-gap entries and their stops are spoken, but the trade direction is a judgement he never pins down (nearer session high / low, 'are we going up or down', what New York did, the 50% level and higher-timeframe gaps, with a day shown where the first rule fails), the entry timeframe is whichever of 30 s to 5 min has the 'cleanest' gap, and the exit is 'usually about 1:1' beside 1:2, the session high / low or a runner.",
+  "gave": "a gold Asia-session routine: mark the New York session and previous-day highs / lows, judge the direction, then enter on a 1-minute-area fair value gap that is respected or inverted in that direction, stop past the gap, about 1:1",
+  "strategies": [
+    {
+      "name": "Asia session gold: bias toward the New York session high / low by trend, a lower-timeframe fair value gap respected (next candle closes past the tap candle) or inverted that way; stop past the gap or swing, about 1:1",
+      "category": "smc",
+      "timeframes": ["15m", "30s", "1m", "2m", "3m", "5m"],
+      "indicators": [
+        {"name": "Session boxes (ICT Killzones & Pivots)", "settings": "Asia opens 20:00, London 02:00, New York 09:30, Eastern time"},
+        {"name": "Fair value gaps", "settings": "entry gaps on 30 s to 5 min; 15-minute or 1-hour gaps as confluence"},
+        {"name": "Fibonacci", "settings": "50% of the previous session's range"}
+      ],
+      "summary": "At the Asia open (20:00 Eastern) the New York session's high and low and the previous day's high and low are marked on the 15-minute chart, and a direction is chosen from where price sits and how it has been trending. On a 30-second to 5-minute chart he then enters on a fair value gap: either price taps the gap and the next candle closes beyond the tapping candle, or a gap against the bias is closed through. The stop goes past the gap (or the candle / swing) and he usually takes about 1:1 on the way to the session high or low.",
+      "long_entry": "Bias up: (1) a candle dips into a fair value gap and the next candle closes back above the candle that entered it, or (2) a gap left by a down move is closed above - buy on that close (mirror of the short examples he draws).",
+      "short_entry": "Bias down: (1) a candle wicks up into a fair value gap and the next candle closes below the candle that came into the gap, or (2) a gap left by an up move is closed below - sell on that close.",
+      "confirmation": "A 15-minute or 1-hour fair value gap and the 50% level of the previous session's range as confluence for the direction",
+      "stop": "Model 1: beyond the fair value gap. Model 2: at the swing high (low); if that is too many points, beyond the previous candle; if still too many, beyond the fair value gap.",
+      "target": "Toward the session liquidity (the New York session high / low); he usually goes for about 1:1 and sometimes holds a runner.",
+      "rr": "about 1:1 (1:2 or the whole move to the session high / low offered as options)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Sometimes three of four contracts are taken off and one is held as a runner",
+      "session": "Asia session, opening at 20:00 Eastern; setups looked for in the first couple of hours of the session",
+      "market_conditions": "Trade with the trend; gold likes to run to all-time highs",
+      "avoid": "A gap closed through against the bias invalidates the idea - no trade the other way",
+      "reentry": "not stated",
+      "max_trades": "not stated (he finds at least one setup a day, often several)",
+      "risk_rules": "not stated",
+      "claims": "Green every trading day of 2026 so far except one -$2 day; two payouts; also blew a 100K account and an evaluation",
+      "rules": [
+        {"kind": "session", "label": "Session opens", "tag": "E", "text": "Sessions are taken as Asia opening at 20:00, London at 02:00 and New York at 09:30, Eastern time.", "quote": "Asia open is at 20, London at 2, and New York at 9:30. This is in Eastern time", "t": "00:02:52"},
+        {"kind": "setup", "label": "Session levels", "tag": "E", "text": "When Asia opens, go to the 15-minute chart and mark the previous session's (New York's) high and low.", "quote": "we're going to go to the 15minute time frame and we're going to mark out the previous session highs and lows", "t": "00:03:38"},
+        {"kind": "setup", "label": "Day levels", "tag": "E", "text": "Also mark the previous day's high and low.", "quote": "you're also going to mark out the previous day highs and lows", "t": "00:05:03"},
+        {"kind": "filter", "label": "Nearer side", "tag": "E", "text": "Decide whether price is closer to the session highs or to the session lows; the trade aims at the nearer one when the trend agrees.", "quote": "Now you are going to identify are we closer to the highs or are we closer to the lows", "t": "00:05:03"},
+        {"kind": "filter", "label": "Middle of range", "tag": "E", "text": "When Asia opens in the middle of the New York range, look at whether New York swept the previous sessions' lows or highs and trade with the move since.", "quote": "If Asia open is in the middle of the New York range, look at what New York did", "t": "00:07:46"},
+        {"kind": "filter", "label": "Trend", "tag": "E", "text": "The overriding check is the trend, judged by simply looking at whether the chart is going up or down.", "quote": "Look at the chart like a baby and think, are we going up or are we going down", "t": "00:09:08"},
+        {"kind": "filter", "label": "50% level", "tag": "E", "text": "The 50% of the previous (New York) session's range is marked as an area where the move may continue or turn.", "quote": "It's just 50% of the range of the New York session. I use that sometimes to gauge an area", "t": "00:11:16"},
+        {"kind": "filter", "label": "HTF gap", "tag": "E", "text": "A 15-minute or 1-hour fair value gap is marked as confluence for the direction.", "quote": "I will mark out a 15minute or a 1 hour fair value gap to help me with confluence", "t": "00:14:09"},
+        {"kind": "entry", "label": "Gap respected", "tag": "E", "text": "Model 1 (short): price comes back into the fair value gap and rejects it; when the next candle closes below the candle that came into the gap, enter short.", "quote": "the next candle closes below that candle that came into the gap. That is an entry there", "t": "00:16:57"},
+        {"kind": "stop", "label": "Model 1 stop", "tag": "E", "text": "The stop goes above the fair value gap and the trade aims at the session liquidity.", "quote": "So you would go short there, stop loss above that fair value gap and you would target wherever that session liquidity is", "t": "00:16:57"},
+        {"kind": "target", "label": "About 1:1", "tag": "E", "text": "He usually takes about 1:1 and sometimes holds a runner; 1:2 or the whole move to the session low / high are offered as alternatives.", "quote": "But I usually just go for about a one one. Sometimes I'll hold a runner", "t": "00:17:39"},
+        {"kind": "management", "label": "Runner", "tag": "E", "text": "When holding a runner he takes off about three of four contracts and lets the last one try for the whole move.", "quote": "I'll take off like three out of four contracts and see if I can catch the whole move", "t": "00:17:39"},
+        {"kind": "filter", "label": "Invalidation", "tag": "E", "text": "With a short bias, a gap that was expected to hold but is closed above invalidates the entry; he does not flip long.", "quote": "we get an inverse of this gap here that invalidates the entry because this fair value gap which we expected to be respected has been closed above", "t": "00:18:19"},
+        {"kind": "entry", "label": "Gap inverted", "tag": "E", "text": "Model 2 (short): an up move leaves a fair value gap and a candle closes below it; with a bearish bias, enter short when that candle closes through the gap.", "quote": "that can be your entry there when this candle closes through that fair value gap", "t": "00:19:00"},
+        {"kind": "stop", "label": "Model 2 stop", "tag": "E", "text": "Usually the stop is at the swing high; if that is too many points, above the previous candle (and if still too many, above the gap).", "quote": "Most of the time, I try to go with the stop loss at the swing high. But if it's too many points, I will go above that previous candle", "t": "00:19:41"},
+        {"kind": "timeframe", "label": "Entry chart", "tag": "E", "text": "The entry chart is the 30-second, 1-, 2-, 3- or 5-minute - whichever shows the cleanest single fair value gap.", "quote": "The way that I choose what time frame I want to take the trade is based on what gives me the cleanest fair value gap", "t": "00:20:22"}
+      ],
+      "gaps": [
+        "Direction is a judgement: nearer session high / low, 'going up or going down', what New York swept, the 50% level and higher-timeframe gaps are weighed by eye, and he shows a day where the nearer-side rule fails.",
+        "Entry timeframe is whichever of 30 s / 1 / 2 / 3 / 5 min shows the 'cleanest' gap.",
+        "Which fair value gap qualifies (size, age, how far from the session levels) is not defined.",
+        "Model 2 stop has three alternatives decided by 'too many points', a number never given.",
+        "Exit: 'about 1:1' usually, but 1:2, the session high / low, a nearer swing and runners are all used.",
+        "The New York session window that makes the high / low (09:30 until when) is not defined.",
+        "How long after the Asia open a setup is still valid; no time exit.",
+        "The long side is only shown in examples, as the mirror of the shorts he draws."
+      ],
+      "similar_existing": ["BJ2-03", "RBF-01", "MH-03"],
+      "similar_note": "Same entry family (a 1-minute-area fair value gap respected or inverted toward session liquidity); here the session is Asia after 20:00 New York and the direction is discretionary."
+    }
+  ]
+}

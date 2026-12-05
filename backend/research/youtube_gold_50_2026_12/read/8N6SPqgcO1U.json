@@ -1,0 +1,30 @@
+{
+  "video": "8N6SPqgcO1U", "channel": "lucy trades", "title": "20 EMA Gold Trading Strategy (XAUUSD): Catch Profitable Trends Easily", "language": "en",
+  "verdict": "incomplete",
+  "why": "The entry idea (price breaks the 20 EMA, retests it at a support/resistance zone, then trade) is described, but the exact trigger candle, the stop and any exit or target are never stated.",
+  "gave": "A 20 EMA break and retest at a support/resistance zone on 5-minute to 1-hour charts; no stop, no target",
+  "strategies": [
+    {
+      "name": "20 EMA break and retest at a support/resistance zone (5m to 1h; stop and exit not stated)",
+      "category": "price_action",
+      "timeframes": ["5m", "15m", "1h"],
+      "indicators": [{"name": "EMA", "settings": "20"}],
+      "summary": "Wait for price to break through the 20 EMA, then come back to retest it while it also retests a support/resistance zone, and take the trade in the break direction. A pullback only counts if it trades to the low of the last bullish candle of the move.",
+      "long_entry": "Break above the 20 EMA, retest of the 20 EMA (above it) at a support/resistance zone, then buy",
+      "short_entry": "Mirror: break below the 20 EMA, retest from below at a zone, then sell",
+      "confirmation": "Retest must be at a support/resistance zone",
+      "stop": "not stated", "target": "not stated", "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "mostly New York mentioned for one example", "market_conditions": "not stated", "avoid": "Pullbacks that do not reach the low of the last bullish candle; retests far from the 20 EMA",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "not stated",
+      "rules": [
+        {"kind": "timeframe", "label": "Timeframe", "tag": "E", "text": "Main demonstration on the 1-hour chart, also usable on 5 minutes", "quote": "I'm going to be using 1 hour but uh there's so many people who uses", "t": "00:00:01"},
+        {"kind": "setup", "label": "Break retest", "tag": "E", "text": "Price breaks the 20 EMA, retests it, then take the trade", "quote": "what we want is a break of structure when we are breaking the 20 EMA, a retest of the 20 EMA and then we buy", "t": "00:01:32"},
+        {"kind": "filter", "label": "Zone", "tag": "E", "text": "The retest of the 20 EMA must happen at a support/resistance zone", "quote": "we have to break the 20 MA retest the 20 EMA when you're retesting a zone and then you take your trade there", "t": "00:16:13"},
+        {"kind": "filter", "label": "Pullback", "tag": "E", "text": "A pullback counts only if price comes down to the low of the last bullish candle of the move", "quote": "during the pullback I want the market to come to this point to the low of this candle for me to consider this a good pullback", "t": "00:07:53"}
+      ],
+      "gaps": ["Stop loss never stated", "Exit or target never stated", "Exact entry trigger (touch, candle close, break of a candle) not defined", "How a support/resistance zone is drawn (open-close of a candle is shown by eye)", "Session filter not defined"],
+      "similar_existing": [], "similar_note": "No close match in the existing list"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "video": "G5od4o3E9jU", "channel": "Stock Menthol", "title": "1 Minute Scalping Strategy | Price Action Scalping Strategy", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "A 1-minute 'three drive' stop-hunt pattern at support: entry on the break of the prior high after the stop hunt, stop at the support, target the previous high or a chosen risk to reward. The support level and 'strong' candles are chart judgement, the target is offered as two options, and the video is generic (stocks, forex, crypto), not shown on gold.",
+  "gave": "Three-drive stop-hunt at support on the 1-minute chart, entry on the break of the earlier high, stop at support, target the previous high or own R:R; a second variant using a fair value gap",
+  "strategies": [
+    {
+      "name": "1m three-drive stop hunt at support: price sweeps below support, then breaks the earlier high; stop at the support, target the previous high or own R:R",
+      "category": "price_action",
+      "timeframes": ["1m", "5m"],
+      "indicators": [],
+      "summary": "Mark a support, see retail buyers enter on a bullish pattern (drive 2) and the stop hunt below support (drive 3); then buy when price breaks the high that the stop hunt started from. Stop at the support; target the previous high or a fixed risk to reward.",
+      "long_entry": "After the stop hunt below support, buy the break of the previous high that smart money pushed down from",
+      "short_entry": "not stated (mirror implied for resistance, not walked through)",
+      "confirmation": "Break of the previous high; alternatively, if a high-volume candle leaves a fair value gap, buy when price fails the gap",
+      "stop": "At the support level",
+      "target": "The previous high, or by own risk to reward",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "Fails in sideways chop and in high-volatility news candles", "avoid": "Sideways chop; news-time random candles; real money before 100 backtested trades",
+      "reentry": "not stated", "max_trades": "Pattern appears two to three times a day on the 1-minute chart",
+      "risk_rules": "Backtest at least 100 trades, demo first",
+      "claims": "Says 'high accuracy' with no numbers",
+      "rules": [
+        {"kind": "setup", "label": "Three drives", "tag": "E", "text": "Drive 1 is price at support, drive 2 is retail entry, drive 3 is the stop hunt", "quote": "to hamen pahalaa draaiv yahaan saport par dekhanaa hai. doosaraa draaiv ritel tredars kee entree aur teesaraa draaiv esael hant.", "t": "00:05:45"},
+        {"kind": "entry", "label": "Break of high", "tag": "E", "text": "After the stop hunt, enter when price breaks the previous high", "quote": "agar maarket esael hant karane ke baad praais apane pichhale haaee ko brek karataa hai to ham us brekaaaut par entree le sakate hain", "t": "00:05:45"},
+        {"kind": "stop", "label": "Stop at support", "tag": "E", "text": "Stop at the support level", "quote": "aur ham apanaa stop los is saport par rakh sakate hain.", "t": "00:05:45"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target the previous high or a chosen risk to reward", "quote": "taaraget hamaaraa pichhalaa haaee yaa apane risk rivord ke hisaab se rakh sakate hain.", "t": "00:05:45"},
+        {"kind": "entry", "label": "FVG variant", "tag": "E", "text": "If a high-volume candle leaves a fair value gap and price fails it, enter in that candle and target the high", "quote": "praais ne ephaveejee ko pheel kar diyaa hai to ham is kaindal men entree kar sakate hain", "t": "00:08:36"},
+        {"kind": "timeframe", "label": "1m / 5m", "tag": "E", "text": "Works on the 1 minute and 5 minute chart", "quote": "ise 1 minat aur 5 minat chaart par aplaaee kar sakate hain.", "t": "00:00:45"}
+      ],
+      "gaps": ["How a support level is chosen (drawn by eye)", "How far below the support the stop hunt must go", "Which high is 'the previous high' (swing definition)", "Target has two options, previous high or own risk to reward, no default", "Stop buffer below the support not given", "Short side not walked through", "Fair value gap variant: stop and exact entry price not clearly stated", "Not shown on gold"],
+      "similar_existing": ["BG-03", "SB-06"], "similar_note": "Related to the stop-hunt / sweep-and-reclaim books (SB-06, BG-03); here entry is the break of the earlier high on the 1-minute chart with a support stop"
+    }
+  ]
+}

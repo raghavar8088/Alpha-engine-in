@@ -1,0 +1,66 @@
+{
+  "video": "mHaKEqdS2lw",
+  "channel": "HowToTrade",
+  "title": "The 5-8-13 EMA Scalping Strategy Explained In Under 5 Minutes!",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "The entry is objective (the 5 EMA crosses the 8 EMA, then a bar closes beyond all three EMAs; in at that bar's close, shown on 30-minute gold), but the exit is offered as alternatives with no default: a fixed 1:2, 1:3 or 1:4 'whatever you want', a market-structure target such as an order block, or out when the 5 crosses back over the 8 and price gets back beyond all three EMAs. The stop is also two options (beyond the signal bar or the last swing; the swing is recommended, not required).",
+  "gave": "a 5 / 8 / 13 EMA cross-and-close entry on 30-minute (preferably 4-hour) gold, stop beyond the signal bar or the last swing (swing preferred), exit by choice: 1:2-1:4, an order block, or the opposite cross",
+  "strategies": [
+    {
+      "name": "5 / 8 / 13 EMA: the 5 EMA crosses the 8, then a bar closes beyond all three EMAs, in at its close (30-minute gold); stop beyond the signal bar or the last swing; exit at 1:2-1:4, an order block or the cross back",
+      "category": "intraday",
+      "timeframes": ["30m", "4h"],
+      "indicators": [
+        {"name": "EMA", "settings": "5, 8 and 13 (source not stated)"}
+      ],
+      "summary": "Three EMAs (5, 8, 13). Wait for the 5 EMA to cross the 8 EMA, then for a bar to close beyond all three EMAs, and enter at that bar's close in the direction of the cross. The stop goes beyond the signal bar or beyond the last swing (he prefers the swing); the exit is left to the trader: a fixed 1:2-1:4, a structure target such as an order block, or the opposite crossover.",
+      "long_entry": "The 5 EMA crosses above the 8 EMA; then a price bar closes above all three EMAs (5, 8, 13); buy at that bar's close.",
+      "short_entry": "The 5 EMA crosses below the 8 EMA; then a price bar closes below all three EMAs; sell at that bar's close (the 30-minute gold example).",
+      "confirmation": "not stated (the close beyond all three EMAs is the trigger)",
+      "stop": "Two options: just beyond the signal bar (the bar that closed beyond all three EMAs), or beyond the most recent swing high (low). He recommends the swing but says it need not be done that way.",
+      "target": "No default: a fixed reward of 1:2, 1:3 or 1:4 ('whatever you want'), a market-structure target such as an order block, or exit when the 5 EMA crosses back over the 8 EMA and price gets established back beyond all three EMAs.",
+      "rr": "1:2, 1:3 or 1:4 at the trader's choice (no fixed R with the structure or crossover exits)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "When the market is most active: the London session, the US session and the London-New York overlap (no clock times).",
+      "market_conditions": "Liquid, active, moving markets; a 30-minute chart at the smallest, preferably 4-hour.",
+      "avoid": "Flat, choppy markets (brutal for crossover strategies); be conservative with risk when the market flattens out.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Be conservative with risk when the market flattens out.",
+      "claims": "'Works fairly well'; no numbers given.",
+      "rules": [
+        {"kind": "setup", "label": "EMAs", "tag": "E", "text": "Three EMAs with lengths 5, 8 and 13.", "quote": "you just go to settings you dial in your length which is 5813", "t": "00:00:02"},
+        {"kind": "entry", "label": "cross", "tag": "E", "text": "First the 5 EMA crosses above (below) the 8 EMA.", "quote": "number one you wait for the 5 EMA to cross above or below the 8 EMA", "t": "00:01:29"},
+        {"kind": "entry", "label": "close beyond", "tag": "E", "text": "Then a bar closes above (below) all three EMAs; buy (sell) when that happens.", "quote": "number two you wait for a price bar to close above or below all three EMAs when that happens you buy it or sell it", "t": "00:01:29"},
+        {"kind": "timeframe", "label": "30m gold", "tag": "E", "text": "The example is gold on the 30-minute chart, short side.", "quote": "we're going to work on the gold market 30 minute time frame looking at the short side", "t": "00:01:29"},
+        {"kind": "entry", "label": "short", "tag": "E", "text": "Short: the 5 crosses under the 8 EMA (captioned '80') and a bar closes beneath all three EMAs.", "quote": "the five is going to cross under the 80 EMA we're looking for a price bar that closes beneath all three EMAs", "t": "00:01:29"},
+        {"kind": "entry", "label": "long", "tag": "E", "text": "A buy is the opposite: the 5 crosses over the 8 and price gets established above all three EMAs.", "quote": "a buy would be exactly the opposite you'd be waiting for the five to cross over and price to get established above all three moving averages", "t": "00:01:29"},
+        {"kind": "entry", "label": "bar close", "tag": "E", "text": "Enter at the close of the signal bar.", "quote": "you're going to look to short the market your entry would have been right on that bar closed", "t": "00:02:12"},
+        {"kind": "stop", "label": "signal bar", "tag": "E", "text": "Stop option 1: just beyond the signal bar (the bar that closed beyond all three EMAs).", "quote": "number one you can put it right above our signal bar which would have been our big negative break and our close beneath all three moving averages", "t": "00:02:12"},
+        {"kind": "stop", "label": "swing", "tag": "E", "text": "Stop option 2: beyond the most recent swing high (low); recommended but not required.", "quote": "or you can put it right above your uh swing High the most previous swing High I recommend swing Highs but you don't have to do it that way", "t": "00:02:12"},
+        {"kind": "target", "label": "fixed R", "tag": "E", "text": "Exit option 1: a fixed reward of 1:2, 1:3 or 1:4, whichever the trader wants.", "quote": "could make it a static risk verse Ro 1 to two 1 to 3 1 to four whatever you want", "t": "00:02:52"},
+        {"kind": "target", "label": "structure", "tag": "E", "text": "Exit option 2: a market-structure target such as an order block.", "quote": "or you could build something maybe that's according to Market structure you could say well I kind of want to shoot for this order block down here", "t": "00:02:52"},
+        {"kind": "exit", "label": "crossover", "tag": "E", "text": "Exit option 3: manage the trade by the crossovers.", "quote": "the last way that you could manage this trade and it's one that a lot of folks really believe in uh they like to uh just work the Crossovers", "t": "00:02:52"},
+        {"kind": "exit", "label": "cross back", "tag": "E", "text": "With the crossover exit a short is closed when the 5 crosses back over the 8 and price gets back above all three EMAs (mirror for longs).", "quote": "the five crosses back up over the eight and price gets established back above all three moving averages", "t": "00:03:32"},
+        {"kind": "session", "label": "active hours", "tag": "E", "text": "Trade when the market is most active: London, US and the London-New York overlap.", "quote": "you want to trade it when the market is most active you're looking at the London session you're looking at the US session and that London New York overlap", "t": "00:03:32"},
+        {"kind": "timeframe", "label": "30m / 4h", "tag": "E", "text": "Start with a 30-minute or 4-hour chart in the London and New York sessions.", "quote": "a great place to start is with a 30 minute or 4-Hour chart for Forex pairs during the London and New York sessions", "t": "00:03:32"},
+        {"kind": "risk", "label": "flat market", "tag": "E", "text": "When the market flattens out, be conservative with risk.", "quote": "when the market flattens out be conservative with your risk", "t": "00:03:32"},
+        {"kind": "filter", "label": "chop", "tag": "E", "text": "Choppy conditions hurt crossover strategies; trade a market that is moving.", "quote": "chopping conditions are brutal on crossover strategies with the 5813 make sure you are trading a moover and a Shaker", "t": "00:04:21"}
+      ],
+      "gaps": [
+        "No default exit: a fixed 1:2 / 1:3 / 1:4, an order block (not defined), or the opposite crossover.",
+        "The stop is one of two options (signal bar or last swing; swing recommended); swing points have no bar count and no buffer is given.",
+        "How many bars may pass between the 5 / 8 cross and the close beyond all three EMAs (or whether the same bar counts) is not stated.",
+        "Whether the 13 EMA must be in order with the 5 and 8 is not stated.",
+        "For the crossover exit, how many closes count as price 'established' back beyond the EMAs is not stated.",
+        "The sessions are named only (London, US, overlap), with no clock times; the 30-minute versus 4-hour choice is left open.",
+        "EMA source not stated."
+      ],
+      "similar_existing": ["TR-03", "TD-02"],
+      "similar_note": "TR-03 also trades a candle through fast EMAs (9 and 15) but enters on a limit at its 50% with 1:2; TD-02 is a 9 / 15 EMA cross filtered by the SMI. This one needs the 5 / 8 cross and then a close beyond all three of 5 / 8 / 13, with the exit left open."
+    }
+  ]
+}

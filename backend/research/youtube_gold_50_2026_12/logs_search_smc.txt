@@ -1,0 +1,17 @@
+smc  1 XAUUSD ICT strategy rules: 30 results, 23 new
+smc  2 gold SMC strategy step by step: 30 results, 14 new
+smc  3 XAUUSD liquidity sweep strategy: 30 results, 25 new
+smc  4 XAUUSD order block strategy rules: 30 results, 19 new
+smc  5 gold fair value gap strategy rules: 30 results, 23 new
+smc  6 XAUUSD silver bullet strategy: 30 results, 22 new
+smc  7 gold ICT killzone strategy: 30 results, 24 new
+smc  8 XAUUSD candle range theory CRT strategy: 30 results, 25 new
+smc  9 XAUUSD judas swing strategy: 30 results, 27 new
+smc 10 XAUUSD power of 3 strategy: 30 results, 20 new
+smc 11 gold inverse fair value gap strategy: 30 results, 23 new
+smc 12 XAUUSD breaker block strategy: 30 results, 26 new
+smc 13 ICT 2022 model gold XAUUSD: 30 results, 24 new
+smc 14 XAUUSD turtle soup strategy: 30 results, 29 new
+smc 15 gold change of character entry model: 30 results, 20 new
+smc 16 XAUUSD stop hunt strategy: 30 results, 19 new
+smc: 480 results, 306 distinct new videos from 162 channels

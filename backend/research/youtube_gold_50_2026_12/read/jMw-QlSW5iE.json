@@ -1,0 +1,10 @@
+{
+ "video": "jMw-QlSW5iE",
+ "channel": "The Secret Mindset",
+ "title": "STOP Trading Gold With Broken Setups! Use This Simple XAUUSD Strategy Instead",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Demonstrated on gold (XAUUSD) entries after a break on the Dollar Index (DXY) chart; the trigger is a close beyond a DXY support/resistance, so it needs a second market (DXY) the desk lacks. DXY is watched on 1-hour or 30-minute (4-hour optional); the gold entry timeframe is not stated; no trading-hours window except staying out 30 minutes around major news.",
+ "gave": "The 'Dollar Flip': a DXY close beyond a level, then a gold pullback entry on a rejection candle, stop below the pullback low (15-30 pips), target the next level.",
+ "strategies": []
+}

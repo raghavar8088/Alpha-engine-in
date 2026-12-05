@@ -1,0 +1,40 @@
+{
+  "video": "9J2fkhpyHdA", "channel": "Trade with Pat", "title": "The ULTIMATE Gold Scalping Strategy (15 Minute ORB)", "language": "en",
+  "verdict": "incomplete",
+  "why": "Entry (5-minute close outside the 9:30-9:45 ET range, then a retest of the broken edge) is stated, and the stop is only 'below the range' (and may be turned into a larger re-entry); the target is never defined as a rule ('maybe something like 4055', 'next level'), and the live examples use grid re-entries and partials by feel.",
+  "gave": "A 15-minute opening range break on gold: range of the 9:30 ET candle, 5-minute close outside, retest entry, stop beyond the range, backup re-entries at demand levels",
+  "strategies": [
+    {
+      "name": "9:30 ET 15-minute range, 5-minute close outside, retest entry, stop beyond the range (target not defined)",
+      "category": "breakout",
+      "timeframes": ["15m", "5m"],
+      "indicators": [],
+      "summary": "Mark the high and low of the first 15-minute candle after 9:30 Eastern. On the 5-minute chart wait for a break and close outside the range, then enter on the retest of the broken level and set a stop on the other side of the range.",
+      "long_entry": "after a 5-minute close above the range high, buy the retest of the range high",
+      "short_entry": "after a 5-minute close below the range low, sell the retest of the range low",
+      "confirmation": "break and close outside the range on the 5-minute chart, not just a wick",
+      "stop": "below the range for a long (mirror for a short); loosely stated",
+      "target": "not stated as a rule (example 'something like 4055'; the next level)",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "backup entries may use a larger size (grid baskets)",
+      "session": "from 9:30 a.m. Eastern",
+      "market_conditions": "he checks the daily trend and takes only trades with it in the live examples",
+      "avoid": "jumping in on the first wick; a weak close that returns inside the range may be a reversal",
+      "reentry": "re-enter at the same level or at further demand/flip zones, with larger size",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "20 wins in a row live; third-party verified robot results (not stated in numbers)",
+      "rules": [
+        {"kind": "setup", "label": "Opening range", "tag": "E", "text": "At 9:30 Eastern take the first 15-minute candle and mark its high and low after it closes at 9:45.", "quote": "at 9:30 a.m. Eastern, I'm looking at the first 15-minute candle and I'm waiting for that candle to close.", "t": "00:00:52"},
+        {"kind": "entry", "label": "Break and close", "tag": "E", "text": "On the 5-minute chart wait for a break and close outside the range.", "quote": "all I'm doing at this point is waiting for the price to break and close either out the top of the range or out the bottom of the range.", "t": "00:01:37"},
+        {"kind": "entry", "label": "Retest entry", "tag": "E", "text": "Enter on the retest of the broken range edge, which now acts as support (long).", "quote": "So what I'm waiting for is the price to pull back to the top of the range right here and use that level as a support.", "t": "00:03:01"},
+        {"kind": "stop", "label": "Stop below range", "tag": "E", "text": "Stop loss below the range (for a long).", "quote": "I'll set my stop loss below the range right here, but that may not always be a stop loss.", "t": "00:03:01"},
+        {"kind": "filter", "label": "No wick entry", "tag": "E", "text": "Do not enter on the initial wick through the range; wait for the closed break.", "quote": "which is why I'm always waiting for the break and closure. That's the confirmation that I want.", "t": "00:03:01"}
+      ],
+      "gaps": ["Take profit is never defined (only an example price and 'next level')", "Exact stop distance below/above the range is not given", "Rule for the backup re-entries and size increase is judgement-based", "Partial profit taking is mentioned but not specified", "Whether the daily trend filter is a rule or only the example is not stated", "Cut-off time for the setup not stated"],
+      "similar_existing": ["TP-04", "TP-03"], "similar_note": "Same author's 9:30 range ideas; this version uses a 15-minute candle with a 5-minute close and a retest entry, differs from TP-04's limit orders"
+    }
+  ]
+}

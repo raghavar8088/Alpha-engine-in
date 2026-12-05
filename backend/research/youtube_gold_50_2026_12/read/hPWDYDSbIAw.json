@@ -1,0 +1,5 @@
+{"video":"hPWDYDSbIAw","channel":"TradeIQ","title":"I Tested 99% Win Rate Super SMART Scalping Trading Strategy","language":"en",
+"verdict":"blocked",
+"why":"Entry needs the UT Bot Alerts signal (key value 2, ATR period 6) and the Schaff Trend Cycle (STC) colour/position; the video gives settings but not the formula of either closed TradingView script, so they cannot be rebuilt from the video. Generic video (demonstrated on ETHUSDT 5-minute, not gold).",
+"gave":"A 5-minute UT Bot + STC scalp with stop at the recent low/high and 1.5R target, backtested on ETHUSDT (55% win, PF 1.83 claimed).",
+"strategies":[]}

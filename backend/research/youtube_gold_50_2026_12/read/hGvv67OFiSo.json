@@ -1,0 +1,10 @@
+{
+  "video": "hGvv67OFiSo",
+  "channel": "Lux IQ Trading",
+  "title": "Bollinger Bands Gold Trading Strategy ( 100 Trades Tested )",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Final entry trigger is the buy signal of the paid LuxAlgo Signals and Overlays indicator (closed source, formula not given, set to 'confirmation and exits' mode); the Bollinger part also needs a hand-drawn trend line through points 1 to 3 judged by eye. Buy-only, 15-minute gold demo.",
+  "gave": "Buy-only 15-minute gold setup: Bollinger (default) touches of upper, middle, lower band, a drawn trend line break, then a LuxAlgo buy signal; stop at lower band or swing low, 1:3",
+  "strategies": []
+}

@@ -1,0 +1,142 @@
+1/47 2026-10-12 {'ok': 2}
+  BID 2026-10-15 attempt 1: http 503; waiting 20s
+  BID 2026-10-16 attempt 1: http 503; waiting 20s
+  BID 2026-10-16 attempt 2: http 503; waiting 30s
+  BID 2026-10-16 attempt 3: http 503; waiting 45s
+  BID 2026-10-16 attempt 4: http 503; waiting 68s
+  BID 2026-10-18 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  BID 2026-10-20 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  BID 2026-10-20 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  BID 2026-10-20 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  BID 2026-10-20 attempt 4: http 503; waiting 68s
+  BID 2026-10-20 attempt 5: http 503; waiting 101s
+  BID 2026-10-21 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  BID 2026-10-21 attempt 2: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 30s
+  BID 2026-10-21 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  BID 2026-10-21 attempt 4: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 68s
+  BID 2026-10-26 attempt 1: http 503; waiting 20s
+  BID 2026-10-26 attempt 2: http 503; waiting 30s
+  BID 2026-10-29 attempt 1: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 20s
+  BID 2026-10-29 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  BID 2026-10-29 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  BID 2026-10-29 attempt 4: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 68s
+  BID 2026-10-29 attempt 5: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 101s
+  BID 2026-10-29 attempt 6: http 503; waiting 152s
+  ASK 2026-10-29 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  ASK 2026-10-29 attempt 2: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 30s
+  ASK 2026-10-29 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  ASK 2026-10-29 attempt 4: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 68s
+  ASK 2026-10-29 attempt 5: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 101s
+  ASK 2026-10-30 attempt 1: http 503; waiting 20s
+  ASK 2026-10-30 attempt 2: http 503; waiting 30s
+  ASK 2026-10-30 attempt 3: http 503; waiting 45s
+  ASK 2026-10-30 attempt 4: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 68s
+  ASK 2026-10-30 attempt 5: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 101s
+  ASK 2026-11-01 attempt 1: http 503; waiting 20s
+  ASK 2026-11-01 attempt 2: http 503; waiting 30s
+  ASK 2026-11-01 attempt 3: http 503; waiting 45s
+  ASK 2026-11-01 attempt 4: http 503; waiting 68s
+  ASK 2026-11-01 attempt 5: http 503; waiting 101s
+  ASK 2026-11-01 attempt 6: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 152s
+  BID 2026-11-02 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  ASK 2026-11-02 attempt 1: http 503; waiting 20s
+  ASK 2026-11-02 attempt 2: http 503; waiting 30s
+  BID 2026-11-03 attempt 1: http 503; waiting 20s
+  BID 2026-11-03 attempt 2: http 503; waiting 30s
+  BID 2026-11-03 attempt 3: http 503; waiting 45s
+  ASK 2026-11-03 attempt 1: Remote end closed connection without response; waiting 20s
+  ASK 2026-11-03 attempt 2: <urlopen error [Errno 11001] getaddrinfo failed>; waiting 30s
+  ASK 2026-11-03 attempt 3: http 503; waiting 45s
+  ASK 2026-11-03 attempt 4: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 68s
+  BID 2026-11-04 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  BID 2026-11-04 attempt 2: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 30s
+  BID 2026-11-04 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  BID 2026-11-04 attempt 4: http 503; waiting 68s
+  BID 2026-11-04 attempt 5: http 503; waiting 101s
+  ASK 2026-11-04 attempt 1: http 503; waiting 20s
+21/47 2026-11-04 {'ok': 40, 'failed': 2}
+  BID 2026-11-05 attempt 1: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 20s
+  BID 2026-11-05 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  BID 2026-11-06 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  BID 2026-11-06 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  BID 2026-11-06 attempt 3: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 45s
+  BID 2026-11-06 attempt 4: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 68s
+  BID 2026-11-08 attempt 1: http 503; waiting 20s
+  BID 2026-11-08 attempt 2: http 503; waiting 30s
+  ASK 2026-11-08 attempt 1: http 503; waiting 20s
+  ASK 2026-11-08 attempt 2: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 30s
+  ASK 2026-11-08 attempt 3: http 503; waiting 45s
+  ASK 2026-11-08 attempt 4: <urlopen error [Errno 11001] getaddrinfo failed>; waiting 68s
+  BID 2026-11-09 attempt 1: http 503; waiting 20s
+  BID 2026-11-09 attempt 2: http 503; waiting 30s
+  BID 2026-11-09 attempt 3: http 503; waiting 45s
+  BID 2026-11-09 attempt 4: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 68s
+  ASK 2026-11-09 attempt 1: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 20s
+  ASK 2026-11-09 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  ASK 2026-11-09 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  ASK 2026-11-09 attempt 4: http 503; waiting 68s
+  ASK 2026-11-09 attempt 5: http 503; waiting 101s
+  ASK 2026-11-09 attempt 6: http 503; waiting 152s
+  ASK 2026-11-12 attempt 1: http 503; waiting 20s
+  ASK 2026-11-12 attempt 2: http 503; waiting 30s
+  BID 2026-11-13 attempt 1: http 503; waiting 20s
+  ASK 2026-11-13 attempt 1: http 503; waiting 20s
+  ASK 2026-11-13 attempt 2: http 503; waiting 30s
+  ASK 2026-11-13 attempt 3: http 503; waiting 45s
+  ASK 2026-11-13 attempt 4: http 503; waiting 68s
+  BID 2026-11-15 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  BID 2026-11-15 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  BID 2026-11-15 attempt 3: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 45s
+  BID 2026-11-15 attempt 4: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 68s
+  ASK 2026-11-17 attempt 1: http 503; waiting 20s
+  ASK 2026-11-18 attempt 1: http 503; waiting 20s
+  ASK 2026-11-18 attempt 2: http 503; waiting 30s
+  ASK 2026-11-18 attempt 3: http 503; waiting 45s
+  ASK 2026-11-18 attempt 4: http 503; waiting 68s
+  BID 2026-11-19 attempt 1: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 20s
+  BID 2026-11-19 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  ASK 2026-11-23 attempt 1: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 20s
+  ASK 2026-11-24 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  ASK 2026-11-24 attempt 2: http 503; waiting 30s
+  ASK 2026-11-25 attempt 1: http 503; waiting 20s
+  ASK 2026-11-25 attempt 2: http 503; waiting 30s
+  ASK 2026-11-25 attempt 3: http 503; waiting 45s
+  BID 2026-11-26 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  BID 2026-11-26 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  BID 2026-11-26 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  BID 2026-11-26 attempt 4: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 68s
+  ASK 2026-11-26 attempt 1: http 503; waiting 20s
+  ASK 2026-11-26 attempt 2: http 503; waiting 30s
+  BID 2026-11-27 attempt 1: http 503; waiting 20s
+  BID 2026-11-27 attempt 2: http 503; waiting 30s
+  BID 2026-11-27 attempt 3: http 503; waiting 45s
+  ASK 2026-11-27 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  ASK 2026-11-27 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  ASK 2026-11-27 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  ASK 2026-11-27 attempt 4: <urlopen error [WinError 10054] An existing connection was forcibly closed by th; waiting 68s
+41/47 2026-11-27 {'ok': 79, 'failed': 3}
+  BID 2026-11-29 attempt 1: http 503; waiting 20s
+  BID 2026-11-29 attempt 2: http 503; waiting 30s
+  BID 2026-11-29 attempt 3: http 503; waiting 45s
+  ASK 2026-11-29 attempt 1: http 503; waiting 20s
+  ASK 2026-11-29 attempt 2: http 503; waiting 30s
+  ASK 2026-11-29 attempt 3: http 503; waiting 45s
+  BID 2026-11-30 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  ASK 2026-11-30 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  ASK 2026-11-30 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  ASK 2026-11-30 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+  ASK 2026-12-02 attempt 1: http 503; waiting 20s
+  BID 2026-12-03 attempt 1: http 503; waiting 20s
+  BID 2026-12-03 attempt 2: http 503; waiting 30s
+  BID 2026-12-03 attempt 3: http 503; waiting 45s
+  BID 2026-12-03 attempt 4: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 68s
+  BID 2026-12-03 attempt 5: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 101s
+  ASK 2026-12-03 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  BID 2026-12-04 attempt 1: http 503; waiting 20s
+  BID 2026-12-04 attempt 2: http 503; waiting 30s
+  BID 2026-12-04 attempt 3: http 503; waiting 45s
+  BID 2026-12-04 attempt 4: http 503; waiting 68s
+  ASK 2026-12-04 attempt 1: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 20s
+  ASK 2026-12-04 attempt 2: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 30s
+  ASK 2026-12-04 attempt 3: <urlopen error [WinError 10060] A connection attempt failed because the connecte; waiting 45s
+done 2026-10-12 2026-12-04 {'ok': 91, 'failed': 3}

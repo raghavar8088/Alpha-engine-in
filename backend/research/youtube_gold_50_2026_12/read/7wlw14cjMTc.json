@@ -1,0 +1,73 @@
+{
+  "video": "7wlw14cjMTc",
+  "channel": "Modern Scalping",
+  "title": "I Found Money Printer! 1MIN Scalping Strategy {Gold EMA21} IN 8min?",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "The entry stack (EMA 21 side, Supertrend (ATR 21, x2.2) colour, two Heikin Ashi candles, the first confirming candle after a pullback to the EMA 21) and the stop (behind the last swing high/low) are spoken, but the take profit is '1:1 or 1:1.5' with no default (a walkthrough also says '1.2 risk to reward'), and 'small pullback', 'rejects' and 'strong body' are never defined. Shown on the 1-minute gold chart.",
+  "gave": "a 1-minute gold scalp on Heikin Ashi candles: EMA 21 side + Supertrend (21, 2.2) colour + two same-colour Heikin Ashi candles, in on the first confirming candle after a pullback to the EMA 21; stop behind the last swing; TP 1:1 or 1:1.5",
+  "strategies": [
+    {
+      "name": "1-minute gold: EMA 21 side, Supertrend (21, 2.2) colour, two Heikin Ashi candles, first confirming candle after an EMA 21 pullback; swing stop, 1:1 or 1:1.5",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [
+        {"name": "EMA", "settings": "21 (default settings, source not stated)"},
+        {"name": "Supertrend", "settings": "ATR period 21, multiplier 2.2"},
+        {"name": "Heikin Ashi", "settings": "chart candles switched to Heikin Ashi"}
+      ],
+      "summary": "Trend scalp on the 1-minute gold chart drawn with Heikin Ashi candles. Trade only when price is on the EMA 21's side, the Supertrend (21, 2.2) has that colour and two Heikin Ashi candles in a row have that colour; wait for a pullback to the EMA 21 and enter right after the first Heikin Ashi candle back in the trend's colour (strong body, small shadow on the entry side). Stop behind the last swing; take profit 1:1 or 1:1.5, with no default.",
+      "long_entry": "Price above the EMA 21, Supertrend green, two green Heikin Ashi candles in a row; wait for a small pullback to the EMA 21 that rejects, then enter right after the first green confirmation candle (strong body, small lower shadow).",
+      "short_entry": "Price below the EMA 21, Supertrend red, two red Heikin Ashi candles; wait for a pullback to the EMA 21, then enter right after the first red confirmation candle (strong body, small upper shadow).",
+      "confirmation": "All three layers agree (EMA side, Supertrend colour, Heikin Ashi colour); the confirmation candle has a strong body and is not weak or a doji. Optional extras: a support/resistance level must be broken first; Fibonacci retracement areas.",
+      "stop": "Behind the last swing low (long) / swing high (short), set so a Heikin Ashi shadow cannot hit it; a walkthrough instead says 'slightly lower than the current price'.",
+      "target": "Take profit 1:1 or 1:1.5 (no default); a walkthrough says '1.2 risk to reward'.",
+      "rr": "1:1 or 1:1.5 (no default)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trending markets only; not when price or the Supertrend is flat or the market is sideways.",
+      "avoid": "Any of the three layers against; flat price or Supertrend; sideways market; entering on a fast move instead of a pullback; weak or doji confirmation candles.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "'a good win rate', 'simple but very accurate' (no numbers)",
+      "rules": [
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Trade the 1-minute gold chart with the Supertrend and the EMA 21 on it.", "quote": "Let's go to the 1-minute chart, then bring the super trend indicator EMA21 to the screen.", "t": "00:00:01"},
+        {"kind": "setup", "label": "Heikin Ashi", "tag": "E", "text": "Draw the chart with Heikin Ashi candles; the EMA 21 keeps its default settings.", "quote": "And change the candlestick to Heikin-Ashi. Ashi EMA21 EMA21 does not need settings", "t": "00:00:01"},
+        {"kind": "setup", "label": "Supertrend", "tag": "E", "text": "Supertrend with ATR period 21 and multiplier 2.2.", "quote": "the super trend must set the ATR period to 21 and the ATR multiplier to 2.2", "t": "00:00:01"},
+        {"kind": "filter", "label": "Long stack", "tag": "E", "text": "Long setup: price above the EMA 21, Supertrend green, two green Heikin Ashi candles in a row; the entry comes after a small pullback to the EMA.", "quote": "Price above EMA21, super trend green, two Heikin-Ashi candles in a row. Entry. After a small pullback to EMA.", "t": "00:00:43"},
+        {"kind": "filter", "label": "Short stack", "tag": "E", "text": "Short setup (mirror): price below the EMA 21, Supertrend red, two red Heikin Ashi candles; the entry comes after a pullback to the EMA.", "quote": "So, sell setup. Price below EMA21 super trend red, two Heikin-Ashi red candles. Entry. After a pullback to EMA.", "t": "00:00:43"},
+        {"kind": "filter", "label": "All agree", "tag": "E", "text": "EMA side, Supertrend colour and Heikin Ashi colour must all point the same way; if any one is against, no trade.", "quote": "Heikin Ashi candlestick structure in the same direction, third confirmation. If one of these is against no trade, too.", "t": "00:04:29"},
+        {"kind": "entry", "label": "Back to EMA", "tag": "E", "text": "Do not enter on a fast move; wait for price to come back to the EMA 21.", "quote": "Instead of entering on a fast move, check. Wait for the price to return to EMA 21, check.", "t": "00:04:29"},
+        {"kind": "entry", "label": "Colour back", "tag": "E", "text": "See whether price rejects the EMA; enter when the Heikin Ashi candle is back in the trend's colour.", "quote": "rejects or not, check. If Heikin Ashi is in the same color as the trend again, right arrow. Enter,", "t": "00:05:09"},
+        {"kind": "entry", "label": "Timing", "tag": "E", "text": "Enter right after the first confirmation candle that follows the pullback - not in the middle of the move and not late.", "quote": "Best entries. Exactly after the first confirmation candle after the pullback. Not in the middle of the move, not late.", "t": "00:05:09"},
+        {"kind": "filter", "label": "Candle shadow", "tag": "E", "text": "The confirmation Heikin Ashi candle must have a small lower shadow for a buy, a small upper shadow for a sell.", "quote": "Only enter when the Heikin Ashi candlestick has a small lower shadow for buy or upper shadow for sell.", "t": "00:05:09"},
+        {"kind": "filter", "label": "No doji", "tag": "E", "text": "The confirmation candle's body must be strong; no entry on a weak or doji candle.", "quote": "The candlestick body is strong, real momentum. If the candle is weak or doji, then no entry", "t": "00:05:09"},
+        {"kind": "filter", "label": "Not flat", "tag": "E", "text": "No trade when price or the Supertrend is flat.", "quote": "You should not enter a trade when the price or super trend is flat.", "t": "00:01:29"},
+        {"kind": "filter", "label": "Trend only", "tag": "E", "text": "Do not use it in a sideways market; trending markets only.", "quote": "If the market is sideways, don't use this strategy. This system only works in trending markets.", "t": "00:06:32"},
+        {"kind": "filter", "label": "S/R break", "tag": "E", "text": "Optional extra: if support/resistance areas are used, the level must be broken before a signal counts.", "quote": "If you use support and resistance areas, entry must be broken before a signal is given.", "t": "00:00:43"},
+        {"kind": "filter", "label": "Fibonacci", "tag": "E", "text": "Optional extra: Fibonacci retracement areas as entry zones with confirmation (levels not given).", "quote": "to increase the confirmation, we should also use fibo entries. We should consider the fibo area.", "t": "00:05:50"},
+        {"kind": "stop", "label": "Swing stop", "tag": "E", "text": "Stop behind the last swing low (long) / swing high (short).", "quote": "No strategy is meaningful without capital management. Stop loss. Behind the last swing high/low.", "t": "00:06:32"},
+        {"kind": "stop", "label": "Shadow room", "tag": "E", "text": "Place the stop so a Heikin Ashi shadow cannot hit it.", "quote": "the stop should be set in such a way that a shadow cannot hit our stop", "t": "00:06:32"},
+        {"kind": "target", "label": "1:1 or 1:1.5", "tag": "E", "text": "Take profit at 1:1 or 1:1.5 - two alternatives, no default.", "quote": "Stop loss. Behind the last swing high/low. Take profit. 1:1 or 1:1.5.", "t": "00:06:32"},
+        {"kind": "target", "label": "Walkthrough RR", "tag": "E", "text": "In the walkthrough the trade is '1.2 risk to reward' with the stop 'slightly lower than the current price' - a third, unclear target and a different stop.", "quote": "After a small pullback to EMA price tip, becomes 1.2 risk to reward. Stop loss slightly lower than the current price.", "t": "00:02:14"}
+      ],
+      "gaps": [
+        "Take profit is '1:1 or 1:1.5' with no default; the walkthrough also says '1.2 risk to reward' and 'TP slightly lower than 1.2' (possibly 1:2).",
+        "How close a 'small pullback' must come to the EMA 21 (touch, cross, within N points) is not defined.",
+        "'Rejects', 'strong body', 'small shadow' and 'weak or doji' are not quantified.",
+        "Which swing is 'the last swing high/low' (lookback, fractal size) and the buffer behind it are not defined; a walkthrough puts the stop 'slightly lower than the current price' instead.",
+        "Whether the two same-colour Heikin Ashi candles come before the pullback or are the trigger is unclear; one sell walkthrough uses a single red candle.",
+        "One walkthrough calls 'the break candle and the EMA cross' the important confirmation, which differs from a pullback that holds the EMA; not defined.",
+        "'Flat' price / Supertrend and a 'sideways' market are not defined.",
+        "Whether the stop and target are measured on Heikin Ashi or real prices is not stated.",
+        "Support/resistance and Fibonacci extras are optional and have no levels.",
+        "No session, maximum trades, break-even, trailing or time exit."
+      ],
+      "similar_existing": ["TDN-01", "DTR-02"],
+      "similar_note": "TDN-01 is the same pullback-to-EMA + first trend-coloured Heikin Ashi candle idea but on 1 hour with EMA 10 / 30 and an opposite-candle exit; DTR-02 is Supertrend (10, 3) + EMA 200 agreement on 15 minutes. None uses EMA 21 + Supertrend (21, 2.2) + Heikin Ashi on 1 minute with a 1:1 / 1:1.5 target."
+    }
+  ]
+}

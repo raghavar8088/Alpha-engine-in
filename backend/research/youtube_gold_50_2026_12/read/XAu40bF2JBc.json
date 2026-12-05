@@ -1,0 +1,10 @@
+{
+  "video": "XAu40bF2JBc",
+  "channel": "Forex Strategy Explorer",
+  "title": "Super Accurate Scalping - Works On 1-Min, 5-Min And 15-Min Timeframes | Gold Trading",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Every signal comes from the HalfTrend indicator by everget (a free TradingView script, not one of the desk's standard indicators) and the video never gives its formula. The plan around it is fully spoken, so it would be complete if the desk ported HalfTrend from its public source: a blue (red) arrow from the default HalfTrend with both HalfTrend lines (amplitude 4 and default) blue (red), entry after the candle completes, stop at the lowest (highest) point of the signal arrow, 1:1.5 or optionally held until the opposite arrow, cancelled when the two lines differ in colour, no new trade while one is open. Generic (forex, crypto, gold; 1, 5 or 15 minutes, 15 recommended), demonstrated on gold 15-minute.",
+  "gave": "two HalfTrend (everget) indicators on the 15-minute: amplitude 4 as the trend line, default settings for the arrows; an arrow with both lines the same colour, in at the candle's close, stop at the arrow's extreme, 1:1.5 (or hold to the opposite arrow), one trade at a time",
+  "strategies": []
+}

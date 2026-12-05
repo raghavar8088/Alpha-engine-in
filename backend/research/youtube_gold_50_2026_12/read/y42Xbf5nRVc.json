@@ -1,0 +1,121 @@
+{
+ "video": "y42Xbf5nRVc",
+ "channel": "Backtest Lab",
+ "title": "I Found a 74% Win Rate Gold Strategy… Here's the Catch",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Backtested on gold (XAUUSD, MetaTrader 5 data, Oct 2021 to Oct 2026). Stated timeframes: 1-hour chart for the 200 EMA trend side, 30-minute chart for the change-of-character entry. Not claimed to work on any timeframe. No trading-hours window stated.",
+ "gave": "A 30-minute change-of-character retest entry in the 1-hour EMA 200 direction, stop below the swing low and a target of half the risk",
+ "strategies": [
+  {
+   "long_entry": "1h last closed candle above the 200 EMA; 30m makes a lower high and lower low; a 30m candle closes above the last lower high; limit buy at that broken level, wait for the retest",
+   "short_entry": "Flip everything for sells",
+   "confirmation": "Retest of the broken level by limit order; cancel the order if price breaks the low first",
+   "stop": "Below the swing low",
+   "target": "Half of the risk (stop distance)",
+   "rr": "1:0.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Creator reports 349 trades, 74.2% wins, +35.6R, profit factor 1.39 over 5 years with spread; 39% win rate at a 2R target; 2024 lost 4R; only 35 of 60 months positive",
+   "name": "Gold 30-minute change of character in the 1-hour EMA 200 trend: limit at the broken lower high, stop below the swing low, target half the risk",
+   "category": "smc",
+   "timeframes": [
+    "30m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "200, 1-hour, side of the last closed candle"
+    }
+   ],
+   "summary": "Trade only in the side of the 1-hour 200 EMA. On the 30-minute chart wait for a lower high and a lower low, then a candle closing above the last lower high. Place a limit buy at that broken level; cancel if the low breaks first. Stop below the swing low, target half the stop distance. Sells flip everything.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "1h side",
+     "tag": "E",
+     "text": "Only buy when the last closed 1-hour candle is above the 200 EMA, only sell when below",
+     "quote": "If the last closed candle is above the 200 EMA, I only take buys. If it's below, I only take sells.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "setup",
+     "label": "LH and LL",
+     "tag": "E",
+     "text": "On the 30-minute chart wait for a lower high and a lower low",
+     "quote": "Rule two, on the 30-minute chart, wait for a lower high and a lower low.",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "setup",
+     "label": "Swing confirmed",
+     "tag": "E",
+     "text": "A swing only counts once it is confirmed",
+     "quote": "No peaking at the future. A swing only counts after it's confirmed.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "entry",
+     "label": "CHoCH",
+     "tag": "E",
+     "text": "A 30-minute candle closing above the last lower high is the change of character",
+     "quote": "A 30-minute candle closes above the last lower high.",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "entry",
+     "label": "Limit retest",
+     "tag": "E",
+     "text": "Place a limit order at the broken level and wait for the retest; cancel if the low breaks first",
+     "quote": "Rule four, place a limit order at that broken level and wait for the retest. If price breaks the low first, cancel it.",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing low",
+     "tag": "E",
+     "text": "Stop loss below the swing low",
+     "quote": "Rule five, your stop loss goes below the swing low.",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "target",
+     "label": "Half risk",
+     "tag": "E",
+     "text": "Take profit at half the risk (risk 10, target 5)",
+     "quote": "Now, I aim for half my risk. Risk $10, take profit at five.",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell side",
+     "tag": "E",
+     "text": "For sells flip everything",
+     "quote": "your risk. For sells, flip everything. Now, the results.",
+     "t": "00:02:07"
+    }
+   ],
+   "gaps": [
+    "How many bars confirm a swing high / low",
+    "Whether the 'lower high / lower low' needs more than one of each, and how far back the 'last lower high' is searched",
+    "Which low is the 'swing low' for the stop (the lower low that preceded the break is implied) and any buffer",
+    "Limit-order expiry besides the low breaking first",
+    "Whether the 1-hour EMA side is re-checked at entry or only at the signal",
+    "A candle touching both entry and target is counted a win only if price reached the target after entry (tester rule)",
+    "No session filter, no cap on trades"
+   ],
+   "similar_existing": [
+    "XB-01"
+   ],
+   "similar_note": "XB-01 also trades a 15-minute break of structure; this one adds a lower-high/lower-low sequence, a 1-hour EMA 200 side, a retest limit and a half-risk target."
+  }
+ ]
+}

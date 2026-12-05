@@ -1,0 +1,29 @@
+intraday  1 XAUUSD intraday strategy 15 minute rules: 30 results, 13 new
+intraday  2 gold day trading strategy 15 minute chart: 30 results, 12 new
+intraday  3 XAUUSD 30 minute strategy: 30 results, 15 new
+intraday  4 XAUUSD 1 hour strategy gold rules: 30 results, 17 new
+intraday  5 gold day trading strategy for beginners step by step: 30 results, 12 new
+intraday  6 XAUUSD day trading strategy backtest results: 30 results, 18 new
+intraday  7 XAUUSD one trade a day strategy: 30 results, 13 new
+intraday  8 gold trading strategy one trade per day: 30 results, 12 new
+intraday  9 XAUUSD daily bias strategy: 30 results, 24 new
+intraday 10 XAUUSD previous day high low strategy: 30 results, 26 new
+intraday 11 gold EMA 50 200 strategy intraday: 30 results, 12 new
+intraday 12 XAUUSD RSI divergence strategy: 30 results, 25 new
+intraday 13 XAUUSD multi timeframe strategy: 30 results, 25 new
+intraday 14 gold strategy 4 hour trend 15 minute entry: 30 results, 12 new
+intraday 15 XAUUSD trend following moving average strategy: 30 results, 14 new
+intraday 16 gold mean reversion strategy bollinger RSI: 30 results, 20 new
+intraday 17 gold trading strategy python backtest: 30 results, 23 new
+intraday 18 XAUUSD expert advisor strategy rules explained: 30 results, 13 new
+intraday 19 gold trading bot strategy explained rules: 30 results, 7 new
+intraday 20 pine script gold strategy XAUUSD: 30 results, 15 new
+intraday 21 XAUUSD MACD RSI strategy: 30 results, 15 new
+intraday 22 XAUUSD supertrend strategy rules: 30 results, 21 new
+intraday 23 gold VWAP intraday strategy rules: 30 results, 18 new
+intraday 24 XAUUSD stochastic RSI strategy: 30 results, 18 new
+intraday 25 XAUUSD strategy simple 3 rules: 30 results, 9 new
+intraday 26 gold intraday strategy hindi XAUUSD: 30 results, 20 new
+intraday 27 XAUUSD strategy tested 1 year: 30 results, 17 new
+intraday 28 gold reversal strategy intraday: 30 results, 15 new
+intraday: 840 results, 386 distinct new videos from 255 channels

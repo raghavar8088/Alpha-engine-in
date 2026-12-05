@@ -1,0 +1,36 @@
+{
+ "video":"yrDVjaNmG2w","channel":"RamtinFX","title":"One Candle + Fibonacci = Set and Forget XAUUSD Setup (No Analysis)","language":"en",
+ "verdict":"complete",
+ "why":"Entry (stop orders at the daily candle's high and low), stop (0.9 / 0.1 of the daily range) and target (1.25 / -0.25, about 2.5R) are all spoken, plus a clock window. Which order counts when both sides trigger is not stated.",
+ "gave":"A daily-candle Fibonacci stop-order system on gold: buy at the daily high, sell at the daily low, 10% of the range stop, 25% target, orders cancelled at 12:00 EST",
+ "strategies":[{
+  "name":"Daily candle fib: buy at the daily high / sell at the daily low, stop 10% of the range, target 25% of the range beyond (2.5R), orders live 18:00-12:00 EST",
+  "category":"breakout","timeframes":["1d","15m"],
+  "indicators":[{"name":"Fibonacci (drawn on the daily candle)","settings":"1 = daily high, 0 = daily low, levels 0.9, 1.25, 0.1, -0.25"}],
+  "summary":"After each daily candle closes at 18:00 EST, measure its high and low with the Fibonacci tool and place a buy at the high and a sell at the low. Each has a stop 10% of the range back inside and a target 25% of the range beyond, about 2.5R. Orders are cancelled at 12:00 EST and nothing is traded from 12:00 to 18:00.",
+  "long_entry":"Long at the previous daily candle's high (the 1 level), stop at 0.9, target at 1.25",
+  "short_entry":"Short at the previous daily candle's low (the 0 level), stop at 0.1, target at -0.25",
+  "confirmation":"not stated",
+  "stop":"0.9 level for buys, 0.1 level for sells (10% of the daily range inside the entry)",
+  "target":"1.25 level for buys, -0.25 level for sells",
+  "rr":"about 2.5R","trailing":"not stated","breakeven":"not stated",
+  "sizing":"Not stated for the setup; speaker personally risks no more than 1 to 2% per trade",
+  "session":"Orders placed at the 18:00 EST daily close, cancelled at 12:00 EST; no trading 12:00-18:00 EST",
+  "market_conditions":"not stated","avoid":"Trades triggered between 12:00 and 18:00 EST (low liquidity)",
+  "reentry":"One trade a day as shown: after the day's trade nothing more until the next daily close","max_trades":"not stated (examples show one per day)","risk_rules":"1 to 2% per trade",
+  "claims":"482 trades, 204 reached 2.5R (about 42% win rate); the speaker says it makes 5-10K a month",
+  "rules":[
+   {"kind":"setup","label":"Daily range","tag":"E","text":"Measure the daily candle's high and low with the Fibonacci tool, wick to wick, on the daily chart","quote":"the first step is going to be to measure the daily candles high and low with the Fibonacci tool","t":"00:00:02"},
+   {"kind":"entry","label":"Buy","tag":"E","text":"Place a long at the daily high (the 1 level) with stop at 0.9 and target at 1.25","quote":"place a long position at the open, aka the one level, stop-loss at the 0.9, and a takerit at 1.25","t":"00:00:49"},
+   {"kind":"entry","label":"Sell","tag":"E","text":"Place a short at the daily low with stop at 0.1 and target at -0.25","quote":"we're going to be placing our short position at the low of the daily","t":"00:00:49"},
+   {"kind":"target","label":"2.5R","tag":"E","text":"Target is about 2.5R per trade","quote":"we need to be targeting a total of 2.5R per trade","t":"00:00:49"},
+   {"kind":"session","label":"Order timing","tag":"E","text":"Set the buy and sell orders when the daily candle closes at 18:00 EST","quote":"as soon as the daily candle closes at 6 p.m., you're already setting your orders for the buy and the sell","t":"00:14:30"},
+   {"kind":"session","label":"Cancel time","tag":"E","text":"Cancel unfilled orders at 12:00 EST and wait for the next 18:00 open","quote":"You're simply going to have your orders canceled at 12:00 p.m. and wait for the next day's open at 6 p.m.","t":"00:01:33"},
+   {"kind":"filter","label":"No-trade hours","tag":"E","text":"No trades between 12:00 and 18:00 EST","quote":"We're going to need to avoid trading from 12:00 p.m. to 6 p.m.","t":"00:01:33"},
+   {"kind":"management","label":"One a day","tag":"I","text":"After the day's trade is taken, nothing more is done until the next daily close","quote":"now that we have already taken our trade for the day, of course, there's no need to do anything else","t":"00:08:48"},
+   {"kind":"risk","label":"Risk","tag":"E","text":"Speaker risks no more than 1-2% per trade","quote":"I personally don't risk more than 1 to 2% per trade","t":"00:13:04"}
+  ],
+  "gaps":["Whether the second order is cancelled once one side fills (examples show one trade a day)","The text says 'long at the open, aka the one level' but the 1 level is the daily high; treated as the high","Time zone of 18:00/12:00 is EST as stated; summer-time handling not stated","Lot sizing for the paper test not stated","Spread/slippage handling not stated"],
+  "similar_existing":["JR-04"],"similar_note":"Different: a daily-candle stop-order breakout on both edges with a fixed 10%/25% of range stop and target; no existing book trades the daily range this way"
+ }]
+}

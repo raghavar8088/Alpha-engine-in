@@ -1,0 +1,44 @@
+{
+  "video": "2tVWDa3uXQw", "channel": "Keepssy", "title": "The ONLY Fair Value Gap Guide You'll Ever Need (ICT Strategy)", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (any market) ICT checklist found by the gold search: liquidity sweep, displacement, break of structure, a fair value gap inside the move, limit at its middle, stop beyond the sweep, target the opposite liquidity at the high (low). Chart timeframe is never stated.",
+  "gave": "Sweep + displacement + structure break + FVG; limit at the FVG midpoint, stop beyond the sweep extreme, target the opposing swing liquidity; skip failed gaps",
+  "strategies": [
+    {
+      "name": "Sweep, displacement, break of structure, FVG midpoint limit, stop beyond the sweep, target the opposing liquidity",
+      "category": "smc",
+      "timeframes": ["not stated"],
+      "indicators": [],
+      "summary": "Price sweeps a high or low and closes back, then displaces and breaks structure leaving a fair value gap. Enter with a limit at the middle of that gap, stop beyond the sweep, target the liquidity at the opposite high or low.",
+      "long_entry": "After a low is swept and closed back above, displacement breaks the high; the FVG formed by the candles that broke structure; limit buy at its middle",
+      "short_entry": "Mirror: sweep of a high, close back below, displacement breaks the low, limit sell at the middle of the FVG",
+      "confirmation": "Gap must not have a candle body close all the way through it before entry; if there are two FVGs take the one formed as structure broke",
+      "stop": "Under the sweep low (long) / above the sweep high (short)",
+      "target": "Buy-side liquidity above the high (long) / sell-side liquidity below the low (short)",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Examples in New York (just after 9:30, kill zone 7:00-10:00) and London (about 3:00), New York time; no rule that restricts the session",
+      "market_conditions": "not stated",
+      "avoid": "No sweep first = skip; a candle body closing through the gap = trade is off",
+      "reentry": "After a failed gap wait for the next sweep, displacement and a new FVG",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Price first sweeps liquidity, taking out a high or low where stops sit", "quote": "One, price sweeps liquidity. It takes out a high or a low where stops are sitting.", "t": "00:00:43"},
+        {"kind": "setup", "label": "Close back", "tag": "I", "text": "In the examples the sweep candle closes back inside (above the low / below the high)", "quote": "And look at the candle. It closes right back above.", "t": "00:02:09"},
+        {"kind": "setup", "label": "Structure break", "tag": "E", "text": "Displacement then a break of structure; trade the FVG that forms inside that move", "quote": "Three, price breaks structure. The fair value gap that forms inside that displacement, that's the one you trade.", "t": "00:01:29"},
+        {"kind": "setup", "label": "Which FVG", "tag": "E", "text": "With more than one gap take the one made by the candles that broke structure", "quote": "The one created by the candles that broke structure.", "t": "00:04:56"},
+        {"kind": "entry", "label": "Midpoint limit", "tag": "E", "text": "Do not enter at the edge; enter at the middle of the fair value gap (consequent encroachment)", "quote": "you don't enter at the edge of it. You enter at the middle.", "t": "00:01:29"},
+        {"kind": "entry", "label": "Long on touch", "tag": "E", "text": "Long when price pulls back into the gap and touches the middle", "quote": "Price pulls back into the gap and touches the middle. Long. Stop loss under the sweep low.", "t": "00:02:51"},
+        {"kind": "filter", "label": "Failed gap", "tag": "E", "text": "If a candle body closes through the gap before entry, skip it and wait for a new sweep and gap", "quote": "If a candle body closes through the gap before your entry, the trade is off.", "t": "00:06:22"},
+        {"kind": "stop", "label": "Stop short", "tag": "E", "text": "Short: stop above the sweep high", "quote": "Stop loss above the sweep high. Take profit right at the sell-side liquidity below the low.", "t": "00:04:14"},
+        {"kind": "target", "label": "Opposing liquidity", "tag": "E", "text": "Long: target the buy-side liquidity above the high", "quote": "Take profit right at the buy-side liquidity above the high.", "t": "00:02:51"}
+      ],
+      "gaps": ["Chart timeframe never stated", "Which high/low is the target (how far back) is shown on the chart, not defined", "How strong the displacement must be is not defined", "No R multiple, no break-even or trailing", "Whether a limit stays live if the gap is not touched is not stated", "Stop buffer beyond the sweep extreme not stated", "Market not named; no instrument-specific rules, nothing shown for gold"],
+      "similar_existing": ["DT-08", "BG-01"], "similar_note": "Like DT-08 / BG-01 sweep models but enters at the FVG midpoint and targets the opposing swing liquidity instead of a fixed R"
+    }
+  ]
+}
