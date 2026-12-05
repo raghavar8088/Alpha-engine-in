@@ -84,7 +84,7 @@ const PS1 = { key: "premium_set01" as const, label: "Premium Strategies Set 01",
   intro: "The four strategies you picked on 5 Dec from the Premium Strategies Crypto tab that were not already here: TD-11 (the first pullback to the previous session's point of control) and CP-14 (order-flow absorption) on bitcoin, and the ether books of SA-02 (KAMA trend) and DD-01 (over-extended RSI) on Delta's ETHUSD. The other eight you sent (DT-05, RU-06, TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) were already on the bitcoin desk, so they trade there, at its switches and lots. This is a separate real-money book with its own switch, lots, notes, trades and results; their records were frozen at 5 Dec 17:30 IST (5 to 35 closed paper trades each, t-stats 0.2 to 1.4, never backtested): none is proven to make money. It starts OFF, and its own Live trading switch turns it on." };
 const BOOKS: { key: BookKey; label: string; product: string; path: string; intro: string }[] = [...DESKS, PG, PB, PS1];
 const POLL_MS = 15000;
-// 5 Dec 2026 (the owner): Delta's own figure under "Open now" (see deltaSplit.ts)
+// 5 Dec 2026 (the owner): Delta's own figure, in its own box beside "Open now" (see deltaSplit.ts)
 const SPLIT_TIP = "Delta adds up each coin's trades into one position. When one strategy buys while others are short (or "
   + "the other way round), Delta books that part as realized at once - that money has already moved in the wallet - and "
   + "shows only the rest as unrealized. The app keeps each strategy's trade open at its own price until it exits. Open "
@@ -527,11 +527,14 @@ export default function DeltaLiveTradingPage() {
           <span className="dlx-k">Open now</span>
           <span className={`dlx-v ${open ? tone(openPnl) : ""}`}>{open ? usd(openPnl, true) : "0"}</span>
           <span className="dlx-s">{`${open} position${open === 1 ? "" : "s"} across all desks`}</span>
-          {split && open ? (
-            <span className="dlx-s" title={SPLIT_TIP}>
-              {`On Delta: ${usd(split.unrealised, true)} unrealized · ${usd(split.realised, true)} already realized · ${usd(-split.fees, true)} fees`}
-            </span>
-          ) : null}
+        </div>
+        {/* 5 Dec 2026 (the owner): Delta's own figure in a box of its own, as Delta's Positions page shows it */}
+        <div className="dlx-stat dlx-stat-delta" title={SPLIT_TIP}>
+          <span className="dlx-k">On Delta, unrealized</span>
+          <span className={`dlx-v ${split && open ? tone(split.unrealised) : ""}`}>{!open ? "0" : split ? usd(split.unrealised, true) : "—"}</span>
+          <span className="dlx-s">{!open ? "nothing open on Delta" : split
+            ? `${usd(split.realised, true)} already realized · ${usd(-split.fees, true)} fees`
+            : "shown while Delta matches the desks' trades"}</span>
         </div>
       </section>
 
@@ -722,9 +725,9 @@ export default function DeltaLiveTradingPage() {
           {"Open now and Delta's Positions page: Delta adds up each coin's trades into one position, at one average "
             + "entry. When one strategy buys while others are short (or the other way round), Delta books that part as "
             + "realized at once and shows only the rest as unrealized; the app keeps each strategy's trade open at its "
-            + "own price until that strategy exits. The line under Open now splits it the same way: Delta's "
-            + "unrealized, what Delta has already realized from these same trades, and their entry fees. The three "
-            + "add up to Open now."}
+            + "own price until that strategy exits. The On Delta box beside Open now shows it the same way: Delta's "
+            + "unrealized, as its Positions page shows it, and under it what Delta has already realized from these same "
+            + "trades and their entry fees. The three add up to Open now."}
         </p>
       </details>
 
@@ -830,6 +833,7 @@ export default function DeltaLiveTradingPage() {
         @media (max-width: 640px) {
           .dlx-v { font-size: 20px; }
           .dlx-account { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .dlx-stat { padding: 12px; }
+          .dlx-stat-delta { grid-column: 1 / -1; }
         }
       `}</style>
     </div>
