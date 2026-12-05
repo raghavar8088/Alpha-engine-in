@@ -306,6 +306,27 @@ Records at NEW_PICKED_AT_9 (17:30 IST 5 Dec) by the Premium method above, re-pro
 DT-05 and DD-04's ether book) through the app's read API: closed paper trades with qty > 0. TD-11's board shows 9 trades:
 one more was taken on paper past the sizing limits (paper_qty, qty 0), which no real-money desk copies. None of the four
 was ever backtested (Channel shortlist and Crypto playlist strategies).
+
+5 DEC 2026 (NIGHT): A SIXTH BOOK, THE GOLD DESK'S OWN "PREMIUM STRATEGIES SET 01" (premium_gold_set01), ITS THIRD TAB.
+The owner sent twenty gold rows of the Premium Strategies board and asked for them on the gold desk as a group named
+"Premium Strategies Set 01", skipping any already there; nineteen were (the gold desk copies every Premium gold book),
+and the owner then asked: "even if already there the strategies add in this set also, show all the trades history
+related to these existing strategies". So:
+- All twenty, in the board's rank order (YT-18, CP-22, CP-27 and CP-24 on their XAUUSD market key, the others on
+  XAUTUSD; product XAUTUSD for all), with the gold desk's own name and backtest note for each of its nineteen.
+- history_from="gold": its page shows each strategy's real record and real trades on the gold desk (at the pick 203
+  closed and 1 open, under HISTORY_TRADES_N), read only; this book's own trades, results and P&L stay its own, so the
+  page's account totals count each real trade once.
+- Same engine and rules as the Premium Gold book: follow_all, its own state and trades (live_pgset01_*), switch (it
+  starts OFF), lots, notes and tab; order ids salted "pgset01|". With both books on, each of the nineteen's signals
+  opens a copy in each book, at each book's lots - as the Premium Gold book's six H1 strategies already do.
+- XAUTUSD is a hybrid product: this book's stops share the 80 resting slots, and its targets the app's watch, with
+  every other gold book (all desks on the product together); the gold desk keeps the one safety stop (added LAST, so
+  _owner and every other desk's loop order are unchanged). The account check sums every gold book.
+- The paper desk is told TNU-02's book (the one new Premium book: 165 in all); the nineteen were told already.
+Records at NEW_PICKED_AT_10 (22:30 IST 5 Dec) by the Premium method, re-proven first on 14 of the gold desk's 19
+frozen records of the same strategies; the other five, all of the 28 Nov batch (CP-22, CP-27, CP-24, TS-04, TP-02),
+now count one or two more trades closed before their freeze - trades of the morning of 27 Nov that batch did not have.
 """
 
 from __future__ import annotations
@@ -439,6 +460,7 @@ NEW_PICKED_AT_6 = "2026-11-24T20:30:00+05:30"  # the Premium Gold book's six (24
 NEW_PICKED_AT_7 = "2026-11-27T00:15:00+05:30"  # the Factory board's top 209 (27 Nov): the 152 new ones' records as of this time
 NEW_PICKED_AT_8 = "2026-11-28T00:40:00+05:30"  # every other Premium gold book (28 Nov): the 90 new ones' records as of this time
 NEW_PICKED_AT_9 = "2026-12-05T17:30:00+05:30"  # Premium Strategies Set 01 (the owner's 5 Dec screenshots): their records as of this time
+NEW_PICKED_AT_10 = "2026-12-05T22:30:00+05:30"  # the gold desk's own Set 01 (5 Dec, night): its twenty records then
 CONFIRM = "REAL MONEY"
 D = Delta()
 
@@ -1340,6 +1362,86 @@ PREMIUM_SET01_NOTES = (
     "contracts.",
     "Fees and funding are Delta's own, read from its fills. Profit and loss are in US dollars.",
 )
+# 5 Dec 2026 (night), the owner's ask: twenty gold rows of the Premium Strategies board as the gold desk's own group
+# "Premium Strategies Set 01" - first "skip any already there" (nineteen were: the gold desk copies every Premium gold
+# book), then "even if already there, add them in this set also, show all the trades history". So all twenty, in the
+# board's rank order; the gold desk's own name and backtest note for each of its nineteen. Records = closed paper trades
+# with qty > 0 at NEW_PICKED_AT_10 (22:30 IST), in R, by the Premium method.
+PREMIUM_GOLD_SET01_PICKS: tuple[Pick, ...] = (
+    Pick("YT-18", "XAUUSD", "XAUTUSD", "Heikin-Ashi colour change + RSI 50",
+         36, 4.28, 0.47, 47, "loses: -0.14R a trade over 1,960 hold-out trades (t -3.5)", NEW_PICKED_AT_10),
+    Pick("TNU-02", "XAUTUSD", "XAUTUSD", "Gold 15-minute range: a close outside it trades the breakout, a sweep that"
+         " closes back inside trades the rejection; target the next two-candle liquidity",
+         6, 4.29, 2.96, 83, "never backtested", NEW_PICKED_AT_10),
+    Pick("TC-11", "XAUTUSD", "XAUTUSD", "RSI (14) divergence at a lower low (higher high), a close beyond the high "
+         "(low) between the swings, 2R",
+         2, 2.79, 2.35, 100, "never backtested", NEW_PICKED_AT_10),
+    Pick("RU-02", "XAUTUSD", "XAUTUSD", "Stochastic below 20, then a MACD cross, 1.5R (30-minute)",
+         26, 9.84, 2.1, 65, "loses: -0.06R a trade over 795 trades (t -1.6)", NEW_PICKED_AT_10),
+    Pick("FL-02", "XAUTUSD", "XAUTUSD", "Williams Alligator: the 5-minute candle clear of all three lines and "
+         "engulfing, with the 1-hour EMA 50, 1R",
+         38, 3.71, 0.62, 58, "never backtested", NEW_PICKED_AT_10),
+    Pick("FZ-02", "XAUTUSD", "XAUTUSD", "Gold London first FVG inversion (15-minute)",
+         9, 6.34, 1.55, 56, "loses: -0.18R a trade over 179 trades (t -2.0)", NEW_PICKED_AT_10),
+    Pick("CP-22", "XAUUSD", "XAUTUSD", "CISD after a liquidity sweep",
+         29, 17.94, 2.32, 55, "never backtested", NEW_PICKED_AT_10),
+    Pick("RU-03", "XAUTUSD", "XAUTUSD", "Opposite RSI: RSI through 70/30 with ADX 25 in the EMA 200 trend, 1.5R",
+         14, 6.14, 1.68, 64, "earns: +0.044R a trade over 316 trades (t 0.8), not significant", NEW_PICKED_AT_10),
+    Pick("TL-04", "XAUTUSD", "XAUTUSD", "EMA 200 + RSI 50 + engulfing, stop two candles, 2R",
+         54, 6.19, 0.67, 48, "loses: -0.035R a trade over 1,304 trades (t -1.0)", NEW_PICKED_AT_10),
+    Pick("CP-27", "XAUUSD", "XAUTUSD", "Unicorn model",
+         18, 8.85, 1.55, 44, "never backtested", NEW_PICKED_AT_10),
+    Pick("DT-03", "XAUTUSD", "XAUTUSD", "Stochastic oversold, RSI 50, MACD cross, 1.5R (30-minute)",
+         11, 4.85, 1.25, 64, "loses: -0.023R a trade over 347 trades (t -0.4)", NEW_PICKED_AT_10),
+    Pick("RU-06", "XAUTUSD", "XAUTUSD", "Zero-lag MACD cross below/above zero in the 200 EMA trend, pullback stop, "
+         "1.5R",
+         19, 6.35, 1.21, 58, "never backtested", NEW_PICKED_AT_10),
+    Pick("DT-01", "XAUTUSD", "XAUTUSD", "MACD cross in the EMA 100 trend, swing stop, 1.5R (1-hour)",
+         8, 4.36, 1.19, 62, "earns: +0.12R a trade over 223 trades (t 1.4), not significant", NEW_PICKED_AT_10),
+    Pick("CP-24", "XAUUSD", "XAUTUSD", "SMT divergence",
+         30, 3.38, 0.44, 37, "never backtested", NEW_PICKED_AT_10),
+    Pick("RU-04", "XAUTUSD", "XAUTUSD", "Williams fractal breakout in the 200 MA trend, 1.5R",
+         22, 7.09, 1.53, 59, "earns: +0.039R a trade over 832 trades (t 1.1), not significant", NEW_PICKED_AT_10),
+    Pick("MH-01", "XAUTUSD", "XAUTUSD", "Gold 8 PM New York hourly candle: reversal or continuation",
+         15, 6.8, 1.15, 53, "earns: +0.087R a trade over 451 trades (t 1.3), not significant", NEW_PICKED_AT_10),
+    Pick("TS-04", "XAUTUSD", "XAUTUSD", "Gold: previous-day wick zones, 15-minute sweep and close-through",
+         23, 5.14, 0.7, 43, "loses: -0.10R a trade over 580 trades (t -1.9)", NEW_PICKED_AT_10),
+    Pick("TF-01", "XAUTUSD", "XAUTUSD", "Fibonacci confluence continuation, -0.272 target (15-minute)",
+         58, 4.81, 0.33, 31, "loses: -0.21R a trade over 1,374 trades (t -4.7)", NEW_PICKED_AT_10),
+    Pick("DT-02", "XAUTUSD", "XAUTUSD", "MACD + Parabolic SAR + EMA 200, stop at the dot, 1:1 (30-minute)",
+         29, 2.57, 0.46, 55, "earns: +0.015R a trade over 680 trades (t 0.4), not significant", NEW_PICKED_AT_10),
+    Pick("TP-02", "XAUTUSD", "XAUTUSD", "Gold sweep of a tested level + minor trend-line break, EMA 200 side",
+         50, -14.22, -1.47, 32, "loses: -0.18R a trade over 1,260 trades (t -5.1)", NEW_PICKED_AT_10),
+)
+PREMIUM_GOLD_SET01_NOTES = (
+    "Real money on twenty gold strategies you picked on 5 Dec 2026 from the Premium Strategies board, as a group of "
+    "their own: YT-18, TNU-02, TC-11, RU-02, FL-02, FZ-02, CP-22, RU-03, TL-04, CP-27, DT-03, RU-06, DT-01, CP-24, "
+    "RU-04, MH-01, TS-04, TF-01, DT-02 and TP-02, all on Delta's XAUTUSD. Nineteen of them already trade on the gold "
+    "desk (it copies every Premium gold book); you asked for them here too, with their history: their real trades on "
+    "the gold desk are shown on this tab, read only. TNU-02 (Trading Nut, the Version 2 gold list) is on no other "
+    "book.",
+    "A separate book: switched on, it copies every signal of the twenty at its own lots, while the gold desk goes on "
+    "copying the nineteen at its lots - so each of their signals then opens two real positions on Delta, one a book. "
+    "Switch a strategy off here, or on the gold desk, to trade it in one book only.",
+    "None is proven. Eight lose in their backtests (YT-18, RU-02, FZ-02, TL-04, DT-03, TS-04, TF-01 and TP-02), five "
+    "earn there without significance (RU-03, DT-01, RU-04, MH-01, DT-02) and seven were never backtested. Their paper"
+    " records at the pick run from TP-02's -14.2R over 50 trades to TNU-02's +4.3R over 6 (t-stats -1.5 to 3.0).",
+    "Size: each strategy's own lots, 1 until changed in this book's table (one lot is 0.001 XAUT); every trade is "
+    "capped at $2,500 of notional and at the product's most lots a trade.",
+    "EVERY signal becomes a real position, as on the gold desk: an open paper trade of the twenty is copied however "
+    "late this book sees it, with the paper's own stop (a stop more than 7% away is pulled in to 7%) and its target, "
+    "both handled as on the gold desk. A copy waits while the price is not inside its stop and target with room, "
+    "while the paper desk is silent, while Delta gives no quote, or while the wallet has too little free margin. No "
+    "daily loss stop.",
+    "This book starts OFF: its own switch, on this tab, turns it on (one confirmation). The gold desk's switch does "
+    "not move it, nor this one the gold desk.",
+    "Delta shows all of the account's XAUTUSD trades - the gold desk's, the Premium Gold book's and this book's - as "
+    "one position; each book checks the account against the sum of all, and each trade closes only its own contracts."
+    " The books share 80 stops resting on Delta (the nearest the price); this server watches the others and every "
+    "target, and one safety stop on Delta covers the whole gold position. Should Delta's 100 open orders on XAUTUSD "
+    "be full, a new signal is skipped and recorded as \"Delta's 100-order limit full\", and the book stays on.",
+    "Fees and funding are Delta's own, read from its fills. Profit and loss are in US dollars.",
+)
 
 
 @dataclass(frozen=True)
@@ -1390,6 +1492,13 @@ DESKS: dict[str, Desk] = {
     "premium_set01": Desk("premium_set01", "Premium Strategies Set 01", PREMIUM_SET01_PICKS, "live_pset01_state",
                           "live_pset01_trades", CRYPTO_RISK_USD, CRYPTO_DAILY_STOP_USD, NEW_PICKED_AT_9,
                           PREMIUM_SET01_NOTES, CRYPTO_MAX_LAG_S, follow_all=True, cid_salt="pset01|"),
+    # 5 Dec 2026 (night): the gold desk's third tab, its own "Premium Strategies Set 01" - twenty Premium gold books,
+    # nineteen of them the gold desk's too (history_from shows their real trades there); LAST, so every other desk's
+    # loop order and XAUTUSD's safety-stop owner (_owner: the gold desk) stay as they were
+    "premium_gold_set01": Desk("premium_gold_set01", "Premium Strategies Set 01", PREMIUM_GOLD_SET01_PICKS,
+                               "live_pgset01_state", "live_pgset01_trades", RISK_USD, DAILY_STOP_USD,
+                               NEW_PICKED_AT_10, PREMIUM_GOLD_SET01_NOTES, GOLD_MAX_LAG_S, follow_all=True,
+                               cid_salt="pgset01|", history_from="gold"),
 }
 if set(DESKS["gold"].products) & set(DESKS["crypto"].products):
     raise RuntimeError("two desks may never trade the same product")

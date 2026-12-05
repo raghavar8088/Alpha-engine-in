@@ -1439,7 +1439,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </section>
       )}
 
-      {(s.desk === "premium_gold" || s.desk === "premium_btc") && <SizePanel s={s} onPick={canPick ? onPick : undefined} busy={!!busy || !!pickBusy} />}
+      {(s.desk === "premium_gold" || s.desk === "premium_btc" || s.desk === "premium_gold_set01") && <SizePanel s={s} onPick={canPick ? onPick : undefined} busy={!!busy || !!pickBusy} />}
 
       <h4 className="ld-h ld-h-row">
         <span>{`The ${s.picks.length} ${sc ? sc.title : "strategies"}, real-money results`}</span>
@@ -2318,7 +2318,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
 }
 
 export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic" }: {
-  desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01"; intro?: ReactNode;
+  desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01"; intro?: ReactNode;
   // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
   // strategies only; onMain opens the desk's own tab
   scope?: ScopeKey | null; onMain?: () => void;
