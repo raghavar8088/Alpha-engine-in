@@ -770,7 +770,10 @@ export default function DeltaLiveTradingPage() {
         <p>
           {"Since 5 Dec a strategy has one lot size on every book that lists it: change it on one, it changes on "
             + "all of them (each book keeps its own ON/OFF switch). Each book's trade history also shows its "
-            + "strategies' real trades on the other books, each row naming its book."}
+            + "strategies' real trades on the other books, each row naming its book. A signal opens ONE real "
+            + "trade only: on the first live book with the strategy ON (the gold desk, then the bitcoin desk, "
+            + "Premium Gold, Premium 7 and the Set 01 books); the other books show it as on another book. To "
+            + "trade a strategy in a later book, switch it off in the earlier one."}
         </p>
         <p>
           {"Open now and Delta's Positions page: Delta adds up each coin's trades into one position, at one average "

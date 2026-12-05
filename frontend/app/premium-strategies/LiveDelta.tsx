@@ -747,6 +747,8 @@ const DESK_STATE: Record<string, { label: string; cls: string }> = {
   // a desk that copies every paper trade (gold, 19 Nov): a copy that cannot go in yet waits; one whose paper trade
   // closed first, unseen by this desk, was missed
   waiting: { label: "Waiting to copy", cls: "open" }, missed: { label: "Not copied", cls: "skipped" },
+  // one real trade a signal across the books (5 Dec 2026, night): another book listing the strategy holds it
+  elsewhere: { label: "On another book", cls: "skipped" },
 };
 const NOTE_SVG = (
   <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false">

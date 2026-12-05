@@ -92,6 +92,8 @@ def booked(db, sym):
 
 async def main():
     M.STAYS_ON = True                     # production since 1 Dec 2026
+    M.ONE_TRADE_A_SIGNAL = False          # these scenarios copy a shared strategy into two books, each its own, as
+                                          # before 5 Dec 2026 (night); verify_premium_live section 54 pins the rule
     M.REQUIRE_PIN = False                 # the owner's production choice (15 Nov); S5 requires one
     M._read_fx = V._fake_fx
 

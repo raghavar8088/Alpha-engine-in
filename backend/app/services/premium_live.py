@@ -344,6 +344,14 @@ trade history will be shared on each desk if the strategy is part of that desk".
   gold Set 01's nineteen.
 - _history: every desk shows its strategies' real trades on every other desk that lists them, each row with its desk
   (`book`); "others" when they come from more than one. Read only, apart from the desk's own record, as before.
+
+5 DEC 2026 (NIGHT, LAST): ONE REAL TRADE A SIGNAL ACROSS THE BOOKS. Asked whether a strategy in three books at 7 lots
+opens one 7 or three, the owner chose ONE trade of 7 lots in all. So a paper trade of a strategy several desks list goes
+to the first desk in DESKS order that is live with the strategy ON (the gold desk before the Premium Gold book and the
+gold Set 01; the bitcoin desk before the Premium 7 book); every other desk listing it copies nothing of it - its page
+shows the signal "on another book" and the trade in its history (_history). A desk that decided not to take it (the
+strategy OFF there, a skip) never blocks the next. Trades already open in two books when this went in are managed to
+their close as before. ONE_TRADE_A_SIGNAL (env PREMIUM_LIVE_ONE_TRADE_A_SIGNAL, default on); off, each desk copies its own.
 """
 
 from __future__ import annotations
@@ -460,6 +468,9 @@ ERRORS_TO_STOP = 3
 # longer makes new entries wait either. Only the owner's own switch (OFF) or Flatten turns a desk off.
 # PREMIUM_LIVE_STAYS_ON=0 brings back the old behaviour (switch off after ERRORS_TO_STOP, refuse to arm on a mismatch).
 STAYS_ON = os.getenv("PREMIUM_LIVE_STAYS_ON", "1").strip() != "0"
+# 5 Dec 2026 (the owner): a signal of a strategy several books list opens ONE real trade, on the first live book with it
+# ON; off ("0"), every book copies its own as before
+ONE_TRADE_A_SIGNAL = os.getenv("PREMIUM_LIVE_ONE_TRADE_A_SIGNAL", "1").strip() != "0"
 PIN_TRIES = 5                 # wrong PINs an hour before going live is locked for the hour
 GST = 0.18                     # on Delta India's fees (shadow estimates only; live uses Delta's own figures)
 PICKED_AT = "2026-11-13T23:00:00+05:30"        # the gold desk
@@ -2030,6 +2041,7 @@ async def _paper_view(db, st: dict) -> dict | None:
         rows.sort(key=lambda t: -float(t.get("entry_t") or 0))
         latest = rows[:SIGNALS_N]
         real = {d["_id"]: d async for d in _tc(db).find({"_id": {"$in": [t["_id"] for t in latest]}}, _REAL_FIELDS)}
+        elsewhere = await _held_elsewhere(db, [t["_id"] for t in latest])   # 5 Dec 2026: held on another book
         since, mode = float(st.get("since") or 0), st.get("mode")
         follow, waits = _d().follow_all, _WAITING.get(_d().key, {})
         signals = []
@@ -2039,6 +2051,10 @@ async def _paper_view(db, st: dict) -> dict | None:
                 why = d.get("close_reason") if d.get("status") in ("closed", "closing") else d.get("reason")
                 desk = {"status": d.get("status"), "why": why, "pnl_usd": d.get("pnl_usd"), "mode": d.get("mode"),
                         "unrealised_usd": d.get("unrealised_usd"), "contracts": d.get("contracts")}
+            elif t["_id"] in elsewhere:
+                desk = {"status": "elsewhere", "book": elsewhere[t["_id"]],
+                        "why": f"held on {_book_name(elsewhere[t['_id']])}: one real trade a signal across the books "
+                               "that list this strategy"}
             elif mode not in ("live", "shadow"):
                 desk = {"status": "off", "why": "this desk is off"}
             elif follow and t.get("open") and t["_id"] in waits:
@@ -3914,6 +3930,13 @@ async def _cycle_one() -> dict:
                 if follow:                      # its leverage is not confirmed yet: wait, undecided (the page says why)
                     waits[tid] = {"why": f"{pk.product}'s leverage is not yet confirmed at {LEVERAGE}x", "at": _now()}
                 continue
+            if ONE_TRADE_A_SIGNAL and st["mode"] == "live":
+                own = await _shared_owner(db, pk, tid)  # 5 Dec 2026: one real trade a signal across the books
+                if own is not None:
+                    if own[1] == "takes" and follow:
+                        waits[tid] = {"why": f"{_book_name(own[0])} takes it (one real trade a signal across the books "
+                                             "that list this strategy)", "at": _now()}
+                    continue
             async with _plock(pk.product):             # 28 Nov: its fill and stop go in without the watcher between
                 res = await _enter(db, st, pk, p, products, busy, day_pnl, age_of(tid, p.get("src")), cache)
             if res.startswith("waiting:"):
@@ -4815,6 +4838,66 @@ async def sync_shared_lots(db) -> dict:
         logger.info("[premium live] the shared lot sizes: %d changes over %d strategies listed by two or more desks",
                     len(changed), len(shared))
     return {"ok": True, "changed": changed, "sig": sig}
+
+
+# ── one real trade a signal across the desks (5 Dec 2026, night) ─────────────────────────────────────────────────────
+# The owner: a strategy listed in several books (lot size 7, say) opens ONE trade of 7 lots on a signal, not one in each
+# book. So the paper trade goes to the first desk in DESKS order that is live with the strategy ON - the gold desk
+# before the Premium Gold book and the gold Set 01, the bitcoin desk before the Premium 7 book - and every other desk
+# listing it copies nothing of it (its page shows the signal "on another book", and the trade in its history). A desk
+# that decided not to take it (the strategy OFF there, a skip) never blocks the next one. ONE_TRADE_A_SIGNAL (env
+# PREMIUM_LIVE_ONE_TRADE_A_SIGNAL, default on) - off, every desk copies its own, as before.
+BOOK_NAMES = {"gold": "the gold desk", "crypto": "the bitcoin desk", "premium_gold": "the Premium Gold book",
+              "premium_btc": "the Premium 7 book", "premium_set01": "the bitcoin Set 01",
+              "premium_gold_set01": "the gold Set 01"}
+_HELD = ("entering", "open", "closing", "closed")
+
+
+def _book_name(k: str) -> str:
+    return BOOK_NAMES.get(k) or (DESKS[k].title if k in DESKS else k)
+
+
+async def _shared_owner(db, pk: Pick, tid: str) -> tuple[str, str] | None:
+    """Who has this paper trade of a strategy other desks list too: (desk, "holds") - a live trade of it there, open or
+    closed - or (desk, "takes") - an earlier desk, live, with the strategy ON and no decision on it yet; None: the
+    current desk copies it."""
+    me = _d().key
+    key = (pk.acct, pk.mkt)
+    others = [k for k, d in DESKS.items() if k != me and key in d.pick]
+    if not others:
+        return None
+    seen: dict[str, dict | None] = {}
+    for k in others:
+        rec = await getattr(db, DESKS[k].trades_coll).find_one({"_id": tid})
+        seen[k] = rec
+        if rec is not None and rec.get("mode") == "live" and rec.get("status") in _HELD:
+            return k, "holds"
+    for k in DESKS:
+        if k == me:
+            break
+        if k not in others or seen.get(k) is not None:      # not listed there, or decided there (a skip): not its
+            continue
+        with _use(k):
+            st = await _state(db)
+        if st.get("mode") == "live" and _cfg(st, DESKS[k].pick[key])["on"]:
+            return k, "takes"
+    return None
+
+
+async def _held_elsewhere(db, ids: list) -> dict:
+    """{paper trade id: desk} for the ids another desk listing the same strategies holds a live trade of (the page)."""
+    me = _d()
+    keys = set(me.pick)
+    out: dict = {}
+    if not ids:
+        return out
+    for k, d in DESKS.items():
+        if k == me.key or not (keys & set(d.pick)):
+            continue
+        async for r in getattr(db, d.trades_coll).find({"_id": {"$in": list(ids)}, "mode": "live",
+                                                        "status": {"$in": list(_HELD)}}, {"_id": 1}):
+            out.setdefault(r["_id"], k)
+    return out
 
 
 async def set_pick(key, contracts=None, on=None, pin: str | None = None, confirm: str | None = None,

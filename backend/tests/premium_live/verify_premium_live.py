@@ -71,6 +71,10 @@ paper desk told TNU-02 (165 books); its switches its own.
 each shared strategy the highest any desk holds, once for a set of shared strategies; set on one desk, set on
 all, a raise anywhere needing the words; each desk's switch its own - and every desk's history of its strategies'
 real trades on the other desks, each row naming its book. Sections 40 and 48 follow the rule from 5 Dec.
+
+5 Dec 2026, night, last (section 54): one real trade a signal across the books that list a strategy - on the first
+live book with it ON; the others copy nothing of it and show it on another book; a book with the strategy OFF
+passes it on. Sections 1-53 run with ONE_TRADE_A_SIGNAL off: each book copied a shared signal on its own until then.
 """
 
 import asyncio
@@ -95,6 +99,7 @@ from app.services.delta_rest import Delta, DeltaError  # noqa: E402
 
 PROD_APP_TARGET = M.APP_TARGET_PRODUCTS     # as the server reads it (25 Nov 2026): gold only; section 41
 PROD_APP_STOP = M.APP_STOP_PRODUCTS         # as the server reads it (28 Nov 2026): gold only; section 45
+PROD_ONE = M.ONE_TRADE_A_SIGNAL             # as the server reads it (5 Dec 2026, night): on; section 54
 
 UTC = timezone.utc
 T0 = datetime(2026, 11, 16, 9, 0, tzinfo=UTC).timestamp()      # a Monday, 14:30 IST
@@ -463,6 +468,7 @@ async def main():
     M._read_fx = _fake_fx
     M.APP_TARGET_PRODUCTS = frozenset()   # sections 1-40: both orders on Delta (bitcoin and ether still); 41: gold
     M.APP_STOP_PRODUCTS = frozenset()     # sections 1-44: every stop rests on Delta; 45: the hybrid (gold)
+    M.ONE_TRADE_A_SIGNAL = False          # sections 1-53: each book copies a shared signal on its own; 54: one trade
     BTC, GOLD = 27, 131253
     M.REQUIRE_PIN = True          # sections 1-23 test the PIN when the server requires one; 24 the owner's choice: none
     # ── 1. a live bitcoin entry, sized by risk, with the stop on the venue ─────────────────────────
@@ -3915,6 +3921,65 @@ async def main():
                                                                              ("H1-RIB", "premium_gold")]
           and s53.get("history") is None,
           ([(t["acct"], t.get("book")) for t in hg53.get("trades") or []], hg53.get("desks"), s53.get("history")))
+
+
+
+    # ── 54. 5 Dec (night, last): one real trade a signal across the books ──────────────────────────────────────────
+    section("54. 5 Dec (night): a strategy several books list opens ONE real trade a signal - on the first live book "
+            "with it ON (the bitcoin desk before the Premium 7 book, the gold desk before the gold Set 01); the others "
+            "copy nothing of it and show it on another book")
+    M.ONE_TRADE_A_SIGNAL = PROD_ONE
+    M.APP_TARGET_PRODUCTS, M.APP_STOP_PRODUCTS = PROD_APP_TARGET, PROD_APP_STOP   # gold as the server runs it
+    db = fresh()
+    for coll in (db.live_delta_state, db.live_crypto_state):
+        coll.docs[0].pop("sizing", None)                     # contract sizing, as both desks trade now
+    r54 = await M.set_mode("live", confirm="REAL MONEY", desk="premium_btc")
+    g54 = await M.set_mode("live", confirm="REAL MONEY", desk="premium_gold_set01")
+    check("54: the rule on, as the server runs it; both second books armed beside their desks",
+          M.ONE_TRADE_A_SIGNAL is True and r54.get("ok") and g54.get("ok")
+          and st_of(db, "premium_btc")["mode"] == st_of(db, "premium_gold_set01")["mode"] == "live", (r54, g54))
+    advance(20)
+    a54 = paper(db, "DT-05", "BTCUSD", 1, 69000.0, 68650.0, 69350.0, ago=10)
+    await cyc(db)
+    s54 = await M.status("premium_btc")
+    sig54 = next((x for x in s54.get("signals") or [] if x["id"] == a54), {})
+    check("54: DT-05's signal opens ONE real trade, on the bitcoin desk (first, live, DT-05 ON there); the Premium 7 "
+          "book copies nothing of it and shows it held on the bitcoin desk",
+          (trade(db, a54) or {}).get("status") == "open" and not any(x["_id"] == a54 for x in db.live_pbtc_trades.docs)
+          and M.D.pos[BTC]["size"] == 1 and (sig54.get("desk") or {}).get("status") == "elsewhere"
+          and (sig54.get("desk") or {}).get("book") == "crypto"
+          and "the bitcoin desk" in ((sig54.get("desk") or {}).get("why") or ""),
+          (sig54.get("desk"), [x["_id"] for x in db.live_pbtc_trades.docs], (M.D.pos.get(BTC) or {}).get("size")))
+    close_paper(db, a54, "target", 69350.0)
+    advance(20)
+    await cyc(db)
+    off54 = await M.set_pick("DT-05|BTCUSD", on=False, desk="crypto")
+    advance(20)
+    b54 = paper(db, "DT-05", "BTCUSD", -1, 69000.0, 69400.0, 68400.0, ago=10)
+    await cyc(db)
+    check("54: with DT-05 switched OFF on the bitcoin desk, its next signal is the Premium 7 book's - one trade there and "
+          "none on the bitcoin desk; the first stays the bitcoin desk's alone, closed",
+          off54.get("ok") and (trade(db, a54) or {}).get("status") == "closed"
+          and any(x["_id"] == b54 and x.get("status") == "open" for x in db.live_pbtc_trades.docs)
+          and not any(x["_id"] == b54 and x.get("status") in ("entering", "open", "closing", "closed")
+                      for x in db.live_crypto_trades.docs)
+          and not any(x["_id"] == a54 for x in db.live_pbtc_trades.docs) and M.D.pos[BTC]["size"] == -1,
+          ([(x["_id"], x.get("status")) for x in db.live_pbtc_trades.docs], (M.D.pos.get(BTC) or {}).get("size")))
+    c54 = paper(db, "TF-01", "XAUTUSD", 1, 3885.0, 3880.0, 3895.0, ago=10)
+    advance(20)
+    await cyc(db)
+    check("54: gold the same: TF-01's signal is ONE real trade, on the gold desk; the gold Set 01 copies nothing of it",
+          (trade(db, c54) or {}).get("status") == "open" and not any(x["_id"] == c54 for x in db.live_pgset01_trades.docs)
+          and M.D.pos[GOLD]["size"] == 1,
+          ([x["_id"] for x in db.live_pgset01_trades.docs], (M.D.pos.get(GOLD) or {}).get("size")))
+    d54 = paper(db, "TNU-02", "XAUTUSD", -1, 3885.0, 3890.0, 3875.0, ago=10)
+    advance(20)
+    await cyc(db)
+    check("54: a strategy only one book lists is copied as before (TNU-02 on the gold Set 01); the account holds every "
+          "book's trades, nothing twice",
+          any(x["_id"] == d54 and x.get("status") == "open" for x in db.live_pgset01_trades.docs)
+          and (M.D.pos.get(GOLD) or {}).get("size", 0) == 0 and (await M._expected_net(db)).get("XAUTUSD", 0) == 0,
+          ([(x["_id"], x.get("status")) for x in db.live_pgset01_trades.docs], M.D.pos.get(GOLD)))
 
 
 if __name__ == "__main__":
