@@ -560,6 +560,11 @@ export default function DeltaLiveTradingPage() {
                   <span className="dlx-desk-nums">
                     <span>Today <b className={tone(s.today.live)}>{usd(s.today.live, true)}</b></span>
                     <span>All <b className={tone(s.totals.live.pnl_usd)}>{usd(s.totals.live.pnl_usd, true)}</b></span>
+                    {(() => {
+                      // 5 Dec 2026 (the owner): the desk's own Open now - the open P&L of its open real trades
+                      const o = s.open.reduce((a, t) => a + (t.unrealised_usd ?? 0), 0);
+                      return <span>Open now <b className={s.open.length ? tone(o) : ""}>{s.open.length ? usd(o, true) : "0"}</b></span>;
+                    })()}
                     <span>{s.totals.live.trades} closed</span>
                     <span>{s.open.length} open</span>
                   </span>
