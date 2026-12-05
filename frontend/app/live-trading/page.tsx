@@ -1,12 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
 import DeskHistory from "../../components/DeskHistory";
 import LineChart from "../../components/charts/LineChart";
 import ErrorBanner from "../../components/ErrorBanner";
 import TradeHistory from "./TradeHistory";
+import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
+import { DayBlock, DayCalendar, DayStrip, WinLossBar, dayCounts } from "../premium-strategies/dailyStrip";
+import { daysByStrategy, deskDays, openStrategy, toDbd } from "./liveDays";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
 import {
   refreshing,
@@ -21,6 +25,8 @@ import {
   fetchLiveTradingSummary,
   fetchLiveTradingEquity,
   fetchLiveTradingDaily,
+  fetchLiveTradingClosed,
+  type LiveTradingClosedPosition,
   type LiveTradingEquityPoint,
   type LiveTradingDay,
   panicCloseAllLiveTrading,
@@ -45,6 +51,9 @@ const signed = (v: number | null | undefined) =>
   v === null || v === undefined ? "-" : `${v >= 0 ? "+" : ""}₹${v.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
 const pct = (v: number | null | undefined) =>
   v === null || v === undefined ? "-" : `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`;
+// a day's P&L in the daily boxes and calendar: paise, as the Trade history shows a trade's
+const rs = (v: number) =>
+  `${v > 0 ? "+" : v < 0 ? "−" : ""}₹${Math.abs(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // Since 25 Nov 2026 the desk copies six Premium Strategies equity-intraday books (the Intraday Stocks
 // tournament's strategies from 10 to 25 Nov); these fields come with it.
@@ -84,6 +93,12 @@ export default function LiveTradingPage() {
   // The Angel reading on screen (see ANGEL_HOLD_MS): the latest one, or, while Angel is turning
   // reads down, the last good one with the time it was read and the refusal.
   const lastGoodAngel = useRef<{ data: AngelAccount; at: number } | null>(null);
+  // Every closed real trade (5 Dec 2026), for each strategy's daily boxes and View all details: read again whenever a
+  // trade closes or is re-priced (the summary's closed count or realised total moves), as the Trade history is.
+  const [closed, setClosed] = useState<LiveTradingClosedPosition[] | null>(null);
+  const [closedErr, setClosedErr] = useState(false);
+  const [dbd, setDbd] = useState<DbdTarget | null>(null);
+  const closeDbd = useCallback(() => setDbd(null), []);
   const [angelView, setAngelView] = useState<{ data: AngelAccount; heldAt: number | null; refusal: string | null } | null>(null);
 
   const load = useCallback(async () => {
@@ -133,6 +148,19 @@ export default function LiveTradingPage() {
     return () => clearInterval(id);
   }, [load]);
 
+  const closedN = summary?.closed_positions;
+  const realizedNow = summary?.realized_pnl;
+  useEffect(() => {
+    if (closedN === undefined) return;
+    let live = true;
+    fetchLiveTradingClosed(1000)
+      .then((r) => { if (live) { setClosed(r); setClosedErr(false); } })
+      .catch(() => { if (live) setClosedErr(true); });
+    return () => { live = false; };
+  }, [closedN, realizedNow]);
+  const stratDays = useMemo(() => (closed ? daysByStrategy(closed) : null), [closed]);
+  const deskStrip = useMemo(() => deskDays(daily), [daily]);
+
   const armed = !!summary?.armed;
   const killed = !!summary?.kill_switch;
   const angel = angelView?.data ?? summary?.angel;
@@ -145,6 +173,14 @@ export default function LiveTradingPage() {
   // verdict; the switch reflects that instead of letting the click fail.
   const armBlocked = !armed && !!arming && !arming.allowed;
   const ledger = summary?.ledger;
+  // The daily boxes' and calendar's return basis: the desk's ceiling, the pool every strategy it copies shares - the
+  // "ROI · desk allocation" tile's and the daily table's "ROI (desk)" basis, so the calendar's % equal that column.
+  const deskCap = summary?.initial_capital ?? 0;
+  const angelBasis = {
+    lead: "the desk's ceiling: the pool every strategy it copies shares, and the ROI · desk allocation basis",
+    basis: `the desk's ${inr(deskCap)} ceiling (the ROI · desk allocation basis, the table's ROI (desk))`,
+    label: "Capital basis (the desk's ceiling)",
+  };
 
   const toggleArm = async () => {
     if (busy || !summary) return;
@@ -422,7 +458,24 @@ export default function LiveTradingPage() {
       <GlassPanel title="Daily P&L and ROI">
         {!daily.length ? (
           <div className="empty">No closed trades yet.</div>
-        ) : (
+        ) : (<>
+          {/* The whole desk's days (5 Dec 2026, the owner's ask): the same rows as the table below, oldest first */}
+          <div className="lt-days">
+            <DayBlock days={deskStrip} capital={deskCap || undefined} money={rs} title="Daily performance · whole desk"
+              note={`${deskStrip.length} IST day${deskStrip.length === 1 ? "" : "s"} with a closed real trade`} />
+            {closed && closed.length ? (
+              <button type="button" className="lt-dbd"
+                title="The whole desk's day-by-day real-money P&L: the daily table, bars, cumulative curve, overall figures, a projection and every real trade"
+                onClick={() => setDbd({ id: "Live Trading desk", name: "every real trade of the strategies it copies", capital: deskCap,
+                  market: "Angel One · Equity intraday (MIS)",
+                  real: { load: () => Promise.resolve(toDbd(closed, positions)), angel: angelBasis } })}>
+                View all details
+              </button>
+            ) : null}
+          </div>
+          <div className="lt-cal">
+            <DayCalendar days={deskStrip} capital={deskCap || undefined} money={rs} basis={angelBasis.basis} />
+          </div>
           <div className="table-scroll">
             <table className="data-table">
               <thead>
@@ -446,7 +499,7 @@ export default function LiveTradingPage() {
               </tbody>
             </table>
           </div>
-        )}
+        </>)}
       </GlassPanel>
 
       <GlassPanel title="Angel One account · live">
@@ -539,6 +592,10 @@ export default function LiveTradingPage() {
                 <th>Win %</th>
                 <th>Net P&L</th>
                 <th>Account</th>
+                <th title="One box per IST day this strategy closed a real trade: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat. Hover a box for its date, net P&L, return on the desk's ceiling and trades">Daily performance</th>
+                <th title="Days in profit, of the days with a closed real trade">Win days</th>
+                <th title="Days in loss, of the days with a closed real trade">Loss days</th>
+                <th title="Days in profit as a share of the days with a closed real trade; the bar shows profit, flat and loss days">Win/Loss %</th>
                 <th>Forward test</th>
                 <th>Live trade</th>
               </tr>
@@ -552,12 +609,38 @@ export default function LiveTradingPage() {
                       {s.is_anti && <span className="anti">ANTI</span>}
                       {s.name}
                     </span>
+                    {closed ? (
+                      <button type="button" className="lt-dbd"
+                        title="Its day-by-day real-money P&L: the daily boxes, win and loss days, the calendar, the daily table, cumulative curve, overall figures, a projection and every real trade"
+                        onClick={() => {
+                          const mine = closed.filter((t) => t.strategy_id === s.strategy_id);
+                          const open = positions.filter((p) => openStrategy(p) === s.strategy_id);
+                          setDbd({ id: s.strategy_id, name: s.name.includes(" · ") ? s.name.slice(s.name.indexOf(" · ") + 3) : s.name,
+                            capital: deskCap, market: `${s.category} · Angel One`,
+                            real: { load: () => Promise.resolve(toDbd(mine, open)), angel: angelBasis } });
+                        }}>
+                        View all details
+                      </button>
+                    ) : null}
                   </td>
                   <td><span className="cat">{s.category}</span></td>
                   <td>{s.trades}</td>
                   <td>{s.trades ? `${(s.win_rate * 100).toFixed(1)}%` : "-"}</td>
                   <td className={s.net_pnl >= 0 ? "gain" : "loss"}>{signed(s.net_pnl)}</td>
                   <td>{inr(s.allocated_capital)}</td>
+                  {(() => {
+                    const ds = stratDays ? stratDays[s.strategy_id] ?? [] : null;
+                    const dc = ds ? dayCounts(ds) : null;
+                    return (<>
+                      <td className="lt-dayc">
+                        {ds && ds.length ? <DayStrip days={ds} max={12} capital={deskCap || undefined} money={rs} />
+                          : <span className="muted">{ds ? "no closed real trade yet" : closedErr ? "could not read" : "…"}</span>}
+                      </td>
+                      <td className="gain">{dc && dc.n ? dc.up : "—"}</td>
+                      <td className="loss">{dc && dc.n ? dc.down : "—"}</td>
+                      <td className="lt-dayc">{ds && ds.length ? <WinLossBar days={ds} /> : "—"}</td>
+                    </>);
+                  })()}
                   <td>
                     <span className={`verdict v-${(s.verdict || "NOT_REGISTERED").toLowerCase()}`}
                           title={(s as LiveTradingScore & Overridable).override && s.verdict !== "CONFIRMED"
@@ -681,6 +764,9 @@ export default function LiveTradingPage() {
 
       <DeskHistory deskKey={"live-trading"} />
 
+      {/* View all details (5 Dec 2026): over the page, as on the Premium Strategies and Delta tables */}
+      {dbd && typeof document !== "undefined" && createPortal(<DayByDay target={dbd} onClose={closeDbd} />, document.body)}
+
       <style jsx>{`
         .roi-row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
         .roi { padding: 12px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--panel-border); }
@@ -774,6 +860,15 @@ export default function LiveTradingPage() {
         .broker.unknown { color: var(--text-muted); background: var(--canvas-soft); }
         .gain { color: var(--gain); }
         .loss { color: var(--loss); }
+        .lt-days { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; padding: 4px 2px 0; }
+        .lt-cal { margin: 16px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--panel-border); }
+        .data-table td.lt-dayc { min-width: 150px; white-space: normal; }
+        .lt-dayc :global(.ps-pos) { color: var(--gain); }
+        .lt-dayc :global(.ps-neg) { color: var(--loss); }
+        .lt-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;
+          background: var(--canvas-soft); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .lt-dbd:hover { border-color: var(--panel-border-hover); color: var(--text); }
+        .lt-days .lt-dbd { margin-top: 0; }
       `}</style>
     </div>
   );

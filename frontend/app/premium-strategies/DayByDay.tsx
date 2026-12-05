@@ -20,7 +20,10 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // a REAL-MONEY strategy of a Delta desk (2 Dec 2026, the Delta Exchange Live Trading module): its trades come from
   // `load` (deltaDays.ts), money is in dollars, a day is the IST day a real trade closed, and returns are on `capital` =
   // the most margin it held at one time (the desk's Return % basis). Absent: a Premium paper account, as before.
-  real?: { load: () => Promise<DbdTrade[]> };
+  // `angel` (5 Dec 2026, the Live Trading module): real RUPEE trades on Angel One instead - rupees, Angel's charges, and
+  // `capital` = the desk's ceiling, the pool its strategies share; `lead` (after the amount), `basis` (the calendar's, with
+  // the amount) and `label` (the figures table's) say so. Absent: Delta, as above.
+  real?: { load: () => Promise<DbdTrade[]>; angel?: { lead: string; basis: string; label: string } };
   // an account outside the Premium desk with its own trades in rupees (4 Dec 2026, the Fundamentally Strong Bull-Run
   // Stocks paper desk): its trades come from `load`, the paper wording and the rupee figures stay, and the modal brings
   // the same copied styles as the Delta one (it opens off the Premium page). `source` replaces the closing line about
@@ -42,10 +45,12 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
       .catch((e) => { if (live) setError(e instanceof Error ? e.message : `Could not read this ${real ? "strategy" : "account"}'s trades.`); });
     return () => { live = false; };
   }, [target.id, target.stamp, real, own]);
-  // money: rupees on a paper account; dollars on a real-money Delta strategy
-  const money = real ? (n: number) => dollars(n) : inr;
-  const bal = real ? (n: number) => dollars(n, false) : rupees;
-  const zero = real ? "$0" : "₹0";
+  // money: rupees on a paper account and on Angel One (Live Trading); dollars on a real-money Delta strategy
+  const angel = real?.angel ?? null;
+  const usd = !!real && !angel;
+  const money = usd ? (n: number) => dollars(n) : inr;
+  const bal = usd ? (n: number) => dollars(n, false) : rupees;
+  const zero = usd ? "$0" : "₹0";
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -93,11 +98,17 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
           <p className="ps-foot">No closed trade yet{target.market ? ` on ${target.market}` : ""}, so there is no day to show.{r.open ? ` ${r.open} position${r.open === 1 ? " is" : "s are"} open (${money(r.openPnl)}).` : ""}</p>
         ) : (<>
           <p className="dbd-lead">
-            {real ? <>Capital basis: <b>{bal(cap)}</b>, the most margin this strategy held on Delta at one time</>
+            {real ? <>Capital basis: <b>{bal(cap)}</b>, {angel ? angel.lead : "the most margin this strategy held on Delta at one time"}</>
               : <>Daily deployed capital: <b>{bal(cap)}{lakh}</b></>}
             <br />Period: <b>{day(r.first!)} – {day(r.last!)} {year}</b>
           </p>
-          {real ? (
+          {angel ? (
+            <p className="ps-foot">
+              {`Real money on Angel One. Returns use the net P&L, after Angel's charges, of all ${r.trades} closed real trades, on `
+                + "that capital basis with no compounding. A day is the IST day a real trade closed, as the desk's Daily P&L table "
+                + "counts it; days with none are left out."}
+            </p>
+          ) : real ? (
             <p className="ps-foot">
               {`Real money on Delta Exchange. Returns use the net P&L, after Delta's fees, of all ${r.trades} closed real trades, on `
                 + "that capital basis (the desk's Return % basis) with no compounding. A day is an IST day on which one of its real trades "
@@ -131,7 +142,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
           <h4 className="dbd-h">Trading calendar</h4>
           <DayCalendar days={strip} capital={cap || undefined} money={money}
-            basis={real ? `its most margin held at one time (${bal(cap)}, its Return % basis)` : `the daily capital (${bal(cap)})`} />
+            basis={angel ? angel.basis : real ? `its most margin held at one time (${bal(cap)}, its Return % basis)` : `the daily capital (${bal(cap)})`} />
 
           <h4 className="dbd-h">Daily consistency</h4>
           <Consistency days={strip} title={`${target.id} — Daily consistency`} />
@@ -205,7 +216,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <table className="ps-table dbd-table dbd-metrics">
               <thead><tr><th>Metric</th><th>Result</th></tr></thead>
               <tbody>
-                <tr><td>{real ? "Capital basis (most margin held at once)" : "Daily capital"}</td><td>{bal(cap)}</td></tr>
+                <tr><td>{angel ? angel.label : real ? "Capital basis (most margin held at once)" : "Daily capital"}</td><td>{bal(cap)}</td></tr>
                 <tr><td>Total trading days</td><td>{r.days.length}</td></tr>
                 <tr><td>Total trades</td><td>{r.trades}</td></tr>
                 <tr><td>Winning trades</td><td>{r.wins}</td></tr>
@@ -287,11 +298,14 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             </table>
           </div>
           <p className="ps-foot">
-            {real ? "Every real trade of this strategy on this desk, newest first, after Delta's fees; an open one shows its P&L now at the last mark."
+            {angel ? "Every real trade here, newest first, net of Angel's charges; an open one shows its P&L now at the last price."
+              : real ? "Every real trade of this strategy on this desk, newest first, after Delta's fees; an open one shows its P&L now at the last mark."
               : `Every trade this strategy took${target.market ? ` on ${target.market}` : ""}, newest first, net of all costs; an open one shows its last price.`}
             {skippedN ? ` ${skippedN} signal${skippedN === 1 ? " was" : "s were"} not taken (the account could not size ${skippedN === 1 ? "it" : "them"}) and ${skippedN === 1 ? "is" : "are"} not listed.` : ""}
           </p>
-          {real ? (
+          {angel ? (
+            <p className="ps-foot">{"Calculated from the Live Trading desk's own records of its real trades on Angel One - the rows its Trade history lists."}</p>
+          ) : real ? (
             <p className="ps-foot">{"Calculated from the desk's own records of this strategy's real trades on Delta Exchange."}</p>
           ) : own?.source ? (
             <p className="ps-foot">{own.source}</p>

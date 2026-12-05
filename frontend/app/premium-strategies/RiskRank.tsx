@@ -96,7 +96,8 @@ export function useRiskBoard(specs: RiskSpec[], status: Summary["status"] | unde
     const inputs = specs.map((s) => inputOf(s, data.get(s.key), status)).filter((x): x is RiskInput => x !== null);
     return inputs.length ? rankBoard(inputs) : null;
   }, [data, specs, status]);
-  return { board, loaded, total: specs.filter((s) => s.acct).length, failed };
+  // data: every account's trades as read, by spec key - the board's own daily performance adds them up (GroupDays.tsx)
+  return { board, data, loaded, total: specs.filter((s) => s.acct).length, failed };
 }
 
 /** Rows in risk-rank order; before the board is ready (or for a row it lacks) the given order is kept. */

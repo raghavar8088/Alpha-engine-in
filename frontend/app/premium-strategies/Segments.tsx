@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
+import GroupDays, { type GroupMember } from "./GroupDays";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
@@ -334,6 +335,10 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked }
     const mine = (t: SegTrade) => byId[t.acct]?.source === study;
     return totalsOf(inStudy, (segTot.positions ?? []).filter(mine), (segTot.recent ?? []).filter(mine));
   }, [study, segTot, inStudy, byId]);
+  // The board's daily performance (5 Dec 2026): every strategy shown here (this study's), its days on this market added up
+  const members = useMemo<GroupMember[]>(() => inStudy.map((r) => ({
+    trades: risk.data?.get(`${r.id}|${r.b.mkt}`), mkt: r.b.mkt, capital: r.acct?.capital || 1000000,
+  })), [inStudy, risk.data]);
   const shown = sortByRisk(inStudy.filter((r) => filter === "all" || (filter === "active" ? ACTIVE.includes(r.b.state) : !ACTIVE.includes(r.b.state))),
     board, (r) => `${r.id}|${r.b.mkt}`);
   const active = inStudy.filter((r) => ACTIVE.includes(r.b.state)).length;
@@ -390,6 +395,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked }
         <div className="pd-tile"><span className="ps-stat-label">Trades closed</span><span className="pd-tile-val">{(tot?.closed ?? 0).toLocaleString("en-US")}</span><span className="pd-tile-sub">{winRate == null ? "no closed trade yet" : `${winRate.toFixed(1)}% won`}</span></div>
         <div className="pd-tile"><span className="ps-stat-label">Open positions</span><span className="pd-tile-val">{tot?.open ?? 0}</span><span className="pd-tile-sub">marked to the last bar</span></div>
       </div>
+
+      {inStudy.length > 0 && (
+        <GroupDays members={members} ready={!!risk.data} loaded={risk.loaded} total={risk.total} where={`on ${def.label}`}
+          what={study === "all" ? `every strategy of ${def.label} together` : `the ${studyLabel(study)} strategies on ${def.label} together`} />
+      )}
 
       {opened && (
         <div ref={detailRef} className="pd-selected">

@@ -8,6 +8,7 @@ import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
+import GroupDays, { type GroupMember } from "./GroupDays";
 import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
 import MarginTiles from "../intraday-stocks/MarginTiles";
 import DayByDay, { type DbdTarget } from "./DayByDay";
@@ -267,6 +268,9 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
   const risk = useRiskBoard(specs, summary?.status);
   const board = risk.board;
   const ranked = useMemo(() => sortByRisk(rows, board, (a) => a.id), [rows, board]);
+  // The desk's daily performance (5 Dec 2026): every account shown (the source chip's), all its markets, added up
+  const members = useMemo<GroupMember[]>(() => rows.map((a) => ({ trades: risk.data?.get(a.id), mkt: null, capital: a.capital || 1000000 })),
+    [rows, risk.data]);
   const start = summary?.status?.paper_start;
   const traded = accounts.filter((a) => a.closed + a.open > 0);
   const green = traded.filter((a) => a.equity > a.capital).length;
@@ -305,6 +309,9 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
         <div className="pd-tile"><span className="ps-stat-label">Trades closed</span><span className="pd-tile-val">{closed.toLocaleString("en-US")}</span><span className="pd-tile-sub">after all costs</span></div>
         <div className="pd-tile"><span className="ps-stat-label">Open positions</span><span className="pd-tile-val">{openPos}</span><span className="pd-tile-sub">marked to the last bar</span></div>
       </div>
+
+      <GroupDays members={members} ready={!!risk.data} loaded={risk.loaded} total={risk.total} where="on every market they trade"
+        what={source === "all" ? "every account on the desk together, all markets" : `the ${SOURCE_LABEL[source] ?? source} accounts together, all markets`} />
 
       {selected && (
         <div ref={detailRef} className="pd-selected">
