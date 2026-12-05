@@ -102,6 +102,18 @@ def _rank(rows: list) -> None:
                              if r["bt"] else "Not ranked: no backtest result.")
 
 
+def _pv(k: str, v):
+    """A parameter as the app shows it: a minute-of-day window as HH:MM-HH:MM, weekdays (Monday 0) by name, other lists
+    joined; single values unchanged."""
+    if not isinstance(v, (list, tuple)):
+        return v
+    if k == "days":
+        return ", ".join(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[int(x)] for x in v)
+    if len(v) == 2 and all(isinstance(x, int) and 0 <= x <= 1440 for x in v):
+        return "-".join(f"{x // 60:02d}:{x % 60:02d}" for x in v)
+    return ", ".join(str(x) for x in v)
+
+
 def build(paper_start: str = "") -> tuple[dict, list, list]:
     """(meta, rows, not_coded) from the study's files: what the app shows and g50_report.py writes out."""
     screen = _j(HERE / "catalogue" / "screen.json", {})
@@ -123,7 +135,7 @@ def build(paper_start: str = "") -> tuple[dict, list, list]:
             "minutes": sc.get("minutes", 0), "language": rd.get("language", ""),
             "timeframes": [f"{t}m" if t < 60 else (f"{t // 60}h" if t < 1440 else "1d") for t in r.tfs],
             "summary": st.get("summary") or st.get("name", ""),
-            "params": r.params, "limits": _limits(r.limits),
+            "params": {k: _pv(k, v) for k, v in r.params.items()}, "limits": _limits(r.limits),
             "rules": rules, "gaps": st.get("gaps") or [], "claims": st.get("claims") or "",
             "similar": st.get("similar_existing") or [], "similarNote": st.get("similar_note") or "",
             "checks": {"lookahead": bool(ck.get("lookahead_ok")), "fills": ck.get("fill_problems", 1) == 0 and bool(ck),

@@ -72,10 +72,10 @@ function grouped(rules: Rule[]): [string, Rule[]][] {
   return out;
 }
 
-/** A Version 2 collection's entry switches (kind v2 = this list, ycg2 = the gold list, yci2 = the index option-buying list):
+/** A Version 2 collection's entry switches (kind v2 = this list, ycg2 = the gold list, yci2 = the index option-buying list, yg50 = the YouTube 50 gold strategies):
  * GET /api/premium-paper/version2/controls/{kind} on mount and every 30 s, POST {sid, on} on a click. `missing` when the
  * route cannot be read. Off stops NEW entries only; open trades keep their exits. Exported for the other Version 2 views. */
-export type V2Kind = "v2" | "ycg2" | "yci2";
+export type V2Kind = "v2" | "ycg2" | "yci2" | "yg50";
 export function useV2Controls(kind: V2Kind = "v2") {
   const [ctl, setCtl] = useState<Controls | null>(null);
   const [missing, setMissing] = useState(false);

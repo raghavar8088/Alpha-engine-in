@@ -1,6 +1,6 @@
 # YouTube 50 gold strategies - research and backtest report
 
-Generated 2026-12-05 by `g50_report.py` from the study's own files; nothing in it is typed by hand. Paper (forward) results are on the app: Premium Strategies -> Gold Trading -> YouTube 50 Strategies.
+Generated 2026-12-06 by `g50_report.py` from the study's own files; nothing in it is typed by hand. Paper (forward) results are on the app: Premium Strategies -> Gold Trading -> YouTube 50 Strategies.
 
 ## Summary
 
@@ -462,7 +462,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** The Simplified Trader, "My Secret 1 Minute Gold Scalping Strategy Works Every Day" (https://youtu.be/1r0serRLr2A), uploaded 2025-12-11, 13 min, language en.
 - **Category:** Scalping. **Timeframes:** 1m. **Daily limits:** at most 2 trades a day. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** rr 2.0, asia (1080, 1440), london (0, 360), ny (360, 720), buffer_pips 1.0.
+- **Settings:** rr 2.0, asia 18:00-24:00, london 00:00-06:00, ny 06:00-12:00, buffer_pips 1.0.
 - **Summary:** Mark the high and low of the Asia session. In London, wait for one side to be swept, then for a body close beyond the last run of opposite-coloured candles that made the extreme. Draw the fib over that leg and place a limit at 50%, stop beyond the extreme, target 2R. The same is repeated in New York against London's high/low.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Asia range: Mark the high and low of the Asia session [00:01:23](https://youtu.be/1r0serRLr2A?t=83) - "Asia creates the initial liquidity pool. Slow, controlled movement that forms a clean high and a clean low."
@@ -539,7 +539,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** CoinSwitch  and Nifty Technicals by AK, "Trade Gold Like a Pro with This Simple Strategy" (https://youtu.be/PYERl-R6G_0), uploaded 2026-07-24, 11 min, language hi.
 - **Category:** Scalping. **Timeframes:** 1m, 15m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** ema 10, rsi_n 10, st_n 10, k 3, d 3, rr 2.0, wait 10, swing_n 2, gap_bars 60, s1 (360, 600), s2 (900, 1440).
+- **Settings:** ema 10, rsi_n 10, st_n 10, k 3, d 3, rr 2.0, wait 10, swing_n 2, gap_bars 60, s1 06:00-10:00, s2 15:00-24:00.
 - **Summary:** After a fall, a green candle closes above the EMA 10 while the Stochastic RSI turns up; wait for a small retest and enter when price moves up out of it (above the candle's high). Sells mirror it. Stop at the candle or swing extreme, 1:1.5 to 1:2.5 targets with partial booking.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Settings: Stochastic RSI length 10 (RSI length 10, stochastic length 10, smoothing 3 and 3) and EMA 10. [00:02:13](https://youtu.be/PYERl-R6G_0?t=133) - "aaraesaaaee kee lenth bhee 10 hai aur stocstik kee lenth bhee 10 hai. smooth ke aur dee ye three hee rahegaa."
@@ -1348,7 +1348,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** TradeSmart, "15 minute GOLD Trading Strategy / Proven 1000 Trades" (https://youtu.be/0zOW0XTSBe8), uploaded unknown, language en.
 - **Category:** Intraday. **Timeframes:** 15m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** di_n 14, cmo_n 50, cmo_ema 50, kc_atr 50, kc_len 20, kc_mult 2.0, atr_n 14, sl_mult 3.0, rr 1.5, from 480, to 1020, days (2, 3, 4).
+- **Settings:** di_n 14, cmo_n 50, cmo_ema 50, kc_atr 50, kc_len 20, kc_mult 2.0, atr_n 14, sl_mult 3.0, rr 1.5, from 480, to 1020, days Wed, Thu, Fri.
 - **Summary:** In the London session, a +DI/-DI cross in the direction of the Chande momentum versus its EMA, with the signal candle closing inside the Keltner channel. Enter at the close, stop at the ATR line, target 1.5 times risk.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E London: Take signals only on candles inside the London session. [00:00:43](https://youtu.be/0zOW0XTSBe8?t=43) - "taking trades in the London session gives the best results so go into its settings and tick every session except the London one"
