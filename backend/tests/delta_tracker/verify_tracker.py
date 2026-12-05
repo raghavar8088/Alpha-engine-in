@@ -1,0 +1,926 @@
+"""Verify the Delta P&L & Activity Tracker (app.services.delta_tracker, 5 Dec 2026) against a simulated Delta Exchange.
+No network, no database.
+
+Run:  python backend/tests/delta_tracker/verify_tracker.py
+
+Delta is FAKED AT THE HTTP LAYER (an httpx MockTransport under the tracker's own read-only client), so the real code
+signs every request, pages Delta's cursors and parses every answer as Delta sends it (numbers quoted). The desks'
+records are the harness's in-memory collections, under the real desk registry (premium_live.DESKS) and the real
+client order ids. Every write is counted per collection, and Delta's order client (delta_rest.Delta.request, which
+every order, cancel and leverage change of the desks goes through) is replaced by one that fails the run if called.
+
+Pinned: the account matched, the app holding more than Delta, Delta more than the app, opposite sides; the BTCUSD and
+ETHUSD mismatches of 4-5 Dec 2026 rebuilt from orders sent outside the app (the cause found and marked confirmed);
+several strategies on one product (one netted row, no P&L counted twice); partial fills; a missing stop; a duplicate
+exit; a refused entry; Delta refusing the keys; Delta's rate limit; a restart; the database failing; history that
+starts after a mismatch began ("Unresolved - insufficient evidence"); exact P&L, fees and funding; the wallet chain;
+copies deduped; IST midnight; the speed on a large account; and that nothing here can trade.
+"""
+
+import asyncio
+import inspect
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+os.environ["MONGO_URL"] = "mongodb://127.0.0.1:1/?serverSelectionTimeoutMS=200"
+os.environ["DELTA_TRACKER_LOOP"] = "0"
+os.environ["DELTA_TRACKER_SYNC_GAP_S"] = "0"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gold_desk"))
+from _harness import Coll, check, finish, section  # noqa: E402
+
+import httpx  # noqa: E402
+
+from app.services import delta_rest as DR  # noqa: E402
+from app.services import premium_live as PL  # noqa: E402
+from app.services.delta_tracker import activity, core, health, live, pnl, recon, runner, sync  # noqa: E402
+from app.api.routes import delta_tracker as routes  # noqa: E402
+
+UTC = timezone.utc
+_tmp = Path(tempfile.mkdtemp(prefix="dtk_"))
+(_tmp / "secrets").write_text("DELTA_API_KEY=test-key\nDELTA_API_SECRET=test-secret\n", encoding="utf-8")
+DR.SECRETS_FILE = _tmp / "secrets"
+for k in ("DELTA_API_KEY", "DELTA_API_SECRET"):
+    os.environ.pop(k, None)
+
+ORDER_CALLS = []
+
+
+async def _no_orders(self, method, path, body=None, signed=True):     # every order the desks could send goes here
+    ORDER_CALLS.append((method, path))
+    raise AssertionError(f"the tracker reached Delta's order client: {method} {path}")
+
+
+DR.Delta.request = _no_orders
+
+CV = {"BTCUSD": "0.001", "ETHUSD": "0.01", "XAUTUSD": "0.001"}
+PID = {"BTCUSD": 27, "ETHUSD": 3136, "XAUTUSD": 131253}
+TEST_IP = "203.0.113.7"            # a documentation address (RFC 5737), standing in for a phone's
+SERVER_IP = "198.51.100.20"        # another (RFC 5737), standing in for this server's: no real address in this file
+NOW = time.time()
+
+
+def iso(t: float) -> str:
+    return datetime.fromtimestamp(t, UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
+# ── the fake exchange ────────────────────────────────────────────────────────────────────────────────────────────
+
+
+class FakeEx:
+    def __init__(self):
+        self.positions = {}                 # sym -> dict
+        self.open_orders = []
+        self.fills, self.orders, self.txs = [], [], []
+        self.marks = {"BTCUSD": "42000", "ETHUSD": "1330", "XAUTUSD": "3750"}
+        self.balance = Decimal("300")
+        self.requests = []                  # (method, path?query, signed)
+        self.fail = {}                      # path -> HTTP status
+        self.n429 = 0
+        self.funding = {"BTCUSD": "0.0064", "ETHUSD": "0.007", "XAUTUSD": "0.005"}
+
+    def handler(self, request: httpx.Request) -> httpx.Response:
+        u = urlsplit(str(request.url))
+        path = u.path
+        params = {k: v[0] for k, v in parse_qs(u.query).items()}
+        signed = "signature" in request.headers
+        self.requests.append((request.method, path + ("?" + u.query if u.query else ""), signed))
+        if request.method != "GET":
+            return httpx.Response(405, json={"success": False, "error": {"code": "not_get"}})
+        if self.n429:
+            self.n429 -= 1
+            return httpx.Response(429, headers={"X-RATE-LIMIT-RESET": "5000"}, json={"success": False})
+        for p, code in self.fail.items():
+            if path.startswith(p):
+                return httpx.Response(code, json={"success": False, "error": {"code": "unauthorized" if code == 401 else "x"}})
+        if signed and request.headers.get("api-key") != "test-key":
+            return httpx.Response(401, json={"success": False, "error": {"code": "invalid_api_key"}})
+        res, meta = None, {}
+        if path == "/v2/positions/margined":
+            res = [dict(p) for p in self.positions.values() if p["size"]]
+        elif path == "/v2/orders" and params.get("states"):
+            res = list(self.open_orders)
+        elif path == "/v2/wallet/balances":
+            upnl = sum((Decimal(p["unrealized_pnl"]) for p in self.positions.values() if p["size"]), Decimal(0))
+            res = [{"asset_symbol": "USD", "balance": str(self.balance), "available_balance": str(self.balance - 20),
+                    "position_margin": "20", "order_margin": "0", "blocked_margin": "0", "commission": "0.1",
+                    "balance_inr": str(self.balance * 85)}]
+            meta = {"net_equity": str(self.balance + upnl)}
+        elif path.startswith("/v2/tickers/"):
+            sym = path.rsplit("/", 1)[1]
+            res = {"symbol": sym, "mark_price": self.marks[sym], "close": float(self.marks[sym]),
+                   "spot_price": self.marks[sym], "funding_rate": self.funding[sym], "contract_value": CV[sym],
+                   "timestamp": int(time.time() * 1e6), "product_id": PID[sym],
+                   "quotes": {"best_bid": self.marks[sym], "best_ask": self.marks[sym]}}
+        elif path.startswith("/v2/products/"):
+            sym = path.rsplit("/", 1)[1]
+            if sym not in CV:
+                return httpx.Response(404, json={"success": False, "error": {"code": "not_found"}})
+            res = {"id": PID[sym], "symbol": sym, "contract_value": CV[sym], "tick_size": "0.5",
+                   "contract_unit_currency": sym[:3], "contract_type": "perpetual_futures",
+                   "settling_asset": {"symbol": "USD"}, "taker_commission_rate": "0.0005", "maker_commission_rate": "0.0002"}
+        elif path in ("/v2/fills", "/v2/orders/history", "/v2/wallet/transactions"):
+            rows = {"/v2/fills": self.fills, "/v2/orders/history": self.orders, "/v2/wallet/transactions": self.txs}[path]
+            res, meta = self.page(rows, params)
+        elif path.startswith("/v2/orders/"):
+            oid = path.rsplit("/", 1)[1]
+            o = next((o for o in self.orders + self.open_orders if str(o["id"]) == oid), None)
+            if o is None:
+                return httpx.Response(404, json={"success": False, "error": {"code": "not_found"}})
+            res = o
+        elif path == "/v2/history/candles":
+            sym = params["symbol"].split(":")[-1]
+            s, e = int(params["start"]), int(params["end"])
+            step = {"1m": 60, "5m": 300, "15m": 900, "30m": 1800, "1h": 3600, "4h": 14400, "1d": 86400}[params["resolution"]]
+            px = float(self.marks[sym])
+            res = [{"time": t, "open": px, "high": px * 1.01, "low": px * 0.99, "close": px}
+                   for t in range(s - s % step, e, step)]
+        else:
+            return httpx.Response(404, json={"success": False, "error": {"code": "no_route"}})
+        return httpx.Response(200, json={"success": True, "result": res, "meta": meta})
+
+    @staticmethod
+    def page(rows, params):
+        rows = sorted(rows, key=lambda r: -core.us_of(r["created_at"]))
+        if params.get("start_time"):
+            rows = [r for r in rows if core.us_of(r["created_at"]) >= int(params["start_time"])]
+        if params.get("end_time"):
+            rows = [r for r in rows if core.us_of(r["created_at"]) <= int(params["end_time"])]
+        off = int(params["after"][2:]) if params.get("after") else 0
+        n = int(params.get("page_size") or 100)
+        chunk = rows[off:off + n]
+        return chunk, {"after": f"o:{off + n}" if off + n < len(rows) else None}
+
+    # ── building the account ──
+    def position(self, sym, size, entry, liq=None):
+        mark = Decimal(self.marks[sym])
+        upnl = Decimal(size) * (mark - Decimal(str(entry))) * Decimal(CV[sym])
+        self.positions[sym] = {"product_symbol": sym, "product_id": PID[sym], "size": size, "entry_price": str(entry),
+                               "mark_price": str(mark), "liquidation_price": str(liq) if liq else None,
+                               "margin": str(abs(Decimal(size)) * mark * Decimal(CV[sym]) / 10), "unrealized_pnl": str(upnl),
+                               "realized_pnl": "0", "realized_funding": "0", "created_at": iso(NOW - 86400),
+                               "updated_at": iso(NOW - 60), "product": {"contract_value": CV[sym], "symbol": sym}}
+
+
+class FakeDB:
+    def __init__(self):
+        object.__setattr__(self, "_c", {})
+
+    def __getattr__(self, name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        c = self._c.get(name)
+        if c is None:
+            c = self._c[name] = Coll(name)
+        return c
+
+    def writes(self):
+        return {k: c.writes for k, c in self._c.items()}
+
+
+EX = FakeEx()
+DB = FakeDB()
+core.C._http = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: EX.handler(r)), headers=dict(DR.UA))
+core.db = lambda: DB
+OID = [5000]
+
+
+def reset(ex=None, db=None):
+    """A fresh exchange and database, and every in-memory cache of the tracker emptied (as after a restart)."""
+    global EX, DB
+    EX = ex or FakeEx()
+    DB = db or FakeDB()
+    core.db = lambda: DB
+    for s in live._SLOTS.values():
+        s.data, s.at, s.ok_at, s.err, s.err_at = None, 0.0, None, None, None
+    live._SPECS.clear()
+    live._GAP_SEEN.clear()
+    recon._DATA.update(at=0.0, data=None)
+    recon._CACHE.update(at=0.0, out=None)
+    pnl._DS.update(at=0.0, data=None)
+    core.CIDS.at = 0.0
+    core.CIDS.by24, core.CIDS.fixes = {}, {}
+    health._OBS.update(deep_at=0.0, modes=None)
+    routes._HEALTH.update(at=0.0, out=None)
+    activity._EXTREMES.clear()
+    core.C.cool_until = 0.0
+    core.C.stats.update(auth_ok=None, auth_at=None)
+
+
+def cid(desk, tid, suffix=""):
+    return core.cid_base(core.desks()[desk].cid_salt, tid)[:30 - len(suffix)] + suffix
+
+
+def add_order(t, sym, side, size, client_id, *, otype="market_order", stype=None, stop_px=None, limit_px=None,
+              src="api", ip=SERVER_IP, state="closed", unfilled=0, avg=None, osrc=None, oid=None, resting=False):
+    OID[0] += 1
+    oid = oid or str(OID[0])
+    o = {"id": int(oid), "created_at": iso(t), "updated_at": iso(t + 0.5), "client_order_id": client_id,
+         "product_symbol": sym, "product_id": PID[sym], "side": side, "size": size, "unfilled_size": unfilled,
+         "state": state, "order_type": otype, "stop_order_type": stype, "stop_price": stop_px, "limit_price": limit_px,
+         "average_fill_price": avg, "paid_commission": "0.01", "reduce_only": bool(stype), "time_in_force": "gtc",
+         "stop_trigger_method": "mark_price" if stype else None, "cancellation_reason": None, "bracket_order": None,
+         "meta_data": {"source": src, "ip": ip, **({"order_source": osrc} if osrc else {})}}
+    (EX.open_orders if resting else EX.orders).append(o)
+    return oid
+
+
+FID = [0]
+
+
+def add_fill(t, sym, side, size, price, oid, pos_after, fee=None, src="api", unfilled_after=0):
+    FID[0] += 1
+    fee = fee if fee is not None else str((Decimal(size) * Decimal(str(price)) * Decimal(CV[sym]) * Decimal("0.0005")
+                                           * Decimal("1.18")).quantize(Decimal("0.00000001")))
+    f = {"id": f"f{FID[0]:06d}", "size": str(size), "product_symbol": sym, "product_id": PID[sym], "role": "taker",
+         "side": side, "price": str(price), "commission": fee, "order_id": str(oid), "created_at": iso(t),
+         "fill_type": "normal", "settling_asset_symbol": "USD", "notional": str(Decimal(size) * Decimal(str(price)) * Decimal(CV[sym])),
+         "product": {"symbol": sym, "contract_value": CV[sym]},
+         "meta_data": {"new_position": {"size": pos_after, "liquidation_price": "1"}, "source": src,
+                       "order_type": "market_order", "rack_commission_without_gst": str((Decimal(fee) / Decimal("1.18")).quantize(Decimal("0.00000001"))),
+                       "order_size": str(size), "order_unfilled_size": str(unfilled_after), "mark": str(price)}}
+    EX.fills.append(f)
+    return f
+
+
+TX = [0]
+
+
+def add_tx(t, kind, amount, balance=None, sym=None, **meta):
+    TX[0] += 1
+    EX.txs.append({"uuid": f"t{TX[0]:06d}", "created_at": iso(t), "transaction_type": kind, "amount": str(amount),
+                   "balance": None if balance is None else str(balance), "asset_symbol": "USD", "product_symbol": sym,
+                   "meta_data": meta})
+
+
+def trade(desk, tid, acct, sym, side, contracts, fill, opened, *, status="open", closed=None, exit_price=None,
+          pnl_usd=None, stop_id=None, stop_app=None, legs=None, reason=None, close_reason=None, fees=None, plan_px=None):
+    d = core.desks()[desk]
+    doc = {"_id": tid, "acct": acct, "mkt": sym, "name": f"{acct} test strategy", "product": sym, "mode": "live",
+           "side": side, "contracts": contracts, "status": status, "fill": fill, "opened_at": opened,
+           "created_at": opened - 2, "updated_at": closed or opened, "paper_entry": fill, "paper_entry_t": opened - 30,
+           "stop": fill * (0.98 if side > 0 else 1.02), "target": fill * (1.04 if side > 0 else 0.96),
+           "plan": {"price": plan_px or fill, "contracts": contracts, "margin_usd": round(fill * contracts * float(CV[sym]) / 10, 4)},
+           "entry_fee": 0.01, "entry_order": {"id": None},
+           "legs": legs if legs is not None else {"stop": str(fill * 0.98), "stop_id": stop_id, "stop_app": stop_app}}
+    if status == "closed":
+        doc.update(closed_at=closed, exit_price=exit_price, pnl_usd=pnl_usd, close_reason=close_reason or "target",
+                   fees=fees, day_closed=core.ist_day(closed))
+    if status in ("error", "skipped"):
+        doc.update(reason=reason, fill=None, opened_at=None)
+    getattr(DB, d.trades_coll).docs.append(doc)
+    return doc
+
+
+async def copy_all(pages=3):
+    """What the background pass does: every stream copied (forward, then the backfill to the end), fills linked."""
+    for name in ("orders", "fills", "tx"):
+        await sync.forward(DB, name)
+        for _ in range(50):
+            if await sync.backfill(DB, name, pages):
+                break
+    for _ in range(5):
+        await sync.link_fills(DB)
+
+
+def states(mode="live"):
+    for k, d in core.desks().items():
+        getattr(DB, d.state_coll).docs.append({"_id": "state", "mode": mode if k != "premium_set01" else "off",
+                                               "last_cycle_at": time.time() - 5, "errors_in_row": 0, "pick_cfg": {},
+                                               "pick_log": []})
+
+
+# ── the scenarios ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+async def s1_matched_and_netting():
+    section("S1. Matched; several strategies on one product: one netted row, the trades inside, nothing counted twice")
+    reset()
+    states()
+    live.GAP_SHOW_S = 0.0
+    t0 = NOW - 3 * 3600
+    a = trade("crypto", "TA|1", "TA-01", "BTCUSD", 1, 3, 41000.0, t0)
+    b = trade("premium_btc", "TB|1", "TB-02", "BTCUSD", -1, 2, 41500.0, t0 + 60)
+    o1 = add_order(t0, "BTCUSD", "buy", 3, cid("crypto", a["_id"]))
+    add_fill(t0, "BTCUSD", "buy", 3, 41000.0, o1, 3)
+    o2 = add_order(t0 + 60, "BTCUSD", "sell", 2, cid("premium_btc", b["_id"]))
+    add_fill(t0 + 60, "BTCUSD", "sell", 2, 41500.0, o2, 1)
+    sa = add_order(t0 + 1, "BTCUSD", "sell", 3, cid("crypto", a["_id"], "s"), otype="limit_order", stype="stop_loss_order",
+                   stop_px="40180", limit_px="40000", state="pending", resting=True)
+    sb = add_order(t0 + 61, "BTCUSD", "buy", 2, cid("premium_btc", b["_id"], "s"), otype="limit_order",
+                   stype="stop_loss_order", stop_px="42330", limit_px="42500", state="pending", resting=True)
+    a["legs"]["stop_id"], b["legs"]["stop_id"] = sa, sb
+    EX.position("BTCUSD", 1, 40000.0)
+    await copy_all()
+    snap = await live.snapshot(force=True)
+    row = next(r for r in snap["recon"] if r["product"] == "BTCUSD")
+    check("BTCUSD: Delta +1, the two trades +3 and -2 net +1: matched", row["status"] == "matched" and row["diff"] == 0,
+          row)
+    pos = [p for p in snap["positions"] if p["product"] == "BTCUSD"]
+    check("one position row for the product (never one per trade)", len(pos) == 1, len(pos))
+    check("its breakdown holds both trades, each with its desk and strategy",
+          sorted((b_["desk"], b_["strategy"]) for b_ in pos[0]["trades"]) == [("crypto", "TA-01"), ("premium_btc", "TB-02")],
+          pos[0]["trades"])
+    check("the account's open P&L is Delta's own figure, once", snap["account"]["unrealised"] == 2.0,
+          snap["account"]["unrealised"])
+    check("both trades protected by their own resting stops", all(b_["protection"]["state"] == "protected"
+                                                                 for b_ in pos[0]["trades"]), pos[0]["trades"])
+    rep = await recon.report(force=True)
+    check("no mismatch now and none in the history", not rep["current"] and not rep["history"], rep["history"][:1])
+    check("every fill attributed to its trade (both app)", all(k["kind"] == "app" for k in (await recon.shared())["join"]["kinds"]),
+          [k["kind"] for k in (await recon.shared())["join"]["kinds"]])
+
+
+async def s2_app_more_and_manual_btc():
+    section("S2. BTCUSD 4-5 Dec 2026 rebuilt: 8 short trades, then a SELL 14 and a BUY 20 from the Delta mobile app")
+    reset()
+    states()
+    live.GAP_SHOW_S = 0.0
+    t0 = NOW - 20 * 3600
+    trades = []
+    pos = 0
+    for i in range(8):
+        desk = "crypto" if i < 5 else "premium_btc"
+        tr = trade(desk, f"BT|{i}", f"BT-{i:02d}", "BTCUSD", -1, 1, 51000.0 + i, t0 + i * 60)
+        o = add_order(t0 + i * 60, "BTCUSD", "sell", 1, cid(desk, tr["_id"]))
+        pos -= 1
+        add_fill(t0 + i * 60, "BTCUSD", "sell", 1, 51000.0 + i, o, pos)
+        trades.append(tr)
+    t_sell = NOW - 15 * 3600
+    t_buy = t_sell + 1919
+    o = add_order(t_sell, "BTCUSD", "sell", 14, "", otype="limit_order", limit_px="50664", src="mobile_app", ip=TEST_IP)
+    add_fill(t_sell, "BTCUSD", "sell", 14, 50664.0, o, pos - 14, src="mobile_app")
+    o = add_order(t_buy, "BTCUSD", "buy", 20, None, src="mobile_app", ip=TEST_IP)
+    add_fill(t_buy, "BTCUSD", "buy", 20, 49781.0, o, pos - 14 + 20, src="mobile_app")
+    EX.position("BTCUSD", -2, 49900.0)
+    await copy_all()
+    snap = await live.snapshot(force=True)
+    row = next(r for r in snap["recon"] if r["product"] == "BTCUSD")
+    check("now: Delta -2, the trades -8: a mismatch of +6", (row["delta"], row["app"], row["diff"], row["status"]) ==
+          (-2, -8, 6, "mismatch"), row)
+    check("6 contracts of the trades are not held (premium_live's _split)", row["unheld"] == 6 and row["unmanaged"] == 0,
+          row)
+    rep = await recon.report(force=True)
+    cur = [c for c in rep["current"] if c["product"] == "BTCUSD"]
+    check("one ongoing mismatch", len(cur) == 1, rep["current"])
+    c = cur[0]
+    check("it started at the SELL 14 (when the account left the records)", abs(c["start"] - t_sell) < 1e-3,
+          (c["start"], t_sell))
+    check("the steps: -14 then +20, both outside this app", [(s["delta"], s["cause"]) for s in c["steps"]] ==
+          [(-14, "outside"), (20, "outside")], c["steps"])
+    check("cause established from the orders: confirmed", c["confidence"] == "confirmed", (c["confidence"], c["verdict"]))
+    check("the verdict names the source: the Delta mobile app", "Delta mobile app" in c["verdict"], c["verdict"])
+    check("both outside orders listed with their sizes", sorted((o_["side"], o_["size"]) for o_ in c["outside_orders"]) ==
+          [("buy", 20), ("sell", 14)], c["outside_orders"])
+    check("the phone's address never shown in full", all(TEST_IP not in json.dumps(c, default=str) for _ in [0]),
+          [o_["source"] for o_ in c["outside_orders"]])
+    check("the affected trades: the 8 shorts the account no longer holds", c["affected_n"] == 8 and
+          all(a_["side"] == -1 for a_ in c["affected"]), c["affected_n"])
+    check("consequence and recommended action given (the tracker sends nothing)",
+          "not held" in (c["consequence"] or "") and "never sends an order" in (c["action"] or ""), c["action"])
+    check("exposure in USD: 6 x 0.001 x the mark", abs(c["exposure_usd"] - 6 * 0.001 * 42000) < 1e-6, c["exposure_usd"])
+    g = await health.gather(DB)
+    al = health.live_alerts(g)
+    check("a mismatch alert for BTCUSD", "mismatch|BTCUSD" in al, sorted(al))
+    deep = health.deep_alerts(rep, [], [], [], time.time())
+    check("each outside order is a critical alert", sum(1 for k in deep if k.startswith("outside|")) == 2,
+          sorted(deep))
+
+
+async def s3_delta_more_and_manual_eth():
+    section("S3. ETHUSD: 6 long trades; the phone sells 6, sells 35, buys 42; the trades' own stops close them: +1 left")
+    reset()
+    states()
+    live.GAP_SHOW_S = 0.0
+    t0 = NOW - 20 * 3600
+    pos = 0
+    trs = []
+    for i in range(6):
+        tr = trade("crypto", f"EL|{i}", f"EL-{i:02d}", "ETHUSD", 1, 1, 1500.0 + i, t0 + i * 30)
+        o = add_order(t0 + i * 30, "ETHUSD", "buy", 1, cid("crypto", tr["_id"]))
+        pos += 1
+        add_fill(t0 + i * 30, "ETHUSD", "buy", 1, 1500.0 + i, o, pos)
+        trs.append(tr)
+    t1 = NOW - 16 * 3600
+    for k_, (side, size, px) in enumerate((("sell", 6, 1553.0), ("sell", 35, 1552.15), ("buy", 42, 1468.5))):
+        o = add_order(t1 + k_ * 53, "ETHUSD", side, size, "", src="mobile_app", ip=TEST_IP)
+        pos += size if side == "buy" else -size
+        add_fill(t1 + k_ * 53, "ETHUSD", side, size, px, o, pos, src="mobile_app")
+    t2 = NOW - 6 * 3600
+    for i, tr in enumerate(trs):
+        o = add_order(t2 + i, "ETHUSD", "sell", 1, cid("crypto", tr["_id"], "s"), otype="limit_order",
+                      stype="stop_loss_order", stop_px="1323", limit_px="1306")
+        pos -= 1
+        add_fill(t2 + i, "ETHUSD", "sell", 1, 1322.7, o, pos)
+        tr.update(status="closed", closed_at=t2 + i, exit_price=1322.7, close_reason="venue stop",
+                  pnl_usd=round((1322.7 - tr["fill"]) * 0.01 - 0.02, 4), fees=0.02, day_closed=core.ist_day(t2 + i))
+    EX.position("ETHUSD", 1, 1468.5)
+    await copy_all()
+    snap = await live.snapshot(force=True)
+    row = next(r for r in snap["recon"] if r["product"] == "ETHUSD")
+    check("now: Delta +1, no trade open: a mismatch of +1, all of it unmanaged",
+          (row["delta"], row["app"], row["diff"], row["unmanaged"]) == (1, 0, 1, 1), row)
+    p = next(p for p in snap["positions"] if p["product"] == "ETHUSD")
+    check("the position's source: outside this app", p["source"] == "outside", p["source"])
+    rep = await recon.report(force=True)
+    c = next(c for c in rep["current"] if c["product"] == "ETHUSD")
+    check("started at the phone's SELL 6", abs(c["start"] - t1) < 1e-3, c["start"])
+    check("steps -6, -35, +42 (all outside), and none for the trades' own stops",
+          [(s["delta"], s["cause"]) for s in c["steps"]] == [(-6, "outside"), (-35, "outside"), (42, "outside")],
+          [(s["delta"], s["cause"]) for s in c["steps"]])
+    check("confirmed, from the orders", c["confidence"] == "confirmed", c["verdict"])
+    rev = [d for d in rep["detections"] if d["kind"] == "reversal" and d.get("product") == "ETHUSD"]
+    check("the BUY 42 reversed the account (-35 to +7): flagged, as an outside order's", len(rev) == 1 and
+          rev[0]["severity"] == "critical", rev)
+    check("no reversal flagged for the app's own fills", all("not sent by this app" in d["title"] for d in rev), rev)
+    g = await health.gather(DB)
+    al = health.live_alerts(g)
+    check("alerts: the mismatch and the unexpected position", {"mismatch|ETHUSD", "unexpected|ETHUSD"} <= set(al),
+          sorted(al))
+
+
+async def s4_opposite_side():
+    section("S4. Opposite sides: the trades +2, Delta -1")
+    reset()
+    states()
+    live.GAP_SHOW_S = 0.0
+    t0 = NOW - 3600
+    tr = trade("crypto", "OP|1", "OP-01", "BTCUSD", 1, 2, 42000.0, t0)
+    o = add_order(t0, "BTCUSD", "buy", 2, cid("crypto", tr["_id"]))
+    add_fill(t0, "BTCUSD", "buy", 2, 42000.0, o, 2)
+    o = add_order(t0 + 100, "BTCUSD", "sell", 3, None, src="web", ip=TEST_IP)
+    add_fill(t0 + 100, "BTCUSD", "sell", 3, 42010.0, o, -1, src="web")
+    EX.position("BTCUSD", -1, 42010.0)
+    await copy_all()
+    snap = await live.snapshot(force=True)
+    row = next(r for r in snap["recon"] if r["product"] == "BTCUSD")
+    check("held 0, unheld 2, unmanaged 1, difference -3", (row["held"], row["unheld"], row["unmanaged"], row["diff"]) ==
+          (0, 2, 1, -3), row)
+    rep = await recon.report(force=True)
+    c = rep["current"][0]
+    check("the website's SELL 3 explains it, confirmed", c["confidence"] == "confirmed" and "Delta website" in c["verdict"],
+          c["verdict"])
+
+
+async def s5_partial_missing_stop_orphan_duplicate():
+    section("S5. Partial fills, a missing stop, an orphaned stop, a duplicate exit")
+    reset()
+    states()
+    live.GAP_SHOW_S = 0.0
+    t0 = NOW - 5 * 3600
+    a = trade("gold", "GA|1", "GA-01", "XAUTUSD", 1, 5, 3700.2, t0, stop_id="999999")     # its stop is not resting
+    o = add_order(t0, "XAUTUSD", "buy", 5, cid("gold", a["_id"]))
+    add_fill(t0, "XAUTUSD", "buy", 3, 3700.0, o, 3, unfilled_after=2)
+    add_fill(t0 + 1, "XAUTUSD", "buy", 2, 3700.5, o, 5)
+    d = trade("gold", "GD|1", "GD-01", "XAUTUSD", 1, 2, 3710.0, t0 + 100, status="closed", closed=t0 + 900,
+              exit_price=3720.0, pnl_usd=0.019, fees=0.001)
+    o = add_order(t0 + 100, "XAUTUSD", "buy", 2, cid("gold", d["_id"]))
+    add_fill(t0 + 100, "XAUTUSD", "buy", 2, 3710.0, o, 7)
+    o = add_order(t0 + 900, "XAUTUSD", "sell", 2, cid("gold", d["_id"], "x"))
+    add_fill(t0 + 900, "XAUTUSD", "sell", 2, 3720.0, o, 5)
+    o = add_order(t0 + 901, "XAUTUSD", "sell", 2, cid("gold", d["_id"], "s"), otype="limit_order", stype="stop_loss_order",
+                  stop_px="3690", limit_px="3680")
+    add_fill(t0 + 901, "XAUTUSD", "sell", 2, 3719.0, o, 3)                                # the duplicate exit
+    add_order(t0 + 902, "XAUTUSD", "sell", 2, cid("gold", d["_id"], "t"), otype="limit_order",
+              stype="take_profit_order", stop_px="3800", limit_px="3800", state="pending", resting=True)   # orphan
+    add_order(NOW - 30, "XAUTUSD", "buy", 4, "", otype="limit_order", limit_px="3740", state="open", unfilled=1,
+              resting=True, src="mobile_app", ip=TEST_IP)
+    EX.open_orders[-1]["size"], EX.open_orders[-1]["unfilled_size"] = 4, 1
+    EX.position("XAUTUSD", 3, 3700.2)
+    await copy_all()
+    snap = await live.snapshot(force=True)
+    p = next(p for p in snap["positions"] if p["product"] == "XAUTUSD")
+    br = next(b for b in p["trades"] if b["trade_id"] == "GA|1")
+    check("a trade whose stop is not resting and not watched: unprotected", br["protection"]["state"] == "unprotected",
+          br["protection"])
+    check("the position: unprotected (no stop covers it)", p["protection"] == "unprotected", p["protection"])
+    row = next(r for r in snap["recon"] if r["product"] == "XAUTUSD")
+    check("the account holds 3, the trades 5 (the duplicate exit sold 2 more)", (row["delta"], row["app"]) == (3, 5), row)
+    check("the orphaned target counted", row["orphan_orders"] == 1, row)
+    shared = await recon.shared(force=True)
+    x = shared["join"]["per"][("gold", "GA|1")]
+    check("the entry filled in two parts: size 5, VWAP 3700.2", x["E"] == 5 and x["entry_px"] == Decimal("3700.2"),
+          (x["E"], x["entry_px"]))
+    rep = await recon.report(force=True)
+    dup = [d_ for d_ in rep["detections"] if d_["kind"] == "duplicate" and d_["trade_id"] == "GD|1"]
+    check("the second exit found: a duplicate exit, critical", len(dup) == 1 and dup[0]["severity"] == "critical", dup)
+    c = next(c for c in rep["current"] if c["product"] == "XAUTUSD")
+    check("the mismatch's cause: the trade's own exits differ from its size, confirmed",
+          c["by_cause"] == {"exit_size_differs": -2} and c["confidence"] == "confirmed", (c["by_cause"], c["confidence"]))
+    g = await health.gather(DB)
+    al = health.live_alerts(g)
+    check("alerts: unprotected position (critical), orphaned order, partially filled order",
+          al.get("unprotected|XAUTUSD", {}).get("severity") == "critical" and "orphan|XAUTUSD" in al
+          and any(k.startswith("partial|") for k in al), sorted(al))
+
+
+async def s6_refused_and_trace():
+    section("S6. A refused entry; Trace Trade from the signal to the final P&L")
+    reset()
+    states()
+    t0 = NOW - 7200
+    trade("crypto", "RF|1", "RF-01", "BTCUSD", 1, 1, 42000.0, t0, status="error",
+          reason="Delta refused the entry: insufficient_margin")
+    tr = trade("crypto", "TR|1", "TR-01", "BTCUSD", 1, 3, 40000.5, t0 + 60, status="closed", closed=t0 + 3600,
+               exit_price=40100.0, pnl_usd=0.1567, fees=0.14177789, plan_px=40000.0)
+    o = add_order(t0 + 61, "BTCUSD", "buy", 3, cid("crypto", tr["_id"]))
+    add_fill(t0 + 61, "BTCUSD", "buy", 3, 40000.5, o, 3, fee="0.07080089")
+    o = add_order(t0 + 3600, "BTCUSD", "sell", 3, cid("crypto", tr["_id"], "t"), otype="limit_order",
+                  stype="take_profit_order", stop_px="40100", limit_px="40100")
+    add_fill(t0 + 3600, "BTCUSD", "sell", 3, 40100.0, o, 0, fee="0.07097700")
+    await copy_all()
+    out = await routes.tracker_orders(scope="failed", from_=None, to=None, product=None, desk=None, strategy=None, q=None,
+                                      limit=100, before=None, _user={})
+    body = json.loads(out.body)
+    check("the refused entry is listed with Delta's reason", any(r["trade_id"] == "RF|1" and "insufficient_margin" in
+                                                                 r["reason"] for r in body["orders"]), body)
+    tc = await activity.trace("crypto", "TR|1")
+    whats = [s_["what"] for s_ in tc["steps"]]
+    check("trace: signal, desk, entry sent, entry filled, target filled, closed, in time order",
+          whats[0] == "Signal" and "Entry sent to Delta" in whats and "Take-profit filled" in whats
+          and whats.index("Entry filled") < whats.index("Take-profit filled"), whats)
+    r = tc["row"]
+    check("its P&L from Delta's fills, exactly: gross 0.2985, fees 0.14177789, net 0.15672211",
+          (r["gross"], r["fees"], r["net"]) == (0.2985, 0.14177789, 0.15672211), (r["gross"], r["fees"], r["net"]))
+    check("marked exchange-confirmed; the app's own figure beside it", r["basis"] == "confirmed" and r["app_net"] == 0.1567,
+          (r["basis"], r["app_net"]))
+    check("slippage against the plan: +0.5 on 40000 = 0.125 bps", r["slippage_bps"] == 0.125, r["slippage_bps"])
+    check("MFE / MAE from Delta's candles", tc["extremes"] and tc["extremes"].get("mfe_usd") is not None, tc["extremes"])
+    lb = pnl.strategies(await pnl.dataset(force=True), None, None)
+    rf = next(x for x in lb if x["strategy"] == "RF-01")
+    check("the leaderboard counts the refusal against its strategy", rf["rejected"] == 1 and rf["sent"] == 1, rf)
+
+
+async def s7_auth_ratelimit_restart_db():
+    section("S7. Delta refuses the keys; Delta's rate limit; a restart; the database failing")
+    reset()
+    states()
+    EX.fail.update({"/v2/positions": 401, "/v2/orders": 401, "/v2/wallet": 401})      # keys refused: every signed read
+    trade("crypto", "AU|1", "AU-01", "BTCUSD", 1, 2, 42000.0, NOW - 600)
+    snap = await live.snapshot(force=True)
+    row = next(r for r in snap["recon"] if r["product"] == "BTCUSD")
+    check("positions never read: every product 'stale', never a false mismatch", row["status"] == "stale", row)
+    check("the client knows the keys were refused", core.C.stats["auth_ok"] is False, core.C.stats["auth_ok"])
+    g = await health.gather(DB)
+    cs = {c["key"]: c for c in health.checks(g)}
+    check("health: authentication critical", cs["auth"]["status"] == "critical", cs["auth"])
+    al = health.live_alerts(g)
+    check("alerts: keys refused and positions stale, and no mismatch from a read that failed",
+          "api|auth" in al and "stale|positions" in al and not any(k.startswith("mismatch") for k in al), sorted(al))
+    check("the error shown holds no key or signature", "test-key" not in json.dumps(snap["fresh"]) and
+          "test-secret" not in json.dumps(snap["fresh"]), snap["fresh"]["positions"])
+    EX.fail.clear()
+    EX.n429 = 1
+    before = len(EX.requests)
+    try:
+        await core.C.get("/v2/wallet/balances")
+        hit = None
+    except core.TrackerError as exc:
+        hit = str(exc)
+    check("a 429: refused with Delta's wait", hit and "rate limit" in hit, hit)
+    check("Delta's reset (5 s) honoured", core.C.cool_until > time.time() + 3, core.C.cool_until - time.time())
+    try:
+        await core.C.get("/v2/wallet/balances")
+    except core.TrackerError:
+        pass
+    check("while it lasts, no request is even sent", len(EX.requests) == before + 1, len(EX.requests) - before)
+    core.C.cool_until = 0.0
+    section("S7b. Restart: progress kept in dtk_state, nothing copied twice")
+    reset()
+    t0 = NOW - 4000
+    for i in range(7):
+        o = add_order(t0 + i * 600, "BTCUSD", "buy", 1, None, src="api", ip=SERVER_IP)
+        add_fill(t0 + i * 600, "BTCUSD", "buy", 1, 42000.0, o, i + 1)
+    sync.PAGE = 3
+    await copy_all()
+    n1 = await DB.dtk_fills.count_documents({})
+    st1 = await sync.state(DB, "fills")
+    db_kept, ex_kept = DB, EX
+    reset(ex_kept, db_kept)                       # a restart: every cache gone, the database and Delta as they were
+    for i in range(2):
+        o = add_order(NOW - 100 + i, "BTCUSD", "sell", 1, None)
+        add_fill(NOW - 100 + i, "BTCUSD", "sell", 1, 42100.0, o, 6 - i)
+    req0 = len(EX.requests)
+    await sync.forward(DB, "fills")
+    n2 = await DB.dtk_fills.count_documents({})
+    st2 = await sync.state(DB, "fills")
+    check("before: 7 fills copied (pages of 3, to Delta's earliest)", n1 == 7 and st1.get("back_done"), (n1, st1))
+    check("after the restart: only what is new read (from the kept progress), 9 in all, none twice",
+          n2 == 9 and st2["newest_us"] > st1["newest_us"], (n2, st2.get("newest_us")))
+    asked = [p for _m, p, _s in EX.requests[req0:] if p.startswith("/v2/fills")]
+    check("the read started from the newest copied row (start_time), not from scratch",
+          asked and all("start_time=" in p for p in asked), asked)
+    await sync.forward(DB, "fills")
+    check("the same pages read again change nothing", await DB.dtk_fills.count_documents({}) == 9,
+          await DB.dtk_fills.count_documents({}))
+    sync.PAGE = 500
+    section("S7c. The database failing: answers, never a crash")
+
+    class Broken(FakeDB):
+        def __getattr__(self, name):
+            if name.startswith("__"):
+                raise AttributeError(name)
+
+            class C_:
+                def find(self, *a, **k):
+                    raise RuntimeError("database unreachable")
+
+                async def find_one(self, *a, **k):
+                    raise RuntimeError("database unreachable")
+
+                async def count_documents(self, *a, **k):
+                    raise RuntimeError("database unreachable")
+            return C_()
+    reset(db=Broken())
+    g = await health.gather(DB)
+    cs = {c["key"]: c for c in health.checks(g)}
+    check("health: the database critical, with why", cs["db"]["status"] == "critical" and "unreachable" in cs["db"]["detail"],
+          cs["db"])
+    out = await health.observe(DB)
+    check("the monitoring pass survives it", isinstance(out, dict), out)
+    resp = await routes.tracker_overview(_user={})
+    check("the page's overview answers an error (HTTP 500), not a crash", resp.status_code in (500, 503),
+          resp.status_code)
+
+
+async def s8_missing_history():
+    section("S8. A difference older than the copied history: Unresolved - insufficient evidence")
+    reset()
+    states()
+    live.GAP_SHOW_S = 0.0
+    t0 = NOW - 3600
+    tr = trade("crypto", "MH|1", "MH-01", "BTCUSD", 1, 1, 42000.0, t0)
+    o = add_order(t0, "BTCUSD", "buy", 1, cid("crypto", tr["_id"]))
+    add_fill(t0, "BTCUSD", "buy", 1, 42000.0, o, 6)          # the account already held 5 before the history starts
+    EX.position("BTCUSD", 6, 42000.0)
+    await copy_all()
+    rep = await recon.report(force=True)
+    c = rep["current"][0]
+    check("the gap of +5 already there when the history starts", c["from_before_history"] and
+          rep["gap_at_history_start"].get("BTCUSD") == 5, (c["from_before_history"], rep["gap_at_history_start"]))
+    check("shown as 'Unresolved — insufficient evidence', never guessed", c["confidence"] == "unresolved" and
+          "Unresolved — insufficient evidence" in c["verdict"], c["verdict"])
+
+
+def s9_daily_pnl_ist_midnight():
+    section("S9. Daily P&L, exact: realised + fees + funding + unrealised change; deposits never P&L; IST midnight")
+    D = "2026-11-10"
+    b0, b1, b2 = core.day_start(D), core.day_start(core.next_day(D)), core.day_start(core.next_day(D, 2))
+    cv = {"BTCUSD": Decimal("0.001")}
+
+    def f(fid, t, signed, px, pos):
+        return {"_id": fid, "at": t, "us": int(t * 1e6), "product": "BTCUSD", "signed": signed, "size": abs(signed),
+                "side": "buy" if signed > 0 else "sell", "price": px, "fee": "0", "pos_after": pos}
+
+    def tx(tid, t, kind, amount, bal, gst=None):
+        return {"_id": tid, "at": t, "us": int(t * 1e6), "type": kind, "amount": amount, "balance": bal, "asset": "USD",
+                "product": None if kind == "deposit" else "BTCUSD", "gst": gst}
+    fills = [f("a", b0 + 4.5 * 3600, 10, "40000", 10), f("b", b0 + 9.5 * 3600, -4, "41000", 6)]
+    txs = [tx("t0", b0 + 3.5 * 3600, "deposit", "1000", "1000"),
+           tx("t1", b0 + 4.5 * 3600, "commission", "-0.236", "999.764", "-0.036"),
+           tx("t2", b0 + 9.5 * 3600, "cashflow", "4", "1003.764"),
+           tx("t3", b0 + 9.5 * 3600 + 0.001, "commission", "-0.09676", "1003.66724", "-0.01476"),
+           tx("t4", b1 + 6.5 * 3600, "funding", "-0.05", "1003.61724")]
+    marks = [{"sym": "BTCUSD", "at": b1, "mark": "40500"}, {"sym": "BTCUSD", "at": b2, "mark": "40000"}]
+    live_pos = [{"product": "BTCUSD", "size": 6, "upnl": "1.2"}]
+    rows = pnl.daily(txs, fills, marks, cv, live_pos, {"BTCUSD": Decimal("40200")}, b2 + 6 * 3600)
+    r0, r1, r2 = rows
+    check("three IST days", [r["day"] for r in rows] == [D, core.next_day(D), core.next_day(D, 2)], [r["day"] for r in rows])
+    check("day 1: realised 4, fees -0.33276, unrealised change +3, net 6.66724 exactly",
+          (r0["realised"], r0["fees"], r0["unreal_change"], r0["net"]) ==
+          (Decimal("4"), Decimal("-0.33276"), Decimal("3.000"), Decimal("6.66724")),
+          (r0["realised"], r0["fees"], r0["unreal_change"], r0["net"]))
+    check("the deposit is not P&L (a flow)", r0["flow_in"] == Decimal("1000") and r0["net"] < 10, r0["flow_in"])
+    check("GST from Delta's own figure on each fee", r0["gst"] == Decimal("-0.05076"), r0["gst"])
+    check("day 2: the mark falls 500 on 6 contracts: -3; funding -0.05; net -3.05",
+          (r1["unreal_change"], r1["funding"], r1["net"]) == (Decimal("-3.000"), Decimal("-0.05"), Decimal("-3.050")),
+          (r1["unreal_change"], r1["funding"], r1["net"]))
+    check("today: marked to the live mark only (yesterday's unrealised not counted again): +1.2",
+          r2["net"] == Decimal("1.2000"), r2["net"])
+    check("unrealised chained back from Delta's figure now: 0 at today's start, 3 at day 2's",
+          (r2["u_start"], r1["u_start"]) == (Decimal("0.0000"), Decimal("3.000")), (r2["u_start"], r1["u_start"]))
+    check("day 2's return on its starting equity (balance 1003.66724 + unrealised 3)",
+          r1["ret_basis"] == "equity at 00:00 IST" and abs(r1["ret_pct"] - Decimal("-3.05") / Decimal("1006.66724") * 100)
+          < Decimal("1e-20"), (r1["ret_basis"], r1["ret_pct"]))
+    check("day 1 has no return: it started with nothing in the account (no divide by zero)", r0["ret_pct"] is None,
+          r0["ret_pct"])
+    edge = [f("e1", b1 - 1, 1, "40000", 7), f("e2", b1, 1, "40000", 8)]
+    rows2 = pnl.daily([], fills + edge, marks, cv, [{"product": "BTCUSD", "size": 8, "upnl": "0"}],
+                      {"BTCUSD": Decimal("40000")}, b1 + 60)
+    check("23:59:59 IST belongs to that day, 00:00:00 IST to the next", (rows2[0]["fills"], rows2[1]["fills"]) == (3, 1),
+          (rows2[0]["fills"], rows2[1]["fills"]))
+    late = [tx("tx0", b0 + 3600, "cashflow", "2", "1002")] + txs
+    rows3 = pnl.daily(late, fills, marks, cv, live_pos, {"BTCUSD": Decimal("40200")}, b2 + 6 * 3600)
+    check("a trading transaction older than the first copied fill: that day's net unavailable, never zero",
+          rows3[0]["net"] is None and rows3[0]["realised"] == Decimal("6") and rows3[0]["why_missing"],
+          (rows3[0]["net"], rows3[0]["why_missing"]))
+    ps = pnl.period_sums(rows, rows[-1]["day"])
+    check("periods: today, yesterday, week, month and lifetime", ps["today"]["net"] == 1.2 and
+          ps["yesterday"]["net"] == -3.05, (ps["today"]["net"], ps["yesterday"]["net"]))
+    m = pnl.metrics(rows, [])
+    check("max drawdown on cumulative net: -3.05", m["max_dd"] == -3.05, m["max_dd"])
+    section("S9b. The wallet chain; funding shared by the trades that held the position")
+    led = pnl.ledger_summary(txs, b0, b2)
+    check("opening 0 + transactions = closing; no chain break", led["checks"]["matches_closing"] and
+          led["checks"]["chain_breaks_n"] == 0 and led["closing"] == 1003.61724, led["checks"])
+    check("deposits apart from trading P&L, and the two add up", led["excluded_from_pnl"] == 1000.0 and
+          led["checks"]["equals_net"], (led["trading_pnl"], led["excluded_from_pnl"]))
+    bad = txs[:3] + [tx("t3x", b0 + 9.5 * 3600 + 0.001, "commission", "-0.09676", "1003.70000")] + txs[4:]
+    led2 = pnl.ledger_summary(bad, b0, b2)
+    check("a balance that does not follow from the one before: a chain break, located", led2["checks"]["chain_breaks_n"]
+          >= 1 and led2["checks"]["chain_breaks"][0]["id"] == "t3x", led2["checks"]["chain_breaks"][:1])
+    j = {"fills": fills, "per": {
+        ("crypto", "A"): {"t": {"product": "BTCUSD"}, "entered": True, "q": 4, "t_open": b0 + 4.5 * 3600, "t_close": None,
+                          "closed": False},
+        ("crypto", "B"): {"t": {"product": "BTCUSD"}, "entered": True, "q": 2, "t_open": b0 + 4.5 * 3600, "t_close": None,
+                          "closed": False}}}
+    share, left = pnl.funding_shares(j, [tx("fz", b1 + 3600, "funding", "-0.06", "1")])
+    check("funding -0.06 on the account's +6: -0.04 and -0.02 to the trades of +4 and +2, nothing left over",
+          (share[("crypto", "A")], share[("crypto", "B")], left["BTCUSD"]) == (Decimal("-0.04"), Decimal("-0.02"), Decimal("0.00")),
+          (share, left))
+    # a day whose fees pass half its gross: the day rows hold Decimals, and the alert must not mix them with floats
+    al = health.deep_alerts({}, [], [{"day": D, "fees": Decimal("-2.5"), "gross": Decimal("3.0")}], [], b1)
+    check("a day's fees above half its gross P&L: a warning (Decimal day rows)", f"fees|{D}" in al, sorted(al))
+    al = health.deep_alerts({}, [], [{"day": D, "fees": Decimal("-2.5"), "gross": None}], [], b1)
+    check("a day with no gross (unrealised unknown): no fee alert, no error", f"fees|{D}" not in al, sorted(al))
+    # the drawdown in %: of the daily returns chained, so a deposit (or a history that starts on the deposit day) never
+    # inflates it: +10%, -20%, +5% -> the index 1.10, 0.88, 0.924: the fall from 1.10 to 0.88 is -20%
+    Z = Decimal(0)
+    rows3 = [{"day": f"2026-11-1{i}", "net": n, "fills": 1, "ret_pct": r, "fees": Z, "funding": Z, "other_trading": Z,
+              "gross": n, "realised_net": n, "gst": Z, "gst_known": True, "equity_start": e}
+             for i, (n, r, e) in enumerate(((Decimal("0.1"), Decimal("10"), Decimal("1")),
+                                            (Decimal("-0.22"), Decimal("-20"), Decimal("1.1")),
+                                            (Decimal("0.044"), Decimal("5"), Decimal("0.88"))))]
+    m3 = pnl.metrics(rows3, [])
+    check("max drawdown %: -20 (time-weighted), and in dollars -0.22", (m3["max_dd_pct"], m3["max_dd"]) == (-20.0, -0.22),
+          (m3["max_dd_pct"], m3["max_dd"]))
+
+
+async def s10_routes_and_read_only():
+    section("S10. Every tab's route answers on real-shaped data, and nothing here can trade")
+    reset()
+    states()
+    live.GAP_SHOW_S = 0.0
+    t0 = NOW - 20 * 3600
+    for i in range(3):
+        tr = trade("crypto", f"RO|{i}", f"RO-{i:02d}", "BTCUSD", -1, 1, 51000.0, t0 + i * 60)
+        o = add_order(t0 + i * 60, "BTCUSD", "sell", 1, cid("crypto", tr["_id"]))
+        add_fill(t0 + i * 60, "BTCUSD", "sell", 1, 51000.0, o, -(i + 1))
+    # another program on this server (the same address, not this app's client order ids): a sell and a buy back
+    for k_, (side, after) in enumerate((("sell", -4), ("buy", -3))):
+        o = add_order(t0 + 500 + k_ * 60, "BTCUSD", side, 1, f"other-bot-{k_}", src="api", ip=SERVER_IP)
+        add_fill(t0 + 500 + k_ * 60, "BTCUSD", side, 1, 51000.0, o, after)
+    add_tx(t0 - 100, "deposit", "300", "300")
+    add_tx(t0 + 30, "commission", "-0.03", "299.97", "BTCUSD", gst="-0.0045")
+    add_tx(NOW - 3600, "funding", "-0.01", "299.96", "BTCUSD")
+    EX.position("BTCUSD", -3, 51000.0)
+    await copy_all()
+    await runner.one_pass(DB, backfill=True, marks=True)
+    w0 = {k: v for k, v in DB.writes().items()}
+    calls = {
+        "live": routes.tracker_live(force=True, _user={}),
+        "overview": routes.tracker_overview(_user={}),
+        "orders_open": routes.tracker_orders(scope="open", from_=None, to=None, product=None, desk=None, strategy=None,
+                                             q=None, limit=100, before=None, _user={}),
+        "orders_history": routes.tracker_orders(scope="history", from_=None, to=None, product=None, desk=None,
+                                                strategy=None, q=None, limit=100, before=None, _user={}),
+        "fills": routes.tracker_fills(from_=None, to=None, product=None, kind=None, desk=None, strategy=None, q=None,
+                                      limit=100, before=None, _user={}),
+        "trades": routes.tracker_trades(from_=None, to=None, kind="all", desk=None, strategy=None, product=None,
+                                        basis=None, status=None, q=None, limit=100, _user={}),
+        "analytics": routes.tracker_analytics(from_=None, to=None, _user={}),
+        "strategies": routes.tracker_strategies(from_=None, to=None, _user={}),
+        "strategy": routes.tracker_strategy(desk="crypto", acct="RO-00", mkt="BTCUSD", from_=None, to=None, _user={}),
+        "timeline": routes.tracker_timeline(from_=core.next_day(core.ist_day(NOW), -1), to=None, groups=None, product=None, desk=None, strategy=None,
+                                            q=None, severity=None, limit=200, before=None, _user={}),
+        "trace": routes.tracker_trace(desk="crypto", id="RO|0", extremes=True, _user={}),
+        "recon": routes.tracker_recon(_user={}),
+        "ledger": routes.tracker_ledger(from_=None, to=None, kind=None, type=None, product=None, limit=100,
+                                        before=None, _user={}),
+        "health": routes.tracker_health(_user={}),
+        "alerts": routes.tracker_alerts(status=None, severity=None, product=None, strategy=None, from_=None, to=None,
+                                        limit=100, _user={}),
+        "coverage": routes.tracker_coverage(_user={}),
+    }
+    bodies = {}
+    for name, coro in calls.items():
+        resp = await coro
+        bodies[name] = (resp.status_code, json.loads(resp.body))
+    bad = {k: v for k, v in bodies.items() if v[0] != 200}
+    check("every tab's route answers 200", not bad, {k: v[1] for k, v in bad.items()})
+    every = json.dumps(bodies)
+    check("no address is ever shown in full: not this server's, not a phone's", SERVER_IP not in every and
+          TEST_IP not in every, [ip for ip in (SERVER_IP, TEST_IP) if ip in every])
+    fl_ = bodies["fills"][1]["fills"]
+    mine_ = {f["source"] for f in fl_ if f["kind"] == "app"}
+    other_ = {f["source"] for f in fl_ if f["kind"] == "outside"}
+    check("this app's orders read 'API from this server'; another program here is outside, from this server too",
+          mine_ == {"API from this server"} and other_ == {"API from this server"}, (mine_, other_))
+    ov = bodies["overview"][1]
+    check("the overview: ten quick answers, the account, P&L by period", len(ov.get("answers") or []) == 10 and
+          ov["account"]["ok"] and "today" in ov["periods"], [a["q"] for a in ov.get("answers") or []])
+    check("currency: Delta's own INR rate (balance_inr / balance = 85)", ov["currency"]["inr_rate"] == 85.0,
+          ov["currency"])
+    un = next((a for a in ov.get("answers") or [] if a["q"] == "Unknown or manual trades?"), {})
+    check("'Unknown or manual trades?' names the other program's 2 orders, red", un.get("status") == "bad" and
+          str(un.get("a", "")).startswith("2 order"), un)
+    tl = bodies["timeline"][1]
+    check("the timeline holds the trades' fills and the account's position changes",
+          tl["counts"].get("fill", 0) >= 3 and tl["counts"].get("position", 0) >= 3, tl["counts"])
+    w1 = DB.writes()
+    others = {k: (w0.get(k, 0), v) for k, v in w1.items() if not k.startswith("dtk_") and v != w0.get(k, 0)}
+    check("opening every tab wrote nothing but the tracker's own collections", not others, others)
+    desk_colls = {d.trades_coll for d in core.desks().values()} | {d.state_coll for d in core.desks().values()}
+    check("the desks' trades and states were never written by the tracker",
+          all(DB.writes().get(c, 0) == w0.get(c, 0) for c in desk_colls), {c: DB.writes().get(c) for c in desk_colls})
+    check("every request the tracker sent to Delta was a GET", EX.requests and all(m == "GET" for m, _p, _s in EX.requests),
+          {m for m, _p, _s in EX.requests})
+    check("Delta's order client (every order, cancel, leverage change) never reached", not ORDER_CALLS, ORDER_CALLS)
+    methods = {m for r in routes.router.routes for m in getattr(r, "methods", set())}
+    check("the tracker's routes: GET only", methods <= {"GET", "HEAD"}, methods)
+    src = inspect.getsource(core.ReadOnlyDelta)
+    sends = [w for w in (".post(", ".put(", ".patch(", ".delete(", ".request(", ".send(", ".stream(") if w in src]
+    params = list(inspect.signature(core.ReadOnlyDelta.get).parameters)
+    check('its Delta client sends nothing but GET: no other verb in it, no method argument, signs "GET" only',
+          not sends and "http.get(" in src and params == ["self", "path", "signed", "paced"] and '"GET"' in src,
+          (sends, params))
+    pkg = Path(core.__file__).parent
+    text = "\n".join(p.read_text(encoding="utf-8") for p in sorted(pkg.glob("*.py")))
+    text += Path(routes.__file__).read_text(encoding="utf-8")
+    banned = [r"\bset_mode\(", r"\bflatten\(", r"\bclose_trade\(", r"\bbook_closed\(", r"\bbook_all_closed\(",
+              r"\bset_leverage\(", r"\b_place_legs\(", r"\b_cancel_leg\(", r"\b_close_own\(", r"\.market\(",
+              r"\.bracket\(", r"\bstop_order\(", r"\bsafety_stop\(", r"\bcancel_order\(", r"\bcancel_stops\(",
+              r"\bDelta\(", r"\bset_pick\(", r"\bset_risk\(", r"@router\.(post|put|patch|delete)"]
+    found = [b for b in banned if re.search(b, text)]
+    check("the tracker never calls a desk's or Delta's acting function (and has no write route)", not found, found)
+
+
+def s11_speed():
+    section("S11. Speed: a large account (20,000 fills, 5,000 trades) joined and reported in seconds")
+    reset()
+    states()
+    t0 = NOW - 60 * 86400
+    fills, trades_ = [], []
+    pos = 0
+    for i in range(5000):
+        desk = ("crypto", "premium_btc", "gold")[i % 3]
+        sym = "XAUTUSD" if desk == "gold" else "BTCUSD"
+        tid = f"P|{i}"
+        t = t0 + i * 1000
+        trades_.append({"_id": tid, "desk": desk, "acct": f"S-{i % 40}", "mkt": sym, "product": sym, "side": 1,
+                        "contracts": 2, "status": "closed", "fill": 100.0, "opened_at": t, "closed_at": t + 500,
+                        "exit_price": 101.0, "pnl_usd": 0.001, "mode": "live", "plan": {"price": 100.0}})
+        for k_, (signed, suf) in enumerate(((2, ""), (-2, "x"))):
+            cid_ = core.cid_base(core.desks()[desk].cid_salt, tid)[:30 - len(suf)] + suf
+            fills.append({"_id": f"F{i}-{k_}", "at": t + k_ * 500, "us": int((t + k_ * 500) * 1e6), "product": sym,
+                          "side": "buy" if signed > 0 else "sell", "size": 2, "signed": signed,
+                          "price": "100" if signed > 0 else "101", "fee": "0.0001", "linked": True, "cid": cid_,
+                          "cid24": cid_[:24], "pos_after": 2 if signed > 0 else 0})
+    for i in range(10000):
+        t = t0 + 5000 * 1000 + i * 10
+        fills.append({"_id": f"O{i}", "at": t, "us": int(t * 1e6), "product": "ETHUSD", "side": "buy", "size": 1,
+                      "signed": 1 if i % 2 == 0 else -1, "price": "1500", "fee": "0.0001", "linked": True, "cid": None,
+                      "cid24": None, "pos_after": 1 if i % 2 == 0 else 0})
+    fills.sort(key=lambda f: f["us"])
+    for tr in trades_:
+        getattr(DB, core.desks()[tr["desk"]].trades_coll).docs.append(tr)
+    asyncio.run(core.CIDS.refresh(DB, force=True))
+    cv = {"BTCUSD": Decimal("0.001"), "XAUTUSD": Decimal("0.001"), "ETHUSD": Decimal("0.01")}
+    a = time.perf_counter()
+    out = recon.analyse(fills, trades_, cv, [], {}, time.time(), [])
+    b = time.perf_counter()
+    j = out["join"]
+    rows = pnl.trade_rows(j, cv, {}, {}, time.time())
+    days = pnl.daily([], fills, [], cv, [], {}, time.time())
+    c = time.perf_counter()
+    check(f"reconciliation of 20,000 fills and 5,000 trades in {b - a:.2f} s (under 10)", b - a < 10, b - a)
+    check(f"trade rows and 60 days of daily P&L in {c - b:.2f} s (under 10)", c - b < 10 and len(rows) == 5000,
+          (c - b, len(rows), len(days)))
+    check("every app fill attributed to its trade", sum(1 for k in j["kinds"] if k["kind"] == "app") == 10000,
+          sum(1 for k in j["kinds"] if k["kind"] == "app"))
+
+
+async def main():
+    await s1_matched_and_netting()
+    await s2_app_more_and_manual_btc()
+    await s3_delta_more_and_manual_eth()
+    await s4_opposite_side()
+    await s5_partial_missing_stop_orphan_duplicate()
+    await s6_refused_and_trace()
+    await s7_auth_ratelimit_restart_db()
+    await s8_missing_history()
+    s9_daily_pnl_ist_midnight()
+    await s10_routes_and_read_only()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+    s11_speed()
+    finish()

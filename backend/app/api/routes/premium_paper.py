@@ -436,3 +436,13 @@ async def v2_controls_set(kind: str, payload: dict = Body(...), user: dict = Dep
                                                            "$push": {"log": {"t": now, "sid": sid, "on": on, "by": who}}},
                                          upsert=True)
     return {"ok": True, "changed": changed, **(await _v2_controls_view(db, kind))}
+
+
+# Delta Exchange Live Trading -> P&L & Activity Tracker (5 Dec 2026): read only (GET routes; it writes only its own
+# dtk_ collections). Mounted here so it sits under premium-paper/live (never cached at the door). A fault there must never
+# break these routes or the desks' start.
+try:
+    from app.api.routes.delta_tracker import router as _tracker_router
+    router.include_router(_tracker_router)
+except Exception:  # noqa: BLE001
+    logger.exception("the Delta P&L tracker's routes are not mounted")

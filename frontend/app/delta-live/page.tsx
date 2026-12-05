@@ -50,6 +50,8 @@ import LiveDelta, { MODE, ago, usd, tone, spct, px, ist, signedN, sideWord, book
 import { DayBlock, DayCalendar } from "../premium-strategies/dailyStrip";
 import { dollars } from "../premium-strategies/format";
 import { deltaSplit } from "./deltaSplit";
+// 5 Dec 2026 (the owner's ask): the page's second view, the read-only P&L & Activity Tracker (?view=tracker)
+import PnlTracker from "./PnlTracker";
 
 type DeskKey = "crypto" | "gold";
 type BookKey = DeskKey | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01";
@@ -172,6 +174,8 @@ export default function DeltaLiveTradingPage() {
   const [fixMsg, setFixMsg] = useState<string | null>(null);
   const [desk, setDesk] = useState<DeskKey>("crypto");
   const [tab, setTab] = useState<GoldTab>("all");    // the gold desk's tab: its own strategies, or Premium Gold (24 Nov)
+  // 5 Dec 2026: the page's two views - the desks (as before) or the read-only P&L & Activity Tracker (?view=tracker)
+  const [pageView, setPageView] = useState<"desks" | "tracker">("desks");
   useEffect(() => {                                   // ?desk=gold opens the gold desk (a link can name one)
     try {
       const sp = new URLSearchParams(window.location.search);
@@ -188,6 +192,7 @@ export default function DeltaLiveTradingPage() {
       // ?tab=btc (eth, best-btc, best-eth) one of the bitcoin desk's (29 Nov, night)
       const v = sp.get("tab");
       if (isScope(v) && (SCOPES[v].desk === "gold" ? q === "gold" : q === "crypto" || !q)) { setDesk(SCOPES[v].desk); setTab(v); }
+      if (sp.get("view") === "tracker") setPageView("tracker");
     } catch { /* no URL */ }
   }, []);
   const toUrl = (k: DeskKey, t: GoldTab) => {
@@ -200,6 +205,15 @@ export default function DeltaLiveTradingPage() {
     } catch { /* no URL */ }
   };
   const choose = (k: DeskKey) => { setDesk(k); setTab("all"); toUrl(k, "all"); };
+  const chooseView = (v: "desks" | "tracker") => {
+    setPageView(v);
+    try {
+      const u = new URL(window.location.href);
+      if (v === "tracker") u.searchParams.set("view", "tracker");
+      else { u.searchParams.delete("view"); u.searchParams.delete("tt"); }
+      window.history.replaceState(null, "", u.toString());
+    } catch { /* no URL */ }
+  };
   const chooseTab = (t: GoldTab) => { setTab(t); toUrl(desk, t); };
   // 5 Dec 2026: Premium Strategies Set 01 shows once the server has the book (before that its route answers 404)
   const ps1Missing = err.premium_set01 === "Not Found";
@@ -538,6 +552,15 @@ export default function DeltaLiveTradingPage() {
         </details>
       ) : null}
 
+      {/* 5 Dec 2026: the two views. The caution above and the fixes stay where they are in both. */}
+      <div className="dlx-views" role="tablist" aria-label="Page view">
+        <button type="button" role="tab" aria-selected={pageView === "desks"} className={pageView === "desks" ? "on" : ""}
+          onClick={() => chooseView("desks")}>Desks</button>
+        <button type="button" role="tab" aria-selected={pageView === "tracker"} className={pageView === "tracker" ? "on" : ""}
+          onClick={() => chooseView("tracker")}>P&amp;L &amp; Activity Tracker <span className="dlx-views-ro">read only</span></button>
+      </div>
+
+      {pageView === "tracker" ? <PnlTracker /> : (<>
       <section className="dlx-account" aria-label="Delta account">
         <div className="dlx-stat">
           <span className="dlx-k">Delta wallet</span>
@@ -795,9 +818,18 @@ export default function DeltaLiveTradingPage() {
             + "trades and their entry fees. The three add up to Open now."}
         </p>
       </details>
+      </>)}
 
       <style jsx>{`
         .dlx { padding: 0 0 40px; display: flex; flex-direction: column; gap: 16px; }
+        .dlx-views { display: inline-flex; align-self: flex-start; border: 1px solid var(--panel-border); border-radius: 10px; overflow: hidden;
+          background: var(--panel); }
+        .dlx-views button { font: inherit; font-size: 13px; font-weight: 800; padding: 8px 14px; border: 0; background: none; color: var(--text-muted);
+          cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .dlx-views button + button { border-left: 1px solid var(--panel-border); }
+        .dlx-views button.on { background: var(--brand-dim); color: var(--brand); }
+        .dlx-views button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+        .dlx-views-ro { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); }
         .dlx-account { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
         .dlx-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--panel);
           border: 1px solid var(--panel-border); min-width: 0; }

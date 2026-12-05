@@ -109,6 +109,16 @@
   --tooltip: #002953;
   --tooltip-text: #ffffff;
   --tooltip-muted: #c9d6e6;
+  /* Charts (5 Dec 2026, the Delta P&L & Activity Tracker), checked with the dataviz palette validator against
+     --panel in each theme. up/down: profit and loss fills (a bar sits above or below zero and every value is signed,
+     so colour never carries the sign alone). s1/s2: two compared series. neutral: zero, "other", de-emphasis. */
+  --chart-up: #087c59;
+  --chart-down: #c52e43;
+  --chart-s1: #257de0;
+  --chart-s2: #c94e00;
+  --chart-neutral: #9aa6b5;
+  --chart-grid: #e7ebf1;
+  --chart-axis: #c3cddb;
   color-scheme: light;
 }
 
@@ -162,6 +172,13 @@
     --text: #e8f1fa;
     --text-muted: #b0c3d6;
     --text-faint: #9aafc3;
+    --chart-up: #2db28a;
+    --chart-down: #c93d52;
+    --chart-s1: #338ced;
+    --chart-s2: #e76624;
+    --chart-neutral: #5d728a;
+    --chart-grid: #1f3850;
+    --chart-axis: #3a5a78;
     color-scheme: dark;
   }
 }
@@ -212,6 +229,13 @@
   --text: #e8f1fa;
   --text-muted: #b0c3d6;
   --text-faint: #9aafc3;
+  --chart-up: #2db28a;
+  --chart-down: #c93d52;
+  --chart-s1: #338ced;
+  --chart-s2: #e76624;
+  --chart-neutral: #5d728a;
+  --chart-grid: #1f3850;
+  --chart-axis: #3a5a78;
   color-scheme: dark;
 }
 
