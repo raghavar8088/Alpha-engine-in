@@ -102,9 +102,18 @@ def _rank(rows: list) -> None:
                              if r["bt"] else "Not ranked: no backtest result.")
 
 
+# The settings the code writes as a minute of the day (T(h, m) or h * 60), in the clock the key names (NY when unnamed).
+# range_from / range_to are London hours, and *_len / *_wait are durations: not listed.
+CLOCK = {"from", "to", "from_ny", "to_ny", "from_ist", "to_ist", "exit_ist", "asia_from", "asia_to", "lon_from", "lon_to",
+         "ny_from", "ny_to", "box_from", "box_to", "sess_from", "sess_to", "session_from_ny", "session_to_ny", "start_ny",
+         "end_ny", "mark_ny", "open_min"}
+
+
 def _pv(k: str, v):
-    """A parameter as the app shows it: a minute-of-day window as HH:MM-HH:MM, weekdays (Monday 0) by name, other lists
-    joined; single values unchanged."""
+    """A parameter as the app shows it: a minute of the day (CLOCK) as HH:MM, a minute-of-day window as HH:MM-HH:MM,
+    weekdays (Monday 0) by name, other lists joined; other single values unchanged."""
+    if k in CLOCK and isinstance(v, int) and 0 <= v <= 1440:
+        return f"{v // 60:02d}:{v % 60:02d}"
     if not isinstance(v, (list, tuple)):
         return v
     if k == "days":

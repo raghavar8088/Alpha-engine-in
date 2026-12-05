@@ -220,7 +220,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** Forex Dham, "2025 की सबसे आसान Gold Trading Strategy / Fiis का Top Secret #goldtrading #tradingstrategy" (https://youtu.be/CCQNTpfr5Wg), uploaded 2025-06-15, 10 min, language hi.
 - **Category:** Scalping. **Timeframes:** 5m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** run 4, from_ist 720, to_ist 1320, step_start_r 1.0, step_dist_r 1.0.
+- **Settings:** run 4, from_ist 12:00, to_ist 22:00, step_start_r 1.0, step_dist_r 1.0.
 - **Summary:** After four same-coloured candles in a row on the 5-minute chart, trade a break of the extreme of the last of them in the direction of the run. The stop sits just beyond the other end of that candle, the target is at least 1:2, and the stop is moved up in steps as price reaches each multiple of risk.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E 5 minute: Chart is the 5-minute time frame. [00:05:05](https://youtu.be/CCQNTpfr5Wg?t=305) - "taaim phrem ij 5 minats, phor kanjaktiv green kaindals."
@@ -430,7 +430,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** Transparent Fx Academy, "I Tested One 5-Minute Gold Scalping Strategy for 5 Years" (https://youtu.be/PSbjFBGT42U), uploaded 2026-11-24, 14 min, language en.
 - **Category:** Scalping. **Timeframes:** 5m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** ema 150, atr 14, atr_mult 3.0, tp_atr 3.0, open_min 570, window_bars 3, ref_hours 3.
+- **Settings:** ema 150, atr 14, atr_mult 3.0, tp_atr 3.0, open_min 09:30, window_bars 3, ref_hours 3.
 - **Summary:** Short only around the 9:30 New York cash open. If price is higher than it was three hours earlier yet still below the EMA 150, a red 5-minute close below the EMA within the first three candles after the open is a sell. Stop and target are both 3 ATR away.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E NY open: Trade the 5-minute chart at the 9:30 New York cash open. [00:00:46](https://youtu.be/PSbjFBGT42U?t=46) - "Now, of course, we are on the five minutes time frame, and we are on gold."
@@ -498,7 +498,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** The Trading Tiger, "Trade Gold With This ICT Silver Bullet Trading Strategy (XAUUSD) / Complete Trading Plan" (https://youtu.be/guNBHgLPGyw), uploaded 2024-09-28, 12 min, language en.
 - **Category:** Scalping. **Timeframes:** 1m, 5m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** mark_ny 570, from_ny 600, to_ny 660, rr 2.0, partial_r 0.75, swing_n 2, room_pips 2.
+- **Settings:** mark_ny 09:30, from_ny 10:00, to_ny 11:00, rr 2.0, partial_r 0.75, swing_n 2, room_pips 2.
 - **Summary:** At 9:30 New York mark the recent swing highs and lows on the 5-minute chart and wait for one to be swept with a rejection (no candle body close beyond it). Inside 10:00-11:00 drop to 1 minute and wait for a close beyond the recent swing (market structure shift) with displacement leaving a fair value gap, then enter and place the stop beyond the swing.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Mark swings: At 9:30 New York on the 5-minute chart mark the recent swing highs and swing lows [00:02:00](https://youtu.be/guNBHgLPGyw?t=120) - "first you need to open the charts at 9:30 a.m. on the 5 minute time frame Mark all the recent swing highs and swing lows"
@@ -615,7 +615,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** Trader Ralf, "The ONLY XAUUSD Trading Strategy You Will Ever Need" (https://youtu.be/wUc_ue9FzBY), uploaded 2025-07-30, 16 min, language en.
 - **Category:** Scalping. **Timeframes:** 1m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** lon_from 420, lon_to 660, ny_from 810, ny_to 1020, asia_from 1140, asia_to 180, swing_n 2, hammer_wick 2.0, min_r 1.0, default_r 2.0.
+- **Settings:** lon_from 07:00, lon_to 11:00, ny_from 13:30, ny_to 17:00, asia_from 19:00, asia_to 03:00, swing_n 2, hammer_wick 2.0, min_r 1.0, default_r 2.0.
 - **Summary:** Wait for price to sweep a session high or low (Asia in London, London in New York) or a 1h/4h/daily high or low. Then on the 1-minute chart wait for a change of character, a retrace into a fair value gap or order block, and a rejection candle there, and enter in the reversal direction.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Trading hours: Trade London 7-11 GMT and New York from 1:30 pm GMT until about 5-6 pm. [00:01:23](https://youtu.be/wUc_ue9FzBY?t=83) - "between 7 and 11:00 a.m. and then take a little bit break for New York lunch and then New York session starts at 1:30 p.m."
@@ -652,7 +652,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** Dhan, "The Ultimate Bollinger Bands Scalping Trading Strategy for Sensex" (https://youtu.be/r4jFwxqAKrA), uploaded 2026-06-10, 22 min, language hi.
 - **Category:** Scalping. **Timeframes:** 1m. **Daily limits:** at most 3 trades a day. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** bb_n 30, bb_k 2.0, rsi_n 14, rsi_lo 25, rsi_hi 80, atr_n 14, stop_atr 2.0, tgt_atr 4.0, rev_pct 0.6, wait 3, from_ist 615, to_ist 840.
+- **Settings:** bb_n 30, bb_k 2.0, rsi_n 14, rsi_lo 25, rsi_hi 80, atr_n 14, stop_atr 2.0, tgt_atr 4.0, rev_pct 0.6, wait 3, from_ist 10:15, to_ist 14:00.
 - **Summary:** Mean reversion on a sideways day: after price closes beyond a Bollinger band and an engulfing or strong reversal bar forms while RSI is crossing back from its extreme, enter against the move. Stop is 2 ATR, target 4 ATR (1:2). At most three trades a day, none before 10:15 IST.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E 1 minute: Use only the 1-minute chart [00:02:12](https://youtu.be/r4jFwxqAKrA?t=132) - "5 minat, 2 minat, 3 minat naheen chalegaa. 1 minat."
@@ -762,7 +762,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** XAUUSD STRATEGY, "7-Rule Gold Scalping Strategy Tested on 190 Trades (XAUUSD)" (https://youtu.be/qXelaVMAx44), uploaded 2026-10-10, 5 min, language en.
 - **Category:** Scalping. **Timeframes:** 5m, 15m, 1h. **Daily limits:** at most 2 trades a day. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** ema_f 50, ema_s 200, wick 0.6, buffer 0.5, max_stop 12.0, tp1 3.0, rr 2.0, lon_from 480, lon_to 660, ny_from 510, ny_to 690.
+- **Settings:** ema_f 50, ema_s 200, wick 0.6, buffer 0.5, max_stop 12.0, tp1 3.0, rr 2.0, lon_from 08:00, lon_to 11:00, ny_from 08:30, ny_to 11:30.
 - **Summary:** Only in the first three hours of London or New York, and only when the EMA 50 is on the same side of the EMA 200 on the 1-hour and 15-minute charts. When price touches the 15-minute EMA 50 and a 5-minute candle rejects it with a 60% wick or an engulfing, enter at that candle's close. Stop beyond the last three candles plus 50 cents (skip if over $12), 60% off at $3 with the stop moved to entry, the rest at 2R.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Open only: Trade only London 08:00-11:00 UK or New York 08:30-11:30 New York time [00:00:04](https://youtu.be/qXelaVMAx44?t=4) - "London from 8:00 to 11:00 UK time, or New York from 8:30 to 11:30 New York time."
@@ -799,7 +799,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** ForexMindsHub, "The Ultimate Gold Scalping Strategy for London & NY Sessions!" (https://youtu.be/SbfkkAzO-i4), uploaded 2025-02-12, 17 min, language ar.
 - **Category:** Scalping. **Timeframes:** 2m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** ema_f 21, ema_s 50, rsi_n 14, rsi_mid 50, rr 1.5, buf_ticks 1, lon_from 480, lon_len 150, ny_from 480, ny_wait 10, ny_len 180.
+- **Settings:** ema_f 21, ema_s 50, rsi_n 14, rsi_mid 50, rr 1.5, buf_ticks 1, lon_from 08:00, lon_len 150, ny_from 08:00, ny_wait 10, ny_len 180.
 - **Summary:** In an uptrend (EMA 21 above EMA 50) wait for price to pull back between the two EMAs, then enter when a candle closes back above the EMA 21 while RSI is above 50. Sells are the mirror. The stop sits a few points beyond the signal candle and the target is 1.5 times the risk.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E 2-minute: Use the 2-minute (M2) chart of gold. [00:00:00](https://youtu.be/SbfkkAzO-i4?t=0) - "سأستخدم الإطار الزمني M2 كما ترون هنا هذا"
@@ -837,7 +837,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** SimplySafeFx, "Best 5 minute Gold Scalping Strategy (ONE Candle)" (https://youtu.be/8vKkuh83Ar8), uploaded 2026-12-04, 12 min, language en.
 - **Category:** Scalping. **Timeframes:** 5m. **Daily limits:** at most 1 trade a day, none after a target. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** rr 7.0, open_min 570.
+- **Settings:** rr 7.0, open_min 09:30.
 - **Summary:** Mark the high and low of the first 5-minute candle at the New York open. The first later candle that closes outside the range is the entry at its close; the stop is the opposite end of the opening candle and one R is that distance. The best-ranked version targets 7R and also uses an unspecified preset exit rule.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Opening candle: On the 5-minute chart find the first candle at the New York open. [00:00:42](https://youtu.be/8vKkuh83Ar8?t=42) - "Pull up a 5-minut chart of gold and find the first candle at the New York open."
@@ -871,7 +871,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** Street Scalper, "High-Win Rate Gold Scalping: The CCI + ATR Secret" (https://youtu.be/H2QLMvoZM5w), uploaded unknown, language en.
 - **Category:** Scalping. **Timeframes:** 1m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** cci_n 20, level 100, stop_pips 10, atr_n 14, atr_mult 2.0, from 480, to 720.
+- **Settings:** cci_n 20, level 100, stop_pips 10, atr_n 14, atr_mult 2.0, from 08:00, to 12:00.
 - **Summary:** Buy at market the moment the CCI (20) crosses above +100, sell when it breaks below -100, with a 10-pip hard stop. Then trail the trade with a distance of 2 x ATR(14) until it is hit. Only trade in volatile sessions.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E 1 minute: Use a 1-minute gold chart. [00:00:45](https://youtu.be/H2QLMvoZM5w?t=45) - "Open a high contrast one minute chart for gold."
@@ -954,7 +954,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** HowToTrade, "The 5-8-13 EMA Scalping Strategy Explained In Under 5 Minutes!" (https://youtu.be/mHaKEqdS2lw), uploaded 2025-02-25, 5 min, language en.
 - **Category:** Intraday. **Timeframes:** 30m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** e1 5, e2 8, e3 13, rr 2.0, swing_n 2, sess_from 180, sess_to 960.
+- **Settings:** e1 5, e2 8, e3 13, rr 2.0, swing_n 2, sess_from 03:00, sess_to 16:00.
 - **Summary:** Three EMAs (5, 8, 13). Wait for the 5 EMA to cross the 8 EMA, then for a bar to close beyond all three EMAs, and enter at that bar's close in the direction of the cross. The stop goes beyond the signal bar or beyond the last swing (he prefers the swing); the exit is left to the trader: a fixed 1:2-1:4, a structure target such as an order block, or the opposite crossover.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E EMAs: Three EMAs with lengths 5, 8 and 13. [00:00:02](https://youtu.be/mHaKEqdS2lw?t=2) - "you just go to settings you dial in your length which is 5813"
@@ -1137,7 +1137,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** QuantCrawler, "I Found an Asia Gold Opening Range Strategy That Works (7.29 Profit Factor)" (https://youtu.be/jHEXI0JQtn0), uploaded 2026-02-28, 13 min, language en.
 - **Category:** Intraday. **Timeframes:** 30m, 5m. **Daily limits:** at most 1 trade a day, none after a target. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** start_ny 1080, range_min 30, end_ny 60, tp_r 2.2.
+- **Settings:** start_ny 18:00, range_min 30, end_ny 01:00, tp_r 2.2.
 - **Summary:** Mark the high and low (wick to wick) of the first 30-minute candle at 18:00 Eastern. On the 5-minute chart, when a candle body closes outside the range (part of the body outside is enough), trade in that direction with the stop at the range midpoint and a take profit of 2.2, or close at 01:00 Eastern.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Range start: The range starts at 18:00 Eastern when the market reopens. [00:00:44](https://youtu.be/jHEXI0JQtn0?t=44) - "The starting hour is at 1,800. Right when everything opens back up"
@@ -1308,7 +1308,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** HOLD with Priyank, "Bas 1 Indicator Strategy Sikh Lo Gold & Silver Scalping Aasan Ho Jayegi / Priyank Sharma" (https://youtu.be/jSce35pRyCA), uploaded 2026-08-07, 24 min, language hi.
 - **Category:** Intraday. **Timeframes:** 15m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** bb_n 20, bb_k 2.0, rr1 1.25, closes 2, swing_n 2, from_ny 180, to_ny 960.
+- **Settings:** bb_n 20, bb_k 2.0, rr1 1.25, closes 2, swing_n 2, from_ny 03:00, to_ny 16:00.
 - **Summary:** Price first touches the lower (upper) band; the swing low (high) after that touch is marked. Price makes a swing high (low), then falls back and sweeps the first low (right-hand low goes below it), forming a W (M). The neckline break is the entry with the stop under the swept low and a first target of 1.25R.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E 15 minute: Use the 15-minute chart. [00:03:26](https://youtu.be/jSce35pRyCA?t=206) - "to 15 minat kaa taaim phrem ham logon ne chaart par lagaa liyaa"
@@ -1348,7 +1348,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** TradeSmart, "15 minute GOLD Trading Strategy / Proven 1000 Trades" (https://youtu.be/0zOW0XTSBe8), uploaded unknown, language en.
 - **Category:** Intraday. **Timeframes:** 15m. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** di_n 14, cmo_n 50, cmo_ema 50, kc_atr 50, kc_len 20, kc_mult 2.0, atr_n 14, sl_mult 3.0, rr 1.5, from 480, to 1020, days Wed, Thu, Fri.
+- **Settings:** di_n 14, cmo_n 50, cmo_ema 50, kc_atr 50, kc_len 20, kc_mult 2.0, atr_n 14, sl_mult 3.0, rr 1.5, from 08:00, to 17:00, days Wed, Thu, Fri.
 - **Summary:** In the London session, a +DI/-DI cross in the direction of the Chande momentum versus its EMA, with the signal candle closing inside the Keltner channel. Enter at the close, stop at the ATR line, target 1.5 times risk.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E London: Take signals only on candles inside the London session. [00:00:43](https://youtu.be/0zOW0XTSBe8?t=43) - "taking trades in the London session gives the best results so go into its settings and tick every session except the London one"
@@ -1689,7 +1689,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** XAUUSD Global, "Breakout Retest Strategy: Trade Gold Breakouts Without Getting Trapped (Beginner to Pro)" (https://youtu.be/ph0fkeIKbm4), uploaded 2026-11-20, 11 min, language en.
 - **Category:** Breakout and momentum. **Timeframes:** 1h, 4h. **Daily limits:** one position at a time, no daily cap. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** box_from 1200, box_to 1440, retest_usd 5.0, stop_usd 3.0.
+- **Settings:** box_from 20:00, box_to 24:00, retest_usd 5.0, stop_usd 3.0.
 - **Summary:** Draw a box from clear highs and lows touched at least twice on each side, or from a fixed time window such as the Asian session (8 p.m.-midnight New York). After a candle closes outside the box, wait for an hour that comes back within $5 of the broken edge (or a little through it) and closes back outside, and enter at that close. The stop goes back inside the box, $3 beyond the retest (in the sell, $3 beyond the old floor), the target is the box height measured from the broken edge, and a close back inside the box cancels the idea.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Touch box: Draw the box objectively from clear highs and lows with at least two touches on each side. [00:01:22](https://youtu.be/ph0fkeIKbm4?t=82) - "Step one: draw the box objectively. Use clear highs and lows, with at least two touches on each side,"
@@ -1925,7 +1925,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** Satish K Finances, "Gold Trading Strategy Live Explained by @HOLDwithPriyank !" (https://youtu.be/qB8uKV5qkX4), uploaded 2026-06-09, 56 min, language hi.
 - **Category:** Smart money concepts and ICT. **Timeframes:** 15m, 5m. **Daily limits:** at most 1 trade a day, none after a target. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** asia_from 330, asia_to 570, lon_from 690, lon_to 870, ny_from 990, ny_to 1170, exit_ist 1290, rr1 2.0, stop_buf_pips 5, swing_n 2.
+- **Settings:** asia_from 05:30, asia_to 09:30, lon_from 11:30, lon_to 14:30, ny_from 16:30, ny_to 19:30, exit_ist 21:30, rr1 2.0, stop_buf_pips 5, swing_n 2.
 - **Summary:** Mark the high and low of the Asian session (5:30-9:30 IST) on the 15-minute chart and do nothing until the London window (11:30-14:30 IST). When price pokes through one of the two levels and fails - a wick through that closes back, or one close beyond followed at once by a close back inside - trade back into the range on the 5-minute chart once a candle closes beyond the breakout candle's far end (aggressive) or a swing low / high breaks (the speaker's own entry). The stop sits a little beyond the fake-out's extreme; 60% comes off at 2R with the stop moved to break-even and the rest targets the other side of the Asian range, closed by 9:30 pm IST at the latest.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E base chart: The levels are marked and the fake-out is read on the 15-minute chart. [00:06:26](https://youtu.be/qB8uKV5qkX4?t=386) - "ham log isake lie sar 15 minat kaa chaart yooज़ karenge. ham 15 minat par ham log apanaa men bes banaaenge"
@@ -1983,7 +1983,7 @@ Ranks 21 and below: 21 XM-01, 22 XP-01, 23 XS-17, 24 XI-08, 25 XI-05, 26 XP-02, 
 
 - **Source:** RBI FOREX, "Best Asian Session Strategy for Gold (XAUUSD) – Simple & Profitable!" (https://youtu.be/zCnAzVSIGIA), uploaded 2026-05-03, 15 min, language en.
 - **Category:** Smart money concepts and ICT. **Timeframes:** 1m. **Daily limits:** at most 1 trade a day, none after a target. Flat by 16:55 New York (the desk is intraday).
-- **Settings:** rr 3.0, be_r 1.0, swing_n 2, session_from_ny 1200, session_to_ny 1440.
+- **Settings:** rr 3.0, be_r 1.0, swing_n 2, session_from_ny 20:00, session_to_ny 24:00.
 - **Summary:** Mark the high and low of the 4-hour candle just before the Asian session starts (8 PM New York). After the session starts, wait for one of them to be swept, drop to 1 minute, wait for a structure break with a fair value gap, and enter from that gap. Stop beyond the sweep extreme, target 1:3, stop to break-even at 1:1.
 - **Rules from the video** (E stated, I inferred; times open the video there):
   - E Timezone: Chart in New York time; the Asian session starts 8 PM New York. [00:00:45](https://youtu.be/zCnAzVSIGIA?t=45) - "the Asian session actually begins at 8:00 p.m. New York"
