@@ -97,6 +97,16 @@ const PGS1 = { key: "premium_gold_set01" as const, label: "Premium Strategies Se
     + "lots, switches, trades and results. It starts OFF. With both books on, a shared signal opens a separate copy "
     + "in each book, at each book's lots." };
 const BOOKS: { key: BookKey; label: string; product: string; path: string; intro: string }[] = [...DESKS, PG, PB, PS1, PGS1];
+// 6 Dec 2026 (the owner: "all set addition should happen at the strategy level; a strategy in several sets that made $1
+// adds $1 once when every set is added up"): a desk's card shows its figures at the strategy level - its strategies' real
+// trades on every book that lists them (the server's strategy_level) - while the all-desks boxes add up each book's OWN
+// figures: each real trade belongs to one book, so it counts once there. An older server: its own figures, as before.
+const levelOf = (s: LiveStatus | null): LiveStatus | null => {
+  const L = s?.strategy_level;
+  return s && L ? { ...s, today: { ...s.today, live: L.today }, totals: { ...s.totals, live: { ...s.totals.live, ...L.totals } },
+    results: L.results, open: [...s.open, ...L.open] } : s;
+};
+const openN = (s: LiveStatus) => s.open.length + (s.strategy_level?.open.length ?? 0);
 const POLL_MS = 15000;
 // 5 Dec 2026 (the owner): Delta's own figure, in its own box beside "Open now" (see deltaSplit.ts)
 const SPLIT_TIP = "Delta adds up each coin's trades into one position. When one strategy buys while others are short (or "
@@ -201,6 +211,7 @@ export default function DeltaLiveTradingPage() {
   // every real-money book on the account: the two desks and, from 24 Nov, the Premium Gold book (once the server has it)
   const both = BOOKS.map((d) => st[d.key]).filter((x): x is LiveStatus => !!x);
   const wallet = both.filter((s) => s.wallet).sort((a, b) => (b.wallet_at ?? 0) - (a.wallet_at ?? 0))[0];
+  // each book's OWN figures added up (6 Dec 2026): a strategy in several sets counts once here
   const today = both.reduce((a, s) => a + s.today.live, 0);
   const allPnl = both.reduce((a, s) => a + s.totals.live.pnl_usd, 0);
   const closed = both.reduce((a, s) => a + s.totals.live.trades, 0);
@@ -536,12 +547,12 @@ export default function DeltaLiveTradingPage() {
         <div className="dlx-stat">
           <span className="dlx-k">Today, all desks (IST)</span>
           <span className={`dlx-v ${tone(today)}`}>{both.length ? usd(today, true) : "—"}</span>
-          <span className="dlx-s">real money, closed and open trades of the day</span>
+          <span className="dlx-s">real money, closed and open trades of the day, each trade once</span>
         </div>
         <div className="dlx-stat">
           <span className="dlx-k">All real trades</span>
           <span className={`dlx-v ${tone(allPnl)}`}>{both.length ? usd(allPnl, true) : "—"}</span>
-          <span className="dlx-s">{`${closed} closed · ${closed ? Math.round((100 * wins) / closed) : 0}% won`}</span>
+          <span className="dlx-s">{`${closed} closed · ${closed ? Math.round((100 * wins) / closed) : 0}% won · each trade once`}</span>
         </div>
         <div className="dlx-stat">
           <span className="dlx-k">Open now</span>
@@ -560,7 +571,7 @@ export default function DeltaLiveTradingPage() {
 
       <div className="dlx-desks" role="tablist" aria-label="Desks">
         {DESKS.map((d) => {
-          const s = st[d.key];
+          const s = levelOf(st[d.key]);      // 6 Dec 2026: the desk's own card at the strategy level
           const m = s ? MODE[s.mode] ?? MODE.off : null;
           const on = desk === d.key;
           return (
@@ -625,25 +636,25 @@ export default function DeltaLiveTradingPage() {
               {d.key === "gold" && (
                 <span className="dlx-desk-book">
                   <span className="dlx-desk-book-k">Second tab</span>
-                  <span>{`Premium Gold Strategies · ${pg ? `${pg.picks.length} strategies · ${pgState} · ${pg.open.length} open` : pgWhy}`}</span>
+                  <span>{`Premium Gold Strategies · ${pg ? `${pg.picks.length} strategies · ${pgState} · ${openN(pg)} open` : pgWhy}`}</span>
                 </span>
               )}
               {d.key === "gold" && !pgs1Missing && (
                 <span className="dlx-desk-book">
                   <span className="dlx-desk-book-k">Third tab</span>
-                  <span>{`${PGS1.label} · ${st.premium_gold_set01 ? `${st.premium_gold_set01.picks.length} strategies · ${st.premium_gold_set01.mode.toUpperCase()} · ${st.premium_gold_set01.open.length} open` : err.premium_gold_set01 ? "could not be read" : "loading"}`}</span>
+                  <span>{`${PGS1.label} · ${st.premium_gold_set01 ? `${st.premium_gold_set01.picks.length} strategies · ${st.premium_gold_set01.mode.toUpperCase()} · ${openN(st.premium_gold_set01)} open` : err.premium_gold_set01 ? "could not be read" : "loading"}`}</span>
                 </span>
               )}
               {d.key === "crypto" && (
                 <span className="dlx-desk-book">
                   <span className="dlx-desk-book-k">Second tab</span>
-                  <span>{`${PB.label} · ${st.premium_btc ? `${st.premium_btc.picks.length} strategies · ${st.premium_btc.mode.toUpperCase()} · ${st.premium_btc.open.length} open` : err.premium_btc ? "could not be read" : "loading"}`}</span>
+                  <span>{`${PB.label} · ${st.premium_btc ? `${st.premium_btc.picks.length} strategies · ${st.premium_btc.mode.toUpperCase()} · ${openN(st.premium_btc)} open` : err.premium_btc ? "could not be read" : "loading"}`}</span>
                 </span>
               )}
               {d.key === "crypto" && !ps1Missing && (
                 <span className="dlx-desk-book">
                   <span className="dlx-desk-book-k">Third tab</span>
-                  <span>{`${PS1.label} · ${st.premium_set01 ? `${st.premium_set01.picks.length} strategies · ${st.premium_set01.mode.toUpperCase()} · ${st.premium_set01.open.length} open` : err.premium_set01 ? "could not be read" : "loading"}`}</span>
+                  <span>{`${PS1.label} · ${st.premium_set01 ? `${st.premium_set01.picks.length} strategies · ${st.premium_set01.mode.toUpperCase()} · ${openN(st.premium_set01)} open` : err.premium_set01 ? "could not be read" : "loading"}`}</span>
                 </span>
               )}
             </button>

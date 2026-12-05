@@ -82,6 +82,10 @@ real trades on each of them, newest first, each naming its book; the desks' dail
 6 Dec 2026 (section 56): a strategy's row - its real results, open trades, live counts and daily boxes - counts its
 real trades on every book that lists it, the same in every set; each book's own totals stay its own. Section 48's
 own-record check and section 55's daily-box check follow the rule.
+
+6 Dec 2026 (section 57): each book's boxes and results at the strategy level (strategy_level): its strategies' real
+trades on every book that lists them; its own today, totals, results and open list stay its own, so adding up the
+books' own figures - the page's all-desks boxes - counts each real trade once.
 """
 
 import asyncio
@@ -4055,6 +4059,66 @@ async def main():
           (d56g.get("days") or {}).get("TF-01|XAUTUSD") == (d56s.get("days") or {}).get("TF-01|XAUTUSD")
           and sum(x[1] for x in (d56g.get("days") or {}).get("TF-01|XAUTUSD") or []) == 2,
           ((d56g.get("days") or {}).get("TF-01|XAUTUSD"), (d56s.get("days") or {}).get("TF-01|XAUTUSD")))
+
+
+
+    # ── 57. 6 Dec: each book's figures at the strategy level; the books' own, added up, count each trade once ───────
+    section("57. 6 Dec: each book's boxes and results count its strategies' real trades on every book that lists them "
+            "(strategy_level); each book's own record stays its own, so the page's all-desks boxes, which add up the "
+            "books' own figures, count each real trade once")
+    db = fresh()
+    d57, old57 = M._day(), M._day(CLOCK[0] - 3 * 86400)
+    db.live_delta_trades.docs += [
+        {**row48("TF-01", "closed", 1, 1, 3880.0, CLOCK[0] - 9000, CLOCK[0] - 8000, 1.2, mkt="XAUTUSD"), "day_closed": d57},
+        row48("TF-01", "open", -1, 1, 3890.0, CLOCK[0] - 2000, mkt="XAUTUSD")]                      # +0.40 open now
+    db.live_pgset01_trades.docs += [
+        {**row48("TF-01", "closed", -1, 2, 3895.0, CLOCK[0] - 6000, CLOCK[0] - 5000, -0.4, mkt="XAUTUSD"), "day_closed": d57},
+        {**row48("TNU-02", "closed", 1, 1, 3880.0, CLOCK[0] - 5500, CLOCK[0] - 5200, 0.7, mkt="XAUTUSD"), "day_closed": d57},
+        {**row48("TC-11", "closed", 1, 1, 3870.0, CLOCK[0] - 3 * 86400, CLOCK[0] - 3 * 86400 + 600, 0.3, mkt="XAUTUSD"),
+         "day_closed": old57}]                                                                      # an earlier day
+
+    def lv57(x: dict) -> tuple:
+        t = x.get("totals") or {}
+        return (t.get("trades"), t.get("wins"), round(t.get("pnl_usd") or 0, 4), round(t.get("fees_usd") or 0, 4),
+                x.get("today"))
+
+    g57, s57 = await M.status("gold"), await M.status("premium_gold_set01")
+    gl, sl = g57.get("strategy_level") or {}, s57.get("strategy_level") or {}
+    check("57: the gold desk's figures count its strategies' trades on the Set 01 too: its TF-01 +1.20, and the Set 01's "
+          "TF-01 -0.40 and TC-11 +0.30 (3 closed, 2 won, +1.10, fees 0.15); today +1.20 (its +1.20 closed and +0.40 open, "
+          "the Set 01's -0.40), not TNU-02 (on the Set 01 only); its open TF-01 trade is its own",
+          lv57(gl) == (3, 2, 1.1, 0.15, 1.2) and gl.get("open") == [] and gl.get("books") == ["premium_gold_set01"]
+          and (gl.get("results") or {}).get("trades") == 3 and round((gl.get("results") or {}).get("net_usd") or 0, 4) == 1.1
+          and (gl.get("results") or {}).get("open") == 1, gl)
+    check("57: the Set 01's figures count its strategies' trades on the gold desk too: its own three and the gold desk's "
+          "TF-01 +1.20 (4 closed, 3 won, +1.80, fees 0.20); today +1.90; the gold desk's open TF-01 trade in its open "
+          "list, naming its book (read only there: it is the gold desk's to close)",
+          lv57(sl) == (4, 3, 1.8, 0.2, 1.9) and sl.get("books") == ["gold"]
+          and [(t["acct"], t["book"], t["status"]) for t in sl.get("open") or []] == [("TF-01", "gold", "open")]
+          and all("id" in t and "_id" not in t for t in sl.get("open") or [])
+          and (sl.get("results") or {}).get("trades") == 4 and round((sl.get("results") or {}).get("net_usd") or 0, 4) == 1.8
+          and (sl.get("results") or {}).get("open") == 1, sl)
+    check("57: each book's own record stays its own (the account checks, Close now and the all-desks boxes read it): the "
+          "gold desk 1 closed +1.20, today +1.60, 1 open; the Set 01 3 closed +0.60, today +0.30, none open",
+          (g57["totals"]["live"]["trades"], round(g57["totals"]["live"]["pnl_usd"], 4), g57["today"]["live"],
+           len(g57["open"]), g57["results"]["trades"]) == (1, 1.2, 1.6, 1, 1)
+          and (s57["totals"]["live"]["trades"], round(s57["totals"]["live"]["pnl_usd"], 4), s57["today"]["live"],
+               len(s57["open"]), s57["results"]["trades"]) == (3, 0.6, 0.3, 0, 3),
+          (g57["totals"]["live"], g57["today"], s57["totals"]["live"], s57["today"]))
+    all57 = [await M.status(k) for k in list(M.DESKS)]
+    own57 = (sum(x["totals"]["live"]["trades"] for x in all57), round(sum(x["totals"]["live"]["pnl_usd"] for x in all57), 4),
+             round(sum(x["today"]["live"] for x in all57), 4), sum(len(x["open"]) for x in all57))
+    check("57: every book's own figures added up (the page's all-desks boxes) count each real trade once - 4 closed, "
+          "+1.80, today +1.90, 1 open - while the two sets' strategy-level figures added up would count the shared "
+          "TF-01 and TC-11 trades twice (+2.90)",
+          len(all57) == len(M.DESKS) == 6 and own57 == (4, 1.8, 1.9, 1)
+          and round(gl["totals"]["pnl_usd"] + sl["totals"]["pnl_usd"], 4) == 2.9, own57)
+    c57 = next(x for x in all57 if x["desk"] == "crypto")
+    cl = c57.get("strategy_level") or {}
+    check("57: a book none of whose strategies traded on another book: its strategy-level figures are its own",
+          cl.get("today") == c57["today"]["live"] and cl.get("results") == c57["results"] and cl.get("open") == []
+          and cl.get("books") == [] and cl.get("totals") == {k: c57["totals"]["live"][k]
+                                                               for k in ("trades", "wins", "pnl_usd", "fees_usd")}, cl)
 
 
 if __name__ == "__main__":

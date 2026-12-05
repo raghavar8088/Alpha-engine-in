@@ -158,6 +158,12 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
   open: LiveTrade[]; recent: LiveTrade[]; notes: string[]; desk?: string; title?: string; products?: Record<string, unknown>;
   signals?: Signal[] | null; paper_view?: { at?: number; paper_age_s?: number | null; gold_desk_age_s?: number | null;
     factory_age_s?: number | null } | null; results?: DeskResults | null;
+  // 6 Dec 2026 (the owner: "all set addition should happen at the strategy level"): the book's figures over its
+  // strategies' real trades on EVERY book that lists them, for its own boxes and results; `open` = the other books' open
+  // trades of its strategies (read only here). today, totals, results and open above stay its own record. Absent on an
+  // older server.
+  strategy_level?: { today: number; totals: { trades: number; wins: number; pnl_usd: number; fees_usd: number };
+    results: DeskResults | null; open: LiveTrade[]; books: string[] } | null;
   // the page's money figures (24 Nov 2026): each product's latest price and USD/INR; absent on an older server
   desk_products?: string[]; quotes?: Record<string, { price: number; at: number }>;
   usd_inr?: { rate: number; asof?: string | null; source?: string } | null;
@@ -519,7 +525,10 @@ function scopeStatus(s: LiveStatus, k: ScopeKey): { s: LiveStatus; info: Omit<Sc
   const g = SCOPES[k].group;
   return {
     s: { ...s, picks, open: s.open.filter(mine), recent: s.recent.filter(mine),
-      signals: s.signals ? s.signals.filter(mine) : s.signals, results: null, protection: null },
+      signals: s.signals ? s.signals.filter(mine) : s.signals, results: null, protection: null,
+      // 6 Dec 2026: the other books' open trades of these strategies only; the book's results are on its own tab
+      strategy_level: s.strategy_level ? { ...s.strategy_level, open: s.strategy_level.open.filter(mine), results: null }
+        : s.strategy_level },
     info: { key: k, of: s.picks.length, group: s.picks.filter((p) => inGroup(p, g)).length,
       qualify: s.picks.filter((p) => inGroup(p, g) && qualifies(p)).length,
       recentOf: s.recent.length, signalsOf: s.signals?.length ?? 0,
@@ -1032,7 +1041,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const noDayStop = L.daily_stop_on === false;   // a desk that copies every signal (19 Nov)
   const noCap = L.contract_cap_on === false;
   const live = s.totals.live;
-  const R = s.results;                          // the desk's real-money results (21 Nov); undefined on an older server
+  // 6 Dec 2026 (the owner: "all set addition should happen at the strategy level"): this book's boxes and results count
+  // its strategies' real trades on every book that lists them (the server's strategy_level); its own record (live,
+  // s.today, s.open) still drives its controls and Close now, and the page's all-desks boxes add up every book's own,
+  // so each real trade counts once there. An older server: its own record, as before.
+  const SL = s.strategy_level ?? null;
+  const lvTotals = SL?.totals ?? live;
+  const lvToday = SL ? SL.today : s.today.live;
+  const R = SL ? SL.results : s.results;        // the desk's real-money results (21 Nov); undefined on an older server
   const oneMargin = s.recent.find((t) => t.contracts === 1 && t.plan?.margin_usd)?.plan?.margin_usd;
   const span = spanDays(R?.first_at, now);
   const days = R?.by_day ?? [];
@@ -1040,7 +1056,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const worst = days.reduce<(typeof days)[number] | null>((a, d) => (!a || d.pnl_usd < a.pnl_usd ? d : a), null);
   const dayLeft = L.daily_stop_usd + s.today.live;
   const dayUsed = Math.min(100, Math.max(0, (-s.today.live / (L.daily_stop_usd || 1)) * 100));
-  const openPnl = s.open.reduce((a, t) => a + (t.unrealised_usd ?? 0), 0);
+  // 6 Dec 2026: with the other books' open trades of its strategies (read only here: each is closed from its own book)
+  const openAll = SL?.open.length ? [...s.open, ...SL.open] : s.open;
+  const openPnl = openAll.reduce((a, t) => a + (t.unrealised_usd ?? 0), 0);
   const showShadow = s.mode === "shadow" || s.totals.shadow.trades > 0 || s.totals.shadow.skipped > 0;
   // when each strategy joined this desk (its record's time), to tell a paper trade from before it apart from a missed one
   const joined = useMemo(() => Object.fromEntries(s.picks.map((p) => [`${p.acct}|${p.mkt}`,
@@ -1123,8 +1141,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
     || x.desk.status === "error").length, not: sigN.filter(notCopied).length };
   const sigShown = sigN.filter((x) => sf === "all" ? true : sf === "copied" ? copied(x)
     : sf === "skipped" ? x.desk.status === "skipped" || x.desk.status === "error" : notCopied(x));
-  const oOpts = optsOf(s.open);
-  const openShown = om ? s.open.filter((t) => om(t.acct)) : s.open;
+  const oOpts = optsOf(openAll);
+  const openShown = om ? openAll.filter((t) => om(t.acct)) : openAll;
   const openShownPnl = openShown.reduce((a, t) => a + (t.unrealised_usd ?? 0), 0);
   const dOpts = optsOf(s.recent);
   // 28 Nov 2026: a second book (the Premium 7 tab) shows its strategies' real trades on the desk they came from
@@ -1321,7 +1339,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         {!scope && (
         <div className="ld-tile">
           <span className="ld-k">Today, real money (IST)</span>
-          <span className={`ld-v ${tone(s.today.live)}`}>{usd(s.today.live, true)}</span>
+          <span className={`ld-v ${tone(lvToday)}`}>{usd(lvToday, true)}</span>
           <span className="ld-bar" aria-hidden="true"><span style={{ width: `${dayUsed}%` }} className={dayUsed >= 75 ? "hot" : ""} /></span>
           <span className="ld-s">{noDayStop ? "no daily loss stop: every signal is copied" : dayLeft > 0 ? `${usd(dayLeft)} left before the ${usd(L.daily_stop_usd)} daily stop` : "daily stop reached: no new trade today"}</span>
         </div>
@@ -1335,14 +1353,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         ) : (
         <div className="ld-tile">
           <span className="ld-k">All real trades</span>
-          <span className={`ld-v ${tone(live.pnl_usd)}`}>{usd(live.pnl_usd, true)}</span>
-          <span className="ld-s">{`${live.trades} closed · ${live.trades ? Math.round((100 * live.wins) / live.trades) : 0}% won · fees ${usd(live.fees_usd)}`}</span>
+          <span className={`ld-v ${tone(lvTotals.pnl_usd)}`}>{usd(lvTotals.pnl_usd, true)}</span>
+          <span className="ld-s">{`${lvTotals.trades} closed · ${lvTotals.trades ? Math.round((100 * lvTotals.wins) / lvTotals.trades) : 0}% won · fees ${usd(lvTotals.fees_usd)}`}</span>
         </div>
         )}
         <div className="ld-tile">
           <span className="ld-k">Open now</span>
-          <span className={`ld-v ${s.open.length ? tone(openPnl) : ""}`}>{s.open.length ? usd(openPnl, true) : "0"}</span>
-          <span className="ld-s">{s.open.length ? `${s.open.length} position${s.open.length === 1 ? "" : "s"} open, marked at Delta's price` : "no position open"}</span>
+          <span className={`ld-v ${openAll.length ? tone(openPnl) : ""}`}>{openAll.length ? usd(openPnl, true) : "0"}</span>
+          <span className="ld-s">{openAll.length ? `${openAll.length} position${openAll.length === 1 ? "" : "s"} open, marked at Delta's price${openAll.length > s.open.length ? ` · ${openAll.length - s.open.length} on ${openAll.length - s.open.length === 1 ? "another book" : "other books"}` : ""}` : "no position open"}</span>
         </div>
         {hasPaper && (
           <div className="ld-tile">
@@ -1378,12 +1396,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           </div>
         )}
       </div>
+      {SL && SL.books.length > 0 && !scope ? (
+        <p className="ld-foot">{`These boxes and the results below are at the strategy level: they count this book's strategies' real trades on every book that lists them (the ${SL.books.map(bookLabel).join(", the ")} too), so a strategy in two sets adds the same figures to both. The all-desks boxes at the top of the Delta Exchange Live Trading page count each real trade once.`}</p>
+      ) : null}
 
       {R && R.trades > 0 && (
         <section className="ld-card ld-res" aria-label="Desk results, real money">
           <div className="ld-res-head">
             <b>Desk results, real money</b>
-            <span>{`${R.trades} closed trades since ${dateText(R.first_at)} · return % is net P&L ÷ the most margin the desk held at one time, ${usd(R.peak_margin_usd)} at ${L.leverage}x`}</span>
+            <span>{`${R.trades} closed trades since ${dateText(R.first_at)}${SL?.books.length ? ", its strategies' on every book that lists them" : ""} · return % is net P&L ÷ the most margin ${SL?.books.length ? "they" : "the desk"} held at one time, ${usd(R.peak_margin_usd)} at ${L.leverage}x`}</span>
           </div>
           <dl className="ld-res-grid">
             <div><dt>Trading days</dt><dd>{R.days}</dd><dd className="ld-res-s">{`of ${plural(span, "day")} since ${dateText(R.first_at)}`}</dd></div>
@@ -1402,7 +1423,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           {groupDays && (
             <div className="ld-res-days">
               <DayBlock days={groupDays} capital={R.peak_margin_usd || undefined} money={dollars}
-                note="every strategy of this desk together: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day" />
+                note={SL?.books.length ? "every strategy of this book together, with their real trades on the other books that list them: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day"
+                  : "every strategy of this desk together: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day"} />
               <div className="ld-res-cal">
                 <DayCalendar days={groupDays} capital={R.peak_margin_usd || undefined} money={dollars}
                   basis={`the desk's peak margin (${usd(R.peak_margin_usd)}, its Total return basis)`} />
@@ -1430,7 +1452,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div><dt>Win rate</dt><dd>{`${((100 * sum.wins) / sum.trades).toFixed(1)}%`}</dd><dd className="ld-res-s">{`${sum.wins} of ${sum.trades} won`}</dd></div>
             <div><dt>Profit factor</dt><dd>{sum.lost > 0 ? num(sum.won / sum.lost) : "—"}</dd><dd className="ld-res-s">{sum.lost > 0 ? `won ${usd(sum.won)} · lost ${usd(sum.lost)}` : "no losing trade yet"}</dd></div>
             <div><dt>Best / worst trade</dt><dd>{`${usd(sum.best, true)} / ${usd(sum.worst, true)}`}</dd><dd className="ld-res-s">{`average hold ${holdText(sum.hold)}`}</dd></div>
-            <div><dt>Open now</dt><dd className={s.open.length ? tone(openPnl) : ""}>{s.open.length ? usd(openPnl, true) : "0"}</dd><dd className="ld-res-s">{s.open.length ? `${plural(s.open.length, "trade")}, not in the results yet` : "no trade open"}</dd></div>
+            <div><dt>Open now</dt><dd className={openAll.length ? tone(openPnl) : ""}>{openAll.length ? usd(openPnl, true) : "0"}</dd><dd className="ld-res-s">{openAll.length ? `${plural(openAll.length, "trade")}, not in the results yet` : "no trade open"}</dd></div>
           </dl>
           {groupDays && (
             <div className="ld-res-days">
@@ -1687,8 +1709,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           : scope ? (isSearch(pName) ? `No strategy on this tab matches “${pName.slice(1)}”.` : `${pName} is not one of this tab's strategies.`)
           : isSearch(pName) ? `No strategy on this desk matches “${pName.slice(1)}”.` : `${pName} is no longer one of this desk's strategies.`}</p>}
         <p className="ld-foot">
-          {"A strategy's figures here count its real trades on every book that lists it (6 Dec 2026), so they are "
-            + "the same in every set; this book's own totals are in the boxes at the top. "}Real money only, closed trades, after Delta&apos;s fees. Return % = net P&amp;L ÷ the most margin the strategy held at
+          {SL ? "A strategy's figures here count its real trades on every book that lists it (6 Dec 2026), so they are "
+            + "the same in every set, and this book's boxes at the top count them the same way. " : ""}Real money only, closed trades, after Delta&apos;s fees. Return % = net P&amp;L ÷ the most margin the strategy held at
           one time{oneMargin ? ` (one contract at ${L.leverage}x holds about ${usd(oneMargin)} now)` : ""}; avg % /
           trading day = return % ÷ trading days, the IST days on which one of its real trades closed. No t-stat under {MIN_T} trades,
           and no profit factor before a losing trade.
@@ -1803,14 +1825,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       )}
 
       <h4 className="ld-h ld-h-row">
-        <span>Real positions open ({s.open.length})</span>
-        {s.open.length || oName ? (
+        <span>Real positions open ({openAll.length})</span>
+        {openAll.length || oName ? (
           <span className="ld-filters">
             {(oOpts.length > 1 || oName) && <StratFilter label="Filter the open positions by strategy" value={oName}
               onChange={setOName} opts={oOpts} descOf={descOf} hayOf={hayOf} />}
-            {s.open.length ? (
+            {openAll.length ? (
               <span className={`ld-h-aside ${tone(oName ? openShownPnl : openPnl)}`}>
-                {`${oName ? `${openShown.length} of ${s.open.length} · ` : ""}${usd(oName ? openShownPnl : openPnl, true)} open P&L`}
+                {`${oName ? `${openShown.length} of ${openAll.length} · ` : ""}${usd(oName ? openShownPnl : openPnl, true)} open P&L`}
               </span>
             ) : null}
           </span>
@@ -1818,14 +1840,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       </h4>
       {s.protection ? <ProtectionLine p={s.protection} /> : null}
       {closeMsg && <div className="ld-note ld-pickmsg" role="status">{closeMsg}</div>}
-      {s.open.length && !openShown.length ? (
+      {openAll.length && !openShown.length ? (
         <p className="ld-dim ld-empty">{isSearch(oName) ? `No real position is open now for ${who(oName)}.` : `${oName} has no real position open now.`}</p>
-      ) : s.open.length ? (
+      ) : openAll.length ? (
         <div className="ld-pos-grid">
           {openShown.map((t) => (
-            <div key={t.id} className={`ld-card ld-pos ${t.side > 0 ? "long" : "short"}`}>
+            <div key={`${t.book ?? ""}|${t.id}`} className={`ld-card ld-pos ${t.side > 0 ? "long" : "short"}`}>
               <div className="ld-pos-top">
-                <span><b>{t.acct}</b> <span className="ld-chip">{t.product}</span></span>
+                <span><b>{t.acct}</b> <span className="ld-chip">{t.product}</span>{t.book && t.book !== s.desk
+                  ? <> <span className="ld-chip">{`on the ${bookLabel(t.book)}`}</span></> : null}</span>
                 <span className={`ld-side ${t.side > 0 ? "long" : "short"}`}>{t.side > 0 ? "Long" : "Short"}</span>
               </div>
               <div className={`ld-pos-pnl ${tone(t.unrealised_usd)}`}>{usd(t.unrealised_usd, true)}</div>
@@ -1837,10 +1860,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 <div><dt>Target</dt><dd>{t.legs?.target ?? (t.target ? px(t.target) : "paper exit")}</dd></div>
                 <div><dt>Since</dt><dd>{ist(t.opened_at ?? t.created_at)}</dd></div>
               </dl>
-              <div className="ld-sub">{t.mode === "shadow" ? "shadow · " : ""}{happened(t)}</div>
+              <div className="ld-sub">{t.mode === "shadow" ? "shadow · " : ""}{happened(t)}{t.book && t.book !== s.desk
+                ? ` · this strategy's trade on the ${bookLabel(t.book)}, shown here at the strategy level: close it there` : ""}</div>
               {(() => {
                 // 3 Dec 2026: closed on Delta outside this app - booked closed here with no order
-                const g = notOnDelta.get(t.id);
+                const g = t.book && t.book !== s.desk ? undefined : notOnDelta.get(t.id);
                 if (!g) return null;
                 const o = g.r.outside;
                 const sure = g.x.side_unheld;     // Delta holds none of this side: certainly closed there
@@ -1862,7 +1886,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 );
               })()}
               {canClose && t.mode === "live" && (t.status === "open" || t.status === "closing")
-                && !notOnDelta.get(t.id)?.x.side_unheld ? (
+                && !notOnDelta.get(t.id)?.x.side_unheld && !(t.book && t.book !== s.desk) ? (
                 <button type="button" className="ld-btn ld-btn-warn ld-pos-close"
                   disabled={!!busy || !!pickBusy || !!closeBusy || !!bookBusy || t.status === "closing"}
                   title="Close this trade only, now: its stop and target on Delta Exchange are cancelled and its contracts closed at the market price, with real money. The desk and every strategy's switch stay as they are."
@@ -1886,7 +1910,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             )}
           </h4>
           <p className="ld-foot">
-            {`Their real trades on the ${histLabel}, before and beside this book: read only, and not this book's own (its own trades, results and P&L are above). `}
+            {SL ? `Their real trades on the ${histLabel}, before and beside this book: read only here (each is closed from its own book). Since 6 Dec this book's boxes and results above count them too, at the strategy level. `
+              : `Their real trades on the ${histLabel}, before and beside this book: read only, and not this book's own (its own trades, results and P&L are above). `}
             {HR && HR.trades ? `${plural(HR.trades, "closed trade")}, ${(HR.win_pct ?? 0).toFixed(1)}% won, net ${usd(HR.net_usd, true)}${fxNow ? ` (${inrSigned(HR.net_usd, fxNow)})` : ""}${HR.open ? `, ${HR.open} open now` : ""}.` : "None of them has a closed real trade there yet."}
           </p>
           {histShown.length ? (

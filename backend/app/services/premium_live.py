@@ -5479,6 +5479,29 @@ async def _usd_inr() -> dict | None:
     return {"rate": round(float(_FX["rate"]), 4), "asof": _FX["asof"], "source": "Yahoo INR=X (the Gold Desk's reader)"}
 
 
+def _strategy_level(rows: list, other: list, own_today: float, results: dict | None, books: list) -> dict:
+    """6 Dec 2026 (the owner: "all set addition should happen at the strategy level - a strategy in several sets that made
+    $1 adds $1 once when every set is added up"): a book's real-money figures over its strategies' real trades on EVERY
+    book that lists them - its own real trades and the other books' real trades of its strategies (`other`, read by
+    _history), the way each strategy's row counts them - for the book's own boxes and results on the page. Read only.
+    The book's own today, totals, results and open list stay its own record: the account checks, Close now and the
+    page's all-desks boxes read those, so each real trade counts once there. `open` here = the other books' open trades
+    of its strategies, each naming its book (closed from that book); `results` = _results over both (the caller's)."""
+    day = _day()
+    other = [t for t in other if t.get("mode") == "live"]
+    closed = ([t for t in rows if t.get("mode") == "live" and t.get("status") == "closed"]
+              + [t for t in other if t.get("status") == "closed"])
+    today = (own_today
+             + sum(float(t.get("pnl_usd") or 0.0) for t in other if t.get("status") == "closed" and t.get("day_closed") == day)
+             + sum(float(t.get("unrealised_usd") or 0.0) for t in other if t.get("status") in ("open", "closing")))
+    held = sorted((t for t in other if t.get("status") in HELD), key=lambda t: -float(t.get("created_at") or 0))
+    return {"today": round(today, 4),
+            "totals": {"trades": len(closed), "wins": sum(1 for t in closed if (t.get("pnl_usd") or 0) > 0),
+                       "pnl_usd": round(sum(float(t.get("pnl_usd") or 0) for t in closed), 4),
+                       "fees_usd": round(sum(float(t.get("fees") or 0) for t in closed), 4)},
+            "results": results, "open": [_clean(t) for t in held], "books": list(books)}
+
+
 async def _status_one() -> dict:
     db = _db()
     if db is None:
@@ -5508,11 +5531,12 @@ async def _status_one() -> dict:
     view = await _paper_view(db, st)
     try:
         res = _results(rows, st.get("products") or {}, _now())
-        comb = (_results(rows + other, {**((hist or {}).get("_prods") or {}), **(st.get("products") or {})}, _now())["per"]
-                if other else res["per"])
+        allr = (_results(rows + other, {**((hist or {}).get("_prods") or {}), **(st.get("products") or {})}, _now())
+                if other else res)             # with the other books' trades of its strategies (the strategy level)
+        comb = allr["per"]
     except Exception:                                  # extras for the page: never let them break what it reads
         logger.exception("premium live %s: results not counted", _d().key)
-        res, comb = None, None
+        res, allr, comb = None, None, None
     rank = None
     if view is not None:
         try:
@@ -5537,6 +5561,12 @@ async def _status_one() -> dict:
                      "fees_usd": round(sum(float(t.get("fees") or 0) for t in closed), 4),
                      "skipped": sum(1 for t in rows if t.get("mode") == m and t.get("status") == "skipped"),
                      "errors": sum(1 for t in rows if t.get("mode") == m and t.get("status") == "error")}
+    try:                                               # 6 Dec 2026: the book's figures at the strategy level (read only)
+        level = _strategy_level(rows, other, today["live"], None if allr is None else allr["desk"],
+                                (hist or {}).get("desks") or [])
+    except Exception:                                  # an extra for the page: never let it break what it reads
+        logger.exception("premium live %s: strategy-level figures not counted", _d().key)
+        level = None
     return {
         "configured_db": True, "keys": DR.configured(), "pin_set": _pin_ok(None) is not None, "pin_required": REQUIRE_PIN,
         "mode": st.get("mode"), "since": st.get("since"), "armed_at": st.get("armed_at"),
@@ -5556,6 +5586,8 @@ async def _status_one() -> dict:
         "pick_log": [x for x in (st.get("pick_log") or []) if isinstance(x, dict)][-30:], "rank_method": RANK_METHOD,
         "today": today, "totals": totals, "picked_at": _d().picked_at, "picks": picks,
         "results": None if res is None else res["desk"],
+        # 6 Dec 2026 (the owner): its boxes and results over its strategies' real trades on every book that lists them
+        "strategy_level": level,
         "desk": _d().key, "title": _d().title, "desk_products": _d().products,
         "open": [_clean(t) for t in rows if t.get("status") in ("entering", "open", "closing")],
         "recent": [_clean(t) for t in rows[:150]], "notes": list(_d().notes),
