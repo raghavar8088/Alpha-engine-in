@@ -78,6 +78,10 @@ passes it on. Sections 1-53 run with ONE_TRADE_A_SIGNAL off: each book copied a 
 
 5 Dec 2026, night (section 55): a strategy's View all details list is the same on every book that lists it - its
 real trades on each of them, newest first, each naming its book; the desks' daily boxes stay their own.
+
+6 Dec 2026 (section 56): a strategy's row - its real results, open trades, live counts and daily boxes - counts its
+real trades on every book that lists it, the same in every set; each book's own totals stay its own. Section 48's
+own-record check and section 55's daily-box check follow the rule.
 """
 
 import asyncio
@@ -3304,8 +3308,10 @@ async def main():
           and per["TH-05"] and (per["TH-05"]["trades"], per["TH-05"]["open"]) == (0, 1) and per["PV-04"] is None
           and h["results"]["trades"] == 2 and h["results"]["open"] == 1, {k: v and (v["trades"], v["net_usd"]) for k, v in per.items()})
     check("48: the book's own record stays its own: no trades, no results, nothing open",
-          s7["results"]["trades"] == 0 and not s7["open"] and all(p.get("results") is None for p in s7["picks"])
-          and s7["totals"]["live"]["trades"] == 0, s7.get("results"))
+          s7["results"]["trades"] == 0 and not s7["open"] and s7["totals"]["live"]["trades"] == 0
+          # since 6 Dec each strategy's row counts its real trades on every book that lists it (section 56)
+          and ({p["acct"]: p.get("results") for p in s7["picks"]}.get("DT-05") or {}).get("trades") == 2,
+          s7.get("results"))
     want = await M._expected_net(db)
     check("48: what the account must hold is unchanged: TH-05's open short counted once, on the bitcoin desk",
           want.get("BTCUSD") == -1, want)
@@ -4009,11 +4015,46 @@ async def main():
           (ids55g, ids55s, d55g.get("books")))
     d55n = await M.days("premium_gold_set01", "TNU-02|XAUTUSD")
     d55d = await M.days("gold")
-    check("55: a strategy with no real trade anywhere: an empty list; each desk's daily boxes stay its own record (the gold "
-          "desk's TF-01 day counts its one closed trade, not the Set 01's)",
+    check("55: a strategy with no real trade anywhere: an empty list; since 6 Dec (section 56) a strategy's daily boxes "
+          "count its trades on every book too (TF-01's day holds the gold desk's and the Set 01's)",
           d55n.get("trades") == [] and d55n.get("books") == []
-          and sum(x[1] for x in (d55d.get("days") or {}).get("TF-01|XAUTUSD") or []) == 1,
+          and sum(x[1] for x in (d55d.get("days") or {}).get("TF-01|XAUTUSD") or []) == 2,
           (d55n.get("trades"), (d55d.get("days") or {}).get("TF-01|XAUTUSD")))
+
+
+
+    # ── 56. 6 Dec: a strategy's row the same in every set that lists it ────────────────────────────────────────────
+    section("56. 6 Dec: a strategy's row in the strategies table - its real results, open trades, live counts and daily "
+            "boxes - counts its real trades on every book that lists it, the same in every set; each book's own totals "
+            "stay its own")
+    db = fresh()
+    db.live_delta_trades.docs += [
+        row48("TF-01", "closed", 1, 1, 3880.0, CLOCK[0] - 9000, CLOCK[0] - 8000, 1.2, mkt="XAUTUSD"),
+        row48("TF-01", "open", -1, 1, 3890.0, CLOCK[0] - 2000, mkt="XAUTUSD")]
+    db.live_pgset01_trades.docs += [
+        row48("TF-01", "closed", -1, 2, 3895.0, CLOCK[0] - 6000, CLOCK[0] - 5000, -0.4, mkt="XAUTUSD"),
+        row48("TNU-02", "closed", 1, 1, 3880.0, CLOCK[0] - 5500, CLOCK[0] - 5200, 0.7, mkt="XAUTUSD")]
+    g56, s56 = await M.status("gold"), await M.status("premium_gold_set01")
+    pg56 = next(p for p in g56["picks"] if (p["acct"], p["mkt"]) == ("TF-01", "XAUTUSD"))
+    ps56 = next(p for p in s56["picks"] if (p["acct"], p["mkt"]) == ("TF-01", "XAUTUSD"))
+    check("56: TF-01's row is the same on the gold desk and on the gold Set 01 - its 2 closed real trades (+1.20 on the "
+          "gold desk, -0.40 on the Set 01) and its open one, whichever book holds them: every figure, and its live counts",
+          bool(pg56["results"]) and pg56["results"] == ps56["results"] and pg56["live"] == ps56["live"]
+          and (pg56["results"]["trades"], pg56["results"]["wins"], pg56["results"]["open"]) == (2, 1, 1)
+          and round(pg56["results"]["net_usd"], 4) == 0.8,
+          (pg56["results"], ps56["results"]))
+    tnu56 = next(p for p in s56["picks"] if p["acct"] == "TNU-02")
+    check("56: each book's own totals stay its own - the gold desk 1 closed, the Set 01 2 (its TF-01 and TNU-02) - so the "
+          "page's account totals count each trade once; TNU-02, on the Set 01 only, as before",
+          g56["totals"]["live"]["trades"] == 1 and s56["totals"]["live"]["trades"] == 2
+          and g56["results"]["trades"] == 1 and s56["results"]["trades"] == 2
+          and (tnu56["results"] or {}).get("trades") == 1 and len(g56["open"]) == 1 and not s56["open"],
+          (g56["totals"]["live"], s56["totals"]["live"]))
+    d56g, d56s = await M.days("gold"), await M.days("premium_gold_set01")
+    check("56: TF-01's daily boxes are the same in both books (each IST day a trade of it closed, on either book)",
+          (d56g.get("days") or {}).get("TF-01|XAUTUSD") == (d56s.get("days") or {}).get("TF-01|XAUTUSD")
+          and sum(x[1] for x in (d56g.get("days") or {}).get("TF-01|XAUTUSD") or []) == 2,
+          ((d56g.get("days") or {}).get("TF-01|XAUTUSD"), (d56s.get("days") or {}).get("TF-01|XAUTUSD")))
 
 
 if __name__ == "__main__":

@@ -5486,8 +5486,16 @@ async def _status_one() -> dict:
     st = await _state(db)
     rows = [t async for t in _tc(db).find({})]
     rows.sort(key=lambda t: -(float(t.get("created_at") or 0)))
+    try:
+        hist = await _history(db)
+    except Exception:                                  # an extra for the page: never let it break what it reads
+        logger.exception("premium live %s: history not read", _d().key)
+        hist = None
+    # 6 Dec 2026 (the owner: a strategy's data the same in every set that lists it): its live counts and results
+    # count its real trades on the other desks too; the desk's own totals, open list and rank stay its own
+    other = list((hist or {}).get("_rows") or [])
     per: dict[str, dict] = {}
-    for t in rows:
+    for t in rows + other:
         if t.get("status") not in ("closed", "open", "closing", "entering"):
             continue
         x = per.setdefault(f"{t['mode']}|{t['acct']}|{t['mkt']}", {"trades": 0, "wins": 0, "pnl_usd": 0.0, "open": 0})
@@ -5500,9 +5508,11 @@ async def _status_one() -> dict:
     view = await _paper_view(db, st)
     try:
         res = _results(rows, st.get("products") or {}, _now())
+        comb = (_results(rows + other, {**((hist or {}).get("_prods") or {}), **(st.get("products") or {})}, _now())["per"]
+                if other else res["per"])
     except Exception:                                  # extras for the page: never let them break what it reads
         logger.exception("premium live %s: results not counted", _d().key)
-        res = None
+        res, comb = None, None
     rank = None
     if view is not None:
         try:
@@ -5510,16 +5520,11 @@ async def _status_one() -> dict:
         except Exception:                              # an extra for the page: never let it break what it reads
             logger.exception("premium live %s: rank not computed", _d().key)
     empty = {"trades": 0, "wins": 0, "sum_r": 0.0, "open": [], "last_t": None}
-    try:
-        hist = await _history(db)
-    except Exception:                                  # an extra for the page: never let it break what it reads
-        logger.exception("premium live %s: history not read", _d().key)
-        hist = None
     picks = []
     for p in _d().picks:
         picks.append({**asdict(p), "live": per.get(f"live|{p.acct}|{p.mkt}"), "shadow": per.get(f"shadow|{p.acct}|{p.mkt}"),
                       "paper": None if view is None else view["per"].get(f"{p.acct}|{p.mkt}", empty),
-                      "results": None if res is None else res["per"].get(f"{p.acct}|{p.mkt}"),
+                      "results": None if comb is None else comb.get(f"{p.acct}|{p.mkt}"),
                       "cfg": {**_cfg(st, p), "max": _lots_max(p.product)},
                       "rank": None if rank is None else rank.get(_pkey(p)),
                       "history": None if hist is None else hist["per"].get(f"{p.acct}|{p.mkt}")})
@@ -5604,7 +5609,8 @@ async def _history(db) -> dict | None:
     res = _results(rows, prods, _now())
     rows.sort(key=lambda t: -float(t.get("created_at") or 0))
     return {"desk": one or "others", "title": DESKS[one].title if one else "other books", "desks": got,
-            "per": res["per"], "results": res["desk"], "trades": [_clean(t) for t in rows[:HISTORY_TRADES_N]]}
+            "per": res["per"], "results": res["desk"], "trades": [_clean(t) for t in rows[:HISTORY_TRADES_N]],
+            "_rows": rows, "_prods": prods}         # 6 Dec 2026: for the status's per-strategy figures, never sent
 
 
 async def _protection(db) -> dict | None:
@@ -5671,7 +5677,7 @@ async def days(desk: str = "gold", key: str | None = None) -> dict:
 
     5 Dec 2026 (the owner: a strategy's trade list is the same in every set that has it): with `key`, its real
     trades on EVERY desk that lists it (this one too), newest first, each naming its desk (`book`); `books` the desks
-    they came from. The days (each strategy's daily boxes) stay this desk's own record."""
+    they came from. 6 Dec 2026: each strategy's days count its closed real trades on every desk that lists it too."""
     if desk not in DESKS:
         return {"error": f"unknown desk {desk!r}"}
     with _use(desk):
@@ -5681,6 +5687,16 @@ async def days(desk: str = "gold", key: str | None = None) -> dict:
         now = _now()
         proj = {f: 1 for f in DAYS_FIELDS} | {"mode": 1}
         rows = [t async for t in _tc(db).find({"mode": "live", "status": "closed"}, proj)]
+        # 6 Dec 2026: a strategy's days count its closed real trades on every desk that lists it (the same boxes in every set)
+        keys = set(_d().pick)
+        if keys:
+            accts, mkts = sorted({a for a, _m in keys}), sorted({m for _a, m in keys})
+            for k, d in DESKS.items():
+                if k == desk or not (keys & set(d.pick)):
+                    continue
+                rows += [t async for t in getattr(db, d.trades_coll).find(
+                    {"mode": "live", "status": "closed", "acct": {"$in": accts}, "mkt": {"$in": mkts}}, proj)
+                    if (t.get("acct"), t.get("mkt")) in keys]
         out: dict = {"configured_db": True, "desk": desk, "at": now, "days": _days_of(rows, now)}
         if key:
             acct, _, mkt = str(key).partition("|")

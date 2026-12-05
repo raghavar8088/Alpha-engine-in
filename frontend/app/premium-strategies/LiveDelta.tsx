@@ -1687,7 +1687,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           : scope ? (isSearch(pName) ? `No strategy on this tab matches “${pName.slice(1)}”.` : `${pName} is not one of this tab's strategies.`)
           : isSearch(pName) ? `No strategy on this desk matches “${pName.slice(1)}”.` : `${pName} is no longer one of this desk's strategies.`}</p>}
         <p className="ld-foot">
-          Real money only, closed trades, after Delta&apos;s fees. Return % = net P&amp;L ÷ the most margin the strategy held at
+          {"A strategy's figures here count its real trades on every book that lists it (6 Dec 2026), so they are "
+            + "the same in every set; this book's own totals are in the boxes at the top. "}Real money only, closed trades, after Delta&apos;s fees. Return % = net P&amp;L ÷ the most margin the strategy held at
           one time{oneMargin ? ` (one contract at ${L.leverage}x holds about ${usd(oneMargin)} now)` : ""}; avg % /
           trading day = return % ÷ trading days, the IST days on which one of its real trades closed. No t-stat under {MIN_T} trades,
           and no profit factor before a losing trade.
