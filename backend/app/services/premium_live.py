@@ -327,6 +327,23 @@ related to these existing strategies". So:
 Records at NEW_PICKED_AT_10 (22:30 IST 5 Dec) by the Premium method, re-proven first on 14 of the gold desk's 19
 frozen records of the same strategies; the other five, all of the 28 Nov batch (CP-22, CP-27, CP-24, TS-04, TP-02),
 now count one or two more trades closed before their freeze - trades of the morning of 27 Nov that batch did not have.
+
+5 DEC 2026 (NIGHT, LATER): ONE LOT SIZE PER STRATEGY ON EVERY DESK, AND EVERY DESK'S HISTORY OF ITS STRATEGIES ON THE
+OTHERS. The owner: "I want the same lot size for the strategies; even if the desks are separate the lot should be the
+same: wherever I change the lot, it should change wherever the strategy is listed", "as of now, if a strategy at any
+desk holds the highest changed lot size, keep that in the remaining desks where that strategy is listed", and "the
+trade history will be shared on each desk if the strategy is part of that desk". So:
+- A strategy two or more desks list (the same "acct|mkt", so the same product) has ONE lot size: set_pick writes a
+  change on every such desk (each logs it, `via` the desk it was set on), and a change that raises it on any of them
+  needs the words, as a raise always does. Only the lot size: each desk keeps its own ON/OFF switch (switching it off
+  in one desk is how a signal trades in one desk only), and a trade already open keeps its size.
+- sync_shared_lots, from the first pass after the deploy (cycle), gives every shared strategy the highest lot size any
+  of its desks holds - once for each set of shared strategies (premium_meta live_lots_shared records it), so a new
+  desk or pick is brought in line and a later change is never undone. On 5 Dec: the bitcoin desk and the Premium 7
+  book (DT-05, TH-05, DT-02 and the others both list), the two gold books' six H1 templates, the gold desk and the
+  gold Set 01's nineteen.
+- _history: every desk shows its strategies' real trades on every other desk that lists them, each row with its desk
+  (`book`); "others" when they come from more than one. Read only, apart from the desk's own record, as before.
 """
 
 from __future__ import annotations
@@ -3935,6 +3952,12 @@ async def cycle(desk: str | None = None) -> dict:
             return await _cycle_one()
     out = {}
     db = _db()
+    if db is not None and not _LOTS_SYNCED["done"]:
+        # 5 Dec 2026: once for each set of shared strategies, the highest lot size any of their desks holds
+        try:
+            await sync_shared_lots(db)
+        except Exception:  # noqa: BLE001 - the desks run at the lots they hold; the next pass tries again
+            logger.warning("[premium live] the shared lot sizes could not be synced", exc_info=True)
     hybrid = sorted(p for p in APP_STOP_PRODUCTS if db is not None and any(p in d.products for d in DESKS.values()))
     for sym in hybrid:
         # 28 Nov: a safety stop that filled is booked before any desk acts on the product (its position is gone)
@@ -4668,7 +4691,10 @@ def _as_bool(v) -> bool | None:
     return None
 
 
-async def _set_pick_one(key, contracts=None, on=None, pin: str | None = None, confirm: str | None = None) -> dict:
+async def _set_pick_one(key, contracts=None, on=None, pin: str | None = None, confirm: str | None = None,
+                        lifts: tuple = ()) -> dict:
+    """`lifts`: the other desks listing this strategy whose lot size this change raises (5 Dec 2026: the lot size is
+    the strategy's on every desk that lists it) - their rise needs the words as this desk's own would."""
     db = _db()
     if db is None:
         return {"ok": False, "why": "the paper desk's database is not configured on this server"}
@@ -4693,15 +4719,20 @@ async def _set_pick_one(key, contracts=None, on=None, pin: str | None = None, co
         if b is None:
             return {"ok": False, "why": "on must be true or false"}
         new["on"] = b
-    if new == {"contracts": cur["contracts"], "on": cur["on"]}:
+    same = new == {"contracts": cur["contracts"], "on": cur["on"]}
+    if same and not lifts:
         return {"ok": True, "key": _pkey(p), **new, "changed": False}
-    raises = new["contracts"] > cur["contracts"] or (new["on"] and not cur["on"])
+    raises = bool(lifts) or new["contracts"] > cur["contracts"] or (new["on"] and not cur["on"])
     if raises:                  # more real money at stake: the words, and the PIN when one is required, as going live
         if str(confirm or "").strip().upper() != CONFIRM:
-            return {"ok": False, "why": f"raising a strategy's size or switching it on needs the words {CONFIRM}"}
+            more = (f" (a strategy's lot size is the same on every desk that lists it, and this raises it on "
+                    f"{', '.join(lifts)})") if lifts and new["contracts"] <= cur["contracts"] else ""
+            return {"ok": False, "why": f"raising a strategy's size or switching it on needs the words {CONFIRM}{more}"}
         why = await _check_pin(db, st, pin)
         if why:
             return {"ok": False, "why": why}
+    if same:                    # only another desk's lots rise (5 Dec 2026): nothing to write on this one
+        return {"ok": True, "key": _pkey(p), **new, "changed": False}
     # lowering or switching off only takes risk away: never a PIN, as switching the desk off never needs one
     at = _now()
     entry = {"key": _pkey(p), "at": at, "from": {"contracts": cur["contracts"], "on": cur["on"]}, "to": dict(new)}
@@ -4711,16 +4742,119 @@ async def _set_pick_one(key, contracts=None, on=None, pin: str | None = None, co
     return {"ok": True, "key": _pkey(p), **new, "changed": True}
 
 
+# ── one lot size per strategy on every desk (5 Dec 2026) ─────────────────────────────────────────────────────────────
+# The owner: "I want the same lot size for the strategies; even if the desks are separate, the lot should be the same:
+# wherever I change the lot, it should change wherever the strategy is listed" - and "as of now, if a strategy at any
+# desk holds the highest changed lot size, keep that in the remaining desks where that strategy is listed". So a
+# strategy ("acct|mkt": the same account on the same market, so the same product) that two or more desks list has ONE
+# lot size: set_pick writes it on all of them, and sync_shared_lots gives them all the highest any holds, once for
+# each set of shared strategies (a new desk or pick makes a new set). Only the lot size: every desk keeps its own
+# ON/OFF switch for the strategy (switching one off in one desk is how a signal trades in one desk only), and a trade
+# already open keeps its size.
+LOTS_SYNC_ID = "live_lots_shared"        # premium_meta: the shared lot sizes' last sync (its set of shared strategies)
+_LOTS_SYNCED: dict = {"done": False}     # memory only: this process has synced, or found its set already synced
+
+
+def _shared_lot_keys() -> dict[str, list[str]]:
+    """Every strategy ("acct|mkt") two or more desks list, with those desks in DESKS order."""
+    by: dict[str, list[str]] = {}
+    for k, d in DESKS.items():
+        for p in d.picks:
+            ks = by.setdefault(_pkey(p), [])
+            if k not in ks:
+                ks.append(k)
+    return {key: ks for key, ks in by.items() if len(ks) > 1}
+
+
+async def _write_lot(db, p: Pick, n: int, via: str) -> dict | None:
+    """The shared lot size written on the current desk: its own switch kept, the change in its own log (`via`: the desk
+    it was set on, or "sync"). None when it already holds that size."""
+    st = await _state(db)
+    cur = _cfg(st, p)
+    n = min(max(int(n), 1), _lots_max(p.product))
+    if cur["contracts"] == n:
+        return None
+    at = _now()
+    entry = {"key": _pkey(p), "at": at, "from": {"contracts": cur["contracts"], "on": cur["on"]},
+             "to": {"contracts": n, "on": cur["on"]}, "via": via}
+    log = [x for x in (st.get("pick_log") or []) if isinstance(x, dict)][-(PICK_LOG_N - 1):] + [entry]
+    await _set_state(db, **{f"pick_cfg.{_pkey(p)}": {"contracts": n, "on": cur["on"], "at": at}, "pick_log": log})
+    logger.info("[premium live %s] %s: %d -> %d lots (the strategy's lot size on every desk, via %s)", _d().key,
+                _pkey(p), cur["contracts"], n, via)
+    return {"from": cur["contracts"], "to": n}
+
+
+async def sync_shared_lots(db) -> dict:
+    """Every strategy two or more desks list takes the highest lot size any of them holds - once for each set of shared
+    strategies (recorded in premium_meta LOTS_SYNC_ID), so a later change made on any desk, which set_pick writes on
+    all of them, is never undone. Read and written in the desks' own states; never a switch, never an order."""
+    shared = _shared_lot_keys()
+    sig = hashlib.sha1(json.dumps(sorted(shared.items())).encode()).hexdigest()[:16]
+    meta = await db.premium_meta.find_one({"_id": LOTS_SYNC_ID}) or {}
+    if meta.get("sig") == sig:
+        _LOTS_SYNCED["done"] = True
+        return {"ok": True, "changed": [], "sig": sig}
+    changed = []
+    for key, ks in sorted(shared.items()):
+        ak = tuple(key.split("|", 1))
+        cur = {}
+        for k in ks:
+            with _use(k):
+                cur[k] = _cfg(await _state(db), DESKS[k].pick[ak])["contracts"]
+        hi = max(cur.values())
+        for k in ks:
+            if cur[k] < hi:
+                with _use(k):
+                    ch = await _write_lot(db, DESKS[k].pick[ak], hi, "sync")
+                if ch:
+                    changed.append({"key": key, "desk": k, **ch})
+    await db.premium_meta.update_one({"_id": LOTS_SYNC_ID}, {"$set": {
+        "sig": sig, "at": _now(), "shared": len(shared), "changed": changed[:500]}}, upsert=True)
+    _LOTS_SYNCED["done"] = True
+    if changed:
+        logger.info("[premium live] the shared lot sizes: %d changes over %d strategies listed by two or more desks",
+                    len(changed), len(shared))
+    return {"ok": True, "changed": changed, "sig": sig}
+
+
 async def set_pick(key, contracts=None, on=None, pin: str | None = None, confirm: str | None = None,
                    desk: str = "gold") -> dict:
     """One strategy's own size and switch (23 Nov 2026), set from the page: `contracts` (1..LOTS_MAX of its product;
     used in the desk's contract sizing) and/or `on`. Raising the size or switching a strategy on needs confirm=REAL
     MONEY (and the PIN when one is required); lowering or switching off needs neither. A trade already open keeps its
-    size and is managed to its close."""
+    size and is managed to its close.
+
+    5 Dec 2026: the lot size is the strategy's on every desk that lists it - set here, it is written on each of them
+    too (`also`: those it changed), and a change that raises it on any of them needs the words as a raise here does.
+    The switch stays this desk's own."""
     if desk not in DESKS:
         return {"ok": False, "why": f"unknown desk {desk!r}"}
+    k = str(key or "")
+    ak = tuple(k.split("|", 1))
+    others = [d for d in DESKS if d != desk and ak in DESKS[d].pick]
+    db = _db()
+    lifts: list[str] = []
+    if contracts is not None and others and db is not None:
+        try:
+            n = float(contracts)
+        except (TypeError, ValueError):
+            n = float("nan")
+        if math.isfinite(n):
+            for d in others:
+                with _use(d):
+                    if n > _cfg(await _state(db), DESKS[d].pick[ak])["contracts"]:
+                        lifts.append(DESKS[d].title)
     with _use(desk):
-        return await _set_pick_one(key, contracts, on, pin, confirm)
+        r = await _set_pick_one(key, contracts, on, pin, confirm, tuple(lifts))
+    if not r.get("ok") or contracts is None or not others or db is None:
+        return r
+    also = []
+    for d in others:
+        with _use(d):
+            ch = await _write_lot(db, DESKS[d].pick[ak], r["contracts"], desk)
+        if ch:
+            also.append({"desk": d, "title": DESKS[d].title, **ch})
+    return {**r, "also": also}
 
 
 # -- the read model ------------------------------------------------------------------------------------
@@ -5342,7 +5476,8 @@ async def _status_one() -> dict:
                                                           if k in view},
         "quotes": await _prices(db, _d().products), "usd_inr": await _usd_inr(),   # the page's lot conversions (24 Nov)
         "protection": await _protection(db),
-        "history": None if hist is None else {k: hist[k] for k in ("desk", "title", "results", "trades")},
+        "history": None if hist is None else {k: hist.get(k) for k in ("desk", "title", "desks", "results",
+                                                                     "trades")},
         "books": await _books_safe(db),        # the account vs every desk's trades: the page's caution (1 Dec 2026)
     }
 
@@ -5354,22 +5489,39 @@ async def _history(db) -> dict | None:
     """28 Nov 2026 (the owner's ask, the Premium 7 tab): a second book whose strategies already traded real money on
     another desk (Desk.history_from) shows their record there - each strategy's results, and their real trades there,
     closed and open, newest first. Read only, and apart from this book's own trades, results and P&L, which stay its
-    own; nothing that trades (the account check, the entries) reads it."""
-    src = _d().history_from
-    if not src or src not in DESKS or src == _d().key:
+    own; nothing that trades (the account check, the entries) reads it.
+
+    5 Dec 2026 (the owner: "the trade history will be shared on each desk if the strategy is part of that desk"): EVERY
+    desk shows its strategies' real trades on every OTHER desk that lists them (and on its history_from desk), each row
+    with its desk (`book`). `desk` names the one desk they came from, or "others" ("other books") when several did;
+    `desks` lists them. None when no other desk lists any of its strategies and it names none."""
+    me = _d()
+    keys = {(p.acct, p.mkt) for p in me.picks}
+    srcs = [k for k, d in DESKS.items() if k != me.key and (k == me.history_from or keys & set(d.pick))]
+    if not keys or not srcs:
         return None
-    keys = {(p.acct, p.mkt) for p in _d().picks}
-    sd = DESKS[src]
-    rows = [t async for t in getattr(db, sd.trades_coll).find(
-        {"mode": "live", "acct": {"$in": sorted({a for a, _m in keys})},
-         "status": {"$in": ["closed", "open", "closing", "entering"]}})]
-    rows = [t for t in rows if (t.get("acct"), t.get("mkt")) in keys]
-    with _use(src):
-        prods = (await _state(db)).get("products") or {}
+    accts, mkts = sorted({a for a, _m in keys}), sorted({m for _a, m in keys})
+    rows: list = []
+    got: list[str] = []
+    prods: dict = {}
+    for k in srcs:
+        part = [dict(t, book=k) async for t in getattr(db, DESKS[k].trades_coll).find(
+            {"mode": "live", "acct": {"$in": accts}, "mkt": {"$in": mkts},
+             "status": {"$in": ["closed", "open", "closing", "entering"]}})]
+        part = [t for t in part if (t.get("acct"), t.get("mkt")) in keys]
+        if part:
+            got.append(k)
+            rows += part
+            with _use(k):
+                for sym, spec in ((await _state(db)).get("products") or {}).items():
+                    prods.setdefault(sym, spec)
+    if not got and me.history_from not in srcs:
+        return None
+    one = got[0] if len(got) == 1 else (me.history_from if not got else None)
     res = _results(rows, prods, _now())
     rows.sort(key=lambda t: -float(t.get("created_at") or 0))
-    return {"desk": src, "title": sd.title, "per": res["per"], "results": res["desk"],
-            "trades": [_clean(t) for t in rows[:HISTORY_TRADES_N]]}
+    return {"desk": one or "others", "title": DESKS[one].title if one else "other books", "desks": got,
+            "per": res["per"], "results": res["desk"], "trades": [_clean(t) for t in rows[:HISTORY_TRADES_N]]}
 
 
 async def _protection(db) -> dict | None:

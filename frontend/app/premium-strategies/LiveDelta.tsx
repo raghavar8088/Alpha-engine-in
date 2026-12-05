@@ -132,7 +132,7 @@ export type LiveTrade = { id: string; acct: string; mkt: string; product: string
   // stop_id: the stop rests on Delta; stop_app: this server watches it (28 Nov 2026, gold); target_app: likewise (25 Nov)
   legs?: { stop?: string; stop_limit?: string; target?: string; stop_id?: string | null; stop_app?: string | null;
     target_app?: string | null };
-  paper_entry_t?: number | null; entry_fee?: number };
+  paper_entry_t?: number | null; entry_fee?: number; book?: string };
 type Totals = { trades: number; wins: number; pnl_usd: number; fees_usd: number; skipped: number; errors: number };
 export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boolean; pin_required?: boolean; mode: "off" | "shadow" | "live"; since?: number;
   armed_at?: number; switched_off?: string | null; last_error?: string | null; last_error_at?: number; errors_in_row?: number;
@@ -164,7 +164,7 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
   // how a gold desk's stops and targets are watched (28 Nov 2026); absent on an older server, null on the bitcoin desk
   protection?: Protection | null;
   // a second book's strategies' real trades on the desk they came from (28 Nov 2026: the Premium 7 tab), read only
-  history?: { desk: string; title: string; results: DeskResults | null; trades: LiveTrade[] } | null;
+  history?: { desk: string; title: string; desks?: string[]; results: DeskResults | null; trades: LiveTrade[] } | null;
   // the Delta account against every desk's open trades (1 Dec 2026; the lists and controls from 3 Dec)
   books?: AccountBooks | null };
 /** One open trade on a product whose account and trades differ (3 Dec 2026): `bookable` = the server may book it closed
@@ -208,6 +208,12 @@ export type Protection = { slots: number;
     safety: { side: string; size: number; level: number; at?: number } | null;
     safety_fired?: { at: number; price: number; trades: number } | null }>;
   watcher?: { checked_s_ago: number | null; closed: number; errors: number; last_error: string | null } };
+
+// the desks by name (5 Dec 2026): a book's history rows say which book a trade was on, a lot change where else it applied
+const BOOK_LABEL: Record<string, string> = { gold: "Gold desk", crypto: "Bitcoin desk", premium_gold: "Premium Gold Strategies",
+  premium_btc: "Premium 7 Strategies", premium_set01: "Premium Strategies Set 01 (bitcoin)",
+  premium_gold_set01: "Premium Strategies Set 01 (gold)" };
+export const bookLabel = (k?: string | null) => (k ? BOOK_LABEL[k] ?? k : "—");
 
 export const usd = (v: number | null | undefined, signed = false) => {
   if (v === null || v === undefined || Number.isNaN(v)) return "—";
@@ -1122,6 +1128,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   // 28 Nov 2026: a second book (the Premium 7 tab) shows its strategies' real trades on the desk they came from
   const hist = s.history ?? null;
   const histLabel = hist ? (hist.desk === "crypto" ? "bitcoin desk" : hist.desk === "gold" ? "gold desk" : hist.title) : "";
+  const multiBook = (hist?.desks?.length ?? 0) > 1;     // 5 Dec 2026: from more than one other book - each row names its book
   const hOpts = hist ? optsOf(hist.trades) : [];
   const hm = matcher(hName, hayOf);
   const histShown = hist ? (hm ? hist.trades.filter((t) => hm(t.acct)) : hist.trades) : [];
@@ -1880,7 +1887,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div className="ld-card ld-scroll ld-log">
               <table className="ld-table ld-hist">
                 <thead>
-                  <tr><th className="l">Opened (IST)</th><th className="l">Strategy</th><th>Side</th><th className="l">How it ended</th>
+                  <tr><th className="l">Opened (IST)</th><th className="l">Strategy</th>{multiBook && <th className="l">Book</th>}<th>Side</th><th className="l">How it ended</th>
                     <th>Contracts</th><th>In → out</th><th>Fees</th><th>P&amp;L</th><th className="l">Closed (IST)</th></tr>
                 </thead>
                 <tbody>
@@ -1890,6 +1897,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                       <tr key={t.id}>
                         <td className="l">{ist(t.opened_at ?? t.created_at)}</td>
                         <td className="l"><b>{t.acct}</b> <span className="ld-chip">{t.product}</span></td>
+                        {multiBook && <td className="l">{bookLabel(t.book)}</td>}
                         <td><span className={`ld-side ${t.side > 0 ? "long" : "short"}`}>{t.side > 0 ? "Long" : "Short"}</span></td>
                         <td className="l ld-why"><span className={`ld-badge ${st.cls}`}>{st.label}</span>{t.status === "closed" && t.close_reason ? <div className="ld-sub">{t.close_reason}</div> : null}</td>
                         <td>{t.contracts ?? "—"}</td>
@@ -2486,7 +2494,8 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
       if (r?.ok) {
         setPickMsg(ch.on === false ? `${ch.acct} is OFF: no new real trade (one already open still closes as usual).`
           : ch.on === true ? `${ch.acct} is ON: real orders on Delta again (a paper trade of it still open is copied at the next check).`
-          : `${ch.acct}: ${ch.contracts} contract${ch.contracts === 1 ? "" : "s"} a trade from its next signal.`);
+          : `${ch.acct}: ${ch.contracts} contract${ch.contracts === 1 ? "" : "s"} a trade from its next signal.`
+            + (r.also?.length ? ` The same now on ${r.also.map((a: { desk: string }) => bookLabel(a.desk)).join(", ")}, which list it too.` : ""));
         setAsk(null);
         setPendingPick(null);
         if (usePin) { if (remember) { keepPin(usePin); setSaved(true); } else forget(); }
@@ -2519,7 +2528,8 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
           + (mm ? `That is about ${dol(mm.value)} of ${mm.what} a trade${inrIn(mm.value, mm.fx)}, holding about `
             + `${dol(mm.margin)}${inrIn(mm.margin, mm.fx)} of margin. ` : "")
           + `Each new signal then risks ${n} times what one contract `
-          + `loses at its stop${!mm && perMargin ? `, and holds about ${usd(perMargin * n)} of margin` : ""}. A trade already open keeps its size.`;
+          + `loses at its stop${!mm && perMargin ? `, and holds about ${usd(perMargin * n)} of margin` : ""}. A trade already open keeps its size. "
+          + "It is the strategy's lot size on every book that lists it: it changes there too.`;
       if (!window.confirm(text)) return;
     }
     // lowering or OFF only takes risk away: never a PIN (as switching the desk off); none at all when the owner chose so (15 Nov)

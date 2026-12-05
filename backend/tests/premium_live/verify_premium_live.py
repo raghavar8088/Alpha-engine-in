@@ -66,6 +66,11 @@ the gold desk's); it starts OFF; its page shows the gold desk's real trades of t
 its own results stay its own; switched on, a shared signal opens a copy in each book (TNU-02's only here), each
 with the gold desk's stop and target handling; its own order ids; the account summed over every gold book; the
 paper desk told TNU-02 (165 books); its switches its own.
+
+5 Dec 2026, night, later (section 53): one lot size per strategy on every desk that lists it - the first pass gives
+each shared strategy the highest any desk holds, once for a set of shared strategies; set on one desk, set on
+all, a raise anywhere needing the words; each desk's switch its own - and every desk's history of its strategies'
+real trades on the other desks, each row naming its book. Sections 40 and 48 follow the rule from 5 Dec.
 """
 
 import asyncio
@@ -394,6 +399,7 @@ def fresh(mode="live", btc=69000.0, gold=3885.0, follow=True):
     M._CONVERTED.clear()
     M._LIVEQ.clear()                        # the watcher's quotes and memory (28 Nov): never across scenarios
     M._GAP_SEEN.clear()
+    M._LOTS_SYNCED["done"] = False          # the shared lot sizes' first pass (5 Dec): never across scenarios
     M._WATCH_ROWS.update(at=0.0, rows=[])
     M._WATCH.update(at=0.0, closed=0, errors=0, last_error=None, rest_at=0.0, stream={})
     M.D = FakeDelta()
@@ -2355,9 +2361,11 @@ async def main():
           and not db.live_pgold_trades.docs and st_of(db, "premium_gold").get("mode") in (None, "off")
           and M.D.pos[GOLD]["size"] == 1, (gtrade(rib), db.live_pgold_trades.docs))
     r = await M.set_pick("H1-RIB|XAUTUSD", contracts=10, confirm="REAL MONEY", desk="premium_gold")
-    check("its own lots: 10 on the new book's EMA Ribbon; the gold desk's EMA Ribbon still 1",
+    check("the lot size is the strategy's on every book (the owner, 5 Dec 2026): 10 on the new book's EMA Ribbon, "
+          "and the gold desk's EMA Ribbon 10 too, its switch its own; the gold desk's trade already open keeps its 1",
           r["ok"] and st_of(db, "premium_gold")["pick_cfg"]["H1-RIB|XAUTUSD"]["contracts"] == 10
-          and "H1-RIB|XAUTUSD" not in (st_of(db, "gold").get("pick_cfg") or {}), r)
+          and st_of(db, "gold")["pick_cfg"]["H1-RIB|XAUTUSD"]["contracts"] == 10
+          and [a["desk"] for a in r.get("also") or []] == ["gold"] and gtrade(rib)["contracts"] == 1, r)
     n0 = len(M.D.calls)
     r = await M.set_mode("live", PIN, "REAL MONEY", desk="premium_gold")
     lev = [c for c in M.D.calls[n0:] if c[1].endswith("/orders/leverage")]
@@ -2398,12 +2406,14 @@ async def main():
     rib2 = h1p("x2", "ema_ribbon", "SELL", 3900.0, 3915.0, 3870.0)
     M._h1_state_coll().docs[0]["last_run_at"] = un(CLOCK[0])
     await cyc(db)
-    check("a short: -1 on the gold desk and -10 on the new book, -11 on the account",
-          gtrade(rib2)["status"] == ptrade(rib2)["status"] == "open" and M.D.pos[GOLD]["size"] == -11,
+    check("a short: -10 on the gold desk (its EMA Ribbon at the shared 10 lots since 5 Dec) and -10 on the new book, "
+          "-20 on the account",
+          gtrade(rib2)["status"] == ptrade(rib2)["status"] == "open" and gtrade(rib2)["contracts"] == 10
+          and M.D.pos[GOLD]["size"] == -20,
           (gtrade(rib2) and gtrade(rib2).get("status"), ptrade(rib2) and ptrade(rib2).get("reason")))
     r = await M.flatten(PIN, desk="premium_gold")
     check("flattening the new book closes only its 10 and switches only it off: the gold desk's trade stays open and live",
-          r["ok"] and ptrade(rib2)["status"] == "closed" and gtrade(rib2)["status"] == "open" and M.D.pos[GOLD]["size"] == -1
+          r["ok"] and ptrade(rib2)["status"] == "closed" and gtrade(rib2)["status"] == "open" and M.D.pos[GOLD]["size"] == -10
           and st_of(db, "premium_gold")["mode"] == "off" and st_of(db, "gold")["mode"] == "live", (r, M.D.pos.get(GOLD)))
     # one book's lost order answer never switches the other off; an unexplained position still does
     db.live_pgold_trades.docs.append({"_id": "H1|lost", "acct": "H1-PIV", "mkt": "XAUTUSD", "product": "XAUTUSD",
@@ -3291,7 +3301,9 @@ async def main():
     check("48: what the account must hold is unchanged: TH-05's open short counted once, on the bitcoin desk",
           want.get("BTCUSD") == -1, want)
     c48, g48 = await M.status("crypto"), await M.status("premium_gold")
-    check("48: only a book with a desk to draw from shows a history: the bitcoin desk and the Premium Gold book do not",
+    check("48: a desk shows a history only once another desk holds real trades of its strategies (every desk since 5 "
+          "Dec): the Premium 7 book holds none here, nor the gold desk of the H1 templates, so the bitcoin desk and "
+          "the Premium Gold book show none",
           c48.get("history") is None and g48.get("history") is None and M.DESKS["premium_btc"].history_from == "crypto",
           (c48.get("history"), g48.get("history")))
 
@@ -3799,6 +3811,110 @@ async def main():
     check("52: a strategy switched off here is off here only (the gold desk's TF-01 stays on)",
           off52.get("ok") and next(p for p in s52c["picks"] if p["acct"] == "TF-01")["cfg"]["on"] is False
           and next(p for p in g52["picks"] if (p["acct"], p["mkt"]) == ("TF-01", "XAUTUSD"))["cfg"]["on"], off52)
+
+
+
+    # ── 53. 5 Dec (night): one lot size per strategy; every desk's history of its strategies on the others ──────────
+    section("53. 5 Dec (night): a strategy's lot size is the same on every desk that lists it - set on one, set on all, "
+            "the highest held when they first differ, each desk's switch its own; every desk shows its strategies' real "
+            "trades on the other desks")
+    M.APP_TARGET_PRODUCTS, M.APP_STOP_PRODUCTS = PROD_APP_TARGET, PROD_APP_STOP
+    db = fresh()
+    for coll in (db.live_delta_state, db.live_crypto_state):
+        coll.docs[0].pop("sizing", None)                     # contract sizing, as both desks trade now
+    sh53 = M._shared_lot_keys()
+    check("53: the strategies two or more desks list: the bitcoin desk's and the Premium 7 book's, the six H1 templates "
+          "of both gold books, the gold desk's and the gold Set 01's nineteen; the bitcoin Set 01's four and TNU-02 on "
+          "one desk only",
+          sh53.get("DT-05|BTCUSD") == ["crypto", "premium_btc"] and sh53.get("H1-RIB|XAUTUSD") == ["gold", "premium_gold"]
+          and sh53.get("TF-01|XAUTUSD") == ["gold", "premium_gold_set01"] and "TD-11|BTCUSD" not in sh53
+          and "TNU-02|XAUTUSD" not in sh53 and sum(1 for ks in sh53.values() if "premium_gold_set01" in ks) == 19,
+          {k: v for k, v in list(sh53.items())[:6]})
+
+    def cfg53(desk, key):
+        return (st_of(db, desk).get("pick_cfg") or {}).get(key) or {}
+    # before the first pass: lots out of step, as each desk held its own until 5 Dec
+    db.live_crypto_state.docs[0]["pick_cfg"] = {"DT-05|BTCUSD": {"contracts": 7, "on": True}}
+    db.live_pbtc_state.docs.append({"_id": "state", "mode": "off", "since": CLOCK[0], "errors_in_row": 0, "pin_fails": [],
+                                    "products": {}, "pick_cfg": {"DT-05|BTCUSD": {"contracts": 2, "on": False},
+                                                                 "TH-05|BTCUSD": {"contracts": 4, "on": True}}})
+    db.live_pgold_state.docs.append({"_id": "state", "mode": "off", "since": CLOCK[0], "errors_in_row": 0,
+                                     "pin_fails": [], "products": {},
+                                     "pick_cfg": {"H1-RIB|XAUTUSD": {"contracts": 3, "on": True}}})
+    M._LOTS_SYNCED["done"] = False
+    await cyc(db)
+    meta53 = next((x for x in db.premium_meta.docs if x["_id"] == M.LOTS_SYNC_ID), None)
+    check("53: the first pass gives every shared strategy the highest lots any of its desks holds - DT-05 7 on the "
+          "Premium 7 book too (its switch kept OFF), TH-05 4 on the bitcoin desk too, the EMA Ribbon 3 on the gold desk "
+          "too - each change in that desk's own log; the pass recorded",
+          cfg53("premium_btc", "DT-05|BTCUSD").get("contracts") == 7 and cfg53("premium_btc", "DT-05|BTCUSD").get("on") is False
+          and cfg53("crypto", "DT-05|BTCUSD").get("contracts") == 7 and cfg53("crypto", "TH-05|BTCUSD").get("contracts") == 4
+          and cfg53("gold", "H1-RIB|XAUTUSD").get("contracts") == 3
+          and any(x.get("via") == "sync" and x["key"] == "DT-05|BTCUSD" for x in st_of(db, "premium_btc").get("pick_log") or [])
+          and meta53 is not None and bool(meta53.get("sig")) and len(meta53.get("changed") or []) == 3,
+          (meta53 and meta53.get("changed"), cfg53("premium_btc", "DT-05|BTCUSD"), cfg53("crypto", "TH-05|BTCUSD")))
+    db.live_pbtc_state.docs[0]["pick_cfg"]["DT-05|BTCUSD"]["contracts"] = 1       # out of step again, not via the page
+    M._LOTS_SYNCED["done"] = False                                                # as after a restart
+    await cyc(db)
+    check("53: after a restart with the same desks and strategies nothing is synced again (a change made since stays)",
+          cfg53("premium_btc", "DT-05|BTCUSD")["contracts"] == 1, cfg53("premium_btc", "DT-05|BTCUSD"))
+    db.live_pbtc_state.docs[0]["pick_cfg"]["DT-05|BTCUSD"]["contracts"] = 7
+    r53 = await M.set_pick("TF-01|XAUTUSD", contracts=10, confirm="REAL MONEY", desk="gold")
+    check("53: set on one desk, set on all: TF-01 at 10 lots on the gold desk is 10 on the gold Set 01 too, its switch "
+          "there untouched, logged there as set on the gold desk",
+          r53["ok"] and r53["contracts"] == 10 and [a["desk"] for a in r53.get("also") or []] == ["premium_gold_set01"]
+          and cfg53("gold", "TF-01|XAUTUSD")["contracts"] == cfg53("premium_gold_set01", "TF-01|XAUTUSD")["contracts"] == 10
+          and cfg53("premium_gold_set01", "TF-01|XAUTUSD").get("on") is True
+          and (st_of(db, "premium_gold_set01").get("pick_log") or [{}])[-1].get("via") == "gold", r53)
+    r53b = await M.set_pick("TF-01|XAUTUSD", contracts=4, desk="premium_gold_set01")
+    check("53: lowered on the gold Set 01 with no confirmation: lowered on the gold desk too",
+          r53b["ok"] and [a["desk"] for a in r53b.get("also") or []] == ["gold"]
+          and cfg53("gold", "TF-01|XAUTUSD")["contracts"] == cfg53("premium_gold_set01", "TF-01|XAUTUSD")["contracts"] == 4,
+          r53b)
+    r53c = await M.set_pick("TF-01|XAUTUSD", contracts=6, desk="premium_gold_set01")
+    r53d = await M.set_pick("TF-01|XAUTUSD", contracts=6, confirm="REAL MONEY", desk="premium_gold_set01")
+    check("53: raised: refused without the words REAL MONEY (neither desk changed), then on both with them",
+          not r53c["ok"] and "REAL MONEY" in r53c["why"] and r53d["ok"]
+          and cfg53("gold", "TF-01|XAUTUSD")["contracts"] == cfg53("premium_gold_set01", "TF-01|XAUTUSD")["contracts"] == 6,
+          (r53c, r53d))
+    db.live_delta_state.docs[0]["pick_cfg"]["TF-01|XAUTUSD"]["contracts"] = 2     # out of step, not through the page
+    r53e = await M.set_pick("TF-01|XAUTUSD", contracts=5, desk="premium_gold_set01")
+    gold_after_refusal = cfg53("gold", "TF-01|XAUTUSD")["contracts"]
+    r53f = await M.set_pick("TF-01|XAUTUSD", contracts=5, confirm="REAL MONEY", desk="premium_gold_set01")
+    check("53: a change that would raise another desk's lots needs the words too (here the gold desk's 2 to 5, though "
+          "this desk's 6 only falls); with them both hold 5",
+          not r53e["ok"] and "REAL MONEY" in r53e["why"] and M.DESKS["gold"].title in r53e["why"] and gold_after_refusal == 2
+          and r53f["ok"]
+          and cfg53("gold", "TF-01|XAUTUSD")["contracts"] == cfg53("premium_gold_set01", "TF-01|XAUTUSD")["contracts"] == 5,
+          (r53e, r53f))
+    off53 = await M.set_pick("TF-01|XAUTUSD", on=False, desk="premium_gold_set01")
+    check("53: a switch stays each desk's own: TF-01 OFF on the gold Set 01, still ON on the gold desk",
+          off53["ok"] and cfg53("premium_gold_set01", "TF-01|XAUTUSD")["on"] is False
+          and cfg53("gold", "TF-01|XAUTUSD").get("on") is True and not off53.get("also"), off53)
+    db.live_pbtc_trades.docs += [row48("DT-05", "closed", 1, 7, 60000.0, CLOCK[0] - 9000, CLOCK[0] - 8000, 3.5)]
+    c53 = await M.status("crypto")
+    hc53 = c53.get("history") or {}
+    check("53: the bitcoin desk shows its strategies' real trades on the other desks: DT-05's on the Premium 7 book, the "
+          "row naming its book, read only - its own record untouched",
+          hc53.get("desk") == "premium_btc" and hc53.get("desks") == ["premium_btc"]
+          and [(t["acct"], t["book"]) for t in hc53.get("trades") or []] == [("DT-05", "premium_btc")]
+          and (next(p for p in c53["picks"] if p["acct"] == "DT-05").get("history") or {}).get("trades") == 1
+          and c53["totals"]["live"]["trades"] == 0, hc53)
+    db.live_pgold_trades.docs += [row48("H1-RIB", "closed", 1, 3, 3880.0, CLOCK[0] - 7000, CLOCK[0] - 6000, 0.9,
+                                        mkt="XAUTUSD")]
+    db.live_pgset01_trades.docs += [row48("TF-01", "open", -1, 5, 3890.0, CLOCK[0] - 3000, mkt="XAUTUSD")]
+    g53 = await M.status("gold")
+    hg53 = g53.get("history") or {}
+    s53 = await M.status("premium_set01")
+    check("53: the gold desk shows its strategies' trades on both other gold books - the gold Set 01's TF-01 and the "
+          "Premium Gold book's EMA Ribbon, newest first, each row naming its book ('other books'); the bitcoin Set 01, "
+          "whose four no other desk lists, shows none",
+          hg53.get("desk") == "others" and hg53.get("title") == "other books"
+          and sorted(hg53.get("desks") or []) == ["premium_gold", "premium_gold_set01"]
+          and [(t["acct"], t["book"]) for t in hg53.get("trades") or []] == [("TF-01", "premium_gold_set01"),
+                                                                             ("H1-RIB", "premium_gold")]
+          and s53.get("history") is None,
+          ([(t["acct"], t.get("book")) for t in hg53.get("trades") or []], hg53.get("desks"), s53.get("history")))
 
 
 if __name__ == "__main__":

@@ -768,6 +768,11 @@ export default function DeltaLiveTradingPage() {
             + "strategy off in one book to trade it in the other only. TNU-02 is on no other book. It starts OFF."}
         </p>
         <p>
+          {"Since 5 Dec a strategy has one lot size on every book that lists it: change it on one, it changes on "
+            + "all of them (each book keeps its own ON/OFF switch). Each book's trade history also shows its "
+            + "strategies' real trades on the other books, each row naming its book."}
+        </p>
+        <p>
           {"Open now and Delta's Positions page: Delta adds up each coin's trades into one position, at one average "
             + "entry. When one strategy buys while others are short (or the other way round), Delta books that part as "
             + "realized at once and shows only the rest as unrealized; the app keeps each strategy's trade open at its "
