@@ -23,6 +23,7 @@ import {
 } from "../lib/api";
 import { Th, Select, SearchBox, FilterBar, cmp, SortState } from "./TableControls";
 import { RankNote, RankTd, useStrategyRanks } from "./StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
 
 type SortKey = "rank" | "name" | "family" | "tf" | "trades" | "win" | "pf" | "expectancy"
   | "dd" | "tstat" | "costs" | "net" | "verdict";
@@ -56,6 +57,8 @@ export default function CommodityScripts() {
   // Opens in Rank order: the multi-factor rank of each strategy on THIS contract.
   const [sort, setSort] = useState<SortState<SortKey>>({ key: "rank", dir: 1 });
   const ranks = useStrategyRanks(symbol ? "commodity" : null, { symbol });
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays(symbol ? "commodity" : null, { symbol });
 
   useEffect(() => {
     fetchCommodityScripts()
@@ -182,6 +185,7 @@ export default function CommodityScripts() {
           <Select label="Timeframe" value={tf} onChange={setTf}
             options={[["any", "any"], ...timeframes.map((t) => [t, t] as [string, string])]} />
         </FilterBar>
+        <DayFilterBar sd={sd} ids={rows.map((r) => r.strategy_id)} />
 
         {busy && !board ? (
           <div className="sk">{Array.from({ length: 8 }).map((_, i) =>
@@ -206,14 +210,16 @@ export default function CommodityScripts() {
                 <Th k="tstat" sort={sort} setSort={setSort} numeric>t-stat</Th>
                 <Th k="costs" sort={sort} setSort={setSort} numeric>Costs</Th>
                 <Th k="net" sort={sort} setSort={setSort} numeric>Net P&amp;L</Th>
+                <DayHeads sd={sd} />
                 <Th k="verdict" sort={sort} setSort={setSort} align="l" numeric>Verdict</Th>
               </tr></thead>
               <tbody>
-                {rows.map((r) => (
+                {rows.filter((r) => sd.pass(r.strategy_id)).map((r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td className="l nm">{r.name}
-                      {r.open_positions > 0 && <span className="op">{r.open_positions} open</span>}</td>
+                      {r.open_positions > 0 && <span className="op">{r.open_positions} open</span>}
+                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name} market={r.symbol} /></td>
                     <td className="l dim">{r.family_label}</td>
                     <td className="dim">{r.timeframe}</td>
                     <td>{r.trades}</td>
@@ -224,6 +230,7 @@ export default function CommodityScripts() {
                     <td className="dim">{r.t_stat === null ? "—" : num(r.t_stat)}</td>
                     <td className="dim">{inr(r.total_costs)}</td>
                     <td className={r.net_pnl >= 0 ? "gain" : "loss"}><b>{signed(r.net_pnl)}</b></td>
+                    <DayTds sd={sd} id={r.strategy_id} />
                     <td className="l">
                       <span className={`vd ${r.verdict.toLowerCase()}`}
                         title={r.verdict_reasons?.join("  ")}>{r.verdict}</span>

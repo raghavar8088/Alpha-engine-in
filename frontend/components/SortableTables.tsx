@@ -53,20 +53,29 @@ function compare(a: number | string | null, b: number | string | null, dir: 1 | 
   return String(a).localeCompare(String(b)) * dir;
 }
 
-type State = { index: number; dir: 1 | -1 };
+// The sorted column is remembered by its header CELL, not its position: a column that appears once its data loads
+// (the Rank, a leaderboard's Daily performance) shifts the positions of the ones after it (6 Dec 2026).
+type State = { th: HTMLTableCellElement; dir: 1 | -1 };
 const active = new WeakMap<HTMLTableElement, State>();
 const wired = new WeakSet<HTMLTableElement>();
+
+function columnOf(table: HTMLTableElement, th: HTMLTableCellElement): number {
+  const head = table.tHead?.rows[0];
+  return head ? Array.from(head.cells).indexOf(th) : -1;
+}
 
 function applySort(table: HTMLTableElement) {
   const st = active.get(table);
   const tbody = table.tBodies[0];
   if (!st || !tbody) return;
+  const index = columnOf(table, st.th);
+  if (index < 0) return;
   const rows = Array.from(tbody.rows);
   if (rows.length < 2) return;
 
   const keyed = rows.map((row) => ({
     row,
-    key: parseCell(row.cells[st.index]?.textContent ?? ""),
+    key: parseCell(row.cells[index]?.textContent ?? ""),
   }));
   // Stable: equal keys keep the order the page produced them in.
   keyed.sort((x, y) => compare(x.key, y.key, st.dir));
@@ -79,10 +88,10 @@ function paintHeaders(table: HTMLTableElement) {
   const st = active.get(table);
   const head = table.tHead?.rows[0];
   if (!head) return;
-  Array.from(head.cells).forEach((th, i) => {
+  Array.from(head.cells).forEach((th) => {
     const mark = th.querySelector<HTMLElement>("[data-sort-mark]");
     if (!mark) return;
-    if (st && st.index === i) {
+    if (st && st.th === th) {
       mark.textContent = st.dir === 1 ? "▲" : "▼";
       mark.style.opacity = "1";
     } else {
@@ -92,34 +101,42 @@ function paintHeaders(table: HTMLTableElement) {
   });
 }
 
+function wireHeader(table: HTMLTableElement, th: HTMLTableCellElement) {
+  if (th.querySelector("[data-sort-mark]")) return;
+  th.style.cursor = "pointer";
+  th.style.userSelect = "none";
+  th.title = "Sort by this column";
+  const mark = document.createElement("span");
+  mark.setAttribute("data-sort-mark", "");
+  mark.textContent = "▲▼";
+  mark.style.cssText = "margin-left:5px;font-size:8.5px;letter-spacing:-1px;opacity:.28;";
+  th.appendChild(mark);
+
+  th.addEventListener("click", () => {
+    const cur = active.get(table);
+    // Same column toggles direction; a new column starts ascending.
+    const next: State = cur && cur.th === th ? { th, dir: cur.dir === 1 ? -1 : 1 } : { th, dir: 1 };
+    active.set(table, next);
+    applySort(table);
+    paintHeaders(table);
+  });
+}
+
 function wire(table: HTMLTableElement) {
-  if (wired.has(table)) return;
   const head = table.tHead?.rows[0];
+  if (wired.has(table)) {
+    // a header cell that appeared after the table was wired (a column shown once its data loads) gets its mark too -
+    // unless the table opted out (a hidden [data-sort-mark] in its header cells: it sorts itself)
+    if (head && !head.querySelector("[data-sort-mark][hidden]")) {
+      Array.from(head.cells).forEach((th) => wireHeader(table, th));
+    }
+    return;
+  }
   const tbody = table.tBodies[0];
   if (!head || !tbody || tbody.rows.length === 0) return;   // wait for real content
   wired.add(table);
 
-  Array.from(head.cells).forEach((th, i) => {
-    if (th.querySelector("[data-sort-mark]")) return;
-    th.style.cursor = "pointer";
-    th.style.userSelect = "none";
-    th.title = "Sort by this column";
-    const mark = document.createElement("span");
-    mark.setAttribute("data-sort-mark", "");
-    mark.textContent = "▲▼";
-    mark.style.cssText = "margin-left:5px;font-size:8.5px;letter-spacing:-1px;opacity:.28;";
-    th.appendChild(mark);
-
-    th.addEventListener("click", () => {
-      const cur = active.get(table);
-      // Same column toggles direction; a new column starts ascending.
-      const next: State =
-        cur && cur.index === i ? { index: i, dir: cur.dir === 1 ? -1 : 1 } : { index: i, dir: 1 };
-      active.set(table, next);
-      applySort(table);
-      paintHeaders(table);
-    });
-  });
+  Array.from(head.cells).forEach((th) => wireHeader(table, th));
 
   // React swaps row contents on every refresh; re-apply whatever the user chose.
   const obs = new MutationObserver(() => {

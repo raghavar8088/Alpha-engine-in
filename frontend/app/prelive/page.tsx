@@ -26,6 +26,7 @@ import LivePaperBuying from "../../components/LivePaperBuying";
 import BankNiftyDesk from "./BankNiftyDesk";
 import dynamic from "next/dynamic";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   type ChainRecorder,
@@ -92,6 +93,9 @@ export default function PreLivePage() {
   const [records, setRecords] = useState<PreLiveRecords | null>(null);
   // Multi-factor Rank of each strategy's REAL-MONEY record (not its paper fills).
   const ranks = useStrategyRanks(index === "NIFTY" && tab === "tournament" ? "prelive" : null);
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank (its
+  // closed trades only, so no In-a-trade filter)
+  const sd = useStrategyDays(index === "NIFTY" && tab === "tournament" ? "prelive" : null);
   const [trades, setTrades] = useState<PreLiveTrade[]>([]);
   const [days, setDays] = useState<PreLiveDay[]>([]);
   const [totals, setTotals] = useState<{ sessions?: number; net?: number; real?: number }>({});
@@ -174,6 +178,8 @@ export default function PreLivePage() {
   };
 
   const eng = status?.engine;
+  // in the tournament every strategy trades its own account: the return basis of its Daily performance
+  const ownCapital = eng?.capital_mode === "tournament" ? eng.per_strategy_capital : null;
   const running = eng?.status === "running";
   const desk = records?.desk;
   const luck = records?.luck;
@@ -316,21 +322,28 @@ export default function PreLivePage() {
 
           <GlassPanel title="Strategy records — research data, ranked for comparison" note={records ? `${records.strategies.filter((s) => s.trades).length} traded · ${ranks ? "by Rank" : "A–Z"}` : undefined}>
             <div className="note">{luck?.reading} {records?.real_money_basis ? `Real money: ${records.real_money_basis}.` : ""}</div>
+            <DayFilterBar sd={sd} ids={(records?.strategies ?? []).filter((s) => s.trades > 0).map((s) => s.key)} />
             {ranks && <div className="note"><RankNote board={ranks} /></div>}
             <div className="table-scroll tall">
               <table className="data-table">
                 <thead><tr>{ranks && <RankTh />}<th className="l">Strategy</th><th>TF</th><th>Trades</th><th>Paper net</th><th>Per trade</th><th>t</th>
-                  <th>Direction hit</th><th>Real / trade</th><th className="l">Days to expiry traded</th></tr></thead>
+                  <th>Direction hit</th><th>Real / trade</th><DayHeads sd={sd} /><th className="l">Days to expiry traded</th></tr></thead>
                 <tbody>
-                  {sortByRank((records?.strategies ?? []).filter((s) => s.trades > 0), ranks, (s) => s.key).map((s) => (
+                  {sortByRank((records?.strategies ?? []).filter((s) => s.trades > 0), ranks, (s) => s.key).filter((s) => sd.pass(s.key)).map((s) => (
                     <tr key={s.key}>
                       {ranks && <RankTd board={ranks} id={s.key} />}
-                      <td className="l">{s.strategy_id}</td><td>{s.timeframe}</td><td>{s.trades}</td>
+                      <td className="l">
+                        {s.strategy_id}
+                        <DayDetailsButton sd={sd} id={s.key} name={s.name || s.strategy_id} market="NIFTY 50 tournament"
+                          capital={ownCapital} basis="its own account in the tournament (each strategy trades its own)" />
+                      </td>
+                      <td>{s.timeframe}</td><td>{s.trades}</td>
                       <td className={tone(s.net_pnl)}>{signed(s.net_pnl)}</td>
                       <td className={tone(s.per_trade)}>{signed(s.per_trade)}</td>
                       <td className={Math.abs(s.t_stat ?? 0) >= 2 ? "strong" : ""}>{s.t_stat ?? "–"}</td>
                       <td>{s.direction_hit !== null && s.direction_hit !== undefined ? `${pct(s.direction_hit, 0)} (${s.direction_n})` : "–"}</td>
                       <td className={tone(s.real_per_trade)}>{signed(s.real_per_trade)}</td>
+                      <DayTds sd={sd} id={s.key} capital={ownCapital} />
                       <td className="l small">{Object.entries(s.dte_mix ?? {}).map(([k, v]) => `${k}:${v}`).join(" · ")}</td>
                     </tr>
                   ))}

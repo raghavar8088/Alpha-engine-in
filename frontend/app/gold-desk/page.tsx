@@ -28,6 +28,7 @@ import GoldLabPanel from "./GoldLabPanel";
 import GoldTop5Panel from "./GoldTop5Panel";
 import GoldSfBooksPanel from "./GoldSfBooksPanel";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import { DAY_COL_TITLES, dayCell, istDaysSince, pctCell, perDayTraded, toneOf, totalReturnPct } from "../../lib/dayReturns";
 import {
   GoldBasis,
@@ -211,6 +212,9 @@ export default function GoldDeskPage() {
   const sum = useMemo(() => venues.find((v) => v.venue === tab) ?? null, [venues, tab]);
   const ccy = sum?.currency ?? "USD";
   const on = sum?.enabled ?? false;
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board and params as the
+  // Rank (useStrategyRanks above), in this book's own currency
+  const sd = useStrategyDays(lab ? null : "gold", { venue: tab }, { usd: ccy === "USD" });
 
   const act = async (key: string, fn: () => Promise<unknown>, done: (r: never) => string) => {
     setBusy(key);
@@ -601,6 +605,7 @@ export default function GoldDeskPage() {
       ) : null}
 
       <GlassPanel title="Strategy records" note="a record states what happened — it is never a promotion">
+        <DayFilterBar sd={sd} ids={strats.map(rankId)} />
         {ranks && <RankNote board={ranks} />}
         <div className="table-scroll">
           <table className="data-table">
@@ -627,11 +632,12 @@ export default function GoldDeskPage() {
                 <th title={LEV_TITLES.avg}>Avg / day on leverage {LEV_X}x</th>
                 <th title={LEV_TITLES.profit}>Avg daily profit</th>
                 <th title={LEV_TITLES.profitX}>Avg daily profit on leverage {LEV_X}x</th>
+                <DayHeads sd={sd} />
                 <th className="l">Record</th>
               </tr>
             </thead>
             <tbody>
-              {sortByRank(strats, ranks, rankId).map((s) => {
+              {sortByRank(strats, ranks, rankId).filter((s) => sd.pass(rankId(s))).map((s) => {
                 // Trading days (2026-11-18). A server not yet updated sends no days_traded / started_at / capital:
                 // H1's start is its pre-registration and a record-mode strategy's capital its sleeve of the book.
                 const x = s as GoldStrategyDays;
@@ -640,12 +646,17 @@ export default function GoldDeskPage() {
                 const days = x.days_traded ?? daysFromTrades(s);
                 const avg = perDayTraded(ret, days);
                 const dayProfit = days && ret !== null ? (s.realized_pnl + (s.unrealized_pnl ?? 0)) / days : null;
+                // Daily performance's return basis: in record mode its own sleeve (its Total return's); an account-mode
+                // book is one shared account, so there the boxes fall back to its largest position
+                const ownCap = sum?.mode === "record" ? cap : null;
                 return (
                 <tr key={`${s.symbol}-${s.template}-${s.timeframe}`}>
                   {ranks && <RankTd board={ranks} id={rankId(s)} />}
                   <td className="l strong">
                     {s.name}
                     {s.h1 && <span className="h1tag">H1</span>}
+                    <DayDetailsButton sd={sd} id={rankId(s)} name={s.name} market={sum?.label} capital={ownCap}
+                      basis="its own sleeve of the book: the venue's capital split evenly across its strategies" />
                   </td>
                   <td>{s.timeframe}</td>
                   <td>{s.trades}</td>
@@ -664,6 +675,7 @@ export default function GoldDeskPage() {
                   <td className={toneOf(avg)}>{pctCell(avg === null ? null : asPrintedPct(avg) * LEV_X)}</td>
                   <td className={toneOf(dayProfit)}>{dayProfit === null ? "—" : money(dayProfit, ccy)}</td>
                   <td className={toneOf(dayProfit)}>{dayProfit === null ? "—" : money(asPrintedMoney(dayProfit, ccy) * LEV_X, ccy)}</td>
+                  <DayTds sd={sd} id={rankId(s)} capital={ownCap} />
                   <td className="l">
                     <div className="rec">
                       <span className="verdict record">{s.verdict}</span>
@@ -675,7 +687,7 @@ export default function GoldDeskPage() {
               })}
               {!strats.length && (
                 <tr>
-                  <td className="l empty" colSpan={20}>
+                  <td className="l empty" colSpan={20 + (sd.ready ? 4 : 0)}>
                     No strategy is enabled on this venue, and none has a record here.
                   </td>
                 </tr>

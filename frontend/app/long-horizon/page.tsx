@@ -6,6 +6,7 @@ import PageHeader from "../../components/PageHeader";
 import ErrorBanner from "../../components/ErrorBanner";
 import LineChart from "../../components/charts/LineChart";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   LongHorizonEquityPoint,
@@ -32,6 +33,8 @@ export default function LongHorizonPage() {
   const [status, setStatus] = useState<LongHorizonStatus | null>(null);
   const [scores, setScores] = useState<LongHorizonScore[]>([]);
   const ranks = useStrategyRanks("long-horizon");
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("long-horizon");
   const [trades, setTrades] = useState<LongHorizonTrade[]>([]);
   const [equity, setEquity] = useState<LongHorizonEquityPoint[]>([]);
   const [sweep, setSweep] = useState<LongHorizonSweep | null>(null);
@@ -268,6 +271,11 @@ export default function LongHorizonPage() {
       </GlassPanel>
 
       <GlassPanel title="Strategy leaderboard">
+        {sd.ready && (
+          <div style={{ padding: "12px 20px 0" }}>
+            <DayFilterBar sd={sd} ids={scores.map((s) => s.strategy_id)} />
+          </div>
+        )}
         {!scores.length ? (
           <div className="empty">No closed trades yet.</div>
         ) : (
@@ -282,14 +290,20 @@ export default function LongHorizonPage() {
                   <th>Trades</th>
                   <th>Win %</th>
                   <th>Net P&amp;L</th>
+                  <DayHeads sd={sd} />
                   <th>Allocated</th>
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(scores, ranks, (s) => s.strategy_id).map((s) => (
+                {sortByRank(scores, ranks, (s) => s.strategy_id).filter((s) => sd.pass(s.strategy_id)).map((s) => (
                   <tr key={s.strategy_id}>
                     {ranks && <RankTd board={ranks} id={s.strategy_id} />}
-                    <td style={{ textAlign: "left" }}>{s.name}</td>
+                    <td style={{ textAlign: "left" }}>
+                      {s.name}
+                      {/* its own sleeve at the start: Allocated is that plus its net P&L (long_horizon_engine.py) */}
+                      <DayDetailsButton sd={sd} id={s.strategy_id} name={s.name} market="Long-Horizon Factor Desk"
+                        capital={s.allocated_capital - s.net_pnl} basis="its own paper allocation at the start" />
+                    </td>
                     <td style={{ textAlign: "left" }}>
                       <span className="badge">{s.category}</span>
                     </td>
@@ -298,6 +312,7 @@ export default function LongHorizonPage() {
                     <td className={s.net_pnl >= 0 ? "gain" : "loss"}>
                       {s.net_pnl >= 0 ? "+" : ""}₹{inr(s.net_pnl)}
                     </td>
+                    <DayTds sd={sd} id={s.strategy_id} capital={s.allocated_capital - s.net_pnl} />
                     <td>₹{inr(s.allocated_capital)}</td>
                   </tr>
                 ))}

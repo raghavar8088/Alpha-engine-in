@@ -5,6 +5,7 @@ import GlassPanel from "./GlassPanel";
 import ErrorBanner from "./ErrorBanner";
 import DeskHistory from "./DeskHistory";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "./StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
 import {
   LivePaperBook,
   LivePaperDaily,
@@ -34,6 +35,8 @@ export default function LivePaperBuying({ book = "50k" }: { book?: LivePaperBook
   const [summary, setSummary] = useState<LivePaperSummary | null>(null);
   const [board, setBoard] = useState<LivePaperScore[]>([]);
   const ranks = useStrategyRanks("live-paper", { book });
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("live-paper", { book });
   const [open, setOpen] = useState<LivePaperPosition[]>([]);
   const [closed, setClosed] = useState<LivePaperPosition[]>([]);
   const [daily, setDaily] = useState<LivePaperDaily[]>([]);
@@ -140,6 +143,7 @@ export default function LivePaperBuying({ book = "50k" }: { book?: LivePaperBook
 
       <GlassPanel title={`The ${board.length} strategies — their record in THIS book`}>
         {ranks && <RankNote board={ranks} />}
+        <DayFilterBar sd={sd} ids={board.map((r) => r.strategy_id)} />
         <div className="table-scroll">
           <table className="data-table">
             <thead>
@@ -157,16 +161,18 @@ export default function LivePaperBuying({ book = "50k" }: { book?: LivePaperBook
                 <th>Open</th>
                 <th>Unrealised</th>
                 <th>Net P&amp;L</th>
+                <DayHeads sd={sd} />
               </tr>
             </thead>
             <tbody>
-              {sortByRank(board, ranks, (r) => r.strategy_id).map((r) => (
+              {sortByRank(board, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
                 <tr key={r.strategy_id}>
                   {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                   <td>{r.rank}</td>
                   <td style={{ textAlign: "left" }}>
                     <span className="anti">ANTI</span>
                     {r.name.replace(/^ANTI /, "")}
+                    <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name} market={summary?.label} />
                   </td>
                   <td>{r.timeframe}</td>
                   <td>{r.trades}</td>
@@ -176,6 +182,7 @@ export default function LivePaperBuying({ book = "50k" }: { book?: LivePaperBook
                   <td>{r.open_positions || "—"}</td>
                   <td className={tone(r.unrealized_pnl)}>{r.open_positions ? signed(r.unrealized_pnl) : "—"}</td>
                   <td className={r.net_pnl >= 0 ? "gain" : "loss"}>{signed(r.net_pnl)}</td>
+                  <DayTds sd={sd} id={r.strategy_id} />
                 </tr>
               ))}
             </tbody>

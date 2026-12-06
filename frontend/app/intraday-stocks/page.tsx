@@ -13,6 +13,7 @@ import AGradeStrategies from "./AGradeStrategies";
 import MarginTiles from "./MarginTiles";
 import GatedBooks from "../../components/GatedBooks";
 import { RankNote, RankTd, RankTh, boardFromRows, rankDays, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import LineChart from "../../components/charts/LineChart";
 import {
   refreshing,
@@ -356,6 +357,9 @@ export default function IntradayStocksPage() {
   const [scores, setScores] = useState<IntradayScore[]>([]);
   // The Tournament's rank arrives inline on its rows (null on the legacy catalog).
   const tournamentBoard = boardFromRows(scores, status?.gate?.min_trades ?? 30);
+  // Its Daily performance, View all details and table filters (StrategyDays.tsx) from the same v2 records, while its
+  // table is on screen with that Rank
+  const tourDays = useStrategyDays(tab === "tournament" && tournamentBoard ? "tournament" : null);
   const [trades, setTrades] = useState<IntradayTrade[]>([]);
   const [equity, setEquity] = useState<IntradayEquityPoint[]>([]);
   const [days, setDays] = useState<IntradayDay[]>([]);
@@ -428,6 +432,11 @@ export default function IntradayStocksPage() {
   const pbRanks = useStrategyRanks(isPatternBook ? "pattern-books" : null, { book: pbKey });
   const liveRanks = useStrategyRanks(isLive && liveSummary?.source === "tournament" ? "live-intraday" : null,
                                      { book: liveBook });
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same boards as the Rank
+  const patDays = useStrategyDays(tab === "patterns" ? "pattern" : null);
+  const pbDays = useStrategyDays(isPatternBook ? "pattern-books" : null, { book: pbKey });
+  const liveDays = useStrategyDays(isLive && liveSummary?.source === "tournament" ? "live-intraday" : null,
+                                   { book: liveBook });
 
   const loadPatterns = useCallback(async () => {
     try {
@@ -826,6 +835,7 @@ export default function IntradayStocksPage() {
           {tournamentBoard && (
             <RankNote board={tournamentBoard}>Only <strong>READY</strong> means that.</RankNote>
           )}
+          <DayFilterBar sd={tourDays} ids={scores.map((s) => s.strategy_id)} />
           <div className="table-scroll">
             <table className="data-table">
               <thead>
@@ -841,21 +851,28 @@ export default function IntradayStocksPage() {
                   <th title="Net P&L as a share of the strategy's own allocation (Allocated − Net P&L)">Return %</th>
                   <th title="Sessions on which it closed at least one trade">Trading days</th>
                   <th title="Return % divided by its trading days">Avg % / trading day</th>
+                  <DayHeads sd={tourDays} />
                   <th>Allocated</th>
                   <th>Verdict</th>
                 </tr>
               </thead>
               <tbody>
-                {scores.map((s) => {
+                {scores.filter((s) => tourDays.pass(s.strategy_id)).map((s) => {
                   const bar = s.t_threshold ?? status?.gate?.t_threshold ?? 1.96;
                   const clears = (s.t_stat ?? -99) >= bar;
                   const ret = returnOn(s.net_pnl, s.allocated_capital == null ? null : s.allocated_capital - s.net_pnl);
                   const days = s.trades ? s.sessions_traded ?? null : null;
                   const avg = perDay(ret, days);
+                  // its own paper account's capital, the Return % basis: also its Daily performance's return basis
+                  const own = s.allocated_capital == null ? null : s.allocated_capital - s.net_pnl;
                   return (
                   <tr key={s.strategy_id}>
                     {tournamentBoard && <RankTd board={tournamentBoard} id={s.strategy_id} />}
-                    <td style={{ textAlign: "left" }}>{s.name}</td>
+                    <td style={{ textAlign: "left" }}>
+                      {s.name}
+                      <DayDetailsButton sd={tourDays} id={s.strategy_id} name={s.name} market="Intraday Stocks Tournament"
+                        capital={own} basis={"its own paper account's capital (Allocated − Net P&L), the Return % column's basis"} />
+                    </td>
                     <td style={{ textAlign: "left" }}>
                       <span className="badge">{s.category}</span>
                     </td>
@@ -871,6 +888,7 @@ export default function IntradayStocksPage() {
                     <td className={toneOf(ret)}>{s.trades ? signedPct(ret) : "—"}</td>
                     <td>{days ?? "—"}</td>
                     <td className={toneOf(avg)}>{signedPct(avg, 3)}</td>
+                    <DayTds sd={tourDays} id={s.strategy_id} capital={own} />
                     <td>₹{inr(s.allocated_capital)}</td>
                     <td>
                       <span className={`badge ${s.verdict === "READY" ? "gain" : s.verdict === "REJECTED" ? "loss" : ""}`}>
@@ -1026,14 +1044,19 @@ export default function IntradayStocksPage() {
 
       <GlassPanel title={`Strategy leaderboard (${patBoard.length})`}>
         {patRanks && <RankNote board={patRanks} />}
+        <DayFilterBar sd={patDays} ids={patBoard.map((r) => r.strategy_id)} />
         <div className="table-scroll">
           <table className="data-table">
-            <thead><tr>{patRanks && <RankTh />}<th style={{ textAlign: "left" }}>Template</th><th>TF</th><th>Family</th><th>Style</th><th>Trades</th><th>Win %</th><th>Fees</th><th>Net P&amp;L</th><th title="Net P&L as a share of the strategy's own capital">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th></tr></thead>
+            <thead><tr>{patRanks && <RankTh />}<th style={{ textAlign: "left" }}>Template</th><th>TF</th><th>Family</th><th>Style</th><th>Trades</th><th>Win %</th><th>Fees</th><th>Net P&amp;L</th><th title="Net P&L as a share of the strategy's own capital">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th><DayHeads sd={patDays} /></tr></thead>
             <tbody>
-              {sortByRank(patBoard, patRanks, (r) => r.strategy_id).slice(0, 200).map((r) => (
+              {sortByRank(patBoard, patRanks, (r) => r.strategy_id).filter((r) => patDays.pass(r.strategy_id)).slice(0, 200).map((r) => (
                 <tr key={r.strategy_id}>
                   {patRanks && <RankTd board={patRanks} id={r.strategy_id} />}
-                  <td style={{ textAlign: "left" }}>{r.template}</td>
+                  <td style={{ textAlign: "left" }}>
+                    {r.template}
+                    <DayDetailsButton sd={patDays} id={r.strategy_id} name={`${r.template} · ${r.timeframe}`} market="Patterns desk"
+                      capital={patSummary?.per_strategy_capital} basis="its own paper capital on the Patterns desk, the Return % column's basis" />
+                  </td>
                   <td><span className="badge">{r.timeframe}</span></td>
                   <td style={{ fontSize: 11 }}>{r.family}</td>
                   <td style={{ fontSize: 11 }}>{r.style}</td>
@@ -1045,6 +1068,7 @@ export default function IntradayStocksPage() {
                   {(() => { const days = rankDays(patRanks, r.strategy_id); const avg = perDay(r.roi_pct, days); return (<>
                     <td>{days ?? "—"}</td><td className={toneOf(avg)}>{signedPct(avg, 3)}</td>
                   </>); })()}
+                  <DayTds sd={patDays} id={r.strategy_id} capital={patSummary?.per_strategy_capital} />
                 </tr>
               ))}
             </tbody>
@@ -1183,6 +1207,7 @@ export default function IntradayStocksPage() {
         ) : (
         <div className="table-wrap">
           {pbRanks && <RankNote board={pbRanks} />}
+          <DayFilterBar sd={pbDays} ids={active.map((r) => r.strategy_id)} />
           <table className="data-table">
             <thead><tr>
               {pbRanks && <RankTh />}
@@ -1193,10 +1218,11 @@ export default function IntradayStocksPage() {
               <th title="Net P&L as a share of one position's capital in this book (its slice), the most a trade invests">Return %</th>
               <th title="Sessions on which it closed at least one trade">Trading days</th>
               <th title="Return % divided by its trading days">Avg % / trading day</th>
+              <DayHeads sd={pbDays} />
               <th title="Signals this book could not take: slots full / stock already held / share price above the per-position cap / no cash">Skipped</th>
             </tr></thead>
             <tbody>
-              {sortByRank(active, pbRanks, (r) => r.strategy_id).map((r) => (
+              {sortByRank(active, pbRanks, (r) => r.strategy_id).filter((r) => pbDays.pass(r.strategy_id)).map((r) => (
                 <tr key={r.strategy_id}>
                   {pbRanks && <RankTd board={pbRanks} id={r.strategy_id} />}
                   {pbSummary?.roster && (
@@ -1205,7 +1231,11 @@ export default function IntradayStocksPage() {
                       {r.picked_rank ?? "-"}
                     </td>
                   )}
-                  <td style={{ textAlign: "left", fontSize: 11 }}>{r.template}</td>
+                  <td style={{ textAlign: "left", fontSize: 11 }}>
+                    {r.template}
+                    <DayDetailsButton sd={pbDays} id={r.strategy_id} name={`${r.template} · ${r.timeframe}`}
+                      market={`Patterns · ${PATTERN_BOOKS.find((b) => b.key === pbKey)?.label ?? "Paper Trade"}`} />
+                  </td>
                   <td><span className="badge">{r.timeframe}</span></td>
                   <td style={{ fontSize: 11 }}>{r.family}</td>
                   <td>{r.trades}{r.open_positions ? ` (+${r.open_positions} open)` : ""}</td>
@@ -1216,6 +1246,7 @@ export default function IntradayStocksPage() {
                   {(() => { const ret = r.trades ? returnOn(r.net_pnl, r.allocation) : null; const days = r.trades ? rankDays(pbRanks, r.strategy_id) : null; const avg = perDay(ret, days); return (<>
                     <td className={toneOf(ret)}>{signedPct(ret, 3)}</td><td>{days ?? "—"}</td><td className={toneOf(avg)}>{signedPct(avg, 3)}</td>
                   </>); })()}
+                  <DayTds sd={pbDays} id={r.strategy_id} />
                   <td title={r.skipped ? `slots full ${r.skipped.full} · stock held ${r.skipped.symbol_held} · price above cap ${r.skipped.price_above_cap} · no cash ${r.skipped.no_cash}` : ""}>
                     {r.skipped_total ? r.skipped_total : "—"}
                   </td>
@@ -1453,6 +1484,8 @@ export default function IntradayStocksPage() {
 
       <GlassPanel title={liveSummary?.source === "tournament"
         ? `Tournament strategies in this book (${liveScores.length})` : "Selected strategies"}>
+        {/* outside the scroll box, so the filters stay in view as the table scrolls */}
+        <DayFilterBar sd={liveDays} ids={liveScores.map((s) => s.strategy_id)} />
         {!liveScores.length ? (
           <div className="empty">Loading the shortlist…</div>
         ) : (
@@ -1463,11 +1496,11 @@ export default function IntradayStocksPage() {
                 {liveSummary?.roster && !liveSummary?.twin && <th title="Its Rank and score on the Tournament board when this account was created">Picked at</th>}
                 <th style={{ textAlign: "left" }}>Strategy</th><th style={{ textAlign: "left" }}>Category</th><th>Trades</th><th>Win %</th><th>Net P&amp;L</th>
                 {liveSummary?.source === "tournament"
-                  ? <><th title="Net P&L as a share of this book's capital">Share of book</th><th title="Net P&L as a share of one slot's capital in this book, the most a trade invests">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th><th title="Signals this book could not take: slots full / stock already held / share price above the per-position cap / no cash / loss breaker">Skipped</th></>
+                  ? <><th title="Net P&L as a share of this book's capital">Share of book</th><th title="Net P&L as a share of one slot's capital in this book, the most a trade invests">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th><DayHeads sd={liveDays} /><th title="Signals this book could not take: slots full / stock already held / share price above the per-position cap / no cash / loss breaker">Skipped</th></>
                   : <><th>Account</th><th title="Net P&L as a share of the capital this strategy invests">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th></>}
               </tr></thead>
               <tbody>
-                {sortByRank(liveScores, liveRanks, (s) => s.strategy_id).map((s) => (
+                {sortByRank(liveScores, liveRanks, (s) => s.strategy_id).filter((s) => liveDays.pass(s.strategy_id)).map((s) => (
                   <tr key={s.strategy_id}>
                     {liveRanks && <RankTd board={liveRanks} id={s.strategy_id} />}
                     {liveSummary?.roster && !liveSummary?.twin && (
@@ -1476,7 +1509,10 @@ export default function IntradayStocksPage() {
                         {s.picked_rank ?? "-"}
                       </td>
                     )}
-                    <td style={{ textAlign: "left" }}>{s.is_anti && <span className="badge anti">ANTI</span>} {s.name}</td>
+                    <td style={{ textAlign: "left" }}>
+                      {s.is_anti && <span className="badge anti">ANTI</span>} {s.name}
+                      <DayDetailsButton sd={liveDays} id={s.strategy_id} name={s.name} market={liveBookName(liveBook)} />
+                    </td>
                     <td style={{ textAlign: "left" }}><span className="badge">{s.category}</span></td>
                     <td>{s.trades}</td>
                     <td>{s.trades ? `${(s.win_rate * 100).toFixed(1)}%` : "-"}</td>
@@ -1487,6 +1523,7 @@ export default function IntradayStocksPage() {
                         {(() => { const ret = s.trades ? returnOn(s.net_pnl, liveSummary?.per_strategy_allocation) : null; const days = s.trades ? rankDays(liveRanks, s.strategy_id) : null; const avg = perDay(ret, days); return (<>
                           <td className={toneOf(ret)}>{signedPct(ret, 3)}</td><td>{days ?? "—"}</td><td className={toneOf(avg)}>{signedPct(avg, 3)}</td>
                         </>); })()}
+                        <DayTds sd={liveDays} id={s.strategy_id} />
                         <td title={s.skipped ? `slots full ${s.skipped.full} · stock held ${s.skipped.symbol_held} · price above cap ${s.skipped.price_above_cap} · no cash ${s.skipped.no_cash} · breaker ${s.skipped.breaker}` : ""}>
                           {s.skipped_total ? s.skipped_total : "-"}
                         </td>

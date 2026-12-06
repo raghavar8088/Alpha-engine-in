@@ -19,6 +19,7 @@ import EmptyState from "../../components/EmptyState";
 import Top10Book from "../../components/Top10Book";
 import RankBandBook, { RANK_BANDS, type RankBandKey } from "../../components/RankBandBook";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   CmdHypothesis,
@@ -229,7 +230,7 @@ export default function CommodityPage() {
 
           {records && <DataQuality records={records} />}
 
-          {records && <StrategyRecords rows={records.strategies} />}
+          {records && <StrategyRecords rows={records.strategies} capital={summary?.per_strategy_allocation} />}
 
           <GlassPanel title={`Open positions (${positions.length})`} note="each marked on its OWN contract; rolled before its delivery window">
             {!positions.length ? (
@@ -418,11 +419,14 @@ function DataQuality({ records }: { records: CmdRecords }) {
   );
 }
 
-function StrategyRecords({ rows }: { rows: CmdRecords["strategies"] }) {
+function StrategyRecords({ rows, capital }: { rows: CmdRecords["strategies"]; capital?: number }) {
   const [tf, setTf] = useState("ALL");
   // Opens in Rank order: the multi-factor rank of each strategy's honest record (whole desk).
   const [sort, setSort] = useState<"rank" | "trades" | "net" | "t">("rank");
   const ranks = useStrategyRanks("commodity");
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank;
+  // `capital`: the desk's per-strategy allocation, each strategy's own paper account
+  const sd = useStrategyDays("commodity");
   const tfs = useMemo(() => Array.from(new Set(rows.map((r) => r.timeframe))), [rows]);
   const shown = useMemo(() => {
     const xs = rows.filter((r) => tf === "ALL" || r.timeframe === tf);
@@ -437,16 +441,20 @@ function StrategyRecords({ rows }: { rows: CmdRecords["strategies"] }) {
         <span className="flabel" style={{ marginLeft: 12 }}>Sort</span>
         {(["rank", "trades", "net", "t"] as const).map((s) => <button key={s} className={`chip ${sort === s ? "on" : ""}`} onClick={() => setSort(s)}>{s}</button>)}
       </div>
+      {/* the day filters, inset like the rank note (the panel's body has no padding of its own) */}
+      {sd.ready && <div className="rank-wrap"><DayFilterBar sd={sd} ids={shown.map((r) => r.strategy_id)} /></div>}
       {ranks && <div className="rank-wrap"><RankNote board={ranks} /></div>}
       <div className="table-scroll">
         <table className="data-table">
-          <thead><tr>{ranks && <RankTh />}<th className="l">Strategy</th><th>TF</th><th>Trades</th><th>Net / trade</th><th>95% range</th><th>t</th><th>Before costs</th><th>Direction</th><th>Net ₹</th></tr></thead>
+          <thead><tr>{ranks && <RankTh />}<th className="l">Strategy</th><th>TF</th><th>Trades</th><th>Net / trade</th><th>95% range</th><th>t</th><th>Before costs</th><th>Direction</th><th>Net ₹</th><DayHeads sd={sd} /></tr></thead>
           <tbody>
-            {shown.slice(0, 150).map((r) => (
+            {shown.filter((r) => sd.pass(r.strategy_id)).slice(0, 150).map((r) => (
               <Fragment key={r.strategy_id}>
                 <tr className={r.retired ? "retired" : ""}>
                   {ranks && <RankTd board={ranks} id={r.strategy_id} />}
-                  <td className="l">{r.name}{r.retired && <span className="ret">retired</span>}</td>
+                  <td className="l">{r.name}{r.retired && <span className="ret">retired</span>}
+                    <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name} market="MCX futures" capital={capital}
+                      basis="its own paper account's capital" /></td>
                   <td>{r.timeframe}</td>
                   <td>{r.trades}</td>
                   <td className={tone(r.net_bp)}>{bp(r.net_bp)}</td>
@@ -455,6 +463,7 @@ function StrategyRecords({ rows }: { rows: CmdRecords["strategies"] }) {
                   <td className={tone(r.raw_bp)}>{bp(r.raw_bp)}</td>
                   <td>{pct(r.direction_hit)}</td>
                   <td className={tone(r.net_pnl)}>{signed(r.net_pnl)}</td>
+                  <DayTds sd={sd} id={r.strategy_id} capital={capital} />
                 </tr>
               </Fragment>
             ))}

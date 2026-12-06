@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   fetchNiftyScalpPaperSummary,
   fetchNiftyScalpPaperRoster,
@@ -36,6 +37,8 @@ export default function PaperBook({ board }: { board: NiftyScalpScore[] }) {
   const [sum, setSum] = useState<NiftyScalpPaperSummary | null>(null);
   const [roster, setRoster] = useState<NiftyScalpPaperRosterRow[]>([]);
   const ranks = useStrategyRanks("nifty-scalp-paper");
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("nifty-scalp-paper");
   const [open, setOpen] = useState<NiftyScalpPosition[]>([]);
   const [closed, setClosed] = useState<NiftyScalpPosition[]>([]);
   const [err, setErr] = useState<string | null>(null);
@@ -194,6 +197,7 @@ export default function PaperBook({ board }: { board: NiftyScalpScore[] }) {
           </span>
         </div>
 
+        <DayFilterBar sd={sd} ids={ids} />
         {!roster.length ? (
           <div className="empty">No strategies on the book.</div>
         ) : (
@@ -213,14 +217,18 @@ export default function PaperBook({ board }: { board: NiftyScalpScore[] }) {
                   <th>Net P&amp;L</th>
                   <th>ROI on slice</th>
                   <th>On the desk</th>
+                  <DayHeads sd={sd} />
                   <th />
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(roster, ranks, (r) => r.strategy_id).map((r) => (
+                {sortByRank(roster, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
-                    <td style={{ textAlign: "left" }}>{r.template}</td>
+                    <td style={{ textAlign: "left" }}>
+                      {r.template}
+                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name || r.template} market="NIFTY 50 Option Scalping · Paper book" />
+                    </td>
                     <td>
                       <span className="badge">{r.timeframe}</span>
                     </td>
@@ -239,6 +247,7 @@ export default function PaperBook({ board }: { board: NiftyScalpScore[] }) {
                       {r.desk_trades} trades ·{" "}
                       <span className={cls(r.desk_roi_pct)}>{roiPct(r.desk_roi_pct, 1)}</span>
                     </td>
+                    <DayTds sd={sd} id={r.strategy_id} />
                     <td>
                       <button className="chip" disabled={busy} onClick={() => remove(r.strategy_id)}>
                         Remove

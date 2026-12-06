@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import GlassPanel from "./GlassPanel";
 import ErrorBanner from "./ErrorBanner";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "./StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
 import {
   SellingBookPick,
   SellingBookPosition,
@@ -29,6 +30,8 @@ export default function SellingPaperBook({ book }: { book: string }) {
   const [summary, setSummary] = useState<SellingBookSummary | null>(null);
   const [board, setBoard] = useState<SellingBookPick[]>([]);
   const ranks = useStrategyRanks("selling-books", { book });
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("selling-books", { book });
   const [rows, setRows] = useState<SellingBookPosition[]>([]);
   const [posTab, setPosTab] = useState<PosTab>("OPEN");
   const [error, setError] = useState<string | null>(null);
@@ -119,6 +122,7 @@ export default function SellingPaperBook({ book }: { book: string }) {
 
       <GlassPanel title={`Picked strategies (${board.length})`}>
         {ranks && <RankNote board={ranks} />}
+        <DayFilterBar sd={sd} ids={board.map((r) => r.pick)} />
         <div className="table-scroll">
           <table className="data-table">
             <thead>
@@ -132,15 +136,20 @@ export default function SellingPaperBook({ book }: { book: string }) {
                 <th>Gross</th>
                 <th>Fees</th>
                 <th>Net P&amp;L</th>
+                <DayHeads sd={sd} />
                 <th>Open</th>
                 <th title="expiry-day churn / identical position / money">Declined</th>
               </tr>
             </thead>
             <tbody>
-              {sortByRank(board, ranks, (r) => r.pick).map((r) => (
+              {sortByRank(board, ranks, (r) => r.pick).filter((r) => sd.pass(r.pick)).map((r) => (
                 <tr key={r.pick}>
                   {ranks && <RankTd board={ranks} id={r.pick} />}
-                  <td style={{ textAlign: "left" }}>{r.pick}</td>
+                  <td style={{ textAlign: "left" }}>
+                    {r.pick}
+                    {/* no name: the pick is the strategy's name, and the panel already heads with it */}
+                    <DayDetailsButton sd={sd} id={r.pick} market={summary?.label} />
+                  </td>
                   <td>
                     <span className={r.direction === "LONG" ? "side long" : "side short"}>
                       {r.direction === "LONG" ? "BUYS" : "SELLS"}
@@ -152,6 +161,7 @@ export default function SellingPaperBook({ book }: { book: string }) {
                   <td className={tone(r.gross_pnl)}>{r.trades ? signed(r.gross_pnl) : "—"}</td>
                   <td className="loss">{r.fees ? `−₹${r.fees.toLocaleString("en-IN", { maximumFractionDigits: 0 })}` : "—"}</td>
                   <td className={tone(r.net_pnl)}>{r.trades ? signed(r.net_pnl) : "—"}</td>
+                  <DayTds sd={sd} id={r.pick} />
                   <td>{r.open ? `${r.open} · ${signed(r.unrealized_pnl)}` : "—"}</td>
                   <td className="dim">
                     {r.declined_expiry_day + r.declined_duplicate + r.declined_money

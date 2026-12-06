@@ -9,6 +9,7 @@ import Top10Book from "./Top10Book";
 import FactoryDeskView from "./FactoryDeskView";
 import type { Top10BookKey } from "../lib/top10Books";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "./StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
 import {
   StockBookKey,
   StockDeskPosition,
@@ -31,6 +32,8 @@ export default function StockDeskPage({ side }: { side: "buying" | "selling" }) 
   const [summary, setSummary] = useState<StockDeskSummary | null>(null);
   const [board, setBoard] = useState<StockDeskScore[]>([]);
   const ranks = useStrategyRanks("stock-desk", { side });
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("stock-desk", { side });
   const [positions, setPositions] = useState<StockDeskPosition[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState("");
@@ -174,6 +177,7 @@ export default function StockDeskPage({ side }: { side: "buying" | "selling" }) 
           </button>
           <input className="filter" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter strategy…" />
         </div>
+        <DayFilterBar sd={sd} ids={rows.map((r) => r.strategy_id)} />
         {!rows.length ? (
           <div className="empty">No strategy has closed a trade yet — the board fills as positions close.</div>
         ) : (
@@ -188,11 +192,12 @@ export default function StockDeskPage({ side }: { side: "buying" | "selling" }) 
                   <th>Win %</th>
                   <th>PF</th>
                   <th>Net P&amp;L</th>
+                  <DayHeads sd={sd} />
                   <th>Account</th>
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(rows, ranks, (r) => r.strategy_id).map((r) => (
+                {sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td style={{ textAlign: "left" }}>
@@ -200,11 +205,15 @@ export default function StockDeskPage({ side }: { side: "buying" | "selling" }) 
                         {r.is_anti && <span className="anti">ANTI</span>}
                         {r.name}
                       </span>
+                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name}
+                        market={`Stock Pre-Live Desk · ${buying ? "Buying" : "Selling"}`}
+                        capital={summary?.per_strategy_capital} basis="its own paper account's starting capital" />
                     </td>
                     <td>{r.trades}</td>
                     <td>{r.trades ? `${(r.win_rate * 100).toFixed(1)}%` : "—"}</td>
                     <td>{r.profit_factor == null ? "—" : r.profit_factor.toFixed(2)}</td>
                     <td className={r.net_pnl >= 0 ? "gain" : "loss"}>{signed(r.net_pnl)}</td>
+                    <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_capital} />
                     <td>{inr(r.allocated_capital)}</td>
                   </tr>
                 ))}

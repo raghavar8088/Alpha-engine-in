@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import GlassPanel from "./GlassPanel";
 import ErrorBanner from "./ErrorBanner";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "./StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
 import {
   AnyBookKey,
   Top10Desk,
@@ -47,6 +48,8 @@ export default function Top10Book({ desk, book }: { desk: Top10Desk; book: AnyBo
   const [positions, setPositions] = useState<Top10Position[]>([]);
   const [error, setError] = useState<string | null>(null);
   const ranks = useStrategyRanks("top10-books", { desk, book });
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("top10-books", { desk, book });
 
   const load = useCallback(async () => {
     try {
@@ -147,6 +150,7 @@ export default function Top10Book({ desk, book }: { desk: Top10Desk; book: AnyBo
 
       <GlassPanel title={one ? `The strategy, picked ${pickedOn}` : `The ${count}, picked ${pickedOn}`}>
         {ranks && <RankNote board={ranks} />}
+        <DayFilterBar sd={sd} ids={board.map((r) => r.key)} />
         <div className="table-scroll">
           <table className="data-table">
             <thead>
@@ -159,12 +163,13 @@ export default function Top10Book({ desk, book }: { desk: Top10Desk; book: AnyBo
                 <th>Charges</th>
                 <th>Net P&amp;L</th>
                 <th title="Net P&L as a share of this book's capital">Share of book</th>
+                <DayHeads sd={sd} />
                 <th>Open</th>
                 <th title="Signals this book could not take, by reason">Skipped</th>
               </tr>
             </thead>
             <tbody>
-              {sortByRank(board, ranks, (r) => r.key).map((r) => (
+              {sortByRank(board, ranks, (r) => r.key).filter((r) => sd.pass(r.key)).map((r) => (
                 <tr key={r.key}>
                   {ranks && <RankTd board={ranks} id={r.key} />}
                   <td className="srank-cell" data-score={r.picked_score == null ? "" : r.picked_score.toFixed(1)}
@@ -173,12 +178,18 @@ export default function Top10Book({ desk, book }: { desk: Top10Desk; book: AnyBo
                         + (r.picked_net_pnl != null ? `, ${signed(r.picked_net_pnl)} net there` : "")}>
                     {r.picked_rank}
                   </td>
-                  <td style={{ textAlign: "left" }}>{r.name}</td>
+                  <td style={{ textAlign: "left" }}>
+                    {r.name}
+                    {/* a one-strategy account is the strategy's own; the others share one account (largest position) */}
+                    <DayDetailsButton sd={sd} id={r.key} name={r.name} market={summary?.label}
+                      capital={one ? summary?.desk_capital : undefined} basis="its own paper account's capital" />
+                  </td>
                   <td>{r.trades}</td>
                   <td>{r.trades ? `${(r.win_rate * 100).toFixed(1)}%` : "—"}</td>
                   <td className="loss">{r.fees ? `−₹${r.fees.toLocaleString("en-IN", { maximumFractionDigits: 0 })}` : "—"}</td>
                   <td className={tone(r.net_pnl)}>{r.trades ? signed(r.net_pnl) : "—"}</td>
                   <td className={tone(r.roi_pct)}>{r.trades ? `${r.roi_pct >= 0 ? "+" : ""}${r.roi_pct.toFixed(3)}%` : "—"}</td>
+                  <DayTds sd={sd} id={r.key} capital={one ? summary?.desk_capital : undefined} />
                   <td>{r.open_positions || "—"}</td>
                   <td className="dim" title={Object.entries(r.skipped).filter(([, v]) => v).map(([k, v]) => `${SKIP_LABEL[k] ?? k}: ${v}`).join("\n")}>
                     {r.skipped_total || "—"}

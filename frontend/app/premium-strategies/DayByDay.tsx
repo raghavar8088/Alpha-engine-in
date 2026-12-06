@@ -5,8 +5,13 @@
 // the overall figures, a straight-line projection and the current run of days. It reads every trade of the account
 // from /api/premium-paper/accounts/{id}/trades (500 a page) and computes in the browser (dailyPnl.ts); on a market tab
 // it is that market's share of the account. Opens over the page, never as a table row: SortableTables reorders rows.
+//
+// 6 Dec 2026 (the owner's ask: "add this curve per strategy level also in the view all the details, even in the premium
+// strategies, all the leaderboards in this application"): the Delta Exchange Live Trading page's equity panel opens it -
+// this strategy's (or account's) curve with its Period picker, figures and what it counts - on every board that opens it.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { REASON_LABEL, analyse, type DbdTrade } from "./dailyPnl";
+import EquityCurve, { type EqKind, type EqSeries } from "../delta-live/EquityCurve";
+import { REASON_LABEL, analyse, type DbdResult, type DbdTrade } from "./dailyPnl";
 import { Consistency, DayCalendar, DayStrip, WinLossBar, dayCounts, loadTrades } from "./dailyStrip";
 import { day, dollars, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskBreakdown } from "./RiskRank";
@@ -28,7 +33,13 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // Stocks paper desk): its trades come from `load`, the paper wording and the rupee figures stay, and the modal brings
   // the same copied styles as the Delta one (it opens off the Premium page). `source` replaces the closing line about
   // where the figures come from. Absent: as before.
-  own?: { load: () => Promise<DbdTrade[]>; source?: string } };
+  // `usd` (6 Dec 2026, every leaderboard's View all details): its P&L is in dollars (a gold or crypto paper book).
+  // `basis`: what `capital` is, after "Capital basis: ₹X, " (e.g. "the largest single position it took"), instead of
+  // the Premium desk's fixed daily capital; absent: that, with ₹10 lakh when no capital is given.
+  own?: { load: () => Promise<DbdTrade[]>; source?: string; usd?: boolean; basis?: string } };
+
+/** The days of an analysis as the equity panel reads them. */
+const eqDays = (r: DbdResult) => r.days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades, wins: d.wins }));
 
 export default function DayByDay({ target, onClose }: { target: DbdTarget; onClose: () => void }) {
   const [trades, setTrades] = useState<DbdTrade[] | null>(null);
@@ -45,9 +56,11 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
       .catch((e) => { if (live) setError(e instanceof Error ? e.message : `Could not read this ${real ? "strategy" : "account"}'s trades.`); });
     return () => { live = false; };
   }, [target.id, target.stamp, real, own]);
-  // money: rupees on a paper account and on Angel One (Live Trading); dollars on a real-money Delta strategy
+  // money: rupees on a paper account and on Angel One (Live Trading); dollars on a real-money Delta strategy and on a
+  // dollar paper book (own.usd)
   const angel = real?.angel ?? null;
-  const usd = !!real && !angel;
+  const usd = (!!real && !angel) || !!own?.usd;
+  const ownBasis = !real && own?.basis ? own.basis : null;
   const money = usd ? (n: number) => dollars(n) : inr;
   const bal = usd ? (n: number) => dollars(n, false) : rupees;
   const zero = usd ? "$0" : "₹0";
@@ -59,9 +72,11 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
     return () => window.removeEventListener("keydown", k);
   }, [onClose]);
 
-  const cap = real ? target.capital : target.capital || 1000000;
+  const cap = real || ownBasis ? target.capital : target.capital || 1000000;
   const r = useMemo(() => (trades ? analyse(trades, cap, target.mkt) : null), [trades, cap, target.mkt]);
   const lakh = cap % 100000 === 0 ? ` (${cap / 100000} lakh)` : "";
+  // a return, or "—" when there is no capital to take one on (a strategy with no position size recorded)
+  const rp = (x: number | null | undefined, d = 4) => (cap ? pct(x, d) : "—");
   const year = r?.last ? r.last.slice(0, 4) : "";
   const maxAbs = r ? Math.max(1, ...r.days.map((d) => Math.abs(d.pnl))) : 1;
   // the trade history: every trade taken (this market's on a market tab), newest first; skipped signals only counted
@@ -71,6 +86,47 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
   const manyMarkets = useMemo(() => new Set(history.map((t) => t.mkt)).size > 1, [history]);
   const strip = useMemo(() => (r ? r.days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades })) : []), [r]);
   const counts = dayCounts(strip);
+
+  // the equity panel: this strategy's curve (on a market tab, that market's); an account trading several markets also
+  // offers each market's own in its picker. "From the start" begins on the day its first trade opened; the Return card
+  // takes the same capital basis as the figures here.
+  const markets = useMemo(() => [...new Set(history.map((t) => t.mkt).filter((m): m is string => !!m))].sort(), [history]);
+  const eqSeries = useMemo<EqSeries[]>(() => {
+    if (!trades || !r) return [];
+    const startOf = (mk: string | null | undefined) => {
+      let t0: number | null = null;
+      for (const t of trades) {
+        if (t.skip || (mk && t.mkt !== mk) || !t.entry_t) continue;
+        t0 = t0 === null ? t.entry_t : Math.min(t0, t.entry_t);
+      }
+      return t0;
+    };
+    const one = (key: string, label: string, x: DbdResult, mk: string | null | undefined): EqSeries => ({
+      key, label, days: eqDays(x), openUsd: x.openPnl, openN: x.open, startedAt: startOf(mk),
+      stats: { net: x.total, trades: x.trades, wins: x.wins, maxDd: null, basisUsd: cap || null },
+    });
+    const several = !target.mkt && markets.length > 1;
+    const out = [one("all", several ? `${target.id} · all markets` : target.id, r, target.mkt)];
+    if (several) for (const m of markets) out.push(one(`m:${m}`, m, analyse(trades, cap, m), m));
+    return out;
+  }, [trades, r, cap, target.id, target.mkt, markets]);
+  const kind = useMemo<EqKind | undefined>(() => {
+    if (real && !angel) return undefined;    // a Delta strategy: the panel's own real-money dollars and words
+    const m = (v: number, signed?: boolean) => (usd ? dollars(v, !!signed) : signed ? inr(v) : rupees(v));
+    const b$ = (b: number) => (usd ? dollars(b, false) : rupees(b));
+    if (angel) {
+      return { money: m, unit: "INR", trade: "real trade", after: "after Angel One's charges", day: "IST day", lead: "Real money",
+        returnTip: (b) => (b ? `Net P&L ÷ ${b$(b)}, ${angel.lead}.` : "No capital basis to take a return on.") };
+    }
+    return { money: m, unit: usd ? "USD" : "INR", trade: "paper trade", after: "after all costs", day: "trading day", lead: "Paper",
+      returnTip: (b) => (!b ? "No capital basis to take a return on here."
+        : ownBasis ? `Net P&L ÷ the capital basis (${b$(b)}), ${ownBasis}, with no compounding.`
+          : `Net P&L ÷ the daily capital (${b$(b)}), with no compounding.`) };
+  }, [real, angel, usd, ownBasis]);
+  // "on Nifty" only where the panel is one market of the account (a Premium market tab), not where `market` is context
+  const oneMarket = target.mkt ? ` on ${target.market ?? target.mkt}` : "";
+  const eqWhose = real ? "this strategy's closed real trades"
+    : `this ${own ? "strategy" : "account"}'s closed paper trades${oneMarket}`;
 
   // the cumulative curve: equity from the capital at the start through each day's end
   const W = 680, H = 200, L = 78, R = 14, T = 14, B = 26;
@@ -99,6 +155,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
         ) : (<>
           <p className="dbd-lead">
             {real ? <>Capital basis: <b>{bal(cap)}</b>, {angel ? angel.lead : "the most margin this strategy held on Delta at one time"}</>
+              : ownBasis ? <>Capital basis: <b>{bal(cap)}</b>, {ownBasis}</>
               : <>Daily deployed capital: <b>{bal(cap)}{lakh}</b></>}
             <br />Period: <b>{day(r.first!)} – {day(r.last!)} {year}</b>
           </p>
@@ -114,6 +171,11 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                 + "that capital basis (the desk's Return % basis) with no compounding. A day is an IST day on which one of its real trades "
                 + "closed, as the desk counts its Trading days; days with none are left out."}
             </p>
+          ) : ownBasis ? (
+            <p className="ps-foot">
+              {`Returns use the net P&L, after all costs, of all ${r.trades} closed trades${target.market ? ` on ${target.market}` : ""}, on `
+                + `that capital basis (${bal(cap)}) with no compounding. A day is a day this strategy closed a trade; days with no trade are left out.`}
+            </p>
           ) : (
             <p className="ps-foot">
               Returns use the net P&amp;L, after all costs, of all {r.trades} closed trades{target.market ? ` on ${target.market}` : ""}, with the daily
@@ -123,10 +185,16 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
           <div className="pd-tiles dbd-tiles">
             <div className="pd-tile"><span className="ps-stat-label">Total net profit</span><span className={`pd-tile-val ${tone(r.total)}`}>{money(r.total)}</span></div>
-            <div className="pd-tile"><span className="ps-stat-label">Total return</span><span className={`pd-tile-val ${tone(r.totalRet)}`}>{pct(r.totalRet, 4)}</span></div>
-            <div className="pd-tile"><span className="ps-stat-label">Average daily return</span><span className={`pd-tile-val ${tone(r.avgDayRet)}`}>{pct(r.avgDayRet, 4)}</span></div>
+            <div className="pd-tile"><span className="ps-stat-label">Total return</span><span className={`pd-tile-val ${tone(r.totalRet)}`}>{rp(r.totalRet, 4)}</span></div>
+            <div className="pd-tile"><span className="ps-stat-label">Average daily return</span><span className={`pd-tile-val ${tone(r.avgDayRet)}`}>{rp(r.avgDayRet, 4)}</span></div>
             <div className="pd-tile"><span className="ps-stat-label">Trading days</span><span className="pd-tile-val">{r.days.length}</span></div>
             <div className="pd-tile"><span className="ps-stat-label">Average daily profit</span><span className={`pd-tile-val ${tone(r.avgDay)}`}>{money(r.avgDay ?? 0)}</span></div>
+          </div>
+
+          <div className="dbd-eq">
+            <EquityCurve title={`Equity · ${target.id}`} pickLabel={eqSeries.length > 1 ? "Market" : "Strategy"} series={eqSeries}
+              basis={eqWhose} kind={kind}
+              plotNote={`Cumulative net P&L of its closed ${real ? "real" : "paper"} trades${oneMarket} (${usd ? "USD" : "INR"})`} />
           </div>
 
           <h4 className="dbd-h">Daily performance</h4>
@@ -142,7 +210,8 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
           <h4 className="dbd-h">Trading calendar</h4>
           <DayCalendar days={strip} capital={cap || undefined} money={money}
-            basis={angel ? angel.basis : real ? `its most margin held at one time (${bal(cap)}, its Return % basis)` : `the daily capital (${bal(cap)})`} />
+            basis={angel ? angel.basis : real ? `its most margin held at one time (${bal(cap)}, its Return % basis)`
+              : ownBasis ? `the capital basis (${bal(cap)}, ${ownBasis})` : `the daily capital (${bal(cap)})`} />
 
           <h4 className="dbd-h">Daily consistency</h4>
           <Consistency days={strip} title={`${target.id} — Daily consistency`} />
@@ -162,12 +231,12 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                     <td>{day(d.date)}{d.provisional ? <span className="dbd-prov" title="Today's bars are not final yet"> provisional</span> : null}</td>
                     <td>{d.trades}</td><td>{d.wins}</td>
                     <td className={tone(d.pnl)}>{money(d.pnl)}</td>
-                    <td className={tone(d.ret)}>{pct(d.ret, 4)}</td>
+                    <td className={tone(d.ret)}>{rp(d.ret, 4)}</td>
                     <td className={tone(d.cum)}>{money(d.cum)}</td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot><tr><td>Total</td><td>{r.trades}</td><td>{r.wins}</td><td className={tone(r.total)}>{money(r.total)}</td><td className={tone(r.totalRet)}>{pct(r.totalRet, 4)}</td><td /></tr></tfoot>
+              <tfoot><tr><td>Total</td><td>{r.trades}</td><td>{r.wins}</td><td className={tone(r.total)}>{money(r.total)}</td><td className={tone(r.totalRet)}>{rp(r.totalRet, 4)}</td><td /></tr></tfoot>
             </table>
           </div>
 
@@ -186,7 +255,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
           </div>
 
           <h4 className="dbd-h">3. Cumulative profit growth</h4>
-          <p className="ps-foot dbd-tight">{real ? "Capital basis" : "Starting capital"} {bal(cap)} → {bal(cap + r.total)}</p>
+          <p className="ps-foot dbd-tight">{real || ownBasis ? "Capital basis" : "Starting capital"} {bal(cap)} → {bal(cap + r.total)}</p>
           <svg viewBox={`0 0 ${W} ${H}`} className="ps-curve-svg" role="img"
             aria-label={`Equity from ${bal(cap)} to ${bal(cap + r.total)}`}
             onMouseMove={(e) => {
@@ -216,7 +285,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <table className="ps-table dbd-table dbd-metrics">
               <thead><tr><th>Metric</th><th>Result</th></tr></thead>
               <tbody>
-                <tr><td>{angel ? angel.label : real ? "Capital basis (most margin held at once)" : "Daily capital"}</td><td>{bal(cap)}</td></tr>
+                <tr><td>{angel ? angel.label : real ? "Capital basis (most margin held at once)" : ownBasis ? "Capital basis" : "Daily capital"}</td><td>{bal(cap)}</td></tr>
                 <tr><td>Total trading days</td><td>{r.days.length}</td></tr>
                 <tr><td>Total trades</td><td>{r.trades}</td></tr>
                 <tr><td>Winning trades</td><td>{r.wins}</td></tr>
@@ -230,9 +299,9 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                 <tr><td>Peak cumulative profit</td><td className={tone(r.peak)}>{r.peak > 0 ? `${money(r.peak)} (${day(r.peakDate!)})` : "never above the start"}</td></tr>
                 <tr><td>Current cumulative profit</td><td className={tone(r.total)}>{money(r.total)}</td></tr>
                 <tr><td>Maximum day-end drawdown</td><td className={r.maxDd > 0 ? "ps-neg" : ""}>{bal(r.maxDd)}</td></tr>
-                <tr><td>{real ? "Drawdown relative to the capital basis" : "Drawdown relative to initial capital"}</td><td>{r.maxDdPct.toFixed(4)}%</td></tr>
-                <tr><td>Total return</td><td className={tone(r.totalRet)}>{pct(r.totalRet, 4)}</td></tr>
-                <tr><td>Average daily return</td><td className={tone(r.avgDayRet)}>{pct(r.avgDayRet, 4)}</td></tr>
+                <tr><td>{real || ownBasis ? "Drawdown relative to the capital basis" : "Drawdown relative to initial capital"}</td><td>{r.maxDdPct.toFixed(4)}%</td></tr>
+                <tr><td>Total return</td><td className={tone(r.totalRet)}>{rp(r.totalRet, 4)}</td></tr>
+                <tr><td>Average daily return</td><td className={tone(r.avgDayRet)}>{rp(r.avgDayRet, 4)}</td></tr>
               </tbody>
             </table>
           </div>
@@ -244,7 +313,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
               <thead><tr><th>Trading period</th><th>Estimated profit</th><th>Return</th></tr></thead>
               <tbody>
                 {r.projection.map((p) => (
-                  <tr key={p.days}><td>{p.days} day{p.days === 1 ? "" : "s"}</td><td className={tone(p.pnl)}>{money(p.pnl)}</td><td className={tone(p.ret)}>{pct(p.ret, 4)}</td></tr>
+                  <tr key={p.days}><td>{p.days} day{p.days === 1 ? "" : "s"}</td><td className={tone(p.pnl)}>{money(p.pnl)}</td><td className={tone(p.ret)}>{rp(p.ret, 4)}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -358,6 +427,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
         .dbd-who { margin-top: 3px; font-size: 12.5px; color: var(--text-muted); }
         .dbd-lead { margin: 14px 0 0; font-size: 13px; line-height: 1.6; }
         .dbd-tiles { margin-top: 14px; }
+        .dbd-eq { margin-top: 18px; }
         .dbd-h { margin: 22px 0 8px; font-size: 14px; font-weight: 800; }
         .dbd-tight { margin-top: 0; }
         .dbd-scroll { max-height: 460px; overflow-y: auto; }

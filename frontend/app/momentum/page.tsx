@@ -9,6 +9,7 @@ import ErrorBanner from "../../components/ErrorBanner";
 import EmptyState from "../../components/EmptyState";
 import FactoryDeskView from "../../components/FactoryDeskView";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   MomentumPosition,
@@ -45,6 +46,8 @@ export default function MomentumPage() {
   const [summary, setSummary] = useState<MomentumSummary | null>(null);
   const [board, setBoard] = useState<MomentumScore[]>([]);
   const ranks = useStrategyRanks("momentum");
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("momentum");
   const [positions, setPositions] = useState<MomentumPosition[]>([]);
   const [trades, setTrades] = useState<MomentumTrade[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -273,6 +276,7 @@ export default function MomentumPage() {
               </button>
             ))}
           </div>
+          <DayFilterBar sd={sd} ids={rows.map((r) => r.strategy_id)} />
         </div>
 
         {!rows.length ? (
@@ -295,12 +299,13 @@ export default function MomentumPage() {
                   <th>t-stat</th>
                   <th>Costs</th>
                   <th>Net P&amp;L</th>
+                  <DayHeads sd={sd} />
                   <th>Account</th>
                   <th>Verdict</th>
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(rows, ranks, (r) => r.strategy_id).map((r) => (
+                {sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
                   <Fragment key={r.strategy_id}>
                     <tr
                       className={`row ${r.verdict.toLowerCase()}`}
@@ -310,6 +315,8 @@ export default function MomentumPage() {
                       <td className="l sname">
                         {r.name}
                         {r.open_positions > 0 && <span className="live-dot" title={`${r.open_positions} open`} />}
+                        <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name} market="Momentum desk"
+                          capital={summary?.per_strategy_allocation} basis="its own paper account's capital" />
                       </td>
                       <td className="l"><span className="cat">{r.style_label}</span></td>
                       <td>{r.max_hold_days === 0 ? "intraday" : `${r.max_hold_days}d`}</td>
@@ -321,12 +328,13 @@ export default function MomentumPage() {
                       <td>{r.t_stat === null ? "-" : num(r.t_stat)}</td>
                       <td className="dim">{r.total_costs ? inr2(r.total_costs) : "-"}</td>
                       <td className={r.net_pnl >= 0 ? "gain" : "loss"}>{r.trades ? signed(r.net_pnl) : "-"}</td>
+                      <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_allocation} />
                       <td>{inr(r.allocated_capital)}</td>
                       <td><StatusPill label={r.verdict} tone={VERDICT_TONE[r.verdict]} /></td>
                     </tr>
                     {expanded === r.strategy_id && (
                       <tr className="expand">
-                        <td colSpan={ranks ? 14 : 13}>
+                        <td colSpan={(ranks ? 14 : 13) + (sd.ready ? 4 : 0)}>
                           <div className="why">
                             <div className="why-rationale">{r.rationale}</div>
                             <ul>

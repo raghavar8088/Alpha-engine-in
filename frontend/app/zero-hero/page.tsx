@@ -7,6 +7,7 @@ import DeskHistory from "../../components/DeskHistory";
 import ErrorBanner from "../../components/ErrorBanner";
 import Top10Book from "../../components/Top10Book";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   ZeroHeroDaily,
@@ -39,6 +40,8 @@ export default function ZeroHeroPage() {
   const [summary, setSummary] = useState<ZeroHeroSummary | null>(null);
   const [board, setBoard] = useState<ZeroHeroScore[]>([]);
   const ranks = useStrategyRanks("zero-hero");
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("zero-hero");
   const [open, setOpen] = useState<ZeroHeroPosition[]>([]);
   const [closed, setClosed] = useState<ZeroHeroPosition[]>([]);
   const [trades, setTrades] = useState<ZeroHeroTrade[]>([]);
@@ -167,6 +170,7 @@ export default function ZeroHeroPage() {
           <div className="controls">
             <input className="filter" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter by index or name…" />
           </div>
+          <DayFilterBar sd={sd} ids={rows.map((r) => r.strategy_id)} />
           {ranks && <RankNote board={ranks} />}
           <div className="table-scroll">
             <table className="data-table">
@@ -187,13 +191,18 @@ export default function ZeroHeroPage() {
                   <th>Best</th>
                   <th>Net P&amp;L</th>
                   <th>Account</th>
+                  <DayHeads sd={sd} />
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(rows, ranks, (r) => r.strategy_id).map((r) => (
+                {sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
-                    <td style={{ textAlign: "left" }} className="sname">{r.name}</td>
+                    <td style={{ textAlign: "left" }} className="sname">
+                      {r.name}
+                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name} market="Zero Hero Trades"
+                        capital={summary?.per_strategy_capital} basis="its own paper account's starting capital" />
+                    </td>
                     <td><span className="badge">{r.index}</span></td>
                     <td>{(r.otm_pct * 100).toFixed(2)}%</td>
                     <td>₹{r.max_premium}</td>
@@ -209,6 +218,7 @@ export default function ZeroHeroPage() {
                     <td className="gain">{r.trades ? signed(r.best_trade) : "—"}</td>
                     <td className={r.net_pnl >= 0 ? "gain" : "loss"}>{signed(r.net_pnl)}</td>
                     <td>{inr(r.capital)}</td>
+                    <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_capital} />
                   </tr>
                 ))}
               </tbody>

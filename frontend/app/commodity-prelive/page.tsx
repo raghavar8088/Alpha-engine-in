@@ -8,6 +8,7 @@ import ErrorBanner from "../../components/ErrorBanner";
 import EmptyState from "../../components/EmptyState";
 import NatGasBook from "./NatGasBook";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   CommodityPreliveBoard,
@@ -60,6 +61,8 @@ export default function CommodityPrelivePage() {
   // Ranked per (strategy, contract): the same strategy can be admitted on two contracts.
   const ranks = useStrategyRanks(tab === "desk" ? "commodity-prelive" : null);
   const rankId = (r: { strategy_id: string; symbol: string }) => `${r.strategy_id}|${r.symbol}`;
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays(tab === "desk" ? "commodity-prelive" : null);
   const [positions, setPositions] = useState<CommodityPrelivePosition[]>([]);
   const [trades, setTrades] = useState<CommodityPreliveTrade[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -518,6 +521,7 @@ export default function CommodityPrelivePage() {
               </button>
             ))}
           </div>
+          <DayFilterBar sd={sd} ids={(board?.rows ?? []).map(rankId)} />
         </div>
 
         {!board?.rows?.length ? (
@@ -544,11 +548,12 @@ export default function CommodityPrelivePage() {
                   <th>t-stat</th>
                   <th>Costs</th>
                   <th>Net P&amp;L</th>
+                  <DayHeads sd={sd} />
                   <th>Verdict</th>
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(board.rows, ranks, rankId).map((r) => {
+                {sortByRank(board.rows, ranks, rankId).filter((r) => sd.pass(rankId(r))).map((r) => {
                   const key = `${r.symbol}:${r.strategy_id}`;
                   return (
                     <Fragment key={key}>
@@ -561,6 +566,7 @@ export default function CommodityPrelivePage() {
                         <td className="l sname">
                           {r.name}
                           {r.open_positions > 0 && <span className="dot" />}
+                          <DayDetailsButton sd={sd} id={rankId(r)} name={r.name} market={r.symbol} />
                         </td>
                         <td className="l">
                           <span className="cat">{r.family_label}</span>
@@ -574,13 +580,14 @@ export default function CommodityPrelivePage() {
                         <td>{r.t_stat === null ? "-" : num(r.t_stat)}</td>
                         <td className="dim">{r.total_costs ? inr2(r.total_costs) : "-"}</td>
                         <td className={r.net_pnl >= 0 ? "gain" : "loss"}>{r.trades ? signed(r.net_pnl) : "-"}</td>
+                        <DayTds sd={sd} id={rankId(r)} />
                         <td>
                           <StatusPill label={r.verdict} tone={VERDICT_TONE[r.verdict]} />
                         </td>
                       </tr>
                       {expanded === key && (
                         <tr className="expand">
-                          <td colSpan={ranks ? 14 : 13}>
+                          <td colSpan={(ranks ? 14 : 13) + (sd.ready ? 4 : 0)}>
                             {r.admitted_because && (
                               <div className="why">
                                 <b>Admitted because:</b> {r.admitted_because}

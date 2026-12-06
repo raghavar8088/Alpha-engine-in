@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "./GlassPanel";
 import ErrorBanner from "./ErrorBanner";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "./StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
 import {
   StockBookKey,
   StockBookPosition,
@@ -28,6 +29,8 @@ export default function StockBookView({ book }: { book: StockBookKey }) {
   const [summary, setSummary] = useState<StockBookSummary | null>(null);
   const [board, setBoard] = useState<StockBookScore[]>([]);
   const ranks = useStrategyRanks("stock-books", { book });
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("stock-books", { book });
   const [rows, setRows] = useState<StockBookPosition[]>([]);
   const [posTab, setPosTab] = useState<PosTab>("OPEN");
   const [error, setError] = useState<string | null>(null);
@@ -125,6 +128,7 @@ export default function StockBookView({ book }: { book: StockBookKey }) {
             onChange={(e) => setFilter(e.target.value)}
           />
         </div>
+        <DayFilterBar sd={sd} ids={shown.map((r) => r.strategy_id)} />
         {shown.length === 0 ? (
           <div className="empty">
             No closed trades in this book yet. It follows the desk, so it fills as the desk&apos;s current
@@ -144,16 +148,18 @@ export default function StockBookView({ book }: { book: StockBookKey }) {
                   <th>Gross</th>
                   <th>Fees</th>
                   <th>Net P&amp;L</th>
+                  <DayHeads sd={sd} />
                   <th>Declined</th>
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(shown, ranks, (r) => r.strategy_id).map((r) => (
+                {sortByRank(shown, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td style={{ textAlign: "left" }}>
                       {r.is_anti && <span className="anti">ANTI</span>}
                       {r.strategy_name || r.strategy_id}
+                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.strategy_name || ""} market={summary?.label} />
                     </td>
                     <td>{r.trades}</td>
                     <td>{r.trades ? `${(r.win_rate * 100).toFixed(1)}%` : "—"}</td>
@@ -161,6 +167,7 @@ export default function StockBookView({ book }: { book: StockBookKey }) {
                     <td className={tone(r.gross_pnl)}>{signed(r.gross_pnl)}</td>
                     <td className="loss">{r.fees ? `−₹${r.fees.toLocaleString("en-IN", { maximumFractionDigits: 0 })}` : "—"}</td>
                     <td className={tone(r.net_pnl)}>{signed(r.net_pnl)}</td>
+                    <DayTds sd={sd} id={r.strategy_id} />
                     <td className={r.declined ? "loss" : "dim"}>{r.declined || "—"}</td>
                   </tr>
                 ))}

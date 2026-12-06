@@ -22,6 +22,32 @@ export type EqSeries = { key: string; label: string; days: EqDay[]; stats?: EqSt
   /** when its first real trade opened (epoch seconds): where "From the start" begins (6 Dec 2026, the owner's ask) */
   startedAt?: number | null };
 
+/** How the panel writes its money and words its trades. The same panel shows each strategy's curve in every "View all
+ *  details" (6 Dec 2026, the owner's ask): rupees or dollars, real or paper trades. Absent: Delta's real-money dollars,
+ *  as this page shows them. (`basisUsd` and `openUsd` above are then in this unit.) */
+export type EqKind = {
+  /** an amount; `signed`: with its + or − (a gain), else as a balance */
+  money: (v: number, signed?: boolean) => string;
+  /** the amounts' unit, for the axis: "USD", "INR" */
+  unit: string;
+  /** a trade, in words: "real trade", "paper trade" */
+  trade: string;
+  /** what its P&L is net of: "after Delta's fees" */
+  after: string;
+  /** a day, in words: "IST day", "trading day" */
+  day: string;
+  /** the note's lead: "Real money", "Paper" */
+  lead: string;
+  /** the Return card's tip, given the money a Return % is taken on (null: none) */
+  returnTip: (basis: number | null) => string;
+};
+export const DELTA_KIND: EqKind = {
+  money: (v, signed) => usd(v, signed),
+  unit: "USD", trade: "real trade", after: "after Delta's fees", day: "IST day", lead: "Real money",
+  returnTip: (b) => (b ? `Net P&L ÷ the most margin held at one time (${usd(b)}), the Total return basis of the boxes.`
+    : "No one margin to take a return on here: each book has its own."),
+};
+
 /** Several day lists as one, the same date added up, oldest first. */
 export function addDays(...lists: (EqDay[] | null | undefined)[]): EqDay[] {
   const m = new Map<string, EqDay>();
@@ -128,8 +154,9 @@ function niceTicks(lo: number, hi: number, n = 7): number[] {
   return out;
 }
 
-function CurveChart({ pts, height = 300, subject }: { pts: { date: string; value: number }[]; height?: number;
-  subject: string }) {
+function CurveChart({ pts, height = 300, subject, kind = DELTA_KIND }: { pts: { date: string; value: number }[];
+  height?: number; subject: string; kind?: EqKind }) {
+  const usd = kind.money;
   const wrapRef = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(900);
   const [hover, setHover] = useState<number | null>(null);
@@ -229,7 +256,7 @@ function CurveChart({ pts, height = 300, subject }: { pts: { date: string; value
         ))}
         <text x={pl + g.iw / 2} y={H - 6} textAnchor="middle" className="eqc-axis-t">Date</text>
         <text transform={`translate(14 ${pt + g.ih / 2}) rotate(-90)`} textAnchor="middle"
-          className="eqc-axis-t">{narrow ? "P&L (USD)" : "Cumulative P&L (USD)"}</text>
+          className="eqc-axis-t">{narrow ? `P&L (${kind.unit})` : `Cumulative P&L (${kind.unit})`}</text>
         <path d={g.area} fill={`url(#${gradId})`} />
         <path d={g.line} fill="none" stroke="var(--chart-s1)" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
         {h !== null && (
@@ -252,7 +279,7 @@ function CurveChart({ pts, height = 300, subject }: { pts: { date: string; value
       )}
       <table className="eqc-sr">
         <caption>{subject}: cumulative net P&amp;L at each day end</caption>
-        <thead><tr><th scope="col">Day</th><th scope="col">Cumulative P&amp;L (USD)</th></tr></thead>
+        <thead><tr><th scope="col">Day</th><th scope="col">{`Cumulative P&L (${kind.unit})`}</th></tr></thead>
         <tbody>{pts.map((p) => <tr key={p.date}><td>{longDate(p.date)}</td><td>{usd(p.value, true)}</td></tr>)}</tbody>
       </table>
     </div>
@@ -260,7 +287,8 @@ function CurveChart({ pts, height = 300, subject }: { pts: { date: string; value
 }
 
 // ── the panel ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-export default function EquityCurve({ title, pickLabel = "Strategy", series, basis, plotNote, wait, why }: {
+export default function EquityCurve({ title, pickLabel = "Strategy", series, basis, plotNote, wait, why,
+  kind = DELTA_KIND }: {
   /** e.g. "Equity · Bitcoin desk" */
   title: string;
   /** the first picker's name: "Strategy" on a desk, set or view; "Desk" for all desks */
@@ -275,7 +303,10 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
   wait?: boolean;
   /** the figures could not be read: why */
   why?: string | null;
+  /** its money and words; absent: Delta's real-money dollars */
+  kind?: EqKind;
 }) {
+  const usd = kind.money;
   const [sel, setSel] = useState<string | null>(null);
   const [period, setPeriod] = useState<PeriodKey>("all");
   // the panel's own width picks its layout (the page's column is narrower than the window beside the sidebar)
@@ -325,17 +356,16 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
   const opts = series.slice(1);
   const kpis: { k: string; v: string; icon: IconName; cls: string; tip: string }[] = [
     { k: "Net P&L", v: usd(net, true), icon: net < 0 ? "down" : "up", cls: tone(net),
-      tip: "The closed real trades' net P&L after Delta's fees, in the period shown." },
-    { k: "Total Trades", v: String(trades), icon: "layers", cls: "", tip: "Closed real trades in the period shown." },
-    { k: "Trading Days", v: String(days.length), icon: "calendar", cls: "", tip: "IST days on which a real trade closed." },
+      tip: `The closed ${kind.trade}s' net P&L ${kind.after}, in the period shown.` },
+    { k: "Total Trades", v: String(trades), icon: "layers", cls: "", tip: `Closed ${kind.trade}s in the period shown.` },
+    { k: "Trading Days", v: String(days.length), icon: "calendar", cls: "",
+      tip: `${kind.day.charAt(0).toUpperCase()}${kind.day.slice(1)}s on which a ${kind.trade} closed.` },
     { k: "Win Rate", v: trades ? `${((100 * wins) / trades).toFixed(1)}%` : "—", icon: "target", cls: "",
-      tip: "Closed real trades that made money after fees, of all closed." },
+      tip: `Closed ${kind.trade}s that made money ${kind.after}, of all closed.` },
     { k: "Max Drawdown", v: usd(maxDd, true), icon: "down", cls: maxDd < 0 ? "loss" : "",
       tip: perTrade ? "The deepest fall of the running P&L from its peak, trade by trade."
         : "The deepest fall of the curve from its peak, at day ends." },
-    { k: "Return", v: pct(ret), icon: "bars", cls: tone(ret),
-      tip: basisUsd ? `Net P&L ÷ the most margin held at one time (${usd(basisUsd)}), the Total return basis of the boxes.`
-        : "No one margin to take a return on here: each book has its own." },
+    { k: "Return", v: pct(ret), icon: "bars", cls: tone(ret), tip: kind.returnTip(basisUsd) },
   ];
   return (
     <section ref={boxRef} className={`eqc eqc-${size}`} aria-label={title}>
@@ -385,14 +415,14 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
       <div className="eqc-card">
         <div className="eqc-card-h">
           <span className="eqc-card-t">Equity Curve <span className="eqc-i" title={basis}><Icon name="info" size={15} /></span></span>
-          <span className="eqc-card-s">{plotNote ?? "Cumulative strategy P&L (USD)"}</span>
+          <span className="eqc-card-s">{plotNote ?? `Cumulative strategy P&L (${kind.unit})`}</span>
         </div>
         {pts.length >= 2 ? (
-          <CurveChart key={`${s?.key}:${period}`} pts={pts}
+          <CurveChart key={`${s?.key}:${period}`} pts={pts} kind={kind}
             subject={`${title}${s && s !== series[0] ? ` · ${s.label}` : ""}`} />
         ) : (
           <div className="eqc-empty">{why ? `The figures could not be read: ${why}` : wait ? "Loading…"
-            : period === "all" ? "The curve appears once a real trade has closed." : "No real trade closed in this period."}</div>
+            : period === "all" ? `The curve appears once a ${kind.trade} has closed.` : `No ${kind.trade} closed in this period.`}</div>
         )}
       </div>
 
@@ -411,7 +441,7 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
 
       <p className="eqc-note">
         <span className="eqc-note-i"><Icon name="info" size={16} /></span>
-        <span><b>Real money:</b>{` the running total of ${basis}, after Delta's fees, at the end of each IST day a trade closed.`}</span>
+        <span><b>{`${kind.lead}:`}</b>{` the running total of ${basis}, ${kind.after}, at the end of each ${kind.day} a trade closed.`}</span>
       </p>
 
       <style jsx>{`

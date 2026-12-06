@@ -10,6 +10,7 @@ import FactoryDeskView from "../../components/FactoryDeskView";
 import SellingEachAccounts from "./SellingEachAccounts";
 import { IndiaV2Tab } from "../premium-strategies/IndiaV2";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   SellingDay,
@@ -32,6 +33,10 @@ const inr2 = (v: number | null | undefined) =>
   v === null || v === undefined ? "-" : v.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 const pct = (v: number | null | undefined, d = 1) =>
   v === null || v === undefined ? "-" : `${v.toFixed(d)}%`;
+// A strategy's own margin account (₹10 lakh each), the return basis of its Daily performance: the leaderboard's
+// Allocated is that account plus the row's net P&L (routes/prelive_selling.py), an ANTI row's too.
+const ownCapital = (s: SellingScore) =>
+  s.allocated_capital === null || s.allocated_capital === undefined ? null : Math.round(s.allocated_capital - s.net_pnl);
 
 /** SELL legs are the risk; BUY legs are protection. Colouring them differently is the
  *  fastest way to see whether a structure is defined-risk or naked at a glance. */
@@ -51,6 +56,9 @@ export default function PreLiveSellingPage() {
   const [status, setStatus] = useState<SellingDeskStatus | null>(null);
   const [scores, setScores] = useState<SellingScore[]>([]);
   const ranks = useStrategyRanks("prelive-selling");
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank (its
+  // closed trades only, so no In-a-trade filter)
+  const sd = useStrategyDays("prelive-selling");
   const [trades, setTrades] = useState<SellingTrade[]>([]);
   const [equity, setEquity] = useState<SellingEquityPoint[]>([]);
   const [days, setDays] = useState<SellingDay[]>([]);
@@ -313,6 +321,7 @@ export default function PreLiveSellingPage() {
       </GlassPanel>
 
       <GlassPanel title="Strategy leaderboard">
+        <DayFilterBar sd={sd} ids={scores.map((s) => s.strategy_id)} />
         {!scores.length ? (
           <div className="empty">No closed trades yet.</div>
         ) : (
@@ -328,13 +337,18 @@ export default function PreLiveSellingPage() {
                   <th>PF</th>
                   <th>Net P&amp;L</th>
                   <th>Allocated</th>
+                  <DayHeads sd={sd} />
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(scores, ranks, (s) => s.strategy_id).map((s) => (
+                {sortByRank(scores, ranks, (s) => s.strategy_id).filter((s) => sd.pass(s.strategy_id)).map((s) => (
                   <tr key={s.strategy_id}>
                     {ranks && <RankTd board={ranks} id={s.strategy_id} />}
-                    <td style={{ textAlign: "left" }}>{s.strategy_id}</td>
+                    <td style={{ textAlign: "left" }}>
+                      {s.strategy_id}
+                      <DayDetailsButton sd={sd} id={s.strategy_id} market="Index Option Selling"
+                        capital={ownCapital(s)} basis="its own margin account's starting capital" />
+                    </td>
                     <td>{s.trades}</td>
                     {/* Shown for reference only. This desk is not judged on win rate —
                         premium selling routinely wins 80%+ while losing money. */}
@@ -348,6 +362,7 @@ export default function PreLiveSellingPage() {
                       {s.net_pnl >= 0 ? "+" : ""}₹{inr(s.net_pnl)}
                     </td>
                     <td>₹{inr(s.allocated_capital)}</td>
+                    <DayTds sd={sd} id={s.strategy_id} capital={ownCapital(s)} />
                   </tr>
                 ))}
               </tbody>

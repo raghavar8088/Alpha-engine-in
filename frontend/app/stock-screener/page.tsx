@@ -28,6 +28,7 @@ import ChartinkPanel from "../../components/ChartinkPanel";
 import StockAnalysis from "../../components/StockAnalysis";
 import AnalysedStocks from "../../components/AnalysedStocks";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   fetchScreenerConfig, fetchScreenerSummary, fetchScreenerMomentum,
@@ -117,6 +118,8 @@ export default function StockScreenerPage() {
   const [paper, setPaper] = useState<ScreenerPaperSummary | null>(null);
   // The paper desk's board is one row per signal family; ranked the same way as every desk.
   const familyRanks = useStrategyRanks(tab === "paper" ? "screener-paper" : null);
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const familyDays = useStrategyDays(tab === "paper" ? "screener-paper" : null);
   const [paperPos, setPaperPos] = useState<ScreenerPaperPositions | null>(null);
   const [volWindow, setVolWindow] = useState("1d");
   const [volState, setVolState] = useState("");
@@ -949,6 +952,7 @@ Click for the full reason stack`,
                     }))}
                 />
                 {familyRanks && <RankNote board={familyRanks} />}
+                <DayFilterBar sd={familyDays} ids={paper.families.map((f) => f.family)} />
                 <div className="tablewrap">
                   <table>
                     <thead><tr>
@@ -957,15 +961,19 @@ Click for the full reason stack`,
                       <th title="Gross profit divided by gross loss — above 1 means it makes money">PF</th>
                       <th title="Average net rupees per trade">Expectancy</th>
                       <th title="Average multiple of the risk taken">Avg R</th>
-                      <th>Costs paid</th><th>Net P&amp;L</th><th>ROI</th><th>Schedule</th>
+                      <th>Costs paid</th><th>Net P&amp;L</th><th>ROI</th><DayHeads sd={familyDays} /><th>Schedule</th>
                     </tr></thead>
                     <tbody>
-                      {sortByRank(paper.families, familyRanks, (f) => f.family).map((f) => (
+                      {sortByRank(paper.families, familyRanks, (f) => f.family).filter((f) => familyDays.pass(f.family)).map((f) => (
                         <tr key={f.family}
                           className={paperFamily === f.family ? "clickable sel" : "clickable"}
                           onClick={() => setPaperFamily(paperFamily === f.family ? "" : f.family)}>
                           {familyRanks && <RankTd board={familyRanks} id={f.family} />}
-                          <td className="l"><b>{f.label}</b></td>
+                          <td className="l">
+                            <b>{f.label}</b>
+                            <DayDetailsButton sd={familyDays} id={f.family} name={f.label} market="Stock Screener · Paper Desk"
+                              capital={f.capital} basis="its own paper book's capital, the ROI column's basis" />
+                          </td>
                           <td className="dim">{f.open_positions}</td>
                           <td className="dim">{f.trades}</td>
                           <td>{f.win_rate === null ? "—" : f.win_rate + "%"}</td>
@@ -975,6 +983,7 @@ Click for the full reason stack`,
                           <td className="dim">{money(f.fees)}</td>
                           <td className={cls(f.net_pnl)}><b>{money(f.net_pnl)}</b></td>
                           <td className={cls(f.roi_pct)}>{pct(f.roi_pct, 2)}</td>
+                          <DayTds sd={familyDays} id={f.family} capital={f.capital} />
                           <td className="dim">{f.product}</td>
                         </tr>
                       ))}

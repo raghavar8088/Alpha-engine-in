@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import DeskHistory from "../../components/DeskHistory";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   NatGasPosition,
   NatGasStrategy,
@@ -40,6 +41,8 @@ export default function NatGasBook() {
   const [strats, setStrats] = useState<NatGasStrategy[]>([]);
   const ranks = useStrategyRanks("natgas");
   const rankId = (s: NatGasStrategy) => `${s.template}:${s.timeframe}`;
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays("natgas");
   const [open, setOpen] = useState<NatGasPosition[]>([]);
   const [closed, setClosed] = useState<NatGasPosition[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -149,6 +152,7 @@ export default function NatGasBook() {
       </div>
 
       <GlassPanel title="The two strategies — their record in THIS book">
+        <DayFilterBar sd={sd} ids={strats.map(rankId)} />
         {ranks && <RankNote board={ranks} />}
         <div className="wrap">
           <table>
@@ -157,14 +161,15 @@ export default function NatGasBook() {
                 {ranks && <RankTh />}
                 <th className="l">Strategy</th><th className="l">Family</th><th>TF</th><th>Trades</th>
                 <th>Win %</th><th>PF</th><th>Expectancy</th><th>Max DD</th><th>T-stat</th>
-                <th>Costs</th><th>Realised</th><th>Unrealised</th><th>Verdict</th>
+                <th>Costs</th><th>Realised</th><th>Unrealised</th><DayHeads sd={sd} /><th>Verdict</th>
               </tr>
             </thead>
             <tbody>
-              {sortByRank(strats, ranks, rankId).map((s) => (
+              {sortByRank(strats, ranks, rankId).filter((s) => sd.pass(rankId(s))).map((s) => (
                 <tr key={`${s.template}:${s.timeframe}`}>
                   {ranks && <RankTd board={ranks} id={rankId(s)} />}
-                  <td className="l"><b>{s.name}</b>{s.open_positions > 0 && <span className="dot" title="position open" />}</td>
+                  <td className="l"><b>{s.name}</b>{s.open_positions > 0 && <span className="dot" title="position open" />}
+                    <DayDetailsButton sd={sd} id={rankId(s)} name={s.name} market={sum?.symbol} /></td>
                   <td className="l"><span className="fam">{s.family_label}</span></td>
                   <td>{s.timeframe}</td>
                   <td>{s.trades}</td>
@@ -176,10 +181,11 @@ export default function NatGasBook() {
                   <td>{rs(s.total_costs, 2)}</td>
                   <td className={tone(s.realized_pnl)}>{money(s.realized_pnl)}</td>
                   <td className={tone(s.unrealized_pnl)}>{money(s.unrealized_pnl)}</td>
+                  <DayTds sd={sd} id={rankId(s)} />
                   <td><span className={`verdict ${s.verdict.toLowerCase()}`} title={s.verdict_reasons.join(" · ")}>{s.verdict}</span></td>
                 </tr>
               ))}
-              {!strats.length && <tr><td colSpan={ranks ? 14 : 13} className="empty">Loading roster…</td></tr>}
+              {!strats.length && <tr><td colSpan={(ranks ? 14 : 13) + (sd.ready ? 4 : 0)} className="empty">Loading roster…</td></tr>}
             </tbody>
           </table>
         </div>

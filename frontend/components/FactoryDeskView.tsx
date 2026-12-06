@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "./GlassPanel";
 import ErrorBanner from "./ErrorBanner";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "./StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
 import { DAY_COL_TITLES, dayCell, istDaysSince, pctCell, perDayTraded, toneOf, totalReturnPct } from "../lib/dayReturns";
 import {
   FactoryDeskKey,
@@ -38,6 +39,9 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
   const [positions, setPositions] = useState<FactoryPosition[]>([]);
   const [error, setError] = useState<string | null>(null);
   const ranks = useStrategyRanks("factory-desks", { desk });
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank; in
+  // dollars where this tab's money is (the gold tab), by the same test as `usd` below
+  const sd = useStrategyDays("factory-desks", { desk }, { usd: summary?.currency === "USD" });
 
   const usd = summary?.currency === "USD";
   const money = useCallback(
@@ -146,6 +150,7 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
             <input type="checkbox" checked={onlyTraded} onChange={(e) => setOnlyTraded(e.target.checked)} /> only strategies that have traded
           </label>
         </div>
+        <DayFilterBar sd={sd} ids={shown.map((r) => r.strategy_id)} />
         {ranks && <RankNote board={ranks} />}
         {!shown.length ? (
           <div className="empty">
@@ -167,6 +172,8 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
                   <th>PF</th>
                   <th>Charges</th>
                   <th>Net P&amp;L</th>
+                  {/* the four Daily performance columns follow the strategy's results: Net P&L, or Avg / day on the gold tab */}
+                  {!dayColumns && <DayHeads sd={sd} />}
                   <th>Open</th>
                   {dayColumns && (
                     <>
@@ -174,12 +181,13 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
                       <th title={`Days since this tab began trading (${startedOn ?? "—"}), today counted`}>Total days</th>
                       <th title={`${DAY_COL_TITLES.ret} (its ${unit})`}>Total return</th>
                       <th title={DAY_COL_TITLES.avg}>Avg / day</th>
+                      <DayHeads sd={sd} />
                     </>
                   )}
                 </tr>
               </thead>
               <tbody>
-                {sortByRank(shown, ranks, (r) => r.strategy_id).map((r) => {
+                {sortByRank(shown, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => {
                   const ret = r.trades || r.open_positions
                     ? totalReturnPct(r.net_pnl, r.unrealized_pnl, summary?.per_strategy_capital) : null;
                   const avg = perDayTraded(ret, r.days_traded);
@@ -188,6 +196,10 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td style={{ textAlign: "left" }}>
                       <span className="dim">{r.strategy_id}</span> {r.name}
+                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name}
+                        market={summary ? `Strategy Factory · ${summary.module}` : undefined}
+                        capital={summary?.per_strategy_capital}
+                        basis={usd ? "its own sleeve's capital" : "its own paper account's capital"} />
                     </td>
                     <td className="dim">{r.family}</td>
                     <td><span className="badge">{r.timeframe}</span></td>
@@ -196,6 +208,7 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
                     <td>{r.profit_factor == null ? "—" : r.profit_factor.toFixed(2)}</td>
                     <td className="loss">{r.fees ? money(-r.fees, 2) : "—"}</td>
                     <td className={tone(r.net_pnl)}>{r.trades ? signed(r.net_pnl) : "—"}</td>
+                    {!dayColumns && <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_capital} />}
                     <td>{r.open_positions ? `${r.open_positions} · ${signed(r.unrealized_pnl)}` : "—"}</td>
                     {dayColumns && (
                       <>
@@ -203,6 +216,7 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
                         <td>{dayCell(totalDays)}</td>
                         <td className={toneOf(ret)}>{pctCell(ret)}</td>
                         <td className={toneOf(avg)}>{pctCell(avg)}</td>
+                        <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_capital} />
                       </>
                     )}
                   </tr>

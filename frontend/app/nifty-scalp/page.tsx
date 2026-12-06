@@ -10,6 +10,7 @@ import Top10Book from "../../components/Top10Book";
 import PickedAccounts from "./PickedAccounts";
 import ReadyLive from "./ReadyLive";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
+import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
 import {
   refreshing,
   fetchNiftyScalpSummary,
@@ -92,6 +93,8 @@ export default function NiftyScalpPage() {
   const [summary, setSummary] = useState<NiftyScalpSummary | null>(null);
   const [board, setBoard] = useState<NiftyScalpScore[]>([]);
   const ranks = useStrategyRanks(tab === "leaderboard" ? "nifty-scalp" : null);
+  // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank
+  const sd = useStrategyDays(tab === "leaderboard" ? "nifty-scalp" : null);
   const [frames, setFrames] = useState<NiftyScalpTimeframe[]>([]);
   const [open, setOpen] = useState<NiftyScalpPosition[]>([]);
   const [closed, setClosed] = useState<NiftyScalpPosition[]>([]);
@@ -203,15 +206,20 @@ export default function NiftyScalpPage() {
 
       {tab === "leaderboard" && (
         <GlassPanel title={`Strategy leaderboard${tf ? ` · ${tf}` : ` · all ${summary?.strategy_count ?? 504}`}`}>
+          <DayFilterBar sd={sd} ids={board.map((r) => r.strategy_id)} />
           {ranks && <RankNote board={ranks} />}
           <div className="table-scroll">
             <table className="data-table">
-              <thead><tr>{ranks && <RankTh />}<th style={{ textAlign: "left" }}>Strategy</th><th>TF</th><th>Style</th><th>Family</th><th>Trades</th><th>Win %</th><th>Gross</th><th>Fees</th><th>Net P&amp;L</th><th>ROI</th></tr></thead>
+              <thead><tr>{ranks && <RankTh />}<th style={{ textAlign: "left" }}>Strategy</th><th>TF</th><th>Style</th><th>Family</th><th>Trades</th><th>Win %</th><th>Gross</th><th>Fees</th><th>Net P&amp;L</th><th>ROI</th><DayHeads sd={sd} /></tr></thead>
               <tbody>
-                {sortByRank(board, ranks, (r) => r.strategy_id).map((r) => (
+                {sortByRank(board, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
-                    <td style={{ textAlign: "left" }}>{r.template}</td>
+                    <td style={{ textAlign: "left" }}>
+                      {r.template}
+                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name || r.template} market="NIFTY 50 Option Scalping"
+                        capital={summary?.per_strategy_capital} basis="its own paper capital on the desk, the ROI column's basis" />
+                    </td>
                     <td><span className="badge">{r.timeframe}</span></td>
                     <td style={{ fontSize: 11 }}>{r.style}</td>
                     <td style={{ fontSize: 11 }}>{r.family}</td>
@@ -221,6 +229,7 @@ export default function NiftyScalpPage() {
                     <td className="loss">−₹{inr(r.fees)}</td>
                     <td className={cls(r.net_pnl)}>{r.net_pnl >= 0 ? "+" : ""}₹{inr(r.net_pnl)}</td>
                     <td className={cls(r.roi_pct)}>{roiPct(r.roi_pct, 2)}</td>
+                    <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_capital} />
                   </tr>
                 ))}
               </tbody>

@@ -21,6 +21,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.api.deps import get_current_user
 from app.services.response_cache import cached
+from app.services import strategy_days
 from app.services.strategy_rank_desks import TTL_BY_DESK, clean_params, desk_ranks, known
 
 router = APIRouter(prefix="/api/strategy-rank", tags=["strategy-rank"])
@@ -49,3 +50,53 @@ async def strategy_rank(
     key = "strategy-rank:" + board + ":" + "&".join(f"{k}={v}" for k, v in sorted(params.items()))
     return await cached(key, lambda: desk_ranks(board, params), ttl=TTL_BY_DESK.get(board, TTL_SECONDS),
                         fresh=fresh)
+
+
+# -- each strategy's days and trades (6 Dec 2026): every leaderboard's Daily performance and View all details -------
+# services/strategy_days.py. Read-only; same boards, filters, P&L and days as the Rank, plus the Tournament.
+
+DAYS_TTL_SECONDS = 60.0
+
+
+def _days_params(board: str, raw: dict) -> dict[str, str]:
+    if not strategy_days.known(board):
+        raise HTTPException(404, f"no daily record for a board called {board!r}")
+    try:
+        return strategy_days.clean_params(board, raw)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@router.get("/{board}/days")
+async def strategy_board_days(
+    board: str,
+    book: str | None = Query(None),
+    desk: str | None = Query(None),
+    side: str | None = Query(None),
+    symbol: str | None = Query(None),
+    venue: str | None = Query(None),
+    fresh: bool = Query(False),
+    _user: dict = Depends(get_current_user),
+):
+    params = _days_params(board, {"book": book, "desk": desk, "side": side, "symbol": symbol, "venue": venue})
+    key = "strategy-days:" + board + ":" + "&".join(f"{k}={v}" for k, v in sorted(params.items()))
+    return await cached(key, lambda: strategy_days.board_days(board, params), ttl=DAYS_TTL_SECONDS, fresh=fresh)
+
+
+@router.get("/{board}/trades")
+async def strategy_board_trades(
+    board: str,
+    id: str = Query(..., min_length=1, max_length=64),
+    book: str | None = Query(None),
+    desk: str | None = Query(None),
+    side: str | None = Query(None),
+    symbol: str | None = Query(None),
+    venue: str | None = Query(None),
+    fresh: bool = Query(False),
+    _user: dict = Depends(get_current_user),
+):
+    params = _days_params(board, {"book": book, "desk": desk, "side": side, "symbol": symbol, "venue": venue})
+    if not strategy_days.safe_id(id):
+        raise HTTPException(400, "bad id")
+    key = "strategy-trades:" + board + ":" + id + ":" + "&".join(f"{k}={v}" for k, v in sorted(params.items()))
+    return await cached(key, lambda: strategy_days.board_trades(board, params, id), ttl=30.0, fresh=fresh)
