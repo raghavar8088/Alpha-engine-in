@@ -20,6 +20,8 @@ LAB = ROOT / "youtube-video-explainer-reviewed" / "evidence"
 OUT = ROOT / "frontend" / "app" / "premium-strategies" / "indexV2Data.ts"
 DEFAULT_START = "2026-12-02T03:45:00Z"
 SEARCH_START = "2026-12-04T03:45:00Z"     # batch 2 (the YouTube search): added to the desk on 3 Dec at night
+SEARCH3_START = "2026-12-07T03:45:00Z"    # batch 3 (the wider search): added to the desk on 6 Dec, first session Mon 7 Dec
+BATCH_OF = {"picks_S5": "search", "picks_S6": "search3"}   # pick files of the searches; the others are the 100-channel list
 
 import iv_quotes as Q  # noqa: E402
 import iv_spec as SP  # noqa: E402
@@ -54,22 +56,24 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     start = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_START
     reg = json.loads((HERE / "registry" / "channels.json").read_text(encoding="utf-8"))
-    s5 = HERE / "registry" / "search_S5.json"
-    hits = (json.loads(s5.read_text(encoding="utf-8")).get("videos") or {}) if s5.exists() else {}
-    global SEARCH_HITS, SEARCH_NEW, SEARCH_QUERIES
-    SEARCH_HITS, SEARCH_NEW = len(hits), sum(1 for v in hits.values() if not v.get("covered"))
-    SEARCH_QUERIES = len({q for v in hits.values() for q in v.get("queries", [])})
+    hit = {}
+    for b, name in (("search", "search_S5.json"), ("search3", "search_S6.json")):
+        f = HERE / "registry" / name
+        hits = (json.loads(f.read_text(encoding="utf-8")).get("videos") or {}) if f.exists() else {}
+        hit[b] = {"hits": len(hits), "new": sum(1 for v in hits.values() if not v.get("covered")),
+                  "queries": len({q for v in hits.values() for q in v.get("queries", [])})}
     picks = []
     for f in sorted((HERE / "catalogue").glob("picks_*.tsv")):
         for line in f.read_text(encoding="utf-8").splitlines()[1:]:
             c = line.split("\t")
             if len(c) >= 4 and re.fullmatch(r"[A-Za-z0-9_-]{11}", c[0]):
-                picks.append({"v": c[0], "key": c[1], "why": c[3], "batch": "search" if f.stem == "picks_S5" else "list"})
+                picks.append({"v": c[0], "key": c[1], "why": c[3], "batch": BATCH_OF.get(f.stem, "list")})
     checks = json.loads((HERE / "results" / "checks.json").read_text(encoding="utf-8"))
     morning = json.loads((HERE / "results" / "checks_morning.json").read_text(encoding="utf-8")) if (HERE / "results" / "checks_morning.json").exists() else {}
     bt = json.loads((HERE / "results" / "backtest.json").read_text(encoding="utf-8"))
     full = {r.sid: r.name for r in IS._NEW}
     READ_NOTES = getattr(SP, "READ_NOTES", {})          # videos read in full that hold no method (video -> what they are)
+    SCREENED = getattr(SP, "SCREENED", {})              # batch 3: videos screened from their captions only (video -> outcome)
     # the records citing each video
     cites: dict = {}
     for s in SP.STRATEGIES:
@@ -102,8 +106,9 @@ def main() -> None:
                        "cuts": (ck.get("cuts") or 0) + (mk.get("cuts") or 0), "days": ck.get("days")},
             "backtest": {k: b.get(k) for k in ("trades", "wins", "win_rate", "net", "return_pct", "profit_factor", "max_dd_pct",
                                                 "days_traded", "green_days")} | {"curve": b.get("curve") or []},
-            # batch 2 went onto the desk on 3 Dec at night: its first session is 4 Dec (the desk never back-fills)
-            "paperStart": start if s.get("batch") != "search" else SEARCH_START,
+            # batch 2 went onto the desk on 3 Dec at night, batch 3 on 6 Dec: their first sessions are 4 and 7 Dec (the desk
+            # never back-fills)
+            "paperStart": {"search": SEARCH_START, "search3": SEARCH3_START}.get(s.get("batch", "list"), start),
         })
     not_coded = [{"id": nid, "name": name, "channel": ch, "videos": [{"v": v, "title": vmeta(v)["title"]} for v in vids],
                   "status": status, "reason": why, "duplicateOf": dup} for (nid, name, ch, vids, status, why, dup) in SP.NOT_CODED]
@@ -127,26 +132,34 @@ def main() -> None:
                          "channelId": r.get("pick") or "", "section": r["section"], "focus": r.get("focus") or "",
                          "earlier": r.get("earlier") or "", "uncertain": bool(r.get("unsure")), "videos": vids, "coded": sorted(set(coded)),
                          "skipped": "" if vids else SP.SKIPPED.get(r["key"], "no strategy-titled video found in the channel's uploads")})
-    # batch 2: the videos found by the YouTube search (picks_S5.tsv), each with what it gave
+    # batches 2 and 3: the videos found by the YouTube searches (picks_S5.tsv, picks_S6.tsv), each with what it gave
     search = []
-    for p in (q for q in picks if q["batch"] == "search"):
+    for p in (q for q in picks if q["batch"] != "list"):
         mv = vmeta(p["v"])
         man = manifest(p["v"])
         recs = cites.get(p["v"], [])
-        what = ("; ".join(f"{i}: {LABEL.get(st, st)}" for i, st, _n in recs) or READ_NOTES.get(p["v"])
+        what = ("; ".join(f"{i}: {LABEL.get(st, st)}" for i, st, _n in recs) or READ_NOTES.get(p["v"]) or SCREENED.get(p["v"])
                 or ("not read: no readable captions" if not mv["captions"] else "captions saved, not read yet"))
-        search.append({"id": p["v"], "title": mv["title"], "channel": ((man.get("meta") or {}).get("channel") or "").strip(),
+        search.append({"id": p["v"], "batch": p["batch"], "title": mv["title"],
+                       "channel": ((man.get("meta") or {}).get("channel") or "").strip(),
                        "uploaded": mv["uploaded"], "minutes": mv["minutes"], "captions": mv["captions"], "what": what,
                        "coded": [i for i, st, _n in recs if st == "coded"]})
-    n_read = sum(1 for p in picks if p["v"] in cites or p["v"] in READ_NOTES)
-    n_captioned = sum(1 for p in picks if vmeta(p["v"])["captions"])
+    early = [p for p in picks if p["batch"] != "search3"]       # the list and batch 2 (batch 3 is counted on its own)
+    n_read = sum(1 for p in early if p["v"] in cites or p["v"] in READ_NOTES)
+    n_captioned = sum(1 for p in early if vmeta(p["v"])["captions"])
+    s2 = [x for x in search if x["batch"] == "search"]
+    s3 = [x for x in search if x["batch"] == "search3"]
     cnt = Counter(x["status"] for x in not_coded)
     meta = {"built": SP.BUILT, "paperStart": start, "channels": len(reg), "channelsFound": sum(1 for r in reg.values() if r.get("pick")),
-            "channelsWithPicks": len(by_key), "videos": len(picks), "read": n_read, "captioned": n_captioned, "coded": len(strategies),
-            "listVideos": sum(1 for p in picks if p["batch"] == "list"), "searchVideos": len(search),
-            "searchRead": sum(1 for x in search if x["what"] not in ("captions saved, not read yet",) and not x["what"].startswith("not read")),
+            "channelsWithPicks": len(by_key), "videos": len(early), "read": n_read, "captioned": n_captioned, "coded": len(strategies),
+            "listVideos": sum(1 for p in picks if p["batch"] == "list"), "searchVideos": len(s2),
+            "searchRead": sum(1 for x in s2 if x["what"] not in ("captions saved, not read yet",) and not x["what"].startswith("not read")),
             "searchCoded": sum(1 for s in strategies if s.get("batch") == "search"),
-            "searchHits": SEARCH_HITS, "searchNew": SEARCH_NEW, "searchQueries": SEARCH_QUERIES,
+            "searchHits": hit["search"]["hits"], "searchNew": hit["search"]["new"], "searchQueries": hit["search"]["queries"],
+            "search3Videos": len(s3), "search3Screened": sum(1 for x in s3 if not x["what"].startswith("not read") and x["what"] != "captions saved, not read yet"),
+            "search3Read": sum(1 for x in s3 if x["id"] in cites or x["id"] in READ_NOTES),
+            "search3Coded": sum(1 for s in strategies if s.get("batch") == "search3"), "search3Start": SEARCH3_START,
+            "search3Hits": hit["search3"]["hits"], "search3New": hit["search3"]["new"], "search3Queries": hit["search3"]["queries"],
             "notCoded": len(not_coded), "blocked": cnt.get("blocked", 0), "duplicates": cnt.get("duplicate", 0),
             "concept": cnt.get("concept", 0), "incomplete": cnt.get("incomplete", 0),
             "checked": sum(1 for s in strategies if s["checks"]["lookahead"] and s["checks"]["fills"]),
@@ -174,7 +187,7 @@ def main() -> None:
             "export type IvVideo = { id: string; title: string; uploaded: string; minutes: number; captions: string; what: string; why: string };\n"
             "export type IvChannel = { pos: number; key: string; name: string; found: string; channelId: string; section: string;\n"
             "  focus: string; earlier: string; uncertain: boolean; videos: IvVideo[]; coded: string[]; skipped: string };\n"
-            "export type IvSearch = { id: string; title: string; channel: string; uploaded: string; minutes: number; captions: string;\n"
+            "export type IvSearch = { id: string; batch: string; title: string; channel: string; uploaded: string; minutes: number; captions: string;\n"
             "  what: string; coded: string[] };\n\n")
     body = (f"export const IV_META = {json.dumps(meta, ensure_ascii=False)};\n"
             f"export const IV: IvStrategy[] = {json.dumps(strategies, ensure_ascii=False, indent=1)};\n"

@@ -18,7 +18,8 @@ collection: the channel shortlist's NIFTY option books (list E), the Indian "Ver
 | Save captions (no media) | `node iv_fetch.mjs [--only ids] [--lang en]` | the Video Lab's `evidence/<id>-<time>/` |
 | Read | `node iv_scan.mjs <id>` (rule-dense passages), `node iv_read.mjs <id> [from] [to]` | |
 | Rules, quotes, what was not coded | by hand | `iv_spec.py` |
-| Code | `iv_opt.py`, registered by `iv_strategies.py` into the 11-channel registry | 6 strategies on NIFTY options |
+| Code | `iv_opt.py` (batches 1-2) and `iv_b3.py` (batch 3), registered by `iv_strategies.py` into the 11-channel registry | 65 strategies on NIFTY options |
+| One new strategy, before it is registered | `python -I iv_try.py <snippet.py> --cuts 40 --at 09:31,10:01,11:16,13:31,14:46` | look-ahead, fills and counts of one snippet |
 | Quotes against the transcripts | `python -I iv_quotes.py` | every stated rule's quote found at its time |
 | Look-ahead and fill checks | `python -I iv_checks.py 60 23`; `IV_CUTS_AT=09:27,09:51 python -I iv_checks.py` | `results/checks.json` |
 | Backtest on the recorded chain | `python -I iv_backtest.py` | `results/backtest.json` |
@@ -83,3 +84,37 @@ half-bookings through the engine's `partial_flag`): TDH-01, PHN-01, PRB-01, ATN-
 VJI-01, DKN-01, DKN-02. The other 52 are in `iv_spec.NOT_CODED` (or `READ_NOTES` when the captions are another
 language's auto-captions). Same look-ahead (random + morning cuts, with 9:22-10:31 minutes for the opening strategies)
 and fill checks; first paper session 4 Dec 2026 (added to the desk on 3 Dec at night; it never back-fills).
+
+**Batch 3: the wider YouTube search (4-6 Dec 2026, the owner's ask "do more research, get 50 more strategies").**
+`node iv_search.mjs 40 --set S6` ran 85 more searches (times of day, indicators the first set missed, price action, the
+option's own chart, open interest, expiry day, backtested and algo methods, regional languages): 2,120 videos, 1,782
+not read by any study (`registry/search_S6.json`); `iv_pick.py` picked 420 (`catalogue/picks_S6.tsv`). All 400 with
+usable captions were screened from their captions (the other 20 had under about 150 words); the 88 that looked
+complete were read in full, and every method a reader called complete was checked against the captions by a second,
+skeptical reader whose corrections win. 47 methods survived and are coded in `iv_b3.py` (one block per strategy, the
+same conventions as batch 2: NIFTY candles from the recorder's one print a minute, decisions only on closed candles,
+the option bought at the next minute's ask and sold at the bid); their rules, quotes and video times, our assumptions,
+the 65 read methods not coded (5 duplicates, 9 blocked for data - 1- and 2-minute candle highs, lows and shapes are not
+recorded - 47 incomplete, 4 concept) and what each screened video was are data in `iv_spec_b3.json` (loaded by
+`iv_spec.py`; `iv_quotes.py` checks its quotes too). The completeness bar was not lowered to reach 50: 47 is the honest
+count. Checks: `iv_try.py` per snippet while coding, then `iv_checks.py 60 23` and the morning cuts
+(`IV_CUTS_AT=09:27,09:51,11:16,13:31,14:46`) for all 47. MWM-01 (the expiry-day 3 PM hero-zero) never triggered in the
+sample's six expiry days; its logic was exercised with the window moved to 14:00 (3 trades, fills and look-ahead clean).
+First paper session Mon 7 Dec 2026 (added to the desk on 6 Dec; it never back-fills).
+
+**Ids are shared by every study on the desk.** Each study adds its strategies to one registry
+(`yc_strategies.STRATEGIES`, through the desk's `research.py`) and the catalog keys each account by the strategy's id,
+so a new id must be free in both, not only in this study. HPL-01 (HOLD with Priyank Live) was first named HWP-01,
+Gold Version 2's id for the same channel: at the first try (6 Dec 01:03 IST) `gv_strategies` refused it at import,
+one desk cycle failed before the deploy rolled itself back, and the book was renamed (its not-coded siblings
+HWP-2..5 became HPL-2..5; code and results unchanged). The deploy now checks the ids against the desk and runs the
+whole test on a shadow copy of the research tree (`PREMIUM_REPO_ROOT`), every other study loaded, before any live file
+is touched.
+
+**Row and bar indices (found 5 Dec).** `_place` and `_place2` index the contract's 1-minute bars with the minute's row
+number. The two differ once the recorder took two snapshots inside one minute (the bars merge them), so an order or
+exit can land a bar late, and once (DKN-02, 4 Dec 12:09 IST on the desk) the exit flag went past the end of the bars and
+that book skipped one cycle. Batch 3 places its orders with `iv_opt._bar_at` (the bar holding the row). The batch 1-2
+books keep the row index they have traded with since 2 Dec - their execution is not changed while they trade; with
+`_bar_at` 12 of the 18 backtests change slightly (e.g. MKR-01 +2.73% -> +0.51%, STS-01 +32.71% -> +31.44%, VJI-01
+-14.56% -> -12.45%). Switching them is the owner's call (a new version of each record).

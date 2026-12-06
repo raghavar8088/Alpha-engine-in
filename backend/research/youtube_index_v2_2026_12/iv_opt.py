@@ -120,21 +120,38 @@ def _bars(t, x, minutes: int):
             np.array(start, np.int64))
 
 
+_MEMO: dict = {}                      # index bars of one CONTEXT call (the same list of days), shared by its strategies
+
+
+def _ibars(day, minutes: int):
+    """_bars of a day's NIFTY prints, computed once per CONTEXT call (read-only: never change the arrays)."""
+    key = ("b", id(day), len(day.t), minutes)
+    got = _MEMO.get(key)
+    if got is None:
+        got = _MEMO[key] = _bars(day.t, np.asarray(day.spot, float), minutes)
+    return got
+
+
 def _series(days, di, minutes, n_prev=6):
     """Index bars over the previous `n_prev` recorded sessions and day di, for indicators that need history: a
     namespace of arrays (o, h, l, c) plus, per bar, its day offset (0 = day di) and its decision snapshot on day di
-    (-1 on earlier days or while forming)."""
+    (-1 on earlier days or while forming). Computed once per CONTEXT call (read-only: never change the arrays)."""
+    key = ("s", id(days), len(days), di, len(days[di].t), minutes, n_prev)
+    got = _MEMO.get(key)
+    if got is not None:
+        return got
     O_, H_, L_, C_, D_, S_, OFF = [], [], [], [], [], [], []
     for k in range(max(0, di - n_prev), di + 1):
         day = days[k]
-        o, h, l, c, dec, st = _bars(day.t, np.asarray(day.spot, float), minutes)
+        o, h, l, c, dec, st = _ibars(day, minutes)
         off = k - di
         if off < 0:
             dec = np.where(dec >= 0, -2, -2)         # earlier sessions: closed, no decision on day di
         O_.append(o); H_.append(h); L_.append(l); C_.append(c); D_.append(dec); S_.append(st); OFF.append(np.full(len(c), off))
     cat = lambda xs, dt=float: np.concatenate(xs).astype(dt) if xs else np.zeros(0, dt)  # noqa: E731
-    return SimpleNamespace(o=cat(O_), h=cat(H_), l=cat(L_), c=cat(C_), dec=cat(D_, np.int64), start=cat(S_, np.int64),
-                           off=cat(OFF, np.int64))
+    got = _MEMO[key] = SimpleNamespace(o=cat(O_), h=cat(H_), l=cat(L_), c=cat(C_), dec=cat(D_, np.int64),
+                                       start=cat(S_, np.int64), off=cat(OFF, np.int64))
+    return got
 
 
 def _closed(b, j) -> bool:
@@ -1095,27 +1112,56 @@ def _dkn02_ctx(ctx_, picks, days, di):
 
 # ═══ context and the thin signal functions of the index-chart strategies ════════════════════════════════════════════
 
-def CONTEXT(days):
+CTX_FN = {"DDN-01": _ddn01_ctx, "SBH-01": _sbh01_ctx, "MKV-01": _mkv01_ctx, "ALG-01": _alg01_ctx, "RSN-01": _rsn01_ctx,
+          "LWM-01": _lwm01_ctx, "AMT-01": _amt01_ctx, "TDH-01": _tdh01_ctx, "PHN-01": _phn01_ctx, "PRB-01": _prb01_ctx,
+          "ATN-01": _atn01_ctx, "MKR-01": _mkr01_ctx, "ABX-01": _abx01_ctx, "HMA-01": _hma01_ctx, "STS-01": _sts01_ctx,
+          "VJI-01": _vji01_ctx, "DKN-01": _dkn01_ctx, "DKN-02": _dkn02_ctx}
+
+
+def context_fns() -> dict:
+    """{sid: its context function}: this file's, then batch 3's (iv_b3.py, imported here so either file can be imported
+    first); a strategy file that fails to import leaves the others trading."""
+    out = dict(CTX_FN)
+    try:
+        import iv_b3
+        out.update(iv_b3.CTX_FN)
+    except ImportError:
+        pass
+    return out
+
+
+def CONTEXT(days, only=None):
     """(context, picks) of every strategy here over the given NIFTY chain days: context = {sid: {date: {contract: info
-    (premium-chart) or [legs] (index-chart)}}}, picks = {date: {contract, ...}} (the contract-days the pool needs)."""
-    ctx_: dict = {sid: {} for sid in SIDS}
+    (premium-chart) or [legs] (index-chart)}}}, picks = {date: {contract, ...}} (the contract-days the pool needs).
+    only: a set of strategy ids to build (the checks build one strategy at a time); None = all."""
+    fns = context_fns()
+    ctx_: dict = {sid: {} for sid in fns}
     picks: dict = {}
+    use = [fn for sid, fn in fns.items() if only is None or sid in only]
+    _MEMO.clear()
     for di, day in enumerate(days):
         if not len(day.t) or not day.exp:
             continue
-        for fn in (_ddn01_ctx, _sbh01_ctx, _mkv01_ctx, _alg01_ctx, _rsn01_ctx, _lwm01_ctx, _amt01_ctx, _tdh01_ctx, _phn01_ctx,
-                   _prb01_ctx, _atn01_ctx, _mkr01_ctx, _abx01_ctx, _hma01_ctx, _sts01_ctx, _vji01_ctx, _dkn01_ctx,
-                   _dkn02_ctx):
+        for fn in use:
             try:
                 fn(ctx_, picks, days, di)
             except Exception:  # noqa: BLE001 - one day's odd quotes must not stop the other days or the desk
                 continue
+    _MEMO.clear()
     return ctx_, picks
 
 
 def _legs_of(p, sid, m):
     return (((p or {}).get("ctx") or {}).get(sid) or {}).get(getattr(m, "chain_date", None), {}).get(
         getattr(m, "contract", None)) or []
+
+
+def _bar_at(b, j: int) -> int:
+    """The bar of b holding minute row j. Rows and 1-minute bars differ once the recorder took two snapshots inside one
+    minute (bb_markets.bars merges them): a row index must never be used as a bar index. Batch 3 (iv_b3.py) places its
+    orders with it; _place and _place2 below keep the row index the batch 1-2 books have traded with since 2 Dec (their
+    execution is not changed while they trade - the owner decides; see README)."""
+    return int(np.searchsorted(b.i0, int(j), "right")) - 1
 
 
 def _place(sid):

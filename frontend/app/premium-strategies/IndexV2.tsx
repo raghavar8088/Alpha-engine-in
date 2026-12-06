@@ -21,6 +21,8 @@ import Segments from "./Segments";
 import PsBoardStyles from "./PsBoardStyles";
 import { IV, IV_CHANNELS, IV_META, IV_NOT, IV_SEARCH, type IvStrategy, type IvTime } from "./indexV2Data";
 
+const BATCHES: [string, string][] = [["list", "The 100-channel list"], ["search", "Batch 2"], ["search3", "Batch 3"]];
+
 type Rule = IvStrategy["rules"][number];
 const TITLE = Object.fromEntries(IV_CHANNELS.flatMap((c) => c.videos.map((v) => [v.id, v.title]))) as Record<string, string>;
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -119,6 +121,7 @@ function Card({ s, account, books }: { s: IvStrategy; account?: Account; books?:
       <p className="ivx-sum">{s.summary}</p>
       <div className="ivx-tags">
         {s.batch === "search" && <span className="ivx-tag">Batch 2 · YouTube search</span>}
+        {s.batch === "search3" && <span className="ivx-tag">Batch 3 · wider YouTube search</span>}
         <span className={`ivx-tag ${s.readiness === "ready" ? "ok" : "warn"}`}>{s.readiness === "ready" ? "Every rule stated" : "Coded with documented assumptions"}</span>
         <span className={`ivx-tag ${s.checks.lookahead && s.checks.fills ? "ok" : "bad"}`}>
           {s.checks.lookahead && s.checks.fills ? `Look-ahead (${s.checks.cuts} cuts) and fill checks passed` : "Code check failed: not trading"}
@@ -176,7 +179,7 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
   const [chan, setChan] = useState<string>("all");
   const m = IV_META;
   const onDesk = IV.filter((s) => byId[s.id]).length;
-  const shown = chan === "all" ? IV : IV.filter((s) => s.channel === chan);
+  const shown = chan === "all" ? IV : chan.startsWith("batch:") ? IV.filter((s) => s.batch === chan.slice(6)) : IV.filter((s) => s.channel === chan);
   const chans = Array.from(new Set(IV.map((s) => s.channel)));
   const totals = IV.reduce((t, s) => {
     const a = byId[s.id];
@@ -193,12 +196,12 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
           </p>
         )}
         <p className="ivx-intro">
-          {`The owner's list of ${m.channels} YouTube channels for NIFTY 50, Bank Nifty and Sensex option buying (${m.channelsFound} found on YouTube). For each channel the video the owner pointed at was looked for first; videos an earlier study had already read were not read again (their strategies are listed with the record that has them). ${m.listVideos} videos from ${m.channelsWithPicks} channels were picked; a YouTube search then added ${m.searchVideos} more (batch 2, below). ${m.read} of the ${m.videos} were read from their captions with the Trading Video Lab (the YouTube Analyzer's engine). `}
-          {`They hold ${m.coded} strategies (${m.coded - m.searchCoded} from the list, ${m.searchCoded} from the search) complete enough to trade on the desk's data — an entry, a stop and an exit stated in the video — each written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption. `}
+          {`The owner's list of ${m.channels} YouTube channels for NIFTY 50, Bank Nifty and Sensex option buying (${m.channelsFound} found on YouTube). For each channel the video the owner pointed at was looked for first; videos an earlier study had already read were not read again (their strategies are listed with the record that has them). ${m.listVideos} videos from ${m.channelsWithPicks} channels were picked; a YouTube search then added ${m.searchVideos} more (batch 2, below). ${m.read} of the ${m.videos} were read from their captions with the Trading Video Lab (the YouTube Analyzer's engine). A second, wider search (batch 3, below) picked ${m.search3Videos} more: ${m.search3Screened} were screened from their captions, the ${m.search3Read} that looked complete were read in full and every complete method was checked against the captions by a second reader. `}
+          {`They hold ${m.coded} strategies (${m.coded - m.searchCoded - m.search3Coded} from the list, ${m.searchCoded} from the first search, ${m.search3Coded} from the second) complete enough to trade on the desk's data — an entry, a stop and an exit stated in the video — each written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption. `}
           {`${m.notCoded} more methods have no account: ${m.incomplete} leave out the stop, the exit or how a level is chosen (kept inactive, as the brief asks), ${m.duplicates} repeat a strategy already read or on the desk, ${m.concept} teach no testable rule and ${m.blocked} need data the desk does not have yet — among them the complete Bank Nifty and Sensex methods, which wait for those option chains to be recorded. `}
         </p>
         <p className="ivx-intro">
-          {`${m.checked === m.coded ? `All ${m.coded}` : `${m.checked} of ${m.coded}`} coded strategies passed the look-ahead test (the chain cut at random and at fixed morning minutes, every decision before the cut unchanged) and the fill test, and were backtested on the app's recorded NIFTY option chain (${m.chain?.sessions ?? "?"} sessions since ${m.chain?.first ?? "5 Oct"}). Each paper trades its own ₹10 lakh account on the recorded NIFTY option quotes from ${istTime(m.paperStart)} IST, flat at the start: buys fill at the recorded ask and sales at the recorded bid with NSE option costs, sized at 1% of equity at risk in whole lots of 65, the premium paid in full, at most two contracts open, flat by 15:14 IST. A missing or stale quote never makes a price: no new entry is taken on old minutes. No real order is ever placed.`}
+          {`${m.checked === m.coded ? `All ${m.coded}` : `${m.checked} of ${m.coded}`} coded strategies passed the look-ahead test (the chain cut at random and at fixed morning minutes, every decision before the cut unchanged) and the fill test, and were backtested on the app's recorded NIFTY option chain (${m.chain?.sessions ?? "?"} sessions since ${m.chain?.first ?? "5 Oct"}). Each paper trades its own ₹10 lakh account on the recorded NIFTY option quotes from ${istTime(m.paperStart)} IST (batch 2 from 4 Dec, batch 3 from ${istTime(m.search3Start)} IST), flat at the start: buys fill at the recorded ask and sales at the recorded bid with NSE option costs, sized at 1% of equity at risk in whole lots of 65, the premium paid in full, at most two contracts open, flat by 15:14 IST. A missing or stale quote never makes a price: no new entry is taken on old minutes. No real order is ever placed.`}
           {summary ? ` ${onDesk} of ${m.coded} accounts are on the desk${totals.capital ? `: ₹${Math.round(totals.capital).toLocaleString("en-IN")} allocated, equity ${inr(totals.equity)}, ${totals.closed} trades closed, ${totals.open} open.` : "."}` : ""}
           {error ? ` The paper desk could not be read: ${error}` : ""}
         </p>
@@ -208,6 +211,11 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
       </GlassPanel>
       <div className="ps-chips ivx-chips">
         <button className={`ps-chip${chan === "all" ? " on" : ""}`} onClick={() => setChan("all")}>{`All · ${IV.length}`}</button>
+        {BATCHES.map(([b, label]) => (
+          <button key={b} className={`ps-chip${chan === `batch:${b}` ? " on" : ""}`} onClick={() => setChan(`batch:${b}`)}>
+            {`${label} · ${IV.filter((s) => s.batch === b).length}`}
+          </button>
+        ))}
         {chans.map((c) => (
           <button key={c} className={`ps-chip${chan === c ? " on" : ""}`} onClick={() => setChan(c)}>
             {`${c} · ${IV.filter((s) => s.channel === c).length}`}
@@ -236,13 +244,30 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
         <table className="ivx-table">
           <thead><tr><th>Video</th><th>Channel</th><th>Date</th><th>Min</th><th>What it gave</th></tr></thead>
           <tbody>
-            {IV_SEARCH.map((v) => (
+            {IV_SEARCH.filter((v) => v.batch === "search").map((v) => (
               <tr key={v.id}>
                 <td><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer">{v.title || v.id}</a></td>
                 <td>{v.channel || "-"}</td>
                 <td>{v.uploaded || "-"}</td>
                 <td>{v.minutes || "-"}</td>
                 <td>{v.what}{v.captions ? "" : " (no readable captions)"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+      <details className="ivx-sec ivx-wide">
+        <summary>{`Batch 3 - the wider YouTube search (4-6 Dec 2026): ${m.search3Queries} searches, ${m.search3Hits} videos found, ${m.search3New} not read by any earlier study, ${m.search3Videos} picked, ${m.search3Screened} screened from their captions, ${m.search3Read} read in full, ${m.search3Coded} coded`}</summary>
+        <table className="ivx-table">
+          <thead><tr><th>Video</th><th>Channel</th><th>Date</th><th>Min</th><th>What it gave</th></tr></thead>
+          <tbody>
+            {IV_SEARCH.filter((v) => v.batch === "search3").map((v) => (
+              <tr key={v.id}>
+                <td><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer">{v.title || v.id}</a></td>
+                <td>{v.channel || "-"}</td>
+                <td>{v.uploaded || "-"}</td>
+                <td>{v.minutes || "-"}</td>
+                <td>{v.what}</td>
               </tr>
             ))}
           </tbody>

@@ -116,6 +116,17 @@ _NEW = [
        "in-the-money option, ADX 25-50, stop 15 points, target 15", OP.dkn02, OP.dkn02_x, NIFTY, (1,), FREE,
        "Dhan Kannada", "9NNyiNIPoVc"),
 ]
+# batch 3 (4-6 Dec 2026): the second, wider YouTube search - iv_b3.py holds their code and records
+_LIMITS = {"L3": L3, "FREE": FREE}
+try:
+    import iv_b3 as B3  # noqa: E402
+except ImportError:      # the batch's file missing: batches 1-2 still register
+    B3 = None
+if B3 is not None:
+    for _m in B3.B3_META:
+        _fn = _m["sid"].replace("-", "").lower()
+        _NEW.append(_r(_m["sid"], _m["name"], getattr(B3, _fn), getattr(B3, _fn + "_x"), NIFTY, tuple(_m["tfs"]),
+                       _LIMITS[_m["limits"]], _m["chan"], _m["video"]))
 NEW = [r.sid for r in _NEW]
 VIDEO = {r.sid: r.video for r in _NEW}
 

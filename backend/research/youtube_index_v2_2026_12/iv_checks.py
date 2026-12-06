@@ -43,7 +43,7 @@ def book(days, sid, live_date=None):
     """Signals and trades of one strategy. `live_date`: the cut day, which the desk sees as still running - a trade
     'closed' by time on that day's last recorded row of its contract is still open there (runner.docs_from marks it so),
     so it is not a closed trade (a contract whose quotes stop early, e.g. after leaving the recorded strike window)."""
-    ctx, picks = OP.CONTEXT(days)
+    ctx, picks = OP.CONTEXT(days, only={sid})        # this strategy's context only: the others cannot change its book
     pool = O.pool_of(days, picks)
     sigs, trades, raw, pending = set(), set(), [], set()
     for m in pool:

@@ -681,3 +681,32 @@ READ_NOTES.update({
     "oUOmpjBNOx8": "not readable: English auto-captions of Tamil speech (fragments: the previous day's high and low, the first 15-minute candle, a 3-minute break)",
     "Ow3YkBfuanA": "not readable: 12 words of English auto-captions",
 })
+
+
+# ══ batch 3 (4-6 Dec 2026, the owner's ask "do more research, get 50 more strategies"): a second, wider YouTube search
+#    (iv_search.mjs, registry/search_S6.json), 420 videos picked (catalogue/picks_S6.tsv), 400 screened from their
+#    captions, 88 read in full by one reader and checked against the captions by a second; 47 complete methods coded
+#    (iv_b3.py). The records are data in iv_spec_b3.json, in the same shape as the ones above; iv_quotes.py checks their
+#    quotes too. SCREENED: what each video screened from its captions only (not read in full) was found to be. ═══════════
+
+SCREENED: dict = {}
+
+
+def _load_b3() -> None:
+    import json
+    from pathlib import Path
+    f = Path(__file__).resolve().parent / "iv_spec_b3.json"
+    if not f.exists():
+        return
+    d = json.loads(f.read_text(encoding="utf-8"))
+    for s in d["strategies"]:
+        s["rules"] = [R(r["kind"], r["label"], r["tag"], r["text"], r.get("quote", ""), [tuple(t) for t in r.get("times", [])])
+                      for r in s["rules"]]
+        s["vague"] = [[v[0], tuple(v[1]), v[2], v[3]] for v in s.get("vague", [])]
+        STRATEGIES.append(s)
+    NOT_CODED.extend(tuple(x) for x in d["not_coded"])
+    READ_NOTES.update(d.get("read_notes") or {})
+    SCREENED.update(d.get("screened") or {})
+
+
+_load_b3()
