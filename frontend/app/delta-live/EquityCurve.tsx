@@ -18,7 +18,9 @@ export type EqDay = { date: string; pnl: number; trades: number; wins: number };
 export type EqStats = { net: number; trades: number; wins: number; maxDd?: number | null; returnPct?: number | null;
   /** the money a Return % is taken on (the most margin the book held at one time) */
   basisUsd?: number | null };
-export type EqSeries = { key: string; label: string; days: EqDay[]; stats?: EqStats | null; openUsd: number; openN: number };
+export type EqSeries = { key: string; label: string; days: EqDay[]; stats?: EqStats | null; openUsd: number; openN: number;
+  /** when its first real trade opened (epoch seconds): where "From the start" begins (6 Dec 2026, the owner's ask) */
+  startedAt?: number | null };
 
 /** Several day lists as one, the same date added up, oldest first. */
 export function addDays(...lists: (EqDay[] | null | undefined)[]): EqDay[] {
@@ -46,11 +48,12 @@ const longDate = (iso: string) => new Date(dayMs(iso)).toLocaleDateString("en-US
 const shortDate = (iso: string) => new Date(dayMs(iso)).toLocaleDateString("en-US",
   { timeZone: "UTC", month: "short", day: "2-digit" });
 
-// The Period picker, in this order (an array: an object's number-like keys would sort ahead of "all"). "Last N days" =
-// the N IST days ending today, today counted; the owner added 1 to 6 days on 6 Dec 2026.
+// The Period picker, in this order (an array: an object's number-like keys would sort ahead of "all"). "From the start"
+// (the default) = from the IST day the desk, set or strategy took its first real trade to today; "Last N days" = the N
+// IST days ending today, today counted. The owner added 1 to 6 days and "from the start" on 6 Dec 2026.
 type PeriodKey = "all" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "14" | "30" | "month" | "prev";
 const PERIODS: { k: PeriodKey; name: string; days?: number }[] = [
-  { k: "all", name: "All time" },
+  { k: "all", name: "From the start" },
   ...([1, 2, 3, 4, 5, 6, 7, 14, 30] as const).map((n) => ({ k: String(n) as PeriodKey, name: `Last ${n} day${n === 1 ? "" : "s"}`, days: n })),
   { k: "month", name: "This month" },
   { k: "prev", name: "Last month" },
@@ -69,11 +72,16 @@ function periodRange(k: PeriodKey, first: string | null, today: string): [string
   }
 }
 
-/** The curve: 0 on the day before the first day, then the running total after each day. */
-export function curvePoints(days: EqDay[]): { date: string; value: number }[] {
+/** An epoch second's IST day, "2026-11-14". */
+const istDayOf = (t: number) => isoOf(t * 1000 + 19800000);
+
+/** The curve: 0 at the start - the day before the first day, or `start` (the first real trade's day) when that is
+ *  earlier - then the running total after each day. */
+export function curvePoints(days: EqDay[], start?: string | null): { date: string; value: number }[] {
   if (!days.length) return [];
   let run = 0;
-  const out = [{ date: shift(days[0].date, -1), value: 0 }];
+  const before = shift(days[0].date, -1);
+  const out = [{ date: start && start < before ? start : before, value: 0 }];
   for (const d of days) {
     run += d.pnl;
     out.push({ date: d.date, value: Math.round(run * 10000) / 10000 });
@@ -287,10 +295,13 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
   }, []);
   const s: EqSeries | undefined = series.find((x) => x.key === sel) ?? series[0];
   const today = todayIst();
-  const first = s?.days[0]?.date ?? null;
+  // "From the start": the day of its first real trade (the server's first_at), or of its first close when unknown
+  const startDay = s?.startedAt ? istDayOf(s.startedAt) : null;
+  const firstClose = s?.days[0]?.date ?? null;
+  const first = startDay && (!firstClose || startDay < firstClose) ? startDay : firstClose;
   const [from, to] = periodRange(period, first, today);
   const days = useMemo(() => (s?.days ?? []).filter((d) => d.date >= from && d.date <= to), [s, from, to]);
-  const pts = useMemo(() => curvePoints(days), [days]);
+  const pts = useMemo(() => curvePoints(days, period === "all" ? startDay : null), [days, period, startDay]);
 
   // the figures: the server's own over every trade at All time, else this period's days added up
   const sum = days.reduce((a, d) => ({ net: a.net + d.pnl, trades: a.trades + d.trades, wins: a.wins + d.wins }),
@@ -308,8 +319,8 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
   const ret = whole && whole.returnPct !== undefined ? whole.returnPct : basisUsd ? (100 * net) / basisUsd : null;
   const rangeText = (p: (typeof PERIODS)[number]) => {
     const [a, b] = periodRange(p.k, first, today);
-    if (p.k === "all") return `${longDate(a)} – ${longDate(b)}`;
-    return a === b ? `${p.name} · ${longDate(a)}` : `${p.name} · ${shortDate(a)} – ${longDate(b)}`;
+    if (a === b) return `${p.name} · ${longDate(a)}`;
+    return p.k === "all" ? `${p.name} · ${longDate(a)} – ${longDate(b)}` : `${p.name} · ${shortDate(a)} – ${longDate(b)}`;
   };
   const opts = series.slice(1);
   const kpis: { k: string; v: string; icon: IconName; cls: string; tip: string }[] = [

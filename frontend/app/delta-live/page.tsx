@@ -273,13 +273,18 @@ export default function DeltaLiveTradingPage() {
     : null);
   const bookName = (k: BookKey) => (k === "premium_set01" ? `Bitcoin desk · ${PS1.label}`
     : k === "premium_gold_set01" ? `Gold desk · ${PGS1.label}` : BOOKS.find((b) => b.key === k)?.label ?? k);
+  // "From the start" (the owner, 6 Dec 2026): the earliest first real trade (the server's first_at, epoch seconds)
+  const firstOf = (xs: (number | null | undefined)[]) => {
+    const ok = xs.filter((x): x is number => typeof x === "number" && x > 0);
+    return ok.length ? Math.min(...ok) : null;
+  };
   const allSeries: EqSeries[] = [
     { key: "all", label: "All desks", days: addDays(...both.map(daysOf)), openUsd: openPnl, openN: open,
-      stats: { net: allPnl, trades: closed, wins } },
+      stats: { net: allPnl, trades: closed, wins }, startedAt: firstOf(both.map((s) => s.results?.first_at)) },
     ...BOOKS.filter((b) => !!st[b.key]).map((b) => {
       const s = st[b.key]!;
       return { key: b.key, label: bookName(b.key), days: daysOf(s), stats: statsOf(s.results), openUsd: openSum(s.open),
-        openN: s.open.length };
+        openN: s.open.length, startedAt: s.results?.first_at ?? null };
     }),
   ];
   const eqView = levelOf(st[view]);
@@ -294,15 +299,15 @@ export default function DeltaLiveTradingPage() {
       const k = keyOf(p);
       const o = eqOpen.filter((t) => keyOf(t) === k);
       return { key: k, label: `${p.acct} · ${p.product}`, days: eqRows.rows?.[k] ?? [], stats: statsOf(p.results),
-        openUsd: openSum(o), openN: o.length };
+        openUsd: openSum(o), openN: o.length, startedAt: p.results?.first_at ?? null };
     })
     .sort((a, b) => a.label.localeCompare(b.label));
   const viewSeries: EqSeries[] = [
     scope
       ? { key: "all", label: "All Strategies", days: addDays(...eqPicks.map((p) => eqRows.rows?.[keyOf(p)])),
-        openUsd: openSum(eqOpen), openN: eqOpen.length }
+        openUsd: openSum(eqOpen), openN: eqOpen.length, startedAt: firstOf(eqPicks.map((p) => p.results?.first_at)) }
       : { key: "all", label: "All Strategies", days: daysOf(eqView), stats: statsOf(eqView?.results),
-        openUsd: openSum(eqOpen), openN: eqOpen.length },
+        openUsd: openSum(eqOpen), openN: eqOpen.length, startedAt: eqView?.results?.first_at ?? null },
     ...eqStrats,
   ];
   const eqTitle = scope ? `Equity · ${deskLabel(desk)} · ${SCOPES[scope].label}`
