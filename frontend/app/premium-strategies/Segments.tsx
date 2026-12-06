@@ -4,7 +4,7 @@
 // premium-paper-service/segments.py writes, after every desk cycle, each feed's source, last real bar and state, each
 // book's state with the reason, and each segment's totals, latest trades and open positions; this view only reads them
 // from /api/premium-paper/summary. Paper only: live prices feed simulated trades and nothing here can place an order.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
@@ -57,6 +57,11 @@ export const SEG_PLACE: Record<SegId, { tab: MarketTab; label: string }> = {
 /** Opens a market tab on one sub-tab with one study's strategies shown, and optionally one book's trades
  *  (`acct|mkt`). `at` makes every click a fresh open. */
 export type SegFocus = { seg: SegId; study: string; book?: string; at: number };
+/** A study's own sub-tab inside some of a market's sub-tabs (6 Dec 2026, the owner's ask: All Indian paper accounts'
+ *  Options & F&O, Equity intraday and Equity daily carry "Version 2 · the 100-channel Indian list"). Beside "All
+ *  strategies" (the board as before, the study's strategies included) it shows the same board locked to that study, as
+ *  the study's own tab does; `note` shows under the row while it is on. */
+export type StudyTab = { study: string; label: string; segs: SegId[]; note?: ReactNode };
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
 const STUDY_ORDER = ["youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
@@ -503,11 +508,13 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked }
   );
 }
 
-export default function Segments({ market, summary, error, focus, lockStudy }: {
+export default function Segments({ market, summary, error, focus, lockStudy, studyTab }: {
   market: MarketTab; summary: Summary | null; error: string | null; focus?: SegFocus | null;
   // one study's own tab (1 Dec 2026, the gold studies): the same board, that study's strategies only, no study filter;
   // each rank stays its place among every strategy of the market
   lockStudy?: string;
+  // one study's own sub-tab inside the sub-tabs it names (6 Dec 2026, StudyTab); a board without it is as before
+  studyTab?: StudyTab;
 }) {
   const segs = MARKET_SEGS[market];
   const [sub, setSub] = useState<SegId>(focus && segs.includes(focus.seg) ? focus.seg : segs[0]);
@@ -516,12 +523,16 @@ export default function Segments({ market, summary, error, focus, lockStudy }: {
   const study = lockStudy ?? studyPicked;
   // A book opened from a link shows its trades once, on its own sub-tab; switching sub-tabs drops it.
   const [pendingBook, setPendingBook] = useState<string | null>(focus?.book ?? null);
+  // The study's own sub-tab, picked: it holds across the sub-tabs that carry it (StudyTab).
+  const [inTab, setInTab] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30000);
     return () => clearInterval(t);
   }, []);
   const seg = segs.includes(sub) ? sub : segs[0];
+  const tabHere = !lockStudy && !!studyTab && studyTab.segs.includes(seg);
+  const tabStudy = tabHere && inTab && studyTab ? studyTab.study : null;
 
   if (error && !summary) return <GlassPanel title="Paper trading"><p className="ps-foot ps-neg">Could not read the paper desk: {error}</p></GlassPanel>;
   if (!summary) return <GlassPanel title="Paper trading"><p className="ps-foot">Loading the desk…</p></GlassPanel>;
@@ -535,6 +546,9 @@ export default function Segments({ market, summary, error, focus, lockStudy }: {
   const deskMin = at ? Math.round((now - Date.parse(at)) / 60000) : null;
   // A study's own tab shows only the sub-tabs where that study has strategies (2 Dec 2026).
   const segsShown = lockStudy ? segs.filter((s) => s === seg || countIn(s) > 0) : segs;
+  // the study's strategies in this sub-tab, for its own sub-tab's count
+  const inStudyTab = studyTab ? Object.entries(status.books ?? {}).reduce((n, [id, bs]) => n
+    + (srcOf[id] === studyTab.study ? bs.filter((b) => b.segment === seg).length : 0), 0) : 0;
   return (
     <>
       {segsShown.length > 1 && (
@@ -546,6 +560,21 @@ export default function Segments({ market, summary, error, focus, lockStudy }: {
             </button>
           ))}
         </div>
+      )}
+      {at && tabHere && studyTab && (
+        <>
+          <div className="sg-subtabs sg-studytabs" role="tablist" aria-label={`${SEG[seg].label}: which strategies`}>
+            <button role="tab" aria-selected={!tabStudy} className={`sg-subtab${tabStudy ? "" : " on"}`}
+              onClick={() => { setInTab(false); setPendingBook(null); }}>
+              All strategies<span className="sg-count">{status.segments?.[seg]?.books ?? 0}</span>
+            </button>
+            <button role="tab" aria-selected={!!tabStudy} className={`sg-subtab${tabStudy ? " on" : ""}`}
+              onClick={() => { setInTab(true); setPendingBook(null); }}>
+              {studyTab.label}<span className="sg-count">{inStudyTab}</span>
+            </button>
+          </div>
+          {tabStudy && studyTab.note}
+        </>
       )}
       {!at ? (
         <GlassPanel title={SEG[seg].label}>
@@ -560,8 +589,8 @@ export default function Segments({ market, summary, error, focus, lockStudy }: {
             </div>
           )}
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
-          <SegmentView key={seg} seg={seg} summary={summary} now={now} study={study} setStudy={setStudy} initialOpen={pendingBook}
-            locked={!!lockStudy} />
+          <SegmentView key={tabStudy ? `${seg}|${tabStudy}` : seg} seg={seg} summary={summary} now={now} study={tabStudy ?? study}
+            setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabStudy} />
         </>
       )}
       <style jsx global>{`
@@ -591,6 +620,7 @@ export default function Segments({ market, summary, error, focus, lockStudy }: {
         .sg-pill.bad { background: var(--loss-dim); color: var(--loss); }
         .sg-states { align-self: center; font-size: 12px; color: var(--text-faint); }
         .sg-studies { align-items: center; }
+        .sg-studytabs { padding-left: 12px; border-left: 2px solid var(--panel-border); }
         .sg-chiplabel { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-faint); margin-right: 2px; }
         .sg-table td { vertical-align: top; }
         .sg-table th:nth-child(2), .sg-table th:nth-child(3) { text-align: left; }

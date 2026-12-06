@@ -282,8 +282,20 @@ export default function PremiumStrategiesPage() {
           </details>
         </>
       )}
+      {/* All Indian paper accounts: Options & F&O, Equity intraday and Equity daily each carry the 100-channel Indian list
+          as a sub-tab (6 Dec 2026, the owner's ask): the same board as Intraday Stocks > Version 2, on that market; that tab
+          stays where it is, and the list's strategies stay on All strategies too. */}
       {((tab === "indian" && indianView === "accounts") || tab === "crypto" || (tab === "gold" && goldView === "accounts") || tab === "global") && (
-        <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus} />
+        <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus}
+          studyTab={tab === "indian" ? {
+            study: "youtube_v2", label: "Version 2 · the 100-channel Indian list", segs: ["in_options", "in_equity", "in_equity_daily"],
+            note: (
+              <p className="ps-foot">
+                {"The same board as Intraday Stocks › Version 2, on this market. The list's master switch, each strategy's switch and its rules are in the full view: "}
+                <button className="ps-chip" onClick={() => setIndianView("india2")}>Version 2 · 100-channel Indian list (new)</button>
+              </p>
+            ),
+          } : undefined} />
       )}
 
       {/* The study tabs (2 Dec 2026, the owner's ask): each opens on the live trading board of its own strategies, one chip
@@ -316,12 +328,15 @@ export default function PremiumStrategiesPage() {
       {tab === "strategies" && (
         <>
           <div className="ps-chips">
-            {["all", "vwap", "booming_bulls", "youtube_top20", "crypto_playlist", "liquidity_sweep", "sniper_headshot", "youtube_channels11"].map((k) => (
+            {["all", "vwap", "booming_bulls", "youtube_top20", "crypto_playlist", "liquidity_sweep", "sniper_headshot", "youtube_channels11", "youtube_v2"].map((k) => (
               <button key={k} className={`ps-chip${libSource === k ? " on" : ""}`} onClick={() => setLibSource(k)}>
-                {k === "all" ? "All" : SOURCE_LABEL[k]}
+                {k === "all" ? "All" : k === "youtube_v2" ? "Version 2 · the 100-channel Indian list" : SOURCE_LABEL[k]}
               </button>
             ))}
           </div>
+          {/* the 100-channel Indian list (6 Dec 2026, the owner's ask): the full Version 2 view - its switches, live board and
+              every strategy's rules - as Intraday Stocks > Version 2 and Indian Market show it */}
+          {libSource === "youtube_v2" && <IndiaV2 summary={summary} error={error} />}
           {libSource === "all" && <Sel15Nifty50 />}
           {(libSource === "all" || libSource === "vwap") && (
             <>
