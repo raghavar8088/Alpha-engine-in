@@ -53,8 +53,8 @@ import { deltaSplit } from "./deltaSplit";
 // 5 Dec 2026 (the owner's ask): the page's second view, the read-only P&L & Activity Tracker (?view=tracker)
 import PnlTracker from "./PnlTracker";
 // 6 Dec 2026 (the owner's screenshot): the equity curves - all desks, the shown desk or set, a desk's views
-import EquityCurve, { addDays, type EqDay } from "./EquityCurve";
-import { useDeskDays } from "../premium-strategies/deltaDays";
+import EquityCurve, { addDays, type EqDay, type EqSeries, type EqStats } from "./EquityCurve";
+import { useDeskDayRows } from "../premium-strategies/deltaDays";
 
 type DeskKey = "crypto" | "gold";
 type BookKey = DeskKey | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01";
@@ -258,21 +258,58 @@ export default function DeltaLiveTradingPage() {
     .find((v) => v > 0);
   const split = allRead && books && !books.why ? deltaSplit(both.flatMap((s) => s.open), books.account, cvOf) : null;
   const deskLabel = (k?: string) => BOOKS.find((b) => b.key === k)?.label ?? k ?? "—";
-  // 6 Dec 2026 (the owner's screenshot of the Live Trading page's Equity chart): the equity curves (EquityCurve.tsx).
-  // All desks: each book's OWN days added up, so each real trade counts once, as the boxes above. The shown desk or set:
-  // its days at the strategy level, as its boxes count (levelOf). One of a desk's views: its strategies' own days added
-  // up, from the desk's /days (the read the strategies table below shares, with the same stamp, so one read).
-  const daysOf = (s: LiveStatus): EqDay[] => (s.results?.by_day ?? []).map((d) => ({ date: d.day, pnl: d.pnl_usd, trades: d.trades }));
-  const allDays = addDays(...both.map(daysOf));
+  // 6 Dec 2026 (the owner's screenshot of the Live Trading page's Equity chart, then the owner's design): the equity
+  // panels (EquityCurve.tsx). All desks: each book's OWN days added up, so each real trade counts once, as the boxes
+  // above; its picker offers each book. The shown desk or set: its days at the strategy level, as its boxes count
+  // (levelOf); its picker offers each of its strategies. One of a desk's views: its strategies' own days added up. Each
+  // strategy's days come from the desk's /days, the read the strategies table below makes with the same stamp (one read).
+  type EqPick = LiveStatus["picks"][number];
+  const keyOf = (p: { acct: string; mkt: string }) => `${p.acct}|${p.mkt}`;
+  const openSum = (xs: LiveStatus["open"]) => xs.reduce((a, t) => a + (t.unrealised_usd ?? 0), 0);
+  const daysOf = (s: LiveStatus | null): EqDay[] => (s?.results?.by_day ?? []).map((d) => (
+    { date: d.day, pnl: d.pnl_usd, trades: d.trades, wins: d.wins }));
+  const statsOf = (r: EqPick["results"] | LiveStatus["results"]): EqStats | null => (r
+    ? { net: r.net_usd, trades: r.trades, wins: r.wins, maxDd: r.max_dd_usd, returnPct: r.return_pct, basisUsd: r.peak_margin_usd || null }
+    : null);
+  const bookName = (k: BookKey) => (k === "premium_set01" ? `Bitcoin desk · ${PS1.label}`
+    : k === "premium_gold_set01" ? `Gold desk · ${PGS1.label}` : BOOKS.find((b) => b.key === k)?.label ?? k);
+  const allSeries: EqSeries[] = [
+    { key: "all", label: "All desks", days: addDays(...both.map(daysOf)), openUsd: openPnl, openN: open,
+      stats: { net: allPnl, trades: closed, wins } },
+    ...BOOKS.filter((b) => !!st[b.key]).map((b) => {
+      const s = st[b.key]!;
+      return { key: b.key, label: bookName(b.key), days: daysOf(s), stats: statsOf(s.results), openUsd: openSum(s.open),
+        openN: s.open.length };
+    }),
+  ];
   const eqView = levelOf(st[view]);
   const eqDesk = levelOf(st[desk]);
-  const scopeList = scope && st[desk] ? scopePicks(st[desk]!.picks, scope) : [];
-  const scopeKeys = new Set(scopeList.map((p) => `${p.acct}|${p.mkt}`));
-  const scopeDays = useDeskDays(scope ? desk : undefined, String(scopeList.reduce((a, p) => a + (p.results?.trades ?? 0), 0)));
-  const scopeOpen = scope && eqDesk ? eqDesk.open.filter((t) => scopeKeys.has(`${t.acct}|${t.mkt}`)) : [];
+  const eqPicks: EqPick[] = scope ? (st[desk] ? scopePicks(st[desk]!.picks, scope) : []) : st[view]?.picks ?? [];
+  const eqRows = useDeskDayRows(scope ? desk : view, String(eqPicks.reduce((a, p) => a + (p.results?.trades ?? 0), 0)));
+  const eqKeys = new Set(eqPicks.map(keyOf));
+  const eqOpen = scope ? (eqDesk?.open ?? []).filter((t) => eqKeys.has(keyOf(t))) : eqView?.open ?? [];
+  const eqStrats: EqSeries[] = !eqRows.rows ? [] : eqPicks
+    .filter((p) => (p.results?.trades ?? 0) > 0 || eqOpen.some((t) => keyOf(t) === keyOf(p)))
+    .map((p) => {
+      const k = keyOf(p);
+      const o = eqOpen.filter((t) => keyOf(t) === k);
+      return { key: k, label: `${p.acct} · ${p.product}`, days: eqRows.rows?.[k] ?? [], stats: statsOf(p.results),
+        openUsd: openSum(o), openN: o.length };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
+  const viewSeries: EqSeries[] = [
+    scope
+      ? { key: "all", label: "All Strategies", days: addDays(...eqPicks.map((p) => eqRows.rows?.[keyOf(p)])),
+        openUsd: openSum(eqOpen), openN: eqOpen.length }
+      : { key: "all", label: "All Strategies", days: daysOf(eqView), stats: statsOf(eqView?.results),
+        openUsd: openSum(eqOpen), openN: eqOpen.length },
+    ...eqStrats,
+  ];
   const eqTitle = scope ? `Equity · ${deskLabel(desk)} · ${SCOPES[scope].label}`
     : view === desk ? `Equity · ${cur.label}` : `Equity · ${deskLabel(desk)} · ${cur.label}`;
-  const openSum = (xs: LiveStatus["open"]) => xs.reduce((a, t) => a + (t.unrealised_usd ?? 0), 0);
+  const eqWhy = scope
+    ? eqRows.state === "missing" ? "this server has no daily records yet" : eqRows.state === "error" && !eqRows.rows ? "the server did not answer" : null
+    : !eqView && err[view] ? err[view] : null;
   // the PIN only when a server requires one (none since the owner's choice of 15 Nov); null = the owner cancelled
   const pinFor = (what: string): string | null => {
     if (!BOOKS.some((d) => st[d.key]?.pin_required === true)) return "";
@@ -611,7 +648,8 @@ export default function DeltaLiveTradingPage() {
       </section>
 
       {/* 6 Dec 2026 (the owner): the equity curve of every desk together - each book's own trades, each trade once */}
-      <EquityCurve title="Equity · all desks" days={allDays} openUsd={openPnl} openN={open} wait={!both.length}
+      <EquityCurve title="Equity · All Desks" pickLabel="Desk" series={allSeries} wait={!both.length}
+        plotNote="Cumulative P&L of every desk (USD)"
         basis="every desk's closed real trades (each book's own, so each trade counts once, as All real trades above)" />
 
       <div className="dlx-desks" role="tablist" aria-label="Desks">
@@ -768,18 +806,11 @@ export default function DeltaLiveTradingPage() {
           aria-labelledby={desk === "gold" ? `dlx-book-${tab}` : `dlx-btc-${tab}`}>
           {/* 6 Dec 2026 (the owner): this tab's equity curve - the desk or set at the strategy level, or a view's strategies */}
           <div className="dlx-eq">
-            {scope ? (
-              <EquityCurve title={eqTitle} openUsd={openSum(scopeOpen)} openN={scopeOpen.length}
-                days={addDays(...scopeList.map((p) => scopeDays.days?.[`${p.acct}|${p.mkt}`]))}
-                wait={!st[desk] || scopeDays.state === "loading"}
-                why={scopeDays.state === "missing" ? "this server has no daily records yet" : scopeDays.state === "error" && !scopeDays.days ? "the server did not answer" : null}
-                basis={`the closed real trades of this view's ${scopeList.length} strategies, on every book that lists them`} />
-            ) : (
-              <EquityCurve title={eqTitle} days={eqView ? daysOf(eqView) : []} openUsd={eqView ? openSum(eqView.open) : 0}
-                openN={eqView?.open.length ?? 0} wait={!eqView} why={!eqView && err[view] ? err[view] : null}
-                basis={eqView?.strategy_level ? "its strategies' closed real trades on every book that lists them, as its boxes count"
+            <EquityCurve key={`${desk}:${tab}`} title={eqTitle} series={viewSeries} why={eqWhy}
+              wait={scope ? !st[desk] || eqRows.state === "loading" : !eqView}
+              basis={scope ? `the closed real trades of this view's ${eqPicks.length} strategies, on every book that lists them`
+                : eqView?.strategy_level ? "its strategies' closed real trades on every book that lists them, as its boxes count"
                   : "its closed real trades"} />
-            )}
           </div>
           {scope ? (
             <LiveDelta key={`${desk}:${scope}`} desk={desk} scope={scope} intro={<>{SCOPE_INTRO[scope]}</>}

@@ -51,6 +51,32 @@ export function useDeskDays(desk: string | undefined, stamp: string): DeskDays {
   return st;
 }
 
+/** One strategy day with its winning trades kept: the same read as useDeskDays. */
+export type DayRow = { date: string; trades: number; wins: number; pnl: number };
+
+/** 6 Dec 2026 (the Delta Exchange Live Trading module's equity panel): the desk's /days with each day's wins, keyed
+ *  "acct|mkt", from the same read (and cache) as useDeskDays, so the strategies table and the panel share one read when
+ *  they give the same stamp. Rows of another desk are never returned while this one loads. */
+export function useDeskDayRows(desk: string | undefined, stamp: string): { rows: Record<string, DayRow[]> | null;
+  state: DeskDays["state"] } {
+  const [st, setSt] = useState<{ desk?: string; rows: Record<string, DayRow[]> | null; state: DeskDays["state"] }>(
+    { rows: null, state: "loading" });
+  useEffect(() => {
+    if (!desk) return;
+    let live = true;
+    read(desk, stamp).then((r) => {
+      if (!live) return;
+      if (!r?.days) { setSt((x) => ({ desk, rows: x.desk === desk ? x.rows : null, state: "error" })); return; }
+      setSt({ desk, state: "ok", rows: Object.fromEntries(Object.entries(r.days).map(([k, xs]) =>
+        [k, xs.map(([date, trades, wins, pnl]) => ({ date, trades, wins, pnl }))])) });
+    }).catch((e) => {
+      if (live) setSt((x) => ({ desk, rows: x.desk === desk ? x.rows : null, state: missing(e) ? "missing" : "error" }));
+    });
+    return () => { live = false; };
+  }, [desk, stamp]);
+  return st.desk === desk ? { rows: st.rows, state: st.state } : { rows: null, state: "loading" };
+}
+
 /** "2026-12-02" of an epoch second, in India time. */
 const istDay = (t: number | null | undefined) => (t ? new Date((t + 19800) * 1000).toISOString().slice(0, 10) : "");
 
