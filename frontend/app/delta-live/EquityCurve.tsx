@@ -46,15 +46,20 @@ const longDate = (iso: string) => new Date(dayMs(iso)).toLocaleDateString("en-US
 const shortDate = (iso: string) => new Date(dayMs(iso)).toLocaleDateString("en-US",
   { timeZone: "UTC", month: "short", day: "2-digit" });
 
-type PeriodKey = "all" | "7" | "14" | "30" | "month" | "prev";
-const PERIOD_NAMES: Record<PeriodKey, string> = { all: "All time", "7": "Last 7 days", "14": "Last 14 days",
-  "30": "Last 30 days", month: "This month", prev: "Last month" };
+// The Period picker, in this order (an array: an object's number-like keys would sort ahead of "all"). "Last N days" =
+// the N IST days ending today, today counted; the owner added 1 to 6 days on 6 Dec 2026.
+type PeriodKey = "all" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "14" | "30" | "month" | "prev";
+const PERIODS: { k: PeriodKey; name: string; days?: number }[] = [
+  { k: "all", name: "All time" },
+  ...([1, 2, 3, 4, 5, 6, 7, 14, 30] as const).map((n) => ({ k: String(n) as PeriodKey, name: `Last ${n} day${n === 1 ? "" : "s"}`, days: n })),
+  { k: "month", name: "This month" },
+  { k: "prev", name: "Last month" },
+];
 /** A period's first and last IST day (both counted); `first` = the series' first day, for All time. */
 function periodRange(k: PeriodKey, first: string | null, today: string): [string, string] {
+  const n = PERIODS.find((p) => p.k === k)?.days;
+  if (n) return [shift(today, -(n - 1)), today];
   switch (k) {
-    case "7": return [shift(today, -6), today];
-    case "14": return [shift(today, -13), today];
-    case "30": return [shift(today, -29), today];
     case "month": return [`${today.slice(0, 7)}-01`, today];
     case "prev": {
       const start = isoOf(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 2, 1));
@@ -301,9 +306,10 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
   const maxDd = perTrade ? Math.min(Number(whole?.maxDd), fall) : fall;
   const basisUsd = s?.stats?.basisUsd ?? null;
   const ret = whole && whole.returnPct !== undefined ? whole.returnPct : basisUsd ? (100 * net) / basisUsd : null;
-  const rangeText = (k: PeriodKey) => {
-    const [a, b] = periodRange(k, first, today);
-    return k === "all" ? `${longDate(a)} – ${longDate(b)}` : `${PERIOD_NAMES[k]} · ${shortDate(a)} – ${longDate(b)}`;
+  const rangeText = (p: (typeof PERIODS)[number]) => {
+    const [a, b] = periodRange(p.k, first, today);
+    if (p.k === "all") return `${longDate(a)} – ${longDate(b)}`;
+    return a === b ? `${p.name} · ${longDate(a)}` : `${p.name} · ${shortDate(a)} – ${longDate(b)}`;
   };
   const opts = series.slice(1);
   const kpis: { k: string; v: string; icon: IconName; cls: string; tip: string }[] = [
@@ -345,7 +351,7 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
             <span className="eqc-sel eqc-sel-date">
               <span className="eqc-cal"><Icon name="calendar" size={16} /></span>
               <select value={period} onChange={(e) => setPeriod(e.target.value as PeriodKey)}>
-                {(Object.keys(PERIOD_NAMES) as PeriodKey[]).map((k) => <option key={k} value={k}>{rangeText(k)}</option>)}
+                {PERIODS.map((p) => <option key={p.k} value={p.k}>{rangeText(p)}</option>)}
               </select>
               <span className="eqc-chev"><Icon name="chevron" size={16} /></span>
             </span>
