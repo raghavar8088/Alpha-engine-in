@@ -1,0 +1,17 @@
+video: iJeasnCl5bY
+topic: india_stocks
+module: intraday-stocks
+summary: Abhishek Kar explains how to build an intraday watchlist the evening before: stocks in the news after results (once the price action is seen), the top volume buzzers restricted to a liquid universe, daily support / resistance breaks, a moving average with RSI, the sector's and the index's direction, end-of-day action (a close at the day's high or low through a level with volume) and the pre-open session. He says plainly that the video is about stock selection, not a strategy: no entry, stop or exit is given.
+instruments: NSE stocks
+timeframes: 1d, 15m
+style: intraday
+= J76-01 | Intraday watchlist: recent news, volume buzzers in a liquid universe, daily level breaks, MA + RSI, sector and index direction, end-of-day action (selection only)
+R setup E 06:04 | Intraday is a continuation of recent events: look first at the stocks most in the buzz over the last week. | "intraade ij a kantinyooeshan oph risent ivents"
+R filter E 16:31 | The traditional way: take the top 10 volume buzzers. | "top 10 volyoom bajars le liyaa jaataa hai"
+R market E 17:12 | Restrict the universe of stocks (illiquid and non-F&O names cause trouble). | "aapako apanaa yoonivars kanphaaind karanaa paregaa"
+R indicator E 23:10 | For indicator-based selection he prefers only a moving average with RSI. | "main prephar karoongaa onalee mooving evarej maiks aaraeaaee"
+R filter E 26:16 | Do not short a stock whose sector is positive. | "iph d sektar ij pojitiv yoo aar not going too sel"
+R setup E 27:25 | End-of-day action: a stock closing at its high or low through a level with good volume goes on the next day's watchlist. | "agar aaj ke din koee stok haaee pe kloj hotaa hai yaa lo pe kloj hotaa hai"
+R filter E 28:12 | When the index falls, prefer only short sells. | "agar neeche jaa rahaa hai to aapako prephar karanaa hai onalee too short sel d stoks"
+R no_trade E 23:04 | He states the video is about stock selection, not a strategy. | "aaj koee stretejee kee baat naheen kar rahe"
+T concept | a watchlist-building method: no entry, stop, target or exit is given for the stocks it selects

@@ -1,0 +1,25 @@
+video: 48hLwCExVJM
+topic: india_index
+module: index-intraday
+summary: Groww Malayalam (Sunil Mathai, with English subtitles) gives a scalping method on 3-minute Heikin Ashi candles with three indicators: a 50-period EMA (buy above it, sell below), RSI with only the 50 line (buy above 50, sell below) and the Parabolic SAR (below the candles bullish, above bearish). A trade is taken only when all three agree, and the SAR's reversal is the exit; the first move of the day is not taken. Examples are Asian Paints and Bank Nifty; he says it suits NIFTY and Bank Nifty options. No separate stop or target is given beyond the SAR.
+instruments: Bank Nifty; NIFTY; NSE stocks (Asian Paints)
+timeframes: 3m
+style: intraday
+= J86-01 | Heikin Ashi 3-minute: EMA 50 side, RSI 50 side and Parabolic SAR side all agree; out when the SAR flips
+R timeframe E 05:10 | Three-minute candles. | "We use three minute candles for this scalping technique."
+R indicator E 05:24 | Heikin Ashi candles instead of normal candles. | "Heikinashi candles are used instead of normal candles"
+R indicator E 05:45 | A 50-period moving average (EMA). | "we are using fifty days moving average in moving average"
+R indicator E 06:31 | RSI length 14 (the default input). | "for this RSI indicator we give inputs of two lengths. First there are 14 inputs."
+R indicator E 06:36 | RSI with only the 50 level. | "We replace RSI 70 and 30 and type only 50 there."
+R filter E 08:28 | Buy only above the 50 moving average, sell only below it. | "the first condition is to buy only if it is above the fifty moving average. If it is below, it is to sell."
+R filter E 08:39 | SAR above the candles is weakness (below is strength). | "if the SAR shows above, it is weakness"
+R filter E 08:52 | Buy only with RSI above 50, sell only below 50. | "we buy only if RSI is above fifty and sell only if below fifty"
+R entry E 09:04 | Trade only when all three conditions are satisfied. | "we take a trade only if all three conditions are satisfied"
+R exit E 10:21 | The SAR is the exit condition. | "So SAR is our exit condition."
+R no_trade E 13:30 | The first move of the day is not taken. | "Anyway, we can't take the first trade, we can't take the first movement."
+R market E 18:27 | Usable on Bank Nifty and NIFTY. | "You can use it very well in Bank Nifty and Nifty"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 3-minute bars from 09:15 (the stock example cannot run: the desk's stock rows are 5-minute). | ""
+R indicator A - | Heikin Ashi candles of the 3-minute bars; EMA (50) and RSI (14, as stated) of the Heikin Ashi closes; Parabolic SAR (0.02, 0.2) on the Heikin Ashi highs and lows (as TradingView computes them on a Heikin Ashi chart). | ""
+R entry A - | From the second candle of the day to 14:45: the first Heikin Ashi candle at which all three agree after they did not on the candle before (close above the EMA, RSI above 50, SAR below) buys at the next open; the mirror sells; at most 4 trades a day, one at a time. | ""
+R stop A - | The stop is the SAR at the signal candle and then follows the SAR; out at the next open after the SAR flips; no fixed target; out at 15:10. | ""
+T with_assumptions | the SAR settings and whether the indicators read the Heikin Ashi values are not stated; the SAR exit doubles as the stop

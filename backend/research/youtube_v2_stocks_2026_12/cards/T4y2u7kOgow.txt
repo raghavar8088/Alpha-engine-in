@@ -1,0 +1,29 @@
+video: T4y2u7kOgow
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Tamil (Kirubakaran Rajendran) teaches a scalping setup for stocks on 3-minute Heikin Ashi candles with four tools: a 50-period moving average (the chart's moving average changed from 9 to 50), RSI with only the 50 level, and the Parabolic SAR. Go long when a fresh Parabolic SAR buy appears (the dot below a green Heikin Ashi candle) with price above the 50 average and RSI above 50; go short in the mirror case; a SAR already on buy since the previous day is ignored. The exit is the Parabolic SAR turning the other way; losses are cut at once. From 9:30. An initial stop at the low (high) of the candle you enter on is stated (17:57-18:23, recap 21:24), with the SAR as the trailing exit. Entry, stop and exit are stated; the timeframe (3 minutes) is not in the stock data and the indicator settings other than 50 are not said.
+instruments: NSE stocks (Dixon in the example)
+timeframes: 3m
+style: scalping
+= J52-01 | Heikin Ashi scalp: a fresh Parabolic SAR flip with the candle's colour, price beyond the 50 moving average and RSI beyond 50; stop at the signal candle's low (high), out on the SAR's next flip (5-minute stocks)
+R timeframe E 04:36 | The timeframe is 3 minutes, not 5 or 15. | "டைம் பிரேம் பார்த்தீங்கன்னா த்ரீ மினிட்ஸ் டைம் பிரேம்"
+R indicator E 03:07 | Heikin Ashi candles instead of normal candles, to cut the noise. | "இன்ஸ்டெட் ஆஃப் நார்மல் கேண்டில் ஸ்டிக்ஸ்க்கு பதிலா எக்னாஷி கேண்டில் ஸ்டிக்ஸ் யூஸ் பண்ண போறோம்"
+R indicator E 06:06 | The moving average's length is changed from 9 to 50; above it only longs, below it only shorts. | "9க்கு பதிலா 50 அப்படின்னு போட்டுருங்க"
+R indicator E 06:57 | RSI with one level only, 50: above it longs, below it shorts. | "நமக்கு என்ன வேணும்னா ஒரே ஒரு லெவல் மட்டும்தான் சோ அது என்னன்னா லெவல் 50"
+R entry E 09:00 | Long when the Parabolic SAR dot comes below the candle (short when it comes above), and the candle must be green (red for shorts). | "எப்ப எப்பலாம் இந்த பாராபாலிக் எஸ்ஐஆர் கேண்டில் கீழ இந்த ஸ்டார் வருதோ அப்பதான் வி ஹவ் டு கோ லாங்"
+R filter E 09:00 | A SAR already on buy from the previous day is ignored: wait for a fresh signal. | "நம்ம இக்னோர் பண்ணிடுவோம் பிரெஷ்ஷா வர சிக்னலுக்காக வெயிட் பண்ணுவோம்"
+R entry E 20:48 | All conditions together for a long: candle above the 50 moving average, Heikin Ashi candle green, RSI above 50. | "50 டே மூவிங் ஆவரேஜ்க்கு மேல கேண்டில் இருக்கணும் எக்கனா கேண்டில் கிரீனா இருக்கணும் அதே மாதிரி rsi லெவல் 50 க்கும் மேல இருக்கணும்"
+R entry E 10:46 | Shorts only below the moving average and with RSI below 50 (a SAR sell above the average is skipped). | "மூவிங் ஆவரேஜ்க்கு கீழ இருந்தாதான் ஷார்ட் எடுப்போம்"
+R exit E 12:15 | Exit when the Parabolic SAR changes from buy to sell (sell to buy for shorts), then wait for the next signal. | "எப்போ பாரபோலிக் எஸ்ஏஆர் ஃப்ரம் பை டு செல்லா மாறுதோ அப்போ எக்ஸிட் பண்ணிடுவோம்"
+R stop I 02:21 | Losses are cut at once. | "லாஸஸ் வந்ததுன்னா இம்மீடியட்டா அந்த லாஸஸ் கட் ஷாட் பண்ணிட்டு நம்ம வெளிய வந்துரணும்"
+R stop E 18:06 | Initial stop: the low of the candle you go long on (high for shorts); in her example that low, 270, is the stop. | "அந்த கேண்டிலோட லோவ கூட நீங்க இனிஷியல் ஸ்டாப் லாஸா யூஸ் பண்ணிக்கலாம்"
+R exit E 17:57 | The Parabolic SAR can be considered a trailing stop. | "இது வந்து ஒரு ட்ரைலிங் ஸ்டாப் லாஸா கன்சிடர் பண்ணிக்கலாம்"
+R stop E 21:24 | Recap: use the initial stop when price closes below that candle; otherwise exit when the SAR changes trend. | "இனிஷியல் ஸ்டாப் லாஸ் அந்த கேண்டிலுக்கு கீழ எப்ப க்ளோஸ் ஆகுதோ"
+R session E 17:22 | Signals are considered from 9:30. | "9:30 ல இருந்து நம்ம கன்சிடர் பண்ணுவோம்"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5) on 5-minute candles (the stock data has no 3-minute candles); Heikin Ashi values from the 5-minute candles; the SMA 50, RSI (14) and Parabolic SAR (0.02 step, 0.2 cap) computed on the Heikin Ashi open-high-low-close, as a chart drawn in Heikin Ashi does. | ""
+R entry A - | From 09:30 to 14:45: within a Parabolic SAR buy phase that began today (the flip on a candle of this session), the first 5-minute close where the Heikin Ashi candle is green, its close is above the SMA 50 and RSI is above 50 buys at the next open; mirror for shorts in a sell phase. One trade per SAR phase; at most 4 trades per stock a day. | ""
+R stop A - | Stop at the signal candle's Heikin Ashi low (high for shorts), the candle as drawn on her Heikin Ashi chart; no fixed target; exit at the next open after a candle whose SAR has turned the other way (the SAR as the trailing exit); out at 15:10. The desk's sizing applies (0.25% of equity at risk). | ""
+T with_assumptions | 5-minute candles instead of the stated 3 minutes (no 3-minute stock candles); the moving average type (simple), RSI length 14 and SAR settings are not said; every indicator spans more time on 5-minute candles than on the video's 3-minute ones (SMA 50 = 250 minutes, not 150), so the signals are a 5-minute version of the method; indicators on Heikin Ashi values assumed; the initial stop is coded as a price stop at the candle's low (18:14), not the recap's close below it (21:24); a trade cap of 4 a day is ours
+V moving average type | R3 | 06:06 | only the length 50 is said | simple moving average of the Heikin Ashi close
+V fresh signal | R6 | 09:00 | how long after the flip the other conditions may still come together is not said | within the same SAR phase, which must have started today
+V initial stop | R11 | 21:24 | 18:14 sets the stop at the candle's low (270); the recap says 'when it closes below that candle' | a price stop at the signal Heikin Ashi candle's low (high for shorts)

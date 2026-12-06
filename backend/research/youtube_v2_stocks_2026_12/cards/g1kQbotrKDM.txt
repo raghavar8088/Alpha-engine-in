@@ -1,0 +1,28 @@
+video: g1kQbotrKDM
+topic: india_stocks
+module: intraday-stocks
+summary: NK Stock Talk's "Break Out For Cash Trader" (N.K Sir, Hindi, June 2021), read from a Whisper transcript made on this PC on 6 Dec 2026 (large-v3-turbo); clear in most places, with repeated words at 02:53, 04:30, 15:51, 17:48 and 20:33 and some cut-off sentences, and much talk about practice and discipline. The method for cash (stock) intraday traders: pick stocks (he scans 100-200 by hand or with a scanner) whose Bollinger bands "blast" on the monthly, weekly and daily charts; on the 15-minute chart look for a flat (the VWAP flat, price travelling above it, the band thin, often flat since the day before) that then blasts out of the band; buy anywhere in the running move, best after 13:00 (the morning is risky); the stop is small, just below the VWAP; the target is near the upper circuit or "three times" (the base of the three times is garbled: the morning's move or the flat from the breakout level), exiting a rupee or two before it; a trade of 15-20 minutes. The target cannot be read with confidence and the selection needs monthly and weekly charts, so the method is not coded. He trades the stock or a cheap stock option, not futures.
+instruments: NSE stocks (cash); stock options
+timeframes: 1M, 1w, 1d, 15m
+style: intraday
+= J38-02 | Cash breakout: a stock with Bollinger band blasts on the monthly, weekly and daily charts; on 15 minutes a flat above a flat VWAP blasts out of the thin band after 13:00; stop just below the VWAP; target near the upper circuit or three times (unclear)
+R filter E 06:27 | A band blast on every timeframe, monthly, weekly and daily, is best. | "har ek taaim phrent par manthalee vikalee delee par baint blaast vo to best hai"
+R market E 07:04 | He looks at 100-200 stocks a day, by hand or with a scanner. | "istok ko dekhataa hoon mainul main skenar kaa yooj karataa hoon"
+R timeframe E 09:51 | Put the small timeframe, 15 minutes, and look at two things, first a flat VWAP. | "15 minat kaa taaim lagaaenge to vahaan par aapako do cheej dekhanaa hai"
+R setup E 10:21 | Price always travels above it (the average price). | "isake oopar praaij hameshaa treval kar rahaa hai"
+R setup E 10:51 | Confirm with the Bollinger band on the small timeframe. | "bulinjar baind karen usake cheejie aur baind men dekhie"
+R entry E 11:00 | If it is moving with a band blast, it is ready to go ahead: buy anywhere in it. | "agar balaast karate hue chal rahaa hai isakaa matalab hai ki aap yah aage barane ko tyaar hai"
+R setup E 21:03 | The band turns thin, price goes flat, then blasts. | "baind bhee dekh sakate hain patalaa ho jaae aur phlait hoke blaast kar gayaa"
+R setup E 22:37 | His example was flat from the day before as well. | "pichhale din se bhee phlait thaa"
+R session E 11:52 | The morning is risky: entries after 13:00 are best. | "maurning men riskee hotaa hai ek baze ke baad leejie to best hotaa hai"
+R stop E 23:58 | The stop is small, just below the VWAP. | "esal kaaphee chhotaa hotaa hai jastis bhee veb ke neeche"
+R stop E 25:25 | It must not go below the VWAP. | "veevap kee neeche naheen jaanaa hai usako"
+R target E 12:24 | The target: near the upper circuit, | "yaa to apar sarkit ke najadeek apar sarkit ke najadeek"
+R target E 12:24 | or three times the morning's move, when it has risen two or three percent (garbled). | "morning men jo tred huaa hai usakaa thee taaim"
+R target E 13:35 | From where it blasted, at most three times: it does not rise beyond. | "jahaan se blaast kiyaa maiks isakaa thee taarget hotaa hai usase upar naheen barhataa hai"
+R target E 14:21 | From the breakout level of the flat it goes at most three times. | "maiks teen gunaa tar jaataa hai usase aage naheen barhataa hai"
+R exit E 23:07 | Do not wait for the target: exit a rupee or two before it. | "target kaa vet bhee mat karo ek rupayaa doorupayaa pahale nikal jaanaa hai"
+R exit E 18:18 | Hardly a 15-20 minute trade. | "muskil se 15-20 minat kaa tred hai"
+T incomplete | the target cannot be read with confidence: "near the upper circuit" needs the stock's circuit limit (not on the desk) and the base of "three times" is garbled (the morning's move when the stock is up 2-3%, 12:24, or the flat measured from the breakout level, 13:35-14:21); the stock selection needs Bollinger band blasts on the monthly and weekly charts (more history than the desk's 56 sessions); "flat", "thin" and "blast" are not measured and the entry is "anywhere" in the move
+U Whisper transcript (large-v3-turbo, 6 Dec): the passages at 12:24 and 14:05-14:21 that define the target are cut off; the "AVWAP and VWAP flat" at 10:21 is unclear (an anchored VWAP?).
+C performance | 16:42 | most trades reach the target; about 15% do not | claimed, not verified | "most taaim taarget jaataa hai bahut hain kam kes hogaa"

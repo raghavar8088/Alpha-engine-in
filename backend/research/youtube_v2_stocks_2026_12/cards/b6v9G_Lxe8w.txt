@@ -1,0 +1,7 @@
+video: b6v9G_Lxe8w
+topic: india_stocks
+module: intraday-stocks
+summary: Share Market In Kannada: a central pivot range (CPR) intraday strategy. The only caption track is a Hindi auto-caption of Kannada speech: the text is unreadable, so no rule can be taken.
+instruments: NSE stocks; NIFTY
+timeframes: intraday
+style: intraday

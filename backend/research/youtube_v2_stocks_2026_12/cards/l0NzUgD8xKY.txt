@@ -1,0 +1,22 @@
+video: l0NzUgD8xKY
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Market Telugu Tips' "9:20 strategy": mark the high and low of the first 5-minute candle; when a later candle closes beyond the high, buy at its close with a 1:2 target; the stop is the breakout candle's own low when that candle is big (lengthy), else the first candle's low (a medium or small breakout candle); a close below the low is the sell. Examples are stocks (Indian Hotels and others).
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J100-02 | First 5-minute candle: a close beyond its high (low), stop at the breakout candle's other end when it is big (over 1.5x the first candle's range), else at the first candle's other end, 2R
+R setup E 02:09 | Mark the first 5-minute candle's high (and low). | "ఫస్ట్ ఫైవ్ మినిట్ క్యాండిల్ లో మనము హై ని మార్క్ చేసుకోవాలి"
+R entry E 08:48 | When a candle breaks the first candle's high and closes, plan the entry. | "ఎప్పుడైతే ఫస్ట్ ఫైవ్ మినిట్ క్యాండిల్ హై ని బ్రేక్ చేసి క్లోజింగ్ ఇస్తుందో అప్పుడు మనం ఎంట్రీ ప్లాన్ చేసుకోవచ్చు"
+R stop E 03:18,07:41,09:04 | When the breakout candle is big (lengthy, strong), the stop is that candle's own low (high for a sell). | "ఇది హైయెస్ట్ అంటే పెద్ద క్యాండిల్ కాబట్టి దీన్ని లో ని స్టాప్ లాస్ పెట్టుకోండి"
+R stop E 03:36 | When the breakout candle is medium or small (not that big), the stop goes at the first candle (next line). | "అంత పెద్ద కాకుండా మీడియం సైజు లో గాని లేకపోతే చిన్న క్యాండిల్ అయితే గనుక"
+R stop E 03:42 | Then the first 5-minute candle's low is the stop. | "ఫస్ట్ ఫైవ్ మినిట్ క్యాండిల్ అది ఆ లో ని మనము స్టాప్ లాస్ పెట్టుకుంటాం"
+R target E 09:28 | A 1:2 target. | "సో 1:2 1:2 టార్గెట్ చూడండి ఇది కూడా మనకు ఈజీగా వచ్చేసింది"
+R entry E 10:03 | High broken: buy side; low broken: sell side. | "ఫస్ట్ ఫైవ్ మినిట్ క్యాండిల్ అబ్సర్వ్ చేయడము హై ని బ్రేక్ చేస్తే బయింగ్ సైడ్ వెళ్ళడము లో ని బ్రేక్ చేస్తే సెల్లింగ్ సైడ్ వెళ్ళడం"
+R session E 04:21 | The 9:15 / 9:20 strategy. | "9:15 స్ట్రాటజీ అన్నమాట 920 స్ట్రాటజీ"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock. | ""
+R entry A - | 09:20 to 11:00: the first 5-minute candle that closes above the 09:15 candle's high buys at the next open; a close below its low sells (the day's first close beyond either end, whatever its size); one trade per stock a day. | ""
+R stop A - | When the breakout candle's range is more than 1.5x the 09:15 candle's range: stop at the breakout candle's low (high for a sell); otherwise at the 09:15 candle's low (high). Target 2R; out at 15:10. | ""
+T with_assumptions | "big" vs "medium or small" breakout candle is not quantified (coded: range over 1.5x the first candle's); the entry deadline is assumed
+V big / medium or small | R3 | 03:18 | not quantified | big = a breakout candle whose range is more than 1.5x the 09:15 candle's range; else medium or small
+C accuracy | 00:40 | works 99% of the time | claimed, not verified | "ఇది 99% మనకు వర్కౌట్ అయితే అవుతుంది"

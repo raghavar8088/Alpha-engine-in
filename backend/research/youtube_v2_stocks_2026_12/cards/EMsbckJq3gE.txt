@@ -1,0 +1,15 @@
+video: EMsbckJq3gE
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Tamil candlestick masterclass (host Kirubakaran Rajendran with a guest trader). It teaches reading each candle as a fight between buyers and sellers: wicks as pressure, a candle that wins the other side's area in a single shot is strong, a pullback of a third versus half of the previous candle, and the next candle's open above, equal to or inside the previous close. At a support zone, when buyers beat the last red candle's open, enter there with the stop at the previous candle's low; the target is the level the fall started from; the sell side mirrors it at resistance. Wait until 9:30, take about two trades between 9:32 and 10:15, and trade again in the second half from 1:30. The support and resistance zones and the strength judgements are discretionary and only partly defined, so the method is not coded.
+instruments: NSE stocks; NIFTY options
+timeframes: 5m
+style: intraday
+= J54-03 | Candle battle at support: buyers beat the last red candle's open, entry there, stop at the previous candle's low, target the level the fall began (9:32-10:15 and after 1:30)
+R entry E 32:17 | When buyers beat the price where the last red candle (the seller) opened at the support, the entry is there. | "இந்த பிரைஸ் இவங்க பீட் பண்ணிருக்காங்க அப்ப இங்கதான் என்ட்ரி எடுக்கணும்"
+R entry E 26:05 | On an open above the previous candle he takes the trade at the open in all three cases. | "அபவ் ஓபன் ஆகும்போது நான் மூணு இடத்துலயுமே டிரேட் ஓபன்லையே எடுக்குறேன்"
+R stop E 26:05 | In all three cases the stop is the previous candle's low. | "மூணு கேண்டிடலையுமே என்னோட ஸ்டாப் லாஸ் அந்த பிரிவியஸ் கேண்டிடோட லோ"
+R target E 31:10 | The target is the level the market fell from. | "இங்க இருந்துதான மார்க்கெட் பை ஆச்சு இதுக்குதான் டார்கெட் வைக்கணும்"
+R session E 38:55 | Wait until 9:30. | "9:30 வரைக்கும் வெயிட் பண்ணுங்க"
+R session E 40:24 | Two trades between 9:32 and 10:15, then the second half from 1:30. | "932ல இருந்து ஒரு 10:15 வரைக்கும் ஒரு ரெண்டு ட்ரேட் எடுக்குறாங்க"
+T incomplete | the support / resistance zones are drawn by eye and the strong / weak candle judgements are only partly stated, so which candle gives the entry cannot be fixed without inventing the method

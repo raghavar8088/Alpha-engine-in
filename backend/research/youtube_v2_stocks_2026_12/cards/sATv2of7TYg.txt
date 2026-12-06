@@ -1,0 +1,12 @@
+video: sATv2of7TYg
+topic: india_stocks
+module: intraday-stocks
+summary: Kotak Neo (Gaurav Shrivastava, Hindi) on spotting a sideways market with two indicators, shown on NIFTY's 5-minute chart: RSI (14) between 30 and 70 and ADX below 25 mean the market is sideways and no trade should be taken. It is a no-trade filter with no entry, stop or exit, so nothing is coded.
+instruments: NIFTY; any derivative
+timeframes: 5m, 10m, 15m
+style: intraday
+= J32-02 | Sideways filter: RSI between 30 and 70 and ADX below 25 means no trade
+R timeframe E 01:30 | 5, 10 or 15 minutes; by default he keeps the 5-minute chart. | "main 5 minats kaa hee chaart rakhataa hoon"
+R indicator E 02:10 | RSI with its 70 and 30 limits; between them the trend is sideways. | "ki aaraesaaaee kee seting kaa apar limit jo hai vo 70 hai"
+R filter E 03:35 | ADX below the 25 line confirms the market is sideways: no trade then. | "matalab maarket men abhee koee bhee tred dene se matalab naheen hai"
+T concept | a no-trade filter (RSI 30-70 and ADX below 25) with no entry, stop or exit

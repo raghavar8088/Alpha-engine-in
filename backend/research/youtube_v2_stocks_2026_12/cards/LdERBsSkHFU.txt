@@ -1,0 +1,7 @@
+video: LdERBsSkHFU
+topic: india_stocks
+module: intraday-stocks
+summary: Episode 19 of marketfeed Telugu's Stock Market A to Z (August 2025): four "rule-based" indicators for beginners on NIFTY's 5-minute chart - VWAP (price above it bullish, below bearish), moving averages (bias and a trailing stop), Supertrend (buy and sell signals, his favourite) and a fourth - with how each is read and where they fail in volatile phases. The strategies built on them are promised for future episodes; no complete entry, stop and exit set is given, so the card has no strategy.
+instruments: NIFTY
+timeframes: 5m
+style: intraday

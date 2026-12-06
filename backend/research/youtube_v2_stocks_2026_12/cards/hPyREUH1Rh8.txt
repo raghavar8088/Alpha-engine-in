@@ -1,0 +1,23 @@
+video: hPyREUH1Rh8
+topic: india_swing
+module: premium-strategies
+summary: Streak's "How to Backtest" episode 14 (Hindi): a bullish price and volume breakout, using volume as the confirmation of a price move. The episode builds and backtests it on Streak with these settings: Buy; six stocks (Suzlon Energy, Godrej Properties, Ambuja Cement, Dabur, one the captions garble (probably DLF), Grasim); candlestick chart; product CNC (delivery); 1-day timeframe; quantity 1, maximum allocation Rs 50,000, capital-based position sizing; entry: close price crosses above the EMA (period changed from 20 to 200) and the candle's volume is higher than the Period Max of volume with offset -1 (the 10 candles before it); exit: stop-loss 5% and target profit 15%; backtest 23 Dec 2019 to 20 Dec 2024. Every rule is a stated platform setting.
+instruments: NSE stocks (delivery)
+timeframes: 1d
+style: swing
+= J11-07 | Streak price and volume breakout (CNC, daily): a close crossing above the EMA 200 on volume above the highest of the 10 days before, stop 5%, target 15%
+R setup E 00:45 | Price and volume breakouts are used together. | "ham apane setaap men praais end volyoom brekaaaut ko saath men yooj karane kee koshish karenge"
+R market E 01:33 | The backtested strategy is a Buy strategy. | "ham yahaan pe baay pe rahane denge"
+R market E 02:16 | Product CNC: delivery. | "ise selekt kar loongaa seeenasee yaanee ki dileevaree phom phormet"
+R timeframe E 03:00 | The timeframe is changed from one hour to one day. | "van aavar taaim phrem olaredee set hai main is pe klik karoongaa end ise chenj kar doongaa van de men"
+R sizing E 03:00 | Quantity 1; maximum allocation Rs 50,000; capital-based position sizing. | "main yahaan pe klik karoongaa pojeeshan saaij taaiping men end ise selekt kar doongaa kaipital besd"
+R entry E 03:00 | Entry condition: Close price crosses above the EMA. | "sabase pahale sarch karoongaa kloj praais yah mainne kloj praais selekt kar liyaa"
+R indicator E 03:45 | The EMA's period is changed from 20 to 200. | "yahaan par olaredee 20 set hai main isako 200 set kar detaa hoon"
+R filter E 03:45 | Second condition: Volume of a candle higher than Period Max of Volume of candle. | "volyoom oph a kaindal milataa hai mainne ise selekt kar liyaa isake baad main yahaan pe sarch karoongaa haayar den"
+R filter E 04:28 | The Period Max uses offset -1: today's volume is left out and the 10 candles before it are counted. | "usake pahale kee jo 10 kaindals hain unakaa volyoom yahaan par kanseedar kiyaa jaaegaa"
+R stop E 04:28 | Exit: stop-loss 5% and target profit 15%. | "stop los set kar loongaa 5 par kaa end taaraget prophit set kar loongaa 15 par kaa"
+R market A - | Desk version: NSE daily bars (NSED), every stock (the video backtests six), long only, held overnight; the desk's sizing applies (not the Rs 50,000 capital-based allocation). | ""
+R entry A - | Buy at the next session's open when a daily close is above the EMA (200) of closes and the previous close was at or below the previous EMA (200), and that day's volume is higher than the highest daily volume of the 10 sessions before it; volume = the day's traded value divided by its typical price (high + low + close) / 3, because the desk's daily bars carry traded value, not share volume. | ""
+R stop A - | Stop 5% below the fill and target 15% above the fill; one position at a time per stock. | ""
+T ready | every rule is a Streak setting shown in the video; the desk's daily stock list and sizing replace the six demo stocks and the Rs 50,000 allocation
+C performance | 05:13 | Ambuja Cement +15%, Dabur +19%, Godrej Properties -14%, Grasim +44%, 'daalako' (probably DLF) +20% | backtest 23 Dec 2019 to 20 Dec 2024 | "graasim ke andar hamen yahaan pe 44 par kaa prophit hotaa"

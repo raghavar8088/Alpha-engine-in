@@ -1,0 +1,23 @@
+video: kF5rqFQeLq8
+topic: india_stocks
+module: intraday-stocks
+summary: Alice Blue explains traditional floor pivots (the previous day's high, low and close over three, with R1-R2 and S1-S2) and how to trade them intraday on 5-minute candles, with examples on NIFTY and Ramco Cements. The system he frames: if the stock opens below the pivot, wait for a candle to close above the pivot, buy above that candle's high, stop at the swing low made earlier, first target R1 and second R2 (partial booking at the first). A breakdown short is also shown (price below the pivot from the open, a breakdown after the first candle, targets S1 then S2, the stop above the recent swing), a different trigger that the framed system does not include. After a gap-up open buy only once R1 breaks and closes. He adds that it works well for stocks with sector analysis. Coded long only as the pivot-reclaim method, with A-rules for the swing and the order's life.
+instruments: NIFTY; NSE stocks (Ramco Cements)
+timeframes: 5m
+style: intraday
+= J58-01 | Open below the daily pivot, a 5-minute close back above it: stop-buy above that candle, stop at the recent swing low, half at R1, rest at R2 (long only)
+R indicator E 00:54 | Traditional pivot: the sum of the previous day's high, low and close divided by three, with R1, R2 and S1, S2. | "we take the sum of the previous days's high, low, and close and then divided by three"
+R timeframe E 03:49 | Intraday use on a 5-minute chart. | "Take a 5-minut time frame"
+R setup E 07:28 | When the stock opens below the pivot, wait for a candle to close above the pivot. | "In case the market opens below the pivot level, after the pivot level closes"
+R entry E 07:45 | The entry is the high of the candle that closed above the pivot. | "This is the high of the candle that closed the pivot level"
+R target E 07:45 | Execute with a stop; T1 at R1, T2 at R2. | "After closing, you can execute here by keeping your stop loss. Keep T1 at R1. Keep T2 at R2"
+R stop I 05:34 | The stop goes at the swing low made earlier (said for his NIFTY S4 example; the Ramco system says only "keeping your stop loss"). | "We'll keep our stop loss with this swing low which has been created earlier"
+R target I 06:28 | His separate short example (price below the pivot from the open, a breakdown after the first candle) targets S1, part booked there; not coded (the framed system is long only). | "Let's keep our target till S1"
+R stop I 06:35 | In that short example the stop goes above the recent swing; not coded. | "Let's keep the stop loss over this swing"
+R filter E 07:16 | After a gap-up open, buy only after R1 breaks and closes. | "In case the market opens at a certain gap we should always buy after R1 breaks"
+R market E 07:02 | It works well for stocks (with sector analysis). | "It works really well for stocks"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); floor pivots from the previous session's high, low and close. Long only, on days that open between S1 and the pivot; an open below S1 counts as the video's gap open (07:16: buy only after R1 breaks and closes - not coded), so it is skipped; the sector analysis is not coded. | ""
+R entry A - | From the 09:20 candle to 14:45, the first 5-minute close above the pivot on a day that opened below it: stop-buy 0.05% above that candle's high, valid for the next 2 candles. One trade per stock a day. | ""
+R stop A - | Stop at the lowest low of the 6 candles up to and including the signal candle; half at R1 with the stop then moved to the entry, the rest at R2; the trade is skipped when R1 is not above the entry; out at 15:10. The desk's sizing applies. | ""
+T with_assumptions | the swing is not defined (lowest low of the last 6 candles assumed); the stop-entry's buffer and life, the partial share (half) and the open-range condition (between S1 and the pivot) are ours; the swing stop is inferred from his NIFTY example; long only: the framed system (07:16-07:51) has only buys, so its separate breakdown short and the gap-open R1 buy are not coded
+V swing low | R6 | 05:34 | which swing is not defined | the lowest low of the 6 candles ending with the signal candle

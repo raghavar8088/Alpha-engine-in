@@ -1,0 +1,7 @@
+video: ziLIWJsSz_M
+topic: india_stocks
+module: intraday-stocks
+summary: Motilal Oswal's one-minute explainer on choosing intraday stocks: avoid illiquid stocks, pick stocks with regular daily price movement, trade with the day's market trend (strong stocks in an uptrend, weak stocks in a downtrend), book profits regularly and stay out when the market stalls. General rules only, with no entry, stop or exit, so there is no strategy.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday

@@ -1,0 +1,11 @@
+video: DB07ljZ6-Tk
+topic: india_swing
+module: premium-strategies
+summary: Marathi trader2.0 one-hour session on breakout trading for swing trades on daily charts: trade with the trend, count the touches of the resistance, look for a hold (price resting under the level before the break), round psychological numbers, small caps rather than large caps (NIFTY 50 names are avoided for breakouts), entry on a daily selection and a one-day entry timeframe, and risk 3-5% of capital per trade. He does not trade intraday breakouts himself. No target or exit rule and the levels are drawn by eye, so the method is incomplete.
+instruments: NSE stocks (small caps)
+timeframes: 1D
+style: swing
+= J70-03 | Daily range breakout with trend, touches, a hold and a round number (small caps)
+R filter E 53:22 | Breakouts are useless in large caps. | "laarj kep madhye brekaaaoot tarm kaahee kaamaachaa naahee"
+R sizing E 45:32 | Risk at most 4% per trade. | "ekaa tredalaa gheoo shakataa chaar% meksimam"
+T incomplete | no target or exit; the resistance, touches and hold are judged by eye

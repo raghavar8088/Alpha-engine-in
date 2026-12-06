@@ -1,0 +1,26 @@
+video: dywJQwVjSSs
+topic: india_swing
+module: premium-strategies
+summary: Trading Chanakya's "10 to 20 swing" strategy, built and backtested on Zerodha's Streak: pick one index universe (NIFTY 50 in the example) and trade it on daily candles. A stock is in an uptrend when its close is above the 200-day simple moving average; after a pullback, buy when the close crosses above the 30-day SMA; stop-loss 10% and target 20%, nothing else. He advises trading only 6 to 10 stocks. The rest is the Streak walkthrough and its backtest (117 winners and 119 losers over three years: a claim, not verified). The fill (Streak's) is not stated; the desk buys at the next session's open. A different method from the covered pointer's previous-day-high break (CK-02 on the desk).
+instruments: NSE stocks (NIFTY 50)
+timeframes: 1d
+style: swing
+= J22-01 | 10-20 swing: a close above the 200-day SMA, the close crossing back above the 30-day SMA after a pullback; 10% stop, 20% target (daily)
+R market E 00:44 | Choose one universe (NIFTY 50, NIFTY 500, NIFTY Next 50) and keep working on its stocks. | "ham ek yoonivars chunenge apanaa"
+R setup E 01:04 | The stock must be in a trend and give a pullback; do not buy at the top. | "yaanee ham top pe naheen khareedenge"
+R indicator E 01:49 | Trend: the 200-day daily moving average. | "vo hai 200 kee deeemae yaanee 200 din kee delee mooving evarej"
+R setup E 02:30 | The uptrend is compulsory. | "hamaaraa pahalaa jo signal hai ki vo stok ap trend men honaa chaahie. yah kanpalasaree hai"
+R timeframe E 07:07 | Daily candles. | "main delee taaim phrem ke hisaab se baik test karanaa chaahataa hoon"
+R setup E 07:50 | Condition 1: the close higher than the 200-period simple moving average. | "sinpal mooving evarej isake oopar honaa chaahie aur isake leval ko peeriyad ko ham 200 kar lete hain"
+R entry E 07:50 | Condition 2: the close crosses above the 30 SMA: the stock first comes down, and as it goes back above the 30 MA we enter. | "jaise hee vah 30 kee mooving evarej ke oopar jaaegaa vaise hee ham isake andar entree karenge"
+R stop E 08:32 | Stop-loss 10%. | "jee meraa stop los hai 10% kaa"
+R target E 09:14 | Target 20%. | "hamane stop los le liyaa 10% kaa aur hamane taaraget le liyaa 20% kaa"
+R exit E 09:14 | Every loss is 10% and every profit 20% (no other exit). | "jab bhee nukasaan karoongaa 10% kaa karoongaa aur jab bhee"
+R sizing E 06:26 | Trade at most 6 to 10 stocks; more is over-diversification. | "aapako maiksimam chh se 10 stok men hee tred karanaa chaahie"
+R sizing E 14:48 | Rs 1 lakh a stock in the backtest. | "hamane yahaan par ek stok ke andar ₹1 laakh investament karaa"
+R market A - | Desk version: the NSE daily stock pool (NSED), long only, held overnight, on the pool's liquid days only (a 20-session mean turnover of at least Rs 10 crore and a previous close of at least Rs 50); the pool stands in for the NIFTY 50; the desk's daily sizing and its own cap on open positions apply instead of 6-10 stocks at Rs 1 lakh each. | ""
+R entry A - | Signal: a daily close above the 200-day SMA that is the first close above the 30-day SMA after a close at or below it; buy at the next session's open. | ""
+R stop A - | Stop 10% below the fill, target 20% above the fill; no time exit. | ""
+T with_assumptions | the fill (Streak's) is not stated: the next session's open is assumed; the desk's pool stands in for the NIFTY 50
+C performance | 14:06 | 117 winning and 119 losing trades, about 50% accuracy in a three-year Streak backtest | 3 years | "50% kee ekyooresee aa rahee hai pichhale 3 saal ke baik testing ke andar"
+C performance | 15:29 | Rs 20 lakh could have made about Rs 12 lakh | 3 years | "kyaa 101 ₹12 laakh kamaae jaa sakate the"

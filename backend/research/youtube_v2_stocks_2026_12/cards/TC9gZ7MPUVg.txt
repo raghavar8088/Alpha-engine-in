@@ -1,0 +1,23 @@
+video: TC9gZ7MPUVg
+topic: india_stocks
+module: intraday-stocks
+summary: Anant Ladha's "simplest strategy of 2026", shown on a Bitcoin chart but meant for stocks, crypto and gold: mark the previous day's high and low (the range) and the older swing high and low, then do nothing until price reaches one of them; there, wait for a confirmation candle and trade the reversal: at the range high, after a red candle, the next red candle must break below its low and close below it (the confirmation) and the short is taken with the stop at the highest point reached; at the range low the mirror with green candles and the stop at the low; the minimum target is 1:2. Price stays inside these levels 60-70% of the time, he says (a claim). The timeframe and the older swing levels are not defined.
+instruments: NSE stocks; crypto; gold
+timeframes: intraday
+style: intraday
+= J98-03 | Previous day's high (low) reached, a red (green) candle, the next red (green) candle closing beyond it confirms, stop at the extreme, 2R
+R market E 00:35,00:54 | Usable on stocks, crypto and gold; shown on a Bitcoin chart. | "stoks pe yooz kar sakate ho kriptos pe gold pe"
+R setup E 01:05 | First mark the previous day's highest and lowest points. | "sabase pahale 30th kaa haaeeest aur loest point maark karanaa hai"
+R setup E 01:48 | Reaching the range high must trigger your attention. | "renj ke haaee pe jaate hee aapako trigar ho jaanaa chaahie"
+R setup E 01:57 | If it reaches the older swing high, a trade is even more certain. | "agar sving haaee matalab ye sekand point tak pahunch gayaa tab to pakkaa hee yahaan se hamen ek tred lene kee koshish karanee chaahie"
+R entry E 02:15 | As the red candle's low breaks, the short entry comes. | "jaise is red kaindal kaa lo tootataa hai yahaan pe meree short kee entree hotee hai"
+R stop E 02:22 | The highest point it reached is the stop. | "vo meraa stop los ho jaataa hai"
+R entry E 04:42 | At the range low, as the green candle's high breaks, go long. | "jaise hee ye green kaindal kaa haaee brek hotaa hai probebabalee yahaan pe kaheen pe aapako long tred inishiet karanee hai"
+R target E 04:48 | Stop at the low, a minimum target of 1:2. | "jo lo hai vahaan pe aapako stop los lagaanaa hai aur minimam 1:2 ke taaraget se aapako yahaan pe kaam karanaa chaahie"
+R entry E 08:47 | Not on the red candle itself: once it closes, the next red candle must break below it and also close below it - that is the confirmation. | "jab vo red kaindal kloj hogee matalab agalee red kaindal usakee neeche kee saaid brekadaaun karegee aur vo klojing bhee usase neeche degee"
+R entry E 02:28 | Wait one candle: the next confirmation candle breaking in the trade's direction gives the trade. | "ek tred ke lie aapako ek kaindal kaa vet karanaa paregaa"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); 5-minute candles (the video gives no timeframe); levels: the previous session's high and low (the older swing levels are not coded). | ""
+R entry A - | Once a candle's high has reached within 0.1% of the previous day's high (or above it), a red candle (from 09:30) that closes back below that level is the setup; when the very next candle is red and closes below the setup candle's low, short at the following open (the first such confirmation of the day, confirmation candle ending by 14:30); the stop is the highest high from the touch to the confirmation candle. The mirror at the previous day's low: a green candle closing back above it, the next candle green and closing above its high, buy at the following open, stop the lowest low since the touch. One trade per side per stock a day. | ""
+R target A - | 2R; out at 15:10; desk sizing. | ""
+T with_assumptions | the timeframe and the touch tolerance are not stated; the confirmation is the video's close-based one (08:47; the 02:15 walk-through mentions only the break); the older swing high / low are not defined (not coded)
+C range | 07:12 | price stays between these levels 60-70% of the time | his observation | "minimam too minimam 60 too 70% oph dee taaims maarket isee ke beech men rah jaaegaa"

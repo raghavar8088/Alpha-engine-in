@@ -1,0 +1,35 @@
+video: ZsIZCuyY2Sw
+topic: india_stocks
+module: intraday-stocks
+summary: Sahi on the VWAP with three companions, on 5-minute charts. A basic version shorts on the close of a confirmation candle after a VWAP retest, stop above it, 1:1. Pro strategy one: a breakout of the 9:15-9:30 opening range with a strong bullish candle, price above the VWAP and RSI in the overbought zone: buy, stop at the candle's low, 1:1. Pro strategy two (Avenue Supermarts example): price above the VWAP, a MACD line cross above its signal and the Supertrend turning green: buy at the candle's close, stop at the previous candle's low, and hold until the Supertrend turns red (no fixed target).
+instruments: NSE stocks (Avenue Supermarts); NIFTY
+timeframes: 5m
+style: intraday
+= J90-04 | 9:15-9:30 range broken by a strong candle (the breakout candle itself) above the VWAP with RSI overbought: stop at the candle's low, 1:1
+R setup E 05:33 | The opening range must break with a strong bullish candle. | "pahalaa jo opaning renj hai usakaa brekaaaut honaa chaahie vith a straang bulish kaindal stik"
+R filter E 05:36 | Price above the VWAP at the breakout. | "doosaraa jab ye brekaaaut ho rahaa hai tab praais veevap ke oopar honaa chaahie"
+R filter E 05:43 | RSI in the overbought zone. | "teesaraa jo aaraesaaaee hai vo ovarabot"
+R setup E 06:06 | The opening range is the 9:15-9:30 high and low. | "9:15 se 9:30 ke beech jo bhee kisee chaart kaa haaee aur lo thaa"
+R stop E 06:39 | Stop at the candle's low; 1:1. | "hamaaraa stop los set karenge is kaindal stik ke lo pe aur 1:1 ke diskavard reshiyo men tred lenge"
+R entry I 05:27 | Only the long is shown ("suppose we plan a long"); the short is inferred as its mirror. | "maan leejie ham ek long tred plaan kar rahe hain"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); RSI (14) of the 5-minute closes; the session VWAP. | ""
+R entry A - | 09:30 to 11:30: the first green ("bullish") 5-minute candle that closes above the 09:15-09:30 high from inside the range (the candle before closed at or below that high: the breakout candle itself) with its body at least 60% of its range ("strong"), its close above the VWAP and RSI at least 70 buys at the next open; the mirror (a red candle closing below the low from inside the range, below the VWAP, RSI at most 30) sells; one trade per stock a day. | ""
+R stop A - | Stop at the breakout candle's low (high for shorts); target 1R; out at 15:10. | ""
+T with_assumptions | "strong candle" and "overbought" are not quantified (60% body, RSI 70); the short side is the mirror of the long he shows
+V overbought zone | R3 | 05:43 | no number | RSI (14) at least 70
+= J90-05 | VWAP side + MACD cross + Supertrend turning green, in any order: buy when all three hold, stop the previous candle's low, out when the Supertrend turns red
+R filter E 07:15 | First, price above the VWAP. | "sabase pahalaa jo praais hai vo veevap ke oopar honaa chaahie"
+R entry E 07:24 | The MACD line crossing its signal from below is a buy signal. | "jab Macdi kaa laain signal laain ko neeche se kat karake oopar jaataa hai vo ek baay signal hotaa hai"
+R entry E 07:42 | The Supertrend must give a buy signal too. | "supar trend bhee ek baay signal de"
+R exit E 07:45 | Exit when the Supertrend turns from green to red. | "isakaa egjit aap tab loge jab supar trend green se red ho jaae"
+R entry E 07:45 | When all three conditions are satisfied, enter. | "jab ye teenon kandeeshan setisphaaee ho jaaenge tab aap apane chaart men entree loge"
+R entry E 08:23 | In the example the MACD crossed first; then price slowly crossed the VWAP; then the Supertrend turned green. | "praais dheere-dheere veevap ko kros karake oopar chalaa gayaa hai"
+R stop E 08:35 | Enter at the candle's close with the stop at the previous candle's low. | "ham yahaan is kaindal ke klojing par entree lenge. hamaaraa stop los set karenge pichhale kaindal ke lo par"
+R market E 08:02 | Example: Avenue Supermarts on 5 minutes. | "Avenyoo Suer kaa chaart 5 minat taaim phrem men"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); MACD (12, 26, 9) and Supertrend (10, 3) of the 5-minute bars; the session VWAP. | ""
+R entry A - | 09:30 to 14:30: the first 5-minute candle at which all three hold - close above the VWAP, the MACD line above its signal after a cross up earlier today (or on this candle), the Supertrend green after a turn up earlier today (or on this candle) - when they did not all hold on the candle before within the window (any of the three may come last; when all three already hold at the 09:30 candle, that candle signals) buys at the next open; the mirror sells; at most two trades per stock a day, one at a time. | ""
+R stop A - | Stop at the previous candle's low (high for shorts); no fixed target; out at the next open after the Supertrend flips; out at 15:10. | ""
+T with_assumptions | the indicator settings are not stated; how close together the three must come is not stated (coded: the MACD cross and the Supertrend turn both of today, in any order with the VWAP cross); the short side is the mirror
+= J90-06 | Basic VWAP retest: a confirmation candle after the retest, short at its close, stop above it, 1:1
+R entry E 03:39 | Short at the confirmation candle's close, stop above it, 1:1. | "is kaindal ke klojing par ham apanaa short entree lenge. ham apanaa stop los lagaaenge is kaindal ke oopar aur 1:1 ke risk rivord reshiyo men ham tred le lenge"
+T incomplete | the retest and the confirmation candle are shown on charts only (no stated test); the role of the EMA is not stated

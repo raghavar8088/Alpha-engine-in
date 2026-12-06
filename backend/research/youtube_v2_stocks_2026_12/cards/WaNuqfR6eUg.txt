@@ -1,0 +1,15 @@
+video: WaNuqfR6eUg
+topic: india_stocks
+module: intraday-stocks
+summary: Kushal Varshney on Prime Technical India ("small stop, big target", the owner's low-volume setup pointer): pick a trending F&O stock at about 9:25, ignore the first three 5-minute candles, then on a falling stock wait for an opposite-coloured (green) candle with the day's lowest volume and short when its low breaks, with the stop at its high (the mirror on a rising stock); two attempts at most. This is the lowest-volume opposite-candle method already on the desk (SS-03).
+instruments: NSE F&O stocks
+timeframes: 5m
+style: intraday
+= J91-01 | Day's lowest-volume opposite candle: its low (high) broken, stop at its other end
+R market E 11:01 | Select the stock at 9:25. | "ham ab 9:25 pe hamane selekt kar liyaa"
+R no_trade E 14:56 | Ignore the first three candles. | "pahalee teen kaindal ham ignor phor raait hai"
+R setup E 13:16 | Trading down, the opposite signal is a green candle. | "apojit signal matalab mujhe green dikhanaa hai"
+R setup E 36:14 | The day's lowest volume on an opposite-coloured candle. | "de kaa loest volyoom apojit kaindal kalar"
+R entry E 17:36 | When this candle's low breaks, the entry comes. | "sar ye kaindal kaa jab lo tootegaa ham tab meree entree banegee"
+D SS-03 | the lowest-volume opposite candle of Kushal Varshney, already on the desk
+T duplicate | SS-03

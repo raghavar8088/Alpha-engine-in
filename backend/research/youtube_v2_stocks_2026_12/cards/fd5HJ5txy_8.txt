@@ -1,0 +1,14 @@
+video: fd5HJ5txy_8
+topic: india_stocks
+module: intraday-stocks
+summary: Kunal Saraogi (Hindi, 2021) answers how to find intraday stocks with the same top-down approach: as homework, open the 60-minute charts of about 20 NIFTY sector indices after the close, note each sector's trend and the level whose break would start a rally; next morning, when a sector index crosses its level (NIFTY IT above 38,000 in the first 15 minutes in his example), open that sector's stocks one by one and trade the one breaking out. It needs sector-index levels and gives no stop or exit; it is the channel's top-down selection of J37-01, so it is recorded as a duplicate.
+instruments: NIFTY sector indices; NSE stocks (TCS, Wipro, realty and PSU bank names)
+timeframes: 60m, intraday
+style: intraday
+= J37-02 | Sector indices on 60-minute charts with marked levels; trade the stocks of the sector that crosses its level, on their breakout
+R setup E 03:01 | First find the sector, then choose the share. | "pahale sektar ko talaashate hain aur baad men sheyar kaa chunaav karate hain"
+R setup E 03:46 | Prepare a list of about 20 sector indices. | "aapako 20 indeks ke soochee taiyaar karanee hai"
+R timeframe E 03:46 | After the close, open their 60-minute charts and mark the trend and the levels. | "baajaar band hone ke baad inake siksatee minat ke chaarts khulane hain"
+R entry E 12:12 | When the sector index crossed its level in the first 15 minutes, he opened its stocks' charts one by one for a breakout. | "pahale 15 minat men hee yah paar ho gayaa turant apane teeseees vipro ek-ek karake chaart kholanaa shuroo kiyaa"
+T duplicate | the same top-down sector selection as J37-01 (sector strength first, then the chosen stock's breakout); it also needs sector-index data and gives no stop or exit
+D J37-01 | the channel's top-down sector method; the levels here are marked on the sector indices' 60-minute charts

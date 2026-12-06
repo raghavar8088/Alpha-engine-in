@@ -1,0 +1,27 @@
+video: rseE1dmpg4U
+topic: india_index
+module: index-intraday
+summary: Alice Blue Telugu (Rupesh) shows his use of the 5 EMA setup on NIFTY for one or two trades a day (he buys calls or puts). The candle he wants is the first one that does not touch the 5 EMA line (every earlier candle touched it); a box is drawn from its high to its low: a break of the low goes short (put buy) with the candle's high as the stop, a break of the high goes long (call buy) with the low as the stop. If the stop is hit he immediately takes the reverse position. The target is at least 1:1, trailed to 1:2, 1:3 and beyond when possible; once the day is in profit he stops. Back-checked by hand over about ten sessions. The reverse trade enters at the box's other end with the stop at the candle's far end and targets the lost points plus the wanted points (twice the box). The timeframe (5 minutes) is only in the title.
+instruments: NIFTY (index options)
+timeframes: 5m
+style: intraday
+= J59-01 | 5 EMA untouched candle on NIFTY: a touch of its low sells (high buys), stop at the other end, 1:1; after a stop the reverse at that edge for twice the box; stop for the day after a profit
+R indicator E 00:24 | The well-known 5 EMA setup. | "ఈఎంఏ బేస్డ్ సెటప్ ఫైవ్ ema స్ట్రాటజీ అని వింటూ ఉంటారు"
+R setup E 00:41 | The candle we want is one that does not touch the EMA line. | "ఈఎంఏ అనే ఇండికేటర్ లైన్ కి టచ్ అయి ఉండని క్యాండిల్ మనకు కావాలి"
+R setup E 03:08 | It is the first such candle: every candle until then touched the EMA. | "అప్పటివరకు వచ్చిన ప్రతి క్యాండిల్ కూడా ఈఎంఏ కి టచ్ అయి ఉన్నది"
+R entry E 01:58 | Box from the candle's high to its low: a touch of the low buys puts (short), a touch of the high buys calls (long). | "ఫ్రమ్ క్యాండిల్ హై టు క్యాండిల్ లో లో ని టచ్ అయితే పుట్ బై కి వెళ్తాం అప్ సైడ్ ని టచ్ అయితే కాల్ బై కి వెళ్తాం"
+R stop E 01:17 | On the short taken at the low, the candle's high is the stop. | "లో ని టచ్ అయితే మనం షార్ట్ పొజిషన్ తీసుకుంటాం క్యాండిల్ హై ఇస్ అవర్ స్టాప్ లాస్"
+R management E 01:34 | After the stop triggers, immediately take the reverse (long) position. | "ట్రిగ్గర్ అయిపోయిన తర్వాత ఇమీడియట్ లాంగ్ పొజిషన్ రివర్సల్ పొజిషన్ తీసుకుంటాం"
+R target E 03:50 | One entry a day; even closing at 1:1 the day ends green. | "ఎవ్రీ డే వన్ ఎంట్రీ సి 1:1 కి క్లోజ్ చేసుకున్నా పర్వాలేదు గ్రీన్ లోనే క్లోజ్ అవుతాము"
+R management E 02:32 | Those who can watch the screen trail on to 1:2, 1:3, 1:4. | "1:2 1:3 1:4 ఇలా ట్రయల్ చేస్తూ ట్రయల్ చేస్తూ రావాలి"
+R target E 01:41 | The reverse trade aims for the lost 20 points plus the wanted 20: 40 in all (twice the box). | "పోగొట్టుకున్న 20 పాయింట్స్ ప్లస్ రావాలనుకున్న 20 పాయింట్స్ టోటల్ 40"
+R target E 05:01 | Again: the lost 19 plus the wanted 20, an overall 40-point target achieved. | "పోగొట్టుకున్న 19 పాయింట్స్ రావాలనుకున్న 20 పాయింట్స్ ఓవరాల్ గా ఒక 40 పాయింట్స్ టార్గెట్ అచీవ్డ్"
+R stop E 11:06 | The counter position enters above the candle with the stop at the candle's low. | "క్యాండిల్ పైన ఎంట్రీ అయ్యి కౌంటర్ పొజిషన్ తీసుకుంటాం క్యాండిల్ లో స్టాప్"
+R target E 11:18 | 36 + 36: capture 72 points and come out. | "36 36 72 పాయింట్లు క్యాప్చర్ చేసుకొని వచ్చేద్దాం"
+R no_trade E 01:50 | Close the day once it is in profit. | "క్లోజ్ ద డే ఇఫ్ వి ఆర్ ప్రాఫిటబుల్"
+R sizing E 00:47 | Very limited trading: one or two entries a day. | "వెరీ లిమిటెడ్ గా చేస్తాం వన్ ఆర్ టు ఎంట్రీస్ తో గ్రీన్ లో క్లోజ్ అయ్యే డే"
+R market A - | Desk version: NIFTY and BANKNIFTY index points (BANKNIFTY is ours: the video shows NIFTY only; the option buying is not modelled), 5-minute candles from 09:15 (the title's timeframe), EMA 5 of the closes, continuous across sessions. | ""
+R entry A - | From the 09:15 candle to 14:45, the first candle of the day whose high is below its EMA 5 or whose low is above it; after it closes, a stop-buy at its high and a stop-sell at its low (the touch; one cancels the other), valid until 14:45. | ""
+R stop A - | Stop at the candle's other end; target one box beyond the entry edge as a fixed price (1:1 of the box, the stated minimum; the optional trail is not coded). The reverse, read on the index's one-minute rows: when the first trade's stop is touched before its target (neither in the trigger minute), a stop-entry at that edge is placed on the next minute (so it works from the second minute after the stop), valid until 14:45, stop at the box's far end, target twice the box beyond the edge. At most two trades a day; none after a target; out at 15:10. | ""
+T with_assumptions | the timeframe is only in the title; the order's life is ours; the reverse is a stop-entry at the edge placed one minute after the stop's minute, not the same instant ('immediately'); the optional trail beyond 1:1 is not coded; BANKNIFTY is ours (the video shows NIFTY only)
+U After a stop he also looks for another entry from a new untouched candle (07:39, 09:23) instead of the reverse; not coded.

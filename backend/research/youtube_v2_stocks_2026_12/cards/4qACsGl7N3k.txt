@@ -1,0 +1,14 @@
+video: 4qACsGl7N3k
+topic: india_index
+module: index-intraday
+summary: Pushkar Raj Thakur reads Bank Nifty's option open-interest changes (Sensibull's multi-strike OI chart: three calls and three puts around the market) from 9:15, builds a view by about 10:00 and sells options on it: a straddle at the strike whose call and put both lead the OI (a call added later), or calls only when the call OI is about four times the put OI, after a 30-minute wait; the stop-loss is 1% of capital; the data is read again when it changes (at 2:00 in the example). Everything depends on option open interest and option premiums, which the desk does not have, so the method is blocked. Not a stock method.
+instruments: Bank Nifty options
+timeframes: 5m
+style: intraday
+= J23-02 | Bank Nifty option selling from the OI change of the six strikes around the market at 10:00, a 1%-of-capital stop
+R indicator E 02:58 | Read the OI change of three calls and three puts around the market (six strikes). | "hamaare paas teen pat ho gae ye oopar kee taraph se do kal teen pat aur teen kal hamaare paas total chhah straaik"
+R entry E 05:47 | At 10:00 the 44000 call and put both lead the OI: sell the 44000 straddle (a call added later). | "egjaikt 10:00 baje aap dekhoge 44000 kaa kal aur pat yahee donon oopar hai top three men"
+R stop E 06:30 | The stop-loss is 1% of capital, never more. | "lekin 1% se jyaadaa kabhee naheen kahoongaa ye aapakaa ek rool banaa lenaa"
+R entry E 18:24 | Directional: when the call OI is about four times the put OI, sell calls, after a 30-minute wait rather than at 9:15. | "matalab olamost 1:4 kaa dipharens hai isakaa matalab kal haivee hai"
+T blocked | needs Bank Nifty option open interest by strike (Sensibull's OI change) and option premiums; the exit is a reading of the data, not a rule
+C performance | 22:08 | 1.5% to 2% of capital on the example trade; 5-6% a month | one trade; a month | "aapako ded parasent se 2% yahaan pe mil gae"

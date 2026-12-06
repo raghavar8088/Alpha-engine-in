@@ -1,0 +1,13 @@
+video: WRadhOGE8IA
+topic: india_swing
+module: premium-strategies
+summary: Breakout with Motilal Oswal (Shashank Gudpa) on breakout plus retest for swing trades in stocks (TD Power Systems on daily and weekly charts). A stock that sat in a zone breaks out on heavy volume (ideally the highest volume in a quarter); do not buy on the breakout day, when the stop would be far (14% in his example); wait for the profit booking to bring price back to the zone and buy on the green candle on that retest, with the risk to the retest zone (about 5%). No target or exit is given, the zone is drawn by eye, and the quarter's volume needs more history than the desk keeps, so the method is incomplete.
+instruments: NSE stocks (TD Power Systems)
+timeframes: 1D, 1W
+style: swing
+= J60-04 | Volume breakout of a zone, buy the green candle on the retest of the zone (daily swing)
+R no_trade E 05:38 | Do not buy on the breakout day. | "aap brekaaaut de pe mat lo"
+R entry E 05:24 | Wait: if buying comes on the retest, it is the time to ride it. | "ham log vet karate hain. reeitest pe agar baaing aa gayaa to phir yah lanbaa kheenchane kaa taaim hai"
+R entry E 05:55 | The green candle on the retest gives the best entry. | "reeitest pe agar aap dekh rahe ho jo green kaindal aaegaa reetest pe vo din pe aapakaa entree sabase best banataa hai"
+R filter E 06:31 | The breakout candle had the highest volume in a quarter. | "haaeeest volyoom in a kvaartar hai"
+T incomplete | no target or exit; the zone is drawn by eye; the stop is only 'the retest zone'; a quarter's highest volume needs about 63 sessions, more than the desk keeps

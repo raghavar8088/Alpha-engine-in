@@ -1,0 +1,43 @@
+video: I8vRZYH9IrQ
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Cafe India's stock-selection and trend-trading lesson, traded through the stock's at-the-money option. His order-flow tool (TradeStrom) scans the whole F&O list over 09:15-10:00 and lists the stocks with the biggest order flow, typically ones already up or down 2-3% or gapped, with trend, momentum and structure dials. On the chart he draws a line at the low made by 10:00 (the high for a rising stock) and trades only when price goes beyond it: after a slight pullback, a strong candle closing below the level is sold on the close, with the stop at the pullback; out if the stop is hit, 1:2 or a 1-1.5% stock move is enough, and a trending stock is held to the day's end. A mid-day variant waits for NIFTY to confirm a direction, takes the tool's most aggressive stocks of the last hour and enters after a small pullback, out on a candle beyond the pullback. The morning method is coded with the 10:00 movers in place of the tool's ranking (the tool's data are not on the desk); the mid-day variant is not.
+instruments: NSE F&O stocks (their at-the-money options)
+timeframes: 5m
+style: intraday
+= J06-05 | The order-flow tool's top stock breaks its 09:15-10:00 low (high) on a strong close after a pullback, stop at the pullback (5-minute; blocked: the stock list is the tool's undisclosed ranking)
+R market E 04:51 | He scans the whole F&O segment. | "to main entaayar ephaenao segament ko selekt karataa hoon"
+R filter E 04:51 | Window 09:15-10:00: the tool lists the stocks with the most activity and the biggest order flow; he opens the top one. | "abhee mainne jo peeriyad hai ye 9:15 se leke 10:00 baje kaa selekt kiyaa huaa hai"
+R filter E 04:05 | These are stocks that have already run 2-3% or gapped, and the move can continue from there. | "ek stok 2% 3% olaredee bhaagaa huaa hai yaa morning men gaip ap huaa hai"
+R filter E 06:14 | The tool's dials show the short- and long-term trend, the momentum and the structure: here all bearish, a falling structure up to 10:00 and a strong trend. | "short tarm aur long tarm jo ye trend dikhaa rahaa hai ye biyarish hai"
+R setup E 06:54,07:40 | On the chart: a vertical line at 10:00, when the stock was identified, and a line at the low made until then. | "aur tab tak jo lo banaa hai is lo ko bhee main plot karake rakh detaa hoon"
+R entry E 08:25,09:06 | Trade only when the stock goes below that low (trend trading, on a fresh down tick, not inside the pullback). | "usake neeche hee jab stok jaaegaa, main yahaan pe paartisipet karane kee koshish karoongaa"
+R entry E 09:50 | A strong candle closing below the key level after a slight pullback is the confirmation. | "maarket neeche aayaa halkaa pulabak aur kanpharmeshan de rahaa hai aur mere kee leval ke neeche aa gayaa hai"
+R entry E 09:50 | The position is taken on a closing basis. | "main klojing ke besis pe apanee pojeeshan banaaoongaa"
+R stop E 09:50 | The green candle before it is taken as the pullback, and the trade is worked against it. | "jo green kaindal hai pharst usako main ej a pulabak loongaa"
+R no_trade E 15:29 | While the candles do not close below the level, he waits. | "kaindal neeche kloj naheen ho rahee hai. main yahaan pe kanphartebal baithaa rahoongaa"
+R stop E 15:29,16:13 | Entry on the close below; where the pullback came is the stop (more than 0.5% here, still acceptable intraday). | "ye mere lie ho gayaa stop los"
+R exit E 10:31 | If the stock reverses to the stop, get out with the small loss. | "aap us pojeeshan se baahar aa jaao"
+R target E 10:31 | A 1:2 reward (or a 1-1.5% stock move) is a very good option trade. | "1:2 jaisaa bhee rivord detaa hai"
+R exit E 16:50 | If the market keeps trending, he holds to the day's end for the most benefit. | "de end tak agar maarket trending rahataa hai to usase maiksimam beniphit lene kee koshish karoon"
+R market E 10:31 | Traded through the stock's at-the-money option (out of the money for a beginner). | "traaee karo et d manee opshan ke saath kaam karo"
+R no_trade E 24:37 | Stocks that give no retracement can be skipped. | "jahaan par ritresament aa hee naheen rahee hai un partikular stok ko ham skip kar sakate hain"
+R entry I 21:39 | Both sides: falling stocks are sold and rising ones bought (the long side is the mirror). | "aapako donon taraph stok milenge"
+R timeframe I 22:29 | 5-minute candles: two big candles make a move within 10 minutes. | "end dait too vid in a maitar oph 10 minats yah stok"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), traded in the stock itself instead of its at-the-money option; the desk's sizing applies. | ""
+R filter A - | The tool's order-flow ranking is replaced by the pool's 10:00 snapshot (sj_morning): shorts are the 3 stocks with the largest fall from the previous close at 10:00 (chg1000 at most -2%) whose 10:00 close is below the day's open; longs are the 3 with the largest rise (at least +2%) whose 10:00 close is above the open. | ""
+R entry A - | Level: the day's low (high for longs) of 09:15-10:00. From the 10:00 candle to the candle ending at 14:45, after at least one green (red for longs) 5-minute candle from 10:00 on (the pullback), the first red (green) candle whose body is at least half its range and whose close is below (above) the level: sell (buy) at the next candle's open. | ""
+R stop A - | Stop at the highest high (lowest low) from the latest pullback candle through the signal candle; target 2R; one trade per stock a day; out at 15:10. | ""
+T blocked | the stock list is TradeStrom's undisclosed order-flow ranking (the channel's own tool: the most activity and the biggest order flow over 09:15-10:00 in the F&O list, with its trend, momentum, structure and delivery dials; its rules are not disclosed and order flow needs tick / depth data the desk does not have), as for J06-02 and J06-04 (lead's review, 6 Dec); the A-rules above describe a desk stand-in (the 10:00 price movers) that is kept inactive (sj_w1.INACTIVE)
+V strong candle | R7 | 09:50 | 'straang kaindal' has no size | a body of at least half the candle's range
+V target | R13 | 10:31 | 1:2, a 1-1.5% move, or held to the day's end while trending | 2R, out at 15:10
+V top stocks | R2 | 04:51 | the tool's top stock (he opens the first and the second) | the 3 largest 10:00 movers on each side, at least 2%
+= J06-06 | Mid-day: NIFTY confirms a direction, the tool's most aggressive stocks of the last hour, entry on a strong candle after a small pullback, out on a candle beyond the pullback
+R setup E 18:17 | Mid-day, NIFTY's low at a pin bar broken by a closing candle confirms the down direction. | "ye pinabaar jo hai ek klojing kaindal se tootaa huaa hai"
+R filter E 18:17 | Then the tool shows which stocks had the most aggression over about the last hour. | "main dekhane kee koshish karoongaa ki pichhale lagabhag 1 ghante ke peeriyad men kaun se stok"
+R no_trade E 20:24 | The stock has already moved (three candles his way): no hurry, or the stop gets big. | "ab main yahaan pe bahut jaldabaajee karake pojeeshan naheen banaaoongaa"
+R entry E 20:24 | After a pullback (two green candles here), a strong candle again in his direction: enter. | "agar mujhe kuchh pulabaik dikhataa hai aur usake rispektivalee ek straang kaindal phir se mere daayarekshan men jaa rahee hai"
+R stop E 21:49 | Out as soon as a candle comes above the pullback. | "pulabak ke oopar jaise hee koee kaindal aa jaaegee main yahaan pe apanaa saudaa kaat doongaa"
+R market E 21:49 | The stock's at-the-money put. | "130 jo eteeem kaa usakaa jo put opshan rahegaa"
+R entry E 23:15 | Against the market too (a VBL long): after two big green candles and a red doji, wait for one more green candle to enter with a small stop. | "ek to green kaindal phardar bane taaki chhote stop los ke saath mujhe andar aane kaa maukaa mile"
+T blocked | the mid-day stock list is the tool's last-hour order-flow ranking across the F&O list, which the desk cannot compute (its morning cross-section ends at 10:30); NIFTY's pin bar is not defined; no target is stated for this variant

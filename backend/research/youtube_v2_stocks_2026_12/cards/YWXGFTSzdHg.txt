@@ -1,0 +1,16 @@
+video: YWXGFTSzdHg
+topic: india_stocks
+module: intraday-stocks
+summary: Samco's Apurva Sheth builds the screener for Jyoti Budhia's open = high / open = low idea (explained in an earlier interview, not in this video) as a Chartink dashboard: open = low (bullish) or open = high (bearish), exactly or within 0.5-0.75%, seen around 09:30, plus a gap above the previous day's high (below its low for the bearish list) to keep the list short. The stocks are then looked up on Quantsapp's futures open-interest heat map for long build-up, short build-up, short covering or long unwinding. No entry, stop or target is given: a screener only (concept); its open-interest check would also need stock-futures OI, which the desk does not have.
+instruments: NSE F&O stocks
+timeframes: 5m
+style: intraday
+= J05-02 | Open = low (open = high) within 0.5% with a gap above the previous day's high (below its low), checked against futures open-interest build-up
+R filter E 01:35 | Open = low is the bullish scan, open = high the bearish one. | "Where open and low of any stock will remain the same, which is considered Bullish"
+R filter E 02:15 | Around 09:30 some stocks show open = high or open = low. | "around 9:30 you will find some stocks where open and high or open and low is the same"
+R filter E 02:30 | Open and high (or low) within 0.5-0.75% of each other also count. | "If the open and high or open and low are in the range of 0.5 to 0.75, then those stocks can also be considered"
+R filter E 04:05 | Bullish list: the open is also above the previous day's high (a gap up). | "the second condition that I have imposed here is that latest open should be above the previous day's high"
+R filter E 04:55 | Bearish list: the open is below the previous day's low (a gap down). | "Today's open will remain below the previous day's low, which is a gap down open"
+R filter E 06:34 | On Quantsapp's futures OI heat map, read long build-up or short build-up for each listed stock. | "you can identify long build up or short build up stocks here it very easily"
+R entry E 07:16 | The listed stocks are where to go long or short intraday or short term (no entry, stop or target is given). | "You can easily identify the stocks where you want to go long or short on an intraday or short term basis"
+T concept | a screener with no entry, stop or target (the method's trade rules are in an earlier interview, not in this video); the open-interest confirmation needs stock-futures OI (not on the desk)

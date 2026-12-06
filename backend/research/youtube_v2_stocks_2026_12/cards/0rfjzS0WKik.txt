@@ -1,0 +1,11 @@
+video: 0rfjzS0WKik
+topic: india_stocks
+module: intraday-stocks
+summary: CHARTINK INTRADAY INDIA's support-and-resistance scanner (2020): a custom formula gives entry prices and stops for stocks breaking levels, shown on examples (entry 1956 with a stop at 1890, Manappuram at 150). The captions are badly garbled, the formula cannot be read, and he deliberately leaves the target out ("trail it yourself").
+instruments: NSE stocks
+timeframes: 5m, 1d
+style: intraday
+= J92-02 | Support / resistance scanner with entry and stop columns from a custom formula
+R entry E 08:48 | Example: entry at 1956 with a stop at 1890 (garbled). | "ophisar entree hamen din 1956 aur stopalos diyaa 90"
+R target E 09:32 | He chose not to add a target column. | "agar main yahaan par aapako ek taaraget kaa bhee kolam aid kar do"
+T incomplete | the level formula is garbled and not disclosed; no target

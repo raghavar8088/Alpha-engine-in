@@ -1,0 +1,34 @@
+video: eXTFvlB8ROw
+topic: india_stocks
+module: intraday-stocks
+summary: Amit Gulecha (Definedge Trade Talks, episode 5) trades the break of the first 15-minute high or low (30 minutes if 15 is too noisy, never 60) on a 5-minute chart, with the VWAP and an 89-period EMA as the filter: no trade before 9:30 or after 2:45 PM, and setups between 11:00 and 1:00 are avoided. He does not enter on the breaking candle or the next one: he enters when the third candle closes beyond the second, with price on the break's side of the VWAP and the 89 EMA. The stop goes above the day's high for a short and below the 15-minute low for a long; there is no target: he holds while it runs and gets out when price comes back across both the VWAP and the 89 EMA (or on a reversal candle). For NIFTY, Bank Nifty and the 20-25 most liquid stocks (and on option charts). Coded on the NSE stock pool's 25 most liquid stocks each day; the 30-minute variant, an RSI filter (garbled) and the reversal-candle exit are not coded.
+instruments: NSE stocks (the most liquid); NIFTY / Bank Nifty and their options
+timeframes: 15m range, 5m
+style: intraday
+= J12-03 | First 15-minute range broken, entry when the third 5-minute candle closes beyond the second on the VWAP and EMA (89) side; stop above the day's high (short) or below the 15-minute low (long); out on a close back across both
+R session E 00:35 | Do nothing in the first 15 minutes: watch them. | "pahale 15 minat kaa subah kuchh naheen karanaa hai pahale 15 minat baith ke dekhanaa hai"
+R setup E 00:35 | The first rule: is the first 15 minutes' high or low being broken. | "pahale rool apanaa ye ho gayaa kee 15 minat kaa haay yaa lo brek kar rahaa hai"
+R setup E 01:58 | If 15 minutes is noisy, use 30 minutes; never 60. | "15 men nois lagatee hai 30 minat tak kar lo dont ko par 60 minats"
+R no_trade E 01:58 | Not used after 2:45 PM. | "ek cheej yaad rakhanaa kee aaphtar 245 peeem isako naheen use karanaa hai"
+R indicator E 02:41 | The VWAP (volume-weighted average price) is the filter. | "jitanaa volyoom jee praais par ho rahaa hai usake hisaab se kyaa veted evarej praais e rahaa hai"
+R indicator E 03:37 | The moving average is an exponential one of 89 periods. | "main mooving evarej use kar rahaa hoon eksponenshiyal hai det is 89 peeriyad mooving evarej"
+R timeframe E 04:17 | The 89 EMA on a 5-minute chart; entry on a break of the high or the low; not before 9:30. | "plot aaeetee on phaaiv minats chaarj 89 inteeriyar eksponenshiyal mooving evarej"
+R no_trade E 04:17 | Do not use the system before 9:30. | "930 ke pahale sistam use mat karanaa"
+R session E 05:11 | The best trades come from 10 to 11 (11:30); any setup between 11 and 1:00 is avoided. | "11 se lek 1:00 baje tak kuchh bhee setaap men milataa hoon naa avaard kar do"
+R entry E 05:11 | Not on the first breakdown, not on the second candle: enter when the third candle closes below the second (5-minute candles). | "sekand kaindal pe bhee naheen karanaa hai jab usakee thard kaindal sekand ke neeche kloj hogee"
+R filter I 05:51 | After the breakdown, the confirmation is price below the filter lines (VWAP and the 89 EMA; above them for longs). | "mujhe kanpharmeshan aayaa philtar kaa ye bhaiyaa praais bhee hai aapake neeche men"
+R stop E 06:37 | Stop above the day's high for a short (said twice); for an upside break, below the 15-minute low. | "stop los hameshaa jo bhee desh kaa haay thaa jo bhee dej kaa hee thaa usake oopar"
+R stop E 06:34 | For an upside break, the stop is below the 15-minute low. | "agar haay kee taraph brek karegaa to jo bhee 15 minats kaa lo bannaa thaa usake neeche kaa"
+R exit E 07:31 | Exit (without waiting for the stop) once price is back above the VWAP and above the 89 EMA (for a short). | "praais ke oopar e gayaa 89 peeriyad ke mooving evarej ke oopar bhee e gayaa"
+R target I 07:31,08:19 | No fixed target: the market is sideways 8 times in 10, and one trade pays for the eight losses. | "jo aath baar kaa los huaa vo ek plet bhar ke de degaa"
+R market E 09:02 | Any stock: NIFTY, Bank Nifty and the top 20-25 stocks, liquid counters only. | "aap kisee bhee stok pe lagaa sakate ho inteeriyar rahegaa niftee baink niftee aur top 20 25 stok"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), each session only the 25 stocks with the largest previous-session traded value (value_prev); session VWAP from real volume; EMA (89) of the 5-minute closes; the desk's sizing; out at 15:10. | ""
+R setup A - | The range is 09:15-09:30 (the 30-minute variant is not coded). A break candle is a 5-minute candle from 09:30 on that closes below the range low (above the range high) after a candle that closed at or above it (at or below it). | ""
+R entry A - | Short at the next open when the second candle after a break candle closes below the low of the first candle after it (long: above its high), and that close is below (above) both the session VWAP and the EMA (89); only when that candle ends by 11:00 or between 13:00 and 14:45. | ""
+R stop A - | Short: stop at the day's high up to the signal candle (the 09:15-09:30 high unless price traded above it earlier); long: the 09:15-09:30 low. | ""
+R exit A - | Exit at the next open after a 5-minute close above both the VWAP and the EMA (89) for a short (below both for a long); no fixed target; at most 2 trades per stock a day, the second only after a stop; out at 15:10. | ""
+T with_assumptions | the stock list (the 25 most liquid by the previous session's traded value), 'closes below the second candle' (below its low), and the exact entry hours are assumed (the stops are exactly at the day's high and the range's low: no buffer is given); the 30-minute variant, the RSI filter and the reversal-candle exit are not coded
+V third candle below the second | R entry | 05:11 | 'thard kaindal sekand ke neeche kloj hogee' does not say below which price of the second candle | below the second candle's low (above its high for longs)
+V entry hours | R session | 05:11 | best from 10 to '11 11:30', setups from 11 to 1:00 avoided | entries when the signal candle ends by 11:00 or from 13:00 to 14:45
+U 'stop los ke neeche jaaegaa jab tak gaaree chal rahee hai chalane do' (07:31) may describe a trailing stop; no trailing rule is stated, so none is coded.
+U An extra RSI filter is mentioned at 09:43 ('aar es aaee kaa phandaa', below 30 and back up) but the captions are garbled; not coded.

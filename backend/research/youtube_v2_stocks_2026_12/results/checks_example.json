@@ -1,0 +1,51 @@
+{
+ "built": "2026-12-05T03:31:28Z",
+ "pool": 30,
+ "days": 40,
+ "results": {
+  "JEX-01": {
+   "signals": 104,
+   "trades": 104,
+   "reasons": {
+    "time": 85,
+    "stop": 16,
+    "target": 3
+   },
+   "stocks_with_trades": 29,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 12.2
+  },
+  "JEX-02": {
+   "signals": 137,
+   "trades": 137,
+   "reasons": {
+    "time": 108,
+    "stop": 13,
+    "target": 10,
+    "be_stop": 6
+   },
+   "stocks_with_trades": 29,
+   "conservative_fills": 0,
+   "lookahead_ok": false,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 6.3
+  }
+ },
+ "problems": {
+  "JEX-02": {
+   "lookahead": [
+    "NSE5|RELIANCE cut 6 signals: (2815, 1, 1214.2, None, None, None, 'EX01_TOP5_ORB_LONG', (), None)",
+    "NSE5|CUPID cut 6 signals: (2854, 1, 320.6, None, None, None, 'EX01_TOP5_ORB_LONG', (), None)",
+    "NSE5|RELIANCE cut 7 signals: (2815, 1, 1214.2, None, None, None, 'EX01_TOP5_ORB_LONG', (), None)",
+    "NSE5|BHEL cut 7 signals: (2816, 1, 388.1, None, None, None, 'EX01_TOP5_ORB_LONG', (), None)",
+    "NSE5|CUPID cut 7 signals: (2854, 1, 320.6, None, None, None, 'EX01_TOP5_ORB_LONG', (), None)",
+    "NSE5|COFORGE cut 7 signals: (2817, 1, 2053.3, None, None, None, 'EX01_TOP5_ORB_LONG', (), None)"
+   ],
+   "fills": []
+  }
+ }
+}

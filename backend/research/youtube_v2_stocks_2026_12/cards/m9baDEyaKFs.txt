@@ -1,0 +1,12 @@
+video: m9baDEyaKFs
+topic: india_index
+module: index-intraday
+summary: Alice Blue Telugu (Rupesh) on finding the exact intraday entry on NIFTY from the option writers: watch the change in call and put open interest from 9:20 in five-minute steps; while both sides rise (straddle writing) wait; when call writing drops while put writing rises (or the reverse), the 5-minute candle of that change is the signal, the entry is taken on that candle with the stop at the previous swing and 1:1 to 1:3 targets. The signal needs the NIFTY option chain's open interest by strike every five minutes, which the desk does not have, so the method is blocked.
+instruments: NIFTY (index options)
+timeframes: 5m
+style: intraday
+= J59-04 | Option-writer shift: call OI change falling while put OI change rises (or the reverse) marks the 5-minute entry candle, stop at the previous swing, 1:1-1:3
+R setup E 00:43 | The big players are the option sellers: find where the OI writing is. | "బిగ్ ప్లేయర్స్ అంటే ఆప్షన్ సెల్లర్స్ ఆప్షన్ సెల్లర్స్ అంటే ఓఐ రైటింగ్ ఎక్కడ ఉన్నది"
+R entry E 04:28 | Call side dropping while the put side rises is the clear indication (at the 10:15 candle). | "కాల్ సైడ్ డ్రాప్ అవుతూ పుట్ సైడ్ పెరిగింది క్లియర్ ఇండికేషన్"
+R stop E 06:31 | Entry on that candle, stop at the previous swing high (for a short). | "1050 క్యాండిల్ లో ఎంట్రీ స్వింగ్ హై స్టాప్ లాస్ ప్రీవియస్ స్వింగ్ హై"
+T blocked | needs the NIFTY option chain's open-interest change by side every five minutes, which the desk does not have

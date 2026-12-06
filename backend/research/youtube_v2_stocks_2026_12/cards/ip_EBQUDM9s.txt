@@ -1,0 +1,12 @@
+video: ip_EBQUDM9s
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Barta (Bengali) on reading 15-minute candles for intraday timing (checking each close at 9:30, 9:45, 10:00 even when trading 5-minute charts): at a support (demand) zone a rejection candle that closes back up warns of a buy; the next candle closing above the rejection candle is the entry; hold while later candles do not close below the previous candle, and accept the stop when one does. The support zones are drawn by eye and the stop's level is not fixed, so the method stays incomplete.
+instruments: NSE stocks; NIFTY
+timeframes: 15m, 5m
+style: intraday
+= J73-03 | 15-minute rejection candle at a support zone, the next candle closing above it buys, out on a close below the previous candle
+R entry E 02:19 | For the entry, always wait for the 15-minute candle's close. | "এন্ট্রির সময় আপনি 15 মিনিটের ক্যান্ডেলের জন্য অবশ্যই ওয়েট করবেন"
+R entry E 05:21 | If the next candle closes above this rejection candle, buy. | "নেক্সট ক্যান্ডেল যদি এই রিজেকশন ক্যান্ডেল টার উপরে ক্লোজ করে"
+R exit E 06:06 | A close below the previous candle means taking the stop. | "তাহলে কিন্তু আমাদের স্টপ লস এক্সেপ্ট করতে হতো"
+T incomplete | the support (demand) zones are drawn by eye and no stop level or target is fixed

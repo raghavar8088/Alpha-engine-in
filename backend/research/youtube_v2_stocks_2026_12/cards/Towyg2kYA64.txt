@@ -1,0 +1,20 @@
+video: Towyg2kYA64
+topic: india_index
+module: index-intraday
+summary: Vishal Malkan (transcribed locally with Whisper, which rendered the Hindi in English) shows RSI with his 60/40 levels on a 15-minute Bank Nifty chart for intraday: when RSI takes support at 60 and a green candle comes, buy, risking one candle; an intraday trade should be over in 4-5 candles (about 1-1.5 hours on 15 minutes); support at 60 is the strongest intraday signal (40 and resistance at 60 / 40 are mentioned too). One good trade a day is enough. The RSI period is not stated.
+instruments: Bank Nifty (index); NIFTY
+timeframes: 15m, 5m, 1h
+style: intraday
+= J97-04 | RSI holding 60 on 15-minute Bank Nifty: a green candle off the 60 line, stop at that candle, out after 5 candles
+R market E 01:47 | A Bank Nifty 15-minute chart with RSI and his 60/40 levels. | "this is a bank nifty chart and this is a 15 minute chart, so on this I have put RSI simple 6040"
+R entry E 03:59 | When RSI takes support at 60 and a green candle comes, buy then: the risk is one candle. | "if I am taking the support of 60, and then the green candle is coming, then I have to buy at that time, because my risk is of only one candle"
+R exit E 02:51,06:14 | The trade should end within 4-5 candles. | "your trade should end in 4-5 candles"
+R filter E 05:08 | Support at 60 is the more powerful intraday signal. | "60 support will be more powerful especially for intraday"
+R setup E 04:57 | RSI can take support or resistance at 40 or 60. | "can take support over 40, can take support over 60, can take resistance over 40, can take resistance over 60"
+R management E 06:35 | One trade in the day. | "we get one trade in the day"
+R market A - | Desk version: BANKNIFTY and NIFTY index points on 15-minute bars from 09:15; long side only (the 60-support case he trades; the 40 / resistance cases are mentioned without a trade). | ""
+R indicator A - | RSI (14) of the 15-minute closes (the period is not stated). Support at 60: RSI above 60 for at least 3 candles before, then a candle whose RSI dips to 60-63 without closing below 60. | ""
+R entry A - | 09:45 to 14:00: the first green 15-minute candle right after such a dip (or the dip candle itself when green) buys at the next open; one trade a day. | ""
+R stop A - | Stop at that green candle's low; no target: out at the open after 5 candles (75 minutes); out at 15:10. | ""
+T with_assumptions | the RSI period and what "taking support" means in numbers are not stated (assumed); 5 candles read as the time exit
+V support at 60 | R2 | 03:59 | not quantified | RSI above 60 for 3 candles, then a dip to 60-63 without a close below 60

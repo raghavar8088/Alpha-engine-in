@@ -1,0 +1,11 @@
+video: G-FiPZ1upas
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Market Telugu Tips on selecting trending stocks for intraday with StockEdge: find the strongest sector of the day (for example oil and gas) and take its fastest-moving stocks, then trade them on 5 minutes by your own plan. Selection only, and it needs sector data.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J100-01 | Strongest sector's fastest stocks from StockEdge as the day's watchlist
+R market E 00:53 | Use the StockEdge website. | "ఆ వెబ్సైట్ పేరు వచ్చేసి స్టాక్ ఎడ్జ్ అన్నమాట"
+R setup E 01:27 | Do a sector analysis first. | "ఇప్పుడు మనము సెక్టార్ అనాలసిస్ అయితే చేయాలన్నమాట"
+T concept | a sector-based watchlist with no trade plan (and sector data the desk lacks)

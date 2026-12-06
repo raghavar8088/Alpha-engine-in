@@ -1,0 +1,14 @@
+video: UN1DHXIZkcM
+topic: india_swing
+module: premium-strategies
+summary: Vishal Malkan explains the "pro gap": a regular gap opens in the direction of the previous candle (a green candle followed by a gap up), while a pro gap opens against it (a red candle followed by a gap up, or a green candle by a gap down) and signals professional action; he would cover a short and buy on a pro gap up, best when it comes at a support with his GFS (RSI) setup. Examples are NIFTY and Tata Motors on daily charts. No entry trigger, stop or target is defined.
+instruments: NIFTY; NSE stocks
+timeframes: 1d
+style: swing
+= J97-02 | Pro gap: a daily gap against the previous candle's colour, traded in the gap's direction at a support
+R setup E 03:18 | A regular gap goes with the previous candle (a green candle, then a green gap). | "regular gaip ye hai kee jab green kaindal hai aur usake baad green gaip hotaa hai"
+R setup E 03:46 | A pro gap opens against it: the market was falling and the next day opens up. | "jab aap dekh rahe ho kee maarket neeche kee taraph baind thaa aur doosare din ultaa khulaa gayaa oopar"
+R entry E 04:21 | On a pro gap up he would at once buy (cover a short). | "agar meraa samajho short hai to main turant usako kal khareed sakataa hoon"
+R filter E 08:08 | Best with a support, the GFS setup and a trend-line support together. | "ek to saport hai jeebeees bhee hai aur tren laain saport hai"
+C risk_reward | 08:36 | 1:3 to 1:5 | his examples | "so risk rivord reshon is 1:31 5 pro gaip sar reyar"
+T incomplete | no stop, no target or exit; the entry moment and the gap size are not defined

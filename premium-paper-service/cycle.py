@@ -69,6 +69,9 @@ def _yc_start(a) -> tuple[int, date]:
     if a.source == getattr(C, "YCI2", None):
         return YCI2_START_T, YCI2_START_DATE
     if a.source == getattr(C, "YC6", None):
+        if a.id in getattr(C, "YC6B_IDS", ()):              # Version 2 batch 2 (list J): its own start
+            import settings as _ST
+            return _ST.YC6B_START_T, _ST.YC6B_START_DATE
         return YC6_START_T, YC6_START_DATE
     if a.source == getattr(C, "YG50", None):
         return YG50_START_T, YG50_START_DATE
@@ -526,6 +529,17 @@ def _yc_stock_context(pool_books, panel, now: datetime) -> dict:
         if "movers" in needs:                                  # DH-02: the pool's 09:20 top gainers and losers
             ctx.update(R.YCR.contexts({"movers"}, pool=(x for x in (panel.market(i) for i in range(len(panel.names)))
                                                         if x is not None)))
+        if {"sj_morning", "sj_nifty"} & needs:                # Version 2 batch 2 (list J): the morning cross-section
+            try:                                              # of the pool and NIFTY's minutes (sj_lib.contexts)
+                import settings as _ST
+                import sj_lib as SJL
+                sjpool = ([x for x in (panel.market(i) for i in range(len(panel.names))) if x is not None]
+                          if "sj_morning" in needs else None)
+                sjnf = (F.index_market("NIFTY", _ST.YC6B_START_DATE - timedelta(days=10), F.today_bars("index").get("NIFTY"), now)[0]
+                        if "sj_nifty" in needs else None)
+                ctx.update(SJL.contexts(needs, pool=sjpool, nifty=sjnf))
+            except Exception:  # noqa: BLE001 - a missing context only leaves its books without setups
+                log.exception("list J stock context")
     except Exception:  # noqa: BLE001 - a missing context only leaves its book without setups
         log.exception("11-channel stock context")
     return ctx

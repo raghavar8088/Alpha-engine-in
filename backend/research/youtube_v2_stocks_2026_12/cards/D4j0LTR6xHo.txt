@@ -1,0 +1,32 @@
+video: D4j0LTR6xHo
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Tamil (Kirubakaran Rajendran), 'How to do intraday trading' (Tamil, 2024), read from a Whisper transcript (6 Dec, large-v3-turbo) that still has repetition loops in several passages, including the two that introduce the indicators (09:05-09:35, 11:00-11:30). The first half covers intraday margin, position sizing (the money you will risk divided by entry minus stop: Rs 5,000 / Rs 40 = 125 shares, entry 1340, target 1500), short selling (sell first, buy back the same day) and the 9:15-3:15 window. Two beginner setups follow. Parabolic SAR: when the dot goes above the price, sell; when it comes below the price, buy - 'that is the rule'; his example shorts right after the open near 620 and buys back near 606, and a morning buy rides the trend with no sell signal until about 12:45. Supertrend: on the same chart the SAR would have bought, but the Supertrend was still in sell mode, so a short from 9:15 could be held to 3:20; another day a buy near 603 is held to about 640. Stocks: any stock from Groww's lists (top gainers, top losers, top by volume, 52-week highs and lows); best the NIFTY top 100, mostly F&O, because small caps hit circuit filters. The timeframe and the indicator settings cannot be read and no stop is stated besides the opposite signal, so both setups stay incomplete.
+instruments: NSE stocks (NIFTY top 100, mostly F&O; Tata Chemicals in the margin example)
+timeframes: not stated
+style: intraday
+= J52-03 | Parabolic SAR: sell when the dot goes above the price, buy when it comes below; out on the opposite signal (his short right after the open near 620, bought back near 606)
+R indicator E 08:56 | The setup uses the Parabolic SAR. | "பார்போலிக்கு SAR அப்பினும் இருக்கும்"
+R entry E 09:46 | Whenever the dot goes above the price, sell; | "எப்போலா இந்த star வந்து இருக்கோ அது பிரைசிக்கு மேல போச்சினா sell பண்ணும்"
+R entry E 09:51 | when it comes below the price, buy: that is the rule. | "பிரைசிக்கு கீட வந்துசினா buy பண்ணும் அதுதான் rules"
+R entry E 09:38 | His example: right after the market opened you could short here, | "மார்க்கட் ஓப்பனான் அன்னை 950 நினைக்கு திரிப்பினின் இங்கு சாட் பண்ணலா."
+R exit E 09:41 | at almost 620, and buy back at this point, | "சோம் அல்மோத் 620 ருபின் பண்ணிட்டு, திரிப்பி இந்த அடத்தில் buy back பண்ணலா."
+R exit E 10:04 | around 606; that is all. | "இந்தரத்தில் buyback செய்கிறீர்கள் which is around 606 rupees அவளதான்"
+R exit E 10:44 | With it you can catch the complete overall trend: | "கம்பிட்ட ஓர்ல ட்ரின்டை நீங்களையாக கேட்சிட்டு பண்ணிரும்"
+R exit E 10:49 | a buy from the morning, and no sell signal until about 12:45 (garbled). | "முக்கா வருக்கும் அந்த செல் சில் சில் சில் சாவரில்லாம்"
+R session E 07:22 | Intraday trades open and close within six hours, 9:15 to 3:15. | "உங்களுடைய டைமே 6 மணி நேர்ந்தான் between 9:15 - 3:15"
+R market E 12:55 | Stocks: any stock in Groww's lists (top gainers, top losers, top by volume, 52-week highs and lows); | "so நீங்கள் சூச் பண்ணப் போரது இந்த படிக்குளர் listல இருக்குரே any stock"
+R market E 14:52 | best the NIFTY top 100 stocks, mostly F&O (small caps often hit circuit filters). | "அதுக்கு best nifty top 100 stocks கொடுத்துக்குன்னா அது mostly FNO stocks"
+T incomplete | the passage that introduces the SAR (09:05-09:35) is a repetition loop in the turbo transcript, so the chart's timeframe and the SAR settings cannot be read (only shown on screen, if anywhere); no stop-loss is stated besides the opposite signal; whether each flip also reverses the position is not said (his first example ends at the buy-back, 10:06)
+= J52-04 | Supertrend: trade in its direction from the open and hold to the opposite signal (his short from 9:15 held to 3:20; a buy near 603 held to about 640)
+R entry E 11:33 | On the same chart the Parabolic SAR would have bought here, | "இந்தில் பார்பலைக்கை செய்யில் பார்பலைக்கு நான் இந்தில் பார்பலைக்கை செய்யில் வாங்கிருக்கும்லியாம்"
+R entry E 11:41 | but by the Supertrend you would not have bought, because it was still in sell mode. | "இதில் வாங்கிருக்கும்லியாம் சுப்பதிருக்கு நா ஏனா, சுப்பர் trends still sell முடல்தாருக்கு"
+R entry E 11:45 | So had you shorted here at 9:15, | "சோ நீங்கள் இங்கு சாட் பண்ணது, 915 நீங்கு சாட் பண்ணிருந்து என்னா"
+R exit E 11:49 | you could have held it completely to 3:20, | "கம்ப்பிட்டான் நீங்கு 320 வருக்கு நீங்கு ஓள் பண்ணிருக்கு ஏன்"
+R exit E 11:51 | capturing the whole downtrend. | "ஓர்ரால் ட்ரேட்டு டான் ட்ரேட்டு ஏசியான் கேப்சிரு பண்ணிருலாம்"
+R entry E 11:59 | When a buy comes, buy, and capture the complete trend: | "நீங்கள் பய் பண்ணிடு கம்ப்பிட்டாவே"
+R exit E 12:03 | bought near 603 and held to about 640. | "சோ, almost 603 ருபிஸ்லை buy பண்ணிடு, 640 ருபிஸ் விருக்கும் போல்சியில்"
+R market E 15:52 | A complete beginner uses the Parabolic SAR or the Supertrend (chart patterns need experience). | "இல்லை I am completely beginner நான் முன்னடியும் நமரியந்த பேரபலிக்கு சேயாரோ இல்லை super trend ஊயுச் செய்யாரோ"
+T incomplete | the passage that introduces the Supertrend (11:00-11:30) is a repetition loop in the turbo transcript, so its settings and the chart's timeframe cannot be read; no stop-loss is stated besides the opposite signal; the stocks are J52-03's free choice from Groww's lists (best the NIFTY top 100)
+U The position-sizing example (02:13-04:12: Rs 5,000 of risk / (entry 1340 - stop 1300) = 125 shares, target 1500) is general and not tied to either setup.
+U The small-model transcript read first (replaced by this one in the same folder) had a garbled '9:30 ... ready to take a trade' and a '5 ...' before the Supertrend example; both passages are repetition loops in the turbo transcript (12:08-12:38, 13:04-13:34), so neither is used.

@@ -1,0 +1,42 @@
+video: uP7sKil1fPU
+topic: india_stocks
+module: intraday-stocks
+summary: Amar Bhatia's inside-bar (mother-baby) setup, pure price action for intraday and swing on any market. Candle 1 is the big mother, candle 2 the baby wholly inside the mother's high and low (colour does not matter); the next candle decides: a break of the baby's high is a buy with the stop at the mother's low, a break of the baby's low is a short with the stop at the mother's high. Target as large as the stop (1:1) for beginners, 1:2 or 1:3 with practice; the stop may be trailed. Daily candles for swing, 15-minute candles for intraday, where it works very well on the morning's top gainers and top losers; avoid sideways markets (no rule given). A free TradingView "Inside Bar" indicator marks the setups. Both versions are complete except the square-off time and the mother's size.
+instruments: NSE stocks (cash, futures, options); currency, commodities, gold
+timeframes: 15m, 1d
+style: intraday
+= J10-05 | 15-minute inside bar (mother-baby) on the morning's top gainers / losers: the next candle breaks the baby's high (low), stop the mother's other end, 1:1
+R market E 00:04 | Works in equity, futures and options (and currency, commodities, crude, gold). | "yah stretajee ikvitee men bhee kaam karegee, phyoochar end opshans men bhee kaam karegee"
+R setup E 01:27 | Mother-baby: the big candle is the mother, the small one next to it the baby (an inside bar). | "madar bebee kombineshan jo big kaindal hai use madar kahate hain aur jo smol kaindal hai use bebee kahaa jaataa hai"
+R setup E 02:09 | The baby must lie wholly within the mother's high and low. | "madar kaa jo haaee lo hai agar main madar ke haaee end lo kee baat karoon to usake andar honaa chaahie"
+R setup E 04:12 | Candle colours do not matter. | "hamen kalar ko dhyaan men naheen rakhanaa hai"
+R timeframe E 02:30 | Swing on daily candles; intraday on 15-minute candles. | "karoge 15 minats 15 minats kee itanaa dhyaan rakhanaa hai"
+R timeframe E 11:41 | For intraday switch the chart to 15 minutes and apply the same rule. | "jaise hee aap 15 minats kaa karoge usake baad aapako yahee rool aplaaee karanaa hai"
+R entry E 09:03 | After the mother and the baby, the next candle decides long or short. | "usake baad nekst kaindal disaaid karegee ki hamen kyaa karanaa hai"
+R entry E 04:52 | Buy as soon as the third candle breaks the baby's high. | "jaise hee bebee kaa haaee brek hogaa vahaan ham baay karenge"
+R stop E 04:52 | Stop at the mother's lowest price. | "jo madar kaa loest praais hogaa yah yahaan par main apanaa esael rakhoongaa"
+R entry E 09:41 | Short below the baby; the mother's highest point is the stop; the target below. | "short pojeeshan men bebee ke neeche ham apanaa short sel lagaaenge. madar kaa haaeeest point hamaaraa esael hogaa"
+R target E 05:32 | 1:1 first; with practice 1:2 or 1:3. | "1:1 end den jaise hee aapakee praiktis ho jaaegee aap ise 1:2 yaa 1:3 men bhee lekar jaa sakate hain"
+R management E 15:59 | The stop may be trailed as price rises. | "aap apanaa stop los trel kar sakate hain"
+R no_trade E 08:07 | Avoid the setup in a sideways market (more stop-losses there). | "madar bebee kombineshan agar aapako aise saaidavej maarket men mil rahaa hai saaidavej men to vahaan par avoid karanaa"
+R filter I 11:41 | Intraday it works very well on the morning's top gainer and top loser stocks. | "ye top genar top loojar stoks men bahut achchhaa kaam karataa hai subah-subah men"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), only the 10 largest gainers (change above 0) and the 10 largest losers (change below 0) from the previous close at 09:30 (sj_morning chg0930, ranked once per session); the desk's sizing applies. | ""
+R setup A - | Mother: any 15-minute candle with a range; baby: the next candle with its high at most the mother's high and its low at least the mother's low; the baby closes from 09:45 to 14:30 (no size rule for the mother). | ""
+R entry A - | After the baby closes: a stop-buy at the baby's high and a stop-sell at the baby's low, valid only during the next 15-minute candle; the first to fill is the trade; at most one trade per stock a day. | ""
+R stop A - | Stop at the mother's low (buy) or high (sell); target 1R (the beginner rule); no trail; out at 15:10 (the video gives no square-off time). | ""
+T with_assumptions | the mother's 'big' size has no rule; the stock filter (10 top gainers and 10 top losers at 09:30) sizes the video's top-gainer remark; the sideways-market judgement has no rule and is not coded; the square-off time is assumed
+V big mother candle | setup | 01:27 | no size given | any candle that contains the next one
+V top gainer top loser | filter | 11:41 | no count or time given | the 10 largest gainers and 10 largest losers at 09:30
+V sideways market | no_trade | 08:07 | no rule tells a sideways market | not coded
+C performance | 17:22 | the strategy may give 70% results one month, 90% the next, 50% after that | monthly, claimed, not verified | "yah stretajee ho sakataa hai karant manth men aapako 70% rijalt de"
+= J10-06 | Daily inside bar (mother-baby): the next day breaks the baby's high, stop the mother's low, 1:1 (swing, long only)
+R timeframe E 02:30 | For swing the candles are daily. | "sving investament to aapakee kaindal kaa jo taaim phrem hogaa vo delee kaindal aap"
+R entry E 07:20 | Day one the mother, day two the baby, act on the third day. | "madar bebee kombineshan banaa. de van, de too thard de par aapako karanaa hai"
+R entry E 04:52 | Buy as soon as the baby's high breaks; stop at the mother's lowest price. | "jaise hee bebee kaa haaee brek hogaa vahaan ham baay karenge"
+R stop E 04:52 | Stop at the mother's low. | "jo madar kaa loest praais hogaa yah yahaan par main apanaa esael rakhoongaa"
+R target E 05:32 | 1:1 first; with practice 1:2 or 1:3. | "1:1 end den jaise hee aapakee praiktis ho jaaegee aap ise 1:2 yaa 1:3 men bhee lekar jaa sakate hain"
+R market A - | Desk version: NSE daily bars (NSED), long only (the video's daily short is not traded), held overnight; the desk's sizing applies. | ""
+R setup A - | Mother: any daily candle with a range; baby: the next session's candle with its high at most the mother's high and its low at least the mother's low. | ""
+R entry A - | Stop-buy at the baby's high, valid for the next session only. | ""
+R stop A - | Stop at the mother's low; target 1R; one position at a time per stock. | ""
+T with_assumptions | the mother's size has no rule; long only on daily bars; the order's validity (the third day) and the sideways judgement are not coded beyond the video's words

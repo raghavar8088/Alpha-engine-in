@@ -1,0 +1,36 @@
+video: zNR_MYrj8EA
+topic: india_stocks
+module: intraday-stocks
+summary: Learn2Trade session 25 (2021): trade intraday only in the first two to three hours of the market. Pick the stock either from the previous day's delivery scan (a StockEdge combination scan: heavy delivery with the price rising) or, the second way, in the morning from the top gainers / losers box of a chosen index; mark the high and low of the stock's first 15 minutes, take the break on the 5-minute chart, put the stop at the high (low) of the candle before, place the stop and the take-profit together, and move to a positive (profit-locking) stop once it runs. The 2021 auto-captions are badly garbled: the stop is read from one example and the take-profit number is not readable. The delivery version is the open-market strategy already on the desk as VB-01 (same presenter, video nsiJmlR5c8E); the morning top-mover version is coded with VB-01's stop, an assumed 2R target and an assumed profit-locking trail.
+instruments: NSE stocks
+timeframes: 15m, 5m
+style: intraday
+= J16-03 | Previous day's heavy-delivery stock, first 15-minute high/low broken on 5 minutes in the morning, stop at the candle before (the open-market strategy)
+R market E 25:04 | Stocks from the previous day's delivery scan (a StockEdge combination scan on delivery). | "dileevaree ke andar ham logon ne konbineshan skain jahaan par konbineshan set kar sakate"
+R market E 26:56 | Delivery high and the price rising can indicate a rise. | "isamen tejee kaa indikeshan ho sakataa hai"
+R setup E 15:02 | Mark the high and low of the stock's first 15 minutes. | "yah pahalaa 15 minat hai isakaa haaee aur isakaa logon ko maar kar lete hain"
+R entry E 17:30 | Take the entry on the 5-minute chart. | "lekin intree ekajut karenge 5 minat kaa hantar dekhie to is 15 minat tak aap kanvart kar deejie paanch minat men"
+R entry E 28:32 | The example broke below the line at 11:45 and is sold; before 11 o'clock there is time. | "yah kitanaa baje thoraa 1145 apane neeche tor diyaa to yah bechenge"
+R stop I 29:18 | The stop-loss at the high of the candle before (the short of the example). | "to yah isakaa haaee yah kailendar pahale kaa haan stopalos rakhakar"
+R target E 33:35 | Place the stop and the take-profit together in one order on the broker's terminal. | "apanaa stop lagaa leejie tek prophit lagaa leejie"
+R session E 33:35,34:57 | Trade the first two to three hours of the market. | "morning do-teen ghantaa aap apanaa invaait karake intraade treding kar sakate hain"
+T duplicate | the same open-market strategy (heavy-delivery stock, first 15-minute range broken on 5 minutes, stop at the entry candle or the one before) is VB-01 from the same presenter's nsiJmlR5c8E; the desk has no delivery data (VB-01 already uses a volume proxy)
+D VB-01 | same presenter, same delivery selection and the same 15-minute break plan
+C performance | 25:04 | capital can double | claimed, not verified | "to hamaaraa kaipital dabal ho sakataa hai"
+= J16-04 | Morning top gainer (loser), first 15-minute high (low) broken on a 5-minute close before 12:00, stop beyond the entry candle and the one before, profit-locking trail, 2R
+R market E 29:58 | The second way to pick the stock: the top gainers / losers box in the morning market (on the trading terminal too). | "doosaraa tareekaa yah ki subah maarket ke andar men top top boks"
+R market E 30:38 | Select an index and see who is at its top in the first 15 minutes. | "ek inteks ko silekt karenge unhen apane selekt kar liyaa usamen top baahar kaun hai"
+R setup E 30:38,31:20 | The top player's first 15 minutes are marked, then the chart goes to 5 minutes. | "sirph 5 minat kar diyaa mainne aur isalie 15 minat kaa"
+R entry E 17:30 | Take the entry on the 5-minute chart. | "lekin intree ekajut karenge 5 minat kaa hantar dekhie to is 15 minat tak aap kanvart kar deejie paanch minat men"
+R stop I 29:18 | The stop-loss at the high of the candle before (the short of the example). | "to yah isakaa haaee yah kailendar pahale kaa haan stopalos rakhakar"
+R target E 33:35 | Place the stop and the take-profit together in one order on the broker's terminal. | "apanaa stop lagaa leejie tek prophit lagaa leejie"
+R management E 32:11 | After the move, a positive stop-loss (the stop moved into profit). | "baad men hai pojitiv stopalos"
+R session E 33:35,34:57 | Trade the first two to three hours of the market. | "morning do-teen ghantaa aap apanaa invaait karake intraade treding kar sakate hain"
+R market A - | Desk version: the NSE 5-minute pool; the index's top movers become the pool's 5 largest gainers (up from the previous close) and 5 largest losers (down from it) at 09:30 by the change from the previous close (sj_morning chg0930); the desk has no sector-index membership; sessions that do not open at 09:15 are skipped. | ""
+R entry A - | From 09:30, a top gainer buys at the next open after the first 5-minute close above the 09:15-09:30 high, a top loser sells after the first 5-minute close below the 09:15-09:30 low; signals until 12:00; one trade per stock a day. | ""
+R stop A - | Stop beyond the extreme of the signal candle and the one before it (VB-01's stop); target 2R; once the trade is 1R in favour the stop trails 0.5R behind the best price; out at 15:10; the desk's sizing. | ""
+T with_assumptions | the captions are garbled: the stop is read from one example (the candle before) and matches VB-01's; the take-profit number and the positive stop's distance are not readable (2R and a 0.5R trail from 1R assumed); which index and how many top movers are not said (the pool's 5 a side); the 12:00 cut-off follows the title and the first two to three hours
+V top movers | R2 | 30:38 | which index and how many stocks are not said | the pool's 5 largest gainers and 5 largest losers at 09:30
+V positive stop-loss | R7 | 32:11 | no distance said | from 1R in favour, a stop 0.5R behind the best price
+V take-profit | R target | 21:18 | '1.5' is heard three times (21:18, 24:00, 24:37) where he works out the profit he wants ('ek din men derh parasent moovament', '39.75 -1.5', 'hamaare 1.5'), but the captions are too garbled to call it a rule (and those are the delivery-section examples) | 2R (kept)
+U whether a gainer may also be sold on a break of its low is not said; the desk version trades each mover only in its own direction

@@ -1,0 +1,32 @@
+video: 0DhNtcw84K8
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Pro's three rules for picking intraday stocks (Hindi and English, heavily garbled auto-captions): the stock must be trending (continuous higher lows going up, lower highs going down), it must break out of a range on the daily chart, and the intraday entry waits for a pullback to the VWAP on 5-minute candles. In the example no trade is taken on the breakout itself; after the trend touches the VWAP and bounces with no rise in volume, the entry is above the pullback candle's high, the stop at the VWAP (about 20 points) and the target at least twice the stop (1:2); a second entry the next morning follows the same pullback pattern. The range length, the trend measure and the volume test are not given in numbers (assumed), and the stop at the VWAP is read from a garbled line.
+instruments: NSE stocks
+timeframes: 1d, 5m
+style: intraday
+= J25-01 | Daily uptrend and daily range breakout, then a 5-minute pullback to the VWAP on no rise in volume: buy above the pullback candle, stop at the VWAP, 2R
+R setup E 00:02 | Rule 1: the stock must be trending: continuously making higher lows going up, or lower highs going down. | "stok shud bee trending matalab yaadav oopar kee taraph continuisali haayar los lagaa rahaa ho"
+R setup E 00:02 | Rule 2: a range breakout on the one-day timeframe. | "doosaraa point hai kee renj brek aaut honaa chaahie vain de taaim phree men"
+R entry E 00:02 | Rule 3: for an intraday trade, wait for a pullback to the VWAP on 5-minute candles. | "teesaraa point hai kee hamako phul baik ke lie vet karanaa hai phrom vaip vee in phaaiv minits"
+R indicator I 00:46 | Higher lows can be judged with a trend line or a simple 10 EMA (the captions say 'tenis'). | "aap sinpal tenis men lagaa ke bhee ek haayar logon disaaid"
+R setup E 01:26 | The stock was range-bound and gave a good move after breaking out. | "yahaan par renj baaund thaa brek aaut hone ke baad aapako ek achchhaa khaas moov dekhane ko milaa hai"
+R entry E 02:54 | After the breakout he wants the pullback from the VWAP. | "aur jab ye brekaaaut aataa hai mujhe kahaan se phul baag chaahie mujhe chaahie vaip se"
+R no_trade E 03:34 | No trade on the breakout itself: wait for the trend to form, touch the VWAP and pull back. | "to mere ko koee tred naheen banataa hai aaee vil vet phor it too sho mee an trend"
+R setup E 03:34 | The trend touched the VWAP and took its pullback from there. | "trend ne jo kee vaip tach kiyaa aur yahaan se phul baik lee hai"
+R filter E 03:34 | No rise in volume on the pullback. | "volyoom men koee inkreement naheen huaa hai"
+R entry E 04:17 | Entry above the high of the pullback candle. | "is jagah ke haaee ke oopar aapakee entree banegee"
+R stop I 04:17 | Stop at the VWAP: about 20 points in the example. | "stepals hamaaraa banataa hai vivek vich is too it 74 keval 20 point kaa stop hai"
+R target E 04:17 | Target at least double the stop: a 20-point stop, a target of at least 40 points. | "taaraget hamaaraa kam se kam isakaa dabal hogaa"
+R target E 05:01 | Carry the trade to at least 1:2. | "kam se kam 1s2 aapako leke chalanaa hai"
+R entry E 04:17 | A second entry the next morning: the stock that broke its range pulls back again; entry above that candle's high. | "aaj phir agar hamen sekand entree lenee hotee morning men"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5, real volume for the VWAP); daily values from the stock's own sessions. | ""
+R setup A - | Trend at the session's open: long when the previous session closed above its 10-day EMA of daily closes and that EMA is above its value five sessions earlier; short when it closed below a 10-day EMA that is below its value five sessions earlier. | ""
+R setup A - | Range: the highest high (lowest low) of the 20 sessions before today (at least 15 of them known); the breakout, on the trend's side, is a 5-minute close above (below) it today, or the previous session's close above (below) the range of the 20 sessions before that session. | ""
+R entry A - | After the breakout (in the previous-session case from 09:15; the breakout candle itself never signals), once a candle's low has stayed above the session VWAP, the pullback candle is the next one whose low reaches the VWAP and that closes above it, with its volume not above the mean of the session's (up to) six candles before it; pullback candles from 09:20, ending by 14:45; stop-buy 0.05% above its high, valid 3 candles (a later pullback may signal once those 3 candles have passed); shorts mirror (high stayed below the VWAP, then a candle reaching it and closing below; stop-sell 0.05% under its low). | ""
+R stop A - | Stop at the session VWAP of the pullback candle. | ""
+R target A - | Target exactly 2R (the video says at least 1:2); one trade per stock a day; out at 15:10; the desk's sizing applies. | ""
+T with_assumptions | the range length (20 sessions), the trend measure (a rising 10-day EMA), the volume test and the short side (mirrored from rule 1's 'lower highs') are assumptions; the stop at the VWAP is read from a garbled caption line
+V tenis | R4 | 00:46 | 'tenis' is garbled (read as a 10 EMA) | the previous close above a rising 10-day EMA
+V vivek | R11 | 04:17 | 'vivek' is the captions' word for VWAP (the 05:55 recap says 'phrom vivek vivek in phaaiv minits' for rule 3) | the session VWAP at the pullback candle
+C performance | 04:17 | the breakout trade gave 40 points straight the day before | one example, not verified | "kal hee isane aapako stret ve 40 points die hain"

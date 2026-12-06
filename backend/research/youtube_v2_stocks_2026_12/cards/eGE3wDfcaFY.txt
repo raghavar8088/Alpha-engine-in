@@ -1,0 +1,54 @@
+video: eGE3wDfcaFY
+topic: india_stocks
+module: intraday-stocks
+summary: Trader For Tomorrow's 'top 3 intraday strategies of pro traders' (Hindi), read from the Whisper large-v3-turbo transcript (6 Dec; it replaced the small-model one read earlier, whose loops had hidden the rules). Two strategies are taught; the third is left to the next video. (1) The opening range breakout: the market 'discovers its momentum' in the first minutes; mark the high and low of the first 15, 30 or 60 minutes (he prefers neither 15, too tight and full of false breaks, nor 60, when the move is already gone; his example marks 30 minutes) and trade the side that breaks, better on a 10- or 15-minute candle closing beyond the level; the stop goes a little beyond the range's other end; the target is the stop's size, or no target with the trade held to the day's end for a trending day; a very wide opening range fails more often (no number). (2) Open high / open low: wait 15 minutes after the open, then short the stocks whose open is exactly the day's high and buy those whose open is exactly the day's low, the stop a little beyond that high / low, no target, held to 3:20 (a 3-5% target is offered as an experiment); a free screener finds them, on every stock or only the top ones (NIFTY 50 / 100). Coded: J04-14 (the ORB with the 1:1 target), J04-16 (the same entry with the day-end exit) and J04-15 (open high / open low), each with the buffers and the desk's 15:10 exit assumed. Some 30-second stretches of the transcript are cut at their ends (e.g. 01:17, 06:31), so the inferred lines are tagged I.
+instruments: NSE stocks
+timeframes: 15m, 10m, 5m
+style: intraday
+= J04-14 | 30-minute opening range (09:15-09:45): the first 15-minute close beyond it, stop a little past the other end, target the stop's size (1:1)
+R setup E 00:14 | The first strategy: the opening range breakout. | "hamaare list men sabase pahalee straatejee hai opaning renj brek aaut"
+R setup E 00:34 | In the first minutes the market discovers its momentum. | "to starting ke kuchh time men momentum discover karatee hai"
+R setup E 01:17 | After the waiting time a high and a low are made; then the market breaks either the high or the low. | "usake baad ab maarket yaa to haaee brek karegee yaa lo brek karegee"
+R setup E 01:47 | Traders wait 15 minutes, 30 minutes or 60 minutes. | "vo maarket ke andar pahale 15 minat vet karate hain kuchh log pahale 30 minat vet karate hain"
+R setup E 02:43 | He does not like 15 minutes: the high and low are too close and the breaks fail back into the range. | "isalie to main 15 minute personally prefer naheen karataa hoon"
+R setup E 02:58 | With 60 minutes the big move is often gone: little move is left for the day. | "usake baad market kaa poore din koee jaadaa move naheen aatee hai"
+R setup I 05:43 | His example marks the high and low of the first 30 minutes. | "yah basically hamane starting ke 30 minute ke base par mark kee hai"
+R entry E 03:44 | A short when the range breaks down, a buy when it breaks upward. | "maal lete hain range oopar kee taraph break hoee thee, aur vo agar buy karate hain"
+R entry I 06:31 | Improvement: on a 10- or 15-minute chart, wait for a candle to close beyond the marked level (the sentence is cut at the segment's end). | "vahaan par vet keejie ki ek 10 minute yaa 15 minute kee candle jo hai"
+R entry E 07:01 | That improves the accuracy significantly. | "to aap isase apanee jo accuracy hai vo bahut zaadaa significantly improve kar sakate hain"
+R stop E 03:44 | Short: the stop a little above the range high. | "to jo high hotaa hai, vo high ke thooraa saa oopar stop loss lagaa dete hain"
+R stop E 03:44 | Long: the stop a little below the range low. | "to unakaa stop loss low se thooraa saa neeche vo lagaa dete hain"
+R target E 04:14 | The simple target: the stop's size (a Rs 3 stop, a Rs 3 target; Rs 6, Rs 6). | "aapane teen rupe kaa stop lagaa rahe hain to aap teen rupe kaa hee taarget lagaa denge"
+R filter E 07:11 | A very wide opening range fails more often; with a small one the targets are hit easily. | "jab pahale se hee vo bahut jaadaa baraa hogaa, to vahaan ke aapako failure rate comparatively jaadaa bilegaa"
+R filter E 07:41 | A filter on the range's width can be built (no width is given). | "philtar banaa sakate hain ki renj itanee baree ho dee chaahie"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), both sides; the desk's sizing; out at 15:10. | ""
+R entry A - | Range = the 09:15-09:45 high and low (two 15-minute candles, known at 09:45). From the 09:45 candle, the first 15-minute candle (ending by 14:45) that closes above the range high buys at the next open; one closing below the range low sells; one trade per stock a day. | ""
+R stop A - | Stop 0.05% beyond the range's other end (below the low for a long, above the high for a short); target 1R from the fill; out at 15:10 if neither is hit. | ""
+T with_assumptions | the 30-minute range is inferred from his reasons and his example (he leaves 15 / 30 to the trader); the 15-minute close entry is his improvement, its last words cut in the transcript; the 0.05% buffer ('thoda sa'), the last entry candle and the 15:10 exit are assumed; the range-width filter has no number and is not coded
+V a little beyond | stop | 03:44 | 'thooraa saa' has no size | 0.05% beyond the range's other end
+V range | setup | 01:47 | 15, 30 or 60 minutes, the trader's choice | 30 minutes (his example; he argues against 15 and 60)
+= J04-16 | The same 30-minute opening range trade with the trend-day exit: no target, held to the day's end
+R target E 04:44 | Traders who want big profits set a stop but no target. | "vo apanaa stop los lagaate hain aur vo taarget naheen lagaate hain"
+R exit I 04:44,05:16 | They hold to the day's end ('din ke e...', cut): on a trending day the profits are big. | "bahut hee bare bare profit hoge"
+R market A - | Desk version: as J04-14 (NSE15, both sides, the desk's sizing). | ""
+R entry A - | As J04-14: the first 15-minute close beyond the 09:15-09:45 range, next open; one trade per stock a day. | ""
+R stop A - | Stop 0.05% beyond the range's other end; no target; out at 15:10 (the desk's flat time stands for the day's end). | ""
+T with_assumptions | the day-end exit is read from a sentence cut at the segment's end ('din ke e...'); the range, the entry and the buffer as J04-14
+= J04-15 | Open high / open low after 15 minutes: open exactly the day's high sells, exactly the day's low buys, stop a little past it, held to the day's end
+R setup E 08:44 | Stocks with strong upward momentum run up right from the open; | "ki jin stocks men upward momentum bahut jaadaa hotaa hai, jo khulate hee oopar bhaag jaate hain"
+R setup E 08:52 | their open is the day's low (for those falling, the open is the day's high). | "vo hee us stock kaa us din kaa low price bhee hotaa hai"
+R session E 09:05,09:08 | Wait 15 minutes after the open for the market to settle. | "market kee stable hone kee wait karate hain"
+R entry E 09:10 | After 15 minutes, open and high exactly the same: short; open and low the same: buy. | "jin bhee stocks kaa market khulane ke 15 minit ke baad open aur high price same hogaa unako aap short sell kar deejiye"
+R entry E 09:10 | The open and the high (or low) must be exactly the same. | "jinakaa open price aur high price ekadam same hai yaa phir jinakaa open price aur low price ekadam same hai"
+R stop E 09:40 | Long: the stop a little below the low. | "ki jo usakaa low hai aap usake thoraa saa neeche aap vahaan pe stop loss lagaa denge"
+R stop E 09:40 | Short: the stop a little above the high. | "aur agar aapane koee stock ko sell karaa huaa hai to aap jo usakaa high hai usake thoraa saa oopar stop loss lagaa denge"
+R target E 10:06 | No target: these traders want the big profits. | "that is why vo target naheen lagaate hain"
+R exit E 10:11,10:17 | Held to 3:20 and closed with whatever profit or loss. | "rakhenge, matalab 3 bachake 20 minat tak rakhenge"
+R target E 10:22 | Or, as an experiment, book at 3%, 4% or 5% in your favour. | "aap 3% jab stock aapakee favor men chalaa jaaegaa to aap vahaan pe apanaa profit bog kar lenge"
+R market E 11:52,11:53 | Apply it to every stock or only to the top stocks (NIFTY 50, NIFTY 100), as many as you can handle. | "yaa siraph top stocks men karanee hai jaise jo"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock; the desk's sizing. | ""
+R entry A - | At 09:30: when the 09:15 open equals the highest high of the 09:15-09:30 candles exactly (and the low is below it), sell at the 09:30 open; when it equals their lowest low exactly (and the high is above it), buy; one trade per stock a day. | ""
+R stop A - | Stop 0.05% beyond the open (the day's high so far for a short, its low for a long); no target; out at 15:10 (the video holds to 3:20, after the desk's flat time); the 3-5% target option is not coded. | ""
+T with_assumptions | the 0.05% buffer ('thoda sa'), the desk pool (he leaves the universe to the trader) and the 15:10 exit (his 3:20 is after the desk's flat time) are assumed; the optional 3-5% target is not coded; the screener's settings are not needed on the desk
+V a little beyond | stop | 09:40 | 'thoraa saa' has no size | 0.05% beyond the open
+U the third strategy of the title is not in this video: it is left to the next video (14:14); the turbo transcript cuts some 30-second segments at their ends (01:17, 04:14, 04:44, 06:31, 07:11), so the 1:2 target heard in the small-model transcript can no longer be read and is not used

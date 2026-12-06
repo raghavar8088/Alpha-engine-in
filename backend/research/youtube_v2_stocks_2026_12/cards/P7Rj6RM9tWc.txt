@@ -1,0 +1,23 @@
+video: P7Rj6RM9tWc
+topic: india_stocks
+module: intraday-stocks
+summary: Gomathi Shankar (CPR BY KGS, Tamil, 2019) on picking intraday stocks with the CPR, read from a Whisper transcript (6 Dec, small model; Tamil, often garbled, with repetition loops). Instead of picking blindly from the pre-open market or the top 10 gainers / losers (his shirt analogy: try it on before buying), he keeps a list of about 150 stocks, draws trend lines and channels on their daily charts and sets a price alert a few points beyond the line. When an alert fires he opens the 5-minute chart with the CPR: a CPR lower day after day (descending) means a falling market, so no buying on R1 / R2 / R3 breaks; he shorts. His examples: Bata India (short at S2, profit at S3, target S4), Asian Paints (a channel since September broken on 18 November: stop a little above S1, target S2), Mahindra (alert near 568, about 5 points). The trend lines and channels are drawn by hand and the entry, stop and target change from example to example, so the method is not coded (J14-02 incomplete).
+instruments: NSE stocks
+timeframes: 1d, 5m
+style: intraday
+= J14-02 | Hand-drawn daily trend line / channel broken (price alert a few points beyond it), then the 5-minute CPR: short with a descending CPR, stop above S1, targets S2-S4
+R market E 07:19 | He keeps a list of about 150 stocks. | "அதில் கடத்திருக்கும் ஒரு 150 ச்டாக்கிருக்கும் நினைக்கிறேன்"
+R setup E 14:48 | On the daily chart a stock moves inside a channel (Asian Paints since September). | "இந்த சானல் குளியே போய்ட்டு இருந்துது"
+R setup E 18:51 | He puts the price alert some points (garbled: about 10) beyond the trend line. | "ஒரு 10 பொத்துப் பாயன்டு கீழா நான் வந்து"
+R setup E 08:03 | He sets a price alert there. | "நான் அல்லாட்டு வைத்துவிடுவேன் பிரிச் அல்லாட்டு வைத்துவிடுவேன்"
+R timeframe E 19:31 | When the alert fires: the 5-minute chart with the CPR. | "5 மணித்து மாற்றிவிட்டு CPR போடுகிறோம்"
+R filter E 10:58 | A CPR lower every day means the market is falling. | "ஒவ்வொரு நாவும் cpr கீழே வந்தால் அதுக்கு என்ன அருத்தும்"
+R no_trade E 11:40 | With a descending CPR, do not buy on an R1 (R2, R3) break. | "ர1 பிரக்க்கும் நாளும் நீங்கள் வாங்கக்கூடாது"
+R no_trade E 22:11 | While the candles stay inside the channel, no trade. | "ஜானல்க்கு உள்ள கேட்டல் இருந்தால் திரெய்ட் பண்ணம் கூடாது"
+R entry E 12:45 | Bata India: when the alert comes, short immediately at S2. | "இமிடியட்டா நீங்கள் S2ல் சாட்டுகிறீர்கள்"
+R target E 12:58 | Bata India: the target at S4 (profit booked at S3). | "ச4ல் நீங்கள் தார்க்கிட்டு எடுக்கப் போகிறீர்கள்"
+R stop E 16:45 | Asian Paints: stop a little above S1. | "ச1க்கு கொஞ்சம் மேல் நம்மை ச்டாப்பிலாசம் வைத்துட்டு"
+R target E 16:53 | Asian Paints: target at S2. | "ச2ல் நம்மை தார்க்கடிடுடுத்து"
+R sizing E 23:03 | Start small: buying 10 shares is fine. | "10 ஷார் வாங்கி பிராக்கிறீர்கள்"
+T incomplete | the trend lines and channels on the daily charts are drawn by hand (no rule for them is given) and they decide the stock and the entry; the entry, stop and target change from example to example (short at S2 with targets S3 / S4; a stop above S1 with a target at S2) and no general rule for them is stated; the alert's distance from the line is garbled (about 10 points); the long side (an ascending CPR) is only implied; the Tamil Whisper transcript is garbled in many places
+U the transcript has long repetition loops (01:07, 05:19, 06:00, 08:03, 09:49, 13:25, 14:05, 17:25, 22:11); the examples' prices are partly garbled

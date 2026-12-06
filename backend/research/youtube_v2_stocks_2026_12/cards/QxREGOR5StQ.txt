@@ -1,0 +1,25 @@
+video: QxREGOR5StQ
+topic: india_stocks
+module: intraday-stocks
+summary: Telugu Trader Shyam on Groww Telugu: TradingView's Traditional (floor) pivot points (P, R1-R3, S1-S3, fixed for the day) on 5-minute charts of NIFTY, Bank Nifty and stocks. When a candle settles above the pivot, mark its high and enter when that high breaks; the targets are R1, then R2, then R3, with the stop trailed to the previous swing as each is reached; when S1 breaks, the break candle is the entry with the previous swing (or the previous candle's) high as the stop, targets S2 and S3; a candle settling back above S1 is a buy with its low as the stop and the pivot as the target. He suggests a first target of 1:1 and trailing to 1:2 and 1:3. The same rules apply to stocks, buy and sell.
+instruments: NIFTY; Bank Nifty; NSE stocks (HDFC Bank)
+timeframes: 5m
+style: intraday
+= J85-01 | Traditional pivots on 5 minutes: a close through a level (or back above S1 / below R1) and the candle's high (low) broken; stop at the previous swing (a reclaim: the candle's other end); half at 1:1, the rest to R3 / S3 (a reclaim: the next level) with the stop trailed to the previous swing
+R timeframe E 01:06 | NIFTY on the 5-minute timeframe. | "నిఫ్టీ ఫైవ్ మినిట్స్ టైం ఫ్రేమ్"
+R indicator E 01:22 | He uses TradingView's Traditional pivots (Fibonacci is about the same). | "నేను ట్రెడిషనల్ అని ఓకే సో దీంట్లో ఉన్న స్పెషాలిటీ ఏంటంటే"
+R target E 04:03 | From the pivot, the first target is R1, the second R2, the third R3. | "ఫస్ట్ టార్గెట్ వచ్చేసి r1 అండ్ సెకండ్ టార్గెట్ వచ్చేసి r2 అండ్ థర్డ్ టార్గెట్ వచ్చేసి r3"
+R target E 04:24 | If S1 breaks, the first target is S2, then S3. | "దగ్గర బ్రేక్ అయితే గనక s2 ఫస్ట్ టార్గెట్ తర్వాత టార్గెట్ s3"
+R entry E 05:13,05:16 | Once a candle is above the pivot, mark that candle's high; when it breaks, enter. | "దీన్ని ఎప్పుడైతే బ్రేక్ అవుతుందో మనం ఎంట్రీ అయితే తీసుకుంటాము"
+R management E 05:38 | Trail the stop to the previous swing as targets come. | "ట్రైలింగ్ ఎస్ఎల్ ఏదైతే ప్రీవియస్ స్వింగ్ లో ఏదైతే ఉందో"
+R management E 05:38 | After R3 the stop is trailed to the swing at R2; target three came by the end of the market. | "కి వెళ్ళిన తర్వాత మనం ట్రైల్ చేయాలి కాబట్టి మనం ఏదైతే స్వింగ్ లో ఉందో r2 దగ్గర ఇక్కడ మనం స్టాప్ లాస్ అయితే పెట్టుకుంటాము"
+R stop E 06:27 | For the short below S1, the previous swing high is the stop. | "స్వింగ్ హై ఇది మనకి ఎస్ ఎల్ గా ఉంటుంది"
+R entry E 06:44 | After that stop, a candle settles back above S1: its low is the stop, that is the entry, the target the pivot. | "మళ్ళీ ఎప్పుడైతే s1 దగ్గర కూర్చుందో ఒక క్యాండిల్ సో దీని లో ఏదైతే ఉందో ఇది మనకి sl ఉంటుంది సో ఇది ఎంట్రీ అండ్ మన టార్గెట్ ఎంత పివోట్"
+R entry E 08:36 | When S1 breaks, the break candle is the entry and the previous swing or previous candle's high the stop. | "బ్రేక్ అయిన క్యాండిల్ లో ని మనం ఎంట్రీ గా తీసుకుంటాం ప్రీవియస్ స్వింగ్ ఆర్ ప్రీవియస్ క్యాండిల్ ని హై ని మనం స్టాప్ లాస్ గా పెట్టుకుంటాము"
+R target E 07:23 | Take a first target of 1:1, then trail for 1:2 and 1:3. | "మనం మన ఫస్ట్ టార్గెట్ ఏదైతే 1:1 పెట్టుకొని వెళ్ళండి తర్వాత నుంచి 1:2 1:3 అలాగా మనం ట్రైల్ చేసుకుంటూ వెళ్తే"
+R market E 09:11 | In stocks too, the same rules buy and sell. | "స్టాక్స్ లో కూడా ఇలా మనం బై సెటప్ అయితే చేసుకోవచ్చు అండ్ సెల్ కూడా సేమ్ రూల్స్"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); Traditional (floor) pivots from the previous session (P, R1-R3, S1-S3; R3 = H + 2(P - L), S3 = L - 2(H - P)). | ""
+R entry A - | 09:20 to 14:30: a 5-minute candle closing above S2, S1, P, R1 or R2 (the candle before closed below that level; the highest level crossed counts) places a stop-buy at its high, valid for the next 3 candles; a close below R2, R1, P, S1 or S2 (the lowest level crossed counts) a stop-sell at its low. A close back above S1 or S2 is a reclaim (by the video's 'same rules', 09:11, a close back below R1 or R2 is the short reclaim). At most two trades per stock a day, one at a time. | ""
+R stop A - | Stop at the lowest low of the 5 candles up to the signal candle (the highest high for shorts); for a reclaim, the signal candle's low (high for shorts). | ""
+R target A - | Half at 1:1, the stop then to the entry; the rest: target R3 (S3 for shorts; a reclaim: the first level beyond the trigger, e.g. the pivot after S1), and once 1:1 has been reached it leaves at the next open after a 5-minute close below the lowest low of the 5 candles before it in the session (above the highest high for shorts: the previous swing); out at 15:10. No trade when no level lies beyond the trigger. | ""
+T with_assumptions | "previous swing" coded as the 5-candle extreme; the swing trail is coded as a 5-minute close beyond the previous swing from 1:1 on (the engine's level trail would act from the entry, before the first target); the order's life is assumed; the R1 / R2 short reclaim is the mirror of the S1 example

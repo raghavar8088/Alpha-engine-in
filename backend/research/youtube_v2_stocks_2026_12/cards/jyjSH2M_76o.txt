@@ -1,0 +1,23 @@
+video: jyjSH2M_76o
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Panthulu's intraday stock selection (Telugu; read from YouTube's English auto-dub track, a machine translation of the speech). The evening before, list the stocks whose whole day stayed inside the first 15-minute candle (09:15-09:30 high and low never broken from 09:30 to the close; small spikes ignored). Next morning, if the first 15-minute candle breaks yesterday's 15-minute low, sell at the low of today's first candle with the stop at its high; if it breaks yesterday's 15-minute high, buy at the high of today's first candle with the stop at its low; target 1:1 for beginners (1:2 with experience). Avoid the strategy on gap-down days. Coded on the 15-minute stock pool.
+instruments: NSE stocks (HDFC Bank)
+timeframes: 15m
+style: intraday
+= J41-01 | A day spent inside its first 15-minute candle; next day the first 15-minute candle breaks that low (high): sell below (buy above) it, stop at its other end, 1:1
+R setup E 01:33 | The first condition: the stock stays the whole day within the high and low of its first 15-minute candle. | "On any day that the market trades entirely within the first 15-minute candle"
+R setup E 01:33 | From 09:30 to 15:30 neither that high nor that low was broken. | "The market did not break this high throughout the day, from 9:30 to 3:30"
+R entry E 03:03 | Next day, check whether yesterday's 15-minute low (or high) is broken by the first 15-minute candle. | "Yesterday's 15-minute low was broken"
+R entry E 03:43 | Enter at the low of today's first candle (a sell), stop at its high. | "the entry point is the low of this candle; we enter at its low. We place the stop-loss at the high of this candle"
+R target E 05:08 | The target is 1:1 for newcomers (1:2 after practice). | "Its target will be 1: 1"
+R entry E 07:20 | Buying is the mirror: after the 09:30 candle, buy at its high with the stop at its low. | "You should buy at 900 and, at the same time, place a stop loss at 890"
+R filter E 09:26 | Small spikes outside the range can be ignored. | "you can ignore the small spikes"
+R no_trade E 09:26 | On a gap-down day it is best to avoid the strategy. | "If there is a gap down, it is best to avoid this strategy"
+R market A - | Desk version: the NSE 15-minute stock pool (NSE15), 15-minute candles from 09:15. | ""
+R setup A - | The previous session qualifies when its 09:15 candle's range holds every later 15-minute close (closes only, so spikes are ignored) and the session started at 09:15. | ""
+R entry A - | Today: skip when the open is more than 0.3% below the previous close (a gap down). If today's 09:15 candle's low is below the previous session's 09:15-candle low, a sell-stop at today's 09:15 low; if its high is above the previous 09:15 high, a buy-stop at today's 09:15 high (both broken: both orders, one cancelling the other); valid from 09:30 to the candle ending 14:45. One trade per stock a day. | ""
+R stop A - | Stop at today's 09:15 candle's other end; target 1R; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | the inside day is tested on 15-minute closes, "gap down" is coded as an open more than 0.3% below the previous close, and the orders' validity (to 14:45) is ours; 1R is his beginners' target
+U The video allows only small spikes outside the first candle's range (09:26); testing closes only ignores spikes of any size, so a day whose wicks went far beyond the range still qualifies when every 15-minute candle closed back inside.

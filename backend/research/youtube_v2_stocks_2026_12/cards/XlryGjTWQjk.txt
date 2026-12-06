@@ -1,0 +1,33 @@
+video: XlryGjTWQjk
+topic: india_stocks
+module: intraday-stocks
+summary: Trading with Groww's overview of five common intraday strategies (Hindi and English), each shown on one chart without a full trade plan: 1-minute scalping (sell a break of the day's low during a strong move, Parabolic SAR on the trade's side as confirmation, hold at most five candles); momentum trading (buy the pullbacks of a staircase uptrend, NIFTY on 5 minutes); reversal and breakout trading at support and resistance zones drawn on the daily chart (two or three touches favour a reversal, five or six a breakout, taken directly or on the pullback, entered on 5 or 15 minutes); and news-based trading (a gap-up news stock whose first candle sells off). No stop-loss or target is given for any of them, so none can be coded.
+instruments: NSE stocks; NIFTY
+timeframes: 1m, 5m, 15m, 1D
+style: intraday
+= J02-04 | 1-minute scalping: after a strong move, sell a break of the day's low (buy the high) with the Parabolic SAR on the trade's side, hold at most five candles
+R timeframe E 00:52 | The scalping example is on a 1-minute chart (Tata Motors). | "end aaee em shoing yoo on a 1 minat taaim phrem"
+R setup E 00:52 | Look for a candle where good momentum is coming, a strong move. | "vee aar luking phor a kaindal jab ek achchhaa momentam aa rahaa hai"
+R entry E 01:21 | When the day's low so far breaks, take a selling trade on the 1-minute chart. | "jo bhee us din tak kaa lo hai agar vo toot jaataa hai ham yahaan par seling tred le sakate hain on a van minat"
+R exit E 01:21 | Wait at most two to five candles, i.e. hold at most 5 minutes. | "ham yahaan par maiksimam do teen chaar paanch kaindal ke lie vet karenge. matalab 5 minat ke lie maiksimam hold karenge"
+R filter E 02:02 | Confirmation: for a sell the Parabolic SAR should be above price, for a buy below. | "jab main seling tred le rahaa hoon, d pairaabolik esaaar shud bee on d apasaaid"
+T incomplete | no stop-loss is stated (only the five-candle time limit); the momentum condition is not defined; a 1-minute stock method also needs 1-minute stock rows, which the desk does not have
+= J02-05 | Momentum trading: buy the pullbacks of a staircase (up-and-down) uptrend, 5-minute
+R setup E 02:02 | When a stock or index has good momentum, follow the trend. | "agar kisee stok yaa kisee indeks men ek achchhaa momentam hai to ham usamen trend pholo kar sakate hain"
+R setup E 02:45 | The move goes as a staircase pattern (up, down, up, down). | "vo ek ah jo steyarakes paitarn hai vaise gayaa hai"
+R entry E 03:27 | When the market pulls back, think of buying trades. | "jab maarket neeche gir rahaa hai to ham yahaan par apanee baaing treds kaa soch sakate hain"
+T incomplete | no entry trigger, stop or target: only 'buy the pullbacks of a staircase uptrend' (NIFTY 5-minute example)
+= J02-06 | Reversal trading at daily support / resistance zones touched two or three times, entered on 5 or 15 minutes
+R setup E 04:12 | Find the important support and resistance zones on the daily chart. | "main aapako yahaan par delee taaim phrem par chaart dikhaa rahaa hoon"
+R setup E 04:12 | A zone touched two or three times favours a reversal. | "do-teen baar tach kar rahaa hai to rivarsal aane ke chaanses hain"
+R entry E 04:58 | Take the chart to 5 or 15 minutes and trade the reversal as price comes near the zone. | "ab aap apane chaart ko intraade pe 5 minats yaa 15 minats pe le jaaenge"
+T incomplete | the zones are drawn by eye on the daily chart (from a long history); no entry trigger, stop or target
+= J02-07 | Breakout trading at daily support / resistance zones touched five or six times, taken directly or on the pullback
+R setup E 04:12 | A zone touched five or six times favours a breakout. | "vo paanch chhah baar tach kar rahaa hai to ek brekaaaut aane ke chaanses rahate hain"
+R entry E 06:22 | Trade the breakout directly, or wait for the pullback to the level to enter. | "yaa to ham daayarekt brekaaaut pe tred le lenge yaa phir vee kain vet phor dee pulabaik too tek dee entree"
+T incomplete | the zones are drawn by eye on the daily chart (from a long history); no stop or target
+= J02-08 | News-based trading: a gap-up news stock whose first 5-minute candle sells off heavily, sold
+R filter E 07:03 | Stocks in the news (orders, government policy, annual or quarterly reports) can move well. | "usakee enual riports aa rahee hai kvaartaralee riports aa rahee hai"
+R setup E 07:46 | ICICI Bank gapped up on news, but the first candle had heavy selling. | "pahalee kaindal men aap notis karenge ki bahut jyaadaa seling aatee hai"
+R entry E 08:27 | Somewhere here one could think of selling. | "to yahaan par kaheen ham seling kaa soch sakate the"
+T blocked | needs the day's news (the desk has none); and no entry trigger, stop or target is stated

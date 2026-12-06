@@ -1,0 +1,19 @@
+video: uK7epk8-r9o
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Burner explains his 9-20 EMA strategy again, on an Ethereum trade on the one-hour chart (he says traders will apply it on 3 or 5 minutes). After the 9 EMA crosses the 20 EMA, wait for the pullback to the two averages; when price holds there and a bullish confirmation candle forms, enter; the stop goes below the swing low and the target is 1:2 to 1:3. No trade while the two averages run flat and cross back and forth (a sideways market). These are the rules of the channel's 9-20 EMA pullback already on the desk (SB-01 on the stock pool, SB-02 on 15 minutes), so nothing new is coded.
+instruments: Ethereum (crypto); the method is applied to stocks and indices by the channel
+timeframes: 1h
+style: intraday
+= J26-02 | 9/20 EMA cross, pullback to the averages held with a bullish candle, stop under the swing low, 1:2 to 1:3 (one-hour Ethereum example)
+R market E 00:10 | The trade shown is on Ethereum. | "jo ki mainne itheriyam men liyaa hai"
+R indicator E 05:55 | Two exponential averages: the 9 EMA (short term) and the 20 EMA. | "mooving evarej eksaponenshiyal jisamen 9 eeemae hai, 20 eeemae hai"
+R setup E 10:09 | After the 9 EMA crosses the 20 EMA, be on alert and wait for price to come back and test the two averages. | "kat karate hee ham alart mod men aa gae"
+R entry E 08:46 | After the pullback, price holds near the 9 and 20 EMAs and a bullish candle forms: enter there. | "pulabaik lene ke baad agar 9 end 20 eeemae ke aasapaas praais hold karataa hai"
+R stop E 08:46 | The stop goes below the swing low; the targets are 1:2 to 1:3. | "isake neeche sving lo kaa neeche banataa hai esael"
+R target E 12:19 | Here the target was about 1:3; he booked a bit over 1:2. | "1:3 ke aasapaas kaa taaraget hai"
+R timeframe E 13:03 | The trade shown is on the one-hour chart; a larger timeframe gives better accuracy than 3 or 5 minutes. | "ye mainne jo tred liyaa hai 1 ovar kee baat kar rahaa hoon"
+R no_trade E 14:31 | No entries while the market keeps circling the 9 and 20 EMAs. | "maarket jab 920 eeemae ke aasapaas jyaadaa ghoom rahaa ho naa vahaan pe jyaadaa entree naheen karanee hai"
+T duplicate | the channel's 9/20 EMA pullback with a swing-low stop is already on the desk (SB-01, stocks; SB-02, 15 minutes); this video adds no new rule
+D SB-01 | same averages, same first-pullback entry after the cross, same swing stop and 1:2 to 1:3 targets; SB-02 is the 15-minute form
+C performance | 00:10 | a one-shot target on an Ethereum trade | one trade | "taaraget aapakaa van shot men mil jaae"

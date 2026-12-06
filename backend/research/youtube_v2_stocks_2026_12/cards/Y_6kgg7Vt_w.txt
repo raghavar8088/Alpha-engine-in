@@ -1,0 +1,26 @@
+video: Y_6kgg7Vt_w
+topic: india_stocks
+module: intraday-stocks
+summary: Another live session of Trading Cafe India with two trades. The NIFTY trade: on the 1-minute chart the opening range's breakdown failed (a closing candle below, then straight back up, with a pin bar and an engulfing candle), so he bought a call with a very small stop, aiming at the day's high (the sellers' zone, better than 1:2); the stop was later set under a premium support at 159 less 4-5 points, and he left the trade early. He says it is not his A+ setup, which works from institutional buyer and seller levels taught in his paid course. The stock trade: Titagarh topped his order-flow tool (TradeStrom) in the first 15-30 minutes with bullish momentum, broke out above 9850, and was bought through a call option with a trailing stop. Neither is coded: the opening range, the zones and the stop of the index trade are not stated (the stop is on the option premium chart), and the stock list comes from the order-flow tool.
+instruments: NIFTY options; NSE F&O stocks (stock call options)
+timeframes: 1m
+style: intraday
+= J06-03 | NIFTY failed opening-range breakdown on the 1-minute chart: a close below the range, straight back up with a pin bar or engulfing candle, buy the call, target the day's high (stop and range not stated)
+R timeframe E 00:03 | The 1-minute chart. | "1 minat kaa chaart hai"
+R setup E 00:03 | The opening range's breakdown failed. | "jahaan pe opaning renj kaa jo brekadaaun thaa vo phols huaa"
+R setup E 00:03 | A candle closed below, but price came straight back up: someone is rejecting the level. | "klojing kaindal milee lekin turant oopar aa gayaa"
+R entry E 00:03 | He bought a call. | "usake saamane mainne kol men kaam kiyaa huaa hai"
+R stop E 00:03 | Entry with a very small stop (its level is not said). | "to iseelie itane chhote stop los ke saath men mainne ab entree kee huee hai"
+R target E 01:28 | The target is the day's high, the sellers' zone, for better than 1:2. | "apanaa de haaee jo apanaa taaraget rahane vaalaa hai"
+R stop E 03:34 | Later the stop goes under the premium support at 159 with a 4-5 point buffer. | "159 aur ek 5 point 4 point kaa baphar rakh ke ham yaheen pe pahale to stop los ples kar lete hain"
+R management E 13:20 | He trails only after booking part of the position. | "main treling tab karataa hoon doston jab main paart buking kar letaa hoon"
+T incomplete | the opening range's span is not stated; the entry stop is only 'very small' and the later stop is a support on the option premium chart (159 less 4-5 points), which the desk cannot read; he calls it not his A+ setup, whose institutional buyer and seller levels come from his paid course
+= J06-04 | Order-flow stock breakout: the stock at the top of the channel's order-flow tool in the first 15-30 minutes, bought on a breakout through its top zone, trailing stop (stock list from the tool)
+R filter E 04:50 | First he checks the F&O activity in his tool. | "sabase pahale to ephaeo men dekhate hain kyaa ektivitee ho rahee hai"
+R filter E 05:34 | In the first 15-30 minutes Titagarh was at the top of the tool. | "raait in d morning main dekhane kee koshish karataa hoon 15 15 20 30 minat men kyaa ektivitee ho rahee hai"
+R filter E 05:34 | The tool showed bullish momentum, a strong trend and no reversal expected. | "momentam bulish hai. trend straang hai aur koee rivarsal eksapekted naheen hai"
+R entry E 06:16 | The breakout came above 9850, where it had kept trying to top. | "to jahaan 9850 ke oopar ek brekaaaut aayaa"
+R market E 06:16 | One lot of a stock option. | "on going abhee meree sirph ek lot ke saath men pojeeshan chaaloo hai"
+R stop E 06:57 | In profit he places a stop under the price to lock the gain (premium 62). | "abhee mere partikular tred men ek stop los ples karake rakh detaa hoon"
+T blocked | the stock list comes from the channel's own order-flow tool, whose data the desk does not have and whose rules are not disclosed; the breakout level is read from the chart by eye and no initial stop is stated
+C performance | 08:22 | Rs 22,486 profit on one lot of the stock option | one trade, not verified | "22486 468 kaa disent prophit milaa hai"

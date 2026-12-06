@@ -48,7 +48,7 @@ def check(name, cond, detail=""):
     ok = ok and bool(cond)
 
 
-ys = {a.id: a for a in C.ACCOUNTS if a.source == C.YC6}
+ys = {a.id: a for a in C.ACCOUNTS if a.source == C.YC6 and a.id not in getattr(C, "YC6B_IDS", ())}   # batch 1 only
 reg = {sid: VS.YS.STRATEGIES[sid] for sid in VS.NEW}
 check(f"{len(reg)} accounts, one per strategy", set(ys) == set(reg), f"{len(ys)} accounts")
 check("names and channels agree with the registry",

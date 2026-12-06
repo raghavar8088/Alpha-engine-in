@@ -1,0 +1,7 @@
+video: 2QtDD7c_TbY
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Barta (Bengali) on easy intraday stock selection with a free screener website (no login needed): first decide whether the day's market trend is positive or negative, then take top gainers (or losers) moving about 3-5% and check them by hand on the daily and hourly charts; volume shockers are an alternative list. A selection routine only, with no entry, stop or exit, so there is no strategy to code.
+instruments: NSE stocks
+timeframes: 1D, 1h, 5m
+style: intraday

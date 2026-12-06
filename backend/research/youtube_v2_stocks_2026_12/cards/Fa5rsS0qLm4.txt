@@ -1,0 +1,17 @@
+video: Fa5rsS0qLm4
+topic: india_index
+module: index-intraday
+summary: Abhishek Kar shows a scalping setup on NIFTY options with 5-minute candles: a 5-period EMA, an alert candle that the EMA does not touch, and an entry as soon as the alert candle's high (buy a call) or low (buy a put) breaks, without waiting for the close, with a minimum risk-reward of 1:2 to 1:4. Most of the video is live trading on a platform's automated strategies. This is the 5 EMA alert-candle method already on the desk (YT-01); the stop is not stated here.
+instruments: NIFTY weekly options; NIFTY 50 (index)
+timeframes: 5m
+style: intraday
+= J76-03 | 5 EMA alert candle on NIFTY (5-minute): the candle clear of the 5 EMA, its high or low broken, 1:2 to 1:4
+R market E 01:26 | NIFTY 50 chart (Bank Nifty or Midcap Nifty also possible); calls and puts are bought. | "yahaan par mere paas ek chaart khulaa huaa hai vhich ij niphttee 50 karekt"
+R timeframe E 01:54 | Select the 5-minute timeframe. | "to ye 5 minat vaalaa aapako selekt karanaa hai"
+R indicator E 03:36 | A 5-period EMA on the chart. | "hamane setaap pe 5 din kaa eeemae daal diyaa hai"
+R setup E 04:25 | The alert candle is a candle not touched by the EMA (no wick reaching it). | "apan ko ek aisaa kaindal dekhanaa hai jo ki binaa ek bare vik ke saath hogaa"
+R entry E 04:49 | Trade as soon as the alert candle's high or its low breaks. | "yaa to haaee us kaindal kaa toot jaae yaa to lo us kaindal kaa toot jaae"
+R entry E 05:29 | Do not wait for the candle to close. | "ham idhar kaindal ke klojing kaa vet naheen karenge"
+R target E 05:53 | A minimum risk-reward of 1:2 to 1:4. | "1:2 se 1:4 kaa risk rivord reshiyo minimam rakhate hain"
+D YT-01 | the same 5 EMA alert-candle method (a candle clear of the 5 EMA traded on the break of its high or low), already on the desk from Power of Stocks; here on NIFTY options and the stop is not stated
+T duplicate | the 5 EMA alert candle is on the desk as YT-01; this video adds no stop rule

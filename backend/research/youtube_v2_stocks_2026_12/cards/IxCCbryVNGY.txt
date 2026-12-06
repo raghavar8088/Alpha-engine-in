@@ -1,0 +1,34 @@
+video: IxCCbryVNGY
+topic: india_stocks
+module: intraday-stocks
+summary: Nitin Bhatia (Hindi, 2018) sums up seven ways to prepare an intraday stock watch-list, read from a Whisper transcript (6 Dec, small model) in which long stretches are repetition loops. The readable parts: volatile stocks; stocks whose traded value (conservative traders) or traded volume (aggressive traders) rises; some time after the open (about half an hour; the minutes are garbled), only the sectors that move with the market; your own trading history (a stock where your system succeeds more than 80% of the time stays on the list); the pre-open market data; a sixth technique used by professional traders whose content is lost in the loops (the description calls it open = high / low); and the few stocks whose price moves you know well. All are stock selection only: no entry, stop-loss or target is given anywhere, so nothing is coded.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J21-01 | Watch-list technique 1: highly volatile stocks
+R setup E 01:19 | Technique one: pick the most volatile stocks. | "jo vole tel stoks hote hain unakaa chen aap kaise kar sakate hain"
+T concept | a stock-selection idea with no trade plan: no entry, stop or target; how volatility is measured is lost in the Whisper loops (01:19-03:19)
+= J21-02 | Watch-list technique 2: stocks whose traded value or traded volume rises
+R setup E 03:21 | Conservative traders can use the traded value. | "jo kanajaravetim niveshak hain meree tretit valyu kaa istamaal kar sakate hain"
+R setup E 03:25 | Traders who want aggressive stocks can use the traded volume. | "jo darshak khodaa aur agresiv staans lenaa chaate hain vo tretit valyum kaa istamaal kar sakate hain"
+T concept | a stock-selection filter with no trade plan: the size of the rise and the look-back are not readable (Whisper loops at 03:37-06:37); no entry, stop or target
+= J21-03 | Watch-list technique 3: some time after the open, only the sectors moving with the market
+R setup E 07:23 | For intraday selection, choose only the sectors that show green in the morning after a while ('haaph aanaariyaa phartee phaai minets': likely half an hour or 45 minutes) when the market is going up. | "keval unaheen sektaras kaa chunaav karen joke maaranig men haaph aanaariyaa phartee phaai minets ke baad"
+R filter E 07:31 | Sectors showing red while the market goes up are ignored. | "agar jo sektar saapako ret sient dere hain aur marakit agar upar kee dishaa men jaaree hain to un sektaras ko ap eganor kar dijen"
+T concept | a sector filter for the watch-list with no trade plan (no entry, stop or target); the waiting time is garbled; it also needs sector-index bars, which the desk does not have
+= J21-04 | Watch-list technique 4: your own trading history - keep the stocks where your system succeeds more than 80% of the time
+R setup E 09:54 | In some stocks (his example: a bank stock) his success ratio is low. | "jo meree sakses kee jo resho hai, vo kaapee kam hai"
+R setup E 10:24 | A stock where your success ratio is above 80% can stay on the watch-list permanently. | "us patikular stok men aastee paratishat se jaad hai aap us tok ko apanee voch list men paramashanentalee rak sakate hain"
+T concept | a selection by the trader's own past results with his own (unstated) trading system: no entry, stop or target
+= J21-05 | Watch-list technique 5: the pre-open market data
+R setup E 10:54 | Look at the pre-open market data to make the watch-list. | "pree apan marakt kaa detaa dekh ke apanee stoks ke voch listt"
+R management E 12:32 | Paper-trade the technique for a long time before using it live. | "pepar preting karanee padagegee"
+C success | 12:24 | 70-80% success with this technique | not stated | "to mujhe hainpe 70 se 80 paratishat saphalataa mil diyaa hain"
+T concept | which pre-open values are read is lost in the Whisper loops (11:24-12:24); no entry, stop or target; pre-open data is not on the desk either
+= J21-06 | Watch-list technique 6 (the description calls it open = high / low): unreadable
+R setup E 14:35 | Technique six is used by many professional traders. | "yah takaneek kaapee saare praphaishanal tretar se lie ap yah is tamaal kar"
+T incomplete | the technique's content is lost in the Whisper transcript (repetition loops at 13:05-14:35 and 15:05); only its number and that professional traders use it can be read; no entry, stop or target
+= J21-07 | Watch-list technique 7: the few stocks whose price moves you know well
+R setup E 15:35 | Take the stocks whose price moves you have a grip on. | "jin shttoks ke praais ke upar apakee pakar loge"
+R setup E 16:52 | Some stocks therefore come into his watch-list very often. | "meree vaach list men bahut phrikventalee aate rahate hain"
+T concept | a selection habit with no trade plan: no entry, stop or target

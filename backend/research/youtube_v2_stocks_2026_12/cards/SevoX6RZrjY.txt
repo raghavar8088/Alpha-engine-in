@@ -1,0 +1,47 @@
+video: SevoX6RZrjY
+topic: india_stocks
+module: intraday-stocks
+summary: Trader For Tomorrow's three StockEdge intraday methods (numbered 3, 2, 1 in the video). Drona continuation: stocks from StockEdge's paid 'Drona' one-day bearish strategy (four scans the video does not disclose; the presenter says the pattern does not work as well on other scans) are shorted when they break the previous day's low in the first two to three hours, unless they broke the previous high first; stop above the breaking candle or the one before it, or a percentage above the entry; the move sought is 1-3%. Trade and delivery spike reversal: from StockEdge's 'higher trade and delivery quantity' scan, stocks with an abnormal volume spike and a move of over 10% yesterday, a zone from yesterday's high down 2% (from the low up 2% after a fall); the stock must open inside the zone and a sell order sits at the zone's lower edge from 09:15; the CPR is suggested as the target, but no stop level is given. Earnings conference-call breakout: stocks whose call yesterday scored above 0.70 or below -0.70 on a website's sentiment score, a 5-minute close outside the previous day's line-chart range, exit on a close back inside. Each needs data the desk does not have (a paid scan, delivery data, call sentiment) or leaves the stop open: none is coded.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J04-01 | Drona continuation: short a stock of StockEdge's 'Drona' bearish strategy when it breaks the previous day's low in the first 2-3 hours (not after breaking the previous high first)
+R filter E 00:35 | Before the open: StockEdge strategies, the one-day bearish scan 'Drona', dated the last trading day. | "aapako van de beril skain pe klik karanaa hai aur usake baad aapako yahaan pe dronaa pe klik karanaa hai"
+R filter E 01:00,01:14 | Drona combines four scans (not named in the video): take every 'perfect match' stock (all four) and the top two or three 'almost there' stocks (three of four). | "yah stretajee total chaar skains ko yooj kar rahee hai"
+R setup E 01:40 | Mark the previous day's high and low on each chart. | "pichhale din kaa haaee aur pichhale din kaa lo chaart men maark kar deejie"
+R entry E 01:47 | Short the stocks that break the previous day's low in the first two to three hours after the open. | "do-teen ghante men apanaa kal kaa lo brek karate hain aise stoks aapako usee daayarekshan men"
+R no_trade E 02:03 | Not valid when the price broke the previous day's high first and the low after. | "pahale kal kaa haaee brek karataa hai usake baad kal kaa lo brek karataa hai to aise kes tred ke lie vailid naheen hai"
+R filter E 02:41 | The pattern was tried on many other bearish and bullish scans and does not work as well there. | "yah paitarn un skains men itanaa achchhe se kaam naheen karataa hai"
+R filter E 02:57 | Avoid stocks priced above 15000 (illiquid intraday). | "aise stoks jin kaa praais 15000 se jyaadaa hai aise stoks ko agar aap avoid karenge"
+R stop E 03:16 | Stop above the candle that broke the previous day's low, or above the candle before it. | "jis kaindal ne kal kaa lo brek kiyaa aap usake oopar yaa usase pichhalee kaindal ke oopar stop los lagaa sakate hain"
+R stop E 03:25 | Or a stop a percentage above the entry (the number is garbled), or your own criteria. | "aap apanee entree praais se 1 yaa % oopar stop los lagaa sakate hain"
+R target E 01:52,03:45 | The move sought is 1-3% in the break's direction; the game is played for a 1-2% move. | "aap intraade men pooree gem ek yaa 2 par moov ke lie hee khel rahe hain"
+T blocked | the stock list is StockEdge's paid 'Drona' strategy (four scans the video does not disclose) and the video says the pattern does not work as well on other scans, so no desk filter can stand in for it; the target is only 'a 1-3% move'
+V stop percentage | R9 | 03:25 | '1 yaa %' is garbled (1 or 2%?) | not coded
+C performance | 02:15 | a quick 1-3% move whenever the low breaks in the first two to three hours | not verified | "jab bhee pahale do se tee ghante men kal kaa lo brek ho jaae to vahaan pe aapako bahut hee jaldee 1 se 3 par tak kee"
+= J04-02 | Trade and delivery spike reversal: after a 10%+ day on an abnormal volume spike, an open inside the 2% zone under the previous high, sell when the price drops below the zone
+R filter E 05:38 | Before the open: StockEdge scans, volume and delivery scans, 'higher trade and delivery quantity' (yesterday's trades and delivery quantity). | "sabase laast opshan yaanee haayar tred end dileevaree kvaantitee pe klik karanaa hai"
+R filter E 05:52 | Keep the stocks whose volume bar yesterday is far above every earlier day's (an abnormal spike). | "kyaa kal kee jo volyoom baar hai vo pichhale sabhee dinon se kyaa bahut jyaadaa hai"
+R filter E 06:16 | If you have to think twice whether the spike is abnormal, it is not: skip the stock. | "agar aapako kisee stok men do baar sochanaa par rahaa hai ki vo enarmek hai yaa naheen hai"
+R filter E 06:49 | On the daily chart keep only the stocks that moved over 10% yesterday (well over 10% preferred). | "jin stok men kal 10 par se oopar kee moov aaee hai aise stoks ko hee apanee vosh lest men rakhie"
+R setup E 07:13 | After a rise: the upper zone, from yesterday's high down to 2% below it. | "ham unamen kal ke haaee ke oopar ek horijontal laain maark karenge aur phir kal ke haaee se 2 par neeche ek horijontal"
+R setup E 07:24 | After a fall: the lower zone, from yesterday's low up to 2% above it. | "ek horijontal laain kal ke lo pe maark karate aur ek kal ke lo se 2 par oopar maark karate"
+R entry E 07:54 | Trade only when today's open is inside the zone (not above or below it). | "aap chaahate hain ki is stok kaa opaning praais is apar jon ke andar honaa chaahie tabhee ham is stok"
+R entry E 08:45 | At 09:15 place a sell order at the upper zone's lower edge, so a fall through the zone sells. | "aapako 9155 pe yaanee maarket khulane ke ekadam baad is apar jon ke loar point par ek sel ordar daalanaa hai"
+R target E 10:10 | Set the target by the central pivot range (the price stops there). | "agar aapako is kes men taaraget lagaanaa hai to aapako sentral peeve renj dekhakar hee taaraget lagaanaa chaahie"
+R management E 10:28 | A bracket order enters when the price is crossed and places the stop and the target with it (no stop level is said). | "usee taaim pe apane aap aapakaa stop los aur aapakaa taaraget donon lag jaaegaa"
+R filter E 09:29 | Avoid stocks whose value is Rs 10 lakh or less (low hit rate). | "₹1000000 yaa usase kam hai vahaan pe hamane objarv kiyaa hai ki aapako hit ret bahut kam milegaa"
+T incomplete | no stop level for this method (the video only says a bracket order places a stop and a target); the scan reads delivery quantity (not on the desk); the trade from the lower zone (after a fall) is never walked through
+U the lower zone's trade is not described (today's lower zone was 'not valid'); by symmetry it would be a buy above the zone's upper edge
+C performance | 08:58 | a non-stop 1-3% move whenever the trade triggers, a very high hit rate | not verified | "aapako intraade men bahut hee kvikalee 1 se 3 par tak kee moov mil sakatee hai"
+= J04-03 | Earnings conference-call breakout: a call sentiment score beyond 0.70 either way, a 5-minute close outside the previous day's closing range, out on a close back inside
+R filter E 11:33 | Before the open: a website's conference-call analysis page, the companies whose call was yesterday. | "aapako dekhanaa hai ki kal kaun see kanpanee kee kon kol aaee thee"
+R filter E 12:21 | Trade the stock only when its call's sentiment score is above 0.70 or below -0.70. | "ham ek stok men intraade treding tabhee karenge jab ek stok kaa sent ment skor yaa to 0.70 se jyaadaa honaa chaahie"
+R setup E 12:57 | On a line chart, mark the previous day's highest and lowest points (closes). | "ab aapako is laain chaart ke andar dekhanaa hai ki pichhale din praais sabase oopar kahaan tak gayaa thaa"
+R entry E 13:25 | Wait for a 5-minute candle to close outside that range: buy above, sell below. | "aapako aaj ek 5 minat kaindal ke is renj ke baahar klojing dene kaa vet karanaa hai"
+R exit E 14:13 | Exit if the price closes back inside the zone. | "agar baay chaans praais is jon ke andar dobaaraa se klojing de de to aapako apanaa tred egjit kar denaa"
+R target E 13:42 | The move sought is 1-3% in the breakout's direction (no fixed target). | "us saaid baree tej 1 se 3 par kee moov aapako intraade ke andar mil sakatee hai"
+R timeframe E 14:55 | 5-minute candles normally; 1, 2 or 3 minutes may be tried. | "ham to normalee 5 minat taaim phrem hee prephar karate hain"
+R filter E 15:06 | Never shortlist stocks whose sentiment score is not extreme: they do not move. | "aapako aise stoks shortalist naheen karane hain jinakaa senteement skor eksatreem pe naheen hai"
+T blocked | the stock list needs a website's conference-call sentiment score (earnings / news data are not on the desk) and the video says stocks without an extreme score do not move; no fixed target (a 1-3% move)
+C performance | 14:02 | failure rate very low, success rate very high | not verified | "isakaa pheliyar ret bahut kam hai aur isakaa sakses ret bahut jyaadaa hai"

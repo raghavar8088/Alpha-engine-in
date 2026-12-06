@@ -1,0 +1,27 @@
+video: ZIxPzd656xs
+topic: india_stocks
+module: intraday-stocks
+summary: VB Capital's 10-minute intraday setup (a "Diwali special"), long only. The signal candle is a 10-minute candle whose close is above the previous close, which is itself above the close before it (three rising closes), closing above the Supertrend, with volume rising over the same three candles and RSI (14) above 40. No entry on the signal candle's close: mark its high and buy when the high breaks (in the examples the break came one to two hours later); stop at the signal candle's low; target 1:2. The Supertrend's settings, the stock universe and the square-off time are not stated; the examples (MCX, Jindal Steel, 2.2-2.4% moves) are hand-picked. Coded on the NSE pool's 10-minute candles.
+instruments: NSE stocks
+timeframes: 10m
+style: intraday
+= J07-03 | 10-minute momentum: three rising closes and three rising volumes, the close above the Supertrend, RSI (14) above 40; buy the break of the signal candle's high, stop at its low, 1:2 (long only)
+R timeframe E 01:29 | A 10-minute chart (MCX on the 6th in the example). | "6 taareekh kaa emaseeeks kaa 10 minat kaa chaart opan karake rakhaa hai"
+R setup E 01:29 | Condition 1: the current 10-minute candle closes above the previous candle's close. | "karant 10 minat kaindal kee klojing praais pichhalee kaindal kee klojing praais se oopar honee chaahie"
+R setup E 02:11 | Condition 2: the previous candle's close is above the close of the candle before it. | "pichhale 10 minat kaindal kaa kloj usake pahale vaalee kaindal kloj se oopar honaa chaahie"
+R setup E 02:52 | So three candles with steadily rising closes. | "pichhale teen kaindal men lagaataar barhate klojing praais ko dekhanaa chaahate hain"
+R indicator E 02:52 | Condition 3: the current candle closes above the Supertrend's value. | "karant 10 minat kaindal kaa kloj supar trend kee vailyoo se oopar honaa chaahie"
+R filter E 05:07 | Condition 4: the current candle's volume is above the previous candle's. | "minat kaindal kaa volyoom pichhalee kaindal ke volyoom se jyaadaa honaa chaahie"
+R filter E 05:53 | Condition 5: the previous candle's volume is above the volume of the candle before it. | "volyoom usake pahale vaalee kaindal ke volyoom se jyaadaa honaa chaahie"
+R indicator E 06:35 | Condition 6: RSI (14) above 40 on the candle. | "isamen hamane aaraesaaaee 14 ko 40 vailyoo se oopar rakhaa hai"
+R entry E 07:57 | No entry at the signal candle's close. | "us signal kaindal ke klojing par hamako entree bilkul bhee naheen lenee hai"
+R entry E 07:57 | Mark the signal candle's high and enter when it breaks. | "jab us kaindal kaa haaee brek hotaa hai to hamen us brekaaaut par apanee entree plaan karanee hai"
+R stop E 07:57 | The stop is at the signal candle's low. | "is setaap men hamaaraa stop los use signal kaindal ke lo par rahegaa"
+R target E 08:37 | The target at 1:2 risk-reward. | "hamen 1:2 risk rivord ke hisaab se apanaa taaraget tay karanaa hai"
+R entry E 10:48 | In an example the conditions matched on the 11:15 candle and the break came at 1:15. | "4 taareekh ko 11:15 minat vaalee kaindal par hamaaree saaree kandeeshan maich huee hai"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5) on 10-minute candles of the NSE grid (09:15, 09:25 ...), long only; the desk's sizing applies. | ""
+R indicator A - | Supertrend (10, 3), TradingView's default: the video gives no setting. | ""
+R entry A - | A signal candle is a 10-minute candle starting by 14:35 whose close is above the previous candle's close, the previous close above the one before, the Supertrend (10, 3) pointing up (the close above its line), its volume above the previous candle's and the previous candle's volume above the one before, and RSI (14) of the 10-minute closes above 40. A stop-buy at its high works from the next row until it fills, until a newer signal candle of the session replaces it (from that candle's end), or until 14:45. | ""
+R stop A - | Stop at the signal candle's low; target 2R; one trade per stock a day; out at 15:10. | ""
+T with_assumptions | the Supertrend's settings, the stock universe, how long the breakout order waits (the examples fill one and two hours later) and the square-off time are not stated; long only, as taught
+C performance | 10:05 | example trades moved 2.37% and 2.17% after entry | hand-picked examples, not results | "isamen kareeb 2.37% kaa bulish saaid kaa moovament dekhane ko milaa hai"

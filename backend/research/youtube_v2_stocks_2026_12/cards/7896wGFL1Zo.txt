@@ -1,0 +1,38 @@
+video: 7896wGFL1Zo
+topic: india_stocks
+module: intraday-stocks
+summary: A&A Trading Blog teaches a Heikin Ashi method for intraday and swing trading, shown on NIFTY and Bank Nifty futures at 15 minutes and said to work on stocks at 15 minutes or more. Four candles matter: a bullish candle (green, open = low, no lower wick) for buying, a bearish candle (red, open = high, not even a small upper wick) for selling, a doji (trend reversal: exit, or get ready for the other side) and a weak candle (big wicks on both sides: be ready to exit). A 50 EMA sets the side: buy only above it, sell only below it. The entry follows a doji with a bullish (bearish) candle as the second confirmation, at the next candle's open; the stop goes below the signal candle; the exit is the first doji of the opposite colour. Complete; the doji size, the EMA's source and the timeframe on stocks are assumptions.
+instruments: NIFTY and Bank Nifty futures; NSE stocks
+timeframes: 15m
+style: intraday; swing
+= J09-04 | Heikin Ashi doji then a no-wick candle on the EMA 50's side, in at the next open, stop past the candle, out on the opposite-colour doji (15-minute)
+R setup E 11:32 | A bullish candle: open equal to the low (no lower wick), look for buying. | "when open and low is same okay that is called a bullish candle so we need to search for buying opportunities"
+R setup E 12:20 | No lower wick on a bullish candle, no upper wick on a bearish one (open equal to the high: shorting). | "for bullish candle no week at the bottom for bearish candle no wick at the top"
+R exit E 12:35 | A doji in a rise signals a reversal: exit the trade. | "if you find a doji candle a candle like this you need to exit the trade"
+R entry E 13:05 | A doji says get ready; the bullish candle after it is the second confirmation. | "you found a doji correct that means you need to get ready for buying after this you got a bullish candle that's second confirmation"
+R entry E 13:15 | Enter when the next candle opens. | "so you will enter when the next candle opens at this level and you will exit at this level"
+R management E 13:55 | A weak candle (big wicks on both sides): be prepared to exit. | "here can you see a weak candle at this time you need to be prepared with exiting your position"
+R exit E 14:15 | The exit doji must be of the opposite colour. | "doji candle signal for exiting the trade and one more thing doji candle has to be opposite color"
+R filter E 15:30 | In an uptrend only buying, in a downtrend only selling. | "at this point of time we need to only look for buying opportunity"
+R indicator E 16:55 | A 50 EMA: candles above it mean a bullish market, below it bearish. | "when the candles is above the 50 minutes moving average that means the market is bullish"
+R no_trade E 17:45 | No buy while the 50 EMA is above the candles, even on a signal. | "here even if there was a trading opportunity i will not enter okay because 50 moving average is above the candles"
+R stop E 18:35 | Enter as the next candle opens, stop below the signal candle. | "i will enter when this next candle opens i will enter somewhere here when the scandal is moving stop loss below this"
+R exit E 18:45 | The target is the first opposite-colour reversal candle. | "what will be my target when i get a opposite color reversal candle"
+R entry E 19:18 | A green doji in a bullish market, then a bullish candle: the second confirmation. | "doji candle is green color that means market is bullish next candle is a bullish candle so this is my second confirmation"
+R exit E 19:45 | A red doji after green candles: exit. | "after this green candles a red color do j means it's time for you to exit the trade"
+R no_trade E 20:33 | No entry when the previous candle is not an opposite-colour doji and the EMA is above. | "i will not enter because previous candle is not a doji of the opposite color and 50 minutes moving average is above"
+R timeframe E 21:33 | The Bank Nifty futures example on 15 minutes. | "let's see how the strategy works in 15 minutes time frame"
+R entry E 21:55 | A short taken as the next candle opens, with a stop. | "i will take a position right when the next candle opens stop loss here"
+R filter E 22:55 | Even a small wick on top of a bearish candle: no trade. | "even a small wick on top of a bearish candle you should not enter the trade"
+R no_trade E 24:05 | A candle touching the 50 EMA and too big (a far stop) is skipped. | "i did not enter at this candle because it's touching 50 moving average this candle was too big"
+R market E 25:12 | It works on stocks too. | "it works even with stocks"
+R timeframe E 25:30 | At least 15 minutes is better; 5 minutes also gives trades. | "even on five minutes time frame you will get trading opportunity"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), every stock (the examples are NIFTY and Bank Nifty futures; the video says it works on stocks at 15 minutes or more); intraday, out at 15:10; the desk's sizing applies. | ""
+R indicator A - | Heikin Ashi candles of the 15-minute candles, continuous across sessions; EMA 50 of the Heikin Ashi close. A doji: a Heikin Ashi body at most 25% of its high-low range with wicks on both sides; green when the HA close is above the HA open, red when below. | ""
+R entry A - | Long: the previous candle (same session) is a green doji and this one a bullish HA candle (green, HA open at its low: no lower wick) whose HA low is above the EMA 50: buy at the next candle's open. Short: a red doji, then a bearish HA candle (red, HA open at its high: no upper wick at all) whose HA high is below the EMA 50: sell at the next open. Signal candles from the 09:30 one, ending by 14:45. | ""
+R stop A - | Stop 0.05% beyond the signal candle's HA low (HA high for a short). | ""
+R exit A - | Out at the next open after the first opposite-colour doji (red for a long, green for a short); no target; out at 15:10; at most 2 trades per stock a day, a second also after a doji exit. | ""
+T with_assumptions | the doji has no size (body at most 25% of the range assumed); the examples are index futures, the stock pool follows the video's remark that it works on stocks; the EMA is read on the Heikin Ashi close; skipping too-big candles and the weak-candle warning are discretionary and not coded; one example shorts in a downtrend without a doji first (the rules section's doji is required)
+V doji | R3 | 12:35 | no body size is given | an HA body at most 25% of its range, wicks on both sides
+V second confirmation | R4 | 13:05 | the rules want a doji before the signal candle (20:33); two examples enter without one directly before: the Bank Nifty short at 21:38 and the Bank Nifty long at 24:30 (several candles after the green doji, the first bullish candle skipped for touching the EMA) | the doji is required on the candle directly before, so such delayed entries are not traded
+C performance | 18:55 | more than 150-200 points on one NIFTY futures trade | one example | "entry over here exit over here how many points more than 150 200 points very good profit right"

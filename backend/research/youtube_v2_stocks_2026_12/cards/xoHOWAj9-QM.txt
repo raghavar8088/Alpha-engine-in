@@ -1,0 +1,7 @@
+video: xoHOWAj9-QM
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Panthulu's "8 rules" for intraday trading (Telugu; read from YouTube's English auto-dub track): select one or two scripts the day before, plan for gap up, gap down and flat opens, decide buying or selling, know the risk-reward and money management, do not fight the price, and enter only where heavy volume enters. The detailed plans are promised for later videos. These are general rules with no entry, stop or exit, so the card has no strategy.
+instruments: NIFTY; Bank Nifty; NSE stocks (Reliance)
+timeframes: not stated
+style: intraday

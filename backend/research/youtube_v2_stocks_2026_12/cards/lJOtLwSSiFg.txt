@@ -1,0 +1,13 @@
+video: lJOtLwSSiFg
+topic: india_index
+module: index-intraday
+summary: Kushal Varshney's gap-day option method: in the first 10 minutes, on the option's own 1-minute Heikin Ashi chart with Bollinger Bands, buy the call or put whose premium touches the lower band and turns green, entering above the green candle's high with its low as the stop; at most two attempts and no trade when the stop exceeds 20 points; the target is left open. It needs option premium charts and has no exit rule.
+instruments: NIFTY options
+timeframes: 1m
+style: intraday
+= J91-04 | Option premium at the lower Bollinger Band on 1-minute Heikin Ashi: buy above the green candle, stop at its low, two tries
+R timeframe E 10:21 | The 1-minute timeframe. | "taaim phrem kaun saa rahegaa sar? 1 minat kaa taaim phrem rahegaa"
+R entry E 12:14 | Lower band touched, a green candle: the entry after it. | "loar baind tach karake green signal. green ban gayaa usake baad entree"
+R target E 13:03 | No target is decided at that time. | "bat taaraget kyaa taaraget naa disaaid karen us taaim pe"
+R no_trade E 16:21 | No trade when the stop is over 20 points. | "agar kabhee 20 point se jyaadaa stop los hai to tred bhee naheen karanaa"
+T incomplete | no target or exit rule; it runs on option premium charts (not part of this stock / index list)

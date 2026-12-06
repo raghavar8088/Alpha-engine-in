@@ -1,0 +1,7 @@
+video: OwtB3385pUY
+topic: india_swing
+module: premium-strategies
+summary: Alice Blue explains support and resistance on daily charts: choose a large timeframe, mark where price bounced (support) and where it turned down (resistance) over about two years, draw the level with a small band around it, and watch for breakouts, breakdowns, volume at reversals and how long the zone took to form; the lines are subjective and can break. No entry trigger, stop or target is taught, so there is no strategy to code.
+instruments: NSE stocks
+timeframes: 1D
+style: swing

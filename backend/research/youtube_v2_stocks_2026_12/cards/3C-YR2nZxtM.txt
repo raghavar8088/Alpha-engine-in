@@ -1,0 +1,23 @@
+video: 3C-YR2nZxtM
+topic: india_stocks
+module: intraday-stocks
+summary: NK Stock Talk's "Triveni Sangam" intraday set-up with his Hilega Milega system (N.K Sir, Hindi, March 2021), read from a Whisper transcript made on this PC on 6 Dec 2026 (large-v3-turbo); several passages are garbled or repeated (08:21, 16:31, 26:25) and much of the video is talk about discipline and losses. Three lines on any intraday chart (5, 10, 15, 30 or 60 minutes): the VWAP, the 20 SMA (the Bollinger band's middle line) and a 9-period average of the highs. When all three come together at one place (the "sangam") price is set for a fast move: above all three take only buys, below all three only sells (a sell must also be below the VWAP); enter when a 5- or 10-minute candle closes above, or with an order above its high left in the system, and weigh his Hilega Milega indicator and the Bollinger band too. He books profit "somewhere" by feel and states no stop-loss, so the method is incomplete. He says it works for stocks, futures and options (calls above, puts below) in any market.
+instruments: NSE stocks; futures and options
+timeframes: 5m, 10m, 15m, 30m, 1h
+style: intraday
+= J38-01 | Triveni Sangam: the VWAP, the 20 SMA and the 9-period average of highs converging; a 5- or 10-minute close above (below) all three trades in that direction
+R setup E 04:19 | Price that breaks the 9-period high and runs makes a fast move. | "naain piriyed kee haaee ko agar brek karake chalataa ho to opraaij kaaphee phaast mument karataa hai"
+R indicator E 04:59 | Three lines: the VWAP and the 20 SMA, | "isamen hamaare paas veevaip honee chaahie 20 se men honee chaahie"
+R indicator E 05:08 | and a 9-period average of the highs. | "naain piriyed kee haaee bhee honee chaahie hamaaree evarej kee"
+R indicator E 08:51 | The 20 SMA is the Bollinger band's middle line; the third line is the VWAP. | "yah volinjar baind kaa mid laain hai aur ek veevep hamaaraa hai"
+R setup E 08:51 | The set-up: all three lines come together at one place intraday. | "jab bhee teenon laain intraade men ek jagah pe aa jaae"
+R setup E 09:51 | Only when all three are at one place is it a sangam. | "ek jagah pe honaa chaahie teeno tabhee sangam hogaa"
+R filter E 12:33 | Price below all three: only sells; above all three: only buys. | "agar praaij in teenon ke neeche chal rahaa hai to sirph"
+R filter E 19:33 | A sell below them must also be below the VWAP. | "isake neeche jab sel karenge to bhee vaaph ke neeche bhee honaa chaahie"
+R entry E 10:21 | Enter when a 5- or 10-minute candle closes above (the lines). | "ke upar ek candle close paans minit das minit kaa karen aapakaa kaam ho gayaa"
+R entry E 10:21 | Or place an order above its high and leave it in the system. | "yaa isake haaee ke upar ek lagaa kar sistam men chhor deejie"
+R filter E 13:23 | Weigh the Hilega Milega indicator and the Bollinger band as well. | "hilegaa milegaa kaa vetej lenaa hai in sab ko dekhanaa hai baind bagaaraa dekhanaa hai"
+R target E 10:51 | Do not wait for a fixed target: with a Rs 10 target the stock may turn from Rs 8. | "aapako taarget agar 10 rupe to aat rupe se stok gir jaaegaa"
+R exit E 11:38 | Book the profit somewhere and get out. | "aap kaheen n kaheen prophit buk karake nikalenge"
+T incomplete | no stop-loss is stated; the exit is "book the profit somewhere" by feel, with no target or exit rule; "all three at one place" is not measured, and what the entry candle must close above ("its high") is garbled in the transcript; the Hilega Milega and Bollinger band weighting is not defined here
+U Whisper transcript (large-v3-turbo, 6 Dec): passages at 08:21, 16:31 and 26:25 are repeated words, and some sentences are cut off.

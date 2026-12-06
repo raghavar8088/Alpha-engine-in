@@ -1,0 +1,17 @@
+video: ugk6T_9PCLc
+topic: india_stocks
+module: intraday-stocks
+summary: Strategic Stocks backtests Neeraj Joshi's viral stock strategy: on 5-minute candles with the VWAP and a 7-period EMA, the 9:15-9:20 candle is the alert candle when it is green, the VWAP passes through it and it is above the EMA (red, VWAP inside, under the EMA for shorts); enter on the break of its high (low), stop just beyond its other end, target 2R, exit at the end of the day. This is the 9:20 VWAP + EMA 7 first-candle breakout already on the desk (NJ-01).
+instruments: NSE stocks (HDFC, Kotak, Axis and others in the backtest)
+timeframes: 5m
+style: intraday
+= J77-03 | Neeraj Joshi's 9:20 candle: green, the VWAP inside it, above the EMA 7, its high broken, stop under its low, 2R
+R indicator E 01:48 | EMA set to 7, as Neeraj Joshi said. | "isakee seting hamane rakhee hai siks kee n soree sevan kee sevan"
+R setup E 02:14 | For buys the 9:20 candle must be green. | "920 pe baay rools kee baat karen to vo ek green kaindal milanee chaahie"
+R setup E 02:38 | The VWAP must lie between the candle's high and low. | "haaee oph kaindal end lo oph kaindal ke beech men aapakaa veep aanaa chaahie"
+R entry E 03:30 | Enter on the break of its high. | "isake haaee brek karane par ham entree lenge"
+R stop E 04:19 | Stop just under the alert candle's low. | "kaindal ke jast lo ke neeche jo hai aapakaa stop los rakhoongaa"
+R target E 04:30 | Reward twice the risk. | "hamaaraa rivord jo hai vo 2x points kaa hogaa"
+D NJ-01 | the 9:20 VWAP + EMA 7 first-candle breakout of Neeraj Joshi, already on the desk
+T duplicate | NJ-01
+C backtest | 08:34 | about 50% accuracy, small gain on HDFC | the tester's backtest | "aapakaa sirph % kaa gen hai edeeephasee men 50 par kee ekyooresee hai"

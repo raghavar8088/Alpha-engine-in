@@ -1,0 +1,20 @@
+video: 1ETU3KhFJ7E
+topic: india_stocks
+module: intraday-stocks
+summary: Tamil Stock Market's opening range breakout (Tamil, March 2025), shown on Manappuram Finance's 15-minute chart: any reasonably active stock; take the first 15-minute candle; if it is green and the next candle opens above its close, buy; if it is red and the next candle opens below its close, sell. The stop is that first candle (its other end) and the target is the first candle's length (half of it for a surer result, the full length for those taking more risk). He says 15 minutes works best (some use 5, 30 or 60) and to paper trade first. Coded on the 5-minute stock pool using the 09:15-09:30 candle.
+instruments: NSE stocks (Manappuram Finance)
+timeframes: 15m
+style: intraday
+= J50-01 | First 15-minute candle green (red), the next candle opening above (below) its close: buy (sell), stop at the candle's other end, target its length
+R market E 01:31 | Choose any stock after the 09:15 open. | "ஏதாவது ஒரு ஸ்டாக் வந்து நீங்க வந்து சூஸ் பண்ணிக்கலாம்"
+R timeframe E 02:17 | The 15-minute chart works out best. | "15 மினிட்ஸ் சார்ட் தான் வந்து மேக்ஸிமம் வந்து வொர்க் அவுட் ஆகுது"
+R entry E 03:14 | Buy only if the next candle opens above where the first (green) candle closed. | "அதுல இருந்து மேல ஓபன் ஆனா மட்டும்தான் அந்த ஸ்டாக்க நம்ம வந்து பை பண்ணனும்"
+R target E 04:38 | Take only this candle's (half or full) length as the target. | "இந்த கேண்டிலோட ஃபுல் இதை மட்டும் நீங்க எடுத்து டார்கெட் வச்சுக்கணும்"
+R stop E 05:24 | The stop is that same candle. | "இதோட ஸ்டாப் லாஸ் இதே கேண்டில் தாங்க இந்த இடம்தான் உங்களோட ஸ்டாப் லாஸ்"
+R target E 10:21 | Half the candle as the target gives a sure result; the full length takes more risk. | "இந்த கேண்டில்ஸ்ல பாதி டார்கெட் வச்சா வந்து ஒரு ரேஷியோ வந்து நமக்கு 100% ரேஷியோ கரெக்டா இருக்கும்"
+R entry E 11:29 | A red first candle followed by a lower open is sold. | "ரெட் கலர் கேண்டில் உருவாக்கி திருப்பி கீழ போச்சுன்னா இந்த இடத்துல செல் பண்ணிட்டு"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); the first 15-minute candle is the 09:15-09:30 window of its three 5-minute candles. | ""
+R entry A - | If that candle is green and the 09:30 candle opens above its close, buy; if red and the 09:30 candle opens below its close, sell. The order fills at the 09:35 open, the first fill after the 09:30 open is known on the desk's 5-minute rows. One trade per stock a day. | ""
+R stop A - | Stop at the first candle's low (high for shorts); target the first candle's full high-low length from its close; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | the entry comes five minutes after his (at 09:35, once the 09:30 open is known); the full length (of his half or full) and the stop at the candle's far end are our reading of "the stop is this candle"

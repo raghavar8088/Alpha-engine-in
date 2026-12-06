@@ -1,0 +1,11 @@
+video: hS_GbrVLZJ0
+topic: india_stocks
+module: intraday-stocks
+summary: Equity2Commodity explains buy-on-dips: in an uptrend (a rising trend line or higher lows), buy each dip on any timeframe and stop once the trend line or the higher-low pattern breaks. No entry trigger, stop or target is defined.
+instruments: NIFTY; Bank Nifty; NSE stocks
+timeframes: 5m, 15m, 1h, 1d
+style: intraday
+= J83-03 | Buy on dips while the uptrend line / higher lows hold
+R timeframe E 01:21 | Any timeframe on which a dip shows. | "jis bhee taaim phrem men hamen deep dikhe use"
+R setup E 04:21 | Until the trend line breaks, use buy on dips. | "jab tak is laain ko brek naheen karataa hai tab tak yahaan pe ham kyaa karenge baay on dips streets kaa istemaal karenge"
+T concept | a trend idea: no defined entry, stop or target

@@ -1,0 +1,34 @@
+video: JCXAFGJqvLU
+topic: india_index
+module: index-intraday
+summary: Lemonn (Darshan Rathod) teaches a long-only opening range breakout for indexes only (NIFTY, Sensex, Bank Nifty) on 30-, 45- or 65-minute candles; the example uses 45 minutes and a custom indicator that only marks the range. The first candle's high and low are marked; a candle closing above the high (a wick does not count) gives the entry at the next candle's open; lows are never shorted. The stop is 1% of NIFTY from the entry. The position is carried overnight until two consecutive red candles form, which closes it at the third candle's open; that rule applies only from the day after the entry, and after an exit no other trade is taken that day. Traded with NIFTY futures, a put credit spread (sell the 4th out-of-the-money put, buy 4 strikes lower) or a 2-strike out-of-the-money call. Complete; coded on index points with 45-minute candles.
+instruments: NIFTY, Bank Nifty, Sensex (futures; options)
+timeframes: 45m, 30m, 65m
+style: positional (multi-day)
+= J08-05 | Long-only 45-minute opening range breakout on the index: a close above the first candle's high, in at the next open, 1% stop, carried until two red candles
+R market E 01:30 | Indexes only: NIFTY, Sensex, Bank Nifty. | "is stretajee ko ham sirph aur sirph indeks men"
+R timeframe E 01:37 | The timeframe may be 30, 65 or 45 minutes. | "30 minats, 65 minats end 45 minats"
+R entry E 01:44 | Long only: only positive trades. | "sirph long onalee rahane vaalee hai. it meens ham sirph aur sirph pojitiv treds lenge"
+R no_trade E 02:14 | A break of the low is never shorted. | "ham lo brek karane pe short kaa tred naheen lene vaale hain"
+R timeframe E 02:58 | The example uses the 45-minute timeframe. | "yahaan pe hamane taaim phrem ej a 45 minats liyaa hai"
+R setup E 03:08 | When the first 45-minute candle closes, its high and low are marked. | "sabase pahale 45 minats kaa ye jaise hee kaindal kloj ho jaatee hai, isakaa haaee end lo maark kar detaa hai"
+R entry E 03:15 | No entry on the high breaking; a candle closing above the high is the alert. | "ham haaee brek karane par entree naheen karane vaale hain. haaee brek karate hee agar kaindal isake oopar kloj ho jaataa hai"
+R entry E 03:26 | When that candle closes, enter at the next candle's open. | "usake baad vo kaindal jaise hee kloj ho jaatee hai usake nekst kaindal kee opaning pe hamen entree lenee hai"
+R entry E 04:44 | A wick above the high does not count. | "veek ke besis ke oopar hamen entree naheen lenee hai. naa hee ham veek ko kanseedar karenge"
+R entry E 06:27 | The candle after the breakout close is entered at its open whatever its colour. | "thard kaindal ke opaning ke oopar chaahe thard kaindal negetiv ho, pojitiv ho koee phark naheen parataa"
+R stop E 03:58 | Stop: 1% of NIFTY's price from the entry. | "to 1% jitanaa bhee point hotaa hai utane point kaa aap apane sistam men stop los daal sakate ho"
+R exit E 04:07 | Without a stop the position is carried to the next day until the exit rule is met. | "aap apanee pojeeshan ko jo hai vo kairee phoravard karoge nekst de ke lie"
+R exit E 04:28 | Exit at the third candle's open after two consecutive red candles. | "agar do ksakyootiv red kaindal yaa negetiv kaindal ban jaatee hai to thard kaindal ke opaning ke oopar ham yahaan pe egjit kar denge"
+R exit E 05:17 | On the entry day two negative candles change nothing; the rule applies from the next day, the 1% stop on the day itself. | "us din chaahe do negetiv kaindal bhee ban jaae to us din ham kuchh bhee naheen karenge"
+R no_trade E 05:48 | After the exit no other trade that day. | "ab us din hamaaraa koee aur tred naheen hone vaalaa hai. hamen jaanaa hai seedhaa nekst de"
+R market E 06:44 | The rules are for NIFTY futures at the market price. | "ham karant maarket praais ke oopar jo bhee phyoochars niphtee kaa chal rahaa hai usake oopar entree le lenge"
+R market E 08:52 | Option selling: short the 4th out-of-the-money put and buy the put 4 strikes further. | "phor straaik praais aaut oph d manee kaa lets se put opshan short karanaa hai"
+R market E 09:35 | Option buying: the call 2 strikes out of the money. | "sinpalee too straaik praais aaut oph d manee"
+R market A - | Desk version: NIFTY and Bank Nifty index points (Sensex is not on the desk), long only, held overnight; the futures and option trades are replaced by index points; the desk's sizing applies. | ""
+R setup A - | 45-minute candles from 09:15 on full sessions; the 09:15-10:00 candle is the range. | ""
+R entry A - | When flat and no trade was entered or closed that session: the first 45-minute close above the 09:15-10:00 high, on a candle ending by 14:30 (no entry after 14:45), buys at the next candle's open; one entry a session. | ""
+R stop A - | Stop 1% below the breakout candle's close (about 1% under the entry, the next open), fixed. | ""
+R exit A - | Two consecutive red 45-minute candles (close below open), both in sessions after the entry's, exit at the next candle's open; no target and no time exit; no new entry in a session in which a trade was closed (when the second red candle is a session's last, the exit comes at the next session's open, and that session takes no new entry either). | ""
+T with_assumptions | the video also allows 30 and 65 minutes (45, its example, is coded); the stop is measured from the breakout close; Sensex is not on the desk; the custom indicator only marks the range and its rules are said
+C backtest | 07:05 | 78% return against a 13% drawdown since January | the channel's own backtest, 45 minutes | "78% sistam ne jo vo ritarn diyaa huaa hai. usake saamane aapakaa 13% kaa drodaaun hai"
+C backtest | 07:16 | 52% winning trades (62 of 118), profit factor 1.5 | the channel's own backtest | "52% aapake prophitebal treds hain. it meens 118 treds men se aapako 62 tred jo hai vo pojitiv gae hain"

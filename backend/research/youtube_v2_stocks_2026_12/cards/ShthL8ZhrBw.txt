@@ -1,0 +1,29 @@
+video: ShthL8ZhrBw
+topic: india_stocks
+module: intraday-stocks
+summary: VB Capital's second one-hour intraday strategy, long only, with seven conditions on the latest 1-hour candle: it closes above its open, above the previous 1-hour candle's high and above the high of the previous five 1-hour candles, at least 1% above the previous candle's close, with RSI (14) above 60, volume of at least 3 lakh and volume above its 10-period simple average. Entry at the next candle's open, stop a little below the signal candle's low, a fixed 1:2 target (or a trailing stop while the momentum lasts). Use it only when the market trends up (NIFTY, Bank Nifty and Sensex rising with green candles). The stock universe and the square-off time are not stated; the examples (Hindalco and others, 2.5-3.9% moves) are hand-picked. Coded on the NSE pool's 60-minute candles with a NIFTY filter.
+instruments: NSE stocks
+timeframes: 60m
+style: intraday
+= J07-02 | One-hour momentum candle: a green 60-minute close above the previous candle's high and the five-candle high, at least 1% above the previous close, RSI (14) above 60, volume at least 3 lakh and above its 10-candle average, NIFTY rising; buy the next open, stop under the low, 1:2 (long only)
+R timeframe E 01:25 | The one-hour timeframe. | "van ovar taaim phrem par hamen ek aisee kaindal dekhanee hai"
+R setup E 01:25 | Condition 1: the candle closes above its open. | "us kaindal kee jo klojing ho vah usakee opaning se oopar honee chaahie"
+R setup E 01:25 | Condition 2: it closes above the previous 1-hour candle's high. | "is letest kaindal kee jo klojing ho vah pichhalee van ovar kaindal ke haaee se oopar honaa chaahie"
+R setup E 02:07 | Condition 3: it closes above the high of the previous five 1-hour candles. | "is letest kaindal kee jo klojing ho vah pichhalee paanch van ovar kaindal ke haaee se oopar honaa chaahie"
+R setup E 02:48 | Condition 4 (the most important): the close is at least 1% above the previous candle's close. | "vah pichhalee kaindal ke klojing praais se kam se kam 1% oopar honaa chaahie"
+R indicator E 03:33 | Condition 5: RSI above 60 on the candle. | "us kaindal par aaraesaaaee 60 laain se oopar honaa chaahie"
+R filter E 04:13 | Condition 6: the candle's volume is at least 3 lakh. | "us kaindal par jo volyoom ho vah kam se kam 3 laakh se adhik honaa chaahie"
+R filter E 04:54 | Condition 7: the candle's volume is above its 10-period SMA. | "vah 10 esaemae peeriyad se oopar honaa chaahie"
+R indicator E 09:16 | RSI period 14; a simple 10-period moving average on the volume. | "mainne volyoom chaart par ek mooving evarej lagaayaa hai jisakaa peeriyad 10 hai"
+R entry E 06:17 | Entry at about the next candle's open, not on the signal candle. | "jo hamaaree entree hogee vo agalee kaindal ke opaning ke aasapaas hogee"
+R stop E 06:58 | The stop goes a little below the signal candle's low. | "vo is signal kaindal ke lo ke thoraa saa neeche hogaa"
+R target E 06:58 | A fixed target of 1:2. | "agar aap phiks taaraget pasand karate hain to isamen aapako 1:2 risk lekar chalanaa chaahie"
+R exit E 06:58 | Or a trailing stop while the stock keeps its momentum. | "aap treling stop los kaa bhee istemaal kar sakate hain"
+R filter E 10:02 | Use it only when the market trends: NIFTY, Bank Nifty and Sensex rising, with green candles. | "yaanee ki niphtee, baink, niphtee aur saseks lagaataar oopar kee taraph jaa rahaa ho"
+R market A - | Desk version: the NSE stock pool (NSE15) on 60-minute candles of the NSE grid (09:15, 10:15 ... 14:15, plus the 15-minute 15:15-15:30 candle, as on Kite and TradingView: that candle is the previous candle of each 09:15 candle and counts in the five-candle high, the RSI and the volume average), long only; the desk's sizing applies. | ""
+R entry A - | The first 60-minute candle of the session, from the 09:15 candle to the one starting at 13:15 (entry by 14:15), whose close is above its open, above the previous candle's high, above the highest high of the five candles before it and at least 1% above the previous candle's close, with RSI (14) of the 60-minute closes above 60, at least 300,000 shares traded in it and its volume above the simple average of the last 10 candles' volumes (itself included); and NIFTY at the candle's end above both its day's open and its previous close: buy at the next candle's open. | ""
+R stop A - | Stop 0.05% below the signal candle's low; fixed target 2R (the trailing alternative is not coded); one trade per stock a day; out at 15:10. | ""
+T with_assumptions | the stop's buffer, the stock universe and the square-off time are not stated; the market filter checks NIFTY only (above its day's open and its previous close at the candle's end): Bank Nifty is not checked, because the list-J context carries NIFTY minutes only, so the book can trade on days when NIFTY is up but Bank Nifty is not; Sensex moves with NIFTY; long only, as taught
+V a little below | R11 | 06:58 | 'thoraa saa neeche' has no size | 0.05% below the low
+V market trending | R14 | 10:02 | no measure of a trending market is given | NIFTY above its day's open and its previous close at the candle's end
+C performance | 07:53 | example trades moved 3.89%, 2.52% and 2.96% after entry | hand-picked examples, not results | "kareeb isamen 3.89% kaa bulish saaid kaa moov dikhaaee de rahaa hai"

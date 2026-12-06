@@ -1,0 +1,19 @@
+video: C_D52wI0Rwc
+topic: india_index
+module: index-intraday
+summary: Groww Tamil (Kirubakaran Rajendran) on Supertrend settings and its whipsaws. He prefers (10, 3) to the default (7, 3) because it gives the trend more room; whipsaws are handled by trading a basket (top five gap-up or gap-down stocks, or several asset classes) and by booking profit when price runs far from the line. His higher-probability intraday setup, on 5-minute Bank NIFTY: while the Supertrend stays green, a pin bar whose wick crosses below the line but closes back above it (no sell signal) is bought, with the stop at the pin bar's low and the exit at 1:2 (200 points for a 100-point stop) or at the day's end. Coded as the pin-bar setup on the index; the Supertrend length used in the example is not restated.
+instruments: Bank NIFTY; NSE stocks (Reliance)
+timeframes: 5m
+style: intraday
+= J52-02 | Pin bar dipping through the Supertrend (10, 3) line and closing back on the trend side: enter, stop at the pin bar's other end, 1:2 (5-minute index)
+R indicator E 04:20 | Moving the setting out to (10, 3) avoids the false signals. | "10,3 அப்படின்னு தள்ளி வச்சேன்னா இப்ப அந்த சிக்னல்ல்லாம் அவாய்ட் ஆயிடுச்சு"
+R timeframe E 10:21 | The same Supertrend on the 5-minute chart. | "அதே நான் 5 மினிட்ஸ் சார்ட் தான் பப்ளாட் பண்ணிருக்கேன்"
+R setup E 10:28 | When a pin bar touches the Supertrend line, crosses below it and goes back up, reversals are more likely. | "அந்த பின் பார் எக்ஸாக்ட்டா சூப்பர் ட்ரெண்ட் லைன டச் பண்ணிட்டு கீழ கிராஸ் பண்ணிட்டு மேல போகுதோ"
+R entry E 10:56 | The line did not turn to sell, it stays green: go long there. | "லைன் வந்து செல்லா மாறல கிரீன்ல தான் இருக்கு"
+R stop E 11:11 | The pin bar's low is the stop. | "அதோட லோ பிரைஸ் 45038 இதான் லோ பிரைஸ் நீங்க ஸ்டாப் லாஸ வச்சிருக்கலாம்"
+R exit E 11:14 | Hold to the day's end, | "நீங்க பை டே எண்ட் கூட நீங்க"
+R target E 11:23 | or close when 200 points come for the 100-point risk (1:2). | "ஒரு 200 பாயிண்ட்ஸ் எப்ப வருதோ அப்ப"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 5-minute candles from 09:15; Supertrend (10, 3) on them, continuous across sessions. | ""
+R entry A - | From 09:20 to 14:45: Supertrend up on the candle and on the one before; the candle's low below the previous candle's Supertrend line and its close above it; lower wick at least twice the body: buy at the next open (mirror for shorts with the Supertrend down and an upper-wick pin bar). One trade a day. | ""
+R stop A - | Stop at the pin bar's low (high); target 2R; out at 15:10. | ""
+T with_assumptions | the pin bar's proportions are ours; the example's own Supertrend settings are not restated (10, 3 from his preference); shorts mirror the long example

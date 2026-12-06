@@ -1,0 +1,16 @@
+video: ASYdKxZ9jIg
+topic: india_stocks
+module: intraday-stocks
+summary: Ravindra Rokade (Stock Niti) walks through the day's trades (BSE, Reliance Power, BDL, NBCC) to show why the stocks moved while NIFTY fell 80 points: exceptional volume on the 1-minute chart (about Rs 100 crore traded in a minute in BSE on an all-time-high day; Reliance Power crossing the 40-50 crore a minute of the previous two or three days), traded for 1:4, with the stop trailed to cost once 1:1 is reached. The entry points are only shown on the charts ('our entry was here'), no stop is stated and the volume threshold is not defined; the day's results are promotional claims. Not coded: incomplete.
+instruments: NSE stocks
+timeframes: 1m, 1d
+style: intraday
+= J15-02 | Exceptional 1-minute volume (traded value far above the previous days'), entry as shown, cost trail at 1:1, 1:4 target
+R setup E 01:07 | Stocks are shortlisted on exceptional volume. | "is chaart men aapako dikhaaee degaa eksepshanal volyoom"
+R setup E 01:52 | BSE: about Rs 100 crore of volume in one minute on the 1-minute chart. | "1 minat men 100 karor kee volyoom huee hai"
+R entry E 03:54 | Reliance Power: as soon as it crossed the same (volume) threshold today, they traded it. | "aur jaise hee aaj usee threshahold ko usane kros kiyaa"
+R management E 03:54 | BDL: at 1:1 the stop was trailed to cost (rate to rate). | "hamane ret too ret trel kiyaa"
+R target E 03:54,04:34 | A 1:4 (1:5) risk-reward move. | "agar mujhe 1:4 1:5 risk rivord lenaa hai"
+T incomplete | the entry trigger is only shown on the charts ('is jagah par'); no stop is stated; the volume threshold (how much above which average) is not defined
+C performance | 00:03 | three stocks hit 1:4 and one stopped at cost today | one day | "aaj teen stok men 1:4 aur ek stok men ret too ret stop los hit huaa hai"
+C performance | 03:54 | Reliance Power booked a 1:4 move | one day | "yahaan par hamane isako tred kiyaa aur yahaan se 1:4 kee moovament buk kee hai"

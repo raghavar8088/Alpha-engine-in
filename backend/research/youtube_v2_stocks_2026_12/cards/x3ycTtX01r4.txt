@@ -1,0 +1,15 @@
+video: x3ycTtX01r4
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Kannada's intraday stock selection: from the F&O watchlist take the top 10 gainers or top 10 losers, add the VWAP, and look for an inside candle followed by an engulfing candle in the trend's direction (above the VWAP for gainers, below for losers); enter on the break with the candle's other end as the stop and 1:2, finishing trades by 11:15. This is the Dhan "9:20 top movers: VWAP pullback, inside bar, engulfing break" method already on the desk (DH-02).
+instruments: NSE F&O stocks
+timeframes: 5m
+style: intraday
+= J87-01 | Top 10 gainers / losers: VWAP side, inside candle then an engulfing candle, its break, 1:2, by 11:15
+R market E 05:13 | Take the top 10 gainers or the top 10 losers. | "ಟಾಪ್ ಗೇನರ್ಸ್ 10 ಟಾಪ್ ಗೇನರ್ಸ್ ಅಥವಾ 10 ಟಾಪ್ ಲೂಸರ್ಸ್ನ ತಗೊಳೋದು"
+R setup E 10:09 | An inside candle alone is not enough: a confirmation is needed. | "ಇನ್ಸೈಡ್ ಕ್ಯಾಂಡಲ್ ಆದ್ರೆ ಅಷ್ಟೇ ತಗೊಳಲ್ಲ ನಾನು ಇನ್ನ ಒಂದು ಕನ್ಫರ್ಮೇಷನ್ ಬೇಕು"
+R entry E 10:16 | The confirmation is a following bullish engulfing pattern. | "ಫಾಲೋಡ್ ಬೈ ಬುಲ್ಲಿಷ್ ಎಂಗಲ್ಫಿಂಗ್ ಪ್ಯಾಟರ್ನ್"
+R session E 11:42 | Finish these trades by 11:15. | "11:15 ಒಳಗೆನೆ ನೀವು ಈ ಟ್ರೇಡ್ಗಳನ್ನ ಮುಗಿಸಬೇಕು"
+R target E 19:10 | Risk-reward 1:2. | "1:2 ಅಂತ ಹೇಳ್ತಿದೀನಿ"
+D DH-02 | Dhan's 9:20 top movers with the VWAP, an inside bar and an engulfing break, already on the desk; this is the Kannada version of the same method
+T duplicate | DH-02

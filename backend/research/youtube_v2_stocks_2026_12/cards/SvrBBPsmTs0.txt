@@ -1,0 +1,13 @@
+video: SvrBBPsmTs0
+topic: india_swing
+module: premium-strategies
+summary: Neeraj Joshi (Hindi) on finding, in two minutes, stocks whose price may rise or fall with investing.com's candlestick-pattern screener: keep only the 1-day timeframe, bullish patterns and three-star reliability (completed or emerging). The example is HDFC AMC's three outside up (a red candle engulfed by a green one, then a green close above it). A pattern does not always work, so check that volume is rising with it. No entry trigger, stop or target is given, so nothing is coded.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= J24-07 | Investing.com daily candlestick-pattern screener: bullish, three-star reliability (e.g. three outside up), confirmed by rising volume
+R setup E 02:28 | Select only the 1-day timeframe in the pattern screener. | "sirph van de kaa jo taaim phrem hai usako selekt keejie"
+R filter E 03:08 | Keep only bullish signals with three-star reliability. | "sirph three staar ko rahane deejie"
+R setup E 04:00 | The example pattern: three outside up, a bullish pattern. | "three aautasaaid ap paitarn jo ki ek bulish paitarn hotaa hai"
+R filter E 06:53 | Confirm the pattern with volume. | "aapako dekhanaa chaahie ki kyaa us stok men volyoom"
+T concept | a pattern screener: no entry trigger, stop or target is stated

@@ -1,0 +1,7 @@
+video: kipn2qOFMNE
+topic: india_stocks
+module: intraday-stocks
+summary: Trade Brains' beginner talk on how to start intraday trading in India: what intraday trading is, cash and derivatives segments, liquidity, discipline and rules decided in advance. General basics only: no strategy, entry, stop or target.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

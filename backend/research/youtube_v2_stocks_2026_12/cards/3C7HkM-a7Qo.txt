@@ -1,0 +1,14 @@
+video: 3C7HkM-a7Qo
+topic: india_index
+module: index-intraday
+summary: marketfeed Telugu's ADX intraday set-up (May 2026), shown on NIFTY with a January backtest: ADX measures strength, not direction; take a trade when ADX climbs slowly (16, 17, 18, 19) and crosses 20, with the direction from price action - the break of a consolidation, a breakdown of a low, or a retest of a zone - with the stop below the zone (or at 50% of a big candle), targets until ADX reaches 40-45, or 1:2 to 1:4, or a trailing stop. The direction and the levels are read from price action on the chart, so the method is not coded.
+instruments: NIFTY (options for execution)
+timeframes: 5m
+style: intraday
+= J48-03 | ADX rising slowly through 20 with a price-action breakout (breakdown) for the direction, stop below the zone, target while ADX runs to 40-45 or 1:2
+R indicator E 02:28 | ADX is only a strength index; it does not give the direction. | "స్ట్రెంత్ ఇండెక్స్ మాత్రమే డైరెక్షన్ చెప్పే ఇండికేటర్ కాదు"
+R entry E 12:30 | When ADX moves slowly up through 16-19 and crosses 20, take the trade. | "ఏడిఎక్స్ 16 17 18 19 స్లో గా పైకి వెళ్తూ 20 క్రాస్ అవుతుందంటే ట్రేడ్ తీసుకోండి"
+R entry E 09:38 | With price consolidating and ADX rising, wait for the breakdown of the low. | "ఆ బ్రేక్ డౌన్ ఎక్కడ? ఈ లో బ్రేక్ డౌన్ దగ్గర"
+R stop E 07:23 | Stop below the zone, or usually 50% of a big candle. | "యూజువల్లీ 50% స్టాప్ లాస్ పెట్టుకుంటాం"
+R target E 12:30 | Target while ADX goes to 40-45, or 1:2 to 1:4, or a trailing stop. | "ఏడిఎక్స్ 40 45 వరకు వెళ్ళేంత వరకు టార్గెట్ పెట్టుకోవచ్చు"
+T incomplete | the direction comes from price-action zones read on the chart (consolidation breaks, retests); the zone, the ADX length and which exit applies are not fixed

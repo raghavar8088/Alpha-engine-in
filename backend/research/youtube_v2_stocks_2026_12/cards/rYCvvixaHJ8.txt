@@ -1,0 +1,16 @@
+video: rYCvvixaHJ8
+topic: india_stocks
+module: intraday-stocks
+summary: Sunil Minglani (Bazaar Bites 34, Hindi, 2017) on selecting intraday stocks in three steps: read the market's overall direction; from the NSE top gainers and losers list of the previous day (Nifty, midcap and F&O names), keep only the stocks for which that day was the first day of the move (not stocks already rising for three to five days); next morning watch them for the first 30-45 minutes and buy a gainer only if it keeps trading above its average traded price (ATP), sell a loser only if it trades below it, favouring the list on the market's side. The stop is "some area on the previous day's chart that acts as support", sized by what you can afford, and 2-4% a day is a good result. The stop is a discretionary chart area and there is no exit rule, so the method is not coded.
+instruments: NSE stocks (Nifty 50, midcap and F&O names)
+timeframes: 1d, intraday
+style: intraday
+= J36-01 | Yesterday's first-day top gainers (losers), bought (sold) when they hold above (below) the ATP for the first 30-45 minutes
+R market E 05:52 | Take the NSE top gainers and top losers list. | "top genar top loojar kee jo list hotee hai enaesasee kee"
+R filter E 07:20 | Keep only the stocks for which the previous day was the start of the move. | "us stok ko uthaaie jisane kal apanee chaal kee shuruaat kee hai"
+R no_trade E 07:20 | A stock already rising for three, four or five days is of no use. | "jo chaar din se oopar jaa rahaa hai paanch din se oopar jaa rahaa hai teen din se vo aapake kaam kaa naheen hai"
+R entry E 08:47 | If it works above its ATP in the first 30-45 minutes, take it. | "agar vo eteepee ke oopar kaam kar rahaa hai pahale aadhe paune ghante men to vo stok aapake kaam kaa hai"
+R stop E 09:29 | The stop goes at an area of the previous day's chart that acts as its support. | "laast de kee koee naa koee eriyaa aisaa hogaa jo usakee saport ban rahee hogee vahaan par aapako lagaanaa hai"
+R target E 10:52 | A 2-4% profit with discipline is a good outcome. | "isamen aapako do chaar paa par kaa prophit agar aa jaataa hai"
+R filter E 13:00 | In a falling market favour the sell list, in a rising market the buy list. | "maarket kaa trend agar neeche hai to un stoks pe jyaadaa daav lagaaie jo aapake sel vaalee list men hai"
+T incomplete | the stop is a support area picked on the previous day's chart and no exit or target rule is given (2-4% is a hope, not a rule); "the first day of the move" is judged on the chart

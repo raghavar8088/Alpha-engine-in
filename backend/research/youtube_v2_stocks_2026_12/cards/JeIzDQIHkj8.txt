@@ -1,0 +1,29 @@
+video: JeIzDQIHkj8
+topic: india_index
+module: index-intraday
+summary: Breakout with Motilal Oswal (Shashank Gudpa) on his opening range breakout on 5-minute charts, shown on NIFTY 50 (he trades it with options). Watch the 9:15, 9:20, 9:25 and 9:30 candles without trading, mark their top and bottom; when a 5-minute candle closes beyond the range the day's bias is set and the position is taken that way. On NIFTY the stop is 25-30 points and the target 1:1.5 to 1:2 risk-reward (he books at 1.5 after a losing trade); if the other side of the range breaks, reverse - also after a target (7 May); after a stop he shorts again when a later candle closes below the range again (11 May, a 2:45 candle); on a very large first candle he gives half the candle (50 points) as the stop. It also works on stocks such as Reliance; range-bound days give no profit. Complete for NIFTY; the stock version's stop size is not given.
+instruments: NIFTY (index options); NSE stocks (Reliance)
+timeframes: 5m
+style: intraday
+= J60-03 | First four 5-minute candles' range, a 5-minute close beyond it, 30-point stop (half a very large first candle), 1:1.5; then a reverse on the opposite break, or after a stop the same side again (NIFTY)
+R timeframe E 02:27 | Done on 5-minute candles and charts. | "aur yah ham ekchualee 5 minat kaindal aur 5 minat chaarts men karenge"
+R setup E 03:38 | The four candles of 9:15, 9:20, 9:25 and 9:30 are watched, not traded. | "9:15 9:15 920 925 9:30 ke chaar kaindal jo hai vo ham dekhenge tred naheen karenge"
+R setup E 03:43 | Their top and bottom make the range. | "usake baad ham usakaa isakaa top aur botam renj ko haaeelaait karenge"
+R entry E 04:25 | The 9:35 candle broke the range and closed below it, | "935 kaa kaindal ne renj brek karake klojing diyaa hai neeche"
+R entry E 04:35 | so the day's bias is down and a short is taken. | "ham maanenge ki aaj baayas senteement hai vhich maait go daaun"
+R stop E 05:14 | He usually keeps a 25-30 point stop on NIFTY. | "to main 25 too 30 points kaa yoojualee stop los letaa hoon"
+R target E 06:28 | 30-point stop and a 1:1.5 target. | "mainne 30 point kaa daalaa yahaan stop los aur main 1:1.5 kaa renj pe loongaa"
+R target E 10:42 | Keep the risk-reward at 1.5 to 2. | "abhee risk rivord yoojalee 1.5 too too pe rakho"
+R management E 08:43 | When the other side breaks, reverse. | "yahaan pe jaise hee yah kaindal isane tor diyaa yahaan pe sem aap rivars karo"
+R market E 09:59 | It also works on stocks. | "yah cheej aapako stoks stoks men bhee"
+R management E 08:36 | 7 May: the short took its profit; when the market then broke the other side, reverse on the next candle. | "aapakaa tek prophit ho gayaa idhar"
+R entry E 06:06 | 11 May: after the first short was stopped, a later candle (the 2:45 one) closed below the range again, | "abhee yahaan pe dekho ye aayaa 245 kaa kaindal"
+R target E 06:37 | and he shorted again: the first trade lost 30 points, the next made 45. | "yahee din men mainne pahalaa 30 point kaa ghaataa kiyaa"
+R stop E 09:36 | On a day whose first candle was very large he would not keep 30 points but give half the candle, | "giv haaph d kaindal kyonki pahalaa kaindal kyaa thaa naa bahut baraa thaa"
+R stop E 09:42 | that is a 50-point stop there. | "to ye 50 points stop los rakhenge"
+R market A - | Desk version: NIFTY and BANKNIFTY index points (the option buying is not modelled), 5-minute candles from 09:15; the range is the high and low of 09:15-09:35. | ""
+R entry A - | From the 09:35 candle to the 14:45 candle (his re-entry comes on a 2:45 candle), the first 5-minute close beyond the range enters at the next open in its direction. | ""
+R stop A - | Stop 30 NIFTY points from the fill (the same share of price for BANKNIFTY: 30 / 26,000 of price), or half the first 15-minute candle's range (09:15-09:30) when that range is at least 100 NIFTY points (the same share); target 1.5R. How the first trade ended is read on the one-minute rows: after a target, a later fresh 5-minute close beyond the opposite side of the range (the candle before did not close beyond it) enters the other way; after a stop, a fresh close beyond either side does (the opposite side, or the same side again); same stop and target; at most two trades a day, one at a time; out at 15:10. | ""
+T with_assumptions | the stock version's stop is not given (the desk runs the NIFTY version); BANKNIFTY's stop scaled from NIFTY's 30 points; 1.5R chosen of his 1.5-2; 'very large first candle' has no size in the video (coded as at least 100 points); the same-side re-entry is taken only after a stop and only on a fresh close (both from his 11 May example); the one-minute walk that decides whether the first trade ended on its stop or its target prices it from the raw open, not the engine's slipped fill (1 NIFTY / 3 BANKNIFTY points), so a peak or dip inside that gap can rarely be labelled the wrong way; a reverse is not traded when the first trade's stop fills on the last minute of the very candle that closes beyond the other edge (the next candle is no longer a fresh close)
+V very large first candle | R14 | 09:36 | no size threshold is given; his example's half of the candle is 50 points | the first 15-minute candle's range at least 100 NIFTY points (the same share of price for BANKNIFTY): stop = half that range
+V 245 kaa kaindal | R12 | 06:06 | read as the 14:45 candle (the time is not said otherwise) | the last signal candle is the 14:45 candle (entry at 14:50)

@@ -1,0 +1,11 @@
+video: EoH_Xr9_HHo
+topic: india_swing
+module: premium-strategies
+summary: Chennai Trading Academy on a TradingView community indicator, "TraderLion's Enhanced Volume" (Tamil, December 2024): a green volume bar marks the highest relative volume with a 10-day breakout, a sign of institutional buying, used with a moving average to filter failures, for swing trading or investment (Adani Enterprises example). It describes an indicator's signal with no entry rule, stop or exit, so nothing is coded.
+instruments: NSE stocks (Adani Enterprises)
+timeframes: 1d
+style: swing
+= J44-02 | Enhanced-volume green bar (highest relative volume with a 10-day breakout) with a moving-average filter
+R indicator E 01:31 | The TradingView script TraderLion's Enhanced Volume. | "இந்த ட்ரேடர்ஸ் டிரேடர் லயன்ஸ் என்ஹான்ஸ்டு வால்யூம் அப்படின்ற ஒரு ஸ்ட்ராடஜி"
+R setup E 02:18 | A green bar: volume above the last 10 days' with a 10-day breakout. | "லாஸ்ட் ஒரு 10 டேஸ் ஓட வால்யூமை விட அதிகமான வால்யூம் இன்கிரீஸ் ஆகும் போகுது"
+T concept | an indicator signal for investing or swing trades, with no entry rule, stop or exit

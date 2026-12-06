@@ -1,0 +1,13 @@
+video: livC-A0EG84
+topic: india_stocks
+module: intraday-stocks
+summary: Sahi on the session volume profile (stocks and indices): the high-volume zone and the point of control (POC) of past sessions act as key levels (do not use the current session's profile, which is still forming); a "pro" version waits for price to come back to the VWAP where a historic POC also sits, then a strong candle's breakdown (breakout) is traded with the stop just beyond the VWAP and 1:1, then cost-to-cost and a trailing stop. Which past POCs count is not stated and the desk has no session volume profiles.
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 5m
+style: intraday
+= J90-01 | Price back at the VWAP on a historic POC: a strong candle's break, stop beyond the VWAP, 1:1 then trail
+R setup E 03:00 | Do not use the current session's volume profile. | "karant treding seshan ke seshan volyoom prophaail ko yooj karanaa avoid kariegaa"
+R setup E 06:22 | Two conditions: price back at the VWAP, and a POC there. | "pahalaa praais vaapas veevap ke paas aayaa hai aur doosaraa vahaan par peeosee hai"
+R entry E 07:11 | A strong bearish candle broke down: the entry. | "ek straang berish kaindal stik ke saath is chaart kaa brekadaaun aa gayaa"
+R stop E 07:24 | Stop a little above the VWAP, 1:1. | "apanaa stop los lagaate veevap ke thoraa oopar aur 1:1 ke risk rivord reshiyo men entree le lete hain"
+T incomplete | which historic POCs count is not stated, and session volume profiles (volume at price) are not in the desk's data

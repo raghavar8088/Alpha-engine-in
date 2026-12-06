@@ -1,0 +1,28 @@
+video: 9ffoDueQd5g
+topic: india_stocks
+module: intraday-stocks
+summary: A review of five stock-selection ideas from an intraday book, each with a Zerodha Streak scan typed on screen. Initial breakouts: stocks that clear the previous day's high and the day's R1 pivot (the low and S1 for sellers) in the first 5-10 minutes, before 09:25, tend to become the day's top gainers (losers). Gaps beyond the previous day's range tend to trend; a clear multi-day consolidation's break starts a trend; a first-15-minute range under 1% tends to continue; today's CPR, the narrowest of the last 15 days, marks a big-move day. The video gives no entry, stop or target for any of them (selection only, on poorly recognised Hindi captions), so all five are concepts.
+instruments: NSE stocks
+timeframes: 5m, 15m
+style: intraday
+= J04-09 | Initial breakout: a stock above the previous day's high and the day's R1 (below the low and S1) in the first 5-10 minutes
+R filter E 00:52 | Many of the day's top gainers and losers break out in the first 5-10 minutes, before 09:25. | "vah pahale 5 se 10 minat men hee yaani 09:25 se pahale hee us parisar men baree tejee se"
+R filter E 02:10 | Streak scan: in the first 5 minutes above the previous day's high and above the day's R1 (a 10-minute version changes three fields). | "jeens top ne apanee pahale 5 minat men pichhale dinon kee haaeet kyon oopar aur us din ke R1 ke oopar"
+R filter E 01:25 | Stocks breaking the previous day's low and the pivot's lower level (garbled) are likely top losers. | "aise stoks jo pichhale din kaa lo aur saath men tvit point kaa ras malaaee vil brek karate hain"
+T concept | stock selection only: no entry, stop or target is given
+= J04-10 | Gap beyond the previous day's range: a stock opening above the previous high (below the low) tends to trend
+R filter E 03:45 | Stocks opening straight above the previous day's high (or below its low) tend to trend. | "aise stoks jo seedhaa pichhale din ke haaee se oopar"
+R filter E 04:20 | Used alone it gives many false signals: combine it with other things. | "agar aap is kandeeshan ko akelaa yooj karenge to aapako shaayad bahut saare kords rikvested"
+T concept | a selection filter with no entry, stop or target
+= J04-11 | Multi-day range breakout: a clear consolidation of several days, traded on its clear break
+R filter E 05:58 | Stocks that have consolidated for the last few days start a trend when they break out. | "aise stoks jinakaa pichhale kuchh dinon se ek kansolideshan pesh kar rahe hain"
+R filter E 06:30 | Only when the range and its breakout are very clear; mark them the night before. | "aap sirph vahee par trend hai jahaan renj bahut kliyar hai aur usakaa brekaap bahut kliyar hai"
+T concept | the range is drawn by eye and no entry, stop or target is given
+= J04-12 | Opening range width: a first-15-minute range under 1% tends to continue
+R filter E 07:58 | A small range in the first few minutes gives a good chance that the stock keeps moving. | "agar us tok ki pahale kuchh minaton kee renj chhotee hai to achchhee probebilitee hai"
+R filter E 08:35 | Streak scan: the first 15 minutes' range under 1%. | "yaani pahale 15 minat men munh ek parasent se kam honee chaahie"
+T concept | a selection filter with no entry, stop or target
+= J04-13 | CPR width comparison: today's CPR the narrowest of the last 15 days marks a big-move day
+R filter E 10:16 | Where the CPR width is very small compared with the last few days, a big move tends to come. | "jahaan par bhee seepeeaar ved pichhale kuchh dinon ke kanpaireejan men bahut chhotee hai vahaan par achchhee khaasee hoon aatee hai"
+R filter E 11:03 | Streak scan: today's CPR width the smallest of the last 15 days (some compare with 4 or 5 days). | "yahaan par ham aaj ke seepeeaar ko pichhale 15 dinon se kapare kar rahe hain"
+T concept | a selection filter with no entry, stop or target

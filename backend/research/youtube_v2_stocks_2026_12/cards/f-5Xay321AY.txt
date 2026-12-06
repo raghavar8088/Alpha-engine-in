@@ -1,0 +1,34 @@
+video: f-5Xay321AY
+topic: india_swing
+module: premium-strategies
+summary: The Madras Trader (Rajan, 2020; English, read from a Whisper transcript of 6 Dec) teaches the triangle pattern, part 1 of two. Sellers short lower each time and buyers buy higher each time until one side wins, so he joins the rejections at the top and the supports at the bottom by hand and trades only after the breakout (or the breakdown for a short), sometimes on the pullback candles after it, with no indicators. The stop goes below the broken trend line or at another point shown on the chart (above the line for a short). He works from the weekly / daily chart down to a smaller pattern inside the big one and enters on the 15-minute chart. His examples (IRB, 'Walkforma', UltraTech Cement, Exide, Dabur, REC, a 2019 short in 'comments India', likely Cummins India, Ujjivan, M&M Financial) show the moves and reward-to-risk reached (1:7, 1:2.64), but every exit is 'somewhere around here' by his judgment: no target or exit rule is given, and the triangle is drawn by eye, so the method is not coded (J13-03 incomplete). It supplies the stop that the pointer's J13-02 lacked, not its target.
+instruments: NSE stocks
+timeframes: 1w, 1d, 15m
+style: swing; intraday
+= J13-03 | Hand-drawn triangle (lower highs from the rejections, higher lows from the supports): a trade after the breakout (breakdown for a short), stop beyond the broken trend line
+R setup E 00:39 | The pattern taught: the triangle. | "I am going to teach you one of the most important transaction patterns which is triangle patterns"
+R setup E 02:21,02:50 | Each time the sellers short lower and the buyers buy higher, more aggressively. | "The buyers are not waiting up to the point of 186"
+R setup E 04:01 | The lines join the rejections at the top and the supports at the bottom. | "I see the rejections at these areas"
+R no_trade E 03:29 | No trade until there is a breakout or a breakdown. | "it is very important that you do not take part of the trading unless there is a breakdown or a breakout"
+R entry E 06:33 | Long: enter after the breakout. | "And after the breakout, this is where you enter"
+R entry E 08:46 | Draw the resistance and the support and take the trade after the breakout. | "You are drawing the resistance, you are drawing the support and you are taking a trade after the breakout"
+R stop E 06:40,06:46 | The stop below the (broken) trend line or around another point on the chart; either is fine. | "And your stop loss could be below the print line or somewhere around this area"
+R stop E 19:00 | Again: the stop either at the one point or with the trend line. | "After the breakout, you go for the trade and stop loss could be either with this one or with this trend line"
+R entry E 13:08 | Short after the breakdown, the stop above the trend line (or the other trend line). | "This is where you enter. Short position. Your stop loss should be above the trend line or this trend line"
+R entry E 13:21 | The best short entry is during the pullback candles after the breakdown. | "The best entry would be during these pullback candles"
+R filter E 13:21 | No indicators: plain charts only. | "We are not making use of any indicators"
+R timeframe E 15:32 | Multi-timeframe: the weekly chart's resistance joined first. | "I am looking at the weekly time frame here and I am joining all the resistance"
+R setup E 17:45 | After a big pattern, a small pattern inside it; he enters on the small one's breakout. | "So after a huge pattern, there is a small pattern over here"
+R timeframe E 16:14 | The entry is read on the 15-minute chart. | "So let me just go to the 15 minutes time frame"
+R entry E 17:52 | M&M Financial: entered after the open. | "the entry of mine was today after the open I entered"
+R exit E 08:30 | UltraTech: exited 'somewhere around here' (no rule). | "And I exited over somewhere around here"
+R exit E 09:05 | Booked 'around this area' (no rule). | "I booked around this area"
+R management E 19:18 | Trade only when the opportunity arises. | "you can trade only when there is opportunity arises"
+C reward | 06:52 | IRB: one to seven reward to risk | one example | "This is one is to seven"
+C reward | 14:24 | the 'comments India' short (likely Cummins India): 1 to 2.64 | one example | "The risk reward ratio is 1 to 2.64"
+C move | 04:29 | IRB: almost 50% in 14 days after the breakout | one example | "it has given us more than 43% to be exact almost 50% in a span of 14 days"
+C income | 18:28 | 15-18 triangle trades in 2019, about Rs 6-7 lakh | 2019 | "have traded at least 15 to 18 patterns and made around 6 to 7 lakhs"
+T incomplete | no target or exit rule: the examples show the reward-to-risk reached (1:7, 1:2.64) and exits 'somewhere around here' by his judgment; the triangle is drawn by hand from the rejections and supports (how many touches, over what span, wicks or bodies, and what counts as the breakout are not defined); the stop has two options, the second only pointed at on the chart; the holding period (days to weeks) and the timeframe of the trade (weekly to 15 minutes) are not fixed
+V breakout | entry | 06:33 | how far past the line and on which candle the breakout counts is not said | not coded
+V stop | stop | 06:40 | 'below the trend line or somewhere around this area' | not coded
+U the transcript has 'print line' (06:40) and 'topless' (06:46) for 'trend line' and 'stop-loss'; the channel patterns are left to the next video (19:42; KBLx7dFirJ4, J13-04)

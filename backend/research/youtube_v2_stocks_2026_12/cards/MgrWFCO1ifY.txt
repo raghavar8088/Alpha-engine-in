@@ -1,0 +1,19 @@
+video: MgrWFCO1ifY
+topic: india_swing
+module: premium-strategies
+summary: A 55-minute Samco episode in which a guest builds a Chartink dashboard for a positional momentum 'bull channel' strategy. Sectors are ranked by the daily, weekly and monthly RSI of the sector indices; stocks come from a fundamentally screened watch list, with a monthly RSI above 60 (the primary uptrend), sorted by weekly RSI; the entry is a daily cross above the upper band of a 20-period moving-average channel (the 20 SMA of highs; closes and lows give the middle and lower bands), with a stop about 7-8% below in the examples; the exit is a cross below the lower band, trailing (no profit target); sizing is 20 equal slots with at most 5% of capital lost on one stop. It needs monthly RSI (over a year of monthly bars; the desk keeps 56 sessions), sector-index bars and a fundamental watch list: blocked.
+instruments: NSE stocks; NSE sector indices
+timeframes: 1d, 1w, 1M
+style: positional
+= J05-03 | Bull channel momentum: monthly RSI above 60 in the strongest sectors, a daily cross above the 20-SMA-of-highs band, out on a cross below the 20-SMA-of-lows band (positional, long)
+R filter E 14:08 | First find the sectors in order of strength (sector RSI on daily, weekly and monthly bars). | "ham sirph sektars dhoondhane vaale hain jo kis ordar men strenth men hai"
+R filter E 19:58 | The watch list is fundamentally good stocks. | "sabase pahale meraa nishaanaa kahaan honaa chaahie phandaamentalee achchhe stoks ke oopar"
+R filter E 20:45 | Only stocks with a monthly RSI above 60 (the primary uptrend). | "aaee vil vark onalee on do stoks r manthalee aaraes aaee gretar den 60"
+R filter E 21:05 | Sort them by weekly RSI (the intermediate trend). | "veekalee aar esaaaee par stok sort karoongaa"
+R indicator E 23:35 | The channel: a 20 moving average of closes (neutral zone), of highs (upper band) and of lows (lower band). | "mooving evarej 20 meraa appar baind jo banaa hai vah haaee praais par banaa huaa hai"
+R entry E 24:10 | A cross above the upper band during the day is the entry. | "agar main apar baind ko kros karataa hoon dyooring dait de it ij a gud chaans too mek en entree"
+R stop E 25:45 | In the example the stop sits about 7-8% below the entry (William O'Neil's approach); its level is not defined. | "stop los 673 hai so dis i araaund 7 too 8 par kaa stop los hai meraa"
+R exit E 43:35 | The exit scan copies the entry scan with 'crossed above' changed to 'crossed below' and high to low. | "sirph philtar men jaak ke ye jo kros abab hai kros bilo aur phir haaee ko lo kar denaa"
+R management E 29:55 | Trend following, not swing: no profit booking, the position is trailed. | "ham trend pholoing karane vaale hain ham sving naheen karane vaale hain"
+R sizing E 38:55 | A stop on any stock should cost at most 5% of capital; split the capital into 20 slots. | "yaanee kisee bhee stok men agar aapakaa stop los hit ho to kaipital kaa aapakaa 5 par se jyaadaa naheen honaa chaahie"
+T blocked | the stock filter is a monthly RSI above 60 (over a year of monthly bars; the desk keeps 56 sessions), the sectors are ranked by sector-index RSI (no sector bars) and the list is a fundamental watch list; the stop's level is shown only by example

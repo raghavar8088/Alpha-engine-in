@@ -1,0 +1,16 @@
+video: oLHhMfwIGHw
+topic: india_stocks
+module: intraday-stocks
+summary: PaisaToBanega (Hindi channel) on the first 30-minute candle. The speech is Hindi and English and the only captions are an English auto-caption, so the Hindi parts are garbled; the English parts are readable. The 9:15-9:45 candle's high and low are the day's resistance and support: wait until 9:45, then buy above the candle (sell below it), only in the direction of the stock's immediate trend (never both sides), in highly liquid stocks, with no new trades after 1:30 PM. He claims a 70-75% success ratio and asks viewers to keep an Excel log per stock. The stop-loss is mentioned only in garbled Hindi and he says he will not spend time on the exits, so the method is incomplete.
+instruments: NSE stocks (TCS in the example)
+timeframes: 30m
+style: intraday
+= J57-01 | First 30-minute candle (9:15-9:45): buy above its high or sell below its low with the immediate trend, no entries after 1:30
+R setup E 01:58 | The first 30-minute candle's high and low are the support and resistance traded for the whole day. | "I'll take the supported resistance of the dis candles and then I will tray for the entire day"
+R session E 02:33 | Wait until 9:45 for the first 30-minute candle to complete. | "I wait until 9:45 to have the another 30 minutes of candle"
+R entry E 05:52 | Buy above the 9:15-9:45 candle and sell below it (garbled caption of 'buy above this and sell below'). | "this is 915 in this is 945 soils bio this and sell below"
+R filter E 03:08 | Choose highly liquid stocks and trade with the stock's momentum. | "I'll choose the high liquid stock and make sure the stock isn't not in the side of your momentum"
+R no_trade E 04:48 | No new trades after 1:30 PM. | "we have decided that we are not taking new Brits after one of 130"
+R exit E 12:55 | He does not show the exits in this video. | "much time in buying showing the exit things"
+T incomplete | the stop-loss is spoken only in garbled Hindi and the exit / target is not shown; how the immediate trend is judged is not said
+C success ratio | 07:58 | more than 70% (75% with known stocks) | - | "sharing the strategy where your success ratio is more than 70%"

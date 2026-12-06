@@ -1,0 +1,25 @@
+video: c-101iILTcM
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Pro's 'A Smarter Way to Filter Intraday Stocks' (#434, English, 24 June 2019), read from a Whisper transcript (6 Dec, small model); only its first nine minutes have sound, because the audio track is digital silence from 09:02 to the end (24:10), where Whisper wrote only [BLANK_AUDIO] (an ffmpeg loudness check reads every sample after 09:02 as zero, so no Whisper re-run of this audio can recover the rest). The first four and a half minutes promote the webinar course and review her published calls (Cadila Health, Ajanta Pharma, PVR). The lesson picks intraday stocks a day in advance from the candlestick pattern alone, with no indicator: a daily doji (a long wick and a very small body), and on that day's 15-minute chart a little gap-up open rejected at the top, a second candle that could not cross the first, a solid marubozu selling candle, lower highs and lower lows and a close below the open, so 'the stock is under pressure' (the example stock's name is garbled). The sound stops just as she turns back to the daily chart to say 'what do you have to do', so no entry, stop-loss or target is in the audio and the method is not coded (J25-03 incomplete).
+instruments: NSE stocks
+timeframes: 1d, 15m
+style: intraday
+= J25-03 | A daily doji whose 15-minute candles show a rejected gap-up, lower highs and lower lows and a close below the open: a stock 'under pressure' picked the day before (the trade rules are not in the audio)
+R setup E 04:52 | Intraday stocks are selected a day in advance. | "then you have to select a day in advance"
+R indicator E 05:47 | No indicator: only the candlestick pattern. | "You don't need any indicator. You simply need to look at the candlestick pattern."
+R market E 06:06 | Any stock: the name does not matter, only the pattern it forms. | "What matters is the kind of pattern that it is forming."
+R setup E 05:55 | On the daily chart, look for a doji that has formed. | "concentrate on doji, a doji that has been formed"
+R setup E 06:18 | The example's doji: a long wick ('week' in the transcript) and a very small body, so a potential stock. | "The week was longer. The body was very small. So this was a potential stock."
+R timeframe E 06:33 | Then read that day's 15-minute candles. | "Let me convert this into 15 minutes."
+R setup E 07:23 | That day the stock opened a little gap up, tried to go up and came down with a big rejection. | "On 21st, the stock opened little gap up, tried to go up, came down with a big rejection."
+R setup E 07:31 | The long upper wick shows sellers sitting at the top. | "This week, long week tells you there are sellers sitting at the top"
+R setup E 08:12 | The first 15-minute candle had a price rejection and the second could not cross it. | "The first 15 minute candle only had a price rejection. Second candle could not cross it."
+R setup E 08:21 | The third candle was a solid marubozu selling candle. | "Third candle was a solid Maru Buzu selling candle."
+R setup E 08:33 | Every swing made a lower high and a lower low. | "it made every time lower low, lower highs, what does that signify?"
+R setup E 07:53 | The day closed below its open. | "It's closed wherever it closed that was below its opening"
+R setup E 08:40 | Lower highs mean the stock is under pressure. | "If it is making a lower high, it simply means the stock is under pressure."
+T incomplete | no entry, stop-loss or target: the sound stops at 09:02, just after she asks what to do and turns back to the daily chart, and the rest of the track (to 24:10) is digital silence; the trade's direction (a sell on the stock 'under pressure') is implied, not stated; how long a wick and how small a body make the doji is shown only on the chart
+U At 08:48 she asks 'So what do you have to do?' and turns back to the one-day chart; nothing after 09:02 can be heard.
+U At 03:21 her published calls are to be watched 'for the breakout'; that is said of her research calls, not as this method's entry rule.
+C performance | 04:06 | PVR, a call posted on 22 June, dropped about 35 points in the morning | claimed, not verified | "In the morning only it has given a drop of about 35 points."

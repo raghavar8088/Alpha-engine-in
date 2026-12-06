@@ -1,0 +1,25 @@
+video: _AGCGljZq4M
+topic: india_stocks
+module: intraday-stocks
+summary: A Learn2Trade recap on finding momentum stocks by tape (ticker) reading. A third-party ticker flags events such as a stock at its day's high or day's low and big-quantity trades (big in value terms), coloured green for buying and red for selling; the intraday trader picks the stocks where big buyers (sellers) show up, opens the 15-minute chart, and buys near a support / demand zone with the stop just below it and the target at the supply zone above, at least 1:2, squaring off whatever is left by the close. A contrarian buy of a stock at its day's low that reaches a support is mentioned as an idea. The swing (end-of-day) part promised at the start is not in this video. Nothing is coded: the selection needs tick data (big-quantity trades and their side), and the zones are drawn by eye.
+instruments: NSE stocks
+timeframes: 15m
+style: intraday
+= J16-01 | Tape-read momentum: big-quantity buying in the ticker, then buy near the 15-minute support with the stop just below it, target the supply zone, at least 1:2
+R setup E 07:20 | The ticker flags stocks trading near their day's low (selling pressure) and near their day's high (buying momentum). | "aur green hai matalab yah din kaa haaee ke paas tred kar rahe hain"
+R setup E 08:48 | Trade long the stocks where buying is going on and short those where selling is going on. | "aur jisamen baaing chal rahee hai, usamen leke kaam karanaa hai"
+R setup E 09:31 | The key event is big-quantity trades, judged in value terms (100 shares of Reliance is big, of a Rs 12 stock it is not). | "to vailyoo tarms men agar bare-bare volyoom kaa kaam ho rahaa hai"
+R setup E 10:54 | A big trade printed red means someone is selling, green means someone is buying. | "laal matalab koee bech rahaa hai. green matalab koee le rahaa hai"
+R setup E 10:14 | This cannot be done in TradingView: momentum is identified only by watching the ticker. | "naheen jo momentam aaidentiphaaee karanaa vo takar dekh ke hee karanaa hotaa hai"
+R timeframe E 11:36 | For intraday, the 15-minute chart (5 minutes is too short). | "intraade treding karanaa hai to 15 minat kaa chaart"
+R entry E 13:01 | Big buyers are in, so look for a support / demand zone near price and buy there. | "khareed rahe hain log. to aap bhee khareedane kaa man banaaoge"
+R stop E 13:43 | Buy at 626 near the 625 support with the stop just below it at 624. | "agar aaj main isako 626 men letaa hoon aur stop los main yahaan lagaa detaa hoon jast isake neeche 624"
+R target E 14:12 | Take profit before the supply zone above, where sellers are. | "kyonki mere ko pataa hai yahaan par oopar men saplaaee"
+R target E 14:27 | Ask for at least 2 to 1: small risks and small rewards intraday. | "van kaa dimaand to intraade ke andar men chhote-chhote lagane ko hone chaahie"
+R exit E 15:09 | Square off whatever position is left at the end of the day, profit or loss. | "jo bhee aapakaa pojeeshan rah gayaa aap usako skvaayar ap kar do"
+T blocked | the stock selection reads the tape: big-quantity trades and whether they were bought or sold (tick data the desk does not have); the support / demand and supply zones are drawn by eye on the 15-minute chart with no rule
+U the square-off time is captioned 'savaa5 baje' (probably quarter past three); not used since the method is not coded
+= J16-02 | Contrarian buy of a stock at its day's low when it reaches a support (an idea)
+R setup E 15:56 | A stock trading at its day's low would be played short. | "yah dekhie din kaa lo men chal rahaa hai. to is stok ko bhee mere ko bech ke khelanaa hai"
+R entry E 16:23 | But it is near a support and may turn, so a contrarian buy there has a favourable risk-reward. | "ham ham yahaan kontren ple karane men risk rivaard reshiyo bahut phevarebal hotaa hai"
+T concept | no entry trigger, stop or target is given for the contrarian play; the support is drawn by eye

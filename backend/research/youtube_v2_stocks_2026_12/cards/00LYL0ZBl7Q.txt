@@ -1,0 +1,7 @@
+video: 00LYL0ZBl7Q
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Telugu: how to find stocks for intraday trading (the owner's pointer). The only caption track is an English auto-caption of Telugu speech with 72 words: unreadable, so no rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

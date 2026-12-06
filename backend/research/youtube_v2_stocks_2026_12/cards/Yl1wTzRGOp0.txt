@@ -1,0 +1,9 @@
+video: Yl1wTzRGOp0
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Pro's promotion of its paid 'Pro Intraday' course (English, the owner's pointer). The presenter walks through the day's calls (ICICI Prudential, ITC, Asian Paints, Astral Poly and others) and says a simple charting scanner filters the stocks that move in one direction early in the morning, but the scanner's conditions and the entry, stop-loss and profit-booking rules are kept for the course. No rule is disclosed, so there is no strategy to code; the accuracy and profit claims are promotional.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday
+C performance | 05:01 | the course's trades do not hit their stop-loss | claimed, not verified | "trades where the stop loss is not hit"
+C performance | 05:42 | Astral Poly bought at 965 gave a 100-point move | claimed, not verified | "it has given full hundred points move right after we have given this buy"

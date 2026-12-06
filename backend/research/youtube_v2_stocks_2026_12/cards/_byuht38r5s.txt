@@ -1,0 +1,20 @@
+video: _byuht38r5s
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan's free 'Intraday Rockers' ScanX screener (Hindi), run around 9:20: on the daily chart the close above the 20 EMA, above the Supertrend (7, 3) and RSI (14) between 55 and 70; on the current chart today's volume above twice the 10-day average, the MACD histogram above zero (default settings) and the day's change above 0.5%. He buys such stocks around 9:20, books about two thirds of the position at 0.6-0.7% and trails the rest (the trail is only shown on his charts). No stop-loss is stated, so the method is not coded.
+instruments: NSE stocks
+timeframes: 1D
+style: intraday
+= J03-04 | 'Intraday Rockers' screener at 9:20 (daily close above EMA 20 and Supertrend (7, 3), RSI 55-70, volume over 2x the 10-day average, MACD histogram above 0, up 0.5% or more), bought, two thirds booked at 0.6-0.7%
+R entry E 02:14 | Buy such stocks around 9:20. | "to main aaj isako baay karoongaa 9:20 ke aasapaas"
+R filter E 02:49 | The close above the 20-period EMA. | "klojing praais shud bee gretar dain eeemae 20"
+R filter E 03:29 | The close above the Supertrend with its default parameters 7, 3. | "baay dipholt pairaameetar 7 3 hai. mujhe yahee pairaameetar chaahie"
+R filter E 04:12 | The 14-period RSI between 55 and 70. | "14 peeriyad aaraesaaaee kee vailyoo shud bee bitaveen 55 too 70"
+R filter E 04:53 | Today's volume more than twice the average volume of the last 10 days. | "it shud bee mor den pichhale 10 din kaa volyoom kaa jo evarej thaa, usase dabal"
+R filter E 06:21 | The MACD histogram (default settings) in the bullish zone, above zero. | "yahaan par ek aur kandeeshan mujhe aid karanee hai ki meraa jo emaeseedee hai vo bulish"
+R filter E 07:01 | Today's change at least 0.5%. | "meraa jo aaj kaa chenj hai vo kam se kam 0.5% se oopar honaa chaahie"
+R timeframe E 07:43 | The first three conditions are on the daily chart, the other ones on the current chart. | "lekin baakee do-teen pairaameetars jo hai vo abhee ke chaart pe mujhe sho ho rahe hain"
+R exit E 08:23 | Book profit at about 0.6-0.7% and trail the rest. | "to main sirph intraade men 0.6, 0.7% ke aasapaas kaa prophit buk karataa hoon aur baakee ko main trel kar detaa hoon"
+R exit E 08:23 | The partial booking is about 60-70% of the position (about two thirds). | "eproksimametalee 60 se 65% ke aasapaas matalab motaa-motaa 2/3 pojeeshan"
+T incomplete | no stop-loss is stated; the trail of the remaining third is only shown on his charts; the entry is only 'around 9:20'
+C performance | 00:49 | the stock his 9:20 screen found rose about 4.5% that morning | one day | "abhee tak eprokseemetalee ye stok 4.5% oopar jaa chukaa hai"

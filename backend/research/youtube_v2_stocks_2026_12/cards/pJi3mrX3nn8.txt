@@ -1,0 +1,27 @@
+video: pJi3mrX3nn8
+topic: india_index
+module: index-intraday
+summary: Sahi's "morning momentum" scalping (Scalping 101 ep 10) on NIFTY 1-minute candles: wait out the first five minutes; at 9:20 draw the 9:15-9:20 high and low, measure the range between them and draw one more line a range above the high and one a range below the low. Trade the four lines all day: buy calls when price breaks above a line (a close beyond it), buy puts when it closes below one, and also trade reversals off the lines; he uses a 1:1 plan of 20 NIFTY points stop and 20 points target (Bank Nifty 30 or 40 points). Many trades a day, all inside the range: he recommends no trades beyond the outer lines.
+instruments: NIFTY options (index)
+timeframes: 1m
+style: intraday
+= J90-02 | 9:15-9:20 range and one range beyond each side: 1-minute closes through the lines (and rejections off them) inside the outer lines, 20-point (Bank Nifty 35) stop and target
+R timeframe E 01:35 | Straight on 1-minute candles. | "seedhaa 1 minat kaa kaindalastik paitarn lagaaenge"
+R no_trade E 01:46 | In the first 5 minutes, only wait. | "pahale 5 minat ham sirph intajaar karenge"
+R setup E 02:23 | At 9:20 draw a horizontal line at the top made up to 9:20 (and one at the bottom). | "aapako horijontal laain lenaa hai aur is horijontal laain ko is 920 tak jitanaa bhee top banaa huaa hai us top par kheench denaa hai"
+R setup E 02:50 | The range: the top line minus the bottom line. | "920 kee laain men top laain maainas botam laain kar deejie"
+R setup E 03:33 | Add the range to the high for the upper line (and subtract it from the low for the lower one). | "jo jo haaee banaa huaa hai us haaee men is dipharens ko aid kar diyaa"
+R entry E 04:27 | Whenever the market breaks above the lines, buy (below them, sell). | "jab-jab brekaaaut laains ke oopar jaaegaa baajaar tab-tab ham khareedaaree karenge"
+R target E 05:12 | A 1:1 plan: 20 points stop and 20 points target on NIFTY. | "hamane 1:1 kaa reshiyo rakhaa aur 20 points stop los aur 20 points taaraget ke lie ham niphtee men tred kar rahe hain"
+R entry E 06:21 | Price touches the bottom line and closes back above it: buy again. | "baajaar botam aakar ke is laain ko tach karataa hai. yahaan se phir vaapas oopar kloj hotaa hai. phir se khareedaaree"
+R entry E 08:32 | Trade the breakouts and the reversals. | "brekaaaut pe bhee tred karanaa hai aur rivarsal pe bhee tred karanaa hai"
+R no_trade E 00:49 | Build a range: no trades beyond it, trade inside it. | "us renj ke biyond tred naheen karenge"
+R no_trade E 07:45 | Beyond the boundary (above the top line, below the bottom one): better to avoid. | "mere hisaab se avoid karen to jyaadaa behatar aapako treds milenge"
+R target E 09:18 | Bank Nifty: 30 or 40 points each way (NIFTY 20 or 10). | "baink niphtee men ho sakataa hai aap 30-30 points ke lie yaa 4-40 points ke lie tred kar rahe hain"
+R management E 07:14 | Keep trading the lines all day: multiple trades a day. | "hamako kanteenyooasalee ye tred karate chale hue chale chale jaanaa hai"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 1-minute rows. | ""
+R setup A - | Lines: H and L of 09:15-09:20 (the first five 1-minute candles), H + (H - L) and L - (H - L). | ""
+R entry A - | 09:20 to 14:45: a 1-minute close above a line with the previous close at or below it buys at the next open; a close below a line with the previous close at or above it sells; a candle whose low reaches a line from above and closes back above it buys (the mirror sells). No long whose signal close is above the top line (H + range) and no short whose close is below the bottom line (L - range). No daily cap; one trade at a time. | ""
+R stop A - | NIFTY: stop 20 points from the fill, target 20 points (1:1); BANKNIFTY: 35 points each way; out at 15:10. | ""
+T with_assumptions | the exact reversal test is not stated; Bank Nifty's "30 or 40 points" is coded as 35; NIFTY uses the 20 points of the worked example (the video also allows 10)
+V 30 or 40 points | R12 | 09:18 | two numbers | 35 Bank Nifty points stop and target

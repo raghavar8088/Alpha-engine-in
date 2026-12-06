@@ -1,0 +1,7 @@
+video: wgXell9NkIM
+topic: india_stocks
+module: intraday-stocks
+summary: Share Market In Kannada: price-volume analysis with VWAP and MACD for intraday. The only caption track is an English/Hindi auto-caption of Kannada speech with 77 words: unreadable. No rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

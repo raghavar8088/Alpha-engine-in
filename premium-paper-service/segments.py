@@ -203,6 +203,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "YCI2", None):
         return datetime.fromtimestamp(YCI2_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YC6", None):
+        if acct.id in getattr(C, "YC6B_IDS", ()):              # batch 2 (list J) has its own start
+            import settings as _ST
+            return datetime.fromtimestamp(_ST.YC6B_START_T, timezone.utc)
         return datetime.fromtimestamp(YC6_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YG50", None):
         return datetime.fromtimestamp(YG50_START_T, timezone.utc)

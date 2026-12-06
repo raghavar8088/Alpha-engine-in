@@ -1,0 +1,28 @@
+video: HPC3M0jYwX4
+topic: india_index
+module: index-intraday
+summary: Ujjal Kumar Jha (Spider Software) gives an index option-buying setup for the first hour. At 9:15-9:20 the day's side is read from the market breadth (advances against declines; a gap of 200-300 stocks or more decides the side, and sector reports help). Then any 5-minute candle from 9:15 to about 10:00 in that direction (green on a positive day) whose range is 50-100 Bank Nifty points or 25-40 NIFTY points is the setup: buy above its high with the stop at its low (sell below its low on a negative day), take two or three entries at most if stopped, never trade both sides, and aim for 1:3 or more. Sentiment dashboards from his own software are shown but not needed.
+instruments: NIFTY / Bank Nifty options (index)
+timeframes: 5m
+style: intraday
+= J93-01 | Breadth decides the side at 9:20; the first-hour 5-minute candle of that colour and a set size, its high broken, stop at its low, 1:3, up to three tries
+R filter E 07:55 | The side: if the gap between advances and declines is more than 200-300, go with that side. | "pahale edavaans aur diklaain kitanaa hai agar yah donon kaa gaip edavaans aur diklaain ke beech men gaip agar 200 300 se jyaadaa hai to ham log usake saaid men jaa sakate hain"
+R session E 07:21 | Decide at 9:15-9:20, once the market has started. | "pahalaa 915 920 ko maarket jab jab staart ho gayaa to ham log ye dekhakar disaaid kar sakate hain"
+R timeframe E 11:34 | A 5-minute timeframe. | "5 minat kaa taaim phrem chaahie"
+R market E 11:56 | An index option-buying strategy. | "ye kraaiteriyaa rahegaa indeks opshan baaing stretejee"
+R setup E 12:12 | Take any one 5-minute candle between 9:15 and 10:00. | "915 se lekar 10 baje ke andar koee bhee 5 minat kaa kaindal ham logon ko lenaa hai"
+R setup E 13:21 | For the positive side the candle must be a positive (green) one. | "agar mujhe setaap banaanaa hai pojitiv saaid ke lie to 5 minat kaa pojitiv kaindal banaanaa hai"
+R setup E 13:42 | Its range: 50-100 points on Bank Nifty, 25-40 on NIFTY. | "baink niphtee men kaam kar rahe hain to 50 too 100 points kaa renj honaa chaahie aur niphtee men kaam karane jaa rahe hain to v 5 minat kaa kaindal 25 too 40 ke andar honaa chaahie"
+R entry E 15:09 | Buy above its high; its low is the stop. | "isake haaee ke oopar mujhe baay karanaa hai aur yah meraa stop los ho gayaa isakaa jo lo hai ye meraa stop los ho gayaa"
+R management E 16:08 | Two or three entries at most, as stops allow. | "do se teen baar kaa entree le sakate hain stop los ke hisaab se"
+R target E 20:04,16:48 | The target is 1:3 to 1:5; at least 1:3 or 1:4 must come. | "minimam vo 1:3 1:4 kaa prophit ham logon ko milanaa hee chaahie"
+R no_trade E 19:33 | Never try entries on both sides. | "koee bhee both saaid entree lene kaa koshish mat keejie"
+R filter E 12:53 | Stay on the day's side whatever stops are hit. | "to mujhe pojitiv rahanaa hai chaahe koee stop los hit ho jaae chaahe kuchh bhee ho jaae mujhe pojitiv rahanaa hai"
+R session E 12:15 | A second window exists around 2 pm (not coded). | "sekand haaph matalab de 2 baje ke aasapaas"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 5-minute bars from 09:15 (the video buys their options). | ""
+R filter A - | The side from the breadth of the desk's stock pool at 09:20 (each stock's 09:20 close against its previous close): advances less declines at least 10% of the stocks counted is a long day, the reverse a short day, else no trade (the video's 200-300 gap among about 2,700 NSE stocks, scaled to the pool). | ""
+R setup A - | The first 5-minute candle starting 09:15 to 09:55 that is green on a long day (red on a short day) with a range of 0.10%-0.20% of price on BANKNIFTY (50-100 points at 50,000) or 0.11%-0.17% on NIFTY (25-40 points at 23,000). | ""
+R entry A - | A stop-buy at its high (stop-sell at its low), renewed after every candle that closes back on the far side of the trigger, until 11:00; at most three entries a day, a new one only after a stop. | ""
+R stop A - | Stop at the candle's other end; target 3R; out at 15:10. | ""
+T blocked | complete with assumptions and checked, but not on the desk: an index book that reads the stock pool's 09:20 breadth, which the desk's index pass does not provide (it would never trade); the breadth threshold is scaled to the pool; which candle is chosen ("any" candle) is coded as the first that fits; the order's life after 10:00 is not stated; the afternoon window is not coded
+V any 5-minute candle | R5 | 12:12 | no rule which one | the first candle of the day's colour and size from 09:15 to 09:55

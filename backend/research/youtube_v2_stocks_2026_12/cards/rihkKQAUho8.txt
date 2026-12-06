@@ -1,0 +1,13 @@
+video: rihkKQAUho8
+topic: india_stocks
+module: intraday-stocks
+summary: Pushkar Raj Thakur shows how to pick intraday stocks that are about to break out or break down from each F&O stock's option open interest: the strike with the most put writers is the support and the one with the most call writers the resistance; a screener lists every stock's distance in percent from those strikes, and a stock at 0% whose writers are leaving (a negative change in open interest) is likely to break; the NIFTY and Bank Nifty option chains are read the same way. A breakout is the price breaking a resistance, a breakdown the price breaking a support. No entry, stop-loss or target is stated anywhere (a grep for them finds nothing), and the selection needs stock option open interest, which the desk does not have.
+instruments: NSE F&O stocks; NIFTY; Bank Nifty
+timeframes: -
+style: intraday
+= J23-01 | Option-OI breakout / breakdown screener: a stock at the strike with the most put (call) writers while those writers leave
+R setup E 01:30 | A breakout is the price breaking a resistance; a breakdown the price breaking a support. | "jab praais rejistens ko tor detaa hai to ham kahate hain brek aaut e gayaa"
+R filter E 15:46 | The support is the strike with the most put sellers; the stock's price is compared with it. | "kaun see straaik praais par sabase jyaadaa pat selars hai"
+R filter E 16:26 | At a 0% difference between the price and that strike the stock is on the edge of a breakdown. | "praais vahaan par pahunch chukaa hai matalab brek do kee kaagar par hai"
+R filter E 16:26 | He wants the change in open interest negative (the writers leaving), not positive. | "chenj opan intarest se pojitiv dekh rahe hain mujhe chaahie negetiv"
+T concept | a screener with no trade plan (no entry, stop-loss or target anywhere in the video); it also needs stock option open interest, which the desk does not have

@@ -1,0 +1,48 @@
+video: DGhOPZHBE4I
+topic: india_stocks
+module: intraday-stocks
+summary: Upsurge Club live session in which Sahil Punjwani teaches a cash intraday method: on stocks priced around Rs 1000 or more (Rs 900 is fine; a small watchlist prepared the day before), mark the previous session's high and low on the 5-minute chart; when a 5-minute candle CLOSES beyond either (a wick does not count), enter at the next candle in that direction with the stop at the breakout candle's low (high for shorts; its body if the wick is too long); book half at 1:1 and move the rest's stop to cost or trail it, or take 1:2 to 1:3; one re-entry after a stop is fine; skip a stock after a big gap up or down; no time limit. Complete; coded with the gap threshold and the runner's 3R target assumed; his two-trades-a-day limit is applied per stock. Promotional income claims are recorded as claims only.
+instruments: NSE stocks (priced about Rs 1000 and above)
+timeframes: 5m
+style: intraday
+= J01-06 | Previous day's high or low closed through on 5 minutes (stocks from Rs 900), entry at the next open, stop at the breakout candle's far end, half at 1R then cost, the rest at 3R; one re-entry after a stop
+R market E 11:26 | Take stocks trading around Rs 1000 or above. | "sabase pahale aapako stok lenaa hai jo 1000 ke aasapaas yaa usake oopar chal rahaa ho"
+R market E 10:30 | A Rs 900 stock is fine too; avoid those near Rs 800. | "aur agar 900 se thoraa kam ho rahaa hai 800 ke aasapaas to avoyad karo"
+R market E 41:26 | A stock of Rs 900 can be taken. | "koee stok agar 900 kaa hai le lo"
+R market E 53:33 | The Rs 1000 stocks move well and have volume and liquidity; cheap stocks stay sideways. | "jo 1000 vaale stoks hote hain naa vahaan pe aapako moovament achchhaa milegaa"
+R market E 19:38 | Keep a watchlist of about ten such stocks and mark their levels the day before. | "ek voch list aisee 10 stoks kee banaa ke"
+R timeframe E 11:32 | The timeframe is 5 minutes. | "sekand aapako taaim phrem lenaa hai 5 minats kaa"
+R setup E 12:08 | Mark the previous day's high and low on the 5-minute chart. | "ek din pahale kaa chaart kaa 5 minat taaim phrem pe de haaee aur 5 minat ke taaim phrem pe de lo"
+R entry E 13:41 | As soon as a 5-minute candle breaks the day high or day low, enter in the next candle. | "jaise hee 5 minat kee kaindal de haaee yaa de lo ko brek kar rahee hai. aapako nekst kaindal men entree lenee hai"
+R entry E 14:03 | A wick beyond the level is not considered; the candle must close beyond it. | "vik agar aaee hai to aap usako kanseedar naheen karoge. aapakee kaindal kloj honee chaahie"
+R entry E 14:14 | Example: the 9:15 candle's wick crossed the day high but its body closed below, so it is not taken. | "lekin bodee neeche hee kloj huee hai jo aapakaa de haaee thaa. to is kaindal ko ham kanseedar naheen karenge"
+R entry E 14:35 | The entry is taken as the next candle starts. | "nekst kaindal pe jaise hee nekst kaindal staart ho rahee hai aap entree le lo"
+R stop E 14:56 | The stop is the low of the previous candle (the breakout candle). | "preeviyas kaindal kaa aapakee jo preeviyas kaindal hai usakaa lo aapako stop los lenaa hai"
+R stop E 22:51 | For a short (a day-low break at 1:45) the stop is the breakout candle's high. | "preeviyas kaindal kaa haaee meraa stop los hai"
+R stop E 18:06 | If that candle's wick is very long, the stop can go at its body instead. | "to aap usakee bodee kaa le lo stop los"
+R stop E 01:01:18 | No hard rule between body and wick; he uses the wick. | "main vik ko leke chalataa hoon"
+R stop E 59:13 | When the stop is too big, a stop by one's own risk can replace the candle rule. | "jab stop los bahut baraa ho rahaa ho to aap phir apane risk ke hisaab se stop los lo"
+R management E 16:32 | The best way: at 1:1 book part of the quantity and trail the rest, or put its stop at cost. | "sabase best tareekaa hai ki agar aapako 1 van kaa risk rivord mil gayaa hai"
+R management E 01:02:03,01:02:11 | At 1:1 exit half; trail the rest or bring its stop to cost. | "bachee huee kvaantitee ko aap trel karo yaa to stop los ko kost pe le aao"
+R exit E 16:54 | The rest can be left for the whole day. | "baakee kvaantitee ko chhor diyaa din bhar ke lie"
+R target E 18:51 | Otherwise exit around 1:2 to 1:3. | "naheen to 1:12 1:3 ke aasapaas aapako risk rivaard leke baahar ho jaao"
+R management E 18:23,01:01:30 | After a stop-out a second entry in the same stock is fine when it breaks again. | "pahalee baar men stop los hit huaa aap usamen aap sekand taaim ree entree kar lo"
+R management E 36:23,36:45 | Trades a day: after a winner no second trade; after a stopped first trade one more; at most two. | "agar ek tred men paisaa ban jaae to doosaraa tred karo bhee mat"
+R no_trade E 31:26 | Avoid the strategy completely after a very big gap up or gap down. | "agar koee bahut baraa gaip ap aur gaip daaun ho jaae naa main boloongaa is stretajee ko bilkul avoid kar denaa"
+R no_trade E 31:52,32:01 | A Rs 100 stock opening at Rs 99 can be traded; one opening at Rs 95 is avoided. | "lekin ₹100 kaa stok thaa aur seedhaa ₹95 men khulaa hai"
+R session E 39:09 | There is no time limit: watch for when the day high or low breaks. | "koee taaim limit naheen hai. isamen aapako dekhanaa hai ki kab de haaee aur de lo brek ho rahaa hai"
+R exit E 55:25 | Positions not squared off are closed by the broker at the intraday cut-off. | "savaa5 tak agar aap skvaayar oph naheen karoge to brokar otometikalee skvaayar oph kar detaa hai"
+R no_trade E 01:03:02 | In a sideways market no trade comes (neither level breaks). | "saaidavej maarket men tred milegaa hee naheen aapako"
+R market A - | Desk version: the NSE stock pool (NSE5), every stock whose previous close is at least Rs 900 (his own watchlist is not given). | ""
+R no_trade A - | Skip the stock for the day when its 09:15 open is more than 2% away from the previous close (his Rs 99 fine, Rs 95 avoided). | ""
+R entry A - | From the 09:15 candle, a 5-minute candle (the last one ending 15:05, so its entry comes before the 15:10 flat time: the video sets no time limit) that closes above the previous session's high: buy at the next row's open; one that closes below the previous session's low: sell. A new signal on a level needs a close back inside it first; at most two trades per stock a day, the second only after a stop. | ""
+R stop A - | Stop at the breakout candle's low (longs) or high (shorts), its wick; the body and risk-based alternatives are not used. | ""
+R target A - | Half at 1R with the stop then moved to the entry, the rest at 3R (his 1:2 to 1:3) or out at 15:10. | ""
+R sizing A - | The desk's sizing applies (0.25% of equity at risk per trade). | ""
+T with_assumptions | the 2% gap threshold, the rest's 3R target (he also allows trailing or holding to the day's end) and the fresh-cross rule for the re-entry are assumptions; his watchlist is replaced by every pool stock priced from Rs 900; his limit of two trades a day for the whole day (36:23: none after a winner, one more after a stop) is applied per stock (at most two, the second only after a stop) under the desk's cap of 4 open positions across the pool, not as a book-wide two-a-day cap, so the book trades more often than he does
+V very big gap | no_trade | 31:26 | Rs 1 on Rs 100 is fine, Rs 5 is not | more than 2% from the previous close
+V 1:2 to 1:3 | target | 18:51 | a range, or trail, or cost stop for the day | the rest at 3R
+C record | 05:30 | about 500 trades in 2022-23, about 370-380 targets and 120 losses, targets 1:3 to 1:5 | 2022-23 | "olamost 500 tred agar lie honge to kaheen naa kaheen 37080 ke taaragets aae"
+C hit rate | 23:08 | a day high or low break gives a move 80-90% of the time | not stated | "aapako ek moovament milataa hai 80 90% ke res men"
+C income | 24:34 | Rs 500 to Rs 2000 a day on Rs 1 lakh of capital | daily | "yoo kain laaik mek eelee ₹500 too ₹2000 delee"
+C income | 48:49 | 5 to 10% a month is hard but possible with this strategy | monthly | "agar aap is stretajee se maheene kaa 5 se 10% banaa paa rahe ho"

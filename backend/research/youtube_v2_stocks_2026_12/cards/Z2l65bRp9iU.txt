@@ -1,0 +1,19 @@
+video: Z2l65bRp9iU
+topic: india_index
+module: index-intraday
+summary: Pivot Call's first strategy (English, July 2020): supply and demand zones on a naked Bank Nifty 5-minute chart. A supply zone is the level where a rally met resistance and the market "made a big crash"; a demand zone where a fall reversed. Rules: risk at most 1% a trade, at most two (rarely three) trades a day, and trade only when price comes to a zone. At a supply zone: a first-touch retracement with a bearish candle is shorted with the stop above the zone (a second touch is avoided, a breakout being likelier); a breakout through the zone is bought with the stop below it; a failed breakout is reversed short with the stop above the zone; aim for 1:2. The zones are marked by eye with no size or age, so the method is not coded.
+instruments: Bank Nifty (also stocks, indices, commodities, forex)
+timeframes: 5m
+style: intraday
+= J35-02 | Supply / demand zone: first-touch retracement, breakout through the zone, or reversal of a failed breakout, stops beyond the zone, 1:2 (Bank Nifty 5-minute)
+R setup E 05:00 | A supply zone: the market goes up, suddenly faces resistance and makes a big crash; mark that level. | "suddenly it face resistance here and it makes a big crash"
+R sizing E 05:41 | Never risk more than 1% a trade. | "first rule is you should not risk more than 1% per trade"
+R no_trade E 05:41 | No more than two trades a day (three in special cases). | "per day you will not take more than two"
+R filter E 06:21 | Trade only when price comes to the supply or demand zone. | "you should trade only price comes to that supply and demand"
+R timeframe E 06:21 | Bank Nifty on 5 minutes. | "this is June 16 Bank Nifty 5 minutes"
+R entry E 07:45 | A retracement at the supply zone: short on the bearish candle, stop above the zone. | "you'll keep the stop loss above that Supply Zone if provided there is a bearish"
+R entry E 09:06 | A breakout through the zone: go long, stop below the zone line. | "you'll keep your stop loss below that blue line which was the supply Zone"
+R no_trade E 12:40 | Only the first retracement at a zone is taken; the second touch is avoided. | "first time only you should take the trade second time you should avoid it"
+R exit E 14:00 | If the breakout fails, reverse short with the stop above the zone. | "you will short if the breakout fails and you can keep now stop loss above that Supply Zone"
+R target E 15:27 | Follow at least 1:2 risk to reward. | "if you follow one to two risk reward you can be a profitable"
+T incomplete | the supply and demand zones are marked by eye ("a big crash" from a level, on some earlier day) with no size, age or rule for which level counts

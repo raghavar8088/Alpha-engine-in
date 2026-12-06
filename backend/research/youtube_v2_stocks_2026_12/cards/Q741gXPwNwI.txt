@@ -1,0 +1,25 @@
+video: Q741gXPwNwI
+topic: india_stocks
+module: intraday-stocks
+summary: The Akshay Dutta (Bengali) gives a "15-minute" stock strategy: no trade from 9:15 to 9:30; mark the high and low of the first three 5-minute candles (or the first 15-minute candle). A breakout above the high (breakdown below the low) sets the side; experienced traders may enter on the break with a larger stop, but beginners should wait for price to come back to the broken level and move away again, entering there with the stop below those candles (above the bearish retest candle for shorts) and a target twice the stop. MACD is the confirming indicator; on a sideways day with no break there is no trade; risk at most 1% per trade. Coded as the retest entry.
+instruments: NSE stocks
+timeframes: 5m, 15m
+style: intraday
+= J72-01 | First 15 minutes' range broken (whichever side breaks), then a retest of the broken edge and a candle away from it with MACD agreeing: enter, stop beyond the retest candle, 1:2
+R no_trade E 01:06 | No trade is planned from 9:15 to 9:30. | "9:15 থেকে 9:30 এই যে 15 মিনিটস এখানে আমরা কোন ট্রেড প্ল্যান করবো না"
+R indicator E 01:16 | The second criterion is a confirming indicator, | "সেকেন্ড ক্রাইটেরিয়া হচ্ছে আমরা একটা ইন্ডিকেটর ইউজ করব"
+R indicator E 01:25 | the MACD. | "এমএ সিডি খুবই ইজি একটা ইন্ডিকেটর"
+R setup E 01:45 | Look at the first three 5-minute candles (or one 15-minute candle) and mark their high and low. | "প্রথমে আমরা পাঁচ মিনিটের তিনটে ক্যান্ডেল বা 15 মিনিটসের একটা ক্যান্ডেল দেখবো"
+R entry E 02:21 | If a following candle breaks out upward, plan the trade on that side (a breakdown: short). | "এবারে যদি নেক্সট ক্যান্ডেল যদি উপর দিকে যাওয়ার চেষ্টা করে মানে ব্রেকআউট দেয় তাহলে আমরা এখানে ট্রেড প্ল্যান করতে পারি"
+R entry E 03:11 | Better: after the breakout, when price comes back to retest that zone and moves up from it, enter. | "যখন ব্রেকআউট দেবে এন্ড মার্কেট ধরুন আবারো রিটেস্ট করতে এই জোনটাতে এলো"
+R stop E 03:19 | The stop is below these candles. | "আপনার স্টপ লস থাকবে এই সমস্ত ক্যান্ডেলের নিচে"
+R target E 03:33 | The target must be planned at twice the stop distance. | "আপনাকে টার্গেট প্ল্যান করতেই হবে"
+R stop E 04:09 | For shorts, the stop at the bearish retest candle's high, the target at twice that distance. | "স্টপ লস রেখে স্টপলস থেকে এন্ট্রির যে ডিস্টেন্স"
+R entry E 06:34 | Whichever way the market goes, plan the trade that way, looking at the MACD. | "যেদিকে মার্কেট যাবে সেদিকে আমরা ট্রেড প্ল্যান করবো"
+R entry E 06:45 | His example went up first and then broke down: there the (short) trade comes. | "এখানে কিন্তু ব্রেকডাউন দিয়েছে"
+R no_trade E 06:04 | On a sideways day (no break of the range) do not trade this strategy. | "এই স্ট্র্যাটেজিতে ট্রেড করবেন না"
+R sizing E 07:14 | Do not risk more than 1% on a stock. | "এক পারসেন্ট এর বেশি রিসক"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); MACD (12, 26, 9) of the 5-minute closes, continuous across sessions. | ""
+R entry A - | Range = 09:15-09:30 high and low. After the first 5-minute close above the high (from the 09:30 candle), the first later candle whose low comes back to within 0.1% of the range high (or below it) and closes above the range high, green, with the MACD line above its signal line: buy at the next open (mirror for shorts after a close below the low). Signals until 14:30; one trade per stock a day; a close beyond the other edge switches the watch to that side (a retest of that edge with MACD agreeing is then the trade). | ""
+R stop A - | Stop 0.05% below the retest candle's low (above its high for shorts); target 2R; out at 15:10. The desk's sizing applies. | ""
+T with_assumptions | the retest tolerance, the MACD use (line above its signal at entry) and the stop's candle are ours (the long stop 'below all these candles' is coded as the retest candle's low; his alternative fixed 5-10 point stop, 07:14, is not coded); the direct-breakout variant for experienced traders is not coded

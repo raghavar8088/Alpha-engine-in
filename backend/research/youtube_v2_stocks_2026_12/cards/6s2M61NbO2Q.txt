@@ -1,0 +1,30 @@
+video: 6s2M61NbO2Q
+topic: india_index
+module: index-intraday
+summary: Strategic Stocks codes and backtests a Booming Bulls Bank Nifty intraday strategy on 5-minute candles: ADX (14, 14) read on the 15-minute timeframe must be above 20, the Supertrend (10, 3) green for buys (red for sells), and a candle that opens below a Fibonacci pivot level and closes above it (above and below for sells); enter at that close. The target is the next pivot level when it is far enough (about 120-130 points, garbled), otherwise 150 points; the stop is under the crossed pivot or the two-candle low when the pivot is far, generally the two candles' low, at most 150 points (scaled with price); the stop moves to cost halfway to the target; two trades a day. The tester's verdict is that it is not profitable after costs (a claim, not used).
+instruments: Bank Nifty (index / futures)
+timeframes: 5m, 15m
+style: intraday
+= J77-02 | Fibonacci pivot crossed by a 5-minute candle with the Supertrend (10, 3) and ADX (14) > 20 on 15 minutes, target the next pivot or 150 points, cost at halfway (Bank Nifty)
+R indicator E 01:53,02:08 | ADX on the 15-minute timeframe; smoothing 14 and DI length 14 unchanged. | "15 minat ke taaim phrem kaa use karenge"
+R indicator E 02:27 | Supertrend at its default 10 and 3. | "three aur 10 kaa jo hai hamane seting rakhaa hai"
+R indicator E 02:49 | Fibonacci pivot points, not the traditional ones. | "phaaibonechchee peevot points ham dekh rahe hain ham tredishanal pepar points naheen dekh rahe hain"
+R filter E 03:13 | Trade only while ADX is above 20. | "20 ke oopar rahegaa tabhee ham treds kee entree lenge"
+R filter E 04:08 | For a buy the Supertrend must be green (red for a sell). | "sekendlee jo hai hamaaraa supar taink green honaa chaahie"
+R entry E 04:18,04:44 | The candle must cross a pivot: open below the pivot and close above it; buy at the close. | "opaning jo hai vo poore point ke neeche end klojing peeriyad point ke oopar honee chaahie"
+R entry E 06:12,06:21 | Sell: a candle closing below the pivot with its open above it, the Supertrend red. | "usake neeche kloj huaa kaindal aur usakaa aap jo hai vo oopar hai"
+R target E 07:17,05:18 | Target the next pivot when it is roughly 120-130 points away (garbled), otherwise a 150-point target. | "agar hamaaraa pement jo hai vo lagabhag 20 se 13.0 jo hai door rahegaa aapakaa entree se to ham use taaraget maan lenge"
+R stop E 07:43,07:53 | Stop under the crossed pivot, or the low of the previous two candles when the pivot is far below. | "peevot lo agar hamaaraa jo hai kaaphee neeche rahataa hai to ham pichhalee do kaindals kaa lo dekhenge"
+R stop E 08:07 | The stop is never more than 150 points. | "hamaaraa stop los 150 point ke oopar naheen rahanaa chaahie"
+R stop E 08:27 | Generally the stop is the lower part (the low) of these two candles. | "janaralee aapakaa stop los jo hai vo in do kaindals kaa neeche vaalaa hissaa hogaa"
+R stop E 08:12 | The 150 points were counted at about 35,000; as the price moves, they change with it. | "jaise-jaise praais oopar neeche ho rahaa to vo apane aap chenj laaegaa"
+R management E 10:02 | When price reaches the middle of the way to the target, move the stop to the entry price. | "agar mid men pahunch jaataa hai taaraget ke to hamen stop los shipht karanaa thaa"
+R sizing E 05:37 | Two trades a day. | "main aapako do hee treds dikhenge"
+R market A - | Desk version: BANKNIFTY index points only (the video's market; NIFTY is never mentioned); 5-minute bars from 09:15; point distances as shares of price (150 Bank Nifty points at 35,000 = 0.43%, 125 points = 0.36%). | ""
+R indicator A - | ADX (14) of the 15-minute bars, read from the last 15-minute bar completed when the 5-minute signal candle closes; Supertrend (10, 3) on the 5-minute bars; Fibonacci pivots from the previous session: P = (H + L + C) / 3, R1-R3 = P + 0.382 / 0.618 / 1.0 x (H - L), S1-S3 = P - the same. | ""
+R entry A - | 09:20 to 14:45: a 5-minute candle that opens below a pivot level and closes above it with the Supertrend up and ADX above 20 buys at the next open (the mirror sells); at most two trades a day. | ""
+R stop A - | Long stop: the lowest low of the signal candle and the one before (the video's usual stop), but never more than 0.43% under the close; shorts mirror. The crossed pivot as the stop is not coded: it lies inside the signal candle's body, always above the two-candle low. | ""
+R target A - | The next pivot level beyond the close if it is at least 0.36% away, otherwise 0.43% from the close; the stop moves to the entry once price has covered half the way to the target; out at 15:10. | ""
+T with_assumptions | the next-pivot distance (garbled "20 se 13.0") is read as about 125 points; distances scaled from Bank Nifty points to price shares (08:12); the stop is the two candles' low (08:27), the stop under the crossed pivot is not coded
+V next pivot far enough | R8 | 07:17 | garbled number | at least 0.36% of price (about 125 Bank Nifty points)
+C backtest | 13:08 | not profitable after commission and slippage | the tester's 4-year backtest | "so dis streets is not prophitebal"

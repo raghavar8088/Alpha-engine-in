@@ -1,0 +1,47 @@
+video: jXrYdfIYwkU
+topic: india_stocks
+module: intraday-stocks
+summary: Fortune Talks' VWAP guide (English, 2022): the session VWAP and its standard-deviation bands, with three strategies. (1) First pullback in a trending day: two or three candles beyond the VWAP, the first pullback to it rejected, entry when price breaks the previous high, stop below the rejection candle, exit on a move back below the VWAP (trailing stop below it). (2) Previous-day VWAP reversal (long): after a bullish day that closed above its VWAP, draw that last VWAP (PVWAP); next morning price dips into it on low volume without closing below it and pushes away: buy, stop below the PVWAP, trail below the VWAP or book at the upper band. (3) Mean reversion from the second deviation band: a rejection with a reversal candle (a hammer at the lower band, a bearish candle at the upper), entry above (below) that candle, stop beyond it, target the VWAP. All three are coded on the 5-minute stock pool with our numbers for the trend count, the touches and the order windows.
+instruments: NSE stocks
+timeframes: 5m, 15m
+style: intraday
+= J43-01 | VWAP first pullback: three closes beyond the VWAP, the first touch of it rejected, buy-stop at the swing high since the run began (sell-stop at the swing low), stop past the rejection candle, out on a close back through the VWAP
+R setup E 16:23 | Find the trend from where price is against the VWAP; at least two or three candles in the same direction beyond it. | "you need to look for at least two to three candles in the same direction above the v wrap"
+R setup E 16:23 | Wait for the price to approach the VWAP for the first time, a pullback that pushes away from it. | "you have to wait for the price to approach the vivap line for the first time"
+R entry E 17:04 | If the price breaks above the previous high, buy, with the stop below the rejection candle. | "if the price manages to break above the previous high you can take a long entry or initiate a buy order keeping a stop loss below the rejection candle"
+R exit E 17:04 | Trail below the VWAP; exit when the price moves below the VWAP line. | "you can accept the trade when the price moves below the bvap line or hits your trailing stop loss"
+R entry E 17:04 | The same strategy works in downtrends with the rules reversed. | "the same strategy can be used in downward trending markets also just by changing the rules"
+R entry E 17:06 | The push is rejected back to the VWAP from the previous swing high; buy when price breaks above that previous high. | "rejected back to the vivap level from the previous swing high level in case of an uptrend"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); session VWAP. | ""
+R entry A - | The trend: the first 3 consecutive 5-minute closes above (below) the VWAP of the day. Then the first candle whose low reaches the VWAP plus 0.1% (high reaches it less 0.1%): if it closes back above (below) the VWAP from 09:20 to 14:45, a buy-stop at the highest high from the first of the three closes up to the candle before it (the previous swing high; sell-stop at the lowest low of that stretch), valid for the next 6 candles; if it does not close back, no trade that day. | ""
+R stop A - | Stop 0.05% beyond the rejection candle's low (high); no fixed target; exit at the next open after a 5-minute close back through the VWAP; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | "two to three candles" is coded as three closes, "the previous swing high" as the highest high since the trend run began, the order validity (6 candles) and the touch tolerance are ours; the trail is the close-through-VWAP exit
+= J43-02 | Previous-day VWAP: after a bullish day closing above its VWAP and its last swing low, the first dip into that last VWAP that does not close below it, buy above the dip candle, stop under the level; once price is above today's VWAP, out on a close below it; or at the + 2 SD band
+R setup E 17:49 | The previous day should be bullish and not close below its last swing low; draw its last candle's VWAP as the PVWAP. | "we will draw a horizontal line from the v-vap level of the last candle of the previous day"
+R filter E 17:49 | For a buy-side trade the price should close above the VWAP level. | "for a buy side trade the price should close above the v-vap level"
+R entry E 17:49 | In the morning, see whether price moves into the PVWAP, preferably on low volume. | "look to see in the morning if the price moves into the previous day vap or the pv app level"
+R entry E 18:29 | It must not close below the PVWAP; look for a push away and buy if it follows through. | "the price should not close below the pv wrap look for a push away from the pv app level"
+R stop E 18:29 | Stop below the PVWAP level; trail below the VWAP. | "by keeping the stop loss below the pv vap level"
+R target E 18:29 | Profit can also be booked at the VWAP's upper band. | "you can also make use of the vivap's upper band to book your profit"
+R setup E 17:54 | The previous day must not close below its last swing low. | "the price should not close below the last swing low"
+R stop E 18:59 | Once the price moves in your favour, trail the stop below the VWAP. | "when the price moves in your favor keep a trailing stop loss below the vivap level"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), long only (the video describes the upside reversal). | ""
+R setup A - | The previous session closed above its open and above its own VWAP, and its last 5-minute close was not below its latest confirmed same-day 2-candle swing low (a low below the 2 candles before and not above the 2 after); PVWAP = the VWAP at its last 5-minute candle. | ""
+R entry A - | From 09:20 to 14:45, the first candle whose low comes within 0.1% of the PVWAP (or below it) while every close of the day so far, including its own, stays at or above the PVWAP: a buy-stop 0.05% above that candle's high, valid for the next 3 candles. A close below the PVWAP before it voids the day. The low-volume preference is not coded. | ""
+R stop A - | Stop 0.1% below the PVWAP. The VWAP exit counts only once price has moved in favour: after a 5-minute close above today's VWAP that comes after the dip candle, exit at the next open after a later 5-minute close below it. Or at today's VWAP + 2 SD band (a moving target); out at 15:10. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | "bullish day" is coded as a close above the open and above the day's VWAP; "the last swing low" as the latest 2-candle swing low; "moves in your favour" as a close above today's VWAP; the touch tolerance, the order window and the + 2 SD band (of "the upper band") are ours; long only
+V upper band | R6 | 18:29 | which deviation band is not said | + 2 SD
+= J43-03 | VWAP mean reversion: a hammer (shooting star) at the - 2 SD (+ 2 SD) band, entry beyond it on the next candle, stop past it, target the VWAP
+R setup E 19:16 | Buy or sell from the second standard-deviation band with the VWAP line as the target. | "the idea is to take a buy or sell entry from the second standard deviation band keeping the vivap line as the target"
+R entry E 20:42 | At the lower band a rejection forming a hammer: buy if the next candle crosses above the hammer's high. | "forms a hammer candlestick this can be a confirmation for taking a long entry if the next candle crosses above the high of the hammer candle"
+R stop E 20:42 | The stop is below the hammer (or the support). | "the stop loss for this trade would be below the hammer candle or below the support level"
+R entry E 20:42 | Shorts: a rejection from the upper band with a bearish reversal candle. | "we have to look for a rejection from the upper viva band and look for a bearish reversal candlestick"
+R stop E 21:25 | Short stop above the rejection candle; the target in both set-ups is the VWAP. | "the stop loss can be placed above the rejection candle or above the resistance level with suitable buffer"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); session VWAP and its volume-weighted standard deviation. | ""
+R entry A - | From 09:30 to 14:45: a candle whose low reaches the VWAP - 2 SD band and that is a hammer (lower wick at least twice the body, close in the top third) with the VWAP above its high: a buy-stop 0.05% above its high, valid for the next candle only. Short: a shooting star (upper wick at least twice the body, close in the bottom third) whose high reaches the + 2 SD band with the VWAP below its low: a sell-stop below its low. One trade per stock a day. | ""
+R stop A - | Stop 0.05% beyond the candle's other end; target the VWAP (moving with it after each candle); out at 15:10. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the hammer and shooting-star shapes, the one-candle order and the moving VWAP target are our reading; the "near support" preference is not coded
+U The video asks for any reversal candlestick pattern at the band (20:35; the hammer is its example, the short names none); the book takes only a hammer (shooting star), so band rejections with other patterns (e.g. engulfing) are not traded.

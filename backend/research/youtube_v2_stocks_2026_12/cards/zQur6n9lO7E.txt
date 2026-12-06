@@ -1,0 +1,16 @@
+video: zQur6n9lO7E
+topic: india_swing
+module: premium-strategies
+summary: Raj (The Madras Trader) explains the few candlestick patterns he uses for swing trades: bullish / bearish engulfing, hammer / shooting star, morning / evening star (the third candle at least 75% of the first) and tweezer bottom / top. They work only on higher timeframes (not 15-, 30- or 60-minute charts) and only after a trend; his best case is a strong up-trend, a consolidation, then a tweezer or a bullish engulfing, which is where he enters. He says a pattern is only one of the factors of a trade and he never trades a pattern alone; no stop, target or exit is given. Not coded: incomplete.
+instruments: NSE stocks
+timeframes: 1d, 1w
+style: swing
+= J13-01 | Daily / weekly reversal candles after a trend (engulfing, hammer, morning star, tweezer), best after an up-trend's consolidation
+R timeframe E 00:53 | The patterns work only on higher timeframes, not on 15-minute to 1-hour charts. | "these candlestick patterns first works only in higher time frame"
+R filter E 02:17 | The pattern must come after a trend. | "please make sure that it happens after a trend"
+R setup E 03:04 | Bullish engulfing: the next day opens slightly lower and the green candle engulfs the red one. | "this green candle should engulf the red candle this is a bullish sign"
+R setup E 06:27 | Hammer: the stock falls hard after the open and comes back to the open or above. | "it goes down drastically and then comes back right again to the same price where it opened or above that"
+R setup E 09:21,10:43 | Morning star: a red candle, an indecision candle, then a green candle at least 75% of the red one. | "just to make sure that it is at least 75 percent of this previous red candle"
+R entry E 13:35 | After an up-trend and a consolidation, a tweezer or a bullish engulfing is where he enters. | "after consolidation a very good tweezer top or a bullish engulfing will occur and that is when i enter"
+R filter E 14:18 | A pattern is only one factor: he does not trade a pattern alone. | "i'm not going to take a trade just because there is a morning star or a bullish engulfing"
+T incomplete | no stop, target or exit is given; the other factors of his trade decision are not stated; 'after a trend' and 'consolidation' are not defined

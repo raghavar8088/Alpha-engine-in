@@ -1,0 +1,12 @@
+video: 9XzUBk_40Vw
+topic: india_swing
+module: premium-strategies
+summary: Chennai Trading Academy on Candle Range Theory for swing trades held within a month (Tamil, January 2026). Mark the last completed monthly candle's high and low; when the next month breaks that high it is a liquidity sweep (a trap for breakout buyers), and if it closes back as a red or small-bodied candle with a long upper wick, mark its low; on the daily chart, the break of that monthly low is the entry, with a fair value gap as confirmation. No stop-loss or target is stated (only a holding time within a month), so the method is not coded.
+instruments: NSE stocks
+timeframes: 1M, 1d
+style: swing
+= J44-01 | Monthly candle range: a sweep of the previous month's high, then a daily break of the sweeping month's low as the entry
+R setup E 00:47 | On the monthly chart, mark the high and low of the last completed candle. | "அந்த மன்த்லி டைம்ஃிரேம் சார்ட்ல இப்ப கடைசியா முடிஞ்ச கேண்டில் இருக்கு இல்லையா அதோட ஹை அதோட லோவ மார்க் பண்ணுங்க"
+R setup E 01:34 | The next month's break of that high is a liquidity sweep, not a buy. | "இதுக்கு பேர் என்ன சொல்லுவோம் அப்படின்னா லிக்விடிட்டி ஸ்வீப் அப்படின்னு சொல்லுவோம்"
+R entry E 02:14 | On the daily chart, the break of the monthly candle's low is the entry. | "டே சார்ட்ல இந்த மன்த்லி கேண்டிலோட லோவை உடைச்சது அப்படின்னா அதுதான் நமக்கான ஒரு என்ட்ரி"
+T incomplete | no stop-loss and no target are stated; the sweeping month's candle shape is described loosely; a short-side swing set-up (the desk's daily pool is long only)

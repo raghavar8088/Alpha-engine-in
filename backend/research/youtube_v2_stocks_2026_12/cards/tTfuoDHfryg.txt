@@ -1,0 +1,7 @@
+video: tTfuoDHfryg
+topic: india_stocks
+module: intraday-stocks
+summary: Sunil Minglani (Bazaar Bites 30, Hindi, 2017) suggests separate demat accounts for investing, swing trading and a small "Diwali crackers" account for impulse trades and experiments, so that short-term trading does not disturb long-term holdings. It is account hygiene and psychology, not a trading method: the card has no strategy.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

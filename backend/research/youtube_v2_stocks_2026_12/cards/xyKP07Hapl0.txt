@@ -1,0 +1,11 @@
+video: xyKP07Hapl0
+topic: india_index
+module: index-intraday
+summary: Share Market Marathi (channel UCRPoTZFI1W7SXRN_qzhv5vQ, lesson 156): reading NIFTY's direction from call and put open interest (put OI building more than call OI is bullish, and so on) together with price-action breakouts and breakdowns, to buy puts / sell calls for swing trades. It needs option-chain open interest, which this list's desk does not use, and gives no defined stop or target.
+instruments: NIFTY options
+timeframes: 1d, 15m
+style: swing
+= J99-01 | Call vs put open interest for direction, with price-action breakouts, for option swing trades
+R filter E 03:04 | Put open interest is high (bullish reading). | "putachaa opan intarest jaast aahe"
+R entry E 07:30 | At this level one can buy a put. | "tar hyaa levlalaa aapan put baay je aahe te karoo shakato"
+T blocked | needs option open interest; no defined entry, stop or target either

@@ -1,0 +1,29 @@
+video: j_d_doROaGE
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Kannada (CA Akshatha Udupa) teaches an intraday triple moving average crossover for stocks on 5-minute candles, with periods 10 (fast), 20 (medium) and 42 (slow) set in the Moving Average Triple indicator. When the fast average crosses above both others, buy above the crossover (confirmation) candle's high with the stop at its low; a cross below both sells below the candle's low. Exits: a risk-reward target of your choice, holding to 3:15, or trailing out when the fast average touches or crosses the medium one. Ignore the first 5-minute candle (a crossover seen the previous day or on the first candle is traded next morning with the second candle as the confirmation candle); prefer one trade per stock a day; pick stocks from the morning's top gainers (buys) and top losers (sells); not for NIFTY or Bank NIFTY. Complete with the moving-average exit; the average type, how long the stop-entry stays valid and the size of the gainers list are not said.
+instruments: NSE stocks (Tata Steel, Adani Enterprises, Zomato)
+timeframes: 5m
+style: intraday
+= J55-04 | Triple moving average (10, 20, 42): the fast crossing both others, stop-entry beyond the cross candle, stop at its other end, out when the fast touches the medium (morning gainers long, losers short)
+R timeframe E 03:58 | The strategy is used on 5-minute candles, 9:15 to 3:15. | "ಫೈವ್ ಮಿನಿಟ್ಸ್ ಟೈಮ್ ಫ್ರೇಮ್ ಅಲ್ಲಿ ಯೂಸ್ ಮಾಡ್ತೇವೆ"
+R indicator E 04:14 | Three moving averages: fast 10, medium 20, slow 42. | "ಫಸ್ಟ್ ದು ಫಾಸ್ಟ್ ಮೂವಿಂಗ್ ಆವರೇಜ್ ಅದು 10 ಇರುತ್ತೆ ಮೀಡಿಯಂ ಮೂವಿಂಗ್ ಆವರೇಜ್ 20 ಇರುತ್ತೆ ಹಾಗೆ ಸ್ಲೋ ಮೂವಿಂಗ್ ಆವರೇಜ್ 42 ಇರುತ್ತೆ"
+R entry E 07:08 | When the fast average crosses the medium and slow ones upward, look for a buy entry. | "ಹೀಗೆ ಅಪ್ ಸೈಡ್ ಇಂದ ಕ್ರಾಸ್ ಓವರ್ ಆದಾಗ ನಾವು ಬೈ ಎಂಟ್ರಿಯನ್ನ ನೋಡ್ಬೇಕು"
+R entry E 07:36 | Entry at the crossover candle's high; stop at that confirmation candle's low. | "ಈ ಕ್ಯಾಂಡಲ್ನ ಹೈ ಅಲ್ಲಿ ನಮ್ಮ ಎಂಟ್ರಿಯನ್ನ ಇಟ್ಕೊಳ್ಬಹುದು ಹಾಗೆ ನಮ್ಮ ಸ್ಟಾಪ್ ಲಾಸ್ ಅನ್ನ ನಾವು ಈ ಕನ್ಫರ್ಮೇಷನ್ ಕ್ಯಾಂಡಲ್ನ ಲೋ ಅಲ್ಲಿ ಇಟ್ಕೊಳ್ಬಹುದು"
+R entry E 10:28 | A cross from above (fast below both) shorts below the confirmation candle. | "ಕೆಳಗಿಂದ ಕ್ರಾಸ್ ಓವರ್ ಆದಾಗ ನೀವು ಈ ಕನ್ಫರ್ಮೇಷನ್ ಕ್ಯಾಂಡಲ್ನ ಕೆಳಗೆ ಶಾರ್ಟಿಂಗ್ ಮಾಡಬಹುದು"
+R exit E 08:54 | Trailing exit: get out when the fast average touches or breaks the medium one. | "ಫಾಸ್ಟ್ ಮೂವಿಂಗ್ ಆವರೇಜ್ ಯಾವಾಗ ಮೀಡಿಯಂ ಮೂವಿಂಗ್ ಆವರೇಜ್ ಅನ್ನ ಟಚ್ ಮಾಡುತ್ತೋ ಅಥವಾ ಬ್ರೇಕ್ ಮಾಡುತ್ತೋ ಆಗ ನೀವು ಎಕ್ಸಿಟ್ ಆಗಬಹುದು"
+R exit E 08:47 | Or hold the position until 3:15 and exit. | "3:15 ತನಕನು ಪೊಸಿಷನ್ ಅನ್ನ ಹೋಲ್ಡ್ ಮಾಡಿ ಆಮೇಲೆ ಎಕ್ಸಿಟ್ ಆಗಬಹುದು"
+R no_trade E 11:38 | Usually ignore the first 5-minute candle. | "ಯುಶುವಲಿ ಫಸ್ಟ್ ಫೈವ್ ಮಿನಿಟ್ಸ್ ಕ್ಯಾಂಡಲ್ ಅನ್ನ ಇಗ್ನೋರ್ ಮಾಡೋದು ಬೆಟರ್ ಆಗುತ್ತೆ"
+R sizing E 03:08 | One trade in a stock; if it gives a profit, stop there. | "ಒಂದು ಸ್ಟಾಕ್ ಅಲ್ಲಿ ಒಂದು ಟ್ರೇಡ್ ಅನ್ನ ತಗೊಂಡು ಅದರಲ್ಲಿ ನಿಮಗೆ ಪ್ರಾಫಿಟ್ ಸಿಕ್ಕಿದ್ರೆ ನೀವು ಅದನ್ನ ಅಲ್ಲಿಗೆ ನಿಲ್ಲಿಸೋದು ಬೆಟರ್"
+R filter E 12:32 | Stock selection: buy crossovers in the morning's top gainers. | "ಟಾಪ್ ಗೇನರ್ಸ್ ಅನ್ನ ಸೆಲೆಕ್ಟ್ ಮಾಡಿ ಅಲ್ಲಿ ನಿಮಗೆ ಕ್ರಾಸ್ ಓವರ್ ಬಂದಾಗ ನೀವು ಬೈಯಿಂಗ್ ಅನ್ನ ನೋಡಬಹುದು"
+R filter E 12:39 | Sell cross-unders in the top losers. | "ಟಾಪ್ ಲೂಸರ್ಸ್ ಅನ್ನ ನೀವು ವಾಚ್ ಲಿಸ್ಟ್ ಗೆ ಹಾಕೊಂಡು ಅಲ್ಲಿ ಕ್ರಾಸ್ ಅಂಡರ್ ಆದಾಗ ನೀವು ಸೆಲ್ಲಿಂಗ್ ಅಪೋರ್ಚುನಿಟಿಯನ್ನ ನೋಡಬಹುದು"
+R market E 12:50 | Not well suited to NIFTY and Bank NIFTY (mostly range-bound); use it on selected stocks. | "ಈ ಸ್ಟ್ರಾಟಜಿ ನಿಫ್ಟಿ ಹಾಗೂ ಬ್ಯಾಂಕ್ ನಿಫ್ಟಿಗೆ ಅಷ್ಟೊಂದು ಸೂಟ್ ಆಗಿರ್ತಿಲ್ಲ"
+R entry E 11:11 | Zomato's cross-under came late in the day: plan the trade next morning, or ignore the first 5-minute candle and trade on the second. | "ಸೋ ನೆಕ್ಸ್ಟ್ ಡೇ ಮಾರ್ನಿಂಗ್ ನೀವು ಟ್ರೇಡ್ ಅನ್ನ ಪ್ಲಾನ್ ಮಾಡಬಹುದು"
+R entry E 11:38 | Even a crossover seen the previous day: next day wait five minutes and take the next candle as the confirmation candle. | "ಪ್ರಿವಿಯಸ್ ಡೇ ನಾವು ಕ್ರಾಸ್ ಓವರ್ ಅನ್ನ ನೋಡಿದ್ರು ಕೂಡ ನೆಕ್ಸ್ಟ್ ಡೇ ಫೈವ್ ಮಿನಿಟ್ಸ್ ವೇಟ್ ಮಾಡಿ ನೆಕ್ಸ್ಟ್ ಕ್ಯಾಂಡಲ್ ಅನ್ನ ನೀವು ಕನ್ಫರ್ಮೇಷನ್ ಕ್ಯಾಂಡಲ್ ಆಗಿ"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); longs only in the 10 largest gainers and shorts only in the 10 largest losers of the pool by the change from the previous close at 09:20 (the sj_morning snapshot, known at 09:20). | ""
+R indicator A - | Simple moving averages 10, 20 and 42 of the 5-minute closes, continuous across sessions. | ""
+R entry A - | The 09:20 candle is the confirmation candle when, at its close, the fast SMA is above both others and was not above both at the close of the 09:15 candle or of the previous session's 14:40 candle (a cross on the 09:20 candle, on the ignored first candle, or since the previous afternoon); otherwise, from the 09:25 candle to 14:45, a candle on which the fast SMA becomes above both others (it was not above both on the candle before). Stop-buy 0.05% above the confirmation candle's high, valid for the next 2 candles; mirror below the low for shorts. | ""
+R stop A - | Stop at the cross candle's low (high); no fixed target; exit at the next open after a candle closing with the fast SMA at or below the medium SMA (at or above for shorts); out at 15:10; only the day's first such cross is traded (one trade per stock a day). The desk's sizing applies. | ""
+T with_assumptions | the average type (simple), the stop-entry's validity and buffer, and the size and time of the gainers / losers list are not in the video; of her three exits the moving-average exit is coded; 'a cross seen the previous day' read as a cross since the previous session's 14:40 candle; trading only the day's first cross (even when its stop-entry does not fill) is ours
+V top gainers | R10 | 12:32 | how many names and at what time the list is read are not said | the 10 largest gainers (losers) at 09:20
+V crossover seen the previous day | R14 | 11:38 | how early on the previous day the cross may come is not said (her Zomato cross came late in the day) | a cross after the previous session's 14:40 candle, overnight or on the 09:15 candle, confirmed on the 09:20 candle

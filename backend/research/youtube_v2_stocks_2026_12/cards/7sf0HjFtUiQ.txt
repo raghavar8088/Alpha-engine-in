@@ -1,0 +1,24 @@
+video: 7sf0HjFtUiQ
+topic: india_stocks
+module: intraday-stocks
+summary: Learn2Trade session 27 (2021), the mother-daughter (multi-timeframe) approach: the higher timeframe gives the trend and the lower one the trade. Short swing: the daily trend with the 2-hour Supertrend (a Hindustan Unilever short); long swing: weekly with daily; intraday: the trend from the 2-hour chart and trades on the 15-minute chart near support or resistance, or on the 5-minute chart at the Bollinger band's mean; the same on the NIFTY (2-hour and 5-minute charts). Money management is the stop with 1.5, 2 or 3 times as profit. The 2021 auto-captions are badly garbled (full of 'sabsakraaib'): the stops are not readable (only 'vest ving' and 'stop los aaph prijarving'), so nothing is coded.
+instruments: NSE stocks; NIFTY
+timeframes: 2h, 15m, 5m, 1d, 1w
+style: intraday
+= J16-05 | Mother-daughter swing: the daily (weekly) trend with the 2-hour (daily) Supertrend, stop at the last swing or the previous candle, 1.5-3 times the stop
+R indicator E 08:25 | The 2-hour chart's Supertrend agrees with the daily trend (negative in the example). | "too avar lee chaart men bhee supar tren ektiv bol rahaa hai"
+R target E 10:13 | Money management: the stop decides, then 2, 1.5 or 3 times it as profit. | "hamaaraa manee mainejament sim rahegaa ki ham stopalos par dipend karenge usake baad too taaims van hoph taaims three taaims oph prophit"
+R stop E 10:13 | For the short, the stop at the last swing or the previous candle's high (garbled). | "us kain pichhale kaindal kaa haath bhee ho sakataa hai"
+R timeframe E 13:21 | The long swing uses the weekly chart as the mother. | "ek baar isako veekalee men kanvart karate hain"
+T incomplete | the daily trend rule is not readable (a trend line, a moving average and the Supertrend are all mentioned) and the stop is garbled ('vest ving'); a multi-day short read on 2-hour bars has no desk market (the daily book is long only on daily bars) and a weekly trend needs more history than the desk keeps
+= J16-06 | Intraday: the 2-hour trend, trades on the 15-minute chart from support (sell near resistance), cover near the opposite level
+R timeframe E 16:03 | Intraday: the trend from the 2-hour chart, the trades generated on the 15-minute chart. | "aur 15 minat ke hisaab se treet janaret karenge"
+R indicator E 16:03 | The 2-hour chart gives the trend. | "too aavar lie chaart se tren nikaalenge"
+R exit E 16:43 | Cover near the resistance (for the long side). | "aur apanaa rejistens ke paas men to phir apane ko kavar kar lenaa"
+T incomplete | the support / resistance (demand / supply) levels are drawn by eye; no stop is readable
+= J16-07 | Intraday (stocks and NIFTY): the 2-hour trend, buy (sell) at the 5-minute Bollinger mean while the trend holds
+R indicator E 19:36 | Take the trend from the 2-hour chart and watch the Bollinger pattern on the 5-minute chart. | "too aavar vichaar se tren nikaalie aur 5 minat se bolinjar paitarn ko dekhie"
+R stop E 19:36 | Enter near the mean with a stop (the stop's words are garbled). | "jab bheem ke paas men baadh vid stop los aaph prijarving"
+R market E 22:01 | The same on the NIFTY: its 2-hour chart and its 5-minute chart. | "yah niphtee ke chaart hai yah too aavar chaart hai"
+R entry E 22:01 | As long as it is positive and price comes to the mean, add (buy) there. | "jab tak yah pojitiv hai aur yah aapake meen ke paas men mil rahaa hai ab yahaan par aid karie"
+T incomplete | the stop is not readable ('stop los aaph prijarving', perhaps the previous swing); what makes the 2-hour and 5-minute charts 'positive' is not said

@@ -1,0 +1,16 @@
+video: GM3S0Zg1twM
+topic: india_stocks
+module: intraday-stocks
+summary: Booming Bulls on picking stocks from a watch list of 50-70 NIFTY 50 / F&O names by multi-timeframe price action: on the daily chart look for a good consolidation and a range breakout, or a support tested several times; on the 1-hour chart look for a trend line, a flag, a triangle or a double bottom; enter when the level breaks, stop below the day's low, targets at the earlier highs, about 1:2. For intraday the same reading moves down to 15 and 5 minutes (a sell below the day's low under a supply zone). Every level, zone and pattern is drawn by eye on the chart with no rule, so nothing is coded.
+instruments: NSE stocks
+timeframes: 1d, 1h, 15m, 5m
+style: intraday
+= J19-01 | Multi-timeframe support / resistance selection: a daily consolidation or support, an hourly trend line / flag / double bottom, enter on the level's break, stop below the day's low, 1:2
+R market E 02:45 | Build a watch list of 50-70 stocks (NIFTY F&O, NIFTY 50). | "Nifty F&O stocks. Nifty 50 stocks. And make any universe like this"
+R setup E 03:25 | On the daily chart, a good consolidation and a range breakout. | "I want the stock to do a good consolidation. And do a range breakout"
+R timeframe E 05:26 | Then shift to the 1-hour chart and look for a trend line. | "To shift on a small time frame. Like I will shift on 1 hour time frame"
+R entry E 06:06 | Enter when the resistance level breaks. | "If it breaks this level. Then our entry will be initiated"
+R stop E 06:06 | The stop below the day's low (3 December in the example). | "Our stop-loss will be. Below this day. Below 3 December"
+R timeframe E 15:32 | For intraday, read the same on 15 minutes instead of 1 hour. | "we are looking for these things at 1 hour time frame. You have to shift it to 15"
+R target E 18:56 | Plan the stop and target for about 1:2. | "We will get 1 is to 2 here"
+T incomplete | the consolidation, support / resistance and supply zones, trend lines, flags, triangles and double bottoms are all drawn by eye with no rule, and the targets are earlier highs picked on the chart; the stop's day is picked on the chart

@@ -1,0 +1,29 @@
+video: od_Eh1GkoSU
+topic: india_swing
+module: premium-strategies
+summary: Prateek Singh (LearnApp) teaches a trend-following technique with Williams fractals (objective swing highs and lows) and a 55-period EMA, on higher timeframes (monthly and weekly charts to learn; not 15 or 30 minutes). An uptrend resumes when, above the EMA, price breaks the higher of the last two swing highs (fractal up arrows); the exit, and the stop, is the break of a swing low; the downtrend is the mirror below the EMA. He adds that it does not predict, it only puts probability on your side, and shows a failed breakout. He trades NIFTY 50 stocks (NIFTY 100 at most), high-beta ones, never small caps. Coded on weekly candles built from the NSE daily bars of the NIFTY 50 stocks, long only (the daily pool is long only), with a stop-buy at the level; the weekly timeframe, the weekly renewal of the order and the trailing of the swing-low stop are our reading.
+instruments: NIFTY 50 stocks (monthly and weekly charts)
+timeframes: 1M, 1w
+style: swing
+= J30-02 | NIFTY 50 stocks: above the weekly EMA 55, a stop-buy at the higher of the last two weekly fractal swing highs; stop and exit at the break of the latest swing low (trailed) (NSE weekly from daily, long)
+R indicator E 02:10 | Williams fractals mark the swing highs (up arrows) and swing lows (down arrows) objectively. | "open Williams fractal and add that"
+R indicator E 02:56 | Add an exponential moving average of 55. | "add a moving average or an EMA an exponential moving average of 55 value"
+R timeframe E 02:56 | Not on 15 or 30 minutes; learn it on monthly and weekly charts. | "try not to use this on a lower time frame 15 minutes or 30 minutes"
+R entry E 05:00 | Above the EMA, take the higher of the last two swing highs: when price breaks it, the uptrend has resumed. | "as soon as price breaks that upward uh that price you are now in an uptrend"
+R filter E 05:00 | Two conditions: above the EMA, and two swing highs found. | "number one make sure you're above the EMA number two make sure you find two"
+R entry E 07:46 | The downtrend is the mirror: below the EMA, the break of the lower of two swing lows. | "make sure we're below the EMA second make sure we uh notice a"
+R exit E 09:52 | Long, you exit as soon as a swing low breaks. | "as soon as you break a swing low or a down triangle that's where we exit"
+R stop E 09:52 | The swing low is the stop. | "the swing low is basically your stop loss"
+R indicator E 02:48 | The Williams fractal's period is two. | "remember the period that you'll use is two"
+R market E 03:32 | Use it on a NIFTY 50 stock or an index, for liquidity; not on small caps. | "just make sure you are doing this on a nifty 50 stock or an index"
+R market E 06:10 | Stick to NIFTY 50 stocks (NIFTY 100 at most), high-beta ones. | "stick to um nifty 50 stocks or Nifty hundred I would say nifty 50 is better"
+R entry E 05:33 | The highest point of the swing highs: as soon as it is broken, that is the entry. | "the highest point of that Arrow as soon as it's broken that's your entry point"
+R entry E 09:27 | A gap up the next day above the level is a breakout too. | "as soon as there's a breakout the system says"
+R market A - | Desk version: NSE daily bars (NSED), long only, held overnight; only the NIFTY 50 stocks (sj_lib.NIFTY50, the constituents of 8 Nov 2026), without his high-beta choice (not measured); weekly candles built from the daily bars (ISO weeks). | ""
+R indicator A - | Williams fractals of period 2 (2 weeks each side) on the weekly candles, a swing known two weeks after it; EMA 55 of the weekly closes. | ""
+R entry A - | At each completed week whose close is above the weekly EMA 55, with two confirmed fractal highs and no weekly high since the higher of them above it: a buy-stop at that higher fractal high for the next week's daily bars, renewed each week while this holds (a daily open above it fills at the open). Once price has traded above the level, it is not traded again; a new level needs new fractal highs. | ""
+R stop A - | Stop at the latest confirmed weekly fractal low, below the level (no order when there is none); each newly confirmed higher fractal low raises the stop from the next daily bar; no target. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the timeframe (weekly of his "monthly and weekly"), the weekly renewal of the stop-buy and the stop trailed to each new swing low are our reading; long only on the daily pool; all NIFTY 50 stocks without his high-beta pick
+V high beta | R11 | 06:15 | no beta measure or threshold is given ("type Nifty stocks High beta" in a scanner) | not coded: every NIFTY 50 stock
+U The presenter says at 06:46 "this is not a buy and sell strategy", a way to read the trend; the entry, stop and exit he then describes (09:27-11:27) are coded as the trade.

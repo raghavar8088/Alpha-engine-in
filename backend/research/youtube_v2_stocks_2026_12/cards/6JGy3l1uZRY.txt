@@ -1,0 +1,7 @@
+video: 6JGy3l1uZRY
+topic: india_stocks
+module: intraday-stocks
+summary: A StockEdge product demo of its ready-made scans: price scans (stocks making a higher high on each of the last three days, all-time-high breakouts), filters by index, sector and market cap, volume and delivery scans (volume and delivered quantity many times their average), a weekly Supertrend turning to buy, a Bollinger band breakout, and fundamental scans (quarterly sales growth, dividend consistency, promoter or FII holding rising). Each scan only lists stock ideas: no entry, stop, target or exit is given anywhere (a search for entry, stop, target and profit words finds nothing), so the video holds no strategy to code.
+instruments: NSE stocks
+timeframes: 1d, 1w
+style: swing

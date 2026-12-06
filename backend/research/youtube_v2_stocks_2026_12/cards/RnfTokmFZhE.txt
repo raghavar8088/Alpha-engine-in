@@ -1,0 +1,25 @@
+video: RnfTokmFZhE
+topic: india_stocks
+module: intraday-stocks
+summary: Streak's "How to Backtest" episode 6 (Hindi): the opening range breakout, traded on the break of the high (long) or low (sell) of the day's first 15 minutes, usable intraday or for swing. The episode builds and backtests the long side on Streak with these settings: Buy; three stocks (Divi's Lab, Wipro and one the captions garble); candlestick chart; product CNC (delivery); 5-minute timeframe; quantity 1, maximum allocation Rs 50,000, capital-based position sizing; entry: close price crosses above the Opening Range (field high, range 15 minutes); exit: stop-loss 5% and target profit 10%; backtest 14 Sep to 12 Dec 2024. Every rule is a stated platform setting; only the long side is built.
+instruments: NSE stocks (delivery)
+timeframes: 5m
+style: swing
+= J11-05 | Streak ORB (CNC): a 5-minute close crossing above the first 15 minutes' high, stop 5%, target 10%, held until one is hit
+R setup E 00:04 | The opening range breakout trades the break of the high and low of the day's first 15 minutes. | "ham din ke pahale 15 minat kaindal ke haaee end lo ke brekaaaut ko tred karate hain"
+R entry E 00:40 | A break of the range high is a long position. | "jab kabhee bhee renj ke haaee kaa brekaaaut hotaa hai tab ham log vahaan par long saaid kee ek pojeeshan banaate hain"
+R entry E 00:40 | A breakdown of the range low is a sell position (not built in the backtest). | "is setaap ke lo kaa brekadaaun hotaa hai tab ham log vahaan par sel saaid kee pojeeshan banaate hain"
+R session E 00:40 | Usable intraday as well as for swing trading. | "is setaap ko aap intraade men bhee yooj kar sakate ho saath hee saath sving treding ke lie bhee yooj kar sakate ho"
+R market E 01:24 | The backtested strategy is a Buy strategy. | "ham baay karenge to yahaan par main baay silekted rahane doongaa"
+R market E 02:49 | Product CNC: delivery. | "yahaan par se main selekt karoongaa seeenasee yaanee ki dileevaree phormet"
+R timeframe E 02:49 | 5-minute timeframe. | "iseelie mainne yahaan par taaim phrem 5 minat set kar liyaa hai"
+R sizing E 02:49 | Quantity 1; maximum allocation Rs 50,000. | "maiksimam elokeshan men aap apanaa amaaunt set kar sakate hain to main yahaan par set kar detaa hoon 50000"
+R sizing E 03:29 | Position sizing: capital based. | "pojeeshan saaij taaiping men yahaan par main klik karoongaa end ise selekt kar doongaa kaipital besd"
+R entry E 03:29 | Entry condition: Close price crosses above Opening Range. | "sarch karenge kloj praais to yah mainne kloj praais silekt kar liyaa isake baad ham sarch karenge kroses abab"
+R entry E 03:29 | The Opening Range's field stays high; its range is changed from 5 to 15 minutes. | "ham pheeld men haaee rahane denge end renj men yahaan par 5 minat set hai"
+R stop E 04:09 | Exit: stop-loss 5% and target profit 10%. | "stop los men entar karoongaa 5 par end taaraget prophit men main set karoongaa 10 par"
+R market A - | Desk version: the NSE stock pool on 5-minute rows (NSE5), every stock (the video backtests three), long only, delivery: positions are held overnight until the stop or the target (no time exit); the desk's sizing applies (not the Rs 50,000 capital-based allocation). | ""
+R entry A - | From 09:30, buy at the next row's open when a 5-minute close is above the day's 09:15-09:30 high and the previous 5-minute close is at or below it; no signal on the 15:25 candle (its fill would fall on the next day); while flat, every new cross is a new entry (no daily cap). | ""
+R stop A - | Stop 5% below the fill and target 10% above the fill; one position at a time per stock. | ""
+T ready | every rule is a Streak setting shown in the video; the desk's pool and sizing replace the three demo stocks and the Rs 50,000 allocation; the sell side is described but not built, so not coded
+C performance | 05:02 | cumulative return of 6.65% on the three stocks | backtest 14 Sep to 12 Dec 2024 | "tab aapako yahaan par koomet 6.65 ke ritarns dekhane ko milate"

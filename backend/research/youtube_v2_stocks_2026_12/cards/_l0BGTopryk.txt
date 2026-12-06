@@ -1,0 +1,14 @@
+video: _l0BGTopryk
+topic: india_swing
+module: premium-strategies
+summary: An Upstox stock-selection session with Amit Goel (English, September 2026). After a NIFTY outlook, he builds a weekly momentum screener (stocks up at least 10% in the week with at least Rs 100 crore of weekly turnover: 65 names that week), then a subjective second layer: scanning each weekly chart by eye (channels respected, consolidation breakouts, possible reversals with RSI positive divergence) and matching the list with corporate announcements (order wins) using an AI tool. No entry, stop or exit rule is given for the candidates, and the confluence layer needs announcement data, so nothing is coded.
+instruments: NSE and BSE stocks (watch list); NIFTY ETFs
+timeframes: 1w, 1d
+style: swing
+= J28-04 | Weekly momentum screener (up 10% in the week, Rs 100 crore turnover) with a visual chart and corporate-announcement layer
+R filter E 25:07 | The momentum screen: stocks up at least 10% in the week. | "in momentum we want stocks which are up by 10% minimum"
+R filter E 25:07 | And at least Rs 100 crore of weekly turnover (no penny stocks). | "it should have with greater than or equal to 100 crores of weekly turnover"
+R setup E 26:37 | The next layer is subjective: scanning the charts visually. | "this is a subjective call you will you will possibly want to take"
+R entry E 34:29 | A stock moving in a channel and respecting its averages is joined at the channel's lower end. | "lower end of a particular channel we should be looking to join the rally"
+R filter E 42:04 | Reversal candidates need confirmation such as an RSI positive divergence. | "We should look for confirmation signals RSI positive divergence"
+T concept | a watch-list screener with no entry, stop or exit; the second layer is read by eye and the confluence uses corporate announcements (news data the desk does not have)

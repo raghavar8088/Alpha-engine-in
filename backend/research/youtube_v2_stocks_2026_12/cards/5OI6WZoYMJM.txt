@@ -1,0 +1,14 @@
+video: 5OI6WZoYMJM
+topic: india_index
+module: index-intraday
+summary: marketfeed Telugu (July 2026) tests a "simplest strategy" on a no-code backtester: buy a NIFTY call option at 09:16 every day and exit at 15:15, with 1:1, 1:2 and 1:3 premium stop / target combinations (30-point stop), then with a 15-minute opening-range breakout filter (buy only after the 09:15-09:30 high of NIFTY is breached), then with puts instead of calls. Every call version loses over the year; the point of the video is that trading without analysis loses. It is an experiment in option-premium points, not a recommended method, so nothing is coded.
+instruments: NIFTY options (calls and puts)
+timeframes: 15m
+style: intraday
+= J48-02 | Buy a NIFTY call at 09:16 (or after the 09:15-09:30 high breaks), fixed premium stop and target, out at 15:15 - shown to lose
+R entry E 00:03 | Buy a call at 09:16 and exit at 15:15, with no analysis. | "916 కి మనం కాల్ ఆప్షన్ ని బై చేసాం. 315 కి ఎగ్జిట్ అయ్యాము"
+R target E 00:45 | First tested with a 1:1 risk-reward, then 1:2 and 1:3. | "1:1 రిస్క్ రివార్డ్ తో కాల్ ఆప్షన్ ని బై చేసి చూద్దాం"
+R setup E 11:26 | The filter version takes the 09:15-09:30 range of the underlying. | "915 నుంచి 930 వరకు రేంజ్ పెట్టి"
+R no_trade E 14:16 | Even with a breakout filter, trading without analysis is likely to lose. | "బ్రేక్ అవుట్ లాంటి ఒక ఫిల్టర్ పెట్టుకొని మనం ట్రేడ్ చేసినప్పటికీ కూడా మనకి లాసెస్ వచ్చే ఛాన్సెస్ ఎక్కువ ఉంటాయి"
+C performance | 05:41 | the 1:1 call version lost about Rs 30,000 over a year | July 2025 - mid 2026, his backtest | "ఆల్మోస్ట్ 18 అంటే అది 19 అనుకోండి ఇది ఒక 11 అంటే ₹30,000 లాస్ వచ్చింది"
+T concept | an experiment the presenter shows to lose, in option-premium points (option prices are not in this package); not offered as a strategy

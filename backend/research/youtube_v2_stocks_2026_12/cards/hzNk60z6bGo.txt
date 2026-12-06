@@ -1,0 +1,10 @@
+video: hzNk60z6bGo
+topic: india_index
+module: index-intraday
+summary: Ask Dinesh Kumar (ADK Wealth, Hindi) on Bollinger Bands with an EMA on 5-minute candles: when a candle breaks the upper band while price is above the EMA the market is resilient; after a red candle wait for a green candle whose close is above the EMA line and enter there, expecting the band to be touched again; trend continuation while price stays above the EMA. The captions garble the EMA length and the band settings ('thirteen' / 'thirty') and no stop or target is given, so the method is incomplete.
+instruments: NIFTY
+timeframes: 5m
+style: intraday
+= J74-04 | Bollinger Band breakout with price above the EMA: buy the green candle closing above the EMA
+R entry E 07:16 | The green candle's close must be above the EMA line. | "us green kaindal kaa jo klojing hai vah thartee eksapensiv end riskee laain ke oopar"
+T incomplete | the EMA length and band settings are garbled; no stop-loss or target

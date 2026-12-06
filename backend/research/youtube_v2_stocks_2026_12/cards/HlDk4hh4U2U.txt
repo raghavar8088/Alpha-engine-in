@@ -1,0 +1,21 @@
+video: HlDk4hh4U2U
+topic: india_swing
+module: premium-strategies
+summary: Neeraj Joshi on momentum stocks for a short-to-mid-term hold (1 month to 1 year) with a stock screener (English captions). Filters: price within 10% of the 52-week high (no resistance overhead), 1-week average volume above 5 lakh, market cap above Rs 1,000 crore, Piotroski score above 7, last-12-month net profit above the previous year's, FII holding above 0%, and RSI between 50 and 70. Buy after your own chart check with the stop at the chart's support (not a 2-3% stop); book when RSI goes above 70 and comes back below it; also exit when the stock goes sideways for a long time. The screener rests on the 52-week high and on fundamental data the desk does not have, so nothing is coded.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= J24-08 | Momentum screener (within 10% of the 52-week high, Piotroski above 7, FII holding, RSI 50-70); stop at support, book when RSI falls back below 70
+R setup E 04:30 | Stocks at their 52-week or all-time high have no resistance overhead. | "Whichever stock is at its 52 week high Or at its all-time high"
+R filter E 05:27 | Current price above 0.90 times the 52-week high (within about 10% of it). | "And we will make it 0.90"
+R filter E 06:48 | 1-week average volume above 5 lakh. | "this should be more than 5 lakhs"
+R filter E 07:30 | Market cap above Rs 1,000 crore. | "The market cap should be over 1000 crores"
+R filter E 08:47 | Piotroski score above 7. | "Which we are assuming That it should be greater than 7"
+R filter E 09:28 | Net profit of the last 12 months above the last year's. | "Should be more than its last year's profit"
+R filter E 10:11 | FII holding above 0%. | "the holdings of FIIs, which are foreign institutional investors, should be more than 0%"
+R filter E 10:50 | RSI above 50 and below 70. | "we want that our RSI should be more than 50"
+R timeframe E 12:11 | A short-to-mid-term hold of 1 month to 1 year. | "which can be for 1 month to 1 year"
+R stop E 14:57 | Not a 2-3% stop: the stop goes at the support seen on the chart. | "So, if you are buying here, then your stop-loss will be here"
+R exit E 14:57 | Book the profit when RSI has gone above 70 and comes back below 70. | "But after going above 70, if it comes back below 70, then you have to book your profit"
+R exit E 16:19 | Exit also when the stock stays in consolidation for a long time (no momentum left). | "if the stock stays in consolidation for a very long time"
+T blocked | the screener needs the 52-week high (the desk keeps 56 sessions) and fundamental data (market cap, Piotroski score, net profit, FII holdings); the support stop is drawn by hand; a 1-month-to-1-year hold

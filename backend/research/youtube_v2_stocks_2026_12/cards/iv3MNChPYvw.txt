@@ -1,0 +1,11 @@
+video: iv3MNChPYvw
+topic: india_stocks
+module: intraday-stocks
+summary: Trading India's "secret method" for momentum stock selection: download NSE's monthly volatility data, sort the stocks by volatility and keep about 50 high-volatility names (then a few that move fast) as the intraday watchlist. How to trade them (entry, stop, target) is left to a later video, so this is a selection idea only.
+instruments: NSE stocks
+timeframes: 1d
+style: intraday
+= J81-02 | Watchlist of the most volatile stocks from NSE's monthly volatility data
+R setup E 02:41 | Work on a monthly basis (the volatility file). | "ham yahaan par manthalee besis par kaam karenge"
+R entry E 16:07 | How to trade them is a later matter. | "abhee kaise tred karanaa ye baad kee baat hai"
+T concept | a volatility watchlist only: no entry, stop or exit

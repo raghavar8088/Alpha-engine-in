@@ -1,0 +1,40 @@
+video: olPpKCP43WU
+topic: india_stocks
+module: intraday-stocks
+summary: Fortune Talks' price-action episode on gaps (English, 2022): gap types (breakaway, runaway, exhaustion; full gaps opening outside the previous day's range, partial gaps inside it), volume and the morning pullback, and four strategies. Never trade the first hour after a gap open. Full gap up: let the first hour form a range; if price pulls back to the previous day's high, buy the break of the first-hour high on good volume, stop below the previous day's high (enter with at least 1.5:1 if the range is very large); avoid gaps too far from any level; full gap down is the mirror. Partial gap up (open above the previous close, below the previous high): the gap zone (previous close to the open) acts as support; a pullback into it on lighter volume with a bullish signal (pin bar, engulfing) is bought above the signal candle, stop below the zone, at least 1.5:1 or the previous day's high; partial gap down is the mirror. Both families are coded on the 5-minute stock pool.
+instruments: NSE stocks
+timeframes: 5m, 15m
+style: intraday
+= J43-08 | Full gap beyond the previous day's high (low): after a pullback to that level, a fresh 5-minute close beyond the first-hour range on volume, stop past the previous day's level (past the breakout candle when the range is very large), 1.5R
+R no_trade E 08:44 | Never trade the first hour after a gap open: let its range form. | "do not trade the first hour after the market open in case of a gap opening"
+R setup E 09:26 | A full gap up opens above the previous day's high. | "let us talk about a full gap up that is open price of the gap up candle is higher than the previous day high"
+R entry E 10:10 | After a pullback to the previous day's high, take the continuation when price breaks above the first hour's high, with favourable volume. | "when the price actually breaks above the opening range high or the high that was formed during the first hour of market open"
+R stop E 10:51 | Stop below the previous day's high with a buffer; with a very large range, enter keeping at least 1.5 to 1. | "we can keep the stop loss below the previous day high level with a suitable buffer"
+R no_trade E 12:14 | A gap too far above the previous high leaves no level to trade from: stay away. | "trader it is better to stay away from such setups"
+R entry E 12:14 | Full gap down: after a pullback to the previous day's low, short the break of the first-hour low on high volume, stop above the previous day's low. | "if the price manages to break below this range low with a high amount of volume then we can enter"
+R stop E 10:51 | With a very large opening range, enter above the range keeping at least 1.5 to 1. | "in case if the open range high is very large we can actually enter a trade above the range"
+R stop E 11:09 | Then the stop goes below the breakout candle of the range. | "or below the breakout of the range candle loss"
+R stop E 13:06 | Short with a too large range: the stop just above the breakdown candle. | "keeping the stop loss just above the breakdown of the range candle low"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5). | ""
+R entry A - | A session opening above the previous day's high (long) or below its low (short). The first-hour range is 09:15-10:15. From 10:15 to 14:45, the first fresh 5-minute close beyond the range high (low), the candle before closing at or inside it, on a volume at least the mean of the 20 candles before it, provided the day's low (high) so far has come within 0.2% of the previous day's high (low); enter at the next open. One trade per stock a day. | ""
+R stop A - | Stop 0.1% beyond the previous day's high (low). When the first-hour range is very large (its high more than 1% above the previous day's high; short: its low more than 1% below the previous day's low), the stop goes 0.05% beyond the breakout candle's low (short: its high) instead. Target 1.5R (the only reward-to-risk the video states); out at 15:10. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | the pullback "to the previous day's high" (within 0.2%), "favourable volume" (the 20-candle mean), the "very large" range (1%) and the 1.5R target for the normal case are our numbers
+V very large range | R7 | 10:51 | "very large" has no number | the range high more than 1% above the previous day's high (low more than 1% below its low); the 1% is ours
+= J43-09 | Partial gap: a pullback into the gap zone (previous close to open) on lighter volume, a pin bar or engulfing candle on rising volume, entry beyond it, stop just past the zone, 1.5R
+R setup E 14:23 | The previous close and the day's open together form a zone that acts as support (resistance). | "instead of considering both these levels as separate entities we will look at them as a zone"
+R setup E 14:23 | A partial gap up opens above the previous close but below the previous day's high. | "partial gap up that is open price is above the previous day close but still below the previous day high level"
+R entry E 15:04 | The pullback tests the gap on lighter volume; a bullish pin bar or engulfing pattern is the signal. | "tests the gap with lighter volume which tells us that the price does not have enough legs"
+R entry E 15:04 | Enter above the reversal candle's high. | "we can wait to ender above the reversal candlestick high"
+R stop E 15:48 | Stop just below the gap zone; at least 1.5 to 1, or target the previous day's high. | "we can place the stop loss just below the gap zone and we can fix a reward to risk of at least 1.5"
+R entry E 16:35 | Partial gap down: the pullback tests the gap from below on smaller volume and a bearish engulfing or pin bar gives the short. | "any bearish signal such as a bearish engulfing candle or a beer spin bar gets triggered it is our opportunity to short"
+R filter E 15:28 | Look for a rise in volume when prices start to rise. | "we can also look for a rise in the volumes when the prices starts to rise"
+R filter E 16:58 | The short's move must come with high enough volume. | "we will also have to check if there is high enough volume associated with this particular move"
+R stop E 17:04 | The short's stop goes just above the gap. | "place the stop loss just above the gap for safety"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5). | ""
+R entry A - | Partial gap up: the open is at least 0.2% above the previous close and below the previous day's high. From 10:15 (no trade in the first hour) to 14:45, the first candle whose low reaches the gap zone (at or below the day's open) and that closes above the previous close as a hammer (lower wick at least twice the body, close in the top third) or a bullish engulfing candle, where the 3 candles before it (the pull-back) average less volume than the 20 candles before them and its own volume is above the previous candle's: a buy-stop 0.05% above its high, valid for the next 3 candles. Partial gap down: the mirror (a shooting star or bearish engulfing candle), its volume also at least the mean of the 20 candles before it ("high enough"). One trade per stock a day. | ""
+R stop A - | Stop 0.1% beyond the previous close, the gap zone's far edge (short: 0.1% above it); target 1.5R; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the gap's minimum size (0.2%), the touch of the zone, the candle shapes, "lighter volume" (the 3 pull-back candles against the 20 before), "rising" and "high enough" volume and the 1.5R choice are our numbers
+V lighter volume | R3 | 15:04 | lighter than what is not said | the mean volume of the 3 candles before the signal below the mean of the 20 candles before those
+V high enough volume | R8 | 16:58 | not measured | the signal candle's volume above the previous candle's and at least the mean of the 20 candles before it

@@ -1,0 +1,11 @@
+video: shZsv25_zzg
+topic: india_stocks
+module: intraday-stocks
+summary: Kushal Varshney's intraday stock selection: after 9:20, find the strongest and the weakest of 11 sectors and pick the top-performing stocks of the strongest sector trading above the previous day's high (a second, manual method lists five stocks). The trading strategy for these stocks is left to a later video. Sector indices are not in the desk's data and no trade plan is given.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J91-02 | After 9:20: the top sector's top stocks above the previous day's high
+R setup E 05:18 | After 9:20, check which of the 11 sectors is on top. | "9:20 ke baad phir mujhe chek karanaa hai ki kaun sektar itane sektars men se 11 sektar men se sabase jyaadaa top par hai"
+R entry E 08:09 | The strategy for them comes in the next video. | "ab isamen stretajee kyaa hone vaalee hai? yah ham agalee veediyo men diskas karenge"
+T concept | selection only (no entry, stop or exit); it also needs sector indices, which the desk does not have

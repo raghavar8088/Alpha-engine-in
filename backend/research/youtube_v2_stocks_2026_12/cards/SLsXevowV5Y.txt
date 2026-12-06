@@ -1,0 +1,20 @@
+video: SLsXevowV5Y
+topic: india_stocks
+module: intraday-stocks
+summary: The Akshay Dutta (Bengali) on the 9-21 EMA crossover for stocks (5-minute candles for intraday and scalping, larger frames for swing). When the 9 EMA crosses above the rising 21 EMA, take the candle there: entry at its high, stop at its low (or below the 21 EMA), target twice the stop; the mirror for the 9 EMA crossing below a falling 21 EMA. Complete; how long the entry order stays and 'rising' are not defined.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J72-02 | EMA 9 crossing EMA 21, every cross a trade: stop-entry beyond the cross candle, stop at its other end, 1:2 (5-minute stocks)
+R timeframe E 04:12 | Intraday and scalping traders use it on 5-minute candles. | "ইন্ট্রাডে স্কাল্পিং করবেন তারা কিন্তু পাঁচ মিনিটের টাইম ফ্রেমে এই স্ট্র্যাটেজিটিকে কাজে লাগাবেন"
+R setup E 02:04 | The 21 EMA is rising from below and the 9 EMA crosses it. | "নিচ থেকে উপরের দিকে উঠছে. তো এই এক্সপোনেনশিয়াল মুভিং এভারেজকে ন দিনের এক্সপোনেনশিয়াল মুভিং এভারেজ যদি ক্রস করে দেয়"
+R entry E 03:18 | Entry at that candle's high, stop at its low. | "সেই ক্যান্ডেলের হাই আপনি এন্ট্রি বানাচ্ছেন সেই ক্যান্ডেলের লো আপনি স্টপ লস নিচ্ছেন"
+R target E 02:52 | The target is twice the entry-to-stop distance. | "এন্ট্রি থেকে স্টপ লসের যে ডিস্টেন্স সেটার কিন্তু দ্বিগুনে আমরা কি নেব"
+R entry E 03:34 | Selling side the same, when the 21 EMA falls and the 9 crosses it from above. | "সেলিং সাইডেও সেম যখন আমাদের 21 ইএমএ এইভাবে ফল করবে"
+R entry E 06:57 | Every time it crosses from below, build a long position; | "যখন যখন ক্রস করবে নিচের থেকে উপরের দিকে তখন আপনি এখানে লং পজিশন বানাবেন"
+R entry E 07:05 | every time it crosses from above, a short. | "যখন যখন উপর থেকে নিচের দিকে ক্রস করবে তখন আপনি এখানে শর্ট পজিশন বানাবেন"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); EMA 9 and EMA 21 of the 5-minute closes, continuous across sessions. | ""
+R entry A - | From the 09:20 candle to 14:45, a candle on which the EMA 9 crosses above the EMA 21 while the EMA 21 is higher than 3 candles before: stop-buy 0.05% above that candle's high, valid 2 candles (mirror for shorts with a falling EMA 21). Every cross may trade: no daily cap, one position per stock at a time (a cross while a trade is open is skipped). | ""
+R stop A - | Stop at the cross candle's low (high); target 2R; out at 15:10. | ""
+T with_assumptions | 'rising' read as higher than 3 candles before; the order's buffer and life are ours; one position at a time is the desk's (a cross during an open trade is not taken)
+V every time it crosses | R6 | 06:57 | no daily number is given | every qualifying cross is a trade (no daily cap), one position per stock at a time

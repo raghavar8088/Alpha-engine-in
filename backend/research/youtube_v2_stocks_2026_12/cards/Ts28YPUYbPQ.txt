@@ -1,0 +1,22 @@
+video: Ts28YPUYbPQ
+topic: india_stocks
+module: intraday-stocks
+summary: Strategic Stocks backtests a subscriber's opening-range strategy for gap days on F&O stocks: the first 10 minutes (two candles) form the opening range; on a gap the trade is the close beyond the range, buying above its high or shorting below its low, with conditions that the range stays on the gap's side of the previous close; the stop is the range's other side and the target 2.25 times the risk. The auto-captions are badly garbled, so the gap definition and the side of each gap are read from partly garbled words.
+instruments: NSE F&O stocks
+timeframes: 5m
+style: intraday
+= J77-04 | Gap-day 10-minute opening range: a close beyond it (direction unreadable: continuation or fade), stop at its other side, 2.25R (5-minute stocks)
+R setup E 01:06,01:11 | The opening range is the first two candles, the first 10 minutes. | "pahale do kaindals at maich pahale 10 minat men"
+R setup I 01:41,01:51 | The gap: the open below the previous day's low, or above the previous day's high (garbled words). | "jab aapakaa opaning aaph to praais jo hai vah preeviyas se haaee ke oopar rahataa hai"
+R entry I 02:15 | Buy when the opening-range high breaks; short when the opening-range low breaks (garbled words). | "baay aapako karanaa hai jab aapakaa to bring renj haaee jo phevaret karataa hai aur shot aapako karanaa hai jab aapakaa opaning renj laanch hai"
+R entry I 02:33 | The short comes when the next candle closes below the opening-range low. | "jab hamaaraa nekst kaindal trak klojing jo hai vah opaning renoo jee lo ke neeche hai"
+R filter I 03:07,03:18 | For the short the range high must stay below yesterday's close (and the range low above it on the other side). | "apanee renj haaee jo hai vah saaid men aapakaa yastarade kloj ke neeche hee rahanaa chaahie"
+R stop I 03:41 | The stop is the other end of the opening range (its low for a long). | "meraa stopalos jo hai vah upanivesh lo rahegaa"
+R target E 03:58 | The reward is 2.25 times the stop: a 100-point stop asks 225 points. | "agar aapakaa phez kaa stopalos hai to aapako 225 points kaa prophit rakhanaa paregaa"
+R market E 04:24,04:34 | Tested on F&O stocks, intraday with 5x margin. | "mainne intraade mauj le rakhaa hai ₹1 kaa matalab ektres 5x kaa maarjin"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5). | ""
+R setup A - | A gap day: the 09:15 open above the previous session's high (gap up) or below its low (gap down). The opening range is the high and low of the 09:15 and 09:20 candles, complete at 09:25. | ""
+R entry A - | Gap up: buy at the next open after the first 5-minute close above the range high, if the range low stayed above the previous close; gap down: short after the first close below the range low, if the range high stayed below the previous close. 09:25 to 14:45; one trade per stock a day. | ""
+R stop A - | Stop at the other side of the range; target 2.25R; out at 15:10; desk sizing. | ""
+T incomplete | the captions are too garbled to read the trade's direction with confidence: the fragments at 02:02 and 03:07-03:25 suggest a fade (gap down: buy the range-high break with the range high below yesterday's close; gap up: short the range-low break with the range low above it), while the first reading coded continuation; the essence is never guessed, so no account (code kept inactive); the backtest's candle size is unclear too
+U Whether each gap trades its own side or fades it cannot be read with confidence (02:02 and 03:07-03:25 lean to the fade).

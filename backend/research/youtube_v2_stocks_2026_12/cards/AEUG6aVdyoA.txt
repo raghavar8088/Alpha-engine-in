@@ -1,0 +1,23 @@
+video: AEUG6aVdyoA
+topic: india_stocks
+module: intraday-stocks
+summary: Zebu interview with Santosh, a full-time trader from Coimbatore, on trading the open from the NSE pre-open data. An open above yesterday's high is a gap up, below yesterday's low a gap down (between the previous close and yesterday's high is a positive open, between it and yesterday's low a negative open). On a gap up, as soon as spot (and futures) hold steady above the open, jump in long (he buys calls of F&O stocks or the index, because call sellers panic); if price comes back below the open, book the loss and close; mirror on a gap down. The setup is the first five minutes (9:15 to 9:20) and the trade is finished within about five to ten minutes; every stock that fits is traded, wide bid-ask stocks avoided. The gap's minimum size is answered only with option-premium examples; the exact exit time is not fixed. Blocked on the desk: the trade lives inside 09:15-09:20 and the desk's stock rows are 5-minute candles.
+instruments: NSE F&O stocks and the index (options of them)
+timeframes: 1m, 5m
+style: intraday
+= J53-01 | Gap beyond yesterday's high (low): long (short) once the first 5 minutes hold beyond the open, stop at the open, out within 5-10 minutes
+R setup E 01:44 | An open above yesterday's high is a gap up; an open below yesterday's low is a gap down. | "எஸ்டர்டே ஹைக்கு மேல ஓபன் ஆகுறத நான் கேப் அப்னு நான் எடுத்துக்கிறேன்"
+R setup E 01:50 | Gap down: the open below yesterday's low. | "எஸ்டர்டே லோக்கு கீழ ஓபன் ஆகுறத வந்து கேப் டவுன் எடுத்துக்கறேன்"
+R market E 13:50 | Every stock that fits the setup in the pre-open is traded; no list is prepared the day before. | "இந்த ஸ்ட்ரேடஜிக்கு பொருந்தக்கூடிய அனைத்து ஸ்டாக்கையுமே நம்ம ட்ரேட் பண்ணனும்"
+R entry E 10:28 | On a gap up it is enough that spot and futures stay steady above the open (he watches 5 to 10 minutes); then enter. | "அந்த ஓபனுக்கு மேல ஸ்டேபிளா நின்னா போதும்"
+R entry E 11:12 | Gap down: spot and futures staying below the open means a fall; enter short. | "அதே மாதிரி கேப் டவுன் ஏற்படுதா நமக்கு ஓபன் கீழேயே ஸ்பாட்டும்"
+R stop E 10:45 | If price comes back below the open, book the loss per the setup and close (no reverse trade). | "அப்ப உடனே அவங்க பிலோல வராங்கன்னா அந்த ட்ரேட் செட்டப் படி லாஸ் புக் பண்ணிட்டு"
+R session E 11:47 | The setup is 9:15 to 9:20 only, five minutes. | "நம்ம வந்து ட்ரேட் செட்டப்பே வந்து ஒரு 9:15 டு 920 தான்"
+R exit E 07:17 | The trade is finished within these five minutes, catching the opening momentum. | "இந்த ஒரு பைவ் மினிட்ஸ்லயே ஒரு ட்ரேட பினிஷ் பண்ணனும்"
+R filter E 16:07 | Avoid stocks with a large gap between bid and offer. | "பிட் ரேட்டுக்கும் ஆபர் ரேட்டுக்கும் கேப் அதிகமா இருக்கோ அதை ட்ரேட் அவாய்ட் பண்ண தெரியணும்"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), the stock itself instead of its options (the desk has no stock option chains); every stock whose 09:15 open is above the previous session's high (below its low). | ""
+R entry A - | Long when the 09:15-09:20 candle never trades below the open and closes above it (short: never above, closes below): buy (sell) at the 09:20 open. | ""
+R stop A - | Stop at the day's open; out at the open of the 09:30 candle (ten minutes after the entry) if the stop has not been hit; one trade per stock a day. The desk's sizing applies. | ""
+T blocked | needs 1-minute stock rows: the video trades inside 09:15-09:20 and says waiting for a 3- or 5-minute candle loses the move (07:46, 08:44, 11:47), while the desk's stock rows are 5-minute, so the earliest entry is 09:20, after the video's window (lead's review, 6 Dec; the A-rules above describe the kept, inactive code); also: the gap's minimum size is answered only in option premiums; the futures half of 'spot and futures hold beyond the open' cannot be checked (no stock-futures rows); stocks instead of their options
+V steady above the open | R4 | 10:28 | how long and how steady is not fixed (1, 2 or 5 minutes; 5 to 10 overall) | the first 5-minute candle stays on the open's side
+V gap size | R1 | 12:31 | 'how many percent works' is answered with option premiums only | any open beyond the previous high (low)

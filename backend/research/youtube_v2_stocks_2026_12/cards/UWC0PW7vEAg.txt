@@ -1,0 +1,32 @@
+video: UWC0PW7vEAg
+topic: india_stocks
+module: intraday-stocks
+summary: Trading with Groww's simple equity intraday strategy (Hindi; the auto-captions are badly garbled). Pick the stocks whose first 5-minute candle has more volume than the first 5-minute candles of the last three days, rank them by how many percent today's volume is above, and trade the top 10 a day (the backtest used the NIFTY 50 components since 2016). Trade the first 5-minute candle's breakout: buy when its high breaks, sell when its low breaks; the stop is the other side of that range and the target twice the stop. Capital is split equally among the trades; one variation sizes by the stop distance and another adds any indicator as a filter (a pivot example, too vague to code). Complete; the end-of-day exit time is not legible.
+instruments: NSE stocks (NIFTY 50 in the backtest)
+timeframes: 5m
+style: intraday
+= J02-01 | First 5-minute candle volume above the last 3 days' first candles, top 10 by that excess, its high (low) broken, stop at the other side, 2R (5-minute)
+R market E 15:17 | The backtest used the NIFTY 50 components since 2016 (large capital should stay in NIFTY stocks; small capital can use midcaps). | "2016 men niphtee ke kanponent se unamen se hamane yah roos ko aaidentiphaaee kiyaa hai"
+R filter E 21:35 | Stock selection: today's first 5-minute candle volume is higher than the first 5-minute candle volume of the last three days. | "laast three dej ke pharst phaaiv minits 10 ke volyoom se aaj kaa volyoom jyaadaa hai"
+R filter E 15:57 | Rank the stocks by how many percent today's first 5-minute volume is above the last three days'. | "jo aaj kee pharst phaibrik kee volyoom hai vo kitane parasent se laabh teen din se jyaadaa"
+R filter E 15:17 | Trade the top 10 stocks of the day. | "end yor top ten stok hai usee din par ham top ten top koee gret karenge"
+R filter E 16:27 | The ranking applies only when more than 10 stocks qualify. | "bat this onalee epleekebal agar hamaare jo nanbar obstraktiv 10 se jyaadaa"
+R filter E 15:06 | On a day when only three stocks have such volume, only those are traded. | "keval teen staaph men aise volyoom aa rahe ho"
+R filter E 07:14 | Today's first 5-minute candle must have the most volume of the last three days (above the largest of the three). | "end d laast three dej sabase jyaadaa volyoom aaj kee 5 minat chainal men honaa chaahie"
+R entry E 07:40 | Mark the first 5-minute candle's high and low (the opening range); buy when the high breaks, sell when the low breaks. | "ham usakaa haaee end usakaa lon maaph kar lenge ab jab bhee aapakaa jo haaee hai vah toot hai"
+R stop E 08:22 | The stop is the other side of the opening range. | "hamaaraa adar saaid oph d opaning renj hai"
+R stop E 16:43 | For a long, the first 5-minute candle's low is the stop-loss. | "anju 5-minute kaindal kar lo hai vah meraa topales ho jaaegaa"
+R target E 21:35 | The target is twice the stop-loss. | "jitanaa hamaaraa stopalos hogaa usase dabal hamaaraa taaraget hogaa"
+R sizing E 16:43 | The capital is divided equally among the trades. | "bilkul hamaare kaipital ko har tren men divaaid karane vaale hain"
+R sizing E 18:47 | Variation: the position size varies with the stop-loss distance. | "stopalos ke saath parasentej vaaij ke saath hamaare jo pojeeshan saaij hai vah bhee vairee ho sakataa hai"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock (the desk has no NIFTY 50 membership list); the desk's sizing applies (0.25% of equity at risk a trade, at most 4 positions open), not the equal split. | ""
+R filter A - | At 09:20, per session: the stocks of the morning snapshot whose 09:15 5-minute candle volume (v0920) is above their v0920 on each of the snapshot's 3 previous dates (all three present) qualify; they are ranked by v0920 / the largest of those three, and the 10 largest trade (all of them when 10 or fewer qualify); ties by name. | ""
+R entry A - | From 09:20: a stop-buy Rs 0.05 above the 09:15 candle's high and a stop-sell Rs 0.05 below its low; the first to fill is the trade and cancels the other; valid through the candle ending 14:45; one trade per stock a day. | ""
+R stop A - | Stop at the 09:15 candle's other end (its low for a long, its high for a short); target 2R from the fill; out at 15:10 when neither is hit (the video's square-off time is not legible). | ""
+T with_assumptions | the desk pool replaces the NIFTY 50; the percent excess is measured over the largest of the three earlier first candles (the video's 'above the last three days'); the entry buffer, the order window and the square-off time are not in the video; the desk holds at most 4 positions at once, so at most 4 of the day's 10 picks are open together
+C performance | 12:24 | a backtest of the NIFTY 50 stocks without charges; the return and drawdown figures are garbled (12%, 22%, 60%, 400% are heard) | about 2016-2022 | "total ritan in laast phaaiv eeyars in a diked test kiyaa hai vah olamost 12%"
+U the exit when neither the stop nor the target is hit is not legible in the captions (09:06)
+= J02-02 | Variation: the same volume-picked 5-minute breakout with an extra indicator filter, e.g. the first 5 minutes touching the pivot R1
+R filter E 18:07 | Add any indicator of your choice as an extra filter, for fewer stocks and more confirmation. | "isamen ham koee bhee apane man kaa indiketar aid kar sakate hain"
+R filter E 18:07 | Example: with pivot points, the price touching R1 within the first 5 minutes gives the confirmation. | "pharst 5 minat ke andar kaa vo proparalee se aar 181 ko tach kar rahaa hai"
+T incomplete | the pivot filter is only an example: its level is garbled ('aar 181', likely R1); which side it confirms and the rule for shorts are not stated

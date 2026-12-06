@@ -1,0 +1,13 @@
+video: HdS_SIJ0fUY
+topic: india_stocks
+module: intraday-stocks
+summary: Smart Trader's "100 EMA + Supertrend" trick (English and Hindi; the Hindi half is mostly lost in the auto-captions): an exponential moving average of 100 and a Supertrend (7, 3); take the Supertrend's buy and sell signals on the EMA's side, avoiding signals too close to the EMA, and follow no signal after 14:30. He leaves the target and the stop to each trader's own risk, so the method has no exit and is not coded.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J46-02 | Supertrend (7, 3) signals taken on the EMA 100's side, away from it, none after 14:30
+R indicator E 03:05 | A 100-period exponential moving average. | "moving average 100 period"
+R indicator E 03:05 | Supertrend with 7 and 3. | "super Trend 7 and three so super TR default setting 7 and three done"
+R no_trade E 07:01 | No signal is followed after 14:30. | "after 230 you don't follow any signal"
+R stop E 05:34 | Target and stop are left to each trader's own risk. | "I would suggest Target and stop loss as per your risk"
+T incomplete | no stop or target is given ("as per your risk"); the distance from the EMA that counts as "too close" is not stated; the Hindi explanation is garbled in the captions

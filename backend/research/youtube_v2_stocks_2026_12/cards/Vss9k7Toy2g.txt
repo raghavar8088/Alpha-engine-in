@@ -1,0 +1,11 @@
+video: Vss9k7Toy2g
+topic: india_stocks
+module: intraday-stocks
+summary: An Alice Blue Tamil webinar (Gokul Prasanth) on intraday momentum indicators and risk management: risk 1% of capital per trade and size the quantity from the stop distance, use ATR to place stops beyond support / resistance, a single Supertrend for direction, order flow. No complete trading method is given.
+instruments: NIFTY options; NSE stocks
+timeframes: 3m, 15m
+style: intraday
+= J88-02 | 1% risk per trade with ATR-based stops (risk management)
+R sizing E 11:09 | Risk capital times 1% per trade. | "கேப்பிடல் இன்டு 1% தென் நீங்க வந்து நீங்க ஸ்டாக்ல பண்றீங்கன்னா"
+R indicator E 03:31 | ATR is the indicator he relies on (for stops). | "ஏடிஆர் அப்படிங்கற ஒரு இண்டிகேட்டர்"
+T concept | risk management and indicator talk: no entry, stop or exit rule for a setup

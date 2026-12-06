@@ -1,0 +1,30 @@
+video: eeZsg88TNSA
+topic: india_stocks
+module: intraday-stocks
+summary: A Streak (Zerodha's strategy platform) webinar in Hindi on intraday trading: choosing intraday stocks (liquid, moving but not wildly volatile, high volume), then two strategies built and backtested on the platform, a pre-market scanner and an option implied-volatility scanner, and common pitfalls (no plan, too much leverage, illiquid stocks, carrying a losing intraday position overnight). Example 1 buys NIFTY call options on 5-minute NIFTY 50 signals (a Fisher Transform crossing above zero, a Supertrend filter and a low-volatility condition) with a 50% stop and a 30% target on the premium; example 2 is a multi-timeframe stock-basket strategy (one-hour trend, small-timeframe entry). The auto-captions are badly garbled: the indicator settings, the volatility condition and almost all of example 2 cannot be read, and the scanners have no trade plan, so nothing is coded.
+instruments: NIFTY options (NIFTY 50 index signals); NSE stock basket; NIFTY 50 stocks; NIFTY / Bank Nifty option contracts
+timeframes: 5m, 1h
+style: intraday
+= J11-01 | NIFTY 5-minute Fisher Transform crossing above zero with a Supertrend filter and low volatility: buy the ATM call, 50% stop, 30% target on the premium
+R timeframe E 06:49 | 5-minute candles. | "5 minat kaa taaim phrem rahegaa"
+R market E 06:49 | The trade is taken in NIFTY's option contracts, not the index. | "hamen indeks par tren naheen lenaa hai hamen lenaa hai in its opshan"
+R market E 07:30 | Call options: the ATM strike and one strike below it. | "klik karoongaa kontraikt taaip kol ophis kol opshan par ham treding karanaa chaahate hain"
+R indicator E 09:32 | The indicators are checked on the NIFTY 50 index, not on the option contract. | "hamen niphtee-50 sinbal par chek karanaa hai"
+R indicator E 04:44 | Fisher Transform, Supertrend and an ATR trailing stop-loss indicator (garbled captions). | "eteeaar treling stopalos indiketar solar phishar traansaported"
+R entry E 05:24 | The Fisher Transform crossing above the zero line is the bull signal. | "kros v karataa hai to use sirph bal signal maanaa jaataa hai"
+R filter E 05:24 | A Supertrend condition is added to confirm the trend. | "lekin hamane kandeeshan aid kiyaa hai supar send kaa"
+R filter E 05:24 | Enter while volatility is low (cheaper premium, gain from a volatility rise); the condition itself is garbled. | "volit yah lo hai to opshan preemiyam lo hogaa"
+R stop E 12:25 | Stop-loss 50% and target 30%, on the option. | "stopalos 50% taaraget thartee parasent sinsiyar opshans straitejee hai"
+R management E 12:25 | A trailing stop-loss is used (its setting is not legible). | "seting stop los treling stopalos kaa istemaal kar rahaa hoon"
+T incomplete | the Fisher Transform's length, the Supertrend settings, the low-volatility condition (range against ATR) and the trailing stop are garbled in the auto-captions; the stop (50%) and target (30%) are percentages of the option premium with no index-point equivalent stated; only the call side is shown
+C performance | 13:49 | weekly backtest results of 60%, 50% and 74% shown on the platform | NIFTY options backtest, 2021 | "ritarns rijalts veekalee yahaan par dekhane ke lie mil rahaa hai 60% 50% 74 par sent"
+= J11-02 | Multi-timeframe stock basket: a one-hour trend check, entry on a smaller timeframe (unreadable)
+R market E 19:51 | The strategy runs on a basket of stocks created on the platform. | "jo men bil stoks ham yahaan par aid kar dete hain ek baasket men"
+R setup E 20:33 | A one-hour condition sets the overall direction. | "van aavar in the ovaraol par hamen kyaa chek karanaa hai"
+T incomplete | the auto-captions of the whole example are unreadable: the one-hour condition, the entry signal, the stop and the target cannot be recovered
+= J11-03 | Pre-market scanner: NIFTY 50 stocks whose pre-market price is 2% above the previous close
+R setup E 25:00 | Scan NIFTY 50 stocks for a pre-market price 2% above the previous close. | "usase 2% aap ho chukaa hai pree maarket praais"
+T concept | a scanner with no trade plan (no entry, stop or exit); the pre-market price is also not on the desk
+= J11-04 | Option scanner: contracts whose implied volatility has risen over the last 3 candles
+R setup E 28:41 | List the option contracts whose implied volatility keeps rising over the last 3 candles. | "vah kontraikt jisamen inplaaid vo dee lagaataar barh rahaa hai laast 3 chainal se"
+T blocked | needs option implied volatility (no option data on the desk) and gives no trade plan

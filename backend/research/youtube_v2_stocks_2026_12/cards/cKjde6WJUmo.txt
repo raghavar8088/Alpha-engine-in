@@ -1,0 +1,17 @@
+video: cKjde6WJUmo
+topic: india_stocks
+module: intraday-stocks
+summary: Angel One's "gap and go" lesson (Rajat Raja, Hindi) for NIFTY, Bank Nifty and stocks. After a gap up assume the market goes further up (buy the call or the stock), after a gap down further down. Do not chase the open: wait for a pullback against the gap to a support (the previous day's high or low, or 50% / 61.8% of the gap from the previous close to the open), then enter on a reversal candle there (a big green or marubozu candle, a pin bar or hammer; a shooting star for gap downs); if the market instead forms a tight range after the gap, take the range's breakout in the gap's direction. No stop-loss and no target or exit is given, so the method is not coded.
+instruments: NIFTY and Bank Nifty (options); NSE stocks
+timeframes: not stated
+style: intraday
+= J29-02 | Gap and go: after a gap, a pullback to the previous day's level or 50-61.8% of the gap, a reversal candle in the gap's direction (or a range breakout)
+R setup E 03:06 | Gap up: buy (a call option); gap down: buy a put. | "gaip ap hogaa to hamen baay entree lenee hai kol opshan baay karanaa hai"
+R market E 03:51 | Stock traders buy (short) the stock itself. | "aap stok men tred karate hain to stok baay karanaa hai"
+R setup E 04:31 | After a gap up, wait for a pullback with red candles. | "aapako praais men pulwak aane kaa vet karanaa hai"
+R setup E 04:31 | The support: the previous day's high or low, or 50% (61.8%) of the gap. | "saport men aap preeviyas de haaee yaa preeviyas de lo jo bhee aapako mile usako le sakate hain yaa 50%"
+R setup E 05:15 | The gap range runs from the previous day's close to today's open. | "pichhale din kaa kloj huaa hai vahaan se leke maarket jab opan huaa hai vahaan tak kee ek renj banaanee hai"
+R entry E 05:15 | At the support, a big green, marubozu, pin bar or hammer candle gives the long entry. | "ek maaru bruzu kaindal dekhane ko milatee hai yaa ek pin baar kaindal dekhane ko milatee hai"
+R entry E 06:41 | In a gap down, a shooting star after the pullback to resistance gives the short entry. | "shooting staar paitarn phorm hote hue kaindal dekhane ko milatee hai to aap ek entree le sakate hain"
+R entry E 06:41 | If a range forms after the gap instead, enter on its breakout. | "renj banane ke baad aapako renj brek aaut pe entree le lenaa hai"
+T incomplete | no stop-loss and no target or exit is stated; the support is any of four levels "whichever you get"; the timeframe is not given

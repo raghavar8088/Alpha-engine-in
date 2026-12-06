@@ -1,0 +1,47 @@
+video: l7wsnRKwrqE
+topic: india_stocks
+module: intraday-stocks
+summary: A FYERS webinar with Kirti Agrawal on Camarilla pivots for intraday trading (Hindi). Only the L3/H3 (S3/R3), L4/H4 and the extended L5/H5 (and L6/H6) levels are kept. Between L3 and H3 is the reversal zone of responsive traders: buy when price takes support at L3 (stop a little below L4, the only target H3) and sell below H3 (stop a little above H4, target L3). Beyond L4/H4 is the breakout zone of initiative traders: buy above H4 with the stop below H3 and targets H5 and H6, sell below L4 with the stop above L3 and targets L5 and L6. Targets are kept a little short of the level; stocks are traded on the 5-minute chart (2 or 5 minutes for the indices); risk about 1% of capital a trade. Both trade kinds are coded on the 5-minute stock pool; the reversal trigger candle, the in-zone open, the buffers and the single H5 target are our assumptions.
+instruments: NSE stocks; NIFTY and Bank Nifty
+timeframes: 5m
+style: intraday
+= J27-06 | Camarilla reversal: buy a 5-minute rejection of L3 (sell of H3) inside the L3-H3 zone, stop a little past L4 (H4), target the opposite H3 (L3)
+R sizing E 07:21 | Risk about 1% of capital a trade (Rs 1,000 on Rs 1 lakh). | "yor kaipital yoo aar onalee alaaud too tek ₹1000 risk par de"
+R setup E 16:43 | Only L3/H3, L4/H4 and L5/H5 are kept on the chart (S3, S4, S5, R3, R4, R5). | "hamaaraa kaimarelaa kahaan se chaaloo hogaa? vee vil staart yoojing it phrom S3, R3"
+R setup E 21:40 | Between R3 and S3 is the reversal zone, where responsive participants hold price in the range. | "phrom R3 too S3 dis vee kol a rivarsal"
+R entry E 23:01 | In a bullish reversal, buy at S3 when price takes support there or makes a candlestick buy event. | "in d kes oph bulish rivarsal yoo haiv too baay et S3"
+R stop E 23:43 | The stop goes a little below S4, never exactly at it. | "yoo need too keep yor stop los a litil bilo S4"
+R target E 24:26 | Buy as price starts moving up from S3, with R3 as the only target. | "yoo baay vhen praais staarts mooving phrom S3 ap end keep a taaraget"
+R entry E 49:07 | A bearish reversal sells below H3, the stop a little above H4, the single target L3. | "agar bayarish rivarsal hai to H3 ke neeche sel karenge"
+R timeframe E 01:03:26 | Stocks on the 5-minute chart; NIFTY on 2 or 5 minutes, Bank Nifty on 5. | "stoks ko tred karate hain to meraa sajeshan hai ki aap 5 minat ke chaart ko yooj keejie"
+R filter E 55:58 | Whatever the tool, the entry should be in the direction of the overall market trend. | "yor entree shud bee in d daayarekshan oph ovaraol maarket trend"
+R filter E 55:09 | When the overall market trend is up and price dips, buy at S3 instead of taking the reversal sell. | "yoo shud bee phokasing on baaing et et d S3"
+R filter E 01:05:09 | Stocks for Camarilla: a predefined watchlist, the NIFTY's top 10 constituents (beginners leave out the IT stocks, 1:05:54). | "deyar ij a preeeedaphaaind vochist"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 5-minute pool (sj_lib.NIFTY50, the constituents of 8 Nov 2026); she names the NIFTY's top 10 (1:05:00-1:06:14), the book takes every NIFTY 50 stock. Camarilla levels from the previous session's high, low and close (L3/H3 = C -/+ 1.1 x range / 4, L4/H4 = C -/+ 1.1 x range / 2). | ""
+R filter A - | The market trend: NIFTY's last close at the signal candle's end against its previous session's close; longs only when NIFTY is above it, shorts only when below (equal or unknown: no trade). | ""
+R entry A - | Only on days that open between L3 and H3 (price in the reversal zone). Long: a 5-minute candle (candles starting 09:20 or later and ending by 14:45; the 09:15 candle is not used) whose low is at or below L3 and that closes green back above L3; buy at the next open. Short: a candle whose high is at or above H3 and that closes red back below H3. The day's candidates are taken in time order and the first one on NIFTY's side trades (a candidate against NIFTY is skipped, not the day). One trade per stock a day. | ""
+R stop A - | Stop 0.1% beyond L4 (H4); target 0.1% short of H3 (L3), as she keeps targets a little short of the level; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | the "support at S3 / buy event" is coded as a candle that trades through L3 and closes back above it; the in-zone open, the 0.1% buffers and the 09:20 start are ours; the overall market trend is read as NIFTY against its previous close; all NIFTY 50 stocks for her NIFTY top 10
+V a buy event at S3 | R4 | 23:01 | support, a candlestick pattern or a price-action buy event are not defined | a candle through L3 that closes green above it
+= J27-07 | Camarilla breakout: buy the first 5-minute close above H4 (sell below L4), stop past H3 (L3), target H5 (L5)
+R entry E 40:52 | Buy above H4 with the stop below H3, targets H5 and H6; sell below L4 with L3 as the stop, targets L5 and L6. | "H4 ke oopar baaing karanee hai. H3 ke neeche stop los lagaanaa hai. H5 H6 aapake taaragets hain"
+R stop E 45:44 | Breaking down below L4, the stop goes just above L3; the targets are L5 and L6. | "aapane apanaa stop los jast L3 ke oopar lagaanaa hai thoraa saa"
+R target E 42:12 | Never put the target exactly on the level: keep it a little short. | "bilkul isee leval kaa taaraget naheen rakhanaa keep it a litil bilo"
+R target E 43:42 | On NIFTY, when H4 breaks, keep the single target H5. | "agar niphtee hai to aaee vud se ki H4 brek ho rahaa hai to H5 kaa taaraget rakhen"
+R timeframe E 01:03:26 | Stocks on the 5-minute chart. | "stoks ko tred karate hain to meraa sajeshan hai ki aap 5 minat ke chaart ko yooj keejie"
+R filter E 55:58 | Whatever the tool, the entry should be in the direction of the overall market trend. | "yor entree shud bee in d daayarekshan oph ovaraol maarket trend"
+R filter E 01:04:32 | When the moving averages are near the level, it is going to be a real breakout. | "mooving evarejes agar aapake leval ke paas men hai den it"
+R filter E 01:04:35 | When the moving averages, especially the 20-period SMA, are far from the level, expect a false signal. | "agar karant leval se mooving evarejes kaaphee door hai"
+R filter E 01:05:09 | Stocks for Camarilla: a predefined watchlist, the NIFTY's top 10 constituents. | "deyar ij a preeeedaphaaind vochist"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 5-minute pool (sj_lib.NIFTY50); she names the NIFTY's top 10, the book takes every NIFTY 50 stock. H3/L3, H4/L4 as in J27-06; H5 = H / L x C and L5 = 2C - H5 (sj_lib.camarilla; the video gives no formula, see the U line). | ""
+R filter A - | The market trend as in J27-06: longs only when NIFTY's last close at the signal candle's end is above its previous session's close, shorts only below. A real breakout: the 20-period SMA of the 5-minute closes within 0.5% of H4 (L4) at the signal candle. | ""
+R entry A - | Long: a 5-minute close above H4 (candles starting 09:20 or later and ending by 14:45; the 09:15 candle is not used), the candle before closing at or below H4, with the 20 SMA near H4 and NIFTY up, and H5 less 0.1% still above the close; buy at the next open. Short: a close below L4 after a close at or above it, the mirror. The day's candidates are taken in time order; the first that passes trades. One trade per stock a day. | ""
+R stop A - | Stop 0.1% beyond H3 (L3); the whole position exits at a target 0.1% short of H5 (L5): H6's formula is not given; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | H6 (her second target) has no formula in the video, so the trade exits whole at H5 (her NIFTY rule); the 0.1% buffers, the first-close trigger and the 0.5% "near the level" distance are ours; the overall market trend is read as NIFTY against its previous close; all NIFTY 50 stocks for her NIFTY top 10
+V H6 | R1 | 40:52 | the extended level six is "available in TradingView Pro" but not defined | not used: one target at H5
+V moving averages near the level | R8 | 01:04:35 | "near" and "far" are not measured | the 20 SMA of the 5-minute closes within 0.5% of H4 (L4) at the signal candle; the 0.5% is ours
+U The video gives no Camarilla formula: her chart's indicator computes the levels (10:07-10:48). The book uses H5 = H / L x C, L5 = 2C - H5 (one common extended Camarilla form, sj_lib.camarilla); other charting tools define H5 differently (e.g. H4 + 1.168 x (H4 - H3)), so the H5 / L5 target may differ from her chart's.
+U After a false breakout she exits at the stop and reverses the position (52:51-53:31, 1:03:51); the reversed trade's stop and target are not stated, so it is not coded (one trade per stock a day).
+U Does the reversal need the day to open inside the L3-H3 zone, or only price to be inside it when it reaches L3?

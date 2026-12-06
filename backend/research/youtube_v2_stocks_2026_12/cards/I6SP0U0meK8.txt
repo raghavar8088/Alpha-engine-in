@@ -1,0 +1,20 @@
+video: I6SP0U0meK8
+topic: india_stocks
+module: intraday-stocks
+summary: A 5paisa master class with Ashwani Gujral (Hindi, 2022) on picking individual intraday stocks with his "fair value" (equilibrium) block. The block is built from four components on any timeframe: a 20-period average, a second component the captions garble, the previous day's close and the previous day's last two hours' range; the trade depends on where the stock opens relative to the block (very near it: buy on a green bar about 95% of the time with the stop near the block; a little away: buy about 65% and sell 35% of the time; far away, a 2-3% gap: wait for the first red bar or a shooting star and trade back toward the block). With two lots, one is booked after about three large green candles and the other is trailed; set-ups usually come by 11:00. The YouTube auto-captions are badly garbled (the second component, the stop's wording, the percentages), so the rules cannot be written exactly; not coded.
+instruments: NSE stocks (Reliance and others)
+timeframes: 5m, 1h
+style: intraday
+= J31-01 | Gujral's fair-value block (20-period average, a second average, previous close, previous day's last two hours): trade by where the stock opens against the block
+R indicator E 10:48 | The block's first component is the 20-period average. | "tventee peeriyad evarej hai nanbar van"
+R indicator E 10:48 | The third component is the previous day's close. | "thard kanponent is preeviyas de klothas"
+R indicator E 11:33 | The fourth is the previous day's last two hours' range. | "phorth kanponents preeviyas de laast too aavar renj hai"
+R setup E 13:08 | When the four items lie close together they form a block (support or resistance). | "agar aap ek blaak banaa sakate ho to vah best hai"
+R setup E 18:44 | Then watch where the stock opens: near the block, a little away or far away. | "inishiyal opan kahaan par hotaa hai paas men hotaa hai"
+R entry E 16:38 | Buy as close to the block as possible, where it gives support. | "aap jitanaa is blok ke paas hai vahaan par khareedaaree karen"
+R entry E 20:48 | Opening very near the block, you buy about 95% of the time. | "95parasent oph d taaim yoo vil baay"
+R stop E 25:55 | The initial stop should be near the fair-value block; a far stop means a wrong entry. | "nishphal stop jo hai vah pher ke paas honaa chaahie"
+R exit E 25:55 | With two lots, take one off (after about three large green candles) and trail the other. | "yahaan par aap apanaa ek laut nikaal lenge agar aapane do laut men kaam kiyaa hai"
+R session E 33:52 | These set-ups usually come in the first half hour, by 11:00. | "pahale aadhe ghante men 11:00 baje tak yah cheej mil jaatee hai"
+T incomplete | the auto-captions garble the block's second component, the stop's exact place and the "near / far" open distances; the first-lot exit ("three large green candles") and the trail are not defined in readable words
+U What is the block's second component ("2011 baich" in the captions), and how far is "near" the block?

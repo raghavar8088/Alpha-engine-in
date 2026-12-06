@@ -1,0 +1,11 @@
+video: j_qfElLcsJY
+topic: india_stocks
+module: intraday-stocks
+summary: CHARTINK INTRADAY INDIA demonstrates its paid "square root" intraday strategy: eight Chartink scanners (four buy, four sell) built on the creator's own square-root custom indicator, which populate buying and selling levels at 9:16 and show which stocks reach them. The indicator's formula is deliberately hidden ("otherwise my strategy will be revealed"), so the method cannot be coded.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J92-01 | Square-root levels from a hidden custom indicator, eight scanners for level reaching and entry time
+R indicator E 02:16 | The strategy runs on his custom indicator built on a square-root function. | "square root strategy based out of my custom indicator which i have created using a square root math function"
+R indicator E 02:51 | He will not show the formula: the strategy would be revealed. | "so i will not click on this otherwise my strategy will be revealed"
+T blocked | a paid indicator whose formula is not disclosed

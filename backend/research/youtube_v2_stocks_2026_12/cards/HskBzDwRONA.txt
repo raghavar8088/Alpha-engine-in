@@ -1,0 +1,33 @@
+video: HskBzDwRONA
+topic: india_stocks
+module: intraday-stocks
+summary: A&A Trading Blog teaches a beginner's long breakout for stocks (also futures and option buying) on 5-minute candles. The 09:15 candle must close above the previous day's high; a buy order 10-20 paise above that candle's high is set when the next candle opens and fills only if the second or third candle breaks the high; the stop is 10-20 paise below the first candle's low (wick included) and the target 1:1 (a later move to cost and trailing are options). The channel's Chartink scanner gives the stocks: the first 5-minute close above yesterday's high, latest open above Rs 85 and below Rs 1000, one-week-ago volume above 20 lakh. Only the long side is shown. Complete; the buffers and the reading of the volume filter are assumptions.
+instruments: NSE stocks; stock futures; options
+timeframes: 5m
+style: intraday
+= J09-02 | First 5-minute candle closes above the previous day's high: buy 10 paise above its high on the 2nd or 3rd candle, stop 10 paise under its low, 1:1 (Rs 85-1000 stocks)
+R market E 00:09 | Stocks, futures and option buying. | "a very simple intraday strategy which you can use in trading stocks futures and option buying"
+R timeframe E 01:20 | Rule 1: the five-minute chart. | "rule number one says trade in five minutes chart"
+R setup E 01:45 | Rule 2: the 09:15 candle (closing at 9:20) closes above the previous day's high. | "so the close of 9 20 candle has to be higher than the previous day high"
+R setup E 02:52 | The candle's size does not matter, only its close above the previous day's high. | "the only rule is it should close above the previous day high level"
+R entry E 03:04 | Rule 3: entry only above the first candle's high, 10 or 20 paise above it. | "little higher than 10 paisa or 20 paisa above than the first candle high"
+R stop E 03:33 | Stop a little below the first candle's low. | "stop loss little below then the first candle low"
+R stop E 03:42 | The low includes the candle's wick. | "this is the low of the first candle we need to even consider the wick"
+R target E 03:58 | Target 1:1. | "now our target is one is to one risk reward"
+R entry E 04:45 | The order is not placed on seeing the candle but when the next candle opens. | "immediately when you see the scandal you will not enter our entry will be when the next candle opens"
+R target E 06:16 | Beginners stick to 1:1. | "if you are a beginner stick to one is to one"
+R entry E 06:41 | The entry triggers only when the second or third candle breaks the first candle's high. | "so when the second candle or the third candle breaks the high of the first candle only then our entry will get triggered"
+R management E 09:05 | Optionally, past 1:1 the stop goes to the entry and the target is raised. | "you can bring your stop loss to the price which you enter the trade and then slowly increase your target levels"
+R market E 13:15 | Scanner: today's first 5-minute close above yesterday's high. | "today's five minutes candle close is greater than one day ago's high"
+R filter E 13:30 | Scanner: latest open above Rs 85 (no penny stocks). | "latest open is greater than 85"
+R filter E 14:05 | Scanner: latest open below Rs 1000. | "we don't want any stock trading above 1000 rupees"
+R filter E 14:07 | Scanner: one-week-ago volume above 20 lakh. | "the last code is one week ago volume is greater than 20 lakhs"
+R filter E 18:35 | Advice to avoid trades with huge wicks (no size given; not coded). | "try avoiding the trade when there are huge wicks like this"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5) with the scanner's filters on each stock: the session's 09:15 open above Rs 85 and below Rs 1000, and the previous calendar week's total volume above 20 lakh shares; long only (no short side is shown); the desk's sizing applies. | ""
+R entry A - | When the 09:15 5-minute candle closes above the previous session's high: a stop-buy Rs 0.10 above its high from 09:20, valid through the third candle (until 09:30); one trade per stock a day. | ""
+R stop A - | Stop Rs 0.10 below the 09:15 candle's low. | ""
+R target A - | 1R; no move to cost; out at 15:10. | ""
+T with_assumptions | the 10-20 paise buffers are coded as 10 paise; "one week ago volume" is read as the previous calendar week's volume (a weekly candle); the wick advice has no rule and is not coded
+V one week ago volume | R16 | 14:07 | Chartink's "one week ago volume" may be a weekly or a daily candle | the previous calendar week's total volume above 20 lakh shares
+C performance | 18:53 | 7 to 8 of 10 trades succeed in the channel's backtest (the title says 72.33% accuracy) | not given | "most of the time out of 10 trades it's giving success in seven to eight trades"
+C performance | 16:50 | Rs 600 on Rs 6000 of capital in the live trade (10%) | one trade | "the final profit we made from this trade is 600 rupees with just a capital investment of 6000 rupees"

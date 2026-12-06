@@ -1,0 +1,12 @@
+video: lxfOaEUtwQA
+topic: india_stocks
+module: intraday-stocks
+summary: Kotak Neo (Gaurav Shrivastava, Hindi) on why half of breakouts and breakdowns fail, with a NIFTY example at 22,500: big players book profit at the level and late buyers get stopped out, so do not trade a big candle alone. Before a breakout trade check three things: high volume, price sustaining beyond the level, and a chart structure in favour. A checklist with no entry trigger, stop or exit; nothing is coded.
+instruments: NIFTY; NSE stocks
+timeframes: not stated
+style: intraday
+= J32-03 | Breakout checklist: volume high, price sustaining beyond the level, a favourable structure
+R no_trade E 02:04 | Do not take a trade only because of one big green candle. | "sirph baree green kaindal dekh ke tred lenaa ek bahut baree risk kee baat hai"
+R filter E 02:47 | Check whether the volume was high and whether price sustained above the breakout. | "kyaa volyoom us partikular indeks kaa haaee thaa? kyaa praais brekaaaut ke oopar sasten kiyaa hai"
+R filter E 03:30 | And whether the chart's structure favours the breakout. | "kyaa chaart par jo strakchar banaa hai, vah brekaaaut ke phevarebal men hai yaa naheen hai"
+T concept | a pre-trade checklist; no entry trigger, stop or exit is given and the levels are drawn by hand

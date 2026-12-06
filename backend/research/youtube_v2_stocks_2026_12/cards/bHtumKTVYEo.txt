@@ -1,0 +1,7 @@
+video: bHtumKTVYEo
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Telugu: a Bollinger Band intraday strategy. The only caption track is an English auto-caption of Telugu speech with 45 words: unreadable, so no rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

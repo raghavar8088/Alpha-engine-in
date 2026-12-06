@@ -1,0 +1,15 @@
+video: 7pdT-uAZztM
+topic: india_stocks
+module: intraday-stocks
+summary: Vishal Malkan's Tuesday Technical Talk on day trading, in English: choose stocks with volume and volatility, use a system that gives good support and resistance (he prefers buying support and selling resistance in day trading), demand at least 1:2 risk-reward, take only one or two good trades, and trade the opening (9:15-11:30) or the close (2:00-3:30), avoiding the lunch hours. It is general guidance with no tradable rule.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday
+= J97-01 | Day-trading principles: liquid volatile stocks, buy support and sell resistance, at least 1:2, the opening or closing session only
+R market E 03:48,04:06 | Step one is the stock: it must have high volumes. | "it has to have higher volumes"
+R filter E 04:34 | And volatility. | "the second is volatility now volatility has to be there"
+R setup E 05:45 | In day trading he prefers buying at support and selling at resistance. | "I would prefer specially in day trading to buy on support and sell on resistance"
+R target E 06:37 | At least 1:2 risk-reward. | "the minimum you should trade is is one is to two"
+R session E 07:59 | Trade the opening session (9:15-11:30) or the close, not the lunch hours. | "the opening opening bell which is from 9:15 to 11:30"
+R management E 07:19 | One or two good trades a day. | "just trade one good trade or two good trades in a day"
+T concept | principles only: the support / resistance tool, the entry, the stop and the exit are not given

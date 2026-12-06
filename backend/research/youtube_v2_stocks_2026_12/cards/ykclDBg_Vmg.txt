@@ -1,0 +1,12 @@
+video: ykclDBg_Vmg
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Marathi on a VWAP band setup (an anchored VWAP indicator with bands, for 1- to 15-minute charts, index or stocks). Do not trade the first 10-15 minutes; when price reaches the red (resistance) band, wait for a confirmation candle such as a shooting star, evening star or marubozu and sell, with the next band as the first target, the band after it as the second, and the outer band as the stop (the mirror at the green band); in between the bands wait. She claims the bands lift a 40% win rate by 20-30%. The band settings are not readable in the captions and the confirmation candle is judged by eye, so it is not coded; the idea is close to J69-02.
+instruments: NIFTY; NSE stocks
+timeframes: 1m, 3m, 5m
+style: scalping
+= J71-04 | VWAP band touch with a confirmation candle: trade toward the next bands, stop at the outer band
+R entry E 03:49 | At the red band, wait for a confirmation candle. | "tithe tumhaalaa kanpharmeshan kedalachaa vet karaayachaa"
+R entry E 04:35 | There a shooting star gave the confirmation. | "tumhaalaa tithe shooting staar"
+R target E 04:35 | This band is the first target, the next the second, and the upper band the stop. | "haa tumachaa band pharst taarget aani he sekand band aani appar band tumachaa esael plen karoo shakataa"
+T incomplete | the band multipliers are not readable in the captions; the confirmation candles are judged by eye; close to J69-02

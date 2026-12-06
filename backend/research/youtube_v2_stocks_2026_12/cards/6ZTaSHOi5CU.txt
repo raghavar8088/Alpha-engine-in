@@ -1,0 +1,13 @@
+video: 6ZTaSHOi5CU
+topic: india_index
+module: index-intraday
+summary: Zebu with "Guru the Alchemist" on Bollinger Bands and a "4/5 rule" (NIFTY on hourly candles). Most bars stay inside the bands; a squeeze (contracting volatility) precedes a new trend. The breakout conditions after a squeeze: price above the middle band, true range above ATR, the upper band rising, the middle band rising (and the lower band falling); the breakdown is the inverse; the target is where the outer band flattens. No stop-loss is given and whether four or all five conditions are needed is unclear, so it is not coded.
+instruments: NIFTY
+timeframes: 1h
+style: intraday
+= J53-03 | Bollinger squeeze then the 4/5 rule: price beyond the middle band, TR above ATR, the bands expanding with it; ride until the outer band flattens
+R timeframe E 01:03 | NIFTY 50 on the hourly chart. | "இப்ப நிப்டி 50 சார்ட் ஹவர்லில போட்டுருக்கேன்"
+R entry E 06:06 | The first condition is price above the middle Bollinger Band, | "அப்படினாக்க பிரைஸ் எபவ மிடில் போலிங்கர்"
+R entry E 06:21 | then the upper band going up and the middle band going up. | "தர்ட் கண்டிஷன் அப்பர் போலிங்கர் பேண்ட் கோஸ்அப் 4த் கண்டிஷன் மிடில் போலிங்கர்"
+R target E 06:42 | The target: run until the upper band flattens. | "எங்க பிளாட் ஆறானோ அப்பர் அப்பர் போல"
+T incomplete | no stop-loss; the squeeze is judged by eye; whether 4 or all 5 conditions are required is unclear

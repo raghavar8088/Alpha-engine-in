@@ -1,0 +1,12 @@
+video: X-BmZlmOueo
+topic: india_swing
+module: premium-strategies
+summary: Vishal Malkan's "5X swing" talk: a top-down approach (market, sector, stock; monthly, weekly, daily) with his grandfather-father-son RSI setup (monthly RSI above 60 and so on), applied to PSU banks such as Bank of Baroda and PNB, buying breakouts and supports and pyramiding over months. Much of the video promotes a course. No precise entry, stop or exit rule is stated.
+instruments: NSE stocks (PSU banks)
+timeframes: 1M, 1w, 1d
+style: swing
+= J97-03 | Top-down GFS swing: monthly RSI above 60 in market, sector and stock, buy breakouts and supports, pyramid
+R setup E 01:05 | Top-down: market, then sector, then stock. | "top daaun eproch maarket sektar aur stok"
+R filter E 02:21 | The monthly RSI above 60. | "jo manthalee aar es aaee 60 ke oopar"
+R entry E 04:28 | Example: bought straight on the breakout above 260. | "260 ke oopar brek aaut ke oopar seedhaa khareedaa"
+T concept | a stock-selection approach with examples: no stop, no exit and no defined entry trigger

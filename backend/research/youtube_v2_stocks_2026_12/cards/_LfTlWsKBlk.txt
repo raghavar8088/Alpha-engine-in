@@ -1,0 +1,7 @@
+video: _LfTlWsKBlk
+topic: india_stocks
+module: intraday-stocks
+summary: Trade Achievers' founder on choosing intraday stocks (Tamil, Voice of Traders, July 2024): the problem is not the stock but the trader's knowledge; do not jump to a new stock every day after a loss, trade at most three instruments (for example NIFTY, Bank Nifty and one stock such as HDFC Bank), and study each one's character (its usual daily movement, kept in a momentum sheet). It is selection advice with no entry, stop or exit, so the card has no strategy.
+instruments: NIFTY; Bank Nifty; NSE stocks (HDFC Bank, Bajaj Auto)
+timeframes: not stated
+style: intraday

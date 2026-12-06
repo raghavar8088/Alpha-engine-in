@@ -1,0 +1,35 @@
+video: MjWi5GKV8bU
+topic: india_stocks
+module: intraday-stocks
+summary: VB Capital's 9:15 candle breakout, an intraday long-only breakout for days when the market shows green candles. All conditions are read on the daily timeframe but the entry is on the day's first 15-minute candle (he says the two are the same because the entry is on the first candle): the candle closes above its open, above the previous day's high and the previous five days' high, at least 1% above the previous day's close, with RSI (14) above 60, volume of at least 1 lakh and today's volume above the 10-day average. Entry around that candle's close, stop a little below its low. No target or exit is stated beyond the trade being intraday (the examples measure the same day's move); he offers a screener built from the conditions. Coded at 09:30 on the NSE pool with the RSI and the volume average read on the 15-minute chart as he shows them (the price tests use the daily values), a NIFTY filter and the 15:10 square-off as the exit.
+instruments: NSE stocks
+timeframes: 15m, 1d
+style: intraday
+= J07-04 | 9:15 candle breakout: the first 15-minute candle green, closing above the previous day's high, the 5-day high and 1% over the previous close, its 15-minute RSI (14) above 60, volume at least 1 lakh and above the 10-candle volume SMA of the 15-minute chart, market green; buy at 09:30, stop under its low, out at 15:10 (long only)
+R session E 01:31 | An intraday bullish breakout strategy. | "yah ek intraade kee brekaaaut bulish stretajee hai"
+R filter E 01:31 | Use it on days the market makes green candles, when the overall sentiment is positive. | "isakaa upayog hamen us din karanaa hai jis din maarket men green kalar kee kaindal ban rahee ho"
+R indicator E 01:31 | RSI period 14 on the close (the overbought line moved to 60). | "hamako peeriyad men 14 hee rakhanaa hai"
+R indicator E 02:55 | A simple 10-period moving average on the volume: today's volume against the last 10 days' average. | "yah hamen dikhaataa hai ki aaj kaa volyoom pichhale 10 dinon ke evarej volyoom se jyaadaa hai"
+R timeframe E 03:37 | All the conditions are read on the daily timeframe. | "is stretajee men sabhee kandeeshan hamen delee taaim phrem par dekhanaa hai"
+R timeframe E 03:37 | The entry is on the 15-minute chart, on the day's first candle. | "entree hamen din kee pahalee kaindal par hee karanaa hai"
+R timeframe E 03:56 | He sets the 15-minute chart and reads every condition on its first candle. | "iseelie hamane yahaan par abhee 15 minat kaa taaim phrem lagaa ke rakhaa hai"
+R setup E 03:37 | Condition 1: the candle closes above its open (strongly bullish). | "ek aisee kaindal dekhanaa hai jisakee klojing praais usakee opaning praais se jyaadaa ho"
+R setup E 04:17 | Condition 2: it closes above the previous day's high. | "is kaindal kaa jo klojing praais ho vah pichhale din ke haaee praais se oopar honaa chaahie"
+R setup E 04:17 | Condition 3: it closes above the previous five days' high. | "is kaindal kaa jo klojing praais ho vah pichhale 5 din ke haaee praais se oopar honaa chaahie"
+R setup E 05:02 | Condition 4: the close is at least 1% above the previous day's close. | "vah pichhale din kee klojing praais se kam se kam 1% oopar honee chaahie"
+R indicator E 06:22,06:27 | Condition 5: RSI above 60 on that candle (that candle's RSI). | "hamen us kaindal kaa aaraesaaaee dekhanaa hai"
+R filter E 06:27 | Condition 6: the candle's volume is at least 1 lakh. | "us kaindal kaa jo volyoom ho, vah kam se kam 1 laakh se oopar honaa chaahie"
+R filter E 07:12 | Condition 7: the volume is above the 10 SMA line. | "us kaindal kaa volyoom 10 kee esaemaelae laain se oopar honaa chaahie"
+R filter E 07:12 | On the chart the 10 SMA line is below that candle's volume bar. | "10 kee esaemae laain aap dekh rahe hain yahaan par neeche hai"
+R entry E 07:57 | Enter around the close of the candle where every condition matches. | "us kaindal ke klojing praais ke aasapaas isamen entree karanaa hai"
+R stop E 07:57 | Stop a little below that candle's low, with a buffer. | "us kaindal ke lo ke thoraa saa neeche baphar deke hamen apanaa stop los ples karanaa hai"
+R exit I 07:29 | No target is given; the trade is intraday and the examples count the same day's move. | "us din hamen sem de men 2.97% kaa moov dekhane ko milaa hai"
+R market A - | Desk version: the NSE stock pool (NSE15), long only; the desk's sizing applies. | ""
+R filter A - | Market green: NIFTY at 09:30 above both its day's open and its previous close (sj_nifty). | ""
+R entry A - | At 09:30, on the 09:15-09:30 candle: its close above its open, above the previous session's high, above the highest high of the 5 previous sessions and at least 1% above the previous session's close; the RSI (14) of the 15-minute closes on that candle above 60; the candle's volume at least 100,000 shares and above the 10-candle simple average of the 15-minute volumes ending with it (earlier sessions' candles included): buy at the 09:30 open. | ""
+R stop A - | Stop 0.05% below the 09:15-09:30 candle's low; no fixed target; out at 15:10; one trade per stock a day. | ""
+T with_assumptions | no target or exit is stated besides the trade being intraday (held to the 15:10 square-off); he says the conditions are read on the daily timeframe (03:37) but sets the 15-minute chart and reads the RSI and the volume SMA on its first candle (03:56, 06:22, 07:12): the spoken 15-minute reading is coded (the lead's choice; the daily reading gave 0 signals on 30 stocks over 40 sessions), the price tests being the same on both; the stop's buffer, the stock universe and the market filter's measure are assumed
+V a little below | R15 | 07:57 | 'thoraa saa neeche baphar' has no size | 0.05% below the low
+V market green | R2 | 01:31 | no measure of a green market is given | NIFTY above its day's open and its previous close at 09:30
+C performance | 07:12 | example trades moved 2.97% and about 1% the same day | hand-picked examples, not results | "us din hamen sem de men 2.97% kaa moov dekhane ko milaa hai"
+U at 09:09 he says he has explained the entry, the stop-loss and the target, but no target is stated in the transcript (it may be on screen only): the 15:10 square-off is the only exit

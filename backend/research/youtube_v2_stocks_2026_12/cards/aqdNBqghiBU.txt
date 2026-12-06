@@ -1,0 +1,21 @@
+video: aqdNBqghiBU
+topic: india_stocks
+module: intraday-stocks
+summary: Gomathi Shankar (CPR by KGS) on Dhan Tamil: how to pick intraday stocks with the CPR. Watch only large caps - the top 25 NIFTY 50 stocks by index weight - and each day look for a narrow, inside, ascending or descending CPR. Breakout trades are preferred: a break of R1 together with the previous day's high goes long (target R2), a break of S1 with the previous day's low goes short; reversal trades fade R1 / previous-day-high (short) and S1 / previous-day-low (long) toward the CPR. A wide CPR, or candles trading inside the CPR, means no trade in that stock. Examples on TCS, SBI and Titan. No stop-loss is stated in this video, and the reversal trigger is not defined, so both methods stay incomplete; the index version of the breakout with a stop is KG-01 on the desk.
+instruments: NSE stocks (top 25 NIFTY 50 stocks by weight)
+timeframes: 5m
+style: intraday
+= J54-01 | Top-25 NIFTY stocks: R1 + previous-day-high break long (S1 + previous-day-low break short), target R2 (S2), wide CPR skipped
+R market E 03:23 | Only the top 25 NIFTY 50 stocks by index weight. | "நிப்டி 50லயுமே டாப் 25 வெயிட்டேஜ்ஆன ஸ்டாக்ஸ நம்ம சூஸ் பண்ணிக்க போறோம்"
+R filter E 02:46 | Each day check whether the stock has a narrow, ascending or inside CPR; a narrow CPR means a trending day. | "இன்னைக்கு நேரோ சிபிஆ இருக்கா அசென்டிங் சிபிஆர் இருக்கா இன்சைட் சிபிஆர் இருக்கா"
+R entry E 04:41 | A break of R1 together with the previous day's high goes long. | "R1 பிரீவியஸ் டே ஹை பிரேக் பண்ணா நீங்க லாங் போகலாம்"
+R entry E 04:51 | A break of S1 together with the previous day's low goes short. | "S1 பிரீவியஸ் டே லோ பிரேக் ஆச்சுன்னா ஷார்ட் போகலாம்"
+R target E 07:00 | The target of the R1 breakout long is R2. | "நம்மளுடைய டார்கெட் R2"
+R no_trade E 05:25 | A wide CPR: do not touch that stock that day. | "வைடு சிபிஆர் வந்துச்சுன்னா அந்த நாள் அந்த ஸ்டாக்க தொடாதீங்க"
+R no_trade E 05:44 | Candles trading inside the CPR: avoid, whatever the CPR's width. | "சிபிஆக்கு உள்ள கேண்டில்ஸ் இருந்தாலே நம்ம அவாய்ட் பண்ணனும்"
+T incomplete | no stop-loss is stated in this video (the index version KG-01 on the desk takes its midpoint stop from another KGS video); the breakout candle, the wide / narrow CPR thresholds and the short's target are not said
+= J54-02 | CPR attract (reversal): short a turn down from R1 / previous-day high, long a turn up from S1 / previous-day low, target the CPR
+R entry E 04:56 | When price turns back from R1 / the previous day's high, short. | "R1 பிரீவியஸ் டே ஹைல திரும்புச்சுன்னா ஷார்ட் பண்ணலாம்"
+R target E 05:04 | A reversal from S1 / the previous day's low is a long with the CPR as target. | "டார்கெட் CPR சோ S1"
+R target E 05:17 | On the short from R1 the CPR is the target. | "நம்ம டார்கெட் சிபிஆ வச்சுக்கலாம்"
+T incomplete | no stop-loss; what counts as a turn back from the level (which candle, how far) is not defined

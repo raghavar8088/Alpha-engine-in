@@ -1,0 +1,11 @@
+video: bXZq7zw0tA4
+topic: india_stocks
+module: intraday-stocks
+summary: IT Jegan (CapitalZone Tamil) on picking intraday stocks that move: compare each stock's 14-day average daily range (ATR as a share of price) with NIFTY's (0.75% at the time); a stock moving twice NIFTY's share is high beta (Infosys at about three times in his example), and he trades only such high-beta stocks with whatever system he uses (Supertrend, ORB, Bollinger Band, price action). A stock filter only, with no trade plan, so it is a concept.
+instruments: NSE stocks (Infosys, ITC, ICICI Bank)
+timeframes: 1D
+style: intraday
+= J64-01 | High-beta filter: trade only stocks whose 14-day ATR share of price is at least twice NIFTY's
+R filter E 02:09 | Take only high-beta stocks and trade just those. | "ஹை பீட்டா ஸ்டாக்ஸ் எடுத்துட்டு அந்த பீட்டா ஸ்டாக்ஸ்ல மட்டும் நம்ம வந்து ட்ரேட் பண்ண போறோம்"
+R indicator E 03:30 | The measure is the average day range (ATR, 14 days on the daily chart). | "இதுக்கு பேர் என்னன்னா ஆவரேஜ் டே ரேஞ்"
+T concept | a stock filter with no entry, stop or exit of its own

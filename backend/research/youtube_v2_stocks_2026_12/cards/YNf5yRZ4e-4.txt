@@ -1,0 +1,25 @@
+video: YNf5yRZ4e-4
+topic: india_stocks
+module: intraday-stocks
+summary: Scientific Investor's price-action setup on 5-minute candles (indices or stocks): after a steep, continuous fall a hammer forms (any colour); when price crosses the hammer body's high (on the next or at most the third candle) buy, with the hammer's low as the stop (half the body when the candle is very big); the target is twice the stop; once price has moved one stop's distance, the stop goes to cost, and it can then be trailed under each previous candle's low.
+instruments: NIFTY; NSE stocks
+timeframes: 5m
+style: intraday
+= J96-04 | Hammer after a steep 5-minute fall: its body's high crossed by the third candle (the hammer the first), stop at its low, 2R, cost at 1R
+R timeframe E 00:09 | Only the 5-minute timeframe. | "sirph 5 minat kee taaim phrem aapako aplaaee karanee hai"
+R setup E 01:30 | The 5-minute candles fall continuously (a steep down move). | "5 minat kee kaindal kanteenyooasalee daaun trend men aa rahee ho"
+R entry E 01:57 | Enter as the hammer body's high is crossed; the candle's low is the stop. | "jo haimar kee bodee kaa jo haaee hai vo jaise hee kros hotaa hai aapakee vahaan pe ban jaaegee entree aur kaindal kaa jo lo hai vah banegaa aapakaa esael"
+R stop E 02:11 | If the candle is very big, the stop is half the body. | "agar kaindal bahut baree hai to aadhaa bodee aapakaa ban jaaegaa esael"
+R target E 02:15 | The target is twice the stop. | "jo bhee aapakaa esael hai usakaa do gunaa"
+R entry E 04:47 | The cross may come at most on the third candle. | "maiks too maiks thard kaindal"
+R management E 06:49 | Once price moves as far as the stop, the stop goes to cost. | "jitanaa aapakaa esael hai utanaa agar maarket chal gayaa aapakaa esael kost ke oopar aa jaaegaa"
+R market E 04:36 | Usable on stocks and on indices. | "yah aap stok men bhee aplaaee kar paaenge, indeks men bhee kar paaenge"
+R filter E 01:10 | Trade only your own watchlist of 10-15 trending stocks with valid moves. | "10 yaa 15 paraphekt ek trending stoks yaa phir skript kaa ek list banaanaa hai"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock (the video's watchlist is not quantified). | ""
+R setup A - | A steep fall: at least 5 of the 6 candles before the hammer are red and the close before the hammer is at least 1% below the high of those 6 candles. A hammer: lower wick at least twice the body, upper wick at most the body. | ""
+R entry A - | 09:45 to 14:30: a stop-buy at the hammer body's high (its open or close, whichever is higher), valid for the next 2 candles; one trade per stock a day. | ""
+R stop A - | Stop at the hammer's low, or half the body below the body's high when the hammer's range is more than 1% of price; target 2R; the stop moves to the entry at 1R; out at 15:10 (the later candle-low trail is not coded). | ""
+T with_assumptions | "steep fall", the hammer test and "very big" are not quantified; the video trades from its own watchlist of 10-15 trending stocks (01:10, not quantified) - the book scans the whole pool
+V steep fall | R2 | 01:30 | not quantified | 5 of 6 red candles and at least a 1% drop
+V trending stocks watchlist | R9 | 01:10 | not quantified | the whole NSE5 pool
+C accuracy | 00:24 | 79%+ accuracy | claimed, not verified | "isakee ekyooresee 79% se oopar hai"

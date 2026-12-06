@@ -1,0 +1,19 @@
+video: 47ZHDd0grHQ
+topic: india_stocks
+module: intraday-stocks
+summary: Marathi trader2.0, 'Intraday stock selection process' (Marathi, 2024; the owner's pointer), read from a Whisper transcript (6 Dec, large-v3-turbo) that is garbled in places, with repetition loops at 04:03-04:33, 05:11-05:41 and 07:52-08:22; the Hindi auto-caption read earlier was unreadable. The process: search online for an 'intraday screener' website that shows the live performance of 11-12 sectors; take the day's strongest sector (his example: private banks lead the market) and the weakest (the IT index, falling since the morning); in the strongest look at its top two stocks to buy and in the weakest its bottom two to sell (Infosys and LTIMindtree in his example), trading them on a price-action setup (a bullish engulfing with a good target, a resistance level); NIFTY 50's direction decides the side (with NIFTY 50 bearish, the sell trades). The entry, stop and target are read from the charts by eye and their passages are partly lost in loops, and the sector ranking needs sector-index data the desk does not have: the same selection as J70-01 (-7phQ325efo), blocked.
+instruments: NSE stocks (private banks; Infosys, LTIMindtree)
+timeframes: not stated
+style: intraday
+= J70-04 | The day's strongest (weakest) sector from a live sector screener: its top (bottom) two stocks bought (sold) on a price-action setup, on NIFTY 50's side
+R market E 02:03 | Search online for an 'intraday screener' website, | "onalaain kaayaa sarch karen to maalaa intraade skreenar jasaa sarch karataan"
+R setup E 02:33 | where the only work is to see the sector performance (it gives live data); | "aapale kaam kaayaa pakt ki je sektar paraphomans hai te baagaach"
+R setup E 03:03 | about 11 to 12 sectors are shown; | "javabapas aakaraa te baaraa sektars distaay"
+R setup E 03:33 | see which sector performs well, then that sector's stocks. | "te disan kont sektar propar aur karataa hai te disan"
+R setup E 04:33 | His example: private banks lead the market the most; | "praaivet bainks sagre jaast leed garate itaa maarketalaa"
+R setup E 06:11 | the weak sector is IT, whose weakest stocks are Infosys and LTIM. | "tyaa sektar madale jee sagret veek stokse don inphosees aanee ltee"
+R entry E 06:52 | In the IT index, weak since the morning, take its top two and bottom two stocks and look for price-action setups. | "aaee tee indeks aaj sakaal pasan veek jeesato hai tyaatale jo top chee don botam chee stok se"
+R entry E 05:41 | A bullish (engulfing) candle gave a good target (garbled). | "aapas ek banalee bulee shingal phingsem aaget chaangal taarget"
+R entry E 07:22 | Two buy-side and two sell-side trades were found; | "baaisaair che trer saapadalen aane don selasaair che trer saapadalen"
+R filter E 07:22 | NIFTY 50 already looks bearish (so the sell trades are taken; garbled). | "niphtee 50 tar alyadee beer deesatee"
+T blocked | needs live sector-index performance (the screener's 11-12 sectors are not in the desk's data); the entries are price-action setups read by eye (an engulfing, a resistance), and the stop and target passages are lost in loops (05:11-05:41, 07:52-08:22); the same sector selection as J70-01

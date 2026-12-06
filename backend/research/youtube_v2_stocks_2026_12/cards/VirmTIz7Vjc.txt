@@ -1,0 +1,27 @@
+video: VirmTIz7Vjc
+topic: india_stocks
+module: intraday-stocks
+summary: King Research Academy's popular first-candle setup on 5-minute stock charts: first check NIFTY (the index is the 'mother', its stocks the 'children' that follow it) - its first 5-minute candle must be green; then, among NIFTY's top gainers, if a stock's first 5-minute candle is green, buy above its high (with a small buffer) and keep the stop at its low; do nothing on a red first candle; take the entry only until 10:00-10:30; ignore a first candle that moves more than 2%. Profit booking is timed (the words point to about 1 pm). The auto-captions are badly garbled in places, so the exit time is read from garbled words.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J79-01 | NIFTY's first 5-minute candle green; a top-gainer stock's first 5-minute candle green and under 2%: buy above its high until 10:30, stop at its low, out at 13:00
+R filter E 03:06 | The index is the mother and its stocks the children: the children follow the mother's trend. | "trend ko pholo karanaa hai bachchon ko vah trend pholo karanaa"
+R filter E 04:11,04:29 | First of all check what NIFTY did from 09:15: its first 5-minute candle is green. | "sabase pahale mujhe dekhanaa hai niphtee kyaa huaa maarkit men"
+R market E 11:03 | Take NIFTY's top gainers; for the entry look at the stock's (cash) candle. | "jo aapako niphtee kaa top genar lenaa hai"
+R entry E 05:46 | If the first candle is green, we buy. | "pahalaa kaindal green hai to hamen baaik karanaa hai"
+R entry E 04:48 | Place the order a little above its high (about 0.1-0.12 on a 1,000-rupee stock). | "usake hakeemon ke oopar bas lagaanaa hai point 100 kaa point 120 kaa batan lagaanaa hai"
+R stop E 06:04 | The stop is the first candle's low. | "apanaa vid stop los jo pahalaa chammach medikal dental hai usakaa log ham sab log lagaaenge"
+R no_trade E 07:35 | If the first green candle's high is not broken, no entry. | "pahalaa kaindal green laait yaa naheen tootaa"
+R no_trade E 08:25 | On a red first candle, nothing, even if a break comes. | "agar aid kaindal hai bhaaee bhee aayaa to bhee naheen karenge"
+R session E 07:58 | Take the entry before 10:00-10:30, not after. | "10 10:30 se pahale aap le leejie 10 10:30 ke baad apadet naheen lenge"
+R filter E 12:44 | Ignore a first 5-minute candle of more than 2%. | "pahale 5 minat men do parasent se jyaadaa kee baithak ignor"
+R exit I 06:24,06:41 | The exit timing: profit is booked by about 1 o'clock (garbled words). | "ek baje kaa taaim aa gayaa ham yahaan par kitane pentar gayaa thaa"
+R market E 13:13 | The stocks come from the top gainers and losers lists. | "jo top genar hai yah top loojar hai otometikalee aapako mil jaaenge"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 5-minute pool (L.NIFTY50); each day only the 10 of them with the largest gain from the previous close at 09:20 (chg0920 above 0, the sj_morning field: NIFTY's top gainers); long only. | ""
+R filter A - | NIFTY's first 5-minute candle green: NIFTY's close at 09:20 above its 09:15 open (the sj_nifty minutes); otherwise no trade that day. | ""
+R entry A - | The 09:15 candle green with its high-low range at most 2% of its open: a stop-buy 0.01% above its high from 09:20, valid until 10:30; one trade per stock a day. | ""
+R stop A - | Stop at the 09:15 candle's low; no fixed target; out at 13:00 (the record's clock); desk sizing. | ""
+T with_assumptions | the exit time is read from garbled words (about 1 pm); the number of top gainers is not given (10 assumed); the 2% is read as the candle's size; whether red-NIFTY days short the top losers cannot be read (long only)
+V more than 2% | R10 | 12:44 | the candle's size or its move is unclear | the 09:15 candle's range at most 2% of its open
+V top gainers | R3 | 11:03 | no count | the 10 NIFTY 50 stocks with the largest gain at 09:20 (gainers only)

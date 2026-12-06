@@ -1,0 +1,26 @@
+video: He1NBeJEmaI
+topic: india_index
+module: index-intraday
+summary: Pivot Call's beginner day-trading strategy (English, January 2021), shown on Bank Nifty: support becomes resistance once broken (and resistance support). During the day, mark the support (the low where the market bounced) and the resistance (the high from where it fell); when one breaks, do not trade the breakout candle but wait - sometimes hours - for price to come back and retest the broken level, and enter on a confirming candle there (a bearish pin bar or bearish candle at a broken support), with the stop above that candle and the breakout line, taking profit at 2R (or the day's extreme). Risk 1% of capital a trade. Coded on NIFTY and Bank Nifty 5-minute bars with the day's 2-candle swing points as the levels; the timeframe and the touch tolerance are our assumptions.
+instruments: Bank Nifty; NIFTY
+timeframes: not stated
+style: intraday
+= J35-01 | The day's lowest swing low (highest swing high) broken by a 5-minute close, the first retest closing back on the breakout side as a red (green) candle, stop past the candle and the line, 2R; a second set-up after a stop-out (NIFTY, Bank Nifty)
+R setup E 02:33 | Identify support and resistance on the chart; then patience to wait for price to come back to the level. | "you need to have the basic knowledge of support and resistance you should know how to identify support and resistance on your chart"
+R setup E 08:08 | The resistance is the high from where the market crashed; the support the low where it bounced. | "from where Market crashed and this is the low where Market Bond"
+R setup E 09:01 | The support was not respected: it was broken. | "support was not respected so it was broken"
+R entry E 09:21 | Enter on the retest of the breakout line, not on the breakout candle. | "I said you should enter on the retest of breakout line"
+R stop E 10:44 | Stop above that bearish pin bar; this candle is the entry. | "and above that bearish pin Mar so this is your stop loss this is your entry"
+R entry E 11:25 | Enter only when price retests the breakout line and reverses, on candle confirmation. | "enter only when price retest that breakout line and reverses entry on the candle confirmation"
+R target E 13:34 | Take profit at the day's high (low) or at 2R. | "profit either at the day high or at two R"
+R stop E 14:56 | Short on the bearish candle at the line with the stop above that candle, above the breakout. | "you will keep stop loss above that candle above the breakout"
+R sizing E 15:38 | A failed trade should cost only 1% of capital; a winner at least 2%. | "whenever your trade fails you should lose only 1%"
+R entry E 14:34 | On 21 January, after the first trade was stopped, the support broke too and became the second breakout line. | "second time it broken the support so what happened now this becomes your breakout line"
+R entry E 16:50 | The first trade hit its stop, the second trade made the day's profit. | "25st First Trade hit stop loss but second trade you made profit"
+R market A - | Desk version: NIFTY and Bank Nifty index points on 5-minute bars (the video names no timeframe). | ""
+R setup A - | Levels: the day's support = its lowest confirmed 5-minute swing low (a low below the 2 candles before and not above the 2 after, known 2 candles later, formed from 09:15), replaced only by a lower one; resistance = its highest confirmed swing high, replaced only by a higher one. Short: the support is broken by a 5-minute close below it. Long: the resistance is broken by a close above it. After a break the next swing confirmed on that side becomes its level. | ""
+R entry A - | After the break, the first candle (to 14:45) whose high comes within 0.05% of the broken low (or above it) and that closes red below the level: short at the next open (long mirror: a candle whose low comes within 0.05% of the broken high and closes green above it). A close back beyond the level before the retest voids the set-up. Scanning goes on after a signal: at most two trades a day, the second only after the first is stopped out (21 January); entries from 09:30. | ""
+R stop A - | Stop 0.05% above the higher of the retest candle's high and the level (long: below the lower of its low and the level); target 2R; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade). | ""
+T with_assumptions | the levels are coded as the day's lowest / highest 2-candle swing points (the video marks them by eye as the high price fell from and the low it bounced from), the timeframe as 5 minutes, the retest as a touch within 0.05% closing back with the breakout; 2R chosen of his two exits; two trades a day at most
+V candle confirmation | R6 | 11:25 | a pin bar or a bearish candle | a red candle closing below the level (green above for longs)

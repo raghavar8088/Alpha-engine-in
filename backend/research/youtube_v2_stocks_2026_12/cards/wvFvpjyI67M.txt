@@ -1,0 +1,41 @@
+video: wvFvpjyI67M
+topic: india_stocks
+module: intraday-stocks
+summary: A&A Trading Blog teaches a pivot-point day-trading method for stocks (also futures and option buying) on 5-minute candles. Rule 1: buy only when a candle breaks R1 and closes above it, sell only when one breaks S1 and closes below it; the entry is at the breakout candle's high (low) once the next candle opens, also when the day's first candle is the breakout. Rule 2: no entry after 1:30 PM. Rule 3: at least 1:1.5 reward to risk (trailing is optional). Rule 4: no entry when the breakout candle has a huge wick. Rule 5: follow NIFTY's sentiment, R1 breakouts when NIFTY is green and S1 breakdowns when it is red. The examples add volume confirmation and put the stop at the breakout candle's other end (or the CPR). Stocks come from the channel's Chartink scan of the day's R1 / S1 breaks, liquid ones preferred. Complete; the wick size and how long the entry order stays are open.
+instruments: NSE stocks; stock futures; options
+timeframes: 5m
+style: intraday
+= J09-01 | R1 / S1 breakout on a 5-minute close with NIFTY's side: a small wick and more volume, in at the candle's high (low), stop at its other end, 1:1.5, before 13:30
+R market E 00:09 | The method is for stocks, futures and option buying. | "a special day trading strategy using pivot points which you can use in trading stocks futures and option buying"
+R entry E 00:55 | Rule 1: enter only when the stock breaks R1 or S1, as soon as the next candle opens. | "we will enter the trade only when the stock breaks the r1 level or the s1 level as soon as the next candle opens"
+R entry E 01:25 | A buy needs a break of R1 and a close above it. | "we will enter the trade only when the stock breaks the r1 level and closes above it"
+R entry E 01:38 | A sell only after the stock breaks S1. | "we will enter the sell position only after the stock breaks the support 1 level"
+R no_trade E 02:10 | Rule 2: no entry after 1:30 PM, even on a break of R1 or S1. | "we should not enter the trade even if the stock breaks the r1 level or s1 level after 1 30 pm"
+R session E 02:40 | Entries from 9:15 to 1:30. | "so from 9 15 to 1 30 whenever we get trading opportunity we can enter the trade"
+R target E 03:00 | Rule 3: at least 1:1.5 reward to risk. | "rule number three says we need to target at least for one is to 1.5 risk reward"
+R management E 04:05 | Those wanting more can trail the stop. | "you can always keep trailing your stop loss and let your winning trade run even longer"
+R filter E 04:17 | Rule 4: no entry when the candle breaks R1 or S1 with a huge wick. | "we do not enter the trade if the candle breaks the r1 level or the s1 level with a huge wick"
+R filter E 04:40 | A small wick is fine, a big one is not. | "if there is a small wick it is fine if the wick is too big"
+R filter E 05:00 | Rule 5: NIFTY green, pick the stocks that broke R1. | "if nifty is currently bullish okay it's trading in green then we need to pick stocks which broke the r1 level"
+R filter E 05:10 | NIFTY red, pick the stocks that broke S1. | "if nifty sentiment is bearish that means nifty is red then we need to select stocks which broke the s1 level"
+R timeframe E 07:06 | Five-minute candles. | "most suitable time frame is five minutes"
+R filter E 07:20 | The breakout comes with volume confirmation. | "this breakout is not just a normal breakout this breakout also has volume confirmation"
+R entry E 07:35 | A green candle breaking R1; enter at its high, target 1:1.5. | "a green candle giving a breakout so this will be a suitable place for us to enter"
+R filter I 09:20 | The volume is compared with the previous candle's. | "see the previous candle compared to that how much big volume we have here"
+R stop E 11:30 | Enter at the candle's high, stop at its low (or at the CPR). | "they enter at the high of the candle stop loss at the low of this candle"
+R stop E 11:40 | The stop may instead go to the CPR. | "you can keep it here or you can also bring it to cpr level"
+R management E 12:10 | After 1:1.5 the stop may be raised to R1 for more. | "once you achieve this one is to 1.5 bring your stop loss little higher to r1 level"
+R entry E 13:20 | A candle that broke S1 without closing below it is not traded. | "the first candle broke the s1 level however it did not close below the s1 level"
+R entry E 13:35 | Short: entry at the candle's low, stop a little above S1, 1:1.5. | "so our entry at the low of the scandal stop loss little above support one and target is one is to 1.5"
+R entry E 14:30 | When the first candle breaks out, enter at its high as the next candle opens. | "when you get a first candle breakout your entry has to be at the high of the first candle when the next candle opens"
+R target E 14:55 | Beginners exit at 1:1.5. | "ideally for beginners i suggest you to exit at one is to 1.5"
+R market E 20:33 | The channel's Chartink scan lists the stocks that broke R1 and S1 that day. | "you will find all the stocks which broke the r1 and s1 level for the current day"
+R market E 21:15 | Liquid stocks are chosen by sorting the scan on volume. | "you can also filter out and choose stocks which have high liquidity by just clicking on volume"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5, liquid stocks), every stock (the scan only lists the day's R1 / S1 breaks); the desk's sizing applies. | ""
+R setup A - | Floor pivots from the previous session: P = (H + L + C) / 3, R1 = 2P - L, S1 = 2P - H. | ""
+R entry A - | A 5-minute candle ending by 13:30 that crosses R1 (its open, or the previous candle's close, at or below R1; for the 09:15 candle its open) and closes above it, green, with an upper wick (high - close) no longer than its body and more volume than the candle before, while NIFTY's last close at the candle's end is above NIFTY's previous close: a stop-buy at the candle's high, valid for the next 2 candles and not after 13:30. The mirror through S1 (red, lower wick no longer than the body, NIFTY below its previous close) is a stop-sell at the candle's low. | ""
+R stop A - | Stop at the breakout candle's low for a long, its high for a short. | ""
+R target A - | 1.5R, no trailing; one trade per stock a day; out at 15:10. | ""
+T with_assumptions | the wick size has no number; how long the entry order stays is not said; volume confirmation is read from the examples as more volume than the candle before; of the stops shown (the candle's other end, the CPR, a little past S1) the candle's other end is coded; trailing is left to the trader
+V huge wick | R9 | 04:17 | no size given | the wick beyond the close longer than the candle's body
+C performance | 05:45 | 80% of the scanned stocks reached the target on 10 August | one day | "80 percent of the stocks achieved its target as per our strategy"

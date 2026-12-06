@@ -1,0 +1,15 @@
+video: Znti4ybd95s
+topic: india_stocks
+module: intraday-stocks
+summary: Spider Software's "average and spread" strategy for 15-minute intraday charts: Wilder averages of 13 and 34 periods, an arrow when the 13 crosses the 34 is the entry (up for buys, down for sells), and two Spider "spread" formulas give the target and the stop: one built on the 21-period highest high, the other on the 3-period lowest low. Only the formulas' names are given; how they turn into the distances shown (13.05 target, 3.70 stop; 11.1 and 9.35 for a short) is not disclosed.
+instruments: NSE stocks
+timeframes: 15m
+style: intraday
+= J93-04 | Wilder average 13 / 34 cross on 15 minutes, target and stop from undisclosed spread formulas
+R indicator E 01:27 | The averages are 13 and 34. | "13 aur i 34 ye hamaaree evarej rahegee"
+R entry E 02:19 | When the 13 average crosses the 34 an arrow forms: the entry point. | "jab bhee 13 ke evarej 34 ko kros karatee hai to yahaan pe ek ero janaret hogaa vo hamaaraa rahegaa entree point"
+R target E 01:58 | The spread formulas use the 21-period highest high (target) and the 3-period lowest low (stop). | "haaeeest haaee hai 21 dee kaa aur sekand ke andar hai jo negetiv hai vah aapako dikh rahaa hai vo loest lo kaa teen din kaa"
+R target E 02:50 | The target value shown is 13.05. | "yahaan se meraa taaraget bataa hai 13.05 vahaan tak posibilitee hai oopar jaane ke lie"
+R stop E 03:27 | The stop value for the short is 9.35. | "mere ko esal kyaa rakhanaa hai to 9.35 kaa meraa esal rahegaa"
+R timeframe E 03:56 | For the 15-minute intraday timeframe. | "intraade 15 minat kee taaim phrem men yooj karane vaalee evarej aur spred stretejee"
+T incomplete | the spread formulas that set the target and the stop are Spider's own and not disclosed (the values shown are distances whose computation is not given)

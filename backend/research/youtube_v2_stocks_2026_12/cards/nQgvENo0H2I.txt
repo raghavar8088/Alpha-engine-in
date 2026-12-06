@@ -1,0 +1,21 @@
+video: nQgvENo0H2I
+topic: india_index
+module: index-intraday
+summary: A Definedge presenter revisits Camarilla levels (plotted at 9:16 from the previous day's high, low and close: H3-H5 as resistance, L3-L5 as support) as a context tool on NIFTY futures, NIFTY options, MCX gold, silver, crude oil and natural gas and stocks, read with the VWAP and Point & Figure double-top buy / double-bottom sell. Observations: H4/H5 often end a multi-day up-trend (L4/L5 a down-trend) and give a pull-back; while price stays between H3 and L3 the day is sideways and a scalper may short near H3 and buy near L3 with some confirmation such as the VWAP; partial profits are booked at the levels. No complete rule: the confirmation, the stop and the exit are not stated for the index or stock use; the only trade with a stop is a double-top buy on a NIFTY call option's premium chart above L5 (blocked: option premium chart).
+instruments: NIFTY futures and options; MCX gold, silver, crude oil, natural gas; NSE stocks
+timeframes: 5m
+style: intraday
+= J12-04 | Camarilla H3-L3 range scalp: short near H3, buy near L3 with a confirmation such as the VWAP; partial profits at the levels
+R setup E 15:00 | While price is between H3 and L3 (a wide range from the previous close) the instrument is sideways. | "vhen evar enee instrooment ij bitaveen h3 end l3 end h3 end l3 ij a vaaid renj"
+R entry E 15:00 | Intraday scalpers can short near H3 and go long near L3. | "intraade skaalping men yoo kain tek a risk oph going short niyar h3 aur going long niyar l3"
+R filter E 15:00 | With some confirmation on the chart; the VWAP can be one. | "bat ophakors vith sam kanpharmeshan on d chaart vee vap kain bee van thing"
+R exit E 17:58 | Partial profit booking at the Camarilla levels. | "paarshiyal prophit buking besd on kaimare levals iz a veree gud aaeediyaa"
+T incomplete | no stop is stated; 'near H3 / L3' and the confirmation are not defined; what follows the partial booking is left to the trader
+= J12-05 | Camarilla H4/H5 (L4/L5) ending a multi-day trend: look for the pull-back there
+R setup E 08:31 | After a bull trend the top is often at the Camarilla H4 or H5 resistance. | "dait bul trend ends et a kaimaral rejistens it kain bee h4 aur h5"
+R setup E 09:31 | In a down-trend look for L4 and L5 support and a pull-back from there. | "in in kes oph a daaun trend luk phor e4 e5 saport"
+T concept | an observation with no entry signal, stop or target
+= J12-06 | Point & Figure double-top buy on a NIFTY call option's premium chart above Camarilla L5, stop below L5
+R entry E 04:52 | On the 23900 call's chart, an aggressive trader buys the double-top buy (at 70). | "d pharst paitarn vhich ij inaphaikt d dabal top baay yahaan pe olaredee it haij givan a dabal top baay et 70"
+R stop E 04:52 | The stop below the Camarilla L5 of the option (about 50: 20 points). | "to stop los bilo d kaimalaa v ij l5 so lets se 50 so dait ij a 20 point stop los"
+T blocked | the signal and the levels are read on an option premium chart (the desk has no option data); no target is stated

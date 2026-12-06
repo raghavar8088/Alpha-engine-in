@@ -1,0 +1,29 @@
+video: VmuDdwpIPvI
+topic: india_stocks
+module: intraday-stocks
+summary: PaisaToBanega, 'Intraday trading strategy - afternoon 30 minutes ORB candle' (Hindi, 2019): the second backtested method of the same viewer (Punit) whose second-candle method is in UOszMkOBgXA, read from a Whisper transcript (6 Dec, large-v3-turbo; the small-model transcript read earlier was mostly repetition loops). It is the afternoon (lunch-time) version on 30-minute candles: the trading time is around 12:15, after the sixth 30-minute candle (11:45-12:15) closes; the trade is the breakout, a buy order triggering only when that candle's high breaks and a sell order only when its low breaks, with no counter trade, run for the rest of the day; the per-trade risk must be at most Rs 500, whatever the day brings. One-year backtest to 25 January 2019 on Rs 10,000 of capital without margin: the best stocks were Bajaj Auto, Tata Motors, Maruti, Bajaj Finserv and Power Grid (Rs 27,000-31,000 profits on Rs 10,000 claimed). Coded like J57-02 on the sixth candle, with the Rs 500 cap read as a 5% stop; the video names no stock list or exit time of its own.
+instruments: NIFTY 50 stocks (Bajaj Auto, Tata Motors, Maruti, Bajaj Finserv, Power Grid)
+timeframes: 30m
+style: intraday
+= J57-03 | Afternoon 30-minute candle (11:45-12:15, the sixth): stop-buy at its high and stop-sell at its low (one cancels the other), a 5% stop (Rs 500 on Rs 10,000), held to the close (NIFTY 50 stocks)
+R setup E 00:50 | The afternoon (lunch-time) strategy, | "aur ye afternoon lunch time ke strategy hai"
+R timeframe E 01:40 | with no counter trade, on 30-minute candlesticks. | "theek hai, counter trading naheen karanaa hai isamen, 30 minutes kaa time frame pholo karanaa hai candle stick men,"
+R session E 01:50 | Our trading time is around 12:15: | "trading time hogaa hamaaraa 12-15 ke aasapaas kaa,"
+R setup E 01:57 | the candle is the 30-minute one from 11:45 to 12:15, | "11-45 to 12-15 vaalaa jo pooraa candle kaa timing hotaa hai 30 minutes ke lie"
+R setup E 02:09 | which his sheet also calls the sixth candle. | "isalie unhon naheen yahaan par likhaa hai six candle vo bhee likh diyaa hai"
+R entry E 02:14 | Trade the breakout: the buy order triggers only when the candle's high breaks, | "breakout par ham tred karenge to buy order jab high candle high toregee tab hee chanret hogaa"
+R entry E 02:14 | the sell order only when its low breaks. | "aur sale order tab hee chanret hogaa jab candle low toregee"
+R exit E 02:25 | Run it the whole day. | "aur isako poore din chalaanaa hai"
+R stop E 02:27 | The per-trade risk must be at most Rs 500, | "aur hamaaraa pvaat tred men isam prisak honaa chaahie 500 rupis"
+R stop E 02:37 | whatever the day: never a loss above Rs 500. | "10 saal men hamen 500 se rupe se jyaadaa kaa los naheen honaa chaahie"
+R sizing E 02:54 | Results on Rs 10,000 of capital (Bajaj Auto made Rs 31,000), | "ki 10,000 kee kaipital pe bajaj joto pe 31,000 kaa prophit huaa hai"
+R sizing E 03:13 | with no margin trading. | "provaaid yahaan par maarjin treding bhee naheen huaa hai"
+R market E 02:54 | The best stocks: Bajaj Auto, Tata Motors, Maruti, Bajaj Finserv and Power Grid. | "bajaj joto, Tata Motors, maarootee, bajaj phaainase sarvisej aur paavar gred"
+R stop I 02:27 | So Rs 500 of loss on Rs 10,000 invested without margin is a 5% move against the entry. | "aur hamaaraa pvaat tred men isam prisak honaa chaahie 500 rupis"
+R market A - | Desk version: the NIFTY 50 stocks of the pool (the 'NIFTY stocks' of his second-candle video, UOszMkOBgXA 01:58; all five named stocks are NIFTY 50 names), 30-minute candles on the NSE grid. | ""
+R entry A - | After the 11:45-12:15 candle closes: a stop-buy at its high and a stop-sell at its low (a touch fills; one cancels the other), valid until the 15:05 candle; one trade per stock a day. | ""
+R stop A - | Stop 5% from the fill (the Rs 500 maximum loss on Rs 10,000 invested without margin); no target; out at 15:10 (the desk's square-off; this video names no end time, his other video 3:15). The desk's sizing applies (0.25% of equity at risk). | ""
+T with_assumptions | the stop's price level is not named: the Rs 500 maximum loss per trade is read as 5% of a Rs 10,000 position (no margin used); the stock list is taken from his second-candle video (NIFTY stocks, coded as the NIFTY 50); the orders' life (to 15:05) and the 15:10 exit are the desk's
+V per-trade risk Rs 500 | R9 | 02:27 | a rupee cap, not a price level | 5% from the fill (Rs 500 of the Rs 10,000 of capital, used without margin, 02:54, 03:13)
+U As in UOszMkOBgXA, a reading with the quantity sized to Rs 500 of risk to the candle's far side would put the stop at the candle's other end, but that needs margin, which he says was not used (03:13).
+C profit | 02:54 | Rs 31,000 (Bajaj Auto), 30,000 (Tata Motors), 28,000 (Maruti), 27,000 (Bajaj Finserv) on Rs 10,000 each | a one-year backtest to 25 January 2019 | "ki 10,000 kee kaipital pe bajaj joto pe 31,000 kaa prophit huaa hai"

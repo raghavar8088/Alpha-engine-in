@@ -1,0 +1,14 @@
+video: pRh_E1yF83M
+topic: india_stocks
+module: intraday-stocks
+summary: Smart Trader's open-high-low (OHL) strategy (English, 2017): when a stock's open equals its high, sell it; when the open equals its low, buy it. Check the NSE list or an OHL scanner at about 09:25, trade only the market's side (sell when the market is red, buy when green), pick the top of the list (the biggest movers) and book 0.3% from the entry. No stop-loss is stated, so the method is not coded (the desk also has several open = high / low books).
+instruments: NSE stocks (Reliance, Coal India, HCL Tech)
+timeframes: not stated
+style: intraday
+= J46-03 | Open = high sell / open = low buy at about 09:25 on the market's side, the biggest movers first, 0.3% target
+R setup E 00:41 | Open equal to the high: sell the stock. | "whenever the open price of the stock is equal to highest price of the stock that is open is equal to height then we need to sell the stock"
+R setup E 00:41 | Open equal to the low: buy. | "open is equal to look then we need to buy the storm"
+R session E 03:25 | Run the scan at about 09:25 and refresh it. | "i would suggest you to do this technique at nine 3925 open this and give a refresh"
+R filter E 04:06 | Red market: take the sell side; green market: the buy side. | "if the market is red go towards red cell site if the market is green go towards by say"
+R target E 04:48 | Target 0.3% from the entry. | "keep a target of point three person as discussed in a previous strategy"
+T incomplete | no stop-loss is stated (only the 0.3% target), and the timeframe of the open = high test is not given

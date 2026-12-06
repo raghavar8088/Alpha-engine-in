@@ -1,0 +1,11 @@
+video: fEyl1wOI4Eg
+topic: india_stocks
+module: intraday-stocks
+summary: The Akshay Dutta (Bengali) on preparing intraday stock picks before the open: watch about ten sector indices (NIFTY Bank, IT, FMCG ...), and at 9:08 open the NSE pre-open page for F&O securities to see which stocks and sectors open strongly up or down, then add the strongest names (such as Oil Corporation in his example) to the day's watchlist. It is a selection routine with no entry, stop or exit, and it depends on sector indices and the pre-open session, so nothing is coded.
+instruments: NSE F&O stocks
+timeframes: 5m
+style: intraday
+= J72-03 | Pre-open sector and F&O gainers / losers watchlist at 9:08
+R setup E 02:56 | This process is done in the pre-market. | "এই প্রসেসটা কিন্তু প্রি মার্কেটে এসে আপনারা এনালাইসিস করবেন"
+R filter E 02:14 | He keeps ten sector indices in his watchlist. | "10 টা সেক্টরকে আমি অ্যাড করে রেখেছি"
+T concept | a watchlist routine with no trade plan; it relies on sector indices and the pre-open page

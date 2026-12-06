@@ -1,0 +1,7 @@
+video: OI_iagCmMys
+topic: india_stocks
+module: intraday-stocks
+summary: POWER OF STOCKS GLOBAL three-minute clip from a live session: he scans Infosys, TCS, SBI, Reliance and NTPC on 5- and 15-minute charts, sells TCS at the current level with a nearby stop, and warns against buying a reversal before price consolidates at the level. Live, discretionary picks with no stated rules, so there is no strategy to code.
+instruments: NSE stocks
+timeframes: 5m, 15m
+style: intraday

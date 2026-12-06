@@ -1,0 +1,7 @@
+video: IW4dLk3KBkI
+topic: india_stocks
+module: intraday-stocks
+summary: Enrich Money's short English talk on intraday trading basics: what intraday trading is, its risks, discipline, keeping the stop-loss on the screen, trading liquid stocks with high volume and closing positions the same day. General advice only: no strategy.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

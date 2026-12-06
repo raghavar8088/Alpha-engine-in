@@ -1,0 +1,24 @@
+video: 6VClO4SWOyE
+topic: india_stocks
+module: intraday-stocks
+summary: Amar Bhatia selects intraday stocks live with the free investing.com stock screener (India, Technicals tab), which rates each stock on five columns: 15 minutes, hourly, daily, weekly and monthly (strong sell to strong buy). Intraday: apply it at 09:30-09:35 and read only the 15-minute and hourly columns; strong buying in both is a buy, strong selling in both a short sell (options players buy calls / puts instead); enter on the second 15-minute candle, stop at the candle's high (short), target equal to the stop or out at 15:15-15:30. Swing: buy when the daily, weekly and monthly columns all say strong buy (no stop or exit given). The signal is the website's rating, whose rules the video never states, so neither method can be computed on the desk.
+instruments: NSE stocks (cash, futures, stock options)
+timeframes: 15m, 1h, 1d
+style: intraday
+= J10-01 | investing.com screener: 15-minute and hourly ratings both strong buy (strong sell) at 09:30, enter the second 15-minute candle, stop the candle's high / low, 1:1
+R indicator E 02:00 | Stock selection on investing.com's free stock screener, India selected, Technicals tab. | "ab jaise investing.com par gae to aapako sabase oopar dikhegaa stok skreenar"
+R indicator E 02:53 | Each stock carries five ratings: 15 minutes, hourly, daily, weekly and monthly (strong sell, sell, neutral, buy, strong buy). | "alag-alag pairaatars die gae hain. 15 minats, aavaralee, delee, veekalee end manthalee"
+R session E 05:41 | Apply the screener at 09:30-09:35, so that the 15-minute column covers today's 09:15-09:30. | "to 9:30 baje 9:30 935 ke beech men aap ise aplaaee kar sakate"
+R setup E 18:13 | Intraday: read only the 15-minute and hourly columns; strong buying in both is a buy, strong selling in both a short sell. | "aapako sirph 15 minats end aavaralee dekhanaa hai. straang baaing hai aap baay karoge"
+R no_trade E 13:48 | Neutral or mixed columns: no decision, no trade. | "diseejan naheen baith rahaa hai. yahaan par nyootral hai"
+R entry E 07:43 | Enter on the second 15-minute candle (by the time the screener is read it is 09:35). | "meens aap sekand kaindal par jaakar short seling karo"
+R stop E 08:24 | Stop at the candle's high for the short (the low for a buy). | "agar aap stop los rakhenge to is kaindal kaa haaee stop los rakhen"
+R target E 08:24 | Target as large as the stop, or exit between 15:15 and 15:30. | "end taaraget jitanaa stop los hai utanaa hee taaraget rakhanaa hai"
+R market E 05:41 | Trade the stock in equity or futures; an options player buys the put (the call for a buy). | "opshan pleyar ho to aapako yahaan par put khareedanaa chaahie"
+T blocked | the signal is investing.com's 15-minute and hourly technical ratings (strong buy / strong sell), a composite of the website's own indicators whose rules the video never gives, so the desk cannot compute it; replacing it with another indicator would replace the method's essence
+U 'is kaindal kaa haaee' does not say whether the stop is the first (09:15) or the second 15-minute candle's high.
+C performance | 23:51 | a Titan call option bought at the 09:35 signal up about 46% intraday | one session, shown live | "aapako 46% prophit abhee chal rahaa hai"
+= J10-02 | investing.com screener swing pick: daily, weekly and monthly ratings all strong buy
+R setup E 18:13 | Swing: daily, weekly and monthly ratings all the same (all buy) is a swing buy. | "agar teenon sem hote naa sel sel sel baay baay baay to ham sving men baay karenge"
+R no_trade E 14:32 | Strong intraday buying with a month of selling is an intraday trade only, not a swing buy. | "to agar aap sving investar ho to aapako Infosys naheen lenaa chaahie"
+T blocked | the signal is investing.com's daily, weekly and monthly ratings (undisclosed rules; the weekly and monthly ones need years of bars, the desk keeps 56 sessions); no stop or exit is given for the swing trade

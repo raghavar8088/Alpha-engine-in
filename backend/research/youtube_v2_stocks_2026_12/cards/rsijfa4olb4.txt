@@ -1,0 +1,25 @@
+video: rsijfa4olb4
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Market Telugu Tips runs through ten textbook intraday setups in 14 minutes, each on one chart example with the same plan: entry beyond the signal candle, the stop at its other end (or the previous candle), and a 1:2 target. Two are stated clearly enough to code: a green candle crossing up through the VWAP (buy above its high, stop at its low; the mirror below the VWAP) and the Supertrend turning green (buy, stop at the previous candle's low; red: sell). The others (MACD, hammer, higher highs / lows, open = low / high, engulfing, support, resistance, RSI) are shown once each without settings or definitions.
+instruments: NSE stocks; NIFTY
+timeframes: 5m
+style: intraday
+= J100-03 | Green candle crossing up through the VWAP: buy above its high, stop at its low, 1:2; a red candle closing below the VWAP: sell at once, stop at the previous high, 1:2
+R entry E 00:56 | Buy above this candle's high (a green candle that crossed the VWAP from below), stop here, a 1:2 target. | "ఈ క్యాండిల్ హై పైన మనం బై చేస్తాము దాని తర్వాత ఇంతవరకు స్టాప్ లాస్ పెట్టుకుంటాము 1:2 టార్గెట్ అన్నమాట"
+R entry E 01:23,01:30 | Short: price cuts the VWAP from above and closes below it; this red candle closed below the indicator, so sell now. | "ఈ రెడ్ క్యాండిల్ టచ్ చేసింది ఇండికేటర్ కింద క్లోజింగ్ ఇచ్చింది కదా ఇప్పుడు నేను సెల్ చేస్తాను"
+R stop E 01:39 | Short: the stop goes up to the previous high; 1:2. | "అంతకు ముందు హై వరకు మనం స్టాప్ లాస్ పెట్టుకుంటాం 1:2 రేషియో"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); the session VWAP; 5-minute candles (the video names no timeframe). | ""
+R entry A - | 09:30 to 14:30: a green 5-minute candle that opens below the VWAP and closes above it places a stop-buy at its high, valid for the next 2 candles; a red candle that opens above the VWAP and closes below it sells at the next open (no break of its low is waited for); at most two trades per stock a day, one at a time. | ""
+R stop A - | Long: stop at the signal candle's low. Short: stop at the higher of the red candle's high and the high of the candle before it. Target 2R; out at 15:10. | ""
+V previous high | R3 | 01:39 | 'the previous high' is not pointed out in words (one chart example) | the higher of the red signal candle's high and the high of the candle before it
+T with_assumptions | the timeframe and the exact cross test are not stated (one chart example); the short's 'previous high' is read as the higher of the signal candle's and the candle before's high
+= J100-04 | Supertrend turning green: buy, stop at the previous candle's low, 1:2 (red: sell)
+R entry E 03:49 | When the red line turns green, plan the buy. | "అది గ్రీన్ గా మారినప్పుడు మనం బయింగ్ అయితే ప్లాన్ చేసుకోవచ్చు అన్నమాట"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); Supertrend (10, 3) of the 5-minute bars (the settings are not stated). | ""
+R entry A - | 09:30 to 14:30: the candle on which the Supertrend turns up buys at the next open; turning down sells; at most two trades per stock a day, one at a time. | ""
+R stop A - | Stop at the previous candle's low (high for shorts); target 2R; out at 15:10. | ""
+T with_assumptions | the Supertrend settings and the timeframe are not stated (one example)
+= J100-05 | Eight more one-example setups: MACD cross, hammer, higher highs / lows, open = low / high, engulfing, support, resistance, RSI
+R entry E 05:10 | Example: a long above the hammer candle's high, stop in the same candle, 1:2. | "సో లాంగ్ పొజిషన్ ఈ క్యాండిల్ హై పైన బై చేస్తా ఇదే క్యాండిల్ లో స్టాప్ లాస్ అన్నమాట 1:2 టార్గెట్"
+T concept | each is a single chart example without settings or a definition of the signal (support, resistance, trend, RSI level)

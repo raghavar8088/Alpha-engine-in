@@ -1,0 +1,13 @@
+video: i5WMy83cwlM
+topic: india_index
+module: index-intraday
+summary: Kushal Varshney's NIFTY method on daily Heikin Ashi candles with Bollinger Bands: after a band touch, the next candle that touches nothing and closes inside is the alert candle, and the trade is its high (low) broken on the normal chart, with the opposite signal as the exit. This is the Bollinger Band + Heikin Ashi alert-candle method already on the desk (SS-01, Kushal Varshney).
+instruments: NIFTY (daily)
+timeframes: 1d
+style: swing
+= J91-03 | Daily Bollinger touch then a Heikin Ashi alert candle that touches nothing, traded on its break
+R setup E 07:08 | Once a band is touched, a trade can form. | "jaise hee ye baind tach ho gayaa to mere dimaag men aa jaanaa chaahie ki ab tred ban sakataa hai"
+R setup E 12:04 | A candle that touched nothing is the alert. | "sar isane tach naheen kiyaa naa kaheen bhee"
+R timeframe E 09:17 | Look at it on the daily chart. | "delee par hee dekhanaa"
+D SS-01 | the Bollinger Band + Heikin Ashi alert candle (daily) of Kushal Varshney, already on the desk
+T duplicate | SS-01

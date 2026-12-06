@@ -1,0 +1,3184 @@
+{
+ "upsurgeclub": {
+  "key": "upsurgeclub",
+  "name": "Upsurge Club",
+  "pos": 1,
+  "section": "J1",
+  "pointer": "Jyoti Budhia's stock intraday masterclass - stock selection and trade planning",
+  "query": "Upsurge Club Jyoti Budhia intraday stock selection masterclass",
+  "pick": "UCQQojT_AmVWGb4Eg-QniuBA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "tradingwithgroww": {
+  "key": "tradingwithgroww",
+  "name": "Trading with Groww",
+  "pos": 2,
+  "section": "J1",
+  "pointer": "Equity intraday strategy - rules, stock selection and a backtest discussion",
+  "query": "Trading with Groww equity intraday strategy stock selection backtest",
+  "pick": "UC9o1F_8M5B1hZ00posMaY0g",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "dhan": {
+  "key": "dhan",
+  "name": "Dhan",
+  "pos": 3,
+  "section": "J1",
+  "pointer": "Morning stock selection using VWAP and inside bars (\"No Screener Needed!\")",
+  "query": "Dhan morning stock selection VWAP inside bar No Screener Needed",
+  "pick": "UCEzHCpvFWoF85UabbzKTkOQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "traderfortomorrow": {
+  "key": "traderfortomorrow",
+  "name": "Trader For Tomorrow",
+  "pos": 4,
+  "section": "J1",
+  "pointer": "Three intraday approaches using StockEdge - scans, entries, rules and trading costs",
+  "query": "Trader For Tomorrow intraday StockEdge scans three approaches",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCJIQgVmFy846IYibs-NVURQ",
+    "title": "Trader For Tomorrow",
+    "followers": 36000,
+    "about": "Trader For Tomorrow is an initiative by The Financial Doctors in which we collaborate with the Placement Training & Internship ...",
+    "score": 1
+   },
+   {
+    "id": "UCCJT5NPcIw78xNYTqjh4jJA",
+    "title": "Titans Of Tomorrow",
+    "followers": 262000,
+    "about": "Trading Is hard, this podcast should help. Your front row seat to practical trading education from world's top verified trading ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCeEP6GESh2t4-e2132uj3Sg",
+    "title": "DAY TRADER తెలుగు",
+    "followers": 2720000,
+    "about": "Hello Andi! Welcome to our channel! If you're new here, please note: ❌ No Paid Courses, No Paid Tips, No Mentorships, No ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCjptFeFRDtFfP3_uPkrZdsA",
+    "title": "Mr.Scalper",
+    "followers": 315000,
+    "about": "Hello Guys , Welcome To My Channel Mr.Scalper . My Name is Sanchit And I am a Financial Influencer and a Mentor and Investor ...",
+    "score": 0
+   },
+   {
+    "id": "UCA71H00KgPQzwFIK5ps4zuw",
+    "title": "Nifty Trading by Prabhat Sir",
+    "followers": 35700,
+    "about": "Hello Everyone I'm Prabhat Sir and Welcome to my Official Channel 'Nifty Trading by Prabhat Sir' your one-stop solution for all ...",
+    "score": 0
+   },
+   {
+    "id": "UCf6PIMsGE2g0rSRbMSlA2oQ",
+    "title": "Learning Markets With Manish",
+    "followers": 557000,
+    "about": "Here I will try making it easy for you to understand Capital Markets in India, What it is and how things work in the market.",
+    "score": 0
+   }
+  ],
+  "pick": "UCJIQgVmFy846IYibs-NVURQ",
+  "pick_title": "Trader For Tomorrow",
+  "pick_followers": 36000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "samco": {
+  "key": "samco",
+  "name": "Samco Securities",
+  "pos": 5,
+  "section": "J1",
+  "pointer": "Build a Chartink scanner - identify bullish and bearish intraday stocks",
+  "query": "Samco Chartink scanner intraday bullish bearish stocks",
+  "pick": "UC7fF2yVUbUIpPghpkbmfGPw",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "tradingcafeindia": {
+  "key": "tradingcafeindia",
+  "name": "Trading Cafe India",
+  "pos": 6,
+  "section": "J1",
+  "pointer": "Intraday stock-selection techniques",
+  "query": "Trading Cafe India intraday stock selection",
+  "pick": "UCCW6WdKJfqFUfoio0Lr0iHw",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "vbcapital": {
+  "key": "vbcapital",
+  "name": "VB Capital",
+  "pos": 7,
+  "section": "J1",
+  "pointer": "One-hour intraday setup - price, volume, RSI, Supertrend and risk rules",
+  "query": "VB Capital one hour intraday setup RSI Supertrend volume",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC-zR6mLEUCfuVfHpvdP0BNg",
+    "title": "VB Capital",
+    "followers": 188000,
+    "about": "Welcome to VB Capital नमस्कार! मैं Ashwani Upadhyay हूँ, VB Capital YouTube चैनल का Creator, Host ...",
+    "score": 1
+   },
+   {
+    "id": "UCTPRO4z_YKwcHr7nccDZltg",
+    "title": "VB Capital",
+    "followers": 5,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UC1hiArEnKJ4RWxIOVerh6Zg",
+    "title": "CA Bhanwar Borana",
+    "followers": 486000,
+    "about": "Telegram : https://t.me/bbsirdt The information contained in the multimedia content (“Video Content”) posted represents the views ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC4_GEzCxCi-e9DKrGQlxqYw",
+    "title": "Capital Holdings of VB",
+    "followers": 3,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCSYeSPATcLfpDb_sI7luJoQ",
+    "title": "capital VB",
+    "followers": 2,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCLW85h0n6VzUwrHk0so4bGw",
+    "title": "chatpat toy tv",
+    "followers": 10700000,
+    "about": "CHATPAT TOY TV CHANNEL WHERE YOU CAN FIND UNBOXING & TESTING VIDEOS OF RC CARS, RC DRONES, RC BIKES, ...",
+    "score": 0
+   }
+  ],
+  "pick": "UC-zR6mLEUCfuVfHpvdP0BNg",
+  "pick_title": "VB Capital",
+  "pick_followers": 188000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "lemonn": {
+  "key": "lemonn",
+  "name": "Lemonn",
+  "pos": 8,
+  "section": "J1",
+  "pointer": "Five-candle cash-market breakout - a structured equity intraday lesson",
+  "query": "Lemonn five candle breakout intraday cash",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCS_V5I7u0rlYwDqhbXAqKZg",
+    "title": "Lemonn",
+    "followers": 39900,
+    "about": "Lemonn makes stock investing engaging, informative, and effortless. Built to make investing simple, the app enables everyone to ...",
+    "score": 1
+   },
+   {
+    "id": "UC2iIxhosnAuhQqt24BQ4jbg",
+    "title": "Lemonn",
+    "followers": 3010,
+    "about": "Lemoff ≠ Lemonn.",
+    "score": 1
+   },
+   {
+    "id": "UCJ67jKsUPs9eykQuqA4zSbQ",
+    "title": "Lemon edits 💓💗",
+    "followers": 5620,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCxWzjhZ0TsCJ5OJq5b7LcbA",
+    "title": "Lemon Craft",
+    "followers": 6220000,
+    "about": "Hey! you are on the Lemon Craft channel! This channel contains the funniest compilation of videos in minecraft. Do not forget to ...",
+    "score": 1
+   },
+   {
+    "id": "UCuVxJ829ysWH2OhZJiWdnbg",
+    "title": "RRQ Lemon",
+    "followers": 5770000,
+    "about": "Hi nama aku Ikhsan aka Lemon, Saya adalah pro player dari game Mobile Legends dan aku bagian dari Team RRQ. Bussines ...",
+    "score": 1
+   },
+   {
+    "id": "UC2HPBqbDUSVgzyn4eSQj3lw",
+    "title": "Lemon Lyrics",
+    "followers": 1080000,
+    "about": "Lemon Lyrics is an upcoming music outlet, striving to promote the best up & coming artists. (w/ lyrics)",
+    "score": 1
+   }
+  ],
+  "pick": "UCS_V5I7u0rlYwDqhbXAqKZg",
+  "pick_title": "Lemonn",
+  "pick_followers": 6220000,
+  "pick_score": 1,
+  "sure": true,
+  "checked": true,
+  "fix": "the broking app's channel; the top score was a comedy channel"
+ },
+ "aatradingblog": {
+  "key": "aatradingblog",
+  "name": "A&A Trading Blog",
+  "pos": 9,
+  "section": "J1",
+  "pointer": "CPR and pivot-point intraday setup, including stock selection",
+  "query": "A&A Trading Blog CPR pivot intraday strategy stock selection",
+  "pick": "UCqCuHlewag_cTtI5Q-YZMGw",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "stockinvestmentacademy": {
+  "key": "stockinvestmentacademy",
+  "name": "Stock Investment Academy - Amar Bhatia",
+  "pos": 10,
+  "section": "J1",
+  "pointer": "Selecting stocks during the live market",
+  "query": "Stock Investment Academy Amar Bhatia select stocks live market intraday",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCPtgdNLXi2QglhJBidB6QNw",
+    "title": "Stock Investment Academy by Amar Bhatia Sir",
+    "followers": 57500,
+    "about": "Hello everybody; In this channel you will get \"stock market knowledge\" \"stock market updates\" \"stock market latest news\" \"my ...",
+    "score": 1
+   },
+   {
+    "id": "UCPohbSYq4IXhv0yxiy-sT4g",
+    "title": "Yadnya Investment Academy",
+    "followers": 947000,
+    "about": "Yadnya Academy Private Limited | SEBI registered Research Analyst, Registration no : INH000008349 | SEBI registered ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCG3nbUbEJOmOdK-TAezf4Zg",
+    "title": "Pade Raho | Stock Market & Investing",
+    "followers": 291000,
+    "about": "paderaho #पड़े रहो #phronesisinvestoracademy #dharmendrasingh Pade Raho – Long Term Investing Philosophy Mr.",
+    "score": 0.33
+   },
+   {
+    "id": "UCMLzp4mkGBzBWmGiHIxa2JA",
+    "title": "True Investing Academy",
+    "followers": 468000,
+    "about": "Welcome to True Investing Academy Here, you will learn stock market, investing & finance in a super simple way, without ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCWn--lnAFbtGvNjWKuNAJJg",
+    "title": "Stock Investment Academy",
+    "followers": 259,
+    "about": "Hello everybody; In this channel you will get \"stock market knowledge\" \"stock market updates\" \"stock market latest news\" \"my ...",
+    "score": 1
+   },
+   {
+    "id": "UCRPjMBd6AjGHNhOL3MJbWag",
+    "title": "Stock Investment Academy",
+    "followers": 9360,
+    "about": "Welcome to Stock Investment Academy. Here, you will learn stock market, investing & finance in a super simple way, without ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCPtgdNLXi2QglhJBidB6QNw",
+  "pick_title": "Stock Investment Academy by Amar Bhatia Sir",
+  "pick_followers": 57500,
+  "pick_score": 1,
+  "sure": true
+ },
+ "streak": {
+  "key": "streak",
+  "name": "Streak",
+  "pos": 11,
+  "section": "J1",
+  "pointer": "Intraday strategies and scanners - rule-based examples and common pitfalls",
+  "query": "Streak intraday strategy scanner",
+  "pick": "UC4O3-nepc3H7emiIoAmj-Zg",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "definedge": {
+  "key": "definedge",
+  "name": "Definedge",
+  "pos": 12,
+  "section": "J1",
+  "pointer": "Relative-strength stock selection - finding stronger stocks for intraday",
+  "query": "Definedge relative strength stock selection intraday",
+  "pick": "UCICfD1symX5FjUyaZkZEQKg",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "madrastrader": {
+  "key": "madrastrader",
+  "name": "The Madras Trader",
+  "pos": 13,
+  "section": "J1",
+  "pointer": "Selecting stocks for intraday and swing trading",
+  "query": "The Madras Trader stock selection intraday",
+  "pick": "UCqxH7wzv-sMrCnjP3lM3Nmw",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "cprbykgs": {
+  "key": "cprbykgs",
+  "name": "Gomathi Shankar - CPR BY KGS",
+  "pos": 14,
+  "section": "J1",
+  "pointer": "CPR-based intraday stock selection, in Tamil",
+  "query": "CPR by KGS Gomathi Shankar stock selection CPR intraday",
+  "pick": "UCdqyRScesQZPq5bh6zEzaDg",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "stockniti": {
+  "key": "stockniti",
+  "name": "Stock Niti",
+  "pos": 15,
+  "section": "J1",
+  "pointer": "Channel: volume-based stock trading, intraday lessons and risk management",
+  "query": "Stock Niti volume intraday trading",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCkwkczaeaub8t-3ftglFhUA",
+    "title": "Stock Niti",
+    "followers": 30100,
+    "about": "At Stock Niti, we focus on disciplined stock trading, emphasizing a probability-based approach over options trading.",
+    "score": 1
+   },
+   {
+    "id": "UCTxuuuPlqmoYXZkTs-OlSlQ",
+    "title": "Stock Niti",
+    "followers": 6,
+    "about": "Stock Niti simplifies the Indian stock market for you — with daily trend analysis, technical breakdowns, and sector insights. No tips ...",
+    "score": 1
+   },
+   {
+    "id": "UCvkUGrRqiHPpP22iaxp4-JA",
+    "title": "Stock Niti",
+    "followers": 3,
+    "about": "\"Welcome to Nivesh Money!\" On this channel, we dive into the exciting world of trading and investing, sharing valuable insights, ...",
+    "score": 1
+   },
+   {
+    "id": "UCDA12iCYt60P4__UXN-HpDg",
+    "title": "Stock Niti",
+    "followers": 9,
+    "about": "Stock Niti is a educational and learning platform of stock market.",
+    "score": 1
+   },
+   {
+    "id": "UCjvkba0ApcSVxBzxrmFA5yQ",
+    "title": "niftymillionaire",
+    "followers": 51100,
+    "about": "We are India' Largest Trading Community with 40000+ Registered Traders Who have Helped 1700+ Investors to start their ...",
+    "score": 0
+   },
+   {
+    "id": "UC4-y5I6O8NS8oc7rdOYroyA",
+    "title": "Stocks Niti",
+    "followers": 392,
+    "about": "Hi ! STOCKS NITI Intraday trader | Technical Analyst | Positional Trader | Price Action Follower | Investor Disclaimer : * I am just ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCkwkczaeaub8t-3ftglFhUA",
+  "pick_title": "Stock Niti",
+  "pick_followers": 30100,
+  "pick_score": 1,
+  "sure": true
+ },
+ "vivekbajaj": {
+  "key": "vivekbajaj",
+  "name": "Vivek Bajaj",
+  "pos": 16,
+  "section": "J1",
+  "pointer": "Momentum-stock selection for intraday and swing",
+  "query": "Vivek Bajaj momentum stock selection intraday",
+  "pick": "UCBnG19e3YPT3OTMY7uFfu7A",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "face2face": {
+  "key": "face2face",
+  "name": "Face2Face Podcast 1M / Elearnmarkets",
+  "pos": 17,
+  "section": "J1",
+  "pointer": "Intraday discussion with Yashraj Rana",
+  "query": "Face2Face Yashraj Rana intraday",
+  "pick": "UCMec1m9iUC3agiEK-nsndSg",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "stockedge": {
+  "key": "stockedge",
+  "name": "StockEdge",
+  "pos": 18,
+  "section": "J1",
+  "pointer": "Strategy filters and combination scans for stock selection",
+  "query": "StockEdge combination scan intraday stock selection strategy",
+  "pick": "UCmkNoDHBfKzPnXWTNoYQc7A",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "boomingbulls": {
+  "key": "boomingbulls",
+  "name": "Booming Bulls",
+  "pos": 19,
+  "section": "J1",
+  "pointer": "Intraday stock selection and trading preparation",
+  "query": "Booming Bulls intraday stock selection",
+  "pick": "UC2sIhf108S02F0Qlb2a88eQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "siddharthbhanushali": {
+  "key": "siddharthbhanushali",
+  "name": "Siddharth Bhanushali",
+  "pos": 20,
+  "section": "J1",
+  "pointer": "Intraday introduction and stock-selection methods",
+  "query": "Siddharth Bhanushali intraday stock selection",
+  "pick": "UCoi7mlbUebBpQmDtB3L557A",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "nitinbhatia": {
+  "key": "nitinbhatia",
+  "name": "Nitin Bhatia",
+  "pos": 21,
+  "section": "J1",
+  "pointer": "Intraday trading process - watchlists, sector trends and market filters",
+  "query": "Nitin Bhatia intraday stock selection watchlist sector",
+  "pick": "UCqvVj1LkOpA8tjb7RadTvOg",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "tradingchanakya": {
+  "key": "tradingchanakya",
+  "name": "Trading Chanakya",
+  "pos": 22,
+  "section": "J1",
+  "pointer": "Trading a regular stock watchlist - ATR, opening-range setups and costs",
+  "query": "Trading Chanakya intraday watchlist ATR opening range",
+  "pick": "UCUgUjyt6jcyxfM4FCmxZcgw",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "pushkarrajthakur": {
+  "key": "pushkarrajthakur",
+  "name": "Pushkar Raj Thakur",
+  "pos": 23,
+  "section": "J1",
+  "pointer": "Finding momentum stocks for day trading",
+  "query": "Pushkar Raj Thakur momentum stocks intraday",
+  "pick": "UCEAAzv2OBqxsSczKJ2QZyGQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "neerajjoshi": {
+  "key": "neerajjoshi",
+  "name": "Neeraj Joshi",
+  "pos": 24,
+  "section": "J1",
+  "pointer": "Selecting stocks for intraday trading",
+  "query": "Neeraj Joshi intraday stock selection",
+  "pick": "UCfYHvYyFICHwHVO9lHwmiig",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "stockpro": {
+  "key": "stockpro",
+  "name": "Stock Pro",
+  "pos": 25,
+  "section": "J1",
+  "pointer": "Filtering stocks for intraday (\"Learn Smart Screening Techniques\")",
+  "query": "Stock Pro intraday stock screening techniques",
+  "pick": "UCQIRijkQ8zNDe_jR0RhZpVA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "stockburner": {
+  "key": "stockburner",
+  "name": "Stock Burner",
+  "pos": 26,
+  "section": "J2",
+  "pointer": "Intraday stock-selection process",
+  "query": "Stock Burner intraday stock selection",
+  "pick": "UCJrAfJ39rplnIFssSedUQOQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "fyers": {
+  "key": "fyers",
+  "name": "FYERS",
+  "pos": 27,
+  "section": "J2",
+  "pointer": "Opening-range breakout automation (\"Automate by FYERS\")",
+  "query": "FYERS opening range breakout automate",
+  "pick": "UCCOTK4jjJp97YUFfPzKAfbA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "upstox": {
+  "key": "upstox",
+  "name": "Upstox",
+  "pos": 28,
+  "section": "J2",
+  "pointer": "Breakout methods for intraday and swing trading",
+  "query": "Upstox breakout intraday strategy",
+  "pick": "UCOBm5PAfMS7wy_WYPvGjSiQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "angelone": {
+  "key": "angelone",
+  "name": "Angel One",
+  "pos": 29,
+  "section": "J2",
+  "pointer": "Opening-range breakout lesson - stocks and options",
+  "query": "Angel One opening range breakout strategy",
+  "pick": "UCHzAyAwFbp2KVwvZ_fJuH0Q",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "learnapp": {
+  "key": "learnapp",
+  "name": "Prateek Singh - LearnApp",
+  "pos": 30,
+  "section": "J2",
+  "pointer": "Choosing indicators and timeframes for trading systems",
+  "query": "Prateek Singh LearnApp indicators timeframe trading system",
+  "pick": "UC-tDQ1jXnJ27Ll85xNSn9sQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "5paisa": {
+  "key": "5paisa",
+  "name": "5paisa",
+  "pos": 31,
+  "section": "J2",
+  "pointer": "Stock-selection masterclass with Ashwani Gujral",
+  "query": "5paisa Ashwani Gujral stock selection intraday",
+  "pick": "UCXcPmSjgThvZ5U69Z3B8tlQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "kotaksecurities": {
+  "key": "kotaksecurities",
+  "name": "Kotak Securities",
+  "pos": 32,
+  "section": "J2",
+  "pointer": "Rules for selecting intraday stocks",
+  "query": "Kotak Securities how to select stocks for intraday",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCw_Ou1dfOjPVGNppYGcO9rg",
+    "title": "Kotak Neo",
+    "followers": 917000,
+    "about": "Disclaimer: https://www.kotakneo.com/disclaimer SEBI Reg Name: Kotak Securities Limited | SEBI Reg No: INZ000200137 | RA ...",
+    "score": 0.5
+   },
+   {
+    "id": "UClZQD6J6olgHvRvLMjcG2iQ",
+    "title": "Kotak Stockshaala",
+    "followers": 128000,
+    "about": "Powered by Kotak Neo Disclaimer: https://www.kotakneo.com/disclaimer Kotak Securities Limited: SEBI Registration No.",
+    "score": 0.5
+   },
+   {
+    "id": "UCePEEKgk6nIqeLn7UjRsUiw",
+    "title": "Trading with Kotak Neo",
+    "followers": 10500,
+    "about": "Disclaimer: https://www.kotakneo.com/disclaimer/ SEBI Reg Name: Kotak Securities Limited | SEBI Reg No: INZ000200137 | RA ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCIrh-nPDtaueYTBFTdunYBA",
+    "title": "Commodities with Kotak Neo",
+    "followers": 1130,
+    "about": "Disclaimer: https://www.kotakneo.com/disclaimer SEBI Reg Name: Kotak Securities Limited | SEBI Reg No: INZ000200137 | RA ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC2tTONjzR4UB991JdLOrE4w",
+    "title": "Kotak Salesian School",
+    "followers": 2640,
+    "about": "",
+    "score": 0.5
+   },
+   {
+    "id": "UCloaDLPxohlnGA4B8Kwq1MQ",
+    "title": "Kotak securities Scams ",
+    "followers": 23,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCw_Ou1dfOjPVGNppYGcO9rg",
+  "pick_title": "Kotak Neo",
+  "pick_followers": 23,
+  "pick_score": 1,
+  "sure": true,
+  "checked": true,
+  "fix": "Kotak Securities' main channel is now Kotak Neo (SEBI name Kotak Securities); Kotak Stockshaala is its education channel"
+ },
+ "hdfcsec": {
+  "key": "hdfcsec",
+  "name": "HDFC securities",
+  "pos": 33,
+  "section": "J2",
+  "pointer": "Intraday setup and trading from charts",
+  "query": "HDFC securities intraday trading setup chart",
+  "pick": "UCPicfXzzaSQ0S97WDSbNPcA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "icicidirect": {
+  "key": "icicidirect",
+  "name": "ICICI Direct",
+  "pos": 34,
+  "section": "J2",
+  "pointer": "When to avoid intraday trading - market-condition filters",
+  "query": "ICICI Direct when not to trade intraday",
+  "pick": "UCS60mGL4Gj-reXpogjGqt2w",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "pivotcall": {
+  "key": "pivotcall",
+  "name": "Pivot Call",
+  "pos": 35,
+  "section": "J2",
+  "pointer": "Day-trading strategy lesson",
+  "query": "Pivot Call day trading strategy stocks",
+  "pick": "UCoFSwfRGHru5K82atxgsLGA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "sunilminglani": {
+  "key": "sunilminglani",
+  "name": "Sunil Minglani",
+  "pos": 36,
+  "section": "J2",
+  "pointer": "Intraday entry placement and timing",
+  "query": "Sunil Minglani intraday entry",
+  "pick": "UCS8WLwuVszq1g2oeBzboUmQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "kunalsaraogi": {
+  "key": "kunalsaraogi",
+  "name": "Kunal Saraogi",
+  "pos": 37,
+  "section": "J2",
+  "pointer": "His intraday stock-selection process",
+  "query": "Kunal Saraogi intraday stock selection",
+  "pick": "UCEk5D5RfUgAJd3VfCz3vWTw",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "nkstocktalk": {
+  "key": "nkstocktalk",
+  "name": "NK Stock Talk",
+  "pos": 38,
+  "section": "J2",
+  "pointer": "Selecting intraday stocks in a bearish market",
+  "query": "NK Stock Talk intraday stock selection bearish market",
+  "pick": "UCjqGrJ3ZqFeF83DYQMTtf-A",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "sagarsinha": {
+  "key": "sagarsinha",
+  "name": "Sagar Sinha",
+  "pos": 39,
+  "section": "J2",
+  "pointer": "Intraday support and resistance - entry and exit planning",
+  "query": "Sagar Sinha intraday support resistance entry exit",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCTR1Tk8SaMO9qw930kIOMHQ",
+    "title": "Sagar Sinha ",
+    "followers": 5430000,
+    "about": "Learn Finance the Desi Way with Sagar Sinha! Welcome to the official channel of Sagar Sinha – a Finance Educator who teaches ...",
+    "score": 1
+   },
+   {
+    "id": "UCVvNhq0766oOowpETDiCMQg",
+    "title": "Sagar Sinha Daily",
+    "followers": 1380000,
+    "about": "This Is Official Channel Created By Mr. Sagar Sinha. Our Main Channel Is \"Sagar Sinha\".",
+    "score": 1
+   },
+   {
+    "id": "UC8LYi9LlGQdyIzeY9QgT4Pg",
+    "title": "Sagar Sinha Money Bytes",
+    "followers": 102000,
+    "about": "Welcome to Sagar Sinha Money Bytes 🎙️ Yaha aapko milega simple aur practical finance knowledge – jo aapki financial ...",
+    "score": 1
+   },
+   {
+    "id": "UCQnmMBDbNwlr98Ib48lv6GA",
+    "title": "Sagar Sinha Podcast",
+    "followers": 864000,
+    "about": "Welcome to The Sagar Sinha Show! A one-of-a-kind podcast that brings together remarkable personalities from diverse fields, ...",
+    "score": 1
+   },
+   {
+    "id": "UCaqR7Gh33AaY6OjmOnjiGfw",
+    "title": "Sagar Sinha Podcast Clips",
+    "followers": 166000,
+    "about": "Sagar Sinha Clips is the one stop destination for the highlights of Sagar sir's content spread across the YouTube Universe.",
+    "score": 1
+   },
+   {
+    "id": "UC1VqvAJQfho3JJYjxh7YSNg",
+    "title": "Sagar Sinha Inspire",
+    "followers": 2,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UCTR1Tk8SaMO9qw930kIOMHQ",
+  "pick_title": "Sagar Sinha ",
+  "pick_followers": 5430000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "daytradertelugu2": {
+  "key": "daytradertelugu2",
+  "name": "DAY TRADER తెలుగు 2.0",
+  "pos": 40,
+  "section": "J2",
+  "pointer": "Channel: Telugu stock-selection and trading lessons",
+  "query": "DAY TRADER Telugu 2.0 stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC0jB9fB5gzCplA3-2pGw6ag",
+    "title": "DAY TRADER తెలుగు 2.0",
+    "followers": 531000,
+    "about": "Hello, our old subscribers know us well but if you are NEW kindly Note we have No paid courses | No paid Tips | No mentorships ...",
+    "score": 1
+   },
+   {
+    "id": "UCeEP6GESh2t4-e2132uj3Sg",
+    "title": "DAY TRADER తెలుగు",
+    "followers": 2720000,
+    "about": "Hello Andi! Welcome to our channel! If you're new here, please note: ❌ No Paid Courses, No Paid Tips, No Mentorships, No ...",
+    "score": 1
+   },
+   {
+    "id": "UCYA4-QNTsP6MBnzd6Jw7Yzw",
+    "title": "dAy TrAder Telugu 2.0 TeChniCAl AnAlysis ",
+    "followers": 1,
+    "about": "",
+    "score": 0.67
+   },
+   {
+    "id": "UCJBdWQh5TNHZZ96jinwAqBw",
+    "title": "DP The Trader SMC",
+    "followers": 3710,
+    "about": "This channel is for educational purposes only and does not provide financial or investment advice. We are not SEBI registered; ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCgHErMsWHky8L12NUb7HWNw",
+    "title": "INTRADAY TRADER తెలుగు 2.0",
+    "followers": 2,
+    "about": "",
+    "score": 0.67
+   },
+   {
+    "id": "UC0IGqQaEn_X2gWXcMmmcpLw",
+    "title": "Telugu Trader 2.0",
+    "followers": 32,
+    "about": "",
+    "score": 0.33
+   }
+  ],
+  "pick": "UC0jB9fB5gzCplA3-2pGw6ag",
+  "pick_title": "DAY TRADER తెలుగు 2.0",
+  "pick_followers": 2720000,
+  "pick_score": 1,
+  "sure": true,
+  "checked": true,
+  "fix": "the 2.0 channel the owner named, not the original DAY TRADER తెలుగు"
+ },
+ "tradingpanthulu": {
+  "key": "tradingpanthulu",
+  "name": "Trading Panthulu",
+  "pos": 41,
+  "section": "J2",
+  "pointer": "Intraday stock selection, in Telugu",
+  "query": "Trading Panthulu intraday stock selection",
+  "pick": "UCI9cqO-Jm1gEMFX6LzWDC8w",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "tradeachievers": {
+  "key": "tradeachievers",
+  "name": "Trade Achievers",
+  "pos": 42,
+  "section": "J2",
+  "pointer": "Choosing stocks for intraday, in Tamil (#voiceoftraders)",
+  "query": "Trade Achievers intraday stock selection Tamil",
+  "pick": "UCzk4zJEoZMnjvpoN0HlKjHQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "fortunetalks": {
+  "key": "fortunetalks",
+  "name": "Fortune Talks",
+  "pos": 43,
+  "section": "J2",
+  "pointer": "Timeframe selection and multi-timeframe analysis",
+  "query": "Fortune Talks multiple time frame analysis",
+  "pick": "UCJZ3K3VUw36fas_HPzTPHVQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "chennaitradingacademy": {
+  "key": "chennaitradingacademy",
+  "name": "Chennai Trading Academy",
+  "pos": 44,
+  "section": "J2",
+  "pointer": "Entry, stop-loss and profit-booking concepts, in Tamil",
+  "query": "Chennai Trading Academy entry stop loss target intraday",
+  "pick": "UCcgBNWuHaU4n2OtpppAdQZA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "thesimpletrade": {
+  "key": "thesimpletrade",
+  "name": "The Simple Trade",
+  "pos": 45,
+  "section": "J2",
+  "pointer": "Opening-range breakout, in Tamil (\"Simple Intraday Trading Strategy\")",
+  "query": "The Simple Trade opening range breakout Tamil simple intraday trading strategy",
+  "pick": "UCYRB8kDbaW6a1Gufr_qwVTA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "smarttrader": {
+  "key": "smarttrader",
+  "name": "SMART TRADER",
+  "pos": 46,
+  "section": "J2",
+  "pointer": "Channel: NSE intraday material, including RSI and Supertrend",
+  "query": "SMART TRADER intraday RSI supertrend NSE",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC8ngkwO3gzMpBnBR1NAYn7A",
+    "title": "The smart trader",
+    "followers": 158000,
+    "about": "WhatsApp: +91 72258 74943 Support Email: supportsmarttrader@gmail.com Disclaimer- This live stream is for educational ...",
+    "score": 1
+   },
+   {
+    "id": "UCm4SZVmLwk0uaopNtzA2V7w",
+    "title": "SMART TRADER",
+    "followers": 228000,
+    "about": "Zerodha Broking Ltd.: SEBI Registration no.: INZ000031633 | AP Name: DAICE PAUL | NSE AP reg. no.: AP2516004131 Note ...",
+    "score": 1
+   },
+   {
+    "id": "UCY6CtTCpuU9JgT_vnaxOztA",
+    "title": "SMART TRADER KANNADA",
+    "followers": 20000,
+    "about": "Zerodha Broking Ltd.: SEBI Registration no.: INZ000031633 | AP Name: DAICE PAUL | NSE AP reg. no.: AP2516004131 All ...",
+    "score": 1
+   },
+   {
+    "id": "UCzV304S2BqwBuVxxmKkwiHA",
+    "title": "Smarttraders917",
+    "followers": 31600,
+    "about": "Stock Market Option Trading Education Video ✓ Dm For Business Quarry gh1785739@gmail.com ᴅɪsᴄʟᴀɪᴍᴇʀ ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCW03ajJvbJ_2N6Moc61sz7w",
+    "title": "YN Smart Trading",
+    "followers": 11300,
+    "about": "Welcome to YN Smart trading YouTube channel This channel is created for people who are interested to invest or trade to build ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCorzLGqAco91lmwTV6yneAg",
+    "title": "Smart Traders",
+    "followers": 7740,
+    "about": "This channel about is finance like my trading journey and all trading experience share my YouTube family Trading and stock ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCm4SZVmLwk0uaopNtzA2V7w",
+  "pick_title": "SMART TRADER",
+  "pick_followers": 228000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "marketfeedmalayalam": {
+  "key": "marketfeedmalayalam",
+  "name": "marketfeed Malayalam",
+  "pos": 47,
+  "section": "J2",
+  "pointer": "Equity open-high / open-low strategy",
+  "query": "marketfeed malayalam open high open low strategy",
+  "pick": "UCI3xglPwpwFwtEuCdyv6SpA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "marketfeedtelugu": {
+  "key": "marketfeedtelugu",
+  "name": "marketfeed Telugu",
+  "pos": 48,
+  "section": "J2",
+  "pointer": "Morning equity screening and OHL filters",
+  "query": "marketfeed telugu open high low stock selection",
+  "pick": "UCL6of0Gyetn190RepMVfX_A",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "shariquesamsudheen": {
+  "key": "shariquesamsudheen",
+  "name": "Sharique Samsudheen",
+  "pos": 49,
+  "section": "J2",
+  "pointer": "Open-high / open-low intraday lesson, in Malayalam",
+  "query": "Sharique Samsudheen open high open low intraday",
+  "pick": "UC9CKy1ai9qI8p6_Oh0Qa3Rg",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "tamilstockmarket": {
+  "key": "tamilstockmarket",
+  "name": "Tamil Stock Market",
+  "pos": 50,
+  "section": "J2",
+  "pointer": "Opening-range breakout strategy, in Tamil (\"ORB Strategy in Tamil\")",
+  "query": "ORB strategy in Tamil opening range breakout",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC0QFl2wezPYLKr_Gl0wed9g",
+    "title": "TamilStock",
+    "followers": 17000,
+    "about": "TAMILSTOCK is not a registered investment, legal or tax advisor or a broker/dealer. All investment/ financial opinions expressed ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCaGwH4JooqsvBt-gJtB85Lg",
+    "title": "Tamil Share",
+    "followers": 338000,
+    "about": "Hi, I Just Share My Experience and My Thoughts about Share Market, Trading and investment experience, Spiritual Science, Jobs ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCwAcJt33plDDikuhJjiKzGQ",
+    "title": "Share Market Tamil Channel",
+    "followers": 50200,
+    "about": "Hello Traders, My name is Vijayan Ravichandran, NSE Certified Online Derivative Analyst & NISM-Series-VIII - Equity Derivatives ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCNLflqFb2Y-RpzO3pXKlH5g",
+    "title": "Growing - Trading Tamil",
+    "followers": 11400,
+    "about": "Through This channel, I am sharing my knowledge of the share market & provide information and analysis of the market for ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCft3VdKoq4HNBYd4MRnQF6Q",
+    "title": "TAMIL NIFTY ANALYSIS",
+    "followers": 49500,
+    "about": "AN INDEPENDENT STOCK MARKET ANALYST..WHO PROVIDES INFORMATION AND KNOWLEDGE ABOUT STOCK MARKET ...",
+    "score": 0.33
+   },
+   {
+    "id": "UC8HLa3_4B_31-UMSiLXrsCQ",
+    "title": "Tamil Stock Market",
+    "followers": 119000,
+    "about": "Welcome to Tamil Stock Market \" This channel is dedicated to sharing my knowledge about the Share Market, Mutual Funds, ...",
+    "score": 1
+   }
+  ],
+  "pick": "UC8HLa3_4B_31-UMSiLXrsCQ",
+  "pick_title": "Tamil Stock Market",
+  "pick_followers": 119000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "tamilshare": {
+  "key": "tamilshare",
+  "name": "Tamil Share",
+  "pos": 51,
+  "section": "J3",
+  "pointer": "Intraday breakout lesson, in Tamil",
+  "query": "Tamil Share intraday breakout",
+  "pick": "UCsv9uKTMVLSDlkZrdzqYWgQ",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "growwtamil": {
+  "key": "growwtamil",
+  "name": "Groww Tamil",
+  "pos": 52,
+  "section": "J3",
+  "pointer": "Intraday trading masterclass - short selling, setups and execution (\"Trading Tamil\")",
+  "query": "Groww Tamil intraday trading masterclass short selling",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCAZFrvtb9_1fuzm2570mMuQ",
+    "title": "Groww Tamil",
+    "followers": 309000,
+    "about": "On Groww Tamil channel, we share insights on everything related to investing - stock, mutual funds in Tamil. Groww is an ...",
+    "score": 1
+   },
+   {
+    "id": "UCCljKC-KowpfF429v53p1cQ",
+    "title": "Wealth Groww Tamil",
+    "followers": 1060,
+    "about": "Wealth Groww Tamil-க்கு வரவேற்கிறோம்! தமிழில் எளிமையாகவும், அனைவரும் ...",
+    "score": 1
+   },
+   {
+    "id": "UCxB5uzeoajACYAA9yRwGksA",
+    "title": "Nine",
+    "followers": 11800,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UCJy67EFi09o_R3Xbnip5pWw",
+    "title": "VGROW CONSULTANCY",
+    "followers": 7090,
+    "about": "Certified Mutual Fund & Insurance Advisor | Share Market Classes.",
+    "score": 0
+   },
+   {
+    "id": "UCk7LuCYwf3NpORnFTcLK2Gg",
+    "title": "GrowithSuriya",
+    "followers": 8180,
+    "about": "Welcome to GrowithSuriya Learn Personal Finance, Saving, Investing & Money Mindset in Tamil Save Smart | Invest ...",
+    "score": 0
+   },
+   {
+    "id": "UCIJ7JeysTyGDI9NggPAj_Gw",
+    "title": "Smart Investing Tamil",
+    "followers": 14300,
+    "about": "Welcome to Smart Investing Tamil! பங்குச்சந்தை மற்றும் முதலீடு பற்றி எளிய ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCAZFrvtb9_1fuzm2570mMuQ",
+  "pick_title": "Groww Tamil",
+  "pick_followers": 309000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "zebu": {
+  "key": "zebu",
+  "name": "Zebu",
+  "pos": 53,
+  "section": "J3",
+  "pointer": "Pre-open analysis and opening-level preparation",
+  "query": "Zebu pre open market analysis intraday",
+  "pick": "UCKbEVG1fH1TwkNDe6OM-zxg",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "dhantamil": {
+  "key": "dhantamil",
+  "name": "Dhan Tamil",
+  "pos": 54,
+  "section": "J3",
+  "pointer": "CPR stock selection - examples include TCS, SBI and Titan",
+  "query": "Dhan Tamil CPR stock selection",
+  "pick": "UCuF8XLks1Dp-dU9lRzMdloA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "growwkannada": {
+  "key": "growwkannada",
+  "name": "Groww Kannada",
+  "pos": 55,
+  "section": "J3",
+  "pointer": "Selecting intraday stocks, in Kannada (\"Stock Market Kannada\")",
+  "query": "Groww Kannada intraday stock selection",
+  "pick": "UChmnNqIzmrkoSsFqkma83_w",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "stockmarketvidyalay": {
+  "key": "stockmarketvidyalay",
+  "name": "Stock Market Vidyalay Odia",
+  "pos": 56,
+  "section": "J3",
+  "pointer": "Bajaj Finance intraday example",
+  "query": "Stock Market Vidyalay Odia Bajaj Finance intraday",
+  "pick": "UCRZVt0nE8f5TJQqdVKyGiww",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "paisatobanega": {
+  "key": "paisatobanega",
+  "name": "PaisaToBanega",
+  "pos": 57,
+  "section": "J3",
+  "pointer": "First-30-minute candle setup",
+  "query": "PaisaToBanega 30 minute candle intraday strategy",
+  "pick": "UCJKkXaAp1ZvF9u9FtYdrx6w",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "aliceblue": {
+  "key": "aliceblue",
+  "name": "Alice Blue",
+  "pos": 58,
+  "section": "J3",
+  "pointer": "Intraday strategy concepts - momentum, pivots, support and resistance",
+  "query": "Alice Blue intraday strategy pivot momentum",
+  "pick": "UCrAM1_NV3j5_l8VoukiXv2g",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "alicebluetelugu": {
+  "key": "alicebluetelugu",
+  "name": "Alice Blue Telugu",
+  "pos": 59,
+  "section": "J3",
+  "pointer": "EMA-based intraday lesson",
+  "query": "Alice Blue Telugu EMA intraday strategy",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCQj_N1lbyPaH_TUKH6uN7dQ",
+    "title": "Alice Blue Telugu",
+    "followers": 10300,
+    "about": "Welcome to Alice Blue's official YouTube Channel!✨ Open Your Alice Blue DEMAT Account Today – ₹0 AMC Charges!",
+    "score": 1
+   },
+   {
+    "id": "UCWqvrHrLyHc81zr-xXZupIw",
+    "title": "Alice Blue Tamil",
+    "followers": 15100,
+    "about": "Welcome to Alice Blue's official YouTube Channel!✨ Open Your Alice Blue DEMAT Account Today – ₹0 AMC Charges!",
+    "score": 0.67
+   },
+   {
+    "id": "UCrAM1_NV3j5_l8VoukiXv2g",
+    "title": "Alice Blue",
+    "followers": 78200,
+    "about": "We make stock trading look easy. Because it is!✨ Open Your Alice Blue DEMAT Account Today – ₹0 AMC Charges!",
+    "score": 0.67
+   },
+   {
+    "id": "UCxUbJOAaTKgXrNriNa6Jb-Q",
+    "title": "telengana aliceblue",
+    "followers": null,
+    "about": "",
+    "score": 0.33
+   },
+   {
+    "id": "UCFT22om6lRpjHBRtbM7e4Gw",
+    "title": "Trading Point Telugu",
+    "followers": 66300,
+    "about": "For Free Educational group access Join and open Demat account Free : Dhan: https://invite.dhan.co/?join=BERI19 Alice Blue ...",
+    "score": 0.33
+   },
+   {
+    "id": "UC7l8kS5V-EIwx8wlCN9aXiw",
+    "title": "TELUGU CRUDE OIL TRADERS",
+    "followers": 56,
+    "about": "",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCQj_N1lbyPaH_TUKH6uN7dQ",
+  "pick_title": "Alice Blue Telugu",
+  "pick_followers": 10300,
+  "pick_score": 1,
+  "sure": true
+ },
+ "breakoutmotilal": {
+  "key": "breakoutmotilal",
+  "name": "Breakout with Motilal Oswal",
+  "pos": 60,
+  "section": "J3",
+  "pointer": "Intraday preparation and trade filters",
+  "query": "Breakout with Motilal Oswal intraday",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCZHKliBkwBwLfBSURwGoHTw",
+    "title": "Breakout with Motilal Oswal",
+    "followers": 20300,
+    "about": "Breakout with Motilal Oswal is built for serious traders who want to go beyond tips and truly understand how markets move.",
+    "score": 1
+   },
+   {
+    "id": "UCI0s4sR_xS3slwiNwCxRBKw",
+    "title": "Commodities with Motilal Oswal",
+    "followers": 3450,
+    "about": "Gold, silver, crude oil and other commodities explained simply for Indian investors — what moves prices, why it matters and how it ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCmrD7-GldvXY8RIECRpy6ZQ",
+    "title": "Breakout Beast",
+    "followers": 3,
+    "about": "Welcome to Breakout Beast – Master the Market, One Breakout at a Time! At Breakout Beast, we help you stay ahead in the ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCV60v51IcVfjRzJiQP_x5tQ",
+    "title": "Joy the Investor",
+    "followers": 4,
+    "about": "​I'm Joy Mondal, an Authorized Person (AP) with Motilal Oswal Financial Services. I'm here to simplify the stock market and ...",
+    "score": 0
+   },
+   {
+    "id": "UCXBnQTEp9kJ5XrKq1N2Tt8A",
+    "title": "The Traders Pros",
+    "followers": 5,
+    "about": "https://join.dhan.co/?invite=XEEDQ76560.",
+    "score": 0
+   },
+   {
+    "id": "UCXkDQb8k-x531zLQb68NEcA",
+    "title": "MKG Capitals ",
+    "followers": 17,
+    "about": "I share various trade opportunities in best of the best companies to get sure shot profit and never lose a penny in market which ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCZHKliBkwBwLfBSURwGoHTw",
+  "pick_title": "Breakout with Motilal Oswal",
+  "pick_followers": 20300,
+  "pick_score": 1,
+  "sure": true
+ },
+ "motilaloswal": {
+  "key": "motilaloswal",
+  "name": "Motilal Oswal Financial Services",
+  "pos": 61,
+  "section": "J3",
+  "pointer": "Selecting stocks for day trading",
+  "query": "Motilal Oswal how to select stocks for intraday trading",
+  "pick": "UCk8EZaxKvAi1a5AEe4Hobmg",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "iifl": {
+  "key": "iifl",
+  "name": "IIFL Capital Services",
+  "pos": 62,
+  "section": "J3",
+  "pointer": "Intraday stock-selection approaches (\"IIFL Securities\")",
+  "query": "IIFL Securities intraday stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCCn29FCXjU88N4B3Kq3kR4w",
+    "title": "IIFL Capital Services Limited",
+    "followers": 141000,
+    "about": "IIFL Capital is a full-service financial institution, integrating Wealth Management, Investment Banking, and Institutional Equities on ...",
+    "score": 1
+   },
+   {
+    "id": "UCNINiOpindtlUhvPjUfGktQ",
+    "title": "Wealth Bliss Financial Services by J R Kannan",
+    "followers": 22,
+    "about": "Service offered by J R Kannan Embodiment of Trust & Excellence!!! Join the league: https://cutt.ly/0eP8OqJv Access all mutual ...",
+    "score": 0.33
+   },
+   {
+    "id": "UC6D6MUERWsCdrM4_meV9S6A",
+    "title": "MANISH SINGH",
+    "followers": 80,
+    "about": "NISM Qualified Research Analyst and Investment Adviser, who works 24*7 with latest technology to provide you quality services ...",
+    "score": 0
+   },
+   {
+    "id": "UCC6WqoRepOUns6GgrpxzlSA",
+    "title": "Deepsea Finvest",
+    "followers": 473,
+    "about": "AP of IIFL Capital Services Ltd Stock broker SEBI Regn. No.: INZ000164132 Nse CM and FO Registration No..: AP1493582513 ...",
+    "score": 0
+   },
+   {
+    "id": "UCgNRh0p0z4jz4Syro-3bTKQ",
+    "title": "VETRI SHARES",
+    "followers": 1690,
+    "about": "... ARN-295423 -----------------------------------------------------------------------------------------------------------------------------",
+    "score": 0
+   },
+   {
+    "id": "UCxKYPjMByvFTSCuWKJX86bw",
+    "title": "Apex financial services",
+    "followers": 1,
+    "about": "We provide financial services like Sharemarket,mutualfund, aif, pms, iap, unlisted shares, insurance, bond, etc.",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCCn29FCXjU88N4B3Kq3kR4w",
+  "pick_title": "IIFL Capital Services Limited",
+  "pick_followers": 141000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "tradersgurukul": {
+  "key": "tradersgurukul",
+  "name": "Traders Gurukul",
+  "pos": 63,
+  "section": "J3",
+  "pointer": "Failed breakouts and trapped traders - applies to cash stocks",
+  "query": "Traders Gurukul failed breakout trapped traders",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCtbc2WzEMQg9JNE67OMVeXA",
+    "title": "Traders Gurukul Center",
+    "followers": 5620,
+    "about": "Traders Gurukul Center is a well-established stock market coaching institute with over 3 years of excellence in financial education.",
+    "score": 1
+   },
+   {
+    "id": "UCHfF0qEJ31L7E-pXWOFCe5A",
+    "title": "Trading Gurukul",
+    "followers": 7930,
+    "about": "Welcome to Trading Gurukul — Your Path to Smart & Confident Trading Take control of your financial future with clear, practical, ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCzA6cyt6qrftyZr-1webFzw",
+    "title": "GURUKUL TRADING ",
+    "followers": 5700,
+    "about": "Welcome to GURUKUL TRADING ACADEMY! Yahan hum baat karenge personal finance, investing, aur money management ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCCG6DNEQ1yASa8piwq47dEg",
+    "title": "Trading Gurukul - Market Prediction",
+    "followers": 42900,
+    "about": "Welcome to Market Gurukul - Tomorrow Market Prediction! यह चैनल खास तौर पर Nifty Prediction, Bank Nifty Prediction ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC6ZkHcW5QQubZ-Q6XYINE3Q",
+    "title": "MarketGurukul",
+    "followers": 516000,
+    "about": "Welcome Friends to India's Biggest Technical Analysis Youtube Channel in Hindi. Our Dream is to make you an Expert in Trading ...",
+    "score": 0
+   },
+   {
+    "id": "UC1aFESIDxhw1h2yvNQwtjZA",
+    "title": "TradeX Gurukul Bangla",
+    "followers": 11500,
+    "about": "Stock market er naam shunlei mone hoy je ekta complicated dunia, jekhane shudhu big players ra profit kore? Mithye! TradeX ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCtbc2WzEMQg9JNE67OMVeXA",
+  "pick_title": "Traders Gurukul Center",
+  "pick_followers": 5620,
+  "pick_score": 1,
+  "sure": false,
+  "unsure": "only small channels of that name; the video search decides"
+ },
+ "capitalzone": {
+  "key": "capitalzone",
+  "name": "CapitalZone தமிழ்",
+  "pos": 64,
+  "section": "J3",
+  "pointer": "IT Jegan's intraday stock-selection lesson",
+  "query": "CapitalZone IT Jegan intraday stock selection",
+  "pick": "UCke6ygIkcouKm7R3nLSyalA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "marketgurukul": {
+  "key": "marketgurukul",
+  "name": "MarketGurukul",
+  "pos": 65,
+  "section": "J3",
+  "pointer": "Entry, stop-loss and take-profit concepts",
+  "query": "MarketGurukul entry stop loss target",
+  "pick": "UC6ZkHcW5QQubZ-Q6XYINE3Q",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "wealthinfo": {
+  "key": "wealthinfo",
+  "name": "Wealth Info",
+  "pos": 66,
+  "section": "J3",
+  "pointer": "Stock selection and gap setups, in Kannada (\"Share Market Kannada\")",
+  "query": "Wealth Info share market Kannada gap stock selection intraday",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC_zToADFDNqxIDoWCrmZVaA",
+    "title": "Wealth Info",
+    "followers": 48500,
+    "about": "Wealth Info channel shares the information about Mutual Funds, Stock Market & Financial Education which will help to create ...",
+    "score": 1
+   },
+   {
+    "id": "UCpcR0x-XlFDwpZa1JXXY0ug",
+    "title": "Niveshology Wealth",
+    "followers": null,
+    "about": "Niveshology Wealth Private Limited is an AMFI-registered Mutual Fund Distributor (ARN-355320) based in Greater Noida West, ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCGUI7AeZidvpZ4t9ZWsTq9A",
+    "title": "The Wealth Info",
+    "followers": 2,
+    "about": "Welcome to **The Wealth Info** — your destination for wealth-building ideas, smarter money decisions, business insights, and ...",
+    "score": 1
+   },
+   {
+    "id": "UCEXL94zmnkr1FCgS_1jrIew",
+    "title": "Wealth Info",
+    "followers": 75,
+    "about": "Hello Guys, In this channel you will get all the latest updates about \"Stock market news\", \"Creating Wealth\", \"Mutual Fund ...",
+    "score": 1
+   },
+   {
+    "id": "UC9MDNSLkymvMawWVSdRnVdg",
+    "title": "Wealth Info",
+    "followers": null,
+    "about": "Welcome to Wealth Info Your ultimate destination for mastering money, investments, and financial freedom! Here, you'll ...",
+    "score": 1
+   },
+   {
+    "id": "UCI9q9yA98yDEgc09ji4pHHw",
+    "title": "wealth INFO",
+    "followers": 4,
+    "about": "",
+    "score": 1
+   }
+  ],
+  "pick": "UC_zToADFDNqxIDoWCrmZVaA",
+  "pick_title": "Wealth Info",
+  "pick_followers": 48500,
+  "pick_score": 1,
+  "sure": true
+ },
+ "stockmarkettelugutips": {
+  "key": "stockmarkettelugutips",
+  "name": "Stock Market Telugu Tips",
+  "pos": 67,
+  "section": "J3",
+  "pointer": "Screening intraday stocks using Groww",
+  "query": "Stock Market Telugu Tips intraday stock selection Groww screener",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCBCWqMSFoEZH66obszZwYFQ",
+    "title": "Stock Market Telugu Tips",
+    "followers": 28800,
+    "about": "Welcome to Stock Market Telugu Tips. Your Ultimate Destination for reliable and practical information about the stock market in ...",
+    "score": 1
+   },
+   {
+    "id": "UC25WvYlX5yfYlTkCU5TVI3w",
+    "title": "Wealth Creation TIPS",
+    "followers": 113000,
+    "about": "",
+    "score": 0.25
+   },
+   {
+    "id": "UCeEP6GESh2t4-e2132uj3Sg",
+    "title": "DAY TRADER తెలుగు",
+    "followers": 2720000,
+    "about": "Hello Andi! Welcome to our channel! If you're new here, please note: ❌ No Paid Courses, No Paid Tips, No Mentorships, No ...",
+    "score": 0
+   },
+   {
+    "id": "UCL6of0Gyetn190RepMVfX_A",
+    "title": "marketfeed telugu",
+    "followers": 218000,
+    "about": "marketfeed Telugu is the best channel to learn about Stock Market, Trading, and Investing in Telugu. From stock market basics, ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCSmR76TED496O28f4dxLjBA",
+    "title": "Stock Market Guide తెలుగు",
+    "followers": 169000,
+    "about": "ఫ్రెండ్స్... మీరు స్టాక్ మార్కెట్ గురించి ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCmKaLfknKaq-W0dHmm4EULQ",
+    "title": "Rupayi Telugu",
+    "followers": 57700,
+    "about": "Welcome to Rupayi Telugu – a channel dedicated to simplifying the Indian Stock Market in Telugu. Here, you'll find: Daily ...",
+    "score": 0.25
+   }
+  ],
+  "pick": "UCBCWqMSFoEZH66obszZwYFQ",
+  "pick_title": "Stock Market Telugu Tips",
+  "pick_followers": 28800,
+  "pick_score": 1,
+  "sure": true
+ },
+ "tradingsecretsmalayalam": {
+  "key": "tradingsecretsmalayalam",
+  "name": "Trading Secrets",
+  "pos": 68,
+  "section": "J3",
+  "pointer": "Preparing an intraday stock watchlist, in Malayalam",
+  "query": "Trading Secrets Malayalam intraday stock watchlist",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCuHIJJUyDfoaMccXhdFPllA",
+    "title": "Trading Secrets",
+    "followers": 17200,
+    "about": "ഹലോ, ട്രേഡിംഗ് സീക്രട്ട്‌സ് ചാനലിലേക്ക് സ്വാഗതം, പഠിക്കാൻ ...",
+    "score": 1
+   },
+   {
+    "id": "UCt2KdgCxd2zgKgu5n1WkH3Q",
+    "title": "Jason Tartick",
+    "followers": 36500,
+    "about": "Exploring the taboo topics and financial questions we've always been told to avoid, Jason dives into the trading secrets we want ...",
+    "score": 0
+   },
+   {
+    "id": "UCQ6LO99PhvOj2pnu4CvS59A",
+    "title": "The Trading Secrets",
+    "followers": 4500,
+    "about": "The Trading Secrets (TTS) helps serious Gold (XAUUSD) and Crypto traders get clarity, not chaos. I'm Nitesh Pawar, founder of ...",
+    "score": 1
+   },
+   {
+    "id": "UCJIgazJvFNY6NSCRhOUc9fg",
+    "title": "Trading Secrets",
+    "followers": 17500,
+    "about": "My name is Ali and I have over 20 years experience teaching Economics, Accounting, Business and Law.This channel is to help ...",
+    "score": 1
+   },
+   {
+    "id": "UC9yk_6ks1g1ipJJsxtLKLcA",
+    "title": "The Secret Mindset",
+    "followers": 998000,
+    "about": "You are here because the way you've been taught to trade isn't working. This channel is the antidote. No gurus, no lifestyle, ...",
+    "score": 1
+   },
+   {
+    "id": "UCp2lVCbGI2nSQoiuuife7pQ",
+    "title": "TRADING SECRETS ACADEMY",
+    "followers": 34300,
+    "about": "Education & Training About share market trading and investment Follow instgram : https://instagram.com/ts_tradingsecrets.",
+    "score": 1
+   }
+  ],
+  "pick": "UCuHIJJUyDfoaMccXhdFPllA",
+  "pick_title": "Trading Secrets",
+  "pick_followers": 998000,
+  "pick_score": 1,
+  "sure": true,
+  "checked": true,
+  "fix": "the Malayalam channel of that name"
+ },
+ "mallustocktrader": {
+  "key": "mallustocktrader",
+  "name": "Mallustocktrader",
+  "pos": 69,
+  "section": "J3",
+  "pointer": "Live-market stock screening, gap and volume analysis (\"Best Intraday Screener Malayalam\")",
+  "query": "Mallustocktrader best intraday screener Malayalam",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCoMr1VIPfSfsFBh_-MDn9Vg",
+    "title": "Mallustocktrader",
+    "followers": 46500,
+    "about": "My name's Sachin Raju and I've created this channel to share helpful and educational videos about Finance and Technology.",
+    "score": 1
+   },
+   {
+    "id": "UC6n-1boE3yJv8pUUg2bKiPA",
+    "title": "MTJ",
+    "followers": 46800,
+    "about": "Focused on Nifty,BN, BTC, and XAUUSD trading. Breaking down charts, spotting opportunities, and refining strategies. Follow for ...",
+    "score": 0
+   },
+   {
+    "id": "UCs0dAP4JStfJoK8ZpvC3d_A",
+    "title": "Mallu Trader",
+    "followers": 1310,
+    "about": "മലയാളി പൊളിയല്ലേ !… ➣ Daily Trade Updates ➣ Education ➣ Crypto Enthusiasts.",
+    "score": 1
+   }
+  ],
+  "pick": "UCoMr1VIPfSfsFBh_-MDn9Vg",
+  "pick_title": "Mallustocktrader",
+  "pick_followers": 46500,
+  "pick_score": 1,
+  "sure": true
+ },
+ "marathitrader": {
+  "key": "marathitrader",
+  "name": "Marathi trader2.0",
+  "pos": 70,
+  "section": "J3",
+  "pointer": "Intraday stock-selection process, in Marathi",
+  "query": "Marathi trader 2.0 intraday stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCervDBcFnjW4m4xVBfUBiuQ",
+    "title": "Marathi trader2.0",
+    "followers": 29000,
+    "about": "Welcome to marathi trader2.0, your ultimate destination for stock market trading insights! Whether you're a seasoned trader or just ...",
+    "score": 1
+   },
+   {
+    "id": "UCPIbPIPDJCQWsxZA43Xpgzg",
+    "title": "Marathi.Trader 2.0",
+    "followers": 6,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UC2s3w6SIAfRJb22ymHSD-pw",
+    "title": "मराठी Trader : Abhi ",
+    "followers": 45900,
+    "about": "Subscribe Button वर लाल च काळ होईपर्यंत हाना. जय महाराष्ट्र personal Mobile number ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCRhXxB2a1AiDZ8umXyQujlw",
+    "title": "The Marathi Trader",
+    "followers": 38400,
+    "about": "एकच उद्दिष्ट – मराठी माणसाचा ट्रेडिंगकडे पाहण्याचा दृष्टिकोन ...",
+    "score": 1
+   },
+   {
+    "id": "UCojERtF-JzP8F54V9LdeRyQ",
+    "title": "MARATHA TRADER",
+    "followers": 49900,
+    "about": "Welcome to The Maratha Trader! इथे आपण शिकणार आहोत Forex, Crypto & Stock Market चा खराखुरा ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCzk4zJEoZMnjvpoN0HlKjHQ",
+    "title": "Trade Achievers",
+    "followers": 789000,
+    "about": "Trade Achievers YouTube channel was created by Mr. K.S Kishore Kumar in 2015, who serves as its Chief Executive Officer.",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCervDBcFnjW4m4xVBfUBiuQ",
+  "pick_title": "Marathi trader2.0",
+  "pick_followers": 38400,
+  "pick_score": 1,
+  "sure": true,
+  "checked": true,
+  "fix": "the exact name the owner listed"
+ },
+ "dhanmarathi": {
+  "key": "dhanmarathi",
+  "name": "Dhan Marathi",
+  "pos": 71,
+  "section": "J3",
+  "pointer": "Stock selection using 9 / 20 EMA (\"9+20 EMA Technique\")",
+  "query": "Dhan Marathi 9 20 EMA technique",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UClB7jp7tFCNaLdY3dzRNciw",
+    "title": "Dhan Marathi",
+    "followers": 7280,
+    "about": "Building an incredible product experience for Indian Traders & Investors⚡ स्टॉक मार्केट्स सर्व ...",
+    "score": 1
+   },
+   {
+    "id": "UCTOtaahN1_q4LKjQ_qRwo0A",
+    "title": "Algo Trading Marathi",
+    "followers": 3500,
+    "about": "Algo Trading Marathi हा चॅनेल शेअर मार्केटमधील Algorithmic Trading (Algo Trading) साध्या आणि ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCmdxsaev8o99e5QIvX3GGSw",
+    "title": "Heartfulness Marathi - हार्टफुलनेस ध्यान मराठी",
+    "followers": 7600,
+    "about": "Heartfulness Meditation is a heart-based meditation technique & has its roots in the age-old system of Raja Yoga. Heartfulness ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCO06fH0bzwCFUPXTvw_XjkA",
+    "title": "TP Marathi | Tejay Production Pvt. Ltd. ",
+    "followers": 52700,
+    "about": "TP Marathi | Tejay Production Pvt. Ltd. To watch new cool videos like this, SUBSCRIBE to our channel now, SHARE, and LIKE.",
+    "score": 0.5
+   },
+   {
+    "id": "UCEAJjP_DBctE81DEHoz9lqw",
+    "title": "DhanNiti Marathi - धननीती ",
+    "followers": 168000,
+    "about": "धननीती मराठी | Dhan Niti Marathi स्वागत आहे तुमच्या स्वतःच्या आर्थिक ...",
+    "score": 1
+   },
+   {
+    "id": "UC7olXmUzXGBX6rV7GLEkPAQ",
+    "title": "Atharv Gosavi - Finance Marathi",
+    "followers": 2580,
+    "about": "",
+    "score": 0.5
+   }
+  ],
+  "pick": "UClB7jp7tFCNaLdY3dzRNciw",
+  "pick_title": "Dhan Marathi",
+  "pick_followers": 168000,
+  "pick_score": 1,
+  "sure": true,
+  "checked": true,
+  "fix": "Dhan's Marathi channel (same About text as Dhan); the top score was DhanNiti, another channel"
+ },
+ "akshaydutta": {
+  "key": "akshaydutta",
+  "name": "The Akshay Dutta: Business Coach",
+  "pos": 72,
+  "section": "J3",
+  "pointer": "Volume, volatility and gap filters, in Bengali (\"Intraday Stock Selection Bangla\")",
+  "query": "Akshay Dutta intraday stock selection Bangla",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCDFT7F2S4s9-7kQhCi62xlQ",
+    "title": "The Akshay Dutta : Business Coach",
+    "followers": 86400,
+    "about": "Welcome to The Akshay Dutta! This channel is dedicated to helping people understand the stock market, business, finance, and ...",
+    "score": 1
+   },
+   {
+    "id": "UCHlngU4UacmLSANnqByzTNA",
+    "title": "IPO Review by Akshay Dutta",
+    "followers": 2610,
+    "about": "নমস্কার সকলকে এই চ্যানেলে শেয়ার বাজার, বিনিয়োগ কৌশল ও ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCw-MAyENxFQmVTOLwlg9YkA",
+    "title": "Lakshay Chaudhary",
+    "followers": 3500000,
+    "about": "VIDEO CREATOR. For Business- sendthosebucks@gmail.com.",
+    "score": 0
+   }
+  ],
+  "pick": "UCDFT7F2S4s9-7kQhCi62xlQ",
+  "pick_title": "The Akshay Dutta : Business Coach",
+  "pick_followers": 86400,
+  "pick_score": 1,
+  "sure": true
+ },
+ "tradingbarta": {
+  "key": "tradingbarta",
+  "name": "Trading Barta",
+  "pos": 73,
+  "section": "J3",
+  "pointer": "Intraday stock selection, in Bengali",
+  "query": "Trading Barta intraday stock selection Bengali",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC6mlVLURyjls9bBEAY2BEAQ",
+    "title": "Trading Barta",
+    "followers": 3270,
+    "about": "Welcome to Trading Barta channel. We share here our thoughts about Intraday Stock Trading, Option Trading, Swing Trading and ...",
+    "score": 1
+   },
+   {
+    "id": "UCb8t0yw4kwUGzeO93hNhB_w",
+    "title": "BartBloxFruits",
+    "followers": 240000,
+    "about": "SUBSCRIBE! 300K??? THE ONE PIECE IS REAL Roblox: bartbloxfruitsyt.",
+    "score": 0
+   },
+   {
+    "id": "UC3qbJgBpt_FAZN3d6dz9m5g",
+    "title": "FX Barta",
+    "followers": 36,
+    "about": "Welcome to FX Barta – Your Ultimate Guide to Gold & BTC Trading! Are you looking to master the markets and stay ahead of ...",
+    "score": 1
+   },
+   {
+    "id": "UCB_9Kn5TmDBfMK3hPaOe2Gw",
+    "title": "Share Barta",
+    "followers": 18,
+    "about": "Hello Traders, Welcome to Share Barta family.I am trading in Indian stock market from last 6 years with simple Future and Option ...",
+    "score": 1
+   },
+   {
+    "id": "UCUFrRD07IXwaLaOg5unQZ3w",
+    "title": "Catina Barta",
+    "followers": 194,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCqPNSP_cX8pHn_Z_HFK58GA",
+    "title": "Stock Market Barta",
+    "followers": 895,
+    "about": "Hallo Everyone! Welcome to Stock Market Barta. It is a market related Bengali youtube channel. This channel is for current affairs ...",
+    "score": 1
+   }
+  ],
+  "pick": "UC6mlVLURyjls9bBEAY2BEAQ",
+  "pick_title": "Trading Barta",
+  "pick_followers": 3270,
+  "pick_score": 1,
+  "sure": true
+ },
+ "askdineshkumar": {
+  "key": "askdineshkumar",
+  "name": "Ask Dinesh Kumar - CPR Trading",
+  "pos": 74,
+  "section": "J3",
+  "pointer": "CPR and volatility-based stock screening (#stockselection)",
+  "query": "Ask Dinesh Kumar CPR stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCC5woO3TpZsfl4lTIaiDfaQ",
+    "title": "ADK WEALTH ( CPR TRADING )",
+    "followers": 58300,
+    "about": "... and well-managed financial life Website - www.askdineshkumar.com contact For Course +91-9939021979 Disclaimer: My ...",
+    "score": 0
+   },
+   {
+    "id": "UC43MYbg9fFvfGsX2s0j23tg",
+    "title": "Ask Dinesh Kumar (CPR Trading) course",
+    "followers": 8,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCBrE4cUdcyPJvQN6ant8UpA",
+    "title": "Ask Dinesh Kumar",
+    "followers": 17,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCQsC_QiwRiTfWFI1V4jNm9A",
+    "title": "Ask.dinesh Kumar",
+    "followers": 2,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCoACt-Owk1jVdRU7A3aFvTQ",
+    "title": "Dinesh ask",
+    "followers": 1,
+    "about": "",
+    "score": 0.67
+   },
+   {
+    "id": "UC3FH5eWKNf17imFz4CX0HKA",
+    "title": "Dinesh kumar",
+    "followers": null,
+    "about": "Wellness coach.",
+    "score": 0.67
+   }
+  ],
+  "pick": "UCC5woO3TpZsfl4lTIaiDfaQ",
+  "pick_title": "ADK WEALTH ( CPR TRADING )",
+  "pick_followers": 17,
+  "pick_score": 1,
+  "sure": true,
+  "checked": true,
+  "fix": "its About links askdineshkumar.com; the exact-name channels are empty"
+ },
+ "powerofstocksglobal": {
+  "key": "powerofstocksglobal",
+  "name": "POWER OF STOCKS GLOBAL",
+  "pos": 75,
+  "section": "J3",
+  "pointer": "Selecting stocks during the live market",
+  "query": "Power of Stocks Global stock selection live market",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCE5wDMNEZElnuRDk6TDPOYg",
+    "title": "POWER OF STOCKS",
+    "followers": 2160000,
+    "about": "I am a FullTime Trader, My main motive is to teach you how to trade, because when I started my journey of trading, there was no ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCEaoapLYhXhawGCuv8zwSJQ",
+    "title": "POWER OF STOCKS GLOBAL",
+    "followers": 111000,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCL2gy4g492bR7AwX1COBb6w",
+    "title": "POWER OF MARKETS",
+    "followers": 30500,
+    "about": "I am Abhishek Upadhyay Registered with SEBI as Individual Research Analyst My Registration No. is INH000030807 BSE ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCyPJb3ADlYqNpfm9Wq7M3CQ",
+    "title": "Sab Milega",
+    "followers": 5,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UCi1exDz5hqQkEBUg7R4DYLQ",
+    "title": "Global Stock",
+    "followers": 1770,
+    "about": "Stocks updates.",
+    "score": 0.67
+   },
+   {
+    "id": "UCOyB4qWW7c4-vBxRSatnYzw",
+    "title": "S For Stocks",
+    "followers": 6,
+    "about": "Hey Guys ! My Name Is Aditya And You has been Tuned \" 'S' For Stocks \" . This Channel Provides You Always Original Contents ...",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCEaoapLYhXhawGCuv8zwSJQ",
+  "pick_title": "POWER OF STOCKS GLOBAL",
+  "pick_followers": 111000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "abhishekkar": {
+  "key": "abhishekkar",
+  "name": "Abhishek Kar",
+  "pos": 76,
+  "section": "J4",
+  "pointer": "Beginner intraday setup and stock selection",
+  "query": "Abhishek Kar intraday trading setup stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCcanCrgSWVYW7ZFNKQZso0g",
+    "title": "Abhishek Kar",
+    "followers": 2160000,
+    "about": "Abhishek Kar - Mentor and Educator Hi, I am Abhishek Kar,an investor by profession and educator by passion. I am the owner of ...",
+    "score": 1
+   },
+   {
+    "id": "UCmTtAR5qDT0x-aTnS63Bq1A",
+    "title": "Abhishek kar ",
+    "followers": 185,
+    "about": "সবাই ভালোবাসা দিও ♥️jai shree ram ♥️ Radhe Radhe ♥️Har har mahadev.",
+    "score": 1
+   },
+   {
+    "id": "UCYdGwhj5wSS7tkQx_g3j62w",
+    "title": "AK talks by Abhishek Kar",
+    "followers": 41100,
+    "about": "Abhishek Kar talks is official channel of Abhishek Kar where he shares insights for students on various aspects of life,career and ...",
+    "score": 1
+   },
+   {
+    "id": "UCsfDkE94xCkHoYhBkrbSniw",
+    "title": "Abhishek kar ",
+    "followers": null,
+    "about": "Entrepreneur |Life Coach |Investor |Author |Blogger |Management consultant |",
+    "score": 1
+   },
+   {
+    "id": "UCkO0Q7igWI7rlFlCe4Iqqng",
+    "title": "Abhishek Kar",
+    "followers": 83,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCdqb-w5gAQBxm1fWVY9Vl6Q",
+    "title": "WAKE_UP",
+    "followers": 786,
+    "about": "",
+    "score": 0
+   }
+  ],
+  "pick": "UCcanCrgSWVYW7ZFNKQZso0g",
+  "pick_title": "Abhishek Kar",
+  "pick_followers": 2160000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "strategicstocks": {
+  "key": "strategicstocks",
+  "name": "Strategic Stocks",
+  "pos": 77,
+  "section": "J4",
+  "pointer": "Backtesting an indicator-combination strategy",
+  "query": "Strategic Stocks backtest indicator strategy",
+  "pick": "UCOr4whRlW4GlNu5q5y4ZX8A",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "funtechni": {
+  "key": "funtechni",
+  "name": "Fun Techni By Adarsh",
+  "pos": 78,
+  "section": "J4",
+  "pointer": "Camarilla intraday setup and Chartink scanner",
+  "query": "Fun Techni Adarsh Camarilla intraday chartink",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC_4QhwDbYtubd50iQQCfdBA",
+    "title": "Fun Techni By Adarsh",
+    "followers": 25700,
+    "about": "Welcome to Fun Techni Training, your go-to YouTube channel for all things stock trading! Join us as we dive deep into the world ...",
+    "score": 1
+   },
+   {
+    "id": "UCau66Kgm5YqOEqDQFx4RVEQ",
+    "title": "ADARSH FITNESS",
+    "followers": 93200,
+    "about": "100k Subscribers Thank You For Supporting Guys ☺️ Welcome to Adarsh Fitness! Yahan aapko milenge Daily Home ...",
+    "score": 0.33
+   },
+   {
+    "id": "UC7GZaulOIRqtprx67fatUZQ",
+    "title": "Adarsh thing ",
+    "followers": 1270,
+    "about": "Hello Guy's welcome to my YouTube channel . ◾I live in Delhi do support and show me your Love❣️guy's ◾Hope you all ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCVKRJqihoXPZ7wsya0smUWg",
+    "title": "sumit_yadav",
+    "followers": 39,
+    "about": "Hey Everyone! This is sumit here! Welcome to \"the adarsh gamer_everyday\" YouTube Channel! I created this channel for ...",
+    "score": 0
+   },
+   {
+    "id": "UC6AfvyaOOYdfXXNMXzqxHrQ",
+    "title": "Adarsh Chouhan",
+    "followers": 709,
+    "about": "I'm a 24 year old Software Engineer living in Mumbai , following Multiple passions . I'm also an Content creator , Blockchain ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCeksj09QPEDtFNzeSG6UxiQ",
+    "title": "Adarsh Mishra",
+    "followers": 133,
+    "about": "",
+    "score": 0.33
+   }
+  ],
+  "pick": "UC_4QhwDbYtubd50iQQCfdBA",
+  "pick_title": "Fun Techni By Adarsh",
+  "pick_followers": 25700,
+  "pick_score": 1,
+  "sure": true
+ },
+ "kingresearch": {
+  "key": "kingresearch",
+  "name": "King Research Academy",
+  "pos": 79,
+  "section": "J4",
+  "pointer": "9:25 AM stock-selection setup (\"Strategy Breakdown\")",
+  "query": "King Research Academy 9:25 stock selection strategy",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCKEwC0TszMVyyPwQNuG2Geg",
+    "title": "King Research Academy",
+    "followers": 656000,
+    "about": "I'm Harinder Sahu, a Stock Market Trainer, Strategy Developer, and Investor. At King Research Academy, our mission is to ...",
+    "score": 1
+   },
+   {
+    "id": "UCYimvZPh7dBKV_o3oZH6WTg",
+    "title": "English Research Academy",
+    "followers": 297,
+    "about": "",
+    "score": 0.67
+   },
+   {
+    "id": "UCXVcxIiE-u4K54qMEtZmjXw",
+    "title": "Nibras Research Academy",
+    "followers": 1270,
+    "about": "Muhammad Nabeel Saddique is a fourth-year MBBS student at King Edward Medical University, Lahore, Pakistan, he is ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCqiVaaa9BBm1X1qACd61GXQ",
+    "title": "Harry Vlogs Kingresearch",
+    "followers": 150,
+    "about": "Our vision at King Research Academy is to educate people in the world of the stock market with utmost awareness and ...",
+    "score": 0.33
+   },
+   {
+    "id": "UC4hHembiwfLQZP2u98XPG2Q",
+    "title": "KingSammeLIVE",
+    "followers": 748000,
+    "about": "Probably not affiliated with kingsammelot. 100K Subscribers - Jul 20, 2025 10K Subscribers - Dec 7, 2024 1K Subscribers - Aug 1, ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCatL-c6pmnjzEOHSyjn-sHA",
+    "title": "Khan GS Research Centre",
+    "followers": 25800000,
+    "about": "Teacher - Khan Sir Address - Kishan Cold Storage, Patna 800006 Website : - https://khanglobalstudies.com/ Contact - +91 ...",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCKEwC0TszMVyyPwQNuG2Geg",
+  "pick_title": "King Research Academy",
+  "pick_followers": 656000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "kannadasharemarket": {
+  "key": "kannadasharemarket",
+  "name": "Kannada Share Market",
+  "pos": 80,
+  "section": "J4",
+  "pointer": "Intraday learning and stock-filter resources",
+  "query": "Kannada Share Market intraday stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCsa97EbW0qSUlf8-MdSC-ZA",
+    "title": "Stock Market Kannada",
+    "followers": 96200,
+    "about": "Welcome to Stock Market Kannada—your trusted source for educational content on investing, finance, and the Indian stock market ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCB-tdHamLaiFFhBAgwkFI3w",
+    "title": "Share Market In Kannada",
+    "followers": 41700,
+    "about": "ಷೇರು ಮಾರುಕಟ್ಟೆಯ ಪ್ರತಿಯೊಂದು ಮಾಹಿತಿ ನಿಮಗಾಗಿ ಕನ್ನಡದಲ್ಲಿ, ದಯವಿಟ್ಟು ...",
+    "score": 1
+   },
+   {
+    "id": "UC3E8PR6RJlPa5XH6BQOGOmg",
+    "title": "IamSrimantha",
+    "followers": 106000,
+    "about": "#StockMarketKannada #TradingKannada #ShareMarket Learn Stock Market in Kannada, Share Market in Kannada, Trading in ...",
+    "score": 0
+   },
+   {
+    "id": "UCDJkUEYg12GSuf-lXqF2Frg",
+    "title": "Rashmith Shetty",
+    "followers": 71100,
+    "about": "Hai, My name is Rashmith Shetty and I make quality Videos related to stock market in Kannada.",
+    "score": 0
+   },
+   {
+    "id": "UC_WiqCVsBnuRYAfM0YEgVEA",
+    "title": "CHARTS LEARNING IN KANNADA",
+    "followers": 8560,
+    "about": "Learn the Besic to advance stock market in Kannada language. Trainer Name: Chandan Gowda (ಚಂದನ್ ಗೌಡ). Mobile ...",
+    "score": 0.33
+   },
+   {
+    "id": "UCjpg0caey5yaQzGuM0W_dJA",
+    "title": "Dr.Bharath Chandra Institute Kannada",
+    "followers": 246000,
+    "about": "Dr. Bharath Chandra a Success Coach & Trainer of International Repute. He has been conducting workshops in India, Far East, ...",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCB-tdHamLaiFFhBAgwkFI3w",
+  "pick_title": "Share Market In Kannada",
+  "pick_followers": 41700,
+  "pick_score": 1,
+  "sure": false,
+  "unsure": "no channel named exactly Kannada Share Market; 'Share Market In Kannada' is the nearest"
+ },
+ "tradingindia": {
+  "key": "tradingindia",
+  "name": "Trading India",
+  "pos": 81,
+  "section": "J4",
+  "pointer": "Momentum-stock selection for intraday",
+  "query": "Trading India momentum stock selection intraday",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC5hNHywoGq7GZiy0JuWt6sw",
+    "title": "Hitesh Nanwani - Live Trading",
+    "followers": 187000,
+    "about": "Welcome to the official channel of Hitesh Nanwani, a SEBI-registered research analyst with over 9 years of experience in the stock ...",
+    "score": 0
+   },
+   {
+    "id": "UCCW6WdKJfqFUfoio0Lr0iHw",
+    "title": "TRADING CAFE INDIA",
+    "followers": 1330000,
+    "about": "I learned markets in hard way with all possible ups and downs, by spending years and definitely don't want my followers to commit ...",
+    "score": 1
+   },
+   {
+    "id": "UCvkKjDe2XGRYv3dn0_ahdug",
+    "title": "Vinbull Trading Academy",
+    "followers": 636000,
+    "about": "Vinbull Trading Academy offers a unique approach to helping individuals to learn financial strategy. Your financial growth are the ...",
+    "score": 0
+   },
+   {
+    "id": "UC06YZTXjYYdpn7z9rOGSI2A",
+    "title": "The Trading Femme",
+    "followers": 470000,
+    "about": "Hey everyone! Welcome to The Trading Femme — hosted by Dipika Pandey. I'm a passion-driven trader from Ranchi, Jharkhand, ...",
+    "score": 0
+   },
+   {
+    "id": "UC3_AqjH70JdoisXDqkhaePQ",
+    "title": "Hurairah Trades",
+    "followers": 303000,
+    "about": "Welcome To Family.",
+    "score": 0
+   },
+   {
+    "id": "UCwEh1xKQWSsue9BQwjRJzIg",
+    "title": "Volatility Trading Strategies",
+    "followers": 34900,
+    "about": "Helping you CRUSH the market and achieve your investing goals! Claim your FREE trial to VTS: ...",
+    "score": 0
+   }
+  ],
+  "pick": "UC2rrJOBf9hafmB66kjofTGg",
+  "pick_title": "Trading India",
+  "pick_followers": 1330000,
+  "pick_score": 1,
+  "sure": true,
+  "unsure": "the channel search found no 'Trading India' channel; the video search decides",
+  "checked": true,
+  "fix": "found by the video search (its momentum stock-selection video); the channel search had returned Trading Cafe India"
+ },
+ "intradayscreener": {
+  "key": "intradayscreener",
+  "name": "IntradayScreener",
+  "pos": 82,
+  "section": "J4",
+  "pointer": "Channel: stock-screening tools and platform tutorials",
+  "query": "IntradayScreener intraday screener",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCWl2mYvtvKl3gCtPh3oG_Fw",
+    "title": "IntradayScreener",
+    "followers": 6620,
+    "about": "Intraday screener is tool for intraday stock selection. How to select stocks for intraday , price action trading , intraday trading ...",
+    "score": 1
+   },
+   {
+    "id": "UCQwdeq7L82RLW6ka6sWvTXQ",
+    "title": "FataFat Stock Screener",
+    "followers": 5250,
+    "about": "How to use the The FataFat Stock Screener.",
+    "score": 0
+   },
+   {
+    "id": "UC1rWzjMBJIMNZ6QT_97UipQ",
+    "title": "Intraday Screener",
+    "followers": null,
+    "about": "Welcome to the official YouTube channel of Intraday Screener — India's #1 intraday stock screening app. Here you'll find: - How to ...",
+    "score": 1
+   },
+   {
+    "id": "UCIsiOByKVlEkRUAhk-Ldvvw",
+    "title": "intraday screener",
+    "followers": 3,
+    "about": "\"Welcome to Intraday Screener, where we make money talk less boring and way more fun! Whether you're trying to budget without ...",
+    "score": 1
+   },
+   {
+    "id": "UCqaowHxL5wKpCor5R7edvHQ",
+    "title": "Investobull",
+    "followers": 207000,
+    "about": "Welcome to Investobull. Investobull is your one stop solution for all investing tools and educations. Learn about stock markets ...",
+    "score": 0
+   },
+   {
+    "id": "UCSdscouZeErg0wASoiPNQtw",
+    "title": "Traders Hunt",
+    "followers": 6630,
+    "about": "We are every day trader's dream come true. We are striving hard to make day trading simple, easy and profitable. # Live Intraday ...",
+    "score": 0
+   }
+  ],
+  "pick": "UCWl2mYvtvKl3gCtPh3oG_Fw",
+  "pick_title": "IntradayScreener",
+  "pick_followers": 6620,
+  "pick_score": 1,
+  "sure": true
+ },
+ "equity2commodity": {
+  "key": "equity2commodity",
+  "name": "Equity2Commodity",
+  "pos": 83,
+  "section": "J4",
+  "pointer": "Opening-five-minute stock-selection method",
+  "query": "Equity2Commodity first 5 minute stock selection",
+  "pick": "UCfJDLFYo0sSdBTGnrJGyCjw",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "prabhatsir": {
+  "key": "prabhatsir",
+  "name": "Nifty Trading by Prabhat Sir G",
+  "pos": 84,
+  "section": "J4",
+  "pointer": "Intraday stock selection and reversal entries (\"Perfect Entry Setup\")",
+  "query": "Prabhat Sir intraday stock selection perfect entry setup",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCcoVKo4n8Bb7MfEI7XLhM1Q",
+    "title": "Nifty Trading by Prabhat Sir G",
+    "followers": 13200,
+    "about": "Hello Everyone I'm Prabhat Sir and Welcome to my Official Channel 'Nifty Trading by Prabhat Sir' your one-stop solution for all ...",
+    "score": 1
+   },
+   {
+    "id": "UCA71H00KgPQzwFIK5ps4zuw",
+    "title": "Nifty Trading by Prabhat Sir",
+    "followers": 35700,
+    "about": "Hello Everyone I'm Prabhat Sir and Welcome to my Official Channel 'Nifty Trading by Prabhat Sir' your one-stop solution for all ...",
+    "score": 1
+   },
+   {
+    "id": "UCLLdkclxAYFwM027LGr3N-A",
+    "title": "PRABHAT G",
+    "followers": 2640,
+    "about": "नमस्कार दोस्तों! आपका स्वागत है हमारे Stock Market और Trading Education चैनल में।",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCA71H00KgPQzwFIK5ps4zuw",
+  "pick_title": "Nifty Trading by Prabhat Sir",
+  "pick_followers": 35700,
+  "pick_score": 1,
+  "sure": true
+ },
+ "growwtelugu": {
+  "key": "growwtelugu",
+  "name": "Groww Telugu",
+  "pos": 85,
+  "section": "J4",
+  "pointer": "Liquidity, volatility and intraday stock filters",
+  "query": "Groww Telugu intraday stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCgwcE1FmWRKevvMcxuxCA0g",
+    "title": "Groww Telugu",
+    "followers": 338000,
+    "about": "Groww is a multi-product financial services platform. Our vision is to become the trusted financial partner for millions of Indians.",
+    "score": 1
+   },
+   {
+    "id": "UCbS1UBCzJu5SVV-DuYJasRA",
+    "title": "Smart Groww Telugu",
+    "followers": 32,
+    "about": "\"Welcome to Smart Groww Telugu! Fundamental & Technical Analysis, Stock Research మరియు proven Investing Strategies ...",
+    "score": 1
+   },
+   {
+    "id": "UCxB5uzeoajACYAA9yRwGksA",
+    "title": "Nine",
+    "followers": 11800,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UCPaY_4JUWMayAp4IaVjgFEA",
+    "title": "Groww up",
+    "followers": 4760,
+    "about": "Welcome to Groww Up! On this channel, you'll find powerful insights from the world's best motivational psychology and financial ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCi9_q3CMI5c2_0txKueWFsQ",
+    "title": "Groww @ 1 percent telugu ",
+    "followers": 41,
+    "about": "General.",
+    "score": 1
+   },
+   {
+    "id": "UCBCWqMSFoEZH66obszZwYFQ",
+    "title": "Stock Market Telugu Tips",
+    "followers": 28800,
+    "about": "Welcome to Stock Market Telugu Tips. Your Ultimate Destination for reliable and practical information about the stock market in ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCgwcE1FmWRKevvMcxuxCA0g",
+  "pick_title": "Groww Telugu",
+  "pick_followers": 338000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "growwmalayalam": {
+  "key": "growwmalayalam",
+  "name": "Groww Malayalam",
+  "pos": 86,
+  "section": "J4",
+  "pointer": "Intraday stock-selection lesson (\"Trading Malayalam\")",
+  "query": "Groww Malayalam intraday stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCDjFGk80-2IXukixD0qAscg",
+    "title": "Groww Malayalam",
+    "followers": 350000,
+    "about": "On Groww Malayalam (മലയാളം) channel, we share insights on everything related to investing - stock, mutual funds in ...",
+    "score": 1
+   },
+   {
+    "id": "UCxB5uzeoajACYAA9yRwGksA",
+    "title": "Nine",
+    "followers": 11800,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UC_ShEbEw4XtzKKTEBbyIqwg",
+    "title": "Groww NRI",
+    "followers": 23100,
+    "about": "Welcome to the Groww NRI Channel! Dive deep into comprehensive content tailored for Non-Resident Indians looking to navigate ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCZu2r4Ad5W83RdVFIAedJzw",
+    "title": "How they made it by Groww",
+    "followers": 65900,
+    "about": "This channel dives into the real-life money journeys of people who built wealth in unique ways — from salaried individuals to ...",
+    "score": 0.5
+   },
+   {
+    "id": "UC9CKy1ai9qI8p6_Oh0Qa3Rg",
+    "title": "Sharique Samsudheen",
+    "followers": 1720000,
+    "about": "The name is Sharique Samsudheen. Born and raised in Kollam, Kerala. Attended NIT Jamshedpur. To put in simple words, I am a ...",
+    "score": 0
+   },
+   {
+    "id": "UCWPmzMRRLt0cF4TUJz9dKuw",
+    "title": "Sana Naseer.",
+    "followers": 14900,
+    "about": "",
+    "score": 0
+   }
+  ],
+  "pick": "UCDjFGk80-2IXukixD0qAscg",
+  "pick_title": "Groww Malayalam",
+  "pick_followers": 350000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "dhankannada": {
+  "key": "dhankannada",
+  "name": "Dhan Kannada",
+  "pos": 87,
+  "section": "J4",
+  "pointer": "Channel: Kannada intraday stock-selection and technical lessons",
+  "query": "Dhan Kannada intraday stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UC1z1QfSQkHj3XoaYub-upcw",
+    "title": "Dhan Kannada",
+    "followers": 6580,
+    "about": "ಭಾರತೀಯ ಟ್ರೇಡರ್ಸ್ ಮತ್ತು ಇನ್ವೆಸ್ಟರ್ಸ್‌ಗಾಗಿ ಅದ್ಭುತ ಉತ್ಪನ್ನ ...",
+    "score": 1
+   },
+   {
+    "id": "UCFYQopP-jqJMqYjWNyXgo0Q",
+    "title": "DhanHitha 3996# Vlogs ",
+    "followers": 7240,
+    "about": "Hi everyone:) Welcome to DhanHitha3996# YouTube Channel. This channel is all about love for my passion towards Cooking ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCrcRyyblnDiI4YBDcigQMEg",
+    "title": "Commodities by Dhan",
+    "followers": 31700,
+    "about": "Building smarter trading experiences for Commodity Traders ⚡ We believe commodities like Crude Oil, Natural Gas, Gold, and ...",
+    "score": 0.5
+   },
+   {
+    "id": "UChmnNqIzmrkoSsFqkma83_w",
+    "title": "Groww Kannada",
+    "followers": 200000,
+    "about": "Groww is a multi-product financial services platform. Our vision is to become the trusted financial partner for millions of Indians.",
+    "score": 0.5
+   },
+   {
+    "id": "UCw0tNf6c9Jf11ae2xII5hAg",
+    "title": " Dhan dristi kannada",
+    "followers": 5,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCD2NZril2P-Vffo-xQ3eNOA",
+    "title": "R-TECH INFO KANNADA",
+    "followers": 27500,
+    "about": "ವೀಕ್ಷಕರೇ ನಿಮಗೆ ಸ್ವಾಗತ, ಈ ಚಾನಲ್ ಅನ್ನು ರಚಿಸುವುದರ ಹಿಂದಿನ ಉದ್ದೇಶವು ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UC1z1QfSQkHj3XoaYub-upcw",
+  "pick_title": "Dhan Kannada",
+  "pick_followers": 6580,
+  "pick_score": 1,
+  "sure": true
+ },
+ "alicebluetamil": {
+  "key": "alicebluetamil",
+  "name": "Alice Blue Tamil",
+  "pos": 88,
+  "section": "J4",
+  "pointer": "First-15-minute opening-range breakout (\"ORB Strategy in Tamil\")",
+  "query": "Alice Blue Tamil ORB 15 minute strategy",
+  "earlier": "",
+  "candidates": [],
+  "pick": "UCWqvrHrLyHc81zr-xXZupIw",
+  "pick_title": "Alice Blue Tamil",
+  "pick_followers": null,
+  "pick_score": null,
+  "sure": true,
+  "unsure": "the channel search returned nothing; the video search decides",
+  "checked": true,
+  "fix": "found by the video search: its 'ORB Strategy in Tamil' video is the owner's pointer"
+ },
+ "enrichmoneytamil": {
+  "key": "enrichmoneytamil",
+  "name": "Enrich Money Tamil",
+  "pos": 89,
+  "section": "J4",
+  "pointer": "Intraday Fibonacci retracement and extension",
+  "query": "Enrich Money Tamil Fibonacci intraday",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCgdeoZb6BNljA8evDCLWiuw",
+    "title": "Enrich Money Tamil",
+    "followers": 17700,
+    "about": "\"Learn, Analyze, Invest\" Enrich Money is a trusted stock broking company founded in 2013, offering a range of user-friendly ...",
+    "score": 1
+   },
+   {
+    "id": "UCMTaxUW5CGtON_dey4dUiCw",
+    "title": "Enrich Money Telugu",
+    "followers": 294,
+    "about": "\"Learn, Analyze, Invest\" Enrich Money is a trusted stock broking company founded in 2013, offering a range of user-friendly ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCCLOKEEYye9s0_BjOoF6jwg",
+    "title": "Enrich Money Official",
+    "followers": 880,
+    "about": "\"Learn, Analyze, Invest\" Enrich Money is a trusted stock broking company founded in 2013, offering a range of user-friendly ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCpU4V1RuY6lMc82ZmtupE2Q",
+    "title": "Eric & Mani",
+    "followers": 1050000,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UCZ-RwglseBp2cAuHwYGb91Q",
+    "title": "Be Rich",
+    "followers": 191000,
+    "about": "",
+    "score": 0
+   },
+   {
+    "id": "UC2OSH9CnIolVBHwVAqj_7Pw",
+    "title": "ENRICH TRADES",
+    "followers": 179,
+    "about": "Greetings from *ENRICH TRADES!!* We're one of the fastest growing academy in Stock Market. We have trained 100+ people ...",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCgdeoZb6BNljA8evDCLWiuw",
+  "pick_title": "Enrich Money Tamil",
+  "pick_followers": 17700,
+  "pick_score": 1,
+  "sure": true
+ },
+ "sahi": {
+  "key": "sahi",
+  "name": "SAHI",
+  "pos": 90,
+  "section": "J4",
+  "pointer": "Session volume profile - stocks as well as indices",
+  "query": "SAHI session volume profile intraday stocks",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCnXgTaubYLjp6q_ZDy4LyJg",
+    "title": "SAHI",
+    "followers": 92400,
+    "about": "Rethink Trading. SAHI is a trading platform for people who treat trading as a craft. F&O, Stocks, IPO, Commodities and ETF on one ...",
+    "score": 1
+   },
+   {
+    "id": "UCqXUsDwVyksKSJB6IVDgS1Q",
+    "title": "Sahi Jawab",
+    "followers": 28100,
+    "about": "Sahi Jawab ab ek Hindi Tech channel hai jahan aapko milenge naye gadgets ke reviews, mobile aur laptop ke comparisons, ...",
+    "score": 1
+   },
+   {
+    "id": "UCtn51SvTKCLLpkIgDvs04Fg",
+    "title": "Official Sahi hai",
+    "followers": 424000,
+    "about": "Food is Something That Connects us All. Join Us in Our Food Exploration Journey. For Promotions WhatsApp : 70092-70053.",
+    "score": 1
+   },
+   {
+    "id": "UCSFD-FQpdAjdP7TmZLMKBng",
+    "title": "Watan Sahi - Topic",
+    "followers": null,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCcNMTzd6A1OFKoaczvldxTQ",
+    "title": "Sahi",
+    "followers": 1250,
+    "about": "Guitar - Gibson Les Paul 59 historic - Fender customshop 57 Stratocaster - Fender Vintage 64 Telecaster Amp - Matchless ...",
+    "score": 1
+   },
+   {
+    "id": "UCe2-blvnU9BNeY_uY_M5Y3Q",
+    "title": "Sahi Gaadi",
+    "followers": 92000,
+    "about": "Sahi Gaadi is your destination for car information, comparison, specifications and various details about automobile market in ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCnXgTaubYLjp6q_ZDy4LyJg",
+  "pick_title": "SAHI",
+  "pick_followers": 424000,
+  "pick_score": 1,
+  "sure": true,
+  "checked": true,
+  "fix": "the trading platform's channel; the top score was a food channel"
+ },
+ "primetechnicalindia": {
+  "key": "primetechnicalindia",
+  "name": "Prime Technical India",
+  "pos": 91,
+  "section": "J4",
+  "pointer": "Low-volume intraday setup with Kushal Varshney",
+  "query": "Kushal Varshney low volume intraday setup",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCj3y31kRSq64CHoNDKFPW-Q",
+    "title": "Prime Technical India",
+    "followers": 55300,
+    "about": "Welcome to Prime Technical your destination for stock market education and technical analysis concepts. Learn to analyze ...",
+    "score": 1
+   },
+   {
+    "id": "UCJqxc2Ve7i0yZlMVq-5agAQ",
+    "title": "Technical Prime",
+    "followers": 63,
+    "about": "Welcome to Technical Prime, the ultimate destination for traders who want to improve their skills, make better trading decisions, ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCOGmYr9u3cSZyFbbkZK-n8g",
+    "title": "PRIME TECH",
+    "followers": 5330,
+    "about": "",
+    "score": 0.67
+   },
+   {
+    "id": "UCjRxeyCO9uS_c4ec_TJX26Q",
+    "title": "Telugu Tech Prime",
+    "followers": 36500,
+    "about": "Welcome to TeluguTechPrime! Hi, I'm Satheesh Kumar , and I'm excited to share the latest in technology and more! On this ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCoay_9nK4YnZTtJZ533fE9Q",
+    "title": "Prime Tech with Rohit",
+    "followers": 7390,
+    "about": "Hello friends, My name is Rohit Kumar, I am an engineer and android developer by profession, I love writing blogs and I write ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCwxea9RceXqZKYFfhgVbcWQ",
+    "title": "Prime Tech",
+    "followers": 47,
+    "about": "Welcome to PrimeTech India – a channel fully dedicated to the latest smartphones and gadgets. Here, you won't just see flashy ...",
+    "score": 0.67
+   }
+  ],
+  "pick": "UCj3y31kRSq64CHoNDKFPW-Q",
+  "pick_title": "Prime Technical India",
+  "pick_followers": 55300,
+  "pick_score": 1,
+  "sure": true
+ },
+ "chartinkintraday": {
+  "key": "chartinkintraday",
+  "name": "CHARTINK INTRADAY INDIA",
+  "pos": 92,
+  "section": "J4",
+  "pointer": "Channel: scanner logic and strategy coding (an independent creator, not Chartink itself)",
+  "query": "CHARTINK INTRADAY INDIA scanner",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCSw4wxcFZhxjFhFGvuBP0NA",
+    "title": "CHARTINK INTRADAY INDIA",
+    "followers": 5920,
+    "about": "Welcome to Chartink Intraday India. A DEDICATED CHANNEL FOR CHARTINK STRATEGIES BASED ON PRICE ACTION,MATH ...",
+    "score": 1
+   },
+   {
+    "id": "UC2bjTAmsCo5IuzImr5Y-6rQ",
+    "title": "TradeAstra",
+    "followers": 4370,
+    "about": "TradeAstra – Stock Market & Trading Channel TradeAstra focuses on stock market analysis, trading strategies, and ...",
+    "score": 0
+   },
+   {
+    "id": "UC0DpZpA9KsUxvRYZmsd9FhQ",
+    "title": "Chartking Elliott Trading Academy",
+    "followers": 75400,
+    "about": "Chartking Elliott Trading Academy is a No. 1 leading institution with a mission to make the Indian Youth Financially Independent.",
+    "score": 0
+   },
+   {
+    "id": "UCv6FzNshY0Cp5ehkmteyIhw",
+    "title": "The Patient Wolf",
+    "followers": 229,
+    "about": "Keep patience and Earn Telegrame https://t.me/thepatientwolftrade For promotion/sponsership.",
+    "score": 0
+   },
+   {
+    "id": "UCNH6XmsstAg8xGomTRrUl_Q",
+    "title": "Learnn with KK",
+    "followers": 19800,
+    "about": "This channel is for learning and Motivational Purpose in Stock Market Trading India. Learn with KK shares their learnings, findings ...",
+    "score": 0
+   },
+   {
+    "id": "UCvtfePQafwP0DrcScZSnbCg",
+    "title": "Indian Trading Club",
+    "followers": 3440,
+    "about": "Welcome to Indian Trading Club! Are you looking to enhance your trading skills and navigate the complex world of financial ...",
+    "score": 0.33
+   }
+  ],
+  "pick": "UCSw4wxcFZhxjFhFGvuBP0NA",
+  "pick_title": "CHARTINK INTRADAY INDIA",
+  "pick_followers": 5920,
+  "pick_score": 1,
+  "sure": true
+ },
+ "voiceoftraders": {
+  "key": "voiceoftraders",
+  "name": "Voice of Traders by Spider Software",
+  "pos": 93,
+  "section": "J4",
+  "pointer": "Opening-session intraday strategy",
+  "query": "Voice of Traders Spider Software opening intraday strategy",
+  "pick": "UCNCbfxHhb10iFSNRLLwPO9Q",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "tradebrains": {
+  "key": "tradebrains",
+  "name": "Trade Brains",
+  "pos": 94,
+  "section": "J4",
+  "pointer": "Intraday stock-selection and risk basics",
+  "query": "Trade Brains intraday stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCzw35O6toJtjqEAAt4LTjKQ",
+    "title": "Trade Brains",
+    "followers": 232000,
+    "about": "Welcome to Trade Brains – Learn Stock Market, Trading & Investing in India! This channel is dedicated to simplifying the stock ...",
+    "score": 1
+   },
+   {
+    "id": "UCSOvVf8BsGYaCsLIHEua9gA",
+    "title": "Trades With Brain",
+    "followers": 1000,
+    "about": "Welcome to Trades With Brain — Where Trading Meets Discipline. An educational platform focused on helping traders ...",
+    "score": 1
+   },
+   {
+    "id": "UC40f8_PO3IawJPM1-sV7gXw",
+    "title": "The Brain Titans",
+    "followers": 651000,
+    "about": "Through this channel, we try to make people learn the difficult aspects of the stock market in simple language. we educate people ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCsnOR93SvNKxUJBtXW2yFaA",
+    "title": "Trade Brains",
+    "followers": 1,
+    "about": "mera naam Prince Kumar yah YouTube channel maine trading ke sambandhit khola hai ... jismein main trading ke sambandhit ...",
+    "score": 1
+   },
+   {
+    "id": "UCNSB6dFHALThydvfNnmUyYw",
+    "title": "TRADE BRAINS",
+    "followers": 31,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCfzKKqk-RCv0vXGkKiTfB1g",
+    "title": "Trade brains ",
+    "followers": 314,
+    "about": "Trading is easy let's learn together and grow together in an easy way for queries you can mail me on ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCzw35O6toJtjqEAAt4LTjKQ",
+  "pick_title": "Trade Brains",
+  "pick_followers": 232000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "versatileashutosh": {
+  "key": "versatileashutosh",
+  "name": "Versatile Ashutosh",
+  "pos": 95,
+  "section": "J4",
+  "pointer": "Open-high / open-low intraday method",
+  "query": "Versatile Ashutosh open high low strategy",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCY0x_lcvIqPsNZossNoMt9Q",
+    "title": "Versatile Ashutosh",
+    "followers": 115000,
+    "about": "Hello friends here you will get every kind of video ie. fitness, motivational, comedy, inspirational , share market, Mutual funds, ...",
+    "score": 1
+   },
+   {
+    "id": "UCEw0EJZJWUS5JMfv2jZucvA",
+    "title": "Smart Chemistry BY-ASHUTOSH PANDEY",
+    "followers": 599,
+    "about": "",
+    "score": 0.5
+   },
+   {
+    "id": "UCW05O2hRGFTK4QiHNe2jEKA",
+    "title": "Dr. Ashutosh Eye Care",
+    "followers": 185,
+    "about": "Learning is Fun The objective of this channel is to motivate learning in an interesting way. Knowledge is Power We can all ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCqRqHN9Zc2wMv7WzraQ0w9w",
+    "title": "Baba Ashutosh Dwivedi",
+    "followers": 2190,
+    "about": "Welcome to Baba Ashutosh Dwivedi! Elevate your music with soul-stirring melodies and versatile vocals spanning genres from pop ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCIsHNAdaITdAyY8ESwVuaeA",
+    "title": "AshuXVerse",
+    "followers": 129,
+    "about": "Welcome to My Channel! I'm Ashutosh (Versatile )— an IT professional & trader from Pune, India. This channel is about my real ...",
+    "score": 0
+   },
+   {
+    "id": "UC9-yqlnWx_cFzJrlsz6cuMQ",
+    "title": "Ashutosh Arun",
+    "followers": 226,
+    "about": "Ashutosh Surjuse is a versatile singer also performer who belongs to Nagpur and now moved to pune for playback singing.he ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCY0x_lcvIqPsNZossNoMt9Q",
+  "pick_title": "Versatile Ashutosh",
+  "pick_followers": 115000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "scientificinvestor": {
+  "key": "scientificinvestor",
+  "name": "Scientific Investor",
+  "pos": 96,
+  "section": "J4",
+  "pointer": "Intraday strategy with a stock-selection scanner (\"Intraday Stock Scanner\")",
+  "query": "Scientific Investor intraday stock scanner",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCb6TDFFLa8sxkQHNpa227GQ",
+    "title": "Scientific Investor",
+    "followers": 29100,
+    "about": "Technical analysis of cryptocurrencies and commodities.",
+    "score": 1
+   },
+   {
+    "id": "UC3fCwNGl9x6Y42tUYvO_-WQ",
+    "title": "Scientific Investor",
+    "followers": 5720,
+    "about": "Welcome to Scientific Investor—Your Trusted Finance Education Hub! Are you ready to master the stock market and take control ...",
+    "score": 1
+   },
+   {
+    "id": "UCFzK3qBqC3UbUbq6qnMnIHQ",
+    "title": "Scientific Investing",
+    "followers": 42500,
+    "about": "We promote education in financial markets through analytics and a data-driven approach. We cover topics related to fundamental ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCAeAB8ABXGoGMbXuYPmiu2A",
+    "title": "The Swedish Investor",
+    "followers": 1020000,
+    "about": "Thank you for checking out The Swedish Investor. My name is Erik Abrahamsson, and on this channel, I will share with you the ...",
+    "score": 0.5
+   },
+   {
+    "id": "UCqscAixSPZQwFrWnvb381lQ",
+    "title": "Scientific Investor -Invest with Logic Not Emotion",
+    "followers": 10,
+    "about": "Welcome to our educational YouTube channel dedicated to financial literacy, investor awareness in mutual fund investments.",
+    "score": 1
+   },
+   {
+    "id": "UCamBFFYQfcQA-T0_q4JxRZg",
+    "title": "ALT Investor",
+    "followers": 3180,
+    "about": "The ALT Investor assists Indian retail investors in discovering investment opportunities in diverse asset classes, guiding them ...",
+    "score": 0.5
+   }
+  ],
+  "pick": "UCb6TDFFLa8sxkQHNpa227GQ",
+  "pick_title": "Scientific Investor",
+  "pick_followers": 29100,
+  "pick_score": 1,
+  "sure": true
+ },
+ "malkansview": {
+  "key": "malkansview",
+  "name": "Malkansview",
+  "pos": 97,
+  "section": "J4",
+  "pointer": "Technical setups across intraday and swing trading",
+  "query": "Malkansview intraday setup",
+  "pick": "UCKxWWqBQZYKTA01GkyQdMHA",
+  "earlier": "resolved by an earlier study",
+  "sure": true
+ },
+ "anantladha": {
+  "key": "anantladha",
+  "name": "Anant Ladha / Invest Aaj For Kal",
+  "pos": 98,
+  "section": "J4",
+  "pointer": "9:15 AM intraday strategy lesson",
+  "query": "Invest Aaj For Kal 9:15 intraday strategy",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCWHCXSKASuSzao_pplQ7SPw",
+    "title": "Anant Ladha",
+    "followers": 3110000,
+    "about": "This is page of Anant Ladha, CA CFA CFP LL.B. Here you will get all updates around financial world. Everything discussed is only ...",
+    "score": 1
+   },
+   {
+    "id": "UCsfJ7jjt_7Y0zcIopyXa_Eg",
+    "title": "Anant Ladha Podcast",
+    "followers": 19100,
+    "about": "Disclaimer - This is our personal view and mutual funds and equity investments are subject to market risk. Please read all offer ...",
+    "score": 1
+   },
+   {
+    "id": "UC3aMKXAZRmVYQ5px20bXj0Q",
+    "title": "Anant Ladha",
+    "followers": 3,
+    "about": "This channel has content related to finicial world Anant Ladhao is a CA CFP LL.B. , CFA and learner of financial market. This is ...",
+    "score": 1
+   },
+   {
+    "id": "UCUP7f181a0ArFsq-Sz4fgag",
+    "title": "Anant Ladha",
+    "followers": 30,
+    "about": "",
+    "score": 1
+   },
+   {
+    "id": "UCCt0XCeUyqcdT0oTZgXx9cg",
+    "title": "Kushal Lodha",
+    "followers": 566000,
+    "about": "Money as a topic was never taught in Schools, Colleges, & even Universities. No one knows how to manage money, how to invest ...",
+    "score": 0
+   },
+   {
+    "id": "UCV7d9tIxVIsptpCHMbrSnew",
+    "title": "Financial Education School",
+    "followers": null,
+    "about": "",
+    "score": 0
+   }
+  ],
+  "pick": "UCWHCXSKASuSzao_pplQ7SPw",
+  "pick_title": "Anant Ladha",
+  "pick_followers": 3110000,
+  "pick_score": 1,
+  "sure": true
+ },
+ "sharemarketmarathi": {
+  "key": "sharemarketmarathi",
+  "name": "Share Market Marathi",
+  "pos": 99,
+  "section": "J4",
+  "pointer": "Active-stock selection using price and open interest, with stock-options material",
+  "query": "Share Market Marathi stock selection open interest",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCcBq6WC6v8mrnSHjzub7ohQ",
+    "title": "Share Market Marathi",
+    "followers": 27800,
+    "about": "आता आपण शिकू शकता शेअर मार्केट मराठी मधून. शेअर मार्केट म्हटलं की ...",
+    "score": 1
+   },
+   {
+    "id": "UCEZRvkDZL50bG2SPtTCRwXg",
+    "title": "Marathi Share Market",
+    "followers": 82900,
+    "about": "Hello everyone I am Co-Founder & CEO of \"Marathi Share Market\" channel ( Marathi Share Market ) . In this channel you will get ...",
+    "score": 1
+   },
+   {
+    "id": "UCRPoTZFI1W7SXRN_qzhv5vQ",
+    "title": "Share Market Marathi",
+    "followers": 29400,
+    "about": "शेअर मार्केट मराठी हे एक एजूकेशनल चॅनेल आहे आणि मी कोणत्याही ...",
+    "score": 1
+   },
+   {
+    "id": "UC4urAVbaOZmI5YSqbA_mntw",
+    "title": "Marathi Sanket (Sanket Awate)",
+    "followers": 2450000,
+    "about": "Welcome to Marathi Sanket – Your Trusted Partner in Financial Education! Marathi Sanket is your one-stop destination for ...",
+    "score": 0.33
+   },
+   {
+    "id": "UChvmhjqojqEM9AuawMWWgVg",
+    "title": "Bharti Share Market - Marathi",
+    "followers": 1120000,
+    "about": "Bharti Share Market (Marathi) मध्ये आपले स्वागत आहे इथे आम्ही Stock Market, Mutual Fund, ...",
+    "score": 1
+   },
+   {
+    "id": "UC7olXmUzXGBX6rV7GLEkPAQ",
+    "title": "Atharv Gosavi - Finance Marathi",
+    "followers": 2580,
+    "about": "",
+    "score": 0.33
+   }
+  ],
+  "pick": "UChvmhjqojqEM9AuawMWWgVg",
+  "pick_title": "Bharti Share Market - Marathi",
+  "pick_followers": 1120000,
+  "pick_score": 1,
+  "sure": false,
+  "unsure": "two channels named Share Market Marathi; the video search decides"
+ },
+ "stockmarkettelugu": {
+  "key": "stockmarkettelugu",
+  "name": "Stock Market Telugu",
+  "pos": 100,
+  "section": "J4",
+  "pointer": "Intraday stock selection and risk basics (\"Stock Market Series Telugu\")",
+  "query": "Stock Market Telugu intraday stock selection",
+  "earlier": "",
+  "candidates": [
+   {
+    "id": "UCeEP6GESh2t4-e2132uj3Sg",
+    "title": "DAY TRADER తెలుగు",
+    "followers": 2720000,
+    "about": "Our aim is to make complex stock market and money concepts simple, practical, and easy to understand ⚠️ Disclaimer: We are ...",
+    "score": 0
+   },
+   {
+    "id": "UCL6of0Gyetn190RepMVfX_A",
+    "title": "marketfeed telugu",
+    "followers": 218000,
+    "about": "marketfeed Telugu is the best channel to learn about Stock Market, Trading, and Investing in Telugu. From stock market basics, ...",
+    "score": 0.67
+   },
+   {
+    "id": "UC9nfPFi-bmZDokaBThuaiBQ",
+    "title": "BT Money Talks",
+    "followers": 81200,
+    "about": "INH000031499 Since November 19, 2020, we make stock markets and finance easier to understand. Daily at 8 AM: Pre-market ...",
+    "score": 0
+   },
+   {
+    "id": "UCSmR76TED496O28f4dxLjBA",
+    "title": "Stock Market Guide తెలుగు",
+    "followers": 169000,
+    "about": "ఫ్రెండ్స్... మీరు స్టాక్ మార్కెట్ గురించి ...",
+    "score": 0.67
+   },
+   {
+    "id": "UC2qZdIMgg4W6JEnSduyH1cw",
+    "title": "Telugu Stock Channel",
+    "followers": 86400,
+    "about": "తెలుగు స్టాక్ ఛానల్ explains Stock Market in Telugu — covering Technical Analysis, Price Action, Smart ...",
+    "score": 0.67
+   },
+   {
+    "id": "UCBCWqMSFoEZH66obszZwYFQ",
+    "title": "Stock Market Telugu Tips",
+    "followers": 28800,
+    "about": "Welcome to Stock Market Telugu Tips. Your Ultimate Destination for reliable and practical information about the stock market in ...",
+    "score": 1
+   }
+  ],
+  "pick": "UCBCWqMSFoEZH66obszZwYFQ",
+  "pick_title": "Stock Market Telugu Tips",
+  "pick_followers": 28800,
+  "pick_score": 1,
+  "sure": false,
+  "unsure": "no channel named exactly Stock Market Telugu; the video search decides"
+ }
+}

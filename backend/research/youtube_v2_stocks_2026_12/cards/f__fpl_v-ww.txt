@@ -1,0 +1,14 @@
+video: f__fpl_v-ww
+topic: india_stocks
+module: intraday-stocks
+summary: Kunal Saraogi (Hindi, 2023) on how he selects intraday stocks: a top-down approach done as homework the evening before. After the close, list every sector and write down the stock with the best daily chart in each (for example a bullish flag breakout); next morning watch which sector gets the strongest momentum in the first 15-20 minutes and trade only that sector's chosen stock as it breaks out on the 15-minute chart (UCO Bank and IRFC examples). The sector momentum needs sector data the desk does not have, the "best chart" is judged by eye, and no stop or exit is given, so nothing is coded.
+instruments: NSE stocks (UCO Bank, IRFC; PSU banks, railway stocks)
+timeframes: 1d, 15m
+style: intraday
+= J37-01 | Evening homework: the best daily chart of each sector; next morning trade the strongest sector's stock on its 15-minute breakout
+R setup E 03:00 | Use a top-down approach for intraday: sector first, then the stock. | "intraade men saphalataa ke lie top daaun eproch kaa istemaal karanaa hotaa hai"
+R setup E 03:42 | For every sector, write which stock has the best daily chart now. | "is sektar kaa sabase behatareen delee chaart philahaal kisakaa hai"
+R setup E 05:43 | The bullish flag is a very powerful chart pattern. | "pulis phlaig ek bahut hee paavaraphul chaart paitarn hotaa hai"
+R filter E 09:53 | In the first 15-20 minutes see which sector shows the biggest rally. | "agar aap baajaar khulane ke 15-20 minat men notis karate hain kee sabase baree tejee aaj phaainens men aatee huee dikh rahee hai"
+R entry E 09:53 | As soon as the breakout comes in your chosen stock, start the intraday trade. | "jaise hee baajaar khulataa hai brekaaaut aapake stok men aataa hai aap usamen intraade tred karanaa shuroo keejie"
+T blocked | the sector momentum needs sector-index data the desk does not have; the "best daily chart" of a sector is picked by eye; no stop or exit is stated

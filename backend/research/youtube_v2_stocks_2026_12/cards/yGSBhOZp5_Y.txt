@@ -1,0 +1,19 @@
+video: yGSBhOZp5_Y
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Burner's quick live-market stock selection. Wait until 09:20; take the NSE website's most active stocks (the most traded, most liquid names, indices skipped) and read the NSE index-movers page for the sectors driving the index that day; trade a stock only on its sector's side (strong sector long, weak sector short) and only with volume behind the move. Then price action: mark the nearest resistance (support), wait for the breakout, the pullback and the retest, and enter when price takes out the pullback's high (for shorts, a healthy candle breaking support), with a small stop and a 1:2 target. Not coded: the sector filter needs NSE sector data the desk does not have, the level is drawn by hand and the stop is only called small.
+instruments: NSE stocks (Crompton, Voltas, ITC, Zydus)
+timeframes: not stated
+style: intraday
+= J26-01 | Most active stocks on their sector's side after 09:20: resistance breakout, pullback and retest, enter on the pullback high's break, 1:2
+R session E 01:29 | No trade in the first minutes; the action starts after 09:20. | "920 ke baad aapakaa vahaan pe ekshan shuroo ho jaanaa chaahie"
+R market E 03:00 | Pick from the NSE website's most active stocks (most traded, most volume and liquidity); the indices in that list are skipped. | "sabase jyaadaa ektiv inheen stoks par rahenge"
+R filter E 04:25 | The NSE index movers show which sector moves the index most today, bullish or bearish. | "kis sektar kaa sabase jyaadaa vetej hai"
+R filter E 06:54 | Trade only with the sector: a stock of a bullish sector is never shorted. | "usake agenst men kabhee tred leke mat jaanaa"
+R filter E 05:30 | Momentum without volume is avoided (operator activity, pump and dump). | "volyoom naheen hai aapako avoid karanaa paregaa"
+R setup E 06:12 | Mark the nearest resistance above (a range tested several times) and wait for its breakout. | "mere ko yahaan par oopar se ek niyarest rejistens dikh rahaa hai"
+R entry E 07:37 | After the breakout the pullback turns the old resistance into support; enter as soon as price takes out the high. | "saport lene ke baad isane jaise hee isakaa haaee nikaalaa aapakee entree ban jaatee hai"
+R stop E 07:37 | A small stop; book the target at 1:2. | "aapakaa chhotaa saa stop los lagaanaa hai aap 1:2 kaa taaraget buk kar sakate ho"
+R entry E 09:42 | Short side: wait until a healthy candle breaks the support; that gives the stop, the entry and the target. | "saport kaa ek brekadaaun huaa koee heldee kaindal se aapakaa vahaan par stop los lagaane kee jagah mil gaee"
+T blocked | the sector filter needs the NSE index movers by sector (sector data is not on the desk); the resistance (support) is drawn by hand on the chart; the stop is only called small, never placed
+U Which chart timeframe does he use for the breakout and the pullback?

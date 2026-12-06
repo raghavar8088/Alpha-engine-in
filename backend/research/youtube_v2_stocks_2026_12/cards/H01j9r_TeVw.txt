@@ -1,0 +1,16 @@
+video: H01j9r_TeVw
+topic: india_stocks
+module: intraday-stocks
+summary: Gomathi Shankar (CPR BY KGS, 2020) shares a free stock-selection sheet: the top three stocks by weight of each NSE sector index (avoid illiquid, cheap stocks such as those under Rs 200), then for a chosen stock a weekly breakout check, the weekly and daily trend, and the 5-minute chart for his CPR strategy: go long only when R1 and the previous day's high are broken, short only when S1 and the previous day's low are broken, R2 as the target (ITC and NIFTY examples). No stop is stated in this video. The trade rule is his CPR method already on the desk as KG-01 (NIFTY / Bank Nifty); the stock list needs sector-index weights the desk does not have. Not coded: duplicate.
+instruments: NSE stocks (top three by weight of each sector index); NIFTY
+timeframes: 1w, 1d, 5m
+style: intraday
+= J14-01 | Top-3 sector-index weights (none under Rs 200), weekly / daily trend, CPR R1 + previous-day-high break long (S1 + previous-day-low short), R2 target (5-minute)
+R market E 05:59 | Focus on the top three stocks of each sector. | "focus on top three in each sectors okay that will be my advice personal advice"
+R filter E 06:39 | Ignore stocks below Rs 200. | "you can ignore whichever is below 200 rupees"
+R filter E 08:03 | Look for a breakout on the weekly chart. | "whether in weekly chart there is a break outs"
+R timeframe E 09:21 | Check the weekly trend, the daily trend, then trade on the 5-minute chart. | "check the trend in weekly check the trend in daily and then you switch to 5 minutes"
+R entry E 13:41 | Long only when R1 and the previous day's high are broken; short only when S1 and the previous day's low are broken. | "go long only when our one previous day hai is broken"
+R target E 11:33 | R2 is the target. | "or one previous day hi is broken okay are to target reached"
+T duplicate | the trade rule (R1 + previous-day-high break long, S1 + previous-day-low short, R2 target) is KG-01's; this video adds a stock list built from sector-index weights (not data the desk has) and states no stop
+D KG-01 | the same CPR R1 + previous-day-high / S1 + previous-day-low break with an R2 target, on NIFTY / Bank Nifty

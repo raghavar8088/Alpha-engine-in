@@ -1,0 +1,48 @@
+video: AZqudV39rMw
+topic: india_swing
+module: premium-strategies
+summary: Trading with Groww's 'Trading Ki Baat' interview with Vibhor Varshney on the inside bar (Hindi; garbled auto-captions). An inside bar is a candle whose high and low stay within the previous (mother) candle's; it works on any timeframe, 5 and 15 minutes intraday included, and best in a trending market or stock, not in volatile or consolidating markets or before events (RBI, elections, results). His examples are daily charts (NIFTY, Adani Enterprises, Indian Bank): he buys when a candle closes above the mother candle's high (waiting for the afternoon close rather than entering at 9:15-9:30; some traders enter when the breakout candle's high is crossed), puts the stop about 1% below the mother candle's low on the daily chart, and keeps targets at 2:1 and 3:1, moving the stop to cost after 2:1. Opposite candle colours earn a larger quantity; he risks about 2% of capital a stock. Coded as a daily long swing on the 5-minute stock pool held overnight (bought at 15:20 when the 15:15 candle closes above the mother day's high: he enters near the breakout day's close) and as an intraday 15-minute version (the video says the pattern works intraday); both trade only on the stock's trend side (a 20-day EMA proxy for 'trending'); the event filter is not coded (no news data).
+instruments: NSE stocks; NIFTY
+timeframes: 1D, 15m, 5m
+style: swing; intraday
+= J02-09 | Daily inside bar: a close above the mother day's high bought near the close in a trending stock, stop 1% under the mother's low, the stop to cost at 2R, all out at 3R (long, held overnight)
+R setup E 04:08 | The first candle is the mother candle, the second the inside bar, wholly within it: its high below the mother's high and its low above the mother's low. | "inasaaid baar men yaanee kee jo hai aur lo hai kaindal kaa vah bhee pichhalee kaindal ke haay los kam honaa chaahie"
+R timeframe E 05:40 | The inside bar can be used on any timeframe. | "dis inasaaid baar ko aap kisee bhee taaim phrem use kar sakate ho"
+R filter E 11:41 | The best condition is a trending market or a trending stock. | "so best kandeeshan is agar aapake paas ek trending maarket hai ye trending stok men bhee ho sakataa hai"
+R no_trade E 10:56 | Avoid volatile or consolidating markets and event days (RBI news, state elections, the stock's results). | "aarabeeaaee ke nyooz aane vaalee hai kisee stet ilekshans hone vaale hain stok kaa rijalt aane vaalaa hai"
+R sizing E 12:24 | Opposite colours (red then green, or green then red) are favourable: a larger quantity; the same colours: a smaller one. | "red aur green ho yaa green aur red ho to main apanee kvaantitee barhataa hoon"
+R entry E 13:49 | In one example the breakout came three candles after the pattern. | "yah pahale kaindal banee usake baad teen kaindal tak brek aaut kaa vet huaa"
+R entry E 14:29 | He does not take the position around 9:30 on a gap. | "9:30 ke aasapaas men pojeeshan naheen let hoon"
+R entry E 15:10 | He waits until 12, 1, 2 or even 3:30 to see whether the candle closes favourably. | "ye dekhane ke lie kee ye kyaa kaindal phevarebal kloj ho rahee hai yaa naheen ho rahee hai"
+R entry E 24:32 | The high was crossed, but he needed a close above it. | "isakaa haay thaa haay kros huaa mujhe klojing chaahie thee 125 ke oopar"
+R entry E 18:22 | Some traders enter when the breakout candle's high is crossed. | "jab is brek aaut ke kaindal kaa haay kros ho gayaa vo tab log intar lete hain"
+R management E 25:14 | Sometimes he buys part intraday and adds the other 50% around 3:25 once the breakout holds into the close. | "teen 25 ke aasapaas to main baakee jo 50 hai vo aur ed kar doongaa"
+R stop E 18:22 | Stop at the low minus about 1% on the daily chart. | "lo maains van parasent aaeeeph yoo aar on delee chaart ham log 1% ke aasapaas kaa baphar rakhate hain"
+R stop E 19:04 | The low is the mother candle's low, for an upside breakout. | "yahaan par ye jo madar kaindal kaa lo hai aur agar brek aaut oopar kee saaid e rahaa hai"
+R target E 20:39 | Fixed targets at 2:1 and 3:1. | "inishiyalee mere taaraget phiks rahate hain main 2:1 aur 3:1 ke taaraget rakhanaa hoon"
+R management E 20:39 | After the 2:1 target the stop is trailed to cost. | "too is too van kaa taaraget acheev ho jaataa hai to main stopej jo hai vo trelar karake kost pe banaa detaa hoon"
+R exit E 20:39 | At the second target (when the move looks spent) the complete position is exited. | "main yoojualee kanpleet pojeeshan egjit kar detaa hoon"
+R sizing E 25:57 | Risk about 2% of capital a stock (Rs 2,000 of Rs 1 lakh). | "main par stok par ₹2000 kaa risk le sakataa hoon det is 2%"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), long only, held overnight (no time exit); the desk's sizing applies (not the colour-based quantity). | ""
+R entry A - | Mother day M and inside day I from completed sessions (I's high <= M's high and I's low >= M's low, not both equal). On a session 1 to 5 sessions after I, with no daily close above M's high or below M's low in between, the 15:15-15:20 candle closing above M's high (standing for the day's close) buys at the next row's open (15:20), when the trend filter passes; the earliest inside day still open counts; one signal a day. | ""
+R filter A - | Trending stock: the 15:15 close above the stock's 20-day EMA of daily closes (through the previous session) and that EMA above its value 5 sessions earlier. | ""
+R stop A - | Stop 1% below the mother day's low; the stop moves to the entry once the trade has been 2R in favour; the whole position exits at 3R (no booking at 2R). | ""
+T with_assumptions | the 5-session breakout window, the 15:15 candle's close standing for the day's close (he waits for a favourable close and adds near 3:25) and the 20-day EMA trend proxy are assumptions; the event filter (RBI news, elections, results) is not coded (the desk has no news); the breakdown (short) side he also trades is not coded (long only: a cash short cannot be held overnight)
+V trending | filter | 11:41 | 'a trending market or a trending stock' is not defined | the price above the stock's 20-day EMA of daily closes, that EMA above its value 5 sessions earlier (below a falling EMA for J02-10's shorts)
+U the breakout candle's strength ('this candle has weight', 18:17) is not coded: any close above the mother's high counts
+= J02-10 | Intraday 15-minute inside bar: the first close beyond the mother candle's high (low) traded, stop at the mother's other end, half at 2R with the stop to cost, the rest at 3R
+R timeframe E 05:40 | The pattern works intraday on 5 and 15 minutes if you can handle the volatility. | "aaeeeph yoo kain haindal dee vo litilalitee phaaiv minats 15 minats aur intraade"
+R setup E 04:08 | The first candle is the mother candle, the second the inside bar. | "pahale kaindal ko log bolate hain madar kaindal doosaree kaindal ko bolate hain inasaaid baar"
+R entry E 24:32 | A close above the mother's high is needed, not only a cross. | "isakaa haay thaa haay kros huaa mujhe klojing chaahie thee 125 ke oopar"
+R entry E 21:23 | The bearish case: the mother candle's low broken, a breakdown. | "madar kaindal kaa lobrek huaa bat abhee brek aaut naheen aayaa yahaan brekadaaun e gayaa"
+R entry E 13:21 | The down side works the same as the up side. | "do saaid pe bhee se hotaa hai do saaid pe bhee se raahat hai"
+R filter E 11:41 | The best condition is a trending market or a trending stock. | "so best kandeeshan is agar aapake paas ek trending maarket hai ye trending stok men bhee ho sakataa hai"
+R no_trade E 10:59 | In a consolidating (or volatile) market the breakout has a problem; event days (RBI news, elections, results) are avoided too. | "maarket kansolideshan phaij men hai to vahaan par ek problam hai"
+R stop E 19:04 | Stop at the mother candle's low for an upside breakout. | "yahaan par ye jo madar kaindal kaa lo hai aur agar brek aaut oopar kee saaid e rahaa hai"
+R target E 20:39 | Targets at 2:1 and 3:1, the stop to cost after 2:1. | "inishiyalee mere taaraget phiks rahate hain main 2:1 aur 3:1 ke taaraget rakhanaa hoon"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15); the desk's sizing; out at 15:10. | ""
+R entry A - | The day's first inside 15-minute candle (high <= the previous candle's high and low >= its low, not both equal; the 09:15 candle may be the mother); after it, the first 15-minute close above the mother's high buys (below its low sells) at the next candle's open, through the candle ending 14:45; one trade per stock a day. | ""
+R filter A - | Trending stock: a long only when the breakout close is above the stock's 20-day EMA of daily closes (through the previous session) and that EMA is above its value 5 sessions earlier; a short only when it is below that EMA and the EMA is below its value 5 sessions earlier; a first close beyond the mother against the trend ends the day with no trade. | ""
+R stop A - | Stop at the mother candle's other end (no buffer: the video's 1% is for the daily chart); half at 2R with the stop moved to the entry, the rest at 3R; out at 15:10. | ""
+T with_assumptions | the video gives its rules on daily charts and says the pattern also works on 5 and 15 minutes; the 15-minute choice, no stop buffer, the day's first pattern only, the half split at 2R and the 20-day EMA trend proxy are assumptions; the event filter (RBI news, elections, results) is not coded (the desk has no news)
+V trending | filter | 11:41 | 'a trending market or a trending stock' is not defined | the breakout close beyond the stock's 20-day EMA of daily closes, the EMA moving the same way over 5 sessions

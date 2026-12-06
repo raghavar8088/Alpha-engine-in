@@ -1,0 +1,36 @@
+video: zLSFY-ka-2U
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Barta (Bengali) on a volume spike strategy for intraday stocks (NIFTY 500 or F&O) on 5-minute candles. A one-line screener lists stocks whose daily volume is above the volume of one week ago (optionally price above Rs 150); then many are struck off: a stock that already made a huge move the same way the day before, volume that does not really blast, huge first candles before the entry, big gaps up or down, and a gap followed by a move against it, and indecisive or big-wick candles before the entry. Plan A ("5 + 5 candle closing"): the first 5-minute candle sets the side; if it is bullish and the second candle (sometimes the third) closes above it, buy (bearish and a close below it: sell). Plan B waits for a low-volume retracement. The stop goes a little below the first candle (or the day's low), is trailed swing to swing (profit is booked when the trailed stop is hit), and 1:2 is the minimum aim, with no early exits. Plan A is coded with A-rules for the thresholds the video leaves to the eye.
+instruments: NSE stocks (NIFTY 500, F&O)
+timeframes: 5m
+style: intraday
+= J73-02 | Volume spike stock: first 5-minute candle's colour sets the side, the second (or third) candle closing beyond it enters, no indecisive / big-wick candles, stop beyond the first candle, swing-to-swing trail, 1:2 the minimum aim
+R market E 03:33 | Use the NIFTY 500 list (or only F&O stocks). | "নিফটি 500 ইউজ করতে পারি"
+R filter E 04:02 | Today's volume must be above the previous week's average volume (the volume spike). | "প্রিভিয়াস উইকের যে এভারেজ ভলিউম তার থেকে যেন আজকের ভলিউমটা বেশি হয়"
+R no_trade E 05:19 | Skip a stock that made a huge move the same way the day before, | "হিউজ মুভমেন্ট সেম সাইডেই"
+R no_trade E 05:25 | do not trade that stock that day. | "সেই স্টকটাতে আমরা সেদিনকে ট্রেড নেব না"
+R no_trade E 07:38 | Avoid big gap ups and gap downs. | "যখনই বড় গ্যাপ আপ গ্যাপডাউন হবে সেটাকে আমরা এভয়েড করে দেব"
+R no_trade E 09:37 | A gap followed by a move the other way: drop the stock. | "তাহলে আমরা সেই স্টকটাকে বাদ দিয়ে দেব বা এভয়েড করে দেব"
+R entry E 15:08 | Plan A: entry on a 5 + 5 minute candle closing basis. | "ফাইভ প্লাস ফাইভ মিনিট ক্যান্ডেল ক্লোজিং বেসিস এন্ট্রি"
+R entry E 15:24 | When the second candle closes above the first, enter (below it for sells). | "যখন এই ফার্স্ট ক্যান্ডেলের উপরে সেকেন্ড ক্যান্ডেলটা ক্লোজ করবে তারপরে আমরা এন্ট্রি করতে পারি"
+R filter E 16:13 | If the first candle is bullish, trade that stock only on the bullish side. | "যদি ফার্স্ট ক্যান্ডেল বুলিশ হয় তাহলে আমরা অনলি বুলিশ সাইডেই যেন সেই স্টকে ট্রেড করি"
+R stop E 21:30 | Stop a little below the first candle (or the day's low). | "ফাস্ট ক্যান্ডেলের নিচে একটু বাফার রেখে স্টপ লস রাখতে পারেন"
+R management E 22:15 | Trail the stop on swing lows / swing highs. | "এসএল বেসড অন সুইং লো সুইং হাই"
+R target E 23:42 | Aim to book profit at 1:2 or higher, no early exit. | "এম টু বুক প্রফিট"
+R no_trade E 06:38 | Point 7: when there are big-wick candles, avoid the stock, | "যখন বিগ উইক ক্যান্ডেল হবে"
+R no_trade E 06:55 | indecisive candles whose wick is much bigger than the body (the first or second candle before the entry). | "বডির তুলনায় যদি উইক অনেক বড় হয়"
+R no_trade E 28:35 | Example: the first candle is indecisive (a doji type), so the stock is dropped, | "ফার্স্ট ক্যান্ডেলটা দেখুন ইনডিসেসিভ"
+R no_trade E 28:41 | because by the rules the body must be big and the wick small. | "উইকটা ছোট হতে হবে"
+R entry E 15:37 | Sometimes the entry can be on the third candle too, but the second is best. | "কখনো কখনো থার্ড ক্যান্ডেলেও এন্ট্রি করতে পারেন"
+R entry E 29:26 | Thermax: you often get the entry on the third candle; later than that it is plan B. | "বাট আপনি অনেক সময় থার্ড ক্যান্ডেলেও এন্ট্রি পেতে পারেন"
+R exit E 31:00 | Keep trailing the stop swing to swing; when it is hit, the profit is booked. | "সুইং টু সুইং স্টপ লস ট্রেল করতে থাকতে হবে"
+R target E 23:28 | The minimum target must be 1:2 risk-reward; no early exit before that. | "মিনিমাম টার্গেট মাস্ট বি"
+R management E 22:18 | Do not exit early. | "ডু নট এক্সিট আরলি"
+R filter E 27:12 | The screener is one line: daily volume greater than the volume one week ago (a second line, price above Rs 150, is optional). | "ডেইলি ভলিউম গ্রেটার দেন ওয়ান উইক এগো ভলিউম"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5). Volume spike: the volume of the 09:15 and 09:20 candles together is at least twice its mean over the previous 5 sessions. Skips: the previous session closed more than 3% beyond its open in the trade's direction; the gap is beyond 2% either way; a gap up with a red first candle or a gap down with a green one; the combined range of the candles from 09:15 to the entry candle above 1.5% of the open; any candle from 09:15 to the entry candle whose body is less than half its high-low range (indecisive / big wicks). | ""
+R entry A - | Plan A: the 09:15 candle green; a green 09:20 candle closing above the 09:15 candle's high buys at the 09:25 open; failing that (the 09:20 candle not closing above that high), a green 09:25 candle closing above it buys at the 09:30 open (the mirror sells). One trade per stock a day; plan B is not coded. | ""
+R stop A - | Stop 0.05% beyond the 09:15 candle's low (high); no fixed target: after each completed candle the stop rises to 0.05% below the session's latest confirmed swing low (a candle whose low is below the 2 lows before and the 2 after it, known 2 candles later) when that is higher (mirror with swing highs for shorts); the trailed stop or 15:10 closes the trade (the trail starts at once, so a trade may close before 1:2; the video's 1:2 minimum is an aim and is not coded as a hold rule). | ""
+T with_assumptions | the screener's daily test (27:12) is replaced by an opening-volume ratio known at 09:25 (the 09:15 + 09:20 candles at least twice their 5-session mean); the Rs 150 floor is not coded; 'huge' moves, gaps and candles are given numbers by us; 'indecisive / big wick' coded as a body under half the candle's range; the swing is a 2-and-2 pivot of the session; the book trades rarely by design (2 trades on the 30-stock check pool over about 34 sessions: the volume spike and the 1.5% range skip remove most days), which the lead accepted (6 Dec)
+V big wick | R14 | 06:55 | 'wick much bigger than the body' has no number | a body less than half the candle's high-low range, on any candle from 09:15 to the entry candle
+V swing | R19 | 31:00 | the swing is judged by eye | a candle whose low (high) is beyond the 2 before and the 2 after it, confirmed 2 candles later, within the session

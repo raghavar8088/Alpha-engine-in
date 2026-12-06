@@ -1,0 +1,54 @@
+video: sF8cKpOKvtI
+topic: india_index
+module: index-intraday
+summary: Trader For Tomorrow's five opening strategies. The earnings conference-call breakout is read out in the same words as in SevoX6RZrjY (J04-03). High-delivery opening range breakout: StockEdge's 'higher delivery quantity and percentage' scan of the previous day, the stocks up 2% or more, a break of the first 15 minutes' high or low, stop at the candle two before the breaking one, target 1.5 times the risk. NIFTY one-minute range: the first 1-minute candle's high and low on the NIFTY spot chart; trade NIFTY futures in the direction of the break, stop at the range's other end, target the range's size from the entry (1:1 by default), and a reverse trade may be taken when the stop is hit before the target. IPO listing one-minute range: a 1-minute close beyond the listing day's first 1-minute candle (no stop or target). Sectoral spread breakout: sector index over NIFTY 50 and NIFTY 500 spread charts with hand-drawn 15-minute trend lines, then stock picking in that sector with no trade plan. Only the NIFTY one-minute range is coded (NIFTY index points); the others need delivery, listing-day or sector-index data, or repeat J04-03.
+instruments: NIFTY (spot chart, futures traded); NSE stocks
+timeframes: 1m, 5m, 15m
+style: intraday
+= J04-04 | Earnings conference-call breakout (the same as J04-03): a call sentiment score beyond 0.70 either way, a 5-minute close outside the previous day's closing range, out on a close back inside
+R filter E 01:30 | Trade the stock only when its call's sentiment score is above 0.70 or below -0.70. | "ham ek stok men intraade treding tabhee karenge jab ek stok kaa senteement skor yaa to 0.70 se jyaadaa honaa chaahie"
+R entry E 02:44 | A 5-minute candle closing outside the previous day's line-chart range: buy above, sell below. | "aapako aaj ek 5 minat kaindal ke is renj ke baahar klojing dene kaa vet karanaa hai"
+R exit E 03:30 | Exit if the price closes back inside the zone. | "agar baay chaans praais is jon ke andar dobaaraa se klojing de de to aapako apanaa tred egjit kar denaa hai"
+T duplicate | the same method in the same words as J04-03 (SevoX6RZrjY), itself blocked (call sentiment data)
+D J04-03 | the same earnings conference-call breakout, read out again
+= J04-05 | High-delivery opening range breakout: a stock with high delivery and a 2% rise yesterday, a break of the first 15 minutes' high or low, stop two candles back, 1.5R
+R filter E 05:36 | The ORB's biggest challenge is picking stocks where it succeeds: on every stock it fails often. | "par is stretejee kaa sabase baraa chailenj yah hai aise stoks shortalist karanaa jahaan pe sakses ret jyaadaa ho"
+R filter E 06:17 | Before the open: StockEdge's 'higher delivery quantity and percentage' filter, the stocks with higher delivery the previous day (operators likely active). | "aise stoks ke list mil jaaegee jinamen pichhale din haayar dileevaree huee thee"
+R filter E 06:30 | Keep those whose change is 2% or more. | "jinamen chenj parasentej 2 par yaa usase jyaadaa hai"
+R setup E 06:38 | Wait for the first 15 minutes' high and low. | "pahale 15 minat ek haaee aur ek lo banane kaa vet karanaa hai"
+R entry E 06:45 | Buy when the high breaks, sell when the low breaks. | "agar haaee brek ho to aapako baay karanaa hai aur agar lo brek ho to aapako sel karanaa hai"
+R stop E 06:59 | Stop at the low of the candle two before the one that broke the high (its high for a short). | "jis kaindal ne haaee brek kiyaa hai usase pichhalee se pichhalee kaindal ke lo pe aapako stop los lagaa denaa hai"
+R target E 07:22 | Target 1.5 times the entry-to-stop distance (1:1.5). | "aapako usako 1.5 se malteeplaaee kar denaa hai taaki aap kaa risk too rivord resho 1 too 1.5 ho jaae"
+R filter E 08:24 | The weekly or monthly delivery lists may be tried with the same criteria. | "aap stokej philtars men jaake veek vaale yaa manth vaale stoks se bhee eksaperiment kar sakate hain"
+T blocked | the stock list is the previous day's higher delivery quantity and percentage (delivery data are not on the desk), and the video names that selection as what makes the ORB work; the candle size for the stop is not said
+C performance | 08:20 | net profitable when run consistently | not verified | "aap is stretejee ko kansistentalee ran karate hain aap isase net prophitebal hee honge"
+= J04-06 | NIFTY first 1-minute range breakout: the break's side, stop at the other end, target the range's size (1:1), one reverse trade after a stop (1-minute, index points)
+R setup E 09:01 | After the first minute NIFTY tends to keep going the way it starts. | "niphtee men pahale 1 minat ke baad agar praais neeche jaane lagataa hai to thoree der neeche hee jaataa rahataa hai"
+R timeframe E 09:24 | At the open, the NIFTY spot chart on the 1-minute timeframe. | "maarket khulate hee aapako niphtee spot kaa chaart khol lenaa hai jisamen aapako 1 minat taaim phrem yooj karanaa hai"
+R setup E 09:34 | Mark the high and low of the day's first 1-minute candle. | "din kee pharst 1 minat kaindal banatee hai to aapako us kaindal ke haaee pe aur lo pe ek horijontal laain"
+R entry E 09:44 | Whichever side the range breaks, take the trade on that side in NIFTY futures. | "jis bhee saaid pe brekaaaut hotaa hai aapako niphtee phyoochars men usee saaid pe tred le lenaa hai"
+R target E 09:53 | Target the first candle's high-low distance from the entry (below it on a short). | "pahalee kaindal ke haaee aur lo ke beech men distens kailakulet karanaa hai"
+R stop E 10:03 | Short: target that distance below the entry, stop above the high (long: the mirror). | "aapako apanee entree praais ke utanaa hee neeche taaraget lagaa denaa hai aur haaee ke oopar aapako stop los lagaa denaa hai"
+R market E 10:15 | The levels come from the spot chart; the futures position is managed by them. | "ye sab ham niphtee spot ke chaart men kar rahe hain"
+R target E 10:28 | 1:1 risk-reward by default; 1.25 or 1.5 may be tried. | "baay dipholt to hamane yahaan pe van too v kaa risk too rivord resho rakhaa hai"
+R entry E 10:44 | If the stop is hit before the target (price above the high on a short), a reverse trade may be taken with its own target and stop. | "vahaan pe aap rivars tred bhee le sakate hain aur usake akording apane taaraget aur apane stop los lagaa sakate hain"
+R filter E 11:15 | No additional filters are used. | "hamane is kes ke andar to koee edishanal philtar naheen lagaae hain"
+R market A - | Desk version: NIFTY index points on 1-minute rows (the video reads the spot chart and trades NIFTY futures; the desk has the index only). | ""
+R entry A - | The 09:15 1-minute candle's high and low; from 09:16 a stop-buy at the high and a stop-sell at the low, one cancelling the other (no trade when one minute trades through both), valid through the 09:29 minute (the video's 9:15-9:30 opening window). | ""
+R stop A - | Stop at the range's other end; target 1:1 from the fill (the range's size when filled at the range's end). | ""
+R entry A - | Reverse trade: when a later minute trades through the range's other end (the first trade's stop) before any minute has reached the first trade's 1:1 target, then at the close of the following minute (the desk places orders only while flat) a stop-entry the other way at that end (stop at the broken end, target the first candle's high-low distance from its own fill), valid for the next 5 minutes and only until 14:45; at most 2 trades a day, the second only after a stop; out at 15:10. | ""
+T with_assumptions | the video gives no time limit for the break or for the reverse trade (assumed); the reverse trade's stop and target are 'set accordingly' (assumed the mirror: stop at the first trade's entry end, target the first candle's range from the reverse's own fill, as for the first trade); the video takes the reverse right where the stop is hit, but the desk places orders only while flat, so the reverse is a stop-entry at the level from the second minute after the stop-out, valid 5 minutes: it fills at the level or beyond it (a wider risk), and is skipped when price does not trade at or beyond the level again in those minutes; index points stand in for NIFTY futures
+C performance | 11:23 | the derivatives team has run it for a long time with good performance | not verified | "hamaaree derivetivs teem is stretejee ko bahut taaim se ran kar rahee hai aur hamen to yah achchhee khaasee paraphormens de rahee hai"
+= J04-07 | IPO listing first 1-minute range: a 1-minute close beyond the listing day's first 1-minute candle
+R setup E 11:59 | On an IPO's listing day, a 1-minute chart and its first 1-minute candle's high and low. | "jab ek aaeepeeo kee kee listing hotee hai to vahaan pe aapako 1 minat taaim phrem kaa chaart lagaanaa hai"
+R entry E 12:20 | A 1-minute candle closing beyond that range gives the direction. | "ek 1 minat taaim phrem kee kaindal is renj ko klojing bes pe brek karen"
+R no_trade E 12:47 | Some brokers do not allow intraday trading in listing-day stocks. | "kuchh brokars aaeepeeo listing vaale din in stoks men intraade treding naheen al karate hain"
+T blocked | listing-day stocks are not in the desk's pool (it holds established stocks with weeks of history); the video gives no stop and no target, only 'a 2-10% move'
+C performance | 12:34 | a 2-10% intraday move in the close's direction, low failure rate | not verified | "par tak kee moov mil sakatee hai vo bhee intraade ke andar"
+= J04-08 | Sectoral spread breakout: sector index over NIFTY 50 and over NIFTY 500 both breaking a falling 15-minute trend line in the first one or two candles, then that sector's stocks
+R setup E 14:10 | A watch list of spread charts: each sector index divided by NIFTY 50 and by NIFTY 500. | "aapako sab sektars ke indaa isas ke spred chaart kee ek vosh list banaa lenee hai"
+R setup E 15:31 | Before the open draw a clear down-sloping trend line on each spread chart, on 15 minutes. | "har ek spred chaart ke andar ek daaun sloping trend laain banaa denee hai"
+R entry E 15:52 | When both spread charts of a sector break out within 15 to 30 minutes of the open, it is that sector's day. | "maarket khulane ke 15 se 30 minat ke andar jin sektar ke donon spred chaart ke andar brekaaaut ho jaae"
+R filter E 16:12 | The break must come in the first one or two 15-minute candles on both charts. | "ye brekaaaut hai ye 15 minat kee pahalee ek yaa pahalee do kaindal men donon chaart ke andar ho jaanaa chaahie"
+R entry E 17:07 | Then analyse the sector's stocks for an intraday buy (no entry, stop or target given). | "inake chaart ko phard enaalaaij kar sakate hain aur dekh sakate hain ki yahaan pe koee intraade baaing ban rahee hai"
+T blocked | needs sector-index bars (spread charts against NIFTY 50 and NIFTY 500) and hand-drawn trend lines; the stock trade itself has no entry, stop or target

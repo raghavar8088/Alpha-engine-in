@@ -1,0 +1,24 @@
+video: M8kRr-6Uvv8
+topic: india_stocks
+module: intraday-stocks
+summary: Scientific Investor's free-scanner intraday method (the owner's pointer, channel UC3fCwNGl9x6Y42tUYvO_-WQ): on the 1-hour chart, when the first two hourly candles (9:15-10:15 and 10:15-11:15) both close above the VWAP and both are green, the stock is a buy candidate (both below the VWAP and red: a sell candidate). After 11:15 move to 15 minutes: when price comes to the VWAP, touches it and moves away in the trend's direction, enter; a 15-minute close back across the VWAP is the stop. There is no target: exit the same day, at 15:20 (the last two candles often carry the move). It works on anything with volume (index futures, stocks).
+instruments: NSE stocks; NIFTY futures
+timeframes: 1h, 15m
+style: intraday
+= J96-01 | First two hourly candles green above the VWAP: after 11:15, buy the 15-minute VWAP touch that holds, out on a 15-minute close below the VWAP or at 15:20
+R market E 02:13 | Any chart with volume can trade it. | "jis-jis chaart men volyoom lagaa paaenge, un sab men isako tred kar paaenge"
+R setup E 04:16 | Two 1-hour candles close above the VWAP. | "veevap ke oopar 1 ghante kee do kaindal 1 ghante kee do kaindal kloj hotee hai"
+R setup E 04:40 | For the buy side both must be green. | "agar donon oopar kee kaindal ham dekh rahe to donon kee donon kanpalasaree green honee chaahie"
+R session E 06:21 | The two candles are 9:15-10:15 and 10:15-11:15. | "do kaindal yaanee ki 9:15 se leke 10:15 men pahalee kaindal banegee. 10:15 se le 11:15 men doosaree kaindal banegee"
+R entry E 08:27 | Price touched the VWAP and moved up: the entry. | "praais ne aage tach kiyaa aur oopar kee or nikal rahaa hai. to yahaan pe hamaaraa entree ban gayaa"
+R stop E 07:47 | Buying, a 15-minute close below the VWAP is the stop. | "agar aap baaing kee or jaa rahe hain to is veevap ke neeche agar koee kaindal kloj karatee hai 15 minat kee"
+R target E 10:08 | No target. | "isakaa koee taaraget hai kyaa? taaraget koee naheen"
+R exit E 09:59 | Do not carry it home: exit the same day. | "is pojeeshan ko ghar leke naheen jaanaa hai"
+R exit E 12:32 | Out at 15:20 (the last two candles often run hard: that is where the money is made). | "isalie aapako bolaa 3:20 pe aapako nikalanaa hai"
+R stop E 08:40 | Only a 15-minute closing below the VWAP counts. | "kabhee bhee aakar neeche is 15 minat kee veevap ke neeche klojing karegaa kaindal 15 minat kee klojing bol rahaa hoon"
+R market A - | Desk version: the NSE 5-minute stock pool on 15-minute candles; the two hourly candles built from the stock's rows (09:15-10:15 and 10:15-11:15) against the session VWAP at their closes. | ""
+R entry A - | 11:15 to 14:30: long candidates buy at the next open after a 15-minute candle whose low reaches the VWAP and whose close is above it; short candidates the mirror; one trade per stock a day. | ""
+R stop A - | The video's stop: out at the next open after a 15-minute close back across the VWAP. A protective stop 1% beyond the entry fill (below for longs, above for shorts) is for the desk's sizing and protection only - the video gives no price stop. No target; out at 15:20 (record clock). | ""
+T with_assumptions | the touch and the "move away" are not quantified; a 1% protective stop is added for sizing only (the video's stop is the 15-minute close across the VWAP)
+V stop | R6 | 07:47 | the video gives no price stop, only a 15-minute close across the VWAP | the close-based exit, plus a protective stop 1% beyond the entry for the desk's sizing
+U 11:12: he says a close approach to the VWAP without a touch is also an entry (not coded: 'close' is not quantified); 12:26 shows several chances a day (coded: the first touch only, one trade a day)

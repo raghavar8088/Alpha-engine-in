@@ -1,0 +1,27 @@
+video: n8e_JFSaen8
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Marathi (Jyoti Karande Ingale) on the inside candle setup for stocks and indexes, mainly on 5-minute candles. After a sharp rally (or fall) candle, smaller candles form inside its range (two, three, four or more; the big candle has no size rule); mark the big candle's high and low. When its low breaks, sell at the next candle's open (a break of the high buys), with the stop at the big candle's other end; the first target equals the stop distance, after which the stop moves to cost, and the second target is twice the stop. She claims 60-70% accuracy. Complete; at least two inside candles are needed, with no maximum (06:13).
+instruments: NSE stocks; NIFTY (options)
+timeframes: 5m, 15m
+style: intraday
+= J71-03 | Inside candles after a big candle: a break of the big candle's low (high) enters at the next open, stop at its other end, first target 1R with the stop to cost, second 2R
+R market E 00:33 | Works in both stocks and indexes. | "haa setaap stok aani indeks madhye donhee pan thikaanee vark hoto"
+R timeframe E 00:51 | She focuses on 5 minutes. | "mee parsanalee paach minitaavar"
+R setup E 02:14 | Inside this candle the next small candles form, | "yaa kedalachyaa aatamadhye nekst"
+R setup E 02:22 | two, three, four or any number. | "don pan chaalel teen pan chaalel chaar pan chaalel kitee pan chaalel"
+R setup E 06:13 | At least two (or three) inside candles are needed; no maximum. | "minimam don te teen kedal paahije"
+R setup E 03:28 | Mark the high and low of the sharp rally candle. | "jee shaarp relee vaalee jee kedal hotee tichaa aapan haay aani lo maark kelaa"
+R setup E 03:33 | There is no rule for how big it must be. | "tee kitakee mothee havee kitakee mothee nakoy"
+R entry E 04:20 | After its low breaks, enter at the next candle's open. | "tar tyaachaa lo brek jhaalyaanantar aapalyaalaa nekst kedalachyaa opaningalaa enatree ghyaayachee"
+R entry E 06:22 | A break of the high makes a long trade. | "simpal tyaanee haay brek kelaa haay brek kelyaanantar tumachaa long saaeedachaa tred bananaar"
+R stop E 04:29 | The stop can be this candle's high (for the short). | "ek tar tumhee yaa kedalachaa haay pan esal thevoo shakataa"
+R target E 04:36 | The first reward equals the stop, | "jevadhaa tumachaa esael tevadhaach tumachaa pahilaa rivord yenaar"
+R management E 04:56 | then the stop is trailed to cost, | "20 tumhaalaa stop los trel karaayachaa laaeek kost too kost karaayachaa"
+R target E 05:01 | and the second target is twice (40 for a 20 stop). | "tumach 40 asanaar aahe"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5). | ""
+R setup A - | From the 09:15 candle on: a mother candle followed by at least 2 candles whose highs and lows stay within its high and low. | ""
+R entry A - | From 09:30 to 14:45, the first later candle whose low goes below the mother's low sells at the next open (whose high goes above its high buys); a candle breaking both sides is skipped; one trade per stock a day. | ""
+R stop A - | Stop at the mother candle's other end; half at 1R with the stop then moved to the entry, the rest at 2R; out at 15:10. The desk's sizing applies. | ""
+T with_assumptions | the half-and-half split at the two targets is ours
+C accuracy | 05:08 | 60-70% | - | "yaa setaap ch kyuresee simpal 60 too 70% aahe"

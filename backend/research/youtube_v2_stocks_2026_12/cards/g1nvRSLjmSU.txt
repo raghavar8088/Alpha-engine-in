@@ -1,0 +1,26 @@
+video: g1nvRSLjmSU
+topic: india_stocks
+module: intraday-stocks
+summary: Prabhat Sir (Nifty Trading by Prabhat Sir G) picks NIFTY 50 companies that moved more than 2% the previous day (a sign that big players entered; the setup fails in midcaps, he says) and trades them the next day on 15-minute candles: wait for a doji-type candle; for a stock that rose, buy when a green 15-minute candle closes above the doji's high, with the doji's low as the stop (a red 15-minute close below it ends the trade); for a stock that fell, sell the break below the doji's low. The first target is 1:1, then the stop is trailed (half the quantity out first when trading more than one lot). The longer-timeframe open = low idea in the video is not traded here.
+instruments: NIFTY 50 stocks (stock options in the video)
+timeframes: 15m, 1d
+style: intraday
+= J84-01 | NIFTY 50 stock's previous-day 2%+ move: the next day's 15-minute doji broken with a close beyond it, out on a 15-minute close back beyond its other end, half at 1:1, the rest trailed
+R market E 14:46 | Watch the stocks that moved more than 2%: big players have likely entered. | "hamaaraa 2% se jyaadaa barhotaree byaaj huaa hai"
+R market E 23:53 | Only NIFTY 50 companies (today's lesson is NIFTY 50 only). | "sirph niphttee 50 pe hee dekhiegaa"
+R market E 23:31 | In midcaps and names far from NIFTY 50 / Sensex / Bank Nifty the setup fails: look at top companies. | "setaap vahaan pe maar khaa jaataa hai to aapako jo hai top kanpanee men dekhanaa hogaa"
+R market E 14:39 | Every company that moved more than 2% is watched. | "jitanaa bhee hamaaraa 2% se jyaadaa barhotaree byaaj huaa hai. theek hai? vah sab men ham najar rakhenge"
+R market E 19:44 | Commentary on one example (not a selection rule): the fall came with high volume. | "haaee volyoom ke saath men aaj giraa hai maarket"
+R setup E 14:15 | Watch for a doji-type candle on the 15-minute timeframe. | "matalab hamako dojee taaip kaindal pe najar rakhanaa hai 15 minat ke taaim phrem men"
+R entry E 13:33 | Buy when a green 15-minute candle closes above the doji's high. | "agar isakaa haaee tootataa hai 15 minat ke taaim phrem men isake haaee ke oopar ek green kaindal kloj hotaa hai"
+R stop E 14:02 | If a red 15-minute candle closes below the doji's low, the stop is hit. | "agar isake lo pe hamaaraa ek red kaindal maarket ne kloj kar diyaa to phir aap samajh jaaie meraa stop los ho gayaa"
+R entry E 21:16 | For a stock that fell, sell when the doji's low breaks, with the stop set. | "dojee taaip kaindal kaa lo tootegaa to yahaan pe esael lagaa karake ham is jagah pe entree karake"
+R target E 22:28 | The first target is 1:1. | "taaraget hogaa 1:1 kaa taaraget ham pahalaa nanbar rakhenge"
+R exit E 22:31 | After that the stop is trailed. | "usake baad ham stop los trel karane ke lie jaa sakate hain maarket men"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 5-minute pool (L.NIFTY50, the list of 8 Nov 2026) on 15-minute candles. Long candidates: the previous session closed at least 2% above the session before; short candidates: the mirror (at least 2% down). No volume test. | ""
+R setup A - | A doji-type candle: a 15-minute candle whose body is at most 30% of its range (the latest one before the signal, from 09:15). | ""
+R entry A - | 09:45 to 14:30: long candidates buy at the next open after a green 15-minute candle closes above the doji's high; short candidates sell after a red candle closes below the doji's low (the mirror of 13:33; 21:16 says where the low breaks); one trade per stock a day. | ""
+R stop A - | The video's stop: out at the next open after a 15-minute close below the doji's low (above its high for shorts). A protective resting stop twice as far from the signal close as the doji's end (for the desk's sizing and protection only; the video gives no price stop). Half booked at 1:1 of the video's risk (the signal close plus its distance to the doji's end), the stop then to the entry; the rest trailed one video-risk (half the protective R) behind the best price once one video-risk in favour; out at 15:10. Desk sizing. | ""
+T with_assumptions | the doji test and the trail distance are not quantified; the stop is the video's 15-minute close beyond the doji's end, with a wider protective stop for sizing only; the "high volume" remark (19:44) is commentary, not a filter
+V doji-type candle | R6 | 14:15 | not defined | body at most 30% of the range
+V stop | R8 | 14:02 | the video gives no price stop, only a 15-minute close beyond the doji's end | the close-based exit, plus a protective stop twice as far from the signal close for the desk's sizing

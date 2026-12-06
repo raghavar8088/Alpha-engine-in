@@ -1,0 +1,14 @@
+video: IHX9jjRgY2E
+topic: india_index
+module: index-intraday
+summary: The Akshay Dutta (Bengali) on an intraday strategy for the Indian market shown on NIFTY with options: no trade in the first 15 minutes; mark the first 15-minute candle's high and low, switch to 5-minute candles and trade the side the market breaks out (calls) or breaks down (puts), with a 1:2 risk-reward; no entry after 10:00 (a 10:30-10:45 breakout is skipped). The stop is only pointed at on the chart ('the SL is this'), so the method stays incomplete; the stock version with a stated stop (a retest entry) is J72-01.
+instruments: NIFTY (options)
+timeframes: 15m, 5m
+style: intraday
+= J72-04 | First 15-minute candle's range broken on 5-minute candles before 10:00 (index), 1:2
+R no_trade E 01:25 | No trade on the 9:15 candle. | "9টা 15র ক্যান্ডেলে আমরা কিন্তু ট্রেড প্লেস করবো না"
+R session E 01:57 | After 10:00 no more entries. | "পর আমরা কিন্তু আর ট্রেডে এন্ট্রি করবো"
+R timeframe E 03:52 | Mark the 15-minute range, then switch to the 5-minute timeframe for the entry. | "ফাইভ মিনিটসের টাইম ফ্রেমে সুইচ করে নেব"
+R entry E 05:57 | Trade the side to which the market breaks out or breaks down. | "মার্কেট যেদিকে ব্রেকআউট বা ব্রেকডাউন দেবে সেদিকে আমরা ট্রেড করব"
+R target E 05:33 | The target is twice the stop distance. | "দ্বিগুনে চলে যাব"
+T incomplete | the stop is only pointed at on the chart; close to J72-01 (same channel), which states its stop

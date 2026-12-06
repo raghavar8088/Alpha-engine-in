@@ -1,0 +1,24 @@
+video: 3UmJxKIgWjg
+topic: india_stocks
+module: intraday-stocks
+summary: Tamil Share (Muthukumar), 'Intraday trading tips: breakout strategy' (Tamil, 2017), read from a Whisper transcript (6 Dec, large-v3-turbo); the English auto-caption read earlier was unreadable. About half of its six and a half minutes are repetition loops (00:04-01:04, 02:02-02:32, 02:39-03:09, 03:37-04:07, 04:47-05:47, 05:57-06:27). Readable: any candle timeframe can be used (1, 3 or 5 minutes; a claimed 60-70% accuracy on 1-minute candles and 80% on 5-minute ones); a stock's first candle after the open is marked; after a candle ends upward beyond it, buy on the next candle - 'some people buy like that', and what he does himself is lost in the loop that follows; buying or selling is your choice (selling only intraday in cash, or held in futures and options); the stop-loss is compulsory at the first candle's low, since a fall below it means the market has turned; profit grows as price runs beyond the candle, and the stop is trailed with the next candles; the same method serves scalping, intraday and swing trading. His own entry trigger and the trail rule cannot be read and there is no target, so the method is incomplete.
+instruments: NSE stocks
+timeframes: 1m, 3m, 5m
+style: intraday
+= J51-01 | First candle breakout: buy above the day's first candle on the next candle, stop at the first candle's low, trail the stop with the following candles (1-, 3- or 5-minute)
+R timeframe E 01:06 | Use whichever minute candle you want; | "நீங்கள் என்த மினிட் கேண்டில் வேண்டாலம்"
+R timeframe E 03:25 | it can be used on 1-, 3- or 5-minute candles. | "இதையை வந்து நீங்கள் 1 மினிட்டுக்கும் ஊஸ் பண்ணலாம் 3 மினிட்டுக்கும் ஊஸ் பண்ணலாம் 5 மினிட்டுக்கும் ஊஸ் பண்ணலாம்"
+R setup E 01:32 | Take a stock's first candle after the morning open; | "காலைலை ஓப்பன் மண்ணம்னேன் ஒரு ச்டாக்கு ஒடு கேண்டில்"
+R setup E 01:38 | in his example it went up, came back down and closed here. | "மேல போய்டைத்திரிப்பி இங்கு வந்து முடிந்திருக்கு"
+R entry E 02:32 | Garbled: after a candle ends upward (beyond the first candle), buy on the next candle. | "இது மேல் நோக்கு முடிந்துக்கு அப்ப்பரும் அடுத்த கண்டல்ல பண்ணு வாங்கு"
+R entry E 02:39 | Some people buy like that; what he does himself is lost in the loop that follows. | "அந்தமரி ஒரு சிலர் பண்ணு வாங்கு அனா அது வந்து நா பாத்த வருகிறேன்"
+R entry E 03:09 | Buying or selling is up to you. | "அது கப்பர செல்லிங்க பண்டுரது உங்களுடைய வசதிய புருத்தது"
+R stop E 03:13 | The stop-loss is compulsory: this (first) candle's low is the stop. | "ஆனால் stop loss வந்து கம்பல் செடி இந்த கேண்டல்லோடு லோ இருக்குப்பதிங்களா இததான் stop loss வக்கினோம்"
+R stop E 03:18 | If price goes below it, the market has turned. | "இதத தாண்டு கீல பவிட்சினா மார்க்கட் திசை திரும்பிட்சின்று அர்த்தம்"
+R setup E 03:22 | The first candle: this is the breakout strategy. | "first candle சோ இதுதான் வந்து breakout strategy"
+R exit E 04:11 | As price runs beyond it, you profit; | "இதைத் தாண்டி போகப்போக உங்களுக்கு பிராபிட்டாதியும்"
+R exit E 04:13 | with the next candles the stop-loss is trailed. | "அடுத்து கேண்டில வந்து அவன்து என்ன பண்ணுவான் சடாப்பலாசா ட்ரைலிக்கு வாருமாக"
+R market E 04:21 | It can be done intraday and for scalping (and as a swing method, 04:17). | "இந்திராடையில் இதைப் பண்ணலாம் ச்கல்பிங்க் கும் இதைப் பண்ணலாம்"
+R market E 04:33 | Selling in equity is for intraday only; in futures and options a sell can be held. | "அதை இன்றாடைக்கு மட்டும் தான் செல்லிங்க் பண்ணி equity்லை hold்டு பண்ணம் முடியும்"
+T incomplete | his own entry trigger is lost: after 'some people buy like that' (02:39) the passage is a repetition loop (02:39-03:09), so whether he buys on a touch of the first candle's high, on a close above it, or on the next candle is not settled; the trail is only 'with the next candles' (no rule); no target; the sell side's details are lost in the loop at 04:47-05:47; close to AO-02 on the desk (first 5-minute candle breakout, stop at its far side), whose exit differs
+C accuracy | 01:19 | 60-70% on 1-minute candles, 80% on 5-minute ones (as said in the market) | - | "அதுலியும் ακுரசில்வல் இருக்கு 60-70% வருக்கிம்"

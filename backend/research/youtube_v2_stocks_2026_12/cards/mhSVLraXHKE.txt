@@ -1,0 +1,20 @@
+video: mhSVLraXHKE
+topic: india_stocks
+module: intraday-stocks
+summary: Versatile Ashutosh's gap up / gap down breakout strategy (2019, Hindi, 10 min). The video has no captions; the Whisper transcript of 6 Dec (large-v3-turbo, 1225 words; it replaces the small-model run in the same folder) is readable apart from loops at 00:11, 00:49-01:19, 02:10-02:40, 02:56-03:56 and 04:22-04:52. Four gap types: full gap up / down and partial gap up / down (01:40); a partial gap down opens below yesterday's close but not below yesterday's low (02:40); only the full gaps are traded (04:10-04:22): an open above the previous day's high or below its low (08:46; Divi's Lab on 17 Jan 2019: high 1526.05 the day before, open 1526.80, 06:05). Then a simple breakout: take the first 15-minute candle; a breakout upward buys, downward sells (06:14, 07:44, 09:25); January 2019 examples (Divi's Lab, Tata Steel and others); paper trade it first (09:02). No stop, target or exit can be read (the passage right after the 15-minute candle, 04:22-04:52, is a loop), so the method stays incomplete.
+instruments: NSE stocks (Divi's Lab, Tata Steel in the examples)
+timeframes: 15m
+style: intraday
+= J95-02 | Full gap day (open beyond the previous day's high / low): the first 15-minute candle's breakout - buy above, sell below (no stop, target or exit readable)
+R setup I 08:46 | A full gap: today's open above the previous day's high, or below the previous day's low. | "prives dekhen hai se bhee upar yaa prives dekhen lo se bhee neeche"
+R setup I 02:40 | Not a partial gap: a partial gap down opens below yesterday's close but not below yesterday's low (garbled English). | "paarshal gep daaun akars men do opaning praaij bilo de yastarade kloj bat not bilo dar yastarade lo"
+R no_trade E 04:10 | The partial gap up and partial gap down are not traded. | "paarshal gep aur paarshal gep daaun kee baat naheen kar rahe hain"
+R setup E 04:22 | The full gap up and full gap down are. | "phul gep aur phul gep daaun kee baat kar rahe hain"
+R setup I 06:05 | Example: Divi's Lab, 17 Jan: the previous day's high 1526.05, the open 1526.80 - a full gap up (another stock: high 838, open 839, 04:04). | "maiksimam jo haaee banaa thaa haaee banaa thaa phiteen 1526.05 aur isakaa opaning vahaa thaa"
+R timeframe E 04:22 | Take the 15-minute candle. | "karanaa kyaa bahut sinpal steteejee hai 15 mit ke kendal lenaa hai"
+R entry E 06:14 | The first candle, the 15-minute candle: a breakout downward sells, upward buys. | "pahalee kendal 15 mit kendal men agar neeche ke aur brekaaut hotaa hai"
+R entry E 07:44 | On a full gap up or down nothing else: a simple 15-minute breakout - buy or sell on whichever side it breaks. | "sinpal brek aaut stetij istemaal karanaa 15 mit kee brek aaut jidar brek aaut huaa hai udar sinpal aap jo baayaa sel kar deeje"
+R entry E 09:25 | A breakout upward: buy; downward: sell. | "jidar vo upar ke aur brekaaut hotaa to upar ke aur baay karie neeche ke aur agar brekaaut hotaa to neeche ke aur sel karie"
+T incomplete | no stop, target or exit is stated in the large-v3-turbo transcript: the passage after the 15-minute candle (04:22-04:52) is a repetition loop; the gap test, the first 15-minute candle and the breakout side are readable; not a duplicate: the desk's NJ-18 (a 0.3% gap and the first 15-minute range breakout) tests the gap differently
+U 04:35: the replaced small-model transcript (6 Dec) read "the low is the stop for a buy, the high for a sell" here; the turbo transcript loops over this passage, so it cannot be checked and is not used
+C success | 00:11 | success is certain | claimed, not verified | "aapako jo hai yahaan par sakses milanaa hee hai"

@@ -1,0 +1,7 @@
+video: ATFJwpQg1Y8
+topic: india_stocks
+module: intraday-stocks
+summary: The Simple Trade explains the CPR indicator (Tamil, June 2025): adding it on TradingView, narrow CPR (TC-BC gap under about 0.1%: a trending day likely) and wide CPR (above 1%: a sideways day), ascending and descending CPRs as up and down trends, the two-day relationships (unchanged, inside value, outside value, overlapping higher and lower values) and the virgin CPR. It reads the day's likely character but gives no entry, stop or exit, so the card has no strategy.
+instruments: NSE stocks; NIFTY
+timeframes: 1d, intraday
+style: intraday

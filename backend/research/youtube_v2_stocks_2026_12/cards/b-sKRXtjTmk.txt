@@ -1,0 +1,47 @@
+video: b-sKRXtjTmk
+topic: india_stocks
+module: intraday-stocks
+summary: An Upstox webinar with Amit Goel on VWAP for intraday trading (English). The VWAP is plotted with bands at one and two standard deviations, volume with its average, and RSI, on 1-5 minute charts (futures charts for the index, as the spot has no volume). Two set-ups: (1) trend pullback - after a strong move away from the VWAP on a volume spike, buy when price comes back close to the VWAP, exit on a candle close below the VWAP, book half at the one-standard-deviation band, move the stop to cost and exit the rest at the two-standard-deviation band (the mirror short in a down-trend, out on a close above the VWAP); (2) mean reversion ("magnet") - when price walks the two-standard-deviation band with RSI oversold (overbought) and volume fading, enter on the reversal candle back inside the band, stop beyond the pivot, the target the VWAP as it moves (all there, or half and trail the rest). His live examples are bitcoin, gold and Nasdaq charts. Both are coded on the 5-minute stock pool; the trend test, the touch, the RSI length and the target levels of the reversion trade are our assumptions.
+instruments: NSE stocks and index futures (examples on bitcoin, gold and Nasdaq charts)
+timeframes: 1m, 3m, 5m
+style: intraday
+= J28-02 | VWAP trend pullback: after a move beyond the 1 SD band on a volume spike, trade the first pull-back to the VWAP with the trend (long and short); out on a close back through the VWAP; half at 1 SD, stop to cost, rest at 2 SD (5-minute stocks)
+R timeframe E 30:23 | Small timeframes, 1 to 5 minutes (semi-scalping). | "Ideally 1 2 3 4 5 minutes it is a very very um uh you know intraday sort of a setup"
+R indicator E 31:04 | VWAP with bands at plus and minus one and two standard deviations. | "This is your + one standard deviation minus one standard deviation + 2 standard deviation"
+R setup E 31:46 | In an uptrend, look for a pullback to the VWAP to go long. | "in an uptrend, look for pullback to VWAP to go long"
+R filter E 32:31 | The first minutes are ignored; the trend is a strong price move plus a volume spike. | "Strong price move plus volume spike"
+R entry E 33:20 | Price has moved far above the VWAP on strong volume: buy when it comes close to the VWAP. | "I am interested in buying whenever it comes close to the VWAP"
+R stop E 34:08 | The stop is a candle close below the VWAP. | "you will wait for the price to close below below the VWAP and you will say SL is hit"
+R target E 34:54 | Book half at the one-standard-deviation band, then trail. | "exit at target one which is one standard deviation let's say 50% of your plots"
+R target E 34:54 | The other half exits at the two-standard-deviation band. | "target two which is two standard deviation the remaining 50% you will exit"
+R management E 38:36 | Once target one is reached, exit half and bring the stop to cost. | "Once t1 is reached exit 50%. Right bring SL to cost"
+R market E 57:05 | The index needs its futures chart, since the VWAP needs volume. | "we will have to go to uh the futures chart"
+R setup E 18:38 | Never short a stock holding above the VWAP, never buy one holding below it. | "You never short a stock holding above the VWAP"
+R entry E 59:36 | In a down-trend any pull-back is an opportunity to short. | "any pullback is an opportunity to short the market"
+R exit E 59:40 | A close above the VWAP signals that the down-trend has changed. | "any close above the VWAP would be a signal that the trend has changed"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5, real volume); session VWAP and its volume-weighted standard deviation from 09:15. Both sides (the down-trend short at 59:02-1:00:16). | ""
+R setup A - | The up-trend: from 09:30, a 5-minute candle closing above the VWAP + 1 SD band on a volume at least 1.5 times the mean volume of the 20 candles before it (down-trend: closing below the VWAP - 1 SD band on such a volume). | ""
+R entry A - | Long: after an up-trend candle, the first candle (to 14:45) whose low reaches the VWAP plus 0.1% and that closes above the VWAP: buy at the next open. A 5-minute close below the VWAP before that touch ends the trend (no buy on a later touch until a new up-trend candle). Short: the mirror, a candle whose high reaches the VWAP less 0.1% and closes below it after a down-trend candle, voided by a close above the VWAP. The earlier of the day's long and short touches trades; one trade per stock a day. | ""
+R stop A - | The stop is the video's: exit at the next open after a 5-minute close below the VWAP (short: above it). A protective stop 0.1% beyond the lower of the touch candle's low and the VWAP - 1 SD band (short: the higher of its high and the + 1 SD band) only sizes the trade. Half at the 1 SD band and the rest at the 2 SD band, both fixed at the signal candle; after the half the stop moves to the entry; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | the trend's size and volume spike, the "close to the VWAP" touch, the protective sizing stop and the band targets fixed at the signal are ours
+V comes close to the VWAP | R5 | 33:20 | "close" is not measured | the candle's low within 0.1% above the VWAP or below it, closing above it (short: its high within 0.1% below it or above, closing below)
+V price stop | R6 | 34:08 | the video gives no price stop: its stop is a candle close below the VWAP | a protective stop 0.1% beyond the touch candle and the 1 SD band, for the desk's sizing only
+= J28-03 | VWAP magnet: price walking the 2 SD band with RSI oversold (overbought), a reversal candle back inside the band, stop beyond the pivot, half at the VWAP as it moves, the rest trailed by the VWAP (5-minute stocks)
+R setup E 40:40 | The second set-up is the magnet effect, the mean reversion to the VWAP. | "now let us go to the magnet effect or the main reversion strategy"
+R setup E 43:37 | Price walks the two-standard-deviation band. | "price is walking the uh two standard deviation band"
+R filter E 47:16 | RSI is oversold at that point. | "RSI over here is over"
+R filter E 47:56 | The strong volume started decreasing and became normal. | "Volume strong volume started decreasing became normalized"
+R entry E 47:16 | Enter on a reversal that snaps back into the band. | "when you see a reversal and a clap back into the band"
+R stop E 47:16 | Stop below the pivot low; target one, then target two. | "Keep a SL below the pivot low and keep a target one here"
+R target E 48:37 | Book about half at target one; target two further, or the opposite line. | "you exit about 50%, target two could be here"
+R setup E 48:37 | The pivot should form around or outside the two-standard-deviation band. | "when the pivot happens around or outside the uh the standard two deviation band"
+R entry E 49:18 | Overbought prices snap back down, oversold prices back up: both sides. | "if it is overbought it will have a tendency to snap back"
+R target E 54:46 | The target is the VWAP as it moves (a dynamic target). | "you kept a dynamic target of VWAP"
+R target E 54:56 | There, book the whole profit, or book 50% and trail the rest for higher. | "or you book 50% of the profit and trail for higher"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); the VWAP bands as in J28-02; RSI (14). | ""
+R entry A - | Long: from 09:45 to 14:45, a green 5-minute candle closing back above the VWAP - 2 SD band after the candle before closed below it, with at least 2 of the 5 candles before it closed below that band, RSI (14) at or below 30 on one of the last 5 candles, and the candle's volume below the highest volume of those 5 candles; buy at the next open. Short: the mirror at the + 2 SD band with RSI at or above 70. One trade per stock a day. | ""
+R stop A - | Stop 0.1% beyond the extreme of the last 6 candles (the pivot). Half is booked at the next open after the first candle after the signal whose high (short: low) reaches the session VWAP at that candle (the VWAP as it moves; the desk has no moving resting order), and the stop moves to the entry; the rest exits at the next open after a later 5-minute close back below (short: above) the VWAP; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the half at the moving VWAP is booked at the next open after a candle reaches it; the trail of the rest (the VWAP itself), the stop to cost, "walking the band", the RSI length and level and the fading volume are ours
+V trail for higher | R11 | 54:56 | no trail rule is given | after the half, the rest exits at the next open after a 5-minute close back through the VWAP; the stop sits at the entry

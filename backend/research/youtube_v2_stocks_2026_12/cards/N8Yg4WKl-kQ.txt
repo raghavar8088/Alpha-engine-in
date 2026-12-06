@@ -1,0 +1,14 @@
+video: N8Yg4WKl-kQ
+topic: india_stocks
+module: intraday-stocks
+summary: Fun Techni (Adarsh) builds a Chartink scanner for Camarilla levels: today's L3 / H3 inside the previous day's (a tight-range day), then stocks whose 5-minute close crosses H4 (buy momentum) or falls below L4 (sell momentum). Most of the video types the Camarilla formulas into Chartink's custom indicators. The auto-captions are badly garbled and no stop, target or exit can be read, so the method is incomplete.
+instruments: NSE stocks
+timeframes: 5m, 1d
+style: intraday
+= J78-01 | Inside Camarilla day (today's H3 / L3 inside yesterday's), a 5-minute close through H4 (L4) starts the momentum
+R setup E 04:21 | The scan's first condition: today's level-three range inside the previous day's. | "sabase pahale ham skin banaayaa ki aaj kaa lebal stree yaa gailaree kaa leval preeviyas de ke andar honaa chaahie"
+R setup E 02:23 | Such inside levels form only when the previous day moved in a tight range. | "yah keval tab aasapaas men banate hain jab preeviyas de kal lebal saare taait renj men mument kiyaa ho"
+R indicator E 05:03 | The H3 formula: 0.275 x (previous high - previous low) + close. | "0.2 75 * yah dekho preeviyas haaee - preeviyas telar plas kloj"
+R entry E 02:59 | Buy momentum starts above H4; a close below L4 means sell momentum. | "tabhee ek baaik mumentam men staart hotaa hai yaa kabhee bhee end phor ke neeche chalaa jaae klojing de tabhee ham kyaa maanate hain ek sel saaid men mumentam aane vaalaa hai"
+R entry E 10:18 | The live scan fires as soon as price crosses H4 (garbled words). | "jaise hee aapakaa ameeno x4 ko eksapres ko kros karen"
+T incomplete | no stop, target or exit can be read (captions badly garbled; the video builds the scanner); the scan's exact 5-minute condition is garbled

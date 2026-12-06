@@ -1,0 +1,13 @@
+video: DaX2G6xDgLo
+topic: india_stocks
+module: intraday-stocks
+summary: Raju Ranjan (Definedge, 2020) explains how to trade the momentum list that Definedge posts with price levels on its Telegram channel: on a 1-minute Point & Figure chart (a 0.15% box; elsewhere the captions say 0.5%), trade a stock when it crosses its listed level with a double-top buy or a double-bottom sell and an affordable stop, then reviews sector breadth (the share of stocks of each sector in double tops). The auto-captions are badly garbled (much of the text is nonsense words), so no general rule can be quoted beyond that outline, and the stocks and levels come from Definedge's daily Telegram list: blocked. The P&F double-top buy / double-bottom sell part is already on the desk as DF-01.
+instruments: NSE stocks; NIFTY
+timeframes: 1m (Point & Figure)
+style: intraday
+= J12-02 | Definedge's Telegram momentum list and levels, 1-minute Point & Figure double-top buy / double-bottom sell through the level with an affordable stop
+R setup E 00:04 | The momentum list (with its levels) is posted on Definedge's Telegram channel. | "yah mumentam lie ham apane teleegraam chainal par post karate hain"
+R timeframe E 01:26 | 1-minute Point & Figure with a 0.15% box (State Bank of India example). | "stet baink of indiyaa kaa skor 0.15 parasentej van minat taaim par"
+R entry E 02:10 | Trade the next double-bottom sell (double-top buy) when the stop is affordable. | "nekst jo bhee dabal botam se laaegaa vid aphordebal stopalos"
+T blocked | the stocks and their levels are Definedge's daily Telegram list (not data the desk has); the captions are too garbled to state the entry, stop and exit; the P&F double-top buy / double-bottom sell part is on the desk as DF-01
+U The captions also give the box as 0.5% on 1 minute (04:57); which box is meant is unclear.

@@ -1,0 +1,32 @@
+video: odrdAyzZxAM
+topic: india_stocks
+module: intraday-stocks
+summary: marketfeed Malayalam's equity intraday OHL strategy (Malayalam, September 2024). At about 09:25-09:30, list the Nifty 50 stocks whose open equals their low (bullish) or their high (bearish) on the NSE site, and check on the chart that the open and the day's low (high) are exactly equal, dropping any stock with even a small difference. Read NIFTY and Bank Nifty's trend for the day: trade the bullish list on an up day, the bearish list on a down day, and stay out when the trend is unclear. On the 5-minute chart at 09:30, enter with the stop at the day's low (high), sizing the quantity to an affordable risk; then trail the stop up to the levels the price breaks, or exit when the day's trendline breaks. He also skips a stock whose entry is far from the stop. Coded on the Nifty 50 stocks of the 5-minute pool, NIFTY at 09:30 against its open and previous close as the day's side, half the stock's mean daily range as "far", and broken swing highs (lows) as the trailed levels.
+instruments: NSE stocks (Nifty 50: Hindustan Unilever and others)
+timeframes: 5m
+style: intraday
+= J47-01 | Nifty 50 stocks: open = low (high) exactly at 09:30 with NIFTY clearly up (down), the stop not far from the entry, buy (sell) at 09:30, stop at the day's low (high), raised to each level price breaks
+R market E 04:35 | Trade the Nifty 50 stocks, which have the most liquidity. | "നിങ്ങൾ എന്തായാലും ട്രേഡ് ചെയ്യുന്നത് നിഫ്റ്റി 50 സ്റ്റോക്സിൽ ആയിരിക്കും"
+R setup E 05:17 | Look for stocks where the open equals the high, or the open equals the low. | "ഓപ്പണും ഹൈയും സെയിം ആകും അല്ലെങ്കിൽ ഓപ്പണും ലോയും സെയിം ആകും"
+R session E 08:14 | Find them in the morning at about 09:25-09:30. | "നിങ്ങൾ ഇത് കണ്ടുപിടിക്കേണ്ടത് രാവിലെ ആ ഒരു 9:25 9:30 എന്ന് പറയുന്ന സമയത്താണ്"
+R filter E 08:41 | Read whether NIFTY and Bank Nifty, the whole market, are in an up or a down trend that day. | "ആ നിഫ്റ്റിയും ബാങ്ക് നിഫ്റ്റിയും ടോട്ടൽ മാർക്കറ്റിന്റെ ആ ഒരു ട്രെൻഡ് അപ് ട്രെൻഡ് ആണോ ഡൗൺ ട്രെൻഡ് ആണോ എന്ന് മനസ്സിലാക്കുക"
+R no_trade E 08:41 | Without a proper trend, stay out of trading that day. | "പ്രോപ്പർ ട്രെൻഡ് ഇല്ലെങ്കിൽ വളരെ സേഫ് ആയിട്ട് നിങ്ങൾക്ക് അന്നത്തെ ദിവസം ട്രേഡിൽ നിന്നും മാറി നിൽക്കാനായിട്ട് പറ്റുന്നതാണ്"
+R filter E 10:08 | A stock whose open and low differ by even small points is dropped. | "അങ്ങനെ നിങ്ങൾ കാണുകയാണെങ്കിൽ ആ ഒരു സ്റ്റോക്ക് ട്രേഡ് ചെയ്യാനായിട്ട് ഒഴിവാക്കേണ്ടതാണ്"
+R timeframe E 10:48 | The trade is taken on the 5-minute chart. | "നിങ്ങൾ ഫൈവ് മിനിറ്റ് ചാർട്ട് ആണ് എടുത്തത്"
+R stop E 16:55 | The stop goes at the day's low. | "കേസിൽ നമ്മൾ ഡേ ലോയിൽ ആയിരുന്നു ഇത്തരത്തിൽ സ്റ്റോപ്പ് ലോസ് വെക്കാനായിട്ട് പറഞ്ഞിരുന്നത്"
+R management E 15:20 | Trail the stop upward as the stock rises. | "നിങ്ങളുടെ സ്റ്റോപ്പ് ലോസ് നിങ്ങൾക്ക് ട്രയൽ ചെയ്ത് ട്രൈ ചെയ്ത് മുകളിലേക്ക് കൊണ്ടുപോകാനായിട്ട് പറ്റുന്നതാണ്"
+R exit E 16:03 | Or exit when the day's trendline breaks. | "എപ്പോഴാണോ ആ ഒരു ട്രെൻഡ് ലൈൻ ബ്രേക്ക് ചെയ്യുന്നത് ആ ഒരു സമയത്ത് നിങ്ങൾക്ക് എക്സിറ്റ് ചെയ്യാവുന്നതാണ്"
+R market E 06:56 | This scan is done on Nifty 50 stocks. | "നമ്മൾ നിഫ്റ്റി 50 സ്റ്റോക്സിൽ ആയിരിക്കണം ഈ ഒരു സ്കാൻ ചെയ്യേണ്ടത്"
+R filter E 08:32 | On NIFTY's chart, read the market's trend up to 09:30. | "ആ ഒരു 9:30 വരെയുള്ള ആ ഒരു മാർക്കറ്റിന്റെ ട്രെൻഡ് എന്താണെന്ന് മനസ്സിലാക്കാനായിട്ട് ശ്രമിക്കുക"
+R no_trade E 17:02 | When the stop is very far from the 09:30 price the loss outweighs the profit: skip that stock. | "ഇത്ര ഡിസ്റ്റൻസിലാണ് നിങ്ങളുടെ സ്റ്റോപ്പ് ലോസ് വളരെ ദൂരത്താണ്"
+R no_trade E 17:46 | If the entry and the stop are far apart, do not take the entry. | "എൻട്രിയും സ്റ്റോപ്പ് ലോസും സമയം നല്ല ദൂരം ഉണ്ടെങ്കിൽ അവിടെയും നിങ്ങൾ എൻട്രി എടുക്കാതിരിക്കുക"
+R management E 15:30 | When this level is broken, the stop can be placed at that level. | "ഈ ഒരു ലെവൽ ബ്രേക്ക് ചെയ്തത് ആ ഒരു ലെവലിൽ നിങ്ങൾക്ക് വെക്കാനായിട്ട് പറ്റുന്നതാണ്"
+R management E 15:38 | When the stock crosses this high, the stop can go here. | "ദാ ഈ ഒരു ഹൈ ക്രോസ് ചെയ്ത സമയത്ത് നിങ്ങൾക്ക് ഇതിനെ ഇവിടെ ഒരു സ്റ്റോപ്പ് ലോസ് വെക്കാവുന്നതാണ്"
+R market A - | Desk version: the Nifty 50 stocks of the NSE 5-minute pool (sj_lib.NIFTY50, the constituents of 8 Nov 2026). | ""
+R filter A - | The day's side: NIFTY's last close at 09:30 above both its 09:15 open and its previous session's close: up (open = low stocks only); below both: down (open = high stocks only); otherwise no clear trend, no trade. The stop not far: skip the stock when the 09:25 candle's close is more than half its mean daily range (high - low over close, the 10 sessions before; sj_morning rng10) away from the open. | ""
+R entry A - | The session's 09:15 open equals the lowest low of the 09:15, 09:20 and 09:25 candles (long) or their highest high (short), exactly; enter at the 09:30 open. One trade per stock a day. | ""
+R stop A - | Stop 0.05% beyond the day's low (high), which is the open; after each completed 5-minute candle that closes above the latest confirmed same-day 2-candle swing high, the stop rises to that swing high (shorts: a close below the latest swing low lowers the stop to it), never against the trade; no target; out at 15:10. The trendline exit is not coded. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions), as his quantity-from-risk advice. | ""
+T with_assumptions | the day's side read as NIFTY at 09:30 against its open and previous close (he reads the chart's trend), "far" as half the 10-session mean daily range, the broken levels as same-day 2-candle swing highs (lows) and the choice among qualifying stocks left to the desk are ours
+V proper trend | R12 | 08:32 | a clear up or down trend up to 09:30 is not measured | NIFTY at 09:30 above (below) both its open and its previous close; otherwise no trade
+V far apart | R14 | 17:46 | "far" has no number | the 09:25 candle's close more than half the stock's 10-session mean daily range from the open; the half is ours

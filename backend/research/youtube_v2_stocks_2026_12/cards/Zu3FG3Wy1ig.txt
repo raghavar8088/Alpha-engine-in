@@ -1,0 +1,27 @@
+video: Zu3FG3Wy1ig
+topic: india_stocks
+module: intraday-stocks
+summary: Amar Bhatia's "secret" 15-minute intraday strategy, pure price action with no indicator: mark the high and low of the first 15-minute candle (09:15-09:30) and take no trade before 09:30. If the next candle breaks the high, buy; if it breaks the low, sell short. The stop is the first candle's other end (its low for a buy, its high for a sell) and the target 1:1 (a second target at 1:2 is drawn on some examples). Shown on NIFTY, Bank Nifty and stocks (Adani Enterprises), said to work on indices, stocks and commodities, best in trending markets and poorly in sideways ones (no rule for telling them apart). Complete except the square-off time.
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 15m
+style: intraday
+= J10-04 | First 15-minute candle's high / low broken by the next candle, stop the first candle's other end, 1:1 (15-minute)
+R timeframe E 00:01 | 15-minute candles. | "jo mainne kaindals lagaaee hai vo 15 minat kaa taaim phrem selekt kiyaa hai"
+R market E 01:30 | Use it on NIFTY, Bank Nifty, stocks or indices (and commodities). | "aap niphtee men keejie baink niphtee men keejie stoks men keejie indekses men keejie"
+R setup E 00:46 | Mark the high and low of the first 15-minute candle. | "is kaindal men aapako karanaa kyaa hai is kaindal kaa haaee lo maark kar lenaa hai"
+R session E 04:56 | No trade until 09:30: wait for the first candle to form, then mark its high and low. | "aapako 9:30 baje tak 9:30 tak koee tred naheen lenaa hai aapako pharst kaindal banane tak kaa vet karanaa hai"
+R entry E 01:30 | If the next candle breaks the high, go long; if it breaks the low, go short. | "agar nekst kaindal is oopar vaalee laain kaa haaee brek kar rahee hai to aapako vahaan lang saaid kaa tred lenaa hai"
+R entry E 01:30 | Short when the next candle breaks the lower line. | "neeche vaalee laain kaa lo brek kar rahee hai to aapako vahaan short pojeeshan kriet karanee hai"
+R stop E 02:51 | For a long, the first candle's low is the stop. | "jo pharst kaindal hai usakaa lo aapakaa esal rahegaa stop los rahegaa"
+R stop E 03:31 | For a short, the first candle's high is the stop. | "jo pharst kaindal kaa haaee hai vo aapakaa stop los ho jaaegaa"
+R target E 05:36 | Target 1:1 below (short), the stop above at the first candle's high. | "hamaaraa taaraget yahaan par hogaa 1:1 aur esal hamaaraa oopar hogaa"
+R target E 03:31 | 1:1, sometimes 1:2 is reached too. | "1:1 yaa phir 1:2 bhee diyaa hai yahaan par 1:2 bhee milaa hai"
+R management E 06:18 | Always work with a strict stop-loss. | "aapako pyor stop los ke saath kaam karanaa hai"
+R no_trade E 00:46 | Works best in trending markets, less in sideways ones. | "trending maarket men bahut achchhaa chalatee hai stretejee saaid vej maarket men ye kaam kam karegee"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), every stock; the desk's sizing applies (the index and commodity use is not coded here). | ""
+R entry A - | When the 09:15-09:30 candle has closed: a stop-buy at its high and a stop-sell at its low, both valid only during the next 15-minute candle (09:30-09:45); the first to fill is the trade, at most one trade per stock a day. | ""
+R stop A - | Stop at the first candle's other end (its low for a buy, its high for a sell); target 1R; out at 15:10 (the video gives no square-off time). | ""
+T with_assumptions | the square-off time is not in the video (15:10 assumed); the trending / sideways judgement has no rule and is not coded; the second target (1:2) is not used
+V trending market | no_trade | 00:46 | no rule tells a trending day from a sideways one | not coded: every session is traded
+U the video applies the same rule to NIFTY and Bank Nifty (its first examples); only the stock version is coded here.
+C performance | 00:46 | works very well on NIFTY, Bank Nifty or any stock, with a stop-loss | none | "aap kisee stok men keejie bahut achchhaa kaam karatee hai"

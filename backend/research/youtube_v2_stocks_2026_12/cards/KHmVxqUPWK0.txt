@@ -1,0 +1,7 @@
+video: KHmVxqUPWK0
+topic: india_stocks
+module: intraday-stocks
+summary: A product demo of ICICI Direct's "scalping" execution algo with Saurav Sultania (May 2023): you set a quantity, slice size, an entry gap and a profit gap, and the tool buys a slice at every fall of the gap (Rs 1 on a put option in the demo) and sells a slice at every rise of the profit gap (Rs 1.5), within a chosen time window. It is an order-execution tool with no stop-loss and no signal of its own, not a trading method, so the card has no strategy.
+instruments: NIFTY options (demo); stocks and futures
+timeframes: tick
+style: intraday

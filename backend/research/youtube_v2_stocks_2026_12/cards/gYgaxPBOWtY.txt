@@ -1,0 +1,13 @@
+video: gYgaxPBOWtY
+topic: india_stocks
+module: intraday-stocks
+summary: Prabhat Sir repeats his doji setup on stocks that moved more than 2%: the first 15-minute candle must not itself be a 2%+ candle; a doji-type 15-minute candle's high break is the entry, its low the stop (a red 15-minute close), and the target is twice the stop. It is the method of J84-01 with a small filter and a 2R target.
+instruments: NSE F&O stocks
+timeframes: 15m
+style: intraday
+= J84-02 | The same 15-minute doji setup, the first candle under 2%, target 2R
+R filter E 19:44 | The first 15-minute candle must not have run more than 2%. | "pahalaa hee kaindal jo 15 minat kaa ban rahaa hai aisaa naa ho ki ekadam se 2% se oopar nikal gayaa"
+R entry E 21:12 | The entry is at the doji-type candle's high. | "ye dojee taaip kaindal aur isakaa haaee pe ham jo hai entree banaae hain"
+R target E 22:43 | The target is twice the stop. | "jitanaa hamaaraa stop los hotaa hai usakaa usakaa dabal ham"
+D J84-01 | the same doji-break method of the same channel; only the first-candle filter and the 2R target differ
+T duplicate | J84-01

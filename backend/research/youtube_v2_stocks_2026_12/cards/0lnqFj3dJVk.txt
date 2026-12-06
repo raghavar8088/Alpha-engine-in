@@ -1,0 +1,25 @@
+video: 0lnqFj3dJVk
+topic: india_stocks
+module: intraday-stocks
+summary: Trading India's intraday crossover strategy with two exponential moving averages, 9 and 55 (2019, Hindi). The video has no captions; it was re-transcribed on 6 Dec with Whisper large-v3-turbo (2647 words, mostly clean; loops at 09:57-10:39, 13:14-14:14, 15:14 and 19:05). On 10-minute candles: when the 9 EMA crosses the 55 EMA upward and the candle is above the 9 EMA, buy at the "higher high" (the break above; example entry 1322 on a 1,300-rupee stock); the cross down is the sell. The stop must sit where a touch sends the market on down, not where it touches and turns back - a stop "below this" (pointed at on the chart) was about 16-26 rupees in the example; the target is a minimum of about 6-8 rupees on a 1,330-rupee share (about 0.5%), and as price moves in favour the stop is raised above the entry; trades after a big candle are avoided. The stop is never located in words and the big candle is not quantified, so the method stays incomplete.
+instruments: NSE stocks
+timeframes: 10m
+style: intraday
+= J81-03 | EMA 9 / 55 crossover on 10 minutes: buy at the higher high after the 9 crosses above the 55 with the candle above the 9 (the cross down sells); minimum target about 0.5%, stop raised above the entry (the stop's place unreadable)
+R indicator E 02:44 | Two moving averages: first the 9 exponential. | "मुविंग एवरेंस में कुन-कुन से हैं तो हमें दो मुविंग एवरेंस की यूजिस हैं सबसे पहले फिर्ण्स 9"
+R indicator E 04:01 | The other is the 55 exponential; the 9 crosses the 55 upward or downward. | "मुविंग एवरेस और एक है 9 एक्सपोनेंसियल मुविंग एवरेस तो 55 एक्सपोनेंसियल मुविंग एवरेस को क्रोस करेगा"
+R timeframe E 08:25 | The timeframe is 10 minutes. | "time frame 10 minutes का होगा इसको ध्यान रखिएगा"
+R entry E 04:23 | When the 9 EMA crosses the 55 EMA upward and the candle too ... | "55 exponential उसको अगर cross करे upside के लिए ठीक है और candle भी जो है"
+R entry E 04:48 | ... is above the 9 EMA, enter at the higher-high position. | "वो 9 exponential के उपर ही है वहाँ पे higher high position पे हम अपने entry करेंगे"
+R entry E 04:59 | Example: the higher-high entry came at 1322. | "हमको higher high position मिला यहाँ पे ध्यान रखिएगा ठीक है अब यहाँ पे मिला 322 पे"
+R entry E 18:25 | The cross down is the sell: check it came in a downtrend. | "जब down के लिए cross down किया है तो क्या वो particular downtrend में था या नहीं था"
+R stop E 05:15 | Keep the stop where a touch by the market sends it on down, not where it touches and goes back up. | "stopless हमेशा वहां रखना चाहिए जहांसे अगर market touch करे"
+R stop E 06:31 | Even with the stop below this (pointed at on the chart), it was roughly a 16-26-rupee stop. | "अगर आपने stoplus इसके नीचे भी रखा है तो आपका stoplus कहीं देखिए आप 16, 26 रुपे का मोटा मोटी का आपका stoplus है"
+R target E 01:39 | On a 1,330-rupee share the minimum target is 7-8 rupees (not 25-50); a minimum, not a maximum. | "जैसे 1330 रुपे का है तो मेरे चाब से 7 रुपे 8 रुपे मिनिमम होता है"
+R management E 02:09 | As the market moves in favour (1320 to 1325), raise the stop above the position. | "आपनी स्टॉप्लेस को अपने पोजिशन से पहले उपर करेंगे"
+R management E 07:21 | As the candles rise above the position, bring the stop above the entry. | "जैसे जैसे हमारी पोजीशन से केंडल ऊपर होती जाएगी हम अपने कोशिश किये करेंगे पहले कि पोजीशन से हमारा स्टॉपलस जो होगा वो उसके ऊपर आ जाए"
+R management E 11:09 | Short example: entry 1303, price at 1290 - first move the stop from 1303 down to 1300-1302. | "आप सबसे पहले इस टॉपलस को 303 से खिसकाके और पीछे नीचे लाइए"
+R no_trade E 09:14 | When a big candle forms, those trades are ignored (the stop's risk grows). | "जब भी बड़ा candle draw होता है मुझसे मैं थोड़ा ignore करेंगे चीजों को"
+R setup E 15:44 | The 55 EMA acts as strong resistance and support. | "55 एक स्ट्रोंग रेजिस्टेंस और सपोर्ट क्रिएट कर रहा है"
+T incomplete | the stop's place is never said in words: only "where a touch sends the market on down" (05:15) and "below this", pointed at on the chart (06:31, about 16-26 rupees on a 1,322-rupee stock); the target is only a minimum (7-8 rupees on 1,330, about 0.5%) with the stop raised above the entry by a distance not stated; "big candle" is not quantified; the gap-up / gap-down remark (12:44) is lost in a loop
+U 09:57: "if the 55 EMA is far you can take it ... it touches the 55 and comes back" - a re-entry or distance remark that cannot be read

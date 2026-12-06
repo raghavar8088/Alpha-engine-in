@@ -1,0 +1,7 @@
+video: EZwDK2SDLYk
+topic: india_stocks
+module: intraday-stocks
+summary: An HDFC securities webinar (Hindi and English, February 2024) on five indicators - volume (big candles without volume carry little weight; selling volume above buying volume near a top), moving averages and their crossovers (the 50 / 200 golden and death crosses for long trends, the area around the faster average as an entry zone and the slower as a trailing stop), VWAP (intraday only, best on 15 or 5 minutes), and others, mostly with default settings. It describes how each indicator reads the market; no complete entry, stop and exit set is given for a tradable method, so the card has no strategy.
+instruments: NSE stocks (Tata Power and others); NIFTY and Bank Nifty
+timeframes: 1d, 15m, 5m
+style: swing

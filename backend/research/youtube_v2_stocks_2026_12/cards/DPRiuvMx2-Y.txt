@@ -1,0 +1,7 @@
+video: DPRiuvMx2-Y
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Market Telugu Tips on finding trending intraday stocks in five minutes: open a website's live top gainers / top losers lists (updated every minute), filter them, pick a trending stock and watch its 5-minute candles; he then takes discretionary entries (a buy at 10:00 after a strong green candle, a short after a rejection) with targets reached within an hour. No entry, stop or target rule is stated, so there is no strategy to code.
+instruments: NSE stocks (KPR Mill)
+timeframes: 5m
+style: intraday

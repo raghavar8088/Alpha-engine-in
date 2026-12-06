@@ -1,0 +1,12 @@
+video: HONU7mM0RGo
+topic: india_stocks
+module: intraday-stocks
+summary: Booming Bulls (Anish Singh Thakur, 2021) on the homework before the open for intraday: mark the important resistance and support zones on each stock (and on Bank Nifty), keep the stocks sitting at a crucial level, plan a long if the price respects a support zone and a sell if it closes below a zone, and watch double tops and their necklines for the next day's sells. The 2021 auto-captions are garbled; every zone and pattern is drawn by eye and no stop or target is readable as a rule. Not coded.
+instruments: NSE stocks; Bank Nifty
+timeframes: 15m
+style: intraday
+= J19-04 | Pre-open homework: stocks at a marked support (resistance) zone, long if the zone is respected, sell on a close below it, double-top necklines
+R setup E 00:47 | Mark the important resistance and support zones beforehand. | "agar hamane ek inportent r sistams maark kiyaa huaa hai saport lenth maark kiyaa huaa hai"
+R entry E 02:54 | If the market respects this line, go long. | "agar maarkit yahaan se is laain ko rephar karataa hai main is par laung jaaoongaa"
+R entry E 03:36 | Sell planning: a close below this zone. | "agar yah hamako is joon ke neeche hamako detaa hai n klojing"
+T incomplete | the support / resistance zones, double tops and necklines are drawn by eye with no rule; no stop or target is readable in the garbled captions

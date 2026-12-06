@@ -1,0 +1,76 @@
+video: 8EML7Qs7bUk
+topic: india_stocks
+module: intraday-stocks
+summary: Upsurge Club live session in which Jyoti Karande teaches the opening range breakout (ORB) on stocks. Mark the high and low of the first candle once it has closed; trade in the direction of the first candle that CLOSES beyond the range (a wick outside does not count; no retest; gaps do not matter), entering at the next candle's open; the stop goes a little beyond the opening candle's far end (her 10 points become 12-15), half is booked at 1:1, the rest trails to cost and aims for 1:2; out by the intraday close. The 5-minute range is for aggressive traders, the 15-minute range is her own balanced choice and the 30-minute range suits people who miss the first half hour. Stocks: F&O stocks for volume, or her Dhan ORB screener that adds an undisclosed volume condition; VWAP, the 20 EMA, the previous day's high and low, volume and her paid indicators are optional extras. All three timeframes are coded (J01-03 to J01-05) with the stop buffer assumed (each with a breakout-volume test from her common-mistakes list); the screener and the optional filters are not coded.
+instruments: NSE stocks (F&O stocks); also gold and other commodities
+timeframes: 5m, 15m, 30m
+style: intraday
+= J01-03 | 15-minute opening range: the first 15-minute close beyond the 09:15-09:30 high or low on volume, entry at the next open, stop a quarter beyond the range's far end, half at 1R then cost, rest 2R
+R market E 20:14 | F&O stocks, which have no volume problem, can be followed. | "jo phyoochar opshan men treding karane vaale stok hai usako bhee pholo kar sakate hain"
+R timeframe E 12:31 | She is not an aggressive trader; she likes a balanced pace (the 15-minute range). | "main koee agresiv tredar naheen hoon. main bailens karake kaam karanaa pasand karatee hoon"
+R setup E 12:58 | On 15 minutes the whole 9:15-9:30 candle must form, then its high and low are marked. | "9:15 too 9:30 tak aapako pooree kaindal kriet hone denee hai"
+R setup E 45:47 | The same method on 15 minutes: mark the first 15-minute candle's high and low and trade the side it breaks. | "aap pahale 15 minat kaindal kaa haaee lo maark karoge"
+R session E 13:16 | On 15 minutes most trades start only after 9:45 or 10. | "vo tred most oph d taaim 9:45 yaa 10 o klok ke baad hee staart hotaa hai"
+R entry E 12:21,08:14 | Both sides: a break above the range is a buy, below it a sell. | "us renj ko jab maarket ap ke saaid brek karegaa to hamaaraa baaing tred hogaa"
+R entry E 21:52 | The candle's body must be outside: its close beyond the range; a wick outside is not a breakout. | "kaindal kee bodee baahar honee chaahie. kaindal kee klojing oaarabee ke oopar honee chaahie"
+R filter E 22:04 | In the common-mistakes list: a breakout that comes without volume. | "usake baad laaik volyooms naheen volyoom ke saath brekau naheen ho rahaa hai"
+R filter E 20:01 | So that the ORB does not fail, a volume confirmation can also be taken. | "aap usamen ivan volyoom kaa bhee kanpharmeshan le sakate hain"
+R entry E 17:50 | No retest is waited for. | "reeitesting vagairah yahaan pe ham koee point naheen rakhate oaarabee men"
+R entry E 30:35 | A gap up or gap down does not matter. | "naheen gaip ap gaip daaun isamen maar maitar hee naheen karataa"
+R entry E 32:04 | The trade is taken at the next candle's open. | "nekst kaindal ke opaning men mujhe turant tred plaan karanaa hai"
+R stop E 33:35 | Not at the drawn ORB line, where many put it. | "oaarabee kaa jo laain dro kiyaa isee laain kaa hamaaraa esael rakhate hain"
+R stop E 33:42 | The stop goes a little beyond the opening candle's low: if that is 10 points away, keep 12, 13 or 15. | "oaarabee kaindal kaa lo 10 point hai. to aap 13 yaa 12 point yaa 15 point kaa esael rakho"
+R stop E 40:00 | Never exactly at the candle's low; a little below it. | "kaindal kaa lo kabhee esael naheen aaegaa. usase thoraa saa neeche"
+R target E 34:04 | The target is one to two of the stop. | "taaraget kyaa plaan karoge jitanaa aapakaa stop los hai usakaa van end too"
+R management E 36:45 | First 1:1, then trail for 1:2. | "pahale 1 1 pholo karanaa hai. end den usake baad trel karake 1 2 karanaa hai"
+R management E 37:11 | Half the quantity is booked at 1:1. | "mainne 100 stok lie to main 50 kloj karoongee, 50 buk karoongee"
+R management E 37:51,38:04 | The other half's stop trails to cost (cost to cost). | "us 50% ko bhee aap kyaa karo? jeero pe trel karo"
+R no_trade E 45:26 | A break near 2:50 at the end of the intraday time is not traded. | "olamost 3 soree 250 ko ek kaindal brek karee to hamaaraa koee bhee tred naheen hogaa"
+R filter E 08:26,08:36 | VWAP or EMA can filter the trades, but without any indicator it also works. | "bat aapane naheen koee indiketar isake saath kanbaain kiyaa tabhee bhee chalegaa"
+R filter E 18:34 | Optionally the break with a cross above the 20 EMA. | "aap usako 20 eeemae ke saath yooj kar sakate hain"
+R filter E 19:25 | Optionally keep the previous day's high and low in mind (liquidity sweeps there). | "isalie aap usamen ivan preeviyas de kaa haaee end lo bhee yaad rakh sakate ho"
+R filter E 49:22 | Her Dhan ORB screener adds a volume condition: stocks with good volume today that work by the range. | "isamen volyoom bhee aid kiyaa matalab yah setaap aapako daayarektalee aisaa stok"
+R sizing E 24:02 | Risk 0.5 percent of capital per trade. | "us kaipital ke oopar mujhe risk kitanee lenee hai? 0.50 kee lenee hai"
+R market A - | Desk version: the NSE stock pool (NSE15), every stock (the pool's liquid, mostly F&O names stand for her F&O list); her screener's own (undisclosed) volume condition, VWAP, the 20 EMA, the previous day's levels and her indicators are not used. | ""
+R entry A - | Range = the 09:15-09:30 candle's high and low. From the 09:30 candle on, the first 15-minute candle (starting by 14:30) that closes above the high (buy) or below the low (sell) with the volume test below passing; entry at the next row's open (the next candle's open); one trade per stock a day. | ""
+R filter A - | Volume: the breakout 15-minute candle's volume must be above the mean volume of the session's earlier 15-minute candles (09:15 up to the candle before it, past candles only); a close beyond the range without it is skipped and the next close beyond is looked at. | ""
+R stop A - | Stop beyond the range's far end by a quarter of the distance from the breakout close to it: longs at low - 0.25 x (close - low), shorts at high + 0.25 x (high - close) (her 10 points become 12.5). | ""
+R target A - | Half at 1R with the stop then moved to the entry, the rest at 2R; out at 15:10. | ""
+R sizing A - | The desk's sizing applies (0.25% of equity at risk per trade). | ""
+T with_assumptions | the stop buffer is coded as a quarter of the distance to the range's far end (her example: 10 points become 12-15); the stop's anchor is read as the opening (ORB) candle, one of two readings (see U); the breakout-volume test is an A-rule (no threshold is given); the last entry candle is assumed; the optional filters and her screener's own volume condition are not coded
+V little below | stop | 33:42 | 10 points become 12, 13 or 15 | a quarter of the distance more
+V volume | filter | 22:04 | a breakout without volume is a mistake, but no threshold or average is given | the breakout candle's volume above the mean of the session's earlier 15-minute candles
+U Which candle the stop sits beyond is not settled: the opening (ORB) candle's low (33:42, and its high for a short at 46:30), or the candle before the entry, the breakout candle (33:04 the previous candle's low, 40:00 a little below the candle's low, 51:33 below the low of the candle where you take the trade). Coded: the opening candle (the lead's choice).
+C accuracy | 11:36 | about 60% accuracy on 5 minutes | not stated | "ye 5 minats men aapako ekyooresee rahegee jisako ham ivan 60% bhee bol sakate hain"
+C accuracy | 46:11 | any setup works 50% of the time and stays profitable with the risk-reward | not stated | "50 meraa khud kaa maananaa kyaa 50% bhee vark hotaa hai"
+= J01-04 | 5-minute opening range: the first 5-minute close beyond the 09:15-09:20 high or low on volume, entry at the next open, stop a quarter beyond the range's far end, half at 1R then cost, rest 2R
+R timeframe E 14:37 | The 5-minute range is best for aggressive traders. | "5 minats aap agresiv hai to aapake lie 5 minats sabase jyaadaa best hai"
+R setup E 12:09 | On 5 minutes the first candle, 9:15 to 9:20, must close; then its range is marked. | "9:15 too 9:20 kee jo pharst kaindal hotee hai usako kloj hone denaa"
+R entry E 12:21 | A break above the range is a buy, below it a sell. | "us renj ko jab maarket ap ke saaid brek karegaa to hamaaraa baaing tred hogaa"
+R entry E 21:52 | The candle must close beyond the range, not only its wick. | "kaindal kee bodee baahar honee chaahie. kaindal kee klojing oaarabee ke oopar honee chaahie"
+R filter E 22:04 | In the common-mistakes list for the ORB: a breakout that comes without volume. | "usake baad laaik volyooms naheen volyoom ke saath brekau naheen ho rahaa hai"
+R entry E 30:32 | After the break she waits only for that one candle, not two. | "kaindal brek hone ke baad do kaindal kaa naheen bas ek kaindal kaa vet karanaa hai"
+R entry E 32:04 | The trade is taken at the next candle's open. | "nekst kaindal ke opaning men mujhe turant tred plaan karanaa hai"
+R stop E 33:42 | The stop goes a little beyond the opening candle's low: if that is 10 points away, keep 12, 13 or 15. | "oaarabee kaindal kaa lo 10 point hai. to aap 13 yaa 12 point yaa 15 point kaa esael rakho"
+R management E 36:45 | First 1:1, then trail for 1:2. | "pahale 1 1 pholo karanaa hai. end den usake baad trel karake 1 2 karanaa hai"
+R management E 37:51,38:04 | Half booked at 1:1, the other half's stop trails to cost. | "us 50% ko bhee aap kyaa karo? jeero pe trel karo"
+R market A - | Desk version: the NSE stock pool (NSE5), every stock; no screener or optional filter. | ""
+R entry A - | Range = the 09:15-09:20 candle's high and low. From the 09:20 candle on, the first 5-minute candle (starting by 14:40) that closes above the high (buy) or below the low (sell) with its volume above the mean volume of the session's earlier 5-minute candles (past candles only; a close beyond without it is skipped and the next one looked at); entry at the next row's open; one trade per stock a day. | ""
+R stop A - | Stop beyond the range's far end by a quarter of the distance from the breakout close to it (as J01-03). | ""
+R target A - | Half at 1R with the stop then moved to the entry, the rest at 2R; out at 15:10. | ""
+T with_assumptions | the stop buffer, the last entry candle and the breakout-volume test (no threshold is given) are assumed (as J01-03); the 5-minute variant she recommends for aggressive traders
+V volume | filter | 22:04 | a breakout without volume is a mistake, but no threshold or average is given | the breakout candle's volume above the mean of the session's earlier 5-minute candles
+= J01-05 | 30-minute opening range: the first 30-minute close beyond the 09:15-09:45 high or low on volume, entry at the next open, stop a quarter beyond the range's far end, half at 1R then cost, rest 2R
+R timeframe E 13:40 | The 30-minute range: the market opens at 9:15 and you sit calmly until 9:45. | "maarket opan hotaa hai 9:15 ko end 9:45 tak aap pooraa shaant se baith rahe ho"
+R timeframe E 15:53 | For people who miss the first half hour, 30 minutes is best. | "us parsan ke lie 30 minat sabase jyaadaa best hai"
+R entry E 21:52 | The candle must close beyond the range, not only its wick. | "kaindal kee bodee baahar honee chaahie. kaindal kee klojing oaarabee ke oopar honee chaahie"
+R entry E 32:04 | The trade is taken at the next candle's open. | "nekst kaindal ke opaning men mujhe turant tred plaan karanaa hai"
+R filter E 22:04 | In the common-mistakes list for the ORB: a breakout that comes without volume. | "usake baad laaik volyooms naheen volyoom ke saath brekau naheen ho rahaa hai"
+R stop E 33:42 | The stop goes a little beyond the opening candle's low: if that is 10 points away, keep 12, 13 or 15. | "oaarabee kaindal kaa lo 10 point hai. to aap 13 yaa 12 point yaa 15 point kaa esael rakho"
+R management E 36:45 | First 1:1, then trail for 1:2. | "pahale 1 1 pholo karanaa hai. end den usake baad trel karake 1 2 karanaa hai"
+R market A - | Desk version: the NSE stock pool (NSE15), every stock; 30-minute candles on the NSE grid (09:15, 09:45 ...); no screener or optional filter. | ""
+R entry A - | Range = the 09:15-09:45 candle's high and low. From the 09:45 candle on, the first 30-minute candle (starting by 14:15) that closes above the high (buy) or below the low (sell) with its volume above the mean volume of the session's earlier 30-minute candles (past candles only; a close beyond without it is skipped and the next one looked at); entry at the next row's open; one trade per stock a day. The breakout is read on 30-minute candles like the range (her 5- and 15-minute logic; she does not say it for 30). | ""
+R stop A - | Stop beyond the range's far end by a quarter of the distance from the breakout close to it (as J01-03). | ""
+R target A - | Half at 1R with the stop then moved to the entry, the rest at 2R; out at 15:10. | ""
+T with_assumptions | she mentions the 30-minute range as an option she does not use much herself; the breakout candle's timeframe, the stop buffer, the last entry candle and the breakout-volume test (no threshold is given) are assumed
+V volume | filter | 22:04 | a breakout without volume is a mistake, but no threshold or average is given | the breakout candle's volume above the mean of the session's earlier 30-minute candles

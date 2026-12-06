@@ -1,0 +1,42 @@
+video: -xytbXPKjBM
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan's 'Top Gainers to 15 Min ORB' (Hindi). At 9:30 list the top gainers of your universe (NSE's site, Dhan or a ScanX screener; her example is NIFTY Next 50, all securities are fine) and keep those up 0.8% to 3% (above 3% the momentum may be exhausted). No position is taken in the first 30 minutes (from 9:45 on); the first 15-minute candle is skipped and gives the levels: its high is resistance, its low support. When the high breaks (a candle above it), buy; stop at the 15-minute support, or at the candle's open when it is a bullish candle, to limit the risk; first target twice the risk (profit booked), second three times. A gap-up opening besides the gain adds confirmation (preferred). Index traders apply the same breakout to NIFTY / Bank Nifty when the index is up on the day and opened with a gap up; her worked example is NIFTY. Coded for stocks and for the index.
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 15m
+style: intraday
+= J03-02 | 9:30 gainers up 0.8-3%: the first 15-minute candle's high broken, stop at its open (green) or low, half at 2R, the rest at 3R (long)
+R filter E 03:31 | At 9:30 look at the day's top gainers. | "9:15 AM pe maarket khulee to 9:30 AM pe aapane kyaa dekhanaa hai? aapane dekhanaa hai top genars kaun se bane"
+R filter E 05:37 | Keep the stocks up 0.8% to 3% at 9:30 (skip those above 3%). | "vo stoks jinamen abhee tak 0.80% se 3% tak ke gen hain"
+R market E 04:13 | Any universe: all securities can be scanned (her example is NIFTY Next 50). | "agar aap chaahate hain aap saare stoks dekhen to aap ol sikyoriteej men jaa sakate hain"
+R session E 03:12,03:45 | For any setup: take no position right after the open; skip the first 30 minutes. | "yaanee ki pharst 30 minats ko aapane skip kar denaa hai"
+R setup E 08:25 | The first 15-minute candle is skipped; it shows where support and resistance form. | "ye hamen ye bataaegee ki saport kahaan ban rahaa hai, pharst 15 minats men, rejistens kahaan ban rahaa hai"
+R entry E 10:34 | The break of the first 15-minute high is the trigger: buy when a candle forms above it. | "jab bhee koee kaindal isake oopar banegee, aapane usako aise baay karanaa hai"
+R stop E 10:34 | Stop at the support of the first 15 minutes. | "aapane lagaanaa hai jo saport hamane aaidentiphaaee kiyaa hai pharst 15 minats kaa"
+R stop E 10:34 | As the first candle is bullish, the stop goes at its open, to limit the risk. | "to us kes men jo opaning oph d kaindal stik hogee, vahaan pe ham apanaa stop los ples karenge"
+R target E 11:15 | First target twice the risk (30 points of risk, 60 of target). | "agar meraa risk 30 points kaa hai, to agen jo meraa taaraget hogaa pharst, vo kyaa ho jaaegaa? 60 points kaa ho jaaegaa"
+R exit E 11:15 | Profit is booked at the first target. | "jab vo 60 points acheev ho jaaenge, is sistam ke antargat aapane yahaan pe prophit buk karanaa hai"
+R target E 11:15 | Second target three times the risk (90 points). | "aur jo doosaraa taaraget hogaa, vo meraa 90 points kaa ho jaaegaa"
+R filter E 11:15 | Trade only stocks or indices that are up on the day till 9:30. | "aapane sirph un stoks yaa indeks ko tred karanaa hai jo aaj gens ke saath tred kar"
+R filter E 12:52 | A gap-up opening besides the gain re-confirms the trend; such stocks are preferred. | "genars ke saath-saath agar aap yah dekhen ki us partikular indeks yaa stok men gaip ap opaning huee hai"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), long only; the desk's sizing; out at 15:10. | ""
+R filter A - | The 09:30 price (the close of the 09:15 15-minute candle) 0.8% to 3% above the previous close (the gap-up preference is not coded). | ""
+R entry A - | The first 30 minutes are skipped: when the 09:30 15-minute candle closes (09:45), a stop-buy Rs 0.05 above the 09:15 15-minute candle's high, valid through the candle ending 14:45 (a high already broken fills at the 09:45 open); one trade per stock a day. | ""
+R stop A - | Stop at that candle's open when it is green, else at its low; half at 2R, the rest at 3R, the stop left where it is (the video does not move it); out at 15:10. | ""
+T with_assumptions | the order's end (14:45), the entry buffer, the half split and the green-candle rule for the stop at the open are assumptions; the gap-up preference is not coded; the order starts at 09:45 (the video's 'skip the first 30 minutes')
+V entry | R5 | 10:34 | 'a candle forms above it' could mean a close above the high or a break of it; she calls the high's break the trigger point | a stop-buy at the break
+U the caption says to wait from 9:15 'till 10:45' (03:39); 'skip the first 30 minutes' after the 9:15 open means 9:45 (the caption slips the same way at 02:57, '10:00 or 10:15' for the open); the 9:30 screen (06:06) is when the list is made, not a buy before 9:45
+= J03-03 | NIFTY / Bank Nifty: up on the day after a gap-up open, the first 15-minute high broken, stop at its open (green) or low, half at 2R, the rest at 3R (index points)
+R session E 03:12,03:45 | For any setup: take no position right after the open; skip the first 30 minutes. | "yaanee ki pharst 30 minats ko aapane skip kar denaa hai"
+R market E 06:59 | Index traders (NIFTY, Bank Nifty) check whether the index is gaining that day. | "mujhe sirph ye dekhanaa hogaa ki us din niphtee gens ke saath tred kar rahaa hai yaa naheen"
+R filter E 07:45 | For the index: whether NIFTY trades on positive ground and whether it opened with a gap up; both go in the framework. | "ham dekhenge ki niphtee is treding on a pojitiv graaund aur not aur vedar it ij a gaip ap opaning aur not"
+R entry E 10:34 | Her example: NIFTY's buy signal above 23,630, the first 15-minute high. | "to is kes men meraa baay signal kahaan hai? 23,630 ke oopar"
+R stop E 10:34 | As the first candle is bullish, the stop goes at its open. | "to us kes men jo opaning oph d kaindal stik hogee, vahaan pe ham apanaa stop los ples karenge"
+R target E 11:15 | First target twice the risk, profit booked there; the second three times (90 points on 30). | "jab vo 60 points acheev ho jaaenge, is sistam ke antargat aapane yahaan pe prophit buk karanaa hai"
+R market A - | Desk version: NIFTY and Bank Nifty index points on 15-minute candles from 09:15 (no volume used), long only; out at 15:10. | ""
+R filter A - | The index opened above the previous close (a gap up) and the 09:15 15-minute candle closed above the previous close. | ""
+R entry A - | The first 30 minutes are skipped: when the 09:30 15-minute candle closes (09:45), a stop-buy 0.05 points above the 09:15 15-minute candle's high, valid through the candle ending 14:45 (a high already broken fills at the 09:45 open); one trade a day. | ""
+R stop A - | Stop at that candle's open when it is green, else at its low; half at 2R, the rest at 3R, the stop left where it is; out at 15:10. | ""
+T with_assumptions | the order's end (14:45), the entry buffer, the half split and the green-candle rule for the stop at the open are assumptions; the order starts at 09:45 (the video's 'skip the first 30 minutes'); the instrument actually traded on the index (futures or options) is not said
+U the caption says to wait from 9:15 'till 10:45' (03:39); 'skip the first 30 minutes' after the 9:15 open means 9:45 (the caption slips the same way at 02:57, '10:00 or 10:15' for the open); the 9:30 screen (06:06) is when the list is made, not a buy before 9:45
+U a gap-up with a hammer as the first 15-minute candle is her confirmation and highest-probability case (09:32, 10:14, 13:35); it is treated as a preference and not required: every gap-up day up at 09:30 trades

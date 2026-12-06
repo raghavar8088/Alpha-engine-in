@@ -1,0 +1,32 @@
+video: UOszMkOBgXA
+topic: india_stocks
+module: intraday-stocks
+summary: PaisaToBanega, 'Intraday trading strategy - 2nd candle 30 minutes ORB' (Hindi, 2019): a viewer's (Punit's) backtested method presented by the channel, read from a Whisper transcript (6 Dec, large-v3-turbo; the small-model transcript read earlier was mostly repetition loops). On the 30-minute chart, focus on the second candle (9:45-10:15): around 10:15 place orders at its high and at its low, since which way it breaks is not known; buy when the high breaks, sell when the low breaks, with no counter trade, and run it the whole day until 3:15. The per-trade maximum loss is defined as Rs 500; the results are on Rs 10,000 per stock with no margin used, from a one-year backtest (to 25 January 2019) on NIFTY stocks, the best being Maruti, Sun Pharma, Dr Reddy's, Reliance and TCS (success rates of 56.42%, about 59% and 51% are quoted; claims). He stresses a predefined risk with the quantity worked out from it. Coded with the Rs 500 cap read as a 5% stop (Rs 500 of Rs 10,000 invested without margin); the stop's price level is not named.
+instruments: NIFTY 50 stocks (Maruti, Sun Pharma, Dr Reddy's, Reliance, TCS)
+timeframes: 30m
+style: intraday
+= J57-02 | Second 30-minute candle (9:45-10:15): stop-buy at its high and stop-sell at its low (one cancels the other), a 5% stop (Rs 500 on Rs 10,000), held to the close (NIFTY 50 stocks)
+R setup E 01:24 | Focus on the second candle, | "to ham sekand kendal par phokas karenge"
+R timeframe E 01:40 | on the 30-minute timeframe. | "taaim phrem ham 30 mints kaa rakhenge"
+R market E 01:58 | It was backtested on NIFTY stocks, | "to unhonne ye back testing kiyaa nifty ke stocks men"
+R market E 02:02 | for one year (to 25 January 2019). | "aur one year tak kaa back testing kiyaa"
+R session E 02:18 | Trading time comes around 10:15: | "to of course 10-15 cash paas hamaare time aaegaa trading kaa"
+R entry E 02:21 | place orders at the high and at the low and sit, | "to hamako high pe aur low pe kahake quarter daal ke ber jaanaa"
+R entry E 02:25 | because which side the breakout comes is not known. | "because we don't know ki breakout kon se side hogaa"
+R entry E 02:30 | Buy when the high breaks, | "buy come karenge ham jab high break hogaa to"
+R entry E 02:34 | sell when the low breaks. | "sell come karenge jab low break hogaa to"
+R entry E 01:54 | No counter trade is executed in it. | "simple autumn lab isamen counter trading kaa execution naheen kiyaa gayaa hai"
+R exit E 02:36 | Run it the whole day, until 3:15. | "aur poore din isako chalaaenge until ki 3.15 tak theek hai"
+R stop E 02:47 | The per-trade maximum loss is defined: Rs 500. | "ki per trade maximum loss yahaan par define huaa hai 500 rupis"
+R stop E 03:31 | By this analysis his loss is defined: not more than Rs 500. | "to is enalas ke hisaab se meraa los diphaain hai ki main 500 se jyaadaa"
+R sizing E 04:01 | The quantity is worked out the same way (from that risk). | "ham kontitee usee tarah se divaaid karate hain"
+R sizing E 05:19 | The results are on just Rs 10,000 (per stock), | "10,000 rupeej pe hai sirph"
+R sizing E 08:01 | with no margin used at all. | "ki yahaan par maarjin kaa bilkul yooj naheen huaa hai"
+R stop I 08:13 | So Rs 500 of loss on Rs 10,000 invested is a 5% move against the entry (the per-trade risk is kept defined). | "aur ham par tred jo risake vah diphaaid karakar rakhate hain"
+R market A - | Desk version: the NIFTY 50 stocks of the pool ('NIFTY stocks'), 30-minute candles on the NSE grid (09:15, 09:45, ...). | ""
+R entry A - | After the 09:45-10:15 candle closes: a stop-buy at its high and a stop-sell at its low (a touch fills; one cancels the other), valid until the 15:05 candle (he runs the orders the whole day); one trade per stock a day. | ""
+R stop A - | Stop 5% from the fill (his Rs 500 maximum loss on Rs 10,000 invested without margin); no target; out at 15:10 (the desk's square-off, before his 3:15). The desk's sizing applies (0.25% of equity at risk). | ""
+T with_assumptions | the stop's price level is not named: his Rs 500 maximum loss per trade is read as 5% of a Rs 10,000 position (no margin used); 'NIFTY stocks' coded as the NIFTY 50 constituents; the orders' life (to 15:05) and the 15:10 exit instead of his 3:15 are the desk's
+V maximum loss Rs 500 | R12 | 02:47 | a rupee cap, not a price level | 5% from the fill (Rs 500 of the Rs 10,000 he invests per stock without margin, 05:19, 08:01)
+U If instead the quantity were sized so that the candle's far side risks Rs 500 (04:01: 'we divide the quantity that way'), the stop would be the second candle's other end; that reading needs margin on most days, which he says was not used (08:01), so the 5% reading is coded.
+C success rate | 05:43 | 56.42% on Maruti; about 59% with Rs 24,000 profit on Rs 10,000 on Sun Pharma (06:53); 51% on Dr Reddy's | a one-year backtest to 25 January 2019 | "to 56.42 dikhaae dekhaae"

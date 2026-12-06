@@ -1,0 +1,7 @@
+video: wkkv2edBc60
+topic: india_stocks
+module: intraday-stocks
+summary: Prateek Singh (LearnApp) explains indicators to a beginner in three steps: the two kinds (overlays such as moving averages, oscillators such as RSI between 30 and 70), the timeframe (start with weekly or daily charts; short timeframes give many false Supertrend flips), and leading versus lagging indicators (Parabolic SAR versus a 20 / 52 moving-average pair), with the warning that indicators do not predict prices. It teaches no trade: no entry, stop or exit is stated, so the card has no strategy (this is the owner's pointer for choosing indicators and timeframes).
+instruments: NSE stocks (weekly and daily charts)
+timeframes: 1w, 1d
+style: swing

@@ -1,0 +1,10 @@
+video: BQAam7KjOQQ
+topic: india_stocks
+module: intraday-stocks
+summary: MarketGurukul (2016) on using the ATR as a filter against sideways markets: when the ATR is rising the market trends and indicator signals work; when it is falling the market is flat and signals whipsaw. For NIFTY intraday he suggests reading it on 15 minutes (4 hours for positional trades); it does not work on every pair. A filter with no entry, stop or exit of its own, so there is no strategy to code.
+instruments: forex; NIFTY
+timeframes: 15m, 4h
+style: intraday
+= J65-03 | ATR filter: trade indicator signals only while the ATR is rising
+R filter E 13:31 | When the ATR is rising the market gives a good swing (trend); when falling it is flat. | "jab bhee eteeaar oopar kee taraph rahataa hai maarket men ek achchhaa khaasaa sving milataa hai"
+T concept | a filter with no entry, stop or exit of its own

@@ -1,0 +1,14 @@
+video: oh-DCU34GXQ
+topic: india_stocks
+module: intraday-stocks
+summary: Prateek Singh (LearnApp) combines the open = high / open = low candle with stock-futures open interest from Moneycontrol's screener: a falling price with rising open interest (supply) and a first 15-minute candle with open = high suggests the stock keeps falling; a rising price with rising open interest and open = low suggests it keeps rising. He says twice that this is not a system: no stop or exit is given (a failed example is shown), and the open-interest screen needs stock-futures OI the desk does not have, so it is not coded.
+instruments: NSE stock futures (Glenmark, Manappuram, NMDC)
+timeframes: 15m
+style: intraday
+= J30-01 | First 15-minute candle open = high (low) with futures open interest rising as price falls (rises), from Moneycontrol's OI screener
+R setup E 00:02 | Price action: open equal to low or open equal to high. | "when open is equal to low or open is equal to height"
+R filter E 02:13 | Price up with open interest up means demand (price down with OI up means supply). | "when price increases Plus open interest increases"
+R market E 04:16 | Moneycontrol's screener: increase in open interest with a decrease (increase) in price, all futures. | "increase in open interest and decrease in price I'll select all Futures"
+R timeframe E 05:01 | The first candle is read on the 15-minute chart. | "we'll be opening and using the 15 minute chart"
+R no_trade E 03:34 | He says it is not a system to take trades from. | "remember this is not a system don't start taking trades"
+T blocked | needs the stock futures' open interest during the day (not on the desk); no stop or exit is given and he calls it "not a system"

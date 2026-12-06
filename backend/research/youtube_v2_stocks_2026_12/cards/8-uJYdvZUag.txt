@@ -1,0 +1,33 @@
+video: 8-uJYdvZUag
+topic: india_stocks
+module: intraday-stocks
+summary: PaisaToBanega, 'Genuine intraday trading strategy - 12 PM 15 minutes candle' (Hindi, 2018), read from a Whisper transcript (6 Dec, large-v3-turbo; repetition loops at 00:47-01:17, 05:09-05:39, 08:32-09:02, 11:30-12:00 and from 12:51). A 'mid-market' strategy for the hours after the opening-range setups: take the 15-minute candle of 12 PM; buy if price crosses its high and sell if it crosses its low; in his example (high 1876, low 1870) the buy order sits at 1877 with its stop at 1869 and the sell order at 1869 with its stop at 1877 (a 0.25 or 0.50 rupee difference also works). Both orders stay in the terminal: if the buy triggers and is then stopped, the sell entry fills at that level too, so one of the two trades catches the move and covers the first loss (counter trades). Any stock can be used, but not sideways ones; mid-market volume is lower; he claims an 80-85% success ratio. No target or exit time is said (intraday), and other stop sizes (1%, 0.75%, 2%) are left to another video. Coded on the 12:00-12:15 candle with 0.05% buffers, the counter trade after a stop, out at 15:10.
+instruments: NSE stocks (Reliance, Sun Pharma)
+timeframes: 15m
+style: intraday
+= J57-04 | The 12 PM 15-minute candle: stop-buy just above its high, stop-sell just below its low, each stopped at the other's level; after a stop the other side's order is taken (the counter trade); held to the close
+R setup E 00:09 | The mid-market strategy, used at 12 o'clock. | "jo jisako main bolataa hoon meed maarket stejee to vo 12 bajae aap yooj kar sakate ho"
+R timeframe E 01:17 | Trades are taken after 12 o'clock, on the 15-minute candle. | "athaa ham baaraa baje ke baad tred lenge aur phiphteen min kee kaindal usake phokas karenge"
+R entry E 02:34 | If the market goes above this candle's high, go to the buying side; | "agar is kendal ke haaee se ab jaataa hai maarket to main baaing ke saait jaaongaa"
+R entry E 02:34 | if below its low, to the selling side. | "is kendal se lo men maarket jaataa hai to main seling ke saait jaaongaa"
+R entry E 05:48 | Buy if price crosses the high of the 12 PM 15-minute candle, | "so for example 12 p.m 15 minutes candle right by if it crosses high of 15 minutes candle of 12 p.m"
+R entry E 06:09 | sell if it crosses its low. | "right and sell if it crosses low of 15 minutes candle of 12 p.m. okay"
+R entry E 07:00 | His example (high 1876, low 1870): buy at 1877 with the stop at 1869; | "aur baaee lenaa hai 1877 par aur usakaa esal rakh denaa hai aapako 1869 par"
+R stop E 07:30 | sell at 1869 with the stop at 1877. | "1869 par aap loge aur usakaa esal rakhoge rakhoge 1877"
+R entry E 07:13 | The difference beyond the level can also be 0.25 | "yahaan par ek pharak kar sakate ho aapar 25 yaa aisaa kuchh kar sakate ho"
+R entry E 07:28 | or 0.50. | "yahaan par bhee point phitee bhee rakh sakate ho theek hai"
+R management E 07:51 | Entries are placed on both sides, at the high and the low; | "yahaan par mainne isakaa haaee lo lekar isakaa haaee lo lekar donon saait kee entrik rakh dee"
+R management E 08:10 | when the first trade's stop is hit, | "SL tak aur meraa SL heet ho jaaegaa"
+R management E 08:17 | the other side's entry fills there too: | "main yahaan pe bhee entry mujhe mil jaaegee"
+R management E 11:09 | two counter trades in the terminal, one on the buying side and one on the selling side, | "counter trades right one on the buying side and one on the selling side just to make sure that we"
+R management E 11:14 | so that no trade is missed and the day does not end in a loss. | "are not missing out on a particular trade and we are not going to end up in loss so at least one"
+R market E 03:15 | Any stock can be taken, | "koee aur lete hain koee saabhee stok le sakate hain"
+R no_trade E 09:49 | but do not enter sideways stocks. | "sirph dhyaan yah rakhanaa hai ki saair ve stok men naheen gusanaa hai"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15); the sideways-stock skip is not coded (no rule is given). | ""
+R entry A - | After the 12:00-12:15 candle closes: a stop-buy 0.05% above its high and a stop-sell 0.05% below its low (for the first trade one cancels the other), valid until 14:45. | ""
+R stop A - | Each trade's stop is the other order's level (the long's at the sell level, the short's at the buy level); no target; out at 15:10 (the video gives no exit; intraday). The counter trade: when the first trade's stop is touched (read on the 5-minute rows, with the half spread as the desk's fills do), the other side's stop-entry at that same level is placed on the next row (so it works from the second row after the stop), stop at the far level, until 14:45; at most two trades per stock a day. The desk's sizing applies. | ""
+T with_assumptions | no target or exit time is said (held to the 15:10 square-off); the buffer is his 1 rupee on a stock near 1876, coded as 0.05%; the counter trade's order goes live up to ten minutes after the stop (5-minute rows), not at the same instant; the trending / not-sideways stock choice is not coded; his other stop sizes (1%, 0.75%, 2%, 10:31) are not coded
+V difference | R7 | 07:00 | a rupee buffer (1 in the example; 0.25 or 0.50 also offered) | 0.05% of price beyond the high and the low
+C success ratio | 09:49 | more than 80-85% | - | "to aapako 80-85% se jyaadaa isamen sesyaashyo milegaa"
+U Other stop methods (1%, 0.75%, 2% levels) are referred to another of his videos (10:31); not coded.
+U Mid-market volume is lower, so be careful (12:21).

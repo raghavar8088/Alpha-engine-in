@@ -1,0 +1,7 @@
+video: ckYdsybF-xA
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Market Telugu Tips: how to select stocks for intraday trading (the owner's pointer, 4 minutes). The only caption track is an English auto-caption of Telugu speech with 17 words: unreadable, so no rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

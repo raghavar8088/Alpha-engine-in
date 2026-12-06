@@ -1,0 +1,14 @@
+video: gRmmijvsH0o
+topic: india_index
+module: index-intraday
+summary: Alice Blue Telugu (Rupesh) on a momentum filter for NIFTY intraday: the DMI's +DI / -DI crossovers whipsaw, so he uses the ADX line with one level, 25 (below it no momentum, above it momentum in either direction), together with a default EMA on the closes and a price-action breakout. Trade when a support (resistance) that held several times breaks, the ADX rises above 25 and the candle stays away from the EMA. Only chart examples follow; no stop-loss, target or exit is given and the support / resistance levels are drawn by eye, so the method is incomplete.
+instruments: NIFTY
+timeframes: 5m
+style: intraday
+= J59-02 | ADX above 25 with a breakout of a level tested several times, the candle clear of the EMA
+R indicator E 02:32 | The ADX level used is 25. | "ఈ లెవెల్స్ లో మనకు కావాల్సిన లెవెల్ ఏంటిదంటే 25 లెవెల్"
+R filter E 02:42 | From 0 to 25 there is no momentum; above 25 momentum starts. | "జీరో టు 25 మూమెంట్ ఉండదు 25 దాటితే మూమెంట్ స్టార్ట్ అయితది"
+R indicator E 03:12 | A default EMA on the closes as confirmation. | "డిఫాల్ట్ ఈఎంఏ లైన్ వచ్చింది విత్ క్లోజ్ వచ్చింది"
+R entry E 03:54 | The candle must not touch the EMA, it must be away from it. | "క్యాండిల్ ఈఎంఏ ని టచ్ కాకుండా ఉంటే ఈఎంఏ కి దూరంగా ఉండాలి"
+R entry E 06:47 | Plan the trade when the earlier resistance breaks out. | "ఇది వరకు ఉన్న రెసిస్టెన్స్ బ్రేక్ అవుట్ అవ్వాలి అని చూసుకొని ట్రేడ్ ప్లాన్ చేస్తున్నాం"
+T incomplete | no stop-loss, target or exit; the support / resistance levels (touched 'five, six, seven times') are drawn by eye; the EMA length is only 'default'

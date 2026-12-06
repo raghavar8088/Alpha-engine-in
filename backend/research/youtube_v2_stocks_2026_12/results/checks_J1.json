@@ -1,0 +1,635 @@
+{
+ "built": "2026-12-06T07:37:49Z",
+ "pool": 30,
+ "days": 40,
+ "results": {
+  "J01-01": {
+   "signals": 254,
+   "trades": 31,
+   "reasons": {
+    "time": 30,
+    "stop": 1
+   },
+   "stocks_with_trades": 19,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 5.9
+  },
+  "J01-02": {
+   "signals": 852,
+   "trades": 708,
+   "reasons": {
+    "be_stop": 199,
+    "exit_signal": 297,
+    "target": 177,
+    "trail_stop": 17,
+    "stop": 18
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 1,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 10.4
+  },
+  "J01-03": {
+   "signals": 873,
+   "trades": 873,
+   "reasons": {
+    "time": 808,
+    "stop": 51,
+    "target": 11,
+    "be_stop": 3
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 7.6
+  },
+  "J01-04": {
+   "signals": 1077,
+   "trades": 1077,
+   "reasons": {
+    "time": 897,
+    "stop": 135,
+    "be_stop": 13,
+    "target": 32
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 14.8
+  },
+  "J01-05": {
+   "signals": 670,
+   "trades": 670,
+   "reasons": {
+    "time": 651,
+    "stop": 15,
+    "target": 2,
+    "be_stop": 2
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 8.4
+  },
+  "J01-06": {
+   "signals": 1499,
+   "trades": 797,
+   "reasons": {
+    "stop": 389,
+    "target": 94,
+    "be_stop": 166,
+    "time": 148
+   },
+   "stocks_with_trades": 24,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 8.0
+  },
+  "J02-01": {
+   "signals": 498,
+   "trades": 243,
+   "reasons": {
+    "stop": 69,
+    "time": 148,
+    "target": 26
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 19.0
+  },
+  "J02-09": {
+   "signals": 9,
+   "trades": 8,
+   "reasons": {
+    "stop": 2,
+    "time": 6
+   },
+   "stocks_with_trades": 7,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 3.3
+  },
+  "J02-10": {
+   "signals": 175,
+   "trades": 175,
+   "reasons": {
+    "stop": 45,
+    "time": 123,
+    "target": 7
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 6.4
+  },
+  "J03-01": {
+   "signals": 19,
+   "trades": 14,
+   "reasons": {
+    "time": 13,
+    "stop": 1
+   },
+   "stocks_with_trades": 9,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 2.0
+  },
+  "J03-02": {
+   "signals": 219,
+   "trades": 148,
+   "reasons": {
+    "time": 108,
+    "target": 5,
+    "stop": 35
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 5.5
+  },
+  "J03-03": {
+   "signals": 30,
+   "trades": 20,
+   "reasons": {
+    "stop": 6,
+    "time": 13,
+    "target": 1
+   },
+   "stocks_with_trades": 2,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 6,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "J04-06": {
+   "signals": 58,
+   "trades": 50,
+   "reasons": {
+    "stop": 26,
+    "target": 20,
+    "time": 4
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "J05-01": {
+   "signals": 235,
+   "trades": 159,
+   "reasons": {
+    "stop": 73,
+    "time": 80,
+    "target": 6
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 1.7
+  },
+  "J06-05": {
+   "signals": 76,
+   "trades": 76,
+   "reasons": {
+    "time": 22,
+    "target": 13,
+    "stop": 41
+   },
+   "stocks_with_trades": 24,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 0.9
+  },
+  "J07-01": {
+   "signals": 228,
+   "trades": 228,
+   "reasons": {
+    "time": 167,
+    "stop": 47,
+    "target": 14
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 7.5
+  },
+  "J07-02": {
+   "signals": 43,
+   "trades": 43,
+   "reasons": {
+    "time": 41,
+    "stop": 2
+   },
+   "stocks_with_trades": 20,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 1.0
+  },
+  "J07-03": {
+   "signals": 934,
+   "trades": 431,
+   "reasons": {
+    "stop": 231,
+    "target": 81,
+    "time": 119
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 13.8
+  },
+  "J07-04": {
+   "signals": 12,
+   "trades": 12,
+   "reasons": {
+    "time": 11,
+    "stop": 1
+   },
+   "stocks_with_trades": 7,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 4.5
+  },
+  "J08-01": {
+   "signals": 430,
+   "trades": 158,
+   "reasons": {
+    "time": 130,
+    "stop": 28
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 1.4
+  },
+  "J08-02": {
+   "signals": 1007,
+   "trades": 334,
+   "reasons": {
+    "time": 77,
+    "stop": 178,
+    "target": 79
+   },
+   "stocks_with_trades": 7,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 5.6
+  },
+  "J08-03": {
+   "signals": 112,
+   "trades": 50,
+   "reasons": {
+    "time": 37,
+    "stop": 13
+   },
+   "stocks_with_trades": 22,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 17.7
+  },
+  "J08-04": {
+   "signals": 112,
+   "trades": 50,
+   "reasons": {
+    "time": 32,
+    "stop": 13,
+    "target": 2,
+    "be_stop": 3
+   },
+   "stocks_with_trades": 22,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 0.7
+  },
+  "J08-05": {
+   "signals": 26,
+   "trades": 26,
+   "reasons": {
+    "stop": 7,
+    "exit_signal": 18,
+    "time": 1
+   },
+   "stocks_with_trades": 2,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 6,
+   "fill_problems": 0,
+   "seconds": 0.3
+  },
+  "J09-01": {
+   "signals": 428,
+   "trades": 255,
+   "reasons": {
+    "stop": 137,
+    "target": 89,
+    "time": 29
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 4.2
+  },
+  "J09-02": {
+   "signals": 30,
+   "trades": 21,
+   "reasons": {
+    "target": 6,
+    "time": 10,
+    "stop": 5
+   },
+   "stocks_with_trades": 8,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 2.2
+  },
+  "J09-04": {
+   "signals": 770,
+   "trades": 705,
+   "reasons": {
+    "exit_signal": 277,
+    "time": 151,
+    "stop": 277
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 3.1
+  },
+  "J10-03": {
+   "signals": 3946,
+   "trades": 1750,
+   "reasons": {
+    "stop": 1016,
+    "target": 734
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 3.1
+  },
+  "J10-04": {
+   "signals": 2396,
+   "trades": 655,
+   "reasons": {
+    "target": 216,
+    "time": 249,
+    "stop": 190
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 4.8
+  },
+  "J10-05": {
+   "signals": 6180,
+   "trades": 713,
+   "reasons": {
+    "time": 117,
+    "stop": 314,
+    "target": 282
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 6.4
+  },
+  "J10-06": {
+   "signals": 13497,
+   "trades": 6177,
+   "reasons": {
+    "target": 3063,
+    "stop": 3106,
+    "time": 8
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 3.0
+  },
+  "J11-05": {
+   "signals": 1641,
+   "trades": 116,
+   "reasons": {
+    "stop": 64,
+    "target": 28,
+    "time": 24
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 9.7
+  },
+  "J11-06": {
+   "signals": 567,
+   "trades": 121,
+   "reasons": {
+    "stop": 65,
+    "target": 34,
+    "time": 22
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 5.6
+  },
+  "J11-07": {
+   "signals": 316,
+   "trades": 276,
+   "reasons": {
+    "stop": 180,
+    "target": 93,
+    "time": 3
+   },
+   "stocks_with_trades": 28,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 2.1
+  },
+  "J12-03": {
+   "signals": 303,
+   "trades": 275,
+   "reasons": {
+    "time": 182,
+    "exit_signal": 89,
+    "stop": 4
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 27.1
+  },
+  "J16-04": {
+   "signals": 219,
+   "trades": 219,
+   "reasons": {
+    "stop": 112,
+    "trail_stop": 68,
+    "target": 18,
+    "time": 21
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 1.7
+  },
+  "J20-01": {
+   "signals": 708,
+   "trades": 497,
+   "reasons": {
+    "stop": 332,
+    "target": 165
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 2,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 1.6
+  },
+  "J22-01": {
+   "signals": 2608,
+   "trades": 650,
+   "reasons": {
+    "stop": 335,
+    "target": 297,
+    "time": 18
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 3.2
+  },
+  "J25-01": {
+   "signals": 61,
+   "trades": 24,
+   "reasons": {
+    "stop": 19,
+    "target": 2,
+    "time": 3
+   },
+   "stocks_with_trades": 15,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 2.7
+  },
+  "J04-14": {
+   "signals": 1000,
+   "trades": 1000,
+   "reasons": {
+    "time": 737,
+    "target": 150,
+    "stop": 113
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 5.8
+  },
+  "J04-15": {
+   "signals": 221,
+   "trades": 221,
+   "reasons": {
+    "time": 117,
+    "stop": 104
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 3.7
+  },
+  "J04-16": {
+   "signals": 1000,
+   "trades": 1000,
+   "reasons": {
+    "time": 887,
+    "stop": 113
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 4.4
+  }
+ },
+ "problems": {}
+}

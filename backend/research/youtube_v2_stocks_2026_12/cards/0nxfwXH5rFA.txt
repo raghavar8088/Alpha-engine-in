@@ -1,0 +1,24 @@
+video: 0nxfwXH5rFA
+topic: india_stocks
+module: intraday-stocks
+summary: Streak's "How to Backtest" episode 7 (Hindi): the previous day high breakout, a bullish signal when any candle of today breaks the previous day's high, traded on 15-minute candles. The episode builds and backtests it on Streak with these settings: Buy; five stocks (Siemens, Tata Power, RVNL, ITC and one the captions garble); candlestick chart; product CNC (cash and carry, delivery); 15-minute timeframe; quantity 1, maximum allocation Rs 50,000, capital-based position sizing; entry: close price crosses above Previous N (field high, offset 1, candle 1 day), i.e. the previous day's high; exit: stop-loss 4% and target profit 8%; backtest 15 Sep to 13 Dec 2024. Every rule is a stated platform setting.
+instruments: NSE stocks (delivery)
+timeframes: 15m
+style: swing
+= J11-06 | Streak previous day high breakout (CNC): a 15-minute close crossing above the previous day's high, stop 4%, target 8%, held until one is hit
+R setup E 00:04 | When any candle of today breaks the previous day's high, it is a bullish signal. | "yadi aaj ke din kaa koee bhee kaindal apane preeviyas de kee kaindal kaa jo haaee hai usako brek karataa hai"
+R timeframe E 00:47 | Positions are taken on a 15-minute breakout of the previous day's high. | "jab kabhee bhee 15 minat ke taaim phrem pe preeviyas de haaee kaa brekaaaut aaegaa"
+R entry E 00:47 | In the example the next day's first candle breaks the previous day's high and a long is taken. | "isane pharst kaindal men hee apane preeviyas de haaee kaa yahaan par brekaaaut de diyaa"
+R market E 01:28 | The backtested strategy is a Buy strategy. | "ham log yahaan pe baay silekted rahane denge"
+R market E 02:54 | Product CNC: cash and carry, delivery. | "seeenasee yaanee ki kaish end kairee aur dileevaree phormet"
+R timeframe E 02:54 | The timeframe is changed from one hour to 15 minutes. | "ise apadet kar doongaa 15 minat men"
+R sizing E 03:38 | Quantity 1; maximum allocation Rs 50,000; capital-based position sizing. | "pojeeshan saaij taaiping pe klik karoongaa end yahaan pe selekt kar doongaa kaipital besd"
+R entry E 04:20 | Entry condition: Close price crosses above Previous N. | "ham yahaan pe sarch karenge kroses abab to yah mainne kroses abab selekt kar liyaa"
+R entry E 04:20 | Previous N's field is changed from close to high (offset 1). | "jahaan pe ye kloj silekted hai yahaan pe ham selekt kar denge haaee"
+R entry E 05:00 | Its candle is set to 1 day, so the previous day's high is used. | "ise selekt kar denge van de to isase hamaaraa preeviyas de kaa jo haaee rahegaa"
+R stop E 05:00 | Exit: stop-loss 4% and target profit 8%. | "apanaa stop los set karoongaa 4 par kaa end taaraget prophit set karoongaa 8 par kaa"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), every stock (the video backtests five), long only, delivery: positions are held overnight until the stop or the target (no time exit); the desk's sizing applies (not the Rs 50,000 capital-based allocation). | ""
+R entry A - | Buy at the next row's open when a 15-minute close is above the previous session's high and the previous 15-minute close is at or below it (the day's first candle needs only to close above it); no signal on the 15:15 candle (its fill would fall on the next day); while flat, every new cross is a new entry (no daily cap). | ""
+R stop A - | Stop 4% below the fill and target 8% above the fill; one position at a time per stock. | ""
+T ready | every rule is a Streak setting shown in the video; the desk's pool and sizing replace the five demo stocks and the Rs 50,000 allocation
+C performance | 06:17 | Siemens +15%, Tata Power -4% | backtest 15 Sep to 13 Dec 2024 | "seemens men aapako yahaan pe 15 par kaa prophit hotaa"

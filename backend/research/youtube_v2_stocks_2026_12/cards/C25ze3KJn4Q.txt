@@ -1,0 +1,30 @@
+video: C25ze3KJn4Q
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Marathi (Jyoti Karande Ingale) teaches a 9 + 20 EMA stock intraday setup that mostly works from about 9:45-10:00. From the F&O stocks, take the day's top gainers (2-3% up) for buys and top losers for sells, skipping the first and second names and taking the third and fourth - though she then says the first and second may be followed too, and her second example trades the No. 1 loser. Do not chase: after the run, wait for a pullback (retest) to the 9 EMA; a hammer or bullish marubozu there (a shooting star or bearish marubozu for sells) is entered at the next candle's open. The stop is the 20 EMA, the target twice the stop; book 50% there, move the stop to cost and trail the rest until a candle closes beyond the 20 EMA (by 3:15). 5- or 15-minute candles. Complete; the candle shapes and the 'retest' are judged by eye.
+instruments: NSE F&O stocks
+timeframes: 5m, 15m
+style: intraday
+= J71-01 | Gainers (losers) ranked 1st-4th: a pullback to the EMA 9 with a hammer / bullish marubozu (shooting star / bearish marubozu), enter next open, stop at the EMA 20, half at 2R, rest out on a close beyond the EMA 20
+R indicator E 01:47 | One EMA with length nine, | "ekaa indiketar ch seting hee tumhaalaa inaput lenth naaee thevaayachee"
+R indicator E 01:59 | the other with length 20. | "ekaa mam chee lenth tumhaalaa 20 karaayachee"
+R timeframe E 07:02 | 5- or 15-minute candles. | "yaa setaap saathee tumhee paach minit 15 minitachaa taaeem phrem pholo karoo shakataa"
+R session E 00:31 | The setup mostly works from about 9:45 or after 10:00. | "haa setaap most oph d taaeem haa paavane dahaa kinvaa dahaa chyaa nantar vark hoto"
+R filter E 03:25 | Look at stocks up 2-3% (down 2-3% for sells). | "don teen%ent ap jaanaare stok malaa baghaayache"
+R filter E 04:09 | Leave the first and second names; take the third and fourth. | "pharst aani sekand nanbarachaa stok sodoon dyaayache thard aani phorth nanbar vaale stok ghyaayache"
+R setup E 02:33 | After the fall the stock pulled back and retested the 9 EMA. | "hyaa stokane ithe pulabek ghetalaa aani naaee eksaponeshiyal muving avarejalaa ritest kelan"
+R entry E 02:41 | For a sell, a bearish marubozu or a shooting star there is best. | "tithe jar tumhee seling saaeed tred ghet asel tar berish maaroobojoo kinvaa shooting staar kedal milatee tar ati uttam"
+R entry E 05:16 | After the hammer forms, the trade is planned at the next candle's open. | "hemar kedal banalyaanantar nekst kedalachyaa opaningalaa tumhee tred plaan kelaa"
+R stop E 02:46 | The stop is the 20 EMA (above, for a sell). | "stop los haa tumachaa jo tumachaa varatee 20 eeemae aahe haa tumachaa esael yenaar aahe"
+R target E 05:21 | The target is twice the stop. | "jitakaa esael aalaa tyaachyaa dabal tumhaalaa taarget plaan karaayach"
+R management E 09:28 | Close 50% there and trail 50%. | "mee pojhishan 50% kloj karoo shakate 50% trel karoo shakate"
+R exit E 05:42 | Trail until a candle closes below the 20 EMA (above it for sells), up to 3:15. | "joparyant 20 chyaa khaalee klojing hot naahee toparyant tumhee hee pojhishan it savvaateen paryant trel karoo shakataa"
+R filter E 06:30 | The first and second names may be followed too; no problem. | "kinvaa te pan pholo karoo shakataa kaaheech problem naaheeye"
+R entry E 08:34 | Her second worked trade is LTIM, the No. 1 loser. | "pharst nanbarachaa stok aahe to aapan jar gheoon baghitalaa"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5) on 5-minute candles; EMA 9 and EMA 20 of the closes, continuous across sessions. Watchlist from the sj_morning snapshot at 09:45: the gainers of at least 2% ranked 1st to 4th by change are long-only; the losers of at most -2% ranked 1st to 4th are short-only; the ranking runs over the desk's pool, not her F&O watchlist. | ""
+R entry A - | From the 09:45 candle to 14:45: long when a candle's low touches or crosses the EMA 9 while its close stays above the EMA 20 and it is a hammer (lower wick at least twice the body, upper wick at most the body) or a bullish marubozu (green, body at least 80% of the range): buy at the next open; mirror for shorts with a shooting star or bearish marubozu. One trade per stock a day. | ""
+R stop A - | Stop at the EMA 20 of the signal candle (the trade is skipped if the EMA 20 is not beyond the entry side); half at 2R with the stop then moved to the entry; the rest exits at the next open after a close below (above, for shorts) the EMA 20; out at 15:10. | ""
+T with_assumptions | the ranking time (09:45; her garbled 'saadeoo laa' is probably 9:30), the candle-shape proportions and the 'retest' test (a touch of the EMA 9) are ours; ranks 1-4 taken (her 06:30 allowance and her No. 1 loser example) rather than her first rule's 3rd-4th; the ranking universe is the desk's pool, not her F&O list; 5 minutes chosen of his 5 or 15
+V retest of the 9 EMA | R7 | 02:33 | how close counts is not said | the candle's low (high) reaches the EMA 9
+V first and second names | R16 | 06:30 | at 04:09 she says to skip them, at 06:30 that they may be followed too, and her second example trades the top loser | ranks 1-4 taken
+V saadeoo laa | R6 | 04:09 | the time she reads the gainers / losers list is garbled ('saadeoo laa', most likely 'saade nau laa', 9:30); her entries start about 9:45 (00:31) | the sj_morning snapshot at 09:45 (chg0945), read from the 09:45 candle on

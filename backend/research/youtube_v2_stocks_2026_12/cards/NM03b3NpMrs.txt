@@ -1,0 +1,19 @@
+video: NM03b3NpMrs
+topic: india_stocks
+module: intraday-stocks
+summary: A live-session explanation by Trading Cafe India of two trades. The first is a NIFTY option buy on a 5-minute pullback after a gap-up and a zig-zag opening, with the stop at a premium zone; he says it is not his A+ setup and it lost (a discretionary trade, no method). The second is his stock selection process: in the first half hour his order-flow tool (TradeStrom) shows the stocks with aggressive buying; skip one that has already run about 4%; wait for a pullback and a 5-minute close at a fresh high through the earlier resistance; risk to the pullback's low, then trail the stop under the higher lows; traded through a stock call option. The stock list comes from the channel's own order-flow tool, whose data the desk does not have, and the pullback and the resistance are read by eye, so nothing is coded.
+instruments: NSE F&O stocks (stock call options); NIFTY options
+timeframes: 5m
+style: intraday
+= J06-02 | Order-flow stocks after a pullback: a 5-minute close at a fresh high through resistance, risk to the pullback low, trail the higher lows (stock list from the channel's order-flow tool)
+R filter E 10:38 | In the first half hour he looks at which stocks show activity in his tool. | "sabase pahale jo pahalaa aadhaa ghantaa hai usamen main dekhane kee koshish kar rahaa thaa yahaan pe ektivitee kyaa ho rahee hai"
+R filter E 11:18 | Other stocks keep showing aggression in the tool, so there is no need to chase one. | "kyonki peechhe men aur bhee stoks hai jisamen agresivanes dikh rahee"
+R no_trade E 11:18 | Skip a stock that has already run: this one had already moved 4% early in the morning. | "4% kee baree moov is stok men olaredee lag chukee hai"
+R setup E 11:58 | A fresh high shows strength, best when it breaks the earlier sellers' resistance. | "kabhee bhee jab maarket ek phresh haaee banaataa hai to vahaan pe strenth hai"
+R entry E 11:58 | Enter on a candle that closes there (closing basis), after a small pullback. | "jab aapako aaraam se klojing ke bes pe hee kaindal aap dekho"
+R stop E 11:58,12:39 | The risk is the pullback's low. | "pulabak kaa lo hai mere lie risk"
+R exit E 12:39 | As fresh highs come, trail the stop up to the higher lows. | "jo lo rahate hain haayar los usako aap trel karake paas leke aa sakate ho"
+R market E 12:39 | Traded with two lots of a stock call option. | "sem cheej mainne ki do lot ke saath kaam kiyaa thaa"
+T blocked | the stock list comes from the channel's own order-flow tool (aggressive buying and selling), whose data the desk does not have and whose rules are not disclosed; the pullback, the resistance and the trailing lows are read by eye, with no candle counts or levels stated
+C performance | 12:39 | a profit of Rs 9,300 on the stock option trade | one trade, not verified | "9300 kaa prophit hai"
+U the NIFTY option trade in the first half (a pullback entry with the stop at a premium zone near 114) is a discretionary trade he calls not his A+ setup; no rule is stated for it

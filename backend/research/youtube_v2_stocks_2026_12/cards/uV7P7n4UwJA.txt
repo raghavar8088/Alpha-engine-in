@@ -1,0 +1,15 @@
+video: uV7P7n4UwJA
+topic: india_index
+module: index-intraday
+summary: Sahi's 30-minute opening-range scalp on 5-minute NIFTY / Sensex charts: mark the first 30 minutes' high and low, wait for a strong breakout candle (big body, small wicks), then a pullback and a confirmation candle, entering above the pullback candle's close with the stop just below the previous candle, about 1:1 or more; enter before 11:30 and tighten the stop around 2:30-3:00. This is the Dhan "first 30 minutes range: break, pullback, confirmation" method already on the desk (DH-04).
+instruments: NIFTY / Sensex options
+timeframes: 5m
+style: intraday
+= J90-03 | First 30 minutes' range: strong breakout candle, pullback, confirmation, stop under the previous candle
+R setup E 01:33 | The first 30 minutes are volatile and give a range. | "staarting ke 30 minats voletaail rahate hain"
+R setup E 02:54 | The breakout candle needs a big body and small wicks. | "brekaaaut kaindal kaa ek baraa bodee aur chhotaa veek honaa chaahie"
+R entry E 03:56 | Take the trade above the pullback candle's close. | "tred pulabak kaindal ke klojing ke oopar"
+R stop E 07:54 | Stop a little below the previous candle. | "apanaa stop los pichhale kaindal stik ke thoraa neeche set kie"
+R session E 03:44 | Enter before 11:30. | "aapako apanaa tred 11:30 ke pahale hee entar kar lenaa hai"
+D DH-04 | Dhan's first-30-minutes range with a break, a pullback and a confirmation, already on the desk
+T duplicate | DH-04

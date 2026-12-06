@@ -1,0 +1,23 @@
+video: vQyFnaMhXPk
+topic: india_index
+module: index-intraday
+summary: NK Stock Talk's "Price trap / BB trap" (N.K Sir, Hindi, October 2021), read from a Whisper transcript made on this PC on 6 Dec 2026 (large-v3-turbo); much of it is garbled or looped (00:00, 09:44-10:44, 14:00, 21:11, 25:02) and most of the rest is about losses, practice and discipline. The idea, which he says he found after losing on gap days: when the market gaps down (up) and its first candle forms completely outside the Bollinger band, not touching it, the gap is a trap - price will not keep falling (rising) - so he buys calls (puts); in his NIFTY example the open was the high and the signal was clear at 09:35. Check it on the higher and the smaller timeframes (the higher the better; 5-10 minutes is enough for options and futures); enter when a candle closes above it or its high breaks; the stop goes below the low and is small (barely ten NIFTY points); if price holds below for an hour the move can be ridden positional. He says there is no exact target in the market and books profit at his discretion, and his "second rule" (a 5 SMA, the VWAP) is garbled, so the method is incomplete. NIFTY, Bank Nifty and their stocks; options, futures or cash.
+instruments: NIFTY and Bank Nifty (options); NSE stocks
+timeframes: 5m, 10m
+style: intraday
+= J38-03 | BB trap: on a gap-down (gap-up) day the first candle forms completely outside the Bollinger band; a close above it (or its high broken) buys calls (puts), stop below its low; no target
+R setup E 06:10 | He saw price break its median line on gap-up and gap-down opens and not come back to it. | "praaij apane jab meediyon ko prek karataa hai"
+R setup E 08:34 | He calls it a price trap or a Bollinger band trap. | "praais kaa traaip honaa yaa bolenjar baind raip yaa praais traip"
+R setup E 11:11 | The gap-down opened at its high, and the candle formed completely outside the band, not touching it. | "ek paindil paind ke bilkul baahar banaa hai jo baind men tach kaheen naheen kiyaa hai"
+R setup E 11:11 | In his example the day opened at its high. | "bilakul opan haaee banaakar"
+R timeframe E 11:46 | The higher the timeframe the better; | "jitanaa haaiyar taaim prem itanaa hee betar hai"
+R timeframe E 11:46 | for options or futures 5-10 minutes is enough. | "phyoochar men paanch-das minat inaph hai"
+R entry E 12:27 | A candle closing above it, or its high broken: either case. | "ki ke upar kloj honaa chaahie yaa haaee brek poor jaanaa"
+R entry E 14:36 | At 09:35 it was clear: a BB trap, buy calls - the market gapped down but will not fall. | "baarket ne gaap daaun diyaa hai bat giregaa naheen hai"
+R stop E 19:44 | Keep the stop below the low. | "to lo ke neeche rakhanaa"
+R stop E 20:24 | The stop is very small (barely ten NIFTY points). | "pahut hee chhotaa ese paais point hai"
+R target E 13:06 | There is no target in the market: no one can say it exactly. | "taarget kuchh hotaa naheen maarket men"
+R filter E 16:38 | A second rule with a 5 SMA (garbled). | "doosaraa rool hai ki phaaib se men ko"
+R management E 16:57 | If price holds below it for an hour, the move can be held positional. | "isake neeche ek ghanraa susten ho jaae"
+T incomplete | no target or exit rule ("there is no target in the market"; profit is booked at his discretion, pointing at the chart); which level the entry candle must close above and which low the stop goes under are cut off in the transcript; his second rule (a 5 SMA and the VWAP, 16:38 and 18:35) cannot be read; the Bollinger settings are not said
+U Whisper transcript (large-v3-turbo, 6 Dec): loops of single words at 00:00, 09:44-10:44 ("to", "tak"), 14:00, 21:11 and 25:02; the rules at 12:16-12:36, 16:38-18:44 and 19:44-20:54 are cut off.

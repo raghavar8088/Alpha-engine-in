@@ -1,0 +1,24 @@
+video: xf1QS4O-oRY
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Market Telugu Tips on a Supertrend intraday method in the Groww app (Jindal Saw as the demo stock, 5-minute candles). Buy when the Supertrend line turns green and exit when it turns red; the stop is the low of the candle before the entry candle. Extra confirmations: price above the VWAP, RSI between 30 and 50 at entry, and the entry candle's volume a bit higher than the previous ones. Trade only from 9:20 to 11:30 and from 1:30 to 3:00 (the market drifts sideways in between) and close by 3:20. Long only as taught. Complete; the Supertrend is length 10, factor 3 (03:06); the volume comparison has no number.
+instruments: NSE stocks (Jindal Saw)
+timeframes: 5m
+style: intraday
+= J67-01 | Supertrend turning green with price above VWAP, RSI 30-50 and a higher-volume candle: buy, stop at the prior candle's low, out when the Supertrend turns red (9:20-11:30, 1:30-3:00)
+R timeframe E 02:16 | Use the 5-minute timeframe. | "ఈ మంత్లీ టైం ఫ్రేమ్ లో మీరు ఫైవ్ మినిట్ పెట్టుకోండి సరిపోతుంది"
+R entry E 02:49 | When the green line forms, enter; when the red line forms, exit. | "గ్రీన్ లైన్ ఫామ్ అయితే గనుక మనము ఎంట్రీ ఇవ్వచ్చు. రెడ్ లైన్ ఫామ్ అయితే గనక మనము ఎగ్జిట్ ఇవ్వాలని"
+R stop E 03:37 | The stop is the low of the candle before the entry candle. | "ఏ క్యాండిల్ దగ్గర ఎంట్రీ ఇస్తారో దానికి ముందు క్యాండిల్ లో దగ్గర స్టాప్ లాస్ పెట్టాలి"
+R filter E 04:11 | Enter only when price is above the VWAP. | "ప్రైస్ అనేది వాప్ ఇండికేటర్ కంటే పైన ఉండాలి అలాంటప్పుడు మాత్రమే ఎంట్రీ ఇవ్వాలి"
+R filter E 04:53 | At entry RSI must be between 30 and 50. | "ఆర్ఎస్ఐ వచ్చేసి మీకు 30 నుంచి 50 లోపల ఉండాలి"
+R filter E 05:18 | The entry candle's volume should be a bit higher than the previous volumes. | "ప్రీవియస్ వాల్యూమ్స్ తో పోల్చుకున్నప్పుడు మీరు ఎంట్రీ ఇచ్చే క్యాండిల్ అనేది కొంచెం హై"
+R session E 05:50 | Trade from 9:20 to 11:30, when the market trends, | "మార్నింగ్ 920 నుంచి 11:30 వరకు ఈ పర్టికులర్ టైం లో బాగా మార్కెట్ ట్రెండింగ్ లో ఉంటుంది"
+R session E 05:59 | and again from 1:30 to 3:00. | "ఆఫ్టర్నూన్ 1:30 నుంచి 3 వరకు అన్నమాట"
+R exit E 05:45 | Close intraday positions by 3:20. | "320 లోపల మన పొజిషన్ అనేది క్లోజ్ చేసుకోవాలి"
+R indicator E 03:06 | Supertrend length 10, factor 3 - the exact settings for intraday; | "లెంత్ 10 ఫాక్టర్ 3 కనిపిస్తుంది"
+R indicator E 03:11 | do not change them. | "మీరు సెట్టింగ్స్ అయితే మార్చొద్దు"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), long only as taught; Supertrend (10, 3) on the 5-minute candles, continuous across sessions; RSI (14); session VWAP. | ""
+R entry A - | A 5-minute close on which the Supertrend turns up, with that close above the VWAP, RSI (14) from 30 to 50 and the candle's volume above the mean of the previous 10 candles' volume, buys at the next open; signal candles starting 09:20-11:25 or 13:30-14:55 only; at most 2 trades per stock a day, the second only after a stop. | ""
+R stop A - | Stop at the signal candle's low (the candle before the entry candle); exit at the next open after a close on which the Supertrend turns down; out at 15:10 (the desk's cutoff, before his 3:20). | ""
+T with_assumptions | 'a bit higher volume' set as above the 10-candle mean; RSI length 14 assumed; the cap of 2 trades per stock a day with the second only after a stop is ours (the video enters on every green turn inside the windows)
+V higher volume | R6 | 05:18 | no number | above the mean of the previous 10 candles

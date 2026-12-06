@@ -1,0 +1,21 @@
+video: 4EdMNULriAY
+topic: india_stocks
+module: intraday-stocks
+summary: Share Market In Kannada (the nearest channel to the owner's "Kannada Share Market"; the owner's pointer, 2022, Kannada, 12 min): choosing intraday stocks between 9:00 and 9:15 and trading them with the VWAP and the MACD. The only caption track is a Hindi auto-caption of Kannada speech (unreadable); the Whisper transcript of 6 Dec (large-v3-turbo, Kannada, 496 words) is mostly repetition loops (nearly all of 00:03-01:03, 01:46-05:48 and 06:49-10:49). What can be read: after the market opens at 9 the NIFTY 50 stocks' pre-open change from yesterday's close is checked (Adani Enterprises the pre-open top gainer that day, 01:03-01:10); the trade is taken in the direction the market is trading (01:42); "on the signal we buy" (04:16); a stop loss kept at a candle (05:53, its side unclear); "if the stock trades above the VWAP ..." (06:00) and the MACD (07:19), the rest of both lost; examples Adani Enterprises, Axis Bank and Amara Raja; a zero-brokerage account is promoted (05:48, 10:49-11:36). The signal itself, the stop's place and the target cannot be read, so the method is incomplete.
+instruments: NSE stocks (NIFTY 50 pre-open list)
+timeframes: intraday
+style: intraday
+= J80-01 | NIFTY 50 pre-open gainers traded in the market's direction with the VWAP and the MACD (the signal, the stop and the target cannot be read)
+R session I 00:03 | The stocks are chosen after the market opens at 9 (the pre-open; the title says 9 to 9:15). | "ಒಂಬತ್ತು ಅದ್ನಿದ ಕೆ ಇಂಡೆ ಮರ್ಕೆಟ್ಸ್ ಓಪನ್ಯಿದ ನಂತ್ರ"
+R filter I 01:03 | Stocks that open changed from yesterday's closing price. | "ಸ್ಟಕ್ಗಳು ಯಾವದು ಚೆಂಜಸ್ಲದು ಉಪ್ಪನ್ಆಕ್ತದ ಅದರೆ ನೇನ್ನೆ ಕ್ಲೋಜಿಂಗ್ ಪ್ರೈಸ್ಯನಿ"
+R filter I 01:10 | The NIFTY 50 stocks' pre-open details: Adani Enterprises is the top gainer that day. | "ನಿಫ್ಟು ಪಿಫ್ಟಿಯಾ ಎಲ್ಲಾ ಸ್ಟುಗಳ್ಲಾ ಡಿಟಿಲ್ಸಿಗದ್ತೆ ಇವದ್ತು ಅದಾನಿ ಎಂಟ್ರಿಜ್ಸ್ ಟಪ್ಗಿನಿರ್ ಆಗಿದೆ"
+R filter E 01:42 | Take the trade in the same direction the market is trading. | "ಮಾರ್ಗೆಟ್ ಯಾವರಿತ್ಯಲಿ ಟ್ರೇಡ್ದ ಆಗದ್ದ ಅದೇ ಡಿರೆಕ್ಷನಲಿ ನಿವು ನಿಮ ಟ್ರೇಡಾನ ತೋಗೊಬೆಗದ್ದ"
+R entry I 04:16 | Buy on the signal; what the signal is is lost in the loops before it. | "ಸಿಗ್ನಲ್ನಾನ್ಲಿ ನಾವು ಬಾಯಮಾಡ್ಕೋಬಿಕಾಗತ್ತ ಸೋಯಿಲ್ಲಿ"
+R stop I 05:53 | A stop loss kept at a candle ("above the candle", read through garbled words); which candle, and for which side, cannot be read. | "ನಮಗಿ ಇಡ್ಡ ಕೆಂಡಲ್ಲಿ ಮಿಲ್ಗಡಿ ನವು ಸ್ಟಪ್ಲಸನ್ನ ಮಿಂಟೆನ್ಟೆನ್ಕುಪೊದಾಗದಾ"
+R indicator I 06:00 | The VWAP: "if by chance the stock starts trading above the VWAP ..." (the rest is a loop). | "ನಮಗೆ ಅಕಸ್ಮಾತಿನಾದರು ವಿವಾಪ್ನ ಮಿಯಳ್ಗಡೆ ಸ್ಟೋಕ್ ಟ್ರೇಡಾಗುದುಕೆ"
+R indicator I 07:19 | The MACD: "in the MACD too we get a strong ..." (the rest is a loop). | "ಇಂಟ್ರಡಿಟ್ರಾಗಿತ್ತು ಹಗಿನ್ತ ನಮ್ಗೆ ಮಿಸಿಡಿಯಲ್ಲಿ ಕುಡಾ"
+R market I 06:41 | Examples: Adani Enterprises (the bullish pre-open gainer) and Axis Bank added to a watchlist; Amara Raja's chart (08:49). | "ಸೋ ಮೊದಲ್ನೆ ದಾಗಿ ಅದಾನಿ ಎಂಟ್ರಿಜಸ್ ಆಡ್ಮಾಡಿದನೆ"
+T incomplete | the Whisper transcript (large-v3-turbo, 6 Dec, Kannada) is mostly repetition loops; readable: the pre-open selection of NIFTY 50 stocks by their change from yesterday's close (the top gainer) and trading in the market's direction; the VWAP / MACD signal, which candle holds the stop and on which side, the stop level at 06:30 and any target or exit cannot be read
+U 06:30: "ಬುಬತ್ರ ಲೇವಿಲಲಿ ನಿಮ ಸ್ಟಾಪ್ಲಾಸ್ ಇರಿತ್ತೆ" reads "your stop loss will be at the ... level" - the level's name is garbled
+U 08:19: "a breakout comes, there you get your profit" (then a loop) - no target level
+C profit | 07:49 | profits can always be expected | claimed, not verified | "ಎವಾಗಳು ಕುಡಾ ನವು ಪ್ರಾವಿಟ್ಸನ್ನು ಎಕ್ಸ್ಪಕ್ಮಳುದು"

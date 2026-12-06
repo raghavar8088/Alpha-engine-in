@@ -1,0 +1,11 @@
+video: qEPem0iy8ZU
+topic: india_index
+module: index-intraday
+summary: Ask Dinesh Kumar (ADK Wealth, Hindi) on combining the CPR with EMAs 26 and 50 (and the virgin CPR and the first half-hour's high and low) for NIFTY options: a decisive close through the CPR, confirmed by the EMA 26 / 50 crossover, sets the trend; a bounce at a virgin CPR warns against the trade; the entry is a green (red) candle near the EMAs once everything agrees. Stop and target are not stated and the confirmations are judged on the chart, so it is incomplete.
+instruments: NIFTY (options)
+timeframes: 5m
+style: intraday
+= J74-03 | Close through the CPR confirmed by the EMA 26 / 50 crossover, entry on a candle near the EMAs
+R entry E 09:46 | Let price bounce and cross above the CPR first. | "praais ko seepeeaar ke oopar kros hone do"
+R filter E 07:04 | The EMA 26 / 50 crossover confirms the trend. | "26 aur 50 eksaponeshiyal mooving evarej kaa krosaovar ko kanpharm kar de rahaa hai"
+T incomplete | no stop-loss or target; the virgin-CPR and half-hour range checks are judged on the chart

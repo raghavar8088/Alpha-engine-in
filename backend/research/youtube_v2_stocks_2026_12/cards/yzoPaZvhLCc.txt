@@ -1,0 +1,50 @@
+video: yzoPaZvhLCc
+topic: india_stocks
+module: intraday-stocks
+summary: A FYERS webinar with Kirti Agrawal on intraday trading (Hindi). After risk management (0.5-1% of capital a trade, never more than 1.5%), she teaches one set-up for stocks on 5-minute charts (2-3 minutes for the indices): three simple moving averages (21, 55, 200), the previous day's high and low, and the "power candle" (a bull candle that opens at its low and closes at its high with little or no wick; the bear mirror). The market is bullish only when the previous day's range breaks up: buy a bull power candle above the previous day's high with all three averages rising, stop just below the previous day's high and the 21 SMA (the mirror below the previous day's low, stop just above the 21 SMA); or, earlier, buy the bull power candle at the previous day's low with the stop just below the 200 SMA. Targets 1:2 or 1:3, or trail with the 21 SMA. Both entries are coded on the 5-minute stock pool; the power candle's size and wicks and the rising test are our numbers.
+instruments: NSE stocks (NTPC, AU Bank, Dabur, NMDC); NIFTY and Bank Nifty
+timeframes: 5m
+style: intraday
+= J27-04 | Power candle beyond the previous day's high (low) with the SMA 21/55/200 all rising (falling), stop just past the previous day's level and the 21 SMA, 1:2 (5-minute stocks)
+R sizing E 19:52 | Risk 0.5% or 1% of capital a trade, never more than 1.5%. | "0.5 ek pataakaa lenge taaip 1 par derh se jyaadaa to hohee naheen"
+R indicator E 23:36 | Three moving averages: 21, 55 and 200. | "55 end 200 peeriyad mooving evarej"
+R indicator E 53:37 | The averages are simple moving averages. | "mooving evarej jo hai v sinpal mooving evarej hai"
+R setup E 24:16 | A bull power candle opens at its low and closes at its high. | "aisee kaindal jo lod pe khule aur jaake haaee too haaee band ho jaae"
+R setup E 24:58 | A bear power candle is all red with very little or no wick. | "aisee kaindal jo bilkul red bane jisamen bahut kam vik yaa lagabhag koee vik hee naa ho"
+R setup E 26:19 | Draw two lines: the previous day's high and the previous day's low. | "ek to pichhale din kaa haaee aur doosaraa pichhale din kaa lo"
+R filter E 32:28 | The market is bullish only when the previous day's range breaks up (bearish only when its low breaks). | "aapake lie maarket bulish hone kee ek hee paribhaashaa hai aapakaa pichhale din kaa renj brek honaa chaahie ap saaid men"
+R timeframe E 33:53 | Intraday stocks: one timeframe, 5 minutes (2 or 3 minutes for NIFTY and Bank Nifty). | "aap sabhee ke lie ek hee taaim phrem hai 5 minat"
+R entry E 36:37 | Conditions: a power candle, and the 21, 200 and 55 averages all rising. | "ek to paavar kaindal honee chaahie doosaraa 21 200 aur 55 teenon raaijing hone chaahie"
+R entry E 37:20 | Price must have broken the previous day's high; then buy for the fresh upside. | "praais ne preeviyas dej haaee ko brek karanaa chaahie den yoo kain baay it phor d phresh ap saaid"
+R entry E 42:51 | Again a power candle above the three averages: buy. | "dis vaas agen a paavar kaindal abov d three mooving evarej vee vil baay agen"
+R stop E 51:30 | Buying above the previous day's high, the stop goes a little below that high and a little below the 21 SMA. | "preeviyas de haaee ke thoraa neeche 21 peeriyad mooving evarej ke thoraa neeche honaa chaahie"
+R stop E 52:10 | Selling below the previous day's low, the stop goes a little above the 21 SMA. | "agar aap bech rahe hain peedeeel ke neeche to aapakaa stop los 21 peeriyad mooving evarej ke thoraa oopar honaa chaahie"
+R target E 52:57 | Either a pre-defined 1:2 or 1:3, or trail with the 21 SMA on the 5-minute chart. | "yaa to main maarket se kahoo ki mujhe 1:2 yaa 1:3 de do"
+R filter E 33:11 | After a very wide previous day, a big move today is less likely. | "agar kal kee renj bahut baree thee iph it vaas a big de yastarade aaj baree moov aane kee sanbhaavanaa kam hai"
+R entry E 41:05 | Buy the power candle that forms near the moving averages. | "aap mooving evarejes ke paas jo paavar kaindal banee hai yahaan par khareedenge"
+R entry E 41:12 | Make it a rule: always buy at and near the moving averages (21, 55 and 200). | "olavej baay niyar et aur niyar d mooving evarejes"
+R filter E 48:26 | The stocks come from a predefined watchlist, not a screen run after the open. | "aapake paas pahale se pree diphaaind vach list honee chaahie"
+R filter E 49:08 | The watchlist: the NIFTY's top 10 constituents by weight (or the NIFTY Next 50's top 10 for more volatile stocks, 50:09). | "ye aapakee pree diphaaind vach list hai dait ij niphtee top 10"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 5-minute pool (sj_lib.NIFTY50, the constituents of 8 Nov 2026). She names the 10 heaviest NIFTY 50 stocks (or the NIFTY Next 50's top 10, 48:13-50:44); the book takes every NIFTY 50 stock, wider than her ten. SMA 21, 55 and 200 of the 5-minute closes; the previous session's high and low. | ""
+R setup A - | A bull power candle: green, open within 10% of the candle's range from its low and close within 10% from its high, and a range at least the mean range of the 20 candles before it (the bear mirror). "Rising": each of the three SMAs above its value 3 candles earlier (falling: below). | ""
+R entry A - | Long: the first 5-minute bull power candle of the day (candles starting 09:20 or later and ending by 14:45; the 09:15 candle is not used) that closes above the previous day's high and above all three SMAs while all three rise, with its low at or below the 21 SMA plus 0.3% (near the average); buy at the next open. Short: the mirror below the previous day's low, its high at or above the 21 SMA less 0.3%. One trade per stock a day. | ""
+R stop A - | Long stop 0.1% below the lower of the previous day's high and the 21 SMA at the signal candle (short: 0.1% above the higher of the previous day's low and the 21 SMA); target 2R; out at 15:10. The 21 SMA trail and the wide-day filter are not coded. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | the power candle's wicks and size, the "rising" test, the 0.1% buffer ("a rupee or one and a half"), the 0.3% "near the averages" distance (measured from the 21 SMA, the average her stop and her later entry at 36:21 use) and the 1:2 choice among her exits are ours; the book trades all NIFTY 50 stocks where she watches the NIFTY's top 10
+V power candle | R4 | 24:16 | "little or no wick" is not measured | open and close within 10% of the range from its ends; range at least the 20-candle mean
+V a little below | R12 | 51:30 | "ek rup derh rup thoraa neeche" depends on the stock's price | 0.1%
+V near the moving averages | R18 | 41:12 | "near" is not measured | the long candle's low at or below the 21 SMA plus 0.3% (short: its high at or above the 21 SMA less 0.3%); the 0.3% is ours
+= J27-05 | Bull power candle taking support at the previous day's low, stop just below the 200 SMA, 1:2 (5-minute stocks, long)
+R entry E 37:20 | The earlier entry: buy where the stock took support at the previous day's low, with that stop. | "jab isane preeviyas dej lo se saport liyaa thaa is stop los ke saath"
+R stop E 52:10 | Buying a bull power candle at the previous day's low support, the stop goes slightly below the 200 SMA (where the 21 and 200 combine). | "agar aap preeviyas de lo ke saport pe bul paavar kaindal p khareed rahe hain"
+R stop E 52:10 | A little below the 200 SMA, since stops on exact levels get hit. | "200 ke slaait neeche honaa chaahie"
+R stop E 54:34 | Buying a power candle, the stop is just below that candle's low (a retracement of up to 100% is acceptable). | "jast dait isake lo ke neeche kaa stop los hai hamaaraa"
+R target E 52:57 | 1:2 or 1:3, or trail with the 21 SMA. | "yaa to main maarket se kahoo ki mujhe 1:2 yaa 1:3 de do"
+R entry E 41:12 | Make it a rule: always buy at and near the moving averages (21, 55 and 200). | "olavej baay niyar et aur niyar d mooving evarejes"
+R filter E 49:08 | The watchlist: the NIFTY's top 10 constituents by weight (or the NIFTY Next 50's top 10). | "ye aapakee pree diphaaind vach list hai dait ij niphtee top 10"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 5-minute pool (sj_lib.NIFTY50), long only (the video gives no short mirror of this entry); she names the NIFTY's 10 heaviest stocks, the book takes every NIFTY 50 stock. | ""
+R entry A - | The first bull power candle (as in J27-04) of the day (candles starting 09:20 or later and ending by 14:45; the 09:15 candle is not used) whose low is at most 0.1% above the previous day's low (or below it) and at most 0.3% above the 200 SMA (or below it: the support where the previous day's low and the 200 SMA combine), and whose close is above the previous day's low and above the 200 SMA; buy at the next open. One trade per stock a day. | ""
+R stop A - | Stop 0.1% below the lower of the 200 SMA and the power candle's low; target 2R; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | "support at the previous day's low" is coded as the candle's low within 0.1% of it; "near the averages" as its low within 0.3% of the 200 SMA (our number); the stop combines her 200 SMA and candle-low rules (the lower of the two); 1:2 chosen among her exits; all NIFTY 50 stocks for her NIFTY top 10
+V near the moving averages | R6 | 41:12 | "near" is not measured | the candle's low at or below the 200 SMA plus 0.3%; the 0.3% is ours

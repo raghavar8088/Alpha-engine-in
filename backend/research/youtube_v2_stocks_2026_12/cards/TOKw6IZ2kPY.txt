@@ -1,0 +1,7 @@
+video: TOKw6IZ2kPY
+topic: india_stocks
+module: intraday-stocks
+summary: IIFL Securities' three-minute Hindi list of intraday strategy types (momentum, reversal at support, rumour / news trading, breakout, pullback, gap and moving-average trading), each named in a sentence with the indicators one might use. No entry, stop or exit rule is given for any of them, so there is no strategy to code.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday

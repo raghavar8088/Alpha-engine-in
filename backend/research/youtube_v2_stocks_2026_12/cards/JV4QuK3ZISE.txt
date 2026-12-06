@@ -1,0 +1,12 @@
+video: JV4QuK3ZISE
+topic: india_stocks
+module: intraday-stocks
+summary: MarketGurukul (2016, Hindi) on the two basic price-action entries. A pullback entry buys weakness just above an established support (or sells just below an established resistance) with the stop beyond that level; a breakout entry waits for an established resistance (support) to break and buys strength above it, with the stop below the support before it. In both the take-profit should be at least as large as the stop. The support and resistance levels are drawn by eye and no trigger candle is defined, so this is a concept, not a coded method.
+instruments: forex, stocks, commodities
+timeframes: 1H
+style: intraday
+= J65-01 | Pullback entry at an established support (sell at resistance) or breakout entry above an established resistance, stop beyond the level, take-profit at least the stop
+R entry E 05:03 | Buying just above an established support is a pullback entry. | "esteblish saport hai usake oopar jab aap khareedate hain to aap pulabaik entree kar rahe hain"
+R entry E 07:51 | Breakout entry: let price show strength by breaking the resistance, then buy above it. | "rejistens tor ke bataa mujhe taakat dikhaa ki too is rejistens ko tor sakataa hai usake oopar hee main baay karoongaa"
+R stop E 12:56 | Stop below the support before it; the take-profit at least equal to the stop. | "stop los kahaan lagaaenge usake pahale ke saport ke neeche aur tek prophit minimam kitanaa honaa chaahie stop los jitanaa lagaayaa usakaa minimam utanaa honaa chaahie"
+T concept | the levels are drawn by eye and no entry candle or trigger is defined

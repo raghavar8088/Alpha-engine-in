@@ -1,0 +1,7 @@
+video: adjWDe4OUWk
+topic: india_stocks
+module: intraday-stocks
+summary: Siddharth Bhanushali explains how to read volume with price on any timeframe: rising prices on rising volume show a strong trend, a bunch of high volume at a top or bottom warns of a reversal, breakouts should come with volume, a big red candle on big volume in an uptrend is a warning, and he names OBV and money flow ('obeevee end manee phlo') as the volume indicators he prefers. Examples on daily charts (Bajaj Finance, Naukri and others). No entry, stop-loss or target is stated anywhere (one grep for entry, exit, stop and target words found only the introduction), so there is no strategy to code.
+instruments: NSE stocks
+timeframes: 1d
+style: concept

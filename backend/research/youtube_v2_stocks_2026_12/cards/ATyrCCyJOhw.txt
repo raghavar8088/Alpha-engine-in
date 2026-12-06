@@ -1,0 +1,45 @@
+video: ATyrCCyJOhw
+topic: india_stocks
+module: intraday-stocks
+summary: King Research Academy's 52-minute class "9:25 AM stock setup" (the owner's pointer, Dec 2019, Hindi with English). The video has no captions; it was re-transcribed on 6 Dec with Whisper large-v3-turbo (5617 words; the stop and setup passages 14:30-15:40 and 33:20-35:40 were re-decoded with beam search and spliced in): repetition loops in places (16:53-19:44, 34:43-35:32 and much of the talk after 40:00), but the rules are readable. Two setups, both keyed to NIFTY's first 5-minute candle (green: buy setups only; red: sell setups only). Setup 1, his "9:20 AM strategy" (a revision of an earlier video): a stock whose first 5-minute candle moves about 1% or more, bought above that candle's high, target 2-3%; its stop is only pointed at on screen ("follow this particular stop loss"), so it stays incomplete. Setup 2, the "9:25 intraday setup" (the video's subject, coded): on a green NIFTY first candle, a stock whose first 5-minute candle is red (a move of about 0.5%) and whose immediate second candle is green is bought once price crosses the day's high, only if that happens before 10:45 / 11:00 (examples: Ambuja Cement on 13 Dec 2019, 194.90 plus a 10-paise buffer = 195 at about 10:05; HDFC; L&T); the stop is "this low" (about half a percent), put on at entry; "everything is the same" as setup 1, so its 2-3% target carries over; the sell setup is the mirror. The rest of the class promotes a Hyderabad workshop, algo trading and a pivot-based setup that is not shown.
+instruments: NSE stocks; NIFTY
+timeframes: 5m
+style: intraday
+= J79-03 | 9:25 setup: NIFTY's first 5-minute candle green; a stock's first 5-minute candle red (about 0.5%) and the immediate second green; buy once the day's high is crossed before 10:45-11:00, the stop at the setup's low (about 0.5%), target 2-3% (the mirror sells)
+R filter E 00:30 | When NIFTY's first 5-minute candle is green, every stock selection is for the buy side; when it is red, positions are made on the sell side. | "jo bhee stok selekshan karenge vo baain saaid ke lie karenge"
+R filter E 03:06 | Rule one: NIFTY's first five-minute candle red - think of the sell side only. | "if nifty first five minute candle red right then only think for what only think for buy sell only only think for sell side"
+R filter E 03:37 | Rule two: NIFTY's first five-minute candle green - think of the buy side only. | "If nifty first five minute candle green then only think about for my side"
+R filter E 13:57 | The same NIFTY rule holds in the 9:25 setup: a green first candle, buy side only. | "if first five minute candle green then only will do by side will set only will trade by side"
+R session E 15:23,15:35 | Stock selection time: after 9:25, from the 9:15-9:20 and 9:20-9:25 candles. | "स्टॉक सेलेक्शन का टाइम आपका क्या रहेगा 9.25 9.15 से 9.20"
+R setup E 16:24 | In setup 1 a green NIFTY meant buying a green stock; in this setup NIFTY is green and the stock red. | "पहले setup में nifty green तो stock buy करते थे इस वाले setup में nifty green और stock red"
+R setup E 16:35 | The stock's first candle should be red. | "first candle should be red condition सुन्लो first candle should be red"
+R setup E 32:52,33:43 | That first candle should be a move of about 0.50%: a powerful red candle shows big players taking part. | "0.50% की मुवमेंट जो पहला केंडल होगा वो 0.50% का केंडल होना चाहिए"
+R setup E 21:16 | Only the immediate second candle counts (not the third or fourth): it must turn green. | "immediate second candle, third candle, fourth candle हमें कुछ नहीं लेना immediate second candle अगर green हो जाता है"
+R entry E 19:49 | Then, once price crosses the day's high, go for the buy side. | "मिल जाती है तो आपको काम करना है आजो then once cross day high then go for by side"
+R entry E 33:43 | Restated: a half-percent red first candle, then a green candle, and its high broke. | "पहला केंडल आधा रेड केंडल उसके आधा ग्रीन केंडल हाई टुटा गाई"
+R session E 20:20,27:54 | The high must be crossed before 10:45 or 11:00; otherwise no trade. | "high should be cross before कितना 10.45 और 11 एम"
+R entry E 29:30 | Example (Ambuja Cement): the trade came at 194.90; with a 10-paise buffer the entry was 195. | "194, 90 पे आपका trade बनता था 10 पैसे का buffer लेने न 195 पे आपने entry करी"
+R stop I 34:13 | Placing the stop at this low (pointed at on the chart) makes it a half-percent SL, and it is put on at once when the entry fills. | "एल्स आप यह लो का भी लगा दोगे न तो भी आदो परसंट पॉइंट फाइफ परसंट का भी ऐसल हो जागा"
+R stop E 34:13 | Here the entry came: you put these stops on immediately. | "यहां पर एंटरी मिली आपने तुरंद यह स्टाप्स लगा दिया"
+R target E 10:29 | Setup 1's target is 2 to 3%. | "target होगा आपका 2 से 3% का"
+R target I 15:05 | Everything is the same as in setup 1 (Whisper writes 'sel' for 'same'), only the stock-selection condition differs: so the 2-3% target applies. | "एवरिधिंग इस सेल बट थोड़ा सा कंडिशन है इसमें जो आपको लगाना है"
+R setup I 13:01 | The sell setup comes automatically with it (read as the mirror: NIFTY red, the stock's first candle green and the second red, sell below the day's low). | "उसके बाद हम बात करेंगे सल सट अप की आटोमेटिकली इसके अंदर आ जाएगा"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock (his examples are large F&O stocks: Ambuja Cement, HDFC, L&T); NIFTY's minutes (sj_nifty) for its first 5-minute candle: green when NIFTY's 09:20 close is above its 09:15 open, red when below. | ""
+R entry A - | Long (NIFTY green): the 09:15 candle red with its open-to-close fall at least 0.5% of its open, the 09:20 candle green; at 09:25 a stop-buy 0.05% above the higher of the two candles' highs (the day's high; his 10-paise buffer on a 195 stock), valid for the candles ending by 10:45. Short (NIFTY red): the 09:15 candle green by at least 0.5%, the 09:20 candle red, a stop-sell 0.05% below the lower of the two lows. One trade per stock a day. | ""
+R stop A - | Stop at the lower of the two candles' lows (the higher of their highs for shorts); target 2% from the fill (the lower end of his 2-3%); out at 15:10 (the video gives no exit time); desk sizing. | ""
+T with_assumptions | the stop is "this low" pointed at on the chart (34:13, about half a percent): coded as the lower of the two setup candles' lows; the target is setup 1's 2-3% carried over by "everything is same" (15:05; read through a garbled 'sel'), coded as 2%; "about 0.5%" is coded as the red candle's open-to-close fall; the deadline "10:45 or 11:00" is coded as 10:45; the 1.5% at 34:13 is unexplained (not used); the sell side is the mirror (13:01)
+V this low | R14 | 34:13 | pointed at on the chart | the lower of the 09:15 and 09:20 candles' lows (shorts: the higher of their highs)
+V about 0.5% move | R8 | 32:52 | the move of the candle, not defined further | the 09:15 candle's open-to-close fall (rise for shorts) at least 0.5% of its open
+V 10:45 or 11:00 | R12 | 20:20 | two times | the stop-buy is valid for the candles ending by 10:45
+U 34:13: "this 1.5% I told" precedes the stop sentence; whether 1.5% is the move of an example, a target or a wider stop cannot be read, so it is not used
+U 21:38: one passage says "9.45 or 11", the others (20:20, 27:54, 30:44) "10:45 or 11"; the card takes 10:45
+= J79-04 | 9:20 setup (a revision of his earlier video): NIFTY's first 5-minute candle green; a stock whose first 5-minute candle moves about 1% or more: buy above its high, target 2-3% (the stop is shown on screen only)
+R setup E 10:51 | He names setup 1 the 9:20 AM strategy. | "जिसको मैं अगर नाम देना चाहूं, तो in short मैं दे सकता हूं, 9.20.00 am strategy"
+R setup E 11:52 | The old setup was revised here before the new one. | "पुराना वाला जो setup बताया वो revision कराया आपको मैंने"
+R setup E 16:24 | In setup 1, a green NIFTY first candle means buying the stock. | "पहले setup में nifty green तो stock buy करते थे"
+R setup E 07:49,08:08 | Rule 1: the stock's first 5-minute candle should move above 1% or near it (0.8, 0.9, 1.1 are fine too). | "first 5 minute candle should be above 1 percent or near by"
+R setup E 32:41 | A minimum stock move of 1%: only those were entered. | "1% की मिनिमम स्टॉक मुवमेंट होना चाहिए, उसी को हम एंट्री करते थे"
+R entry E 09:15 | Rule 2: work above the first five-minute candle's high (buy above it). | "फर्स्ट फाइब मिनट कैंडल हाई पे आपको काम करना है"
+R stop E 09:36 | The stop loss: "follow this particular stop loss" - pointed at on screen, not said. | "इसके अंदर जो stop loss लगाना है follow this particular stop loss"
+R target E 10:29 | The target is 2 to 3%. | "target होगा आपका 2 से 3% का"
+T incomplete | the stop is only pointed at on screen ("follow this particular stop loss", 09:36) and never said, so it is missing (never guessed); the same family as J79-01 (VirmTIz7Vjc, which states the stop at the first candle's low), revised here with a first candle of about 1% and a 2-3% target

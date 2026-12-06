@@ -1,0 +1,12 @@
+video: vjkYxlNld3w
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Kannada's 9:20 scalping setup on 1-minute charts of F&O stocks that are up 3% or more and through the previous day's high (or down 3% through its low for sells): a 15 / 25 EMA crossover and a green Supertrend, entry on the pullback to the moving averages, the stop below the Supertrend or the averages, re-entry allowed. It needs 1-minute stock candles, which the desk does not keep (its stock rows are 5-minute), so it is blocked.
+instruments: NSE F&O stocks
+timeframes: 1m
+style: intraday
+= J87-04 | 9:20 movers on 1-minute candles: 15 / 25 EMA cross, green Supertrend, pullback entry, stop under the Supertrend
+R timeframe E 06:24 | He uses the 1-minute timeframe. | "ಒನ್ ಮಿನಿಟ್ ಟೈಮ್ ಫ್ರೇಮ್ ನಾನು ಇಲ್ಲಿ ಯೂಸ್ ಮಾಡ್ತಾ ಇರುವಂತದ್ದು"
+R filter E 06:15 | At 9:20, on a 3% gainer, only buying opportunities. | "ಬೆಳಿಗ್ಗೆ 9:20 ನಿಮಿಷಕ್ಕೆ ಅಲ್ಲಿ ನಾನು ಕೇವಲ ಬೈಯಿಂಗ್ ಅಪಾರ್ಚುನಿಟಿ ಮಾತ್ರ ಹುಡುಕ್ತೀನಿ"
+R stop E 09:53 | The stop may be under the Supertrend. | "ಸೂಪರ್ ಟ್ರೆಂಡ್ ಕೆಳಗಡೆ ನೀವು ಸ್ಟಾಪ್ ಲಾಸ್ ಆಗಿ ಇಟ್ಕೋಬಹುದು"
+T blocked | needs 1-minute stock candles (the desk's stock rows are 5-minute); the target is not fixed either

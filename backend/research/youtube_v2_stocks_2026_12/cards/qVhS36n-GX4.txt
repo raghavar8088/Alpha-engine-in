@@ -1,0 +1,11 @@
+video: qVhS36n-GX4
+topic: india_stocks
+module: intraday-stocks
+summary: Versatile Ashutosh's equity breakout strategy (2022): a scan for stocks with a candle inside a candle, 5-minute charts, an entry on the break and a 1:2 target split into parts with the stop moved to cost after the first part. The auto-captions are badly garbled through the rules, so the scan, the entry and the stop cannot be read reliably.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J95-01 | Inside-candle stocks on 5 minutes: the break, a 1:2 target in parts, the stop to cost after the first part
+R timeframe E 02:49 | Take the 5-minute chart (garbled). | "minat kaa chaart lenaa paanch men kaa chaarj lene ke baad"
+R target E 02:54 | Set a 1:2 target. | "van too kaa taaraget lagaanaa hai"
+T incomplete | captions badly garbled: the scan, the entry trigger and the stop cannot be read

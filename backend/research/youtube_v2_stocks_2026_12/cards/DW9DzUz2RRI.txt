@@ -1,0 +1,47 @@
+video: DW9DzUz2RRI
+topic: india_index
+module: index-intraday
+summary: A FYERS Automate webinar (28 Jul 2026) that builds a range-breakout automation on the platform, step by step. The example: the NIFTY 50 range of 11:00-11:15, a breakout confirmed by a 1-minute close, the at-the-money call bought on the break up and the put on the break down (10 lots), exit when the position makes or loses Rs 30,000, else squared off at 15:20-15:25, and the automation stops after its exit (one trade a day). The presenter then adds two confirmations (the 1-minute close above the 21 EMA and above the Supertrend, the mirror for the breakdown) and a debit-spread hedge (an OTM+2 option sold). He says the example is a demonstration, not a profitable strategy. The base version is the desk's FY-02 (the same FYERS 11:00-11:15 breakout); the filtered version is coded on NIFTY index points with the option-premium P&L exits converted to points (assumed). The remaining 45 minutes are platform Q&A (webhooks, re-entry, break-even), with no further rules.
+instruments: NIFTY 50 (at-the-money options; option spreads)
+timeframes: 1m
+style: intraday
+= J27-01 | 11:00-11:15 range breakout on one-minute NIFTY, at-the-money call (put) bought on the first close beyond, exit at plus or minus Rs 30,000, flat 15:20
+R session E 01:45 | The automation starts daily at 09:30. | "Let's say I want to start the automation daily at 9:30 a.m."
+R setup E 03:19 | The range: the high and low of 11:00-11:15 on NIFTY. | "I'll set a range of 11:00 a.m. to 11:00 15 a.m."
+R timeframe E 03:42 | The breakout is confirmed by a 1-minute candle close (5 or 15 minutes are other choices of the tool); a second node takes the break down. | "let's stick to 1-minute in this example. And the breakout direction, which is up"
+R entry E 04:53 | On the break up buy the at-the-money NIFTY call, 10 lots. | "So in this case let's stick to ATM. I can configure my quantity here. I'll go with 10 lots"
+R entry E 05:58 | On the break down buy the put. | "for the breakout downward, I'm going to buy a put"
+R stop E 07:24 | Exit when the position's profit crosses Rs 30,000 or its loss goes beyond Rs 30,000. | "either if my profit crosses 30,000 or my loss goes beyond minus 30,000, I want to exit this trade"
+R exit E 07:39 | The exit stops the automation (no further trade that day). | "I'll say stop automation and square off all the positions"
+R exit E 08:20 | Otherwise squared off at 15:20 or 15:25 (intraday only). | "I can say wait till 3:20 or 3:25 p.m. and stop the automation and square off these positions"
+T duplicate | the same FYERS 11:00-11:15 one-minute NIFTY range breakout as FY-02 (the covered pointer's study); only the option leg and the money amounts of the exits differ
+D FY-02 | same range, same one-minute close confirmation, same instrument, one trade a day, flat at 15:20-15:25; FY-02 buys a one-lot spread with a Rs 3,000 loss cap, this one 10 naked at-the-money lots with plus or minus Rs 30,000; the desk trades both on the index
+C performance | 10:55 | the first version's backtest return was "not that great" | FYERS platform backtest, data from April 2024 | "the return was not that great because probably this back this particular strategy does not have that edge"
+U The presenter calls the strategy a demonstration of the tool: "This may or may not have any edge" (08:44).
+= J27-02 | The 11:00-11:15 breakout confirmed by the one-minute close above (below) the EMA 21 and the Supertrend; exit at plus or minus Rs 30,000 (one-minute NIFTY)
+R setup E 03:19 | The range: the high and low of 11:00-11:15 on NIFTY. | "I'll set a range of 11:00 a.m. to 11:00 15 a.m."
+R timeframe E 03:42 | The breakout is confirmed by a 1-minute candle close, up and down. | "let's stick to 1-minute in this example. And the breakout direction, which is up"
+R indicator E 12:22 | Confirmation: the 1-minute close of NIFTY above the EMA. | "I want my candle close, which is the dynamic closing price of Nifty on the 1-minute time frame, to be greater than the EMA"
+R indicator E 12:37 | The EMA's length is 21. | "Let's say I'll do 21 EMA"
+R indicator E 13:34 | And the close above the Supertrend (its settings are not said). | "I want to say that the Nifty dynamic close price is above the"
+R entry E 14:22 | The breakdown takes the mirror: the close below the EMA 21 and below the Supertrend. | "the same the reverse goes for the"
+R entry E 04:53 | On the break up buy the at-the-money NIFTY call, 10 lots (the put on the break down). | "So in this case let's stick to ATM. I can configure my quantity here. I'll go with 10 lots"
+R stop E 07:24 | Exit when the position's profit crosses Rs 30,000 or its loss goes beyond Rs 30,000; the exit stops the automation. | "either if my profit crosses 30,000 or my loss goes beyond minus 30,000, I want to exit this trade"
+R exit E 08:20 | Otherwise squared off at 15:20 or 15:25. | "I can say wait till 3:20 or 3:25 p.m. and stop the automation and square off these positions"
+R sizing E 04:53 | 10 lots of the at-the-money option. | "I can configure my quantity here. I'll go with 10 lots"
+R market A - | Desk version: NIFTY index points on one-minute rows; the at-the-money call (put) is traded as the index long (short), since the desk has no NIFTY option premiums in this package. | ""
+R indicator A - | EMA 21 of the one-minute closes; Supertrend (10, 3) on one-minute bars, its direction up (down) with the close above (below) its line: the video names no Supertrend setting. | ""
+R entry A - | The range is complete at 11:15 (all fifteen 11:00-11:14 one-minute bars present). From the 11:15 bar to the bar ending 14:45: the first one-minute close above the range high with the close above the EMA 21 and the Supertrend up buys at the next row's open; the first close below the range low with the close below the EMA 21 and the Supertrend down sells. A break the filters do not confirm is skipped and a later confirmed close may still enter (the video does not say). One trade a day. | ""
+R stop A - | Stop 92 NIFTY points from the fill, target 92 points from the fill: Rs 30,000 on 10 lots of 65 is 46 premium points, about 92 index points at an at-the-money delta of 0.5 (the conversion is ours). Out at 15:10 (the desk's flat time; the video's 15:20-15:25 is later). | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the Supertrend settings are not said (10, 3 assumed); the Rs 30,000 option P&L exits become 92 index points (assumed lot 65 and delta 0.5); the option is traded as the index; whether a break the filters reject may enter later is not said
+V Supertrend settings | R5 | 13:34 | no length or factor is said | (10, 3)
+V Rs 30,000 exits | R8 | 07:24 | a P&L amount of 10 at-the-money option lots, not index points | 92 NIFTY points from the fill, both ways
+C performance | 15:52 | with the EMA and Supertrend checks the backtest "did improve a bit", profitable in FY 2026-27, a loss in FY 2025-26 | FYERS platform backtest | "the previous financial year 20 5 26, it was equally at a loss"
+U Is the filter checked only on the breakout candle, or does a later confirmed close still enter (the automation keeps listening until it trades)?
+= J27-03 | The same filtered breakout as a debit spread (the at-the-money option bought, the OTM+2 option sold)
+R management E 17:29 | To reduce risk, sell an out-of-the-money option against the bought one: a bull call spread on the break up, a bear put spread on the break down. | "I'll also hedge the strategy by doing a OTM sell, basically creating a spread"
+R setup E 03:19 | The same 11:00-11:15 NIFTY range and confirmations as J27-02. | "I'll set a range of 11:00 a.m. to 11:00 15 a.m."
+T duplicate | the signal and the exits are J27-02's; only the option leg changes, which the desk's index proxy cannot express
+D J27-02 | same range, filters, exits and flat time; the spread is an order-leg choice
+C performance | 19:48 | the spread "isn't quite working out": profitable in FY 2026-27, not in FY 2025-26 | FYERS platform backtest | "Looks like the spread isn't quite working out"

@@ -1,0 +1,7 @@
+video: 47uBYwH9yCk
+topic: india_stocks
+module: intraday-stocks
+summary: Fortune Talks on choosing timeframes (English, 2022): positional, swing, intraday (5 and 15 minutes most used) and scalping styles; multiple-timeframe analysis where the larger timeframe sets the trend and the smaller gives the trigger and the entry, with a factor of 3 to 6 (often 5) between them (for intraday: 1 hour, 15 minutes, 5 minutes); examples with a swing low support and a 20/50 moving-average crossover as triggers. It is a framework for picking timeframes with no complete entry, stop and exit rule set, so the card has no strategy (it is the owner's pointer on timeframe selection).
+instruments: NSE stocks; NIFTY
+timeframes: 1M, 1w, 1d, 1h, 15m, 5m
+style: intraday

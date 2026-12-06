@@ -1,0 +1,21 @@
+video: ALO4X8QgJE4
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Marathi (Jyoti Karande Ingale) on the 5-minute opening range breakout for stocks. Mark the high and low of the first 5-minute candle (9:15); the range is a no-trade zone. When a later candle breaks the high and closes above it, buy at the next candle (a close below the low sells). The stop is that breakout candle's low (or the previous candle's low) and the target twice the stop (or equal to it); after the target the day's trade is done. Pick stocks from the NIFTY 500 list that have already moved at least 1-2% up or down. She claims a 60-65% winning probability. Complete; the movers' time and count are not given.
+instruments: NSE stocks (NIFTY 500)
+timeframes: 5m, 15m
+style: intraday
+= J71-02 | First 5-minute candle range: a 5-minute close beyond it enters next candle, stop at the breakout candle's other end, 1:2 (stocks already moving 1%+)
+R setup E 01:20 | After the open mark the first 5-minute candle's high and low. | "maarket opan jhaalyaanantar pahilyaa paach minitaachyaa kedalachaa haay"
+R no_trade E 02:09 | Inside that range is the no-trade zone. | "haa maajhaa no treding jhon aahe"
+R entry E 02:50 | After the high breaks, wait for the candle to close (then trade the next candle). | "haay brek jhaalyaanantar kedal klojingachaa vet"
+R stop E 03:02 | The stop is the breakout candle's low, or the previous candle's low. | "tumhee ivn stop los kedalachaa lo kinvaa preeviyas kedalachaa lo pan plen karoo shakataa"
+R target E 03:11 | The target is twice the stop, or equal to it. | "aani jitakaa tumachaa stop los yeto tyaachyaa dabal kinvaa titakach tumhee taarget plan karaa"
+R no_trade E 03:27 | After the target the day's trade is over. | "maajhaa aajachyaa divasaachaa tred sanpalaa"
+R market E 06:04 | Stocks from the NIFTY 500 list, | "tumhee niphtee 500"
+R filter E 06:16 | that have already moved at least 1-2% up or down. | "talist ek don%chaa mu jhaalaay ap kinvaa daaoon saaeed"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); stocks whose change from the previous close is at least +1% (for longs) or at most -1% (for shorts) at the signal candle's close. | ""
+R entry A - | From the 09:20 candle to 14:45, the first 5-minute close above the 09:15 candle's high (below its low) buys (sells) at the next open; one trade per stock a day. | ""
+R stop A - | Stop at the breakout candle's low (high); target 2R; out at 15:10. The desk's sizing applies. | ""
+T with_assumptions | the movers filter is read at the breakout candle's close (her time is not given); 1:2 chosen of her 1:1 or 1:2
+C win rate | 03:35 | 60-65% winning probability | - | "yaachee vining probebilitee 60% too 65%"

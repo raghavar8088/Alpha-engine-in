@@ -1,0 +1,15 @@
+video: cijhxVHDzMw
+topic: india_swing
+module: premium-strategies
+summary: Learn2Trade session 26 (2021): powerful stocks are those in the 52-week high zone (or at a five-year high) with heavy delivery, found with a StockEdge combination scan (52-week high plus delivery); with the Supertrend positive and the relative strength rising, the stock is bought when it comes back to a demand zone or consolidates rather than right after the jump, and a multi-year breakout can be held longer. The 2021 auto-captions are badly garbled (full of 'sabsakraaib'): no stop or target is readable. Not coded: the selection needs a 52-week (or five-year) high and delivery data, which the desk does not have.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= J16-08 | 52-week high zone with heavy delivery (StockEdge combination scan), Supertrend positive, bought on a pullback to demand
+R market E 06:57 | Good stocks are found in the 52-week high zone. | "to doston 52-week haaee jon men vah mere lie achchhe stok main unhen pojitiv dhoondhoongee"
+R market E 13:48 | The combination scan: 52-week high plus delivery. | "konbineshan hogaa 52-week plas dileevaree hai huaa hai"
+R filter E 09:57 | Delivery has come in, so it is a rising stock. | "isakaa matalab yah stok tejee vaalaa song hai"
+R entry E 09:57 | Not right away: wait until it consolidates or dips a little. | "jab tak yah thoraa der yaa kansolidet naheen karataa hai"
+R entry E 12:14 | Near 500 it is at a demand zone with the Supertrend positive: a good place to buy. | "to yah apane ko 500 ke paas mil rahaa hai to achchhee baat hai ki supar tren bhee pojitiv dimaand ke paas"
+R market E 16:55 | Many stocks trade at their five-year high. | "itane saare stok hai jo pichhale paanch saal kaa haaee par tred kar rahaa hai"
+T blocked | the selection needs the 52-week (or five-year) high, beyond the desk's 56 sessions, and delivery data the desk does not have; the demand zone is drawn by eye; no stop or target is readable in the garbled captions

@@ -1,0 +1,36 @@
+video: wkuQAbLZnUw
+topic: india_swing
+module: premium-strategies
+summary: Siddharth Bhanushali's "Blast" swing strategy for stocks on daily candles, after a general swing-trading primer. Trade only while the 44-day moving average (the average of the last 44 closes) is rising; in that uptrend look for a double bottom: the price dips, bounces a little and comes back to the level of the first dip, whether that is above, on or slightly below the 44 MA. Buy above the high of the bullish candle at the second bottom, stop below its low, targets 1:2 and 1:3 (1:5 when market, sector and stock are very bullish). Stocks from the NIFTY 100, no penny or illiquid stocks; no swing trades around big news or in a flat market. A second entry on the break of the W's neckline (deeper stop) and two optional filters (a big volume on the entry candle, an RSI divergence) are mentioned but not coded. The double bottom's tolerances, the MA's slope test and the order's validity are not in the video (assumed).
+instruments: NSE stocks (NIFTY 100)
+timeframes: 1d
+style: swing
+= J20-01 | Blast: a rising 44-day SMA and a double bottom; buy above the second bottom's bullish candle, stop below its low, half at 1:2 and the rest at 1:3 (daily swing)
+R timeframe E 04:54 | Daily candles for the entry and the exit; the weekly chart may be used to select stocks. | "par delee pe entree end egjit donon aapako karanaa hai"
+R market E 05:36 | Look for momentum stocks among the NIFTY 100. | "it vud bee laaik niphtee 100 kud bee d gud skript list"
+R filter E 06:12 | Avoid penny stocks and illiquid stocks. | "vhaat yoo shud avoyad ij a penee staks"
+R no_trade E 09:12 | No swing trades around big news: a budget, elections, policy news, big results. | "sabase baraa taaim jab sving treding naheen karanaa chaahie vo hai bare nyooz ke taaim par"
+R no_trade E 09:56 | No swing trades in a flat, choppy market. | "jab maarket is tareeke se itanaa kansolideshan men ho vo taaim par hamen avoid karanaa chaahie"
+R indicator E 16:01 | The 44 moving average: the last 44 days' closes added up and divided by 44. | "pichhale 44 din ke klojing praais ko plas karoge, divaaid baay 44 karoge"
+R setup E 15:06,18:04 | The first condition: the 44 MA is rising. | "maarket kandeeshan jo aapakaa hai vo honaa chaahie 44 mooving evarej raaijing vaalaa"
+R setup E 18:04 | While the MA rises, a double bottom: the price goes up, dips a little, rises a little and comes back to the level of the first dip. | "maarket thoraa saa neeche aayaa thoraa oopar gayaa phir vahee leval pe aayaa jahaan pe pahale thaa"
+R setup E 18:46,19:36 | The double bottom may stay away from the MA, touch it, or form slightly below it: all three are fine. | "jahaan par mooving evarej ke neeche thoraa saa aapako vah dabal botam milataa hai"
+R entry E 22:22 | The entry candle is the bullish candle at the second bottom. | "kaindal daits a pikchar paraphekt dabal botam on d 44 mooving evarej"
+R entry E 27:14 | Buy above that candle's high, stop below its low. | "so baay abav d haaee, stop los bilo d lo end yoo no d rijalts a blaast"
+R stop E 28:37 | The stop goes below that low. | "ek paraphekt stop los lagaanaa us lo ke neeche baraa jarooree hai"
+R target E 18:46,28:37 | Targets 1:2 and 1:3; up to 1:5 when the market, the sector and the stock are very bullish. | "stop los bilo d lo end maainas too end three taaraget"
+R entry E 23:03 | A second entry: on the break of the W's neckline, with a much deeper stop (not coded). | "sekand aporchunitee hai isakaa nek laain brek hote hee"
+R filter E 27:56 | Optional: a big volume on the entry candle (not coded). | "aap aapakee entree kaindal men volyoom bhee aid kar sakate ho"
+R filter E 29:17 | Optional: an RSI divergence at the double bottom (not coded). | "agar aapako daayavarjens milataa hai dabal botam ke saath men"
+R sizing E 13:47 | Start with a small risk (Rs 50-200) a trade for a 21-trade trial. | "chhotaa-chhotaa risk lekar ke 21 tred karo"
+R market A - | Desk version: the NSE daily stock pool (NSED), long only, held overnight, on the pool's liquid days only (a 20-session mean turnover of at least Rs 10 crore and a previous close of at least Rs 50: no penny or illiquid stocks); the pool stands in for the NIFTY 100 (no index list on the desk); the news and flat-market no-trade rules are not coded; the desk's daily sizing applies. | ""
+R indicator A - | The 44 SMA of the daily closes; rising = above its value 5 sessions earlier. | ""
+R setup A - | First bottom: a daily low below the lows of the 3 candles on each side, 5 to 40 sessions before the signal candle (the latest that fits); the second bottom (the signal candle's low) within 1.5% of it; between the two, a high at least 3% above the first bottom and no low below the lower of the two bottoms; the second bottom no more than 3% below the 44 SMA. | ""
+R entry A - | Signal candle: a green daily candle whose low is the lowest of the last 5 sessions; stop-buy at its high, valid the next 3 sessions; no new signal while one is pending. | ""
+R stop A - | Stop at the signal candle's low (the second bottom). | ""
+R target A - | Half at 2R and the rest at 3R, the stop unchanged after the half; no time exit (the video gives none). | ""
+T with_assumptions | the double bottom's tolerances (1.5% level match, a 3% bounce, at most 3% below the MA, a 3-candle pivot, 5-40 sessions apart), the MA's slope test, the order's validity and the split of the two targets are not in the video (assumed); the neckline entry and the volume and RSI-divergence filters are not coded
+V same level | setup | 18:04 | 'phir vahee leval pe aayaa' gives no tolerance | the second bottom within 1.5% of the first
+V a little up | setup | 18:04 | 'thoraa oopar gayaa' gives no size | a high at least 3% above the first bottom in between
+V slightly below the MA | setup | 19:36 | 'mooving evarej ke neeche thoraa saa' gives no size | the second bottom at most 3% below the 44 SMA
+U The desk library's YT-12a (Siddharth Bhanushali, 44 SMA bullish candle, daily; catalogue only) is his older 44 MA method; this video adds the double bottom and calls it new.

@@ -1,0 +1,25 @@
+video: ViH9XBUVNo8
+topic: india_stocks
+module: intraday-stocks
+summary: Abhishek Kar's "simplest" beginner intraday setup on 5-minute candles of NSE stocks: a volume spurt, a break of the day's high (he relates it to the high of the first half-hour range, the ORB idea), the VWAP as confirmation (above it is bullish) and a favourable risk-reward: at least 1:1, best 1:2, booking half at 1:1 and the rest at 1:2. If price later falls back through the VWAP after a retest, exit. The examples are long breakouts taken from an app's signals; the volume spurt is never quantified and the stop is only shown in an example (57.5 under an entry near 58.75), so the stop level is taken from his VWAP exit rule.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J76-02 | Day-high breakout on a volume spurt above the VWAP: half at 1R, the rest at 2R, stop and exit under the VWAP (5-minute stocks)
+R timeframe E 03:36,04:52 | Use 5- or 15-minute candles; he prefers the 5-minute candle. | "kaun saa ham prephar karenge apanaa phaaiv minat kaa kaindal"
+R market E 10:07 | Always pick NSE stocks: the liquidity and spreads are better. | "vee olavej pik enaesasee kaa stok kyon likviditee usamen betar rahatee hai"
+R setup E 07:05 | Only volume is added to the chart: the volume spurt is the first condition. | "main sirph volyoom aid kar rahaa hoon"
+R entry E 10:47,07:29 | The second condition is the break of the day's high, with a good amount of volume. | "aap pahale vet karo us din ke haaee kaa kaindal ko brek aaut vith a gud amaaunt oph volyoom"
+R entry E 10:54 | Breaking the high of the range formed in the first half hour is the ORB idea. | "jo pahale aadhe ghante kaa jo ek renj kaa haaee ban gayaa usako bhee agar jab vo tor detaa hai"
+R filter E 11:01,12:07 | Staying above the VWAP is always beneficial; the VWAP is the confirmation. | "vee vap ke agar oopar rahataa hai it ij olavej beniphishiyal"
+R entry E 11:53,12:00 | The rules: a volume spurt (one), the day's high broken (two). | "aapake paas ek volyoom spart honaa chaahie nanbar van"
+R target E 12:21,12:27 | Risk-reward at least 1:1, most favourable 1:2: book 50% of the quantity at 1:1 and keep the other 50% for 1:2. | "most phevarebal ij 1:2 aap kyaa kar sakate ho 1:1 p apane 50 par kvaantitee ko nikaal do"
+R exit E 11:18,11:44 | If after a retest of the VWAP it suddenly falls, exit: it has gone under the VWAP. | "aapako aaeediyalee egjit kar lenaa chaahie bikoz kaaphee taaim se ye vav aap ke nee neeche chale gayaa"
+R stop I 11:44 | The VWAP is the level whose loss ends the trade, so the protective stop sits under the VWAP. | "agar jab yah reetest karake agar achaanak se neeche girataa hai"
+R stop E 08:13 | In the example the stop was 57.5 with a 1:1 ratio (how it was placed is not explained). | "ek stop los 57.5 to 1:1 ke ek resho ke saath"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock; long only (every example is a breakout above the day's high). | ""
+R entry A - | From 09:45 (the first half hour complete) to 14:45: the first 5-minute candle of the day that closes above the highest high of all earlier candles of the session, above the session VWAP, with its volume at least 2x the mean volume of the 10 candles before it; buy at the next open; one trade per stock a day. | ""
+R stop A - | Stop 0.05% under the session VWAP at the signal candle; no trade when that stop is less than 0.2% under the close (a breakout sitting on the VWAP leaves no room for the 1:1 / 1:2 plan). | ""
+R exit A - | Half at 1R, the stop then moves to the entry, the rest at 2R; also out at the next open after a 5-minute close under the VWAP; out at 15:10. Desk sizing (0.25% risk per trade). | ""
+T with_assumptions | the volume spurt is not quantified; the stop is only implied by the VWAP exit rule (the example's 57.5 stop is not explained); the entry window is assumed; the video cuts the position size when a VWAP retest fails to turn up (11:08, not coded) and exits once price has stayed under the VWAP 'for quite some time' (11:44), coded as the first 5-minute close under it
+V volume spurt | R3 | 07:05 | never quantified | candle volume at least 2x the mean of the 10 candles before

@@ -1,0 +1,18 @@
+video: -MJlr2Hds7g
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Burner explains Candle Range Theory on crypto charts (Delta Exchange). Pick a big candle of a larger timeframe (he uses a strong 4-hour rejection candle) and mark its high and low. On 15 minutes, never trade the first break of that range: wait for the sweep beyond the high or low and for price to come back inside the range; if it then turns away from the swept side, trade against the sweep, with the stop at the sweep's extreme, the first target at the middle of the range and the second at its far edge. The reference candle is chosen by eye ("any big candle you understand well") and the turn after the return is read from the chart, so the method is not coded.
+instruments: crypto perpetuals (Delta Exchange); the method is general
+timeframes: 4h, 15m
+style: intraday
+= J26-04 | Candle Range Theory: a big 4-hour candle's range, a 15-minute sweep of one side and a return inside, trade against the sweep, stop at the sweep, targets mid-range and the far side
+R setup E 10:02 | Find a candle of a larger timeframe and mark its high and low. | "ek kaindal aapane phaaind aaut karanee hai koee bare taaim phrem kee"
+R timeframe E 10:02 | He marks a 4-hour candle (the biggest one). | "mainne yahaan par phor aavar kaa kaindal ko taaim phrem ko aaidentiphaaee kiyaa"
+R no_trade E 10:02 | The first breakout or breakdown of the range is never entered. | "pahalaa brekaaaut yaa brekadaaun detaa hai. nevar entar"
+R setup E 10:44 | Wait for the sweep and for price to come back inside the range. | "vaapas maarket kisake andar aa gayaa? renj ke andar aa gayaa"
+R timeframe E 15:34 | The trade is planned on 15 minutes. | "main gayaa 15 minat taaim phrem men"
+R entry E 16:56 | Back in the range after sweeping the lows, a pullback and a move up again gives the long entry (short if it falls back from a swept high). | "pulabaik dene ke baad vaapas oopar chalaa gayaa. meree entree banatee hai"
+R stop E 11:26 | The stop is the low of the liquidity sweep. | "is likviditee sveep kaa lo aapakaa esael banataa hai"
+R target E 17:36 | The first target is the middle of the range, the second its far edge. | "pahalaa taaraget mid oph d renj hotaa hai"
+T incomplete | the reference candle is chosen by eye (a big 4-hour rejection candle "you understand well"), and the turn after the return into the range is read from the chart; a crypto (4-hour) set-up with no stated way to pick the candle on NSE stocks
+U Which larger-timeframe candle is the reference: the previous one, or any big candle found by eye?

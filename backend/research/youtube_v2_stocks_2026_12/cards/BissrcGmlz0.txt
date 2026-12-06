@@ -1,0 +1,17 @@
+video: BissrcGmlz0
+topic: india_stocks
+module: intraday-stocks
+summary: Samco Securities' Chartink tutorial (the owner's pointer; Hindi; no captions, transcribed with Whisper on this PC, several passages garbled). It shows how to log in, create a scan and save scans to a dashboard. The worked example is the open = high / open = low screen intraday traders use: open = low means bullish sentiment, open = high bearish, narrowed by a gap filter (the bearish scan keeps stocks whose open is below the previous day's low; the bullish one a gap-up open), then the dashboard and the backtest page are shown. No entry trigger, stop, target or exit is given and he says the screeners are for education only. It is the same scan as Samco's J05-02 (also without a trade plan), so nothing new is coded.
+instruments: NSE stocks (cash segment)
+timeframes: 1d
+style: intraday
+= J05-04 | Chartink open = low (bullish) / open = high (bearish) scan with a gap beyond the previous day's range, built step by step: the same scan as J05-02, no trade plan
+R setup E 05:16 | A simple strategy intraday traders use a lot: open equal to high and open equal to low. | "ek sinpal see startajee banaate yo kee intraade tretars kaaphee jaadaa istamaal karate hai"
+R setup E 05:46 | Open = high means the stock is heading down (bearish). | "to apan is equal to high to matlab hai ki stoks neeche kee taraph jaa rahe hai"
+R setup E 05:53 | Open = low means bullish sentiment in the stock. | "aur agar apan is equal to low hotaa hai, to stoks men boolesh sentemant hai"
+R filter E 10:27 | Too many stocks pass, so one more filter is added: a gap-down opening for the bearish scan. | "ek aur philtar lagaa dete hai aur ye philtar kyaa rahegaa gaaap daaun apaning kaa"
+R filter E 10:38 | The bearish filter: today's open below the previous day's low. | "we will put latest open is lower than, is less than 1 day ago's low"
+R filter E 10:38 | The bullish scan takes a gap-up opening. | "to jaise kee ham ne bhulish shakan ke lie gaaap ap apaning de"
+T duplicate | the same open = high / open = low scan with a gap beyond the previous day's range as J05-02 (Samco's earlier video); no entry, stop, target or exit is stated; he says the screeners are for education only
+D J05-02 | the same scan, and neither video gives a trade plan
+U several passages of the Whisper transcript repeat one word ('aap aap aap ...') where the speech was not transcribed; parts of the scan are shown on screen only

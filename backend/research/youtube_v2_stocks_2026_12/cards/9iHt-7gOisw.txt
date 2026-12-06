@@ -1,0 +1,27 @@
+video: 9iHt-7gOisw
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Kannada (CA Akshatha Udupa) teaches a scalping setup for NIFTY, Bank NIFTY or any stock on 3- or 5-minute Heikin Ashi candles with three indicators: a 200-period moving average as the trend filter (above it only buys, below only sells), RSI (14) with only the 50 level, and a default Supertrend used to trail the stop. Buy when the Heikin Ashi candle is green and closes above the 200 average, the Supertrend is green and RSI is above 50, right after that candle closes, at the normal-candle price; sell in the mirror case. Exit on whichever breaks first: the candle turning red, a close below the 200 average, the Supertrend turning red, or RSI below 50 (for NIFTY a fixed 40 points on spot or futures, 20 on options). Complete; the stock timeframe is left to the stock's price.
+instruments: NIFTY, Bank NIFTY, NSE stocks (Reliance, HDFC Bank)
+timeframes: 3m, 5m
+style: scalping
+= J55-05 | Heikin Ashi scalp: green candle above the 200 average, Supertrend up and RSI over 50 buys; out when any of the four turns (5-minute stocks)
+R timeframe E 01:53 | Scalping on 3- or 5-minute candles. | "ತ್ರೀ ಮಿನಿಟ್ಸ್ ಟೈಮ್ ಫ್ರೇಮ್ ಅಥವಾ ಫೈವ್ ಮಿನಿಟ್ಸ್ ಟೈಮ್ ಫ್ರೇಮ್ ಅನ್ನ ಯೂಸ್ ಮಾಡಬಹುದು"
+R market E 01:39 | It can be applied to any stock as well as NIFTY and Bank NIFTY. | "ಯಾವುದೇ ಒಂದು ಸ್ಟಾಕ್ ಮೇಲಾದರೂ ನೀವು ಇದನ್ನ ಅಪ್ಲೈ ಮಾಡಬಹುದು"
+R indicator E 02:23 | Heikin Ashi candles instead of normal candles. | "ನಾವಿಲ್ಲಿ ನಾರ್ಮಲ್ ಕ್ಯಾಂಡಲ್ಸ್ ಅನ್ನ ಯೂಸ್ ಮಾಡದೆ ಹೈಕನಾಶಿ ಕ್ಯಾಂಡಲ್ಸ್ ಅನ್ನ ಯೂಸ್ ಮಾಡ್ತೇವೆ"
+R indicator E 04:10 | A 200-period moving average. | "ನಾವಿಲ್ಲಿ 200 ಮೂವಿಂಗ್ ಆವರೇಜ್ ಅನ್ನ ಯೂಸ್ ಮಾಡ್ತೇವೆ"
+R filter E 05:09 | Below the 200 average look only for sells (above it only buys). | "ನಿಫ್ಟಿ ಅಥವಾ ಸ್ಟಾಕ್ 200 ಮೂವಿಂಗ್ ಆವರೇಜ್ ಗಿಂತ ಕೆಳಗೆ ಇರುತ್ತೋ ಆಗ ನಾವು ಸೆಲ್ಲಿಂಗ್ ಅಪೋರ್ಚುನಿಟಿಯನ್ನ ಮಾತ್ರ ನೋಡಬೇಕು"
+R indicator E 05:52 | RSI (default 14) with only the 50 level considered. | "ನಾವು ಆರ್ ಎಸ್ ಐ 50 ಅನ್ನ ಮಾತ್ರ ಕನ್ಸಿಡರ್ ಮಾಡ್ತೇವೆ"
+R indicator E 06:10 | The Supertrend is used to trail the stop-loss. | "ಸ್ಟಾಪ್ ಲಾಸ್ ಟ್ರೇಲಿಂಗ್ ಗೋಸ್ಕರ ಅದು ಸೂಪರ್ ಟ್ರೆಂಡ್"
+R indicator E 06:28 | The Supertrend keeps its default settings. | "ನಾವು ಡಿಫಾಲ್ಟ್ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನೇ ಯೂಸ್ ಮಾಡುವಂತದ್ದು"
+R entry E 07:18 | For a buy the Supertrend being green is very important (with the candle above the 200 average and RSI above 50). | "ಸೂಪರ್ ಟ್ರೆಂಡ್ ಇಂಡಿಕೇಟರ್ ಗ್ರೀನ್ ಇರುವಂತದ್ದು ತುಂಬಾ ಇಂಪಾರ್ಟೆಂಟ್ ಬೈಯಿಂಗ್ ಮಾಡೋದಾದ್ರೆ"
+R entry E 07:33 | As soon as that confirmation candle closes, buy. | "ಈ ಕ್ಯಾಂಡಲ್ ಕ್ಲೋಸ್ ಆದ ಕೂಡಲೇ ನೀವು ಬೈ ಮಾಡಬಹುದು"
+R entry E 07:55 | Enter at the normal candle's price, not the Heikin Ashi price. | "ಪ್ರತಿ ಸಲ ನಿಮಗೆ ಎಂಟ್ರಿ ಸಿಕ್ಕಿದಾಗ ನೀವು ನಾರ್ಮಲ್ ಕ್ಯಾಂಡಲ್ ಗೆ ಚೇಂಜ್ ಮಾಡ್ಕೊಂಡು ಆ ಪ್ರೈಸ್ ಗೆ ಎಂಟ್ರಿಯನ್ನ ತಗೊಳ್ಬೇಕು"
+R exit E 09:10 | Exit when the candle turns red or price comes below the 200 average, | "ಕ್ಯಾಂಡಲ್ ಕಲರ್ ರೆಡ್ ಆದಾಗ ಅಥವಾ ಈ ನಿಫ್ಟಿ 200 ಮೂವಿಂಗ್ ಆವರೇಜ್"
+R exit E 09:17 | or the Supertrend turns red, or RSI comes below 50, | "ಗಿಂತ ಕೆಳಗೆ ಬಂದಾಗ ಅಥವಾ ಸೂಪರ್ ಟ್ರೆಂಡ್ ಇಂಡಿಕೇಟರ್ ರೆಡ್ ಆದಾಗ ಅಥವಾ ಆರ್ ಎಸ್ ಐ 50 ಬಿಲೋ ಬಂದಾಗ"
+R exit E 09:27 | whichever condition breaks first. | "ಯಾವ ಕಂಡೀಶನ್ ಮೊದಲು ಬ್ರೀಚ್ ಆಗುತ್ತೋ ಆಗ ಕೂಡ ನೀವು ಎಕ್ಸಿಟ್ ಆಗಬಹುದು"
+R target E 09:30 | For NIFTY a fixed exit: 20 points on options, 40 points on futures (not used for stocks). | "ಆಪ್ಷನ್ಸ್ ಅಲ್ಲಿ 20 ಪಾಯಿಂಟ್ಸ್ ಫ್ಯೂಚರ್ ಅಲ್ಲಿ ಟ್ರೇಡ್ ಮಾಡೋದಾದ್ರೆ 40 ಪಾಯಿಂಟ್ಸ್"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5) on 5-minute candles; Heikin Ashi values from them; SMA 200, RSI (14) and Supertrend (10, 3) computed on the Heikin Ashi open-high-low-close, continuous across sessions. | ""
+R entry A - | From 09:20 to 14:45, a 5-minute close where all four agree (Heikin Ashi green, its close above the SMA 200, Supertrend up, RSI above 50) after a candle where they did not: buy at the next open; mirror for shorts. At most 4 trades per stock a day. | ""
+R stop A - | Stop at the Supertrend line of the signal candle, trailed to each later candle's Supertrend line; exit at the next open after the first candle on which any of the four conditions fails; out at 15:10. The desk's sizing applies. | ""
+T with_assumptions | 5 minutes chosen of her 3 or 5 (for stocks she leaves it to the price); the average type (simple), the Supertrend default (10, 3) and indicators on Heikin Ashi values are assumed; the trade cap is ours

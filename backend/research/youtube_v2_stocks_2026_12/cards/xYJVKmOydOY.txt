@@ -1,0 +1,25 @@
+video: xYJVKmOydOY
+topic: india_stocks
+module: intraday-stocks
+summary: Breakout with Motilal Oswal (Shashank Gudpa) combines the opening range breakout with the VWAP. Mark the high and low of the first 15-minute candle (9:15-9:30); when a later candle breaks the range and closes beyond it, enter on the next candle, long above the range and short below it, but only on the VWAP's side (no long below the VWAP, no short above it). The stop goes a little beyond the previous (breakout) candle and the target is 1:2; the stop can instead follow the VWAP (exit on a close back across it) and profits can be trailed. Shown on NIFTY futures on 15 minutes; 5 or 15 minutes both work; trades usually end within four or five candles. After an up break, a later break of the day's low can be entered again the other way (trends often reverse around 12:00). Complete; the stop buffer is not given; the video shows the method on NIFTY only.
+instruments: NIFTY futures (desk: NSE stock pool)
+timeframes: 15m, 5m
+style: intraday
+= J60-02 | First 15-minute range broken by a 15-minute close on the VWAP's side: enter next candle, stop beyond the breakout candle, 1:2; once more the other way when the day's opposite extreme later breaks
+R setup E 02:25 | The range is the 9:15-9:30 candle on the 15-minute timeframe. | "bas ye 9:15 too 9:30 vaalaa kaindal hai kyonki ham abhee 15 minat ke taaim phrem pe baithe hain"
+R entry E 03:15 | Above the range buy, below the range sell. | "agar ye praais renj ke oopar jaataa hai to ham baay inishiet karate hain aur agar renj ke neeche jaataa hai to sel inishiet karate"
+R entry E 03:46 | Only when a candle breaks the range and also closes beyond it does he enter. | "agar ye kaindal ne klojing bhee diyaa hai brek pe to yahaan pe main yoojualee ek entree le letaa hoon"
+R entry E 03:52 | The position is taken on the next candle. | "nekst kaindal pe main short pojeeshan le letaa hoon"
+R stop E 05:19 | The stop goes a little beyond the previous (breakout) candle. | "isakaa main preeviyas kaindal kaa thoraa neeche rakhoongaa stop los"
+R target E 03:59 | Risk-reward 1:2. | "yoojualee vee doo a 1:2 risk rivord reshiyo"
+R filter E 08:42 | Below the VWAP do not take the long entry, | "agar aap entree le rahe ho aur veevaip ke neeche ho to aap phir bhee mat lo entree"
+R filter E 08:48 | only when price is above the VWAP (below it for shorts). | "agar praais veevaip ke oopar hai to hee aap entree le sakate ho"
+R timeframe E 08:57 | It can be done on 5 or 15 minutes. | "ye cheej aap 5 minats men bhee kar sakate ho, ye cheej aap 15 minats men bhee kar sakate"
+R management E 09:26 | Alternatively the VWAP can be the trailing stop. | "aap veevaip ko hee leke chal sakate ho kyonki veevaip ij laaik a treling mooving evarej onalee"
+R entry E 07:31 | After an up break, if price later breaks the day's low you can take an entry again (the other way). | "de lo brek karane pe bhee aap entree dobaaraa le sakate ho"
+R entry E 07:31 | The reason: the trend usually reverses around 12:00. | "12:00 ke aasapaas trend rivarsal ho jaataa hai"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15) with the session VWAP from real volume; the stock pool is the desk's transfer of a method the video shows on NIFTY only (01:36). | ""
+R entry A - | From the 09:30 candle to 14:30, the first 15-minute close beyond the 09:15 candle's range is traded at the next open only if it is on the VWAP's side (above the high and above the VWAP buys; below the low and below the VWAP sells); otherwise that first break is not traded. After that first close beyond the range (traded or not), the first later 15-minute close beyond the day's opposite extreme so far (below the lowest low of the session's earlier candles after an up break; above the highest high after a down break) is traded the other way at the next open, again only on the VWAP's side; then the day is done. At most two trades per stock a day, one position at a time (the second also after a target). | ""
+R stop A - | For either trade: stop 0.05% beyond its breakout candle's low (high); target 2R; out at 15:10. The VWAP trail and the profit trail are not coded. | ""
+T with_assumptions | the stop buffer ('a little below') is ours; of his two stops the candle stop with 1:2 is coded; the re-entry is read as a close beyond the session's opposite extreme so far, after a first close beyond the range whether or not it was traded; the video shows the method on NIFTY only (01:36): the stock pool is the desk's transfer
+V a little below | R5 | 05:19 | no size | 0.05% of price

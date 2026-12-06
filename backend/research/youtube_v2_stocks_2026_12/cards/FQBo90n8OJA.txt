@@ -1,0 +1,30 @@
+video: FQBo90n8OJA
+topic: india_stocks
+module: intraday-stocks
+summary: Lemonn (Darshan Rathod) teaches a five-candle intraday method for the cash market on 15-minute candles. A scanner run around 10:30 picks the stocks where at least five 15-minute candles have formed inside the day's first 15-minute candle. A break of the first candle's high is the long entry, a break of its low the short entry; the stop is the lowest low (highest high for shorts) of the five inside candles, not the first candle's other end; the exit is around 3:15 PM, with no target. Risk is 1% of capital per trade, sized from entry and stop. Complete; the break buffer, the last entry time and the exact moment the scanner counts five candles are left open.
+instruments: NSE stocks (cash market)
+timeframes: 15m
+style: intraday
+= J08-01 | Five 15-minute candles inside the first 15-minute candle: its high (low) broken, stop past the five candles, out at the close of the day (15-minute)
+R market E 01:27 | Intraday only, in the cash market. | "ham isamen sirph aur sirph intraade tred karane vaale hain aur ham yahaan pe kaish maarkets men hee tred karenge"
+R timeframe E 01:24 | The 15-minute timeframe. | "ye sabase pahale samajho ki hamaaraa pahalaa rool kyaa hai ki ham 15 minat kaa taaim phrem"
+R setup E 01:35 | After the first 15-minute candle, five 15-minute candles must form inside it. | "15 minat kee jaise hee ek kaindal ban jaatee hai, usake andar mujhe paanch kaindal chaahie"
+R setup E 02:03 | The stocks are selected at 10:30 by running the scanner: five candles inside the first 15-minute candle. | "ko main 10:30 pe selekt kar loongaa. to mujhe kyaa karanaa hai ki maarkets men 10:30 pe aanaa hai"
+R setup E 02:10 | The scanner condition: inside the first candle five different 15-minute candles. | "15 minat kaindal pahalee kaindal ke andar paanch alag-alag jo hai vah kaindal bananee chaahie"
+R setup E 07:08 | Five is the minimum; more inside candles do not matter. | "bat paanch kaindal minimam ek partikular kaindal ke andar jo hai vo bananee chaahie"
+R entry E 02:34 | Mark the first candle's high and its low. | "mujhe isakaa haaee maark kar denaa hai sabase pahale aur mujhe isakaa lo maark kar denaa"
+R entry E 02:50 | The high breaking is the long entry. | "meraa haaee jo hai vo yahaan pe brek ho gayaa. to meree long saaid kee entree jo hai vo yahaan pe ho gaee"
+R stop E 02:58 | Long stop: the lowest low among the five candles. | "meraa stop los ye jo paanch kaindal banee hai usamen se loest lo kee kaindal kaun see hai"
+R entry E 04:04 | Short: the first candle's low breaking. | "it meens kaindal kaa lo brek ho rahaa hai pharst kaindal kaa"
+R stop E 04:07 | Short stop: the highest high of the five candles, not the first candle's high. | "hamen jo pharst kaindal hai usakaa haaee naheen selekt karanaa. jo paanch kaindal kaa haaeeest haaee hai"
+R exit E 03:31,04:14 | Exit at 3:15, when the 3:00 candle closes. | "to 3:15 pe main is stoks men se jo vo egjit le loongaa"
+R sizing E 05:34 | Risk 1% of capital per trade; the quantity comes from the entry and the stop. | "1% mujhe mere kaipital ke oopar jo hai vo risk lenaa hai. risk par tred meraa 1% hai"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), every stock whose session started at 09:15 (the video's scanner runs over the cash market); the desk's sizing (0.25% of equity at risk) applies, not the video's 1%. | ""
+R setup A - | The first candle is 09:15-09:30; the five candles 09:30, 09:45, 10:00, 10:15 and 10:30 must each have a high at or below its high and a low at or above its low; the setup is known when the fifth closes at 10:45. | ""
+R entry A - | From 10:45: a stop-buy 0.05% above the first candle's high and a stop-sell 0.05% below its low, the first to fill cancelling the other, valid until the 14:30 candle ends (14:45); one trade per stock a day. | ""
+R stop A - | Stop at the lowest low of the five candles for a long, the highest high of the five for a short. | ""
+R exit A - | No target; out at 15:10 (the desk's square-off, five minutes before the video's 15:15). | ""
+T with_assumptions | the break buffer and the last entry time are not in the video; the scanner runs at 10:30 but the fifth inside candle closes at 10:45, so the desk counts five complete candles; out at 15:10 instead of 15:15
+V 10:30 scanner | R4 | 02:03 | at 10:30 only four 15-minute candles after the first have closed, yet five are required | five complete candles, armed at 10:45
+C performance | 06:44 | about 100 points on Torrent Pharma in the example | one example trade | "it meens motaa-motee mainne 100 point kaa prophit kiyaa intraade men"
+C performance | 07:46 | more than 100 points on Sundaram Finance in the example | one example trade | "seedhaa meraa taaraget aayaa 4663 ke aasapaas mor den 100 points kaa jo hai vo hamane yahaan pe prophit kiyaa"

@@ -1,0 +1,7 @@
+video: wzDKaB7kt4E
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Malayalam: a VWAP trading strategy. The only caption track is an English auto-caption of Malayalam speech with 35 words: unreadable, so no rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

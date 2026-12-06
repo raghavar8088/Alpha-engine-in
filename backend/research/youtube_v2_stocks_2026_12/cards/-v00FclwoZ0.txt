@@ -1,0 +1,22 @@
+video: -v00FclwoZ0
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Kannada (Vinay Shetty): F&O stocks that by about 9:30 are up 3% or more and have broken the previous day's high (down 3% or more through the previous day's low for shorts). On the 5-minute chart, no trade in the first 15 minutes; mark the first 15 minutes' high (low); when a 5-minute candle closes above it with at least half its body beyond the line, enter at the next candle's open. The stop is the previous 15-minute candle's low (or a 5-minute close below the VWAP); take 1:1 or trail. The 9 EMA pullbacks are shown as later chances.
+instruments: NSE F&O stocks
+timeframes: 5m, 15m
+style: intraday
+= J87-02 | 3% movers through the previous day's high (low): a 5-minute close beyond the first 15 minutes' high (low) with half the body past it, stop the previous 15-minute candle, 1R
+R market E 05:12 | The F&O stocks watchlist. | "ಎಫ್ಎನ್ಓ ಸ್ಟಾಕ್ಸ್ ಅಂತ ಅಂದ್ಬಿಟ್ಟು ಒಂದು ವಾಚ್ ಲಿಸ್ಟ್"
+R filter E 07:10 | Up 3% or more to buy, down 3% or more to sell. | "+3% ಅಂಡ್ ಅಬವ ಬೈ ಮಾಡಲಿಕ್ಕೆ -3% ಅಂಡ್ ಬಿಲೋ ಸೆಲ್ ಮಾಡಲಿಕ್ಕೆ"
+R filter E 06:06 | Such a stock has usually broken the previous day's high (check it). | "ಪ್ರೀವಿಯಸ್ ಡೇ ಹೈನ ಬ್ರೇಕ್ ಮಾಡಿರುತ್ತೆ"
+R no_trade E 07:20 | No trade at all in the first 15 minutes. | "ಫಸ್ಟ್ 15 ಮಿನಿಟ್ಸ್ ಯಾವುದೇ ತರದ ಟ್ರೇಡ್ ಇಲ್ಲ"
+R entry E 07:44 | A 5-minute candle must close above the first 15-minute candle. | "ಒಂದು ಐದು ನಿಮಿಷದ ಕ್ಯಾಂಡಲ್ ಈ ಮೊದಲ 15 ನಿಮಿಷದ ಕ್ಯಾಂಡಲ್ ಮೇಲೆ ಕ್ಲೋಸ್ ಆಗಬೇಕು"
+R entry E 12:01 | At least 50% of the body must close beyond the line. | "ಅಟ್ಲೀಸ್ಟ್ 50% ಗಿಂತ ಜಾಸ್ತಿ ಬಾಡಿ ಲೈನ್ನ ದಾಟಿ ಕ್ಲೋಸ್ ಆಗಿರಬೇಕು"
+R entry E 12:16 | Enter at the next candle's open. | "ನೆಕ್ಸ್ಟ್ ಕ್ಯಾಂಡಲ್ ಓಪನಿಂಗ್ ಅಲ್ಲಿ ನೀವು ಎಂಟ್ರಿ ತಗೋಬಹುದು"
+R stop E 14:12,14:31 | The stop is the previous 15-minute candle's low. | "15 ಮಿನಿಟ್ಸ್ ಕ್ಯಾಂಡಲ್ ಲೋ ಇಸ್ ಯುವರ್ ಸ್ಟಾಪ್ ಲಾಸ್"
+R target E 14:55 | With a 10-rupee stop take a 10-rupee target (1:1), or trail. | "10 ರೂಪಾಯಿ ಸ್ಟಾಪ್ ಲಾಸ್ ಇದೆ 10 ರೂಪಾಯಿ ಟಾರ್ಗೆಟ್ ನ ತಗೊಂಡು ಆಚೆ ಬರಬಹುದು"
+R entry E 15:23 | For the sell side mark the low of the first three candles. | "ಮೊದಲ ಮೂರು ಕ್ಯಾಂಡಲ್ ನ ಲೋ ಮಾರ್ಕ್ ಮಾಡ್ಕೊತೀನಿ"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5). Long candidates: at 09:30 up at least 3% from the previous close with the day's high above the previous session's high; short candidates: down at least 3% with the low below the previous session's low (the sj_morning 09:30 fields). | ""
+R entry A - | 09:30 to 11:30: the first 5-minute candle that closes above the 09:15-09:30 high with at least half its body above that high buys at the next open (the mirror below the low sells); one trade per stock a day. | ""
+R stop A - | Stop at the low (high for shorts) of the last 15-minute candle completed before the signal candle's 15-minute slot; target 1R; out at 15:10. | ""
+T with_assumptions | the alternative VWAP stop and the trail are not coded; the entry deadline is assumed; the video scans the F&O stock list (05:12) - the book scans the whole NSE5 pool (the package has no F&O list; some pool names are not F&O); 'broke the previous day's high and trading there' (06:12) is coded as the 09:15-09:30 high above the previous high, so a stock back below it at 09:30 still qualifies

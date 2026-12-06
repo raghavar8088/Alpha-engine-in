@@ -1,0 +1,26 @@
+video: xZqMBPrdlbI
+topic: india_stocks
+module: intraday-stocks
+summary: Fun Techni (Adarsh) builds an "open = low" Chartink scanner for intraday stocks (part 1; open = high is promised for part 2): stocks priced above 100, the first 5-minute candle opening at its low, a solid candle (body at least 60% of its range), a range under 2% (high / low below 1.02), and no gap-down stock (the candle's high above the previous candle's low). Buy above the first candle's high with its low as the stop; in the example he books about the candle's range (7-8 points on an 8-point range); exit at once if price does not hold after the break, and skip breaks that come at 2-3 pm. Captions are auto-generated and partly garbled.
+instruments: NSE stocks; stock options (example)
+timeframes: 5m
+style: intraday
+= J78-02 | Open = low first 5-minute candle (solid, under 2%, no gap down), its high broken, stop at its low, target its range, out if the break fails
+R setup E 01:01 | Open equals low: the open is the day's low and price runs up from there. | "kee opan ikvals too lo yaanee kee jahaan se opan huaa hai vahee hee lo hai"
+R market E 02:36 | Only stocks above 100. | "main kabhee bhee 100 se oopar vaalaa stok vahee tred karataa hoon"
+R timeframe E 08:21 | The scan runs on 5-minute candles. | "main phir se isako 5 minat men kar rahaa hoon"
+R filter E 06:56 | The first candle's high divided by its low should be less than 1.02 (a range under 2%). | "pharst kaindal kaa haait / phaast ghotaalaa kaa lo det shud bee lee den too parason"
+R filter E 07:57 | A solid candle: the body at least 60% of the full candle. | "kaindal kaa phool kaindal kaa yah 60% honaa chaahie"
+R filter E 14:02,14:12 | No gap-down stocks: the current candle's high must be above the previous candle's low. | "karant kaindal kaa jo haay hai det shud bee gretar den van kaindal ego lo"
+R entry E 06:32 | Buy above the first candle and its low is the stop. | "se yahaan pe baay karoge aur ye lo aapakaa stop los ho jaaegaa"
+R target E 09:28 | In the example the range was 8 points and about 7-8 points are booked. | "yahaan se yahaan tak jitanaa aapakaa renj hai 8 point kaa lagabhag 7-8 pvaaints aapako yahaan par buk karanaa hai"
+R exit E 12:07,12:16 | If price does not go up after the break, that is a red flag: exit, no need to wait for the low. | "agar praais brek hone ke baad bhee oopar naheen jaataa hai to dis ise red phlaig"
+R no_trade E 13:33 | A break at 2-3 pm leaves no time: skip it. | "ye 2:00 baje 3:00 baje brek ho rahaa hai phir aapake paas aur taaim naheen milegaa"
+R no_trade E 16:07 | Where the entry does not come immediately, ignore the stock. | "jahaan pe intar naheen ho rahaa hai imeediyaatalee intar naheen ho rahaa hai to aap isako ignor kar do"
+R no_trade E 16:30 | No entry within 10 minutes: do not trade it; not "whenever it breaks I will trade". | "10 minats vahaan pe aap tred mat karo aisaa naheen hai kee ye kab bhee brek karegaa tabhee main tred karoongaa"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), stocks whose previous close is 100-10,000; long only (open = high is left for part 2). | ""
+R setup A - | The 09:15 candle: its low within 0.02% of its open, its body at least 60% of its range, its high under 1.02 x its low, and its high above the low of the previous session's last 5-minute candle. | ""
+R entry A - | A stop-buy 0.05% above the 09:15 candle's high, valid for the 09:20 and 09:25 candles only (until 09:30); one trade per stock a day. | ""
+R stop A - | Stop at the 09:15 candle's low; target 1R (about the candle's range above its high); out at the next open after a 5-minute close back under the 09:15 candle's high; out at 15:10. | ""
+T with_assumptions | the target is read from one example (about the candle's range); the order's life ("immediately", "10 minutes" at 16:30: two 5-minute candles) and the failed-break exit are coded from his words; open = high is not covered here
+V immediately / 10 minutes | R12 | 16:30 | 'immediately' and '10 minutes' are loose | the stop-buy is valid for the two 5-minute candles after the 09:15 candle (09:20 and 09:25)

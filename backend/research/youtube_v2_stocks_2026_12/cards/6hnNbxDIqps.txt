@@ -1,0 +1,49 @@
+video: 6hnNbxDIqps
+topic: india_stocks
+module: intraday-stocks
+summary: Jyoti Budhia's intraday stock masterclass (Upsurge Club). She watches the market for the first 15 minutes to read the day's trend and trades only on its side, looks at the sector indices, then takes cash stocks from her NIFTY 500 / F&O 'MACD with RSI' scanner: daily RSI above 50 and a bullish MACD crossover in the positive zone, the same state confirmed on 30-minute candles, plus open = low (near) for buys. She buys when the 30-minute candle's (or the previous candle's) high is broken, keeps the stop below the day's low with a small buffer, books half at 1:1 as her 'stop-loss coverage' (the stop stays), books a quarter at 2:1, then lifts the stop to cost and lets the last quarter run to the 3:20 square-off. Sells mirror it (open = high, RSI below 50, a negative crossover in the negative zone). Coded with the RSI and MACD settings, the buffers and the market-trend test assumed; the stocks come from her scanner route (the sector-index check is not coded: no sector-index bars) and the 50/25/25 booking is approximated by one half-partial at 1:1 and a stop locked at 1:1 once 2:1 is reached.
+instruments: NSE stocks (NIFTY 500, F&O stocks)
+timeframes: 1d, 30m
+style: intraday
+= J01-01 | Daily RSI above 50 and MACD crossed up in the positive zone, the same on 30 minutes, open = low (near), break of the 30-minute candle's high, stop under the day's low, half at 1:1, the rest's stop locked at 1:1 after 2:1, runner to the close (shorts mirrored, open = high within 1%)
+R filter E 02:00 | She first watches the market for 15 minutes to read its overall trend, up or down. | "sabase pahale main maarket ko 15 minat vach karatee hoon ki maarket kaa ovaraol trend kyaa hai"
+R filter E 02:25 | In an uptrend she takes uptrend trades, in a downtrend downtrend trades. | "ab agar apatrend hai to main koshish karoongee ap trend vaale tred nikaal"
+R session E 06:42 | From 9:15 to 9:30 only observe the market; the first 15 minutes show whether it is volatile. | "9vaa se 9:30 tak ham sirph maarket ko objarv karenge"
+R filter E 07:30 | On NIFTY, a gap-up must hold before buying: give it at least 10 minutes. | "aapane gaip ap dekh liyaa dekh ke turant aapane baay kar liyaa are vo tikane to do usako 10 minat"
+R filter E 09:01,09:53 | The sector indices show which sector is moving today; she picks that sector's heavyweight stocks. | "sektaral indas ham dekh sakate hain ki aaj kaun se sektar men moovament hai"
+R market E 33:01,33:25 | Her 'MACD with RSI' scanner runs on NIFTY 500 (or the F&O stocks), on daily and 30-minute candles. | "hamen niphtee 500 hamaaraa indeks rakhanaa hai main vahee rakhatee hoon"
+R indicator E 22:11 | Daily RSI above 50, at least 50. | "sabase pahale delee aar esaaaee abov 50 minimam 50 chaahie"
+R indicator E 22:31 | MACD: a bullish crossover in the bullish zone, that is above the zero line. | "isamen mujhe bulish men bulish krosaovar chaahie matalab pojitiv men hee pojitiv kros"
+R indicator E 24:19 | She does not hunt for a fresh cross: the crossed state must be there. | "isamen ham kros ovar kee talaash naheen karen krosaovar hee rahegaa naa krosaovar honaa hee chaahie"
+R setup E 10:52 | Buy only when open = low or near it: an open of 1470 with a low of 1460, about half to 0.75 percent, counts as near. | "aadhaa haaph par too 75 par ke aasapaas agar kuchh rahataa hai to main opan end lo niyar baay"
+R timeframe E 23:08 | The setup is matched on 30-minute candles too: RSI above 50 there. | "ham 30 minats ko bhee maich karenge taaim phrem men yas 30 minats men bhee agar dekhenge to aar esaaaee vil bee ab 50"
+R no_trade E 23:34 | If the 30-minute RSI is below 50 she does not trade. | "agar baay chaans 30 minats men vo bilo 50 hai to mujhe naheen karanaa"
+R filter E 24:19 | The bullish MACD crossover is confirmed on the lower timeframe too; if not, no trade. | "bulish krosaovar sistam vahee rahegaa main usako loar men bhee kanpharm kar rahee hoon"
+R setup E 37:56 | The search starts on the daily chart; the 30-minute chart is the confirmation. | "sabase pahale hamen delee par rakh ke hee dhoondhanaa hai delee taaim phrem par rakh ke hee"
+R entry E 26:35 | On 30 minutes an open = low candle is best; otherwise she buys when that candle's high, or the previous candle's high, is broken. | "isakaa haaee bhee yaa phir isakaa preeviyas kaindal kaa haaee toregaa to bhee main le loongee"
+R stop E 11:17 | The stop is below the day's low. | "stop los bilo dej lo ye hogaa hamaaraa stop los"
+R stop E 15:36 | Example: bought at 1470, the low 1460, the stop 1455. | "1460 jo hamaaraa lo hai lo 1460 thaa to 1455 ham kar de"
+R target E 16:16 | The first target is one to one with the stop (1470 + 15 = 1485). | "to yah kuchh lagabhag jaisaa hee rahegaa pahalaa taaraget 1 hai"
+R management E 29:07 | Half the quantity is sold at the first target. | "1925 pe 50 par kvaantitee ke ham seling daal denge"
+R management E 16:24 | The 1:1 booking is her stop-loss coverage: if the stop is hit afterwards the trade ends at no loss, no profit. | "yah meraa stop los kaa kavarej hai"
+R target E 17:15 | Another 15 up (1500, 2:1) she sells another quarter. | "to kitanaa ho gayaa 1500 to isamen main 25 aur bech doongee"
+R management E 31:18,31:28 | With the last quarter left she lifts the stop to the buy price. | "main yahaan se uthaa ke apane stop los ko baay praais p le jaatee hoon"
+R exit E 18:01,31:38 | The last quarter goes out on a visible reversal, at cost, or at the 3:20 auto square-off. | "3 20 par jo bhee klojing taaim par oto sver o men chalaa jaaegaa"
+R exit E 12:28 | An intraday trade must be closed the same day. | "intraade khatm honaa hee chaahie maarket band baad men hotaa hai"
+R entry E 36:29 | Sells mirror it: below 50, and a negative crossover in the negative zone on 30 minutes. | "dekhie negetiv men negetiv kros ovar 30 minats"
+R entry E 36:45,36:58 | The sell is taken at open = high (near: about 1 percent in her example). | "yah hamane opan haaee par liyaa hogaa naa opan haaee hai"
+R sizing E 03:42 | Start with one or two shares, not lots; double the quantity after 8 of 10 trades are right. | "chhotee chhotee ek ek kvaantitee do do kvaantitee se staart karate hain"
+R market A - | Desk version: the NSE stock pool (NSE15) on 30-minute candles from 09:15 (09:15, 09:45 ... 15:15), longs and shorts. The sector-index check is not coded (the desk has no sector-index bars). | ""
+R filter A - | Market trend: NIFTY's last close at 09:30 above its previous close = an up day (longs only); below = a down day (shorts only). | ""
+R indicator A - | Daily RSI (14, Wilder) and MACD (12, 26, 9) of the stock's session closes (at least 20 earlier sessions), with the close of the 30-minute candle in hand standing for today's close (the daily chart as it looks then): longs need RSI above 50 and the MACD line above its signal line with the signal line above zero; shorts need RSI below 50 and the MACD line below its signal line with the signal line below zero. | ""
+R setup A - | Open = low (near): the day's low so far is at most 0.75% below the 09:15 open; shorts (open = high, near): the day's high so far is at most 1% above it (her sell example, 36:58). | ""
+R entry A - | On each completed 30-minute candle from the 09:15 candle (known at 09:45) to the 13:45 candle (known at 14:15), with the market side, the daily test and the setup holding: the 30-minute RSI (14) above 50 and the 30-minute MACD (12, 26, 9) line above its signal line with the signal above zero (shorts: below 50, below its signal, the signal below zero): a stop-buy 0.05% above that candle's high (stop-sell 0.05% below its low), valid through the next 30-minute candle; one trade per stock a day. | ""
+R stop A - | Stop at the day's low so far (through the signal candle) minus 0.3%; shorts: the day's high so far plus 0.3%. | ""
+R target A - | Half at 1R, the stop left where it is; once the trade has been 2R in favour the other half's stop moves up to +1R and that half runs to 15:10 (the desk's flat time; the video's is 3:20). The engine books one partial: a half that falls back after 2R exits at +1R, the same as the video's quarter booked at 2R plus a quarter stopped at cost. | ""
+R sizing A - | The desk's sizing applies (0.25% of equity at risk per trade). | ""
+T with_assumptions | the RSI and MACD lengths, the 0.3% stop buffer, the entry buffer and the order's validity are not stated; the market-trend test is coded as NIFTY above or below its previous close at 09:30 (NIFTY's gap-must-hold rule at 07:30 is covered only by that test and by the first entry coming at 09:45); the stock choice is her scanner route (33:01-33:29: the MACD-with-RSI scanner on NIFTY 500 / F&O stocks, as coded) and the sector-index step (09:01) is left out (the desk has no sector-index bars); the 50/25/25 booking is coded as half at 1R and the other half with its stop locked at +1R once 2R is reached
+V near | open = low | 10:52 | 'half to 0.75 percent' for buys; the sell example calls about 1 percent near | at most 0.75% for buys, at most 1% for sells
+V bullish crossover | MACD | 22:31 | the crossed state is wanted, not a fresh cross; 'in the positive zone' is not defined further | the MACD line above its signal line with the signal line above zero
+V overall trend | market filter | 02:00 | how the 15-minute trend is read is not said | NIFTY at 09:30 above or below its previous close
+V buffer | stop | 15:36 | 5 below a 1460 low (0.34%) in one example | 0.3%
+U In one sell example (34:28) she skips a stock whose opening was already a gap down; it is not stated as a rule and is not coded.

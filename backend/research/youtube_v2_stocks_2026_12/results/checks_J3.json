@@ -1,0 +1,346 @@
+{
+ "built": "2026-12-06T07:54:42Z",
+ "pool": 30,
+ "days": 40,
+ "results": {
+  "J52-01": {
+   "signals": 3599,
+   "trades": 3293,
+   "reasons": {
+    "stop": 1879,
+    "exit_signal": 1156,
+    "time": 258
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 23.2
+  },
+  "J55-01": {
+   "signals": 267,
+   "trades": 267,
+   "reasons": {
+    "time": 106,
+    "stop": 136,
+    "target": 25
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 2.1
+  },
+  "J55-02": {
+   "signals": 204,
+   "trades": 204,
+   "reasons": {
+    "time": 89,
+    "stop": 99,
+    "target": 16
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 6.0
+  },
+  "J55-03": {
+   "signals": 267,
+   "trades": 267,
+   "reasons": {
+    "time": 111,
+    "stop": 120,
+    "target": 36
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 2.3
+  },
+  "J55-04": {
+   "signals": 654,
+   "trades": 299,
+   "reasons": {
+    "exit_signal": 104,
+    "stop": 181,
+    "time": 14
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 26.2
+  },
+  "J55-05": {
+   "signals": 6502,
+   "trades": 3910,
+   "reasons": {
+    "exit_signal": 3852,
+    "stop": 24,
+    "time": 29,
+    "trail_stop": 5
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 38.4
+  },
+  "J58-01": {
+   "signals": 264,
+   "trades": 148,
+   "reasons": {
+    "stop": 46,
+    "time": 67,
+    "be_stop": 24,
+    "target": 11
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 6.3
+  },
+  "J59-01": {
+   "signals": 110,
+   "trades": 109,
+   "reasons": {
+    "stop": 49,
+    "target": 51,
+    "time": 9
+   },
+   "stocks_with_trades": 2,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 6,
+   "fill_problems": 0,
+   "seconds": 0.4
+  },
+  "J59-03": {
+   "signals": 14,
+   "trades": 9,
+   "reasons": {
+    "trail_stop": 9
+   },
+   "stocks_with_trades": 2,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 6,
+   "fill_problems": 0,
+   "seconds": 0.3
+  },
+  "J60-02": {
+   "signals": 1189,
+   "trades": 1187,
+   "reasons": {
+    "time": 362,
+    "stop": 573,
+    "target": 252
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 12.9
+  },
+  "J60-03": {
+   "signals": 145,
+   "trades": 98,
+   "reasons": {
+    "stop": 46,
+    "time": 19,
+    "target": 33
+   },
+   "stocks_with_trades": 2,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 6,
+   "fill_problems": 0,
+   "seconds": 0.5
+  },
+  "J67-01": {
+   "signals": 1,
+   "trades": 1,
+   "reasons": {
+    "time": 1
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 22.1
+  },
+  "J69-01": {
+   "signals": 5,
+   "trades": 5,
+   "reasons": {
+    "target": 3,
+    "time": 2
+   },
+   "stocks_with_trades": 5,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 21.7
+  },
+  "J71-01": {
+   "signals": 131,
+   "trades": 131,
+   "reasons": {
+    "stop": 79,
+    "be_stop": 10,
+    "time": 32,
+    "exit_signal": 10
+   },
+   "stocks_with_trades": 29,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 21.6
+  },
+  "J71-02": {
+   "signals": 423,
+   "trades": 423,
+   "reasons": {
+    "target": 102,
+    "stop": 274,
+    "time": 47
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 2.9
+  },
+  "J71-03": {
+   "signals": 1169,
+   "trades": 1169,
+   "reasons": {
+    "time": 371,
+    "target": 175,
+    "stop": 476,
+    "be_stop": 147
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 4.6
+  },
+  "J72-01": {
+   "signals": 901,
+   "trades": 901,
+   "reasons": {
+    "time": 43,
+    "stop": 603,
+    "target": 255
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 10.2
+  },
+  "J72-02": {
+   "signals": 2852,
+   "trades": 1258,
+   "reasons": {
+    "stop": 785,
+    "time": 171,
+    "target": 302
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 8.6
+  },
+  "J73-02": {
+   "signals": 2,
+   "trades": 2,
+   "reasons": {
+    "stop": 1,
+    "trail_stop": 1
+   },
+   "stocks_with_trades": 2,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 8.8
+  },
+  "J52-02": {
+   "signals": 17,
+   "trades": 17,
+   "reasons": {
+    "target": 7,
+    "stop": 10
+   },
+   "stocks_with_trades": 2,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 6,
+   "fill_problems": 0,
+   "seconds": 0.7
+  },
+  "J57-02": {
+   "signals": 840,
+   "trades": 835,
+   "reasons": {
+    "time": 835
+   },
+   "stocks_with_trades": 21,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 8.4
+  },
+  "J57-03": {
+   "signals": 840,
+   "trades": 831,
+   "reasons": {
+    "time": 830,
+    "stop": 1
+   },
+   "stocks_with_trades": 21,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 4.2
+  },
+  "J57-04": {
+   "signals": 1709,
+   "trades": 1630,
+   "reasons": {
+    "time": 870,
+    "stop": 760
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 1,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 8.2
+  }
+ },
+ "problems": {}
+}

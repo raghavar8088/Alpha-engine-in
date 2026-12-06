@@ -1,0 +1,19 @@
+video: oY__JcWIfyQ
+topic: india_stocks
+module: intraday-stocks
+summary: An HDFC securities webinar (Hindi and English, May 2024) on breakout and breakdown trading. A breakout is price closing through a resistance line - any structure drawn on the chart (horizontal or slanting lines, channels, trendlines, head and shoulders, wedges) - with rising volume, confirmed by the 50 SMA crossing above the 200 SMA and RSI crossing above 50 (the mirror for breakdowns). Entry at the close of the confirmation candle (the next candle of the same colour after the breakout candle), stop at the breakout candle's low (high), target 1:2 or a trailing stop. The examples are daily charts; intraday traders may use 15 or 5 minutes. The resistance and support lines are drawn by hand from chart patterns, so the signal cannot be coded.
+instruments: NSE stocks; NIFTY
+timeframes: 1d, 15m, 5m
+style: swing
+= J33-01 | Break of a drawn resistance on rising volume with the SMA 50 over the SMA 200 and RSI over 50, entry at the confirmation candle's close, stop at the breakout candle's low, 1:2
+R setup E 02:30 | The level can be slanting or horizontal: spot a particular structure on the chart. | "it kain bee slaanting it kain bee yoo no horijontal eneething bat yoo haiv too spot a a a partikular strakchar on d chaart"
+R setup E 02:30 | A break above the resistance with increasing volume is the breakout. | "breks aaut abaau d rejistens vith inkreejing volyoom dait ij yor brekaaaut"
+R indicator E 08:06 | The smaller moving average crosses above the bigger one. | "aapake bigar mooving evarej ko oopar kee taraph kros karegaa"
+R indicator E 08:06 | RSI gradually crosses above the 50 level. | "aar esaaaee dait vil grejuet krosing abaau 50 leval"
+R indicator E 23:35 | The averages are the 50 and 200 simple moving averages. | "dis ij sinpal mooving evarej"
+R timeframe E 09:26 | Intraday traders can put 15 or 5 minutes; the example is daily. | "intraade tredar yoo kain put 15 minat ph minat ivan aalee taaim phrem"
+R entry E 17:04 | The confirmation candle is the next green candle after the breakout candle. | "kanpharmeshan kaindal kyaa hogaa ki brekaaaut ke baad jo sekand green kaindal hogaa"
+R entry E 17:44 | The close of that candle is the entry point. | "so kloj oph dis partikular kaindal ij going too bee yor entree point"
+R stop E 17:44 | The stop is the breakout candle's low. | "brekaaaut kaindal hogaa usakaa lo point hogaa"
+R target E 19:09 | One approach is a 1:2 risk to reward target; or a trailing stop. | "dis kain bee van aproch too keep d taaraget vid d help oph 1:2 risk too rivard"
+T incomplete | the resistance or support is any structure drawn on the chart (trendlines, channels, patterns), so the breakout itself has no rule the desk can run

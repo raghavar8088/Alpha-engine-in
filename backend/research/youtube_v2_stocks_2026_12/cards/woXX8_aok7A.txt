@@ -1,0 +1,24 @@
+video: woXX8_aok7A
+topic: india_stocks
+module: intraday-stocks
+summary: Smart Trader's intraday "trick" for stocks (English): go long when the 5-minute Supertrend (default settings) gives a buy signal and the 1-hour RSI (default) is above 50; short when the Supertrend gives a sell signal with the 1-hour RSI below 50; trade only in the day's market direction. The stop is the next opposite Supertrend signal, the target 0.5-1%, and signals after 13:00 are not traded intraday (positional only). Coded on the 5-minute stock pool with NIFTY's change on the day as the market direction.
+instruments: NSE stocks (Indigo example)
+timeframes: 5m, 1h
+style: intraday
+= J46-01 | 5-minute Supertrend (10, 3) flip with the 1-hour RSI (14) beyond 50 on the market's side, out on the opposite flip or at +1%, entries to 13:00
+R indicator E 00:07 | Long: the 5-minute Supertrend gives a buy signal. | "you should have a super trend a 5 minutes chart saying a buy signal giving a buy signal to you"
+R filter E 00:50 | And RSI above 50 on the 1-hour chart. | "above 50 and that should be for a 1 hour chart"
+R entry E 00:50 | Short: the Supertrend gives a sell signal and the 1-hour RSI is below 50. | "Super trend should give a sell signal"
+R filter E 01:32 | Trade only with the day's market trend. | "do not go against the market trend"
+R indicator E 02:18 | The Supertrend uses its default settings. | "Click on super trend. Default settings create"
+R entry E 02:54 | Take the stock that gives the signal now or one candle back. | "whichever stock gives immediate sell or just one candle behind sell"
+R stop E 06:35 | The stop is the next opposite signal. | "Your stop loss would be the next opposite signal"
+R target E 06:35 | Target 0.5% to 1%. | "You can target for 0.5 to 1%"
+R no_trade E 07:18 | Signals after 13:00 are not taken intraday (positional only). | "You cannot do intraday because the movement will be very less after 1:00"
+R filter E 04:24 | He reads the 1-hour RSI at the moment of the signal. | "I'm going to confirm with 1 hour chart with the RSI at that particular time"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); Supertrend (10, 3) (TradingView's default) on 5-minute candles; RSI (14) of the 60-minute chart on the NSE grid at the signal candle's close: the hour it falls in is counted with that close as its last price (only past data; a candle that closes an hour takes that hour's RSI). | ""
+R filter A - | The market's side: NIFTY's last close at the signal candle's end against its previous session's close (up: longs only; down: shorts only). | ""
+R entry A - | The 5-minute candle on which the Supertrend turns up (down), the 09:15 candle to the candle ending 13:00, with the 1-hour RSI above (below) 50 and NIFTY on that side: enter at the next open. At most 2 trades per stock a day, the second after the first has closed on any exit but the target (his stop is the opposite flip); none after the 1% target. | ""
+R stop A - | A price stop at the Supertrend line of the signal candle; exit at the next open after the Supertrend turns the other way; target 1% from the fill (the top of his 0.5-1%); out at 15:10. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | the market trend read as NIFTY against its previous close, the 1-hour RSI of the forming hour at the signal's close (his "at that particular time"), the price stop at the Supertrend line (for sizing), the 1% target and the two-trade limit are ours; his "or just one candle behind" entry (02:54) is not coded: only the flip candle itself signals

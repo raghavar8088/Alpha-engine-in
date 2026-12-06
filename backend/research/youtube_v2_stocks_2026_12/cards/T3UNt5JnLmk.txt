@@ -1,0 +1,7 @@
+video: T3UNt5JnLmk
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Malayalam: a gap trading strategy. The only caption track is an English auto-caption of Malayalam speech with 45 words: unreadable, so no rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

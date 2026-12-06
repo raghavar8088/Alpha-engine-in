@@ -1,0 +1,7 @@
+video: 0ZM6kWC8cNM
+topic: india_stocks
+module: intraday-stocks
+summary: Chennai Trading Academy's R Narayanan on entries and exits (Tamil, February 2026): do not chase moves seen on the watch list; read the market structure on a higher timeframe (daily, weekly, monthly) and trade the lower timeframe with it; avoid entries right at resistance; at support either buy the bounce or sell the break; beware liquidity sweeps below support that reverse when a candle closes back above; accept stop-loss hits as risk management. These are general entry principles with no defined entry, stop or exit, so the card has no strategy (it is the owner's pointer on entry, stop-loss and profit booking).
+instruments: NSE stocks; NIFTY
+timeframes: 1M, 1w, 1d, intraday
+style: intraday

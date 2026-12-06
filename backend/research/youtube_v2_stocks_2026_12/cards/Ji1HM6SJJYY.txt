@@ -1,0 +1,35 @@
+video: Ji1HM6SJJYY
+topic: india_stocks
+module: intraday-stocks
+summary: Fortune Talks' CPR and floor-pivot guide (English, 2022): history and formulas, CPR width as a forecast of trend or range days, two-day CPR relationships, virgin CPR and gap-fill "magnet" trades, then rules. (1) Pivot filtering: in an uptrend ignore pivots below S1 and buy at S1 or the CPR with targets R1 / R2 (the mirror in a downtrend), with no stop stated. (2) Breakouts: a gap just beyond R1 / S1 (not beyond the second layer) favours a trend day; further gaps are traded only after a retest with a pin bar. (3) NR4 / NR7 on daily candles (a narrow CPR, stronger inside the previous CPR): buy when price breaks the narrow day's high with the stop at its low and a 1.5 ATR trailing stop to ride the trend (short below its low). (4) Bank Nifty correlation: two or three heavyweight banks and the index forming narrow ranges together. Coded: (3), on the NSE daily bars (long only); (1), (2) and (4) lack a stop or a measurable trigger.
+instruments: NSE stocks; NIFTY; Bank Nifty and its heavyweight banks
+timeframes: 1d, 15m, 5m
+style: intraday
+= J43-04 | NR4 / NR7 day closing above its midpoint (the next session's CPR): buy above its high the next day, stop at its low, trail 1.5 ATR below the best high (NSE daily, long)
+R timeframe E 38:42 | The narrow-range analysis uses daily candles. | "the time frame that we use for our analysis will be a daily time frame"
+R setup E 40:08 | NR7: today's range is the smallest of the last seven days. | "if today's range is smallest of all the 7 days that has been considered then today is an nr7 day"
+R setup E 40:08 | NR4: the smallest range of the last four days. | "if today's range is the smallest of all the four days that have been considered then it is an nr4 day"
+R filter E 40:49 | A narrow CPR inside the previous day's CPR (inside value) is much stronger. | "an inside value narrow range cpr is very much stronger than just a narrow cpr"
+R entry E 41:29 | Buy if price breaks above the high of the previous (narrow-range) candle. | "we will look to buy if the price breaks above the high of the previous candle"
+R stop E 41:29 | The stop goes below the low of the NR4 or NR7 candle. | "we will place the stop loss below the low of the nr4 or nr server candle"
+R exit E 41:29 | Ride the whole trend, trailing the stop 1.5 ATR below the candle. | "try to capture the entire trend by trailing your stop-loss at 1.5 atr level below the candle"
+R entry E 41:29 | A break below the narrow candle's low is a short, with the stop above its high. | "if the price breaks below the inside bar candle then we will look for a short trade"
+R entry E 42:15 | Gap-up or gap-down opens keep the same set-up. | "of a gap up or gap down opening also the trade setup will remain the same"
+R filter E 41:20 | The direction is judged from the previous day's close against the CPR, the two-day CPR relationship and the overall market trend. | "the direction of the price move is judged based on the previous day closing price with respect to"
+R market A - | Desk version: NSE daily bars (NSED), long only, held overnight (the daily pool cannot short, so the short side is not coded). | ""
+R entry A - | A session whose high-low range is the smallest of its last 4 sessions (NR4, which includes NR7) and whose close is above its midpoint (H + L) / 2, which is the same as closing above the next session's CPR built from its H, L, C: a buy-stop 0.05% above its high, valid for the next session only (a gap above fills at the open). The inside-CPR preference is not coded. | ""
+R stop A - | Stop 0.05% below the narrow day's low; after each completed day the stop rises to the highest high since entry less 1.5 times the 14-day ATR; no target. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | NR4 (with NR7 inside it) without the inside-CPR preference, the one-session order validity and the trail measured from the best high are our reading; long only on the daily pool; of his direction rule (41:20) only the close against the next session's CPR is coded (a close below it would be his short, which the long-only daily pool cannot take); the two-day CPR relationship and the overall market trend are not coded; the multi-day hold is ours (the video gives no holding period; its frame is the next session)
+= J43-05 | Pivot filtering: in an uptrend buy at S1 or the CPR for R1 / R2; in a downtrend sell at R1 or the CPR for S1 / S2
+R setup E 34:24 | Buy at support in an uptrend and sell at resistance in a downtrend. | "buy it support in an uptrend and sell at resistance in a downtrend"
+R entry E 35:48 | In a rising market buy at the support, S1 or the central pivot range. | "if the market is trending higher you will look to buy at the support at either s1 or"
+R target E 36:31 | The target is R1 or R2 (S1 or S2 for shorts). | "central pivot range with your target set to r1 or r2 levels"
+T incomplete | no stop is stated, "the trend" has no rule, and the entry at a level has no trigger candle
+= J43-06 | Gap just beyond R1 (S1): a trend-day breakout; beyond the second layer only after a retest with a pin bar
+R setup E 37:15 | Look for a gap beyond the prior day's range and value, preferably just beyond R1 or S1. | "gap occur between the prior days range and value preferably just beyond the first layer"
+R entry E 37:56 | A gap to the second layer is traded only after price retests a surpassed pivot and moves on with a pin bar. | "we will consider the trade only if the price test any of the previous pivot levels that were surpassed via the gap"
+T incomplete | no entry trigger for the first-layer gap and no stop or exit for either case
+= J43-07 | Bank Nifty correlation: two or three heavyweight banks and the index in narrow ranges together, then their breakouts
+R setup E 42:57 | If at least two heavyweight banking stocks form a narrow range, Bank Nifty is expected to follow. | "if at least two of these heavyweight banking stocks forms a narrow range"
+T incomplete | needs the narrow-range state of several bank stocks and the index together (cross-market), with no entry, stop or exit beyond "take a trade in any or all of these"

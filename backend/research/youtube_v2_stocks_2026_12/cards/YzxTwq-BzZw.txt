@@ -1,0 +1,7 @@
+video: YzxTwq-BzZw
+topic: india_index
+module: index-intraday
+summary: Pivot Call describes six day types (market-profile style) for NIFTY and Bank Nifty: trend day (opens at one end, closes at the other; common on Mondays, after long weekends, after consolidation or with a narrow CPR), double-distribution trend day, typical day (a very wide initial balance, then range), expanded typical day (an average initial balance later broken), range day and sideways day (before events, Fridays, long weekends). Where to enter, exit and place stops for each is reserved for his paid webinar, so no trade rules are given and the card has no strategy.
+instruments: NIFTY; Bank Nifty
+timeframes: not stated
+style: intraday

@@ -1,0 +1,13 @@
+video: 3t8xawNSvVA
+topic: india_stocks
+module: intraday-stocks
+summary: Marathi trader2.0's 11 AM stock selection: at 11:00 sharp (not earlier), on a bullish market list the NIFTY 500 stocks up more than 2% (on a bearish day the losers), then in those that ran since the morning and are now pulling back or ranging, buy a bullish candle pattern (hammer, engulfing, double bottom) or the breakout of the late-morning range (sell bearish patterns on bearish days). The stop goes at the pattern; no target or exit is given, apart from a 4% maximum daily loss. Incomplete.
+instruments: NSE stocks (NIFTY 500)
+timeframes: 5m
+style: intraday
+= J70-02 | 11:00 NIFTY 500 gainers above 2%: a bullish reversal pattern on the pullback or a range breakout
+R session E 00:06 | Enter the market at 11:00 sharp. | "11:00 vaajataa dupaaree shaarp tumhaalaa maarketamadhye entar karaayachany"
+R filter E 01:31 | The NIFTY 500 stocks up more than 2%. | "niphtee 500 madhye 2% chyaa varee jevadhe stoks aahet"
+R entry E 02:18 | On the pullback find a bullish candle pattern such as a hammer or engulfing. | "bulish mhanaje konatan pan ek bulish kendalastik petarn saapadoo shakataa jasan kee hemar ingalphing"
+R sizing E 06:36 | At most 4% risk in a day. | "ekaa divasaalaa tumachan meks 4% risk asel"
+T incomplete | no target or exit; which patterns and how the stop is placed are only shown on charts

@@ -1,0 +1,13 @@
+video: JwflZmbwzh8
+topic: india_stocks
+module: intraday-stocks
+summary: Breakout with Motilal Oswal (Shashank Gudpa, SEBI research analyst) gives a seven-step checklist before an intraday trade: liquid large and mid caps, the market's context, a clean (not choppy) chart, a VWAP crossover shown in passing on Karnataka Bank's 5-minute chart (a cross up buys, a cross down sells), the watchlist made the day before, the stop decided before entry with at most 1% of capital lost in a day, and position sizing. The VWAP cross is only shown, with no stop or exit for it (a detailed video is promised), so nothing is coded.
+instruments: NSE stocks (Karnataka Bank, NIFTY 50)
+timeframes: 5m
+style: intraday
+= J60-01 | Checklist: liquid stocks, market context, no choppy charts, VWAP crossover entries, 1% daily loss cap, position sizing
+R filter E 02:08 | If the stock's chart is choppy, do not trade it. | "agar stok chaupee hai to dephinetalee usamen tred mat karo"
+R entry E 03:06 | One strategy for it is the VWAP. | "isakaa ek stretajee hotaa hai veevap"
+R entry E 03:34 | A crossover one way usually sells (the other way buys). | "yahaan pe krosaovar huaa to yoojualee sel hotaa hai"
+R sizing E 07:04 | Keep the stop ready: never lose more than 1% in a day. | "keep a stop los redee ki bhaaee main din men 1% se jyaadaa haaroongaa naheen"
+T concept | a checklist; the VWAP crossover is shown without a stop or exit and a detailed video is promised

@@ -1,0 +1,7 @@
+video: -cJhfItkA0Q
+topic: india_stocks
+module: intraday-stocks
+summary: Alice Blue overview of popular intraday indicators as confirmation tools: volume on gaps and reversals, a moving average as the trend line, RSI with 80 / 20 overbought and oversold levels, moving averages combined with RSI, and Bollinger Bands. Only descriptions and chart pictures, with no lengths, stops, targets or exit rules, so there is no strategy to code.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday

@@ -1,0 +1,16 @@
+video: lvHZd7b3uSY
+topic: india_stocks
+module: intraday-stocks
+summary: IT Jegan (CapitalZone Tamil) gives an opening-hour strategy, tested by him on Bank NIFTY and shown on Asian Paints. At about 9:19 check NIFTY: if it is below its open, look for shorts. A stock qualifies when it opened inside the previous day's range (no gap) and its first 5-minute candle breaks the previous day's low and closes below it as a strong red candle; before shorting at the next candle's open, India VIX must be up at least 1%. The initial stop is the day's high; profits are trailed with the VWAP or a Supertrend (10, 2). Longs are the mirror (enter at the candle's high, stop at its low). Complete except that the VIX check needs India VIX, which the desk's stock books cannot read, so it is recorded as blocked.
+instruments: NSE stocks (Asian Paints); Bank NIFTY
+timeframes: 5m
+style: intraday
+= J64-02 | NIFTY below its open at 9:19, a stock opening inside yesterday's range whose first 5-minute candle closes strongly below yesterday's low, India VIX up 1%+: short the next open, stop at the day's high, trail with VWAP / Supertrend (10, 2)
+R filter E 01:40 | At 9:19 the market (NIFTY) is still falling from its open: look for shorts. | "9:19க்கு செக் பண்ணும்போது மார்க்கெட் கீழதான் போயிட்டு இருக்கு"
+R setup E 04:52 | The stock opened inside the previous day's range, but in five minutes it left that range and closed below it. | "ப்ரீவியஸ் டே ரேஞ்சுல ஓபன் ஆயிருக்கணும் ஆனா பைவ் மினிட்ஸ்ல ப்ரீவியஸ் டே ரேஞ்சுல விட்டு வெளியில வந்து கீழ குளோஸா இருக்கணும்"
+R setup E 04:41 | That candle must be a very strong red candle. | "இந்த கேண்டில் ரொம்ப ஸ்ட்ராங்கான ரெட் கேண்டிலா இருக்கணும்"
+R filter E 05:39 | Before shorting at the next candle's open, India VIX must be up at least 1%. | "விக்ஸ் வந்து மினிமம் 1% அப்ல இருக்கணும்"
+R stop E 06:09 | The initial stop is today's day high. | "இன்னைக்கு டே ஹை இதுதான் இனிஷியல் ஸ்டாப் லாஸ்"
+R exit E 08:50 | Trail with the VWAP or a Supertrend (10, 2). | "சூப்பர் ட்ரெண்ட் 10 2 வச்சுக்கலாம்"
+R entry E 08:50 | Longs are the mirror: enter at the candle's high, stop at its low. | "கேண்டில் ஹைல வந்து நீங்க லாங் போலாம் இந்த கேண்டில் லோல வந்து ஸ்டாப் லாஸ் போடணும்"
+T blocked | the India VIX condition (up at least 1%) needs VIX data that the desk's stock books do not receive (an INDIAVIX file exists in the local 5-minute store, so a context could be added); 'strong red candle' and the long side's VIX condition are not defined

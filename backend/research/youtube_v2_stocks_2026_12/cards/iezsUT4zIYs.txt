@@ -1,0 +1,17 @@
+video: iezsUT4zIYs
+topic: india_swing
+module: premium-strategies
+summary: Trading Chanakya explains the ATR (the true range and its 14-candle average) and how to place a stop-loss with it: a stop one ATR away is likely to be hit, even within a day, so put it 2x the ATR from the entry (moderate) or 3x (relaxed), on the timeframe of the trade (the daily ATR for a daily breakout); with a target of 1.5 to 2 times the risk, a 40% hit rate still makes money; the ATR stop may be combined with a nearby support. The examples are swing breakouts of hand-drawn trend lines on daily charts (ITC, CIE Automotive). The entry has no rule (any breakout), so this is a stop-loss concept, not a strategy.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= J22-02 | ATR stop for breakouts: the stop 2x (or 3x) the 14-period ATR from the entry, the target 1.5-2 times the risk (daily)
+R indicator E 04:20 | The ATR: the average of the true range over 14 candles by default. | "baay dipholt is indiketar ke andar jo seting hotee hai vo hotee hai 14 kee"
+R stop E 09:17 | A stop one ATR away is very likely to be hit, even within a day. | "isake hit hone ke chaanses veree haaee hai"
+R stop E 09:59 | Put the stop 2x the ATR away (moderate risk). | "eteeaar ko aap 2x kar deejie"
+R stop E 10:39 | 3x the ATR for a more relaxed stop. | "vo usako 3x kar sakate hain"
+R timeframe E 12:04 | The ATR of the breakout's timeframe: daily for a daily breakout. | "agar aap delee p maan lete hain koee brekaaaut dekhate hain"
+R entry E 12:04 | The examples: a swing breakout over a sloping trend line drawn on the chart (no rule given). | "thoree see tirachhee ek trend laain j jaa rahee hai oopar se to is kaindal ne ek brek aaut diyaa"
+R target E 12:44 | Target 1.5 to 2 times the risk; then a 40% hit rate still makes money. | "jitanaa meraa risk hai usake kanperijan men derh gunaa yaa do gunaa agar main apanaa prophit rakhoon"
+R stop E 14:47 | The ATR stop may be moved to just below a nearby support. | "eteeaar saport se thoraa neeche aa rahaa hai to kyon naa thoraa saa aur ham risk lekar ke usako neeche lagaa le"
+T concept | no entry rule: the breakouts are hand-drawn trend lines on the chart; the video teaches only where to put the stop (2x or 3x the ATR) and a 1.5-2R target for any breakout

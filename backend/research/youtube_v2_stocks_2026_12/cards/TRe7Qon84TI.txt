@@ -1,0 +1,14 @@
+video: TRe7Qon84TI
+topic: india_stocks
+module: intraday-stocks
+summary: Day Trader Telugu 2.0 on VWAP and anchored VWAP (Telugu; read from the channel's English captions). The VWAP is one value for every timeframe; confirm the trend on 15 minutes and trade on 5; its slope shows the sentiment. With a 50-period EMA on the 5-minute chart (and optionally MACD or Stochastic RSI), buy when price closes above both lines in an uptrend and sell when it closes below both in a downtrend, ideally at support or resistance; the stop is placed "according to ATR" or at a recent big candle's low; ignore the first 15-30 minutes and avoid prices far (about 2%) from the VWAP. The anchored VWAP part is for swing and investment decisions. No target or exit is given and the stop has two loose options, so nothing is coded.
+instruments: NSE stocks (ZEE Entertainment); NIFTY futures
+timeframes: 15m, 5m
+style: intraday
+= J40-02 | Close beyond both the VWAP and the EMA 50 (5-minute) on the 15-minute trend's side, stop by ATR or a recent big candle
+R timeframe E 04:12 | Confirm the trend on 15 minutes and take the trade on 5 minutes. | "it is to confirm the trend in 15 minutes and take the trade in 5 minutes"
+R indicator E 13:43 | The exponential moving average of 50 candles on 5 minutes. | "Exponential moving average. 50 candles in 5 minutes"
+R entry E 14:25 | In an uptrend, buy when price closes above both lines (sell below both in a downtrend). | "if both these lines are above, buy entry when it is closing"
+R stop E 13:01 | The stop is placed according to ATR (or at a recent big candle's low). | "We can place stop loss here according to ATR"
+R no_trade E 16:26 | Give the first 30 minutes no importance. | "do not give importance for 30 minutes"
+T incomplete | no target or exit is stated, the stop is either ATR-based (multiple not given) or a recent big candle's low, and the 15-minute trend is read by eye

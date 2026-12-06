@@ -1,0 +1,14 @@
+video: srBq9ig4ZWU
+topic: india_stocks
+module: intraday-stocks
+summary: Equity2Commodity's 9:20 Chartink screener: run at 9:20, it lists stocks whose volume is above 1.75 times the 5-day average volume, whose price is above the VWAP and above the highs of each of the previous four days. Entries are then taken at buying levels from a separate (paid) levels platform; no stop or target rule is given in the video.
+instruments: NSE stocks
+timeframes: 1d, 1m
+style: intraday
+= J83-01 | 9:20 scan: volume over 1.75x the 5-day average, price above the VWAP and the last four days' highs; entry at a platform's buying level
+R setup E 04:32 | Volume above 1.75 times the previous 5-day average volume. | "jo volyoom hai preeviyas 5 de ke evarej volyoom se 1.75"
+R filter E 05:10 | The current price above the VWAP. | "jo karant maarket praais hai vo veevap se jyaadaa honaa chaahie"
+R filter E 06:06 | The price above the highs of the previous one to four days. | "4 din kaa jo haaee hai karant maarket praais usase bhee oopar honaa chaahie"
+R session E 08:39 | Run the screener at 9:20. | "ye aapako 920 pe karanaa hai"
+R entry E 03:40 | The entry was at a buying level from the levels platform (about 9:40). | "yahaan par jo hamen baaing leval milaa thaa isake aasapaas yaanee 940 ke kareeb yahaan par hamen baaing levals milaa thaa"
+T incomplete | the entry levels come from a separate (paid) platform; no stop or target is given

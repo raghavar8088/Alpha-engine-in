@@ -1,0 +1,14 @@
+video: RDhFoEY6AUI
+topic: india_stocks
+module: intraday-stocks
+summary: King Research Academy's "10,000 daily" setup: stocks from the top gainers (top losers for shorts) opening between 0.5% and 2%, the first and second 5-minute candles, buying above their high with a stop at their low (selling a red pattern). The auto-captions are badly garbled through most of the video: the exact candle conditions, the entry deadline and the exit / profit-booking rule cannot be read.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J79-02 | Top gainers opening 0.5-2% up: buy above the high of the first two 5-minute candles, stop at their low (exit unreadable)
+R entry E 06:26 | Buy above the high of the first and second 5-minute candles. | "pharst 5 minat end sekand 5 minat usakaa jo bhee haaee hogaa hamen usake oopar baaik karane kaa sochanaa"
+R setup E 07:19 | A green five-minute candle: think of buying; red: think of selling. | "phaail minat kaa nichalaa chainal green hai to baaik kaa sochanaa hai"
+R filter E 22:02 | The open between 0.5% and 2%. | "opan bitaveen 0.50 2% kaa jo hai"
+R market E 12:50 | One click gives the top gainers at 9:15. | "singal klik karate hee top genar aa jaaenge"
+R exit E 21:12 | Book your profit (the rule around it is garbled). | "0.10 traaid to buk yor prophit"
+T incomplete | captions badly garbled: the stop placement, the entry deadline and the exit / target cannot be read reliably

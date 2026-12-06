@@ -1,0 +1,7 @@
+video: HXfBWdfMQCk
+topic: india_stocks
+module: intraday-stocks
+summary: Kotak Securities' short explainer of intraday trading and its "5 key rules" (Hindi): trade only a moving market and avoid flat days, choose liquid quality stocks without negative news, do not average a losing position (cut the loss and do not carry it overnight), avoid very volatile event days (budget, elections, policy) or keep strict stops, and trade with discipline only when fully prepared. These are general rules with no entry, stop or exit, so the card has no strategy (it is the nearest match to the owner's pointer on rules for selecting intraday stocks).
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

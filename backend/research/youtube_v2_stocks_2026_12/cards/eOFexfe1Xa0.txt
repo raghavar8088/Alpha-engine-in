@@ -1,0 +1,14 @@
+video: eOFexfe1Xa0
+topic: india_index
+module: index-intraday
+summary: Alice Blue Tamil's VWAP strategy on 1-minute charts (an index futures example): after a candle closes above the VWAP, wait for the first 1-minute candle's opening range to break, then go long with the stop below the nearest swing low under the VWAP; take 1:1 to 1:2, or trail and exit when price closes below the 15 EMA; the mirror for shorts. It needs the VWAP on 1-minute index futures (the desk's index rows have no volume) or 1-minute stock candles (the desk keeps 5-minute), so it is blocked.
+instruments: NIFTY / Bank Nifty futures
+timeframes: 1m
+style: intraday
+= J88-03 | 1-minute VWAP side + first-minute range break, stop at the swing under the VWAP, 1:1-1:2 or a 15 EMA close exit
+R timeframe E 07:08 | All of this is for the 1-minute timeframe. | "இன்னும் ஒன் மினிட் டைம் பிரேம்க்கு சொல்றேன்"
+R entry E 05:51 | Wait while the first minute's opening range has not yet broken. | "ஃபர்ஸ்ட் ஒன் மினிட்டோட ஓபன் ரேஞ் வந்து இன்னும் பிரேக் டவுன் ஆகல"
+R stop E 06:01 | Stop below the nearest swing low under the VWAP. | "விவாப்க்கு கீழ இருக்கக்கூடிய நியரஸ்ட் ஸ்விங் லோ கீழ நம்மளோட ரிசல்ட்ஸ் வச்சுக்கலாம்"
+R target E 06:10 | A static target of 1:1, 1:1.5 or 1:2. | "டார்கெட் 1:1 ஸ்டாட்டிக்கா வேணும்னா 1:1 ஆர் 1:15 ஆர் 1:2 வரைக்கும் நம்ம எடுத்துக்கலாம்"
+R exit E 07:26 | Or exit where price closes below the 15 EMA. | "15 இஎம்ஐ க்கு கீழ பிரைஸ் வந்து க்ளோஸ் ஆகுதோ"
+T blocked | needs the VWAP on 1-minute index futures (the desk's index minutes carry no volume) or 1-minute stock candles (the desk keeps 5-minute)

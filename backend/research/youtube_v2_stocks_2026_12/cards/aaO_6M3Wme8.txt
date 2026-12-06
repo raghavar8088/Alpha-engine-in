@@ -1,0 +1,7 @@
+video: aaO_6M3Wme8
+topic: india_stocks
+module: intraday-stocks
+summary: Fun Techni's Chartink scanner for trending intraday stocks with moving averages (2020). The auto-captions are almost entirely garbled (repeated filler words); apart from moving averages in line and a gap between them, no rule can be read. Recorded as unreadable; no strategy taken.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday

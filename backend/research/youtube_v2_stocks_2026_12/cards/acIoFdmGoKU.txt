@@ -1,0 +1,17 @@
+video: acIoFdmGoKU
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Pro on picking quality intraday stocks quickly (Hindi, garbled auto-captions). In the morning, scan the NSE live-market lists (NIFTY 50, NIFTY 250, Midcap 400) for a stock whose intraday chart climbs diagonally (steady growth), skipping ones that shoot up vertically at the start because they go flat later; enter after the morning breakout of the first 5-minute candle (around 09:30) and keep the target small, 1-2% (Rs 15 on a Rs 700 stock). The presenter says they took one or two trades a day (three at most) on 5x leverage. No stop-loss is given and the 'diagonal' choice is made by eye, so it is not coded.
+instruments: NSE stocks (NIFTY 50, NIFTY 250, NIFTY Midcap 400 lists)
+timeframes: 5m
+style: intraday
+= J25-02 | Morning stocks rising diagonally (not vertically) on the live-market lists, bought after the first 5-minute candle's breakout, 1-2% target
+R market E 01:24 | Look in the NIFTY 50 and NIFTY 250 lists (small caps and the Midcap 400 too). | "aapako yahaan niftee 50 ke stoks mil jaaenge aapako niftee 250 ke stoks mil jaaenge"
+R setup E 01:24 | In the morning, find the stock whose chart in the small box goes up diagonally. | "morning men aate hee aapako dekhanaa hai kee kaun saa aisaa stok hai jo pooraa is raiktengular boks men ek daayagnal hee jaataa hai"
+R no_trade E 02:49 | Skip a stock that shoots up vertically at the start (it goes flat afterwards); take steady, diagonal growth. | "jahaan pe bhee ek vartikal phlaait milatee hai shuroo men ignor"
+R entry E 03:29 | Enter after the morning breakout of the 5-minute candle, around 09:30. | "5 minits kaa jab bhee morning brek aaut hotaa hai usake baad hamako entree lenee hai"
+R target E 05:04 | Target only 1-2%: Rs 15 on a Rs 700 stock. | "hamaaraa taaraget keval vain se too parsan kaa rahanaa chaahie"
+R sizing E 00:02 | They traded with 5x leverage and exited on quick profits of Rs 1,000-2,000. | "hamako phaaiv taaims levarej milatee thee"
+R sizing E 00:42 | One or two trades a day, three at most. | "ek yaa do tred usamen lete d maiksimam teens lete d"
+T incomplete | no stop-loss is given; the stock choice ('a diagonal, not vertical, move' on the live-market charts) is made by eye
+C performance | 00:42 | small daily targets grew their capital | claimed, not verified | "yahee kar karake hamane apanee kaipital ko gro kiyaa thaa"

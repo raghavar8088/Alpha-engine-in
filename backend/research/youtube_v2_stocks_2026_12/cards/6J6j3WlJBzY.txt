@@ -1,0 +1,11 @@
+video: 6J6j3WlJBzY
+topic: india_stocks
+module: intraday-stocks
+summary: MarketGurukul (2016, Hindi, a forex pair on MT4) on where to enter: wait for a level the market has respected several times (his pivot tool's R1 turned into support) and enter at that level so the market has to fight through it to go against you; the stop goes just beyond the level and the take-profit just before the next level (his M4 line); keep an Excel log of entries for a week. The levels come from his own pivot tool and the choice of which respected level to trade is by eye, so no method is coded.
+instruments: forex (MT4); stocks
+timeframes: 1H
+style: intraday
+= J65-02 | Entry at a level the market respected (R1 turned support), stop just beyond it, take-profit just before the next level
+R entry E 03:58 | He saw the R1 line become support and took that as the opportunity. | "mainne is r1 ke laain ko jab saport banate hue dekhaa to mainne kahaa yaar yah ek achchhaa aporchunitee hai"
+R target E 04:28 | The take-profit just below the M4 line. | "to mainne tek prophit is m4 ke jast neeche rakhanaa chaahie"
+T incomplete | the levels come from his own pivot tool (M lines) and which respected level to trade is chosen by eye; the entry trigger is not defined

@@ -1,0 +1,13 @@
+video: vmNYGDQtc-M
+topic: india_stocks
+module: intraday-stocks
+summary: Kotak Neo (Gaurav Shrivastava, Hindi) on Bollinger Bands with RSI, shown on ICICI Bank's 5-minute chart. A candle through the upper (lower) band is trusted only when RSI confirms it (beyond 70 or 30), otherwise it can be a false breakout; a squeeze of the bands precedes a trend change; the middle line acts as support (resistance) and candles above it show buying. Examples are read after the fact with dates and times; no entry trigger, stop or exit is stated, so nothing is coded.
+instruments: NSE stocks (ICICI Bank)
+timeframes: 5m
+style: intraday
+= J32-01 | Bollinger Band touch confirmed by RSI 70 / 30, squeezes and the middle line as support (5-minute)
+R timeframe E 01:23 | The chart is ICICI Bank on 5 minutes (any timeframe can be used). | "mainne taaim phrem ko 5 minats kaa selekt kiyaa hai"
+R filter E 03:26 | The bands alone give false breakouts: take decisions with RSI as the supporting indicator. | "akele aapako borinjar baind indiketar ke hee madad se aapako apane treding ke diseejans naheen lene hain"
+R setup E 04:09 | A break of the upper band where RSI only touched 70 is not a true breakout; RSI through 30 confirms a lower-band move. | "naa sirph 30 ko tach kiyaa hai balki 30 se neeche bhee gaee hai"
+R setup E 05:29 | A squeeze means the trend is about to change, up or down. | "kaa matalab yah hotaa hai ki maarket kaa trend jo hai vo yaa to chenj oopar kee taraph jaane vaalaa hai"
+T concept | indicator reading with no entry trigger, stop or exit; the examples are read in hindsight

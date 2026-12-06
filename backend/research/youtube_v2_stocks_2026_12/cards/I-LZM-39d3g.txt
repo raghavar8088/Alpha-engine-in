@@ -1,0 +1,26 @@
+video: I-LZM-39d3g
+topic: india_stocks
+module: intraday-stocks
+summary: Mallustocktrader (Sachin Raju) on a gap-fill stock selection with the free Fatafat screener (138 F&O stocks). The transcript is YouTube's English auto-dub of the Malayalam talk (machine translation). First read the market: when NIFTY is negative, sort the screener by gap % and take the stock with the largest gap up to sell, because in a falling market gap-up stocks usually fill the gap; when NIFTY is positive, buy the largest gap-down stocks. For more accuracy wait for the first 15-minute candle, then sell only when a red 15-minute candle properly breaks below that candle; the stop goes above the candle and the target is the gap fill (the previous close). Complete; he takes the single stock with the largest gap; how NIFTY's outlook is judged is left open, and which candle the stop goes above is ambiguous in the dub.
+instruments: NSE F&O stocks (Aurobindo Pharma)
+timeframes: 15m
+style: intraday
+= J69-01 | Gap fade with the market: NIFTY down, the largest gap-up stock sold on a 15-minute close below its first 15-minute candle, stop above it, target the previous close (mirror on up days)
+R filter E 01:54 | First read the market: NIFTY is down 100 points, so the outlook is negative. | "Nifty is down by 100 points"
+R market E 01:03 | The screener's 138 stocks are F&O stocks. | "These 138 stocks are F &O stocks"
+R setup E 02:44 | If the market is negative, select a stock that gapped up, | "if the market is negative, we select a stock that has gapped up"
+R entry E 02:50 | and sell that stock. | "And then we will sell that stock"
+R setup E 03:59 | Take the stock with the highest gap-up percentage. | "we find the stock that has the highest gap-up percentage"
+R timeframe E 03:18 | The chart is the 15-minute chart. | "The chart we are going to analyze will be a 15-minute chart"
+R entry E 04:06 | Sit idle for the first 15 minutes (until that candle forms), | "Then we must sit idle for the first 15 minutes"
+R entry E 04:20 | and sell only if price goes below that candle's level, | "we only need to sell that stock if it goes below this level"
+R entry E 05:25 | with a red candle properly breaking it. | "a red candle must properly break it, and only then should you sell"
+R stop E 05:25 | The stop goes above that candle. | "we can place the stop-loss above this candle"
+R target E 04:33 | The target is the end of the gap (the gap fill). | "Then we can set the target at the end of this gap"
+R setup E 05:55 | On a positive market, take gap-down stocks to the buy side. | "But if our market outlook is positive, we can select gap-down stocks"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15). Market outlook from NIFTY (sj_nifty) at 09:30: its last close below the previous session's close is negative, above it positive. Shorts: the one stock of the pool with the largest gap up (at least 0.5%, from the sj_morning snapshot) on a negative day; longs: the largest gap down (at most -0.5%) on a positive day. The ranking runs over the desk's pool, not his 138 F&O stocks. | ""
+R entry A - | From the 09:30 candle to 13:30, the first 15-minute candle that is red and closes below the 09:15-09:30 candle's low sells at the next open (green and closing above its high buys, for the longs); one trade per stock a day. | ""
+R stop A - | Stop 0.05% beyond the 09:15-09:30 candle's high (low); target the previous session's close; the trade is skipped if the target is not beyond the entry; out at 15:10. The desk's sizing applies. | ""
+T with_assumptions | how NIFTY's outlook is read and the minimum gap are not said (0.5% assumed); the last entry time is ours; which candle the stop goes above is ambiguous in the dubbed transcript (the first 15-minute candle is coded); the ranking universe is the desk's pool, not his F&O list; the book trades rarely by design (one stock a day at most: 5 trades on the 30-stock check pool), which the lead accepted (6 Dec); the transcript is a machine English dub of the Malayalam speech
+V this candle | R10 | 05:25 | 'place the stop-loss above this candle' follows 'a red candle must properly break it'; the dubbed transcript does not settle whether it is the first 15-minute candle or the red breakout candle | the first 15-minute candle (09:15-09:30): stop 0.05% beyond its high (low)
+U The stop's candle (05:16-05:35) may be the red breakout candle rather than the first 15-minute candle: he calls the stop small next to a target of about 10 points (04:52), which fits the breakout candle better; the first candle is coded (see the V line).

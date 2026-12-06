@@ -1,0 +1,18 @@
+video: v7cjZLQevxM
+topic: india_stocks
+module: intraday-stocks
+summary: The last session of Amit Goel's Upstox intraday series (English): the retracement trading system. First find the primary trend (a clear up or down slope; sideways stocks are skipped), then a retracement inside it - he uses the rectangle (a horizontal double top and bottom) on falling volume - and enter when the rectangle breaks in the trend's direction on strong volume, with a technical stop where the pattern is invalidated and a 2:1 target (or a trail). Avoid breakouts on extraordinarily big candles (the stop gets too wide) and breakouts on marginal volume. Timeframe 5 or 15 minutes intraday (15 is better for patterns). The trend and the rectangle are identified by eye with no size or length given, so the method is not coded.
+instruments: NSE stocks (IRFC and others); index futures
+timeframes: 5m, 15m
+style: intraday
+= J28-05 | Primary trend, a rectangle retracement on falling volume, breakout in the trend's direction on strong volume, technical stop, 2:1
+R setup E 24:29 | First find the primary trend of the stock. | "first and foremost find out what is the primary trend"
+R setup E 28:50 | Second, the retracement structure: evidence the market is retracing or consolidating within that trend. | "Second one is retracement structure"
+R setup E 55:58 | The pattern: a horizontal rectangle (double top and double bottom) after the up move. | "which is also known as a rectangle pattern"
+R filter E 56:38 | The retracement comes on lower volume and the move out of it on better volume. | "retracement should always be with lower volumes and the reversal from there should be with better volumes"
+R entry E 30:27 | Enter where the retracement breaks out in the trend's direction. | "this is where you get a breakout. So this is where you enter"
+R stop E 57:20 | A technical stop: exit if the pattern is invalidated (a fake-out). | "A technical stop loss clear retrace fake out your pattern gets invalidated"
+R target E 30:27 | A fixed target of 2:1 on the risk (or a trail with an indicator). | "your target is going to be 2"
+R no_trade E 53:51 | No trade on extraordinarily big breakout candles (a wide stop) or on breakouts with marginal volume. | "extraordinarily big candles to entry or stop"
+R timeframe E 58:40 | Intraday on 5 or 15 minutes; 15 minutes is better to identify a pattern. | "15 minute would be a good time frame to identify a pattern"
+T incomplete | the primary trend and the rectangle are identified by eye ("patterns you are able to identify with the naked eye"): no slope, width, length or touch count is given, so the signal has no rule to code

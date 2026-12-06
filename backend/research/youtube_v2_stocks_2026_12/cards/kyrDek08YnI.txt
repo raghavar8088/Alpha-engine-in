@@ -1,0 +1,31 @@
+video: kyrDek08YnI
+topic: india_stocks
+module: intraday-stocks
+summary: Neeraj Joshi (Hindi) on choosing intraday stocks for the next day. Timing comes first (a stock that has already made its move is a late entry), then quality: high liquidity and no circuit limits, so large caps. Four ways to find stocks follow: a watch-list of three stocks from each of 8-10 sectors, checked the day before for chart or candlestick patterns, with the best-performing sectors chosen at the open; a screener of stocks crossing their 200- or 50-period moving average (shown on 15-minute candles); breakouts of levels drawn in advance (a level touched three times and broken on the fourth), found with a 15- or 5-minute breakout screener; and the day's top gainers (losers for shorts), bought only on a chart breakout. With each, a volume rise with the price move is the confirmation. No entry trigger, stop-loss or target is stated anywhere, so nothing is coded.
+instruments: NSE stocks (large caps; NIFTY 50 or NIFTY 500 lists)
+timeframes: 15m, 5m
+style: intraday
+= J24-01 | Sector watch-list (three stocks from each of 8-10 sectors), patterns checked the day before, the strongest sectors at the open
+R filter E 06:25 | Trade large-cap stocks: no liquidity problem and no circuit limits. | "aap laarj kaip stoks men intraade treding karenge to vahaan naa to aapako likviditee kee problam"
+R setup E 08:45 | Pick the two or three stocks that move each chosen sector; with 8-10 sectors and three stocks each, about 30 stocks to watch. | "har sektar ke aapane teen stok selekt kar lie to aapake saamane 30 sto stoks kee ek list nikal kar aa jaaegee"
+R setup E 09:27 | The day before, look in these 30 for bullish or bearish chart or candlestick patterns. | "ek din pahale hee in 30 stoks men se dekhanaa hai ki kaun se stok men kaun saa chaart paitarn ban rahaa hai"
+R filter E 10:08 | At the next day's open, see which of their sectors is performing well and focus on those stocks. | "jaise hee maarket opan hogaa aapane dekhanaa hai ki in stoks men kaun saa aisaa sektar hai jo ki achchhaa paraphorm"
+T concept | a watch-list and a morning sector check: no entry trigger, stop or target is stated; the sectors' performance at the open needs sector-index bars (not on the desk); the patterns are read by eye
+= J24-02 | Moving-average crossover screener: stocks crossing their 200- (or 50-) period average, shown on 15-minute candles
+R setup E 11:29 | Find stocks crossing their 200-day or 200-period moving average, or their 50-period average. | "apane 200 dej ke mooving evarej yaa 200 peeriyad ke mooving evarej ko kros kar rahaa hai"
+R entry E 11:29 | A cross upward means the price may rise; a cross downward, that it may fall. | "agar yah oopar kee saaid kros karataa hai to vahaan par stok kee praais barhane ke chaanses hote hain"
+R timeframe E 13:00 | In the screener he chooses 15-minute candles and the 200-period average (an EMA). | "15 minat kee kaindal men 200 peeriyad ke mooving evarej ke krosaovars ko dekhanaa chaahataa hoon"
+T concept | a screener: a cross only shows the likely direction; no entry trigger, stop or target is stated (NJ-19 and NJ-20 on the desk are his coded moving-average methods from other videos)
+= J24-03 | Breakout of a level touched three times and broken on the fourth, found with a 15- or 5-minute breakout screener
+R setup E 15:48 | Price turned down three times at one level and breaks the range on the fourth (the reverse for a breakdown). | "chauthee baar men praais ne is tareeke se us renj ko brek kar diyaa hai"
+R entry E 15:48 | Wait for confirmation before taking the trade. | "yahaan par aapako kanpharmeshan kaa vet karanaa chaahie tred lene se pahale"
+R setup E 16:32 | Draw the levels in advance on the watch-list stocks and trade when a level breaks. | "jaise hee aapako dikhaaee detaa hai ki kisee kaa leval brek ho gayaa hai to vahaan par aap tred le sakate hain"
+R filter E 17:19 | A screener lists the stocks that broke out in the last 15 (or 5) minutes, among NIFTY 500 or NIFTY 50 stocks. | "vo saare stoks dekhane ko milenge jo ki pichhale 15 minat men brek aaut de rahe hain"
+T duplicate | the three-touch level breakout is NJ-15 on the desk (his own level-breakout method); this video adds only a breakout screener and states no stop or target
+D NJ-15 | the same three-touch level breakout; nothing new to code
+= J24-04 | The day's top gainers (top losers for shorts), traded only on a chart breakout, with rising volume as confirmation
+R setup E 19:30 | Search the day's top gainers: the stocks performing well today. | "vo stoks dekhane ko milenge jo ki aaj ke din par achchhaa paraphorm kar rahe hain"
+R entry E 21:01 | Do not buy a top gainer from the list alone: open its chart and buy at the right time when it breaks out. | "taaiming dekhakar baay keejie agar aap sirph dekhenge top ganars baay kar denge to vahaan pe los ho sakataa hai"
+R entry E 20:17 | For shorts, search the top losers and short a stock that has just started to fall. | "jo stok abhee giranaa shuroo huaa hai aap usamen short seling kar sakate hain"
+R filter E 21:01 | With every method: a sudden volume rise together with a rising price is a positive signal (rising volume with a falling price, a negative one). | "achaanak se yahaan par volyoom barhaa hai aur isake saath praais bhee barhee hai"
+T concept | a list of the day's movers: 'buy at the right time on a breakout' gives no entry rule, and no stop or target is stated

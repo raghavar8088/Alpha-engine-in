@@ -1,0 +1,13 @@
+video: 3SbGBm2Kepo
+topic: india_stocks
+module: intraday-stocks
+summary: Angel One's VWAP lesson (Rajat Raja, Hindi). The VWAP is a volume-weighted average (it cannot be plotted on the NIFTY or Bank Nifty spot, which has no volume) with two uses: the trend's strength (price above the VWAP shows strength on the up side) and support / resistance (price returns to the VWAP and bounces, or breaks and retests it); a price far from the VWAP tends to come back, a warning to exit. On options he watches which strike (call or put) trades above its VWAP and looks for entries on a VWAP support or a neckline breakout. No entry trigger, stop or exit is stated, so nothing is coded.
+instruments: NIFTY options (call and put strikes); NSE stocks
+timeframes: 2m
+style: intraday
+= J29-03 | VWAP as trend strength and support / resistance (options and stocks)
+R indicator E 02:14 | The VWAP cannot be plotted on the index, which has no volume. | "ye indiketar aap indeks pe plot naheen kar sakate hain"
+R setup E 02:54 | Two uses of the VWAP: judging the trend's strength, and support and resistance. | "trend kee strenth jaj karane ke lie trend enaalisis ke lie"
+R exit E 05:07 | A price far from the VWAP will come back to it sooner or later: be alert to a reversal. | "agar praais bahut jyaadaa vooph se door chalaa jaataa hai to kabhee naa kabhee vaph ke neeche aaegaa"
+R filter E 06:31 | The call strike's price above its VWAP shows strength on the call side. | "kol straaik kaa praais vaph ke oopar hai dephinetalee kol men strenth hai"
+T concept | an indicator lesson: no entry trigger, stop or exit is stated; the examples are option strikes (stock option chains are not on the desk)

@@ -1,0 +1,13 @@
+video: db-YP4cncqY
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Barta (Bengali, 36 minutes) on a full stock intraday routine: watch NIFTY's first 5 (beginners 15) minutes before any stock entry; shortlist stocks that broke and closed beyond the previous day's high (for buys) or low (sells); mark the daily highs and lows near price as support and resistance, check 15-minute and 1-hour charts for hidden levels, prefer stocks with a far target and a small stop, enter on a 5-minute close through the resistance with the stop just below it, and only when at least 1:2 is available; trade a handful of stocks and trail the stop. The level-reading and the choice of the 'best' stocks are discretionary, so the method is incomplete.
+instruments: NSE stocks (Reliance)
+timeframes: 1D, 1h, 15m, 5m
+style: intraday
+= J73-01 | Previous day's high (low) closed through: next day a 5-minute close through the nearest resistance with room to a far target, stop just below it, at least 1:2
+R filter E 13:51 | Choose the stock if it broke the previous day's high and closed above it (buy side; low for sells). | "যদি প্রিভিয়াস ডে হাই ব্রেক করে ক্লোজ করে তাহলে বাই সাইড"
+R setup E 22:51 | The daily candles' highs and lows near price are the support and resistance. | "ওই ডে টাইম ফ্রেমের"
+R filter E 23:47 | Pick stocks with a far target and a small stop. | "টার্গেটটা অনেক বড় স্টপ লসটা অনেক ছোট সেই সমস্ত স্টকগুলোকে পিক করবেন"
+R target E 25:21 | Intraday it must be at least 1:2. | "ইন্ট্রাডেতে কিন্তু মিনিমাম 1:2 হতেই হবে"
+T incomplete | the support / resistance levels (daily, 15-minute, 1-hour 'hidden' levels) and the choice of the best few stocks are judged by eye; the exit beyond 1:2 (trailing) is not fixed

@@ -1,0 +1,12 @@
+video: TFkFtKuJmWc
+topic: india_stocks
+module: intraday-stocks
+summary: Scientific Investor repeats the two-hourly-candle VWAP method (2026 version): both first 1-hour candles above (below) the VWAP and of the same colour, then trade the 15-minute VWAP reaction, stop on a 15-minute close across the VWAP. Same rules as J96-01.
+instruments: NSE stocks; NIFTY futures
+timeframes: 1h, 15m
+style: intraday
+= J96-02 | The same two-hourly-candle VWAP method
+R setup E 04:34 | Either both candles above or both below. | "yaa to do kaindal oopar yaa phir donon kaindal neeche"
+R timeframe E 06:53 | Then shift to the 15-minute chart. | "aapako sinpalee shipht kar jaanaa hai 15 minat kee chaart ke oopar"
+D J96-01 | the same method of the same channel
+T duplicate | J96-01

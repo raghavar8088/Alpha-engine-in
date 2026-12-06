@@ -1,0 +1,7 @@
+video: oxAQPCrBn8o
+topic: india_stocks
+module: intraday-stocks
+summary: StockEdge's 'Finding Next Day Trading Opportunities using StockEdge app' (English, 2019), read from a Whisper transcript (6 Dec, small model). A product demo of the app's 200+ end-of-day scans (price, volume and delivery, technical, fundamental, futures, options, candlestick), watch-lists and premium combination scans: e.g. stocks closing near the 50 EMA, a close above the previous day's high, rising delivery, high net-profit growth, an EMA crossing the 50 DMA from below, FII holding increases and futures open-interest build-up; the user then looks at each stock's chart to decide the next day's trade. No entry, stop-loss or target is given, so there is no strategy to code (like the channel's other two demos, omg4PKFDJWc and 6JGy3l1uZRY).
+instruments: NSE stocks
+timeframes: 1d
+style: intraday; swing

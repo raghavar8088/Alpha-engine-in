@@ -1,0 +1,14 @@
+video: Bz0lCNGrE34
+topic: india_stocks
+module: intraday-stocks
+summary: Smart Trader on picking a stock at 09:15 (English, 2018): open the NSE pre-open market list around 09:10, at 09:15 take the top stock (or one of the top three), and when the first 15-minute candle completes at 09:30 mark its high and low; place bracket orders to buy above the high and sell below the low, with a 0.3% target for beginners. He calls it high-risk and educational. The stop of the bracket order is never stated, so the method is not coded (the pre-open ranking could be read from the 09:15 gap).
+instruments: NSE stocks (IOC, Infosys, Adani Ports, Hindalco)
+timeframes: 15m
+style: intraday
+= J46-04 | The top pre-open stock, the first 15-minute candle's high and low broken either way, 0.3% target
+R market E 01:37 | Open NSE's live market, pre-open list. | "we go and click in this live market and in live market you need to go and click on pre-open market"
+R filter E 02:23 | Prefer the first stock of the list. | "i would prefer you to choose the first stock"
+R timeframe E 03:03 | Use the 15-minute candlestick chart. | "you need to use a 15 minutes candlestick"
+R setup E 04:30 | When the 09:30 candle completes, take its high and low. | "once this candle completes you need to target the highest and the lowest made by the scandal"
+R entry E 05:53 | Buy when price crosses the top line, sell when it crosses the bottom, for a 0.3% target. | "once it crosses the top you can buy once it crosses the down you can sell and hit that 0.3 percent target"
+T incomplete | no stop-loss is stated for the bracket orders; the pre-open list's order (by % change) is assumed, not said

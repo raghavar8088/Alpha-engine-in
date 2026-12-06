@@ -1,0 +1,7 @@
+video: vD5qvn0QpDQ
+topic: india_stocks
+module: intraday-stocks
+summary: MarketGurukul (2013) "crazy simple system" is a challenge, not a strategy: open a $10,000 forex account and try to lose it by doing the opposite of any tips or system, with at most 0.3 lots open, every losing trade closed within 24 hours and entries only between 12:00 and 23:00 IST; the lesson is that small size and cut losses make losing hard. No trading method to code.
+instruments: forex
+timeframes: 1H
+style: intraday

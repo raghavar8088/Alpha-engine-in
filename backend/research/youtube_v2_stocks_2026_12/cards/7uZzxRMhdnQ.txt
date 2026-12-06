@@ -1,0 +1,25 @@
+video: 7uZzxRMhdnQ
+topic: india_index
+module: index-intraday
+summary: Alice Blue Telugu live session (Rupesh) combining the daily CPR, the Supertrend and a candlestick pattern on NIFTY's 5-minute chart. Above the CPR the market is read as bullish and below it bearish; the Supertrend gives the trend; neither alone is traded (both whipsaw). The trade comes when price retraces to the Supertrend or the CPR and a candlestick pattern forms in the trend's direction (hammer, engulfing, harami, morning / evening star, three soldiers or crows): enter above the pattern candle with the stop below it (mirror for shorts), trail the stop candle to candle, and 1:1 is easily captured; one good entry a day. The Supertrend is the default one (10, 3). Coded with A-rules that fix the pattern set (engulfing, hammer / shooting star, narrower than his 14 patterns) and the retest test.
+instruments: NIFTY (index options)
+timeframes: 5m
+style: intraday
+= J59-03 | CPR side + Supertrend side, a retest of the Supertrend or the CPR with a reversal candle in the trend's direction, stop-entry beyond it, stop at its other end, trailed candle to candle (NIFTY 5-minute)
+R timeframe E 05:24 | NIFTY on the 5-minute timeframe. | "నిఫ్టీ లో చూద్దాం ఫైవ్ మినిట్స్ టైం ఫ్రేమ్"
+R filter E 15:22 | Above the CPR the market is bullish, below it bearish. | "సిపిఆర్ పై ఉంటే మార్కెట్ బుల్లిష్ అనుకుందాం సిపిఆర్ కిందకి రాగానే బేరిష్ అనుకుందాం"
+R indicator E 18:06 | The normal, basic Supertrend without edits (the default settings). | "నార్మల్ అండ్ బేసిక్ సూపర్ ట్రెండ్ తీసుకున్నాం"
+R setup E 25:10 | Both bullish: let price go up; plan the trade only when it comes back to the CPR or the Supertrend with a bullish pattern, not before. | "లెట్ ఇట్ గో అప్ లెట్ ఇట్ గో అప్"
+R setup E 24:51 | Any one of the 14 single, double or triple candlestick patterns (hammer to three black crows) confirms. | "ఈ 14 లో నుంచి ఏదైనా ఒక కన్ఫర్మేషన్ వస్తే"
+R filter E 19:09 | Trading the Supertrend alone has no success ratio. | "ఓన్లీ సూపర్ ట్రెండ్ బేస్డ్ ట్రేడింగ్ చేస్తే సక్సెస్ రేషియో ఉండదు"
+R setup E 26:30 | When price retraces to the Supertrend or the CPR and gives a bearish candlestick pattern, plan the trade. | "సూపర్ ట్రెండ్ ని కానీ సిపిఆర్ ని కానీ రీట్రేస్ చేస్తూ బేరిష్ క్యాండిల్ స్టిక్ పాటర్న్ ఇస్తే ట్రేడ్ ప్లాన్ చేస్తాం"
+R entry E 26:47 | Bearish: entry below the pattern, stop above it; bullish: entry above it, stop below it. | "దాని కింద ఎంట్రీ దాని పైన స్టాప్ లాస్ బుల్లిష్ అయితే దాని పైన ఎంట్రీ దాని కింద స్టాప్ లాస్"
+R setup E 34:13 | In his evening-star example the middle candle may be a hammer, inverted hammer, shooting star or hanging man. | "హ్యామర్ కానీ ఇన్వెర్టెడ్ హ్యామర్ కానీ షూటింగ్ స్టార్ కానీ హ్యాంగింగ్ మ్యాన్ కానీ"
+R filter E 28:51 | All three must agree at one place. | "మూడు ఒక దగ్గర కుదరాలి అని అనుకుంటున్నాం"
+R target E 33:01 | Enter above the candle with the stop below it and 1:1 is easily captured (said of one example). | "దీని పైన ఎంటర్ అయ్యి దీని కింద స్టాప్ లాస్ పెట్టుకుంటే ఈజీగా 1:1 క్యాప్చర్ చేసుకునే అవకాశం"
+R exit E 29:09 | Go with a very limited stop and trail the target, candle to candle. | "క్యాండిల్ టు క్యాండిల్ ట్రయల్ చేస్తూ వెళ్ళండి"
+R sizing E 28:51 | One profitable entry a day. | "డైలీ వన్ ప్రాఫిటబుల్ ఎంట్రీ"
+R market A - | Desk version: NIFTY and BANKNIFTY index points (BANKNIFTY is ours: the video shows NIFTY only; the option buying is not modelled); 5-minute candles from 09:15; daily CPR from the previous session's high, low and close; Supertrend (10, 3) on the 5-minute candles, continuous across sessions. | ""
+R entry A - | Long from 09:30 to 14:30: the close is above the CPR's top and the Supertrend is up, on this candle and on the candle before (so the pattern candle is a pull-back to the level, not the candle that breaks it); the candle's low touches the Supertrend line or the CPR's top (within 0.02% of price) and it is a bullish engulfing or a hammer (lower wick at least twice the body, upper wick at most the body); stop-buy 0.01% above its high, valid 2 candles. Mirror for shorts (below the CPR's bottom, Supertrend down, a bearish engulfing or a shooting star touching the line from below). | ""
+R stop A - | Stop 0.01% beyond the pattern candle's other end; no fixed target: after each completed candle from the entry on, the stop moves to that candle's low (high for shorts) when that is tighter; one trade a day; out at 15:10. | ""
+T with_assumptions | the pattern set is narrower than his: engulfing and hammer / shooting star are coded, while harami, morning / evening star, three white soldiers / black crows and the rest of his 14 patterns are not; the touch tolerance (0.02%) and the entry / stop buffers are ours; the trail follows each completed candle's extreme; BANKNIFTY is ours (the video shows NIFTY only)

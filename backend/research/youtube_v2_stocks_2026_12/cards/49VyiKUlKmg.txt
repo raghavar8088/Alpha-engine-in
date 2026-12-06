@@ -1,0 +1,29 @@
+video: 49VyiKUlKmg
+topic: india_index
+module: index-intraday
+summary: Day Trader Telugu 2.0's one-hour candle breakout with ADX and RSI (Telugu; read from the channel's own English captions). On hourly candles with RSI (10, levels 60 / 40) and ADX (10, a line at 30), a reference candle is one where ADX is above 30 and RSI above 60 or below 40. Only its body counts: buy when a later candle breaks above the body's top, stop at the body's bottom; sell when price breaks below the body's bottom, stop at its top, with 10 points beyond the level on NIFTY and 20 on Bank Nifty. Aim for at least 1:1; at 1:1.5 move the stop to the entry, at 1:2.5 raise it to 1:2, and keep trailing. Avoid the first and last hourly candles and very big bodies: skip the trade when the stop is more than 0.5% of the index. Coded on NIFTY and Bank Nifty one-hour candles; the order window and the trail beyond 2.5R are our numbers.
+instruments: NIFTY; Bank Nifty; NSE stocks (Reliance)
+timeframes: 1h, 5m
+style: intraday
+= J40-01 | One-hour reference candle (ADX 10 above 30, RSI 10 beyond 60 / 40): break of its body either way, stop at the body's other side, stop to cost at 1.5R and to 2R at 2.5R (NIFTY, Bank Nifty)
+R timeframe E 01:01 | The strategy works on the one-hour candle. | "how to find out the one hour candle that is used in breakout strategy"
+R indicator E 01:23 | RSI with length 10 and the range 60-40. | "the settings for RSI should be 10 and the range should be 60-40"
+R indicator E 01:23 | ADX with the value 10, and a line at 30. | "even in ADX, the value 10 is applied"
+R setup E 02:48 | The reference candle: ADX above 30 and RSI above 60 or below 40. | "ADX should be above 30 and RSI should either be above 60 or below 40"
+R setup E 03:29 | Only the reference candle's body counts: its top and bottom are the range (not the wicks). | "the body's top and body's bottom are considered as the range"
+R entry E 03:29 | Buy when the next candle breaks the body's top and moves up. | "when the next candle breaks the reference candle body top and moves upside then we'll take buy entry"
+R stop E 04:09 | The stop is the low of the same body (the body's top for a sell below its bottom). | "the low of the same body is taken as stop-loss"
+R entry E 06:14 | Take the levels with a margin: 10 points on NIFTY, 20 on Bank Nifty. | "10 points for NIfty and 20 points for Bank Nifty"
+R target E 10:16 | The target must be at least 1:1. | "the target must be atleast 50 as the ratio must be at least 1:1"
+R management E 10:16 | At 1:1.5 bring the stop to the entry; at 2.5 raise it to 1:2. | "when 1:1.5 is achieved bring back the stop loss to the buy or sell position"
+R management E 10:16 | At 2.5R the stop goes to 2R (and keeps trailing). | "if it is at 2.5 then increase the stop-loss to 1:2"
+R no_trade E 10:57 | Avoid the first and the last hourly candles. | "avoid the first and last hourly candles"
+R no_trade E 11:37 | Very big bodies make the stop too wide to reach even 1:1. | "if we take such a big stop-loss even if we are right, achieving 1:1 is very difficult"
+R no_trade E 12:18 | Skip the trade when the stop is more than 0.5% of the index (85 points on NIFTY at 17,000, 180 on Bank Nifty at 36,000). | "if the stop-loss is more than 0.5% we'll avoid the trade"
+R no_trade E 11:21 | Avoid the volatility at the start and at the end of the day. | "let's avoid the volatility at the start and at the end"
+R market A - | Desk version: NIFTY and Bank Nifty index points; one-hour candles on the NSE grid (09:15, 10:15 ...); RSI (10) and ADX (10) of those candles. | ""
+R entry A - | A reference candle is a completed one-hour candle starting 10:15, 11:15, 12:15 or 13:15 (not the first or last hour) with ADX above 30 and RSI above 60 or below 40, whose stop distance (the body plus both 10-point, Bank Nifty 20-point, buffers) is no more than 0.5% of its close. After it closes, a buy-stop 10 points (Bank Nifty 20) above its body's top and a sell-stop the same below its bottom, one cancelling the other, valid through the next hourly candle but no fill after the row ending 14:45. One trade a day. | ""
+R stop A - | Stop 10 points (20) beyond the body's other side; the stop moves to the entry at 1.5R, and from 2.5R it trails 0.5R behind the best price (2R at 2.5R); no fixed target; out at 15:10. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the order window (the next hourly candle, to 14:45) and the continuing 0.5R trail beyond 2.5R (continuous, where he steps it 0.5R at a time) are our numbers; his lower-timeframe trail is not coded
+C win_rate | 01:01 | 25 trades, 6 stopped out, on Reliance | his backtest | "in Reliance industries, the total trades were 25 and the stop loss trades in it were 6"

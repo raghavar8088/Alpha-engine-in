@@ -1,0 +1,18 @@
+video: K_e1zX7so0A
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Burner's "one simple strategy", shown on crypto charts (Delta Exchange). Read the direction on the larger timeframes (the 4-hour and 1-hour market structure: lower highs and lower lows is a downtrend), then trade only that side on 15 minutes: join any two points into a trendline (or mark a range) and take the break in the trend's direction, with the stop at the swing high (low), a first target at the next low, and the rest trailed; he says he usually takes 1:2 to 1:3. The trendlines and the structure are drawn by hand from any two points, so the signal has no rule the desk could run; not coded.
+instruments: bitcoin and other crypto perpetuals (Delta Exchange); the method is general
+timeframes: 4h, 1h, 15m
+style: intraday
+= J26-03 | Larger-timeframe structure sets the side; a 15-minute trendline (range) break in that direction, swing stop, 1:2 to 1:3 or trail
+R timeframe E 05:42 | The structure is read on the 4-hour timeframe (then the 1-hour). | "4 ovar ke taaim phrem men"
+R filter E 07:46 | Both larger timeframes bearish: only sell trades, no buying. | "main tred loongaa to sirph biyarish loongaa"
+R timeframe E 11:22 | The trades are taken on 15 minutes in the larger timeframe's direction. | "chhote taaim phrem men aap 15 minat men tred karate ho"
+R setup E 12:44 | Join any two points into a trendline. | "koee bhee do point mere ko jor denaa hai"
+R entry E 09:12 | Enter as soon as the market breaks the trendline. | "jaise hee is trend laain ko maarket ne brek kiyaa"
+R stop E 09:12 | Stop at the swing high. | "mainne sving haaee kaa stop los lagaayaa"
+R exit E 09:12 | The first target is the next low; then he trails. | "main trel karanaa pasand karataa hoon"
+R target E 14:52 | He usually goes for 1:2 to 1:3. | "kyonki main 1:2 1:3 par hee jaataa hoon"
+T incomplete | the trendline joins any two points chosen by eye and the larger-timeframe structure is read from the chart, so the entry has no stated rule; the trail is not described
+U Which two points make the trendline, and how is the 4-hour / 1-hour structure decided in rules?

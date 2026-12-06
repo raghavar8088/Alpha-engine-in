@@ -1,0 +1,23 @@
+video: s1ZunNz6RNM
+topic: india_stocks
+module: intraday-stocks
+summary: Neeraj Joshi's newer stock-selection lesson (Hindi). Be ready at 09:15 and trade with the day's sentiment (read from global markets before the open: only buys on a bullish day, only shorts on a bearish one). Keep the top three stocks of ten sectors (about 30) with their daily, weekly and 4-hour supports and resistances drawn in advance; at the open find the strongest and weakest sectors, and in a strong sector buy the stock that has not moved yet and sits near its support (short at a resistance with a rejection candle when the sector is bearish); breakouts, candlestick and chart patterns (W / M) at those levels add confidence. A breakout is taken as genuine when the candle before the breakout candle and the one after it leave a fair value gap, with the stop a little under the gap (shown on a Bitcoin chart). No target or exit is given for any of it and the sector check needs sector data, so nothing is coded.
+instruments: NSE stocks (ten sectors); the fair value gap example is a Bitcoin chart
+timeframes: 1d, 1w, 4h
+style: intraday
+= J24-05 | Ten-sector watch-list with levels drawn in advance; at the open, the strong sector's stock that has not moved yet, bought near its support
+R filter E 02:55 | Read the day's sentiment before the open from global markets: on a bullish day only buys, on a bearish day only shorts. | "agar maarket aaj bulish hai to is kes men aap sirph baay karane kaa tred lenge to ye jyaadaa behatar hogaa"
+R setup E 07:58 | Keep ten sectors and the top three stocks of each: about 30 stocks. | "aap in 10 sektars men se har sektar ke teen-teen stoks ko selekt kar leejie"
+R setup E 13:49 | Draw each stock's supports and resistances on the daily, weekly and 4-hour charts in advance. | "delee taaim phrem men kahaan usakaa saport rejistens hai"
+R filter E 10:52 | At the open, find the sectors performing very well or very badly today. | "jaise hee maarket opan hotaa hai usake baad aapane dekhanaa hai ki aaj kaun saa aisaa sektar hai"
+R setup E 13:03 | In a strong sector where two of the three stocks have already moved 2-4%, look at the third that has not moved yet. | "lekin jo C stok hai usane abhee khaas moovament naheen"
+R entry E 14:32 | When that stock is near its support and everything is bullish for it that day, buy it with confidence. | "to aap konphident hoke us stok men baaing kar sakate hain"
+R entry E 16:39 | Short when price is at a resistance with a rejection candle and its sector is bearish that day. | "praais rejistens ke paas hai aur vahaan par aapako koee rijekshan kaindal dekhane ko mil rahee hai"
+T concept | a watch-list and sector-rotation selection: no entry trigger, stop or target is stated; the sectors' performance at the open needs sector-index bars (not on the desk); the levels are drawn by hand
+= J24-06 | A resistance breakout confirmed by a fair value gap (the candles before and after the breakout candle leave a gap), stop just under the gap
+R setup E 19:47 | Breakouts are often fake; to check one, draw a line at the low of the candle after the big breakout candle (and one at the high of the candle before it). | "isake baad vaalee kaindal ke aapane lo se lagate hue ek laain dro kar lenee hai"
+R setup E 19:47 | A clear gap between the two lines marks a genuine breakout: price is unlikely to come back below it. | "agar aapako dikhaaee detaa hai ki beech men ek achchhaa khaasaa gaip hai"
+R entry E 20:28 | Buy somewhere after the breakout. | "jaise hee ye brekaaaut ho chukaa hai usake baad yahaan kaheen pe aap baaing kar sakate hain"
+R stop E 20:28 | Stop a little below the gap. | "aap is gaip ke thoraa neeche yaanee yahaan par apanaa stop los rakh sakate hain"
+R no_trade E 21:09 | No gap: the breakout may be fake; wait one or two candles. | "brekaaaut to huaa hai lekin beech men koee khaas gaip naheen hai to is kes men vo ek phek aaut ho sakataa hai"
+T incomplete | no target or exit is given; the entry is only 'somewhere after the breakout'; the resistance is a level drawn by hand on higher timeframes; the example is a Bitcoin chart

@@ -1,0 +1,14 @@
+video: oxDjo14hCec
+topic: india_stocks
+module: intraday-stocks
+summary: Equity2Commodity's momentum-stock scanner: RSI above 61 and the MACD line crossing above its signal (daily, confirmed on 5 minutes). The trade setup is left to candlesticks or chart patterns; one example buys the break of the first 5-minute candle's high with its low as the stop and swing highs as targets, another uses a different candle. The entry rule is discretionary, so the method is incomplete.
+instruments: NSE stocks
+timeframes: 1d, 5m
+style: intraday
+= J83-04 | Momentum stocks: RSI above 61 and a fresh MACD cross, the trade set up on candlesticks
+R filter E 01:54 | RSI above 61. | "sabase pahale jo aar esaaaee hai vo aapakaa 61 se ev honaa chaahie"
+R filter E 02:02 | The MACD line crossing above its signal. | "doosaraa jo maigadee laain hai vo maigadee signal ko kros karake oopar jaanaa chaahie"
+R entry E 07:13 | The setup needs candlesticks (or a pattern). | "setaap taiyaar karane ke lie aapako kaindalestik kaa help lenaa paregaa"
+R entry E 09:21 | Example: buy when price breaks the first candle's high. | "jaise hee isake haaee ko brek karake praais oopar nikalegaa ham baayasaaid kee taraph entavee lenge"
+R stop E 09:50 | Example stop 711 (the first candle's low). | "711 kaa hamaaraa esael ho gayaa"
+T incomplete | the entry is discretionary (candlesticks or patterns); the first-candle break is one example, not a rule

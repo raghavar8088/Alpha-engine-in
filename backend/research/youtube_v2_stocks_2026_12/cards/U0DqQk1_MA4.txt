@@ -1,0 +1,24 @@
+video: U0DqQk1_MA4
+topic: india_stocks
+module: intraday-stocks
+summary: VB Capital's one-hour intraday setup for a strong stock, long only, with five conditions on the current 1-hour candle: it closes above its open, its close is above the previous day's high, its volume is at least 1 lakh, RSI (14) is above 50 and the close is above the Supertrend (7, 3). Entry on the next candle's open (or the next candle's close), stop below the confirmation candle's low, and a 1:2 risk-reward target. The stock universe and the square-off time are not stated; the examples (Kotak Bank and others, 1.8-2.7% moves) are hand-picked. Coded on the NSE pool's 60-minute candles.
+instruments: NSE stocks
+timeframes: 60m
+style: intraday
+= J07-01 | One-hour strength: a green 60-minute candle closing above the previous day's high with volume of at least 1 lakh, RSI (14) above 50 and above the Supertrend (7, 3); buy the next open, stop 0.05% under its low, 1:2 (long only)
+R timeframe E 01:01 | The current one-hour candle is the confirmation candle. | "sabase pahale hamen ye dekhanaa hai ki karant van aavar kaindal pojitiv hai yaa naheen"
+R setup E 01:01 | Condition 1: the candle is positive, its close above its open. | "us karant van aavar kaindal kaa jo kloj ho vah usake opan se oopar honaa chaahie"
+R setup E 01:42 | Condition 2: its close is above the previous day's high. | "is karant kaindal kee jo klojing hai vah pichhale din ke haaee ke oopar hai"
+R filter E 02:27 | Condition 3: the candle's volume is at least 1 lakh. | "us kaindal par jo volyoom ho vah kam se kam 1 laakh se oopar honaa chaahie"
+R indicator E 02:27 | Condition 4: RSI above 50 on the candle. | "us kaindal par aaraesaaaee 50 ke oopar honaa chaahie"
+R indicator E 03:10 | Condition 5: the candle closes above the Supertrend (the line below it). | "us kaindal kee jo klojing ho vah supar trend ke oopar honee chaahie"
+R indicator E 04:32 | RSI period 14. | "jo aaraesaaaee kaa peeriyad hai vo 14 hai"
+R indicator E 04:32 | Supertrend period 7, multiplier 3. | "jo supar tren kaa peeriyad hai vah sevan hai aur isakaa jo malteeplaayar hai vah three hai"
+R entry E 05:14 | Entry on the next candle's open, or at the next candle's close (the first example, 07:05); coded: the next open. | "jo hamaaree entree hogee vo agalee kaindal ke opaning yaa phir isake klojing par hogee"
+R stop E 05:14 | Stop below the confirmation candle's low. | "is setaap men hamaaraa stop los kanpharmeshan kaindal ke lo ke neeche rahegaa"
+R target E 05:54 | A 1:2 risk-reward target. | "yahaan par aap 1:2 risk rivaard kaa paalan kar sakate hain"
+R market A - | Desk version: the NSE stock pool (NSE15) on 60-minute candles of the NSE grid (09:15, 10:15 ... 14:15), long only; the desk's sizing applies. | ""
+R entry A - | The first 60-minute candle of the session, from the 09:15 candle to the one starting at 13:15 (so the entry is by 14:15), that closes above its open and above the previous session's high, with at least 100,000 shares traded in it, RSI (14) of the 60-minute closes above 50 and the Supertrend (7, 3) on the 60-minute candles pointing up (the close above the line): buy at the next candle's open. | ""
+R stop A - | Stop 0.05% below the signal candle's low (the video says below and gives no amount); target 2R; one trade per stock a day; out at 15:10. | ""
+T with_assumptions | the stock universe, the stop's buffer below the low (coded 0.05%) and the square-off time are not stated; long only, as taught
+C performance | 06:40 | example trades moved 2.70%, 2.36% and 1.82% after entry | hand-picked examples, not results | "kareeb 2.70% kaa bulish saaid kaa moov dekhane ko mil rahaa hai"

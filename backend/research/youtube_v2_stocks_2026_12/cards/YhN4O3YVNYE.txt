@@ -1,0 +1,27 @@
+video: YhN4O3YVNYE
+topic: india_stocks
+module: intraday-stocks
+summary: Abhishek Kar on Anant Ladha's channel: a VWAP reversal on gap-up days. Not every gap up sustains; when a stock gaps up with tremendous volume (much more than the previous day), its price action is rejected and the VWAP rejects the first two or three candles, the breakdown red candles with volume are shorted (the third candle in the example, about 9:30). The stop is the first candle's high (a cautious trader uses the high of the candle just above the VWAP); the target is at least 1:2 or time-based, 25-30 minutes, or trailed with the VWAP or the previous two candles' high. He looks for entries on 10-minute candles and trades 5-minute, sticks to NIFTY 100 (the top 40-50 by market cap), and tells beginners to skip the first 5-10 minutes. Only the gap-up short is explained (the gap-down long is promised for later).
+instruments: NSE stocks (NIFTY 100)
+timeframes: 10m, 5m
+style: intraday
+= J98-01 | Gap up with heavy volume rejected at the VWAP: short the breakdown candle, stop the first candle's high, 2R or out after 30 minutes (5-minute stocks)
+R setup E 01:24 | Not every gap up sustains intraday. | "har gaip ap sastenebal gaip ap naheen hotaa hai intraade ke besis pe"
+R setup E 03:58 | These are reversal trades. | "ham yoojualee ye rivarsal tred hogee entee tred hogee"
+R timeframe E 02:53 | Find the entry on 10 minutes and trade on 5 minutes. | "10 minats pe aapake entree dhoondh sakate ho aur phav minats men apanaa tred kar sakate ho"
+R no_trade E 12:01 | On a gap up we look for the reversal, so only shorts. | "gaip ap men ham rivarsal dhoondh rahe hain to ham hameshaa short dhoondhenge"
+R setup E 18:39 | One, a gap up; two, with volume much more than the previous day; three, price-action rejection. | "pahalee cheej hai gaip ap theek hai doosaree cheej hai vith volyoom vhich ij mach mor dan preeviyas de teesaree cheej hai rijekshan on praais ekshan"
+R setup E 18:57 | Four: the VWAP rejects the first two or three candles. | "agar vavaa ko ye baar-baar rijekt kar rahaa hai pharst do-teen kaindal pe"
+R entry E 13:03 | The third candle gave a breakdown: that is the short. | "teesare kaindal pes ne ek brek daaun diyaa to dis bikam yor short pojeeshan"
+R stop E 19:11 | Short with a time-based target of 25-30 minutes; the stop is the first candle's high. | "shot taaim bes taaraget hogaa 25 too 30 minats end stop los hogaa jo aapakee pahalee kaindal hai usakaa hai"
+R stop E 13:13 | A cautious trader keeps the stop at the high of the candle just above the VWAP. | "jast vee vaip ke oopar jo kaindal hai usakaa haaee rakhegaa"
+R target E 13:32 | The target is at least 1:2, or time-based. | "etaleest 1:2 kaa to aap karate ho"
+R exit E 19:16,19:20 | Or trail with the VWAP, or after 25-30 minutes trail at the high of the previous two candles. | "pichhale do kaindal kaa jo neeche jaa rahaa hai usake oopar kaa haaee lagaa do"
+R no_trade E 17:16 | Beginners should not trade the first 5-10 minutes. | "biganar ko pahale 510 minat men tred naheen lenaa chaahie"
+R market E 22:41,22:47 | Stick to NIFTY 100 stocks, the top 40-50 by market cap. | "maarket kaip ke besis p top 40 50"
+R market A - | Desk version: the NSE 5-minute pool, on each session only the 50 stocks with the largest previous-session traded value (the desk has no market caps: a liquidity proxy for the NIFTY 100's top 40-50). | ""
+R setup A - | A gap up: the 09:15 open at least 1% above the previous close; the 09:15 candle's volume at least 3x the mean first-candle volume of the 10 sessions before. Rejection: no 5-minute candle after the first has closed above the session VWAP. | ""
+R entry A - | 09:25 to 10:30: the first red 5-minute candle that closes below the session VWAP and below the low of the candle before it shorts at the next open; one trade per stock a day. | ""
+R stop A - | Stop at the 09:15 candle's high (skip if that is more than 2.5% above the close). Target 2R; out at the next open 30 minutes after the entry if neither is hit; out at 15:10. | ""
+T with_assumptions | the gap size, the volume multiple and the rejection test are not quantified; the VWAP and two-candle trails are alternatives not coded; the gap-down long is not explained in this video; the breakdown red candle's 'on volume' (19:03, 'decent' = about average, 12:27) is not checked; the early exit on a sudden very-high-volume candle in the fall (14:33) is not coded (not quantified)
+V tremendous volume | R5 | 18:39 | no number (the example was 93 times) | first candle at least 3x the mean first candle of 10 sessions

@@ -1,0 +1,7 @@
+video: Nd-XPiUu3Ec
+topic: india_stocks
+module: intraday-stocks
+summary: Part 2 of Prateek Singh's (LearnApp) indicator guide: trend (a 50 / 100 moving-average crossover as a trend sign, "don't actually buy it"), momentum (ADX above 25 means a strong trend), volume (the Money Flow Index: above 60 confirms the move) and volatility (a stop of some multiple of the 14-day ATR, with the explicit warning not to place stops this way without a full system). It is a tour of indicator families, not a method: no entry, stop or exit is given, so the card has no strategy.
+instruments: NSE stocks (Adani Enterprises and others, daily charts)
+timeframes: 1d
+style: swing

@@ -1,0 +1,16 @@
+video: cFnA9g7sF7I
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Cafe India on intraday stock selection. It first walks through the usual ways (an end-of-day watchlist of breakouts and moving-average crosses, rising volume, open-interest build-up) and their traps: volume or OI alone gives fake breakouts and misleading rollover activity. Its own way is a customised order-flow tool (the TradeStrom scanner in the description): over the last 15 minutes, 30 minutes, an hour or since the open, it lists the F&O stocks where buyers (or sellers) aggressively absorb every pullback, with the stock's delivery trend; he trades one or two such stocks a day. No entry, stop or target is given: execution is left to later videos, and the tool's order-flow and delivery data are not on the desk, so nothing is coded.
+instruments: NSE F&O stocks (stock options mentioned)
+timeframes: 5m
+style: intraday
+= J06-01 | Order-flow stock selection: the F&O stocks whose buyers (sellers) aggressively absorb every pullback in the first 15-60 minutes, from the channel's own tool (no trade plan)
+R setup E 16:57,17:37 | A stock where buyers aggressively build positions and fill every small pullback, so it makes no big down moves. | "ye bayarars jo hote hain ye bahut egresivalee pheel kar dete hain"
+R filter E 18:21 | He reads this from a customised tool of his own. | "mainne khud ke lie ek kastamaaij tool banaayaa huaa hai"
+R filter E 19:02 | The tool ranks the whole F&O segment over a chosen window (the first half hour here); the top stocks have the strongest order flow. | "jo top ke stoks hote hain obviyasalee vahaan pe ordar phlo sabase jyaadaa straang hai"
+R filter E 19:02,19:43 | For the chosen stock the tool also shows the delivery trend and the short- and long-term momentum. | "to mujhe dikh rahaa hai ki yahaan pe jo dileevaree trend hai vo stebal hai"
+R sizing E 16:57 | One or two stocks prepared a day, usually one; after a good profit he stops for the day. | "main ek se do hee stok prephar karataa hoon"
+R entry E 23:51 | How to execute the trade is left to later videos. | "to vo saaree cheejen jo hai main yahaan pe egjeekyooshan vaale veediyos men aage jaake aid karate"
+T concept | a scanner with no trade plan: no entry, stop or target in the video (execution deferred to other videos); the order-flow ranking (aggressor buying and selling) and the delivery trend come from the channel's own tool, whose data the desk does not have
+U the example (Tata Elxsi around 09:45: two red candles, then a breakout) is shown on the chart only; no rule is stated for it

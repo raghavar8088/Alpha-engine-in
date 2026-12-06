@@ -1,0 +1,13 @@
+video: Gj_2hwwoAho
+topic: india_stocks
+module: intraday-stocks
+summary: A short Spider Software clip on a price-action approach for the first 45 minutes: a proprietary Spider formula run on NSE F&O cash stocks from 9:15 to 10:00 lists stocks trading between the R2 and R3 pivot levels; a trending stock that touched R2 and corrected is bought, expecting a move to R3 within 30-40 minutes. The scan formula is not disclosed and no stop is given.
+instruments: NSE F&O stocks
+timeframes: 1m, 1d
+style: intraday
+= J93-02 | First 45 minutes: a trending stock between R2 and R3 that corrects after touching R2 is bought for R3
+R session E 00:55 | The formula runs from 9:15 to 10:00. | "main 915 se leke 10 baje tak ran karaa hai"
+R setup E 01:17 | The trade lies between R2 and R3. | "apanaa tred kaheen bhee aa2 se lekar aa3 ke beech men tred rahegaa"
+R entry E 02:09 | The correction is a buying opportunity. | "yah karekshan ko ham log baaing aporchunitee karanaa chaahie"
+R target E 02:45 | The next 30-40 minutes after the correction give the profit-booking point (R3). | "nekst 30 too 40 minats men aaphtar karekshan dait kud bee a prophit buking point"
+T incomplete | no stop; the Spider scan formula is not disclosed; the correction and its entry point are not defined

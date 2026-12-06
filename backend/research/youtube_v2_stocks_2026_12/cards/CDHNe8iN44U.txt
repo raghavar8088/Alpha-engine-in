@@ -1,0 +1,66 @@
+video: CDHNe8iN44U
+topic: india_index
+module: index-intraday
+summary: A 5paisa master class with Ashwani Gujral on intraday strategies for the indices (Hindi, April 2022), for option buyers, shown on NIFTY, Bank Nifty and one stock. (1) Open = high (low) on the first 5-minute candle with very high volume: enter when a later candle closes below its low (above its high), stop at its other end, out by 15:15, booking at least half after a quick run of five or six candles, trailing the rest. (2) 15-minute opening-range breakout: a 5-minute close beyond the range, initial stop at half the range, out by 15:15; avoid very wide opening ranges, take the side the one-hour chart points to, never carry overnight. (3) A range-bound day, then the next day's break of R1 (S1) on a large candle with NIFTY and Bank Nifty breaking together and strong (weak) breadth, stop beyond the candle, targets R2 and R3. (4) A gap beyond S2 (R2) that fails to follow through: buy back above S2 with the stop below it (sell below R2), trailing back to the pivot. (5) After a close at the day's high, a large red candle from R1 back to the pivot. Coded: (1) on the 5-minute stock pool (the index has no volume on the desk), (2) and (4) on NIFTY and Bank Nifty.
+instruments: NIFTY and Bank Nifty (options); NSE stocks
+timeframes: 5m, 15m, 1h
+style: intraday
+= J31-02 | Open = high (low) first 5-minute candle on very high volume, a later close below its low (above its high), stop at its other end, half after six candles in profit, rest by 15:10 (5-minute stocks)
+R timeframe E 03:43 | Let the first 5-minute candle complete. | "pahalee kaindal 5 minat kee kanpleet hone den"
+R filter E 03:43 | Its volume must be very high (it often comes with news flow). | "volyoom jo hai bahut haaee honaa chaahie"
+R setup E 05:48 | The candle opens at (very, very close to) its high; a small wick is fine. | "lekin mostalee it shud bee veree veree kloj too dee haaee point oph d de"
+R entry E 04:23 | Enter when a later candle closes below the first candle's low. | "entree aapane tab karanee hai jab sekand kaindal kloj ho jaae pahalee kaindal ke lo ke neeche"
+R target E 04:23 | Target 15:15, or when price gives you three to six candles in your direction. | "taaraget hogaa 315 yaa jab aapako praais jo hai teen se chhah baar aapakee"
+R management E 06:29 | Trail the stop as the move goes on. | "to is tarah se treling stops aapake hone chaahie"
+R market E 07:19 | The same set-up is shown on a stock. | "agen stok jo hai yahaan par hai"
+R entry E 08:02 | Open = low is the mirror on 5 minutes. | "ab yah hai opan lo taaim phrem 5 minat"
+R stop E 08:44 | Open = low: stop at the first candle's low, target 15:15, or after five or six candles your way. | "keep a stop et dee lo oph d pharst kaindal taaraget et 3:15"
+R exit E 09:28 | Book at least 50% there and hold the other 50% to the day's end. | "etaleest 50% yahaan pe buk karen aur 50% ko hold kar sakate hain din ke end tak"
+R no_trade E 06:49 | If it starts chopping right after the open, it is generally not working. | "agar vah khulate hee chau araaund karanaa shuroo kar de to janaralee speeking vo kaam naheen kar rahaa"
+R entry E 06:54 | Open-high trades that work, work immediately. | "opan haaee jo hai jo kaam karate hain vah imeedietalee kaam karate hain"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), where volume exists (the desk's index minutes carry none). | ""
+R setup A - | The 09:15 candle with its open within 10% of its range from its high (open = high) or its low (open = low), and its volume at least twice the mean 09:15-candle volume of the 10 sessions before. | ""
+R entry A - | From the candle starting 09:20 to the candle ending 10:15 (the first hour: a set-up that has not broken by then is not working), the first close below the first candle's low (open = high: short) or above its high (open = low: long); enter at the next open. One trade per stock a day. | ""
+R stop A - | Stop at the first candle's other end (high for shorts, low for longs). Half is booked at the next open after the close of the sixth candle from the entry candle (counted with it) when that close is in profit; the stop then stays; the rest exits at 15:10 (his 15:15) or at the stop. The trail is not coded. | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions). | ""
+T with_assumptions | "very high volume" (2x the 10-session first-candle mean), "very close to the high" (10% of the range), the entry window to 10:15 and the half-booking at the sixth candle are our numbers; the trail is not described
+V very high volume | R2 | 03:43 | not measured | 2x the mean first-candle volume of 10 sessions
+V works immediately | R12 | 06:54 | no time is given | entries only from the candle starting 09:20 to the candle ending 10:15
+= J31-03 | 15-minute opening range, a 5-minute close beyond it on the one-hour side, stop at half the range, out by 15:10; wide ranges skipped (NIFTY, Bank Nifty)
+R setup E 11:02 | The 15-minute opening range breakout. | "ab ye hai 15 minat opaning renj brekau"
+R entry E 11:02 | Buy after a 5-minute candle closes above the range; initial stop at 50% of the range; target 15:15. | "karanaa hai aaphtar d 5 minat baar kloj abav d renj inishiyal stop et 50% oph d renj taaraget"
+R entry E 11:02 | Sells are the opposite: a 5-minute close below the range. | "sels ke rool oojit hai"
+R exit E 11:02 | If five to seven candles come your way very fast, take the profit. | "agar aapako paanch saat baar apanee daayarekshan men mil rahee hai vo bahut tejee se mil rahee hai to aapako lenee chaahie"
+R no_trade E 11:44 | Avoid very wide opening ranges (heavy news days): the stop is wide and the day stays in range. | "agar oaarabee bahut vaaid hai 15 minat kee renj kaee baaree bahut vaaid hotee hai to usako aap avoid karenge"
+R filter E 12:22 | The side to take is the one the one-hour chart is shaping up for. | "daayarekshan shud bee besd on dee van ovar taaim phrem"
+R exit E 13:04 | An opening-range trade is never carried overnight. | "oaarabee aapako kabhee bhee kairee naheen karanaa"
+R filter E 13:47 | The odds are better when the previous day was also ranging. | "agar preeviyas de men bhee renjing ekshan hai"
+R market A - | Desk version: NIFTY and Bank Nifty index points (5-minute bars from the one-minute rows). | ""
+R filter A - | Skip the day when the 09:15-09:30 range is wider than 1.5 times the mean 09:15-09:30 range of the 10 sessions before. One-hour side: the last 60-minute candle (NSE grid) completed before the signal closes above its EMA 20 for longs, below it for shorts. | ""
+R entry A - | The first 5-minute close above the range high (long) or below its low (short), 09:30-14:45 (candle end), on the one-hour side; enter at the next open; one trade a day. | ""
+R stop A - | Stop at the middle of the range. Quick profit: half is booked at the next open after the close of the sixth candle from the entry candle (counted with it) when that close is in profit (as in J31-02, the same speaker's rule); the stop then stays; the rest exits at 15:10 (the desk's flat time, before his 15:15) or at the stop. Any trail is not coded. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the "very wide" range test, the one-hour side read as the close against a 60-minute EMA 20, and the quick profit as half at the sixth candle are ours
+V one-hour shape | R6 | 12:22 | the side is read from the one-hour chart's shape | the last completed 60-minute close against its EMA 20
+V five to seven candles very fast | R4 | 11:02 | "very fast" is not measured | half at the next open after the sixth candle counted with the entry candle closes in profit
+= J31-04 | After a range-bound day, R1 (S1) broken by a large candle with NIFTY and Bank Nifty together and strong (weak) breadth, stop beyond the candle, targets R2 / R3 (S2 / S3)
+R entry E 25:49 | Next day: break R1 with strong market breadth, NIFTY and Bank Nifty breaking together. | "nekst de iph yoo staart too brek R1 end iph d maarket breth ij straang end iph both niphtee end baink niphtee brek tugedar"
+R entry E 26:30 | The break must come with a large candle. | "brek shud bee vid a laarj kaindal"
+R stop E 26:30 | Stop below that candle; targets R2 and R3. | "is kaindal ke neeche aapane stop daalanaa hai aur aapake taaragets honge R2 aur R3"
+R entry E 28:34 | Sells: a large red candle breaking S1 with volume, weak breadth, both indices breaking S1 together; stop at the candle's high, trail to S2 and S3. | "both niphtee baink niphtee shud brek S1 tugedar put stop et haaee oph d kaindal end trel prophits too S2 end S3"
+T blocked | needs the market breadth (advances and declines) and the index volume, which the desk does not have; "range-bound previous day" and "large candle" are not measured
+= J31-05 | A gap beyond S2 (R2) that fails to follow through: buy back above S2 (sell back below R2), stop just past the level, target the pivot (NIFTY, Bank Nifty)
+R setup E 22:17 | The market gaps up beyond R2 or down beyond S2 and cannot follow through; buy back as it crosses above S2. | "maarket gaips ap biyd gaips daaun biyd S2 anebal too sho pholo throo end yoo baay it baik ej it kroses abav S2"
+R stop E 22:17 | Stop below S2, then trail the profits. | "stop bilo S2 end den yoo trel prophits"
+R entry E 24:28 | The mirror: unable to follow through, sell as it falls below R2, stop above R2, trail profits back to the pivot. | "pholo throo sel ed it phols bilo R2 stop abav R2 trel prophits baik too pavet"
+R filter E 24:28 | Big gap ups reverse most of the time (80%). | "aksar jab bare gaip aps hote hain 80% oph dem rivars"
+R market A - | Desk version: NIFTY and Bank Nifty index points on 5-minute bars; floor pivots (P, S2, R2) from the previous session's high, low and close. | ""
+R entry A - | The day opens below S2: from the candle starting 09:20 to the candle ending 14:45 (the 09:15 candle is not used), the first 5-minute close above S2; buy at the next open. The day opens above R2: the first close below R2; sell. One trade a day. | ""
+R stop A - | Stop 0.1% beyond S2 (R2); target the pivot P (his "trail back to the pivot"); out at 15:10. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | "unable to follow through" is coded as the first close back across the level; the 0.1% buffer and the pivot as a fixed target (for his trail back to it) are ours; only a gap open beyond S2 (R2) is coded
+U The video also describes the market opening and running straight down to S2 and reversing there (21:48-21:58, 23:48); that case (an open above S2) is not coded: only an open beyond S2 (R2), as his rule at 22:17 says.
+= J31-06 | After a close at the day's high, a large red candle from R1 back to the pivot (NIFTY)
+R setup E 20:50 | When the market closed at its high the day before, be ready for this scenario. | "jaise hee maarket pichhale din haaee pe band ho to yoo shud bee redee phor dis sineriyo"
+R entry E 20:50 | His preference: days with a large red candle from R1. | "maay prepharens dej vhich haiv laarj red kaindal haipaning"
+T incomplete | no stop is stated and the "large" candle and the close "at the high" are not measured; the move back to the pivot is only shown on the chart

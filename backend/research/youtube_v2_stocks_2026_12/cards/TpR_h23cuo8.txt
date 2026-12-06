@@ -1,0 +1,16 @@
+video: TpR_h23cuo8
+topic: india_stocks
+module: intraday-stocks
+summary: Definedge (Vijay Thakkar with Raju Ranjan) shows the Zone mobile app's Relative Strength scanner: every NIFTY 500 stock is divided by every other one and scores 1 for each ratio that is positive, over a short, a medium and a long term (a score of up to about 1500), with an intraday and an EOD list sorted by score. The top-scored stocks are then traded on 1-minute Point & Figure charts (a 0.15% box for intraday): a double-top buy while the price is above the D-Smart indicator; exit on a double-bottom sell or when D-Smart (6 periods) turns negative, re-enter on a new double-top buy above D-Smart, and square off by 3:15. The RS score's exact rules (what makes a ratio positive, the three timeframes and their box sizes) and the D-Smart indicator are Definedge's own tools and not disclosed: blocked. Point & Figure double-top buy / double-bottom sell on strong stocks is already on the desk as DF-01.
+instruments: NSE stocks (NIFTY 500)
+timeframes: 1m (Point & Figure)
+style: intraday
+= J12-01 | Zone app RS score (highest first), 1-minute Point & Figure double-top buy above D-Smart; out on a double-bottom sell or D-Smart (6) negative; flat by 15:15
+R setup E 02:12 | The RS score divides each stock by each other NIFTY 500 stock and gives 1 for every ratio in which it is the strong one, else 0. | "matalab ye ek stok ko doosare stok ke saath divaaid karegaa"
+R setup E 02:54 | The score adds a short, a medium and a long term (up to about 1500). | "ab ye isamen hamane kyaa kiyaa hai ki short tarm ke lie meediyam tarm aur long tarm"
+R timeframe E 04:54 | Intraday: a 1-minute Point & Figure chart with a 0.15% box. | "intraade ke lie jo boks saaij hai 15% 1 minat taaim phrem"
+R entry E 04:11 | A double-top buy filtered with D-Smart (price above D-Smart). | "agar ham usee dabal top baay dabal botam sel ko dee smaart se philtareshan kar den"
+R exit E 06:19 | Exit on a double-bottom sell, or when D-Smart (6 periods) turns negative. | "isake baad aap dabal botam sel pe egjit bhee kar sakate ho yaa dee smaart siks peeriyad negetiv ho"
+R management E 06:19 | Re-enter on a new double-top buy above D-Smart. | "phir se dabal top baay aataa hai aur abav dee smaart hai to ree entree honaa chaahie"
+R exit E 08:00 | Enter after 9:15 and exit by 3:15 if nothing has happened; no carry forward. | "9:15 ke baad aap entree kar rahe ho aur 3:15 tak agar kuchh naheen huaa"
+T blocked | the RS score is the Zone app's own (which ratio counts as positive, the three timeframes and their box sizes are not disclosed); D-Smart is Definedge's own indicator with undisclosed rules; no stop other than the double-bottom sell is stated; the P&F double-top buy / double-bottom sell on strong stocks is on the desk as DF-01

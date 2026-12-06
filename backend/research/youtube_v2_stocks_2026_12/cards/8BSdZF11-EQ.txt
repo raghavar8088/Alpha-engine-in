@@ -1,0 +1,7 @@
+video: 8BSdZF11-EQ
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Malayalam: how to select stocks for intraday trading (the owner's pointer). The only caption track is an English auto-caption of Malayalam speech with 43 words: unreadable, so no rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

@@ -1,0 +1,12 @@
+video: jnZ7nuup164
+topic: india_stocks
+module: intraday-stocks
+summary: Ravindra Rokade (Stock Niti) argues that volume is the one indicator that matters: price moves only because of buyer-seller imbalance (fruit-seller and onion examples), price alone is random, and the edge is the volume imbalance, an exceptionally big relative volume (the current volume bar against the previous bar or the average of many previous bars). He says how to use relative volume and imbalance stocks varies from trader to trader and is learned by practising thousands of charts. No entry, stop or exit is given: concept.
+instruments: NSE stocks
+timeframes: any
+style: intraday
+= J15-01 | Exceptional relative volume (volume imbalance) as the source of momentum
+R indicator E 03:33 | Relative volume: the current volume bar against the previous bar or the average of many previous bars. | "karant volyoom baar pichhale volyoom baar ke yaa pichhale kaee saare volyoom baar ke evarej ke mukaabale kitanaa taaims hai"
+R setup E 04:59 | They trade using exceptional relative volume. | "ab isee eksepshanal riletiv volyoom ko yooj karake ham log tred karate hain"
+R entry E 05:39 | How to use relative volume and strong imbalance stocks varies from person to person. | "riletiv volyoom straang stoks haaee imanbailens stoks ko kaise yooj karanaa hai ye indivijual too indivijual vairee karataa hai"
+T concept | an idea with no tradable rule: no volume threshold, entry, stop or exit is given

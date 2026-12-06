@@ -1,0 +1,7 @@
+video: fw_flL7C_UI
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Niti's 'Best intraday trading strategy, you will ever need' (Hindi, Oct 2026), read from a Whisper transcript (6 Dec, small model, language auto-detected) with long repetition loops. It is a sarcastic talk, as its description says, on retail traders' bad habits: hunting a strategy with 90-100% accuracy, trading without a stop-loss because the market 'comes back', doubling the risk after each stop-loss, expecting to double the capital in a day, and learning from 15-minute YouTube videos; near the end (13:24-14:26, badly garbled) it hints at two rules of the probability game (you do not know which 3 of 10 trades will work). No entry, stop or target of any method is taught, so there is no strategy to code.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

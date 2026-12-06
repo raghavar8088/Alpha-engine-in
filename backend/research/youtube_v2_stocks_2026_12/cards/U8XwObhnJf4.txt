@@ -1,0 +1,45 @@
+video: U8XwObhnJf4
+topic: india_stocks
+module: intraday-stocks
+summary: Lemonn teaches a "volume burst" method for intraday stocks (cash or stock futures). After the 09:15 5-minute candle closes, a scanner on NIFTY 500 (NIFTY 200/500 stocks move more than NIFTY 50) lists the stocks whose first 5-minute volume bar is bigger than the biggest 5-minute volume bar of the previous three days. A buy order goes at the first candle's high and a sell order at its low; the side that triggers is the trade and the other end of the candle is the stop. Patient traders hold to 3:15 with no target ("let it run"); quick traders move the stop to cost at 1:1 and book at 1:2. Only two entries a day, chosen by the highest volume, the highest 09:20 change and a small stop. Both exits are coded as two books; the two-a-day choice is coded by the volume ratio alone (the day's two largest bursts).
+instruments: NSE stocks (cash); stock futures; stock options
+timeframes: 5m
+style: intraday
+= J08-03 | Volume burst: the 09:15 5-minute candle out-trades every 5-minute candle of the 3 sessions before, the day's two largest bursts only; its high (low) broken, stop at its other end, held to the close
+R market E 00:46 | Intraday stock options, stock futures and cash equity (the desk trades the cash stock). | "stok phyoochars aur kaish intraade ikvitee men jo vo kaam karane vaale hain"
+R setup E 02:00 | Leave today out and look at the three days before it. | "ye aaj kaa din hai. isako avoid karo. end usase teen din pahale kaa aap dekho"
+R setup E 04:39 | Mark the highest volume bar of the three days' volume bars. | "hamen teen din kee volyoom baar dekhanee hai. 3 din kee volyoom baar men jo bhee haaeeest volyoom kee baar hai usako maark karanaa hai"
+R setup E 04:51 | Select the stock when today's first 5-minute volume bar is bigger than that highest bar. | "agar vo pichhale teen din kee jo haaeeest volyoom kee baar hai usase bhee baree hai aur usase bhee jyaadaa volyoom hai"
+R setup E 02:40 | Today's first volume bar must be the biggest. | "din kee pahalee volyoom kee jo baar hai vo sabase baree bananee chaahie"
+R market E 12:31 | Scan NIFTY 500 (or NIFTY 50); NIFTY 200 and 500 stocks move well. | "aur niphtee 200, niphttee 500 ke stoks aapako achchhee khaasee moovament denge"
+R setup E 13:38 | Run the scan between 9:15 and 9:20, after the 5-minute candle closes. | "sabase pahale aapako skaind ran karanaa hai 9:15 se leke 920 ke beech men 5 minat kee kaindal kaa kloj hone kaa vet karanaa hai"
+R entry E 07:22 | Once selected: a buy order at the high and a sell order at the low, the direction being unknown. | "isake haaee ke aasapaas baay ordar lagaa denaa hai aur isake lo ke aasapaas hamen yahaan pe sel ordar lagaanaa hai"
+R entry E 08:38 | The first candle's high and low are marked. | "hamane pahalee kaindal kaa haaee maark kar diyaa. pahalee kaindal kaa hamane yahaan pe jo hai vo lo maark kar diyaa"
+R entry E 10:05 | The candle's high breaking triggers the buy order. | "kaindal kaa haaee brek huaa. it meens meraa baay ordar trigar ho gayaa"
+R stop E 10:09 | Long stop: the candle's low. | "to jo kaindal kaa lo hai otometikalee vo meraa stop los hai"
+R stop E 12:03 | Short stop: the candle's high; long stop: its low. | "to kaindal kaa haaee vil bee d stop los. aur agar maarkets men long aapakee pojeeshan kriet hotee hai den lo vud bee d stop los"
+R exit E 10:30 | Exit at 3:15; there is no target. | "ham yahaan pe stretajee men se 3 bajake 15 pe egjit kar denge"
+R exit E 10:50 | Let the trade run: a 1:1 target gives no big gain. | "vahaan pe aapako kyaa karanaa hai ki let it ran d sistam. let it ran d stoks"
+R sizing E 13:57 | Only two entries a day. | "sabase pahale to din kee sirph do entree hogee. usase jyaadaa ham yahaan pe entree naheen karenge"
+R filter E 14:01 | Of the list, the stock with the highest percentage of volume (and of change at 9:20, with a small stop) is traded. | "isamen se bhee aapako ye dekhanaa hai ki haaeeest parasent oph d volyoom kisamen hai"
+R sizing E 14:34 | Risk 10,000 on 10 lakh of capital, the quantity from the stop. | "10 laakh kaipital ke oopar aap 10,000 kaa jo vo risk lenaa chaahate ho"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5, the liquid part of NIFTY 200/500); the desk's sizing applies. | ""
+R filter A - | Two entries a day: at 09:20 only the 2 stocks of the day with the largest vr0920 of the morning snapshot (the 09:15 candle's volume over the largest 5-minute candle volume of the 3 sessions before) among those above 1 may trade; ties by name. | ""
+R setup A - | Qualifies when the 09:15 candle's volume is larger than the volume of every 5-minute candle of the 3 sessions before (known at 09:20). | ""
+R entry A - | From 09:20: a stop-buy 0.05% above the 09:15 candle's high and a stop-sell 0.05% below its low, the first to fill cancelling the other, valid until 14:45; one trade per stock a day. | ""
+R stop A - | Stop at the 09:15 candle's low for a long, its high for a short. | ""
+R exit A - | No target; out at 15:10 (five minutes before the video's 15:15). | ""
+T with_assumptions | the order buffer and the last entry time are not in the video; the two-a-day pick is ranked by the volume ratio alone (his first-named criterion): the 09:20 change and the stop size are not combined with it (no weighting is given)
+V two entries a day | R15 | 13:57 | three ranking criteria (highest volume percentage, highest 09:20 change, small stop) with no rule combining them | the 2 largest volume ratios of the day (vr0920); the change at 09:20 and the stop size are not used
+C performance | 09:22 | 5-6% to 10% single-day moves in such stocks | not a result | "agar yahee niphtee pojitiv men hotee to hamen stoks men 5-p 6 se 10-10% kee bhee singal intraade men moovament jo mil sakatee hai"
+= J08-04 | Volume burst with the quick-booking exit: the same entry and stop, stop to cost at 1R, the whole at 2R
+R entry E 15:16 | The range's high gets a buy order, its low a sell order. | "usake baad renj selekt karake haaee ke aasapaas baay ordar lagaa denaa hai. lo ke aasapaas sel ordar lagaa denaa hai"
+R stop E 15:22 | When the buy triggers, the low is the stop. | "baay trigar hotaa hai. lo vud bee d stop los"
+R management E 11:36 | Once the stock moves as much as the stop, the stop goes to break-even. | "it meens ki jahaan pe meree entree hai vahaan pe hee meraa stop los ho jaaegaa"
+R target E 11:49 | Those who book early exit at 1:2. | "agar mujhe jo hai vo 1:2 mil jaataa hai it meens meraa ₹3 kaa stop los hai aur mujhe ₹6 mil jaate hain"
+R target E 15:41 | Quick traders book the target at 1:2 and shift the stop to break-even at 1:1. | "1:2 pe apanaa taaraget buk kar lenaa hai end 1:1 milane par apane stop los ko brek ivan pe shipht kar denaa hai"
+R market A - | Desk version: as J08-03 (NSE5, the desk's sizing, the same two-a-day pick by vr0920). | ""
+R entry A - | As J08-03: the 09:15 candle's volume above every 5-minute candle's of the 3 sessions before; from 09:20 a stop-buy 0.05% above its high and a stop-sell 0.05% below its low, first fill cancels the other, valid until 14:45; one trade per stock a day. | ""
+R stop A - | Stop at the 09:15 candle's other end; moved to the entry once the trade is 1R in favour. | ""
+R target A - | The whole position at 2R; out at 15:10 if neither is hit. | ""
+T with_assumptions | the order buffer and the last entry time are not in the video; the two-a-day pick is ranked by the volume ratio alone, as J08-03 (the 09:20 change and the stop size are not combined)

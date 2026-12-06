@@ -1,0 +1,14 @@
+video: YMVtCS6xn1I
+topic: india_stocks
+module: intraday-stocks
+summary: marketfeed Telugu (Nihal, January 2026) on the morning equity screener for intraday: in the first 15 minutes (09:15-09:30) list the stocks whose open equals their low (bullish) or their high (bearish), from the NSE site or free scanners, optionally confirmed by the sector index or NIFTY 50's direction; then plan entries and exits by market structure and price action; money management of about 20% of capital per stock and at most 5-10 stocks. The OHL list is a filter only, with no entry, stop or exit, so it is recorded as a concept (the full OHL method from marketfeed Malayalam is coded as J47-01).
+instruments: NSE stocks (Nifty 50: Reliance, Bharat Forge, Jubilant FoodWorks and others)
+timeframes: 15m
+style: intraday
+= J48-01 | Open = low (bullish) / open = high (bearish) screen at 09:30, then entries by price action
+R setup E 00:02 | The filter: open high, open low. | "ఒక ఫిల్టర్ క్రైటీరియా ఏంటంటే ఓపెన్ హై ఓపెన్ లో"
+R session E 06:43 | The data are studied from the 09:15 open to 09:30. | "9:15 కి మార్కెట్ ఓపెన్ అవుతే 9:30 వరకు మనం ఈ డేటాని స్టడీ చేస్తున్నాం"
+R setup E 08:11 | Open equal to low is a bullish stock, open equal to high a bearish one. | "ఓపెన్ ఈక్వల్ టు లో వస్తే బుల్లిష్ స్టాక్ ఓపెన్ ఈక్వల్ టు హై వస్తే దాన్ని మనము బారిష్ స్టాక్స్ అనేసి అంటాము"
+R entry E 07:25 | Entries and exits are then planned from market structure and price action. | "మార్కెట్ స్ట్రక్చర్ ని బట్టి ప్రైస్ యాక్షన్ ని బట్టి మనం ఎంట్రీస్ ఎగ్జిట్స్ ప్లాన్ చేసుకోవాలి"
+R filter E 13:21 | A second confirmation can come from the stock's sector index. | "ఆ ఇండస్ట్రీ స్పెసిఫిక్ ఇండెక్సెస్ ఉంటాయి"
+T concept | a screening filter with no entry trigger, stop or exit; the trade plan is left to price action

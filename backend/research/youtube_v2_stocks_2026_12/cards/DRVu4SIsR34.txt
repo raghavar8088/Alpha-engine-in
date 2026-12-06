@@ -1,0 +1,26 @@
+video: DRVu4SIsR34
+topic: india_stocks
+module: intraday-stocks
+summary: Samco's Apurva Sheth builds an intraday plan around the hammer on 30-minute charts. Rules: fix the capital and risk 1% per trade (quantity = risk over entry minus stop); enter when a hammer (small body, shadow twice the body, green preferred, red allowed) forms in a downtrend and is confirmed by the price trading above its high; stop at the hammer's low; exit at a 2-3% gain or at 15:15. A hammer near a support or demand zone adds conviction, and a free Chartink scan lists 30-minute hammers among futures stocks. Coded on the desk's stock pool with 30-minute candles; the downtrend measure, the upper shadow and the confirmation window are assumptions.
+instruments: NSE stocks (F&O)
+timeframes: 30m
+style: intraday
+= J05-01 | 30-minute hammer after a fall: stop-buy above the hammer's high, stop at its low, +2% target, out by the close (long only)
+R sizing E 02:15 | Risk 1% of capital per trade (1-2% normally); quantity = the rupee risk over entry minus stop. | "per trade we will take one percent risk"
+R entry E 02:30 | Enter when a hammer forms on the 30-minute chart and is confirmed. | "we will take entry when we see hammer pattern on a 30-minute scale or 30-minute chart"
+R stop E 02:45 | Stop at the hammer candle's low. | "For risk management, we will keep stop loss At hammer candle low"
+R exit E 02:50 | Exit at a 2-3% gain or at 3:15 pm. | "we will exit when we will make a gain of 2-3% or we will take an exit from stock at 3:15pm"
+R setup E 03:40 | Hammer: a very small body and a long shadow, the shadow at least twice the body; green preferred, red allowed. | "its ratio is 1:2 shadow is 2 times the size of the body it is preferably green in color but red will do"
+R setup E 03:50 | It must form in a downtrend: the previous trend must be down. | "the pattern should be made in the downtrend the previous trend must be down"
+R entry E 03:58 | The confirmation: the stock starts trading above the hammer's high. | "the confirmation you get is when stocks start trading above high the hammer candle"
+R entry I 06:29 | The example's entry (16300) is just above the hammer's high (16295), with the hammer's low (16070) as the stop. | "suppose if your entry price is Rs 16300 then you will have to minus Rs16070 which is hammer candle low level"
+R target E 07:40 | The target kept is 2%. | "It is not near the target of the 2% we kept"
+R filter E 08:43 | A hammer near a support or demand zone adds conviction; prefer those when several form. | "there is a hammer pattern near support level the support level or demand zone is where there has been lot of buying"
+R market E 11:32 | A Chartink scan of 30-minute hammers, on the futures segment by default. | "This screener will help you to identify hammer candles on the 30-minute chart"
+R market A - | Desk version: the NSE stock pool on 30-minute candles from 09:15 (NSE15), every stock, long only; the desk's own sizing applies (0.25% of equity at risk). | ""
+R setup A - | Hammer: lower shadow at least twice the body and upper shadow at most a quarter of the candle's range, either colour; downtrend: its low is the lowest low of the last 10 30-minute candles (itself included, earlier sessions counted). | ""
+R entry A - | A stop-buy at the hammer's high, valid for the next two 30-minute candles and only until 14:45; hammers closing by 14:15. | ""
+R target A - | Target 2% above the fill (the low end of the video's 2-3%); stop at the hammer's low; one trade per stock a day; out at 15:10 (the desk's square-off; the video says 15:15). | ""
+T with_assumptions | the downtrend, the upper shadow and the confirmation window are not quantified (assumed); the support / demand preference is not coded (drawn by eye); the target is the low end of the stated 2-3%
+V previous trend down | R6 | 03:50 | no look-back or measure is given | the lowest low of the last 10 30-minute candles
+C performance | 08:05 | the second example rose almost to the 2% target after confirmation | not verified | "After getting the confirmation if you had bought stock price was increased by Rs 300 till the end"

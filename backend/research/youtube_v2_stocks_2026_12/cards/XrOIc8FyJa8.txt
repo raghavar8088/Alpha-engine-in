@@ -1,0 +1,11 @@
+video: XrOIc8FyJa8
+topic: india_stocks
+module: intraday-stocks
+summary: Zebu interview with Loganathan (Kite Academy) on the first 15 minutes of the session. His only rule is to wait: from 9:15 to about 9:25-9:30 nobody can read the market, retail traders chase and get trapped, institutions do not trade the opening, and an intraday trader should take no entry in that window, even when a setup appears. Gaps cannot be predicted by an intraday player; index options dominate retail trading. No entry, stop or exit is taught, so nothing is coded; the idea (no entries before 9:30) is a filter.
+instruments: NIFTY, BANKNIFTY, SENSEX options; NSE stocks
+timeframes: 15m
+style: intraday
+= J53-02 | Stay out of the first 15 minutes: no entry from 9:15 to 9:30
+R no_trade E 02:15 | From 9:15 to about 9:25-9:30 nobody can understand the market. | "9:15ல இருந்து ஒரு 925 9:30 வரைக்கும் மார்க்கெட்ட யாராலயுமே புரிஞ்சுக்க முடியாது"
+R no_trade E 02:52 | In that discipline zone take no entry in a hurry. | "அந்த டிசிப்ளின் ஜோன்ல அவசரப்பட்டு எந்த ஒரு என்ட்ரியும் எடுக்க வேணாம்"
+T concept | a time filter only: no setup, entry, stop or exit is taught

@@ -1,0 +1,12 @@
+video: n64Ycm5WdXs
+topic: india_stocks
+module: intraday-stocks
+summary: An Alice Blue Tamil webinar on the opening range breakout (the 15-minute ORB pointer video is covered by an earlier study). It discusses the first candle of the day, week and month as levels, inside-bar first candles, and gap days: on a gap up a 5-minute ORB breakout has more than 60% probability, and when a gap-up's range breaks down a retracement short with the stop at the high is shown. The target is left to the market ("let the market decide") and the entries are described as variants through examples.
+instruments: NIFTY; NSE stocks
+timeframes: 5m, 15m
+style: intraday
+= J88-01 | Gap-day 5-minute ORB: breakout in the gap's direction, or a retracement short after a gap-up range breaks down
+R setup E 35:45 | On a gap up, a 5-minute breakout has over 60% probability. | "கேப் அப்பா இருந்ததுன்னா 5 மினிட்ஸ் பிரேக் அவுட் கொடுக்கற பட்சத்தில் ப்ராபபிலிட்டி இஸ் மோர் தன் 60%"
+R target E 35:28 | Let the market decide the target, not you. | "டார்கெட் என்னன்ற மார்க்கெட் டிசைட் பண்ணட்டும் நீங்க டிசைட் பண்ணாதீங்க"
+R entry E 31:31 | Mark the first 15 minutes' high and low and plan from the price's reaction there. | "மார்க் பண்ணிட்டு அதோட ஹை அண்ட் லோல பிரைஸ் ஏதாவது ரியாக்ஷனுக்கு வரும்போது அங்க இருந்து இன்ட்ராடே பிளான் பண்ணிக்கோங்க"
+T incomplete | no target or exit rule ("let the market decide"); the entry is described in several variants without one rule

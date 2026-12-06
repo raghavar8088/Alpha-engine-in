@@ -1,0 +1,38 @@
+video: IdfLK-sLjsA
+topic: india_stocks
+module: intraday-stocks
+summary: Lemonn teaches a VWAP + pivot-point method for intraday stocks on 5-minute candles, traded on a fixed watchlist of 15-20 liquid, moving stocks (Bajaj Finance, Bajaj Finserv, Titan, Reliance, banks, autos) priced at least about Rs 800, not a scanner. Long when price is above the VWAP and a 5-minute candle closes across a floor-pivot level (P, R1, R2, S1, S2) upward; short below the VWAP on a close down through a level. Only a fresh cross counts, never a level crossed earlier in the morning. The stop goes beyond the VWAP; the target is the next pivot level (pivot to pivot), with half booked and the rest trailed level by level as an option; a re-entry after a stop is allowed. Complete except the stop buffer; coded on the watchlist he reads out (Tata Motors taken as TMPV; IRCTC is not in the desk's pool).
+instruments: NSE stocks (a fixed watchlist)
+timeframes: 5m
+style: intraday
+= J08-02 | VWAP side + a 5-minute close through a floor-pivot level, stop beyond the VWAP, target the next pivot level
+R market E 02:10 | A fixed watchlist instead of a scanner: 10-15 good high-beta stocks. | "aapakee voch list men 10-15 stoks hain. achchhe haaee beetaa stoks hain"
+R market E 03:35 | His watchlist: Tata Motors, M&M and Maruti (three autos), | "Tata Motors, MNM, Maruti, oto ke teen pakar lie mainne"
+R market E 03:44 | then IRCTC and Titan, | "mainne veriyas ke andar IRCTC ek daal liyaa, ek Titan daal liyaa"
+R market E 03:52 | Bajaj Finance and Bajaj Finserv (his favourites), | "vo hai Bajaj Finance Bajaj Finsv"
+R market E 04:01 | Britannia, SBI, HDFC Bank, ICICI Bank and Reliance (Adani can be skipped), | "jaise Britannia bhee bahut achchhaa stok hai SBI HDFC ICICI Reliance"
+R market E 04:07 | then Hindalco, JSW Steel and Tata Steel. | "den Halco JSW Tata"
+R market E 04:13 | Stocks picked from every sector make a list of 15-20. | "saare sekshans men se kuchh-kuchh stoks pakar lie to 15-20 stoks kee meree list aa gaee"
+R filter E 13:20 | Stocks with movement priced at least about 800, not dead stocks such as JP Associates or PNB. | "traaee too haiv stoks jo etaleest 800 9000 1500 5000 4000 10000 matalab achchhe stoks ho ki moovament ho"
+R indicator E 04:50 | VWAP with its default setting, no standard-deviation bands. | "ham veevap kaa istemaal karane vaale hain. dipholt seting rahegee"
+R indicator E 05:33 | Floor pivots from the previous day's high, low and close: pivot = (H + L + C) / 3, then R1, S1, R2, S2; fixed all day. | "pivet kaa besik phaarmoolaa hotaa hai haaee plas lo plas kloj divaaided baay three"
+R indicator E 07:24 | The levels needed: pivot, S1, S2, R2, R1. | "aapako bas itanaa hee chaahie. pivet S1, S2, R2, R1 daits it"
+R entry E 08:07 | Long: price above the VWAP first, then price crossing above a pivot level. | "praais abav veevap pahalee kandeeshan ye honee chaahie. usake baad praais krosing abav pivet"
+R no_trade E 09:05 | A fresh entry only when a pivot is crossed now, not one crossed earlier in the morning. | "phresh entree tabhee banegee jab abhee koee pivat kros hoegaa tab"
+R timeframe E 09:10 | Always wait for the candle close, on the 5-minute timeframe. | "kaindal kloj ke hameshaa vet karanee hai. 5 minats ke taaim phrem pe kaam karanaa hai aapako"
+R entry E 09:49 | Short: price below the VWAP, crossing below a pivot level. | "isako ham short bol dete hain. praais bilo veevap. theek hai naa? krosing bilo"
+R target E 10:27 | Pivot to pivot: after R1 breaks the first target is the pivot; after the pivot, S1; then S2. | "agar R1 tootaa to sabase pahalaa taaraget kyaa aaegaa? pivet. pivet tootaa to usake baad pahalaa taaraget kyaa aaegaa? S1"
+R management E 10:46,10:59 | Book half at a level and trail the stop level by level, or exit the whole at a level without trailing. | "ek hotaa hai ki naheen theek hai mainne R1 pe short kiyaa end mainne S1 pe nikaal diyaa"
+R stop E 11:50 | Stop beyond the VWAP (above it for a short). | "stop los kahaan rakhoge? hameshaa koshish karo veevap ke oopar stop los rakho"
+R session E 11:53 | Trades come near the VWAP, in the morning hour. | "aapako on en evarej veevap ke aasapaas hee treds milenge. morning aavar men aapako tred mil jaaegaa"
+R management E 12:08 | The stop may be moved to cost. | "isako kost pe leke aa sakate hain aur usake baad aap baith jaaie"
+R management E 12:45 | A re-entry after the stop is hit. | "aap ree entree bhee kar sakate ho. yahaan par aap reeentree plaan kar sakate ho"
+R stop E 14:01 | The short's stop is always above the VWAP, never below it. | "kabhee bhee VAP ke neeche stop los naheen rahegaa"
+R entry E 14:50 | Whatever the gap: above the VWAP long, below it short, as the pivot breaks. | "pahalee kandeeshan hogee veevap ke oopar long veevap ke neeche short. short kab karoge? jaise hee pivet brek hotaa hai"
+R market A - | Desk version: the video's own watchlist (03:35-04:19) in the NSE 5-minute stock pool (NSE5): TMPV (Tata Motors: the old TATAMOTORS listing, Tata Motors Passenger Vehicles since the 2025 demerger), M&M, MARUTI, TITAN, BAJFINANCE, BAJAJFINSV, BRITANNIA, SBIN, HDFCBANK, ICICIBANK, RELIANCE, HINDALCO, JSWSTEEL, TATASTEEL; IRCTC is named too but is not in the desk's pool; Adani (optional) is left out; no price floor (his own list has stocks under Rs 800); the desk's sizing applies. | ""
+R entry A - | From the 09:20 candle to the candle ending 14:45: a 5-minute close crossing one of P, R1, R2, S1, S2 upward (the previous candle's close at or below the level, this close above it) with the close above the session VWAP buys at the next open; the mirror below the VWAP sells. The 09:15 candle never counts (a gap across a level is not a fresh cross). | ""
+R stop A - | Stop 0.05% beyond the session VWAP of the signal candle (below it for a long, above it for a short). | ""
+R target A - | The whole position at the next level beyond the close among S3, S2, S1, P, R1, R2, R3 (the video's whole-exit choice); no move to cost; out at 15:10. | ""
+R management A - | At most 2 trades per stock a day, the second only after a stop. | ""
+T with_assumptions | the watchlist is the one he reads out (14 of its 15 names are in the desk's pool; 'Tata Motors' is taken as TMPV); the Rs 800 guideline (13:20) is not applied because his own list breaks it (Tata Steel, Tata Motors); the stop buffer beyond the VWAP is not given; of the exits the video allows, the whole exit at the next level is coded
+U 'Tata Motors' (03:35) is ambiguous after the 2025 demerger: TMPV (the passenger-vehicle company, the old TATAMOTORS listing, the high-beta name traders mean) is used; the commercial-vehicle company now named Tata Motors (TMCV) is not

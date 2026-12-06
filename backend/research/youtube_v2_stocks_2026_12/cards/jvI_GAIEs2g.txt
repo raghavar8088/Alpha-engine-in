@@ -1,0 +1,25 @@
+video: jvI_GAIEs2g
+topic: india_index
+module: index-intraday
+summary: The Simple Trade explains the opening range breakout (Tamil, June 2025), usable in equity, commodity and F&O. The range is the high and low of the first 3, 5 or 15 minutes (he uses 15); a candle closing above the range high is a long, below the low a short. Three stop / exit methods: the traditional stop at the range's other end, a stop at a multiple of the entry candle's ATR (1.5 or 2), and his favourite, exiting when a candle closes back through the Supertrend. His slides use one-minute candles and the worked example is NIFTY with a TradingView ORB indicator. Coded on NIFTY and Bank Nifty one-minute candles with the range-end stop and the Supertrend exit; the Supertrend settings are not given (10, 3 assumed).
+instruments: NIFTY (also equity, commodity and F&O)
+timeframes: 1m, 15m
+style: intraday
+= J45-01 | 15-minute opening range, a fresh one-minute close beyond it, stop at the range's other end, exit when the Supertrend turns against it; after an exit the next fresh close either side (two a day) (NIFTY, Bank Nifty)
+R setup E 00:51 | The range is defined from the open: 3, 5 or 15 minutes. | "ஓபனிங்ல இருந்து 3 மினிட்ஸ் ஓபனிங்ல இருந்து 5 மினிட்ஸ் ஆர் 15 மினிட்ஸ் சொல்லிட்டு நம்ம டிபைன் பண்ணுவோம்"
+R setup E 03:50 | He marks the first 15 minutes' high and low. | "முதல் 15 நிமிஷத்தோட ஹை அண்ட் லோவ நான் இங்க மார்க் பண்ணிருக்கேன்"
+R entry E 03:50 | When a candle closes above that high, he plans the long entry. | "திரும்ப அந்த ஹைக்கு மேல க்ளோஸ் வைக்குதோ அப்ப என்னோட லாங் என்ட்ரிய நான் பிளான் பண்ணுவேன்"
+R stop E 03:50 | The stop is the 15-minute range's low (the traditional method). | "என்னோட 15 மினிட்ஸ் ரேஞ்சோட லோ தான் என்னோட ஸ்டாப் லாஸா இருக்கும்"
+R stop E 04:30 | A second method: a multiple of the entry candle's ATR. | "அந்த கேண்டிலோட ஏடிஆர் வேல்யூ எடுத்துக்குறோம்"
+R exit E 05:17 | His favourite: exit when a candle closes below the Supertrend. | "கேண்டில் எப்போ சூப்பர் ட்ரெண்டுக்கு கீழ கக்ளோஸ் வைக்குதோ அப்ப நம்ம அதை எக்ஸிட் மெக்கானிசமா கன்சிடர் பண்ணிப்போம்"
+R timeframe E 05:17 | As always the slides use one-minute candles. | "நம்ம எப்பயும் போல ஒன் மினிட் கேண்டில்ஸ் நான் கொடுத்திருக்கேன்"
+R entry E 05:17 | A candle close below the 15-minute low is the short. | "கேண்டில் கக்ளோஸ் வந்து 15 மினிட்ஸ் லோக்கு கீழ இருக்கோ"
+R entry E 07:50 | The fourth day of the example: a close above the range high gives the long, closed when a candle closes below the Supertrend. | "சோ இப்ப ஃபோர்த் டே நமக்கு வந்து ஓபன் ரேஞ்சோட ஹை அண்ட் லோ மார்க் பண்ணிட்டோம்"
+R entry E 08:07 | Next, price comes down and gives a short entry, held to the end of the day. | "நெக்ஸ்ட் வந்து பாத்தீங்கன்னாக்கா நமக்கு கீழ வந்து ஷார்ட் என்ட்ரி கொடுத்திருக்கு"
+R market A - | Desk version: NIFTY and Bank Nifty index points on one-minute candles (his slides; the worked example is NIFTY). | ""
+R entry A - | Range: the 09:15-09:30 high and low (all fifteen one-minute candles present). From 09:30 to 14:45, each fresh one-minute close above the range high (the close before at or below it: long) or below its low (the close before at or above it: short) is an entry at the next open. At most two trades a day, the second only after the first has closed (whatever its exit). | ""
+R stop A - | Stop at the range's other end; exit at the next open after the one-minute Supertrend (10, 3) turns against the trade (a close through its line flips it); a trade entered while the Supertrend is still against it is held on the range stop until the Supertrend turns with it and back; no target; out at 15:10. The ATR stop option is not coded. | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the Supertrend settings are not said (10, 3 assumed); the one-minute candles follow his slides; of his three stop methods the range stop and the Supertrend exit are combined; the second trade a day is inferred from his worked example (the day is read from "next"), the cap of two is ours
+V Supertrend settings | R6 | 05:17 | no length or factor given | (10, 3)
+V the same day | R10 | 08:07 | the short is introduced by "next" only, where each earlier new day is announced ("next day" 07:27, "third day" 07:43, "fourth day" 07:50) | read as the same (fourth) day after the long's exit: a second trade a day; the video gives no daily count

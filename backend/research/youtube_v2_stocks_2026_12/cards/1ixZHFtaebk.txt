@@ -1,0 +1,15 @@
+video: 1ixZHFtaebk
+topic: india_index
+module: index-intraday
+summary: Prabhat Sir's "volume setup" on 5-minute charts: the day's side from NIFTY 50's first 10 minutes (green: bullish, red: bearish); the lowest volume of the first three candles is marked; then on a bullish day a red candle whose volume is below that lowest volume is marked and its high break is the entry, its low the stop (the mirror with a green candle on a bearish day). This is the lowest-volume opposite-candle method already on the desk (SS-03, Kushal Varshney), with a NIFTY direction filter.
+instruments: NIFTY options; NSE stocks
+timeframes: 5m
+style: intraday
+= J84-04 | Lowest-volume opposite candle: its high (low) broken on the day's side, stop at its other end
+R filter E 05:02 | The side from NIFTY 50's first candles (red: bearish). | "niphttee 50 men red kaindal banaa"
+R setup E 08:45 | By 9:30, mark the lowest volume of the first candles. | "9:30 men hamane ye dekh liyaa ki sabase kam volyoom kisakaa hai"
+R setup E 09:25 | On a bullish day look for a red 5-minute candle. | "hamen agar bulish honaa hai to hamen 5 minat men red kaindal dekhanaa paregaa"
+R entry E 10:38 | Its volume must be below the first three candles' lowest; then its high break is the entry. | "aaj kaa jo lo volyoom pahalaa teen kaindal men hamane jo lo volyoom maark kiyaa naa usase kam volyoom agar meraa is kaindal kaa hai to isakaa haaee tootane pe ham entree banaaenge"
+R stop E 09:42 | The stop is that candle's low. | "isee kaindal kaa lo pe meraa stop los rahegaa"
+D SS-03 | the lowest-volume opposite-candle method (Kushal Varshney) already on the desk; this video adds a NIFTY first-candle side filter and gives no target
+T duplicate | SS-03 (no target stated here)

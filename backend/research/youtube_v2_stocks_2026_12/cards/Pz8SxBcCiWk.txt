@@ -1,0 +1,13 @@
+video: Pz8SxBcCiWk
+topic: india_stocks
+module: intraday-stocks
+summary: Kunal Saraogi (Hindi, November 2023) on catching the big intraday move: charts range about 70% of the time and move only 30%, and he uses ADX (14, default even on 15-minute charts) to tell them apart - while ADX rises, price moves with momentum (up or down); when it falls, the move is ending. Shown on PFC's 15-minute chart. It is a filter for when a move is on, with no entry trigger, stop or exit, so nothing is coded.
+instruments: NSE stocks (Power Finance Corporation); options
+timeframes: 15m
+style: intraday
+= J37-03 | Trade only while ADX (14) is rising (15-minute): the big-move filter
+R setup E 03:07 | A chart is in a move only about 30% of the time; the rest is range. | "keval 30 phee samay sheyar kisee moov men hotaa hai"
+R indicator E 04:30 | The indicator is ADX. | "is indiketar kaa naam hai edee ek"
+R indicator E 07:53 | Keep its default 14 periods, even on the 15-minute intraday chart. | "intraade tredar hain jo 15 minat kaa chaart dekhataa ho to bhee isako 14 hee rakhanaa hai"
+R filter E 09:14 | While ADX was rising, price showed good momentum. | "jab tak edeeeks raaijing rahaa praais par achchhaa momentam hamane dekhaa"
+T concept | a filter (rising ADX) with no entry trigger, stop or exit

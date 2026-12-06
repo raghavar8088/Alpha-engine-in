@@ -1,0 +1,16 @@
+video: Qt5-q9TbMBc
+topic: india_swing
+module: premium-strategies
+summary: Booming Bulls (Anish Singh Thakur, 2022) on how he finds stocks: a volume scanner lists stocks whose volume jumped to many times normal (11 times, or 2.5 times over the last two days), and the open-interest build-up data (long build-up, short build-up from price and OI changes) points the side; he then reads each stock's daily chart for a swing trade (double bottoms, trend-line breaks, pin bars and star patterns with volume, consolidations), saying it helps swing trading rather than intraday. The 2022 auto-captions are garbled; no entry trigger, stop or target is given as a rule (targets and levels are picked on the chart). Not coded.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= J19-02 | Volume-spike selection (volume many times its average), then a daily chart pattern read by eye for a swing trade
+R market E 05:41 | Look only at volume: stocks whose volume suddenly jumped, e.g. 11 times. | "aapako sirph volyoom dekhanaa hai sirph volyoom dekhanaa hai"
+R setup E 05:41 | Open the stock's daily chart for a swing trade. | "dillee taaim par atyant sving treding lene kaa"
+R market E 15:47 | It helps swing trading rather than intraday. | "intraade par to naheen lekin pheel madad kar sakate"
+T concept | a volume scanner followed by chart patterns (double bottom, trend-line break, pin bar, star) judged by eye; no entry trigger, stop or target is stated
+= J19-03 | Open-interest build-up selection (long build-up / short build-up) for the swing side
+R market E 12:55 | Long build-up is read from the options and futures data. | "long bild ap kyaa hotaa hai yah opshans kaa daataa yooj karake bataa rahaa hai"
+R market E 17:09 | OI up 113% with the price down four points means a short build-up. | "113 par send kaa opan intarest barhaa hai aur chaar point praais giraa hai isakaa matalab"
+T blocked | needs the stocks' futures open interest (the desk has none); no entry, stop or target is stated

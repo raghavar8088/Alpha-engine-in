@@ -1,0 +1,7 @@
+video: VHUAvxCVrq0
+topic: india_stocks
+module: intraday-stocks
+summary: Siddharth Bhanushali's 'Intraday Trading Strategies For Beginner' (Hindi, 2021), read from a Whisper transcript (6 Dec, small model, language auto-detected; its only caption track is an Arabic rendering) that is unreadable as a whole: most of its 25 minutes, the whole strategy chapter (07:50-12:55) included, are repetition loops. The few readable fragments: choose a broker with a relationship manager; fix the capital and the risk per trade first (his risk-management video); the market is risky without a stop-loss and is a business, not greed; on 60-minute candles the day's last candle is only 15 minutes, so use a 75-minute chart (five candles a day) or 15- / 5-minute candles (11:25-11:55); trade a few stocks you understand, not 50 to 80; buying or shorting 'here' is shown only on the chart (09:08-09:21). No entry rule, stop or target can be read, so no strategy card is written (outcome unreadable).
+instruments: NSE stocks
+timeframes: 75m, 15m, 5m
+style: intraday

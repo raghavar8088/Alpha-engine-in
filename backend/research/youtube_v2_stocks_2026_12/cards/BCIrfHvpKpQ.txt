@@ -1,0 +1,7 @@
+video: BCIrfHvpKpQ
+topic: india_stocks
+module: intraday-stocks
+summary: Enrich Money Tamil webinar on an intraday strategy with moving averages (part 1). The only caption track is a Hindi auto-caption of Tamil speech: the text is unreadable, so no rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

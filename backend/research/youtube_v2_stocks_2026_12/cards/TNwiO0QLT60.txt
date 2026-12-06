@@ -1,0 +1,19 @@
+video: TNwiO0QLT60
+topic: india_index
+module: index-intraday
+summary: Pushkar Raj Thakur presents his "Pushkar Premium Indicator", found on one broker's platform and only for accounts opened through his link: a Brahmastra-style indicator that checks four things (the Supertrend's direction, the MACD crossover, the MACD above or below its zero line, and the put-call ratio) and shows the trend as positive or negative on any timeframe (5, 10 or 15 minutes). On NIFTY he enters at the candle after the signal (9:30 on 15 minutes, 9:20 on 5 minutes), is stopped out when the indicator flips, and recommends option selling with it. The indicator's settings and how its four checks combine are not disclosed, and the PCR needs option data, so the method is blocked; his open Brahmastra (Supertrend, MACD, VWAP) is already on the desk as PR-01.
+instruments: NIFTY (options)
+timeframes: 5m, 15m
+style: intraday
+= J23-03 | Pushkar Premium Indicator: Supertrend direction, MACD cross, MACD zero line and PCR agree; enter on the next candle, out when it flips
+R indicator E 00:45 | The indicator checks four things: the Supertrend, the MACD crossover, the MACD above or below the zero line, and the PCR. | "supar trend kyaa chal rahaa hai? emaeseedee kaa krosaovar kyaa hai? emaeseedee jeero laain ke oopar hai yaa neeche hai?"
+R filter E 00:45 | The put-call ratio had an important role in the Brahmastra. | "usamen ek peeseeaar kaa bahut inportent rol thaa ki put kol reshiyo kyaa chal rahaa hai"
+R entry E 02:12 | On 15 minutes, with the indicator negative at 9:15, enter at 9:30 where that candle opens. | "aapane 9:30 pe entree kahaan lee? jahaan pe kaindal opan huee"
+R timeframe E 02:12,02:54 | Any timeframe: 5, 10 or 15 minutes; 5 minutes for intraday. | "abhee main spesiphikalee chalo intraade ke lie baat karataa hoon 5 minat kee"
+R stop E 03:35 | The indicator's flip stops the trade out. | "yahaan par isane bolaa ki aap nikal jaao"
+R management E 07:14 | The state changes only two or three times a day; after a stop, take the next trade. | "so do yaa teen baar hee chenj hotaa hai"
+R filter E 05:03 | The indicator is on one platform, only for accounts opened through his link. | "bat ye sirph unheen logon ko milegaa jinakaa link hamaare throo opan hai"
+R market E 01:26,02:12 | Meant for option selling rather than option buying. | "opshan baaing ke lie mainne itanaa rikamend naheen kiyaa thaa aapako"
+T blocked | a platform-only indicator whose settings (the Supertrend and MACD lengths) and the way its four checks combine are not disclosed; its PCR check needs option data the desk does not have
+C performance | 05:46 | without the PCR 258 trades at about a 38% win rate; with it 124 trades at about 39% | a backtest, period not stated | "no peeseeaar ke saath 38% ke aasapaas kaa aa rahaa hai"
+C performance | 06:31 | called a profitable strategy, more so with option selling (a 66% win rate) | not stated | "ye stretajee ek prophitebal stretajee hai"

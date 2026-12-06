@@ -1,0 +1,7 @@
+video: zL_LbWX-tVo
+topic: india_index
+module: index-intraday
+summary: An ICICI Direct market-outlook interview (April 2025): NIFTY's correction and expected targets, the broader market, FII flows, mid and small caps, the S&P 500 and the dollar index, and sectors to watch (capital goods, infrastructure, IT). It is an outlook, not a method: no entry, stop or exit, so the card has no strategy.
+instruments: NIFTY; sector indices
+timeframes: 1w, 1d
+style: positional

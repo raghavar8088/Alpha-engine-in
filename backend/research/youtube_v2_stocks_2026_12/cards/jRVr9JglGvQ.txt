@@ -1,0 +1,7 @@
+video: jRVr9JglGvQ
+topic: india_stocks
+module: intraday-stocks
+summary: ICICI Direct's four-minute overview of five intraday strategy families (scalping, breakout of a resistance found with trendlines and patterns, momentum, reversal with moving averages and candlestick patterns, range trading between support and resistance). Each is described in one or two sentences with no entry, stop or exit; there is no strategy on this card. It is the top search result for the owner's pointer (when to avoid intraday trading), which no ICICI Direct upload addresses directly.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

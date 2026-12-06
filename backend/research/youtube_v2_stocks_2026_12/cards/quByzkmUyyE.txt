@@ -1,0 +1,12 @@
+video: quByzkmUyyE
+topic: india_stocks
+module: intraday-stocks
+summary: Scientific Investor's VWAP lesson, ending with the same setup as J96-01: the first two hourly candles give the trend; after 11:15 trade the 15-minute reaction at the VWAP, with the stop beyond it.
+instruments: NSE stocks
+timeframes: 1h, 15m
+style: intraday
+= J96-03 | The same two-hourly-candle VWAP method
+R timeframe E 07:06 | After 11:15, once the two hourly candles have formed, shift to 15 minutes. | "phir aapako 11:15 ke baad jab do kaindal ban gaee aavaralee tab aapako shipht kar denaa hai 15 minat men"
+R entry E 07:15 | Trade when price reacts at the VWAP. | "jab bhee paas aake kuchh riekshan detaa hai tab aap tred inishiet kar sakate hain"
+D J96-01 | the same method of the same channel
+T duplicate | J96-01

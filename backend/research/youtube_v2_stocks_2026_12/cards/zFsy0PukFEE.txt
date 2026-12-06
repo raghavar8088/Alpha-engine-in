@@ -1,0 +1,7 @@
+video: zFsy0PukFEE
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Kannada, 'How to select stocks for intraday trading' (Kannada, 2022; the owner's pointer), read from a Whisper transcript (6 Dec, large-v3-turbo) that is unreadable as a whole: most of its fourteen minutes are repetition loops and the rest is garbled Kannada; the Hindi auto-caption read earlier was unreadable too. Readable fragments only: the National Stock Exchange's market data (03:06), liquidity as a critical point in trading (05:36), a second method (06:06), a fixed watchlist (08:06) and searching for stocks (10:06); the description lists liquidity, volatility, news, industry trends and risk management. No selection rule, entry, stop or exit can be read, so no strategy card is written (outcome unreadable).
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

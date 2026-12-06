@@ -1,0 +1,24 @@
+video: g9qFrPtZbo8
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan Kannada's VWAP + 20 EMA setup on 5-minute charts of a few stocks: when the 20 EMA crosses above the VWAP the trend has turned up, but do not enter at the cross; enter on the retest, when price comes back to the 20 EMA (into the gap between the EMA and the VWAP), with the stop below the VWAP (with a buffer) or the previous swing low and the target at the previous swing high, at least 1:2 or 1:3. The mirror after a cross down. Avoid it when the VWAP and the EMA are flat (sideways). Two or three trades a day.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= J87-03 | 20 EMA above the VWAP after a cross: buy the pullback to the 20 EMA, stop under the VWAP, target the previous swing high (at least 1:2) (5-minute stocks)
+R timeframe E 08:24 | A 5-minute chart. | "ಐದು ನಿಮಿಷದ ಚಾರ್ಟ್ ಯೂಸ್ ಮಾಡ್ತಾ ಇದೀನಿ"
+R setup E 08:49 | When the 20 EMA crosses the VWAP and goes above, the trend has changed. | "20ಎವಿ ವ್ಯಾಪ್ ನ ಕ್ರಾಸ್ ಮಾಡುತ್ತೋ ಅಂಡ್ ಮೇಲ್ಗಡೆ ಹೋಗುತ್ತೋ ಟ್ರೆಂಡ್ ಚೇಂಜ್ ಆಯ್ತು"
+R entry E 08:52 | Do not trade at the cross; trade the retest. | "ನಾವು ಇಮ್ಮಿಡಿಯೇಟ್ಲಿ ಇಲ್ಲೇ ಟ್ರೇಡ್ ತಗೊಳೋ ಹಾಗಿಲ್ಲ ನಾವೆಲ್ಲಿ ಟ್ರೇಡ್ ತಗೋತೀವಿ ರಿಟೆಸ್ಟ್ ಮಾಡಿದಾಗ"
+R stop E 09:09 | Take the trade near the 20 EMA with the stop below the VWAP or the previous swing low. | "20ಎ ಹತ್ರ ಟ್ರೇಡ್ ತಗೊಂಡು ವಿ ಬ್ಯಾಪ್ ಕೆಳಗಡೆ ಅಥವಾ ಪ್ರೀವಿಯಸ್ ಸ್ವಿಂಗ್ ಲೋ ಕೆಳಗಡೆ ನಮ್ಮ ಸ್ಟಾಪ್ ಲಾಸ್ ಇಟ್ಕೊಬಹುದು"
+R target E 09:12 | The target is the previous swing high. | "ಟಾರ್ಗೆಟ್ ವಿಲ್ ಬಿ ಪ್ರೀವಿಯಸ್ ಸ್ವಿಂಗ್ ಹೈ"
+R target E 12:07 | A minimum of 1:2 or 1:3. | "1:2 1:3 ಮಿನಿಮಮ್ ಟಾರ್ಗೆಟ್ ನೀವು ನೋಡಬಹುದು"
+R target E 09:42 | Trade keeping at least 1:2 as the minimum. | "12 ಆದ್ರೂ ಮಿನಿಮಮ್ ಇಟ್ಕೊಂಡು ಟ್ರೇಡ್ ಮಾಡೋದು"
+R entry E 10:57 | The mirror after the VWAP and the 20 EMA cross down. | "ಕ್ರಾಸ್ ಡೌನ್ ಆಗಿದೆ ವಿವ್ಯಾಪ್ ಮತ್ತೆ 20ಎ ಕ್ರಾಸ್ ಡೌನ್ ಆಗಿದೆ"
+R no_trade E 14:08 | Avoid it when sideways (a flat VWAP and EMA). | "ಯಾವಾಗ ಸೈಡ್ವೇಸ್ ಇದೆ ಅವಾಗ ಅವಾಯ್ಡ್ ಮಾಡಬೇಕು"
+R management E 12:10 | Only two or three trades a day. | "ಡೇ ಟು ಡೇ ಬೇಸಿಸ್ ಅಲ್ಲಿ ಒಂದು ಎರಡರಿಂದ ಮೂರು ಟ್ರೇಡ್ ಮಾತ್ರ ಮಾಡಬೇಕು"
+R market E 12:22 | Watch only four or five stocks at a time. | "ಒಂದೇ ಸಮಯದಲ್ಲಿ ನೀವು ನೋಡಬೇಕಾಗಿರೋದು ನಾಲ್ಕೇ ಸ್ಟಾಕ್ ಐದೇ ಸ್ಟಾಕ್"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock; EMA (20) of the 5-minute closes and the session VWAP. | ""
+R setup A - | Long side: the EMA 20 has crossed above the VWAP earlier in the session and stays above it, and the VWAP is at least 0.1% higher than 6 candles before (not flat); short side the mirror. | ""
+R entry A - | 09:45 to 14:30: a candle whose low touches the EMA 20 and closes above it and above the VWAP buys at the next open (the mirror sells); at most three trades per stock a day, one at a time. | ""
+R stop A - | Stop 0.1% below the VWAP at the signal candle (above it for shorts). Target: the previous swing high = the highest high from the session's EMA / VWAP cross candle to the candle before the signal (the lowest low for shorts); the signal is skipped when that target is less than 2R from the signal close (his 1:2 minimum); out at 15:10. | ""
+T with_assumptions | the retest, the flat-VWAP test and the buffer are not quantified; "previous swing high" is coded as the highest high since the cross; the video trades a watchlist of 4-5 chosen stocks, one per sector, and only 2-3 trades a day in all (05:14-06:12, 12:10, 12:22) - the book scans the whole NSE5 pool with up to three trades per stock a day (the desk has no book-wide daily cap)

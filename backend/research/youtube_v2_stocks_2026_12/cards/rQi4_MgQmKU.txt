@@ -1,0 +1,14 @@
+video: rQi4_MgQmKU
+topic: india_stocks
+module: intraday-stocks
+summary: Trading India selects next-day intraday stocks with StockEdge's free "volume and delivery" scan: NIFTY 50 (or F&O) stocks whose delivery quantity was at least twice its usual level, taking the top five; such stocks are expected to move strongly the next day in either direction. Where and which way to enter is left to "technicals", promised for a later video, so there is no trade plan, and delivery quantities are not in the desk's data.
+instruments: NSE stocks (NIFTY 50 / F&O)
+timeframes: 1d
+style: intraday
+= J81-01 | StockEdge delivery scan: NIFTY 50 stocks with delivery quantity at least 2x, the top five, traded the next day
+R filter E 04:13 | Use the volume and delivery scan. | "hamako jaanaa hai kahaan pe? volyoom end dileevaree skain pe"
+R market E 06:22 | Filter the scan to NIFTY 50 (or F&O). | "mejar men hamako niphttee 50 kar denaa hai"
+R filter E 17:05 | Delivery quantity at least 2x. | "dileevaree kvaantitee 2x kam se kam honaa chaahie"
+R setup E 04:45 | The next day the stock reacts. | "agale din is pe riekshan hogaa"
+R entry E 11:11 | Where to enter is a matter of technicals (not given). | "entree kahaan karanaa hai? vo teknikal kaa hissaa hai"
+T blocked | needs delivery quantities (not in the desk's data); no entry, direction, stop or target is given

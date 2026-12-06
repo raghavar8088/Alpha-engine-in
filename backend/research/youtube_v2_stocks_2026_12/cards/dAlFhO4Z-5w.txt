@@ -1,0 +1,30 @@
+video: dAlFhO4Z-5w
+topic: india_stocks
+module: intraday-stocks
+summary: Part 17 of Vishal Mehta's 5paisa master class (Hindi and English, July 2022): the "long short gap" strategy, a gap fade. Only F&O stocks, which have no circuit limits (a stock frozen at its circuit cannot be exited); on a busy gap day, the five largest absolute gaps. Every stock that opens more than 2% below the previous close is a long candidate and every stock opening more than 2% above is a short; wait one minute after 09:15 and enter at 09:16's price, with a stop 2% from the entry (2-3% is a good intraday stop), and exit at 15:15. He sizes every position on the same capital. Coded on the 5-minute stock pool; the entry moves to the 09:20 open, the first fill the desk's 5-minute rows allow.
+instruments: NSE F&O stocks (Reliance, NMDC and others)
+timeframes: 1m
+style: intraday
+= J31-08 | Gap fade: a stock opening more than 2% below (above) the previous close is bought (shorted) after the first minutes, 2% stop, out at the close
+R setup E 04:40 | The strategy is called the long short gap strategy. | "long shot gaip stretajee"
+R setup E 13:29 | It fades the gap: go against the gap, against the crowd. | "isako ham log phed dee gaip bhee bolate hain matalab aapako gaip ke agenst jaanaa hai"
+R market E 16:15 | Avoid stocks where circuit limits apply: a stock stuck at its circuit cannot be exited. | "jahaan pe sarkits lagatee hai"
+R entry E 17:09 | Wait one minute after 09:15. | "9:15 pe ek minat vet karanaa hai"
+R stop E 17:09 | The stop is 2% from the entry. | "stop los aur treet 2% phrom entree"
+R stop E 17:50 | Intraday, two to three percent is a very good stop level. | "intradayment too too three parasent ise an veree gud stop los leval"
+R entry E 19:36 | A stock whose open is more than 2% below the previous close is a long candidate. | "agar vah 2% ke oopar hai det mens its"
+R exit E 20:16 | Buy at 09:16 and exit at 15:15. | "yoo jast baaeet oph egjit 315"
+R stop E 20:16 | The stop is 2% below the entry price. | "aapakee jo bhee entree praais hai usase 2% neeche aapakaa stop los"
+R entry E 20:16 | The short entry is the exact opposite of the long. | "kandeeshan phor dee shot entree kanpaleetalee apojit long entree"
+R sizing E 17:09 | The capital is split equally over the positions. | "chaaloo karanee hai ₹900000 ko"
+R market E 15:43 | First rule: trade only F&O stocks, not NIFTY 200 / 500 names. | "pharst rool is veree sinpal ke aapako ol pharn stoks men hee dhyaan rakhanaa hai"
+R market E 15:59 | F&O stocks have no circuit limits. | "bikoj dis toks doo not haiv sarkits"
+R filter E 31:28 | On a busy gap day, sort the candidates by absolute gap, largest first. | "distarbig ordar men apane ko shot karanaa hai"
+R filter E 31:54 | Take the top five stocks of that sort. | "tek dee top phaaiv stoks sorting"
+R market A - | Desk version: only the NIFTY 50 stocks of the NSE 5-minute pool (sj_lib.NIFTY50; every NIFTY 50 stock is F&O). The package has no F&O list, so the universe is narrower than his F&O list. | ""
+R entry A - | A session that opens at 09:15 more than 2% below the previous close: buy at the 09:20 open (the end of the first 5-minute candle, the first fill the desk's rows allow); more than 2% above: short. Only the 5 NIFTY 50 stocks with the largest absolute gaps beyond 2% that day (longs and shorts together, sj_morning "agap", known at 09:15) are traded; the desk's 4-position cap may leave the fifth without a slot. One trade per stock a day. | ""
+R stop A - | Stop 2% from the entry fill; no target; out at 15:10 (the desk's flat time, before his 15:15). | ""
+R sizing A - | Sizing: the desk's own (0.25% of equity at risk per trade, at most 4 positions), not his equal-capital split. | ""
+T with_assumptions | the entry moves from 09:16 to the 09:20 open (5-minute rows); the NIFTY 50 stand for his F&O stocks (a narrower universe: the package has no F&O list); the desk sizes by risk and holds at most 4 of his top 5
+U Q&A 41:11: do not play the reversal when the last three days were very narrow and the gap breaks out of them; not coded ("very small" is not measured).
+C performance | 17:09 | the 2% stop was chosen from backtests | his own backtests | "vahee 2% bikoj Vi haiv baik tested"

@@ -1,0 +1,11 @@
+video: dHFcGkyxdmc
+topic: india_stocks
+module: intraday-stocks
+summary: Ask Dinesh Kumar (ADK Wealth, Hindi) shares his narrow-CPR scanner for the next day's stocks: stocks that consolidated all day and form a narrow CPR for tomorrow tend to move fast (Dr Reddy's ran to R4); keep the list ready and act if his intraday setup confirms by about 9:25; the CPR-width, R1 and previous-high distance settings can be widened to get more names. The setup that confirms the entry is not described in this video (it is his paid course), so this is a stock filter only.
+instruments: NSE stocks (Dr Reddy's)
+timeframes: 1D, 5m
+style: intraday
+= J74-01 | Narrow-CPR stocks for the next day, entered if his setup confirms by 9:25
+R filter E 00:03 | The screener is based on a narrow CPR for the next day. | "hamaaraa jo skreenar hai vah nairo seepeeaar ke oopar besd rahegaa"
+R entry E 02:25 | These stocks move fast: by 9:25 the setup confirms whether to enter. | "9:25 pe hee aapako kanpharmeshan de degaa"
+T concept | a stock filter; the confirming setup is not described

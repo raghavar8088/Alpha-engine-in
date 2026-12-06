@@ -1,0 +1,14 @@
+video: PhLJqqOP2gY
+topic: india_stocks
+module: intraday-stocks
+summary: Trading with Groww's lesson on choosing stocks for intraday trading (Hindi). Five checks before trading a stock: liquidity (volume, spread), volatility (ATR), avoiding circuit-prone, T2T and low-float stocks, a genuine catalyst (results, news, sector moves) and a technical setup (behaviour around the VWAP, a 15- or 30-minute opening range broken with rising volume, relative strength against NIFTY); then risk-based position sizing and a pre-market watchlist routine. The video says these are only filters: the trade itself needs a complete strategy with entry, stop-loss and risk management, which it does not give. Nothing to code.
+instruments: NSE stocks
+timeframes: 15m, 30m
+style: intraday
+= J02-03 | Five-check stock selection: liquidity, ATR volatility, no circuit / T2T / low-float stock, a catalyst, a technical setup (VWAP, 15- or 30-minute opening range broken on volume, relative strength against NIFTY)
+R filter E 26:23 | Five checks when choosing an intraday stock: liquidity, volatility, avoiding risky categories, a catalyst and a technical setup. | "aapako intraade ke lie stok chooz karate vakt paanch cheejen chek karanee hain"
+R setup E 13:36 | Mark the high and low of the first 15 or 30 minutes; a strong break above the high with rising volume may be a bullish breakout setup (below the low, bearish). | "maarket opan hone ke pharst 15 yaa 30 minats kaa haaee aur lo not karo"
+R filter E 14:19 | Relative strength: a stock up 1.5-2% while NIFTY is up 0.5% is stronger than the index. | "maano niphtee aaj 0.5% oopar hai aur aapakaa stok 1.5% too 2% oopar hai"
+R filter E 15:05 | These are only filters: the final trade must follow a complete strategy with entry, stop-loss and risk management. | "ye sirph philtars hain. phaainal tred hameshaa aapakee kanpleet treding stretajee, entree, stop los aur risk mainejament ke akording honaa chaahie"
+R sizing E 15:47 | Size by risk: the quantity is the money at risk divided by the entry-to-stop distance. | "ab maano entree hai ₹500, stop los hai ₹495, dipharens hai ₹5"
+T concept | a selection checklist with no entry trigger, stop or target (the video says these are only filters); the catalyst check needs news, which the desk does not have

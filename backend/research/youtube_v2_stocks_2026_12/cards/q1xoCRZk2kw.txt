@@ -1,0 +1,7 @@
+video: q1xoCRZk2kw
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Chanakya's 'intraday trading with the ATP technique' (Hindi, 2017), read from a Whisper transcript (6 Dec, small model) that is unreadable as a whole: about eight of its ten minutes are repetition loops. The few readable fragments: the ATP is the average traded price shown on the broker's live-market platform; price below the ATP means a bearish trend, and the sentence on price crossing above the ATP is cut off by a loop (03:30-03:40); a 1% or 2% target can be set, after checking that the stock's one-day volatility can reach it, and the stop-loss passage around it is garbled (04:10-04:45); the rest is an account-opening promotion (08:43-08:55). No entry rule, stop or exit can be read, so no strategy card is written (outcome unreadable).
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

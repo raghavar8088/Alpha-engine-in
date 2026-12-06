@@ -1,0 +1,11 @@
+video: Rf3HVyLMp0c
+topic: india_stocks
+module: intraday-stocks
+summary: Equity2Commodity on the "open drive": the point from which the market drives sharply after the open becomes a strong level; after two or three candles respect it, a return to it is traded the other way (and a later break of it the drive's way). The captions are badly garbled and no stop or target rule can be read.
+instruments: NSE stocks; NIFTY
+timeframes: 5m, 15m
+style: intraday
+= J83-02 | Open drive: the open point the market drove away from becomes the level to trade at
+R setup E 06:23 | The open-drive point formed and the market fell from there. | "yah jo point hai yah opan braaid vors ban gayaa aur yahaan se maarket neeche gayaa"
+R setup E 06:31 | Wait two or three candles. | "do-teen chainal vet karanaa hai"
+T incomplete | captions badly garbled: the entry trigger, stop and target cannot be read

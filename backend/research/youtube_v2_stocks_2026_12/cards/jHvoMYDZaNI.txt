@@ -1,0 +1,7 @@
+video: jHvoMYDZaNI
+topic: india_stocks
+module: intraday-stocks
+summary: Share Market In Kannada: a Heikin Ashi candlestick intraday strategy. The only caption track is a Hindi auto-caption of Kannada speech: the text is unreadable, so no rule can be taken.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

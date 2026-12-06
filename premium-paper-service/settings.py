@@ -94,6 +94,10 @@ YG50_START_DATE = min(datetime.fromtimestamp(YG50_START_T, IST).date(), datetime
 # flat until this minute, then every book trades forward on real data (no backtests, the owner's instruction).
 YC6_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC6_START", "2026-12-02T03:30:00+00:00")).timestamp())
 YC6_START_DATE = min(datetime.fromtimestamp(YC6_START_T, IST).date(), datetime.fromtimestamp(YC6_START_T, timezone.utc).date())
+# Version 2, batch 2 (catalog.YC6B_IDS; backend/research/youtube_v2_stocks_2026_12): the owner's 100-channel Indian
+# stock-intraday list (list J), flat until this minute, then forward on real data (no backtests, the owner's instruction).
+YC6B_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC6B_START", "2026-12-07T03:45:00Z")).timestamp())
+YC6B_START_DATE = min(datetime.fromtimestamp(YC6B_START_T, IST).date(), datetime.fromtimestamp(YC6B_START_T, timezone.utc).date())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

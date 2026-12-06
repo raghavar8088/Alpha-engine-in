@@ -1,0 +1,11 @@
+video: Vl-l775iFfk
+topic: india_stocks
+module: intraday-stocks
+summary: Prabhat Sir on a market-crash day: stocks that fell or rose sharply, a 15-minute open = low setup for intraday entries, and RSI in the overbought zone (82+) as a warning of a fall. The rules are discussed through examples without a defined entry trigger, stop or target.
+instruments: NSE F&O stocks
+timeframes: 15m, 1d
+style: intraday
+= J84-03 | 15-minute open = low entries, RSI above 82 as an overbought warning
+R setup E 15:51 | On 15 minutes, look where open equals low. | "15 minat ke taaim phrem men jahaan dekhenge opan ikval too lo hai"
+R filter E 19:22 | RSI above 82 means a fall is likely. | "82 plas hai to to aap jaanate hain ki vahaan se bahut jyaadaa chaanses hai ki maarket gir sakataa hai"
+T incomplete | no defined entry trigger, stop or target

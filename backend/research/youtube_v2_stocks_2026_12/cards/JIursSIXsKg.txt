@@ -1,0 +1,18 @@
+video: JIursSIXsKg
+topic: india_stocks
+module: intraday-stocks
+summary: Strategic Stocks backtests a Booming Bulls intraday strategy built from three indicators: pivot points, the VWAP and the Stochastic RSI, on 5-minute candles after 10:45. Buy only with price above the VWAP and the Stochastic RSI's blue line above the orange; sell in the mirror case; the entry is a limit order at a pivot level when price comes near it. The tester sets the stop himself at the nearer of the low of the entry candle and the one before, or the VWAP, capped at 2%. The auto-captions are badly garbled: the pivot type setting and the profit target cannot be read, so the method stays incomplete.
+instruments: NIFTY (backtest); NSE stocks
+timeframes: 5m
+style: intraday
+= J77-01 | Booming Bulls VWAP + pivot points + Stochastic RSI (5-minute, after 10:45): limit entry at a pivot on the VWAP's side, stop at the 2-candle low or the VWAP (max 2%)
+R timeframe E 06:00 | The first rule: trade the 5-minute timeframe. | "sabase pahale rool hai ki aapako 5 minat ke taaim phrem par hit lenaa hai"
+R session E 06:00 | The second rule: take trades only after 10:45. | "aapako jo hai 1045 ke baad hee trel lenaa hai"
+R filter E 06:21 | Buy only while price is above the VWAP (sell below it). | "vaaiph se praaij oopar rahegaa tab ham aaenge"
+R indicator E 06:45 | Buy when the Stochastic RSI's blue line is above the orange one; sell when it is below. | "ham baay kaa netavark ab rakhenge jab hamaaraa bloo laain jo hai vah orenj shaid ke oopar rahegaa"
+R entry E 08:06 | Enter with a limit order at the pivot when price comes near it. | "pet par aap limit rakhakar aap entree lenge"
+R stop E 09:37 | The tester's stop: the nearer of the entry candle's or the previous candle's low and the VWAP, never more than 2%. | "maiksimam stopalos 2% ke oopar naheen rahegaa"
+R target E 10:07 | The profit rule is garbled in the captions. | "prophit is sinpalee yah bhee sar neval varshan ke lie bataayaa thaa"
+R indicator E 05:04 | The pivot indicator's type setting is changed from Traditional to another type, garbled in the captions. | "aap tredishanal kee jagah sirph baatacheet kar deejie"
+T incomplete | the target or exit cannot be read in the captions; the pivot type is garbled; which pivot level the limit sits at is not clear
+C backtest | 12:18 | works on shorts, not as well on longs | the tester's backtest | "short men yah strechee achchhaa kaam kar rahee hai long men itanaa achchhaa kaam naheen kar rahee hai"

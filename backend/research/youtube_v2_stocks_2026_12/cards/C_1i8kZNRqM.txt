@@ -1,0 +1,27 @@
+video: C_1i8kZNRqM
+topic: india_swing
+module: premium-strategies
+summary: An Upstox master class (Milan, Hindi) on the breakout-and-retest strategy. A resistance is a level price rose to and fell from; a close through it is a breakout, but buying the breakout gets traders trapped in fake breakouts, so wait for the retest: price comes back and touches the old resistance, now support. The volume should rise with the breakout (more than the bars before it) and fall during the retest (below the breakout volume). Buy the next day when price takes out the retest candle's high (a rupee above it), stop a rupee below the retest candle's low, target at least 1:2 (1:3 if comfortable); size the quantity from the rupee risk. The examples are daily charts (a swing hold of days). Coded on the NSE daily bars, long only; the resistance as a confirmed swing high, the retest window and the order validity are our numbers.
+instruments: NSE stocks (Divi's Laboratories); stock futures
+timeframes: 1d
+style: swing
+= J28-01 | Daily breakout of a swing-high resistance on rising volume, a low-volume retest of the level, buy above the retest candle's high, stop under its low, 2R (NSE daily, long)
+R setup E 00:05 | A level price rose to and then dropped from is the resistance. | "to yah ban gayaa usakaa rejistens leval"
+R no_trade E 05:09 | Do not buy the breakout itself: wait for a retest. | "vee dont baay ovar hiyar. vee vet phor a reeitest"
+R setup E 05:55 | The retest: price comes back and touches the line. | "let it tach dis laain"
+R filter E 12:53 | On the breakout, compare the volume with the volume just before it: it should be higher. | "ye vaalee volyoom se imeedietalee preeviyas volyoom ko kanpeyar karo"
+R filter E 13:39 | The retest's volumes should be lower than the breakout volume. | "reeitest vaale jo volyooms hai kyaa vo brekaaaut volyoom se kam hai"
+R entry E 14:24 | Buy the next day as soon as price goes above the retest candle's high. | "jaise hee nekst de usakaa praais usake haaee ke oopar praais jaaegaa, vee go ahed end baay"
+R entry E 14:24 | The buy order sits a rupee above that high. | "3711 usake ₹1 oopar karenge ham baay"
+R stop E 15:07 | The stop is a rupee below the retest candle's low. | "so 3641 usake ₹1 neeche ho jaaegaa hamaaraa stop los"
+R target E 17:09 | The target is at least twice the risk (three times if comfortable). | "to yahaan pe agar aapakaa maan lo ₹70 kaa risk hai to ₹140 kaa taaraget honaa chaahie"
+R timeframe E 11:28 | The examples are historical daily charts. | "historik chaart ham dekh rahe hain"
+R sizing E 10:02 | Quantity from the rupee risk: with Rs 500 to lose and Rs 10 risk a share, buy 50 shares. | "iph aaee kain aphord onalee too looj ₹500 den aaee aaee vil baay 50 shars"
+R market A - | Desk version: NSE daily bars (NSED), long only, held overnight. | ""
+R setup A - | Resistance: the latest confirmed swing high, a daily high above the two highs before it and not below the two after it (known two days later). Breakout: the first daily close above it, on a volume above the previous day's. | ""
+R entry A - | Retest: within the 10 sessions after the breakout, the first day whose low is at or below the level plus 0.2% and whose close stays above the level less 0.5%, on a volume below the breakout day's. After that day closes, a buy-stop 0.1% above its high, valid for the next 5 sessions. | ""
+R stop A - | Stop 0.1% below the retest day's low; target 2R; no time exit (the video gives none). | ""
+R sizing A - | Sizing: the desk's own. | ""
+T with_assumptions | the resistance is coded as a two-day swing high, the retest as a touch within 0.2% inside 10 sessions; the rupee buffers become 0.1%; the order validity (5 sessions) and the 2R choice (of 1:2 to 1:3) are ours; the retest-volume test is on the touch day only (see the U line)
+V a rupee above | R7 | 14:24 | an absolute rupee depends on the share price | 0.1% of price
+U The video compares the volumes of the whole pull-back (the days falling back to the level), on average, with the breakout volume (13:59-14:17); the book tests only the retest (touch) day's volume against the breakout day's, so a pull-back on heavy volume that ends with one quiet touch day still qualifies.

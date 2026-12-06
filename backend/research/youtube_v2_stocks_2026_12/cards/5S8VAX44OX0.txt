@@ -1,0 +1,22 @@
+video: 5S8VAX44OX0
+topic: india_stocks
+module: intraday-stocks
+summary: Versatile Ashutosh's open = low strategy with the VWAP (2019, Hindi, 10 min). The video has no captions; the Whisper transcript of 6 Dec (large-v3-turbo, 1245 words; it replaces the 335-word small-model loop) is readable in parts, with loops at 00:31, 04:35-05:35, 07:32, 08:55 and 09:40. What can be read: the open = low stocks are filtered on nseindia.com (at "930" as transcribed, 01:12-01:42) and the ones wanted are those that cannot hold their low; with the VWAP, between 9:15 and 10:15 the stock must rise above the VWAP line and then make 1-2 candles that open above the VWAP and close below it, within the hour (03:05); a stock that never goes above the VWAP (06:00) or holds above it for the hour (06:43) is not traded; after going up and coming back down "its possibility of falling hard increases" (06:00), so the trade is a sell, inferred (no word "sell" can be read). Examples from 20 March 2019: Bharat Financial, Sun Pharma, Dr Reddy's, Wipro. No stop, target or exit can be read, so the method is incomplete.
+instruments: NSE stocks (Bharat Financial, Sun Pharma, Dr Reddy's, Wipro in the examples)
+timeframes: 15m
+style: intraday
+= J95-04 | Open = low stock that rises above the VWAP and then closes a candle back below it by 10:15: sell (no stop, target or exit readable)
+R filter I 01:42 | Filter the stocks with open = low (nseindia.com's list, downloaded and filtered with a formula). | "yahaan phormal lagaa kar philtar kar sakate hain is to ko opan par lo opan ko philtar kar sakate hain"
+R setup I 01:12 | Of them, find the stocks that cannot maintain (their low: most open = low stocks break it, 01:01). | "hamen ese stok ko find karanaa hai jo kee maintain naheen kar paa rahaa hai"
+R indicator E 02:53 | Select the volume weighted average price (VWAP). | "volyoom vartet evares paais ko aapane selet karanaa hai"
+R session E 03:05 | Watch between 9:15 and 10:15. | "9.15 se 10.15 ke beech men hamen dekhanaa hai"
+R setup E 03:05 | The stock goes up from below, above the VWAP line. | "stock neeche se upar ke or jaae kisamen volume depres praais ke laain ke oopar jaae"
+R entry E 03:05 | Then 1-2 candles open above the VWAP and close below it, within one hour. | "1.2 ke chaindal bane jo kee veevep ke oopar open ho aur usako closing kee jaroo veevep ke neeche closing ho"
+R entry I 06:00 | The trade is a sell: it must go up first; coming back down after that, its possibility of falling hard increases (also "pressure toward the downside", 09:25). | "vah upar jaanaa chaahie baar upar jaane ke baad men neeche aaegaa to vah jor se vah girane ke usakee posilitee barh"
+R no_trade I 06:00 | A stock that never goes above the VWAP is left alone. | "yah veevev ke upar gayaa hee naheen to ham isako dhyaanee denge"
+R no_trade E 06:43 | A stock that holds above the VWAP from 9:15 to 10:15 is not traded (it can stay up all day). | "jo veeveb ke upar menten kiyaa to ham isako karenge naheen"
+R timeframe I 07:13 | 15-minute candles ("our 9:30 candle, which ... at 9:45"). | "agalee kendal jo hamaare thee 930 vaalee kendal jo 945 par"
+T incomplete | no stop, target or exit can be read (the transcript loops at 04:35-05:35, 07:32, 08:55 and 09:40); the sell is inferred ('falling hard', 06:00; 'pressure toward the downside', 09:25): no word 'sell' can be read; the entry's moment and price after the close below the VWAP are not stated; the open = low list is read at '930' while the window starts at 9:15
+U 01:12: "nsc.com ko open karanaa 930 par" - open nseindia.com at 9:30 (as transcribed): when the open = low list is taken against the 9:15-10:15 window is unclear
+U 08:02-08:32: Wipro on 20 March held for 1-1.5 hours, then "its potential is weakening" - whether and when it was sold cannot be read
+C reward | 05:35 | a good profit ratio | claimed, not verified | "prophit kaa resho aapako yahaan par achchhaa milegaa"

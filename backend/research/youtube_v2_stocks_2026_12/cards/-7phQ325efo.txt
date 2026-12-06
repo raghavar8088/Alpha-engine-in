@@ -1,0 +1,12 @@
+video: -7phQ325efo
+topic: india_stocks
+module: intraday-stocks
+summary: Marathi trader2.0 on his intraday stock selection: decide one side for the day (never both); if NIFTY keeps falling in the first half hour, find the one or two sectors falling the most (sector lists are free on the NSE website) and look for small or large patterns (head and shoulders and the like) in their biggest stocks to sell; on a bullish NIFTY day, the leading sector's stocks are bought. Entries and stops are shown only on charts. Sector rankings need sector-index data the desk does not have, and the trade itself is not defined, so the method is blocked.
+instruments: NSE stocks (sector stocks, Godrej Properties)
+timeframes: 5m
+style: intraday
+= J70-01 | NIFTY's first-half-hour direction, the weakest (strongest) sector, a chart pattern in its stocks
+R filter E 02:55 | Watch whether the market keeps falling in the first half hour. | "pahilyaa ardhaa taasaamadhye maarket kantinyoo khaalee padate tar mee objharv karanaar"
+R setup E 03:03 | Find the sectors falling the most today and look for patterns in their stocks. | "tyaa sektarachyaa stoks madhye jaaoon chhote mothe petarn saapadanaar"
+R market E 03:47 | The sectors and their stocks are on the NSE website. | "enaesasee indiyaachyaa vebasaaeetavar jaayachan he sagale sektar pan bhetateel"
+T blocked | needs live sector-index performance (not in the desk's data); the entry pattern, stop and target are shown only on charts

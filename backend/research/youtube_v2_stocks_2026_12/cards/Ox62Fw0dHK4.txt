@@ -1,0 +1,15 @@
+video: Ox62Fw0dHK4
+topic: india_stocks
+module: intraday-stocks
+summary: A&A Trading Blog shows a stock-selection routine for intraday and swing trading: in Moneycontrol's delivery statistics for NIFTY 50 stocks, sort by delivery percentage and keep the top four or five (also checking the 5-day average delivery), on the idea that big players accumulate those stocks. The trade itself is left to discretionary support / resistance reading on 30- and 3-minute charts ("use your own strategy"); no entry trigger, stop or exit rule is given. Not coded: a selection filter without a trade plan, and delivery data is not on the desk.
+instruments: NIFTY 50 stocks
+timeframes: 30m, 3m
+style: intraday; swing
+= J09-03 | Top four or five NIFTY 50 stocks by delivery percentage, then discretionary support / resistance trading
+R market E 00:52 | Only NIFTY 50 stocks. | "i prefer to trade only in nifty 50 stocks"
+R filter E 05:05 | Sort the delivery statistics by delivery percentage. | "the system is giving us on 22nd july which and all stock the delivery was significantly higher"
+R filter E 05:50 | Concentrate on the top four or five stocks where big players show interest. | "we need to concentrate on the top four to five stocks where huge amount of interest is shown by big big players"
+R filter E 06:00 | The 5-day average delivery percentage is also checked. | "we can also see this section 5 day average"
+R entry E 06:40 | Technical analysis decides the entry (discretionary levels). | "since we are an intraday trader we have to do some technical analysis before we enter the trade"
+R exit E 11:22 | For the trade itself, use your own strategy or the channel's. | "so traders for intraday you can use your own strategy or you can use the strategy which we teach"
+T concept | a selection filter with no trade plan: no entry trigger, stop or exit is stated (the chart reading is discretionary); the delivery-percentage data is not on the desk either

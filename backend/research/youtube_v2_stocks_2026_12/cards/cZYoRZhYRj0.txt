@@ -1,0 +1,7 @@
+video: cZYoRZhYRj0
+topic: india_stocks
+module: intraday-stocks
+summary: DAY TRADER Telugu 2.0's "My Daily Stock Market Analysis Process" (Telugu, December 2023; the pointer taken for this channel), read from a Whisper transcript made on this PC on 6 Dec 2026 (large-v3-turbo, Telugu, 1092 words); its only caption track was a 174-word English auto-caption. About half of the transcript is repetition loops (a word or syllable repeated to the end of most 30-60 second lines), so only fragments can be read. Those fragments and the video's own chapters (global markets, FII longs and shorts, important data, bond yields and the dollar index, the US Fed, monthly data such as inflation and jobs, crude and gold, Indian factors, the monsoon) show a checklist for reading the market's direction from macro news: whether each item is positive or negative for the market, FII positioning, bond yields "playing a key role", and the Fed aiming to control inflation rather than to move stock markets. No entry, stop or exit for a trade is stated in any readable part, so the card has no strategy.
+instruments: NIFTY; NSE stocks
+timeframes: not stated
+style: intraday

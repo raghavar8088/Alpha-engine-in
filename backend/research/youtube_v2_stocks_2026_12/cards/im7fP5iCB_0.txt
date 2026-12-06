@@ -1,0 +1,15 @@
+video: im7fP5iCB_0
+topic: india_stocks
+module: intraday-stocks
+summary: A 5paisa master class with Ashwani Gujral on Camarilla pivots (Hindi, June 2022). From what the auto-captions let through: two breakout levels (H4 / L4) and two reversal levels (H3 / L3); breakout targets at H5 then H6; reversals from L3 / H3 back into the range; for the H4 entry, wait for a consolidation and a fresh breakout rather than buying one long bar; take half the position first and add on confirmation; the "change of colour" candle as a trigger; watch the first 15 minutes for stocks reversing at these levels. The captions are badly garbled ("X5", "eps", "ek stree aur stree"), so the stops and the exact entry triggers cannot be read; the framework is the one coded from Kirti Agrawal's FYERS webinar (J27-06 reversal, J27-07 breakout). Not coded.
+instruments: NSE stocks; NIFTY and Bank Nifty
+timeframes: 5m, 15m
+style: intraday
+= J31-07 | Gujral's Camarilla: H3 / L3 reversals and H4 / L4 breakouts after a consolidation, targets H5 / H6, half position first
+R target E 09:44 | For a breakout trade the first target is H5 (the second H6). | "aapakaa pahalaa taaraget jo hogaa vo X5 kaa"
+R setup E 11:09 | Two breakout levels and two reversal levels. | "isamen do brekaaaut levals hai end phorests karo aur do rivarsal lebals hai"
+R management E 18:57 | Take 50% of the position first and add the rest later. | "50% pojeeshan aap yahaan lete ho aur yahaan par aap aid karate ho"
+R entry E 22:38 | For the H4 entry, wait for a consolidation and a fresh breakout out of it. | "x4 vaalee entree le rahe ho to vahaan par vait karen"
+R entry E 31:47 | The change-of-colour candle is a trigger. | "isako kahate the chenj aaph kalar"
+T incomplete | the auto-captions garble the stops, the reversal triggers and the consolidation rule; what can be read matches the Camarilla framework coded as J27-06 and J27-07
+U Where are the stops for the reversal and breakout trades (the captions lose the level names)?

@@ -1,0 +1,32 @@
+video: UITJmOJIYjc
+topic: india_index
+module: index-intraday
+summary: Anant Ladha's inside-candle strategy, shown on intraday 5-minute NIFTY charts (he says it suits stocks, futures and options too): an inside candle lies within the preceding (mother) candle; buy when its high breaks with the stop at its low, short when its low breaks with the stop at its high (or use the mother candle's end when it is close); the minimum target is 1:2-1:3, and once 1:3 is reached the stop goes to 1:2 and the rest is trailed. Rules: on a gap day do not trade an inside candle against the market's initial direction at the opening (after 1.5-2.5 hours a reversal against it is fine); a newer inside candle replaces the old one, and a trade from the old one is left even if its stop was not hit; avoid an inside candle whose body is much bigger than the mother candle's; the smaller the inside candle the better; exit quickly when a breakout turns into a trap.
+instruments: NIFTY (5-minute); stocks, futures and options
+timeframes: 5m
+style: intraday
+= J98-02 | Inside candle on 5-minute NIFTY (body not larger than the mother's): its high (low) broken, stop at its other end, at 3R the stop goes to 2R and trails; a newer inside candle closes the trade; no trade against a gap's direction in the first 1.5 hours
+R setup E 02:59 | An inside candle forms within the preceding candle's high and low. | "inasaaid kaindal apanee presing kaindal ke haay aur log ke andar ban jaati hai"
+R entry E 03:11 | When its high breaks, enter long. | "sapoj karate hain haay brek huaa to yahaan pe aap long kee entree karenge"
+R stop E 03:30 | The inside candle's low is the stop. | "jo inasaaid kaa lo hai vo aapakaa stop los ho jaataa hai"
+R entry E 04:24 | When its low breaks, the short entry comes. | "inasaaid chainal kaa hamaaraa lo brek hotaa hai to yahaan pe hamaaree shot kee entree ho jaati hai"
+R stop E 04:20 | The stop may go at the mother candle's end when it is close. | "is top los ko presiding chainal ke lo pe bhee lagaa sakate ho"
+R target E 03:40 | The minimum target is 1:2 to 1:3. | "1:213 kaa minimam taaraget hotaa hai"
+R management E 03:44 | Once 1:3 is reached, set the stop at 1:2 and trail the rest. | "aapako 1:3 kaa taaraget mil chukaa hai to aap 1:2 ke taaraget pe apanaa stop los ko set kar dog"
+R filter E 07:15 | On a gap day, wait if the inside candle gives an entry against the market's initial direction. | "agar maarket kaa jo inishiyal daayarekshan hai usake daayarekshan ke agenst men inasaaid kaindal koee aapako entree detee hai to aapako vet kar lenaa chaahie"
+R filter E 07:56 | Never against the initial trade at the market's opening. | "maarket ke opaning men inishiyal tred ke agenst men main kabhee bhee naheen jaaoongaa"
+R filter E 07:50 | After two, one and a half or two and a half hours a reversal against it is absolutely OK. | "do ghante ded ghante dhaaee ghante ho gae usake baad mujhe maarket ke hee rivarsal bataayaa to aaeetee is absolyutalee oke"
+R management E 08:49 | A new inside candle takes priority over the old one: stop the old trade without a second thought. | "puraanee aapakee tred ko binaa soch samajhe vahaan pe aapako ruk jaanaa hai"
+R management E 09:20 | Even if the stop was not hit, give the new inside candle priority (and step out of the old one). | "agar stok plas naheen bhee tor phir bhee aapako nae inasaaid chainal ko jyaadaa inrpotens denee paregee"
+R filter E 10:07 | The smaller the inside candle the better. | "jitanee chhotee banegee inasaaid kaindal beetanaa aapake lie achchhaa hai"
+R no_trade E 10:52 | Skip an inside candle whose body is much bigger than the mother candle's body. | "agar aapakee inasaaid kain kee bodee bahut jyaadaa baree hai es kanpeyar too dee presiding"
+R timeframe E 12:46 | All his examples are intraday 5-minute NIFTY charts. | "saare intarade paanch minat ke chaart dikhaa dete niftee ke"
+R exit E 14:47 | When the breakout turns into a trap, exit at once. | "aap yahaan pe ek baar egjit kar chaahie"
+R market A - | Desk version: NIFTY and BANKNIFTY index points on 5-minute bars from 09:15. | ""
+R entry A - | 09:20 to 14:30: an inside candle (high and low within the candle before, its body not larger than that candle's body) places a stop-buy at its high and a stop-sell at its low (one cancels the other), valid for the next 3 candles; a newer inside candle replaces the orders. On a gap day (the 09:15 open at least 0.3% from the previous close) only the gap's side is traded for inside candles closing before 10:45; from 10:45 both sides. At most three trades a day, one at a time. | ""
+R stop A - | Stop at the inside candle's other end. | ""
+R exit A - | No fixed target: once the trade is 3R in favour the stop goes to 2R and then trails 1R behind the best price; a newer inside candle (same test) closes an open trade at the next open, where its own orders may fill (stop and reverse); out at 15:10. The quick exit on a trap is not coded (undefined). | ""
+T with_assumptions | the order's life, the gap size and the trail after 3R are not stated; "much bigger body" is coded as larger than the mother's body and "1.5-2.5 hours" as 10:45; the "smaller is better" preference and the trap exit are not coded
+V smaller inside candle | R13 | 10:07 | a preference, no number | not coded
+V much bigger body | R14 | 10:52 | not quantified | the inside candle's body larger than the mother candle's body
+V one and a half to two and a half hours | R10 | 07:50 | a range of times | from 10:45 (1.5 hours after the open), by the inside candle's close

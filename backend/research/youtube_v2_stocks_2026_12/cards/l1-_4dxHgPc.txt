@@ -1,0 +1,7 @@
+video: l1-_4dxHgPc
+topic: india_stocks
+module: intraday-stocks
+summary: Groww Telugu: a CPR trading strategy. The only caption track is an English auto-caption of Telugu speech with 65 words: unreadable, so no rule can be taken.
+instruments: NSE stocks; NIFTY
+timeframes: intraday
+style: intraday

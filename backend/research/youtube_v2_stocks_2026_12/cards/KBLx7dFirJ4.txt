@@ -1,0 +1,37 @@
+video: KBLx7dFirJ4
+topic: india_swing
+module: premium-strategies
+summary: The Madras Trader (Rajan, 2020; English, read from a Whisper transcript of 6 Dec), part 2 of his price-action series: he trades only three patterns, the triangle (part 1), the channel and the trend line. A channel joins all the reversals at the top and at the bottom by hand (by the candle bodies, which join more reversals; the more reversals, the more valid), and a trade is taken once price breaks out (or breaks down), usually with a burst of volume; a breakdown candle should close near its low (a large lower wick, about 30% of the candle, warns of a reversal); the stop is best at the recent swing (or below the trend line, depending on your risk). Higher timeframes are more reliable (daily; one hour works for intraday; 15 minutes less so). Trend lines are traded the same way, only when the line is not too steep (no angle is given: 'based on experience'). His examples (Bharti Airtel, MFSL, MCX, Jubilant Food, Kotak Bank, Coal India, ONGC, Ramco Cement) show the moves after the break, and he closes trades on a hunch: no target or exit rule is given and every line is drawn by eye, so neither method is coded (J13-04 channel, J13-05 trend line: incomplete).
+instruments: NSE stocks
+timeframes: 1d, 1h, 15m
+style: swing; intraday
+= J13-04 | Hand-drawn channel (all reversals joined at the top and the bottom, by candle bodies): a trade after the breakout or the breakdown, stop at the recent swing
+R setup E 01:23 | He trades only three patterns: the triangle, the channel and the trend line. | "I trade only on three patterns one is triangle patterns"
+R setup E 03:03,03:11 | Forget swing highs and lows: connect all the reversals. | "You just have to connect all the reversals"
+R setup E 07:27 | Draw the lines by the candle bodies, not the wicks. | "I would suggest you to draw based on body"
+R setup E 07:54 | The more reversals the lines join, the more valid the pattern. | "if you are able to join more reversals the patterns are more valid and more reliable"
+R entry E 03:30 | Once there is a breakout, take a position. | "once there is a breakout you can take up a position"
+R entry E 03:37 | The same for a breakdown (a short). | "And same goes for the breakdown"
+R filter E 03:48 | A good volume comes with the breakout. | "There will be a good volume whenever there is a breakout from this pattern"
+R entry E 10:34 | Look at the breakout candle's close. | "you should have a look at the close of the candle when there is a breakout"
+R no_trade E 11:19 | A breakdown candle with a big lower wick (about 30% of it): be aware it might reverse. | "Aware that it might reverse there could be a reversal"
+R stop E 08:27 | The stop is best at the recent swing (MCX: the recent lower swing, 1130-1134). | "it is always better to keep at the recent lower swing"
+R timeframe E 09:11 | Draw on higher timeframes: the patterns are more reliable there. | "make sure to draw only at the higher timeframes"
+R timeframe E 08:43 | For intraday, such patterns are found on the one-hour chart too. | "you can find patterns like this often even in one-hour time frame"
+R timeframe E 09:26 | On 15 minutes too, but less reliably. | "In 15 minutes also you can draw no problem but the reliability will be not as great"
+R no_trade E 11:46 | If nothing can be drawn, leave the stock. | "if you are not able to find anything at the top it is always recommended to leave it as it is"
+R exit E 17:54,17:59 | He closed M&M Financial on a hunch, with no reason. | "I just felt that it is not right for me to hold it"
+C move | 05:27 | Bharti Airtel: 28% after the channel breakout | one example | "look at the more exponential volatility it has given us 28 percent"
+C move | 07:05 | MFSL: about 20% in about 3 months | one example | "it has given a wonderful move 95 points that is almost 20% in a span of almost 3 months"
+C move | 11:36 | Coal India short: a 26% move | one example | "This is again a wonderful 26% move"
+T incomplete | no target or exit rule (the moves are shown on charts and he exits on a hunch); the channel lines are drawn by hand (how many reversals, over what span, and when the break counts are not defined); the 30% lower-wick warning is not a rule; the timeframe ranges from daily to 15 minutes
+V reversals | setup | 03:11 | 'connect all the reversals' gives no count, span or fitting rule | not coded
+= J13-05 | Hand-drawn trend line that is not too steep, traded on its break, stop at a point on the chart or below the line
+R setup E 13:06 | A trend line joins the reversals the same way. | "Just like how you were connecting the dots of reversals"
+R no_trade E 14:53,14:56 | A line that is too steep (too elevated) is not traded: its break only shows the buyers' pressure has gone. | "Don't trade the breakdown of this"
+R setup E 13:53 | The line's angle should be moderate, not steep. | "So the angle of the trend line should always be like this and not like this"
+R setup E 15:06 | No specific angle can be given: it is experience. | "I cannot give you a specific angle guys"
+R entry E 17:11 | Ramco Cement: enter on the break; the stop at a point on the chart or below the trend line, depending on your risk. | "this is where you enter and the stop loss would be here or below the trend line it depends on your risk"
+T incomplete | no target or exit rule; the line is drawn by hand and 'not too steep' has no number ('based on experience'); the stop is a point on the chart or below the line by the trader's risk
+V angle | setup | 15:06 | 'not too elevated' with no number (the steep line he shows he guesses at '45 or maybe whatever') | not coded
+U the stop and the entry here and in part 1 (J13-03) fill the stop that the pointer video's method (J13-02) lacked; none of the three videos gives a target or an exit rule

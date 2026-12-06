@@ -1,0 +1,11 @@
+video: NGVVAdL-lDw
+topic: india_stocks
+module: intraday-stocks
+summary: Kunal Saraogi (Hindi, November 2021) on the gap trap, through a viewer who lost about Rs 3 lakh shorting Apollo Hospitals after a shooting star and waiting for a gap to fill: a big gap against a position is not a reason to wait, gaps need not fill, and big gaps often continue (Thermax, Rail-related examples), so exit instead of hoping. It is risk psychology with no entry, stop or exit rule, so nothing is coded.
+instruments: NSE stocks (Apollo Hospitals, Thermax)
+timeframes: 1d
+style: swing
+= J37-04 | Do not wait for gaps to fill: big gaps tend to continue
+R exit E 08:37 | Caught in a gap, one gap can take all the earnings. | "agar gaip men aap phans gae to saaree kamaaee ek hee gaip le jaa sakataa hai"
+R no_trade E 11:26 | Waiting for price to come back and fill the gap kept traders out of a big rally. | "agar aapane yah sochaa hotaa hai ki praais ek daphaa gaip ko pheel karane neeche to aaegaa hee"
+T concept | a psychology lesson about gaps with no entry, stop or exit

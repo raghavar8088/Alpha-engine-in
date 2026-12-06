@@ -1,0 +1,13 @@
+video: OOSkz3PXG0k
+topic: india_index
+module: index-intraday
+summary: Ask Dinesh Kumar (ADK Wealth, Hindi) on a "best intraday setup" with a Supertrend, an EMA and Fibonacci pivot points on 5-minute candles (NIFTY in the example), after checking the daily and hourly trend. Wait 10-15 minutes after the open; when the close is above the pivot level and the EMA and the Supertrend shows an uptrend (all three rules), enter long with the first target at the next pivot level and the stop around the Supertrend line; re-enter when price comes back to the EMA and turns up with a green candle; book profits when price runs far from the EMA. The captions garble the EMA length ('thirteen' / 'thirty') and the changed Supertrend settings, so the method cannot be coded without guessing them.
+instruments: NIFTY; NSE stocks
+timeframes: 5m
+style: intraday
+= J74-02 | Above the Fibonacci pivot level, above the EMA and Supertrend up: long, first target the next pivot, stop at the Supertrend line; re-entry on an EMA touch
+R indicator E 05:51 | Pivot points switched from traditional to Fibonacci. | "tredishanal ke jagah isako phijoolakharchee kar lete hain"
+R session E 06:28 | Wait about 10-15 minutes after the open. | "kareeb 10 se 15 minat ham vet karenge"
+R entry E 07:09 | All three rules must give the uptrend signal. | "teenon jo rool hai vah hamako ap tren kaa signal denaa hai"
+R stop E 07:25 | The stop is around the Supertrend line. | "meraa jo stopalos hai is laain ke aasapaas rahegaa jo supar tren kaa laain hai"
+T incomplete | the EMA length and the Supertrend settings are garbled in the captions ('tharteen'); which pivot level is crossed is shown only on the chart

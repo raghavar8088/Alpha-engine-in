@@ -1,0 +1,40 @@
+video: GZKlOuuMP_8
+topic: india_swing
+module: premium-strategies
+summary: Jyoti Budhia's positional momentum method for 'trading stocks' (Upsurge Club), held two to five days, not intraday: RSI above 70 on the weekly, daily and hourly charts together with a MACD positive crossover in the positive zone (above the zero line, checked on the weekly and daily charts), entered when the hourly RSI goes above 70, with the Supertrend as the trailing stop and exits at 2, 3 or 4 percent as she sees fit (1.5 to 5 percent expected in two to five days). Shorts are the mirror (RSI below 30 on all three, a negative crossover below zero) and only in F&O stocks; they are not coded (the daily pool is long only). Not coded (blocked): the entry (the hourly RSI going above 70, with the hourly MACD) and the stop / trail (the hourly Supertrend) are on the hourly chart, while the conditions need weekly and daily history (30+ weeks) that the intraday pool does not keep; an NSE daily stand-in (next open, daily Supertrend) would trade a different method. Its code is kept inactive (sj_w1.INACTIVE).
+instruments: NSE stocks (F&O and cash)
+timeframes: 1w, 1d, 1h
+style: swing
+= J01-02 | Weekly, daily and hourly RSI above 70 with the MACD crossed up above zero, bought when the hourly RSI goes above 70, hourly Supertrend trailing stop, out at 2-4% within two to five days (positional, long; blocked)
+R market E 02:49 | Trading (not investment) stocks, held at most two to five days; the weekly RSI must be above 70. | "main do paach din se jyaadaa ise naheen rakh sakatee to veekalee ab 70 honaa chaahie"
+R indicator E 03:33,03:38 | Weekly RSI above 70, daily RSI above 70 and the hourly RSI also above 70. | "veekalee aar esaaaee ab 70 delee aar esaaaee ab 70"
+R indicator E 04:13 | MACD: a positive crossover in the positive zone (above the zero line). | "mujhe pojitiv leval men hee pojitiv kros ovar jaisaa chaahie"
+R indicator E 04:31 | A MACD coming up from below the zero line is also fine, but the speed she wants comes with the cross above it. | "jeero laain neeche se aatee hai vah bhee theek hai"
+R setup E 06:21,14:00 | On the weekly chart the MACD's positive crossover is above the zero line (both examples). | "jeero laain ke oopar oopar hee isane pojitiv krosaovar diyaa"
+R setup E 07:06 | On the daily chart the RSI above 70 and the positive crossover come together. | "aar esaaaee abov 70 plas yah pojitiv krosaovar donon kaa"
+R setup E 14:29 | The daily crossover must be in the positive zone; one that came from below is not taken in her cash example. | "mujhe pojitiv jon men pojitiv krosaovar chaahie jo ki yahaan par aayaa hai"
+R entry E 08:27 | She does not buy where the hourly RSI is not yet above 70. | "lekin main yahaan par baay naheen karoongee kyon kyonki aar esaaaee yahaan par 70 ke oopar"
+R entry E 14:58 | When the hourly RSI goes above 70 (with the rest in place) she takes the trade. | "jab jab ye aralee men 70 ke oopar jaaegaa meraa kaam ho jaaegaa"
+R stop E 04:40 | The Supertrend is her trailing stop; it acts as support and resistance. | "vith supar trend es a treling stop los bikoj supar trend mere lie saport aur rejistens"
+R stop E 08:49 | While holding, the Supertrend is the trailing stop. | "agar main ise hold karatee hoon to meree treling stop los jo hai v yahaan se rahegee supar trend"
+R timeframe E 07:56 | The entry and the Supertrend stop are read on the hourly chart. | "ab jab main avalee men jaatee hoon"
+R stop E 13:11 | On the hourly chart the stop stays small. | "meraa stop los dekhie kitanaa chhotaa rahegaa"
+R stop E 13:11,13:17 | The stop stays small: it is hit once the Supertrend's red line comes up and holds there. | "jaise hee red laain oopar chalee jaatee hai aur vahaan par ruk jaatee hai"
+R exit E 08:57 | She exits at 2, 3 or 4 percent as she sees fit. | "jab main chaahoon mujhe 2 par 3 par 4 par jaisaa theek lage"
+R target E 13:27 | The target: 1.5-2 to 3-4 percent within the week. | "kyaa taaraget thaa hamaaraa dedh do se lekar 3 ch par veekalee kaa"
+R exit E 15:36,15:40 | Not intraday: positional, two-three to five days, expecting 2-2.5 to 5 percent. | "pojeeshanal do teen din se paa din tak kyaa eksapekteshan hai do dhaaee"
+R filter E 10:22,10:29 | Only fundamentally good stocks with good liquidity. | "doosaraa usamen likviditee achchhee honee chaahie"
+R entry E 16:11 | Shorts mirror it: weekly, daily and hourly RSI below 30 and a negative MACD crossover below the zero line. | "veekalee aar esaaaee bilo 30 delee aar esaaaee bilo 30 aralee"
+R market E 17:20 | Shorts only in F&O stocks (buy a put or sell futures): a cash short cannot be carried overnight. | "yah stoks main sirph ephaeo men dekh sakatee hoon"
+R stop E 18:40 | A short's stop is above the Supertrend's red line. | "supar trend kee red laain ke oopar meraa stop los hit ho jaaegaa"
+R market A - | Desk version: the NSE daily pool (NSED), long only, held overnight; the short mirror is not coded (the daily pool is long only and her shorts are F&O trades). | ""
+R indicator A - | Weekly RSI (14) and MACD (12, 26, 9) on calendar-week candles (the week in progress closes at the day's close; at least 30 completed weeks); daily RSI (14) and MACD (12, 26, 9). Each passes when the RSI is above 70 and the MACD line is above its signal line with the signal line above zero. | ""
+R entry A - | Signal on the first daily close where both pass (they did not both pass on the close before) and the daily Supertrend (10, 3) is up; buy at the next session's open. The hourly RSI that times her entry is not read: the daily pool has no hourly candles. | ""
+R stop A - | Stop at the daily Supertrend (10, 3) line of the signal day; after each daily close the stop moves up to the Supertrend line while it is up. | ""
+R target A - | Half at +2% of the signal close (a resting limit; the stop then moves to the entry), the rest at +4% of the fill; out at the open of the fifth session after the entry session at the latest. | ""
+R sizing A - | The desk's sizing applies. | ""
+T blocked | the video's entry (the hourly RSI going above 70, with the hourly MACD crossing up above zero) and its stop / trail (the hourly Supertrend, a small stop) are on the hourly chart, while its conditions need weekly and daily history (30+ completed weeks) that the intraday stock pool does not keep and the NSE daily pool has no hourly candles for; the NSE daily stand-in (next open, daily Supertrend stop wider than the +4% target) trades a different method; the A-rules above describe that stand-in, whose code is kept inactive (sj_w1.INACTIVE); the short side is not coded either
+V positive crossover | MACD | 04:13 | the crossed state or a fresh cross is not said; 'from below is also fine' at 04:31 but her cash example insists on the positive zone | the MACD line above its signal line with the signal line above zero
+V Supertrend | stop | 04:40 | the settings are not said (shown on screen only) | 10, 3 (TradingView's default)
+V exit | target | 08:57 | 2, 3 or 4 percent as she likes | half at +2%, the rest at +4%
+C strike rate | 12:18 | a 60% strike rate keeps her happy | not stated | "aisaa naheen hai ki straaik ret 100% hai 60 par bhee aa gaee"

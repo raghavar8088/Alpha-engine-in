@@ -1,0 +1,27 @@
+video: BWscwXpyL8Q
+topic: india_swing
+module: premium-strategies
+summary: Part 2 of Amar Bhatia's 5 EMA alert-candle lesson (Part 1, KSCBybE9dVw, was read by the channels-20 study as AB-05, a duplicate of YT-01): how to select the stocks and when to buy, shown on daily (swing) charts. Scan NIFTY 200 / futures stocks with a free Chartink scanner for a daily candle whose high is below the daily 5 EMA (the alert candle), then require a triple confirmation: the candle below the 5 EMA, RSI around 30, and a lower rejection (lower wick longer than the upper wick, any colour). Buy when the alert candle's high breaks, stop below the alert candle, target equal to the stop for beginners (1:3 or 1:4 with practice, or hold until an alert candle forms on the upper side). The intraday application is announced but never shown, so only the daily version is coded; the RSI length and the order's validity are assumed.
+instruments: NSE stocks (NIFTY 200, futures stocks)
+timeframes: 1d
+style: swing
+= J10-03 | Daily 5 EMA alert candle (high below the EMA 5) with RSI near 30 and a lower wick longer than the upper, buy the break of its high, stop its low, 1:1
+R market E 03:07 | He trades NIFTY 200 stocks (the scanner result is filtered to futures stocks). | "main prephar karataa hoon niphtee 200 ke"
+R timeframe E 03:07 | The selection is shown for swing (daily candles) first; the intraday part is announced but not shown. | "sabase pahale aate hain sving men phir aaenge intraade par"
+R setup E 05:12 | Chartink scanner: the daily high below the daily 5 EMA. | "skainar men mainne phaarmoolaa aplaaee kiyaa hai. delee haaee telee haaee les den delee 5 eeem"
+R setup E 06:40 | The alert candle trades below the 5 EMA (its high less than the 5 EMA). | "kaindal kaa haayar praais les den 5 eeemae honaa chaahie. 5 eeemae ke neeche kaindal honee chaahie"
+R filter E 07:21 | Second confirmation: RSI within 30 is good buying value. | "jab bhee aaraesaaaee 30 ke andar hotaa hai yah ek achchhee baaing"
+R filter E 13:54 | RSI should be around 30; 38 is accepted (on the lower side). | "30 ke aasapaas honaa chaahie. theek hai? 38 hai. meens neeche kee saaid hai"
+R filter E 07:46 | Third confirmation: any colour, but the lower wick longer than the upper wick (lower rejection). | "ab neeche kaa vik oopar ke vik se baraa honaa chaahie"
+R no_trade E 12:39 | Below the 5 EMA without a lower rejection: avoid; an upper rejection: avoid. | "loar rijekshan naheen mil rahaa hai isalie main ise avoid karoongaa"
+R entry E 09:51 | Buy when the alert candle's high breaks. | "jab alart kaindal kaa haaee brek hogaa tab ham baay karenge"
+R stop E 11:57 | Stop below the alert candle; target above it. | "alart kaindal ke neeche main apanaa stop los lagaaoongaa"
+R target E 17:31 | Target as large as the stop: 1:1 for a beginner, 1:3 or 1:4 with practice. | "aapako jitanaa esael hai utanaa taaraget pharst agar aap biginar ho to 1:1 rakhiegaa"
+R exit E 18:55 | His own exit: hold until an alert candle forms on the upper side. | "rukanaa chaahie jab tak oopar kee saaid koee alart naa ban jaae"
+R market A - | Desk version: NSE daily bars (NSED), long only, held overnight; the desk's stock list stands in for NIFTY 200; the desk's sizing applies. | ""
+R setup A - | Alert candle: a daily candle whose high is below the EMA (5) of closes at that candle, with RSI (14) of closes at most 40 and the lower wick (lower of open and close minus the low) longer than the upper wick. | ""
+R entry A - | Stop-buy at the alert candle's high, valid for the next session only; a newer qualifying alert candle gives a new order. | ""
+R stop A - | Stop at the alert candle's low; target 1R (the beginner rule); one position at a time per stock. | ""
+T with_assumptions | the RSI length, the 'around 30' threshold, the order's validity and the stock list (NIFTY 200) are not in the video (assumed); the intraday version is not shown
+V around 30 | RSI filter | 13:54 | the accepted examples range from 27 to 38 | RSI (14) at most 40
+U the channels-20 study merged Part 1 (AB-05, the bare 5 EMA alert candle) with YT-01 (Power of Stocks, index); this Part 2 adds the daily stock scan, the RSI and the lower-rejection filters, so it is written as its own method.

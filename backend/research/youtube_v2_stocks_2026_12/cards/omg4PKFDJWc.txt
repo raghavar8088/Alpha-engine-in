@@ -1,0 +1,7 @@
+video: omg4PKFDJWc
+topic: india_stocks
+module: intraday-stocks
+summary: A StockEdge product demo of combination scans: several scan conditions are stacked into one saved scan (rising promoter holding, quarterly sales and turnover growth, high delivery quantity, relative strength outperforming the market over a week and three months; a ready-made one adds closing within 15% of the 52-week high, improving return on equity, growing net profit and EBITDA and positive operating cash flow), and stocks meeting all or all but one condition are listed; about ten conditions is called the useful maximum. There is no trade plan (no entry, stop or target), and almost every condition is fundamental, delivery or 52-week data the desk does not have, so the video holds no strategy to code.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
