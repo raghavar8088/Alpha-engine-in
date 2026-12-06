@@ -52,6 +52,9 @@ import { dollars } from "../premium-strategies/format";
 import { deltaSplit } from "./deltaSplit";
 // 5 Dec 2026 (the owner's ask): the page's second view, the read-only P&L & Activity Tracker (?view=tracker)
 import PnlTracker from "./PnlTracker";
+// 6 Dec 2026 (the owner's screenshot): the equity curves - all desks, the shown desk or set, a desk's views
+import EquityCurve, { addDays, type EqDay } from "./EquityCurve";
+import { useDeskDays } from "../premium-strategies/deltaDays";
 
 type DeskKey = "crypto" | "gold";
 type BookKey = DeskKey | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01";
@@ -255,6 +258,21 @@ export default function DeltaLiveTradingPage() {
     .find((v) => v > 0);
   const split = allRead && books && !books.why ? deltaSplit(both.flatMap((s) => s.open), books.account, cvOf) : null;
   const deskLabel = (k?: string) => BOOKS.find((b) => b.key === k)?.label ?? k ?? "—";
+  // 6 Dec 2026 (the owner's screenshot of the Live Trading page's Equity chart): the equity curves (EquityCurve.tsx).
+  // All desks: each book's OWN days added up, so each real trade counts once, as the boxes above. The shown desk or set:
+  // its days at the strategy level, as its boxes count (levelOf). One of a desk's views: its strategies' own days added
+  // up, from the desk's /days (the read the strategies table below shares, with the same stamp, so one read).
+  const daysOf = (s: LiveStatus): EqDay[] => (s.results?.by_day ?? []).map((d) => ({ date: d.day, pnl: d.pnl_usd, trades: d.trades }));
+  const allDays = addDays(...both.map(daysOf));
+  const eqView = levelOf(st[view]);
+  const eqDesk = levelOf(st[desk]);
+  const scopeList = scope && st[desk] ? scopePicks(st[desk]!.picks, scope) : [];
+  const scopeKeys = new Set(scopeList.map((p) => `${p.acct}|${p.mkt}`));
+  const scopeDays = useDeskDays(scope ? desk : undefined, String(scopeList.reduce((a, p) => a + (p.results?.trades ?? 0), 0)));
+  const scopeOpen = scope && eqDesk ? eqDesk.open.filter((t) => scopeKeys.has(`${t.acct}|${t.mkt}`)) : [];
+  const eqTitle = scope ? `Equity · ${deskLabel(desk)} · ${SCOPES[scope].label}`
+    : view === desk ? `Equity · ${cur.label}` : `Equity · ${deskLabel(desk)} · ${cur.label}`;
+  const openSum = (xs: LiveStatus["open"]) => xs.reduce((a, t) => a + (t.unrealised_usd ?? 0), 0);
   // the PIN only when a server requires one (none since the owner's choice of 15 Nov); null = the owner cancelled
   const pinFor = (what: string): string | null => {
     if (!BOOKS.some((d) => st[d.key]?.pin_required === true)) return "";
@@ -592,6 +610,10 @@ export default function DeltaLiveTradingPage() {
         </div>
       </section>
 
+      {/* 6 Dec 2026 (the owner): the equity curve of every desk together - each book's own trades, each trade once */}
+      <EquityCurve title="Equity · all desks" days={allDays} openUsd={openPnl} openN={open} wait={!both.length}
+        basis="every desk's closed real trades (each book's own, so each trade counts once, as All real trades above)" />
+
       <div className="dlx-desks" role="tablist" aria-label="Desks">
         {DESKS.map((d) => {
           const s = levelOf(st[d.key]);      // 6 Dec 2026: the desk's own card at the strategy level
@@ -744,6 +766,21 @@ export default function DeltaLiveTradingPage() {
         )}
         <div id="dlx-book-panel" role="tabpanel"
           aria-labelledby={desk === "gold" ? `dlx-book-${tab}` : `dlx-btc-${tab}`}>
+          {/* 6 Dec 2026 (the owner): this tab's equity curve - the desk or set at the strategy level, or a view's strategies */}
+          <div className="dlx-eq">
+            {scope ? (
+              <EquityCurve title={eqTitle} openUsd={openSum(scopeOpen)} openN={scopeOpen.length}
+                days={addDays(...scopeList.map((p) => scopeDays.days?.[`${p.acct}|${p.mkt}`]))}
+                wait={!st[desk] || scopeDays.state === "loading"}
+                why={scopeDays.state === "missing" ? "this server has no daily records yet" : scopeDays.state === "error" && !scopeDays.days ? "the server did not answer" : null}
+                basis={`the closed real trades of this view's ${scopeList.length} strategies, on every book that lists them`} />
+            ) : (
+              <EquityCurve title={eqTitle} days={eqView ? daysOf(eqView) : []} openUsd={eqView ? openSum(eqView.open) : 0}
+                openN={eqView?.open.length ?? 0} wait={!eqView} why={!eqView && err[view] ? err[view] : null}
+                basis={eqView?.strategy_level ? "its strategies' closed real trades on every book that lists them, as its boxes count"
+                  : "its closed real trades"} />
+            )}
+          </div>
           {scope ? (
             <LiveDelta key={`${desk}:${scope}`} desk={desk} scope={scope} intro={<>{SCOPE_INTRO[scope]}</>}
               onMain={() => chooseTab("all")} cols="delta" />
@@ -831,6 +868,7 @@ export default function DeltaLiveTradingPage() {
         .dlx-views button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
         .dlx-views-ro { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); }
         .dlx-account { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .dlx-eq { margin: 0 0 16px; }
         .dlx-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--panel);
           border: 1px solid var(--panel-border); min-width: 0; }
         .dlx-k { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
