@@ -975,14 +975,18 @@ const copied = (x: Signal) => ["open", "entering", "closing", "closed"].includes
 const notCopied = (x: Signal) => ["before", "off", "missed"].includes(x.desk.status);
 
 /** The strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night). */
-type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "inv" | "results" | "days" | "paperSoFar";
+type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "inv" | "money" | "invRet" | "results" | "days"
+  | "paperSoFar";
 /** "classic": the order of 21-29 Nov (the Premium Strategies page's copy of the gold desk keeps it). "delta": the owner's
  *  order on the Delta Exchange Live Trading module - Capital invested, Returns, Return % on capital and the real results
- *  first, then the rank's figures and the paper side; a second book's history on its other desk last. */
+ *  first, then the rank's figures and the paper side; a second book's history on its other desk last.
+ *  7 Dec 2026, the owner: "put Net P&L, Return % and Avg % / trading day after the Returns column, the rest as they are,
+ *  in the complete Delta Exchange Live Trading module". On "delta" those three ("money") follow Capital invested and
+ *  Returns, then Return % on capital ("invRet") and the other results; "classic" keeps them inside its groups. */
 export type ColOrder = "classic" | "delta";
 const COL_ORDER: Record<ColOrder, ColGroup[]> = {
   classic: ["exp", "chance", "rank2", "paperNow", "hist", "inv", "results", "paperSoFar"],
-  delta: ["inv", "results", "days", "exp", "chance", "rank2", "paperNow", "paperSoFar", "hist"],
+  delta: ["inv", "money", "invRet", "results", "days", "exp", "chance", "rank2", "paperNow", "paperSoFar", "hist"],
 };
 
 /** What the page shows, given the desk's status: no state of its own beyond its props (and the trade-log filter). */
@@ -1205,10 +1209,17 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 <>
                   <th title="Every real trade's margin added up so far, closed and open (each trade's contracts × its fill price ÷ the leverage), in dollars and rupees">Capital invested</th>
                   <th title="What that capital returned so far: the closed trades' net P&L after Delta's fees, plus the open trades' P&L now, in dollars and rupees">Returns</th>
-                  <th title="Returns ÷ Capital invested">Return % on capital</th>
+                  {!isDelta ? <th title="Returns ÷ Capital invested">Return % on capital</th> : null}
                 </>
     ) : null,
-    results: (
+    // the Delta module: Net P&L, Return % and Avg % / trading day right after Returns (7 Dec 2026)
+    money: isDelta ? <><th>Net P&amp;L</th><th>Return %</th><th>Avg % / trading day</th></> : null,
+    invRet: isDelta && hasInv ? <th title="Returns ÷ Capital invested">Return % on capital</th> : null,
+    results: isDelta ? (
+      <>
+        <th>Trades</th><th>Win %</th><th>PF</th><th>t‑stat</th><th>Trading days</th><th>Open now</th>
+      </>
+    ) : (
       <>
         <th>Trades</th><th>Win %</th><th>PF</th><th>t‑stat</th><th>Net P&amp;L</th><th>Return %</th><th>Trading days</th>
         <th>Avg % / trading day</th><th>Open now</th>
@@ -1604,10 +1615,31 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                         <td className={`ld-num ${has ? tone(ret) : ""}`}
                           title={has ? `closed ${usd(net, true)} + open ${usd(r?.open_usd ?? 0, true)}` : undefined}>
                           {has ? <>{usd(ret, true)}{fxNow ? <span className="ld-rs" data-r={inrSigned(ret, fxNow)} /> : null}</> : "—"}</td>
-                        <td className={`ld-num ${has ? tone(r?.invested_return_pct) : ""}`}
-                          title={has ? `${usd(ret, true)} on ${usd(inv)}` : undefined}>
-                          {has ? spct(r?.invested_return_pct) : "—"}</td>
+                        {!isDelta ? (
+                          <td className={`ld-num ${has ? tone(r?.invested_return_pct) : ""}`}
+                            title={has ? `${usd(ret, true)} on ${usd(inv)}` : undefined}>
+                            {has ? spct(r?.invested_return_pct) : "—"}</td>
+                        ) : null}
                       </>
+                    );
+                  })() : null,
+                // the Delta module's order (7 Dec 2026): Net P&L, Return %, Avg % / trading day, then Return % on capital
+                money: isDelta ? (
+                  <>
+                  <td className={`ld-num ${n ? tone(net) : ""}`}>{n ? usd(net, true) : "—"}</td>
+                  <td className={`ld-num ${tone(r?.return_pct)}`} title={r && n ? `on ${usd(r.peak_margin_usd)} of peak margin` : undefined}>
+                    {r && n ? spct(r.return_pct) : "—"}</td>
+                  <td className={`ld-num ${tone(r?.avg_day_pct)}`}>{r && n ? spct(r.avg_day_pct, 3) : "—"}</td>
+                  </>
+                ) : null,
+                invRet: isDelta && hasInv ? (() => {
+                    const inv = r?.invested_usd ?? 0;
+                    const ret = r?.returns_usd ?? 0;
+                    const has = !!r && inv > 0;
+                    return (
+                      <td className={`ld-num ${has ? tone(r?.invested_return_pct) : ""}`}
+                        title={has ? `${usd(ret, true)} on ${usd(inv)}` : undefined}>
+                        {has ? spct(r?.invested_return_pct) : "—"}</td>
                     );
                   })() : null,
                 results: (
@@ -1616,11 +1648,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                   <td>{n ? `${(r?.win_pct ?? (100 * wins) / n).toFixed(1)}%` : "—"}</td>
                   <td title={r && n && r.pf === null ? "no losing trade yet" : undefined}>{r && n && r.pf !== null ? num(r.pf) : "—"}</td>
                   <td title={n && n < MIN_T ? `no t under ${MIN_T} trades` : undefined}>{r && n >= MIN_T && r.t !== null ? num(r.t) : "—"}</td>
-                  <td className={`ld-num ${n ? tone(net) : ""}`}>{n ? usd(net, true) : "—"}</td>
-                  <td className={`ld-num ${tone(r?.return_pct)}`} title={r && n ? `on ${usd(r.peak_margin_usd)} of peak margin` : undefined}>
-                    {r && n ? spct(r.return_pct) : "—"}</td>
+                  {!isDelta ? (
+                    <>
+                    <td className={`ld-num ${n ? tone(net) : ""}`}>{n ? usd(net, true) : "—"}</td>
+                    <td className={`ld-num ${tone(r?.return_pct)}`} title={r && n ? `on ${usd(r.peak_margin_usd)} of peak margin` : undefined}>
+                      {r && n ? spct(r.return_pct) : "—"}</td>
+                    </>
+                  ) : null}
                   <td>{r && n ? r.days : "—"}</td>
-                  <td className={`ld-num ${tone(r?.avg_day_pct)}`}>{r && n ? spct(r.avg_day_pct, 3) : "—"}</td>
+                  {!isDelta ? <td className={`ld-num ${tone(r?.avg_day_pct)}`}>{r && n ? spct(r.avg_day_pct, 3) : "—"}</td> : null}
                   <td className={`ld-num ${r && openN ? tone(r.open_usd) : ""}`} title={openN ? `${plural(openN, "real trade")} open` : undefined}>
                     {openN ? (r ? usd(r.open_usd, true) : `${openN} open`) : "—"}</td>
                   </>
