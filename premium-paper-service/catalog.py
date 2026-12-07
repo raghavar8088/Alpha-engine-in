@@ -1070,6 +1070,9 @@ YC6G_STRATEGIES = (
     ('G96-04', 'NR7 breakout (cash stocks, intraday): the session after the day with the narrowest range of 7, a stop-buy at its high and a stop-sell at its low (one cancels the other), stop at the other end, 2R; out at 15:10', 'Tradetron', ('NSE5',)),
     ('G86-02', 'RSI (14) 50 line (daily, long): buy the next open after RSI crosses above 50, sell the next open after a close with RSI back below 50; a 10% protective stop (it also closes the trade if reached); no target', 'Motilal Oswal', ('NSED',)),
     ('G90-04', 'Father-son RSI swing (daily, long): weekly RSI (14) above 60 (no monthly condition), a daily candle closing with RSI 38-42; stop-buy at its high for the next session, stop at its low, out the next open after a daily close with RSI at 60 or above', 'Samco (Vishal Malkan)', ('NSED',)),
+    ('G80-05', 'Supertrend (10, 3) with the 50 EMA (daily, long): buy the next open after the first close above the 50 EMA with the Supertrend on buy; out the next open after a daily close below the Supertrend line; a protective stop 2% under the line (it sizes the trade and also closes it if reached); no target', 'Upstox (Anish Singh Thakur)', ('NSED',)),
+    ('G80-06', 'Supertrend (10, 3) with the 200 EMA on 15-minute Bank Nifty candles: the first close above (below) the 200 EMA with the Supertrend on buy (sell) enters at the next open, stop at the Supertrend line, 1:2; candles ending by 14:45, out at 15:10', 'Upstox (Anish Singh Thakur)', ('BANKNIFTY',)),
+    ('G90-07', 'Bank Nifty hourly RSI (Vivek Gadodia): on a complete hourly candle RSI (5) above 70 with RSI (14) above 50 buys the next open; out the next open after an hourly close with RSI (5) under 55; long only, held overnight; a protective stop 2% under the fill (it sizes the trade and also closes it if reached)', 'Samco (Vivek Gadodia)', ('BANKNIFTY',)),
 )
 YC6G_IDS = frozenset(_r[0] for _r in YC6G_STRATEGIES)
 for _sid, _name, _ch, _mkts in YC6G_STRATEGIES:

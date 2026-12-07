@@ -30,7 +30,7 @@ VIDEOS = [  # (video, channel key, role, outcome, note) - outcome: coded | not c
     ("rQi4_MgQmKU", "tradingindia", "pointer", "not coded", "J81-01 blocked (delivery data; no trade plan)"),
     ("0lnqFj3dJVk", "tradingindia", "extra", "not coded", "J81-03 incomplete (Whisper transcript, 6 Dec, large-v3-turbo: 10-minute EMA 9 / 55 cross readable, the stop's place is not)"),
     ("iv3MNChPYvw", "tradingindia", "extra", "not coded", "J81-02 concept"),
-    ("Verfdhf3phU", "tradingindia", "extra", "no transcript", "no captions; not among the six Whisper runs"),
+    ("Verfdhf3phU", "tradingindia", "extra", "not coded", "J81-04 incomplete (Whisper transcript (large-v3-turbo), 7 Dec: the selection and the 15-minute close entry can be read; the stop is only pointed at on the chart and the target is left open)"),
     # 82 Intraday Screener: nothing relevant (see CHANNEL_NOTES)
     # 83 Equity2Commodity
     ("srBq9ig4ZWU", "equity2commodity", "pointer", "not coded", "J83-01 incomplete (paid levels platform; no stop or target)"),
@@ -107,7 +107,7 @@ VIDEOS = [  # (video, channel key, role, outcome, note) - outcome: coded | not c
     # 99 Share Market Marathi
     ("xyKP07Hapl0", "sharemarketmarathi", "pointer", "not coded", "J99-01 blocked (option open interest)"),
     # 100 Stock Market Telugu Tips
-    ("ckYdsybF-xA", "stockmarkettelugu", "pointer", "unreadable", "17-word English auto-caption of Telugu speech"),
+    ("ckYdsybF-xA", "stockmarkettelugu", "pointer", "unreadable", "17-word English auto-caption of Telugu speech; the Whisper transcript (large-v3-turbo), 7 Dec (Telugu, 199 words) is repetition loops throughout"),
     ("G-FiPZ1upas", "stockmarkettelugu", "extra", "not coded", "J100-01 concept (sector watchlist)"),
     ("l0NzUgD8xKY", "stockmarkettelugu", "extra", "coded", "J100-02"),
     ("rsijfa4olb4", "stockmarkettelugu", "extra", "coded", "J100-03, J100-04; J100-05 not coded (concept)"),
@@ -141,6 +141,11 @@ NOT_CODED = {  # sid: (status, reason, duplicate_of or None) - every method of a
                "minimum target of 7-8 rupees on a 1,330 stock and the stop raised above the entry, but never says where the stop "
                "goes: only 'where a touch sends the market on down' and 'below this' pointed at on the chart (16-26 rupees in "
                "the example); the big-candle filter is not quantified", None),
+    "J81-04": ("incomplete", "the Whisper transcript (large-v3-turbo, 7 Dec; 4274 words) reads the selection (NIFTY 50 gainers / losers "
+               "under Rs 500 whose traded quantity is the month's highest, checked after 7 PM) and the entry (after the first 15 "
+               "minutes, a 15-minute close beyond the first 15-minute candle's high / low in the list's direction, entered 25-50 "
+               "paise beyond); the stop is only pointed at on the chart ('SL right below this', 26:08; 'stop loss here at 32', "
+               "29:19) and the target is left to the trader (1-1.5%; his own candle-based target has garbled numbers)", None),
     "J83-01": ("incomplete", "the entry levels come from a separate paid platform; no stop or target", None),
     "J83-02": ("incomplete", "captions badly garbled: the entry trigger, stop and target cannot be read", None),
     "J83-03": ("concept", "a trend idea: no defined entry, stop or target", None),
@@ -214,7 +219,8 @@ READ_NOTES = {  # video: why it could not be read
     "T3UNt5JnLmk": "the only caption track is a 45-word English auto-caption of Malayalam speech",
     "PBaOts39-68": "the only caption track is a Hindi auto-caption of Tamil speech",
     "BCIrfHvpKpQ": "the only caption track is a Hindi auto-caption of Tamil speech",
-    "ckYdsybF-xA": "the only caption track is a 17-word English auto-caption of Telugu speech",
+    "ckYdsybF-xA": "the only caption track is a 17-word English auto-caption of Telugu speech; the Whisper transcript of 7 Dec "
+                   "(large-v3-turbo, Telugu, 199 words) is repetition loops from start to end: only the word 'stock' can be read",
     "Ql894aa5HoI": "no captions; read on 6 Dec from a Whisper (large-v3-turbo, 1405 words) transcript that replaced the looping "
                    "small-model one in the same folder: readable apart from some garbled prices and the closing loop; the method "
                    "states no stop (J95-03 incomplete)",
@@ -224,7 +230,8 @@ READ_NOTES = {  # video: why it could not be read
     "aNMzA8H7ehA": "no captions; read on 6 Dec from a Whisper (large-v3-turbo, 5614 words) transcript, readable apart from loops at "
                    "00:30, 19:50, 27:50 and 41:03 and windows cut at about 200 characters (the gap-up number, 12:28): J78-03 "
                    "coded, its after-1 PM level read as the morning's high / low (the independent review, 6 Dec)",
-    "Verfdhf3phU": "no captions; not transcribed (the six Whisper runs went to the pointers and the most promising extras)",
+    "Verfdhf3phU": "no captions; read on 7 Dec from a Whisper (large-v3-turbo, 4274 words) transcript, readable apart from loops at "
+                   "08:57, 13:58, 21:06 and 26:38; the stop and his own target are pointed at on the chart (J81-04 incomplete)",
 }
 
 CHANNEL_NOTES = {  # channel key: what happened (pointer covered by study X / channel identity / nothing relevant ...)
@@ -246,8 +253,9 @@ CHANNEL_NOTES = {  # channel key: what happened (pointer covered by study X / ch
                           "NIFTY 50 selection and market-direction rule can be read, the signal, stop and target cannot (J80-01 "
                           "incomplete); the three extras stay unreadable",
     "tradingindia": "pointer blocked (delivery data); the EMA 9 / 55 video (no captions) re-transcribed on 6 Dec with Whisper "
-                    "large-v3-turbo: entry and timeframe readable, the stop's place is not (J81-03 incomplete); one more "
-                    "without captions not transcribed; one concept",
+                    "large-v3-turbo: entry and timeframe readable, the stop's place is not (J81-03 incomplete); the stock "
+                    "selection + strategy video (no captions) transcribed on 7 Dec with large-v3-turbo: selection and entry "
+                    "readable, the stop only pointed at on the chart (J81-04 incomplete); one concept",
     "intradayscreener": "nothing relevant: the channel has one upload (a broker-connection tutorial, D5A-nfjZ6aA); no pick",
     "equity2commodity": "pointer srBq9ig4ZWU found by a search of the owner's description (the channel id had no catalogue "
                         "match at first); r9rpXQSo-0E, tkF3HhDCJUg, 2WBqxz_AVAY, m_VULGtgca4 already covered "
@@ -285,6 +293,7 @@ CHANNEL_NOTES = {  # channel key: what happened (pointer covered by study X / ch
     "sharemarketmarathi": "taken as 'Share Market Marathi' (UCRPoTZFI1W7SXRN_qzhv5vQ: OI + price action, as the owner's "
                           "description); the Bharti channel (UChvmhjqojqEM9AuawMWWgVg) rejected; no catalogue, only the pointer "
                           "known; blocked (option OI)",
-    "stockmarkettelugu": "taken as UCBCWqMSFoEZH66obszZwYFQ; the pointer is an unreadable Telugu auto-caption; three extras read, "
+    "stockmarkettelugu": "taken as UCBCWqMSFoEZH66obszZwYFQ; the pointer is an unreadable Telugu auto-caption (its Whisper "
+                         "large-v3-turbo transcript of 7 Dec is repetition loops throughout); three extras read, "
                          "two methods coded from one of them (J100-03, J100-04) and one from another (J100-02)",
 }

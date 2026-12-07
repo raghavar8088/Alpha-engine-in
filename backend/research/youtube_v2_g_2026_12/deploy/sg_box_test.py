@@ -107,6 +107,14 @@ def main() -> int:
         print(f"batch 3: {len(c3)} books run in {t3:.0f}s, trades {sum(c3.values())}, errors {len(e3)}")
         for k, v in e3.items():
             print("  ERROR batch 3", k, v)
+        keep_file = os.environ.get("KEEP3", "")
+        if keep_file and os.path.exists(keep_file):          # a top-up: the books already deployed must not change
+            keep = {x.strip() for x in open(keep_file, encoding="ascii") if x.strip()}
+            print("COUNTS3 " + json.dumps({k: v for k, v in c3.items() if k.split("|")[0] in keep}, sort_keys=True))
+            missing = sorted(keep - b3)
+            if missing:
+                print("  ERROR batch 3: deployed accounts missing:", " ".join(missing))
+                bad = True
         none = sorted(k for k, v in c3.items() if v == 0)
         print(f"batch 3 books with no trade on the desk's data ({len(none)}): {' '.join(none)}")
         bad = bad or bool(e3)

@@ -1,0 +1,32 @@
+video: mKfl8A1VOEM
+topic: india_swing
+module: premium-strategies
+summary: Zerodha Varsity (Prateek Singh, English, 2021, 16 minutes; read from a Whisper transcript, large-v3-turbo, 7 Dec) on single candlestick patterns on daily charts. The marubozu (open at the low and close at the high, or the bearish mirror; a small shadow is fine) strengthens the trend it appears in or warns of a reversal against it. The paper umbrella (a small body and a lower wick at least twice the body) is a hammer after a downtrend and a hanging man after an uptrend; the shooting star is the hammer inverted after an uptrend. The trader's reading: buy as the hammer's high is crossed, the hammer fails below its low; a hanging man's low crossed may start a reversal, its high crossed means it failed; sell below a shooting star's low, it fails above its high. Examples: Bajaj Finserv, Bank Nifty, Piramal Enterprises. No target or exit is given for any pattern and the prior trend is judged by eye: G78-05 concept, G78-06 / G78-07 / G78-08 incomplete (as the next lesson's G78-01..03).
+instruments: NSE stocks; Bank Nifty
+timeframes: 1d
+style: swing
+= G78-05 | Marubozu: open at the low, close at the high (bearish mirror), a continuation in its trend or a reversal against it
+R setup E 00:55 | The textbook marubozu: open equal to the low and close equal to the high. | "the textbook definition of marabuzo is that the open is equal to the low"
+R setup E 02:12 | In an uptrend a bullish marubozu means the trend has grown stronger. | "In an uptrend, if a bullish marabuzo appears, it means that the trend has gone stronger towards the upside"
+R setup E 02:29 | In a downtrend a bullish marubozu may mean a reversal. | "In a downtrend, if you get a bullish marabuzo, it may mean that the trend is reversing"
+T concept | a reading of the candle's meaning in either context (continuation or reversal); no entry trigger, stop or exit is given for it
+= G78-06 | Hammer after a downtrend: buy as its high is crossed, the pattern fails below its low (daily)
+R setup E 05:31 | The paper umbrella: a lower wick at least twice the real body. | "a long lower wick, which should be about 2x or more of the real body itself"
+R setup E 05:51 | After a downtrend it is a hammer. | "So when you see this formation in a downtrend, it's called a hammer"
+R entry E 10:26 | Buy above the hammer as its high is crossed. | "You would obviously make a buying decision above the hammer that as the hammer high crosses"
+R stop E 10:47 | The hammer fails once price crosses its low. | "as soon as price crosses the low of the hammer, we can say that the hammer itself has failed"
+R filter E 09:14 | The psychology matters more than the exact shape or ratio. | "the psychology of the market participants is more important than the names or how it looks"
+T incomplete | no target or exit is given; the prior downtrend is judged by eye and he plays down the 2x ratio (09:14)
+= G78-07 | Hanging man after an uptrend: its low crossed may start a reversal, its high crossed means it failed (daily, short)
+R setup E 05:55 | After an uptrend the same shape is a hanging man. | "And when you see this formation in an uptrend, it's called a hanging man"
+R entry E 11:27 | Its low crossed in an uptrend: a reversal may be in order. | "if the market crosses the low of the Hanging Man in an uptrend, we know that a trend reversal may be in order"
+R stop E 11:35 | Its high crossed: the hanging man has failed. | "if the market crosses the high of the Hanging Man, we know that that's an area where the Hanging Man has failed"
+T incomplete | no target or exit is given and the uptrend is judged by eye; a daily short would also need overnight shorts (the NSE daily pool is long only)
+= G78-08 | Shooting star after an uptrend: sell below its low, it fails above its high (daily, short)
+R setup E 12:00 | The shooting star is the hammer inverted, | "the hammer inverted is what the shooting star is"
+R setup E 12:38 | ideally with no lower wick | "Ideally, there should be no lower wick"
+R setup E 12:44 | and a long upper wick, the longer the better. | "And you have a long upper wick. The longer, the better"
+R entry E 14:58 | Below its low a downtrend may be in effect: | "if markets go below the low of that candle, you know that a downtrend may be in effect"
+R entry E 15:07 | sell there. | "So you could make a selling decision somewhere there"
+R stop E 15:11 | Above its high the shooting star has failed. | "cross the high of the shooting star here, at that point, you'll say that the shooting star has failed"
+T incomplete | no target or exit is given and the uptrend is judged by eye; a daily short would also need overnight shorts (the NSE daily pool is long only)

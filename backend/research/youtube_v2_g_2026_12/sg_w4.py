@@ -1274,6 +1274,99 @@ def g90_03_x(m, B, p, cache):
 g90_04_x = g90_03_x
 
 
+# ═══ G80-05 Upstox (Anish Singh Thakur): Supertrend (10, 3) with the 50 EMA on daily bars (long) - in when both agree, out
+# on a daily close below the Supertrend line (a 2% protective stop under the line for the desk's sizing) ═══════════════
+
+def _g80_05_lines(m, B, cache):
+    b = B[1]
+    line, dirn = ctx(m, B, 1, cache).supertrend(10, 3.0)
+    return b, np.asarray(line, float), np.asarray(dirn, int), ema(np.asarray(b.c, float), 50)
+
+
+def g80_05(m, B, p, cache):
+    """08:35-08:43: buy only when the daily close is above the 50 EMA and the Supertrend (10, 3) is on buy - the first close
+    with both after a close without both - at the next open (14:12-14:27: a closing indicator, no entry before the close);
+    a protective stop 2% under that day's Supertrend line (the video's stop is the line on a closing basis, 10:59)."""
+    b, line, dirn, e50 = _g80_05_lines(m, B, cache)
+    c = np.asarray(b.c, float)
+    n = len(c)
+    liq = np.asarray(getattr(m, "liquid", np.ones(n, bool)), bool)
+    both = np.isfinite(line) & np.isfinite(e50) & (dirn == 1) & (c > e50)
+    return sorted_out([sig(b, j, 1, float(line[j]) * 0.98, "G8005_SUPERTREND_EMA50_DAILY_LONG")
+                       for j in range(60, n) if both[j] and not both[j - 1] and liq[j] and line[j] < c[j]])
+
+
+def g80_05_x(m, B, p, cache):
+    """09:34-09:50, 10:59: held while the Supertrend stays green; out at the next open after a daily close below its line."""
+    b, line, dirn, _ = _g80_05_lines(m, B, cache)
+    return XExits(target_r=None, xbars=b, xlong=dirn == -1, xshort=np.zeros(len(b.c), bool))
+
+
+# ═══ G80-06 Upstox (Anish Singh Thakur): Supertrend (10, 3) with the 200 EMA on 15-minute Bank Nifty candles (intraday,
+# both sides) - in when both agree, the stop at the Supertrend line, 1:2 ═════════════════════════════════════════════════
+
+def _g80_06_lines(m, B, cache):
+    b = B[15]
+    line, dirn = ctx(m, B, 15, cache).supertrend(10, 3.0)
+    return b, np.asarray(line, float), np.asarray(dirn, int), ema(np.asarray(b.c, float), 200)
+
+
+def g80_06(m, B, p, cache):
+    """11:44-13:45 (his chart: Bank Nifty, 16:04): long when a 15-minute close is above the 200 EMA with the Supertrend
+    (10, 3) on buy, short when it is below with the Supertrend on sell - the first complete candle with both after one
+    without - at the next open; the stop at the Supertrend line (04:28); target 1:2 (12:30); candles ending by 14:45."""
+    b, line, dirn, e200 = _g80_06_lines(m, B, cache)
+    c = np.asarray(b.c, float)
+    ok = np.isfinite(line) & np.isfinite(e200)
+    up = ok & (dirn == 1) & (c > e200)
+    dn = ok & (dirn == -1) & (c < e200)
+    out = []
+    for d in range(m.n_days):
+        js = L.days(b, d)
+        if not _starts_open(b, js):
+            continue
+        for j in js:
+            t0 = int(b.ist0[j])
+            if t0 + 15 > L.LAST_ENTRY:
+                break
+            if j < 200 or int(m.ist[int(b.i1[j])]) != t0 + 14:   # the 200 EMA's warm-up; a complete candle (one-minute rows)
+                continue
+            if up[j] and not up[j - 1] and line[j] < c[j]:
+                out.append(sig(b, j, 1, float(line[j]), "G8006_SUPERTREND_EMA200_15M_LONG"))
+            elif dn[j] and not dn[j - 1] and line[j] > c[j]:
+                out.append(sig(b, j, -1, float(line[j]), "G8006_SUPERTREND_EMA200_15M_SHORT"))
+    return sorted_out(out)
+
+
+# ═══ G90-07 Samco (Vivek Gadodia): Bank Nifty hourly RSI (5) above 70 with RSI (14) above 50, out when RSI (5) falls
+# under 55; long only, positional (held overnight); no price stop in the video (a 2% protective stop for sizing) ═══════
+
+def _g90_07_hours(m, cache):
+    """Bank Nifty's hourly candles on the NSE grid (09:15, 10:15 ... 15:15) and a flag for each complete one (its last
+    one-minute row is the hour's last, or 15:29 for the 15:15 part-hour)."""
+    b = L.sbars(m, 60, cache)
+    t0 = np.asarray(b.ist0, np.int64)
+    last = np.asarray(m.ist, np.int64)[np.asarray(b.i1, np.int64)]
+    return b, last == np.minimum(t0 + 60, T(15, 30)) - 1
+
+
+def g90_07(m, B, p, cache):
+    """03:40-03:51, 09:05-09:14, 12:47-12:59: on a complete hourly candle, RSI (5) above 70 with RSI (14) above 50 buys
+    at the next open (entries and exits only once the hourly candle closes, chapter 10:29); long only (08:12)."""
+    b, done = _g90_07_hours(m, cache)
+    c = np.asarray(b.c, float)
+    r5, r14 = rsi(c, 5), rsi(c, 14)
+    return sorted_out([sig(b, j, 1, float(c[j]) * 0.98, "G9007_RSI5_70_RSI14_50_HOURLY_LONG", info={"stop_frac": 0.02})
+                       for j in range(28, len(c)) if done[j] and r5[j] > 70.0 and r14[j] > 50.0])
+
+
+def g90_07_x(m, B, p, cache):
+    """03:51, 18:14: out at the next open after a complete hourly candle closing with RSI (5) below 55; no target."""
+    b, done = _g90_07_hours(m, cache)
+    r5 = rsi(np.asarray(b.c, float), 5)
+    return XExits(target_r=None, xbars=b, xlong=done & (r5 < 55.0), xshort=np.zeros(len(b.c), bool))
+
+
 RECORDS = [
     dict(sid="G76-01", name="EMA 200 / EMA 20 trend pullback on 5 minutes: after a close at or below the 20 EMA, a green candle back above it with EMA 20 over a rising EMA 200 (mirror short under a falling one), stop 2 ATR (14), 1:2, entries 09:20-14:00",
          fn=g76_01, ex=g76_01_x, markets=("NSE5",), tfs=(5,), limits=_MANY(2), chan="Dhan", video="FqKZ1-I2__4",
@@ -1365,6 +1458,16 @@ RECORDS = [
     dict(sid="G90-04", name="Father-son RSI swing (daily, long): weekly RSI (14) above 60 (no monthly condition), a daily candle closing with RSI 38-42; stop-buy at its high for the next session, stop at its low, out the next open after a daily close with RSI at 60 or above",
          fn=g90_04, ex=g90_04_x, markets=("NSED",), tfs=(1,), limits=_ONE, chan="Samco (Vishal Malkan)", video="bHiJHmt1Gek",
          module="premium-strategies"),
+    # added 7 Dec, after list G's release (22:12): each needs its own deploy and start
+    dict(sid="G80-05", name="Supertrend (10, 3) with the 50 EMA (daily, long): buy the next open after the first close above the 50 EMA with the Supertrend on buy; out the next open after a daily close below the Supertrend line; a protective stop 2% under the line (it sizes the trade and also closes it if reached); no target",
+         fn=g80_05, ex=g80_05_x, markets=("NSED",), tfs=(1,), limits=_ONE, chan="Upstox (Anish Singh Thakur)",
+         video="UEa7HmzMXC4", module="premium-strategies"),
+    dict(sid="G80-06", name="Supertrend (10, 3) with the 200 EMA on 15-minute Bank Nifty candles: the first close above (below) the 200 EMA with the Supertrend on buy (sell) enters at the next open, stop at the Supertrend line, 1:2; candles ending by 14:45, out at 15:10",
+         fn=g80_06, ex=_2r_x, markets=("BANKNIFTY",), tfs=(15,), limits=_MANY(2), chan="Upstox (Anish Singh Thakur)",
+         video="UEa7HmzMXC4", module="index-intraday"),
+    dict(sid="G90-07", name="Bank Nifty hourly RSI (Vivek Gadodia): on a complete hourly candle RSI (5) above 70 with RSI (14) above 50 buys the next open; out the next open after an hourly close with RSI (5) under 55; long only, held overnight; a protective stop 2% under the fill (it sizes the trade and also closes it if reached)",
+         fn=g90_07, ex=g90_07_x, markets=("BANKNIFTY",), tfs=(60,), limits=Limits(99, False, False), chan="Samco (Vivek Gadodia)",
+         video="4KBfuVY8pok", module="index-intraday", overnight=True),
 ]
 
 # INACTIVE (lead, 7 Dec): the paper desk's NSE daily pool holds only ~383 sessions a stock (23 May 2025 on; at least 260),

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T16:08:24Z",
+ "built": "2026-12-07T16:56:05Z",
  "pool": 30,
  "days": 40,
  "results": {
@@ -511,6 +511,49 @@
    "cuts": 3,
    "fill_problems": 0,
    "seconds": 2.7
+  },
+  "G80-05": {
+   "signals": 2180,
+   "trades": 1134,
+   "reasons": {
+    "exit_signal": 1036,
+    "stop": 76,
+    "time": 22
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 9.4
+  },
+  "G80-06": {
+   "signals": 26,
+   "trades": 19,
+   "reasons": {
+    "stop": 3,
+    "time": 16
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 0.1
+  },
+  "G90-07": {
+   "signals": 23,
+   "trades": 10,
+   "reasons": {
+    "exit_signal": 9,
+    "time": 1
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 0.0
   }
  },
  "problems": {}

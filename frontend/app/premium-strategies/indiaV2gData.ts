@@ -9,7 +9,7 @@ export type Iv2gStrategy = Iv2Strategy & { batch: string; missing: string[] };
 export type Iv2gNotCoded = Iv2NotCoded & { missing: string[] };
 export type Iv2gChannel = Omit<Iv2Channel, "videos"> & { videos: (Iv2Video & { role: string })[] };
 
-export const IV2G_META = {"built": "2026-12-07", "paperStart": "2026-12-08T03:45:00Z", "channels": 75, "batch": "G", "list": "channels 26-100 of the owner's first 100-channel Indian list (29 Nov 2026)", "videos": 237, "read": 209, "noTranscript": 25, "unreadable": 34, "noStrategy": 36, "whisper": 13, "coded": 60, "notCoded": 172, "incomplete": 84, "duplicates": 6, "blocked": 51, "concept": 31, "checked": 60, "capital": 1000000, "source": "youtube_v2"};
+export const IV2G_META = {"built": "2026-12-07", "paperStart": "2026-12-08T03:45:00Z", "channels": 75, "batch": "G", "list": "channels 26-100 of the owner's first 100-channel Indian list (29 Nov 2026)", "videos": 237, "read": 210, "noTranscript": 24, "unreadable": 30, "noStrategy": 33, "whisper": 15, "coded": 63, "notCoded": 180, "incomplete": 90, "duplicates": 6, "blocked": 52, "concept": 32, "checked": 63, "capital": 1000000, "source": "youtube_v2"};
 export const IV2G: Iv2gStrategy[] = [
  {
   "id": "G27-01",
@@ -14771,6 +14771,906 @@ export const IV2G: Iv2gStrategy[] = [
    "said while describing the short side ('if you do not get the monthly'), read as applying to both sides",
    "the rest is G90-03's, with its assumptions"
   ]
+ },
+ {
+  "id": "G80-05",
+  "version": "v1",
+  "name": "Supertrend (10, 3) with the 50 EMA (daily, long): buy the first close above the 50 EMA with the Supertrend on buy; out on a daily close below the Supertrend line",
+  "full": "Supertrend (10, 3) with the 50 EMA (daily, long): buy the next open after the first close above the 50 EMA with the Supertrend on buy; out the next open after a daily close below the Supertrend line; a protective stop 2% under the line (it sizes the trade and also closes it if reached); no target",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Upstox (Anish Singh Thakur)",
+  "video": "UEa7HmzMXC4",
+  "title": "Supertrend Indicator Strategy | Formula, How to Use, & How it Works | Learn with Anish Singh Thakur",
+  "uploaded": "2021-08-25",
+  "minutes": 18,
+  "summary": "Upstox (Anish Singh Thakur, Hindi, 2021, 18 minutes; read from a Whisper transcript, large-v3-turbo, 7 Dec, which loops in a few places) on the Supertrend (10, 3): its line follows price, a close through it flips the signal, the line is the stop and is trailed, and it is a closing indicator, so no entry before the candle closes. Alone it gives many false signals, so he adds a moving-average filter. Swing traders (daily chart): buy only when the price is above the 50 EMA and the Supertrend says buy, hold while the line stays green, out on a close below it; sell (short) only below the 50 with a Supertrend sell, the stop above the line. Intraday or 2-3-day traders (15-minute chart, his example Bank Nifty): the 200 moving average instead, buy above it with a Supertrend buy, short below it with a sell, the stop at the line, targets by risk-reward (1:2, 1:2.5, 1:3), a trail or pivots. Coded: G80-05 (daily, NSE stocks, long), G80-06 (15-minute Bank Nifty, both sides, 1:2); the daily short needs overnight shorts (G80-07 blocked). Added on 7 Dec, after list G's release: both need their own deploy.",
+  "timeframes": [
+   "1d",
+   "15m"
+  ],
+  "overnight": true,
+  "market": "NSE stocks (daily pool)",
+  "module": "premium-strategies",
+  "moduleLabel": "NSE daily (swing)",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE daily stock pool (NSED), every liquid stock, long only, held overnight (the short side is G80-07); the desk's sizing applies.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "The Supertrend's settings: 10 and 3.",
+    "quote": "isakee settings hotee hai 10 aur 3",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "02:04"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "3 and 10, the basic setting.",
+    "quote": "3 and 10 is the basic setting for super train indicator",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "03:58"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Price breaking out of the red line gives the buy signal.",
+    "quote": "jaise price ne red line ko breakout kiyaa, dekho neeche buy lekhaa aayaa, ye buy signal hai",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "01:22"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Price above the 50 and the Supertrend on buy: trade only when both hold.",
+    "quote": "Price 50 ke oopar Super trend buy jab donon qualities hongee ham tabhee trade lenge",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "08:35"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The Supertrend is a closing indicator,",
+    "quote": "soopar trend ek klojing indiketar hai",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "14:12"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "so no entry before the candle has closed.",
+    "quote": "jab tak candle close naheen hotee pooree tab tak aap entry naheen kar sakate",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "14:27"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "Buy at the next session's open after the first daily close above the EMA 50 (of the closes) with the Supertrend (10, 3) on buy, when the close before did not have both; liquid days only, from the stock's 60th daily bar.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "The stop: the Supertrend, trailed.",
+    "quote": "stop loss, super trend kaa use karo aur trail karo",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "09:34"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "A close below the line was the sell.",
+    "quote": "isake neeche closing hotee hai to aapako sell karanaa thaa",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "10:59"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Hold the trade while the green line stays with it.",
+    "quote": "kab tak hold karanaa hai jab tak ki ham green line ke saath chal rahe hain, tab tak ham is trade ko hold karenge",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "09:38"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "In his example the market turned red and closed below the 50: exit.",
+    "quote": "market ne red kiyaa yahaan par 50 ke neeche closing hoge exit hai",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "09:50"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Sell at the next open after a daily close below the Supertrend line (it turns red); a protective stop 2% under the signal day's Supertrend line, which sizes the trade and also closes it if reached (the video's stop is the line on a closing basis); no target.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "The Supertrend alone gives too many false signals.",
+    "quote": "akele super trend ko use kiyaa naheen jaa sakataa, kyonki ye bahut zyaadaa fake signals generate karegaa hee",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "07:23"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "On the daily chart a filter: the exponential moving average 50.",
+    "quote": "ham daily time frame pe use karenge filter, moving average exponential, kaun saa vaalaa, 50",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "07:49"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "No buy below the 50, no sell above it.",
+    "quote": "Price 50 ke neeche buy naheen karanaa hai Price 50 ke oopar sell naheen karanaa hai",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "08:43"
+     }
+    ]
+   }
+  ],
+  "vague": [
+   {
+    "term": "stop at the line",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "10:59"
+    },
+    "why": "the line is the stop, but he reads it on closes ('a closing indicator')",
+    "coded": "out at the next open after a close below the line; a protective stop 2% under the line (sizes the trade, closes it if reached)"
+   },
+   {
+    "term": "previous low",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "09:30"
+    },
+    "why": "he offers the previous low as the stop first ('previous low yahaan pe lagaa sakate ho', pointed at on the chart only) and the Supertrend line only as the fallback when that is unclear",
+    "coded": "not coded: the Supertrend line (his fallback), as the previous low is chart-only"
+   },
+   {
+    "term": "exit",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "09:50"
+    },
+    "why": "his example's exit came when the Supertrend turned red and the close fell below the 50 EMA together",
+    "coded": "out on the Supertrend turning red (09:38: held while the line is green)"
+   },
+   {
+    "term": "200 moving average",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "11:54"
+    },
+    "why": "the average's type is not said for the 15-minute chart",
+    "coded": "EMA 200 (his daily 50 is exponential, 07:49)"
+   },
+   {
+    "term": "target",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "12:30"
+    },
+    "why": "three ratios are offered (1:2, 1:2.5, 1:3), plus a trail or pivots; the caption track at 12:48-13:00, lost in the Whisper transcript, adds a simple intraday target of about 1% (Rs 10 on a Rs 1,000 share) or 0.8% taken early ('पॉइंट 8 पर सेंट टो लेकर निकल जाओ', garbled)",
+    "coded": "1:2"
+   },
+   {
+    "term": "just above the arrow",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "04:28"
+    },
+    "why": "the stop goes 'just above' the Supertrend's arrow, with no size given",
+    "coded": "at the Supertrend line itself, no buffer"
+   }
+  ],
+  "claims": [
+   {
+    "value": "about 32% in one trade held 95 days (67 bars) (his daily example, not verified)",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "10:02"
+    }
+   },
+   {
+    "value": "two trades of the filtered strategy gave 32% and 37% with a 5% stop (his chart, about 5-6 months, not verified)",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "11:32"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
+  "paperStart": "2026-12-08T03:45:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 2180,
+   "trades": 1134
+  },
+  "batch": "G",
+  "missing": [
+   "the stop is the Supertrend line on a closing basis (an exit at the next open), with a protective stop 2% under the line (it sizes the trade and also closes it if reached)",
+   "the 60-bar warm-up is ours",
+   "his daily example's exit also closed below the 50 EMA, but the stated rule is to hold while the line is green",
+   "his first stop, the previous low, is shown only on the chart and not coded"
+  ]
+ },
+ {
+  "id": "G80-06",
+  "version": "v1",
+  "name": "Supertrend (10, 3) with the 200 EMA on 15-minute Bank Nifty: the first close above (below) the 200 EMA with the Supertrend on buy (sell), stop at the Supertrend line, 1:2",
+  "full": "Supertrend (10, 3) with the 200 EMA on 15-minute Bank Nifty candles: the first close above (below) the 200 EMA with the Supertrend on buy (sell) enters at the next open, stop at the Supertrend line, 1:2; candles ending by 14:45, out at 15:10",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Upstox (Anish Singh Thakur)",
+  "video": "UEa7HmzMXC4",
+  "title": "Supertrend Indicator Strategy | Formula, How to Use, & How it Works | Learn with Anish Singh Thakur",
+  "uploaded": "2021-08-25",
+  "minutes": 18,
+  "summary": "Upstox (Anish Singh Thakur, Hindi, 2021, 18 minutes; read from a Whisper transcript, large-v3-turbo, 7 Dec, which loops in a few places) on the Supertrend (10, 3): its line follows price, a close through it flips the signal, the line is the stop and is trailed, and it is a closing indicator, so no entry before the candle closes. Alone it gives many false signals, so he adds a moving-average filter. Swing traders (daily chart): buy only when the price is above the 50 EMA and the Supertrend says buy, hold while the line stays green, out on a close below it; sell (short) only below the 50 with a Supertrend sell, the stop above the line. Intraday or 2-3-day traders (15-minute chart, his example Bank Nifty): the 200 moving average instead, buy above it with a Supertrend buy, short below it with a sell, the stop at the line, targets by risk-reward (1:2, 1:2.5, 1:3), a trail or pivots. Coded: G80-05 (daily, NSE stocks, long), G80-06 (15-minute Bank Nifty, both sides, 1:2); the daily short needs overnight shorts (G80-07 blocked). Added on 7 Dec, after list G's release: both need their own deploy.",
+  "timeframes": [
+   "1d",
+   "15m"
+  ],
+  "overnight": false,
+  "market": "Bank Nifty",
+  "module": "index-intraday",
+  "moduleLabel": "Indian Index Intraday",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "His chart is Bank Nifty.",
+    "quote": "this is Nifty Bank, right now that current trend is downtrend",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "16:04"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: Bank Nifty index points (his chart; NIFTY is not shown) on 15-minute candles from 09:15; the 200 moving average read as an EMA 200 of the 15-minute closes (his daily filter is exponential), continuous across sessions; Supertrend (10, 3) on the 15-minute candles.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "Intraday traders shift to the 15-minute chart,",
+    "quote": "aapako maalon men aapako time frame kar lenaa hai shift apanaa 15 minutes kaa",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "11:44"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "Intraday or 2-3-day trading on 15 minutes.",
+    "quote": "agar aapako intraday trading karanee hai yaa short term 2-3 din kee trading karanee to 15 minute kaa time frame use karenge",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "16:49"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Buy intraday because the price is above the 200.",
+    "quote": "intraday buy karanaa hai kyonki 200 ke oopar hai",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "12:24"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "A Supertrend buy above the 200 moving average is a buy.",
+    "quote": "kyaa main 200 moving average ke upar hoon, yes, buy karanaa chaahie",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "13:21"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Below the 200 with the line red, a short is taken.",
+    "quote": "the 200 moving average, the line is red, the trend is downtrend, you can initiate a short trade",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "13:45"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "No entry before the candle has closed.",
+    "quote": "jab tak candle close naheen hotee pooree tab tak aap entry naheen kar sakate",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "14:27"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "The first complete 15-minute candle (from the 200th candle of the data, ending by 14:45) that closes above the EMA 200 with the Supertrend on buy, when the candle before did not have both: buy at the next row's open; the mirror (a close below the EMA 200 with the Supertrend on sell) sells; at most two trades a day, one at a time.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "The stop just beyond the Supertrend line at the arrow.",
+    "quote": "jahaan par yah arrow dikh rahaa hai red vaalaa usake just oopar aapako stop loss ples karanaa hai",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "04:28"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "A",
+    "text": "At the Supertrend line of the signal candle.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "Intraday or 2-3-day trades: a target by risk-reward, 1:2, 1:2.5 or 1:3.",
+    "quote": "taarget banaao jaise risk rivaat reshiyo 1:2, 1:2.5, 1:3",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "12:30"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "A",
+    "text": "2R (his first risk-reward, 1:2); otherwise out at 15:10 (he also allows 2-3-day holds, not coded).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "A trail is possible too.",
+    "quote": "trel bhee kar sakate ho aap lekin intraade kar rahe hain do-teen din kee shot tam treding kar rahe ho",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "12:30"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "with the 200 moving average instead of the 50.",
+    "quote": "yahaan pe 200 moving average lagaaenge",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "11:54"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "On 15 minutes the 200 moving average is the filter.",
+    "quote": "15 minutes pe 200 moving average hamako use karanaa hai, ye banegaa hamaaraa filter",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "13:11"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "A sell signal above the 200 is not taken.",
+    "quote": "sell kar denaa chaahie kyaa, naheen, kyon, kyonki ham 200 moving average ke upar trade kar rahe hain",
+    "times": [
+     {
+      "v": "UEa7HmzMXC4",
+      "t": "13:32"
+     }
+    ]
+   }
+  ],
+  "vague": [
+   {
+    "term": "stop at the line",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "10:59"
+    },
+    "why": "the line is the stop, but he reads it on closes ('a closing indicator')",
+    "coded": "out at the next open after a close below the line; a protective stop 2% under the line (sizes the trade, closes it if reached)"
+   },
+   {
+    "term": "previous low",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "09:30"
+    },
+    "why": "he offers the previous low as the stop first ('previous low yahaan pe lagaa sakate ho', pointed at on the chart only) and the Supertrend line only as the fallback when that is unclear",
+    "coded": "not coded: the Supertrend line (his fallback), as the previous low is chart-only"
+   },
+   {
+    "term": "exit",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "09:50"
+    },
+    "why": "his example's exit came when the Supertrend turned red and the close fell below the 50 EMA together",
+    "coded": "out on the Supertrend turning red (09:38: held while the line is green)"
+   },
+   {
+    "term": "200 moving average",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "11:54"
+    },
+    "why": "the average's type is not said for the 15-minute chart",
+    "coded": "EMA 200 (his daily 50 is exponential, 07:49)"
+   },
+   {
+    "term": "target",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "12:30"
+    },
+    "why": "three ratios are offered (1:2, 1:2.5, 1:3), plus a trail or pivots; the caption track at 12:48-13:00, lost in the Whisper transcript, adds a simple intraday target of about 1% (Rs 10 on a Rs 1,000 share) or 0.8% taken early ('पॉइंट 8 पर सेंट टो लेकर निकल जाओ', garbled)",
+    "coded": "1:2"
+   },
+   {
+    "term": "just above the arrow",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "04:28"
+    },
+    "why": "the stop goes 'just above' the Supertrend's arrow, with no size given",
+    "coded": "at the Supertrend line itself, no buffer"
+   }
+  ],
+  "claims": [
+   {
+    "value": "about 32% in one trade held 95 days (67 bars) (his daily example, not verified)",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "10:02"
+    }
+   },
+   {
+    "value": "two trades of the filtered strategy gave 32% and 37% with a 5% stop (his chart, about 5-6 months, not verified)",
+    "at": {
+     "v": "UEa7HmzMXC4",
+     "t": "11:32"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
+  "paperStart": "2026-12-08T03:45:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 26,
+   "trades": 19
+  },
+  "batch": "G",
+  "missing": [
+   "the moving average's type for 15 minutes (EMA, as his daily one), 1:2 of his 1:2 / 1:2.5 / 1:3, two trades a day, the 14:45 last entry and the 15:10 exit are ours",
+   "the simple intraday target of the caption track at 12:48-13:00 (about 1%, or 0.8% taken early",
+   "lost in the Whisper transcript's passage) is recorded, not coded: 1:2 stays",
+   "his alternatives (a trail, pivots, 2-3-day holds) are not coded (the hold and the trail are G80-08 / G80-09)",
+   "Bank Nifty only (his chart)",
+   "close to DTR-02 on the desk (gold: Supertrend (10, 3) and the 200 EMA on 15 minutes, out on the Supertrend's turn)"
+  ]
+ },
+ {
+  "id": "G90-07",
+  "version": "v1",
+  "name": "Bank Nifty hourly RSI: RSI (5) above 70 with RSI (14) above 50 buys, out when RSI (5) falls under 55; long only, held overnight",
+  "full": "Bank Nifty hourly RSI (Vivek Gadodia): on a complete hourly candle RSI (5) above 70 with RSI (14) above 50 buys the next open; out the next open after an hourly close with RSI (5) under 55; long only, held overnight; a protective stop 2% under the fill (it sizes the trade and also closes it if reached)",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Samco (Vivek Gadodia)",
+  "video": "4KBfuVY8pok",
+  "title": "BankNifty Intraday Trading Strategy - How to Trade Intraday?",
+  "uploaded": "2021-05-08",
+  "minutes": 31,
+  "summary": "Samco's show with Vivek Gadodia (Hindi, 2021, 31 minutes; read from a Whisper transcript, large-v3-turbo, 7 Dec, which loops or garbles a few passages) building a Bank Nifty system in TradingView's Pine Script on hourly candles: RSI (14) lags, so a fast RSI (5) gives the entry and RSI (14) above its 50 line is the filter; long only (long or no position); buy when RSI (5) is above 70 with RSI (14) above 50, exit when RSI (5) falls below 55; entries and exits only once the hourly candle closes (a chapter title); one lot of 25. His backtest: 203 trades, a drawdown of about Rs 41,400 on Rs 5 lakh, out of the long before the 2020 crash. No price stop is given (the RSI exit is the only one) and the script closes trades only on that exit (a chapter calls it positional). Coded on Bank Nifty points, held overnight, with a protective stop 2% under the fill (it sizes the trade and also closes it if reached): G90-07. Added on 7 Dec, after list G's release: it needs its own deploy.",
+  "timeframes": [
+   "60m"
+  ],
+  "overnight": true,
+  "market": "Bank Nifty",
+  "module": "index-intraday",
+  "moduleLabel": "Indian Index Intraday",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Bank Nifty, traded on the hourly chart.",
+    "quote": "baink niphtee aavalee par hamen tred karanaa hai",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "01:20"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Long only: long or no position.",
+    "quote": "to hamen doosarph long onalee kaa isamen do phojishan rahee",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "08:12"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: Bank Nifty index points (his contract is Bank Nifty, one lot of 25), hourly candles on the NSE grid (09:15, 10:15 ... 14:15 and the 15:15 part-hour), long only, held overnight: his script closes a trade only on its RSI exit (a chapter at 10:52: 'Coding a positional BankNifty trading strategy'); the desk's sizing applies (not one lot).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "70 for the entry and 55 for the exit,",
+    "quote": "70 ham use karenge entry ke lie aur 55 exit ke lie use karenge",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "03:40"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "RSI (14) lags: by its signal the move may be over, hence the fast RSI.",
+    "quote": "14 pirir men kaee vaar ham dekhenge ki jab tak vah siganal aaye",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "04:51"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "The five-period hourly RSI.",
+    "quote": "yah phaaib peeriyad huaa jo hamane baat ki hamaaraa phaaiv aavaree aare saaib",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "12:17"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "A",
+    "text": "RSI (5) and RSI (14) of the hourly closes, Wilder's smoothing, continuous across sessions.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "above 70 buy, below 55 exit.",
+    "quote": "matalab 70 ke upar gayaa to buy karanaa hai aur 55 ke neeche gayaa to exit karanaa hai",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "03:51"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "and only when RSI (5) goes above 70 is the long taken.",
+    "quote": "paaib 70 ke upar jaataa hai to buls kaaphee bhaaree hai to hee ham long lenge",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "09:14"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The code: RSI (5) above 70",
+    "quote": "agar aaresaaiv vaalyoo jo apanee 5 rasaaig hai vah 70 ke upar hai",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "12:47"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "and RSI (14) above 50, both together.",
+    "quote": "end saath men aaresaaiv vaalyoo slo jo apanee 14 rasaaig phiphtee ke upar hai",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "12:59"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "On a complete hourly candle closing with RSI (5) above 70 and RSI (14) above 50, buy at the next row's open (entries and exits only once the hourly candle closes, the chapter at 10:29; a TradingView strategy fills at the next bar's open); whenever flat, every such candle enters; from the 28th hourly candle of the data.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Out once the 5-period RSI goes below 55.",
+    "quote": "5-period RSI 55 ke neeche jab gayaa tabhee tabhee aaut",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "18:14"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Out at the next row's open after a complete hourly candle closing with RSI (5) below 55; a protective stop 2% under the fill, which sizes the trade and also closes it if reached (the video has no price stop); no target, no time exit.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "sizing",
+    "label": "Position sizing and risk",
+    "tag": "E",
+    "text": "The quantity: 25 (one lot).",
+    "quote": "hamen kvaantitee kitanee karanee hai 25",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "16:58"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "RSI (14)'s 50 line is the filter.",
+    "quote": "jo aare saaib phorteen par ham 50 laain ko lete hain",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "07:14"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "The rule: RSI (14) above 50,",
+    "quote": "rools apliyar rasaaib phorteen phiphtee ke upar honaa chaahie",
+    "times": [
+     {
+      "v": "4KBfuVY8pok",
+      "t": "09:05"
+     }
+    ]
+   }
+  ],
+  "vague": [
+   {
+    "term": "no stop",
+    "at": {
+     "v": "4KBfuVY8pok",
+     "t": "18:14"
+    },
+    "why": "the trade is left only when RSI (5) falls under 55",
+    "coded": "a protective stop 2% under the fill (sizes the trade, closes it if reached)"
+   },
+   {
+    "term": "positional",
+    "at": {
+     "v": "4KBfuVY8pok",
+     "t": "01:29"
+    },
+    "why": "the title says intraday and the Whisper transcript garbles 01:20 ('intraade ... pojishtam'), but the caption track at 01:29-01:37 says the short-term position can run 'ek do teen chaar din tak' (one to four days); a chapter says positional and his script closes trades only on RSI (5) under 55",
+    "coded": "held overnight until that exit"
+   }
+  ],
+  "claims": [
+   {
+    "value": "203 trades, about 44% profitable, the capital doubled (his TradingView backtest of about two-three years, costs not counted, not verified)",
+    "at": {
+     "v": "4KBfuVY8pok",
+     "t": "19:27"
+    }
+   },
+   {
+    "value": "a maximum drawdown of about Rs 41,400 on Rs 5 lakh, out of the long before the 2020 crash (his backtest, not verified)",
+    "at": {
+     "v": "4KBfuVY8pok",
+     "t": "21:57"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
+  "paperStart": "2026-12-08T03:45:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 23,
+   "trades": 10
+  },
+  "batch": "G",
+  "missing": [
+   "the video has no price stop (the exit is RSI (5) under 55)",
+   "a protective stop 2% under the fill sizes the trade and also closes it if reached",
+   "the hourly grid and the next-open fills are ours",
+   "the overnight hold rests on the caption track at 01:29-01:37 ('position hai ek do teen chaar din tak chal sakti hai': a short-term position that can run one to four days, garbled in the Whisper transcript) and on his script having no session exit (the title says intraday)",
+   "Bank Nifty index points stand in for his contract"
+  ]
  }
 ];
 export const IV2G_NOT: Iv2gNotCoded[] = [
@@ -17131,6 +18031,138 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   ]
  },
  {
+  "id": "G78-05",
+  "name": "Marubozu: open at the low, close at the high (bearish mirror), a continuation in its trend or a reversal against it",
+  "channel": "Zerodha Varsity",
+  "videos": [
+   {
+    "v": "mKfl8A1VOEM",
+    "title": "7. Single candlestick patterns"
+   }
+  ],
+  "status": "concept",
+  "reason": "the marubozu (open at the low and close at the high, or the bearish mirror; mKfl8A1VOEM, Whisper transcript) read as a stronger trend in its direction or a possible reversal against it: no entry trigger, stop or exit",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a reading of the candle's meaning in either context (continuation or reversal)",
+   "no entry trigger, stop or exit is given for it"
+  ]
+ },
+ {
+  "id": "G78-06",
+  "name": "Hammer after a downtrend: buy as its high is crossed, the pattern fails below its low (daily)",
+  "channel": "Zerodha Varsity",
+  "videos": [
+   {
+    "v": "mKfl8A1VOEM",
+    "title": "7. Single candlestick patterns"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the hammer after a downtrend (a small body, a lower wick at least twice it), bought as its high is crossed, failing below its low (mKfl8A1VOEM): no target or exit is given; the downtrend is judged by eye and he plays down the exact ratio",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no target or exit is given",
+   "the prior downtrend is judged by eye and he plays down the 2x ratio (09:14)"
+  ]
+ },
+ {
+  "id": "G78-07",
+  "name": "Hanging man after an uptrend: its low crossed may start a reversal, its high crossed means it failed (daily, short)",
+  "channel": "Zerodha Varsity",
+  "videos": [
+   {
+    "v": "mKfl8A1VOEM",
+    "title": "7. Single candlestick patterns"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the hanging man after an uptrend: its low crossed may start a reversal, its high crossed means it failed (mKfl8A1VOEM): no target or exit is given and the uptrend is judged by eye; a daily short would also need overnight shorts",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no target or exit is given and the uptrend is judged by eye",
+   "a daily short would also need overnight shorts (the NSE daily pool is long only)"
+  ]
+ },
+ {
+  "id": "G78-08",
+  "name": "Shooting star after an uptrend: sell below its low, it fails above its high (daily, short)",
+  "channel": "Zerodha Varsity",
+  "videos": [
+   {
+    "v": "mKfl8A1VOEM",
+    "title": "7. Single candlestick patterns"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the shooting star after an uptrend (a small body, a long upper wick, ideally no lower wick): sell below its low, it fails above its high (mKfl8A1VOEM): no target or exit is given and the uptrend is judged by eye; a daily short would also need overnight shorts",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no target or exit is given and the uptrend is judged by eye",
+   "a daily short would also need overnight shorts (the NSE daily pool is long only)"
+  ]
+ },
+ {
+  "id": "G80-07",
+  "name": "Supertrend (10, 3) with the 50 EMA (daily), the short side: a close below the 50 EMA with the Supertrend on sell; the stop above the line",
+  "channel": "Upstox",
+  "videos": [
+   {
+    "v": "UEa7HmzMXC4",
+    "title": "Supertrend Indicator Strategy | Formula, How to Use, & How it Works | Learn with Anish Singh Thakur"
+   }
+  ],
+  "status": "blocked",
+  "reason": "the short side of G80-05 (UEa7HmzMXC4, Whisper transcript: a Supertrend sell with a close below the 50 EMA, the stop above the line): a daily short held for weeks needs overnight short positions (stock futures) and the NSE daily pool holds longs only",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a daily short held for weeks needs overnight short positions (stock futures) and the NSE daily pool holds longs only",
+   "the rules are G80-05's mirror"
+  ]
+ },
+ {
+  "id": "G80-08",
+  "name": "G80-06's 15-minute signal held as a 2-3-day short-term trade (BTST) instead of squared off the same day",
+  "channel": "Upstox",
+  "videos": [
+   {
+    "v": "UEa7HmzMXC4",
+    "title": "Supertrend Indicator Strategy | Formula, How to Use, & How it Works | Learn with Anish Singh Thakur"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "a variant of G80-06 not coded in this batch (UEa7HmzMXC4, 12:30, 13:21, 16:49): the same 15-minute Bank Nifty signal carried as a 2-3-day short-term trade (BTST) instead of squared off the same day; how long it is held and which exit then applies (the target or a trail) are left to the trader",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a variant of G80-06 not coded in this batch: the same signal carried for 2-3 days",
+   "how long it is held and which exit then applies (the target or a trail) are left to the trader"
+  ]
+ },
+ {
+  "id": "G80-09",
+  "name": "G80-06's 15-minute signal with a trailing exit on the Supertrend's turn instead of the 1:2 target",
+  "channel": "Upstox",
+  "videos": [
+   {
+    "v": "UEa7HmzMXC4",
+    "title": "Supertrend Indicator Strategy | Formula, How to Use, & How it Works | Learn with Anish Singh Thakur"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "a variant of G80-06 not coded in this batch (UEa7HmzMXC4, 05:14, 12:30, 14:01-14:50): the 15-minute signal left on a trailing exit on the Supertrend's turn instead of the 1:2 target; shown on a 2-3-day hold (about 5% in his example)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a variant of G80-06 not coded in this batch: the exit on the Supertrend's turn instead of the 1:2 target, offered beside the targets (12:30) and shown on a 2-3-day hold"
+  ]
+ },
+ {
   "id": "G80-02",
   "name": "Positional RSI divergence on daily charts: the next day crossing the divergence candle's high buys, stop under its low, 1:2 or 1:3",
   "channel": "Upstox",
@@ -17730,6 +18762,25 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   "missing": [
    "OPTIONS (option-chain book: a later phase): calls and puts bought on the index's 5-minute trap reversal",
    "the 'local' support and resistance levels are partly drawn by eye (the examples use the day's high and the 9:15 low)"
+  ]
+ },
+ {
+  "id": "G89-07",
+  "name": "ADX trend entry: +DI above -DI (or below) with the ADX rising through 20-25, out when the ADX falls back under 25",
+  "channel": "TradeSmart",
+  "videos": [
+   {
+    "v": "TbGMfnOt_DA",
+    "title": "How to Use the ADX for Trend Identification in Intraday and Swing Trading by TradeSmart"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the ADX trend entry (TbGMfnOt_DA, Whisper transcript): +DI above -DI with the ADX (14) rising through 20-25, avoided above 50, out when the ADX falls back under 25: no stop-loss is given and that exit does not limit a loss (the ADX rises in a trend against the trade too); the confirmation by price action, candles or the RSI is left open; close to G99-03 (Streak's DMI cross with the ADX above 25, coded with a 5% stop and a 10% target)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no stop-loss is given (only 'tighten your stop losses', 18:52) and the exit on the ADX falling below 25 does not limit a loss: the ADX measures strength in either direction, so a trend against the trade keeps it above 25",
+   "the confirmation by price action, candles or the RSI is left to the trader, and the entry level is 20 or 25"
   ]
  },
  {
@@ -20461,7 +21512,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "role": "extra",
     "minutes": 16,
     "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
-    "what": "not readable: the only caption track is a Hindi auto-caption of the English lesson (unusable); Whisper queued"
+    "what": "G78-05 (concept); G78-06 (incomplete); G78-07 (incomplete); G78-08 (incomplete)"
    },
    {
     "id": "yP83rD7DjTg",
@@ -20494,7 +21545,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
   "coded": [
    "G78-04"
   ],
-  "skipped": "four Varsity technical-analysis lessons: the moving-average lesson coded (G78-04); candlestick lessons have no exit; one lesson has no usable captions (Whisper queued)"
+  "skipped": "four Varsity technical-analysis lessons: the moving-average lesson coded (G78-04); the multiple- and single-candlestick lessons give no target or exit (G78-01..03; G78-05 concept and G78-06..08 incomplete, the single-candle lesson read from its Whisper transcript, 7 Dec); one trading checklist with no rule"
  },
  {
   "pos": 79,
@@ -20586,7 +21637,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "role": "extra",
     "minutes": 18,
     "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
-    "what": "not readable: Hindi auto-captions garbled: only the Supertrend's settings (10, 3) and the general idea can be made out; the entry, the moving average's length and the targets cannot be read; Whisper could rescue it"
+    "what": "G80-05 (coded); G80-06 (coded); G80-07 (blocked); G80-08 (incomplete); G80-09 (incomplete)"
    },
    {
     "id": "8NdiQmd5zSI",
@@ -20599,9 +21650,11 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
    }
   ],
   "coded": [
-   "G80-01"
+   "G80-01",
+   "G80-05",
+   "G80-06"
   ],
-  "skipped": "four extras: the intraday RSI divergence coded (G80-01); one Supertrend lesson unreadable (garbled Hindi auto-captions)"
+  "skipped": "four extras: the intraday RSI divergence coded (G80-01); the Supertrend lesson, unreadable in its captions, read from its Whisper transcript (7 Dec): its daily 50 EMA version coded as G80-05 and its 15-minute 200 EMA version on Bank Nifty as G80-06 (both added after list G's release, their own deploy), the daily short blocked (G80-07)"
  },
  {
   "pos": 81,
@@ -21015,8 +22068,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2021-01-27",
     "role": "extra",
     "minutes": 34,
-    "captions": "",
-    "what": "not readable: the only caption track is a Hindi auto-caption of a largely English ADX talk, garbled throughout; Whisper could rescue it"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G89-07 (incomplete)"
    },
    {
     "id": "-h04bjdenQg",
@@ -21034,7 +22087,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
    "G89-04",
    "G89-05"
   ],
-  "skipped": "four webinars: two daily swing systems coded (the 40 SMA pullback G89-02 / 03 and the Bollinger pierce G89-04 / 05); the trap reversal is an option-buying method (blocked); the ADX talk is unreadable"
+  "skipped": "four webinars: two daily swing systems coded (the 40 SMA pullback G89-02 / 03 and the Bollinger pierce G89-04 / 05); the trap reversal is an option-buying method (blocked); the ADX talk, read from its Whisper transcript (7 Dec), has no stop (G89-07 incomplete)"
  },
  {
   "pos": 90,
@@ -21071,8 +22124,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2021-05-08",
     "role": "extra",
     "minutes": 31,
-    "captions": "YouTube captions (hi)",
-    "what": "not readable: the Hindi caption track is garbled throughout ('subscribe' and unrelated words replace much of the speech); the RSI periods and levels cannot be read; Whisper could rescue it"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G90-07 (coded)"
    },
    {
     "id": "DvnJhyrtJrc",
@@ -21086,9 +22139,10 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
   ],
   "coded": [
    "G90-02",
-   "G90-04"
+   "G90-04",
+   "G90-07"
   ],
-  "skipped": "four extras beyond list J's Samco videos: the pivot momentum method was coded after the review (G90-02, its garbled Supertrend settings assumed); Vishal Malkan's 5 Star RSI set-up, read from its Whisper transcript (6 Dec), states the entry, the stop and the target and is coded as G90-04 (father-son: weekly and daily), its grandfather-father-son version G90-03 blocked on 7 Dec (a monthly RSI needs years of monthly closes the desk does not keep) and its short side blocked (G90-05); of the other two, one is unreadable (garbled Hindi captions) and one incomplete"
+  "skipped": "four extras beyond list J's Samco videos: the pivot momentum method was coded after the review (G90-02, its garbled Supertrend settings assumed); Vishal Malkan's 5 Star RSI set-up, read from its Whisper transcript (6 Dec), states the entry, the stop and the target and is coded as G90-04 (father-son: weekly and daily), its grandfather-father-son version G90-03 blocked on 7 Dec (a monthly RSI needs years of monthly closes the desk does not keep) and its short side blocked (G90-05); Vivek Gadodia's Bank Nifty hourly RSI system, read from its Whisper transcript (7 Dec), is coded as G90-07 (positional, held overnight; added after list G's release, its own deploy); the Bollinger squeeze video is incomplete (G90-01)"
  },
  {
   "pos": 91,

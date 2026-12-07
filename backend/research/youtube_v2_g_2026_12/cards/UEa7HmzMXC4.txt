@@ -1,7 +1,68 @@
 video: UEa7HmzMXC4
 topic: india_stocks
 module: intraday-stocks
-summary: Upstox (Anish Singh Thakur) on the Supertrend indicator. The Hindi auto-captions are largely garbled: the Supertrend's settings (period 10, multiplier 3) and the idea of trading it only together with a moving average and price action, with the stop at the Supertrend line and a trailing exit, can be made out, but the moving average's length, the entry and the targets cannot be read reliably. Unreadable; a Whisper transcript could rescue it.
-instruments: NSE stocks
-timeframes: 15m, 1d
-style: intraday
+summary: Upstox (Anish Singh Thakur, Hindi, 2021, 18 minutes; read from a Whisper transcript, large-v3-turbo, 7 Dec, which loops in a few places) on the Supertrend (10, 3): its line follows price, a close through it flips the signal, the line is the stop and is trailed, and it is a closing indicator, so no entry before the candle closes. Alone it gives many false signals, so he adds a moving-average filter. Swing traders (daily chart): buy only when the price is above the 50 EMA and the Supertrend says buy, hold while the line stays green, out on a close below it; sell (short) only below the 50 with a Supertrend sell, the stop above the line. Intraday or 2-3-day traders (15-minute chart, his example Bank Nifty): the 200 moving average instead, buy above it with a Supertrend buy, short below it with a sell, the stop at the line, targets by risk-reward (1:2, 1:2.5, 1:3), a trail or pivots. Coded: G80-05 (daily, NSE stocks, long), G80-06 (15-minute Bank Nifty, both sides, 1:2); the daily short needs overnight shorts (G80-07 blocked). Added on 7 Dec, after list G's release: both need their own deploy.
+instruments: NSE stocks (daily); Bank Nifty (15 minutes)
+timeframes: 1d, 15m
+style: swing; intraday
+= G80-05 | Supertrend (10, 3) with the 50 EMA (daily, long): buy the first close above the 50 EMA with the Supertrend on buy; out on a daily close below the Supertrend line
+R indicator E 02:04 | The Supertrend's settings: 10 and 3. | "isakee settings hotee hai 10 aur 3"
+R indicator E 03:58 | 3 and 10, the basic setting. | "3 and 10 is the basic setting for super train indicator"
+R entry E 01:22 | Price breaking out of the red line gives the buy signal. | "jaise price ne red line ko breakout kiyaa, dekho neeche buy lekhaa aayaa, ye buy signal hai"
+R filter E 07:23 | The Supertrend alone gives too many false signals. | "akele super trend ko use kiyaa naheen jaa sakataa, kyonki ye bahut zyaadaa fake signals generate karegaa hee"
+R filter E 07:49 | On the daily chart a filter: the exponential moving average 50. | "ham daily time frame pe use karenge filter, moving average exponential, kaun saa vaalaa, 50"
+R entry E 08:35 | Price above the 50 and the Supertrend on buy: trade only when both hold. | "Price 50 ke oopar Super trend buy jab donon qualities hongee ham tabhee trade lenge"
+R no_trade E 08:43 | No buy below the 50, no sell above it. | "Price 50 ke neeche buy naheen karanaa hai Price 50 ke oopar sell naheen karanaa hai"
+R stop E 09:34 | The stop: the Supertrend, trailed. | "stop loss, super trend kaa use karo aur trail karo"
+R exit E 09:38 | Hold the trade while the green line stays with it. | "kab tak hold karanaa hai jab tak ki ham green line ke saath chal rahe hain, tab tak ham is trade ko hold karenge"
+R exit E 09:50 | In his example the market turned red and closed below the 50: exit. | "market ne red kiyaa yahaan par 50 ke neeche closing hoge exit hai"
+R stop E 10:59 | A close below the line was the sell. | "isake neeche closing hotee hai to aapako sell karanaa thaa"
+R entry E 14:12 | The Supertrend is a closing indicator, | "soopar trend ek klojing indiketar hai"
+R entry E 14:27 | so no entry before the candle has closed. | "jab tak candle close naheen hotee pooree tab tak aap entry naheen kar sakate"
+R market A - | Desk version: the NSE daily stock pool (NSED), every liquid stock, long only, held overnight (the short side is G80-07); the desk's sizing applies. | ""
+R entry A - | Buy at the next session's open after the first daily close above the EMA 50 (of the closes) with the Supertrend (10, 3) on buy, when the close before did not have both; liquid days only, from the stock's 60th daily bar. | ""
+R exit A - | Sell at the next open after a daily close below the Supertrend line (it turns red); a protective stop 2% under the signal day's Supertrend line, which sizes the trade and also closes it if reached (the video's stop is the line on a closing basis); no target. | ""
+T with_assumptions | the stop is the Supertrend line on a closing basis (an exit at the next open), with a protective stop 2% under the line (it sizes the trade and also closes it if reached); the 60-bar warm-up is ours; his daily example's exit also closed below the 50 EMA, but the stated rule is to hold while the line is green; his first stop, the previous low, is shown only on the chart and not coded
+V stop at the line | G80-05 R stop 10:59 | 10:59 | the line is the stop, but he reads it on closes ('a closing indicator') | out at the next open after a close below the line; a protective stop 2% under the line (sizes the trade, closes it if reached)
+V previous low | G80-05 R stop 09:34 | 09:30 | he offers the previous low as the stop first ('previous low yahaan pe lagaa sakate ho', pointed at on the chart only) and the Supertrend line only as the fallback when that is unclear | not coded: the Supertrend line (his fallback), as the previous low is chart-only
+V exit | G80-05 R exit 09:50 | 09:50 | his example's exit came when the Supertrend turned red and the close fell below the 50 EMA together | out on the Supertrend turning red (09:38: held while the line is green)
+C performance | 10:02 | about 32% in one trade held 95 days (67 bars) | his daily example, not verified | "I made around 822, 32% 32% in how many days? 67 bars that means 95 days"
+C performance | 11:32 | two trades of the filtered strategy gave 32% and 37% with a 5% stop | his chart, about 5-6 months, not verified | "lekin 2 trade jo mile 32%, 37%, stop loss 5%"
+= G80-06 | Supertrend (10, 3) with the 200 EMA on 15-minute Bank Nifty: the first close above (below) the 200 EMA with the Supertrend on buy (sell), stop at the Supertrend line, 1:2
+R timeframe E 11:44 | Intraday traders shift to the 15-minute chart, | "aapako maalon men aapako time frame kar lenaa hai shift apanaa 15 minutes kaa"
+R filter E 11:54 | with the 200 moving average instead of the 50. | "yahaan pe 200 moving average lagaaenge"
+R filter E 13:11 | On 15 minutes the 200 moving average is the filter. | "15 minutes pe 200 moving average hamako use karanaa hai, ye banegaa hamaaraa filter"
+R entry E 12:24 | Buy intraday because the price is above the 200. | "intraday buy karanaa hai kyonki 200 ke oopar hai"
+R entry E 13:21 | A Supertrend buy above the 200 moving average is a buy. | "kyaa main 200 moving average ke upar hoon, yes, buy karanaa chaahie"
+R no_trade E 13:32 | A sell signal above the 200 is not taken. | "sell kar denaa chaahie kyaa, naheen, kyon, kyonki ham 200 moving average ke upar trade kar rahe hain"
+R entry E 13:45 | Below the 200 with the line red, a short is taken. | "the 200 moving average, the line is red, the trend is downtrend, you can initiate a short trade"
+R stop E 04:28 | The stop just beyond the Supertrend line at the arrow. | "jahaan par yah arrow dikh rahaa hai red vaalaa usake just oopar aapako stop loss ples karanaa hai"
+R target E 12:30 | Intraday or 2-3-day trades: a target by risk-reward, 1:2, 1:2.5 or 1:3. | "taarget banaao jaise risk rivaat reshiyo 1:2, 1:2.5, 1:3"
+R exit E 12:30 | A trail is possible too. | "trel bhee kar sakate ho aap lekin intraade kar rahe hain do-teen din kee shot tam treding kar rahe ho"
+R entry E 14:27 | No entry before the candle has closed. | "jab tak candle close naheen hotee pooree tab tak aap entry naheen kar sakate"
+R market E 16:04 | His chart is Bank Nifty. | "this is Nifty Bank, right now that current trend is downtrend"
+R timeframe E 16:49 | Intraday or 2-3-day trading on 15 minutes. | "agar aapako intraday trading karanee hai yaa short term 2-3 din kee trading karanee to 15 minute kaa time frame use karenge"
+R market A - | Desk version: Bank Nifty index points (his chart; NIFTY is not shown) on 15-minute candles from 09:15; the 200 moving average read as an EMA 200 of the 15-minute closes (his daily filter is exponential), continuous across sessions; Supertrend (10, 3) on the 15-minute candles. | ""
+R entry A - | The first complete 15-minute candle (from the 200th candle of the data, ending by 14:45) that closes above the EMA 200 with the Supertrend on buy, when the candle before did not have both: buy at the next row's open; the mirror (a close below the EMA 200 with the Supertrend on sell) sells; at most two trades a day, one at a time. | ""
+R stop A - | At the Supertrend line of the signal candle. | ""
+R target A - | 2R (his first risk-reward, 1:2); otherwise out at 15:10 (he also allows 2-3-day holds, not coded). | ""
+T with_assumptions | the moving average's type for 15 minutes (EMA, as his daily one), 1:2 of his 1:2 / 1:2.5 / 1:3, two trades a day, the 14:45 last entry and the 15:10 exit are ours; the simple intraday target of the caption track at 12:48-13:00 (about 1%, or 0.8% taken early; lost in the Whisper transcript's passage) is recorded, not coded: 1:2 stays; his alternatives (a trail, pivots, 2-3-day holds) are not coded (the hold and the trail are G80-08 / G80-09); Bank Nifty only (his chart); close to DTR-02 on the desk (gold: Supertrend (10, 3) and the 200 EMA on 15 minutes, out on the Supertrend's turn)
+V 200 moving average | G80-06 R filter 11:54 | 11:54 | the average's type is not said for the 15-minute chart | EMA 200 (his daily 50 is exponential, 07:49)
+V target | G80-06 R target 12:30 | 12:30 | three ratios are offered (1:2, 1:2.5, 1:3), plus a trail or pivots; the caption track at 12:48-13:00, lost in the Whisper transcript, adds a simple intraday target of about 1% (Rs 10 on a Rs 1,000 share) or 0.8% taken early ('पॉइंट 8 पर सेंट टो लेकर निकल जाओ', garbled) | 1:2
+V just above the arrow | G80-06 R stop 04:28 | 04:28 | the stop goes 'just above' the Supertrend's arrow, with no size given | at the Supertrend line itself, no buffer
+= G80-07 | Supertrend (10, 3) with the 50 EMA (daily), the short side: a close below the 50 EMA with the Supertrend on sell; the stop above the line
+R entry E 10:23 | The sell: a Supertrend sell and a close below the 50. | "hamaaraa sell kaa criteria simple hai, sell aanaa chaahie super trend men aur 50 ke niche closing ho gaee, sell kar do"
+R stop E 10:27 | Shorted, with the stop above (the line). | "short kiyaa hamane, aapanaa stop loss isake upar rakhaa"
+T blocked | a daily short held for weeks needs overnight short positions (stock futures) and the NSE daily pool holds longs only; the rules are G80-05's mirror
+= G80-08 | G80-06's 15-minute signal held as a 2-3-day short-term trade (BTST) instead of squared off the same day
+R timeframe E 16:49 | The 15-minute chart is for intraday or 2-3-day short-term trading. | "agar aapako intraday trading karanee hai yaa short term 2-3 din kee trading karanee to 15 minute kaa time frame use karenge"
+R exit E 12:30 | Intraday or 2-3-day short-term trades get targets (a trail is possible too). | "trel bhee kar sakate ho aap lekin intraade kar rahe hain do-teen din kee shot tam treding kar rahe ho"
+R exit E 13:21 | His example worked intraday and also as a two-day BTST after a gap up. | "intraday men bhee sahee thaa, do din ke BTST ke lie bhee sahee thaa, gap up huaa"
+T incomplete | a variant of G80-06 not coded in this batch: the same signal carried for 2-3 days; how long it is held and which exit then applies (the target or a trail) are left to the trader
+= G80-09 | G80-06's 15-minute signal with a trailing exit on the Supertrend's turn instead of the 1:2 target
+R exit E 05:14 | The trade runs until the line changes colour, and is exited there. | "jab tak ki yah red laain red hai tab tak tred chalegaa jahaan yah green ho rahaa hai yahaan ekjit karanaa hai"
+R exit E 14:01 | Held as long as the trail runs. | "aur agar main is trailing karoon, ki main tab tak hold karoongaa, jab tak ki treling chal rahee hai"
+R exit E 14:38 | Taken as a swing and trailed, | "agar aap isako swing trade lete, aur trail karate"
+R exit E 14:50 | out on the green candle: about 5% within 2-3 days in his example. | "aur yahaan exit karate, green kaindal par to yah do teen din ke andar aapako isane 5% kaa taarget de diyaa hai"
+T incomplete | a variant of G80-06 not coded in this batch: the exit on the Supertrend's turn instead of the 1:2 target, offered beside the targets (12:30) and shown on a 2-3-day hold
+U the transcript loops at 00:00, 15:21 and the end; the readable parts carry every rule above

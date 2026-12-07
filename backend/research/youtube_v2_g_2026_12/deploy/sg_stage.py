@@ -58,7 +58,12 @@ def main(base: str, stage: str, start_iso: str) -> None:
     for f in ["sg_strategies.py"] + [f"{w}.py" for w in P.SGS.WORKERS if (PKG / f"{w}.py").exists()]:
         (s / "research_g" / f).write_bytes(lf(PKG / f))
     shutil.copy2(HERE / "sg_box_test.py", s / "sg_box_test.py")
-    (s / "ids.txt").write_text("\n".join(late_j + g) + "\n", encoding="ascii")
+    base_cat = (b / "catalog.py").read_text(encoding="utf-8")
+    keep = P.deployed_g(base_cat) if "YC6G_STRATEGIES" in base_cat else []      # a top-up: the books already deployed
+    new = [x for x in late_j + g if x not in set(keep)]
+    (s / "ids.txt").write_text("\n".join(new) + "\n", encoding="ascii")          # must be free on the desk
+    (s / "keep3.txt").write_text("".join(x + "\n" for x in keep), encoding="ascii")  # their books must not change
+    print(f"new accounts {len(new)}: {' '.join(new)} | already deployed (kept unchanged) {len(keep)}")
     print("stage", s, "| research_j", sorted(p.name for p in (s / "research_j").iterdir()),
           "| research_g", sorted(p.name for p in (s / "research_g").iterdir()), "| accounts", len(late_j) + len(g))
 

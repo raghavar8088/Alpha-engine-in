@@ -24,6 +24,8 @@ DESK="settings.py research.py segments.py cycle.py catalog.py"
 TESTS="test_yc6.py test_yc6b.py"
 
 counts() { grep "^$2 " "$1" | head -1 | cut -c9-; }
+# a top-up (stage keep3.txt not empty): the list-G books already deployed must not change either
+same3() { [ ! -s "$STAGE/keep3.txt" ] || [ "$(counts "$BK/before.log" COUNTS3)" = "$(counts "$1" COUNTS3)" ]; }
 
 case "${1:-}" in
 go|rehearse)
@@ -55,7 +57,8 @@ PY
   echo "$(wc -l < "$STAGE/ids.txt") new ids, all free ($(wc -l < "$BK/box_ids.txt") ids on the desk)"
   echo "== 3. batch 1 and list J on the live code (before)"
   docker cp "$STAGE/sg_box_test.py" "$CT:/tmp/sg_box_test.py"
-  docker exec -w "$APP" "$CT" timeout 2400 python /tmp/sg_box_test.py > "$BK/before.log" 2>&1 || { tail -5 "$BK/before.log"; echo "STOP: the before test failed - nothing changed"; exit 5; }
+  docker cp "$STAGE/keep3.txt" "$CT:/tmp/keep3.txt"
+  docker exec -w "$APP" -e KEEP3=/tmp/keep3.txt "$CT" timeout 2400 python /tmp/sg_box_test.py > "$BK/before.log" 2>&1 || { tail -5 "$BK/before.log"; echo "STOP: the before test failed - nothing changed"; exit 5; }
   grep -E '^batch' "$BK/before.log" || true
   echo "== 4. shadow tree (nothing live touched)"
   docker exec "$CT" sh -c "set -e; rm -rf $SH; mkdir -p $SH/backend/research $SH/svc
@@ -66,25 +69,25 @@ PY
   for f in "$STAGE"/research_j/*.py; do docker cp "$f" "$CT:$SH/backend/research/youtube_v2_stocks_2026_12/$(basename "$f")"; done
   for f in "$STAGE"/research_g/*.py; do docker cp "$f" "$CT:$SH/backend/research/youtube_v2_g_2026_12/$(basename "$f")"; done
   for f in $DESK $TESTS; do docker exec "$CT" rm -f "$SH/svc/$f"; docker cp "$STAGE/desk/$f" "$CT:$SH/svc/$f"; done
-  docker exec -w "$SH/svc" -e PREMIUM_REPO_ROOT="$SH" -e SVC="$SH/svc" -e PYTHONDONTWRITEBYTECODE=1 "$CT" timeout 2400 python /tmp/sg_box_test.py "$EXPECT" > "$BK/shadow.log" 2>&1 || true
+  docker exec -w "$SH/svc" -e PREMIUM_REPO_ROOT="$SH" -e SVC="$SH/svc" -e PYTHONDONTWRITEBYTECODE=1 -e KEEP3=/tmp/keep3.txt "$CT" timeout 2400 python /tmp/sg_box_test.py "$EXPECT" > "$BK/shadow.log" 2>&1 || true
   grep -E '^batch|ERROR' "$BK/shadow.log" | head -30 || true
   if ! grep -q "B3_BOX_TEST OK" "$BK/shadow.log" || [ "$(counts "$BK/before.log" COUNTS1)" != "$(counts "$BK/shadow.log" COUNTS1)" ] \
-     || [ "$(counts "$BK/before.log" COUNTS2)" != "$(counts "$BK/shadow.log" COUNTS2)" ]; then
-    docker exec "$CT" rm -rf "$SH"; echo "STOP: the shadow test failed (or batch 1 / list J changed) - nothing live changed"; exit 6
+     || [ "$(counts "$BK/before.log" COUNTS2)" != "$(counts "$BK/shadow.log" COUNTS2)" ] || ! same3 "$BK/shadow.log"; then
+    docker exec "$CT" rm -rf "$SH"; echo "STOP: the shadow test failed (or batch 1 / list J / a deployed list-G book changed) - nothing live changed"; exit 6
   fi
   docker exec "$CT" rm -rf "$SH"
   echo "shadow ok: list G runs, batch 1 and list J unchanged"
-  if [ "$1" = rehearse ]; then docker exec "$CT" rm -f /tmp/sg_box_test.py; echo "REHEARSAL DONE: nothing live was changed (backup $BK is only a copy)"; exit 0; fi
+  if [ "$1" = rehearse ]; then docker exec "$CT" rm -f /tmp/sg_box_test.py /tmp/keep3.txt; echo "REHEARSAL DONE: nothing live was changed (backup $BK is only a copy)"; exit 0; fi
   echo "== 5. into the container"
   docker exec "$CT" mkdir -p "$RSG"
   for f in "$STAGE"/research_j/*.py; do docker cp "$f" "$CT:$RSJ/$(basename "$f")"; done
   for f in "$STAGE"/research_g/*.py; do docker cp "$f" "$CT:$RSG/$(basename "$f")"; done
   for f in $DESK $TESTS; do docker cp "$STAGE/desk/$f" "$CT:$APP/$f"; done
   echo "== 6. the live files"
-  docker exec -w "$APP" "$CT" timeout 2400 python /tmp/sg_box_test.py "$EXPECT" > "$BK/after.log" 2>&1 || true
+  docker exec -w "$APP" -e KEEP3=/tmp/keep3.txt "$CT" timeout 2400 python /tmp/sg_box_test.py "$EXPECT" > "$BK/after.log" 2>&1 || true
   grep -E '^batch|ERROR' "$BK/after.log" | head -30 || true
   if ! grep -q "B3_BOX_TEST OK" "$BK/after.log" || [ "$(counts "$BK/before.log" COUNTS1)" != "$(counts "$BK/after.log" COUNTS1)" ] \
-     || [ "$(counts "$BK/before.log" COUNTS2)" != "$(counts "$BK/after.log" COUNTS2)" ]; then
+     || [ "$(counts "$BK/before.log" COUNTS2)" != "$(counts "$BK/after.log" COUNTS2)" ] || ! same3 "$BK/after.log"; then
     echo "AFTER TEST FAILED: restoring the desk files"
     for f in $DESK $TESTS; do docker cp "$BK/container/$f" "$CT:$APP/$f"; done
     exit 7
@@ -105,7 +108,7 @@ settings.YC6G_START_T, research files in $RSG (and list J's in $RSJ). Put into t
 (no restart; shadow-tested; batch 1 and list J's live books unchanged; accounts seeded). The box tree (~/alpha-engine) was
 not changed: a rebuild of the premium-paper image from origin/main brings them in. Rollback: bash sg_deploy.sh rollback $STAMP
 EOF
-  docker exec "$CT" rm -f /tmp/sg_box_test.py
+  docker exec "$CT" rm -f /tmp/sg_box_test.py /tmp/keep3.txt
   TZ=Asia/Kolkata date
   echo "done; rollback: bash $0 rollback $STAMP"
   ;;

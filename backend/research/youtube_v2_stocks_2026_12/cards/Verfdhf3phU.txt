@@ -1,0 +1,30 @@
+video: Verfdhf3phU
+topic: india_stocks
+module: intraday-stocks
+summary: Trading India: intraday stock selection and strategy for beginners ("99% working", 1 Feb 2020, Hindi, 31 min). The video has no captions; read from the Whisper transcript of 7 Dec (large-v3-turbo, 4274 words), readable apart from loops at 08:57, 13:58, 21:06 and 26:38. Selection: the NIFTY 50 top gainers and losers on a charting site (03:47), shares under Rs 500 (07:21-07:26) with the largest volume (08:00-08:18; ITC, Tata Motors, Coal India, Zee); after 7 PM the NSE's security-wise price-volume archive shows whether the day's traded quantity is the highest of the week, two weeks and month - if it is, a big move up or down is likely (11:29-16:03). Next day: nothing for the first 15 minutes; mark the first 15-minute candle's high and low (03:17, 21:42-21:54, 25:21); trade on 15-minute candles, not 5 (18:57), in the list's direction (a loser such as ITC sells and is not bought, 21:36-22:35); after a 15-minute close beyond the line, enter 25-50 paise beyond (23:13). The stop is only pointed at on the chart ("SL right below this", 26:08; "enter at 33, stop loss here at 32", 29:19) and the target is left to the trader (1-1.5%, 27:16; his own, from the candle's open and low, has garbled numbers), so the method is incomplete.
+instruments: NSE stocks (NIFTY 50; ITC, Tata Motors, Coal India, Zee in the examples)
+timeframes: 1d, 15m
+style: intraday
+= J81-04 | NIFTY 50 gainers / losers under Rs 500 with a one-month-high volume: the first 15-minute candle broken by a close in the list's direction (the stop's place and the target cannot be read)
+R market E 03:47 | The NIFTY 50 list of top gainers and losers on a charting site. | "hamane niphtee 50 kiyaa to yahaan par do chain hoke aaye hain"
+R filter E 07:21 | Shares under Rs 500 are best (200-300) ... | "paanaso rupe se neeche kaa sheyar ko sabase bahataree hogaa aapake lie"
+R filter E 07:26 | ... at most 500, not above. | "max to max 500 jaao usase adhik mat jaao"
+R filter E 08:03 | Among them, the one with the largest volume. | "ki sabase zyaadaa value jo hai kahaan pe hai"
+R filter E 11:29 | Check after 7 PM, when the NSE site has updated the data. | "saath baze ke baat keejie kaa sabase betar hogaa"
+R filter E 12:50 | NSE's security-wise price-volume archive: the total traded quantity against the days before (13:36). | "sikyoortee vaais praais velyoom aachis usako sarch pikalik kar denge"
+R filter E 15:56 | The highest volume of the last month ... | "to van mant men phrends aap dekhenge ki ye abhee tak kaa sabase haaee vailoom hai"
+R filter I 16:03 | ... makes a big move up or down likely. | "isake chaanses bahut jaade ho jaate hain ki yah upar yaa neechee jaroor karegaa"
+R session E 18:05 | Nothing for the first 15 minutes after the open. | "aapako 15 minaat tak to kuchh karanaa bhee naheen hai"
+R timeframe E 18:57 | 15-minute candles, not less. | "aap karo ke 15 ments pe theek hai 15 ments se kam naheen karenge"
+R setup E 03:17 | The breakout of the first 15-minute candle. | "15 minat kee pahalee kendil par jo brek aaut milegee hamen usee ko madde najar rakhake kaam karanaa hai"
+R setup E 25:21 | Mark its low and high. | "lo haaee donon hee maar kar liyaa"
+R entry E 21:36 | The list sets the side: ITC (a loser) shows the sell side. | "ITC jo kee hamaaraa jo hai self position ke side dikhaa rahaa hai"
+R no_trade E 22:21 | A loser is not bought on a break up (unless the level breaks properly, 22:35). | "chuki hamaaraa tred neeche ko dikhaa rahaa hai usamen loojar men dikhaa rahaa hai to ham isamen baaee naheen karenge"
+R entry E 23:13 | After a close beyond the line, enter at least 25-50 paise beyond it. | "klojing karake hamaaraa jo hai propar jab bhee lenge dhyaan rakhiegaa kam se kam 50 paise 25-50 paise upar neeche ham karake lenge"
+R stop I 26:06 | The stop: "right below this" - pointed at on the chart (the line or the breakout candle cannot be told). | "aur SL kee baat kee jaae esal theek isake neeche"
+R target E 27:16 | Target 1% or 1.5%: the trader decides. | "aap usakaa 1% maal leeje theek hai naa 1% theek hai 1% der prasent aap jees isaab se le sakate ho taarget aap disaaid karo"
+R target E 27:08 | About 1 rupee on a 200-rupee share. | "do so rupay kaa sheyar hai to motaa motee maanake chale ek rupay kaa taarget"
+T incomplete | the stop's place is only pointed at on the chart ("SL right below this", 26:08; "enter here at 33, stop loss here at 32", 29:19): below the first candle's line or below the breakout candle cannot be told; the target is left to the trader (1-1.5%), and his own target from the candle's open and low (27:26-28:09) has garbled numbers; how a loser's level is broken "properly" for a buy is not defined (22:35)
+U 27:26-28:09: his own target from "this candle's high, open and low" (opened 235.75, low 234, about 1.5 rupees; "236.30") - the rule cannot be read with confidence; 28:39: the target split in two parts
+U 23:43: "the candle breaks below the line, or closes slightly below it and the next candle breaks the previous candle" - a second form of the entry, garbled
+C success | 22:17 | 8 of 10 trades win | claimed, not verified | "aur dekhiegaa das men se aath baar pyoralee jit jaataa hai"

@@ -1,0 +1,8 @@
+video: Iabq6NaWqVE
+topic: india_stocks
+module: intraday-stocks
+summary: Ravindra Rokade (Stock Niti) on how his strategy came about (Hindi, October 2025), read from a Whisper transcript (7 Dec, large-v3-turbo; the video's only caption track has two words), in which all six full 30-second windows end mid-sentence. After years of indicator combinations he built his rules on demand and supply: big moves come only from an imbalance between the quantity demanded and the quantity supplied (volume), studied on 30,000-40,000 charts, so he picks imbalance stocks and uses no other strategy. His tips: do not trade sideways, consolidating, range-bound markets, since momentum alternates with consolidation; with an accuracy near 30-40% only a big risk-reward (small losses, large winners on big momentum) pays; trading is 10% strategy and 90% mindset. No entry, stop-loss or target is given, and the method is his volume-imbalance concept already carded from the pointer (J15-01), so there is no strategy to code.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday
+C performance | 13:50 | profitable even at a 30% win rate with proper money management | claimed, not verified | "aapako gairentee detaa hoon 30% viding net men bhee aap propitibal ban jaaoge"

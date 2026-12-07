@@ -1,7 +1,31 @@
 video: 4KBfuVY8pok
 topic: india_index
 module: index-intraday
-summary: Samco's show with Vivek Gadodia (31 minutes) building and backtesting a Bank Nifty strategy in TradingView's Pine Script: an RSI with entry and exit levels on hourly candles (entries and exits only once the hourly candle closes), a long-term RSI as the trend filter, long only, with the backtest's profit factor and drawdown. The Hindi caption track is garbled throughout ('subscribe' and unrelated words replace much of the speech): the RSI periods and levels (fragments such as 5, 60, 40 and 100 survive) and the exact entry and exit conditions cannot be read. Unreadable; Whisper could rescue it.
+summary: Samco's show with Vivek Gadodia (Hindi, 2021, 31 minutes; read from a Whisper transcript, large-v3-turbo, 7 Dec, which loops or garbles a few passages) building a Bank Nifty system in TradingView's Pine Script on hourly candles: RSI (14) lags, so a fast RSI (5) gives the entry and RSI (14) above its 50 line is the filter; long only (long or no position); buy when RSI (5) is above 70 with RSI (14) above 50, exit when RSI (5) falls below 55; entries and exits only once the hourly candle closes (a chapter title); one lot of 25. His backtest: 203 trades, a drawdown of about Rs 41,400 on Rs 5 lakh, out of the long before the 2020 crash. No price stop is given (the RSI exit is the only one) and the script closes trades only on that exit (a chapter calls it positional). Coded on Bank Nifty points, held overnight, with a protective stop 2% under the fill (it sizes the trade and also closes it if reached): G90-07. Added on 7 Dec, after list G's release: it needs its own deploy.
 instruments: Bank Nifty
 timeframes: 60m
-style: intraday
+style: positional
+= G90-07 | Bank Nifty hourly RSI: RSI (5) above 70 with RSI (14) above 50 buys, out when RSI (5) falls under 55; long only, held overnight
+R market E 01:20 | Bank Nifty, traded on the hourly chart. | "baink niphtee aavalee par hamen tred karanaa hai"
+R indicator E 03:40 | 70 for the entry and 55 for the exit, | "70 ham use karenge entry ke lie aur 55 exit ke lie use karenge"
+R entry E 03:51 | above 70 buy, below 55 exit. | "matalab 70 ke upar gayaa to buy karanaa hai aur 55 ke neeche gayaa to exit karanaa hai"
+R indicator E 04:51 | RSI (14) lags: by its signal the move may be over, hence the fast RSI. | "14 pirir men kaee vaar ham dekhenge ki jab tak vah siganal aaye"
+R filter E 07:14 | RSI (14)'s 50 line is the filter. | "jo aare saaib phorteen par ham 50 laain ko lete hain"
+R market E 08:12 | Long only: long or no position. | "to hamen doosarph long onalee kaa isamen do phojishan rahee"
+R filter E 09:05 | The rule: RSI (14) above 50, | "rools apliyar rasaaib phorteen phiphtee ke upar honaa chaahie"
+R entry E 09:14 | and only when RSI (5) goes above 70 is the long taken. | "paaib 70 ke upar jaataa hai to buls kaaphee bhaaree hai to hee ham long lenge"
+R indicator E 12:17 | The five-period hourly RSI. | "yah phaaib peeriyad huaa jo hamane baat ki hamaaraa phaaiv aavaree aare saaib"
+R entry E 12:47 | The code: RSI (5) above 70 | "agar aaresaaiv vaalyoo jo apanee 5 rasaaig hai vah 70 ke upar hai"
+R entry E 12:59 | and RSI (14) above 50, both together. | "end saath men aaresaaiv vaalyoo slo jo apanee 14 rasaaig phiphtee ke upar hai"
+R sizing E 16:58 | The quantity: 25 (one lot). | "hamen kvaantitee kitanee karanee hai 25"
+R exit E 18:14 | Out once the 5-period RSI goes below 55. | "5-period RSI 55 ke neeche jab gayaa tabhee tabhee aaut"
+R market A - | Desk version: Bank Nifty index points (his contract is Bank Nifty, one lot of 25), hourly candles on the NSE grid (09:15, 10:15 ... 14:15 and the 15:15 part-hour), long only, held overnight: his script closes a trade only on its RSI exit (a chapter at 10:52: 'Coding a positional BankNifty trading strategy'); the desk's sizing applies (not one lot). | ""
+R indicator A - | RSI (5) and RSI (14) of the hourly closes, Wilder's smoothing, continuous across sessions. | ""
+R entry A - | On a complete hourly candle closing with RSI (5) above 70 and RSI (14) above 50, buy at the next row's open (entries and exits only once the hourly candle closes, the chapter at 10:29; a TradingView strategy fills at the next bar's open); whenever flat, every such candle enters; from the 28th hourly candle of the data. | ""
+R exit A - | Out at the next row's open after a complete hourly candle closing with RSI (5) below 55; a protective stop 2% under the fill, which sizes the trade and also closes it if reached (the video has no price stop); no target, no time exit. | ""
+T with_assumptions | the video has no price stop (the exit is RSI (5) under 55); a protective stop 2% under the fill sizes the trade and also closes it if reached; the hourly grid and the next-open fills are ours; the overnight hold rests on the caption track at 01:29-01:37 ('position hai ek do teen chaar din tak chal sakti hai': a short-term position that can run one to four days, garbled in the Whisper transcript) and on his script having no session exit (the title says intraday); Bank Nifty index points stand in for his contract
+V no stop | G90-07 R exit 18:14 | 18:14 | the trade is left only when RSI (5) falls under 55 | a protective stop 2% under the fill (sizes the trade, closes it if reached)
+V positional | G90-07 R market A | 01:29 | the title says intraday and the Whisper transcript garbles 01:20 ('intraade ... pojishtam'), but the caption track at 01:29-01:37 says the short-term position can run 'ek do teen chaar din tak' (one to four days); a chapter says positional and his script closes trades only on RSI (5) under 55 | held overnight until that exit
+U the entry and exit at the hourly close is in the chapter title (10:29); the words at 10:20-10:47 are garbled in the transcript ('entree meet vee to lenge ... ekjip meetoee to khojing')
+C performance | 19:27 | 203 trades, about 44% profitable, the capital doubled | his TradingView backtest of about two-three years, costs not counted, not verified | "isamen totalee 203 tred hue hai"
+C performance | 21:57 | a maximum drawdown of about Rs 41,400 on Rs 5 lakh, out of the long before the 2020 crash | his backtest, not verified | "dodaaun sirph 41,400 kuchh hai"

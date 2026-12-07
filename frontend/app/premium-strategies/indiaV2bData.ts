@@ -9,7 +9,7 @@ export type Iv2bStrategy = Iv2Strategy & { batch: string; missing: string[] };
 export type Iv2bNotCoded = Iv2NotCoded & { missing: string[] };
 export type Iv2bChannel = Omit<Iv2Channel, "videos"> & { videos: (Iv2Video & { role: string })[] };
 
-export const IV2B_META = {"built": "2026-12-07", "paperStart": "2026-12-07T03:45:00Z", "channels": 100, "batch": "J", "list": "the owner's 100-channel Indian stock-intraday list (4 Dec 2026)", "videos": 353, "read": 299, "noTranscript": 17, "unreadable": 65, "noStrategy": 49, "whisper": 43, "coded": 115, "notCoded": 209, "incomplete": 96, "duplicates": 19, "blocked": 40, "concept": 54, "checked": 115, "capital": 1000000, "source": "youtube_v2"};
+export const IV2B_META = {"built": "2026-12-07", "paperStart": "2026-12-07T03:45:00Z", "channels": 100, "batch": "J", "list": "the owner's 100-channel Indian stock-intraday list (4 Dec 2026)", "videos": 353, "read": 306, "noTranscript": 12, "unreadable": 59, "noStrategy": 50, "whisper": 47, "coded": 115, "notCoded": 215, "incomplete": 98, "duplicates": 19, "blocked": 41, "concept": 57, "checked": 115, "capital": 1000000, "source": "youtube_v2"};
 export const IV2B: Iv2bStrategy[] = [
  {
   "id": "J01-01",
@@ -30194,6 +30194,68 @@ export const IV2B_NOT: Iv2bNotCoded[] = [
   ]
  },
  {
+  "id": "J21-08",
+  "name": "Trade only the market's side: NIFTY 50 on Heikin Ashi with a 10- or 20-period EMA (two green candles above it = an up move, buys only), the watch-list split into expected risers and fallers",
+  "channel": "Nitin Bhatia",
+  "videos": [
+   {
+    "v": "A7AEyJxccRU",
+    "title": "Intraday BUY or SELL - How to Decide | HINDI"
+   }
+  ],
+  "status": "concept",
+  "reason": "a market-direction filter for the buy-or-sell choice: NIFTY 50 on Heikin Ashi with a 10- or 20-period EMA (two green candles above it = an up move, buys only; the down side, sells), the watch-list split by the trader into expected risers and fallers and only the market's side traded, waiting while the market has no direction; no entry trigger, stop-loss or target (his two-green-15-minute-candles rule is cut off in the transcript at 14:32)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a market-direction filter that decides buy or sell for the day: no entry trigger for a stock, no stop-loss and no target",
+   "the expected-up and expected-down sets are the trader's own judgment",
+   "his rule for two consecutive green 15-minute candles is cut off at 14:32, where a transcript window ends mid-sentence"
+  ]
+ },
+ {
+  "id": "J21-09",
+  "name": "High-beta trending shortlist: investing.com screener with a market-cap floor, beta above 1.5 and strong buy (sell) on all five timeframes; the set on the market's side",
+  "channel": "Nitin Bhatia",
+  "videos": [
+   {
+    "v": "HORc7OFYl_Q",
+    "title": "Trending Intraday Stocks with HIGH Beta Value (HINDI)"
+   }
+  ],
+  "status": "concept",
+  "reason": "an investing.com screener for the watch-list: a market-cap floor (150B in the example), beta above 1.5, the site's strong buy (strong sell) on all five timeframes from 15 minutes to monthly, the set on the market's side of the day, then confirmed with his own setups; no entry, stop-loss or target; it also needs the site's technical ratings and beta, which the desk does not have",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a stock screener for the watch-list with no trade plan: no entry, stop-loss or target (the trade comes from his own setups in other videos)",
+   "it also needs investing.com's technical ratings (how strong buy is computed is not given) and beta values, which the desk does not have",
+   "150B and 1.5 are example values"
+  ]
+ },
+ {
+  "id": "J21-10",
+  "name": "The 'safest' trade: an NR4, highly volatile, high-beta stock traded at the open when the advance / decline ratio, the sector, the stock's trend (two of 40-day EMA, Fibonacci, candlesticks) and the Heikin Ashi + Stochastic RSI breakout direction all agree",
+  "channel": "Nitin Bhatia",
+  "videos": [
+   {
+    "v": "ObJIK7pxwOw",
+    "title": "Complete Guide on Intraday Trade (HINDI)"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the 'safest' trade: an NR4 (daily) or 15-minute Bollinger-squeeze stock that is highly volatile and high-beta, traded at the open in the direction on which the advance / decline ratio at the open, the sector, the stock's trend (two of 40-day EMA, daily Fibonacci, candlestick patterns) and his Heikin Ashi + Stochastic RSI breakout reading agree: no stop-loss; the exit is cut off in the transcript (17:52-18:22, it refers to his Stochastic RSI / Heikin Ashi video), only the example's 2-2.5% profit is said; the breakout rule is only shown on the chart; it also needs the advance / decline ratio and sector-index bars",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no stop-loss is given",
+   "the exit is cut off at 17:52-18:22 (he refers to his Stochastic RSI and Heikin Ashi video) and only the example's 2-2.5% profit is said",
+   "the Heikin Ashi + Stochastic RSI breakout rule is only shown on the chart",
+   "the NR4 size test, the volatility measure and the Fibonacci and candlestick readings are by eye",
+   "it needs the advance / decline ratio at the open and sector-index bars, which the desk does not have"
+  ]
+ },
+ {
   "id": "J22-02",
   "name": "ATR stop for breakouts: the stop 2x (or 3x) the 14-period ATR from the entry, the target 1.5-2 times the risk (daily)",
   "channel": "Trading Chanakya",
@@ -30882,6 +30944,26 @@ export const IV2B_NOT: Iv2bNotCoded[] = [
   ]
  },
  {
+  "id": "J36-02",
+  "name": "Sector laggards: the peers of a sector's leader that is up 2-4% by 10:00 without news, bought above the ATP once they sustain there, stop below, 2-3% target",
+  "channel": "Sunil Minglani",
+  "videos": [
+   {
+    "v": "6UtalrKC7LE",
+    "title": "Intraday का सबसे बड़ा राज़ | Biggest Secret for Intraday Trading | Ep-99 | www.sunilminglani.com"
+   }
+  ],
+  "status": "blocked",
+  "reason": "sector laggards (the peers of a sector's leader that is up 2-4% by 10:00 without big news, bought when they sustain above the ATP, stop below, 2-3% target): needs each stock's sector to find the peers and the day's news to tell a news-driven move, neither on the desk; 'a stop below' is not measured (Whisper transcript, 7 Dec)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the selection needs each stock's sector (to find the leader's peers) and the day's news (only a leader moving without news counts",
+   "a news-driven sector move is skipped), neither of which the desk has",
+   "\"a stop below\" (the ATP, or the entry candle?) and \"sustains above the ATP\" are not measured"
+  ]
+ },
+ {
   "id": "J37-01",
   "name": "Evening homework: the best daily chart of each sector; next morning trade the strongest sector's stock on its 15-minute breakout",
   "channel": "Kunal Saraogi",
@@ -31035,6 +31117,25 @@ export const IV2B_NOT: Iv2bNotCoded[] = [
   "module": "",
   "missing": [
    "no target or exit is stated, the stop is either ATR-based (multiple not given) or a recent big candle's low, and the 15-minute trend is read by eye"
+  ]
+ },
+ {
+  "id": "J41-02",
+  "name": "Stock selection one day before from the present situation: the companies that gain or lose from the news (pharma in the lockdown, airlines hurt); no trade plan",
+  "channel": "Trading Panthulu",
+  "videos": [
+   {
+    "v": "WYEmN_9pJeY",
+    "title": "Stock Selection | Intraday Stock Selection Best Strategy | How to select Stocks | Trading Panthulu |"
+   }
+  ],
+  "status": "concept",
+  "reason": "stock selection one day before from the present situation (the companies that gain or lose from the news: pharma such as Cipla and Dr Reddy's in the lockdown, IndiGo): no readable entry, stop or exit; about two thirds of the Whisper transcript (7 Dec) is repetition loops",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a news / business-situation stock selection (who gains or loses from the present situation) with no readable entry, stop or exit",
+   "about two thirds of the Whisper transcript (7 Dec) is repetition loops, so any rule given in those passages is lost"
   ]
  },
  {
@@ -32164,6 +32265,27 @@ export const IV2B_NOT: Iv2bNotCoded[] = [
    "the target is only a minimum (7-8 rupees on 1,330, about 0.5%) with the stop raised above the entry by a distance not stated",
    "\"big candle\" is not quantified",
    "the gap-up / gap-down remark (12:44) is lost in a loop"
+  ]
+ },
+ {
+  "id": "J81-04",
+  "name": "NIFTY 50 gainers / losers under Rs 500 with a one-month-high volume: the first 15-minute candle broken by a close in the list's direction (the stop's place and the target cannot be read)",
+  "channel": "Trading India",
+  "videos": [
+   {
+    "v": "Verfdhf3phU",
+    "title": "Intraday Trading || Stock Selection + Strategy for Beginner || 99% working || Trading India"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the Whisper transcript (large-v3-turbo, 7 Dec; 4274 words) reads the selection (NIFTY 50 gainers / losers under Rs 500 whose traded quantity is the month's highest, checked after 7 PM) and the entry (after the first 15 minutes, a 15-minute close beyond the first 15-minute candle's high / low in the list's direction, entered 25-50 paise beyond); the stop is only pointed at on the chart ('SL right below this', 26:08; 'stop loss here at 32', 29:19) and the target is left to the trader (1-1.5%; his own candle-based target has garbled numbers)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the stop's place is only pointed at on the chart (\"SL right below this\", 26:08",
+   "\"enter here at 33, stop loss here at 32\", 29:19): below the first candle's line or below the breakout candle cannot be told",
+   "the target is left to the trader (1-1.5%), and his own target from the candle's open and low (27:26-28:09) has garbled numbers",
+   "how a loser's level is broken \"properly\" for a buy is not defined (22:35)"
   ]
  },
  {
@@ -33658,12 +33780,12 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2025-10-14",
     "role": "extra",
     "minutes": 14,
-    "captions": "YouTube captions (hi)",
-    "what": "not readable: the only caption track ('hi') has 2 words ('Ravindra Rokade'); nothing to read"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "no strategy: Ravindra Rokade (Stock Niti) on how his strategy came about (Hindi, October 2025), read from a Whisper transcript (7 Dec, large-v3-turbo; the video's only caption track has two wor"
    }
   ],
   "coded": [],
-  "skipped": "the pointer jnZ7nuup164 is a volume-imbalance concept talk (J15-01); ASYdKxZ9jIg shows the day's trades with the entries only on the charts (J15-02 incomplete); fw_flL7C_UI, read from its Whisper transcript (6 Dec), is a sarcastic talk on bad habits with no method; Iabq6NaWqVE has only a broken caption track (unreadable); nothing coded"
+  "skipped": "the pointer jnZ7nuup164 is a volume-imbalance concept talk (J15-01); ASYdKxZ9jIg shows the day's trades with the entries only on the charts (J15-02 incomplete); fw_flL7C_UI, read from its Whisper transcript (6 Dec), is a sarcastic talk on bad habits with no method; Iabq6NaWqVE (only a 2-word caption track), read from its Whisper transcript (large-v3-turbo, 7 Dec), tells how his volume-imbalance strategy came about, with no rule (no strategy); nothing coded"
  },
  {
   "pos": 16,
@@ -33914,8 +34036,8 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2017-08-23",
     "role": "extra",
     "minutes": 16,
-    "captions": "",
-    "what": "not readable: no captions in any language; not in the six Whisper slots"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J21-08 (concept)"
    },
    {
     "id": "HORc7OFYl_Q",
@@ -33923,8 +34045,8 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2018-08-03",
     "role": "extra",
     "minutes": 13,
-    "captions": "",
-    "what": "not readable: no captions in any language; not in the six Whisper slots"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J21-09 (concept)"
    },
    {
     "id": "ObJIK7pxwOw",
@@ -33932,12 +34054,12 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2018-08-25",
     "role": "extra",
     "minutes": 24,
-    "captions": "",
-    "what": "not readable: no captions in any language; not in the six Whisper slots"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J21-10 (incomplete)"
    }
   ],
   "coded": [],
-  "skipped": "no captions on any of the four picks; the pointer IxCCbryVNGY was read from its Whisper transcript (6 Dec, long repetition loops): seven watch-list techniques, stock selection only (J21-01..J21-07 not coded); the three extras stay without a transcript"
+  "skipped": "no captions on any of the four picks; the pointer IxCCbryVNGY was read from its Whisper transcript (6 Dec, long repetition loops): seven watch-list techniques, stock selection only (J21-01..J21-07 not coded); the extras A7AEyJxccRU (buy or sell by the NIFTY 50 Heikin Ashi direction, J21-08 concept) and HORc7OFYl_Q (an investing.com high-beta screener with strong buy / sell on five timeframes, J21-09 concept) were read from Whisper transcripts (large-v3-turbo, 7 Dec): stock selection again, no entry, stop or target; ObJIK7pxwOw (his whole intraday process on one Jain Irrigation trade: NR4 / volatility / beta selection, advance / decline ratio, sector, stock trend, Heikin Ashi + Stochastic RSI breakout direction) was read from its Whisper transcript (large-v3-turbo, 7 Dec): no stop-loss and the exit cut off (J21-10 incomplete)"
  },
  {
   "pos": 22,
@@ -34640,7 +34762,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "role": "extra",
     "minutes": 14,
     "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
-    "what": "no caption track; Whisper transcription pending"
+    "what": "J36-02 (blocked)"
    },
    {
     "id": "tTfuoDHfryg",
@@ -34653,7 +34775,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
    }
   ],
   "coded": [],
-  "skipped": "the owner's pointers tmL3P2GkCfE and EE3AftNnVNk were read by earlier studies (shortlist, top20)"
+  "skipped": "the owner's pointers tmL3P2GkCfE and EE3AftNnVNk were read by earlier studies (shortlist, top20); 6UtalrKC7LE read from a Whisper transcript on 7 Dec (J36-02 blocked)"
  },
  {
   "pos": 37,
@@ -34833,7 +34955,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "role": "pointer",
     "minutes": 19,
     "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
-    "what": "not readable: Telugu speech auto-captioned as Hindi: gibberish"
+    "what": "J41-02 (concept) - partly readable: Telugu speech auto-captioned as Hindi: gibberish; the Whisper transcript of 7 Dec (large-v3-turbo, Telugu, 638 words) is about two thirds repetition loops, its readable fragments give only the selection idea (J41-02, concept)"
    },
    {
     "id": "jyjSH2M_76o",
@@ -34866,7 +34988,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
   "coded": [
    "J41-01"
   ],
-  "skipped": "the pointer WYEmN_9pJeY is unreadable; the other stock-selection video (jyjSH2M_76o) read from its English auto-dub"
+  "skipped": "the pointer WYEmN_9pJeY's caption track is unreadable and its Whisper transcript (7 Dec) mostly loops: a concept only (J41-02); the other stock-selection video (jyjSH2M_76o) read from its English auto-dub"
  },
  {
   "pos": 42,
@@ -36836,11 +36958,11 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "role": "extra",
     "minutes": 31,
     "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
-    "what": "not readable: no captions; not transcribed (the six Whisper runs went to the pointers and the most promising extras)"
+    "what": "J81-04 (incomplete) - partly readable: no captions; read on 7 Dec from a Whisper (large-v3-turbo, 4274 words) transcript, readable apart from loops at 08:57, 13:58, 21:06 and 26:38; the stop and his own target are pointed at on the chart (J81-04 incomplete)"
    }
   ],
   "coded": [],
-  "skipped": "pointer blocked (delivery data); the EMA 9 / 55 video (no captions) re-transcribed on 6 Dec with Whisper large-v3-turbo: entry and timeframe readable, the stop's place is not (J81-03 incomplete); one more without captions not transcribed; one concept"
+  "skipped": "pointer blocked (delivery data); the EMA 9 / 55 video (no captions) re-transcribed on 6 Dec with Whisper large-v3-turbo: entry and timeframe readable, the stop's place is not (J81-03 incomplete); the stock selection + strategy video (no captions) transcribed on 7 Dec with large-v3-turbo: selection and entry readable, the stop only pointed at on the chart (J81-04 incomplete); one concept"
  },
  {
   "pos": 82,
@@ -37666,7 +37788,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "role": "pointer",
     "minutes": 4,
     "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
-    "what": "not readable: the only caption track is a 17-word English auto-caption of Telugu speech"
+    "what": "not readable: the only caption track is a 17-word English auto-caption of Telugu speech; the Whisper transcript of 7 Dec (large-v3-turbo, Telugu, 199 words) is repetition loops from start to end: only the word 'stock' can be read"
    },
    {
     "id": "G-FiPZ1upas",
@@ -37701,6 +37823,6 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
    "J100-03",
    "J100-04"
   ],
-  "skipped": "taken as UCBCWqMSFoEZH66obszZwYFQ; the pointer is an unreadable Telugu auto-caption; three extras read, two methods coded from one of them (J100-03, J100-04) and one from another (J100-02)"
+  "skipped": "taken as UCBCWqMSFoEZH66obszZwYFQ; the pointer is an unreadable Telugu auto-caption (its Whisper large-v3-turbo transcript of 7 Dec is repetition loops throughout); three extras read, two methods coded from one of them (J100-03, J100-04) and one from another (J100-02)"
  }
 ];

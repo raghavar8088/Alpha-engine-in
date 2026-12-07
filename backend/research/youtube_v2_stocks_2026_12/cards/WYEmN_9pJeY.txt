@@ -1,0 +1,15 @@
+video: WYEmN_9pJeY
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Panthulu's "Stock Selection | Intraday Stock Selection Best Strategy" (Telugu, April 2020; the owner's pointer for this channel; the description says stock selection for intraday one day before), read from a Whisper transcript made on this PC on 7 Dec 2026 (large-v3-turbo, Telugu, 638 words); its only caption track was a Hindi auto-caption of the Telugu speech (gibberish). About two thirds of the transcript is repetition loops, so only fragments can be read: the question is which stock to trade from tomorrow; choose by the present situation (in the coronavirus lockdown), i.e. which companies gain or lose from it - a medicine maker such as Cipla or Dr Reddy's, Hindustan Unilever, and IndiGo (did it rise or fall?) are his examples - and decide on your own. No entry, stop or exit for a trade can be read, so the selection idea is recorded as a concept, not coded.
+instruments: NSE stocks (Cipla, Dr Reddy's, Hindustan Unilever, IndiGo)
+timeframes: not stated
+style: intraday
+= J41-02 | Stock selection one day before from the present situation: the companies that gain or lose from the news (pharma in the lockdown, airlines hurt); no trade plan
+R setup E 06:30 | The question: in which stock to trade from tomorrow. | "రేపర్నించి ఏ స్టాక్ లో ట్రేడ్ చేయాలి అనే కొశన్"
+R setup E 07:00 | Because of the coronavirus (and the government's lockdown), | "కరోనవారస్ వళలా కోవర్నింవళా"
+R setup E 09:30 | choose the stock to trade by the present situation. | "ప్రెజండు సుచువేశన ప్రకారం ఏ స్టాక్ లో ట్రేడ్ చేయాలియానే"
+R setup E 11:30 | For example a medicine maker, Cipla or Dr Reddy's. | "మేడిసిన్ చేసే కంపిన్ సిప్లా గాని డోక్టర్ రెడిగాన్"
+R setup E 17:04 | IndiGo: did it rise or fall? | "ఇండిగో సార పెరిగిందా"
+R setup E 17:38 | Stock selection: see in which companies there is profit or loss. | "ఏయే కంపిన్లో లాబా లోస్సుంది అనే విషమ చూడంతి"
+T concept | a news / business-situation stock selection (who gains or loses from the present situation) with no readable entry, stop or exit; about two thirds of the Whisper transcript (7 Dec) is repetition loops, so any rule given in those passages is lost

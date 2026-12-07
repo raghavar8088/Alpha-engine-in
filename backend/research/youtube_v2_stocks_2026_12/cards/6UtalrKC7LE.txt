@@ -1,0 +1,25 @@
+video: 6UtalrKC7LE
+topic: india_stocks
+module: intraday-stocks
+summary: Sunil Minglani's "Biggest secret for intraday trading" (Bazaar Bites episode 99, Hindi, November 2018), read from a Whisper transcript made on this PC on 7 Dec 2026 (large-v3-turbo); clear, with a few repeated sentences. Intraday stocks move in groups (sectors), together and not one by one. Wait until about 09:30-10:00 for the morning noise to settle, note which stocks are up 2-4%, and see which sector is moving; when the sector's top stock rises without any big news, do not trade it (its stop would now be large) but its peers in the same sector, which follow within an hour or two (often around 11-12), avoiding very poor-quality names. Enter with his ATP rule from earlier videos: when the stock comes above its ATP (the average traded price) and sustains there, buy with a stop below and ride it while it holds above the ATP; exit where 2-3% profit comes, without carrying overnight. A news-driven move (one stock up 10% on news, or a whole sector up 8-9% on big news such as crude) does not pull its peers the same day, so skip it; the mirror works for falling stocks. He still advises non-experts to stay away from intraday. The method needs each stock's sector and the day's news, which the desk does not have, so it is not coded.
+instruments: NSE stocks (HDFC Bank, State Bank of India)
+timeframes: intraday
+style: intraday
+= J36-02 | Sector laggards: the peers of a sector's leader that is up 2-4% by 10:00 without news, bought above the ATP once they sustain there, stop below, 2-3% target
+R market E 03:23 | Intraday, stocks perform in groups (sectors), together, not one by one. | "intraday ke andar jo stock hain vo groups men perform karate hain"
+R session E 04:37 | Wait until about 09:30-10:00 and let the morning noise settle. | "saare nog vaze das vaze tak intajaar keejie dekhie kyaa ho rahaa hai"
+R setup E 04:46 | Note the stocks that are performing well, up 2-3-4%. | "kaun-kaun se stock jo hain vo achchhe perform kar rahe hain"
+R setup E 05:03 | Do not trade those: trade the stocks around them (their peers). | "saudaa hamako banaanaa hai jo stock usake aas paas ke hain"
+R filter E 05:07 | The peer should not be of very poor quality. | "bahut hee kharaab quality praphiti vaalaa naheen honaa chaahie"
+R setup E 06:09 | If the sector's top stock is standing up, its peers follow within an hour or two. | "us sector kaa top jo stock hai agar vo upar kharaa huaa hai"
+R filter E 06:55 | A stock moving on news does not mean its peers move today. | "usamen koee khabar lagee huee hai"
+R filter E 07:29 | Take the peers of a stock that moves without any big news. | "jo binaa kisee baree khabar ke chal rahaa hai"
+R no_trade E 09:16 | A whole sector up 8-9% on big news: no need to go there intraday (the stop is too big). | "vahaan par aapako jaane kee intraade men jaroor naheen hai"
+R entry E 08:13 | When the stock comes above the ATP and starts to sustain, | "80 pee ke upar jab vo stok aake sustain karanaa shuroo karen"
+R stop E 08:18 | buy it there with a stop below. | "vahaan par usako buy karake neeche kaa stop loss lagaaeee"
+R exit E 09:55 | Ride it as long as it sustains above the ATP. | "ATP ke oopar jab tak vo sasten kar rahaa hai"
+R target E 08:21 | Where 2-3% profit comes, get out (no carrying). | "jahaan par aapako lage 2-3% kaa profit aa rahaa hai vahaan se baahar nikal jaaeee"
+R entry E 02:41 | His ATP rule: above the ATP buy, below it sell, never the opposite. | "ATP ke agar upar ho to aap baaee kar sakate hain"
+R setup E 10:18 | First note which stock moves up or down without news, then take positions in its peers. | "kaun se stok men khabar naheen hai phir bhee chal rahaa hai upar yaa neeche"
+R session E 11:33 | In a group the next stocks move around 11-12. | "usake baad vaale 11-12 baje ke aasapas"
+T blocked | the selection needs each stock's sector (to find the leader's peers) and the day's news (only a leader moving without news counts; a news-driven sector move is skipped), neither of which the desk has; "a stop below" (the ATP, or the entry candle?) and "sustains above the ATP" are not measured

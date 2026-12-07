@@ -1,7 +1,7 @@
 video: ckYdsybF-xA
 topic: india_stocks
 module: intraday-stocks
-summary: Stock Market Telugu Tips: how to select stocks for intraday trading (the owner's pointer, 4 minutes). The only caption track is an English auto-caption of Telugu speech with 17 words: unreadable, so no rule can be taken.
+summary: Stock Market Telugu Tips: how to select stocks for intraday trading (the owner's pointer, 4 Nov 2024, Telugu, 4 minutes). The only caption track is a 17-word English auto-caption of Telugu speech; the Whisper transcript of 7 Dec (large-v3-turbo, Telugu, 199 words) is repetition loops from start to end ("stock stock ...", "kaara kaara ...", "kindi kindi ..."): nothing but the word "stock" can be read, so no rule can be taken. Recorded as unreadable.
 instruments: NSE stocks
 timeframes: intraday
 style: intraday

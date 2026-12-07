@@ -1,0 +1,25 @@
+video: A7AEyJxccRU
+topic: india_stocks
+module: intraday-stocks
+summary: Nitin Bhatia's 'Intraday BUY or SELL - How to Decide' (Hindi, 2017), read from a Whisper transcript (7 Dec, large-v3-turbo) in which several 30-second windows end mid-sentence. Before trading the watch-list, read the market's direction from the NIFTY 50 chart on investing.com drawn as Heikin Ashi with a 10- or 20-period exponential moving average: two green Heikin Ashi candles with NIFTY above the EMA mean an up move, so take only buy (long) trades, and the market's down side means sells; split the watch-list into the stocks you expect to rise and those you expect to fall and trade only the set on the market's side (his day: 6 of 10 expected up in an up market, so only those 6), and wait while the market has no direction. His examples: Lupin, down 33% in 3-4 months, rose 1.21% on an up-market day, so a short would have hit its stop; 36 NIFTY stocks advanced and no decliner fell more than 2%. He prefers 15-minute candles (the site's 15-minute chart failed, so 5-minute candles are shown), and the sentence with his own rule for two consecutive green 15-minute candles is cut off at 14:32. It is a market-direction filter for the buy-or-sell choice with no entry trigger, stop-loss or target, so it is not coded (J21-08 concept).
+instruments: NIFTY 50 (direction); NSE stocks (watch-list)
+timeframes: 15m, 5m
+style: intraday
+= J21-08 | Trade only the market's side: NIFTY 50 on Heikin Ashi with a 10- or 20-period EMA (two green candles above it = an up move, buys only), the watch-list split into expected risers and fallers
+R setup E 01:30 | First find the market's direction (its trend) for the day. | "aapako sabase pahale jaananaa paregaa ki aaj market kee dishaa kyaa hai yaa usakaa trend kyaa hai"
+R market E 02:00 | Open the NIFTY 50 chart on investing.com. | "aap investing.com kee website kholee aur vahaan pe aap nifty 50 search box men search karen"
+R indicator E 03:00 | Switch the chart to Heikin Ashi. | "to ab aapakaa ye haikan chaart aa gayaa"
+R indicator E 03:49 | Draw an exponential moving average; he prefers a 10 or 20 line. | "ek veediyo men pataayaa thaa ki main 10 din yaa 20 din kee line prefer karataa hoon"
+R setup E 04:00 | Two green Heikin Ashi candles with NIFTY above the EMA mean the market is in an up move (uptrend). | "agar do aapakee green candles hain aur price aapakaa jo yah exponential moving average se upar hai"
+R filter E 04:28 | Then execute only buy calls (long positions) intraday. | "us samay aap sirph intraday men buy calls hee execute karie yaa long position banaaeee"
+R no_trade E 04:40 | A short then has a high probability of a loss: trade only in the market's direction. | "aap is samay agar short karenge to aapakee jo probability hai loss hone kee vo high rahegee"
+R setup E 06:01 | Split the watch-list into a set you expect to rise and a set you expect to fall. | "ek set aisaa hogaa jisamen aapako lagegaa ki ye stock upar jaaenge"
+R filter E 06:01 | When the market goes up, focus on the buy set (the down-market sentence is cut off at 06:31). | "to agar market upar jaa rahee hai to aap buy vaale stocks pe focus karie"
+R no_trade E 06:31 | With no trade taken yet, wait until the market moves in some direction. | "agar aapane abhee koee tred naheen liyaa to abhee intijaar karie jab tak maarkit kisee dishaa men moov naheen karatee"
+R setup E 12:42 | In a down market the stock in a downtrend pays more; in an up market the stock in an up move. | "jab aapakee maarkit agar daaun saaid men hai to jo stok daaun trend men hai vo jyaadaa aapako achchhaa munaafaa degaa"
+R setup E 13:42 | His day: he traded only the 6 watch-list stocks he expected to rise. | "to mainne unhee 6 stocks men trading karanee koshish kee"
+R setup E 13:59 | In a falling market he would have focused on the other 4. | "to main un 4 stocks pe focus karataa"
+R timeframe E 11:18 | 15 minutes is his favourite chart. | "vaise 15 minit meraa phevaret chaart hai"
+T concept | a market-direction filter that decides buy or sell for the day: no entry trigger for a stock, no stop-loss and no target; the expected-up and expected-down sets are the trader's own judgment; his rule for two consecutive green 15-minute candles is cut off at 14:32, where a transcript window ends mid-sentence
+U At 14:32 he starts 'my method is: when 2 consecutive green candles form on the 15-minute chart, then' and the transcript window ends; the rest of the rule is lost.
+C performance | 14:02 | trading in the market's direction raises the profit and makes a stop-loss hit much less likely | claimed, not verified | "aapakee stop los heet hone kee probiltee bhee kaaphee kam ho jaatee hai"

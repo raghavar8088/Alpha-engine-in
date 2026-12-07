@@ -1,7 +1,22 @@
 video: TbGMfnOt_DA
 topic: india_stocks
 module: intraday-stocks
-summary: A TradeSmart session (2021, 34 minutes) on the ADX for trend identification in intraday and swing trading. The only caption track is a Hindi auto-caption of a largely English talk: it is garbled throughout (fragments such as "plus DI", "minus", "25", "stop loss" and "partial profit" survive), so no rule can be read. Unreadable; Whisper could rescue it.
-instruments: NSE stocks
+summary: A TradeSmart webinar by Shubham Karodi (Taking Forward institute, English, 2021, 34 minutes; read from a Whisper transcript, large-v3-turbo, 7 Dec) on the ADX for intraday and swing trading: +DI above -DI is an uptrend (the mirror a downtrend), the ADX (14) measures the trend's strength - under 20 a range or a coming breakout, 25 the early stage of a trend, above 50 extreme (avoid new trades); stay with a trend while the ADX holds above 25 and take the profit out when it falls below 25; a divergence of the ADX peaks warns to tighten stops or book part. Read price first and confirm with candles or the RSI; 'not a holy grail'. Examples: Reliance on 5 minutes (a DI cross, then the ADX rising through 20-25: about Rs 17 and Rs 15 moves) and on daily bars (a short after the DI cross and the ADX crossing 25 in February 2020). No stop-loss is given and the exit (the ADX back under 25) does not limit a loss, since the ADX also rises in a trend against the trade: G89-07 incomplete (close to G99-03, Streak's DMI cross with the ADX above 25 coded with a 5% / 10% stop and target).
+instruments: NSE stocks (Reliance in the examples)
 timeframes: 5m, 1d
-style: intraday
+style: intraday; swing
+= G89-07 | ADX trend entry: +DI above -DI (or below) with the ADX rising through 20-25, out when the ADX falls back under 25
+R setup E 04:45 | +DI above -DI: the market trends up (the mirror down). | "plus dmi is above minus dmi"
+R indicator E 05:59 | The ADX's default setting is 14 bars. | "the default setting is basically 14 bars"
+R no_trade E 07:53 | With the ADX at 0-10 do not trade. | "it is recommended not to trade on that particular range"
+R setup E 08:41 | An ADX at 25 is the early stage of a trend. | "adx is about 25 reading that's the early stage of any trend"
+R no_trade E 09:13 | Above 50 no new trade. | "if it is going above 50 then it is not recommended to take trade over there"
+R entry E 10:06 | Traders enter when the ADX reads above 25. | "many traders in the market they use adx reading about 25 to take a trade basis trade entries"
+R exit E 13:52 | Once the ADX falls below 25, take the profit out. | "as soon as it goes below 25 then you should you should take out"
+R management E 18:52 | An ADX divergence: tighten the stop or book part. | "it may be appropriate to either tighten your stop losses or take partial profit in your positions"
+R entry E 21:50 | After the breakout bar, wait for another bar in the same direction. | "we can wait for another bar to happen if it is goes in the same direction then we can take entry over there"
+R filter E 24:36 | Always combine with price action and another momentum indicator. | "you should always mix indicators with price action and confirmation with another momentum indicator"
+R entry E 27:09 | Intraday (5 minutes): the ADX crossing about 20 or reaching 25 is a good entry. | "as soon as it's crossed between about 20 or reaching 25 that's a very good entry to take a trade"
+T incomplete | no stop-loss is given (only 'tighten your stop losses', 18:52) and the exit on the ADX falling below 25 does not limit a loss: the ADX measures strength in either direction, so a trend against the trade keeps it above 25; the confirmation by price action, candles or the RSI is left to the trader, and the entry level is 20 or 25
+C performance | 27:49 | about Rs 17 on Reliance in 20-25 minutes | a 24 September session, his chart, not verified | "easy entry and take easy profit for around 17 rupees"
+C performance | 33:00 | about Rs 300-400 on a daily Reliance short | February-March 2020, his chart, not verified | "so 300 400 rupees profit easily"

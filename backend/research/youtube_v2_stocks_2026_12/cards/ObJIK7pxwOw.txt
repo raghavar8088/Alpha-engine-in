@@ -1,0 +1,35 @@
+video: ObJIK7pxwOw
+topic: india_stocks
+module: intraday-stocks
+summary: Nitin Bhatia's 'Complete Guide on Intraday Trade' (Hindi, August 2018), read from a Whisper transcript (7 Dec, large-v3-turbo) in which most of the 24 full 30-second windows end mid-sentence, the exit passage (17:52-18:22) among them. He sums up his 'safest' intraday process on one trade, Jain Irrigation sold at 77.25 on 24 August 2018 for about 2 rupees (2-2.5%). The watch-list stock must be a narrow-range NR4 stock on the daily chart (four days much smaller than the candles around them; a 15-minute Bollinger Band squeeze as an alternative), highly volatile (3.09%) and high-beta (2.2). The market's bias comes from the advance / decline ratio at the open (below 1 = bearish; NIFTY's points do not matter), then the sector's bias, then the stock's trend by two of his three methods (the 40-day EMA, Fibonacci on the daily chart, candlestick patterns such as bearish engulfing and three outside down), and the breakout's direction from his Heikin Ashi and Stochastic RSI setup, read on the chart the night before; when all agree he trades that direction at the open, and a trade against the market (his Vedanta buy) is 'risky'. No stop-loss is given, the exit is cut off (it refers to his Stochastic RSI and Heikin Ashi video) and the setup's own rules are only shown on the chart, so it is not coded (J21-10 incomplete).
+instruments: NSE stocks (his watch-list: Jain Irrigation, Jindal Steel, Indian Bank, Vedanta, Karnataka Bank, GSFC)
+timeframes: 1d, 15m
+style: intraday
+= J21-10 | The 'safest' trade: an NR4, highly volatile, high-beta stock traded at the open when the advance / decline ratio, the sector, the stock's trend (two of 40-day EMA, Fibonacci, candlesticks) and the Heikin Ashi + Stochastic RSI breakout direction all agree
+R setup E 04:28 | Stock selection: a narrow-range stock, checked for volatility. | "narrow range vaalee strategy men follow kar rahaa hoon aur doosaraa jo hai dosto volatility ko check karataa hoon"
+R setup E 04:28 | And high-beta: all three conditions must be fulfilled. | "aur yah jo saare stocks hain yah high beta stocks hain to yahaan pe teenon condition fulfill honee chaahie hain"
+R setup E 06:14 | NR4: four daily candles much smaller than the candles around them. | "comparison men chaar candles bahut chhote thee to ye stock nr4 kee category men fit baithataa hai narrow range 4"
+R timeframe E 06:23 | The narrow range is found on the daily chart. | "ki narrow range find out karane ke lie aapako daily kaa chart lenaa hai"
+R setup E 07:13 | Alternative: a Bollinger Band squeeze on the 15-minute chart. | "bolingar baind kaa istamaal kar sakate hain, 15 minat ke chaart ke upar,"
+R filter E 07:40 | The example's values: volatility 3.09%, beta 2.2. | "voletilitee isake andar haaee thee 3.09% betaa jo hai 2.2 haaee betaa stok thaa"
+R filter E 08:33 | The market's bias is read from the advance / decline ratio. | "agar aapako market kaa baais dekhanaa hai to aapako advance to decline ratio dekhanee zarooree hai"
+R filter E 08:39 | At the open the ratio was below 1: a bearish bias. | "jab kal subah market open huee thee to advance to decline ratio jo thee vo less than 1 thee"
+R filter E 08:21 | NIFTY's points up or down do not matter. | "200 point upar thee un sab cheejon kaa koee relevance naheen hai"
+R filter E 09:02 | Then the bias of the stock's sector. | "ki ye jo stock jis sector kaa hai us sector kaa bias kis taraph hai"
+R no_trade E 09:21 | No trade when the market's and the sector's directions are opposite. | "trade kyon naheen letaa kyonki haan par market kee dishaa aur sector kee dishaa donon vipareet hain"
+R setup E 09:27 | The safest trade: the market's, the sector's and the stock's trends and the breakout's direction all point one way. | "safest trade vo hotaa hai jab market kaa trend, sector kaa trend, stock kaa trend, breakout kee dishaa"
+R setup E 11:49 | The stock's trend: when two of his three methods say bearish, it is bearish. | "teenon men se agar do jo tareeke hain, agar mujhe bataa rahe hain ki haan yahaan pe bearish trend hai"
+R indicator E 11:58 | One method: the 40-day exponential moving average (the stock traded below it). | "ki 40 din kaa jo exponential moving average hai, aap dekh sakate hain ki ye stock usase neeche trade"
+R indicator E 12:28 | Another: Fibonacci levels plotted on the daily chart. | "to Fibonacci daily chart ke upar hee plot karanee hai"
+R indicator E 13:36 | Another: candlestick patterns (bearish engulfing and three outside down in the example). | "Engulfing Bearish aur Three Outside Down Bearish yah do pattern bane"
+R no_trade E 13:36 | Without a clear stock trend a trade is not safe. | "agar stock kaa trend aapako clear naheen hai to vahaan pe trade lenaa khatre se khaalee naheen hai"
+R setup E 14:36 | The breakout's direction comes from his trading setup: Heikin Ashi and Stochastic RSI. | "yahaan pe mainne heke neshee aur Stochastic RSI kaa istamaal kiyaa"
+R setup E 15:04 | It is read from the Stochastic RSI's direction on the chart (the last candle, 23 August). | "aap Stochastic RSI kee dishaa dekh sakate hain"
+R entry E 17:23 | Only a sell, provided the market (and the stock's sector) is bearish that day. | "mujhe keval stock ke andar sell trade lenaa hai provided market bearish ho aaj ke din"
+R entry E 17:47 | When the market opened he sold. | "jo market open huee, to doston yahaan pe mainne sell trade liyaa"
+R entry E 17:52 | At 77.25, all his conditions being met. | "vo 77.25 paise ko sell kar diyaa kyonki meree saaree conditions fulfill ho rahee thee"
+R exit E 18:22 | He made about 2 rupees, about 2%; the whole move can never be captured. | "doston yahaan pe mujhe 2 rupe kaa profit huaa jo ki lagabag 2 paratishat kaa profit hai"
+R no_trade E 21:02 | A trade against the market's bias (his Vedanta buy) is risky: its stop is more likely to be hit. | "yahaan pe aapake stop los hit hone kee sanbhaavanaa thoree jaadaa rahatee hai"
+T incomplete | no stop-loss is given; the exit is cut off at 17:52-18:22 (he refers to his Stochastic RSI and Heikin Ashi video) and only the example's 2-2.5% profit is said; the Heikin Ashi + Stochastic RSI breakout rule is only shown on the chart; the NR4 size test, the volatility measure and the Fibonacci and candlestick readings are by eye; it needs the advance / decline ratio at the open and sector-index bars, which the desk does not have
+U Most full 30-second windows of this transcript end mid-sentence, including the NR4 explanation (05:28), the trend methods (11:15, 11:58, 12:28), the breakout reading (15:07) and the exit and profit-booking passages (17:52, 18:22, 19:45).
+C performance | 09:41 | the safest trade's chance of a loss is almost zero | claimed, not verified | "isake andar aapake nukasaan hone kee probability almost zero hotee hai"

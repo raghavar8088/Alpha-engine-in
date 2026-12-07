@@ -71,11 +71,52 @@ def catalog_block(late_j: list[str], g: list[str]) -> str:
         "    ACCOUNTS.append(_a(_sid, YC6, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), \"V0\") for _m in _mkts]))\n")
 
 
+def deployed_g(catalog_text: str) -> list[str]:
+    a = catalog_text.index("YC6G_STRATEGIES = (\n")
+    b = catalog_text.index("\n)\n", a)
+    return re.findall(r"^    \('([A-Z]\d+-\d+)'", catalog_text[a:b], re.M)
+
+
+def refresh(d: Path) -> tuple[list[str], list[str]]:
+    """A desk that already carries list G, BEFORE its start (settings.YC6G_START_T): only catalog.py's YC6G_STRATEGIES
+    tuple is replaced by the registry's current list (new accounts start flat at the same minute); every other desk file
+    stays as it is. Refuses to drop an account the desk already has."""
+    from datetime import datetime, timezone
+    st = (d / "settings.py").read_text(encoding="utf-8")
+    m = re.search(r'PREMIUM_YC6G_START", "([^"]+)"', st)
+    if not m:
+        raise SystemExit("settings.py: YC6G_START_T's default not found")
+    start = datetime.fromisoformat(m.group(1).replace("Z", "+00:00"))
+    if datetime.now(timezone.utc) >= start:
+        raise SystemExit(f"list G's start ({m.group(1)}) has passed: a refresh now would replay the new books from it - "
+                         "give them a start of their own instead")
+    p = d / "catalog.py"
+    s = p.read_bytes().decode("utf-8")
+    if "\r\n" in s:
+        raise SystemExit("catalog.py has CRLF line endings; refresh the LF copy")
+    live = set(deployed_g(s))
+    late_j, g = ids(s)
+    gone = sorted(live - set(late_j + g))
+    if gone:
+        raise SystemExit(f"YC6G accounts on the desk missing from the registry (never remove a deployed book): {gone}")
+    head = "YC6G_STRATEGIES = (\n"
+    a = s.index(head)
+    b = s.index("\n)\n", a) + 3
+    new = catalog_block(late_j, g)
+    na = new.index(head)
+    nb = new.index("\n)\n", na) + 3
+    p.write_bytes((s[:a] + new[na:nb] + s[b:]).encode("utf-8"))
+    print(f"refreshed catalog.py: YC6G {len(live)} -> {len(late_j) + len(g)} accounts (the other desk files already carry list G)")
+    return late_j, g
+
+
 def main(folder: str, start_iso: str, dockerfile: str | None = None) -> tuple[list[str], list[str]]:
     d = Path(folder)
     cat = (d / "catalog.py").read_text(encoding="utf-8")
     if "YC6B_STRATEGIES" not in cat:
         raise SystemExit("list J's patch is not on this desk (YC6B_STRATEGIES missing): list G goes on top of it")
+    if "YC6G_STRATEGIES" in cat:
+        return refresh(d)                              # a top-up before list G's start: the catalog only
     late_j, g = ids(cat)
     if not g:
         raise SystemExit("no list-G strategy is registered")

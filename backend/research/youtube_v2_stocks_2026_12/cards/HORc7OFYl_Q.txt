@@ -1,0 +1,25 @@
+video: HORc7OFYl_Q
+topic: india_stocks
+module: intraday-stocks
+summary: Nitin Bhatia's 'Trending Intraday Stocks with HIGH Beta Value' (Hindi, 2018), read from a Whisper transcript (7 Dec, large-v3-turbo) in which several 30-second windows end mid-sentence. His basic intraday shortlist comes from the investing.com (India) stock screener: a market-cap floor (150B in the example) to avoid small stocks, beta above 1.5 (an example value) and the Technical tab's trend, keeping only the stocks rated strong buy on all five timeframes (15 minutes, hourly, daily, weekly, monthly) as the bullish set and strong sell on all five (Tata Motors that day) as the bearish set. On a day the market opens up, he drops the bearish set and focuses on the bullish one, and on the strong-sell set otherwise (the conditions are partly cut off in the transcript). He then confirms each stock with his own technical or trade setup from other videos and drops it without confirmation, and he computes beta himself because the websites' values are often wrong. It is a stock screener with no entry, stop-loss or target, and it needs the site's technical ratings and beta, so it is not coded (J21-09 concept).
+instruments: NSE stocks
+timeframes: 15m, 1h, 1d, 1w, 1M
+style: intraday
+= J21-09 | High-beta trending shortlist: investing.com screener with a market-cap floor, beta above 1.5 and strong buy (sell) on all five timeframes; the set on the market's side
+R setup E 00:15 | His intraday watch-list is made of high-beta stocks, normally in some trend. | "usake andar main haaee beetaa stoks kaa chehan karataa hoon"
+R market E 02:54 | Use the stock screener on investing.com. | "favorite website investing.com vahaan pe jaanaa paregaa"
+R filter E 03:33 | For the basic shortlist he always applies a market-cap floor, to avoid small stocks. | "besik shot listing ke lie hameshaa market capitalization ko jaroor consider karataa hoon taake ham un stock se bache jo ke chhote hain"
+R filter E 03:55 | Market cap in the example: 150B. | "to simplicity purpose ke lie 150B kar dete hain"
+R filter E 04:18 | Beta above 1.5 in the example (under Volume and Volatility). | "par yahaan par example ke taur par ham 1.5 kaa beta value consider kar lete hain"
+R indicator E 04:46 | The Technical tab shows the trend on the 15-minute, hourly, daily, weekly and monthly charts. | "trend available hai 15 minute ke chart pe, early chart pe, daily pe, weekly pe aur monthly pe"
+R setup E 05:00 | The bullish set: strong buy on all five timeframes. | "pahalee category jisake andar strong buy hai in paancho time frame ke upar"
+R setup E 05:28 | The bearish set: strong sell on all five (Tata Motors that day). | "jaise Tata Motors yah paancho taaim phrem ke upar strong sell hai"
+R no_trade E 05:58 | Only stocks with strong buy or strong sell on all five timeframes are considered. | "yahaan keval aap unee stocks ko dekhen, jinake andar paancho taaim phrem ke upar yaa to strong buy hai, yaa strong sell hai"
+R filter E 07:15 | On a day the market opens up, delete the bearish stocks the screener picked and focus on the bullish ones (the sentence starts in a window cut off at 06:45). | "aapane jo bhee stoks beerish trend vaale vahaan pe salekt kiye hain is partikular skreenar kee saahataa se unako aap dileet kar dije"
+R filter E 07:45 | Otherwise focus only on the shortlist's strong-sell stocks (the condition is cut off at 07:15-07:45; the description says a bear market). | "keval unee stocks pe focus karie, jo aapakee shortlist men aaye hain, jinake andar strong sell kaa signal hai paacho time frame pe"
+R management E 09:20 | The screener is only the basic shortlist: he then tests each stock on his own technical or trade setup. | "usake baad main usako apane technical setup yaa trade setup pe jaroor usako test karataa hoon"
+R filter E 09:45 | A stock his own analysis does not confirm is dropped, even when rated strong buy on all five. | "mere analysis ke dauraan mujhe usame confirmation naa mile to main un stocks ko drop kar detaa hoon"
+R filter E 10:58 | The values are the trader's choice: there is no hard-and-fast rule. | "koee aisaa haad aur phaas rool naheen hai"
+R filter E 11:25 | He computes beta himself; most websites' beta values are not right. | "beta kee value main khud calculate karataa hoon"
+T concept | a stock screener for the watch-list with no trade plan: no entry, stop-loss or target (the trade comes from his own setups in other videos); it also needs investing.com's technical ratings (how strong buy is computed is not given) and beta values, which the desk does not have; 150B and 1.5 are example values
+U The market cap is said as '150B' with no currency, and Whisper writes the hourly timeframe as 'early chart'.
