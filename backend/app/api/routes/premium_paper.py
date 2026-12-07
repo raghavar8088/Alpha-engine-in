@@ -25,7 +25,7 @@
   GET  /api/premium-paper/live/notes/{desk}      each strategy's own note, {"notes": {"acct|mkt": {"text", "at"}}}
   POST /api/premium-paper/live/notes/{desk}      {"key": "acct|mkt", "text"}: set one (at most NOTE_MAX characters; an empty
        text removes it). Notes are the owner's words only: kept apart from the desks' state, never read by the engine.
-  GET  /api/premium-paper/version2/controls/{kind}   kind v2 | ycg2 | yci2 | yg50: the entry switches (master + one per
+  GET  /api/premium-paper/version2/controls/{kind}   kind v2 | ycg2 | yci2 | yg50 | yg100: the entry switches (master + one per
        strategy) and their history
   POST /api/premium-paper/version2/controls/{kind}   {"sid": null | "<id>", "on": true | false}: OFF stops new entries
        from now (open trades keep their exits), ON lets them in again. Paper only.
@@ -360,17 +360,18 @@ async def live_note_set(desk: str, payload: dict = Body(...), _user: dict = Depe
 
 
 # -- the Version 2 entry switches (2 Dec 2026) ------------------------------------------------------------------------
-# Four collections paper trade on the desk with entry switches - the three Version 2 lists and the YouTube 50 gold
-# strategies (4 Dec 2026) - each with a master switch and one switch per strategy, kept as one
+# Five collections paper trade on the desk with entry switches - the three Version 2 lists, the YouTube 50 gold
+# strategies (4 Dec 2026) and the YouTube 100 gold strategies (6 Dec 2026) - each with a master switch and one switch per strategy, kept as one
 # premium_meta document each: {"master": {"off": [[from_t, to_t or None], ...]}, "books": {sid: {"off": [...]}}} (epoch
 # seconds). The desk's cycle drops a NEW entry whose time falls inside an off window of the master switch or of its own
-# (cycle._v2_gate / _ycg2_gate / _yci2_gate / _yg50_gate); recorded trades always keep their stops, targets and forced
+# (cycle._v2_gate / _ycg2_gate / _yci2_gate / _yg50_gate / _yg100_gate); recorded trades always keep their stops, targets and forced
 # exits, so switching off never closes or abandons a position. Paper only: nothing here reaches a broker.
 V2_CONTROLS = {
     "v2": ("v2_controls", "youtube_v2", "Version 2 - the 100-channel Indian list"),
     "ycg2": ("ycg2_controls", "youtube_gold_v2", "Gold Version 2 - the 100-channel gold list"),
     "yci2": ("yci2_controls", "youtube_index_v2", "Index option buying Version 2"),
     "yg50": ("yg50_controls", "youtube_gold_50", "YouTube 50 gold strategies"),
+    "yg100": ("yg100_controls", "youtube_gold_100", "YouTube 100 gold strategies"),
 }
 
 
