@@ -60,7 +60,7 @@ function History({ acct }: { acct: string }) {
     <div className="slp-scroll">
       <table className="slp-table">
         <thead>
-          <tr><th>Entered (IST)</th><th>Market</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit / last</th><th>Left (IST)</th><th>Why</th><th>Net P&amp;L</th></tr>
+          <tr><th>Entered (IST)</th><th>Market</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit / last</th><th>Left (IST)</th><th>Net P&amp;L</th><th>Why</th></tr>
         </thead>
         <tbody>
           {rows.map((t) => (
@@ -72,8 +72,8 @@ function History({ acct }: { acct: string }) {
               <td>{price(t.entry)}</td>
               <td>{t.open ? <>{price(t.last)} <span className="slp-dim">open</span></> : price(t.exit)}</td>
               <td>{t.open ? "—" : istTime(t.exit_t)}</td>
-              <td>{t.skip ? `Not sized: ${t.skip}` : (REASON[t.reason] ?? t.reason)}</td>
               <td className={(t.pnl ?? 0) >= 0 ? "slp-pos" : "slp-neg"}>{t.pnl != null ? inr(t.pnl) : "—"}</td>
+              <td>{t.skip ? `Not sized: ${t.skip}` : (REASON[t.reason] ?? t.reason)}</td>
             </tr>
           ))}
         </tbody>

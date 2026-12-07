@@ -222,15 +222,15 @@ function BookTrades({ acct, mkt, positions }: { acct: string; mkt: string; posit
       {rows.length === 0 ? <p className="ps-foot">No trades on this market yet.</p> : (
         <div className="ps-scroll ps-tall">
           <table className="ps-table">
-            <thead><tr><th>Entered (IST)</th><th>Instrument</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Left (IST)</th><th>Why</th><th>Net P&amp;L</th></tr></thead>
+            <thead><tr><th>Entered (IST)</th><th>Instrument</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Left (IST)</th><th>Net P&amp;L</th><th>Why</th></tr></thead>
             <tbody>
               {rows.map((t) => (
                 <tr key={t.id} className={t.skip ? "pd-skip" : ""}>
                   <td>{istTime(t.entry_t)}</td><td className="ps-name">{t.sym}</td><td>{t.side > 0 ? "Long" : "Short"}</td>
                   <td>{t.skip ? "—" : t.qty}</td><td>{price(t.entry)}</td><td>{t.open ? price(t.last) : price(t.exit)}</td>
                   <td>{t.open ? "—" : istTime(t.exit_t)}</td>
-                  <td>{t.skip ? `Skipped: ${t.skip}` : `${REASON[t.reason] ?? t.reason}${t.sealed || t.open ? "" : " (provisional)"}`}</td>
                   <td className={t.skip ? "" : tone(t.pnl)}>{t.skip ? "—" : inr(t.pnl ?? 0)}</td>
+                  <td>{t.skip ? `Skipped: ${t.skip}` : `${REASON[t.reason] ?? t.reason}${t.sealed || t.open ? "" : " (provisional)"}`}</td>
                 </tr>
               ))}
             </tbody>

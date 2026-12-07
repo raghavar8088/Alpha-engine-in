@@ -345,7 +345,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
               <thead>
                 <tr>
                   <th>Entered (IST)</th><th>Instrument</th>{manyMarkets && <th>Market</th>}<th>Side</th><th>Qty</th><th>Entry</th>
-                  <th>Exit / last</th><th>Left (IST)</th><th>Why</th><th>Net P&amp;L</th>
+                  <th>Exit / last</th><th>Left (IST)</th><th>Net P&amp;L</th><th>Why</th>
                 </tr>
               </thead>
               <tbody>
@@ -359,8 +359,8 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                     <td>{price(t.entry)}</td>
                     <td>{price(t.open ? t.last : t.exit)}</td>
                     <td>{t.open ? "—" : istTime(t.exit_t)}</td>
-                    <td>{t.open ? "Open" : `${REASON_LABEL[t.reason ?? ""] ?? t.reason ?? "—"}${t.sealed === false ? " (provisional)" : ""}`}</td>
                     <td className={tone(t.pnl)}>{money(t.pnl ?? 0)}</td>
+                    <td>{t.open ? "Open" : `${REASON_LABEL[t.reason ?? ""] ?? t.reason ?? "—"}${t.sealed === false ? " (provisional)" : ""}`}</td>
                   </tr>
                 ))}
               </tbody>

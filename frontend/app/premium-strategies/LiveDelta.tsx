@@ -1918,8 +1918,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div className="ld-card ld-scroll ld-log">
               <table className="ld-table ld-hist">
                 <thead>
-                  <tr><th className="l">Opened (IST)</th><th className="l">Strategy</th>{multiBook && <th className="l">Book</th>}<th>Side</th><th className="l">How it ended</th>
-                    <th>Contracts</th><th>In → out</th><th>Fees</th><th>P&amp;L</th><th className="l">Closed (IST)</th></tr>
+                  <tr><th className="l">Opened (IST)</th><th className="l">Strategy</th>{multiBook && <th className="l">Book</th>}<th>Side</th>
+                    <th>Contracts</th><th>In → out</th><th>Fees</th><th>P&amp;L</th><th className="l">How it ended</th><th className="l">Closed (IST)</th></tr>
                 </thead>
                 <tbody>
                   {histShown.map((t) => {
@@ -1930,11 +1930,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                         <td className="l"><b>{t.acct}</b> <span className="ld-chip">{t.product}</span></td>
                         {multiBook && <td className="l">{bookLabel(t.book)}</td>}
                         <td><span className={`ld-side ${t.side > 0 ? "long" : "short"}`}>{t.side > 0 ? "Long" : "Short"}</span></td>
-                        <td className="l ld-why"><span className={`ld-badge ${st.cls}`}>{st.label}</span>{t.status === "closed" && t.close_reason ? <div className="ld-sub">{t.close_reason}</div> : null}</td>
                         <td>{t.contracts ?? "—"}</td>
                         <td>{t.fill ? `${px(t.fill)} → ${t.exit_price ? px(t.exit_price) : "…"}` : "—"}</td>
                         <td>{t.fees != null ? usd(t.fees) : "—"}</td>
                         <td className={`ld-num ${tone(t.status === "closed" ? t.pnl_usd : t.unrealised_usd)}`}>{t.status === "closed" ? usd(t.pnl_usd, true) : t.unrealised_usd != null ? <span className="ld-sub">{usd(t.unrealised_usd, true)} open</span> : "—"}</td>
+                        <td className="l ld-why"><span className={`ld-badge ${st.cls}`}>{st.label}</span>{t.status === "closed" && t.close_reason ? <div className="ld-sub">{t.close_reason}</div> : null}</td>
                         <td className="l">{t.closed_at ? ist(t.closed_at) : "—"}</td>
                       </tr>
                     );

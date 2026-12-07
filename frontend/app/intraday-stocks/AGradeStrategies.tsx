@@ -207,13 +207,13 @@ export default function AGradeStrategies() {
         {d?.trades.length ? (
           <div className="ag-scroll">
             <table className="ag-t">
-              <thead><tr><th>Closed</th><th>Stock</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Why</th><th>Net P&amp;L</th></tr></thead>
+              <thead><tr><th>Closed</th><th>Stock</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Net P&amp;L</th><th>Why</th></tr></thead>
               <tbody>
                 {d.trades.map((t) => (
                   <tr key={t.trade_id}>
                     <td>{ist(t.closed_at)}</td><td className="ag-name">{t.symbol}</td><td>{t.side}</td><td>{t.qty}</td>
-                    <td>{t.entry_price}</td><td>{t.exit_price}</td><td>{REASON[t.exit_reason ?? ""] ?? t.exit_reason ?? "—"}</td>
-                    <td className={tone(t.realized_pnl)}>{inr(t.realized_pnl, true)}</td>
+                    <td>{t.entry_price}</td><td>{t.exit_price}</td>
+                    <td className={tone(t.realized_pnl)}>{inr(t.realized_pnl, true)}</td><td>{REASON[t.exit_reason ?? ""] ?? t.exit_reason ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>
