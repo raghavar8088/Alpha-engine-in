@@ -1,0 +1,13 @@
+video: Hdena0cwiE4
+topic: india_options
+module: options
+summary: Manish on reading option premium charts on expiry day (Bank Nifty, 23 March 2023, Groww terminal): option writers' average selling price is the option's VWAP, and their stop is at cost, so when a put (or call) premium crosses above its own VWAP with rising volume the writers exit and a sharp move follows (the 40000 and 39900 puts ran from about 50-60 to 280-290); a premium falling without volume shows the writers are not afraid; the PCR is said to be less useful now. An idea for option buyers on expiry day with no entry rule, stop or target of its own beyond the VWAP cross: G33-04 incomplete (and an option-premium method in any case).
+instruments: BANKNIFTY options
+timeframes: 1m, 5m
+style: intraday
+= G33-04 | Expiry-day option premium crossing above its own VWAP with rising volume: writers' cost stops trigger a sharp move
+R setup E 07:06 | The 39900 put's VWAP (the writers' average selling price) was around 60. | "39900 ke put kaa aap dekho isakaa v vep kyaa thaa isakaa vee vep aapakaa chal rahaa thaa ralee vahee 60 ke aasapaas"
+R setup E 07:47 | The biggest volume candle is where the writers' stops at cost trigger. | "jo logon ne kost p esal lagaayaa thaa unakaa esal trigar ho rahaa hai"
+R entry E 08:30 | On expiry day, when an option's price crosses above its VWAP, a sharp move can come on that side. | "jab bhee opshan praais eksapaayaree ke din apane vee vab ke oopar kros kar rahaa hai"
+R setup E 10:34 | The writers' stop is at their average selling cost, the option's VWAP. | "selar kaa jo evarej seling kost hai usape vo esael le rahaa hai"
+T incomplete | only the trigger idea (the premium crossing above its own VWAP with volume on expiry day) is given: no stop-loss, target or exit, and which strike to watch is shown only by example; it needs option premiums and their volume (OPTIONS (option-chain book: a later phase)) in any case

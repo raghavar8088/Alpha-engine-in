@@ -1,0 +1,26 @@
+video: Qhyu2VIphNk
+topic: india_options
+module: prelive-selling
+summary: IT Jegan (CapitalZone Tamil, 2022) on the 9:20 short straddle and his "wait and trade" variant. The 9:20 straddle: at 9:20 sell NIFTY's or Bank Nifty's at-the-money call and put with a fixed stop on each leg (anything from 20% to 50% works over the long run; 20% in his example, Rs 300 stopped at Rs 360); once one leg is stopped the other leg is left alone; it is an intraday strategy that earns most when the market trends after one stop. Wait and trade: the 9:20 straddle is only noted (a virtual trade); when one leg reaches its stop level the other leg is sold (the put's stop reached: sell the call; the call above Rs 360: sell the put), which saves margin, hedging cost and slippage; on a range-bound day no signal may come until 3:30, and he uses it only when his margin is short. Both are NIFTY / Bank Nifty option-selling methods on option premiums (the option-chain book, a later phase); the exit time is not stated, and for the wait-and-trade version the sold leg's own stop is not stated either.
+instruments: NIFTY options; Bank Nifty options
+timeframes: intraday
+style: intraday
+= G51-01 | The 9:20 short straddle: NIFTY / Bank Nifty at-the-money call and put sold at 9:20, a fixed 20% (up to 50%) stop on each leg, the other leg left alone after a stop
+R market E 00:12 | NIFTY or Bank Nifty: at 9:20 sell the at-the-money call and the at-the-money put. | "நிஃப்டியோ பேங்க் நிஃப்டியோ நீங்க 9:20க்கு அட் தி மணி கால் அட் தி மணி புட் நீங்க வித்துட்டு"
+R stop E 00:12 | A fixed stop-loss on each leg; anything from 20% to 50% works over the long run. | "ஒரு பிக்ஸ்டு ஸ்டாப் லாஸ் போடுறீங்க அது 20% இருந்து 50% எவ்வளவு போட்டாலும் நீண்ட கால அடிப்படையில நல்லாவே வேலை செய்யும்"
+R stop E 00:59 | His example: a 20% stop, so a Rs 300 leg is stopped at Rs 360 (a Rs 60 loss). | "₹300-ல 20% எவ்வளவு ஆகுது 360 360 60 60 ஆகுது"
+R management E 00:59 | When one leg's stop is hit, the other leg must not be touched. | "ஒரு பக்கம் ஸ்டாப் லாஸ் அடிச்சேன்னா மறுபக்கம் நீங்க தொடவே கூடாது இதான் முக்கியம்"
+R setup E 03:11 | It is wholly an intraday strategy. | "இன்ட்ராடே பொறுத்தவரைக்கும் இந்த 920 ஸ்டார்ட் இருக்குறது முழுக்க முழுக்க முழுக்க பார்த்தீங்கன்னா இன்ட்ராடே ஸ்ட்ராடஜி"
+R stop A - | Each leg's stop at 20% above its 9:20 premium (his example; the video allows 20% to 50%). | ""
+R exit A - | The video gives no exit time: whatever is still open is bought back at 15:10, the desk's intraday flat time. | ""
+T blocked | OPTIONS (option-chain book: a later phase): sells NIFTY / Bank Nifty at-the-money call and put premiums at 9:20 with a 20% stop on each leg; the exit time is not stated (A-rule: 15:10); close to QI2-01 on the desk (the plain 9:20 straddle without a stop)
+C performance | 00:59 | works over the long run, with a large drawdown | not given | "ஒரு லாங் ரன்ல பார்த்தீங்கன்னா ஆனா டிரா டவுன் ரொம்ப ஜாஸ்தியா இருக்கும்"
+= G51-02 | Wait and trade: a virtual 9:20 straddle; when one leg reaches its 20% stop level, the other leg is sold
+R setup E 04:33 | The 9:20 straddle is only noted, not taken (a virtual trade, a note in a sheet). | "உண்மையிலேயே எடுக்கல வெர்ச்சுவல் டிரேட் மாதிரி நினைச்சுக்கோங்க"
+R entry E 04:33 | When the put's stop level is reached, sell the call. | "புட் ஸ்டாப் லாஸ் அடிக்கணும்னு வச்சுக்கோங்களேன் அப்ப போய் நீங்க கால செல் பண்ணனும்"
+R entry E 05:22 | Or only when the call rises above Rs 360 (its 20% stop) is the other leg added: a trigger is awaited. | "எப்ப ₹360 கால் வந்து பிரைஸ் மேல போகுதோ அப்ப மட்டும் தான் அட் பண்ண போறீங்க"
+R entry E 07:23 | Once one side's stop level is known to be hit, a stop-loss sell order places the trade; no algo is needed. | "ஒரு பக்கம் ஸ்டாப் லாஸ் அடிச்சதும் தெரிஞ்சா நீங்க என்ன பண்ணலாம்னா நேரடியா போயிட்டு ஒரு ஸ்டாப் லாஸ் செல் ஆர்டர் போட்டீங்கன்னா முடிஞ்சு போச்சு"
+R no_trade E 08:18 | On a range-bound day there may be no signal until 3:30. | "மார்க்கெட் எங்கேயும் போகலைன்னா உங்களுக்கு கடைசி வரைக்கும் 3:30 வரைக்கும் சிக்னலே இல்லாம போறதுக்கு வாய்ப்பு இருக்கு"
+R filter E 10:26 | He uses it on demand, when his margin is short. | "எனக்கு எப்ப எல்லாம் மார்ஜின் பிரச்சனை வருதோ அப்ப எல்லாம் நான் என்ன பண்ணுவேன்னா"
+T incomplete | an option-selling method (NIFTY / Bank Nifty at-the-money premiums, the option-chain book's later phase); the sold leg's own stop and the exit are not stated; used only on days when margin is short (no rule); close to SM2-01 on the desk (Stockmock's wait-and-trade straddle)
+U a big trend may give slippage: the premium to be sold can fall from Rs 100 to Rs 80-90 before the order fills (08:59)

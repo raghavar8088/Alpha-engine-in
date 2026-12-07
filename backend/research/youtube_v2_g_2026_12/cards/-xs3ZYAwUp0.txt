@@ -1,0 +1,13 @@
+video: -xs3ZYAwUp0
+topic: india_swing
+module: premium-strategies
+summary: Upstox Swing Trading Series 03 (Amit Goel): entry, stop-loss and target planning for swing trades. Entries at a breakout of resistance, on a pullback in a trend (a trend-line touch or a candlestick signal such as a bullish engulfing or a morning star at support) or inside a range; structural stops at the previous swing low or trend-line touch instead of fixed percentages; targets at the first overhead supply (a logical exit) with at least 2:1 reward to risk; position size = account risk (0.5-1% of the balance) / (entry - stop); at most about five open trades and 5% total portfolio risk; sector diversification. The patterns and levels are chosen on charts: a planning framework, not a testable rule set.
+instruments: NSE stocks
+timeframes: 1d, 1w
+style: swing
+= G80-03 | Swing trade planning: enter on a breakout, a trend pullback or a range edge; stop at the structural swing low; target the first overhead supply with at least 2:1; risk 1% a trade
+R entry E 06:20 | In a breakout pattern the entry is at the breakout. | "so yoo vil entar et brekaaaut"
+R stop E 14:22 | The stop is at the swing low seen on the chart. | "theek hai to yahaan par jo bhee aapane sving lo dekhaa hai isako aapako stop los rakhanaa hai"
+R target E 29:45 | Overhead supply becomes the first logical target. | "agar hai to dait bikams yor pharst lojikal taaraget point"
+R target E 53:54 | At least 2:1 reward to risk. | "end rimenbar risk rivord men vee vaant 2:1 risk rivord"
+T concept | the breakout, pullback and range entries, the swing lows and the overhead supply are picked on charts; no testable entry rule; the video is about risk, sizing and target placement

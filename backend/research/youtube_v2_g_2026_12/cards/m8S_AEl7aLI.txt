@@ -1,0 +1,15 @@
+video: m8S_AEl7aLI
+topic: india_stocks
+module: intraday-stocks
+summary: Price Lesson Hindi's intraday method (promoting a paid course): draw the important levels on the 1-hour chart (support, resistance, trend lines, demand and supply zones, the major trend), then enter on the 15-minute chart on a candlestick signal at such a level confirmed by the next candle closing beyond the signal candle's high (low), in the trend's direction, only when the Bollinger Bands are expanding out of a squeeze (no trades in a sideways range); the stop goes a little beyond the signal candle (a tight stop gets hunted), the target at the next 1-hour level; 1:2 to 1:3 in the examples. Every level is drawn by eye: G38-02 incomplete.
+instruments: NSE stocks; NIFTY
+timeframes: 15m, 60m
+style: intraday
+= G38-02 | 1-hour levels drawn by eye, a 15-minute candle signal at a level confirmed by the next candle, Bollinger expansion, stop beyond the candle, target the next level
+R timeframe E 01:28 | Draw all the important levels on the 1-hour chart, then come to 15 minutes. | "aapako ek step aage jaakar ek aavar kee taaim phrem men saare inportent leval dro hee kar dene hain"
+R entry E 01:28 | Enter on a candlestick or chart pattern near an important level, on 15 minutes. | "inportent leval ke paas koee kaindalastik yaa chaart paitarn ke bes par"
+R filter E 02:55,03:37 | When the Bollinger Bands are very narrow the market is sideways; when they widen in a direction, momentum is likely. | "jab yah baind kisee ek daayarekshan men blaast karegaa oopar yaa neeche"
+R entry E 06:21 | Enter once the confirmation candle closes above the bullish signal candle's high. | "kanpharmeshan kaindal bhee is bulish kaindal ke haaee ke oopar kloj ho chukee hai"
+R stop E 08:26 | For the short the stop goes a little above the candle's high. | "is kaindal ke haaee se thoraa oopar"
+R no_trade E 07:43 | Intraday, avoid sideways markets. | "intraade treding men ham saaidave maarket ko avoid karenge"
+T incomplete | the levels (support, resistance, trend lines, zones), the 'candlestick signal', 'a little' beyond the candle and the target level are all chosen on the chart; the Bollinger expansion is judged by eye

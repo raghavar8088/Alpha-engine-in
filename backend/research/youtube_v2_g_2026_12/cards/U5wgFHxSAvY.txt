@@ -1,0 +1,44 @@
+video: U5wgFHxSAvY
+topic: india_swing
+module: premium-strategies
+summary: Siddharth Bhanushali's HVC (high-volume candle) swing setup on daily stock charts: a big green candle with very high volume (TradingView's volume-candles view makes it visibly wide) at the right location is bought above its high, with the stop below its low and a 1:2 (or 1:3) target; a swing trade lasts one to two weeks at most. Three locations are shown: a support level (or an old resistance turned support), a resistance or consolidation breakout, and the 44 moving average (support near it). Coded: the 44 MA location (G27-01) and the breakout location (G27-02, the resistance read as the 20-session high), both with the volume threshold, the order's life and the two-week time exit assumed; the support location is drawn by eye (G27-03 incomplete). Long only (the setup is taught for buys). The last part promotes his paid programme.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G27-01 | HVC at the 44 SMA (daily): a green candle with at least twice the 20-session mean volume, its low within 1% of the 44 SMA and its close above it; stop-buy at its high for 3 sessions, stop its low, 2R, out after 10 sessions
+R timeframe E 03:31 | A swing trade lasts one to two weeks at most. | "maiksimam do haphton ke andar-andar aap aaut ho jaate ho"
+R indicator E 11:45 | Bigger volume shows as a bigger volume bar. | "agar jyaadaa volyoom hotaa hai to vahaan pe baars jo hai vo baree hotee hai"
+R indicator E 12:29,13:10 | TradingView's volume-candles option puts the volume into the candle itself (high volume = a wide candle). | "treding vyoo men opshan hai volyoom kaindals karake"
+R setup E 11:45 | HVC setup: when a high-volume candle comes at the right location, enter the trade. | "haaee volyoom kaindal agar sahee lokeshan par aae den baik vee aar entaring intoo d tred"
+R setup E 18:01 | Third location: support on the 44 moving average with an HVC near it. | "44 mooving evarej pe saport aataa hai end saport ke paas agar aapako echaveesee mile deyar yoo go"
+R setup E 18:01 | The candle need not be exactly on the average, near it is enough. | "niyar too d mooving evarej. so jarooree naheen hai ki us pe tred ho"
+R entry E 18:41 | Example: an HVC near the 44 MA crossover, bought above the high, stop below the low. | "krosaovar ke paas HVC aayaa. baay baay haaee stop los bolat lo"
+R entry E 19:23 | Whenever an HVC comes, consider buying above it, stop below the low, 1:2 target. | "kanseedar too baay abaaut d stop los vil d lo end 1:2 taaraget"
+R target E 16:40 | The target is 1:2 or 1:3. | "baay abav d haaee stop los bilo d lo end 1:2 1:3 taaraget"
+R sizing E 22:11 | Start with a stop-loss of Rs 50-100 per trade while learning. | "₹50 ₹100 ke stop los se chaaloo karanaa paregaa"
+R market A - | Desk version: NSE daily bars (NSED), every liquid stock (the video's examples are Bajaj Finance and Adani Enterprises; no list is given); long only. | ""
+R indicator A - | 44 SMA of the daily closes (his 44 moving average); HVC = a green daily candle whose volume (the traded value over the typical price) is at least twice the mean of the 20 sessions before it: the video gives no threshold. | ""
+R entry A - | Near the 44 SMA: the HVC's low at most 1% above the SMA (or below it) and its close above the SMA. A stop-buy at the HVC's high, valid for the next 3 sessions; a new signal only once the order has filled or lapsed. | ""
+R stop A - | Stop at the HVC's low. | ""
+R target A - | 2R (his 1:2; 1:3 is the other choice he names). | ""
+R exit A - | Out at the open of the 11th session after the entry if neither the stop nor the target is hit (his one to two weeks at most). | ""
+R sizing A - | The desk's sizing applies. | ""
+T with_assumptions | the HVC volume threshold (twice the 20-session mean), 'near' the 44 SMA (within 1%), the order's 3-session life and the 10-session time exit are assumptions; the 2R target is his 1:2 (he also allows 1:3)
+V high volume | setup | 16:00 | a 'crazy high volume candle' seen on the volume-candles chart, no number | volume at least twice the 20-session mean
+V near the 44 MA | setup | 18:01 | near the average, not necessarily on it | low within 1% of the SMA, close above it
+= G27-02 | HVC breakout (daily): a green candle with at least twice the 20-session mean volume closing above the 20-session high; stop-buy at its high for 3 sessions, stop its low, 2R, out after 10 sessions
+R setup E 15:18 | Second location: a resistance tested again and again, broken by an HVC. | "rejistens rejistens rejistens brekaaaut pe echaveesee to tred kaise karanaa hai yoo kain baay abav d haaee"
+R setup E 16:40 | Example: the market was in a consolidation, broke out with an HVC. | "maarket yahaan pe kansolideshan men thaa. brekaaaut huaa. brekaaaut men aap dekh sakate ho echaveesee"
+R entry E 16:40 | Buy above the high, stop below the low, 1:2 / 1:3 target. | "baay abav d haaee stop los bilo d lo end 1:2 1:3 taaraget"
+R stop E 15:18 | Stop below the HVC's low; 1:2 or 1:3 can be the target. | "stop los bilo d lo end 1:2 aur 1:3 kain bee yor taaraget"
+R timeframe E 03:31 | A swing trade lasts one to two weeks at most. | "maiksimam do haphton ke andar-andar aap aaut ho jaate ho"
+R market A - | Desk version: NSE daily bars (NSED), every liquid stock; long only. | ""
+R entry A - | Breakout: an HVC (as G27-01: green, volume at least twice the mean of the 20 sessions before) whose close is above the highest high of the 20 sessions before it (the resistance he draws by hand, read as the 20-session high). A stop-buy at its high, valid for the next 3 sessions; a new signal only once the order has filled or lapsed. | ""
+R stop A - | Stop at the HVC's low. | ""
+R target A - | 2R; out at the open of the 11th session after the entry if neither is hit. | ""
+T with_assumptions | the resistance is drawn by hand in the video and is read here as the highest high of the 20 sessions before the candle; the volume threshold, the order's life, the 2R choice and the time exit are assumptions as in G27-01
+V resistance | setup | 15:18 | a horizontal level tested several times, drawn on the chart | the 20-session high
+= G27-03 | HVC at a support level (daily): a big green high-volume candle at a support (or old resistance), bought above its high
+R setup E 12:29 | First location: a big green high-volume candle at a support where the market turned up before. | "saport lokeshan pe baree green kaindal banee vith a echaveesee vith a haaee volyoom daits yor tred"
+R setup E 14:35 | Support to support, or a support formed on an old resistance. | "chaahe saport too saport tred aae yaa to phir ek rejistens pe saport bane end vahaan par tred aae"
+T incomplete | the support is a horizontal level drawn by eye on earlier turning points (no rule for which turns count or how near the candle must be); the entry, stop and target are G27-01's

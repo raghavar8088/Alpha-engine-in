@@ -1,0 +1,15 @@
+video: v8pCR_bA0_0
+topic: india_swing
+module: premium-strategies
+summary: Vishal Malkan (Malkansview, January 2019) on his RSI 'five-star' set-up, also called father-son or grandfather-father-son: with RSI only on three timeframes, the monthly RSI above 60 and the weekly RSI above 60 mark the five-star zone (Maruti is the example), and inside it the daily RSI coming down to about 40 is the buy point (a daily hold of 60 is even more bullish), with the first target around 60 and candlestick confirmation recommended; a scanner (monthly above 60, weekly above 60, daily near 40) finds the stocks. He says every set-up has a stop-loss but gives none: G49-01 incomplete. The rest promotes his programmes.
+instruments: NSE stocks (F&O and NIFTY 50)
+timeframes: 1M, 1w, 1d
+style: swing
+= G49-01 | RSI five-star (GFS): monthly and weekly RSI above 60, the daily RSI near 40 bought, first target RSI 60
+R filter E 02:18 | The monthly RSI must be above 60. | "I want the monthly RSI to be about sixty"
+R timeframe E 02:54 | Three timeframes, monthly, weekly and daily, with RSI only. | "it's a three time frame monthly weekly daily using only and only RSI"
+R target E 07:11 | Bought at 40, the first target is around 60. | "if you buy the first target of course would be around 60"
+R filter E 11:28 | The scanner asks for the monthly RSI above 60 (then weekly, then daily near 40). | "give me monthly about 60"
+R entry E 14:31 | Candlesticks are needed for price confirmation. | "you need to go into the candlestick part for price confirmation"
+R stop E 09:10 | Every set-up has a stop-loss (none is given). | "every setup may have a stop we'll have a stop loss"
+T incomplete | no stop-loss rule is given, 'near 40' and the candlestick confirmation are left open

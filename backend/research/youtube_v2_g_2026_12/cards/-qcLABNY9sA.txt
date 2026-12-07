@@ -1,0 +1,47 @@
+video: -qcLABNY9sA
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan's intraday masterclass with Mukul Choudhary (87 minutes, mostly an interview). His stock method: NIFTY 50 stocks; standard pivots (R1, S1) and the previous day's high and low; a ScanX scanner lists the stocks trading above both R1 and the previous day's high (the breakdown mirror below S1 and the previous low is also traded). He never buys the breakout candle itself: on the 5-minute chart he waits for a pullback's red candle and buys when a green candle closes above its body, the stop a little under the red candle (a Rs 1 buffer on a Rs 927 stock), targets 1:1 / 1:2 / 1:3 - his default 1:2 with the stop moved to cost at 1:1 (or half booked at 1:1). He trades mostly from 9:15 to about 1:30 PM and prefers stocks whose previous day was a small contraction. Contra trades on M / W patterns at the zones are described but not defined.
+instruments: NSE stocks (NIFTY 50)
+timeframes: 5m
+style: intraday
+= G76-04 | R1 and previous-day-high breakout stock (NIFTY 50): a 5-minute pullback's red candle, then a green close above its body; stop just under the red candle, 1:2, cost at 1:1 (mirror below S1 and the previous low)
+R market E 34:30 | He suggests trading NIFTY 50 stocks. | "aaee vud sajest ki n niphttee 50 niphttee 50 ke saath jaaie"
+R indicator E 53:06 | Simple standard pivots (R1, S1). | "aap staindard pivets lagaaie"
+R setup E 01:08:39 | The scanner wants R1 breakout stocks. | "hamen chaahie R1 brekaaaut stoks"
+R setup E 01:09:10 | Price above R1 and also above the previous day's high. | "hamen chaahie ki praais R1 ke to oopar huee bat hamen preeviyas de haaee ke oopar bhee chaahie"
+R timeframe E 50:50 | A 5-minute timeframe. | "5 minat kaa taaim phrem hai"
+R entry E 50:56 | Wait for a pullback; when the pullback's high breaks, buy. | "jaise hee pulabaik kaa haaee tootataa hai, baay"
+R entry E 01:13:16 | No direct buying: a pullback is needed, bought once the red candle is out. | "pulabaik pe ham kab baaing karenge? jab red kaindal nikal jaatee hai"
+R entry E 01:01:08 | On a green bar, buy as soon as it closes. | "ek green baar par ham log baay kar lenge. jaise hee kloj hogaa ham log baay kar lenge"
+R entry E 01:03:26 | The green candle must close above the red candle's body (the wick does not matter). | "hamen usakee bodee ke oopar kloj chaahie"
+R stop E 01:01:14 | The stop goes a little under the red candle. | "stop los kahaan rakhenge? is red ke thoraa saa neeche rakh lenge"
+R stop E 01:01:14 | Not under the whole first candle, because the first candle has formed very well (big). | "hamen pooraa kaindal naheen pakaranaa koee jaroorat naheen kyonki ab pahalee kaindal bahut achchhee ban gaee hai"
+R stop E 55:20 | The problem with the stop under the red candle: the market sometimes takes it out. | "red vaalee ke neeche problam kyaa hai? kabhee kababhaar naa maarket naa usako chek kar jaatee hai"
+R stop E 55:33 | After a doji first candle (no big candle) he takes the wider stop under it. | "main isake neeche esael le rahaa hoon kyonki yahaan par jyaadaa baree kaindal aaee naheen hai"
+R stop E 01:01:44 | Rs 926 instead of 927: a small buffer of Rs 1. | "926 1 kaa matalab ham log thoraa baphar le lenge"
+R stop E 01:13:24 | Second example: the stop under that red candle. | "us red kaindal ke neeche rakh lenge"
+R target E 54:51 | Targets 1:1, 1:2, 1:3. | "taaraget kaise rakhanaa hai? 1:1, 1:2, 1:3 aise karake taaraget hogaa"
+R target E 01:05:08 | First of all his own 1:2 target. | "to sabase pahale main 1:2 kaa apanaa yaa jo bhee hamaaraa taaraget hai"
+R management E 56:35 | At 1:1 book half or move the stop to cost. | "to 1 1 pe ham haaph kat kar len. theek hai? yaa phir ham apane stop los ko kost pe leke aa jaae"
+R entry E 01:10:28 | Bearish trades are taken the same way (a separate scanner). | "aise hee ham isamen bayarish treds bhee le sakate hain"
+R entry E 01:20:05 | Either a breakout trade or a breakdown trade. | "yaa to ham brekaaaut tred karenge yaa ham brekadaaun tred karenge"
+R session E 31:37 | The market suits him until about 1:30 PM. | "mere ko 1:30 baje tak maarket soot kar jaatee hai"
+R filter E 51:02 | The additional condition: fewer losing trades when the previous day was a contraction. | "mainne janaralee dekhaa hai mujhe los meking treds kam mile hain"
+R filter E 51:18 | If the stock already went up a lot the day before, do not trade it today. | "agar pichhale din maarket bahut oopar jaa chukee hai to aaj agar kuchh aisaa ho rahaa hai to aap aaj tred mat karo"
+R filter E 51:36,51:39 | The previous day's candle body was small: maybe half a percent or 1%. | "kal vaalee kaindal kee jo bodee thee vo chhotee rahee ho"
+R filter E 01:02:19 | In his worked trade: if the system forms and the previous day was a contraction, the trade is taken. | "agar sistam ban rahaa hai, preeviyas de par kontrakshan ho rakhee hai, to ham tred le lete hain"
+R management E 01:19:58 | On average about one trade a day. | "on evar ek din kaa ek tred"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 5-minute pool (L.NIFTY50); standard floor pivots of the previous session (R1 = 2P - L, S1 = 2P - H) and its high and low; the desk's sizing applies. | ""
+R entry A - | From the 09:20 candle to the candle ending by 13:30: once a 5-minute close of the day has been above both R1 and the previous day's high, a red candle followed by a green candle whose close is above the red candle's open (its body top) and still above both levels buys at the next open; the mirror (a close below both S1 and the previous day's low, then a green candle and a red candle closing below the green candle's open and still below both levels) sells; one trade per stock a day. | ""
+R filter A - | Only a day whose previous session's body |close - open| is at most 1% of its open (the top of his half to 1%); otherwise no trade in the stock that day. | ""
+R stop A - | Stop 0.1% beyond the red (green) pullback candle's low (high), the video's Rs 1 buffer on Rs 927; when the 09:15 candle is a doji (its body at most a quarter of its range) the stop goes 0.1% beyond the lower (higher) of that candle's low (high) and the pullback candle's; target 2R; the stop moves to cost at 1R; out at 15:10. | ""
+T with_assumptions | the doji is ours (a body at most a quarter of the range); the contraction limit is the top of his half to 1%; the 13:30 entry cut-off follows 'until 1:30 PM'; the buffer of 0.1% scales his Rs 1 on Rs 927; the half-at-1:1 alternative is not coded (his default is cost at 1:1, then 1:2)
+C performance | 01:19:58 | accuracy above 70% | his claim | "to aapakee ekyooresee 70% se oopar rahatee hai"
+= G76-05 | Contra trades at the zones: an M pattern near the upper zone sells, a W pattern near the lower zone buys
+R setup E 52:31 | One is the M pattern for the contra trade, the other the N pattern (the breakout). | "ek hogaa em paitarn kontraa tred ke lie aur ek hogaa end paitarn"
+R setup E 52:44 | At the lower zone a W pattern gives a contra trade upward. | "maarket yaa to W paitarn banaae to ham kontraa tred karenge oopar ke lie"
+T incomplete | the M and W patterns are drawn on the chart only (no testable definition) and no stop or target is stated for the contra trades
+V doji | R stop 55:33 | 55:33 | 'a kind of doji' and 'no very big candle' are not measured | a 09:15 candle whose body is at most a quarter of its range
+V contraction | R filter 51:39 | 51:39 | 'maybe half a percent or 1%' | the previous session's body at most 1% of its open
+V target | R target 54:51 | 59:28 | 1:2 is his minimum and he generally carries 1:3 | 2R

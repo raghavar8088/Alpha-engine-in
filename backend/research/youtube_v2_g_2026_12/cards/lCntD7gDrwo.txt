@@ -1,0 +1,26 @@
+video: lCntD7gDrwo
+topic: india_options
+module: prelive-selling
+summary: A FYERS Automate webinar on time-based strategies, building a "9:30 straddle" in the no-code tool: at 9:30 sell the NIFTY ATM call and put (10 lots) with a 40-point stop on each leg; the automation closes everything at a Rs 10,000 profit or a Rs 6,000 loss, and at 3:20 PM otherwise. The plain straddle backtests negative ("no edge"), so a sideways filter is added (India VIX below 13 and RSI (14) between 45 and 55 at entry), an exit if VIX rises above 15, and a re-entry: when either leg's stop hits, both are squared off and after one minute a 2nd-OTM strangle of three lots is sold. The RSI's timeframe is not stated. The Q&A covers platform questions.
+instruments: NIFTY options; India VIX
+timeframes: -
+style: intraday
+= G77-04 | 9:30 NIFTY ATM short straddle with a sideways filter (VIX under 13, RSI 45-55), 40-point leg stops, Rs 10,000 / -6,000 exits, out at 3:20; after a stop an OTM2 strangle re-entry
+R entry E 04:32 | Sell a call (and a put): the two straddle legs. | "I can select sell. I want to sell a call"
+R setup E 04:46 | At-the-money strike. | "So let's keep it atm right now"
+R sizing E 04:56 | Ten lots. | "my quantity which will be 10 lots"
+R stop E 05:08 | A 40-point stop on each leg. | "So let's set a stop loss here of 40 points"
+R target E 06:22 | Exit the automation when the profit exceeds Rs 10,000. | "my profit is greater than 10,000"
+R stop E 06:58 | Or when the loss exceeds Rs 6,000. | "if my loss is greater than -6,000"
+R exit E 08:29 | Otherwise square off at 3:20 PM. | "So I can say wait until 3:20 p.m."
+R entry E 10:07 | Scheduled at 9:30. | "for back testing I need to schedule an automation at 9:30"
+R filter E 16:20 | India VIX below 13 at entry. | "The last traded price of the VIX has to be less than 13"
+R filter E 17:13 | RSI (14) above 45 ... | "the relative strength index length 14 and I want this to be either greater than 45"
+R filter E 17:27 | ... and below 55. | "I can say I want RSI to be less than 55"
+R exit E 21:16 | Exit if VIX rises above 15. | "I want the last traded price of VIX to be above uh let's say 15"
+R management E 24:03 | When either leg's stop hits, square off all positions. | "If the stop loss on either leg is hit, I want to square off all my automation positions"
+R management E 25:10 | Then sell a strangle at the 2nd OTM strikes ... | "OTM2 is the strike that I want to enter in"
+R sizing E 25:19 | ... with three lots ... | "So in this case I can just go with three lots"
+R management E 27:04 | ... after waiting one minute. | "I want to wait for 1 minute in this case"
+T blocked | OPTIONS (option-chain book: a later phase): a NIFTY short straddle / strangle; it also needs India VIX; the RSI's timeframe and the re-entry strangle's own stop are not stated
+C performance | 13:46 | the basic straddle has no edge | FYERS backtest Apr 2024 - Jul 2026 | "it looks like the straddle basic straddle does not have an edge"

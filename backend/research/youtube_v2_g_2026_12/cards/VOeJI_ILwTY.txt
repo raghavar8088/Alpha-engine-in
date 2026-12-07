@@ -1,0 +1,7 @@
+video: VOeJI_ILwTY
+topic: india_stocks
+module: intraday-stocks
+summary: Neeraj Joshi on trading ratios: the risk-reward ratio (entry to stop is the risk, entry to target the reward; take only trades of at least 1:2 or 1:3, and a trader without a strategy can set a monetary stop and a target three times as far), and risk per trade (2% of capital for a small account, so ten losses cost 20%); the stop and target themselves are left to his strategy playlists; a promotion for a paid tool. No strategy.
+instruments: NSE stocks
+timeframes: 5m, 15m
+style: intraday

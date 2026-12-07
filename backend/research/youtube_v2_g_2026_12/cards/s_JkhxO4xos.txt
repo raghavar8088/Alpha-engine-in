@@ -1,0 +1,25 @@
+video: s_JkhxO4xos
+topic: india_swing
+module: premium-strategies
+summary: Vivek Singhal (Trading With Vivek, English, 2020; read from a Whisper transcript, large-v3-turbo, 6 Dec) on a contrarian moving-average plan for his own list of 30 'great companies' (a return on capital employed above 30% last year and on average over 10 years, PSU companies removed, the largest private financials such as ICICI Bank, HDFC, HDFC AMC, HDFC Life and Kotak Mahindra Bank added, others by conviction): buy when the 50-day average is below the 200-day and the price below the 50-day (around a death cross, when everybody is selling), exit on the opposite (the 50-day above the 200-day and the price above the 50-day), 10% of the trading capital in one trade, cash or liquid funds while nothing qualifies. Shown on Hindustan Unilever's chart (three trades of about 10-15%). No stop-loss is given and the list rests on fundamental data: G26-04 incomplete.
+instruments: NSE stocks (his list of 30 high-ROCE companies; Hindustan Unilever in the demo)
+timeframes: 1d
+style: positional
+= G26-04 | 30 high-ROCE companies bought with the 50 DMA below the 200 DMA and the price below the 50 DMA, sold with the 50 DMA above the 200 DMA and the price above the 50 DMA; 10% of capital a trade
+R market E 01:04 | His list: 30 companies, | "I have chosen here 30 companies"
+R market E 01:09 | each earning more than 30% on capital employed, | "these companies have been able to generate more than 30% return on capital employed"
+R market E 01:20 | last year and on average over the last 10 years; | "previous year along with on an average 30% return on capital employed over a period of last 10 years"
+R market E 01:47 | PSU companies removed, | "we will remove from this list if any PSU companies is coming in"
+R market E 01:53 | the largest financial companies added, | "add few largest financial companies like ICSA Bank, HDFC, HDFC, MC, HDFC Life, Kotech Mahindra Bank"
+R market E 02:11 | and any company of one's conviction. | "We can add any new company into this list"
+R sizing E 03:30 | Only 10% of the trading capital in one trade at a time. | "we need to invest only 10 percent of the total trading capital in one opportunity at a time"
+R entry E 04:27 | Buy: the 50-day average below the 200-day and the price below the 50-day. | "50 day moving average should be below 200 day moving average and the share price should be below 50 day moving average"
+R exit E 04:53 | Exit on the opposite: | "We need to exit just opposite of that"
+R exit E 05:03 | the 50-day above the 200-day and the price above the 50-day. | "50 day moving average should be above 200 day moving average and the price should be above 50 day moving average"
+R setup E 05:51 | The opposite of the golden / death cross advice. | "but we are going to do just opposite of it"
+R entry E 08:57 | Hindustan Unilever: bought at 1686 in May 2019, | "so at this price according to this strategy we should buy this year at 1686"
+R exit E 09:06 | sold at 1840 on 3 June 2019, when the 50-day crossed above the 200-day. | "when 50 day moving average crossed above 200 day moving average this is exact level on 3rd june 2019 and the price is 1840"
+T incomplete | no stop-loss: the only exit is the opposite moving-average alignment, so a bought stock is held however far it falls; the universe is his own list of 30 companies chosen on return on capital employed (fundamental data the desk does not have)
+C performance | 09:38 | more than 10% in about a month on Hindustan Unilever (1688 to 1840) | May-June 2019, his chart | "within a month we got an opportunity to buy and get out with more than 10 percent gain"
+C performance | 11:41 | about 12% in six months on Hindustan Unilever (about 800 to 900) | September 2015-April 2016, his chart | "it's a 12 percent gain in just a"
+C accuracy | 13:16 | a very high probability of winning | not stated | "the probability of winning by doing this is very high"

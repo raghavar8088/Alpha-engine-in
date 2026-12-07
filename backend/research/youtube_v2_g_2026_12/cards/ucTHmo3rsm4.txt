@@ -1,0 +1,38 @@
+video: ucTHmo3rsm4
+topic: india_index
+module: index-intraday
+summary: Manish (Learning Markets With Manish) on moving averages for NIFTY and Bank Nifty (live chart analysis, Nov 2025): EMA 20 / 50 / 100 / 200 alignment shows the trend (a reversal when the 20 crosses the 50 and the 50 the 100; the 20 EMA as a positional stop; golden and death crosses of the 50 and 200 for positional holds); intraday traders use 5 and 15 minutes. His intraday entry: when a cluster of resistances (the day's opening high, the 5-minute 50 EMA, the 15-minute 20 EMA) is closed above, enter above that close with the previous candle's low as the stop, aim for the next swing hurdle (first on 5 minutes, then on 15 minutes), trail the stop a candle or two behind and book most of it at the first hurdle, since NIFTY rarely moves more than 200-250 points a day. The clusters and hurdles are picked on the chart: G33-01 incomplete; the alignment and the 20-50-100 crosses are a concept (G33-02). For positional trades on any stock he gives the golden cross a complete rule: the daily 50 EMA crossing above the 200 EMA, held in the golden-cross period until the price closes below the 50 EMA on a daily closing basis; coded on the NSE daily pool, long only, with a 10% protective stop for sizing because the video gives no price stop (G33-06, the lead's review of 6 Dec). Not a duplicate: NJ-19 also buys the EMA 50 / 200 golden cross but needs traded value above its 20-day mean, sets a 2-ATR stop and exits on the death cross; G78-04 crosses the 50 / 100 EMAs and exits on the cross back; G84-01 crosses the 50 / 200 SMAs with the stop trailed on the SMA 200.
+instruments: NIFTY; BANKNIFTY (options as the vehicle); NSE stocks (the golden cross)
+timeframes: 5m, 15m, 60m, 1d
+style: intraday
+= G33-01 | NIFTY close above a cluster of resistances (day's opening high, 5-minute 50 EMA, 15-minute 20 EMA), stop at the candle before, target the next swing hurdle
+R timeframe E 11:16 | Intraday traders should look only at 5 and 15 minutes. | "jo intraade kar rahe hain vo 5 minat aur 15 minat hee dekhen"
+R setup E 13:26 | Three or four resistances in one place: the day's opening high, the 50 EMA high and the 15-minute 20 EMA. | "de ke opaning haaee kaa klastar 50 eemae kaa haaee aur 15 minat men 20 eeemae kaa rejistens"
+R entry E 12:45 | On a first attempt at a level wait for the candle close; on a second attempt the swing low can be the risk. | "agar ye pharst atempt hotaa to hamako kaindal klojing kaa vet dephinetalee karanaa hai"
+R entry E 14:53 | Entry above the close, with the previous candle as the stop (a 10-20 point stop). | "main yahaan pe klojing ke oopar entree banaa sakataa hoon. ek kaindal preeviyas kaa esael lenaa paregaa"
+R stop E 16:50 | After entering on a candle close, the stop is always that candle's low. | "hameshaa us kaindal ke neeche kaa jo lo rahegaa naa vo esael lenaa hai"
+R target E 14:53 | The first momentum can reach the next swing (a first hurdle on 5 minutes, a second on 15 minutes). | "usake baad main koshish kar sakataa hoon aage kaa sving chek karane kaa"
+R management E 15:33 | Trail the stop one or two candles behind and reduce a big quantity at the first hurdle. | "pharst hardal jab maarket pahunchegaa agar baree kvaantitee hai ridyoos karanaa hai"
+R exit E 15:33,16:16 | NIFTY seldom moves more than 200-250 points a day, so book out near that exhaustion. | "on en evarej maarket kisee bhee ek daayarekshan men yoojualee 200 point 250 point se jyaadaa moov naheen karataa hai"
+T incomplete | the resistance cluster and the target hurdles are picked on the chart in a live session (which levels must coincide, and how near, is not fixed); the trade is made in the options in his practice
+= G33-02 | EMA 20 / 50 / 100 / 200 alignment and the 20-50-100 crosses as the trend's state (the golden-cross trade is G33-06)
+R setup E 07:43 | A trend reverses when the 20 crosses the 50 and the 50 crosses the 100 (two averages cut two others). | "agar do mooving evarejes apane aur do ko kat kar dete hain"
+R stop E 11:16 | For a positional short below the 20 EMA, the 20 EMA should be the stop. | "20 eeemae ke neeche maarket hai to 20 eeemae shud bee h stop los"
+R setup E 25:28 | The death cross is the 50 EMA cutting the 200 EMA from above (the golden cross the opposite). | "50 eeemae 200 eeemae ko oopar se kat kar rahaa hai"
+T concept | the moving-average alignment and the 20-50-100 crosses describe the trend for positional views; no entry trigger or target is given for them; the golden-cross trade with its daily-close exit is G33-06
+= G33-06 | Golden cross (daily stocks): buy after the 50 EMA crosses above the 200 EMA; hold until a daily close below the 50 EMA
+R timeframe E 24:22 | Positional trades are read on hourly and daily candles. | "pojeeshanal treds ke lie aapako aavaralee end delee kaindals dekhane chaahie"
+R market E 24:39 | He gives the example on NIFTY; it can be used on any stock. | "main egjaanpal niphtee par de rahaa hoon. aap isako kisee bhee stok par yooj kar sakate hain"
+R entry E 24:58 | The golden crossover: the 50 EMA cuts the 200 EMA from below. | "yaanee ki 50 eemae 200 eeemae ko neeche kee taraph se kaategaa"
+R setup E 25:15 | The 200 EMA needs its previous 200 candles before the cross shows. | "kyonki isake preeviyas 200 kaindals isako naheen mil rahe hain"
+C example | 25:36 | NIFTY ran from 18,000 to 26,000 after its last golden cross | his chart reading, not verified | "vo 18,000 se shoot karate-karate 26,000 tak gayaa thaa"
+R exit E 25:49 | The question: in a golden-cross period, how long to stay in the trade? | "agar ham goldan krosaovar peeriyad men hain to ham apane tred men kab tak bane rahe"
+R exit E 26:02 | Stay in the bullish trend until the price closes below the 50 EMA on a daily closing basis. | "jab tak 50 eeemae ke neeche praais kloj naheen hogaa delee klojing ke besis pe"
+R exit E 26:07 | After that, staying makes no sense. | "usake baad koee sens naheen banataa"
+R market A - | Desk version: NSE daily bars (NSED), every liquid stock, long only, held overnight; EMA 50 and EMA 200 of the daily closes; a cross counts from the stock's 200th daily bar, the 200 EMA's previous 200 candles (25:15); the desk's sizing applies. | ""
+R entry A - | Buy at the next session's open after the first daily close at which the 50 EMA is above the 200 EMA when it was not the day before, if that close is at or above the 50 EMA (the hold rule at 26:02); one entry per cross, no re-entry. | ""
+R exit A - | Sell at the next open after a daily close below the 50 EMA; a protective stop 10% under the signal day's close exists only for the desk's sizing (the video gives no price stop); no target. | ""
+T with_assumptions | the video has no price stop: the exit is a daily close below the 50 EMA and the 10% protective stop exists only for sizing; the fill is the next open; the 200-bar history before a cross counts; the death-cross short (held until a daily close above the 50 EMA, 26:13) is not coded: the NSE daily pool is long only
+V no price stop | exit | 26:02 | the trade is left only on a daily close below the 50 EMA | a 10% protective stop under the signal close for sizing
+V golden cross | entry | 24:58 | the cross day is not set apart from the golden-cross period | the first close with the 50 EMA above the 200 EMA
+V 200 EMA history | G33-06 R market A | 25:15 | the 200 EMA needs about 200 candles before it means anything (his 'previous 200 candles'); the paper desk keeps ~383 daily sessions a stock (from 23 May 2025), so the earlier 400-bar warm-up never came (lead, 7 Dec) | a cross counts from the stock's 200th daily bar

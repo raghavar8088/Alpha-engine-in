@@ -1,0 +1,19 @@
+video: 810jmf7drFw
+topic: india_swing
+module: premium-strategies
+summary: Zerodha Varsity (Prateek Singh) on a simple moving-average system on daily charts: two exponential moving averages, 50 and 100; when the 50 EMA is above the 100 EMA buy (at the close of the crossing bar) and stay long as long as possible; exit when the 50 EMA falls below the 100 EMA. He says the system has no target and no stop-loss, it is trend following with whipsaws in sideways markets, and other pairs (9/21, 25/50, 100/200) suit shorter or longer holding. Examples: Gujarat Gas, Voltas, ITC (daily). Coded on the NSE daily bars, long only, with a wide protective stop for the desk's sizing.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G78-04 | Varsity EMA 50 / 100 crossover (daily, long): in when the 50 EMA closes above the 100 EMA, out when it falls below; no target
+R indicator E 01:00 | Two exponential moving averages, 50 and 100. | "we're going to use two exponential moving averages one will be 50 the other one will be 100"
+R entry E 01:28 | When the shorter average is above the longer, buy and hold the long as long as possible. | "when the shorter moving average is greater than the longer moving average then you would buy and stay in that long position for as long as possible"
+R exit E 01:42 | Exit when the shorter average is below the longer one. | "you would exit or sell when the shorter moving average is lower than the greater moving average"
+R timeframe E 02:00 | Daily time frame. | "it's the daily time frame"
+R entry E 04:05 | The entry is at the close of the crossing bar. | "so our entry would be at the close of this bar"
+R stop E 04:31 | The system has no target and no stop-loss. | "this kind of system doesn't have a target or a stop loss"
+R market A - | Desk version: NSE daily bars (NSED), long only, held overnight; EMA 50 and EMA 100 of the daily closes; the desk's sizing applies. | ""
+R entry A - | Buy at the next session's open after the first daily close at which EMA 50 is above EMA 100 when it was not on the day before (the desk fills at the next open, not at the crossing bar's close). | ""
+R exit A - | Sell at the next open after a daily close at which EMA 50 is below EMA 100; a protective stop 15% under the signal day's close (for the desk's sizing only: the video has no price stop); no target. | ""
+T with_assumptions | the video has no stop-loss: the exit is the opposite cross; the 15% protective stop exists only so the desk can size the trade; the fill is the next open instead of the crossing bar's close
+V no stop | R6 | 04:31 | the system is exited only by the opposite cross | a 15% protective stop below the entry close for sizing

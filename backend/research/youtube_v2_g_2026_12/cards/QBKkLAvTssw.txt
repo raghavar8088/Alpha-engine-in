@@ -1,0 +1,18 @@
+video: QBKkLAvTssw
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan on an intraday stock method: from ScanX's insights list keep the stocks moving between -1% and +1% (not 0%); on the 5-minute chart use Williams %R with period 70 and trade when the stock first enters the overbought zone, confirmed by a Hull Suite of 55 above a Hull Suite of 165 (oversold and below for shorts; a 5 / 15 / 50 MA stack is the alternative); take a 0.65% move and exit; at most two trades a day. The worst trade is said to exit a little below cost, but no stop-loss rule is given, and the Hull Suite's exact formula (Dhan's indicator) is not stated.
+instruments: NSE stocks (NIFTY 50, NIFTY Next 50)
+timeframes: 5m
+style: intraday
+= G76-03 | Stocks moving -1% to +1%: Williams %R (70) first into overbought with Hull Suite 55 above Hull Suite 165, take 0.65%
+R filter E 02:53 | Remove the 2%, 3%, -2%, -3% and 0% groups, leaving the -1% and +1% movers. | "2%, 3%, -2%, -3% aur 0% sab kuchh yahaan pe hataa denaa hai"
+R filter E 02:53 | The -1% and +1% stocks remain. | "aapake saamane aa gae -1 aur +1% vaale treds"
+R indicator E 03:33 | Williams %R with neither 14 nor 140 but a middle value (70). | "viliyam parasentej aar naa to 14 rahegaa naa 140 rahegaa"
+R entry E 03:33 | Trade when the stock first enters the overbought zone. | "jab pahalee baar aapakaa stok ovarabot"
+R entry E 04:15 | When the 55-period Hull Suite is above the 165, take the trade. | "to jab aapakaa 55 peeriyad vaalaa hul svet 165 se oopar hogaa. yahaan par aapako tred lenaa hai"
+R target E 07:58 | Take a 0.65% move and get out. | "aapako 0.65% kaa moov lekar maarket se baahar ho jaanaa hai"
+R management E 01:10 | At most two trades a day. | "phor egjaanpal meraa rool hai ki main din men do se oopar treds naheen letaa hoon"
+R stop E 05:02 | The worst trade exits a little below cost (no rule given). | "bure se buraa tred bhee aapakaa yah hotaa hai ki kost se sirph thoraa saa neeche aapakaa tred egjit hotaa hai"
+T incomplete | no stop-loss rule: the video only says the worst trade exits a little below cost; the Hull Suite is Dhan's indicator and its formula and the 165 setting's meaning are not stated
+C performance | 05:48 | losses small, profits large | his examples | "yah mainne aapako bataayaa thaa ki loses chhote honge, prophits bahut bare honge"

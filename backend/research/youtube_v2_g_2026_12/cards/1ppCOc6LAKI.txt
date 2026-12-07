@@ -1,0 +1,13 @@
+video: 1ppCOc6LAKI
+topic: india_index
+module: index-intraday
+summary: Ayush Thakur's 'halt analysis' with a 100-period simple moving average on NIFTY spot (a live session, 16 Aug 2023): after the opening move the market halts (its first resistance or support after the open); if it then holds the halt and breaks the swing's high (low) the move continues, and if the next swing reverses most (70-80%) of the previous one the trend has reversed; far from the 100 SMA the market tends to come back to it; he skips days whose action is unusual. The halts, swings and confirmations are read on the chart and no stop or target rule is given: G40-02 incomplete.
+instruments: NIFTY (spot chart; options as the vehicle)
+timeframes: 5m
+style: intraday
+= G40-02 | Halt analysis: the first halt after the opening move, continuation on a break of the swing, reversal when the next swing undoes most of it, with the 100 SMA as the mean
+R indicator E 02:12 | A 100-period simple moving average is plotted on NIFTY's spot chart. | "100 mooving evarej sinpal mooving evarej mainne yahaan par plot kiyaa huaa hai"
+R setup E 03:39 | After the open, the first resistance (or support) the market makes is the halt. | "opan hone ke baad jo pahale rejistens lagaa usako ham haalat kahenge"
+R setup E 11:26 | A next swing that reverses 70-80% or more of the previous one confirms a reversal. | "70 80% se jyaadaa rivars ho jaataa hai to vo apane aap men kanpharmeshan hai kee maarket rivars kar gayaa hai"
+R setup E 12:10,12:50 | Far from the average, the market comes back towards it. | "100 peeriyad mooving evarej use karenge to ovaravyoo krieshan kaaphee ijee ho jaaegaa"
+T incomplete | the halt, the swings and the 'unusual' days are read on the chart, the entry is described loosely ('can short directly' after a failed support) and no stop-loss or target rule is stated

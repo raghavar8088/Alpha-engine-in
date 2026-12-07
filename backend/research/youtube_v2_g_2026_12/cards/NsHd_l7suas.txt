@@ -1,0 +1,15 @@
+video: NsHd_l7suas
+topic: india_swing
+module: premium-strategies
+summary: Samco (Apoorv Seth, 22 minutes, Hindi captions badly garbled in places) on a Bollinger Band breakout with a Chartink screener on daily charts: stocks whose Bollinger bandwidth is below 5% (a squeeze after consolidation) that then close above the upper band; examples Bajaj Holdings and NTPC (31 March). The entry checklist (low bandwidth, a close above the band, some volume and, last, a moving-average condition) is partly unreadable in the captions; the stop is the breakout day's candle low, or the lower band for a wider stop; the trail is to hold while closes stay above the upper band, or until a close below the middle band (the 20-day moving average). Usable on the short side too.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G90-01 | Bollinger squeeze breakout: bandwidth under 5%, then a daily close above the upper band on volume; stop the breakout day's low (or the lower band); hold while above the upper band or until a close under the 20-day middle band
+R setup E 08:50 | Stocks with a Bollinger bandwidth below 5%. | "parasentej vailyoo aaph les than phaaiv parasent"
+R entry E 14:03 | The stock then closes above the upper band. | "stok par baink ke oopar klojing bhee de detaa hai"
+R filter E 16:52 | There should be some volume too. | "halkaa saa volyoom bhee honaa chaahie"
+R stop E 18:20 | The stop at the low of that day's candle ... | "us din kee kaindal kaa lo"
+R stop E 18:41 | ... or the lower band's value. | "loar bolinjar baink kee vailyoo ab use stopalos"
+R exit E 20:03 | Hold until the stock closes under the middle band (the 20-day moving average). | "jab tak stok apanee midal baink ke neeche band hotaa hai matalab ke 20-day mooving evarej kee neeche ban naheen hotaa hai tab tak aap ise kantinyu karake aur apanee pojeeshan kairee kar sakate ho"
+T incomplete | the entry checklist cannot be fully read: the volume rule is vague ('some volume') and the last condition (a moving average) is garbled in the captions; the screener's own conditions are only in a link; close to QI-01 (upper-band close, out under the middle band) without the squeeze

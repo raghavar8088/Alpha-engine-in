@@ -1,0 +1,24 @@
+video: IcfjuV9uPag
+topic: india_options
+module: prelive-selling
+summary: IT Jegan (CapitalZone Tamil, 2022) on his expiry-day trade after 3 PM, which he calls discretionary. The expiry settles on the close price (the volume-weighted price of 3:00-3:30), not the last traded price, so after 3 PM option prices are confused. Watch the at-the-money call and put (Bank Nifty 40000 in the example): when one premium is about a quarter of the other (Rs 10 against Rs 40, Rs 15 against Rs 60), sell the cheap one, likely to go to zero, with a Rs 25 stop; when the sold option rises to about Rs 20, sell the opposite option too (then a stop costs about nothing); from 3:00 to 3:30 keep selling whichever premium is low, every sale with a Rs 25 stop, at most about two calls and three puts; small size (about 10%). Positions expire at the close price. A complete NIFTY / Bank Nifty option-selling method on expiry-day premiums: kept for the option-chain book (a later phase).
+instruments: Bank Nifty options; NIFTY options
+timeframes: intraday
+style: intraday
+= G51-04 | Expiry day after 3 PM: the at-the-money option worth about a quarter of its pair sold, a Rs 25 stop, the opposite sold as it rises, held to the expiry close
+R session E 00:18 | On expiry day, after 3 PM. | "எக்ஸ்பைரி அன்னைக்கு மூணு மணிக்கு மேல நீங்க என்னென்னலாம் பண்ணலாம்"
+R setup E 00:18 | He calls it a discretionary system. | "இது இது ஒரு டிஸ்கிரிஷனரி சிஸ்டம் தான்"
+R sizing E 02:29 | Small volume only, about 10%: a large size erodes the edge. | "குறைச்சலான வால்யூம் பண்ணிக்கோங்க 10% பண்ணலாம்"
+R setup E 03:18 | The expiry is settled on the close price (the volume-weighted average of 3:00-3:30), not the last traded price. | "இந்த க்ளோஸ் பிரைஸ வச்சுதான் உங்களுக்கு எக்ஸ்பயரி நடக்கும்"
+R setup E 04:42 | Look at the at-the-money call and put after 3 PM (Bank Nifty 40000 in the example). | "மூணு மணிக்கு மேல ஏடிஎம்ல சரிங்களா"
+R setup E 04:42 | The signal: one premium about four times the other (Rs 10 and Rs 40, Rs 15 and Rs 60). | "காலோட பிரீமியம் வந்து ஒரு மடங்கும் புட்டோட பிரீமியம் நாலு மடங்கு"
+R entry E 05:27 | Sell the cheap one: the Rs 10 put when the call is Rs 40. | "அப்ப நான் என்ன பண்ணுவேன்னா ₹10 ரூபாய்க்கு நான் வித்துருவேன்"
+R stop E 06:10 | A Rs 25 stop on the Rs 10 sold (a Rs 15 loss). | "₹10 வித்தம்போது ₹25 ஸ்டாப் லாஸ் போட்டுருங்க"
+R management E 06:10,06:55 | When the sold option rises to Rs 20, sell the opposite option (the call, now near Rs 20). | "₹20 போகும்போது ஆப்போசிட்ல போய் கால் எடுத்துருங்க"
+R management E 06:55 | From 3:00 to 3:30 sell whichever premium is low; if it jumps, sell the opposite. | "3:00 மணிலிருந்து 3:30 மணி வரைக்கும் எந்த ப்ரீமியம் எல்லாம் குறைவா இருக்கோ அதை வித்துருங்க"
+R stop E 06:55 | Every sale carries a Rs 25 stop. | "எல்லாத்துக்கும் ₹25 ஸ்டாப் லாஸ் போட்டுருங்க"
+R sizing E 07:41 | At most about two calls and three puts. | "நான் ரெண்டு காலும் மூணு புட்டு அந்த மாதிரிதான் வச்சிருப்பேன் அதுக்கு மேல வச்சிருக்க மாட்டேன்"
+R exit I 03:18 | Whatever is not stopped expires at the close price. | "இந்த க்ளோஸ் பிரைஸ வச்சுதான் உங்களுக்கு எக்ஸ்பயரி நடக்கும்"
+T blocked | OPTIONS (option-chain book: a later phase): Bank Nifty / NIFTY at-the-money option premiums on expiry day from 15:00, held to the 15:30 expiry close; the 1:4 premium imbalance and the Rs 25 stop are stated, but he calls the system discretionary; the desk's intraday books are flat at 15:10, before this window ends
+C performance | 08:24 | 90% success rate, traded every week; a U-turn after 3 PM hurts in some weeks | not given | "ஹை ப்ராபபிள் ரேட் 90% சக்சஸ் ரேட் இருக்கு வாரம் வாரம் இதை நான் பண்றேன்"
+U how far apart the "Rs 20" re-sale trigger and the opposite option's price must be is shown only by the example (Rs 10 put rising to Rs 20 while the call falls from Rs 40 to Rs 20)

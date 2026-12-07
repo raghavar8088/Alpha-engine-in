@@ -1,0 +1,7 @@
+video: UEa7HmzMXC4
+topic: india_stocks
+module: intraday-stocks
+summary: Upstox (Anish Singh Thakur) on the Supertrend indicator. The Hindi auto-captions are largely garbled: the Supertrend's settings (period 10, multiplier 3) and the idea of trading it only together with a moving average and price action, with the stop at the Supertrend line and a trailing exit, can be made out, but the moving average's length, the entry and the targets cannot be read reliably. Unreadable; a Whisper transcript could rescue it.
+instruments: NSE stocks
+timeframes: 15m, 1d
+style: intraday

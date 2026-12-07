@@ -1,0 +1,7 @@
+video: vYTX939S60o
+topic: india_options
+module: prelive-selling
+summary: Unofficed (English, a 2020 webinar, part 1 of a series on "systematic intraday option selling of Bank Nifty") covers only option basics: calls and puts as bets on a level, selling a Reliance put as a paid limit order to buy, a Justdial range bet built in an option calculator (a short call and a short put around a sideways chart), and how bought wings turn a short Bank Nifty straddle into an iron condor or a call / put spread with a limited loss. Strikes and levels are picked by eye on example charts; the systematic intraday method is left for the later parts, so no strategy is recorded.
+instruments: Bank Nifty options; NSE stock options
+timeframes: 1d
+style: positional

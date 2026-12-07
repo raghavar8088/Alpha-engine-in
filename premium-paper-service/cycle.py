@@ -69,6 +69,9 @@ def _yc_start(a) -> tuple[int, date]:
     if a.source == getattr(C, "YCI2", None):
         return YCI2_START_T, YCI2_START_DATE
     if a.source == getattr(C, "YC6", None):
+        if a.id in getattr(C, "YC6G_IDS", ()):              # Version 2 list G (+ late list-J books): its own start
+            import settings as _ST
+            return _ST.YC6G_START_T, _ST.YC6G_START_DATE
         if a.id in getattr(C, "YC6B_IDS", ()):              # Version 2 batch 2 (list J): its own start
             import settings as _ST
             return _ST.YC6B_START_T, _ST.YC6B_START_DATE

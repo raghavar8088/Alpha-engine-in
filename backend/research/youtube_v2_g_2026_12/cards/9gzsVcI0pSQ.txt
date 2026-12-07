@@ -1,0 +1,7 @@
+video: 9gzsVcI0pSQ
+topic: india_stocks
+module: intraday-stocks
+summary: Trade with Purab's plan for starting from scratch: learn the market's language (price, charts, candles, volume and volume divergence), basic technical and fundamental analysis, decide whether trading is a career or a side income, paper-trade every market (Indian and foreign stocks, forex, crypto, commodities) on TradingView, find where losses are smallest, then test one or two strategies with small live money and keep risk-reward right. A learning roadmap with promotions: no strategy.
+instruments: NSE stocks; forex; crypto
+timeframes: 15m
+style: intraday

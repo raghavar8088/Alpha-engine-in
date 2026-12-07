@@ -1,0 +1,25 @@
+video: YL8EJ3DbalY
+topic: india_options
+module: options
+summary: A Quantiply algo-trading webinar (English and Hindi, 99 minutes) with sample Bank Nifty option strategies for its platform, presented for learning, not as recommendations. Option buying: a range breakout on the option's own chart - the call's and the put's 9:20-10:30 range, entry at the range's high, target the range plus 200% (three times the range), stop the range less 50% (half the range below the entry), out at 14:20, with an MTM stop of Rs 1,200 and a lock-and-trail. Option selling by closest premium: the "9:55 40" strangle (each leg's premium under Rs 40, a 25% stop per leg, one re-entry per leg, 9:55 to 2:00 PM) and a low-premium strangle (premium above Rs 20, a 40% stop, one re-entry on a one-minute close back below the entry price). Much of the session is platform settings and Q&A.
+instruments: Bank Nifty options
+timeframes: 1m
+style: intraday
+= G97-02 | Option-premium range breakout: the call's (put's) 9:20-10:30 range, buy its high, target three times the range, stop half the range, out 14:20
+R setup E 45:07 | The range from 9:20 to 10:30; the strategy ends at 14:20. | "Start time is 9:20 here. End time range is 10:30 here. And end time of the strategy is 14:20"
+R entry E 45:30 | Enter at the high of the instrument (the option itself). | "ORB setting enter at high, enter at high instrument and instrument"
+R target E 48:47 | Target: the range plus 200% of the range ... | "So here I have to select ORB range plus 200% of the range"
+R stop E 50:07 | ... stop: the range minus 50% of the range. | "This will be ORB range minus 50% of the range"
+R target E 09:30 | (The earlier example: a target of 300% of the range.) | "target here we have selected target of 300% of the range"
+R stop E 09:45 | (A stop of 50% of the range.) | "SL percentage basically is 50% of the range"
+T blocked | OPTIONS (option-chain book: a later phase): bought on the option premium's own range breakout
+= G97-03 | The 9:55 Bank Nifty strangle: each leg under Rs 40 premium, a 25% stop per leg, one re-entry per leg, out at 2 PM
+R entry E 01:08:17 | Strategy one: the "9:55 40" strategy. | "The strategy number one is basically the 955 40 CPR strategy"
+R stop E 01:08:45 | Premiums under Rs 40, a 25% stop on each leg, one re-entry on each leg. | "we are selecting premiums that are lesser than 40 rupees keeping a 25% stop loss on individual leg using one re-entry on each leg here"
+R exit E 01:08:57 | Entry at 9:55, exit at 2:00. | "Entry time is 9:55, exit time is 2:00"
+R market E 01:10:02 | Bank Nifty premiums. | "It is not Nifty premium. It is Bank Nifty premium"
+T blocked | OPTIONS (option-chain book: a later phase): a Bank Nifty short strangle selected by premium with per-leg premium stops and re-entries
+= G97-04 | Low-premium Bank Nifty strangle: premium above Rs 20, a 40% stop per leg, one re-entry on a one-minute close back below the entry price
+R stop E 01:13:52 | Premium above Rs 20 with a 40% stop. | "Option premium that is greater than 20 rupees with the 40% SL"
+R management E 01:16:39 | The re-entry when a one-minute candle closes back below the entry price. | "1 minute candle closing below 30, we are entering it again"
+T blocked | OPTIONS (option-chain book: a later phase): a Bank Nifty short strangle selected by premium; its entry and exit times are not read in the transcript

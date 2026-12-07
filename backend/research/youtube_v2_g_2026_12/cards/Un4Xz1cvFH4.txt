@@ -1,0 +1,21 @@
+video: Un4Xz1cvFH4
+topic: india_index
+module: index-intraday
+summary: An AlgoBulls webinar (Hindi auto-captions, partly garbled, 59 minutes) on a price-action setup for the index, automated on AlgoBulls, with Bank Nifty examples (and Reliance, SBI). The first-green-candle setup: on the 5-minute chart the day's first candle is green (a little bigger than normal, often off an important level); when price later drifts back to that candle's low - best in the morning, fine until the afternoon - and a green candle forms there, buy at its close; the stop goes below that level's low (or below a nearby pivot or the previous day's support); the first target is the first candle's high, then the next resistance. The mirror: a red first candle, a return to its high and a red candle there sells, targeting its low. The rest is platform and Q&A.
+instruments: Bank Nifty; NIFTY; NSE stocks
+timeframes: 5m
+style: intraday
+= G98-04 | First-candle retest: the day's first 5-minute candle green (red), price back to its low (high), a green (red) candle there buys (sells) at its close; stop beyond that level; target the first candle's high (low)
+R timeframe E 18:40 | The day's first candle on the 5-minute timeframe. | "din kee pahalee kaindal the pharst kaindal oph d de jo ki hamaaraa taaim phrem 5 minats hai"
+R setup E 19:37 | Price comes back near the first candle's low, where it mostly finds support, and a green candle forms ... | "pharst kaindal ke paas aakar usake logon ke paas aane par yah saport praais most oph d taaims letaa hai aur vahaan ke oopar agar green kaindal"
+R entry E 19:55 | ... buy at that green candle's close. | "green kaindal banegee usake kloj par ham baay karane kee sochenge"
+R session E 19:21 | Any time of day: the morning is best, until the afternoon is fine. | "ab din men kisee bhee taaim subah hai to bahut achchhaa hai agar dopahar tak hai jo bhee achchhaa hai"
+R stop E 20:25 | The stop below that level's low. | "leval ke logon ke neeche kaise rakh leejie"
+R target E 20:57 | The first target is the first green candle's high. | "pahalaa taaraget kaa yah green kaindal kee pahalee vaalee din ki usakaa haay hamaaraa taaraget ho jaaegaa"
+R entry E 28:23 | The mirror: a red first candle, a return to its high, a red candle there: sell. | "minat kee jo red hai neeche gae res karake haay tak gae aur usake baad phir se agar ret kaindal sim lokeshan se ret kaindal ban rahee hai ab sel kar sakate hain"
+R market E 20:08 | Used on NIFTY (and Bank Nifty, stocks). | "niphtee men yooj karee"
+R market A - | Desk version: NIFTY and Bank Nifty index points on 5-minute bars from 09:15, long and short; the desk's sizing applies. | ""
+R entry A - | The 09:15 candle is green (red). From the next candle to the one ending by 14:45, the first candle whose low comes within 10% of the first candle's range of that candle's low (whose high within 10% of its high) and that closes green (red), still inside the first candle's range, enters at the next open; one trade a day. | ""
+R stop A - | Stop 0.02% beyond the lower of the first candle's low and the signal candle's low (the higher of the highs for shorts); target the first candle's high (low); out at 15:10. | ""
+T with_assumptions | 'near the low' is coded as within 10% of the first candle's range; the stop's alternatives (a pivot, the previous day's support) and the second target (the next resistance) are not coded; the first candle's 'bigger than normal, off an important level' quality is judged by eye and not coded
+V paas | R2 | 19:37 | how near the low the retest must come is not said | within 10% of the first candle's range

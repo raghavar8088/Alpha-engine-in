@@ -1,0 +1,28 @@
+video: l6g4IfOkmPM
+topic: india_options
+module: options
+summary: An HDFC Securities webinar (Sonali Palande, English with Hindi the English captions drop, 58 minutes) on intraday option trading. Range-bound days: a parallel channel on NIFTY's 5-minute chart, calls bought at the channel's lower edge and sold at the upper edge in the direction of the broader trend (no puts in an uptrend), a stop of about 30 points. Momentum: on the 15-minute chart, the 20 moving average crossing below the 50, a confirmation candle, entry when it closes, the initial stop at the top of the breakdown candle, RSI around 50 or 40 (not oversold) for the short, the first target 1:1 or a trailing stop on the bigger (50) moving average. Scalping: a Bank Nifty call's own one-minute chart with 10 and 21 moving averages; after an upward cross a green confirmation candle (a red one is no confirmation), entry, the stop 10-15 points under the lower line, target at least 1:1. Then risk management and platform questions.
+instruments: NIFTY options; Bank Nifty options
+timeframes: 1m, 5m, 15m
+style: intraday
+= G84-06 | Momentum option trade on 15 minutes: the 20 MA crossing below the 50 MA, enter after a confirmation candle closes (RSI about 40-50), stop at the top of the breakdown candle, target 1:1 or trail on the 50 MA
+R timeframe E 26:17 | The 15-minute chart's two moving averages ... | "now 15 minute lines red and blue these are the"
+R indicator E 26:21 | ... the 50 and the 20 moving averages. | "this red one is 50 moving average and the blue one is 20 moving average"
+R entry E 26:55 | A cross down, then the confirmation candle's close: entry. | "cross down right confirmation candle end we can do entry"
+R stop E 27:15 | The initial stop at the top of the breakdown candle. | "at the top of the breakdown candle"
+R filter E 28:15 | RSI around 50 or 40 for a short entry (not oversold). | "RSI should be around 50 okay 50 or 40 that is a uh okay level if you have to enter into a uh short"
+R target E 28:33 | The first target 1:1 ... | "first of all we can keep the one is to one ratio"
+R management E 29:09 | ... or a trailing stop on the bigger MA, the 50. | "trailing stop loss is may we can consider as a bigger ma in this case it is 50 ma"
+T blocked | OPTIONS (option-chain book: a later phase): an intraday option trade on the index's 15-minute moving-average cross; the confirmation candle is described in Hindi the English captions drop, and the moving averages' type is not said
+= G84-07 | Option scalping on a Bank Nifty call's one-minute chart: the 10 MA crossing above the 21 MA, a green confirmation candle, stop 10-15 points under the lower line, target at least 1:1
+R timeframe E 35:07 | The Bank Nifty call's one-minute chart with the 10 and 21 MAs. | "it is a one minute time frame okay and it's a chart of Bank Nifty 47,9 call and the red line that you are seeing is a 10 Ma and blue line is 21 Ma"
+R filter E 36:26 | A red candle after the cross is not a confirmation ... | "this is crossing upwards but next is a red candle so this is not a confirmation"
+R entry E 36:37 | ... a confirmation, then entry. | "so confirmation end entry"
+R stop E 37:11 | The stop at the lower line or 10-15 points below it. | "my stop loss is going to be this lower line or you know just 10 15 points below this line"
+R target E 36:51 | The target set in advance, at least 1:1. | "so that is why you should have the target already set so at least one is one"
+T blocked | OPTIONS (option-chain book: a later phase): signals on the option premium's own one-minute chart; the moving averages' type is not said
+= G84-08 | Range-bound days: a parallel channel on NIFTY's 5-minute chart, buy calls at the lower edge and sell at the upper edge in the broader trend's direction
+R setup E 21:12 | A parallel channel on the 5-minute chart. | "this is a parallel channel that was forming"
+R entry E 22:01 | Buy the call here, sell it there. | "I'm going to buy call over here sell here"
+R filter E 21:53 | No puts in a broader uptrend. | "for my own safety I'm not going to take puts if I'm a buyer"
+T concept | the channel and the broader trend are drawn by eye; option buying

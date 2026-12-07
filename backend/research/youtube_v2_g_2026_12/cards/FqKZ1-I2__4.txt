@@ -1,0 +1,32 @@
+video: FqKZ1-I2__4
+topic: india_stocks
+module: intraday-stocks
+summary: Dhan (Mukul Chaudhary) on a 5-minute moving-average method, shown on NIFTY 50 and on a stock (Trent). The 200 EMA sets the side (longs only above it, shorts only below it), the 20 EMA must be on the same side of the 200 EMA, and the entry comes after a pullback to the 20 EMA (a "stop-loss hunt") when a green candle forms. The stop goes below the pullback low (or the 200 EMA) or two ATR (14) away; the target is 1:2 or 1:3; he does not trade after 2 PM. A Dhan scanner is built for the long side: 5-minute EMA 20 above EMA 200 and the close at or below EMA 20; the short scanner is left to the viewer as the mirror. Coded on the stock pool with the ATR stop.
+instruments: NSE stocks; NIFTY 50
+timeframes: 5m
+style: intraday
+= G76-01 | EMA 200 / EMA 20 trend pullback: a close at or below the 20 EMA in the 200 EMA's trend, then a candle of the trend's colour back beyond the 20 EMA, stop 2 ATR (14), 1:2 (5-minute)
+R filter E 01:13 | Above the 200 EMA only longs, below it only shorts. | "200 ke oopar ham long karenge. 200 ke neeche ham short karenge"
+R filter E 02:13 | Execution above the 20 EMA, and the 20 EMA must be above the 200 EMA. | "egjeekyooshan vil bee abav 20 eeemae. 20 eeemae shud bee gretar den 200 eeemae"
+R entry E 02:13 | A long is planned above the 20 EMA and after a pullback. | "praais vhen aaee plaan phor a long tred shud bee abav 20 eeemae end aaphtar a pulabak"
+R stop E 02:57 | Ideally the stop is below the 200 EMA. | "to meraa stop los kaayade se 200 ke neeche honaa chaahie"
+R stop E 03:20 | Or below the stop-loss hunt (the pullback's low) when the trade forms after it. | "usake baad agar tred banataa hai to aap us esael hant ke neeche"
+R target E 03:39 | Target 1:2 or 1:3. | "taaraget kyaa rakhenge? 1:2 1:3 aap apanaa plaan kar sakate hain"
+R session E 04:40 | He does not trade after 2 PM and advises avoiding it. | "to ab main 2:00 baje ke baad treding vaise manaa hee karataa hoon"
+R stop E 05:04 | The stop can be set by ATR. | "stop los 280R ke hisaab se aap lagaa sakate ho"
+R indicator E 05:30 | ATR (14), default settings. | "aap yahaan dekhie 14 kaa eteeaar hai"
+R stop E 05:40,05:45 | With an ATR of 24 the stop is 48 points (two ATR). | "eteeaar kitanaa hai? 24. to meraa stop los 48 points kaa rahegaa"
+R filter E 06:50 | Never trade merely on a cross. | "bas kros hone pe kabhee tred naheen lenaa hai"
+R filter E 06:55 | While the 200 moving average is overall down, a stock just moving up is sideways: do not trade it (mirror for shorts). | "mooving evarej ovaraol aise daaun hai 200. aur agar ek stok aise bas oopar moov kar rahaa hai"
+R filter E 07:25 | The 200 does not break so easily. | "mat karanaa 200 itanee aasaanee se naheen tootataa hai"
+R entry E 09:12 | As soon as the stop-loss hunt is done and a green candle forms, plan the entry. | "jaise hee stop los hant huaa, ek green banaa. idhar aap entree plaan kar lo"
+R timeframe E 10:05 | The scanner is set to 5 minutes. | "isako 5 minats kar do. theek hai? kyonki ham 5 minat ke taaim phrem par dekhane vaale hain"
+R filter E 10:30 | Scanner: the stocks whose 200 EMA is below the 20 EMA. | "ab ye vo saare stoks hain jisamen 200 mooving evarej 20 ke neeche hai"
+R filter E 10:50 | And the 5-minute close at or below the 20 EMA (less than or equal to). | "les dain ikval too main isako kar detaa hoon eeemae 20"
+R entry E 11:22 | The short scanner is built the same way (the mirror). | "aisaa hee aap short kaa bhee banaa sakate hain"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); EMA 20, EMA 200 and ATR (14) of the 5-minute candles; the desk's sizing applies. | ""
+R entry A - | From the 09:20 candle to the candle ending by 14:00: when the candle before closed at or below EMA 20 (the dip the scanner lists) and this candle is green and closes above EMA 20, with EMA 20 above EMA 200, the EMA 200 rising (above its value 12 candles, one hour, before) and the close above EMA 200, buy at the next open; the mirror (EMA 20 below a falling EMA 200, the close below EMA 200, the candle before at or above EMA 20, a red candle closing below EMA 20) sells; at most two trades per stock a day, one at a time. | ""
+R stop A - | Stop 2 x ATR (14) of the signal candle from the fill; target 2R (1:2); out at 15:10. | ""
+T with_assumptions | the stop is the video's ATR variant (2 x ATR 14); the 200 EMA's direction is its slope over the last 12 candles (ours); its pullback-low and 200-EMA stops are not coded; the pullback is coded as a close at or below EMA 20 (the scanner's condition); the short side is the mirror the video asks viewers to build; the video's chart examples are NIFTY 50 and Trent, the coded book is the stock pool; the 09:20 start is assumed
+V 280R | R8 | 05:04 | the captions garble '2 ATR' | 2 x ATR (14), as the ATR 24 = 48 points example shows
+V 200 down overall | R filter 06:55 | 06:55 | how the 200 EMA's direction is read is not said (shown on the chart) | the EMA 200 above (below) its value 12 five-minute candles before allows longs (shorts)

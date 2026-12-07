@@ -1,0 +1,14 @@
+video: TfFRDcyDnuk
+topic: india_stocks
+module: intraday-stocks
+summary: Apna Trader (2021) on the Supertrend indicator on 5-minute stock charts (HDFC Bank, ITC and others; 15 minutes for two-to-three-day trades, daily for investing): buy when the Supertrend line turns green under price, sell when it turns red above it, hold while it stays on your side; the stop goes at the previous support level; a MACD can be added as a second confirmation; he claims 80%+ chances in trending markets. The period and multiplier he sets are garbled in the auto-captions and the stop is a support level picked on the chart: G37-02 incomplete.
+instruments: NSE stocks
+timeframes: 5m, 15m, 1d
+style: intraday
+= G37-02 | Supertrend flip on 5-minute stocks: buy on the green flip, sell on the red flip, stop at the previous support
+R timeframe E 07:43 | For intraday trade on 5 minutes; 15 minutes for two-three days; daily for long-term. | "agar aapako intaranet karanaa hai to aap 5 minat men tred keejie"
+R entry E 05:41 | When the red trend ends and the green (bullish) one starts, the trade can be taken there. | "aapakaa jo red vaalaa jo trend hai vah khatm ho gayaa hai aur aapakaa green vaalaa tren yaanee pulis trend shuroo ho gayaa"
+R exit E 09:55 | Hold while it shows bullish; sell when it signals negative. | "jab vah indiketar degaa tab main sel karoongaa"
+R stop E 10:35 | The stop goes at the earlier support level. | "usase pichhale isamen jo apanaa saport leval hai us par main apanaa stop lagaataa hoon"
+T incomplete | the Supertrend's period and multiplier are garbled in the auto-captions ('peeriyad aur malteeplayer ... rakhen'), and the stop is a support level picked on the chart
+C hit rate | 14:01 | an 80%+ chance of profit on the signals | not stated | "most probebalee 80% plas chaans hai ki aapako prophit ho"

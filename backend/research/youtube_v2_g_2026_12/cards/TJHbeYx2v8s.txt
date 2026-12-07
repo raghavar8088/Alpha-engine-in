@@ -1,0 +1,7 @@
+video: TJHbeYx2v8s
+topic: india_stocks
+module: intraday-stocks
+summary: Trade with Purab's intraday course, part 2: market structure in depth (higher highs and higher lows, a break of structure, ranges with breakouts above and breakdowns below, marked on live charts) and the timeframe for intraday trading: analyse on 15 minutes (his favourite), glance at 1 hour, and take entries on 5, 3 or 1 minute when the 15-minute candles are too big (multi-timeframe analysis). Theory with no entry, stop or target: no strategy.
+instruments: NSE stocks
+timeframes: 1m, 5m, 15m, 60m
+style: intraday

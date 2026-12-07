@@ -56,7 +56,7 @@ check("names and channels agree with the registry", all(ys[s].name == reg[s].nam
 check("book markets are the registry's", all(tuple(mk for mk, _ in ys[s].books) == tuple(reg[s].markets) for s in ys))
 check("every market has money rules and a segment", all(mk in C.MONEY and mk in SG.SEGMENT for a in ys.values() for mk, _ in a.books))
 check("ids unique across the desk", len(C.BY_ID) == len(C.ACCOUNTS), f"{len(C.ACCOUNTS)} accounts")
-b1 = {a.id for a in C.ACCOUNTS if a.source == C.YC6 and a.id not in C.YC6B_IDS}
+b1 = {a.id for a in C.ACCOUNTS if a.source == C.YC6 and a.id not in C.YC6B_IDS and a.id not in getattr(C, "YC6G_IDS", ())}
 check("batch 1 is untouched", b1 == set(VS.NEW), f"{len(b1)} batch-1 accounts")
 check("no batch-2 id collides with another study", all(SS.YS.STRATEGIES[s] is reg[s] for s in reg))
 

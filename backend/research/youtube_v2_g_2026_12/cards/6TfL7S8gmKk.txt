@@ -1,0 +1,24 @@
+video: 6TfL7S8gmKk
+topic: india_swing
+module: premium-strategies
+summary: "The Long & The Short" episode 9 on the In The Money by Zerodha channel (Sandeep Rao, English, 15 minutes) on trend following and Richard Donchian. Donchian's two rules: the channel of the highest and lowest price of the past 20 days - a close above it goes long with the lower band as the stop (the mirror for shorts with the upper band as the stop) - and the 5-day / 20-day moving-average crossover. Backtested on NIFTY daily (long and short together, and each side alone) both fail; he would not trade either as they stand and suggests adapting parameters, one-directional trading, EMAs, Supertrend or multi-timeframe confirmation; then diversification and managed futures.
+instruments: NIFTY; NSE stocks
+timeframes: 1d
+style: swing
+= G79-02 | Donchian 20-day channel breakout: a close above the 20-day high goes long, the stop is the lower band (the 20-day low)
+R setup E 04:46 | The channel: the highest and the lowest price of the past 20 days. | "Highest price of past 20 days and the lowest price of past 20 days"
+R entry E 05:00 | A close above the band goes long, the lower band is the stop (shorts mirrored). | "If price closes above the band you go long and your stop loss is the lower band and then go short if the price crosses the lower band and the upper band becomes your stop loss"
+R market A - | Desk version: the NSE daily pool, long only (the short side needs overnight shorts the daily pool does not take); the desk's sizing applies. | ""
+R entry A - | Buy at the next open after a daily close above the highest high of the 20 sessions before it, when the previous close was not above its own 20-session high. | ""
+R stop A - | The stop is the lowest low of the last 20 sessions (the lower band) and moves up with it after each completed session; no target. | ""
+T with_assumptions | long only (his short mirror is not coded); the lower band is a resting stop updated daily
+C performance | 07:11 | Donchian 20 on NIFTY daily fails badly | his NIFTY backtest, no costs | "So yes, Dawnchain 20 on a daily time frame on Nifty fails badly"
+= G79-03 | Donchian's 5 / 20 SMA crossover: long when the 5-day average crosses above the 20-day, out when it crosses back
+R indicator E 05:18 | A short-term 5-day average against the 20-day average. | "we compare a short-term average, say 5-day moving average with a longerterm average like the 20-day average"
+R market A - | Desk version: the NSE daily pool, long only; SMA 5 and SMA 20 of the daily closes; the desk's sizing applies. | ""
+R entry A - | Buy at the next open after a daily close at which SMA 5 crosses above SMA 20. | ""
+R exit A - | Sell at the next open after a daily close with SMA 5 below SMA 20; a protective stop 10% under the signal close (for the desk's sizing only: the video has no price stop); no target. | ""
+T with_assumptions | the exit is the opposite crossover; the 10% protective stop exists only for sizing; long only
+C performance | 07:51 | not tradable (a shade better than Donchian 20) | his NIFTY backtest | "But in totality, I wouldn't touch either of those"
+V no stop | R1 | 05:18 | the crossover system has no price stop | a 10% protective stop for sizing
+V NIFTY daily with a short side | G79-02 and G79-03 R market A | 06:12 | his own test is NIFTY daily, long and short together and each side alone (06:12-06:27), and the short side of both rules is taught (05:00, 05:30); Version 2 has no NIFTY daily market and the NSE daily pool holds longs only | kept as NSE daily stock books, long only (the review's decision, 6 Dec)

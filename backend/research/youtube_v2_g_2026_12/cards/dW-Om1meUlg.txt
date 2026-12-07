@@ -1,0 +1,18 @@
+video: dW-Om1meUlg
+topic: india_options
+module: options
+summary: Dhan on an "advanced" intraday method the presenter uses for option buying. On the 15-minute chart of NIFTY (or an F&O stock) a break above R1 (or below S1) of Dhan's 15-period auto pivot gives the side; then on the 5-minute Heikin Ashi chart of the at-the-money call (put) he waits for a pullback - several red candles followed by two green ones - and buys the option; the trade is held while the underlying stays above R1 and closed when the 10 EMA falls below the 20 EMA. A ScanX scanner lists F&O stocks whose 15-minute close has just crossed R1. No stop-loss is stated.
+instruments: NIFTY options; NSE F&O stock options
+timeframes: 15m, 5m
+style: intraday
+= G76-02 | R1 (S1) break on 15 minutes, then the call's (put's) 5-minute Heikin Ashi pullback (red candles, then two green): buy the option, out when EMA 10 falls below EMA 20
+R market E 00:35 | He uses the method for intraday option buying. | "lekin main is stretajee ko intraade men opshan baaing ke lie"
+R timeframe E 01:33 | NIFTY on the 15-minute chart. | "niphtee men main 15 minats kaa chaart aplaaee kar letaa hoon"
+R indicator E 02:40 | Dhan's 15-period auto pivot. | "yah rahaa aapake 15 peeriyad kaa oto pivet"
+R setup E 06:15 | Wherever the underlying breaches R1 or S1, a trade is generated. | "to jahaan par bhee aapakaa stok R1 breech karegaa yaa S1 breech karegaa vahaan par tred janaret hogaa"
+R indicator E 04:40 | On the 5-minute chart, 10- and 20-period moving averages. | "hamen yahaan par chaahie 10 aur 20 peeriyad kee mooving evarej"
+R entry E 07:30 | In the pullback, after several red candles two green Heikin Ashi candles form. | "pulabaik men jab malteepal red kaindals ke baad do green haraashee kaindals banatee hain"
+R entry E 08:00 | After two green candles the trade can be taken. | "do green ke baad aap tred le sakate hain"
+R exit E 05:50 | The trade is kept while the underlying stays above R1. | "jab tak aapakaa stok us R1 ke oopar chal rahaa hai tab tak aap is stretajee ko diploy kar sakate hain"
+R exit E 06:10 | The move ended when the 10 EMA fell below the 20. | "usake baad aapakaa 10 eeemae 20 ke neeche aa gayaa"
+T incomplete | no stop-loss is stated; the trade is an option purchase read on the option's own 5-minute Heikin Ashi chart (OPTIONS: a later phase); the 15-period auto pivot is Dhan's own and its formula is not given

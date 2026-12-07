@@ -1,0 +1,53 @@
+video: k22dBXDk980
+topic: india_stocks
+module: intraday-stocks
+summary: marketfeed (Ajay Ajith, English, 2024) runs through five intraday setups for stocks: the bullish flag (a consolidation after a strong move, broken upward, stop under the consolidation, 0.5-0.6% stop and 1% target); an EMA 5 / EMA 20 crossover (the stop somewhere around 0.5-1% away, at the previous candle's low where it lies there, 0.5-0.6% in his example, target 1-1.2%); the previous day's range breakout (the previous day's high or low crossed intraday, stop below the candle before the breakout, 1.5:1 or 2:1, avoiding the first 15 and the last 30 minutes); the opening range breakout of the first 15-30 minutes; and NR7 stocks traded with the previous-range breakout. The EMA crossover, the previous-range breakout and its NR7 version are coded; the flag (drawn by eye) and the ORB (no stop rule) are not.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= G71-03 | Bullish flag: a consolidation after a strong rise broken upward, stop just below the consolidation's low, 1% target
+R timeframe E 02:22 | Shown on 5-minute candles. | "this is IR CC's 5 minute Candlestick chart today"
+R stop E 03:22 | The stop just below the consolidation's low. | "the SL should be just below this low of the consolidation zone"
+R target E 05:32 | His usual stop 0.5-0.6% and target 1%. | "usually what I do is I set a stop- loss of around5 to6 percentage and I set a target of 1 percentage"
+T incomplete | the flag (a strong move and its consolidation channel) is drawn by eye; the daily bull-flag screener he names gives no rules
+= G71-04 | EMA 5 crossing EMA 20 on 5 minutes: next open, stop at the cross candle's low (high) when it is 0.5-1% away, target 1% (stocks)
+R indicator E 06:33 | The shorter EMA for intraday is the 5 EMA. | "the shorter EMA here that which you should be using in an intraday trading setup is a 5 EMA"
+R indicator E 06:50 | The longer one is the 20 EMA. | "then the longer exponential moving average or the EMA that you have to see or set is a 20 EMA"
+R entry E 06:15 | The shorter crossing above the longer is a bullish trade. | "whenever the shorter one is crossing the longer one on the upper side it gives a bullish"
+R entry E 06:25 | Crossing below is a bearish trade. | "whenever the shorter moving average is Crossing the longer moving average from the top down below then it's a bearish trade"
+R stop E 07:48 | The stop should be somewhere around 0.5-1% away; the previous candle's low is taken because it lies there. | "it should be set somewhere around point 5 to 1 per"
+R stop E 08:00 | The stop at the previous candle's low (about 0.5-0.6%). | "here again5 to 6% is where the low of the previous candle is"
+R target E 08:07 | A 1-1.2% target. | "a 1% to 1.2% Target would be really ideal in the stock"
+R filter E 08:32 | A confirmation such as volume is advised. | "make sure that you always use something like volume"
+R market A - | Desk version: the NSE stock pool on 5-minute candles (NSE5), both sides; the desk's sizing; out at 15:10. | ""
+R entry A - | A completed 5-minute candle ending by 14:45 on which the EMA 5 closes above the EMA 20 after being at or below it at the previous candle buys at the next open (the mirror sells); at most two trades a day, none after a target. | ""
+R stop A - | At the cross candle's low (high for a short), the candle before the entry; the cross is traded only when that low (high) lies 0.5% to 1% below (above) the cross candle's close, which stands for the next open's fill (not known at the signal). | ""
+R target A - | 1% from the fill. | ""
+T with_assumptions | the chart's timeframe for this setup (5 minutes, as his flag chart), the entry at the next open, the trades per day, the 1% (of 1-1.2%) and the cross candle's close as the reference for the 0.5-1% stop band are ours; the optional confirmations (volume, a breakout, support and resistance) are not coded
+V somewhere around 0.5 to 1% | R5 | 07:48 | a band, not an exact rule; he takes the previous candle's low because it lies there (0.5-0.6%) | only crosses whose candle low (high) lies 0.5-1% from the cross candle's close are traded
+= G71-05 | Previous day's range breakout: its high (low) crossed between 09:30 and 15:00, stop beyond the candle before the breakout, 1.5R (5-minute stocks)
+R setup E 10:27 | Draw the previous daily candle's high and low. | "you draw the high and low of the previous daily candle in whatever stock"
+R entry E 10:44 | When price crosses one of these lines intraday, trade in its direction. | "whenever this stock is crossing one of these lines intraday you take a position which goes along with the trend"
+R stop E 11:37 | The stop at least below the previous candle's low. | "try to keep an SL at least below the previous candle's low"
+R target E 11:50 | A 1.5:1 target. | "you can set a target of 1.5 is to 1"
+R target E 12:01 | Or 2:1 as in the example. | "or 2 is to 1 as you can see here"
+R session E 12:24 | Avoid the first 15 minutes. | "try to avoid the first 15 minutes whenever you're doing this range breakout trading strategies"
+R session E 12:40 | And the last 30 minutes. | "do not try to go for the last 30 minutes of the day as well"
+R market A - | Desk version: the NSE stock pool on 5-minute candles (NSE5), both sides; the desk's sizing; out at 15:10. | ""
+R entry A - | After each completed 5-minute candle ending from 09:30 to 14:55 that closes inside the previous day's range: a stop-buy 0.05% over the previous day's high and a stop-sell 0.05% under its low for the next candle only, one cancelling the other; one trade a day. | ""
+R stop A - | 0.05% beyond the low (high) of that candle, the one before the breakout candle. | ""
+R target A - | 1.5R. | ""
+T with_assumptions | the buffers, one trade a day and the choice of 1.5R (of 1.5:1 or 2:1) are ours; the volume confirmation is not coded
+V target | R4 | 11:50 | he offers 1.5:1 or 2:1 | 1.5R
+= G71-06 | Opening range breakout: the first 15-30 minutes' high (low) broken
+R setup E 12:49 | Mark the first 15 to 30 minutes' high and low. | "you have to look at the first 15 to 30 minutes of a Stock's movement"
+R stop E 13:33 | In the example the stop is about 0.5%. | "we're getting a good stop- loss for this stock which is nearly .5%"
+T incomplete | where the stop goes is not said (only 'nearly 0.5%' in one example) and the target is only 'nearly 0.8%' there; the range length is 15 or 30 minutes
+= G71-07 | NR7 stocks with the previous range breakout: the previous day's high (low) crossed, stop beyond the candle before the breakout, 1.5R
+R filter E 15:18 | NR7 stocks from a screener (the narrowest range of seven days). | "you have to come and search for nr7 uh screener"
+R entry E 16:14 | The previous day's high broken: bullish; its low: bearish. | "previous day's high is broken you can take a bullish trade there previous day's low is broken you can take a bearish trade there"
+R filter A - | The previous session was the narrowest high-low range of the last seven (NR7). | ""
+R entry A - | As G71-05: stop-entries 0.05% beyond the previous day's high and low for the next candle after each 5-minute close inside the range, 09:30-14:55; one trade a day. | ""
+R stop A - | As G71-05: 0.05% beyond the candle before the breakout. | ""
+R target A - | 1.5R, as G71-05. | ""
+T with_assumptions | the NR7 filter on top of G71-05's rules ('just like the PRB strategy'); the same assumptions as G71-05

@@ -44,6 +44,8 @@ sys.path.insert(0, str(RESEARCH / "youtube_v2_2026_11"))
 import v2_strategies as V2S  # noqa: E402,F401  (adds the Version 2 strategies to YCS.STRATEGIES)
 sys.path.insert(0, str(RESEARCH / "youtube_v2_stocks_2026_12"))
 import sj_strategies as SJS  # noqa: E402,F401  (adds Version 2 batch 2, list J, to YCS.STRATEGIES)
+sys.path.insert(0, str(RESEARCH / "youtube_v2_g_2026_12"))
+import sg_strategies as SGS  # noqa: E402,F401  (adds Version 2 list G to YCS.STRATEGIES)
 YM.SPLITS.setdefault("ETHUSD", YM.SPLITS["BTCUSD"])      # DR-04 trades ether (Delta ETHUSD) through the same engine
 YM.SPLITS.setdefault("AAPL", YM.SPLITS["NAS100"])      # QN-01 trades Apple: the engine labels every day by its
 #   study split and the top-20 table has no Apple row - without this every QN-01 cycle failed with KeyError 'AAPL'

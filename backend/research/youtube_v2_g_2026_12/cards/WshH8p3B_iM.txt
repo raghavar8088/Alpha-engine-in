@@ -1,0 +1,15 @@
+video: WshH8p3B_iM
+topic: india_swing
+module: premium-strategies
+summary: LearnApp (Prateek Singh, English, 2022) explains the inside day: after a wide-range bar in a trend, a smaller bar inside it (either colour) shows that the selling (buying) is absent; a break of the inside day's high continues the uptrend, a break of its low the downtrend, and an inside day at support or resistance followed by a break signals a reversal. Daily, weekly or monthly charts only. No stop-loss, target or exit is given and he warns against strict rules, so nothing is coded.
+instruments: NSE stocks
+timeframes: 1d, 1w, monthly
+style: swing
+= G61-02 | Inside day after a wide-range bar: its high broken in an uptrend (its low in a downtrend), or a break at support / resistance for a reversal (daily or higher)
+R setup E 04:45 | An inside bar: the next bar smaller and within the previous wide-range bar. | "the next bar is smaller and within the body or within the Wicks of the previous wide range bar"
+R timeframe E 04:53 | Daily or weekly (or monthly) charts only. | "always recommend do this on the daily time frame or do this on the weekly time frame"
+R setup E 05:17 | The inside bar's colour does not matter. | "this bar could be uh green or red the color does not matter"
+R entry E 05:55 | The next bar must break the inside day's high and continue up. | "we need the next bar to actually break this high and then continue upwards"
+R setup E 06:14 | It works as a continuation or a reversal pattern. | "now the inside day can be used as a reversal pattern or a continuation pattern"
+R entry E 10:35,11:26 | At resistance an inside day shows the buyers did not come; its low broken, the market reverses. | "if you get an inside day you know for a fact that the buyers did not show up"
+T incomplete | no stop-loss, target or exit is given; the trend and the support / resistance are read by eye; he warns against stringent rules

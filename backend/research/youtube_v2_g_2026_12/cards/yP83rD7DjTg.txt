@@ -1,0 +1,24 @@
+video: yP83rD7DjTg
+topic: india_swing
+module: premium-strategies
+summary: Zerodha Varsity (Prateek Singh) on multiple-candlestick patterns on daily charts: bullish / bearish engulfing (day 2's body covers day 1's), piercing / dark cloud cover (a gap against the trend, then a close past the middle of day 1's body) and morning / evening star (a gap doji or spinning top, then a candle closing past day 1's open), each after a prior trend. For the engulfing and the piercing / dark cloud patterns he gives the entries (the aggressive trader at day 2's close, the cautious one when day 2's high is crossed) and the failure point (day 2's low, or the lower of the two lows) where the stop goes. No target or exit is given for any pattern, and the prior trend is judged by eye.
+instruments: NSE stocks; NIFTY 50
+timeframes: 1d
+style: swing
+= G78-01 | Bullish (bearish) engulfing after a downtrend (uptrend): buy at day 2's close or when its high is crossed, the pattern fails below day 2's low
+R setup E 02:17 | Engulfing: day 2 opens below day 1's close and closes above day 1's open. | "the open of day two is lower than the close of day one and the close of day two is greater than the open of day one"
+R timeframe E 05:58 | Daily charts. | "we'll stick to the daily charts"
+R entry E 06:58 | The aggressive trader takes it as soon as day 2 closes. | "as soon as day two closes um you have confirmation as an aggressive trader"
+R entry E 07:06 | The less aggressive trader waits for day 2's high to be crossed. | "a less aggressive approach is waiting for the high of day two to be crossed"
+R stop E 07:22 | The pattern fails if the low of day 2 is crossed. | "if the market actually crosses the low of the second day that would be that this bullish engulfing pattern has failed"
+R stop E 07:47 | For the short, day 2's high is where it fails and where the stop goes. | "the high of this bar would be the point at which where this pattern fails and probably where your stop-loss will be"
+T incomplete | no target or exit is stated; the prior trend is judged by eye
+= G78-02 | Piercing (dark cloud cover) after a downtrend (uptrend): day 2 gaps against the trend and closes past the middle of day 1's body; buy on day 2's high crossed, the pattern fails below the lower low
+R setup E 09:09 | Day 2 closes past at least half of day 1's real body. | "closes at least fifty percent of the previous scandals real body"
+R entry E 14:03 | The cautious trader buys when day 2's high is crossed. | "he would wait for the second days high to cross and he would make a buying decision based on that"
+R stop E 14:16 | The pattern fails below the lower of the two days' lows. | "the low candle of either day one or day two whichever is the lowest"
+T incomplete | no target or exit is stated; the prior trend is judged by eye
+= G78-03 | Morning (evening) star after a downtrend (uptrend): a gap doji or spinning top, then a candle closing above (below) day 1's open
+R setup E 15:35 | A prior downtrend is needed for a morning star. | "we first need a prior trend a downtrend for a morning star"
+R setup E 16:59 | The third candle closes above the first day's open. | "the third candle opens and closes above the first days open"
+T incomplete | no entry, stop, target or exit is stated for the star patterns; the doji / spinning top and the prior trend are judged by eye

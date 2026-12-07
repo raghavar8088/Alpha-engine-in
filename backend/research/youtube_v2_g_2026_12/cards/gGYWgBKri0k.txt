@@ -1,0 +1,18 @@
+video: gGYWgBKri0k
+topic: india_swing
+module: premium-strategies
+summary: An HDFC Securities webinar (Sonali Palande, Hindi and English, 61 minutes) on price action. Trend analysis: an uptrend makes higher highs and higher lows, a downtrend lower highs and lower lows, anything else is consolidation; in an uptrend go long with the stop at the previous low point, the first target equal to the stop distance (1:1) or the stop trailed to each new higher low; consolidation suits option sellers rather than buyers. Then support and resistance and chart patterns (double tops, head and shoulders, flags, triangles): enter on a confirmation candle after the neckline or level breaks, the stop beyond the support or resistance, the target the height of the move back to where the trend started. Every level is drawn on the chart by eye.
+instruments: NIFTY; NSE stocks
+timeframes: 1d
+style: swing
+= G84-03 | Trend structure: long in an uptrend of higher highs and higher lows, stop at the previous low, target 1:1 or the stop trailed to each new higher low
+R setup E 17:06 | An uptrend is higher highs plus higher lows, a downtrend lower highs plus lower lows. | "maay ap trend ij haayar haaee plas haayar lo end maay daaun trend ij loar haaee plas loar lo"
+R stop E 19:09 | Going long in the uptrend, the stop is the previous low point. | "yoo aar going long in dis partikular apatrend naau veyar doo yoo haiv too keep yor stop los yor stop los shud bee yor preeviyas lo point"
+R target E 20:30 | A 50-point stop means a first target of 50 points (1:1) ... | "iph yoo aar teking d stop los oph 50 points yor pharst taaraget haij too bee plas 50 points"
+R management E 21:00 | ... or trail the stop to the next higher low. | "yoo haiv too trel yor stop los too d nekst haayar lo point"
+T concept | the swing highs and lows and the entry point are read on the chart (no rule for when to enter in the uptrend)
+= G84-04 | Chart-pattern breakouts: enter on a confirmation after the neckline (level) breaks, stop beyond the support (resistance), target the size of the prior trend
+R entry E 41:20 | Enter on a confirmation once the neckline breaks. | "entree kanpharmeshan p lenee hai jab bhee aapakaa ye nek laain tootegaa"
+R target E 41:29 | The target equals the move back to where the previous trend started. | "too bee ikval too dis partikular preeviyas trend staart"
+R stop E 30:42 | The stop is below the support. | "d stop los ij besikalee bilo yor saport"
+T concept | the patterns, their necklines and the support and resistance levels are drawn by eye; no testable definition

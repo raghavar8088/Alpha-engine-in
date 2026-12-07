@@ -1,0 +1,15 @@
+video: Ll-HnFkVOvc
+topic: india_swing
+module: premium-strategies
+summary: An HDFC Securities webinar (Sonali Palande, English with some Hindi, 52 minutes) on Fibonacci retracement: draw it from the lowest point where an uptrend started to its highest point (the reverse in a downtrend); the 0.382, 0.5 and 0.618 levels act as supports in an uptrend (resistances in a downtrend), 0.618 being the best entry for a missed trend; extensions guide targets at all-time highs. Trading example: price takes resistance at the 0.618 level and breaks below a trend line; wait for the breakdown candle to close, enter, the stop just beyond 0.618, targets the 0.382 and 0.236 levels. The Q&A: at each Fibonacci support an entry with the stop near the next level and the next level as target (about 1:2); 5 or 15 minutes for intraday, daily for positions. The swing points and trend lines are chosen by eye.
+instruments: NIFTY; Bank Nifty; NSE stocks
+timeframes: 5m, 15m, 1d
+style: swing
+= G84-05 | Fibonacci 0.618 retracement entry: price reacts at 0.618 and breaks a trend line, enter after the candle closes, stop beyond 0.618, targets the next Fibonacci levels
+R setup E 37:13 | Draw from the lowest point where the uptrend started to its highest point. | "if it is a uptrend we have to touch the lowest point of the trend where the trend has started and the top highest point of that particular uptrend"
+R entry E 19:18 | The best entry is the 0.618 level. | "what will be the best entry the 0.618 level"
+R entry E 28:42 | Price takes resistance at 0.618 and breaks below a trend line ... | "once price takes resistance at 0.618 level and breaks down below trend line"
+R entry E 29:07 | ... wait for the whole candle to form, then enter. | "we have to wait for this whole candle to form and then we can enter"
+R stop E 35:55 | At a support level, the stop near the next support level. | "at every support level can be a good entry with a stop loss near to the next support level"
+R timeframe E 37:41 | Intraday on 15 minutes (or 5); daily for positions. | "if you're a uh intraday Trader it will work very nice on 15 minute time frame"
+T concept | the swing low and high that anchor the retracement and the confirming trend line are chosen by eye on the chart

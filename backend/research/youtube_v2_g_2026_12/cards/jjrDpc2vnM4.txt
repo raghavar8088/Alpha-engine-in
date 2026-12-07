@@ -1,0 +1,25 @@
+video: jjrDpc2vnM4
+topic: india_index
+module: index-intraday
+summary: Unofficed (English, 2020, the first part of a series on coding it in Python) explains the "golden ratio" breakout on Bank Nifty: the golden number is 61.8% of the previous day's high-low range plus the range of the day's first 10-minute candle (09:15-09:25); buy above the previous close plus the golden number, sell below the previous close minus it, with a 0.5% stop-loss and a 2% target. The rest of the video introduces his code (NSE data) and the next part. He trades Bank Nifty weekly options (the description); coded on Bank Nifty index points, with the entry window, one trade a day and the 15:10 exit as assumptions.
+instruments: Bank Nifty
+timeframes: 10m, 1m
+style: intraday
+= G60-01 | Golden-ratio breakout: previous close plus / minus 61.8% of (the previous day's range + the first 10-minute range), stop 0.5%, target 2% (Bank Nifty)
+R market E 00:04 | Bank Nifty. | "we shall be using this in Bank Nifty"
+R timeframe E 02:06 | The opening range is the first 10-minute candle, the 09:15 candle. | "this is the opening range of 10 minutes, which is basically the candle of 9:15"
+R setup E 03:19 | The golden number starts from the previous day's range plus the first 10-minute range. | "the golden number, which is basically the range of the previous day plus the opening range of today's first 10 minutes"
+R setup E 03:19 | Of that sum, 61.8% is taken. | "and we shall be taking 61.8% of that"
+R entry E 03:28 | Buy above the previous close plus the golden number; sell below the previous close minus it. | "And we buy above previous day close plus golden number, previous day close minus golden number"
+R entry E 03:41 | The trade is taken when either line is broken, with a stop-loss and a target. | "we'll be buying if this line is getting broken or this line is getting broken with a stop loss and target system"
+R entry E 00:43 | A break of the range downward is the sell side (a breakdown). | "when it is coming from up to down let's say the price is moving like this and it is breaking the range"
+R stop E 03:36 | Stop-loss 0.5 (percent). | "And we'll be keeping the stop loss at 0.5 and the target at 2%"
+R target E 03:36 | Target 2%. | "And we'll be keeping the stop loss at 0.5 and the target at 2%"
+R market A - | Desk version: Bank Nifty index points on one-minute rows (he trades the weekly options); out at 15:10, the video gives no time exit. | ""
+R entry A - | At 09:25 (the 09:15-09:24 one-minute rows complete the first 10-minute candle): golden number = 0.618 x (the previous session's high - low + the 09:15-09:25 high - low); a stop-buy at the previous close + the golden number and a stop-sell at the previous close - the golden number, the first to trigger cancelling the other, valid until 14:45; a side is placed only while the 09:24 close is still inside its line (a line already crossed in the first 10 minutes is not a new break); one trade a day. | ""
+R stop A - | 0.5% of the fill price from the fill (the video's "0.5" read as percent, beside its "2%" target). | ""
+R target A - | 2% of the fill price from the fill; otherwise out at 15:10. | ""
+T with_assumptions | the stop's unit (0.5 read as 0.5%), the entry window to 14:45, one trade a day, the skipped side when its line is crossed before 09:25 and the 15:10 exit are not in the video; index points instead of the weekly options he trades
+V golden ratio | R4 | 02:36 | he first says to take 61.5% of the sum, then 61.8% (the golden ratio) | 0.618
+V target | R9 | 00:34 | the opening example says a stop at 0.5 and a target at 0.2; the rules at 03:36 say 2% | 2% from the fill
+C performance | 03:46 | backtests found on the internet validate it | not stated | "you'll be very happy to see that that it is validated by many different traders"

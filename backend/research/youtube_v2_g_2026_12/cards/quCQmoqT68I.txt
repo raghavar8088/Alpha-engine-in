@@ -1,0 +1,12 @@
+video: quCQmoqT68I
+topic: india_stocks
+module: intraday-stocks
+summary: PKR Trading on finding intraday stocks: timing and price action matter more than the stock, but a good candidate has high liquidity (volume), high volatility (movement) and is a large or mid cap (no small caps or penny stocks); a TradingView screener with today's volume above yesterday's and an ADX between 20 and 50 (trending, below 20 sideways, above 50 overbought / oversold) gives the list, and the trader then applies his own strategy to it. A stock filter with no entry, stop or target: G39-03 concept.
+instruments: NSE stocks (large and mid caps)
+timeframes: 5m, 1d
+style: intraday
+= G39-03 | Intraday stock list: large / mid caps with today's volume above yesterday's and ADX between 20 and 50
+R market E 07:13 | Avoid small caps and penny stocks; large and mid caps have volume and liquidity. | "hamen smaal kaip yaa penee stoks avoid karane chaahie"
+R filter E 10:01 | Daily volume greater than one day ago's volume. | "delee volyoom gretar dain van de ego volyoom jo ki ab bilkul sahee hai"
+R filter E 13:29 | ADX between 20 and 50 means a strong trending phase; below 20 sideways. | "agar kisee stok men edeeeks kee vailyoo 20 se 50 ke beech hai to isakaa matalab hotaa hai ki vo stok is samay straang trending phej men hai"
+T concept | a screener (volume above the previous day's, ADX 20-50, large / mid caps) with no entry, stop or target: the trader applies his own strategy to the list

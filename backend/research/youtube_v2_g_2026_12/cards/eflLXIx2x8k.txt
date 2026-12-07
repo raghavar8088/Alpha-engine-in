@@ -1,0 +1,71 @@
+video: eflLXIx2x8k
+topic: india_swing
+module: premium-strategies
+summary: An Alice Blue live session with Navneet Pujari (62 minutes, Hindi) on a price-action swing and positional system, long only in cash equities. A breakout is a close above an earlier high, classed by that high's age (the distance from the high to the day price cuts it): 3-12 months (short-term, confirmed by a daily close), 1-2 years (medium-term) and 2-5 years (long-term, both confirmed by a weekly close), 5+ years (multi-year, confirmed by a monthly close); highs younger than three months are ignored. Only breakouts above the 200 and 400 simple moving averages on both the daily and the weekly chart, with the 200 above the 400, are taken; the stocks come from a 52-week-high scan. The entry is always at the retest of the broken level, placed as a GTT order that stays in the system for a year; the stop is 5% for daily breakouts, 15% for weekly and 25% for monthly ones; the target three times the stop (1:3, e.g. 45% against 15%), or a trail from swing low to swing low. Parabolic breakouts come back to the level 60-70% of the time, breakouts after a 'squat' (a small consolidation under the level) seldom do; he personally trades only breakouts with a squat. Swing trades only while NIFTY makes higher highs and higher lows. Then position sizing and chart examples.
+instruments: NSE stocks
+timeframes: 1d, 1w, 1M
+style: swing
+= G88-01 | Short-term breakout (daily): a daily close above a high made 3-12 months before (a 52-week high), above the daily and weekly 200 / 400 SMAs, bought on the retest of that high; stop 5%, target 1:3 (15%)
+R market E 07:19 | Only breakouts (long), not breakdowns. | "ham yahaan pe pooraa phokas karenge sirph brekaaaut ke oopar naa ki brekadaaun ke oopar"
+R setup E 09:49 | A short-term breakout breaks the high of the last 3 to 12 months ... | "jab bhee koee stok apane pichhale teen se 12 maheene kaa haaee brek karataa hai"
+R filter E 10:00 | ... a high of last month or two weeks ago is ignored. | "pichhale maheene kaa haaee brek huaa yaa do haphte pahale kaa haaee brek huaa to hamen use ignor karanaa hai"
+R setup E 11:22 | A daily candle closing above that high confirms it. | "sinpalee delee kaindal agar usake haaee ke oopar kloj huaa hai to vo ek short tarm brekaaaut kaa kanpharmeshan huaa"
+R setup E 15:55 | The class is the distance from the old high to the day price cuts it. | "jo bhee pichhale vaalaa haaee hai vahaan se leke aaj ke din jo praais ne us haaee ko kaataa hai"
+R market E 59:46,59:56 | The stocks: a 52-week-high scan (the past year's high broken), then the 200 / 400 check, then the classification. | "52 veek haaee kaa skain ran karanaa hai"
+R filter E 39:21,39:41 | Every breakout must be above the 200 and 400 moving averages, on both the daily and the weekly chart. | "delee aur veekalee donon taaim phrem pe yah oopar honaa chaahie"
+R filter E 39:49 | The second rule: the 200 moving average above the 400. | "yah 200 vaalaa jo mooving evarej hai vo 400 vaale mooving evarej ke oopar honaa chaahie"
+R indicator E 38:27 | The averages are the simple moving average. | "aapako mooving evarej sinpal mil jaaegaa"
+R filter E 01:00:23 | The scan's stocks are checked against the 200 / 400 averages before they go on the watch list. | "aapako skain karake ye dekhanaa hai ki 200400 ke oopar hai ki naheen"
+R entry E 29:43 | The entry is always at the retest point. | "bat aapakaa jo entree rahegaa vo hameshaa ritest point par rahegaa"
+R entry E 34:21 | The retest order is a GTT that stays in the system for the next year until the price comes back. | "vo aardar sistam men rahataa hai agale ek saal ke lie"
+R stop E 29:48 | On the daily timeframe the stop is (at least) 5%. | "agar aapakaa delee taaim phrem hai to aapakaa jo minimam stop los rahegaa vo 5% kaa rahegaa"
+R target E 30:29 | The target is three times. | "ab isakaa jo taaraget rahegaa dait ij going too bee 3x"
+R exit E 35:53 | Take the target or trail. | "taaraget acheev kar sakate ho yaa phir usako trel karanaa hai"
+R filter E 20:34 | He personally trades no stock without a squat. | "parsanalee main koee bhee stok vidaaut skot ke tred naheen karataa hoon"
+R filter E 56:46 | Swing trades only in a bull market: NIFTY making higher highs and higher lows; avoid them after NIFTY breaks a previous low. | "mek shyor aapakaa jo niphtee hai vo haayar haaee haayar los banaate hue jaa rahaa hai"
+R market A - | Desk version: the NSE daily pool, long only, held overnight; the desk's sizing applies (not his position-size formula). | ""
+R setup A - | The broken high is the highest high made 91-364 calendar days before a daily close that is under that close and that no daily close has passed since it was made: an intraday poke above it without a close above it does not count, and the confirming close is the first close above it. It must be the highest high of the year before the close apart from such pokes (the 52-week-high scan). No short-term signal while the close is also above a standing 1-5-year or 5+-year high (one no weekly / monthly close has passed since it was made): that breakout is classed weekly or monthly. | ""
+R filter A - | On the confirming session the confirming close is above the SMA 200 and the SMA 400 of the daily closes, with the daily SMA 200 above the SMA 400, and above the SMA 200 and SMA 400 of the weekly closes (the completed weeks' closes and the running week's close = the confirming close), with the weekly SMA 200 above the SMA 400; no signal while any of them has no value (the weekly SMA 400 needs 400 weeks of history). | ""
+R entry A - | A buy limit (his GTT) at the broken high from the next session, left for one year (365 calendar days); no retest in that time, no trade. | ""
+R stop A - | Stop 5% under the fill, target 15% over the fill (1:3); no trail (his alternative) and no time exit. | ""
+T blocked | look-back beyond the desk's NSE daily history: the 200 / 400 SMA filter on daily and weekly bars needs ~8 years; the desk holds ~1.5 years (~383 sessions a stock from 23 May 2025; lead, 7 Dec; the code is kept in sg_w4.INACTIVE); as coded: the retest is a limit at the broken high; the 200-above-400 rule is applied on both charts (he names the charts only for the price rule); the squat (his personal filter) is judged by eye and is not coded; the swing-low trail alternative is not coded; the NIFTY bull-market filter is not coded (NIFTY's swing points are read by eye, and the desk's NSE daily pass gives the books no NIFTY daily closes)
+= G88-02 | Medium and long-term breakout (weekly): a week closing above a high made 1-5 years before, above the daily and weekly 200 / 400 SMAs, bought on the retest; stop 15%, target 1:3 (45%)
+R setup E 11:49 | A high of 12 months to 2 years: a medium-term breakout. | "jab bhee koee stok 12 maheene se leke 2 saal ke andar kaa haaee brek karataa hai to ham use meediyam tarm haaee brekaaaut kahate hain"
+R setup E 15:31 | A high of 2-5 years: a long-term breakout, also confirmed weekly. | "jab bhee 2 saal se 5 saal ke beech kaa haaee brek karataa hai to ham use long tarm brekau kahenge. yahaan pe bhee veekalee taaim phrem kaa kanpharmeshan aaegaa"
+R entry E 15:24 | Trade only after the weekly candle has completed. | "veekalee kaindal pooraa kanpleet hone ke baad hee ham isamen tred lenge"
+R setup E 12:53 | Wait for Friday's candle to end; the close staying above the high confirms the breakout. | "agar vo klojing usake oopar hee rahataa hai"
+R setup E 15:55 | The class is the distance from the old high to the day price cuts it. | "jo bhee pichhale vaalaa haaee hai vahaan se leke aaj ke din jo praais ne us haaee ko kaataa hai"
+R filter E 39:21,39:41 | Every breakout must be above the 200 and 400 moving averages, on both the daily and the weekly chart. | "delee aur veekalee donon taaim phrem pe yah oopar honaa chaahie"
+R filter E 39:49 | The second rule: the 200 moving average above the 400. | "yah 200 vaalaa jo mooving evarej hai vo 400 vaale mooving evarej ke oopar honaa chaahie"
+R entry E 29:43 | The entry is always at the retest point. | "bat aapakaa jo entree rahegaa vo hameshaa ritest point par rahegaa"
+R entry E 34:21 | The retest order is a GTT that stays in the system for the next year until the price comes back. | "vo aardar sistam men rahataa hai agale ek saal ke lie"
+R stop E 30:02 | Weekly (medium to long-term) breakouts: a 15% stop. | "agar aapakaa veekalee taaim phrem hai jaise ki meediyam tarm too long tarm brekaaaut aataa hai to aapakaa jo stop los hai inishiyal leval se vo 15%"
+R target E 35:43 | A 45% target against the 15% stop. | "15 ke agenst 45% kyon 45%"
+R filter E 56:46 | Swing trades only in a bull market: NIFTY making higher highs and higher lows; avoid them after NIFTY breaks a previous low. | "mek shyor aapakaa jo niphtee hai vo haayar haaee haayar los banaate hue jaa rahaa hai"
+R market A - | Desk version: the NSE daily pool, long only, held overnight; the desk's sizing applies. | ""
+R setup A - | A week closes with its last session's close; a week ends on Friday, or, when Friday is a holiday, the confirmation is read at the next session with the week's last close. The broken high is the highest high made 365-1825 calendar days before the week's close that is under that close and that no completed week's close has passed since it was made (pokes above it without a weekly close above it do not count); no weekly signal while the week's close is also above a standing 5+-year high (one no monthly close has passed since it was made). | ""
+R filter A - | The 200 / 400 filter of G88-01 on the week's confirming close. | ""
+R entry A - | A buy limit (his GTT) at the broken high from the next session, left for one year (365 calendar days). | ""
+R stop A - | Stop 15% under the fill, target 45% over the fill; no trail and no time exit. | ""
+T blocked | look-back beyond the desk's NSE daily history: the 200 / 400 SMA filter on daily and weekly bars needs ~8 years; the desk holds ~1.5 years (lead, 7 Dec), and a 1-5-year high needs years of weekly closes too; as coded (sg_w4.INACTIVE): the retest is a limit at the broken high; the 200-above-400 rule on both charts; the squat filter, the swing-low trail and the NIFTY bull-market filter are not coded (as G88-01)
+= G88-03 | Multi-year breakout (monthly): a month closing above a high made 5+ years before, above the daily and weekly 200 / 400 SMAs, bought on the retest; stop 25%, target 1:3 (75%)
+R setup E 15:49 | A 5+ year high broken: a multi-year breakout, confirmed on the monthly timeframe. | "phaaiv plas iyars kaa brekaaaut aaegaa aur yahaan pe ham manthalee taaim phrem kaa kanpharmeshan lenge"
+R setup E 14:27 | Let the whole month's candle complete; then the multi-year breakout is confirmed. | "poore maheene kaa kaindal jo hai vo kanpleet hone deejie"
+R setup E 15:55 | The class is the distance from the old high to the day price cuts it. | "jo bhee pichhale vaalaa haaee hai vahaan se leke aaj ke din jo praais ne us haaee ko kaataa hai"
+R filter E 39:21,39:41 | Every breakout must be above the 200 and 400 moving averages, on both the daily and the weekly chart. | "delee aur veekalee donon taaim phrem pe yah oopar honaa chaahie"
+R filter E 39:49 | The second rule: the 200 moving average above the 400. | "yah 200 vaalaa jo mooving evarej hai vo 400 vaale mooving evarej ke oopar honaa chaahie"
+R entry E 29:43 | The entry is always at the retest point. | "bat aapakaa jo entree rahegaa vo hameshaa ritest point par rahegaa"
+R entry E 34:21 | The retest order is a GTT that stays in the system for the next year until the price comes back. | "vo aardar sistam men rahataa hai agale ek saal ke lie"
+R stop E 30:12 | A monthly-timeframe breakout has a 25% stop. | "taaim phrem kaa brekaaaut hai to aapakaa jo stop los hai vo 25% kaa rahegaa"
+R target E 30:29 | The target is three times. | "ab isakaa jo taaraget rahegaa dait ij going too bee 3x"
+R filter E 56:46 | Swing trades only in a bull market: NIFTY making higher highs and higher lows; avoid them after NIFTY breaks a previous low. | "mek shyor aapakaa jo niphtee hai vo haayar haaee haayar los banaate hue jaa rahaa hai"
+R market A - | Desk version: the NSE daily pool (history from 2011), long only, held overnight; the desk's sizing applies. | ""
+R setup A - | A month closes with its last session's close (read at the next session when the month's last weekday is a holiday); the broken high is the highest high made at least 1826 calendar days before the month's close that is under that close and that no completed month's close has passed since it was made (pokes above it without a monthly close above it do not count). | ""
+R filter A - | The 200 / 400 filter of G88-01 on the month's confirming close. | ""
+R entry A - | A buy limit (his GTT) at the broken high from the next session, left for one year (365 calendar days). | ""
+R stop A - | Stop 25% under the fill, target 75% over the fill (1:3); no trail and no time exit. | ""
+T blocked | look-back beyond the desk's NSE daily history: the 200 / 400 SMA filter on daily and weekly bars needs ~8 years; the desk holds ~1.5 years (lead, 7 Dec), and a 5+-year high needs more than five years of monthly closes too; as coded (sg_w4.INACTIVE): the retest is a limit at the broken high; the 75% target is his 1:3 applied to the 25% stop; highs older than the research pool's 2011 start cannot be seen; the 200-above-400 rule on both charts; the squat filter, the trail and the NIFTY bull-market filter are not coded (as G88-01)
+V bull market | R filter 56:46 | 56:46 | NIFTY's higher highs and higher lows are judged by eye, and the desk's NSE daily pass gives its books no NIFTY daily closes | not coded: no market filter
+V 200 above 400 | R filter 39:49 | 39:49 | the chart of the second rule is not named | on both the daily and the weekly chart, like the first rule
+V GTT for a year | R entry 34:21 | 34:21 | 'the next one year' | 365 calendar days from the signal session
+U 48:26 for a squat breakout (a retest is unlikely) he says the entry can also be planned at a point shown on the chart (not said in words); not coded

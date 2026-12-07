@@ -1,0 +1,28 @@
+video: ytqux5Rc9-c
+topic: india_stocks
+module: intraday-stocks
+summary: Kunal Saraogi's '3 Aces' (October 2021, Bank Nifty and Tata Motors as examples): the first ace is the daily chart trading above a line 1% over the 15-day simple moving average; the second, on the 15-minute chart, price trading above the previous day's VWAP (the VWAP's value where yesterday's session closed); the third, a 15-minute breakout through a resistance. Then buy, with the stop at the previous day's VWAP, moved each day to the newest previous day's VWAP, and hold until a close comes below it (his exit came on the big candle that closed below it): a positional trade from an intraday entry, usable on the index and any liquid stock. Coded on the 15-minute NSE stock pool held overnight with the resistance read as the 25 candles' high and the exit on a 15-minute close below the previous day's VWAP, with a 1% protective stop under that level for sizing (G45-02 with_assumptions; the lead's review of 6 Dec removed a 'yesterday closed above its VWAP' filter the video does not state); the Bank Nifty version needs a VWAP the index rows cannot give (no volume).
+instruments: BANKNIFTY; NSE stocks (liquid)
+timeframes: 1d, 15m
+style: positional
+= G45-02 | 3 Aces: a daily close 1% above the 15-day SMA, a 15-minute close above yesterday's VWAP and through a resistance; out on a 15-minute close below the previous day's VWAP, trailed daily
+R indicator E 03:26 | First ace: the 15-day moving average and a line 1% above it. | "pahalaa ikkaa tab dikhegaa jab 15 din ke mooving evarej aur usase ek parasent oopar agar ek rekhaa"
+R indicator E 04:59 | The second line is drawn 1% above the 15-day average. | "is 15 din ke evarej ke oopar ek feesadee kee dooree par ek doosaree rekhaa banaanee hai"
+R setup E 03:39 | Second ace: price above the previous day's volume weighted average price. | "doosaraa ikkaa tab dikhegaa jab pichhale din kee vyaapak arth hotaa hai volyoom veted evarej praais"
+R setup E 06:42,07:07 | The previous day's VWAP is the VWAP's value where the previous day closed (38,315 in his Bank Nifty example): look at yesterday's closing VWAP. | "pichhale din kaa vrat kis tarah hotaa hai vah is tarah jahaan par ve pichhale din band huaa"
+R entry E 03:59 | Third ace: a price breakout on the 15-minute intraday chart. | "teesaraa aur jitane vaalaa ikkaa tab aataa hai jab praais kaa brekaaaut aataa hai 15minat intraade chaart par"
+R entry E 07:26 | The breakout: price breaking a resistance and going up. | "kisee ekjistens ko torakar praais oopar jaataa huaa"
+R stop E 08:04 | Stop at the previous day's VWAP level, trailing the position. | "pichhale din ke gaip ke lebal par stopalos sakataa hai aur trel karanaa hai pojeeshan ko"
+R stop E 08:24 | After a day passes, the stop goes to the next day's (previous day's) VWAP. | "ek din gujar jaane ke baad agale din ke vivek par stopalos rakh lenge"
+R exit E 08:30 | Hold the position until a close comes below the previous day's VWAP. | "jab tak preeviyas tek veb ke neeche glaas naheen aataa pojeeshan ko phold karenge"
+R exit E 08:51 | His exit came on the big candle that closed below the previous day's VWAP (Bank Nifty had gone to 40,550 by then). | "is baree kaindal par aapako ekajut milaa hai"
+R exit E 09:30 | Buy there, stop at the previous day's VWAP and keep trailing it. | "bas vahee khareedanaa hai aur pichhale dinon ke vivek ke leval par stopalos rakhakar ke trel karate chale jaanaa hai"
+R market E 09:48 | It can be used on any liquid share as well as the index. | "kisee bhee likvid sheyar par strait kee kaa istemaal kiyaa jaa sakataa hai"
+R market A - | Desk version: the NSE 15-minute stock pool (NSE15), long only, held overnight (positions are not closed at 15:10); one trade a day, one position at a time. | ""
+R setup A - | Ace 1: yesterday's daily close (its last 15-minute close) above 1.01 times the mean of the 15 daily closes up to yesterday. | ""
+R entry A - | Aces 2 and 3: the first 15-minute close of the day (candles starting before 15:15) above yesterday's VWAP (the session VWAP at yesterday's last 15-minute candle) and above the highest high of the 25 candles before it (the resistance drawn by hand, read as about a session's high): buy at the next open. | ""
+R exit A - | Out at the next open after a 15-minute close below the session's previous-day VWAP (each session the level is the VWAP at the previous session's last candle, so it moves day by day); no target, no time exit. | ""
+R stop A - | A protective stop 1% under the previous day's VWAP, raised at each session's first completed candle when the new level is higher, exists only for the desk's sizing: the video gives no price stop. | ""
+T with_assumptions | the resistance is drawn by hand and is read as the 25 candles' high; the video's exit is a close below the previous day's VWAP and it gives no price stop, so a 15-minute close is the exit and the 1% protective stop under the level exists only for sizing; the index version is not coded (no index volume for a VWAP)
+V resistance | entry | 07:26 | an old resistance seen on the chart | the highest high of the 25 fifteen-minute candles before
+V close below the previous day's VWAP | exit | 08:30 | the candle of the close is not named (his chart is 15 minutes) and no price stop is given | a 15-minute close below it, out at the next open; a protective stop 1% under the level for sizing

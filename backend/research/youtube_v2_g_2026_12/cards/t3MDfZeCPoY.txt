@@ -1,0 +1,11 @@
+video: t3MDfZeCPoY
+topic: india_options
+module: options
+summary: P R Sundar (Feb 2024) says the 'best intraday strategy' thumbnail is clickbait: in a highly volatile market intraday option sellers (short straddles with stops on both legs, which earned 50-60% a year in 2018-20) are being hit by gaps and reversals, SENSEX / Bankex / midcap options lack liquidity, so the best strategy is to stay away; he mentions a long strangle this week against a short straddle next week, and 'just for fun' an at-the-money long straddle whose losing leg is cut after a 10-15% premium move with a trailing stop on the winner. Commentary on option structures with no complete rules: G42-01 incomplete (options).
+instruments: NIFTY, BANKNIFTY, SENSEX options
+timeframes: 5m
+style: intraday
+= G42-01 | Option structures for a volatile market: short straddle with stops on both legs, a long strangle against next week's short straddle, a long straddle cutting the losing leg
+R entry E 02:11 | Intraday short sellers sell both the call and the put with stop-losses on both sides. | "they take short sadle means they sell both call and put and they put Stop Plus both the sides"
+R exit E 14:46 | Just for fun: in a long straddle, when one side moves 10-15%, cut the other side. | "happens on one side okay you should cut the position on the other side because you are a buyer"
+T incomplete | commentary on option structures (strikes, stops and targets are not set out), and every leg is on option premiums (OPTIONS (option-chain book: a later phase)); the presenter's own advice is to stay away from intraday trading in this market

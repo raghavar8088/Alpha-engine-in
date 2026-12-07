@@ -1,0 +1,7 @@
+video: Aa4yYjBOVdw
+topic: india_stocks
+module: intraday-stocks
+summary: Neeraj Joshi's 'smart trading' tips (the transcript is an English rendering): master three or four strategies of your own instead of learning everything, focus on price action, risk management (a 20% target with a 10% stop beats a 50% / 50% plan) and emotional control, with two points from Mark Douglas's Trading in the Zone. Advice only: no strategy.
+instruments: NSE stocks; NIFTY; BANKNIFTY
+timeframes: 1d
+style: intraday

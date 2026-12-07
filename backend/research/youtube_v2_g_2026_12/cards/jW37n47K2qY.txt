@@ -1,0 +1,14 @@
+video: jW37n47K2qY
+topic: india_index
+module: index-intraday
+summary: Abhijit Paul (Nexxt, February 2019, Hindi) explains Bollinger Bands (20-period SMA, two standard deviations, about 90% of closes inside), band width for contraction and expansion, and reversion to the mean; an M top is a high closing outside the upper band followed immediately by a high made inside it (higher, equal or lower), a W bottom the mirror at the lower band, after which price may return to the mean (the middle band), with NIFTY and Bank of Baroda examples. Filters with RSI and Stochastic, and the entry, are left to the next part: G48-04 incomplete.
+instruments: NIFTY; NSE stocks
+timeframes: 1d, 15m
+style: swing
+= G48-04 | Bollinger M top / W bottom: a close outside the band making a high (low), the next high (low) inside; reversion to the middle band
+R indicator E 02:21 | The middle line is a simple 20-period moving average. | "yah sinpal 20 peeriyad mooving evarej"
+R setup E 10:57 | An M top forms when price closes outside the upper Bollinger band. | "em top tab banataa hai jab baajaar yaa jab praais apar banjar baind ke baahar band detaa hai"
+R setup E 12:17 | The first one outside and the immediate next one inside. | "pahalaa vaalaa baahar aur usakee imeediet van andar"
+R target E 14:58 | An M top means price may come back towards the mean. | "em top kaa matalab yah vaapas meen kee taraph aa sakataa hai"
+R filter E 17:15 | RSI and Stochastic will be added to make it a concrete strategy (next part). | "isamen ham log aar esaaaee aur stokaa kiks kaa ek phlevar laaenge"
+T incomplete | no entry trigger or stop-loss is given and the filters that make it 'a concrete strategy' are left to a later video

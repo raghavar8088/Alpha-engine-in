@@ -1,0 +1,20 @@
+video: HvIpWs7tLgQ
+topic: india_options
+module: prelive-selling
+summary: The Option School (Pradeep Singla, English, 2026) shows an expiry-day NIFTY trade with a small fixed risk instead of "hero-zero" bets: at 9:30 on expiry day a one-to-one call butterfly just above the market (spot 26,150: buy 5 lots of the 26,200 call, sell 10 lots of the 26,250, buy 5 lots of the next strike; no puts), maximum loss Rs 2,100 for five lots; close the whole trade at once as soon as a profit of about Rs 3,000-4,000 appears (or book half the lots on a smaller profit), wait at most until 2:30, and after 2:30 take a smaller loss (about half the maximum) rather than holding into the last hour. An option method on NIFTY option premiums: kept for the option-chain book (a later phase).
+instruments: NIFTY options (weekly expiry)
+timeframes: intraday
+style: intraday
+= G54-02 | Expiry-day NIFTY call butterfly just above the market at 9:30, out on a Rs 3,000-4,000 profit (per 5 lots) or by 2:30
+R session E 02:05 | On expiry day, at 9:30 in the morning. | "Morning 9:30, we'll try to find out a trade"
+R entry E 02:05 | With NIFTY near 26,150: buy the 26,200 call. | "I will buy 26,200"
+R entry E 02:47 | Five lots bought, ten lots of 26,250 sold (the wings five lots each). | "and I will buy five lots of this. I'll sell 26,250 and I will sell 10 lots of this"
+R setup E 02:47 | A one-to-one call butterfly; no put. | "This is a one to one call butterfly. There is no put transaction"
+R stop E 02:47 | The maximum loss for five lots is Rs 2,100. | "in this five lots, my maximum loss is 2,100 rupees"
+R target E 02:47 | Close the trade as soon as a profit of about Rs 3,000-4,000 appears. | "as soon as I get a profit of, let us say, 3,000 rupees, 3,500 rupees, 4,000 rupees, I would like to close the trade"
+R management E 04:18 | With more lots, book half the position on an early profit. | "as soon as you get some money, book 10 lots, 50% of the position"
+R exit E 05:01 | Wait at most until 2:30. | "Maximum you should wait till 2:30, not beyond that"
+R exit E 09:55 | After 2:30, exit with about half the maximum loss rather than risk all of it. | "if I'm even if I'm taking a 50% hit in the loss, like instead of 2100 rupees, I'm able to get out of the trade with 1000 rupees loss"
+R exit E 09:15 | Close all legs together. | "close everything at one go"
+T blocked | OPTIONS (option-chain book: a later phase): NIFTY expiry-day call butterfly (the first strike above the market bought, the next sold twice, the next bought) at 9:30, a Rs 3,000-4,000 profit target per five lots, out by 2:30; the upper wing's strike is said as 26,250 (a slip: the 1-2-1 butterfly's wing is the next strike up)
+U the bought upper wing is said as '26,250', the same strike as the sold one; a 1-2-1 butterfly needs the next strike (26,300)

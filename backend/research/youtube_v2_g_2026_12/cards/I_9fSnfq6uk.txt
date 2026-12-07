@@ -1,0 +1,13 @@
+video: I_9fSnfq6uk
+topic: india_swing
+module: premium-strategies
+summary: Kotak Stockshaala (Pranav VK, English, 5 minutes): the retest entry. Instead of buying the breakout itself, wait for three things: a clean breakout candle, a pullback that retests the same level, and a confirmation candle, then enter; the same for breakdowns (a short sale after the retest and a bearish confirmation candle). Two daily-chart examples (Narayana Hrudayalaya, Tejas Networks); do not force a retest when price flies away. The level, the confirmation candle, the stop and the exit are not defined.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G83-03 | Breakout (breakdown) retest: a clean breakout candle, a pullback to the same level, then a confirmation candle to enter
+R setup E 01:45 | Three things: a clean breakout candle, a retest of the same level, a confirmation candle. | "The first thing is a clean breakout candle. The second thing, it has to retest the same level. And the third thing, you get a confirmation candle"
+R entry E 02:12 | Enter once the confirmation candle comes. | "once you get a confirmation candle, that is when you can reenter"
+R timeframe E 02:00 | The examples are on one-day charts. | "one-day timeframe chart"
+R entry E 03:06 | The same after a breakdown: a bearish candle confirms a short sale. | "retests are not just for breakouts, but also for breakdowns as well"
+T concept | the breakout level, the retest's tolerance and the confirmation candle are read on the chart; no stop-loss and no target or exit are stated

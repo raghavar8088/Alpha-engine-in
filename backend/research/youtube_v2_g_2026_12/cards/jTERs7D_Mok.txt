@@ -1,0 +1,32 @@
+video: jTERs7D_Mok
+topic: india_stocks
+module: intraday-stocks
+summary: Tradetron (English, 9 minutes) builds the NR4 and NR7 strategies (from a Twitter thread) on daily candles for a list of cash stocks: NR4 when yesterday's high-low range is smaller than each of the three days before (NR7: the six days before); then a trade is taken only when that day's high is broken (long; the short when its low is broken), one trade per instrument at a time; the stop is the narrow day's other end and the target twice that distance (2:1). Built on cash stocks, not futures or options; the quantity is a setting. Whether positions are carried overnight is not said.
+instruments: NSE stocks (cash)
+timeframes: 1d, 5m
+style: intraday
+= G96-03 | NR4 breakout: after a day with the narrowest range of four, its high broken buys, its low broken sells; stop at the other end, target 2R
+R setup E 00:48 | A candle with the lowest range of the look-back period. | "we are basically looking for a candle which has the lowest range in the last look back period"
+R timeframe E 01:13 | Built on the daily timeframe. | "now this has been built on a daily time frame"
+R setup E 02:20 | NR4: yesterday's range against each of the three days before. | "I'm comparing yesterday's high and low with the day before and the day before and the day before it"
+R entry E 03:06 | Wait for that candle's high to be broken ... | "I will first wait for my uh for this this high of this particular candle to be broken"
+R entry E 03:30 | ... the LTP above that day candle's high. | "I'm checking if the ltp is greater than the position high of that particular day candle"
+R entry E 07:18 | The short side: its low broken. | "a short side low is broken in that case I will take a short trade"
+R stop E 05:13 | The same candle's low is the stop (long). | "the low point of that same candle will be my stop loss"
+R target E 05:48 | A 2:1 reward to risk ... | "that's how I will have a risk reward of two is to one"
+R target E 06:37 | ... e.g. a 40-point target on a 20-point stop. | "I will give myself a target of 40 points"
+R management E 03:48 | One trade in one instrument at a time. | "position detail is there to make sure that it takes only one trade in one instrument at a time"
+R market E 04:02 | Built on cash stocks. | "this particular strategy has been built on cash stocks"
+R market A - | Desk version: the NSE 5-minute pool, long and short, intraday; the desk's sizing applies (not one share). | ""
+R setup A - | Session d qualifies when the range (high - low) of session d - 1 is smaller than that of each of sessions d - 4 .. d - 2. | ""
+R entry A - | In session d a stop-buy at session d - 1's high and a stop-sell at its low, one cancelling the other, from the second 5-minute candle (the desk places orders after the first candle) to the candle starting before 14:45; a gap through a level fills at the open. | ""
+R stop A - | Stop at the other end of session d - 1's range; target 2R from the fill; one trade per stock a day; out at 15:10 (the video does not say whether positions are carried; a cash short cannot be). | ""
+T with_assumptions | the trade is squared off at 15:10 because the video does not say positions are carried and a cash short must close the same day; the breakout is watched in the next session only (yesterday's NR day)
+= G96-04 | NR7 breakout: after a day with the narrowest range of seven, its high broken buys, its low broken sells; stop at the other end, target 2R
+R setup E 07:45 | NR7: a look-back of seven days. | "instead of the uh the fold is now I'm looking at seven days of look back period"
+R entry E 03:30 | The LTP above the narrow day's high. | "I'm checking if the ltp is greater than the position high of that particular day candle"
+R entry E 07:18 | The short side: its low broken. | "a short side low is broken in that case I will take a short trade"
+R stop E 05:13 | The same candle's low is the stop (long). | "the low point of that same candle will be my stop loss"
+R target E 05:48 | A 2:1 reward to risk. | "that's how I will have a risk reward of two is to one"
+R market A - | Desk version: the code of G96-03 with session d - 1's range smaller than each of sessions d - 7 .. d - 2. | ""
+T with_assumptions | the same assumptions as G96-03

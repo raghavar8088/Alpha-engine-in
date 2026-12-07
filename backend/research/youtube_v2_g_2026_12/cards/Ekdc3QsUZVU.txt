@@ -1,0 +1,15 @@
+video: Ekdc3QsUZVU
+topic: india_stocks
+module: intraday-stocks
+summary: Price Lesson Hindi on the 9 / 20 EMA (the instrument and timeframe are not named; crypto, forex and stocks are mentioned): the averages show the trend, act as dynamic support and resistance and trail profits; the traditional use (buy a bullish signal candle on a pullback to the 9 / 20 EMA above them, stop under its low, first target 1:2, trail the rest) is shown failing, so the 'advanced' use trades only when the market structure agrees (higher highs and lows for buys, a break of the recent swing for a change of trend) and a confirmation candle breaks the signal candle's high (low); book half at the first target (1:2 or the recent support) and trail the rest while price stays beyond the 9 / 20 EMA. The structure and swings are read by eye: G38-05 incomplete. Promotes a paid course.
+instruments: unnamed (crypto, forex, stocks)
+timeframes: 15m
+style: intraday
+= G38-05 | 9 / 20 EMA pullback with the market structure agreeing: a signal candle at the EMAs broken by a confirmation candle, stop its low, half at 1:2, the rest trailed while beyond the EMAs
+R indicator E 02:51 | Two EMAs, lengths 9 and 20. | "ek eeemae kee lenth hai naain aur doosaree eeemae kee lenth hai 20"
+R entry E 06:20 | Traditional: on a pullback, a bullish signal at the 9 / 20 EMA support is a buy, stop under its low, first target 1:2, trail the rest. | "taaraget men aapakaa pahalaa taaraget 1:2 kaa rahegaa aur baakee ke prophit ko aapako trel karanaa hai"
+R filter E 08:23 | Advanced: combine the 9 / 20 EMA with price action (the structure of highs and lows). | "men ham 920 eeemae aur praais ekshan donon ko kanbaain karake tred karenge"
+R entry E 09:45 | Trade only when the confirmation candle breaks the signal candle's low (high for buys). | "ham tabhee tred kar sakate hain jab koee beyarish kaindal ke lo ko kanpharmeshan kaindal daaun saaid brek kare"
+R filter E 11:09 | Take only trades where price action and the EMAs give the same signal. | "aapako praais ekshan aur eeemae donon men sem signal mile aise hee tred ko selekt karanaa hai"
+R management E 11:50 | Book 50% at the first target and trail the rest while price stays below the 9 / 20 EMA. | "yahaan par aap 50% prophit buk kar lenaa hai aur phir jab tak praais is 920 eeemae ke neeche moov karataa rahegaa"
+T incomplete | the market-structure agreement (which swings count, when the recent swing is broken) is read by eye, and neither the instrument nor the timeframe is named; the traditional version alone is shown failing by the presenter

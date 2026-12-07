@@ -1,0 +1,67 @@
+video: 2m5Ugf0SOzc
+topic: india_stocks
+module: intraday-stocks
+summary: marketfeed (Ajay Ajith, English, 2025) introduces the Parabolic SAR for trending markets, shown on NIFTY's chart: start 0.01 and increment 0.01 with the maximum unchanged (less reactive, for stocks and commodities); price moving above the dots is a bullish trade, below them a bearish one; the stop at the SAR dot that forms (the nearby swing low after a flip), the SAR line used as a stop the way a Supertrend is, and after a stop a fresh entry; always at least 1:2; and, because the SAR gives false breaks and fails in sideways markets, a price-action confirmation: wait for the previous high to be taken out, and for the candle to close so that the previous candle is seen broken. He calls it 'not a complete strategy just yet' before giving that confirmation. Coded on the NSE stock pool's 5-minute candles (G71-08) and, as on his own chart, on NIFTY index points (G71-09; Bank Nifty is not named); the timeframe is not said, his example candle at 12:20 sits on the 5-minute grid: in a SAR phase begun today, the first close beyond the previous candle's high (low) while the book is flat, the stop trailing the SAR, out at the next open after a flip against the trade, 2R from the first stop, both sides.
+instruments: NSE stocks; NIFTY (his chart)
+timeframes: 5m
+style: intraday
+= G71-08 | Parabolic SAR (0.01, 0.01) flip confirmed by a 5-minute close beyond the previous candle's high (low), stop on the SAR (trailed; out on a flip against the trade), 2R (stocks)
+R indicator E 07:20 | Start 0.01 and increment 0.01. | "keep the start as 0.01 and the increment also as 0.01"
+R indicator E 07:17 | The maximum value unchanged. | "keep the max value the same"
+R market E 07:31 | The lower settings make it less reactive, for stocks and commodities. | "you want to make it less reactive for something like stocks and commodities"
+R session E 01:44 | Traded intraday. | "how to trade it in intraday"
+R entry E 07:54 | Price moving above the SAR is bullish. | "whenever the price moves above the parabolic S there is a high chance for the trend to be bullish"
+R entry E 08:04 | Price moving below it is bearish. | "whenever the price moves down below the parabolic S there is a chance for the price movement to be bearish"
+R entry E 08:17 | A bearish trade forms when the SAR is broken from the top. | "you can see a bearish trade being formed here because the parabolic S has been broken from the top"
+R entry E 11:48 | Wait for the previous high to be taken out before entering (his cross at the opening). | "you can wait for the previous High to be taken out before you enter the trade"
+R entry E 12:07 | Do not trade on the break itself: wait for the candle to close. | "you should be waiting for this candle to close this candle to close and then trying to take a trade"
+R entry E 12:11 | The close confirms that the previous candle has been broken. | "then only can you confirm that with price action the previous candle has been broken"
+R timeframe I 12:00 | His example candle is at 12:20, on the 5-minute grid from 09:15 (not the 15-minute one). | "the parabolic S was broken here right with this candle at 1220"
+R stop E 09:14 | The stop at the SAR dot that forms. | "your stop- loss can always be the next parabolic s which is formed"
+R stop E 09:26 | After the flip the dot below price is the nearby swing low. | "it has moved below the price chart and that is always going to be the nearby swing low"
+R target E 10:04 | Always at least 1:2. | "this trade or this setup should always have a 1 is to two risk reward ratio"
+R no_trade E 08:31 | It does not work in sideways markets. | "parabolic s does not work really well in sideways markets"
+R stop E 06:44 | The SAR line works like the Supertrend: a common stop-loss point. | "similar to your super Trend indicator okay so it indicates a trend which can be used as a common uh stop-loss point"
+R management E 03:27 | The same philosophy as stop and reverse: after a stop, a fresh entry. | "you took a stoploss now you have to take a fresh entry that's what this indicator is all about"
+R management E 03:18 | Not the full stop-and-reverse concept (no automatic reverse order). | "here we're not going to fully follow that concept"
+R market A - | Desk version: the NSE stock pool on 5-minute candles (NSE5), both sides; the desk's sizing; out at 15:10. | ""
+R indicator A - | Parabolic SAR of the 5-minute candles: start 0.01, increment 0.01, maximum 0.2 (TradingView's default, which he keeps), computed continuously across sessions. | ""
+R entry A - | In a SAR phase that began today (the SAR flipped below price for a long, above it for a short, on a candle of this session, the opening one included), each completed 5-minute candle from the session's second to the one ending 14:45 whose close is above the previous candle's high (long) or below its low (short) is an entry at the next open; one entry per phase, the first such candle while the book is flat (a confirmation while the previous phase's trade is open, or on the candle that stopped it, gives way to the next one; after a flip exit the new phase's entry may fill at that same open); at most two trades a day, none after a target. | ""
+R stop A - | First stop at the SAR's value at the entry candle; on the flip candle itself the lower of that value and the candle's low (the higher of it and its high for a short), the swing low as TradingView plots it. Then after each completed 5-minute candle the stop moves to that candle's SAR when it is better (never loosened); out at the next open after a candle on which the SAR flips against the trade. | ""
+R target A - | 2R from the entry, measured with the first stop. | ""
+T with_assumptions | the timeframe (5 minutes, from his 12:20 example candle), the confirmation as one rule (a close beyond the previous candle's high or low of the same session, covering both of his examples) and its mirror for the short, a phase begun today, 2R for 'at least 1:2' (from the first stop), the SAR read as a trailing stop with an exit on its flip, the maximum read as TradingView's default 0.2 and the trades per day are ours; the sideways-market caution and his 'still a good risk reward' check are not coded
+V previous high taken out | R8 | 11:48 | 'taken out' could be a touch; his second example waits for the candle's close so the previous candle is seen broken | a 5-minute close beyond the previous candle's high (low) of the same session, entered at the next open; a cross at the opening waits at least for the 09:20 candle
+V at least 1:2 | R14 | 10:04 | a floor, not a fixed target ('more than two' at 11:00) | 2R
+V sideways markets | R15 | 08:31 | no measure is given; he prefers price action to Wilder's ADX as the filter | not coded beyond the confirmation
+V timeframe | R11 | 12:00 | the chart's timeframe is not said | 5-minute candles (the 12:20 candle is on that grid from 09:15)
+V the next parabolic SAR which is formed | R12 | 09:14 | the stop could be the SAR value at entry, set with the risk-reward tool (10:25-10:33), or the SAR line itself, which he likens to the Supertrend as a stop (06:44) and to stop and reverse ('a fresh entry', 03:27) | the stop trails each completed candle's SAR (never loosened), out at the next open after a flip against the trade, then a fresh confirmed entry on the new phase; 2R from the first stop
+V SAR order | R1 | 07:20 | the desk's SAR is Wilder's (the projection clamped to the last two candles, then the reversal test); TradingView's published reference tests first, so a flip may come a candle later than on his chart (not checked here) | yc_ind.psar as it is
+= G71-09 | Parabolic SAR (0.01, 0.01) flip confirmed by a 5-minute close beyond the previous candle's high (low), stop on the SAR (trailed; out on a flip against the trade), 2R (NIFTY points, his own chart)
+R indicator E 07:20 | Start 0.01 and increment 0.01. | "keep the start as 0.01 and the increment also as 0.01"
+R indicator E 07:17 | The maximum value unchanged. | "keep the max value the same"
+R market E 07:31 | He lowers the settings to make the SAR less reactive (said for stocks and commodities, set on this NIFTY chart). | "you want to make it less reactive for something like stocks and commodities"
+R session E 01:44 | Traded intraday. | "how to trade it in intraday"
+R entry E 07:54 | Price moving above the SAR is bullish. | "whenever the price moves above the parabolic S there is a high chance for the trend to be bullish"
+R entry E 08:04 | Price moving below it is bearish. | "whenever the price moves down below the parabolic S there is a chance for the price movement to be bearish"
+R entry E 08:17 | A bearish trade forms when the SAR is broken from the top. | "you can see a bearish trade being formed here because the parabolic S has been broken from the top"
+R entry E 11:48 | Wait for the previous high to be taken out before entering (his cross at the opening). | "you can wait for the previous High to be taken out before you enter the trade"
+R entry E 12:07 | Do not trade on the break itself: wait for the candle to close. | "you should be waiting for this candle to close this candle to close and then trying to take a trade"
+R entry E 12:11 | The close confirms that the previous candle has been broken. | "then only can you confirm that with price action the previous candle has been broken"
+R timeframe I 12:00 | His example candle is at 12:20, on the 5-minute grid from 09:15 (not the 15-minute one). | "the parabolic S was broken here right with this candle at 1220"
+R stop E 09:14 | The stop at the SAR dot that forms. | "your stop- loss can always be the next parabolic s which is formed"
+R stop E 09:26 | After the flip the dot below price is the nearby swing low. | "it has moved below the price chart and that is always going to be the nearby swing low"
+R target E 10:04 | Always at least 1:2. | "this trade or this setup should always have a 1 is to two risk reward ratio"
+R no_trade E 08:31 | It does not work in sideways markets. | "parabolic s does not work really well in sideways markets"
+R market E 06:12 | The chart he sets up and trades on is NIFTY's. | "here I have the nifty's chart"
+R stop E 09:33 | His long example's stop, the swing low at the SAR, is a NIFTY level (about 23,916). | "this was a nearby swing low somewhere around 23,91606"
+R stop E 06:44 | The SAR line works like the Supertrend: a common stop-loss point. | "similar to your super Trend indicator okay so it indicates a trend which can be used as a common uh stop-loss point"
+R management E 03:27 | The same philosophy as stop and reverse: after a stop, a fresh entry. | "you took a stoploss now you have to take a fresh entry that's what this indicator is all about"
+R management E 03:18 | Not the full stop-and-reverse concept (no automatic reverse order). | "here we're not going to fully follow that concept"
+R market A - | Desk version: NIFTY index points only (Bank Nifty is not named), 5-minute candles from 09:15 built from the one-minute index rows, both sides; no volume or VWAP rule; out at 15:10. | ""
+R indicator A - | As G71-08: Parabolic SAR of NIFTY's 5-minute candles, start 0.01, increment 0.01, maximum 0.2, computed continuously across sessions. | ""
+R entry A - | As G71-08: in a SAR phase that began today, each completed 5-minute candle (its fifth minute in) from the session's second to the one ending 14:45 whose close is above the previous candle's high (long) or below its low (short) is an entry at the next minute's open; one entry per phase, the first such candle while the book is flat (after a flip exit the new phase's entry may fill at that same open); at most two trades a day, none after a target. | ""
+R stop A - | As G71-08, in index points: the first stop at the entry candle's SAR (on the flip candle the lower of it and the candle's low, the higher of it and its high for a short), then each completed 5-minute candle's SAR when it is better (never loosened); out at the next minute's open after a completed 5-minute candle on which the SAR flips against the trade. | ""
+R target A - | 2R from the entry, measured with the first stop. | ""
+T with_assumptions | as G71-08, the timeframe (5 minutes, from his 12:20 example candle), the confirmation as one rule and its mirror for the short, a phase begun today, 2R for 'at least 1:2' (from the first stop), the SAR read as a trailing stop with an exit on its flip, the maximum read as TradingView's default 0.2 and the trades per day are ours; NIFTY is traded in index points (he does not say futures or options); the sideways-market caution and his 'still a good risk reward' check are not coded
+V NIFTY | R16 | 06:12 | his chart is NIFTY's, but the instrument he trades it with (futures or options) is not said | NIFTY index points; Bank Nifty is not named, so not added
+U 'Not a complete strategy just yet' (10:33) introduces the price-action confirmation he then gives (11:26-12:18).

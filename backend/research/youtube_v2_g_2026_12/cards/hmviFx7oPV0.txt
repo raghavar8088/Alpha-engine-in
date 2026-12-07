@@ -1,0 +1,32 @@
+video: hmviFx7oPV0
+topic: india_swing
+module: premium-strategies
+summary: Vijay Thakkar's 'box swing trading' (December 2023): select stocks at their 52-week or all-time highs; after a good rally such a stock pauses in a daily range (the box) for 4-5 up to 15-20 days, making several resistances and supports; when it breaks the box's top it is bought (an alert or stop-buy just above the top, no waiting), with the breakout candle's low as the stop and at least the box's height added above the top as the target (1:3 or at least 2.5 rewards are common); a break of the box's support ends the trend. Coded on the NSE daily pool with the box drawn from the 52-week high and the stop at the last box candle's low (the breakout candle's low is not known when the stop-buy fills): G44-04 with_assumptions. A second trade (a stock making higher lows, bought with the 18 December candle's low as the stop and its all-time high as the first target) has no entry rule: G44-05 incomplete.
+instruments: NSE stocks
+timeframes: 1d, 1w, 1M
+style: swing
+= G44-04 | Box swing: the pause after a run to a 52-week high, a stop-buy at the box top; stop the last box candle's low, target the box's height
+R filter E 05:54 | Stock selection: only stocks at their 52-week high or all-time high. | "stok silekshan sinpal hai 52 veek haaee aur ol taaim haaee vaale stok hee aapako silekt karane hain"
+R setup E 01:34 | After a good rally small candles form. | "ek achchhee railee ke baad chhote-chhote kaindal ban rahe hain"
+R setup E 02:26 | The pause is the box: a range forms on the daily chart. | "yah poj hee hotaa hai boks matalab samajho delee taaim phrem men ek renj ban jaataa hai"
+R setup E 03:07 | The box can last 4 or 5 days or 15-20 days. | "4 din bhee ho sakataa hai 5 din bhee ho sakataa hai 15-20 din bhee ho sakataa hai"
+R setup E 03:12 | The stock makes several resistances and several support levels. | "vo stok ek malteepal rajistens banaaegaa aur malteepal saport leval banaaegaa"
+R no_trade E 03:25 | If it breaks its support, the stock's trend is over. | "agar usane apanaa saport brek kar diyaa to aap samajh leejie yah stok kaa jo trend thaa vo khatm ho gayaa hai"
+R entry E 09:00 | As soon as the expected price comes (1060.1 over a 1059.6 top), buy. | "jaise yah 10601 paisaa ho gayaa hamen yah baay kar lenaa chaahie"
+R stop E 04:51 | In such a trade the breakout candle's low is the stop. | "aise tred men brekaaaut kaindal kaa lo aapakaa stop los banataa hai"
+R entry E 07:31 | He enters at 1060 or 1061 with today's candle's low as the stop. | "main aaj ke kaindal ke lo kaa stop los lagaa ke 1060 yaa 1061 men isamen entree le sakataa hoon"
+R target E 07:42 | The minimum target: the box's range added above the breakout. | "yah boks kaa jo renj hai vah nikaal sakate ho aur isako brekaaaut ke baad lagaa sakate ho"
+R entry E 05:23 | The order stands for today or the next three or four days. | "aaj poore din men yaa aane vaale teen chaar din men jabhee bhee yah stok apanaa brek aaut karegaa"
+R market A - | Desk version: the NSE daily stock pool (NSED), liquid stocks, long only, held overnight. | ""
+R setup A - | The box starts at a session whose high is above the highest high of the 250 sessions before it (a 52-week high): its top is that high; its support is the lowest low since; a later close under the support ends it; at least one later high within 1% of the top (a second resistance) is needed; it lives from its 4th to its 20th session. | ""
+R entry A - | Each session the box is live, a stop-buy 0.05% above the top for the next session only (renewed daily). | ""
+R stop A - | Stop at the low of the session before the fill (the last box candle): the breakout candle's low is not known when the stop-buy fills. | ""
+R target A - | Target the top plus the box's height (top minus support); no time exit. | ""
+T with_assumptions | the box is drawn by eye in the video: its start (a 52-week high), the 1% retest, the 4-20 session life and the daily order are assumptions; the stop uses the last box candle's low instead of the breakout candle's
+V box | setup | 02:26 | a range seen on the chart | from a 52-week high, 4 to 20 sessions, top retested within 1%, closes above the support
+V multiple resistances | setup | 03:12 | no count given | one later high within 1% of the top
+U The Darvas box at 52-week highs (TH-09) is close: there the box is confirmed by 3-session rules, entered on a close above it and trailed with no target; here the stop-buy, the candle stop and the range target differ.
+= G44-05 | Higher-low pullback: a stock making higher highs and higher lows bought with the recent swing low's candle as the stop, first target its all-time high
+R stop E 11:00 | He buys with the 18 December candle's low as the stop. | "main 18 disanbar ke kaindal ke lo ke stop los se yah stok ko baay karoongaa"
+R target E 11:07 | The first target is the stock's all-time high. | "isamen meraa jo pharst taaraget hai vo isakaa ol taaim haaee hai"
+T incomplete | a single live idea: when the higher low is in place and when to buy are judged on the chart, no entry trigger is stated

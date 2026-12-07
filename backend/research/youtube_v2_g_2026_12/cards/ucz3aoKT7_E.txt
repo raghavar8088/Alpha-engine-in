@@ -1,0 +1,15 @@
+video: ucz3aoKT7_E
+topic: india_swing
+module: premium-strategies
+summary: Vivek Singhal shows TradingView's RSI buy / sell signal on the daily charts of his V40 / V40-next companies (the list is in the description): the RSI's settings are changed so the signals come a little later and catch better moves, buys are held through consolidations, and examples on Colgate, HDFC Life, Nippon AMC, P&G and NIFTY show gains. The Hindi auto-captions are badly garbled ('sabsakraaib' runs through most paragraphs): the changed upper level, the overbought value he removes and the two alternative settings cannot be read, and no stop-loss is said. Not coded (incomplete).
+instruments: NSE stocks (his V40 / V40-next lists); NIFTY
+timeframes: 1d
+style: positional
+= G26-03 | RSI automatic buy / sell signals with changed levels on V40 stocks
+R indicator E 00:42 | The method is the RSI with changed settings, giving automatic buy and sell signals. | "isase hamen aatometik signal milate hain kab kyaa khareedanaa chaahie aur kyaa bachanaa chaahie"
+R indicator E 01:26 | The RSI's settings are changed from the default to get better results. | "seting men hamane kuchh pherabadal kie hue hamane kuchh chenjes kie hai jisase hamen thoraa betar rijalt milate hain"
+R indicator E 02:50 | The upper level is changed (the number is garbled) and the lower level is kept. | "main yahaan tedee kar diyaa aur jo lavar point hai usako mainne se hee rakhaa"
+R indicator E 03:40 | In the strategy's inputs a level is removed (the words are garbled), which makes the signals slower. | "jo hamaaraa ovar nots17 par hai ham isako kat kar denge"
+R entry E 04:26 | One setting enters and exits sooner; a relaxed trader can use another (both garbled). | "jaldee aid karanaa hai jaldee nikalanaa hai to aap par dipend esiditee kee setings kar sakate ho"
+T incomplete | the RSI levels that make the buy and sell signals cannot be read (garbled auto-captions: 'tedee', 'ovar nots17', 'thard jee'); no stop-loss is said; the universe is the presenter's own V40 / V40-next lists
+C gain | 09:00 | Colgate gained 51% in one year on the signals | example on the chart | "van eeyar men phaitee 1% kaa isane gem dikhaa diyaa"

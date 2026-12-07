@@ -1,0 +1,16 @@
+video: ZK5IFmdGqaU
+topic: india_index
+module: index-intraday
+summary: Ashish Kyal (CMT) on a pivot-level scalp (June 2025, Ether and Bitcoin on Delta Exchange; 'the same on Nifty, Bank Nifty and stocks'): mark the prior day's open, high, low and close, take the bias from the daily three-candle rule, then on 15-minute candles with Bollinger Bands and the MACD histogram trade only at a band: his short came after prices failed to hold above the prior close and the middle band, a candle closed below the lower band with the histogram growing (dark red), and the next candle took out its low; stop the breakdown candle's high (at the pivot), target 1.5 times the risk. His long: a close above the middle band near a level, bought when the next candle takes out its high, stop that candle's low. The failures and zones are judged on the chart and the two examples use different bands: G47-04 incomplete.
+instruments: ETHUSD; BTCUSD (examples); NIFTY; BANKNIFTY (said)
+timeframes: 1d, 15m
+style: intraday
+= G47-04 | Prior-day OHLC levels with Bollinger Bands and the MACD histogram on 15 minutes: a band close at a level, the next candle's break; stop the candle's other end, 1.5R
+R setup E 03:09 | The prior day's levels are very crucial. | "dee levals aar veree krooshiyal"
+R indicator E 06:00 | On the 15-minute chart he adds Bollinger Bands (and the MACD). | "15 minat chaart pe aa gae yahaan pe ek indiketar mainne daal diyaa bingar bends kaa"
+R indicator E 07:43 | A dark red histogram means the momentum is increasing. | "daark red matalab momentam"
+R entry E 08:15 | The next candle takes out the low: that is the sell trade. | "nekst kaindal teking aaut d lo"
+R stop E 08:23 | The stop is the breakdown candle's high. | "maay stop los ij going too bee dis brekau kaindal kaa haaee"
+R target E 08:38 | He trades for 1:1.5 of the stop. | "utanaa 1:1.5 kaa risk rivord main daal ke tred karoongaa"
+R setup E 11:07 | The trade always comes at a band. | "tred hameshaa baind pe hee milegaa mujhe"
+T incomplete | the prior-day level the price 'fails' at and the reversal areas are judged on the chart; the short closes beyond the lower band while the long closes above the middle band, so no single band rule is stated

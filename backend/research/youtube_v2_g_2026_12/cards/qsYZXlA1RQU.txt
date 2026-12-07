@@ -1,0 +1,14 @@
+video: qsYZXlA1RQU
+topic: india_stocks
+module: intraday-stocks
+summary: MarketGurukul RSI part 2 (2015, Hindi, MT4, garbled auto-captions): after part 1's levels (70 / 30 overbought and oversold, 60 / 40 and the 50 cross as trend confirmation) he adds his 'secret trick': moving averages drawn on the RSI itself (a 21-period linear weighted average on the previous indicator's data, and a second line whose settings are garbled) whose crossings mark possible tops and bottoms, which he says work about 80% of the time, and the RSI above or below 50 for momentum. No entry rule, stop or target is given, and the second line's settings cannot be read: G29-03 incomplete.
+instruments: currency pair (MT4); stocks
+timeframes: 1d
+style: swing
+= G29-03 | RSI with moving averages drawn on it: their crossings mark possible tops and bottoms, the 50 line shows momentum
+R indicator E 04:20 | A 21-period linear weighted moving average is drawn on the RSI's data (red). | "peeriyads 21 kaa leeniyar veted aapake chaar hain e mooving evarej"
+R indicator E 06:33 | Two smoothed lines are made, one of them 21 (the other's setting is garbled). | "yah do laain banaaee hamane 11 kis kab banaayaa"
+R setup E 03:39 | The aim is to find possible tops and possible bottoms for entries. | "kahaan se entree karanee hai sanbhavat posibal tops end posibal botam"
+R filter E 20:43 | Below 50 the momentum is down; it keeps going until 50 is crossed back. | "jab tak is yah 50 ko naheen kiyaa hai"
+T incomplete | no entry rule, stop-loss or target is stated (the crossings only mark 'possible' tops and bottoms); the second line's settings are garbled in the auto-captions
+C accuracy | 12:57 | the signal works about 80% of the time, 20% are googlies | not stated | "lekin 80% to jaise main bataa rahaa hoon yahaan par aise hee hogaa"

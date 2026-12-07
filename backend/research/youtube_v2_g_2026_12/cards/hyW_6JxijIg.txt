@@ -1,0 +1,13 @@
+video: hyW_6JxijIg
+topic: india_stocks
+module: intraday-stocks
+summary: Apna Trader (2020) explains the VWAP and its intraday use on 5- or 15-minute stock charts (SBI, Kotak Bank, Bajaj Finance, HDFC Bank): the first candle that closes on the other side of the VWAP after a run on one side is the signal (above: buy, below: sell), not to be used alone but confirmed by the MACD and by candlestick patterns (three confirmations before he shorts); the stop trails up under the candles and the trade is closed when the move reverses (about 2% seen). The confirmations are not defined and no initial stop is stated: G37-03 incomplete.
+instruments: NSE stocks
+timeframes: 5m, 15m
+style: intraday
+= G37-03 | First 5-minute close across the VWAP, confirmed by the MACD and a candle pattern, stop trailed under the candles
+R entry E 02:06 | The first time a candle closes above the VWAP (after running on the other side) is the trading signal. | "jab bhee ek kaindal kee klojing phir se chaaloo kaindal kee klojing jo hai vah is laain se oopar hotee hai pharst taaim to vah treding signal hotaa hai"
+R filter E 02:49 | Do not use it alone: confirm with candlestick patterns or the MACD. | "akelaa signal yooj naheen karanaa chaahie"
+R management E 04:14 | The trailing stop can be moved up with the candles. | "aap apanaa treling stopalos jo hai vah in kaindal ke saath neeche mor kar sakate hain"
+R entry E 07:41 | With three confirmations he takes the short side. | "teen kanpharmeshan mere paas mil jaate hain aur jab teenon kameeshan milate hain to main shot saait le loongaa"
+T incomplete | the MACD and candlestick confirmations are not defined (settings, which patterns), and no initial stop or target is stated (only a trailing stop moved 'with the candles' and an exit when the move reverses)

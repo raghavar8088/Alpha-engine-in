@@ -1,0 +1,17 @@
+video: -vR-LGVl24U
+topic: india_index
+module: index-intraday
+summary: Ayush Thakur adds the VWAP to his gap-up / gap-down system on NIFTY futures (5-minute charts, 2022): a gap against the prevailing trend is a retracement, so in a selling trend a gap-up is shorted when the first healthy red candle closes below the VWAP (in a buying trend a gap-down is bought on the first healthy green close above it), entry at that close, stop at the nearest swing (or the candle's low / the VWAP when the swing is too far), target 2R, trail to cost; entries only before 12 noon; no close beyond the VWAP, no trade. The VWAP is read on the index futures' volume, which the desk's index rows do not have, and the 'buying / selling trend' is defined in his earlier gap video, not here: G40-01 blocked.
+instruments: NIFTY futures; NIFTY options as the vehicle
+timeframes: 5m
+style: intraday
+= G40-01 | Counter-trend gap faded at the VWAP: a gap-up in a selling trend shorted on the first healthy close below the VWAP (gap-down in a buying trend bought above it); stop the nearest swing, 2R, entries before noon
+R setup E 06:16 | In a buying trend a gap-down's first support becomes the intraday low (the gap is a retracement). | "maarket agar baaing tren men gaip daaun hotaa hai to jo bhee saport banegaa vo saport kyaa ho jaaegaa intraade kaa lo ho jaaegaa"
+R entry E 08:57 | Gap-up in a selling trend: as soon as the market first closes below the VWAP, short. | "jaise hee maarket pahalee baar vaip ko neeche kee taraph kloj karegaa use par shaarting pojeeshan ko banaayaa jaaegaa"
+R entry E 08:57 | The close must be a healthy close. | "jo klojing hai vo aapakaa heldee klojing honaa chaahie"
+R stop E 10:19 | The stop is the nearest swing high; a 2:1 target is expected. | "sving hee kaa stop los rakhenge vain reshyo too kaa taaraget eksapekt kiyaa jaaegaa"
+R entry E 11:43 | Entry at the close of a healthy red candle closing below the VWAP after the resistance forms. | "jaise hee ek heldee red kaindal rejistens banaa vwep ke neeche kloj ho jaaegaa to klojing praais par ham daayarekt shot karenge"
+R session E 13:07 | In this system entries are taken only before 12 PM. | "entree is paartikular treding sistam men 12 peeem ke sirph pahale hee liyaa jaaegaa"
+R stop E 13:51 | If the swing stop is too wide, the candle's low or a level under the VWAP can be the stop. | "to jis bhee kes men kaaphee baraa stop los ho jaae use kes men kaindal lo yaa phir to viv aip ke neeche kaheen stop los"
+R market E 08:17 | The examples are on the index futures' chart. | "aktoobar yahaan par phyoochar hamaaraa indeks kaa opan hai"
+T blocked | the VWAP is computed from the index futures' volume (the desk's NIFTY rows carry no real volume, and the brief rules out VWAP on index rows); the 'buying / selling trend' that decides the side is defined in his earlier gap video, not in this one

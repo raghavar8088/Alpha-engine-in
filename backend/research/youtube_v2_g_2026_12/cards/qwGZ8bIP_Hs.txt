@@ -1,0 +1,14 @@
+video: qwGZ8bIP_Hs
+topic: india_swing
+module: premium-strategies
+summary: Trend Trader Karan's 200 EMA bounce, shown on live positions (NIFTY futures, Coromandel, Nestle, Sarf, Reliance): on a 15-minute (or 30-minute) chart, price above the 200 EMA is bullish and tends to bounce from around it; once a hammer and another bullish candle form near the 200 EMA he buys, with the stop at the swing low, watches the 5-minute chart for a close back above the 200 EMA, holds overnight and books at his target (1:8 on NIFTY in the video), never booking a favourable gap-up before the previous high breaks. The bounce zone, the candles and the targets are judged on the chart: G43-03 incomplete.
+instruments: NIFTY futures; NSE stocks
+timeframes: 5m, 15m, 30m
+style: swing
+= G43-03 | 200 EMA bounce (15 / 30-minute): above the 200 EMA, bullish candles near it bought, stop at the swing low, held to a chart target
+R setup E 07:23 | On NIFTY's 15-minute chart with the 200 EMA, price above it means bullish; it tends to take support around it. | "200 eeemae ke oopar chal rahaa hai praais. isakaa matalab bulish hai"
+R entry E 08:04 | A hammer, then another bullish candle above it near the 200 EMA, told him to buy. | "neeche jo haimar kaindal banee thee doston"
+R stop E 08:45 | The swing low was the stop. | "jo sving lo thaa usako ej a stop los rakhaa thaa"
+R filter E 10:52 | Lower-timeframe dips are ignored while the 30-minute chart stays above the 200 EMA. | "jab 30 minat ke taaim phrem pe 200 eeemae ke oopar ghoom rahaa hai tab ham intarested hain"
+T incomplete | how near the 200 EMA the bounce must be (he says it often turns a little away from it), which bullish candles count, and the target (chosen on the chart; 1:8 shown) are not defined
+C ratio | 09:27 | a 1:8.13 reward-to-risk on the NIFTY trade | one trade | "to usamen aap risk rivord reshiyo agar dekhoge gaais to 1:8.13"

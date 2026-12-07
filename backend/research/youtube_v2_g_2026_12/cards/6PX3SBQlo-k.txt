@@ -1,0 +1,7 @@
+video: 6PX3SBQlo-k
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Campus (2018, 5 minutes, read from a Whisper transcript), part 2 of the gap screener series (part 1 is 2RhsShIGy8A, G92-01): the screener's live screen with its gap up, gap down, bullish and bearish lists and their combinations, classified in real time over the 150 NIFTY and Midcap stocks; examples on a day the market fell about 120 points - Ambuja Cement gapping up and rising (a positive sign), Sun Pharma opening down (506 to 504) and falling all day (gap down and bearish), checked on its daily chart. The video ends with the screener's purpose (no need to open 150 charts); no entry, stop, target or exit is given. No strategy.
+instruments: NSE stocks (NIFTY 50 and NIFTY Midcap)
+timeframes: 1m, 1d
+style: intraday

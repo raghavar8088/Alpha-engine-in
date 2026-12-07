@@ -1,0 +1,7 @@
+video: 2afbXTCFwPE
+topic: india_index
+module: index-intraday
+summary: Part II of Unofficed's golden-ratio code walk-through (part I, jjrDpc2vnM4, is coded as G60-01): Python that fetches the previous day's high and low; it adds no trading rule to G60-01. Read from a Whisper transcript (large-v3-turbo, English, 2020, 6 Dec). He names the three inputs - the previous day's high, the previous day's low and the opening 10-minute range (the previous close, from which part I draws the lines, is not among them) - then shows how his code gets the first two: NSE's historical derivatives data for Bank Nifty index futures of the current expiry (24 September, the video being made on the 13th), loaded into pandas, the latest row's (11 September's) high and low prices; the opening range is left to the next part. The entry lines, the 0.5% stop and the 2% target are part I's and are not restated. The only new detail is the data source (the current-month futures' previous-day high and low): G60-01 is not changed, as Version 2 has no Bank Nifty futures rows and G60-01 reads its levels from the index it trades.
+instruments: Bank Nifty (index futures data in his code)
+timeframes: 1d, 10m
+style: intraday

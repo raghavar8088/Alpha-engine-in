@@ -1,0 +1,7 @@
+video: d-AhDHD7Xmg
+topic: india_options
+module: options
+summary: IITian Trader (Saurabh Maurya) on a trader's day: pre-market from 8:00 (Nikkei 225 and GIFT NIFTY moves above 0.5% count, the market's own strength from 9:15 to 9:30, overnight news, support / resistance from major open interest), the 9:15-11:45 phase as the overnight positions of FIIs, DIIs, clients and pros, the live market and the post-market review (watch 20 charts daily, small calculated losses, no depression), with promotions for his paid course. A routine with no entry, stop or target: no strategy.
+instruments: NIFTY, Bank Nifty, FINNIFTY and SENSEX options
+timeframes: 5m
+style: intraday

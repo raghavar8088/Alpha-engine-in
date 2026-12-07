@@ -1,0 +1,17 @@
+video: ULH0f6i_8pI
+topic: india_options
+module: options
+summary: A TradeSmart webinar with Avneesh Asija (English, 62 minutes) on breakouts versus fakeouts for option buyers. Breakouts often fail as liquidity grabs that run the resting stops; trade option buying from 9:15 to 10:30 or after about 1:30-2 PM, not in the low-volume midday. The trap reversal: on the 5-minute NIFTY / Bank Nifty chart mark the previous days' and the current day's local support and resistance (the day's high, the 9:15 low); when price breaks such a level and a candle closes back inside, enter at that close (aggressive) or when that candle's low (high) breaks (safer), buying the put (call), the stop above the previous (trap) candle's high (below its low), target 1:2; exit an option trade that goes sideways by 12:00 and do not carry option buys overnight.
+instruments: NIFTY options; Bank Nifty options
+timeframes: 5m
+style: intraday
+= G89-01 | Trap reversal for option buyers: a 5-minute break of a marked support or resistance that closes back inside; buy the put (call) at that close or on the break of its low (high), stop beyond the trap candle, target 1:2
+R setup E 52:19 | Mark the previous days' and today's local support and resistance; trade the reversals. | "mark the previous days local support and resistance mark the current days support and resistance and then trade the reversals"
+R timeframe E 52:08 | Tracked on 5 minutes. | "you can just track this on 5 minutes"
+R entry E 42:42 | Aggressive: enter once the candle closes back below the resistance. | "you can just enter once this candle closes back below the resistance"
+R entry E 43:45 | Safer: enter when that candle's low breaks. | "The other way to do is you wait for the this candle's low to be broken and you then enter at the breakout or at the pullback"
+R stop E 44:00 | The stop above the previous candle's high, target 1:2. | "always the SL above the previous candle's high and then you can target 1 is to2"
+R entry E 44:43 | The trade is a put bought, stop above the previous candle's high, 1:2. | "So you buy a put up the stop loss above a previous candle's high and then targeting 1 is to2"
+R session E 20:05 | Option buying from 9:15 to 10:30 or at the end of the day. | "generally when we should be trading especially in option buying is from 9:15 to 10:30 or at the end of the day"
+R exit E 55:32 | If the market goes sideways, exit by 12:00. | "if the markets have gone sideways exit that do not hold it by 12:00"
+T blocked | OPTIONS (option-chain book: a later phase): calls and puts bought on the index's 5-minute trap reversal; the 'local' support and resistance levels are partly drawn by eye (the examples use the day's high and the 9:15 low)

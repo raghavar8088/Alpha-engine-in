@@ -1,0 +1,30 @@
+video: pATnz1ZYfu4
+topic: india_swing
+module: premium-strategies
+summary: LearnApp (Prateek Singh with a guest, Shardul, 2023; read from a Whisper transcript, large-v3-turbo, English, 6 Dec) builds a strategy with ChatGPT to show how a system is made and tested: trade stocks already going up; RSI above 70 means momentum is up, and a candle closing above the upper Bollinger band means it is really high, so enter; stop-loss at the same candle's low, target twice the stop (entry 100, stop 90, target 120). ChatGPT writes the Pine script (pasted and run, its orders never read out) and their TradingView test gives a 35% win rate and a net loss on ITC, minus 3% on YES BANK; they warn against trading such strategies without testing and call picking the stock a bias. The rules are complete except the timeframe and the indicator settings, which are never said (assumed: daily, RSI 14, Bollinger 20, 2); the bar he points at is green, but no rule names the colour.
+instruments: NSE stocks (ITC and YES BANK in their test)
+timeframes: not stated
+style: swing
+= G61-03 | RSI (14) above 70 and a candle closing above the upper Bollinger band (20, 2): buy, stop at its low, target 2x the stop (daily, long)
+R setup E 02:06 | Build the system on stocks already going up (his third kind of stock), where the chances of going up are more. | "You think the stock that's already going up is going to make a system"
+R indicator E 02:48 | RSI for momentum. | "So RSI is something we can use"
+R indicator E 02:57 | The Bollinger band for very high momentum. | "The second thing we can find out is if the momentum is very high, one is Bollinger Band"
+R setup E 04:02 | The first rule: RSI greater than 70 means momentum is up. | "So first, remember the rule. When RSI is greater than 70, momentum is up"
+R setup E 04:08 | The bar he points at (green) has closed above the band: momentum is really high. | "you see that green bar. It's closed above that Bollinger Band"
+R entry E 04:18 | The conditions: RSI above 70 and the candle closing above that (upper) blue band line. | "We want RSI to be above 70. We want the Bollinger Band to close above that blue line"
+R entry E 04:20 | That is the signal to enter the stock. | "that gives us a signal that now momentum is very high, we want to try to enter this stock"
+R entry E 04:56 | The prompt: RSI above 70 and the candle 'opening' above the band, then 'Close'. | "it has to be above 70 and the candle should be opening above the Bollinger Band. Close"
+R stop E 05:07 | Stop-loss at the same candle's low. | "Same candle's low is the stop loss"
+R target E 05:09 | The target is 2x. | "And the target is going to be 2x"
+R target E 05:11 | Entry 100 and stop 90 is a 10-rupee stop, | "If your entry is 100 and stop loss is 90, that means that it's 10 rupees of stop loss"
+R target E 05:17 | so the target, 2x the stop, is 120. | "So now target 2x of stop loss. How much? 120"
+R market A - | Desk version: the NSE daily stock pool (NSED), long only, every liquid stock (they test one stock at a time and call picking the stock a bias). | ""
+R indicator A - | Daily candles; RSI (14) and Bollinger bands (20, 2; population deviation), TradingView's defaults: the timeframe and the settings are never said. | ""
+R entry A - | A daily candle closing above the upper Bollinger band while RSI (14) is above 70 buys at the next session's open (the Pine script's orders are not read out); the candle's colour is not a condition. | ""
+R stop A - | At the signal candle's low. | ""
+R target A - | 2R: twice the risk (entry - stop) above the entry. | ""
+T with_assumptions | the timeframe (daily), RSI length (14), the Bollinger settings (20, 2) and the next-open entry are not said (the Pine script is pasted and run, its orders never read out); the video's own test on ITC lost money
+V entry candle | R8 | 04:59 | the prompt says 'opening above the Bollinger Band', then 'Close.' (05:02), read as the correction to a close: the rule stated at 04:11-04:20 is a close above the band | a candle closing above the upper band
+V green bar | R5 | 04:08 | the bar he points at is green, but neither the conditions (04:17-04:22) nor the prompt name the colour | not a condition
+U the timeframe of the test chart and the indicator settings are never said; the test chart's symbol was NIFTY at first ('You cannot take trades on Nifty', 07:45) and was changed to ITC, then YES BANK
+C performance | 08:00 | a 35% win rate (35 of 100 trades profitable) with a net loss ('minus 10', the unit not said) on ITC; minus 3% on YES BANK | their TradingView test, the period not stated | "Out of 100 trades, 35 trades were profitable"

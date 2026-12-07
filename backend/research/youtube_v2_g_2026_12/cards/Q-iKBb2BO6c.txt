@@ -1,0 +1,14 @@
+video: Q-iKBb2BO6c
+topic: india_index
+module: index-intraday
+summary: Angel One (CA Rajit Rajoriya) on the 9/26 EMA crossover (the "EMA Cross" indicator) on NIFTY's 5-minute chart, for option buying or selling and stocks: plain crosses give many false signals, so only crosses that come out of an extreme area count - a buy cross after RSI was oversold, a sell cross after RSI was overbought - and crosses with RSI near its middle line are ignored. No stop-loss, target or exit rule is given (one example is described as about 1:2).
+instruments: NIFTY; NIFTY options; NSE stocks
+timeframes: 5m
+style: intraday
+= G81-04 | EMA 9 / 26 cross on NIFTY 5 minutes, taken only after RSI was oversold (buy) or overbought (sell)
+R timeframe E 00:34 | NIFTY's 5-minute chart. | "yahaan pe ham niphtee ke 5 minat taaim phrem pe is indiketar ko plot karane kee koshish karenge"
+R indicator E 01:09 | EMA Cross settings: short EMA 9, long EMA 26. | "setings men aapako short eeeemae dikhegaa naain long eeeemae dikhegaa 26"
+R filter E 02:37 | Crosses from an extreme area work best. | "krosaovars vo sabase jyaadaa saksesaphul hote hain jo ki ek bahut hee eksatreem eriyaa se janaret hote hain"
+R filter E 03:22 | Take the crosses only when the market comes from overbought or oversold (RSI). | "kros ovars hamako tabhee dekhane hain jab maarket ovarabot"
+R no_trade E 04:39 | Crosses with RSI near the middle line are ignored. | "in signals kee koee khaas inportens naheen hai"
+T incomplete | no stop-loss, target or exit is stated; how recent the RSI extreme must be is not stated

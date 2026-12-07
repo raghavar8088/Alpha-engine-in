@@ -1,0 +1,7 @@
+video: hvTI7QcKOkg
+topic: india_options
+module: options
+summary: IITian Trader (episode 10) contrasts targeted trading (a fixed money stop and target, e.g. Rs 50 / Rs 50) with scalping on simple setups for bigger capital: in Bank Nifty options a 10-15 point stop and a 30-point target, moving the stop to cost after 10 points and trailing by 10, with 5 and 15 points in NIFTY; the setups themselves are promised for the next episode. Premium risk rules with no entry setup: no strategy.
+instruments: BANKNIFTY and NIFTY options
+timeframes: 1m, 5m
+style: scalping

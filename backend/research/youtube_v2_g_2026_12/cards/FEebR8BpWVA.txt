@@ -1,0 +1,14 @@
+video: FEebR8BpWVA
+topic: india_options
+module: options
+summary: Learn With Mishan's Nifty Options Masterclass #5 (Hindi, 2026) teaches the "RSI sniper entry": RSI (70 / 30, middle band off) on the 5-minute charts of NIFTY and of the option premium, with flat lines drawn on price and momentum lines on the RSI; a divergence at a level where price and RSI meet, best when it shows on the index and the premium (three charts), marks the entry, with a 10-15 point stop on the premium and about 40 points on the index as the target. He also shows two months of his own P&L. The divergences and lines are drawn by eye, so nothing is coded; an option-buying method.
+instruments: NIFTY options
+timeframes: 5m
+style: intraday
+= G75-02 | RSI (70 / 30) divergence on the index and the option premium at a common level, a 10-15 point stop, about 40 index points target
+R indicator E 10:09 | RSI with an upper band 70 and a lower band 30. | "apar baind 70, loar baind 30 sinpal"
+R market E 02:52 | The levels go on the premium chart only. | "isako sirph aapako preemiyam pe hee lagaanaa hai"
+R timeframe E 12:14 | Divergence seen on the 5-minute chart. | "5 minats ke chaart par aap daayavarjens dekh sakate ho"
+R setup E 12:14 | Where index or chart levels meet and the RSI shows a divergence. | "jahaan pe donon point meet kar rahe ho indeks yaa chaart pe aur aaraesaaaee pe us pe daayavarjens aa rahee ho"
+R stop E 15:37 | A 10 or 15 point stop, a 40-point target on the index. | "sinpal 10 point kaa stop los yahaan pe 15 point kaa stop los indeks men 40 point kaa taaraget"
+T incomplete | an option-buying method (NIFTY premiums; the option-chain book is a later phase): the flat lines and the divergences are drawn by eye on three charts; no exact entry trigger

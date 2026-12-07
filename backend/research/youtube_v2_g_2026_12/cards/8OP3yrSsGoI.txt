@@ -1,0 +1,36 @@
+video: 8OP3yrSsGoI
+topic: india_swing
+module: premium-strategies
+summary: Theta Gainers (Hindi, 2023; read from the channel's English subtitle track, a machine-like translation) teaches a swing setup of "three weekly inside bars": on the weekly chart a mother candle whose high and low the following weeks cannot cross (second and third week inside it, about a month of consolidation; candle colours do not matter; his examples show three inside weeks after the mother), found in his watch list of 35-40 stocks (F&O stocks or NIFTY 50 stocks also suit). Trade the breakout on the side of the trend before the range (after a bullish move, the upside; after a bearish move, the downside), entering on a daily close beyond the range (or on the weekly close), the stop at the range's other end on a closing basis (kept on the weekly level; the breakout day's low is a tighter option he does not prefer), target 1:3 or a trailed stop; held in cash for weeks. The long side is coded on NSE daily bars; the downside version needs short positions held for weeks and is blocked.
+instruments: NSE stocks (his watch list of 35-40 stocks; Hindalco, Tata Motors, Divi's Lab, Britannia, Adani Enterprises, Grasim, Bharti Airtel shown)
+timeframes: 1w, 1d
+style: swing
+= G53-01 | Three weekly inside bars: a mother week and at least two weeks inside it after a rise, a green daily close above the mother's high, out on a daily close below its low, target 1:3 (long)
+R setup E 04:04 | Three weekly inside bars, for swing trading. | "Are going to use three weekly inside bars Strategy for swing trading"
+R setup E 04:04 | Inside bar: the mother candle's high above the child's high and its low below the child's low. | "The high of the mother candle will be like this Must be above the high of the child candle"
+R setup E 04:04 | Candle colours do not matter. | "We don't care about the color of their candles"
+R setup E 06:06 | The first week's high and low are not crossed for three weeks: about a month of consolidation. | "Couldn't even cross it for three Three weeks means almost a whole month"
+R setup E 18:19 | Example (Grasim): a big weekly candle with three weekly candles formed inside it. | "a big weekly candle whose Because of this, three weekly candles are created inside it"
+R market E 02:03 | His watch list of 35-40 stocks. | "my watch list There are around 35 to 40 stocks in it"
+R filter E 10:49 | A bullish move before the range: take the upside trade. | "The market showed a bullish move before If so, then the upward trade is for you"
+R filter E 20:22 | Formed after a bullish move: the upside. | "If it is formed after bullish then you will get upper side"
+R entry E 11:29 | Instead of the weekly close, the entry may be taken on a daily close (a good bullish candle above the range). | "You can also take it at the closing of the daily"
+R stop E 11:29 | The stop is the range's lower end. | "You have to do this lower end like SL"
+R stop E 11:29 | The entry on the daily candle and the stop (465 in the Hindalco example) on a closing basis. | "Can take the entry in daily and you his SL 465 on closing basis here"
+R stop E 14:13 | Keep the stop on the weekly level and enter on the daily. | "keep your sale on weekly only. And keep entering daily"
+R target E 12:51 | Target 1:3. | "If I tell you, you can go with 1:3"
+R market A - | Desk version: NSE daily bars (NSED), long only, held overnight; the desk's sizing (his watch list is not given). | ""
+R setup A - | On completed calendar weeks (Monday-Friday) built from the daily bars: a mother week M followed by at least two weeks whose highs are not above M's high and whose lows are not below M's low (every completed week since M inside it); when several mothers fit, the earliest within 12 weeks (the widest range). | ""
+R filter A - | The bullish move before the range: M's weekly close above the weekly close 10 weeks before M. | ""
+R entry A - | From the week after the second inside week (later weeks too, while each completed week stays inside M), the first daily candle that closes green above M's high buys at the next session's open; a daily close below M's low first cancels the setup; liquid days only. | ""
+R stop A - | Exit at the next session's open after a daily close below M's low; a protective stop 2% under M's low for sizing (the video gives only the closing-basis stop). | ""
+R target A - | Target: three times (the signal close minus M's low) above the signal close; no time limit. | ""
+T with_assumptions | the trend before the range (10 weeks), the earliest-mother choice, the protective stop's 2% and the target's base (the signal close) are assumptions; his watch list is not given; the tighter stop at the breakout day's low and trailing the stop are not coded
+V three weekly inside bars | R4 | 06:06 | his definition counts the mother and two inside weeks ('three weeks'), while the examples show three inside weeks after the mother | a mother and at least two inside weeks
+U his alternative stop at the breakout day's low (13:32) is called tighter but he prefers the weekly stop (14:13); not coded
+= G53-02 | Three weekly inside bars after a fall: the range broken downward on a daily close, stop the range's upper end, 1:3 (short)
+R filter E 20:22 | Formed after a bearish move: trade the downside. | "made after Biresh If this is the setup then you will trade on the lower side"
+R setup E 04:04 | Three weekly inside bars, for swing trading. | "Are going to use three weekly inside bars Strategy for swing trading"
+R stop E 11:29 | The stop at the range's other end, on a closing basis. | "Can take the entry in daily and you his SL 465 on closing basis here"
+R target E 12:51 | Target 1:3. | "If I tell you, you can go with 1:3"
+T blocked | needs short positions held for weeks (stock futures); the desk's NSE daily book (NSED) is long only and cash stocks cannot be shorted overnight; the rules mirror G53-01 (Britannia shown as the bearish example)

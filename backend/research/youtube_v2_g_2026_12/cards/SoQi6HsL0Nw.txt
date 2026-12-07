@@ -1,0 +1,35 @@
+video: SoQi6HsL0Nw
+topic: india_swing
+module: premium-strategies
+summary: A 5paisa master class with Ashwani Gujral (25 minutes, Hindi) on the moving-average channel: moving averages of the highs and of the lows form a band (a zone instead of a line). Trade only in the channel's direction, preferably in instruments emerging from accumulation or distribution patterns (double bottoms and tops, head and shoulders, triangles, flags); in a higher-high higher-low trend, a pullback that goes through the channel gives a fresh entry once price closes back on the trend's side of it (a second break of the pullback's high or low confirms), the stop beyond the pullback's extreme, and the target about twice the peak-to-valley move added to the low. Daily charts for the trend, hourly for entries. The channel's moving-average length is not said (only shown on the charts).
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 60m, 1d
+style: swing
+= G87-03 | Moving-average channel pullback (daily, long): in a higher-high higher-low trend with the channel rising, a pullback below the channel and a close back above it, the next break of that day's high buys; stop under the pullback; target twice the peak-to-valley move above its low
+R indicator E 01:06 | A channel of the moving averages of the highs and of the lows. | "aaj ham mooving evarej chainal ke baare men sunenge vhich ij en evarej oph d haaees end los"
+R filter E 03:36 | Long when the channel rises, short when it falls. | "agar chainal oopar jaa rahaa hai to long jaaenge, neeche jaa rahaa hai to short jaaenge"
+R filter E 04:14 | Once the higher lows and higher highs are identified, the channel gives pullback entries. | "ek baaree aapane haayar lo haayar haaee aaidentiphaaee kar lie to aksar pulabaks men entree jo hai ye mooving evarej chainal se jyaadaa ijeelee milatee hai"
+R filter E 17:32 | Stay with the higher-low higher-high format. | "isamen yah baat bahut kliyar honee chaahie ki aapako haayar lo haayar haaee phormet men hee rahanaa hai"
+R filter E 17:35 | Not at random places: it works only in trending instruments. | "raindam jagahon pe mooving evarej chainal ko aap naheen"
+R setup E 15:53,16:00 | A pullback to the channel's other side in a higher-low higher-high format: re-enter as soon as it closes back on the trend's side. | "aap isamen reeentree kar sakate hain. jaise hee ye chainal ke doosaree taraph band hotee hai"
+R entry E 16:12,16:19 | No signal is clear at once: the second break of its low or high is the confirmation to wait for. | "koee bhee entree signal ek baar se kliyar naheen hotaa. ek baar se agar sekand baar usakaa lo"
+R entry E 11:30 | (His short example) re-enter after a close beyond the channel once and a second break of its low. | "entar tab karenge jab yah isake chainal ke biyond ek baar kloj ho aur usake lo ke neeche ek doosaree baar jaae"
+R entry E 16:30,16:38 | Price goes below the channel and turns back up: as soon as it closes above the channel, a fresh entry. | "to jaise hee chainal ke oopar band hogaa to aapako yahaan pe phresh entree mil sakatee hai"
+R stop E 16:43 | The stop below the decline (the pullback). | "stoks jo hai aap ye diklaain ke neeche lagaane kee koshish karenge"
+R stop E 09:33 | (An earlier stop) once the channel breaks there should not be two closes on its other side. | "chainal ke doosaree taraph do klojing naheen aanee chaahie"
+R stop E 09:40 | That is how you define your early stops. | "is tarah se aap ilee stops apane diphaain kar sakate hain"
+R target E 18:30 | The target is twice the peak-to-valley move ... | "kisee bhee peek se jo vailee hai usakaa too taaims"
+R target E 19:04 | ... added above the pullback's low: an approximate target. | "ye jo diklaain hai yahaan tak isakaa too taaims jo hai aap oopar is lo ke oopar aid karenge to aapako ek aproksamet taaraget milegaa"
+R timeframe E 21:54 | His example chart is daily (hourly for a smaller trend). | "jaise yah jo hai delee hai"
+R filter E 21:26,21:30 | First see that the market is rallying, then the sector, then pick the strongest stock in it. | "nanbar van maarket railee kar rahee hai. nanbar too sektar railee kar rahaa hai aur nanbar three usamen straangest stok kaun saa hai"
+R market A - | Desk version: the NSE daily pool, long only (his falling-channel shorts need overnight shorts the daily pool does not take), held overnight; the desk's sizing applies. | ""
+R indicator A - | The channel: SMA 20 of the daily highs (upper line) and SMA 20 of the daily lows (lower line); rising = its midline above its value 10 sessions before. Swing points: a high (low) above (below) the two days before and not exceeded (undercut) by the two days after, known two days later. | ""
+R setup A - | In a rising channel, a daily close below the lower line starts the pullback; the peak is the highest high of the 20 sessions up to that day; the trend's structure is judged on the swing points at or before the peak: the last two confirmed swing highs and the last two confirmed swing lows rising; the valley is the lowest low since the peak; the pullback ends without a trade if that low goes at or below the trend's last swing low before the peak (a lower low). | ""
+R entry A - | The first daily close above the upper line (the channel still rising) places a stop-buy at that day's high for the next 3 sessions (the second break); then a new pullback is needed. | ""
+R stop A - | Stop at the pullback's lowest low; target the low plus twice (peak - low); out at the next open after two daily closes in a row below the lower line (his early stop, 09:33); no time exit. | ""
+T with_assumptions | the channel's length is never said (SMA 20 of the highs and lows assumed); the swing points (two days each side), the 20-session peak, 'rising' (the midline over 10 sessions), 'below the channel' (a close under the lower line) and the 3-session life of the confirmation stop-buy are ours; the accumulation patterns (his preference) are judged by eye and are not coded; long only on the daily pool; the hourly-entry variant is not coded; the market / sector / strongest-stock selection (21:26) is not coded (no context on the desk)
+V channel length | R indicator 01:06 | 01:06 | the moving averages' length is shown on the charts only | SMA 20 of the highs and of the lows
+V second break | R entry 16:19 | 16:19 | which high is broken the second time is not said | the high of the day that closed back above the channel, within 3 sessions
+V peak and valley | R target 18:30 | 18:30 | the peak is pointed at on the chart | the highest high of the 20 sessions up to the pullback's first close below the channel; the valley the lowest low since the peak
+V market, sector, strongest stock | R filter 21:26 | 21:26 | the market's and the sector's rally and the strongest stock are not measured | not coded: NSE daily books get no NIFTY or sector context on the desk and no cross-sectional rank
+V two closings | R stop 09:33 | 09:33 | the channel side is not named for a long | two daily closes in a row below the lower line (SMA 20 of the lows)

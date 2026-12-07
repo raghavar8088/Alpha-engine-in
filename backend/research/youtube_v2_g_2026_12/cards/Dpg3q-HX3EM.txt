@@ -1,0 +1,35 @@
+video: Dpg3q-HX3EM
+topic: india_stocks
+module: intraday-stocks
+summary: Upstox on trading RSI divergence. A bullish divergence is a lower low in price with a higher low in RSI near 30 (one of the two RSI lows at or below 30); do not buy on the divergence candle - buy on the next candle when price crosses that candle's high (Rs 1 above in his Rs 499 example), stop Rs 1 under its low; the bearish divergence near 70 is the mirror (sell under the low, stop above the high; shorts intraday or in derivatives). The same rules run on any timeframe: 5- or 15-minute charts intraday with a 1:1 target, daily charts for 10-15 day trades with 1:2 or 1:3, weekly for investing (up to 1:6); a trailing stop and moving the stop to cost early are suggested. Coded: the intraday version on 5-minute stock candles, 1:1.
+instruments: NSE stocks
+timeframes: 5m, 15m, 1d, 1w
+style: intraday
+= G80-01 | Intraday RSI divergence on 5 minutes: a new low under the last swing low with a higher RSI (one of the two at or below 30), the next candle crossing its high buys; stop under its low; 1:1 (mirror at 70)
+R setup E 08:43 | Price makes a lower low while RSI makes a higher low. | "praais men ban rahaa hai loar lo. aaraesaaaee men ban rahaa hai haayar lo"
+R setup E 27:17,27:32 | A lower low is not necessary: the same low in price with a higher RSI low is also a divergence. | "its not nesesaree dait it meks a loar lo. ivan iph its d sem lo"
+R setup E 08:55 | Near the 30 line it is a bullish divergence. | "agar aisaa daayavarjens 30 vaalee laain ke paas hotaa hai, usako bolate hain bulish daayavarjens"
+R filter E 18:29 | One of the two points is at 30 or below. | "to donon men se ek point aapakaa 30 yaa usake neeche hai"
+R entry E 10:12 | No buying on the divergence day's candle. | "aap jis din yah daayavarjens huaa hai us din aap baay naheen kar rahe ho"
+R entry E 10:18 | Buy on the next candle when price crosses this candle's high. | "yoo aar baaing on d nekst kaindal vhanevar d praais kroses d haaee"
+R entry E 10:32 | Rs 1 above its high (499 + 1 = 500). | "usake 1 oopar jaise hee praais isake 1 oopar jaaegaa to haayar haaee banegaa"
+R stop E 11:03 | Buying above the high, the stop goes below the low. | "so in dis kes iph yoo aar baaing abav d haaee, veyar vil yoo ples d stop los? bilo d lo"
+R stop E 11:29 | Rs 1 under the low of 481: a stop at 480. | "so 480 bikams yor stop los"
+R timeframe E 13:53 | Intraday: the 5-minute or the 15-minute chart. | "aap 5 minat chaart yaa phir 15 minat chaart dekh sakate ho"
+R entry E 16:07 | The bearish divergence near 70 is a time to sell. | "it bikams a taaim too sel"
+R entry E 16:33 | Sell when price cuts the candle's low. | "jaise hee praais isake lo ko kat karake neeche jaataa hai, loar lo banegaa"
+R stop E 17:07 | For the short the stop is above the high. | "to stop los hogaa haaee ke oopar yahaan pe"
+R market E 17:30 | Shorts are possible intraday in shares. | "intraade men short sel kar sakate hain"
+R target E 20:53 | Intraday traders book at 1:1. | "so tipikalee jo intraade treding karate hain de go vid dis risk rivord reshiyo ki 1 ke saamane 1 kaa rivord milaa prophit buk kar lo"
+R management E 25:04 | Move the stop to cost quickly once price rises. | "phataaphat stop los ko kost pe leke aao"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5); RSI (14) of the 5-minute closes (the video names no period); the desk's sizing applies. | ""
+R setup A - | A swing low is a 5-minute candle whose low is below the lows of the two candles before and the two after it (known two candles later); a swing high the mirror. | ""
+R entry A - | From the 09:30 candle to the candle ending by 14:45: a candle whose low is below the latest confirmed swing low (3 to 30 candles earlier), or the same low (at most 0.1% above it), while its RSI is above the RSI at that swing low and the lower of the two RSI values is at most 30 places a stop-buy 0.2% above its high (the video's Rs 1 on Rs 499), valid for the next candle only; the mirror (a high above the latest swing high or at most 0.1% under it, a lower RSI, the higher of the two at least 70) places a stop-sell 0.2% under its low; at most two trades per stock a day, one at a time. | ""
+R stop A - | Stop 0.2% beyond the divergence candle's other end; target 1R; out at 15:10. | ""
+T with_assumptions | how the two lows are found is shown on charts only (coded: two-candle swing points, 3-30 candles apart); 'the same low' is ours (within 0.1%); the RSI period is not named (14); the 0.2% buffer scales his Rs 1 on Rs 499; the early move of the stop to cost is not quantified and not coded
+= G80-02 | Positional RSI divergence on daily charts: the next day crossing the divergence candle's high buys, stop under its low, 1:2 or 1:3
+R timeframe E 13:38 | For 10-15 day trades, daily charts. | "aap delee taaim phrem ke chaarts chek karoge"
+R target E 21:25 | Positional targets 1:2 or 1:3. | "it kud bee 1:2 yaa phir 1:3"
+T duplicate | the daily RSI divergence with a confirmation break of the signal candle and the stop at its low is already on the desk (MV-02); only the target differs (1:2 or 1:3 instead of the middle swing with at least 1:3)
+D MV-02 | the same daily RSI regular divergence, a confirmation candle's break, stop at its extreme (long, NSE daily)
+V same low | R setup 27:32 | 27:32 | 'the same low' has no tolerance | a low at most 0.1% above the swing low (a high at most 0.1% under the swing high)

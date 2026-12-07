@@ -1,0 +1,12 @@
+video: lS0ZDBkWEb8
+topic: india_options
+module: options
+summary: P R Sundar reviews one stock-option trade around Infosys results (April 2022): mildly bullish, he sold the 1900 call naked and a 1600 / 1500 put spread (support near 1650 tested six times on the daily chart, a 50-point buffer), and after a gap-down he booked the call and the hedge, sold the 1600 call to turn the short put into a straddle and exited with about Rs 55,000 (2.5-3% on margin); the lesson is adjustment ('firefighting') when a trade goes wrong. One discretionary event trade in stock options: G42-02 blocked (stock options; strikes and adjustments by judgement).
+instruments: Infosys stock options
+timeframes: 1d
+style: positional
+= G42-02 | Results-event option selling on a stock: a naked out-of-the-money call and a put spread below a daily support, adjusted into a straddle after a gap
+R setup E 02:53 | He sold the 1900 call naked and the 1600 put, buying the 1500 put as a hedge. | "infosis 1,900 call option I sold 10 Lots"
+R setup E 03:34 | The put strike sits 50 points under a daily support near 1650 tested six times. | "I have taken a buffer of another 50 point I sold 1,600 put option"
+R management E 04:56 | After the gap-down he booked the call and the hedge and sold the 1600 call, turning the position into a straddle. | "sold 1,600 call option same quantity 10 Lots converted that into straddle"
+T blocked | OPTIONS (option-chain book: a later phase): a stock-option trade around a results event (needs stock option chains and the results calendar); the strikes come from a support read on the chart and the adjustments are judgement; a single trade, not a rule set

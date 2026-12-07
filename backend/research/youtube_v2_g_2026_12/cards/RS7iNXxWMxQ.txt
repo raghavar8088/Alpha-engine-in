@@ -1,0 +1,58 @@
+video: RS7iNXxWMxQ
+topic: india_index
+module: index-intraday
+summary: PKR Trading's six price-action setups at support and resistance (the same four kinds of levels as his morning video; Bank Nifty examples): a break after a retracement (not a direct break); a liquidity sweep, where a bullish pin bar dips under a support and the next candle closes above its high, bought with the stop under the support; a parabolic break on several same-colour candles, not traded but faded when a candle breaks back through the level, with the stop beyond the level and the first target the nearest swing; a break followed by time spent sideways, faded on the range's break the other way; consolidation before a break, traded in the break's direction; fake buying (selling) pressure, a small range whose candles mostly show long lower (upper) wicks, sold (bought) when a close breaks the range the other way (40 / 80 points in his one live trade); never enter on a running candle. The sweep pin bar is G39-01's pin bar at a support (G39-04 duplicate); the parabolic-break fade is coded on the levels that need no drawing (G39-08, the lead's review of 6 Dec, with 'parabolic' and the swing as A-rules); the fake-pressure range break has no stop rule (G39-09 incomplete); the retest, time-spent and consolidation setups rest on levels and ranges drawn by eye with no stop or target of their own (G39-05 incomplete).
+instruments: BANKNIFTY; NIFTY
+timeframes: 5m
+style: intraday
+= G39-04 | Liquidity sweep: a bullish pin bar dipping under a support, the next candle closing above its high; stop under the support
+R entry E 07:44 | When the next candle closes above the bullish pin bar's high, buyers are in control: buy. | "jab ye nekst kaindal is bulish pin kaindal ke haaee ke oopar klojing kar detee hai"
+R stop E 08:30 | The stop goes under the support level. | "hamen apanaa stop los is saport leval ke neeche rakhanaa hai"
+T duplicate | the same pin bar at a support confirmed by the next close above its high, stop under the level, as G39-01 (his morning video; G39-01 lets the pin bar's low pierce the level by up to 0.05% since the lead's review of 6 Dec)
+D G39-01 | the pin bar reversal at a support / resistance level with the next candle's close as confirmation
+= G39-05 | Retest before the break, time-spent fade and consolidation before the break at support / resistance levels
+R setup E 03:06 | Setup 1: a retest before the breakout or breakdown. | "hamaaraa sabase pahalaa haaee kvaalitee praais ekshan setaap hai e reetest biphor brekaaaut yaa brekadaaun"
+R entry E 03:37 | After the retracement, when price breaks the resistance out, plan the buy. | "praais is rejistens leval ko brek aaut karataa hai to ham yahaan se baaing saaid kaa tred plaan kar sakate hain"
+R entry E 09:11 | Never enter on a breakout or breakdown in the running candle. | "aapako kabhee bhee kisee brekaaaut yaa brekadaaun par raning kaindal men entree naheen banaanee hai"
+R setup E 13:20 | Setup 4: when price spends time sideways after a break, do not trade in the break's direction. | "agar praais kisee saport yaa rejistens leval ko brek karane ke ke baad samay bitaane lagataa hai"
+R entry E 14:50 | Setup 4: sell when a candle breaks the range down together with the level. | "jab koee kaindal is renj ko brek daaun karane ke saath-saath is saport leval ko bhee brek kar de"
+R setup E 15:00 | Setup 5: consolidation before the breakout or breakdown. | "hamaaraa paanchavaa haaee kvaalitee praais ekshan setaap hai kansolideshan biphor brekaaaut aur brekadaaun"
+R entry E 16:46 | Setup 5: after the consolidation, buy when price breaks the resistance; the breakout candle's upper wick must not be long. | "jab praais kansolideshan karane ke baad is rejistens leval ko brek karen to aap yahaan se baaing saaid kaa tred plaan kar sakate hain"
+T incomplete | the retest-before-break, time-spent and consolidation setups state no stop or target of their own; the levels (earlier rejection points among them), the retracements, the ranges and 'time spent' are judged on the chart; the parabolic-break fade of the same video is G39-08 and the fake-pressure range break G39-09
+= G39-08 | Parabolic-break fade (5-minute index): three strong same-colour candles close through the previous close, the day's open or a Bank Nifty 500-point level; the first close back across it on a strong candle of the other colour is traded; stop beyond the level, target the nearest swing
+R setup E 01:00 | Support and resistance levels are of four main kinds. | "saport aur rejistens leval mukhy roop se chaar prakaar ke hote hain"
+R setup E 01:29 | Psychological levels are the 500 and 1000 levels, as in Bank Nifty. | "saaikolojikal levals 500 aur haj levals hote hain udaaharan ke lie jaise baink niphtee men"
+R setup E 01:47 | The third kind is the previous day's close. | "teesare prakaar kaa jo hamaaraa saport rejistens hotaa hai vah hai preeviyas de klojing"
+R setup E 02:24 | The fourth kind is today's opening. | "chauthe prakaar kaa jo saport aur rejistens hotaa hai vah hai tude kee opaning"
+R setup E 09:26 | Setup 3: a breakout or breakdown with a powerful move. | "hamaaraa teesaraa haaee kvaalitee praais ekshan setaap hai brekaaaut yaa brek daaun vid paavaraphul moov"
+R setup E 09:37 | Price goes to the resistance making consecutive green candles and breaks it out. | "praais is rejistens leval par kuchh is tarah se lagaataar green kaindals banaate hue jaataa hai"
+R no_trade E 09:47 | That breakout is not traded. | "is kandeeshan men aapako is brekaaaut ko tred naheen karanaa hai"
+R entry E 09:54 | Plan the reversal trade instead. | "is kandeeshan men aap ko rivarsal tred plaan karanaa hai"
+R setup E 10:41 | Whenever price breaks any support or resistance with several candles of one colour, do not plan the breakout trade. | "jab bhee praais ek hee kalar kee malteepal kaindals banaakar kisee saport yaa rejistens leval ko brek karataa hai"
+R entry E 10:56 | When, after breaking the resistance, price breaks this support down again with a strong candle, plan the sell. | "is saport ko dobaaraa se kisee straang kaindal ke saath brek daaun karen to aap yahaan se sel saaid kaa tred plaan kar sakate hain"
+R setup E 11:13 | Example: the day's opening drawn as the resistance level. | "ham yahaan par ek rejistens leval draa kar rahe hain kyonki maarket kee opaning"
+R setup E 11:29 | Example: price came up with strong green candles, a parabolic move, and broke the level. | "praais kaaphee straang green kaindals banaate hue oopar aayaa hai yaanee ki praais pairaabolik moovs ke saath aayaa hai"
+R setup E 11:59 | A level broken by parabolic same-colour candles fails 80-90% of the time: plan the opposite trade. | "us brekaaaut ke phel hone ke chaanses 80 se 90 pr hote hain"
+R setup E 12:06 | Parabolic moves: the same kind of strong candles breaking a support or resistance. | "pairaabolik moovs yaanee ki ek hee tarah kee straang kaindals banaate hue kisee saport yaa rejistens leval ko brek karataa hai"
+R entry E 12:33 | Wait for a candle that breaks this support down, then plan the sell. | "jab koee kaindal bane aur is saport leval ko brek daaun kar de to ham yahaan se sel saaid kaa tred plaan kar sakate hain"
+R stop E 12:40 | The stop goes above the resistance level. | "stop los is rejistens leval ke oopar rakhanaa hai"
+R target E 12:40 | The first target is the nearest swing low. | "hamen hamaaraa pharst taaraget niyarest sving lo tak rakhanaa hai"
+R entry E 09:18 | Never enter on a breakout or breakdown in the running candle. | "aapako kabhee bhee kisee brekaaaut yaa brekadaaun par raning kaindal men entree naheen banaanee hai"
+R market A - | Desk version: NIFTY and Bank Nifty index points (one-minute rows, 5-minute candles: his examples are Bank Nifty and this video names no timeframe; his morning video uses 5 minutes); fade candles ending by 14:45, out at 15:10; one trade a day. | ""
+R setup A - | Levels (G39-01's that need no drawing): the previous session's close and the day's 9:15 open for both indices, and for Bank Nifty every multiple of 500 points; his first kind (earlier rejection points) is drawn by eye and not used. A strong candle: green (red) with its body at least half its high-low range. A parabolic break up: a candle closing above a level after the candle before closed at or below it, it and the two candles before it all strong green candles; a break down is the mirror with strong red candles. | ""
+R entry A - | The fade: the first later candle of the session that closes back across the level (below it after a break up, above it after a break down); if it is a strong candle of the other colour, sell (buy) at the next row's open; otherwise that break is not traded. A newer parabolic break replaces an older one. | ""
+R stop A - | Stop 0.05% beyond the level (above it for a short, below it for a long). | ""
+R target A - | The nearest swing: the session's latest swing low (swing high for a long) beyond the fade candle's close - a candle whose low (high) is beyond those of the 2 candles on each side, known 2 candles later; none, no trade; otherwise out at 15:10. | ""
+R sizing A - | The desk's sizing applies. | ""
+T with_assumptions | 'parabolic' (three strong same-colour candles, the third closing through the level), a strong candle (a body at least half the range), the 0.05% stop buffer, the swing points (2 candles each side), the levels limited to those that need no drawing, the timeframe (5 minutes, as in his morning video), one trade a day and both sides (stated for any support or resistance, 10:41) are assumptions
+V parabolic | setup | 12:06 | consecutive strong same-colour candles, not counted | three strong candles, the third closing through the level
+V strong candle | entry | 10:56 | not measured | a body at least half the candle's range
+V nearest swing low | target | 12:40 | read on the chart | the session's latest 2-candle swing low beyond the fade candle's close
+V above the resistance level | stop | 12:40 | no buffer is given | 0.05% beyond the level
+= G39-09 | Fake buying / selling pressure: a small range after a move whose candles mostly show long lower (upper) wicks, sold (bought) when a close breaks the range the other way
+R setup E 16:56 | Setup 6, his favourite: fake buying and selling pressure in multiple candles. | "hamaaraa siksth meraa phevaret haaee kvaalitee praais ekshan setaap hai phek baaing aur seling preshar in malteepal kaindals"
+R setup E 17:16 | In a small range of several candles, most of the candles show long lower (or upper) wicks. | "is renj men jitanee bhee kaindals banatee hain agar unamen se adhikaansh kaindals kee loar"
+R entry E 19:05 | No entry until price breaks the range down and closes below it; then sell. | "jab tak praais is renj ko daaun saaid brek karake klojing naheen kar detaa tab tak aapako koee bhee entree naheen banaanee hai"
+R entry E 22:42 | Long upper wicks in the range: plan the buy (long lower wicks: the sell). | "maiksimam kaindals kee apar vik long hai to vahaan par aapako baaing saaid kaa tred plaan karanaa hai"
+R target E 21:55 | His live short: a 40-point stop and an 80-point target. | "is tred men meraa stop los 40 points kaa thaa aur meraa taaraget 80 points kaa thaa"
+T incomplete | the stop's place and the target are not stated (40 / 80 points in his one live trade only); the range (how many candles, how small) and 'most candles with long wicks' are judged on the chart

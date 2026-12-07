@@ -1,0 +1,13 @@
+video: H8eGQXHc3Ok
+topic: india_stocks
+module: intraday-stocks
+summary: Alice Blue (2018, 10 minutes, English auto-captions, heavily garbled) on trading RSI with trend lines, shown on MCX crude's one-hour chart: trend lines are drawn on the RSI's swing points and on price; a sell is taken when the RSI's trend line and the price's support break together, and the position is held until the RSI breaks its trend line the other way (positions are not carried at the day's close in the example). The trend lines are drawn by eye; no stop is given.
+instruments: MCX crude oil; NSE stocks
+timeframes: 60m
+style: intraday
+= G88-04 | RSI trend-line break with price: sell when the RSI's trend line and the price support break together, exit when the RSI breaks its trend line back
+R timeframe E 00:40 | Crude on the one-hour chart with 60 days of data. | "this is the crude answer I am taking the one-hour shot and 60 days data"
+R indicator E 01:12 | Trading the RSI with trend lines. | "how to trade with the RSI by using the tramline"
+R entry E 02:14 | The trend line breaks with price: the entry. | "here is the tramline breaking weather price so which is our antiphon is here so we enter here in the market"
+R exit E 04:19 | The exit when the RSI breaks its line the other way. | "here's the resistant has broken down by the RSI"
+T concept | the trend lines on the RSI and on price are drawn by eye; no stop-loss; the captions are badly garbled

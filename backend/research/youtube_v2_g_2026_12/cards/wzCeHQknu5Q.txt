@@ -1,0 +1,25 @@
+video: wzCeHQknu5Q
+topic: india_index
+module: index-intraday
+summary: marketfeed's Pro Lounge (English with Hindi, 2022) interviews Darshan Rathod, who trades NIFTY futures with one rule set: wait for the third 15-minute candle (09:45-10:00) to close, place a buy stop order 5 points above its high and a sell stop order 5 points below its low; the other order's level is the stop; when the trade has moved more than the stop (the candle's range), the stop goes to cost; whatever is open is closed at 3:15 PM. His backtest from 2019 is shown with a low win rate and big trend days. Coded on NIFTY points.
+instruments: NIFTY futures
+timeframes: 15m
+style: intraday
+= G71-02 | NIFTY's 09:45-10:00 candle: stop orders 5 points beyond its high and low, the other side as the stop, to cost after 1R, out at 15:15
+R market E 05:59 | NIFTY futures. | "so let's talk about then what is the instrument Nifty future yes Nifty future"
+R setup E 06:36 | Wait for the third candle, 9:45-10:00 (15 minutes). | "45 to 10 A.M wait for the third candle"
+R setup E 06:39 | Only after that candle closes. | "we have to complete this candle after the closing of this 945 candle to 10 10 AM candle"
+R entry E 06:49 | The high plus a 5-point buffer. | "then we have to air down 14 000 plus 5 rupees buffer"
+R entry E 07:15 | A buy order at the high, a sell order at the low. | "on the high we place a buy order on the low we place the sell order"
+R exit E 09:45 | Profit is booked at 3:15 PM. | "so let's say I'm booking profit at 315"
+R stop E 11:06 | The stop is always the candle's other end (low minus 5 for a long). | "your essel would always be the near"
+R stop E 11:30 | If NIFTY comes back, the stop is hit. | "if Nifty goes back up then SL got hit"
+R management E 12:30 | The stop is the candle's range; once the market gives more than that. | "Mera stop loss is 50 points and Market gave me more than 50 points"
+R management E 16:42 | Then a move back exits at cost. | "even if it is moving back then even then it is exiting us at Cost"
+R market A - | Desk version: NIFTY index points on one-minute rows; the desk's sizing. | ""
+R entry A - | At 10:00 (the 09:45-09:59 one-minute rows complete the candle): a stop-buy 5 points over its high and a stop-sell 5 points under its low, the first to trigger cancelling the other, valid until 14:45; one trade a day. | ""
+R stop A - | 5 points beyond the candle's other end; moved to the entry once the trade is 1R in favour. | ""
+R exit A - | No target: out at 15:15. | ""
+T with_assumptions | the break-even rule's trigger (1R, 'more than the stop') is read from a passage partly in Hindi lost to the English captions; the orders' validity to 14:45 and one trade a day are ours
+V break-even | R9 | 12:30 | the sentence after 'more than 50 points' is lost; at 16:42 he says a move back then exits at cost | the stop to the entry after 1R
+C performance | 21:44 | a low win rate but profitable overall in his backtest | 2019 onward | "the win rate it's okay for it to be less but still it's making profit"

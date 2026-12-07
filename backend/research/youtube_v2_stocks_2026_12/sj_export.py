@@ -23,6 +23,8 @@ import ze_cardlib as CL  # noqa: E402
 CL.HERE = HERE                                           # read this package's cards
 OUT = HERE.parents[2] / "frontend" / "app" / "premium-strategies" / "indiaV2bData.ts"
 PAPER_START = sys.argv[1] if len(sys.argv) > 1 else "2026-12-07T03:45:00Z"
+# List-J strategies coded after list J's release (6 Dec 19:43 IST) go live with list G (catalog.YC6G_IDS) at its start:
+LATE_START = {"J78-03": "2026-12-08T03:45:00Z", "J79-05": "2026-12-08T03:45:00Z", "J79-06": "2026-12-08T03:45:00Z"}
 MODULE_LABEL = {"index-intraday": "Indian Index Intraday", "intraday-stocks": "Intraday Stocks",
                 "premium-strategies": "NSE daily (swing)", "options": "NIFTY options bought"}
 MARKET_LABEL = {"NIFTY": "NIFTY", "BANKNIFTY": "Bank Nifty", "NSE5": "NSE stocks (5-minute pool)",
@@ -96,7 +98,7 @@ def main() -> None:
             "claims": [{"value": f"{x['value']} ({x['period']})" if x.get("period") else x["value"], "at": _t(vid, x["at"])}
                        for x in c["claims"]],
             "cites": [], "duplicateCheck": "checked against every strategy on the desk (registry/desk_library.txt) and the rest of list J",
-            "paperStart": PAPER_START, "checks": checks, "batch": "J", "missing": s.get("reasons") or []})
+            "paperStart": LATE_START.get(sid, PAPER_START), "checks": checks, "batch": "J", "missing": s.get("reasons") or []})
     chan_of_vid = {vid: key for vid, key, *_ in picks}
     not_coded = []
     for sid, (status, why, dup) in spec["NOT_CODED"].items():

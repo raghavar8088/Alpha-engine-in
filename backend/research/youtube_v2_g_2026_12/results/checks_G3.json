@@ -1,0 +1,237 @@
+{
+ "built": "2026-12-07T16:03:42Z",
+ "pool": 30,
+ "days": 40,
+ "results": {
+  "G53-01": {
+   "signals": 178,
+   "trades": 142,
+   "reasons": {
+    "target": 59,
+    "stop": 49,
+    "exit_signal": 28,
+    "time": 6
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 3.4
+  },
+  "G56-03": {
+   "signals": 1383,
+   "trades": 902,
+   "reasons": {
+    "exit_signal": 497,
+    "time": 400,
+    "stop": 5
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 28.0
+  },
+  "G56-04": {
+   "signals": 102,
+   "trades": 62,
+   "reasons": {
+    "exit_signal": 40,
+    "time": 22
+   },
+   "stocks_with_trades": 2,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 6,
+   "fill_problems": 0,
+   "seconds": 0.6
+  },
+  "G60-01": {
+   "signals": 39,
+   "trades": 10,
+   "reasons": {
+    "time": 7,
+    "stop": 3
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 0.0
+  },
+  "G61-03": {
+   "signals": 2686,
+   "trades": 1131,
+   "reasons": {
+    "target": 386,
+    "stop": 742,
+    "time": 3
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 16.1
+  },
+  "G62-03": {
+   "signals": 129,
+   "trades": 92,
+   "reasons": {
+    "trail_stop": 46,
+    "time": 36,
+    "be_stop": 2,
+    "stop": 8
+   },
+   "stocks_with_trades": 29,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 20.6
+  },
+  "G65-01": {
+   "signals": 40,
+   "trades": 40,
+   "reasons": {
+    "stop": 17,
+    "target": 21,
+    "time": 2
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 0.1
+  },
+  "G71-01": {
+   "signals": 5646,
+   "trades": 77,
+   "reasons": {
+    "time": 59,
+    "target": 5,
+    "stop": 13
+   },
+   "stocks_with_trades": 21,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 6.0
+  },
+  "G71-02": {
+   "signals": 40,
+   "trades": 40,
+   "reasons": {
+    "time": 18,
+    "stop": 18,
+    "be_stop": 4
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "G71-04": {
+   "signals": 385,
+   "trades": 348,
+   "reasons": {
+    "stop": 181,
+    "time": 67,
+    "target": 100
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 7.3
+  },
+  "G71-05": {
+   "signals": 46614,
+   "trades": 677,
+   "reasons": {
+    "target": 218,
+    "stop": 373,
+    "time": 86
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 40.1
+  },
+  "G71-07": {
+   "signals": 3710,
+   "trades": 90,
+   "reasons": {
+    "target": 36,
+    "stop": 47,
+    "time": 7
+   },
+   "stocks_with_trades": 28,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 1.9
+  },
+  "G71-08": {
+   "signals": 15277,
+   "trades": 2048,
+   "reasons": {
+    "trail_stop": 1223,
+    "time": 369,
+    "target": 99,
+    "exit_signal": 338,
+    "stop": 19
+   },
+   "stocks_with_trades": 30,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 32.3
+  },
+  "G71-09": {
+   "signals": 638,
+   "trades": 68,
+   "reasons": {
+    "trail_stop": 44,
+    "exit_signal": 13,
+    "time": 6,
+    "target": 5
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 0.3
+  },
+  "G61-04": {
+   "signals": 1199,
+   "trades": 313,
+   "reasons": {
+    "stop": 174,
+    "be_stop": 64,
+    "target": 74,
+    "time": 1
+   },
+   "stocks_with_trades": 29,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 3.4
+  }
+ },
+ "problems": {}
+}

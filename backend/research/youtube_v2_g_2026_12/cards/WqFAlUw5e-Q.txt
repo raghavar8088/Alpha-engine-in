@@ -1,0 +1,39 @@
+video: WqFAlUw5e-Q
+topic: india_index
+module: index-intraday
+summary: A 5paisa master class with Ashwani Gujral (68 minutes, Hindi auto-captions, partly garbled) on pivot methodology. The daily floor pivots show the trend: in a downtrend each day's pivot is lower, in an uptrend higher, and the sequence ending with an open on the other side of the pivot marks a trend change. In a downtrend wait for the market to rise to the pivot and be rejected, then sell, with the stop always at R1 and the target S2 (S1 on the way; the mirror in an uptrend, its stop and target words garbled in the captions); take reasonable intraday profits. Then the CPR and the open's position against the previous day's range and value. The rejection at the pivot is shown on charts, not defined.
+instruments: NIFTY; NIFTY futures
+timeframes: 5m, 15m
+style: intraday
+= G87-01 | Pivot trend rejection, the buy side: with the daily pivots rising, buy when the market dips to the pivot and turns back up (its stop and target words are garbled); the sell side is G87-08
+R setup E 14:49 | The pivots show the trend (lower and lower in a downtrend; the mirror in an uptrend). | "agar maarkit neeche kee taraph phrend kar rahee hai to aapake pet neeche neeche neeche banate jaaenge"
+R entry E 16:19 | Similarly in an uptrend the market comes down to the pivot and turns back up. | "agar aap tren men hai to maaphik oopar khulegee pravartak aaegee aur vaapas"
+R stop E 15:48 | The uptrend's stop and target are said but garbled in the captions. | "agar ham oopar jaa rahe hain to kyaa hogaa aa to aap plas hogaa aapakaa ashvagandhaa aur taaraget hogaa aapakaa aart dhoen huaa thaa"
+T incomplete | the buy side's stop and target words are garbled in the captions ('aapakaa ashvagandhaa', 'aapakaa aart dhoen'): S1 and R2 would only be the sell side's mirror, which the video does not say in readable words; how many rising pivots make an uptrend is not said; the sell side is coded as G87-08
+= G87-08 | Pivot trend rejection, the sell side (NIFTY, 5 minutes): with the daily pivots falling, a red candle that rises to the pivot and closes back below it sells; stop R1, half at S1, the stop to S2 once S2 is reached
+R setup E 14:49 | In a downtrend the pivots form lower and lower. | "agar maarkit neeche kee taraph phrend kar rahee hai to aapake pet neeche neeche neeche banate jaaenge"
+R entry E 15:11 | Wait for the market to rise to the pivot and turn back. | "aapane vet kyaa karanaa hai ki baazaar parvat tak jaae aur phir vaapas mood karen"
+R entry E 16:56 | The market opened, rose a little, touched the pivot and fell. | "yahaan par maarket khulee ki thoraa saa oopar gaee aur ekjektalee yahaan par per se takaraaee aur neeche"
+R entry E 17:15 | An entry at that rejection, and another when it comes back to retest the pivot. | "entree to yah sakatee thee aur ek entree vaapas jab yah aakar pest ko rikvest karataa hai to vah sakatee thee"
+R entry E 18:28 | Opened above the pivot and broke it: as soon as the support breaks it is a sell signal. | "jaise hee saport tootataa hai vah kyaa indikeshan hai hamaare lie ki sels signal hai"
+R entry E 19:05 | A big red (black) negative bar in the morning rejected the pivot. | "baree laal bhaarateey kaalee baar banee negetiv bahut der is baar aur ulte bhee privent ko rijekt kar diyaa"
+R entry E 19:36 | A pivot test that gets a reaction in the trend's direction is traded that way. | "agar pet test ho rahaa hai aur usase riekshan mil rahee hai in d daayarekshan oph d tren"
+R entry E 25:11 | A black bar rejected the pivot and went straight to the S1 target. | "yah blaik baar ko ko rijekt kiyaa bat ko aur seedhaa yahaan par S1 par aapako taaraget mil gayaa"
+R entry E 25:48 | A negative bar rejected the pivot. | "e negetiv baar se pest ko rijekt kiyaa gayaa"
+R stop E 15:37 | In a downtrend the stop is always R1 ... | "ek stopalos vaalaa jo ki daaunatrend men R1 rahegaa hameshaa"
+R target E 15:44 | ... and the target S2. | "aur ek taaraget kyonki daaun tren men S2 rahegaa"
+R management E 17:48 | Not a hard and fast rule that it goes to S2 ... | "ab isamen yah end phaast rools naheen hai"
+R management E 18:07 | ... once S2 is crossed, S2 becomes the trailing stop. | "treling stop S2 kros ho jaae to S2 aapakaa treling stop ho jaataa hai"
+R exit E 23:41 | Intraday, book reasonable profits. | "to aapako prophit buk karanaa chaahie"
+R market E 23:56 | NIFTY: about 150-200 points a day these days. | "niphtee men aaj kal jis tarah kee chaal aa rahee hai derh sau do sau pvaaint din kaa mood hotaa hai"
+R market A - | Desk version: NIFTY index points on 5-minute candles (the video names no timeframe), short side only; the day's classic floor pivots from the previous session (P = (H + L + C) / 3, R1 = 2P - L, S1 = 2P - H, S2 = P - (H - L)); intraday, out at 15:10; the desk's sizing applies. | ""
+R setup A - | A downtrend: today's pivot below yesterday's, and yesterday's below the day before's. | ""
+R entry A - | From the 09:15 candle to the candle starting before 14:45: a red 5-minute candle whose high is at or above the day's pivot and whose close is below it (and above S2) sells at the next open; at most two trades a day, one at a time, the second only after a stop. | ""
+R stop A - | Stop at R1; half booked at S1 when S1 is below the fill; after the first 5-minute candle whose low reaches S2 the stop moves to S2 (from the next row), with no fixed target; out at 15:10. | ""
+T with_assumptions | the timeframe (5 minutes), two falling pivots as the downtrend and the rejection candle (red, its high at or above the pivot, its close below it) are ours; the second entry on a retest is allowed only after a stop; close to PR-08 (sell the rally to the pivot, NSE stocks) and TC-13 (pin bar at the pivot, forex / crypto / gold), not the same market or entry
+= G87-02 | CPR and the open: an open inside the previous day's range and value versus outside it sets the day's type
+R setup E 26:58 | The first case: an open within the range and value. | "pahalaa opshan hai opan bond renj end vailyoo"
+T concept | the open-type classification is a day-type reading with no entry, stop or target
+V rejection | G87-08 R entry 25:48 | 25:48 | 'a negative bar rejected the pivot' is shown on the chart | a red 5-minute candle whose high is at or above the pivot and whose close is below it
+V falling pivots | G87-08 R setup 14:49 | 14:49 | 'lower and lower' gives no count | today's pivot below yesterday's, below the day before's
+V S2 as a trailing stop | G87-08 R management 18:07 | 18:07 | 'crossed' is not measured; the Q&A (01:04:01, garbled) says a strong day goes beyond S2 | the first candle whose low reaches S2 moves the stop to S2; the rest then runs to that stop or 15:10

@@ -1,0 +1,15 @@
+video: z-BsYm3rLeI
+topic: india_stocks
+module: intraday-stocks
+summary: An ICICI Direct Breeze API coding demo: a backtrader class that buys when RSI (14) of 5-minute candles is below 30 and sells when it is above 70, backtested on ITC from 15 Aug 2023 with Rs 1 lakh; the live Breeze order calls are commented out. The demo has no stop-loss and no position rule (backtrader's buy and sell run on every candle the condition holds), and the presenter offers it as an example of how to code and backtest, not as a trade plan.
+instruments: NSE stocks (ITC)
+timeframes: 5m
+style: intraday
+= G82-02 | Backtrader RSI (14) demo on 5-minute ITC: buy below 30, sell above 70
+R indicator E 03:09 | RSI period 14. | "we are taking the RSI period as 14"
+R entry E 04:30 | RSI below the oversold level (30): buy. | "If the value of, uh, RSI is less than RSI oversold, that is oversold, what is the oversold? That is 30"
+R exit E 04:54 | RSI above the overbought level: sell. | "if the value of RSI is greater than overbought, then we'll go for a sell"
+R timeframe E 09:06 | Five-minute historical candles. | "we have taken the interval as 5 minute"
+R market E 09:38 | The stock is ITC. | "we are passing the stock code as ITC"
+T incomplete | no stop-loss and no position logic: the demo's buy and sell fire on every candle while RSI is beyond 30 / 70 (a coding example, not a trade plan)
+C performance | 14:43 | Rs 197.50 profit on Rs 1 lakh | backtest on ITC from 15 Aug 2023 | "It means we are having a profit of 197.50"

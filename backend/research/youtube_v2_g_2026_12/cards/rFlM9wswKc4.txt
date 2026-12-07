@@ -1,0 +1,18 @@
+video: rFlM9wswKc4
+topic: india_options
+module: prelive-selling
+summary: A Quantiply tutorial (Hindi, 9 minutes) on its re-cost re-entry, shown on the presenter's favourite "11 AM 120 premium" strategy for Bank Nifty: at 11:00 sell a call and a put whose premium is about Rs 120 (the leg setting 'less than 120'), each with a 20% stop-loss and no target or trailing stop; when a leg's stop is hit and the premium later comes back below the entry price, the leg is sold again - on a one-minute candle closing below the entry price rather than on the first touch - with one re-entry; the strategy ends at 14:25 (intraday). Presented as an illustration, not a recommendation.
+instruments: Bank Nifty options
+timeframes: 1m
+style: intraday
+= G97-01 | 11 AM Bank Nifty short strangle at about Rs 120 premium per leg, 20% leg stops, one re-entry when a stopped leg's premium closes back below its entry price on one minute, out at 14:25
+R entry E 00:23 | His favourite: the 120-premium strategy starting at 11:00 AM. | "meree phevaret stretajee det ise dee 120 seepeeaar stretajee vid staartars et 11:00 a.m"
+R entry E 00:31 | A call and a put sold (shorted). | "₹100 kaa hamane kal short kiyaa hai aur ₹100 kaa hamane pat shot kiyaa"
+R setup E 04:01 | The leg's premium: less than 120. | "so ham idhar silekt karenge lee den 120"
+R stop E 04:12 | A 20% stop-loss ... | "phir hamaaraa stop los parasentej thaa 20%"
+R target E 04:12 | ... and no target. | "isamen ham taaraget naheen daal rahe hain"
+R management E 02:06 | Re-entry on a one-minute candle closing below the entry price. | "minat kloj kaa matalab hai kee ve vaant 1 minat kaindal too kloj bilo hantar praais"
+R management E 04:57 | One re-entry. | "hamane daalaa hai ree kost oph van"
+R exit E 05:15 | The end time 14:25. | "to hamane idhar 1425 kar diyaa"
+T blocked | OPTIONS (option-chain book: a later phase): a Bank Nifty short strangle selected by premium, with premium-based stops and re-entries
+C performance | 08:11 | a good profitable strategy | his description, not a recommendation | "isake andar aap naee-naee straitejis devalap kar sakate ho ye ek achchhee prophitebal stretajee dis is not en rikamendeshan"

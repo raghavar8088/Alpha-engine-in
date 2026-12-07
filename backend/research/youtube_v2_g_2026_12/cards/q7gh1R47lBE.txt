@@ -1,0 +1,17 @@
+video: q7gh1R47lBE
+topic: india_index
+module: index-intraday
+summary: A FYERS webinar with Gomathi Shankar (CPR by KGS) on the CPR indicator: floor pivots and the central pivot range, the narrow / wide / ascending / descending CPR types (a narrow CPR expects a trending day; no trade on a wide-CPR day or while candles stay inside the CPR), and the FYERS settings. He pairs S1 with the previous day's low (and R1 with the previous day's high) as one zone; his one trade example is NIFTY on 24 Jan 2022: once S1 and the previous day's low break, short (as a call seller) with the stop above the zone and the target at S2, trailing to S3 / S4. He says the webinar does not cover entries, exits and stops in detail. The zone-break trade is his own method already on the desk (KG-01).
+instruments: NIFTY; NIFTY options; Bank Nifty futures
+timeframes: 5m
+style: intraday
+= G77-01 | S1 + previous-day-low (R1 + previous-day-high) zone break, stop beyond the zone, target S2 (R2), trail to S3 / S4
+R setup E 52:28 | S1 and the previous day's low (R1 and the previous day's high) are taken together as one zone. | "we should consider both the levels as a zone"
+R entry E 01:03:51 | As soon as S1 and the previous day's low break, short with the stop above S1 and the previous day's low. | "as soon as s1 previous day low is broken i can go for a shot with stop loss above s1 and previous day low"
+R target E 01:03:54 | Target S2, or trail to S3 and S4. | "i can easily book my target at s2 or i can trail my profit still s3 and s4"
+R market E 01:03:38 | In the example the short is taken as a call option seller. | "i can go for a shot in call option if i am a option seller"
+R no_trade E 38:34 | No trade on a wide-CPR day. | "the first condition is no trade in white cpr day"
+R entry E 15:47 | Pivot example: entry when R2 breaks, stop below R2, target R3. | "i am taking an entry when r2 is broken my stop loss is below r2 and my target is r3"
+R setup E 01:11:23 | The webinar does not cover entry, exit and stop-loss in detail. | "here we are not discussed anything about anything much about entry exit and stop loss"
+T duplicate | the zone break with the stop beyond the zone and the S2 / R2 target is the presenter's own method already on the desk (KG-01, from his channel); here it is shown on NIFTY and its options
+D KG-01 | the same S1 + previous-day-low / R1 + previous-day-high zone break by the same presenter, stop beyond the zone, target S2 / R2

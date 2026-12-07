@@ -1,0 +1,60 @@
+video: ZMt6WRRgS9Y
+topic: india_stocks
+module: intraday-stocks
+summary: King Research Academy (Harry Sir): the "ULTA-PULTA" intraday strategy, part 1 (6 Dec 2019, Hindi, 30 min). The video has no captions; read from the Whisper transcript of 6 Dec (large-v3-turbo, 4438 words), clear in the rule passages (one loop at 13:38; promotion and advice fill 02:31-08:05, 20:20-22:44 and 28:39-30:10). After the close, take the stocks that moved 5% or more up or down (NSE's top gainers and losers: NIFTY 50, the Next 50 or 100-200 favourites, 08:45-09:08, 23:14-23:58); the next day the stock must open beyond that day's high (after an up day) or low (after a down day), by any amount (09:50, 11:05, 16:46); as it comes back, sell at the previous day's high (buy at its low) - a fade of the gap (10:05-10:16, 12:08-12:16); stop the same day's high (low) (10:18); target at least the 5% day's midpoint, (high + low) / 2 (10:26, 12:22), or, as he trades it, no target and out at 3:15 (11:21-11:35); his November 2019 sheet also uses 1:2.5 (26:14). Examples (Dec 2019): Tata Motors sold at the previous high 170.30, stop 172; Tata Motors DVR sold at 70.70; Yes Bank bought at 59. Coded as two accounts with the same entry and stop: the midpoint target (J79-05) and no target to 15:15 (J79-06); the 1:2.5 of his results sheet is not a stated rule (J79-07 incomplete).
+instruments: NSE stocks (NSE's top gainers and losers; Tata Motors, Tata Motors DVR, Yes Bank in the examples)
+timeframes: 1d, 5m
+style: intraday
+= J79-05 | ULTA-PULTA: after a 5% day, a next-day open beyond its high (low) sold back at that high (bought back at the low), stop the session's high (low), target the 5% day's midpoint, out at 15:15
+R market E 23:29 | The list: NSE India's top gainers and top losers. | "Top Gainer aur Top Loser"
+R market E 23:44 | Of NIFTY 50, or further the Next 50 and any favourite 100-200 stocks. | "aur jaanaa chaahoge to next 50 ke aur bhee bahut saare stock jo bhee aapake phevaret lagaa leze 100-200 share"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock (his NIFTY 50, Next 50 or 100-200 favourites). | ""
+R setup E 08:45 | After the close, find the stocks that moved 5% or more. | "close hone ke baad mujhe dhoobanaa hai minimum 5% se upar kee stocks ko"
+R setup E 08:53 | Up or down: a green or a red candle. | "yaa phir positive yaa negative red candle, green candle, whatever"
+R setup A - | The 5% move is the day's close 5% or more above (below) the close before it (the top gainers / losers measure). | ""
+R setup E 09:50 | The next day it must open gap-up above the 5% day's high (the high, not the close: 09:35). | "aur gap up open hoke khulane ke baad high ke gap up ke oopar khulanaa chaahie"
+R setup E 11:06 | Green: open above its high; red: open below its low. | "high ke upar khulanaa chaahie red hai to low ke neeche khulanaa chaahie"
+R setup E 16:46 | Any gap counts (Tata Motors opened hardly 10-15 paise above). | "hardly 10-15 paise se gaip khulaa, condition phulphil"
+R entry E 10:09 | As the stock comes down, the entry is at the previous day's high (a sell: "thoko", 17:16). | "previous day candle ke high ke paas hamaaree entry hogee"
+R entry E 12:16 | The mirror: after a red 5% day and a gap down below its low, buy at the previous day's low as it comes up (12:08). | "previous day candle jo red thaa, usake low ke paas hamaaree entry ho jaaegee"
+R entry E 28:32 | The trade comes, or not, within the first 5-10 minutes of the morning (also 12:55). | "morning men hardly 5-10 minat ke andar aapako pataa chal jaaegaa"
+R entry A - | From the session's first 5-minute candle: after each candle a sell-stop at the 5% day's high (a buy-stop at its low) is placed for the next candle, its stop the session's high (low) so far, until a candle reaches the level or 09:30 (fills on the 09:20 and 09:25 candles only); a 09:15 candle that closes beyond the level gives no trade that day (the entry at the level was missed); one trade per stock a day. | ""
+R stop E 10:18 | The stop: the same day's high (its low for a buy). | "immediate stop loss kyaa lagaaenge same day kaa jo high hai vo hamaaraa stop loss lag jaaegaa"
+R target E 10:26 | Target: the 5% day's (high + low) / 2, its 50% - the minimum target. | "jo green candle hai usakaa high aur low divide by 2 yaani ki 50% jo candle aa jaaegaa vo hamaaraa minimum target rahataa hai"
+R exit A - | Out at 15:15 when neither the stop nor the target is hit (his "leave it till 3:15", 11:32). | ""
+T with_assumptions | the 5% move is coded close to close (the gainers / losers lists); "the same day's high" as the session's high before the fill; the order window is his "within 5-10 minutes of the morning" (28:32, 12:55): fills on the 09:20 and 09:25 candles only; a 09:15 candle that closes through the level gives no trade (his entry at the level came before the desk can act); the 15:15 exit for a target not reached is his open-target time; the stock list is the desk's pool; the words after "put up the first candle's 5-minute chart" (17:10-17:16) are cut, so any condition there is unknown
+V 5% move | R4 | 08:51 | the day's range or its change | the close 5% or more beyond the close before
+V same day's high | R14 | 10:19 | the high of which moment | the session's high through the candle before the fill (the order is re-placed after each candle); a fill candle that makes a new session high is booked as stopped on its own row (5-minute rows cannot order its high and the touch)
+V entry window | R13 | 28:32 | 'in the morning, within hardly 5-10 minutes you will know' | fills on the 09:20 and 09:25 candles (orders until 09:30)
+= J79-06 | ULTA-PULTA held open: the same 5%-day gap fade at the previous day's high (low), stop the session's high (low), no target, out at 15:15
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock (his NIFTY 50, Next 50 or 100-200 favourites). | ""
+R setup E 08:45 | After the close, find the stocks that moved 5% or more (up or down; close to close, as J79-05). | "close hone ke baad mujhe dhoobanaa hai minimum 5% se upar kee stocks ko"
+R setup E 09:50 | The next day it must open above the 5% day's high (below the low after a red day, 11:07). | "aur gap up open hoke khulane ke baad high ke gap up ke oopar khulanaa chaahie"
+R entry E 11:12 | Opened above the green candle's high the next day: the entry is at that high (the mirror buys at the low, 12:16). | "high ke upar khulaa hai, green candle ke paath upar khulaa hai next day, entry aapakaa high pe milegaa"
+R entry E 28:32 | The trade comes, or not, within the first 5-10 minutes of the morning (also 12:55). | "morning men hardly 5-10 minat ke andar aapako pataa chal jaaegaa"
+R entry A - | The same orders as J79-05: a sell-stop at the 5% day's high (buy-stop at its low) re-placed after each 5-minute candle with the session's high (low) so far as the stop, until the level is reached or 09:30 (fills on the 09:20 and 09:25 candles only); a 09:15 candle that closes beyond the level gives no trade that day; one trade per stock a day. | ""
+R stop E 10:18 | The stop: the same day's high (its low for a buy). | "immediate stop loss kyaa lagaaenge same day kaa jo high hai vo hamaaraa stop loss lag jaaegaa"
+R target E 11:21 | Otherwise, as he trades it himself: no target ("target open"). | "otherwise jo main trade kar rahaa hoon, main target open"
+R exit E 11:32 | Leave it until 3:15. | "taaraget liyaa aur chhor do usako 3-15 tak"
+R exit A - | Out at 15:15 (his results sheet closes at 3 PM, 26:48). | ""
+T with_assumptions | the same assumptions as J79-05 (the 5% move close to close, the session's high before the fill as the stop, fills on the 09:20 and 09:25 candles only and no trade after a 09:15 candle closing through the level, the desk's pool); a fill candle that makes a new session high is booked as stopped on its own row (5-minute rows cannot order its high and the touch); 3:15 is taken from the rules (11:32) over the 3 PM of his results sheet (26:48)
+V 3:15 | R9 | 11:35 | "3 baze 3-15 tak" here and "3 baje" in the results (26:48) | 15:15
+U J79-06, 26:43: the open-target result says "baraa stop loss lagaayaa" (a big stop loss); no size is given and it is unclear whether this variant widens the stop; not coded (stop = the session's high, 10:18)
+= J79-07 | ULTA-PULTA at 1:2.5: the same 5%-day gap fade at the previous day's high (low), stop the session's high (low), target 2.5R, out at 15:15
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), every stock (his NIFTY 50, Next 50 or 100-200 favourites). | ""
+R setup E 08:45 | After the close, find the stocks that moved 5% or more (up or down; close to close, as J79-05). | "close hone ke baad mujhe dhoobanaa hai minimum 5% se upar kee stocks ko"
+R setup E 09:50 | The next day it must open above the 5% day's high (below the low after a red day, 11:07). | "aur gap up open hoke khulane ke baad high ke gap up ke oopar khulanaa chaahie"
+R entry E 10:09 | As the stock comes down, the entry is at the previous day's high (the mirror buys at the low, 12:16). | "previous day candle ke high ke paas hamaaree entry hogee"
+R entry A - | The same orders as J79-05: a sell-stop at the 5% day's high (buy-stop at its low) re-placed after each 5-minute candle with the session's high (low) so far as the stop, until the level is reached or 09:30 (fills on the 09:20 and 09:25 candles only); a 09:15 candle that closes beyond the level gives no trade that day; one trade per stock a day. | ""
+R stop E 10:18 | The stop: the same day's high (its low for a buy). | "immediate stop loss kyaa lagaaenge same day kaa jo high hai vo hamaaraa stop loss lag jaaegaa"
+R target E 26:14 | Target 1:2.5 risk to reward (one of the exits of his November 2019 results). | "1 is to 2.5 kar rahe reward ratio letaa hoon"
+R exit A - | Out at 15:15 when neither the stop nor the target is hit (his open-target time, 11:32). | ""
+T incomplete | the 2.5R exit is read off his November 2019 results sheet (26:14), not stated as a rule; the method itself is coded as J79-05 / J79-06 (the lead's decision, 6 Dec)
+C performance | 26:02 | 29% in a month (the variant's words are cut) | 1-29 Nov 2019, claimed, not verified | "29% return intraday in a month"
+C performance | 26:21 | 61% with 1:2.5 | 1-29 Nov 2019, claimed, not verified | "61% kaa result hai isake andar"
+C performance | 26:31 | 90% with the midpoint target | 1-29 Nov 2019, claimed, not verified | "to 90% kaa return aataa hai guys"
+C performance | 26:51 | 105.48% with the target open, closed at 3 PM | 1-29 Nov 2019, claimed, not verified | "I am getting 105.48%"
+C risk | 27:46 | no loss above 1% | 1-29 Nov 2019, claimed, not verified | "1% se zaadaa loss kisee men naheen hai"
+U 16:46-17:16: after "isee first candle kaa aapako 5 minit kaa chaart lagaa lenaa hai, 5 minit kaa chaart lagaane ke b..." the words up to "thoko matalab sell kar do" are cut by the transcript: any first-candle condition there is unknown and not coded
+U 25:30-26:02: the condition of the 29% result is cut ("... letaa hoon to I am getting 29% return"): not coded
+U 13:38-14:08: a repetition loop ("log par log par ...") in a promotional passage

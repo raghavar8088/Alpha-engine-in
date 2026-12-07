@@ -1,0 +1,7 @@
+video: 4KBfuVY8pok
+topic: india_index
+module: index-intraday
+summary: Samco's show with Vivek Gadodia (31 minutes) building and backtesting a Bank Nifty strategy in TradingView's Pine Script: an RSI with entry and exit levels on hourly candles (entries and exits only once the hourly candle closes), a long-term RSI as the trend filter, long only, with the backtest's profit factor and drawdown. The Hindi caption track is garbled throughout ('subscribe' and unrelated words replace much of the speech): the RSI periods and levels (fragments such as 5, 60, 40 and 100 survive) and the exact entry and exit conditions cannot be read. Unreadable; Whisper could rescue it.
+instruments: Bank Nifty
+timeframes: 60m
+style: intraday

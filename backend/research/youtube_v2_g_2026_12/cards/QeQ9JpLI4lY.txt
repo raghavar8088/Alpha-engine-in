@@ -1,0 +1,25 @@
+video: QeQ9JpLI4lY
+topic: india_swing
+module: premium-strategies
+summary: Vijay Thakkar's 'runaway gap' (December 2024): on the weekly (or, rarer, monthly) chart, a stock that has made a multi-year breakout and then opens the week with a big gap above the last week's close shows strong demand; the gap is confirmed only when the week closes with it still open (back to the previous close it is invalid), the stop is the low of the candle before the gap and the target is the multi-year breakout's range added above the breakout. Examples: Shakti Pumps (a 2018 high broken in 2023, then gaps), Kaynes and a live gap of about 6% on a stock breaking a 2008 resistance. Coded on daily bars grouped into weeks with the breakout's age, the gap's size and the range's base as A-rules; the signals are rare, as he says. Blocked on 7 Dec (G44-02): the multi-year breakout needs at least 160 weeks of weekly closes and the paper desk keeps ~1.5 years of daily bars (the code kept in sg_w2.INACTIVE).
+instruments: NSE stocks
+timeframes: 1w, 1M
+style: swing
+= G44-02 | Weekly runaway gap: within a year of a multi-year breakout, a week opening 3% above the last close and never filling it; stop the previous week's low, target the breakout's range
+R timeframe E 03:05 | The method is applied on the weekly and monthly charts. | "ye jo methad hai vo veekalee besis pe aur manthalee besis p aplaaee karanee hai"
+R setup E 03:57 | The weekly gap is the difference between Friday's close and Monday's open. | "phraaide se lekar mande ke beech men usamen hee ek gaip ho jaataa hai"
+R setup E 04:43 | The stock makes a multi-year breakout and even after it a big gap comes. | "ek to yah stok maltee eeyar brekaaaut kar rahaa hai aur maltee eeyar brekaaaut karane ke baad bhee usamen ek baraa gaip aa rahaa hai"
+R stop E 05:18 | The candle before the gap-up: its low is the stop. | "jo gaip ap ke pahale vaalaa jo kaindal hai usako ej a lo stop los rakh sakate ho"
+R target E 05:40 | The multi-year breakout's range is the target. | "jo maltee eeyar brekaaaut kaa renj thaa vahee hamaaraa taaraget ho sakataa hai"
+R target E 11:06 | Calculate the range and add it after the breakout. | "aap logon ko seedhaa isakaa renj kailakuleshan karanaa hai aur brekaaaut ke baad lagaa denaa hai"
+R entry E 10:53 | A weekly gap is confirmed only after the week ends. | "veekalee besis kaa gaip veek khatm hone ke baad hee kanpharm hogaa"
+R no_trade E 10:08 | If price comes back down to the previous close (340 or 330 against a 339 close) the gap is invalid. | "praais vaapas se neeche aake 340 yaa 330 ho gayaa to phir to yah gaip inavailid ho jaaegaa"
+R stop E 11:29 | Below the low of the candle before the gap-up the setup has failed. | "jo isake gaip ap ke pahale vaalaa kaindal thaa to aap samajh lenaa yah setaap phel ho jaaegaa"
+R market A - | Desk version: the NSE daily stock pool (NSED) grouped into Monday-Friday weeks; long only, held overnight. | ""
+R setup A - | Multi-year breakout: a weekly close above the highest weekly close of the previous 260 weeks (at least 156 in the data) when that close is at least 104 weeks old; the range is that close minus the lowest weekly low since it, the target that close plus the range. | ""
+R entry A - | Within 52 weeks of the breakout and while every weekly close stays above the old close: a week that opens at least 3% above the previous week's close and whose low stays above that close is bought at the next session's open after its Friday (after the next week's first session when Friday is a holiday). | ""
+R stop A - | Stop at the low of the week before the gap; target the range projection; skipped when the fill is already beyond the target; no time exit. | ""
+T blocked | look-back beyond the desk's NSE daily history: the multi-year breakout needs at least 160 weeks (~3 years) of weekly closes and the desk holds ~1.5 years (~383 sessions a stock from 23 May 2025; lead, 7 Dec; the code is kept in sg_w2.INACTIVE); as coded: the breakout's age (two to five years), the gap's size (3%), 'stays open' (the week's low above the last close), the year's window and the range's base are not given as numbers
+V big gap | setup | 04:43 | 'baraa gaip' with no number (his live example is about 6%) | at least 3% above the last weekly close
+V multi-year breakout | setup | 04:43 | the old high's age varies (2008 to 2018 in his examples) | the highest weekly close of up to 5 years, at least 2 years old
+C performance | 08:10 | runaway gaps are very rare but strong | his observation, not verified | "yah ran ave gaip bahut reyar hote hain"

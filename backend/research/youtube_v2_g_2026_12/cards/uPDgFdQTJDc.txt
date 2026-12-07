@@ -1,0 +1,14 @@
+video: uPDgFdQTJDc
+topic: india_options
+module: options
+summary: Learn With Mishan's Nifty Options Masterclass #8 (Hindi, 2026) builds a reversal zone from three tools: psychological levels (round figures), the distance the RSI (40 / 60 bands for this setup) travels in a move (about 20 points from 67 to 46, after which a reversal is due) and a Fibonacci or retracement level; where they meet he enters, with a 10-15 point stop on NIFTY, a setup that works about once a day. The zone is a judgement of confluence, so nothing is coded; an option-buying method.
+instruments: NIFTY; NIFTY options
+timeframes: intraday
+style: intraday
+= G75-04 | Reversal zone: a psychological level, the RSI's 20-point travel and a Fibonacci / retracement level meeting, a 10-15 point stop
+R setup E 01:24 | Psychological levels such as the round figures. | "sabase pahalaa saaikolojikal levals jaise ki 20 too 800"
+R indicator E 01:43 | RSI bands 40 and 60 for this setup. | "jo ki ham rakhate hain 40 too 60 ke beech men"
+R setup E 03:38 | A move's momentum is about 20 RSI points. | "ek jo momentam shuroo hotaa hai vah momentam 20 points kaa hotaa hai"
+R setup E 03:45 | After 20 points a reversal comes. | "ek baar is momentam ne 20 points hit kie usake baad vahaan pe rivarsal aataa hai"
+R no_trade E 11:31 | The setup works once a day. | "yah stretajee din men ek baar hee kaam karatee hai"
+T incomplete | an option-buying method (NIFTY premiums; the option-chain book is a later phase): the zone is a confluence judged by eye (psychological level, RSI travel, Fibonacci); the entry is at the zone or on a cross and retest; no target rule

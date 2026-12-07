@@ -1,0 +1,35 @@
+video: 8VTfxNXJ8bk
+topic: india_stocks
+module: intraday-stocks
+summary: Upsurge Club (Jyoti Budhia, Hindi, 2023) shows how she trades intraday: she watches the first 15 minutes; on a day the market opens rising she buys only (no shorts in cash), picking from the day's top 10 gainers a stock whose daily open and low are the same (within about half a percent); on the 15-minute chart she places a stop-buy order above the first candle's high, with the stop near that candle's low (about 0.5%), and then trails the stop under each new 15-minute swing low with no fixed target (once the trade has gone past 1:2, that level is her stop), closing by 3:15-3:20 at the latest. Daily loss and profit limits (lose at most half of the day's target; keep half of a reached target) are book rules. Coded on the stock pool with NIFTY's 09:30 level as the rising-market test.
+instruments: NSE stocks (cash and F&O)
+timeframes: 15m, 1d
+style: intraday
+= G62-03 | On a rising morning, a top-10 gainer whose open is its low: stop-buy over the first 15-minute candle's high, stop its low, locked at 2R after a 2:1 move, trailed under 15-minute swing lows, out by 15:20 (long)
+R session E 01:31 | The first 15 minutes are only watched. | "pahale 15 minat to main sirph objarv karatee hoon ki maarket kaisaa bihev kar rahaa hai"
+R filter E 01:31 | When the market opens rising she buys stocks whose open is their low. | "agar maarket tejee kee daayarekshan men khulaa hai to main baay vaale stoks ko jyaadaa prephar karatee hoon jo opan aur lo rahate hain"
+R no_trade E 01:49 | No shorts in cash, so a falling day is avoided. | "bat short ham kaish men naheen kar sakate isalie main vo de avoid karanaa jyaadaa pasand karoongee"
+R filter E 12:06 | From the day's top 10 gainers. | "main din ke jo top 10 ganars hain unako chooj karatee hoon"
+R filter E 13:09 | On the daily chart the open and low must be the same. | "delee chaart isamen opan aur lo mujhe sem chaahie"
+R filter E 13:38 | About half a percent between open and low is accepted. | "main yahaan pe opan aur lo ke beech men raphal 1/2 par kaa phark pakar loongee"
+R entry E 14:23 | On 15 minutes, buy when a later candle breaks this candle's high. | "main isake baad vaalee jo kaindal hai jab is kaindal kaa haaee tor"
+R entry E 21:26 | The buy is a stop-buy order placed in advance. | "hamane 1712 kaa baay ordar stop los baay ordar lagaakar rakh diyaa"
+R stop E 15:03 | The stop is at the candle's low (1377 under a 1383 buy, about half a percent). | "to isane lo kyaa banaayaa 1377"
+R sizing E 14:57 | The loss per trade is capped in rupees (500-700 on Rs 1 lakh). | "isase jyaadaa mat leejiegaa los matalab 500 se 700 kaa los ho bas vahaan tak nikal jaaiegaa"
+R exit E 22:25 | Each new swing low becomes the trailing stop. | "isane yahaan pe ek vee shep banaa liyaa sving lo banaayaa ye meraa treling stop los rahegaa"
+R target E 22:40 | No fixed target: she trails by the swing lows. | "taaraget mere paas abhee phiks naheen hai main sirph jo sving lo hai usee ke hisaab se trel karate chal rahee hoon"
+R exit E 23:22 | The position is closed by 3:20 or 3:15. | "bat nechural 3 20 yaa savaa pojeeshan to kloj karanee hee karanee hai"
+R management E 18:27 | After a 2:1 move to 1410, that level becomes her stop. | "ab 1410 ho gayaa aur usake oopar sheyar chalaa gayaa to vah meraa stop los rahegaa"
+R management E 18:42 | It may sit a little lower (1400 or 1399), but her money must not go below it. | "lekin usase neeche meraa paisaa naheen jaanaa chaahie"
+R sizing E 18:01 | Her 1:2 counts her rupee risk: Rs 10-12 a share on 50 shares in the example. | "mainne risk liyaa hai 10 se 12"
+R management E 11:42 | Book rule: for a 2% day target, at most 1% day stop. | "din kaa agar 2 par aap prophit lenaa chaahate hain to din kaa 1 par se jyaadaa stop los mat leejie"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), long only; the desk's sizing replaces her rupee cap; the day's loss and profit limits are not coded. | ""
+R filter A - | At 09:30: NIFTY's price above its previous close (the market opened rising), the stock among the pool's 10 largest gainers by change from the previous close at 09:30, and the day's low up to 09:30 within 0.5% of the open. | ""
+R entry A - | A stop-buy 0.05% above the 09:15-09:30 candle's high, valid until 14:45; one trade a day. | ""
+R stop A - | At the 09:15-09:30 candle's low. | ""
+R exit A - | The stop rises to each confirmed 15-minute swing low (a pivot low with two candles on each side) when that is higher; otherwise out at 15:20. | ""
+R management A - | Once the trade's high has reached 2R (R = the entry minus the first candle's low, the coded stop), the stop moves up to the entry + 2R from the next row (her 2:1 lock); the swing-low trail can only raise it further. | ""
+T with_assumptions | the rising-market test (NIFTY above its previous close at 09:30), the ranking within the desk's pool at 09:30, the stop-buy's validity to 14:45, its buffer and the swing-low definition are not in the video; her 2:1 lock (R14) is coded on the coded stop's R (the first candle's low), not on her rupee risk (V 2:1 lock)
+V stop | R9 | 15:03 | she reads the stop as the candle's low and as about half a percent; in her example they coincide | the first 15-minute candle's low
+V square-off | R13 | 23:22 | she says 3:20 or quarter past | 15:20
+V 2:1 lock | R14 | 18:01 | her 1:2 counts her rupee risk (Rs 10-12 a share, R16), so her lock is 1410, 27 over the 1383 buy (about her 2% day target); 2R of the candle-low stop (1377) would be about 1396; she also accepts the stop a little under the level (1400, 1399) | once the trade's high reaches 2R of the coded stop, the stop moves to the entry + 2R; the trail can only raise it

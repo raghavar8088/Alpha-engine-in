@@ -1,0 +1,17 @@
+video: 8YWLz7Pk3es
+topic: india_options
+module: prelive-selling
+summary: The Option School (Pradeep Singla, English, 2026) presents a "set and forget" intraday trade for working professionals: a NIFTY call ratio back-spread on the monthly expiry (the next month's after the first 15 days), placed by 9:30 and squared off automatically by 3:20 with an MIS order, no adjustments: two at-the-money calls sold (shifted 100 points down, into the money, so that the payoff stays above zero) and three out-of-the-money calls bought, for a net credit (about Rs 64,000 margin); profits may be booked earlier when good. The bought calls' strike is shown only on the payoff diagram. An option method on NIFTY option premiums: kept for the option-chain book (a later phase).
+instruments: NIFTY options (monthly)
+timeframes: intraday
+style: intraday
+= G54-01 | Intraday NIFTY call ratio back-spread: two calls sold 100 points below the money, three out-of-the-money calls bought for a net credit by 9:30, out at 3:20
+R session E 01:24 | Strictly intraday: placed by 9:30 a.m. and squared off automatically by 3:20. | "trade is initiated by 9:30 a.m. in the morning and it will get automatically squared off by 3:20"
+R market E 01:24 | Monthly expiries only; after the first 15 days the trade moves to the second month. | "after 15 days, we have shifted the trade to second month"
+R entry E 02:04 | Sell two at-the-money calls and buy three out-of-the-money calls. | "the setup consists of selling two at-the-money calls and buying"
+R entry E 02:47 | The sold premium must exceed the bought premium: a net credit. | "sold premium is more than purchased premium. So, ultimately the trade is in a net credit only"
+R entry E 05:36 | The sold calls are shifted 100 points down (more premium) so that the payoff stays above zero. | "we shifted the sold call by 100 points down, means we are taking more premium in the sold call"
+R management E 00:43 | No adjustments at all. | "So let us not talk about any adjustments"
+R exit E 01:24 | A good profit during the day may be booked earlier. | "if you see a good profit during the day and you get an opportunity to see the trade, it can be squared off earlier also"
+T blocked | OPTIONS (option-chain book: a later phase): NIFTY monthly call premiums, two sold 100 points below the money and three out-of-the-money bought for a net credit by 9:30, out at 3:20, no stop (the structure's loss is limited); the bought calls' strike is shown only on the payoff diagram (an A-rule would need the nearest out-of-the-money strike that keeps the credit)
+C performance | 06:58 | Feb 2025 about 1.6%, Oct 2025 13.9%, Nov 2025 11.7% a month on capital | his backtest of three months | "for downward trending month, which was Feb 2025 in this backtest, trade gave a total monthly profit of around 1.61%"

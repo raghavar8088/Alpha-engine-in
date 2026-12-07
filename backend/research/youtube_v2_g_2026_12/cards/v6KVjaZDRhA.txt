@@ -1,0 +1,20 @@
+video: v6KVjaZDRhA
+topic: india_options
+module: options
+summary: Manish's earlier moving-average setup (Jan 2023) for NIFTY and Bank Nifty on 5 minutes with exponential 20, 50, 100 and 200 averages: an average reached with a big candle ('with strength') rejects price sharply, while one tested again and again by four or five small candles ('without strength') breaks easily, and a break runs to the next average (20 to 50, 50 to 100, 100 to 200). The trade is an at-the-money option bought on the break of the 20 EMA: first target the 50 EMA (book most there), stop at the 20 EMA; above the 50 the 50 becomes the stop and the trail continues to the 100, where the first red candle or a gravestone doji is the exit. An option-buying method (G33-03 blocked: OPTIONS); how small the testing candles must be is a judgement.
+instruments: NIFTY options; BANKNIFTY options
+timeframes: 5m, 1d
+style: intraday
+= G33-03 | 20 EMA broken 'without strength' after small candles test it: an at-the-money option bought, target the 50 EMA, stop the 20 EMA, trail to the 100 EMA
+R indicator E 02:34 | The 20 average is set to exponential. | "pahale ham lagaaenge 20 isako eksapo shiyal kar denge"
+R indicator E 03:19 | He uses the 20, 50, 100 and 200 averages. | "20 50 100 end 200 main yah lagaataa hoon"
+R setup E 06:05 | A big candle that just touches the 20 EMA gets rejected there (selling pressure). | "yah jast 20 e ko tach kar rahaa hai end vaheen par phir seling preshar trigar ho gaee"
+R setup E 06:49 | An average broken without strength (small candles) breaks easily. | "jab binaa strenth ke aap tor paate ho to usako aap ijalee brek karate ho"
+R setup E 07:32 | Four or five small candles testing it show it will break. | "chaar paanch chhote chhote kaindal bane"
+R target E 08:57 | After the 20 comes the 50, after the 50 the 100, after the 100 the 200. | "20 ke baad 50 aataa hai ijalee 50 ke baad 100 ijalee aataa hai 100 ke baad 200 ijalee aataa hai"
+R timeframe E 08:57 | A very good setup for intraday trading on the 5-minute timeframe. | "ph minat taaim phrem p intraade treding koee kar rahaa hai to usake lie ye bahut achchhaa setaap hai"
+R entry E 10:18 | The trade is the at-the-money call (17550 with NIFTY at 17538) bought on the break. | "et d manee opshan isake lie kyaa hogaa kol saaid men 17550 hogaa"
+R stop E 11:00 | First target the 50; if it reverses, the stop is the 20. | "pharst taaraget kyaa rakhanaa hai ki yah 50 tak jaa sakataa hai rivars agar kar rahaa hai to 20 p stop los le lenaa hai"
+R management E 11:00 | Above the 50, the 50 EMA becomes the stop and the stop keeps trailing. | "50 oopar chalaa gayaa to phir 50 ee ko stop los banaa lo"
+R exit E 11:00 | At the 100's rejection, exit on the first red candle (or a gravestone doji). | "100 se rijekshan le rahaa hai to us rijekshan ke paas jaise hee pharst red kaindal bane"
+T blocked | OPTIONS (option-chain book: a later phase): the trade is an at-the-money option bought on the index's 20 EMA break, with the 50 / 100 EMA targets and the 20 / 50 EMA stops read on the index chart; 'without strength' (how many and how small the testing candles are) is a judgement to define in that phase

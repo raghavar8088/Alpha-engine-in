@@ -1,0 +1,13 @@
+video: kfd4fJAfGmw
+topic: india_index
+module: index-intraday
+summary: Kunal Saraogi's 'TrapDoor' (August 2021) is a way out of a trapped position: after a breakout buy (Bank Nifty on 30 minutes is the example) that turns down through the planned stop, take the stop at once, mark the high made after the breakout as the trapdoor level and buy again only if price later goes back above it; also write down the total cash and derivatives exposure every day. The original entry and stop are read on the chart and the re-entry has no stop or target: G45-03 incomplete.
+instruments: BANKNIFTY
+timeframes: 30m
+style: intraday
+= G45-03 | TrapDoor: after a failed breakout buy is stopped out, re-buy above the high made after the breakout
+R timeframe E 05:21 | The example is Bank Nifty's 30-minute chart. | "baink niphtee kaa 30-minute chaat aap dekh rahe hain"
+R stop E 04:22 | When the trade goes against you, take the stop properly and get out at once. | "ab aapako kaayade se stopalos lagaakar ke turant baahar rakhanaa chaahie"
+R setup E 06:44 | Draw a line at the high made after the breakout: the trapdoor level. | "brekaap ke baad jo haaee darj huaa hai us par ek rekhaa chupachaap chaart par daal denge"
+R entry E 07:18 | If price goes above the trapdoor level, buy again. | "traipdor ke leval ke oopar jaane par aap dobaaraa khareed kar lenge"
+T incomplete | the first trade's breakout and stop are picked on the chart; the re-entry above the trapdoor level has no stop-loss or target

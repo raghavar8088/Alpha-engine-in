@@ -1,0 +1,14 @@
+video: p777ChfWzR4
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Burner reviews ten of his crypto futures trades (Ethereum and others, July 2025) to show the power of one setup, his 9/20 EMA strategy: trade with the trend (buys only above the 9 and 20 EMA, sells below), enter on a breakout of a channel, range or trend line when price is supported on the 9/20 EMA after it, stop at the swing low or on a close below the 20 EMA, targets where the chart logically allows; he adds liquidity grabs, order blocks and support zones by eye, and the trades taken against the 9/20 EMA lost. The setup is SB-01 / SB-02 on the desk; the extras are judgement: G34-03 duplicate.
+instruments: crypto futures (Ethereum and others); applies to Indian markets
+timeframes: 15m, 60m
+style: intraday
+= G34-03 | 9/20 EMA trend trades after a breakout, supported on the 9/20 EMA, stop at the swing low or a close below the 20 EMA
+R entry E 05:41 | After the channel breakout price was supported above the 9/20 EMA; on the next breakout the entry came. | "brekaaaut aane ke baad 920 ke oopar saport liyaa. saport lene ke baad jaise hee isane brekaaaut dikhaayaa meree yahaan pe entree ban gaee"
+R stop E 05:41 | The stop goes at the swing low. | "sving lo kaa mainne ek stop los plaan karake rakh diyaa"
+R filter E 06:24 | Above the 9/20 EMA only bullish trades are planned. | "ab jab praais 920 ke oopar aa chukaa hai. to meraa kaam hai yahaan pe bulish tred plaan karanaa"
+R exit E 09:14 | Exit if a candle closes below the 20 EMA. | "stop los plaan karake rakhaa thaa ki agar 20 eeemae ke neeche"
+T duplicate | his 9/20 EMA breakout-pullback strategy is SB-01 (stocks, 5 minutes) and SB-02 (bitcoin, 15 minutes) on the desk; this video only reviews ten crypto trades and adds liquidity, order-block and support zones read by eye
+D SB-01 | the same 9/20 EMA trend continuation after a breakout, swing-low stop, exit on a close below the 20 EMA

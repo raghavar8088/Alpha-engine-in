@@ -1,0 +1,7 @@
+video: UsHxy7iBP68
+topic: india_index
+module: index-intraday
+summary: Gautam Jha argues tops and bottoms can be caught on 1-minute charts (bitcoin as the example): before a big turn the momentum stalls at a high, a push fails, price falls, retests the high and then reverses, and strong daily levels ('event levels') mark where to plan the short; catching the momentum after the turn often pays more than the exact top. A pattern description with no entry rule, stop or target: no strategy.
+instruments: bitcoin; unnamed charts
+timeframes: 1m, 1d
+style: scalping

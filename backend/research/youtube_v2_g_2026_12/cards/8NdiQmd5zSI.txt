@@ -1,0 +1,12 @@
+video: 8NdiQmd5zSI
+topic: india_swing
+module: premium-strategies
+summary: An Upstox webinar on swing trading with Kush Bohra: support and resistance (NIFTY near 18,750), moving-average triggers on daily charts (NIFTY closing above its 20-day moving average as a buy trigger, the 20-day crossing the 50-day as a trend trigger, and the bearish mirrors), RSI zones (above 80 look for sells, below 30 for buys) and RSI divergences, the head-and-shoulders target and triangle breakouts; a reward-to-risk of at least 2 and clear entry and exit points before the trade. No stop-loss or target rule is attached to any trigger.
+instruments: NIFTY; NSE stocks
+timeframes: 1d
+style: swing
+= G80-04 | Daily 20-day moving-average triggers: price (or the 20-day average) crossing above the 20-day (50-day) average buys, the cross down sells
+R entry E 29:53 | When NIFTY crosses its 20-day moving average from below, the near-term trend turns positive. | "jab 20 de ke mooving evarej ko niftee neeche se kros karataa hai oopar jaataa hai"
+R entry E 30:04 | That is a trigger to enter a long trade. | "ye ek trigar point hai aapake lie too intar in an long tred"
+R entry E 33:59 | The short-term average crossing the longer one is a trading trigger. | "jahaan short tarm mooving evarej langar tarm mooving evarej ko kros kar rahaa hai vo aapake lie ek treding trigar ban jaaegaa"
+T incomplete | no stop-loss and no target or exit is given for the crossover triggers (only a general reward-to-risk of at least 2); the other ideas are chart patterns judged by eye

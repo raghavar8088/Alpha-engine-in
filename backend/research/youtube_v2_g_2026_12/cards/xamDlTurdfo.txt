@@ -1,0 +1,14 @@
+video: xamDlTurdfo
+topic: india_swing
+module: premium-strategies
+summary: LearnApp (Prateek Singh, English with Hindi, 2023) shows that the MACD line (12, 26) crossing its 9 EMA signal line turns earlier than the 12 / 26 EMA crossover, on NIFTY 100 stocks for liquidity and preferably on daily, weekly or monthly charts. He says outright not to use it as a buy or sell signal: it is only a way to read whether the trend is up or down, and an example where it failed is shown. No trade rules, so nothing is coded.
+instruments: NSE stocks (NIFTY 100); NIFTY
+timeframes: 1d, 1w
+style: swing
+= G61-01 | MACD (12, 26) crossing its 9 EMA as an earlier trend read than the 12 / 26 EMA cross (higher timeframes, liquid stocks)
+R indicator E 03:48 | The 12 and 26 EMAs crossing down is a sell, crossing up a buy, but it lags. | "We have two EMAs the 12 and the 26EMA when they cross downwards"
+R indicator E 04:05 | On the MACD add a 9 EMA: its cross comes earlier. | "On top of that, you add a 9EMA"
+R filter E 07:18 | Only liquid stocks (the top 100 companies). | "Make sure you use this only on liquid stocks"
+R timeframe E 07:33 | The higher the timeframe the better (daily, weekly, monthly). | "Higher the timeframe the better"
+R no_trade E 06:15 | Not to be used as a buy or sell signal. | "Hence don't use this as a buy or sell signal"
+T concept | a trend-reading tool: he says not to trade its crosses as buy or sell signals; no entry, stop or exit is given

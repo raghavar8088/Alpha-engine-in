@@ -1,0 +1,28 @@
+video: Sru-0O1XrsA
+topic: india_index
+module: index-intraday
+summary: Ashish Kyal (CMT) combines Bollinger Bands with his three-candle rule on NIFTY (June 2023): a trend reverses down when a candle has a high below the prior high, a low below the prior low and a close below the prior low (the mirror for up), and the rule matters where it forms: at the upper, middle or lower band. His worked short: a 'failure candle' tries to break above the upper band and closes back, the next candle is the negative reversal; sell with that candle's high as the stop, first target the middle band, next the lower band, riding until a reversal signal; the long mirror is a rejection of the lower band, targets the middle then the upper band. One-hour charts in the examples, 15 or 5 minutes for intraday. Coded at the outer bands on NIFTY 15-minute candles (G47-02 with_assumptions); a second idea, a band contraction followed by the first breakout candle and an expansion, has no stop or target of its own (G47-03 incomplete).
+instruments: NIFTY
+timeframes: 1h, 15m, 5m
+style: intraday
+= G47-02 | Bollinger outer-band failure + three-candle reversal: stop the reversal candle's extreme, half at the middle band, the rest at the opposite band
+R setup E 04:38 | The trend turns down when the high is below the prior high, the low below the prior low and the close below the prior low. | "once we have the high which is below the prior High we have the low which is below the prior low and we have the close which is below the prior low"
+R setup E 05:10 | The reversal must form around a band: the middle, upper or lower one. | "this has to happen from around the bends maybe the mid band maybe the upper band or maybe the lower back"
+R setup E 06:28 | The failure candle tried to break above the band but closed back. | "this is known as a failure candle failure candle because this candle did"
+R entry E 07:03 | The next candle is a negative reversal formed at the upper band's failure. | "this is a negative reversal candle formed with a failure of the upper Bend area of significance"
+R stop E 07:23 | The reversal candle's high is the stop; ride down until a reversal signal or the lower band. | "keeping the high of this candle as a stop loss and then riding it on the downside until you see the reversal signal or maybe the lower band"
+R target E 07:33 | The first target is always the middle band, the next the lower band. | "the first Target will always be the mid band the next Target will be the lower end of the band"
+R setup E 08:03 | The long mirror: a rejection at the lower band without a close below it. | "from the lower band we formed some kind of a rejection prices did not close below the lower end of the band"
+R target E 08:57 | For the long, the middle band is the first target and the upper band the second. | "middle of the band and that is the first Target and if that gets taken out again the upper end of the band that's the second target"
+R timeframe E 09:50 | One hour in the examples; 15 or 5 minutes for intraday trading. | "if you are trading intraday you can apply this technique even on a five minutes time frame"
+R setup E 10:12 | The positive reversal: a high above the prior high, a close above the prior high and a low above the prior low. | "we need high above the prior High we need clothes which is going to be above the prior high and low above the prior loan"
+R market A - | Desk version: NIFTY index points (the band uses prices only) on 15-minute candles; signal candles ending by 14:45; one trade a day; out at 15:10. | ""
+R indicator A - | Bollinger Bands (20, 2) on the 15-minute closes: the video does not give the settings. | ""
+R entry A - | Short: candle j-1's high at or above its upper band with its close at or below it (the failure), candle j a negative three-candle reversal closing above the middle band: sell at the next open. Long: the mirror at the lower band. Reversals at the middle band are not traded. | ""
+R stop A - | Stop at the reversal candle's high (low for a long), no buffer. | ""
+R target A - | Half at the middle band's value at the signal candle (a resting limit, the stop left where it is); the rest at the opposite band, read at each completed candle, or out at the next open after an opposite three-candle reversal. | ""
+T with_assumptions | the band settings, the 15-minute timeframe, the outer bands only and the one-trade day are assumptions; the half-and-half split between his two targets is not stated
+V area of significance | setup | 05:10 | any of the three bands | the outer bands only, with the failure candle at the band
+= G47-03 | Band contraction, the first breakout candle, then the expansion: the first breakout is the buy signal
+R setup E 10:55 | A band contraction, a breakout from it and a band expansion are needed. | "we need a band contraction we need a breakout in from there and we need a band expansion"
+T incomplete | the contraction and the expansion are judged on the chart and this part gives no stop or target of its own

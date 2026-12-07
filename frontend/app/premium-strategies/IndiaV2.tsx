@@ -14,6 +14,9 @@
 // in ./indiaV2bData.ts (backend/research/youtube_v2_stocks_2026_12/sj_export.py): the same source, board and switches,
 // its own ids (J<list position>-<n>) and its own paper start; the batch chips separate the two lists. Its data (about
 // 1 MB) loads when a Version 2 view opens, not with the page (this file is imported by the page and the gold views).
+// Batch 3 (6-8 Dec 2026): channels 26-100 of the owner's first list ("list G"), in ./indiaV2gData.ts
+// (backend/research/youtube_v2_g_2026_12/sg_export.py): the same source, board and switches, ids G<list position>-<n>,
+// its own paper start; loaded the same way as batch 2.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { apiFetch } from "../../lib/api";
@@ -50,11 +53,35 @@ function useBatch2(): { b2: Batch2 | null; failed: boolean } {
   return { b2, failed };
 }
 
+type Batch3 = typeof import("./indiaV2gData");
+let batch3Loaded: Batch3 | null = null;
+
+/** Batch 3's data (list G: the first list's channels 26-100), imported on first use like batch 2's. */
+function useBatch3(): { b3: Batch3 | null; failed: boolean } {
+  const [b3, setB3] = useState<Batch3 | null>(batch3Loaded);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (batch3Loaded) return;
+    let live = true;
+    import("./indiaV2gData")
+      .then((x) => {
+        for (const c of x.IV2G_CHANNELS) for (const v of c.videos) TITLE[v.id] = v.title;
+        batch3Loaded = x;
+        if (live) setB3(x);
+      })
+      .catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, []);
+  return { b3, failed };
+}
+
 const BATCHES: { id: string; label: string }[] = [
-  { id: "all", label: "Both lists" },
+  { id: "all", label: "All lists" },
   { id: "1", label: "Batch 1 · 100-channel Indian list, channels 1–25" },
   { id: "J", label: "Batch 2 · 100-channel stock-intraday list" },
+  { id: "G", label: "Batch 3 · 100-channel Indian list, channels 26–100" },
 ];
+const SECTION_G: Record<string, string> = { G2: "26–50", G3: "51–75 · option sellers, regional and platform channels", G4: "76–100 · brokers and platforms" };
 const inBatch = (b: string, x: { batch?: string }) => b === "all" || (x.batch ?? "1") === b;
 const SECTION_J: Record<string, string> = {
   J1: "1–25 · the owner's first block (start here)", J2: "26–50", J3: "51–75 · regional and broker channels", J4: "76–100",
@@ -179,7 +206,7 @@ function Card({ s, account, books, ctl }: { s: AnyV2; account?: Account; books?:
     <div className="ps-card iv2-card">
       <div className="ps-card-top">
         <span className="ps-fam up">{s.id} · {s.version}</span>
-        <span className="iv2-dim">{s.batch === "J" ? `${s.channel} · stock-intraday list` : s.channel}</span>
+        <span className="iv2-dim">{s.batch === "J" ? `${s.channel} · stock-intraday list` : s.batch === "G" ? `${s.channel} · Indian list, channels 26–100` : s.channel}</span>
       </div>
       <div className="ps-card-name">{s.name}</div>
       <div className="iv2-line">{s.market} · {s.timeframes.join(", ") || "—"} · {s.moduleLabel}
@@ -263,28 +290,33 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
   const [mod, setMod] = useState<string>("all");
   const [batch, setBatch] = useState<string>("all");
   const { b2, failed: b2Failed } = useBatch2();
-  const all = useMemo<AnyV2[]>(() => [...IV2, ...(b2?.IV2B ?? [])], [b2]);
+  const { b3, failed: b3Failed } = useBatch3();
+  const all = useMemo<AnyV2[]>(() => [...IV2, ...(b2?.IV2B ?? []), ...(b3?.IV2G ?? [])], [b2, b3]);
   const allNot = useMemo(() => [
     ...IV2_NOT.map((x) => ({ ...x, batch: "1", missing: [] as string[] })),
     ...(b2?.IV2B_NOT ?? []).map((x) => ({ ...x, batch: "J" })),
-  ], [b2]);
+    ...(b3?.IV2G_NOT ?? []).map((x) => ({ ...x, batch: "G" })),
+  ], [b2, b3]);
   const m = IV2_META;
   const mb = b2?.IV2B_META ?? null;
+  const mg = b3?.IV2G_META ?? null;
   const b2Note = b2Failed ? "the stock-intraday list could not be loaded (reload the page)" : "loading the stock-intraday list…";
+  const b3Note = b3Failed ? "channels 26-100 could not be loaded (reload the page)" : "loading channels 26-100…";
   const mine = modules ? all.filter((s) => modules.includes(s.module)) : all;
   const shown = mine.filter((s) => inBatch(batch, s) && (mod === "all" || s.module === mod));
   const notCoded = (modules ? allNot.filter((x) => modules.includes(x.module)) : allNot).filter((x) => inBatch(batch, x));
   const onDesk = mine.filter((s) => byId[s.id]).length;
   const masterOn = ctl.ctl?.master?.on ?? true;
   const n1 = mine.filter((s) => (s.batch ?? "1") === "1").length;
-  const nJ = mine.length - n1;
+  const nJ = mine.filter((s) => s.batch === "J").length;
+  const nG = mine.filter((s) => s.batch === "G").length;
   return (
     <div className="iv2-root">
       {modules && <PsBoardStyles />}
       <div className="iv2-master iv2-bar">
         <b>Version 2 · the owner's 100-channel Indian lists</b>
         <span className="iv2-dim">{mb
-          ? `${mine.length} strategies (${n1} from the Indian list from ${istTime(m.paperStart)} IST, ${nJ} from the stock-intraday list from ${istTime(mb.paperStart)} IST) · ₹10 lakh each · paper only`
+          ? `${mine.length} strategies (${n1} from the Indian list from ${istTime(m.paperStart)} IST, ${nJ} from the stock-intraday list from ${istTime(mb.paperStart)} IST${mg ? `, ${nG} from the Indian list's channels 26–100 from ${istTime(mg.paperStart)} IST` : `; ${b3Note}`}) · ₹10 lakh each · paper only`
           : `${mine.length} strategies from the Indian list from ${istTime(m.paperStart)} IST (${b2Note}) · ₹10 lakh each · paper only`}</span>
         <Switch on={masterOn} disabled={ctl.busy === "master" || ctl.missing || !ctl.ctl} label="Version 2" onClick={() => ctl.flip(null, !masterOn)} />
         <span className="iv2-dim">{ctl.missing ? "Master switch: the server could not be read just now; it retries every 30 seconds."
@@ -309,6 +341,15 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
           </p>
         ) : (
           <p className="iv2-dim">{`Batch 2: ${b2Note}`}</p>
+        )}
+        {mg ? (
+          <p className="iv2-intro">
+            {`Batch 3 — ${mg.list}: all ${mg.channels} channels were looked up (videos an earlier study had already read left out), ${mg.videos} videos picked and ${mg.read} read (${mg.whisper} transcribed on the owner's PC with Whisper because they had no usable captions; ${mg.unreadable} unreadable). `}
+            {`They hold ${mg.coded} complete strategies on the NSE stock pools, NIFTY and Bank Nifty minutes and NSE daily bars; before the release an independent review compared every strategy with its video and its code, and its fixes are in. ${mg.notCoded} more methods have no account (${mg.incomplete} incomplete and kept inactive, ${mg.duplicates} repeats, ${mg.blocked} the desk cannot run — option methods wait for the option-chain phase, and look-backs longer than the desk's daily history are blocked — ${mg.concept} with no testable rule), each with its reason. `}
+            {`All ${mg.checked} passed the look-ahead and fill checks; none is backtested. They paper trade ₹10 lakh each from ${istTime(mg.paperStart)} IST, flat at the start, on the same switches as batches 1 and 2.`}
+          </p>
+        ) : (
+          <p className="iv2-dim">{`Batch 3: ${b3Note}`}</p>
         )}
         {ctl.note && <span className="iv2-tag bad">{ctl.note}</span>}
         <p className="iv2-dim">{"Each card below has its own switch: off stops that strategy's new entries only; its open trades keep their stops, targets and the 15:10 IST exit."}</p>
@@ -414,6 +455,42 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
                         <td>{c.pos}</td><td>{name}<span className="iv2-dim">{extra}</span></td>
                         <td><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer">{v.title || v.id}</a>
                           {v.role === "pointer" && <span className="iv2-dim">{" · the owner's pointer"}</span>}</td>
+                        <td>{v.uploaded || "—"}</td><td>{v.minutes || "—"}</td><td>{v.what}</td>
+                      </tr>
+                    ));
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </details>
+      )}
+      {!module && b3 && mg && (
+        <details className="iv2-sec iv2-wide">
+          <summary>{`Batch 3 — all ${mg.channels} channels of the Indian list's channels 26–100: the videos read, or why none was`}</summary>
+          {Object.entries(SECTION_G).map(([sk, label]) => (
+            <div key={sk}>
+              <div className="iv2-glabel iv2-secl">{label}</div>
+              <table className="iv2-table">
+                <thead><tr><th>#</th><th>Channel</th><th>Video</th><th>Date</th><th>Min</th><th>What it gave</th></tr></thead>
+                <tbody>
+                  {b3.IV2G_CHANNELS.filter((c) => c.section === sk).flatMap((c) => {
+                    const name = c.channelId
+                      ? <a href={`https://www.youtube.com/channel/${c.channelId}`} target="_blank" rel="noreferrer">{c.name}</a>
+                      : <span>{c.name}</span>;
+                    const extra = `${c.coded.length ? ` · coded ${c.coded.join(", ")}` : ""}${c.uncertain ? " · identity uncertain" : ""}`;
+                    if (!c.videos.length) {
+                      return [(
+                        <tr key={c.key}>
+                          <td>{c.pos}</td><td>{name}<span className="iv2-dim">{extra}</span></td>
+                          <td className="iv2-dim">{c.focus}</td><td>—</td><td>—</td><td className="iv2-dim">{c.skipped}</td>
+                        </tr>
+                      )];
+                    }
+                    return c.videos.map((v) => (
+                      <tr key={`${c.key}-${v.id}`}>
+                        <td>{c.pos}</td><td>{name}<span className="iv2-dim">{extra}</span></td>
+                        <td><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer">{v.title || v.id}</a></td>
                         <td>{v.uploaded || "—"}</td><td>{v.minutes || "—"}</td><td>{v.what}</td>
                       </tr>
                     ));

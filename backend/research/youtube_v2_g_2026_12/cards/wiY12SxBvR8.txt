@@ -1,0 +1,14 @@
+video: wiY12SxBvR8
+topic: india_options
+module: options
+summary: Vishal Mehta (CMT) presents 'Teji Mandi Ka King' (August 2024, an algo sold through uTradeAlgos, promoted): at 9:20 sell the Bank Nifty weekly call and put whose premiums are about Rs 50, a 25% stop on each leg (the leg that goes against a trending market is stopped and the other decays), an overall stop in Bank Nifty points that is garbled in the captions, and exit near the close (the time is garbled, about 3:04). A complete option-selling method on the option premiums: G50-01 blocked (OPTIONS). The returns quoted are claims.
+instruments: BANKNIFTY weekly options
+timeframes: 1m
+style: intraday
+= G50-01 | Teji Mandi Ka King: at 9:20 sell the Rs 50 Bank Nifty call and put, 25% stop on each leg, out before the close
+R market E 02:31 | An option-selling strategy on Bank Nifty's weekly options. | "tejee mandee kaa king ek opshan seling stretejee hai jo baink niphtee ke opshan men tred karatee hai"
+R session E 03:11 | The strategy starts at 9:20. | "tejee mandee kaa king kee jo stretejee hai usakaa staart taaim hai 920"
+R entry E 03:57 | It finds the call and put options priced around Rs 50. | "jo 50 ke aasapaas kaa jo kol aur put opshan hai usako vah aaidentiphikeshan"
+R stop E 06:27 | A 25% stop on each individual leg. | "ham log 25 par kaa indivi leg par stop los lagaa lete hain"
+R exit E 03:40 | Out at the stop or near the market's close. | "maarket kee klojing ke najadeek araaund teen chatee paa ke aasapaas yah stretejee ko kloj kar dete hain"
+T blocked | OPTIONS (option-chain book: a later phase): a short strangle on Bank Nifty weekly options chosen by premium, with stops on the premiums; the overall points stop and the exit time are garbled in the captions

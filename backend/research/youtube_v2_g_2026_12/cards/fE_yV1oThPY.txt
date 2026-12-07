@@ -1,0 +1,15 @@
+video: fE_yV1oThPY
+topic: india_options
+module: prelive-selling
+summary: The Option School (Pradeep Singla, English, 2026) shows an expiry-day NIFTY trade for experienced traders watching the screen: at 9:30 a broken-wing call butterfly (one call bought 100 points below the market, two sold just above, one bought 100 points higher) plus a put bought at the lower break-even, then two adjustments read off the payoff diagram (the bought lower call shifted 100 points up, the upper wing moved 50 points down) that left no risk by 11:30, held to the afternoon or the expiry. He says the adjustments differ with the market situation, so the method depends on his reading of the payoff diagram. An option method on NIFTY option premiums.
+instruments: NIFTY options (weekly expiry)
+timeframes: intraday
+style: intraday
+= G54-04 | Expiry-day NIFTY broken-wing call butterfly with a put, adjusted by the payoff diagram until risk-free
+R session E 00:05 | Only for traders in front of the screen. | "This strategy on expiry day is not for somebody who's not observing the screen"
+R entry E 01:25 | At 9:30 (NIFTY near 26,150): two 26,200 calls sold and the 26,300 call bought (with one 26,050 call bought). | "I will sell 26,200 two calls at 18 each. And I will buy 26,300 one call"
+R entry E 02:07 | A put bought at the lower break-even (26,050 for Rs 14). | "I'll buy a put of 26,050 in 14 rupees"
+R management E 03:33 | Adjustment: the bought lower call shifted 100 points up. | "I'm shifting my call buying by 100 points"
+R management E 04:16 | Adjustment: the upper wing moved 50 points down. | "Instead of 26,300 I'm buying 26,250. With this adjustment my upside risk will reduce"
+R management E 07:10 | The adjustments depend on the market situation. | "depending upon the market situation, there can be different adjustments for these kind of trades"
+T incomplete | an option method on NIFTY expiry-day premiums (the option-chain book is a later phase): the adjustments are read off the payoff diagram and change with the market ('different adjustments'); no stop-loss or exit rule is stated

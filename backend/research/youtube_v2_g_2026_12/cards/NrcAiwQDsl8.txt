@@ -1,0 +1,27 @@
+video: NrcAiwQDsl8
+topic: india_stocks
+module: intraday-stocks
+summary: MarketGurukul entry strategy 2 (2016, Hindi, a live 15-minute demo on a currency pair in MT4): enter only near a support or resistance level (pivots, highs and lows, Fibonacci), selling under a resistance and buying above a support, never on a big candle in mid-move. The demo: a rally struggles at the R2 pivot, a candle fails to close above it and the next candle is a shooting star, so he sells as near to R2 as possible, with the stop at the high made before and the take-profit at the midpoint of R1 and R2 (his M4 line); 15 minutes suits NIFTY and Indian stocks intraday. Coded (G29-01) as the R2 rejection short on NSE stocks with the shooting-star shape, the entry and the floor-pivot formula assumed; the buy side above a support is only stated as a principle (no level or trigger shown), so it is not coded.
+instruments: currency pair (MT4 demo); NIFTY; NSE stocks
+timeframes: 15m, 60m
+style: intraday
+= G29-01 | R2 rejection (15-minute): a candle pierces the floor-pivot R2 and closes below it, the next is a shooting star near R2; sell at the next open, stop at the two candles' high, target the R1-R2 midpoint
+R setup E 00:01 | Work with support and resistance levels (pivots, highs and lows, any levels). | "aap saport aur rejistens ke saath kaam karen kisee levals ke saath kaam karen"
+R setup E 00:44 | The market came to R2 and struggled there. | "r2 par aakar maarket stragal kar rahaa thaa"
+R setup E 01:24 | Only a close above that resistance would prove the market bullish. | "ye rejistens leval agar tum kros karake dikhaaoge to main maanoongaa ki bhaaee maarket sahee men bulish hai"
+R entry E 01:24 | It failed to close above it; the next candle was a shooting star, a reversal pattern. | "kloj naheen kar paayaa usake baad men jo nekst hai vo hamen ek shooting staar milataa hai aur ek rivarsal paitarn dikhataa hai"
+R stop E 02:10 | The stop goes at the high made before; above it his reading would be wrong. | "isake pahale kaa jo haaee banaayaa hai yah haaee yahaan par main apanaa stop"
+R target E 02:51 | The market is very likely to reach the midpoint of R1 and R2. | "yah e mid point oph r1 aur r2 r1 aur r2 ke beech men jo mid point hai"
+R entry E 02:51 | The entry is as near to the level as he could get. | "isake paas jitane kareeb ho sakataa thaa vah meraa entree point hai"
+R target E 03:33 | The take-profit is placed below, at the M4 line. | "tek prophit ham neeche rakh lenge yahaan par m4 ke paas"
+R entry E 04:57 | Sell under a resistance, buy above a support; never on a big candle in mid-move. | "agar sel karanaa hai to ek rejistens ke neeche karo agar baay karanaa hai to ek saport ke oopar karo"
+R timeframe E 05:41 | For NIFTY or Indian stocks intraday the 15-minute chart is fine; for currencies one hour. | "agar aap niphtee men kaam karate ho indiyan stoks men kaam karate ho intraade karanaa hai aapako to 15 minat oke hai"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), every stock; short only (the buy side is a principle with no level or trigger shown). | ""
+R indicator A - | Floor pivots of the previous session: P = (H + L + C) / 3, R1 = 2P - L, R2 = P + (H - L); the target M4 = (R1 + R2) / 2. | ""
+R entry A - | From the 09:30 candle, a 15-minute candle whose high is at or above R2 and whose close is below it, followed by a shooting star: its high within 0.25% of R2 (or above it), its close below R2, its upper wick at least twice its body and its lower wick no longer than its body. Sell at the next candle's open (the signal candle ending by 14:45) if that open is still above M4; one trade per stock a day. | ""
+R stop A - | Stop at the higher high of the two candles (the high made before the entry). | ""
+R target A - | Target M4, the midpoint of R1 and R2; otherwise out at 15:10. | ""
+R sizing A - | The desk's sizing applies. | ""
+T with_assumptions | shown on one live trade in a currency pair; the floor-pivot formula (his MT4 pivot tool), the shooting-star shape, 'near R2' (0.25%) and the next-open entry are assumptions; the buy side above a support is not coded (no level or trigger is shown for it)
+V shooting star | entry | 01:24 | named, not defined | upper wick at least twice the body, lower wick no longer than the body
+V as near as possible | entry | 02:51 | the entry is placed close to the resistance | the next open, skipped once it is at or below M4

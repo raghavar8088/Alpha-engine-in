@@ -1,0 +1,13 @@
+video: Sh4VJYRo328
+topic: india_stocks
+module: intraday-stocks
+summary: Pushkar Raj Thakur with a guest research analyst on breakout and breakdown stocks (54 minutes, badly garbled Hindi auto-captions): a stock near a resistance (NMDC at 120, Cipla near 1040) is expected to break out when its call writers at that strike cut their open interest while put writers add, read from the stock's option chain on a third-party platform with a sector-strength module; the breakout is then traded with a momentum target and an exit after the move. The selection rests on stock option open interest by strike and on the platform's sector tool, and the trade's stop and target cannot be read: G31-04 blocked.
+instruments: NSE F&O stocks
+timeframes: 15m, 1d
+style: intraday
+= G31-04 | Breakout stocks picked from option-chain open interest: call writers at the resistance strike exiting while put writing rises
+R setup E 20:32 | The stock's high of 120 matches the 120 call strike where the most open interest was built. | "kaheen naa kaheen enaemadeesee ke stok men 120 kee straaik parichay huaa hai"
+R setup E 23:56 | The highest call open interest marks a strong resistance. | "kaun ke oopar haaeeest opan intarest hai yaani ki bahut straang rejistens hai"
+R setup E 26:00,27:28 | When call writers cut and put writers add at that strike, a breakout is signalled in advance. | "puts men 50% of the two opan intarest aid ho gayaa yaanee ki mandee kee pojishan katee tejee kee pojishan ban gaee"
+R filter E 33:02 | A sector module shows which sectors are stronger than the market. | "kis ektar ne maarket ke kanperativalee jyaadaa phrend hai aur kis sektar men maarkit kanparetivalee kam phrend hai"
+T blocked | needs stock option open interest by strike (call / put writing changes) and the platform's sector-strength module, neither on the desk; the entry, stop and target cannot be read in the garbled auto-captions

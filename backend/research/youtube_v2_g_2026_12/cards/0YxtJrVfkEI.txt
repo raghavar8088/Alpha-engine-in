@@ -1,0 +1,15 @@
+video: 0YxtJrVfkEI
+topic: india_index
+module: index-intraday
+summary: An Alice Blue live session in Telugu (Rupesh, SEBI research analyst, 26 minutes): reading NIFTY's support and resistance from the option chain's open interest (Alice Blue's Only Options tool: the strikes with the largest put and call OI, round numbers such as 25,000), then timing intraday entries on the 3- or 5-minute chart: at a support (demand zone) a bullish candlestick pattern is the confirmation, the open-interest change confirms further (for a fall, put writing must shrink while call writing builds), the entry above the swing high (a short below the swing low), the stop at the candle's other end (above the swing high for shorts), a target of at least 1:1. Examples on NIFTY with option premiums.
+instruments: NIFTY; NIFTY options
+timeframes: 3m, 5m
+style: intraday
+= G88-05 | Open-interest support with a candle confirmation: at an OI support a bullish candlestick pattern, the OI change agreeing, entry above the swing high, stop under the candle, at least 1:1 (mirror for shorts)
+R timeframe E 18:24 | The three-minute timeframe. | "త్రీ మినిట్స్ టైం ఫ్రేమ్"
+R setup E 11:09 | At the support, a bullish candlestick pattern is the confirmation. | "బుల్లిష్ క్యాండిల్ స్టిక్ పాటర్న్ రావడమే ఒక ఆ కన్ఫర్మేషన్ వచ్చేసింది"
+R filter E 20:17 | For a fall, put writing must shrink while call writing builds. | "మార్కెట్ కింద పడాలంటే పుట్ రైటింగ్ తగ్గుతూ కాల్ రైటింగ్ బిల్డ్ అవ్వాలండి"
+R entry E 15:40 | After the confirmation, the entry above the swing high. | "కన్ఫర్మేషన్ వచ్చింది బట్ యువర్ ఎంట్రీ పాయింట్ షుడ్ బి ఎబవ్ ద స్వింగ్ హై"
+R stop E 15:45 | The stop below the candle, a 1:1 plan. | "ఎగజక్ట్లీ క్యాండిల్ బిలో లో స్టాప్ లాస్ పెట్టండి 1:1 ప్లాన్ చేయండి"
+R entry E 21:59 | Shorts below the swing low, stop above the swing high, at least 1:1. | "స్వింగ్ లో బిలో ద స్వింగ్ లో ప్లాన్ చేయండి ఎబవ్ ద స్వింగ్ హై స్టాప్ లాస్ పెట్టండి మినిమం 1:1"
+T blocked | the support and resistance levels and the confirming filter come from the live option chain's open interest (put / call writing and its change), which the desk does not have; the candlestick pattern is not specified

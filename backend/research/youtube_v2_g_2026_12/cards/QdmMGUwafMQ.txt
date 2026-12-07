@@ -1,0 +1,23 @@
+video: QdmMGUwafMQ
+topic: india_index
+module: index-intraday
+summary: Angel One (CA Rajit Rajoriya) on the 3/30 EMA strategy, shown on NIFTY's 5-minute chart (also for Bank Nifty, crude and stocks): the 3 EMA crossing above the 30 EMA is a buy signal, crossing below a sell signal, and the trade is held until the opposite cross. To skip the false crosses he waits for a confirming candle - a big green candle or a hammer for buys (a big red candle or a shooting star for sells) - and buys above that candle. He suggests it for option selling, futures or cash. No price stop and no target are given: the opposite cross is the exit.
+instruments: NIFTY; Bank Nifty; MCX crude; NSE stocks
+timeframes: 5m
+style: intraday
+= G81-02 | EMA 3 / 30 cross on 5-minute index bars with a confirming big candle or hammer (shooting star): stop-buy (sell) beyond it, out on the opposite cross
+R market E 00:38 | Any instrument: NIFTY, Bank Nifty, crude, stocks. | "niphtee baink niphtee krood stoks kisee"
+R timeframe E 00:45 | NIFTY's 5-minute chart. | "hamane niphtee kaa phav minat taaim phrem kaa chaart lagaayaa"
+R entry E 01:57 | When the 3 EMA crosses the 30 EMA from below ... | "jab aapakaa 3 eee jo hai 30 eee ko neeche se kros karegaa"
+R entry E 02:08 | ... it is a buy signal. | "isamen aapako milegaa ek baaing kaa signal bulish signal"
+R entry E 02:08 | When the 3 EMA breaks below the 30 EMA it is a sell signal. | "jab aapako 3 eee 30 eee ko oopar se neeche kee taraph brek karegaa to yahaan par milegaa aapako seling signal"
+R exit E 03:12 | Hold until the 3 EMA crosses the 30 EMA back. | "isako aap hold karie kab tak jab tak 3 eee 30 emae ko dobaaraa neeche se oopar kros naheen karatee hai"
+R filter E 04:06 | For a sell, look for a big red candle or a shooting star. | "koee baree red kaindal yaa phir koee shooting staar paitarn kaindal"
+R filter E 04:21 | For a buy, a big green candle or a hammer. | "koee achchhee green kaindal mil jaae baree see yaa phir aapako ek haimar paitarn dekhane ko mil jaae"
+R entry E 04:35 | Buy above that candle. | "is kaindal ke oopar aap baaing keejie"
+R market A - | Desk version: NIFTY and Bank Nifty index points on 5-minute bars anchored at 09:15; EMA 3 and EMA 30 of the 5-minute closes. | ""
+R entry A - | From the 09:20 candle to the candle ending by 14:45, after EMA 3 crosses above EMA 30 and while it stays above: a green candle with a body at least 60% of its range and a range at least the mean range of the 10 candles before ("big"), or a hammer (lower wick at least twice the body, upper wick at most the body), places a stop-buy 0.01% above its high for the next candle only (of the same session); if it does not fill, the next confirming candle places a new one, until one fills (one trade per cross); the mirror (a big red candle or a shooting star after a cross down) places a stop-sell 0.01% below its low; at most three trades a day, one at a time. | ""
+R exit A - | Out at the next open after a 5-minute close with EMA 3 back below EMA 30 (above for shorts); a protective stop 1% from the fill (for the desk's sizing only: the video has no price stop); no target; out at 15:10. | ""
+T with_assumptions | the video gives no price stop or target: the opposite cross is the exit; the 1% protective stop is only for sizing; 'big candle', hammer and shooting star are quantified here; the stocks and crude versions are not coded
+V big green candle | R8 | 04:21 | not quantified | body at least 60% of the range and a range at least the 10-candle mean, or a hammer
+V no stop | R6 | 03:12 | the trade is exited only by the opposite cross | a 1% protective stop for sizing

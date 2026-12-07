@@ -1,0 +1,17 @@
+video: ye1JXpi81Zc
+topic: india_stocks
+module: intraday-stocks
+summary: MarketGurukul entry strategy 3 (2016, Hindi, a third live 15-minute demo on a currency pair): a marubozu rally reaches his M3 line (the midpoint between the pivot and R1), a doji follows and two candles close below the line, so he sells below it with the stop above those candles' highs and a scalping take-profit at a level where the market had paused before; the rule restated: sell under a resistance, buy above a support, stop above the established high, take-profit at the first support below, never chase a big candle. The trigger is an 'excuse' candle (a doji or any pattern) and the take-profit a support seen on the chart, so this variant is not coded (G29-02 incomplete); the R2 version of the previous video is G29-01.
+instruments: currency pair (MT4 demo); NIFTY
+timeframes: 15m, 60m
+style: intraday
+= G29-02 | M3 rejection: a marubozu rally to the pivot-R1 midpoint, a doji and two closes below it; sell below, stop above the candles, take-profit at the first support below
+R setup E 00:44 | The level is M3, the midpoint between R1 and the pivot. | "ye M3 hai. ye vaapas ek mid point milaa hamako R1 aur peevot ke beech men"
+R setup E 01:24,02:08 | A marubozu is not bought until it closes above the resistance level. | "jab tak ki vo ek rejistens leval ko oopar naa kloj kare tab tak ham usako naheen kanseedar karenge"
+R entry E 02:08 | After the marubozu a doji forms and closes lower: weakness, the market will test down. | "ye maaroobojee ke baad hamen lo seedhaa-seedhaa ek dojee ban jaataa hai"
+R entry E 02:52 | Two candles close below the level, so he sells there. | "ye do kaindals isake neeche kloj hote hain. matalab main yahaan se tred loongaa"
+R stop E 02:52 | The stop goes above both of those candles. | "mainne stop los in donon ke oopar lagaayaa mainne stop los"
+R target E 04:56 | The take-profit is at a level where the market fell and took support before (a scalp). | "yahaan par dekhie yah ek leval hai jahaan par maarket pahale giraa yahaan par usane saport liyaa"
+R entry E 09:52 | General rule: sell below the level, stop above the established high, take-profit at the first support below. | "usake pahale jo estaiblishd haaee hai usake oopar apanaa stop los rakh doongaa"
+R entry E 09:08,09:52 | At a level like R1 he needs only an excuse (a doji or any pattern) to short. | "mujhe is leval par R1 pe mujhe short karane kaa bahaanaa chaahie"
+T incomplete | the trigger is any 'excuse' candle at the level (a doji here, a shooting star in G29-01; how many closes below are needed is not fixed) and the take-profit is a support picked on the chart where the market paused before, not a pivot line; the R2 / shooting star / M4 version of the previous video is coded as G29-01

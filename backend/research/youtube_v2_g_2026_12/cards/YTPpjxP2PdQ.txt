@@ -1,0 +1,33 @@
+video: YTPpjxP2PdQ
+topic: india_swing
+module: premium-strategies
+summary: Anant Ladha's 10 EMA trend-continuation strategy on Pushkar Raj Thakur's channel (live chart session): above the 10 EMA the trend is up; a red candle that forms above the line without touching it is the trigger (alert) candle, and the next candle crossing its high is the entry; the stop is the 10 EMA line and the target 1:3 (up to 1:5); the mirror for shorts (a green candle below the line, its low broken); exits on the target, on price action or on a 10 EMA break. Any stock, index or timeframe: stocks work best on the daily chart, index intraday on 15 minutes; he himself trades it with hedged option selling (vertical credit spreads). The same trigger candle is NJ-04 on the desk (NIFTY 5-minute, from his Neeraj Joshi interview); here the daily stock version is coded (G31-02, long, stop at the line) and the index intraday version is recorded as NJ-04's duplicate (G31-03).
+instruments: NSE stocks; NIFTY; BANKNIFTY
+timeframes: 1d, 15m
+style: swing
+= G31-02 | 10 EMA trigger candle (daily stocks): above the 10 EMA, a red candle not touching it; stop-buy at its high next session, the stop on the moving 10 EMA line, 3R
+R indicator E 09:01 | Above the 10 EMA line the stock or index is in an uptrend. | "meraa stok 10mm ke oopar hai to matalab kyaa huaa oopar chal rahaa hai indeks oopar chal rahaa hai"
+R setup E 09:48 | In the uptrend a red candle above the line is the attempted reversal. | "10 m kee laain ke oopar banee hai red kaindal isakaa jab haay katataa hai to kyaa hamen kanpharmeshan"
+R setup E 13:00 | The red candle must not touch the 10 EMA line. | "vo 10 m kee laain pe tach naheen hanee chaahie"
+R entry E 13:45 | The red candle is the trigger; the next candle crossing its high is the entry. | "nekst kaindal men jab vo usako kros kar jaaegee to vo hamaaree entree traanjal ho gaee"
+R stop E 13:45 | The stop is the 10 EMA line. | "10 yamee kee laain stop los hogaa hamaaraa 10 m kee laain"
+R stop E 14:35 | For the short mirror the stop is again the 10 EMA line, the one coming down from above (the line moves). | "stop los ho gayaa hai vaapas se 10 yaman kee laain jo oopar se e rahee hogee"
+R exit E 20:28 | As soon as price came into the 10 EMA, the trade was exited, even before the reward had worked out. | "jaise hee 10 hee men e gayaa agar rest rivolyooshan naheen bhee baithaa hai"
+R target E 14:25 | The target is 1:3, 1:4 or 1:5 depending on the market. | "taaraget 1:31 is too phor van is too phaaiv dipend karataa hai"
+R target E 13:00 | Risk-reward of at least 1:3, sometimes up to 1:10. | "aapakaa risk rivord reshon 1:4 1:3 minimam 1 aur 1:10 tak ke rivolyooshan mil jaaenge"
+R exit E 18:11 | Exit at your target, on price action, or on a 10 EMA break: three exits. | "egjit aap apane ritarn pe kar sakate ho aap praais ekshan pe kar sakate ho 10 m brek pe kar sakate ho"
+R timeframe E 21:54 | Stocks work better on the daily timeframe; index intraday on 15 minutes. | "stok men agar aap isako delee taaim phrem pe dekhoge to jyaadaa majaa aaegaa"
+R market E 10:33 | Any timeframe, any stock, any index. | "any taaim phrem any stok any indeks vo aap chooj karo"
+R market A - | Desk version: NSE daily bars (NSED), every liquid stock; long only (the short mirror needs a short book on daily stocks). | ""
+R indicator A - | EMA 10 of the daily closes. | ""
+R entry A - | Trigger: a red daily candle whose low is above the 10 EMA (not touching it) while the previous close was also above the 10 EMA. A stop-buy at its high, valid during the next session only (his 'next candle'). | ""
+R stop A - | Stop at the 10 EMA line: the initial stop is the line's value on the trigger candle; after each daily close the stop moves to that day's 10 EMA value, from the next session (it is never lowered), so a touch of the moving line exits; a daily close below the line has touched it too. | ""
+R target A - | 3R from the fill (his 1:3 minimum). | ""
+R sizing A - | The desk's sizing applies. | ""
+T with_assumptions | the stop 'at the 10 EMA line' follows the line day by day (each completed day's EMA value from the next session; the lead's review, 6 Dec); the 3R target is his minimum (1:4 / 1:5 when the market allows); the short mirror and his option-selling execution are not coded
+V the 10 EMA line as stop | stop | 13:45 | the line moves every candle, and daily bars give one value a day | the trigger candle's value at first, then each completed day's value from the next session (raised only); a touch exits
+= G31-03 | 10 EMA trigger candle on the index (15-minute intraday): the same trigger, entry and line stop on NIFTY / Bank Nifty
+R timeframe E 21:54 | Index intraday trades use 15-minute candles. | "indeks men agar aap intraade karate ho to 15 minats kar sakate ho"
+R entry E 14:25 | Short mirror: below the line a green trigger candle, entry when its low is broken, stop at the 10 EMA line. | "jab vaapas is green kaindal kaa lo andarakat hotaa hai aur stok vaapas se yaa phir indeks vaapas se use green kaindal ke neeche jaataa hai"
+T duplicate | the index intraday version of the same Anant Ladha trigger candle is NJ-04 on the desk (NIFTY, from his interview on Neeraj Joshi's channel; Pushkar's earlier 2dnl5TggSJw was matched to it too); this video adds only the 15-minute choice and the stop at the line
+D NJ-04 | the same 10 EMA trigger candle (not touching the line, its high / low broken by the next candle) on the index

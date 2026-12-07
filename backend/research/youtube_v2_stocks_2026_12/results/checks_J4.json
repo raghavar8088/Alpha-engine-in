@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T07:22:10Z",
+ "built": "2026-12-06T17:07:37Z",
  "pool": 30,
  "days": 40,
  "results": {
@@ -377,6 +377,56 @@
    "cuts": 19,
    "fill_problems": 0,
    "seconds": 3.0
+  },
+  "J79-05": {
+   "signals": 6,
+   "trades": 0,
+   "reasons": {},
+   "stocks_with_trades": 0,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 3.4
+  },
+  "J79-06": {
+   "signals": 6,
+   "trades": 0,
+   "reasons": {},
+   "stocks_with_trades": 0,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 0.8
+  },
+  "J79-07": {
+   "signals": 136,
+   "trades": 2,
+   "reasons": {
+    "stop": 2
+   },
+   "stocks_with_trades": 1,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 0.5
+  },
+  "J78-03": {
+   "signals": 11,
+   "trades": 8,
+   "reasons": {
+    "target": 3,
+    "time": 4,
+    "stop": 1
+   },
+   "stocks_with_trades": 7,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 4.1
   }
  },
  "problems": {}

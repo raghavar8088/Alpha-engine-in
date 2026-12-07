@@ -1,0 +1,38 @@
+video: 5uCiro18Ln4
+topic: india_stocks
+module: intraday-stocks
+summary: Apna Trader's intraday trend scalp on 5-minute stock charts (Dhan's TradingView charts; Bandhan Bank and Axis Bank shown): exponential averages 9 (red), 20 (green) and 50 (blue) give the trend (red over green over blue is up, the reverse down) and Heikin Ashi candles show its strength; after a reversal, once the 9 EMA has crossed the 20 and then the 50, a line is drawn at the previous high and the trade is taken where the next candle closes, if it closes positive and above the line (no trade if it closes negative; the mirror below the previous low for shorts, as in his live short); the stop goes under the candle before the entry candle and then trails under each previous candle; no target, the trend is ridden until the trailing stop hits (he exits around 3:30 otherwise); small candles with wicks on both sides (a weak trend) are avoided. Coded (G37-01) with the line (the crossover candle's Heikin Ashi high), the strong-candle filter and the 15:20 square-off assumed (the lead's review of 6 Dec moved the entry from a stop-entry at the line to the next candle's close).
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
+= G37-01 | Heikin Ashi + EMA 9/20/50 (5-minute): after the 9 EMA crosses above (below) both the 20 and the 50, the next Heikin Ashi candle closing green (red) beyond the crossover candle's high (low) is bought (sold) at its close; stop at the crossover candle's low (high), trailed under each candle; no target
+R indicator E 00:45 | Three exponential moving averages are put on the chart. | "aapako teen ek e lagaane hain emu hotaa hai eksponenshiyal mooving evarej"
+R indicator E 00:45,01:29 | The first EMA, in red, is the 9. | "pahalaa jo emu mainne lagaayaa hai vo red kalar men lagaayaa hai naain kaa"
+R indicator E 01:29 | The third EMA, in blue, is the 50 (the green one the 20). | "teesaraa em jo mainne lagaayaa hai vo hai 50 kaa"
+R timeframe E 01:29 | They are put on 5-minute candles for intraday trading. | "mainne 5 minat kee kaindal stik pe lagaae hain intraade treding ke lie"
+R setup E 01:29 | Red above green above blue: the market is trending up. | "oopar red hai phir green hai phir bloo hai to maarket oopar kee taraph ko trend kar rahaa hai"
+R indicator E 03:41 | The candles are Heikin Ashi. | "ek aur condestic hai jise bolate hain haaiking aashee"
+R setup E 05:03 | The reversal: the red (9) first crosses the green (20), then the blue (50). | "yahaan pe aar ne pahale jee ko kros kiyaa aur phir bee ko kros kiyaa"
+R entry E 05:46 | The trade is taken above the previous high, a small breakout. | "jo pichhalaa haaee banaa hai usake oopar aapako jo hai vo matalab yahaan se ek tarah se chhotaa saa brek aaut hai"
+R entry E 06:28 | After the crossover candle, take the trade if the next candle's top goes above that point. | "aap agalee kaindalestik men jaaenge aur usakaa top agar is point se oopar hai"
+R entry E 07:17 | The next candle: if it closes negative, no trade; when it closes positive and above the line, take the trade there. | "nekst kaindal agar negetiv kloj huee to naheen pojitiv kloj ho rahee hai oopar kloj ho rahee hai"
+R stop E 07:14 | The stop goes under the candles before the one you enter on. | "aapakaa stop los jo pichhalee kaindals theek hai isase jahaan tred le rahe hain usake neeche"
+R management E 07:57 | With each new candle the stop moves under the candle before. | "nekst kaindalestik banee to usakee jo pichhalee kaindals tek hai usake peechhe aapakaa stop los jo hai chalataa jaaegaa"
+R target E 08:45 | Only a stop, no target: trail it all day. | "aapako sirph stop los lagaanaa hai taaraget naheen"
+R no_trade E 11:25 | Small candles with wicks on both sides (a weak trend): do not trade. | "agar donon taraph ko chhotee-chhotee see veeks ban rahee hai oopar bhee veek ban rahee hai yaa chhotee kaindal ban rahee hai to usamen tred naa karen"
+R entry E 12:15 | Live: after the crossover he watches where the next candle closes; his trade forms there. | "usake baad jo kaindalestik banegee vo main dekhoongaa kee vo kahaan pe kloj ho rahee hai"
+R entry E 12:20 | Live: the trade forms if that candle forms beyond the line. | "agar vo kaindalestik is laain se oopar banatee hai"
+R entry E 12:47 | He takes the negative-side (short) trade the same way. | "main negetiv saaid kaa tred le loongaa"
+R stop E 12:54 | Live short: the stop is at the candle before the entry candle. | "meraa stok los jo hai vo usase pichhalee jo kaindal hai"
+R management E 13:02 | On the short side the stop moves to the previous candle's top. | "meraa stop los pichhale kaindal ke top pe moov karataa chalaa jaaegaa negetiv saaid"
+R exit E 13:44 | Normally he exits around 3:30 if the trend lasts that long. | "ham normalee jo hai vo teen 3:30 ke aasapaas hee egjit karate hain"
+R market A - | Desk version: the NSE stock pool on 5-minute candles (NSE5), every stock; out at 15:20 (his 3:30 is after the desk's latest square-off); entry candles ending by 14:45; one trade per stock a day. | ""
+R indicator A - | EMAs 9, 20 and 50 of the 5-minute closes; Heikin Ashi candles (open = mean of the previous HA open and close, close = mean of O, H, L, C; HA high / low = the extremes including them). | ""
+R entry A - | Long: the crossover candle is the first 5-minute candle on which the 9 EMA is above both the 20 and the 50 after it was below at least one of them on the candle before; the line is its Heikin Ashi high. Only the next candle (same session) is checked: if it is a green Heikin Ashi candle without a lower wick (his 'no small two-wick candles') whose HA close is above the line, buy at the next row's open (his entry at that close). Short: the mirror (9 EMA below both; the line at the crossover candle's HA low; a red HA candle without an upper wick closing below it). | ""
+R stop A - | Stop at the crossover candle's HA low (long) / HA high (short), the candle before the entry candle; after each completed candle from the entry on, it moves to that candle's HA low (high) when better. | ""
+R target A - | No target: out on the trailing stop or at 15:20. | ""
+R sizing A - | The desk's sizing applies. | ""
+T with_assumptions | the 'previous high' is read as the crossover candle's Heikin Ashi high and its close as the HA close; the strong-candle filter (no wick on the trend's far side, on the entry candle) and the 15:20 exit (his 3:30; the desk's latest square-off) are assumptions
+V previous high | entry | 05:46 | a line drawn at the previous high on the chart | the crossover candle's Heikin Ashi high
+V weak trend | no_trade | 11:25 | small candles with wicks both sides | the entry candle must have no wick on its far side
+U At 06:28 and 10:05 he speaks of the next candle's top coming out of the line; the rule at 07:07-07:26 and his live short (12:15-13:02) take the trade at that candle's close beyond the line, which the book follows (the lead's review, 6 Dec).

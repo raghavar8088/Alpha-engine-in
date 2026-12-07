@@ -1,0 +1,28 @@
+video: 52pdc4Jc3_4
+topic: india_swing
+module: premium-strategies
+summary: Vijay Thakkar's trend-following swing trading (June 2025): pick stocks on the weekly and monthly charts that trade near an all-time or 52-week high or have made a multi-year breakout, then on the daily chart buy each time the stock breaks its previous swing high (his line is drawn at the swing high's close, not its wick), with a 2% stop (3% also fine, 1% too tight) and a target of twice the risk (4%; 1:2 at least). He stops swing trading a stock once it breaks its nearest swing low, and pauses the whole strategy while NIFTY or the Sensex is below its nearest swing low; capital is split over four (or two) stocks. Written as code for the NSE daily pool with the swing points, the 52-week closing high and the next-open fill as A-rules, but blocked by the lead's review (6 Dec): the stated NIFTY / Sensex pause needs NIFTY's daily closes on the desk's NSE daily pass, which serves its books none, and the book must not trade without it (G44-01 blocked; the code is kept inactive in sg_w2.INACTIVE). The end promotes his webinar.
+instruments: NSE stocks
+timeframes: 1d, 1w, 1M
+style: swing
+= G44-01 | Trend-following swing: from a 52-week closing high, each daily close above the latest swing-high close bought; stop 2%, target 4%; no new trades after a swing-low break
+R filter E 03:51 | The stock trades near its all-time high or near its 52-week high. | "ol taaim haaee ke paas tred kar rahaa ho yaa to phir vo 52 veek haaee ke paas tred kar rahaa ho"
+R filter E 07:05 | His criterion: a 52-week high or a multi-year breakout. | "meraa kraaiteriyaa ye hai ki usake andar 52 veek haaee yaa phir maltee eeyar brekaaaut honaa chaahie"
+R timeframe E 08:12 | Stock selection is on the weekly and monthly charts; the trade plan on the daily chart. | "stok silekshan kaa kraaiteriyaa aapakaa veekalee aur manthalee men rahegaa"
+R entry E 08:32 | On the daily chart, start the swing trade as the stock breaks its previous swing high. | "delee taaim phrem men aanaa hai aur jaise stok apanaa preeviyas sving haaee brek karataa hai"
+R entry E 11:28 | The line is drawn at the swing high's close, where price went up and closed, not at the exact high. | "mainne sving haaee pe banaaee hai. matalab jahaan pe praais haaee gayaa thaa aur kloj huaa thaa"
+R stop E 09:34 | With a 2% stop the target is 4% (with 3%, 6%). | "agar aap 2% kaa stop los rakhate ho to aapakaa taaraget 4% aa jaaegaa"
+R stop E 09:42 | A 1% stop is too small: he does not suggest it. | "1% kaa main sajest naheen karoongaa"
+R management E 14:01 | Once a stock breaks its nearest swing low, stop swing trading it. | "stok niyarest sving lo brek kar detaa hai to aapako usamen sving tred karanaa band kar denaa chaahie"
+R no_trade E 15:44 | If NIFTY or the Sensex breaks its nearest swing low, stop the strategy for a while. | "apanaa niyarest sving lo brek kar diyaa to aap thore taaim ke lie apanee sving treding stretajee ko stop kar deejie"
+R sizing E 12:49 | Conservative: Rs 2 lakh split over four stocks (or two for a concentrated book). | "to aap usako chaar stok men divaaid kar do"
+R market A - | Desk version: the NSE daily stock pool (NSED), liquid stocks, long only, held overnight; one position a stock. | ""
+R filter A - | A stock is selected from a daily close at its highest close of the last 250 sessions (the 52-week high; a multi-year breakout makes one too) until a daily close below its latest swing-low close. | ""
+R setup A - | Swing high (low): a daily close above (below) the closes of the 3 sessions on each side of it, known 3 sessions later; the line is the latest swing high's close. | ""
+R entry A - | While the stock is selected, a daily close above the line after a close at or below it: buy at the next session's open. | ""
+R stop A - | Stop 2% under the fill, target 4% above it (his 2% example); no time exit. | ""
+T blocked | the video pauses the whole strategy while NIFTY or the Sensex is below its nearest swing low and restarts it with freshly selected stocks once the market is strong again (15:37-15:58); the desk's NSE daily pass gives its books no NIFTY daily closes (no context, no companion market), so the pause cannot run and the book would keep buying through index downtrends (lead's review, 6 Dec; the A-rules above describe the kept, inactive code in sg_w2.INACTIVE, which lacks the pause); also: the swing points (3 closes on each side), the 250-session closing high for the 52-week high and the next-open fill are not in the video
+V nearest swing low | management | 14:01 | swing lows are read on the chart | the latest close lower than the 3 closes on each side
+V multi-year breakout | filter | 07:05 | the resistance's age is not given | covered by the 250-session closing high
+V breaks the previous swing high | entry | 08:32 | an intraday break or a close above the line is not said | a daily close above the line, bought at the next open
+U The NIFTY / Sensex swing-low pause (15:44) is stated as a rule; it needs NIFTY's daily closes on the desk's NSE daily pass (blocked until then). The market-cycle judgement (trend-following phases, 14:48) is read by eye.

@@ -1,0 +1,14 @@
+video: 2RhsShIGy8A
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Campus (2018, 7 minutes, read from a Whisper transcript) introduces its gap screener, part 1 of a strategy series: every minute an algorithm sorts the 150 NIFTY and Midcap stocks into gap up (today's open above yesterday's close, e.g. 102 after 100) or gap down, and bullish (going higher through the day) or bearish (going lower), giving four combinations - gap up bullish, gap up bearish, gap down bullish, gap down bearish. The video stops at the classification; what to trade from it is left to part 2 (the screener). No entry, stop or target.
+instruments: NSE stocks (NIFTY 50 and NIFTY Midcap)
+timeframes: 1m
+style: intraday
+= G92-01 | Gap screener: NIFTY and Midcap stocks sorted every minute into gap up / gap down and bullish / bearish
+R market E 00:29 | About 50 NIFTY stocks and 100 Midcap stocks. | "We have around 50 stocks under Nifty and 100 stocks under Midcap"
+R setup E 00:39 | Screened every minute into compartments. | "It screens them every minute and categorizes them in different compartments"
+R setup E 01:07 | A gap up: closed at 100 yesterday, opened at 102 today. | "if yesterday it closed at 100, today it opened at 102"
+R setup E 02:11 | Bullish: the stock keeps going higher. | "So a stock is called as bullish if it keeps going high"
+R setup E 06:07 | Four combinations. | "gap up and bearish gap up and bullish gap down and bearish gap down and bullish"
+T concept | a screener classification with no trade plan (entry, stop or target); 'keeps going high' is not defined; part 2 (6PX3SBQlo-k, read from its Whisper transcript) only shows the screener live (Ambuja Cement gap up in a falling market, Sun Pharma gap down and bearish) and adds no entry, stop or exit

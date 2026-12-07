@@ -261,6 +261,132 @@ def j78_02_x(m, B, p, cache):
     return XExits(target_r=1.0, close_stop=(B[5],))
 
 
+# ═══ J78-03 Fun Techni: gap up / gap down scanner (an open 2.5% beyond the close and beyond the previous day's high / low, a
+# 2.5% average range, a record first-candle volume); the third 5-minute candle: its gap-fill side on a touch, its
+# gap-direction side after a 5-minute close beyond; stop its other end; no target until 13:00, then booked at the morning's
+# high (low) when broken, else 15:10; after that stop, the other side at 1:2 ════════════════════════════════════════════
+
+def _j7803_days(m, B, cache):
+    """Per qualifying session (the scanner, 09:12-13:28): the 09:25 candle's levels and the first trade, walked on the
+    5-minute candles with the engine's touch tests - the gap-fill side (a sell under the candle on a gap up, a buy over it
+    on a gap down) on a touch of its 0.2% trigger, the gap-direction side after a 5-minute close beyond its trigger (his
+    1-2 minute hold, 26:43), entered at the next open; a candle that touches the gap-fill trigger counts as that first.
+    Read by the signals and by the exits (the after-1 PM target)."""
+    b = B[5]
+    key = ("j7803_days", int(b.tf), len(b.c))
+    if key in cache:
+        return cache[key]
+    _, h, l, c = _ohlc(b)
+    vol = L.bar_vol(m, b, cache)
+    _, DH, DL, _, _, _ = L.daily(m, cache)
+    half = getattr(m, "half", None)
+    out = []
+    for d in range(10, m.n_days):
+        pd = L.prev_hlc(m, d)
+        js = L.days(b, d)
+        if pd is None or len(js) < 4 or not _starts_open(b, js) or int(b.ist0[js[2]]) != T(9, 25):
+            continue
+        hi1, lo1, c1 = pd
+        j0, j1, j2 = js[0], js[1], js[2]
+        op = float(b.o[j0])
+        if not (c1 > 0 and op > 0):
+            continue
+        if op / c1 > 1.025 and op > hi1:                    # gap up: 2.5% over the close (31:56) and above its high (12:58)
+            gap = 1
+        elif c1 / op > 1.025 and op < lo1:                  # gap down: close / open over 1.025 and under its low (09:30-10:31)
+            gap = -1
+        else:
+            continue
+        hl = DH[d - 10:d] / DL[d - 10:d]                    # the 10 sessions before: average high / low over 1.025 (10:40)
+        if not (np.all(np.isfinite(hl)) and float(np.mean(hl)) > 1.025):
+            continue
+        if j0 < 75 or not vol[j0] > float(np.max(vol[j0 - 75:j0])):    # the first candle over the 75 before (11:10-11:52)
+            continue
+        if (min(l[j0], l[j1]) <= c1) if gap > 0 else (max(h[j0], h[j1]) >= c1):
+            continue                                        # the gap filled in the first two candles: ignored (32:06-32:36)
+        H3, L3 = float(h[j2]), float(l[j2])                 # the third candle, 09:25-09:30 (24:35-24:39)
+        up, dn = H3 * 1.002, L3 * 0.998                     # his 302.7 over a 302 high (39:37)
+        ends = [k for k in js if int(b.ist0[k]) < L.LAST_ENTRY]
+        if not ends or ends[-1] <= j2:
+            continue
+        fside = -gap                                        # the gap-fill side: taken at once (25:36-25:44, 39:11)
+        ftrig, dtrig = (dn, up) if gap > 0 else (up, dn)
+        first, first_jj, entry_jj = 0, None, None
+        for jj in range(j2 + 1, ends[-1] + 1):
+            hf = float(half[int(b.i1[jj])]) if half is not None else 0.0
+            h_, l_ = float(h[jj]) + hf, float(l[jj]) - hf
+            if (l_ <= ftrig) if fside < 0 else (h_ >= ftrig):
+                first, first_jj, entry_jj = fside, jj, jj   # the gap-fill trigger touched (counts first in its candle)
+                break
+            if (c[jj] > dtrig) if gap > 0 else (c[jj] < dtrig):
+                if jj < ends[-1]:
+                    first, first_jj, entry_jj = gap, jj, jj + 1   # held beyond: the gap-direction side, next open
+                break
+        out.append(dict(d=d, js=js, gap=gap, j2=j2, H3=H3, L3=L3, up=up, dn=dn, last=ends[-1], first=first,
+                        first_jj=first_jj, entry_jj=entry_jj))
+    cache[key] = out
+    return out
+
+
+def j78_03(m, B, p, cache):
+    b = B[5]
+    _, h, l, _ = _ohlc(b)
+    half = getattr(m, "half", None)
+    out = []
+    for s in _j7803_days(m, B, cache):
+        gap, j2, H3, L3, up, dn, last = s["gap"], s["j2"], s["H3"], s["L3"], s["up"], s["dn"], s["last"]
+        exp = int(b.i1[last])
+        # the gap-fill side's stop-entry rests from 09:30 (40:19-40:33) until 14:45, or until the gap-direction side starts
+        f_exp = int(b.i1[s["first_jj"]]) if s["first"] == gap else exp
+        if gap > 0:
+            out.append(sig(b, j2, -1, H3, "J7803_GAP_FILL_SHORT", entry_stop=dn, expire_k=f_exp))
+        else:
+            out.append(sig(b, j2, 1, L3, "J7803_GAP_FILL_LONG", entry_stop=up, expire_k=f_exp))
+        if s["first"] == 0:
+            continue
+        if s["first"] == gap:                               # the gap-direction side held: a market order at the next open
+            out.append(sig(b, s["first_jj"], gap, L3 if gap > 0 else H3,
+                           "J7803_GAP_DIRECTION_" + ("LONG" if gap > 0 else "SHORT")))
+        # the second trade (26:14, 35:12-35:23): when the first trade's stop (the candle's other end) is touched, on its
+        # entry candle or later, the other side's stop-entry is placed after the next candle (the engine takes a new order
+        # only after the exit row), stop at the third candle's far end, target 2R from its trigger
+        side = s["first"]
+        for jj in range(s["entry_jj"], last + 1):
+            hf = float(half[int(b.i1[jj])]) if half is not None else 0.0
+            h_, l_ = float(h[jj]) + hf, float(l[jj]) - hf
+            if (l_ <= L3) if side > 0 else (h_ >= H3):
+                if jj + 1 < last:
+                    if side > 0:
+                        out.append(sig(b, jj + 1, -1, H3, "J7803_GAP_SECOND_SHORT", entry_stop=dn, expire_k=exp,
+                                       target_px=dn - 2 * (H3 - dn)))
+                    else:
+                        out.append(sig(b, jj + 1, 1, L3, "J7803_GAP_SECOND_LONG", entry_stop=up, expire_k=exp,
+                                       target_px=up + 2 * (up - L3)))
+                break
+    return sorted_out(out)
+
+
+def j78_03_x(m, B, p, cache):
+    """No fixed target for the first trade. From 13:00 a first trade entered before 13:00 is booked at the session's high
+    (long) / low (short) of the 09:15-12:55 candles once price breaks it (21:35-21:46, 28:20, 33:58): a moving target set
+    on the 12:55 candle, live from the 13:00 row. Only the first trade's side gets the level, so the second trade (always
+    the other side) keeps its 1:2 (sig.target_px)."""
+    b = B[5]
+    _, h, l, _ = _ohlc(b)
+    lv = {1: np.full(len(b.c), np.nan), -1: np.full(len(b.c), np.nan)}
+    for s in _j7803_days(m, B, cache):
+        if s["first"] == 0 or int(b.ist0[s["entry_jj"]]) >= T(13, 0):
+            continue
+        js = s["js"]
+        noon = [i for i, j in enumerate(js) if int(b.ist0[j]) == T(12, 55)]
+        if not noon:
+            continue
+        morning = js[:noon[0] + 1]                          # the 09:15-12:55 candles
+        level = float(np.max(h[morning])) if s["first"] > 0 else float(np.min(l[morning]))
+        lv[s["first"]][js[noon[0]:]] = level
+    return XExits(target_r=None, tgt_level=(b, lv[1], lv[-1]))
+
+
 # ═══ J79-01 King Research: NIFTY's first 5-minute candle green; among NIFTY's top 10 gainers at 09:20, a green first
 # candle under 2%: its high broken by 10:30, stop its low, out at 13:00 ═══════════════════════════════════════════════
 
@@ -337,6 +463,81 @@ def j79_03(m, B, p, cache):
 
 def j79_03_x(m, B, p, cache):
     return XExits(target_r=None)                            # the target is 2% from the fill (sig.info target_frac)
+
+
+# ═══ J79-05 / J79-06 / J79-07 King Research (Harry Sir): ULTA-PULTA - after a 5% day, a next-day open beyond its high
+# (low) sold back at that high (bought back at its low), stop the session's high (low) so far; target the 5% day's
+# midpoint (J79-05), none (J79-06) or 1:2.5 (J79-07); out at 15:15 ═════════════════════════════════════════════════════
+
+def _j79_ulta(m, B, tag, mid_target):
+    """The ULTA-PULTA entry. Session d - 1 closed 5% or more above (below) session d - 2's close (NSE's top gainers /
+    losers, 08:45, 23:29) and session d opens above d - 1's high (below its low) by any amount (09:50, 11:05, 16:46).
+    After each 5-minute candle a sell-stop at d - 1's high (a buy-stop at its low) is placed for the next candle, its
+    stop the session's high (low) through that candle ("the same day's high", 10:19), until a candle reaches the level
+    or 09:30 - fills on the 09:20 and 09:25 candles only ("within hardly 5-10 minutes of the morning", 28:32, 12:55);
+    one trade a day (the record's limits). A 09:15 candle that closes beyond the level gives no trade that day: the
+    video's entry is at the level (10:09, 11:12, 12:16), and that touch came before the desk could act."""
+    b = B[5]
+    _, h, l, _ = _ohlc(b)
+    out = []
+    for d in range(2, m.n_days):
+        pd, pp = L.prev_hlc(m, d), L.prev_hlc(m, d - 1)
+        if pd is None or pp is None or not pp[2] > 0:
+            continue
+        hi1, lo1, c1 = pd
+        chg = c1 / pp[2] - 1
+        js = L.days(b, d)
+        if len(js) < 2 or not _starts_open(b, js):
+            continue
+        op = float(b.o[js[0]])
+        if chg >= 0.05 and op > hi1:                        # a 5% up day, then an open above its high: sell back
+            side, lvl = -1, float(hi1)
+        elif chg <= -0.05 and op < lo1:                     # a 5% down day, then an open below its low: buy back
+            side, lvl = 1, float(lo1)
+        else:
+            continue
+        c0 = float(b.c[js[0]])
+        if (c0 < lvl) if side < 0 else (c0 > lvl):          # the 09:15 candle closed through the level: no trade
+            continue
+        tgt = (hi1 + lo1) / 2 if mid_target else None       # the 5% day's (high + low) / 2 (10:26, 12:22)
+        ext = None
+        for i in range(len(js) - 1):
+            j, nxt = js[i], js[i + 1]
+            if int(b.ist0[nxt]) >= T(9, 30):                 # fills on the 09:20 and 09:25 candles only (28:32)
+                break
+            if side < 0:
+                ext = float(h[j]) if ext is None else max(ext, float(h[j]))
+            else:
+                ext = float(l[j]) if ext is None else min(ext, float(l[j]))
+            out.append(sig(b, j, side, ext, tag + ("_SHORT" if side < 0 else "_LONG"), entry_stop=lvl,
+                           expire_k=int(b.i1[nxt]), target_px=tgt))
+            if (l[nxt] <= lvl) if side < 0 else (h[nxt] >= lvl):
+                break                                       # this order fills on the next candle: no later order
+    return sorted_out(out)
+
+
+def j79_05(m, B, p, cache):
+    return _j79_ulta(m, B, "J7905_ULTA_PULTA_MID", True)
+
+
+def j79_05_x(m, B, p, cache):
+    return XExits(target_r=None)                            # the target is the 5% day's midpoint (sig.target_px)
+
+
+def j79_06(m, B, p, cache):
+    return _j79_ulta(m, B, "J7906_ULTA_PULTA_OPEN", False)
+
+
+def j79_06_x(m, B, p, cache):
+    return XExits(target_r=None)                            # target open (11:21): the stop or 15:15
+
+
+def j79_07(m, B, p, cache):
+    return _j79_ulta(m, B, "J7907_ULTA_PULTA_2R5", False)
+
+
+def j79_07_x(m, B, p, cache):
+    return XExits(target_r=2.5)                             # his 1:2.5 (26:14)
 
 
 # ═══ J84-01 Prabhat Sir: NIFTY 50 stock's previous-day 2%+ move, the 15-minute doji broken by a close, out on a 15-minute
@@ -1172,12 +1373,21 @@ RECORDS = [
     dict(sid="J78-02", name="Open = low first 5-minute candle (body 60%+, range under 2%, no gap down): stop-buy at its high for the next two candles (to 09:30), stop its low, 1R, out on a close back under its high",
          fn=j78_02, ex=j78_02_x, markets=("NSE5",), tfs=(5,), limits=_ONE, chan="Fun Techni By Adarsh", video="xZqMBPrdlbI",
          module="intraday-stocks"),
+    dict(sid="J78-03", name="Gap scanner (an open 2.5% beyond the close and beyond the previous day's high / low, a 10-day average range over 2.5%, the first 5-minute candle's volume over the 75 before, the gap not filled in two candles): the 09:25 candle's gap-fill side on a 0.2% touch, its gap-direction side after a 5-minute close 0.2% beyond (next open), whichever first, stop its other end; no target until 13:00, then booked at the morning's high (low) when broken, else held to 15:10; after that stop the other side, 1:2",
+         fn=j78_03, ex=j78_03_x, markets=("NSE5",), tfs=(5,), limits=Limits(2), chan="Fun Techni By Adarsh", video="aNMzA8H7ehA",
+         module="intraday-stocks"),
     dict(sid="J79-01", name="NIFTY's first 5-minute candle green; among NIFTY's 10 top gainers at 09:20, a green first 5-minute candle under 2%: stop-buy at its high until 10:30, stop its low, out at 13:00",
          fn=j79_01, ex=j79_01_x, markets=("NSE5",), tfs=(5,), limits=_ONE, chan="King Research Academy", video="VirmTIz7Vjc",
          module="intraday-stocks", clock=("ist", 13 * 60 - 1), needs=("sj_morning", "sj_nifty")),
     dict(sid="J79-03", name="9:25 setup: NIFTY's first 5-minute candle green; a stock's 09:15 candle red by 0.5%+ and its 09:20 candle green: stop-buy 0.05% above the day's high until 10:45, stop the two candles' low, target 2% (mirror short on a red NIFTY candle)",
          fn=j79_03, ex=j79_03_x, markets=("NSE5",), tfs=(5,), limits=_ONE, chan="King Research Academy", video="ATyrCCyJOhw",
          module="intraday-stocks", needs=("sj_nifty",)),
+    dict(sid="J79-05", name="ULTA-PULTA: after a 5%+ day (close to close), a next-day open above its high (below its low): sell-stop at that high (buy-stop at the low) re-placed each 5-minute candle until 09:30 (none when the 09:15 candle closes beyond it), stop the session's high (low) so far, target the 5% day's midpoint, out at 15:15",
+         fn=j79_05, ex=j79_05_x, markets=("NSE5",), tfs=(5,), limits=_ONE, chan="King Research Academy", video="ZMt6WRRgS9Y",
+         module="intraday-stocks", clock=("ist", 15 * 60 + 14)),
+    dict(sid="J79-06", name="ULTA-PULTA held open: the same 5%-day gap fade at the previous day's high (low), stop the session's high (low) so far, no target, out at 15:15",
+         fn=j79_06, ex=j79_06_x, markets=("NSE5",), tfs=(5,), limits=_ONE, chan="King Research Academy", video="ZMt6WRRgS9Y",
+         module="intraday-stocks", clock=("ist", 15 * 60 + 14)),
     dict(sid="J84-01", name="NIFTY 50 stock's previous-day 2%+ move: the next day's 15-minute doji broken by a close, out on a 15-minute close back beyond its other end (protective stop twice as far), half at 1:1, rest trailed",
          fn=j84_01, ex=j84_01_x, markets=("NSE15",), tfs=(15,), limits=_ONE, chan="Nifty Trading by Prabhat Sir G",
          video="g1nvRSLjmSU", module="intraday-stocks"),
@@ -1240,6 +1450,8 @@ RECORDS = [
 #   trade. Kept for the day the index pass is given that context.
 # - J77-04 (incomplete, the lead's review of 6 Dec): the captions are too garbled to read the trade's direction (the
 #   fragments at 02:02 and 03:07-03:25 suggest a fade of the gap, while this code trades continuation); never guessed.
+# - J79-07 (incomplete, the lead's decision of 6 Dec): the 2.5R exit is read off his November 2019 results sheet, not
+#   stated as a rule; the method itself is coded as J79-05 / J79-06.
 INACTIVE = [
     dict(sid="J93-01", name="Pool breadth sets the side at 09:20; the first 09:15-09:55 candle of that colour and size broken (renewed after stops, three tries to 11:00), stop its other end, 3R (index)",
          fn=j93_01, ex=j93_01_x, markets=_IDX, tfs=(5,), limits=Limits(3), chan="Voice of Traders (Spider Software)",
@@ -1247,4 +1459,7 @@ INACTIVE = [
     dict(sid="J77-04", name="Gap beyond the previous day's range: a 5-minute close beyond the 10-minute opening range on the gap's side, the range clear of the previous close, stop its other side, 2.25R",
          fn=j77_04, ex=j77_04_x, markets=("NSE5",), tfs=(5,), limits=_ONE, chan="Strategic Stocks", video="Ts28YPUYbPQ",
          module="intraday-stocks"),
+    dict(sid="J79-07", name="ULTA-PULTA at 1:2.5: the same 5%-day gap fade at the previous day's high (low), stop the session's high (low) so far, target 2.5R, out at 15:15",
+         fn=j79_07, ex=j79_07_x, markets=("NSE5",), tfs=(5,), limits=_ONE, chan="King Research Academy", video="ZMt6WRRgS9Y",
+         module="intraday-stocks", clock=("ist", 15 * 60 + 14)),
 ]

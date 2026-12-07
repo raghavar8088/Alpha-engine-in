@@ -1,0 +1,17 @@
+video: -QdmFbDyY2U
+topic: india_swing
+module: premium-strategies
+summary: An AlgoBulls webinar (Chintan Ruparel, English, 52 minutes) on the RSI: its basics, the ranges it keeps in bull markets (about 40-90, 40 as support) and bear markets (about 10-60, 50 as resistance), examples on NIFTY and Strides Pharma, and RSI swing rejections: the bullish one - RSI falls below 30, crosses back above 30, dips without reaching 30 again, then breaks its most recent high - and the bearish mirror from above 70; a breakout should come with volume. No stop-loss and no target or exit are given (the examples quote the moves that followed).
+instruments: NSE stocks; NIFTY
+timeframes: 1d
+style: swing
+= G98-02 | RSI swing rejection: RSI under 30, back above 30, a dip that stays above 30, then a break of RSI's most recent high buys (the mirror from 70 sells)
+R setup E 29:01 | First the RSI falls into the oversold zone ... | "the first thing happens in rsi swing rejection is the rsi falls into the oversold category"
+R entry E 29:19 | ... crosses back above 30, dips without reaching it, then breaks the most recent high. | "then the second step is that they cross the level of 30 then it again forms a depth but it does not touch the oversold category then it breaks the most recent time"
+R entry E 33:43 | The bearish mirror from the overbought zone. | "rsi rises into the overbought category rsi crosses below the 70 mark forms another height and but then it breaks the most recent law"
+R filter E 35:26 | The break has to come with volume. | "it has to it has to be with volumes"
+T incomplete | no stop-loss and no target or exit are stated; the volume condition is not quantified
+= G98-03 | RSI ranges by market phase: 40-90 in bull markets (40 support), 10-60 in bear markets
+R setup E 17:40 | In a bull market the RSI ranges between 40 and 90. | "our precise stage range is 1 between 40 to 90 levels"
+R setup E 18:20 | In a bear market between 10 and 60. | "in a bearish market the rsi stays rainbow 10 and 60"
+T concept | readings of the RSI's range with no entry, stop or exit

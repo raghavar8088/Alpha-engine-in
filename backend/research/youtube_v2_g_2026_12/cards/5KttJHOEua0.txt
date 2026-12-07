@@ -1,0 +1,13 @@
+video: 5KttJHOEua0
+topic: india_options
+module: prelive-selling
+summary: AlgoBaba (Stoxxo, Hindi, 2022) shows three ways to run a rolling short straddle in the bridge: the Bank Nifty (or NIFTY) at-the-money short straddle closed and sold again whenever the underlying moves a set number of points (10 or 20 points in the demo, so that it shows quickly; traders use 100, 150 or 200), combined profit targets with locks and trails, and bought legs picked by the nearest premium (Rs 20) or delta (0.3). The point values are demo settings, not a method's, so the rolling rule is recorded as a concept (an option-selling idea for the later option-chain book).
+instruments: Bank Nifty options; NIFTY options
+timeframes: intraday
+style: intraday
+= G52-02 | Rolling short straddle: the at-the-money straddle closed and sold again whenever the underlying moves a set number of points
+R market E 01:02 | Bank Nifty: a rolling straddle on the basis of the underlying's movement. | "ek roling staradal kee theek hai on dee besis oph andaralaain moovament"
+R stop E 02:26 | The stop is also set on the underlying's movement: 20 points, then the straddle is fired again. | "yahaan pe bhee andaralaain moovament pe kar le rahaa hoon stop los par 20 point"
+R management E 03:50 | The 10 points are only for the demo, to show the moves quickly. | "yahaan pe sirph aapako samajhane ke lie thaa taaki ham phataaphat se dekh paaenge"
+R management E 06:32 | Many traders use 100, 150 or 200 points. | "kaee log 100 point 150 point 200 point use pe bhee kam karate hain"
+T concept | a platform demo of a re-centring rule: the point distances are demo values ('many use 100-200'), and no entry time, overall stop or exit of a method is given; an option-selling idea (the option-chain book is a later phase)

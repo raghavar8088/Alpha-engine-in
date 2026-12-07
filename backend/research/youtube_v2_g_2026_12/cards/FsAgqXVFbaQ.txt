@@ -1,0 +1,7 @@
+video: FsAgqXVFbaQ
+topic: india_stocks
+module: intraday-stocks
+summary: A Tradetron webinar (2020, 39 minutes) on building a strategy that trades the top gainers and losers of a stock list. The only caption track is a Hindi auto-caption of mostly English speech and is garbled throughout (unrelated words; only fragments such as 'top gainer', 'top loser', '10:30' and 'stop loss' survive), so the ranking, the entry, the stop and the exit cannot be read. Unreadable; Whisper could rescue it.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday

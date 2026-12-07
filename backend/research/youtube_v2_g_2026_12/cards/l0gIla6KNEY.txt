@@ -1,0 +1,18 @@
+video: l0gIla6KNEY
+topic: india_index
+module: index-intraday
+summary: Upsurge Club (Dr. Devendra Pratap Singh, Hindi, 2026) explains his "3:30" idea for option buying: on the 30-minute chart of NIFTY, Bank Nifty or a stock, a 5 EMA that the candles always come back to touch during the day; the 09:15 candle and the 12:45 candle are the two "target candles", and the 50% level of such a candle, with the 5 EMA far away, marks where the move turns or breaks, the move running back toward the 5 EMA (40-50 points on an option chart). The trades are then taken on 5- or 1-minute charts, with his paid Smart Renko Engine indicator for the full version. No entry trigger or stop-loss is given, so nothing is coded.
+instruments: NIFTY; Bank Nifty; NSE stocks; their options
+timeframes: 30m, 5m, 1m
+style: intraday
+= G62-02 | 30-minute 5 EMA pull: the 09:15 and 12:45 candles' 50% levels as the turn or break points, the move expected back to the 5 EMA
+R timeframe E 00:31 | Use the 30-minute chart (index, stock, anything). | "30 minat kaa chaart istemaal karanaa hai"
+R indicator E 01:38 | Plot a 5 EMA. | "yahaan par phaaiv eeemae ko plot karanaa hai"
+R setup E 03:27 | No day ends without the candles touching the 5 EMA. | "to din ke dauraan aisaa koee din naheen hai jisamen 5 eeemae ko yah chhue bagair band ho jaae"
+R setup E 02:58 | Watch the 9:15 candle when the market opens. | "morning men jab 9:15 pe baajaar shuroo huaa to us kaindal ko objarv karanaa hai"
+R setup E 05:04 | The two target candles: the first one and the 12:45 one. | "ek pahalee kaindal aur doosaree 1245 kaindal"
+R entry E 06:12 | The 50% level of the candle marked: the reversal came from it. | "agar main is 50% leval ko maark karataa hoon to yahaan se rivarsal aa gayaa"
+R target E 06:42 | The move can run up to the 5 EMA. | "kahaan tak jaa sakataa hai? 5 eeemae tak jaa sakataa hai"
+R target E 10:37 | On the option chart 40-50 points as a target. | "40 se 50 point nikaal sakataa hoon"
+R indicator E 08:17 | His Smart Renko Engine indicator is added for the full version. | "ham isake saath men istemaal karenge doven smaart rainko injan"
+T incomplete | no entry trigger at the 50% level and no stop-loss are given; the trades are taken on lower timeframes by reading the structure; the full version needs his paid Smart Renko Engine indicator; meant for option buying

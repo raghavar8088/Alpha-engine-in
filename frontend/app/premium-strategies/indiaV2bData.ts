@@ -9,7 +9,7 @@ export type Iv2bStrategy = Iv2Strategy & { batch: string; missing: string[] };
 export type Iv2bNotCoded = Iv2NotCoded & { missing: string[] };
 export type Iv2bChannel = Omit<Iv2Channel, "videos"> & { videos: (Iv2Video & { role: string })[] };
 
-export const IV2B_META = {"built": "2026-12-06", "paperStart": "2026-12-07T03:45:00Z", "channels": 100, "batch": "J", "list": "the owner's 100-channel Indian stock-intraday list (4 Dec 2026)", "videos": 353, "read": 297, "noTranscript": 19, "unreadable": 68, "noStrategy": 50, "whisper": 37, "coded": 112, "notCoded": 207, "incomplete": 94, "duplicates": 19, "blocked": 40, "concept": 54, "checked": 112, "capital": 1000000, "source": "youtube_v2"};
+export const IV2B_META = {"built": "2026-12-07", "paperStart": "2026-12-07T03:45:00Z", "channels": 100, "batch": "J", "list": "the owner's 100-channel Indian stock-intraday list (4 Dec 2026)", "videos": 353, "read": 299, "noTranscript": 17, "unreadable": 65, "noStrategy": 49, "whisper": 43, "coded": 115, "notCoded": 209, "incomplete": 96, "duplicates": 19, "blocked": 40, "concept": 54, "checked": 115, "capital": 1000000, "source": "youtube_v2"};
 export const IV2B: Iv2bStrategy[] = [
  {
   "id": "J01-01",
@@ -23525,6 +23525,500 @@ export const IV2B: Iv2bStrategy[] = [
   ]
  },
  {
+  "id": "J78-03",
+  "version": "v1",
+  "name": "Gap up / gap down scanner: the third 5-minute candle - its gap-fill side on a touch, its gap-direction side after holding beyond - stop its other end; from 1 PM booked at the morning's high (low), else 15:10; after that stop, the other side at 1:2",
+  "full": "Gap scanner (an open 2.5% beyond the close and beyond the previous day's high / low, a 10-day average range over 2.5%, the first 5-minute candle's volume over the 75 before, the gap not filled in two candles): the 09:25 candle's gap-fill side on a 0.2% touch, its gap-direction side after a 5-minute close 0.2% beyond (next open), whichever first, stop its other end; no target until 13:00, then booked at the morning's high (low) when broken, else held to 15:10; after that stop the other side, 1:2",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Fun Techni By Adarsh",
+  "video": "aNMzA8H7ehA",
+  "title": "Gap Up and Gap Down Intraday Trading Strategy l Premium Chartink Scanner.Stock analysis [FUN TECHNI]",
+  "uploaded": "2019-10-17",
+  "minutes": 43,
+  "summary": "Fun Techni By Adarsh: the gap up / gap down intraday strategy with a Chartink scanner (day 5 of his free course, 17 Oct 2019, Hindi, 43 min). The video has no captions; read from the Whisper transcript of 6 Dec (large-v3-turbo, 5614 words), readable apart from loops at 00:30, 19:50, 27:50 and 41:03 and windows cut at about 200 characters. The scanner (09:30-13:28): F&O stocks (NIFTY 500 when none qualify, 15:01) opening 2.5% beyond the previous close and beyond the previous day's high (gap up) or low (gap down), with a 10-day average high / low range over 2.5% and a first 5-minute candle whose volume beats the 75 candles before. The trade (24:27-26:43, 29:40-30:35, 35:03-35:23, 38:28-41:33): leave the first two candles (too volatile) and mark the third 5-minute candle (09:25-09:30); its gap-fill side (a sell under it on a gap up, a buy over it on a gap down) is taken at once, a little beyond it (a 302 high, a 302.7 trigger), while the gap-direction side waits 1-2 minutes for price to hold beyond the level; the risk is the candle's range (3 rupees: 300 shares for Rs 1,000); the first trade keeps its target open - from 1 PM it is booked when price breaks the low (short) / high (long) made before (21:35, 28:20, 33:58), otherwise it is out at 3:10 PM; when it is stopped, the other side is taken at 1:2; at most two entries a stock and two stocks a day; a gap filled within the first two candles is skipped. Examples from October 2019: DLF, BPCL, IBUL Housing Finance, Indigo, TVS Motor, Concor, Glenmark. Coded as J78-03.",
+  "timeframes": [
+   "1d",
+   "5m"
+  ],
+  "overnight": false,
+  "market": "NSE stocks (5-minute pool)",
+  "module": "intraday-stocks",
+  "moduleLabel": "Intraday Stocks",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Trade in futures (F&O stocks).",
+    "quote": "doston hamako treding karanaa hai phyoochar men",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "07:42"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "When the F&O list gives none, run it on NIFTY 500.",
+    "quote": "niptee 500 ke yahaan par upan karake niptee 500 men",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "15:01"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE 5-minute stock pool (NSE5), every stock that passes the scanner (his F&O list, NIFTY 500 as his fallback).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Gap down: the previous close over today's open above 1.025 (an open about 2.5% under the close).",
+    "quote": "1 day ko close divided by latest open greater than 1.025",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "10:08"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "And today's open under the previous day's low.",
+    "quote": "aaj kaa jo opan hai naa kal kaa lo ke neeche opan honaa chaahie",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "10:31"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Gap up: today's open above the previous day's high.",
+    "quote": "laaitest opan git dan van deko haaee yaani ki kal kaa jo haaee thaa usase upar honaa chaahie",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "12:58"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "I",
+    "text": "Gap up: today's open more than 2.5% over the previous close (the scanner's number at 12:28 is garbled; at 31:56 he measures a gap-up stock against 2.5%).",
+    "quote": "yah gyaap apan huaa thaa yahaan mejar karoon to yah laagabhag 2.5 parasanse jyaadaa hai",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "31:56"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Leave the first two candles: both are very volatile.",
+    "quote": "staarting kaa jo kendal hai vo to chhor deejie yah donon bahut buletel hote hain",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "24:36"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Mark the third candle; its colour does not matter.",
+    "quote": "aur candle color hamako maahine naheen dekhataa hai ab isako mark kar deejie third candle par",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "24:39"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Mark its high and low.",
+    "quote": "mujhe karanaa kyaa thaa kuchh karanaa naheen thaa yah haaee lokon men maar kar diyaa",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "35:09"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The gap-fill side, when it comes first, is traded at once without waiting (DLF's gap up: the move down to cover the gap, 25:36; the gap-direction side waits, 26:43).",
+    "quote": "yah agar pahale aayaa to main isako karanaa hee hai isako main vet naheen karoongaa",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "25:44"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "On a gap down the buy (the gap-fill side) goes in first, without waiting.",
+    "quote": "gairan opanee huaa hai to mujhe buying trade ko pahale lagaa dene kaa theek hai buying trade ke lie ham wait naheen karenge",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "39:11"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The gap-direction side waits one or two minutes for price to hold beyond the level.",
+    "quote": "aapane ek minit vet karanaa ek minit do minit karanaa agar do minit ke baad men praais upar susting karanaa",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "26:43"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "I",
+    "text": "A little beyond the level: a 302 high, a 302.7 trigger.",
+    "quote": "abhee ke jo haaee praais se 302 hai 302.7 main rakhatee hai",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "39:37"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Sold and it did not work: then buy above (the other side) - the second trade.",
+    "quote": "yahaan par ne shel kiyaa chalaa naheen to upar baaee karanaa hee hai",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "35:12"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "After the 09:25 candle closes: the gap-fill side as a stop-entry 0.2% beyond the candle (a sell-stop under its low on a gap up, a buy-stop over its high on a gap down), resting until 14:45 or until the other side starts; the gap-direction side only after a 5-minute candle closes 0.2% beyond the candle's other end, entered at the next open (a candle that touches the gap-fill trigger counts as that trade first); stop at the candle's other end. When that stop is hit, the other side's stop-entry is placed after the next candle, stop at the candle's far end, target 2R from its trigger; at most two trades a stock a day, the second only after a stop.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "I",
+    "text": "The risk is the third candle's range, read at 9:28 and re-checked at 9:30 (40:33), so the stop is its other end.",
+    "quote": "teen min vet karo yaani ki 928 hone ke baad aap isako dekho ki abhee renj kitanaa hai",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "39:26"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The first trade: no target booked, kept open.",
+    "quote": "tarket aabhee 20-30 lagaa ke chhor do aapakaa esaa chhor do baaik mat karanaa aisaa kar opan kar rakho",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "39:59"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "I",
+    "text": "The second trade's risk to reward is 1:2 (35:23: because it is the second trade).",
+    "quote": "to karane ke baad yahaan par maaraa rikhtoo rivaad vaan shoo too rahegaa",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "35:20"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "I",
+    "text": "The first always open, the second always 1:2.",
+    "quote": "vaan shootoo phaasted aap hamesaa upan rakhoge sekent hamesaa aapakaa kyaa rahegaa vaan shootoo",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "26:14"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Wait until 1 PM; after that the trade is booked when price breaks the previous low (short) / high (long) - \"this became your target\" (28:20).",
+    "quote": "mainne aapako bataa thaa ek baze to vet karanaa ab ek bajane ke baad yahaan par ek baj gayaa",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "21:35"
+     },
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "28:20"
+     },
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "33:58"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Out at 3:10 PM if nothing more comes.",
+    "quote": "teen bajaa teen baj ko das minit pe aap nikal jaaegaa",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "30:35"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "The first trade has no fixed target. From the 13:00 candle a first trade entered before 13:00 has a resting target at the session's high (long) / low (short) of the 09:15-12:55 candles, filled at the 13:00 open when price is already beyond it; a first trade entered later, and the second trade (1:2), keep their exits; all are out at 15:10.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "E",
+    "text": "At most two stocks and two entries a stock.",
+    "quote": "maiksimam do stok men treding karonge to aapake maaksimam entree rahegaa do",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "17:12"
+     }
+    ]
+   },
+   {
+    "kind": "sizing",
+    "label": "Position sizing and risk",
+    "tag": "E",
+    "text": "A fixed rupee risk over the candle's range sets the share count (Rs 1,000 / 3 rupees: about 300 shares).",
+    "quote": "ki 3 rupayaa to meraa agar 1000 rupayaa rik se to 300 stok meraa aa jaaenge",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "39:26"
+     }
+    ]
+   },
+   {
+    "kind": "sizing",
+    "label": "Position sizing and risk",
+    "tag": "A",
+    "text": "The desk's own sizing applies (not his rupee risk).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "The last 10 days' average high / low range above 2.5% (1.025).",
+    "quote": "pichhale 10 din kaa jo aabharej haaee aur lo kaa jo renj rahegaa n vo 2.5 honaa",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "10:40"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "The first 5-minute candle's volume must be big ...",
+    "quote": "phaast kendal matalab pahalaa jo paans minit kendal hai n usakaa jo vaaloom hai baraa honaa chaahie",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "11:10"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "... above the largest volume of the 75 candles before.",
+    "quote": "pishale 75 chainal kaa jo bhee maximum volume hai use baraa honaa chaahie",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "11:52"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "A",
+    "text": "The scanner as coded: today's open over 1.025 x the previous close and above its high (gap up), or under the close / 1.025 and under its low (gap down); the mean of high / low over the 10 sessions before above 1.025; the first 5-minute candle's volume above every one of the 75 candles before it; no trade when the first two candles reach the previous close.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "I",
+    "text": "A gap filled completely in the first one or two candles is ignored (32:36).",
+    "quote": "pahale ek doo kaindal men ye jo gyaap thaa n phil kar diyaa ek do kaindal men phil kar diyaa pooraa",
+    "times": [
+     {
+      "v": "aNMzA8H7ehA",
+      "t": "32:06"
+     }
+    ]
+   }
+  ],
+  "vague": [
+   {
+    "term": "a little beyond",
+    "at": {
+     "v": "aNMzA8H7ehA",
+     "t": "39:37"
+    },
+    "why": "\"302, 302.7\" in one garbled example",
+    "coded": "0.2% beyond the candle's high (low)"
+   },
+   {
+    "term": "gap filled",
+    "at": {
+     "v": "aNMzA8H7ehA",
+     "t": "32:06"
+    },
+    "why": "\"filled completely\" - to the close or to the previous high / low",
+    "coded": "the previous close reached by the first two candles"
+   },
+   {
+    "term": "1-2 minutes",
+    "at": {
+     "v": "aNMzA8H7ehA",
+     "t": "26:43"
+    },
+    "why": "\"one or two minutes\" cannot be seen on 5-minute candles",
+    "coded": "one 5-minute close beyond the trigger, entered at the next open"
+   },
+   {
+    "term": "previous low / high",
+    "at": {
+     "v": "aNMzA8H7ehA",
+     "t": "21:40"
+    },
+    "why": "the level is pointed at on the chart; the previous day's is ruled out at 33:58 (Indigo's gap did not fill)",
+    "coded": "the session's low / high made before 1 PM (the 09:15-12:55 candles)"
+   },
+   {
+    "term": "entry window",
+    "at": {
+     "v": "aNMzA8H7ehA",
+     "t": "25:44"
+    },
+    "why": "no deadline is given",
+    "coded": "orders until 14:45"
+   }
+  ],
+  "claims": [
+   {
+    "value": "30% (a month) (claimed, not verified)",
+    "at": {
+     "v": "aNMzA8H7ehA",
+     "t": "41:52"
+    }
+   },
+   {
+    "value": "targets booked at 1:2 at least, sometimes 1:5 to 1:15 (claimed, not verified)",
+    "at": {
+     "v": "aNMzA8H7ehA",
+     "t": "41:57"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk (registry/desk_library.txt) and the rest of list J",
+  "paperStart": "2026-12-08T03:45:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 11,
+   "trades": 8
+  },
+  "batch": "J",
+  "missing": [
+   "the gap-up size is read from 31:56 (the scanner's number at 12:28 is garbled)",
+   "\"the previous low / high\" after 1 PM is coded as the session's low / high made before 1 PM",
+   "his 1-2 minute hold for the gap-direction side is one 5-minute close beyond the trigger, entered at the next open",
+   "\"a gap filled\" is coded as the previous close reached",
+   "the second trade's stop-entry is live only from the second 5-minute candle after the stop (the engine takes a new order only after the exit row) - in the video both orders rest from 09:30, so after a fast break the book fills later, beyond the trigger, with its 1:2 target still measured from the trigger, or not at all once price is past that target",
+   "a candle that touches the gap-fill trigger counts as that trade even if it also runs through the other trigger, and a trigger and the other end in one candle count the stop first (the order inside a candle is unknown)",
+   "every qualifying pool stock trades, up to the desk's open positions - he trades F&O stocks first, NIFTY 500 only when none qualify, and at most two a day (17:12, 31:04): not coded (no F&O list offline and no stated pick of the two)",
+   "the order window to 14:45 is the desk's"
+  ]
+ },
+ {
   "id": "J79-01",
   "version": "v1",
   "name": "NIFTY's first 5-minute candle green; a top-gainer stock's first 5-minute candle green and under 2%: buy above its high until 10:30, stop at its low, out at 13:00",
@@ -24122,6 +24616,543 @@ export const IV2B: Iv2bStrategy[] = [
    "the deadline \"10:45 or 11:00\" is coded as 10:45",
    "the 1.5% at 34:13 is unexplained (not used)",
    "the sell side is the mirror (13:01)"
+  ]
+ },
+ {
+  "id": "J79-05",
+  "version": "v1",
+  "name": "ULTA-PULTA: after a 5% day, a next-day open beyond its high (low) sold back at that high (bought back at the low), stop the session's high (low), target the 5% day's midpoint, out at 15:15",
+  "full": "ULTA-PULTA: after a 5%+ day (close to close), a next-day open above its high (below its low): sell-stop at that high (buy-stop at the low) re-placed each 5-minute candle until 09:30 (none when the 09:15 candle closes beyond it), stop the session's high (low) so far, target the 5% day's midpoint, out at 15:15",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "King Research Academy",
+  "video": "ZMt6WRRgS9Y",
+  "title": "ULTA-PULTA Intraday Trading Strategy 💥 | How to Make Money in Day Trading (Part 1) | Trading Tips",
+  "uploaded": "2019-12-06",
+  "minutes": 30,
+  "summary": "King Research Academy (Harry Sir): the \"ULTA-PULTA\" intraday strategy, part 1 (6 Dec 2019, Hindi, 30 min). The video has no captions; read from the Whisper transcript of 6 Dec (large-v3-turbo, 4438 words), clear in the rule passages (one loop at 13:38; promotion and advice fill 02:31-08:05, 20:20-22:44 and 28:39-30:10). After the close, take the stocks that moved 5% or more up or down (NSE's top gainers and losers: NIFTY 50, the Next 50 or 100-200 favourites, 08:45-09:08, 23:14-23:58); the next day the stock must open beyond that day's high (after an up day) or low (after a down day), by any amount (09:50, 11:05, 16:46); as it comes back, sell at the previous day's high (buy at its low) - a fade of the gap (10:05-10:16, 12:08-12:16); stop the same day's high (low) (10:18); target at least the 5% day's midpoint, (high + low) / 2 (10:26, 12:22), or, as he trades it, no target and out at 3:15 (11:21-11:35); his November 2019 sheet also uses 1:2.5 (26:14). Examples (Dec 2019): Tata Motors sold at the previous high 170.30, stop 172; Tata Motors DVR sold at 70.70; Yes Bank bought at 59. Coded as two accounts with the same entry and stop: the midpoint target (J79-05) and no target to 15:15 (J79-06); the 1:2.5 of his results sheet is not a stated rule (J79-07 incomplete).",
+  "timeframes": [
+   "1d",
+   "5m"
+  ],
+  "overnight": false,
+  "market": "NSE stocks (5-minute pool)",
+  "module": "intraday-stocks",
+  "moduleLabel": "Intraday Stocks",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "The list: NSE India's top gainers and top losers.",
+    "quote": "Top Gainer aur Top Loser",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "23:29"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Of NIFTY 50, or further the Next 50 and any favourite 100-200 stocks.",
+    "quote": "aur jaanaa chaahoge to next 50 ke aur bhee bahut saare stock jo bhee aapake phevaret lagaa leze 100-200 share",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "23:44"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE 5-minute stock pool (NSE5), every stock (his NIFTY 50, Next 50 or 100-200 favourites).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "After the close, find the stocks that moved 5% or more.",
+    "quote": "close hone ke baad mujhe dhoobanaa hai minimum 5% se upar kee stocks ko",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "08:45"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Up or down: a green or a red candle.",
+    "quote": "yaa phir positive yaa negative red candle, green candle, whatever",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "08:53"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "A",
+    "text": "The 5% move is the day's close 5% or more above (below) the close before it (the top gainers / losers measure).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "The next day it must open gap-up above the 5% day's high (the high, not the close: 09:35).",
+    "quote": "aur gap up open hoke khulane ke baad high ke gap up ke oopar khulanaa chaahie",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "09:50"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Green: open above its high; red: open below its low.",
+    "quote": "high ke upar khulanaa chaahie red hai to low ke neeche khulanaa chaahie",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "11:06"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Any gap counts (Tata Motors opened hardly 10-15 paise above).",
+    "quote": "hardly 10-15 paise se gaip khulaa, condition phulphil",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "16:46"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "As the stock comes down, the entry is at the previous day's high (a sell: \"thoko\", 17:16).",
+    "quote": "previous day candle ke high ke paas hamaaree entry hogee",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "10:09"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The mirror: after a red 5% day and a gap down below its low, buy at the previous day's low as it comes up (12:08).",
+    "quote": "previous day candle jo red thaa, usake low ke paas hamaaree entry ho jaaegee",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "12:16"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The trade comes, or not, within the first 5-10 minutes of the morning (also 12:55).",
+    "quote": "morning men hardly 5-10 minat ke andar aapako pataa chal jaaegaa",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "28:32"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "From the session's first 5-minute candle: after each candle a sell-stop at the 5% day's high (a buy-stop at its low) is placed for the next candle, its stop the session's high (low) so far, until a candle reaches the level or 09:30 (fills on the 09:20 and 09:25 candles only); a 09:15 candle that closes beyond the level gives no trade that day (the entry at the level was missed); one trade per stock a day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "The stop: the same day's high (its low for a buy).",
+    "quote": "immediate stop loss kyaa lagaaenge same day kaa jo high hai vo hamaaraa stop loss lag jaaegaa",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "10:18"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "Target: the 5% day's (high + low) / 2, its 50% - the minimum target.",
+    "quote": "jo green candle hai usakaa high aur low divide by 2 yaani ki 50% jo candle aa jaaegaa vo hamaaraa minimum target rahataa hai",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "10:26"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Out at 15:15 when neither the stop nor the target is hit (his \"leave it till 3:15\", 11:32).",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "5% move",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "08:51"
+    },
+    "why": "the day's range or its change",
+    "coded": "the close 5% or more beyond the close before"
+   },
+   {
+    "term": "same day's high",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "10:19"
+    },
+    "why": "the high of which moment",
+    "coded": "the session's high through the candle before the fill (the order is re-placed after each candle); a fill candle that makes a new session high is booked as stopped on its own row (5-minute rows cannot order its high and the touch)"
+   },
+   {
+    "term": "entry window",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "28:32"
+    },
+    "why": "'in the morning, within hardly 5-10 minutes you will know'",
+    "coded": "fills on the 09:20 and 09:25 candles (orders until 09:30)"
+   },
+   {
+    "term": "3:15",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "11:35"
+    },
+    "why": "\"3 baze 3-15 tak\" here and \"3 baje\" in the results (26:48)",
+    "coded": "15:15"
+   }
+  ],
+  "claims": [
+   {
+    "value": "29% in a month (the variant's words are cut) (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "26:02"
+    }
+   },
+   {
+    "value": "61% with 1:2.5 (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "26:21"
+    }
+   },
+   {
+    "value": "90% with the midpoint target (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "26:31"
+    }
+   },
+   {
+    "value": "105.48% with the target open, closed at 3 PM (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "26:51"
+    }
+   },
+   {
+    "value": "no loss above 1% (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "27:46"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk (registry/desk_library.txt) and the rest of list J",
+  "paperStart": "2026-12-08T03:45:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 6,
+   "trades": 0
+  },
+  "batch": "J",
+  "missing": [
+   "the 5% move is coded close to close (the gainers / losers lists)",
+   "\"the same day's high\" as the session's high before the fill",
+   "the order window is his \"within 5-10 minutes of the morning\" (28:32, 12:55): fills on the 09:20 and 09:25 candles only",
+   "a 09:15 candle that closes through the level gives no trade (his entry at the level came before the desk can act)",
+   "the 15:15 exit for a target not reached is his open-target time",
+   "the stock list is the desk's pool",
+   "the words after \"put up the first candle's 5-minute chart\" (17:10-17:16) are cut, so any condition there is unknown"
+  ]
+ },
+ {
+  "id": "J79-06",
+  "version": "v1",
+  "name": "ULTA-PULTA held open: the same 5%-day gap fade at the previous day's high (low), stop the session's high (low), no target, out at 15:15",
+  "full": "ULTA-PULTA held open: the same 5%-day gap fade at the previous day's high (low), stop the session's high (low) so far, no target, out at 15:15",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "King Research Academy",
+  "video": "ZMt6WRRgS9Y",
+  "title": "ULTA-PULTA Intraday Trading Strategy 💥 | How to Make Money in Day Trading (Part 1) | Trading Tips",
+  "uploaded": "2019-12-06",
+  "minutes": 30,
+  "summary": "King Research Academy (Harry Sir): the \"ULTA-PULTA\" intraday strategy, part 1 (6 Dec 2019, Hindi, 30 min). The video has no captions; read from the Whisper transcript of 6 Dec (large-v3-turbo, 4438 words), clear in the rule passages (one loop at 13:38; promotion and advice fill 02:31-08:05, 20:20-22:44 and 28:39-30:10). After the close, take the stocks that moved 5% or more up or down (NSE's top gainers and losers: NIFTY 50, the Next 50 or 100-200 favourites, 08:45-09:08, 23:14-23:58); the next day the stock must open beyond that day's high (after an up day) or low (after a down day), by any amount (09:50, 11:05, 16:46); as it comes back, sell at the previous day's high (buy at its low) - a fade of the gap (10:05-10:16, 12:08-12:16); stop the same day's high (low) (10:18); target at least the 5% day's midpoint, (high + low) / 2 (10:26, 12:22), or, as he trades it, no target and out at 3:15 (11:21-11:35); his November 2019 sheet also uses 1:2.5 (26:14). Examples (Dec 2019): Tata Motors sold at the previous high 170.30, stop 172; Tata Motors DVR sold at 70.70; Yes Bank bought at 59. Coded as two accounts with the same entry and stop: the midpoint target (J79-05) and no target to 15:15 (J79-06); the 1:2.5 of his results sheet is not a stated rule (J79-07 incomplete).",
+  "timeframes": [
+   "1d",
+   "5m"
+  ],
+  "overnight": false,
+  "market": "NSE stocks (5-minute pool)",
+  "module": "intraday-stocks",
+  "moduleLabel": "Intraday Stocks",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE 5-minute stock pool (NSE5), every stock (his NIFTY 50, Next 50 or 100-200 favourites).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "After the close, find the stocks that moved 5% or more (up or down; close to close, as J79-05).",
+    "quote": "close hone ke baad mujhe dhoobanaa hai minimum 5% se upar kee stocks ko",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "08:45"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "The next day it must open above the 5% day's high (below the low after a red day, 11:07).",
+    "quote": "aur gap up open hoke khulane ke baad high ke gap up ke oopar khulanaa chaahie",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "09:50"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Opened above the green candle's high the next day: the entry is at that high (the mirror buys at the low, 12:16).",
+    "quote": "high ke upar khulaa hai, green candle ke paath upar khulaa hai next day, entry aapakaa high pe milegaa",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "11:12"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The trade comes, or not, within the first 5-10 minutes of the morning (also 12:55).",
+    "quote": "morning men hardly 5-10 minat ke andar aapako pataa chal jaaegaa",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "28:32"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "The same orders as J79-05: a sell-stop at the 5% day's high (buy-stop at its low) re-placed after each 5-minute candle with the session's high (low) so far as the stop, until the level is reached or 09:30 (fills on the 09:20 and 09:25 candles only); a 09:15 candle that closes beyond the level gives no trade that day; one trade per stock a day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "The stop: the same day's high (its low for a buy).",
+    "quote": "immediate stop loss kyaa lagaaenge same day kaa jo high hai vo hamaaraa stop loss lag jaaegaa",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "10:18"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "Otherwise, as he trades it himself: no target (\"target open\").",
+    "quote": "otherwise jo main trade kar rahaa hoon, main target open",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "11:21"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Leave it until 3:15.",
+    "quote": "taaraget liyaa aur chhor do usako 3-15 tak",
+    "times": [
+     {
+      "v": "ZMt6WRRgS9Y",
+      "t": "11:32"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Out at 15:15 (his results sheet closes at 3 PM, 26:48).",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "5% move",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "08:51"
+    },
+    "why": "the day's range or its change",
+    "coded": "the close 5% or more beyond the close before"
+   },
+   {
+    "term": "same day's high",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "10:19"
+    },
+    "why": "the high of which moment",
+    "coded": "the session's high through the candle before the fill (the order is re-placed after each candle); a fill candle that makes a new session high is booked as stopped on its own row (5-minute rows cannot order its high and the touch)"
+   },
+   {
+    "term": "entry window",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "28:32"
+    },
+    "why": "'in the morning, within hardly 5-10 minutes you will know'",
+    "coded": "fills on the 09:20 and 09:25 candles (orders until 09:30)"
+   },
+   {
+    "term": "3:15",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "11:35"
+    },
+    "why": "\"3 baze 3-15 tak\" here and \"3 baje\" in the results (26:48)",
+    "coded": "15:15"
+   }
+  ],
+  "claims": [
+   {
+    "value": "29% in a month (the variant's words are cut) (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "26:02"
+    }
+   },
+   {
+    "value": "61% with 1:2.5 (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "26:21"
+    }
+   },
+   {
+    "value": "90% with the midpoint target (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "26:31"
+    }
+   },
+   {
+    "value": "105.48% with the target open, closed at 3 PM (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "26:51"
+    }
+   },
+   {
+    "value": "no loss above 1% (1-29 Nov 2019, claimed, not verified)",
+    "at": {
+     "v": "ZMt6WRRgS9Y",
+     "t": "27:46"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk (registry/desk_library.txt) and the rest of list J",
+  "paperStart": "2026-12-08T03:45:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 6,
+   "trades": 0
+  },
+  "batch": "J",
+  "missing": [
+   "the same assumptions as J79-05 (the 5% move close to close, the session's high before the fill as the stop, fills on the 09:20 and 09:25 candles only and no trade after a 09:15 candle closing through the level, the desk's pool)",
+   "a fill candle that makes a new session high is booked as stopped on its own row (5-minute rows cannot order its high and the touch)",
+   "3:15 is taken from the rules (11:32) over the 3 PM of his results sheet (26:48)"
   ]
  },
  {
@@ -31059,6 +32090,25 @@ export const IV2B_NOT: Iv2bNotCoded[] = [
   ]
  },
  {
+  "id": "J79-07",
+  "name": "ULTA-PULTA at 1:2.5: the same 5%-day gap fade at the previous day's high (low), stop the session's high (low), target 2.5R, out at 15:15",
+  "channel": "King Research Academy",
+  "videos": [
+   {
+    "v": "ZMt6WRRgS9Y",
+    "title": "ULTA-PULTA Intraday Trading Strategy 💥 | How to Make Money in Day Trading (Part 1) | Trading Tips"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the 2.5R exit is read off his November 2019 results sheet (26:14), not stated as a rule; the method itself is coded as J79-05 / J79-06 (the lead's decision, 6 Dec; code kept in sj_w4.INACTIVE)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the 2.5R exit is read off his November 2019 results sheet (26:14), not stated as a rule",
+   "the method itself is coded as J79-05 / J79-06 (the lead's decision, 6 Dec)"
+  ]
+ },
+ {
   "id": "J81-01",
   "name": "StockEdge delivery scan: NIFTY 50 stocks with delivery quantity at least 2x, the top five, traded the next day",
   "channel": "Trading India",
@@ -31242,6 +32292,26 @@ export const IV2B_NOT: Iv2bNotCoded[] = [
   "module": "",
   "missing": [
    "SS-03 (no target stated here)"
+  ]
+ },
+ {
+  "id": "J85-02",
+  "name": "Pre-market top losers with NIFTY's gap, traded at the first 15-minute candle's high and low (the side, trigger, stop and target cannot be read)",
+  "channel": "Groww Telugu",
+  "videos": [
+   {
+    "v": "00LYL0ZBl7Q",
+    "title": "How to find stocks for Intraday Trading Telugu | Trading for beginners | Stock Market Telugu"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the Whisper transcript (large-v3-turbo, 6 Dec, Telugu; 562 words) is mostly repetition loops: the pre-market top losers (10:04), NIFTY's gap against its previous close (10:34) and the first 15-minute candle's high and low lines (13:10) can be read through garbled words; which list is bought or sold on which NIFTY gap (11:04 is garbled), the trigger, the stop and the target cannot",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the Whisper transcript (large-v3-turbo, 6 Dec, Telugu) is mostly repetition loops",
+   "readable through garbled words: the pre-market top losers, NIFTY's gap against its previous close and the first 15-minute candle's high and low lines",
+   "which list is bought or sold on which NIFTY gap (11:04 is garbled), the trigger at the lines, the stop and the target cannot be read (12:40-13:40 is a loop)"
   ]
  },
  {
@@ -33569,7 +34639,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2018-11-15",
     "role": "extra",
     "minutes": 14,
-    "captions": "",
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
     "what": "no caption track; Whisper transcription pending"
    },
    {
@@ -35079,7 +36149,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2023-10-20",
     "role": "pointer",
     "minutes": 19,
-    "captions": "YouTube auto-captions (en-orig)",
+    "captions": "",
     "what": "not readable: English auto-caption of Malayalam speech (83 words)"
    },
    {
@@ -35604,14 +36674,15 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2019-10-17",
     "role": "extra",
     "minutes": 43,
-    "captions": "",
-    "what": "not readable: no captions; not transcribed (the six Whisper runs went to the pointers and the most promising extras)"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J78-03 (coded) - partly readable: no captions; read on 6 Dec from a Whisper (large-v3-turbo, 5614 words) transcript, readable apart from loops at 00:30, 19:50, 27:50 and 41:03 and windows cut at about 200 characters (the gap-up number, 12:28): J78-03 coded, its after-1 PM level read as the morning's high / low (the independent review, 6 Dec)"
    }
   ],
   "coded": [
-   "J78-02"
+   "J78-02",
+   "J78-03"
   ],
-  "skipped": "pointer incomplete (garbled scanner video); one coded (J78-02); one unreadable, one without captions"
+  "skipped": "pointer incomplete (garbled scanner video); one coded (J78-02); one unreadable; the extra aNMzA8H7ehA (no captions) transcribed on 6 Dec with large-v3-turbo: the gap scanner with the third 5-minute candle's break and a 1:2 second trade, coded (J78-03); two coded (J78-02, J78-03)"
  },
  {
   "pos": 79,
@@ -35657,15 +36728,17 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2019-12-06",
     "role": "extra",
     "minutes": 30,
-    "captions": "",
-    "what": "not readable: no captions; not transcribed (the six Whisper runs went to the pointers and the most promising extras)"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J79-05 (coded); J79-06 (coded); J79-07 (incomplete)"
    }
   ],
   "coded": [
    "J79-01",
-   "J79-03"
+   "J79-03",
+   "J79-05",
+   "J79-06"
   ],
-  "skipped": "pointer ATyrCCyJOhw has no captions: after two failed or looping Whisper runs it was re-transcribed on 6 Dec with large-v3-turbo (5617 words; the stop passage re-decoded with beam search): the 9:25 setup coded (J79-03), the 9:20 setup incomplete (J79-04: its stop is only on screen); QkRmburt_kg already covered (youtube_index_v2); two coded (J79-01, J79-03)"
+  "skipped": "pointer ATyrCCyJOhw has no captions: after two failed or looping Whisper runs it was re-transcribed on 6 Dec with large-v3-turbo (5617 words; the stop passage re-decoded with beam search): the 9:25 setup coded (J79-03), the 9:20 setup incomplete (J79-04: its stop is only on screen); QkRmburt_kg already covered (youtube_index_v2); the extra ZMt6WRRgS9Y (no captions) transcribed on 6 Dec with large-v3-turbo: the ULTA-PULTA 5%-day gap fade, coded with its two stated exits (J79-05 midpoint, J79-06 open to 15:15; J79-07, 1:2.5 from his results sheet, incomplete); four coded (J79-01, J79-03, J79-05, J79-06)"
  },
  {
   "pos": 80,
@@ -35762,7 +36835,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2020-02-01",
     "role": "extra",
     "minutes": 31,
-    "captions": "",
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
     "what": "not readable: no captions; not transcribed (the six Whisper runs went to the pointers and the most promising extras)"
    }
   ],
@@ -35903,9 +36976,9 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "title": "How to find stocks for Intraday Trading Telugu | Trading for beginners | Stock Market Telugu",
     "uploaded": "2023-01-24",
     "role": "pointer",
-    "minutes": 15,
-    "captions": "",
-    "what": "not readable: the only caption track is a 72-word English auto-caption of Telugu speech"
+    "minutes": 16,
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J85-02 (incomplete) - partly readable: the only caption track is a 72-word English auto-caption of Telugu speech; read on 6 Dec from a Whisper (large-v3-turbo, Telugu, 562 words) transcript that is mostly repetition loops: only the pre-market top losers, NIFTY's gap and the first 15-minute candle's lines can be read (J85-02 incomplete)"
    },
    {
     "id": "QxREGOR5StQ",
@@ -35938,7 +37011,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
   "coded": [
    "J85-01"
   ],
-  "skipped": "every caption track but one is an English auto-caption of Telugu speech (unreadable); one coded (J85-01)"
+  "skipped": "every caption track but one is an English auto-caption of Telugu speech (unreadable); one coded (J85-01); the pointer 00LYL0ZBl7Q, re-transcribed on 6 Dec with Whisper large-v3-turbo (Telugu), is mostly loops: J85-02 incomplete (the pre-market top losers, NIFTY's gap and the first 15-minute lines readable; the side, trigger, stop and target not)"
  },
  {
   "pos": 86,
@@ -36592,7 +37665,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2024-11-04",
     "role": "pointer",
     "minutes": 4,
-    "captions": "YouTube auto-captions (en-orig)",
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
     "what": "not readable: the only caption track is a 17-word English auto-caption of Telugu speech"
    },
    {

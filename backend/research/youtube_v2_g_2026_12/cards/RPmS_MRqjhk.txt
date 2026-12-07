@@ -1,0 +1,14 @@
+video: RPmS_MRqjhk
+topic: india_options
+module: options
+summary: Harsh Bhagat's '3 PM' NIFTY option trade (#021): at 2:55 add the at-the-money call and put nearest NIFTY to the watch list, mark the high of the 3:00 candle on each option's chart, and buy the option whose 3:00 high breaks by 3:10 (otherwise no trade), on the idea that brokers square off intraday positions around 3:00 and push the market; the stop is 30% of the premium and everything is closed at 3:18. A complete option-buying method on the option premiums: G36-04 blocked (OPTIONS). The video promotes a broker.
+instruments: NIFTY options (at the money)
+timeframes: 5m
+style: intraday
+= G36-04 | 3 PM breakout: the at-the-money NIFTY call or put whose 3:00 candle high breaks by 3:10 is bought, 30% premium stop, out at 3:18
+R entry E 02:54 | At 2:55, add the call and put of the strike nearest NIFTY to the watch list (22100 in the example). | "22100 kaa kol aur put jahaan par bhee niphtee hai vahaan kaa aasapaas kaa kol aur put hamen aid kar lenaa hai"
+R setup E 03:38 | Mark the high of the 3 PM candle, of the call or the put. | "3 peeem ke jo haaee hai naa chaahe vo kol kaa ho chaahe vo put kaa ho hamen haaee ko kar lenaa hai maark"
+R entry E 04:23 | Wait only until 3:10: if the 3:00 high breaks by then enter, otherwise ignore it. | "agar ye n ye jo haaee hai ye 3:00 baje kaa haaee agar 3 baj 10 minat tak toot gayaa to to ham entree lenge"
+R stop E 05:03 | The stop is 30% of the premium. | "30 par stop los oph preemiyam"
+R exit E 05:44 | Whatever the profit or loss, everything is exited at 3:18. | "ham 318 pe apanee kvaantitee saaree egjit kar denge"
+T blocked | OPTIONS (option-chain book: a later phase): the watch list, the 3:00 high, the entry, the 30% stop and the 3:18 exit are all on the at-the-money option premiums

@@ -1,0 +1,29 @@
+video: Im0H7SK_ZDw
+topic: india_stocks
+module: intraday-stocks
+summary: marketfeed (Ajay Ajith, English, 2024) teaches the OHL strategy on 5-minute candles: an F&O stock (the NIFTY 50 ones in his screen) whose open is the day's high within 0.06% is bearish, open = low bullish; at 9:30-9:45 check the condition still holds, then sell when the day's low breaks again with strength (buy on the day's high for open = low), the stop just above the day's high (or a price-action stop), the target at least more than 1:1 (15-20 points for a 13-point stop), trading only on the side of NIFTY's own trend, and entering only while the trend is still relevant. Coded on NIFTY 50 stocks with a 1.5R target, the stop-entry re-placed after each 5-minute close only while the open is still the day's high (low); close to J47-01 (marketfeed Malayalam's OHL, entered at 09:30).
+instruments: NSE stocks (NIFTY 50, F&O)
+timeframes: 5m
+style: intraday
+= G71-01 | OHL: open = high (low) within 0.06% still true at 09:45, NIFTY on the same side; while it still holds, the day's low (high) broken, stop beyond the day's high (low), 1.5R (NIFTY 50 stocks)
+R timeframe E 00:54 | 5-minute candles. | "here in this particular strategy we are going to be using 5 minutes candlesticks"
+R setup E 02:09 | Open equal to the day's low: buy. | "if the open is equal to the low level of the day you can go ahead take a buy"
+R setup E 02:16 | Open equal to the day's high: sell or short. | "if the open is equal to high level you can go ahead and uh sell that stock or short that stock"
+R setup E 03:21 | Open and high (low) within 0.06% count as equal. | "I've given a buffer of 0.06%"
+R filter E 03:39 | Only the NIFTY 50 stocks of the F&O screener. | "let's go ahead and select only the nifty50 stocks"
+R entry E 04:39 | At 9:30-9:45 check that the condition still holds. | "you have to come here into this chart at 9:30 to 9:45 a.m. and you have to see if this trend is continuing"
+R entry E 05:18 | Sell when the day's low is broken again with strength. | "you can go ahead and you can take a new Fresh uh selling opportunity when this low is broken again with strength"
+R entry E 05:24 | Enter only if, at that time, the trend (open = high or low) is still relevant and price action gives the signal. | "so entry criteria if at the time the trend is still relevant"
+R stop E 06:11 | The stop just above the day's high. | "your stop loss should be anywhere above the high point of the day"
+R stop E 06:17 | Or a stop by price action rules (above the first 10 minutes' range, 13 points). | "you can set a stop loss based on your price action rules"
+R target E 06:39 | The target at more than 1:1. | "your target should be in such a way that you're getting at least more than 1 is to one"
+R target E 06:46 | 15 to 20 points in the example (13-point stop). | "you should be targeting somewhere around 15 or even 18 or 20 points in this trade"
+R filter E 07:42 | Trade with the index's trend. | "you can look at this bearish confirmation from the market and the basic indices to make sure that"
+R market A - | Desk version: NIFTY 50 stocks of the desk's pool on 5-minute candles (NSE5), both sides; the desk's sizing; out at 15:10. | ""
+R setup A - | At 09:45 (the 09:15-09:45 candles complete): the day's high within 0.06% of the open and the low more than 0.06% below it (open = high), or the day's low within 0.06% of the open and the high more than 0.06% above it (open = low); NIFTY's price at 09:45 below its own open for the short, above it for the long. | ""
+R entry A - | From 09:45, after each completed 5-minute candle while the setup still holds (the day's high so far within 0.06% of the open for the short, the day's low so far for the long): a stop-sell 0.05% under the day's low so far (a stop-buy 0.05% over the day's high so far), valid for the next candle only; the last order covers the candle starting 14:40; once the day's high (low) is more than 0.06% from the open the setup has failed and no order follows that day; one trade a day. | ""
+R stop A - | 0.05% beyond the day's high (low) so far, as of the candle after which the order was placed. | ""
+R target A - | 1.5R. | ""
+T with_assumptions | the target multiple (1.5R for 'more than 1:1'), the index-trend test (NIFTY against its open at 09:45), the buffers and how long the setup stays tradeable (the order re-placed candle by candle until 14:45 while open = high (low) still holds) are ours; the price-action stop and the news check are not coded
+V target | R11 | 06:39 | 'more than 1:1', 15-20 points on a 13-point stop | 1.5R
+V still relevant | R8 | 05:24 | no time limit is said for the break; the setup counts only while the open is still the day's high (low) | after each 5-minute close from 09:45 while open = high (low) still holds within 0.06%, a stop-entry for the next candle only, the last for the candle starting 14:40; none once the setup has failed

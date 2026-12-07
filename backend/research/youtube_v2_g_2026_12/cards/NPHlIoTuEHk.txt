@@ -1,0 +1,13 @@
+video: NPHlIoTuEHk
+topic: india_options
+module: options
+summary: Vishal Mehta (CMT), August 2024: 'Teji Mandi Ka King 2', a variant of G50-01 for V-shaped volatile days (an algo sold through uTradeAlgos, promoted): the same Rs 50 Bank Nifty weekly call and put sold with 25% stops, but deployed in parts through the day instead of all at 9:20 (more margin, about Rs 5 lakh); 18 June is the example where version 1 lost and version 2 gained. How and when the later parts are deployed is not explained: G50-02 incomplete (OPTIONS).
+instruments: BANKNIFTY weekly options
+timeframes: 1m
+style: intraday
+= G50-02 | Teji Mandi Ka King 2: the Rs 50 strangle with 25% stops, deployed in parts through the day
+R entry E 02:55 | Both strategies sell Rs 50 premiums with a 25% stop. | "donon stretejee men ham log 50 kaa preemiyam bechenge aur 25 par kaa stop los rakhenge"
+R session E 03:09 | Version 1 deploys at 9:20. | "tejee mandee kaa king kaa deployament staart hotaa hai 920"
+R entry E 03:56 | Version 2 is deployed through the day, needing more margin. | "ek taaim par ye throo aaut d de diployad karanee paratee hai"
+R setup E 05:51 | It is the first strategy with some parameters tweaked. | "kuchh pairaameetars ko ham tvik karate hain"
+T incomplete | the times and sizes of the later deployments are not given; an option-selling method in any case (OPTIONS (option-chain book: a later phase))

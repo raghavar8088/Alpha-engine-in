@@ -1,0 +1,14 @@
+video: uqv3d7Nc-s4
+topic: india_options
+module: prelive-selling
+summary: A Digital Blogger's Big Bull interview (Hindi, 2023) with an Oman-based trader who lost money on tips, then moved to rule-based Bank Nifty option selling run by a configured algo platform: mostly expiry-day straddles sold at the open when the combined premium opens below the previous close, a risk of 1% of the portfolio per straddle with a 1:2 to 1:3 profit target, a trailing profit lock (Rs 10,000 kept after Rs 20,000), the straddle shifted when its combined premium falls 40%, and a 1% daily loss limit. The numbers are configuration examples and no complete entry rule is stated, so nothing is coded; most of the talk is about psychology and risk rules.
+instruments: Bank Nifty options
+timeframes: intraday
+style: intraday
+= G64-03 | Expiry-day Bank Nifty short straddle from the open, 1% portfolio risk, 1:2-1:3 target, profit lock, shifted when the premium falls 40%
+R entry E 40:36 | If at the open the straddle trades below the previous close (250 to 245), he sells at once. | "agar opaning men hee vo 250 200 photo 45 chal rahaa hai to main imeediet tred let hoon"
+R stop E 21:22 | On expiry day the risk is 1% of the portfolio per straddle. | "eksapaayaree ke din hai to main ek staar ke lie 1% meraa portapholee ek risk rakhoongaa"
+R management E 20:01 | After Rs 20,000 of profit, Rs 10,000 is locked. | "mere ko 20000 kaa prophit ho gayaa use staar par to main 10000 kaa meraa emadeeem stok plas rakhoongaa"
+R management E 22:54 | When the combined premium falls 40%, shift to a new straddle. | "agar preemiyam meraa 40% se neeche gayaa to sal se nikaal ke phir doosaraa staar dil shipht ho jaanaa hai"
+R management E 25:25 | A 1% daily loss limit. | "ek ek din kaa ek parasent kal kantrol raahat hai"
+T incomplete | an option-selling method (Bank Nifty options; the option-chain book is a later phase): the opening condition, the strikes, the target and the shift rules are described as configuration examples in his algo platform; no complete entry and exit rule

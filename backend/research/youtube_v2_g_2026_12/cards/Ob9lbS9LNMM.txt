@@ -1,0 +1,13 @@
+video: Ob9lbS9LNMM
+topic: india_index
+module: index-intraday
+summary: Ashish Kyal (CMT), November 2026: mostly market views (gold, silver, the S&P 500, Bitcoin on a crypto platform with a community group promoted), then a scalping idea: draw the prior day's high, low, open and close, go to the one-hour or 15-minute chart, buy reversals at the lower levels and sell reversals at the upper ones in the direction the KST indicator is turning (his Bitcoin sell under a 64,070 low with the target just above the next level); usable on Nifty, Bank Nifty, stocks, gold and others. The KST settings, the reversal and the stop are not given: G47-05 incomplete.
+instruments: BTCUSD (example); NIFTY; BANKNIFTY; NSE stocks (said)
+timeframes: 1h, 15m
+style: intraday
+= G47-05 | Prior-day OHLC levels as support and resistance, a reversal at a level traded in the KST's direction, target the next level
+R setup E 07:09 | First draw lines at the previous candle's high, low, open and close. | "pahale to mujhe preeviyas kaindal ke haaee, lo, opan aur kloj pe laain banaanee hai"
+R filter E 08:33 | The KST indicator turning down means only sells are looked for. | "yah indiketar daaun saaid tarn ho rahaa hai"
+R entry E 09:09 | Sell under the 64,070 low because the KST is turning down. | "to 64,070 ke neeche sel kyonki keesatee neeche saaid tarn ho rahaa hai"
+R market E 11:47 | It can be done on Nifty, Bank Nifty, stocks and HDFC Bank. | "isako aap niphtee, baink niphtee, stoks, echadeeephasee baink pe kar sakate ho"
+T incomplete | the KST settings are not given, the reversal at a level is judged on the chart and no stop rule is stated (the target is the next level)

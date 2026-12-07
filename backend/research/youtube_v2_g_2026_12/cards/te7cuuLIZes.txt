@@ -1,0 +1,20 @@
+video: te7cuuLIZes
+topic: india_swing
+module: premium-strategies
+summary: Streak's "How to Backtest" episode 4 (Hindi, 9 minutes): the swing-high setup - enter when the current day's candle closes above the highest high of the previous 10 days (Streak: close crosses above the period max of the high over 10 with an offset of -1); CNC (delivery), daily candles, a 6% stop-loss and a 14% target; backtested on Apollo Hospitals, Cholamandalam Finance and Bajaj Auto from December 2019 to November 2024 (91% and 46% returns on two of them).
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G99-01 | Streak swing high (CNC, daily): the close crossing above the highest high of the previous 10 days; stop 6%, target 14%
+R entry E 00:26 | When the current day's candle (breaks) the previous 10 days' candles ... | "jab hamaare karant de kee kaindal apane preeviyas 10 dej kee kaindal"
+R entry E 00:35 | ... their high: on its breakout the entry triggers. | "preeviyas 10 dej kee kaindal kaa jo haaee hotaa hai jo ki yahaan par hai to jab isakaa brekaaaut hogaa tab hamaaree vahaan par entree trigar hogee"
+R entry E 03:24 | Streak: close price crosses above (the period max of the high). | "ham sarch karenge kroses abab yah mainne kroses abab selekt kar liyaa"
+R setup E 03:48 | Offset -1: the current day is left out of the 10 days. | "ophaset men ro kee jagah aapako likhanaa hai -1"
+R market E 02:46 | CNC (delivery). | "yahaan par se aap seeenasee selekt kar leejiegaa"
+R timeframe E 02:46 | The one-day timeframe instead of one hour. | "isake baad aap taaim phrem men van aavar kee jagah yahaan par se van de selekt kar leejiegaa"
+R stop E 04:14 | A 6% stop-loss and a 14% target. | "ham log yahaan pe stop los leke chalate hain 6 par kaa end taaraget prophit leke chalate hain 14 par kaa"
+R market A - | Desk version: the NSE daily pool (not his three stocks), long only, held overnight; the desk's sizing applies (not Rs 20 lakh capital-based). | ""
+R entry A - | Buy at the next session's open after a daily close above the highest high of the 10 sessions before it, when the previous close was not above the same measure one day earlier (Streak's 'crosses above'). | ""
+R stop A - | Stop 6% under the fill, target 14% over the fill; no time exit. | ""
+T with_assumptions | every rule is a Streak setting shown in the video; the universe is the desk's daily pool instead of the presenter's three stocks
+C performance | 05:18 | 91% on Apollo Hospitals (46% on Cholamandalam) | Streak backtest Dec 2019 - Nov 2024 | "apolo hospitals ke oopar to hamen yahaan par 91 par ke ritarns dekhane ko milate hain"

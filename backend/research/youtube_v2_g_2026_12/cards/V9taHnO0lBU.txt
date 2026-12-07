@@ -1,0 +1,30 @@
+video: V9taHnO0lBU
+topic: india_swing
+module: premium-strategies
+summary: Siddharth Bhanushali's double moving average (2MA) swing strategy on daily charts: the 200 moving average gives the long-term trend and the 44 simple moving average the early signal; trade only when both are rising. A stock joins the watch list when the 44 crosses above the 200 (his golden cross with 44 instead of 50); the first support on the 44 after that cross, on a bullish candle, is bought above its high with the stop below its low and targets of 1:3 and 1:5; the nearer the support is to the crossover the better. Complete apart from the order's life, the 200 MA's type and how near counts as support: coded (G27-04) with those assumed. The end promotes his paid event.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G27-04 | 2MA (daily): after the 44 SMA crosses above the 200 SMA, the first green candle supported on the 44 with both SMAs rising; stop-buy at its high for 3 sessions, stop its low, half at 3R, the rest at 5R
+R indicator E 00:06 | The first moving average used is the 200. | "sabase pahalaa jo ham mooving evarej yooj karenge vhich ij 200"
+R indicator E 02:11 | The second is the 44 simple moving average. | "hamaaree doosaree mooving evarej kaa vhich ij a 44 sinpal mooving evarej"
+R timeframe E 01:30 | The averages are read on the daily chart. | "agar aap delee chaart pe 200 mooving evarej ke neeche jab thaa"
+R filter E 02:52 | Trade only when both are rising; if either is not rising, no trade. | "agar donon raaijing hai to tred karenge donon men se ek bhee raaijing naheen hai to tred naheen karenge"
+R setup E 04:15 | When the 44 crosses the 200 from below for the first time, the stock goes on the watch list. | "jab yah 44 200 ko is tareeke se pahalee baar neeche se oopar kros karegaa tab yah stok aapake aankh par aaegaa"
+R entry E 04:58,05:39 | After the golden cross, the first support on the 44 is the buy: above its high, stop below its low, 1:3 target. | "goldan kros ke baad jo pahalaa saport aayaa 44 pe dait ij yor baay ab"
+R stop E 05:39 | Stop below the low; 1:3 is the target, 1:5 also possible. | "d haaee stop los bilo d lo end 1:3 ij yor taaraget"
+R setup E 05:39 | The nearer the support is to the crossover, the better. | "aaeediyalee jitanaa niyar too d kros ovar hai utanaa betar hai"
+R target E 07:02 | After the crossover, the first support: buy above the high, stop below the low, 1:3 and 1:5 targets. | "kros ovar ke baad men jab pahalaa saport hotaa hai dait shar baay abov d haaee stop los bal d lo 1 3 end 1:5 taaraget"
+R filter E 07:45 | Ideally the price is above the 200 moving average. | "aaeediyalee agar 200 mooving evarej ke oopar praais hai"
+R entry E 08:26 | The trade is taken on a bullish candle. | "plas aap bulish kaindal pe tred kar rahe ho"
+R sizing E 08:26 | Try a new strategy for 21 trades with very small quantities first. | "21 tred thoraa saa traaee kar lenaa chaahie chhote-chhote kvaantitee pe"
+R market A - | Desk version: NSE daily bars (NSED), every liquid stock (the video names Adani Enterprises and NIFTY only as examples); long only. | ""
+R indicator A - | 44-session and 200-session simple averages of the daily closes (the 200's type is not said); 'rising' = above its value 5 sessions earlier. | ""
+R setup A - | The cross: the 44 SMA closes above the 200 SMA after being at or below it the session before; it arms the stock until the 44 falls back to or below the 200. | ""
+R entry A - | The first support after the cross = the first green candle whose low is at most 1% above the 44 SMA (or below it) with its close above the 44 SMA. If both SMAs are rising then, a stop-buy at its high, valid for the next 3 sessions; either way the cross is used up (one trade per cross). | ""
+R stop A - | Stop at the support candle's low. | ""
+R target A - | Half at 3R with the stop left where it is, the rest at 5R (his 1:3 and 1:5); no time exit (none is given). | ""
+R sizing A - | The desk's sizing applies. | ""
+T with_assumptions | the 200 average is taken as simple; 'rising' (above the value 5 sessions back), 'support' (low within 1% of the 44 SMA, close above it), the order's 3-session life and the split between the 1:3 and 1:5 targets are assumptions; the 'nearer is better' preference is not coded (any first support counts)
+V support on the 44 | entry | 05:39 | the first support, ideally near the crossover; no distance given | the low within 1% of the 44 SMA, the close above it
+V 1:3 and 1:5 | target | 07:02 | two targets named without a split | half at 3R, the rest at 5R

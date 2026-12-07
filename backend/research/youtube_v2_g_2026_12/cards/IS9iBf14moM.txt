@@ -1,0 +1,7 @@
+video: IS9iBf14moM
+topic: india_options
+module: options
+summary: IITian Trader on drawing support and resistance levels for option trading (Bank Nifty): strong levels from repeated rejections on the daily chart, medium ones on the 1-2 hour chart, easy ones on 15 minutes; 'level areas' where several candles turned; smart-money ranges where long rallies or falls started on higher timeframes; most breakouts through a level fail, so trade near levels with small quantities (a put on a doji or hammer at a resistance in his example). How to draw levels by eye, with no entry rule, stop or target: no strategy. Promotes his course.
+instruments: BANKNIFTY options; NIFTY; stocks
+timeframes: 15m, 60m, 1d
+style: intraday

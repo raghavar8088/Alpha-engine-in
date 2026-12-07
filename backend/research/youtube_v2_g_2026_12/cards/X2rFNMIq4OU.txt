@@ -1,0 +1,33 @@
+video: X2rFNMIq4OU
+topic: india_index
+module: index-intraday
+summary: Harsh Bhagat's 'BIG BOX' NIFTY intraday strategy on 5-minute candles (recommended only for NIFTY and only on 5 minutes): after a Bollinger Band squeeze (the upper and lower lines come close together), a candle that closes outside the band shows the side (a green candle above the upper band, a red one below the lower band); the RSI must not be stretched (below 60 for the upside, above 40 for the downside); the entry is the next candle breaking that candle's high (its body's low for a short), the stop is that candle's other end, and the trade is held until the RSI line cuts its moving average (blue across yellow) against it, which is the exit and the target. Live NIFTY examples: 21-23 point stops for about 73 points. Coded (G36-02) with the squeeze measure, the RSI and its average's lengths and the band width assumed. The first part promotes a broker's single-screen option terminal.
+instruments: NIFTY (options as the vehicle; the rules are on the index chart)
+timeframes: 5m
+style: intraday
+= G36-02 | BIG BOX (NIFTY 5-minute): after a Bollinger squeeze, a green close above the upper band with RSI below 60 (red below the lower band with RSI above 40); the next candle breaking its high (body low); stop its other end; out when the RSI cuts its average
+R setup E 09:46 | First rule: the Bollinger Band must be in a squeeze. | "balejar baind jo hai vo skvij honaa chaahie"
+R setup E 09:46 | A squeeze is when the upper line comes close to the lower line. | "apar laain jo hai vo jab loar laain ke paas aa jaatee hai to usako ham kahate hain"
+R setup E 10:28 | A green candle closing at the upper line means buying momentum (a red one at the lower line selling). | "apar laain men green kaindal kloj hone kaa matalab kyaa hai momentam baaing saaid jyaadaa hai"
+R setup E 10:28 | The candle must close outside the upper or lower line, not inside. | "is apar laain ke baahar loar laain ke baahar kloj honaa chaahie"
+R filter E 12:38 | If the candle closed on the upper side, the RSI must be below 60. | "agar kaindal oopar vaalee saaid kloj hai aur aaraeaaee jo hai 60 ke neeche hai"
+R entry E 12:38 | Enter as soon as the next candle cuts this candle's high. | "jaise hee is kaindal kaa haaee kategaa vith nekst kaindal ham entree kar lenge"
+R filter E 12:38 | If the candle closed on the lower side, the RSI must be above 40. | "agar kaindal klojing neeche vaalee saaid hai to yahaan par abab 40 honaa chaahie"
+R entry E 13:24 | For the short, enter as soon as the next candle cuts the candle's body low. | "is kaindal kaa lo jo hai bodee kaa lo jo hai vo jaise hee nekst kaindal kaate gee vaise hee ham entree le lenge"
+R stop E 13:24 | Entering below that candle's low, its high is the stop. | "isee kaindal kaa haaee hamaaraa stop los hai"
+R stop E 14:05 | On the upside, the entry candle's low is the stop. | "jis kaindal men ham entree le rahe hain usee kaindal kaa jo lo hai vo hamaaraa stop los hai"
+R exit E 14:47 | Hold until the blue RSI line cuts the yellow line (its average). | "jab tak ye bloo vaalee laain yelo laain ko kat naheen karegee"
+R target E 15:28 | That cut of the line is the target. | "ye kat laain hee hamaaraa taaraget hai"
+R market E 16:08 | Use it only in NIFTY. | "aap ise niphtee ke andar hee yooz karanaa"
+R timeframe E 16:08 | The timeframe is five minutes. | "taaim phrem kyaa rahegaa phaaiv minats"
+R market A - | Desk version: NIFTY index points (one-minute rows, 5-minute candles); entries by 14:45, out at 15:10; one trade a day. | ""
+R indicator A - | Bollinger Band 20, 2 standard deviations on 5-minute closes; RSI (14) and its 14-period simple average (TradingView's RSI-based MA, the yellow line); none of these lengths is said. | ""
+R setup A - | Squeeze: the band width (upper - lower) / middle at or below the 20th percentile of its last 100 candles, on the signal candle or any of the 5 before it (the measure NJ-06 uses). | ""
+R entry A - | Long: a green 5-minute candle closing above the upper band with RSI below 60; a stop-entry at its high valid during the next candle. Short: a red candle closing below the lower band with RSI above 40; a stop-entry at its body's low (the lower of its open and close) valid during the next candle. | ""
+R stop A - | Stop at the signal candle's low (long) or high (short). | ""
+R exit A - | Out at the next open after a 5-minute close on which the RSI crosses its average against the trade (below it for a long, above it for a short); no fixed target. | ""
+R sizing A - | The desk's sizing applies. | ""
+T with_assumptions | the squeeze measure, the band width, the RSI length and its average's length are assumptions (the video shows the squeeze by eye and the indicators with their defaults); the entry order lives for one candle and the book takes one trade a day (neither is said)
+V squeeze | setup | 09:46 | the bands come close together, judged by eye | band width in the lowest 20% of the last 100 candles, within 6 candles
+V the blue line cuts the yellow | exit | 14:47 | the RSI against its moving average, lengths not said | RSI (14) against its 14-period SMA
+C result | 18:16 | 73 points on a 21-point stop in a live example | one day | "21 points ke stop los par hamane kaipchar kare 73 plas points"

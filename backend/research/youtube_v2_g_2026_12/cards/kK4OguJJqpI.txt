@@ -1,0 +1,17 @@
+video: kK4OguJJqpI
+topic: india_swing
+module: premium-strategies
+summary: Streak's "How to Backtest" episode 15 (Hindi, 9 minutes) on the Aroon indicator: Aroon Up crossing above Aroon Down from below may start a new uptrend (the opposite a downtrend); built on Streak as CNC on daily candles - Aroon Up crosses above Aroon Down - with a 5% stop-loss and a 12% target, backtested on a few stocks (Tata Power among them) from December 2019 to December 2024. The Aroon length is Streak's default (not said).
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G99-04 | Streak Aroon (CNC, daily): Aroon Up crossing above Aroon Down; stop 5%, target 12%
+R setup E 01:15 | Aroon Up crossing Aroon Down from below can start a new uptrend. | "agar aran ap indiketar aran daaun indiketar ko neeche se oopar kee taraph kros karataa hai to yah ek nae apatrend kee shuruaat ho sakatee hai"
+R entry E 03:20 | Entry: Aroon Up (crosses above Aroon Down). | "sarch karoongaa aran ap"
+R market E 02:45 | CNC (delivery) ... | "seeenasee yaanee ki dileevaree phormet"
+R timeframe E 02:45 | ... changed to one day. | "ise chenj kar denge van de"
+R stop E 03:42 | A 5% stop-loss and a 12% target. | "ham apanaa stop los leke chalenge 5 kaa end taaraget prophit leke chalenge 12 kaa"
+R market A - | Desk version: the NSE daily pool, long only, held overnight (CNC); Aroon (14) of the daily highs and lows, Streak's default; the desk's sizing applies. | ""
+R entry A - | Buy at the next session's open after a daily close at which Aroon Up crosses above Aroon Down (Aroon Up = 100 x (14 - days since the 15-day high) / 14, Aroon Down the same with the low). | ""
+R stop A - | Stop 5% under the fill, target 12% over the fill; no time exit. | ""
+T with_assumptions | the Aroon length is Streak's default (14), not stated; the universe is the desk's daily pool

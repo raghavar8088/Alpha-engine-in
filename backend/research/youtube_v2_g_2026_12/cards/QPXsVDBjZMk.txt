@@ -1,0 +1,14 @@
+video: QPXsVDBjZMk
+topic: india_swing
+module: premium-strategies
+summary: Siddharth Bhanushali on market phases: NIFTY above a rising 200 (or 44) moving average is a bull market and below a falling one a bear market; swing or positional buying in a falling-average market is very hard, and long sideways phases (NIFTY 2008-2013, the Dow Jones 1906-1925, 1929-1954, 2000-2013) can last 13-25 years, so a holder must be ready for all three scenarios; book recommendations (Ray Dalio). As an illustration only he describes going in and out of NIFTY on a weekly 30 average, saying it is not to be followed. No tradable strategy: one concept recorded (G27-05).
+instruments: NIFTY; Dow Jones (history)
+timeframes: 1d, 1w
+style: positional
+= G27-05 | Market phase from the 200 / 44 moving average: buy only while the averages rise
+R filter E 00:52 | NIFTY above the 200 moving average is read as bullish, below it as bearish. | "so maarket agar 200 ke oopar hai to ham maanenge bulish hai. neeche hai to berish hai"
+R filter E 00:52,01:32 | The same with the 44 average: a rising 44 means a bullish market, falling below it a bearish one. | "so agar 44 mooving evarej raaijing hai is tareeke se to maarket bulish hai"
+R filter E 02:58 | With a falling moving average one cannot buy (no buying in a bear market). | "ham pholing mooving evarej men baay naheen kar sakate hain"
+R exit E 19:05,19:48 | Illustration only, not to be followed: NIFTY bought above a weekly 30 average and sold below it. | "agar 30 ke oopar aayaa to aaee vil baay. niphtee 30 ke neeche gayaa to aaee vil sel"
+R exit E 19:05 | He says this example is not to be done or taken literally. | "yah karanaa naheen hai. dont tek it litaralee"
+T concept | a market-phase filter (the side and slope of the 200 / 44 moving average) with no entry, stop or exit of its own; the weekly NIFTY 30-average in-and-out example is given explicitly as an illustration not to be followed

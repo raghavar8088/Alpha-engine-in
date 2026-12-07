@@ -1,0 +1,16 @@
+video: Cfwz2FO0Nlg
+topic: india_swing
+module: premium-strategies
+summary: Vivek Singhal's V40 method: only the about 80 stocks of his own V40 and V40-next lists (market leaders with a long business history; how the list is built is left to another video), a stock is bought when it comes to its 52-week low and sold when it trades at its lifetime (all-time) high, with at most 4% of capital in one stock. The examples are found by scrolling the list's 1-year charts. No stop-loss and no other exit is given, and the stock list is the presenter's own fundamental selection: not coded (incomplete). The title's 99.99% winning rate is not supported by any figure in the video.
+instruments: NSE stocks (his V40 / V40-next lists)
+timeframes: 1d
+style: positional
+= G26-01 | V40 stocks bought at the 52-week low, sold at the lifetime high, at most 4% of capital each
+R market E 01:05 | Apply it only to the 80 stocks of the V40 and V40-next lists, not to other stocks. | "total 80 stoks ke oopar hee sirph isako aplaaee karanaa hai baakee stoks ke oopar inako aplaaee naheen karanaa hai"
+R market E 01:05 | The 80 stocks are market leaders in their sectors with a long business history. | "olamost ol d stoks apane sektar men maarket leedar hain bahut lanbe taaim se bijanes men hai"
+R market E 02:02 | How this watch list is built is left to a separate video. | "yah voch list yahaan par banaane kaa kyaa tareekaa hai isake lie main ek alag se veediyo banaaoongaa"
+R entry E 10:03 | Buy a stock when it comes to its 52-week low. | "kaun see stok kab parachej karanaa hai jab vah 52 veek lo par e jaae"
+R exit E 10:03 | Sell when the stock starts trading at its all-time high. | "ol taaim haaee par jab stok ret karane lage tab hamen sel karanaa hai"
+R exit E 09:02 | Example: bought at the 52-week low, it is sold at its lifetime high. | "ham isako bechenge laaiphataaim aaee par"
+R sizing E 10:03 | At most 4% of the money goes into one stock. | "4% paisaa hamane ek stok men maiksimam lagaanaa hai"
+T incomplete | no stop-loss: the only exit is the lifetime high; the universe is the presenter's own V40 / V40-next lists (about 80 names chosen on fundamentals in another video, not given here); a buy at the 52-week low held to the all-time high is an investing plan with no tradable risk rule

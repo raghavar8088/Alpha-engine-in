@@ -1,0 +1,7 @@
+video: DDs9_ng2GIQ
+topic: india_swing
+module: premium-strategies
+summary: A Motilal Oswal equity master class (Piyush Bohra, 83 minutes) on price patterns and candlestick charts. The Hindi auto-captions of this Hindi-English talk are garbled throughout (unrelated words replace most of the speech); candle names (doji, hammer, dragonfly), head and shoulders with its neckline and support / resistance can be made out, but no rule, entry, stop or target can be read. Unreadable; Whisper could rescue it.
+instruments: NSE stocks
+timeframes: 1d
+style: swing

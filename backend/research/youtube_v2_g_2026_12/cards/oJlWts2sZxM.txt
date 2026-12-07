@@ -1,0 +1,35 @@
+video: oJlWts2sZxM
+topic: india_index
+module: index-intraday
+summary: A Trading Campus webinar (English, 2018, 32 minutes; read from a Whisper transcript, large-v3-turbo, 6 Dec) on pivot points: classical pivots from the previous period's high, low and close (P their average; R1-R3 above, S1-S3 below), shown per day on intraday charts, per week on 30-240-minute charts, per month on daily charts and per year on weekly and monthly charts; Fibonacci pivots (0.382, 0.618 and 1 times the range). Pivots act as support and resistance (a broken resistance becomes support); a 'pivot confluence' - levels of two timeframes (yearly with monthly, monthly with weekly, weekly with daily) or a classical and a Fibonacci level coinciding, or within about 1% - is a stronger zone, resistance confluences for shorts and support confluences for longs, better still with an RSI divergence and a chart pattern. One trade is described: Bank Nifty's double top at a confluence of the daily and hourly charts' pivots with a bearish RSI divergence, shorted on the neckline break with the stop at the high, trailed. No complete rule: the zones, patterns and divergences are read on the chart (G92-02 concept, G92-03 incomplete).
+instruments: NIFTY; Bank Nifty; NSE stocks
+timeframes: 5m, 60m, 1d, 1M
+style: intraday
+= G92-02 | Pivot confluence: classical or Fibonacci pivot levels of two timeframes (or of both kinds) coinciding as a strong support / resistance zone
+R indicator E 02:23 | Pivots come from the high, low and close, | "the inputs that we give to the mathematical formula are high low and close"
+R indicator E 02:29 | of the previous period. | "the high low and close will be of the previous period"
+R timeframe E 02:52 | A five-minute chart shows the daily pivots, | "If you're on a five minute chart, daily pivot points will be displayed to you"
+R timeframe E 04:53 | 30-240-minute charts the weekly, | "if I'm shifting to 30 minute 60 minute 120 or 240 minute chart, those pivot points will be valid for a week"
+R timeframe E 06:06 | the daily chart the monthly. | "if I shift this chart from early timeframe to daily timeframe now the pivot points will be valid for a complete month"
+R indicator E 07:50 | The central pivot is the average of the high, low and close. | "It is nothing but the average of high low and close"
+R setup E 08:49 | An example: R1 as NIFTY's resistance on a 5-minute chart. | "This is a five minute chart of Nifty on that particular day R1 was acting as a strong resistance here"
+R setup E 09:56 | A broken resistance becomes support. | "whenever resistance gets broken it gets converted into support"
+R setup E 11:15 | Pivots of two timeframes coinciding | "if any of these pivot points are coinciding"
+R setup E 11:32 | are more likely to act as support or resistance: | "they have a higher probability to act either as a support or resistance"
+R setup E 11:41 | the pivot confluence. | "this thing we call it as a confluence or pivot confluence"
+R filter E 16:24 | Resistance confluences for shorts, support confluences for longs. | "you always need to look for resistances confluence for bearishness and support confluence for bullishness"
+R indicator E 17:07 | Fibonacci pivots: R1 0.382, R2 0.618 and R3 1 times the range. | "for r1.382 for r2.618 and for R3 it is one"
+R setup E 22:35 | Levels about 1% apart still form a zone. | "That is just a 1% difference. So definitely we can call this also as a support zone"
+R setup E 28:40 | A classical and a Fibonacci R1 coinciding is a confluence too. | "R1 of this Fibonacci and R1 of classical pivot point if they both of them are coinciding"
+R entry E 31:29 | At those zones, look for bullish or bearish opportunities (no trigger given). | "at those zones you need to find bullish or bearish opportunities"
+T concept | pivot levels and their confluences as support and resistance zones: no entry trigger, stop or target; which pivots to compare and how near counts as coinciding are left to the chart; he says to backtest the kinds of pivots on each chart (18:27)
+C performance | 14:14 | from the yearly and monthly R1 confluence at 28,410 Bank Nifty fell to about 24,200 | August 2018 onward, his chart | "from 28410 the low made by bank nifty was around 24 200"
+= G92-03 | Double top at a pivot confluence with a bearish RSI divergence: short the neckline break, stop at the high, trailed (his Bank Nifty example)
+R filter E 24:16 | A divergence at a pivot confluence raises the probability. | "if you have a bearish or bullish divergence then that increases your probability further"
+R filter E 25:26 | Combine indicators of different categories (pivots with RSI). | "you should not combine two indicators of the same category"
+R setup E 27:04 | His example: the daily and hourly charts' pivots in confluence on Bank Nifty, | "So daily pivot point and early pivot point both are in confluence here"
+R setup E 27:23 | with a bearish divergence (a higher price high, a lower RSI high). | "price making higher high and RSA making a lower high"
+R setup E 27:34 | He calls it a strategy that is enough if followed with discipline. | "so this single strategy is enough to you if you follow it with discipline"
+R entry E 27:34 | A double top: short on the neckline break, the stop at the high, | "this is a double top pattern on break of this neckline you could have shorted the index keeping this high as your stop loss"
+R exit E 27:47 | and the stop trailed with the price. | "just trail your stop loss along with the price"
+T incomplete | the double top, its neckline, the divergence's swing points and the confluence zone are read on the chart; the trailing rule is not defined and there is no target; one example on Bank Nifty's daily and hourly charts

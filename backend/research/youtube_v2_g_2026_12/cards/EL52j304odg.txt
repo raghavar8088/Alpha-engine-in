@@ -1,0 +1,20 @@
+video: EL52j304odg
+topic: india_index
+module: index-intraday
+summary: Quantsapp (Ankit Singh Rawat, English, 2024) gives a one-minute scalping setup for NIFTY and stocks (Infosys shown): a 9-period moving average (smoothing length 5) and a Stochastic (%K 18, K smoothing 5, D smoothing 9) with levels 80 and 20. Bearish: the K and D lines cross above 80, then a red candle closes below the 9 average with its close equal to its low (no lower wick); enter when the next candle breaks that low. Bullish: K and D cross below 20, a green candle closes above the average with its close at its high; enter on the break of its high. No stop-loss, target or exit is stated (only 'a good movement within 2-3 minutes'), so it is not coded; the desk's stock rows are 5-minute.
+instruments: NIFTY (options); NSE stocks
+timeframes: 1m
+style: intraday
+= G56-06 | One-minute scalp: a Stochastic (18, 5, 9) cross above 80 (below 20), a candle closing below (above) the 9 moving average at its low (high), its low (high) broken
+R timeframe E 04:19 | The one-minute timeframe: a scalping strategy. | "the time frame that I'm using is 1 minute because it is a strategy of scalping"
+R indicator E 02:11 | A 9-period moving average. | "we will be using that will be of 9 moving average"
+R indicator E 05:00 | Its smoothing length set to 5. | "in smoothing length I will be using the settings of five"
+R indicator E 06:25 | Stochastic: %K length 18, K smoothing 5, D smoothing 9. | "the K per length will be 18 the K smoothing will be five the D smoothing will be 9"
+R setup E 02:11 | Long: a candle closing above the 9 moving average. | "I want a candle to be closing above moving average 9"
+R setup E 02:54 | Its close equal to its high (no upper wick; for shorts, the close at the low). | "the closing price should be equal equal to my high"
+R filter E 04:19 | K and D crossing above 80: a bearish trade. | "whenever these two line will be Crossing above 0 at the time I'll be making a trade in the bearish position"
+R filter E 04:19 | K and D crossing below 20: a bullish trade. | "whenever these two line will be Crossing below 20 at that time I will be making my position in the bullish direction"
+R entry E 08:34 | Enter when the next candle breaks the signal candle's low (high for longs). | "on the very next candle whenever it will break the low of that previous candle okay so I will take the entry"
+R market E 11:27 | For the index as well as stocks. | "this is a strategy that you can apply in index as well as on stocks"
+T incomplete | no stop-loss, target or exit is stated; on stocks it needs one-minute rows (the desk's stock rows are 5-minute); NIFTY is traded with options
+V close equal to high | R6 | 07:10 | his examples accept 'approximately same' close and high | not coded

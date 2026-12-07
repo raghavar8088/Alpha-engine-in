@@ -1,0 +1,52 @@
+video: bHiJHmt1Gek
+topic: india_swing
+module: premium-strategies
+summary: Samco's Dalal Street show (Apoorv Seth with Vishal Malkan, Hindi, 2022, 15 minutes; read from a Whisper transcript, large-v3-turbo, 6 Dec, which loops over the stock examples and the 8:57 'tweak' chapter, 04:19-09:22) on his 5 Star or grandfather-father-son swing strategy: the higher timeframe rules, so buy when the monthly RSI is above 60, the weekly RSI above 60 and the daily RSI has corrected to near 40 (39, 41, 42); the entry above the high of that signal candle, the stop below its low, the target the daily RSI back up to 60 (sometimes beyond); he trades only when the daily RSI comes near 40. When the monthly does not qualify, the weekly and the daily alone (father-son) also work. The short side mirrors it (monthly and weekly RSI below 40, the daily RSI at 60 as resistance, sold below the candle, stop above its high). Coded on the NSE daily stock pool, long only, as G90-04 (father-son); the grandfather-father-son version G90-03 is blocked (7 Dec: a monthly RSI needs years of monthly closes the desk does not keep) and the short side needs overnight shorts (G90-05 blocked). The RSI length (14, his own scanner's), 'near 40' (38-42) and the timing of the RSI-60 exit are assumptions. His own channel's video of the set-up gives no stop (G49-01 incomplete); list J's J97-03 (concept) is his broader top-down version.
+instruments: NSE stocks
+timeframes: 1d, 1w, 1M
+style: swing
+= G90-03 | 5 Star (grandfather-father-son): monthly and weekly RSI (14) above 60 and the daily RSI near 40; stop-buy over that daily candle, stop under it, out when the daily RSI reaches 60 (daily, long)
+R setup E 01:40 | The trend bullish and the daily coming to support. | "trend bulish honaa chaahie aur delee par vo saport par aanaa chaahie"
+R setup E 02:10 | The higher-timeframe rule: the bigger timeframe prevails; | "kol haayar taaim phrem rool bare taaim phrem kaa hee chalegaa"
+R setup E 02:10 | a bullish grandfather carries the son up. | "agar graint phaadar bulish hai to graint phaadar san ko bachaa ke upar hee lekar aagaa"
+R filter E 02:22 | Long: the monthly RSI above 60 means bullish, | "pahale long karate hain samajho ki mandlee chaart 60 ke upar hai matalab bulish hai"
+R filter E 02:22 | the weekly above 60 too, and the daily corrected to 40. | "veekalee chaart bhee 4060 ke upar hai bat delee men karekshan hoke vah 40 pe aa gayaa hai"
+R setup E 03:09 | Monthly above 60, weekly above 60, daily near 40: | "mantalee aare se abaav 60 veekalee abaav 60 delee niyar 40"
+R entry E 03:09 | near 40 is 39, 41 or 42; then the entry above the signal candle, | "40 ke najadeek hogaa kabhee 39 kabhee 41 42 den entree abaav dasiganal ke"
+R stop E 03:09 | the stop below its low and the target first the 60 level. | "stop log ke neeche aur taarget phoste aapakaa 60 levals"
+R entry E 03:28 | The candle may be small or big: buy above its high, (stop) below its low. | "chotaa bhee ho sakataa baraa bhee ho sakataa hai usake haaik ke upar baaik usake log ke neeche"
+R target E 03:36 | The target: the daily RSI from 40 up to 60, | "taarget is aptoo 60 mulaab 40 se ekalee 60 tak to jaaegaa"
+R target E 03:36 | sometimes beyond 60 for a bigger target. | "kabhee kabhee 60 ke oopar bhee nikal jaaegaa to aapako aur bhee baraa taarget milegaa"
+R timeframe E 03:49 | Three charts: monthly, weekly and daily. | "teen chaart hai mantalee vikalee aur delee"
+R no_trade E 07:40 | In one example the stop loss was hit; he takes the trade only when the daily RSI comes near 40. | "usakaa stop loss ho gayaa vaise agar 40 ke nasdeek aataa hai tab"
+R market A - | Desk version: the NSE daily stock pool (NSED), every liquid stock, long only, held overnight (the short side is G90-05); the desk's sizing applies. | ""
+R indicator A - | RSI (14) of the daily closes, of the weekly closes (Monday-to-Friday weeks) and of the monthly closes, Wilder's smoothing; the current week and month counted with their close so far (the charts as they stand that evening). The length is not said: 14 as in his own scanner of the set-up (yp8rHZw8Ro0). | ""
+R entry A - | A daily candle closing with the daily RSI (14) from 38 to 42 ('near 40': his 39, 41, 42) while the weekly and the monthly RSI (14) are above 60, on a liquid day, from the stock's 15th completed month (the least a monthly RSI (14) needs: 14 monthly changes): a stop-buy at its high for the next session; each new qualifying candle places a new one. | ""
+R stop A - | At the signal candle's low. | ""
+R exit A - | Out at the next session's open after the first daily close with RSI (14) at 60 or above (his target); no time exit. | ""
+T blocked | look-back beyond the desk's NSE daily history: monthly RSI(14) needs years of monthly closes; the desk holds ~18 months, so the value would not be the chart's; the method runs as G90-04 (weekly-daily) (lead, 7 Dec; the code is kept in sg_w4.INACTIVE); as coded: the RSI length (14), 'near 40' (38-42), the order's one-session life and the next-open exit after the RSI-60 close are not in the video, and the monthly RSI starts from the 15th completed month; the transcript loops over the stock examples and the 'tweak' chapter (04:19-09:22)
+V near 40 | G90-03 R7 | 03:09 | 'kabhee 39 kabhee 41 42' gives examples, not a band | the daily RSI from 38 to 42
+V target 60 | G90-03 R10 | 03:36 | the target is the daily RSI reaching 60, which is known only at a close | out at the next open after the first close with RSI at 60 or above
+V monthly RSI history | G90-03 R entry A | 02:22 | a chart's monthly RSI rests on years of monthly closes, but the paper desk keeps only ~383 daily sessions a stock (from 23 May 2025, at least 260) | the monthly RSI (14) of the months the desk has, from the 15th completed month; a stock with less history does not qualify
+U the Whisper transcript repeats words in loops over 04:19-04:49, 06:02-07:40, 07:52-09:22 and 10:59-11:55: the stock examples and the 8:57 chapter 'How to tweak this strategy?' cannot be read
+= G90-04 | Father-son: the weekly RSI (14) above 60 and the daily RSI near 40, with no monthly condition; entry, stop and exit as G90-03 (daily, long)
+R filter I 09:41 | When the monthly does not qualify, the weekly with the daily, only father and son, also works. | "apako mantalee naheen mile to veekalee delee to khaalee phaadar sand bhee ho sak"
+R filter E 02:22 | The weekly above 60 and the daily corrected to 40. | "veekalee chaart bhee 4060 ke upar hai bat delee men karekshan hoke vah 40 pe aa gayaa hai"
+R entry E 03:09 | Near 40 is 39, 41 or 42; then the entry above the signal candle, | "40 ke najadeek hogaa kabhee 39 kabhee 41 42 den entree abaav dasiganal ke"
+R stop E 03:09 | the stop below its low and the target first the 60 level. | "stop log ke neeche aur taarget phoste aapakaa 60 levals"
+R entry E 03:28 | The candle may be small or big: buy above its high, (stop) below its low. | "chotaa bhee ho sakataa baraa bhee ho sakataa hai usake haaik ke upar baaik usake log ke neeche"
+R target E 03:36 | The target: the daily RSI from 40 up to 60. | "taarget is aptoo 60 mulaab 40 se ekalee 60 tak to jaaegaa"
+R market A - | Desk version: the NSE daily stock pool (NSED), every liquid stock, long only, held overnight; the desk's sizing applies. | ""
+R indicator A - | RSI (14) of the daily closes and of the weekly closes (Monday-to-Friday weeks), Wilder's smoothing; the week in progress counted with its close so far (the weekly chart as it stands that evening). The length is not said: 14 as in his own scanner of the set-up (yp8rHZw8Ro0). | ""
+R entry A - | As G90-03 without the monthly condition: a daily candle closing with RSI (14) from 38 to 42 while the weekly RSI (14) is above 60, on a liquid day, from the stock's 30th completed week; a stop-buy at its high for the next session (each new qualifying candle places a new one). | ""
+R exit A - | Out at the next open after the first daily close with RSI (14) at 60 or above (his target, known only at a close). | ""
+T with_assumptions | said while describing the short side ('if you do not get the monthly'), read as applying to both sides; the rest is G90-03's, with its assumptions
+V father-son | G90-04 R1 | 09:41 | said in the short side's passage, for when the monthly timeframe does not qualify | its own long book: the weekly above 60 and the daily near 40
+V weekly RSI that evening | G90-04 R indicator A | 02:22 | the weekly chart is read as it stands that evening: the week in progress is included, known at the daily close (no look-ahead), though its value moves until the week completes | the weekly RSI (14) of the completed weeks plus the current week's close so far
+V near 40, his scanner | G90-04 R entry A | 03:09 | his own GFS scanner of this set-up (yp8rHZw8Ro0 04:00-04:40) writes 'near 40' as a daily RSI above 38 and below 45 | 38-42, from this video's 39, 41, 42
+= G90-05 | Short side: monthly and weekly RSI below 40 and the daily RSI at 60 as resistance; sell below the candle's low, stop above its high (daily, short)
+R setup E 09:22 | The long side shown can be read from the short side as well. | "ab yah jo long saait se mainne dikhaayaa jaise short saait se bhee dekh sakate hain"
+R filter E 09:34 | Short: the monthly below 40, the weekly below 40, the daily coming to 60 as resistance. | "mantalee 40 ke neeche hogaa veekalee 40 ke neeche hogaa aur delee 60 pe rijistens pe aae"
+R entry E 10:11 | Sell below the candle, (stop) above its high, 'on an intraday basis' (garbled). | "intrede besis pe to baishk usake neeche sel aaee ke oopar"
+R filter E 10:29 | When grandfather and father move one way, the son has little courage to go against them. | "jab graint phaadar phaadar ek dishaa men chal rahe hote hain to san kee jyaadaa himmat ne hotee"
+T blocked | a short held for days needs overnight short positions (stock futures) and the NSE daily pool holds longs only; 'on an intraday basis' (10:11, garbled) may mean a cash short closed the same day, whose exit is not stated; the target (the daily RSI back to 40) would only be the mirror of the long side; few such stocks in a bull market, many in a bear market (09:41)

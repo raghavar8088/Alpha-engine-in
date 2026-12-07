@@ -1,0 +1,22 @@
+video: nmiBsDvWD2Y
+topic: india_swing
+module: premium-strategies
+summary: A relative-strength lesson on NooreshTech (presented by Harsh, English, 2020; read from a Whisper transcript, large-v3-turbo, 6 Dec): the ratio chart (a sector index or a stock divided by NIFTY, NIFTY 500, its category index or its sector index) rises while the numerator outperforms and falls while it underperforms; it is read like a line chart (trend lines, moving averages, higher highs and lows, divergences) to pick the leading sectors and then their leading stocks and to avoid the weak ones, with other tools alongside. Weekly examples of thirteen NIFTY sector indices against NIFTY 50 (bearish ratio divergences before falls in Auto, Bank, Consumption and Media). No entry, stop or target is given: G46-02 concept (sector-index bars are not on the desk in any case).
+instruments: NIFTY sector indices; NIFTY 50
+timeframes: 1w
+style: positional
+= G46-02 | Relative strength: ratio charts of sector indices (or stocks) against NIFTY, read for trend and divergence to choose leading sectors and their leading stocks
+R indicator E 01:29 | The ratio, plotted as a line: the ratio chart. | "What it gives you is a ratio which is then plotted as a line on a chart"
+R indicator E 01:57 | The base security divided by the comparative security. | "It is nothing but a base security divided by a comparative security"
+R indicator E 02:12 | The line rises while the numerator outperforms. | "The ratio line goes up when the numerator is outperforming the denominator"
+R setup E 03:03 | It shows the market's leaders and laggards. | "which will help you identify which stocks are leaders of the market and which stocks are laggards of the market"
+R setup E 03:21 | Read with moving averages or trend lines like a line chart. | "any technical tools like moving averages or trend lines can be used on ratio charts"
+R setup E 03:41 | An uptrend: higher highs and higher lows. | "A ratio chart will trend up when there is a formation of higher highs and higher lows"
+R setup E 03:57 | A bullish divergence: relative strength during a price decline. | "A bullish divergence in ratio chart can be seen when there is a relative strength during a price decline"
+R market E 06:46 | Stocks against NIFTY or NIFTY 500 (or their category or sector index). | "One can compare stocks to Nifty or Nifty 500"
+R filter E 07:12 | After the leading sectors, look for the leading stocks in them. | "then look for the leading stocks in that particular sector"
+R no_trade E 07:16 | Avoid sectors that show relative weakness. | "Sectors that show relative weakness should be avoided"
+R setup E 07:22 | To be used with other technical tools. | "it is important to use the ratio chart in conjunction with other technical analysis tools"
+R timeframe E 07:43 | Weekly charts for the longer-term view. | "For a longer term view we will take weekly charts"
+T concept | a relative-strength selection filter (ratio charts read for trend and divergence) with no entry, stop or target; the examples are NIFTY sector indices on weekly charts (sector-index bars are not on the desk)
+C performance | 08:37 | the Auto ratio chart's failure to make a new high was an early sign of the fall after December 2017 | his chart review, not verified | "this was an early indication of the massive fall that followed after December 2017"

@@ -1,0 +1,13 @@
+video: j8riet5a0qw
+topic: india_stocks
+module: premium-strategies
+summary: A March 2026 Upsurge Club session with Abhijit Paul on Bollinger Band M tops and W bottoms: a W bottom is a first low closing outside the lower band and a second low inside it (the same, lower or higher level), a sign that the selling is slowing, not a reversal; a positive RSI or MACD divergence at the same time makes it stronger (a confluence), and the confirmation must come from price. Tata Steel and weekly charts are the examples. No entry trigger, stop or target is given: G48-03 incomplete (the same pattern as his Nexxt video, G48-04).
+instruments: NSE stocks
+timeframes: 1d, 1w
+style: swing
+= G48-03 | Bollinger W bottom (M top) with an RSI or MACD divergence as confluence, confirmed by price
+R setup E 05:48 | The W: one V, the first bottom, outside the band and the second V, the second bottom, inside. | "ek vee ek botam aautasaaid aur doosaraa vee doosaraa botam inasaaid"
+R filter E 00:14 | A divergence on the RSI at the same time supports it. | "aaraesaaaee ek daayavarjens banaa ke baithaa hai"
+R entry E 08:22 | It does not guarantee a rise: only price will confirm whether it goes up. | "onalee praais vil kanpharm vedar it vil go ap"
+R entry E 13:40 | You have to wait for confirmation from price. | "yoo haiv too vet phor kanpharmeshan phrom praais"
+T incomplete | the price confirmation is not defined, the divergence is read on the chart and no stop-loss or target is given

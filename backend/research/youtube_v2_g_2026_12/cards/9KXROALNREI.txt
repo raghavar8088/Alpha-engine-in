@@ -1,0 +1,7 @@
+video: 9KXROALNREI
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Burner's seven-step trade-planning checklist, shown on gold (XAUUSD) and crypto charts with a promotion for a crypto exchange: check the news, read the higher timeframe (daily, 4-hour) for the trend and major levels, the market structure (higher highs and lows), the liquidity zones below swing lows, the supply and demand zones on the trading timeframe, wait for a confirming candle at a zone (buy at demand, sell at supply, never in the middle, stop beyond the swing), and enter only if the reward is at least 1:2. A planning routine in which every zone is drawn by eye: no strategy.
+instruments: gold (XAUUSD); crypto futures
+timeframes: 60m, 4h, 1d
+style: intraday

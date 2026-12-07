@@ -1,0 +1,7 @@
+video: YR-wTKO7avk
+topic: india_index
+module: index-intraday
+summary: An AlgoBulls webinar with Alice Blue (Ajay Deokar, 64 minutes) on a moving-average strategy and its ready-made algorithms. The Hindi auto-caption track is garbled throughout (unrelated words in most lines; only fragments about lines crossing up or down, entries, exits and a trailing stop survive), so the averages, the entry, the stop and the exit cannot be read. Unreadable; Whisper could rescue it. His EMA 7 / 21 with MACD talk is G98-01.
+instruments: Bank Nifty; NIFTY
+timeframes: 15m
+style: intraday

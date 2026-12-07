@@ -1,0 +1,7 @@
+video: JgKKIiEr_YY
+topic: india_stocks
+module: intraday-stocks
+summary: Josh Talks Stock Market (Sahil Rohmehtra, Hindi, 2024) describes a trading process: choose a style (investor, positional, swing, day trader, scalper) and the Greek it targets (delta through futures, theta through option writing, and so on), keep to that style's timeframes with three screens (trend, momentum, entry), pick indicator families and liquid markets, and size the watchlist to the time available. A framework talk with no entry, stop or exit, so no strategy is recorded.
+instruments: NSE stocks; futures; options
+timeframes: not stated
+style: intraday, swing

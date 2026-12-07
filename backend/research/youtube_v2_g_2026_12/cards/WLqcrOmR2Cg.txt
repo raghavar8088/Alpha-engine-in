@@ -1,0 +1,15 @@
+video: WLqcrOmR2Cg
+topic: india_options
+module: options
+summary: Learn With Mishan's Nifty Options Masterclass #7 (Hindi, 2026) explains two setups on his "universal levels" (taught in earlier classes): the pullback, when price runs from one universal level to the third and then pulls back about 50%, traded in the trend's direction for 20-35 points with a small stop, waiting even until 1-2 PM; and the retracement, when price consolidates between two levels late in the day and the midpoint is traded, the first level to break deciding. Volume profile and his own indicator (free with an account opened through his link) are mentioned. The levels and the entries are judgement, so nothing is coded; an option-buying method.
+instruments: NIFTY options
+timeframes: intraday
+style: intraday
+= G75-03 | Pullback after a run across his universal levels (about 50%) traded with the trend for 20-35 points; the retracement midpoint late in a consolidating day
+R setup E 02:16 | A run from one universal level to the third. | "pulabaik men ek yoonivarsal leval se daayarektalee maarket hamaare sekand yoonivarsal thard yoonivarsal leval tak chalee jaatee hai"
+R setup E 02:21 | Then a 50% retracement or pullback. | "aur ek 50% ritresament aur pulabaik letee hai"
+R target E 02:39 | A 20-35 point target. | "jisamen aapako eelee yahaan se ek 20 too 30 points 35 points kaa taaraget"
+R stop E 02:48 | A small stop-loss. | "stop los bhee chhotaa saa rahataa hai"
+R setup E 03:16 | The retracement drawn between two levels. | "ritresament aap do levals pe lagaa sakate ho"
+R session E 05:10 | He waits until 1-2 PM for the pullback. | "main 1:00 baje 2:00 baje tak bhee vet karataa hoon jab tak vah pulabaik aa naa jaae"
+T incomplete | an option-buying method (NIFTY premiums; the option-chain book is a later phase): the 'universal levels' are defined in earlier classes, the stop is only 'small', the entry is judged at the pullback

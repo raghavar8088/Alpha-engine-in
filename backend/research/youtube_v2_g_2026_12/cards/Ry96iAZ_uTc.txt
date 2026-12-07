@@ -1,0 +1,22 @@
+video: Ry96iAZ_uTc
+topic: india_options
+module: prelive-selling
+summary: A FYERS Automate webinar on mean-reversion and reversal strategies. The build: when NIFTY's 5-minute close crosses above the upper Bollinger Band (SMA basis, 2 standard deviations) sell an in-the-money call (5 lots); when it crosses below the lower band sell an in-the-money put; the automation exits at a total profit above Rs 12,000 or a loss beyond Rs 5,000, and squares off at 3:15 PM. Filters are then added and compared: ADX above 25, and RSI below 45 for the call sale / above 55 for the put sale. The band's length and the exact ITM depth are not stated. The Q&A covers platform questions (VWAP on option contracts).
+instruments: NIFTY options
+timeframes: 5m
+style: intraday
+= G77-05 | NIFTY 5-minute close crossing outside the Bollinger Band: sell the ITM call (above) or put (below), exits at +Rs 12,000 / -Rs 5,000 or 3:15 PM; ADX > 25 and RSI filters as variants
+R entry E 06:00 | NIFTY's 5-minute close crosses above the upper Bollinger Band. | "So the candle close of nifty on 5 minutes has to cross above the upper band of the Ballinger band"
+R indicator E 05:39 | The band is based on the SMA ... | "The it's based on the SMA"
+R indicator E 05:48 | ... with plus and minus two standard deviations. | "the uh plus two standard deviation and minus2 standard deviation"
+R entry E 07:20 | The reversal buy: the close crosses below the lower band. | "below crossing below the lower ballinger band"
+R entry E 09:19 | On the upper cross sell an in-the-money call. | "So I'm choosing to sell a call an in the money to call"
+R entry E 11:02 | On the lower cross sell a put. | "configure this to sell a put"
+R sizing E 09:48 | Five lots. | "I can say let's say five lots for example"
+R target E 12:07 | Exit at a total profit above Rs 12,000. | "check that my total PNL is greater than 12,000"
+R stop E 12:56 | Or a total loss beyond Rs 5,000. | "my total P&L is less than um you can say - 5,000"
+R exit E 14:45 | Otherwise square off at 3:15 PM. | "I can say wait till um 3:15 p.m."
+R filter E 20:43 | Variant: ADX above 25. | "I can say that the average directional index has to stay above 25"
+R filter E 25:32 | Variant: RSI below 45 for the sale, above 55 for the buy side. | "I only want to enter into the cell if the uh RSI is below 45 or I only want to enter the trade if the RSI is above 55"
+T blocked | OPTIONS (option-chain book: a later phase): the signal on NIFTY sells in-the-money calls / puts; the Bollinger length, the ITM depth and the RSI / ADX timeframes are not stated
+C performance | 17:11 | positive backtest | FYERS backtest from Apr 2024 | "the back test ended up as a positive uh has given us a positive result"

@@ -1,0 +1,11 @@
+video: k27PxFClo48
+topic: india_swing
+module: premium-strategies
+summary: Vijay Thakkar on long-term consolidation breakouts (February 2025): a company moves through pioneering, growth and maturity stages; the maturity stage is a long sideways range (a rectangle) that, if the business reinvents itself, breaks out and starts a new growth phase. He looks at monthly and quarterly charts only, with Poly Cab, HG Infra / Power India and Reliance as examples, and says such breakouts are rare. No entry, stop or target rule is given: G44-03 concept. Most of the rest promotes his conference.
+instruments: NSE stocks
+timeframes: 1M, 3M
+style: positional
+= G44-03 | Long-term consolidation breakout on monthly and quarterly charts (company life-cycle stages)
+R timeframe E 08:39 | He focuses on monthly or quarterly charts for this method. | "yah methad ko manthalee taaim phrem pe yaa kvaartaralee taaim phrem pe hee jyaadaatar phokas karataa hoon"
+R setup E 14:48 | Such long consolidation breakouts are very rare. | "ye bahut hee reyar hote hain"
+T concept | a reading of company stages on monthly / quarterly charts with examples; no entry, stop or target

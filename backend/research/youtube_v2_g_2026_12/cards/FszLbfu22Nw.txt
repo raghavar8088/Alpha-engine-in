@@ -1,0 +1,16 @@
+video: FszLbfu22Nw
+topic: india_index
+module: index-intraday
+summary: Ashish Kyal (CMT) on using RSI with price action (November 2024, Bitcoin and Ether on Delta Exchange, a referral promoted; 'apply it to Nifty, Bank Nifty or stocks'): there is no fixed overbought level; above 80 do not add fresh longs (risk-reward will not work), let RSI cool off; trade only with the daily trend (buys only when it is up). Two trades on the one-hour chart: a momentum breakout, where a one-hour candle closes above the range's upper end and the next candle's high is bought while RSI is above 60 (60-65 the best zone), or a reversal at a support zone with a positive three-candle reversal while RSI turns from 30-40; the stop is roughly at the zone, then trailed. The range, zones and stop are read on the chart and there is no target: G47-01 incomplete.
+instruments: BTCUSD; ETHUSD (examples); NIFTY; BANKNIFTY; NSE stocks (said)
+timeframes: 1d, 1h
+style: swing
+= G47-01 | RSI momentum (above 60) on a one-hour range breakout, or an RSI 30-40 reversal at support, in the daily trend's direction
+R filter E 12:22 | With the daily trend up he looks only for buys, never sells. | "baay ke hee lie main dekhoongaa main sel naheen dekhoongaa bikoj ovaraol trend delee pe baay saaid pe"
+R setup E 10:01 | Breakout: a one-hour candle closes above the upper end of the range. | "van aavar kaindal kloj abaau d apar end oph d renj"
+R entry E 10:41 | When the next candle takes out its high, that is the buy signal. | "men nekst kaindal jab haaee nikaalegaa yahaan par meraa banegaa baay signal"
+R filter E 11:08 | RSI must be going above 60, where momentum builds. | "kyaa aar esaaaee 60 ke oopar jaa rahaa hai kyonki momentam vahaan ban"
+R filter E 11:26 | Above 60 or 65 the momentum trade is best. | "60 ke oopar 65 ke oopar to best momentam tred banegaa ye hai momentam treding"
+R setup E 12:04 | Reversal trades come where RSI turns around 30 or 40. | "rivarsal treding aporchunitee 30 yaa 40 ke aasapaas ye jon hotaa hai"
+R stop E 16:16 | The stop goes roughly at this zone or level. | "stop los yahaan se eprokseemetalee is jon kaa is leval kaa main lagaa sakataa hoon"
+T incomplete | the range, the support zone and the stop are drawn on the chart, the daily trend is judged by eye and no target is given (a trailing stop in his live trade)

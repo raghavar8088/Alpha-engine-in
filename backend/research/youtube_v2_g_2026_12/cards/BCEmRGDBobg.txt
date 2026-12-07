@@ -1,0 +1,16 @@
+video: BCEmRGDBobg
+topic: india_options
+module: options
+summary: Arunish Intraday Option Buyer (Malayalam, a 2024 paid-class recording, read from the Malayalam auto-caption) reviews a day's option buying at support: the market view (call buying) comes from his morning data and a trend-identification strategy taught in his course; on the option's chart the support is a level marked earlier (here the first candle's low, about Rs 82.95); candles touching it are read for rejection and 'sellers losing power', and a candle closing above such a candle's high gives the buying mood and the entry. Strike selection and a stop-loss recovery strategy are course material. The levels and candle readings are by eye and no stop-loss or target rule is stated, so nothing is coded.
+instruments: index options (the index is not named in the captions)
+timeframes: intraday
+style: intraday
+= G72-01 | Option buying at a marked support on the option chart: candles losing selling power at the level, entry when one's high is broken
+R setup E 03:37 | The day's direction comes from his trend-identification strategy. | "ട്രെൻഡ് ഐഡന്റിഫിക്കേഷൻ സ്ട്രാറ്റർജിയിൽ കൂടെ ഒരു കൺഫോർമേഷൻ നമുക്ക് കിട്ടിയാൽ"
+R setup E 01:04 | Trade at supports marked at major locations. | "മേജർ ലൊക്കേഷനിൽ നിങ്ങൾ മാർക്ക് ചെയ്തിരിക്കുന്ന സപ്പോർട്ടുകളിൽ"
+R setup E 04:03 | Here the morning's first candle's low (about Rs 82) was the level. | "രാവിലെ ഫസ്റ്റ് ക്യാൻഡിലിന്റെ ലോ അത് ഏകദേശം 82 രൂപ"
+R setup E 09:09 | Two 'sellers losing power' candles at the level should bring buyers. | "സെല്ലേഴ്സ് ലൂസിങ് പവർ ക്യാൻഡിൽ രണ്ടെണ്ണം വന്നാൽ പിന്നെ അവിടെ ബയർ വരണ്ടേ"
+R entry E 07:30 | A break of that candle's high gives the bullish mood. | "ഇതിന്റെ ഹൈ ബ്രേക്ക് ചെയ്യുവാണെങ്കിൽ ബുള്ളിഷ് മൂഡ് വരുമെന്ന് എഴുതി വച്ചിട്ടുണ്ട്"
+R market E 18:08 | Strike selection without Greeks is a course method. | "സ്ട്രൈക്ക് പ്രൈസ് സെലക്ട് ചെയ്യാൻ ഗ്രീക്ക് പഠിക്കാതെ"
+T incomplete | an option-buying method (index options; the option-chain book is a later phase): the support levels and the candle readings are by eye, the trend view and the strike selection come from his paid course, and no stop-loss or target rule is stated
+C performance | 18:20 | his stop-loss recovery strategy has above 95% accuracy | not stated | "സ്റ്റോപ്പ് ലോസ് റിക്കവർ സ്ട്രാറ്റർജി ഉണ്ട് എബൗ 95% ആക്യുറസി ഉണ്ടെന്നുള്ള കാര്യം"

@@ -1,0 +1,25 @@
+video: CBdvmplpYwc
+topic: india_options
+module: prelive-selling
+summary: A FYERS webinar ("The Brahmastra - Rule Based Trading") building intraday short-strangle systems on AlgoTest and combining them into a portfolio. System one, the "double decker": at 9:30 sell two NIFTY weekly strangles, the 3rd and the 6th out-of-the-money strikes (150 and 300 points away), each leg with a 25% stop and a 75% target, the legs independent (partial square-off), all out by the end of the day; it is also copied to Bank Nifty. System two: at 9:30 sell the Bank Nifty weekly call and put 1.5 times the ATM straddle's premium away from the ATM strike, 25% stop and 75% target per leg, one immediate re-entry after a target; also run on NIFTY. The four systems together are the "Brahmastra" portfolio (about Rs 10 lakh). The exact end-of-day exit time is not stated.
+instruments: NIFTY options; Bank Nifty options
+timeframes: -
+style: intraday
+= G77-02 | Double-decker short strangle at 9:30: sell the weekly 3rd and 6th OTM call and put (NIFTY 150 / 300 points), 25% stop and 75% target per leg, legs independent, out by the day's end
+R setup E 13:40 | Sell two strangles, the 3rd and the 6th out-of-the-money strikes. | "we are going to sell two strangles three otm away and six otmer"
+R setup E 13:20 | On NIFTY: 150 and 300 points away. | "so 30m will be 150 points and six otm is going to be 15 to 6 that is 300 points"
+R market E 17:14 | NIFTY, intraday, strikes from the cash underlying. | "instrument is going to be Nifty it's intraday underlying from cash"
+R entry E 19:50 | One lot, sell the weekly call at OTM3 (and the put the same way). | "I'll just say one lot cell call weekly strike type is otm3"
+R stop E 14:46 | A 25% stop on each sold leg. | "on each leg that we sold the part in the port we'll say use a 25 SL"
+R target E 14:58 | Book the leg when 75% of the premium is made. | "if you are making 75 percent of the premium we'll book it and get out"
+R entry E 15:37 | Enter at 9:30. | "we'll enter at 9 30"
+R management E 18:29 | Partial square-off: a stopped leg is closed alone, the other stays. | "if any SL is it it will only square up that leg and leave the other leg"
+R exit E 16:05 | Fully intraday: out at the end of the day. | "this is completely intraday so basically whatever happens at the end of the day you know you get out"
+T blocked | OPTIONS (option-chain book: a later phase): a NIFTY (and Bank Nifty) weekly short strangle at fixed OTM strikes; the end-of-day exit time is not stated
+= G77-03 | Straddle-width short strangle at 9:30: sell the weekly call and put 1.5 x the ATM straddle premium from the ATM, 25% stop and 75% target per leg, one re-entry after a target (Bank Nifty, NIFTY)
+R setup E 31:02 | The strikes are the ATM plus / minus 1.5 times the ATM straddle's premium. | "to this we will add a multiplier so we'll just hit thousand into say 1.5"
+R entry E 33:06 | Sell the weekly call at the straddle-width strike (the put mirrored below). | "so we sell call weekly strike type I'm going to choose straddle with"
+R management E 32:00 | After a target the same leg is re-entered. | "we will re-enter the trade again on that leg"
+R management E 33:44 | Re-entry as soon as possible, one time. | "choose reentry ASAP and one time"
+R market E 37:58 | The same parameters are run on NIFTY too. | "same parameters we are using for Nifty also"
+T blocked | OPTIONS (option-chain book: a later phase): a Bank Nifty / NIFTY weekly short strangle placed by the ATM straddle's premium, with 9:30 entry, 25% / 75% per leg as in G77-02; the end-of-day exit time is not stated

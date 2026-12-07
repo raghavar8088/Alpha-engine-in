@@ -1,0 +1,23 @@
+video: cWwgLD1sbFI
+topic: india_stocks
+module: intraday-stocks
+summary: An ICICI Direct webinar with Streak on systematic trading with candlestick patterns. A bullish engulfing scanner is built on daily candles over the NIFTY 100 (the previous candle red, the current candle opening below the previous close and closing above the previous open), then converted into a strategy: the same engulfing on the current candle, formed at a support given by the 21 EMA (the candle's low below the EMA, its close above it), buy, a 4% stop-loss and a 12% target, holding type changed from MIS to CNC and the candle interval set to "1r" (read here as one hour). Every rule is a stated Streak setting; the stocks of the backtest (Grasim among them) are picked by the presenter.
+instruments: NSE stocks (NIFTY 100)
+timeframes: 60m, 1d
+style: swing
+= G82-03 | Streak bullish engulfing at the 21 EMA (CNC, hourly): previous candle red, current opens below its close and closes above its open, its low under the EMA 21 and its close above; buy, stop 4%, target 12%
+R market E 11:02 | The scan universe is the NIFTY 100. | "i want to do my scanning on nifty 100"
+R setup E 11:21 | The previous candle has to be red. | "the previous candle has to be a red candle"
+R setup E 13:42 | The current candle opens below the previous close and closes above the previous open. | "the current candle has to open below the previous close but it has to close above the previous open"
+R filter E 24:44 | EMA 21 is used as the support. | "we are going to use ema 21 as a support"
+R filter E 26:35 | The candle's low below the EMA, its close above it. | "low of the candle should be lower than the ema but the close has to be higher"
+R entry E 27:58 | When the conditions match, buy. | "whenever this conditions are matching i want to go ahead and buy it"
+R sizing E 27:53 | Quantity 100 in the backtest. | "i'll just put 100 quantities"
+R stop E 28:11 | A 4% stop-loss and a 12% target. | "i want to put four percent stop loss and 12 target"
+R market E 28:45 | Holding type CNC (delivery), not MIS. | "i'm just going to change my holding type from mis2 cnc"
+R timeframe E 29:04 | The candle interval of the strategy (read as one hour). | "candle interval i am going to pick 1r"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE pool (L.NIFTY50: the package has no NIFTY 100 list, the NIFTY 50 is its larger half) on one-hour candles on the NSE grid (09:15, 10:15 ... 14:15), EMA 21 of the hourly closes; long only, held overnight until the stop or the target; the desk's sizing applies (not 100 shares). | ""
+R entry A - | At the close of an hourly candle (not the 15:15 part-hour, whose fill would fall on the next day) that is green, opens below the previous hourly close and closes above the previous hourly open after a red hourly candle, with its low below EMA 21 and its close above EMA 21, buy at the next row's open; while flat, every new signal is a new entry. | ""
+R stop A - | Stop 4% below the fill and target 12% above the fill; no time exit. | ""
+T with_assumptions | the interval '1r' is read as one hour (the captions); the universe is cut to the NIFTY 50 (no NIFTY 100 list in the package); every other rule is a Streak setting shown in the video
+V 1r | R10 | 29:04 | the caption garbles the interval | one-hour candles

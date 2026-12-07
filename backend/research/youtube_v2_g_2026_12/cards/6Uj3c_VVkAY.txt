@@ -1,0 +1,15 @@
+video: 6Uj3c_VVkAY
+topic: india_stocks
+module: intraday-stocks
+summary: Angel One (CA Rajit Rajoriya) on the SVSCS rule for avoiding false breakouts of a resistance tested several times: S - the slope of the trend into the level (steep, above about 60 degrees), V - the breakout candle's volume above the previous candle's (1.5 times is good), S - a big solid-bodied breakout candle, C - wait for it to close above the level and enter when the next candle breaks its high, S - space to the next resistance or swing above. It is a checklist for breakout candles; the resistance level and the slope are read on the chart, and no stop-loss or target is given.
+instruments: NSE stocks; NIFTY options
+timeframes: 5m, 1d
+style: intraday
+= G81-01 | SVSCS breakout filter: steep slope into a tested resistance, the breakout candle's volume up, a big solid body closing above the level, entry on the next candle's break of its high, room to the next resistance
+R setup E 03:23 | S slope, V volume, S shape and size, C closing, S space. | "es kaa matalab hotaa hai slop vee kaa matalab hotaa hai volyoom es ij phor shep end saaij see ij phor klojing end es ij phor spes"
+R filter E 05:16 | A good slope: an angle above 60 degrees. | "agar slop bahut hee achchhaa hai engal aapakaa 60° se oopar hai"
+R filter E 06:17 | Volume 1.5 times the previous candle's is good. | "agar derh gunaa jyaadaa bhee volyoom hai to kaaphee achchhaa volyoom hai"
+R filter E 07:44 | A big body that closes above the breakout level. | "bodee baree honee chaahie bodee brekaaaut leval ke oopar klojing denee chaahie"
+R entry E 08:51 | When the next candle breaks its high, the entry is confirmed. | "jaise hee ye haaee brek hotaa hai yahaan pe aapakaa kanpharm ho jaataa hai trend aap yahaan pe entree le sakate ho"
+R filter E 09:46 | No important resistance just above. | "koee inportent rejistens to imeediet naheen hai"
+T incomplete | no stop-loss or target is given; the resistance level, its tests, the slope's angle and the space to the next resistance are judged on the chart

@@ -1,0 +1,19 @@
+video: aBaoTwtqBpM
+topic: india_options
+module: prelive-selling
+summary: Theta Gainers (Hindi, 2022; read from a heavily garbled Hindi auto-caption in Latin letters) explains the intraday "directional" straddle: the at-the-money call and put sold at 9:30 with a stop on each leg; a tight leg stop (20-25%) makes the trade directional, because once one leg is stopped the other is left to run with the move, while wider stops (40-50%) keep it non-directional. A variant moves the surviving leg's stop to its cost after the first stop, which lowers the drawdown and the profit. His platform's backtest (Bank Nifty weekly options, 2017-2022, 25% on each leg) is shown as a promotion. An option-selling method (the option-chain book is a later phase); the exit time is not heard in the captions.
+instruments: Bank Nifty options; NIFTY options
+timeframes: intraday
+style: intraday
+= G53-05 | 9:30 at-the-money short straddle with a 25% stop on each leg, the surviving leg left to run (directional), optionally its stop moved to cost
+R session E 18:44 | He always enters at 9:30 AM. | "main hameshaa ki 09:30 em par"
+R entry E 25:40 | A 9:30 straddle created (NIFTY), with a 20% stop. | "mainne 930 pestal kriet kiyaa hai niphtee ki mujhe 20% mainne aise lagaayaa"
+R market E 28:10 | The backtest sells Bank Nifty options, the call leg first, then the put. | "baink ke lie usakaa segament opshans mainne pahale kol liyaa"
+R stop E 28:28 | Stop-loss 25% on one leg and 25% on the other. | "stopalos kitanaa lagaayaa ek saaid men pachchees parasent doosare set men bhee ham lagaayaa pachchees parasent"
+R setup E 11:28 | With a tight stop like 20% the trade becomes only directional. | "dis ij veree mach onalee phor daairaikshan"
+R management E 19:52 | When one of the two legs is stopped, hold the other. | "in donon men se kisee ek kabhee aisaa huaa to aap doosare vaale ko phold karo"
+R management E 31:11,24:53 | Variant: after the first stop, the other leg's stop moves to its cost. | "agar ek hatake edit hon to usako main asal ko kost men myoot kar do"
+T blocked | OPTIONS (option-chain book: a later phase): the at-the-money call and put sold at 9:30 (Bank Nifty weekly in his backtest), a 25% stop on each leg, the other leg held after a stop, optionally its stop moved to cost; the exit time is not heard in the garbled captions (A-rule 15:10 when built)
+V leg stop | R4 | 27:51 | he says 20% while setting the 9:30 straddle up and 25% when reading the backtest's settings | 25%
+U the caption is a heavily garbled Hindi auto-caption in Latin letters (no other track besides an Arabic auto-dub); the rules above are the ones that can be read with confidence
+C performance | 29:10 | about Rs 26 lakh profit in 5 years in his platform's backtest | 2017-2022 | "aapako prophit hai lagabhag 26 laakh kaa 5 saal men"

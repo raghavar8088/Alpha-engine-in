@@ -1,0 +1,7 @@
+video: C8p0gYINTBY
+topic: india_options
+module: options
+summary: IITian Trader's live scalp on a Bank Nifty expiry day (28 Aug 2024): with the dollar index falling (positive for emerging markets) and a trend line already broken at the open (so the retail longs' stops were taken), he buys NIFTY and Bank Nifty calls around 11:00 against the breakdown and books 28-30% within 15 minutes, explaining why he exits early on expiry days. A discretionary live trade with no general entry rule, stop or target: no strategy.
+instruments: NIFTY and BANKNIFTY options
+timeframes: 5m
+style: scalping

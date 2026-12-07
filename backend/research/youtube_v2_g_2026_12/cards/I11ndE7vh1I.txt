@@ -1,0 +1,65 @@
+video: I11ndE7vh1I
+topic: india_options
+module: options
+summary: Kotak Stockshaala (Jyoti Budhia, Hindi), part of an option-buying series: the opening range breakout. Mark the high and low of the first 15-minute candle (9:15-9:30); wait for a 15-minute candle to close beyond it, with volume (a low-volume break is a red flag for a false breakout), and trade only when that breakout candle's high (the breakdown candle's low) is crossed. She buys the ATM call (put), delta about 50, on NIFTY, Bank Nifty or liquid stocks; the stop is on the underlying: the breakout candle's low (or the candle before it), the breakdown candle's high for the put. She trades two lots: half is booked when the move equals the stop distance, then the stop goes to cost and the rest is trailed, squared off once price crosses the previous candle's high (low) with a little buffer and sustains. Two stopped trades end the day (a choppy market); trades usually come 60-90 minutes after the open; a weak, sideways India VIX warns of a sideways market; risk at most 2% of capital; in options a trade that goes sideways for two or three candles after the breakout is exited because of time decay. Futures are not recommended; cash stocks in small quantities are offered as practice with the same system.
+instruments: NIFTY options; Bank Nifty options; liquid stock options; NSE stocks (cash practice)
+timeframes: 15m
+style: intraday
+= G83-01 | Kotak ORB option buying: the first 15-minute candle's range, a close beyond it on volume, buy the ATM call (put) when the breakout candle's high (low) breaks; stop at its low (high) on the underlying, half at the stop distance, cost, trail on the previous candle
+R setup E 00:34 | Mark the first 15-minute candle's high and low. | "shuroo ke 15 minats jo hote hain vo kaindal kaa haaee aur lo ham maark kar lete hain"
+R entry E 00:47 | A call or a put on the breakout or breakdown; not futures. | "pojeeshan le sakate hain. dephinetalee kol yaa put. main phyoochars kee baat naheen karatee hoon"
+R entry E 10:17 | Wait for the breakout (breakdown) candle to close. | "aur sabase baree baat kloj kaa vet karenge"
+R entry E 06:37 | Then trade when its high breaks (for the put, the low of the candle that closed on the breakdown). | "kloj hoke phir usakaa jab haaee yaa put brekadaaun hokar jo kaindal kloj huee hai usakaa lo"
+R entry E 02:41 | The call buying starts when the breakout candle's high is crossed. | "isakaa jab haaee kros karegaa tab hamaaree"
+R filter E 05:13 | The break should come with volume ... | "agar yah volyoom ke saath barhaa hai to thoraa hamako kanvikshan aataa hai"
+R filter E 05:22 | ... a low-volume break is a red flag. | "lekin agar yah lo volyoom hai to ham ise ek taaip se red phlaig maanate hain"
+R setup E 03:07 | The ATM call is preferred ... | "to janaralee ham isamen eteeem kol prephar karate hain jo"
+R setup E 03:14 | ... with a delta of about 50. | "ki deltaa 50 ke aasapaas chalataa hai"
+R market E 03:26 | Only liquid counters ... | "hai yah likvid kaauntars men hee karate hain"
+R market E 03:30 | ... NIFTY, Bank Nifty or liquid stocks. | "niphtee ho gaee, baink niphtee ho gaee yaa"
+R filter E 11:26 | A liquid option has a bid-ask gap of at most Rs 1-2. | "maiks too maiks ₹1 kaa dipharens hogaa"
+R stop E 02:53 | Stop at the breakout candle's low or the low of the candle before it. | "stop los oph kors jo brekaaaut kaindal hai yaa to usakaa lo yaa usake preeviyas kaindal kaa lo"
+R stop E 04:19 | For the put, the breakdown candle's high. | "brekadaaun kaindal ke haaee ko stop los rakhenge"
+R stop E 13:59 | The stop is the underlying's price, not the premium. | "praais kaa stop los meens andaralaain kaa stop los hit honaa ho"
+R sizing E 07:29 | She trades two lots. | "main janaralee do lot se kaam karatee hoon"
+R target E 07:42 | Half is booked when the move equals the stop distance. | "utanaa hee distens ke oopar main apanaa 50%"
+R management E 08:41 | Then the stop back to cost ... | "baik too et maay kost praais end aaee kain"
+R management E 08:44 | ... and keep on trailing. | "keep on treling"
+R exit E 09:10 | The previous candle's high is taken with a little buffer ... | "to thoraa bahut baphar ke saath men egjaiktalee utanaa haaee naheen lete hain"
+R exit E 09:36 | ... once price crosses it and sustains, square off. | "jab bhee agar yah haaee kros kar jaaegaa preeviyas kaindal kaa aur sasten kar jaaegaa to ham pojeeshan"
+R exit E 13:39 | Two or three candles sideways after the breakout: exit ... | "brekaaaut deke do-teen kaindal jo hai vo saaidavej chalaa jaaegaa. to bhee hamen nikal jaanaa hai"
+R exit E 13:44 | ... because time decay (theta) eats the premium. | "kyonki vo theetaa"
+R management E 13:27 | Two stopped trades: no more trades that day (a choppy market). | "do tred hamaare stop los men gae to hamen aaj tred"
+R filter E 12:54 | A weak, sideways India VIX suggests a sideways market ... | "agar indiyaa veek saaidavej hai to janaralee aap"
+R filter E 13:09 | ... and sideways markets are not traded. | "yaa saaidavej maarket men tred naheen karenge"
+R sizing E 14:28 | Risk at most 2% of capital. | "hamaare kaipital kaa 2% se jyaadaa naheen honaa chaahie"
+R session E 10:49 | Trades generally come 60-90 minutes after the open. | "to iseelie mainne kahaa ki evarej hamen kareeb-kareeb 60 minats se 90 minats"
+T blocked | OPTIONS (option-chain book: a later phase): ATM call / put buying on NIFTY, Bank Nifty and liquid stocks, the signal and the stop on the underlying's 15-minute chart; the sideways exit is 'two or three candles' and the VIX reading has no number; her cash practice version is G83-02
+= G83-02 | Kotak ORB, the cash-stock practice version: a 15-minute close beyond the first 15-minute candle's range on volume, a stop-entry at that candle's high (low), stop at its other end, half at 1R then cost, the rest out on a close beyond the previous candle (long and short)
+R market E 00:55 | In cash, practise with small quantities ... | "kaish men aap karanaa chaahe to chhotaa-chhotaa kvaantitee se praiktis kar sakate ho"
+R market E 01:16 | ... but do not change the system ... | "bat sistam ko chenj mat karanaa"
+R market E 01:16 | ... keep the same system. | "sistam vahee rakhanaa"
+R market E 14:59 | Trade one or two shares in the cash market first. | "kaish maarket se ek yaa do"
+R setup E 00:34 | Mark the first 15-minute candle's high and low. | "shuroo ke 15 minats jo hote hain vo kaindal kaa haaee aur lo ham maark kar lete hain"
+R entry E 10:17 | Wait for the breakout (breakdown) candle to close. | "aur sabase baree baat kloj kaa vet karenge"
+R entry E 06:37 | Then trade when its high breaks (the breakdown candle's low). | "kloj hoke phir usakaa jab haaee yaa put brekadaaun hokar jo kaindal kloj huee hai usakaa lo"
+R entry E 02:41 | The buying starts when the breakout candle's high is crossed. | "isakaa jab haaee kros karegaa tab hamaaree"
+R filter E 05:13 | The break should come with volume ... | "agar yah volyoom ke saath barhaa hai to thoraa hamako kanvikshan aataa hai"
+R filter E 05:22 | ... a low-volume break is a red flag. | "lekin agar yah lo volyoom hai to ham ise ek taaip se red phlaig maanate hain"
+R stop E 02:53 | Stop at the breakout candle's low or the low of the candle before it. | "stop los oph kors jo brekaaaut kaindal hai yaa to usakaa lo yaa usake preeviyas kaindal kaa lo"
+R stop E 04:19 | On the breakdown side, the breakdown candle's high. | "brekadaaun kaindal ke haaee ko stop los rakhenge"
+R target E 07:42 | Half is booked when the move equals the stop distance. | "utanaa hee distens ke oopar main apanaa 50%"
+R management E 08:41 | Then the stop back to cost ... | "baik too et maay kost praais end aaee kain"
+R management E 08:44 | ... and keep on trailing. | "keep on treling"
+R exit E 09:10 | The previous candle's extreme is taken with a little buffer ... | "to thoraa bahut baphar ke saath men egjaiktalee utanaa haaee naheen lete hain"
+R exit E 09:36 | ... once price crosses it and sustains, square off. | "jab bhee agar yah haaee kros kar jaaegaa preeviyas kaindal kaa aur sasten kar jaaegaa to ham pojeeshan"
+R management E 13:27 | Two stopped trades: no more trades that day. | "do tred hamaare stop los men gae to hamen aaj tred"
+R market A - | Desk version: the NSE 15-minute pool (liquid stocks), long on a breakout and short on a breakdown (her call and put become a buy and a short sale of the stock, as she says to practise in cash); the desk's sizing applies, not her one or two shares. | ""
+R setup A - | The opening range is the 09:15 candle's high and low. A breakout candle is a later 15-minute candle closing above the range high after a candle that closed at or below it (a breakdown candle closes below the range low after a candle that closed at or above it), with its volume at least the mean of the 10 candles before it (the video's 'with volume'). | ""
+R entry A - | A stop-buy at the breakout candle's high (a stop-sell at the breakdown candle's low), valid for the next two 15-minute candles and only in candles starting before 14:45; while flat, every new breakout candle is a new setup. | ""
+R stop A - | Stop at the breakout candle's low (the breakdown candle's high), the first of her two choices. | ""
+R exit A - | Half at 1R (the stop's distance) and the stop to cost; from then on the rest leaves at the next open once a 15-minute candle closes 0.05% beyond the previous candle's low (long) or high (short); no fixed target; out at 15:10. | ""
+R management A - | After two stops in a day no new trade that day. | ""
+T with_assumptions | the cash version is the presenter's stated practice route with 'the same system'; the volume measure, the trigger's two-candle life, the 0.05% buffer and the re-entries are A-rules; the option-only parts (ATM strike, bid-ask, the sideways time-decay exit, the VIX reading) are not coded
+V baphar | R16 | 09:10 | the 'little buffer' has no number | 0.05% of the price
+V sasten | R17 | 09:36 | 'sustains' beyond the previous candle's extreme is not defined | a 15-minute close beyond it

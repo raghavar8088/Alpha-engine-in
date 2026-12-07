@@ -1,0 +1,7 @@
+video: yxPpMS2hnuM
+topic: india_swing
+module: premium-strategies
+summary: Neeraj Joshi on NIFTY BeES (the NIFTY 50 ETF) as a long-term investment: its diversification and past returns (about 15% a year), a monthly purchase of Rs 3000 or more on salary day or on a falling day, or a stock SIP through the broker's app, with compounding projections over 25-35 years and account-opening promotions. Investing, not trading: no strategy (no entry signal, stop or exit).
+instruments: NIFTY BeES (ETF)
+timeframes: 1M
+style: investing

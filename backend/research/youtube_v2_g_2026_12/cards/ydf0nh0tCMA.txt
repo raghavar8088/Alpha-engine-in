@@ -1,0 +1,16 @@
+video: ydf0nh0tCMA
+topic: india_swing
+module: premium-strategies
+summary: Neeraj Joshi builds a Google Sheet (GOOGLEFINANCE formulas) that scans the 100 most traded NSE stocks for a daily moving-average swing signal: after a fall, the price crosses above its 10, 30, 60, 90 and 120-day averages and then above the 200-day average, with the day's volume above its 20-day average ('volume breakout'), is a buy; the mirror (below all of them, then below the 200) is a sell; 'best for buy above 200' marks stocks above the shorter averages but still under the 200. Only the stock-selection signal is given: no stop-loss, target or exit (G30-01 incomplete). Presented 'for education only'.
+instruments: NSE stocks (top 100 by traded value)
+timeframes: 1d
+style: swing
+= G30-01 | Daily MA stack scanner: price above the 10/30/60/90/120-day averages crossing the 200-day, volume above its 20-day average
+R market E 03:32 | Take only the top 100 (or 200) stocks, not the small ones. | "betar hogaa ki aap yaa to top 100 yaa top 200 stoks ko hee selekt karen"
+R market E 04:13 | The top stocks are those with the most traded value (sorted by turnover). | "vo stoks honge jin stoks men sabase jyaadaa vailyoo kee treding ho rahee hai"
+R timeframe E 00:44 | The strategy uses the daily timeframe. | "is stretajee men ham delee taaim phrem kaa yooj karate hain"
+R setup E 00:44 | After a fall the price crosses above its 10, 30, 60, 90 and 120-day averages. | "sabase pahale vo apane 10 dej ke mooving evarej ko oopar kee taraph kaatatee hai"
+R entry E 00:44,01:24 | When it then crosses above the 200-day average, a buy position can be taken. | "jaise hee praais apane 200 dej ke mooving evarej ko oopar kee taraph kaategee"
+R filter E 07:41 | The volume is compared with its 20-day average (a volume breakout when above it). | "yahaan par ham likh dete hain 20 de volyoom"
+R entry E 13:30 | The sell signal is the mirror: below the 10 to 120-day averages, then below the 200. | "jaise hee vo 200 dej ke mooving evarej ko neeche kee taraph kaategee vahaan par hamaaraa sel signal janaret hogaa"
+T incomplete | a stock-selection signal with no stop-loss, target or exit (the video ends at the sheet's buy / sell flags and says to use it only for education)

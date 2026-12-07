@@ -1,0 +1,7 @@
+video: uawFFrtLBIs
+topic: india_swing
+module: premium-strategies
+summary: Sunil Minglani (Bazaar Bites ep. 7) on exits for a long-term holding that rises fast: a quick rise proves the stock is a winner, so do not sell it all; book part of the profit (20-25%, or take out the profit and keep the original investment) when fear comes, judge the market's phase (mid-trend: hold; topping: look again), and the smartest investors add on their own side after a pullback rather than averaging down. Trade-management advice for investments with no entry, stop or setup: no strategy.
+instruments: NSE stocks (long-term holdings)
+timeframes: 1d
+style: positional

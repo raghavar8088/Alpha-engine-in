@@ -1,0 +1,14 @@
+video: yp8rHZw8Ro0
+topic: india_swing
+module: premium-strategies
+summary: Vishal Malkan (Malkansview, October 2023) builds the free Chartink scanner for his GFS (grandfather-father-son) set-up: monthly RSI (14) above 60, weekly RSI above 60 and daily RSI between 38 and 45 on cash (or futures) stocks; a stock found that way with a small daily candle is a buy the next day if it goes up, and he claims a strike rate above 50% and rewards of at least 1:3. No stop-loss or exit is given: the same set-up as G49-01 (G49-02 duplicate), still without a stop. The end promotes his community and a five-day challenge.
+instruments: NSE stocks (cash or futures)
+timeframes: 1M, 1w, 1d
+style: swing
+= G49-02 | GFS scanner: monthly RSI above 60, weekly RSI above 60, daily RSI 38-45; buy the next day above a small candle
+R filter E 02:00 | Grandfather (monthly RSI) above 60, father (weekly) above 60, son (daily RSI) near 40. | "graindaphaadar 60 ke oopar honaa chaahie vhich ij manthalee aaraeaaee"
+R filter E 04:09 | In the scanner, daily RSI greater than 38 and less than 45. | "gretar dan 38 end les den 45"
+R entry E 07:41 | A small candle formed: a direct buy for tomorrow if it goes up. | "ek chhotaa saa kaindal banaa hai to hamaare lie to ye seedhaa baay ban jaataa hai kal ke lie agar ye oopar jaataa hai"
+T duplicate | the GFS set-up of G49-01 with the scanner's 38-45 band for 'near 40'; no stop-loss or exit here either, so neither can be coded
+D G49-01 | the same monthly / weekly RSI above 60 with the daily RSI near 40
+C performance | 01:48 | risk-reward above 1:3 (up to 1:5-1:7 with filters), strike rate above 50% | his claim, not verified | "risk rivord resho ophakors 1:3 ke oopar hee rahataa hai"

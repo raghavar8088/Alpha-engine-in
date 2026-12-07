@@ -1,0 +1,16 @@
+video: PG11Mb4BYes
+topic: india_stocks
+module: intraday-stocks
+summary: Price Lesson Hindi on selecting intraday stocks: read the day's sentiment before the open (the US market, FII / DII flows of the previous day, NIFTY's gap at 9:08) and trade only in its direction; keep to the 100 largest companies (liquid, volatile, no penny stocks); find the sector in an uptrend on the daily chart with a Supertrend and, in it, a stock consolidating in its uptrend on the 4-hour chart, with the consolidation's support and resistance drawn; next day, on the 3-minute chart, buy when the first candle closes above that resistance and the next candle breaks the first candle's high, stop at the low of the previous day's last candle (or the first candle's low when that is too wide), ride until a candle closes below the 9 EMA (shorts mirrored, not shown). The stock comes from sector-index charts and hand-drawn levels: G38-01 blocked. Promotes a broker.
+instruments: NSE stocks (top 100 by market cap); sector indices
+timeframes: 3m, 4h, 1d
+style: intraday
+= G38-01 | Strong-sector stock consolidating on the 4-hour chart: the first 3-minute candle closing above its resistance, the next candle breaking its high; stop the previous day's last candle low; out on a close below the 9 EMA
+R filter E 02:46 | At 9:08 NIFTY's gap shows the sentiment: a gap-up positive, a gap-down negative. | "subah 9:8 par pataa chal jaaegaa ki niphtee us din gaip ap huaa hai yaa gaip daaun"
+R market E 04:10 | Trade only large caps: make a list of India's top 100 companies. | "bhaarat kee top 100 laarjest kanpaniyon kee ek list banaa len"
+R setup E 05:34 | Pick the sector in an uptrend on the daily chart with the Supertrend indicator. | "supar tred naamak indiketar ko chaart par lagaa den isase hamen us sektar kee trend kaa pataa chal jaaegaa"
+R setup E 05:34 | In it, stocks consolidating within the uptrend, analysed on the 4-hour chart, with support and resistance drawn. | "un sabhee stoks men saport aur rejistens leval kansolideshan jon ke oopar aur neeche dro karake rakh len"
+R entry E 06:18 | If the first 3-minute candle closes above the resistance and the next breaks its high, buy. | "agar us din kee pahalee 3 minat kee kaindal rejistens leval ko brek karake oopar kloj hotee hai"
+R stop E 06:18 | The stop is the low of the previous day's last candle (or the first candle's low if that is too wide). | "hamaaraa stop los preeviyas de kee laast kaindal kee lo hogee"
+R target E 09:46 | Keep taking the target until a candle closes below the 9 EMA. | "jab tak kaindal 9 eee ke neeche kloj naheen karatee tab tak ham taaraget lete rahenge"
+T blocked | the stock comes from sector-index charts (a Supertrend on the sector indices; sector-index bars are not on the desk) and a consolidation's resistance drawn by eye on the 4-hour chart; the sentiment check also reads the US market and FII / DII flows

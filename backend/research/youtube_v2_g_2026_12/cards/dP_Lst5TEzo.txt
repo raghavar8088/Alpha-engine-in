@@ -1,0 +1,13 @@
+video: dP_Lst5TEzo
+topic: india_stocks
+module: intraday-stocks
+summary: Abhijit Paul (Nexxt, July 2020) on two ways to find intraday trades: during market hours (wait five minutes after 9:15, follow the day's sector theme, trade the 15-minute chart with whatever indicators one uses), or after hours (a daily-chart 'decider' such as an inside bar, a bullish or bearish harami, or a volatility contraction like NR3 / NR7, then a 15-minute 'executor' for the entry, orders placed in advance). He says explicitly that he is describing the approach, not giving a set-up: G48-02 concept.
+instruments: NSE stocks
+timeframes: 1d, 15m
+style: intraday
+= G48-02 | Two approaches: market-hours scouting by sector theme, or a daily decider (inside bar, harami, NR3 / NR7) and a 15-minute executor
+R setup E 14:18 | On the daily chart a very nice price-action pattern is the inside bar. | "a very nice one is inside bar"
+R timeframe E 16:02 | One timeframe is the decider and the other the executor. | "you call one the decider and you call other the executor"
+R setup E 18:33 | Volatility breakouts mean a range contraction (NR3, NR7). | "volatility breakouts means the range contraction"
+T concept | an approach to finding trades; he says he is not giving a set-up and the 15-minute signal can be anything
+U "this objective of the video is just to tell you the approach and not give you" (19:08)

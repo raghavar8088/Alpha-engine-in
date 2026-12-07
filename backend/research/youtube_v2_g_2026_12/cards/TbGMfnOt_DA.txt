@@ -1,0 +1,7 @@
+video: TbGMfnOt_DA
+topic: india_stocks
+module: intraday-stocks
+summary: A TradeSmart session (2021, 34 minutes) on the ADX for trend identification in intraday and swing trading. The only caption track is a Hindi auto-caption of a largely English talk: it is garbled throughout (fragments such as "plus DI", "minus", "25", "stop loss" and "partial profit" survive), so no rule can be read. Unreadable; Whisper could rescue it.
+instruments: NSE stocks
+timeframes: 5m, 1d
+style: intraday

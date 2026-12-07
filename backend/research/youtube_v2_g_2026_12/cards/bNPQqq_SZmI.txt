@@ -1,0 +1,17 @@
+video: bNPQqq_SZmI
+topic: india_index
+module: index-intraday
+summary: Learn With Mishan (Hindi, a 5-minute short) shows an "EMA pivot" scalp on 5-minute charts: standard daily pivot points and a 9 EMA; when price breaks the 9 EMA near a pivot, the entry is at the break of the two-candle ('double candle') low (high for a buy) and the target is the next pivot, or a quick 10-point scalp. The stop-loss is only pointed at on the chart, never said, so nothing is coded.
+instruments: NIFTY
+timeframes: 5m
+style: intraday
+= G75-01 | EMA 9 broken near a daily standard pivot: entry at the break of the 'double candle', target the next pivot (5-minute scalp)
+R indicator E 00:21 | Standard pivot points (daily). | "sabase pahale pahalaa indiketar rahegaa aapakaa pavet point staindard"
+R indicator E 00:43 | The second indicator is the 9 EMA. | "doosaraa jo indiketar lagaanaa hai vo hai eeemae"
+R setup E 00:54 | When price breaks the EMA. | "ab stretajee kyaa hai ki jab bhee maarket eeemae ko torataa hai"
+R entry E 00:58 | With the EMA near a pivot, enter on the double candle. | "vah eeemae ek pivet point ke paas hotaa hai, to vahaan pe aapako ek entree banaa lenee hai dabal kaindal pe"
+R entry E 01:48 | The entry at the double candle's low (for a sell). | "usake nekst kaindal yaanee ki ek dabal kaindal ke lo par aapako ek entree banaanee hai"
+R target E 01:09 | The target is the next pivot. | "usake baad aapako taaraget nekst pivet tak kaa pooraa lenaa hai"
+R target E 03:16 | Or a 10-point scalp. | "yaa ek 10 point kaa skailp le nikal sakate ho"
+R stop E 02:40 | The stop is only shown on the chart. | "taaraget aur stop los aise rahenge"
+T incomplete | the stop-loss is only pointed at on the chart (02:40), never said; the 'double candle' and 'near a pivot' are loose

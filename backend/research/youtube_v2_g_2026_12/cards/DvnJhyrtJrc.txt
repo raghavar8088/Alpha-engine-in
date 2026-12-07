@@ -1,0 +1,41 @@
+video: DvnJhyrtJrc
+topic: india_stocks
+module: intraday-stocks
+summary: Samco's show with Yogesh Nanda (61 minutes, Hindi auto-captions, partly garbled) on momentum trading with pivot points: monthly and weekly pivots (P, R1-R3, S1-S3 from the previous month's or week's data) as support and resistance; a stock or index above monthly R1 has caught momentum. His rules combine the monthly pivot, the weekly pivot and the Supertrend: with price above both pivots and the Supertrend bullish (the three conditions), a 15-minute candle closing above the breakout level gives a long trade, the Supertrend is the stop and trail, and a 15-minute close back through it is the exit; the mirror below monthly S1 for shorts. The Supertrend's settings are garbled in the captions; the breakout level is read as the monthly R1 (the shorts' reverse names monthly S1, and R1 is where a stock catches momentum). Profit: half at 1:2, the rest at cost. Midcaps on 60-minute charts. The trades are short-term momentum held for days (targets within 6-7 days of the breakout), so overnight positions carry gap risk. Then reversal entries at supports, multi-timeframe analysis and risk guidelines.
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 15m, 60m, 1d
+style: swing
+= G90-02 | Monthly / weekly pivot momentum with the Supertrend (long, held overnight): price above both pivots and the Supertrend up, a 15-minute close above the monthly R1 buys; out on a 15-minute close through the Supertrend; half at 1:2, then cost
+R setup E 20:41 | R1 and S1, then R2 and S2 levels are derived. | "R1 aur S1 leval den r2 S2 leval dereev hote"
+R setup E 25:33 | As soon as it crossed R1, the stock caught momentum. | "den isane jaise R1 kros kiyaa stop momentam pakar liyaa"
+R setup E 31:36 | R1 is the first resistance, S1 the first support; a stock or index above R1 is in (upside) momentum. | "R1 is pharst rejistens leval end S1 is pharst saport leval to agar stok yaa indeks R1 ke oopar hai to vo oksaaid"
+R filter E 44:47 | Price between the monthly and the weekly pivot is sideways: no directional trade. | "agar praais manthalee ped veekalee paavar donon ke beech men hai to usako ham log saaidavej kanseedar karenge"
+R filter E 49:54 | The factors: the monthly pivot, the weekly pivot and the Supertrend. | "ham log itane malteepal phaiktars use kar rahe hain manthalee pe vard veekalee paavar supar trend"
+R filter E 48:42 | Here all three conditions are satisfied (price above the monthly and the weekly pivot, the Supertrend). | "yahaan par teenon kandeeshan setisphaaee ho rahee hai"
+R timeframe E 47:55 | For short-term trades he uses 15 minutes. | "short tarm tred ke lie main 15 minat use karataa hoon"
+R entry E 47:55 | A 15-minute candle closing above the breakout level gives a long trade. | "jaise hee 15 minat kaindal kloj hotee hai brek aaut leval ke oopar"
+R stop E 48:09 | The Supertrend is used for the stop. | "stop los ke lie ham log use karate hain supar tren"
+R stop E 50:59 | The Supertrend for the stop and for trailing too. | "supar tren use karenge aur usako tren karane ke lie bhee use karenge"
+R exit E 51:30 | He waits for a 15-minute candle to close (through it) and exits. | "aaee normalee vet phor 15 minat kaindal too kloj kaindal yahaan par kloj huaa to yahaan par main egjit karoongaa"
+R target E 55:44,55:54 | At 1:2 book 50% (or 30%) and bring the rest to cost. | "50% yaa 30% kvaantitee buk kar lo vahaan pe end baakee kee bailens kvaantitee ko yoo tred too kost"
+R market E 01:00:13 | Liquid stocks; avoid illiquid midcaps. | "bator likvid shok hote hain"
+R timeframe E 59:54 | For midcaps use the 60-minute chart for entries (too many whipsaws on 15 minutes). | "yoo dont use 15 minat chaart phor entree yoo 60 minits chaart"
+R entry E 50:33 | Shorts are just the reverse: price below the monthly and weekly pivots, breaking down below monthly S1. | "tred rools vud bee se jast usake rivars ho jaaenge praais is belo manthalee end veekalee vhaat praais is breking daaun bilo manthalee S1"
+R timeframe E 13:31 | His breakout targets come in 6-7 days. | "vo jo taaraget hotaa hai vo it kain acheev in an 7 dez aur siks sevan siks dez"
+R timeframe E 17:47 | Generating 5% in 2 days. | "jenareting 5% in 2 dez"
+R timeframe E 36:36 | Intraday momentum and short-term momentum are two things. | "agar intraade jo momentam yaa short tarm momentam hotaa hai"
+R exit E 59:45 | Positions carried overnight always carry gap-up or gap-down risk. | "ovaranaait agar pojeeshan aap leke jaa rahe ho to usmein gaip ap yaa gaip daaun kaa risk olavej hotaa hai"
+R market A - | Desk version: the NSE 15-minute stock pool (NSE15), long only, held overnight (the trades are short-term, multi-day: 13:31, 17:47, 36:36, 47:55, 59:45); the previous calendar month's and week's floor pivots of the stock (P = (H + L + C) / 3, R1 = 2P - L, S1 = 2P - H); the 15-minute Supertrend (10, 3); the desk's sizing applies. His shorts are G90-06 (blocked). | ""
+R entry A - | A 15-minute candle ending by 14:45 that closes above the monthly R1 after the candle before closed at or under it, with the close above the monthly and the weekly pivot and the Supertrend up, buys at the next open; one trade per stock a day. | ""
+R stop A - | Out at the next open after a 15-minute close through the Supertrend (its direction turns), on that session or a later one; a protective stop 1% under the signal candle's Supertrend line (it also closes the trade if reached); half booked at the signal close plus twice its distance to the Supertrend line, then the rest's stop at cost; no other target and no square-off time. | ""
+T with_assumptions | the Supertrend's settings are garbled (10, 3 assumed); the breakout level is read as the monthly R1 from the shorts' reverse (50:33) and the momentum rule (25:33, 31:36); the exit is on a 15-minute close, so the price stop is only a protective 1%; held overnight until that exit (multi-day short-term trades); the 60-minute chart for midcaps is not coded (the pool's liquid stocks use 15 minutes); half is booked (his 50% or 30%)
+= G90-06 | Monthly / weekly pivot momentum, the short side: price below both pivots and the Supertrend down, a 15-minute close below the monthly S1 sells; out on a 15-minute close back through the Supertrend
+R entry E 50:33 | Shorts are just the reverse: price below the monthly and weekly pivots, breaking down below monthly S1. | "tred rools vud bee se jast usake rivars ho jaaenge praais is belo manthalee end veekalee vhaat praais is breking daaun bilo manthalee S1"
+R stop E 50:59 | The Supertrend for the stop and for trailing too. | "supar tren use karenge aur usako tren karane ke lie bhee use karenge"
+R exit E 51:30 | He waits for a 15-minute candle to close (through it) and exits. | "aaee normalee vet phor 15 minat kaindal too kloj kaindal yahaan par kloj huaa to yahaan par main egjit karoongaa"
+R timeframe E 13:31 | His breakout targets come in 6-7 days. | "vo jo taaraget hotaa hai vo it kain acheev in an 7 dez aur siks sevan siks dez"
+T blocked | a short held for days (his short-term trades run for days: 13:31, 17:47, 36:36, 59:45) needs overnight short positions (stock futures); a cash short cannot be carried overnight and the NSE pools hold longs overnight only (as G90-05 and G61-05); the long side is G90-02
+V Supertrend settings | R stop 47:24 | 47:24 | 'ye jo isakaa seting use karanaa hai so vhen too baay 150' is garbled | Supertrend (10, 3), the common default
+V breakout level | R entry 47:55 | 47:55 | the slide's level is not read out | the monthly R1 (the reverse of the shorts' S1, 50:33)
+V overnight | R exit 59:45 | 59:45 | he never names a square-off time; the trades are short-term momentum over days (13:31 targets in 6-7 days, 17:47, 36:36) and he warns of the gap risk of carrying them | the long held overnight until the Supertrend exit (G90-02); the short blocked (G90-06)
+V no price stop | R exit 51:30 | 51:30 | he exits on a 15-minute close through the Supertrend | a protective stop 1% under the signal candle's Supertrend line (it also closes the trade if reached)

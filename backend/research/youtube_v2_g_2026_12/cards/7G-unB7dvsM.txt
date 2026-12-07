@@ -1,0 +1,16 @@
+video: 7G-unB7dvsM
+topic: india_stocks
+module: intraday-stocks
+summary: Streak's "How to Backtest" episode 13 (Hindi, 10 minutes) on the ADX: the +DI and -DI lines and the ADX (above 25 a strong trend); the bullish setup - +DI crossing above -DI with ADX above 25 - built on Streak as CNC (delivery) on one-hour candles, with a 5% stop-loss and a 10% target, backtested on a few stocks from December 2023 to December 2024. The indicator periods are Streak's defaults (not said).
+instruments: NSE stocks
+timeframes: 60m
+style: swing
+= G99-03 | Streak ADX (CNC, one-hour): +DI crossing above -DI with ADX above 25; stop 5%, target 10%
+R entry E 01:59 | +DI crossing -DI from below ... | "maai esadeeaaee laain ko neeche se oopar kee taraph kros karegee"
+R filter E 02:04 | ... with the ADX above 25. | "jo edeee hai usakee jo vailyoo honee chaahie vah 25 se haayar honee"
+R timeframe E 03:47 | CNC (delivery) on the one-hour timeframe. | "seeenasee yaanee ki dileevaree phormet taaim phrem main yahaan pe van aavar kaa yooz karoongaa"
+R stop E 05:15 | A 5% stop-loss and a 10% target. | "main stop los men set kar loongaa 5 par end taaraget prophit set kar loongaa 10 par"
+R market A - | Desk version: the NSE 15-minute pool's one-hour candles on the NSE grid (09:15, 10:15 ... 14:15), long only, held overnight until the stop or the target (CNC); DMI / ADX (14), Streak's default; the desk's sizing applies. | ""
+R entry A - | At the close of an hourly candle (not the 15:15 part-hour, whose fill would fall on the next day) where +DI crosses above -DI and ADX is above 25, buy at the next row's open. | ""
+R stop A - | Stop 5% under the fill, target 10% over the fill; no time exit. | ""
+T with_assumptions | the DMI / ADX length is Streak's default (14), not stated; the universe is the desk's pool

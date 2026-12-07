@@ -1,0 +1,22 @@
+video: MBwcFpVTgJg
+topic: india_options
+module: prelive-selling
+summary: Theta Gainers (Hindi with an English subtitle track, 2024) explains his intraday delta-neutral algo on Bank Nifty options: an out-of-the-money call and put of similar premium are sold at the start (9:22 in the day shown), each with a 30-point stop (25 works too); when one leg reaches its stop (Rs 100 to 130), the other leg (now about Rs 80) is cut and a new one sold at about the stopped leg's premium, so the premiums stay matched; this repeats until the two legs form a straddle at the market's centre, after which the cheaper leg is shifted back towards the market whenever a leg reaches its 30-point stop; no leg is moved into the money; shifts are decided on one-minute closes; an overall loss limit (about Rs 1,300-1,400 a lot against an average winning day of about Rs 970) and an overall profit limit end the day, otherwise everything is cut at the end. He calls it a process, not a strategy. A NIFTY / Bank Nifty option-selling method on option premiums: kept for the option-chain book (a later phase).
+instruments: Bank Nifty options
+timeframes: 1m
+style: intraday
+= G53-04 | Delta-neutral intraday selling: a call and a put of equal premium sold, 30-point stops, the other leg re-sold at the stopped leg's premium until a straddle, overall loss and profit limits
+R entry E 14:05 | The algo sells a put and a call at the start (9:22 in the day shown), at a similar distance. | "Algo sold a put in the beginning At 922 he sold a put at 922"
+R stop E 04:54 | A 30-point stop on each leg in his setup (25 works too). | "I set it to 30 on setup ok, this could be 25 also"
+R management E 04:54 | When the call or the put reaches 130, an adjustment is made. | "if this call reaches 130 So we have to make adjustments or this put If it reaches 130, we have to make adjustments"
+R exit E 05:34 | If neither reaches it, no adjustment: the trade is cut at the end. | "The butt will automatically get cut in the end"
+R management E 06:17 | The other leg (now 80) is cut and a new one sold. | "This is the putt that I hit, it's 80. We took this put 46500 and cut it"
+R management E 06:59 | The leg opposite the stopped one is matched to the bigger premium. | "If he reaches then the one who is against him will be there. The elder will try to match him"
+R management E 09:50 | At the centre it forcibly forms a straddle; no leg goes into the money. | "Force fully stable will make force fully Steadal will make"
+R management E 11:17 | After the straddle, a leg's stop shifts the smaller one back towards the market. | "Now what? Now we will go to the smaller one"
+R exit E 13:25 | An overall loss limit stops the process. | "If I have this much loss overall, then this The process is repeating behind, it should be stopped"
+R exit E 13:25 | An overall profit target closes it too. | "If overall I make this much profit then this The process which is running behind should be closed"
+R sizing E 16:10 | He accepts a loss of about Rs 1,300-1,400 a lot against about Rs 970 average profit a day. | "if I am earning 000 I am ready to lose around 1300 to 1400"
+R management E 17:34 | Shifts are decided only on one-minute candle closes. | "Take this decision only when the candle closes"
+T blocked | OPTIONS (option-chain book: a later phase): Bank Nifty call and put premiums sold and shifted by 30-point leg stops to stay delta neutral, overall loss and profit limits, out at the end; the start strike distance and the profit limit's value are not given
+C performance | 15:30 | average winning day about Rs 970 a lot, 68-70% winning days | not given | "I am taking an average day of 970"

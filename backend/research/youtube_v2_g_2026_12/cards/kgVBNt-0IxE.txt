@@ -1,0 +1,14 @@
+video: kgVBNt-0IxE
+topic: india_options
+module: options
+summary: Apna Trader builds an opening-range breakout on SENSEX weekly options in AlgoTest (a referral link promoted): track the at-the-money call and put premiums from 9:30 to 11:00, buy whichever option's premium breaks above its own range high (none if neither breaks), stop 35% of the premium, trail by 1%, exit at 3:15; his backtest favours running it only on expiry day and the day before (0 and 1 days to expiry), with limit orders when deploying. A complete option-buying method on the option premiums: G37-04 blocked (OPTIONS). The backtest figures shown are not results for this book.
+instruments: SENSEX weekly options (at the money); NIFTY suggested as an alternative
+timeframes: 1m
+style: intraday
+= G37-04 | Option premium ORB (AlgoTest): the ATM call or put whose premium breaks its 9:30-11:00 high is bought, 35% stop, 1% trail, out 3:15, expiry day and the day before
+R session E 02:12 | Entry checks start at 9:30; the range is 9:30 to 11:00; exit around 3:15. | "subah 9:30 pe ham jo hai hamaaraa taaim chek karanaa shuroo karenge to hamaaraa taaim jo hai 9:30 se lekar 11 baje kaa ham taaim traik karenge"
+R entry E 02:52 | When the at-the-money call's premium breaks above its range, buy the call; the same for the put. | "jab kol oopar ko nikalaa tab ham kol baay karenge aur agar put oopar ko nikalaa to ham put baay karenge"
+R stop E 03:35 | A 35% stop-loss on the premium. | "hamako stop los lagaanaa hai isamen 35 par kaa"
+R management E 03:35,04:18 | A 1% trailing stop on the premium. | "treling stop los jo hai vo apane ko lagaanaa hai parasentej men yahaan pe 1 par"
+R filter E 11:14 | Run it on expiry day and the day before (0 and 1 days to expiry). | "jis din eksapaayaree ho rahee hai us usee din usase ek din pahale"
+T blocked | OPTIONS (option-chain book: a later phase): the range, the breakout, the 35% stop and the trail are all on the at-the-money option premiums (SENSEX weeklies)

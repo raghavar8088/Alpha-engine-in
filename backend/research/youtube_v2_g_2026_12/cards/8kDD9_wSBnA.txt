@@ -1,0 +1,38 @@
+video: 8kDD9_wSBnA
+topic: india_stocks
+module: intraday-stocks
+summary: Quantsapp (Ankit Singh Rawat, English, 2024) stacks three Supertrends on one chart, (10, 3), (11, 2) and (12, 1), on 15-minute candles (5-minute also allowed): for a bearish trade wait for a candle that closes below all three Supertrends, mark its low and enter when the low breaks; exit when any candle closes above any one of the three (not all three). The bullish trade mirrors it: a green candle closing above all three, its high broken, out on a candle closing below any one. Shown on NIFTY (futures or options) and on a stock (Aditya Birla Capital). No price stop or target is given: the close beyond any Supertrend is the exit. Coded for the stock pool and for NIFTY / Bank Nifty index points.
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 15m
+style: intraday
+= G56-03 | Triple Supertrend (10, 3), (11, 2), (12, 1) on 15 minutes: the candle that closes beyond all three, its far end broken, out on a close beyond any one (stocks)
+R indicator E 03:31 | Supertrends (10, 3), (11, 2) and (12, 1). | "for the first one you have to keep the rating 10 is to 3 for the second one you have to keep the reading 112 for the third one you have to keep the reading 12 1"
+R timeframe E 05:40 | 15-minute candles (5-minute also works). | "this was the candle in 15 minute time frame you can apply 15 minute 5 minute anything"
+R setup E 09:49 | Bearish: a red candle breaking all three Supertrends and closing below them. | "this red candle was breaking all of these three super Trend okay and it was actually closing below them"
+R entry E 05:40 | Mark its low, wait for the candle to complete, enter when the low breaks. | "I will just Mark the low of this candle okay I have to wait for the candle to complete and then whenever the market will break its low"
+R exit E 06:21 | Exit when any candle closes above any one of the Supertrends. | "when any candle it will close above any one of the super Trend so at that time I will exit from my trade"
+R exit E 07:02 | All three need not be crossed for the exit. | "I don't have to wait for all three super Trends to be crossed"
+R setup E 07:45,09:07 | Bullish: a green candle closing above all three is the entry candle. | "I just have to find a candle green candle which is closing above all of these three super Trend that will be my entry"
+R entry E 07:45 | Its high is the entry point. | "I will Mark the high of that candle as the entry point"
+R exit E 09:07 | A red candle closing below any one of the Supertrends is the exit. | "any of my red candle that will be closing below any one of the super Trend that will be my exit point"
+R market E 09:07 | Also applied to stocks (Aditya Birla Capital in the example). | "let's analyze this uh strategy with other stocks you can say"
+R market A - | Desk version: the NSE stock pool on 15-minute candles (NSE15), both sides; the desk's sizing; out at 15:10. | ""
+R setup A - | Supertrends on the stock's 15-minute candles (Wilder ATR, carried across sessions); a signal candle is a completed 15-minute candle, ending by 14:45, on which the three Supertrends are all on its side while they were not all on that side at the previous candle, green for a long and red for a short; at most two trades per stock a day. | ""
+R entry A - | A stop-entry 0.05% beyond the signal candle's high (low), valid for the next three 15-minute candles of the session. | ""
+R stop A - | Out at the next open after a 15-minute close beyond any one of the three Supertrends (any of them turning against the trade); a protective stop at the farthest of the three Supertrend lines at the signal candle, for sizing (the video gives no price stop). | ""
+R target A - | No target: the Supertrend exit or 15:10. | ""
+T with_assumptions | the signal candle is read as the first candle on which all three turn; the stop-entry's validity (three candles), its buffer and the protective stop are assumptions; the video gives no price stop
+V stop | R5 | 06:21 | the exit on a close beyond any Supertrend is the only stop | an exit flag plus a protective stop at the widest Supertrend line
+= G56-04 | Triple Supertrend (10, 3), (11, 2), (12, 1) on 15 minutes: the candle that closes beyond all three, its far end broken, out on a close beyond any one (NIFTY / Bank Nifty)
+R indicator E 03:31 | Supertrends (10, 3), (11, 2) and (12, 1). | "for the first one you have to keep the rating 10 is to 3 for the second one you have to keep the reading 112 for the third one you have to keep the reading 12 1"
+R timeframe E 05:40 | 15-minute candles of NIFTY in the example. | "this was the candle in 15 minute time frame you can apply 15 minute 5 minute anything"
+R entry E 05:40 | Mark the signal candle's low and enter when it breaks (bearish). | "I will just Mark the low of this candle okay I have to wait for the candle to complete and then whenever the market will break its low"
+R exit E 06:21 | Exit when any candle closes above any one of the Supertrends. | "when any candle it will close above any one of the super Trend so at that time I will exit from my trade"
+R setup E 07:45,09:07 | Bullish: a green candle closing above all three is the entry candle; its high is the entry. | "I just have to find a candle green candle which is closing above all of these three super Trend that will be my entry"
+R exit E 09:07 | A red candle closing below any one of the Supertrends is the exit. | "any of my red candle that will be closing below any one of the super Trend that will be my exit point"
+R market A - | Desk version: NIFTY and Bank Nifty index points on 15-minute candles from 09:15 (the video trades the futures or options), both sides; out at 15:10. | ""
+R setup A - | As G56-03: a completed 15-minute candle, ending by 14:45, on which the three Supertrends are all on its side while they were not at the previous candle, green for a long, red for a short; at most two trades a day. | ""
+R entry A - | A stop-entry 0.05% beyond the signal candle's high (low), valid for the next three 15-minute candles of the session. | ""
+R stop A - | Out at the next open after a 15-minute close beyond any one of the three Supertrends; a protective stop at the farthest Supertrend line at the signal candle, for sizing (the video gives no price stop). | ""
+T with_assumptions | the signal candle is read as the first candle on which all three turn; the stop-entry's validity, its buffer and the protective stop are assumptions; the index is traded in points instead of options or futures
+V stop | R4 | 06:21 | the exit on a close beyond any Supertrend is the only stop | an exit flag plus a protective stop at the widest Supertrend line

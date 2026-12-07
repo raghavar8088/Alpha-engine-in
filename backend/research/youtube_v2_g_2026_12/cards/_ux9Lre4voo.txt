@@ -1,0 +1,27 @@
+video: _ux9Lre4voo
+topic: india_options
+module: options
+summary: Upsurge Club (Rajesh Jain, Hindi, 2026) teaches the "1:15 PM" reversal for BTST / STBT: on the 30-minute chart of a stock that has moved 3-4% in the day (5-8% on a big day), with a Supertrend for support and resistance, the 13:15-13:45 candle is marked; in a stock trending up (Supertrend green) a break of that candle's low is a sell, the stop at its high and the exit at 1:1; if it is not in profit by the close and the stop is not hit, it is carried to the next day, and if the low does not break that day the trade comes the next day. The trades are taken in at-the-money options (out of the money at most two strikes away); index charts also work. An option-buying method on stock and index options, so nothing is coded; the overnight rules are only in his paid course.
+instruments: NSE stock options; NIFTY options
+timeframes: 30m
+style: intraday, overnight
+= G62-01 | The 13:15 30-minute candle in a trending stock: its low broken (high in a falling stock) for a reversal, stop its other end, 1:1, carried overnight when not yet in profit (at-the-money options)
+R timeframe E 03:43,04:38 | 30-minute candles for the trend. | "to 30 minat kee taaim phrem, 1:15 kaa taaim"
+R session E 04:52 | The 1:15 candle closes at 1:45. | "1:45 pe vo kaindal kloj hogee"
+R indicator E 08:34 | A Supertrend for support and resistance (settings not said). | "saport aur rejistens ke lie ham yahaan pe ek supar trend lagaa denge"
+R filter E 20:05 | The stock should have moved 3-4% in the day in a normal market. | "mujhe vo stok chaahie jo din men agar normal maarket hai ham to 3 takaa 4 takaa chalaa ho"
+R filter E 20:13 | On an abnormal day 5-8%, up or down. | "ebanormal maarket hai to vo 5 take se 8"
+R setup E 12:46 | The reversal is taken while the Supertrend is still bullish. | "bulish jab hai supar trend tabhee ham rivarsal kaa tred le rahe hain"
+R entry E 10:35 | When this candle's low breaks, a sell trade forms. | "ye jo kaindal kaa lo brek hogaa ham to meraa sel kaa tred banegaa"
+R entry E 14:37 | A break of its high is ignored (the trend is already up). | "haaee brek hogaa to mujhe koee lenaa denaa naheen hai"
+R stop E 14:54 | Stop-loss at the same candle's high. | "jaise isane lo brek kiyaa naa isee ke haaee praais kaa stop los lagaa do"
+R target E 23:23 | Exit at a 1:1 risk-reward. | "meraa risk rivord reshiyo 1:1 kaa egjit karoongaa"
+R exit E 11:49 | In profit today: exit today. | "agar meraa tred aaj prophit de rahaa hai to main aaj hee nikal jaaoongaa"
+R exit E 11:54 | In loss with the stop not hit: carried to the next day. | "agar los men hai aur esael meraa hit naheen huaa to main agale din jaaoongaa"
+R entry E 00:35 | If the low does not break today, the trade forms the next day. | "agar aaj tred naheen ban rahaa hai vahaan pe meraa to doosare din shat pratishat vo tred banegaa"
+R market E 25:19 | Trade the at-the-money option. | "naheen eteeem hee karo"
+R market E 25:27 | Out of the money at most two strikes away. | "agar aap oteeem men jaa rahe ho to jo straaik praais hai usase do straaik praais door jaao"
+R no_trade E 26:37 | Skip when an inside bar sits within a mother candle. | "ek madar kaindal men insaaidar baar banaa ke baithaa hai"
+R market E 27:39 | The 30-minute 1:15 setup works on the index too. | "ye ek jo 30 minat kee taaim phrem hai 1:15 kee ye indeks men bhee kaam aaegee"
+T blocked | OPTIONS (option-chain book: a later phase): the signal, stop and 1:1 exit are on the stock's (or index's) 30-minute chart but the trade is an at-the-money stock or index option (stock option chains are not on the desk); the carry-forward stop and target are only in his paid course; the Supertrend's settings are not said
+C performance | 23:46 | he needs a 60-70% win rate at 1:1 to stay profitable | not stated | "isamen meraa 60 70% chaahie hogaa"

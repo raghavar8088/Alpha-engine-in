@@ -1,0 +1,28 @@
+video: _d94SlxZzH4
+topic: india_swing
+module: premium-strategies
+summary: MarketGurukul (2017, Hindi, MT4, mostly a currency pair; read from a Whisper transcript, large-v3-turbo, 6 Dec) on multi-timeframe analysis with the MACD: the higher timeframe's MACD is drawn on the lower chart by multiplying the default 12 / 26 / 9 (x4 = 48 / 104 / 36 for 4 hours on a 1-hour chart, x24 for the day in a 24-hour currency market; x5 = 60 / 130 for the week on a daily stock chart), and its histogram above or below the zero line gives the major trend. The lower timeframe's histogram turning below zero is a sell (above zero a buy), taken in the higher timeframe's direction: in his demo the 1-hour sells while the daily MACD was bearish fell (one by 80 pips) and buys against it were weaker. Any indicator (Stochastic, RSI) can be used the same way. No stop-loss, target or exit is given (he says money management and risk-reward make a system work, with no numbers): G29-04 incomplete.
+instruments: currency pair (MT4 demo); NSE stocks
+timeframes: 60m, 4h, 1d, 1w
+style: swing
+= G29-04 | Multi-timeframe MACD: the 1-hour histogram crossing below (above) zero taken only while the higher timeframe's MACD, drawn on the same chart with multiplied settings, is bearish (bullish)
+R setup E 02:16 | Multi-timeframe analysis keeps the trader with the major trend. | "aapako mejar trend ke saath rakhegee"
+R indicator E 02:58 | Once the histogram starts forming below the zero line the market turns bearish. | "agar jab bhee ye histogram is line ke neeche bananaa shuroo hotaa hai to market bearish ho jaataa hai"
+R indicator E 04:55 | The MACD's default values 12, 26 and 9. | "ye 12, 26 aur 9 ye basically isakaa by default value hai"
+R indicator E 05:08 | The 4-hour MACD wanted on the 1-hour chart: | "ab ye ek ghante kaa hai agar aapako to isee chaart ke andar chaar ghante kaa chaahie"
+R indicator E 05:42 | the values times four (48, 104 and 36). | "to chaar ekaso chaar ho jaaegaa aur yah jaaegaa chchhatees raait"
+R indicator E 06:42 | The histogram above the zero line: the market is bullish in the long term. | "istograam agar is horizontal line ke upar banate hain to market long term men actually bullish hai"
+R indicator E 07:58 | Times six more (24 in all) gives the daily MACD, | "agar ham isako 6 se multiply karenge, 4 into 6, 24, right? to hamen mil jaaegaa ek din kaa"
+R indicator E 08:02 | a currency day having 24 hourly candles. | "kyaanki 24 candles hote hain, currency market men khaas karake"
+R indicator E 09:03 | That MACD is the daily one. | "to dosthon ye vaalaa jo MACD hai ye hamaaraa daily kaa ho gayaa"
+R entry E 11:45 | On the 1-hour chart, the signals while the daily is bearish: | "ham ek ghante men dekhate hain ki yahaan se yahaan par bairish hai to kis tarah se siganal mile hote hain"
+R entry E 12:32 | where the 1-hour histogram comes below the zero line. | "main bas vartikal laains banaa rahaa hoon jahaan se histograam isake neeche aa rahaa hai"
+R entry E 12:59 | Every sell signal since the daily turned bearish is taken. | "ki jab se bairish hai daily tab se hamane jitane bhee hamen yah jo cell ke signal mile hain"
+R filter E 14:32 | Buys against the daily trend are not as strong as the sells. | "baaee vaale utane strong naheen honge jitane sel"
+R market E 18:45 | For stocks: the weekly MACD on a daily chart, the values times 5 (60 and 130). | "60 aur 25 int chabvis intoo 5 130"
+R filter E 19:35 | Lower-timeframe decisions rest on the higher timeframe's strength. | "aapake disishan ko aap haair taaim phrem ke strengt ke oopar bes karate hain"
+R indicator E 20:44 | The same works with the Stochastic or the RSI. | "aap isako stokaistik men kar sakate hain aap isako aaresaaee men kar sakate hain"
+R management E 21:42 | Money management and risk-reward make a system work (no numbers). | "usako phool prooph banaatee hai aapakaa money management aur aapakaa risk reward"
+T incomplete | no stop-loss, target or exit is stated (only that money management and risk-reward make any system work); when the signal is entered (the cross's close or later) is not said; the demo is an MT4 currency chart
+C performance | 14:02 | one 1-hour sell signal in his demo fell 80 pips | his chart, not verified | "vah yahaan se yahaan tak giraa asee pip kaa hai"
+U he says he has taken more than 300 trades with it as an experiment and has no conclusion yet (21:51-21:58)

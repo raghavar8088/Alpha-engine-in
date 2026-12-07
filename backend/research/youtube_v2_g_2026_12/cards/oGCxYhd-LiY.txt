@@ -1,0 +1,16 @@
+video: oGCxYhd-LiY
+topic: india_index
+module: index-intraday
+summary: Quantsapp (Hinglish, 2024) on the VWAP for day trading, shown on Bank Nifty: the trend is read on 15 minutes from a change of character (a swing high or low broken), an anchored VWAP is placed at that swing point, and zones (points of interest where the market was rejected before) are drawn by eye; in a sideways market the VWAP line itself is support, in a trend its upper and lower bands; when price comes back to a zone that coincides with the VWAP (or a band), a 5-minute candle pattern such as a hammer gives the entry, the stop a little beyond the line (238 for a line at 240). No target or exit is given, and the anchor points and zones are chosen by eye, so nothing is coded.
+instruments: Bank Nifty (options / futures)
+timeframes: 15m, 5m
+style: intraday
+= G56-05 | Anchored VWAP at the swing that changed the trend, a zone meeting the VWAP or its band, a 5-minute hammer entry, stop just beyond the line
+R timeframe E 02:46 | The VWAP drawn on 15 minutes, the entry taken on 5 minutes (Bank Nifty chart). | "aaee vil yooz d taaim phrem of 15 minats too dro maay veev ep end den aaee vil tek d entree in 5 minats taaim phrem"
+R indicator E 11:43 | The anchored VWAP is placed at the swing's highest point (a downtrend after a change of character). | "aaee vil ples maay enkard vee vap et d haaeeest point hiyar"
+R filter E 04:49 | The VWAP is not used alone (zones and points of interest with it). | "veeee vil not yooz v vap alon"
+R setup E 06:11 | A zone and the VWAP together give a multiple support. | "it ij teking malteepal saport d pharst kanpharmeshan ij phrom d vee vep"
+R entry E 07:33 | The entry candle on 5 minutes: a hammer was formed. | "deyar vaaj a haimar"
+R stop E 08:32 | The stop just beyond the line: 238 for a line at 240. | "iph it ij et 240 so aaee kain yooz 238 ej maay stop los"
+R setup E 08:32 | In a trending market the upper and lower bands are the support instead of the line. | "vhen maay maarket ij in trending et dait taaim aaee vil yooz dis laain d apar baind aur loar baind ej maay saport"
+T incomplete | no target or exit is given; the anchor points, zones and the change of character are judged by eye; the VWAP needs volume, which the desk's index rows lack

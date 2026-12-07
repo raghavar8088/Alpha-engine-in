@@ -1,0 +1,40 @@
+video: SWAgEZo8rBM
+topic: india_swing
+module: premium-strategies
+summary: An ICICI Direct webinar with Dinesh Nagpal on Ichimoku: the conversion line (Tenkan, 9 candles), the base line (Kijun, 26), the leading spans plotted 26 candles ahead (the future cloud) and the lagging line plotted 26 behind, and how he reads them on NIFTY, Bank Nifty, stocks and option charts (15-minute for options, daily and weekly for positions). An uptrend needs a slanting-up conversion line and the order price, conversion line, base line; a buy becomes aggressive once price sustains above the base line with the future cloud bullish (his daily NIFTY example), and shorts only when the future cloud turns bearish; the base line is his trailing stop in any trade and timeframe (the Tenkan or the cloud for tighter or looser stops, by risk appetite), and a flattening Kijun is a reason to exit. Coded on the NSE daily pool, long, with the Kijun as the stop.
+instruments: NIFTY; Bank Nifty; NSE stocks; NIFTY options
+timeframes: 15m, 1d, 1w
+style: swing
+= G82-01 | Ichimoku trend (daily, long): price sustaining above the base line (Kijun 26) with a bullish future cloud, in the order price > Tenkan > Kijun with a slanting Tenkan; stop at the Kijun, trailed with it
+R indicator E 04:18 | The conversion line is the first support in an uptrend. | "it ij d pharst laain oph saport in en ap trend"
+R indicator E 04:42 | It is a moving average of nine candles (highest high and lowest low). | "its a mooving evarej oph oph naain kaindals"
+R indicator E 06:08 | The base line looks at the last 26 candles. | "vee aar luking et 26 kaindals"
+R filter E 05:26 | For an uptrend the price must be chased by a slanting (rising) conversion line: his minimum requirement in any timeframe. | "phor en ap trend it ij maindetaree ki d praais hais too bee ches baay a slanting kanvarshan laain"
+R filter E 09:08 | In an uptrend the base line chases the conversion line and the conversion line chases the price. | "d bes laain shud bee chesing d kanvarshan laain end d kanvarshan laain ij chesing d praais"
+R filter E 10:46 | The future cloud is bullish when lead line 1 is above lead line 2. | "leed laain van ij abav leed laain too. to bulish hai"
+R filter E 10:50 | With the future cloud bearish, no longs. | "phyoochar agar olaredee berish hai, maarket agar daaun jaa rahaa hai to matalab us samay long naheen karanaa hai"
+R timeframe E 20:20 | His worked entry is on NIFTY's daily chart: not a buy yet, being under the base line. | "its not a baay signal aalso in d delee taaim phrem"
+R entry E 20:26 | Once price sustains above the base line it becomes an aggressive buy signal. | "vans it staarts sastening abav dis bes laain aaut hiyar it vil bikam en egresiv baay signal"
+R entry E 20:48 | And if the future cloud remains bullish at that stage, aggressive longs. | "end iph d phyoochar ko rimens bulish et dait stej de vil staart going agresiv long"
+R filter E 35:18 | No buy while price is below the cloud (his NIFTY call chart: under the cloud, the Tenkan and the Kijun not crossed - "no buy from any angle"). | "bilo d klaaud kuchh naheen koee bhee engal se"
+R entry E 21:01 | Shorts only once the future cloud turns bearish under the base line. | "isake neeche jab ye berish ho jaaegaa de vil go krejee shorting in d maarket"
+R entry E 21:06 | It works in every timeframe. | "aur ye har taaim phrem men chalegaa"
+R stop E 06:45,06:54 | His trailing stop in any trade and any timeframe: the trade is on until price cuts the base line. | "jab tak vo kanv bes laain ko kat karegaa naheen tab tak d tred ij on"
+R stop E 07:28 | The base line is the trend line, dynamic. | "d bes laain bikams yor trend laain bat its not staitik its daayanemik"
+R stop E 08:32 | Tighter traders use the conversion line; otherwise the base line. | "adaravaaij its d bes laain. jab tak bes laain hai jaan hai"
+R stop E 39:02 | The base line is his trade stop (the initial risk is the distance to it). | "maay bes laain ij maay tred stop los"
+R exit E 37:22 | The trailing stop moves with the base line on every candle. | "vith dait bes laain vid evree 15 minat kaindal maay trel stop los ij chenjing"
+R exit E 37:26 | If the base line goes flat he exits or puts a tight stop. | "aur agar vo phlait ho jaaegaa to main nikal jaaoongaa. yaa taait stop los lagaa doongaa"
+R exit E 38:28 | While it keeps going flat: a very tight trailing stop. | "aaee vil keep a veree taait trel stop los on dait"
+R exit E 45:36 | (His daily stock, investor view) the base line neither flat nor far from price: no sell signal yet. | "nar ij it phlait"
+R stop E 08:24 | Those who want a tight stop take the Tenkan. | "de tek d 10n"
+R exit E 19:40 | No target: let the winners run. | "larn too ran yor vinars"
+R management E 48:32 | Trail at the Tenkan, the cloud or the base line by risk appetite (the host's summary). | "tenkan ko pahale banaaie ki joon ko phir bes laain ko banaaie"
+R market A - | Desk version: the NSE daily pool, long only (his shorts need overnight shorts the daily pool does not take), held overnight; Ichimoku 9 / 26 / 52 of the daily bars; the desk's sizing applies. | ""
+R entry A - | Armed by a daily close at or under the Kijun; then the first day whose close and the day before's close are both above the Kijun ('sustaining'), with today's span A above span B (the future cloud bullish), the close above the Tenkan and the Tenkan above the Kijun, the Tenkan above its value 5 sessions before ('slanting') and the close not below the plotted cloud (the lower of span A and span B computed 26 sessions before), buys at the next open; then a new close at or under the Kijun is needed. | ""
+R stop A - | The stop at the signal day's Kijun; after each completed day it moves up to the Kijun when that is higher (a price stop at the line); while the Kijun is flat (not above its value 3 sessions before) it moves up to the higher of the Kijun and the Tenkan instead (his tight line); no target and no time exit. | ""
+T with_assumptions | 'sustaining' is two closes in a row above the Kijun (ours); 'slanting' is the Tenkan above its value 5 sessions before (ours); 'flat' is the Kijun not above its value 3 sessions before, and the tight stop then is the Tenkan (ours; he says exit or tighten); the stop sits at the Kijun itself (no buffer is named); the cloud as a trailing line is not coded; long only on the daily pool (his short side is not coded)
+V sustaining | R entry 20:26 | 20:26 | 'sustaining above the base line' is not measured | two daily closes in a row above the Kijun after a close at or under it
+V slanting | R filter 05:26 | 05:26 | the conversion line's slant is read on the chart | the Tenkan above its value 5 sessions before
+V flat base line | R exit 37:26 | 37:26 | 'goes flat' is not measured | the Kijun not above its value 3 sessions before; the stop then rises to the higher of the Kijun and the Tenkan
+V below the cloud | R filter 35:18 | 35:18 | the cloud of his chart is the plotted one | the close at or above the lower of span A and span B computed 26 sessions before (inside the cloud allowed)

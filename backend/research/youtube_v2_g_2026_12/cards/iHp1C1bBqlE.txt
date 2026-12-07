@@ -1,0 +1,12 @@
+video: iHp1C1bBqlE
+topic: india_index
+module: index-intraday
+summary: An AlgoBulls webinar with Alice Blue (Ajay Deokar, 54 minutes) on moving averages with MACD on Bank Nifty's 15-minute chart: a 7 EMA crossing above the 21 EMA is the buy signal (below, the sell signal), confirmed by MACD; his strategies 'Potential Winner 1 and 2' run on the AlgoBulls marketplace, whose backtest reports are shown. The English auto-captions drop most of the presenter's (Hindi) explanation, so the MACD condition, the stop and the exit cannot be read; a 1% stop is mentioned only in general for the platform's strategies.
+instruments: Bank Nifty
+timeframes: 15m
+style: intraday
+= G98-01 | EMA 7 / 21 crossover with a MACD confirmation on Bank Nifty's 15-minute chart
+R entry E 06:20 | The 7 EMA crossing over the 21 EMA upward. | "7 ema crossover 21 email upward see like this"
+R entry E 08:08 | The blue line over the golden line buys, under it sells. | "when blue line cross over this golden line this means buy signal and bruce blue line cross down golden line it means sell signal"
+R timeframe E 34:39 | The 15-minute timeframe. | "we are using 15 minutes time frame"
+T incomplete | the MACD confirmation, the stop and the exit are not readable (the English captions drop the Hindi explanation); the strategy is the presenter's marketplace product

@@ -1,0 +1,7 @@
+video: WKOrD3Dy26Q
+topic: india_stocks
+module: intraday-stocks
+summary: An ICICI Direct Breeze API coding session (Hindi): creating the app key, secret and session, the ADX formulas (true range, smoothed ATR, +DI / -DI, DX and its average over 14) computed in Python, and streaming one-minute candles over the websocket to compute ADX live. The only trading remark is that a condition such as "ADX about 25, then buy" could be added to the code. No strategy.
+instruments: NSE stocks
+timeframes: 1m
+style: intraday

@@ -1,0 +1,14 @@
+video: fgN6QBFY3Ss
+topic: india_swing
+module: premium-strategies
+summary: Vishal Malkan (Malkansview, 3x3 swing trading part 11, April 2025) on a Bollinger Bands father-son ('dual band') strategy: the higher timeframe defines the trend and the lower one the trade; in an uptrend the higher timeframe (weekly) comes down to its middle band while the lower one (daily) reaches its lower band, and a candle confirmation there (a hammer, a spinning top, an outside-inside pair) is bought; shorts mirror it at the middle band as resistance with the lower timeframe at its upper band; the two timeframes should differ four to six times (daily-hourly, weekly-daily). The confirmation candle and the stop are not fixed ('with the stop of this' on a chart) and no target is given beyond the lower timeframe's opposite signal: G49-04 incomplete.
+instruments: NSE stocks; NIFTY
+timeframes: 1w, 1d, 1h
+style: swing
+= G49-04 | Dual band: the higher timeframe at its middle band, the lower at its outer band, a candle confirmation
+R timeframe E 00:50 | The higher timeframe defines the trend, the lower one the trade. | "haayar taaim phrem trend diphaainar. loar taaim phrem tred diphaainar"
+R setup E 02:08 | Higher timeframe: support at the moving average (middle band); lower timeframe: support at the lower band. | "haayar taaim phrem mooving evarej saport, loar taaim phrem loar baind saport"
+R entry E 02:16 | If the signal is confirmed by price action, he buys. | "agar signal kanpharm hotaa hai praais ekshan se to main baay karoongaa"
+R timeframe E 07:52 | The two timeframes should differ four to six times. | "chaar se chhah gune kaa phark honaa chaahie"
+R setup E 10:42 | Weekly at the moving average, daily at the band, then a confirmation. | "veekalee et mooving evarej end delee et d haayar baind end den a kanpharmeshan"
+T incomplete | the confirmation candle is chosen from several patterns by eye, the stop is shown on a chart without a rule and no target is given (the exit is the lower timeframe's opposite signal)

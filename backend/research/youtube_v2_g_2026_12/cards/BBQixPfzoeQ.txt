@@ -1,0 +1,14 @@
+video: BBQixPfzoeQ
+topic: india_index
+module: index-intraday
+summary: Gautam Jha on entering a running rally with candle psychology (an unnamed chart, a channel aimed at forex / gold traders abroad and Indian index traders): once the market is clearly rallying, buy the break of any small candle's high with the stop below it, trail the stop under each green candle and exit when a red candle's low breaks; the other way is to wait for the retracement after the first red candles (the market traps people two or three times before a real fall) and catch the quick fall or the new rally; bodies matter (a fall comes through the low of a full-bodied red candle), mixed with liquidity ideas. The rally and the 'small' candle are judged by eye and the market and timeframe are not named: G35-01 incomplete.
+instruments: unnamed chart (index or gold)
+timeframes: 1m, 5m
+style: scalping
+= G35-01 | In a rally, buy the break of a small candle's high, stop below it, trail under each green candle, out when a red candle's low breaks
+R entry E 00:01 | Once you find the market is rallying, enter on a small candle's high break with the stop below it. | "kisee bhee kaindal pe chhotaa kaindal dekh ke ghuso usakaa haaee brek hone pe"
+R management E 00:01 | While green candles keep forming, trail the stop under them. | "jab tak maarket green banaate jaa rahaa hai, banaate jaa rahaa hai, trel maarate jaao us sabake neeche"
+R exit E 00:01 | Exit where a red candle's low breaks. | "jahaan pe red kaindal kaa lo brek ho, vahaan nikal jaao"
+R setup E 00:46 | After a rally the market traps people two or three times; to buy after a rally, wait for a retracement. | "yoo vil haiv too vet phor ritresament"
+R setup E 06:27 | A fall comes through the low of a full-bodied red candle. | "bodee vaale kaindals kaa lo brek karake hee giregaa"
+T incomplete | when the market counts as 'rallying' and what a 'small' candle is are judged by eye, and neither the instrument nor the timeframe is named (a channel aimed at forex and gold traders as well as Indian index traders)

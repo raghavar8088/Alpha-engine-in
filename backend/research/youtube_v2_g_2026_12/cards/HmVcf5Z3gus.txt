@@ -1,0 +1,13 @@
+video: HmVcf5Z3gus
+topic: india_stocks
+module: intraday-stocks
+summary: Angel One (CA Rajit Rajoriya) on the "first pullback" idea: after a trend reversal (a change of character, a moving-average or MACD cross) or a range breakout, do not buy at the top - wait for the first pullback and enter at the 61.8% Fibonacci retracement or at the demand zone the move started from, buying when price holds there with the stop below the low. The trend change, the zone and the holding are judged on the chart (stock examples on daily charts); no target is given and a missed trade is accepted.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G81-03 | First pullback after a reversal or a breakout: enter at the 61.8% retracement or the demand zone when price holds, stop under the low
+R entry E 04:24 | Wait for the first pullback. | "vet phor dee pharst pul baik"
+R entry E 04:49 | Use the Fibonacci retracement tool (the 61.8% level). | "phinaa ritresament tool kaa yooj karie"
+R entry E 05:17 | Or enter at the demand zone. | "aap dimaand jon pe entree maarie"
+R stop E 05:40 | Buy there with the stop below the low. | "aap yahaan pe top pe baay keejie lo ke neeche stop los lagaaie"
+T concept | an entry-timing idea: the reversal or breakout, the demand zone and the 'holding' at 61.8% are judged on the chart; no target or exit

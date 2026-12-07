@@ -1,0 +1,7 @@
+video: EltbxRIhQnE
+topic: india_stocks
+module: intraday-stocks
+summary: Stock Burner breaks down two running crypto trades (bitcoin and Ethereum futures, a crypto exchange and an AI news tool promoted): a range's high and a swing low were swept (stop-hunt candles) before an FOMC event, he went long after the sweep below the strong swing low with the stop under the new low, held through the range and plans to book where the price was rejected three times; the strategy itself is left to his earlier liquidity-sweep video. A trade review on crypto with every level picked on the chart and no general rule stated: no strategy.
+instruments: crypto futures (bitcoin, Ethereum)
+timeframes: 15m, 60m
+style: intraday

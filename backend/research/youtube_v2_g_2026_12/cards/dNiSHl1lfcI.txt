@@ -1,0 +1,18 @@
+video: dNiSHl1lfcI
+topic: india_swing
+module: premium-strategies
+summary: "The Long & The Short" swing-trading part 3 (episode 44) on the In The Money by Zerodha channel (Sandeep Rao, English, 17 minutes): a systematic swing framework. Be in sync with the market: trade a stock only while its category index (e.g. Midcap 150) is above its 21- or 50-day moving average. Entry methods: Renko charts with 5% bricks (one or two green bricks), an N-day breakout (a close above the highest high of the last 10 days; 7, 15 or 21 are common), or flag and pennant breakouts. A portfolio of at most five positions at 20% each, one in one out, filled from a weekly top-performer (relative strength) scan with optional trend and volume filters. Exits only by a trailing stop - a 21-day (or 7-9-day) moving average, the Supertrend, or 3-4% below the peak - with no fixed target or holding period; risk-based sizing (1% of capital) as an alternative; the same system on liquid ETFs. He stresses the parameters are not rules carved in stone.
+instruments: NSE stocks; ETFs
+timeframes: 1d
+style: swing
+= G79-01 | Systematic swing framework: category index above its 21-day MA, a 10-day-high close (or Renko / flag) entry, five positions, a trailing exit (21-day MA, Supertrend or 3-4% off the peak)
+R filter E 02:58 | No swing trades in stocks of an index below its 21- or 50-day average. | "you may use something like a 21-day or a 50-day moving average. If the index goes below that, you don't do swing trading in any of the stocks belonging to that index"
+R entry E 05:28 | The highest high and lowest low of the last 10 days ... | "The system tracks the highest high and the lowest low of the last 10 days"
+R entry E 05:28 | ... a close above that high is a valid bullish breakout. | "If the price closes above the highest high of that period, you have a valid bullish breakout"
+R sizing E 07:27 | At most five open positions. | "We maintain a hard cap of five concurrent open positions at any given time"
+R setup E 08:45 | Stocks come from a scan of the top performers of the past week. | "I look at the top performing stocks over the past 1 week"
+R exit E 08:31 | No fixed targets or holding periods ... | "There are no fixed profit targets and no fixed holding periods"
+R exit E 10:41 | ... a trailing exit on the 21-day (or 7-9-day) average ... | "You can use a 21-day moving average to give the trade some breathing room or tighten it up to 9day or 7-day moving average"
+R exit E 11:20 | ... or 3-4% below the peak. | "maintaining a strict buffer of say 3 or 4% below the peak price"
+R setup E 05:03 | The parameters are not rules carved in stone. | "don't treat these specific parameters as rules carved in stone"
+T blocked | a complete long swing system with stated defaults (the week's top performers by relative strength, the stock's category index above its 21-day average, a close above the 10-day high, a 3-4% trailing stop off the peak or the 21-day average, at most five positions) - but it needs category-index bars (market-cap or sector index per stock) and a weekly cross-sectional rank, which the desk does not have; the Renko and flag entries are his alternatives

@@ -1,0 +1,25 @@
+video: rBa3JaZ9VRE
+topic: india_stocks
+module: intraday-stocks
+summary: A Tradetron webinar (English, 45 minutes) building an open = high / open = low strategy on the NIFTY 50 stocks list: from 9:20, a stock whose 9:15-9:20 opening-range open equals its high is shorted and one whose open equals its low is bought, once per stock and side and only with no open position, optionally only stocks priced up to Rs 10,000; each position is Rs 10,000 of stock (intraday), exited per stock at a profit or loss of Rs 100, and everything at 3 PM. The paper-traded results of a few days are shown; buffers and other filters are mentioned in the Q&A as possible additions.
+instruments: NSE stocks (NIFTY 50)
+timeframes: 5m
+style: intraday
+= G96-01 | Open = high / open = low on the first 5-minute candle (NIFTY 50 stocks under Rs 10,000): short (long) at 9:20, stop and target Rs 100 on a Rs 10,000 position (1%), out at 3 PM
+R setup E 02:22 | Set one is open = high, set two open = low. | "first first set will be for open is equal to high and the second set we will use for open is equal to low"
+R market E 04:02 | The list of NIFTY 50 stocks. | "we will uh choose this underlying s as a list of nifty 50 stocks"
+R setup E 08:57 | The 9:15-9:20 opening range's open equals its high. | "orb of nifty 50 list of stocks open 9 15 to 9 20 i should be equal to the high of 9 15 to 9 20"
+R entry E 03:02 | From 9:20. | "time is greater than or equal to number 920"
+R entry E 03:45 | Open = high: go short. | "whenever it's open is equal to high uh ideally we want to go short on that stock"
+R entry E 18:04 | Open = low: buy. | "when open is equal to low at that time we want to buy"
+R filter E 10:37 | Only stocks priced under Rs 10,000. | "it will select only the stock whose current market price is less than ten thousand"
+R sizing E 15:26 | Each stock traded for Rs 10,000 of value. | "each stock will be sold over 10 000 when the entry criteria meets"
+R stop E 16:33 | A loss of Rs 100 is the stop ... | "minus number 100 so yeah this will be basically the stop loss"
+R target E 16:55 | ... and a profit of Rs 100 the target, per stock. | "that 100 rupees target or 100 rupees stop loss has been hit"
+R exit E 20:56 | The universal exit at 3 PM. | "equal to number 15 that is 3 p.m"
+R management E 23:08 | One entry per stock and side. | "this will take entry only once on the short side for the stocks identified"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 5-minute pool (L.NIFTY50) priced at most Rs 10,000 at 09:20; the desk's sizing applies (not Rs 10,000 a stock). | ""
+R entry A - | When the 09:15 candle's high equals its open (open = high) sell, when its low equals its open (open = low) buy, at the 09:20 open; a candle with no range is skipped. | ""
+R stop A - | Stop and target 1% from the fill each way (his Rs 100 on a Rs 10,000 position); one trade per stock a day; out at 15:00. | ""
+T with_assumptions | the Rs 100 profit / loss on a Rs 10,000 position is coded as 1% of the fill; the exact equality of the open with the high or low is kept (no buffer, as built); close to J55-01 / J55-03 (open = low / high with other stops and targets, the whole pool)
+V Rs 100 on Rs 10,000 | R stop 16:33 | 16:33 | his exit is Rs 100 of P&L on the whole shares Rs 10,000 buys (Rs 100 / q a share: 1% only for stocks well under Rs 2,500; 1.1-2% for the Rs 2,500-10,000 names when rounded down) | 1% of the fill each way, the rule's ratio: the desk sizes positions its own way, so his whole-share rounding is not copied (the review's decision, 6 Dec)

@@ -1,0 +1,19 @@
+video: i7jb7IHbn_o
+topic: india_stocks
+module: intraday-stocks
+summary: A Digital Blogger's Big Bull interview (Hindi, 2024) with Puneet Mansukhbhai, a full-time intraday trader from Gujarat who uses one setup: small-cap stocks consolidating near their all-time high, bought on the 15-minute candle that breaks the all-time high (often with an order placed in advance), the stop below the consolidation range; about 60% of the quantity is booked within the first 15-minute candle and the rest trailed with the 10 or 20 moving average or the entry price. Stocks come from his watchlists of earlier breakouts. The consolidation range, the first part's target and the moving-average exit are judged by eye, and an all-time high needs more history than the desk's intraday rows, so nothing is coded.
+instruments: NSE stocks (mostly small caps)
+timeframes: 15m, 1d
+style: intraday
+= G64-01 | All-time-high breakout after a consolidation on 15 minutes (small caps): stop below the range, 60% booked in the first candle, the rest on a 10 / 20 MA touch
+R setup E 06:56 | A stock at its all-time high that breaks it. | "jo ol taaim haaee stok hai ol taaim haaee brek kare to"
+R timeframe E 07:12 | Watched on 15-minute candles. | "vo taaim peeriyad vo 15 minat men kaindal men hee dekhataa thaa"
+R setup E 21:05 | Breaking the all-time high after a consolidation gives the target at once. | "kansolideshan phej men jab vo l taam brek karataa hai to instent taaraget mil jaataa hai"
+R filter E 24:21 | He rarely trades large caps. | "meraa sar laarj kaip men bahut kam trening hotaa hai"
+R filter E 21:48 | Stocks that broke out once go into his watchlists. | "aaj jis stok ne brek aaut diyaa prophit le liyaa vah stok ek nanbar ke vach list men men daal detaa"
+R filter E 23:18 | A stock that breaks its 52-week low is dropped. | "jo pichhalaa 52 veek kaa lo brekar detaa hai phir v chhor detaa hoon"
+R stop E 29:34 | Stop-loss below the consolidation range. | "renj braaun jo kansolideshan ke daaun men stop los lagaa diyaa"
+R exit E 26:11 | 60% of the quantity booked within the first 15-minute candle. | "15 minat pharst kaindal men 60 par kvaantitee to main nikaal hee detaa hoon"
+R exit E 26:24 | The rest exits on a touch of the 10 or 20 moving average. | "donon mooving evarej men setaap rakhaa hai vo tach karen to phir main vaheen se nikal jaataa hoon"
+T incomplete | the consolidation (and so the stop) is drawn by eye; the first 60%'s target is not given as a price; the 10 or 20 average is a choice; an all-time high needs years of history the desk's intraday stock rows do not have
+C performance | 27:00 | accuracy above 80%, up to 85-90% | not stated | "ekyooresee 80 par se jyaadaa hai 85 90 par tak aa jaatee hai"

@@ -1,0 +1,14 @@
+video: h3Q1W1tDBsQ
+topic: india_options
+module: options
+summary: Kunal Saraogi on earning from sideways stocks (October 2020): find stocks whose daily ADX is below 25 (a scanner or by hand; ICICI Bank in April 2019 is the example), sell a call and a put of the month (a short strangle, Rs 20-21 of premium a lot in his example) and keep the time value while the stock stays in its range; sell again next month if the ADX stays under 25, stop when the range starts narrowing (smaller premiums) or shifting; lines at the recent resistance and support decide the exit, and both legs are closed together when price leaves them (never one leg kept naked). The auto-captions are partly garbled (the strikes' choice is not readable). A stock-option selling method on option premiums: G45-01 blocked (OPTIONS).
+instruments: NSE stock options (monthly)
+timeframes: 1d
+style: positional
+= G45-01 | Range-bound stocks (daily ADX under 25): sell the month's call and put, close both legs when price leaves the range lines
+R filter E 07:32 | ICICI Bank's ADX went below 25: the range-bound signal. | "edikts 25 se neeche chalaa gayaa"
+R entry E 09:09 | About Rs 20-21 a lot received for selling the call and put pair. | "kol put ke pair ko bechane men mile"
+R stop E 12:28 | Lines at the recent resistance and the recent support mark the exit levels. | "jo reesent rejistens thee vahaan par aur vo riset saport thaa vahaan par"
+R exit E 12:42 | As soon as price starts leaving the lines, act (exit). | "jaise hee praais lakeer ke baahar jaane lage"
+R exit E 14:39 | The call and put pair is sold together and exited together. | "kol phut ke per saanp ko saath bechane hain aur saath usase nikalanaa hai"
+T blocked | OPTIONS (option-chain book: a later phase): the trade is a short call plus a short put on stock options (stock option chains are not on the desk); the strikes' choice is garbled in the captions

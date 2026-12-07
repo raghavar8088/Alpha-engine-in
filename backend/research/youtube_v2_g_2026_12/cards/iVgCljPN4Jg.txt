@@ -1,0 +1,13 @@
+video: iVgCljPN4Jg
+topic: india_swing
+module: premium-strategies
+summary: An Alice Blue podcast in Marathi (host Kajal Narendra Girase with Mangesh Kulkarni, 58 minutes) on swing trading versus intraday: realistic return expectations (about 18% a year), drawdowns in crashes, buying a stock on a breakout with a minimum target of 20-30% (e.g. Rs 500 to about Rs 700), breakouts holding better in stocks with a reasonable P/E (under about 20-25), about 25 positions of 4% each, GTT orders for the stop and target, and gaps through stops. The breakout itself, the stop level and the exit are not defined.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G88-06 | Breakout swing trades with a 20-30% target, preferring reasonable P/E stocks, 25 positions of 4%
+R entry E 24:41 | Swing trading: a stock gives a breakout today ... | "sving treding mhanaje kaay kee aaj ekhaadaa stok samajaa aaj tyaachyaamadhye brekaaaut milaalaa"
+R target E 24:47 | ... the minimum target is 20-30%. | "aataa maajhan kimaan taarget kaay aahe kee samajaa 20-30% taree milaalaa paahije"
+R filter E 25:18 | Breakouts sustain in stocks with a reasonable P/E (about 20-25). | "jyaa stoks madhye brekaaaoot milaalaa tyaanchaa pee resh jar rijanebal asel samajaa 20"
+R sizing E 39:32 | He normally holds 25 stocks. | "mee normalee 25 stok gheto"
+T concept | an interview on swing-trading practice: the breakout and the stop are not defined; the P/E filter needs fundamentals

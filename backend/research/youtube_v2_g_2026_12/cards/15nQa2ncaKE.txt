@@ -1,0 +1,26 @@
+video: 15nQa2ncaKE
+topic: india_index
+module: index-intraday
+summary: Quantsapp (Ankit Singh Rawat, Hindi, 2025) draws the day's support and resistance from the first 15-minute candle (09:15-09:30) as a volatility extension: its high-low range projected above the high (R2) and below the low (S2), half the range giving R1 and S1. ADX decides how to trade them (implied volatility as an extra confirmation): ADX below 20 (low IV) is a non-directional day, so buy at support and sell at resistance with a 5-10 point stop (a doji-like reversal candle as confirmation); ADX above 20 (rising IV) is a momentum day, so trade the breakout or breakdown of a level on a close beyond it, targeting the next level. Shown on NIFTY's 15-minute chart (entries on 5 or 1 minutes; the trades are made with options). The range trade's target is said contradictorily (support 2 named as the target of a buy at support 1) and the breakout trade has no stop, so neither is coded.
+instruments: NIFTY (options); Bank Nifty
+timeframes: 15m, 5m
+style: intraday
+= G56-01 | First 15-minute candle levels (range and half-range beyond it), ADX below 20: buy support, sell resistance, 5-10 point stop
+R setup E 00:02 | The first 15-minute candle's activity gives the day's support and resistance in advance. | "staarting kee 15 minat kee kaindal kee ektivitee ko dekh ke aap edavaans men kaise saport rejistens banaa sakate ho"
+R setup E 05:34 | Support 2: the candle's range marked below its low (40 points in the example). | "jo ye lo point hai, yahaan se neeche bhee aap 40 points kaa maark kar loge"
+R setup E 06:14 | Resistance 2: the range marked above its high. | "is haaee point se 40 points oopar maark kar loge"
+R setup E 06:14,06:56 | Half the range gives R1 above the high and S1 below the low. | "jo 40 renj hamen milee hai is 40 renj kaa haaph ham yahaan pe kar denge"
+R filter E 09:07 | ADX below 20: a non-trending market. | "edeeeks 20 se kam hai. yaanee maarket non trending hai"
+R entry E 09:47 | Then sell at resistance and buy at support: trade the range. | "rejistens pe sel aur saport pe baay. ek renj ko tred karenge"
+R filter E 09:47 | Implied volatility is an extra confirmation besides ADX. | "agar aapako ekstraa kanpharmeshan chaahie to aap edeeeks ke saath aur kyaa dekhoge? inplaaid voletilitee"
+R stop E 17:41 | A small 5-10 point stop on these reversal trades. | "phaaiv too 10 points kaa ek chhotaa saa stop los aap yahaan pe loge"
+R target E 17:41 | The target is said as support 2 for an entry at support 1. | "saport van pe aapakee entree ban rahee hai vid phaaiv too 10 point stop los. saport too"
+T blocked | OPTIONS (option-chain book: a later phase): the trades are bought calls ('saport pe ham baaing karenge yaanee kol baay karenge', 09:35) in an option lesson ('opshan kee seekh', 00:10); the range trade's target is contradictory (support 2, below the entry, named as the target of a buy at support 1); the entry trigger at a level (a touch or a reversal candle) is left open; the ADX length and timeframe are not said
+V target | R9 | 17:41 | support 2 cannot be a buy's target at support 1 | not coded
+= G56-02 | First 15-minute candle levels, ADX above 20: a close beyond a level traded for momentum, target the next level
+R filter E 08:25 | ADX above 20: a directional market (the first condition). | "agar vo 20 se oopar tred kar rahaa hai aapakaa edeeeks to ye pahalee kandeeshan"
+R entry E 10:31 | Then make momentum trades. | "us taaim pe momentam tred banaaenge"
+R entry E 11:17 | Wait for the resistance's breakout (or the support's breakdown). | "main vet kar rahaa hoon ki rejistens kaa brekaaaut ho"
+R target E 18:25 | Enter on the close beyond the level for momentum; the target is the next level. | "entree loge momentam ke lie end aapakaa taaraget nekst vaalaa ho jaaegaa"
+R timeframe E 11:17 | NIFTY's 15-minute chart for the levels (entries on 5 or 1 minutes). | "15 minat kaa taaim phrem hai"
+T blocked | OPTIONS (option-chain book: a later phase): the same option lesson's trades, made with bought calls ('kol baay karenge', 09:35); no stop-loss is given for the breakout trade (only 'trail the stop'); the ADX length is not said; implied volatility is part of the regime filter

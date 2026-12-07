@@ -1,0 +1,7 @@
+video: mCSoHYxunAY
+topic: india_swing
+module: premium-strategies
+summary: Sunil Minglani answers a viewer's question in a live class (garbled Hindi auto-captions): the stop-loss area is chosen on the timeframe that matches the trade's holding period (a 3-4 month swing trade is not stopped on a 5-minute chart but on a daily or hourly area; a one-week trade can use the 5-minute chart), and adding to a long-term position on a dip is the trader's own decision while the stop stays on the original timeframe. General advice with no entry, stop level or target: no strategy.
+instruments: NSE stocks
+timeframes: 5m, 60m, 1d
+style: swing

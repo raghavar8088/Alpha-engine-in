@@ -1,0 +1,627 @@
+AA-01 | shortlist | A&A Trading Blog | 9:30 premium breakout: the in-the-money call and put nearest Rs 180 at 9:25, buy the first to break Rs 180 and hold above it, 20-point stop, 40-point target, out at 9:45 (real NIFTY premiums) | NIFTY_OPT
+AB-01 | channels20 | Stock Investment Academy (Amar Bhatia) | Gap day: next day's 5-minute close through the gap day's far side | NSE5
+AB-02 | channels20 | Stock Investment Academy (Amar Bhatia) | First two 15-minute candles one colour, the second beyond VWAP | NSE15
+AB-03 | channels20 | Stock Investment Academy (Amar Bhatia) | EMA 9/21 cross + healthy confirmation candle (15-minute) | NSE15
+AB-04 | channels20 | Stock Investment Academy (Amar Bhatia) | 1-hour close 0.5% above the EMA 50 (BTST / swing) | NSE5
+AB-06 | channels20 | Stock Investment Academy (Amar Bhatia) | EMA 9/15 cross + confirmation candle, Bank Nifty agreeing (options, index proxy) | NIFTY
+ABX-01 | index_v2 | AbhishekXTrades | Supertrend side, RSI crossing 50 and ADX above 20 on 5 minutes: the trigger candle's high broken buys, stop below it, 1:2, break-even at 1:1 | NIFTY_OPT
+AC-02 | shortlist | Anthony Crudele  | Day type from the 3-minute range vs the VWAP; VWAP 1-3 SD bands + RSI 70/30 fades and trend pullbacks | NAS100
+AF-01 | shortlist | Axia Futures | Early drive away from VWAP (gap day), buy the first VWAP test that holds, exit at a new high | NAS100
+AF-03 | gold21-40 | Axia Futures | Gold inside-day break: the first 15-minute close beyond the inside day's high (low), stop beyond that candle, target the mother day's high (low) or 2R | XAUUSD
+AF-04 | gold21-40 | Axia Futures | COMEX-hours break of a prior-day high (low) tested at least twice: a fresh 5-minute close beyond it, stop under the last 30 minutes, target last week's high (low) or 2R | XAUUSD
+AKS-01 | gold_v2 | Akil Stokes | Cypher pattern (4 hours): a B retracement of about half of X-A, a C leg beyond A; a limit at the 0.786 of X-C, stop beyond X, half at the 0.382 of C-D and the rest at the 0.618 (swing) | XAUUSD
+ALG-01 | index_v2 | AlgoTest | VWAP on the option charts: the ATM call and put fixed at 10:00; a 5-minute close above the premium's own VWAP buys, a close below exits; re-entries allowed | NIFTY_OPT
+AMT-01 | index_v2 | Algo Trading Marathi | 10% momentum algo: NIFTY's first in-the-money call and put noted at the open; a premium 10% above its opening price buys that option, a 10% stop trailed point for point, out by 15:15; both sides may trade | NIFTY_OPT
+AN-01 | shortlist | altFINS | EMA 12 crossing above the EMA 50 within two daily bars with the price above the EMA 12, out on the cross back | BTCUSD
+AO-01 | shortlist | Angel One | CCI (20) beyond -100/+100, then a divergence, close back over the EMA 9, 1:1 (one minute) | NIFTY,BANKNIFTY
+AO-02 | shortlist | Angel One | First 5-minute candle full breakout, stop at its far side, out on a close through the EMA 9 (stocks) | NSE5
+AO-03 | shortlist | Angel One | EMA 9/21 cross, a steep 9 EMA, pullback touching it, break of a bullish candle, candle stop, 1:2 | NIFTY,BANKNIFTY
+ARA-01 | gold_v2 | Ara Kerbabian | 4-hour premium / discount side, a 15-minute sweep of a major high (low), a break of structure with an imbalance; a limit at the 71% retracement, stop at the leg's high (low), target its low (high) | XAUUSD
+AT2-01 | version2_batch1 | AlgoTest | Option-selling ORB: each ATM leg sold after a further 10% fall below its 9:20-9:55 premium low, 40% stop (0-3 days to expiry) | NIFTY_OPT
+AT2-03 | version2_batch1 | AlgoTest | VWAP straddle: the ATM straddle sold on a 5-minute close of its combined premium below its VWAP, bought back on a close above it, re-entered | NIFTY_OPT
+ATN-01 | index_v2 | AlgoTRONN | Supertrend crossover candle on 5 minutes: its high broken buys the ATM call (low: the put), a 20-point premium stop, out on a close back across the Supertrend, one entry a day | NIFTY_OPT
+AV-01 | shortlist | Algovibes | The first UTC hour's direction held to the end of the day (bitcoin; the presenter's own null result) | BTCUSD
+AX-01 | channels20 | AbhishekXTrades | EMA 5/20 cross, break of the counter candle within 3 bars | NIFTY,BANKNIFTY
+AX-02 | channels20 | AbhishekXTrades | Previous-day high/low bias, close through the counter candle's open (option buying, index proxy) | NIFTY
+AX-03 | channels20 | AbhishekXTrades | 9:30-10:00 range break, fixed 25-point scalp | NIFTY
+AX-04 | channels20 | AbhishekXTrades | All-touch candle (EMA 5/9/15 + SMA 20) before 10:00, 1:1, one reversal (options, index proxy) | NIFTY
+AX-05 | channels20 | AbhishekXTrades | CPR relationship bias, touch and close, 1:2, one reversal | NIFTY
+AX-06 | channels20 | AbhishekXTrades | Bitcoin 20-20 EMA (15-minute and 1-hour EMA 20) | BTCUSD
+AX-07 | shortlist | AbhishekXTrades | Previous day's high / low set the side; one or two pullback candles, a close beyond the last one's open; stop at the pullback's extreme, half out at 1R, the rest at 2R or the stop (NIFTY, 15 minutes) | NIFTY
+BBM-01 | gold_v2 | Bullish Bull Master | VWAP break and retest (5 minutes): a strong candle through the session VWAP, a rejection back at it, a close beyond the rejection candle; stop under the retest, 1:2 | XAUUSD
+BG-01 | channels11 | Brad Goh (The Trading Geek) | Gold: 1-hour structure, 15-minute sweep at the point of interest | XAUUSD
+BG-02 | channels11 | Brad Goh (The Trading Geek) | The liquidation candle scalp, 2R | XAUUSD
+BG-03 | channels11 | Brad Goh (The Trading Geek) | 1-minute scalp: 15-minute point of interest, 1-minute sweep zone retest | XAUUSD
+BG-04 | channels11 | Brad Goh (The Trading Geek) | Asia range sweep at the London open | GBPUSD
+BG-05 | channels11 | Brad Goh (The Trading Geek) | Gold supply/demand zone with an EMA 8 cross and an engulfing | XAUUSD
+BG-06 | channels11 | Brad Goh (The Trading Geek) | EMA 8/14 cross with an engulfing candle | NAS100
+BG-07 | channels11 | Brad Goh (The Trading Geek) | Silver bullet, his golden-bullet version | NAS100
+BG-08 | channels11 | Brad Goh (The Trading Geek) | Candle range theory on 15 minutes | XAUUSD
+BG-09 | channels11 | Brad Goh (The Trading Geek) | Break and retest with a confirmation candle, 1:3 | EURUSD
+BG-10 | channels11 | Brad Goh (The Trading Geek) | Consolidation breakout on a momentum candle | EURUSD
+BJ-01 | shortlist | Bharat Jhunjhunwala | 5 EMA vs 200 EMA side, the cross and each close back over the 5 EMA of lows (highs) with RSI 40-50 | NIFTY,BANKNIFTY
+BJ-02 | shortlist | Bharat Jhunjhunwala | One-hour middle-band side, 15-minute band pullback, five-minute strong close on 1.5x volume, 2R | NSE5
+BJ2-01 | version2_batch1 | Bharat Jhunjhunwala | RSI (9) above 70 over the 50 EMA, a tight consolidation broken on a momentum candle, 2R (15-minute; shorts mirror) | NSE15
+BJ2-02 | version2_batch1 | Bharat Jhunjhunwala | Parabolic SAR flip with the SMA 20/40 cross and price above both, half at 2R, rest on the SAR flip (15-minute) | NIFTY,BANKNIFTY
+BJ2-03 | version2_batch1 | Bharat Jhunjhunwala | Gold: 1-hour structure, a 15-minute FVG retest, a 5-minute inverse FVG closed through, 2R | XAUUSD
+BN-01 | shortlist | The Birb Nest | EMA 20/50/100 fanned trend, retest of EMA 20/50 with engulfing or pin bar + Stoch RSI cross, 2-3R | BTCUSD
+BO-01 | gold21-40 | BikoTrading | Futures Trading | Anchored VWAP from the last 4-hour swing in a 4-hour trend: a 15-minute candle that retests it against the trend and closes back, target the last swing or 2R | XAUUSD
+BO-02 | gold21-40 | BikoTrading | Futures Trading | False breakout of a daily key level (previous day's high / low, last daily swing): back inside within an hour, entry at the level, stop 2 pips beyond the tail, 4R | XAUUSD
+BR-01 | shortlist | Brooks Trading Course | Two consecutive strong trend bars (Always In): stop entry a tick beyond, scalp half a bar (two minutes) | NAS100
+BT-01 | shortlist | Better System Trader | Fade a cash-open gap smaller than 40% of the 5-day ATR to the prior close, stop 30% of the ATR | NAS100,NIFTY,BANKNIFTY
+BV-01 | shortlist | Brave New Coin | Williams Alligator side and a close beyond the last fractal, fractal trailing stop, out under the teeth | BTCUSD,ETHUSD,XAUUSD
+BX-01 | shortlist | Bitcoin Trading Challenge | First green Heikin Ashi candle with MFI (14) at 20 or below, out on the first red one after MFI 80 (long only) | BTCUSD,ETHUSD
+BX-02 | shortlist | Bitcoin Trading Challenge | TradingView Pivot Reversal (4, 2) on 1-hour bars: stop orders at the latest pivots, stop and reverse | BTCUSD,ETHUSD
+CA-01 | gold21-40 | Cammy Capital | New York open: the overnight volume profile against the session's at 10:00; when value has moved, a limit at the overnight point of control, target the session value area's far edge | XAUUSD
+CA-02 | gold21-40 | Cammy Capital | Yesterday's premium is today's discount: the session value area low reaches the previous regular session's value area high (mirror); a limit there, stop at yesterday's point of control | XAUUSD
+CB-01 | shortlist | Crypto Banter | 1-hour swing trend, a 5-minute structure shift after a retrace to a new swing, half at 1R, rest at 2R | BTCUSD,ETHUSD
+CC-01 | shortlist | CryptoCred | Clean double close through a level (failed flip), limit at the level, thrust-candle stop | BTCUSD,EURUSD,GBPUSD
+CD-01 | shortlist | CoinDCX | 05:30 IST VWAP reclaim: 20 EMA vs VWAP side, engulfing or star at the VWAP, pattern stop, 2R | BTCUSD
+CD-02 | shortlist | CoinDCX | 200 EMA side and slope, pullback touching the EMA, engulfing close, 2R (one minute, Asia session) | XAUUSD
+CF2-02 | version2_batch1 | Trading Cafe India | Gap day: the first 5-minute candle's level broken and retested, the ATM option bought toward the gap fill (real NIFTY premiums) | NIFTY_OPT
+CF2-03 | version2_batch1 | Trading Cafe India | New day high (low) and an inside candle broken: the ATM call (put) bought, out 8 points beyond the breakout candle or on a 5-minute close against it (real premiums) | NIFTY_OPT
+CG-03 | shortlist | TheChartGuys | Back burner, 5 minutes: the first RSI (14) close under 30 after a new 30-day high, half at 1R, 3R or 3 hours | BTCUSD,ETHUSD
+CG-04 | shortlist | TheChartGuys | Back burner, 4 hours: the first RSI (14) under 30 after a new 90-day high, daily close over its EMA 50, 1R/3R | BTCUSD
+CG-05 | shortlist | TheChartGuys | Stair step: 10+ higher lows (lower highs) in a row, stop entry at the last candle, daily EMA 12 side, 1R/3R | BTCUSD,ETHUSD
+CH-01 | shortlist | Chart Champions | Trend-day VWAP retest after a one-minute reclaim, 2R, two-bar trailing stop | NAS100
+CH-02 | shortlist | Chart Champions | 15-minute opening range break on a one-minute close with the VWAP side and slope, 1.5 x range target | NAS100
+CH2-01 | version2_batch1 | Trading Chanakya | Daily RSI above its average; after three lower 15-minute highs buy the break of a candle's high, 3R | NSE15
+CH2-02 | version2_batch1 | Trading Chanakya | 1-hour RSI zone (RSI vs its 21 smoothing) + 5-minute RSI back across its smoothing from 25 (75), 2R | NIFTY,BANKNIFTY
+CI-21 | shortlist | Trader Chitra | EMA 5 / 20 cross candle broken (five minutes), stop at its other end, 2R or a close back through EMA 5 | NIFTY,BANKNIFTY
+CI-22 | shortlist | Trader Chitra | 3-minute close back over (under) the 21 EMA beyond S3 / previous-day low (R3 / high), next-level target | NIFTY,BANKNIFTY
+CK-01 | shortlist | Trading Chanakya | Connors RSI (3, 2, 100) 80/20 signals in the direction of RSI(14) above 60 / below 40, 5 minutes | NIFTY,BANKNIFTY
+CK-02 | shortlist | Trading Chanakya | Previous-day high/low break with a 0.5% buffer, day-extreme stop, 2R target, out at 3 PM (high-beta) | NSE5
+CR-01 | shortlist | Carmine Rosato | Drop, base, rally on one-minute candles in a 30-minute uptrend: limit at the base top, 3R (long) | NAS100
+CR-02 | shortlist | Carmine Rosato | VWAP bounce / rejection after an hour clear of the VWAP, stop entry past the touch candle, 2R | NSE5
+CT-01 | shortlist | CodeTrading | VWAP trend (15 bodies one side) + close outside the Bollinger band (14, 2) + RSI (16) 45/55, 1.5R | EURUSD,GBPUSD
+CT-02 | shortlist | CodeTrading | VWAP bounce: 15 bodies on one side of the VWAP, a candle within 0.2% of it, 0.8 ATR stop, 2.5R | BTCUSD
+CT-03 | shortlist | CodeTrading | Close above the daily VWAP and the day's open = long (below both = short), 1.5 ATR trailing stop | NSE15,BTCUSD
+CT-04 | shortlist | CodeTrading | Larry Williams outside bar: a red (green) outside candle closing beyond the previous low (high), 250-pip stop, out at the next open once in profit | EURUSD,GBPUSD
+CT-05 | shortlist | CodeTrading | EMA 100 and VWAP trend (six and three candles), a candle reaching close to the VWAP, 0.8 ATR stop, 2R | BTCUSD,ETHUSD
+CT-06 | shortlist | CodeTrading | Hull MA 16 / 65 cross on 4 hours with the RSI above 52 and the daily close above its 50-day linear regression, out on the cross back | BTCUSD
+CT-08 | shortlist | CodeTrading | ADX regime switch: Bollinger re-entries in trend mode (ADX above 20, linear regression rising) and range mode (ADX below 16, RSI below 35), 5.5% target, 1.5% stop | BTCUSD
+CU-01 | shortlist | Coinrule | MA 9 crossing above the MA 50 under a falling MA 50 / 100 / 200 stack, out when the MA 9 crosses above the MA 200 or at +8% | BTCUSD
+CV-01 | shortlist | Cove Trader | 15-minute opening range stop orders both sides (OCO), 10-point stop and target | NAS100
+DD-01 | shortlist | Trading with DaviddTech | Over-extended RSI: RSI (14) crossing above 70 with the SSL trend and the TDFI, 1% stop, half at 1%, rest at 2% | BTCUSD,ETHUSD
+DD-02 | shortlist | Trading with DaviddTech | EMA 50/200 trend, a larger-than-average 1-minute MACD histogram pullback, 0.7% target and stop, VWAP side | BTCUSD,ETHUSD
+DD-03 | shortlist | Trading with DaviddTech | Hull MA cross with the Awesome Oscillator and CMF above zero, T3 (300) and TDFI filters, 3 ATR stop, 1.3R | BTCUSD,ETHUSD
+DD-04 | shortlist | Trading with DaviddTech | Bollinger 1-2-3: above the upper band, under the lower, rejected at the middle, break of the 1-3 line, 1.5R | BTCUSD,ETHUSD
+DDN-01 | index_v2 | Upsurge Club (DD Nifty) | DD Nifty's four indicators on the option's own 5-minute chart: a close above the Supertrend (10, 3), RSI (14) above 70, above the option's R1 and the upper Bollinger Band (20, 2); the call priced nearest 1% of NIFTY; the Supertrend is the stop and the trailing exit | NIFTY_OPT
+DE-01 | channels20 | Delta Exchange | EMA 9/30 cross with a strong candle, 3-minute | BTCUSD
+DE-02 | channels20 | Delta Exchange | EMA 20/50/100 stack + Williams fractal, 1-minute, 4-hour side | BTCUSD
+DE-03 | channels20 | Delta Exchange | Neela Peela: EMA 57/111 first retest, 1/3/5-minute agreement | BTCUSD
+DE-04 | channels20 | Delta Exchange | Gold 4-hour Supertrend (10, 4), long only, 30% add on a 40-bar breakout | XAUUSD
+DE-07 | channels20 | Delta Exchange | The 7:30 PM IST bitcoin candle in the 4-hour trend, 1:1 | BTCUSD
+DE-09 | shortlist | Delta Exchange | Heikin Ashi candle entirely beyond the smoothed MA (5): stop entry at its far end, out on a colour turn | BTCUSD
+DE-10 | shortlist | Delta Exchange | Session VWAP bounce, rejection and break-and-retest on five minutes, no flat VWAP, 2R | BTCUSD
+DE2-01 | version2_batch1 | Definedge | ATM straddle sold on a combined-premium Point & Figure double-bottom sell below its VWAP; out above the VWAP or at the P&F stop (Fri, Mon, Tue) | NIFTY_OPT
+DE2-02 | version2_batch1 | Definedge | BB (20, 2 EMA) all bands rising with the 1.5-band, a high above the upper band; out under the lower 1.5-band on lows (daily) | NSED
+DE2-03 | version2_batch1 | Definedge | Weekly BB (50, 1.65): all bands rising, a high above the upper band; out under the lower band on lows | NSED
+DE2-04 | version2_batch1 | Definedge | RSI divergence at the 1.27-1.618 extension, an engulfing or hammer candle broken, 1:2 (60-minute, up to 2 sessions) | NIFTY,BANKNIFTY
+DE2-05 | version2_batch1 | Definedge | Donchian (20) rising upper band touched, MACD above zero and its signal; out at the 20-day low (daily) | NSED
+DF-01 | shortlist | Definedge | Ten strongest movers on Nifty's side, Point & Figure double-top buy / double-bottom sell | NSE5
+DF-02 | shortlist | Definedge | RSI(14) back through 30/70 on 5 minutes, swing stop with a points filter, VWAP then 200 EMA | NIFTY,BANKNIFTY
+DH-01 | channels20 | Dhan | VWAP pullback with an engulfing turn after a sweep | NIFTY
+DH-02 | channels20 | Dhan | 9:20 top movers: VWAP pullback, inside bar, engulfing break | NSE5
+DH-03 | channels20 | Dhan | 3-minute Heikin Ashi pullback scalp with EMA 100 | NIFTY
+DH-04 | channels20 | Dhan | First 30 minutes range: break, pullback, confirmation | NIFTY
+DH-05 | channels20 | Dhan | 9:15-9:20 opening range breakout, RSI 55, rising ADX, Supertrend trail | NSE5
+DH-06 | channels20 | Dhan | 9:20 BYR: buy the 9:20 high of a 1-4% gainer, +0.65% | NSE5
+DH-07 | channels20 | Dhan | Supertrend + Fisher Transform near zero + rising ADX (option buying, index proxy) | NIFTY
+DH-08 | channels20 | Dhan | 1-minute box breakout with OCO stop orders | NIFTY
+DH-09 | shortlist | Dhan ⚡ | BB Trend (100, 250) side + fresh MACD (48, 104, 36) cross, part at a fixed target, EMA 5/15 trail | NIFTY,BANKNIFTY
+DH-10 | shortlist | Dhan ⚡ | 9:15-9:30 opening range edges + Hull MA colour flips, one minute | NIFTY,BANKNIFTY
+DH-11 | shortlist | Dhan ⚡ | 15-minute Bollinger Band exhaustion + RSI 70/30, first opposite candle, 1% target | NSE15
+DH-12 | shortlist | Dhan ⚡ | 3 PM momentum: a 2-minute MACD histogram flip from 14:45 with ADX above 25 and rising, the flip candle's extreme broken, an in-the-money option, 15 premium points (real premiums) | NIFTY_OPT
+DHN-01 | gold_v2 | Commodities by Dhan | Gold mean reversion (1 hour): VWAP anchored at a major swing, beyond the 2nd deviation band a close back across the Kaufman adaptive average; stop on it and trailed, out at the VWAP (swing) | XAUUSD
+DKN-01 | index_v2 | Dhan Kannada | 10 AM candle: the 10:00-10:15 candle's high or low broken buys the ATM call or put, stop beyond its other side, 1:1; a stopped first trade reverses at once with 1:1.5; two stops end the day | NIFTY_OPT
+DKN-02 | index_v2 | Dhan Kannada | 9 / 20 EMA on 2 minutes: after a cross, price back into the gap between the averages buys the slightly in-the-money option, ADX 25-50, stop 15 points, target 15 | NIFTY_OPT
+DOY-01 | gold_v2 | Doyle Exchange | 5-minute supply and demand: a break of structure, the 200 EMA beyond the zone the run started from, a wick into it that does not close inside, in on that candle's break; stop past the zone, target the run's high | XAUUSD
+DR-01 | channels20 | Devansh Rai | EMA 200 side + counter-trend-line breakout, 1:2 (15-minute) | BTCUSD,XAUUSD
+DR-02 | channels20 | Devansh Rai | Gold 1-minute EMA 200 reclaim with the 15-minute side, 1:2 | XAUUSD,BTCUSD
+DR-03 | channels20 | Devansh Rai | 5 EMA untouched candle, close beyond it, 1:2 (bitcoin 15-minute) | BTCUSD
+DR-04 | channels20 | Devansh Rai | Ether: 2% 15-minute momentum candle, then 1-minute trend-line breaks | ETHUSD
+DT-01 | channels20 | Data Trader | MACD cross in the EMA 100 trend, swing stop, 1.5R (1-hour) | BTCUSD,XAUUSD
+DT-02 | channels20 | Data Trader | MACD + Parabolic SAR + EMA 200, stop at the dot, 1:1 (30-minute) | BTCUSD,XAUUSD
+DT-03 | channels20 | Data Trader | Stochastic oversold, RSI 50, MACD cross, 1.5R (30-minute) | BTCUSD,XAUUSD
+DT-04 | channels20 | Data Trader | Bitcoin daily Ichimoku lead lines, long only | BTCUSD
+DT-05 | channels20 | Data Trader | 15-minute Chaikin Money Flow side + MACD cross, 1.5R | BTCUSD
+DT-06 | channels20 | Data Trader | First New York 4-hour range fakeout fade, 2R | BTCUSD,XAUUSD
+DT-07 | channels20 | Data Trader | SLC: 4-hour structure, fresh 5-minute zone, stochastic hook, 2R | BTCUSD,XAUUSD
+DT-08 | channels20 | Data Trader | Manipulation: swing sweep + inverse FVG, 2R | BTCUSD,XAUUSD
+DTR-01 | gold_v2 | Data Trader | 15-minute Bollinger squeeze: a flat middle line and narrow bands, then widening bands, the money flow index past 50 and a close outside the band; out on a close back through the middle line | XAUUSD
+DTR-02 | gold_v2 | Data Trader | Supertrend (10, 3) and the 200 EMA agreeing (15 minutes); out when the Supertrend turns | XAUUSD
+DX-01 | shortlist | Doyle Exchange | Limit at 70% of a structure-breaking impulse, stop at 100%, half at 38.2% with break-even, rest at 10% | XAUUSD,EURUSD,GBPUSD
+EC-01 | shortlist | Equity2Commodity | Supertrend signals only at pivot support or on a resistance break, Heikin Ashi candles | NIFTY,BANKNIFTY
+EC-02 | shortlist | Equity2Commodity | 9:15 candle on 2x closing volume: big candle side, second candle closes beyond it, 2R | NSE15
+EL2-01 | version2_batch1 | Elearnmarkets | Daily-close trend, continuation through the previous day's high (low) after two closes, half at 1R, rest at 2R (3-minute) | NIFTY,BANKNIFTY
+EL2-02 | version2_batch1 | Elearnmarkets | A one-sided first hour, a range of at least two hours, the range's breakout in the move's direction, 2R (3-minute) | NIFTY,BANKNIFTY
+EL2-06 | version2_batch1 | Elearnmarkets | At 9:20 sell the put (call) at the Supertrend strike on the trend's side, 50%/100% stop, out on the option's own Supertrend (expiry day and the day before) | NIFTY_OPT
+ET-01 | shortlist | Etienne Crete - Desire To TRADE | Quad rotation (stochastics 9-3, 14-3, 40-4, 60-10) + 9-3 divergence super signal, pattern-low stop, 2R | NAS100
+ET-02 | shortlist | Etienne Crete - Desire To TRADE | 20-20 flag: 60-10 above 80, 9-3 back to 20 over the 20 EMA (bear flag under the 200 EMA), 1R | NAS100
+FL-02 | shortlist | Forex Trading Lions | Williams Alligator: the 5-minute candle clear of all three lines and engulfing, with the 1-hour EMA 50, 1R | XAUUSD,BTCUSD,ETHUSD
+FP-01 | shortlist | FessorPro | Spot touches the daily pivot, R1 or S1: 60-point OCO bracket (ATM option proxy), 1:1, one a day | NIFTY,BANKNIFTY
+FS-01 | shortlist | ForexSignals TV | RSI (14) beyond 70/30, then a close back through the 9 EMA, swing stop, 1.5R | EURUSD,GBPUSD,BTCUSD
+FSE-01 | gold_v2 | Forex Strategy Explorer | 1-minute Parabolic SAR with Williams %R (140): %R leaves the -95 (-5) zone, the SAR flips, a candle of the trade's colour; stop at the SAR, 1:1.5 | XAUUSD
+FST-01 | gold_v2 | ForexSignals TV | 5-minute trend scalp: 1-hour EMA 8 / 21 side, 5-minute EMAs 8 / 13 / 21 fanned out, a pullback to the EMA 8; stop order 3 pips past the last five candles, stop 3 pips past the trigger bar, half at 1R, rest 2R | XAUUSD
+FXP-01 | gold_v2 | FX Playbook | London and New York ORB: the first 15-minute candle of each session, stop orders both ways (one cancels the other), stop on the far side, 1:2 | XAUUSD
+FXS-01 | gold_v2 | Forex Salary | Range breakout (1 hour): a range touched three times, a solid candle closing outside it, a limit back at the broken edge; stop at the range's middle, target the range's height beyond the edge | XAUUSD
+FY-01 | shortlist | Trading with FYERS  | VWAP flow shift: price on one side of the VWAP (14), Chaikin oscillator (3, 10) crossing zero, EMA 10 exit | NIFTY
+FY-02 | shortlist | Trading with FYERS  | 11:00-11:15 range breakout on one-minute Nifty, first close beyond, far-side stop, out at 15:24 | NIFTY
+FZ-01 | channels20 | Faiz SMC | Gold 8 PM / 9 PM New York Midas model (15-minute sweep, 1-minute shift) | XAUUSD
+FZ-02 | channels20 | Faiz SMC | Gold London first FVG inversion (15-minute) | XAUUSD
+GT-01 | shortlist | Art of Option Learning | 44FR: after NIFTY falls at least 80 points (half a percent at today's level) from the day's high, a Fibonacci to the low; buy through 0.44, stop 0.22, half out at 0.77, the rest at 1.0 (NIFTY, 5 minutes, calls only) | NIFTY
+GT2-01 | version2_batch1 | Ghanshyam Tech | A gap over 1%, 45 minutes inside the first 15-minute candle, a 5-minute close beyond it, target its size | NIFTY,BANKNIFTY
+GT2-02 | version2_batch1 | Ghanshyam Tech | After 4 falling sessions and a 0.5% gap down, the early 15-minute inside candle broken upward, 2R | NIFTY,BANKNIFTY
+HF-01 | gold21-40 | HANNAH FOREX | Sweep, break, retest in the 1-hour trend: a 5-minute sweep of the last swing, a close through the swing on the other side, a limit at half of that leg; target the last 1-hour swing or 2R (kill zones) | XAUUSD
+HMA-01 | index_v2 | Himanshu Arora | Bollinger (50, 2) touch with RSI above 60 (below 40), MACD and widening bands on 5 minutes, 9:20-13:00; half at 35 points, the rest at 75, out on the 5/15 EMA cross | NIFTY_OPT
+HWP-01 | gold_v2 | HOLD with Priyank | 4-hour candle range: a sweep of the previous 4-hour candle's low (high) closing back inside, a 15-minute break of the high made before the low; stop past the low, half at the previous candle's high, the rest at the 4-hour swing | XAUUSD
+IH2-01 | version2_batch1 | Intraday Hunter | Supertrend (13, 2) and (10, 4) turning together on the VWAP's side, the signal candle broken, 2R; a second trade only after a stop (5-minute) | NSE5
+IM-02 | shortlist | In The Money by Zerodha | Premium ORB: the call and the put closest to Rs 200 at 9:16, their 9:16-11:15 premium range, a close above it buys, 20% stop on the entry premium (real NIFTY premiums) | NIFTY_OPT
+IT-01 | channels11 | IITian Trader | BankNifty first 5-minute candle theory | BANKNIFTY
+IT-02 | channels11 | IITian Trader | The room strategy: EMA 45 trend, EMA 9/11 entry, a second lot one room away | BTCUSD
+JGM-01 | gold_v2 | Jooviers Gems | 1-minute Heikin Ashi scalp, 10:00-12:00 New York: EMA 100 side, two flat-sided candles against it, a big doji; in at its close, stop past its wick, 1:1 | XAUUSD
+JO-01 | shortlist | Josh Olszewicz | Ichimoku edge to edge: a close inside the cloud from one side targets the other edge | BTCUSD,ETHUSD,XAUUSD
+JR-01 | channels20 | Jesse Rogers (Casper Trading) | First Candle Rule: 9:30-9:45 range, FVG limit, candle-1 stop, 2R | BTCUSD,XAUUSD
+JR-02 | channels20 | Jesse Rogers (Casper Trading) | First Candle Value: value-area failure fade (bitcoin volume) | BTCUSD
+JR-03 | channels20 | Jesse Rogers (Casper Trading) | 9:30-9:35 range, 1-minute FVG break, market entry, 2R | BTCUSD,XAUUSD
+JR-04 | channels20 | Jesse Rogers (Casper Trading) | 9:30-9:35 range, retest close outside, stop at the midpoint, 2R | BTCUSD,XAUUSD
+JR-05 | channels20 | Jesse Rogers (Casper Trading) | 9:30-9:35 range, 1-minute FVG pullback + engulfing, 3R | BTCUSD,XAUUSD
+KA-01 | shortlist | Koroush AK | Break of the previous hour/day high or low after a staircase approach, two closes, swing stop, 1R | BTCUSD
+KG-01 | shortlist | Gomathi Shankar (CPR BY KGS) | Weekly + daily CPR side, R1 + previous-day-high break, midpoint stop, R1-R2 midpoint then R2 | NIFTY,BANKNIFTY
+KG-02 | shortlist | Gomathi Shankar (CPR BY KGS) | Trend reversal CPR: open on the wrong side of a descending (ascending) CPR, fade to it or break it | NIFTY,BANKNIFTY
+KR-01 | shortlist | Korbs | Open in range and in value: fade a hold at the previous value-area edge back to the naked POC | NAS100
+KS-01 | shortlist | Kunal Saraogi | SMA 30/40/50/60 tangled, close above the 20-day high, 20-day-low stop, 2R, 30 days (daily, long) | NSED
+KS-02 | shortlist | Kunal Saraogi | EMA 10 / EMA 13 cross on 15 minutes, stop and reverse | NIFTY,BANKNIFTY
+KT-01 | shortlist | Kotak Stockshaala | 200 EMA band (high/close/low) dip, close back outside + fresh MACD cross, break of the candle, 2R | NIFTY,BANKNIFTY
+KT-02 | shortlist | Kotak Stockshaala | VWAP pullback on the lowest volume after a run away from it, break of that candle, half at 1R, swing trail | NSE5
+LT-01 | shortlist | LumiTraders | Two-minute close beyond 70.5% of the regular-hours gap, played for the full fill, stop at the gap's 50% | NAS100
+LWM-01 | index_v2 | Learn With Mishan | Magic pivot: daily Fibonacci pivots on NIFTY's 5-minute chart; a bullish engulfing at a support buys the ATM call, a bearish engulfing at a resistance the ATM put; stop at the candle's other end, target two levels away and at least 1:2 | NIFTY_OPT
+MA-01 | shortlist | The Moving Average | One-minute impulse that breaks structure, limit at the 0.618, stop past the origin, target the impulse end | EURUSD,GBPUSD
+MA-02 | gold21-40 | The Moving Average | Daily Heikin Ashi direction; a 1-hour Heikin Ashi candle with no wick against it and a bigger body, beyond the previous day's extreme; held until an opposite-colour candle (swing) | XAUUSD
+MA-03 | gold21-40 | The Moving Average | 5-minute scalp: smoothed MAs 21/50/200 fanned out, RSI on the trend's side, a three-line strike; stop twice the engulfing candle, out on an RSI divergence or after six candles | XAUUSD
+MA-04 | gold21-40 | The Moving Average | RSI (14) leaves 70 / 30 and closes back inside on 15 minutes: trade toward the middle, stop beyond the swing it made, 2R | XAUUSD
+MB-01 | shortlist | SMB Capital | MACD (3, 9, 5) consolidation at zero, expansion, re-cross on the trend side, dip stop, opposite-cross exit | NAS100
+MC-01 | shortlist | marketcalls | Supertrend (7, 3) stop and reverse on 5 minutes | NIFTY,BANKNIFTY
+MC-02 | shortlist | marketcalls | Zero-lag EMA (20) vs EMA (20) cross on 15 minutes, stop and reverse, 1 ATR stop | NIFTY,BANKNIFTY
+MC2-01 | version2_batch1 | Marketcalls | Donchian (20) breakout from 9:30, at most 3 signals a day, 50-point stop, 100-point target (5-minute) | NIFTY,BANKNIFTY
+MC2-02 | version2_batch1 | Marketcalls | Hull (36) of RSI (14): long while it rises, reverse to short when it falls (60-minute, always in) | NIFTY,BANKNIFTY
+MH-01 | channels20 | Mulham Trading | Gold 8 PM New York hourly candle: reversal or continuation | XAUUSD
+MH-02 | channels20 | Mulham Trading | 15-minute fake-out with a 1-minute flip entry | XAUUSD,BTCUSD
+MH-03 | channels20 | Mulham Trading | Asian liquidity sweep into a PD array, 1-minute FVG entry | XAUUSD,BTCUSD
+MKR-01 | index_v2 | MarketubeRR | Previous two days' highs and lows: a 5-minute candle closing across one, its high (low) broken by 5 points enters, stop at its other end, half at 50 points, the rest at cost | NIFTY_OPT
+MKV-01 | index_v2 | Malkansview (Vishal Malkan) | RSI 60 alert candle on the option's own 15-minute chart: the candle on which RSI (14) breaks above 60, buy above it, stop below it, trail below each candle's low; morning and afternoon zones (ATM call and put) | NIFTY_OPT
+MN-05 | shortlist | Aaron Dishner aka Moonin Papa | Ichimoku cloud breakout with the lagging span above the cloud (4 hours, long), 3% target, out back inside | BTCUSD,ETHUSD
+MS-01 | shortlist | The Art of Trading | Close above the 200-day SMA and below the 10-day SMA, out above the 10-day SMA or at -10% (long) | NSED
+MS-03 | shortlist | The Art of Trading | Previous day's high / low breakout: OCO stop orders 3 pips beyond, 5-pip stop, 10-pip target | EURUSD,GBPUSD
+MV-02 | shortlist | Malkansview | Regular RSI divergence 3-10 bars apart, confirmation candle, target the middle swing, RR at least 1:3 | NSED
+NJ-01 | channels11 | Neeraj Joshi | 9:20 VWAP + EMA 7 first-candle breakout | NSE5
+NJ-02 | channels11 | Neeraj Joshi | Pivot points with a narrow CPR, trade the open's side | NSE5,NIFTY
+NJ-03 | channels11 | Neeraj Joshi | EMA 9 + ADX above 25 and rising | NIFTY
+NJ-04 | channels11 | Neeraj Joshi | EMA 10 failed-pullback breakout (Anant Ladha) | NIFTY
+NJ-05 | channels11 | Neeraj Joshi | EMA 50/100 + Stochastic scalp, 1 minute | BANKNIFTY
+NJ-06 | channels11 | Neeraj Joshi | Bollinger squeeze breakout | NSE15
+NJ-07 | channels11 | Neeraj Joshi | Bollinger band turn + MACD cross + volume | NSE5
+NJ-08 | channels11 | Neeraj Joshi | RSI 50 + EMA 14 cross | NIFTY
+NJ-09 | channels11 | Neeraj Joshi | MACD signal-line cross | NIFTY
+NJ-10 | channels11 | Neeraj Joshi | Heikin Ashi doji turn | NIFTY
+NJ-11 | channels11 | Neeraj Joshi | Renko 1-back / 2-back continuation | NIFTY
+NJ-12 | channels11 | Neeraj Joshi | PVT cross of its EMA 20 | NSE5
+NJ-13 | channels11 | Neeraj Joshi | Hammer after a fall, with volume | NSE15
+NJ-14 | channels11 | Neeraj Joshi | Supertrend 21/1 flip with RSI and its average | NSE5
+NJ-15 | channels11 | Neeraj Joshi | Three-touch level breakout with volume | NSE5
+NJ-16 | channels11 | Neeraj Joshi | Double bottom / double top neckline break | BANKNIFTY
+NJ-17 | channels11 | Neeraj Joshi | Day Sniper: gap, limit at the first 15-minute close | NSE15
+NJ-18 | channels11 | Neeraj Joshi | Gap of 0.3% + first 15-minute range breakout | NSE15
+NJ-19 | channels11 | Neeraj Joshi | EMA 50/200 golden cross with volume, daily | NSED
+NJ-20 | channels11 | Neeraj Joshi | 200-DMA cross candidates from the top 100 by turnover | NSE5
+NJ-21 | channels11 | Neeraj Joshi | EMA 5/20 cross scalp, 10-minute time stop | NIFTY
+NJ-22 | channels11 | Neeraj Joshi | MACD + Stochastic 50 + Parabolic SAR | BANKNIFTY
+NJ-23 | channels11 | Neeraj Joshi | Harami with a confirmation candle | NIFTY
+NJ-24 | channels11 | Neeraj Joshi | Ascending triangle breakout, daily | NSED
+NJ-25 | channels11 | Neeraj Joshi | BTST momentum basket | NSED
+NJ-26 | channels11 | Neeraj Joshi | EMA 50 cross on Heikin Ashi with volume and RSI | NSED
+NJ-27 | channels11 | Neeraj Joshi | 20-candle channel breakout with EMA 200 and ATR stops, 4 hours | BTCUSD
+NJ-28 | channels11 | Neeraj Joshi | Fibonacci OTE: a 0.618 tap with an FVG | BTCUSD
+NJ-29 | channels11 | Neeraj Joshi | Order block retest with a 5-minute CISD | BTCUSD
+NJ-30 | channels11 | Neeraj Joshi | Fair value gap 50% limit entry | BTCUSD
+NJ-31 | channels11 | Neeraj Joshi | 4-hour swing sweep + 5-minute engulfing | BTCUSD
+NJ-32 | channels11 | Neeraj Joshi | Candle range theory 2.0 | BTCUSD
+NJ-33 | channels11 | Neeraj Joshi | BTC/ETH SMT divergence | BTCUSD
+NJ-34 | channels11 | Neeraj Joshi | Hidden breakeven liquidity re-entry | BTCUSD
+NJ-35 | channels11 | Neeraj Joshi | Manipulation model at the New York open | BTCUSD
+NJ-36 | channels11 | Neeraj Joshi | The two-hour New York range sweep | BTCUSD
+NJ-37 | channels11 | Neeraj Joshi | The New York open fair value gap | BTCUSD
+NJ-38 | channels11 | Neeraj Joshi | Golden-hour 15-minute range breakout | BTCUSD
+NJ-39 | channels11 | Neeraj Joshi | Long-wick rejection at a 1-hour support or resistance | BTCUSD
+NJ-40 | channels11 | Neeraj Joshi | Ichimoku triple confirmation, 1 hour | BTCUSD
+NJ-41 | channels11 | Neeraj Joshi | Richard Dennis zone breakout, 4 hours | BTCUSD
+NJ-42 | channels11 | Neeraj Joshi | EMA 200 + double-tested level + MACD cross | BTCUSD
+NJ-43 | channels11 | Neeraj Joshi | Williams Alligator pullback to the teeth | BTCUSD
+NJ-44 | channels11 | Neeraj Joshi | 4-hour fractal sweep, entered on the close back inside | BTCUSD
+NJ-45 | channels11 | Neeraj Joshi | Two-candle turn level breakout | BTCUSD
+NJ-46 | channels11 | Neeraj Joshi | EMA 10/20 cross with a Marubozu candle (Anant Ladha) | NSED
+NJ-47 | channels11 | Neeraj Joshi | Smoothed Heikin Ashi retest, 1:3 | BTCUSD
+NK-01 | shortlist | TraderNick | Close outside the Bollinger Band (20, 2), stop at the middle line, 2R (1-hour) | EURUSD,GBPUSD
+NK-02 | shortlist | TraderNick | Daily gold: SMA 20 over SMA 50 and RSI (7) at 30 or below (mirror), 10-day-low stop trailed to new swing lows | XAUUSD
+NM2-01 | version2_batch1 | Nitin Murarka | PCR above 1.5 (below 0.70): the ATM call (put) bought at its own VWAP after a pullback, 25% stop, half at 1:1, rest at 1:3 (real premiums) | NIFTY_OPT
+OF-01 | shortlist | Optimus Futures | Williams %R (10) bullish divergence with RSI below 30 on daily candles | NSED
+OP2-01 | version2_batch1 | Optionables | ATM straddle sold at 13:00, a 30% stop on each leg, out at 14:55 | NIFTY_OPT
+OP2-02 | version2_batch1 | Optionables | Strangle 100 points either side sold at 12:30, a 30% stop on each leg, out at 14:55 | NIFTY_OPT
+PAV-01 | gold_v2 | Price Action Volume Trader | Volume profile rule: in a bullish (bearish) 1-hour structure a limit at the bottom (top) edge of yesterday's value area, stop past the low volume area, half at its point of control, the rest at the far edge | XAUUSD
+PC-01 | shortlist | Pivot Call | Trending day, pin bar at a sloping 20 MA, candle stop, quick exit | NIFTY,BANKNIFTY
+PC-02 | shortlist | Pivot Call | Rejection candle at the previous day's high or low, next-candle exit | NIFTY,BANKNIFTY
+PC-03 | shortlist | Pivot Call | Wide CPR: reversal candle at the central pivot after a fall into it, next-candle exit | NIFTY,BANKNIFTY
+PC2-01 | version2_batch1 | Pivot Call | Wide first-hour initial balance on a sideways day: fade its high (low) on a rejection candle, 2R | NIFTY,BANKNIFTY
+PC2-02 | version2_batch1 | Pivot Call | Counter bull trap (1-minute, short only): a falling 20 MA, a green candle above it, a strong red candle closing below that candle's close, 2R | NIFTY,BANKNIFTY
+PC2-03 | version2_batch1 | Pivot Call | Pivot to pivot: a 5-minute close through a floor-pivot level (the whole CPR), the next level as target | NIFTY,BANKNIFTY
+PF-01 | gold21-40 | PropFirmTrader | Claudia's 30-minute engulfing zone: a 5-minute pull back into the candle's body, then two highs (lows) broken; stop beyond the pull back, target the previous high (low) or 2R | XAUUSD
+PHN-01 | index_v2 | Trading Edge by PhonePe Invest | 9:30 make-or-break: a 5-minute close 5 points beyond the 9:15-9:30 range, a retest of the level, entry 15 points beyond it, stop 5 points inside, 1:2 target, two attempts a day | NIFTY_OPT
+PL-01 | shortlist | Part Time Larry | First five minutes' colour at 09:35 New York, stop at the range's far end, 10R, out at 15:58 | NAS100
+PL-03 | shortlist | Part Time Larry | Supertrend (ATR 7, factor 3) daily bot, long only: buy the flip up, sell the flip down | BTCUSD,ETHUSD
+PL-06 | shortlist | Part Time Larry | Backtrader dip test: buy after two lower daily closes in a row, sell five days later, three-ATR guard stop | BTCUSD,ETHUSD,XAUUSD
+PR-01 | channels11 | Pushkar Raj Thakur | Brahmastra: Supertrend (20, 2) + MACD + VWAP | NSE5
+PR-02 | channels11 | Pushkar Raj Thakur | 9:20 opening range: wait for the retest, 1:3 | BANKNIFTY
+PR-03 | channels11 | Pushkar Raj Thakur | 9:20 gap against the trend, opposite first candle | BANKNIFTY
+PR-04 | channels11 | Pushkar Raj Thakur | The third 5-minute candle, exit at 15:00 | NIFTY
+PR-05 | channels11 | Pushkar Raj Thakur | Ghanshyam Tech's window strategy | BANKNIFTY
+PR-06 | channels11 | Pushkar Raj Thakur | Ghanshyam Yadav's 2:20 candle | BANKNIFTY
+PR-07 | channels11 | Pushkar Raj Thakur | Ghanshyam Yadav's Fibonacci 0.71 buy | BANKNIFTY
+PR-08 | channels11 | Pushkar Raj Thakur | Pivot points: sell the rally to the pivot | NSE5
+PR-09 | channels11 | Pushkar Raj Thakur | Golden crossover: EMA 10 / 30 on 3 minutes | NIFTY
+PR-10 | channels11 | Pushkar Raj Thakur | RSI divergence with a close-line trigger | NIFTY
+PR-11 | channels11 | Pushkar Raj Thakur | 52-week-high stocks bought on a pullback to the Alligator's teeth | NSED
+PR-12 | channels11 | Pushkar Raj Thakur | Gold: 4-hour Supertrend ladder with counter-scalps | XAUUSD
+PR-13 | channels11 | Pushkar Raj Thakur | Bitcoin: the same ladder with a 10% take-profit | BTCUSD
+PRB-01 | index_v2 | Nifty Trading by Prabhat Sir | 3-minute opening scalp: the smaller body of the first two 3-minute candles, a candle breaking it buys the call or put, stop on a body closed beyond the other side, out by 9:30, once a day | NIFTY_OPT
+PS2-01 | version2_batch1 | Power of Stocks | RSI 70/40: an M top after RSI above 70 (W bottom below 40), its turning candle broken, 20-50 point stop, out at RSI 40 (70) | NIFTY,BANKNIFTY
+PS2-02 | version2_batch1 | Power of Stocks | Daily and last-5-days hourly support / resistance, a 5-minute W (M) there, its middle broken, 2R | NIFTY,BANKNIFTY
+PT-01 | channels20 | Pro Trading School | Gold stop hunt at a tested level with the 1-hour trend, 2R | XAUUSD
+PT-02 | channels20 | Pro Trading School | Gold RSI divergence + engulfing with the 1-hour trend, 2R | XAUUSD
+PT-03 | channels20 | Pro Trading School | Sweep and flip: Asian range swept at the London open (15-minute) | XAUUSD,BTCUSD
+PT-04 | channels20 | Pro Trading School | 4-hour inside-bar breakout in the trend, 2R | BTCUSD,XAUUSD
+PV-02 | channels20 | HOLD with Priyank | EMA 21 continuation: buy the down-close candle's high | NIFTY,NSE5
+PV-03 | channels20 | HOLD with Priyank | RSI divergence, enter on the close through the middle swing | NIFTY
+PV-04 | channels20 | HOLD with Priyank | No-bias SMC scalp: daily levels, two 1-hour candles, 15-minute sweep and break | BTCUSD
+PW-01 | shortlist | POWER OF STOCKS | Previous close's last swing (or last-three-candle range) break, no gap entries, 1:1 (index proxy) | NIFTY,BANKNIFTY
+QC-01 | shortlist | QuantConnect | 30-minute opening range breakout, far-side stop, out at 13:30 New York (Nasdaq proxy for Tesla) | NAS100
+QC-03 | shortlist | QuantConnect | Gap down beyond -3 standard deviations of the last hour's closes: buy the open, out at 10:00 | NSE5
+QI-01 | shortlist | QuantInsti Quantitative Learning | Daily close crossing above the upper Bollinger Band (20, 2), out on a close below the middle band | NSED
+QI-02 | shortlist | QuantInsti Quantitative Learning | Overnight gap beyond 0.25 SD of 40 sessions: trade its side from 09:20 to the close (stock pool) | NSE5
+QI2-01 | version2_batch1 | QuantInsti | Plain 9:20 ATM straddle sold, no stop (a 3x safety stop for sizing), out at 15:10 | NIFTY_OPT
+QM-01 | shortlist | QuantMan | Option basket: the ATM call locked at 9:16; on its 5-minute premium a close above the Parabolic SAR, the Supertrend (10, 2) and R1; out on a close below the Supertrend; one trade a day (real NIFTY premiums) | NIFTY_OPT
+QM-02 | shortlist | QuantMan | Multi-indicator basket: the ATM call locked at 9:16; on its 3-minute premium a close above the Supertrend (10, 2), the upper band (15, 2), the 9:16-9:30 high and R1 with RSI above 70 and CCI (8) above 100; out on a close below the Supertrend; two trades a day (real NIFTY premiums) | NIFTY_OPT
+QN-01 | shortlist | QuantNomad | SMA 25 / SMA 100 on 5 minutes, always in the market (stop and reverse) | AAPL
+RB-01 | shortlist | Robot Traders | Envelope mean reversion: a limit 7% from the 6-period Donchian midline, out at the midline, 40% stop, a 15% price-jump exit | BTCUSD,ETHUSD
+RBF-01 | gold_v2 | RBI Forex | New York gold: the 06:00-10:00 candle's high (low) taken after 10:00, the sweep leg's last 1-minute fair value gap closed through (inverse FVG); stop past the sweep, 1:3, break-even at 1:1.5 | XAUUSD
+RK-01 | shortlist | Saketh Ramakrishna | Rs 50 wait and trade: at 9:20 the call and the put nearest Rs 50, each bought when it gains 10 points, 20-point stop trailed 1:1, 40-point target, out at 3:29; expiry day and the day before only, India VIX under 14 (real NIFTY premiums) | NIFTY_OPT
+RSN-01 | index_v2 | DeepakWadhwa.Official (Roshan) | RSI (14) against its 20 EMA on NIFTY's 15-minute and 5-minute charts: both above, the signal candle's high broken buys a Rs 60-100 call on a 100-point strike (both below: a put); out when the 5-minute RSI crosses back, 30% once the 15-minute turns, done by 11:30 | NIFTY_OPT
+RT-01 | shortlist | Rayner Teo | Above the 200-day MA, close below the lower Bollinger Band (20, 2.5), buy limit 3% lower, RSI(2) exit | NSED
+RT-02 | shortlist | Rayner Teo | 4-hour bitcoin: close above the Bollinger Band (200, 4) over the 300-bar average, out under the (200, 0.5) | BTCUSD
+RU-01 | channels20 | TRADING RUSH | MACD crossover beyond zero in the EMA 200 trend, swing stop, 1.5R (1-hour) | BTCUSD,XAUUSD
+RU-02 | channels20 | TRADING RUSH | Stochastic below 20, then a MACD cross, 1.5R (30-minute) | BTCUSD,XAUUSD
+RU-03 | channels20 | TRADING RUSH | Opposite RSI: RSI through 70/30 with ADX 25 in the EMA 200 trend, 1.5R | BTCUSD,XAUUSD
+RU-04 | channels20 | TRADING RUSH | Williams fractal breakout in the 200 MA trend, 1.5R | BTCUSD,XAUUSD
+RU-05 | shortlist | TRADING RUSH | RSI through 70 (30) with Supertrend agreeing, Supertrend stop, 1.5R | BTCUSD,XAUUSD
+RU-06 | shortlist | TRADING RUSH | Zero-lag MACD cross below/above zero in the 200 EMA trend, pullback stop, 1.5R | BTCUSD,XAUUSD
+RU-07 | shortlist | TRADING RUSH | RSI under 30, then the first candle closing well above the Bollinger middle band, stop below the lower band, 1.5R | BTCUSD,XAUUSD
+RU-10 | gold21-40 | TRADING RUSH | Donchian Channel (20) with the 200 EMA on 30 minutes: the upper band's new high after the lower band's new low (mirror), stop just beyond the other band, 1.5R | XAUUSD
+SA-01 | shortlist | Algo-trading with Saleh | ADX above 50 with the DI trend and Williams %R at an extreme, stop at the SMA 50, target the 30-bar extreme | BTCUSD,ETHUSD
+SA-02 | shortlist | Algo-trading with Saleh | KAMA trend on 15 minutes and 4 hours, ADX over 50, choppiness under 50, narrow bands, 2.5 ATR, 10-bar wait | BTCUSD,ETHUSD
+SA-03 | shortlist | Algo-trading with Saleh | Alligator trend on 30 minutes and 4 hours, ADX over 30, CMO beyond 20, Stochastic RSI pullback, 2 ATR | BTCUSD,ETHUSD
+SB-01 | channels11 | Stock Burner | 9/20 EMA: ride the trend from the first pullback | NSE5
+SB-02 | channels11 | Stock Burner | 9/20 EMA rejected pullback, 15 minutes | BTCUSD
+SB-03 | channels11 | Stock Burner | 9 EMA rejection scalp | NIFTY
+SB-04 | channels11 | Stock Burner | 200 EMA retest with a confirmation candle | BTCUSD
+SB-05 | channels11 | Stock Burner | The first 5-minute candle breakout, one trade a day | NIFTY
+SB-06 | channels11 | Stock Burner | Gold liquidity sweep at a tested level, pause-candle or rejection trigger | XAUUSD
+SB-07 | channels11 | Stock Burner | Pre-breakout: buy under a tested resistance while the lows rise | BTCUSD
+SB-08 | channels11 | Stock Burner | Bollinger Band breakout on 1-hour bitcoin, 2% stop, 5% target | BTCUSD
+SBH-01 | index_v2 | Siddharth Bhanushali | 22 SMA on the option's own chart: NIFTY's second out-of-the-money call and put, a rising 22 SMA with ADX (8) back above 20, a red then a green 5-minute candle held on the MA; buy above its high, stop below its low, 1:2 | NIFTY_OPT
+SBT-01 | gold_v2 | Stacey Burke Trading | New York open on gold: three pushes to a new high (low) of the day around 9:30, a break in structure inside; 50 pips with a stop of at most 20 pips, out when the 8:00-11:00 window ends | XAUUSD
+SC-02 | shortlist | SCryptoTrader | Cumulative delta divergence: a higher high (lower low) with a lower (higher) session CVD, close through, 2R | BTCUSD
+SC-03 | shortlist | SCryptoTrader | Absorption at the previous day's low (high): a sweep candle with delta against its colour, a close back, 2R | BTCUSD
+SC-04 | shortlist | SCryptoTrader | Exhaustion: a new 4-hour extreme on fading volume, a volume spike with delta against the candle, 2R | BTCUSD
+SCF-01 | gold_v2 | Scarface Trades | 9:30 candle: a 1-minute close beyond the first 5-minute candle's high (low), a retest candle that trades back to it and closes away in the trade's colour; stop past the breaking candle, 2R | XAUUSD
+SJ-01 | shortlist | Trading With Sidhant | Two daily closes one way set the side; the 9:15-9:45 range, its first retest after a break, an alert candle's break; stop beyond the retest candle; out when two opposite candles break the second's extreme (NIFTY, 5 minutes) | NIFTY
+SK-01 | shortlist | 2nd Skies Trading | Exhaustive four-candle leg past the previous impulse's level, limit back at the level with the 20 MA, 2R | XAUUSD
+SKM-01 | gold_v2 | Straight Kim | Double Bollinger breakout (1 minute): in the two hours after the Asian, European or US open a close beyond both Bollinger (20, 2) and (4, 4 on the open); stop at the candle's end, 1:2, break-even at 1:1 | XAUUSD
+SM2-01 | version2_batch1 | Stockmock | Wait & Trade straddle: each ATM leg sold after its premium falls 5 points from 9:20, 25% stop | NIFTY_OPT
+SM2-02 | version2_batch1 | Stockmock | Rs 100 call and put sold at 9:19 with 25% stops; a stop closes both and re-enters the next minute, twice a day | NIFTY_OPT
+SP-02 | shortlist | Stock Pro | Heikin Ashi flat-bottomed candle above the 20 SMA, RSI over 50, one-hour HA side, out on an SMA close | NIFTY,BANKNIFTY
+SPK-01 | gold_v2 | Soheil PKO | 1-minute box scalp: each 5-minute block's high and low; the next candle closing outside it, stop past the breaking candle, 1.5R | XAUUSD
+SS-01 | channels11 | Sagar Sinha | Bollinger Band + Heikin Ashi alert candle, daily (Kushal Varshney) | NIFTY_D
+SS-02 | channels11 | Sagar Sinha | EMA 5/13 cross at the previous day's high or low | BTCUSD
+SS-03 | channels11 | Sagar Sinha | Lowest-volume opposite candle (Kushal Varshney) | NSE5
+SS-04 | channels11 | Sagar Sinha | The same 5-minute candle every day (Power of Stocks) | BANKNIFTY
+SS-05 | channels11 | Sagar Sinha | BTST: Heikin Ashi close vs the real close at 15:15 (Kushal Varshney) | NIFTY
+SS-06 | channels11 | Sagar Sinha | EMA 30/50/100 stacked, enter at EMA 30 (Priyank) | BTCUSD
+STS-01 | index_v2 | Strategic Stocks | Supertrend on 3 minutes, calls only: a close above it buys the ATM call, out when it turns red | NIFTY_OPT
+SY-01 | channels11 | saya crypto | Higher-timeframe structure, 1-hour trend break entered on 15 minutes | BTCUSD
+TB-01 | channels20 | TradBuilder | 15-minute two-colour pair breakdown, short only, 1:3 | NIFTY
+TB-02 | channels20 | TradBuilder | Range of the 2nd and 3rd 5-minute candles, reverse once, hold to the close (index proxy) | NIFTY
+TB-04 | channels20 | TradBuilder | Nifty daily EMA 9/20 cross, long only | NIFTY_D
+TC-01 | shortlist | Tradeciety.com | 4-hour breakout, dirty retest back into the pattern, 15-minute break of the retest | EURUSD,GBPUSD,BTCUSD
+TC-02 | shortlist | Tradeciety.com | Trend day, Asian grind back into the daily pivot, London-open 5-minute breakout to S1/R1 | EURUSD,GBPUSD
+TC-04 | shortlist | Tradeciety.com | 5-minute EMA 100 trend, a close outside the opposite Bollinger Band (20, 1) back inside within 3 bars, 3R | XAUUSD,BTCUSD,ETHUSD
+TC-05 | shortlist | Tradeciety.com | Daily Bollinger (20, 2.5) spike and snap-back, next day's 15-minute engulfing candle with the EMA 50 trail | EURUSD,GBPUSD,BTCUSD,XAUUSD
+TC-08 | shortlist | Tradeciety.com | Daily fakeout: a new 20-day high (low), a close back past the prior day's low (high), next open, 2R | EURUSD,GBPUSD,BTCUSD,XAUUSD
+TC-10 | shortlist | Tradeciety.com | 15-minute pullback against the 4-hour EMA 50 with an RSI (14) divergence, a strong close through, 2R | EURUSD,GBPUSD,BTCUSD,ETHUSD,XAUUSD
+TC-11 | shortlist | Tradeciety.com | RSI (14) divergence at a lower low (higher high), a close beyond the high (low) between the swings, 2R | BTCUSD,ETHUSD,XAUUSD
+TC-13 | shortlist | Tradeciety.com | Central pivot rejection with the pivot trend: a pin at the daily pivot, a strong candle away, S1/S2 target | EURUSD,GBPUSD,BTCUSD,ETHUSD,XAUUSD
+TD-01 | channels20 | Trading Data | 9/20 EMA cross at a tested level with trend and discount, 1.5R | XAUUSD,BTCUSD
+TD-02 | channels20 | Trading Data | 9/15 EMA cross filtered by the SMI (7, 2, 2) | XAUUSD,BTCUSD
+TD-03 | channels20 | Trading Data | UT Bot pair + Schaff Trend Cycle, 2R (15-minute) | BTCUSD,XAUUSD
+TD-04 | channels20 | Trading Data | UT Bot + linear-regression candles trend ride (1-hour) | BTCUSD,XAUUSD
+TD-05 | channels20 | Trading Data | ADX/DI with a 200 EMA retest, 2R (15-minute) | XAUUSD,BTCUSD
+TD-11 | shortlist | Trader Dale | First pullback to the previous session's point of control after price moves away, 1:1 at 15% of ADR | EURUSD,GBPUSD,BTCUSD
+TD-12 | shortlist | Trader Dale | Week-anchored VWAP: the first pullback after 12 closes away from it, 1:1 at 15% of the daily range | EURUSD,GBPUSD,BTCUSD
+TDH-01 | index_v2 | TradeHull | 30-minute opening range with a 40% buffer: a candle closing beyond the range plus 40% of its width buys the ATM call (put below), stop at the range's other end, out by 15:15 | NIFTY_OPT
+TDN-01 | gold_v2 | Trader DNA | EMA 10 / 30 with Heikin Ashi (1 hour, 4-hour trend): after a pullback to an EMA the first Heikin Ashi candle of the trend's colour at a higher low; stop under the swing, out on the first opposite candle | XAUUSD
+TDN-02 | gold_v2 | Trader DNA | MADX Cobra (1 hour): beyond the SMA 200 high / low zone a close out of the EMA 10 zone with ADX (5) over 40; stop and exit on the EMA 10 zone's far side | XAUUSD
+TE-01 | shortlist | Tradetron | 9:20 gap fade: a gap over 100 points faded through the first 5-minute candle's range, 200-point target, 70 / 100-point stop by the candle's size, out on an opposite candle 50 points off its extreme (BANKNIFTY) | BANKNIFTY
+TED-01 | gold_v2 | Trading Edge (PhonePe) | EMA 8 / 9 crossing the 21 / 22 (15 minutes) with RSI beyond 60 (40) on the 200 EMA's side; stop at the Bollinger (21, 1) band, 1:6, out early on the 8 / 21 cross back | XAUUSD
+TF-01 | channels20 | Transparent Fx Academy | Fibonacci confluence continuation, -0.272 target (15-minute) | XAUUSD,BTCUSD
+TG-01 | channels11 | Tanisha Garg | Failed breakout: trade the trap | NIFTY
+TG-02 | channels11 | Tanisha Garg | RSI 21 roof (60) and floor (40) break | NIFTY
+TG-03 | channels11 | Tanisha Garg | Candle outside the Bollinger Band, back inside | NIFTY
+TG-04 | channels11 | Tanisha Garg | Engulfing of several candles, daily swing | NSED
+TG-05 | channels11 | Tanisha Garg | EMA 20 cross with a held pullback candle, 1:4 | BTCUSD
+TG-06 | channels11 | Tanisha Garg | Gann special numbers: the nearer level pulls the next session | NIFTY
+TGG-01 | gold_v2 | Tanisha Garg | 20 EMA scalp (5 minutes): a green candle up through the EMA, a red one after it that holds, a stop order at its high; out on a close under the EMA, 1:3 of the distance to the EMA | XAUUSD
+TH-01 | channels11 | Theta Gainers | Bitcoin 6 PM session: anchored VWAP + EMA 25, the N pattern | BTCUSD
+TH-02 | channels11 | Theta Gainers | Standard pivots R1 / S1 with a fast Supertrend (7, 3) | NIFTY
+TH-03 | channels11 | Theta Gainers | Renko + Ichimoku dual system, gold | XAUUSD
+TH-04 | channels11 | Theta Gainers | Renko + Ichimoku dual system, bitcoin | BTCUSD
+TH-05 | channels11 | Theta Gainers | EMA 50/200 trend, pullback to EMA 50 with RSI 40-55 | BTCUSD
+TH-06 | channels11 | Theta Gainers | Bitcoin 07:15-07:30 IST range breakout, stop at mid-range | BTCUSD
+TH-07 | channels11 | Theta Gainers | Three-way confirmation on 30 minutes | BTCUSD
+TH-08 | channels11 | Theta Gainers | EMA 288 trend, Supertrend signal, base break, swing trail | BTCUSD
+TH-09 | channels11 | Theta Gainers | Darvas box at 52-week highs | NSED
+TIQ-01 | gold_v2 | TradeIQ | Supertrend with CCI (5 minutes): a pullback that takes the CCI beyond -100 (+100) and back, a candle past the last opposite candle's body; stop beyond the Supertrend, 1.5R | XAUUSD
+TK-06 | shortlist | Tom Crown | Bollinger squeeze with an OBV divergence at the band, a close beyond the other band, middle-band stop, 2R | BTCUSD,ETHUSD
+TK-07 | shortlist | Tom Crown | Stochastic (14, 3, 3) divergence in the EMA 50/200 trend, %K back out of the zone, limit at the retest, 2R | BTCUSD,ETHUSD,XAUUSD
+TK-08 | shortlist | Tom Crown | Daily Stochastic RSI %K/%D cross with the daily EMA 50 side, two-ATR stop, out on the opposite cross | BTCUSD,XAUUSD
+TL-01 | channels20 | TradingLab | MACD cross beyond zero in the EMA 200 trend, stop past the EMA 200, 1.5R | BTCUSD,XAUUSD
+TL-02 | channels20 | TradingLab | Bollinger (30, 2) + RSI (13) mean reversion to the middle band | BTCUSD,XAUUSD
+TL-03 | channels20 | TradingLab | DEMA 200 + Supertrend (12, 3), exit on the opposite signal | BTCUSD
+TL-04 | channels20 | TradingLab | EMA 200 + RSI 50 + engulfing, stop two candles, 2R | BTCUSD,XAUUSD
+TL-06 | shortlist | TradingLab | Range breakout confirmed by a momentum candle, stop past the level, half at 1.5R, rest on the Chandelier flip | BTCUSD,ETHUSD,XAUUSD
+TLB-01 | gold_v2 | TradingLab | 1-minute scalp: 20 / 50 / 100 moving averages stacked, a pullback under the 20 and a Williams fractal arrow; stop under the 50 (or the 100), 1.5R | XAUUSD
+TM-01 | shortlist | TradeSmart | Daily open gap up after a downtrend: buy at 15:15, target the gap day's high plus the prior range | NIFTY,BANKNIFTY
+TMA-01 | gold_v2 | The Moving Average | 1-minute Fibonacci scalp: a break of structure, a limit at the 0.618 retracement, stop at the 1.0, target the previous swing | XAUUSD
+TN-02 | shortlist | Trading Nut | 15-minute opening range double break: reclaim on the VWAP side, target the far edge | NAS100
+TNK-01 | gold_v2 | TraderNick | 4-hour close through a trend line (the last two lower swing highs; mirror), in on the next bar, stop under the breakout bar, trailed along the 20 SMA with no target (swing) | XAUUSD
+TNU-01 | gold_v2 | Trading Nut (Daniel Holmes) | Gold 15-minute close through a clean level, a retest candle that leaves a wick, a stop order at its break; stop beyond the wick, out at 0.8R | XAUUSD
+TNU-02 | gold_v2 | Trading Nut (Joe Trades) | Gold 15-minute range: a close outside it trades the breakout, a sweep that closes back inside trades the rejection; target the next two-candle liquidity | XAUUSD
+TNU-03 | gold_v2 | Trading Nut (Aaron Luc) | 15-minute liquidity grab of the last swing, a 5-minute close through the level built since and a retest that holds; stop past the grab, out on a close back through, target the next liquidity | XAUUSD
+TNU-04 | gold_v2 | Trading Nut (Manuel) | London session sets the side; after 7:30 New York a 1-minute close out of the 7:00-7:30 accumulation, a limit back at its edge; 30-pip stop, half at 30 pips with break-even, the rest at 75 pips | XAUUSD
+TO-01 | gold21-40 | Trading Orbit | Daily 9-period MA side; a 1-hour Bollinger Band (20, 2) touch at the previous swing, a $15 stop beyond it, 1:5 (Delta XAUUSD) | XAUUSD
+TP-01 | channels20 | Trade with Pat | Gold range + impulsive FVG + discount + EMA 200 (5-minute) | XAUUSD
+TP-01H | channels20 | Trade with Pat | Gold range + impulsive FVG + discount + EMA 200 (1-hour) | XAUUSD
+TP-02 | channels20 | Trade with Pat | Gold sweep of a tested level + minor trend-line break, EMA 200 side | XAUUSD
+TP-03 | channels20 | Trade with Pat | Asian range, London push, New York reversal on the 9:30 displacement ORB | XAUUSD,BTCUSD
+TP-04 | channels20 | Trade with Pat | New York 15-minute ORB, limit at edge / midline / far side by impulse | XAUUSD,BTCUSD
+TP-05 | channels20 | Trade with Pat | 9:30 displacement ORB without the session filter | XAUUSD,BTCUSD
+TPR-01 | gold_v2 | Trade Pro | Ichimoku: a close beyond the cloud, the cloud ahead of that colour, conversion over base and the lagging span beyond the cloud; stop past the cloud, 2R | XAUUSD
+TQ-01 | shortlist | Trade Pro | Heikin Ashi RSI oscillator back to zero, then the first candle with the EMA 200 trend, swing stop, 2R | BTCUSD,ETHUSD
+TQ-02 | shortlist | Trade Pro | EMA 50 / 200 cross, the first touch of the EMA 50 and a candle back beyond it, 2 ATR stop, 1.5R | BTCUSD,ETHUSD,XAUUSD
+TQ-03 | shortlist | Trade Pro | Supertrend (7, 5) with a MACD (8, 21, 3) cross on the far side of zero, 2.5 ATR trailing stop, 4R | BTCUSD,ETHUSD
+TQ-05 | gold21-40 | Trade Pro | Triple Supertrend (12/3, 11/2, 10/1) with the Stochastic RSI and the 200 EMA on 1 hour: a cross out of 20 (80) with two Supertrends agreeing, stop at the second line, 1.5R | XAUUSD
+TR-01 | channels11 | The Trade Room (Mayank Raj) | EMA 9/15 scalp on three entry candles | BANKNIFTY
+TR-02 | traderoom | The Trade Room (Mayank Raj) | Daily EMA 9 side, a 5-minute supply or demand box, one of three entry candles, candle stop, 1:2, three trades a day | NIFTY,BANKNIFTY
+TR-03 | traderoom | The Trade Room (Mayank Raj) | Momentum candle through the EMA 9 and 15: a limit at its 50%, the stop beyond it, 1:2 (15 minutes) | BTCUSD,XAUUSD
+TR-04 | traderoom | The Trade Room (Mayank Raj) | TR-01's EMA 9/15 three-candle scalp on Delta gold and bitcoin (15 minutes) | BTCUSD,XAUUSD
+TS-01 | channels20 | The Trading School | First 1-hour candle wick zones: break or reject, 5-minute confirmation | NIFTY,BANKNIFTY
+TS-02 | channels20 | The Trading School | First 1-hour range sweep fade on 1-hour candles | NIFTY,BANKNIFTY
+TS-03 | channels20 | The Trading School | Two-day squeeze breakout on volume (stocks) | NSE15
+TS-04 | channels20 | The Trading School | Gold: previous-day wick zones, 15-minute sweep and close-through | XAUUSD
+TS-05 | channels20 | The Trading School | Bitcoin 1-minute Fibonacci 0.5-0.786 pullback, 1:1 | BTCUSD
+TSH-01 | gold_v2 | Tradesharpe | London open scalp: the Asian session's last half sets the side, the hour before London pulls back, a 30- and 15-minute candle close together that way; stop order at its far end, 1R | XAUUSD
+TSM-01 | gold_v2 | The Secret Mindset | MACD money map: daily MACD side, a 4-hour cross beyond 0.5 at least two candles old, a 1-hour histogram flip; swing stop, half at 2R and break-even, the rest out on the opposite cross (swing) | XAUUSD
+TST-01 | gold_v2 | Trading Strategy Testing | London breakout: the four hours before London's open make the range, the first 30-minute close outside it; stop 2 range-widths away, target 3 | XAUUSD
+TST-02 | gold_v2 | Trading Strategy Testing | Daily pivots with RSI 80 / 20 (15 minutes): a stop order at the next candle's low (high), stop at the nearest pivot beyond (the next one when very close), 1.2R | XAUUSD
+TT-01 | shortlist | The Trading Channel (The Trading Channel) | Three tests of a support above the 50 EMA, green close above the EMA, stop under the lowest test, 1.6R | EURUSD,GBPUSD
+TT-02 | shortlist | The Trading Channel (The Trading Channel) | Daily break of the highest high above the 50 EMA, a 4-hour candle combination at the broken level, 2R | BTCUSD,XAUUSD
+TTC-01 | gold_v2 | The Trading Channel | Five-wick test (1 hour): in a downtrend the fifth wick through the highest body since the last swing high is sold (mirror); stop one ATR beyond the wicks, about 1:1 | XAUUSD
+TU-01 | gold21-40 | TTrades | After 8:30 New York an hour sweeps the previous day's high (low) and closes back inside; a 5-minute fair value gap in the premium (discount); stop on the intermediate high, 2R | XAUUSD
+TU-02 | gold21-40 | TTrades | Fractal model: an hour sweeps the previous hour's high (low) and closes back inside; in the next two hours a 5-minute close through the run that made the extreme; stop there, 2R (London and New York morning) | XAUUSD
+TW-01 | shortlist | Trade With Trend - Raunak A | 15-minute opening range breakout on a volume expansion, VWAP side, session-low stop | NSE15
+TW-02 | shortlist | Trade With Trend - Raunak A | Strong gap out of a range with RSI holding 40 (bullish range), range-low stop, long only on daily bars | NSED
+TW2-01 | version2_batch1 | Trade With Trend | Heikin Ashi pullback on narrow candles, Stochastic (15, 3, 3) below 30, above the 100-day SMA (daily) | NSED
+TW2-02 | version2_batch1 | Trade With Trend | Gold: daily Heikin Ashi uptrend, a narrow 60-minute pullback with Stochastic below 30, out on a wide red candle | XAUUSD
+TW2-03 | version2_batch1 | Trade With Trend | Ichimoku Kumo breakout on rising volume with Tenkan, Kijun and Chikou agreeing; out on Chikou, then on Tenkan-Kijun (5-minute, long) | NSE5
+TWP-01 | gold_v2 | Trade with Pat | 1-minute ORB: the 9:30 New York 5-minute candle's range, a close out of it on the EMA 100 side with a 70% displacement, an engulfing candle back in its gap or demand; stop below the demand, 2R | XAUUSD
+TZ-01 | shortlist | Trader Insights | SMA 22 / 33 scalp: both rising (falling), a green (red) candle touching the band, a stop order beyond it, stop at its other end, 2R (NIFTY, 3 minutes) | NIFTY
+TZ-02 | shortlist | Trader Insights | Pivot point + 20 MA: above the pivot a green candle through the MA (or above the MA a candle through the pivot), stop under the candle or the MA, 2R (NIFTY, 15 minutes) | NIFTY
+UK-01 | shortlist | UKspreadbetting | First one-minute candle bracket at the cash open, out at the close of minute five | NAS100
+UK-02 | shortlist | UKspreadbetting | Biggest VWAP excursion in 3 days, first VWAP test outside the first/last hour, 1/3 stop, 3:1 | NAS100,BTCUSD
+UKS-01 | gold_v2 | UKspreadbetting | 5-minute scalp: 200 EMA side, the Stochastic (14, 3, 3) turning out of oversold (overbought); stop 12.5% of the daily ATR, 2R, out when the Stochastic reaches the other extreme | XAUUSD
+UMR-01 | gold_v2 | Umar Punjabi | London only: the Asian high (low) swept before London opens, a 5-minute break of structure the other way in London's first hour; stop past the last swing, 1:2 | XAUUSD
+UP-01 | channels20 | Upsurge Club | The 9:15 open-price cross, out by 9:30 (options, index proxy) | NIFTY,BANKNIFTY
+UP-02 | channels20 | Upsurge Club | Gap trap: first hour back across VWAP, fade the VWAP retest (stock options, stock proxy) | NSE5
+UP-03 | channels20 | Upsurge Club | 15-minute ADX curve: ADX rising through the DI lines | NSE15
+UP-04 | channels20 | Upsurge Club | Daily Heikin Ashi side, EMA 200 band, Squeeze turning light, Supertrend (5, 1) (options, index proxy) | NIFTY
+UP-05 | channels20 | Upsurge Club | 0.9% stretch from the 20 average, then EMA 20/50 cross back | NIFTY
+UP-06 | channels20 | Upsurge Club | Band-and-oscillator reversal scalp (stated approximation of a private indicator) | NIFTY
+US-01 | shortlist | Upsurge Club | CCI (200) above 100 with a Supertrend (10, 2) trailing stop, 150 points (long) | BANKNIFTY
+US-02 | shortlist | Upsurge Club | Pivot levels of each 15-minute candle: below its pivot sell at R1 (stop R2, target S1), mirror for buys | NIFTY,BANKNIFTY
+UX-01 | shortlist | Upstox | Upstox AlgoVerse build: a 3-minute close above the Supertrend, the upper Bollinger Band and the day's R1 with RSI above 72 and a green candle; out on a close back below the Supertrend (long only) | NIFTY
+VAS-01 | gold_v2 | VasilyTrader | Daily key level tested, a 30-minute range on it breaks; a limit on the retest of the broken edge, stop beyond the range, target the closest 4-hour structure, 1.2R or more | XAUUSD
+VAS-02 | gold_v2 | VasilyTrader | 1-hour break of structure in a bullish trend: a close above the last higher high, stop below the last higher low, 1R (long only) | XAUUSD
+VAS-03 | gold_v2 | VasilyTrader | 4-hour liquidity grab: a sweep of a key low (high) that closes back, a change of character, a limit on its retest; stop past the sweep, target the closest 4-hour structure (swing) | XAUUSD
+VB-01 | shortlist | Vivek Bajaj : Trader + Investor  | High-activity stock, first 15-minute high/low break on 5 minutes before 2 PM, entry-candle stop | NSE5
+VB-02 | shortlist | Vivek Bajaj : Trader + Investor  | Session VWAP and 15-minute Supertrend agreeing | NSE15
+VJI-01 | index_v2 | VJINVESTMENT | 5 and 20 EMA cross on 3 minutes: the cross with a candle closing beyond the 20 EMA buys the ATM call (put below), stop at that candle's low (high), target 1:1, the first 5 minutes skipped | NIFTY_OPT
+VS-02 | shortlist | VasilyTrader | 4-hour gold: SMA 9 over EMA 20 confirmed by the next close, 2 ATR stop trailed at EMA 20 - 1 ATR (long only) | XAUUSD
+VS-03 | shortlist | VasilyTrader | Gold weekend gap of 0.15% or more: a 1-hour close beyond the 6-bar box toward it, target last week's close | XAUUSD
+VT-01 | channels20 | Vijay Thakkar (MastersInOne) | 33 EMA band on 9 minutes + RSI 55/45 + VWAP (option buying, index proxy) | NIFTY,BANKNIFTY
+VT-02 | channels20 | Vijay Thakkar (MastersInOne) | Weekly Supertrend (10, 3) king-candle breakout (stocks) | NSED
+VT-03 | channels20 | Vijay Thakkar (MastersInOne) | Rule-based swing: above EMA 20/50/200, 50-day breakout, 9 EMA exit | NSED
+VV-01 | shortlist | Vibhor Varshney | Heikin Ashi doji, then an open = high (low) candle, break of its low (high), 0.25% stop, HA trail | NIFTY,BANKNIFTY
+VV-02 | shortlist | Vibhor Varshney | 09:15 five-minute candle on the VWAP side, VWAP crosses with a follow-up candle, Supertrend agreeing, 1:1 | NIFTY,BANKNIFTY
+WT-02 | shortlist | WunderTrading | A close beyond the Keltner Channel with the DMI line of that side above 25, stop at the other band, 2R | BTCUSD
+VWAP-A | top20/booming_bulls | _BBC | Original A: VWAP retest | (catalog)
+VWAP-B | top20/booming_bulls | _BBC | Original B: sweep to VWAP | (catalog)
+VWAP-U1 | top20/booming_bulls | "Upgrade of the VWAP video" | U1: in-play retest | (catalog)
+VWAP-U2 | top20/booming_bulls | "Upgrade of the VWAP video" | U2: trend ride | (catalog)
+VWAP-U3 | top20/booming_bulls | "Upgrade of the VWAP video" | U3: capitulation reversal | (catalog)
+VWAP-U4 | top20/booming_bulls | "Upgrade of the VWAP video" | U4: first-hour trend | (catalog)
+BB-01 | top20/booming_bulls | _BBC | Previous-day high/low: breakout, trap, gap fill, retest | (catalog)
+BB-02 | top20/booming_bulls | _BBC | 15-minute opening-range breakout, 5-minute close | (catalog)
+BB-03 | top20/booming_bulls | _BBC | Nifty + Bank Nifty synchronised level break | (catalog)
+BB-04 | top20/booming_bulls | _BBC | Zone trap with RSI divergence (15m) | (catalog)
+BB-05 | top20/booming_bulls | _BBC | SMC structure break into an order block | (catalog)
+BB-06 | top20/booming_bulls | _BBC | Gap day + first candle through the 15m 200 MA | (catalog)
+BB-07 | top20/booming_bulls | _BBC | Liquidity sweep of previous-day high/low | (catalog)
+BB-08 | top20/booming_bulls | _BBC | Previous-day high/low trap after 10:00 IST | (catalog)
+BB-09 | top20/booming_bulls | _BBC | Value-area (volume profile) trap | (catalog)
+BB-10 | top20/booming_bulls | _BBC | Gold 11:30-12:30 IST range sweep | (catalog)
+BB-11 | top20/booming_bulls | _BBC | Forex 10:00 IST range trap | (catalog)
+BB-12 | top20/booming_bulls | _BBC | 400 EMA trap (15m) | (catalog)
+BB-13 | top20/booming_bulls | _BBC | 'Prop-firm' inside-body breakout | (catalog)
+BB-14 | top20/booming_bulls | _BBC | Inside candle with the poke filter | (catalog)
+BB-15 | top20/booming_bulls | _BBC | Apple opening-range trap | (catalog)
+BB-16 | top20/booming_bulls | _BBC | Retracement-zone (Fibonacci 50-61.8%) sweep | (catalog)
+BB-17 | top20/booming_bulls | _BBC | Order-block 50% trap | (catalog)
+BB-18 | top20/booming_bulls | _BBC | 15m 200 EMA breakout-retest | (catalog)
+YT-01 | top20/booming_bulls | "Power of Stocks; Pushkar Raj Thakur" | 5 EMA alert candle | (catalog)
+YT-02 | top20/booming_bulls | "The Trading Channel" | Market-structure pullback, ATR stop | (catalog)
+YT-03 | top20/booming_bulls | "The Trading Channel" | 50 MA double bottom / top | (catalog)
+YT-04 | top20/booming_bulls | "The Inner Circle Trader" | ICT Silver Bullet | (catalog)
+YT-05 | top20/booming_bulls | "The Inner Circle Trader" | ICT Judas Swing | (catalog)
+YT-06 | top20/booming_bulls | "The Inner Circle Trader" | ICT OTE 62% retracement | (catalog)
+YT-07 | top20/booming_bulls | "Rayner Teo" | Connors RSI(10) pullback | (catalog)
+YT-08 | top20/booming_bulls | "Power of Stocks" | Inside candle (15m) | (catalog)
+YT-09 | top20/booming_bulls | "Power of Stocks" | Traffic light candle pair | (catalog)
+YT-10 | top20/booming_bulls | "Ghanshyam Tech" | Gap + shooting star / hammer first candle | (catalog)
+YT-11 | top20/booming_bulls | "Wysetrade" | Momentum loss into a swing level | (catalog)
+YT-12a | top20/booming_bulls | "Siddharth Bhanushali" | 44 SMA bullish candle (daily) | (catalog)
+YT-12b | top20/booming_bulls | "Siddharth Bhanushali" | 44 SMA + big green opening candle (15m) | (catalog)
+YT-13 | top20/booming_bulls | "Siddharth Bhanushali" | Daily bear / bull trap | (catalog)
+YT-14 | top20/booming_bulls | "The Moving Average" | MA fan + engulfing / three-line strike, RSI 50 | (catalog)
+YT-15 | top20/booming_bulls | "The Moving Average" | MA alignment + Williams fractal, 10 pips | (catalog)
+YT-16 | top20/booming_bulls | "Adam Khoo" | MA pullback + engulfing / pin bar, 1:2 | (catalog)
+YT-17 | top20/booming_bulls | "Wealth Secret" | Breakout, pullback, continuation | (catalog)
+YT-18 | top20/booming_bulls | "The Secret Mindset" | Heikin-Ashi colour change + RSI 50 | (catalog)
+YT-19 | top20/booming_bulls | "Elearnmarkets / Vishal Mehta" | Supertrend(10,3) at 09:20 (futures proxy) | (catalog)
+YT-20 | top20/booming_bulls | "The Secret Mindset" | 3-EMA 1-minute scalp | (catalog)
+YT-21 | top20/booming_bulls | "The Secret Mindset" | Bollinger 2.5 SD range fade | (catalog)
+YT-22 | top20/booming_bulls | "Nitin Bhatia" | Heikin-Ashi pair + Stochastic RSI 20/80 | (catalog)
+YT-23 | top20/booming_bulls | "Nitin Bhatia" | Vortex crossover outside congestion | (catalog)
+YT-24 | top20/booming_bulls | "Nitin Bhatia" | 5-8-13 EMA ribbon | (catalog)
+YT-25 | top20/booming_bulls | "Super Trader Lakshya" | RSI 70/30 reversal | (catalog)
+YT-26 | top20/booming_bulls | "Bear Bull Traders" | 5-minute ORB on gappers with VWAP (proxy) | (catalog)
+YT-27 | top20/booming_bulls | "Bear Bull Traders" | Camarilla R3/S3 fade, R4/S4 breakout | (catalog)
+J01-01 | youtube_v2_stocks_2026_12 (list J) | Upsurge Club | Daily and 30-minute RSI (14) above 50 with MACD (12, 26, 9) crossed above zero, open = low within 0.75% (open = high within 1% for shorts), on NIFTY's side at 09:30; stop-buy over the 30-minute high, stop 0.3% under the day's low, half at 1R, the rest's stop locked at +1R after 2R, the rest to 15:10 (shorts mirrored) | NSE15
+J01-03 | youtube_v2_stocks_2026_12 (list J) | Upsurge Club | 15-minute opening range: the first 15-minute close beyond the 09:15-09:30 high or low on volume above the session's earlier 15-minute candles' mean, next open, stop a quarter beyond the range's far end, half at 1R then cost, rest 2R | NSE15
+J01-04 | youtube_v2_stocks_2026_12 (list J) | Upsurge Club | 5-minute opening range: the first 5-minute close beyond the 09:15-09:20 high or low on volume above the session's earlier 5-minute candles' mean, next open, stop a quarter beyond the range's far end, half at 1R then cost, rest 2R | NSE5
+J01-05 | youtube_v2_stocks_2026_12 (list J) | Upsurge Club | 30-minute opening range: the first 30-minute close beyond the 09:15-09:45 high or low on volume above the session's earlier 30-minute candles' mean, next open, stop a quarter beyond the range's far end, half at 1R then cost, rest 2R | NSE15
+J01-06 | youtube_v2_stocks_2026_12 (list J) | Upsurge Club | Previous day's high or low closed through on 5 minutes (stocks from Rs 900, gap within 2%, no entry cut-off before the 15:10 flat time), next open, stop at the breakout candle's far end, half at 1R then cost, rest 3R; one re-entry after a stop | NSE5
+J02-01 | youtube_v2_stocks_2026_12 (list J) | Trading with Groww | 09:15 candle volume above each of its last 3 sessions' first candles, the 10 such stocks with the largest excess over the largest of the three, the 09:15 candle's high (low) broken, stop at its other end, 2R | NSE5
+J02-09 | youtube_v2_stocks_2026_12 (list J) | Trading with Groww | Vibhor Varshney (Groww): daily inside bar, bought at 15:20 when the 15:15 candle closes above the mother day's high within 5 sessions in a trending stock (above a rising 20-day EMA), stop 1% under the mother's low, cost stop at 2R, all out at 3R (long, held overnight) | NSE5
+J02-10 | youtube_v2_stocks_2026_12 (list J) | Trading with Groww | Vibhor Varshney (Groww): the day's first 15-minute inside candle, the first close beyond the mother candle traded on the stock's trend side (20-day EMA), stop at its other end, half at 2R with the stop to cost, the rest 3R | NSE15
+J03-01 | youtube_v2_stocks_2026_12 (list J) | Dhan | Dhan 9:45 alpha scanner: up 0.5-1.5% at 9:45 on over 10 lakh shares, above the 20-day EMA and the daily Supertrend (10, 3); stop-buy above the 9:15-9:45 high, stop at its low, 2R (long) | NSE15
+J03-02 | youtube_v2_stocks_2026_12 (list J) | Dhan | Dhan top gainers: up 0.8-3% at 9:30, first 30 minutes skipped, stop-buy above the first 15-minute high from 9:45, stop at its open (green) or low, half at 2R, the rest 3R (long) | NSE15
+J03-03 | youtube_v2_stocks_2026_12 (list J) | Dhan | Dhan index ORB: NIFTY / Bank Nifty up at 9:30 after a gap-up open, first 30 minutes skipped, stop-buy above the first 15-minute high from 9:45, stop at its open (green) or low, half at 2R, the rest 3R (long, index points) | NIFTY,BANKNIFTY
+J04-06 | youtube_v2_stocks_2026_12 (list J) | Trader For Tomorrow | NIFTY first 1-minute range: OCO stop-entries at its high / low until 09:29, stop the other end, 1:1; one reverse trade after a stop (from the second minute after it, target the range from its fill) (1-minute, index points) | NIFTY
+J04-14 | youtube_v2_stocks_2026_12 (list J) | Trader For Tomorrow | 30-minute opening range (09:15-09:45): the first 15-minute close beyond it, next open, stop 0.05% beyond the range's other end, target 1:1 (the stop's size) | NSE15
+J04-15 | youtube_v2_stocks_2026_12 (list J) | Trader For Tomorrow | Open high / open low after 15 minutes: the open exactly the day's high (low) at 09:30, short (buy) at 09:30, stop 0.05% beyond the open, no target, out at 15:10 | NSE5
+J04-16 | youtube_v2_stocks_2026_12 (list J) | Trader For Tomorrow | 30-minute opening range, the trend-day exit: the same 15-minute close entry and stop as J04-14, no target, out at 15:10 | NSE15
+J05-01 | youtube_v2_stocks_2026_12 (list J) | Samco Securities | 30-minute hammer at a 10-candle low: stop-buy at its high for 2 candles, stop its low, +2% target (long) | NSE15
+J07-01 | youtube_v2_stocks_2026_12 (list J) | VB Capital | One-hour strength: a green 60-minute close above the previous day's high, volume at least 1 lakh, RSI (14) above 50, Supertrend (7, 3) up; next open, stop 0.05% under the candle's low, 2R (long only) | NSE15
+J07-02 | youtube_v2_stocks_2026_12 (list J) | VB Capital | One-hour momentum: a green 60-minute close above the previous candle's high and the 5-candle high, +1% on the previous close, RSI (14) above 60, volume at least 3 lakh and above its 10-candle SMA, NIFTY up; next open, stop 0.05% under the low, 2R (long only) | NSE15
+J07-03 | youtube_v2_stocks_2026_12 (list J) | VB Capital | 10-minute momentum: three rising closes and three rising volumes, Supertrend (10, 3) up, RSI (14) above 40; stop-buy at the signal candle's high (replaced by a newer signal), stop at its low, 2R (long only) | NSE5
+J07-04 | youtube_v2_stocks_2026_12 (list J) | VB Capital | 9:15 candle breakout: the 09:15-09:30 candle green, above the previous day's high, the 5-day high and +1% on the previous close, its 15-minute RSI (14) above 60, volume at least 1 lakh and above the 10-candle 15-minute volume SMA, NIFTY green; buy 09:30, stop 0.05% under its low, out at 15:10 (long only) | NSE15
+J08-01 | youtube_v2_stocks_2026_12 (list J) | Lemonn | Five 15-minute candles inside the first 15-minute candle: a stop order 0.05% past its high (low) from 10:45, stop past the five candles, out 15:10 | NSE15
+J08-02 | youtube_v2_stocks_2026_12 (list J) | Lemonn | VWAP + floor pivots: a 5-minute close through P / R1 / R2 / S1 / S2 on the VWAP's side, stop 0.05% past the VWAP, the next pivot level as target (the video's own 15-stock watchlist) | NSE5
+J08-03 | youtube_v2_stocks_2026_12 (list J) | Lemonn | Volume burst: the 09:15 5-minute candle's volume above every 5-minute candle of the 3 sessions before, the day's 2 largest bursts only; stop orders 0.05% past its high / low, stop at its other end, held to 15:10 | NSE5
+J08-04 | youtube_v2_stocks_2026_12 (list J) | Lemonn | Volume burst, quick exit: the same entry, stop and two-a-day pick, stop to cost at 1R, the whole at 2R | NSE5
+J08-05 | youtube_v2_stocks_2026_12 (list J) | Lemonn | Long-only 45-minute opening range breakout (index): a close above the 09:15-10:00 high, in at the next open, stop 1% under that close, carried until two red 45-minute candles after the entry's session | NIFTY,BANKNIFTY
+J09-01 | youtube_v2_stocks_2026_12 (list J) | A&A Trading Blog | R1 / S1 broken on a 5-minute close (green / red, wick no longer than the body, more volume than the candle before) on NIFTY's side of its previous close: stop order at the candle's high (low), stop at its other end, 1.5R, entries by 13:30 | NSE5
+J09-02 | youtube_v2_stocks_2026_12 (list J) | A&A Trading Blog | The 09:15 5-minute candle closes above the previous day's high (open Rs 85-1000, last week's volume over 20 lakh): stop-buy 10 paise above its high on the 2nd or 3rd candle, stop 10 paise under its low, 1:1, long only | NSE5
+J09-04 | youtube_v2_stocks_2026_12 (list J) | A&A Trading Blog | Heikin Ashi (15-minute): a green (red) doji, then a no-wick bullish (bearish) candle fully above (below) the EMA 50 of the HA close, in at the next open, stop 0.05% past its HA low (high), out on the opposite-colour doji | NSE15
+J10-03 | youtube_v2_stocks_2026_12 (list J) | Stock Investment Academy - Amar Bhatia | Daily 5 EMA alert candle (high below the EMA 5) with RSI (14) at most 40 and a lower wick longer than the upper, stop-buy at its high next session, stop its low, 1R | NSED
+J10-04 | youtube_v2_stocks_2026_12 (list J) | Stock Investment Academy - Amar Bhatia | First 15-minute candle's high / low broken during the next 15-minute candle (stop-entries both sides), stop its other end, 1R | NSE15
+J10-05 | youtube_v2_stocks_2026_12 (list J) | Stock Investment Academy - Amar Bhatia | 15-minute inside bar on the 10 top gainers / 10 top losers at 09:30: the next candle breaks the baby's high (low), stop the mother's low (high), 1R | NSE15
+J10-06 | youtube_v2_stocks_2026_12 (list J) | Stock Investment Academy - Amar Bhatia | Daily inside bar: stop-buy at the baby's high next session, stop the mother's low, 1R (long) | NSED
+J11-05 | youtube_v2_stocks_2026_12 (list J) | Streak | Streak ORB (CNC): 5-minute close crossing above the 09:15-09:30 high, stop 5%, target 10% from the fill, held overnight (long) | NSE5
+J11-06 | youtube_v2_stocks_2026_12 (list J) | Streak | Streak previous day high breakout (CNC): 15-minute close crossing above the previous day's high, stop 4%, target 8% from the fill, held overnight (long) | NSE15
+J11-07 | youtube_v2_stocks_2026_12 (list J) | Streak | Streak price and volume breakout (CNC): daily close crossing above the EMA 200 on volume above the 10-day high, stop 5%, target 15% from the fill (long) | NSED
+J12-03 | youtube_v2_stocks_2026_12 (list J) | Definedge | First 15-minute range broken, entry when the third 5-minute candle closes beyond the second on the VWAP and EMA (89) side (25 most liquid); stop above the day's high (short) or at the range's low (long); out on a close back across both | NSE5
+J16-04 | youtube_v2_stocks_2026_12 (list J) | Vivek Bajaj | Morning top-5 gainer (loser) at 09:30, first 5-minute close above (below) the 09:15-09:30 high (low) before 12:00, stop beyond the signal candle and the one before, 0.5R trail from 1R, 2R | NSE5
+J20-01 | youtube_v2_stocks_2026_12 (list J) | Siddharth Bhanushali | Blast (daily): a rising 44 SMA (above its value 5 sessions back) and a double bottom - a 3-candle pivot low 5-40 sessions back, the green signal candle's 5-session low within 1.5% of it, a 3% bounce and no lower low between, at most 3% below the SMA; stop-buy at its high for 3 sessions, stop its low, half at 2R, the rest at 3R | NSED
+J22-01 | youtube_v2_stocks_2026_12 (list J) | Trading Chanakya | 10-20 swing (daily): a close above the 200 SMA that is the first close above the 30 SMA; buy the next open, stop 10%, target 20% | NSED
+J25-01 | youtube_v2_stocks_2026_12 (list J) | Stock Pro | Daily trend (previous close beyond a rising / falling 10-day EMA) and a 20-session range breakout, then the first 5-minute pullback to the VWAP on no rise in volume: stop-entry past the pullback candle, stop at the VWAP, 2R | NSE5
+J27-02 | youtube_v2_stocks_2026_12 (list J) | FYERS | FYERS: 11:00-11:15 NIFTY range, first one-minute close beyond it above (below) the EMA 21 and with the Supertrend (10, 3) agreeing; 92-point stop and target (the webinar's Rs 30,000 on 10 ATM lots) | NIFTY
+J27-04 | youtube_v2_stocks_2026_12 (list J) | FYERS | FYERS (Kirti Agrawal): NIFTY 50 stocks, a power candle starting near the 21 SMA and closing beyond the previous day's high (low) with SMA 21/55/200 all rising (falling), stop past the previous day's level and the 21 SMA, 2R (5-minute) | NSE5
+J27-05 | youtube_v2_stocks_2026_12 (list J) | FYERS | FYERS (Kirti Agrawal): NIFTY 50 stocks, a bull power candle at the previous day's low near the 200 SMA, stop under the 200 SMA (or the candle's low), 2R (5-minute, long) | NSE5
+J27-06 | youtube_v2_stocks_2026_12 (list J) | FYERS | FYERS (Kirti Agrawal): NIFTY 50 stocks, Camarilla reversal on days opening inside L3-H3: a 5-minute rejection of L3 (H3) on NIFTY's side of its previous close, stop past L4 (H4), target just short of H3 (L3) | NSE5
+J27-07 | youtube_v2_stocks_2026_12 (list J) | FYERS | FYERS (Kirti Agrawal): NIFTY 50 stocks, Camarilla breakout, a 5-minute close beyond H4 (L4) with the 20 SMA within 0.5% of the level, on NIFTY's side of its previous close, stop past H3 (L3), target just short of H5 (L5) | NSE5
+J28-01 | youtube_v2_stocks_2026_12 (list J) | Upstox | Upstox: daily close through a swing-high resistance on rising volume, a low-volume retest within 10 sessions, buy-stop above the retest day's high, stop under its low, 2R (NSE daily, long) | NSED
+J28-02 | youtube_v2_stocks_2026_12 (list J) | Upstox | Upstox (Amit Goel): after a 5-minute close beyond VWAP + 1 SD (- 1 SD) on a volume spike, the first touch of the VWAP with no close through it in between, long (short); out on a close back through the VWAP (a protective stop past the candle and the 1 SD band sizes it); half at 1 SD, stop to cost, rest at 2 SD | NSE5
+J28-03 | youtube_v2_stocks_2026_12 (list J) | Upstox | Upstox (Amit Goel): VWAP magnet, price walking the 2 SD band with RSI (14) past 30 (70) and fading volume, a candle back inside the band; stop past the 6-candle extreme, half when price reaches the moving VWAP, stop to cost, the rest out on a close back through the VWAP | NSE5
+J30-02 | youtube_v2_stocks_2026_12 (list J) | Prateek Singh - LearnApp | LearnApp (Prateek Singh): NIFTY 50 stocks above the weekly EMA 55, a stop-buy at the higher of the last two weekly fractal swing highs (renewed weekly until traded through); stop at the latest weekly swing low, raised to each new one (NSE, long) | NSED
+J31-02 | youtube_v2_stocks_2026_12 (list J) | 5paisa | 5paisa (Ashwani Gujral): first 5-minute candle open = high (low) on 2x volume, the first close beyond its other end by 10:15; stop at its far end; half after six candles in profit, rest by 15:10 (stocks) | NSE5
+J31-03 | youtube_v2_stocks_2026_12 (list J) | 5paisa | 5paisa (Ashwani Gujral): 15-minute opening range (wide ranges skipped), a 5-minute close beyond it on the one-hour side (60-minute close vs EMA 20), stop at mid-range, half after six candles in profit, rest out at 15:10 (indices) | NIFTY,BANKNIFTY
+J31-05 | youtube_v2_stocks_2026_12 (list J) | 5paisa | 5paisa (Ashwani Gujral): a gap open beyond S2 (R2), the first 5-minute close back across it, stop 0.1% past the level, target the floor pivot (indices) | NIFTY,BANKNIFTY
+J31-08 | youtube_v2_stocks_2026_12 (list J) | 5paisa | 5paisa (Vishal Mehta): gap fade on NIFTY 50 stocks (for his F&O list), the 5 largest absolute gaps beyond 2%: opening below (above) the previous close is bought (shorted) at the 09:20 open, stop 2% from the fill, out at 15:10 | NSE5
+J35-01 | youtube_v2_stocks_2026_12 (list J) | Pivot Call | Pivot Call: the day's lowest 5-minute swing low (highest swing high) broken by a close, the first retest candle closing back below (above) it in the break's colour, stop past the candle and the line, 2R; a second set-up only after a stop (indices) | NIFTY,BANKNIFTY
+J40-01 | youtube_v2_stocks_2026_12 (list J) | DAY TRADER Telugu 2.0 | Day Trader Telugu 2.0: one-hour reference candle (ADX 10 above 30, RSI 10 above 60 or below 40, not the first or last hour, the stop no more than 0.5% of the index), OCO break of its body by 10 (Bank Nifty 20) points until 14:45, stop past the body's other side, stop to cost at 1.5R, trail from 2.5R (indices) | NIFTY,BANKNIFTY
+J41-01 | youtube_v2_stocks_2026_12 (list J) | Trading Panthulu | Trading Panthulu: a session spent inside its first 15-minute candle; next day, when the first 15-minute candle breaks that low (high), sell below (buy above) it, stop at its other end, 1R; gap-down days skipped | NSE15
+J45-01 | youtube_v2_stocks_2026_12 (list J) | The Simple Trade | The Simple Trade: 09:15-09:30 range, a fresh one-minute close beyond it, stop at the range's other end, exit when the one-minute Supertrend (10, 3) turns against the trade; after an exit the next fresh close either side may trade (two a day at most) (indices) | NIFTY,BANKNIFTY
+J47-01 | youtube_v2_stocks_2026_12 (list J) | marketfeed Malayalam | marketfeed Malayalam: Nifty 50 stocks, open = low (high) exactly through 09:30 with NIFTY above (below) its open and previous close, the 09:30 price within half the 10-day mean range of the open, entry at 09:30, stop at the open, raised to each swing high price closes above (lowered to each broken swing low) | NSE5
+J50-01 | youtube_v2_stocks_2026_12 (list J) | Tamil Stock Market | Tamil Stock Market: the 09:15-09:30 candle green (red) and the 09:30 candle opening above (below) its close, entry at 09:35, stop at the candle's far end, target its full length | NSE5
+J43-01 | youtube_v2_stocks_2026_12 (list J) | Fortune Talks | Fortune Talks: VWAP first pullback, three closes beyond the VWAP, the first touch closing back, stop-entry at the swing high (low) since the run began, stop past the touch candle, out on a close back through the VWAP | NSE5
+J43-02 | youtube_v2_stocks_2026_12 (list J) | Fortune Talks | Fortune Talks: previous-day VWAP dip, after a bullish day closing above its VWAP and its last swing low, the first touch of that level without a close below, buy above the candle, stop under the level; once above today's VWAP, out on a close below it; or at + 2 SD (long) | NSE5
+J43-03 | youtube_v2_stocks_2026_12 (list J) | Fortune Talks | Fortune Talks: a hammer (shooting star) at the VWAP - 2 SD (+ 2 SD) band, entry beyond it on the next candle, stop past it, target the VWAP | NSE5
+J43-04 | youtube_v2_stocks_2026_12 (list J) | Fortune Talks | Fortune Talks: NR4 / NR7 day closing above its midpoint (above the next session's CPR), a buy-stop above its high for the next session, stop at its low, trailed 1.5 ATR (14) below the best high since entry (NSE daily, long) | NSED
+J43-08 | youtube_v2_stocks_2026_12 (list J) | Fortune Talks | Fortune Talks: full gap beyond the previous day's high (low), after a pullback to it a fresh 5-minute close beyond the first-hour range on volume, stop past the previous day's level (past the breakout candle when the range ends more than 1% beyond that level), 1.5R | NSE5
+J43-09 | youtube_v2_stocks_2026_12 (list J) | Fortune Talks | Fortune Talks: partial gap, after the first hour a pull-back into the gap zone on lighter volume and a hammer / engulfing candle on rising volume, stop-entry beyond it, stop just past the previous close, 1.5R | NSE5
+J46-01 | youtube_v2_stocks_2026_12 (list J) | SMART TRADER | Smart Trader: 5-minute Supertrend (10, 3) flip with the 1-hour RSI (14) at that moment past 50 on NIFTY's side of its previous close, stop at the Supertrend line, out on the opposite flip or at +1%, entries 09:15-13:00, two a day (none after the target) | NSE5
+J52-01 | youtube_v2_stocks_2026_12 (list J) | Groww Tamil | Heikin Ashi scalp: a fresh Parabolic SAR flip with the candle's colour, SMA 50 and RSI 50 agreeing; stop at the signal candle's low (high), out on the next flip (5-minute) | NSE5
+J52-02 | youtube_v2_stocks_2026_12 (list J) | Groww Tamil | Pin bar dipping through the Supertrend (10, 3) line and closing back on the trend side: enter next open, stop at its other end, 1:2 (index) | NIFTY,BANKNIFTY
+J55-01 | youtube_v2_stocks_2026_12 (list J) | Groww Kannada | First 5-minute candle open = low (high): buy (sell) at 09:20, stop 0.1% beyond the candle, 3R | NSE5
+J55-02 | youtube_v2_stocks_2026_12 (list J) | Groww Kannada | Open = low (high) first candle, entered when the Supertrend (7, 3) agrees within the first three candles, stop 0.1% beyond the first candle, 3R | NSE5
+J55-03 | youtube_v2_stocks_2026_12 (list J) | Groww Kannada | Open = low (high) first candle with a fixed 1% stop and a 1:2 target | NSE5
+J55-04 | youtube_v2_stocks_2026_12 (list J) | Groww Kannada | Triple SMA 10/20/42: the fast crossing both (a cross since the previous afternoon confirmed on the 09:20 candle), stop-entry beyond the candle, out when the fast meets the medium (09:20 gainers long, losers short) | NSE5
+J55-05 | youtube_v2_stocks_2026_12 (list J) | Groww Kannada | Heikin Ashi scalp: SMA 200 side, Supertrend (10, 3), RSI 50 and the candle's colour all agreeing; Supertrend stop, out on the first breach | NSE5
+J57-02 | youtube_v2_stocks_2026_12 (list J) | PaisaToBanega | Second 30-minute candle (09:45-10:15): stop-buy at its high, stop-sell at its low (one cancels the other), 5% stop (Rs 500 on Rs 10,000), held to 15:10 (NIFTY 50 stocks) | NSE15
+J57-03 | youtube_v2_stocks_2026_12 (list J) | PaisaToBanega | Sixth 30-minute candle (11:45-12:15, the afternoon candle): stop-buy at its high, stop-sell at its low (one cancels the other), 5% stop (Rs 500 on Rs 10,000), held to 15:10 (NIFTY 50 stocks) | NSE15
+J57-04 | youtube_v2_stocks_2026_12 (list J) | PaisaToBanega | The 12 PM 15-minute candle: stop-buy 0.05% above its high, stop-sell 0.05% below its low, each stopped at the other's level; after a stop the other side (the counter trade); held to 15:10 | NSE15
+J58-01 | youtube_v2_stocks_2026_12 (list J) | Alice Blue | Opened below the daily pivot (not below S1), a 5-minute close back above it: stop-buy above the candle, swing-low stop, half at R1, rest R2 (long only) | NSE5
+J59-01 | youtube_v2_stocks_2026_12 (list J) | Alice Blue Telugu | 5 EMA untouched candle: OCO touch of its high / low, stop at the other end, 1:1; after a stop, the reverse at the other edge for twice the box (index) | NIFTY,BANKNIFTY
+J59-03 | youtube_v2_stocks_2026_12 (list J) | Alice Blue Telugu | CPR side and Supertrend (10, 3) side already agreeing, an engulfing / hammer retesting the Supertrend or the CPR: stop-entry beyond it, stop its other end, trailed candle to candle (index) | NIFTY,BANKNIFTY
+J60-02 | youtube_v2_stocks_2026_12 (list J) | Breakout with Motilal Oswal | First 15-minute range broken by a 15-minute close on the VWAP's side: enter next candle, stop beyond the breakout candle, 2R; once more the other way when the day's opposite extreme later breaks | NSE15
+J60-03 | youtube_v2_stocks_2026_12 (list J) | Breakout with Motilal Oswal | 09:15-09:35 range, a 5-minute close beyond it, 30-point stop (half a very large first candle), 1.5R; then the reverse (after a target or a stop) or the same side again (after a stop) (index) | NIFTY,BANKNIFTY
+J67-01 | youtube_v2_stocks_2026_12 (list J) | Stock Market Telugu Tips | Supertrend (10, 3) turning up with price above VWAP, RSI 30-50 and a volume rise: buy, stop at the candle's low, out on the turn down (long only) | NSE5
+J69-01 | youtube_v2_stocks_2026_12 (list J) | Mallustocktrader | Gap fade with NIFTY's side: the pool's largest gap against the market, a 15-minute close beyond the first candle, stop beyond that candle, target the previous close | NSE15
+J71-01 | youtube_v2_stocks_2026_12 (list J) | Dhan Marathi | Gainers (losers) ranked 1st-4th at 09:45: a pullback to the EMA 9 with a hammer / marubozu, stop at the EMA 20, half at 2R, rest out on an EMA 20 close | NSE5
+J71-02 | youtube_v2_stocks_2026_12 (list J) | Dhan Marathi | First 5-minute candle range broken by a close on a stock already 1% up (down), stop at the breakout candle, 2R | NSE5
+J71-03 | youtube_v2_stocks_2026_12 (list J) | Dhan Marathi | Two or more inside candles after a mother candle: its break enters at the next open, stop at its other end, half 1R, rest 2R | NSE5
+J72-01 | youtube_v2_stocks_2026_12 (list J) | The Akshay Dutta | 09:15-09:30 range broken (whichever side breaks, the last break counts), a retest of the broken edge closing away with MACD agreeing: enter, stop beyond the retest candle, 2R | NSE5
+J72-02 | youtube_v2_stocks_2026_12 (list J) | The Akshay Dutta | EMA 9 crossing EMA 21 with the EMA 21 rising (falling), every cross a trade: stop-entry beyond the cross candle, stop at its other end, 2R | NSE5
+J73-02 | youtube_v2_stocks_2026_12 (list J) | Trading Barta | Volume spike opening: the first 5-minute candle's colour sets the side, the second (or third) candle of that colour closing beyond it enters, no big-wick candles, stop beyond the first, swing-to-swing trail, no fixed target | NSE5
+J76-02 | youtube_v2_stocks_2026_12 (list J) | Abhishek Kar | Day-high breakout on a 2x volume spurt above the VWAP from 09:45, stop under the VWAP, half at 1R, rest 2R, out on a close under the VWAP (5-minute stocks) | NSE5
+J77-02 | youtube_v2_stocks_2026_12 (list J) | Strategic Stocks (Booming Bulls) | Fibonacci pivot crossed by a 5-minute candle with Supertrend (10, 3) and 15-minute ADX (14) > 20, stop the two candles' low (at most 0.43%), target the next pivot (or 0.43%), cost at halfway, two a day (Bank Nifty) | BANKNIFTY
+J78-02 | youtube_v2_stocks_2026_12 (list J) | Fun Techni By Adarsh | Open = low first 5-minute candle (body 60%+, range under 2%, no gap down): stop-buy at its high for the next two candles (to 09:30), stop its low, 1R, out on a close back under its high | NSE5
+J79-01 | youtube_v2_stocks_2026_12 (list J) | King Research Academy | NIFTY's first 5-minute candle green; among NIFTY's 10 top gainers at 09:20, a green first 5-minute candle under 2%: stop-buy at its high until 10:30, stop its low, out at 13:00 | NSE5
+J79-03 | youtube_v2_stocks_2026_12 (list J) | King Research Academy | 9:25 setup: NIFTY's first 5-minute candle green; a stock's 09:15 candle red by 0.5%+ and its 09:20 candle green: stop-buy 0.05% above the day's high until 10:45, stop the two candles' low, target 2% (mirror short on a red NIFTY candle) | NSE5
+J84-01 | youtube_v2_stocks_2026_12 (list J) | Nifty Trading by Prabhat Sir G | NIFTY 50 stock's previous-day 2%+ move: the next day's 15-minute doji broken by a close, out on a 15-minute close back beyond its other end (protective stop twice as far), half at 1:1, rest trailed | NSE15
+J85-01 | youtube_v2_stocks_2026_12 (list J) | Groww Telugu (Telugu Trader Shyam) | Traditional pivots on 5 minutes: a close through P, R1, R2 (down: P, S1, S2) or back above S1, S2 (below R1, R2), its high (low) broken; stop the 5-candle swing (a reclaim: the candle's other end); half at 1:1, the rest to R3 / S3 (a reclaim: the next level), out on a close beyond the previous swing | NSE5
+J86-01 | youtube_v2_stocks_2026_12 (list J) | Groww Malayalam | 3-minute Heikin Ashi: EMA 50, RSI 50 and Parabolic SAR agree; stop and trail at the SAR, out on its flip (index) | NIFTY,BANKNIFTY
+J87-02 | youtube_v2_stocks_2026_12 (list J) | Dhan Kannada | 3% movers through the previous day's high (low) at 09:30: a 5-minute close beyond the first 15 minutes with half the body past it, stop the previous 15-minute candle, 1R | NSE5
+J87-03 | youtube_v2_stocks_2026_12 (list J) | Dhan Kannada | 20 EMA crossed above a rising VWAP: buy the pullback that touches the EMA, stop 0.1% under the VWAP, target the previous swing high when it is at least 2R away (mirror short), three a day (5-minute stocks) | NSE5
+J90-02 | youtube_v2_stocks_2026_12 (list J) | SAHI | Lines at the 09:15-09:20 high and low and one range beyond: 1-minute closes through them (and rejections) inside the outer lines, 20 NIFTY / 35 Bank Nifty points stop and target, no daily cap (index) | NIFTY,BANKNIFTY
+J90-04 | youtube_v2_stocks_2026_12 (list J) | SAHI | 09:15-09:30 range broken by a strong 5-minute candle (the breakout candle itself) above the VWAP with RSI 70+ (mirror below / 30-), stop the candle's other end, 1R | NSE5
+J90-05 | youtube_v2_stocks_2026_12 (list J) | SAHI | Price above the VWAP + MACD line above its signal + Supertrend (10, 3) green, each signal of today, in any order: in when the last comes true, stop the previous candle, out when the Supertrend flips (5-minute stocks) | NSE5
+J93-03 | youtube_v2_stocks_2026_12 (list J) | Voice of Traders (Spider Software) | Elephant (Marubozu) candle with RSI over 80 (under 20) in the first hour of 1-minute Bank Nifty: its far end broken, stop its other end, out on the opposite extreme / elephant or after 30 minutes | BANKNIFTY
+J96-01 | youtube_v2_stocks_2026_12 (list J) | Scientific Investor | First two hourly candles green above the VWAP (red below): after 11:15 the 15-minute VWAP touch that holds, out on a 15-minute close across the VWAP (1% protective stop) or at 15:20 | NSE15
+J96-04 | youtube_v2_stocks_2026_12 (list J) | Scientific Investor | Hammer after a steep 5-minute fall: its body's high crossed within 2 candles, stop its low (half body when big), 2R, cost at 1R | NSE5
+J97-04 | youtube_v2_stocks_2026_12 (list J) | Malkansview | RSI (14) holding 60 on 15-minute index bars: the green candle off the 60 line, stop its low, out after 5 candles | NIFTY,BANKNIFTY
+J98-01 | youtube_v2_stocks_2026_12 (list J) | Anant Ladha (with Abhishek Kar) | Gap up 1%+ with a 3x first candle, rejected at the VWAP: short the red breakdown by 10:30, stop the first candle's high, 2R or out after 30 minutes (top-50 liquid stocks) | NSE5
+J98-02 | youtube_v2_stocks_2026_12 (list J) | Anant Ladha | Inside 5-minute candle (body not larger than the mother's): OCO break of its high / low (only the gap's side on a 0.3% gap until 10:45), stop its other end, trail 1R behind after 3R; a newer inside candle closes the trade and replaces the orders (index) | NIFTY,BANKNIFTY
+J98-03 | youtube_v2_stocks_2026_12 (list J) | Anant Ladha | Previous day's high (low) reached: a red (green) close back inside, the next candle red (green) closing beyond it confirms, in at the next open, stop at the extreme since the touch, 2R | NSE5
+J100-02 | youtube_v2_stocks_2026_12 (list J) | Stock Market Telugu Tips | First 5-minute candle broken by a close by 11:00: stop the breakout candle's other end when it is over 1.5x the first candle's range, else the first candle's other end, 2R | NSE5
+J100-03 | youtube_v2_stocks_2026_12 (list J) | Stock Market Telugu Tips | 5-minute VWAP cross: a green candle crossing up, its high broken within 2 candles, stop its low; a red candle closing down through it sells at the next open, stop the previous high; 2R | NSE5
+J100-04 | youtube_v2_stocks_2026_12 (list J) | Stock Market Telugu Tips | Supertrend (10, 3) turning on 5 minutes: in at the next open, stop the previous candle's extreme, 2R | NSE5

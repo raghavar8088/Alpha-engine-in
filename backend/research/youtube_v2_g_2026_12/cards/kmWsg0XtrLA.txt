@@ -1,0 +1,7 @@
+video: kmWsg0XtrLA
+topic: india_swing
+module: premium-strategies
+summary: A 5paisa master class with Vishal Mehta (part 4, 59 minutes) on reversal chart patterns: head and shoulders, double and triple tops and bottoms, cup and handle, with entries, stops and measured targets. The Hindi auto-captions are garbled and sparse (long gaps, repeated "subscribe"); only fragments (the neckline, a stop at the previous bar if the pattern fails, the head-to-neckline projection) can be made out, and no complete rule can be read. Unreadable; Whisper could rescue it.
+instruments: NSE stocks; NIFTY
+timeframes: 1d
+style: swing

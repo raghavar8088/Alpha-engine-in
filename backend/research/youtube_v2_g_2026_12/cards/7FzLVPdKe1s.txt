@@ -1,0 +1,19 @@
+video: 7FzLVPdKe1s
+topic: india_options
+module: options
+summary: Pushkar Raj Thakur interviews Ghanshyam Tech on breakout trading in Bank Nifty with option buying (levels such as 41,800 and 42,000 on 5-minute charts): a breakout is traded only after the price has stalled near the resistance for 15-25 minutes (a consolidation that lets earlier buyers book profit), not when it runs straight through; the resistance is a level tested again and again, yesterday's high (yesterday's close is support) or a big round figure (multiples of 500 and 1000); the stop is the swing low; profit is booked as soon as the momentum breaks or the candle turns, quickly near round figures; volume is ignored. The resistance is chosen on the chart and the exit is judgement, and the vehicle is the index option: not coded (G31-01 incomplete; an option-buying method in any case).
+instruments: BANKNIFTY options
+timeframes: 5m
+style: intraday
+= G31-01 | Bank Nifty breakout after a 15-25 minute stall under a resistance (yesterday's high, a round figure), bought with options, stop at the swing low, out when the momentum breaks
+R timeframe E 01:26 | Breakouts and breakdowns are followed on the 5-minute chart. | "brek aaut aur brekadaaun ko kaise ham pholo karate hain aur 5 minat donon pe pholo karo"
+R setup E 05:35 | A breakout that runs straight through is not traded; one that stops at the resistance again and again is the best opportunity. | "agar yahaan par aakar yah ruk gayaa baar-baar use rejistens mil gayaa ab yahaan pe aake ruk gayaa"
+R setup E 06:20 | The price should stall there for 20-25 minutes. | "20 minat yaa 25 minat aake ruk jaae"
+R entry E 06:20 | Trade the breakout only after candles stop and consolidate near the resistance. | "brek aaut ko hameshaa tab tred karanaa chaahie jab rejistens ke paas men yahaan pe kaindal ruke kansolideshan karen"
+R setup E 24:06 | Yesterday's high is resistance and yesterday's close is support. | "kal vaalaa haaee hamaare lie rejistens hai aur kal vaalaa kloj hamaare lie saport hai"
+R setup E 29:07,29:47 | Round figures of 1000 and 500 are levels to watch. | "baraa raaund phigar yaanee jo 1000 kaa aur 500 kaa raaund phigar hotaa hai"
+R stop E 18:59 | The stop is the swing low. | "sving lo lagaate hain sving log jo hogaa ye hamaare lie isakaa sving lo hai"
+R exit E 04:53 | Let it run; exit as soon as the candle changes. | "chal rahaa hai to chalane do jaise hee vo aapakee vaalee baat kee kaindal chenj huee tab main nikal jaaoongaa"
+R exit E 29:47 | Near a round figure, take whatever profit there is as soon as the momentum breaks. | "jaise hee brek ho aap vahaan par soch vichaar mat karo jo bhee prophit hai usako lekar bhaag jaao"
+R filter E 11:52 | Volume does not matter for this. | "volyoom kaa koee matalab naheen hai"
+T incomplete | the resistance is picked on the chart (a level tested again and again, yesterday's high or a round figure) and how near and how long the stall must be is loose (15-25 minutes); the exit is the trader's judgement of momentum or a candle change; the trade is an option buy on Bank Nifty levels (OPTIONS (option-chain book: a later phase) in any case)

@@ -1,0 +1,18 @@
+video: YJ-gzbH41EY
+topic: india_swing
+module: premium-strategies
+summary: Vivek Singhal's 52-week low / high swing method on his V40 list only: a TradingView 52-week high / low indicator with the period set to 251 trading days; buy when a V40 stock touches its 52-week low, sell when it touches its 52-week high (a change from his earlier exit at the highest-ever price, to avoid long waits); use it only when the company's latest quarterly results are its best ever (revenue, net profit, EPS compared with the same quarter of past years). Examples on Nestle and HDFC AMC show past gains of 19-52% in 2-22 months. No stop-loss is given, the universe is his own V40 list and the results filter needs fundamental data: not coded (incomplete).
+instruments: NSE stocks (his V40 list)
+timeframes: 1d
+style: positional
+= G26-02 | V40 stock touching its 52-week low (251 sessions) bought, sold at the 52-week high, only after best-ever quarterly results
+R market E 02:48 | Apply the 52-week high / low strategy only to V40 stocks (the 40 names of his other video). | "52 veek haaee end lo stretajee ko ham v40 stoks par hee aplaaee karenge"
+R indicator E 05:34,06:16 | The 52-week high / low indicator uses a period of 251 trading days, not 365. | "so peeriyad yahaan par 365 naheen daalanaa yahaan par 251 daalanaa hai"
+R entry E 10:08 | Buy when price touches the red line (the 52-week low) from above. | "red laain ko neeche tach karen baay kar le"
+R exit E 10:08 | Sell when price touches the blue line (the 52-week high), not waiting for the highest-ever price. | "bloo laain ke oopar tach karen to ham yahaan par sel kar"
+R exit E 09:24 | The earlier version sold at the highest-ever price, which meant long waits. | "haaeeest evar praais par sel karate hain to yahaan kaaphee taaim tak hamen vet karanaa paraa"
+R entry E 12:55 | In great companies buy at the 52-week low and sell at the 52-week high. | "gret kanpaneej men 52 veek lop par baay karo 52 veek haaeepar sel karo"
+R filter E 13:39 | Use the strategy only when the company's results are its best ever. | "is straitejee ko sirph tabhee yooj karo jab usake best evar rijalts ho"
+R filter E 14:21 | Quarterly results compared with the same quarter of the previous years (revenue, net profit, EPS). | "kvaartaralee rijalts agar eeyar on eeyar dekhaa jaae yaanee ki laast eeyar ke sem kvaartar ko agar kanpeyar kiyaa jaae"
+T incomplete | no stop-loss is given (bought at the 52-week low and held to the 52-week high however far it falls); the universe is the presenter's own V40 list; the best-ever quarterly results filter needs fundamental data the desk does not have; it is G26-01's method with the 52-week high as the exit
+C gains | 12:55 | past V40 trades on Nestle and HDFC AMC gained 19-52% in 2-22 months | examples picked on the chart | "so van eeyar men 352 dej men 52 par kaa hamaaraa yahaan par gen aa gayaa"

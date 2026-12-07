@@ -1,0 +1,12 @@
+video: 8Jftr8u7gx0
+topic: india_options
+module: prelive-selling
+summary: P R Sundar's 'zero-risk' collar for wealthy, risk-averse investors (Aug 2025): buy NIFTY BeES worth one NIFTY lot (7,500 units), buy a long-dated at-the-money-ish put (25,000, Dec 2026) and sell a far call (28,000, Dec 2026) so the premiums roughly offset; the loss is capped and the gain capped at the call (about 13-14% over 17 months, a little above a fixed deposit); repeat the setup after every further 5% fall, funded from debt funds; margin and exposure-margin costs reduce the return. A long-dated hedged investment, not a trading strategy, and it needs long-dated NIFTY options: G42-04 blocked (OPTIONS).
+instruments: NIFTY BeES; NIFTY long-dated options
+timeframes: 1d
+style: investing
+= G42-04 | Collar: NIFTY BeES for one lot, a long-dated put bought near the money, a far call sold, re-done after each 5% fall
+R entry E 08:30,07:57 | Buy NIFTY BeES, buy the 25,000 put and sell the 28,000 call, both expiring next year. | "now buy NiftyB then buy a put option 25,000 PE and sell call option 28,000 C"
+R exit E 07:57 | The profit is capped at the 28,000 call: about 13-14% over a year and five months. | "your profit ends at 28,000"
+R management E 10:43 | If NIFTY falls another 5%, do one more setup, since the existing one is protected. | "if the nifty comes down by another 5% you can do one more setup"
+T blocked | OPTIONS (option-chain book: a later phase): a long-dated collar (NIFTY BeES with a bought put and a sold call 17 months out) held to expiry, an investment rather than a trade; long-dated option prices are not on the desk

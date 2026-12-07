@@ -1,0 +1,13 @@
+video: wtdyzRciCzw
+topic: india_index
+module: index-intraday
+summary: Gautam Jha's three ways to join a strong fall short (an unnamed chart): once the market is clearly in a strong downtrend, short the break of any red candle's low with the stop above the candle before and exit when a green candle forms and its high breaks; or let it retrace to a level and short on a red candle there with a stop and a target; or wait at the level the market rose from, short the rally to it and buy the green candle there. The mirror of G35-01 for shorts: the trend and the levels are judged by eye, and no instrument or timeframe is named: G35-02 incomplete.
+instruments: unnamed chart (index, gold or crypto)
+timeframes: 1m, 5m
+style: scalping
+= G35-02 | In a strong fall, short the break of a red candle's low, stop above the candle before, out when a green candle's high breaks
+R entry E 00:41,01:23 | Once it is clear the market is in a strong downtrend, enter on a red candle's break, whatever has gone before. | "ek red kaindal jaise brek hotaa hai. chaahe usake peechhe"
+R stop E 01:23 | The stop goes on the candle above. | "usake oopar vaale kaindal pe esael rakho"
+R exit E 01:23 | Exit when a green candle forms and its high breaks. | "jab ek green kaindal phorm ho ke usakaa haaee brek hogaa. yahaan pe aapako egjit karanaa paregaa"
+R entry E 02:03 | Second approach: let it retrace to a level and short on a red candle there. | "ritres karake koee leval pe aane do jaise leval aae yahaan pe ek red kaindal dekho short"
+T incomplete | when the trend is 'clear' and which level the retracement must reach are judged by eye, and neither the instrument nor the timeframe is named; the mirror of G35-01 for shorts

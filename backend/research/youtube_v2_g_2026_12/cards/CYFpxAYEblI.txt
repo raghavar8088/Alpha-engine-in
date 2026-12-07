@@ -1,0 +1,20 @@
+video: CYFpxAYEblI
+topic: india_swing
+module: premium-strategies
+summary: A Digital Blogger's Big Bull interview (Hindi, 2024) with Rajat, a swing trader using margin funding, who explains his daily inside bar: a big mother candle, the next day a baby candle inside it; from the third or fourth day a break above the mother's high is bought (half on the cross, half on a daily close above it) with the stop at the mother's low, and a break below its low is shorted with the stop at its high; better when the stock is above its 20 and 50 averages, has consolidated for months and is far from its 52-week high. Asked for his target, he books profit in parts by the sector's theme and the length of the consolidation: no exit rule, so nothing is coded. Most of the talk is his story, stock selection by fundamentals and psychology.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G64-02 | Daily inside bar: the mother's high crossed from the third day (half on the cross, half on a close above), stop at the mother's low; the short mirror below its low
+R timeframe E 47:23 | One-day candles. | "ye kaindal kaa taaim phrem kyaa hogaa van de kaa yooj karataa hoon"
+R setup E 46:14 | A big mother candle. | "ek hotee hai madar kaindal jaise maan leejie ek baree kaindal banee"
+R setup E 46:23 | The next candle inside it is the baby candle. | "usake baad jo agalee kaindal hotee hai usako bolate hain bebee kaindal jo usake andar hotee hai"
+R setup E 47:20 | The bigger the mother candle the better. | "jitanee baree kaindal hogee utanaa achchhaa hai"
+R entry E 46:59 | A cross above the mother's high (100) is the entry. | "agar oopar aataa hai 100 kros karegaa to mere ko vahaan par entree karanee hai"
+R entry E 47:02 | A break of its low on the third or fourth day is a short. | "agar teesare din yaa chauthe din 90 ko brek kar detaa hai to mere ko usam short pojeeshan le lenee hai"
+R stop E 48:23 | The stop is the mother candle's low. | "ab meraa jo madar kaindal kaa lo thaa 90 usako rakh lenaa hai apanaa stop los"
+R entry E 50:35 | Half the position on the cross of the high. | "main aadhee pojeeshan le letaa hoon jaise hee so kros kiyaa aadhee pojeeshan mainne vahaan par lee"
+R entry E 50:41 | The other half when it also closes above. | "aur aadhee phir main letaa hoon jab vo klojing bhee usake oopar kar rahaa hotaa hai"
+R filter E 54:48 | Better above the 20 and 50 averages. | "apane mooving evarej se to oopar hai 50 20 mooving evarej se oopar hai"
+R exit E 01:02:59 | Asked for a target (61:26), he books part profits by judgment. | "to paart prophit buking kar lo"
+T incomplete | no target or exit rule: profits are booked in parts by the sector's theme and the consolidation's length; the short side needs stock futures

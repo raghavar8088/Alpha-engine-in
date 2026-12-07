@@ -1,0 +1,12 @@
+video: b6ZUjR_achc
+topic: india_options
+module: prelive-selling
+summary: P R Sundar's 'workshop strategy' for a low-VIX market (July 2023, NIFTY monthly options): with India VIX at a 12-year low a plain short strangle (a call at the resistance, a put at the support) is exposed to a sudden volatility jump, so combine buying with selling: in a bull market with support at 18,900 and resistance at 20,000, buy 2 lots of the 18,900 call, sell 7 lots of the 20,000 call and 5 lots of the 19,000 put for a small credit (breakevens about 18,962 and 20,450), the bought calls cushioning a rally; about 3.5% on capital in two weeks shown. The range comes from support and resistance read on the chart and no exit or stop rule is given: G42-03 incomplete (options).
+instruments: NIFTY monthly options
+timeframes: 1d
+style: positional
+= G42-03 | Low-VIX ratio: buy calls at the support strike, sell more calls at the resistance strike and puts at the support (monthly NIFTY)
+R setup E 05:44 | A short strangle sells the call at the resistance and the put at the support. | "they sell uh call option at the resistance they sell put option at the uh support"
+R setup E 06:25 | With the VIX so low, make sure every strategy includes some bought option. | "whenever you create a strategy make sure there is some buy option"
+R entry E 09:14 | Two lots of the 18,900 call bought, seven lots of the 20,000 call and five of the 19,000 put sold. | "selling 7 lots of 20,000 call option at 118 rupees and then selling five lots of put option selling at 142 rupees"
+T incomplete | the strikes come from support and resistance read on the daily chart, the lot ratio is shown once, and no exit, stop or adjustment rule is stated; all legs are NIFTY options (OPTIONS (option-chain book: a later phase))

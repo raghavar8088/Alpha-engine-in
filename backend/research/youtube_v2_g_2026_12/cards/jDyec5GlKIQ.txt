@@ -1,0 +1,15 @@
+video: jDyec5GlKIQ
+topic: india_stocks
+module: intraday-stocks
+summary: Kunal Saraogi relays a viewer's 'EMI paying' method (February 2022): with a trend on the price chart, a double top (or bottom) forms on the Stochastic oscillator above 80 (below 20) and its break below the middle low is shorted (bought), on daily, 30-minute or 5-minute charts, on futures or for cash buying only; the stop sits at the move's high (about Rs 4-5 in the BPCL example) and the target is picked on the chart (Rs 20); examples on BPCL, ICICI Prudential and Dabur. The Stochastic's settings are garbled in the auto-captions (a default changed to something with 21), the prior trend is not defined and the target is chosen by eye: G45-04 incomplete.
+instruments: NSE stocks and stock futures
+timeframes: 1d, 30m, 5m
+style: swing
+= G45-04 | Stochastic double top (bottom) above 80 (below 20) broken through its middle low, with the price trend; stop at the move's high
+R indicator E 07:01 | The Stochastic's settings must be changed from the usual ones. | "usakee setings badalanee hai aam taur par is indiketar kee setings"
+R setup E 07:36 | The Stochastic goes above 80, comes back down, then above 80 again. | "80 ke oopar isako ke siks chalaa gayaa vaapas se neeche aayaa"
+R filter E 05:37 | First there must be a trend on the chart. | "sabase pahale aap ke chaart par trend honaa chaahie"
+R entry E 13:38 | Only once the double top has clearly formed and broken down, take the trade. | "dabal top banaa hai vah banaa hai aur phir usakaa brekadaaun aayaa hai"
+R stop E 08:45 | The stop goes at this move's high. | "is moovee kaa jo haaee hai is par is tarah se stopalos rakhenge"
+R target E 09:07 | The target should be somewhere here (picked on the chart). | "taaraget honaa chaahie yahaan kaheen"
+T incomplete | the Stochastic's settings are garbled in the captions, the price trend that must come first is not defined and the target is picked on the chart

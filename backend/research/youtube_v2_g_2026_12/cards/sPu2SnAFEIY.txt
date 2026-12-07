@@ -1,0 +1,12 @@
+video: sPu2SnAFEIY
+topic: india_swing
+module: premium-strategies
+summary: Vishal Malkan (Malkansview, 3x3 swing trading part 5, February 2025) on reading RSI as ranges instead of overbought / oversold: a bullish range shift when RSI, after going below 40, takes support at 40; a bearish range shift when, after being above 60, it resists at 60; extremely bullish when it holds 60, extremely bearish when it resists at 40; the ranges 40-80 (uptrend), 60-80 (strong uptrend), 20-60 (downtrend), 20-40 (strong downtrend) and 40-60 (sideways), with a chart quiz. Reading rules with no entry, stop or target: G49-03 concept (his RSI 60 trades are on the desk as MKV-01 and J97-04).
+instruments: NSE stocks; NIFTY
+timeframes: 1d, 1w
+style: swing
+= G49-03 | RSI range shifts (support at 40 after a dip under it, resistance at 60 after being above) and RSI ranges
+R setup E 06:11 | After going below 40, a second hold at 40 is a bullish range shift. | "40 ke neeche jaane ke baad doosaree baar 40 pe saport letaa hai usako bolate hain bulish renj shipht"
+R setup E 06:37 | Above 60 first, then 60 acting as resistance: a bearish range shift. | "agar maarket pahale 60 ke oopar hai aur phir 60 ko rejistens banaa detaa hai"
+R setup E 08:28 | The ranges: 60-20 downtrend, 40-20 strong downtrend, 40-60 sideways. | "6020 strang daaun trend 4020 end saaid vej maarket 4060"
+T concept | ways to read RSI (range shifts and ranges) with no entry, stop or target

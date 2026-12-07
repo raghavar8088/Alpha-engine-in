@@ -1,0 +1,7 @@
+video: S454yatZVgc
+topic: india_index
+module: index-intraday
+summary: AlgoBaba (Stoxxo, Hindi, 2022) shows how to load the free TradingView scripts it publishes (Supertrend, moving averages, Bollinger Bands and the like) and fire their alerts through the bridge, demonstrated on MCX crude oil on a 30-second chart with the Supertrend's settings lowered so that signals come quickly, and an example 5% stop and 5% target typed into the tool. A platform demo: no trading method is taught, so no strategy is recorded.
+instruments: MCX crude oil; Bank Nifty futures and options
+timeframes: 30s
+style: intraday

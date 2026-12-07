@@ -1,0 +1,13 @@
+video: 6Y7UVHDeH_U
+topic: india_stocks
+module: intraday-stocks
+summary: Abhijit Paul (Nexxt, June 2017) on opening lows and opening highs: a stock whose day opens at its low (open equals low, 'white open shaven bottom') shows strong bullish sentiment and tends to keep its momentum up, an opening high the mirror; a candle-pattern scanner over about 190 F&O stocks and indices gives the lists at 9:30, and the trade is then taken from any buy (sell) signal on the 15-minute chart, by whatever method the trader uses (his Bollinger-band zones and a 'bias indicator' appear in passing, an 8-point stop in one example). A stock list with no trade plan of its own: G48-01 concept (the desk's J47-01 trades an open-equals-low rule fully).
+instruments: NSE F&O stocks; NIFTY; BANKNIFTY
+timeframes: 1d, 15m
+style: intraday
+= G48-01 | Opening lows (open equals low) for buys and opening highs (open equals high) for sells, then any 15-minute signal
+R setup E 00:48 | An opening low: the day's open essentially equals its lowest point. | "the open of the day is essentially equal to the lowest point"
+R setup E 01:38 | An opening high: the open is also the day's highest point. | "the opening price of the day is also the highest point"
+R entry E 04:27 | Take sell signals on the shorter timeframe, because the higher one says the stock will stay weak. | "if you get any kind of sell signals then you would rather take it because the higher time frames is suggesting that it's likely to stay weak"
+R filter E 07:55 | The list at 9:30 gives the stocks for intraday buys (opening lows). | "Quick List you'll get at 9 30 which will give you a list of stocks for intraday buys"
+T concept | a stock list (open equals low or high by 9:30) with no entry, stop or target of its own: the 15-minute signal can be any method

@@ -1,0 +1,7 @@
+video: CKPk0ro0llE
+topic: india_options
+module: prelive-selling
+summary: Josh Talks Stock Market (Deepak Wadhwa, Hindi, 2024) talks about the mistakes option traders make: taking trades without a reason and a plan, not respecting the stop-loss, moving the stop to cost after 30-40 points of profit and then trailing it, why option sellers hedge, and why selling a straddle at 9:20 is easy but managing it after a 500-point spike is hard. General advice with no complete method, so no strategy is recorded.
+instruments: Bank Nifty options; NIFTY options
+timeframes: intraday
+style: intraday

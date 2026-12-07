@@ -1,0 +1,7 @@
+video: ival0cWJFhA
+topic: india_stocks
+module: intraday-stocks
+summary: Gautam Jha explains what an EMA is (an average 'speed' of the last candles with more weight on the recent ones, e.g. a 9 EMA on 1-minute candles) and says the EMA-based strategies popular in the Indian market are mostly hype that will not make money. An indicator explanation with no strategy.
+instruments: NIFTY; NSE stocks
+timeframes: 1m
+style: intraday

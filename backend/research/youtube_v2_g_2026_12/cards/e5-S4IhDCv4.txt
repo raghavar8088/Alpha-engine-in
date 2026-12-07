@@ -1,0 +1,33 @@
+video: e5-S4IhDCv4
+topic: india_swing
+module: premium-strategies
+summary: A TradeSmart webinar (2017, English with some Hindi, 45 minutes) closing its series with a moving-average swing system on daily charts. Swing highs and lows are the points where price turns. Rules: the stock must be above the 40-period moving average and in an uptrend (higher swing lows); price must come back to touch the moving average; then wait for a swing high to form and buy when price crosses it. The stop is the latest swing low, moved up after the entry under each red bar followed by a green bar; the target is twice the risk after adding two points for slippage and brokerage, or, for beginners, a 6% exit. Examples: Tata Motors, HDFC Bank, Hindustan Unilever; usable by someone who trades once a week.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G89-02 | 40 SMA pullback: above the SMA 40 with higher swing lows, a touch of the SMA, then the next swing high crossed buys; stop the latest swing low, trailed under each red bar followed by a green bar; target 2 x (risk + 2 points)
+R indicator E 27:27 | The 40-period moving average. | "how many periods look at them e-40 that's right 40"
+R filter E 23:31 | Rule one: the stock must be above the 40 moving average ... | "the stock must be above the 40 moving average"
+R filter E 23:46 | ... rule two: it must be in an uptrend. | "it must be in in uptrend so the stock must be going up"
+R filter E 26:04 | An uptrend has higher swing lows. | "an uptrend is when you get higher swing lows"
+R setup E 31:08 | Price must touch the moving average. | "but it must touch the moving average"
+R entry E 31:20 | Then wait for a swing high and get in when it is crossed. | "as soon as this happens wait for a swing high to one get in"
+R setup E 20:35 | A swing high: price goes up and reverses. | "when price goes up and reverses that's a swing high"
+R setup E 20:56 | In bars: up, up, up, then one bar down - the highest point is the swing high. | "price goes up price goes up price goes up and goes down the highest point is a swing high"
+R entry E 31:32 | The next swing high after the touch. | "next swing high we got a diet here"
+R setup E 31:44 | The example: the swing high, a red bar not crossing its high, another red bar not crossing it, then the bar that crossed it was bought. | "red bar which is not cross too high the red bar after that is not cross the eyes"
+R stop E 32:27 | The stop at the latest swing low. | "you can keep it at the swing nose so as we know the latest swing low is right here"
+R target E 32:47 | Risk plus two points for costs, times two, is the target. | "take your enterprise subtracted by your stop-loss price and you will get your risk add two points on that to get your slippage and brokerage use that number and multiply it by two and that number is going to be your target"
+R management E 39:12,39:14 | For every trade: move the stop to the latest swing low - below any red bar followed by a green bar. | "you'll place the stop-loss below any red bar followed by a green bar"
+R market A - | Desk version: the NSE daily pool, long only, held overnight; SMA 40 of the daily closes; the desk's sizing applies. | ""
+R setup A - | A swing high (low) is a day whose high (low) is above (below) the day before's and the day after's (one bar the other way), known when the day after closes; the uptrend is the latest swing low above the one before it. | ""
+R entry A - | A day whose low reaches the SMA 40 while it closes above it is the touch; a close at or under the SMA 40 cancels the setup. The first swing high formed from the touch day on sets the trigger and stays the trigger (a later, lower swing high does not replace it); while the close is above the SMA 40, under the trigger and the swing lows are rising, a stop-buy at the trigger is placed for the next session; once it fills, a new touch is needed. | ""
+R stop A - | Stop at the latest confirmed swing low (no trade when it is not under the trigger); after each completed green day that follows a red day the stop moves up to the red day's low when that is higher (from the next session; no buffer is named); target the trigger plus 2 x (trigger - stop + Rs 2), measured from the trigger; no time exit. | ""
+T with_assumptions | a swing point needs one bar the other way (20:56); the touch is a low at or under the SMA 40 with a close above it; the 'two points' are taken as Rs 2 per share; the trailed stop sits at the red day's low (no buffer is named)
+= G89-03 | 40 SMA pullback, the beginners' exit: the same entry and stop as G89-02, out at 6%
+R entry E 31:20 | Wait for a swing high after the touch and buy its cross. | "as soon as this happens wait for a swing high to one get in"
+R stop E 32:27 | The stop at the latest swing low. | "you can keep it at the swing nose so as we know the latest swing low is right here"
+R target E 33:18 | Beginners exit at 6%. | "you can exit at 6% when the market hits"
+R management E 39:40 | The 6% target with the stop trailed (his HDFC Bank trade left on the trailed stop before 6%). | "the target is six percent and you trail the stop-loss"
+R market A - | Desk version: the entry, stop, trailed stop and conditions of G89-02 (the same code); the target is 6% over the fill. | ""
+T with_assumptions | the same assumptions as G89-02; only the target differs (his alternative for new traders)

@@ -1,0 +1,16 @@
+video: oJxdcI18y3o
+topic: india_swing
+module: premium-strategies
+summary: Streak's "How to Backtest" episode 9 (Hindi, 10 minutes): the Bollinger Band price breakout - when price breaks out above the upper band the move may continue; on Streak, CNC on daily candles, entry when the close crosses above the upper Bollinger Band (UBB), a 5% stop-loss and a 10% target; backtested on a few stocks (Piramal Pharma, HCL Tech among them) from December 2019 to December 2024. The band settings are Streak's defaults (not said).
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G99-02 | Streak upper Bollinger Band breakout (CNC, daily): the close crossing above the upper band; stop 5%, target 10%
+R entry E 04:15 | Entry: close price crosses above ... | "kloj praais ye mainne kloj praais selekt kar liyaa isake baad main yahaan pe sarch karoongaa kroses abab"
+R entry E 04:25 | ... the upper Bollinger Band (UBB). | "yoobeebee yaanee ki apar banjar baind"
+R timeframe E 03:31 | One day: the strategy runs on the daily timeframe. | "ise selekt kar doongaa van de to abhee hamaaree stretajee delee taaim phrem pe ran hogee"
+R stop E 04:38 | A 5% stop-loss and a 10% target. | "ham log apanaa stop los 5 par kaa leke chalenge end taaraget prophit ham log yahaan pe apanaa 10 par kaa leke chalenge"
+R market A - | Desk version: the NSE daily pool, long only, held overnight (CNC); Bollinger Bands (20, 2) of the daily closes (Streak's default, not said); the desk's sizing applies. | ""
+R entry A - | Buy at the next session's open after a daily close crossing above the upper band (the previous close at or under the band). | ""
+R stop A - | Stop 5% under the fill, target 10% over the fill; no time exit. | ""
+T with_assumptions | the band's length and width are Streak's defaults (20, 2), not stated; the universe is the desk's daily pool

@@ -1,0 +1,30 @@
+video: PCu_JwqWRrY
+topic: india_stocks
+module: intraday-stocks
+summary: A Tradetron webinar (English, 39 minutes) building an inside-bar strategy on the NIFTY 50 stocks list with 15-minute candles: when the 9:30-9:45 candle is inside the 9:15-9:30 candle (the first candle's high above the second's and its low below), buy when the price crosses above the first candle's high (short when it crosses below its low); the stop is the first candle's other end; the target 1:1 (the first candle's range added to the entry), or 1:2 / 1:3 by multiplying the range, or percentages (2% target, 1% stop); one entry per direction per stock a day (a long and a short both allowed), so with the two sets a stopped long reverses into the short; open positions are squared off at 15:10. Quantity by value (Rs 20,000) or by risk (Rs 2,000 a trade). The Q&A covers partial exits, reversals and option strikes.
+instruments: NSE stocks (NIFTY 50)
+timeframes: 15m
+style: intraday
+= G96-05 | Inside bar on 15 minutes: the 9:30 candle inside the 9:15 candle, the first candle's high crossed buys (its low sells), stop at its other end, 1:1; one long and one short a day (stop and reverse)
+R setup E 02:06 | 15-minute candles: the first candle's high and low beyond the second candle's. | "we'll use 15-minute candles so first 15-minute candles I in low is greater and lower than second candles high in lieu"
+R market E 02:27 | The NIFTY 50 stocks list. | "I'll select negative 50 stocks"
+R setup E 04:31 | The first candle 9:15-9:30, the second 9:30-9:45. | "if my first candle is 9:15 to 9:30 second candle movie 9:30 to 9:45"
+R entry E 05:20 | With the inside bar on the second candle, buy when the LTP crosses above the first candle's high. | "I want to consider only stocks in which inside bar has has formed on the second candle if this is true then I want to buy if LTP crosses above first candidates high value"
+R entry E 15:03 | The short side: the same conditions with the signs changed. | "to create the short sale offer you can just copy and paste the conditions and change the signs"
+R stop E 09:31 | Exit when the LTP goes below the first candle's low. | "LTP pose below this wall below value then I"
+R target E 10:23 | The range added to the entry: 1:1. | "this setup will give me 1 is to 1"
+R management E 13:31 | No second entry in the same set after its target or stop. | "if you want to restrict a particulars stock to be traded only once a day"
+R management E 15:45,15:51 | A long and a short are both allowed, at most one entry per direction per stock (the per-direction restriction is what he builds, 16:30). | "I want to restrict to one field in per direction per stock"
+R management E 34:33,34:42 | With the two sets the short's entry is the long's exit: a stopped long is reversed into the short. | "automatically my long position will be existed in short position will be taken"
+R exit E 19:31 | Open positions are squared off at 15:10 (universal exit). | "then in the evening if positions are open so this will exit the positions after three 10 Universal exit"
+R market A - | Desk version: the NIFTY 50 stocks of the NSE 15-minute pool (L.NIFTY50), long and short, intraday; the desk's sizing applies (not Rs 20,000 or Rs 2,000 of risk). | ""
+R entry A - | After the 09:30 candle closes inside the 09:15 candle (a lower high and a higher low), a stop-buy at the 09:15 candle's high and a separate stop-sell at its low, each re-placed after every 5-minute row from 09:45 while its direction has not traded that day, valid to the 15-minute candle starting before 14:45 (no cut-off is said); the desk places an order only while flat, so after a stop the other side is live from the second row on (the video reverses at once). | ""
+R stop A - | Stop at the 09:15 candle's other end; target the 09:15 candle's high plus its range (long) or its low minus its range (short), the video's own level; at most one long and one short a stock a day. | ""
+T with_assumptions | the entry window after 09:45 is the desk's (no cut-off is said); the reversal after a stop comes one 5-minute row late (the desk holds one position at a time); the percentage exits (2% / 1%) shown as alternatives are not coded
+= G96-06 | Inside bar on 15 minutes, the 1:2 variant: the same entry and stop, the target twice the first candle's range
+R entry E 05:20 | With the inside bar on the second candle, buy when the LTP crosses above the first candle's high. | "I want to consider only stocks in which inside bar has has formed on the second candle if this is true then I want to buy if LTP crosses above first candidates high value"
+R target E 10:44 | For 1:2 or 1:3 multiply the range. | "you want to 1 is to 2 or 1 is to 3"
+R target E 11:24 | His example: a range of 10 points times 2 added to the high of 100 gives the 120 target. | "10 points into 2 is 20 points plus my a value which which was 100 so I am selling 120 as my target profit"
+R management E 15:51 | At most one entry per direction per stock a day (a stopped long reverses into the short). | "I want to restrict to one field in per direction per stock"
+R market A - | Desk version: the code of G96-05 (separate long and short orders, one per direction a day) with the target at the 09:15 candle's high plus twice its range (its low minus twice, short). | ""
+T with_assumptions | the same assumptions as G96-05; the 1:3 option is not coded

@@ -1,0 +1,14 @@
+video: V6fWGU72SbY
+topic: india_index
+module: index-intraday
+summary: Trend Trader Karan (2019) on an intraday trend method with the MACD (12, 26, 9) and the 200 EMA: the 200 EMA's slope gives the trend (rising: buys only, falling: sells only); a MACD-line cross above the signal line is the buy signal (below it the sell), crosses far from the zero line being better for sells; the stop goes beyond the swing low (high); Bank Nifty examples run 800-1,700 points and a live Escorts trade is shown; never trade against the trend. No target or exit rule is given (the trade simply runs until the stop) and the swing points are read on the chart: G43-01 incomplete (the chart is on 30-minute candles, 05:32 and 13:55).
+instruments: BANKNIFTY; NSE stocks
+timeframes: 30m
+style: intraday
+= G43-01 | MACD cross in the 200 EMA's direction (buys when the 200 EMA rises, sells when it falls), stop beyond the swing
+R indicator E 02:50 | Two indicators: the MACD and the 200 EMA. | "intraade men tred karane ke lie hamen do indiketars kaa yooz karanaa hogaa"
+R indicator E 05:44 | The MACD keeps its defaults: fast 12, slow 26, signal 9. | "phaast emae 12 slo emae 26"
+R filter E 06:04 | When the 200 EMA slopes up the trend is up: no selling, only buying opportunities. | "jab ye 200 de kee mooving evarej kaa slop apasaaid hoegaa tab trend ap hoegaa"
+R entry E 07:26 | The MACD line crossing the signal line from below gives the buy signal. | "jabhee bhee emaeseedee laain signal laain ko neeche se oopar kros ovar karegee yah hamen baay kaa signal degaa"
+R stop E 08:51 | The stop goes beyond the swing high or swing low (below the swing low for a buy). | "hamen stop los hameshaa apane sving haaee yaa sving lo ke oopar yaa neeche ples karanaa hai"
+T incomplete | no target or exit rule is given (the trade runs until the swing stop is hit, 13:27) and the swing points are read on the chart; the timeframe is said: 30-minute candles (05:32, 13:55)

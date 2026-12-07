@@ -1,0 +1,7 @@
+video: -Cfdzz45rvg
+topic: india_options
+module: options
+summary: A Quantiply platform tutorial (Hindi, 13 minutes) on configuring its new range-breakout feature for Bank Nifty options: choosing call and put legs by strike or premium (e.g. premium above Rs 100), building the range on the option's own chart (interval high for buying, interval low for selling) between a start and an end time (9:20 to 10:00 in the example), and setting the target and stop in points, percent or as a percentage of the range. The presenter says the times and numbers are random and that this is a configuration walk-through, not a strategy. No strategy.
+instruments: Bank Nifty options
+timeframes: -
+style: intraday

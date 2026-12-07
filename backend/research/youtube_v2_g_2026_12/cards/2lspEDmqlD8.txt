@@ -1,0 +1,15 @@
+video: 2lspEDmqlD8
+topic: india_stocks
+module: intraday-stocks
+summary: Harsh Bhagat's smart-money setup (despite the 15-minute title, the examples are mostly daily charts, e.g. Britannia): a break of structure made by a big 'imbalance' candle marks the order block at the recent low (or the last opposite candle) and a fair value gap around it; together they form the point of interest; a Fibonacci from the swing low to the high gives the premium area (sell above 0.618) and the discount area (buy below); enter on a confirming candle at the point of interest, stop beyond the order block where the liquidity sits, target the previous swing (about 1:2 to 1:3 shown). Every level is marked on the chart by eye: G36-03 incomplete. He suggests starting on higher timeframes, as intraday is volatile.
+instruments: NSE stocks; NIFTY
+timeframes: 15m, 1d
+style: swing
+= G36-03 | Order block + fair value gap (point of interest) after an imbalance break of structure, in the Fibonacci discount / premium area, a confirming candle, stop beyond the block, target the last swing
+R setup E 04:18 | A break of structure with an imbalance candle makes the recent low an order block. | "strakchar imanbailens kaindal ke saath ho rahaa hai isakaa matalab yah hai"
+R setup E 06:27 | The high of the candle before the imbalance candle and the low of the one after mark the fair value gap. | "jo bhee imanbailens kaindal hogee usase ek kaindal pahale kaa haaee aur ek ek kaindal baad kaa lo"
+R setup E 16:10 | Order block plus fair value gap is the point of interest. | "pheyar vailyoo gaip aur OB ko jab aap milaa dete ho"
+R entry E 21:18 | Above 0.618 of the Fibonacci is the premium area: sell only there, after a red confirming candle. | "agar mujhe sel karanaa hai to preemiyam eriyaa ke andar hee sel karanaa hai"
+R stop E 17:33 | The stop goes beyond the liquidity under the zone. | "saaree likviditee yahaan hai isalie hamane yahaan par stop los lagaayaa"
+R entry E 19:05 | In the example he enters on a green confirming candle in the zone; the target is near the earlier high (about 1:2). | "is eriyaa men agar aap dhyaan se dekhenge ek green kaindal kanpharmeshan milee"
+T incomplete | the break of structure, the 'imbalance' candle, the order block, the fair value gap, the swing points for the Fibonacci and the target swing are all marked on the chart by eye; the video's own examples are mostly on daily charts despite the 15-minute title

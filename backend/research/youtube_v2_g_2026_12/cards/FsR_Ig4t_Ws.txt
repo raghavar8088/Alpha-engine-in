@@ -1,0 +1,14 @@
+video: FsR_Ig4t_Ws
+topic: india_index
+module: index-intraday
+summary: Nooresh Merani reviews the golden cross on NIFTY's daily chart (June 2016): the 50-day moving average crossing above the 200-day (a death cross the other way) is walked through from 2003 to 2016, finding repeated whipsaws of 10-18%, signals 20-40% late after tops and bottoms and long consolidations after them; he is not a believer and prefers price-action chart patterns. A review that rejects the signal, not a method he teaches (and a positional index signal, not an intraday one): G46-01 concept.
+instruments: NIFTY (spot)
+timeframes: 1d
+style: positional
+= G46-01 | NIFTY golden cross / death cross (50 / 200 DMA), reviewed and rejected
+R indicator E 00:36 | The shorter moving average is the 50 DMA. | "the shorter term moving average would be 50 dma"
+R setup E 00:46 | A golden cross: the 50 DMA crossing the 200 DMA on the upside. | "whenever the red moving average crosses the blue moving average that is the 200 day on the upside"
+T concept | a review of the 50 / 200 DMA crosses on NIFTY since 2003 that rejects them (whipsaws, late signals); he trades price-action patterns instead and gives no method of his own here
+C performance | 05:35 | the death cross of 2008 came about 20-25% below the top: far too late | his chart review, not verified | "that's way too delayed a signal"
+C performance | 10:10 | a golden cross mostly shows a market that has already bottomed | his chart review, not verified | "Golden Cross is an indication of a market already bottomed out"
+U He says he is not a big believer in golden and death crosses: "I'm not a big believer in Golden Cross and a death cross rather look at Price action".

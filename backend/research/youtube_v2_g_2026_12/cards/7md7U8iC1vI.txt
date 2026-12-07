@@ -1,0 +1,44 @@
+video: 7md7U8iC1vI
+topic: india_index
+module: index-intraday
+summary: Josh Talks Stock Market (Pooja Wadhwa, Hindi, 2024), a housewife trader, tells her story and her methods. Intraday she trades the 09:30-09:45 candle (her husband used 09:15-09:30): a break of its high is bought and of its low sold in futures, where about 100 points follow; her own twist sells the at-the-money put on a high break and the call on a low break, with a 50-point target and a stop of 50 points or the candle's other end. A second idea sells calls when price above the 15-minute Bollinger band is rejected (puts at the lower band), back inside the band, with an optional 100-point stop she does not use. Positionally she holds Bank Nifty futures hedged with a put, averaging only after a 1,000-point fall, at most three lots per Rs 10 lakh. The futures version of the 09:30 candle is coded on Bank Nifty points (her index); the option version is blocked for the option-chain book.
+instruments: Bank Nifty futures; Bank Nifty options
+timeframes: 15m
+style: intraday
+= G65-01 | The 09:30-09:45 candle broken either way in futures: stop-entries at its high and low, stop at its other end, 100 points (Bank Nifty)
+R setup E 23:48 | Trade the candle that starts at 9:30 and ends at 9:45. | "9930 se jo kaindal shuroo huee hai aur 945 pe jo khatm huee hai hamen us kaindal pe tred lenaa hai"
+R entry E 23:52 | Buy as soon as its high breaks, sell as soon as its low breaks. | "jaise hee usakaa haaee kategaa hamen baay karanaa hai jaise hee usakaa lo kate tegaa hamen sel karanaa hai"
+R entry E 25:28 | In futures: buy on the high break, sell on the low break. | "945 kaa jaise hee kaindal kaa haaee karataa hai phyoochar baay karate hain aur usakaa lo karataa hai to phyoochar sel karate hain"
+R target E 24:27 | Futures give about 100 points after the break. | "usamen haaee katate ke saath hee aapako 100 point phyoochar men mil jaate the"
+R stop E 26:39 | Stop-loss 50 points or the same candle's high (the other end). | "esael men 50 points lagaa ke rakhatee thee yaa usee kaindal kaa haaee lagaa ke rakhatee thee"
+R setup E 25:14 | Her husband first used the 9:15-9:30 candle. | "shuroo men vo 915 too 930 men karate the"
+R market E 33:19 | She trades Bank Nifty. | "main to baink niphtee karatee"
+R market A - | Desk version: Bank Nifty index points on one-minute rows (her futures); the desk's sizing; out at 15:10. | ""
+R entry A - | At 09:45 (the 09:30-09:44 one-minute rows complete the candle): a stop-buy 0.05 above its high and a stop-sell 0.05 below its low, the first to trigger cancelling the other, valid until 14:45; one trade a day. | ""
+R stop A - | At the candle's other end (its low for a long, its high for a short). | ""
+R target A - | 100 points from the fill; otherwise out at 15:10. | ""
+T with_assumptions | the futures version's stop is the candle's other end she gives for her option trades; the 100 points are her stated futures move; the order's validity to 14:45, the tick buffer and one trade a day are not in the video; the index (Bank Nifty) is hers from the positional part
+V stop | R5 | 26:39 | the stop is said for her option sells (50 points or the candle's high); for a very big candle she switches to price action, not defined | the candle's other end
+V target | R4 | 24:27 | '100 points' is what she says futures give, not called a target | 100 points
+C performance | 25:11 | the strategy is profitable 70% of the time | not stated | "to us stretejee men 70 par prophit aataa hai"
+= G65-02 | Her option twist of the 09:30-09:45 candle: the at-the-money put sold on a high break, the call on a low break, 50-point target, stop 50 points or the candle's other end
+R entry E 26:03 | Market going up, high broken: she sells the at-the-money put. | "agar maarket oopar jaa rahee hai haaee kategaa to main et d manee kaa put opshan bech detee hoon"
+R entry E 26:06 | Low broken: she sells the call. | "agar lo katataa thaa to main kol opshan bech detee"
+R stop E 26:39 | Stop 50 points or the same candle's high. | "esael men 50 points lagaa ke rakhatee thee yaa usee kaindal kaa haaee lagaa ke rakhatee thee"
+R target E 28:34 | A 50-point target and a 50-point stop. | "to ab main 50 points kaa taaraget rakhatee hoon 50 points kaa esael rakhatee hoon"
+R stop E 26:39 | A very big candle makes the stop too big: read price action then. | "agar vo kaindal jo hai vo bahut jyaadaa baree banee huee hai to ab usakaa haaee lagaaoge to aapakaa esael bahut baraa ho gayaa"
+T blocked | OPTIONS (option-chain book: a later phase): the at-the-money Bank Nifty put (call) sold on a break of the 09:30-09:45 candle's high (low), 50 premium points target, stop 50 points or the candle's other end
+= G65-03 | 15-minute Bollinger band rejection: price above the upper band rejected twice, sell the call (the put at the lower band), back inside the band
+R timeframe E 31:09 | Bands on the 15-minute chart. | "minat ke chaart pe aap jo hai baind lagaate hain"
+R setup E 30:23 | Above the upper band and rejected twice, price must come back inside. | "jab vo praais apar baind ke oopar hai aur vaheen se do jagah se ek baar rijekt huaa hai to alteemetalee use andar aanaa hee aanaa hai"
+R entry E 30:31 | Sell the call there with a 100-point stop or your own risk. | "aap vahaan kol bech ke baith jaaie ek esael lagaa deejie 100 point kaa yaa jitanaa aapakee risk epetaait hai"
+R stop E 30:31 | She herself puts no stop in this case. | "aise kes men main to esal naheen lagaatee hoon"
+R entry E 31:49 | A long wick at the lower band: sell the put or buy futures at once. | "agar long vik banaaee hai turant tred le lo aap vahaan pe yaa to put bech do yaa aap phyoochar baay kar lo"
+R target E 31:51 | About 100 points in futures, 50 in option selling. | "phyoochar men 100 point milenge aur opshan sel karane men 50 point milenge"
+T incomplete | the rejection is read by price action (two rejections, a long wick), the band settings are not said, the target is 'back inside the band' and she uses no stop; mostly an option-selling idea
+= G65-04 | Positional Bank Nifty futures hedged with a put, averaged only after a 1,000-point fall, at most three lots per Rs 10 lakh
+R management E 19:07 | No averaging until Bank Nifty is 1,000 points below her level. | "jab tak mere leval se baink niphtee 1000 point neeche naheen karekt ho jaatee thee tab tak main usako evarej naheen karatee thee"
+R management E 19:48 | A put bought against the futures. | "too ek kaam kar isake saamane naa ek put le le"
+R sizing E 20:35 | At most three futures on Rs 10 lakh. | "10 laakh pe main teen se jyaadaa phyoochar naheen karoongee"
+R setup E 21:34 | She still follows it, as a positional strategy. | "aaj bhee main vahee stretejee pholo karatee hoon haan lekin vo stretejee pojeeshanal hai"
+T concept | a positional money-management habit (hedged futures, averaging rules); no entry signal, stop or exit

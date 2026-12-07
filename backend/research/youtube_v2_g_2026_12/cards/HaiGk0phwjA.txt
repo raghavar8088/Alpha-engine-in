@@ -1,0 +1,7 @@
+video: HaiGk0phwjA
+topic: india_index
+module: index-intraday
+summary: "The Long & The Short" scalping part 2 on the In The Money by Zerodha channel (Sandeep Rao, English, 16 minutes): intraday market-structure statistics for NIFTY on 3-minute data - the day split into three segments (9:15-11:27, 11:30-1:27, 1:27-3:30), how the day's range develops across them, and a definition of trend days (each segment extending the day's high or low by at least 10% of the day's range, plus a conviction condition) versus mean-reverting days. He says entry and exit rules will come in a later episode. No strategy.
+instruments: NIFTY
+timeframes: 3m
+style: intraday

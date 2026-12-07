@@ -1,0 +1,17 @@
+video: xbeju3ZIpXM
+topic: india_swing
+module: premium-strategies
+summary: Kotak Stockshaala (Pranav VK, English, 6 minutes): a three-step swing entry check. (1) Structure: higher highs and higher lows with the 20 and 50 moving averages (simple or exponential, the trader's choice) sloping up; (2) a trigger zone: price at a key support or at a breakout from a base, never in "no man's land"; (3) a confirmation candle - a bullish engulfing, a bullish outside bar, an inside bar with a breakout or a three-bar reversal - on above-average volume, entered only after the candle closes. The stop is to be planned before the trade and placed right after entry, but where is not said; no target or exit is given (good risk to reward is asked for). One example (Mazagon Dock, simple 20 and 50 moving averages).
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G83-04 | Three-step swing entry: an uptrend structure with rising 20 / 50 moving averages, price at a support or base-breakout zone, a bullish confirmation candle on above-average volume
+R setup E 01:21 | Step one: higher highs and higher lows ... | "Is the price marking higher highs and higher lows?"
+R filter E 01:29 | ... with the 20 and the 50 moving averages sloping up. | "Are the 20 as well as 50 moving averages sloping up?"
+R setup E 01:54 | Step two: price at a key support or a breakout from a base ... | "You want the price to approach a key support region or a breakout where there is base formation"
+R filter E 02:01 | ... no trade in no man's land. | "If the price is in no man's land, which means not near any zone, then that is when you're not going to trade"
+R entry E 02:24 | Step three: a bullish outside bar, an inside bar with a breakout, a three-bar reversal (or a bullish engulfing) ... | "candle, a bullish outside bar, an inside bar along with breakout, or a three-bar reversal"
+R filter E 02:35 | ... on above-average volume. | "back it up with above-average volume"
+R entry E 05:01 | Enter only after the candle closes. | "enter only after the candle closes"
+R stop E 04:38 | Plan the stop before and place it right after entry (its level is not said). | "plan it beforehand and enter the stop loss right after you enter the trade"
+T incomplete | no stop level and no target or exit are stated; the support zone and the base are read on the chart

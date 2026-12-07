@@ -1,0 +1,12 @@
+video: 5FzKn2wcCZ0
+topic: india_index
+module: index-intraday
+summary: Trend Trader Karan (2022) on a NIFTY Supertrend strategy with changed settings, long only (buy on the Supertrend's buy signal, exit on its sell signal, never short), held as long as the trend runs (15 days to two months), with a TradingView backtest he reads as 83.33% winners. The Hindi auto-captions are badly garbled: the chart's timeframe ('niphtee-50 minat', '5 minats', 'chhuttee minat') and the Supertrend length and factor ('Paytm lenth', 'phaiktar 0') cannot be read: G43-02 incomplete. The backtest figures are claims, not results for this book.
+instruments: NIFTY
+timeframes: 1d
+style: positional
+= G43-02 | NIFTY Supertrend with changed settings, long only: buy on its buy signal, exit on its sell signal
+R entry E 06:13 | Long only: buy on the buy signal, exit (no short selling) on the sell signal. | "short seling bilkul naheen karanee hai"
+R exit E 02:46 | A big trend can run 15 days, 20 days, a month or two. | "15 din 20 din se lekar ek maheenaa do maheenaa abhee tren chalate hain"
+T incomplete | the Supertrend's length and factor and the chart's timeframe are garbled in the auto-captions ('Paytm lenth', 'phaiktar 0', 'niphtee-50 minat'), so the signal cannot be set up; the stop is only the Supertrend's own reversal
+C win rate | 18:00 | 83.33% winning trades in his TradingView backtest | his backtest | "83.33 poshan vining stretajee hai"

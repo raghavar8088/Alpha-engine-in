@@ -1,0 +1,25 @@
+video: CTgEKVr0XHc
+topic: india_swing
+module: premium-strategies
+summary: A 5paisa master class with Vishal Mehta (CMT, English, 57 minutes) on combining indicators. MACD divergence: price makes a new low while MACD rises; a trend line on the swing is drawn and a close beyond it confirms; the stop is the previous bar's low, the reward taken at 1:1.5 to 1:3 by judgment. Bollinger Bands with RSI: W (M) patterns with an RSI divergence, the breakout over the W's horizontal line or a close back outside the band, stop at the previous bar. The squeeze: Bollinger Bands inside the Keltner channel warn of a breakout. NR4 / NR7: the narrowest range of 4 (7) days, buy above its high, sell below its low, the stop at the range's other extreme; no target or exit is given. Examples on daily stock charts and Bank Nifty 5 minutes.
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 5m, 1d
+style: swing
+= G87-04 | MACD divergence with a trend-line break: price at a new low with a rising MACD, a close beyond the swing's trend line enters, stop at the previous bar's low
+R setup E 26:08 | MACD rising while prices fall. | "the mscd is actually going up whereas the prices are actually going down"
+R entry E 26:39 | A close beyond the trend line confirms the momentum. | "once this got triggered here closing about the trend line that means the momentum is now got confirmed"
+R stop E 26:55 | The previous bar's low is the stop. | "i will put just one stop one bar low previous bar low as my stop loss"
+T concept | the swing points and the trend line are drawn by eye; no target or exit beyond 'good risk to reward'
+= G87-05 | Bollinger Band W pattern with an RSI divergence: the breakout over the W's horizontal line (a close outside the band), stop at the previous bar's low
+R entry E 23:51 | The breakout also closed above the Bollinger Band. | "along with the breakout it also closed above the bollinger band"
+R stop E 33:29 | A horizontal line on the W; on its breakout the stop below the previous bar's low. | "as a trader my job is to put a horizontal line once this is a breakout i put my stop loss just above below the previous bar low"
+T concept | the W and M patterns and the RSI divergence are read on the chart; no target or exit
+= G87-06 | Bollinger squeeze inside the Keltner channel: a breakout is likely
+R setup E 43:25 | Bollinger Bands inside the Keltner channel: volatility has shrunk ... | "the bollinger bands squeezes into the keltner channel that means the volatility has shrinken a lot"
+R setup E 43:25 | ... a breakout is very likely. | "there is a very very very high chance there is going to be a breakout"
+T concept | a volatility warning with no entry, stop or exit
+= G87-07 | NR4 / NR7: the narrowest range of 4 (7) days, buy above its high, sell below its low, stop at the other extreme
+R setup E 49:52 | NR4 is the narrowest range of four days, NR7 of seven. | "an nr foot pattern would be the narrowest range in the four days and nr7 pattern would be the narrowest range in the seven days"
+R entry E 50:00 | Buy above the narrow day's high, sell below its low ... | "you identify nr4 and nr7 pattern buy on the move high of the narrow range day sell below the low of the narrow range day"
+R stop E 50:09 | ... the stop at the range's extreme. | "and stop loss is the range extreme"
+T incomplete | no target or exit is stated for the breakout (only the stop); the trigger's life is not said

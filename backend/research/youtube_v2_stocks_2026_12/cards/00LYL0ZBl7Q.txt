@@ -1,7 +1,18 @@
 video: 00LYL0ZBl7Q
 topic: india_stocks
 module: intraday-stocks
-summary: Groww Telugu: how to find stocks for intraday trading (the owner's pointer). The only caption track is an English auto-caption of Telugu speech with 72 words: unreadable, so no rule can be taken.
-instruments: NSE stocks
-timeframes: intraday
+summary: Groww Telugu (Telugu Trader Shyam): how to find stocks for intraday trading (the owner's pointer, 2023, Telugu, 15 min). The only caption track is a 72-word English auto-caption of Telugu speech (unreadable); the Whisper transcript of 6 Dec (large-v3-turbo, Telugu, 562 words) is mostly repetition loops (nearly all of 00:00-02:30, 04:00, 04:34-05:34, 06:34, 08:04, 09:34, 12:40-13:40 and 15:10). Readable, through garbled words: intraday means closing the position the same day, profit or loss (04:30); the stocks come from the pre-market (09:04) - the top losers are taken (10:04); NIFTY's gap against its previous close (10:34); "after a gap up NIFTY is more likely to come back down" (11:34), though not every time (11:40); the rules and conditions follow (12:10): the first 15-minute candle, its high and low marked with horizontal lines (13:10), and vice versa for the other side (14:10); paper trade first (14:40). Which list is bought or sold on which NIFTY gap, the trigger at the 15-minute lines, the stop and the target cannot be read, so the method is incomplete.
+instruments: NSE stocks (pre-market top losers)
+timeframes: 15m
 style: intraday
+= J85-02 | Pre-market top losers with NIFTY's gap, traded at the first 15-minute candle's high and low (the side, trigger, stop and target cannot be read)
+R setup I 09:04 | The stocks come from the pre-market (read through garbled words). | "ప్రి మర్కేట్ అంతారాన మాటా ప్రి మర్కేట్ లో"
+R filter I 10:04 | The top losers are taken. | "లూజర్ ఉంటరో అంటి టోప లూజర్ లూన్టి టోస్టక్ నీ ఏవితుంనే అవి తీస్కుండి"
+R filter I 10:34 | NIFTY's gap up (against its previous close) is checked. | "ఉక్క వేల నిఫ్టి గాప ప్టి తెల్సుకాద"
+R entry I 11:04 | On a gap up, the top losers - "should we buy them?" - the answer is garbled. | "గాప ప్ప్ అయితే గాన్కా మను ఏరేదే టోప లూద్నారో వాట్ ని మను బాయ చేయలాన మటా విట్ ని మనం బాయ చేస్తం"
+R filter I 11:34 | After a gap up, NIFTY is more likely to come back down (profit booking). | "గాపారింది మల్లే నిఫ్టి కింది రావడాన్కి చాంసేతే ఎకువు ఉంటాయి"
+R setup I 13:10 | The first 15-minute candle: its high and low marked with horizontal lines. | "ఇక్కడ ఫాస్తు 15 మినిట్ కాండిలేదేతు ఉందు"
+R entry I 14:10 | Vice versa: the same in reverse when the buy condition is (not) met - garbled. | "వాఇస్వర్సా సేమ రివర్సలో ఉక్కు వేల బాఇ చేయాల్సిన కండిశన"
+T incomplete | the Whisper transcript (large-v3-turbo, 6 Dec, Telugu) is mostly repetition loops; readable through garbled words: the pre-market top losers, NIFTY's gap against its previous close and the first 15-minute candle's high and low lines; which list is bought or sold on which NIFTY gap (11:04 is garbled), the trigger at the lines, the stop and the target cannot be read (12:40-13:40 is a loop)
+U 13:10: "ఉక్కం హారిజంటల్ లఈనేతే డ్రా" (draw a horizontal line) - the line's use is cut off by the loop that follows
+U 14:40: "మిరు విచ్వల్ పప టేడింగ్ లాగ్ తేడు" - paper (virtual) trading first, for a minimum period whose length is garbled

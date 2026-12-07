@@ -1,0 +1,23 @@
+video: _P-imGNAUNY
+topic: india_options
+module: options
+summary: Subasish Pani (Power of Stocks) on Pushkar Raj Thakur's channel: option buying on Bank Nifty momentum. Morning system: between 9:15 and 10:30, buy an option when the index breaks the previous day's resistance (or support) with momentum, the stop at the last swing, the first target at the next support or resistance (booked within minutes in his example); strike at the money for a quick move, slightly in the money when afraid. Afternoon system: after 12:30, when Bank Nifty breaks the day's high or low, buy a Rs 30-40 option in that direction with a Rs 10 premium stop and plan for double to triple; he expects three or four of ten such trades to work. Both are option-buying methods: the morning one's levels are picked on the chart (G31-05 incomplete), the afternoon one is complete on the premium (G31-06 blocked: OPTIONS).
+instruments: BANKNIFTY options
+timeframes: 5m, 2m
+style: intraday
+= G31-05 | Morning breakout of yesterday's levels (9:15-10:30): an option bought when Bank Nifty breaks the previous day's resistance or support, stop at the last swing, target the next level
+R session E 03:38 | Trade between 9:15 and 10:30. | "9:15 se lekar 10:30 ke andar hamako tred karanaa hai"
+R setup E 02:08 | The first thing is yesterday's resistance. | "pharst thing kal kaa rejistens yahaan pe thaa"
+R setup E 10:02 | Everyone remembers the previous day's prices: they are the reacting levels. | "preeviyas de kaa praais sabako yaad rahataa hai"
+R entry E 11:25 | When a resistance breakout or a support breakdown comes, trade it, before 10:30. | "rejistens brek aaut e rahaa hai ye saport men brek daaun e rahaa hai to yoo kain tred vo bhee 10:30 se pahale pahale"
+R stop E 03:38 | The entry came as the last swing broke down while the upper swing held. | "laast sving neeche brek kiyaa oopar kaa sving intaikt hai lo shipht ho rahaa hai neeche kee taraph"
+R target E 04:20 | The first target is the support identified beforehand. | "saport to yahaan tak ham log kaa pharst taaraget ho jaanaa chaahie"
+R entry E 07:04 | For a quick move buy at the money; with a clear big trend slightly in the money. | "aapako ekadam mani par karanaa paregaa kyonki aap jaldee nikalane vaale ho"
+T incomplete | the previous day's resistance and support are turning points picked on the chart (not its high and low), and the target is the next level picked the same way; an option-buying method (OPTIONS (option-chain book: a later phase)) in any case
+= G31-06 | After 12:30, Bank Nifty breaking the day's high or low: a Rs 30-40 option bought in that direction, Rs 10 premium stop, target double to triple
+R entry E 08:20 | After 12:30, if Bank Nifty breaks the high or the low, buy a Rs 30-40 option in that direction. | "12 30 ke baad agar baink niftee yaanee niftee idhar haaibrid karen yaa lo brek karen aap usee daayarekshan men"
+R stop E 08:20 | A Rs 10 stop-loss on the premium. | "datto ke lie ₹10 kaa esael lagaa ke"
+R target E 08:20 | Plan for at least double or triple. | "dabal aur tripal minimam utanaa taaraget aapako plaan karanaa hai"
+R market E 09:00 | The strike is 100-200 points out of the money, so a 200-point move can multiply the premium. | "haardalee aapakaa straaik praais 100 200 point neeche hogaa 5 gunaa"
+T blocked | OPTIONS (option-chain book: a later phase): the entry is on the index (a break of the day's high or low after 12:30) but the instrument, the Rs 30-40 strike choice, the Rs 10 stop and the 2-3x target are all on the option premium
+C hit rate | 09:00 | three or four of ten trades work, with large multiples | his expectation | "aap 10 baar tred log chaar baar chalenge yaa teen baar chalenge"

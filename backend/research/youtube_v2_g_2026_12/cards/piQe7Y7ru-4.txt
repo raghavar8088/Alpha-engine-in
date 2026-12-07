@@ -1,0 +1,12 @@
+video: piQe7Y7ru-4
+topic: india_swing
+module: premium-strategies
+summary: "The Long & The Short" episode 16 on the In The Money by Zerodha channel (Sandeep Rao, English, 16 minutes) on mean reversion: its history (Galton, Dow's secondary reactions, Lane's stochastics, Keltner channels, Bollinger Bands), standard deviation and distributions (NIFTY's 2025 gaps as the example) and a discretionary reading of Bollinger Bands (20, 2) on NIFTY daily: band touches are not buy or sell signals; in a flat-to-gently-sloping, stable-volatility regime a quick rejection back inside a band suggests exhaustion, and with an index's upward drift the lower band marks zones to watch for a reversion to the 20-period average. He stresses the approach cannot be mechanical; rules are left for later episodes.
+instruments: NIFTY
+timeframes: 1d
+style: swing
+= G79-04 | Bollinger mean reversion (discretionary): in a flat, stable regime a rejection back inside a band suggests a reversion toward the 20-period average
+R indicator E 10:49 | The mean is the middle band, a 20-period SMA. | "this mean is the middle band, typically a 20 period simple moving average"
+R setup E 10:08 | A band touch is not by itself a buy or a sell. | "a price touching the upper band is not automatically a sell and a price touching the lower band also is not automatically a buy"
+R setup E 13:52 | The approach cannot be mechanical. | "This approach cannot be mechanical"
+T concept | a discretionary reading of the bands and the market regime; no entry, stop or exit rule (rules are promised for later episodes)

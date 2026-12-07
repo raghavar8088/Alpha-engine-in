@@ -1,0 +1,45 @@
+video: tvZLKu6p0ig
+topic: india_index
+module: index-intraday
+summary: Harsh Bhagat's VRS ('volatility reversal') strategy, part 1, for NIFTY and Bank Nifty from 9:15 on 5-minute candles with the Bollinger Band (middle line the 20 SMA): when the first three candles all close outside the band on one side (open and close outside, at least the close) and the second and third stay within the first candle's range (its body in his examples, which also measure the first candle by its body: 69 points against 136 with the wick), trade back towards the band: if the first candle is 30-35 points or less, enter as its far end breaks (its low after a gap-up above the upper band, its high after a gap-down below the lower band); if it is bigger, enter where price comes back to 50-60% of the first candle and is rejected; the stop is the first candle's high (gap-up) or low (gap-down); the first target is the middle band and the final one the opposite band. Live NIFTY examples show 1:2 to 1:11. Coded (G36-01) on the first candle's body as in his worked examples (the lead's review, 6 Dec; the stop stays at its high or low) with the band width, the entry window, the half-and-half split, the Bank Nifty point threshold and the 50% limit assumed; his avoidance of a very big first candle and a 'red zone' opening filter (part 2) are not coded. Promotes his paid community.
+instruments: NIFTY; BANKNIFTY (options as the vehicle; the rules are in index points)
+timeframes: 5m
+style: intraday
+= G36-01 | VRS (5-minute index): the 9:15, 9:20 and 9:25 candles close outside the Bollinger Band on one side, the last two bodies inside the first's body; a first body of up to 35 points traded on the break of its far end, a bigger one at its 50% level; stop the first candle's other end; half at the middle band, rest at the opposite band
+R market E 02:18 | The strategy is especially good for NIFTY and Bank Nifty (examples on NIFTY). | "yah speshalee achchhee hai stretajee niphtee ke lie aur baink niphtee ke lie"
+R indicator E 02:18 | Only two things are used: candlesticks and the Bollinger Band. | "pahalaa hai kaindalastik end doosaraa hai bolinjar baind"
+R indicator E 05:04 | The Bollinger Band's middle line is the 20 SMA. | "midil laain jo hai vo 20 esaemae hotee hai"
+R timeframe E 05:48 | It is a 9:15 strategy on the 5-minute chart. | "ye hai 9:15 kee stretajee"
+R timeframe E 05:48 | The chart's timeframe is 5 minutes. | "chaart kaa vo hai 5 minat kaa taaim phrem"
+R setup E 06:34 | The first three candles must open and close outside the Bollinger Band. | "pharst three kaindals jo hai vo opan aur kloj bilinjar baind ke baahar honee chaahie"
+R setup E 06:34 | Either three closes above the upper line or three closes below the lower line. | "yaa to apar laain ke oopar teen kaindal kloj honee chaahie yaa to loar laain ke neeche teen kaindal kloj honee chaahie"
+R setup E 07:16 | If the opens are not outside, at least the closes must be. | "agar opaning naheen ho rahee to etaleest klojing to honee hee chaahie"
+R setup E 10:01 | The second and third candles must be within the first candle's range. | "pharst kaindal kee renj men honee chaahie hamaaree sekand end thard kaindal"
+R setup E 17:25 | In the example: within the first candle's body. | "pahalee kaindal kee bodee ke andar honee chaahie"
+R entry E 07:16 | With a first candle of 30-35 points, enter as soon as its high or low is cut. | "30 se 35 point kee agar kaindal hai to pharst kaindal kaa haaee yaa lo katate hee aapako entar ho jaanaa hai"
+R entry E 07:16,07:59 | After a gap-up the low breaks and price falls (below the lower band: the high breaks and it rises). | "lo katane kaa matalab kyaa hai? gaip ap khulee hai"
+R entry E 07:59 | With a first candle above 35 points, enter on the rejection from 50-60% of the first candle. | "hamen phir 50 too 60% pharst kaindal ke rijekshan se entree karanee hai"
+R entry E 18:10 | Example: a 74-point first candle, so he waits for the 50% rejection; the fourth candle came back to 50% and he entered. | "30 point se oopar hai to ham 50% rijekshan kaa vet karenge"
+R setup E 22:59,23:41 | Example 3 measures the first candle at about 69 points, without its wick: with the wick the whole candle is 136 points. | "pahalee kaindal jo hai 69 points ke aasapaas"
+R entry E 26:37 | Example 4 (a first candle under 35 points): the entry level is the low of the first candle's body. | "is kaindal kaa yahaan par lo lagaa denaa hai bodee kaa"
+R stop E 14:54 | The stop is the 9:15 candle's high or low. | "pahalee jo kaindal hai 9:15 kee usee kaa haaee yaa phir usakaa lo"
+R stop E 14:54 | Its high when it opened with a gap-up at the top. | "agar vo top pe banee hai gaip ap ke saath khulee hai to usakaa haaee"
+R target E 15:35 | First target the middle line, final target the last (opposite) line. | "pharst taaraget midil laain end phaainal taaraget laast laain"
+R target E 16:19 | For a long from below: first the middle line, last the upper line. | "pahalaa taaraget midil laain. laast taaraget apr laain"
+R no_trade E 23:06,23:46 | A very big first candle (136 points) means more than half the move is gone: no advantage. | "maarket men olaredee aadhaa se jyaadaa moov to jaa chukaa hai. to phaayadaa naheen hai"
+R no_trade E 25:11 | He did not trade a day that opened above his 'red level' (explained in part 2). | "aaj maarket red leval ke oopar khulee"
+R market A - | Desk version: NIFTY and Bank Nifty index points (one-minute rows, 5-minute candles), out at 15:10. Bank Nifty's point threshold is not given: 35 points x Bank Nifty's 9:15 open / NIFTY's 9:15 open. | ""
+R indicator A - | Bollinger Band of 5-minute closes: 20-period SMA middle line, 2 standard deviations (the width is not said), continuous across sessions. | ""
+R setup A - | The session's 9:15, 9:20 and 9:25 candles all close above the upper band (a short setup) or all below the lower band (a long setup), each against its own candle's band; the 9:15 candle is measured by its body (open to close, his examples): the 9:20 and 9:25 candles' bodies lie within the 9:15 candle's body. | ""
+R entry A - | Orders are placed when the 9:25 candle closes and stay valid through the candle ending 11:00 (no window is given). The 9:15 body up to 35 points: a stop-entry at the body's low (short) or top (long). Larger: a limit at the body's midpoint (the 50% line of his 50-60% zone), placed only when the 9:25 close is on the near side of it (below it for a short, above it for a long), so price has to come back to it. | ""
+R stop A - | Stop at the 9:15 candle's high (short) or low (long), its wick included (14:54). | ""
+R target A - | Half at the middle band's value on the 9:25 candle, the rest at the opposite band (its value after each completed 5-minute candle, a moving target); the stop stays where it is; otherwise out at 15:10. | ""
+R sizing A - | The desk's sizing applies. | ""
+T with_assumptions | the band width (2 SD), the order window to 11:00, the half-and-half split between the two targets, the Bank Nifty threshold scaled from NIFTY's 35 points, and the 50% limit for the 50-60% zone are assumptions; the first candle is measured by its body as in his worked examples (the 35-point split, the 50% limit, the inside test and the stop-entry), the next two candles by their bodies; the 'too big' first candle (no size given) and the part-2 'red zone' filter are not coded
+V 30-35 points | entry | 07:16 | a range, not one number | 35 points (NIFTY)
+V 50-60% rejection | entry | 07:59 | a zone where the price is rejected | a limit at the midpoint (50%)
+V inside the first candle's body | setup | 17:25 | whether the next two candles' wicks must also stay inside is not said | their bodies (open and close) within the 9:15 candle's body
+V very big first candle | no_trade | 23:46 | no size is given (his avoided example: 136 points with the wick, 69 in the body) and he says knowing when to avoid comes with experience | not coded
+U The inside rule and the trigger are stated on the first candle's range (10:01, 07:16) but his worked examples measure and mark its body (17:25 'bodee ke andar', 22:59-23:46 69 points against 136 with the wick, 26:37 'lo ... bodee kaa'); coded on the body (the lead's review, 6 Dec), the stop on the candle's high or low as stated at 14:54.
+C result | 00:04 | 250+ points captured on a 20-point stop in one day | one day | "20 maatr 20 point ke stop los pe 250 point se jyaadaa kaipchar kar chuke hain"
+C ratio | 01:31 | a 1:12 reward-to-risk achieved | not stated | "1:12 kaa reshiyo rivaard reshiyo acheev karaa hai"

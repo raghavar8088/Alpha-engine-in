@@ -1,0 +1,24 @@
+video: hI1HWDPtvro
+topic: india_swing
+module: premium-strategies
+summary: An HDFC Securities webinar (Sonali Palande, English with some Hindi) on moving averages and RSI. Moving averages: flat means a range, angled up or down a trend; with two simple moving averages (her example 50 and 200 on a daily chart) the smaller crossing above the bigger is a positive crossover after which a long entry can be taken, with the trailing stop-loss on the bigger (200) moving average, not the smaller one, since price can dip to the smaller one and resume. RSI: above 70 overbought, below 30 oversold; in an uptrend RSI holding about 50 and returning to the overbought zone means continuation (the mirror in a downtrend). The Q&A names 21 / 50 on 15 minutes for intraday and 100 / 200 or 50 / 200 daily for swing trading, and stresses stops because indicators give false signals on small timeframes.
+instruments: NSE stocks; NIFTY; Bank Nifty
+timeframes: 1d, 15m
+style: swing
+= G84-01 | SMA 50 / 200 positive crossover on daily bars: buy after the 50 crosses above the 200, the stop trailed on the 200 SMA (long)
+R indicator E 12:18 | Simple moving averages. | "for that I have chosen simple moving average only"
+R timeframe E 16:32 | The 50 on a daily chart ... | "50 DM because I have set it on a daily time frame"
+R indicator E 16:36 | ... and the 200 DMA. | "this uh blue line is a 200 dma"
+R setup E 16:44 | The 50 crossing above the 200 is a positive crossover. | "50 ma is crossing above the 200 ma what does it mean it's a positive crossover"
+R entry E 17:53 | After this crossover there can be a long entry. | "after this crossover there can can be a long entry"
+R stop E 18:09 | The trailing stop-loss on the 200 MA, the bigger one ... | "we can have a trailing stoploss on the 200 ma or bigger"
+R stop E 18:42 | ... the bigger MA has to be the trailing stop level. | "that is why the bigger Ma has to be a trailing stop-loss level"
+R timeframe E 40:18 | For swing trading a daily chart with 100 / 200 or 50 / 200. | "you can use a daily time frame and you can choose 100 200 uh uh dma or 50 and 200"
+R market A - | Desk version: the NSE daily pool, long only, held overnight; SMA 50 and SMA 200 of the daily closes; the desk's sizing applies. | ""
+R entry A - | Buy at the next session's open after the first daily close at which SMA 50 is above SMA 200 when it was not on the day before; a cross day closing at or under SMA 200 gives no trade (the stop would be above the price). | ""
+R stop A - | The stop starts at the cross day's SMA 200 and, after each completed day, moves up to that day's SMA 200 when higher (a resting stop: a day trading through it exits there); no target. | ""
+T with_assumptions | the trailing stop on the 200 MA is read as a resting stop at the day's SMA 200; the Q&A's intraday 21 / 50 on 15 minutes is a suggestion, not demonstrated, and is not coded; the negative crossover is described as a downtrend, not taught as a short
+= G84-02 | RSI zones: above 70 overbought, below 30 oversold; in a trend RSI holding 50 and returning to the zone is continuation
+R indicator E 22:38 | Above 70 overbought, below 30 oversold. | "if the RSI is above 70 it is overboard Zone okay if the RSI is below 30 it is oversold Zone"
+R setup E 24:16 | RSI holding about 50 and back to overbought: uptrend continuation. | "overbought RSI taking a support around 50 and again going in overbo zone is a sign of uptrend continuation"
+T concept | readings of the RSI zones with no entry trigger, stop or exit

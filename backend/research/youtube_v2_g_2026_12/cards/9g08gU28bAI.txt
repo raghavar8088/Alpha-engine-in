@@ -1,0 +1,7 @@
+video: 9g08gU28bAI
+topic: india_stocks
+module: intraday-stocks
+summary: A Digital Blogger (Hindi, 2022; a poor Hindi auto-caption) demonstrates Zerodha Streak: logging in, the ready-made strategies and scanners, building a sample RSI strategy on 5-minute candles of Infosys and SBI with an example 5% stop and 10% target, back-testing and deploying it, and scanning NIFTY stocks by RSI. He says the settings are only for the demonstration, so no strategy is recorded.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday

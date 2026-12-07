@@ -1,0 +1,17 @@
+video: 15Wc7NZWdmA
+topic: india_options
+module: prelive-selling
+summary: The Option School (Pradeep Singla, English, 2026) gives an expiry-day NIFTY trade with about 1:9 risk-reward: a 50-point-wide iron butterfly (sell the at-the-money straddle, buy the call 50 points above and the put 50 points below) placed at about 9:30 on expiry day for a net debit of Rs 4-7 (skip the week when it costs more), held to the 3:30 expiry; the debit is the maximum loss and about 45 points the maximum profit. His eight-week backtest is shown. An option method on NIFTY option premiums: kept for the option-chain book (a later phase).
+instruments: NIFTY options (weekly expiry)
+timeframes: intraday
+style: intraday
+= G54-03 | Expiry-day 50-point NIFTY iron butterfly bought for Rs 4-7 at 9:30, held to the expiry
+R entry E 01:24,02:10 | A 50-point-wide iron butterfly on NIFTY: sell the at-the-money straddle. | "It will be a 50-point width iron butterfly in Nifty 50. Which means selling ATM straddle and"
+R entry E 02:10 | Buy the call 50 points above and the put 50 points below. | "buying 50 points upper call and 50 points lower put to complete the trade"
+R session E 02:10 | Placed at about 9:30 on expiry day. | "The trade can be initiated at around 9:30 a.m. in the morning on expiry day"
+R filter E 02:10 | It usually costs Rs 4 to 7. | "Mostly this kind of iron butterfly will be available at anything between 4 rupees to 6 rupees to 7 rupees"
+R no_trade E 02:10 | Costlier than that: skip the week. | "If it is available in more than that, one can definitely skip that week"
+R stop E 02:10 | The amount paid is the maximum loss. | "this 5 rupees will be your maximum loss for this trade"
+R exit E 04:17 | Held until 3:30, the expiry. | "we have created it at 9:30 a.m. in the morning, and we have seen till 3:30 p.m"
+T blocked | OPTIONS (option-chain book: a later phase): NIFTY expiry-day option premiums, a 50-point iron butterfly placed at 9:30 when it costs Rs 7 or less, held to the 15:30 expiry (the desk's books are flat at 15:10)
+C performance | 04:58 | Rs 6,648 over eight weekly expiries, about 9% on Rs 72,000 margin | Oct-Nov (8 expiries), his backtest | "we received around 6648.25 for eight weeks"

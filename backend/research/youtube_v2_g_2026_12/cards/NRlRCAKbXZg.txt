@@ -1,0 +1,25 @@
+video: NRlRCAKbXZg
+topic: india_options
+module: prelive-selling
+summary: IT Jegan (CapitalZone Tamil, 2022) on his adjustment for the 9:20 intraday short straddle (Bank Nifty in the example). Straddle A: at 9:20 the at-the-money call and put are sold with a stop on each leg (20% in the example, 20-25% by your own backtest; Rs 300 stopped at Rs 360). With no stop hit, everything is closed at the end of the day. When one leg (say the call) is stopped and the market keeps going, the other leg is held and booked at the close. When the surviving leg (the put) comes back to its sale price (the market reversing), a new at-the-money straddle B is sold: if nothing more happens all legs are closed; if B's put is stopped (the market falls again) only it is cut, leaving A's put and B's call as a short strangle; if B's call is stopped (the market rises again) B's put is cut too (two puts are not kept). The mirror applies when A's put is stopped first. He uses it mostly on expiry days when he has margin; it needs a full-time trader. A complete NIFTY / Bank Nifty option-selling method on option premiums: kept for the option-chain book (a later phase).
+instruments: Bank Nifty options; NIFTY options
+timeframes: intraday
+style: intraday
+= G51-03 | 9:20 short straddle with his reversal adjustment: a second at-the-money straddle when the surviving leg is back at its sale price, legs cut by the market's next move, all out at the close
+R market E 01:07 | Bank Nifty in the example: at 9:20 see where the spot is and sell the at-the-money call and put. | "இது வந்து 9:20க்கு பாக்குறீங்க ஸ்பாட் எங்க இருக்குன்னு பாக்குறீங்க"
+R stop E 01:07 | Any percentage stop on each leg by your own backtest, 20% or 25%; 20% in the example. | "எவ்வளவு பெர்சனாலும் ஸ்டாப் லாஸ் போடலாம் 20% 25% உங்களுடைய பேக் டெஸ்டிங்க பொறுத்து"
+R stop E 01:53 | With a 20% stop, a Rs 300 leg is stopped at Rs 360 on either side. | "360 கால் சைடுல 360 புட் சைடுல"
+R exit E 03:30 | Part 1: when neither stop is hit, the straddle is closed (at the end). | "இது ரெண்டு பக்கமும் ஸ்டாப் லாஸ் அடிக்கடல அப்படின்னா நீங்க க்ளோஸ் பண்ணிருவீங்க"
+R exit E 04:12,04:59 | Part 2a: the call stopped and the market keeps rising: keep the put and book its profit at the close. | "க்ளோஸ்ல போய் என்ன பண்ணிருங்க புட்டோட ப்ராஃபிட் புக் பண்ணிக்கோங்க"
+R entry E 05:40 | Part 2b: when the put, decayed (Rs 300 to 250), goes back to the rate it was sold at, the market is reversing: sell a new straddle. | "நீங்க என்ன ரேட்ல வித்தீங்களோ அதே ரேட்டுக்கு புட்டு போச்சுன்னா என்ன அர்த்தம் மார்க்கெட் ரிவர்ஸ் ஆகுதுன்னு அர்த்தம்"
+R exit E 06:21 | If the market then goes sideways and no stop is hit, exit all three legs. | "எந்த ஸ்டாப் லாஸ் இடிக்கல அப்படின்னா அப்படியே உள்ள போய் எக்ஸிட் எவரிதிங் கட் பண்ணி விட்டுருங்க"
+R management E 06:21,07:04 | If only straddle B's put is hit (the market falls fast again), cut that put: A's put and B's call stay as a short strangle. | "கிடுகிடுன்னு கீழ வருதுன்னா இந்த புட்டை மட்டும் கட் பண்ணிருங்க"
+R management E 07:48,09:11 | If the market rises again and B's call is hit, cut B's put as well: two puts are not kept. | "ரெண்டு புட்டு நம்ம வச்சிருக்க கூடாது b யோட புட்டை கட் பண்ணிருங்க"
+R management E 09:11 | The same is done on the put side when A's put is stopped first. | "இது வந்து கால் சைடு இதையே நம்ம என்ன பண்ண போறோம் புட் சைடுல மாத்தி பண்ண போறோம்"
+R entry E 09:51 | Straddle B only on a reversal, judged by the surviving leg reaching its sale price; otherwise not. | "ரிவர்ஸ் ஆனா மட்டும் ரிவர்ஸ் ஆகலைன்னா பண்ணக்கூடாது"
+R exit E 10:34,11:21 | Whatever remains is cut at the close. | "எல்லாத்தையும் என்ன பண்ணுங்கன்னா க்ளோஸ்ல வந்து கட்"
+R filter E 11:21 | He does it mostly on expiry days, where it works very well. | "ஆனா எக்ஸ்பயரிக்கு நான் பண்ணுவேன் இதை நீங்க எக்ஸ்பயரி பண்ணீங்கன்னா ரொம்ப பிரமாதமா வேலை செய்யுங்க"
+R stop A - | Straddle B's legs carry the same 20% stop as straddle A's (the video does not restate it). | ""
+R exit A - | "The close" read as the desk's 15:10 intraday flat time. | ""
+T blocked | OPTIONS (option-chain book: a later phase): sells Bank Nifty / NIFTY at-the-money call and put premiums at 9:20 with 20% leg stops, a second straddle when the surviving leg is back at its sale price, and leg cuts by the next stop; out at the close; mostly on expiry days
+U the time of the adjustment's straddle B is set only by the reversal trigger; no cut-off time is stated

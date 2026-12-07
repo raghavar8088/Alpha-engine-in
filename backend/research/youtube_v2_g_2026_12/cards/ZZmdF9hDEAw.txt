@@ -1,0 +1,20 @@
+video: ZZmdF9hDEAw
+topic: india_options
+module: options
+summary: Price Lesson Hindi on trap trading (fake breakouts): a real breakout shows rising volume on the way up, small volume on the pullback and a breakout candle with more volume than the pullback; a fake one closes back below the level on heavy red volume, and a break of the swing low on a big red candle with more volume than the candles before is the short; fakes come most at the previous day's high and low, the current day's high and low and round numbers, when price breaks them directly without spending time. His 'most profitable' intraday trade is in Bank Nifty options: mark the previous day's high / low and swings before 9:15, mark the first 1-minute candle's high and low (or a group of same-colour candles), and when the next candles break that low and then a strong bullish candle forms (hammer, engulfing, morning star), buy, with a stop of 10% of the premium and a target at the swing high or 1:2. The volume method is read by eye (G38-03 incomplete); the Bank Nifty trap is an option trade on premiums (G38-04 blocked: OPTIONS). Promotes a broker.
+instruments: NSE stocks; NIFTY; BANKNIFTY options
+timeframes: 1m, 60m
+style: intraday
+= G38-03 | Fake breakout read with volume: a close back below the broken level on heavy red volume, then a big red candle breaking the swing low on rising volume, sold
+R setup E 03:13 | On a real breakout the pullback's volume is smaller than the breakout's. | "agar ritresament kee v brek aaut volyoom se kam hai to yah hamaare lie ek sanket hai ki selars maarket men kamajor hain"
+R setup E 04:43 | Price closing back below the breakout level is the first sign of failure. | "yah brekaaaut phel hone kee pahalee nishaanee hai"
+R entry E 05:24 | A big red candle breaking the swing low with more volume than the candles before: the breakout has failed, sell. | "is kaindal kee volyoom pichhale kuchh kaindal se jyaadaa hotee hai tab yah hamaare lie ek paraphekt sanket hotaa hai"
+R setup E 06:45,07:25 | Fakes come most at the previous day's high and low, the current day's high and low and round numbers. | "preeviyas de haaee ek inportent leval hai aur preeviyas de lo bhee ek inportent leval hai"
+R filter E 08:08 | Only when price breaks the level directly, without spending time before it. | "jab praais in levals ko daayarekt binaa samay spend kie brek karatee hai tab hamen phek brek tred men entree karane ke baare men sochanaa chaahie"
+T incomplete | the levels, the volume comparisons ('bigger', 'smaller', 'more than the last few candles') and the swing low are read on the chart, and no stop or target is given for this stock / index version
+= G38-04 | Bank Nifty 1-minute trap: the first candle's (or same-colour group's) low broken, then a strong bullish candle: an option bought, 10% premium stop, target the swing high or 1:2
+R market E 08:51 | The most profitable intraday strategy, used in option trading, works best in Bank Nifty. | "isakee ekyooresee sabase jyaadaa baink niphtee men hotee hai"
+R setup E 09:33 | On the 1-minute chart mark the first candle's high and low (or a same-colour group's). | "baink niphtee men ek minat taaim phrem men jab pahalee kaindal banaakar kloj hotee hai tab us kaindal ke haaee aur lo ko maark karanaa hai"
+R entry E 09:33 | When the low is broken and the next candle is a big bullish candle (hammer, engulfing, morning star), buy. | "koee bhee straang bulish kaindal dekhane ko mile tab hamen baay saaid men tred entree karanee chaahie"
+R stop E 09:33 | The stop is 10% of the premium; the target the swing high or 1:2. | "isamen hamaaraa stop los preemiyam kaa total 10 pr hogaa aur taaraget sving haaee yaa phir ek se do hogaa"
+T blocked | OPTIONS (option-chain book: a later phase): the trade is a Bank Nifty option with a stop of 10% of the premium (a Rs 200 premium: 20-point stop, 40-point target); the trigger is on the index's first 1-minute candle; 'a strong bullish candle' is to be defined in that phase

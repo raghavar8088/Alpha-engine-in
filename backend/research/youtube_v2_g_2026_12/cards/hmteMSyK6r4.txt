@@ -1,0 +1,15 @@
+video: hmteMSyK6r4
+topic: india_options
+module: options
+summary: Manish (Jan 2022) on finding scalping moves in NIFTY and Bank Nifty futures charts with exponential 50 and 100 averages and TradingView's volume candles (a wide candle is heavy volume): price rising on thinning volume warns of a reversal, a support tested again and again breaks, and a breakdown (or breakout) of the 50 / 100 EMA on suddenly heavier volume gives a quick 20-30 point move, taken with in-the-money options two or three strikes deep (delta about 0.8); a wide green dragonfly doji after a fall marks the shorts' profit booking. The volume reading is visual, and no stop, target or exit is stated beyond the 20-30 points: G33-05 incomplete (an option-buying method in any case).
+instruments: NIFTY futures and options; BANKNIFTY futures and options
+timeframes: 1m, 5m
+style: scalping
+= G33-05 | Scalp a 50 / 100 EMA breakdown or breakout on futures when the volume candles suddenly widen, with in-the-money options
+R indicator E 02:07,02:50 | The red line is the 50 EMA and the black one the 100, both exponential. | "yah jo red laain hai yah 50 eem hai"
+R setup E 03:30 | Rising price with thin (low-volume) candles warns that the move may reverse. | "praais thoraa-thoraa barh bhee rahaa hai lekin volyoom naheen ho rahaa hai ekadam patale patale kaindals ho rahe hain"
+R setup E 04:52 | A support tested again and again breaks; then the next level is the 100. | "koee bhee saport baarabaar test hotaa hai to tootataa hai"
+R entry E 05:32 | The opportunity comes when price falls from above with volume (a 20-25 point move). | "jab praais oopar se neeche aa rahaa ho vith volyoom"
+R entry E 06:56 | Take it in the money, two or three strikes deep, for a delta near 0.8. | "agar aap in d manee opshan men kar rahe ho to usakaa deltaa olamost 0.8 tak chalaa jaataa hai"
+R entry E 08:23 | A breakout or breakdown comes when volumes are high. | "kab brekaaaut milegaa jab volyoom jyaadaa rahenge tab brekaaaut yaa brekadaaun mil sakataa hai"
+T incomplete | 'heavier volume' is read from the width of the volume candles by eye and no stop-loss, target or exit is given beyond the 20-30 point moves seen; the trade is made with in-the-money options (OPTIONS (option-chain book: a later phase)) in any case

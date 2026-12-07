@@ -1,0 +1,13 @@
+video: fm2TzzZMuqM
+topic: india_swing
+module: premium-strategies
+summary: A Sharekhan webinar (90 minutes) in which Rohit Srivastava (indiacharts.com) presents his Rohit Momentum Indicator, available only on Sharekhan's TradeTiger platform: a smoothed momentum oscillator around a zero line, plotted with its own 9-period EMA; each crossover of the indicator and its EMA is a buy or a sell signal, and after a missed entry the next valid one needs the indicator to turn up from below the zero line and cross again. Divergences, a moving average or a trend line on price confirm exits in strong trends; two or three timeframes (hourly, daily, weekly) are read together and a TradeTiger scanner lists the signals. In the Q&A the stop is the most recent high (low) from which the signal came. The indicator's formula is not disclosed.
+instruments: NIFTY; NSE stocks
+timeframes: 60m, 1d, 1w
+style: swing
+= G85-01 | Rohit Momentum Indicator crossover: buy when the indicator crosses above its 9 EMA (sell below), the next entry after a turn up from below zero, stop at the most recent low (high)
+R indicator E 06:52 | A momentum indicator built by smoothing the curves (formula not given). | "by really smoothing out uh the curves"
+R entry E 07:39 | Each crossover of the indicator and its 9 EMA is a buy or a sell signal. | "every time you get a crossover of the indicator of the 9 mea or the indicator below the 9 ema we are essentially generating buy-in cell signals"
+R entry E 09:59 | After a missed entry, the next one needs a turn up from below the line and a fresh crossover. | "the next entry point is really after the indicator starts to move up again from below the line and also after it gives a fresh crossover"
+R stop E 59:15 | The stop is the most recent high or low from which the signal came. | "usually it's the most recent high or low from where the cell signal is occurred"
+T blocked | the Rohit Momentum Indicator is a proprietary TradeTiger indicator whose formula is not disclosed; the exit is the opposite crossover

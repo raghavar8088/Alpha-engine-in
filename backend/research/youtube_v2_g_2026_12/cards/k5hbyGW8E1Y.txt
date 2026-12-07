@@ -1,0 +1,58 @@
+video: k5hbyGW8E1Y
+topic: india_swing
+module: premium-strategies
+summary: LearnApp class (Prateek Sharma, English, 2019; read from a Whisper transcript, large-v3-turbo, 6 Dec) on a high-momentum swing entry, the hidden divergence: on a line chart of closes with a short RSI (any length under 6; he uses 3), the price makes a higher low while the RSI makes a lower low; on the candlestick chart that candle (the divergence candle) is bought slightly above its high with the stop slightly below its low, profit booked at 1:2 with the stop to cost at 1:1; the bearish mirror (a lower price high with a higher RSI high) is sold below the candle's low. Hidden divergence means continuation, so it is taken only in an uptrend with high momentum: by eye a trend line steeper than 60 degrees, or by his thumb rule the 5 EMA above a band of 13 EMAs of the highs and the lows with the divergence candle closing above the 13 EMA of the highs, confirmed on the higher timeframe (weekly for daily charts). Demonstrated on NIFTY daily; coded on the NSE daily stock pool, long only (G61-04); the bearish mirror needs overnight shorts (G61-05 blocked). What counts as a low on the line chart, the buffers and the order's life are assumptions.
+instruments: NIFTY (his chart); NSE stocks (desk)
+timeframes: 1d, 1w
+style: swing
+= G61-04 | Hidden bullish divergence (RSI 3 of the closes): a dip close above the last swing-low close with RSI below its value there, while the 5 EMA and the close are above the 13 EMA of the highs (weekly too); stop-buy over the divergence candle, stop under it, 1:2, to cost at 1:1 (daily, long)
+R setup E 02:58 | Hidden divergence: the price makes higher lows while the RSI makes lower lows. | "This condition when the price is making higher lows, But the momentum indicator RSI makes lower lows is called hidden divergences"
+R timeframe E 03:17 | His chart is NIFTY daily. | "So this is a Nifty daily candlestick chart"
+R setup E 03:21 | The first rule: look for the divergence on a line chart, | "the first rule we're looking for divergences is you shift to a line chart"
+R setup E 03:29 | plotted on the closing prices. | "So this line chart is plotted on the closing price of Nifty"
+R indicator E 03:42 | RSI with a small length, under 6; he uses 3. | "Choose a smaller value. Smaller than 6. All right. I choose 3"
+R setup E 04:19 | The price made a higher low but the RSI made a lower low. | "The price made a higher low over here. But the RSI came down and made a lower low"
+R entry E 04:36 | Seeing the divergence on the line chart, switch to the candlestick chart. | "The moment you see a hidden divergence formation on the line chart, you switch to a candlestick chart"
+R entry E 04:42 | The candle of that low is the divergence candle (he says 'lower high' for the RSI's lower low). | "where the RSI made a lower high and the price made a higher low, this is the divergence candle"
+R entry E 04:52 | Enter slightly above the divergence candle's high, | "We enter slightly above the high of this divergence candle and put our stop loss"
+R stop E 05:00 | with the stop slightly below its low. | "slightly below the low of this divergence candle"
+R target E 05:07 | Profit can be booked at 1:2, | "You can book your profit in many ways. You can choose 1 is to 2"
+R management E 05:11 | and the stop brought to cost at 1:1. | "You can bring your stop loss to cost when you reach 1 is to 1"
+R filter E 06:35 | Hidden divergence means continuation: | "Hidden divergence means continuation"
+R filter E 06:42 | the context is an uptrend with high momentum. | "here the trend is up and at the same time, the momentum is also high"
+R filter E 07:00 | By eye: a trend line steeper than 60 degrees (not coded: his thumb rule below replaces it). | "If the angle of the trend line is more than 60 degrees"
+R filter E 07:24 | A thumb rule instead of the naked eye: | "if you don't want to trust your naked eyes and you want a thumb rule, I can give you a thumb rule also"
+R indicator E 07:45 | a 13-period moving average (10 or 15 also), | "In the period, we choose 13. You can choose 10 also. You can choose 15 also"
+R indicator E 07:55 | on the highs instead of the closes, | "And here in this field, instead of close, just choose high"
+R indicator E 08:02 | exponential, | "And we choose a exponential moving average"
+R indicator E 08:20 | and a second one on the lows: a band. | "but in the field instead of high, we choose low. So we get a band over here"
+R indicator E 08:31 | A 5-period EMA. | "In the period, we choose 5 and exponential"
+R filter E 08:34 | The 5 EMA above the band is an uptrend (inside it, sideways). | "Whenever the 5 EMA moves above this band, we can easily say that we are in an uptrend"
+R filter E 09:14 | The uptrend: the 5 EMA above the band. | "for uptrend what we'll do is we'll see if the 5 ema is above this band"
+R filter E 09:23 | The momentum: the divergence candle closes above the 13 EMA band. | "if the closing price of a divergence candle is above the 13 ema high low band"
+R filter E 09:46 | On a daily chart the higher timeframe is the weekly. | "here we are choosing daily chart so the higher time frame will be the weekly chart"
+R filter E 10:11 | On the weekly chart too the 5 EMA must be above the band. | "we'll switch to the weekly chart and the weekly chart also we will make sure that the 5 ema is above this back"
+R filter E 10:19 | Always confirm the trend with the higher timeframe. | "always confirm the trend with the higher time frame trend also"
+R filter E 10:26 | His summary: the 5 EMA above the 13 EMA of the highs, | "For bullish setup, our 5 EMA should be greater than our 13 EMA plotted on high field"
+R filter E 10:36 | and the candle's close above the 13 EMA of the highs. | "the close of the candle should be above the 13 EMA plotted on the high field"
+R market A - | Desk version: the NSE daily stock pool (NSED), every liquid stock, long only, held overnight (his chart is NIFTY daily and Version 2 has no NIFTY daily market; the bearish mirror is G61-05); the desk's sizing applies. | ""
+R indicator A - | RSI (3) of the daily closes (Wilder's smoothing); EMA 5 of the closes; EMA 13 of the highs (his 13). Weekly: Monday-to-Friday weeks, the current week counted with its close and high so far (the weekly chart as it stands that evening); EMA 5 of the weekly closes and EMA 13 of the weekly highs. | ""
+R setup A - | The reference low: the latest swing low of the closes known at the candidate's close, a swing low being a daily close below the two closes before it and the two after it (known two sessions later). | ""
+R entry A - | Divergence candle: a daily close below the close before it and above the reference low's close (a higher low) with RSI (3) below the RSI (3) at the reference low (a lower low), while on that candle the 5 EMA and the close are above the 13 EMA of the highs and the weekly 5 EMA is above the weekly 13 EMA of the highs; liquid days only, from the stock's 130th daily bar (the weekly 13 EMA's warm-up). A stop-buy 0.1% above its high for the next session; while unfilled it is renewed for each following session up to the third, unless a later close has gone below the candle's close or a newer divergence candle has appeared (whose order replaces it). | ""
+R stop A - | 0.1% below the divergence candle's low. | ""
+R target A - | 2R from the fill (twice the risk); the stop moves to the entry once the price has gone 1R in favour; no time exit. | ""
+T with_assumptions | demonstrated on NIFTY daily, coded on the NSE daily stock pool, long only; the lows of the line chart (two closes on each side for the reference low), 'slightly' (0.1%), the order's life (three sessions) and the 130-bar warm-up are not in the video; the 60-degree trend line is the by-eye alternative to the moving-average rule and is not coded
+V slightly | R9, R10 | 04:52 | 'slightly above the high' and 'slightly below the low' give no size | 0.1% beyond the high and the low
+V the lows on the line chart | R6 | 04:19 | the lows are pointed at on the chart; no rule says what counts as a low | the reference low: a close below the two before and the two after; the new low: the divergence candle itself (a close below the close before), confirmed by the fill above its high
+V lower high | R8 | 04:42 | for the bullish divergence candle he says 'where the RSI made a lower high'; the rule he has just shown (04:19) is a lower low | a lower RSI low
+V book your profit in many ways | R11, R12 | 05:07 | 1:2 and the stop to cost at 1:1 are offered as ways of booking | both together: target 2R, the stop to the entry at 1R
+V 13 ema high low band | R24 | 09:23 | 'above the 13 ema high low band' could mean the band's middle | above the 13 EMA of the highs (the band's top), as his summary says (10:36)
+V higher time frame | R25, R26, R27 | 09:38 | first offered as a way to make the setup 'more powerful', then 'always confirm the trend with the higher time frame' | required: the weekly 5 EMA above the weekly 13 EMA of the highs
+U the same pairing works on other charts (weekly with monthly, hourly with daily, 09:54); only the daily chart with the weekly is demonstrated and coded
+= G61-05 | Hidden bearish divergence: a lower close high with a higher RSI (3) high in a downtrend (5 EMA and the close below the 13 EMA of the lows); sell below the divergence candle's low, stop above its high (daily, short)
+R setup E 05:41 | The bearish setup: the RSI made a higher high while the price made a lower high. | "RSI has made a higher high while the price has made a lower high. This is a bearish setup"
+R entry E 06:14 | Sell below the divergence candle's low, stop above its high. | "You put your sell order right below the low of this candle and put your stop loss right above the high of this candle"
+R filter E 07:15 | By eye: a trend line steeper than 60 degrees down is a downtrend with high momentum. | "If the angle is more than 60 degrees, that means you have a downtrend over here along with high momentum"
+R filter E 10:44 | The 5 EMA below the 13 EMA of the lows, | "The 5 EMA should be below the 13 EMA plotted on the low field"
+R filter E 10:44 | and the close below the 13 EMA of the lows. | "the price should be closing below the 13 EMA low"
+T blocked | the bearish mirror of G61-04 needs short positions held overnight (stock futures) and the NSE daily pool holds longs only (his demo is a NIFTY daily sell-off; Version 2 has no NIFTY daily market); its target would be G61-04's 1:2

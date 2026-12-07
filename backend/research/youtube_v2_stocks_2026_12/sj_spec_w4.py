@@ -15,12 +15,12 @@ VIDEOS = [  # (video, channel key, role, outcome, note) - outcome: coded | not c
     ("N8Yg4WKl-kQ", "funtechni", "pointer", "not coded", "J78-01 incomplete (no stop, target or exit readable)"),
     ("aaO_6M3Wme8", "funtechni", "extra", "unreadable", "auto-captions almost entirely garbled filler"),
     ("xZqMBPrdlbI", "funtechni", "extra", "coded", "J78-02"),
-    ("aNMzA8H7ehA", "funtechni", "extra", "no transcript", "no captions; not among the six Whisper runs"),
+    ("aNMzA8H7ehA", "funtechni", "extra", "coded", "J78-03 (Whisper transcript (large-v3-turbo), 6 Dec: the gap scanner and the third 5-minute candle - the gap-fill side on a touch, the gap-direction side after a hold; from 1 PM booked at the morning's high / low; the second trade at 1:2)"),
     # 79 King Research
     ("ATyrCCyJOhw", "kingresearch", "pointer", "coded", "J79-03 (Whisper transcript, 6 Dec: large-v3-turbo, the stop passage re-decoded with beam search); J79-04 not coded (incomplete)"),
     ("VirmTIz7Vjc", "kingresearch", "extra", "coded", "J79-01"),
     ("RDhFoEY6AUI", "kingresearch", "extra", "not coded", "J79-02 incomplete (captions garbled)"),
-    ("ZMt6WRRgS9Y", "kingresearch", "extra", "no transcript", "no captions; not among the six Whisper runs"),
+    ("ZMt6WRRgS9Y", "kingresearch", "extra", "coded", "J79-05, J79-06 (Whisper transcript (large-v3-turbo), 6 Dec: the ULTA-PULTA 5%-day gap fade - target the 5% day's midpoint, or open to 15:15); J79-07 not coded (incomplete: its 1:2.5 is from a results sheet)"),
     # 80 Kannada Share Market (Share Market In Kannada)
     ("4EdMNULriAY", "kannadasharemarket", "pointer", "not coded", "J80-01 incomplete (Whisper transcript (large-v3-turbo), 6 Dec, Kannada: mostly loops; the pre-open NIFTY 50 selection and the market's direction can be read, the VWAP / MACD signal, the stop and the target cannot)"),
     ("wgXell9NkIM", "kannadasharemarket", "extra", "unreadable", "77-word English/Hindi auto-caption of Kannada speech"),
@@ -43,7 +43,7 @@ VIDEOS = [  # (video, channel key, role, outcome, note) - outcome: coded | not c
     ("Vl-l775iFfk", "prabhatsir", "extra", "not coded", "J84-03 incomplete"),
     ("1ixZHFtaebk", "prabhatsir", "extra", "not coded", "J84-04 duplicate of SS-03"),
     # 85 Groww Telugu
-    ("00LYL0ZBl7Q", "growwtelugu", "pointer", "unreadable", "72-word English auto-caption of Telugu speech"),
+    ("00LYL0ZBl7Q", "growwtelugu", "pointer", "not coded", "J85-02 incomplete (Whisper transcript (large-v3-turbo), 6 Dec, Telugu: mostly loops; the pre-market top losers, NIFTY's gap and the first 15-minute candle's lines can be read, the side, trigger, stop and target cannot)"),
     ("QxREGOR5StQ", "growwtelugu", "extra", "coded", "J85-01"),
     ("bHtumKTVYEo", "growwtelugu", "extra", "unreadable", "45-word English auto-caption of Telugu speech"),
     ("l1-_4dxHgPc", "growwtelugu", "extra", "unreadable", "65-word English auto-caption of Telugu speech"),
@@ -133,6 +133,8 @@ NOT_CODED = {  # sid: (status, reason, duplicate_of or None) - every method of a
     "J79-04": ("incomplete", "the 9:20 setup (a revision of his earlier video; the family of J79-01): NIFTY's first candle green, a stock "
                "whose first 5-minute candle moves about 1%, buy above its high, target 2-3%; the stop is only pointed at on "
                "screen ('follow this particular stop loss', 09:36)", None),
+    "J79-07": ("incomplete", "the 2.5R exit is read off his November 2019 results sheet (26:14), not stated as a rule; the method "
+               "itself is coded as J79-05 / J79-06 (the lead's decision, 6 Dec; code kept in sj_w4.INACTIVE)", None),
     "J81-01": ("blocked", "needs delivery quantities (not in the desk's data); no entry, direction, stop or target", None),
     "J81-02": ("concept", "a volatility watchlist only: no entry, stop or exit", None),
     "J81-03": ("incomplete", "the large-v3-turbo transcript (6 Dec) reads the 10-minute EMA 9 / 55 crossover, the higher-high entry, a "
@@ -146,6 +148,10 @@ NOT_CODED = {  # sid: (status, reason, duplicate_of or None) - every method of a
     "J84-02": ("duplicate", "the same doji-break method of the same channel (only a first-candle filter and a 2R target differ)", "J84-01"),
     "J84-03": ("incomplete", "no defined entry trigger, stop or target", None),
     "J84-04": ("duplicate", "Kushal Varshney's lowest-volume opposite candle; adds a NIFTY first-candle side filter, no target", "SS-03"),
+    "J85-02": ("incomplete", "the Whisper transcript (large-v3-turbo, 6 Dec, Telugu; 562 words) is mostly repetition loops: the "
+               "pre-market top losers (10:04), NIFTY's gap against its previous close (10:34) and the first 15-minute candle's "
+               "high and low lines (13:10) can be read through garbled words; which list is bought or sold on which NIFTY "
+               "gap (11:04 is garbled), the trigger, the stop and the target cannot", None),
     "J87-01": ("duplicate", "Dhan's 9:20 top movers with the VWAP, an inside bar and an engulfing break (Kannada version)", "DH-02"),
     "J87-04": ("blocked", "needs 1-minute stock candles (the desk's stock rows are 5-minute); no fixed target either", None),
     "J88-01": ("incomplete", "no target or exit rule ('let the market decide'); the entry is given in several variants", None),
@@ -198,7 +204,9 @@ READ_NOTES = {  # video: why it could not be read
     "wgXell9NkIM": "the only caption track is a 77-word English/Hindi auto-caption of Kannada speech",
     "jHvoMYDZaNI": "the only caption track is a Hindi auto-caption of Kannada speech",
     "b6v9G_Lxe8w": "the only caption track is a Hindi auto-caption of Kannada speech",
-    "00LYL0ZBl7Q": "the only caption track is a 72-word English auto-caption of Telugu speech",
+    "00LYL0ZBl7Q": "the only caption track is a 72-word English auto-caption of Telugu speech; read on 6 Dec from a Whisper "
+                   "(large-v3-turbo, Telugu, 562 words) transcript that is mostly repetition loops: only the pre-market top "
+                   "losers, NIFTY's gap and the first 15-minute candle's lines can be read (J85-02 incomplete)",
     "bHtumKTVYEo": "the only caption track is a 45-word English auto-caption of Telugu speech",
     "l1-_4dxHgPc": "the only caption track is a 65-word English auto-caption of Telugu speech",
     "8BSdZF11-EQ": "the only caption track is a 43-word English auto-caption of Malayalam speech",
@@ -213,8 +221,9 @@ READ_NOTES = {  # video: why it could not be read
     "5S8VAX44OX0": "no captions; read on 6 Dec from a Whisper (large-v3-turbo, 1245 words) transcript that replaced the 335-word "
                    "small-model loop: the setup is readable, with loops at 04:35-05:35, 07:32, 08:55 and 09:40; no stop, target "
                    "or exit can be read (J95-04 incomplete)",
-    "aNMzA8H7ehA": "no captions; not transcribed (the six Whisper runs went to the pointers and the most promising extras)",
-    "ZMt6WRRgS9Y": "no captions; not transcribed (the six Whisper runs went to the pointers and the most promising extras)",
+    "aNMzA8H7ehA": "no captions; read on 6 Dec from a Whisper (large-v3-turbo, 5614 words) transcript, readable apart from loops at "
+                   "00:30, 19:50, 27:50 and 41:03 and windows cut at about 200 characters (the gap-up number, 12:28): J78-03 "
+                   "coded, its after-1 PM level read as the morning's high / low (the independent review, 6 Dec)",
     "Verfdhf3phU": "no captions; not transcribed (the six Whisper runs went to the pointers and the most promising extras)",
 }
 
@@ -222,11 +231,15 @@ CHANNEL_NOTES = {  # channel key: what happened (pointer covered by study X / ch
     "abhishekkar": "pointer read (concept); three extras: one coded (J76-02), one duplicate of YT-01, one concept / incomplete",
     "strategicstocks": "pointer incomplete (garbled); extras _IiquET-V5o and VEXeIa0bJnY already covered (youtube_index_v2, "
                        "youtube_shortlist); one coded (J77-02), one incomplete (J77-04: garbled direction), one duplicate of NJ-01",
-    "funtechni": "pointer incomplete (garbled scanner video); one coded (J78-02); one unreadable, one without captions",
+    "funtechni": "pointer incomplete (garbled scanner video); one coded (J78-02); one unreadable; the extra aNMzA8H7ehA (no "
+                 "captions) transcribed on 6 Dec with large-v3-turbo: the gap scanner with the third 5-minute candle's break "
+                 "and a 1:2 second trade, coded (J78-03); two coded (J78-02, J78-03)",
     "kingresearch": "pointer ATyrCCyJOhw has no captions: after two failed or looping Whisper runs it was re-transcribed on 6 Dec "
                     "with large-v3-turbo (5617 words; the stop passage re-decoded with beam search): the 9:25 setup coded "
                     "(J79-03), the 9:20 setup incomplete (J79-04: its stop is only on screen); QkRmburt_kg already covered "
-                    "(youtube_index_v2); two coded (J79-01, J79-03)",
+                    "(youtube_index_v2); the extra ZMt6WRRgS9Y (no captions) transcribed on 6 Dec with large-v3-turbo: the "
+                    "ULTA-PULTA 5%-day gap fade, coded with its two stated exits (J79-05 midpoint, J79-06 open to 15:15; "
+                    "J79-07, 1:2.5 from his results sheet, incomplete); four coded (J79-01, J79-03, J79-05, J79-06)",
     "kannadasharemarket": "no channel of that exact name; taken as 'Share Market In Kannada' (UCB-tdHamLaiFFhBAgwkFI3w); every "
                           "caption track is a Hindi / English auto-caption of Kannada speech: nothing readable; the pointer "
                           "4EdMNULriAY, re-transcribed on 6 Dec with Whisper large-v3-turbo (Kannada), is mostly loops: its pre-open "
@@ -241,7 +254,10 @@ CHANNEL_NOTES = {  # channel key: what happened (pointer covered by study X / ch
                         "(youtube_index_v2, youtube_shortlist); every method incomplete or a concept",
     "prabhatsir": "taken as 'Nifty Trading by Prabhat Sir G' (UCcoVKo4n8Bb7MfEI7XLhM1Q): the registry's channel "
                   "(UCA71H00KgPQzwFIK5ps4zuw) posts only NIFTY predictions and gap BTST calls; one coded (J84-01)",
-    "growwtelugu": "every caption track but one is an English auto-caption of Telugu speech (unreadable); one coded (J85-01)",
+    "growwtelugu": "every caption track but one is an English auto-caption of Telugu speech (unreadable); one coded (J85-01); "
+                   "the pointer 00LYL0ZBl7Q, re-transcribed on 6 Dec with Whisper large-v3-turbo (Telugu), is mostly loops: "
+                   "J85-02 incomplete (the pre-market top losers, NIFTY's gap and the first 15-minute lines readable; the "
+                   "side, trigger, stop and target not)",
     "growwmalayalam": "every caption track but one is an English auto-caption of Malayalam speech (unreadable); one coded (J86-01)",
     "dhankannada": "pointer is the Kannada version of DH-02 (duplicate); bRC_IPcuhwI and 9NNyiNIPoVc already covered "
                    "(youtube_index_v2, Video Lab); two coded (J87-02, J87-03), one blocked",

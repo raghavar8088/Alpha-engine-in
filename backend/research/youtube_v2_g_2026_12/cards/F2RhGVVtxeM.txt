@@ -1,0 +1,7 @@
+video: F2RhGVVtxeM
+topic: india_options
+module: prelive-selling
+summary: AlgoBaba (Stoxxo, English, 2021) walks through the options module's settings for firing a NIFTY short straddle "the professional way": strikes from the spot or the future, the other leg's stop moved to cost after one leg's stop, a start by time, by combined premium or by an underlying level, waiting until the call and put premiums are within a set gap (10% in the example), combined targets and stops, profit locks and trails, and stop-loss orders with slippage limits. Every number is an example setting of the tool; no trading method is taught, so no strategy is recorded.
+instruments: NIFTY options
+timeframes: intraday
+style: intraday

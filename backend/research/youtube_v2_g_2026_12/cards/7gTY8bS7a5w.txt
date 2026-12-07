@@ -1,0 +1,7 @@
+video: 7gTY8bS7a5w
+topic: india_stocks
+module: intraday-stocks
+summary: Trade with Purab's free intraday course, lecture 1 (Hindi-English captions): what intraday trading and short selling are, 5x margin, rules for choosing stocks (large and mid caps, liquid names, avoid penny stocks), selection ideas (a list of 20-40 large caps checked for chart patterns, strong sectors, breakouts and breakdowns of a level, top gainers and losers), market structure (higher highs and lows) and chart patterns (double top / bottom); the bonus part compares trading styles. A theory lecture with no entry, stop or target: no strategy.
+instruments: NSE stocks
+timeframes: 5m, 15m
+style: intraday

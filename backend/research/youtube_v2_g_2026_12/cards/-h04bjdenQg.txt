@@ -1,0 +1,37 @@
+video: -h04bjdenQg
+topic: india_swing
+module: premium-strategies
+summary: A TradeSmart webinar (2017, English with some Hindi, 32 minutes) on a Bollinger Band swing system for daily charts. Rule one: price must pierce the lower band; rule two: buy the break of the swing high that follows (a swing high is where price went up and turned down). The stop is the swing low with a small filter (Rs 99.5 for a Rs 100 swing low; generally 50 paise, about 0.1%). Exit: aim for 6% in a trade, or trail the stop to the latest swing low. The mirror (a pierce of the upper band, then selling the swing-low break) is the shorting technique; intraday use is possible but with a lower success ratio. Examples: Tata Motors, Adani Ports, Axis Bank.
+instruments: NSE stocks
+timeframes: 1d
+style: swing
+= G89-04 | Lower Bollinger Band pierce, then the next swing high crossed buys; stop under the latest swing low (0.1% filter); target 6%
+R setup E 13:33 | Rule one: price must pierce a band (the lower band for a buy). | "this is rule number one rice must pierce a band"
+R setup E 07:54 | The market has to touch the lower Bollinger Band. | "rule number one will be market has to touch the lower Bollinger Band"
+R entry E 15:28 | Rule two: buy the swing high. | "rule number two is you buy the swing high"
+R setup E 15:15 | A swing high: one more bar up, then the next bar down. | "let's say one more bar went up and then the next bar went down like that"
+R entry E 15:53 | The day after that down bar, if the market goes up through the swing high, you buy. | "so the next day if the market reverses and we go up"
+R setup E 28:44 | The swing high is known as soon as the down bar completes. | "as soon as this bar completes this is the highest point"
+R entry E 22:20,22:31 | The first swing high after the pierce is the proper entry, but the next one is also correct. | "the next swing high would be here okay so both are correct"
+R entry E 17:43 | The swing high's breakout is bought. | "you would have bought this breakout"
+R stop E 18:10 | The stop at the swing low. | "the swing low candles as you can see you can keep your stop-loss either here or here whatever works"
+R stop E 18:52 | A small filter under it: 99.5 for a 100 swing low ... | "if the swing blows 100 rupees where will your stop-loss be lets say the swindler is 100 rupees 99.5 yes that's right"
+R stop E 19:37 | ... generally about 0.1%. | "so 0.1% right that's what you're looking at"
+R target E 28:23 | Aim for 6%, or trail the stop to the latest swing low. | "one option is you aim for six percent in a single trade yes you can do that or you can actually trail your stop-loss to the latest swing"
+R market A - | Desk version: the NSE daily pool, long only (the upper-band short is not coded: the daily pool holds longs only), held overnight; Bollinger Bands (20, 2) of the daily closes; the desk's sizing applies. | ""
+R setup A - | A day whose low is under the lower band is the pierce (a later pierce restarts the setup); a swing high (low) is a day whose high (low) is above (below) the day before's and the day after's (one bar the other way), known when the day after closes. | ""
+R entry A - | The latest swing high formed from the pierce day on is the trigger (the first one, or the next one when the first is not crossed: both are his); while the close is under it, a stop-buy at the trigger is placed for the next session; once it fills, a new pierce is needed. | ""
+R stop A - | Stop 0.1% under the latest confirmed swing low (no trade when that is not under the trigger); target 6% over the fill; no time exit. | ""
+T with_assumptions | the band settings are not said (the standard 20, 2); a swing point needs one bar the other way (15:15, 28:44); the 0.1% filter is his general rule (his Rs 100 example uses 0.5%); the trigger is the latest swing high since the pierce (he accepts the first or the next one, 22:31)
+V 99.5 | R6 | 18:52 | the filter's examples disagree (0.5% on Rs 100, 50 paise on Rs 500) | 0.1%, his stated general figure
+= G89-05 | Lower Bollinger Band pierce, then the next swing high crossed buys; stop under the latest swing low, trailed to each new swing low; no target
+R setup E 13:33 | Rule one: price must pierce a band. | "this is rule number one rice must pierce a band"
+R entry E 15:28 | Rule two: buy the swing high. | "rule number two is you buy the swing high"
+R stop E 18:10 | The stop at the swing low. | "the swing low candles as you can see you can keep your stop-loss either here or here whatever works"
+R exit E 28:23 | Or trail the stop to the latest swing low. | "one option is you aim for six percent in a single trade yes you can do that or you can actually trail your stop-loss to the latest swing"
+R market A - | Desk version: the entry and the initial stop of G89-04 (the same code). | ""
+R exit A - | After each completed day the stop moves up to the latest confirmed swing low (one bar the other way) less 0.1% when that is higher; no target and no time exit. | ""
+T with_assumptions | the same assumptions as G89-04; only the exit differs (his trailing alternative)
+= G89-06 | Upper Bollinger Band pierce, then the swing low's break sells (the shorting mirror)
+R setup E 13:53 | Once price pierces the upper band, sell the swing low's break. | "once price pierces the upper band Rule two is you will sell the swing low break"
+T blocked | a short held overnight: the NSE daily pool trades longs only and the intraday pools square off the same day (intraday use 'has a low success ratio', 16:47)

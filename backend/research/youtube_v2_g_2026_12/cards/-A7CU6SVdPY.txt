@@ -1,0 +1,14 @@
+video: -A7CU6SVdPY
+topic: india_index
+module: index-intraday
+summary: Theta Gainers (Hindi, 2023) explains how to read the VWAP rather than buying above it and selling below it: the VWAP stays flat where buyers and sellers fight in a sideways area; a breakout after a long flat VWAP (two hours or more) is the better trade, while in a running market the VWAP gives little; a return up to a flat VWAP area that meets resistance with a red candle is a better sell; the flat VWAP levels of the previous two or three days act as support / resistance (above all three: only buys; below two of the three: sells). No entry trigger, stop or exit is defined, so nothing is coded.
+instruments: NIFTY; Bank Nifty; NSE stocks
+timeframes: 5m
+style: intraday
+= G53-03 | VWAP reading: breakouts after a long flat VWAP, sells on resistance at a flat VWAP area, the previous three days' flat VWAP levels as the bias
+R setup E 09:11 | A flat VWAP lasting long (two hours) is the best thing for you. | "phlait vivek jitanaa lanbaa rahegaa matalab 2 ghante kaa agar phlait bhee hai aapake lie best cheej hai"
+R entry E 10:01 | A breakdown or breakout after a sideways area is the better trade. | "sidevej ke baad aapako brek daaun yaa brek aaut de rahaa hai oopar kee taraph vo jyaadaa behatar tred hotee hai"
+R entry E 11:51,12:35 | Rising to a long flat area and meeting resistance with a red candle: the sell is better. | "red kaindal milatee hai to usakaa sel oph jyaadaa behatar hotaa hai"
+R filter E 17:36 | Above the previous day's VWAP area the market stays bullish. | "isake oopar hai tab tak urbilish"
+R filter E 21:41 | Above all three days' flat VWAP lines take only buys; below two of the three, more sells. | "agar in teenon ke oopar pahunch gayaa to sirph baaik kee tred legaa"
+T concept | a VWAP reading lesson: the flat areas are judged by eye and no entry trigger, stop-loss or target is given; index rows carry no volume for a VWAP

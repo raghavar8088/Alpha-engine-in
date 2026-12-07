@@ -1,0 +1,18 @@
+video: lOPu7gQshyc
+topic: india_options
+module: prelive-selling
+summary: Unofficed (English, 2018, the "theta strategy - conservative" assignment) walks NIFTY's daily chart from December 2017 week by week: after each weekly expiry's close, he sells the next weekly expiry's put at a support line (rounded down) and the call at a resistance line or a round figure (rounded up), keeping a line touched up to two times and moving to the next line once it has been touched three times, then holds to the expiry. The lines are drawn by eye, and no stop-loss, adjustment or quantity is given, so nothing is coded.
+instruments: NIFTY options
+timeframes: 1d
+style: positional
+= G60-02 | Weekly NIFTY short strangle at daily-chart support and resistance, placed after each expiry and held to the next
+R entry E 06:11 | The put and the call are sold the next morning (strikes from the daily chart). | "the next morning we'll be taking this trade"
+R session E 02:13 | The decision is taken after the expiry day's close, for the next day. | "after the market closes in this candle which is the expiry will be taking the disease in the next day"
+R setup E 04:27 | The more often a support or resistance is touched, the likelier it breaks. | "the more the support or resistance getting touched the more is the chance of breaking"
+R setup E 04:30 | So a thrice-touched line is not used for the put; a farther line is taken. | "we will not take the P here will be taking to a slight leave it alone"
+R setup E 05:12 | The put strike is rounded down and the call strike rounded up. | "I'll be rounding down this and for AC I'll be rounding up"
+R setup E 05:37 | Round figures are emotional barriers that act as resistance. | "the round figures like two four zero two six two zero are very interesting emotional"
+R management E 09:49 | A line touched two times is still kept. | "two times is okay I'm still considering it"
+R management E 11:07 | The rule: a line is moved once it has been touched three times. | "we make a simple strategy that if it touches felines three times"
+T incomplete | an option-selling method (weekly NIFTY options; the option-chain book is a later phase): the support and resistance lines are drawn by eye on the daily chart; no stop-loss, adjustment or quantity is given; held to expiry
+C performance | 15:51 | every week of the walk-through ends in full profit | December 2017 to January 2018, by hand | "you are making full profit in this case you are making also full profit"

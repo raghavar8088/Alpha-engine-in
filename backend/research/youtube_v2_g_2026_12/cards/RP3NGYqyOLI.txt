@@ -1,0 +1,7 @@
+video: RP3NGYqyOLI
+topic: india_stocks
+module: intraday-stocks
+summary: Kotak Stockshaala (Pranav VK, English, 6 minutes) on the Supertrend indicator: the ATR (multiplier usually 3) formula, green means buy and red sell, its use as a trend filter and a trailing stop, its whipsaws in sideways markets and its lag, and when not to use it (sideways markets, low-volume stocks, high volatility and events); it should be combined with RSI, volume or a Fibonacci level such as 61.8%. The strategy itself is promised for the next video. No strategy.
+instruments: NSE stocks
+timeframes: -
+style: intraday

@@ -1,0 +1,13 @@
+video: 5cCHCkMrebY
+topic: india_index
+module: index-intraday
+summary: AlgoBaba (the Stoxxo bridge, Hindi, 2021) shows how a free sample "ORB strategy" script from TradingView sends its orders through the bridge: the morning's first range (the first 5- or 15-minute candle, whichever you prefer) is broken for a buy or a short, traded on Bank Nifty futures (long and short) or with options bought on each signal (or the opposite option bought as a hedge). The script's stop-loss, target and exit are not said (only the tool's target and trailing fields are shown), so the breakout is incomplete; the video is a platform demo.
+instruments: Bank Nifty futures; Bank Nifty options; NIFTY
+timeframes: 5m, 15m
+style: intraday
+= G52-01 | Sample ORB script: the morning's first 5- or 15-minute candle range broken, long or short (Bank Nifty futures / options)
+R setup E 00:01 | As most traders know: a breakout of the morning's first range. | "morning kee pharst end arenj par ham ek brekaaaut lete hain"
+R timeframe E 03:26 | The first 5-minute or 15-minute candle, whichever you prefer. | "pharst 5 minat ho yaa 15 minat ho jo bhee kaindal aapakee fevaret ho"
+R market E 09:05 | Long and short on Bank Nifty futures. | "long and Short yaanee ki agar mujhe plen baaing end seling karanee hai baink niphtee phyoochars par"
+R market E 09:46 | Or options bought on each buy signal. | "ab agar mujhe opshans baaikaranee yaani main chaahataa hoon jab baay signal aa rahaa hai"
+T incomplete | a sample script shown in a platform demo: the breakout's stop-loss, target and exit are not said (only the tool's fields are shown); close to the desk's NIFTY / Bank Nifty opening-range breakouts
