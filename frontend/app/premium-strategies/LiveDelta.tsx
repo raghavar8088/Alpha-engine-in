@@ -975,18 +975,20 @@ const copied = (x: Signal) => ["open", "entering", "closing", "closed"].includes
 const notCopied = (x: Signal) => ["before", "off", "missed"].includes(x.desk.status);
 
 /** The strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night). */
-type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "inv" | "money" | "invRet" | "results" | "days"
-  | "paperSoFar";
+type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "tdays" | "inv" | "money" | "invRet" | "results"
+  | "days" | "paperSoFar";
 /** "classic": the order of 21-29 Nov (the Premium Strategies page's copy of the gold desk keeps it). "delta": the owner's
  *  order on the Delta Exchange Live Trading module - Capital invested, Returns, Return % on capital and the real results
  *  first, then the rank's figures and the paper side; a second book's history on its other desk last.
  *  7 Dec 2026, the owner: "put Net P&L, Return % and Avg % / trading day after the Returns column, the rest as they are,
  *  in the complete Delta Exchange Live Trading module". On "delta" those three ("money") follow Capital invested and
- *  Returns, then Return % on capital ("invRet") and the other results; "classic" keeps them inside its groups. */
+ *  Returns, then Return % on capital ("invRet") and the other results; "classic" keeps them inside its groups.
+ *  The same evening: "also Trading days after Lots, before Capital invested, as a duplicate; keep the one after t-stat"
+ *  ("tdays", on "delta" only). */
 export type ColOrder = "classic" | "delta";
 const COL_ORDER: Record<ColOrder, ColGroup[]> = {
   classic: ["exp", "chance", "rank2", "paperNow", "hist", "inv", "results", "paperSoFar"],
-  delta: ["inv", "money", "invRet", "results", "days", "exp", "chance", "rank2", "paperNow", "paperSoFar", "hist"],
+  delta: ["tdays", "inv", "money", "invRet", "results", "days", "exp", "chance", "rank2", "paperNow", "paperSoFar", "hist"],
 };
 
 /** What the page shows, given the desk's status: no state of its own beyond its props (and the trade-log filter). */
@@ -1212,6 +1214,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                   {!isDelta ? <th title="Returns ÷ Capital invested">Return % on capital</th> : null}
                 </>
     ) : null,
+    // the Delta module: Trading days again right after Lots (7 Dec 2026; the one after t-stat stays)
+    tdays: isDelta ? <th title="IST days on which one of its real trades closed (also after t-stat)">Trading days</th> : null,
     // the Delta module: Net P&L, Return % and Avg % / trading day right after Returns (7 Dec 2026)
     money: isDelta ? <><th>Net P&amp;L</th><th>Return %</th><th>Avg % / trading day</th></> : null,
     invRet: isDelta && hasInv ? <th title="Returns ÷ Capital invested">Return % on capital</th> : null,
@@ -1623,6 +1627,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                       </>
                     );
                   })() : null,
+                // the Delta module: Trading days right after Lots too (7 Dec 2026)
+                tdays: isDelta ? <td>{r && n ? r.days : "—"}</td> : null,
                 // the Delta module's order (7 Dec 2026): Net P&L, Return %, Avg % / trading day, then Return % on capital
                 money: isDelta ? (
                   <>
