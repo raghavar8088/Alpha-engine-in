@@ -52,6 +52,8 @@ import { dollars } from "../premium-strategies/format";
 import { deltaSplit } from "./deltaSplit";
 // 5 Dec 2026 (the owner's ask): the page's second view, the read-only P&L & Activity Tracker (?view=tracker)
 import PnlTracker from "./PnlTracker";
+// 7 Dec 2026 (the owner's ask): the third view, Conversion (?view=conversion) - BTC, ETH and gold in coins, lots, $ and Rs
+import Conversion from "./Conversion";
 // 6 Dec 2026 (the owner's screenshot): the equity curves - all desks, the shown desk or set, a desk's views
 import EquityCurve, { addDays, type EqDay, type EqSeries, type EqStats } from "./EquityCurve";
 import { useDeskDayRows } from "../premium-strategies/deltaDays";
@@ -178,7 +180,7 @@ export default function DeltaLiveTradingPage() {
   const [desk, setDesk] = useState<DeskKey>("crypto");
   const [tab, setTab] = useState<GoldTab>("all");    // the gold desk's tab: its own strategies, or Premium Gold (24 Nov)
   // 5 Dec 2026: the page's two views - the desks (as before) or the read-only P&L & Activity Tracker (?view=tracker)
-  const [pageView, setPageView] = useState<"desks" | "tracker">("desks");
+  const [pageView, setPageView] = useState<"desks" | "tracker" | "conversion">("desks");
   useEffect(() => {                                   // ?desk=gold opens the gold desk (a link can name one)
     try {
       const sp = new URLSearchParams(window.location.search);
@@ -196,6 +198,7 @@ export default function DeltaLiveTradingPage() {
       const v = sp.get("tab");
       if (isScope(v) && (SCOPES[v].desk === "gold" ? q === "gold" : q === "crypto" || !q)) { setDesk(SCOPES[v].desk); setTab(v); }
       if (sp.get("view") === "tracker") setPageView("tracker");
+      if (sp.get("view") === "conversion") setPageView("conversion");
     } catch { /* no URL */ }
   }, []);
   const toUrl = (k: DeskKey, t: GoldTab) => {
@@ -208,12 +211,12 @@ export default function DeltaLiveTradingPage() {
     } catch { /* no URL */ }
   };
   const choose = (k: DeskKey) => { setDesk(k); setTab("all"); toUrl(k, "all"); };
-  const chooseView = (v: "desks" | "tracker") => {
+  const chooseView = (v: "desks" | "tracker" | "conversion") => {
     setPageView(v);
     try {
       const u = new URL(window.location.href);
-      if (v === "tracker") u.searchParams.set("view", "tracker");
-      else { u.searchParams.delete("view"); u.searchParams.delete("tt"); }
+      if (v === "desks") u.searchParams.delete("view"); else u.searchParams.set("view", v);
+      if (v !== "tracker") u.searchParams.delete("tt");
       window.history.replaceState(null, "", u.toString());
     } catch { /* no URL */ }
   };
@@ -618,9 +621,11 @@ export default function DeltaLiveTradingPage() {
           onClick={() => chooseView("desks")}>Desks</button>
         <button type="button" role="tab" aria-selected={pageView === "tracker"} className={pageView === "tracker" ? "on" : ""}
           onClick={() => chooseView("tracker")}>P&amp;L &amp; Activity Tracker <span className="dlx-views-ro">read only</span></button>
+        <button type="button" role="tab" aria-selected={pageView === "conversion"} className={pageView === "conversion" ? "on" : ""}
+          onClick={() => chooseView("conversion")}>Conversion</button>
       </div>
 
-      {pageView === "tracker" ? <PnlTracker /> : (<>
+      {pageView === "tracker" ? <PnlTracker /> : pageView === "conversion" ? <Conversion books={BOOKS.map((d) => st[d.key])} now={now} /> : (<>
       <section className="dlx-account" aria-label="Delta account">
         <div className="dlx-stat">
           <span className="dlx-k">Delta wallet</span>
