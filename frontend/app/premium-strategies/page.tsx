@@ -264,14 +264,14 @@ export default function PremiumStrategiesPage() {
           collection's switches, five-year backtest leaderboard and ranking, and each strategy's charts and rules. */}
       {tab === "gold" && goldView === "yg50" && (
         <>
-          <Segments key="gold-yg50" market="gold" summary={summary} error={error} lockStudy="youtube_gold_50" />
+          <Segments key="gold-yg50" market="gold" summary={summary} error={error} lockStudy="youtube_gold_50" deltaLive />
           <Gold50 summary={summary} error={error} onOpen={openSeg} />
         </>
       )}
       {tab === "gold" && (goldView === "gv2" || goldView === "v2") && (
         <>
           <Segments key={`gold-${goldView}`} market="gold" summary={summary} error={error}
-            lockStudy={goldView === "gv2" ? "youtube_gold_v2" : "youtube_gold"} />
+            lockStudy={goldView === "gv2" ? "youtube_gold_v2" : "youtube_gold"} deltaLive />
           <details style={{ marginTop: 4 }}>
             <summary style={{ cursor: "pointer", fontWeight: 700, color: "var(--brand)", padding: "8px 0" }}>
               {goldView === "gv2"
@@ -287,6 +287,7 @@ export default function PremiumStrategiesPage() {
           stays where it is, and the list's strategies stay on All strategies too. */}
       {((tab === "indian" && indianView === "accounts") || tab === "crypto" || (tab === "gold" && goldView === "accounts") || tab === "global") && (
         <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus}
+          deltaLive={tab === "crypto" || tab === "gold"}
           studyTab={tab === "indian" ? {
             study: "youtube_v2", label: "Version 2 · the 100-channel Indian list", segs: ["in_options", "in_equity", "in_equity_daily"],
             note: (

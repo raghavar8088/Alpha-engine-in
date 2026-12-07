@@ -15,6 +15,7 @@ import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { SOURCE_LABEL, type Account, type Summary } from "./PaperDesk";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
+import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 
 type Feed = {
   source?: string; instrument?: string; last_t?: number | null; last_price?: number | null; last_session?: string;
@@ -283,9 +284,10 @@ function totalsOf(rows: { b: BookRow }[], positions: SegTrade[], recent: SegTrad
   return t;
 }
 
-function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked }: {
+function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, deltaPicks }: {
   seg: SegId; summary: Summary; now: number; study: string; setStudy: (s: string) => void; initialOpen?: string | null;
   locked?: boolean;    // a study's own tab: this study only, no study filter (the gold study tabs, 1 Dec 2026)
+  deltaPicks?: DeltaPicks | null;   // the Delta desks' picks by `${id}|${mkt}` (Crypto and Gold on Premium Strategies)
 }) {
   const status = summary.status as SegStatus;
   const def = SEG[seg];
@@ -448,6 +450,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked }
                           <span className="pd-id">{id}</span> {acct?.name ?? ""}
                         </button>
                         <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter(Boolean).join(" · ")}</div>
+                        <DeltaLiveTag listings={deltaPicks?.get(key)} />
                         <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -508,14 +511,18 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked }
   );
 }
 
-export default function Segments({ market, summary, error, focus, lockStudy, studyTab }: {
+export default function Segments({ market, summary, error, focus, lockStudy, studyTab, deltaLive }: {
   market: MarketTab; summary: Summary | null; error: string | null; focus?: SegFocus | null;
   // one study's own tab (1 Dec 2026, the gold studies): the same board, that study's strategies only, no study filter;
   // each rank stays its place among every strategy of the market
   lockStudy?: string;
   // one study's own sub-tab inside the sub-tabs it names (6 Dec 2026, StudyTab); a board without it is as before
   studyTab?: StudyTab;
+  // "Part of Delta Live" under a strategy the Delta Exchange Live Trading module lists (7 Dec 2026): the Premium
+  // Strategies page's Crypto and Gold boards set it; a board without it is as before (deltaLiveMark.tsx)
+  deltaLive?: boolean;
 }) {
+  const deltaPicks = useDeltaPicks(market, !!deltaLive);
   const segs = MARKET_SEGS[market];
   const [sub, setSub] = useState<SegId>(focus && segs.includes(focus.seg) ? focus.seg : segs[0]);
   // The study filter holds across Indian Market's sub-tabs, so a study opened from its own tab stays shown.
@@ -590,7 +597,7 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
           )}
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
           <SegmentView key={tabStudy ? `${seg}|${tabStudy}` : seg} seg={seg} summary={summary} now={now} study={tabStudy ?? study}
-            setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabStudy} />
+            setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabStudy} deltaPicks={deltaPicks} />
         </>
       )}
       <style jsx global>{`
