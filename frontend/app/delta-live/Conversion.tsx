@@ -1,53 +1,34 @@
 "use client";
-// 7 Dec 2026, the owner: "in this module add a tab, name it Conversion: 1 BTC to gold lots, gold lots to BTC lots, BTC
-// to ETH, ETH to BTC, in INR how much, in dollars how much" (a84d90b8). Then, the same evening: "also add the margin;
-// I am not able to understand this UI, make it easy. The purpose: say I trade a strategy on BTC with 7 lots at 10x;
-// to equal it on the gold desk, how many lots do I choose at 10x, and what is the money in INR and dollars".
-// So the tab opens on that question (Match a trade on another desk), then one lot of each coin, then the converter;
-// the full price table sits in a fold.
+// Delta Exchange Live Trading > Conversion (7 Dec 2026, the owner). First a calculator (a84d90b8), then "Match a trade"
+// (87e213d5). The owner then sent a mockup, "Trade Conversion", and said "develop like this, exactly". This is that
+// design: your trade (market, lots, leverage) above the equivalent trade on another market, in whole lots rounded DOWN
+// so the equivalent never exceeds your trade's value; the equivalent position with its trade value, margin and exposure
+// match; a side-by-side comparison with a 1% move and exposure bars; quick lot tiles; and a reference table.
+// The owner's purpose: "I trade a strategy on BTC with N lots at 10x; to equal it on the gold desk, how many lots do I
+// choose at 10x, and what is the money in INR and dollars".
 // Everything comes from what the page already reads every 15 s: Delta India's live BTCUSD, ETHUSD and XAUTUSD quotes
 // (each desk status's `quotes`), Delta's lot sizes and leverage (each product's `contract_value` and `leverage`), and
 // the page's USD/INR rate (`usd_inr`). It reads only; nothing here trades or writes.
-// Styles are global under the cvx- prefix, so the small parts below (Side, Sel) are styled too.
+// Styles are global under the tcv- prefix (styled-jsx scoped styles miss JSX built in helpers).
 import { useState, type ReactNode } from "react";
 import type { LiveStatus } from "../premium-strategies/LiveDelta";
 
 type CoinKey = "BTC" | "ETH" | "GOLD";
-type Coin = { k: CoinKey; product: string; name: string; what: string; unit: string; lots: string; cv: number };
-/** The three coins Delta India trades for the desks. `cv` = a lot's size when no server has read Delta's spec yet. */
+type Coin = { k: CoinKey; product: string; name: string; unit: string; lots: string; low: string; sym: string; cv: number };
+/** The three markets Delta India trades for the desks. `cv` = a lot's size when no server has read Delta's spec yet. */
 const COINS: Coin[] = [
-  { k: "BTC", product: "BTCUSD", name: "Bitcoin", what: "bitcoin", unit: "BTC", lots: "BTC", cv: 0.001 },
-  { k: "ETH", product: "ETHUSD", name: "Ether", what: "ether", unit: "ETH", lots: "ETH", cv: 0.01 },
-  { k: "GOLD", product: "XAUTUSD", name: "Gold", what: "gold", unit: "XAUT", lots: "gold", cv: 0.001 },
+  { k: "BTC", product: "BTCUSD", name: "Bitcoin", unit: "BTC", lots: "BTC", low: "BTC", sym: "₿", cv: 0.001 },
+  { k: "ETH", product: "ETHUSD", name: "Ether", unit: "ETH", lots: "ETH", low: "ETH", sym: "Ξ", cv: 0.01 },
+  { k: "GOLD", product: "XAUTUSD", name: "Gold", unit: "XAUT", lots: "Gold", low: "gold", sym: "", cv: 0.001 },
 ];
 const COIN = Object.fromEntries(COINS.map((c) => [c.k, c])) as Record<CoinKey, Coin>;
 const LEVS = [1, 2, 3, 5, 10, 20, 25, 50, 100];
-
-type UnitKey = "BTC" | "BTC_LOT" | "ETH" | "ETH_LOT" | "GOLD" | "GOLD_LOT" | "USD" | "INR";
-const UNITS: { k: UnitKey; name: string }[] = [
-  { k: "BTC", name: "Bitcoin (BTC)" },
-  { k: "BTC_LOT", name: "Bitcoin lots (BTCUSD)" },
-  { k: "ETH", name: "Ether (ETH)" },
-  { k: "ETH_LOT", name: "Ether lots (ETHUSD)" },
-  { k: "GOLD", name: "Gold (XAUT, troy ounces)" },
-  { k: "GOLD_LOT", name: "Gold lots (XAUTUSD)" },
-  { k: "USD", name: "US dollars ($)" },
-  { k: "INR", name: "Indian rupees (₹)" },
-];
-const isLot = (u: UnitKey) => u.endsWith("_LOT");
-const coinOf = (u: UnitKey) => COINS.find((c) => u === c.k || u === `${c.k}_LOT`) ?? null;
-const QUICK: { amt: string; from: UnitKey; to: UnitKey; label: string }[] = [
-  { amt: "1", from: "BTC", to: "GOLD_LOT", label: "1 BTC → gold lots" },
-  { amt: "1", from: "BTC", to: "ETH", label: "1 BTC → ETH" },
-  { amt: "1", from: "ETH", to: "BTC", label: "1 ETH → BTC" },
-  { amt: "1", from: "BTC", to: "INR", label: "1 BTC → ₹" },
-  { amt: "100", from: "USD", to: "BTC_LOT", label: "$100 → BTC lots" },
-  { amt: "10000", from: "INR", to: "GOLD_LOT", label: "₹10,000 → gold lots" },
-];
+const TILES = [1, 2, 3, 5, 7, 10, 20, 50];
+const REFS = [1, 2, 3, 5, 7, 10, 20, 50, 100];
 const STALE_S = 300;          // a quote older than this is flagged
 
 type Mkt = { price: number | null; at: number | null; cv: number; lev: number };
-/** A coin's freshest price over every desk the page has read, Delta's lot size and the desks' leverage. */
+/** A market's freshest price over every desk the page has read, Delta's lot size and the desks' leverage. */
 function marketOf(books: (LiveStatus | null)[], c: Coin): Mkt {
   let price: number | null = null;
   let at: number | null = null;
@@ -72,504 +53,427 @@ function marketOf(books: (LiveStatus | null)[], c: Coin): Mkt {
   return { price, at, cv: cv || c.cv, lev: lev || 10 };
 }
 
-const num = (v: number, max: number, min = 0) =>
+const num = (v: number, max = 0, min = max) =>
   v.toLocaleString("en-US", { minimumFractionDigits: min, maximumFractionDigits: max });
-/** Coins and lots: more decimals the smaller the number. */
-const qty = (v: number) => {
-  const a = Math.abs(v);
-  return num(v, a >= 1000 ? 2 : a >= 1 ? 4 : a >= 0.01 ? 6 : 8);
-};
-const dollar = (v: number) => `$${num(v, v !== 0 && Math.abs(v) < 0.01 ? 6 : 2, 2)}`;
-/** Rupees as the desk rows show them: paise under ₹1,000, whole rupees above. */
+const dollar = (v: number) => `$${num(v, v !== 0 && Math.abs(v) < 0.01 ? 4 : 2)}`;
+/** Rupees as the mockup shows them: whole rupees (paise only under ₹100). */
 const rupee = (v: number) => {
-  const d = Math.abs(v) < 1000 ? 2 : 0;
+  const d = Math.abs(v) < 100 ? 2 : 0;
   return `₹${v.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 };
-const pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}%`;
-const lotsOf = (c: Coin, n: number) => `${num(n, 0)} ${c.lots} lot${n === 1 ? "" : "s"}`;
-/** An amount in a unit, as words: "1 BTC", "12,574.53 gold lots", "$47,216.79", "₹43,77,705". */
-function said(v: number, u: UnitKey): string {
-  if (u === "USD") return dollar(v);
-  if (u === "INR") return rupee(v);
-  const c = coinOf(u)!;
-  return isLot(u) ? `${qty(v)} ${c.lots} lot${v === 1 ? "" : "s"}` : `${qty(v)} ${c.unit}`;
-}
-const istTime = (t: number) => new Date(t * 1000).toLocaleTimeString("en-IN",
-  { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false });
+const lotsWord = (c: Coin, n: number) => `${c.lots} lot${n === 1 ? "" : "s"}`;
 const age = (s: number) => (s < 90 ? `${Math.max(0, Math.round(s))} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago`
   : `${Math.round(s / 3600)} h ago`);
 
-const svg = (d: ReactNode, size = 18) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"
+const svg = (d: ReactNode, size = 20, w = 2) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round"
     strokeLinejoin="round" aria-hidden="true">{d}</svg>
 );
-const SWAP = svg(<><path d="M7 16H3m0 0 3-3m-3 3 3 3" /><path d="M3 16h14" /><path d="M17 8h4m0 0-3-3m3 3-3 3" /><path d="M21 8H7" /></>);
-const SCALE = svg(<><path d="M12 3v18" /><path d="M5 21h14" /><path d="M3 8h18" /><path d="m6 8-3 7a3 3 0 0 0 6 0Z" />
-  <path d="m18 8-3 7a3 3 0 0 0 6 0Z" /></>, 22);
-const COINS_I = svg(<><circle cx="8" cy="8" r="5" /><circle cx="16" cy="16" r="5" /><path d="M8 6v4M6.5 8h3" /><path d="M14.5 16h3" /></>, 22);
+const ARROWS = svg(<><path d="M4 8h15" /><path d="m15 4 4 4-4 4" /><path d="M20 16H5" /><path d="m9 12-4 4 4 4" /></>, 24);
+const DOWN = svg(<><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></>, 18);
+const RIGHT = svg(<><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>, 22);
 const CHEV = svg(<path d="m6 9 6 6 6-6" />, 16);
-const INFO = svg(<><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></>, 16);
+const GOLD_I = svg(<><circle cx="9" cy="9" r="5.5" /><path d="M14.6 10.2a5.5 5.5 0 1 1-4.4 4.4" /><path d="M9 7v4l1.5 1" /></>, 22, 1.7);
+const coinIcon = (c: Coin) => (c.sym ? <span className="tcv-sym">{c.sym}</span> : GOLD_I);
 /** Opts a header cell out of the app-wide DOM sort (components/SortableTables.tsx): React re-renders these tables. */
 const NoSort = () => <span data-sort-mark="" hidden />;
 
-function Sel<T extends string | number>({ value, options, onChange, label, wide }: {
-  value: T; options: [T, string][]; onChange: (v: T) => void; label: string; wide?: boolean }) {
-  return (
-    <span className={`cvx-sel${wide ? " cvx-sel-w" : ""}`}>
-      <select value={String(value)} aria-label={label}
-        onChange={(e) => onChange(options.find(([k]) => String(k) === e.target.value)![0])}>
-        {options.map(([k, name]) => <option key={String(k)} value={String(k)}>{name}</option>)}
-      </select>
-      <span className="cvx-chev">{CHEV}</span>
-    </span>
-  );
-}
-
-/** One side of a matched trade: its lots, what they hold, their value, margin and a 1% move, in $ and ₹. */
-function Side({ head, coin, lots, lev, m, fx, pick }: {
-  head: string; coin: Coin; lots: number; lev: number; m: Mkt & { price: number }; fx: number | null; pick?: boolean }) {
-  const value = lots * m.cv * m.price;
-  const margin = value / lev;
-  const rows: [string, number, string][] = [
-    ["Trade value", value, "what the position is worth: lots × lot size × price"],
-    [`Margin at ${lev}x`, margin, "the money Delta blocks from the wallet while it is open: trade value ÷ leverage"],
-    ["A 1% price move", value / 100, "what the trade gains or loses when the price moves 1%"],
-  ];
-  return (
-    <div className={`cvx-side${pick ? " cvx-pick" : ""}`}>
-      <span className="cvx-side-h">{head}</span>
-      <b className="cvx-lots">{lotsOf(coin, lots)}</b>
-      <span className="cvx-side-s">{`${qty(lots * m.cv)} ${coin.unit} of ${coin.what} at ${dollar(m.price)}`}</span>
-      <dl className="cvx-dl">
-        {rows.map(([k, v, tip], i) => (
-          <div key={k} title={tip}>
-            <dt>{k}</dt>
-            <dd><b>{`${i === 2 ? "±" : ""}${dollar(v)}`}</b><span>{fx ? `${i === 2 ? "±" : ""}${rupee(v * fx)}` : "₹ —"}</span></dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
 export default function Conversion({ books, now }: { books: (LiveStatus | null)[]; now: number }) {
-  // the match (the owner's example first: 7 BTC lots at 10x, the same on gold at 10x)
-  const [lots, setLots] = useState("7");
   const [a, setA] = useState<CoinKey>("BTC");
   const [b, setB] = useState<CoinKey>("GOLD");
+  const [lots, setLots] = useState("1");
   const [levA, setLevA] = useState(10);
   const [levB, setLevB] = useState(10);
-  const [by, setBy] = useState<"value" | "margin">("value");
-  // the converter
-  const [amt, setAmt] = useState("1");
-  const [from, setFrom] = useState<UnitKey>("BTC");
-  const [to, setTo] = useState<UnitKey>("GOLD_LOT");
-  const [fxText, setFxText] = useState<string | null>(null);     // the owner's own USD/INR, while typed
 
   const mk = Object.fromEntries(COINS.map((c) => [c.k, marketOf(books, c)])) as Record<CoinKey, Mkt>;
   const fxRead = books.map((s) => s?.usd_inr).filter((x): x is NonNullable<LiveStatus["usd_inr"]> => !!x && x.rate > 0)
     .sort((x, y) => Date.parse(y.asof ?? "") - Date.parse(x.asof ?? ""))[0] ?? null;
-  const fxOwn = fxText !== null ? Number(fxText.replace(/[,\s]/g, "")) : NaN;
-  const fx = fxText !== null && Number.isFinite(fxOwn) && fxOwn > 0 ? fxOwn : fxRead?.rate ?? null;
-  const fxMine = fxText !== null && fx !== null && fx !== fxRead?.rate;
+  const fx = fxRead?.rate ?? null;
+  const inr = (v: number) => (fx ? rupee(v * fx) : "₹ —");
   const loaded = books.some(Boolean);
   const lotUsd = (k: CoinKey) => (mk[k].price ? mk[k].price! * mk[k].cv : null);
-  const priced = (k: CoinKey) => ({ ...mk[k], price: mk[k].price ?? 0 });
 
-  // ── the match ──
-  const lotsN = Math.floor(Number(lots.replace(/[,\s]/g, "")));
-  const okLots = Number.isFinite(lotsN) && lotsN >= 1;
+  const A = COIN[a];
+  const B = COIN[b];
   const luA = lotUsd(a);
   const luB = lotUsd(b);
-  const sameLev = levA === levB;
-  const how = sameLev ? "value" : by;
-  const valueA = okLots && luA ? lotsN * luA : null;
-  // the lots on the other coin that hold the same trade value (or, at another leverage if asked, the same margin)
-  const exact = valueA !== null && luB ? (how === "value" ? valueA / luB : ((valueA / levA) * levB) / luB) : null;
-  const nearest = exact !== null ? Math.max(1, Math.round(exact)) : null;
-  const target = (n: number) => (how === "value" ? n * luB! : (n * luB!) / levB);      // what is matched, for n lots
-  const goal = valueA !== null ? (how === "value" ? valueA : valueA / levA) : null;
-  const off = (n: number) => (goal ? (100 * (target(n) - goal)) / goal : 0);
-  const others = exact !== null && nearest !== null
-    ? [Math.floor(exact), Math.ceil(exact)].filter((n, i, xs) => n >= 1 && n !== nearest && xs.indexOf(n) === i) : [];
-  const swapMatch = () => {
-    setA(b); setB(a); setLevA(levB); setLevB(levA);
-    if (nearest !== null) setLots(String(nearest));
-  };
-  const coinOpts: [CoinKey, string][] = COINS.map((c) => [c.k, `${c.name} (${c.product})`]);
-  const levOpts: [number, string][] = LEVS.map((l) => [l, `${l}x`]);
+  const n = Number(lots.replace(/[,\s]/g, ""));
+  const okN = lots.trim() !== "" && Number.isInteger(n) && n >= 1;
+  // B lots per A lot, by trade value (lots × lot size × price). Leverage changes the margin, not the equivalent lots.
+  const ratio = luA && luB ? luA / luB : null;
+  const ready = okN && ratio !== null;
+  // whole lots, rounded DOWN so the equivalent never exceeds the original exposure
+  const wholeOf = (x: number) => Math.floor(x * ratio! + 1e-9);
+  // when one A lot is worth less than one B lot, the tiles and the table step in the A lots that make 1 B lot
+  const step = ratio !== null && ratio < 1 ? Math.ceil(1 / ratio - 1e-9) : 1;
+  const exact = ready ? n * ratio! : 0;
+  const whole = ready ? wholeOf(n) : 0;
+  const valA = ready ? n * luA! : 0;
+  const valB = ready ? whole * luB! : 0;
+  const mA = valA / levA;
+  const mB = valB / levB;
+  const match = valA ? (100 * valB) / valA : 0;
+  const top = Math.max(valA, valB) || 1;
 
-  // ── the converter ──
-  const usdPer = (u: UnitKey): number | null => {
-    if (u === "USD") return 1;
-    if (u === "INR") return fx ? 1 / fx : null;
-    const c = coinOf(u)!;
-    const m = mk[c.k];
-    return m.price ? (isLot(u) ? m.price * m.cv : m.price) : null;
+  const pickA = (k: CoinKey) => { if (k === b) setB(a); setA(k); };
+  const pickB = (k: CoinKey) => { if (k === a) setA(b); setB(k); };
+  const swap = () => {
+    const r = luA && luB ? luB / luA : null;               // the new direction's lots per lot
+    setA(b); setB(a); setLevA(levB); setLevB(levA);
+    setLots(String(r !== null && r < 1 ? Math.ceil(1 / r - 1e-9) : 1));
   };
-  const amount = Number(amt.replace(/[,\s_]/g, ""));
-  const okAmt = amt.trim() !== "" && Number.isFinite(amount) && amount >= 0;
-  const pf = usdPer(from);
-  const pt = usdPer(to);
-  const usdAmt = okAmt && pf !== null ? amount * pf : null;
-  const result = usdAmt !== null && pt ? usdAmt / pt : null;
-  const toCoin = coinOf(to);
-  const whole = result !== null && isLot(to) ? Math.floor(result + 1e-9) : null;
-  const unitOpts: [UnitKey, string][] = UNITS.map((u) => [u.k, u.name]);
+
+  // the price snapshot: the older of the two quotes in use
+  const ats = [mk[a].at, mk[b].at].filter((x): x is number => x !== null);
+  const oldest = ats.length ? now - Math.min(...ats) : null;
+  const stale = oldest !== null && oldest > STALE_S;
+  const priceTip = [A, B].map((c) => `${c.product} ${mk[c.k].price ? dollar(mk[c.k].price!) : "—"}`).join(" · ")
+    + (fx ? ` · ₹${fx} a dollar (${fxRead?.source ?? "USD/INR"})` : "") + ". Delta India's live quotes, refreshed every 15 s.";
+
+  const coinSelect = (value: CoinKey, pick: (k: CoinKey) => void, label: string) => (
+    <span className="tcv-name">
+      <select value={value} aria-label={label} onChange={(e) => pick(e.target.value as CoinKey)}>
+        {COINS.map((c) => <option key={c.k} value={c.k}>{c.name}</option>)}
+      </select>
+      <span className="tcv-chev">{CHEV}</span>
+    </span>
+  );
+  const levSelect = (value: number, set: (v: number) => void, label: string) => (
+    <span className="tcv-sel">
+      <select value={value} aria-label={label} onChange={(e) => set(Number(e.target.value))}>
+        {LEVS.map((l) => <option key={l} value={l}>{`${l}x`}</option>)}
+      </select>
+      <span className="tcv-chev">{CHEV}</span>
+    </span>
+  );
 
   return (
-    <div className="cvx">
-      {/* 1. the owner's question: the same trade on another desk */}
-      <section className="cvx-card" aria-label="Match a trade on another desk">
-        <header className="cvx-h">
-          <span className="cvx-logo">{SCALE}</span>
-          <span>
-            <h3>Match a trade on another desk</h3>
-            <span className="cvx-sub">The same size of trade in another coin: how many lots to choose, and the money it takes</span>
-          </span>
-        </header>
+    <div className="tcv">
+      <header className="tcv-head">
+        <span className="tcv-logo">{ARROWS}</span>
+        <span className="tcv-ht">
+          <h3>Trade Conversion</h3>
+          <span>Equivalent position sizing across markets</span>
+        </span>
+        <span className={`tcv-pill${stale ? " old" : ""}`} title={priceTip}>
+          {`Price snapshot${oldest !== null ? ` · ${age(oldest)}` : ""}`}
+        </span>
+      </header>
 
-        <div className="cvx-ask">
-          <div className="cvx-line">
-            <span className="cvx-w">I trade</span>
-            <span className="cvx-step">
-              <button type="button" aria-label="One lot less" onClick={() => setLots(String(Math.max(1, (okLots ? lotsN : 2) - 1)))}>−</button>
-              <input type="text" inputMode="numeric" value={lots} aria-label="Lots you trade" aria-invalid={!okLots}
-                onChange={(e) => setLots(e.target.value)} autoComplete="off" spellCheck={false} />
-              <button type="button" aria-label="One lot more" onClick={() => setLots(String((okLots ? lotsN : 0) + 1))}>+</button>
+      <section className="tcv-card tcv-trades" aria-label="Your trade and the equivalent trade">
+        <div className="tcv-side">
+          <div className="tcv-side-top"><span className="tcv-side-t">Your trade</span><span className="tcv-code">{A.product}</span></div>
+          <div className="tcv-row">
+            <span className="tcv-coin">
+              <span className="tcv-ic">{coinIcon(A)}</span>
+              <span className="tcv-cn">
+                {coinSelect(a, pickA, "The market you trade")}
+                <span className="tcv-per">{luA ? `${dollar(luA)} per lot` : "price not read yet"}</span>
+              </span>
             </span>
-            <span className="cvx-w">lots of</span>
-            <Sel value={a} options={coinOpts} onChange={setA} label="The coin you trade" wide />
-            <span className="cvx-w">at</span>
-            <Sel value={levA} options={levOpts} onChange={setLevA} label="Your leverage" />
+            <span className="tcv-ins">
+              <label className="tcv-in">
+                <span className="tcv-k">Lots</span>
+                <input type="text" inputMode="numeric" value={lots} aria-invalid={!okN} autoComplete="off" spellCheck={false}
+                  onChange={(e) => setLots(e.target.value)} />
+              </label>
+              <span className="tcv-in">
+                <span className="tcv-k">Leverage</span>
+                {levSelect(levA, setLevA, "Your leverage")}
+              </span>
+            </span>
           </div>
-          <div className="cvx-line">
-            <span className="cvx-w">The same trade on</span>
-            <Sel value={b} options={coinOpts} onChange={setB} label="The coin to match it on" wide />
-            <span className="cvx-w">at</span>
-            <Sel value={levB} options={levOpts} onChange={setLevB} label="Leverage there" />
-            <button type="button" className="cvx-swap-t" onClick={swapMatch} title="Swap the two coins">{SWAP}<span>Swap</span></button>
-          </div>
-          {!sameLev ? (
-            <div className="cvx-by" role="radiogroup" aria-label="Match by">
-              <span className="cvx-w">The leverages differ. Match the</span>
-              <button type="button" role="radio" aria-checked={by === "value"} className={by === "value" ? "on" : ""}
-                onClick={() => setBy("value")}>same trade value</button>
-              <button type="button" role="radio" aria-checked={by === "margin"} className={by === "margin" ? "on" : ""}
-                onClick={() => setBy("margin")}>same margin</button>
-            </div>
-          ) : null}
         </div>
+        <div className="tcv-mid">
+          <button type="button" className="tcv-swap" onClick={swap} aria-label="Swap the two markets"
+            title="Swap the two markets">{DOWN}</button>
+        </div>
+        <div className="tcv-side">
+          <div className="tcv-side-top"><span className="tcv-side-t">Equivalent trade</span><span className="tcv-code">{B.product}</span></div>
+          <div className="tcv-row">
+            <span className="tcv-coin">
+              <span className="tcv-ic">{coinIcon(B)}</span>
+              <span className="tcv-cn">
+                {coinSelect(b, pickB, "The market to match it on")}
+                <span className="tcv-per">{luB ? `${dollar(luB)} per lot` : "price not read yet"}</span>
+              </span>
+            </span>
+            <span className="tcv-ins">
+              <span className="tcv-in">
+                <span className="tcv-k">Whole lots</span>
+                <b className="tcv-whole">{ready ? num(whole) : "—"}</b>
+              </span>
+              <span className="tcv-in">
+                <span className="tcv-k">Leverage</span>
+                {levSelect(levB, setLevB, "Leverage on the equivalent trade")}
+              </span>
+            </span>
+          </div>
+        </div>
+      </section>
 
-        {!okLots ? <p className="cvx-wait">Type how many lots you trade: a whole number, 1 or more.</p>
-          : nearest === null || !luA || !luB ? <p className="cvx-wait">{loaded ? "Waiting for the prices this needs…" : "Reading the desks' prices…"}</p>
+      <section className="tcv-result" aria-live="polite" aria-label={`Equivalent ${B.low} position`}>
+        <span className="tcv-rk">{`Equivalent ${B.name} position`}</span>
+        {!okN ? <span className="tcv-wait">Type your lots: a whole number, 1 or more.</span>
+          : !ready ? <span className="tcv-wait">{loaded ? "Waiting for the prices this needs…" : "Reading the desks' prices…"}</span>
             : (<>
-              <div className="cvx-answer" aria-live="polite">
-                <span className="cvx-answer-k">{`Choose on the ${COIN[b].what} desk`}</span>
-                <b>{lotsOf(COIN[b], nearest)}</b>
-                <span className="cvx-answer-s">
-                  {exact! < 0.5 ? `Less than 1 ${COIN[b].lots} lot would match; 1 lot is Delta's smallest, ${num(nearest / exact!, 1)} times bigger.`
-                    : `Exactly ${qty(exact!)} would match; ${num(nearest, 0)} is the nearest whole lot (${pct(off(nearest))} ${how === "value" ? "trade value" : "margin"}).`
-                      + (others.length ? ` ${others.map((n) => `${lotsOf(COIN[b], n)}: ${pct(off(n))}`).join(" · ")}.` : "")}
-                </span>
+              <div className="tcv-big">
+                <span className="tcv-big-a"><b>{num(n)}</b><span>{`${A.lots} lots`}</span></span>
+                <span className="tcv-arrow">{RIGHT}</span>
+                <span className="tcv-big-b"><b>{num(whole)}</b><span>{`${B.lots} lots`}</span></span>
               </div>
-              <div className="cvx-pair">
-                <Side head={`Your ${COIN[a].what} trade`} coin={COIN[a]} lots={lotsN} lev={levA} m={priced(a)} fx={fx} />
-                <span className="cvx-eq" aria-hidden="true">=</span>
-                <Side head={`The same on ${COIN[b].what}`} coin={COIN[b]} lots={nearest} lev={levB} m={priced(b)} fx={fx} pick />
+              <span className="tcv-exact">{`Exact conversion: ${num(exact, 4)} ${B.low} lots`}</span>
+              {whole === 0 ? (
+                <span className="tcv-less">{`Less than 1 ${B.low} lot: ${num(step)} ${A.low} lots make 1 ${B.low} lot.`}</span>
+              ) : null}
+              <div className="tcv-kpis">
+                <div><span className="tcv-kk">Trade value</span><b>{dollar(valB)}</b><span className="tcv-ks">{inr(valB)}</span></div>
+                <div><span className="tcv-kk">{`Margin · ${levB}x`}</span><b>{dollar(mB)}</b><span className="tcv-ks">{inr(mB)}</span></div>
+                <div><span className="tcv-kk">Exposure match</span><b className="tcv-gain">{`${match.toFixed(2)}%`}</b>
+                  <span className="tcv-ks">By trade value</span></div>
               </div>
             </>)}
-
-        <div className="cvx-words">
-          <span className="cvx-words-i">{INFO}</span>
-          <ul>
-            <li><b>Lot</b>{` is Delta's contract: 1 BTC lot = ${num(mk.BTC.cv, 8)} BTC, 1 ETH lot = ${num(mk.ETH.cv, 8)} ETH, 1 gold lot = ${num(mk.GOLD.cv, 8)} XAUT (Tether Gold, 1 troy ounce of gold each).`}</li>
-            <li><b>Trade value</b> is what the position is worth: lots × lot size × price. Two trades of the same value gain or lose the same dollars on the same % move.</li>
-            <li><b>Margin</b> is the money Delta blocks from your wallet while the trade is open: trade value ÷ leverage. At 10x, $100 of trade value blocks $10.</li>
-          </ul>
-        </div>
       </section>
 
-      {/* 2. one lot of each coin, worded as the desks' rows word it */}
-      <section className="cvx-card" aria-label="One lot of each coin">
-        <h4 className="cvx-t4">{`One lot of each, at ${mk.BTC.lev === mk.GOLD.lev && mk.BTC.lev === mk.ETH.lev ? `${mk.BTC.lev}x, as the desks trade` : "the desks' leverage"}`}</h4>
-        <div className="cvx-lots3">
-          {COINS.map((c) => {
-            const lu = lotUsd(c.k);
-            const m = mk[c.k];
+      {ready ? (
+        <section className="tcv-card" aria-label="Trade comparison">
+          <h4 className="tcv-h4">Trade comparison</h4>
+          <div className="tcv-scroll">
+            <table className="tcv-cmp">
+              <thead>
+                <tr>
+                  <th className="l tcv-cap">Position details<NoSort /></th>
+                  <th>{`${A.sym ? `${A.sym} ` : ""}${A.name}`}<NoSort /></th>
+                  <th>{`${B.sym ? `${B.sym} ` : ""}${B.name}`}<NoSort /></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td className="l">Trading lots</td><td>{num(n)}</td><td>{num(whole)}</td></tr>
+                <tr><td className="l">Asset quantity</td><td>{`${num(n * mk[a].cv, 8, 0)} ${A.unit}`}</td><td>{`${num(whole * mk[b].cv, 8, 0)} ${B.unit}`}</td></tr>
+                <tr><td className="l">Leverage</td><td>{`${levA}x`}</td><td>{`${levB}x`}</td></tr>
+                <tr><td className="l">Trade value</td><td><b>{dollar(valA)}</b><span>{inr(valA)}</span></td><td><b>{dollar(valB)}</b><span>{inr(valB)}</span></td></tr>
+                <tr><td className="l">Required margin</td><td><b>{dollar(mA)}</b><span>{inr(mA)}</span></td><td><b>{dollar(mB)}</b><span>{inr(mB)}</span></td></tr>
+                <tr><td className="l">1% upward move (long)</td><td className="tcv-gain">{`+${dollar(valA / 100)}`}</td><td className="tcv-gain">{`+${dollar(valB / 100)}`}</td></tr>
+                <tr><td className="l">1% downward move (long)</td><td className="tcv-loss">{`−${dollar(valA / 100)}`}</td><td className="tcv-loss">{`−${dollar(valB / 100)}`}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="tcv-exp">
+            <span className="tcv-cap">Position exposure</span>
+            <div className="tcv-bar-row">
+              <span className="tcv-bar-k">{A.name}</span><b>{dollar(valA)}</b>
+              <span className="tcv-bar"><i className="a" style={{ width: `${(100 * valA) / top}%` }} /></span>
+            </div>
+            <div className="tcv-bar-row">
+              <span className="tcv-bar-k">{B.name}</span><b>{dollar(valB)}</b>
+              <span className="tcv-bar"><i className="b" style={{ width: `${(100 * valB) / top}%` }} /></span>
+            </div>
+            <div className="tcv-diff">
+              <span>Exposure difference</span>
+              <b>{`${dollar(Math.abs(valA - valB))} · ${inr(Math.abs(valA - valB))}`}</b>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="tcv-card" aria-label="Quick lot conversion">
+        <div className="tcv-card-h"><h4 className="tcv-h4">Quick lot conversion</h4><span>{`${A.lots} → ${B.name}`}</span></div>
+        <div className="tcv-tiles">
+          {TILES.map((k) => {
+            const t = k * step;
             return (
-              <div key={c.k} className="cvx-lot">
-                <span className="cvx-lot-h"><b>{c.name}</b> <span className="cvx-chip">{c.product}</span></span>
-                <span className="cvx-lot-s">{`1 lot = ${num(m.cv, 8)} ${c.unit}`}</span>
-                <b className="cvx-lot-v">{lu ? `${dollar(lu)} · ${fx ? rupee(lu * fx) : "₹ —"} of ${c.what}` : "—"}</b>
-                <span className="cvx-lot-m">{lu ? `margin ${dollar(lu / m.lev)} · ${fx ? rupee((lu / m.lev) * fx) : "₹ —"} at ${m.lev}x` : ""}</span>
-                <span className="cvx-lot-x">
-                  {COINS.filter((o) => o.k !== c.k).map((o) => {
-                    const lo = lotUsd(o.k);
-                    return <span key={o.k}>{lu && lo ? `= ${qty(lu / lo)} ${o.lots} lots` : ""}</span>;
-                  })}
-                </span>
-              </div>
+              <button key={t} type="button" className={okN && t === n ? "on" : ""} aria-pressed={okN && t === n}
+                onClick={() => setLots(String(t))}>
+                <span className="tcv-tl">{`${num(t)} ${lotsWord(A, t)}`}</span>
+                <span className="tcv-td" aria-hidden="true">↓</span>
+                <b>{ratio !== null ? num(wholeOf(t)) : "—"}</b>
+                <span className="tcv-tl">{`${B.lots} lots`}</span>
+              </button>
             );
           })}
         </div>
       </section>
 
-      {/* 3. any amount in any unit */}
-      <section className="cvx-card" aria-label="Convert any amount">
-        <header className="cvx-h">
-          <span className="cvx-logo">{COINS_I}</span>
-          <span>
-            <h3>Convert any amount</h3>
-            <span className="cvx-sub">Coins, lots, dollars and rupees, one into another</span>
-          </span>
-        </header>
-        <div className="cvx-calc">
-          <label className="cvx-f">
-            <span className="cvx-k">Amount</span>
-            <input type="text" inputMode="decimal" value={amt} onChange={(e) => setAmt(e.target.value)}
-              aria-invalid={!okAmt} autoComplete="off" spellCheck={false} />
-          </label>
-          <span className="cvx-f">
-            <span className="cvx-k">From</span>
-            <Sel value={from} options={unitOpts} onChange={setFrom} label="From" wide />
-          </span>
-          <button type="button" className="cvx-swap" onClick={() => { setFrom(to); setTo(from); }}
-            aria-label="Swap From and To" title="Swap From and To">{SWAP}</button>
-          <span className="cvx-f">
-            <span className="cvx-k">To</span>
-            <Sel value={to} options={unitOpts} onChange={setTo} label="To" wide />
-          </span>
-        </div>
-        <div className="cvx-quick" aria-label="Quick conversions">
-          {QUICK.map((q) => {
-            const on = q.amt === amt && q.from === from && q.to === to;
-            return (
-              <button key={q.label} type="button" className={on ? "on" : ""} aria-pressed={on}
-                onClick={() => { setAmt(q.amt); setFrom(q.from); setTo(q.to); }}>{q.label}</button>
-            );
-          })}
-        </div>
-        <div className="cvx-out" aria-live="polite">
-          {!okAmt ? <span className="cvx-wait">Type an amount: a number such as 1, 0.5 or 10000.</span>
-            : result === null ? <span className="cvx-wait">{loaded ? "Waiting for the price this needs…" : "Reading the desks' prices…"}</span>
-              : (<>
-                <div className="cvx-res">
-                  <span>{`${said(amount, from)} =`}</span>
-                  <b>{said(result, to)}</b>
-                </div>
-                <div className="cvx-money">
-                  <span><span className="cvx-k">In US dollars</span><b>{dollar(usdAmt!)}</b></span>
-                  <span><span className="cvx-k">In Indian rupees</span><b>{fx ? rupee(usdAmt! * fx) : "—"}</b></span>
-                  {toCoin && whole !== null ? (
-                    <span>
-                      <span className="cvx-k">Whole lots you can trade</span>
-                      <b>{whole ? lotsOf(toCoin, whole) : "less than 1 lot"}</b>
-                      <span className="cvx-ms">{whole
-                        ? `${dollar(whole * lotUsd(toCoin.k)!)} trade value · margin ${dollar((whole * lotUsd(toCoin.k)!) / mk[toCoin.k].lev)}${fx ? ` (${rupee(((whole * lotUsd(toCoin.k)!) / mk[toCoin.k].lev) * fx)})` : ""} at ${mk[toCoin.k].lev}x`
-                        : `the smallest trade is 1 lot = ${dollar(lotUsd(toCoin.k)!)}`}</span>
-                    </span>
-                  ) : null}
-                </div>
-              </>)}
-        </div>
-      </section>
-
-      {/* 4. the full table, folded */}
-      <details className="cvx-card cvx-more">
-        <summary>Every price in one table</summary>
-        <div className="cvx-scroll">
-          <table className="cvx-t">
+      <section className="tcv-card" aria-label="Conversion reference">
+        <h4 className="tcv-h4">Conversion reference</h4>
+        <div className="tcv-scroll">
+          <table className="tcv-ref">
             <thead>
               <tr>
-                <th className="l">Coin<NoSort /></th><th>Price in $<NoSort /></th><th>Price in ₹<NoSort /></th>
-                {COINS.map((c) => <th key={c.k}>{`= ${c.unit}`}<NoSort /></th>)}
-                <th>1 lot<NoSort /></th><th>1 lot in $<NoSort /></th><th>1 lot in ₹<NoSort /></th><th>Margin a lot<NoSort /></th>
+                <th className="l">{`${A.lots} lots`}<NoSort /></th>
+                <th>{`Exact ${B.low} lots`}<NoSort /></th>
+                <th>Whole lots<NoSort /></th>
+                <th>{`${B.name} margin`}<NoSort /></th>
               </tr>
             </thead>
             <tbody>
-              {COINS.map((r) => {
-                const p = mk[r.k].price;
-                const lu = lotUsd(r.k);
+              {REFS.map((k) => {
+                const r = k * step;
+                const w = ratio !== null ? wholeOf(r) : null;
                 return (
-                  <tr key={r.k}>
-                    <td className="l"><b>{`1 ${r.unit}`}</b> <span className="cvx-dim">{r.what}</span></td>
-                    <td>{p ? dollar(p) : "—"}</td>
-                    <td>{p && fx ? rupee(p * fx) : "—"}</td>
-                    {COINS.map((c) => {
-                      const q = mk[c.k].price;
-                      return <td key={c.k} className={c.k === r.k ? "cvx-dim" : ""}>{p && q ? qty(p / q) : "—"}</td>;
-                    })}
-                    <td>{`${num(mk[r.k].cv, 8)} ${r.unit}`}</td>
-                    <td>{lu ? dollar(lu) : "—"}</td>
-                    <td>{lu && fx ? rupee(lu * fx) : "—"}</td>
-                    <td>{lu ? `${dollar(lu / mk[r.k].lev)} at ${mk[r.k].lev}x` : "—"}</td>
+                  <tr key={r} className={okN && r === n ? "on" : ""}>
+                    <td className="l">{num(r)}</td>
+                    <td>{ratio !== null ? num(r * ratio, 2) : "—"}</td>
+                    <td className="tcv-gain">{w !== null ? num(w) : "—"}</td>
+                    <td>{w !== null && luB ? inr((w * luB) / levB) : "—"}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-      </details>
+      </section>
 
-      <div className="cvx-foot">
-        <label className="cvx-f cvx-f-fx">
-          <span className="cvx-k">USD/INR (₹ a dollar)</span>
-          <input type="text" inputMode="decimal" value={fxText ?? (fxRead ? String(fxRead.rate) : "")}
-            placeholder="not read yet" onChange={(e) => setFxText(e.target.value)} autoComplete="off" spellCheck={false}
-            aria-invalid={fxText !== null && !(fxOwn > 0)} />
-        </label>
-        <span className="cvx-foot-s">
-          {fxMine ? <>Your rate. <button type="button" className="cvx-link" onClick={() => setFxText(null)}>{`Use the page's ₹${fxRead?.rate ?? "—"}`}</button></>
-            : fxRead ? `The page's rate, from ${fxRead.source ?? "USD/INR"}${fxRead.asof ? `, read ${istTime(Date.parse(fxRead.asof) / 1000)} IST` : ""}. Type another (Delta's own rupee rate, say) to use it here.`
-              : "No USD/INR rate read yet: type one to see rupees."}
-          <br />
-          {"Prices: "}
-          {COINS.map((c, i) => {
-            const m = mk[c.k];
-            const old = m.at !== null && now - m.at > STALE_S;
-            return (
-              <span key={c.k} className={old ? "cvx-old" : ""}>
-                {`${i ? " · " : ""}${c.product} ${m.price ? dollar(m.price) : "—"}${m.at !== null ? ` (${age(now - m.at)}${old ? ", old" : ""})` : m.price ? " (an open trade's mark)" : ""}`}
-              </span>
-            );
-          })}
-          {". Delta India's live quotes as the desks read them, refreshed every 15 s. Fees are not included."}
-        </span>
-      </div>
+      <div className="tcv-foot"><span>Delta Exchange · Read only</span><span>Margin before fees</span></div>
+      <p className="tcv-note">
+        {`Prices: ${priceTip} Whole lots are rounded down to avoid exceeding the `
+          + "original exposure. Equivalent exposure does not imply equal trading risk: bitcoin, ether and gold move by "
+          + "different amounts."}
+      </p>
 
       <style jsx global>{`
-        .cvx { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-        .cvx-card { display: flex; flex-direction: column; gap: 16px; padding: 20px; background: var(--panel);
-          border: 1px solid var(--panel-border); border-radius: 18px; box-shadow: var(--shadow-sm); min-width: 0; }
-        .cvx-h { display: flex; align-items: center; gap: 14px; }
-        .cvx-logo { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px;
+        .tcv { display: flex; flex-direction: column; gap: 16px; padding: 18px; border-radius: 18px;
+          background: var(--canvas-soft); border: 1px solid var(--panel-border); min-width: 0; color: var(--text); }
+        .tcv-head { display: flex; align-items: center; gap: 14px; }
+        .tcv-logo { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px;
           border-radius: 12px; background: var(--brand-dim); color: var(--chart-s1); }
-        .cvx-h h3 { margin: 0; font-family: var(--font-display); font-size: 21px; font-weight: 800; color: var(--text); }
-        .cvx-sub { display: block; margin-top: 3px; font-size: 13.5px; color: var(--text-muted); }
-        .cvx-t4 { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--text); }
-        .cvx-k { font-size: 12px; color: var(--text-muted); }
-        .cvx-w { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; }
-        .cvx-wait { margin: 0; font-size: 13.5px; color: var(--text-muted); }
-        .cvx-dim, td.cvx-dim { color: var(--text-faint); }
-
-        .cvx-sel { position: relative; display: inline-flex; align-items: center; min-width: 0; }
-        .cvx-sel select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 14.5px; font-weight: 600;
-          color: var(--text); background: var(--panel); border: 1px solid var(--panel-border); border-radius: 9px;
-          padding: 9px 34px 9px 12px; cursor: pointer; max-width: 100%; }
-        .cvx-sel-w select { min-width: 200px; }
-        .cvx-chev { position: absolute; right: 11px; display: inline-flex; pointer-events: none; color: var(--text-muted); }
-        .cvx input { font: inherit; font-size: 16px; font-weight: 700; color: var(--text); background: var(--panel);
-          border: 1px solid var(--panel-border); border-radius: 9px; padding: 9px 12px; min-width: 0;
-          font-variant-numeric: tabular-nums; }
-        .cvx input[aria-invalid="true"] { border-color: var(--loss); }
-        .cvx input:focus-visible, .cvx select:focus-visible, .cvx button:focus-visible, .cvx summary:focus-visible {
-          outline: 2px solid var(--chart-s1); outline-offset: 1px; }
-
-        .cvx-ask { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; background: var(--canvas-soft); }
-        .cvx-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .cvx-step { display: inline-flex; align-items: center; gap: 6px; }
-        .cvx-step button { width: 38px; height: 40px; border-radius: 9px; border: 1px solid var(--panel-border);
-          background: var(--panel); color: var(--text); font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; }
-        .cvx-step input { width: 76px; text-align: center; font-size: 18px; }
-        .cvx-swap-t { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font: inherit; font-size: 13px;
-          font-weight: 700; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--panel-border);
-          background: var(--panel); color: var(--brand); cursor: pointer; }
-        .cvx-by { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .cvx-by button, .cvx-quick button { font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 11px;
-          border-radius: 999px; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text-muted);
-          cursor: pointer; }
-        .cvx-by button.on, .cvx-quick button.on { background: var(--brand-dim); color: var(--brand); border-color: transparent; }
-
-        .cvx-answer { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 14px;
-          background: var(--gain-dim); }
-        .cvx-answer-k { font-size: 13px; font-weight: 700; color: var(--gain); text-transform: uppercase; letter-spacing: 0.04em; }
-        .cvx-answer b { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: var(--text);
-          font-variant-numeric: tabular-nums; line-height: 1.15; }
-        .cvx-answer-s { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-        .cvx-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
-        .cvx-eq { align-self: center; font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--text-faint); }
-        .cvx-side { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 14px;
-          border: 1px solid var(--panel-border); background: var(--panel); min-width: 0; }
-        .cvx-pick { border-color: var(--gain); box-shadow: 0 0 0 1px var(--gain); }
-        .cvx-side-h { font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-        .cvx-lots { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--text); }
-        .cvx-side-s { font-size: 12.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-        .cvx-dl { margin: 8px 0 0; display: flex; flex-direction: column; }
-        .cvx-dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0;
-          border-top: 1px solid var(--panel-border); cursor: help; }
-        .cvx-dl dt { font-size: 13.5px; color: var(--text-muted); }
-        .cvx-dl dd { margin: 0; display: flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
-        .cvx-dl dd b { font-size: 17px; font-weight: 800; color: var(--text); white-space: nowrap; }
-        .cvx-dl dd span { font-size: 13.5px; color: var(--text-muted); min-width: 76px; text-align: right; white-space: nowrap; }
-        .cvx-words { display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--brand-dim);
-          font-size: 13px; line-height: 1.5; color: var(--text); }
-        .cvx-words-i { flex: none; display: inline-flex; margin-top: 2px; color: var(--chart-s1); }
-        .cvx-words ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
-
-        .cvx-lots3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
-        .cvx-lot { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px;
+        .tcv-ht { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+        .tcv-ht h3 { margin: 0; font-size: 24px; font-weight: 600; color: var(--text); line-height: 1.2; }
+        .tcv-ht > span { font-size: 14.5px; color: var(--text-muted); }
+        .tcv-pill { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+          background: var(--panel-border); color: var(--text); white-space: nowrap; cursor: help; }
+        .tcv-pill.old { background: var(--loss-dim); color: var(--loss); }
+        .tcv-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: var(--panel);
           border: 1px solid var(--panel-border); min-width: 0; }
-        .cvx-lot-h { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--text); }
-        .cvx-chip { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--canvas-soft);
-          color: var(--text-muted); }
-        .cvx-lot-s { font-size: 12.5px; color: var(--text-faint); }
-        .cvx-lot-v { font-size: 15px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-        .cvx-lot-m { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-        .cvx-lot-x { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: 12.5px; color: var(--brand);
-          font-weight: 700; font-variant-numeric: tabular-nums; }
+        .tcv-h4 { margin: 0; font-size: 18px; font-weight: 600; color: var(--text); }
+        .tcv-card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+        .tcv-card-h > span { font-size: 14px; color: var(--text-muted); }
+        .tcv-k { font-size: 14px; color: var(--text-muted); }
+        .tcv-wait { font-size: 14px; color: var(--text-muted); }
+        .tcv-gain, td.tcv-gain, b.tcv-gain { color: var(--gain); }
+        .tcv-loss, td.tcv-loss { color: var(--loss); }
 
-        .cvx-calc { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px;
-          align-items: end; }
-        .cvx-f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-        .cvx-f .cvx-sel, .cvx-f .cvx-sel select, .cvx-f input { width: 100%; }
-        .cvx-f .cvx-sel-w select { min-width: 0; }
-        .cvx-swap { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
-          border-radius: 50%; border: 1px solid var(--panel-border); background: var(--canvas-soft); color: var(--brand);
-          cursor: pointer; }
-        .cvx-quick { display: flex; flex-wrap: wrap; gap: 8px; }
-        .cvx-out { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; border-radius: 14px;
-          background: var(--canvas-soft); min-height: 64px; justify-content: center; }
-        .cvx-res { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-        .cvx-res > span { font-size: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-        .cvx-res b { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--text);
-          font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-        .cvx-money { display: flex; flex-wrap: wrap; gap: 10px 28px; }
-        .cvx-money > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-        .cvx-money b { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--text);
+        .tcv-trades { gap: 0; padding: 20px 20px 16px; }
+        .tcv-side { display: flex; flex-direction: column; gap: 14px; }
+        .tcv-side-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+        .tcv-side-t { font-size: 17px; font-weight: 600; color: var(--text); }
+        .tcv-code { font-size: 14px; color: var(--text-muted); letter-spacing: 0.02em; }
+        .tcv-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px 20px; flex-wrap: wrap; }
+        .tcv-coin { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .tcv-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px;
+          border-radius: 50%; background: var(--canvas-soft); color: var(--text); }
+        .tcv-sym { font-size: 24px; font-weight: 700; line-height: 1; }
+        .tcv-cn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .tcv-name { position: relative; display: inline-flex; align-items: center; }
+        .tcv-name select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 20px; font-weight: 600;
+          color: var(--text); background: none; border: 0; border-radius: 6px; padding: 0 24px 0 0; cursor: pointer; }
+        .tcv-name .tcv-chev { right: 2px; }
+        .tcv-per { font-size: 14.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .tcv-ins { display: flex; align-items: flex-end; gap: 12px; }
+        .tcv-in { display: flex; flex-direction: column; gap: 6px; }
+        .tcv-in input { font: inherit; font-size: 17px; font-weight: 500; color: var(--text); background: var(--panel);
+          border: 1px solid var(--panel-border); border-radius: 8px; padding: 0 14px; height: 46px; width: 110px;
           font-variant-numeric: tabular-nums; }
-        .cvx-ms { font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+        .tcv-in input[aria-invalid="true"] { border-color: var(--loss); }
+        .tcv-sel { position: relative; display: inline-flex; align-items: center; }
+        .tcv-sel select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 16px; color: var(--text);
+          background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px; height: 46px;
+          padding: 0 38px 0 16px; width: 100px; cursor: pointer; }
+        .tcv-chev { position: absolute; right: 12px; display: inline-flex; pointer-events: none; color: var(--text-muted); }
+        .tcv-whole { display: inline-flex; align-items: center; height: 46px; width: 110px; font-size: 30px; font-weight: 600;
+          color: var(--gain); font-variant-numeric: tabular-nums; }
+        .tcv-mid { position: relative; display: flex; justify-content: center; margin: 10px 0 18px; }
+        .tcv-mid::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; border-bottom: 1px solid var(--panel-border); }
+        .tcv-swap { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
+          width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--panel-border); background: var(--canvas-soft);
+          color: var(--text-muted); cursor: pointer; }
+        .tcv-swap:hover { color: var(--brand); background: var(--brand-dim); }
+        .tcv input:focus-visible, .tcv select:focus-visible, .tcv button:focus-visible {
+          outline: 2px solid var(--chart-s1); outline-offset: 2px; }
 
-        .cvx-more { gap: 12px; }
-        .cvx-more summary { cursor: pointer; font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--text); }
-        .cvx-scroll { overflow-x: auto; }
-        .cvx-t { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-        .cvx-t th { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-align: right; padding: 6px 10px;
+        .tcv-result { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 20px 20px;
+          border-radius: 16px; background: var(--brand-dim); text-align: center; }
+        .tcv-rk { font-size: 15px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .tcv-big { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 6px; }
+        .tcv-big-a, .tcv-big-b { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .tcv-big-a b { font-size: 32px; font-weight: 600; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .tcv-big-a span { font-size: 15px; color: var(--text-muted); }
+        .tcv-big-b b { font-size: 54px; font-weight: 700; color: var(--gain); line-height: 1; font-variant-numeric: tabular-nums; }
+        .tcv-big-b span { font-size: 16px; font-weight: 600; color: var(--gain); }
+        .tcv-arrow { display: inline-flex; color: var(--text-muted); }
+        .tcv-exact { font-size: 15px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .tcv-less { font-size: 13.5px; color: var(--loss); }
+        .tcv-kpis { align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+          margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--panel-border); }
+        .tcv-kpis > div { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+        .tcv-kk { font-size: 15px; color: var(--text-muted); }
+        .tcv-kpis b { font-size: 21px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+        .tcv-kpis b.tcv-gain { color: var(--gain); }
+        .tcv-ks { font-size: 14.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+        .tcv-scroll { overflow-x: auto; }
+        .tcv-cmp, .tcv-ref { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+        .tcv-cmp th, .tcv-ref th { font-weight: 600; color: var(--text); text-align: right; padding: 10px 0 12px;
           border-bottom: 1px solid var(--panel-border); white-space: nowrap; }
-        .cvx-t td { text-align: right; padding: 8px 10px; color: var(--text); white-space: nowrap; }
-        .cvx-t tr + tr td { border-top: 1px solid var(--panel-border); }
-        .cvx-t .l { text-align: left; }
+        .tcv-ref th { font-weight: 400; font-size: 13.5px; color: var(--text-muted); }
+        .tcv-cmp td, .tcv-ref td { text-align: right; padding: 12px 0; border-bottom: 1px solid var(--panel-border);
+          vertical-align: top; white-space: nowrap; color: var(--text); }
+        .tcv-cmp th + th, .tcv-cmp td + td { padding-left: 24px; width: 26%; }
+        .tcv-ref th + th, .tcv-ref td + td { padding-left: 24px; }
+        .tcv-cmp tr:last-child td, .tcv-ref tr:last-child td { border-bottom: 0; }
+        .tcv-cmp .l, .tcv-ref .l { text-align: left; }
+        .tcv-cmp td.l { color: var(--text); font-size: 14.5px; }
+        .tcv-cmp td b { display: block; font-weight: 500; }
+        .tcv-cmp td span { display: block; font-size: 13px; color: var(--text-muted); }
+        .tcv-ref tr.on td { background: var(--gain-dim); }
+        .tcv-cmp td.tcv-gain, .tcv-ref td.tcv-gain { color: var(--gain); font-weight: 500; }
+        .tcv-cmp td.tcv-loss { color: var(--loss); font-weight: 500; }
+        .tcv-cap { font-size: 13.5px; font-weight: 400 !important; color: var(--text-muted) !important; text-transform: uppercase;
+          letter-spacing: 0.03em; }
+        .tcv-exp { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+        .tcv-bar-row { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+        .tcv-bar-k { font-size: 15px; color: var(--text-muted); }
+        .tcv-bar-row b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .tcv-bar { display: block; height: 14px; border-radius: 999px; background: var(--canvas-soft); overflow: hidden; margin-top: 6px; }
+        .tcv-bar i { display: block; height: 100%; border-radius: 999px; }
+        .tcv-bar i.a { background: var(--text-muted); }
+        .tcv-bar i.b { background: var(--gain); }
+        .tcv-diff { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+        .tcv-diff span { font-size: 15px; color: var(--text-muted); }
+        .tcv-diff b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-        .cvx-foot { display: flex; align-items: flex-end; gap: 10px 16px; flex-wrap: wrap; padding: 0 4px; }
-        .cvx-f-fx { width: 170px; }
-        .cvx-f-fx input { font-size: 14px; }
-        .cvx-foot-s { flex: 1 1 360px; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
-        .cvx-link { font: inherit; padding: 0; border: 0; background: none; color: var(--brand); font-weight: 700;
-          text-decoration: underline; cursor: pointer; }
-        .cvx-old { color: var(--loss); }
+        .tcv-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .tcv-tiles button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 14px 8px;
+          border-radius: 12px; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text);
+          font: inherit; cursor: pointer; min-width: 0; }
+        .tcv-tiles button:hover { border-color: var(--gain); }
+        .tcv-tiles button.on { border: 2px solid var(--gain); background: var(--gain-dim); padding: 13px 7px; }
+        .tcv-tl { font-size: 14.5px; color: var(--text-muted); }
+        .tcv-td { font-size: 12px; color: var(--text-faint); }
+        .tcv-tiles b { font-size: 24px; font-weight: 600; color: var(--gain); font-variant-numeric: tabular-nums; }
+
+        .tcv-foot { display: flex; justify-content: space-between; gap: 12px; padding: 0 4px; font-size: 14px; color: var(--text-muted); }
+        .tcv-note { margin: -6px 4px 0; font-size: 12.5px; line-height: 1.5; color: var(--text-faint); }
 
         @media (max-width: 760px) {
-          .cvx-card { padding: 14px; }
-          .cvx-pair { grid-template-columns: minmax(0, 1fr); }
-          .cvx-eq { justify-self: center; font-size: 22px; }
-          .cvx-swap-t { margin-left: 0; }
-          .cvx-sel-w select { min-width: 0; }
-          .cvx-calc { grid-template-columns: minmax(0, 1fr) auto; }
-          .cvx-calc > .cvx-f:first-child { grid-column: 1 / -1; }
-          .cvx-calc > .cvx-f:last-child { grid-column: 1 / -1; }
-          .cvx-answer b { font-size: 28px; }
-          .cvx-dl dd { flex-direction: column; align-items: flex-end; gap: 0; }
-          .cvx-dl dd span { min-width: 0; }
+          .tcv { padding: 12px; }
+          .tcv-card { padding: 14px 12px; }
+          .tcv-head { flex-wrap: wrap; }
+          .tcv-ht { flex: 1 1 calc(100% - 70px); }
+          .tcv-ht h3 { font-size: 21px; }
+          .tcv-pill { order: 3; margin-left: 66px; }
+          .tcv-cmp, .tcv-ref { font-size: 13.5px; }
+          .tcv-cmp td.l, .tcv-cmp th.l { white-space: normal; font-size: 13px; }
+          .tcv-ref th { white-space: normal; }
+          .tcv-ins { width: 100%; }
+          .tcv-in { flex: 1; }
+          .tcv-in input, .tcv-sel, .tcv-sel select, .tcv-whole { width: 100%; }
+          .tcv-big { gap: 16px; }
+          .tcv-big-b b { font-size: 44px; }
+          .tcv-kpis { grid-template-columns: minmax(0, 1fr); }
+          .tcv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .tcv-cmp th + th, .tcv-cmp td + td, .tcv-ref th + th, .tcv-ref td + td { padding-left: 10px; }
+          .tcv-cmp th + th, .tcv-cmp td + td { width: auto; }
         }
       `}</style>
     </div>
