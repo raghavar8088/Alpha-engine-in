@@ -242,12 +242,17 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
   );
 
   const n = s?.picks.length ?? 0;
+  // what its strategies trade (9 Dec 2026: the owner's lists), else what the desk can trade
+  const traded = Array.from(new Set((s?.picks ?? []).map((p) => p.product))).sort();
+  const coins = traded.length ? `Delta's ${traded.join(" and ")}` : d.coins;
+  // the gold desk's Strategy Factory strategies run on the Gold Desk's Factory tab, not on the Premium paper desk
+  const factory = (s?.picks ?? []).filter((p) => (p as { src?: string }).src === "gold_sf").map((p) => p.acct);
   const intro = (
     <>
       {`${d.label}: real money on a Delta Exchange India sub-account of its own, apart from the account the bitcoin and gold `
-        + `desks share. It trades ${d.coins} the way ${d.like} does: each signal of a strategy on it becomes a real order `
+        + `desks share. It trades ${coins} the way ${d.like} does: each signal of a strategy on it becomes a real order `
         + "on its sub-account, with that strategy's own stop and target there. "}
-      {n ? `${plural(n, "strategy")} ${n === 1 ? "is" : "are"} on it.` : "No strategy is on it yet: the ones you send are added here."}
+      {n ? `${n} ${n === 1 ? "strategy is" : "strategies are"} on it.` : "No strategy is on it yet: the ones you send are added here."}
       {" Its switch, lots, trades and results are its own, and it starts OFF."}
     </>
   );
@@ -471,8 +476,9 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
       <details className="dlx-how">
         <summary>How this desk trades</summary>
         <p>
-          {`The way ${d.like} does: each strategy on it runs on the Premium paper desk on Delta's live one-minute candles. `
-            + "When one of them enters, this desk sends the same trade to its Delta sub-account as a real order, a market entry "
+          {`The way ${d.like} does: each strategy on it runs on the Premium paper desk on Delta's live one-minute candles`
+            + (factory.length ? ` (${factory.join(", ")}: on the Gold Desk's Strategy Factory tab, as on the gold desk)` : "")
+            + ". When one of them enters, this desk sends the same trade to its Delta sub-account as a real order, a market entry "
             + "of that strategy's lots (1 contract unless you set more), with the strategy's own stop and target placed on "
             + "Delta; when the strategy exits, the real trade is closed. Every signal is taken: there is no daily loss stop."}
         </p>
