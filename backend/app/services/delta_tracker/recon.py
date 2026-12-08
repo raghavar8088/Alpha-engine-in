@@ -47,10 +47,11 @@ TRADE_FIELDS = {"_id": 1, "acct": 1, "mkt": 1, "name": 1, "product": 1, "side": 
                 "reason": 1, "entry_order": 1, "orders": 1, "paper_entry": 1, "paper_entry_t": 1, "stop": 1,
                 "target": 1, "day_closed": 1, "late_s": 1, "extra_pnl": 1, "booked_here": 1, "unrealised_usd": 1,
                 "setup": 1, "mode": 1}
+LOT_FIX_COLL = "live_lot1_fix"  # 9 Dec 2026: what each trade rewritten at one lot really held (as_traded)
 
 
 async def load(database, since: float | None = None) -> dict:
-    """Copied fills (oldest first) and every desk's live trades (records only: mode live)."""
+    """Copied fills (oldest first) and every desk's live trades (records only: mode live), each as it was traded."""
     q = {"at": {"$gte": since}} if since else {}
     fills = [f async for f in database.dtk_fills.find(q, FILL_FIELDS).sort("us", 1)]
     trades = []
@@ -58,7 +59,32 @@ async def load(database, since: float | None = None) -> dict:
         async for t in getattr(database, d.trades_coll).find({"mode": "live"}, TRADE_FIELDS):
             t["desk"] = k
             trades.append(t)
+    await as_traded(database, trades)
     return {"fills": fills, "trades": trades}
+
+
+async def as_traded(database, trades: list[dict]) -> int:
+    """9 Dec 2026, the owner: every real trade recorded at ONE lot. The trades that held more contracts were rewritten
+    in the desks' records as one-contract trades (contracts, fees, P&L and plan divided by their size), and what each
+    really held was kept in live_lot1_fix ({coll, trade_id, orig}). This tracker compares the records with Delta's own
+    fills, so it reads each of those trades as it was traded, while the desks' pages show the one-lot record. Returns
+    how many trades were read back; never raises (a failed read leaves the records as they are)."""
+    try:
+        fixes = {(f.get("coll"), str(f.get("trade_id"))): f.get("orig") or {}
+                 async for f in getattr(database, LOT_FIX_COLL).find({}, {"coll": 1, "trade_id": 1, "orig": 1})}
+    except Exception as exc:                          # noqa: BLE001 - a view of the records as they are, never a failure
+        logger.warning("delta tracker: the one-lot originals (%s) could not be read: %s", LOT_FIX_COLL, exc)
+        return 0
+    if not fixes:
+        return 0
+    colls = {k: d.trades_coll for k, d in core.desks().items()}
+    n = 0
+    for t in trades:
+        o = fixes.get((colls.get(t.get("desk")), str(t.get("_id"))))
+        if o:
+            t.update({k: v for k, v in o.items() if k in TRADE_FIELDS})
+            n += 1
+    return n
 
 
 def fill_kind(f: dict) -> dict:

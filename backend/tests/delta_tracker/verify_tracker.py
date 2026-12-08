@@ -907,6 +907,65 @@ def s11_speed():
           sum(1 for k in j["kinds"] if k["kind"] == "app"))
 
 
+async def s12_one_lot_rewrite():
+    section("S12. One lot (9 Dec 2026): a trade rewritten at one contract is read as Delta traded it (live_lot1_fix)")
+    reset()
+    states()
+    t0 = NOW - 3 * 3600
+    # Delta: a 5-contract trade, 3700 -> 3710; the desk's record: the same trade rewritten at one contract
+    efee, xfee = 5 * 3700 * 0.001 * 0.0005 * 1.18, 5 * 3710 * 0.001 * 0.0005 * 1.18
+    net5 = 5 * 10 * 0.001 - efee - xfee
+    tr = trade("gold", "OL|1", "OL-01", "XAUTUSD", 1, 1, 3700.0, t0, status="closed", closed=t0 + 600, exit_price=3710.0,
+               pnl_usd=round(net5 / 5, 8), fees=round((efee + xfee) / 5, 8))
+    tr.update(entry_fee=round(efee / 5, 8), exit_fee=round(xfee / 5, 8), lot_fix={"from": 5, "at": NOW - 60},
+              plan={"price": 3700.0, "contracts": 1, "margin_usd": 0.37, "lots": 1})
+    o = add_order(t0, "XAUTUSD", "buy", 5, cid("gold", tr["_id"]))
+    add_fill(t0, "XAUTUSD", "buy", 5, 3700.0, o, 5)
+    o = add_order(t0 + 600, "XAUTUSD", "sell", 5, cid("gold", tr["_id"], "x"))
+    add_fill(t0 + 600, "XAUTUSD", "sell", 5, 3710.0, o, 0)
+    await copy_all()
+    await recon.shared(force=True)
+    rep = await recon.report(force=True)
+    size = [d for d in rep["detections"] if d["trade_id"] == "OL|1" and d["kind"] in ("quantity", "duplicate", "missing")]
+    check("without its original: the one-lot record reads as a size mismatch (what the originals are for)",
+          sorted(d["kind"] for d in size) == ["duplicate", "quantity"], [(d["kind"], d["detail"]) for d in size])
+    orig = {"contracts": 5, "contracts_open": 5, "pnl_usd": round(net5, 8), "fees": round(efee + xfee, 8),
+            "entry_fee": round(efee, 8), "exit_fee": round(xfee, 8),
+            "plan": {"price": 3700.0, "contracts": 5, "margin_usd": 1.85, "lots": 5}}
+    DB.live_lot1_fix.docs.append({"_id": "live_delta_trades|OL|1", "coll": "live_delta_trades", "trade_id": "OL|1",
+                                  "from": 5, "at": NOW - 60, "orig": orig})
+    shared = await recon.shared(force=True)
+    x = shared["join"]["per"][("gold", "OL|1")]
+    check("with it: read as 5 contracts, which its own fills open and close (confirmed)",
+          (x["q"], x["E"], x["X"], x["confirmed"]) == (5, 5, -5, True), (x["q"], x["E"], x["X"], x["confirmed"]))
+    t = next(t for t in shared["trades"] if t["_id"] == "OL|1")
+    check("its original P&L, fees and plan read back; a field the tracker never reads (contracts_open) left out",
+          t["pnl_usd"] == orig["pnl_usd"] and t["fees"] == orig["fees"] and t["plan"]["contracts"] == 5
+          and "contracts_open" not in t, t)
+    rep = await recon.report(force=True)
+    left = [(d["kind"], d["title"]) for d in rep["detections"] if d["trade_id"] == "OL|1"]
+    check("no detection of any kind left for it (size, price, fees, P&L)", not left, left)
+    check("the desk's record itself untouched: still one contract, P&L at one lot",
+          DB.live_delta_trades.docs[0]["contracts"] == 1 and DB.live_delta_trades.docs[0]["pnl_usd"] == round(net5 / 5, 8),
+          DB.live_delta_trades.docs[0])
+    check("the tracker wrote nothing to the desks' records or the originals",
+          DB.live_delta_trades.writes == 0 and DB.live_lot1_fix.writes == 0,
+          (DB.live_delta_trades.writes, DB.live_lot1_fix.writes))
+
+    class _Down:
+        def find(self, *_a, **_k):
+            raise RuntimeError("database down")
+
+    DB._c["live_lot1_fix"] = _Down()
+    rows = [{"_id": "OL|1", "desk": "gold", "contracts": 1}]
+    n = await recon.as_traded(DB, rows)
+    check("the originals unreadable: the records as they are, never an error", n == 0 and rows[0]["contracts"] == 1,
+          (n, rows))
+    DB._c.pop("live_lot1_fix", None)
+    n = await recon.as_traded(DB, rows)
+    check("no originals at all (before any rewrite): nothing read back", n == 0 and rows[0]["contracts"] == 1, (n, rows))
+
+
 async def main():
     await s1_matched_and_netting()
     await s2_app_more_and_manual_btc()
@@ -918,6 +977,7 @@ async def main():
     await s8_missing_history()
     s9_daily_pnl_ist_midnight()
     await s10_routes_and_read_only()
+    await s12_one_lot_rewrite()
 
 
 if __name__ == "__main__":
