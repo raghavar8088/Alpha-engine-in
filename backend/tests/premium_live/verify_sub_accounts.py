@@ -2,10 +2,12 @@
 Delta Exchange sub-accounts for the real-money trading ... same like the current desks are working ... for the gold one
 sub-account and the crypto another ... do not change anything in the existing live trading", with a key file for each.
 
-Two desks on Delta sub-accounts of their own (premium_live.Desk.account, ACCOUNTS), no strategies yet ("Empty, I'll send
-lists"). What this pins down:
-- the registry: the two desks LAST, empty, OFF at first, their own collections, order-id salts and key files; the six
-  desks on the original account as they were (their order, owners, keys);
+Two desks on Delta sub-accounts of their own (premium_live.Desk.account, ACCOUNTS), empty at first ("Empty, I'll send
+lists"); the lists came that night (9 Dec): six of the bitcoin desk's books on the Premium Crypto Desk, eleven of the
+gold desk's on the Premium Gold Desk. What this pins down:
+- the registry: the two desks LAST, OFF at first, their own collections, order-id salts and key files; the owner's two
+  lists, each the other desk's own picks unchanged, at 1 lot each (lots are per account); the six desks on the original
+  account as they were (their order, owners, keys);
 - each sub-account signs with its OWN key file only (never the environment's keys), and a desk on the original account
   with the original client, as before;
 - going live on a sub-account desk: refused while its key file is missing, while it holds the original account's key, or
@@ -123,6 +125,8 @@ def scene(sub_picks: dict | None = None, sub_live: tuple = ()):
     M._CLIENTS.clear()
     M._CLIENTS.update({"": fm, "crypto_sub": fc, "gold_sub": fg})
     M.D = ROUTER
+    for k in ("premium_crypto_desk", "premium_gold_desk"):    # fresh() brings back the owner's lists (9 Dec): a scene
+        M.DESKS[k] = replace(M.DESKS[k], picks=())          # starts with the two desks empty and lists what it tests
     for k, picks in (sub_picks or {}).items():
         M.DESKS[k] = replace(M.DESKS[k], picks=tuple(picks))
     for k in sub_live:
@@ -154,13 +158,29 @@ async def main():
     M.ONE_TRADE_A_SIGNAL = V.PROD_ONE                 # production: on
     M.APP_TARGET_PRODUCTS, M.APP_STOP_PRODUCTS = frozenset(), frozenset()   # S1-S6: every leg rests on Delta; S7 gold
 
-    section("S1. The registry: two desks on sub-accounts of their own, last, empty; the six as they were")
+    section("S1. The registry: two desks on sub-accounts of their own, last, with the owner's lists; the six as before")
     pc, pg = M.DESKS["premium_crypto_desk"], M.DESKS["premium_gold_desk"]
     check("the two desks come LAST, after the six on the original account, in their order",
           list(M.DESKS) == SIX + ["premium_crypto_desk", "premium_gold_desk"], list(M.DESKS))
     check("their titles are the tabs' names", (pc.title, pg.title) == ("Premium Crypto Desk", "Premium Gold Desk"))
-    check("no strategies yet (the owner sends the lists)", pc.picks == () and pg.picks == () and not pc.products
-          and not pg.products)
+    def same(desk, src, books):      # the other desk's own picks, unchanged but for an explicit pick time (theirs)
+        d, s = M.DESKS[desk], M.DESKS[src]
+        return ([(p.acct, p.mkt) for p in d.picks] == books
+                and all(replace(p, picked_at=None) == replace(s.pick[(p.acct, p.mkt)], picked_at=None)
+                        and p.picked_at == (s.pick[(p.acct, p.mkt)].picked_at or s.picked_at) for p in d.picks))
+    check("the owner's bitcoin list (9 Dec): six of the bitcoin desk's books, its own picks, in the owner's order",
+          same("premium_crypto_desk", "crypto", [(a, "BTCUSD") for a in ("DT-01", "TL-03", "DT-05", "SB-04", "PT-04",
+                                                                         "TH-04")])
+          and pc.products == ["BTCUSD"], [(p.acct, p.mkt) for p in pc.picks])
+    check("the owner's gold list (9 Dec): eleven of the gold desk's books (five its Strategy Factory tab's), its own "
+          "picks, in the owner's order",
+          same("premium_gold_desk", "gold", [("SF0451", "XAUTUSD"), ("RU-02", "XAUTUSD"), ("SF0419", "XAUTUSD"),
+                                             ("CP-27", "XAUUSD"), ("RU-06", "XAUTUSD"), ("CP-22", "XAUUSD"),
+                                             ("SF0352", "XAUTUSD"), ("SF0228", "XAUTUSD"), ("SF0466", "XAUTUSD"),
+                                             ("YT-18", "XAUUSD"), ("DT-01", "XAUTUSD")])
+          and pg.products == ["XAUTUSD"] and [p.acct for p in pg.picks if p.src == M.GOLD_SF]
+          == ["SF0451", "SF0419", "SF0352", "SF0228", "SF0466"], [(p.acct, p.mkt) for p in pg.picks])
+    LISTS = {"premium_crypto_desk": pc.picks, "premium_gold_desk": pg.picks}    # the scenes start empty (scene())
     check("each on its own sub-account; the six on the original one",
           (pc.account, pg.account) == ("crypto_sub", "gold_sub") and all(M.DESKS[k].account == "" for k in SIX))
     check("their own collections, order-id salts, follow every signal, a bitcoin and a gold desk's limits",
@@ -229,6 +249,27 @@ async def main():
           not r["ok"] and "key file" in r["why"] and str(KEYS / "gold_sub") in r["why"]
           and (await M.status("premium_gold_desk"))["mode"] == "off", r)
     check("nothing was sent to any account", not fm.orders and not fc.calls and not fg.calls, (fc.calls, fg.calls))
+
+    section("S3b. The owner's lists (9 Dec) on the two desks: listed, OFF, each strategy at 1 lot (lots per account)")
+    db, fm, fc, fg = scene(LISTS)
+    r1 = await M.set_pick("DT-05|BTCUSD", contracts=7, confirm=WORDS, desk="crypto")
+    r2 = await M.set_pick("SF0451|XAUTUSD", contracts=70, confirm=WORDS, desk="gold")
+    tid = V.paper(db, "DT-05", "BTCUSD", 1, 69000.0, 68650.0, None)
+    await V.cyc(db)
+    sc, sg_ = await M.status("premium_crypto_desk"), await M.status("premium_gold_desk")
+    cfg = {f'{p["acct"]}|{p["mkt"]}': p["cfg"] for p in sc["picks"] + sg_["picks"]}
+    check("their status lists the six and the eleven, in the owner's order, both desks OFF",
+          [p["acct"] for p in sc["picks"]] == [p.acct for p in LISTS["premium_crypto_desk"]]
+          and [p["acct"] for p in sg_["picks"]] == [p.acct for p in LISTS["premium_gold_desk"]]
+          and sc["mode"] == sg_["mode"] == "off", (sc["mode"], sg_["mode"]))
+    check("the original account's lots (DT-05 7 on the bitcoin desk, SF0451 70 on the gold desk) do not carry over: "
+          "all seventeen at 1 lot and ON on the two desks; the shared-lot write stays among the six",
+          r1["ok"] and r2["ok"] and len(cfg) == 17 and all(c["contracts"] == 1 and c["on"] for c in cfg.values())
+          and all(a["desk"] in SIX for a in r1.get("also", []) + r2.get("also", [])), (r1, r2, cfg))
+    check("a DT-05 signal while they are OFF: the bitcoin desk takes it on the original account, nothing reaches "
+          "either sub-account", (tr(db, "crypto", tid) or {}).get("status") == "open"
+          and tr(db, "premium_crypto_desk", tid) is None and not fc.orders and not fg.orders and not fc.pos
+          and not fg.pos, ((tr(db, "crypto", tid) or {}).get("status"), fc.orders, fg.orders))
 
     section("S4. Going live: the sub-account's own key, never the original account's")
     key_files(crypto="DELTA_API_KEY=k\nDELTA_API_SECRET=s\n")        # verify_premium_live's original-account key

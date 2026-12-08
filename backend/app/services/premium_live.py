@@ -372,10 +372,13 @@ sub-account. Asked which strategies they start with, the owner chose "Empty, I'l
   (_ak: the original account's keys exactly as before). One real trade a signal, the shared lot size and the shared
   trade history are among the desks of one account too: a strategy listed on a sub-account desk and on a desk of the
   original account trades in both (two accounts), at each desk's own lots, each page showing its own account's trades.
-- The two desks start with no strategies and OFF, each with its own switch, lots, state and trades (live_pcdesk_*,
-  live_pgdesk_*), order ids salted "pcdesk|" / "pgdesk|", added LAST in DESKS: every other desk's loop order, order
-  ids and each product's safety-stop owner stay as they were. The page's "what Delta holds" boxes for a sub-account
-  (`subaccount` in its status: its keys set, its user id, its wallet) are read at most once a minute.
+- The two desks started with no strategies and OFF. The owner's lists came that night (9 Dec): six of the bitcoin
+  desk's books on the Premium Crypto Desk, eleven of the gold desk's on the Premium Gold Desk, each that desk's own
+  pick unchanged (PREMIUM_CRYPTO_DESK_PICKS, PREMIUM_GOLD_DESK_PICKS). Each desk has its own switch, lots, state and
+  trades (live_pcdesk_*, live_pgdesk_*), order ids salted "pcdesk|" / "pgdesk|", added LAST in DESKS: every other
+  desk's loop order, order ids and each product's safety-stop owner stay as they were. The page's "what Delta holds"
+  boxes for a sub-account (`subaccount` in its status: its keys set, its user id, its wallet) are read at most once a
+  minute.
 - Going live on a sub-account desk is refused only when its key is not its own: the original account's key, or a key
   that reads the same Delta account (user id) as the original account's - its trades would then mix with the six
   desks' own on one netted position. A user id Delta does not give is a warning, as STAYS_ON has it.
@@ -1530,11 +1533,28 @@ PREMIUM_GOLD_SET01_NOTES = (
 )
 
 
-# 8 Dec 2026: the two desks on Delta sub-accounts of their own (see the module docstring). No strategies yet: the owner
-# sends the lists ("Empty, I'll send lists").
+# 8 Dec 2026: the two desks on Delta sub-accounts of their own (see the module docstring), empty at first ("Empty, I'll
+# send lists"). The lists came that night (9 Dec, about 00:00 IST): screenshots of the owner's rows on the gold desk and
+# on the bitcoin desk, "add this ... for the Premium Gold Desk tab" and "... for the Premium crypto Desk tab, this
+# strategies should trade with the real money". Each is that desk's own pick, unchanged - its paper book and source, name,
+# backtest note and record at its pick there, with that pick's time (a strategy's data the same in every set that lists
+# it, 6 Dec) - in the owner's order.
 SUB_PICKED_AT = "2026-12-08T23:30:00+05:30"
-PREMIUM_CRYPTO_DESK_PICKS: tuple[Pick, ...] = ()
-PREMIUM_GOLD_DESK_PICKS: tuple[Pick, ...] = ()
+
+
+def _picks_of(picks: tuple[Pick, ...], at: str, books: tuple[tuple[str, str], ...]) -> tuple[Pick, ...]:
+    """Another desk's picks of these (account, market) books, as they are there; one without a pick time of its own gets
+    that desk's (`at`): the time of its record."""
+    by = {(p.acct, p.mkt): p for p in picks}
+    return tuple(Pick(**{**asdict(by[b]), "picked_at": by[b].picked_at or at}) for b in books)
+
+
+PREMIUM_CRYPTO_DESK_PICKS: tuple[Pick, ...] = _picks_of(CRYPTO_PICKS, CRYPTO_PICKED_AT, tuple(
+    (a, "BTCUSD") for a in ("DT-01", "TL-03", "DT-05", "SB-04", "PT-04", "TH-04")))
+PREMIUM_GOLD_DESK_PICKS: tuple[Pick, ...] = _picks_of(GOLD_PICKS, PICKED_AT, (
+    ("SF0451", "XAUTUSD"), ("RU-02", "XAUTUSD"), ("SF0419", "XAUTUSD"), ("CP-27", "XAUUSD"), ("RU-06", "XAUTUSD"),
+    ("CP-22", "XAUUSD"), ("SF0352", "XAUTUSD"), ("SF0228", "XAUTUSD"), ("SF0466", "XAUTUSD"), ("YT-18", "XAUUSD"),
+    ("DT-01", "XAUTUSD")))
 _SUB_NOTES = (
     "Its own switch (it starts OFF), lots, trades, results and account check. The other desks' switches never move it, "
     "nor its switch theirs.",
@@ -1547,19 +1567,40 @@ PREMIUM_CRYPTO_DESK_NOTES = (
     "Real money on its own Delta Exchange India sub-account (the crypto sub-account; its API keys in their own file on "
     "the server): nothing this desk does reaches the account the bitcoin desk, the gold desk and their books trade, "
     "and nothing they do reaches this one.",
-    "No strategies yet: you are sending the list. Each one added trades as on the bitcoin desk - every paper signal "
-    "copied however late it is seen, with its own stop and target on Delta (a stop more than 7% away pulled in to 7%), "
-    "at its own lots (1 until changed), 10x leverage.",
+    "Six bitcoin strategies you sent on 9 Dec 2026 from your rows on the bitcoin desk: DT-01, TL-03, DT-05, SB-04, PT-04 "
+    "and TH-04, all on Delta's BTCUSD. Each is the bitcoin desk's own pick: the same paper book, record at its pick and "
+    "backtest note.",
+    "None is proven: four lose in their backtests (DT-01, TL-03, DT-05 and PT-04) and two were never backtested (SB-04 "
+    "and TH-04).",
+    "EVERY signal becomes a real position, as on the bitcoin desk: an open paper trade of the six is copied however late "
+    "this desk sees it and however far the price has moved, with the paper's own stop and target on Delta (a stop more "
+    "than 7% away is pulled in to 7%). A copy waits while the price is not inside its stop and target with room, while "
+    "the paper desk is silent, while Delta gives no quote, or while the wallet has too little free margin. No daily "
+    "loss stop.",
+    "Size: each strategy's own lots on this desk, 1 until changed in its table (one bitcoin contract is 0.001 BTC); the "
+    "bitcoin desk's lots do not carry over (lots are per Delta account). 10x leverage; every trade is capped at $2,500 "
+    "of notional and at the product's most lots a trade.",
     *_SUB_NOTES,
 )
 PREMIUM_GOLD_DESK_NOTES = (
     "Real money on its own Delta Exchange India sub-account (the gold sub-account; its API keys in their own file on "
     "the server): nothing this desk does reaches the account the gold desk, the bitcoin desk and their books trade, "
     "and nothing they do reaches this one.",
-    "No strategies yet: you are sending the list. Each one added trades as on the gold desk - every paper signal copied "
-    "however late it is seen, with its own stop and target (on XAUTUSD the 80 stops nearest the price rest on Delta, "
-    "this server watches the others and every target, and one safety stop covers the account's gold position), at its "
-    "own lots (1 until changed), 10x leverage.",
+    "Eleven gold strategies you sent on 9 Dec 2026 from your rows on the gold desk: SF0451, RU-02, SF0419, CP-27, RU-06, "
+    "CP-22, SF0352, SF0228, SF0466, YT-18 and DT-01, all on Delta's XAUTUSD. Each is the gold desk's own pick: the same "
+    "paper book (the five SF ones: the Gold Desk's Strategy Factory tab), record at its pick and backtest note.",
+    "None is proven: the five Factory strategies are graded only by the Factory's own backtest, whose replay reads "
+    "future 4-hour bars (none of its 546 is validated); RU-02 and YT-18 lose in their backtests, DT-01 earns there "
+    "without significance, and CP-27, RU-06 and CP-22 were never backtested.",
+    "EVERY signal becomes a real position, as on the gold desk: an open paper trade (or Factory position) of the eleven "
+    "is copied however late this desk sees it, with its own stop (a stop more than 7% away is pulled in to 7%) and its "
+    "target: on XAUTUSD the 80 stops nearest the price rest on Delta, this server watches the others and every target, "
+    "and one safety stop covers the account's gold position. A copy waits while the price is not inside its stop and "
+    "target with room, while the paper desk is silent, while Delta gives no quote, or while the wallet has too little "
+    "free margin. No daily loss stop.",
+    "Size: each strategy's own lots on this desk, 1 until changed in its table (one lot is 0.001 XAUT); the gold desk's "
+    "lots do not carry over (lots are per Delta account). 10x leverage; every trade is capped at $2,500 of notional and "
+    "at the product's most lots a trade.",
     "The gold sub-account must be an isolated (or cross) margin account: a portfolio-margin account cannot trade gold.",
     *_SUB_NOTES,
 )
@@ -1622,7 +1663,8 @@ DESKS: dict[str, Desk] = {
                                NEW_PICKED_AT_10, PREMIUM_GOLD_SET01_NOTES, GOLD_MAX_LAG_S, follow_all=True,
                                cid_salt="pgset01|", history_from="gold"),
     # 8 Dec 2026: two desks on Delta sub-accounts of their own (ACCOUNTS; see the module docstring), LAST: every other
-    # desk's loop order, order ids and each product's safety-stop owner stay as they were. No strategies yet.
+    # desk's loop order, order ids and each product's safety-stop owner stay as they were. Their strategies: the owner's
+    # lists of 9 Dec (PREMIUM_CRYPTO_DESK_PICKS, PREMIUM_GOLD_DESK_PICKS).
     "premium_crypto_desk": Desk("premium_crypto_desk", "Premium Crypto Desk", PREMIUM_CRYPTO_DESK_PICKS,
                                 "live_pcdesk_state", "live_pcdesk_trades", CRYPTO_RISK_USD, CRYPTO_DAILY_STOP_USD,
                                 SUB_PICKED_AT, PREMIUM_CRYPTO_DESK_NOTES, CRYPTO_MAX_LAG_S, follow_all=True,
