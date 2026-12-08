@@ -101,6 +101,28 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
   };
   const split = s && books && !books.why ? deltaSplit(open, books.account, cvOf) : null;
   const pos = sub?.positions ?? null;
+  // 9 Dec 2026 (the owner: Delta showed nothing held while this desk listed open positions): Delta keeps ONE position
+  // a coin on an account, the sum of every trade on it, so a long and a short of the same coin cancel there. This desk
+  // is the only one on its sub-account, so each coin's open trades added up are what Delta holds.
+  const nets = new Map<string, { long: number; short: number }>();
+  for (const t of open) {
+    if (t.mode !== "live" || t.status === "entering") continue;      // not on Delta (shadow), or not yet
+    const x = nets.get(t.product) ?? { long: 0, short: 0 };
+    if (t.side > 0) x.long += t.contracts ?? 0;
+    else x.short += t.contracts ?? 0;
+    nets.set(t.product, x);
+  }
+  const heldOf = (sym: string) => (pos ?? []).filter((p) => (p.symbol ?? "") === sym).reduce((a, p) => a + p.size, 0);
+  const syms = Array.from(new Set([...Array.from(nets.keys()), ...(pos ?? []).map((p) => p.symbol ?? "")]));
+  // Delta, read every minute, holds exactly this desk's trades added up, coin by coin
+  const same = !!pos && nets.size > 0
+    && syms.every((sym) => heldOf(sym) === (nets.get(sym)?.long ?? 0) - (nets.get(sym)?.short ?? 0));
+  const legs = Array.from(nets.entries()).map(([sym, x]) =>
+    `${[x.long ? `${x.long} long` : "", x.short ? `${x.short} short` : ""].filter(Boolean).join(" and ")} ${sym}`).join(", ");
+  const netText = syms.map((sym) => `${signed(heldOf(sym))} ${sym}`).join(", ");
+  // Delta's unrealized, as 0 when it rounds to nothing at the 4 decimals shown (it was a red "−$0.0000" with nothing
+  // held on Delta: what is left of adding the trades up, not money)
+  const unreal = split ? (Math.abs(split.unrealised) < 0.00005 ? 0 : split.unrealised) : null;
 
   // the equity curve: the desk at the strategy level, and each of its strategies (the page's desk tabs, 6 Dec 2026)
   type EqPick = LiveStatus["picks"][number];
@@ -287,19 +309,21 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
           <span className="dlx-k">Held on Delta</span>
           <span className="dlx-v dlx-v-sm">{!pos ? "—" : pos.length ? pos.map((p) => `${signed(p.size)} ${p.symbol ?? ""}`).join(" · ") : "Nothing"}</span>
           <span className="dlx-s">{!pos ? "what the sub-account holds, read every minute"
+            : same && !pos.length ? `this desk's ${legs} cancel out: Delta keeps one position a coin, their sum`
+            : same ? `this desk's ${legs}, added up (Delta keeps one position a coin) · ${pos.map((p) => `at ${px(p.entry)}`).join(" · ")}, Delta's average entry`
             : pos.length ? `${pos.map((p) => `${p.symbol ?? ""} at ${px(p.entry)}`).join(" · ")} (Delta's average entry)`
               : "no open position on this sub-account"}</span>
         </div>
         <div className="dlx-stat">
           <span className="dlx-k">Open now</span>
           <span className={`dlx-v ${open.length ? tone(openPnl) : ""}`}>{!s ? "—" : open.length ? usd(openPnl, true) : "0"}</span>
-          <span className="dlx-s">{`${plural(open.length, "position")} of this desk`}</span>
+          <span className="dlx-s">{`${plural(open.length, "position")} of this desk${same ? ` (${legs}): on Delta one position a coin, ${netText}` : ""}`}</span>
         </div>
         <div className="dlx-stat">
           <span className="dlx-k">On Delta, unrealized</span>
-          <span className={`dlx-v ${split && open.length ? tone(split.unrealised) : ""}`}>{!open.length ? "0" : split ? usd(split.unrealised, true) : "—"}</span>
+          <span className={`dlx-v ${split && open.length ? tone(unreal) : ""}`}>{!open.length ? "0" : unreal !== null ? usd(unreal, true) : "—"}</span>
           <span className="dlx-s">{!open.length ? "nothing open on Delta" : split
-            ? `${usd(split.realised, true)} already realized · ${usd(-split.fees, true)} fees`
+            ? `${usd(split.realised, true)} already realized · ${usd(-split.fees, true)} fees: the three add up to Open now`
             : "shown while the sub-account matches the desk's trades"}</span>
         </div>
       </section>

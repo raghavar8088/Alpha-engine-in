@@ -288,6 +288,42 @@ const lotLine = (m: LotMoney | null) => (m ? {
   value: m.fx ? `${dol(m.value)} · ${inr(m.value, m.fx)} of ${m.what}` : `${dol(m.value)} of ${m.what}`,
   margin: m.fx ? `margin ${dol(m.margin)} · ${inr(m.margin, m.fx)}` : `margin ${dol(m.margin)}`,
 } : null);
+/** One line over the open positions of a desk on a Delta sub-account of its own (9 Dec 2026). The owner saw Delta
+ *  holding nothing while the page listed open positions. The desk is the only one on that account, and Delta keeps
+ *  ONE position a coin there, the sum of its trades, so a long and a short of the same coin cancel. Each coin's open
+ *  trades are added up here, beside what Delta holds (read every minute). */
+function NetLine({ s }: { s: LiveStatus }) {
+  const pos = s.subaccount?.positions;
+  if (!pos) return null;
+  const per = new Map<string, { long: number; short: number }>();
+  for (const t of s.open) {
+    if (t.mode !== "live" || t.status === "entering") continue;      // not on Delta (shadow), or not yet
+    const x = per.get(t.product) ?? { long: 0, short: 0 };
+    if (t.side > 0) x.long += t.contracts ?? 0;
+    else x.short += t.contracts ?? 0;
+    per.set(t.product, x);
+  }
+  if (!per.size) return null;
+  const held = (sym: string) => pos.filter((p) => (p.symbol ?? "") === sym).reduce((a, p) => a + p.size, 0);
+  return (
+    <div className="ld-note" role="note">
+      {Array.from(per.entries()).map(([sym, x]) => {
+        const net = x.long - x.short;
+        const h = held(sym);
+        const what = [x.long ? `${x.long} long` : "", x.short ? `${x.short} short` : ""].filter(Boolean).join(" and ");
+        return (
+          <span key={sym}>
+            <b>{sym}</b>
+            {`: on Delta the trades below are one position, their sum: ${what} = ${net ? signedN(net) : "0"}`
+              + (h !== net ? `; Delta was read at ${signedN(h)} (read every minute; a real difference shows at the top of this tab). `
+                : net ? ", what Delta holds. " : ", so Delta shows nothing held. ")}
+          </span>
+        );
+      })}
+      {"Delta keeps one position a coin on an account. Each trade here still closes on its own, at its stop, its target or its strategy's exit."}
+    </div>
+  );
+}
 /** One line over the open positions of a gold desk (28 Nov 2026): which stops rest on Delta and which this server
  *  watches, the safety stop, and how fresh the watcher's price is. */
 function ProtectionLine({ p }: { p: Protection }) {
@@ -1937,6 +1973,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         ) : null}
       </h4>
       {s.protection ? <ProtectionLine p={s.protection} /> : null}
+      {s.subaccount ? <NetLine s={s} /> : null}
       {closeMsg && <div className="ld-note ld-pickmsg" role="status">{closeMsg}</div>}
       {openAll.length && !openShown.length ? (
         <p className="ld-dim ld-empty">{isSearch(oName) ? `No real position is open now for ${who(oName)}.` : `${oName} has no real position open now.`}</p>
