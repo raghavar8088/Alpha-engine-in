@@ -25,6 +25,10 @@ July-August 2026. Every lesson that client documents is kept:
 Keys are never in the repository. They come from the environment (DELTA_API_KEY, DELTA_API_SECRET) or from the
 secrets file the deploy script writes inside the container (DELTA_LIVE_SECRETS, one KEY=value per line). Nothing
 here decides a trade; premium_live does, and only it calls the order methods.
+
+8 Dec 2026: one client a Delta account. Delta(secrets_file=...) signs with that file's keys alone (a sub-account's own
+key file; the environment's keys are the main account's and never apply to it); Delta() is the original client, as
+before. user_ids() names the account a key belongs to (read only).
 """
 
 from __future__ import annotations
@@ -64,24 +68,28 @@ class DeltaError(RuntimeError):
         self.ambiguous = ambiguous
 
 
-def secrets() -> dict[str, str]:
-    """The desk's secrets: the environment first, then the secrets file. Re-read every call (it is small)."""
+def secrets(path: str | os.PathLike | None = None) -> dict[str, str]:
+    """The desk's secrets: the environment first, then the secrets file. Re-read every call (it is small).
+
+    With `path` (8 Dec 2026: a sub-account's own key file), that file alone: the environment's DELTA_API_KEY and
+    DELTA_API_SECRET are the main account's and never apply to another account."""
     out: dict[str, str] = {}
     try:
-        for line in SECRETS_FILE.read_text(encoding="utf-8").splitlines():
+        for line in (SECRETS_FILE if path is None else Path(path)).read_text(encoding="utf-8").splitlines():
             k, sep, v = line.strip().partition("=")
             if sep and k and not k.startswith("#"):
                 out[k.strip()] = v.strip()
     except OSError:
         pass
-    for k in ("DELTA_API_KEY", "DELTA_API_SECRET"):
-        if os.getenv(k, "").strip():
-            out[k] = os.environ[k].strip()
+    if path is None:
+        for k in ("DELTA_API_KEY", "DELTA_API_SECRET"):
+            if os.getenv(k, "").strip():
+                out[k] = os.environ[k].strip()
     return out
 
 
-def configured() -> bool:
-    s = secrets()
+def configured(path: str | os.PathLike | None = None) -> bool:
+    s = secrets() if path is None else secrets(path)
     return bool(s.get("DELTA_API_KEY") and s.get("DELTA_API_SECRET"))
 
 
@@ -145,10 +153,12 @@ class Product:
 
 
 class Delta:
-    """One account's REST client. All methods are async and raise DeltaError on a refusal."""
+    """One account's REST client. All methods are async and raise DeltaError on a refusal. `secrets_file`: the
+    account's own key file (8 Dec 2026: a sub-account's); None, the original one (SECRETS_FILE and the environment)."""
 
-    def __init__(self, client: httpx.AsyncClient | None = None):
+    def __init__(self, client: httpx.AsyncClient | None = None, secrets_file: str | os.PathLike | None = None):
         self._client = client
+        self._secrets_file = secrets_file
 
     async def _http(self) -> httpx.AsyncClient:
         if self._client is None:
@@ -156,7 +166,7 @@ class Delta:
         return self._client
 
     async def request(self, method: str, path: str, body: dict | None = None, signed: bool = True):
-        s = secrets()
+        s = secrets() if self._secrets_file is None else secrets(self._secrets_file)
         if signed and not (s.get("DELTA_API_KEY") and s.get("DELTA_API_SECRET")):
             raise DeltaError("Delta API keys are not configured on this server")
         payload = json.dumps(body, separators=(",", ":")) if body is not None else ""
@@ -221,6 +231,12 @@ class Delta:
                 return {"asset": w.get("asset_symbol"), "balance": num(w.get("balance")),
                         "available": num(w.get("available_balance")), "blocked": num(w.get("blocked_margin"))}
         return {"asset": None, "balance": 0.0, "available": 0.0, "blocked": 0.0}
+
+    async def user_ids(self) -> list[str]:
+        """The Delta account(s) this key reads, by user id, from its balances (read only; 8 Dec 2026): the check that a
+        sub-account's key is not the main account's."""
+        rows = await self.request("GET", "/v2/wallet/balances") or []
+        return sorted({str(r.get("user_id")) for r in rows if isinstance(r, dict) and r.get("user_id") is not None})
 
     async def leverage(self, product_id: int) -> float:
         r = await self.request("GET", f"/v2/products/{product_id}/orders/leverage")

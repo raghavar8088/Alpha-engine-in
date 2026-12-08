@@ -263,11 +263,21 @@ async def live_desk_book_closed(desk: str, payload: dict = Body(...), _user: dic
     return {**r, "status": await premium_live.status(desk)}
 
 
+def _books_desk(desk) -> str | None:
+    """8 Dec 2026: the desk whose Delta account a books call is about (a sub-account desk's tab names its own); None,
+    the original account's desks, as before."""
+    if desk in (None, ""):
+        return None
+    _desk_or_404(str(desk))
+    return str(desk)
+
+
 @router.get("/live/books")
-async def live_books(_user: dict = Depends(get_current_user)):
-    """The Delta account against every desk's open real trades, per product (the page's caution; read only)."""
+async def live_books(desk: str | None = None, _user: dict = Depends(get_current_user)):
+    """The Delta account against every desk's open real trades, per product (the page's caution; read only). `desk`
+    (8 Dec 2026): that desk's account's report (a sub-account's); none, the original account's, as before."""
     from app.services import premium_live
-    return await premium_live.books_report()
+    return await premium_live.books_report(desk=_books_desk(desk))
 
 
 @router.post("/live/books/close")
@@ -276,9 +286,10 @@ async def live_books_close(payload: dict = Body(...), _user: dict = Depends(get_
     {"product", "size", "confirm": "REAL MONEY"}. One reduce-only market order, never more than the account holds
     beyond every desk's open trades at that moment."""
     from app.services import premium_live
+    desk = _books_desk(payload.get("desk"))         # 8 Dec 2026: a sub-account's tab names its desk
     r = await premium_live.close_unmanaged(payload.get("product"), payload.get("size"), payload.get("confirm"),
-                                           payload.get("pin"))
-    return {**r, "books": await premium_live.books_report()}
+                                           payload.get("pin"), desk=desk)
+    return {**r, "books": await premium_live.books_report(desk=desk)}
 
 
 @router.post("/live/books/book-all")
@@ -286,8 +297,9 @@ async def live_books_book_all(payload: dict = Body(...), _user: dict = Depends(g
     """Delta holds nothing on a product while trades here are open on it: every one of them, on every desk, booked
     closed with no order (3 Dec 2026): {"product", "confirm": "REAL MONEY"}."""
     from app.services import premium_live
-    r = await premium_live.book_all_closed(payload.get("product"), payload.get("confirm"), payload.get("pin"))
-    return {**r, "books": await premium_live.books_report()}
+    desk = _books_desk(payload.get("desk"))         # 8 Dec 2026: a sub-account's tab names its desk
+    r = await premium_live.book_all_closed(payload.get("product"), payload.get("confirm"), payload.get("pin"), desk=desk)
+    return {**r, "books": await premium_live.books_report(desk=desk)}
 
 
 @router.post("/live/books/match")
@@ -296,9 +308,10 @@ async def live_books_match(payload: dict = Body(...), _user: dict = Depends(get_
     delta exchange are not matching, fix this"): {"product", "side", "size", "confirm": "REAL MONEY"}. ONE market order
     for the difference, refused unless the difference read again is exactly that side and size."""
     from app.services import premium_live
+    desk = _books_desk(payload.get("desk"))         # 8 Dec 2026: a sub-account's tab names its desk
     r = await premium_live.match_account(payload.get("product"), payload.get("side"), payload.get("size"),
-                                         payload.get("confirm"), payload.get("pin"))
-    return {**r, "books": await premium_live.books_report()}
+                                         payload.get("confirm"), payload.get("pin"), desk=desk)
+    return {**r, "books": await premium_live.books_report(desk=desk)}
 
 
 @router.get("/live/desk/{desk}/days")

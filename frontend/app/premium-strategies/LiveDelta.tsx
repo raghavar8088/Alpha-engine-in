@@ -173,7 +173,15 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
   // a second book's strategies' real trades on the desk they came from (28 Nov 2026: the Premium 7 tab), read only
   history?: { desk: string; title: string; desks?: string[]; results: DeskResults | null; trades: LiveTrade[] } | null;
   // the Delta account against every desk's open trades (1 Dec 2026; the lists and controls from 3 Dec)
-  books?: AccountBooks | null };
+  books?: AccountBooks | null;
+  // 8 Dec 2026: a desk on a Delta sub-account of its own (the Premium Crypto and Premium Gold Desks) - its account;
+  // absent on every other desk
+  subaccount?: SubAccount | null };
+/** A desk's own Delta sub-account (8 Dec 2026, premium_live._sub_view): whether its key is set (never the key), and,
+ *  read at most every minute, the Delta user id its key reads (the last four digits only), its wallet and what it holds. */
+export type SubAccount = { account: string; title: string; keys: boolean; uid?: string[] | null;
+  wallet?: { asset: string | null; balance: number; available: number; blocked: number } | null;
+  positions?: { symbol: string | null; size: number; entry: number | null }[] | null; error?: string | null; at?: number };
 /** One open trade on a product whose account and trades differ (3 Dec 2026): `bookable` = the server may book it closed
  *  with no order (Delta does not hold it); `side_unheld` = Delta holds none of its side, so Close now would open a position. */
 export type BookTrade = { desk: string; id: string; acct: string; mkt: string; side: number; contracts: number;
@@ -219,7 +227,9 @@ export type Protection = { slots: number;
 // the desks by name (5 Dec 2026): a book's history rows say which book a trade was on, a lot change where else it applied
 const BOOK_LABEL: Record<string, string> = { gold: "Gold desk", crypto: "Bitcoin desk", premium_gold: "Premium Gold Strategies",
   premium_btc: "Premium 7 Strategies", premium_set01: "Premium Strategies Set 01 (bitcoin)",
-  premium_gold_set01: "Premium Strategies Set 01 (gold)" };
+  premium_gold_set01: "Premium Strategies Set 01 (gold)",
+  // 8 Dec 2026: the two desks on Delta sub-accounts of their own
+  premium_crypto_desk: "Premium Crypto Desk", premium_gold_desk: "Premium Gold Desk" };
 export const bookLabel = (k?: string | null) => (k ? BOOK_LABEL[k] ?? k : "—");
 
 export const usd = (v: number | null | undefined, signed = false) => {
@@ -1245,7 +1255,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       <div className="ld-warn" role="note">
         <b>Real money, on strategies that are not proven.</b>{" "}
         {intro ?? <>Since 8 Nov the paper desk&apos;s bitcoin strategies lost a combined −397R and its gold strategies −166R.</>}{" "}
-        {verdict(s.picks)}{" "}
+        {s.picks.length || !s.subaccount ? verdict(s.picks) : null}{" "}
         {noDayStop ? `The size is the one chosen for this: ${sizeText}, and every signal becomes a real position: no daily loss stop.`
           : `The size is the one chosen for this: ${sizeText} and a ${usd(L.daily_stop_usd)} daily loss stop.`}
       </div>
@@ -1346,7 +1356,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             {saved && pinNeeded && <button className="ld-btn" disabled={!!busy} onClick={onForgetPin}>Forget the PIN saved on this device</button>}
           </div>
           )}
-          {!scope && (!s.keys || (pinNeeded && !s.pin_set)) && <p className="ld-dim">Delta API keys or the owner PIN are not on the server yet, so the switch cannot turn ON. The setup script sets both and keeps them off the repository.</p>}
+          {!scope && (!s.keys || (pinNeeded && !s.pin_set)) && <p className="ld-dim">{s.subaccount && !s.keys
+            ? `The API key of ${s.subaccount.title} is not on the server yet, so the switch cannot turn ON. It goes in this desk's own key file on the server, never in the repository.`
+            : "Delta API keys or the owner PIN are not on the server yet, so the switch cannot turn ON. The setup script sets both and keeps them off the repository."}</p>}
           {msg && <p className="ld-msg" role="status">{msg}</p>}
         </div>
       </section>
@@ -2403,7 +2415,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
 }
 
 export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic" }: {
-  desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01"; intro?: ReactNode;
+  desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01"
+    | "premium_crypto_desk" | "premium_gold_desk"; intro?: ReactNode;
   // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
   // strategies only; onMain opens the desk's own tab
   scope?: ScopeKey | null; onMain?: () => void;

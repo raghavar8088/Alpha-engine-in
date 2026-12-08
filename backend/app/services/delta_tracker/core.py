@@ -266,8 +266,10 @@ def pl():
 
 
 def desks() -> dict:
-    """Every real-money desk premium_live runs now (a desk added later is picked up with no change here)."""
-    return dict(pl().DESKS)
+    """Every real-money desk premium_live runs now (a desk added later is picked up with no change here) on the account
+    this tracker reads. 8 Dec 2026: a desk on a Delta sub-account of its own (Desk.account) is left out - the tracker
+    signs with the original account's keys (delta_rest.secrets) and reads that account only."""
+    return {k: d for k, d in pl().DESKS.items() if not getattr(d, "account", "")}
 
 
 # the names the desks' page shows (two books are both titled "Premium Strategies Set 01": the coin tells them apart)

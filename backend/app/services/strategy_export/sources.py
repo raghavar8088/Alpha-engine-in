@@ -502,6 +502,8 @@ async def load_delta(req: dict, prog: Progress) -> Dataset:
             raise ExportError("the Delta desks' database is not configured on this server")
         states = {}
         for k, d in pl.DESKS.items():
+            if getattr(d, "account", "") != getattr(D, "account", ""):
+                continue                # 8 Dec 2026: the desks on this desk's Delta account only, as its page counts
             if k == desk or set(keys) & {f"{p.acct}|{p.mkt}" for p in d.picks}:
                 states[k] = await getattr(db, d.state_coll).find_one({"_id": "state"}) or {}
         n = 0

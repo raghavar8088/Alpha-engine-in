@@ -40,6 +40,9 @@
 // real-money book (premium_live's desk premium_gold_set01) of twenty Premium gold books the owner picked, nineteen
 // of them the gold desk's too; its page shows their real trades on the gold desk as their history. It starts OFF.
 // ?desk=gold&book=set01 (or ?desk=premium_gold_set01) opens it; it shows once the server has the book.
+// 8 Dec 2026 (the owner's ask): two more views, "Premium Crypto Desk" and "Premium Gold Desk" - real money, each on a
+// Delta sub-account of its own (SubDesk.tsx). Nothing above counts them: their accounts are not the one the six books
+// share. ?view=premium-crypto or premium-gold opens one; each tab shows once the server has its desk.
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
@@ -57,6 +60,7 @@ import Conversion from "./Conversion";
 // 6 Dec 2026 (the owner's screenshot): the equity curves - all desks, the shown desk or set, a desk's views
 import EquityCurve, { addDays, type EqDay, type EqSeries, type EqStats } from "./EquityCurve";
 import { useDeskDayRows } from "../premium-strategies/deltaDays";
+import SubDesk, { SUB_DESKS, isSubView, useSubDesks, type SubView } from "./SubDesk";
 
 type DeskKey = "crypto" | "gold";
 type BookKey = DeskKey | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01";
@@ -180,7 +184,7 @@ export default function DeltaLiveTradingPage() {
   const [desk, setDesk] = useState<DeskKey>("crypto");
   const [tab, setTab] = useState<GoldTab>("all");    // the gold desk's tab: its own strategies, or Premium Gold (24 Nov)
   // 5 Dec 2026: the page's two views - the desks (as before) or the read-only P&L & Activity Tracker (?view=tracker)
-  const [pageView, setPageView] = useState<"desks" | "tracker" | "conversion">("desks");
+  const [pageView, setPageView] = useState<"desks" | "tracker" | "conversion" | SubView>("desks");
   useEffect(() => {                                   // ?desk=gold opens the gold desk (a link can name one)
     try {
       const sp = new URLSearchParams(window.location.search);
@@ -199,6 +203,8 @@ export default function DeltaLiveTradingPage() {
       if (isScope(v) && (SCOPES[v].desk === "gold" ? q === "gold" : q === "crypto" || !q)) { setDesk(SCOPES[v].desk); setTab(v); }
       if (sp.get("view") === "tracker") setPageView("tracker");
       if (sp.get("view") === "conversion") setPageView("conversion");
+      const sv = sp.get("view");
+      if (isSubView(sv)) setPageView(sv);                  // a sub-account desk's view (8 Dec 2026)
     } catch { /* no URL */ }
   }, []);
   const toUrl = (k: DeskKey, t: GoldTab) => {
@@ -211,7 +217,7 @@ export default function DeltaLiveTradingPage() {
     } catch { /* no URL */ }
   };
   const choose = (k: DeskKey) => { setDesk(k); setTab("all"); toUrl(k, "all"); };
-  const chooseView = (v: "desks" | "tracker" | "conversion") => {
+  const chooseView = (v: "desks" | "tracker" | "conversion" | SubView) => {
     setPageView(v);
     try {
       const u = new URL(window.location.href);
@@ -227,6 +233,15 @@ export default function DeltaLiveTradingPage() {
   useEffect(() => {
     if (tab === "set01" && ((desk === "crypto" && ps1Missing) || (desk === "gold" && pgs1Missing))) setTab("all");
   }, [ps1Missing, pgs1Missing, tab, desk]);
+  // 8 Dec 2026: the two desks on Delta sub-accounts of their own, read apart from BOOKS (SubDesk.tsx); a tab shows once
+  // the server has its desk (no flash of a tab an older server would then take away), its view only then
+  const subDef = SUB_DESKS.find((x) => x.view === pageView) ?? null;
+  const subs = useSubDesks(subDef?.key ?? null);
+  const subHas = (k: (typeof SUB_DESKS)[number]["key"]) => !!subs.st[k] || (!!subs.err[k] && subs.err[k] !== "Not Found");
+  const subMissing = !!subDef && subs.err[subDef.key] === "Not Found";
+  useEffect(() => {
+    if (subMissing) setPageView("desks");
+  }, [subMissing]);
 
   // every real-money book on the account: the two desks and, from 24 Nov, the Premium Gold book (once the server has it)
   const both = BOOKS.map((d) => st[d.key]).filter((x): x is LiveStatus => !!x);
@@ -623,9 +638,22 @@ export default function DeltaLiveTradingPage() {
           onClick={() => chooseView("tracker")}>P&amp;L &amp; Activity Tracker <span className="dlx-views-ro">read only</span></button>
         <button type="button" role="tab" aria-selected={pageView === "conversion"} className={pageView === "conversion" ? "on" : ""}
           onClick={() => chooseView("conversion")}>Conversion</button>
+        {SUB_DESKS.filter((x) => subHas(x.key)).map((x) => {
+          // 8 Dec 2026: the desks on Delta sub-accounts of their own, each with its state
+          const ss = subs.st[x.key];
+          return (
+            <button key={x.key} type="button" role="tab" aria-selected={pageView === x.view} className={pageView === x.view ? "on" : ""}
+              onClick={() => chooseView(x.view)}>
+              {x.label}
+              {ss ? <span className={`dlx-views-mode ${(MODE[ss.mode] ?? MODE.off).cls}`}>{ss.mode === "live" ? "LIVE" : ss.mode === "shadow" ? "SHADOW" : "OFF"}</span> : null}
+            </button>
+          );
+        })}
       </div>
 
-      {pageView === "tracker" ? <PnlTracker /> : pageView === "conversion" ? <Conversion books={BOOKS.map((d) => st[d.key])} now={now} /> : (<>
+      {pageView === "tracker" ? <PnlTracker /> : pageView === "conversion" ? <Conversion books={BOOKS.map((d) => st[d.key])} now={now} />
+        : subDef ? <SubDesk key={subDef.key} d={subDef} s={subs.st[subDef.key]} err={subs.err[subDef.key]} now={subs.now}
+          reload={() => subs.load(subDef.key)} /> : (<>
       <section className="dlx-account" aria-label="Delta account">
         <div className="dlx-stat">
           <span className="dlx-k">Delta wallet</span>
@@ -900,14 +928,18 @@ export default function DeltaLiveTradingPage() {
 
       <style jsx>{`
         .dlx { padding: 0 0 40px; display: flex; flex-direction: column; gap: 16px; }
-        .dlx-views { display: inline-flex; align-self: flex-start; border: 1px solid var(--panel-border); border-radius: 10px; overflow: hidden;
-          background: var(--panel); }
+        .dlx-views { display: inline-flex; flex-wrap: wrap; max-width: 100%; align-self: flex-start; border: 1px solid var(--panel-border);
+          border-radius: 10px; overflow: hidden; background: var(--panel); }
         .dlx-views button { font: inherit; font-size: 13px; font-weight: 800; padding: 8px 14px; border: 0; background: none; color: var(--text-muted);
           cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
         .dlx-views button + button { border-left: 1px solid var(--panel-border); }
         .dlx-views button.on { background: var(--brand-dim); color: var(--brand); }
         .dlx-views button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
         .dlx-views-ro { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); }
+        .dlx-views-mode { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 999px;
+          background: var(--canvas-soft); color: var(--text-muted); border: 1px solid var(--panel-border); }
+        .dlx-views-mode.live { background: var(--loss); color: #fff; border-color: var(--loss); }
+        .dlx-views-mode.shadow { background: var(--brand-dim); color: var(--brand); border-color: var(--brand-dim); }
         .dlx-account { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
         .dlx-eq { margin: 0 0 16px; }
         .dlx-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--panel);

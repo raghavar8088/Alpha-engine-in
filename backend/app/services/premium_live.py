@@ -352,6 +352,35 @@ gold Set 01; the bitcoin desk before the Premium 7 book); every other desk listi
 shows the signal "on another book" and the trade in its history (_history). A desk that decided not to take it (the
 strategy OFF there, a skip) never blocks the next. Trades already open in two books when this went in are managed to
 their close as before. ONE_TRADE_A_SIGNAL (env PREMIUM_LIVE_ONE_TRADE_A_SIGNAL, default on); off, each desk copies its own.
+
+8 DEC 2026: TWO DESKS ON DELTA SUB-ACCOUNTS OF THEIR OWN, "PREMIUM CRYPTO DESK" AND "PREMIUM GOLD DESK". The owner:
+"create two more tabs, the Premium Crypto Desk and the Premium Gold Desk ... configure the new Delta Exchange
+sub-accounts for the real-money trading ... same like the current desks are working ... for the gold one sub-account
+and the crypto another ... do not change anything in the existing live trading", with a key file for each
+sub-account. Asked which strategies they start with, the owner chose "Empty, I'll send lists". So:
+- Desk.account names the Delta account a desk trades: "" the account every desk traded until now (a sub-account
+  since 5 Dec, its keys in delta_rest's SECRETS_FILE), else one of ACCOUNTS - "crypto_sub" (the Premium
+  Crypto Desk) and "gold_sub" (the Premium Gold Desk), each signing with its own key file
+  (/app/backend/.delta_crypto_sub_secrets and .delta_gold_sub_secrets) and never with the environment's keys.
+- D, the client every call here uses, is the current desk's account's (_AccountClient): a desk on the original account
+  gets the original client, exactly as before.
+- Delta nets each product into one position per account, and counts its 100 open orders a product per account. So
+  every check of an account counts the desks on that account only (_peers): the books check and the page's caution
+  (_expected_net, books_report and what the page fixes from it), the hybrid stops' 80 resting slots, the safety stop
+  and its owner (_owner), the watcher's safety check, the trades in flight, the 100-order refusals (_FULL), the
+  product locks (_plock), the gap checks and the order history's outside orders - each cache keyed per account
+  (_ak: the original account's keys exactly as before). One real trade a signal, the shared lot size and the shared
+  trade history are among the desks of one account too: a strategy listed on a sub-account desk and on a desk of the
+  original account trades in both (two accounts), at each desk's own lots, each page showing its own account's trades.
+- The two desks start with no strategies and OFF, each with its own switch, lots, state and trades (live_pcdesk_*,
+  live_pgdesk_*), order ids salted "pcdesk|" / "pgdesk|", added LAST in DESKS: every other desk's loop order, order
+  ids and each product's safety-stop owner stay as they were. The page's "what Delta holds" boxes for a sub-account
+  (`subaccount` in its status: its keys set, its user id, its wallet) are read at most once a minute.
+- Going live on a sub-account desk is refused only when its key is not its own: the original account's key, or a key
+  that reads the same Delta account (user id) as the original account's - its trades would then mix with the six
+  desks' own on one netted position. A user id Delta does not give is a warning, as STAYS_ON has it.
+- Nothing changes for the six desks on the original account: the same client, the same desks in every check, the
+  same caches and locks, the same records and page figures.
 """
 
 from __future__ import annotations
@@ -490,7 +519,36 @@ NEW_PICKED_AT_8 = "2026-11-28T00:40:00+05:30"  # every other Premium gold book (
 NEW_PICKED_AT_9 = "2026-12-05T17:30:00+05:30"  # Premium Strategies Set 01 (the owner's 5 Dec screenshots): their records as of this time
 NEW_PICKED_AT_10 = "2026-12-05T22:30:00+05:30"  # the gold desk's own Set 01 (5 Dec, night): its twenty records then
 CONFIRM = "REAL MONEY"
-D = Delta()
+# 8 Dec 2026: the Delta accounts the desks trade (see the module docstring). "" is the account every desk traded until
+# then (a sub-account since 5 Dec: its keys in delta_rest's SECRETS_FILE, or the environment); each other
+# is a sub-account of its own, its keys in its own file only.
+ACCOUNTS: dict[str, dict] = {
+    "crypto_sub": {"title": "the Premium Crypto Desk's sub-account",
+                   "secrets": os.getenv("DELTA_CRYPTO_SUB_SECRETS", "/app/backend/.delta_crypto_sub_secrets")},
+    "gold_sub": {"title": "the Premium Gold Desk's sub-account",
+                 "secrets": os.getenv("DELTA_GOLD_SUB_SECRETS", "/app/backend/.delta_gold_sub_secrets")},
+}
+_CLIENTS: dict[str, Delta] = {}
+
+
+def _client(acct: str = "") -> Delta:
+    """One account's Delta client: the original one for "" (as before), else the sub-account's, signing with its own key
+    file only."""
+    c = _CLIENTS.get(acct)
+    if c is None:
+        c = _CLIENTS[acct] = Delta(secrets_file=ACCOUNTS[acct]["secrets"]) if acct else Delta()
+    return c
+
+
+class _AccountClient:
+    """`D`, the Delta client every call here uses: the current desk's account's (8 Dec 2026). A desk on the original
+    account gets the original client, exactly as before; a desk on a sub-account, that sub-account's."""
+
+    def __getattr__(self, name: str):
+        return getattr(_client(_acc()), name)
+
+
+D = _AccountClient()
 
 
 @dataclass(frozen=True)
@@ -1472,6 +1530,41 @@ PREMIUM_GOLD_SET01_NOTES = (
 )
 
 
+# 8 Dec 2026: the two desks on Delta sub-accounts of their own (see the module docstring). No strategies yet: the owner
+# sends the lists ("Empty, I'll send lists").
+SUB_PICKED_AT = "2026-12-08T23:30:00+05:30"
+PREMIUM_CRYPTO_DESK_PICKS: tuple[Pick, ...] = ()
+PREMIUM_GOLD_DESK_PICKS: tuple[Pick, ...] = ()
+_SUB_NOTES = (
+    "Its own switch (it starts OFF), lots, trades, results and account check. The other desks' switches never move it, "
+    "nor its switch theirs.",
+    "A strategy listed here and on a desk of the other account trades in both (two accounts), at each desk's own lots: "
+    "one real trade a signal, the shared lot size and the shared trade history apply only among desks on one Delta "
+    "account.",
+    "Fees and funding are Delta's own, read from its fills. Profit and loss are in US dollars.",
+)
+PREMIUM_CRYPTO_DESK_NOTES = (
+    "Real money on its own Delta Exchange India sub-account (the crypto sub-account; its API keys in their own file on "
+    "the server): nothing this desk does reaches the account the bitcoin desk, the gold desk and their books trade, "
+    "and nothing they do reaches this one.",
+    "No strategies yet: you are sending the list. Each one added trades as on the bitcoin desk - every paper signal "
+    "copied however late it is seen, with its own stop and target on Delta (a stop more than 7% away pulled in to 7%), "
+    "at its own lots (1 until changed), 10x leverage.",
+    *_SUB_NOTES,
+)
+PREMIUM_GOLD_DESK_NOTES = (
+    "Real money on its own Delta Exchange India sub-account (the gold sub-account; its API keys in their own file on "
+    "the server): nothing this desk does reaches the account the gold desk, the bitcoin desk and their books trade, "
+    "and nothing they do reaches this one.",
+    "No strategies yet: you are sending the list. Each one added trades as on the gold desk - every paper signal copied "
+    "however late it is seen, with its own stop and target (on XAUTUSD the 80 stops nearest the price rest on Delta, "
+    "this server watches the others and every target, and one safety stop covers the account's gold position), at its "
+    "own lots (1 until changed), 10x leverage.",
+    "The gold sub-account must be an isolated (or cross) margin account: a portfolio-margin account cannot trade gold.",
+    *_SUB_NOTES,
+)
+
+
 @dataclass(frozen=True)
 class Desk:
     key: str
@@ -1487,6 +1580,7 @@ class Desk:
     follow_all: bool = False        # True: every open paper trade is copied, however late or far (lag/drift unused)
     cid_salt: str = ""              # hashed into its client order ids: a desk copying another's paper trades needs one
     history_from: str | None = None  # a second book: the desk whose real trades of its strategies its page shows (28 Nov)
+    account: str = ""               # the Delta account it trades (8 Dec 2026): "" the original one, else one of ACCOUNTS
 
     @property
     def pick(self) -> dict:
@@ -1527,6 +1621,15 @@ DESKS: dict[str, Desk] = {
                                "live_pgset01_state", "live_pgset01_trades", RISK_USD, DAILY_STOP_USD,
                                NEW_PICKED_AT_10, PREMIUM_GOLD_SET01_NOTES, GOLD_MAX_LAG_S, follow_all=True,
                                cid_salt="pgset01|", history_from="gold"),
+    # 8 Dec 2026: two desks on Delta sub-accounts of their own (ACCOUNTS; see the module docstring), LAST: every other
+    # desk's loop order, order ids and each product's safety-stop owner stay as they were. No strategies yet.
+    "premium_crypto_desk": Desk("premium_crypto_desk", "Premium Crypto Desk", PREMIUM_CRYPTO_DESK_PICKS,
+                                "live_pcdesk_state", "live_pcdesk_trades", CRYPTO_RISK_USD, CRYPTO_DAILY_STOP_USD,
+                                SUB_PICKED_AT, PREMIUM_CRYPTO_DESK_NOTES, CRYPTO_MAX_LAG_S, follow_all=True,
+                                cid_salt="pcdesk|", account="crypto_sub"),
+    "premium_gold_desk": Desk("premium_gold_desk", "Premium Gold Desk", PREMIUM_GOLD_DESK_PICKS, "live_pgdesk_state",
+                              "live_pgdesk_trades", RISK_USD, DAILY_STOP_USD, SUB_PICKED_AT, PREMIUM_GOLD_DESK_NOTES,
+                              GOLD_MAX_LAG_S, follow_all=True, cid_salt="pgdesk|", account="gold_sub"),
 }
 if set(DESKS["gold"].products) & set(DESKS["crypto"].products):
     raise RuntimeError("two desks may never trade the same product")
@@ -1542,6 +1645,11 @@ for _k, _desk in DESKS.items():
         raise RuntimeError(f"the {_k} desk has an H1 or Factory pick without its template")
     if any("." in f"{p.acct}|{p.mkt}" or f"{p.acct}|{p.mkt}".startswith("$") for p in _desk.picks):
         raise RuntimeError(f"the {_k} desk has a pick whose key cannot be a stored field name (pick_cfg)")
+    if _desk.account and _desk.account not in ACCOUNTS:      # 8 Dec 2026
+        raise RuntimeError(f"the {_k} desk names an unknown Delta account {_desk.account!r}")
+_COLLS = [c for _desk in DESKS.values() for c in (_desk.state_coll, _desk.trades_coll)]
+if len(set(_COLLS)) != len(_COLLS):
+    raise RuntimeError("two desks share a state or trades collection")
 # The desk the current task works for. The loop and every API call set it (_use); the default is the gold desk, so
 # a caller that names no desk gets the original one.
 _CUR: contextvars.ContextVar[str] = contextvars.ContextVar("premium_live_desk", default="gold")
@@ -1560,6 +1668,47 @@ def _use(key: str):
         yield DESKS[key]
     finally:
         _CUR.reset(tok)
+
+
+# ── the Delta account of the current desk (8 Dec 2026; see the module docstring) ─────────────────────────────────────
+def _acc() -> str:
+    """The current desk's Delta account: "" the original one."""
+    return _d().account
+
+
+def _peers() -> list[Desk]:
+    """The desks on the current desk's Delta account, in DESKS order: every check of an account (its netted positions,
+    its orders, its safety stop, one real trade a signal, the shared lot sizes and trade history) counts these and no
+    other. On the original account, the six desks it always had."""
+    a = _acc()
+    return [d for d in DESKS.values() if d.account == a]
+
+
+def _ak(key: str) -> str:
+    """A cache key of the current desk's account: the key itself on the original account (every cache exactly as
+    before), else prefixed with the sub-account."""
+    a = _acc()
+    return f"{a}:{key}" if a else key
+
+
+def _lead(acct: str) -> str:
+    """The first desk on an account: its account-level work (the safety stops, the books) runs in that desk's name."""
+    return next(k for k, d in DESKS.items() if d.account == acct)
+
+
+def _accounts() -> list[str]:
+    """Every account a desk trades: the original one first, then the others in DESKS order."""
+    out: list[str] = []
+    for d in DESKS.values():
+        if d.account not in out:
+            out.append(d.account)
+    return out
+
+
+def _keys_ok() -> bool:
+    """Are the current desk's account's Delta keys set on this server? (The original account's read as before.)"""
+    a = _acc()
+    return DR.configured() if not a else DR.configured(ACCOUNTS[a]["secrets"])
 
 
 def _sc(db):
@@ -1731,9 +1880,9 @@ def _cap_refusal(exc: BaseException) -> bool:
 def _venue_full(sym: str) -> bool:
     """Has Delta refused an order on this product for its 100-order limit since a trade on it last closed, within
     VENUE_FULL_RETRY_S? Its new signals are then skipped without being sent (25 Nov 2026)."""
-    at = _FULL.get(sym)
+    at = _FULL.get(_ak(sym))
     if at is not None and _now() - at > VENUE_FULL_RETRY_S:
-        _FULL.pop(sym, None)
+        _FULL.pop(_ak(sym), None)
         at = None
     return at is not None
 
@@ -2131,7 +2280,7 @@ async def _record_close(db, t: dict, ex: dict, reason: str, product: Product, ex
                      exit_basis=ex["basis"], fees=round(fees, 6), pnl_usd=pnl, r=round(pnl / _trade_risk(t), 3),
                      close_reason=reason, closed_at=_now(), day_closed=_day(), unrealised_usd=0.0,
                      **({"extra_pnl": extra_pnl} if extra_pnl else {}))
-    _FULL.pop(product.symbol, None)             # a trade on the product closed: room on Delta again (25 Nov)
+    _FULL.pop(_ak(product.symbol), None)        # a trade on the product closed: room on Delta again (25 Nov)
 
 
 async def _day_pnl(db, mode: str, positions: dict | None) -> float:
@@ -2291,7 +2440,7 @@ async def _place_legs(db, tid: str, product: Product, side: int, contracts: int,
         except DeltaError as exc:
             if not (product.symbol in APP_STOP_PRODUCTS and _cap_refusal(exc)):
                 raise
-            _FULL[product.symbol] = _now()          # Delta's 100 orders full after all: watched, never unprotected
+            _FULL[_ak(product.symbol)] = _now()     # Delta's 100 orders full after all: watched, never unprotected
             legs.update(stop_app=legs["stop"], stop_app_at=_now())
         else:
             legs.update(stop=s["stop_price_sent"], stop_limit=s["limit_price_sent"], stop_id=s["id"])
@@ -2370,7 +2519,7 @@ async def _market_once(db, st: dict, t: dict, product: Product, size: int, side:
     except DeltaError as exc:
         await _set_trade(db, t["_id"], **{f"orders.{tag}": {"ambiguous": exc.ambiguous, "error": str(exc)[:200]}})
         if _cap_refusal(exc):                       # Delta's 100 orders full (25 Nov): tried again next pass
-            _FULL[product.symbol] = _now()
+            _FULL[_ak(product.symbol)] = _now()
             logger.warning("[premium live %s] %s: %s, its market order waits for room", _d().key, t["acct"], VENUE_FULL)
             return None
         await _venue_error(db, st, f"{t['acct']}: market order refused ({exc})")
@@ -2466,7 +2615,7 @@ async def _settle_entry(db, st: dict, t: dict, product: Product) -> None:
             if _cap_refusal(exc):               # Delta's 100 orders full (25 Nov): closed at once, the desk stays on
                 await _close_own(db, st, t, product, f"closed at once: {VENUE_FULL} on {product.symbol}, no room "
                                                      "for its stop", {})
-                _FULL[product.symbol] = _now()
+                _FULL[_ak(product.symbol)] = _now()
                 return
             await _switch_off(db, st, f"{t['acct']}: its stop or target was refused on recovery ({exc})")
             await _close_own(db, st, t, product, f"stop or target refused on recovery: {exc}", {})
@@ -2598,9 +2747,10 @@ _STREAM_TASKS: dict[str, asyncio.Task] = {}
 def _plock(sym: str) -> asyncio.Lock:
     """The product's lock: the desks' passes (a trade at a time), entries, the watcher, the rotation and the safety
     stop all hold it while they change a live trade on the product or its orders, so two never act on one trade."""
-    lk = _PLOCKS.get(sym)
+    k = _ak(sym)                                    # 8 Dec 2026: a lock per account (the original one's as before)
+    lk = _PLOCKS.get(k)
     if lk is None:
-        lk = _PLOCKS[sym] = asyncio.Lock()
+        lk = _PLOCKS[k] = asyncio.Lock()
     return lk
 
 
@@ -2654,11 +2804,11 @@ def _exit_due(t: dict, q: dict, extremes: bool = True) -> str | None:
     lim = legs.get("stop_limit")
     if legs.get("stop_id") and lim and t.get("product") in APP_STOP_PRODUCTS:
         if (long_ and q["bid"] < float(lim)) or (not long_ and q["ask"] > float(lim)):
-            first = _GAP_SEEN.setdefault(t["_id"], _now())
+            first = _GAP_SEEN.setdefault(_ak(t["_id"]), _now())
             if _now() - first >= GAP_HOLD_S:
                 return GAP_STOP_WHY
         else:
-            _GAP_SEEN.pop(t["_id"], None)
+            _GAP_SEEN.pop(_ak(t["_id"]), None)
     return None
 
 
@@ -2731,8 +2881,8 @@ async def _watch_rows(db) -> list:
 async def _watch_close(db, desk: str, tid: str, sym: str, q: dict) -> bool:
     """Close one trade the watcher found due: under the product's lock, re-read first (a pass may have closed it, or
     the rotation changed its legs), then judged again on the same quote."""
-    async with _plock(sym):
-        with _use(desk):
+    with _use(desk):                                # 8 Dec 2026: the desk first, so the lock is its account's
+        async with _plock(sym):
             t = await _tc(db).find_one({"_id": tid})
             if t is None or t.get("status") != "open" or t.get("mode") != "live" or not _own(t):
                 return False
@@ -2775,14 +2925,21 @@ async def _watch_once() -> int:
             q = _LIVEQ[sym]
         snap = dict(q)
         q["used"] = True                            # the next quote starts new extremes
-        due = [(k, t["_id"]) for k, t in rows if t["product"] == sym and _exit_due(t, snap) is not None]
+
+        def due_on(k: str, t: dict) -> bool:        # 8 Dec 2026: judged in its desk's name (its account's gap checks)
+            with _use(k):
+                return _exit_due(t, snap) is not None
+        due = [(k, t["_id"]) for k, t in rows if t["product"] == sym and due_on(k, t)]
         if not due:
             continue
-        if sym in APP_STOP_PRODUCTS and await _safety(db, sym, maintain=False) == "fired":
-            continue                                # booked at the safety stop's fill: nothing left to close
-        for k, tid in due:
-            if await _watch_close(db, k, tid, sym, snap):
-                closed += 1
+        for acct in [a for a in _accounts() if any(DESKS[k].account == a for k, _i in due)]:
+            # 8 Dec 2026: each account's safety stop for its own trades (the original account's alone until then)
+            with _use(_lead(acct)):
+                if sym in APP_STOP_PRODUCTS and await _safety(db, sym, maintain=False) == "fired":
+                    continue                        # booked at the safety stop's fill: nothing left to close
+            for k, tid in due:
+                if DESKS[k].account == acct and await _watch_close(db, k, tid, sym, snap):
+                    closed += 1
     if closed:
         _WATCH_ROWS["at"] = 0.0                     # read the trades again next time
         _WATCH["closed"] += closed
@@ -2820,9 +2977,10 @@ def _level(t: dict) -> float | None:
 
 
 async def _hybrid_rows(db, sym: str, statuses=("open",)) -> list:
-    """Every desk's live trades on the product with their own legs, as (desk, trade)."""
+    """Every desk's live trades on the product with their own legs, as (desk, trade) - the desks on the current desk's
+    account (8 Dec 2026)."""
     rows = []
-    for d in DESKS.values():
+    for d in _peers():
         if sym in d.products:
             async for t in getattr(db, d.trades_coll).find({"mode": "live", "product": sym,
                                                             "status": {"$in": list(statuses)}}):
@@ -2837,8 +2995,9 @@ async def _resting_stops(db, sym: str) -> int:
 
 
 def _owner(sym: str) -> str:
-    """The desk whose state keeps the product's safety stop: the first desk trading it."""
-    return next(d.key for d in DESKS.values() if sym in d.products)
+    """The desk whose state keeps the product's safety stop: the first desk trading it (on the current desk's account,
+    8 Dec 2026)."""
+    return next(d.key for d in _peers() if sym in d.products)
 
 
 async def _hybrid_product(db, sym: str) -> Product | None:
@@ -2877,7 +3036,7 @@ async def _stop_on(db, desk: str, t: dict, product: Product, q: dict) -> bool:
                                  _cid(t["_id"], f"r{k}"))
         except DeltaError as exc:
             if _cap_refusal(exc):
-                _FULL[product.symbol] = _now()
+                _FULL[_ak(product.symbol)] = _now()
             logger.warning("[premium live %s] %s: its stop could not be put on Delta (%s); still watched", desk,
                            t.get("acct"), exc)
             return False
@@ -3035,7 +3194,7 @@ async def _safety(db, sym: str, maintain: bool = True) -> str:
                                         client_order_id=_cid(f"safety|{sym}", f"z{k}"))
             except DeltaError as exc:
                 if _cap_refusal(exc):
-                    _FULL[sym] = _now()
+                    _FULL[_ak(sym)] = _now()
                 await _set_state(db, safety={**safety, sym: {}}, safety_n={**(st.get("safety_n") or {}), sym: k})
                 logger.warning("[premium live] %s: the safety stop could not be placed (%s)", sym, exc)
                 return "error"
@@ -3047,9 +3206,10 @@ async def _safety(db, sym: str, maintain: bool = True) -> str:
 
 async def _expected_net(db) -> dict[str, int]:
     """Contracts the desks' live trades hold, signed, by product symbol, across every desk: what the account's netted
-    positions should be. Entries still in flight are not counted."""
+    positions should be. Entries still in flight are not counted. 8 Dec 2026: the desks on the current desk's account.
+    """
     out: dict[str, int] = {}
-    for d in DESKS.values():
+    for d in _peers():
         async for t in getattr(db, d.trades_coll).find({"mode": "live", "status": {"$in": ["open", "closing"]}},
                                                        {"product": 1, "side": 1, "contracts": 1}):
             out[t["product"]] = out.get(t["product"], 0) + int(t["side"]) * int(t.get("contracts") or 0)
@@ -3058,9 +3218,9 @@ async def _expected_net(db) -> dict[str, int]:
 
 async def _legacy_products(db) -> set[str]:
     """Products where a trade from before 15 Nov is open (its one bracket covers the whole position): no new entry
-    there until it closes."""
+    there until it closes. (On the current desk's account, 8 Dec 2026.)"""
     out = set()
-    for d in DESKS.values():
+    for d in _peers():
         async for t in getattr(db, d.trades_coll).find({"mode": "live", "status": {"$in": ["entering", "open", "closing"]}},
                                                        {"product": 1, "protect": 1}):
             if t.get("protect") != "own":
@@ -3075,7 +3235,7 @@ async def _in_flight_elsewhere(db) -> set[str]:
     desks that share no product (the bitcoin and gold desks)."""
     mine = set(_d().products)
     out: set[str] = set()
-    for d in DESKS.values():
+    for d in _peers():                              # 8 Dec 2026: the desks on this desk's account
         if d.key == _d().key or not mine & set(d.products):
             continue
         async for t in getattr(db, d.trades_coll).find({"mode": "live", "status": {"$in": ["entering", "closing"]}},
@@ -3127,9 +3287,29 @@ BOOKS_SHOW_AFTER_S = 30.0   # a difference is a caution once it has lasted this 
 BOOKS_FLIGHT_S = 120.0      # a trade entering or closing for less than this makes its product "settling", not a caution
 _BOOKS: dict = {"at": 0.0, "out": None, "seen": {}}
 _BOOKS_LOCK = asyncio.Lock()
+# 8 Dec 2026: one report per Delta account - the original account's is the two above, exactly as before
+_BOOKS_ACC: dict[str, dict] = {"": _BOOKS}
+_BOOKS_LOCKS: dict[str, asyncio.Lock] = {"": _BOOKS_LOCK}
 
 
-async def books_report(db=None) -> dict:
+def _books_c() -> dict:
+    """The current desk's account's books report cache."""
+    a = _acc()
+    c = _BOOKS_ACC.get(a)
+    if c is None:
+        c = _BOOKS_ACC[a] = {"at": 0.0, "out": None, "seen": {}}
+    return c
+
+
+def _books_lock() -> asyncio.Lock:
+    a = _acc()
+    lk = _BOOKS_LOCKS.get(a)
+    if lk is None:
+        lk = _BOOKS_LOCKS[a] = asyncio.Lock()
+    return lk
+
+
+async def books_report(db=None, desk: str | None = None) -> dict:
     """The owner, 1 Dec 2026: "if anything is not matching with this module's trades, show it there at the top, like a
     caution". For every product a desk trades: what the account holds on Delta against the sum of every desk's open
     live trades (what _check_books compares), whatever the desks' modes. Read only - it never sends an order.
@@ -3153,18 +3333,28 @@ async def books_report(db=None) -> dict:
     per product as read here, {"size", "entry"} (its average entry; a product Delta holds none of is absent), and
     None when Delta did not answer. With it the page splits Open now the way Delta books it: what Delta shows as
     unrealized, what Delta already realized from these same trades when opposite ones netted (contract value x
-    (size x entry - the open trades' signed contracts x fill), whatever the price) and the trades' entry fees."""
-    async with _BOOKS_LOCK:
+    (size x entry - the open trades' signed contracts x fill), whatever the price) and the trades' entry fees.
+
+    8 Dec 2026: the report of ONE Delta account - `desk`'s, else the current desk's (the original account's when none is
+    named): its positions against the trades of the desks on it, its own cache and its own fixes."""
+    if desk is not None:
+        if desk not in DESKS:
+            return {"at": _now(), "ok": None, "rows": [], "why": f"unknown desk {desk!r}"}
+        if DESKS[desk].account != _acc():
+            with _use(desk):
+                return await books_report(db)
+    bk = _books_c()
+    async with _books_lock():
         now = _now()
-        if _BOOKS["out"] is not None and now - _BOOKS["at"] < BOOKS_TTL_S:
-            return _BOOKS["out"]
+        if bk["out"] is not None and now - bk["at"] < BOOKS_TTL_S:
+            return bk["out"]
         db = db if db is not None else _db()
-        if db is None or not DR.configured():
+        if db is None or not _keys_ok():
             return {"at": now, "ok": None, "rows": [], "why": "not configured"}
         per: dict[str, dict] = {}
         settling: set[str] = set()
         held_rows: dict[str, list] = {}                  # product -> [(desk, trade)]: its open trades, for `book`
-        for d in DESKS.values():
+        for d in _peers():
             async for t in getattr(db, d.trades_coll).find(
                     {"mode": "live", "status": {"$in": list(OPEN_STATUSES)}},
                     {"product": 1, "side": 1, "contracts": 1, "status": 1, "updated_at": 1, "created_at": 1,
@@ -3185,9 +3375,9 @@ async def books_report(db=None) -> dict:
         try:
             pos = await D.positions()
         except DeltaError as exc:
-            out = {**(_BOOKS["out"] or {"rows": []}), "at": now, "ok": None, "why": f"Delta did not answer: {exc}"[:240],
+            out = {**(bk["out"] or {"rows": []}), "at": now, "ok": None, "why": f"Delta did not answer: {exc}"[:240],
                    "account": None}                # never an old read beside a failed one
-            _BOOKS.update(at=now, out=out)
+            bk.update(at=now, out=out)
             return out
         have: dict[str, int] = {}
         account: dict[str, dict] = {}                  # Delta's own net position per product, for the page (5 Dec)
@@ -3195,9 +3385,9 @@ async def books_report(db=None) -> dict:
             if v.get("symbol"):
                 have[v["symbol"]] = have.get(v["symbol"], 0) + int(v.get("size") or 0)
                 account[v["symbol"]] = {"size": have[v["symbol"]], "entry": float(v.get("entry") or 0.0) or None}
-        seen: dict = _BOOKS["seen"]
+        seen: dict = bk["seen"]
         rows = []
-        for sym in sorted({s for d in DESKS.values() for s in d.products} | set(per)):
+        for sym in sorted({s for d in _peers() for s in d.products} | set(per)):
             h = have.get(sym, 0)
             w = sum(x["net"] for x in per.get(sym, {}).values())
             if h == w:
@@ -3227,7 +3417,7 @@ async def books_report(db=None) -> dict:
             rows.append(row)
         out = {"at": now, "ok": not any(r["show"] for r in rows), "rows": rows, "why": None, "actions": True,
                "match": True, "fixes": await _fixes(db), "account": account}
-        _BOOKS.update(at=now, out=out)
+        bk.update(at=now, out=out)
         return out
 
 
@@ -3333,7 +3523,7 @@ async def _outside_orders(db, sym: str, since: float, fresh: bool = False, pages
     order placed by hand on Delta's site, or Delta's own), newest first, from at most `pages` pages of the history. The
     page's read is reused OUTSIDE_TTL_S (when it reached as far back, over as many pages); `fresh` (a booking) reads
     again. Raises DeltaError."""
-    c = _OUTSIDE.get(sym)
+    c = _OUTSIDE.get(_ak(sym))                      # 8 Dec 2026: the account's own order history
     if not fresh and c is not None and _now() - c["at"] < OUTSIDE_TTL_S and c["since"] <= since \
             and int(c.get("pages") or 0) >= pages:
         return c["orders"]
@@ -3342,7 +3532,7 @@ async def _outside_orders(db, sym: str, since: float, fresh: bool = False, pages
     orders = [o for o in rows if not str(o.get("client_order_id") or "").startswith("p5")
               and int(o.get("filled") or 0) > 0 and float(o.get("avg_price") or 0) > 0]
     orders.sort(key=lambda o: -(o.get("at") or 0))
-    _OUTSIDE[sym] = {"at": _now(), "since": since, "orders": orders, "pages": pages}
+    _OUTSIDE[_ak(sym)] = {"at": _now(), "since": since, "orders": orders, "pages": pages}
     return orders
 
 
@@ -3458,9 +3648,10 @@ def _batch_exit(o: dict | None, px_now: float, t: dict, product: Product, net_si
 
 async def _in_flight(db, sym: str) -> str | None:
     """A live trade on the product being entered or closed on Delta right now (for under BOOKS_FLIGHT_S, as the page's
-    "settling"): the account may not show it yet, so nothing is decided against the account until it settles."""
+    "settling"): the account may not show it yet, so nothing is decided against the account until it settles. On the
+    current desk's account (8 Dec 2026)."""
     now = _now()
-    for d in DESKS.values():
+    for d in _peers():
         async for t in getattr(db, d.trades_coll).find({"mode": "live", "product": sym,
                                                         "status": {"$in": ["entering", "closing"]}},
                                                        {"acct": 1, "status": 1, "updated_at": 1, "created_at": 1}):
@@ -3475,6 +3666,8 @@ async def _log_fix(db, doc: dict) -> None:
     if coll is None:
         return
     at = _now()
+    if _acc():                                      # 8 Dec 2026: a sub-account's fixes name it (the original's as before;
+        doc = {**doc, "subaccount": _acc()}         # "account" is the position the account held)
     try:                                            # one paper trade can be booked on two desks in the same instant
         await coll.insert_one({"_id": f"{doc.get('kind')}|{doc.get('desk') or ''}|{doc.get('id') or doc.get('product')}|"
                                       f"{at:.6f}|{os.urandom(3).hex()}", "at": at, **doc})
@@ -3483,12 +3676,14 @@ async def _log_fix(db, doc: dict) -> None:
 
 
 async def _fixes(db) -> list[dict]:
-    """The latest things the owner matched from the page (FIXES_SHOW_S back, at most FIXES_SHOW_N), newest first."""
+    """The latest things the owner matched from the page (FIXES_SHOW_S back, at most FIXES_SHOW_N), newest first: the
+    current desk's account's (8 Dec 2026; the original account's fixes carry no "subaccount")."""
     coll = getattr(db, FIXES_COLL, None)
     if coll is None:
         return []
     try:
-        rows = [r async for r in coll.find({"at": {"$gte": _now() - FIXES_SHOW_S}}).sort("at", -1).limit(FIXES_SHOW_N)]
+        rows = [r async for r in coll.find({"at": {"$gte": _now() - FIXES_SHOW_S}, "subaccount": _acc() or None}).sort(
+            "at", -1).limit(FIXES_SHOW_N)]
     except Exception:                                  # noqa: BLE001 - an extra for the page
         logger.warning("premium live: the page's fixes could not be read", exc_info=True)
         return []
@@ -3740,7 +3935,7 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
             return f"error: entry answer lost ({exc})"
         if _cap_refusal(exc):
             # Delta's 100 open orders on the product (25 Nov): skipped and recorded, not a venue error; the desk stays on
-            _FULL[product.symbol] = _now()
+            _FULL[_ak(product.symbol)] = _now()
             await _set_trade(db, tid, status="skipped", reason=f"{VENUE_FULL} on {product.symbol}", adoptable=False)
             logger.warning("[premium live %s] %s: %s on %s, skipped", _d().key, pick.acct, VENUE_FULL, product.symbol)
             return f"skipped: {VENUE_FULL}"
@@ -3762,7 +3957,7 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
             t = await _tc(db).find_one({"_id": tid})
             done = await _close_own(db, st, t, product, f"closed at once: {VENUE_FULL} on {product.symbol}, no room "
                                                         "for its stop", {})
-            _FULL[product.symbol] = _now()
+            _FULL[_ak(product.symbol)] = _now()
             logger.warning("[premium live %s] %s: %s, no room for its stop; closed at once", _d().key, pick.acct,
                            VENUE_FULL)
             return f"skipped: {VENUE_FULL}, no room for its stop; " + ("closed at once" if done else
@@ -3981,13 +4176,17 @@ async def cycle(desk: str | None = None) -> dict:
             await sync_shared_lots(db)
         except Exception:  # noqa: BLE001 - the desks run at the lots they hold; the next pass tries again
             logger.warning("[premium live] the shared lot sizes could not be synced", exc_info=True)
-    hybrid = sorted(p for p in APP_STOP_PRODUCTS if db is not None and any(p in d.products for d in DESKS.values()))
-    for sym in hybrid:
-        # 28 Nov: a safety stop that filled is booked before any desk acts on the product (its position is gone)
-        try:
-            await _safety(db, sym, maintain=False)
-        except Exception:  # noqa: BLE001 - the desks still run; their books check sees any mismatch
-            logger.warning("[premium live] %s: the safety stop could not be checked", sym, exc_info=True)
+    # 8 Dec 2026: each Delta account's hybrid products, in its own lead desk's name (the original account's as before)
+    hybrid = {a: sorted(p for p in APP_STOP_PRODUCTS if db is not None
+                        and any(p in d.products for d in DESKS.values() if d.account == a)) for a in _accounts()}
+    for acct, syms in hybrid.items():
+        with _use(_lead(acct)):
+            for sym in syms:
+                # 28 Nov: a safety stop that filled is booked before any desk acts on the product (its position is gone)
+                try:
+                    await _safety(db, sym, maintain=False)
+                except Exception:  # noqa: BLE001 - the desks still run; their books check sees any mismatch
+                    logger.warning("[premium live] %s: the safety stop could not be checked", sym, exc_info=True)
     for key in DESKS:
         try:
             with _use(key):
@@ -3995,13 +4194,16 @@ async def cycle(desk: str | None = None) -> dict:
         except Exception as exc:  # noqa: BLE001 - one desk's failure must not stop the other
             logger.warning("[premium live %s] cycle failed", key, exc_info=True)
             out[key] = {"error": f"cycle failed: {exc}"}
-    for sym in hybrid:
-        # 28 Nov: the resting stops onto the trades nearest to being stopped, then the safety stop where they now say
-        try:
-            await _rotate(db, sym)
-            await _safety(db, sym)
-        except Exception:  # noqa: BLE001 - the watcher still watches every stop; next cycle tries again
-            logger.warning("[premium live] %s: the rotation or the safety stop failed", sym, exc_info=True)
+    for acct, syms in hybrid.items():
+        with _use(_lead(acct)):
+            for sym in syms:
+                # 28 Nov: the resting stops onto the trades nearest to being stopped, then the safety stop where they
+                # now say
+                try:
+                    await _rotate(db, sym)
+                    await _safety(db, sym)
+                except Exception:  # noqa: BLE001 - the watcher still watches every stop; next cycle tries again
+                    logger.warning("[premium live] %s: the rotation or the safety stop failed", sym, exc_info=True)
     await _publish_priority()
     return out
 
@@ -4063,9 +4265,10 @@ async def _check_pin(db, st: dict, pin: str | None) -> str | None:
 
 
 async def _holders(db, sym: str) -> list[str]:
-    """The desks' open live trades on one product, as the page names them ("NJ-47 short 1")."""
+    """The desks' open live trades on one product, as the page names them ("NJ-47 short 1"); on the current desk's
+    account (8 Dec 2026)."""
     out = []
-    for d in DESKS.values():
+    for d in _peers():
         async for t in getattr(db, d.trades_coll).find({"mode": "live", "status": {"$in": ["open", "closing"]},
                                                         "product": sym}, {"acct": 1, "side": 1, "contracts": 1}):
             out.append(f"{t.get('acct')} {'long' if int(t['side']) > 0 else 'short'} {int(t.get('contracts') or 0)}")
@@ -4106,10 +4309,21 @@ async def _set_mode_one(mode: str, pin: str | None = None, confirm: str | None =
         return {"ok": False, "why": why}
     if (confirm or "").strip().upper() != CONFIRM:
         return {"ok": False, "why": f"type {CONFIRM} to confirm real orders"}
-    if not DR.configured():
+    if not _keys_ok():
+        if _acc():
+            return {"ok": False, "why": f"the API keys of {ACCOUNTS[_acc()]['title']} are not set on the server (its "
+                                        f"key file, {ACCOUNTS[_acc()]['secrets']})"}
         return {"ok": False, "why": "Delta API keys are not set on the server (the deploy script sets them)"}
+    note = None
+    if _acc():                                      # 8 Dec 2026: a sub-account desk trades its own account or none
+        why, note = await _sub_guard()
+        if why:
+            return {"ok": False, "why": why}
     if STAYS_ON:
-        return await _arm_stays_on(db, st)
+        r = await _arm_stays_on(db, st)
+        if note:
+            r.setdefault("warnings", []).append(note)
+        return r
     try:
         products = await _products(db, st)
         w = await D.wallet()
@@ -4137,6 +4351,29 @@ async def _set_mode_one(mode: str, pin: str | None = None, confirm: str | None =
     await _set_state(db, mode="live", since=_now(), armed_at=_now(), errors_in_row=0, switched_off=None,
                      mismatch_checks=0, mismatch=None, products=cached, wallet=w, wallet_at=_now())
     return {"ok": True, "mode": "live", "wallet": w, "leverage": lev}
+
+
+async def _sub_guard() -> tuple[str | None, str | None]:
+    """Going live on a sub-account desk (8 Dec 2026): (why it is refused, None) when its key is not its own - the
+    original account's key itself, or a key that reads the same Delta account (user id) as the original account's, so
+    its trades would mix with the six desks' own on one netted position; else (None, a warning or None). A user id that
+    Delta does not give is a warning only (STAYS_ON: the owner decides)."""
+    a = _acc()
+    mine, main = DR.secrets(ACCOUNTS[a]["secrets"]), DR.secrets()
+    if mine.get("DELTA_API_KEY") and mine.get("DELTA_API_KEY") == main.get("DELTA_API_KEY"):
+        return (f"the key file of {ACCOUNTS[a]['title']} holds the key of the account the other desks trade: put the "
+                "sub-account's own key there"), None
+    try:
+        uid = await _client(a).user_ids()
+        base = await _client("").user_ids()
+    except DeltaError as exc:
+        return None, f"which Delta account the key reads could not be checked ({exc}); switched on as you asked"
+    if uid and base and set(uid) & set(base):
+        return (f"the key in the key file of {ACCOUNTS[a]['title']} reads Delta account {', '.join(uid)}, the account "
+                "the other desks trade: put the sub-account's own key there"), None
+    if not uid:
+        return None, "Delta named no account for the key; switched on as you asked"
+    return None, None
 
 
 async def _arm_stays_on(db, st: dict) -> dict:
@@ -4390,10 +4627,10 @@ async def _book_closed_one(tid, confirm: str | None = None, pin: str | None = No
             await _record_close(db, t, ex, OUTSIDE_CLOSE, product)
             await _set_trade(db, tid, booked_here={"at": _now(), "account": have, "trades": want,
                                                    "order": ex.get("order")})
-            _GAP_SEEN.pop(tid, None)
+            _GAP_SEEN.pop(_ak(tid), None)
             _WATCH_ROWS["at"] = 0.0                 # the watcher reads the open trades again
             t = await _tc(db).find_one({"_id": tid}) or t
-    _BOOKS["at"] = 0.0                              # the page's caution reads the account again
+    _books_c()["at"] = 0.0                          # the page's caution reads the account again
     await _log_fix(db, {"kind": "booked", "desk": _d().key, "title": _d().title, "id": tid, "acct": t.get("acct"),
                         "mkt": t.get("mkt"), "product": sym, "side": side, "contracts": n, "fill": t.get("fill"),
                         "opened_at": t.get("opened_at"), "exit_price": t.get("exit_price"), "fees": t.get("fees"),
@@ -4417,7 +4654,18 @@ async def book_closed(tid, confirm: str | None = None, pin: str | None = None, d
         return await _book_closed_one(tid, confirm, pin)
 
 
-async def book_all_closed(product, confirm: str | None = None, pin: str | None = None) -> dict:
+async def book_all_closed(product, confirm: str | None = None, pin: str | None = None, desk: str | None = None) -> dict:
+    """See _book_all_closed; `desk` names its Delta account (8 Dec 2026; the original account's desks when none is)."""
+    if desk is not None:
+        if desk not in DESKS:
+            return _refuse(f"unknown desk {desk!r}")
+        with _use(_lead(DESKS[desk].account)):
+            return await _book_all_closed(product, confirm, pin)
+    with _use(_lead("")):
+        return await _book_all_closed(product, confirm, pin)
+
+
+async def _book_all_closed(product, confirm: str | None = None, pin: str | None = None) -> dict:
     """Delta holds NOTHING on a product while trades here are open on it: every one of them, on every desk, was closed
     on Delta outside this app, so all are booked closed with no order - each one's own stop and target on Delta
     cancelled first, its exit the outside order that closed its side (else the market price then). Booking one at a time
@@ -4428,7 +4676,7 @@ async def book_all_closed(product, confirm: str | None = None, pin: str | None =
     if db is None:
         return _refuse("the paper desk's database is not configured on this server")
     sym = str(product or "").strip().upper()
-    if not any(sym in d.products for d in DESKS.values()):
+    if not any(sym in d.products for d in _peers()):
         return _refuse(f"{product!r} is not a product these desks trade")
     if str(confirm or "").strip().upper() != CONFIRM:
         return _refuse(f"booking real trades closed cancels their own stops and targets on Delta: it needs the words "
@@ -4452,7 +4700,7 @@ async def book_all_closed(product, confirm: str | None = None, pin: str | None =
                 return _refuse(f"the account holds {have:+d} {sym} and the desks' open trades come to {want:+d}: booking "
                                "them all is only for a product Delta holds nothing of while the trades say otherwise; "
                                "book the trades one at a time", account=have, trades=want)
-            first = min([_opened(t) for d in DESKS.values() async for t in getattr(db, d.trades_coll).find(
+            first = min([_opened(t) for d in _peers() async for t in getattr(db, d.trades_coll).find(
                 {"mode": "live", "product": sym, "status": "open"}, {"opened_at": 1, "created_at": 1})] or [_now()])
     net_side = _sgn(want)                            # the side whose contracts the outside order closed
     try:
@@ -4470,7 +4718,7 @@ async def book_all_closed(product, confirm: str | None = None, pin: str | None =
                            "was booked")
     booked: list[dict] = []
     stopped: str | None = None
-    for k in DESKS:
+    for k in [d.key for d in _peers()]:             # 8 Dec 2026: the desks on this account
         if stopped:
             break
         with _use(k):
@@ -4503,7 +4751,7 @@ async def book_all_closed(product, confirm: str | None = None, pin: str | None =
                         await _record_close(db, t, ex, OUTSIDE_CLOSE, prod)
                         await _set_trade(db, t["_id"], booked_here={"at": _now(), "account": 0, "trades": want,
                                                                     "all": True, "order": ex.get("order")})
-                        _GAP_SEEN.pop(t["_id"], None)
+                        _GAP_SEEN.pop(_ak(t["_id"]), None)
                         t = await _tc(db).find_one({"_id": t["_id"]}) or t
                         b = {"kind": "booked", "desk": k, "title": _d().title, "id": t["_id"], "acct": t.get("acct"),
                              "mkt": t.get("mkt"), "product": sym, "side": int(t["side"]),
@@ -4514,7 +4762,7 @@ async def book_all_closed(product, confirm: str | None = None, pin: str | None =
                         booked.append(b)
                         await _log_fix(db, b)
                     _WATCH_ROWS["at"] = 0.0
-    _BOOKS["at"] = 0.0
+    _books_c()["at"] = 0.0
     logger.warning("[premium live] %s: Delta held none; %d trades booked closed with no order%s", sym, len(booked),
                    f"; stopped: {stopped}" if stopped else "")
     return {"ok": bool(booked) or not stopped, "product": sym, "booked": booked, "n": len(booked),
@@ -4522,7 +4770,19 @@ async def book_all_closed(product, confirm: str | None = None, pin: str | None =
             **({"why": f"stopped: {stopped}"} if stopped else {})}
 
 
-async def close_unmanaged(product, size, confirm: str | None = None, pin: str | None = None) -> dict:
+async def close_unmanaged(product, size, confirm: str | None = None, pin: str | None = None,
+                          desk: str | None = None) -> dict:
+    """See _close_unmanaged; `desk` names its Delta account (8 Dec 2026; the original account's desks when none is)."""
+    if desk is not None:
+        if desk not in DESKS:
+            return _refuse(f"unknown desk {desk!r}")
+        with _use(_lead(DESKS[desk].account)):
+            return await _close_unmanaged(product, size, confirm, pin)
+    with _use(_lead("")):
+        return await _close_unmanaged(product, size, confirm, pin)
+
+
+async def _close_unmanaged(product, size, confirm: str | None = None, pin: str | None = None) -> dict:
     """Close on Delta `size` contracts of a product that no trade of these desks owns: ONE reduce-only market order (so
     it can only take the position toward flat, never open or flip one), never more than the account holds beyond every
     desk's open trades at that moment, read again first under the product's lock. No trade, switch or P&L here changes:
@@ -4531,7 +4791,7 @@ async def close_unmanaged(product, size, confirm: str | None = None, pin: str | 
     if db is None:
         return _refuse("the paper desk's database is not configured on this server")
     sym = str(product or "").strip().upper()
-    if not any(sym in d.products for d in DESKS.values()):
+    if not any(sym in d.products for d in _peers()):
         return _refuse(f"{product!r} is not a product these desks trade")
     try:
         n = int(size)
@@ -4576,7 +4836,7 @@ async def close_unmanaged(product, size, confirm: str | None = None, pin: str | 
                     except DeltaError:
                         o = None
                 if not o or not o.get("filled"):
-                    _BOOKS["at"] = 0.0
+                    _books_c()["at"] = 0.0
                     await _log_fix(db, {"kind": "close_failed", "product": sym, "side": side, "size": n, "cid": cid,
                                         "error": str(exc)[:240], "account": have, "trades": want})
                     return _refuse(f"Delta {'did not answer' if exc.ambiguous else 'refused the order'} ({str(exc)[:200]}): "
@@ -4585,14 +4845,26 @@ async def close_unmanaged(product, size, confirm: str | None = None, pin: str | 
     fix = {"kind": "closed_on_delta", "product": sym, "side": side, "size": n, "filled": filled,
            "avg_price": o.get("avg_price"), "fee": o.get("commission"), "order_id": o.get("id"), "cid": cid,
            "account": have, "trades": want}
-    _BOOKS["at"] = 0.0                              # the page's caution reads the account again
+    _books_c()["at"] = 0.0                          # the page's caution reads the account again
     await _log_fix(db, fix)
     logger.warning("[premium live] %s: %s %d on Delta, reduce-only, %d filled at %s (no trade owned them: account %+d, "
                    "trades %+d)", sym, side, n, filled, o.get("avg_price"), have, want)
     return {"ok": True, **fix, "account_after": have + (filled if side == "buy" else -filled)}
 
 
-async def match_account(product, side, size, confirm: str | None = None, pin: str | None = None) -> dict:
+async def match_account(product, side, size, confirm: str | None = None, pin: str | None = None,
+                        desk: str | None = None) -> dict:
+    """See _match_account; `desk` names its Delta account (8 Dec 2026; the original account's desks when none is)."""
+    if desk is not None:
+        if desk not in DESKS:
+            return _refuse(f"unknown desk {desk!r}")
+        with _use(_lead(DESKS[desk].account)):
+            return await _match_account(product, side, size, confirm, pin)
+    with _use(_lead("")):
+        return await _match_account(product, side, size, confirm, pin)
+
+
+async def _match_account(product, side, size, confirm: str | None = None, pin: str | None = None) -> dict:
     """The owner, 4 Dec 2026: "trades in the application and delta exchange are not matching, fix this". ONE market
     order on Delta for the difference between every desk's open trades and the account on a product (_match_order), so
     the account then holds exactly what the trades hold - the fix the caution has named since 1 Dec. Reduce-only when it
@@ -4605,7 +4877,7 @@ async def match_account(product, side, size, confirm: str | None = None, pin: st
     if db is None:
         return _refuse("the paper desk's database is not configured on this server")
     sym = str(product or "").strip().upper()
-    if not any(sym in d.products for d in DESKS.values()):
+    if not any(sym in d.products for d in _peers()):
         return _refuse(f"{product!r} is not a product these desks trade")
     sd = str(side or "").strip().lower()
     if sd not in ("buy", "sell"):
@@ -4652,7 +4924,7 @@ async def match_account(product, side, size, confirm: str | None = None, pin: st
                     except DeltaError:
                         o = None
                 if not o or not o.get("filled"):
-                    _BOOKS["at"] = 0.0
+                    _books_c()["at"] = 0.0
                     await _log_fix(db, {"kind": "match_failed", "product": sym, "side": sd, "size": n, "cid": cid,
                                         "reduce_only": m["reduce_only"], "error": str(exc)[:240], "account": have,
                                         "trades": want})
@@ -4662,7 +4934,7 @@ async def match_account(product, side, size, confirm: str | None = None, pin: st
     fix = {"kind": "matched_on_delta", "product": sym, "side": sd, "size": n, "filled": filled,
            "avg_price": o.get("avg_price"), "fee": o.get("commission"), "order_id": o.get("id"), "cid": cid,
            "reduce_only": m["reduce_only"], "account": have, "trades": want}
-    _BOOKS["at"] = 0.0                              # the page's caution reads the account again
+    _books_c()["at"] = 0.0                          # the page's caution reads the account again
     await _log_fix(db, fix)
     logger.warning("[premium live] %s: matched the account to the trades: %s %d on Delta%s, %d filled at %s (account "
                    "%+d, trades %+d)", sym, sd, n, ", reduce-only" if m["reduce_only"] else "", filled,
@@ -4778,10 +5050,13 @@ LOTS_SYNC_ID = "live_lots_shared"        # premium_meta: the shared lot sizes' l
 _LOTS_SYNCED: dict = {"done": False}     # memory only: this process has synced, or found its set already synced
 
 
-def _shared_lot_keys() -> dict[str, list[str]]:
-    """Every strategy ("acct|mkt") two or more desks list, with those desks in DESKS order."""
+def _shared_lot_keys(acct: str = "") -> dict[str, list[str]]:
+    """Every strategy ("acct|mkt") two or more desks on one Delta account list (the original account's unless named, 8
+    Dec 2026), with those desks in DESKS order."""
     by: dict[str, list[str]] = {}
     for k, d in DESKS.items():
+        if d.account != acct:
+            continue
         for p in d.picks:
             ks = by.setdefault(_pkey(p), [])
             if k not in ks:
@@ -4810,12 +5085,24 @@ async def _write_lot(db, p: Pick, n: int, via: str) -> dict | None:
 async def sync_shared_lots(db) -> dict:
     """Every strategy two or more desks list takes the highest lot size any of them holds - once for each set of shared
     strategies (recorded in premium_meta LOTS_SYNC_ID), so a later change made on any desk, which set_pick writes on
-    all of them, is never undone. Read and written in the desks' own states; never a switch, never an order."""
-    shared = _shared_lot_keys()
+    all of them, is never undone. Read and written in the desks' own states; never a switch, never an order.
+
+    8 Dec 2026: a Delta account at a time - the original account's exactly as before (its record LOTS_SYNC_ID), each
+    sub-account's with its own record, only when two or more of its desks list one strategy."""
+    main = await _sync_shared_lots_of(db, "")
+    more = [c for acct in _accounts() if acct for c in (await _sync_shared_lots_of(db, acct))["changed"]]
+    _LOTS_SYNCED["done"] = True
+    return {**main, "changed": main["changed"] + more}
+
+
+async def _sync_shared_lots_of(db, acct: str) -> dict:
+    shared = _shared_lot_keys(acct)
+    if acct and not shared:
+        return {"ok": True, "changed": [], "sig": None}
     sig = hashlib.sha1(json.dumps(sorted(shared.items())).encode()).hexdigest()[:16]
-    meta = await db.premium_meta.find_one({"_id": LOTS_SYNC_ID}) or {}
+    mid = LOTS_SYNC_ID if not acct else f"{LOTS_SYNC_ID}|{acct}"
+    meta = await db.premium_meta.find_one({"_id": mid}) or {}
     if meta.get("sig") == sig:
-        _LOTS_SYNCED["done"] = True
         return {"ok": True, "changed": [], "sig": sig}
     changed = []
     for key, ks in sorted(shared.items()):
@@ -4831,9 +5118,8 @@ async def sync_shared_lots(db) -> dict:
                     ch = await _write_lot(db, DESKS[k].pick[ak], hi, "sync")
                 if ch:
                     changed.append({"key": key, "desk": k, **ch})
-    await db.premium_meta.update_one({"_id": LOTS_SYNC_ID}, {"$set": {
+    await db.premium_meta.update_one({"_id": mid}, {"$set": {
         "sig": sig, "at": _now(), "shared": len(shared), "changed": changed[:500]}}, upsert=True)
-    _LOTS_SYNCED["done"] = True
     if changed:
         logger.info("[premium live] the shared lot sizes: %d changes over %d strategies listed by two or more desks",
                     len(changed), len(shared))
@@ -4849,7 +5135,8 @@ async def sync_shared_lots(db) -> dict:
 # PREMIUM_LIVE_ONE_TRADE_A_SIGNAL, default on) - off, every desk copies its own, as before.
 BOOK_NAMES = {"gold": "the gold desk", "crypto": "the bitcoin desk", "premium_gold": "the Premium Gold book",
               "premium_btc": "the Premium 7 book", "premium_set01": "the bitcoin Set 01",
-              "premium_gold_set01": "the gold Set 01"}
+              "premium_gold_set01": "the gold Set 01", "premium_crypto_desk": "the Premium Crypto Desk",
+              "premium_gold_desk": "the Premium Gold Desk"}
 _HELD = ("entering", "open", "closing", "closed")
 
 
@@ -4863,7 +5150,7 @@ async def _shared_owner(db, pk: Pick, tid: str) -> tuple[str, str] | None:
     current desk copies it."""
     me = _d().key
     key = (pk.acct, pk.mkt)
-    others = [k for k, d in DESKS.items() if k != me and key in d.pick]
+    others = [d.key for d in _peers() if d.key != me and key in d.pick]     # 8 Dec 2026: on this desk's account
     if not others:
         return None
     seen: dict[str, dict | None] = {}
@@ -4891,7 +5178,8 @@ async def _held_elsewhere(db, ids: list) -> dict:
     out: dict = {}
     if not ids:
         return out
-    for k, d in DESKS.items():
+    for d in _peers():                              # 8 Dec 2026: the desks on this desk's account
+        k = d.key
         if k == me.key or not (keys & set(d.pick)):
             continue
         async for r in getattr(db, d.trades_coll).find({"_id": {"$in": list(ids)}, "mode": "live",
@@ -4914,7 +5202,8 @@ async def set_pick(key, contracts=None, on=None, pin: str | None = None, confirm
         return {"ok": False, "why": f"unknown desk {desk!r}"}
     k = str(key or "")
     ak = tuple(k.split("|", 1))
-    others = [d for d in DESKS if d != desk and ak in DESKS[d].pick]
+    # 8 Dec 2026: the desks on this desk's Delta account (a sub-account desk's lots are its own)
+    others = [d for d in DESKS if d != desk and ak in DESKS[d].pick and DESKS[d].account == DESKS[desk].account]
     db = _db()
     lifts: list[str] = []
     if contracts is not None and others and db is not None:
@@ -5568,7 +5857,8 @@ async def _status_one() -> dict:
         logger.exception("premium live %s: strategy-level figures not counted", _d().key)
         level = None
     return {
-        "configured_db": True, "keys": DR.configured(), "pin_set": _pin_ok(None) is not None, "pin_required": REQUIRE_PIN,
+        **({"subaccount": await _sub_view()} if _acc() else {}),    # 8 Dec 2026: the sub-account's own boxes
+        "configured_db": True, "keys": _keys_ok(), "pin_set": _pin_ok(None) is not None, "pin_required": REQUIRE_PIN,
         "mode": st.get("mode"), "since": st.get("since"), "armed_at": st.get("armed_at"),
         "switched_off": st.get("switched_off"), "last_error": st.get("last_error"), "last_error_at": st.get("last_error_at"),
         "errors_in_row": st.get("errors_in_row"), "last_cycle_at": st.get("last_cycle_at"), "wallet": st.get("wallet"),
@@ -5602,6 +5892,48 @@ async def _status_one() -> dict:
     }
 
 
+SUB_VIEW_TTL_S = 60.0           # a sub-account's own boxes (its user id and wallet) are read at most this often ...
+_SUB_VIEW: dict[str, dict] = {}
+_SUB_TASKS: dict[str, asyncio.Task] = {}
+
+
+async def _read_sub(acct: str) -> None:
+    c = _client(acct)
+    try:
+        # the user id's last four digits only: this read is served to the page, and the page needs no login
+        got = {"uid": [f"…{u[-4:]}" for u in await c.user_ids()], "wallet": await c.wallet(), "positions": [
+            {"symbol": v.get("symbol"), "size": v.get("size"), "entry": v.get("entry")}
+            for v in (await c.positions()).values()], "error": None}
+    except Exception as exc:  # noqa: BLE001 - a read for the page only
+        got = {"error": str(exc)[:240]}
+    _SUB_VIEW[acct] = {**(_SUB_VIEW.get(acct) or {}), **got, "at": _now()}
+
+
+async def _sub_view() -> dict:
+    """The current desk's sub-account for its page (8 Dec 2026, read only): its name, whether its keys are set (never
+    the keys), and, read at most every SUB_VIEW_TTL_S in the background and never waited on longer than QUOTE_WAIT_S,
+    the Delta account its key reads (user id), its wallet and what it holds. Never raises."""
+    a = _acc()
+    out = {"account": a, "title": ACCOUNTS[a]["title"], "keys": _keys_ok()}
+    if not out["keys"]:
+        return out
+    try:
+        hit = _SUB_VIEW.get(a)
+        if hit is None or _now() - float(hit.get("at") or 0) > SUB_VIEW_TTL_S:
+            task = _SUB_TASKS.get(a)
+            if task is None or task.done():
+                task = _SUB_TASKS[a] = asyncio.create_task(_read_sub(a))
+            try:
+                await asyncio.wait_for(asyncio.shield(task), QUOTE_WAIT_S)
+            except Exception:  # noqa: BLE001 - slow or failed: the page goes on without it
+                pass
+        out.update({k: v for k, v in (_SUB_VIEW.get(a) or {}).items() if k in ("uid", "wallet", "positions", "error",
+                                                                                "at")})
+    except Exception:  # noqa: BLE001
+        logger.exception("premium live %s: the sub-account view failed", _d().key)
+    return out
+
+
 HISTORY_TRADES_N = 400          # a second book's history list: its strategies' latest real trades on the other desk
 
 
@@ -5617,7 +5949,7 @@ async def _history(db) -> dict | None:
     `desks` lists them. None when no other desk lists any of its strategies and it names none."""
     me = _d()
     keys = {(p.acct, p.mkt) for p in me.picks}
-    srcs = [k for k, d in DESKS.items() if k != me.key and (k == me.history_from or keys & set(d.pick))]
+    srcs = [d.key for d in _peers() if d.key != me.key and (d.key == me.history_from or keys & set(d.pick))]
     if not keys or not srcs:
         return None
     accts, mkts = sorted({a for a, _m in keys}), sorted({m for _a, m in keys})
@@ -5723,7 +6055,8 @@ async def days(desk: str = "gold", key: str | None = None) -> dict:
         keys = set(_d().pick)
         if keys:
             accts, mkts = sorted({a for a, _m in keys}), sorted({m for _a, m in keys})
-            for k, d in DESKS.items():
+            for d in _peers():             # 8 Dec 2026: the desks on this desk's account
+                k = d.key
                 if k == desk or not (keys & set(d.pick)):
                     continue
                 rows += [t async for t in getattr(db, d.trades_coll).find(
@@ -5734,7 +6067,8 @@ async def days(desk: str = "gold", key: str | None = None) -> dict:
             acct, _, mkt = str(key).partition("|")
             mine: list = []
             books: list[str] = []
-            for k, d in DESKS.items():         # this desk and every other desk that lists the strategy (5 Dec)
+            for d in _peers():                 # this desk and every other desk that lists the strategy (5 Dec), on
+                k = d.key                      # this desk's account (8 Dec)
                 if k != desk and (acct, mkt) not in d.pick:
                     continue
                 part = [dict(t, book=k) async for t in getattr(db, d.trades_coll).find(
