@@ -80,7 +80,8 @@ type Rec = { trades: number; wins: number; pnl_usd: number; open: number };
 /** A pick's own paper trades now (18 Nov): its closed record since the paper desk started it, and its open trades. */
 type PaperOpen = { id: string; side: number; entry: number | null; stop: number | null; target: number | null; entry_t: number;
   r_now: number | null };
-type PaperRec = { trades: number; wins: number; sum_r: number; open: PaperOpen[]; last_t: number | null };
+type PaperRec = { trades: number; wins: number; sum_r: number; open: PaperOpen[]; last_t: number | null;
+  partial?: boolean };    // counted on the page from the paper trades listed, which no longer reach back far enough (freshStatus)
 /** Real-money results (21 Nov), counted by the server from every trade of a strategy or a desk. Return % = net P&L / the
  *  most margin held at one time; a trading day = an IST day on which one of its real trades closed. */
 export type Results = { trades: number; wins: number; open: number; win_pct: number | null; net_usd: number; fees_usd: number;
@@ -544,6 +545,42 @@ function scopeStatus(s: LiveStatus, k: ScopeKey): { s: LiveStatus; info: Omit<Sc
       qualify: s.picks.filter((p) => inGroup(p, g) && qualifies(p)).length,
       recentOf: s.recent.length, signalsOf: s.signals?.length ?? 0,
       deskName: DESK_NAME[SCOPES[k].desk].name, mainTab: DESK_NAME[SCOPES[k].desk].tab },
+  };
+}
+// what this desk did with a paper trade: copied it, is copying it, or decided on it (a skip, an error)
+const ACTED = new Set(["open", "entering", "closing", "closed", "waiting", "pending", "skipped", "error"]);
+/** A desk's own data only, from its start (s.picked_at). On 9 Dec 2026 the owner asked that the Premium Crypto and
+ *  Premium Gold Desk tabs start at zero and add data only as their own strategies place and close trades. Left out:
+ *   - the paper record at the pick and the rank, which come from the strategies' records on other desks and from backtests;
+ *   - paper trades from before the start, unless one is still open or this desk acted on it.
+ *  Each strategy's paper record is counted from the paper trades kept. The server lists only its latest, so once the
+ *  oldest listed is after the start the record covers those only (partial). Real trades, results, switches and lots
+ *  are this desk's own from the start, and stay as they are. */
+function freshStatus(s: LiveStatus): LiveStatus {
+  const from = (Date.parse(s.picked_at) || 0) / 1000;
+  const all = s.signals ?? [];
+  const signals = s.signals ? s.signals.filter((x) => x.open || x.entry_t >= from || ACTED.has(x.desk.status)) : s.signals;
+  const partial = all.length > 0 && Math.min(...all.map((x) => x.entry_t)) >= from;
+  const per = new Map<string, { trades: number; wins: number; sum_r: number; last_t: number | null }>();
+  for (const x of signals ?? []) {
+    const k = `${x.acct}|${x.mkt}`;
+    const v = per.get(k) ?? { trades: 0, wins: 0, sum_r: 0, last_t: null };
+    v.last_t = Math.max(v.last_t ?? 0, x.entry_t) || null;
+    if (!x.open && x.r !== null) {
+      v.trades += 1;
+      v.wins += x.r > 0 ? 1 : 0;
+      v.sum_r += x.r;
+    }
+    per.set(k, v);
+  }
+  return {
+    ...s, signals, rank_method: undefined, history: null,
+    picks: s.picks.map((p) => {
+      const v = per.get(pkey(p));
+      return { ...p, trades: 0, sum_r: 0, t: 0, win: 0, picked_at: s.picked_at, rank: null, history: null,
+        paper: p.paper ? { ...p.paper, trades: v?.trades ?? 0, wins: v?.wins ?? 0,
+          sum_r: Math.round((v?.sum_r ?? 0) * 100) / 100, last_t: v?.last_t ?? null, partial } : p.paper };
+    }),
   };
 }
 /** R with its sign, the page's minus: "+0.12R". */
@@ -1700,7 +1737,10 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                       {p.paper ? (
                         <>
                           <span className={`ld-num ${tone(p.paper.sum_r)}`}>{p.paper.trades ? rr(p.paper.sum_r) : "—"}</span>
-                          <div className="ld-sub">{p.paper.trades ? `${plural(p.paper.trades, "trade")} · ${pct(p.paper.wins, p.paper.trades)} won` : "no closed trade yet"}</div>
+                          <div className="ld-sub">{p.paper.partial
+                            ? (p.paper.trades ? `${plural(p.paper.trades, "trade")} · ${pct(p.paper.wins, p.paper.trades)} won, of the paper trades listed below`
+                              : "no closed trade among the paper trades listed below")
+                            : p.paper.trades ? `${plural(p.paper.trades, "trade")} · ${pct(p.paper.wins, p.paper.trades)} won` : "no closed trade yet"}</div>
                         </>
                       ) : <span className="ld-dim">—</span>}
                     </td>
@@ -2414,14 +2454,16 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   );
 }
 
-export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic" }: {
+export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic", fresh = false }: {
   desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01"
     | "premium_crypto_desk" | "premium_gold_desk"; intro?: ReactNode;
   // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
   // strategies only; onMain opens the desk's own tab
   scope?: ScopeKey | null; onMain?: () => void;
   // the strategies table's column order (29 Nov, night): the Delta Exchange Live Trading module passes "delta"
-  cols?: ColOrder }) {
+  cols?: ColOrder;
+  // the desk's own data only, from its start (9 Dec 2026, freshStatus): the Premium Crypto and Premium Gold Desk tabs
+  fresh?: boolean }) {
   // the gold desk keeps the original routes (they work on every server build); other desks use /live/desk/{desk}
   const base = desk === "gold" ? "/api/premium-paper/live" : `/api/premium-paper/live/desk/${desk}`;
   const [s, setS] = useState<LiveStatus | null>(null);
@@ -2701,8 +2743,9 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     }
   };
   // a view (29 Nov, evening): only its strategies and their trades are shown; every request above still uses the whole
-  // desk's status (s)
-  const scoped = useMemo(() => (s && scope ? scopeStatus(s, scope) : null), [s, scope]);
+  // desk's status (s). A desk shown fresh (9 Dec 2026): only its own data, from its start.
+  const shown = useMemo(() => (s && fresh ? freshStatus(s) : s), [s, fresh]);
+  const scoped = useMemo(() => (shown && scope ? scopeStatus(shown, scope) : null), [shown, scope]);
 
   if (err && !s) {
     return (
@@ -2714,7 +2757,7 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
   }
   if (!s) return <div style={{ fontSize: 13, color: "var(--text-muted)" }}>Loading the Delta desk…</div>;
   if (!s.configured_db) return <div style={{ fontSize: 13, color: "var(--loss)" }}>The paper desk&apos;s database is not configured on this server.</div>;
-  return <LiveDeltaView s={scoped ? scoped.s : s} now={now} pin={pin} setPin={setPin} remember={remember} setRemember={setRemember} saved={saved} ask={ask}
+  return <LiveDeltaView s={scoped ? scoped.s : shown ?? s} now={now} pin={pin} setPin={setPin} remember={remember} setRemember={setRemember} saved={saved} ask={ask}
     pendingRisk={pendingRisk} busy={busy} msg={msg} onToggle={onToggle} onShadow={onShadow} onFlatten={onFlatten} onRisk={onRisk}
     onSubmitPin={onSubmitPin} onCancel={onCancel} onForgetPin={onForgetPin} intro={intro}
     onPick={onPick} pickBusy={pickBusy} pendingPick={pendingPick} pickMsg={pickMsg}

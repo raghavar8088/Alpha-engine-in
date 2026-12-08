@@ -254,6 +254,10 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
         + "on its sub-account, with that strategy's own stop and target there. "}
       {n ? `${n} ${n === 1 ? "strategy is" : "strategies are"} on it.` : "No strategy is on it yet: the ones you send are added here."}
       {" Its switch, lots, trades and results are its own, and it starts OFF."}
+      {/* 9 Dec 2026 (the owner): the tab starts at zero - LiveDelta's fresh view leaves out everything from before */}
+      {s?.picked_at ? ` It shows only its own data, from its start (${ist(Date.parse(s.picked_at) / 1000)} IST): its `
+        + "strategies' older records and rank stay on the desks they came from, and an older paper trade shows only if "
+        + "this desk copied it." : null}
     </>
   );
 
@@ -471,7 +475,7 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
           : "its closed real trades on its sub-account"} />
 
       {/* the page keys this view by its desk, so all of it starts afresh on the other desk's tab */}
-      <LiveDelta desk={d.key} intro={intro} cols="delta" />
+      <LiveDelta desk={d.key} intro={intro} cols="delta" fresh />
 
       <details className="dlx-how">
         <summary>How this desk trades</summary>
