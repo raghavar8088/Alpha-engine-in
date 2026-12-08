@@ -41,7 +41,7 @@ export function toDbd(closed: LiveTradingClosedPosition[], open: LiveTradingOpen
 
 /** Days, oldest first, from real trades (open ones count in no day). */
 export const stripOf = (trades: DbdTrade[]): StripDay[] =>
-  analyse(trades, 1).days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades }));
+  analyse(trades, 1).days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades, wins: d.wins }));
 
 /** Each strategy's days, by strategy id. */
 export function daysByStrategy(closed: LiveTradingClosedPosition[]): Record<string, StripDay[]> {

@@ -44,7 +44,7 @@ export function useDeskDays(desk: string | undefined, stamp: string): DeskDays {
       if (!live) return;
       if (!r?.days) { setSt((x) => ({ days: x.days, state: "error" })); return; }
       setSt({ state: "ok", days: Object.fromEntries(Object.entries(r.days).map(([k, xs]) =>
-        [k, xs.map(([date, trades, , pnl]) => ({ date, pnl, trades }))])) });
+        [k, xs.map(([date, trades, wins, pnl]) => ({ date, pnl, trades, wins }))])) });
     }).catch((e) => { if (live) setSt((x) => ({ days: x.days, state: missing(e) ? "missing" : "error" })); });
     return () => { live = false; };
   }, [desk, stamp]);

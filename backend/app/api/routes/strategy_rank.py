@@ -26,6 +26,19 @@ from app.services.strategy_rank_desks import TTL_BY_DESK, clean_params, desk_ran
 
 router = APIRouter(prefix="/api/strategy-rank", tags=["strategy-rank"])
 
+# 7 Dec 2026: the Strategy Data Export routes (/api/strategy-rank/export/...) ride on this router, so the app's own
+# router list (main.py) is unchanged. Registered before /{board}/days and /{board}/trades: their paths are literal.
+# The export is optional: a failure to load it must never take the leaderboards (or the app's start-up) down with it.
+try:
+    from app.api.routes import strategy_export as _strategy_export  # noqa: E402
+
+    router.include_router(_strategy_export.router)
+except Exception:  # noqa: BLE001
+    import logging
+
+    logging.getLogger(__name__).warning("[strategy export] routes not loaded; the Export buttons stay hidden",
+                                        exc_info=True)
+
 TTL_SECONDS = 60.0
 
 

@@ -11,13 +11,15 @@
 // rebuild that day for every market, so it is not used here.) One market of an account: its trades on that market.
 // A row loads only once it is on screen, at most MAX_PARALLEL reads at a time, and once per account update (`stamp` =
 // the account's updated_at), shared with the details panel and the rank through one cache.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
+import { NEED_DAYS, lbAttrs, setRowDays } from "../../components/leaderboard/lbRegistry";
 import { analyse, type DbdTrade } from "./dailyPnl";
 import { MONTHS, day, inr, pct } from "./format";
 
-export type StripDay = { date: string; pnl: number; trades?: number };
+/** `wins`: the day's winning trades, where the source has them (the leaderboard filters' trade win rate over a range). */
+export type StripDay = { date: string; pnl: number; trades?: number; wins?: number };
 
 const MAX_PARALLEL = 8;
 let running = 0;
@@ -61,7 +63,7 @@ export function loadTrades(id: string, stamp: string, maxAgeMs = 0): Promise<Dbd
 
 /** One row's days, by each trade's session date: the whole account (mkt null) or one market of it. */
 export function loadDays(id: string, stamp: string, mkt: string | null): Promise<StripDay[]> {
-  return loadTrades(id, stamp).then((ts) => analyse(ts, 1, mkt).days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades })));
+  return loadTrades(id, stamp).then((ts) => analyse(ts, 1, mkt).days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades, wins: d.wins })));
 }
 
 // a flat day is one that made exactly nothing (3 Dec 2026: it was "under half a unit", which turned a gold day of a
@@ -137,6 +139,8 @@ export function DayStrip({ days, max, capital, money = inr }: { days: StripDay[]
   money?: (n: number) => string }) {
   const [all, setAll] = useState(false);
   const { tip, show, hide } = useDayTip();
+  const root = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => { setRowDays(root.current, { days, capital }); });
   const cut = max && !all && days.length > max ? days.length - max : 0;
   const n = days.length;
   const latest = n ? days[n - 1].date : null;
@@ -149,7 +153,7 @@ export function DayStrip({ days, max, capital, money = inr }: { days: StripDay[]
   });
   const word = (k: number) => `${k} more day${k === 1 ? "" : "s"}`;
   return (
-    <span className={`dst ${max ? "dst-row" : "dst-wrap"}`}>
+    <span ref={root} className={`dst ${max ? "dst-row" : "dst-wrap"}`}>
       <span className="dst-months">
         {groups.map((g) => (
           <span key={g.ym} className="dst-month">
@@ -478,7 +482,10 @@ export function DayCells({ id, stamp, mkt, capital, max = 12 }: { id: string; st
     if (typeof IntersectionObserver === "undefined") { setSeen(true); return; }
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect(); } }, { rootMargin: "200px" });
     io.observe(el);
-    return () => io.disconnect();
+    // the leaderboard filters (a date range, a day-based filter) need every row's days, on screen or not
+    const now = () => { setSeen(true); io.disconnect(); };
+    window.addEventListener(NEED_DAYS, now);
+    return () => { io.disconnect(); window.removeEventListener(NEED_DAYS, now); };
   }, [seen]);
   useEffect(() => {
     if (!seen) return;
@@ -488,7 +495,8 @@ export function DayCells({ id, stamp, mkt, capital, max = 12 }: { id: string; st
   }, [seen, id, stamp, mkt]);
   const c = days ? dayCounts(days) : null;
   return (<>
-    <td className="dst-td">
+    <td className="dst-td" data-lb-days={days ? "ready" : err ? "error" : "loading"}
+      {...lbAttrs(mkt ? `${id}|${mkt}` : id, { kind: "premium" }, { capital })}>
       <span ref={ref}>
         {days ? (days.length ? <DayStrip days={days} max={max} capital={capital} /> : <span className="dst-count">no closed trade yet</span>)
           : <span className="dst-count">{err ? "could not read" : "…"}</span>}

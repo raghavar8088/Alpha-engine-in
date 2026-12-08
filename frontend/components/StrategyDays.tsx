@@ -23,6 +23,8 @@ import type { DbdTrade } from "../app/premium-strategies/dailyPnl";
 import { DayStrip, WinLossBar, dayCounts, type StripDay } from "../app/premium-strategies/dailyStrip";
 import { dollars, inr } from "../app/premium-strategies/format";
 import type { RankParams } from "./StrategyRank";
+import { lbAttrs } from "./leaderboard/lbRegistry";
+import type { ExportContext, ExportSource } from "../lib/strategyExport";
 
 /** One strategy's record as the route sends it: [date, net P&L, trades, winning trades] oldest first. */
 export type DayRow = { days: [string, number, number, number][]; capital: number | null; open: number; open_pnl: number };
@@ -38,6 +40,8 @@ export type StrategyDays = {
   board: string | null;
   /** the params as a query string, for the trades read */
   query: string;
+  /** the same params as an object (the export's source) */
+  params: Record<string, string>;
   /** the board records open trades (In a trade now / Not in a trade now) */
   hasOpen: boolean;
   /** its P&L is in dollars */
@@ -81,11 +85,15 @@ export function useStrategyDays(board: string | null, params: RankParams = {}, o
   const byId = useMemo(() => {
     const m = new Map<string, StripDay[]>();
     for (const [id, r] of Object.entries(data?.strategies ?? {})) {
-      m.set(id, (r.days ?? []).map(([date, pnl, trades]) => ({ date, pnl: Number(pnl) || 0, trades })));
+      m.set(id, (r.days ?? []).map(([date, pnl, trades, wins]) => ({ date, pnl: Number(pnl) || 0, trades, wins })));
     }
     return m;
   }, [data]);
   const usd = !!opts.usd;
+  const qp = useMemo(() => Object.fromEntries(query.split("&").filter(Boolean).map((kv) => {
+    const i = kv.indexOf("=");
+    return [kv.slice(0, i), decodeURIComponent(kv.slice(i + 1))];
+  })) as Record<string, string>, [query]);
   return useMemo(() => {
     const ready = !!data;
     const row = (id: string) => data?.strategies[id];
@@ -102,9 +110,20 @@ export function useStrategyDays(board: string | null, params: RankParams = {}, o
         default: return true;
       }
     };
-    return { ready, board, query, hasOpen: !!data?.has_open, usd, money: usd ? (n: number) => dollars(n) : inr, days, row,
+    return { ready, board, query, params: qp, hasOpen: !!data?.has_open, usd, money: usd ? (n: number) => dollars(n) : inr, days, row,
       filter, setFilter, pass };
-  }, [data, byId, filter, board, query, usd]);
+  }, [data, byId, filter, board, query, qp, usd]);
+}
+
+/** The board as the Strategy Data Export reads it. */
+export function exportSource(sd: StrategyDays): ExportSource {
+  return { kind: "rank", board: sd.board ?? "", params: sd.params, currency: sd.usd ? "USD" : "INR" };
+}
+
+/** The page's name for an export: its title. */
+function pageTitle(): string {
+  if (typeof document === "undefined") return "Strategies";
+  return (document.querySelector("main h1")?.textContent?.trim() || document.title || "Strategies").slice(0, 80);
 }
 
 // the Premium leaderboard's own column titles
@@ -155,7 +174,7 @@ export function DayTds({ sd, id, capital }: { sd: StrategyDays; id: string; capi
   const c = dayCounts(days);
   const cap = capital || sd.row(id)?.capital || undefined;
   return (<>
-    <td ref={ref} data-sdy="1" className="sdy-td">
+    <td ref={ref} data-sdy="1" className="sdy-td" data-lb-days="ready" {...lbAttrs(id, exportSource(sd), { capital: capital || undefined })}>
       {days.length ? <DayStrip days={days} max={12} capital={cap} money={sd.money} /> : <span className="dst-count">no closed trade yet</span>}
     </td>
     <td data-sdy="1" className="dst-num sdy-up">{c.n ? c.up : "—"}</td>
@@ -187,9 +206,13 @@ export function DayDetailsButton({ sd, id, name, market, capital, basis, source,
     : cap ? "the most capital one of its trades put to work (its largest position)"
       : "no position size is recorded for it, so no return is shown";
   const { board, query, usd } = sd;
+  const src = useMemo(() => exportSource(sd), [sd]);
   // one object while it is open: the panel reads the trades again only when the strategy or its basis changes
   const target = useMemo(() => ({
     id, name: name ?? "", capital: cap, market,
+    exportCtx: board ? {
+      source: src, module: pageTitle(), strategies: [{ id, name, capital: given ? cap : null, market }], only: { id, name },
+    } as ExportContext : undefined,
     own: {
       load: async (): Promise<DbdTrade[]> => {
         const q = `id=${encodeURIComponent(id)}${query ? `&${query}` : ""}`;
@@ -200,11 +223,12 @@ export function DayDetailsButton({ sd, id, name, market, capital, basis, source,
       source: source ?? "Calculated from this board's own records of the strategy's trades, the same ones its Rank and Daily "
         + "performance count.",
     },
-  }), [id, name, cap, market, board, query, usd, why, source]);
+  }), [id, name, cap, market, board, query, usd, why, source, src, given]);
   if (!sd.ready) return null;
   return (<>
     {/* its own line under the strategy's name, wherever the page puts it */}
-    <span className="sdy-open-row">
+    <span className="sdy-open-row" {...(name ? { "data-lb-name": name } : {})} {...(given ? { "data-lb-cap": String(cap) } : {})}
+      {...(market ? { "data-lb-mkt": market } : {})}>
       <button type="button" className={`sdy-open${className ? ` ${className}` : ""}`}
         title="Day-by-day P&L, equity curve, win rates, drawdown and projection"
         onClick={(e) => { e.stopPropagation(); setOpen(true); }}>

@@ -50,6 +50,18 @@ async function proxy(req: NextRequest, path: string[]): Promise<NextResponse> {
     });
   }
 
+  // A file (7 Dec 2026, the Strategy Data Export's downloads: .xlsx, .zip, .csv, .json as an attachment) is piped through
+  // untouched too: .text() would decode its bytes as UTF-8 and corrupt every binary file, and a streamed response is
+  // not held to the function's buffered response size limit. Only these take this path.
+  const disposition = upstream.headers.get("Content-Disposition");
+  if (contentType.includes("application/octet-stream") || (disposition && /attachment/i.test(disposition))) {
+    const out = new Headers({ "Content-Type": contentType, "Cache-Control": "no-store" });
+    if (disposition) out.set("Content-Disposition", disposition);
+    const length = upstream.headers.get("Content-Length");
+    if (length) out.set("Content-Length", length);
+    return new NextResponse(upstream.body, { status: upstream.status, headers: out });
+  }
+
   const body = await upstream.text();
   return new NextResponse(body, {
     status: upstream.status,

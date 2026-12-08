@@ -70,6 +70,7 @@
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
+import { lbAttrs } from "../../components/leaderboard/lbRegistry";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import { loadRealTrades, useDeskDays } from "./deltaDays";
@@ -1672,7 +1673,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     const dc = ds ? dayCounts(ds) : null;
                     return (
                       <>
-                        <td className="l ld-dayc">
+                        <td className="l ld-dayc" data-lb-days={dd.days ? "ready" : dd.state === "loading" ? "loading" : "error"}>
                           {ds && ds.length ? <DayStrip days={ds} max={12} capital={r?.peak_margin_usd || undefined} money={dollars} />
                             : <span className="ld-dim">{dd.days ? "no closed real trade yet" : dd.state === "error" ? "could not read" : "…"}</span>}
                         </td>
@@ -1701,7 +1702,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                       title={tip ?? "not ranked: the paper side could not be read"}>
                       {k ? k.pos : "—"}</td>
                   )}
-                  <td className="l ld-strat">
+                  <td className="l ld-strat"
+                    {...(isDelta && s.desk ? lbAttrs(key, { kind: "delta", desk: s.desk }, { name: p.name, market: p.product }) : {})}>
                     <b>{p.acct}</b>{notes?.[key]?.text ? <span className="ld-note-i" role="img" aria-label="has a note" title={notes[key].text}>{NOTE_SVG}</span> : null}{" "}
                     <span className="ld-chip">{p.product}</span>
                     {p.src === "gold_h1" ? <span className="ld-chip ld-chip-src">Gold Desk H1</span> : null}
@@ -1715,6 +1717,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                           // 5 Dec 2026: its trades on every book that lists it, so its return basis is the most margin it held on any
                           capital: Math.max(r?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0),
                           market: `${p.product}${s.title ? ` · ${s.title}` : ""}${p.history ? " · with its trades on the other books" : ""}`,
+                          exportCtx: s.desk ? { source: { kind: "delta", desk: s.desk }, module: `Delta Exchange Live Trading${s.title ? ` · ${s.title}` : ""}`,
+                            strategies: [{ id: key, name: p.name, market: p.product }], only: { id: key, name: p.name } } : undefined,
                           real: { load: () => loadRealTrades(s.desk!, key, bookLabel) } })}>
                         View all details
                       </button>

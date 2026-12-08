@@ -9,6 +9,8 @@
 // 6 Dec 2026 (the owner's ask: "add this curve per strategy level also in the view all the details, even in the premium
 // strategies, all the leaderboards in this application"): the Delta Exchange Live Trading page's equity panel opens it -
 // this strategy's (or account's) curve with its Period picker, figures and what it counts - on every board that opens it.
+import { openExport, type ExportContext } from "../../lib/strategyExport";
+import { DownloadIcon, useExportReady } from "../../components/leaderboard/ExportPanel";
 import { useEffect, useMemo, useRef, useState } from "react";
 import EquityCurve, { type EqKind, type EqSeries } from "../delta-live/EquityCurve";
 import { REASON_LABEL, analyse, type DbdResult, type DbdTrade } from "./dailyPnl";
@@ -36,16 +38,29 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // `usd` (6 Dec 2026, every leaderboard's View all details): its P&L is in dollars (a gold or crypto paper book).
   // `basis`: what `capital` is, after "Capital basis: ₹X, " (e.g. "the largest single position it took"), instead of
   // the Premium desk's fixed daily capital; absent: that, with ₹10 lakh when no capital is given.
-  own?: { load: () => Promise<DbdTrade[]>; source?: string; usd?: boolean; basis?: string } };
+  own?: { load: () => Promise<DbdTrade[]>; source?: string; usd?: boolean; basis?: string };
+  // 7 Dec 2026 (the Strategy Data Export): this strategy's Export button - its source as the export server reads it.
+  // Absent on a Premium paper account: derived (the account, or its one market); absent elsewhere: no button.
+  exportCtx?: ExportContext };
 
 /** The days of an analysis as the equity panel reads them. */
 const eqDays = (r: DbdResult) => r.days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades, wins: d.wins }));
+
+/** The Export button's context: the caller's, or a Premium paper account's own. */
+function exportOf(target: DbdTarget): ExportContext | null {
+  if (target.exportCtx) return target.exportCtx;
+  if (target.real || target.own) return null;
+  const id = target.mkt ? `${target.id}|${target.mkt}` : target.id;
+  return { source: { kind: "premium" }, module: "Premium Strategies", strategies: [{ id, name: target.name, market: target.market ?? undefined }],
+    only: { id, name: target.name } };
+}
 
 export default function DayByDay({ target, onClose }: { target: DbdTarget; onClose: () => void }) {
   const [trades, setTrades] = useState<DbdTrade[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [hover, setHover] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const exportReady = useExportReady();
 
   const real = target.real ?? null;
   const own = target.own ?? null;
@@ -147,7 +162,15 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <div className="dbd-title">Day-by-day P&amp;L analysis</div>
             <div className="dbd-who"><b>{target.id}</b> {target.name}{target.market ? ` · ${target.market}` : ""}{target.channel ? ` · ${target.channel}` : ""}</div>
           </div>
-          <button className="ps-chip" onClick={onClose}>Close</button>
+          <span className="dbd-acts">
+            {exportReady && exportOf(target) && (
+              <button type="button" className="ps-chip dbd-export" title="Download this strategy's complete performance: Excel, CSV or JSON"
+                onClick={() => { const c = exportOf(target); if (c) openExport(c); }}>
+                <DownloadIcon size={12} /> Export
+              </button>
+            )}
+            <button className="ps-chip" onClick={onClose}>Close</button>
+          </span>
         </div>
 
         {error ? <p className="ps-foot ps-neg">{error}</p> : !r ? <p className="ps-foot">{`Reading every trade of this ${real ? "strategy" : "account"}…`}</p> : r.days.length === 0 ? (
@@ -423,6 +446,8 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
         .dbd-box { width: 100%; max-width: 900px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
                    padding: 18px 22px 22px; color: var(--text); outline: none; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25); }
         .dbd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .dbd-acts { display: inline-flex; gap: 6px; flex: none; }
+        .dbd-export { display: inline-flex; align-items: center; gap: 5px; }
         .dbd-title { font-size: 17px; font-weight: 800; }
         .dbd-who { margin-top: 3px; font-size: 12.5px; color: var(--text-muted); }
         .dbd-lead { margin: 14px 0 0; font-size: 13px; line-height: 1.6; }

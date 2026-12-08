@@ -1,6 +1,8 @@
 import Sidebar from "@/components/Sidebar";
 import Footer from "@/components/Footer";
 import SortableTables from "@/components/SortableTables";
+import LeaderboardTools from "@/components/leaderboard/LeaderboardTools";
+import ExportHost from "@/components/leaderboard/ExportPanel";
 import CommandPalette from "@/components/CommandPalette";
 import "./globals.css";
 
@@ -25,6 +27,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body style={{ display: "flex" }}>
         <SortableTables />
+        {/* Every strategy leaderboard's filter bar and Export button, and the one export panel they open (7 Dec 2026) */}
+        <LeaderboardTools />
+        <ExportHost />
         {/* One instance for the whole app: ⌘K anywhere. Mounting it per page
             would mean several listeners racing for the same shortcut. */}
         <CommandPalette />

@@ -8,6 +8,8 @@ import DeskHistory from "../../components/DeskHistory";
 import LineChart from "../../components/charts/LineChart";
 import ErrorBanner from "../../components/ErrorBanner";
 import TradeHistory from "./TradeHistory";
+import { lbAttrs } from "../../components/leaderboard/lbRegistry";
+import type { ExportSource } from "../../lib/strategyExport";
 import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
 import { DayBlock, DayCalendar, DayStrip, WinLossBar, dayCounts } from "../premium-strategies/dailyStrip";
 import { daysByStrategy, deskDays, openStrategy, toDbd } from "./liveDays";
@@ -77,6 +79,9 @@ const onNames = (desk: (LiveTradingSummary & CopyDesk) | null): string => {
   if (!desk?.copy_strategies) return "the strategies switched on below";
   return on.length ? on.join(", ") : "none switched on";
 };
+
+// the Strategy Data Export reads this desk's real Angel One trades through its rank board (7 Dec 2026)
+const LT_SOURCE: ExportSource = { kind: "rank", board: "live-trading", currency: "INR" };
 
 export default function LiveTradingPage() {
   const [summary, setSummary] = useState<LiveTradingSummary | null>(null);
@@ -484,6 +489,9 @@ export default function LiveTradingPage() {
                 title="The whole desk's day-by-day real-money P&L: the daily table, bars, cumulative curve, overall figures, a projection and every real trade"
                 onClick={() => setDbd({ id: "Live Trading desk", name: "every real trade of the strategies it copies", capital: deskCap,
                   market: "Angel One · Equity intraday (MIS)",
+                  // Export here = the whole desk: every strategy of the table below
+                  exportCtx: board.length ? { source: LT_SOURCE, module: "Live Trading",
+                    strategies: board.map((s) => ({ id: s.strategy_id, name: s.name, capital: s.allocated_capital || null })) } : undefined,
                   real: { load: () => Promise.resolve(toDbd(closed, positions)), angel: angelBasis } })}>
                 View all details
               </button>
@@ -620,7 +628,8 @@ export default function LiveTradingPage() {
               {sortByRank(board, ranks, (s) => s.strategy_id).map((s) => (
                 <tr key={s.strategy_id} className={s.enabled ? "" : "disabled-row"}>
                   {ranks && <RankTd board={ranks} id={s.strategy_id} />}
-                  <td className="stratcell" style={{ textAlign: "left" }}>
+                  <td className="stratcell" style={{ textAlign: "left" }}
+                    {...lbAttrs(s.strategy_id, LT_SOURCE, { name: s.name, capital: s.allocated_capital || undefined })}>
                     <span className="sname">
                       {s.is_anti && <span className="anti">ANTI</span>}
                       {s.name}
@@ -633,6 +642,8 @@ export default function LiveTradingPage() {
                           const open = positions.filter((p) => openStrategy(p) === s.strategy_id);
                           setDbd({ id: s.strategy_id, name: s.name.includes(" · ") ? s.name.slice(s.name.indexOf(" · ") + 3) : s.name,
                             capital: deskCap, market: `${s.category} · Angel One`,
+                            exportCtx: { source: LT_SOURCE, module: "Live Trading", strategies: [{ id: s.strategy_id, name: s.name }],
+                              only: { id: s.strategy_id, name: s.name } },
                             real: { load: () => Promise.resolve(toDbd(mine, open)), angel: angelBasis } });
                         }}>
                         View all details
@@ -648,7 +659,7 @@ export default function LiveTradingPage() {
                     const ds = stratDays ? stratDays[s.strategy_id] ?? [] : null;
                     const dc = ds ? dayCounts(ds) : null;
                     return (<>
-                      <td className="lt-dayc">
+                      <td className="lt-dayc" data-lb-days={ds ? "ready" : closedErr ? "error" : "loading"}>
                         {ds && ds.length ? <DayStrip days={ds} max={12} capital={deskCap || undefined} money={rs} />
                           : <span className="muted">{ds ? "no closed real trade yet" : closedErr ? "could not read" : "…"}</span>}
                       </td>
