@@ -1054,6 +1054,26 @@ function StratFilter({ label, value, onChange, opts, descOf, hayOf, counts = tru
   );
 }
 
+/** A Main Desk strategy that is also on a desk with a Delta sub-account of its own, the Premium Crypto or Premium Gold
+ *  Desk (9 Dec 2026, the owner: label it under its name). Carries that desk's name, tab and state, and the strategy's
+ *  own switch and lots there. Keyed by `acct|mkt`. */
+export type AlsoOn = { label: string; view: string; mode: LiveStatus["mode"]; on: boolean; lots: number | null };
+function AlsoOnTags({ list }: { list?: AlsoOn[] }) {
+  if (!list?.length) return null;
+  return (
+    <div className="ld-also-row">
+      {list.map((a) => (
+        <a key={a.view} className="ld-also" href={`/delta-live?view=${a.view}`}
+          title={`Also on the ${a.label}: it trades real money there too, on that desk's own Delta sub-account, at that desk's own switch and lots. Open its tab.`}>
+          <span className="ld-also-d" aria-hidden="true">●</span>{`Also on ${a.label}`}
+          <span className="ld-also-s">{a.mode === "shadow" ? "shadow" : a.mode !== "live" ? "desk off" : !a.on ? "switched off there"
+            : `live · ${a.lots ?? 1} lot${(a.lots ?? 1) === 1 ? "" : "s"}`}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 type SFilter = "all" | "copied" | "skipped" | "not";
 const copied = (x: Signal) => ["open", "entering", "closing", "closed"].includes(x.desk.status);
 const notCopied = (x: Signal) => ["before", "off", "missed"].includes(x.desk.status);
@@ -1079,7 +1099,7 @@ const COL_ORDER: Record<ColOrder, ColGroup[]> = {
 export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, saved, ask, pendingRisk, busy, msg, onToggle,
   onShadow, onFlatten, onRisk, onSubmitPin, onCancel, onForgetPin, intro, onPick, pickBusy = null, pendingPick = null, pickMsg = null, notes = null, onNote, noteBusy = null,
   noteMax = 1000, scope = null, cols = "classic", onCloseTrade, closeBusy = null, closeMsg = null, onBookClosed,
-  bookBusy = null }: {
+  bookBusy = null, alsoOn = null }: {
   s: LiveStatus; now: number; pin: string; setPin: (v: string) => void; remember: boolean; setRemember: (v: boolean) => void;
   saved: boolean; ask: Ask; pendingRisk: number | "min" | null; busy: string | null; msg: string | null; onToggle: () => void;
   onShadow: () => void; onFlatten: () => void; onRisk: (r: number | "min") => void; onSubmitPin: () => void; onCancel: () => void;
@@ -1100,6 +1120,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   // an open trade Delta no longer holds booked closed with no order (3 Dec 2026): the Delta Exchange Live Trading module
   // passes it; absent, the open positions are shown as before
   onBookClosed?: (t: LiveTrade, x: BookTrade, r: BooksRow) => void; bookBusy?: string | null;
+  // the Main Desk's strategies also on the Premium Crypto or Premium Gold Desk, by acct|mkt (9 Dec 2026): each is
+  // labelled under its name in the strategies table; absent, no label
+  alsoOn?: Record<string, AlsoOn[]> | null;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const isLive = s.mode === "live";
@@ -1797,6 +1820,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     {p.src === "gold_h1" ? <span className="ld-chip ld-chip-src">Gold Desk H1</span> : null}
                     {p.src === "gold_sf" ? <span className="ld-chip ld-chip-src">Strategy Factory</span> : null}
                     <div className="ld-sub">{p.name}</div>
+                    {alsoOn ? <AlsoOnTags list={alsoOn[key]} /> : null}
                     {notes && onNote ? <NoteCtl note={notes[key]} max={noteMax} busy={noteBusy === key} onSave={(v) => onNote(p, v)} /> : null}
                     {showDays ? (
                       <button type="button" className="ld-dbd"
@@ -2282,6 +2306,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld .ld-row-on td:first-child { box-shadow: inset 3px 0 0 var(--brand); }
         .ld .ld-table tbody tr.ld-row-on:hover td { background: var(--brand-dim); }
         .ld .ld-chip-src { background: var(--warn-dim); border-color: var(--warn-border); color: var(--text-secondary); }
+        /* 9 Dec 2026: a Main Desk strategy also on the Premium Crypto or Premium Gold Desk, labelled under its name */
+        .ld .ld-also-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+        .ld .ld-also { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px;
+                       font-size: 11.5px; font-weight: 700; color: var(--gain); background: var(--gain-dim);
+                       text-decoration: none; white-space: nowrap; }
+        .ld .ld-also:hover { text-decoration: underline; }
+        .ld .ld-also-d { font-size: 8px; }
+        .ld .ld-also-s { font-weight: 600; opacity: 0.85; }
         .ld .ld-pad { padding: 12px 14px; }
         /* 29 Nov 2026 (evening): a view of the gold desk - its note in place of the desk's switch, its results' note
            and the best performers' rule */
@@ -2491,7 +2523,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   );
 }
 
-export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic", fresh = false }: {
+export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic", fresh = false,
+  alsoOn = null }: {
   desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01"
     | "premium_crypto_desk" | "premium_gold_desk"; intro?: ReactNode;
   // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
@@ -2500,7 +2533,9 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
   // the strategies table's column order (29 Nov, night): the Delta Exchange Live Trading module passes "delta"
   cols?: ColOrder;
   // the desk's own data only, from its start (9 Dec 2026, freshStatus): the Premium Crypto and Premium Gold Desk tabs
-  fresh?: boolean }) {
+  fresh?: boolean;
+  // the Main Desk's strategies also on the Premium Crypto or Premium Gold Desk, labelled under their names (9 Dec 2026)
+  alsoOn?: Record<string, AlsoOn[]> | null }) {
   // the gold desk keeps the original routes (they work on every server build); other desks use /live/desk/{desk}
   const base = desk === "gold" ? "/api/premium-paper/live" : `/api/premium-paper/live/desk/${desk}`;
   const [s, setS] = useState<LiveStatus | null>(null);
@@ -2801,5 +2836,5 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     notes={notes} onNote={onNote} noteBusy={noteBusy} noteMax={noteMax}
     scope={scoped ? { ...scoped.info, onMain } : null} cols={cols}
     onCloseTrade={cols === "delta" ? onCloseTrade : undefined} closeBusy={closeBusy} closeMsg={closeMsg}
-    onBookClosed={cols === "delta" ? onBookClosed : undefined} bookBusy={bookBusy} />;
+    onBookClosed={cols === "delta" ? onBookClosed : undefined} bookBusy={bookBusy} alsoOn={alsoOn} />;
 }

@@ -43,13 +43,13 @@
 // 8 Dec 2026 (the owner's ask): two more views, "Premium Crypto Desk" and "Premium Gold Desk" - real money, each on a
 // Delta sub-account of its own (SubDesk.tsx). Nothing above counts them: their accounts are not the one the six books
 // share. ?view=premium-crypto or premium-gold opens one; each tab shows once the server has its desk.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
 import { apiFetch } from "../../lib/api";
 import LiveDelta, { MODE, ago, usd, tone, spct, px, ist, signedN, sideWord, bookConfirmText, bookedText, SCOPES, SCOPE_KEYS,
   DESK_SCOPES, BEST_MIN_TRADES, BEST_TOP, scopePicks, type LiveStatus, type ScopeKey, type AccountBooks, type BooksRow,
-  type BookTrade, type BookFix } from "../premium-strategies/LiveDelta";
+  type BookTrade, type BookFix, type AlsoOn } from "../premium-strategies/LiveDelta";
 import { DayBlock, DayCalendar } from "../premium-strategies/dailyStrip";
 import { dollars } from "../premium-strategies/format";
 import { deltaSplit } from "./deltaSplit";
@@ -242,6 +242,22 @@ export default function DeltaLiveTradingPage() {
   useEffect(() => {
     if (subMissing) setPageView("desks");
   }, [subMissing]);
+  // 9 Dec 2026 (the owner): a Main Desk strategy that is also on the Premium Crypto or Premium Gold Desk is labelled
+  // under its name in the strategies tables - matched by account and market (acct|mkt), from the two desks' own
+  // statuses, which this page reads every minute
+  const alsoOn = useMemo(() => {
+    const m: Record<string, AlsoOn[]> = {};
+    for (const x of SUB_DESKS) {
+      const ss = subs.st[x.key];
+      if (!ss) continue;
+      for (const p of ss.picks) {
+        const k = `${p.acct}|${p.mkt}`;
+        (m[k] = m[k] ?? []).push({ label: x.label, view: x.view, mode: ss.mode, on: p.cfg?.on !== false,
+          lots: p.cfg?.contracts ?? null });
+      }
+    }
+    return m;
+  }, [subs.st]);
 
   // every real-money book on the account: the two desks and, from 24 Nov, the Premium Gold book (once the server has it)
   const both = BOOKS.map((d) => st[d.key]).filter((x): x is LiveStatus => !!x);
@@ -633,7 +649,7 @@ export default function DeltaLiveTradingPage() {
       {/* 5 Dec 2026: the two views. The caution above and the fixes stay where they are in both. */}
       <div className="dlx-views" role="tablist" aria-label="Page view">
         <button type="button" role="tab" aria-selected={pageView === "desks"} className={pageView === "desks" ? "on" : ""}
-          onClick={() => chooseView("desks")}>Desks</button>
+          onClick={() => chooseView("desks")}>Main Desk</button>
         <button type="button" role="tab" aria-selected={pageView === "tracker"} className={pageView === "tracker" ? "on" : ""}
           onClick={() => chooseView("tracker")}>P&amp;L &amp; Activity Tracker <span className="dlx-views-ro">read only</span></button>
         <button type="button" role="tab" aria-selected={pageView === "conversion"} className={pageView === "conversion" ? "on" : ""}
@@ -852,9 +868,9 @@ export default function DeltaLiveTradingPage() {
           </div>
           {scope ? (
             <LiveDelta key={`${desk}:${scope}`} desk={desk} scope={scope} intro={<>{SCOPE_INTRO[scope]}</>}
-              onMain={() => chooseTab("all")} cols="delta" />
+              onMain={() => chooseTab("all")} cols="delta" alsoOn={alsoOn} />
           ) : (
-            <LiveDelta key={view} desk={view} intro={<>{cur.intro}</>} cols="delta" />
+            <LiveDelta key={view} desk={view} intro={<>{cur.intro}</>} cols="delta" alsoOn={alsoOn} />
           )}
         </div>
       </div>

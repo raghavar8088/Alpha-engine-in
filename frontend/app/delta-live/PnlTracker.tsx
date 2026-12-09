@@ -146,7 +146,7 @@ function Tracker({ tab, setTab, cur, setCur, preset, setPreset, custom, setCusto
           {notDeployed ? (
             <div className="dtk-banner" role="status">
               The tracker&apos;s server part is not on the server yet: this tab fills in once it is deployed. The desks and their
-              controls work as before (switch to <i>Desks</i>).
+              controls work as before (switch to <i>Main Desk</i>).
             </div>
           ) : null}
 

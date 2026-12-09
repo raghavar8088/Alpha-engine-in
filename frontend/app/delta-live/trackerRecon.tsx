@@ -200,7 +200,7 @@ export function ReconTab({ live }: { live: Poll<Live> }) {
       <div className="dtk-callout" role="note">
         <b>Read only.</b> This tab finds a difference between Delta&apos;s account and the app&apos;s trades and shows its cause
         and evidence; it never sends, closes or cancels an order. The controls that act on a mismatch are unchanged, in the
-        caution at the top of the desks&apos; page (switch to <i>Desks</i> above).
+        caution at the top of the desks&apos; page (switch to <i>Main Desk</i> above).
       </div>
       <Section title="Each instrument now" poll={live.data ? live : rp} every={live.data ? "every 2 s" : "every 15 s"} staleAfter={20}
         sub="Delta nets every desk's trades in a product into one position; the app's open trades in it should add up to the same number.">
