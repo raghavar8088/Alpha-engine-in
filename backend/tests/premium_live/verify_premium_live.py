@@ -86,6 +86,10 @@ own-record check and section 55's daily-box check follow the rule.
 6 Dec 2026 (section 57): each book's boxes and results at the strategy level (strategy_level): its strategies' real
 trades on every book that lists them; its own today, totals, results and open list stay its own, so adding up the
 books' own figures - the page's all-desks boxes - counts each real trade once.
+
+9 Dec 2026, night (section 58): two more on the gold Set 01, XS-04 and ARA-01, LAST in the set and on no other book -
+their pick time, records and notes; the twenty and every other desk unchanged; live, a signal of theirs opens one
+real trade there at one contract; the paper desk told their books (167). Sections 50 and 52 count 167 / 22 since.
 """
 
 import asyncio
@@ -1979,11 +1983,11 @@ async def main():
     check("not copied: a Factory strategy that is no pick (SF0068) and TF-01's bitcoin book",
           trade(db, s520) is None and trade(db, tfb) is None and BTC not in M.D.pos)
     doc = next((d for d in db.premium_meta.docs if d["_id"] == "live_priority"), None)
-    check("the paper desk is told the new Premium books (bitcoin, gold, ether; 165 in all with 5 Dec's Set 01 books), "
+    check("the paper desk is told the new Premium books (bitcoin, gold, ether; 167 in all with the Set 01 books of 5 and 9 Dec), "
           "the H1 or Factory ones",
           doc is not None and {"DT-05|BTCUSD", "TC-04|BTCUSD", "CP-21|XAUUSD", "TF-01|XAUTUSD", "JR-03|XAUTUSD",
                                "DD-04|ETHUSD", "BX-02|ETHUSD"} <= set(doc["books"])
-          and not any(b.startswith(("H1-", "SF")) for b in doc["books"]) and len(doc["books"]) == 165, doc)
+          and not any(b.startswith(("H1-", "SF")) for b in doc["books"]) and len(doc["books"]) == 167, doc)
     g = await M.status()
     check("the page: 344 gold picks, each new one with its pick time; the notes name 344",
           len(g["picks"]) == 344 and sum(1 for p in g["picks"] if p["picked_at"] == M.NEW_PICKED_AT_4) == 49
@@ -3227,9 +3231,9 @@ async def main():
           all((t.get("legs") or {}).get("stop_id") and (t.get("legs") or {}).get("target_app") for t in (t1, t2, t3, t4)),
           [(t or {}).get("legs") for t in (t1, t2)])
     doc = next((d for d in db.premium_meta.docs if d["_id"] == "live_priority"), None)
-    check("the paper desk is told all 165 Premium books, the 90 new gold ones, the Premium 7 book's PV-04 and (5 Dec) "
+    check("the paper desk is told all 167 Premium books, the 90 new gold ones, the Premium 7 book's PV-04 and (5 Dec) "
           "the books of both Premium Strategies Set 01 among them (never an H1 or Factory one)",
-          doc is not None and len(doc["books"]) == 165 and ALL127 <= set(doc["books"]) and "PV-04|BTCUSD" in doc["books"]
+          doc is not None and len(doc["books"]) == 167 and ALL127 <= set(doc["books"]) and "PV-04|BTCUSD" in doc["books"]
           and {"TD-02|BTCUSD", "TD-02|XAUTUSD", "CP-03|XAUUSD"} <= set(doc["books"])
           and not any(b.startswith(("H1-", "SF")) for b in doc["books"]), doc and len(doc["books"]))
     g = await M.status()
@@ -3632,10 +3636,10 @@ async def main():
     M._PRIORITY_SENT = None
     await cyc(db)
     doc50 = next((x for x in db.premium_meta.docs if x["_id"] == "live_priority"), None)
-    check("50: the paper desk is told the four new books too (165 Premium books in all with the gold Set 01's TNU-02); "
+    check("50: the paper desk is told the four new books too (167 Premium books in all with the gold Set 01's TNU-02, XS-04 and ARA-01); "
           "DD-01's bitcoin book stays named "
           "for the bitcoin desk",
-          doc50 is not None and len(doc50["books"]) == 165
+          doc50 is not None and len(doc50["books"]) == 167
           and {"TD-11|BTCUSD", "CP-14|BTCUSD", "SA-02|ETHUSD", "DD-01|ETHUSD", "DD-01|BTCUSD"} <= set(doc50["books"]),
           doc50 and len(doc50["books"]))
     off50 = await M.set_pick("CP-14|BTCUSD", on=False, desk="premium_set01")
@@ -3716,9 +3720,9 @@ async def main():
     check("52: twenty books in the board's rank order, all trading XAUTUSD, Premium paper books picked at 22:30 IST 5 Dec, "
           "every signal copied, its own collections and order-id salt, the gold desk's risk, stop and lag, and the gold "
           "desk named for its history",
-          [(p.acct, p.mkt) for p in gs.picks] == ORDER52
+          [(p.acct, p.mkt) for p in gs.picks[:20]] == ORDER52     # the twenty of 5 Dec first (two more since 9 Dec: 58)
           and all(p.product == "XAUTUSD" and p.src == M.PREMIUM and p.picked_at == M.NEW_PICKED_AT_10 and p.template is None
-                  for p in gs.picks)
+                  for p in gs.picks[:20])
           and M.NEW_PICKED_AT_10 == "2026-12-05T22:30:00+05:30" and gs.picked_at == M.NEW_PICKED_AT_10
           and gs.products == ["XAUTUSD"] and gs.follow_all and gs.history_from == "gold"
           and (gs.state_coll, gs.trades_coll) == ("live_pgset01_state", "live_pgset01_trades") and gs.cid_salt == "pgset01|"
@@ -3732,11 +3736,11 @@ async def main():
           and not any(("TNU-02", "XAUTUSD") in d.pick for k, d in M.DESKS.items()
                       if k not in ("premium_gold_set01", "premium_gold_desk"))
           and M.DESKS["premium_gold_desk"].account == "gold_sub"
-          and all(p.backtest == gd.pick[(p.acct, p.mkt)].backtest for p in gs.picks if p.acct != "TNU-02")
+          and all(p.backtest == gd.pick[(p.acct, p.mkt)].backtest for p in gs.picks[:20] if p.acct != "TNU-02")
           and gs.pick[("TNU-02", "XAUTUSD")].backtest == "never backtested",
           [k for k in ORDER52 if k not in gd.pick])
     check("52: their paper records at the pick (closed paper trades with qty > 0, in R; TP-02 loses -14.22R over 50)",
-          {p.acct: (p.trades, p.sum_r, p.t, p.win) for p in gs.picks} == {"YT-18": (36, 4.28, 0.47, 47), "TNU-02": (6, 4.29, 2.96, 83), "TC-11": (2, 2.79, 2.35, 100),
+          {p.acct: (p.trades, p.sum_r, p.t, p.win) for p in gs.picks[:20]} == {"YT-18": (36, 4.28, 0.47, 47), "TNU-02": (6, 4.29, 2.96, 83), "TC-11": (2, 2.79, 2.35, 100),
                  "RU-02": (26, 9.84, 2.1, 65), "FL-02": (38, 3.71, 0.62, 58), "FZ-02": (9, 6.34, 1.55, 56),
                  "CP-22": (29, 17.94, 2.32, 55), "RU-03": (14, 6.14, 1.68, 64), "TL-04": (54, 6.19, 0.67, 48),
                  "CP-27": (18, 8.85, 1.55, 44), "DT-03": (11, 4.85, 1.25, 64), "RU-06": (19, 6.35, 1.21, 58),
@@ -3757,9 +3761,9 @@ async def main():
     for coll in (db.live_delta_state, db.live_crypto_state):
         coll.docs[0].pop("sizing", None)                     # contract sizing, as both desks trade now
     s52 = await M.status("premium_gold_set01")
-    check("52: it starts OFF: its twenty strategies on its page at one contract and ON, nothing open; its notes name the "
-          "twenty and say a shared signal then opens a copy in each book",
-          s52["mode"] == "off" and len(s52["picks"]) == 20 and not s52["open"] and s52["desk"] == "premium_gold_set01"
+    check("52: it starts OFF: its twenty-two strategies (twenty of 5 Dec, two of 9 Dec) on its page at one contract and "
+          "ON, nothing open; its notes name the twenty and say a shared signal then opens a copy in each book",
+          s52["mode"] == "off" and len(s52["picks"]) == 22 and not s52["open"] and s52["desk"] == "premium_gold_set01"
           and s52["title"] == "Premium Strategies Set 01" and s52["desk_products"] == ["XAUTUSD"]
           and all(p["cfg"]["contracts"] == 1 and p["cfg"]["on"] for p in s52["picks"])
           and "twenty gold strategies you picked on 5 Dec 2026" in s52["notes"][0]
@@ -3825,8 +3829,8 @@ async def main():
     M._PRIORITY_SENT = None
     await cyc(db)
     doc52 = next((x for x in db.premium_meta.docs if x["_id"] == "live_priority"), None)
-    check("52: the paper desk is told TNU-02's book too (165 Premium books in all); the nineteen were told already",
-          doc52 is not None and len(doc52["books"]) == 165 and all(f"{a}|{m}" in doc52["books"] for a, m in ORDER52),
+    check("52: the paper desk is told TNU-02's book too (167 Premium books in all since 9 Dec); the nineteen were told already",
+          doc52 is not None and len(doc52["books"]) == 167 and all(f"{a}|{m}" in doc52["books"] for a, m in ORDER52),
           doc52 and len(doc52["books"]))
     close_paper(db, o52, "target", 3875.0)
     advance(20)
@@ -4131,6 +4135,66 @@ async def main():
           cl.get("today") == c57["today"]["live"] and cl.get("results") == c57["results"] and cl.get("open") == []
           and cl.get("books") == [] and cl.get("totals") == {k: c57["totals"]["live"][k]
                                                                for k in ("trades", "wins", "pnl_usd", "fees_usd")}, cl)
+
+    section("58. 9 Dec (night): two more on the gold Set 01 - XS-04 (the YouTube 50 list) and ARA-01 (the Version 2 "
+            "gold list), LAST in the set and on no other book; live, their signals trade there")
+    M.ONE_TRADE_A_SIGNAL = PROD_ONE
+    M.APP_TARGET_PRODUCTS, M.APP_STOP_PRODUCTS = PROD_APP_TARGET, PROD_APP_STOP   # gold as the server runs it
+    gs58 = M.DESKS["premium_gold_set01"]
+    new58 = [(p.acct, p.mkt) for p in gs58.picks[20:]]
+    check("58: the twenty of 5 Dec first and unchanged, then XS-04 and ARA-01 on XAUTUSD - Premium paper books with "
+          "their own pick time (23:45 IST 9 Dec); the book's own pick time, settings and title unchanged",
+          len(gs58.picks) == 22 and new58 == [("XS-04", "XAUTUSD"), ("ARA-01", "XAUTUSD")]
+          and all(p.product == "XAUTUSD" and p.src == M.PREMIUM and p.picked_at == M.NEW_PICKED_AT_11
+                  and p.template is None for p in gs58.picks[20:])
+          and all(p.picked_at == M.NEW_PICKED_AT_10 for p in gs58.picks[:20])
+          and M.NEW_PICKED_AT_11 == "2026-12-09T23:45:00+05:30" and gs58.picked_at == M.NEW_PICKED_AT_10
+          and gs58.follow_all and gs58.history_from == "gold" and gs58.cid_salt == "pgset01|"
+          and gs58.title == "Premium Strategies Set 01" and gs58.products == ["XAUTUSD"] and not gs58.account,
+          new58)
+    check("58: their paper records at the pick (closed paper trades with qty > 0, in R) and backtest notes - XS-04's "
+          "five-year backtest loses, ARA-01 was never backtested",
+          {p.acct: (p.trades, p.sum_r, p.t, p.win, p.backtest) for p in gs58.picks[20:]} == {
+              "XS-04": (8, 3.5, 0.95, 75, "loses: -0.82R a trade over 3,357 trades (t -35.4), costs 0.85R a trade"),
+              "ARA-01": (5, 5.26, 1.34, 60, "never backtested")},
+          {p.acct: (p.trades, p.sum_r, p.t, p.win, p.backtest) for p in gs58.picks[20:]})
+    check("58: neither is on any other desk; every other desk keeps its strategies",
+          not any(k in d.pick for k in new58 for n, d in M.DESKS.items() if n != "premium_gold_set01")
+          and [len(d.picks) for d in M.DESKS.values()] == [344, 32, 6, 7, 4, 22, 6, 12],   # 12: TNU-02 (a6b0f83a)
+          [len(d.picks) for d in M.DESKS.values()])
+    db = fresh()
+    for coll in (db.live_delta_state, db.live_crypto_state):
+        coll.docs[0].pop("sizing", None)                     # contract sizing, as both desks trade now
+    g58 = await M.set_mode("live", confirm="REAL MONEY", desk="premium_gold_set01")
+    s58 = await M.status("premium_gold_set01")
+    p58 = {(p["acct"], p["mkt"]): p for p in s58["picks"]}
+    check("58: live, its page lists twenty-two: the two new ones at one contract and ON, with their records; its notes "
+          "name them",
+          g58.get("ok") and s58["mode"] == "live" and len(s58["picks"]) == 22
+          and all(p58[k]["cfg"]["contracts"] == 1 and p58[k]["cfg"]["on"] for k in new58)
+          and (p58[("XS-04", "XAUTUSD")]["trades"], p58[("ARA-01", "XAUTUSD")]["trades"]) == (8, 5)
+          and "XS-04 (Trading Journal, the YouTube 50 list)" in s58["notes"][0]
+          and "twenty-two in all" in s58["notes"][0] and "XS-04 loses in its five-year backtest" in s58["notes"][2],
+          (g58, s58.get("mode"), len(s58.get("picks") or [])))
+    advance(20)
+    x58 = paper(db, "XS-04", "XAUTUSD", 1, 3885.0, 3880.0, 3893.0, ago=10)
+    a58 = paper(db, "ARA-01", "XAUTUSD", -1, 3885.0, 3892.0, 3870.0, ago=10)
+    await cyc(db)
+    mine58 = {x["_id"]: x for x in db.live_pgset01_trades.docs}
+    check("58: a signal of each opens ONE real trade, in this book (the only one listing them): one contract, open, "
+          "live; nothing on the gold desk; the account holds their sum (+1 -1 = 0)",
+          {x58, a58} <= set(mine58)
+          and all(mine58[k]["status"] == "open" and mine58[k]["contracts"] == 1 and mine58[k]["mode"] == "live"
+                  and mine58[k]["product"] == "XAUTUSD" for k in (x58, a58))
+          and trade(db, x58) is None and trade(db, a58) is None
+          and (M.D.pos.get(GOLD) or {}).get("size", 0) == 0,
+          {k: (v.get("status"), v.get("contracts"), v.get("mode")) for k, v in mine58.items()})
+    M._PRIORITY_SENT = None
+    await cyc(db)
+    doc58 = next((x for x in db.premium_meta.docs if x["_id"] == "live_priority"), None)
+    check("58: the paper desk is told both books (167 Premium books in all)",
+          doc58 is not None and {"XS-04|XAUTUSD", "ARA-01|XAUTUSD"} <= set(doc58["books"]) and len(doc58["books"]) == 167,
+          doc58 and len(doc58["books"]))
 
 
 if __name__ == "__main__":

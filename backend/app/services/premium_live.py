@@ -391,6 +391,14 @@ the real money like existing strategies in the desk". TNU-02 (Trading Nut, the V
 book, so the desk's twelfth strategy is the gold Set 01's own pick, unchanged (its paper book, record at its pick and
 backtest note): one lot and ON, the pick_cfg default, on a desk the owner keeps ON - so its signals trade real money on
 the gold sub-account from the first cycle, its lots the owner's to set on the page. Nothing else changes.
+
+9 DEC 2026 (NIGHT): TWO MORE ON THE GOLD SET 01. The owner sent two rows of the Premium Strategies board, XS-04 (the
+YouTube 50 list) and ARA-01 (the Version 2 gold list), and asked for them on the gold desk's "Premium Strategies Set
+01". Neither is on any other book. They are added LAST in PREMIUM_GOLD_SET01_PICKS, with their own pick time
+(NEW_PICKED_AT_11, 23:45 IST) and records by the Premium method; the twenty, the book's settings and every other desk
+are unchanged. The book is live: from the deploy on, each strategy's signals open real trades here at its own lots (1
+until the owner changes them) - one real trade a signal, and this is the only book listing them. The paper desk is told
+their two books (live_priority, 167 Premium books).
 """
 
 from __future__ import annotations
@@ -528,6 +536,7 @@ NEW_PICKED_AT_7 = "2026-11-27T00:15:00+05:30"  # the Factory board's top 209 (27
 NEW_PICKED_AT_8 = "2026-11-28T00:40:00+05:30"  # every other Premium gold book (28 Nov): the 90 new ones' records as of this time
 NEW_PICKED_AT_9 = "2026-12-05T17:30:00+05:30"  # Premium Strategies Set 01 (the owner's 5 Dec screenshots): their records as of this time
 NEW_PICKED_AT_10 = "2026-12-05T22:30:00+05:30"  # the gold desk's own Set 01 (5 Dec, night): its twenty records then
+NEW_PICKED_AT_11 = "2026-12-09T23:45:00+05:30"  # two more on the gold Set 01 (9 Dec, night): their records then
 CONFIRM = "REAL MONEY"
 # 8 Dec 2026: the Delta accounts the desks trade (see the module docstring). "" is the account every desk traded until
 # then (a sub-account since 5 Dec: its keys in delta_rest's SECRETS_FILE, or the environment); each other
@@ -1508,6 +1517,18 @@ PREMIUM_GOLD_SET01_PICKS: tuple[Pick, ...] = (
          29, 2.57, 0.46, 55, "earns: +0.015R a trade over 680 trades (t 0.4), not significant", NEW_PICKED_AT_10),
     Pick("TP-02", "XAUTUSD", "XAUTUSD", "Gold sweep of a tested level + minor trend-line break, EMA 200 side",
          50, -14.22, -1.47, 32, "loses: -0.18R a trade over 1,260 trades (t -5.1)", NEW_PICKED_AT_10),
+    # 9 Dec 2026 (night), the owner's ask: two more rows of the Premium Strategies board in this set, on no other book -
+    # XS-04 (Trading Journal, the YouTube 50 list) and ARA-01 (Ara Kerbabian, the Version 2 gold list). Records =
+    # closed paper trades with qty > 0 at NEW_PICKED_AT_11 (23:45 IST), in R, by the Premium method (re-proven on
+    # TNU-02's frozen record: 6, +4.29, 2.96, 83%). XS-04's note is its own five-year backtest on that list's page.
+    Pick("XS-04", "XAUTUSD", "XAUTUSD", "Gold 1-minute EMA 50/100/150 fanned and sloped: pullback through the 50 "
+         "testing the 100 (never the 150), buy (sell) the first candle back past the 50; stop just beyond the "
+         "pullback, 1.5R",
+         8, 3.5, 0.95, 75, "loses: -0.82R a trade over 3,357 trades (t -35.4), costs 0.85R a trade", NEW_PICKED_AT_11),
+    Pick("ARA-01", "XAUTUSD", "XAUTUSD", "4-hour premium / discount side, a 15-minute sweep of a major high (low), a "
+         "break of structure with an imbalance; a limit at the 71% retracement, stop at the leg's high (low), target "
+         "its low (high)",
+         5, 5.26, 1.34, 60, "never backtested", NEW_PICKED_AT_11),
 )
 PREMIUM_GOLD_SET01_NOTES = (
     "Real money on twenty gold strategies you picked on 5 Dec 2026 from the Premium Strategies board, as a group of "
@@ -1515,17 +1536,21 @@ PREMIUM_GOLD_SET01_NOTES = (
     "RU-04, MH-01, TS-04, TF-01, DT-02 and TP-02, all on Delta's XAUTUSD. Nineteen of them already trade on the gold "
     "desk (it copies every Premium gold book); you asked for them here too, with their history: their real trades on "
     "the gold desk are shown on this tab, read only. TNU-02 (Trading Nut, the Version 2 gold list) is on no other "
-    "book.",
-    "A separate book: switched on, it copies every signal of the twenty at its own lots, while the gold desk goes on "
-    "copying the nineteen at its lots - so each of their signals then opens two real positions on Delta, one a book. "
+    "book. On 9 Dec you added two more, on no other book either: XS-04 (Trading Journal, the YouTube 50 list) and "
+    "ARA-01 (Ara Kerbabian, the Version 2 gold list) - twenty-two in all.",
+    "A separate book: switched on, it copies every signal of the twenty-two at its own lots, while the gold desk goes "
+    "on copying the nineteen at its lots - so each of their signals then opens two real positions on Delta, one a book. "
     "Switch a strategy off here, or on the gold desk, to trade it in one book only.",
     "None is proven. Eight lose in their backtests (YT-18, RU-02, FZ-02, TL-04, DT-03, TS-04, TF-01 and TP-02), five "
     "earn there without significance (RU-03, DT-01, RU-04, MH-01, DT-02) and seven were never backtested. Their paper"
-    " records at the pick run from TP-02's -14.2R over 50 trades to TNU-02's +4.3R over 6 (t-stats -1.5 to 3.0).",
+    " records at the pick run from TP-02's -14.2R over 50 trades to TNU-02's +4.3R over 6 (t-stats -1.5 to 3.0). Of "
+    "the two added on 9 Dec, XS-04 loses in its five-year backtest (-0.82R a trade over 3,357 trades, 0.85R a trade "
+    "of it costs: a 1-minute scalp with a close stop) and ARA-01 was never backtested; at the pick XS-04 had +3.5R "
+    "over 8 paper trades and ARA-01 +5.3R over 5.",
     "Size: each strategy's own lots, 1 until changed in this book's table (one lot is 0.001 XAUT); every trade is "
     "capped at $2,500 of notional and at the product's most lots a trade.",
-    "EVERY signal becomes a real position, as on the gold desk: an open paper trade of the twenty is copied however "
-    "late this book sees it, with the paper's own stop (a stop more than 7% away is pulled in to 7%) and its target, "
+    "EVERY signal becomes a real position, as on the gold desk: an open paper trade of the twenty-two is copied "
+    "however late this book sees it, with the paper's own stop (a stop more than 7% away is pulled in to 7%) and its target, "
     "both handled as on the gold desk. A copy waits while the price is not inside its stop and target with room, "
     "while the paper desk is silent, while Delta gives no quote, or while the wallet has too little free margin. No "
     "daily loss stop.",
