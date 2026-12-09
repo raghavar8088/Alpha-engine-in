@@ -249,6 +249,20 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Between Stock Screener and Stock Momentum Trading, as asked (Dec 2026): exchange news confirmed by the
+        // chart, traded on paper only. A folded newspaper beside a candlestick.
+        href: "/news-intraday",
+        label: "News-Based Intraday Trading",
+        icon: (
+          <>
+            <rect x="3" y="4" width="12" height="16" rx="1.5" />
+            <path d="M6 8h6M6 11.5h6M6 15h4" />
+            <path d="M19.5 4v3M19.5 16v4" />
+            <rect x="18" y="7" width="3" height="9" rx="0.5" />
+          </>
+        ),
+      },
+      {
         // Directly below Stock Screener, as asked (21 Nov 2026): it was the Screener's "Stock Momentum Trading"
         // tab. Three rising bars under an up-and-right arrow - the morning's strongest movers, ranked at 09:30 and
         // traded on paper.

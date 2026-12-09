@@ -89,6 +89,8 @@ _MODULES: list[Module] = [
     _m("ath_trading", "All Time High Trading", "Trading", "/all-time-high-trading",
        ["/api/ath"]),
     _m("screener", "Stock Screener", "Trading", "/stock-screener", ["/api/screener"]),
+    # PAPER ONLY (8 Dec 2026): NSE announcements confirmed on the 5-minute chart; eight Rs 10 lakh paper accounts
+    _m("news_intraday", "News-Based Intraday Trading", "Trading", "/news-intraday", ["/api/news-intraday"]),
     # its own page since 21 Nov 2026 (it was a Stock Screener tab); the longer prefix wins, so its switch is its own
     _m("stock_momentum", "Stock Momentum Trading", "Trading", "/stock-momentum", ["/api/screener/morning"]),
     _m("fundamentals", "Fundamental Rating", "Trading", "/fundamentals",
@@ -293,6 +295,9 @@ _OFF_BEHAVIOUR: dict[str, tuple[tuple[str, ...], bool]] = {
     "fundamentals": (("fundamental_paper_positions",), False),
     # OFF drains: no new paper purchases (pending ones are cancelled); stops and targets keep working until flat
     "bull_run": (("bull_run_paper_positions",), True),
+    # engine.cycle runs through gated() and checks entries_blocked() before news collection, scans and entries;
+    # the count is OPEN + EXIT_FAILED, so an unresolved failed exit keeps the module draining until reconciled
+    "news_intraday": (("app.services.news_intraday.ledger:open_count",), True),
 }
 
 # Pages a module also lives on, beyond its own href.

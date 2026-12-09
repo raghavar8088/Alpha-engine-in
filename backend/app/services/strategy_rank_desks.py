@@ -51,6 +51,13 @@ def _factory_store():
     return STORE
 
 
+def _news_store():
+    from app.services.news_intraday import store as news_store
+    if not news_store.available():
+        raise RuntimeError("News-Based Intraday Trading has no database on this server")
+    return news_store.db()
+
+
 # The Intraday Stocks paper accounts trade at 5x intraday leverage since 2026-11-16: their
 # `capital_deployed` is the MARGIN a position blocked, a fifth of its value. A trade's return in bp
 # is measured on what the position was WORTH (`notional`), as it always was, so leverage does not
@@ -109,6 +116,9 @@ DESKS: dict[str, TradeSource] = {
     # module's own database (FACTORY_MONGO_URL).
     "factory-desks": TradeSource("factory_desk_positions", CLOSED, params={"desk": "desk"},
                                  store=_factory_store),
+    # News-Based Intraday Trading: eight paper accounts in the module's own database (FACTORY_MONGO_URL); a trade's
+    # return is measured on what the position was worth, as on the other intraday desks
+    "news-intraday": TradeSource("news_intraday_positions", CLOSED, deployed=_POSITION_VALUE, store=_news_store),
 }
 
 

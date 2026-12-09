@@ -1209,6 +1209,28 @@ try:
 except Exception:  # noqa: BLE001
     logger.exception("could not load the World Market Info router")
 
+# News-Based Intraday Trading (8 Dec 2026; /api/news-intraday): PAPER ONLY - NSE announcements confirmed on the
+# 5-minute chart, eight strategies each with its own Rs 10 lakh paper account in the module's own database
+# (FACTORY_MONGO_URL). It has no order client. A failure here must not stop the app.
+try:
+    from app.api.routes.news_intraday import router as news_intraday_router
+    app.include_router(news_intraday_router)
+except Exception:  # noqa: BLE001
+    logger.exception("could not load the News-Based Intraday Trading router")
+
+
+@app.on_event("startup")
+async def start_news_intraday() -> None:
+    """The News-Based Intraday Trading engine (Main Control key news_intraday); off without its database."""
+    try:
+        from app.services.news_intraday import config as news_intraday_config
+        from app.services.news_intraday.engine import loop as news_intraday_loop
+        if news_intraday_config.ENABLED:
+            asyncio.create_task(news_intraday_loop())
+    except Exception:  # noqa: BLE001 - a startup hook never stops the app
+        logger.exception("News-Based Intraday Trading engine did not start")
+
+
 if settings.enable_live_trading:
     app.include_router(live.router)
 
