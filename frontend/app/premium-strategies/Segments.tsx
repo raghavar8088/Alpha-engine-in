@@ -4,7 +4,7 @@
 // premium-paper-service/segments.py writes, after every desk cycle, each feed's source, last real bar and state, each
 // book's state with the reason, and each segment's totals, latest trades and open positions; this view only reads them
 // from /api/premium-paper/summary. Paper only: live prices feed simulated trades and nothing here can place an order.
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
@@ -64,6 +64,11 @@ export type SegFocus = { seg: SegId; study: string; book?: string; at: number };
  *  strategies" (the board as before, the study's strategies included) it shows the same board locked to that study, as
  *  the study's own tab does; `note` shows under the row while it is on. */
 export type StudyTab = { study: string; label: string; segs: SegId[]; note?: ReactNode };
+/** The Premium Strategies page's own boards (9 Dec 2026, the owner's ask): Daily performance, Win days, Loss days and
+ *  Win/Loss % also right after Trades (they stay at the end too), and the Status cell also gives the strategy's trading
+ *  days and win rate. premium-strategies/page.tsx turns it on for every board it shows, its study tabs' included; the
+ *  same board in another module (a Version 2 tab there) is as before. */
+export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
 const STUDY_ORDER = ["youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
@@ -360,6 +365,10 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const states = Object.entries(tot?.states ?? {}).sort((a, b) => (STATE[a[0]]?.rank ?? 9) - (STATE[b[0]]?.rank ?? 9));
   const opened = rows.find((r) => `${r.id}|${r.b.mkt}` === openKey) ?? null;
   const lev = LEV[seg];
+  const daysFirst = useContext(PremiumBoardLayout);
+  const dayHeads = (<>
+    <th title="One box per day this strategy closed a trade on this market: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th>
+  </>);
 
   return (
     <div className="sg-seg">
@@ -439,11 +448,18 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           )}
           <ScrollBox className="ps-scroll">
             <table className="ps-table sg-table">
-              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th><th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title="Net P&L divided by the trading days">Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}<th title="One box per day this strategy closed a trade on this market: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th>Open</th></tr></thead>
+              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title="Net P&L divided by the trading days">Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads}<th>Open</th></tr></thead>
               <tbody>
                 {shown.map(({ acct, id, b }) => {
                   const key = `${id}|${b.mkt}`;
                   const isOpen = openKey === key;
+                  // this book alone: its market's calendar from its own start; capital is the account's
+                  const cap = acct?.capital || null;
+                  const days = acct ? tradingDays([{ start: startOf(acct.source, id, b.market, status as StartStatus), market: b.market }], now) : null;
+                  const f = dailyFigures(b.pnl, cap, days);
+                  const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
+                  // this market's trades of the strategy, by their session date (one read, shared by both places)
+                  const dayCells = <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000} />;
                   return (
                     <tr key={key} className={`pd-row${isOpen ? " on" : ""}`} onClick={() => setOpenKey(isOpen ? null : key)}>
                       <RiskRankTd board={board} id={key} />
@@ -464,28 +480,27 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                         </button>
                       </td>
                       <td className="pd-mkts">{b.market}</td>
-                      <td className="sg-status"><Pill state={b.state} /><div className="sg-why">{b.reason}</div></td>
+                      <td className="sg-status"><Pill state={b.state} /><div className="sg-why">{b.reason}</div>
+                        {daysFirst && (
+                          <div className="sg-facts">
+                            <span title="Market trading days since the strategy started, today included, whether or not it traded (the Trading days column)">Trading days <b>{days ?? "N/A"}</b></span>
+                            <span title="Winning trades as a share of its closed trades on this market (the Win rate column)">Win rate <b>{winPct}</b></span>
+                          </div>
+                        )}
+                      </td>
                       <td>{b.closed + b.open}{b.skipped ? <div className="pd-sub">{b.skipped} not sized</div> : null}</td>
-                      <td>{b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—"}</td>
+                      {daysFirst && dayCells}
+                      <td>{winPct}</td>
                       <td className={tone(b.pnl)}>{b.trades ? inr(b.pnl) : "—"}</td>
-                      {(() => {
-                        // this book alone: its market's calendar from its own start; capital is the account's
-                        const cap = acct?.capital || null;
-                        const days = acct ? tradingDays([{ start: startOf(acct.source, id, b.market, status as StartStatus), market: b.market }], now) : null;
-                        const f = dailyFigures(b.pnl, cap, days);
-                        return (<>
-                          <td>{cap ? rupees(cap) : "N/A"}</td>
-                          <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(f.ret, 3)}</td>
-                          {lev && <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(timesShown(f.ret, lev.x), 3)}</td>}
-                          <td>{days ?? "N/A"}</td>
-                          <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(f.avgPct, 3)}</td>
-                          {lev && <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(timesShown(f.avgPct, lev.x), 3)}</td>}
-                          <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
-                          {lev && <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(rupeesTimesShown(f.avgRs, lev.x))}</td>}
-                        </>);
-                      })()}
-                      {/* this market's trades of the strategy, by their session date */}
-                      <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000} />
+                      <td>{cap ? rupees(cap) : "N/A"}</td>
+                      <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(f.ret, 3)}</td>
+                      {lev && <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(timesShown(f.ret, lev.x), 3)}</td>}
+                      <td>{days ?? "N/A"}</td>
+                      <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(f.avgPct, 3)}</td>
+                      {lev && <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(timesShown(f.avgPct, lev.x), 3)}</td>}
+                      <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
+                      {lev && <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(rupeesTimesShown(f.avgRs, lev.x))}</td>}
+                      {dayCells}
                       <td>{b.open || "—"}</td>
                     </tr>
                   );
@@ -639,6 +654,9 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
         .sg-table th:nth-child(2), .sg-table th:nth-child(3) { text-align: left; }
         .sg-status { text-align: left !important; white-space: normal !important; min-width: 240px; max-width: 420px; }
         .sg-why { margin-top: 4px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); }
+        .sg-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--text-muted);
+                    font-variant-numeric: tabular-nums; }
+        .sg-facts b { color: var(--text); font-weight: 800; }
         .sg-open-state { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); margin-bottom: 10px; }
         .sg-book-detail { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
         @media (max-width: 640px) {

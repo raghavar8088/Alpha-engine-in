@@ -15,7 +15,7 @@ import { day, inr, num, pct, tone } from "./format";
 import LibraryCards, { PaperLine } from "./LibraryCards";
 import PaperDesk, { SOURCE_LABEL, usePaperSummary, type Account } from "./PaperDesk";
 import Sel15Nifty50 from "./Sel15Nifty50";
-import Segments, { SEG_PLACE, type SegFocus } from "./Segments";
+import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
 import Channels20 from "./Channels20";
 import Intraday4 from "./Intraday4";
 import Shortlist from "./Shortlist";
@@ -192,8 +192,9 @@ export default function PremiumStrategiesPage() {
   const trades = PREMIUM.novTrades.filter((t) => tradeFilter === "ALL" || t.v === tradeFilter);
   const u4 = ALL.find((v) => v.id === "U4");
 
+  // every board on this page: the day columns also right after Trades, trading days and win rate in Status (Segments.tsx)
   return (
-    <div className="ps-page">
+    <PremiumBoardLayout.Provider value={true}><div className="ps-page">
       <PageHeader
         crumb="Premium Strategies"
         title="Premium Strategies"
@@ -889,6 +890,6 @@ export default function PremiumStrategiesPage() {
           .ps-rule { grid-template-columns: 1fr; gap: 2px; }
         }
       `}</style>
-    </div>
+    </div></PremiumBoardLayout.Provider>
   );
 }
