@@ -1,0 +1,35 @@
+{
+  "video": "Bh_blDiokHQ", "channel": "MambaFx", "title": "Breakout Trading Made SIMPLE in 10 Minutes", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. A discretionary breakout of support, resistance or a trend line (three or four touches) at the 6:30 Pacific open on the 5/15-minute chart with 1:3 to 1:5 targets, but the stop is never stated, and he trades only NASDAQ and US30, explicitly not gold.",
+  "gave": "Break of a level touched three or four times at the 6:30 Pacific open on 5/15 minutes, 1:3 minimum target, two trades a day",
+  "strategies": [
+    {
+      "name": "Breakout of a level or trend line with three or four touches at 6:30 Pacific on 5/15-minute, 1:3 minimum (stop not stated)",
+      "category": "breakout",
+      "timeframes": ["5m", "15m"],
+      "indicators": [],
+      "summary": "Pre-mark support, resistance and trend lines; at the 6:30 Pacific volume surge trade any break of a level touched three or four times. Targets 1:3 minimum to 1:5. Take up to two trades, re-entering after a fakeout.",
+      "long_entry": "Break above a resistance with three or four touches.",
+      "short_entry": "Break below a support or trend line with three or four touches.",
+      "confirmation": "not stated",
+      "stop": "not stated", "target": "1:3 minimum, up to 1:5.", "rr": "1:3 to 1:5",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "6:30 a.m. Pacific volume open",
+      "market_conditions": "15 minute if the market is choppy, 5 minute if decent volume pushes.",
+      "avoid": "not stated", "reentry": "Re-enter on the second or third breakout after a fakeout.",
+      "max_trades": "Two per day, sometimes three.", "risk_rules": "not stated",
+      "claims": "500 wins and 20 losses in 2 months (claim).",
+      "rules": [
+        {"kind": "setup", "label": "Level touches", "tag": "E", "text": "A level counts as support or resistance with three or four touches.", "quote": "Three or four touches that's enough for me.", "t": "00:05:50"},
+        {"kind": "entry", "label": "Break", "tag": "E", "text": "Take a buy when price breaks above the resistance.", "quote": "Price breaks above it. I'm going to take a buy position.", "t": "00:05:50"},
+        {"kind": "timeframe", "label": "5 and 15", "tag": "E", "text": "Work on the 5- and 15-minute charts.", "quote": "frame are we looking at? Kind of important, right? 5 and 15. That's it. 5 and 15.", "t": "00:02:10"},
+        {"kind": "target", "label": "1:3 min", "tag": "E", "text": "Target at least 1:3, up to 1:5.", "quote": "1 to three minimum, I should say. 1 to five max.", "t": "00:04:21"},
+        {"kind": "risk", "label": "Two trades", "tag": "E", "text": "Two trades a day, three at most.", "quote": "My goal is only two trades per day, sometimes three if I'm really feeling it.", "t": "00:05:05"},
+        {"kind": "management", "label": "Re-enter", "tag": "E", "text": "After a fakeout, take the second or third breakout.", "quote": "You take the second breakout, you take the third breakout, nothing more than that.", "t": "00:05:05"}
+      ],
+      "gaps": ["Stop loss placement is never stated", "Break defined as wick, close or candle", "How a trend line is drawn", "Exit if the target is not reached by day end", "Gold not traded by the speaker (NASDAQ, US30 only)"],
+      "similar_existing": [], "similar_note": "no close match"
+    }
+  ]
+}

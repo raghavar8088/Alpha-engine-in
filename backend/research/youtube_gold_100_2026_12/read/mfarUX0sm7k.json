@@ -1,0 +1,113 @@
+{
+ "video": "mfarUX0sm7k",
+ "channel": "Trading Strategy Testing",
+ "title": "Is Bollinger Bands Indicator + RSI Trading Strategy Profitable? - Full Tutorial with Trade Examples",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry (close beyond the Bollinger band with RSI beyond 30/70, stop order a few pips beyond) and a 1:1.3 minimum target are stated, but the stop is offered as 'recent swing low or 200 simple moving average' with no default, the short stop is just 'above the most recent key level', and RSI period and 'a few pips' are not given. Generic (forex examples, Bollinger shown on gold).",
+ "gave": "A Bollinger (20, 2) band close with RSI below 30 (above 70) buy-stop/sell-stop entry, swing-or-200-SMA stop, at least 1:1.3 target, tested on 15-minute and daily examples",
+ "strategies": [
+  {
+   "long_entry": "Price hits the lower band and closes below it, RSI below 30: buy stop a few pips above the price level",
+   "short_entry": "Price hits the upper band, RSI above 70: sell stop a few pips below the price level",
+   "confirmation": "not stated",
+   "stop": "Below the most recent swing low or the 200 simple moving average (long); above the most recent key level (short)",
+   "target": "At least 1 to 1.3 risk-to-reward",
+   "rr": "at least 1:1.3",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Entering against the trend in the reversal stage; candles with long tails and small bodies; wait for confirmation after a strong breakout",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "None stated as results (video title asks whether it is profitable)",
+   "name": "Bollinger (20, 2) close outside the band with RSI beyond 30/70, stop order, swing or 200 SMA stop, at least 1:1.3",
+   "category": "intraday",
+   "timeframes": [
+    "15m",
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20 period SMA, 2 standard deviations"
+    },
+    {
+     "name": "RSI",
+     "settings": "period not stated, 30 and 70"
+    },
+    {
+     "name": "SMA",
+     "settings": "200 (optional stop reference)"
+    }
+   ],
+   "summary": "When price hits and closes beyond the lower Bollinger band with RSI below 30, place a buy stop a few pips above; the stop goes under the recent swing low or the 200 SMA, target at least 1:1.3. Shorts mirror at the upper band with RSI above 70.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Long trigger",
+     "tag": "E",
+     "text": "Price closes below the lower band and RSI is below 30, then go long.",
+     "quote": "We can see that the price has hit the Ballinger lower line and closed below it. The RSI value is below 30.",
+     "t": "00:05:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy stop",
+     "tag": "E",
+     "text": "Place a buy stop a few pips above the price.",
+     "quote": "We can place a buy stop order a few pips above the price level.",
+     "t": "00:05:07"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Stop under the most recent swing low or the 200 SMA.",
+     "quote": "The stop loss should be positioned below the most recent swing low or 200 simple moving average.",
+     "t": "00:05:07"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "At least 1 to 1.3 risk to reward.",
+     "quote": "We can aim for at least a 1 to 1.3 risk-to-reward ratio.",
+     "t": "00:05:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Short trigger",
+     "tag": "E",
+     "text": "Price hits the upper band and RSI above 70, sell stop below.",
+     "quote": "the price hit the upper Ballinger bands and the RSI value is above 70",
+     "t": "00:05:49"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Stop above the most recent key level.",
+     "quote": "The stop loss would be positioned above the most recent key level.",
+     "t": "00:05:49"
+    }
+   ],
+   "gaps": [
+    "RSI period is not stated",
+    "'A few pips' for the stop order is not given in gold terms",
+    "Swing low versus 200 SMA stop is left open",
+    "'Most recent key level' for the short stop is undefined",
+    "Whether the band touch alone or a close beyond it is required (long example says closed below)",
+    "Target for shorts is not stated separately"
+   ],
+   "similar_existing": [
+    "TL-02",
+    "RU-07"
+   ],
+   "similar_note": "Differs from TL-02 (mean reversion to the middle band) by the stop-order breakout entry and 1:1.3 target"
+  }
+ ]
+}

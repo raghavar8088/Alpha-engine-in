@@ -1,0 +1,48 @@
+{
+  "video": "UbIhJgth5uw", "channel": "The Trading Nexus", "title": "Head and Shoulders Pattern: Complete Trading Strategy (Normal + Inverse) with Real Gold Charts", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. Entry on a candle close beyond the neckline, stop beyond the right shoulder, target the measured move (head to neckline projected from the neckline), for both normal and inverse patterns; the pattern is described step by step. Pattern detection and buffers are judgement and are listed in gaps.",
+  "gave": "Head and shoulders (and inverse) neckline-close trade on 4-hour or daily charts with a measured-move target and stop beyond the right shoulder",
+  "strategies": [
+    {
+      "name": "Head and shoulders (4-hour / daily): candle closes beyond the neckline, stop beyond the right shoulder, target the measured move",
+      "category": "price_action",
+      "timeframes": ["4h", "1d"],
+      "indicators": [{"name": "Neckline", "settings": "line through the two reaction points between the peaks"}],
+      "summary": "After a clear trend, three peaks form with a head beyond both shoulders. When a candle closes beyond the neckline the trade is taken in the new direction. The stop goes beyond the right shoulder and the target is the head-to-neckline distance projected from the neckline.",
+      "long_entry": "Inverse pattern after a downtrend: a candle closes above the neckline.",
+      "short_entry": "Normal pattern after an uptrend: a candle closes below the neckline.",
+      "confirmation": "Full candle close beyond the neckline, not a wick; rising volume is helpful; optional conservative entry on a retest of the neckline.",
+      "stop": "Above the right shoulder (below it for the inverse).",
+      "target": "Measured move: head to neckline distance projected from the neckline (inverse: from the bottom of the head up to the neckline, projected upward from the breakout point).",
+      "rr": "At least 1.5 times reward to risk is the checklist wish.",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Risk 1% or less per trade.",
+      "session": "not stated",
+      "market_conditions": "A clear trend must precede the pattern; a pattern inside a sideways range means little.",
+      "avoid": "Selling at the right shoulder before the break; very small time frames.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "1% risk or less, reward at least 1.5 times risk; a stop always.",
+      "claims": "Gold inverse H&S on the monthly chart 2013-2020 reached the measured target of about 1,700 (hindsight example).",
+      "rules": [
+        {"kind": "setup", "label": "Three peaks", "tag": "E", "text": "Left shoulder, a higher head and a lower right shoulder.", "quote": "The pattern has three peaks, a left shoulder, a higher peak called the head, and a right shoulder.", "t": "00:00:01"},
+        {"kind": "setup", "label": "Neckline", "tag": "E", "text": "The neckline joins the two lows between the peaks (it may slope).", "quote": "Connect the two lows between the peaks, and you have the neckline.", "t": "00:00:47"},
+        {"kind": "filter", "label": "Prior trend", "tag": "E", "text": "There must be a clear trend before the pattern.", "quote": "Third, there must be a clear trend before the pattern.", "t": "00:01:30"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Short when a candle closes below the neckline.", "quote": "You enter short when a candle closes below the neckline.", "t": "00:01:30"},
+        {"kind": "entry", "label": "Full close", "tag": "E", "text": "The close must be a full candle beyond the neckline, not a wick.", "quote": "First, you need a full candle close beyond the neckline, not just a wick poking through.", "t": "00:01:30"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "Inverse pattern: buy when a candle closes above the neckline.", "quote": "You buy when a candle closes above the neckline.", "t": "00:03:35"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the right shoulder.", "quote": "Your stop loss goes above the right shoulder.", "t": "00:01:30"},
+        {"kind": "stop", "label": "Stop buffer", "tag": "I", "text": "In the worked example the stop is just above the shoulder (10 pips on EURUSD).", "quote": "The right shoulder is at 1.0925. So, your stop goes just above it at 1.0935.", "t": "00:02:11"},
+        {"kind": "target", "label": "Short target", "tag": "E", "text": "Project the head-to-neckline distance down from the neckline.", "quote": "For the target, measure the distance from the top of the head down to the neckline. Then project the same distance down from the neckline.", "t": "00:02:11"},
+        {"kind": "target", "label": "Long target", "tag": "E", "text": "Inverse: the head-to-neckline distance projected up from the breakout.", "quote": "measure the distance from the bottom of the head up to the neckline and project upward from the breakout point.", "t": "00:03:35"},
+        {"kind": "management", "label": "Retest option", "tag": "E", "text": "Optional conservative entry: wait for a retest of the neckline.", "quote": "The conservative entry is to wait for a retest.", "t": "00:02:11"},
+        {"kind": "timeframe", "label": "Timeframe", "tag": "E", "text": "4-hour and daily charts are more reliable than very small ones.", "quote": "Patterns on the 4-hour and daily charts are usually", "t": "00:05:40"},
+        {"kind": "risk", "label": "Risk", "tag": "E", "text": "Risk 1 percent or less with at least 1.5 times reward to risk.", "quote": "are you risking 1% or less with at least one and a half times reward to risk?", "t": "00:06:21"}
+      ],
+      "gaps": ["How a peak or shoulder is detected (swing size or bars) is not defined", "Shoulders need not be equal; no tolerance given", "'Clear trend' before the pattern is not measured", "Stop buffer beyond the shoulder not given for gold", "Close versus retest entry: close is the default, retest optional", "Volume confirmation is 'often' and not a rule", "Whether a trade is skipped when the measured move is under 1.5R is only a checklist wish", "Maximum age of the pattern and exit if the target is never reached are not stated", "Only the neckline close on 4-hour or daily is stated; exact entry timeframe for the desk is left to the coder"],
+      "similar_existing": ["TNK-01"], "similar_note": "TNK-01 also trades a 4-hour close through a line, but uses a swing trend line and a trailing exit; this uses a pattern neckline and a measured move."
+    }
+  ]
+}

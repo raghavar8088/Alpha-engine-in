@@ -1,0 +1,43 @@
+{
+  "video": "3pGWeS0_MZY", "channel": "FX Playbook", "title": "I Tried The \"London Open\" Strategy For A Week... And It Shocked Me", "language": "en",
+  "verdict": "complete",
+  "why": "Whole 8-minute video read. Fully mechanical London-open breakout: hourly Asian range, buy stop / sell stop, stop at the opposite side of the range, 1:2 target, no trailing. Shown on a forex pair (GBPUSD-like prices), generic to any market so it counts for gold.",
+  "gave": "a 1-hour Asian-range (last four candles) London-open pending-order breakout with the opposite range side as stop and a fixed 1:2 target",
+  "strategies": [
+    {
+      "name": "London open Asian-range (last four 1-hour candles) stop-order breakout, stop at the opposite side of the range, 1:2",
+      "category": "breakout",
+      "timeframes": ["1h"],
+      "indicators": [],
+      "summary": "Before London opens, mark the high and low of the last four Asian-session 1-hour candles. Place a buy stop above the high and a sell stop below the low; when one triggers, cancel the other. Stop sits at the opposite side of the range, target is 1:2, nothing else is managed.",
+      "long_entry": "Buy stop just above the Asian high (last four 1-hour candles).",
+      "short_entry": "Sell stop just below the Asian low.",
+      "confirmation": "none - no zones, no EMA, no bias",
+      "stop": "Buy: just below the Asian low. Sell: just above the Asian high.",
+      "target": "1:2 risk to reward (20 pip stop gives a 40 pip target)",
+      "rr": "1:2",
+      "trailing": "none",
+      "breakeven": "none (no partials)",
+      "sizing": "fixed 0.05 lot in the test",
+      "session": "London open, 7:00 MT4 time; Asian session candles before it",
+      "market_conditions": "not stated",
+      "avoid": "nothing is skipped; no cherry-picking",
+      "reentry": "not stated",
+      "max_trades": "one setup per day; the other pending order is cancelled once one triggers",
+      "risk_rules": "fixed lot size",
+      "claims": "one test week on a $100 account, ended about 7% up (1 win, 3 losses, a final win), shown as an experiment, not proof",
+      "rules": [
+        {"kind": "setup", "label": "Asian range", "tag": "E", "text": "On the 1-hour chart before London opens, mark the high and low of the last four Asian-session candles.", "quote": "On the 1 hour chart, before London opens, I'll mark the high and low of the last four Asian session candles.", "t": "00:00:01"},
+        {"kind": "entry", "label": "Pending stops", "tag": "E", "text": "Place a buy stop above the range high and a sell stop below the range low.", "quote": "Then I'll place a pending buy stop above the high and a pending sell stop below the low.", "t": "00:00:01"},
+        {"kind": "management", "label": "Cancel other", "tag": "E", "text": "When one order triggers, cancel the other and leave the trade to run.", "quote": "Whichever one gets triggered first, I'll cancel the other order and just let the trade run.", "t": "00:00:01"},
+        {"kind": "stop", "label": "Opposite side", "tag": "E", "text": "Stop goes at the opposite side of the Asian range: below the low for a buy, above the high for a sell.", "quote": "If the buy stop triggers, the stop goes right below the Asian low. If the sell stop triggers, the stop goes right above the Asian high.", "t": "00:00:45"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target is 1:2 risk to reward, with no trailing and no partials.", "quote": "mechanical with a 1:2 risk-to-reward. That means if my stop loss is 20 pips, I'm aiming for 40 pips.", "t": "00:01:26"},
+        {"kind": "session", "label": "London 7:00", "tag": "E", "text": "Orders are set before the London open, which is 7:00 on his MT4 server clock.", "quote": "As you can see, the London open is at 7:00 my MT4 time.", "t": "00:00:45"},
+        {"kind": "risk", "label": "One a day", "tag": "E", "text": "One setup per day with a fixed lot size.", "quote": "No guessing, no stress. Just one setup per day. Fix 0.05 lot size.", "t": "00:00:45"}
+      ],
+      "gaps": ["MT4 server time zone offset not given (7:00 MT4 time = London open, so the Asian window must be mapped by clock)", "which four 1-hour candles exactly (the four just before 7:00 MT4 is implied)", "size of the buffer above/below the range for the stop orders and stops", "what happens to an untriggered order at day end or after the session", "pending orders cancelled when? no expiry stated", "no minimum or maximum range filter"],
+      "similar_existing": ["PT-03"],
+      "similar_note": "PT-03 also trades the Asian range at the London open, but that is a sweep-and-flip; this one is a plain breakout with stop orders"
+    }
+  ]
+}

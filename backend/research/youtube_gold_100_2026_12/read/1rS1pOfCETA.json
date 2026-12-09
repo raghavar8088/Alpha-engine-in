@@ -1,0 +1,10 @@
+{
+ "video": "1rS1pOfCETA",
+ "channel": "The Trade Trekker",
+ "title": "This FREE TradingView Indicator Should Be Illegal 😳",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full. Every entry line, BOS/ChoCh label, stop and the three targets come from a third-party TradingView script ('market structure target tracker') whose formula is not given; only its input settings are stated (swing length 5, SL ATR x2, TP ATR x4/x8/x12, ATR 14). The higher-timeframe RSI above 40 filter does not name which higher timeframe.",
+ "gave": "A 5-minute BOS/ChoCh entry-line indicator plan with ATR multiples for stop and three targets, 33/33/34 exits and a break-even move after target 1",
+ "strategies": []
+}

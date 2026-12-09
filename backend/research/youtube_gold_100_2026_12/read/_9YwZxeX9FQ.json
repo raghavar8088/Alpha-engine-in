@@ -1,0 +1,10 @@
+{
+ "video": "_9YwZxeX9FQ",
+ "channel": "marketfeed",
+ "title": "Use AI to Backtest And Build Profitable Strategies | Step-by-Step Tutorial",
+ "language": "en",
+ "verdict": "not_applicable",
+ "why": "Read all. A tutorial on prompting ChatGPT to write Pine Script; the only strategy is a sample 9:15-9:30 opening-range breakout on Indian stocks and Nifty (5-minute close beyond the range, stop at the opposite side, exit 15:15), with no gold content and the creator showing it does not work on Nifty.",
+ "gave": "A ChatGPT-to-TradingView backtesting workflow with a sample Indian-market opening-range breakout",
+ "strategies": []
+}

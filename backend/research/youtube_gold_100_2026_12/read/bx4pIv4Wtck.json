@@ -1,0 +1,8 @@
+{
+  "video": "bx4pIv4Wtck", "channel": "fxalexg", "title": "This Trading Strategy Made Me $54,000 In Just 24 Hours", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Entry idea (a one-candle bullish/bearish engulfing of the last two candles at a 4-hour support/resistance zone with more than three touches, on 30 or 15 minutes) and a stop (under the low of the last two candles with room) are spoken, but the target is only 'structure levels' with multiple take profits and the zone quality is judged by eye. Example is AUD/CAD, generic. Read in full.",
+  "gave": "Engulfing candle at a 4-hour support/resistance zone with 3+ touches, entered on 30/15 minutes, stop under the last two candles, targets at structure levels",
+  "strategies": [],
+  "gaps": ["Stop buffer ('some breathing room') undefined", "Target is the next structure level with several partial take profits, no rule", "Zone drawing on the 4-hour not defined beyond 'more than three touches'", "'Other little details' of confirmation not given"]
+}

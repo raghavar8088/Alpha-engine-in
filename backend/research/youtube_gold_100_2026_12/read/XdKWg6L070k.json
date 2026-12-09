@@ -1,0 +1,109 @@
+{
+ "video": "XdKWg6L070k",
+ "channel": "Trading Pattern & Strategy Playbook",
+ "title": "💰XAUUSD Trading Strategy: How to Catch Explosive 1:15 Gold Rallies (Price Action & SMA 21)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Daily long-only breakout with buy stop above the signal candle's high, stop below its low and break-even at 1:1, but no profit target or exit rule is ever stated (outcomes of 1:2 to 1:15 are just shown). Read in full.",
+ "gave": "Daily 'gold surge' long: green candle closing above the last swing high and above SMA 21 near its high, buy stop above high, stop below low, break-even at 1:1",
+ "strategies": [
+  {
+   "long_entry": "buy stop slightly above the high of the signal candle",
+   "short_entry": "none: long only",
+   "confirmation": "close above the most recent swing high, above SMA 21, close near the high (almost no upper wick)",
+   "stop": "right below the candle's low",
+   "target": "not stated",
+   "rr": "outcomes shown 1:2 to 1:15, no rule",
+   "trailing": "not stated",
+   "breakeven": "move the stop to entry when price reaches 1:1",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "1:7, 1:5, 1:15, 1:4, 1:2 on hand-picked examples",
+   "name": "Daily gold surge long: breakout candle above swing high and SMA 21, buy stop over high, stop under low",
+   "category": "breakout",
+   "timeframes": [
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "SMA",
+     "settings": "21, close"
+    }
+   ],
+   "summary": "Long only. A strong green daily candle closes above the recent swing/pullback high, above the SMA 21 and near its high; place a buy stop just above the candle's high and the stop just below its low.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Long only",
+     "tag": "E",
+     "text": "Only long trades",
+     "quote": "Remember, this is a long only system, which means we only focus on buying opportunities",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "Breakout close",
+     "tag": "E",
+     "text": "Strong green candle closes above the most recent swing/pullback high",
+     "quote": "First, we need a strong green candle that closes clearly above the most recent swing high or pullback high.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "filter",
+     "label": "SMA 21",
+     "tag": "E",
+     "text": "Price above the 21-period SMA",
+     "quote": "Next, the price must be trading above the 21-period simple moving average to confirm we have the trend on our side.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "filter",
+     "label": "Close near high",
+     "tag": "I",
+     "text": "Candle should close near its high",
+     "quote": "For the best results, look for candles that close near their absolute high.",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy stop",
+     "tag": "E",
+     "text": "Buy stop slightly above the signal candle's high",
+     "quote": "We set a buy stop order slightly above the high to confirm continued strength.",
+     "t": "00:02:03"
+    },
+    {
+     "kind": "stop",
+     "label": "Candle low",
+     "tag": "E",
+     "text": "Stop just below the signal candle's low",
+     "quote": "The stop loss is placed right below the candle's low",
+     "t": "00:02:03"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "Move the stop to entry at 1:1",
+     "quote": "As soon as the price hits a one to one profit ratio, we move our stop loss to the entry price",
+     "t": "00:04:54"
+    }
+   ],
+   "gaps": [
+    "no profit target or exit rule",
+    "'strong' candle size not defined",
+    "'near the high' not defined numerically",
+    "buy-stop expiry (one day?) not stated",
+    "pending-order buffer above the high not stated",
+    "position size not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close existing daily long-only candle breakout"
+  }
+ ]
+}

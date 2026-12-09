@@ -1,0 +1,112 @@
+{
+ "video": "aQucDidjBh0",
+ "channel": "ETM FX",
+ "title": "Trade High/Low Of The Day | Sniper HLOD Strategy Guide",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "The continuation (candle flip) entry has a clear trigger and stop, but the daily 'extreme supply/demand zone' needs a judged range, the target is 'the extreme zone' by eye, and the reversal entry is offered as an alternative with no default. Examples are forex (AUDUSD stats).",
+ "gave": "A daily candle-flip method: daily supply/demand extreme zone, previous-day liquidity swept, then price crossing the daily open; stop at the day's high or low, target the extreme zone",
+ "strategies": [
+  {
+   "name": "Daily candle flip: after the previous day's high is swept at the top-quarter supply zone, enter below the daily open, stop at the day's high, target the extreme zone",
+   "category": "price_action",
+   "timeframes": [
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "Previous day high/low",
+     "settings": "liquidity to be absorbed"
+    }
+   ],
+   "summary": "The market must be in a daily extreme supply (top quarter of the range) or demand (bottom quarter) zone and sweep the previous day's high (low). The trade is taken when price then crosses back through the current day's open, with the stop at the day's extreme.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "AUDUSD Jun 2019 to Jun 2020: flips 77.27 percent, retests 63.33 percent, all 69.23 percent (claims).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Extreme zone",
+     "tag": "E",
+     "text": "An extreme supply is the top quarter of the range; extreme demand the bottom quarter.",
+     "quote": "What makes it extreme is the fact that it's located at the top quarter of the range.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "filter",
+     "label": "Sweep prior day",
+     "tag": "E",
+     "text": "For a short, price must absorb the previous day's high; for a long, the previous day's low.",
+     "quote": "if you're going bearish you'd want to see price absorb the previous day's high",
+     "t": "00:01:22"
+    },
+    {
+     "kind": "filter",
+     "label": "Prior day colour",
+     "tag": "E",
+     "text": "For a short the previous day must be a bullish day; otherwise the trade is void (mirror for longs).",
+     "quote": "This has to be a bullish day.",
+     "t": "00:03:28"
+    },
+    {
+     "kind": "entry",
+     "label": "Candle flip",
+     "tag": "E",
+     "text": "After the sweep, enter when price gets below (above) the current day's open.",
+     "quote": "You enter once price gets below or above the daily candle's open",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "stop",
+     "label": "Day extreme",
+     "tag": "E",
+     "text": "Stop at the current day's high (short) or low (long).",
+     "quote": "with your stop loss being placed at the current day high or low",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "target",
+     "label": "Extreme zone",
+     "tag": "E",
+     "text": "First take profit is the extreme zone on the other side.",
+     "quote": "Our first take profit would be this extreme zone right here.",
+     "t": "00:04:12"
+    },
+    {
+     "kind": "entry",
+     "label": "Reversal alternative",
+     "tag": "E",
+     "text": "Alternative: a retest of the day's high or low after the sweep on micro timeframes.",
+     "quote": "A reversal entry for this strategy will be price testing the current day's high or low post liquidity absorption.",
+     "t": "00:02:48"
+    }
+   ],
+   "gaps": [
+    "How the 'range' is drawn for the top/bottom quarter",
+    "The target 'extreme zone' is by eye; no pips or R",
+    "Flip and reversal entries are alternatives; he advises picking one",
+    "The micro timeframe for the reversal retest is not stated",
+    "Whether the daily open is the 00:00 broker open or another session open",
+    "Statistics (69.23 percent all, 77.27 percent flips) are forex AUDUSD June 2019 to June 2020"
+   ],
+   "similar_existing": [
+    "XI-10",
+    "AF-04"
+   ],
+   "similar_note": "Differs from XI-10 by the daily-open flip trigger and the day-extreme stop."
+  }
+ ]
+}

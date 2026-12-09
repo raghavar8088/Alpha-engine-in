@@ -1,0 +1,33 @@
+{
+  "video": "bItfkMUC490", "channel": "Tom Crown", "title": "Master BoS ChoCh Trading In UNDER 5 Minutes!", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (5 minutes, generic market, no timeframe). The trigger (change of character then a second break of structure) is stated, but the entry zone is offered as alternatives (fair value gap, horizontal level, fibonacci, optimal trade entry) with no default, and the stop is only 'below' or 'just above the high'. Target 3:1 is stated.",
+  "gave": "Break of structure and change of character explained, with a change of character plus a second break as confirmation, entry in a fair value gap or similar zone, 3:1 target",
+  "strategies": [
+    {
+      "name": "Change of character, then another break of structure, enter a fair value gap (or fib / level), stop beyond the high, 3:1",
+      "category": "smc",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Market structure (LuxAlgo)", "settings": "teaching aid only, not a rule source"}],
+      "summary": "Wait for a first change of character against the trend, then for a second break of structure in the new direction. Enter in a zone that formed (fair value gap, level, fib or optimal trade entry) and aim for 3:1.",
+      "long_entry": "After a bearish trend, a higher low and a break of the swing high (change of character) and then another higher high (break of structure): buy in the newly created fair value gap.",
+      "short_entry": "After an uptrend, a break below the swing low (change of character) and another lower low: sell in a resistance zone (horizontal level, fib retracement, fair value gap or optimal trade entry), stop just above the high.",
+      "confirmation": "A second break of structure after the change of character.",
+      "stop": "Long: 'below' (no level named); short: just above the high.",
+      "target": "3 to 1 risk to reward in the short example; 'resistance levels higher' for the long example.",
+      "rr": "3:1", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "A trend that has just shifted.",
+      "avoid": "Entering on the change of character alone (it can be a liquidity grab).",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Title says it improves win rate; no figures.",
+      "rules": [
+        {"kind": "setup", "label": "Wait for second break", "tag": "E", "text": "After a change of character wait for another break of structure.", "quote": "usually when you have a change of character you want to wait for another break of structure for confirmation", "t": "00:01:32"},
+        {"kind": "entry", "label": "FVG entry", "tag": "E", "text": "Long example: enter on the new fair value gap.", "quote": "you could look to enter on this newly created fair value Gap with your stop loss at below", "t": "00:02:17"},
+        {"kind": "entry", "label": "Zone choice", "tag": "E", "text": "For shorts the zone can be one of several things.", "quote": "anything really works for example you could use this horizontal level a fibber retracement a fair value Gap", "t": "00:03:41"},
+        {"kind": "stop", "label": "Above high", "tag": "E", "text": "Short stop just above the high.", "quote": "setting our stop loss just above the high we're going to aim for a 3 to1 risk to reward ratio", "t": "00:03:41"}
+      ],
+      "gaps": ["No default entry zone (gap, level, fib or optimal trade entry are all offered)", "Swing definition for structure is not given", "Long-side stop level is only 'below'", "Timeframe is never stated", "The long example targets 'resistance levels higher' with no number", "No session or filter rules"],
+      "similar_existing": ["XP-01", "TMA-01", "VAS-02"], "similar_note": "Close to XP-01 (break of structure then a retracement entry) but with no fixed entry zone."
+    }
+  ]
+}

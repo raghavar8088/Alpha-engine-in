@@ -1,0 +1,47 @@
+{
+  "video": "2aRWWAX7Ekg", "channel": "Soheil PKO", "title": "Try the BEST 1-Hour Trading Strategy (The Most Profitable Trading Strategy on 1H Timeframe)", "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full. The trigger is the colour change of a community TradingView indicator ('standard deviation and pole Gaussian filter' by LOXX) whose formula is not given, so the entry cannot be coded; the exit is also two alternatives (1.5R or a discretionary trail). The RSI (30) and MACD (24, 52) filters are stated. Generic, shown on EURUSD.",
+  "gave": "a 1-hour trade on the Gaussian filter line turning green (red) with RSI (30) beyond 50 and the MACD (24, 52) histogram the same colour, stop under the swing low, 1.5R or a trail",
+  "strategies": [
+    {
+      "name": "1-hour Gaussian-filter colour flip with RSI (30) beyond 50 and the MACD (24, 52) histogram agreeing, swing stop, 1.5R",
+      "category": "intraday",
+      "timeframes": ["1h"],
+      "indicators": [{"name": "Standard Deviation Gaussian Filter (LOXX)", "settings": "default; formula not given"}, {"name": "RSI", "settings": "length 30, no moving average"}, {"name": "MACD histogram", "settings": "fast 24, slow 52"}],
+      "summary": "When the Gaussian filter line turns green and RSI is above 50 and the MACD histogram is green, buy at the open of the next candle after the signal candle closes; shorts mirror it. Stop below the previous swing low (or the indicator line if the swing is far); target 1.5R or a price action trail.",
+      "long_entry": "the filter line turns green, RSI (30) above 50 and the MACD histogram green; enter at the open of the next candle after the signal candle closes",
+      "short_entry": "the line turns red, RSI below 50 and the MACD histogram red; enter at the next open",
+      "confirmation": "RSI and the MACD histogram both agree on the same candle",
+      "stop": "below the previous swing low, or below the indicator line when the swing is far; for shorts above the previous candle's open or the swing",
+      "target": "1.5R set in advance, or a price-action trailing stop (two alternatives)",
+      "rr": "1.5",
+      "trailing": "optional price-action trail instead of the 1.5R target",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "swing style, positions may be held overnight",
+      "avoid": "a signal not confirmed by both RSI and the MACD histogram",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "stop loss must always be placed",
+      "claims": "'high degree of accuracy' with no numbers",
+      "rules": [
+        {"kind": "setup", "label": "RSI settings", "tag": "E", "text": "RSI with length 30.", "quote": "for RSI length we set it at 30", "t": "00:01:26"},
+        {"kind": "setup", "label": "MACD settings", "tag": "E", "text": "MACD histogram only, fast 24 and slow 52.", "quote": "for the fast length we set it at 24 and for the slow length we set it at 52", "t": "00:01:26"},
+        {"kind": "entry", "label": "Long signal", "tag": "E", "text": "Buy when the filter line turns green with RSI above 50 and the MACD histogram green.", "quote": "for long positions RSI must be above 50 and macd histogram should be green", "t": "00:02:12"},
+        {"kind": "entry", "label": "Next open", "tag": "E", "text": "Enter at the open of the next candle after the signal candle closes.", "quote": "you must wait until this candle is closed and enter at the beginning of the next candle", "t": "00:02:12"},
+        {"kind": "stop", "label": "Swing stop", "tag": "E", "text": "Stop below the previous swing low, or below the indicator line when the swing is far.", "quote": "the stop loss for this trade can be placed below the previous swing low", "t": "00:02:54"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Target 1.5R, or trail by price action.", "quote": "you can set it in advance at a level that makes risk to the board ratio equals 1.5", "t": "00:02:54"}
+      ],
+      "gaps": [
+        "the Gaussian filter's formula and settings are not given (a community TradingView script by LOXX)",
+        "the exit is two alternatives (1.5R or a discretionary trail) with no default",
+        "which of the swing low or the indicator line is the stop is chosen by distance, 'far' is not defined",
+        "short stop varies ('above the opening price of the previous candle')",
+        "no session or gold-specific rule"
+      ],
+      "similar_existing": ["DT-01", "TL-01"], "similar_note": "an indicator-confirmed 1-hour trade like DT-01, but triggered by a closed-source filter, so it cannot be coded"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "video": "p1t9x-o5Lhg", "channel": "RBI FOREX", "title": "Best New York Strategy for Gold #goldtrading #xauusd #goldstrategy #forexgold", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. London session high/low marked, untouched until the New York open, then swept after it opens; 5-minute reclaim candle entry (1-minute MSS + FVG is the alternative model), stop beyond the reclaim candle, target the opposite London extreme or a mechanical 1:3. The time of the London/NY windows is given in New York time; bar counts for 'strong candle' are judgement.",
+  "gave": "New York gold: London high/low sweep after the NY open, 5-minute reclaim candle (or 1-minute MSS + FVG), stop beyond the candle, 1:3 minimum or the London extreme",
+  "strategies": [
+    {
+      "name": "Gold New York open: London high/low swept after 07:00 NY, a 5-minute strong candle closes back inside, stop beyond it, 1:3 minimum (or the London opposite extreme if farther)",
+      "category": "smc",
+      "timeframes": ["5m", "1m"],
+      "indicators": [{"name": "Session high/low", "settings": "London session 02:00-05:00 New York time"}],
+      "summary": "Mark the London high and low. If neither was taken before the New York session opens, wait for one to be swept after the open. A strong 5-minute candle that closes back inside (reclaims the London level) is the entry; stop goes beyond that candle and the target is the other London extreme or a mechanical 1:3, whichever is farther. A 1-minute market structure shift with a fair value gap is the stated alternative entry.",
+      "long_entry": "London low swept after the NY open; a strong 5-minute candle reclaims back above the London low; enter after it closes.",
+      "short_entry": "London high swept after the NY open; a strong 5-minute candle closes back below the London high; enter after it closes.",
+      "confirmation": "The reclaim must succeed on the first attempt and the candle must be a strong, healthy-bodied (often engulfing) one, not a small body with big wicks. Alternative: 1-minute market structure shift (last high broken) with a fair value gap, enter from the gap.",
+      "stop": "5-minute model: just beyond the reclaim candle (below its low for buys, above its high for sells). 1-minute model: below the 1-minute structure low (above the high for sells).",
+      "target": "Mechanical 1:3; if the opposite London extreme gives more than 1:3 (1:5, 1:6, 1:7) target that extreme instead.",
+      "rr": "minimum 1:3",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "1% risk per trade mentioned for the month example",
+      "session": "New York session 07:00-10:00 New York time (chart set to New York time zone); London 02:00-05:00",
+      "market_conditions": "not stated",
+      "avoid": "Skip the day if the London high or low is taken before the New York session opens (between the London close and the NY open). Skip if the first reclaim attempt is rejected and only the next candle reclaims.",
+      "reentry": "not stated", "max_trades": "not stated",
+      "risk_rules": "If risking 1% of the account per trade.",
+      "claims": "7 trades in one month on 5-minute: +3R, +3R, -1R, +3.5R shown but result +17R in a month (speaker says reliability is limited).",
+      "rules": [
+        {"kind": "setup", "label": "London range", "tag": "E", "text": "Mark the London session high and low before the New York open.", "quote": "So you have got the London high and the London low mark. Now this is the first thing that you have to do.", "t": "00:05:38"},
+        {"kind": "filter", "label": "Intact until NY", "tag": "E", "text": "Neither London extreme may be taken between the London close and the New York open; otherwise no trade that day.", "quote": "does not get taken or the London low does not get taken. If they're taken in that case we are not going to use this strategy", "t": "00:07:00"},
+        {"kind": "setup", "label": "Sweep after open", "tag": "E", "text": "Only after the New York session opens, look for a sweep of the London high or low.", "quote": "Only after the New York session opens, we'll look for a sweep of the high or the low.", "t": "00:07:00"},
+        {"kind": "entry", "label": "5m reclaim", "tag": "E", "text": "After the sweep, enter on the close of a 5-minute candle that reclaims back over the London level.", "quote": "What we want to see is a five minute candle that reclaims back above this London low.", "t": "00:12:35"},
+        {"kind": "filter", "label": "Strong candle", "tag": "E", "text": "The reclaim candle must be strong with a healthy body, not a small body with wicks both ways.", "quote": "we want to see a healthy candle, right? We want to see a healthy displacement.", "t": "00:16:55"},
+        {"kind": "filter", "label": "First attempt", "tag": "E", "text": "The reclaim must happen on the first attempt; if it is rejected and the next candle reclaims, skip.", "quote": "whenever the market is trying to reclaim it should be able to reclaim in the first attempt.", "t": "00:24:45"},
+        {"kind": "stop", "label": "Stop beyond candle", "tag": "E", "text": "Stop just beyond the reclaim candle.", "quote": "Stop loss will go just below this candle and our target is going to be same as I talked about before.", "t": "00:13:18"},
+        {"kind": "target", "label": "Mechanical 1:3", "tag": "E", "text": "If the London opposite extreme gives less than 1:3, target a mechanical 1:3.", "quote": "In that case, our target is not going to be London high. Our target is going to be a mechanical 1 is to3.", "t": "00:09:05"},
+        {"kind": "target", "label": "London extreme", "tag": "E", "text": "If the London extreme gives 1:5 or more, target it instead of 1:3.", "quote": "the London high is over here and it is giving me 1 is to 5, 1 is to 6, 1 is to 7, then we will be targeting that London high", "t": "00:09:46"},
+        {"kind": "entry", "label": "1m alternative", "tag": "E", "text": "Alternative: a 1-minute market structure shift with a fair value gap; enter from the gap, stop below the 1-minute structure low, target the London extreme.", "quote": "If that happens then you will make your entry from the fair value gap. Stop loss will go below the 1 minute structure low and the target will be the London high.", "t": "00:09:05"},
+        {"kind": "session", "label": "NY session", "tag": "E", "text": "Trade only inside the New York session, 07:00-10:00 New York time.", "quote": "And then we have got the New York session, which is from 7:00 a.m. to 10:00 a.m.", "t": "00:04:14"}
+      ],
+      "gaps": [
+        "Whether the 07:00 or the 09:30 New York time is the open from which the sweep must occur (the indicator session is 07:00-10:00)",
+        "What 'strong' candle means numerically (body vs range)",
+        "How many 5-minute bars must pass after the sweep before the reclaim still counts",
+        "Whether the trade is closed at the end of the NY session if neither stop nor target hits",
+        "Whether a single trade per day or several",
+        "Whether the 1-minute model or the 5-minute model is the default (the backtest uses 5 minutes only)"
+      ],
+      "similar_existing": ["XS-09", "RBF-01"], "similar_note": "XS-09 is a session sweep with 1-minute CISD and a 50% limit; this one enters at the close of a 5-minute reclaim candle, stop beyond it, mechanical 1:3 and the London extreme only when it is 1:5 or more."
+    }
+  ]
+}

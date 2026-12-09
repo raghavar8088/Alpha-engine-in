@@ -1,0 +1,41 @@
+{
+  "video": "s0mPbbzc0CU", "channel": "TraderNick", "title": "How to Catch 30 Pips a Day: The London Breakout Trading Strategy!", "language": "en",
+  "verdict": "complete",
+  "why": "Generic forex video (gold is mentioned as tradable at this time); read in full. Entry (a 5-minute close outside the pre-London range), stop (middle of the consolidation) and exit (at least 2:1, optional trailing) are spoken; the range is drawn by eye, so its exact bounds go to gaps.",
+  "gave": "A 5-minute London open breakout: mark the pre-London range, enter on the first close outside it, stop mid-range, 2:1 or trail",
+  "strategies": [
+    {
+      "name": "5-minute London breakout: first close outside the pre-London range, stop in the middle of the range, at least 2:1",
+      "category": "breakout",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "Session display", "settings": "London / New York session marker (display only)"}],
+      "summary": "Before the London open mark the high and low of the quiet range. After London opens, enter on the first 5-minute candle that closes outside the range, with the stop in the middle of the range and a target of at least twice the risk.",
+      "long_entry": "A 5-minute candle closes above the pre-London range high.",
+      "short_entry": "A 5-minute candle closes below the pre-London range low.",
+      "confirmation": "none beyond the close outside the range",
+      "stop": "Somewhere in the middle of the consolidation range.",
+      "target": "At least 2:1; optional trailing of the stop behind market structure instead of a fixed target.",
+      "rr": "at least 2:1",
+      "trailing": "Optional: trail the stop behind market structure (higher lows) candle by candle.",
+      "breakeven": "not stated", "sizing": "not stated",
+      "session": "London open, 3:00 am US Eastern (8 to 9 am London time); range marked from about 2:30 am Eastern.",
+      "market_conditions": "Quiet range-bound Asian price action before an explosive London break.",
+      "avoid": "Not stated; the speaker says not every day wins.",
+      "reentry": "After a stop-out, look for a new breakout later in the session (for example the New York session).",
+      "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "About 35 pips in 50 minutes on one GBPUSD example; the title says 30 pips a day.",
+      "rules": [
+        {"kind": "timeframe", "label": "5-minute", "tag": "E", "text": "Charts are 5-minute.", "quote": "basically we're looking at a 5minute chart", "t": "00:00:04"},
+        {"kind": "setup", "label": "Pre-London range", "tag": "E", "text": "Before London opens mark the extreme high and low of the quiet range.", "quote": "it seems like price has caught in a range between these two extreme highs and lows", "t": "00:02:55"},
+        {"kind": "session", "label": "London open", "tag": "E", "text": "London opens at 3:00 am US Eastern.", "quote": "which is again 3:00 a.m. us Eastern and usually 8: to 9:00 a.m. uh London time", "t": "00:10:35"},
+        {"kind": "entry", "label": "Close outside", "tag": "E", "text": "Enter on the first candle that closes outside the consolidation, either side.", "quote": "we waited for a candle to close outside of our consolidation zone right", "t": "00:06:24"},
+        {"kind": "stop", "label": "Mid-range stop", "tag": "E", "text": "Stop in the middle of the consolidation range.", "quote": "we could put our stops here somewhere in the middle of this consolidation", "t": "00:05:03"},
+        {"kind": "target", "label": "2 to 1", "tag": "E", "text": "Target at least twice the risk.", "quote": "I'm looking for at least a 2 to one", "t": "00:05:03"},
+        {"kind": "management", "label": "Trail", "tag": "E", "text": "Optionally trail the stop behind market structure instead of a hard target.", "quote": "I may actually look to Trail stops so for example maybe at this point my stop loss was here", "t": "00:09:15"},
+        {"kind": "setup", "label": "Gold", "tag": "E", "text": "Gold is named as a tradable instrument at this time.", "quote": "you can also trade gold during this time because the volume on all of these assets will be high", "t": "00:05:44"}
+      ],
+      "gaps": ["How the range high and low are found (which candles, Asian session or the hour before London) is by eye", "Where exactly 'the middle' stop sits when the range is wide (the example stop was 26 pips)", "Whether to enter at the close or the next open is not stated", "Whether the pre-London range is the full Asian session or only the quiet period before 3 am", "No cut-off time for taking the breakout, no maximum range size", "Trailing rule is discretionary (structure lows), so the fixed 2:1 version is the codable one", "No gold-specific numbers"],
+      "similar_existing": ["TST-01", "XB-04", "FXP-01"], "similar_note": "Same idea as TST-01 and XB-04 (London range break); differs by a 5-minute close, a mid-range stop and 2:1."
+    }
+  ]
+}

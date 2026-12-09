@@ -1,0 +1,44 @@
+{
+  "video": "OCNj3jRoogM", "channel": "XAUUSD Global", "title": "Asian Range Breakout Strategy: Don't Trade Gold Without This Setup (Beginner to Pro)", "language": "en",
+  "verdict": "complete",
+  "why": "Read all of it. Gold-specific: clock-defined Asian range, 15-minute close outside in a stated window, entry at the close, stop at the range middle, target one range beyond the edge (or 2R), time stop at noon, size filter. The speaker himself says the plain rule is not an edge.",
+  "gave": "Gold Asian range 19:00-02:00 New York, 15-minute close outside it between 02:00 and 05:00 New York, stop at the middle, target one range size beyond the edge, noon time stop",
+  "strategies": [
+    {
+      "name": "Gold Asian range (19:00-02:00 NY) 15-minute close outside in 02:00-05:00 NY, stop at the middle, one range beyond the edge, noon time stop",
+      "category": "breakout",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "Asian range", "settings": "highest high and lowest low from 19:00 to 02:00 New York time; size also compared with the 14-day average daily range"}],
+      "summary": "Measure the Asian range from 19:00 to 02:00 New York. If its size is a normal 25-45% of the 14-day average daily range, enter at the close of the first 15-minute candle that closes outside it between 02:00 and 05:00 New York. Stop at the middle of the range, target one range size beyond the broken edge, close at noon.",
+      "long_entry": "A 15-minute candle closes above the Asian high between 02:00 and 05:00 New York; buy at that close.",
+      "short_entry": "A 15-minute candle closes below the Asian low in the same window; sell at that close.",
+      "confirmation": "A wick outside is not enough; first attempt on that side only.",
+      "stop": "At the middle of the Asian range (if price gets back to the middle the break failed).",
+      "target": "One range size beyond the broken edge; or a fixed reward like 2R.",
+      "rr": "About 1.84 in the 12 November example; the measured move is about 1.8x the risk",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "London window 02:00-05:00 New York; time stop at noon New York",
+      "market_conditions": "Range size 25-45% of a normal day; small ranges lose, large ranges rarely reach the target.",
+      "avoid": "Range under 25% or over 45% of the average day; second attempt on the same side; big US news before the target (take profit early or skip).",
+      "reentry": "One attempt per side; do not sell the same low again after a failed break.",
+      "max_trades": "One attempt per side",
+      "risk_rules": "not stated",
+      "claims": "His test: 253 trades from July 2024 to November 2026, 104 targets, 98 stops, 51 noon exits, +18.9R (about 0.07R a trade); lost in 2024, nearly flat in 2025; he says it is not an edge on its own.",
+      "rules": [
+        {"kind": "setup", "label": "Asian range", "tag": "E", "text": "The Asian range runs from 19:00 to 02:00 New York time; skip the first hour after the 18:00 reopen.", "quote": "In this lesson, it runs from 19:00 to 02:00, New York time. We skip the first hour after the 18:00 reopen, because it's thin and jumpy.", "t": "00:00:43"},
+        {"kind": "filter", "label": "Range size", "tag": "E", "text": "Measure the range against the average daily range of the last 14 days.", "quote": "So compare it with the average daily range of the last 14 days.", "t": "00:02:47"},
+        {"kind": "filter", "label": "Normal size", "tag": "E", "text": "Trade only when the range is 25-45% of an average day; skip small or large.", "quote": "Is the range marked from 19:00 to 02:00 New York, and is it normal size, 25 to 45% of an average day? If not, skip it.", "t": "00:08:59"},
+        {"kind": "entry", "label": "Close outside", "tag": "E", "text": "A 15-minute candle closes outside the range between 02:00 and 05:00 New York; a wick is not enough.", "quote": "between 02:00 and 05:00 New York, a fifteen minute candle closes outside the range. A wick outside is not enough.", "t": "00:03:28"},
+        {"kind": "entry", "label": "Enter at close", "tag": "E", "text": "Enter at that close.", "quote": "Two: enter at that close.", "t": "00:03:28"},
+        {"kind": "stop", "label": "Middle stop", "tag": "E", "text": "Stop inside the range at the middle.", "quote": "Three: the stop goes inside the range, at the middle.", "t": "00:03:28"},
+        {"kind": "target", "label": "One range", "tag": "E", "text": "Target one range size beyond the broken edge (or a fixed reward like 2R).", "quote": "The classic one is a measured move: one range size beyond the broken edge. Or you can aim for a fixed reward, like 2R.", "t": "00:04:09"},
+        {"kind": "exit", "label": "Noon stop", "tag": "E", "text": "Close open trades at noon New York.", "quote": "Use a time stop: most of the work is done by noon.", "t": "00:08:59"},
+        {"kind": "risk", "label": "One attempt", "tag": "E", "text": "One attempt per side; do not sell the same low again after a failed break.", "quote": "One attempt per side. If the first break fails, don't sell the same low again.", "t": "00:08:17"},
+        {"kind": "filter", "label": "News", "tag": "E", "text": "On big US data days take profit before the release or skip the day.", "quote": "On big data days, take profit before the release, or skip the day.", "t": "00:08:17"}
+      ],
+      "gaps": ["daylight-saving handling of New York time", "exact position size", "whether a time stop at noon is 12:00 New York", "the exact news calendar (desk has none)", "pro variants (retest entry, opposite-side fade) are options without a default"],
+      "similar_existing": ["XI-07", "XB-04"],
+      "similar_note": "Like XI-07 and XB-04 but with the range 19:00-02:00 NY, size filter, stop at the middle and a measured-move target."
+    }
+  ]
+}

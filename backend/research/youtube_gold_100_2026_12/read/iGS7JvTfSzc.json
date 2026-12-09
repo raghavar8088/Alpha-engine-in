@@ -1,0 +1,45 @@
+{
+  "video": "iGS7JvTfSzc", "channel": "Jesse Rogers | Casper Trading", "title": "The Simplest 1-Minute Scalping Strategy For Beginners", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. 9:30 New York 5-minute candle high and low, 1-minute energetic close beyond it, a fair value gap through the level, entry when the third candle closes, stop at the first candle's low that closed outside the range, fixed 2:1. Generic (futures example), found for gold. The short side is not shown, only implied by 'looking for a buy since we broke the high'.",
+  "gave": "The 'First Candle Rule': the 9:30 ET 5-minute candle range, a 1-minute break with a fair value gap, market entry at the third candle's close, stop at the first closing candle outside the range, fixed 2:1",
+  "strategies": [
+    {
+      "name": "9:30 New York 5-minute candle range, 1-minute close out of it with a fair value gap, in at the gap's third candle close, stop at the first outside candle's low, 2:1",
+      "category": "breakout",
+      "timeframes": ["5m", "1m"],
+      "indicators": [{"name": "Fair value gap", "settings": "3-candle gap between the first candle's wick and the third candle's wick"}],
+      "summary": "Mark the high and low of the 9:30 a.m. New York 5-minute candle. On the 1-minute chart wait for an energetic candle that closes outside it (not just a wick) leaving a fair value gap; when the third candle of the gap closes, enter. Stop at the low of the first candle that closed outside the range; target a fixed 2:1.",
+      "long_entry": "A 1-minute candle closes above the 9:30 5-minute high with a bullish fair value gap; buy when the third candle of the gap has closed.",
+      "short_entry": "Not shown; presumably the mirror below the low (inferred, not stated)",
+      "confirmation": "Break must be an energetic close beyond the level, not a wick; fair value gap through the level",
+      "stop": "Low of the first candle that closed outside of the range (high for a short)",
+      "target": "Fixed 2:1 risk to reward",
+      "rr": "2:1",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "One contract in the backtest",
+      "session": "Opening 5-minute candle at 9:30 a.m. New York; the goal is to find the trade in under 90 minutes",
+      "market_conditions": "not stated",
+      "avoid": "Breaks made only by a wick",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Fixed 2:1 target",
+      "claims": "17 trades in a month, 64 percent profitable, 8,180 dollars with one contract (claim, futures)",
+      "rules": [
+        {"kind": "setup", "label": "Levels", "tag": "E", "text": "Mark the high and low of the 9:30 a.m. New York 5-minute candle; they are the only levels of the day.", "quote": "Step number one is to draw the high and the low of the 9:30 a.m. Eastern Standard Time 5minut candle.", "t": "00:00:02"},
+        {"kind": "timeframe", "label": "1-minute chart", "tag": "E", "text": "Switch to the 1-minute chart and wait for a break.", "quote": "we're going to head to the one minute chart and wait for a break.", "t": "00:00:44"},
+        {"kind": "filter", "label": "Energetic close", "tag": "E", "text": "The break must be an energetic push, not just a wick.", "quote": "we want to make sure that it's not just a wick. It is very important that we get an energetic push", "t": "00:00:44"},
+        {"kind": "setup", "label": "FVG", "tag": "E", "text": "Displacement is confirmed by a fair value gap through the level.", "quote": "The pattern we're going to use to confirm our displacement entry is called a fair value gap.", "t": "00:02:07"},
+        {"kind": "entry", "label": "Third candle", "tag": "E", "text": "Enter once the third candle of the fair value gap has closed.", "quote": "as soon as that third candle closes in the fair value gap, you are good to enter your trade.", "t": "00:02:51"},
+        {"kind": "entry", "label": "Long on high", "tag": "E", "text": "A break above the high means look only for buys.", "quote": "So, since we broke through the high, we're going to be looking for a buy position.", "t": "00:02:51"},
+        {"kind": "stop", "label": "First outside", "tag": "E", "text": "Stop at the low of the first candle that closed outside the range.", "quote": "you're going to put it at the first candle's low that closed outside of the range.", "t": "00:02:51"},
+        {"kind": "target", "label": "2:1", "tag": "E", "text": "Fixed 2:1 risk to reward target.", "quote": "we're just going to go for a fixed 2:1 risk-to-reward.", "t": "00:03:33"},
+        {"kind": "session", "label": "90 minutes", "tag": "E", "text": "The search for the trade is meant to take under 90 minutes a day.", "quote": "The goal of this strategy is to find winning trades using three simple steps in less than 90 minutes per day.", "t": "00:00:02"}
+      ],
+      "gaps": ["Short side is not shown, only the mirror is implied", "Whether the 90 minutes after 9:30 is a hard cutoff for entries is not stated", "Whether the entry must be at market or a limit in the gap is not stated (market at the third candle close is implied)", "How 'energetic' is measured is not defined", "Max trades per day and what happens if the first break fails are not stated", "Gold has no 9:30 ET open candle of its own; the New York clock is simply applied", "A later 'break' after a fake-out is not discussed"],
+      "similar_existing": ["JR-01", "JR-03"],
+      "similar_note": "Same channel's JR-03 (9:30-9:35 range, 1-minute FVG break, market entry, 2R): the same rules as JR-03 as far as stated."
+    }
+  ]
+}

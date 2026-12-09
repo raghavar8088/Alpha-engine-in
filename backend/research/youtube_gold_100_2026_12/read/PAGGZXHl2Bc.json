@@ -1,0 +1,124 @@
+{
+ "video": "PAGGZXHl2Bc",
+ "channel": "Hardik Sharma",
+ "title": "I Backtested Gautam Jha's 1:200 Gold Trading Strategy… Does It Work?",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Read all. The strategy is stated in the first 2.5 minutes: previous-day high/low break, two back-to-back candles, entry on the break of the first candle low, stop above the previous red candle, target the previous swing with 80% booked and 20% trailed, stop after two stops. The rest is backtest results (manual, MT5, TradingView) that lose.",
+ "gave": "A 1-minute previous-day high/low liquidity-sweep short/long: two consecutive candles then a break of the first candle, 80/20 exit at the prior swing",
+ "strategies": [
+  {
+   "name": "1m previous-day high/low break, two back-to-back reversal candles, entry on break of the first candle, stop at the previous candle, 80% at prior swing and 20% trailed",
+   "category": "smc",
+   "timeframes": [
+    "1d levels",
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "Mark yesterday's high and low. When price breaks one and then prints two consecutive opposing-colour candles beyond the level, enter when the first of them is broken. Stop goes above the preceding red candle high; 80% of the position exits at the previous swing, 20% is trailed.",
+   "long_entry": "After a break of the previous-day low, two back-to-back green candles beyond the level; enter when the second breaks the high of the first.",
+   "short_entry": "After a break of the previous-day high, two back-to-back red candles beyond the level; short when the low of the first red candle breaks.",
+   "confirmation": "Creator suggests optionally using the 5-minute chart, volume and VWAP for a double check (not part of the base rules).",
+   "stop": "Above the high of the previous red candle (below for longs).",
+   "target": "Previous price swing: book 80% there and trail the remaining 20%.",
+   "rr": "Claimed up to 1:200 by the original creator; the video itself suggests 1:2 or 1:3 as realistic",
+   "trailing": "20% of the position trailed, method not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Price far from the marked levels; sideways markets (suggested to check the trend on a larger chart).",
+   "reentry": "not stated",
+   "max_trades": "Stop trading for the day after two back-to-back stop losses",
+   "risk_rules": "not stated",
+   "claims": "Original claim 1:200 risk-reward; this video's tests: manual win rate 37.5% and net +5.82%, MT5 about 46% wins and a large loss, TradingView 18.3% wins and -30.23%",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Levels",
+     "tag": "E",
+     "text": "Mark the high and low of the previous day on the 1-day chart.",
+     "quote": "karant laaiv maarket kaindal se ek din pahale vaalee kaindal ke haaee end lo maark kar lo",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "timeframe",
+     "label": "1m entry",
+     "tag": "E",
+     "text": "Mark levels on the daily chart, enter on the 1-minute chart.",
+     "quote": "van de pe ham leval maarking karenge end 1 minat pe ham entree lenge",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "filter",
+     "label": "Distance",
+     "tag": "E",
+     "text": "Avoid the trade if price is far from the levels.",
+     "quote": "levals se kaaphee door hai to tred avoid karanaa",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Short when the low of the first of two consecutive red candles breaks.",
+     "quote": "pharst red kaindal kaa lo brek hote hee ham short tred lenge",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "I",
+     "text": "Mirror for longs after a break of the lower level with two consecutive green candles.",
+     "quote": "yahaan pe leval ke biyond baik too baik do green kaindals banatee dikhe",
+     "t": "00:02:20"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop above the high of the previous red candle.",
+     "quote": "stop los preeviyas red kaindal ke haaee ke oopar rahegaa",
+     "t": "00:02:20"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the previous swing and book 80% there.",
+     "quote": "preeviyas praais sving pe ham 80% prophit buk kar lenge",
+     "t": "00:02:20"
+    },
+    {
+     "kind": "management",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Trail the remaining 20%.",
+     "quote": "end baakee 20% prophits ham trel karenge",
+     "t": "00:02:20"
+    },
+    {
+     "kind": "risk",
+     "label": "Daily stop",
+     "tag": "E",
+     "text": "Stop trading for the day after two back-to-back stop losses.",
+     "quote": "stretajee ke hisaab se agar hamaare do baik too baik stop loses hit ho gae to ham us din ke lie treding stop kar denge",
+     "t": "00:02:20"
+    }
+   ],
+   "gaps": [
+    "Whether the 'previous red candle' for the stop is the first or the preceding candle is unclear",
+    "How the previous swing is defined and measured is not stated",
+    "How the 20% is trailed is not stated",
+    "Whether the two candles must be fully beyond the level or only after the break is loose",
+    "Long side only described by mirror",
+    "No time-of-day filter",
+    "Entry on break of the first candle (stop order) versus on close is not stated"
+   ],
+   "similar_existing": [
+    "BG-02"
+   ],
+   "similar_note": "Related liquidity-sweep scalps on the existing list; this one is keyed on previous-day high/low plus two consecutive candles on the 1-minute chart."
+  }
+ ]
+}

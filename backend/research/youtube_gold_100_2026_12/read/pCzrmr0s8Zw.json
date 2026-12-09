@@ -1,0 +1,52 @@
+{
+  "video": "pCzrmr0s8Zw", "channel": "Jdub Trades", "title": "The 1D Pattern I Will Use For Life (The 3-Step Strategy, 1D, 15M, 5M)", "language": "en",
+  "verdict": "complete",
+  "why": "Previous-day high/low boxed on 15 minutes; a 5-minute candle close beyond the box; a retest with a confirmation candle on 1 minute; stop just beyond the level; fixed 1:2. The 'confirmation / weak price action' candle is only described loosely (listed in gaps). Examples are stocks; the method is generic and works on gold.",
+  "gave": "Previous-day high/low break and retest: 5-minute close beyond the box, 1-minute retest and confirmation, stop beyond the level, 1:2",
+  "strategies": [
+    {
+      "name": "Previous-day high/low break and retest: 5-minute close beyond the 15-minute box, 1-minute retest candle, stop just beyond the level, 1:2",
+      "category": "breakout",
+      "timeframes": ["1d", "15m", "5m", "1m"],
+      "indicators": [],
+      "summary": "Mark the previous day's high and low and box each from the wick to the body on the 15-minute chart. Wait for a 5-minute candle to close beyond the box, then for a retest of the level on the 1-minute chart with buyers (sellers) stepping back in. Enter near the level, stop just beyond it, target a fixed 1:2.",
+      "long_entry": "A 5-minute candle closes above the previous day high; price returns to retest that level and a confirmation candle shows buyers stepping in; enter long near the level.",
+      "short_entry": "Mirror: a 5-minute close below the previous day low, retest from below, a weak candle (upper wick) with sellers stepping in; enter short close to the level.",
+      "confirmation": "A confirmation candle at the retest (weak price action such as an upper wick for shorts); optional extra confirmation on higher time frames.",
+      "stop": "Just beyond the previous day's high or low (underneath it for longs, just above it for shorts).",
+      "target": "Fixed 1:2 risk to reward (minimum), back toward the high of day and beyond for longs.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Fixed dollar risk per trade (example $100 to make $200).",
+      "session": "Market open; examples show the break in the first minutes of the open.",
+      "market_conditions": "Continuation setup after a clear break; the reversal setup is a separate method he does not teach here.",
+      "avoid": "Entering without a candle close beyond the level; bias is not predicted, he waits for the reaction.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Minimum 1:2 on every trade.",
+      "claims": "Shows close to $90,000 profit in 30 days (not typical, his words).",
+      "rules": [
+        {"kind": "setup", "label": "PDH / PDL", "tag": "E", "text": "Mark the previous day's high and low.", "quote": "Step number one, mark out the high and low on the daily candle.", "t": "00:05:01"},
+        {"kind": "setup", "label": "Box", "tag": "E", "text": "On the 15-minute chart draw each level as a zone, from the wick to the body.", "quote": "I like drawing areas of price. So what I'm going to do here is box in our previous day highs.", "t": "00:05:42"},
+        {"kind": "entry", "label": "5m close", "tag": "E", "text": "Wait for a 5-minute candle close beyond the box.", "quote": "I like waiting for a 5minute candle close below these key levels.", "t": "00:07:04"},
+        {"kind": "entry", "label": "Retest", "tag": "E", "text": "After the close, wait for price to retest the level.", "quote": "What we now want to do is wait for the retest for continuation towards the downside.", "t": "00:08:30"},
+        {"kind": "entry", "label": "1m retest", "tag": "E", "text": "Look for the retest on the 1-minute chart.", "quote": "So now we can head on to the one minute time frame to look for really a retest off our previous day highs", "t": "00:12:48"},
+        {"kind": "entry", "label": "Entry/stop", "tag": "E", "text": "Enter close to the level with the stop just beyond it (short example).", "quote": "We have our entry close to our previous day lows with a stop just to break above.", "t": "00:09:12"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "For longs the stop sits underneath the previous day high.", "quote": "Stops are going to be underneath our previous day highs and our targets are going to be back towards high of day and above.", "t": "00:09:55"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Fixed 1:2 target.", "quote": "which is normally a 1:2 risk-to-reward ratio", "t": "00:09:12"}
+      ],
+      "gaps": [
+        "Exact wick-to-body box edges (which side is the trigger line for the 5-minute close)",
+        "What counts as a confirmation candle at the retest (upper wick, engulfing, strong close)",
+        "How many bars the retest may take and whether a missing retest cancels the trade",
+        "Exact stop buffer ('just to break')",
+        "Time window after the open and daily trade limit",
+        "Whether the 1-minute step is required or optional ('if you want extra confirmation')",
+        "Gold day boundary for the previous-day high and low"
+      ],
+      "similar_existing": ["TS-04", "VAS-01", "BO-02"],
+      "similar_note": "Previous-day level break and retest; differs by the 5-minute close beyond a boxed level, 1-minute retest and a fixed 1:2."
+    }
+  ]
+}

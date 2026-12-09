@@ -1,0 +1,124 @@
+{
+ "video": "JbqoJqnrM-Y",
+ "channel": "TradeSmart",
+ "title": "Simple MACD + 200 EMA Trading Strategy Tested 900x Times",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (price beyond the 200 EMA, MACD pullback across the zero line then a cross back), stop (2 x ATR) and exit (2:1 target) are spoken; MACD and ATR settings are not. Read in full; generic market tested on 5, 15 and 30 minute charts, 30 minutes was the main test.",
+ "gave": "a 30-minute MACD pullback in the EMA 200 trend, stop 2 x ATR, target 2:1",
+ "strategies": [
+  {
+   "long_entry": "Price above the 200 EMA, MACD pulled back below the zero line, then the next cross up.",
+   "short_entry": "Price below the 200 EMA, MACD above the zero line, then a cross back down.",
+   "confirmation": "not stated",
+   "stop": "2 x ATR from entry (example ATR 85 gives 170).",
+   "target": "2 x the risk (2:1).",
+   "rr": "2:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Optional improvements: too much volatility, many 200 EMA crosses within about 20 candles, price too far from the 200 EMA, two signals within 20 bars.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "30-minute 2:1 over 100 trades: 35 wins, 65 losses, about +8%; best of the nine tests was 15-minute 1:1; he would not recommend it for live trading as is.",
+   "name": "MACD pullback in the EMA 200 trend (30-minute): cross back through the zero line, stop 2 ATR, 2:1",
+   "category": "intraday",
+   "timeframes": [
+    "30m",
+    "15m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "200"
+    },
+    {
+     "name": "MACD",
+     "settings": "not stated (zero line and signal cross)"
+    },
+    {
+     "name": "ATR",
+     "settings": "period not stated"
+    }
+   ],
+   "summary": "With price above the 200 EMA, wait for MACD to pull back below its zero line and then cross up again; buy at that candle with a stop 2 ATR away and a target 2x the risk. Shorts are the mirror.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "EMA 200 side",
+     "tag": "E",
+     "text": "Longs need price above the 200 EMA.",
+     "quote": "for a long position you need the price to be above the 200 dma you need a pullback from the macd below",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "entry",
+     "label": "MACD cross",
+     "tag": "E",
+     "text": "After MACD has pulled back below the zero line, enter on the next cross up.",
+     "quote": "the zero line it happened right here and we wait for the next cross up",
+     "t": "00:01:34"
+    },
+    {
+     "kind": "entry",
+     "label": "Short side",
+     "tag": "E",
+     "text": "Shorts: price below the 200 EMA, MACD above the zero line, then a cross back down.",
+     "quote": "you have the price going below the 200 dma you can see macd is crossing above the zero line and made a cross back down on this candle",
+     "t": "00:03:02"
+    },
+    {
+     "kind": "stop",
+     "label": "2 ATR",
+     "tag": "E",
+     "text": "The risk (stop distance) is 2 times ATR.",
+     "quote": "the risk is going to be two times atr so the atr value here is 85.",
+     "t": "00:01:34"
+    },
+    {
+     "kind": "target",
+     "label": "2:1",
+     "tag": "E",
+     "text": "Target twice the risk.",
+     "quote": "you are targeting a two to one risk to reward ratio",
+     "t": "00:01:34"
+    },
+    {
+     "kind": "timeframe",
+     "label": "30 minutes",
+     "tag": "E",
+     "text": "Main test on the 30-minute chart (also 15m and 5m).",
+     "quote": "on the 30 minute time frame with the risk to reward two to one we gained around eight percent",
+     "t": "00:05:01"
+    },
+    {
+     "kind": "filter",
+     "label": "Too frequent",
+     "tag": "E",
+     "text": "Optional improvement: skip when two signals come within 20 bars (choppy).",
+     "quote": "if you get two frequent trade signals i would say two within 20 bars you don't want to enter because",
+     "t": "00:05:42"
+    }
+   ],
+   "gaps": [
+    "MACD settings not stated (presumably default 12 26 9)",
+    "ATR period not stated",
+    "Whether the cross must be a signal-line cross is implied, not defined",
+    "Exact entry price (close of the cross candle) implied",
+    "Optional filters have no numeric thresholds except 20 bars",
+    "No session filter",
+    "Fees and spread ignored"
+   ],
+   "similar_existing": [
+    "TL-01",
+    "DT-01",
+    "RU-01"
+   ],
+   "similar_note": "Same family as TL-01/DT-01/RU-01 (MACD cross in the EMA 200 trend); differs by requiring a pullback across the zero line, a 2 ATR stop and a 2:1 target."
+  }
+ ]
+}

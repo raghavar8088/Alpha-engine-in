@@ -1,0 +1,41 @@
+{
+  "video": "Zc8G2VFAYJc", "channel": "The Trading Guide", "title": "Gold / XAUUSD scalping trading strategy for high profits", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (engulfing or hammer at a broken round-number level on a pullback, London), stop (pullback low) and target (next round number) are all spoken; the long side is shown and the short is a mirror not spoken. News avoidance needs a calendar and is only an optional filter.",
+  "gave": "5-minute London round-number retest: broken level, pullback, bullish engulfing or hammer, stop at the pullback low, target the next $5 round number",
+  "strategies": [
+    {
+      "name": "Gold 5-minute London round-number retest: engulfing or hammer after a break, stop at the pullback low, target the next round number",
+      "category": "price_action",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "Round number levels", "settings": "every 5 dollars"}, {"name": "EMA", "settings": "20, optional second confirmation"}],
+      "summary": "A support or resistance level at a round number is broken by large candles in the London session, price pulls back to it, and a bullish engulfing or hammer at the level is the entry. Stop below the pullback low; target the next higher round number.",
+      "long_entry": "after the level breaks upward with large bullish candles in London, price returns to the level and forms a bullish engulfing or a hammer; enter on it",
+      "short_entry": "not stated (the video shows longs only)",
+      "confirmation": "optional EMA 20 bounce",
+      "stop": "the lowest low of the pullback",
+      "target": "the next higher round number",
+      "rr": "example 1 to 3.72; not fixed",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "1 percent risk in the backtest", "session": "London session",
+      "market_conditions": "a round-number support or resistance that was just broken",
+      "avoid": "no trade when a news event is due",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "1 percent per trade",
+      "claims": "86 percent win rate over 100 trades, July to November (a seller's backtest, a claim)",
+      "rules": [
+        {"kind": "timeframe", "label": "5-minute", "tag": "E", "text": "Trade the 5-minute chart", "quote": "this video is an overview of my gold scalping strategy for the 5 minutes time frame", "t": "00:00:02"},
+        {"kind": "setup", "label": "Round numbers", "tag": "E", "text": "Levels at every five dollars", "quote": "the distance are set to 5. this means a line will be displayed in the chart at every five dollar round number level", "t": "00:00:44"},
+        {"kind": "session", "label": "London", "tag": "E", "text": "Preferred time is the London session", "quote": "York and the London Kill Zone the preferred trading time in this strategy is the London session", "t": "00:01:27"},
+        {"kind": "setup", "label": "Level", "tag": "E", "text": "A support or resistance at a round number", "quote": "this strategy is basically pretty simple what I'm looking for is a level of support or resistance at around number level", "t": "00:02:07"},
+        {"kind": "setup", "label": "Break", "tag": "E", "text": "The level is broken by large bullish candles in the trading window, then price comes back", "quote": "broken with large bullish candles and this happens during our trading time then price came down to this level this is what we want to see", "t": "00:02:49"},
+        {"kind": "entry", "label": "Engulfing", "tag": "E", "text": "Buy on a bullish engulfing at the level", "quote": "at this level it is forming a bullish engulfing and this is my entry very simple right", "t": "00:02:49"},
+        {"kind": "entry", "label": "Hammer", "tag": "E", "text": "A hammer rejecting the level is an alternative entry", "quote": "we get this nice Hammer that rejects the level very precisely at the round number level and I take this entry", "t": "00:04:13"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop at the pullback low", "quote": "the stop loss are set to the lowest low in this case of the pullback which is this week and the take profits to the next higher round number level", "t": "00:02:49"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target the next higher round number", "quote": "the stop loss are set to the lowest low in this case of the pullback which is this week and the take profits to the next higher round number level", "t": "00:02:49"},
+        {"kind": "filter", "label": "EMA 20", "tag": "E", "text": "Optional EMA 20 bounce as second confirmation", "quote": "I set it to a length of 20. I just use it as a second confirmation if price is for example exactly bouncing off from it", "t": "00:01:27"},
+        {"kind": "filter", "label": "News", "tag": "E", "text": "No trade when there is news", "quote": "we don't trade when there is news for example here we have an economic event", "t": "00:03:30"}
+      ],
+      "gaps": ["what counts as a level of support or resistance (box drawn by eye)", "how large the breaking candles must be", "how close the engulfing must be to the level", "short side not shown", "which of the two round-number targets if several levels are in between", "kill-zone clock times", "news calendar needed for the filter"],
+      "similar_existing": ["TNU-01", "XS-17"], "similar_note": "TNU-01 retests a clean level on 15 minutes; this uses $5 round numbers on 5 minutes with an engulfing or hammer"
+    }
+  ]
+}

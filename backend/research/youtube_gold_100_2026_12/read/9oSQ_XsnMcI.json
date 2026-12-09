@@ -1,0 +1,49 @@
+{
+  "video": "9oSQ_XsnMcI", "channel": "Mulham Trading", "title": "The Ultimate ICT/SMC 1 Minute Liquidity Sweep Trading Strategy [Full In-Depth Guide]", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all 44 minutes. Three entry cases on a swept 'level of liquidity' are stated, but which levels count is a judgement (equal highs, swing highs, fair value gaps picked by eye), the target is 'the other liquidity' chosen by eye, and he admits he is 'flexible' and 'not following a specific pattern'. GBPUSD demonstration, generic ICT method.",
+  "gave": "a 1-minute liquidity-sweep scalp in the London (2-5) and New York (7-10) kill zones: enter at the close of the sweep candle (or the next confirming candle, or 50% of a fair value gap), stop beyond the sweep, target the next liquidity, half off at 50% of the profit",
+  "strategies": [
+    {
+      "name": "1-minute liquidity sweep in the London and New York kill zones: enter at the sweep candle's close, stop beyond the swing, target the other liquidity",
+      "category": "smc",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "none", "settings": "pure price: liquidity levels, fair value gaps"}],
+      "summary": "In the two kill zones he marks levels of liquidity and enters when a candle sweeps one. Three cases: the sweep candle closes back with only a wick (enter at its close), it closes with a body beyond the level (wait for a confirming candle), or a huge momentum candle follows (enter at 50% of the fair value gap). Stop goes just beyond the swing, target the other liquidity.",
+      "long_entry": "mirror of the short case: a low level of liquidity is swept and the 1-minute candle closes back above it with a wick; enter at that candle's close",
+      "short_entry": "price sweeps a level of liquidity (equal highs, swing high); the candle does not close above it with its body (it closes with a wick); enter immediately when that 1-minute candle closes",
+      "confirmation": "case 2: if the candle closes with a body beyond the level, wait for another candle that closes back on the right side and enter at its close; case 3: after a very big momentum candle, mark the fair value gap and enter at its 50%",
+      "stop": "slightly beyond the swing high (low) / the sweep, with some room to breathe; sometimes beyond an order block",
+      "target": "the other liquidity (equal lows / a fair value gap), chosen by eye",
+      "rr": "varies by example, not fixed (examples 3R to 7R)",
+      "trailing": "not stated",
+      "breakeven": "stop to break even when the position has 50% of the profit, and take half of that profit off",
+      "sizing": "not stated",
+      "session": "New York time: London kill zone 2:00-5:00, New York kill zone 7:00-10:00; setups only inside these windows",
+      "market_conditions": "not stated",
+      "avoid": "a weak inside candle that sweeps without a strong candle closing back; levels already swept; a stop that is bigger than the target",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "stop must be small for scalping; move stop when price reaches 50% of the target",
+      "claims": "29R in one day in his backtest example (a demonstration, not a test)",
+      "rules": [
+        {"kind": "session", "label": "Kill zones", "tag": "E", "text": "Only take setups inside the London kill zone 2-5 and the New York kill zone 7-10, New York time.", "quote": "London kills on from two to five of course eastern time New York time but this is landing Killzone and then 7 to 10", "t": "00:04:54"},
+        {"kind": "entry", "label": "Wick close", "tag": "E", "text": "Case 1: price sweeps a liquidity level and the 1-minute candle closes with a wick, not a body, beyond it; enter at that candle's close.", "quote": "price doesn't close below this level of liquidity with the body it closed with a wig when this candle closes on the one minute I would enter immediately", "t": "00:02:07"},
+        {"kind": "entry", "label": "Body close", "tag": "E", "text": "Case 2: if the candle closes with a body beyond the level, wait for another candle to confirm back on the right side and enter at its close.", "quote": "when a candle closes with a body below this level of the sweep here or liquidity what I'm gonna do is I'm gonna wait for another candle for a confirmation", "t": "00:02:07"},
+        {"kind": "entry", "label": "FVG 50%", "tag": "E", "text": "Case 3: after a very big momentum candle, mark the fair value gap and enter at its 50%, stop beyond, target the other liquidity.", "quote": "we can enter from the 50 of the fair value Gap here so we're going to enter from here stop loss all the way below here and then targeting the other liquidity", "t": "00:03:29"},
+        {"kind": "stop", "label": "Stop", "tag": "I", "text": "Stop slightly beyond the swing high (low) of the sweep.", "quote": "I would say stop loss is slightly above this swing High just to have some", "t": "00:08:35"},
+        {"kind": "management", "label": "Half off", "tag": "E", "text": "At 50% of the profit target move the stop to break even and take 50% of that profit off.", "quote": "I'm gonna move my stop loss when my position reads 50 of the profit and I'm gonna pull out fifty percent of that profit", "t": "00:05:37"}
+      ],
+      "gaps": [
+        "which price points count as a level of liquidity (equal highs, swing highs, fair value gaps) is judged by eye",
+        "the target is 'the other liquidity' picked per example, no default rule or R multiple",
+        "stop distance beyond the swing is not a number; sometimes moved beyond an order block",
+        "'a candle that is big enough' / 'a weak candle' are not defined",
+        "when a close just over the level still counts ('sometimes you can be flexible') is not defined",
+        "no limit on trades per zone, no re-entry rule",
+        "no higher-timeframe filter is required (he only suggests them as optional)"
+      ],
+      "similar_existing": ["MH-02", "MH-03", "XS-13"], "similar_note": "same family as Mulham's 1-minute sweep books and XS-13; differs by the three entry cases, the kill-zone clock and the 50%-profit break-even rule"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "video": "9P-u7MWosFo", "channel": "Brad Goh (The Trading Geek) and 2 more", "title": "Market Mechanics Ep 9: Fair Value Gaps / Imbalance", "language": "en",
+  "verdict": "concept",
+  "why": "Defines the fair value gap (three candles, gap between the wick of candle 1 and candle 3) and says to trade it with context (discount/premium, higher time frame trend); he explicitly leaves entries and exits for later lessons, only mentioning 'stop above the gap, 2.5R or 3R' in passing. Read in full.",
+  "gave": "Fair value gap definition and use as retracement target with confluences; no complete trade plan",
+  "strategies": [],
+  "gaps": ["Entry trigger not defined beyond mitigation of the gap", "Stop only 'above the fair value gap' as an example", "Target 2.5R or 3R as an example, or the next opposing gap", "Context filters left to judgement"]
+}

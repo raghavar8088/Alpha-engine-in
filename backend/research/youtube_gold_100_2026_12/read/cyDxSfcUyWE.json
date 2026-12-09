@@ -1,0 +1,135 @@
+{
+ "video": "cyDxSfcUyWE",
+ "channel": "Keepssy",
+ "title": "How to Spot Order Blocks That Actually Hold (ICT Strategy)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "States liquidity taken, displacement with a fair value gap, limit at the order block mean threshold, stop beyond the block, target the opposite liquidity, and an exit on a body close through the mean threshold. Gold example is 1h bias with 15-minute entry; read in full.",
+ "gave": "an order-block mean-threshold limit entry after a sweep and displacement with an FVG, stop beyond the block, liquidity target",
+ "strategies": [
+  {
+   "name": "15-minute order block after a liquidity sweep and displacement with FVG, limit at mean threshold, stop beyond block, liquidity target",
+   "category": "smc",
+   "timeframes": [
+    "1h",
+    "15m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Order block",
+     "settings": "last opposite-colour candle before displacement, body top to bottom"
+    },
+    {
+     "name": "Fair value gap",
+     "settings": "first and third candle wicks do not overlap"
+    }
+   ],
+   "summary": "Wait for price to take a pool of stops, then displace and break the last high. The last down candle before the move is the order block; require a fair value gap behind it. Buy a limit at the middle of its body, stop under the block, target the liquidity above the old high; exit early if a candle body closes through the mean threshold.",
+   "long_entry": "Limit at the mean threshold (middle of the body) of the last down-close candle before displacement that swept liquidity and left an FVG",
+   "short_entry": "Mirror: last up-close candle before the drop, limit at the middle of its body",
+   "confirmation": "Liquidity taken first, displacement that closes beyond the last high, fair value gap left behind, and liquidity waiting in the trade direction",
+   "stop": "Just under the order block low (short: just above its high / beyond the wick)",
+   "target": "Liquidity beyond the old high (short: below the Asian session low or sell side liquidity)",
+   "rr": "not fixed; example about 4R",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Examples in New York and London sessions",
+   "market_conditions": "Liquidity must remain in the direction of the trade",
+   "avoid": "Order blocks without displacement or without an FVG; trades with no liquidity left in the target direction; chasing an unfilled order",
+   "reentry": "If the order is not filled, wait for a new order block",
+   "max_trades": "not stated",
+   "risk_rules": "Exit if a candle body closes beyond the mean threshold on the order block timeframe",
+   "claims": "one gold example paid four times the risk",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Sweep",
+     "tag": "E",
+     "text": "Price first runs a pool of stops, then displaces and breaks the last high.",
+     "quote": "Price runs through them and those stops get taken. Then three big candles rip higher one after the other.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "setup",
+     "label": "Order block",
+     "tag": "E",
+     "text": "The order block is the last down-close candle before the displacement.",
+     "quote": "The last down close candle before the displacement. That's the order block.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "filter",
+     "label": "FVG required",
+     "tag": "E",
+     "text": "Trade only blocks with a fair value gap behind them.",
+     "quote": "An order block with a fair value gap above it is the one I want. An order block without one is the one I skip.",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "entry",
+     "label": "Mean threshold",
+     "tag": "E",
+     "text": "Limit entry at the middle of the order block body.",
+     "quote": "The middle of the body is the mean threshold. That's the level I want to be filled at.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond block",
+     "tag": "E",
+     "text": "Stop just under the order block low.",
+     "quote": "Stop loss goes just under the order blocks low.",
+     "t": "00:01:32"
+    },
+    {
+     "kind": "target",
+     "label": "Liquidity",
+     "tag": "E",
+     "text": "Target the liquidity above the old high.",
+     "quote": "Target is the buy side liquidity above that old high.",
+     "t": "00:01:32"
+    },
+    {
+     "kind": "filter",
+     "label": "Room to run",
+     "tag": "E",
+     "text": "Only trade when liquidity waits in the trade direction.",
+     "quote": "An order block is only worth trading when liquidity is waiting in the direction of your trade.",
+     "t": "00:06:29"
+    },
+    {
+     "kind": "exit",
+     "label": "Body close",
+     "tag": "E",
+     "text": "Exit if a body closes beyond the mean threshold on the order block timeframe.",
+     "quote": "But if a candle body closes beyond the mean threshold on the same time frame as the order",
+     "t": "00:06:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Short mirror",
+     "tag": "E",
+     "text": "Short is the mirror using the last up-close candle.",
+     "quote": "a short, it's the mirror. The last up-close candle before the drop.",
+     "t": "00:03:01"
+    }
+   ],
+   "gaps": [
+    "How a liquidity pool (equal highs/lows, old high) is detected in code",
+    "How many candles or what size counts as displacement",
+    "Whether the 1-hour bias is required or only context",
+    "How long a limit order stays live before cancelled",
+    "Exact stop buffer under the block (wick vs body)",
+    "Which timeframe is the default (1h/15m/5m examples)",
+    "Which liquidity is chosen when several exist"
+   ],
+   "similar_existing": [
+    "BG-01",
+    "TP-02"
+   ],
+   "similar_note": "BG-01 uses a 15-minute sweep at a point of interest; this enters at the order block mean threshold with an FVG"
+  }
+ ]
+}

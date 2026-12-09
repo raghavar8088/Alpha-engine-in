@@ -1,0 +1,119 @@
+{
+ "video": "EVCXasEAarQ",
+ "channel": "Trade Pro",
+ "title": "5 Minute ADX Day Trading Strategy \"Built by Professional Traders\" Tested 100 Trades",
+ "language": "en",
+ "verdict": "complete",
+ "why": "ADX(3,3) drops below 25 then over 50, entry in the price direction, stop beyond the ADX turning-point candle, 1.5R. The speaker's 100-trade test on GBPUSD lost money. Generic, found for gold.",
+ "gave": "ADX 3,3 5-minute breakout: below 25 then above 50, stop at the ADX turning-point candle, 1.5R",
+ "strategies": [
+  {
+   "long_entry": "ADX goes over 50 (after being below 25) while price is rising: enter long on that candle.",
+   "short_entry": "ADX goes over 50 (after being below 25) while price is falling: enter short.",
+   "confirmation": "not stated",
+   "stop": "Just below (long) or above (short) the candle that made the ADX turning point below 25.",
+   "target": "1.5 times the risk.",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "He risked 1% per trade in the test.",
+   "claims": "His test on GBPUSD 5-minute: 37 wins, 63 losses in 100 trades, -7.5%; he rates it poor.",
+   "name": "5-minute ADX (3,3): crosses over 50 after being below 25, trade the price direction, stop beyond the ADX turning candle, 1.5R",
+   "category": "breakout",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "ADX",
+     "settings": "3 and 3, levels 25 and 50"
+    }
+   ],
+   "summary": "When the ADX has been below 25 and then rises over 50, enter in the direction price is moving on that candle. Stop goes just beyond the candle where the ADX turned up from below 25; target is 1.5 times the risk.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "ADX settings",
+     "tag": "E",
+     "text": "ADX with length 3 and 3, lines at 25 and 50.",
+     "quote": "using the ADX indicator with the settings three and three. So much lower than default settings.",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "Levels",
+     "tag": "E",
+     "text": "Horizontal lines at 25 and 50.",
+     "quote": "One of those will be at the 25 level and one will be at the 50 level.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger",
+     "tag": "E",
+     "text": "ADX goes below 25 and then over 50.",
+     "quote": "you first need to see that the ADX goes below the 25 level and then goes over the 50 level",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "ADX over 50 with price dropping: short.",
+     "quote": "So ADX rises over 50 and the price is dropping, you're going to short.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "ADX over 50 with price rising: long.",
+     "quote": "If ADX is rising over 50 while price is going up, you're going to enter a long.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry candle",
+     "tag": "E",
+     "text": "The candle where ADX crosses 50 is the entry candle.",
+     "quote": "Then it goes over the 50 level on this candle right here. That's going to be our entry candle for a long",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just beyond the candle that created the ADX turning point below 25.",
+     "quote": "stop loss is going to go just below that candle that creates that ADX turning point below 25 here",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1.5 times the risk.",
+     "quote": "And I'm going to be targeting 1.5 times the risk for all the trades.",
+     "t": "00:02:06"
+    }
+   ],
+   "gaps": [
+    "Whether to enter at that candle's close or intraday is not stated",
+    "How to pick the turning-point candle if the ADX is flat or noisy",
+    "Whether the 50 cross must be fresh (first candle) or any candle above",
+    "Price direction on the candle (colour vs move) not defined",
+    "Session not stated; the stop and target were set by the tester, not the source"
+   ],
+   "similar_existing": [
+    "TD-05",
+    "RU-03"
+   ],
+   "similar_note": "uses ADX 3,3 level cross, unlike ADX/DI 200 EMA retest TD-05"
+  }
+ ]
+}

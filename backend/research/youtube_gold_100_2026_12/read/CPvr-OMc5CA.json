@@ -1,0 +1,52 @@
+{
+  "video": "CPvr-OMc5CA", "channel": "Techno Trader", "title": "The BEST Gold Reversal Strategy (XAUUSD) | 30 Min Level Marking Masterclass Hindi ", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all of it (Hindi, romanised). Gold reversal: levels/zones marked by eye on the 45-minute chart (many touches, back-history), then a 30-minute rejection candle (hammer / pin bar, long wick, small body) at the zone; stop 'with a small buffer' and the next levels as targets. The zones are hand drawn and the stop placement and buffer are loose, so it cannot be coded without assumptions.",
+  "gave": "45-minute zone marking + 30-minute rejection candle at the zone, stop just beyond with a buffer, targets at the next levels (min 1:3)",
+  "strategies": [
+    {
+      "name": "Gold 45-minute levels + 30-minute rejection candle at the zone, stop with a buffer, next level target (min 1:3)",
+      "category": "price_action",
+      "timeframes": ["45m", "30m"],
+      "indicators": [],
+      "summary": "He draws zones on the 45-minute chart where price turned several times (old history counts). When a 30-minute candle with a long wick and small body forms at such a zone he trades the reversal, with the stop just beyond the zone and the first target at the next marked level.",
+      "long_entry": "A hammer-type rejection candle (long lower wick, small body, any colour) forms on a 30-minute chart at a support zone: buy.",
+      "short_entry": "A hanging man / shooting star / pin bar (long upper wick, small body) forms at a resistance zone: sell.",
+      "confirmation": "The rejection candle must form at the level or slightly below it, not in the middle of nowhere.",
+      "stop": "Just beyond the level/zone with a small buffer ('thoda sa buffer').",
+      "target": "First target the next marked level, second target the one after; minimum 1:3, he reports 1:5 to 1:10.",
+      "rr": "minimum 1:3",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "In a ranging market he halves the quantity when the stop is larger.",
+      "session": "not stated",
+      "market_conditions": "Trend direction decides whether to trade only longs or only shorts (he promises a later video).",
+      "avoid": "Rejection candles in the middle between levels; trading below 15/30 minute charts.",
+      "reentry": "not stated",
+      "max_trades": "He says one or two good trades a day.",
+      "risk_rules": "not stated",
+      "claims": "80% win rate over 318 trades, minimum 1:3, some 1:10 and 1:20.",
+      "rules": [
+        {"kind": "timeframe", "label": "45m zones", "tag": "E", "text": "Mark the levels/zones on the 45-minute chart.", "quote": "isake lie hamen sabase pahale ek seekret taaim phrem ke oopar jaanaa hai jisako bolate hain 45 minat kaa", "t": "00:04:08"},
+        {"kind": "setup", "label": "Zone", "tag": "E", "text": "Draw the zone where price touched many times (multiple taps).", "quote": "hamane vahaan par laain dro karanee hai jahaan par malteepal taip hue ho", "t": "00:05:33"},
+        {"kind": "entry", "label": "Rejection", "tag": "E", "text": "On the 30-minute chart wait for a rejection candle at the zone.", "quote": "aap 30 minat pe aae aur ek seekret kaindal hotee hai jisako bolate hain ham rijekshan kaindal", "t": "00:09:16"},
+        {"kind": "entry", "label": "Candle shape", "tag": "E", "text": "At resistance the rejection candle has a big wick with the body closing lower; at support a hammer; colour is irrelevant.", "quote": "jo aapakaa rejistens hai maan ke chalo yah rejistens hai to isake oopar vo kaisee banegee usakee itanee baree to vik hogee bodee neeche kloj hogee", "t": "00:09:56"},
+        {"kind": "filter", "label": "Wick vs body", "tag": "E", "text": "The wick must be long and the body small; colour does not matter.", "quote": "bas ye isakee vik baड़ee honee chaahie. bodee chhotee honee chaahie.", "t": "00:10:42"},
+        {"kind": "filter", "label": "At the level", "tag": "E", "text": "Only count the candle if it forms at the level or slightly below it, not in between.", "quote": "agar beech men kaheen yahaan pe ban gaee to hamen usakee inportens naheen denee", "t": "00:11:22"},
+        {"kind": "stop", "label": "Stop+target", "tag": "E", "text": "Stop below the candle/level with a small buffer; first target is the next level.", "quote": "thoraa saa baphar deke hamane isako rakh diyaa aur hamaaraa pahalaa taaraget aaegaa yah vaalaa leval", "t": "00:10:42"},
+        {"kind": "target", "label": "Min 1:3", "tag": "E", "text": "The minimum risk-to-reward he trades is 1:3.", "quote": "isakaa jo aaraaar hai yaanee risk too rivord reshiyo jo hai isakaa vo minimam 1:3 hai", "t": "00:00:02"},
+        {"kind": "exit", "label": "Opposite candle", "tag": "E", "text": "In a range he exits when the opposite rejection candle forms at the other side.", "quote": "jahaan par bhee aapakee yah vaalee dobaaraa apojit men yah vaalee kaindal ban jaae naa to aap vahaan par nikal sakate ho", "t": "00:14:13"}
+      ],
+      "gaps": [
+        "How a zone is defined in numbers (touch count, zone width) - drawn by eye, including old levels",
+        "Buffer size of the stop and whether it sits beyond the candle or beyond the zone",
+        "Whether the entry is at the close of the rejection candle or on the next candle",
+        "Minimum wick/body ratio",
+        "Trend rule that selects longs only or shorts only (promised in a later video)",
+        "Entry candle patterns listed (morning star, pin bar, hammer, hanging man, inverted hammer) are not all defined",
+        "How many targets and how much is closed at each; the stop is sometimes moved or the trade closed early"
+      ],
+      "similar_existing": ["TS-04"], "similar_note": "gold level rejection like the previous-day wick zones book but on 45m levels with a 30m rejection candle"
+    }
+  ]
+}

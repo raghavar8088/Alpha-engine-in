@@ -1,0 +1,117 @@
+{
+ "video": "ZhAFVesXj8E",
+ "channel": "STRATΞGIST",
+ "title": "I BACKTESTED this GOLD Scalping Strategy. Here’s What Happened",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "A 3-hour EMA 15 plus KDJ bias and a 3-minute VWAP 14 plus KDJ entry is described, but the KDJ settings, what the entry candle is, and the stop distance (only 'just above/below', drawn with a fib tool) are never stated. Read all 20 minutes; the rest is a replay back-test of loose examples.",
+ "gave": "A 3-hour EMA 15 + KDJ bias with a 3-minute VWAP 14 + KDJ entry, 2:1 target, break-even at 1:1; stop only 'just above/below'.",
+ "strategies": [
+  {
+   "name": "3-hour EMA 15 + KDJ bias, 3-minute VWAP 14 + KDJ agreement, stop just beyond, 2:1",
+   "category": "scalping",
+   "timeframes": [
+    "3h",
+    "3m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "15 on the 3-hour"
+    },
+    {
+     "name": "KDJ",
+     "settings": "not stated"
+    },
+    {
+     "name": "VWAP",
+     "settings": "14 period on the 3-minute"
+    }
+   ],
+   "summary": "The 3-hour candle against its EMA 15 and the KDJ sets the side. On the 3-minute chart price must be on the same side of the VWAP with the KDJ agreeing; then he enters with a stop just beyond and a 2:1 target.",
+   "long_entry": "3-hour above EMA with KDJ up; 3-minute price above VWAP and KDJ up",
+   "short_entry": "mirror",
+   "confirmation": "body close preferred over a wick",
+   "stop": "just above (below) the entry area, drawn with a fib tool at 1.25 / -0.25 - distance not stated",
+   "target": "2:1",
+   "rr": "2:1",
+   "trailing": "not stated",
+   "breakeven": "move to break even at 1:1 when the trade is risky",
+   "sizing": "not stated",
+   "session": "not tested by session",
+   "market_conditions": "not stated",
+   "avoid": "no trade when the 3-minute disagrees with the 3-hour",
+   "reentry": "not stated",
+   "max_trades": "suggests one or two trades a day",
+   "risk_rules": "not stated",
+   "claims": "none firm; 'looks promising' in a replay",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Timeframes",
+     "tag": "E",
+     "text": "3-hour for bias and 3-minute for entry",
+     "quote": "This strategy focuses on the 3-hour time frame and the 3 minute time frame.",
+     "t": "00:00:04"
+    },
+    {
+     "kind": "setup",
+     "label": "3h bias",
+     "tag": "E",
+     "text": "3-hour EMA 15 with KDJ",
+     "quote": "have the 15 EMA exponential moving average and you'll have the KDJ",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "filter",
+     "label": "3m VWAP",
+     "tag": "E",
+     "text": "3-minute chart uses a 14-period VWAP instead of the EMA",
+     "quote": "you're going to change the EMA to a VWAP at 14 period",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Agreement",
+     "tag": "E",
+     "text": "Take the side only when price is under the VWAP and the KDJ agrees (short)",
+     "quote": "we want to see price moving under this VWAP here and then we want to make sure the KDJ is also showing us momentum to the downside",
+     "t": "00:03:43"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just above the entry for a short",
+     "quote": "we're going to place a stop loss just above",
+     "t": "00:04:23"
+    },
+    {
+     "kind": "target",
+     "label": "2:1",
+     "tag": "E",
+     "text": "Fib 1 / 1.25 / 0 / -0.25 gives 2:1",
+     "quote": "it has straight away given me the 2:1 ratio",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "management",
+     "label": "Break even",
+     "tag": "E",
+     "text": "Move to break even after a 1:1",
+     "quote": "let's manage our risk and let's move it to break even",
+     "t": "00:07:50"
+    }
+   ],
+   "gaps": [
+    "KDJ settings",
+    "what exactly triggers entry on the 3-minute (crossover, close beyond VWAP)",
+    "stop distance",
+    "body-close rule is loose",
+    "session"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close existing book"
+  }
+ ]
+}

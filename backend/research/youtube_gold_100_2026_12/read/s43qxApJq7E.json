@@ -1,0 +1,171 @@
+{
+ "video": "s43qxApJq7E",
+ "channel": "Euphoric Trading",
+ "title": "Joovier's Heikin Ashi Scalping Strategy: Everything You Need to Know",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Five checklist rules give an objective entry (market order after the big doji closes), the stop (at the doji) and the target (1:1 or 1:2, most often 1:2). Presenter trades gold, Nasdaq and S&P futures; session is New York time.",
+ "gave": "A 1-minute Heikin Ashi, 100 EMA, structure, clean pullback and big doji scalp with doji stop, 1:2 target and a daily trade cap",
+ "strategies": [
+  {
+   "name": "1-minute Heikin Ashi HSS: 100 EMA side, structure, two flat pullback candles, large doji, stop at doji, 1:2",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "100"
+    },
+    {
+     "name": "Heikin Ashi",
+     "settings": "candles"
+    }
+   ],
+   "summary": "On the 1-minute Heikin Ashi chart, trade with the 100 EMA side and clear structure. After a clean pullback of at least two flat candles, a doji at least as large as one of the two candles before it triggers a market entry when it closes. The stop is at the far end of the doji and the target is 1:1 or 1:2.",
+   "long_entry": "Above the 100 EMA with higher lows, clean pullback, large doji closes, buy at market",
+   "short_entry": "Below the 100 EMA with lower highs, clean pullback of 2+ flat green candles, large doji closes, sell at market",
+   "confirmation": "not stated",
+   "stop": "top (sell) or bottom (buy) of the doji",
+   "target": "1:1 or 1:2, usually 1:2",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "9:30-11:30 New York, may continue to 3 PM if structure is clean",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "3 a day; stop after 2 wins or 2 losses",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Heikin Ashi",
+     "tag": "E",
+     "text": "Heikin Ashi candles on the 1-minute chart.",
+     "quote": "Rule number one is Heikin Ashi candles on the 1-minute chart.",
+     "t": "00:00:40"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA 100",
+     "tag": "E",
+     "text": "Only buys above the 100 EMA, only sells below.",
+     "quote": "So when price is above the 100 EMA, I only look for buys. When price is below it, I only look for sells.",
+     "t": "00:01:20"
+    },
+    {
+     "kind": "filter",
+     "label": "Close not wick",
+     "tag": "E",
+     "text": "A full candle must close beyond the EMA; a wick does not count.",
+     "quote": "I need a full candle to close on the other side, and then structure has to form there.",
+     "t": "00:01:20"
+    },
+    {
+     "kind": "filter",
+     "label": "Structure",
+     "tag": "E",
+     "text": "For sells, price makes lower highs; for buys, higher lows above the EMA.",
+     "quote": "Price stays above the 100 EMA and makes higher lows.",
+     "t": "00:02:01"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "The pullback needs at least two flat candles (no wick on the bottom for a sell pullback).",
+     "quote": "I want to see at least two flat green candles, and flat means there's no wick on the bottom.",
+     "t": "00:02:42"
+    },
+    {
+     "kind": "setup",
+     "label": "Big doji",
+     "tag": "E",
+     "text": "The doji must be bigger than at least one of the two candles before it, measured wick to wick.",
+     "quote": "The doji has to be bigger than at least one of them.",
+     "t": "00:03:24"
+    },
+    {
+     "kind": "entry",
+     "label": "Market entry",
+     "tag": "E",
+     "text": "Enter at market after the doji closes.",
+     "quote": "I wait for the doji to close, then I enter at market right away.",
+     "t": "00:04:05"
+    },
+    {
+     "kind": "stop",
+     "label": "Doji stop",
+     "tag": "E",
+     "text": "Stop above the doji for a sell, below it for a buy.",
+     "quote": "My stop goes at the doji. For a sell, it goes at the top of the doji, and for a buy, at the bottom.",
+     "t": "00:04:05"
+    },
+    {
+     "kind": "target",
+     "label": "1:1 or 1:2",
+     "tag": "E",
+     "text": "Target is 1:1 or 1:2.",
+     "quote": "For the target, it's 1:1, or 1:2.",
+     "t": "00:04:05"
+    },
+    {
+     "kind": "target",
+     "label": "Default 1:2",
+     "tag": "E",
+     "text": "Most trades aim at 1:2.",
+     "quote": "Most of the time I go for 1:2, but on every trade, I pick which target I'm going after.",
+     "t": "00:04:47"
+    },
+    {
+     "kind": "session",
+     "label": "NY morning",
+     "tag": "E",
+     "text": "Trades from 9:30 to 11:30 New York time.",
+     "quote": "I trade from 9:30 to 11:30 in",
+     "t": "00:04:47"
+    },
+    {
+     "kind": "session",
+     "label": "Skip open",
+     "tag": "E",
+     "text": "Skips the first 15 minutes after the open.",
+     "quote": "I skip the first 15 minutes after the open, because price is all over the place.",
+     "t": "00:05:29"
+    },
+    {
+     "kind": "risk",
+     "label": "Daily cap",
+     "tag": "E",
+     "text": "Maximum three trades a day, stop after two wins or two losses.",
+     "quote": "I take three trades a day, maximum. Two wins, I'm done, and two losses, I'm done.",
+     "t": "00:05:29"
+    },
+    {
+     "kind": "filter",
+     "label": "First pullback",
+     "tag": "E",
+     "text": "Skip the first pullback right after the EMA break.",
+     "quote": "I skip it, because this is the first pullback right after the EMA break, and there's no structure yet.",
+     "t": "00:06:11"
+    }
+   ],
+   "gaps": [
+    "Which of 1:1 or 1:2 is used per trade is the presenter's choice; default 1:2 assumed",
+    "Swing definition for lower high / higher low not given",
+    "Number of flat candles allowed above two and what counts as 'small wicks' not defined",
+    "Session is New York time; gold's 24-hour feed needs the clock mapped",
+    "News and CPI/NFP/FOMC days need a calendar the desk lacks",
+    "Whether the doji candle itself can be a Heikin Ashi candle of either colour not stated"
+   ],
+   "similar_existing": [
+    "SK-01"
+   ],
+   "similar_note": "No close match; shares the doji-after-pullback idea only"
+  }
+ ]
+}

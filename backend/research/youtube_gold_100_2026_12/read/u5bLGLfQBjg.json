@@ -1,0 +1,128 @@
+{
+ "video": "u5bLGLfQBjg",
+ "channel": "Trader DNA",
+ "title": "🔴 [86% Win Rate] 1 Minute EMA SCALPING Strategy - NEVER LOSE AGAIN",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Strategy 1 (triple EMA 34/68/136) gives a stop at the 34 EMA and a 1.5x target, but the entry ('price returns to the 34 EMA' after a pullback to the 34 or 68) is never defined as a candle rule, and a stop on the same 34 EMA the entry touches is unclear. The bonus RSI/EMA/engulfing strategy gives only entry rules, no stop or exit (incomplete).",
+ "gave": "A 1 or 5-minute 34/68/136 EMA pullback scalp with the stop at the 34 EMA and 1.5x target, plus a bonus 1-minute EMA 34 + RSI 34 (52/48) + engulfing entry with no exit",
+ "strategies": [
+  {
+   "long_entry": "Uptrend (three EMAs sloping up, candles above them): after a pullback to the 34 or 68 EMA, buy when price reverses and returns to the 34 EMA",
+   "short_entry": "Downtrend mirror: sell when price returns to the 34 EMA after a pullback to the 34 or 68 EMA",
+   "confirmation": "not stated",
+   "stop": "At the 34 period EMA",
+   "target": "1.5 times the stop loss",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Sideways markets with erratic EMA lines, EMA lines intersecting; caution if price closes beyond the 136 EMA",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "Tips: risk no more than 1% (suggests 0.5%) per trade; use low-spread broker",
+   "claims": "Title claims 86% win rate (not shown)",
+   "name": "1 or 5-minute triple EMA 34/68/136 fan, pullback to the 34 or 68 EMA and back to the 34, stop at the 34 EMA, 1.5x target",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "34, 68 and 136 period"
+    }
+   ],
+   "summary": "Trade only when the three EMAs slope the same way and are spaced apart with candles clear of the 34 EMA. After a pullback toward the 34 or 68 EMA, enter when price returns to the 34 EMA in the trend direction, stop at the 34 EMA, target 1.5 times the stop.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Timeframe",
+     "tag": "E",
+     "text": "Use a 1 minute or 5 minute chart.",
+     "quote": "my intention is to apply these indicators on a 1 minute time frame chart or 5 minute time frame chart",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA fan",
+     "tag": "E",
+     "text": "All three EMAs (34, 68, 136) must point the same way, spaced apart.",
+     "quote": "we seek alignment among all three EMA lines with each exhibiting consistent movement in a unified Direction",
+     "t": "00:01:34"
+    },
+    {
+     "kind": "filter",
+     "label": "No chop",
+     "tag": "E",
+     "text": "Skip erratic, sideways or crossing EMAs.",
+     "quote": "we steer clear of Market is characterized by erratic EMA movements indicative of a sideways arranging Market environment",
+     "t": "00:01:34"
+    },
+    {
+     "kind": "filter",
+     "label": "Candle outside",
+     "tag": "E",
+     "text": "The candle should sit completely outside the 34 EMA.",
+     "quote": "you should seek setups where the candle completely sits outside the 34 period EMA",
+     "t": "00:02:22"
+    },
+    {
+     "kind": "entry",
+     "label": "Return to EMA",
+     "tag": "E",
+     "text": "After the pullback, buy when price returns to the 34 EMA to resume the uptrend.",
+     "quote": "upon its return to this level we execute a buy position capitalizing on the potential resumption of the prevailing uptrend",
+     "t": "00:03:05"
+    },
+    {
+     "kind": "filter",
+     "label": "136 EMA",
+     "tag": "E",
+     "text": "The pullback must not breach the 136 EMA.",
+     "quote": "it's crucial to remember that the price should not breach below the 136 period EMA",
+     "t": "00:03:50"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop at 34",
+     "tag": "E",
+     "text": "Stop loss at the 34 period EMA.",
+     "quote": "our next step is to set our stop loss at the 34 period EMA",
+     "t": "00:03:50"
+    },
+    {
+     "kind": "target",
+     "label": "1.5x",
+     "tag": "E",
+     "text": "Target 1.5 times the stop distance.",
+     "quote": "as for our profit Target we set it at 1.5 times or stop loss on this chart",
+     "t": "00:03:50"
+    },
+    {
+     "kind": "entry",
+     "label": "Short mirror",
+     "tag": "I",
+     "text": "Sell side mirrors it in a downtrend with the 34 EMA.",
+     "quote": "when that happens we can initiate a sell position here then we set our profit Target and stop loss levels",
+     "t": "00:05:22"
+    }
+   ],
+   "gaps": [
+    "How price 'returns to the 34 EMA' is judged (touch, close, reversal candle) is not defined",
+    "A stop at the 34 EMA is the same level as the entry; the buffer or distance is not stated",
+    "How much slope counts as a trend and how far apart the EMAs must be is not stated",
+    "Whether the pullback must reach the 34 or the 68 (either) is not fixed",
+    "What to do when price closes beyond the 136 EMA is only 'be more careful'"
+   ],
+   "similar_existing": [
+    "VS-02",
+    "TQ-02"
+   ],
+   "similar_note": "Not the same; differs by the 34/68/136 EMA fan and the stop on the 34 EMA"
+  }
+ ]
+}

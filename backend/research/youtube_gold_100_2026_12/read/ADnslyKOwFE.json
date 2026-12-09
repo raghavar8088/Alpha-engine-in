@@ -1,0 +1,171 @@
+{
+ "video": "ADnslyKOwFE",
+ "channel": "Chart Fanatics",
+ "title": "STEAL This INSANE Simple 90% Win Rate Trading Strategy (1:20+ RR) - TG Capital",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (48-minute interview; the speaker trades gold and USD pairs). The entry model is mostly stated (London 3:00-6:30 New York, 30-minute chart, stacked EMAs, a fair value gap, a doji through its 50%, a close back below its high) but the doji is undefined, validity needs a closed-source momentum-colour indicator, and the exit is admitted to be discretionary ('ride the trend', cut on a strong candle or inverse FVG, daily target).",
+ "gave": "TG Capital's Trident setup: London kill zone, 30-minute stacked EMAs 5/9/13/21 above the 200 EMA, a fair value gap, a doji wicking through its 50%, the next candle closing under its high, stop under the candle (on gold a close below it), ride for 1:20 or more",
+ "strategies": [
+  {
+   "long_entry": "EMAs 5, 9, 13 (or 15), 21 stacked bullish and price above the 200 EMA; a fair value gap prints in the kill zone; a doji candle wicks through the gap's 50% and the next candle closes below the doji's high; enter (limit at the midpoint or at the close).",
+   "short_entry": "Mirror exists (he says he takes shorts) but is not described; he is a long-biased trader.",
+   "confirmation": "Closed-source momentum indicator candles must be green or black (strong bullish colours); red or blue invalidates; the daily trend should agree.",
+   "stop": "Below the doji candle's low; on gold no hard stop: exit on a candle close below that candle.",
+   "target": "The daily chart sets the target; ride the trend until the EMAs cross over, a large bearish candle, or an inverse fair value gap; minimum 1:20 on USD pairs.",
+   "rr": "1:20 or more (his minimum)",
+   "trailing": "Ride the trend; cut on a strong bearish candle, inverse FVG or EMA cross; optional break even and a runner.",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London kill zone 3:00 a.m. to about 6:30 a.m. New York time.",
+   "market_conditions": "Trending, EMAs stacked; he only takes it above the 200 EMA for longs.",
+   "avoid": "Closing above the doji's high invalidates it; non-doji candle (body inside the gap) invalidates; EMAs intertwined; red or blue momentum colours.",
+   "reentry": "not stated",
+   "max_trades": "Rare: gold 10 to 15 a year, USD pairs 6 to 8 per pair.",
+   "risk_rules": "not stated",
+   "claims": "About 90% win rate, largest trade 1:51 and a 175R run (claims, not verified).",
+   "name": "Gold 30-minute Trident long in the London kill zone: EMAs 5/9/13/21 stacked above the 200 EMA, a fair value gap, a doji wicking through its midpoint, the next candle closes under its high; stop below the candle (on gold a close below), ride the trend",
+   "category": "smc",
+   "timeframes": [
+    "30m",
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "5, 9, 13 (or 15), 21 and 200"
+    },
+    {
+     "name": "Fair value gap",
+     "settings": "three-candle gap, midpoint (consequent encroachment) used"
+    },
+    {
+     "name": "Bull Trading momentum candle colours (TradingView, closed source)",
+     "settings": "daily colours; used as a confluence"
+    }
+   ],
+   "summary": "Between 3:00 and 6:30 New York time he waits on the 30-minute chart for the EMAs to stack bullishly above the 200 EMA, a fair value gap to print (best at 2:30-3:30), then a doji candle whose wick pushes through the gap's midpoint and a following candle that closes under the doji's high. He buys there with a stop under the candle low (on gold he waits for a candle close below it instead of a hard stop) and holds for a very large multiple, using the daily chart for the target.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Window",
+     "tag": "E",
+     "text": "Trade only the London kill zone from 3:00 a.m. New York time.",
+     "quote": "we're only going to be trading London from the hours of 3:00 a.m. And this is all NY time",
+     "t": "00:02:01"
+    },
+    {
+     "kind": "session",
+     "label": "End of window",
+     "tag": "E",
+     "text": "Stop looking for entries around 6:30 a.m.",
+     "quote": "stop looking for entries at around 6:30 a.m. So, right when like New York crosses over",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Timeframe",
+     "tag": "E",
+     "text": "Use only the 30-minute chart, with the daily as the target.",
+     "quote": "we're only going to be trading the 30 minute time frame",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA stack",
+     "tag": "E",
+     "text": "The 5, 9, 13 and 21 EMAs must stack; crossing EMAs are not traded.",
+     "quote": "you see how all these EMAs here, the the five, the 9, the 13, and the 21, they're all stacking",
+     "t": "00:05:42"
+    },
+    {
+     "kind": "filter",
+     "label": "200 EMA",
+     "tag": "E",
+     "text": "Above the 200 EMA is the long bias; below it, short.",
+     "quote": "if we're above the 200 EMA, that's my bias. If we're below, we're looking for shorts.",
+     "t": "00:33:38"
+    },
+    {
+     "kind": "setup",
+     "label": "Fair value gap",
+     "tag": "E",
+     "text": "A fair value gap must print in the kill zone, best at about 2:30 to 3:30.",
+     "quote": "when the candle is at 3:00 a.m. or 2:30 or 3:30, it's normally really, really highly probable that the trade is going to go in my direction",
+     "t": "00:06:24"
+    },
+    {
+     "kind": "setup",
+     "label": "Doji",
+     "tag": "E",
+     "text": "A doji candle with a wick through the gap's midpoint.",
+     "quote": "If I get a dogee candle here, especially a wick that wicks through it and I have my EMAs aligned",
+     "t": "00:07:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Next candle",
+     "tag": "E",
+     "text": "The next candle must close below the doji's high, else the trade is invalid.",
+     "quote": "the next candle after this dogee candle closes below this high, right? If it closes above the high, I'll I'll I'll invalidate the trade",
+     "t": "00:07:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "I",
+     "text": "Enter once that candle closes (or a limit at the gap's midpoint).",
+     "quote": "Now, we simply set a limit here, stop loss here, and then you just let it run, kid.",
+     "t": "00:34:19"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the candle's low.",
+     "quote": "So when this closes here, I'm like all in. So I see this I'm entering here. My stop loss would be below this",
+     "t": "00:07:07"
+    },
+    {
+     "kind": "stop",
+     "label": "Gold stop",
+     "tag": "E",
+     "text": "On gold wait for a candle close below instead of a hard stop.",
+     "quote": "wait for a close below this candle because what I noticed with gold and strictly on my back testing is that it has a lot of liquidity wicks",
+     "t": "00:13:22"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "The daily chart is the take-profit reference.",
+     "quote": "we're going to use for our takeprofit, we're going to use the daily chart. So the daily is our TP",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "exit",
+     "label": "Ride",
+     "tag": "E",
+     "text": "Ride until the EMAs cross or a large bearish candle.",
+     "quote": "I'll just ride the trend until like the EMAs cross over or if I get like a",
+     "t": "00:20:16"
+    }
+   ],
+   "gaps": [
+    "Doji is not defined (body size, wick length)",
+    "Closed-source 'Bull Trading' colours are a validity filter, formula not given",
+    "Exit is discretionary (ride, strong bearish candle, inverse FVG, liquidity taken) with no fixed rule",
+    "Entry is a limit at the gap midpoint or at the close of the confirming candle (both shown)",
+    "The daily target level is undefined; 1:20 is a minimum, not a fixed target",
+    "Gold stop: a candle close below (which candle's low, which timeframe) is only partly defined",
+    "Mirror short rules and short filters not described",
+    "Fair value gap rules (size, which candle count) not specified",
+    "He says on gold a fair value gap at 2:30-3:30 is best but allows other times; which are valid is open"
+   ],
+   "similar_existing": [
+    "FZ-02"
+   ],
+   "similar_note": "Smart-money fair value gap model like FZ-02, but with stacked EMAs, a doji through the gap's midpoint and a candle-close stop on gold."
+  }
+ ]
+}

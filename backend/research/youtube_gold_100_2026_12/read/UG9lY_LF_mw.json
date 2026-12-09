@@ -1,0 +1,10 @@
+{
+ "video": "UG9lY_LF_mw",
+ "channel": "Faiz SMC",
+ "title": "The 3-Step A+ ICT Gold Strategy (that actually works)",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read all. Trade gold from an hourly fair value gap in the order-flow direction, but the second step requires SMT divergence against silver (a second market), which the desk lacks. Entry model (CISD close beyond the consecutive candles, stop beyond the SMT leg, 1:2) is otherwise given.",
+ "gave": "1h fair value gap with silver SMT divergence on 5m, CISD entry, stop beyond the SMT leg, 1:2 target, breakeven at 1:1",
+ "strategies": []
+}

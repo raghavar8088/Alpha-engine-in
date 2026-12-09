@@ -1,0 +1,41 @@
+{
+  "video": "I7l0WQdtNjI", "channel": "Trade with Nauman", "title": "Gold 1 Minute Scalping That Made Me 600% 💰 XAUUSD Smart Money Strategy", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "A 1-minute liquidity-sweep scalp: wait for a candle to take the liquidity under (over) an area, then a strong confirming close (a hammer alone is not an entry), stop at the sweep extreme, target 1:2 or 1:3. Which area counts as liquidity is undefined and the target is offered as 1:2 or 1:3. Hindi in Latin letters, heavily garbled.",
+  "gave": "a 1-minute liquidity-sweep reversal scalp with a confirmation candle and a 1:2 to 1:3 target",
+  "strategies": [
+    {
+      "name": "1-minute liquidity sweep: hammer sweeps an area, wait for a strong confirming close, stop at the sweep extreme, 1:2 to 1:3",
+      "category": "smc",
+      "timeframes": ["1m"],
+      "indicators": [],
+      "summary": "A candle sweeps the liquidity resting under (or over) a prior area and rejects. He does not buy the hammer; he waits for the next strong candle that closes in the trade direction, then enters with a small stop at the sweep extreme and a 1:2 to 1:3 target.",
+      "long_entry": "After a sweep of lows, enter when a strong bullish candle closes after the hammer.",
+      "short_entry": "After a sweep of highs, enter on the close of the inverse (bearish) candle.",
+      "confirmation": "Strong close in the trade direction after the sweep candle.",
+      "stop": "Small stop at the sweep extreme; for shorts above the market high.",
+      "target": "1:2 or 1:3.",
+      "rr": "1:2 to 1:3",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Only when a liquidity sweep appears; otherwise wait.",
+      "avoid": "Do not buy the hammer itself; wait for confirmation.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "almost 600 percent profit in six months (claim)",
+      "rules": [
+        {"kind": "setup", "label": "Sweep", "tag": "I", "text": "A candle that takes the liquidity of an area by its body or wick is the setup.", "quote": "kaindal kee likviditee sveep huee hai. matalab bodee se is point kee likviditee ko gaib kiyaa", "t": "00:02:10"},
+        {"kind": "entry", "label": "Confirm candle", "tag": "E", "text": "Do not buy the hammer; the entry needs a confirmation candle.", "quote": "bhaaee ye kaindal baay kee naheen hotee. ye ek haimar hai.", "t": "00:02:54"},
+        {"kind": "entry", "label": "Strong close", "tag": "I", "text": "Enter when a strong bullish candle closes after the sweep.", "quote": "jaise hee ye straang bulish kloj huee. so isane mujhe hint de diyaa ki likviditee gaib ho chukee hai.", "t": "00:02:54"},
+        {"kind": "target", "label": "1:2 or 1:3", "tag": "E", "text": "Target 1:2 or 1:3 with a small stop.", "quote": "jab likviditee bes taaraget 1:2 1:3 kee mujhe isake andar tred milee", "t": "00:02:10"},
+        {"kind": "stop", "label": "Short stop", "tag": "I", "text": "For the short the stop sat above the market high.", "quote": "stop los bilkul meraa ol d ve too maarket ke haaee ke pe oopar thaa", "t": "00:02:54"}
+      ],
+      "gaps": ["which area/levels hold the liquidity is never defined", "the stop for the long is only called small, no exact level", "target is 1:2 or 1:3 with no default", "no session, trend filter or max trades", "the captions are garbled so some rules are only inferred"],
+      "similar_existing": ["SB-06"],
+      "similar_note": "same idea as the gold liquidity-sweep books but without a defined level or trigger"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+ "video": "QQijkhheJ9g",
+ "channel": "Pro Trading School",
+ "title": "Learn Every ICT Concept in 17 Minutes (Liquidity, FVG, Order Blocks & More)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Mostly a concept video; the only trade plan (power of three sweep and return) has entry, stop and target, but the range and the target ('next major level') are judgement. Read in full.",
+ "gave": "ICT concepts explained, plus a range-sweep-and-close-back-inside entry with stop at the sweep extreme and a next-level target",
+ "strategies": [
+  {
+   "long_entry": "Enter at the close of the candle that closes back inside the range after a drop below it.",
+   "short_entry": "Enter on the close of the candle that returns inside the range after a break above it.",
+   "confirmation": "not stated",
+   "stop": "Short: just above the high of the breakout candle. Long: just below the recent swing low.",
+   "target": "Next major support (short) or significant resistance (long).",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Range sweep and close back inside (power of three): entry on the close back in, stop beyond the sweep, target the next major level",
+   "category": "smc",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "After a consolidation range, price breaks one side and closes back inside; enter on that close against the break, stop beyond the breakout candle or swing, target the next major level.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Sweep",
+     "tag": "E",
+     "text": "Short: price breaks above the range then closes back inside it.",
+     "quote": "If price closes back inside the range after that breakout, that's your signal.",
+     "t": "00:09:57"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "Enter short on the close of the candle that returns inside the range.",
+     "quote": "Your entry is on the close of the candle that returns inside the range.",
+     "t": "00:09:57"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Stop just above the breakout candle high.",
+     "quote": "Place your stop loss just above the high of the breakout candle.",
+     "t": "00:09:57"
+    },
+    {
+     "kind": "target",
+     "label": "Short target",
+     "tag": "E",
+     "text": "Target the next major support level.",
+     "quote": "Your target, the next major support level.",
+     "t": "00:09:57"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Long: price drops below the range and the next candle closes back inside; enter at its close.",
+     "quote": "If the next candle closes back inside the range, that's your entry signal.",
+     "t": "00:10:47"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Stop below the recent swing low.",
+     "quote": "Set your stop loss just below the recent swing low.",
+     "t": "00:10:47"
+    },
+    {
+     "kind": "target",
+     "label": "Long target",
+     "tag": "E",
+     "text": "Target the next significant resistance.",
+     "quote": "Aim for the next significant resistance level as your target.",
+     "t": "00:10:47"
+    }
+   ],
+   "gaps": [
+    "How the range is defined (bars, timeframe)",
+    "How far beyond the range counts as a sweep",
+    "Which level is the 'next major' support/resistance",
+    "Risk-reward and sizing",
+    "Session and timeframe not stated"
+   ],
+   "similar_existing": [
+    "BG-01"
+   ],
+   "similar_note": "generic sweep-and-return; not tied to a point of interest or timeframe"
+  }
+ ]
+}

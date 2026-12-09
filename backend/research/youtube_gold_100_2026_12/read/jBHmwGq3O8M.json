@@ -1,0 +1,44 @@
+{
+  "video": "jBHmwGq3O8M", "channel": "Real Life Trading", "title": "10 EMA Strategy Explained: How to Trade the Moving Average", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. Entry is objective (a candle of the wrong colour closing on the far side of the 10 EMA, enter on the break of its low/high), but the stop is only 'above recent candles / recent pivot highs' and the exit is a loose '1.2' (probably 1:2) or 'a level you feel like'. Examples are stocks (Tesla, Okta, QQQ); generic, any timeframe.",
+  "gave": "A 10 EMA reversal trigger on any timeframe: a bull candle closing below (bear candle closing above) the 10 EMA, enter on the break past that candle, stop beyond recent candles, loosely a 1:2 target",
+  "strategies": [
+    {
+      "name": "Any timeframe 10 EMA: bull candle closes below it, sell the break of its low (bear candle above, buy the break of its high); stop past recent candles, about 1:2",
+      "category": "price_action",
+      "timeframes": ["any (3m and daily shown)"],
+      "indicators": [{"name": "EMA", "settings": "10, close"}],
+      "summary": "Wait for a bullish candle that closes below the 10 EMA (bearish candle that closes above) and enter on a break past that candle in the same direction. Stop beyond recent candles or pivots; target loosely 1.2 (read as 1:2) or a support / resistance level.",
+      "long_entry": "A bear candle closes above the 10 EMA: buy on the break above that candle.",
+      "short_entry": "A bull candle closes below the 10 EMA: sell on the break below that candle.",
+      "confirmation": "The break of the signal candle; a limit entry on a retest of the signal candle is mentioned as an alternative",
+      "stop": "Above the recent candles / recent pivot highs for a short (not defined precisely)",
+      "target": "'1.2' as captioned (likely 1:2), or a new low / support level the trader chooses",
+      "rr": "about 1:2 (caption says '1.2')",
+      "trailing": "Trail the stop 'accordingly' (no rule)",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Better when price is close to the 10 EMA and has just gone past it; a signal far from the EMA after a long run is weaker",
+      "avoid": "A signal candle far from the 10 EMA after a long move",
+      "reentry": "Retest of the signal candle with a limit order if the first trigger was missed",
+      "max_trades": "not stated",
+      "risk_rules": "Accept small stops; no numeric risk rule",
+      "claims": "none numeric",
+      "rules": [
+        {"kind": "setup", "label": "Signal candle", "tag": "E", "text": "Use a 10 EMA; the signal is a bullish candle closing below it or a bearish candle closing above it.", "quote": "we are using a 10 ema on any time frame we are looking for a bullish candle to close below the moving average or a bearish candle to close above the moving average", "t": "00:00:03"},
+        {"kind": "entry", "label": "Break of candle", "tag": "E", "text": "Enter with a break past the signal candle (below its low for shorts, above its high for longs).", "quote": "once that happens we get in with a breakout past that candle", "t": "00:00:03"},
+        {"kind": "entry", "label": "Retest limit", "tag": "E", "text": "If the break was missed, a limit order on a retest of the signal candle is allowed.", "quote": "you could have done a limit sell to get in on a re-test of that bullet candle", "t": "00:02:17"},
+        {"kind": "stop", "label": "Past candles", "tag": "E", "text": "Stop above recent candles / pivot highs for a short (below for a long); no exact rule.", "quote": "i'm looking to get in below this candle stop above you know recent candles recent pivot highs", "t": "00:02:17"},
+        {"kind": "target", "label": "1.2", "tag": "I", "text": "Target is stated as '1.2' in the caption, read as 1:2 risk to reward.", "quote": "you're shooting for a 1.2 hour win on this particular trade", "t": "00:03:37"},
+        {"kind": "exit", "label": "Level exit", "tag": "E", "text": "Alternatively exit at a new low or support level of the trader's choice.", "quote": "if you're in short exit with a new low exit a support exit at a level that you feel like you want to get out at", "t": "00:04:17"},
+        {"kind": "management", "label": "Trail", "tag": "E", "text": "Trail the stop after entry, with no rule given.", "quote": "there's your stop loss and you trail the stop accordingly just like anything else", "t": "00:01:34"},
+        {"kind": "filter", "label": "Near the EMA", "tag": "E", "text": "Prefer signals where price is close to the 10 EMA and has just gone past it.", "quote": "you really want to be closer to the 10 interacting with the 10 and have just gotten above or past it", "t": "00:04:58"}
+      ],
+      "gaps": ["Stop is 'recent candles / pivots', not a rule", "Target '1.2' is a caption of unclear meaning; the alternative exit is discretionary", "How near the EMA a signal must be is not defined", "No trend filter, session or trade limit", "Whether a bar that merely wicks across the EMA counts is not covered (close is required)", "Stock examples only, no gold example", "Trailing has no rule"],
+      "similar_existing": ["XS-11"],
+      "similar_note": "XS-11 is a 1-minute close back across the 10 EMA with Stochastic RSI; this one is the opposite-colour candle closing across the 10 EMA on any timeframe, with no oscillator."
+    }
+  ]
+}

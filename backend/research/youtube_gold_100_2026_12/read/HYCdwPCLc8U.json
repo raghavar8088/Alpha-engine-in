@@ -1,0 +1,100 @@
+{
+ "video": "HYCdwPCLc8U",
+ "channel": "fxalexg",
+ "title": "The Only Trading Strategy You Need To Be Profitable | Swing Trading",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. A top-down swing plan (weekly/daily/4h trend, daily area of interest with 3 touches, entry on 1h/30m/4h confluence) but the entry is a graded set of confluences with no fixed trigger, the entry timeframe is offered as 1h, 30m or 4h, and the stop is placed by judgement (above the head or the right shoulder).",
+ "gave": "a multi-timeframe swing framework: trade with weekly/daily/4-hour trend at a daily area of interest (3 touches), enter on a lower-timeframe confluence, stop above the pattern, target the next structure point, minimum 1:2",
+ "strategies": [
+  {
+   "name": "Swing: weekly/daily/4h trend, daily 3-touch area of interest, 30-minute engulfing, next structure target (1:2 minimum)",
+   "category": "swing",
+   "timeframes": [
+    "W",
+    "D",
+    "4h",
+    "30m"
+   ],
+   "indicators": [],
+   "summary": "Only trade with the weekly, daily and 4-hour structure all one way, at a daily or weekly area of interest with at least three touches; enter on a lower-timeframe confluence such as a 30-minute engulfing; target the next structure point for at least 1:2.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "above the right shoulder / head",
+   "target": "next daily structure point",
+   "rr": "min 1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Area",
+     "tag": "E",
+     "text": "A daily/weekly area of interest needs at least three touches.",
+     "quote": "because we need a minimum of three touches to find area of Interest",
+     "t": "00:08:34"
+    },
+    {
+     "kind": "filter",
+     "label": "Side",
+     "tag": "E",
+     "text": "Buy above the area, sell under it.",
+     "quote": "whenever we are above we're buying whenever we are under we're selling",
+     "t": "00:08:34"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger",
+     "tag": "E",
+     "text": "The example entry was a 30-minute bearish engulfing (plus a head and shoulders).",
+     "quote": "I entered on the 30 minute time frame on this bearish engulfing and on this potential left head right shoulder",
+     "t": "00:12:07"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop above the right shoulder (usually above the head).",
+     "quote": "I put my stop loss above the right shoulder because again we have left head right shoulder",
+     "t": "00:12:49"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the next structure point on the daily.",
+     "quote": "my take profit is based off of the next structure point",
+     "t": "00:14:14"
+    },
+    {
+     "kind": "risk",
+     "label": "Min RR",
+     "tag": "E",
+     "text": "At least 1:2.",
+     "quote": "I need to minimum I mean one to two risks to reward to take a trade",
+     "t": "00:14:54"
+    }
+   ],
+   "gaps": [
+    "Entry is a graded confluence list (trend 10 percent per timeframe etc.) never fully defined",
+    "Entry timeframe 1h / 30m / 4h not fixed",
+    "Stop above the head or the right shoulder - which one is not fixed",
+    "Trend by structure on three timeframes - swing definition not given",
+    "Gold not shown (examples are not gold)"
+   ],
+   "similar_existing": [
+    "BG-01"
+   ],
+   "similar_note": "differs: broader top-down grading, no fixed trigger"
+  }
+ ]
+}

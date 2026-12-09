@@ -1,0 +1,44 @@
+{
+  "video": "BrPayJzfyrY", "channel": "DMFXTRADING", "title": "“Inside Bar Masterclass In 10 Mins: The Only Guide You’ll Ever Need”", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (generic forex examples on USDJPY, found for gold). The inside bar and mother bar are defined, but the setup depends on undefined key zones and trend, the entry is offered as aggressive or conservative limit, the target is 'next major high' and he says inside bars should never be a standalone signal.",
+  "gave": "Inside bar breakout in the trend direction at a key zone: enter the break of the mother bar, stop below the last inside bar, first target the next major high; plus a fake-out variant",
+  "strategies": [
+    {
+      "name": "Inside bar breakout with the trend at a key zone (4-hour / 1-hour): enter the mother bar break, stop below the inside bar, target the next major high",
+      "category": "price_action",
+      "timeframes": ["4h", "1h"],
+      "indicators": [{"name": "Candles", "settings": "mother bar and inside bar"}],
+      "summary": "In an uptrend of higher highs and lows, price sits at a key zone and prints an inside bar. The high and low of the mother bar are marked. A break above the high is bought with the stop below the inside bar and the target at the next major high. A conservative alternative is a buy limit at 30 or 50 percent of the confirmation candle.",
+      "long_entry": "Trend bullish (higher highs and lows), price at a key zone, an inside bar forms, then price breaks above the mother bar; aggressive entry immediately on the breakout.",
+      "short_entry": "not stated (only the buy side is shown; the mirror for a bearish trend is implied)",
+      "confirmation": "Fake-out variant: price breaks below the mother bar then the very next candle reverses back inside with a strong bullish engulfing candle; buy.",
+      "stop": "Below the last inside bar candle before the breakout (fake-out variant: below the confirmation candle).",
+      "target": "First take-profit at the next major high (fake-out variant: previous major swing high).",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Momentum such as the London or New York open is a confluence.",
+      "market_conditions": "With the higher-timeframe trend, at key zones; in choppy markets it is noise.",
+      "avoid": "Inside bars should never be used as standalone signals; do not trade them in chop.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Let a setup go if it exposes excessive risk.",
+      "claims": "None with numbers.",
+      "rules": [
+        {"kind": "setup", "label": "Inside bar", "tag": "E", "text": "The inside bar's whole range is inside the previous candle (the mother bar).", "quote": "The entire range of one candle is contained within the high and low of the previous candle, which we call the mother bar.", "t": "00:00:40"},
+        {"kind": "filter", "label": "Trend", "tag": "E", "text": "Only buy when the trend shows higher highs and higher lows.", "quote": "we first identify that the dominant trend is bullish with price forming higher highs and higher lows. That means we're only interested in buying opportunities.", "t": "00:06:51"},
+        {"kind": "entry", "label": "Aggressive", "tag": "E", "text": "Enter immediately on the break of the mother bar.", "quote": "For an aggressive entry, we enter immediately on the breakout, placing our stop loss below the last inside bar", "t": "00:07:31"},
+        {"kind": "entry", "label": "Conservative", "tag": "E", "text": "Alternative entry: a buy limit at 30 or 50 percent of the confirmation candle.", "quote": "we can place a buy limit at 30 or 50% of the confirmation candle to minimize risk.", "t": "00:07:31"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the last inside bar before the breakout.", "quote": "placing our stop loss below the last inside bar candle before the breakout and our first take-profit at the next major high.", "t": "00:07:31"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "First target the next major high.", "quote": "our first take-profit at the next major high.", "t": "00:07:31"},
+        {"kind": "entry", "label": "Fake-out", "tag": "E", "text": "Variant: after a break below the mother bar, a strong bullish engulfing candle back inside is the buy signal.", "quote": "the very next candle reverses back inside the mother bar's range with a strong bullish engulfing candle", "t": "00:08:57"},
+        {"kind": "stop", "label": "Fake-out stop", "tag": "E", "text": "Fake-out variant stop below the confirmation candle.", "quote": "We take the buy, place the stop loss below the confirmation candle,", "t": "00:08:57"},
+        {"kind": "target", "label": "Fake-out target", "tag": "E", "text": "Fake-out variant target the previous major swing high.", "quote": "and target the previous major swing high for our take-profit.", "t": "00:09:41"}
+      ],
+      "gaps": ["Key zone (order block, demand, Fibonacci, fair value gap) is never defined objectively", "Major high / swing high is not defined", "Aggressive versus conservative entry has no default", "The sell side is only mirrored by implication", "Whether the inside bar must be at a zone or may be anywhere in the trend", "Number of inside bars allowed, and size of the mother bar", "Session momentum confluence is not a rule", "'First take-profit' implies more targets that are not stated"],
+      "similar_existing": [], "similar_note": "No existing gold book trades inside bars."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+ "video": "-eVZHF8Mtgo",
+ "channel": "pipwhiz",
+ "title": "Trade Every 4 Hours and Become Profitable — 4H, 5M Strategy",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full (a generic forex video shown on GBPUSD, found for gold). Bias from the last closed 4-hour candle, entry by a stop order beyond the last 5-minute high (low) after higher highs and lows, stop beyond the previous low (high), 1:2. The candle-quality filter (body and wick size) is judged by eye, so it is listed under gaps.",
+ "gave": "trade the 4-hour candle by its predecessor's colour: after a strong 4-hour close, a 5-minute stop order beyond the last high (low) in a higher-highs run, stop beyond the previous low (high), 1:2",
+ "strategies": [
+  {
+   "long_entry": "Previous 4-hour candle closed bullish with a nice body and no large top wick, no level close above; on 5 minutes a break of the last high after higher highs and higher lows, using a buy stop order.",
+   "short_entry": "Mirror: previous 4-hour candle bearish with a strong body, no large bottom wick; sell stop below the last low after lower lows and lower highs.",
+   "confirmation": "5-minute higher highs and higher lows (lower lows, lower highs) in the direction of the bias.",
+   "stop": "Below the previous 5-minute low (long); above the previous high (short); examples were 9 to 16.5 pips on GBPUSD.",
+   "target": "1:2 (he mentions 1:3 or 1:1 as alternatives he does not use).",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "Optional: break even at 1.5.",
+   "sizing": "not stated",
+   "session": "Checks start at 6:00 a.m. UK time and every 4 hours after (the 2-6, 6-10, 10-14, 14-18 candles).",
+   "market_conditions": "not stated",
+   "avoid": "No trade after an indecision candle (small body, wicks both sides, or a huge wick against the bias) or when price is pushing into a level where it has reacted before.",
+   "reentry": "Delete the pending order if the high is not broken and price pulls down.",
+   "max_trades": "Up to his discretion: one winner and done, or several per day.",
+   "risk_rules": "Risk percent left to the trader (1% or 0.5% given as examples).",
+   "claims": "Backtest shown one week for 7,000 (currency amount); says a 1:2 needs about a 33% win rate.",
+   "name": "4-hour bias, 5-minute entry: a strong bullish (bearish) 4-hour close, then a stop order above the last 5-minute high (below the low) after higher highs and lows; stop beyond the previous low (high), 1:2",
+   "category": "intraday",
+   "timeframes": [
+    "4h",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "none",
+     "settings": "price action only"
+    }
+   ],
+   "summary": "Every 4 hours, after a 4-hour candle closes with a decent body and no big wick against the move, trade in its direction during the next 4-hour candle. On the 5-minute chart he waits for higher highs and higher lows (lower lows and lower highs for sells) and places a stop order beyond the last high (low) with the stop on the other side of the previous low (high), targeting 1:2.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Bias",
+     "tag": "E",
+     "text": "The previous closed 4-hour candle sets the bias for the next 4-hour candle.",
+     "quote": "we are using the 4-hour time frame to determine our bias",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "setup",
+     "label": "Trade window",
+     "tag": "E",
+     "text": "Trade the next 4-hour candle after one closes.",
+     "quote": "after a 4-hour candle closes, we will be trading the next 4-hour candle",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "session",
+     "label": "Start",
+     "tag": "E",
+     "text": "Start trading at 6:00 a.m. UK time with the 2-6 candle.",
+     "quote": "this is where I like to start trading. So, 6:00 a.m. UK time",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "filter",
+     "label": "Body",
+     "tag": "E",
+     "text": "The 4-hour candle needs a good-sized body.",
+     "quote": "we do have to see quite a nice size body",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "filter",
+     "label": "Wick",
+     "tag": "E",
+     "text": "No buy after a huge top wick (mirror for sells).",
+     "quote": "we also don't want to be buying when price has a huge top wick",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "filter",
+     "label": "Indecision",
+     "tag": "E",
+     "text": "No trade after a small-body candle with wicks.",
+     "quote": "So, yes, it's a bearish candle, but too much of a bottom wick, really small body, so definitely no sell for me.",
+     "t": "00:07:03"
+    },
+    {
+     "kind": "filter",
+     "label": "Levels",
+     "tag": "E",
+     "text": "No trades into a level where price has reacted before.",
+     "quote": "we don't want to be buying when price is pushing into one of these levels",
+     "t": "00:01:21"
+    },
+    {
+     "kind": "setup",
+     "label": "5m structure",
+     "tag": "E",
+     "text": "On 5 minutes wait for higher highs and higher lows in the bias direction.",
+     "quote": "once we've got our bias that we are buying, we want to see higher highs and higher lows",
+     "t": "00:03:28"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Enter with a buy stop order when the last high is broken.",
+     "quote": "I want to see the high broken, set a stop loss below the previous low, and I am using a buy stop order",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Cancel",
+     "tag": "E",
+     "text": "Delete the order if the high is not broken and price pulls down.",
+     "quote": "if we don't push above this high and price pulls down, then I'll just delete the pending order",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "For sells use a sell stop below the last low with the stop above the previous high.",
+     "quote": "If we break below this low, we'll be in the sell. Stop loss can go above the previous high",
+     "t": "00:06:21"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1:2.",
+     "quote": "And we'll go for a 1:2. Again, I just like going for a 1:2",
+     "t": "00:08:30"
+    },
+    {
+     "kind": "management",
+     "label": "Break even",
+     "tag": "E",
+     "text": "Optional: move to break even at 1.5 or just hold.",
+     "quote": "you can go break even at 1.5 or you can just hold the trade",
+     "t": "00:07:49"
+    }
+   ],
+   "gaps": [
+    "Body size and wick size thresholds for a valid 4-hour candle are judged by eye",
+    "'Previous low / high' of the 5-minute structure (which swing) is not defined",
+    "How long the pending order stays live (until the 4-hour candle ends is implied, not stated)",
+    "One winner a day versus several is left to discretion",
+    "Break even at 1.5 is optional and hold-or-not unclear",
+    "Stop sizes are in pips on GBPUSD; gold has no stated size",
+    "Pushing into a level: how close counts is not defined"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close existing book: a 4-hour candle-bias plus 5-minute higher-high break with 1:2; loosely like FST-01 and XS-17 on structure."
+  }
+ ]
+}

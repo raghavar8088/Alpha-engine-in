@@ -1,0 +1,96 @@
+{
+ "video": "P7HmbRaXGgc",
+ "channel": "HowToTrade",
+ "title": "How To Use The 20 EMA Trading Strategy [5/20 & RSI Confirmation!]",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. The 5/20 EMA cross has an entry and a swing-low stop, but the exit is offered as either a fixed risk:reward (no number) or the opposite cross, with no default. The second method (RSI beyond 70/30 plus a close back across the 20 EMA) states a stop but no exit. Generic video, shown on futures and a 4-hour gold chart.",
+ "gave": "A 5/20 EMA crossover with swing stop and a choice of exits, and an RSI-plus-20-EMA reversal with a swing stop",
+ "strategies": [
+  {
+   "name": "5 EMA / 20 EMA cross, swing-low stop, exit on fixed R:R or the opposite cross (stated on 15-second; says use 1-5-30 min)",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m",
+    "30m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "5 and 20"
+    }
+   ],
+   "summary": "Buy when the 5 EMA crosses above the 20 EMA and sell when it crosses below. Stop sits beyond the prominent swing low or high. Exit is a fixed risk:reward or the opposite cross.",
+   "long_entry": "5 EMA crosses above 20 EMA, buy at market",
+   "short_entry": "5 EMA crosses below 20 EMA, sell at market",
+   "confirmation": "not stated",
+   "stop": "beyond the prominent swing low (long) or swing high",
+   "target": "fixed risk:reward or opposite cross",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Cross",
+     "tag": "E",
+     "text": "Buy when the 5 EMA crosses over the 20 EMA, sell when it crosses beneath it.",
+     "quote": "we cross beneath it you're going to sell the market when the five cross is above the 20 we're going to buy the market right here",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing stop",
+     "tag": "E",
+     "text": "Stop beneath a prominent swing low (long).",
+     "quote": "I'm going to have it right beneath one of my swing lows because this is a 15sec chart",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "exit",
+     "label": "Exit choice",
+     "tag": "E",
+     "text": "Exit either at a fixed risk:reward off the stop or when the cross reverses.",
+     "quote": "we're either going to go with a fix risk verse reward based on our based on our stop loss or we're just going to wait for this strategy uh to cross back over",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "exit",
+     "label": "Opposite cross",
+     "tag": "E",
+     "text": "Close the trade on the opposite crossover.",
+     "quote": "if we do cross back under it we're going to exit the trade",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Longer chart",
+     "tag": "E",
+     "text": "Prefers a longer chart than 15 seconds.",
+     "quote": "if in fact we wanted to execute this on say a five minute or a one minute or a 30 minute it's going to give us a little",
+     "t": "00:02:54"
+    }
+   ],
+   "gaps": [
+    "Exit not chosen: fixed R multiple never given and no default between R:R and opposite cross",
+    "Swing lookback and 'prominent' swing not defined",
+    "Timeframe for gold not fixed (15-second demo; 1m, 5m or 30m suggested)",
+    "Cross-bar entry timing in the example is at the cross, not at bar close",
+    "Whipsaw filter for choppy markets not given"
+   ],
+   "similar_existing": [
+    "TD-01"
+   ],
+   "similar_note": "TD-01 is a 9/20 cross at a level; this is a plain 5/20 cross"
+  }
+ ]
+}

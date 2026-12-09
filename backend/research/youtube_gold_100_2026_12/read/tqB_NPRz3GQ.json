@@ -1,0 +1,8 @@
+{
+  "video": "tqB_NPRz3GQ", "channel": "The Trading Channel (The Trading Channel)", "title": "The Only Double Top Trading Strategy You Will Ever Need... (For Beginners)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Double top defined with a termination zone, but three entry variants (red candle, neckline close, neckline retest) are offered with no single default, the stop is highest wick plus about one ATR with 'or a number of pips', and the target is only 'at least 1.4 to 1'. Generic (any market); read in full.",
+  "gave": "Double top reversal on 4h with a daily structure level or RSI (14) divergence, three entry grades, stop above the top plus ATR, at least 1.4R",
+  "strategies": [],
+  "gaps": ["which of the three entries is the default", "how many bars between the tops", "exact stop buffer (one ATR or some pips)", "'structure looking left' is judged by eye", "double bottom stated only as a mirror"]
+}

@@ -1,0 +1,100 @@
+{
+ "video": "HdXx6wOqHpk",
+ "channel": "AKfx Academy",
+ "title": "Do this now on Gold (Xauusd) || Advanced SMC 1:10 RR Setup Blueprint",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read all. A worked SMC example: 4-hour direction, 15-minute point of interest, 1-minute 'LTC' confirmation, stop above the swing high, target the swing low. The point of interest, the 'change of character' and which entry level to use are judgement calls shown on a chart, and the target is only 'realistic points'.",
+ "gave": "a 4-hour bias / 15-minute point of interest / 1-minute break-and-change-of-character sell walkthrough with a stop above the swing high and a swing-low target",
+ "strategies": [
+  {
+   "name": "Gold SMC sell: 4h bearish structure, 15m point of interest, 1m LTC confirmation, stop above swing high, target swing low",
+   "category": "smc",
+   "timeframes": [
+    "4h",
+    "15m",
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "Bias from 4-hour market structure; wait for price to pull back into a 15-minute point of interest (fair value gap, liquidity, order block); confirm on the 1-minute with a break of structure then change of character; stop above the swing high, target the swing low.",
+   "long_entry": "mirror of the short (bullish trend, stop below the low)",
+   "short_entry": "After 4h bearish structure and a pullback into the 15m point of interest, a 1-minute break of structure and change of character, enter at a point of interest",
+   "confirmation": "1-minute break of structure then change of character",
+   "stop": "a little above the swing high (below the low in a bullish trend)",
+   "target": "the swing low ('realistic points'; 23R possible but not advised)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "trend with a valid pullback of 3 candles",
+   "avoid": "entering on panic before the point of interest is reacted to",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "a 1:10 risk-to-reward trade taken with his community",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "4h bias",
+     "tag": "E",
+     "text": "Direction comes from 4-hour market structure (breaks of structure).",
+     "quote": "How do we do that? We consult the 4-hours timeframe. You get? Mark out all the market structure that is here.",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "filter",
+     "label": "Valid pullback",
+     "tag": "E",
+     "text": "A pullback counts only if it has three candles.",
+     "quote": "For a pullback to be valid, it needs to have three candlestick pulling back like this.",
+     "t": "00:07:57"
+    },
+    {
+     "kind": "setup",
+     "label": "POI",
+     "tag": "E",
+     "text": "A point of interest must have a fair value gap (also liquidity and an order block).",
+     "quote": "first criteria you need to consider is that your point of interest must have a fair value gap.",
+     "t": "00:11:29"
+    },
+    {
+     "kind": "entry",
+     "label": "1m LTC",
+     "tag": "E",
+     "text": "On the 1-minute: break of structure then change of character, then take the trade.",
+     "quote": "a change of character from the 1-minute time frame. You get? After that, we consider getting involved and then trading like pro.",
+     "t": "00:14:59"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop a little above the swing high in a bearish trend.",
+     "quote": "your stop loss should always be above your swing high, you get? Considering the fact that it's a bearish trend, you get?",
+     "t": "00:19:08"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the swing low.",
+     "quote": "Where do you want to target, man? This swing low, you get?",
+     "t": "00:19:48"
+    }
+   ],
+   "gaps": [
+    "how a point of interest is chosen among several that meet the criteria (he rejects one that met them)",
+    "which swing low/high the break of structure and change of character use on the 1-minute",
+    "exact entry price and buffer above the swing high",
+    "no fixed R target; 'realistic points'",
+    "whether to use the 3, 5 or 15-minute zone for entry"
+   ],
+   "similar_existing": [
+    "BG-03",
+    "BG-01"
+   ],
+   "similar_note": "same family as the 1h structure / 1m sweep books; differs by the 3-candle pullback and LTC"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "video": "EPn4qD9HHaE",
+ "channel": "TakePropips Trading Solutions",
+ "title": "I Tested the MACD + Parabolic SAR Strategy on Gold... Does It Actually Work?",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "The entry is spoken (MACD 12/26/9 cross with Parabolic SAR on the right side, 15 minutes) but the stop and target are only options of the EA (support/resistance or ATR multiplier, risk-reward or manual points) with no default. The 100-trade result is not in the captions. Read in full (short).",
+ "gave": "A 15-minute MACD (12,26,9) cross with Parabolic SAR confirmation on XAUUSD; stop and target left to EA settings",
+ "strategies": [
+  {
+   "long_entry": "MACD line crosses above its signal line and the Parabolic SAR is below the current price.",
+   "short_entry": "MACD line crosses below its signal line and the Parabolic SAR is above the current price.",
+   "confirmation": "Parabolic SAR side.",
+   "stop": "not stated (EA options: support/resistance zones or an ATR multiplier)",
+   "target": "not stated (EA options: ATR multiplier, risk-reward or manual points)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 15-minute MACD 12/26/9 cross with Parabolic SAR on the trend side (stop and target not fixed)",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "MACD",
+     "settings": "12, 26, 9"
+    },
+    {
+     "name": "Parabolic SAR",
+     "settings": "not stated"
+    }
+   ],
+   "summary": "Buy when the MACD line crosses above its signal line while the Parabolic SAR is below price; sell on the reverse. Stop and target come from EA options, not a fixed rule.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "MACD",
+     "tag": "E",
+     "text": "Standard MACD 12, 26, 9.",
+     "quote": "This strategy uses the standard 12, 26,",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy",
+     "tag": "E",
+     "text": "Buy when MACD crosses above signal and PSAR is below price.",
+     "quote": "For a buy signal, the MACD line must cross above its signal line",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "filter",
+     "label": "PSAR below",
+     "tag": "E",
+     "text": "Parabolic SAR must be below the price for a buy.",
+     "quote": "The Parabolic SAR must also be below the current price, confirming bullish conditions.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "Sell when MACD crosses below signal and PSAR is above price.",
+     "quote": "The MACD line must cross below its signal line, suggesting momentum is turning bearish",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "timeframe",
+     "label": "15m",
+     "tag": "E",
+     "text": "XAUUSD on 15 minutes.",
+     "quote": "We're specifically testing it on XAUUSD M15 today.",
+     "t": "00:01:25"
+    }
+   ],
+   "gaps": [
+    "Stop not stated (S/R zone or ATR multiple, no default)",
+    "Target not stated (ATR multiple, R:R or points, no default)",
+    "Exit on an opposite signal not stated",
+    "Parabolic SAR step/maximum not stated",
+    "Final 100-trade result is not in the captions"
+   ],
+   "similar_existing": [
+    "DT-02",
+    "DT-01"
+   ],
+   "similar_note": "Same indicators as DT-02 (MACD + PSAR) without the EMA 200 and without a stated stop/target."
+  }
+ ]
+}

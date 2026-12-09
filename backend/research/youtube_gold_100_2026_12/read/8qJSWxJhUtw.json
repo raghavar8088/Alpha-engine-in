@@ -1,0 +1,119 @@
+{
+  "video": "8qJSWxJhUtw",
+  "channel": "Tamil Traders Academy",
+  "title": "XAUUSD Strategy That Actually Works!",
+  "language": "ta",
+  "verdict": "complete",
+  "why": "Read all 30 minutes (Tamil script with English terms). A two-time-frame SMC model with a numbered checklist: 1-hour liquidity sweep, break of structure, order block, external range liquidity marked; then on the 5-minute a change of character, a fair value gap and a limit at its 50%; stop at the previous swing high/low, target 1:2 or 1:2.5. It is shown on EURGBP and is generic, but the title and search were for gold. The stop wording is garbled in the caption.",
+  "gave": "an SMC top-down: 1h sweep + BOS + order block, then a 5-minute CHoCH and a limit at 50% of its FVG, stop at the previous swing, 1:2 or 1:2.5",
+  "strategies": [
+    {
+      "name": "1-hour sweep, break and order block, then 5-minute CHoCH with a limit at 50% of the fair value gap, 1:2 or 1:2.5",
+      "category": "smc",
+      "timeframes": [
+        "1h",
+        "5m"
+      ],
+      "indicators": [],
+      "summary": "On the 1-hour (or 15 or 30 minute) chart a liquidity sweep, a break of structure in the trend and a valid order block must be there, with the last swing marked as external range liquidity. When price comes back into the order block, on the 5-minute chart wait for a change of character, mark the fair value gap in that wave and place a limit order at 50% of the gap. Stop at the previous swing, target 1:2 or 1:2.5.",
+      "long_entry": "Uptrend with a sweep of a low, a break of the high and an order block before that break; price returns to the order block; on 5m a change of character up and a fair value gap in that wave; buy limit at 50% of the gap.",
+      "short_entry": "Mirror: sweep of a high, break of a low, bearish order block (the last up candle before the down wave), price returns to it; 5m change of character down; sell limit at 50% of the gap in that wave.",
+      "confirmation": "5-minute change of character, then the fair value gap formed in the wave that made it.",
+      "stop": "Near the previous swing high/low (the caption is garbled: 'previous ... near SL').",
+      "target": "1:2 or 1:2.5; the external range liquidity could be the target but he does not recommend waiting for it as a scalper.",
+      "rr": "1:2 or 1:2.5",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "A trend that is continuing (sweep then break of structure).",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Prefers closing at 1:2 or 1:2.5 even though the external liquidity may be hit later.",
+      "claims": "Win rate 80 to 85 percent (his claim).",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "Time frames",
+          "tag": "E",
+          "text": "Analyse on the 1-hour (15 or 30 minute also fine) and enter on the 5-minute (15-minute possible).",
+          "quote": "சோ நம்மளோட ஹையர் டைம் பிரேம் வந்து ஒன் ஹவர் அண்ட் லோவர் டைம் பிரேம் வந்து நான் 5 மினிட்ஸ் வந்து சூஸ் பண்ணிருக்கேன்.",
+          "t": "00:16:16"
+        },
+        {
+          "kind": "setup",
+          "label": "HTF checklist",
+          "tag": "E",
+          "text": "Four higher-time-frame checks: a liquidity sweep, a break of structure, a valid order block (made by the wave that broke structure), and external range liquidity marked at the swing high/low.",
+          "quote": "சோ பார் நம்மகிட்ட வந்து நாலு செக் லிஸ்ட் இருக்கு. ஒன்னு லிக்விடிட்டி ஸ்வீப் இன்னொன்னு பஓ அதுக்கப்புறம் வேலிடான ஆர்டர் பிளாக். நாலாவது வந்து எக்ஸ்டர்னல் ரேஞ் லிக்விடிட்டி இRL ரைட்",
+          "t": "00:04:33"
+        },
+        {
+          "kind": "entry",
+          "label": "Touch OB",
+          "tag": "E",
+          "text": "The entry zone is reached when price comes back to the order block after the external range liquidity; analysis on the 1 hour, 15 or 30 minute.",
+          "quote": "சோ எந்த இடத்துல ஒன்ஸ் வந்து மார்க்கெட் வந்து உங்களுக்கு இந்த இஆlக்கு அப்புறம் மார்க்கெட் எப்ப வந்து ஆர்டர் பிளாக் வருதோ அந்த இடத்துல வந்து உங்களுக்கு என்ட்ரி",
+          "t": "00:12:44"
+        },
+        {
+          "kind": "setup",
+          "label": "CHoCH",
+          "tag": "E",
+          "text": "On the 5-minute a change of character: the previous swing is broken against the earlier trend.",
+          "quote": "இந்த இடம் இந்த லோ மார்க்கெட் உடைச்சிட்டு போனனால நமக்கு வந்து CHOCH வந்துஃபார்ம் ஆயிருச்சு.",
+          "t": "00:22:52"
+        },
+        {
+          "kind": "setup",
+          "label": "FVG 50%",
+          "tag": "E",
+          "text": "Mark the fair value gap in the wave that made the change of character and its 50% level.",
+          "quote": "சோ வந்து 50% ஆப் fவிஜி சோ fவிஜில இருக்க 50% வந்து மார்க் பண்ணனும்.",
+          "t": "00:24:17"
+        },
+        {
+          "kind": "entry",
+          "label": "Limit at 50%",
+          "tag": "E",
+          "text": "When price comes to 50% of the gap, a limit order is placed there (sell limit in the shown short).",
+          "quote": "உங்களோட 50% ஆப் எபிஜிய டச் பண்ண வரும் பட்சத்துல தாராளமா இங்க வந்து நீங்க செல் லிமிட் ஆர்டர் போட்டு வைக்கலாம்.",
+          "t": "00:15:35"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "I",
+          "text": "Stop near the previous swing high/low.",
+          "quote": "சோ ிரீவியஸா இருக்க ஐ கிட்ட sl வந்து வச்சுக்கலாம் தாராளமா.",
+          "t": "00:25:47"
+        },
+        {
+          "kind": "target",
+          "label": "1:2 or 1:2.5",
+          "tag": "E",
+          "text": "Risk to reward 1:2 or 1:2.5.",
+          "quote": "பட் ஆனா உங்களோட ரிஸ்க் ரிவார்ட்ஆர் வந்து 1:2 இல்லன்னா 1:2.5 அண்ட் இப்ப இந்த இடத்துல நமக்கு",
+          "t": "00:25:47"
+        }
+      ],
+      "gaps": [
+        "Which swing exactly holds the stop (previous high/low is garbled in the caption) and any buffer",
+        "Whether the sweep must be of a tested level and how many touches count",
+        "How to choose between 1:2 and 1:2.5",
+        "What to do if price never reaches the 50% of the gap or the order block is missed",
+        "How long the setup stays valid, session not stated (his example filled the next afternoon)",
+        "Whether the 15-minute can replace the 1-hour (he says it can) and the 15-minute replace the 5-minute entry",
+        "No breakeven or trailing rules",
+        "Order block candle choice is only described for the sell example"
+      ],
+      "similar_existing": [
+        "BG-03",
+        "TP-01",
+        "DT-07"
+      ],
+      "similar_note": "Like BG-03 / TP-01 (HTF point of interest, LTF FVG) but entry is a limit at 50% of the FVG after a change of character, with a 1:2 or 1:2.5 target."
+    }
+  ]
+}

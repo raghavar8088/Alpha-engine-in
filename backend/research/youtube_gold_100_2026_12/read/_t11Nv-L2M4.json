@@ -1,0 +1,122 @@
+{
+ "video": "_t11Nv-L2M4",
+ "channel": "Justin Bennett",
+ "title": "SMC Entry Confirmation: How to Filter Out Bad Trades",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Four conditions are spoken: 1-hour structure (change of character), OTE zone, 5-minute change of character close, and at least 3R; stop is below the low and target the range high. Generic (shown on AUDUSD, he also watches gold); several measurements are left open (listed in gaps). Read in full.",
+ "gave": "A 1-hour change-of-character + OTE (62-79%) pullback, entered on a 5-minute change-of-character close, stop below the low, at least 3R to the range high",
+ "strategies": [
+  {
+   "long_entry": "On the 5-minute chart, one candle close above the 5-minute external high (a change of character) while price is inside the 1-hour OTE zone.",
+   "short_entry": "Mirror (the speaker teaches the long side on AUDUSD; shorts are the stated opposite: premium, bearish change of character).",
+   "confirmation": "Fair value gaps (daily, 15-minute) inside the zone are used only to frame the area; a 5-minute close beyond the external high.",
+   "stop": "Below the low (the external low of the range); the idea is invalidated if price goes below it.",
+   "target": "The range high (the external high), at least 3R.",
+   "rr": "At least 3R; 'preferably a 3R'.",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Trend in favour: a change of character against the previous trend on 1 hour.",
+   "avoid": "Do not buy above the 50% line (premium); do not measure from internal highs and lows; skip if any of the four conditions is missing.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "Reward must be at least three times the risk or the trade is not taken.",
+   "claims": "Example trade 5.7R on AUDUSD (a single example).",
+   "name": "1-hour change of character, pullback into the 62-79% OTE, 5-minute change-of-character close entry, stop below the external low, target the range high (at least 3R)",
+   "category": "smc",
+   "timeframes": [
+    "1h",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci OTE / premium-discount",
+     "settings": "62% to 79% retracement of the external swing; 50% line splits premium and discount"
+    }
+   ],
+   "summary": "After a 1-hour change of character, wait for price to pull back into the 62-79% zone of the external swing (below 50% for longs). Then drop to 5 minutes and buy on the first close above the 5-minute external high. Stop goes below the low; only take it if the range high is at least 3R away.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "1h CHoCH",
+     "tag": "E",
+     "text": "Trend condition: on the 1-hour chart a close through an external high (one that took internal liquidity) is a bullish change of character.",
+     "quote": "So this external high getting broken is our change of character.",
+     "t": "00:01:20"
+    },
+    {
+     "kind": "filter",
+     "label": "OTE zone",
+     "tag": "E",
+     "text": "Price must pull back into the optimal trade entry zone, 62% to 79% of the swing, below the 50% line for longs.",
+     "quote": "That's the area between the 79% pullback and the 62%",
+     "t": "00:04:41"
+    },
+    {
+     "kind": "filter",
+     "label": "External swing",
+     "tag": "E",
+     "text": "Measure the zone from external highs and lows only.",
+     "quote": "you want to be measuring from external highs and lows",
+     "t": "00:04:41"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5m confirm",
+     "tag": "E",
+     "text": "Confirm on the 5-minute chart when the 1-hour is the structure chart.",
+     "quote": "I like dropping down to a five-minute to look for a bullish change of character",
+     "t": "00:09:23"
+    },
+    {
+     "kind": "entry",
+     "label": "5m close",
+     "tag": "E",
+     "text": "Enter long on one 5-minute candle close above the 5-minute external high; wicks do not count.",
+     "quote": "all I need to see is one five-minute close above. That is it.",
+     "t": "00:10:05"
+    },
+    {
+     "kind": "stop",
+     "label": "Below low",
+     "tag": "I",
+     "text": "Stop below the low of the range; a break of it invalidates the idea.",
+     "quote": "So I know that if we come here below this low, that this idea is invalidated",
+     "t": "00:14:47"
+    },
+    {
+     "kind": "target",
+     "label": "Range high",
+     "tag": "I",
+     "text": "Target the range high, the external high.",
+     "quote": "This is my range high.",
+     "t": "00:14:06"
+    },
+    {
+     "kind": "risk",
+     "label": "Min 3R",
+     "tag": "E",
+     "text": "Take the trade only if the reward is at least three times the risk.",
+     "quote": "my reward must be at least three times my risk or better.",
+     "t": "00:12:06"
+    }
+   ],
+   "gaps": [
+    "Which swing exactly defines the external low/high on 1 hour (swing-point lookback not given)",
+    "Stop buffer below the low not stated",
+    "Entry is at market on the close or at the next candle open: not stated",
+    "How internal liquidity is defined in code (which highs count as internal)",
+    "Whether to wait for a pullback to a 5-minute FVG when displacement leaves gaps (he says he would, but gives no rule beyond 'two or three candles straight up')",
+    "Short side only mirrored by implication, no short example given",
+    "No time/session filter"
+   ],
+   "similar_existing": [
+    "XI-15",
+    "VAS-03"
+   ],
+   "similar_note": "Same family as XI-15 (change of character) but adds the 62-79% OTE zone, a 5-minute close trigger and a 3R minimum to the range high."
+  }
+ ]
+}

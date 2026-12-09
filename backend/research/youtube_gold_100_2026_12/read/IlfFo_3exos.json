@@ -1,0 +1,38 @@
+{
+ "video": "IlfFo_3exos", "channel": "BrandonTrades", "title": "The Only Fibonacci Video You'll Ever Need", "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Fibonacci 50 / 61.8 pullback entry, stop on the far side of a 'confirmation candle', first target 1 to 1.5R; but the impulse leg ('very strong and aggressive'), the confirmation candle and the scale-out/trailing are never defined, and the target is given as several options. Generic (futures examples), counted for gold.",
+ "gave": "Fibonacci 50% / 61.8% retracement of a break-of-structure impulse leg, confirmation candle on the 2 or 5 minute, stop beyond the confirmation candle, 1 to 1.5R minimum",
+ "strategies": [
+  {
+   "name": "Fibonacci 50 / 61.8 retracement after a break of structure, confirmation candle on 2-5 minutes, stop beyond the candle, at least 1 to 1.5R",
+   "category": "price_action",
+   "timeframes": ["2m", "5m"],
+   "indicators": [{"name": "Fibonacci retracement", "settings": "50% and 61.8% only, drawn on the impulse leg; -0.272 extension as a target"}],
+   "summary": "After price breaks a previous high or low and sets a clear higher high or lower low, draw the fib on the impulse leg and wait for a pullback to the 50 or 61.8. A confirmation candle there is the entry; the stop goes on the opposite side of that candle.",
+   "long_entry": "In an uptrend, fib from pivot low to pivot high; long when price retraces to the 50 or 61.8 and forms a confirmation candle",
+   "short_entry": "In a downtrend, fib from pivot high to pivot low; short when price retraces to the 50 or 61.8 and rejects with a bearish confirmation candle",
+   "confirmation": "a confirmation candle at the level (not defined beyond rejection / long wick)",
+   "stop": "on the opposite side of the confirmation candle",
+   "target": "bare minimum 1 to 1.5R before scaling out; the -0.272 extension is one of his targets; stop is then moved up for a higher R",
+   "rr": "minimum 1 to 1.5R",
+   "trailing": "move the stop up after the first scale-out, rule not given",
+   "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+   "market_conditions": "trending market with a break of structure",
+   "avoid": "38.2 and 23.6 levels; a fib is invalid once price sets a new low (high) before reaching the 50 / 61.8",
+   "reentry": "after a break of the 50 and exit, can re-enter at the 61.8 with a confirmation, stop beyond the 61.8",
+   "max_trades": "not stated", "risk_rules": "not stated",
+   "claims": "an NQ trade of almost 100 points; a 3.5R example",
+   "rules": [
+    {"kind":"setup","label":"Structure break","tag":"E","text":"Wait for a break of structure and a clear higher high or lower low before drawing the fib on the impulse leg.","quote":"Wait for it to set a clear higher high or lower low that tells you the direction of intent.","t":"00:05:51"},
+    {"kind":"entry","label":"Fib 50 / 61.8","tag":"E","text":"Enter at the 50 or 61.8 retracement when a confirmation candle forms.","quote":"When price retraces to that 50 or 61.8% retracement zone and forms a confirmation candle, that's your sniper entry.","t":"00:06:31"},
+    {"kind":"timeframe","label":"Entry chart","tag":"E","text":"Entries are taken on the 5 or 2 minute chart.","quote":"Typically, when I am day trading at these fib zones, I am breaking it down to a 5minut or a 2-minut time frame.","t":"00:06:31"},
+    {"kind":"stop","label":"Stop","tag":"E","text":"Stop on the opposite side of the confirmation candle.","quote":"Your stop loss is always on the opposite side of the confirmation candle.","t":"00:12:19"},
+    {"kind":"target","label":"Minimum target","tag":"E","text":"At least 1 to 1.5R before scaling out, then move the stop up.","quote":"Always bare minimum, I am looking for a 1 to 1.5R trade before I start scaling out of my position.","t":"00:12:59"},
+    {"kind":"exit","label":"Fib fails","tag":"E","text":"If price breaks the opposite side of the fib after the reaction, exit; may re-enter at the 61.8.","quote":"If we hit the fib, we get the reaction, and then we break on the opposite side of it, you simply get out of your trade","t":"00:13:42"}
+   ],
+   "gaps": ["impulse leg 'very strong and aggressive' is not defined (no size / candle count)", "confirmation candle not defined", "which of 50 or 61.8 is the default, or both with a split size (he says 'pretty subjective')", "scale-out size and trailing rule not given", "the -0.272 extension is an optional extra target, no rule for choosing it", "timeframe for the fib leg not fixed"],
+   "similar_existing": ["TF-01", "TMA-01", "BB-16"], "similar_note": "close to TF-01 (fib continuation, -0.272 target) and TMA-01 (1-minute fib scalp); differs by 50/61.8 zone with a confirmation candle"
+  }
+ ]
+}

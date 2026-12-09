@@ -1,0 +1,109 @@
+{
+ "video": "ohgTRJLd1gQ",
+ "channel": "Lewis Kelly",
+ "title": "Copy My Simple Order Block Strategy You’ve Never Seen Before",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read all. Trend direction, a liquidity-trap filter and a 1-minute shift confirmation are described, but which block to use depends on judgement (a trap is an obvious liquidity area), the stop is the swing low of the block with no buffer and the exit is partial profits at 5R, 7R and a swing high with no default. Generic, found by the gold search.",
+ "gave": "Order block with the trend, avoiding blocks sitting on obvious liquidity, entered after a 1-minute shift of structure, partials at 5R/7R/swing high",
+ "strategies": [
+  {
+   "name": "Trend-aligned order block, avoid liquidity-trap blocks, enter on 1-minute structure shift, stop at the low, partials at 5R, 7R and the swing high",
+   "category": "smc",
+   "timeframes": [
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "Only trade order blocks in the direction of external structure and not those sitting at obvious liquidity (session highs/lows, equal highs/lows, prior day levels). When price reaches the block, wait for the 1-minute bearish structure to shift above its high, enter and put the stop at the low.",
+   "long_entry": "Bullish external structure; at the chosen block wait for the 1-minute bearish structure to flip by shifting above the recent high, then buy.",
+   "short_entry": "Mirror (not shown).",
+   "confirmation": "1-minute shift of structure into the trade direction; 5m or 3m can be used when the block is messy.",
+   "stop": "At the low of the 1-minute move below the block.",
+   "target": "Partials at 5R and 7R and the rest at the final swing-high target.",
+   "rr": "Shown 1:5, 1:7, 1:17 in the example",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London/Asia levels referred to as liquidity",
+   "market_conditions": "not stated",
+   "avoid": "Blocks against external structure; blocks sitting on Asia or previous-day highs/lows or equal highs/lows.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Example trade said to have reached 1:10 inside 90 minutes and over 1:17 in total",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Only use order blocks that agree with external structure.",
+     "quote": "Do not try to trade against the trend again",
+     "t": "00:07:37"
+    },
+    {
+     "kind": "setup",
+     "label": "Block type",
+     "tag": "E",
+     "text": "Order block is the last sell candle before an aggressive buy move (mirror for shorts).",
+     "quote": "So the first definitive type is the final sell candle before an aggressive buy move toward the upside",
+     "t": "00:03:28"
+    },
+    {
+     "kind": "filter",
+     "label": "No traps",
+     "tag": "E",
+     "text": "Skip blocks that sit on obvious liquidity such as session or previous-day highs and lows.",
+     "quote": "make sure that we're avoiding the traps",
+     "t": "00:11:48"
+    },
+    {
+     "kind": "entry",
+     "label": "1m shift",
+     "tag": "E",
+     "text": "At the block wait for a pullback and a shift above the 1-minute high before buying.",
+     "quote": "I'm waiting for a pullback into here and a shift above this high",
+     "t": "00:17:39"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Fractals",
+     "tag": "E",
+     "text": "Use the 15-minute and 1-minute together.",
+     "quote": "I use the 15minut and the one minute as fractals together",
+     "t": "00:20:25"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop loss at the low of the entry leg.",
+     "quote": "I can put my stop loss at this low and then all of a sudden",
+     "t": "00:18:19"
+    },
+    {
+     "kind": "target",
+     "label": "Partials",
+     "tag": "E",
+     "text": "Scale out at 5R, 7R and at the full take profit.",
+     "quote": "I cut some off at 5 R, some off at 7R, and then some off at the full takeprofit.",
+     "t": "00:24:02"
+    }
+   ],
+   "gaps": [
+    "Which block among several is the 'right' one is judgement",
+    "What counts as an obvious liquidity trap beyond the listed examples is open",
+    "No stop buffer or ATR rule",
+    "Final take-profit level (swing high) not objectively defined",
+    "Share of position at each partial is shown only as 'half' and '25% to run'",
+    "Short side only mirrored by words",
+    "Which of the 15m/5m/3m is used for the block varies"
+   ],
+   "similar_existing": [
+    "BG-03"
+   ],
+   "similar_note": "Like BG-03 (15m area, 1m confirmation) but trend-block filter plus liquidity-trap avoidance and 5R/7R partials."
+  }
+ ]
+}

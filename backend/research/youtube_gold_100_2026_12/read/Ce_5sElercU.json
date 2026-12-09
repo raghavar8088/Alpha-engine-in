@@ -1,0 +1,10 @@
+{
+  "video": "Ce_5sElercU",
+  "channel": "The Trade Trekker",
+  "title": "The FREE TradingView Indicator That Feels Illegal to Use 😳",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Uses the public TradingView indicator 'Quantum Imbalance Trap' (settings: lookback 10, ATR 14, body/range 0.55, volume spike 1.2, stop 1 ATR, targets 1.5/2.5/3.5R) whose entry zone, trend table, imbalance, confidence and volume-spike readings are not defined in the video; the formula is not given. Shown on Ethereum 5m. Read in full.",
+  "gave": "Indicator walkthrough: a strong candle closing beyond the indicator's entry zone with trend and higher-timeframe trend agreeing, imbalance under 50%, volume spike over 30%, confidence over 50%; stop 1 ATR, targets 1.5/2.5/3.5R",
+  "strategies": []
+}

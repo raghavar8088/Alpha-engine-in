@@ -1,0 +1,157 @@
+{
+ "video": "Lz9XmfDLXxI",
+ "channel": "Jason Graystone",
+ "title": "The ONLY Reversal Trading Strategy You'll Ever Need (Step-by-Step)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Daily-chart reversal with a stated entry order, stop and target (50 EMA), but the setup rests on judged items: a 'tested and respected' support/resistance level, MACD divergence and 'deceleration' are never given numeric definitions. Read in full (28 min); generic swing method on forex pairs, applicable to gold.",
+ "gave": "A daily reversal checklist (level, MACD divergence, slowing candles, a low/high test, tweezer, doji or inside bar) with a stop order a couple of pips beyond the signal candle, stop 3-5 pips past its extreme and a target 3-5 pips short of the 50 EMA",
+ "strategies": [
+  {
+   "name": "Daily reversal: tested level, MACD divergence, slowing candles and a signal candle; stop order past it, stop 3-5 pips beyond, target short of the 50 EMA (swing)",
+   "category": "swing",
+   "timeframes": [
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "20, 50, 200 (50 used for the target)"
+    },
+    {
+     "name": "MACD",
+     "settings": "not stated (divergence)"
+    }
+   ],
+   "summary": "On the daily chart a run into a level that has been tested and respected, with MACD disagreeing with price and ever smaller candles, ends in a signal candle (low/high test, tweezer, doji or inside bar). A stop order is placed a couple of pips beyond the signal candle, the stop 3-5 pips past its extreme and the target 3-5 pips short of the 50 EMA, at least 1:1.",
+   "long_entry": "Entry order a couple of pips above the high of the signal candle (low test, tweezer bottom, doji or inside bar after a run down into support, with bullish MACD divergence)",
+   "short_entry": "Entry order a couple of pips below the low of the signal candle (high test, tweezer top, doji or inside bar after a run up into resistance, with bearish MACD divergence)",
+   "confirmation": "Tested and respected support/resistance level, MACD divergence, decelerating candles",
+   "stop": "3-5 pips beyond the signal candle's extreme (below its low for a long)",
+   "target": "3-5 pips short of the 50 EMA; in a range 3-5 pips short of the last resistance (support); at least 1:1",
+   "rr": "1:1 minimum",
+   "trailing": "Option two: once price returns to the 20/50 EMA zone and decelerates, move the stop 3-5 pips beyond the last daily extreme or the last 1-hour swing",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated; daily chart, orders adjusted once a day",
+   "market_conditions": "Reversals against a trend (run phase) and ranging markets; stay out of choppy indecision",
+   "avoid": "Choppy indecisive markets; do not try to catch every reversal",
+   "reentry": "A new signal candle each day; the speaker re-places the order daily until it triggers",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Three forex examples of 1.2%, 4.27% and about 3% (claims)",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Daily",
+     "tag": "E",
+     "text": "Everything is read on the daily chart.",
+     "quote": "when I say swing trading setups, everything we're looking at right now is on the daily time frame.",
+     "t": "00:09:52"
+    },
+    {
+     "kind": "filter",
+     "label": "Tested level",
+     "tag": "E",
+     "text": "Price must be at a level that has been tested and respected before.",
+     "quote": "Is there a number of support levels that have been tested in the past and respected?",
+     "t": "00:07:46"
+    },
+    {
+     "kind": "filter",
+     "label": "MACD divergence",
+     "tag": "E",
+     "text": "Reversals need MACD disagreeing with price.",
+     "quote": "What we look for on reversals is divergence, where it disagrees with price.",
+     "t": "00:11:12"
+    },
+    {
+     "kind": "filter",
+     "label": "Deceleration",
+     "tag": "E",
+     "text": "Candles slow and shorten into the level.",
+     "quote": "we're looking at ever so slowing and shortening candlesticks that are likely to provide proof or clues that the market's slowing down",
+     "t": "00:12:34"
+    },
+    {
+     "kind": "setup",
+     "label": "Signal candle",
+     "tag": "E",
+     "text": "The last daily close must be a low test, tweezer bottom, doji or inside bar for a long (high test, tweezer top, doji, inside bar for a short).",
+     "quote": "when we're trading long, the last daily close must have formed either a low test, a tweezer bottom, a doji, or an inside bar.",
+     "t": "00:16:01"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry order",
+     "tag": "E",
+     "text": "Entry order a couple of pips above the signal candle's high for a long.",
+     "quote": "the entry order just goes a couple of pips above the high of that signal candle.",
+     "t": "00:20:21"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "Short entry a couple of pips below the signal candle's low.",
+     "quote": "Our entry is a couple of pips below the low of that signal candle.",
+     "t": "00:21:48"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop 3-5 pips below the signal candle's low (mirror above the high for a short).",
+     "quote": "the stop loss then goes three to five pips below the low of the daily low",
+     "t": "00:20:21"
+    },
+    {
+     "kind": "target",
+     "label": "50 EMA target",
+     "tag": "E",
+     "text": "Target 3-5 pips short of the 50 EMA.",
+     "quote": "if you're trading long, you want to place your profit target three to five pips below the 50 exponential moving average",
+     "t": "00:17:26"
+    },
+    {
+     "kind": "target",
+     "label": "Minimum 1:1",
+     "tag": "E",
+     "text": "The trade must offer at least 1:1.",
+     "quote": "always make sure that you can obtain a risk-reward profile of a 1:1 minimum.",
+     "t": "00:17:26"
+    },
+    {
+     "kind": "target",
+     "label": "Range target",
+     "tag": "E",
+     "text": "In a ranging market the long target is 3-5 pips short of the last resistance.",
+     "quote": "if you're trading long, place your profit target three to five pips below the last resistance level.",
+     "t": "00:19:36"
+    },
+    {
+     "kind": "management",
+     "label": "Trail option",
+     "tag": "E",
+     "text": "Optional second management: after price returns to the 20/50 zone and decelerates, trail the stop to the last daily or 1-hour swing.",
+     "quote": "move your stop three to five pips below the last daily low or the last swing low on the one-hour chart.",
+     "t": "00:18:09"
+    }
+   ],
+   "gaps": [
+    "'Tested and respected' level: how many touches and how close is not defined",
+    "MACD settings and what counts as divergence (which swings) are not stated",
+    "'Deceleration' has no numeric rule (how many smaller candles)",
+    "Trend/market phase (run into the level) is judged by eye",
+    "Pips are forex pips; the gold equivalent of 'a couple of pips' and '3-5 pips' is not stated",
+    "Whether the order is cancelled and re-placed each day is shown but no expiry rule is given",
+    "Trade management option one vs two is the trader's choice; no default is declared"
+   ],
+   "similar_existing": [
+    "TC-11",
+    "TC-13"
+   ],
+   "similar_note": "Daily divergence reversal like TC-11 but with a 50 EMA target and a signal-candle breakout order"
+  }
+ ]
+}

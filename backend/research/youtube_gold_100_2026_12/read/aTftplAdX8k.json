@@ -1,0 +1,129 @@
+{
+  "video": "aTftplAdX8k",
+  "channel": "Quantum Algo",
+  "title": "Ichimoku Cloud: 19,917 Trades Tested | Quantum Algo",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. The five-check Ichimoku signal on the 15-minute chart is spelled out with stop under the Kijun and 2R target; the video shows it lost in backtests (29% win at 2R). The stop buffer ('half an ATR') is spoken as 'half in a TR' in an example only.",
+  "gave": "A 15-minute Ichimoku (9,26,52) all-five-lines-agree entry with stop under/over the Kijun and a 2R target; tested to lose.",
+  "strategies": [
+    {
+      "long_entry": "Price above a green cloud, Tenkan crosses above Kijun, Chikou above the price 26 candles ago, cloud ahead green; enter at the close.",
+      "short_entry": "Price under a red cloud, Tenkan crosses below Kijun, Chikou below, cloud ahead red; enter at the close (sell).",
+      "confirmation": "All five checks agree by the close.",
+      "stop": "Under the Kijun for a long, above the Kijun for a short (the gold example puts it half an ATR beyond the Kijun).",
+      "target": "2R",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "The 1-hour chart gives the backdrop (gold closed above the cloud with a green cloud ahead); the 15-minute chart gives the entry.",
+      "avoid": "Tenkan/Kijun crosses inside the cloud ('no clear side of the cloud, no trade').",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Guides quote 70-75% wins; the speaker's test of 2,468 five-check signals at 2R won 29.2%; only gold made money (a tenth of an hour per trade). A loser in the test.",
+      "name": "Ichimoku 9/26/52 five-check signal (15m), stop beyond the Kijun, 2R target",
+      "category": "intraday",
+      "timeframes": [
+        "15m",
+        "1h"
+      ],
+      "indicators": [
+        {
+          "name": "Ichimoku",
+          "settings": "9, 26, 52"
+        }
+      ],
+      "summary": "Enter when all five Ichimoku checks agree on the close: price on the right side of a cloud of the same colour, the Tenkan crossing the Kijun, the Chikou clear of the old price, and the cloud ahead the same colour. Stop beyond the Kijun, target 2R.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "Settings",
+          "tag": "E",
+          "text": "Ichimoku with the default 9, 26, 52.",
+          "quote": "On TradingView, the default is 9 26 52.",
+          "t": "00:00:48"
+        },
+        {
+          "kind": "entry",
+          "label": "Five checks",
+          "tag": "E",
+          "text": "All five checks agree: price above the cloud, green cloud, Tenkan crossing above Kijun, Chikou above old price, green cloud ahead (mirror for shorts).",
+          "quote": "price above the cloud, a green cloud, the fast line crossing above the slow one, the Chikou above old price, and a green",
+          "t": "00:00:48"
+        },
+        {
+          "kind": "entry",
+          "label": "Sell mirror",
+          "tag": "E",
+          "text": "Sell when price is under a red cloud, Tenkan crosses below Kijun, Chikou below, cloud ahead red.",
+          "quote": "price is under the red cloud. Tenkan crosses below Kijun. Chikou below cloud ahead red 5 out of 5",
+          "t": "00:03:37"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "E",
+          "text": "Stop under the Kijun for a long; above the Kijun for a short.",
+          "quote": "Everything agrees by the close. Stop under the Kijun. Target 2R.",
+          "t": "00:02:16"
+        },
+        {
+          "kind": "stop",
+          "label": "Buffer",
+          "tag": "I",
+          "text": "In the gold example the stop is about half an ATR under the Kijun.",
+          "quote": "Stop half in a TR under the Kijun. 4473.9. Target 2R 4523.",
+          "t": "00:02:56"
+        },
+        {
+          "kind": "target",
+          "label": "2R",
+          "tag": "E",
+          "text": "Target 2R.",
+          "quote": "Everything agrees by the close. Stop under the Kijun. Target 2R.",
+          "t": "00:02:16"
+        },
+        {
+          "kind": "entry",
+          "label": "Short stop",
+          "tag": "E",
+          "text": "Sell example: stop above the Kijun, target 2R.",
+          "quote": "Sell 29 021 stop above the Kijun 29 145 target 2 R 28 774.",
+          "t": "00:04:17"
+        },
+        {
+          "kind": "filter",
+          "label": "No cloud trades",
+          "tag": "E",
+          "text": "Do not trade crosses inside the cloud.",
+          "quote": "The fix, no clear side of the cloud, no trade.",
+          "t": "00:07:06"
+        },
+        {
+          "kind": "timeframe",
+          "label": "15m entry",
+          "tag": "I",
+          "text": "15-minute entry after an hourly close above the cloud with a green cloud ahead.",
+          "quote": "the Chikou is above price from 26 candles ago and the cloud ahead is green. Five out of five.",
+          "t": "00:02:56"
+        }
+      ],
+      "gaps": [
+        "The stop buffer beyond the Kijun is not stated as a rule; 'half in a TR' is read as half an ATR from one example",
+        "Which Kijun value is used (at the signal bar) is not stated",
+        "How the 1-hour backdrop is checked in code is not defined (shown in one example only)",
+        "The Chikou test ('above old price') is described, not defined bar-for-bar",
+        "Entry price (close of the signal candle) is taken from 'by the close'",
+        "Session and max trades not stated",
+        "Whether the strategy is long and short is shown by one gold buy and one Nasdaq sell"
+      ],
+      "similar_existing": [
+        "TH-03"
+      ],
+      "similar_note": "Ichimoku is on the list inside a Renko dual system; this is the plain five-check version with Kijun stop and 2R."
+    }
+  ]
+}

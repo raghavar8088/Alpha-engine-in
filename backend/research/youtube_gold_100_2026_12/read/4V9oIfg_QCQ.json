@@ -1,0 +1,108 @@
+{
+ "video": "4V9oIfg_QCQ",
+ "channel": "The King Setup",
+ "title": "MAKING $3200+ with Engulfing Strategy GOLD Trades!",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read the whole transcript: engulfing zones on H4/M30 are drawn by judgement (undefined) and stop is 'around' 25-30 pips; exit has a 40-pip first target plus runners to a discretionary M30 level.",
+ "gave": "H4/M30 engulfing zone retrace with M5 engulfing entry, ~25 pip stop, 40 pip first target",
+ "strategies": [
+  {
+   "name": "H4 and M30 engulfing zone retrace, M5 engulfing entry, 25-pip stop, 40-pip first target and runner",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "30m",
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "Mark an H4 engulfing zone and an M30 zone, wait for price to leave, go sideways and retrace to the zone, then enter on an M5 engulfing. Stop about 25 pips beyond the zone, first take profit 40 pips, runner to the next opposite M30 engulfing.",
+   "long_entry": "mirror (buys from engulfing buy zones); not shown",
+   "short_entry": "M5 bearish engulfing after retrace to the H4/M30 sell zone",
+   "confirmation": "M5 engulfing (an 'engulfing fail' also counted)",
+   "stop": "about 25-30 pips beyond the zone",
+   "target": "first 40 pips, then the next M30 engulfing buy",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "New York kill zone, about 1 hour before New York open",
+   "market_conditions": "trade with the H4 engulfing direction",
+   "avoid": "not stated",
+   "reentry": "re-enter on another M5 engulfing",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "about 750 pips on the example move",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Top-down",
+     "tag": "E",
+     "text": "Mark the zone on H4, then M30, then enter on M5.",
+     "quote": "Before we start marking our zones, we start from H4. Then we switch to M30. After confirming we have the H4 zone",
+     "t": "00:00:04"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone retrace",
+     "tag": "E",
+     "text": "After the H4 zone, price leaves it, moves sideways, then retraces back to the zone; an M30 zone is also marked.",
+     "quote": "identify your zone, you are supposed to wait for the price to get out of that zone and then move in sideways and then the price should retrace back to this H4 zone",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "entry",
+     "label": "M5 engulfing",
+     "tag": "E",
+     "text": "Enter on a bearish engulfing on M5 at the retrace (mirror for buys).",
+     "quote": "confirm using M5 that you have engulfing cell on M5",
+     "t": "00:03:38"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop about 25 pips above the zone (30 pips on a later trade).",
+     "quote": "the stop loss was around 25 pips above my zone was around 25 pips",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "target",
+     "label": "First target",
+     "tag": "E",
+     "text": "Take the first 40 pips, then hold the runners until the next opposite M30 engulfing.",
+     "quote": "my first 40 pips was my first take profit and then I I always cross the pio and then hold the runners",
+     "t": "00:04:59"
+    },
+    {
+     "kind": "session",
+     "label": "New York",
+     "tag": "E",
+     "text": "He trades around the New York session, about 1 hour before it.",
+     "quote": "I trade around the New York session because this was around the New York session 1 hour before New York session",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "management",
+     "label": "Re-entry",
+     "tag": "E",
+     "text": "Re-enter on another M5 engulfing sell.",
+     "quote": "I re-entered around here because the price also created another engulfing cell on M5",
+     "t": "00:04:19"
+    }
+   ],
+   "gaps": [
+    "How an H4 'engulfing zone' is drawn (which candle's body or range) is not defined",
+    "'Sideways' and the retrace test are judged by eye",
+    "'Engulfing fail' is not defined",
+    "Stop is 'around' 25 to 30 pips, no fixed rule",
+    "Whether the 40 pips applies to all positions or a part is not stated",
+    "Runner exit relies on marking the next M30 engulfing buy zone"
+   ],
+   "similar_existing": [
+    "TL-04"
+   ],
+   "similar_note": "differs: zone-based multi-timeframe engulfing, no EMA/RSI filter"
+  }
+ ]
+}

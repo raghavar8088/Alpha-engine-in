@@ -1,0 +1,106 @@
+{
+ "video": "odZZI4tnqtc",
+ "channel": "Price Lesson हिंदी",
+ "title": "Master Supply & Demand Trading (Everything You Need To Know)",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Read all 14 min. Generic (any market) but it was found for gold. Zone from 3+ momentum candles, wait for price to return, enter after a bullish engulfing close, stop below the last swing low (or the zone), target the next opposite zone; the size of a momentum candle is not defined.",
+ "gave": "Demand/supply zone from 3 or more momentum candles, return to the zone, engulfing confirmation, stop at the swing low, target the next supply zone",
+ "strategies": [
+  {
+   "name": "Supply/demand zone from 3 momentum candles, entry on an engulfing after the return, stop at the swing low, target the next zone",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "A demand zone is the candle before three big green momentum candles, boxed from its high to its low. When price returns and a bullish engulfing candle forms at the zone he buys; the stop sits below the last swing low and the target is the next supply zone. Supply zones are the mirror image.",
+   "long_entry": "Bullish engulfing close after price returns to a demand zone",
+   "short_entry": "Mirror at a supply zone (bearish engulfing)",
+   "confirmation": "not stated",
+   "stop": "Below the last swing low (or below the zone)",
+   "target": "The next opposite supply/demand zone",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "3 momentum",
+     "tag": "E",
+     "text": "At least three momentum candles in a row start the zone.",
+     "quote": "tred men aapako tabhee entree lenee hai jab aapako kam se kam teen momentam kaindals dikhen",
+     "t": "00:05:01"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone box",
+     "tag": "E",
+     "text": "Draw the box on the candle just before the three, covering its full high and low.",
+     "quote": "teenon kaindals ke jast preeviyas vaale kaindal par ham ek rektengal boks dro karenge",
+     "t": "00:05:43"
+    },
+    {
+     "kind": "entry",
+     "label": "Wait for return",
+     "tag": "E",
+     "text": "Wait for price to come back into the zone before any entry.",
+     "quote": "ab ham vet karenge ki kab praais vaapas is dimaand jan men aaegee tred men entree karane ke lie",
+     "t": "00:08:26"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing confirm",
+     "tag": "E",
+     "text": "Enter after a bullish engulfing candle forms at the zone, not on the touch.",
+     "quote": "kyonki yah bulish ingulaphing kaindal hamen bataatee hai ki maarket men smaart manee baaing pojeeshan banaa rahee hai",
+     "t": "00:09:49"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing low",
+     "tag": "E",
+     "text": "Stop below the swing low (safer: below the whole zone).",
+     "quote": "jisamen hamaaraa stop los sving lo ke neeche hogaa",
+     "t": "00:10:31"
+    },
+    {
+     "kind": "target",
+     "label": "Next zone",
+     "tag": "E",
+     "text": "Take profit at the next opposite zone.",
+     "quote": "nekst saplaaee jan tak apanaa taaraget rakhenge hamaaraa stop los laast sving lo ke neeche hogaa",
+     "t": "00:11:59"
+    },
+    {
+     "kind": "setup",
+     "label": "Supply side",
+     "tag": "I",
+     "text": "A supply zone is built the same way from three big red candles; shorts are the mirror.",
+     "quote": "yah rektengal eriyaa ek straing saplaaee jan hai isalie hamen vet",
+     "t": "00:06:24"
+    }
+   ],
+   "gaps": [
+    "Size of a 'big momentum candle' is not defined",
+    "Timeframe is not stated",
+    "Zone invalidation: delete the zone once it fails, nothing on a max touch count",
+    "Short side stated only as the mirror",
+    "Optional Fibonacci 0.5-0.61 retracement as an extra filter is mentioned only in passing"
+   ],
+   "similar_existing": [
+    "DOY-01",
+    "BG-05"
+   ],
+   "similar_note": "Close to DOY-01 / BG-05 (supply-demand zone with engulfing), without a break-of-structure or EMA filter."
+  }
+ ]
+}

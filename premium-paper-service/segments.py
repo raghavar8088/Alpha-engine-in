@@ -39,6 +39,7 @@ from settings import YCI2_START_T  # noqa: E402
 from settings import YCG2_START_T  # noqa: E402
 from settings import YCG2B_START_T  # noqa: E402
 from settings import YG50_START_T  # noqa: E402
+from settings import YG100_START_T  # noqa: E402
 from settings import YC6_START_T  # noqa: E402
 
 log = logging.getLogger("premium.segments")
@@ -210,6 +211,8 @@ def _start_of(mk: str, acct=None) -> datetime:
             import settings as _ST
             return datetime.fromtimestamp(_ST.YC6B_START_T, timezone.utc)
         return datetime.fromtimestamp(YC6_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "YG100", None):
+        return datetime.fromtimestamp(YG100_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YG50", None):
         return datetime.fromtimestamp(YG50_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YCG2", None) and acct.id in getattr(C, "YCG2B_IDS", ()):
@@ -272,7 +275,7 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
         if fd["state"] != "live":
             why += f" Its feed: {fd.get('short') or fd['reason']}"
         return "in trade", why
-    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None))
+    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None))
     if fd["state"] != "live":
         if yc2 and fd["state"] == "closed":
             return "armed", f"Armed — waiting for market open. {fd.get('short') or fd['reason']}"
@@ -346,7 +349,7 @@ def _refresh(db, group: str, info: dict) -> None:
             s = stats.get(key, blank)
             fid = FEED_OF.get(mk, mk)
             state, why = _book_state(a, mk, key, s, feeds.get(fid), signals.get(key) or {}, errors, rec, now)
-            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None)):
+            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None)):
                 sg = signals.get(key) or {}
                 extra = {"signal": {k: sg.get(k) for k in ("last_t", "today", "taken", "why", "n_today")}}
             else:

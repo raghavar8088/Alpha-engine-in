@@ -1,0 +1,44 @@
+{
+  "video": "IwpM_H7DNXU", "channel": "Rayner Teo", "title": "Flag Pattern Trading Strategy: A Simple But Powerful Chart Pattern That Works", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (generic, crude oil, sugar, EURUSD examples, found for gold). Entry (break of the flag high), stop (1 ATR beyond the flag) are given, but the flag itself is only 'large candles then small candles' with no measure, and the exit is offered as a moving average trail or a structure trail with no default (the 50-period average is only the example).",
+  "gave": "Flag breakout: buy the break of the flag high (stop order or candle close), stop 1 ATR below the flag low, trail with a moving average or structure, no fixed target",
+  "strategies": [
+    {
+      "name": "Flag break (timeframe not stated): break of the flag high on the first pullback or above the 20 average, stop 1 ATR beyond the flag, trailed with the 50 average",
+      "category": "price_action",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "ATR", "settings": "14"}, {"name": "Moving average", "settings": "20-period filter; 50-period example trail"}],
+      "summary": "After a strong move on large candles comes a weak pullback on small candles (the flag). The trade is the break of the flag's far side in the direction of the move, best on the first pullback after a range break or in a strong trend above the 20-period average. The stop is one ATR beyond the flag and there is no fixed target.",
+      "long_entry": "Break above the high of a bullish flag, either on a candle close or with a buy stop order.",
+      "short_entry": "Mirror: break below the low of a bearish flag.",
+      "confirmation": "not stated",
+      "stop": "One ATR below the low of the flag (above the high for shorts).",
+      "target": "No fixed target; trail the stop.",
+      "rr": "not stated",
+      "trailing": "Trail with a moving average (example 50-period, exit on a close beyond it) or with market structure (previous swing low / high).",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "First pullback after a market breaks out of a range, or a strong trend trading above the 20-period moving average.",
+      "avoid": "Not every flag; later flags give worse prices.",
+      "reentry": "Later flags in the same trend are possible but at higher prices.",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Warns that the large trend examples are cherry-picked and rare.",
+      "rules": [
+        {"kind": "setup", "label": "Flag", "tag": "E", "text": "A strong trending move on large candles followed by a weak pullback on small candles.", "quote": "a strong trending move right usually shown by large body candles or large range candles on your chart followed by a weak pullback usually shown by small bodied candles", "t": "00:00:03"},
+        {"kind": "filter", "label": "Trend filter", "tag": "E", "text": "In a strong trend the market is trading above the 20-period moving average.", "quote": "when the market is trending strongly right trading above the 20-period moving average these are possible opportunities to trade the pullback", "t": "00:02:08"},
+        {"kind": "filter", "label": "First pullback", "tag": "E", "text": "After a range break the best flag is the first pullback.", "quote": "the best time then you wanna trade the flag pattern is on the first pullback", "t": "00:01:26"},
+        {"kind": "entry", "label": "Break", "tag": "E", "text": "Go long on a break above the flag high, on a candle close or with a buy stop.", "quote": "you can look to go long on the break above the heights you can wait for a candle to close or you can go along with a buy stop order", "t": "00:02:08"},
+        {"kind": "stop", "label": "1 ATR stop", "tag": "E", "text": "Stop one ATR below the flag low.", "quote": "stop loss I typically you know set my stop-loss 180 are below the the low of the flag to give it some buffer", "t": "00:02:52"},
+        {"kind": "setup", "label": "ATR 14", "tag": "I", "text": "ATR period 14.", "quote": "hit average true range right you can use 14 period I typically use to any period", "t": "00:07:50"},
+        {"kind": "exit", "label": "Trail", "tag": "E", "text": "Exit by trailing the stop with a moving average or with market structure.", "quote": "you can use a moving average 2 trillion stop-loss or you know use structure of the markets higher highs higher lows to trail your stop-loss", "t": "00:02:52"},
+        {"kind": "exit", "label": "50 MA exit", "tag": "I", "text": "In the example the trade ends when price closes back across the 50-period average.", "quote": "and only exit sometime over here when the market breaks in close above the 50 period moving average", "t": "00:04:59"},
+        {"kind": "target", "label": "No target", "tag": "E", "text": "There is no fixed profit target.", "quote": "this means that I don't have you know fixed target profits or whatsoever", "t": "00:02:52"}
+      ],
+      "gaps": ["Timeframe is not stated", "How large the move and how small the flag candles are, and how many bars, is not defined", "Moving average type (simple is used in the example) and whether the 20 or 50 is the exit are mixed", "Moving average trail versus structure trail has no default", "Entry by close versus stop order has no default", "Whether 'first pullback after a break' or 'above the 20 average' is the required filter", "ATR period caption is garbled ('14 period I typically use to any period')", "Buffer 'to give it some buffer' equals the 1 ATR"],
+      "similar_existing": ["TNK-01"], "similar_note": "Like TNK-01 it trails with a moving average and has no target, but enters a flag break instead of a trend-line close."
+    }
+  ]
+}

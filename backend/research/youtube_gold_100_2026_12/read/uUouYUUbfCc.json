@@ -1,0 +1,10 @@
+{
+ "video": "uUouYUUbfCc",
+ "channel": "Scarface Trades",
+ "title": "My Simple A+ 5 Minute Scalping Strategy (Backtested 1000 Times)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Opening-range break and retest of the highest down-close candle (or lowest up-close) with stop beyond the entry candle and 2R, but the entry trigger is 'strong/weak price action' at the retest, never defined; stock open only, read in full.",
+ "gave": "a first-5-minute opening-range down-close/up-close candle box, break and retest, 2R target, risk compounding",
+ "strategies": []
+}

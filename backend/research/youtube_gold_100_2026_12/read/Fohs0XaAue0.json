@@ -1,0 +1,50 @@
+{
+  "video": "Fohs0XaAue0", "channel": "SimplySafeFx", "title": "The Complete 1-Minute Order Block Scalping Strategy (Step-by-Step)", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. A 1-hour qualified order block (sweep, fair value gap, unmitigated, structure break) gives the location; a 1-minute change of character gives a limit entry at the 1-minute order block, stop below the reversal swing low, first target 2R then the opposite liquidity, with a continuation entry on a later break of structure at reduced risk. Gold chart is used; nothing is quantified for the part-close or the reduced risk.",
+  "gave": "A 1-hour order block filter (4 conditions) with a 1-minute change-of-character limit entry, swing stop, 2R partial then liquidity target, and a reduced-risk continuation entry",
+  "strategies": [
+    {
+      "name": "Gold 1-hour qualified order block (sweep, FVG, unmitigated, structure break), 1-minute change of character, limit at the 1-minute block, swing stop, 2R then liquidity",
+      "category": "smc",
+      "timeframes": ["1h", "1m"],
+      "indicators": [{"name": "Price structure", "settings": "swing highs/lows, order blocks, fair value gaps"}],
+      "summary": "On the 1-hour chart find an order block (last opposing candle before a strong move) that swept liquidity, left a fair value gap, broke a swing level and has not been revisited. When price returns, wait for a 1-minute change of character, then buy (sell) with a limit at the 1-minute order block of that shift. Stop at the 1-minute swing that invalidates it; take part at 2R and run the rest to the opposite liquidity with a structure trail. A break-of-structure continuation entry is allowed at reduced risk.",
+      "long_entry": "Qualified bullish 1-hour order block touched; on the 1-minute chart price breaks above the lower high that held the downtrend (change of character); buy limit at the 1-minute order block of that move.",
+      "short_entry": "Mirror: qualified bearish 1-hour block, 1-minute break below the higher low, sell limit at the 1-minute order block, stop above the swing high.",
+      "confirmation": "1-minute change of character (candle closes beyond the reference swing); the break itself is not the entry",
+      "stop": "Below the 1-minute swing (reversal) low that would invalidate the setup, not just under the entry candle (above the swing high for shorts)",
+      "target": "First 2R, second the previous buy-side (sell-side) liquidity at a significant swing high (low)",
+      "rr": "2R first target",
+      "trailing": "After 2R, wait for a new higher low then a break of the previous swing high, then trail the stop below the confirmed higher low (reverse for shorts)",
+      "breakeven": "On the continuation entry the remaining stop goes to entry after the partial at 2R",
+      "sizing": "Continuation entries use reduced risk (amount not stated); part of the position closed at 2R (share not stated)",
+      "session": "not stated",
+      "market_conditions": "Trade in the 1-hour structure direction; higher highs and lows for longs",
+      "avoid": "Entering as soon as the 1-hour block is reached while the 1-minute still makes lower lows; blocks already revisited; no fair value gap on the move away",
+      "reentry": "Continuation entry on a new 1-minute break of structure with a fresh 1-minute order block or fair value gap (one zone type, not both)",
+      "max_trades": "not stated",
+      "risk_rules": "Levels planned before the retest and not moved afterwards; continuation entries at reduced risk",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "OB sweep", "tag": "E", "text": "The 1-hour order block must follow a liquidity sweep: price sweeps the previous candle's low before the strong rally.", "quote": "Price must sweep below the previous candle's low, then move higher.", "t": "00:00:44"},
+        {"kind": "filter", "label": "FVG", "tag": "E", "text": "The move away from the block must leave a fair value gap.", "quote": "The move away from the order block must leave a fair value gap.", "t": "00:00:44"},
+        {"kind": "filter", "label": "Unmitigated", "tag": "E", "text": "Price must not have returned to the block since the move away; only the first retest counts.", "quote": "the order block must be unmitigated. This means price has not returned to the zone since the initial move away.", "t": "00:01:24"},
+        {"kind": "filter", "label": "Structure break", "tag": "E", "text": "The move must break a relevant swing level (break of structure or change of character).", "quote": "The move must break a relevant swing level, producing either a break of structure or a change of character.", "t": "00:01:24"},
+        {"kind": "setup", "label": "1h direction", "tag": "E", "text": "Analyse the 1-hour structure first and use only qualified blocks as the place to watch.", "quote": "A qualified order block gives us a location to watch, not an automatic entry.", "t": "00:02:09"},
+        {"kind": "setup", "label": "CHoCH 1m", "tag": "E", "text": "On the 1-minute chart wait for a break above the lower high that kept the downtrend (change of character); for shorts a break below the higher low.", "quote": "Instead of trying to predict the bottom, we wait for price to break above the lower high maintaining that downtrend.", "t": "00:03:32"},
+        {"kind": "entry", "label": "Limit at block", "tag": "E", "text": "Place a limit order at the 1-minute order block that led to the shift.", "quote": "we place a buy limit order at the selected 1-minute order block.", "t": "00:03:32"},
+        {"kind": "stop", "label": "Swing stop", "tag": "E", "text": "Stop below the 1-minute swing low that would invalidate the setup (above the swing high for sells).", "quote": "The stop loss goes below the 1-minute swing low that would invalidate our setup.", "t": "00:04:13"},
+        {"kind": "target", "label": "2R then liquidity", "tag": "E", "text": "First target 2R; second target the previous buy-side liquidity above a significant swing high.", "quote": "Our first profit target is two times the initial risk, or 2R. The second target is the previous buy-side liquidity level", "t": "00:04:13"},
+        {"kind": "management", "label": "Partial", "tag": "E", "text": "At 2R close part of the position and keep the rest open to the liquidity target.", "quote": "Once price reaches 2R, we close part of the position to realize profits.", "t": "00:04:13"},
+        {"kind": "management", "label": "Structure trail", "tag": "E", "text": "Trail the stop below the last confirmed higher low (above confirmed lower highs for shorts), only after the break of the previous swing high.", "quote": "We can then trail the stop loss below that confirmed higher low.", "t": "00:04:54"},
+        {"kind": "entry", "label": "Continuation", "tag": "E", "text": "After a new bullish break of structure take a fresh 1-minute order block or fair value gap as a continuation entry zone.", "quote": "After a new bullish break of structure, identify a fresh 1-minute order block or fair value gap associated with that move.", "t": "00:05:37"},
+        {"kind": "stop", "label": "Cont. stop", "tag": "E", "text": "Continuation stop below the previous low; 2R target measured from its own entry; at 2R part closed and the stop moved to entry.", "quote": "In the order block example, we use the new 1-minute block for entry and place the stop loss below the previous low.", "t": "00:05:37"},
+        {"kind": "risk", "label": "Reduced risk", "tag": "E", "text": "Each continuation entry uses reduced risk compared with the first trade.", "quote": "Each continuation entry must use reduced risk.", "t": "00:06:17"}
+      ],
+      "gaps": ["How much of the position is closed at 2R is not stated", "'Reduced risk' for continuation entries is not quantified", "No session or time filter, no maximum trades per day", "Which swing counts as 'relevant' and how the 1-minute order block candle is chosen (the small bearish candle before the push) is shown, not defined", "Whether a continuation entry is taken only while the first trade is open is implied", "Long-only walkthrough; shorts are stated as mirrored", "Limit order expiry if price does not retest is not stated"],
+      "similar_existing": ["BG-03", "XM-04"],
+      "similar_note": "Related to BG-03 (15-minute point of interest, 1-minute entry zone) but with a four-filter 1-hour order block, a 1-minute change of character, 2R partial and a continuation entry."
+    }
+  ]
+}

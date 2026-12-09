@@ -1,0 +1,99 @@
+{
+ "video": "rkk7R0rvC4I",
+ "channel": "TradeGenius",
+ "title": "This Gold Strategy Stops False Breakouts Cold",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Entry (swing-low/high break after a 4-hour line break with MACD histogram side) is nearly objective, but the 'Breakout Line by Marco' formula is only described as a line from the close of a higher-timeframe candle (which close is not said), the MACD Reloaded signal/slow settings are vague (100 and 200, no signal length), and the target is '1.5x or 2x' with no default.",
+ "gave": "Gold 15m: 4-hour breakout line break, MACD(100,200) histogram side, break of the recent swing low/high, swing stop, 1.5R or 2R.",
+ "strategies": [
+  {
+   "name": "Gold 15m 4-hour line break + MACD histogram side + swing break, swing stop, 1.5-2R",
+   "category": "intraday",
+   "timeframes": [
+    "15m",
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Breakout Line by Marco",
+     "settings": "4h timeframe"
+    },
+    {
+     "name": "MACD Reloaded",
+     "settings": "100 and 200"
+    }
+   ],
+   "summary": "Trade the MACD histogram side only. After price breaks the 4-hour line, wait for the candle that breaks the nearest swing low (sell) or swing high (buy). Stop at the opposite swing.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "recent swing high (sell) / swing low (buy)",
+   "target": "1.5x or 2x risk",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "MACD side",
+     "tag": "E",
+     "text": "MACD histogram below zero means only sells; above zero only buys (MACD Reloaded with 100 and 200).",
+     "quote": "When the histogram is above the zero level, they're in a confirmed uptrend. When it's below, it's a downtrend.",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "setup",
+     "label": "4h line",
+     "tag": "E",
+     "text": "Breakout line set to the 4-hour timeframe on the 15-minute chart; price must break it first.",
+     "quote": "Since we're using the gold 15-minute, we set the indicator to 4-hour time frame.",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "After the 4-hour line breaks down, mark the most recent swing low; the candle that breaks that swing low is the sell trigger.",
+     "quote": "That candle that breaks the swing low after the breakout, that's your sell trigger.",
+     "t": "00:05:34"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the recent swing high; target 1.5x or 2x risk.",
+     "quote": "Your stop loss goes at the recent swing high and your take profit is 1 1/2 X or 2 X your risk.",
+     "t": "00:05:34"
+    },
+    {
+     "kind": "avoid",
+     "label": "No trade zone",
+     "tag": "E",
+     "text": "No trade when the MACD is flat or price oscillates between the breakout line and the recent swing level.",
+     "quote": "The no trade zone is any area where the MACD is flat or the price is oscillating between the breakout line and the recent swing level.",
+     "t": "00:07:09"
+    }
+   ],
+   "gaps": [
+    "Formula of Breakout Line by Marco (which 4h close, how updated) not given",
+    "MACD Reloaded signal length and which line is 'short' not given",
+    "Target 1.5R vs 2R no default",
+    "Swing definition not stated",
+    "Buy-side stop and target said as 'swing low, target 2 2 2 1' (garbled caption)"
+   ],
+   "similar_existing": [
+    "TS-04"
+   ],
+   "similar_note": "Different: 4-hour line break plus swing break and MACD histogram."
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "video": "nJaVYBGk9HA",
+ "channel": "TradeIQ ",
+ "title": "5, 8, 13 EMA: Most Accurate Scalping Strategy Tested 100 Times ( + Improved Version )",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full (generic, shown on ETHUSDT 1h; found for gold). Two complete methods with entry, swing stop and R target: the original 5/8/13 EMA + Parabolic SAR (he rates it 4/10) and his improved EMA 20/50/100 pullback with StochRSI and an engulfing candle.",
+ "gave": "EMA 5/8/13 + SAR cross at 3R, and EMA 20/50/100 pullback + engulfing + StochRSI at 1.5R, both with swing stops.",
+ "strategies": [
+  {
+   "name": "EMA 5/8/13 stack cross with Parabolic SAR, close entry, swing stop, 3R (1-hour)",
+   "category": "scalping",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "5, 8, 13"
+    },
+    {
+     "name": "Parabolic SAR",
+     "settings": "default, not stated"
+    }
+   ],
+   "summary": "Buy when EMA 5 crosses above 8 and 13, EMA 8 crosses above 13 and the SAR is under price; enter at the trigger candle close. Stop at the recent swing; target three times the risk.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "slightly below the recent swing low (long), above the swing high (short)",
+   "target": "three times the risk",
+   "rr": "1:3",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "his own 100-day test: win rate 29%, profit factor 1.23, score 4/10",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Long cross",
+     "tag": "E",
+     "text": "Long needs EMA 5 above EMA 8 and EMA 13 (the 5 crossing up), and EMA 8 crossing above EMA 13.",
+     "quote": "the red EMA crosses above the blue and the green EMAs second the blue EMA crosses above the green EMA",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "filter",
+     "label": "SAR",
+     "tag": "E",
+     "text": "Parabolic SAR dots must be below price for a long.",
+     "quote": "and third the parabolic star is below the price action",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Enter at the close of the trigger candle.",
+     "quote": "a buy position is opened at the close of the trigger candlestick",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop slightly below the recent swing low (long).",
+     "quote": "the stop loss is placed slightly below the recent swing low",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "target",
+     "label": "3R",
+     "tag": "E",
+     "text": "Target three times the risk.",
+     "quote": "and for this strategy we're going to be targeting three times the risk",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Short is the exact opposite: EMA 5 below 8 and 13, EMA 8 below 13, SAR dots above price, stop slightly above the recent swing high, same target.",
+     "quote": "the stop loss will be set slightly above the recent swing High undertake profit Target will stay the same",
+     "t": "00:02:09"
+    }
+   ],
+   "gaps": [
+    "EMA source and whether the three crosses must be on the same bar not stated",
+    "Parabolic SAR settings not stated",
+    "Swing-low definition and the 'slightly' buffer not stated",
+    "He backtested it on ETH 1h and found 29% win rate, so this is the weak version"
+   ],
+   "similar_existing": [
+    "TL-01"
+   ],
+   "similar_note": "Different trigger (EMA stack + SAR) from the MACD books."
+  },
+  {
+   "name": "EMA 20/50/100 pullback to the 50, bullish engulfing, StochRSI 20/80 break, swing stop, 1.5R",
+   "category": "intraday",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "20, 50, 100"
+    },
+    {
+     "name": "Stochastic RSI",
+     "settings": "not stated; levels 20 and 80"
+    }
+   ],
+   "summary": "In an EMA 20>50>100 uptrend wait for a pullback into the EMA 50 with the StochRSI oversold, then enter when it breaks back above 20 with a bullish candle. Stop at the recent swing; target 1.5R.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "recent swing low (long) / swing high (short)",
+   "target": "1.5 times the risk",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "his test: 74% win rate, profit factor 4.27, +427% (claim, ETH 1h)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "EMA stack",
+     "tag": "E",
+     "text": "Uptrend: EMA 20 on top, EMA 50 in the middle, EMA 100 at the bottom; price must be above them before the pullback.",
+     "quote": "goes 20 then it goes 50 and on the bottom we have the 100 second the price action must pull back into the 50 EMA",
+     "t": "00:06:00"
+    },
+    {
+     "kind": "setup",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "A bullish engulfing candle forms after the bearish candle that touched the EMA 50.",
+     "quote": "third a bullish engulfing Candlestick must be formed after a bearish Candlestick that's touching the 50 EMA",
+     "t": "00:06:00"
+    },
+    {
+     "kind": "filter",
+     "label": "StochRSI",
+     "tag": "E",
+     "text": "Stochastic RSI must have gone oversold during the pullback.",
+     "quote": "fourth the stochastic RSI must get oversoldered during the pullback",
+     "t": "00:06:00"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "Enter long when the stochastic RSI breaks above 20 and a bullish candle forms at the same time.",
+     "quote": "we're going to enter a long position as soon as the stochastic breaks above the 20 Level and the bullish Candlestick is formed at the same time",
+     "t": "00:06:00"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the recent swing low; target 1.5 times the risk.",
+     "quote": "will be set at the recent swing low and this time we're going to be targeting one and a half times the risk",
+     "t": "00:06:41"
+    },
+    {
+     "kind": "exit",
+     "label": "Invalid",
+     "tag": "E",
+     "text": "If price goes beyond the EMA 100 the signal is invalid.",
+     "quote": "if the price action exceeds the 100 EMA the signal automatically becomes invalid",
+     "t": "00:06:41"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Short mirrors it: EMA 20 at the bottom, 100 on top, pullback to the EMA 50, stochastic overbought then breaking below 80 with a bearish candle; stop at the recent swing high, 1.5R.",
+     "quote": "we're going to be waiting for the stochastic to break below the 80 level add the market to form the bearish Candlestick at the same time",
+     "t": "00:07:26"
+    }
+   ],
+   "gaps": [
+    "Stochastic RSI length and smoothing not stated",
+    "How close 'touching the 50 EMA' must be not stated",
+    "Whether the engulfing and StochRSI break must be the same candle is not exact",
+    "Buffer beyond the swing not stated",
+    "Timeframe shown is 1h on ETH; he says to test others"
+   ],
+   "similar_existing": [
+    "TL-04",
+    "TD-01"
+   ],
+   "similar_note": "Close to TL-04 (EMA + engulfing) but adds StochRSI and an EMA 20/50/100 stack with a swing stop and 1.5R."
+  }
+ ]
+}

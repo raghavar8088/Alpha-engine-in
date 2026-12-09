@@ -1,0 +1,106 @@
+{
+ "video": "ni0Fk6fsstk",
+ "channel": "The Novel Trading",
+ "title": "Catch 500 PIPS in GOLD with 99% Winning Strategy | SIMPLE TRADING SETUP - XAUUSD & FOREX by Paras",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry (trade the 15-minute structure break after the previous day's high or low is taken) and the target (1:1 / 500 pips) are given, but the stop is stated two ways (on the last high, and a fixed 500 pips maximum) with no default, and the structure break is shown only by drawing (rejection, breakout of support/resistance).",
+ "gave": "Previous day high/low taken, then a 15-minute structure break traded with a 1:1 or 500-pip target; back-tested on 10 days",
+ "strategies": [
+  {
+   "name": "Previous-day high/low taken, 15-minute structure break traded, stop at last swing or 500 pips, 1:1",
+   "category": "breakout",
+   "timeframes": [
+    "15m",
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "Previous day high/low",
+     "settings": "daily"
+    }
+   ],
+   "summary": "Mark the previous day's high and low. When the next day takes one of them, mark the 15-minute structure and trade the break of it, stopping at the last swing high or a 500-pip maximum and targeting 1:1 or about 500 pips.",
+   "long_entry": "After the previous day's high is taken and price pulls back, a breakout above the recent swing/resistance is bought",
+   "short_entry": "After the previous day's high is taken, a structure break to the downside is sold",
+   "confirmation": "not stated",
+   "stop": "On the last high (short example); elsewhere a stop of maximum 500 pips",
+   "target": "1:1, or at least 500 pips",
+   "rr": "1:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "No trade if the next day does not break the previous day's high or low (inside day)",
+   "avoid": "Inside days where neither previous high nor low is taken",
+   "reentry": "not stated",
+   "max_trades": "One trade a day shown",
+   "risk_rules": "never over-risk",
+   "claims": "99% winning ratio, 500 pips daily",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Daily levels",
+     "tag": "E",
+     "text": "Mark the previous day's high and low and wait for the next day to take one of them",
+     "quote": "Mark the daily high and low of the previous day so whatever the daily high and low is and then wait for the breakout on the next day",
+     "t": "00:03:27"
+    },
+    {
+     "kind": "filter",
+     "label": "Inside day",
+     "tag": "E",
+     "text": "If neither previous high nor low is taken, do not trade",
+     "quote": "the price never break the high of the candle or the low of the candle that means the next day candles was just an inside out",
+     "t": "00:04:53"
+    },
+    {
+     "kind": "entry",
+     "label": "Structure break",
+     "tag": "E",
+     "text": "After the high is taken, sell when the market breaks structure down on the 15-minute",
+     "quote": "as soon as the breakout is happening we are going to execute a sell trade over here and we are going to put a stop loss on the last High",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop last high",
+     "tag": "E",
+     "text": "Stop on the last high",
+     "quote": "we are going to execute a sell trade over here and we are going to put a stop loss on the last High",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop 500 pips",
+     "tag": "E",
+     "text": "Alternative stop: a maximum of 500 pips",
+     "quote": "we are going to put up a stop loss of Maximum 500 bits okay the stop loss will not exceed 500 Pips",
+     "t": "00:06:14"
+    },
+    {
+     "kind": "target",
+     "label": "Target 1:1",
+     "tag": "E",
+     "text": "Risk to reward of one to one, about 500 pips",
+     "quote": "you can try and executing risk reward of one is to one",
+     "t": "00:03:27"
+    }
+   ],
+   "gaps": [
+    "Stop is 'last high' in one place and 'maximum 500 pips' in another; no default",
+    "What counts as the structure break (swing definition) is only shown by drawing",
+    "Pullback rejection versus breakout entry are both shown with no rule choosing between them",
+    "Whether to trade the side that took the level or either side is unclear (both sell after high taken and buy after high taken appear)",
+    "Pip size for gold (500 pips) not defined",
+    "No session or time limit; no entry order type"
+   ],
+   "similar_existing": [
+    "SB-06",
+    "TS-04"
+   ],
+   "similar_note": "Related to previous-day high/low sweep ideas but a structure break after the take, 1:1"
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/ni0Fk6fsstk.json, 4-5 Dec 2026); ambiguous in its stop (the last high or 500 pips) and the drawn structure break: coded here under the option rule where the stated rules allow it."
+}

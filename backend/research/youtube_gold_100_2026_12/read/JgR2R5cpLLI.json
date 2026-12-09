@@ -1,0 +1,137 @@
+{
+ "video": "JgR2R5cpLLI",
+ "channel": "The Golden Toad",
+ "title": "EMA 20/50 Pullback Strategy for Gold: Tested on 106 Real Trades",
+ "language": "en",
+ "verdict": "complete",
+ "why": "All three needed rules are spoken with numbers: 15m EMA 20/50 pullback trigger, stop above the pullback high plus 50 cents (skip if over $15), target 2R; buys are the flip. Read all.",
+ "gave": "A gold 15-minute EMA 20/50 trend pullback with a 1-hour 50 EMA filter, a stop beyond the pullback plus 50 cents, a 2R target and a London/New York window.",
+ "strategies": [
+  {
+   "name": "Gold 15m EMA 20/50 pullback with 1h 50 EMA filter, stop beyond pullback + 50 cents (max $15), 2R",
+   "category": "intraday",
+   "timeframes": [
+    "15m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "20 and 50 on 15m; 50 on 1h"
+    }
+   ],
+   "summary": "On the 1h chart price must be below a falling 50 EMA, and on the 15m the 20 EMA below a falling 50 EMA. When price bounces up to the 20 EMA without closing above the 50, wait for a bearish candle closing back below the 20 EMA and the prior low, then sell at that close with the stop above the pullback high plus 50 cents and a 2R target. Buys are the mirror.",
+   "long_entry": "Mirror of the sell: 1h price above a rising 50 EMA, 15m 20 above rising 50, pullback to 20 EMA without closing below the 50, bullish candle closing above the 20 EMA and the prior high",
+   "short_entry": "As in the summary",
+   "confirmation": "not stated",
+   "stop": "Above pullback high + 50 cents; skip if stop > $15",
+   "target": "2R",
+   "rr": "2R",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Fixed % risk (1% example)",
+   "session": "1pm-1am Jakarta time",
+   "market_conditions": "not stated",
+   "avoid": "Sideways flat EMAs, before big news, huge stretched moves, Asian session, huge trigger candle",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "106 trades, 44 winners (42%), +26R over Jul-Nov 2026 backtest",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "1h trend",
+     "tag": "E",
+     "text": "1h: price below a falling 50 EMA for sells.",
+     "quote": "On the 1-hour chart, price must be below a falling 50 EMA.",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "filter",
+     "label": "15m trend",
+     "tag": "E",
+     "text": "15m: 20 EMA below the 50 EMA and the 50 falling.",
+     "quote": "On the 15-minute chart, the 20 EMA must be below the 50 EMA, and the 50 must be falling.",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "Price bounces up and touches the 20 EMA but must not close above the 50 EMA.",
+     "quote": "Price bounces up and touches the 20 EMA, but it must not close above the 50 EMA.",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger",
+     "tag": "E",
+     "text": "Within the next few candles, a bearish candle closing below the 20 EMA and the previous low; enter at that close.",
+     "quote": "we wait for a bearish candle that closes back below the 20 EMA and below the low of the candle before it. That's our entry at the close of that candle.",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop above the pullback high plus 50 cents.",
+     "quote": "We put the stop just above the highest point of the pullback plus 50 cents of buffer.",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "filter",
+     "label": "Max stop",
+     "tag": "E",
+     "text": "Skip if the stop is more than $15 away.",
+     "quote": "If that stop is more than $15 away, the setup is too wide, and we skip it.",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "target",
+     "label": "2R",
+     "tag": "E",
+     "text": "Target two times the risk.",
+     "quote": "Rule number six, the target. Two times the risk. If we risk $10, we aim for 20.",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "session",
+     "label": "Window",
+     "tag": "E",
+     "text": "Trade only 1pm to 1am Jakarta time (London and New York).",
+     "quote": "We only trade between 1:00 in the afternoon and 1:00 in the morning, Jakarta time, when London and New York are open.",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "setup",
+     "label": "Buys",
+     "tag": "E",
+     "text": "Buys flip every rule.",
+     "quote": "I'll explain them for a sell, and for a buy you just flip everything.",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "risk",
+     "label": "Sizing",
+     "tag": "E",
+     "text": "Risk a fixed percent of the account per trade.",
+     "quote": "Decide how much of your account you're willing to lose on one trade.",
+     "t": "00:02:48"
+    }
+   ],
+   "gaps": [
+    "'The next few candles' for the trigger is not numbered",
+    "'Touches' the 20 EMA (wick) assumed",
+    "Which price source for EMAs not stated",
+    "1h EMA 'falling' slope test not defined",
+    "Risk percent is an example (1%)",
+    "Jakarta window converts to 06:00-18:00 UTC but is not converted in the video",
+    "No trailing or breakeven"
+   ],
+   "similar_existing": [
+    "XS-17"
+   ],
+   "similar_note": "Also a 15m pullback to an EMA with a 1h EMA filter and 2R; differs by EMA 20/50 and a bearish close trigger."
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "video": "iCuyFW48agI",
+ "channel": "Daily Investments",
+ "title": "SUPERTREND 5 MIN SCALPING STRATEGY - 100X  TESTED - INSANE WINRATE.",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Supertrend signal in the EMA 200 direction, entry at the close of the confirmation candle, stop at the Supertrend line, 1.5R. Supertrend settings are not stated. Generic (any market), found for gold.",
+ "gave": "Supertrend plus EMA 200 on 5 minute (also 1 hour): trade only with the EMA side, enter after a confirmation candle, stop at the Supertrend line, 1:1.5",
+ "strategies": [
+  {
+   "long_entry": "Supertrend buy signal with candles above the EMA 200; enter at the close of the confirmation candle.",
+   "short_entry": "Supertrend sell signal with candles below the EMA 200; enter at the close of the confirmation candle.",
+   "confirmation": "Wait for a confirmation candle and take the next candle (close of the second candle).",
+   "stop": "At the Supertrend (ATR) line.",
+   "target": "1.5 times the risk.",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Skip trades when the EMA 200 is close to the Supertrend line (accumulation).",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "About 54-55% hit rate in his backtest on 5 minute and 1 hour.",
+   "name": "Supertrend + EMA 200 (5-minute): signal on the EMA side, enter on the confirmation candle close, stop at the Supertrend line, 1.5R",
+   "category": "scalping",
+   "timeframes": [
+    "5m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Supertrend",
+     "settings": "not stated (ATR-based, Kivanc Ozbilgic version)"
+    },
+    {
+     "name": "EMA",
+     "settings": "200, close"
+    }
+   ],
+   "summary": "Take Supertrend buy signals only above the EMA 200 and sell signals only below it. Wait for one confirmation candle, enter at its close, put the stop on the Supertrend line and target 1.5 times the risk.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Long side",
+     "tag": "E",
+     "text": "Long only when candles are above the EMA 200.",
+     "quote": "we only long when the market is bullish so when the candlesticks are above the ema 200",
+     "t": "00:03:40"
+    },
+    {
+     "kind": "filter",
+     "label": "Short side",
+     "tag": "E",
+     "text": "Short only when candles are below the EMA 200.",
+     "quote": "no guys you will take a short position when the candlestick is below the ema 200",
+     "t": "00:04:27"
+    },
+    {
+     "kind": "setup",
+     "label": "Signal",
+     "tag": "I",
+     "text": "A Supertrend sell/buy signal in the EMA direction is the setup.",
+     "quote": "so when will you take the position well when it indicates the sell position",
+     "t": "00:04:27"
+    },
+    {
+     "kind": "entry",
+     "label": "Confirmation",
+     "tag": "E",
+     "text": "Wait for a confirmation candle, then take the next candle.",
+     "quote": "wait for a confirmation candle and take the next candle",
+     "t": "00:05:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry price",
+     "tag": "E",
+     "text": "Enter at the close of the confirmation candle.",
+     "quote": "where it will be your entry of the close of the second candle the confirmation candle",
+     "t": "00:07:14"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the Supertrend (ATR) line.",
+     "quote": "what i prefer is you take a the stop-loss at the trend line at the atr trend line",
+     "t": "00:05:07"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1.5 times risk.",
+     "quote": "like i always do my risk management is 1.5",
+     "t": "00:05:07"
+    },
+    {
+     "kind": "filter",
+     "label": "Avoid",
+     "tag": "E",
+     "text": "Skip when EMA 200 sits near the Supertrend line.",
+     "quote": "when you're in accumulation mode so when the ema 200 is quite near the atr i prefer to don't take those trades",
+     "t": "00:10:03"
+    }
+   ],
+   "gaps": [
+    "Supertrend ATR length and multiplier not stated",
+    "What counts as a confirmation candle (colour, close beyond line) is not defined",
+    "Whether the signal must be a fresh flip or any candle in the trend",
+    "'Near' for the EMA 200 vs Supertrend distance not defined",
+    "Session not stated"
+   ],
+   "similar_existing": [
+    "RU-05",
+    "DTR-02"
+   ],
+   "similar_note": "Supertrend with EMA 200 like DTR-02 but enters on the next candle after the signal and exits at 1.5R with the Supertrend stop"
+  }
+ ]
+}

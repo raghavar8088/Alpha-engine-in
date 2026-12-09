@@ -1,0 +1,96 @@
+{
+ "video": "RuNXkWCOggg",
+ "channel": "Mathew Odong",
+ "title": "My Simplest One Candle Strategy Makes $500/Day... Learn This",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Mark the previous closed 4-hour candle's high-to-close body as a tradable zone in a downtrend, then enter inside it on a 5/15-minute confirmation; but the confirmation is offered as several alternatives (bearish engulfing, cross below the moving average, head and shoulders, three black crows) with no default, and the Fibonacci swing used for the stop is not defined.",
+ "gave": "4-hour one-candle zone (high to close of the last closed bearish candle) as a pullback zone, entry on a 5/15-minute confirmation, stop above the 61.8 Fibonacci, target 1:2 (shown short only)",
+ "strategies": [
+  {
+   "name": "4-hour candle body zone: 5-minute confirmation inside it, stop above the 61.8, 1:2",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "20 period, trend side"
+    }
+   ],
+   "summary": "In a downtrend mark the last closed 4-hour bearish candle's high and close as a zone, wait for price to pull back into it on a 5-minute chart, enter on a bearish confirmation candle, stop above the 61.8 Fibonacci, target 1:2.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "above the 61.8 Fibonacci",
+   "target": "previous lows, 1:2",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Only trade when the 20 EMA is above price (short) and structure is lower lows and lower highs.",
+     "quote": "20 period EMA is above the price okay it's above the price before you start doing any markings on the 4our chart",
+     "t": "00:03:33"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "E",
+     "text": "Draw lines at the close and at the high of the last closed 4-hour candle; the zone is between them.",
+     "quote": "place a line at the closing price of the 4-Hour candle and then Place Another horizontal line or array at the high of that 4our candle",
+     "t": "00:04:16"
+    },
+    {
+     "kind": "entry",
+     "label": "Confirm",
+     "tag": "E",
+     "text": "Confirmation inside the zone is any of several patterns.",
+     "quote": "a a head and shoulder or three black cross any Candlestick or chart pattern within the purpose Zone to confirm a cell then we can sell",
+     "t": "00:12:42"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop above the 61.8 Fibonacci.",
+     "quote": "my stop loss is going to be above the 6 6 1.8 Fibonacci like this and then I Target the previous lws",
+     "t": "00:14:49"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1:2.",
+     "quote": "just Target a one to two",
+     "t": "00:14:49"
+    }
+   ],
+   "gaps": [
+    "Confirmation is an open list of patterns with no default",
+    "Fibonacci swing for the 61.8 is not defined",
+    "Trend marking by judgement",
+    "Gold not shown (GBPUSD example)",
+    "Long side only described as 'reverse'"
+   ],
+   "similar_existing": [
+    "TF-01"
+   ],
+   "similar_note": "differs: 4-hour candle zone instead of a plain Fibonacci confluence"
+  }
+ ]
+}

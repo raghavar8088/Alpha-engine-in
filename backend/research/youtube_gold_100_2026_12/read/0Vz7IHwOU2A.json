@@ -1,0 +1,46 @@
+{
+  "video": "0Vz7IHwOU2A", "channel": "Soheil PKO", "title": "I Used HULL Moving Average in THIS Strategy! It Works Like Magic !", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. Hull colour flip, price and EMA 5 / EMA 8 on the right side of the SMA 200, a pullback seen as the EMA 5 crossing the EMA 8 back, entry when EMA 5 closes back across EMA 8, stop beyond the pullback, 2R, first pullback only. Generic (shown on a 1-hour chart), found for gold. The Hull Suite is a free TradingView script with a length multiplier and a higher-timeframe input whose exact calculation is not shown.",
+  "gave": "A Hull moving average (55 x3, higher timeframe) colour flip with EMA 5 / EMA 8 / SMA 200, first-pullback entry on the EMA 5 / EMA 8 re-cross, stop beyond the pullback, 2R",
+  "strategies": [
+    {
+      "name": "Hull Suite colour flip, price and EMA 5/8 beyond the SMA 200, first pullback ends when EMA 5 re-crosses EMA 8; stop past the pullback, 2R (1-hour example)",
+      "category": "intraday",
+      "timeframes": ["1h"],
+      "indicators": [{"name": "Hull Suite (HMA)", "settings": "length 55, length multiplier 3, higher timeframe 4x the chart (1h chart uses 4h)"}, {"name": "EMA", "settings": "5 and 8, close"}, {"name": "SMA", "settings": "200"}],
+      "summary": "A reversal setup: the Hull line flips colour, then price and the EMA 5 and EMA 8 all end on the new side of the SMA 200. The first pullback is spotted when the EMA 5 crosses back over the EMA 8; the entry is when the EMA 5 closes back on the trend side of the EMA 8. Stop beyond the pullback, target 2R, and no later pullbacks.",
+      "long_entry": "Hull turned red to green; price, EMA 5 and EMA 8 all above the SMA 200; pullback = EMA 5 goes below EMA 8; buy when EMA 5 closes back above EMA 8 (entry at the open of the next candle).",
+      "short_entry": "Hull turned green to red; price, EMA 5 and EMA 8 below the SMA 200; pullback = EMA 5 goes above EMA 8; sell when EMA 5 closes back below EMA 8.",
+      "confirmation": "EMA 5 / EMA 8 re-cross in the trend direction",
+      "stop": "Beyond the pullback (below the pullback low for longs, above its high for shorts)",
+      "target": "Risk-to-reward of two",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Mentions the 1 percent rule only as general advice",
+      "session": "not stated",
+      "market_conditions": "A trend reversal setup after the Hull colour change",
+      "avoid": "Second and later pullbacks while the trend runs (false signals at reversal points)",
+      "reentry": "not stated",
+      "max_trades": "Only the first pullback after each Hull colour change",
+      "risk_rules": "Mentions the 1 percent rule only as general advice",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "Hull settings", "tag": "E", "text": "Hull Suite length 55 kept, multiplier 3, higher timeframe set to a multiple of the chart timeframe (1h chart uses 4h).", "quote": "and just here for the length multiplier we set it at three and here for the higher time frame it should be based on the time frame of your chart.", "t": "00:01:26"},
+        {"kind": "setup", "label": "EMA 5/8, SMA 200", "tag": "E", "text": "Two EMAs, 5 and 8, and an SMA 200.", "quote": "For the first EMA, the length should be set at five. And for the second EMA, the length should be at 8. And for the simple moving average, we set the length at 200.", "t": "00:02:49"},
+        {"kind": "setup", "label": "Hull flip", "tag": "E", "text": "Short setup starts when the Hull line changes from green to red (long: red to green).", "quote": "For a short position setup, in the first step, we want color changing of the whole moving average from green to red.", "t": "00:04:10"},
+        {"kind": "filter", "label": "Below SMA 200", "tag": "E", "text": "Price, then the EMA 5 and EMA 8, must all be below the SMA 200 (above for longs).", "quote": "we want the price to go below the SMA 200, this blue line. And after that, the orange line and white line should also go below the blue line.", "t": "00:04:55"},
+        {"kind": "setup", "label": "Pullback sign", "tag": "E", "text": "A pullback is forming when the EMA 5 (white) crosses above the EMA 8 (orange) in a short setup (below for longs).", "quote": "In this situation, the white line goes above the orange line. This is a signal that a pullback is forming on the chart.", "t": "00:04:55"},
+        {"kind": "entry", "label": "Re-cross", "tag": "E", "text": "Sell when the EMA 5 closes back below the EMA 8, at the open of the next candle.", "quote": "We wait for the white line to close below the orange line.", "t": "00:05:39"},
+        {"kind": "stop", "label": "Past pullback", "tag": "E", "text": "Stop above the pullback (below it for longs).", "quote": "The stop loss for this trade is placed above the pullback and profit target at risk-to-reward ratio of two.", "t": "00:05:39"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Take profit at a risk-to-reward ratio of two.", "quote": "with the stop loss below the pullback and profit target at risk-to-reward ratio of two.", "t": "00:07:05"},
+        {"kind": "filter", "label": "First pullback", "tag": "E", "text": "Take only the first pullback after the Hull colour change.", "quote": "trading strategy, we only focus on the first pullback based on the conditions that I explained.", "t": "00:06:21"},
+        {"kind": "entry", "label": "Long mirror", "tag": "E", "text": "For longs the Hull turns from red to green, then the same steps mirrored, buy when the EMA 5 closes back above the EMA 8.", "quote": "that is when the white line is closed above the orange line.", "t": "00:07:05"}
+      ],
+      "gaps": ["The Hull Suite's exact calculation (length 55 x multiplier 3, higher-timeframe mode) is not stated; plain HMA of that length on the chart timeframe may differ", "Whether the pullback has to reach the SMA 200 is said ('pullback of the price to the blue line') but never made a rule", "Exact stop level (the pullback's extreme or a buffer beyond it) not defined", "Timeframe is shown on 1 hour only; the higher-timeframe table suggests other timeframes", "No session, no breakeven or trailing, no limit on trades after a colour change other than the first pullback", "How long after the Hull flip the setup stays valid is not stated"],
+      "similar_existing": ["XS-07"],
+      "similar_note": "Different from existing books; nearest in spirit is XS-07 (trend side of EMAs with a signal flip), but this uses a Hull flip, EMA 5/8 pullback re-cross and 2R."
+    }
+  ]
+}

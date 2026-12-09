@@ -1,0 +1,34 @@
+{
+  "video": "jbKaGpqEMoo", "channel": "Data Trader", "title": "BEST William's Fractal Indicator Strategy for Daytrading Stocks & Forex", "language": "en",
+  "verdict": "complete",
+  "why": "Generic video (stocks and forex), read in full; no timeframe named. Method 1 (fractal breakout in the 200 EMA trend, stop beyond the entry candle, 1.5R) is complete and coded as the entry. The bonus Alligator + Stochastic RSI method exits at an unnamed 'pink line' and gives no oversold level, so it is not written up as a strategy.",
+  "gave": "A close beyond the latest Williams fractal (range 9) in the 200 EMA direction, stop beyond the entry candle, 1.5R target; plus an unfinished Alligator / Stochastic RSI bonus",
+  "strategies": [
+    {
+      "name": "Williams fractal (range 9) breakout in the 200 EMA trend: close beyond the latest fractal, stop beyond the entry candle, 1.5R (timeframe not stated)",
+      "category": "breakout",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Williams Fractal", "settings": "range 9 instead of 5 (Williams Trailing Stop Loss by Simple Crypto, other lines off)"}, {"name": "EMA", "settings": "200"}],
+      "summary": "Above the 200 EMA only use the latest top fractal; below it only the latest bottom fractal. Buy when a candle closes above that top fractal, sell when one closes below that bottom fractal. Stop beyond the entry candle, target 1.5 times the stop.",
+      "long_entry": "Price above the 200 EMA; a candle closes above the latest top fractal.",
+      "short_entry": "Price below the 200 EMA; a candle closes below the latest bottom fractal.",
+      "confirmation": "200 EMA side",
+      "stop": "Below the entry candle (long) or above it (short).",
+      "target": "1.5 times the stop distance.",
+      "rr": "1:1.5", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "Trend side from the 200 EMA.",
+      "avoid": "Using fractals as reversal signals (the speaker found this the worst way).",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "The speaker says it works after back testing; no figures.",
+      "rules": [
+        {"kind": "setup", "label": "Fractal range", "tag": "E", "text": "Fractal range 9 instead of the default 5.", "quote": "I like to change this from five to nine.", "t": "00:01:23"},
+        {"kind": "filter", "label": "200 EMA", "tag": "E", "text": "Above the 200 EMA only take top fractal signals; below only bottom fractal signals.", "quote": "if the price is above the 200 EMA, you only take signals from the top fractal.", "t": "00:02:52"},
+        {"kind": "entry", "label": "Close beyond", "tag": "E", "text": "Buy when a close breaks above the latest top fractal.", "quote": "Then, you want to wait for the closing price to break out above that top fractal. Once this happens, you take a buy position.", "t": "00:02:52"},
+        {"kind": "entry", "label": "Sell mirror", "tag": "E", "text": "Below the 200 EMA, sell on a close below the latest bottom fractal.", "quote": "Then, you wait for the closing price to break out below that bottom fractal. Once this happens, you take a sell position.", "t": "00:03:36"},
+        {"kind": "stop", "label": "Entry candle", "tag": "E", "text": "Stop beyond the entry candle.", "quote": "For your stop loss, you place it below your entry candle, and for your profit target, you set it at 1.5 times your stop loss.", "t": "00:03:36"}
+      ],
+      "gaps": ["Timeframe is never stated", "Fractal with range 9: assumed 4 candles on each side (not spoken), and whether the stop is the entry candle's low or its low plus a buffer", "Williams Trailing Stop Loss by Simple Crypto is a free TradingView script whose formula is not given beyond the range input", "Whether entry is at the close of the break candle or the next open", "The bonus Alligator + Stochastic RSI method: oversold and overbought levels and the 'pink line' exit are not defined", "No session or no-trade filter; no exit other than stop and target"],
+      "similar_existing": ["RU-04", "BV-01"], "similar_note": "Same as RU-04 (Williams fractal breakout in the 200 MA trend, 1.5R) as far as the stated rules go."
+    }
+  ]
+}

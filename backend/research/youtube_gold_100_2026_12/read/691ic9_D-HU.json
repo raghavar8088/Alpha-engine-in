@@ -1,0 +1,102 @@
+{
+ "video": "691ic9_D-HU",
+ "channel": "ChartMode",
+ "title": "Best gold trading strategies: 254 tested on 10 years of data",
+ "language": "en",
+ "verdict": "complete",
+ "why": "The 4-hour breakout is fully spoken (close above the 55-candle high, stop 2 average candles below, trail under the 10-candle low). The two SMC methods (sweep + change of character, gap entry) are described without defined triggers, so only the breakout is recorded. Read all.",
+ "gave": "A long-only 4-hour Donchian-style breakout on gold: buy a close above the 55-candle high, stop two average candles below, exit by a trailing 10-candle low.",
+ "strategies": [
+  {
+   "name": "Gold 4h breakout: buy a close above the 55-candle high, stop 2 average candles below, trail under 10-candle low",
+   "category": "breakout",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Donchian",
+     "settings": "highest high of last 55 candles; lowest low of last 10 candles"
+    }
+   ],
+   "summary": "When a 4-hour candle closes above the highest high of the last 55 candles, buy. The stop sits two average candles below entry and then a trailing exit follows the lowest low of the last 10 candles, never moving down, exiting on a close below it.",
+   "long_entry": "4H close above highest high of previous 55 candles",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "2 average candles below entry",
+   "target": "No target; trail under lowest low of last 10 candles",
+   "rr": "not stated",
+   "trailing": "Under the lowest low of the last 10 candles, never moves down",
+   "breakeven": "not stated",
+   "sizing": "0.5%-2% per trade tested",
+   "session": "Thursday avoided, London best (filters)",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "292 trades over 10 years, ~37% win, profitable in both halves, worst streak 13 losses",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Buy when a 4H candle closes above the highest high of the last 55 candles; a wick does not count.",
+     "quote": "Rule one, when a 4-hour candle closes above the highest high of the last 55",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "filter",
+     "label": "Close only",
+     "tag": "E",
+     "text": "Only a close counts.",
+     "quote": "candles, buy. A wick doesn't count, only a close.",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Initial stop two average candles below the entry.",
+     "quote": "Rule two, your stop goes two average candles below the entry.",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "exit",
+     "label": "Trail",
+     "tag": "E",
+     "text": "No target; trail the stop under the lowest low of the last 10 candles; it only moves up.",
+     "quote": "You trail your stop under the lowest low of the last 10 candles. It only moves up, never down.",
+     "t": "00:03:31"
+    },
+    {
+     "kind": "exit",
+     "label": "Exit",
+     "tag": "E",
+     "text": "Exit when price closes below the trailing line.",
+     "quote": "When price closes below it, you're out.",
+     "t": "00:03:31"
+    },
+    {
+     "kind": "session",
+     "label": "Filters",
+     "tag": "I",
+     "text": "Thursday lost in both tests; Monday/Friday strongest; London session best (used as filters, not rules).",
+     "quote": "Thursday was the only day that lost money in both strategies.",
+     "t": "00:04:31"
+    }
+   ],
+   "gaps": [
+    "'Two average candles' is not defined (average range / ATR and its period)",
+    "Long side only; short mirror not stated",
+    "Stop vs trail interplay (does the initial stop remain until the trail rises above it)",
+    "Risk percent is an example, best 0.5-2%",
+    "Day/session filters offered but not rules"
+   ],
+   "similar_existing": [
+    "RU-10"
+   ],
+   "similar_note": "Also a Donchian-style breakout; this one is 4h 55-candle close with a 10-candle trailing exit."
+  }
+ ]
+}

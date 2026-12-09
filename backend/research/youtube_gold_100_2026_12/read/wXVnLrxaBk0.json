@@ -1,0 +1,102 @@
+{
+ "video": "wXVnLrxaBk0",
+ "channel": "Titanium Pips",
+ "title": "XAUUSD Gold Scalping Strategy | My M15 → M5 → M1 Trading Method",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Read in full. Trend (M15 structure plus EMA 100/50), M5 setup (26 EMA rejection, RSI below 50, StochRSI re-entry) and M1 12/26 EMA cross entry are described, but the stop is only shown 'here' on the chart and never defined; target is 1:2.",
+ "gave": "A top-down gold scalp: M15 trend with EMA 100/50, M5 rejection at the 26 EMA with RSI and StochRSI, entry on the M1 12/26 EMA cross, 1:2 target",
+ "strategies": [
+  {
+   "name": "Gold M15 trend, M5 26 EMA rejection with RSI 50 and StochRSI, M1 EMA 12/26 cross entry, 1:2 (stop not stated)",
+   "category": "scalping",
+   "timeframes": [
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "100 and 50 (M15); 26 and 12 (M5/M1)"
+    },
+    {
+     "name": "RSI",
+     "settings": "not stated, 50 level"
+    },
+    {
+     "name": "Stochastic RSI",
+     "settings": "not stated"
+    }
+   ],
+   "summary": "Confirm a trend on M15 from structure and the 100/50 EMA. On M5 look for a rejection at the 26 EMA with RSI below 50 and the StochRSI leaving overbought. Enter on the M1 when the 12 and 26 EMA cross with a bearish candle; take profit at 1:2.",
+   "long_entry": "not stated",
+   "short_entry": "M1 12 EMA crosses below the 26 EMA with a bearish candle, after the M5 setup in the direction of the M15 trend",
+   "confirmation": "M5: rejection at the 26 EMA, RSI below 50, StochRSI re-entering from overbought",
+   "stop": "not stated",
+   "target": "1:2",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Example at the London open plus 20 minutes",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "M5 setup",
+     "tag": "E",
+     "text": "M5 rejection at the 26 EMA, RSI below 50, stochastic RSI re-entering from overbought",
+     "quote": "the RSI below its 50 level and the stochastic RSI passes the overbought area and re-entered again",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "entry",
+     "label": "M1 cross",
+     "tag": "E",
+     "text": "Enter when the 26 and 12 EMA cross on the M1",
+     "quote": "My entry is when the 26 and the 12 EMA crosses",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "filter",
+     "label": "Top-down",
+     "tag": "E",
+     "text": "No M1 entry without the M15 and M5 confirmation",
+     "quote": "until I have the confirmation from the M15 and the M5. This is very important",
+     "t": "00:05:00"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Take profit at 1:2",
+     "quote": "My take profit was 1:2",
+     "t": "00:05:00"
+    },
+    {
+     "kind": "session",
+     "label": "London",
+     "tag": "I",
+     "text": "The example is at the London open",
+     "quote": "That means it's 8:00 a.m. London time. This is the opening of London session",
+     "t": "00:02:15"
+    }
+   ],
+   "gaps": [
+    "Stop loss never defined (only drawn 'here')",
+    "M15 trend is a judgement of structure",
+    "RSI and StochRSI settings not stated",
+    "Which 26/12 cross direction and candle rules are only shown for a short",
+    "Whether London is required not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "not stated"
+  }
+ ]
+}

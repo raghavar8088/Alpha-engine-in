@@ -1,0 +1,43 @@
+intraday  1 gold 1 hour trading strategy rules entry stop loss: 40 results, 14 new
+intraday  2 XAUUSD 30 minute strategy backtest: 40 results, 8 new
+intraday  3 gold 15 minute strategy win rate tested: 40 results, 11 new
+intraday  4 XAUUSD intraday strategy hindi 15 minute: 40 results, 5 new
+intraday  5 gold day trading strategy EMA RSI 1 hour: 40 results, 11 new
+intraday  6 XAUUSD stochastic strategy 15 minute: 40 results, 11 new
+intraday  7 gold ichimoku strategy 1 hour: 40 results, 27 new
+intraday  8 XAUUSD parabolic SAR strategy: 40 results, 24 new
+intraday  9 gold keltner channel strategy: 40 results, 22 new
+intraday 10 XAUUSD ADX strategy intraday: 40 results, 16 new
+intraday 11 gold heikin ashi 15 minute strategy: 40 results, 18 new
+intraday 12 XAUUSD 1H trend following strategy rules: 40 results, 17 new
+intraday 13 gold intraday strategy tested 100 times: 40 results, 24 new
+intraday 14 XAUUSD CCI strategy: 40 results, 21 new
+intraday 15 gold williams percent range strategy: 40 results, 24 new
+intraday: 600 results, 238 distinct new videos from 157 channels
+price_action  1 gold price action strategy engulfing candle rules: 40 results, 21 new
+price_action  2 XAUUSD pin bar strategy: 40 results, 18 new
+price_action  3 gold support resistance flip strategy rules: 40 results, 23 new
+price_action  4 XAUUSD double top double bottom strategy: 40 results, 30 new
+price_action  5 gold trendline break retest strategy: 40 results, 22 new
+price_action  6 XAUUSD candlestick pattern strategy 15 minute: 40 results, 15 new
+price_action  7 gold price action scalping no indicator: 40 results, 5 new
+price_action  8 XAUUSD previous day high low strategy price action: 40 results, 29 new
+price_action  9 gold head and shoulders strategy intraday: 40 results, 33 new
+price_action 10 XAUUSD rejection candle strategy: 40 results, 21 new
+price_action 11 gold naked chart trading strategy: 40 results, 21 new
+price_action 12 XAUUSD round number strategy: 40 results, 36 new
+price_action 13 gold morning star evening star strategy: 40 results, 31 new
+price_action 14 XAUUSD 3 candle pattern strategy: 40 results, 14 new
+price_action 15 gold price action hindi strategy: 40 results, 18 new
+price_action: 600 results, 315 distinct new videos from 201 channels
+scalping  1 gold 1 minute scalping strategy tested: 40 results, 11 new
+scalping  2 XAUUSD 5 minute scalping EMA RSI: 40 results, 13 new
+scalping  3 gold scalping strategy hindi 5 minute: 40 results, 7 new
+scalping  4 XAUUSD M1 scalping rules stop loss: 40 results, 7 new
+scalping  5 gold scalping bollinger RSI 5 minute: 40 results, 14 new
+scalping  6 XAUUSD scalping strategy 100 trades backtest: 40 results, 3 new
+scalping  7 gold MACD scalping strategy: 40 results, 16 new
+scalping  8 XAUUSD stochastic scalping 1 minute: 40 results, 15 new
+scalping  9 gold VWAP scalping strategy: 40 results, 20 new
+scalping 10 XAUUSD supertrend scalping: 40 results, 23 new
+scalping: 400 results, 119 distinct new videos from 79 channels

@@ -1,0 +1,164 @@
+{
+ "video": "HO08dpFHoug",
+ "channel": "TrippaTrading",
+ "title": "Simple EMA indicator Trading strategy + Stochastic (84% Winrate)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "EMA 50/150 trend, pullback retest of an EMA, Stochastic (5,5,5) back through 30 (70), stop past the swing, 1.5R. Short side is only shown by examples. Generic, tested on bitcoin; found for gold.",
+ "gave": "1-minute EMA 50/150 trend pullback with a Stochastic (5,5,5) hook out of 30/70, swing stop, 1.5R",
+ "strategies": [
+  {
+   "long_entry": "Price above both rising EMAs, retest of EMA 50 or 150, Stochastic below 30 then back above 30: enter at the candle close.",
+   "short_entry": "Price below both EMAs, approaching EMA 50, Stochastic above 70 then both lines cross back below 70: enter there.",
+   "confirmation": "not stated",
+   "stop": "A little lower than the previous swing low (short: mirrored, not spelled out).",
+   "target": "1.5 times the risk.",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "84% win rate on bitcoin 1-minute over 100 trades in 16 days.",
+   "name": "1-minute EMA 50/150 pullback with Stochastic (5,5,5) back through 30 (70), swing stop, 1.5R",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "50 and 150, close"
+    },
+    {
+     "name": "Stochastic",
+     "settings": "K 5, K smoothing 5, D smoothing 5; levels 30 and 70"
+    }
+   ],
+   "summary": "Trade only with price on one side of both EMAs, both pointing the same way. When price retests the EMA 50 (or 150) and the Stochastic has dipped under 30 and passes back above it, enter at the candle close with the stop past the swing and a 1.5R target.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Timeframe",
+     "tag": "E",
+     "text": "Works on 1 to 15 minutes; best on 1 minute.",
+     "quote": "I recommend that you use this strategy in a one minute time frame",
+     "t": "00:00:03"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA 50",
+     "tag": "E",
+     "text": "First EMA length 50.",
+     "quote": "change the length from 9 to 50",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA 150",
+     "tag": "E",
+     "text": "Second EMA length 150.",
+     "quote": "for the second EMA go to the input section change length to 150",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "setup",
+     "label": "Stochastic",
+     "tag": "E",
+     "text": "K length 5, K smoothing 5, D smoothing 5.",
+     "quote": "the K percentage length to 5 the K percentage smoothing to five and lastly the D percentage smoothing to five",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Long only with price above both averages.",
+     "quote": "first the price action must be seen above the two moving averages",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "filter",
+     "label": "Slope",
+     "tag": "E",
+     "text": "Averages must point up.",
+     "quote": "please make sure that the moving averages are pointing in an upward Direction",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "setup",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Price retests the EMA 50 or 150.",
+     "quote": "the price should retest the email 50 or even mo1 150",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "filter",
+     "label": "Stochastic",
+     "tag": "E",
+     "text": "Stochastic must be below 30.",
+     "quote": "the stochastic line should be seen below the 30 line",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Wait for the Stochastic to pass back above 30, enter at the candle close.",
+     "quote": "we need to wait for the stochastic to pass back up above the 30 line then you can enter the candle close",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop a little below the previous swing low.",
+     "quote": "put your stop loss a little lower than the previous swing low and set your Target on 1.5 times the risk",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1.5 times risk.",
+     "quote": "put your stop loss a little lower than the previous swing low and set your Target on 1.5 times the risk",
+     "t": "00:02:08"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "Short: Stochastic above 70 then both lines cross below 70.",
+     "quote": "we can see that both stochastic lines cross below the 70 Line hence we can enter here",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "I",
+     "text": "Short stop is the mirror: a little above the previous swing high.",
+     "quote": "put your stop loss a little lower than the previous swing low and set your Target on 1.5 times the risk",
+     "t": "00:02:08"
+    }
+   ],
+   "gaps": [
+    "Short-side stop and target are not spelled out (mirrored)",
+    "What counts as a retest (touch, wick, close) and how far",
+    "How many bars for the swing low lookback",
+    "'A little lower' buffer not given",
+    "Session and instrument filter not given"
+   ],
+   "similar_existing": [
+    "UKS-01",
+    "CD-02"
+   ],
+   "similar_note": "Stochastic hook with EMA trend like UKS-01, but uses EMA 50/150 pullback and a swing stop"
+  }
+ ]
+}

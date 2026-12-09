@@ -1,0 +1,41 @@
+{
+  "video": "HW1mZb38A5E", "channel": "The Academy of Forex", "title": "Winning Keltner Channel Strategy | Forex Strategies", "language": "en",
+  "verdict": "complete",
+  "why": "Generic forex video (tested by the speaker on USDCAD, no timeframe ever named); read in full. Entry (close outside the Keltner band with Bollinger band width above a fixed line), stop (120 pips) and exit (80 pip target, or close on the opposite side of the centre line) are all spoken. Timeframe, the pip scale for gold and the band-width threshold for gold are open.",
+  "gave": "A Keltner channel (default) close-beyond-band entry filtered by Bollinger band width (20) above 0.027, with a 120-pip stop and an 80-pip target",
+  "strategies": [
+    {
+      "name": "Keltner channel body close beyond the band with Bollinger band width above 0.027; 120-pip stop, 80-pip target (timeframe not stated)",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Keltner Channel", "settings": "TradingView built-in default, unchanged"}, {"name": "Bollinger Band Width", "settings": "length 20 default, shown as columns, horizontal line at 0.0270"}],
+      "summary": "Trade in the direction of a candle that closes outside the Keltner channel, but only when the Bollinger band width is above a fixed line, which shows momentum. Stop 120 pips, target 80 pips; the tested version takes the whole trade off at 80 pips.",
+      "long_entry": "A candle body closes above the upper Keltner band while the Bollinger band width column is above 0.027.",
+      "short_entry": "A candle body closes below the lower Keltner band while the Bollinger band width column is above 0.027 (if the width is below the line at the first break, wait for a later candle that still closes outside the band once the width is above the line).",
+      "confirmation": "Bollinger band width above the 0.0270 line.",
+      "stop": "120 pips from the entry (alternative the speaker mentions: the opposite or far side of the Keltner channel).",
+      "target": "80 pips; in the tested version the whole trade is closed there.",
+      "rr": "80 pips target against 120 pips stop (about 1:0.67)",
+      "trailing": "not stated",
+      "breakeven": "Optional version: close half at 80 pips and move the stop on the rest to break even, then close when price closes on the opposite side of the Keltner centre line.",
+      "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Bollinger band width above the line = momentum in the market.",
+      "avoid": "Do not enter at a first break when the band width is still below the line.",
+      "reentry": "A new valid close outside the band with the width above the line is a new entry (a continuation trade after a take profit).",
+      "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "No win rate for this strategy; the speaker says it is used on USDCAD and a short replay showed mostly winners.",
+      "rules": [
+        {"kind": "setup", "label": "Keltner", "tag": "E", "text": "Keltner channel with the platform default settings.", "quote": "the keltner channel is just your standard keltner channel i haven't changed anything on the keltner channel at all", "t": "00:17:14"},
+        {"kind": "entry", "label": "Close beyond band", "tag": "E", "text": "Enter when price closes beyond the upper band (long) or the lower band (short).", "quote": "and close beyond either the upper band or the lower band of the keltner channel and when it does that for it to be a valid entry either short or long", "t": "00:18:45"},
+        {"kind": "filter", "label": "Band width line", "tag": "E", "text": "Bollinger band width must be above the designated line.", "quote": "the uh bollinger band width needs to be above our designated line showing that we have momentum in the market to then take that trade", "t": "00:18:45"},
+        {"kind": "filter", "label": "Line value", "tag": "E", "text": "The line is drawn at 0.0270 on the Bollinger band width pane.", "quote": "what we are going to change it to is zero two seven zero okay", "t": "00:17:59"},
+        {"kind": "entry", "label": "Body not wick", "tag": "E", "text": "The candle body, not the wick, must be beyond the band.", "quote": "not the wick but the body of the candle itself", "t": "00:20:13"},
+        {"kind": "stop", "label": "120 pips", "tag": "E", "text": "Stop 120 pips away.", "quote": "we are going to use our 80 pip take profit and our 120 pip stop", "t": "00:20:56"},
+        {"kind": "target", "label": "80 pips", "tag": "E", "text": "Whole trade off at the 80-pip target in the test.", "quote": "we would just take the entire trade off the table and we would use the 120 pip as our hard stop", "t": "00:26:22"},
+        {"kind": "management", "label": "Half and BE", "tag": "E", "text": "Optional: close half at 80 pips and move the stop to break even.", "quote": "we would close half of the position at our first take profit so at this point we have banked 80 pips on half of our position", "t": "00:22:59"}
+      ],
+      "gaps": ["Timeframe is never stated (tested on USDCAD only)", "Keltner default numbers (EMA length, ATR length and multiplier) are not spoken", "The 0.0270 band width threshold and the 80 / 120 pip distances are for a forex pair; the gold equivalent (pip size, volatility scale) is not given", "Whether the stop and target are measured from the close of the signal candle (assumed: entry at that close)", "The Keltner-side stop alternative has no exact rule", "The opposite-side centre-line exit for the runner is only a recommendation and has no stated time"],
+      "similar_existing": ["XI-13", "SKM-01"], "similar_note": "XI-13 only uses the Keltner lines as a side filter with DI cross; SKM-01 is a double Bollinger close. No book uses Keltner close plus band width."
+    }
+  ]
+}

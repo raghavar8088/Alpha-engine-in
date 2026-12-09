@@ -1,0 +1,8 @@
+{
+  "video": "VOzEKGv-8eI", "channel": "TIME TO GROW", "title": "Master Double Top & Double Bottom | Full Strategy + Entry, Stop Loss, & Target | Time to grow ", "language": "en",
+  "verdict": "ambiguous",
+  "why": "A menu of four entry methods (neckline break, buildup break, primary pullback, retest), a stop for each, and three exit methods (price projection, moving average trail, both) with no default for any of them. Generic (any market); read in full.",
+  "gave": "Double top / double bottom reversal pattern with several entry, stop and exit options (50% of pattern height or ATR stop, pattern-height projection, MA trail)",
+  "strategies": [],
+  "gaps": ["no default entry among four", "no default exit among three", "stop depends on the entry used", "peak spacing and duration judged by eye", "volume and RSI/MACD confirmation not defined"]
+}

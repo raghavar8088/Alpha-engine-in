@@ -1,0 +1,96 @@
+{
+ "video": "bxzmoHKV4cM",
+ "channel": "Jason Graystone",
+ "title": "How To Trade Head And Shoulders Patterns",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. His own method is specific after the pattern (neckline retest candle closes, market entry, ATR stop above that candle's high, target at the lowest close), but the chart time frame, the ATR length, the 'major structure' filter and the recognition of the pattern are not defined; he says he trades it only on GBPJPY and GBPUSD, not gold.",
+ "gave": "Head-and-shoulders short: after the neckline break, enter at market on the close of the first candle that tests the neckline, stop one ATR above that candle's high, target the lowest close of the pattern.",
+ "strategies": [
+  {
+   "name": "Head and shoulders short: neckline retest candle closes, market entry, 1 ATR stop above its high, target the lowest close (time frame not stated)",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "ATR",
+     "settings": "length not stated"
+    }
+   ],
+   "summary": "After a head and shoulders forms at a major structure level and price breaks below the neckline (a line through the lowest close) and makes a new low, he waits for a candle that tests the neckline from below. When it closes he sells at market, with the stop an ATR above that candle's high and the target at the lowest close of the pattern.",
+   "long_entry": "not stated",
+   "short_entry": "Sell at market when the candle that tests the neckline (after the break) has closed; mirror for inverse patterns.",
+   "confirmation": "Price violated the previous low (new low) after the head and the lower high.",
+   "stop": "One ATR above the high of the neckline-testing candle (20-40 pips depending on the pair).",
+   "target": "The lowest close of the pattern plus a couple of pips of front-running.",
+   "rr": "3.2:1 in the example",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Only at major levels of structure, after a bullish trend ends; upward-sloping necklines give the best reward to risk.",
+   "avoid": "Reversal setups in the middle of a trend, away from major structure.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Major level",
+     "tag": "E",
+     "text": "Only look for reversal setups at major structure levels.",
+     "quote": "I only take certain counter trades or reversal setups at major levels of structure",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "setup",
+     "label": "Neckline",
+     "tag": "E",
+     "text": "Draw the neckline at the lowest close of the pattern.",
+     "quote": "once we've got the head and shoulders formation, what I do is I go to the lowest close",
+     "t": "00:05:47"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest close",
+     "tag": "E",
+     "text": "Wait for the neckline-testing candle to close, then take a market order.",
+     "quote": "you have to wait for this to close is because you're then going to set an at market order",
+     "t": "00:09:14"
+    },
+    {
+     "kind": "stop",
+     "label": "ATR stop",
+     "tag": "E",
+     "text": "Stop an ATR above the high of the candle that tested the neckline.",
+     "quote": "placing your stop loss an ATR above the high of that candle",
+     "t": "00:09:56"
+    },
+    {
+     "kind": "target",
+     "label": "Lowest close",
+     "tag": "E",
+     "text": "Target at the lowest close, plus front running a couple of pips.",
+     "quote": "the target goes there plus front running a couple of pips",
+     "t": "00:10:44"
+    }
+   ],
+   "gaps": [
+    "Chart time frame is never stated",
+    "ATR length and multiple (1 ATR assumed from 'an ATR') not given",
+    "Head/shoulders recognition and 'major structure' are judgement",
+    "Neckline slope variations change reward to risk, no rule for which to skip",
+    "He trades it only on GBPJPY and GBPUSD",
+    "Break entry size (pips below the neckline) not defined for the conventional method",
+    "Management of the open position is 'let it run'"
+   ],
+   "similar_existing": [
+    "TC-11"
+   ],
+   "similar_note": "No existing head-and-shoulders book; nearest is TC-11 (swing-based divergence with close beyond the high between swings)."
+  }
+ ]
+}

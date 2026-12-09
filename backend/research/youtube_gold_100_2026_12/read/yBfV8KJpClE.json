@@ -1,0 +1,218 @@
+{
+  "video": "yBfV8KJpClE",
+  "channel": "Traders Dynasty",
+  "title": "The Easiest Gold Volume Profile Strategy That Actually Works | 4:30 PM Secret",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read the whole transcript. A fixed-range volume profile over 12:30-16:30 IST gives value area high / POC / value area low; after 16:30 IST a sweep of an edge that closes back inside is traded on 5-minute (or 1-minute) with a stop beyond the candle/swing (max about 35 pips), first target the POC, final target the value area low/high or a liquidity point, at least 1:2. Reversal candle quality and stop buffer are judgement calls (gaps).",
+  "gave": "a fixed-range volume profile (12:30-16:30 IST) sweep-and-return trade on 5-minute/1-minute gold after 16:30 IST, stop beyond the candle, POC then value-area edge target, 50% partial, minimum 1:2",
+  "strategies": [
+    {
+      "long_entry": "Mirror: price sweeps below the value area low and re-enters; a bullish signal-bar / pin bar / engulfing candle on 5 minutes, or a 1-minute double bottom, is bought.",
+      "short_entry": "Price sweeps above the value area high and re-enters; a 5-minute red candle closes under its low (or a 1-minute double top closes below its neckline) and the sell is taken there.",
+      "confirmation": "Price must first sweep the line and come back inside; a direct move through without a sweep is not traded. The first attempt after the open is let go.",
+      "stop": "Beyond the previous candle / swing of the entry candle (stop above the candle's swing high for sells); at most about 35 pips (50-60 pips only on very wide ranges, with a smaller lot).",
+      "target": "First target the POC (50% of the position is booked on a rejection there); the final target the volume area low (for sells) or a nearby liquidity point.",
+      "rr": "at least 1:2; he shows 1:1.3 to 1:4",
+      "trailing": "not stated",
+      "breakeven": "When the POC is not reached he risk-frees the trade (stop to cost) after the first target area.",
+      "sizing": "Lot size reduced when the stop is wider (risk management left to the trader).",
+      "session": "Only 16:30-19:30/20:00 IST (up to about 7:30-8:00 PM IST); the 12:30-16:30 IST window is only marked, not traded; no Asian trading.",
+      "market_conditions": "A range with a clear sweep; skip when price drops straight through without taking the level.",
+      "avoid": "Trading inside the 12:30-16:30 range; trading the first attempt at the level; trades after 7:30-8:00 PM IST.",
+      "reentry": "not stated",
+      "max_trades": "two trades, at most three when the buyers/sellers are well set",
+      "risk_rules": "not stated",
+      "claims": "Creator reports 1:2.5, 1:3, 1:4 winners and a 100-200 pip burst at 16:30-17:30 IST; no win rate given.",
+      "name": "Fixed-range volume profile 12:30-16:30 IST: after 16:30 IST a sweep of the value-area edge that closes back inside (5-minute close or 1-minute double top/bottom); stop beyond the candle/swing (35 pips), half at the POC, rest at the opposite value-area edge, 1:2 minimum",
+      "category": "intraday",
+      "timeframes": [
+        "5m",
+        "1m"
+      ],
+      "indicators": [
+        {
+          "name": "Fixed range volume profile",
+          "settings": "range 12:30 IST to 16:30 IST, row size 120, value area 70%; gives value area high, POC, value area low"
+        }
+      ],
+      "summary": "Mark the 12:30-16:30 IST range with a fixed-range volume profile. When the 16:30-17:30 IST move sweeps the value area high (or low) and the 5-minute candle closes back inside, trade back toward the POC and the far value-area edge; the first attempt is skipped.",
+      "rules": [
+        {
+          "kind": "session",
+          "label": "Window",
+          "tag": "E",
+          "text": "The range is marked from 12:30 to 16:30 IST and nothing is traded inside it, no Asian session either.",
+          "quote": "12:30 PM se leke 4:30 PM aapako kuchh naheen karanaa hai. morning men bhee koee eshiyan seshan tred naheen karanaa hai",
+          "t": "00:02:10"
+        },
+        {
+          "kind": "setup",
+          "label": "Fixed range",
+          "tag": "E",
+          "text": "Drop the fixed-range volume profile from the 12:30 candle to the last candle of the window.",
+          "quote": "12:30 PM se leke phiks renj ko laast tak yahaan par aapako drop kar denaa hai.",
+          "t": "00:02:55"
+        },
+        {
+          "kind": "setup",
+          "label": "Settings",
+          "tag": "E",
+          "text": "Row size 120, value area 70 percent.",
+          "quote": "naa pharst vo 120 hai. end jo vailyoo eriyaa",
+          "t": "00:09:22"
+        },
+        {
+          "kind": "setup",
+          "label": "Settings 2",
+          "tag": "E",
+          "text": "Value area percent 70.",
+          "quote": "prophaail hai naa usakee 70 aap kar sakate ho. baakee ye saaree seting mainne kee huee hai.",
+          "t": "00:10:06"
+        },
+        {
+          "kind": "setup",
+          "label": "Levels",
+          "tag": "E",
+          "text": "The value area high sits on top, the value area low below, the POC (most traded) in the middle.",
+          "quote": "apanaa volyoom eriyaa haaee aur neeche kee taraph jo banegaa vo volyoom eriyaa lo ban jaaegaa.",
+          "t": "00:04:20"
+        },
+        {
+          "kind": "filter",
+          "label": "Sweep first",
+          "tag": "E",
+          "text": "No trade when price just drops through; first it must sweep the level and come back inside.",
+          "quote": "pahale aae phir sveep karane ke baad praais usake andar ghuse.",
+          "t": "00:13:35"
+        },
+        {
+          "kind": "filter",
+          "label": "No sweep",
+          "tag": "E",
+          "text": "If price runs straight down with no sweep of the line, do not trade there.",
+          "quote": "agar daayarektalee vo praais drop kar rahaa hai tab aapako vahaan pe tred naheen karanaa hai.",
+          "t": "00:13:35"
+        },
+        {
+          "kind": "filter",
+          "label": "First attempt",
+          "tag": "E",
+          "text": "The first touch right after the 16:30 open is let go.",
+          "quote": "pharst atempt ham jaane dete hain. pharst atempt kyonki opaning hotaa hai.",
+          "t": "00:19:23"
+        },
+        {
+          "kind": "timeframe",
+          "label": "5 minutes",
+          "tag": "E",
+          "text": "The chart is the 5-minute; no bigger timeframe.",
+          "quote": "5 minat kaa taaim phrem yahaan pe selekt huaa hai. 5 minat kaa taaim phrem rakhanaa hai.",
+          "t": "00:08:40"
+        },
+        {
+          "kind": "entry",
+          "label": "5m short",
+          "tag": "E",
+          "text": "Sell when a 5-minute candle closes under the low of the candle that closed back inside after the sweep.",
+          "quote": "agar 5 minat kee koee bhee ek kaindal kloj huee hai usake lo ke neeche ham sel kar",
+          "t": "00:17:16"
+        },
+        {
+          "kind": "entry",
+          "label": "5m long",
+          "tag": "E",
+          "text": "Buy on a bullish reversal candle (bullish engulfing or pin bar) after the sweep, on 5 minutes.",
+          "quote": "bulish singal phing yaa phir aapako koee bhee pin baar kaindal dekhane ko milatee hai. to 5 minat taaim phrem pe vahaan pe aap entree le sakate ho.",
+          "t": "00:07:12"
+        },
+        {
+          "kind": "entry",
+          "label": "1m double top",
+          "tag": "E",
+          "text": "Optional 1-minute entry: a double top and a candle closing below its line.",
+          "quote": "jab aapako sel karanaa hai to 1 minat taaim phrem pe ek dabal top dekhanaa hai aur isake neeche kaindal kloj honee chaahie.",
+          "t": "00:05:46"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "E",
+          "text": "Stop placed with a buffer beyond the previous candle of the entry.",
+          "quote": "maiks esael aap preeviyas jo bhee kaindal hai naa usake baphar pe aapako esael rakh denaa hai.",
+          "t": "00:19:23"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop size",
+          "tag": "E",
+          "text": "His maximum stop on the example trades was 35 pips.",
+          "quote": "yahaan pe meraa maiks esael dekh sakate ho. 35 pips mainne bolaa thaa.",
+          "t": "00:22:08"
+        },
+        {
+          "kind": "target",
+          "label": "POC",
+          "tag": "E",
+          "text": "First target the POC, where a rejection is expected.",
+          "quote": "peeosee leval aapakaa taaraget rahataa hai kyonki vahaan pe aapako rijekshan dekhane ko milatee hai. aaphtar dait jo phaainal taaraget hotaa hai vo volyoom eriyaa lo hotaa hai.",
+          "t": "00:14:20"
+        },
+        {
+          "kind": "management",
+          "label": "Partial",
+          "tag": "E",
+          "text": "Book half the quantity at the first rejection area.",
+          "quote": "jaise hee is eriyaa ke paas phir usee ke paas aapako koee bhee rijekshan dekhane ko milataa hai to vahaan pe aapako 50% kvaantitee buk kar denee hai.",
+          "t": "00:06:28"
+        },
+        {
+          "kind": "management",
+          "label": "Risk free",
+          "tag": "E",
+          "text": "When the POC is not reached he moves the stop to cost.",
+          "quote": "kyonki peeosee tak ham naheen nikalate tab bhee main kyaa karataa hoon? risk phree kar detaa hoon.",
+          "t": "00:22:51"
+        },
+        {
+          "kind": "risk",
+          "label": "Min RR",
+          "tag": "E",
+          "text": "A minimum of 1:2 is required.",
+          "quote": "aapako kam se kam 1:2 lenaa hai to aap dekh sakate ho apanaa taaraget",
+          "t": "00:18:00"
+        },
+        {
+          "kind": "risk",
+          "label": "Trade count",
+          "tag": "E",
+          "text": "Try two trades, at most three.",
+          "quote": "maiks se maiks main bolataa hoon do tred karane kaa traaee karo. agar aapakaa baayarars achchhe se set hai to maiks three tred aap kar sakate ho.",
+          "t": "00:18:43"
+        },
+        {
+          "kind": "session",
+          "label": "End time",
+          "tag": "E",
+          "text": "Stop looking for the setup by about 7:30-8:00 PM IST.",
+          "quote": "maiks too maiks ham 7:30 yaa phir 8:00 pm tak ham dekhate hain.",
+          "t": "00:23:33"
+        }
+      ],
+      "gaps": [
+        "'Sell' / 'buy' candle strength (a good red candle, pin bar) is never defined beyond 'a reversal candle'",
+        "Whether the 5-minute entry is at the close or a break of the candle low is stated only loosely ('close under its low')",
+        "Stop buffer in pips and whether it is the candle high or the swing high of the pullback is not fixed; 'at most 35 pips' is a cap",
+        "Value area high/low definition depends on the platform's profile (row size 120 is instrument and platform specific; the desk's volume profile must reproduce it)",
+        "12:30-16:30 IST is 07:00-11:00 UTC; the clock for gold is IST-based and assumed fixed",
+        "Final target 'volume area low or the last liquidity point' has no rule for choosing between them",
+        "How the partial is sized after the POC (50%) and where the stop goes afterwards beyond 'cost' is not stated",
+        "Whether longs use the same rules (value area low sweep) is only shown by the mirror words, no long example"
+      ],
+      "similar_existing": [
+        "BB-09"
+      ],
+      "similar_note": "BB-09 is a value-area (volume profile) trap; this one fixes the profile to 12:30-16:30 IST and trades 16:30-20:00 IST"
+    }
+  ]
+}

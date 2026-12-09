@@ -1,0 +1,144 @@
+{
+ "video": "EN6dVFK6YhM",
+ "channel": "XAUUSD Global",
+ "title": "Best Indicator for Gold Trading: The Only 3 You Need (Beginner to Pro)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "The three-indicator plan states trend (sloping 50 EMA), pullback (touch of the 20 EMA and close back), RSI timing, entry at the close, a stop one ATR beyond the pullback swing and a 2R target on the 4-hour gold chart. Slope definition and RSI/ATR periods (14 for RSI named elsewhere) are left to gaps.",
+ "gave": "A 4-hour gold pullback plan: 50 EMA trend side, 20 EMA touch and close back, RSI dip to 50 or below and turn up, one ATR stop beyond the swing, 2R",
+ "strategies": [
+  {
+   "long_entry": "Price above a rising 50 EMA; a candle touches the 20 EMA and closes back above it (green); RSI dipped to 50 or below in the last three candles and turns up on this candle; enter at the close",
+   "short_entry": "Mirror: below a falling 50 EMA, a candle pokes above the 20 EMA and closes back below it (red), RSI turns down",
+   "confirmation": "not stated",
+   "stop": "One ATR beyond the pullback's swing (swing low minus one ATR for a buy)",
+   "target": "2 times the risk",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Selling just because RSI is above 70 in a strong uptrend; no new trade right before big news; no trade if one of the three indicators disagrees",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Three gold examples hit 2R (192.0, 121.2, 147.0 points); examples, not a result set",
+   "name": "4-hour gold: sloping 50 EMA side, a 20 EMA touch and close back, RSI dip to 50 and turn, stop one ATR beyond the swing, 2R",
+   "category": "swing",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "50 and 20"
+    },
+    {
+     "name": "RSI",
+     "settings": "14"
+    },
+    {
+     "name": "ATR",
+     "settings": "period not stated"
+    }
+   ],
+   "summary": "With price on the trend side of a sloping 50 EMA, wait for a candle to touch the 20 EMA and close back on the trend side while the RSI dipped to 50 or below in the last three candles and turns up. Enter at that close, stop one ATR beyond the pullback swing, target 2R.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "4-hour",
+     "tag": "E",
+     "text": "Trade on the four-hour chart.",
+     "quote": "In this lesson we use three on the four-hour chart: the 50 and 20 EMA for direction and the pullback",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "setup",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Price on the trend side of a sloping 50 EMA.",
+     "quote": "One, trend: price on the trend side of a sloping 50 EMA.",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "A candle touches the 20 EMA and closes back on the trend side.",
+     "quote": "Two, pullback: a candle touches the 20 EMA and closes back on the trend side.",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "filter",
+     "label": "RSI timing",
+     "tag": "E",
+     "text": "RSI dipped to 50 or below in the last three candles and turns up on this one.",
+     "quote": "Three, timing: the RSI dipped to 50 or below in the last three candles, and turns up on this one.",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry close",
+     "tag": "E",
+     "text": "Enter at the close of that candle.",
+     "quote": "Entry is that close.",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "stop",
+     "label": "ATR stop",
+     "tag": "E",
+     "text": "Stop one ATR beyond the pullback swing.",
+     "quote": "Four, risk: the stop goes one ATR beyond the pullback's swing.",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "target",
+     "label": "2R",
+     "tag": "E",
+     "text": "Target 2 times the risk.",
+     "quote": "Five: the target at 2 times the risk.",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "filter",
+     "label": "All agree",
+     "tag": "E",
+     "text": "If any of the three indicators disagrees, no trade.",
+     "quote": "If one of the three indicators disagrees, there is no trade.",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "setup",
+     "label": "Sell mirror",
+     "tag": "E",
+     "text": "Sells mirror the buy rules.",
+     "quote": "For a sell, the mirror.",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "filter",
+     "label": "News",
+     "tag": "E",
+     "text": "Do not open a new trade right before big news.",
+     "quote": "Don't open a new trade right before big news.",
+     "t": "00:07:39"
+    }
+   ],
+   "gaps": [
+    "What counts as a 'sloping' 50 EMA is not defined",
+    "ATR period is not stated",
+    "Swing used for the stop (how many bars) is not defined",
+    "The RSI turning up is not defined in points",
+    "The news filter needs a calendar the desk does not have",
+    "Position size is only 'small, because the stop is wide'"
+   ],
+   "similar_existing": [
+    "TC-10",
+    "VS-02"
+   ],
+   "similar_note": "Not the same; differs by 20 EMA pullback with RSI dip turn and a one-ATR swing stop"
+  }
+ ]
+}

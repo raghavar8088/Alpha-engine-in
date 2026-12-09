@@ -1,0 +1,10 @@
+{
+ "video": "-auj9apHORw",
+ "channel": "TimmyForex",
+ "title": "📈 XAUUSD Confirmation Entry Strategy | Engulfing Candle at POI",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Engulfing candle after price mitigates a hand-marked point of interest (breaker/order block); the POI itself is subjective and the stop and target are 'the end of the candle' and 'nearest liquidity'. Read in full.",
+ "gave": "A bullish or bearish engulfing candle at a marked point of interest as confirmation, stop at the candle, target nearest liquidity",
+ "strategies": []
+}

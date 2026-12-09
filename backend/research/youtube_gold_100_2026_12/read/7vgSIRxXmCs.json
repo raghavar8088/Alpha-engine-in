@@ -1,0 +1,142 @@
+{
+ "video": "7vgSIRxXmCs",
+ "channel": "Candle Logic",
+ "title": "Trade Gold Like This: The Only 2 Candles You Need",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Pin bar or engulfing at a listed level (daily closes, yesterday/last week highs and lows) at a listed time (NY midnight, London, NY open) with a stop beyond the wick is taught through two examples, but pin bar sizes, 'at a level' distance and a general exit rule are never defined (targets only shown per example). Read in full; gold XAUUSD.",
+ "gave": "pin bar / engulfing at a key level and key time on gold, stop beyond the wick, target the next level (examples 3R and 8R)",
+ "strategies": [
+  {
+   "long_entry": "A bullish engulfing (or pin bar) at an old daily close, yesterday's low, etc., around the open times.",
+   "short_entry": "A pin bar or bearish engulfing at yesterday's close/high at 9 a.m. New York.",
+   "confirmation": "not stated",
+   "stop": "Above the wick (below the low for buys); about 8 and 4 dollars in the examples.",
+   "target": "Example only: near the yellow line / the next daily close above; not a general rule.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "About 1% risk; lots from risk divided by stop (0.12 and 0.25 lots).",
+   "session": "New York midnight open, London open, New York open.",
+   "market_conditions": "not stated",
+   "avoid": "Trading every pin bar; a pin bar in the middle of nowhere at a quiet hour.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Two examples: about 3R and 8R, about $1,088 together.",
+   "name": "Pin bar or engulfing at a daily level at the NY midnight, London or NY open; stop beyond the wick; target the next level",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "Trade a pin bar or an engulfing candle only when it forms at one of the listed levels and at one of the listed times. Stop just beyond the wick; the examples exit at the next daily close or a nearby level.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Level and time",
+     "tag": "E",
+     "text": "The candle counts only at an important level and at an important time.",
+     "quote": "On their own, these candles mean almost nothing. They matter only at an important level, and at an important time.",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "setup",
+     "label": "Levels",
+     "tag": "E",
+     "text": "Levels: old daily closes, yesterday's high, low and close, last week's high and low, this week's Fibonacci, daily opens.",
+     "quote": "My levels are on the screen: old daily closes, yesterday's high, low and close, last week's high and low,",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "session",
+     "label": "Times",
+     "tag": "E",
+     "text": "Times: New York midnight open, London open, New York open.",
+     "quote": "My times: the New York midnight open, the London open, and the New York open.",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "entry",
+     "label": "Pin bar",
+     "tag": "E",
+     "text": "Pin bar: a long wick and a small body.",
+     "quote": "Candle one: the pin bar. A long wick and a small body.",
+     "t": "00:00:40"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "Engulfing: its body covers the whole body of the previous candle.",
+     "quote": "Its body covers the whole body of the candle before it.",
+     "t": "00:00:40"
+    },
+    {
+     "kind": "entry",
+     "label": "Example sell",
+     "tag": "I",
+     "text": "Sell at yesterday's close at 9 a.m. New York on a pin bar.",
+     "quote": "I sold. Level, time, and a rejection candle: all three lined up.",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond wick",
+     "tag": "I",
+     "text": "Stop above the wick for the sell, just under the low for the buy.",
+     "quote": "My stop went above the wick, about",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "stop",
+     "label": "Buy stop",
+     "tag": "I",
+     "text": "Buy stop just under the low of the engulfing candle.",
+     "quote": "my stop just under the low: about four dollars away.",
+     "t": "00:03:51"
+    },
+    {
+     "kind": "target",
+     "label": "Next daily close",
+     "tag": "I",
+     "text": "Buy target is the next daily close above (example); the sell target was near a marked line.",
+     "quote": "My target was the next daily close above, from September sixteenth.",
+     "t": "00:03:51"
+    },
+    {
+     "kind": "risk",
+     "label": "Lot size",
+     "tag": "I",
+     "text": "Lots are the dollars risked divided by the stop distance (about 1% of the account).",
+     "quote": "About zero point two five lots: one hundred dollars divided by three hundred and eighty-seven.",
+     "t": "00:03:51"
+    },
+    {
+     "kind": "filter",
+     "label": "No noise",
+     "tag": "E",
+     "text": "Do not trade every pin bar; one in the middle of nowhere at a quiet hour is noise.",
+     "quote": "A pin bar in the middle of nowhere, at a quiet hour, is just noise.",
+     "t": "00:04:33"
+    }
+   ],
+   "gaps": [
+    "Pin bar wick/body ratio and engulfing definition not quantified",
+    "Timeframe of the candles not stated",
+    "How close to a level counts is not stated",
+    "Target is only shown in examples, no general exit rule or RR",
+    "Which of the listed levels have priority not stated",
+    "Time windows have no length",
+    "Direction logic (why buy vs sell) not stated",
+    "Which daily close counts as 'old' not stated"
+   ],
+   "similar_existing": [
+    "TC-13",
+    "TL-04",
+    "CD-02"
+   ],
+   "similar_note": "Level plus candle rejection like TC-13 and TL-04; this uses a list of daily and weekly levels at session opens with no indicator."
+  }
+ ]
+}

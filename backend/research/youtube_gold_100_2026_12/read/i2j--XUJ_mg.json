@@ -1,0 +1,117 @@
+{
+ "video": "i2j--XUJ_mg",
+ "channel": "Pipshere",
+ "title": "Best 1-Minute Gold Scalping Strategy | Morning & Evening Star  On SMA | (High Win-Rate Setup)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Stop (above the star), target (2R, then break-even) and session are stated, but the trigger depends on judgments he never defines (strong momentum, high volume, a star 'in the middle of' a move, many variations of the star). Spoken as general forex scalping though titled for gold.",
+ "gave": "A 1-minute scalp: morning/evening star on the rising/falling 9 SMA in a strong trend during London or New York, stop beyond the star, first target 2R, then break-even",
+ "strategies": [
+  {
+   "name": "1-minute morning/evening star continuation on the 9 SMA in London or New York, stop beyond the star, 2R, break-even",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "SMA",
+     "settings": "9, close"
+    },
+    {
+     "name": "Volume",
+     "settings": "rising on the move"
+    }
+   ],
+   "summary": "In a strong trend that respects the 9 SMA, a morning star (evening star for sells) forming on the 9 SMA during a pullback is taken as a continuation entry. Stop beyond the star, aim at least twice the risk, then drag the stop to break-even.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "At least 2:1 first target",
+   "trailing": "not stated",
+   "breakeven": "Drag the stop to break-even once price runs along the 9 SMA",
+   "sizing": "not stated",
+   "session": "London or New York",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Sessions",
+     "tag": "E",
+     "text": "Trade only the London or New York sessions.",
+     "quote": "That means we only take trades during London or New York sessions.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "filter",
+     "label": "9 SMA side",
+     "tag": "E",
+     "text": "Price stays above (below) the 9 SMA in an up (down) trend.",
+     "quote": "If price stays above the 9 SMA in an uptrend or below it in a downtrend, it tells us that the structure is clean and controlled.",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "setup",
+     "label": "Continuation star",
+     "tag": "E",
+     "text": "Trade the morning star only in the middle of an existing upside move, not at the bottom of a downtrend (mirror for the evening star).",
+     "quote": "we only trade the morning star when it forms right in the middle of an existing upside move, not at the bottom of a downtrend.",
+     "t": "00:04:09"
+    },
+    {
+     "kind": "entry",
+     "label": "Evening star",
+     "tag": "E",
+     "text": "Sell when a clean evening star forms directly on the 9 SMA.",
+     "quote": "And right here, we get a clean evening star pattern directly on 9 SMA. This is your signal to take the sell entry.",
+     "t": "00:08:21"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond star",
+     "tag": "E",
+     "text": "Stop above the evening star (below the morning star).",
+     "quote": "For risk management, place your stop loss above",
+     "t": "00:08:21"
+    },
+    {
+     "kind": "target",
+     "label": "2R",
+     "tag": "E",
+     "text": "First target at least two times the risk.",
+     "quote": "Aim for at least two times your risk as your first target.",
+     "t": "00:09:02"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "Once price continues along the 9 SMA, drag the stop to break-even.",
+     "quote": "you can drag your stop loss to break even to protect your trade.",
+     "t": "00:09:02"
+    }
+   ],
+   "gaps": [
+    "'Strong momentum' and 'high volume' are not measured",
+    "What counts as 'in the middle of' a move",
+    "Star variations (smaller middle candle, deeper wicks, compressed) are left to the eye",
+    "Entry at the close of the third candle or the next open is not stated",
+    "Stop is 'above the evening star' (high of the three candles or of the middle one) not stated",
+    "Rest of the position after the 2R first target",
+    "Spoken for forex in general; applied to gold only by the title"
+   ],
+   "similar_existing": [
+    "XS-18",
+    "XS-05"
+   ],
+   "similar_note": "Differs from the 9 SMA / EMA pullback books by the star pattern trigger."
+  }
+ ]
+}

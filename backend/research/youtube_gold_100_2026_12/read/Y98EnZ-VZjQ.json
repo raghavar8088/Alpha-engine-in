@@ -1,0 +1,10 @@
+{
+ "video": "Y98EnZ-VZjQ",
+ "channel": "IBLV Trading",
+ "title": "My 15-Second Scalping Strategy (Full Breakdown)",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full. Needs a 15-second chart plus level-two / Bookmap resting-order data to choose areas; the desk has 1-minute candles only. Entry is discretionary (add on a lower-timeframe structure break once a directional bias exists), stop and exit are not fixed rules; example is Nasdaq futures.",
+ "gave": "A discretionary 15-second add-on entry after a liquidity grab, using level-two data; no fixed rules",
+ "strategies": []
+}

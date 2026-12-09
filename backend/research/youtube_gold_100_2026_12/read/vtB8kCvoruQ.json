@@ -1,0 +1,123 @@
+{
+ "video": "vtB8kCvoruQ",
+ "channel": "Daily Investments",
+ "title": "ENGULFING SCALPING STRATEGY 5 MINUTES",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full (11 min). Generic (crypto-style chart, found for gold). 5-minute EMA 200 side, an engulfing candle after at least three candles of the other colour, enter at the close, stop of twice the engulfing candle's height, target 2R (1.5R acceptable).",
+ "gave": "A 5-minute three-line-strike engulfing scalp in the EMA 200 trend, stop twice the candle's height, 2R",
+ "strategies": [
+  {
+   "long_entry": "price above the EMA 200; three or more red candles then a green candle engulfing the previous red body: buy at its close",
+   "short_entry": "price below the EMA 200; three or more green candles then a red engulfing candle: sell at its close",
+   "confirmation": "three-line-strike pattern (three or more opposite candles before the engulfing)",
+   "stop": "twice the height of the engulfing candle",
+   "target": "2R (1.5R is fine as well)",
+   "rr": "2:1 (or 1.5:1)",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "engulfing candles not preceded by three same-coloured candles; counter-trend arrows",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "a 100-trade test with 2R showed a 56 percent profit (a claim)",
+   "name": "5-minute EMA 200 trend, engulfing candle after three or more opposite candles, enter at the close, stop 2x the candle height, 2R",
+   "category": "scalping",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "200, close"
+    },
+    {
+     "name": "Engulfing candle indicator",
+     "settings": "body engulfs the previous candle's body; wicks ignored"
+    }
+   ],
+   "summary": "Trade only with the EMA 200: long above, short below. After three or more candles of one colour, a candle of the other colour that engulfs the previous body is entered at its close. The stop is twice the engulfing candle's height and the target is 2R (1.5R is acceptable).",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "EMA 200 side",
+     "tag": "E",
+     "text": "Long only above the EMA 200, short only below.",
+     "quote": "if the price is above the ema we are in an uptrend and if the price is below we are in a downtrend",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "setup",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "The engulfing candle's body engulfs the previous candle's body; wicks ignored.",
+     "quote": "which means that the green candles body after the red candle engulfs the complete body of the previous red candle",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "filter",
+     "label": "Three-line strike",
+     "tag": "E",
+     "text": "Need three same-coloured candles before the engulfing candle.",
+     "quote": "when we are in a trend to have three uh red candles after each other and then one green engulfing candle",
+     "t": "00:03:33"
+    },
+    {
+     "kind": "filter",
+     "label": "No entry",
+     "tag": "E",
+     "text": "Skip engulfing candles without three preceding candles.",
+     "quote": "so we will not take an entry here because we don't have three red ones",
+     "t": "00:04:16"
+    },
+    {
+     "kind": "entry",
+     "label": "Enter at close",
+     "tag": "E",
+     "text": "Enter when the engulfing candle closes.",
+     "quote": "you enter the trade when the candle closes then we know that it's engulfed",
+     "t": "00:02:44"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Mirror: three green candles, engulfing red candle, take a short.",
+     "quote": "we have here one two three green candles and one engulfing candle after the last green candle so we can take a short position for the next candle",
+     "t": "00:07:02"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop distance is the candle height times two.",
+     "quote": "let's take the stop loss of the height of the candle times two",
+     "t": "00:07:02"
+    },
+    {
+     "kind": "target",
+     "label": "2R",
+     "tag": "E",
+     "text": "Normally 2R, 1.5R acceptable.",
+     "quote": "i normally do uh two risk reward but 1.5 is fine as well you have a bigger chance",
+     "t": "00:04:16"
+    }
+   ],
+   "gaps": [
+    "Whether the engulfing indicator's own definition adds conditions beyond body engulfing",
+    "Whether the stop distance is measured from the entry or from the candle's extreme",
+    "'Three' versus 'more than three' preceding candles",
+    "Session and trades per day not stated",
+    "Gold stop in dollars not given (examples are crypto-scale)"
+   ],
+   "similar_existing": [
+    "MA-03",
+    "TL-04"
+   ],
+   "similar_note": "close to MA-03 (three-line strike, stop twice the candle); differs by using only the EMA 200 and 2R with no RSI or fanned MAs"
+  }
+ ]
+}

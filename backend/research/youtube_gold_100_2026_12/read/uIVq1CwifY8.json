@@ -1,0 +1,222 @@
+{
+ "video": "uIVq1CwifY8",
+ "channel": "FxScouts",
+ "title": "Easiest gold trading strategy for beginners",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Two modes with stated entry, stop and exit on 5-minute / 1-minute gold: a VWAP momentum break-and-retest and a VWAP mean-reversion fade at a round number on an inside day. Some entry words ('and then it continues', 'stalls') are loose and the mean-reversion stop distance is garbled in the captions; those go to gaps. Read in full.",
+ "gave": "A VWAP playbook for gold: a momentum break and retest of the New York opening range / previous day high above an anchored VWAP, and a mean-reversion fade of a round-number rejection back to the VWAP",
+ "strategies": [
+  {
+   "name": "Gold momentum: above the New York-anchored VWAP, a 1-minute break and retest of the 15-minute opening range or previous day high; stop below the retest wick or 0.75-1 ATR, target the nearest swing or round number",
+   "category": "intraday",
+   "timeframes": [
+    "5m",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "VWAP",
+     "settings": "anchored at the New York open (or the breakout candle)"
+    },
+    {
+     "name": "ATR",
+     "settings": "14 on the 5-minute chart"
+    }
+   ],
+   "summary": "On the 5-minute chart mark the first 15 minutes of New York and anchor a VWAP to the open. When price is above the anchored VWAP and above the opening range high (or the previous day's high), wait on the 1-minute chart for a break, a pullback to retest and a continuation. The stop sits below the retest wick or 3/4 to 1 ATR (the wider); the target is the nearest prior swing high or big round number; a loss of the previous day's high under the anchored VWAP closes the trade.",
+   "long_entry": "Price above the anchored VWAP and the opening range high (or the previous day's high); on the 1-minute chart a clear of that level, a pullback to retest it and a continuation",
+   "short_entry": "Flip the logic: below the anchored VWAP and the opening range low (or previous day's low)",
+   "confirmation": "not stated",
+   "stop": "Below the retest wick, or about 3/4 to 1 ATR (14) on the 5-minute chart, whichever is wider",
+   "target": "Nearest prior swing high or big round number",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "New York open (first 15 minutes marked)",
+   "market_conditions": "Clean drive or break and acceptance above the VWAP (trending day)",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Opening range",
+     "tag": "E",
+     "text": "Mark the New York opening range (first 15 minutes) and anchor a VWAP to the New York open or the breakout candle on the 5-minute chart.",
+     "quote": "first you'll mark the New York opening range the first 15 minutes. You'll then anchor a VWAP to either the New York open",
+     "t": "00:08:26"
+    },
+    {
+     "kind": "filter",
+     "label": "Bias",
+     "tag": "E",
+     "text": "Long bias needs price above the anchored VWAP and the opening range high, or above the previous day's high with the anchored VWAP underneath.",
+     "quote": "price is above both the AVWAP, so the anchored VWAP and the opening range high or above the previous days high",
+     "t": "00:09:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Break and retest",
+     "tag": "E",
+     "text": "On the 1-minute chart a break of the level, a pullback to retest it and a continuation.",
+     "quote": "The trigger on the 1 minute chart is a break and retest. Price clears the opening range high or the previous day's high, pulls back to retest, and then it continues.",
+     "t": "00:09:07"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the retest wick, or about 3/4 to 1 ATR on the 5-minute chart, whichever is wider.",
+     "quote": "the stop you'll tuck below the retest wick or use about 3/4 to 1 ATR on the 5minut chart whichever is wider",
+     "t": "00:09:07"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the nearest prior swing high or big round number.",
+     "quote": "your target will be at the nearest prior swing high or big round number.",
+     "t": "00:09:07"
+    },
+    {
+     "kind": "exit",
+     "label": "Momentum loss",
+     "tag": "E",
+     "text": "Close the trade if the previous day's high is lost and price falls under the anchored VWAP.",
+     "quote": "if price loses a previous day's high and drops underneath the anchored VWAP, then you might think that momentum is slowing down and that you should close your trade",
+     "t": "00:09:53"
+    },
+    {
+     "kind": "setup",
+     "label": "Short mirror",
+     "tag": "E",
+     "text": "Shorts are the mirror image.",
+     "quote": "And of course, if you want to go short, just flip the logic.",
+     "t": "00:09:07"
+    }
+   ],
+   "gaps": [
+    "'And then it continues' is not defined (which candle confirms the retest)",
+    "The size of the retest zone (how deep a pullback still counts) is not stated",
+    "Whether the trade is held until the stop, the target or the momentum-loss exit is a judgement",
+    "ATR multiple 'about 3/4 to 1' is a range, not one number",
+    "Trade count per session and the end of the window are not stated",
+    "The anchored VWAP is also acceptable from the breakout candle (two anchors offered)"
+   ],
+   "similar_existing": [
+    "BBM-01",
+    "FXP-01"
+   ],
+   "similar_note": "VWAP break-retest similar to BBM-01 but anchored to the New York open with an opening-range / previous-day-high trigger"
+  },
+  {
+   "name": "Gold VWAP mean reversion: on an inside day, a rejection candle (long wick, close back under a round number) at a stretch from the VWAP; enter on the next candle, stop above the swing high, target the VWAP",
+   "category": "intraday",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "VWAP",
+     "settings": "session VWAP (anchored London VWAP optional)"
+    },
+    {
+     "name": "ATR",
+     "settings": "14 on 5-minute"
+    }
+   ],
+   "summary": "On a day trading inside the previous day's range, wait for price to stretch away from the VWAP into a round number (3650 in the example), then for a rejection candle with a long wick that closes back under the number. Enter on the next candle toward the VWAP, stop a few ticks above the swing high, first target the VWAP (1 to 1.5), second the mid-range, nearest round number or the anchored VWAP.",
+   "long_entry": "Mirror: a rejection candle with a long wick down that closes back above a round number below, enter on the next candle toward the VWAP",
+   "short_entry": "Rejection candle with a long wick up and a close below the round number; enter on the next candle, aiming back to the VWAP",
+   "confirmation": "Round number plus long-wick rejection; an anchored London-open VWAP nearby is better",
+   "stop": "A few ticks above the swing high, or about 180R (caption) on the 5-minute chart beyond the extreme",
+   "target": "Target one is the VWAP; the aim is about 1 to 1.5; second target the mid-range, nearest round number or the anchored VWAP",
+   "rr": "about 1:1 to 1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Inside day (today's range within yesterday's), price crossing the VWAP repeatedly with long wicks",
+   "avoid": "Do not chase the push; no big macro shock days",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Inside day",
+     "tag": "E",
+     "text": "Trade only when price stays within the previous day's range.",
+     "quote": "an inside day is today's high minus the low and price stays within yesterday's range.",
+     "t": "00:10:35"
+    },
+    {
+     "kind": "setup",
+     "label": "Stretch to a round number",
+     "tag": "E",
+     "text": "Wait for a stretch away from the VWAP into a big round number.",
+     "quote": "step one, you'll watch the stretch away from the VWAP, and you'll watch price move upwards towards 3650, the round number.",
+     "t": "00:11:19"
+    },
+    {
+     "kind": "entry",
+     "label": "Rejection then next candle",
+     "tag": "E",
+     "text": "After a long-wick rejection candle closing below the number, enter short on the next candle.",
+     "quote": "So with a rejection candle, a long wick up and a close below the 3650 level, that is my heads up. I then enter on the next candle shorts, aiming back towards VWAP.",
+     "t": "00:12:04"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop a few ticks above the swing high.",
+     "quote": "My stop goes a few ticks above the swing high or about 180R on the 5 minutes beyond the extreme.",
+     "t": "00:12:04"
+    },
+    {
+     "kind": "target",
+     "label": "Target one",
+     "tag": "E",
+     "text": "First target is the VWAP.",
+     "quote": "Your target one is at the VWAP.",
+     "t": "00:12:04"
+    },
+    {
+     "kind": "target",
+     "label": "1 to 1.5",
+     "tag": "E",
+     "text": "Aim for about 1 to 1.5.",
+     "quote": "So, it's fine if it comes to 1 to 1.5, and that's where I aim.",
+     "t": "00:12:04"
+    },
+    {
+     "kind": "target",
+     "label": "Second target",
+     "tag": "E",
+     "text": "Second target mid-range, the nearest round number or the anchored VWAP.",
+     "quote": "is either mid-range or the nearest round number or the anchored VWAP sitting below.",
+     "t": "00:12:49"
+    }
+   ],
+   "gaps": [
+    "Stop distance beyond the extreme is garbled in the captions ('about 180R'; probably an ATR multiple) and not usable",
+    "How far from the VWAP counts as a stretch is not stated",
+    "Long-wick size is not defined",
+    "Second target is three alternatives with no order",
+    "The long side is implied (mirror) but not shown",
+    "Which half is booked at each target is not stated"
+   ],
+   "similar_existing": [
+    "BBM-01",
+    "BB-09"
+   ],
+   "similar_note": "Fade to VWAP at a round number on an inside day; no similar rule on the desk"
+  }
+ ]
+}

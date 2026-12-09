@@ -1,0 +1,40 @@
+{
+  "video": "lmGJ2OxBzP0", "channel": "Inter Equity Trading", "title": "Liquidity Inducement Trading On GOLD", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (8 min). One worked gold example: buy below a respected low after sellers were induced, stop below the low to the left, target the highs. Which low, which 'liquidity block', limit or market entry and which high are all hand judged; the entry order type is offered as either.",
+  "gave": "Gold liquidity inducement on the 30-minute / 1-hour chart: a respected low is swept after sellers are induced, buy there at a liquidity block, stop below the low, target the prior highs",
+  "strategies": [
+    {
+      "name": "Gold inducement buy: a respected low swept (30-minute / 1-hour), buy at the liquidity block below it, stop below the low to the left, target the next highs",
+      "category": "smc",
+      "timeframes": ["4h", "1h", "30m"],
+      "indicators": [],
+      "summary": "On the 4-hour chart he marks a low that price keeps respecting. After highs are taken and sellers are induced, he waits for price to trade below that low and buys the liquidity block there, aiming at the highs.",
+      "long_entry": "Buy below the marked low after it is taken (limit or market), at the liquidity block just below it.",
+      "short_entry": "not stated (mirror implied only).",
+      "confirmation": "Early buyers are trapped by the move down; price action above the low is ignored.",
+      "stop": "Always below the low to the left.",
+      "target": "The highs on the way back up (the next point of liquidity).",
+      "rr": "About 1:8 in the example (a claim).", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "A bullish bias after highs are taken.", "avoid": "Do not trade the price action above the low; it is usually a trap.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Almost 1:8 on a 30-minute / 1-hour entry, one example.",
+      "rules": [
+        {"kind": "setup", "label": "Wait below low", "tag": "E", "text": "Buy only below the marked low; anything above it is ignored.", "quote": "We want to buy below the low. Anything that happens above it irrelevant. We do not want to be involved.", "t": "00:04:15"},
+        {"kind": "entry", "label": "Liquidity block", "tag": "E", "text": "Enter at the liquidity block just below the swept low, by limit or market.", "quote": "Look, here's the liquidity once it gets taken. And would you look at that? We have a perfect liquidity block right below.", "t": "00:04:57"},
+        {"kind": "entry", "label": "Order type", "tag": "E", "text": "Limit or market entry, his choice.", "quote": "you can use a limit, you can use you can use a uh a market entry, whatever you're comfortable with.", "t": "00:04:57"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the low to the left.", "quote": "Our stop loss, just like we've taught you guys in previous videos, it always stays below this low to the left.", "t": "00:04:57"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Run the trade up to the next highs.", "quote": "You let this trade run all the way back up to the next point of liquidity, which is going to be these highs.", "t": "00:06:18"}
+      ],
+      "gaps": [
+        "Which low is respected is a visual judgement ('let the market communicate').",
+        "'Liquidity block' is not defined by candles.",
+        "Limit vs market entry is left open.",
+        "Stop buffer beyond the low is not given.",
+        "Which high is the target is hand picked.",
+        "The sell side is not shown; no session, size or trade limit."
+      ],
+      "similar_existing": ["SB-06", "PT-01"], "similar_note": "A sweep of a tested low then a buy (SB-06, PT-01); differs by the induced-sellers framing and the higher-timeframe (30-minute / 1-hour) entry."
+    }
+  ]
+}

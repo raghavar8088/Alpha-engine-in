@@ -1,0 +1,44 @@
+{
+  "video": "G8qw6Joxl0A", "channel": "Trade with Migs", "title": "Nahihirapan kaba mag scalping kay gold using Smart money concept?", "language": "tl",
+  "verdict": "ambiguous",
+  "why": "A walk-through of one day: 15-minute bias with premium/discount, then a 1-minute change of character and a retrace to an FVG or order block with a confirmation candle, stop at the previous low, target equal highs, minimum 1:2. The zone (FVG or OB), the confirmation candle and the stop placement are judgment calls never defined. Captions are Tagalog in Latin letters.",
+  "gave": "a 15-minute bias, 1-minute CHoCH and retrace entry with the previous low stop and equal-high target",
+  "strategies": [
+    {
+      "name": "SMC gold scalp: 15-minute bias with premium/discount, 1-minute change of character, retrace to FVG/OB with a confirmation candle, previous-low stop, equal-high target",
+      "category": "smc",
+      "timeframes": ["15m", "1m"],
+      "indicators": [{"name": "Premium / discount zones", "settings": "drawn over the 15-minute range"}],
+      "summary": "Set the bias on the 15-minute chart by structure and only buy in discount or sell in premium. On the 1-minute chart wait for a swing break (change of character) after liquidity is taken, then a retrace to an FVG or order block and a confirmation candle. Stop at the previous low, target equal highs or lows, at least 1:2.",
+      "long_entry": "Retracement-only buy in discount after a 1-minute break of structure and a confirmation candle at the order block.",
+      "short_entry": "Sell in premium after a 1-minute swing high break (change of character) and a confirmation candle at the FVG or order block.",
+      "confirmation": "a confirmation candle (not defined)",
+      "stop": "The previous low (long); the wick/high past the structure.",
+      "target": "Liquidity: equal highs (or equal lows).",
+      "rr": "minimum 1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "example around the New York / London overlap, 7 p.m.",
+      "market_conditions": "not stated",
+      "avoid": "Do not exit early; let the full target be reached.",
+      "reentry": "A second setup was taken later at an order block after a 1-minute BOS.",
+      "max_trades": "not stated",
+      "risk_rules": "minimum 1:2",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "15m bias", "tag": "E", "text": "Use the 15-minute chart for the higher-timeframe bias.", "quote": "gagamit tayo ng 15 minute time frame or yun yung time frame na ginamit natin para ma-identify natin yung higher time frame bias natin", "t": "00:00:49"},
+        {"kind": "filter", "label": "Premium", "tag": "E", "text": "In the premium part of the range only look for sells (discount: only buys).", "quote": "kapag yung price is nandito lang sa sa color na to, ang hahanapin ko lang is sell", "t": "00:01:30"},
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Drop to the 1-minute chart for structure and entry.", "quote": "bababa ka na ng 1 minute time frame sa lower time frame para maghanap ka ng possible market structure and possible entry", "t": "00:02:12"},
+        {"kind": "setup", "label": "CHoCH", "tag": "E", "text": "Wait for the 1-minute swing high to break, a change of character.", "quote": "possible meron na tayong change of character sa 1 minute time frame", "t": "00:02:12"},
+        {"kind": "entry", "label": "Confirmation", "tag": "E", "text": "Enter on a confirmation candle at the retrace.", "quote": "dahil may inaantay rin akong isa pang confirmation which is confirmation candle", "t": "00:02:54"},
+        {"kind": "target", "label": "Equal highs", "tag": "E", "text": "Target the liquidity at equal highs (equal lows).", "quote": "ang target profit natin is dapat liquidity siya", "t": "00:03:38"},
+        {"kind": "stop", "label": "Previous low", "tag": "E", "text": "Stop at the previous low near the order block.", "quote": "So ang SL natin is yung previous low", "t": "00:05:05"},
+        {"kind": "target", "label": "Min 1:2", "tag": "E", "text": "Minimum reward to risk of 1:2.", "quote": "kung mapapansin niyo ang ris natin minimum is 1:2", "t": "00:05:45"}
+      ],
+      "gaps": ["FVG or order block as the retrace zone is left open", "confirmation candle type not defined", "stop for the first trade is at a wick, buffer not stated", "which liquidity counts as equal highs is judgment", "premium/discount range definition not stated", "no session filter beyond one example time", "short side stop mirrored, not stated"],
+      "similar_existing": ["BG-03", "MH-03"],
+      "similar_note": "similar to the 15-minute point-of-interest to 1-minute entry scalps (BG-03, MH-03) but without defined triggers"
+    }
+  ]
+}

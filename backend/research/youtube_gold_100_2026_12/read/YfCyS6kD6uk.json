@@ -1,0 +1,90 @@
+{
+ "video": "YfCyS6kD6uk",
+ "channel": "BrandonTrades",
+ "title": "How To Trade The 30 Minute ORB",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "The speaker gives four ways to trade the New York 30-minute opening range (clean break, false break reclaim, break and retest, delayed expansion) with no default; entry confirmations ('enough volume', 'rejection candles') are judged, and the stop and target are stated only as 'back into the range' and 'bare minimum 1.5R to 2R'. Examples are S&P futures; generic, usable on gold. Read in full.",
+ "gave": "The 9:30-10:00 New York range high and low and four ways to trade it, stop on a reclaim of the range, target at least 1.5R-2R",
+ "strategies": [
+  {
+   "name": "New York 30-minute opening range: break and retest of the range edge with a rejection candle, stop on a reclaim of the edge, target 1.5R-2R (one of four offered versions)",
+   "category": "breakout",
+   "timeframes": [
+    "30m",
+    "5m",
+    "2m"
+   ],
+   "indicators": [
+    {
+     "name": "Opening range",
+     "settings": "9:30-10:00 New York high and low"
+    }
+   ],
+   "summary": "Mark the high and low of the first 30 minutes of New York (9:30-10:00). One of four versions: after a break, price retests the edge, it should act as support (resistance) and a long (short) is taken on rejection candles with the stop just inside the range. Targets are at least 1.5R to 2R.",
+   "long_entry": "After a break above the range high, a retest of it that holds as support; long on rejection with the stop just below the high",
+   "short_entry": "After a break below the range low, a retest from below that is rejected; short with the stop if price reclaims the area",
+   "confirmation": "Alignment with pre-market high/low, previous day high/low, VWAP, 8/21 EMA, higher-time-frame supply and demand",
+   "stop": "Below the opening range high (long); if price comes back into the range",
+   "target": "Bare minimum 1.5R to 2R, higher the better",
+   "rr": "1.5R-2R minimum",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "9:30-10:00 New York range, trade after 10:00",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Range",
+     "tag": "E",
+     "text": "Mark the absolute high and low of the 9:30-10:00 New York session range.",
+     "quote": "You want to start your 30-minute orb at the 9:30 a.m. EST, wait until 10:00 a.m. EST, and then mark the absolute high of the first 30 minutes",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest long",
+     "tag": "E",
+     "text": "After the break, a retest where the edge becomes support gives a long with the stop just below the range high.",
+     "quote": "At this retest, it should become support. And if it does become support, you would look for a long entry with a stop set right below this orb high.",
+     "t": "00:04:59"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest short",
+     "tag": "E",
+     "text": "Mirror: rejection candles at the retested low give a short.",
+     "quote": "If we start to get rejection candles right here, that is when we would look to get short",
+     "t": "00:04:59"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Aim for at least 1.5R to 2R.",
+     "quote": "As always, we are targeting bare minimum a 1.5 R to 2 R trade.",
+     "t": "00:02:11"
+    }
+   ],
+   "gaps": [
+    "Four versions offered (break, false break reclaim, retest, delayed expansion) with no default",
+    "'Enough volume and a strong break' and 'rejection candle' are not defined",
+    "Which timeframe confirms the retest (5 or 2 minutes) is left to the trader",
+    "Stop distance beyond 'back inside the range' is not defined",
+    "Confluence list is optional, with no minimum count",
+    "Session times are New York; gold-specific times are not stated"
+   ],
+   "similar_existing": [
+    "TP-04",
+    "JR-04"
+   ],
+   "similar_note": "Opening-range breakout and retest like JR-04, but a 30-minute range and four alternative triggers"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "video": "6aRKULfhHlA",
+  "channel": "Beyond the Markets Trading",
+  "title": "Gold Scalping Indicator Full Tutorial: 7-Rule Checklist, Stop Loss + 4 Take Profits (XAUUSD 5m)",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "A tour of the closed-source, pro-plan AI scanner 'Titan Pro': its 7-rule checklist (1-hour trend, zone rejection, market conditions, signal) is computed by the hidden indicator, so the entry cannot be rebuilt from the video. Stated outputs (stop 3 ATR, targets 1-4R with 25% off each, London/New York only) are not enough without the signal formula. Read in full.",
+  "gave": "Product tutorial for a paid scanner on gold 5m: ATR x3 stop, four targets at 1R to 4R banking 25% each, stop trailed to entry then target 1 and 2; signal logic not given",
+  "strategies": []
+}

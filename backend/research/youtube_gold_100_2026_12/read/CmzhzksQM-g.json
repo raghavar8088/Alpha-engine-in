@@ -1,0 +1,35 @@
+{
+  "video": "CmzhzksQM-g", "channel": "Syed Aun - Official", "title": "Pin Bar Trading Strategy 🚨 The Hidden Gold Mine", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all of it. The method (a pin bar that wicks through a support/resistance level and closes back, entered at 50 percent of the pin bar with a stop beyond it and 2 to 2.5 times the stop distance as target) is outlined, but the level, the pin-bar shape, the exact stop place and the 'event' filter are judgement calls and never defined.",
+  "gave": "Pin bar after a false break of a short-term swing level on 1-hour/15-minute gold: enter on the 50 percent retracement of the pin bar, stop beyond it, target 2 to 2.5 times the stop distance",
+  "strategies": [
+    {
+      "name": "Pin bar false-break of a swing level, limit at 50 percent of the pin bar, stop beyond the pin, 2 to 2.5R (1h/15m)",
+      "category": "price_action",
+      "timeframes": ["1h", "15m"],
+      "indicators": [],
+      "summary": "Wait for a bearish (or bullish) pin bar that pierces a swing resistance (or support), traps breakout traders and closes back inside. Enter on the 50 percent retracement of the pin bar's range, with the stop beyond the pin bar's extreme, and target at least 2 to 2.5 times the stop distance.",
+      "long_entry": "Mirror: bullish pin bar that pierces support and closes back above; limit at its 50 percent level (inferred mirror)",
+      "short_entry": "Bearish pin bar that pierces resistance and closes back below; limit at the 50 percent of the pin bar range",
+      "confirmation": "The pin bar must come from an event: the false break of a level (stop hunt), not a pin bar anywhere",
+      "stop": "Above the pin bar (beyond its extreme); exact buffer not stated",
+      "target": "At least 2 to 2.5 times the entry-to-stop distance",
+      "rr": "2 to 2.5, sometimes up to 1:4 as shown",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Pin bar in line with the higher-timeframe structure (daily structure was bearish in the example)",
+      "avoid": "Pin bars without a level event (only rejection) are weaker",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Calls it a blockbuster trade; shows 1:4 on charts",
+      "rules": [
+        {"kind": "setup", "label": "False break", "tag": "E", "text": "The best pin bar is one formed as the result of an event: a false break of a resistance (or support) that hunts the stops above it.", "quote": "ivent thaa is rejistens kaa phols brek", "t": "00:04:14"},
+        {"kind": "filter", "label": "Penetration", "tag": "E", "text": "The best pin bars are those where price pierces the level and then closes back across it.", "quote": "lekin jo best pinabaars hai vo vo hotee hai ki ek daphaa keematen is saport ko", "t": "00:05:37"},
+        {"kind": "entry", "label": "50 percent entry", "tag": "E", "text": "Enter at the 50 percent retracement of the pin bar range, with the stop beyond the pin bar.", "quote": "ab agar isakee 50% ritresament renj men entree oopar aapakaa stop los hai entree aur stop men jitanaa phaasalaa aapako mil rahaa hai", "t": "00:11:12"},
+        {"kind": "target", "label": "2 to 2.5R", "tag": "E", "text": "Take profit at least two to two and a half times the distance between entry and stop.", "quote": "kam se kam do yaa dhaaee gunaa phaasale ke oopar yahaan pe aapakaa tek prophit", "t": "00:11:12"},
+        {"kind": "timeframe", "label": "1h and 15m", "tag": "I", "text": "The level is taken from the hourly range and the same pin bars are visible on the 15-minute chart.", "quote": "minat chaart taaim phrem ko agar aap uthaa ke dekh len to 15 minat pe bhee aap har vo pin baar", "t": "00:12:35"}
+      ],
+      "gaps": ["How a swing support/resistance level is defined", "Pin bar shape (tail to body ratio) is never given", "Stop buffer beyond the pin bar", "Whether the limit order expires if not filled", "Required higher-timeframe bias rule", "Session and one-trade-per-level rules", "Long side not shown in detail"],
+      "similar_existing": ["SB-06", "TS-04"], "similar_note": "Same idea as a sweep of a tested level with a rejection trigger, but entry is a 50 percent limit on the pin bar"
+    }
+  ]
+}

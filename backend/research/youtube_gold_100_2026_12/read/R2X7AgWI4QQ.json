@@ -1,0 +1,54 @@
+{
+  "video": "R2X7AgWI4QQ", "channel": "pipwhiz", "title": "The 1H Pattern Nobody Talks About — 1H, 1M Strategy", "language": "en",
+  "verdict": "complete",
+  "why": "Shown on GBPUSD (generic, found by the gold search). Entry (1-minute break of the last low/high after a failed trend), stop (beyond the previous high/low incl. wick, 2-10 pips) and exit (1:2 with break-even at 1.5R) are all spoken; the 1-minute swing definitions are only shown by example.",
+  "gave": "Previous 1-hour candle direction as bias, then a 1-minute shift (failed higher high, lower high, break of the low) entry with a 2-10 pip stop and 1:2, break-even at 1.5R",
+  "strategies": [
+    {
+      "name": "1-hour previous-candle bias, 1-minute trend-failure break entry, stop past the swing incl. wick (2-10 pips), 1:2 with break-even at 1.5R (scalp)",
+      "category": "scalping",
+      "timeframes": ["1h", "1m"],
+      "indicators": [],
+      "summary": "The colour of the last closed hourly candle sets the only allowed direction, and the current hourly candle must also be moving that way. On the 1-minute chart he waits for the opposite short trend to fail (no new high, a lower high) and enters when the last low is broken. Stop goes beyond the previous high including the wick, target 1:2.",
+      "long_entry": "Previous hourly candle closed bullish and the current hourly candle is bullish; 1-minute downtrend fails to make a new low, makes a higher low, then buy when the previous high is broken.",
+      "short_entry": "Previous hourly candle closed bearish and the current hourly candle is bearish; 1-minute uptrend fails to make a new high, makes a lower high, then sell when the previous low is broken.",
+      "confirmation": "Current hourly candle must be in line with the bias, otherwise no trade.",
+      "stop": "Above the previous high including the wick for sells (mirror for buys), in whole or half pips, minimum 2 pips and maximum 10 pips.",
+      "target": "1:2 risk to reward",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "Stop moved to break even at 1.5R (1.5 times the risk)",
+      "sizing": "He backtests risking 1% (earlier 5%) of the account per trade",
+      "session": "Backtested trading from 6:00 a.m. to 4:00 p.m. (his chart time)",
+      "market_conditions": "Better when markets are trending; the overall hourly trend does not matter, only the previous hourly candle",
+      "avoid": "Skip the trade if the current hourly candle is against the bias even when the 1-minute pattern appears",
+      "reentry": "not stated",
+      "max_trades": "not stated (he expects at least one opportunity a day)",
+      "risk_rules": "No trade management apart from the break-even at 1.5R",
+      "claims": "Backtest: $100 to about $747,000 in 4 months, 599 trades, 285 won / 247 lost / 67 break-even, win rate 53.57%, average hold 20 minutes (simulated, he warns live would be harder)",
+      "rules": [
+        {"kind": "setup", "label": "Hour bias", "tag": "E", "text": "The direction of the last closed hourly candle (bullish or bearish) is the only direction allowed.", "quote": "an hourly candle to close bullish or bearish and then from there I am taking a trade", "t": "00:00:02"},
+        {"kind": "filter", "label": "Current hour", "tag": "E", "text": "The current hourly candle must be moving in the same direction as the bias, else skip.", "quote": "the current hourly candle that we are trading has to be in line with our directional bias", "t": "00:05:00"},
+        {"kind": "setup", "label": "1m failure", "tag": "I", "text": "On the 1-minute chart the opposite trend (higher highs and higher lows for a sell) must fail: no new high and a lower high forms.", "quote": "Price has been making higher highs and higher lows. It's then failed to make a higher high and is now shifting bearish.", "t": "00:06:30"},
+        {"kind": "entry", "label": "Break low", "tag": "E", "text": "Sell when the low before the lower high is broken (sell stop below it or market order).", "quote": "we are looking for a low to be broken in order to be triggered into a trade", "t": "00:07:12"},
+        {"kind": "entry", "label": "Break high", "tag": "I", "text": "Mirror for buys: after the failed down-trend and a higher low, buy when the previous high is broken.", "quote": "Buy if we break that high which we do triggered into that trade", "t": "00:12:57"},
+        {"kind": "stop", "label": "Past high", "tag": "E", "text": "Stop above the previous high including the wick for sells (mirror for buys).", "quote": "We'd always put our stop loss above the previous high, including the wick.", "t": "00:10:01"},
+        {"kind": "stop", "label": "2-10 pips", "tag": "E", "text": "Stop distance in whole or half pips, at least 2 and at most 10 pips.", "quote": "I'm always using whole or half numbers. And I also use a minimum of two pips and a maximum of 10.", "t": "00:15:02"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Take profit at 1:2 risk to reward.", "quote": "always go for a 1 to two risk-to-reward", "t": "00:07:55"},
+        {"kind": "management", "label": "Break-even", "tag": "E", "text": "Move the stop to break even once price reaches 1.5R.", "quote": "stop loss at break even at 1.5", "t": "00:07:55"},
+        {"kind": "session", "label": "6am-4pm", "tag": "E", "text": "Backtested only between 06:00 and 16:00 chart time.", "quote": "I've been trading from 6:00 a.m. all the way up until 400 p.m.", "t": "00:04:20"},
+        {"kind": "management", "label": "Hands off", "tag": "E", "text": "No other trade management besides the break-even.", "quote": "There is no trade management apart from stop loss to break even at 1.5", "t": "00:18:40"}
+      ],
+      "gaps": [
+        "What exactly counts as the 1-minute trend (how many higher highs/lows) is shown only by example",
+        "Which low is 'the low' to break (the low before the lower high) is not defined in numbers",
+        "Pip size and the 2-10 pip stop range are given for GBPUSD, not gold; a gold equivalent is not stated",
+        "Whether a stop order or a market order is used is left open",
+        "Hour candle boundaries/timezone of the chart not stated",
+        "Re-entry and daily trade limit not stated",
+        "Whether the 2 pip minimum overrides a swing-based stop that is smaller is not stated"
+      ],
+      "similar_existing": ["MH-01"], "similar_note": "Only loosely related to MH-01 (hourly candle continuation); no existing book uses a previous-hour bias with a 1-minute structure-shift break and a fixed 1:2 with break-even at 1.5R"
+    }
+  ]
+}

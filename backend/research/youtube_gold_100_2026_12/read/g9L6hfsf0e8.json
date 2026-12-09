@@ -1,0 +1,124 @@
+{
+ "video": "g9L6hfsf0e8",
+ "channel": "Behind The Candle",
+ "title": "The Sandwich Pattern: 3 Rules + 3 Real Gold Examples (XAUUSD)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Three same-colour candles, a second with wicks longer than its body, a third engulfing with small wicks; entry when price comes back to touch the middle candle; stop beyond the first candle; first target 1:1 with break-even. Remaining run is left open. Which price of the middle candle is the trigger and 'small wicks' are left to gaps.",
+ "gave": "A 5/15-minute 'sandwich' three-candle pattern traded on the touch of the middle candle, stop beyond the first candle, 1:1 then break-even",
+ "strategies": [
+  {
+   "name": "5/15-minute sandwich pattern: three same-colour candles, middle wicks longer than its body, engulfing third; enter on the touch of the middle candle, stop past the first candle, 1:1",
+   "category": "price_action",
+   "timeframes": [
+    "5m",
+    "15m"
+   ],
+   "indicators": [],
+   "summary": "Look for three candles of the same colour where the middle one has wicks longer than its body and the third engulfs with small wicks. When price comes back to touch the middle candle, enter; stop beyond the first candle; take 1:1, move to break-even.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "1:1 first target; the rest can run",
+   "trailing": "not stated",
+   "breakeven": "At 1:1 move the stop to break-even",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Three candles",
+     "tag": "E",
+     "text": "Three candles of the same colour in a row (red for a sell, green for a buy).",
+     "quote": "you need three candles of the same color in a row, three red candles in a row for a sell trade or three green candles in a row for a buy.",
+     "t": "00:00:52"
+    },
+    {
+     "kind": "setup",
+     "label": "Middle wicks",
+     "tag": "E",
+     "text": "The second candle's wicks must be longer than its body.",
+     "quote": "the second candle's wicks must be longer than its body.",
+     "t": "00:00:52"
+    },
+    {
+     "kind": "setup",
+     "label": "Engulfing third",
+     "tag": "E",
+     "text": "The third candle must close engulfing with small wicks, or the setup is invalid.",
+     "quote": "the third candle must close as an engulfing candle with small wicks.",
+     "t": "00:00:52"
+    },
+    {
+     "kind": "entry",
+     "label": "Touch middle",
+     "tag": "E",
+     "text": "After the pattern completes, enter when price comes back and touches the middle candle (possibly 1 to 3 candles later).",
+     "quote": "Your trade starts when price touches the middle candle.",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "stop",
+     "label": "First candle",
+     "tag": "E",
+     "text": "Stop at the top of the first candle for a sell, the low of the first candle for a buy.",
+     "quote": "Your stop loss goes at the top of the first candle a sell or at the low of the first candle for a buy.",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "target",
+     "label": "1:1",
+     "tag": "E",
+     "text": "First take profit is one to one.",
+     "quote": "Your first take profit is one to one.",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "At 1:1 move the stop to break-even and take some profit.",
+     "quote": "At that point, move your stop loss to break even and take some profit.",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5m and 15m",
+     "tag": "E",
+     "text": "Best on the 5-minute and 15-minute charts.",
+     "quote": "For the best results, use it on the five minute and 15 minute time frames.",
+     "t": "00:03:41"
+    },
+    {
+     "kind": "filter",
+     "label": "With trend",
+     "tag": "E",
+     "text": "Works best in the direction of the trend (preferred, not required).",
+     "quote": "It works best when you trade in the direction of the trend",
+     "t": "00:03:41"
+    }
+   ],
+   "gaps": [
+    "'Small wicks' on the engulfing candle is not measured",
+    "Which price on the middle candle (its wick, high/low or body) is the entry price is not fixed",
+    "How many candles to wait for the touch before the setup expires: 'one or two or three later' only",
+    "How much to close at 1:1 ('some profit') and what the runner does is not stated",
+    "The trend filter is optional and undefined",
+    "No session, max trades or risk size"
+   ],
+   "similar_existing": [
+    "XS-03",
+    "XP-01"
+   ],
+   "similar_note": "A three-candle trigger not in the list; nearest candle-pattern scalps XS-03 and XP-01."
+  }
+ ]
+}

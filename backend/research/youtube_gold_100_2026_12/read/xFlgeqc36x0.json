@@ -1,0 +1,40 @@
+{
+  "video": "xFlgeqc36x0", "channel": "Market With Mridul", "title": "15 Min Scalping Strategy | Gold Strategy | XAUUSD Trading Strategy | Scalping Strategy", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "15-minute box, 1-minute close outside it, entry at the low (high) of that candle with the stop at its other end are stated; but the target is 1.5 in one place and 1:5 to 1:10 as a claim in another, the box ('5 to 8 candles in a range') is judged by eye, and the entry order type is vague. Shown on Bitcoin, said to work on gold. Read in full.",
+  "gave": "15-minute range box, 1-minute breakout candle, entry at its low (high), stop at its high (low), 1.5 or better, at most two trades a day",
+  "strategies": [
+    {
+      "name": "15-minute range box, 1-minute close outside it, entry at that candle's low (high), stop at its other end, 1.5R",
+      "category": "scalping",
+      "timeframes": ["15m", "1m"],
+      "indicators": [],
+      "summary": "Draw a box around a 15-minute range of 5 to 8 candles, then on the 1-minute chart wait for a candle that closes outside the box. Enter at the low of a downside break (stop at its high); mirror upward.",
+      "long_entry": "mirror of the short: a 1-minute candle closing above the box, entry at its high, stop at its low (stated only by 'oopar bhee aapako pholo karanaa hai')",
+      "short_entry": "a 1-minute candle closing below the box; entry at its low, stop at its high",
+      "confirmation": "the 1-minute candle must close outside the box",
+      "stop": "the high (short) of the breaking 1-minute candle",
+      "target": "1.5 R planned; 1:5 or more claimed",
+      "rr": "1.5 (claimed up to 1:5 / 1:10)",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "a 15-minute range of 5 to 8 candles",
+      "avoid": "no trade while price is inside the box",
+      "reentry": "not stated",
+      "max_trades": "stop after two profitable trades in a day",
+      "risk_rules": "not stated",
+      "claims": "1:5 and up to 1:10 reward",
+      "rules": [
+        {"kind": "setup", "label": "Box", "tag": "E", "text": "A 15-minute range of 5 to 8 candles", "quote": "15 minat pe 4 5 6 7 aath kaindal agar ek renj men chal rahee hain bas vaheen pe aapakee stretajee ban jaa rahee hai", "t": "00:00:45"},
+        {"kind": "filter", "label": "Wait", "tag": "E", "text": "Do nothing while price is inside the box", "quote": "is boks ke andar jab tak baajaar rahegaa hamen kuchh naheen karanaa hai.", "t": "00:02:51"},
+        {"kind": "timeframe", "label": "1m chart", "tag": "E", "text": "When a candle leaves the box, switch to the 1-minute chart", "quote": "jaise hee aapake boks ke baahar nikalatee hai koee bhee kaindal, aapako turant yahaan pe 1 minat kaa taaim phrem lagaa lenaa hai.", "t": "00:04:16"},
+        {"kind": "entry", "label": "Close outside", "tag": "E", "text": "The 1-minute breaking candle must close outside the box", "quote": "boks ke neeche klojing honee chaahie yaa phir oopar klojing honee chaahie.", "t": "00:06:26"},
+        {"kind": "setup", "label": "Mark", "tag": "E", "text": "Mark the high and low of the breaking 1-minute candle", "quote": "1 minat kee kaindal jo brekadaaun karegee neeche kee taraph usakaa lo maark kar lenaa hai aur haaee maark kar lenaa hai.", "t": "00:05:45"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "The high is the stop and the low the entry on a downside break", "quote": "ye haaee hamaaraa ho jaaegaa stop los aur lo ho jaaegaa entree point.", "t": "00:06:26"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Plan a risk to reward of 1.5", "quote": "risk rivaard reshiyo agar leke chalenge 1.5 kaa to mujhe lagataa hai ki agar teen tred men aapake do tred sahee ho gae", "t": "00:00:45"},
+        {"kind": "risk", "label": "Two trades", "tag": "E", "text": "After two profitable trades in a day, take no third", "quote": "din kee do tred agar aap kar le rahe hain aur donon prophitebal hain to teesaree tred naa karo.", "t": "00:07:08"}
+      ],
+      "gaps": ["what makes five to eight candles a range", "market or pending entry at the low", "target 1.5 versus 1:5", "long side only implied", "session not stated", "stop after losses (four trades mentioned)"],
+      "similar_existing": ["SPK-01", "XS-19"], "similar_note": "SPK-01 uses 5-minute blocks; this uses a 15-minute range with a 1-minute breaking candle"
+    }
+  ]
+}

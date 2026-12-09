@@ -1,0 +1,127 @@
+{
+ "video": "kfOOr5oQkBk",
+ "channel": "Trading Journal",
+ "title": "Highly Profitable Day Trading Strategy: Heikin Ashi + Parabolic Sar + EMA",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Entry (pullback of 3+ opposite Heikin Ashi candles, then a no-wick second candle with SAR on the stop side), stop (beyond the SAR) and target (2R) are all spoken. Generic video shown on USDJPY, usable on any market.",
+ "gave": "A 5-minute Heikin Ashi pullback with EMA 200 side, Parabolic SAR stop and a 2R target",
+ "strategies": [
+  {
+   "name": "5-minute Heikin Ashi pullback in the EMA 200 trend, SAR stop, 2R",
+   "category": "scalping",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "200"
+    },
+    {
+     "name": "Parabolic SAR",
+     "settings": "default, not stated"
+    },
+    {
+     "name": "Heikin Ashi",
+     "settings": "candles"
+    }
+   ],
+   "summary": "On a 5-minute Heikin Ashi chart trade only in the direction of the 200 EMA. After at least three counter-trend candles, enter on the close of the second reversal candle if it has no shadow on the stop side and the SAR is on the stop side. Stop just beyond the SAR, target twice the risk.",
+   "long_entry": "After 3+ red HA candles above the EMA 200, close of the second green HA candle with no lower shadow and SAR below price",
+   "short_entry": "Mirror below EMA 200 with green candles, no upper wick, SAR above price",
+   "confirmation": "not stated",
+   "stop": "just beyond the Parabolic SAR (1-2 pips)",
+   "target": "2R",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "5-minute",
+     "tag": "E",
+     "text": "Heikin Ashi candles on the 5-minute chart.",
+     "quote": "for this strategy we will go with 5 minutes candlesticks",
+     "t": "00:00:06"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA 200",
+     "tag": "E",
+     "text": "Longs only above the 200 EMA, shorts only below.",
+     "quote": "we will only look to buy if the price is above the 200 period moving average and we will only look to sell if the price is below the ema",
+     "t": "00:01:33"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "At least three red candles in a row against the trend (long).",
+     "quote": "we will search for a bunch of red candles in a row at least three red candles in a row",
+     "t": "00:03:00"
+    },
+    {
+     "kind": "entry",
+     "label": "Pivot candle",
+     "tag": "E",
+     "text": "Enter at the next green candle only if it has no lower shadow and the SAR is below price.",
+     "quote": "we will enter the trade at the next green candle but only if the candle doesn't have a lower shadow and only if the parabolic sar is below the price",
+     "t": "00:03:00"
+    },
+    {
+     "kind": "entry",
+     "label": "Second green",
+     "tag": "I",
+     "text": "Entry is at the close of the second green candle.",
+     "quote": "i will open a trade here at the close of the second green candle",
+     "t": "00:03:00"
+    },
+    {
+     "kind": "stop",
+     "label": "SAR stop",
+     "tag": "E",
+     "text": "Stop just below the SAR, one or two pips for forex.",
+     "quote": "our stop loss point will be just below the parabolic sar for forex trading one or two pips below the sar is sufficient for this strategy",
+     "t": "00:03:41"
+    },
+    {
+     "kind": "target",
+     "label": "2R",
+     "tag": "E",
+     "text": "Take profit at twice the stop distance.",
+     "quote": "the take profit point will be two times higher than the stop-loss so if you risk one r you should aim for making at least two r's",
+     "t": "00:03:41"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Short mirrors: below the 200 EMA, green candles then a pivot, SAR above price, no upper wick on the second candle.",
+     "quote": "there are four green candles in a row parabolics are is above the price and there is no upper wick in the second candle so we will go short here at the close point of the second green candle",
+     "t": "00:06:39"
+    }
+   ],
+   "gaps": [
+    "SAR step and maximum values not stated (default assumed)",
+    "Short says 'a couple of green candles' while long says at least three",
+    "Pip buffer of 1-2 pips needs a gold equivalent",
+    "'Second green candle' counting when more than two follow not defined",
+    "Session and daily trade limit not stated",
+    "Heikin Ashi candles are used for the signal; fills at real prices not discussed"
+   ],
+   "similar_existing": [
+    "DT-02"
+   ],
+   "similar_note": "DT-02 uses MACD + SAR + EMA 200; this one uses Heikin Ashi pullback candles with the SAR stop"
+  }
+ ]
+}

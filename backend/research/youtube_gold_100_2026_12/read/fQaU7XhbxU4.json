@@ -1,0 +1,70 @@
+{
+ "video": "fQaU7XhbxU4",
+ "channel": "Angel One",
+ "title": "Morning Star Candlestick Pattern || Reversal Trading Pattern | Angel One",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Read in full. Entry on the break of the first red candle high, stop below the doji low, target the next resistance, but the pattern needs a 'very big' red candle and 'big' green candle with no size rule and the target level is a judgement.",
+ "gave": "Morning star long: break of the red candle high, stop under the doji low, target the previous resistance",
+ "strategies": [
+  {
+   "name": "Morning star long on the break of the first red candle high, stop below the doji low, target the next resistance",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "After a big red candle, a gap-down doji or spinning top, then a big green candle near support, buy when price breaks the red candle high. Stop below the doji low and target the next resistance.",
+   "long_entry": "Entry when a candle breaks the high of the first (red) candle of the pattern.",
+   "short_entry": "not stated",
+   "confirmation": "Better when near support.",
+   "stop": "Below the low of the doji candle.",
+   "target": "The next resistance level, where the fall started.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "After a down move, near support.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Enter on the break of the high of the red candle.",
+     "quote": "jo dojee kaindal rahegee usake lo ke neeche stop los rahegaa entree jo rahegee jo ki red kaindal hai usakaa haaee jab brek hogaa",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the doji low.",
+     "quote": "jo dojee kaindal rahegee usake lo ke neeche stop los rahegaa entree jo rahegee jo ki red kaindal hai usakaa haaee jab brek hogaa",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the next resistance level.",
+     "quote": "aap jo hai jahaan se phol staart huaa thaa nekst rejistens leval jo hai vahaan tak kaa taaraget yahaan pe esteblish kar sakate hain",
+     "t": "00:02:52"
+    }
+   ],
+   "gaps": [
+    "No size rule for the big red or big green candle",
+    "Timeframe not stated",
+    "Which resistance is the next one",
+    "Pattern near support is a judgement"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match on the desk"
+  }
+ ]
+}

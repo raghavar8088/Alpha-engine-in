@@ -1,0 +1,159 @@
+{
+ "video": "MxygA1AFspI",
+ "channel": "Brad Goh (The Trading Geek)",
+ "title": "Order Blocks Explained: Trade Like the Banks (No BS Guide)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read all. Defines a valid order block (gap, break of structure, unmitigated), a market-shift trigger, a retest entry with limit order, stop beyond the order block and a target at the next level/order block. Generic (any market); found by the gold search. Zone selection and target level still need coding choices.",
+ "gave": "A market-shift plus order-block retest on 1h/15m with a limit entry, stop beyond the block and a target at the prior swing / next order block",
+ "strategies": [
+  {
+   "name": "Order-block retest after a market shift (1h/4h structure, 15m/5m entry), stop beyond the block, target the prior swing or next order block",
+   "category": "smc",
+   "timeframes": [
+    "4h",
+    "1h",
+    "15m",
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "After the trend breaks its last higher low (or lower high) a market shift is marked. The order block is the candle before the gap-leaving move that caused the shift; it must be unmitigated. Price is allowed to return to it, then a limit order is placed with the stop beyond the block.",
+   "long_entry": "Downtrend, price breaks the last lower high (market shift); buy when price comes back down to mitigate the order block that created the shift (buy limit at the block).",
+   "short_entry": "Uptrend, price breaks the last higher low (market shift); sell when price comes back up to mitigate the order block that created the shift (sell limit at the block).",
+   "confirmation": "Optional: on the 15-minute chart look for another market shift inside the block to refine the entry; the 5-minute block gives a tighter stop.",
+   "stop": "Beyond the order block (above it for shorts); in the buy example below the last higher low.",
+   "target": "The prior low / the next order block or demand/supply zone; the deeper extreme order block is not advised as a target.",
+   "rr": "Example about 1:1 on a late entry, 1:5 on a best entry (claims of one example)",
+   "trailing": "not stated",
+   "breakeven": "Stop moved to breakeven in one example, no rule given",
+   "sizing": "not stated",
+   "session": "Closed before the weekend in the live example",
+   "market_conditions": "not stated",
+   "avoid": "Invalid blocks: no gap, no break of structure, or already mitigated. Do not trade the extreme order block, which usually is not retested.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Impulse",
+     "tag": "E",
+     "text": "Find a sharp move that leaves a gap (inefficiency).",
+     "quote": "the first step is to find a drastic and sharp price move and and this is what we call an inefficiency",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "setup",
+     "label": "Block",
+     "tag": "E",
+     "text": "Mark the high and low of the candle before the move as the order block zone.",
+     "quote": "identify the candle before the move before the inefficiency happen and you basically just want to Mark the high and the low of the candle",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "filter",
+     "label": "Gap",
+     "tag": "E",
+     "text": "A valid block needs a gap between the candle before and the candle after the large move.",
+     "quote": "in order for that to be inefficiency there must be a gap for the candle before this large move and after the large move",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "filter",
+     "label": "Structure",
+     "tag": "E",
+     "text": "The move must create a break of structure.",
+     "quote": "in order for an order block to be valid it has to create breakoff structure",
+     "t": "00:04:09"
+    },
+    {
+     "kind": "filter",
+     "label": "Unmitigated",
+     "tag": "E",
+     "text": "The block must not have been touched since it formed.",
+     "quote": "this is an unmitigated order block and that makes it a valid order block",
+     "t": "00:05:37"
+    },
+    {
+     "kind": "setup",
+     "label": "Market shift",
+     "tag": "E",
+     "text": "A market shift is price piercing the last higher low (uptrend) or last lower high (downtrend).",
+     "quote": "we want to wait for price to actually Pierce through the last higher low to give us a signal that tell us that the trend is about to change",
+     "t": "00:09:08"
+    },
+    {
+     "kind": "entry",
+     "label": "Short retest",
+     "tag": "E",
+     "text": "After the shift, sell when price comes back up to mitigate the block.",
+     "quote": "after price has come back up to mitigate this auto block that is when we can look for our sell position right here",
+     "t": "00:07:45"
+    },
+    {
+     "kind": "entry",
+     "label": "Long retest",
+     "tag": "E",
+     "text": "Mirror: buy when price comes back down to the block that created the shift.",
+     "quote": "and then that is when we can enter for our buy position right here and take it",
+     "t": "00:08:28"
+    },
+    {
+     "kind": "entry",
+     "label": "Limit order",
+     "tag": "E",
+     "text": "Place a limit order at the block so the entry fills automatically.",
+     "quote": "I'll place like a sell limit order right here and I'll place my stop loss above this order block right here",
+     "t": "00:11:56"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Refine",
+     "tag": "E",
+     "text": "At the block, drop to the 15-minute chart to look for another market shift.",
+     "quote": "when price reaches this order block what we want to do is to drop down to the small time frame like the 15-minute time frame to look for our entry",
+     "t": "00:09:08"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop above the order block for shorts (mirror for longs).",
+     "quote": "place our stop loss above the order block and place our take profit maybe all the way down to this low right here",
+     "t": "00:07:45"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at the next order block / prior low.",
+     "quote": "my take profit most likely all the way down here at this next order block",
+     "t": "00:11:56"
+    },
+    {
+     "kind": "management",
+     "label": "Breakeven",
+     "tag": "E",
+     "text": "In one example the stop was moved to breakeven.",
+     "quote": "I was smart enough to move my stop loss into break right here",
+     "t": "00:19:53"
+    }
+   ],
+   "gaps": [
+    "Which timeframe defines the trend (4h or 1h) is only suggested, not fixed",
+    "How big a move counts as drastic is not defined",
+    "What counts as the last higher low/lower high on the trend timeframe (swing size) is not defined",
+    "Target is a chart level (next block / low), no distance rule; no fixed R",
+    "Entry is at the block touch, but whether the 15m shift must be waited for is left open",
+    "Breakeven rule not stated",
+    "Gold-specific session or spread rules not stated"
+   ],
+   "similar_existing": [
+    "BG-01",
+    "SB-06"
+   ],
+   "similar_note": "Same family as the existing sweep/point-of-interest books but trigger is a market shift plus unmitigated order-block retest, with no liquidity sweep required."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "video": "--jF8fTYN5o",
+ "channel": "FxScouts",
+ "title": "Bollinger Band & Relative Strength Index Strategy that works wonders (MUST WATCH)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Refined version: price outside a Bollinger Band (30, 2) with RSI beyond 30/70 and divergence, entry after a close back across the middle line and RSI 50, stop beyond the recent swing and target the opposite band. The spoken '50 SMA' conflicts with the 30-period middle line he says he means. Generic video, shown on hourly USDJPY.",
+ "gave": "A Bollinger (30,2) plus RSI (14) mean reversion with divergence, middle-line and RSI 50 confirmation, swing stop and opposite-band target",
+ "strategies": [
+  {
+   "name": "Bollinger (30, 2) + RSI (14) extreme with divergence, entry on the middle-line and RSI 50 close, opposite band target (hourly)",
+   "category": "intraday",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "30, 2"
+    },
+    {
+     "name": "RSI",
+     "settings": "14, levels 30/70"
+    }
+   ],
+   "summary": "Wait for price to close outside a Bollinger band with the RSI beyond 30 or 70 and an RSI divergence. Enter only after price closes back through the middle line and the RSI crosses 50. Stop beyond the recent swing, target the opposite band.",
+   "long_entry": "Close below lower band with RSI below 30 and bullish divergence, then close above the middle line and RSI above 50",
+   "short_entry": "Close above upper band with RSI above 70 and bearish divergence, then close below the middle line and RSI below 50",
+   "confirmation": "not stated",
+   "stop": "beyond the recent swing low/high",
+   "target": "opposite Bollinger band",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Bands",
+     "tag": "E",
+     "text": "Bollinger length 30, deviation 2.",
+     "quote": "I go to the length section and I change the value to 30.",
+     "t": "00:00:41"
+    },
+    {
+     "kind": "setup",
+     "label": "RSI",
+     "tag": "E",
+     "text": "RSI 14 with 70 and 30 levels.",
+     "quote": "the upper band is set to 70 and the lower to 30. The length is usually set to 14",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "setup",
+     "label": "Long extreme",
+     "tag": "E",
+     "text": "Long setup: price below the lower band and RSI below 30.",
+     "quote": "you'll only enter trade if the price moves below the lower Bollinger Band and the RSI goes below 30.",
+     "t": "00:02:56"
+    },
+    {
+     "kind": "setup",
+     "label": "Short extreme",
+     "tag": "E",
+     "text": "Short setup: price above the upper band and RSI above 70.",
+     "quote": "enter trade if the price goes above the upper Bollinger Band and the RSI goes above 70.",
+     "t": "00:03:41"
+    },
+    {
+     "kind": "filter",
+     "label": "Divergence",
+     "tag": "E",
+     "text": "Add RSI divergence as confirmation.",
+     "quote": "you want to have the confirmation of divergence on the RSI.",
+     "t": "00:03:41"
+    },
+    {
+     "kind": "entry",
+     "label": "Mid-line close",
+     "tag": "E",
+     "text": "Enter once price closes above the middle SMA and RSI closes above 50.",
+     "quote": "I don't enter the trade until price closes above the 50 SMA and closes above the 50 line on the RSI.",
+     "t": "00:04:26"
+    },
+    {
+     "kind": "stop",
+     "label": "Recent swing",
+     "tag": "E",
+     "text": "Long stop below the recent low.",
+     "quote": "you'll set your stop below the recent lower, and your take profit at the top band of the Bollinger Bands",
+     "t": "00:04:26"
+    },
+    {
+     "kind": "target",
+     "label": "Opposite band",
+     "tag": "E",
+     "text": "Long target at the top Bollinger band.",
+     "quote": "your take profit at the top band of the Bollinger Bands",
+     "t": "00:04:26"
+    },
+    {
+     "kind": "exit",
+     "label": "Short exit",
+     "tag": "E",
+     "text": "Short: stop at the recent high, target the bottom band.",
+     "quote": "you enter the short trade using the recent high as your stop loss, and the bottom band as your profit target.",
+     "t": "00:05:08"
+    }
+   ],
+   "gaps": [
+    "He says '50 SMA' but the Bollinger middle line is the 30 SMA he set; the 30 is assumed from 'conveniently the Bollinger Band has the 30 SMA'",
+    "Divergence detection method (pivot spacing) not defined",
+    "Whether the refined version replaces or adds to the basic entry; refined taken as the default",
+    "Stop buffer and swing lookback not given",
+    "Only hourly shown, no session or trade limits",
+    "Target is a moving band, so a fixed price is needed when coding"
+   ],
+   "similar_existing": [
+    "TL-02"
+   ],
+   "similar_note": "TL-02 is Bollinger (30,2) with RSI (13) to the middle band; this exits at the opposite band after a middle-line and RSI 50 confirmation and divergence"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "video": "9ZkKToXediU", "channel": "FX Trading Hub", "title": "Crazy Daily Candle Close Strategy to Quit Your Day Job!  🥰🔥", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (generic forex video, found for gold). Entry is a pullback into an unmarked lower-timeframe supply or demand zone with 'smart money confirmation or any reversal pattern'; the stop is 'a few pips' outside that zone; the target is the current day's high or low, which is not known in advance. Zone, confirmation and lower timeframe are never defined.",
+  "gave": "A daily-candle continuation: previous and current daily candles the same colour, trade a pullback to the zone around the previous close and the current day's wick, from London 9:00 to 15:00",
+  "strategies": [
+    {
+      "name": "Daily candle close continuation: lower-timeframe supply/demand pullback at the previous daily close and today's wick, London 9:00-15:00, stop outside the zone, target today's extreme",
+      "category": "price_action",
+      "timeframes": ["1d", "15m"],
+      "indicators": [{"name": "Previous daily close", "settings": "horizontal line"}],
+      "summary": "When yesterday's and today's daily candles have the same colour, the zone around yesterday's close and today's wick is marked. A pullback into a supply or demand zone made on a lower timeframe there, with a reversal confirmation, is traded with the stop a few pips outside the zone and the target at the day's high or low.",
+      "long_entry": "Previous and current daily candles bullish; during the window price pulls back into a demand zone made on a lower timeframe, in the area around the previous close and today's low (wick); entry on a confirmation.",
+      "short_entry": "Mirror with bearish candles, a supply zone and today's high.",
+      "confirmation": "Smart money entry confirmation or any reversal candle pattern (not defined).",
+      "stop": "A few pips outside the refined supply or demand zone.",
+      "target": "Buy: the high of the current day candle. Sell: the low of the current day candle.",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "Optionally at 1:1.",
+      "sizing": "not stated",
+      "session": "9:00 a.m. to 3:00 p.m. London time (4:00-10:00 a.m. New York).",
+      "market_conditions": "Trend continuation only; no trade if the previous and current candles differ in colour or if price is ranging on the daily chart.",
+      "avoid": "If price pulls beyond the previous day's extreme or today's wick, do not trade (a retest and continuation the other way is likely).",
+      "reentry": "If price does not pull back that day, wait for the next day.",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Calls it a strategy to amass a lot of profit; no numbers.",
+      "rules": [
+        {"kind": "setup", "label": "Zone", "tag": "E", "text": "Trade from the zone around the previous daily close and the current day's wick (he says 'week' for wick).", "quote": "taking trades from The Zone around intersection of the previous Day candle close and the current days candle week", "t": "00:02:11"},
+        {"kind": "filter", "label": "Same colour", "tag": "E", "text": "Previous and current daily candles must be the same colour.", "quote": "you need to ensure that the previous Day candle is the same with the current days candle in terms of candle color", "t": "00:14:28"},
+        {"kind": "session", "label": "Hours", "tag": "E", "text": "Trade from 9:00 to 15:00 London time.", "quote": "trade timing is from around 9:00 a.m. to 300 p.m. London time which is equivalent of 4:00 a.m. to 10:00 a.m. New York time", "t": "00:04:22"},
+        {"kind": "entry", "label": "Confirmation", "tag": "E", "text": "Enter after a smart-money confirmation or any reversal pattern in the zone.", "quote": "for the entry method we can use the smart money entry confirmation method or any reversal shot pattern", "t": "00:05:05"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop a few pips outside the supply or demand zone.", "quote": "the stop loss is like few Pips outside the refin refy supply or demand Zone", "t": "00:05:05"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Buy to the day's high, sell to the day's low.", "quote": "for a buy scenario you target the high of the current Day candle and for a s scenario you target the low of the current days candle", "t": "00:05:05"},
+        {"kind": "management", "label": "Breakeven", "tag": "E", "text": "Optionally move to breakeven at 1:1.", "quote": "you might want to break even at 1 is to one risk reward ratio", "t": "00:05:05"}
+      ],
+      "gaps": ["Lower timeframe for the zone and entry is shown on 15 minutes then 5 or 1 minute, no default", "How the supply or demand zone is built is not defined", "The reversal confirmation is not defined", "'A few pips' is not a number (gold needs a value)", "The target is the current day's high or low, unknown while the day runs", "How wide the zone around the previous close and the wick is", "When the daily candle colour is judged (yesterday only, or also the day so far)"],
+      "similar_existing": ["TS-04"], "similar_note": "Related to previous-day zone ideas such as TS-04 but trades a continuation pullback with an undefined confirmation."
+    }
+  ]
+}

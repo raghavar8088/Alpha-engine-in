@@ -1,0 +1,168 @@
+{
+ "video": "34De1q0Dego",
+ "channel": "The Trade Meta",
+ "title": "BEST Bollinger Bands Scalping Strategy that you've never heard of (CRAZY ACCURATE)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Triple Bollinger (50, 2/3/4) with RSI 3 and Stochastic 5,3,3: touch of the 2-sd band, re-entry close with RSI and stochastic cross, stop at the 3-sd band, 1:1. Generic (shown on USDCAD 2-minute, says other pairs and timeframes work), counts for gold.",
+ "gave": "A range mean-reversion scalp on a triple Bollinger (50; 2, 3, 4) with RSI(3) and Stochastic, stop at the next band, 1:1",
+ "strategies": [
+  {
+   "name": "Triple Bollinger (50; 2/3/4) + RSI 3 + Stochastic 5,3,3 band re-entry fade, stop at next band, 1:1 (2-minute shown)",
+   "category": "scalping",
+   "timeframes": [
+    "2m"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands x3",
+     "settings": "length 50, deviation 2 (red), 3 (yellow), 4 (orange)"
+    },
+    {
+     "name": "RSI",
+     "settings": "3, levels 80/20"
+    },
+    {
+     "name": "Stochastic",
+     "settings": "K 5, K smoothing 3, D 3"
+    }
+   ],
+   "summary": "In ranging markets, wait for a candle to pierce the 2-sd band with RSI and stochastic extreme, then enter when the next candle closes back inside with RSI back across 20/80 and the stochastic lines crossed. Stop at the 3-sd band, target equal to the risk.",
+   "long_entry": "Candle touches or passes the lower red band with RSI and stochastic below 20; next candle closes back through the red band, RSI above 20 and stochastic crosses between 20 and 40; buy.",
+   "short_entry": "Mirror above the upper red band: RSI and stochastic above 80; next candle closes back inside, RSI below 80, stochastic crosses between 80 and 60; sell.",
+   "confirmation": "Stochastic lines cross; skip when they have not crossed",
+   "stop": "At the yellow (3 sd) band; if the yellow band is the one pierced, stop at the orange (4 sd) band",
+   "target": "One-to-one risk reward",
+   "rr": "1:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Backtest risked 2% per trade",
+   "session": "not stated",
+   "market_conditions": "Ranging markets or end of a trend",
+   "avoid": "Trending markets, unless divergence shows; skip if stochastic has not crossed",
+   "reentry": "Another entry signal may be taken while a position is open",
+   "max_trades": "not stated",
+   "risk_rules": "If the stop is too far, may place it just beyond the lowest price (long) or highest price (short)",
+   "claims": "80% win rate, 225% gain in 20 days on 1:1, profit factor 4 (his backtest)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Bollinger",
+     "tag": "E",
+     "text": "Three Bollinger bands, length 50, deviations 2, 3, 4.",
+     "quote": "change the ma length to 50 and the standard deviation to 2",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "setup",
+     "label": "BB 3 sd",
+     "tag": "E",
+     "text": "Second band: length 50, deviation 3.",
+     "quote": "set that length to 50 and the standard deviation to 3",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "setup",
+     "label": "BB 4 sd",
+     "tag": "E",
+     "text": "Third band: length 50, deviation 4.",
+     "quote": "under inputs set the length to 50 and standard deviation to 4",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "setup",
+     "label": "RSI",
+     "tag": "E",
+     "text": "RSI length 3.",
+     "quote": "going to set the length to 3",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "setup",
+     "label": "RSI levels",
+     "tag": "E",
+     "text": "RSI levels 80 and 20.",
+     "quote": "the upper band to 80 and the lower band to 20 and for our last indicator",
+     "t": "00:02:04"
+    },
+    {
+     "kind": "setup",
+     "label": "Stochastic",
+     "tag": "E",
+     "text": "Stochastic 5 with 3 and 3 smoothing.",
+     "quote": "set the percent cave length to 5 and the percent K and percent D smoothing to three",
+     "t": "00:02:04"
+    },
+    {
+     "kind": "setup",
+     "label": "Touch",
+     "tag": "E",
+     "text": "Long setup: a candle touches or passes the lower red band with RSI and stochastic below 20.",
+     "quote": "for long entries we wait for the candles to touch or penetrate past the lower red Bollinger band",
+     "t": "00:02:04"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Next candle closes back inside the red band, RSI above 20, stochastic crosses between 20 and 40; buy.",
+     "quote": "back through the red Bollinger band while the RSI goes above the 20 level and the stochastic crosses lines between the 20 and 40 level you put in a buy order",
+     "t": "00:02:44"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the yellow band, target 1:1.",
+     "quote": "put your stop loss at the yellow band and put your take profit for a one-to-one risk reward ratio",
+     "t": "00:02:44"
+    },
+    {
+     "kind": "entry",
+     "label": "Yellow variant",
+     "tag": "E",
+     "text": "If the yellow band is pierced and closed back through, same filters, stop at the orange band.",
+     "quote": "you can also put in a buy order and put your stop loss at the orange band",
+     "t": "00:02:44"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "Mirror: close back inside the red band, RSI below 80, stochastic crosses between 80 and 60; sell.",
+     "quote": "if the next candle retraces and closes back through the red Bollinger band while the RSI Falls below the 80 level",
+     "t": "00:03:29"
+    },
+    {
+     "kind": "filter",
+     "label": "Ranging",
+     "tag": "E",
+     "text": "Strategy is for ranging markets.",
+     "quote": "this strategy works best in a ranging market",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "filter",
+     "label": "Avoid trends",
+     "tag": "E",
+     "text": "Avoid trading during trends unless divergence appears.",
+     "quote": "you want to try and avoid to trade during Trends",
+     "t": "00:05:50"
+    }
+   ],
+   "gaps": [
+    "Price source for bands (close assumed)",
+    "Whether the entry is at the close of the re-entry candle (stated in one example) or next open",
+    "How to detect a ranging market in code",
+    "Whether the stochastic cross must occur on the same bar as the re-entry close",
+    "Divergence exception is undefined",
+    "Timeframe for gold (shown on 2-minute USDCAD)",
+    "Session and trade limits"
+   ],
+   "similar_existing": [
+    "TL-02"
+   ],
+   "similar_note": "Bollinger plus RSI fade like TL-02 but uses three bands, RSI 3 and stochastic, stop at the next band, 1:1"
+  }
+ ]
+}

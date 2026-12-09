@@ -1,0 +1,47 @@
+{
+  "video": "__RFWliCGpA", "channel": "Trader Chitra", "title": "BEST Fibonacci Trading Strategy (EASY Tutorial) || Intraday Strategy", "language": "en",
+  "verdict": "complete",
+  "why": "Taught on Nifty / Bank Nifty but stated for any instrument, so it counts for gold. States the trigger (candle closing beyond the daily Fibonacci pivot and the 34 EMA), the stop (the entry candle's low/high) and the target (R1 / S1, then R2 / S2). Read in full.",
+  "gave": "A 5-minute (or 3-minute) intraday long/short with daily Fibonacci pivots and a 34 EMA, stop at the entry candle, targets at R1/R2 or S1/S2",
+  "strategies": [
+    {
+      "name": "5-minute daily Fibonacci pivot side with the 34 EMA, entry candle's low/high as stop, target R1 (S1)",
+      "category": "intraday",
+      "timeframes": ["5m", "3m"],
+      "indicators": [{"name": "Fibonacci pivot points", "settings": "daily, levels P, R1-R3 / S1-S3"}, {"name": "EMA", "settings": "34, close"}],
+      "summary": "The daily Fibonacci pivot P decides the side: above it only longs, below it only shorts. A green candle above both P and the 34 EMA is a long; a close below both is a short. The stop is the low (high) of the entry candle and the target is R1 (S1), with R2 (S2) as an extension.",
+      "long_entry": "Price above the daily Fibonacci pivot P and a green candle above the 34 EMA and above P.",
+      "short_entry": "A close below P and a close below the 34 EMA.",
+      "confirmation": "The first long example also had a pin bar candle at the pivot",
+      "stop": "Low of the entry candle for longs; high of the entry candle for shorts",
+      "target": "R1 for longs (then R2, R3); S1 for shorts (then S2)",
+      "rr": "not stated (profits booked per the trader's own risk-reward)",
+      "trailing": "Hold the long for the next resistance while above P and the EMA (Bank Nifty example)", "breakeven": "not stated",
+      "sizing": "not stated", "session": "Intraday only", "market_conditions": "Trend side set by P", "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Nifty examples reached R1, R2 and R3 in a day",
+      "rules": [
+        {"kind": "timeframe", "label": "Chart", "tag": "E", "text": "Use the 5-minute chart (3-minute also allowed) for this intraday strategy.", "quote": "time frame you can select 5 minutes or you can uh choose the 3 minutes time frame okay", "t": "00:03:03"},
+        {"kind": "setup", "label": "Pivot type", "tag": "E", "text": "Fibonacci pivot points on the daily pivot time frame.", "quote": "so as we are doing intraday we have to select the option daily okay", "t": "00:03:45"},
+        {"kind": "setup", "label": "EMA 34", "tag": "E", "text": "A 34-period EMA is used with the pivots.", "quote": "the moving average we are using 34 34 EMA is a Fibonacci number so we are using 34 EMA also in our know strategy", "t": "00:05:06"},
+        {"kind": "filter", "label": "Side by P", "tag": "E", "text": "Above the pivot P the trend is bullish; below it bearish.", "quote": "if it is trading above the P level that is pivote point means the trend is bullish", "t": "00:05:54"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "Go long on a green candle above the 34 EMA and above P.", "quote": "if you're getting any uh no candle any green candle which is above 34 EMA and above P level you can consider entering into the long trade", "t": "00:07:18"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Go short when price closes below P and closes below the 34 EMA.", "quote": "the price is giving a close below the P level and also the price is giving a close below the 34 EMA so you can consider entering into the short trade here", "t": "00:08:00"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop at the low of the entry candle.", "quote": "the stop loss is always the low of the uh no uh candle which you are entering", "t": "00:06:36"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the high of the entry candle.", "quote": "you can keep the stoploss above the no high of this red candle you can consider entering into the short rate", "t": "00:08:43"},
+        {"kind": "target", "label": "Long target", "tag": "E", "text": "Book profit at R1 once touched.", "quote": "what will be the Target that is R1 so once the price touched R1 you can book your profits okay", "t": "00:08:00"},
+        {"kind": "target", "label": "Short target", "tag": "E", "text": "Target S1, with S2 as the extension.", "quote": "what is the target target is S1 and S2 okay so you can book your profits according to a risk reward ratio", "t": "00:08:43"}
+      ],
+      "gaps": [
+        "Gold is never shown; examples are Nifty and Bank Nifty",
+        "Chart: 5 minutes is the main one, 3 minutes is offered as an alternative",
+        "Whether 'candle above P and the EMA' means the close or the whole candle, and whether the first or any such candle triggers, is not stated; the long example also leans on a pin bar at the pivot",
+        "Target R1 versus R2 / R3 is left to the trader; no fixed risk-reward",
+        "Long entry condition uses 'green candle', short uses 'close below'; the mirror is assumed symmetric",
+        "No session window; held overnight not stated but described as intraday only",
+        "Stop buffer and what to do when the entry candle is very wide are not stated"
+      ],
+      "similar_existing": ["TC-13", "TST-02"], "similar_note": "Daily pivot trades like TC-13 / TST-02, but with the 34 EMA side and the entry candle as stop"
+    }
+  ]
+}

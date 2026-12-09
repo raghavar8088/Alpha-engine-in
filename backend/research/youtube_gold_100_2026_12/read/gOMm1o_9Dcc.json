@@ -1,0 +1,124 @@
+{
+ "video": "gOMm1o_9Dcc",
+ "channel": "BKTraders - Boris Schlossberg",
+ "title": "Bank Trading Secrets: Strategy with Bollinger Bands (15-Minute Chart)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Entry, stop and two-band setup are clear, but the target is offered as the midline or the opposite band with optional trailing and no default; shown on EURUSD, generic for any pair.",
+ "gave": "A 15-minute mean reversion: close beyond the 3 SD Bollinger band, then back inside the 2 SD band, entry on a new high/low beyond the recovery candle by 2+ pips, swing stop",
+ "strategies": [
+  {
+   "name": "15-minute double Bollinger (20, 2 and 3 SD) mean reversion: 3 SD close then 2 SD re-entry, break by 2+ pips, swing stop, midline or far band",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20 period, 2 SD and a second set with 3 SD, SMA basis"
+    }
+   ],
+   "summary": "Wait for a close beyond the 3 SD band, then a close back inside the 2 SD band. Enter when price makes a new high (long) or low (short) beyond that candle by more than 2 pips. Stop at the swing extreme, target the midline or the far band.",
+   "long_entry": "Close below the 3 SD lower band, then a close back above the 2 SD band, then buy when price makes a new high more than 2 pips above that candle's high",
+   "short_entry": "Close at or above the 3 SD upper band, then a close below the 2 SD band, then sell when the low drops more than 2 pips below that candle's low",
+   "confirmation": "not stated",
+   "stop": "Swing low (long) or swing high (short), the extreme candle",
+   "target": "Midline or the 2 SD band on the other side; optionally trail",
+   "rr": "not stated",
+   "trailing": "Trail the stop 'accordingly' once in profit",
+   "breakeven": "Sometimes take off half at the band and move the stop to break even",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Mean reversion; setups are rare",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Aims for 20+ pips (EURUSD scalps)",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "15 minute",
+     "tag": "E",
+     "text": "Use 15-minute charts for extreme extensions",
+     "quote": "we look for extreme extensions on 15minute charts",
+     "t": "00:03:33"
+    },
+    {
+     "kind": "setup",
+     "label": "Two bands",
+     "tag": "E",
+     "text": "Add a second Bollinger set at 20 period, 3 SD next to the default 2 SD",
+     "quote": "I simply changed this to 20 period 3 standard deviation",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "setup",
+     "label": "3 SD close",
+     "tag": "E",
+     "text": "First a close below the 3 SD band (long)",
+     "quote": "the first thing you want to see is you want to see it close below the third standard deviation Binger band",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Long break",
+     "tag": "E",
+     "text": "Then a new high more than 2 pips above, go long",
+     "quote": "we need to see a new high in excess of two Pips in the euro dollar and when we see that that's when we want to go long",
+     "t": "00:04:55"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Short mirror: close at or above 3 SD, close back below 2 SD, low more than 2 pips lower",
+     "quote": "we get a close at or above the third standard deviation Binger band then you wait for it to close below the",
+     "t": "00:07:02"
+    },
+    {
+     "kind": "entry",
+     "label": "Short break",
+     "tag": "E",
+     "text": "Price must drop more than two pips below",
+     "quote": "you make sure it goes drops below it by the Low by more than two Pips",
+     "t": "00:07:43"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing stop",
+     "tag": "E",
+     "text": "Stop at the swing low of the extreme candle",
+     "quote": "then you want a swing low stop just to basically from the the the extreme candle",
+     "t": "00:06:21"
+    },
+    {
+     "kind": "target",
+     "label": "Opposite band",
+     "tag": "E",
+     "text": "Target the midline or the 2 SD band on the other side",
+     "quote": "then you want to Target the BB band on the other side BB band midline or the second s standard deviation Binger band on the other side",
+     "t": "00:06:21"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short stop at the swing high",
+     "quote": "your stop is going to be at the swing High over here and then you can see that it goes to the Binger band on the other side",
+     "t": "00:07:43"
+    }
+   ],
+   "gaps": [
+    "Target is midline or far band with no default",
+    "Pip threshold 'two to five pips' left to discretion (gold would need a point scale)",
+    "How the trail works is not defined",
+    "Whether the 3 SD close must precede entry within N bars not stated",
+    "Shown on EURUSD, not gold"
+   ],
+   "similar_existing": [],
+   "similar_note": "not stated"
+  }
+ ]
+}

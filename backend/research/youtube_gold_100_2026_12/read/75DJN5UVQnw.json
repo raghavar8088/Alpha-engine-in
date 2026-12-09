@@ -1,0 +1,34 @@
+{
+ "video": "75DJN5UVQnw", "channel": "IBLV Trading", "title": "Master Institutional Supply & Demand In 7 Minutes (Full Trading Guide)", "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Zone marking is defined (the small basing candle before the imbalance candle, open to low / high, on 30m to 4h), but the entry needs 'confirmation using price action and volume analysis' / order-book reading, left to judgement ('some level of support or resistance or a trend line break or some other confirmation'), and the target is any next liquidity level. Generic (futures), counted for gold.",
+ "gave": "supply and demand zones on 30m-4h from the base candle before an imbalance move, entry refined on the 5m or 15m after a confirmation, stop above the entry key level, target the next liquidity",
+ "strategies": [
+  {
+   "name": "Supply and demand zone from the base candle before the imbalance (30m-4h), 5m or 15m confirmation, stop past the entry level, next liquidity target",
+   "category": "price_action",
+   "timeframes": ["30m", "4h", "5m", "15m"],
+   "indicators": [{"name": "volume", "settings": "read for buyers weakening / sellers stepping in, no numbers"}],
+   "summary": "Mark a zone on the candle just before a strong imbalance move: open to low for demand, open to high for supply. When price returns, wait for confirmation of aggressive buyers or sellers, drop to the 5 or 15 minute and enter on a support / resistance or trend line break; stop beyond that level, target the next liquidity.",
+   "long_entry": "price returns to a demand zone, buyers step in, 5m / 15m resistance or trend-line break up",
+   "short_entry": "price returns to a supply zone, sellers step in, 5m / 15m support break down",
+   "confirmation": "price action and volume analysis showing aggressive buyers (sellers) in the zone",
+   "stop": "above (below) the key level used to enter",
+   "target": "the next level of liquidity: prior high or low, support or resistance, or an area of imbalance as a first take profit",
+   "rr": "not stated", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+   "market_conditions": "not stated", "avoid": "entering blindly on the first tap of the zone",
+   "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {"kind":"timeframe","label":"Zone chart","tag":"E","text":"Zones are marked on the 30 minute to 4 hour charts.","quote":"I personally focus on marking zones on the 30 minute to the 4 hour time frame.","t":"00:02:12"},
+    {"kind":"setup","label":"Base candle","tag":"E","text":"The zone is the small basing candle of the opposite colour before the strong imbalance candle.","quote":"I'm actually going to be looking for the candle immediately before the imbalance move. This is usually going to be a small basing candle of the opposite color.","t":"00:02:53"},
+    {"kind":"setup","label":"Supply zone","tag":"E","text":"Supply zone: small green candle before a strong red candle, marked open to high; demand is open to low.","quote":"for a supply zone, a small green candle right before a strong red imbalance candle. I'm going to mark this from the open to the high.","t":"00:02:53"},
+    {"kind":"filter","label":"Confirmation","tag":"E","text":"Do not enter on the touch alone; wait for price action and volume confirmation.","quote":"I want to wait for confirmation using price action and volume analysis.","t":"00:03:35"},
+    {"kind":"entry","label":"Lower-chart entry","tag":"E","text":"Refine on the 5 minute with a support / resistance or trend line break.","quote":"I usually like to look for, you know, some level of support or resistance or um a trend line break or some sort of other confirmation for entry.","t":"00:04:16"},
+    {"kind":"stop","label":"Stop and target","tag":"E","text":"Stop beyond the entry key level; target the next liquidity.","quote":"I'll just set my stop above the key level that I used to enter at and target the next level of liquidity below.","t":"00:05:01"}
+   ],
+   "gaps": ["'strong and balanced' imbalance candle size undefined", "volume confirmation is judgement (he reads Bookmap order flow)", "5m confirmation is one of several alternatives", "stop distance past the level not given", "target level choice (prior high / low / imbalance) has no default", "no zone freshness or retest-count rule"],
+   "similar_existing": ["BG-05", "DOY-01"], "similar_note": "same family as DOY-01 (5m supply and demand) and BG-05; differs by the order-flow style confirmation"
+  }
+ ]
+}

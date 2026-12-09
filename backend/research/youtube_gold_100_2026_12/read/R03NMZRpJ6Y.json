@@ -1,0 +1,53 @@
+{
+  "video": "R03NMZRpJ6Y", "channel": "The Trading Lab", "title": "Gold Break of Structure Strategy: Real Data Test (Avg Winner +3.1R)", "language": "en",
+  "verdict": "complete",
+  "why": "The speaker states every step: 1-hour EMA 50 trend, 15-minute swing low with four candles each side, a closing break, a 38% pullback and a trigger candle, a stop above the pullback high, the impulse-leg low as target with a 2R minimum, a one-day time exit and a UTC window. Read in full.",
+  "gave": "A gold 15-minute break of structure plus 38% pullback, with the 1-hour EMA 50 side, target at the impulse-leg end (minimum 2R), tested on 18 trades Jul-Nov 2026",
+  "strategies": [
+    {
+      "name": "Gold 15-minute break of structure and 38% pullback in the 1-hour EMA 50 trend, stop past the pullback high, target the impulse-leg end (min 2R)",
+      "category": "price_action",
+      "timeframes": ["1h", "15m"],
+      "indicators": [{"name": "EMA", "settings": "50, on the 1-hour chart"}],
+      "summary": "Trade only with the 1-hour EMA 50 side. On the 15-minute chart a close beyond the last clear swing point is the break; wait for a pullback of at least 38% of the impulse leg, then enter at the close of the first candle that closes back in the trend direction past the previous candle. The target is the end of the impulse leg and the trade is skipped if that is under 2R.",
+      "long_entry": "Mirror of the sell: 1-hour price above a rising EMA 50; a 15-minute close above the last swing high; pullback of at least 38% of the up leg without going below its start; then a bullish candle closing above the previous candle's high; enter at that close.",
+      "short_entry": "1-hour price below a falling EMA 50; a 15-minute close below the last swing low (low with at least four higher candles on each side); pullback of at least 38% of the leg without going above its start; then a bearish candle closing below the previous candle's low; enter at that close.",
+      "confirmation": "Target must be at least 2 times the risk, otherwise skip",
+      "stop": "Just above the pullback high (short); mirror below the pullback low (long)",
+      "target": "The low of the impulse leg (short); the high (long)",
+      "rr": "Target distance must be at least 2R or the trade is skipped",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "1% risk was used in the example",
+      "session": "Trades only between 6:00 and 18:00 UTC",
+      "market_conditions": "Clear 1-hour trend, clean break; London and New York",
+      "avoid": "Against the 1-hour trend; wick-only breaks; right before big news; tight choppy ranges; very deep pullbacks; chasing a missed trigger",
+      "reentry": "not stated", "max_trades": "not stated",
+      "risk_rules": "Close the trade if neither stop nor target is hit within a day",
+      "claims": "18 trades Jul-Nov 2026, 6 target, 11 stop, 1 time exit; total about +9.6R; only one in three won; worst run six losses; without the trend filter about -34R",
+      "rules": [
+        {"kind": "filter", "label": "1h trend", "tag": "E", "text": "Only sell when the 1-hour price is below a falling EMA 50; buy when above a rising one; buys are the mirror.", "quote": "Open the one hour chart and add a 50 period exponential moving average. Only take cells when", "t": "00:01:34"},
+        {"kind": "setup", "label": "Mirror for buys", "tag": "E", "text": "The sell version is described; for buys everything is flipped.", "quote": "For buys, just flip everything. Rule number one, the trend filter.", "t": "00:01:34"},
+        {"kind": "setup", "label": "Swing point", "tag": "E", "text": "On the 15-minute chart mark the last clear swing low with at least four higher candles on each side.", "quote": "Find the last clear swing low, a low with at least four higher candles on each side.", "t": "00:02:15"},
+        {"kind": "setup", "label": "Break", "tag": "E", "text": "A 15-minute candle must close below the swing low; a wick does not count.", "quote": "Wait for a 15 minute candle to close below that swing low, not a wick, a close.", "t": "00:02:15"},
+        {"kind": "setup", "label": "Impulse leg", "tag": "E", "text": "The impulse leg runs from the highest point of the last six hours to the lowest point after the break.", "quote": "The move from the highest point of the last six hours down to the lowest point after the break is your impulse leg.", "t": "00:02:15"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Price must retrace at least 38% of the leg without going back above the leg's start.", "quote": "Price has to retrace at least 38% of that leg without going back above its starting point.", "t": "00:02:15"},
+        {"kind": "entry", "label": "Trigger", "tag": "E", "text": "After the pullback, enter at the close of a bearish candle that closes below the previous candle's low.", "quote": "Then wait for a bearish candle that closes below the previous candle's low. Enter at that close.", "t": "00:02:15"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop just above the pullback high.", "quote": "Put your stop just above the pullback high.", "t": "00:03:00"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target is the low of the impulse leg.", "quote": "Your target is the low of the impulse leg.", "t": "00:03:00"},
+        {"kind": "filter", "label": "2R minimum", "tag": "E", "text": "Skip the trade if the target is under two times the risk.", "quote": "Only take the trade if that target is at least two times your risk. If it isn't, skip it.", "t": "00:03:00"},
+        {"kind": "exit", "label": "Time exit", "tag": "E", "text": "Close the trade if neither stop nor target is hit within a day.", "quote": "If neither stop nor target is hit within a day, close the trade.", "t": "00:03:00"},
+        {"kind": "session", "label": "UTC window", "tag": "E", "text": "Only take trades between 06:00 and 18:00 UTC.", "quote": "only take trades between 6:00 in the morning and 6:00 in the evening UTC.", "t": "00:03:00"}
+      ],
+      "gaps": [
+        "How a rising/falling EMA 50 is judged (slope rule) is not stated",
+        "Whether the 38% is measured from the impulse extreme back to its start is implied, the exact anchor (close or wick) is not stated",
+        "Whether the 'highest point of the last six hours' means wick highs is not stated",
+        "Buy-side details are only 'flip everything'",
+        "The entry candle: whether it must come after the pullback reaches 38% (as the example shows) or any time after is implied only",
+        "Stop buffer 'just above' has no number",
+        "Overnight: a trade may be held up to one day, so it can span the UTC window end and the day boundary",
+        "Spread / slippage and what to do with several breaks at once are not stated"
+      ],
+      "similar_existing": ["VAS-02", "XP-01"], "similar_note": "VAS-02 is a 1-hour BOS with a stop below the last swing; this one adds the 38% pullback, impulse-leg target and 2R filter on 15 minutes"
+    }
+  ]
+}

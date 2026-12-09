@@ -1,0 +1,114 @@
+{
+ "video": "NZysv-xr3Ec",
+ "channel": "Trade Pro",
+ "title": "Simple 50 EMA + 200 EMA Trading Strategy tested 100 Times - Full Results",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (first touch of the 50 EMA after a 50/200 cross and a candle closing back beyond it, with fewer than three closes beyond the 200), stop (2 ATR) and target (1.5 times the risk) are all stated for the 1-minute chart. Generic forex test (EURUSD, GBPUSD) but applies to gold. Only the cross-down example is shown, the long side is the mirror.",
+ "gave": "A 1-minute 50/200 EMA cross, first pullback to the 50 EMA, a closing candle back through it, 2 ATR stop and 1.5R target; the creator's 100-trade test lost on 46 wins and 54 losses",
+ "strategies": [
+  {
+   "long_entry": "Mirror of the short (not shown)",
+   "short_entry": "After the 50 crosses below the 200, the first pullback into the 50, then a red candle closes back below the 50 without three or more closes above the 200; that candle is the entry candle",
+   "confirmation": "not stated",
+   "stop": "Two times the ATR",
+   "target": "1.5 times the risk",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "100 trades: 46 winners, 54 losses, gain on account only 15 percent (creator's test; he calls it not a good strategy)",
+   "name": "1-minute EMA 50/200 cross, first touch of the 50 EMA and a candle closing back beyond it, 2 ATR stop, 1.5R",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "50 and 200"
+    },
+    {
+     "name": "ATR",
+     "settings": "period not stated"
+    }
+   ],
+   "summary": "After the 50 EMA crosses the 200, wait for the first pullback to the 50 EMA, then enter on the candle that closes back through the 50 in the cross direction, with fewer than three closes beyond the 200. Stop 2 ATR, target 1.5 times the risk.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1-minute",
+     "tag": "E",
+     "text": "One minute chart.",
+     "quote": "testing the simple one minute time frame trading strategy from yesterday's video 100 times in a row",
+     "t": "00:00:09"
+    },
+    {
+     "kind": "setup",
+     "label": "Cross",
+     "tag": "E",
+     "text": "The 50 EMA crosses the 200 EMA.",
+     "quote": "and you're simply just looking for the cross of the 50 over the 200",
+     "t": "00:00:54"
+    },
+    {
+     "kind": "setup",
+     "label": "First touch",
+     "tag": "E",
+     "text": "Wait for the first touch of the 50 EMA after the cross.",
+     "quote": "and then the first touch on to the 50 after that cross so crosses down wait for pull back into the 50 period ema",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Closing candle",
+     "tag": "E",
+     "text": "Enter on a red candle that closes back below the 50 with fewer than three closes above the 200.",
+     "quote": "you need to wait until a red candle closes back down below the 50 and does that without having three or more closes above the 200",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "stop",
+     "label": "2 ATR",
+     "tag": "E",
+     "text": "Stop two times ATR.",
+     "quote": "the stop loss is going to be two times the atr for this test so 2.2 pips",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "target",
+     "label": "1.5R",
+     "tag": "E",
+     "text": "Target 1.5 times the risk.",
+     "quote": "and targeting 1.5 times the risk so this is the strategy this is the test that i'm going to be doing here",
+     "t": "00:02:19"
+    },
+    {
+     "kind": "entry",
+     "label": "Long mirror",
+     "tag": "I",
+     "text": "Longs are the mirror after a cross up.",
+     "quote": "so crosses down wait for pull back into the 50 period ema",
+     "t": "00:01:35"
+    }
+   ],
+   "gaps": [
+    "ATR period is not stated",
+    "Where the entry order is placed (close or next open) is not stated",
+    "Whether the three-closes rule counts only the pullback bars is not clear",
+    "The long side is not shown, only implied",
+    "He later suggests break-even and a 15-minute trend filter as untested ideas"
+   ],
+   "similar_existing": [
+    "TQ-02"
+   ],
+   "similar_note": "Same rules as TQ-02 (EMA 50/200 cross, first touch of the 50, 2 ATR stop, 1.5R)"
+  }
+ ]
+}

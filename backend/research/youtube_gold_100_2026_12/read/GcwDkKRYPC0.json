@@ -1,0 +1,45 @@
+{
+  "video": "GcwDkKRYPC0", "channel": "StrategyLab — Algo Trading & Backtesting", "title": "Gold RSI Divergence Backtest: 36 Trades with EMA50 | XAUUSD", "language": "en",
+  "verdict": "complete",
+  "why": "Read all of it (a short backtest recap). Entry (a confirmed 5-minute RSI divergence, then a 1-minute close beyond the EMA 50 within 45 minutes), stop (beyond the last 15 one-minute candles), target (4R), window and break-even / trailing are spoken. The divergence indicator ('RSI divergence V7') has no stated pivot or RSI length, so those go to the gaps.",
+  "gave": "a gold 5-minute RSI divergence opens a 45-minute window; a 1-minute close beyond EMA 50 enters between 13:00 and 17:00 UTC; stop beyond the last 15 1-minute candles, 4R, break even after $12, $4 step trailing",
+  "strategies": [
+    {
+      "name": "Gold 5-minute RSI divergence then a 1-minute close beyond the EMA 50 within 45 minutes, 13:00-17:00 UTC, stop beyond 15 candles, 4R",
+      "category": "scalping",
+      "timeframes": ["5m", "1m"],
+      "indicators": [{"name": "RSI divergence", "settings": "'RSI divergence V7' on 5-minute candles; RSI length and pivots not stated"}, {"name": "EMA", "settings": "50 on the 1-minute chart"}],
+      "summary": "A confirmed bearish divergence on the 5-minute chart (price higher high, RSI lower high) opens a 45-minute window; a 1-minute candle closing below the EMA 50 in that window gives a sell between 13:00 and 17:00 UTC. Buys are the reverse. Stop beyond the last 15 one-minute candles, target 4R, break even after a $12 move and a $4 step trailing stop.",
+      "long_entry": "Confirmed bullish divergence on 5 minutes, then a 1-minute candle closes above the EMA 50 within 45 minutes.",
+      "short_entry": "Confirmed bearish divergence on 5 minutes (higher high in price, lower high in RSI), then a 1-minute candle closes below the EMA 50 within 45 minutes.",
+      "confirmation": "A fresh EMA crossover is not required.",
+      "stop": "Beyond the last 15 one-minute candles.",
+      "target": "Four times the initial risk.",
+      "rr": "1:4", "trailing": "Step trailing in $4 price increments", "breakeven": "Activates after a $12 move in the gold price",
+      "sizing": "1 lot in the test", "session": "New entries from 13:00 UTC until just before 17:00", "market_conditions": "not stated", "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "36 trades 1 June to 4 September 2026: 20 wins, win rate 55.6%, profit factor 2.85, +$28,497 on $100,000 (a claim)",
+      "rules": [
+        {"kind": "setup", "label": "Divergence", "tag": "E", "text": "A confirmed bearish divergence on the 5-minute chart: price makes a higher high while RSI makes a lower high; wait for the signal to confirm.", "quote": "Price makes a higher high while RSI makes a lower high. That's bearish divergence.", "t": "00:02:11"},
+        {"kind": "timeframe", "label": "5m and 1m", "tag": "E", "text": "Divergence is read on 5-minute candles; the entry candle is on the 1-minute chart.", "quote": "The chart on the right uses 5-minute candles and RSI divergence V7.", "t": "00:02:11"},
+        {"kind": "entry", "label": "Close under EMA 50", "tag": "E", "text": "After the bearish setup, a 1-minute candle closing below the 50-period EMA allows a sell.", "quote": "On the 1-minute chart, a candle closing below the 50-period EMA allows a sale after the bearish setup.", "t": "00:02:11"},
+        {"kind": "entry", "label": "Buys reversed", "tag": "E", "text": "Buys use bullish divergence then a close above the EMA; a fresh crossover is not needed.", "quote": "Buys reverse the rules, bullish divergence, then a close above the EMA. The setup lasts 45 minutes.", "t": "00:02:11"},
+        {"kind": "session", "label": "13:00-17:00 UTC", "tag": "E", "text": "New entries only from 13:00 UTC until just before 17:00.", "quote": "are allowed from 1300 UTC until just before 1700.", "t": "00:02:51"},
+        {"kind": "stop", "label": "15 candles", "tag": "E", "text": "The initial stop goes beyond the last fifteen 1-minute candles.", "quote": "The initial stop goes beyond the last 15 1-minute candles.", "t": "00:02:51"},
+        {"kind": "target", "label": "4R", "tag": "E", "text": "Target four times the initial risk.", "quote": "The target is four times the initial risk.", "t": "00:02:51"},
+        {"kind": "management", "label": "Break even", "tag": "E", "text": "Move to break even after a $12 move in the gold price.", "quote": "Break even activates after a $12 moving gold price.", "t": "00:02:51"},
+        {"kind": "management", "label": "Step trail", "tag": "E", "text": "Step trailing in $4 price increments.", "quote": "Step trailing uses $4 price increments.", "t": "00:02:51"}
+      ],
+      "gaps": [
+        "the RSI length and the pivot/lookback that make a 'confirmed' divergence are not given ('RSI divergence V7' is the platform's own indicator)",
+        "whether the 45-minute window starts at divergence confirmation or at the second pivot",
+        "'beyond the last 15 candles' means the highest high / lowest low of those candles, buffer not stated",
+        "how many trades per window or per day",
+        "break-even level (entry or entry plus costs) and the trail anchor are not stated",
+        "the video's results show New York hours only; the 13:00-17:00 clock is UTC as printed"
+      ],
+      "similar_existing": ["PT-02", "TC-10"],
+      "similar_note": "PT-02 is gold RSI divergence with an engulfing and the 1-hour trend, 2R; TC-10 a 15-minute pullback with RSI divergence; this one is a 5-minute divergence confirmed by a 1-minute EMA 50 close in a 13:00-17:00 UTC window with a 4R target."
+    }
+  ]
+}

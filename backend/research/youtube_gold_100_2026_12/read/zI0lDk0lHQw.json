@@ -1,0 +1,134 @@
+{
+ "video": "zI0lDk0lHQw",
+ "channel": "Funded Trading Plus",
+ "title": "Silver Bullet Trading Strategy Explained (Step-By-Step Guide) | The Trader's Edge",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Generic ICT Silver Bullet (not gold-specific; found by gold search). Entry and stop are stated, but the liquidity level is offered as three alternatives (daily, weekly, previous session) with no default, and the target is '2:1 or opposing liquidity' with no default.",
+ "gave": "ICT Silver Bullet: liquidity sweep + displacement + market structure shift in three one-hour New York windows, limit back into the FVG, stop beyond the FVG's first candle, target 2:1 or opposing liquidity",
+ "strategies": [
+  {
+   "name": "Silver Bullet (5-minute): sweep of daily/weekly/session liquidity in a New York window, MSS, FVG entry, stop past FVG candle 1, 2R or opposing liquidity",
+   "category": "smc",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "three-candle imbalance"
+    },
+    {
+     "name": "Previous day / week / session high-low",
+     "settings": "liquidity levels"
+    }
+   ],
+   "summary": "In one of three one-hour New York windows, price sweeps the previous day, week or session high or low, a big momentum candle breaks structure, and the trade enters on the retrace into the fair value gap. Stop is beyond the first candle of the FVG; target is 2:1 or the opposing liquidity.",
+   "long_entry": "After a sweep of a low and a market structure shift up, enter when price retraces into the fair value gap (mirror of the short, implied by the mirror example).",
+   "short_entry": "After a sweep of a high (e.g. yesterday's high) and a market structure shift down, enter when price moves back into the fair value gap.",
+   "confirmation": "Displacement (big momentum candle) and market structure shift in the first hour of the window.",
+   "stop": "Above or below the first candle of the three-candle FVG pattern.",
+   "target": "2:1, or the opposing liquidity (e.g. yesterday's low); at least 15 pips in forex / 10 points in indices before the next liquidity.",
+   "rr": "2:1 or opposing liquidity",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "position size to the stop risk",
+   "session": "New York 03:00-04:00, 10:00-11:00, 14:00-15:00; setup must appear in the first hour of the window",
+   "market_conditions": "not stated",
+   "avoid": "if it does not happen in the first hour of the session, drop it",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "need at least 15 pips (forex) / 10 points (indices) to the next liquidity",
+   "claims": "none",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Liquidity",
+     "tag": "E",
+     "text": "Liquidity levels: previous day high/low, weekly high/low, or previous session high/low (three alternatives, no default).",
+     "quote": "First off, you've got the daily high and the daily low of the preceding day. Then you've got the weekly high and the",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "session",
+     "label": "Windows",
+     "tag": "E",
+     "text": "Trade only in the first hour of three windows, New York time: 3-4, 10-11 and 14-15.",
+     "quote": "The first hour is 3 to 4, 10 to 11, and 23 New York time.",
+     "t": "00:10:24"
+    },
+    {
+     "kind": "setup",
+     "label": "Sweep + displacement",
+     "tag": "E",
+     "text": "In the first hour wait for a liquidity sweep and displacement (the big momentum candle).",
+     "quote": "in the first hour, wait for these liquidity sweeps and the displacement. Displacement being the big momentum candle.",
+     "t": "00:09:57"
+    },
+    {
+     "kind": "setup",
+     "label": "Structure shift",
+     "tag": "E",
+     "text": "Need a market structure shift, a change in direction.",
+     "quote": "we need to see the market structure shift, change in direction.",
+     "t": "00:09:57"
+    },
+    {
+     "kind": "entry",
+     "label": "FVG retrace",
+     "tag": "E",
+     "text": "Enter when price moves back into the fair value gap after the market structure shift.",
+     "quote": "when markets move back into the fair value gap after the market structure shift such as here that would be your entry.",
+     "t": "00:08:06"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop above or below the first candle of the three-candle FVG.",
+     "quote": "the stop is always going to be placed above or below the first candle in the three candlestick pattern formation",
+     "t": "00:09:14"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 2:1 or the opposing liquidity (two options; example uses the opposing liquidity, yesterday's low).",
+     "quote": "take profit targets 2:1 or opposing liquidity for a bigger larger risk to reward.",
+     "t": "00:10:24"
+    },
+    {
+     "kind": "filter",
+     "label": "Min distance",
+     "tag": "E",
+     "text": "Need at least 15 pips in forex before the next liquidity level (10 points on indices).",
+     "quote": "we need to have at least 15 pips of profit before the next main level of liquidity.",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "filter",
+     "label": "One hour only",
+     "tag": "E",
+     "text": "If the setup does not appear in the first hour, drop it and wait for the next session.",
+     "quote": "If it doesn't happen in the first hour of the session, you drop the idea and wait for the next session",
+     "t": "00:08:33"
+    }
+   ],
+   "gaps": [
+    "Which liquidity level to use (daily, weekly or previous session) - no default",
+    "Target: 2:1 or opposing liquidity - no default",
+    "Chart timeframe for execution not stated (only 'could be a 5 minute chart')",
+    "How the MSS is defined (which swing must break) only shown by example",
+    "Whether to enter at first touch or the FVG edge/midpoint",
+    "Gold-specific pip/point minimum not stated",
+    "Sessions are in New York time and DST must be handled"
+   ],
+   "similar_existing": [
+    "MH-03",
+    "FZ-01"
+   ],
+   "similar_note": "Same family as the 1-minute FVG entry after a sweep, but windows are the three Silver Bullet hours and the stop is the FVG's first candle."
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/zI0lDk0lHQw.json, 4-5 Dec 2026); ambiguous only in its liquidity level (three options) and target (2R or opposing liquidity): coded here under the option rule where the stated rules allow it."
+}

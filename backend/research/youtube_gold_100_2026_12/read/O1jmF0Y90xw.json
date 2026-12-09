@@ -1,0 +1,10 @@
+{
+ "video": "O1jmF0Y90xw",
+ "channel": "Ario PineLab",
+ "title": "Best Free TradingView Strategy 2026 | Gold & Crypto Backtest + Settings Tutorial",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full. Signals come from the creator's own closed-source TradingView indicators (RMBS Smart Detector and Trend Strength Detector, thresholds 80) whose formulas are not given; only settings (stop 5, take profit 10, trailing 1, swing period 40, 15m) are stated.",
+ "gave": "A 15-minute gold TradingView strategy driven by two closed-source indicators with stop 5 / take profit 10 / trailing 1 settings",
+ "strategies": []
+}

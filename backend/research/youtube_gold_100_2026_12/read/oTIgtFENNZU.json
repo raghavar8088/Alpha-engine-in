@@ -1,0 +1,155 @@
+{
+ "video": "oTIgtFENNZU",
+ "channel": "Day Trading & Jesus",
+ "title": "I Simplified the  INVERSION Fair Value Gap (The iFVG)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "A numbered inversion fair value gap model: liquidity purge, a single FVG in the price leg, a close through it, stop at the gap's far edge, exit on a close back through the gap, target the first swing high, break-even at a further swing. Generic (shown on NASDAQ), usable on gold 1-5 minute charts; read in full.",
+ "gave": "iFVG model: purge liquidity, single FVG in the leg, enter on the close through it, stop at the far edge of the gap, target the first swing high",
+ "strategies": [
+  {
+   "long_entry": "A bullish candle closes above the single fair value gap of the price leg after a liquidity purge (swing low taken); enter at that close with a clear swing high above.",
+   "short_entry": "Mirror: a close below the single FVG after a swing high is run, with a clear swing low below.",
+   "confirmation": "Close of the candle through the gap (wicks do not count).",
+   "stop": "At the low of the fair value gap that was violated (longs); exit early if a candle closes below the violated gap.",
+   "target": "The first swing high; optionally a higher swing high with a runner.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "Move the stop to break even the moment the higher internal/external swing high is hit.",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Not in consolidation; avoid equal highs/lows in the way; 15-minute chart gives the narrative.",
+   "avoid": "Consolidation; 30-60 minutes before news; entries on 15-minute or higher charts; going against equal lows/highs.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Speaker calls it a very high win rate model (no figures).",
+   "name": "1-5 minute inversion FVG: after a liquidity purge, a close above (below) the single FVG of the leg, stop at the gap's far edge, first swing as target, break even at the next swing",
+   "category": "smc",
+   "timeframes": [
+    "1m",
+    "3m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "three-candle gap; high, low and midpoint (consequent encroachment)"
+    }
+   ],
+   "summary": "Wait for price to purge a low, find the single bearish FVG in the down leg, and enter long when a bullish candle closes above it, turning it into an inversion gap. The stop sits at the far edge of the gap, the first target is the first swing high, and the stop moves to break even once a higher swing is hit.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Purge",
+     "tag": "E",
+     "text": "First wait for a liquidity purge (a swing low taken for longs).",
+     "quote": "number one we want to wait for liquidity to be purged this is our Purge on liquidity",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "setup",
+     "label": "Single FVG",
+     "tag": "E",
+     "text": "Identify a single fair value gap in the price leg; if several, use the highest.",
+     "quote": "identify a single fair value Gap in the price leg",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "entry",
+     "label": "Close through",
+     "tag": "E",
+     "text": "Enter long on a bullish candle closing above the fair value gap.",
+     "quote": "we want to find a bullish candle that violates this Fair V Gap with a close above the fair V Gap",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry point",
+     "tag": "E",
+     "text": "The close that turns the gap into an inversion gap is the entry.",
+     "quote": "as soon as this closes above it turns this fair value Gap into an ivg and that is the entry point for our model",
+     "t": "00:04:16"
+    },
+    {
+     "kind": "stop",
+     "label": "Gap low",
+     "tag": "E",
+     "text": "Stop at the low of the violated fair value gap.",
+     "quote": "we would want to move our stop to the low of that fair value Gap that we just violated",
+     "t": "00:04:16"
+    },
+    {
+     "kind": "exit",
+     "label": "Close back",
+     "tag": "E",
+     "text": "Close only on a candle close, not a wick, below the violated gap.",
+     "quote": "we do not want to close our position unless the candle closes not Wicks through but closes below the violated",
+     "t": "00:04:16"
+    },
+    {
+     "kind": "target",
+     "label": "First swing",
+     "tag": "E",
+     "text": "Target the first swing high.",
+     "quote": "we then would be targeting our first swing High",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "management",
+     "label": "Break even",
+     "tag": "E",
+     "text": "Move the stop to break even when the higher swing high is hit.",
+     "quote": "we move on to step five we want to move our stop to break even when the internal or the external high is hit",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Max 5m",
+     "tag": "E",
+     "text": "The highest chart used for the entry is 5 minutes; not 15 minutes or higher.",
+     "quote": "do not use the 15minute time frame or higher to take an entry for this model",
+     "t": "00:11:57"
+    },
+    {
+     "kind": "filter",
+     "label": "No consolidation",
+     "tag": "E",
+     "text": "Skip the model in consolidation.",
+     "quote": "number one is to make sure that you do not use this model when you're in consolidation",
+     "t": "00:09:48"
+    },
+    {
+     "kind": "filter",
+     "label": "News",
+     "tag": "E",
+     "text": "Do not trade 30-60 minutes before news.",
+     "quote": "do not take a trade before news typically 30 minutes to an hour before news",
+     "t": "00:11:16"
+    },
+    {
+     "kind": "filter",
+     "label": "Equal lows",
+     "tag": "E",
+     "text": "Skip trades against nearby equal lows or equal highs.",
+     "quote": "avoid going against equal lows and equal highs because these equal lows and equal highs will turn turn into great draws on liquidity",
+     "t": "00:12:41"
+    }
+   ],
+   "gaps": [
+    "What counts as a purge (sweep by wick or close) is not defined",
+    "How far back the 'price leg' starts is a judgement",
+    "Entry at the close or next open not stated",
+    "News filter needs a calendar the desk lacks (can be skipped or approximated)",
+    "Number of contracts and the runner rule are discretionary (two positions in examples)",
+    "'Clear swing high above' not quantified",
+    "Consolidation and equal-level checks are judgement"
+   ],
+   "similar_existing": [
+    "DT-08",
+    "FZ-02"
+   ],
+   "similar_note": "Same idea as DT-08 (swing sweep then inverse FVG, 2R) and FZ-02 (London first FVG inversion); differs by the single-FVG-in-leg rule, stop at the gap edge and first-swing target with break even."
+  }
+ ]
+}

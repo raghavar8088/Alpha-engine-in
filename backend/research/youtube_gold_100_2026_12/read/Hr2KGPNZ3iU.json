@@ -1,0 +1,51 @@
+{
+  "video": "Hr2KGPNZ3iU", "channel": "RBI FOREX", "title": "Gold Asian Session Strategy (XAUUSD) | Simple 1:3 RR Setup", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. Fresh 5-minute order block / fair value gap marked before the Asian session, entry on the strong reaction candle, stop beyond that candle, fixed 1:3; with a stated fallback (range sweep and reclaim) when no fresh POI exists. The exact candle-size test for a 'strong' reaction is left to the eye.",
+  "gave": "A 5-minute Asian-session (19:00-23:00 New York time) fresh order block / FVG reaction scalp with a range-sweep fallback, stop past the reaction candle, fixed 1:3",
+  "strategies": [
+    {
+      "name": "Gold 5-minute Asian session: fresh order block / FVG formed before 20:00 tapped, strong reaction candle in; stop past that candle, 1:3 (fallback: 15:30-20:00 range sweep and reclaim)",
+      "category": "smc",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "Session times", "settings": "Asian 19:00-23:00 on a New York (UTC-4) clock"}],
+      "summary": "Before the Asian session opens, mark the high and low of the 15:30-20:00 range and any fresh (untapped) order blocks / fair value gaps on the 5-minute chart. When Asian price taps a fresh zone and gives a strong reaction candle, enter at once with the stop beyond that candle and a fixed 1:3 target. With no fresh zone, trade the sweep and close back inside of the range high or low instead.",
+      "long_entry": "Price drops into a fresh bullish POI (order block / FVG) after the Asian session has started and a strong green candle forms: buy at once. Fallback: a red candle closes below the range low, then a green candle closes back inside the range: buy.",
+      "short_entry": "Mirror: price taps a fresh bearish POI and a strong red candle forms: sell at once (the speaker shows a short with the stop above the high). Fallback: close above the range high then a close back inside: sell.",
+      "confirmation": "A strong reaction candle from the zone; with several zones, the one that gives the reaction. Fallback needs a close beyond the level AND a close back inside - a wick-only sweep is not enough.",
+      "stop": "Below the low of the reaction candle for longs (above the high for shorts); fallback: below the low of the sweep.",
+      "target": "Fixed 1:3, always, whatever the structure.",
+      "rr": "1:3",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Asian session, 19:00-23:00 New York time (UTC-4); the marked range runs 15:30 to 20:00",
+      "market_conditions": "Described as mechanical, for traders with no bias; bias and structure are ignored",
+      "avoid": "POIs already tapped before the Asian session; POIs with no clear reaction candle - do not force an entry, wait for the next day; a sweep without a candle closing beyond the level",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Exit fully at 1:3 even if price keeps going; back test and forward test first",
+      "claims": "none beyond 'back tested multiple times'; no numbers",
+      "rules": [
+        {"kind": "session", "label": "Asian window", "tag": "E", "text": "Asian session is 19:00 to 23:00 on the New York (UTC-4) clock.", "quote": "For Asian it's going to be 19 to 23. For London it's going to be 1 to 4.", "t": "00:04:24"},
+        {"kind": "setup", "label": "Pre-range", "tag": "E", "text": "Mark the range between 15:30 and 20:00 New York time and its high and low.", "quote": "So first of all what we'll do is you will mark the timing between 8:00 p.m. and 3:30 p.m.", "t": "00:05:06"},
+        {"kind": "setup", "label": "POI", "tag": "E", "text": "Before the Asian open mark the points of interest: order blocks and fair value gaps.", "quote": "POI means what? POI means order blocks and fair value caps.", "t": "00:06:32"},
+        {"kind": "timeframe", "label": "5 minutes", "tag": "E", "text": "Everything (structure, POI, entry) is done on the 5-minute chart only.", "quote": "You don't have to see any other time frame. You can just consider the 5 minutes time frame", "t": "00:07:15"},
+        {"kind": "filter", "label": "Fresh only", "tag": "E", "text": "Only untapped POIs count; any POI tapped before the Asian session starts is ignored.", "quote": "So they should be unmititigated. If they have already been tapped before the Asian session starts, then we are not going to consider them.", "t": "00:07:15"},
+        {"kind": "entry", "label": "Reaction candle", "tag": "E", "text": "After the session starts and price taps a fresh POI, enter at once on a strong green candle (long).", "quote": "So we want to see a strong green candle from here. Once we see that, we will immediately take the entry from here.", "t": "00:07:58"},
+        {"kind": "stop", "label": "Candle low", "tag": "E", "text": "Stop below the low of the reaction candle (above its high for shorts).", "quote": "Stop loss will go below the low of this candle", "t": "00:07:58"},
+        {"kind": "target", "label": "Fixed 1:3", "tag": "E", "text": "Target is a fixed 1:3 whatever the market structure.", "quote": "So target is always going to be fixed irrespective of the market structure.", "t": "00:09:19"},
+        {"kind": "entry", "label": "Several POIs", "tag": "E", "text": "With more than one fresh POI, wait for the taps one by one and enter where the reaction candle appears; a POI with no reaction is dropped.", "quote": "So let's say in this case there are two POIs and market does not react from the first POI.", "t": "00:08:38"},
+        {"kind": "setup", "label": "No fresh POI", "tag": "E", "text": "If no fresh POI exists, use the highs and lows of the 15:30-20:00 range instead.", "quote": "In that case, we'll be looking at the highs and the lows that we have marked between 3:30 and 8:00 p.m.", "t": "00:09:19"},
+        {"kind": "entry", "label": "Sweep reclaim", "tag": "E", "text": "Fallback entry: a candle closes beyond the range low, then a candle reclaims back inside the range: enter, stop below the low, 1:3.", "quote": "this green candle reclaims back within this range, this is where we take our entry stop-loss below the low and we go for 1 is to three.", "t": "00:12:08"},
+        {"kind": "filter", "label": "Close beyond", "tag": "E", "text": "A wick-only sweep does not count; a candle must close beyond the level first.", "quote": "it's very important to understand that we do not just want to see a sweep.", "t": "00:13:32"},
+        {"kind": "entry", "label": "Short side", "tag": "E", "text": "On a bearish POI tap with a strong red candle, enter short with the stop above the high and the same 1:3.", "quote": "is where we enter stop loss above the high and we target 1 is to 3.", "t": "00:12:51"},
+        {"kind": "exit", "label": "Out at 1:3", "tag": "E", "text": "Close the trade at 1:3 and ignore any further move.", "quote": "So that's why once we get 1 is to 3 we will be immediately out of the market.", "t": "00:15:36"},
+        {"kind": "filter", "label": "No forcing", "tag": "E", "text": "If there is no confirmation reaction, take no entry that day.", "quote": "So you're not going to force any entry. you're going to wait for the next day.", "t": "00:14:54"}
+      ],
+      "gaps": ["What makes a reaction candle 'strong' (body size, close beyond the zone) is not defined", "Whether the stop sits a buffer beyond the candle low is not stated", "How wide the order block / FVG may be and which candle defines the block is only sketched", "Whether the 15:30-20:00 range sweep fallback is allowed once a POI trade has lost is not stated", "Number of trades per day and when to stop looking in the session (23:00?) are not stated", "The mirrored short for the sweep fallback is implied, not demonstrated beyond one example", "Clock is New York time with DST (UTC-4 in the example); the winter offset is not discussed"],
+      "similar_existing": ["XM-04", "XB-02"],
+      "similar_note": "Close to XM-04 (Asian-session sweep with FVG entry) but this one trades 5-minute fresh POIs first, the sweep only as a fallback, with a fixed 1:3."
+    }
+  ]
+}

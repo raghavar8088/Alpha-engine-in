@@ -1,0 +1,41 @@
+{
+  "video": "tSF6NWajJGg", "channel": "TradeGar Ali", "title": "The Simplest Ichimoku Strategy for Gold | 12 Years Backtest & Optimization", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. Gold 30-minute Ichimoku cloud break (settings 9, 104, 312) with ATR(100) stop 1.1 x and 2R target is spoken; entry on the next candle's open. The sell condition is described only briefly (mirror of the buy).",
+  "gave": "A 30-minute gold Ichimoku cloud breakout (open in the cloud, close beyond it) with a 1.1 x ATR (100) stop and a 2R target",
+  "strategies": [
+    {
+      "name": "Gold 30-minute Ichimoku (9, 104, 312) cloud break: next open, stop 1.1 x ATR (100), 2R",
+      "category": "intraday",
+      "timeframes": ["30m"],
+      "indicators": [{"name": "Ichimoku", "settings": "tenkan 9, kijun 104, senkou span B 312, lagging span 104; only the cloud is used"}, {"name": "ATR", "settings": "100, RMA smoothing"}],
+      "summary": "Buy when a candle that opened in the cloud closes above it, sell when a candle opened in the cloud closes below it. Enter at the next candle's open, stop 1.1 x ATR(100), target twice the stop.",
+      "long_entry": "A candle opens in the cloud and closes above it; buy at the next candle's open.",
+      "short_entry": "A candle closes below the cloud (the mirror of the buy); sell at the next candle's open.",
+      "confirmation": "none; other Ichimoku lines are deleted",
+      "stop": "1.1 x ATR (100) from the entry.",
+      "target": "2 x the stop distance.",
+      "rr": "1:2",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "Fixed risk per trade (25 dollars in the test); not part of the rules.",
+      "session": "not stated (an hour-of-day filter was not used)",
+      "market_conditions": "Optimised for XAUUSD and the 30-minute chart only.",
+      "avoid": "Optional: December was weak in the test; the speaker may turn the system off that month.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "12 years, more than 2,000 trades, a rising equity curve (claims from the optimised backtest, not results).",
+      "rules": [
+        {"kind": "timeframe", "label": "30-minute", "tag": "E", "text": "Gold on 30-minute charts.", "quote": "observing and carefully reading about 12 years of 30 minutes charts consisting of more than 2,000 trades", "t": "00:00:07"},
+        {"kind": "setup", "label": "Cloud only", "tag": "E", "text": "Only the cloud break is used.", "quote": "for this strategy, we use the simplest one breaking the cloud", "t": "00:02:12"},
+        {"kind": "setup", "label": "Ichimoku settings", "tag": "E", "text": "Tenkan 9, kijun 104, senkou span B 312, lagging span 104.", "quote": "tanken sand is 9, kunan is 104, and seen span B is 312", "t": "00:03:36"},
+        {"kind": "entry", "label": "Buy", "tag": "E", "text": "Buy signal: candle opens in the cloud and closes above it.", "quote": "And this one is a buy signal. open in the cloud and close above it.", "t": "00:04:24"},
+        {"kind": "entry", "label": "Sell", "tag": "I", "text": "Sell signal: a close below the cloud (mirror of the buy).", "quote": "this one is a sell signal of an indic cloud and close below it", "t": "00:03:36"},
+        {"kind": "entry", "label": "Next open", "tag": "E", "text": "Enter at the next candle's open.", "quote": "Our entry point is here, right on opening of the next candle.", "t": "00:05:05"},
+        {"kind": "setup", "label": "ATR 100", "tag": "E", "text": "ATR length 100 instead of 14, RMA smoothing.", "quote": "ATR 100 works most of the time better than the default ATR, the ATR 14", "t": "00:02:12"},
+        {"kind": "stop", "label": "1.1 x ATR", "tag": "E", "text": "Stop is 1.1 times ATR.", "quote": "The SL fact is 1.1. It means our stop loss should be set 1.1 times ATR.", "t": "00:04:24"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Target is twice the stop distance.", "quote": "The R to R fact is two. Simply our reward is just two times bigger than our risk.", "t": "00:04:24"}
+      ],
+      "gaps": ["Whether the stop and target use the ATR value of the signal candle or the entry candle", "Sell condition described only briefly (assumed: opens in the cloud and closes below it)", "Cloud forward displacement (26 or 104) is not stated; the settings are 'copied from MT5'", "The 'open in the cloud' requirement versus a candle that starts fully outside is not clarified", "Optional December pause has no exact rule", "Only tested on XAUUSD 30-minute; works badly on other symbols"],
+      "similar_existing": ["TPR-01", "TH-03"], "similar_note": "Differs from TPR-01 (Ichimoku with several lines, stop past the cloud): this uses only the cloud with an ATR(100) stop and 2R."
+    }
+  ]
+}

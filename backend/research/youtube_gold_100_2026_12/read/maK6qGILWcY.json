@@ -1,0 +1,131 @@
+{
+ "video": "maK6qGILWcY",
+ "channel": "Mulham Trading",
+ "title": "This \"ONE CANDLE\" Strategy Works Everyday",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (18 min). The directional candle is defined (takes the previous high and closes below its low, or mirror) but the entry level is the viewer's own key level (FVG, order block, S&R, fib 0.618/0.705), the stop is only 'above it', and the target is the next low or 3:1 depending on the example, so there is no single default.",
+ "gave": "A directional two-candle reversal (sweep plus break of structure) on a higher timeframe, entered at a key level on the paired lower timeframe",
+ "strategies": [
+  {
+   "long_entry": "mirror of the short",
+   "short_entry": "after a directional candle (takes the previous high, closes below the low), sell at a key level of your choice (FVG 50%, 0.618, 0.705, order block) above the close and the next open, on the paired lower timeframe",
+   "confirmation": "not stated",
+   "stop": "above the candle for a bearish candle, below it for a bullish one",
+   "target": "the low of the candle (1.5:1 in one example) or the next break of structure low (3:1 to 5:1 in examples)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "works on all pairs and all times of day",
+   "avoid": "a directional candle that has already travelled far or reacted off another key level is not valid",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Directional candle: a candle takes the previous high and closes below its low; sell on the paired lower timeframe at a key level above the close, stop above, next low or 3:1",
+   "category": "smc",
+   "timeframes": [
+    "1d/1h",
+    "4h/15m",
+    "1h/5m",
+    "15m/1m"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "0.618 / 0.705 used as an example entry level"
+    }
+   ],
+   "summary": "Find a candle that takes the previous candle's high and closes below its low, then trade a continuation from a key level inside that candle on the paired lower timeframe, with the stop beyond the candle.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Directional candle",
+     "tag": "E",
+     "text": "The candle takes the previous candle's high and closes below its low (mirror for bullish).",
+     "quote": "Taking the previous candle high, closing below the low.",
+     "t": "00:11:33"
+    },
+    {
+     "kind": "setup",
+     "label": "Weakness + strength",
+     "tag": "E",
+     "text": "Needs a weakness at the high and a break of structure below the low, within one or two candles.",
+     "quote": "We need to see a weakness at the high and then a break of structure or strength below the low.",
+     "t": "00:06:33"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Pairing",
+     "tag": "E",
+     "text": "Candle on the higher timeframe, entry on the paired lower one.",
+     "quote": "4-hour will go with 15 minute, hourly with 5 minute, 15 minute with 1 minute.",
+     "t": "00:05:47"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry level",
+     "tag": "E",
+     "text": "Entry sits above the candle's close and the next candle's open, at the trader's own key level.",
+     "quote": "I want to have an entry above closing price and the next candle opening price.",
+     "t": "00:07:58"
+    },
+    {
+     "kind": "entry",
+     "label": "Fib example",
+     "tag": "I",
+     "text": "In one example the entry was the 0.618 retracement of the candle.",
+     "quote": "Actually, let's take 618 as our entry. So, something as simple as this.",
+     "t": "00:11:33"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop above a bearish candle, below a bullish one.",
+     "quote": "So, the stop loss, if it's a bearish candle, it's going to be above it, and if it's a bullish, below it",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "target",
+     "label": "Target low",
+     "tag": "E",
+     "text": "Target the low of the move, which gave only about 1.5:1 in one example.",
+     "quote": "then you either target the low in this case, which is going to give you only a 1.5:1.",
+     "t": "00:09:26"
+    },
+    {
+     "kind": "target",
+     "label": "3:1",
+     "tag": "I",
+     "text": "In another example he looked for the next break of structure, about 3:1.",
+     "quote": "looking for the next break of structure and maybe just a 3:1 playing the price action.",
+     "t": "00:13:02"
+    },
+    {
+     "kind": "filter",
+     "label": "Invalid candle",
+     "tag": "E",
+     "text": "Do not continue from a candle that already reached and reacted off another key level.",
+     "quote": "If it was not retested here and we already reached this level, I would not be looking for a continuation from it no more.",
+     "t": "00:17:09"
+    }
+   ],
+   "gaps": [
+    "Entry level is the trader's own choice (FVG, order block, S&R, fib) - no default",
+    "Target alternates between the candle low, the next break of structure and 3:1",
+    "Stop buffer beyond the candle not given",
+    "What makes a prior reaction invalidate the candle is judged by eye",
+    "Which timeframe pair to use is left to the trader",
+    "Whether the directional candle may be a one-candle or two-candle pattern is loose"
+   ],
+   "similar_existing": [
+    "BG-08",
+    "XM-01"
+   ],
+   "similar_note": "candle-range style like BG-08 but entry level is open; no existing book trades this directional candle"
+  }
+ ]
+}

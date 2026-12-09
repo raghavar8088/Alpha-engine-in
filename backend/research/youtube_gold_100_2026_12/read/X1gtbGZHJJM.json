@@ -1,0 +1,7 @@
+{
+  "video": "X1gtbGZHJJM", "channel": "Chad Trades", "title": "I Tried The Super Accurate MACD Trading Strategy", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. Shown on S&P futures and one gold futures trade: trend + a volume pullback + MACD buy state + a green candle, but the entry depends on judgement (high volume, buyers defending, levels) and no stop distance or target rule is defined (stop below the volume low, exit by hand at resistance).",
+  "gave": "A discretionary trend/volume/levels checklist with MACD and a green Heikin Ashi candle as confirmation, stop below the high-volume low, exit at resistance",
+  "strategies": []
+}

@@ -1,0 +1,125 @@
+{
+ "video": "SMPIxMLF-2w",
+ "channel": "exTRADING",
+ "title": "HEIKIN ASHI + EMA TRADING STRATEGY - 100%  WIN RATE",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (860 words, generic forex video, found for gold). Entry and stop are clear, but the target is offered as two alternatives with no default (three times the risk, or a previous swing high/low), and the trailing method is only 'tops and bottoms'.",
+ "gave": "Heikin Ashi with EMA 9/18 on 30 minutes and up: after the EMA cross and a pullback to the lines, enter the first Heikin Ashi candle of the new colour, stop beyond its extreme, target 3R or the previous swing",
+ "strategies": [
+  {
+   "long_entry": "EMA 9 crosses above EMA 18, price rallies away, bearish Heikin Ashi candles come back to touch both EMAs; buy at market on the first bullish Heikin Ashi candle after them.",
+   "short_entry": "Mirror: EMA 9 crosses below EMA 18, price falls away, bullish Heikin Ashi candles touch the EMAs; sell at market on the first bearish Heikin Ashi candle after them.",
+   "confirmation": "none beyond the colour change",
+   "stop": "Below the low of the entry signal candle (long); above its high (short).",
+   "target": "Either three times the initial risk, or the previous swing high / low from the standard chart (no default stated).",
+   "rr": "3:1 (alternative to a swing target)",
+   "trailing": "Use tops and bottoms to trail the stop.",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Title says 100% win rate (a claim, not shown).",
+   "name": "Heikin Ashi with EMA 9/18 cross (30 minutes and up): the first Heikin Ashi candle back in the trend's colour after a pullback to the EMAs; stop beyond its extreme, 3R or the previous swing",
+   "category": "intraday",
+   "timeframes": [
+    "30m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "9 and 18 (also offered: 7/14, 10/20, 10/25)"
+    },
+    {
+     "name": "Heikin Ashi",
+     "settings": "standard"
+    }
+   ],
+   "summary": "After the EMA 9 crosses the EMA 18, price runs away from the lines, then Heikin Ashi candles of the opposite colour come back to touch the EMAs. The first Heikin Ashi candle in the trend's colour after those is the entry, bought at market with the stop beyond that candle.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Timeframe",
+     "tag": "E",
+     "text": "Use 30-minute charts and higher.",
+     "quote": "settings for hiking ashy trading strategy time frames use 30 minutes and upwards",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "setup",
+     "label": "EMAs",
+     "tag": "E",
+     "text": "EMA 9 and 18 are used (other pairs are allowed).",
+     "quote": "forex indicators use 9 and 18 exponential moving averages",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "setup",
+     "label": "Cross",
+     "tag": "E",
+     "text": "Buy setup starts when EMA 9 crosses above EMA 18 and price rallies away from the lines.",
+     "quote": "when nine exponential moving averages crosses eighteen exponential moving averages to the upside weight for the price to rally away from the exponential moving averages lines",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "Bearish Heikin Ashi candles come down to touch both EMAs.",
+     "quote": "after a while you will see bearish hiking ashy candlestick form and they will come down to touch the nine exponential moving averages and eighteen exponential moving averages lines",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Buy at market on the first bullish Heikin Ashi candle after the bearish ones.",
+     "quote": "the by signal entry candlestick is the first bullish hiking ashy candlestick that forms after those bearish candlesticks in step two for you can buy immediately at market order",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the low of the entry signal candle.",
+     "quote": "five place your stop loss below the low of the entry signal candlestick",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target is three times the risk, or a previous swing point (two alternatives).",
+     "quote": "take profit targets one three times what you risked initially two or look for a previous high or swing lows point",
+     "t": "00:04:11"
+    },
+    {
+     "kind": "management",
+     "label": "Trailing",
+     "tag": "E",
+     "text": "Trail the stop along tops and bottoms.",
+     "quote": "use those tops and bottoms to trail stop your trades",
+     "t": "00:04:11"
+    }
+   ],
+   "gaps": [
+    "Target has two alternatives (3R or the previous swing) with no default",
+    "How many bars may pass between the cross and the entry; whether the pullback must touch both lines",
+    "Whether a trade is skipped if price crosses back before the entry",
+    "Trailing: how a top / bottom is defined and when to start",
+    "Exit if the EMAs cross back",
+    "Session, maximum trades, sizing not stated",
+    "Spoken only about forex in general; no gold-specific settings"
+   ],
+   "similar_existing": [
+    "XI-01",
+    "TDN-01"
+   ],
+   "similar_note": "Related to XI-01 (Heikin Ashi pullback to a sloping EMA) and TDN-01 (EMA 10/30 with Heikin Ashi); differs by the EMA 9/18 cross start and 3R / swing target."
+  }
+ ]
+}

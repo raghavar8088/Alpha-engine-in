@@ -1,0 +1,112 @@
+{
+ "video": "N-zQVvzkhmg",
+ "channel": "Presenter Ali",
+ "title": "BEST GOLD SCALPING STRATEGY - MAKE MONEY TRADING IN MINUTES WITH THIS STRATEGY",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read all 34 minutes (mostly interview and adverts). The 1-minute method is a structure shift plus retest, but the retest is never defined and the target is offered as the nearest swing or 50-100 pips with no default; stop is 'below/above the recent low/high'.",
+ "gave": "A 1-minute reversal scalp: break of the last lower high / higher low, then a retest entry, stop beyond the recent swing, target the nearest swing or 50-100 pips, stop to break-even once moving.",
+ "strategies": [
+  {
+   "long_entry": "After price breaks above the last lower high, buy on the pullback/retest.",
+   "short_entry": "After price breaks below the last higher low, sell on the retest.",
+   "confirmation": "not stated",
+   "stop": "Below the recent swing low for a buy, above the recent high for a sell.",
+   "target": "Nearest swing high/low (TP1), or 50 to 100 pips.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "Move the stop to break-even once the trade has moved well (no level stated).",
+   "sizing": "not stated",
+   "session": "Asian and New York sessions; he avoids London.",
+   "market_conditions": "not stated",
+   "avoid": "Does not trade continuation, only reversals; waits for a retest and skips trades with none.",
+   "reentry": "not stated",
+   "max_trades": "About 9 to 10 per session, said to be eight wins and one loss.",
+   "risk_rules": "not stated",
+   "claims": "Says it gave a $16,000 single trade in 30 minutes; roughly 9 of 10 trades win.",
+   "name": "Gold 1-minute shift of structure: break of last lower high / higher low, retest entry, swing stop, nearest-swing or 50-100 pip target",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "In a run of lower lows and lower highs, a break above the last lower high is a shift of structure; wait for a pullback (retest) and buy. The mirror applies after a break of a higher low. Stop goes beyond the recent swing, target the nearest swing or about 50-100 pips.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Shift",
+     "tag": "E",
+     "text": "Trade the reversal: a break of the last lower high (or higher low) is the structure shift.",
+     "quote": "Because if you see a market has broken your lower high, this market has shifted structure from a bearish movement.",
+     "t": "00:15:52"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "After the break, wait for a pullback and enter in the new direction.",
+     "quote": "When you see a pullback, enter buys target the nearest high. So simple like that.",
+     "t": "00:15:52"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "I",
+     "text": "Buy stop below the recent swing low.",
+     "quote": "TP1 you can target a recent high for example there stop loss below this.",
+     "t": "00:19:33"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 50 to 100 pips (scalp).",
+     "quote": "Note bro in this strategy we are only targeting 100 pips 50 to 100 pips cuz we are scalping.",
+     "t": "00:18:51"
+    },
+    {
+     "kind": "target",
+     "label": "Alt target",
+     "tag": "E",
+     "text": "Or the nearest swing low/high.",
+     "quote": "Target 100 pips or the nearest low which is this one.",
+     "t": "00:22:18"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "Move the stop to break-even once the trade has moved well.",
+     "quote": "so simple move your stop loss to what?",
+     "t": "00:31:02"
+    },
+    {
+     "kind": "timeframe",
+     "label": "1 minute",
+     "tag": "E",
+     "text": "1-minute chart only.",
+     "quote": "Remember, I'm only using the 1 minute time frame.",
+     "t": "00:20:56"
+    },
+    {
+     "kind": "session",
+     "label": "Session",
+     "tag": "E",
+     "text": "Trades gold in Asian and New York sessions.",
+     "quote": "At the moment, I trade only gold. I tra it in the Asian session and the New York session.",
+     "t": "00:08:35"
+    }
+   ],
+   "gaps": [
+    "What counts as a valid retest (touch, close, candle type) is not defined",
+    "Swing definition for lower high / higher low not given",
+    "Target has no default: nearest swing or 50-100 pips",
+    "Break-even trigger distance not stated",
+    "Stop buffer not stated (he says tiny, 10 to 30 pips)",
+    "Continuation setups explicitly excluded; shorts mirrored only by example"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match found in the existing list."
+  }
+ ]
+}

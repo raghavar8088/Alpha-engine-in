@@ -1,0 +1,83 @@
+{
+ "video": "FIdqxxcqI5Q",
+ "channel": "Ashutosh Kumar",
+ "title": "Pin Bar Reversal Strategy | How to Trade Pin Bar Like a Pro | High Probability Setup | Price Action",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Read all 30 min (live drawing, much repetition). Pin bar on 4h/1h (wick 60-70%, body 30-40%) with the next candle breaking its low/high gives the entry and a 1:4 or 1:5 reward is suggested, but the stop is described differently in two places ('stop at its low', 'close'), the target is 'try 1:4 or 1:5', and key levels are not defined.",
+ "gave": "4-hour pin bar (wick 60-70%) reversal: enter when the next candle breaks the pin's low, risk to reward 1:4 or 1:5; claimed 80% win rate",
+ "strategies": [
+  {
+   "name": "4h pin bar reversal: next candle breaks the pin's extreme, stop at the pin's far end, 1:4 to 1:5",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "1h"
+   ],
+   "indicators": [],
+   "summary": "After an up move he waits for a 4-hour pin bar (long wick up, small body) and sells when the next candle breaks its low. He asks for a 1:4 or 1:5 reward and says the pattern is rare on 4h and 1h and weak on 15 minutes.",
+   "long_entry": "not stated",
+   "short_entry": "Next candle breaks the low of the 4h pin bar made at the top of a rise",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "1:4 or 1:5",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Winning rate 80% plus if followed (creator's claim)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Wick share",
+     "tag": "E",
+     "text": "The wick must show 60-70% of the candle.",
+     "quote": "60 se 70% aapako dikhanaa chaahie veek dikhanaa chaahie",
+     "t": "00:23:34"
+    },
+    {
+     "kind": "entry",
+     "label": "Break of the low",
+     "tag": "E",
+     "text": "Short when the following candle breaks the pin bar's low.",
+     "quote": "jaise hee aapako doosaraa kaindal isake lo ko brek karataa huaa dekhane ko mile to samajhie",
+     "t": "00:24:58"
+    },
+    {
+     "kind": "target",
+     "label": "1:4 or 1:5",
+     "tag": "E",
+     "text": "He suggests a 1:4 or 1:5 risk to reward.",
+     "quote": "4 ghante pe tred lenaa staart karen. risk too divot reshiyo 1:5 rakhen. 1:4 rakhen.",
+     "t": "00:10:58"
+    },
+    {
+     "kind": "timeframe",
+     "label": "4h and 1h",
+     "tag": "E",
+     "text": "Only 4h and 1h matter; 15 minutes does not work well.",
+     "quote": "4 ghante aur 1 ghante pe agar ban gayaa aur yah maarket ke andar aapako dikh gayaa",
+     "t": "00:24:18"
+    }
+   ],
+   "gaps": [
+    "Stop: on a breakout example he says the stop is at the candle's low; for the reversal short no stop price is spoken",
+    "Target is 'try 1:4 or 1:5', not one value",
+    "Which level the pin bar must be at is not defined",
+    "Body size is given as 20/30-40%, and wick as 60-70%, with colour ignored",
+    "Order type (stop or after close) not stated",
+    "Gold 1-minute is mentioned only in passing"
+   ],
+   "similar_existing": [
+    "XP-05"
+   ],
+   "similar_note": "Like XP-05 (pin bar) on 4h/1h but with no EMA filter and a 1:4-1:5 target."
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "video": "gYqKaf_OgbU",
+ "channel": "Trading Nut",
+ "title": "15 Year Old Forex Trader Reads Chart Like a Pro & Reveals His \"Golden Zone\" Trading System",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (USDCAD, generic method). Entry at the 61.8% (or 50%) retracement of a leg inside a key-level and trend-break context, stop below the recent low or wicks, three fib take-profits - but levels, trend breaks and the stop distance are discretionary and the targets are not defined.",
+ "gave": "A fib 'golden zone' (50-61.8%) pullback buy at a key level after a trend break, stop below the recent low, three fib take-profit levels, stop to break-even is discretionary.",
+ "strategies": [
+  {
+   "name": "Fib golden zone (50-61.8%) pullback at a key level after a trend-line break, stop under the wicks, three fib targets (4-hour/1-hour)",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "lowest low including the wick to the most recent high; zone 50-61.8%"
+    }
+   ],
+   "summary": "After a downtrend line breaks to the upside and price retests a key level, he draws a fib from the low to the high and buys the 61.8% (or the 50% on a rejection). The stop goes under the recent low or wicks and profit is taken at three fib levels.",
+   "long_entry": "Buy at the 61.8% fib level, or at 50% if price rejects there, at a key level after the trend break.",
+   "short_entry": "not stated",
+   "confirmation": "Fib confluence on two time frames, a key level, a respected trend line; fundamentals added in this example.",
+   "stop": "Below the recent low, below the wicks nearby (60 pips below the low is the swing version).",
+   "target": "Three fib take-profit levels, the last just under the wicks at the previous high.",
+   "rr": "about 1:4 in the example",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Three positions of equal size, one per take profit, or one position closed in parts; risk 5% of the account for 1 lot in his example.",
+   "session": "not stated",
+   "market_conditions": "After a trend-line break and a retest of a key level.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Golden zone",
+     "tag": "E",
+     "text": "Enter at the 61.8% level, or at the 50% if price shows rejection.",
+     "quote": "I usually want to have my entries at the 61 but you know depending on if price is showing rejection on the 50 I will",
+     "t": "00:03:05"
+    },
+    {
+     "kind": "setup",
+     "label": "Fib draw",
+     "tag": "E",
+     "text": "Draw the fib from the lowest low (wick included) to the most recent high.",
+     "quote": "you draw your fib from the lowest low including the wick to the to the highest high or the most recent high",
+     "t": "00:03:49"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Swing-style stop 60 pips under the recent low; tighter just under the wicks when a trend is forming.",
+     "quote": "you would probably put your stop-loss here at 60 pips below this recent low",
+     "t": "00:06:50"
+    },
+    {
+     "kind": "target",
+     "label": "Three TPs",
+     "tag": "E",
+     "text": "Targets at several fib levels (one to four in the example).",
+     "quote": "pretty solid risk/reward ratio of one to four right here having our profit targets at different points",
+     "t": "00:07:33"
+    }
+   ],
+   "gaps": [
+    "Key level, trend-line break and the leg to measure are discretionary",
+    "50% vs 61.8% choice depends on a judged rejection",
+    "Stop is either 60 pips or 'just under the wicks'",
+    "Fib take-profit levels are not named",
+    "Break-even not given as a rule",
+    "Fundamentals were part of the example (oil)",
+    "Not shown on gold"
+   ],
+   "similar_existing": [
+    "TF-01"
+   ],
+   "similar_note": "TF-01 is a fib confluence continuation; this is a golden-zone retrace entry."
+  }
+ ]
+}

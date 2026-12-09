@@ -1,0 +1,37 @@
+{
+  "video": "Zkz9vv71kws", "channel": "Trade with Pat", "title": "The 1-HOUR 5 Minute Scalping Strategy (Full Course)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all 11 minutes. Range, break and the pullback entry to demand / fair value gap are stated, with a stop below the demand or wick, but the target is an eyeballed level ('about 7.3 pips', 'look left') and the demand zone / momentum break are judgements; the entry is offered as demand or FVG depending on trend.",
+  "gave": "9:30 New York 15-minute range, 5-minute displacement close outside, limit entry at the demand (the candle where the move started), stop below the demand or wick, a small pip target",
+  "strategies": [
+    {
+      "name": "9:30 New York 15-minute opening range, 5-minute displacement break, pullback entry at the demand/supply where the move started, stop beyond it, small target",
+      "category": "breakout",
+      "timeframes": ["15m", "5m"],
+      "indicators": [{"name": "Opening range", "settings": "first 15-minute candle at 9:30 New York (UTC-4)"}],
+      "summary": "Mark the high and low of the 9:30 New York 15-minute candle. Wait on the 5-minute chart for a break and close with momentum. Then enter on the pullback to the demand (or supply) where the move started, or to the fair value gap at the range edge in a strong trend.",
+      "long_entry": "Pullback to the top of the demand zone (start of the break move) after an upward displacement close; in an aggressive uptrend, the fair value gap at the top of the range.",
+      "short_entry": "Mirror: pullback to supply after a downward displacement close.",
+      "confirmation": "Break and close outside the range with momentum and displacement, not a weak one; 15-minute structure in line (higher highs / lows for buys).",
+      "stop": "Below the demand zone or below the wick; in the aggressive trend case below the bottom of the range.",
+      "target": "Small, about 7.3 pips in the example; in a strong trend a larger one (20 pips); the previous level to the left.",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "About one hour after the 9:30 New York open",
+      "market_conditions": "Buy in an uptrend, sell in a downtrend, fade the range edge when ranging (EMA crossed back and forth).",
+      "avoid": "A weak break and close; breakout trading in a ranging market.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Average win over six pips, average loss 4.5 pips on his account; claims only.",
+      "rules": [
+        {"kind": "setup", "label": "Range", "tag": "E", "text": "At 9:30 New York mark the high and low of the first 15-minute candle.", "quote": "at 9:30 a.m. Eastern, we're looking at the first 15-minute candle of the day.", "t": "00:00:48"},
+        {"kind": "entry", "label": "5m break", "tag": "E", "text": "On the 5-minute chart wait for a break and close outside the range with momentum.", "quote": "what I'm looking for is a break and close outside of the range.", "t": "00:02:13"},
+        {"kind": "entry", "label": "Pullback", "tag": "E", "text": "Enter on the pullback to the level where the move started, generally demand.", "quote": "I like to enter my trade where the move started, generally a level of demand.", "t": "00:02:53"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the demand or below the wick.", "quote": "I would put my stop loss either below the demand or I would put it below this wick right here.", "t": "00:03:36"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "A small fixed target of the move size about 7.3 pips in the example.", "quote": "I would target something like this right here. It's about 7.3 pips.", "t": "00:03:36"},
+        {"kind": "filter", "label": "Trend", "tag": "E", "text": "Buy in uptrends, sell in downtrends, trade range reversals in ranges.", "quote": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging.", "t": "00:04:59"}
+      ],
+      "gaps": ["target not a rule (about 7.3 pips, eyeballed, 'always look left')", "demand zone is the start candle of the move (undefined for several candles)", "fair value gap entry versus demand entry rule", "how a displacement is told from a weak break", "stop distance in the aggressive case", "whether the entry is a limit order", "time window of the trade (about one hour)", "range-market reversal rules not given for gold"],
+      "similar_existing": ["TP-04", "TP-05"],
+      "similar_note": "Same 9:30 opening range family as TP-04 / TP-05, entered at the demand where the displacement started."
+    }
+  ]
+}

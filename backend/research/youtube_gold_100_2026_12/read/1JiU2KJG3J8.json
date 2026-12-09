@@ -1,0 +1,81 @@
+{
+ "video": "1JiU2KJG3J8",
+ "channel": "Tori Trades",
+ "title": "Trading 5 minutes Time Frame (futures trading)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. A live demo of a trend-line trade on the 5-minute chart (copper, not gold): short after a close through an upward trend line, stop beyond the opposing line, no target (trails the stop). How the trend lines are drawn (steepest line on the last pullback) is never defined, so the trigger is a judgement.",
+ "gave": "A trend-line cross trade on 5 minutes with the stop beyond the opposing trend line and a trailing stop instead of a take profit",
+ "strategies": [
+  {
+   "long_entry": "not stated",
+   "short_entry": "Price crosses the upward trend line (mirror for longs implied, not demonstrated)",
+   "confirmation": "not stated",
+   "stop": "On the other side of the opposing trend line that was crossed",
+   "target": "No take profit; a trailing stop follows profit",
+   "rr": "not stated",
+   "trailing": "Stop trails along the profit",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "5-minute trend-line cross: enter on a cross of the trend line, stop beyond the opposing trend line, no target, stop trailed",
+   "category": "price_action",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "Draw trend lines from the higher time frames down to the 5-minute chart; when price crosses the upward line, go short. The stop sits on the other side of the opposing line and is trailed with no take profit.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Line cross",
+     "tag": "E",
+     "text": "Short when price crosses an upward trend line.",
+     "quote": "I am in a short position right now because price has crossed this upward green line it has shown me that we may not be trending upward anymore",
+     "t": "00:06:28"
+    },
+    {
+     "kind": "stop",
+     "label": "Opposing line",
+     "tag": "E",
+     "text": "Stop on the far side of the opposing trend line.",
+     "quote": "the stop loss is always going to go on the other side of the opposing trend line that got crossed",
+     "t": "00:07:10"
+    },
+    {
+     "kind": "target",
+     "label": "No target",
+     "tag": "E",
+     "text": "No take profit; stay in the trend as long as possible.",
+     "quote": "I don't trade with a takeprofit you guys know that I am essentially trying to stay in the trend for as long as possible",
+     "t": "00:07:55"
+    },
+    {
+     "kind": "management",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Trail the stop along profit.",
+     "quote": "I want this stop to Trail along my profit so as soon as profit starts turning around I want to take that",
+     "t": "00:08:40"
+    }
+   ],
+   "gaps": [
+    "How trend lines are drawn (which swings, how steep) is judgement",
+    "Which higher time frames must agree is not stated",
+    "Trail distance/method is not stated",
+    "Long side not shown",
+    "Position size and session not stated; the demo was on copper"
+   ],
+   "similar_existing": [
+    "TNK-01"
+   ],
+   "similar_note": "Same idea as TNK-01 (trend-line break) but on 5 minutes with a stop at the opposing line and a free trail."
+  }
+ ]
+}

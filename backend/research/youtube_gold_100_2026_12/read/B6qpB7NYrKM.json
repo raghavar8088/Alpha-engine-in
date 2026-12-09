@@ -1,0 +1,111 @@
+{
+ "channel": "The Professor Trades",
+ "title": "Best Parabolic SAR Settings for 4-Hour Chart Revealed!",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full (9 min). Generic (shown on the Nifty 50 index, found for gold). Entry is the first Parabolic SAR flip with a structure break, stop at the very first SAR dot, target back to where the first SAR of the prior wave started; trailing is left to the trader. Structure definition is judged (gaps).",
+ "gave": "a 4-hour Parabolic SAR (0.02) first-flip entry at a structure break, stop at the first dot, target the prior wave's first SAR",
+ "strategies": [
+  {
+   "long_entry": "At a support / structure point, enter at the first Parabolic SAR dot below price that coincides with a break of the structure.",
+   "short_entry": "Mirror: first dot above price with a candle closing below the structure point.",
+   "confirmation": "a candle closes beyond the structure point on the first SAR flip",
+   "stop": "the very first Parabolic SAR dot of the new side",
+   "target": "back to where the first SAR dot of the previous wave began",
+   "rr": "not stated",
+   "trailing": "trail the stop with price until the goal or a knock-out in profits (a personal choice)",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "4-hour Parabolic SAR first flip with a structure break, stop at the first dot, target the prior wave's first SAR (generic)",
+   "category": "swing",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Parabolic SAR",
+     "settings": "start 0.02, increment 0.02 (caption says 002), max 0.2"
+    }
+   ],
+   "summary": "Wait for price at a structure point, take the first Parabolic SAR dot on the other side when a candle closes through the structure point. Stop at that first dot, target the origin of the previous opposite SAR.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "SAR settings",
+     "tag": "E",
+     "text": "Parabolic SAR with a 0.02 start, an increment and a 0.2 maximum.",
+     "quote": "make sure that you have 02 as your starter, 002 as your increment, and 0.2 as your max value",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "setup",
+     "label": "SAR flip",
+     "tag": "E",
+     "text": "A SAR dot appearing on the top side is the first sign of a reversal down.",
+     "quote": "parabolic SAR appear to the top side, that is your first indicator indication that we might begin to see a reversal to the bottom side.",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "entry",
+     "label": "Structure",
+     "tag": "E",
+     "text": "A candle closing below the structure point confirms the short on the initial SAR.",
+     "quote": "this candle right here that closes below the structure point confirms the entry for the down sell or short area on this initial parabolic SAR",
+     "t": "00:03:29"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Entry at the SAR break, initial stop at the very first SAR dot.",
+     "quote": "You would find your entry at the parabolic SAR break. Your initial stop loss becomes the very first parabolic SA",
+     "t": "00:03:29"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the origin of the first SAR of the previous wave.",
+     "quote": "your goal is that you take this back down to where the par the first parabolic SAR initiated in the opposite",
+     "t": "00:03:29"
+    },
+    {
+     "kind": "management",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Trail the stop as price moves in your favour.",
+     "quote": "What I would do is I would then bring my stop and basically trail my stop with me until either you hit your goal or you get knocked out in profits.",
+     "t": "00:04:11"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "I",
+     "text": "Buy at the first SAR dot below price when the structure break lines up.",
+     "quote": "you would want to take a long position right at the entry at the sign of the first parabolic SAR",
+     "t": "00:06:18"
+    }
+   ],
+   "gaps": [
+    "structure point (support / resistance line) chosen by eye",
+    "SAR increment is '002' in the captions, description says 0.02",
+    "trail method not defined",
+    "whether the entry is at the SAR flip or at the structure close when they differ",
+    "stop distance can be very wide on 4 hours, no cap",
+    "shown on Nifty 50, not gold"
+   ],
+   "similar_existing": [
+    "XS-07"
+   ],
+   "similar_note": "XS-07 is a 1-minute SAR flip with EMAs; this is a 4-hour first-flip with a structure break"
+  }
+ ],
+ "video": "B6qpB7NYrKM"
+}

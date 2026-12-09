@@ -1,0 +1,10 @@
+{
+  "video": "pd85tVv7ynk", "channel": "Trading with Groww", "title": "ATR Indicator Secrets! How To Use ATR Indicator?", "language": "hi",
+  "verdict": "concept",
+  "why": "Read in full (romanised Hindi). Explains the ATR indicator on a Bank Nifty chart: ATR spikes mean volatility, an ATR-sized stop (about twice the ATR) and an ATR trailing stop are discussed, with no entry trigger and no gold content; options selling is also mentioned. No specific trade plan.",
+  "gave": "ATR as a volatility gauge: stop about two times ATR, ATR-based trailing stop, option-selling remark; no entry rule",
+  "strategies": [],
+  "gaps": ["no entry rule", "Indian index (Bank Nifty) only"],
+  "similar_existing": [],
+  "similar_note": "none"
+}

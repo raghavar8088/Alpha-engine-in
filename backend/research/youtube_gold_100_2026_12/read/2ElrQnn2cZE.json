@@ -1,0 +1,41 @@
+{
+  "video": "2ElrQnn2cZE", "channel": "Trading Notes", "title": "The SIMPLE Strategy That Made Him Turn $1,600 Into $350 MILLION", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (any market) turtle-style breakout, read in full. Entry (breakout of the 20-bar high in the 200 average's direction), stop (2 x ATR(20) below the breakout close) and exit (the 20-bar low broken) are all spoken. Only the long side is walked through; shorts are not stated.",
+  "gave": "A 1-hour 20-bar high breakout above the 200 SMA, stop 2 x ATR (20) under the breakout close, exit when the 20-bar low breaks",
+  "strategies": [
+    {
+      "name": "1-hour turtle breakout: close over the 20-bar high above the 200 SMA, stop 2 x ATR (20), exit on a break of the 20-bar low",
+      "category": "breakout",
+      "timeframes": ["1h"],
+      "indicators": [{"name": "Highest high / lowest low", "settings": "20 bars"}, {"name": "ATR", "settings": "length 20, SMA smoothing"}, {"name": "SMA", "settings": "200"}],
+      "summary": "When price is above the 200 average, buy the candle that breaks the previous 20-bar high. The stop is 2 x ATR(20) under that candle's close, and the trade is held until a candle breaks the 20-bar low.",
+      "long_entry": "Price is above the 200 SMA and a candle breaks (closes above) the previous 20-bar highest high; enter at that candle's close.",
+      "short_entry": "not stated (only the uptrend case is shown; the speaker says to follow the 200 average's side)",
+      "confirmation": "Price above the 200 SMA.",
+      "stop": "Close of the breakout candle minus 2 x ATR (20).",
+      "target": "No fixed target; exit when a candle breaks the 20-bar lowest low.",
+      "rr": "not stated (let profits run)",
+      "trailing": "The 20-bar low acts as the trailing exit.",
+      "breakeven": "not stated",
+      "sizing": "Risk no more than 2% of the account on each trade.",
+      "session": "not stated", "market_conditions": "Trend, with the 200 average giving the side.",
+      "avoid": "not stated", "reentry": "Each new valid breakout is a new trade (repeated losses are expected).",
+      "max_trades": "not stated", "risk_rules": "2% of the account per trade; cut losses quickly, let profits run.",
+      "claims": "Turtle students' 175 million dollars in 5 years (history, not a test of this setup).",
+      "rules": [
+        {"kind": "setup", "label": "20-bar channel", "tag": "E", "text": "Highest high and lowest low over 20 bars mark the structure.", "quote": "First of all, we go to the configuration section and set everything to 20, which is one of the things Dennis always did.", "t": "00:05:42"},
+        {"kind": "timeframe", "label": "1 hour", "tag": "E", "text": "Shown on the 1-hour chart.", "quote": "We're in a 1-hour time frame.", "t": "00:06:26"},
+        {"kind": "setup", "label": "ATR 20", "tag": "E", "text": "ATR length 20 with SMA smoothing.", "quote": "change the length from 14 to 20 as well. In smoothing we'll place SMA.", "t": "00:07:12"},
+        {"kind": "filter", "label": "200 average", "tag": "E", "text": "A 200-period average gives the trend side; above it look for bullish breakouts.", "quote": "And now we have our 200 period average that will indicate with a broader perspective what trend we should follow.", "t": "00:07:54"},
+        {"kind": "entry", "label": "Breakout", "tag": "E", "text": "Enter on a structural breakout in the direction of the current trend.", "quote": "What Dennis said is that we should first detect a structural breakout following the current trend that is uptrend.", "t": "00:07:54"},
+        {"kind": "stop", "label": "2 x ATR", "tag": "E", "text": "Stop is the breakout candle's close less twice the ATR value.", "quote": "We visualize how many points the ATR average would mark us here on the right. Multiply it by two.", "t": "00:08:40"},
+        {"kind": "stop", "label": "From close", "tag": "E", "text": "The 2 x ATR is subtracted from the close of the breakout candle.", "quote": "And from the close of that candle that broke the previous highs, which would be this value, we would subtract those values.", "t": "00:08:40"},
+        {"kind": "exit", "label": "20-bar low", "tag": "E", "text": "Hold until the previous 20-bar low is broken, then exit.", "quote": "Dennis tells us we should let our trade run until exactly this happens here. These lows right at the low of this candle have been broken.", "t": "00:09:24"},
+        {"kind": "risk", "label": "2% risk", "tag": "E", "text": "Risk at most 2% of the account per trade.", "quote": "Richard always told his students they should risk no more than 2% of their account on each trade.", "t": "00:01:26"}
+      ],
+      "gaps": ["Short side is not walked through (the mirror is assumed, not spoken)", "Whether the breakout needs a close or any touch of the 20-bar high is unclear ('a candle that breaks it upward'; entry at its close)", "The exit candle: a break of the low or a close below it, and whether the bar-count window includes the current bar", "Whether the 200 average is SMA or another type is only implied ('simple moving average')", "Position size beyond the 2% rule; a 55-bar version is mentioned for daily and weekly charts only", "Gold-specific ATR scale not given (generic video)"],
+      "similar_existing": ["RU-10", "VAS-02", "DE-04"], "similar_note": "Closest to RU-10 (Donchian 20 with a 200 EMA) and DE-04 (40-bar breakout); differs by a 2 x ATR(20) stop and exit on the 20-bar low instead of a fixed R."
+    }
+  ]
+}

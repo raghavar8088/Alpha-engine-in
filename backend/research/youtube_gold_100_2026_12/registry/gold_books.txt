@@ -1,0 +1,199 @@
+BG-01 | Gold: 1-hour structure, 15-minute sweep at the point of interest | thetradinggeek | XAUUSD
+BG-02 | The liquidation candle scalp, 2R | thetradinggeek | XAUUSD
+BG-03 | 1-minute scalp: 15-minute point of interest, 1-minute sweep zone retest | thetradinggeek | XAUUSD
+BG-05 | Gold supply/demand zone with an EMA 8 cross and an engulfing | thetradinggeek | XAUUSD
+BG-08 | Candle range theory on 15 minutes | thetradinggeek | XAUUSD
+PR-12 | Gold: 4-hour Supertrend ladder with counter-scalps | pushkarrajthakurofficial | XAUTUSD
+SB-06 | Gold liquidity sweep at a tested level, pause-candle or rejection trigger | stockburnerofficial | XAUUSD
+TH-03 | Renko + Ichimoku dual system, gold | thetagainers | XAUUSD
+TS-04 | Gold: previous-day wick zones, 15-minute sweep and close-through | thetradingschooltrafi | XAUUSD
+DE-04 | Gold 4-hour Supertrend (10, 4), long only, 30% add on a 40-bar breakout | deltaexchange | XAUUSD
+TP-01 | Gold range + impulsive FVG + discount + EMA 200 (5-minute) | tradewithpat | XAUUSD
+TP-01H | Gold range + impulsive FVG + discount + EMA 200 (1-hour) | tradewithpat | XAUUSD
+TP-02 | Gold sweep of a tested level + minor trend-line break, EMA 200 side | tradewithpat | XAUUSD
+TP-03 | Asian range, London push, New York reversal on the 9:30 displacement ORB | tradewithpat | XAUUSD,BTCUSD
+TP-04 | New York 15-minute ORB, limit at edge / midline / far side by impulse | tradewithpat | XAUUSD,BTCUSD
+TP-05 | 9:30 displacement ORB without the session filter | tradewithpat | XAUUSD,BTCUSD
+DT-01 | MACD cross in the EMA 100 trend, swing stop, 1.5R (1-hour) | datatraders | BTCUSD,XAUUSD
+DT-02 | MACD + Parabolic SAR + EMA 200, stop at the dot, 1:1 (30-minute) | datatraders | BTCUSD,XAUUSD
+DT-03 | Stochastic oversold, RSI 50, MACD cross, 1.5R (30-minute) | datatraders | BTCUSD,XAUUSD
+DT-06 | First New York 4-hour range fakeout fade, 2R | datatraders | BTCUSD,XAUUSD
+DT-07 | SLC: 4-hour structure, fresh 5-minute zone, stochastic hook, 2R | datatraders | BTCUSD,XAUUSD
+DT-08 | Manipulation: swing sweep + inverse FVG, 2R | datatraders | BTCUSD,XAUUSD
+TL-01 | MACD cross beyond zero in the EMA 200 trend, stop past the EMA 200, 1.5R | tradinglabofficial | BTCUSD,XAUUSD
+TL-02 | Bollinger (30, 2) + RSI (13) mean reversion to the middle band | tradinglabofficial | BTCUSD,XAUUSD
+TL-04 | EMA 200 + RSI 50 + engulfing, stop two candles, 2R | tradinglabofficial | BTCUSD,XAUUSD
+JR-01 | First Candle Rule: 9:30-9:45 range, FVG limit, candle-1 stop, 2R | officialjesserogers | BTCUSD,XAUUSD
+JR-03 | 9:30-9:35 range, 1-minute FVG break, market entry, 2R | officialjesserogers | BTCUSD,XAUUSD
+JR-04 | 9:30-9:35 range, retest close outside, stop at the midpoint, 2R | officialjesserogers | BTCUSD,XAUUSD
+JR-05 | 9:30-9:35 range, 1-minute FVG pullback + engulfing, 3R | officialjesserogers | BTCUSD,XAUUSD
+DR-01 | EMA 200 side + counter-trend-line breakout, 1:2 (15-minute) | devanshrai | BTCUSD,XAUUSD
+DR-02 | Gold 1-minute EMA 200 reclaim with the 15-minute side, 1:2 | devanshrai | XAUUSD,BTCUSD
+RU-01 | MACD crossover beyond zero in the EMA 200 trend, swing stop, 1.5R (1-hour) | tradingrush | BTCUSD,XAUUSD
+RU-02 | Stochastic below 20, then a MACD cross, 1.5R (30-minute) | tradingrush | BTCUSD,XAUUSD
+RU-03 | Opposite RSI: RSI through 70/30 with ADX 25 in the EMA 200 trend, 1.5R | tradingrush | BTCUSD,XAUUSD
+RU-04 | Williams fractal breakout in the 200 MA trend, 1.5R | tradingrush | BTCUSD,XAUUSD
+PT-01 | Gold stop hunt at a tested level with the 1-hour trend, 2R | protradingschool6692 | XAUUSD
+PT-02 | Gold RSI divergence + engulfing with the 1-hour trend, 2R | protradingschool6692 | XAUUSD
+PT-03 | Sweep and flip: Asian range swept at the London open (15-minute) | protradingschool6692 | XAUUSD,BTCUSD
+PT-04 | 4-hour inside-bar breakout in the trend, 2R | protradingschool6692 | BTCUSD,XAUUSD
+TF-01 | Fibonacci confluence continuation, -0.272 target (15-minute) | transparentfxacademy | XAUUSD,BTCUSD
+TD-01 | 9/20 EMA cross at a tested level with trend and discount, 1.5R | tradingdata1 | XAUUSD,BTCUSD
+TD-02 | 9/15 EMA cross filtered by the SMI (7, 2, 2) | tradingdata1 | XAUUSD,BTCUSD
+TD-03 | UT Bot pair + Schaff Trend Cycle, 2R (15-minute) | tradingdata1 | BTCUSD,XAUUSD
+TD-04 | UT Bot + linear-regression candles trend ride (1-hour) | tradingdata1 | BTCUSD,XAUUSD
+TD-05 | ADX/DI with a 200 EMA retest, 2R (15-minute) | tradingdata1 | XAUUSD,BTCUSD
+FZ-01 | Gold 8 PM / 9 PM New York Midas model (15-minute sweep, 1-minute shift) | faizsmcfx | XAUUSD
+FZ-02 | Gold London first FVG inversion (15-minute) | faizsmcfx | XAUUSD
+MH-01 | Gold 8 PM New York hourly candle: reversal or continuation | mulhamtrading | XAUUSD
+MH-02 | 15-minute fake-out with a 1-minute flip entry | mulhamtrading | XAUUSD,BTCUSD
+MH-03 | Asian liquidity sweep into a PD array, 1-minute FVG entry | mulhamtrading | XAUUSD,BTCUSD
+RU-05 | RSI through 70 (30) with Supertrend agreeing, Supertrend stop, 1.5R | TRADING RUSH | BTCUSD,XAUUSD
+RU-06 | Zero-lag MACD cross below/above zero in the 200 EMA trend, pullback stop, 1.5R | TRADING RUSH | BTCUSD,XAUUSD
+SK-01 | Exhaustive four-candle leg past the previous impulse's level, limit back at the level with the 20 MA, 2R | 2ndSkies Trading | XAUUSD
+CD-02 | 200 EMA side and slope, pullback touching the EMA, engulfing close, 2R (one minute, Asia session) | CoinDCX | XAUUSD
+DX-01 | Limit at 70% of a structure-breaking impulse, stop at 100%, half at 38.2% with break-even, rest at 10% | Doyle Exchange | XAUUSD,EURUSD,GBPUSD
+NK-02 | Daily gold: SMA 20 over SMA 50 and RSI (7) at 30 or below (mirror), 10-day-low stop trailed to new swing lows | TraderNick | XAUUSD
+TT-02 | Daily break of the highest high above the 50 EMA, a 4-hour candle combination at the broken level, 2R | The Trading Channel (Steven Hart) | BTCUSD,XAUUSD
+TC-04 | 5-minute EMA 100 trend, a close outside the opposite Bollinger Band (20, 1) back inside within 3 bars, 3R | Tradeciety | XAUUSD,BTCUSD,ETHUSD
+VS-02 | 4-hour gold: SMA 9 over EMA 20 confirmed by the next close, 2 ATR stop trailed at EMA 20 - 1 ATR (long only) | VasilyTrader | XAUUSD
+VS-03 | Gold weekend gap of 0.15% or more: a 1-hour close beyond the 6-bar box toward it, target last week's close | VasilyTrader | XAUUSD
+FL-02 | Williams Alligator: the 5-minute candle clear of all three lines and engulfing, with the 1-hour EMA 50, 1R | Forex Trading Lions | XAUUSD,BTCUSD,ETHUSD
+TL-06 | Range breakout confirmed by a momentum candle, stop past the level, half at 1.5R, rest on the Chandelier flip | TradingLab | BTCUSD,ETHUSD,XAUUSD
+TQ-02 | EMA 50 / 200 cross, the first touch of the EMA 50 and a candle back beyond it, 2 ATR stop, 1.5R | Trade Pro | BTCUSD,ETHUSD,XAUUSD
+JO-01 | Ichimoku edge to edge: a close inside the cloud from one side targets the other edge | Josh Olszewicz | BTCUSD,ETHUSD,XAUUSD
+BV-01 | Williams Alligator side and a close beyond the last fractal, fractal trailing stop, out under the teeth | Brave New Coin (Josh Olszewicz) | BTCUSD,ETHUSD,XAUUSD
+TC-05 | Daily Bollinger (20, 2.5) spike and snap-back, next day's 15-minute engulfing candle with the EMA 50 trail | Tradeciety | EURUSD,GBPUSD,BTCUSD,XAUUSD
+TC-08 | Daily fakeout: a new 20-day high (low), a close back past the prior day's low (high), next open, 2R | Tradeciety | EURUSD,GBPUSD,BTCUSD,XAUUSD
+TC-10 | 15-minute pullback against the 4-hour EMA 50 with an RSI (14) divergence, a strong close through, 2R | Tradeciety | EURUSD,GBPUSD,BTCUSD,ETHUSD,XAUUSD
+TC-11 | RSI (14) divergence at a lower low (higher high), a close beyond the high (low) between the swings, 2R | Tradeciety | BTCUSD,ETHUSD,XAUUSD
+TC-13 | Central pivot rejection with the pivot trend: a pin at the daily pivot, a strong candle away, S1/S2 target | Tradeciety | EURUSD,GBPUSD,BTCUSD,ETHUSD,XAUUSD
+TK-07 | Stochastic (14, 3, 3) divergence in the EMA 50/200 trend, %K back out of the zone, limit at the retest, 2R | Tom Crown | BTCUSD,ETHUSD,XAUUSD
+TK-08 | Daily Stochastic RSI %K/%D cross with the daily EMA 50 side, two-ATR stop, out on the opposite cross | Tom Crown | BTCUSD,XAUUSD
+PL-06 | Backtrader dip test: buy after two lower daily closes in a row, sell five days later, three-ATR guard stop | Part Time Larry | BTCUSD,ETHUSD,XAUUSD
+RU-07 | RSI under 30, then the first candle closing well above the Bollinger middle band, stop below the lower band, 1.5R | TRADING RUSH | BTCUSD,XAUUSD
+TR-03 | Momentum candle through the EMA 9 and 15: a limit at its 50%, the stop beyond it, 1:2 (15 minutes) | The Trade Room (Mayank Raj) | BTCUSD,XAUUSD
+TR-04 | TR-01's EMA 9/15 three-candle scalp on Delta gold and bitcoin (15 minutes) | The Trade Room (Mayank Raj) | BTCUSD,XAUUSD
+AF-03 | Gold inside-day break: the first 15-minute close beyond the inside day's high (low), stop beyond that candle, target the mother day's high (low) or 2R | Axia Futures | XAUUSD
+AF-04 | COMEX-hours break of a prior-day high (low) tested at least twice: a fresh 5-minute close beyond it, stop under the last 30 minutes, target last week's high (low) or 2R | Axia Futures | XAUUSD
+BO-01 | Anchored VWAP from the last 4-hour swing in a 4-hour trend: a 15-minute candle that retests it against the trend and closes back, target the last swing or 2R | BikoTrading | Futures Trading | XAUUSD
+BO-02 | False breakout of a daily key level (previous day's high / low, last daily swing): back inside within an hour, entry at the level, stop 2 pips beyond the tail, 4R | BikoTrading | Futures Trading | XAUUSD
+TO-01 | Daily 9-period MA side; a 1-hour Bollinger Band (20, 2) touch at the previous swing, a $15 stop beyond it, 1:5 (Delta XAUUSD) | Trading Orbit | XAUUSD
+PF-01 | Claudia's 30-minute engulfing zone: a 5-minute pull back into the candle's body, then two highs (lows) broken; stop beyond the pull back, target the previous high (low) or 2R | PropFirmTrader | XAUUSD
+MA-02 | Daily Heikin Ashi direction; a 1-hour Heikin Ashi candle with no wick against it and a bigger body, beyond the previous day's extreme; held until an opposite-colour candle (swing) | The Moving Average | XAUUSD
+MA-03 | 5-minute scalp: smoothed MAs 21/50/200 fanned out, RSI on the trend's side, a three-line strike; stop twice the engulfing candle, out on an RSI divergence or after six candles | The Moving Average | XAUUSD
+MA-04 | RSI (14) leaves 70 / 30 and closes back inside on 15 minutes: trade toward the middle, stop beyond the swing it made, 2R | The Moving Average | XAUUSD
+TU-01 | After 8:30 New York an hour sweeps the previous day's high (low) and closes back inside; a 5-minute fair value gap in the premium (discount); stop on the intermediate high, 2R | TTrades | XAUUSD
+TU-02 | Fractal model: an hour sweeps the previous hour's high (low) and closes back inside; in the next two hours a 5-minute close through the run that made the extreme; stop there, 2R (London and New York morning) | TTrades | XAUUSD
+CA-01 | New York open: the overnight volume profile against the session's at 10:00; when value has moved, a limit at the overnight point of control, target the session value area's far edge | Cammy Capital | XAUUSD
+CA-02 | Yesterday's premium is today's discount: the session value area low reaches the previous regular session's value area high (mirror); a limit there, stop at yesterday's point of control | Cammy Capital | XAUUSD
+HF-01 | Sweep, break, retest in the 1-hour trend: a 5-minute sweep of the last swing, a close through the swing on the other side, a limit at half of that leg; target the last 1-hour swing or 2R (kill zones) | HANNAH FOREX | XAUUSD
+RU-10 | Donchian Channel (20) with the 200 EMA on 30 minutes: the upper band's new high after the lower band's new low (mirror), stop just beyond the other band, 1.5R | TRADING RUSH | XAUUSD
+TQ-05 | Triple Supertrend (12/3, 11/2, 10/1) with the Stochastic RSI and the 200 EMA on 1 hour: a cross out of 20 (80) with two Supertrends agreeing, stop at the second line, 1.5R | Trade Pro | XAUUSD
+TNU-01 | Gold 15-minute close through a clean level, a retest candle that leaves a wick, a stop order at its break; stop beyond the wick, out at 0.8R | Trading Nut (Daniel Holmes) | XAUUSD
+TNU-02 | Gold 15-minute range: a close outside it trades the breakout, a sweep that closes back inside trades the rejection; target the next two-candle liquidity | Trading Nut (Joe Trades) | XAUUSD
+VAS-01 | Daily key level tested, a 30-minute range on it breaks; a limit on the retest of the broken edge, stop beyond the range, target the closest 4-hour structure, 1.2R or more | VasilyTrader | XAUUSD
+VAS-02 | 1-hour break of structure in a bullish trend: a close above the last higher high, stop below the last higher low, 1R (long only) | VasilyTrader | XAUUSD
+VAS-03 | 4-hour liquidity grab: a sweep of a key low (high) that closes back, a change of character, a limit on its retest; stop past the sweep, target the closest 4-hour structure (swing) | VasilyTrader | XAUUSD
+TWP-01 | 1-minute ORB: the 9:30 New York 5-minute candle's range, a close out of it on the EMA 100 side with a 70% displacement, an engulfing candle back in its gap or demand; stop below the demand, 2R | Trade with Pat | XAUUSD
+TNK-01 | 4-hour close through a trend line (the last two lower swing highs; mirror), in on the next bar, stop under the breakout bar, trailed along the 20 SMA with no target (swing) | TraderNick | XAUUSD
+DOY-01 | 5-minute supply and demand: a break of structure, the 200 EMA beyond the zone the run started from, a wick into it that does not close inside, in on that candle's break; stop past the zone, target the run's high | Doyle Exchange | XAUUSD
+TNU-03 | 15-minute liquidity grab of the last swing, a 5-minute close through the level built since and a retest that holds; stop past the grab, out on a close back through, target the next liquidity | Trading Nut (Aaron Luc) | XAUUSD
+TNU-04 | London session sets the side; after 7:30 New York a 1-minute close out of the 7:00-7:30 accumulation, a limit back at its edge; 30-pip stop, half at 30 pips with break-even, the rest at 75 pips | Trading Nut (Manuel) | XAUUSD
+FST-01 | 5-minute trend scalp: 1-hour EMA 8 / 21 side, 5-minute EMAs 8 / 13 / 21 fanned out, a pullback to the EMA 8; stop order 3 pips past the last five candles, stop 3 pips past the trigger bar, half at 1R, rest 2R | ForexSignals TV | XAUUSD
+PAV-01 | Volume profile rule: in a bullish (bearish) 1-hour structure a limit at the bottom (top) edge of yesterday's value area, stop past the low volume area, half at its point of control, the rest at the far edge | Price Action Volume Trader | XAUUSD
+SBT-01 | New York open on gold: three pushes to a new high (low) of the day around 9:30, a break in structure inside; 50 pips with a stop of at most 20 pips, out when the 8:00-11:00 window ends | Stacey Burke Trading | XAUUSD
+ARA-01 | 4-hour premium / discount side, a 15-minute sweep of a major high (low), a break of structure with an imbalance; a limit at the 71% retracement, stop at the leg's high (low), target its low (high) | Ara Kerbabian | XAUUSD
+TTC-01 | Five-wick test (1 hour): in a downtrend the fifth wick through the highest body since the last swing high is sold (mirror); stop one ATR beyond the wicks, about 1:1 | The Trading Channel | XAUUSD
+AKS-01 | Cypher pattern (4 hours): a B retracement of about half of X-A, a C leg beyond A; a limit at the 0.786 of X-C, stop beyond X, half at the 0.382 of C-D and the rest at the 0.618 (swing) | Akil Stokes | XAUUSD
+UKS-01 | 5-minute scalp: 200 EMA side, the Stochastic (14, 3, 3) turning out of oversold (overbought); stop 12.5% of the daily ATR, 2R, out when the Stochastic reaches the other extreme | UKspreadbetting | XAUUSD
+FXS-01 | Range breakout (1 hour): a range touched three times, a solid candle closing outside it, a limit back at the broken edge; stop at the range's middle, target the range's height beyond the edge | Forex Salary | XAUUSD
+TSH-01 | London open scalp: the Asian session's last half sets the side, the hour before London pulls back, a 30- and 15-minute candle close together that way; stop order at its far end, 1R | Tradesharpe | XAUUSD
+UMR-01 | London only: the Asian high (low) swept before London opens, a 5-minute break of structure the other way in London's first hour; stop past the last swing, 1:2 | Umar Punjabi | XAUUSD
+SPK-01 | 1-minute box scalp: each 5-minute block's high and low; the next candle closing outside it, stop past the breaking candle, 1.5R | Soheil PKO | XAUUSD
+DTR-01 | 15-minute Bollinger squeeze: a flat middle line and narrow bands, then widening bands, the money flow index past 50 and a close outside the band; out on a close back through the middle line | Data Trader | XAUUSD
+TLB-01 | 1-minute scalp: 20 / 50 / 100 moving averages stacked, a pullback under the 20 and a Williams fractal arrow; stop under the 50 (or the 100), 1.5R | TradingLab | XAUUSD
+TMA-01 | 1-minute Fibonacci scalp: a break of structure, a limit at the 0.618 retracement, stop at the 1.0, target the previous swing | The Moving Average | XAUUSD
+FXP-01 | London and New York ORB: the first 15-minute candle of each session, stop orders both ways (one cancels the other), stop on the far side, 1:2 | FX Playbook | XAUUSD
+DHN-01 | Gold mean reversion (1 hour): VWAP anchored at a major swing, beyond the 2nd deviation band a close back across the Kaufman adaptive average; stop on it and trailed, out at the VWAP (swing) | Commodities by Dhan | XAUUSD
+SCF-01 | 9:30 candle: a 1-minute close beyond the first 5-minute candle's high (low), a retest candle that trades back to it and closes away in the trade's colour; stop past the breaking candle, 2R | Scarface Trades | XAUUSD
+JGM-01 | 1-minute Heikin Ashi scalp, 10:00-12:00 New York: EMA 100 side, two flat-sided candles against it, a big doji; in at its close, stop past its wick, 1:1 | Jooviers Gems | XAUUSD
+TST-01 | London breakout: the four hours before London's open make the range, the first 30-minute close outside it; stop 2 range-widths away, target 3 | Trading Strategy Testing | XAUUSD
+RBF-01 | New York gold: the 06:00-10:00 candle's high (low) taken after 10:00, the sweep leg's last 1-minute fair value gap closed through (inverse FVG); stop past the sweep, 1:3, break-even at 1:1.5 | RBI Forex | XAUUSD
+DTR-02 | Supertrend (10, 3) and the 200 EMA agreeing (15 minutes); out when the Supertrend turns | Data Trader | XAUUSD
+BBM-01 | VWAP break and retest (5 minutes): a strong candle through the session VWAP, a rejection back at it, a close beyond the rejection candle; stop under the retest, 1:2 | Bullish Bull Master | XAUUSD
+HWP-01 | 4-hour candle range: a sweep of the previous 4-hour candle's low (high) closing back inside, a 15-minute break of the high made before the low; stop past the low, half at the previous candle's high, the rest at the 4-hour swing | HOLD with Priyank | XAUUSD
+TDN-01 | EMA 10 / 30 with Heikin Ashi (1 hour, 4-hour trend): after a pullback to an EMA the first Heikin Ashi candle of the trend's colour at a higher low; stop under the swing, out on the first opposite candle | Trader DNA | XAUUSD
+TSM-01 | MACD money map: daily MACD side, a 4-hour cross beyond 0.5 at least two candles old, a 1-hour histogram flip; swing stop, half at 2R and break-even, the rest out on the opposite cross (swing) | The Secret Mindset | XAUUSD
+TST-02 | Daily pivots with RSI 80 / 20 (15 minutes): a stop order at the next candle's low (high), stop at the nearest pivot beyond (the next one when very close), 1.2R | Trading Strategy Testing | XAUUSD
+TGG-01 | 20 EMA scalp (5 minutes): a green candle up through the EMA, a red one after it that holds, a stop order at its high; out on a close under the EMA, 1:3 of the distance to the EMA | Tanisha Garg | XAUUSD
+FSE-01 | 1-minute Parabolic SAR with Williams %R (140): %R leaves the -95 (-5) zone, the SAR flips, a candle of the trade's colour; stop at the SAR, 1:1.5 | Forex Strategy Explorer | XAUUSD
+TIQ-01 | Supertrend with CCI (5 minutes): a pullback that takes the CCI beyond -100 (+100) and back, a candle past the last opposite candle's body; stop beyond the Supertrend, 1.5R | TradeIQ | XAUUSD
+TDN-02 | MADX Cobra (1 hour): beyond the SMA 200 high / low zone a close out of the EMA 10 zone with ADX (5) over 40; stop and exit on the EMA 10 zone's far side | Trader DNA | XAUUSD
+TPR-01 | Ichimoku: a close beyond the cloud, the cloud ahead of that colour, conversion over base and the lagging span beyond the cloud; stop past the cloud, 2R | Trade Pro | XAUUSD
+TED-01 | EMA 8 / 9 crossing the 21 / 22 (15 minutes) with RSI beyond 60 (40) on the 200 EMA's side; stop at the Bollinger (21, 1) band, 1:6, out early on the 8 / 21 cross back | Trading Edge (PhonePe) | XAUUSD
+SKM-01 | Double Bollinger breakout (1 minute): in the two hours after the Asian, European or US open a close beyond both Bollinger (20, 2) and (4, 4 on the open); stop at the candle's end, 1:2, break-even at 1:1 | Straight Kim | XAUUSD
+TW2-02 | Gold: daily Heikin Ashi uptrend, a narrow 60-minute pullback with Stochastic below 30, out on a wide red candle | Trade With Trend | XAUUSD
+BJ2-03 | Gold: 1-hour structure, a 15-minute FVG retest, a 5-minute inverse FVG closed through, 2R | Bharat Jhunjhunwala | XAUUSD
+BB-07 | Liquidity sweep of previous-day high/low | _BBC | XAUUSD
+BB-08 | Previous-day high/low trap after 10:00 IST | _BBC | XAUUSD
+BB-09 | Value-area (volume profile) trap | _BBC | XAUUSD
+BB-10 | Gold 11:30-12:30 IST range sweep | _BBC | XAUUSD
+BB-11 | Forex 10:00 IST range trap | _BBC | XAUUSD
+BB-12 | 400 EMA trap (15m) | _BBC | XAUUSD
+BB-13 | 'Prop-firm' inside-body breakout | _BBC | XAUUSD
+BB-16 | Retracement-zone (Fibonacci 50-61.8%) sweep | _BBC | XAUUSD
+BB-17 | Order-block 50% trap | _BBC | XAUUSD
+YT-11 | Momentum loss into a swing level | Wysetrade | XAUUSD
+YT-14 | MA fan + engulfing / three-line strike, RSI 50 | The Moving Average | XAUUSD
+YT-18 | Heikin-Ashi colour change + RSI 50 | The Secret Mindset | XAUUSD
+XS-01 | Gold 1-minute EMA 5 / 12 cross on the EMA 200's side with RSI (21) beyond 50, London and New York only, the first four setups of a trending move; stop a few pips past the EMA 12, 1.5R | The Trade Meta | XAUUSD (YouTube 50, video SWjnka0EEW8)
+XS-02 | Gold 1-minute dual RSI: RSI 5 out of a dip under 30 (over 70) crossing RSI 21 beyond 50, on the EMA 21's side with the EMA 9 agreeing; stop past the pullback low (above the candle for sells), out on the RSI cross back | Modern Scalping | XAUUSD (YouTube 50, video Tibyfrx2s3A)
+XS-03 | Gold 5-minute four green (red) candles in a row, buy (sell) the break of the last candle's high (low); stop just past its other end; stop to cost at 1:1, then trailed one R behind; 12:00-22:00 IST | Forex Dham | XAUUSD (YouTube 50, video CCQNTpfr5Wg)
+XS-04 | Gold 1-minute EMA 50/100/150 fanned and sloped: pullback through the 50 testing the 100 (never the 150), buy (sell) the first candle back past the 50; stop just beyond the pullback, 1.5R | Trading Journal | XAUUSD (YouTube 50, video me6wp9ni614)
+XS-05 | Gold 1-minute Heikin Ashi: price on the EMA 21 side, Supertrend (21, 2.2) and two candles agreeing, enter after the first strong candle following a pullback to the EMA 21; stop behind the last swing, 1:1 | Modern Scalping | XAUUSD (YouTube 50, video 7wlw14cjMTc)
+XS-06 | Gold 1-minute EMA 50/150 trend: pullback to the EMA 150, Stochastic (5,5,5) cross in the zone, close back beyond the EMA 50; stop at the recent swing, 1.5R | Switch Stats | XAUUSD (YouTube 50, video WaYwPTFSKw4)
+XS-07 | Gold 1-minute Parabolic SAR flip with price beyond the EMA 50 and 200 (50 over 200 for longs); stop at the first dot of the new side, 1.5R | Daily Investments | XAUUSD (YouTube 50, video B4FxWsf8Uo8)
+XS-08 | Gold 5-minute New York open fade, short only: price above its level 3 hours before the open yet below the EMA 150, red close below the EMA in the first 15 minutes; stop and target 3 ATR | Transparent Fx Academy | XAUUSD (YouTube 50, video PSbjFBGT42U)
+XS-09 | Gold 1-minute smart-money session sweep: London sweeps the Asia high (low), New York sweeps London's; close back beyond the last candle run of the extreme (CISD), limit at 50% of the leg, stop past the extreme, 1:2 | The Simplified Trader | XAUUSD (YouTube 50, video 1r0serRLr2A)
+XS-10 | Gold smart-money 1-minute entry after a 5-minute swing sweep: structure shift with a fair value gap, entry at the gap, 10:00-11:00 New York; stop beyond the swing, 1:2, half off at 0.75R | The Trading Tiger | XAUUSD (YouTube 50, video guNBHgLPGyw)
+XS-11 | Gold 1-minute close back across the 10 EMA with the Stochastic RSI turning, retest then break of that candle's high (low); stop at the swing low (high), 1:2 | CoinSwitch  and Nifty Technicals by AK | XAUUSD (YouTube 50, video PYERl-R6G_0)
+XS-12 | Gold 1-minute rejection off the Linear Regression Curve (21) or EMA 21 in the 15-minute LRC/EMA trend; stop beyond the LRC, 1:1 | CoinSwitch  and Nifty Technicals by AK | XAUUSD (YouTube 50, video a1fQlYNsO84)
+XS-13 | Gold smart-money method on 1-minute entries: Asia/London/previous-day liquidity swept, 1-minute change of character, retrace into the fair value gap with a rejection candle; stop beyond the sweep, target the next liquidity | Trader Ralf | XAUUSD (YouTube 50, video wUc_ue9FzBY)
+XS-14 | Gold 1-minute Bollinger (30, 2) close beyond the band, then an engulfing or 60% reversal bar with RSI (14) crossing 25 / 80, against the move; stop 2 ATR, target 4 ATR, 3 trades a day from 10:15 to 14:00 IST | Dhan | XAUUSD (YouTube 50, video r4jFwxqAKrA)
+XS-15 | Gold 1-minute wick-liquidity scalp: the next candle takes a candle's wick and closes inside it, enter as its high (low) breaks, stop beyond it, 1:3 | The Sisodiya Trades | XAUUSD (YouTube 50, video MCnRBtcccE8)
+XS-16 | Gold 1-minute EMA 200 side, candle in the outer Bollinger (25, 2) zone, Stochastic (10, 3, 3) cross out of the extreme with a candle of the trade's colour; stop at the 3-deviation band, 1:1.5 | trader misterius | XAUUSD (YouTube 50, video y1yvfBjgOPU)
+XS-17 | Gold London / New York open pullback: 1h and 15m EMA 50/200 agree, 15m EMA 50 touch, 5-minute 60% wick or engulfing at the close; stop past 3 candles + 50 cents, $3 partial, 2R | XAUUSD STRATEGY | XAUUSD (YouTube 50, video qXelaVMAx44)
+XS-18 | Gold 2-minute EMA 21/50 pullback: close back beyond the EMA 21 with RSI (14) beyond 50, stop one tick past the candle, 1.5R, first 2.5 hours of London and 3 hours of New York (10 minutes after its open) | ForexMindsHub | XAUUSD (YouTube 50, video SbfkkAzO-i4)
+XS-19 | Gold 5-minute New York-open candle: first close outside its range, stop at the far end, 7R, one trade a session | SimplySafeFx | XAUUSD (YouTube 50, video 8vKkuh83Ar8)
+XS-20 | Gold 1-minute CCI (20) cross of +100 (-100) at market, 10-pip hard stop, then a 2 x ATR (14) trailing stop; New York open and London overlap only | Street Scalper | XAUUSD (YouTube 50, video H2QLMvoZM5w)
+XI-01 | Gold 15-minute Heikin Ashi pullback: the EMA 50 sloping, price comes to the 50 and the first no-wick candle closes back past it, in at the next open; stop at the 50, target the previous swing | The Moving Average | XAUUSD (YouTube 50, video ITi9HRzS__E)
+XI-02 | Gold 30-minute 5/8/13 EMA: the 5 crosses the 8, then a bar closes beyond all three EMAs; stop at the last swing, 1:2 | HowToTrade | XAUUSD (YouTube 50, video mHaKEqdS2lw)
+XI-03 | Gold 15-minute EMA 10/20 cross with CCI (20) on the same side of zero; entry at the close, stop at the last swing, 1.5R | Trading Data | XAUUSD (YouTube 50, video h6TnE7QClJg)
+XI-04 | Gold 15-minute Supertrend (10, 3) buy/sell flip with Supertrend (20, 5) already agreeing; stop at the recent swing, 1:1.5 | TradeIQ | XAUUSD (YouTube 50, video G-gSmebdahE)
+XI-05 | Gold 15-minute EMA 9/30 re-cross with the EMA 200 trend, buy (sell) the first close beyond the pullback's last swing; stop at the EMA 30, 1.5R | Soheil PKO | XAUUSD (YouTube 50, video OwQfHirmYrg)
+XI-06 | Gold 1-hour EMA 9/20 cross, sloping and separating, first pullback into the zone; enter the first close beyond the minor swing's body; stop past the pullback, 2R | Trading Data | XAUUSD (YouTube 50, video b3QPY08kxOc)
+XI-07 | Gold Asia opening range: first 30 minutes after 18:00 New York, a 5-minute close outside it, stop at the range midpoint, take profit 2.2, closed at 01:00 New York; no Sundays | QuantCrawler | XAUUSD (YouTube 50, video jHEXI0JQtn0)
+XI-08 | Gold smart-money 15-minute fresh range: structure break leaving a fair value gap, the gap respected by wicks, enter the close outside it; stop past that candle, 2:1; Asia, London and New York windows | Mulham Trading | XAUUSD (YouTube 50, video tD5apb1P55E)
+XI-09 | Gold 15-minute close beyond the EMA 20 with a MACD turn within 5 bars; stop beyond the recent swing, out on a close back through the EMA | BKTraders - Boris Schlossberg | XAUUSD (YouTube 50, video jmPCL3l08ss)
+XI-10 | Gold smart-money liquidity sweep of the previous day's high (low) on 1-hour closes: a 1-hour close back inside, stop just beyond the sweep, target the previous day's low (high) | Hitesh Thakran Unfiltered | XAUUSD (YouTube 50, video lSTHNrl-ZoM)
+XI-11 | Gold 1-hour RSI (14) regular divergence (new high / low, RSI lower high / higher low) with an engulfing or pin-bar confirmation; stop just beyond the divergence high / low, target the previous swing point | The Forex Geek | XAUUSD (YouTube 50, video gcISbgnD0lo)
+XI-12 | Gold 15-minute Bollinger (20, 2) W/M: band touch, second low sweeps the first, entry after two closes beyond the neckline, stop under the low, 1.25R on half, then trail on the middle line | HOLD with Priyank | XAUUSD (YouTube 50, video jSce35pRyCA)
+XI-13 | Gold 15-minute +DI/-DI cross in the London session with Chande momentum (50) over its EMA 50 and a close inside the Keltner lines; stop at the NNFX ATR line (3 x ATR), 1.5R | TradeSmart | XAUUSD (YouTube 50, video 0zOW0XTSBe8)
+XI-14 | Gold 1-hour Heikin Ashi entry after a pullback into the EMA 20 / 50 band, 4-hour EMA 20 / 50 trend; stop one tick past the pullback extreme, 1:2 | Pipnotion | XAUUSD (YouTube 50, video l4rv-5CF0e8)
+XI-15 | Gold 30-minute change of character: a close over the last lower high (1-hour EMA 200 side), limit buy at the broken level, stop below the lower low, target half the risk | Backtest Lab | XAUUSD (YouTube 50, video y42Xbf5nRVc)
+XP-01 | Gold 5-minute structure scalp: after the second break of structure, an engulfing candle back between the broken level and the low (high) before the break; stop past that low (high), half at 1:1 with break-even, the rest at 1:2 | P4 Provider | XAUUSD (YouTube 50, video hfogYlXlL2A)
+XP-02 | Gold 5-minute long run on one side of the 50 EMA, break through it, change of structure, then the retest of the broken swing; stop past the last structure, target the extreme the break made | SamTeeTrades | XAUUSD (YouTube 50, video B-IOU3IiU2A)
+XP-03 | Gold 1-hour EMA 50 trend, two or more pullback candles, engulfing swing candle entered at its close; stop beyond its swing, 1:2, only with room to the next 4-hour level | Asia Forex Mentor - Ezekiel Chew | XAUUSD (YouTube 50, video -Y26fS3DSB8)
+XP-04 | Gold 1-minute three-drive stop hunt at support: price sweeps below the support after a second bullish touch, then closes above the high it was pushed down from; stop at the support, target the previous high | Stock Menthol | XAUUSD (YouTube 50, video G5od4o3E9jU)
+XP-05 | Gold 1-hour pin bar (wick at least twice the body, body under 33%) with EMA 50/200 trend, 1.5 ATR stop beyond the candle, 2:1, out after 50 candles | CodeTrading | XAUUSD (YouTube 50, video z6OMf-HB5qE)
+XB-01 | Gold 15-minute break of structure (the last Williams fractal) either way, in on the next candle; 10-pip stop, 20-pip target (1:2), in again after a stop while the structure holds | EZ Forex | XAUUSD (YouTube 50, video 9-bbMUHqGBs)
+XB-02 | Gold Asian box (20:00 to midnight New York) broken by a 1-hour close, an hour back within $5 of the edge closing outside again; stop $3 past the retest inside the box, target the box height | XAUUSD Global | XAUUSD (YouTube 50, video ph0fkeIKbm4)
+XB-03 | Gold previous day's high / low stop orders at the new day's start (one cancels the other); stop 10% and target 25% of the previous day's range from the entry | Trading Steady | XAUUSD (YouTube 50, video aHbP0lXLZOs)
+XB-04 | Gold hourly breakout of the London 4-8 AM range: a candle opens inside and closes beyond it, enter on the next candle, stop at the opposite side of the range, 1.5R, skip a candle over 2x the previous ATR | Trading Steady | XAUUSD (YouTube 50, video MeCReaTLX2Q)
+XB-05 | Gold 5-minute 7:00 PM IST candle box: the first candle wholly outside it, enter at its close, stop just past the box's 50% line, 1:2 | The Trading Pinnacle | XAUUSD (YouTube 50, video SNqYE13u53Y)
+XM-01 | Gold previous day's high (low) broken, a 1-minute close back through the second fair value gap formed beyond it; stop past the high (low) since the break, 1:2 | Bankswithsam | XAUUSD (YouTube 50, video LldTbDYg9JI)
+XM-02 | Gold previous day's high (low) crossed: the first 1-minute red (green) candle at each fresh extreme beyond it, sold (bought) when the next candle breaks its low (high); stop past that candle, half at the swing the run started from, the rest at the next swing | Stock Learners | XAUUSD (YouTube 50, video wI9b968AvW8)
+XM-03 | Gold Asian range (05:30-09:30 IST) fake-out on 15 minutes in the 11:30-14:30 or 16:30-19:30 IST window, in on a 5-minute close through the last swing; stop past the fake-out, half at 2R with break-even, the rest at the range's far side, out by 21:30 IST | Satish K Finances | XAUUSD (YouTube 50, video qB8uKV5qkX4)
+XM-04 | Gold Asian session (8 PM New York): the pre-Asian 4-hour high (low) swept, a 1-minute break of the last low (high) with a fair value gap, in from the gap, stop beyond the sweep, 1:3, break-even at 1:1 | RBI FOREX | XAUUSD (YouTube 50, video zCnAzVSIGIA)
+XM-05 | Gold 15-minute fair value gap short after a swing high is taken and the swing low broken: limit at the first touch of the gap, stop above the gap, target the swing low (long side mirrored) | Tom Crown | XAUUSD (YouTube 50, video zwvtv0gBSdc)

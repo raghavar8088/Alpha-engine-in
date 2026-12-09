@@ -1,0 +1,93 @@
+{
+ "video": "edkFnZ0_1LU",
+ "channel": "VasilyTrader",
+ "title": "Simple GOLD XAUUSD Fibonacci Trading Strategy",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Fibonacci confluence-zone pullback with stop at the 1.272 extension of the last minor impulse and target at the nearest confluence zone, but impulse legs and confluence zones are judged by eye, entry is 'any level within the zone' and no timeframe default beyond daily. Read in full.",
+ "gave": "Fibonacci retracement confluence zone pullback, stop at 1.272 extension, target the closest confluence zone",
+ "strategies": [
+  {
+   "long_entry": "mirror of the short at a confluence demand zone (not shown)",
+   "short_entry": "sell on price testing a confluence supply zone, any level inside it",
+   "confirmation": "not stated",
+   "stop": "1.272 Fibonacci extension of the last minor impulse",
+   "target": "closest confluence zone from a retracement of that minor impulse",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Daily Fibonacci confluence-zone pullback, stop at 1.272 extension, target nearest confluence",
+   "category": "swing",
+   "timeframes": [
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "0.236, 0.382, 0.5, 0.618, 0.786"
+    }
+   ],
+   "summary": "Draw retracements on at least three major impulses, find where several levels cluster, sell (or buy) when price reaches that zone, put the stop at the 1.272 extension of the last minor impulse and target the nearest confluence zone.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Impulses",
+     "tag": "E",
+     "text": "Identify at least three significant impulse legs and draw retracements",
+     "quote": "you will need to recognize at least three impulses, and very often you will spot even more",
+     "t": "00:01:22"
+    },
+    {
+     "kind": "setup",
+     "label": "Confluence",
+     "tag": "E",
+     "text": "Look for zones where several Fibonacci levels align",
+     "quote": "we start looking for confluence zones.",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell in zone",
+     "tag": "E",
+     "text": "Sell when price approaches the supply confluence zone, at any level inside it",
+     "quote": "you can sell the market from any level within that zone",
+     "t": "00:04:12"
+    },
+    {
+     "kind": "stop",
+     "label": "1.272",
+     "tag": "E",
+     "text": "Stop at the 1.272 extension of the last minor impulse",
+     "quote": "Your stop loss will be based on a Fibonacci extension of that impulse.",
+     "t": "00:04:47"
+    },
+    {
+     "kind": "target",
+     "label": "Nearest zone",
+     "tag": "E",
+     "text": "Target the closest confluence zone",
+     "quote": "we will look for the closest confluence zone",
+     "t": "00:05:38"
+    }
+   ],
+   "gaps": [
+    "how impulse legs are chosen is subjective",
+    "how many levels make a confluence zone and the zone width",
+    "entry level inside the zone not fixed",
+    "no rejection trigger",
+    "buy side not demonstrated",
+    "same rules on 'any time frame', daily preferred"
+   ],
+   "similar_existing": [],
+   "similar_note": ""
+  }
+ ]
+}

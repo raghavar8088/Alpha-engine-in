@@ -42,6 +42,7 @@ from settings import YCI2_START_DATE, YCI2_START_T  # noqa: E402
 from settings import YCG2_START_DATE, YCG2_START_T  # noqa: E402
 from settings import YCG2B_START_DATE, YCG2B_START_T  # noqa: E402
 from settings import YG50_START_DATE, YG50_START_T  # noqa: E402
+from settings import YG100_START_DATE, YG100_START_T  # noqa: E402
 from settings import YC6_START_DATE, YC6_START_T  # noqa: E402
 
 log = logging.getLogger("premium.cycle")
@@ -76,6 +77,8 @@ def _yc_start(a) -> tuple[int, date]:
             import settings as _ST
             return _ST.YC6B_START_T, _ST.YC6B_START_DATE
         return YC6_START_T, YC6_START_DATE
+    if a.source == getattr(C, "YG100", None):
+        return YG100_START_T, YG100_START_DATE
     if a.source == getattr(C, "YG50", None):
         return YG50_START_T, YG50_START_DATE
     if a.source == getattr(C, "YCG2", None):
@@ -113,7 +116,7 @@ def _fresh_only(db, a, market: str, docs: list[dict]) -> list[dict]:
     """The 20-channel books enter only on fresh bars: a trade this desk has not recorded before is taken only if its entry
     bar is recent (settings.YC2_LATE_S for the market's group). After a stale or missing feed, or while the desk was down,
     bars that arrive late are used for indicators and exits, but never for new entries."""
-    if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None)) or not docs:
+    if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None)) or not docs:
         return docs
     known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
     late = time.time() - YC2_LATE_S.get(C.MONEY[market].group, 1200)
@@ -189,6 +192,57 @@ def _yg50_idle(db, a, market: str) -> bool:
     return (a.id, market) in _yg50_idle_books(db, [(a, market)])
 
 
+def _yg100_windows(db, a) -> list:
+    """The 'off' windows that apply to a YouTube 100 book: the collection's master switch plus its own."""
+    ctl = db.premium_meta.find_one({"_id": "yg100_controls"}) or {}
+    return list((ctl.get("master") or {}).get("off") or []) + list(((ctl.get("books") or {}).get(a.id) or {}).get("off") or [])
+
+
+def _yg100_gate(db, a, market: str, docs: list[dict]) -> list[dict]:
+    """YouTube 100 entry switches (premium_meta _id "yg100_controls", the shape of "yg50_controls": {"master": {"off":
+    [[from_t, to_t or None], ...]}, "books": {sid: {"off": [...]}}}): a trade this desk has not recorded yet is not taken
+    when its entry falls inside an 'off' window of the master switch or of its own. Recorded trades always stay, so their
+    stops, targets and forced exits run unchanged. No document means every switch is on."""
+    if a.source != getattr(C, "YG100", None) or not docs:
+        return docs
+    wins = _yg100_windows(db, a)
+    if not wins:
+        return docs
+    known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
+
+    def off(t) -> bool:
+        return any(w[0] <= t and (w[1] is None or t < w[1]) for w in wins)
+    return [d for d in docs if d["_id"] in known or not off(d["entry_t"])]
+
+
+def _yg100_idle_books(db, books: list) -> set:
+    """(account id, market) of the YouTube 100 books switched off right now (the master switch or their own) that have
+    nothing left to manage - no trade still unsealed. They are not replayed at all (no signals, no fills, no writes) and
+    do not widen the replay window of the market's other books. Such a book is replayed again from the cycle its switch
+    (and the master) is back on; entries inside the 'off' window stay refused by _yg100_gate. One read of the switches
+    per call; when in doubt every book runs as usual."""
+    ys = [(b[0], b[1]) for b in books if b[0].source == getattr(C, "YG100", None)]
+    if not ys:
+        return set()
+    try:
+        ctl = db.premium_meta.find_one({"_id": "yg100_controls"}) or {}
+        now = time.time()
+
+        def off(w) -> bool:
+            return any(x[0] <= now and (x[1] is None or now < x[1]) for x in ((w or {}).get("off") or []))
+        master = off(ctl.get("master"))
+        own = ctl.get("books") or {}
+        return {(a.id, mk) for a, mk in ys
+                if (master or off(own.get(a.id)))
+                and db.premium_trades.count_documents({"book": f"{a.id}|{mk}", "sealed": False}, limit=1) == 0}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def _yg100_idle(db, a, market: str) -> bool:
+    return (a.id, market) in _yg100_idle_books(db, [(a, market)])
+
+
 def _v2_gate(db, a, market: str, docs: list[dict]) -> list[dict]:
     """Version 2 entry switches (premium_meta _id "v2_controls", the same shape as "ycg2_controls": {"master": {"off":
     [[from_t, to_t or None], ...]}, "books": {sid: {"off": [...]}}}): a trade this desk has not recorded yet is not taken
@@ -213,6 +267,7 @@ def _save_book(db, a, market, trades, m, overnight, start, final, live_day):
     docs = _fresh_only(db, a, market, docs)
     docs = _ycg2_gate(db, a, market, docs)
     docs = _yg50_gate(db, a, market, docs)
+    docs = _yg100_gate(db, a, market, docs)
     docs = _v2_gate(db, a, market, docs)
     return L.persist(db, a.id, market, docs, start.isoformat(), final, overnight)
 
@@ -597,7 +652,8 @@ def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, win
     and both passes compute the same trades (15 Nov 2026; this was the body of run_global's market loop)."""
     if not mine:
         return 0
-    idle = _yg50_idle_books(db, window if window is not None else mine)   # YouTube 50 books switched off, nothing open
+    idle = (_yg50_idle_books(db, window if window is not None else mine)   # YouTube 50 / 100 books switched off, nothing open
+            | _yg100_idle_books(db, window if window is not None else mine))
     if idle:
         mine = [b for b in mine if (b[0].id, b[1]) not in idle]
         if window is not None:

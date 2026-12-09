@@ -1,0 +1,50 @@
+{
+  "video": "vJr8L6VDOkQ", "channel": "Lewis Kelly", "title": "The Ultimate Daily Bias Trading Strategy (Insane Accuracy)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "A daily-bias method (previous day's wick/close pattern plus drawn liquidity) followed by a 5-minute entry that is 'order blocks, fair value gaps, whatever makes sense', with a stop below the low and 1:5. The bias reading and the entry both rest on judgement (draw on liquidity, 'manipulation', 'confirmation'); no objective trigger. Read in full; generic ICT, shown on a gold-like chart at 5 pm New York daily open.",
+  "gave": "ICT daily bias from the previous daily candle, wait for a manipulation then a 1m/5m shift, enter on an order block or FVG, stop below the low, 1:5",
+  "strategies": [
+    {
+      "name": "ICT daily bias from the previous daily candle, 5-minute order block / FVG entry after the manipulation, stop below the low, 1:5",
+      "category": "smc",
+      "timeframes": ["1d", "15m", "5m"],
+      "indicators": [],
+      "summary": "Read the previous daily candle: a wick beyond the prior day's low that closes back inside points up for the next day, a wick above the high that closes back inside points down, a close beyond the prior extreme points to continuation. On the new day wait for a manipulation against the bias, then for a shift on the 1m/5m, and enter at an order block or fair value gap with a stop beyond the low and a 1:5 target.",
+      "long_entry": "Bullish daily bias; after a manipulation lower and a bullish shift on the 1m/5m, enter on a bullish order block or fair value gap on the 5-minute chart.",
+      "short_entry": "Mirror for a bearish bias: manipulation higher, bearish shift, enter on a bearish order block or FVG.",
+      "confirmation": "Price shifts from bearish to bullish on the 5-minute and 1-minute chart after the manipulation.",
+      "stop": "Below the low (long) of the manipulation / entry zone, 'whatever makes sense'.",
+      "target": "1:5 risk to reward; the daily draw on liquidity (old highs, equal highs) is the level price should head to.",
+      "rr": "1:5",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Example of risking 1% of a 400K prop account ($4,000 to make $20,000).",
+      "session": "Looks at the London session for the entry; the daily open is 5:00 pm New York time.",
+      "market_conditions": "Days that follow indecisive candles give no read and are skipped.",
+      "avoid": "Days where the previous candle is indecisive.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "A fixed amount risked per trade.",
+      "claims": "Says the daily bias is about 95% accurate over six weeks.",
+      "rules": [
+        {"kind": "setup", "label": "Bull bias", "tag": "E", "text": "A daily candle that wicks below the prior day's low and closes back inside the range points to a bullish next day.", "quote": "we have a bullish daily candle that has wicked below the previous day's low and closed back inside of the range.", "t": "00:02:07"},
+        {"kind": "setup", "label": "Bear bias", "tag": "E", "text": "A daily candle that wicks above the prior high and closes back inside points to a bearish next day.", "quote": "So, you're looking for a wick above and a close", "t": "00:03:30"},
+        {"kind": "setup", "label": "Manipulation", "tag": "E", "text": "On the day, wait for a move against the bias before buying.", "quote": "I'm first waiting for a manipulation before I trade long.", "t": "00:19:43"},
+        {"kind": "entry", "label": "Entry zone", "tag": "E", "text": "Enter on the 5-minute chart at an order block or fair value gap.", "quote": "Usually I'm executing entries on the 5minut time frame. I'm looking at order blocks, fair value gaps, whatever makes sense.", "t": "00:20:24"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the low.", "quote": "My stop loss going to be below the low.", "t": "00:21:09"},
+        {"kind": "target", "label": "1:5", "tag": "E", "text": "Target five times the risk.", "quote": "I'm just targeting a one to5 risk-to-reward.", "t": "00:21:09"}
+      ],
+      "gaps": [
+        "Bias rules are examples, not a full table (what to do with inside days, closes beyond the prior extreme with a long wick)",
+        "No definition of the draw on liquidity or which fair value gap counts",
+        "What counts as a 'manipulation' and as the confirming shift",
+        "Which order block / FVG to pick when several exist",
+        "Exact stop placement ('whatever makes sense')",
+        "Daily open time used for gold and the entry session window",
+        "Exit if 1:5 is not reached"
+      ],
+      "similar_existing": ["XS-13", "BB-07", "TU-01"],
+      "similar_note": "Another ICT bias plus order block / FVG entry; differs by the previous-day wick and close table and the 1:5 target."
+    }
+  ]
+}

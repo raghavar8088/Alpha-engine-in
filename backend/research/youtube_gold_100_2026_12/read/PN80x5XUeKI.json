@@ -1,0 +1,120 @@
+{
+ "video": "PN80x5XUeKI",
+ "channel": "Ak forex trader ",
+ "title": "PDH & PDL Trading Strategy | Previous Day High & Low Backtesting (Part 1) #gold #akforextrader",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Entry depends on SMC judgements (change of character, 'inducement', 'first valid pullback') that are not defined objectively, and the 'first target 1:1, then 1:2 or 3' exit has no default final target.",
+ "gave": "A previous-day high/low liquidity sweep reversal entered on a lower-timeframe change of character, stop above/below the sweep high/low, first target 1:1 then 1:2 or 1:3",
+ "strategies": [
+  {
+   "name": "Gold: previous-day high/low sweep or close, lower-timeframe change of character entry, stop beyond the sweep, 1:1 then 1:2/1:3, day-end exit",
+   "category": "smc",
+   "timeframes": [
+    "1m",
+    "15m",
+    "daily levels"
+   ],
+   "indicators": [
+    {
+     "name": "Previous day high/low",
+     "settings": "session break lines, Kolkata time zone"
+    }
+   ],
+   "summary": "Mark the previous day high and low. When price takes one of them out (sweep or candle close) and the lower timeframe also sweeps, enter the reversal after a change of character, with the stop just beyond the sweep extreme. First target 1:1 then break even, then 1:2 or 1:3; close at day end.",
+   "long_entry": "After a previous day low sweep, buy when a lower-timeframe pullback high breaks and a candle closes above it (change of character); an 'inducement' may be needed if the higher timeframe closed rather than swept",
+   "short_entry": "After a previous day high sweep, sell when the first lower-timeframe pullback breaks and a candle closes below it",
+   "confirmation": "Higher and lower timeframe both swept: enter after change of character without inducement; otherwise also wait for inducement",
+   "stop": "Just above the high (short) or just below the low (long)",
+   "target": "First target 1:1, then 1:2 or 1:3",
+   "rr": "1:1 then 1:2 or 1:3",
+   "trailing": "not stated",
+   "breakeven": "Set break even after the first target (1:1)",
+   "sizing": "not stated",
+   "session": "Trade valid only until the day closes",
+   "market_conditions": "Only one side (high or low) of previous-day liquidity works per day",
+   "avoid": "After the level is taken out, price moves in favour, then breaks it and a candle closes beyond: no more entries on that level; a sweep allows one more entry",
+   "reentry": "One more entry if the second break is a sweep rather than a close",
+   "max_trades": "not stated",
+   "risk_rules": "Stop on invalidation, not an arbitrary pip count; example 1% risk",
+   "claims": "6 trades in 10 days, 5 hit targets, 1 stop loss (backtest by hand)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Level sweep",
+     "tag": "E",
+     "text": "A sweep or a candle close beyond the previous day high or low is valid for the first entry",
+     "quote": "if previous day low or previous day high sweep or candle close, both valid for entry",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "filter",
+     "label": "No second break",
+     "tag": "E",
+     "text": "After a move in favour then a close beyond the level, no more entries on that level; a sweep gives one more try",
+     "quote": "after breakout previous day high or previous day low and move in our favor, after that move against and break high low and candle close then no entry",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "entry",
+     "label": "CHoCH entry",
+     "tag": "E",
+     "text": "When the lower timeframe also sweeps, enter after the first pullback breaks (change of character)",
+     "quote": "if first pullback break here, that means the change of character. So at the same time, you can take entry. Stop loss will be just above it.",
+     "t": "00:04:54"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just above the high for a short",
+     "quote": "you can take entry immediately after candle closing. Stop loss will be just above the high.",
+     "t": "00:10:02"
+    },
+    {
+     "kind": "target",
+     "label": "1:1 then more",
+     "tag": "E",
+     "text": "First target 1:1, then 1:2 or 1:3",
+     "quote": "The first target always one ratio one. And after that, you can set one ratio two or three.",
+     "t": "00:10:02"
+    },
+    {
+     "kind": "management",
+     "label": "Break even",
+     "tag": "E",
+     "text": "Move to break even after the first target",
+     "quote": "after first target we will set break even and first target always be one ratio one",
+     "t": "00:15:16"
+    },
+    {
+     "kind": "filter",
+     "label": "One side a day",
+     "tag": "E",
+     "text": "Only one side of previous-day liquidity is traded per day",
+     "quote": "in one day only one side of liquidity will be work",
+     "t": "00:07:10"
+    },
+    {
+     "kind": "exit",
+     "label": "Day end",
+     "tag": "E",
+     "text": "Close the trade at the day close, profit or loss",
+     "quote": "Means if the line appear here and they close, so we will just close this entry either it's profit or loss, anything.",
+     "t": "00:17:24"
+    }
+   ],
+   "gaps": [
+    "Change of character, inducement and 'first valid pullback' are not defined by code-able rules",
+    "Lower timeframe for entry is not fixed (1 minute and 15 minute shown)",
+    "Which of 1:2 or 1:3 is the final target and how much to close at each is not stated",
+    "Exact stop buffer not stated",
+    "Day boundary is the Kolkata time zone session break"
+   ],
+   "similar_existing": [
+    "TS-04"
+   ],
+   "similar_note": "Same family of liquidity sweeps at previous day levels; differs by CHoCH/inducement entry and 1:1 then break even"
+  }
+ ]
+}

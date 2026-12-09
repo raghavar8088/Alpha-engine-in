@@ -1,0 +1,36 @@
+{
+  "video": "9JEmsSItdt4", "channel": "TradingLab", "title": "The Strategy That Made Him $1.1 Million In 12 Months", "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full. Complete rules (Donchian 96 upper band touch, LWTI colour, volume above its MA, stop at the middle line, 2:1) but the Larry Williams Large Trade Index is a closed indicator whose formula is not given, and its colour rule cannot be coded from the video.",
+  "gave": "A 5-minute Donchian (96) band touch with LWTI colour and above-average coloured volume; stop at the middle line, 2:1",
+  "strategies": [
+    {
+      "name": "5-minute Donchian (96) upper/lower band touch with LWTI colour and volume over its 30 MA, stop at the middle line, 2:1",
+      "category": "breakout",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "Donchian Channels", "settings": "length 96"}, {"name": "LWTI (Larry Williams Large Trade Index)", "settings": "period 25, smoothing 20; formula not given"}, {"name": "Volume MA", "settings": "length 30"}],
+      "summary": "Price touches the Donchian upper band, the LWTI is green and the volume bar is green and above its moving average: buy. Stop under the middle line (or the recent swing low if the gap is huge), 2:1 target. Skip entries near major 1-hour support/resistance.",
+      "long_entry": "Price touches the upper band; LWTI green; volume above its MA line and green.",
+      "short_entry": "Price hits the lower band; LWTI red; volume above its line and red.",
+      "confirmation": "All three must be met.",
+      "stop": "Just below (above for shorts) the middle line; recent swing low if the band-to-middle gap is large.",
+      "target": "2:1 reward to risk.", "rr": "2",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Volume filter avoids consolidation.",
+      "avoid": "Entries close to major 1-hour support or resistance.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Larry Williams turned 10,000 into 1.1 million in 12 months (claim about someone else).",
+      "rules": [
+        {"kind": "setup", "label": "Donchian 96", "tag": "E", "text": "Donchian channel length 96 on the 5-minute chart.", "quote": "Go to the settings of the indicator and change the length to 96.", "t": "00:00:41"},
+        {"kind": "entry", "label": "Band touch", "tag": "E", "text": "Step 1 for a long: price touches the upper line.", "quote": "Step 1, you want price to come up and touch the upper red line.", "t": "00:05:07"},
+        {"kind": "filter", "label": "LWTI green", "tag": "E", "text": "The LWTI must be green for a long.", "quote": "Once that happens, the next step is you want the lwti indicator to be green.", "t": "00:05:07"},
+        {"kind": "filter", "label": "Volume", "tag": "E", "text": "Volume bars above the volume MA and green.", "quote": "Then finally you want the volume bars to be above the white line and also want that to be green.", "t": "00:05:07"},
+        {"kind": "stop", "label": "Middle line", "tag": "E", "text": "Stop just below the middle line.", "quote": "Usually you would just set your stop loss right bewlow the middle orange line.", "t": "00:05:48"},
+        {"kind": "target", "label": "2:1", "tag": "E", "text": "Take profit at 2:1.", "quote": "Once you have set your stop loss. Set your take profit at a 2:1 risk to reward ratio.", "t": "00:05:48"},
+        {"kind": "filter", "label": "Major levels", "tag": "E", "text": "Avoid entries near major 1-hour support/resistance levels.", "quote": "Once you have them done, do not enter trades close to those major levels.", "t": "00:07:13"}
+      ],
+      "gaps": ["LWTI formula and its colour rule not given", "Exact rule for the swing-low stop alternative", "Touch versus close at the band", "Distance counted as near a major level", "Exit if neither stop nor target hits"],
+      "similar_existing": ["RU-10"], "similar_note": "RU-10 also uses a Donchian channel with a stop at the middle/other band, but 30-minute with the 200 EMA; this adds LWTI and volume."
+    }
+  ]
+}

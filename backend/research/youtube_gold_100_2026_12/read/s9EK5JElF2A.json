@@ -1,0 +1,96 @@
+{
+  "video": "s9EK5JElF2A",
+  "channel": "Analysis With Rishabbh",
+  "title": "9,15 EMA Strategy in Gold | The Trade Room | XAUUSD Scalping Strategy | Forex Trading",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read the whole 11-minute transcript. It is one live 1-minute sell: rejection at a marked resistance plus a close under the EMA 9/15, stop above the high (max about 30-35 dollars), take profit at 1:1 or more (about 1:2, the swing low). The resistance is chosen by eye and the stop/target are given as alternatives.",
+  "gave": "a live 1-minute gold sell after a rejection at a hand-marked resistance and a close below the 9 and 15 EMA, stop above the high, target the swing low (about 1:2)",
+  "strategies": [
+    {
+      "long_entry": "not stated",
+      "short_entry": "Price rejects a marked resistance and closes below the 9 and 15 EMA on the 1-minute chart; sell.",
+      "confirmation": "Support/resistance marked on 5 minutes and tested several times (a hand-drawn level).",
+      "stop": "Above the high of the move, or above the big candle's high; maximum loss about 30-35 dollars.",
+      "target": "At the swing low; at least 1:1, about 1:2 shown.",
+      "rr": "1:1 or more; about 1:2 in the example",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "not stated",
+      "name": "1-minute EMA 9/15 rejection scalp: a tested resistance, a close below the EMAs, sell, stop above the high (30-35 dollars max), target the swing low (about 1:2)",
+      "category": "scalping",
+      "timeframes": [
+        "1m",
+        "5m"
+      ],
+      "indicators": [
+        {
+          "name": "EMA",
+          "settings": "9 and 15, close"
+        }
+      ],
+      "summary": "Mark an important resistance on 5 minutes that has been rejected several times; on 1 minute a rejection from it and a candle closing under the EMA 9 and 15 gives a sell.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "Key level",
+          "tag": "E",
+          "text": "An important resistance that the market has touched and rejected many times.",
+          "quote": "ye hai ek inportent rejistens soree saport naheen hai.",
+          "t": "00:02:14"
+        },
+        {
+          "kind": "entry",
+          "label": "Sell",
+          "tag": "E",
+          "text": "On 1 minute, with the rejection at the level and a close under the EMAs, sell.",
+          "quote": "eeemae ke neeche klojing bhee aapako dekhane ko mil rahaa hai. sinpal hamen kyaa karanaa hai? yahaan pe apanaa ek sel jo hai tred vo yahaan pe egjeekyoot karanaa hai.",
+          "t": "00:02:58"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "E",
+          "text": "The stop is above the high; the largest loss accepted is 30-35 dollars.",
+          "quote": "sinpal isake haaee kaa ham log kyaa karate hain? esael rakhate hain.",
+          "t": "00:03:41"
+        },
+        {
+          "kind": "stop",
+          "label": "Max loss",
+          "tag": "E",
+          "text": "Maximum loss 30 to 35 dollars.",
+          "quote": "apanaa maiksimam jo los ho sakataa hai vo ham lene vaale hain 30 se leke $35 ke aasapaas tak kaa.",
+          "t": "00:03:41"
+        },
+        {
+          "kind": "target",
+          "label": "Target",
+          "tag": "E",
+          "text": "Exit above 1:1 at the swing low.",
+          "quote": "yaanee 1:1 se jyaadaa kaa ham log yahaan pe risk rivord apanaa leke maarket se egjit honge.",
+          "t": "00:05:44"
+        }
+      ],
+      "gaps": [
+        "The resistance is hand-marked on 5 minutes; no rule defines it",
+        "'Close under the EMAs' - one candle, both lines, is assumed",
+        "Stop is above the high / the big candle high, alternatives",
+        "Target 1:1 'or more', then roughly 1:2 and a swing low: alternatives with no default",
+        "EMA type (exponential) and source assumed"
+      ],
+      "similar_existing": [
+        "TR-03",
+        "TR-04"
+      ],
+      "similar_note": "Same Trade Room 9/15 EMA idea as TR-03/TR-04, but this one is a 1-minute rejection scalp without the 3-candle rule"
+    }
+  ]
+}

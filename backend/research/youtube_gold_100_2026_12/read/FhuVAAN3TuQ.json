@@ -1,0 +1,114 @@
+{
+ "video": "FhuVAAN3TuQ",
+ "channel": "Omar Agag",
+ "title": "E.B.P- The most Profitable Candlestick Day Trading Strategy in 2026 [88.3% Win rate]",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Method 2 (4-hour engulfing bar, retrace entry, stop past the candle, target) is partly specified, but the entry level is offered as 25% or 50% by 'personal preference', the target as a high or any static R, and the lower-time-frame confirmation is judgement; method 1 is a daily draw-on-liquidity framing that needs a separate entry model he did not teach.",
+ "gave": "A 4-hour engulfing-bar play: after the bar, sell (buy) a retracement to 25% or 50% of the range with the stop beyond the bar, target a high/low or 1:2 to 1:3; method 1 only frames a daily target.",
+ "strategies": [
+  {
+   "name": "Gold 4-hour engulfing bar (sweep prior high/low, close past prior open): next-candle retrace to 25%/50%, stop beyond the bar, target a high or 1:2 (alternatives, no default)",
+   "category": "price_action",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Range divider (fib 25/50/75)",
+     "settings": "drawn over the engulfing bar's range; 25%, 50%, 75%"
+    }
+   ],
+   "summary": "A bearish (bullish) engulfing bar on the 4-hour chart is a sweep of the prior bar's high (low) that closes below (above) the prior bar's open. In the next candle he enters on a retracement into 25% or 50% of the range, with the stop beyond the engulfing candle and a target at an untouched high/low or a static R.",
+   "long_entry": "After a bullish 4-hour engulfing bar, the next candle retraces back into 25% or 50% of the range; enter there (on the lower time frame or on the bar close at about 50%).",
+   "short_entry": "Mirror: bearish engulfing, next candle rallies into 25% or 50%; he sells around the 25% in the NQ example.",
+   "confirmation": "Optional: a lower-time-frame market structure shift or an engulfing bar as a confirmation entry; extra liquidity pools taken adds confluence.",
+   "stop": "Beneath the engulfing candle's low (long) / above its high (short); on a long wick, just under the 75% level.",
+   "target": "An untouched high/low or fair value gap, or a static 1:1, 1:2 or 1:3; he does not give a default.",
+   "rr": "1:2 mentioned most (examples reached 1.73, 2, 2.55, 2.71 R)",
+   "trailing": "Mentions trailing the stop but gives no rule.",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "88% bullish / 83% bearish hit rate on the daily draw on liquidity, under 1,000 samples (method 1, daily).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "Bullish engulfing = price sweeps the prior bar's low and closes above the prior bar's open; bearish is the mirror (sweeps the high, closes below the open).",
+     "quote": "price sweeps the prior candle bars low and we close above the prior candle opening price that's it",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "timeframe",
+     "label": "4-hour",
+     "tag": "E",
+     "text": "Method 2 uses the 4-hour bar, lower time frames possible.",
+     "quote": "we're going to be using the 4-Hour time frame and we could use time frames lower but I personally prefer the 4our",
+     "t": "00:16:55"
+    },
+    {
+     "kind": "entry",
+     "label": "Retrace 25/50",
+     "tag": "E",
+     "text": "In the next candle wait for a retracement back into 25% or 50% of the range; which one is personal preference.",
+     "quote": "if the next candle I'm typically looking for the market to have a retracement back into the 25% or to the 50%",
+     "t": "00:21:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Short at 25%",
+     "tag": "I",
+     "text": "In the NQ short example he sells around the 25% of the engulfing range.",
+     "quote": "we're going to put a short position on around the 25% we're going to put again our stop loss right above the candlebar high",
+     "t": "00:26:11"
+    },
+    {
+     "kind": "stop",
+     "label": "Candle stop",
+     "tag": "E",
+     "text": "Long stop beneath the engulfing candle's low.",
+     "quote": "typically you want to put your stop loss beneath the candle Bar's low and you typically want to Target something above market",
+     "t": "00:21:07"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short stop above the engulfing candle's high.",
+     "quote": "stop loss is typically right above the candle Bar's high",
+     "t": "00:24:48"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target an untouched high or a static reward multiple; no default.",
+     "quote": "you can do a static you know 1 to three one two to one whatever the case may be",
+     "t": "00:21:07"
+    }
+   ],
+   "gaps": [
+    "Entry level is 25% or 50% (preference) - no default",
+    "Which range the 25/50/75 divider is drawn over (engulfing bar high-low assumed) is not defined precisely",
+    "Whether entry is a limit at the level or a market order on a confirmation is open",
+    "Target has no default (high/low, FVG, or 1:1 to 1:3)",
+    "No trailing rule or break-even rule",
+    "Method 1 daily draw-on-liquidity has no coded entry (lower-time-frame models promised in another video)",
+    "Bias filter for choosing reversal vs continuation is judgement",
+    "No session or news filter"
+   ],
+   "similar_existing": [
+    "PT-04",
+    "TL-04"
+   ],
+   "similar_note": "Closest are engulfing-bar entries (TL-04 EMA/RSI engulfing, PT-04 4-hour inside bar); this one enters a fib-style retrace of the 4-hour engulfing bar, so none is the same."
+  }
+ ]
+}

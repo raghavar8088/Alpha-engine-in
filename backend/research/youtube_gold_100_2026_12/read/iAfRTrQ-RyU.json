@@ -1,0 +1,119 @@
+{
+ "video": "iAfRTrQ-RyU",
+ "channel": "CoinDCX",
+ "title": "Pivot Points Trading Strategy | Simple Intraday Strategy for Consistent Profits | CoinDCX",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Hindi (romanised). Complete: a reversal candle pattern at a daily traditional pivot line on the 5-minute chart, entry beyond the pattern with a $10 buffer, stop beyond the opposite end, targets 1:1 and 1:2. How near the pattern must be to the line is left to the eye (gap); generic crypto-led video, usable on gold. Read in full.",
+ "gave": "A 5-minute scalp: a hammer, engulfing (body at least 50% covered) or star pattern at a daily pivot line, entry and stop a fixed buffer beyond the pattern, half out at 1:1, the rest trailed or at 1:2",
+ "strategies": [
+  {
+   "name": "5-minute daily pivot lines: a hammer, engulfing or star at a line; entry and stop a $10 buffer beyond the pattern, half at 1:1, rest at 1:2 or a swing trail",
+   "category": "scalping",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Traditional pivots",
+     "settings": "daily, P/R1-R4/S1-S4 from the previous day's high, low and close divided by 3; every line is treated as support or resistance"
+    }
+   ],
+   "summary": "Plot the daily traditional pivot lines on a 5-minute chart. When a hammer, an engulfing (with at least half of the previous body covered) or a morning or evening star forms at a line, trade the other way: the entry is a buffer beyond the pattern's extreme and the stop a buffer beyond its opposite end. Half is booked at 1:1 and the rest at 1:2 or trailed on swing highs and lows.",
+   "long_entry": "Bullish pattern at a pivot line (hammer, bullish engulfing, morning star): buy a $10 buffer above the pattern's highest point",
+   "short_entry": "Bearish pattern at a pivot line (inverted hammer, bearish engulfing, evening star): sell a $10 buffer below the pattern's lowest point",
+   "confirmation": "A clear pattern; an engulfing counts only when at least 50% of the body is covered",
+   "stop": "$10 buffer beyond the pattern's other extreme (below the lowest low for a long, above the highest high for a short)",
+   "target": "First target 1:1, second 1:2",
+   "rr": "1:1 and 1:2",
+   "trailing": "After the first book, trail the rest on swing highs/lows (for a short, swing high to swing high)",
+   "breakeven": "After 1:1 the stop moves to cost (the entry) before trailing",
+   "sizing": "Two lots (or a multiple of two) so half can be booked at 1:1",
+   "session": "not stated; 5-minute intraday",
+   "market_conditions": "not stated",
+   "avoid": "Not every touch; only the clear pattern at a line; do not change the system",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "5-minute",
+     "tag": "E",
+     "text": "Run on the 5-minute chart (15-minute also mentioned).",
+     "quote": "5 minat 15 minat pe yah kaam aap karenge. philahaal main demonstret aapako 5 minat pe karoongaa",
+     "t": "00:05:06"
+    },
+    {
+     "kind": "setup",
+     "label": "Daily pivots",
+     "tag": "E",
+     "text": "Use the daily traditional pivot lines, computed from the previous day's candle (high, low, close divided by three).",
+     "quote": "usakaa haaee lo aur kloj divaaid baay three vaalaa jo leval hai usako peevot point ginaa jaataa hai",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "setup",
+     "label": "Lines as S/R",
+     "tag": "E",
+     "text": "Every pivot line is support when price is above it and resistance when below.",
+     "quote": "agar praais vo laain ke neeche hai to vah aapakaa rejistens hai. agar praais vo laain se oopar hai to vo aapakaa saport hai.",
+     "t": "00:03:38"
+    },
+    {
+     "kind": "filter",
+     "label": "Engulfing 50%",
+     "tag": "E",
+     "text": "An engulfing is valid only if at least half of the previous body is covered.",
+     "quote": "jab neeche se oopar maarket jaake enangalph kare to kam se kam kam se kam 50% bodee kaindal kee oopar honee chaahie.",
+     "t": "00:09:18"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry and stop buffers",
+     "tag": "E",
+     "text": "Long: buy a buffer above the pattern's high and stop a buffer below its low; short is the mirror.",
+     "quote": "entree aapakee paitarn kee agar baay entree hai to haaeeest point pe baphar rakh ke aur esael loest point pe baphar rakh ke",
+     "t": "00:17:34"
+    },
+    {
+     "kind": "entry",
+     "label": "$10 buffer",
+     "tag": "I",
+     "text": "The buffer is $10 (the crypto example).",
+     "quote": "haimar ke neeche chhotaa saa baphar rakhenge $10 kaa aur tred karenge sel kaa aur haimar ke oopar $10 kaa baphar rakh ke ham esael rakhenge.",
+     "t": "00:12:46"
+    },
+    {
+     "kind": "target",
+     "label": "Targets",
+     "tag": "E",
+     "text": "First target 1:1, second target 1:2.",
+     "quote": "pahalaa taaraget hamaaraa 1:1 hogaa doosaraa taaraget hamaaraa 1:2 hogaa",
+     "t": "00:13:26"
+    },
+    {
+     "kind": "management",
+     "label": "Half at 1:1, trail rest",
+     "tag": "E",
+     "text": "Book half at 1:1 and trail the other half on swing highs and lows.",
+     "quote": "1:1 men aadhaa kvaantitee aur baakee kaa aadhaa ham sving haaee sving lo yooz karake trel karate jaaenge.",
+     "t": "00:18:16"
+    }
+   ],
+   "gaps": [
+    "How close to the pivot line the pattern must be (the speaker accepts 'a little near')",
+    "The $10 buffer is for the crypto instrument shown; the gold buffer is not stated",
+    "Hammer vs inverted hammer pip/size definitions and the star pattern rules are not given",
+    "Which pivot lines to use is left open (all lines, no filter by trend)",
+    "Time of day, daily limit on trades and the 15-minute alternative are not stated",
+    "Whether the trailing-half or the 1:2 target is the default is not decided (both offered, 1:2 shown for the first 100 trades)"
+   ],
+   "similar_existing": [
+    "TC-13"
+   ],
+   "similar_note": "Pivot-line rejection like TC-13, but any line, 5-minute candle patterns and a fixed buffer"
+  }
+ ]
+}

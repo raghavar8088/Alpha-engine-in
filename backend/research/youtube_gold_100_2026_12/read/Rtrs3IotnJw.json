@@ -1,0 +1,80 @@
+{
+ "video": "Rtrs3IotnJw",
+ "channel": "TakePropips Trading Solutions",
+ "title": "Can This Simple 2-Indicator Gold Trading Strategy Actually Work? | XAUUSD",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (580 words, an advert for an EA). A 30-minute Bears Power zero-line plus Parabolic SAR side signal; the stop and take profit are offered only as alternatives (support/resistance or ATR multiplier, ATR or fixed R), with no Bears Power period or defaults.",
+ "gave": "M30 gold: buy when Bears Power above zero and SAR below price, sell the reverse; stop and target alternatives only",
+ "strategies": [
+  {
+   "long_entry": "Bears Power above zero and Parabolic SAR below the current price",
+   "short_entry": "Bears Power below zero and Parabolic SAR above the current price",
+   "confirmation": "not stated",
+   "stop": "Alternatives: key support/resistance zones or an ATR multiplier",
+   "target": "Alternatives: ATR-based, or a fixed risk to reward",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "False signals are still possible, especially in sideways markets",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold M30: Bears Power above/below zero with Parabolic SAR side (stop and target not fixed)",
+   "category": "intraday",
+   "timeframes": [
+    "30m"
+   ],
+   "indicators": [
+    {
+     "name": "Bears Power",
+     "settings": "period not stated"
+    },
+    {
+     "name": "Parabolic SAR",
+     "settings": "not stated"
+    }
+   ],
+   "summary": "Buy when Bears Power is above zero and the SAR is below the price; sell when Bears Power is below zero and the SAR is above. Stops and targets are left to the EA's dynamic options.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Buy",
+     "tag": "E",
+     "text": "Buy when Bears Power is above zero and the SAR is below price.",
+     "quote": "A buy signal is generated when Bears Power is above zero and the Parabolic SAR is positioned below the current price.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "Sell when Bears Power is below zero and the SAR is above price.",
+     "quote": "For a sell signal, Bears Power must be below zero while the Parabolic SAR is positioned above the current price.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop options",
+     "tag": "E",
+     "text": "Stop from support/resistance zones or an ATR multiplier (no default).",
+     "quote": "the EA can calculate stop loss levels based on key support and resistance zones or an ATR multiplier.",
+     "t": "00:02:15"
+    }
+   ],
+   "gaps": [
+    "Bears Power period and SAR step/maximum",
+    "No default stop",
+    "No default target",
+    "Whether signals fire on the crossing or every bar",
+    "Exit on opposite signal not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match"
+  }
+ ]
+}

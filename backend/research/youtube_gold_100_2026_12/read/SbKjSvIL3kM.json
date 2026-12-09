@@ -1,0 +1,97 @@
+{
+ "video": "SbKjSvIL3kM",
+ "channel": "Trade Pro",
+ "title": "Pivot Points With Accumulation/Distribution Trading Strategy Tested 100 Times",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Read in full. A 5-minute classic-pivot trade with an Accumulation/Distribution trend filter (line vs its 200 EMA), target S1/R1 with 1:1.5, but the stop is never placed ('setting that stop loss so that your risk is 1 to 1.5'); the creator notes the source video gave no stop. Tested on forex pairs, not gold.",
+ "gave": "A 5-minute pivot point strategy: A/D line vs its 200 EMA gives the side, short on a close below the pivot, target S1 at 1:1.5; stop undefined",
+ "strategies": [
+  {
+   "long_entry": "A/D line above its 200 EMA; price from beneath taps the pivot and closes above it; from above, buy right away on the pivot tap",
+   "short_entry": "A/D below its 200 EMA; price from above closes below the pivot; from beneath, short right away at the touch",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "S1 (shorts), R1 (longs)",
+   "rr": "1 to 1.5 for the test",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "5-minute pivot with A/D line vs 200 EMA: short on close below the pivot, target S1, 1:1.5 (stop not stated)",
+   "category": "intraday",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Accumulation/Distribution",
+     "settings": "with a 200 period EMA on it"
+    },
+    {
+     "name": "Pivot points",
+     "settings": "traditional, P, S1, R1 shown"
+    }
+   ],
+   "summary": "The A/D line below its 200 EMA allows shorts only (above allows longs). Short when price touches the pivot and closes below it; target S1 at 1:1.5. Longs mirror with R1.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "A/D line under its 200 EMA allows shorts only.",
+     "quote": "when the accumulation distribution line the yellow line is below the orange line you can only take short position",
+     "t": "00:02:20"
+    },
+    {
+     "kind": "setup",
+     "label": "Indicator",
+     "tag": "E",
+     "text": "The A/D line carries a 200 period EMA.",
+     "quote": "a 200 period ema on it",
+     "t": "00:01:33"
+    },
+    {
+     "kind": "entry",
+     "label": "Short close",
+     "tag": "E",
+     "text": "Short on the close below the pivot when price comes from above.",
+     "quote": "so in this example you're going to short on the close below the pivot",
+     "t": "00:03:04"
+    },
+    {
+     "kind": "entry",
+     "label": "Short touch",
+     "tag": "E",
+     "text": "From beneath, short at the touch if A/D is below its 200 EMA.",
+     "quote": "where price comes from beneath and touches the pivot you're just going to short right away when it touches",
+     "t": "00:03:45"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Short target S1 with a 1 to 1.5 risk reward.",
+     "quote": "essentially you're just targeting the s1 and i'm going to be doing a 1 to 1.5 risk award ratio for this test",
+     "t": "00:03:04"
+    }
+   ],
+   "gaps": [
+    "Stop placement is never stated",
+    "Pivot timeframe (daily assumed) not stated",
+    "Exit if neither target nor stop is hit",
+    "Source video's targets were vague (S1/R1 or R2/S2)"
+   ],
+   "similar_existing": [
+    "TST-02"
+   ],
+   "similar_note": "TST-02 trades daily pivots with RSI; this one adds an A/D vs EMA filter"
+  }
+ ]
+}

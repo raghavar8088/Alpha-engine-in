@@ -1,0 +1,10 @@
+{
+  "video": "r04XWQ8Lbxk",
+  "channel": "PineTrades",
+  "title": "Tradingview Secrets: The STC Indicator Strategy For 89% Profitable Trades",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Three indicators: UT Bot Alerts (key value 2, ATR period 1; its formula is not given), Schaff Trend Cycle by a named TradingView author (length 80, fast length 27; slow length and the upper/lower plot levels are not stated) and MACD with zero line. Entry long = UT buy, STC green and below its lower plot, MACD above zero; stop beyond the recent swing; 1.5R. The UT Bot formula and STC levels are not in the video. Shown on AUDJPY 1h, not gold. Read in full.",
+  "gave": "UT Bot buy + STC (80, 27) green below its lower plot + MACD above zero on the same candle (mirror for shorts); stop beyond the recent swing, 1.5R, on AUDJPY 1h",
+  "strategies": []
+}

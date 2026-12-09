@@ -1,0 +1,163 @@
+{
+ "video": "iLmF1DSP2Ls",
+ "channel": "Bull Barbie",
+ "title": "Battle-Tested 15-Minute ORB Trading Strategy for Nasdaq—Rules That Actually Work",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Entry (stop orders just outside the 15-minute opening range), stop (a couple of ticks beyond the other side) and target (just under a 1:1 of the range) are all spoken. Taught on Nasdaq futures at the 9:30 New York open; generic ORB, so it can be applied to gold at the New York open.",
+ "gave": "A 15-minute opening range breakout (first three 5-minute candles) with stop orders both ways, a VWAP-slope filter, break-even at half the range and a target just under 1:1",
+ "strategies": [
+  {
+   "long_entry": "Buy stop a hair above the high of the first 15 minutes (first three 5-minute candles), only after those candles have formed; VWAP should not be flat",
+   "short_entry": "Sell stop just below the low of the opening range (mirror, orders placed on both sides)",
+   "confirmation": "VWAP with a decent slope toward the breakout (not flat); volume on the break candle makes it an A trade instead of a B trade (optional)",
+   "stop": "A couple of ticks beyond the opposite side of the opening range",
+   "target": "Just a couple of ticks below one range-width (1:1) from the range edge",
+   "rr": "about 1:1",
+   "trailing": "Stop moves to just above entry when price reaches the first line (half the opening-range distance); the speaker said any further trailing is discretionary, not part of the rules",
+   "breakeven": "At half the range distance, stop to just above entry to cover commissions",
+   "sizing": "Sized so that about four failures in a week can be withstood (no formula)",
+   "session": "New York open, morning only (not the afternoon)",
+   "market_conditions": "VWAP sloping, not flat",
+   "avoid": "Entering before the first three 5-minute candles are complete; front-running the range",
+   "reentry": "Each direction may be played up to two times a day",
+   "max_trades": "Up to two per direction",
+   "risk_rules": "Cancel the opposite pending order once filled and place the stop there",
+   "claims": "Back-tested on Nasdaq this year: about 22% hit the stop, 22-23% hit the trailing stop, 55% hit the main target (a claim, not our result)",
+   "name": "New York open 15-minute ORB (first three 5-minute candles): stop orders just outside the range, stop just beyond the other side, target just under 1:1, break-even at half the range, two tries per direction",
+   "category": "breakout",
+   "timeframes": [
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "VWAP",
+     "settings": "anchored to the New York session open; must not be flat"
+    }
+   ],
+   "summary": "Mark the high and low of the first 15 minutes of the New York session, place a buy stop just above and a sell stop just below, and do not front-run. When one fills, the other becomes the stop, the target sits a couple of ticks short of one range away, and the stop moves just above entry when price reaches half the range.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Opening range",
+     "tag": "E",
+     "text": "The range is the high and low of the first 15 minutes of the session (one 15-minute candle, or the first three 5-minute candles).",
+     "quote": "This is the range of the first 15 minutes, the high and the low of that 15 minute candle.",
+     "t": "00:01:32"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Wait for range",
+     "tag": "E",
+     "text": "On the 5-minute chart no trade before the first three candles have formed.",
+     "quote": "So no matter what, I'm not taking this orb trade before those first three candles are formed.",
+     "t": "00:07:47"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy stop",
+     "tag": "E",
+     "text": "Place a buy stop just outside the top of the opening range.",
+     "quote": "It'll be just a hair outside of that level.",
+     "t": "00:09:11"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell stop",
+     "tag": "I",
+     "text": "A second stop order sits just outside the bottom of the range, so either break gets filled.",
+     "quote": "And then I can do another one down here just outside of that range.",
+     "t": "00:09:11"
+    },
+    {
+     "kind": "entry",
+     "label": "No front-run",
+     "tag": "E",
+     "text": "Leave the orders in place and wait; do not enter early on a bullish or bearish look.",
+     "quote": "We don't frontun the opening range. We leave our orders there and we wait.",
+     "t": "00:09:11"
+    },
+    {
+     "kind": "filter",
+     "label": "VWAP slope",
+     "tag": "E",
+     "text": "The session-anchored VWAP must not be flat and should slope toward the breakout.",
+     "quote": "I want to make sure that VWOP is not flat and it has a decent angle towards the breakout.",
+     "t": "00:13:58"
+    },
+    {
+     "kind": "management",
+     "label": "Cancel other",
+     "tag": "E",
+     "text": "When one side fills, cancel the opposite order and put the stop there.",
+     "quote": "we're going to cancel that order and then we're going to put our stop there.",
+     "t": "00:14:43"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Initial stop a couple of ticks beyond the other side of the opening range.",
+     "quote": "a couple ticks on the other side of that opening range. So, just below the low of the opening range.",
+     "t": "00:11:15"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target about 1:1 (one opening-range width), a couple of ticks short of it.",
+     "quote": "I'm basically targeting a 1 one just a couple ticks below the 1 one.",
+     "t": "00:11:15"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "When price reaches the first line (half the range), move the stop to just above entry.",
+     "quote": "When price hits the first line, and so this is half the distance of the opening range, that's when I'm going to move my stop loss.",
+     "t": "00:11:57"
+    },
+    {
+     "kind": "filter",
+     "label": "Volume",
+     "tag": "E",
+     "text": "Volume on the breakout candle upgrades the trade to an A trade (optional).",
+     "quote": "If you have volume on the break candle, that's a really really good confirmation that's going to make this an A trade instead of a B trade.",
+     "t": "00:14:43"
+    },
+    {
+     "kind": "risk",
+     "label": "Two tries",
+     "tag": "E",
+     "text": "Each direction may be taken up to two times in the morning.",
+     "quote": "I will play each direction up to two times.",
+     "t": "00:15:23"
+    },
+    {
+     "kind": "session",
+     "label": "Morning",
+     "tag": "E",
+     "text": "Only the morning opening range, not the afternoon.",
+     "quote": "I do want this to happen in the morning.",
+     "t": "00:15:23"
+    }
+   ],
+   "gaps": [
+    "How many ticks 'a hair' / 'a couple of ticks' are (for gold: dollars or points)",
+    "What counts as a 'decent angle' of the VWAP (no slope threshold)",
+    "Whether volume is required (stated as an optional upgrade)",
+    "The New York open for gold is taken as 9:30 New York; the video is about Nasdaq futures only",
+    "Whether the second try needs a retest or just a new break; how a try is counted",
+    "Position size formula; the discretionary swing-high trail the speaker used is not part of the rules",
+    "Time at which unfilled orders or open trades are cancelled/closed is not stated"
+   ],
+   "similar_existing": [
+    "FXP-01",
+    "TP-04",
+    "TWP-01"
+   ],
+   "similar_note": "Close to FXP-01 (two-way stop orders on the first 15-minute candle); differs by the 5-minute build, VWAP-slope filter, target just under 1:1, break-even at half the range and two tries per direction."
+  }
+ ]
+}

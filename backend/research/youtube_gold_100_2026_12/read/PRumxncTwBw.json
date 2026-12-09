@@ -1,0 +1,38 @@
+{
+  "video": "PRumxncTwBw", "channel": "Bulls, Bears and Backtests", "title": "The 1-Minute Scalping Strategy Nobody Talks About (Scalp Forex, Crypto, Indices, Stocks + More)", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (any market, one gold example) EMA 20 trend-resumption scalp. Read all of it. Three rules (slope of 30 degrees or more, four candles not touching the EMA, pullback and strong continuation candle), entry at the next open, stop at the swing and target the swing lows/highs are spoken; the target is a swing level with no ratio.",
+  "gave": "an EMA 20 slope, 4-candle separation and pullback-rejection continuation scalp on 1-15 minutes, stop at the swing, target the prior extreme",
+  "strategies": [
+    {
+      "name": "EMA 20 trend resumption (1/5/15-minute): slope 30 degrees or more, 4+ candles off the EMA, pullback and strong rejection candle; stop at the swing, target the prior extreme",
+      "category": "scalping",
+      "timeframes": ["1m", "5m", "15m"],
+      "indicators": [{"name": "EMA", "settings": "20, close"}],
+      "summary": "A clearly sloping EMA 20 (30 degrees or more), at least four candles that closed without touching it, then a pullback to the EMA followed by a strong rejection / continuation candle. Enter at the open of the next candle, stop beyond the swing high or low, and target the extreme of the move.",
+      "long_entry": "Mirror of the short: rising EMA 20, four or more candles above it, pullback to the EMA, strong bullish continuation candle; enter at the open of the next candle.",
+      "short_entry": "Falling EMA 20, four or more candles below it, price pulls back to intersect the EMA and gets a strong bearish rejection (bearish engulfing or a close below the previous candle's open); sell at the open of the next candle.",
+      "confirmation": "strong continuation / rejection candle",
+      "stop": "Just above the swing high (short) / below the swing low (long).",
+      "target": "The lows (short) or the highs (long).",
+      "rr": "not stated as a fixed ratio (examples 2.77, 7.1, 12.3)", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "clear sloping EMA showing a strong trend", "avoid": "flat EMA, fewer than four candles off the EMA", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "examples of 2.77, 7.1 and 12.3 to one risk to reward; calls the ratio 'insanely good'",
+      "rules": [
+        {"kind": "setup", "label": "EMA 20", "tag": "E", "text": "Exponential moving average with length 20.", "quote": "go to settings, change the length from 9 to 20.", "t": "00:00:01"},
+        {"kind": "timeframe", "label": "TFs", "tag": "E", "text": "Works on the 1, 5 or 15-minute chart.", "quote": "you can trade it on the 1-minute, the 5-minute, the 15-minute, whatever you", "t": "00:00:01"},
+        {"kind": "filter", "label": "Slope", "tag": "E", "text": "The EMA must have a clear slope showing a strong trend.", "quote": "We need a clear slope on the EMA showing a strong trend.", "t": "00:00:42"},
+        {"kind": "filter", "label": "30 degrees", "tag": "E", "text": "Rule of thumb for the slope is 30 degrees or more (trend angle tool).", "quote": "we're looking for a sloping EMA. We have that here. My golden rule of thumb is 30", "t": "00:00:42"},
+        {"kind": "filter", "label": "4 candles", "tag": "E", "text": "At least four candles close without touching the EMA.", "quote": "We need at least four candles to close without touching the EMA.", "t": "00:00:42"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Wait for a pullback to the EMA followed by a strong continuation candle.", "quote": "And we wait for a pullback to the EMA followed by a strong continuation candle, confirming the trend is resuming.", "t": "00:00:42"},
+        {"kind": "entry", "label": "Next open", "tag": "E", "text": "After the rejection candle (here bearish engulfing) enter at the open of the next candle.", "quote": "Price came up, wicked through, closed below, and we got a strong bearish engulfing candle there. I'm taking my short position at the open of this next candle.", "t": "00:01:28"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop just above the swing high.", "quote": "I would place my stop loss just above the swing high, and I would target the lows.", "t": "00:02:12"},
+        {"kind": "target", "label": "Lows", "tag": "E", "text": "Target the lows of the move.", "quote": "I would place my stop loss just above the swing high, and I would target the lows.", "t": "00:02:12"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "For longs the stop is below the swing low and the target the highs.", "quote": "and the stops below the swing low, and we targeted the highs", "t": "00:02:54"},
+        {"kind": "entry", "label": "Rejection candle", "tag": "I", "text": "On the gold example the bearish candle closes below the open of the previous candle and the trade is taken at the next open.", "quote": "The bearish candle closes below the open of the previous candle, and we take our trade at the open of the next candle", "t": "00:03:34"}
+      ],
+      "gaps": ["'strong continuation candle' is not defined (engulfing, close below previous open, or a strong move)", "which swing high/low and which lows/highs the target means", "how far the pullback must reach the EMA (touch, wick through, cross)", "the slope angle depends on the chart scale", "no session, no sizing, no max trades", "gold was one example among forex, platinum and others"],
+      "similar_existing": ["TGG-01"], "similar_note": "differs: TGG-01 is a 20 EMA scalp with a stop order at the candle high and 1:3 of the distance; this one needs a 30 degree slope and four off-EMA candles, enters at the next open and targets the prior extreme"
+    }
+  ]
+}

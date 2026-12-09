@@ -1,0 +1,10 @@
+{
+  "video": "E81ABLIFv6U",
+  "channel": "scalping day trading fx",
+  "title": "Best Tradingview Indicator For Scalping xauusd - Order Block Trading Strategy",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full. The method needs the paid-brand-free but closed-source LuxAlgo Smart Money Concepts indicator (order blocks, BOS, CHoCH) and the Braid Filter indicator; neither formula is given. Rules otherwise: stop beyond the order block, target 1:1.5 (method 1) or 1:2 (method 2 with a Ripster EMA cloud 20/50).",
+  "gave": "A 15-minute gold order-block retest after CHoCH and BOS, confirmed by a Braid Filter colour change and a candle close, with stop beyond the block and 1:1.5 or 1:2 targets.",
+  "strategies": []
+}

@@ -1,0 +1,156 @@
+{
+ "video": "Gqm_Oi1t9qE",
+ "channel": "Her Trading Journal",
+ "title": "How to enter trades with supply & demand (4 easy steps)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "States a trend filter, a break of structure, a zone tap with three entry types, a stop outside the zone and a 1:1 first target trailed toward 1:2. Generic (shown on NQ/ES futures), applies to gold; I read the whole transcript. Zone and break-of-structure details are left to the eye.",
+ "gave": "A 5-minute supply and demand method: trend, break of structure, tap of the most recent zone, aggressive/conservative/break-of-candle entry, stop outside the zone, 1:1 then trail to 1:2",
+ "strategies": [
+  {
+   "name": "5-minute supply and demand: trend, break of structure, tap of the most recent zone; stop outside the zone, 1:1 trailed toward 1:2",
+   "category": "price_action",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "Trade only a trending 5-minute market. After price breaks structure in the trend direction, the candle price pushed out of becomes the zone; wait for price to come back and tap it, then enter (aggressive, conservative or on a break of the candle), stop outside the zone, first target 1:1 and trail toward 1:2.",
+   "long_entry": "Price taps the most recent demand zone after an upside break of structure in a 5-minute uptrend",
+   "short_entry": "Mirror: tap of the most recent supply zone after a downside break of structure in a downtrend",
+   "confirmation": "not stated",
+   "stop": "Outside the zone",
+   "target": "1:1 first, trail up to 1:2",
+   "rr": "1:1 to 1:2",
+   "trailing": "Trail the position toward 1:2 (method not stated)",
+   "breakeven": "not stated",
+   "sizing": "Size is the only thing he controls; amount not stated",
+   "session": "not stated",
+   "market_conditions": "Trending market only",
+   "avoid": "Sideways markets; chasing a move that does not come back to the zone",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Says every trade that follows the four steps works; no figures",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Trade supply and demand only while the traded time frame is trending; no trade in sideways.",
+     "quote": "You can only trade supply and demand in a trending market.",
+     "t": "00:04:15"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5-minute",
+     "tag": "E",
+     "text": "Find the trend on the same time frame that is traded (5-minute for him).",
+     "quote": "I'm going to be looking solely at the fiveinut trend.",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "setup",
+     "label": "Break of structure",
+     "tag": "E",
+     "text": "Wait for a break of structure in the direction of the trend before any zone counts.",
+     "quote": "Not only am I waiting for a breaker structure, but I want to see a breaker structure in the direction of the trend that I'm anticipating the market to go in.",
+     "t": "00:05:39"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "E",
+     "text": "The zone is where price pushed out of: the last opposite candle at the base of the move.",
+     "quote": "So your zone is always going to be where price pushed out of.",
+     "t": "00:07:00"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone drawing",
+     "tag": "E",
+     "text": "Draw the zone box from the top of the wick to the bottom of the wick; use only the most recent zone.",
+     "quote": "I'm just going to draw a box around it from the top of the wick to the bottom of the wick.",
+     "t": "00:16:59"
+    },
+    {
+     "kind": "filter",
+     "label": "Most recent",
+     "tag": "E",
+     "text": "Use only the most recent zone.",
+     "quote": "This is the key word here, most recent demand.",
+     "t": "00:16:19"
+    },
+    {
+     "kind": "entry",
+     "label": "Aggressive",
+     "tag": "E",
+     "text": "Aggressive entry: enter as soon as price taps the zone.",
+     "quote": "An aggressive entry is when as soon as the market taps into your zone, you're hitting buy or sell just straight like that.",
+     "t": "00:08:29"
+    },
+    {
+     "kind": "entry",
+     "label": "Conservative",
+     "tag": "E",
+     "text": "Conservative entry: wait for the next 5-minute candle to close at the zone without invalidating it, in the trade direction.",
+     "quote": "you wait for that next five minute candle to close at your zone without invalidating it.",
+     "t": "00:09:10"
+    },
+    {
+     "kind": "entry",
+     "label": "Break of candle",
+     "tag": "E",
+     "text": "Break-of-candle entry: after the confirming candle closes, enter when the next candles break its high (low).",
+     "quote": "And then you're waiting for the next candles to come up and break the previous high of that bullish candle.",
+     "t": "00:09:10"
+    },
+    {
+     "kind": "setup",
+     "label": "No tap, no trade",
+     "tag": "E",
+     "text": "If price never comes back to tap the zone, skip.",
+     "quote": "But if it does not come back and tap this zone, and price decides to continue pushing up bullish, then there's just no trade.",
+     "t": "00:17:41"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop loss outside the zone.",
+     "quote": "Remember, our stop loss is always going to be outside of the zone.",
+     "t": "00:20:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Invalidation",
+     "tag": "E",
+     "text": "The zone stays valid as long as price does not break below (above) it.",
+     "quote": "as long as we don't come down here and break below this area, if price can hold this zone, I'm willing to take buys from this area.",
+     "t": "00:16:59"
+    },
+    {
+     "kind": "target",
+     "label": "1:1 then 1:2",
+     "tag": "E",
+     "text": "First target 1:1, then trail the position up toward 1:2.",
+     "quote": "1:1 for me is always my first target, and then I like to trail my position up to a 1:2.",
+     "t": "00:21:10"
+    }
+   ],
+   "gaps": [
+    "Break of structure is shown by eye; swing definition and whether a wick or a close counts is not stated",
+    "Which of the three entry types to use is a judgement ('how the candles are forming')",
+    "Stop buffer outside the zone not stated",
+    "How the trail from 1:1 to 1:2 works is not stated",
+    "Zone is wick to wick but he sometimes merges neighbouring candles for looks",
+    "Also says no candle should close inside the zone for an A+ setup (preference, not a hard rule)",
+    "No session or trade-count rule"
+   ],
+   "similar_existing": [
+    "BG-05",
+    "DOY-01"
+   ],
+   "similar_note": "Close to DOY-01 (5-minute supply and demand after a break of structure) but no EMA 200 filter and the entry is the tap itself, with 1:1 then 1:2."
+  }
+ ]
+}

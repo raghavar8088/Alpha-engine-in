@@ -1,0 +1,51 @@
+{
+  "video": "tXaYYXJoy7U", "channel": "TMT - Thought's Magic Trading", "title": "Best Asian Session Strategy for Gold | Morning 5:30 AM Strategy | XAUUSD Gold Trading", "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full. The 5:30 one-hour candle's high and low, the second candle's close side, a Fibonacci limit entry at 0.25 with the stop at 0.75 and a 1:2 target are spoken. Fib direction, the clock zone of 5:30 and the 1:2-or-1:3 target remark are left to gaps.",
+  "gave": "Mark the high/low of the 5:30 one-hour candle; if the next candle closes below the low, sell at the 0.25 level of a high-to-low fib with the stop at 0.75 and 1:2; a close above the high is the mirror buy",
+  "strategies": [
+    {
+      "name": "Gold 5:30 one-hour candle: the second candle closes outside it, fib limit at 0.25, stop at 0.75, 1:2",
+      "category": "breakout",
+      "timeframes": ["1h"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "drawn across the 5:30 candle's high and low; entry 0.25, stop 0.75"}],
+      "summary": "Mark the high and low of the 5:30 one-hour candle. The side on which the second candle closes sets the direction (close below the low = sell, close above the high = buy). Then a Fibonacci is drawn over the 5:30 candle and the trade is entered at the 0.25 level with the stop at 0.75 and a 1:2 target.",
+      "long_entry": "Second candle closes above the 5:30 candle's high; buy at the 0.25 level of the fib drawn low to high over the 5:30 candle, stop at 0.75.",
+      "short_entry": "Second candle closes below the 5:30 candle's low; sell at the 0.25 level of the fib drawn high to low over the 5:30 candle, stop at 0.75.",
+      "confirmation": "The close of the second candle beyond the 5:30 candle's high or low",
+      "stop": "At the 0.75 level of the fib",
+      "target": "1:2",
+      "rr": "1:2 (he also says '1 2 1 3' once)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Asian session morning, the 5:30 candle (clock zone not stated)",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "After the first trade hits its stop, a second trade in the same or the other direction can be taken when the next candle closes outside again",
+      "max_trades": "Two trades (the first, and a second after a stop-out)",
+      "risk_rules": "not stated",
+      "claims": "Says he is profitable and offers to show trade data; no numbers stated",
+      "rules": [
+        {"kind": "setup", "label": "5:30 range", "tag": "E", "text": "On the one-hour chart mark the high and low of the 5:30 candle.", "quote": "5:30 kaindal ko haaee lo maark karanaa hai apun ko sinpal haaee lo maark karanaa hai", "t": "00:02:14"},
+        {"kind": "entry", "label": "Second close", "tag": "E", "text": "Direction by where the second candle closes: below the low = sell, above the high = buy.", "quote": "lo kloj huaa to apan seling tred lete hain haaee kloj huaa to baay tred lete hain", "t": "00:02:14"},
+        {"kind": "setup", "label": "Fib draw", "tag": "E", "text": "Draw the Fibonacci from the high to the low of the 5:30 candle for a sell.", "quote": "ye 530 kaindal kaa haaee hai ye lo hai phibonaachee haaee se lo tak lagaaenge", "t": "00:02:14"},
+        {"kind": "entry", "label": "0.25 limit", "tag": "E", "text": "Sell at the 0.25 level.", "quote": "0.25 pe apun ko sel karanaa hai", "t": "00:02:58"},
+        {"kind": "stop", "label": "0.75", "tag": "E", "text": "Stop at the 0.75 level.", "quote": "aur 0.75 pe esael rakhanaa hai", "t": "00:02:58"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target 1:2 from the 0.25 entry and 0.75 stop.", "quote": "yahee stop los thaa 1 2 taaraget ye taaraget milaa", "t": "00:04:37"},
+        {"kind": "entry", "label": "Buy side", "tag": "I", "text": "Mirror: second candle closing above the high gives a buy.", "quote": "yahaan pe sekand kaindal oopar kloj huaa. phir apun baaing tred dekh sakate hain", "t": "00:02:58"},
+        {"kind": "management", "label": "Second try", "tag": "E", "text": "After a stop-out a second trade of the same kind can be looked for.", "quote": "ek baar esael gayaa to dobaaraa apun sekand sem sel men bhee tred dekh sakate hain", "t": "00:03:38"}
+      ],
+      "gaps": [
+        "Timezone of the 5:30 candle (title says morning; presumably IST, not stated)",
+        "Fib orientation: 0.25 sits on which side is not stated; by the spoken stop above entry for a sell it is measured from the low",
+        "Whether the 0.25 entry is a limit order and how long it stays valid is not stated",
+        "Target given as 1:2 but he once says '1 2 1 3'",
+        "Whether the 'second candle' is the next hour after 5:30 and what if the second candle closes inside is not stated",
+        "Exact re-entry rule after a stop (same side or either side) is only hinted",
+        "Daily trade cap and no-trade conditions not stated"
+      ],
+      "similar_existing": ["XM-03"], "similar_note": "Related to the Asian-range ideas (XM-03, XB-04) but a single 5:30 hourly candle with a 0.25/0.75 fib entry is not in any existing book"
+    }
+  ]
+}

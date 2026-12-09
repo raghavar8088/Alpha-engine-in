@@ -1,0 +1,182 @@
+{
+  "video": "q28aAHANDeU",
+  "channel": "Stock Burner and Devansh Rai",
+  "title": "From Zero to a Disciplined Trader | Beginner Trading Strategy Explained ft. Devansh Rai",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read all 72 paragraphs (a long interview; the strategy is shown on bitcoin/ethereum charts and is generic). The 200 moving average on 15 minutes sets the side, a trend line touched twice is traded on the third touch/breakout, stop beyond the breakout candle, target 1:2 minimum. Trend-line drawing is discretionary and the stop buffer and trailing are loose (gaps).",
+  "gave": "a 15-minute 200 MA side filter plus a trend-line break on the third touch, stop under the breakout candle, minimum 1:2 with a trail, entered on 1 minute",
+  "strategies": [
+    {
+      "long_entry": "Price above the 200 MA on 15 minutes; a trend line (resistance side) touched twice breaks upward on the third time; buy on the breakout candle (the 1-minute is used for the entry).",
+      "short_entry": "Price below the 200 MA on 15 minutes; a bearish trend line with more than two touches breaks down; sell on the breakdown candle.",
+      "confirmation": "At least two touches of the line before the third; the 200 MA side agrees; not in a sideways market.",
+      "stop": "Just beyond the breakout candle on 15 minutes (below its low for longs, above its high for shorts) with a slight buffer.",
+      "target": "The previous swing high/low (first target) for at least 1:2; the rest trailed.",
+      "rr": "minimum 1:2 (he reports 1:3 / 1:4 average)",
+      "trailing": "Trail the stop after the first target (to cost, then behind the structure); the 9/20 EMA is used to ride a large trend.",
+      "breakeven": "Stop to cost when the trade has moved (he keeps the risk at cost then lets it run to 1:3 or more).",
+      "sizing": "Never more than 25-30% of the account on any trade (leveraged crypto); his deployed capital is a few percent of total wealth.",
+      "session": "not stated",
+      "market_conditions": "Trending markets only; sideways markets need hedged non-directional work.",
+      "avoid": "Counter-trend trades against the 200 MA (he calls them 'not for everyone'); sideways markets.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Win rate about 33%, average risk-reward about 1:4 (1:3 minimum), profit of about 93 lakh rupees in 90 days; claims only.",
+      "name": "15-minute 200 MA side and a trend-line breakout on the third touch (entry on the 1-minute), stop beyond the breakout candle, 1:2 minimum",
+      "category": "price_action",
+      "timeframes": [
+        "15m",
+        "1m"
+      ],
+      "indicators": [
+        {
+          "name": "SMA / MA",
+          "settings": "200 (days/periods, 'de' moving average), on the 15-minute chart"
+        },
+        {
+          "name": "EMA",
+          "settings": "9 and 20, used to ride the trend (also kept on the chart)"
+        }
+      ],
+      "summary": "Above the 200 moving average only longs, below it only shorts (15-minute). Draw a trend line touched twice by the candles; the third touch or the breakout of that line is the entry, the stop sits just beyond the breakout candle, and the first target is the previous swing with at least 1:2.",
+      "rules": [
+        {
+          "kind": "filter",
+          "label": "200 MA side",
+          "tag": "E",
+          "text": "Below the 200 MA only bearish trades; above it only bullish ones.",
+          "quote": "200 de mooving evarej ke neeche hai to main apanaa trend aur pojeeshan berish saaid men plaan karataa hoon.",
+          "t": "00:09:46"
+        },
+        {
+          "kind": "filter",
+          "label": "No counter trade",
+          "tag": "E",
+          "text": "No bearish trade above the 200 MA and no bullish trade below it.",
+          "quote": "matalab agar 200 de oopar hogaa to ye berish tred naheen lenge. 200 de ke neeche agar maarket hogaa to ye bulish tred naheen lenge.",
+          "t": "00:09:46"
+        },
+        {
+          "kind": "timeframe",
+          "label": "15 minutes",
+          "tag": "E",
+          "text": "The chart for trend and trade lines is the 15-minute.",
+          "quote": "taaim phrem jo hai vo 15 minat kaa dekhanaa hai.",
+          "t": "00:11:09"
+        },
+        {
+          "kind": "timeframe",
+          "label": "1m entry",
+          "tag": "E",
+          "text": "He takes the actual entry and exit on the 1-minute chart.",
+          "quote": "lekin entree egjit main parsanalee mere eksapeeriyans ke rigaarding main singal minat pe entree egjit karataa hoon.",
+          "t": "00:11:09"
+        },
+        {
+          "kind": "setup",
+          "label": "Trend line",
+          "tag": "E",
+          "text": "A trend line must be touched twice; the third touch is the trade.",
+          "quote": "do baar kam se kam tach honee chaahie. teesaree baar pe aapako tred karanaa hai.",
+          "t": "00:30:12"
+        },
+        {
+          "kind": "entry",
+          "label": "Break",
+          "tag": "E",
+          "text": "The trade is the breakout of the line after two touches.",
+          "quote": "do baar jahaan pe ek trend laain pe kaindal tach hogee. do baar teesaree baar men aapako brekaaaut tred karanaa hai.",
+          "t": "00:26:42"
+        },
+        {
+          "kind": "entry",
+          "label": "Short setup",
+          "tag": "E",
+          "text": "Short: a trend line with more than three connections below the 200 MA; trade the breakdown.",
+          "quote": "jahaan pe teen baar se jyaadaa kanekt ho rahaa ho, vahaan pe aapako barish trend laain banaanee hai.",
+          "t": "00:36:29"
+        },
+        {
+          "kind": "entry",
+          "label": "Short break",
+          "tag": "E",
+          "text": "Where the line breaks down, take the trade.",
+          "quote": "pe brekadaaun hai vahaan pe tred le lenaa hai. oke. to, yahaan brekadaaun aayaa.",
+          "t": "00:37:13"
+        },
+        {
+          "kind": "stop",
+          "label": "Long stop",
+          "tag": "E",
+          "text": "Stop under the breakout candle on the 15-minute.",
+          "quote": "aur isee kaindal ke neeche stop los lagaaie 15 minat ke.",
+          "t": "00:26:42"
+        },
+        {
+          "kind": "stop",
+          "label": "Short stop",
+          "tag": "E",
+          "text": "A slight buffer beyond the 15-minute candle for the stop, with a down-side minimum 1:2.",
+          "quote": "jo 15 minat kee kaindal hai usakaa halkaa baphar deke aapane stop los plaan karanaa hai aur ek daaun saaid kaa minimam 1:2 kaa risk rivaard aapane rakhanaa hai.",
+          "t": "00:40:39"
+        },
+        {
+          "kind": "target",
+          "label": "First target",
+          "tag": "E",
+          "text": "The first target is the swing before the breakout, at least 1:2.",
+          "quote": "etaleest aapakaa pahalaa taaraget yahaan tak kaa hai. top tak kaa. ye aaegaa. haan. brekaaaut ke jo preeviyas jo sving hai.",
+          "t": "00:27:22"
+        },
+        {
+          "kind": "risk",
+          "label": "Min RR",
+          "tag": "E",
+          "text": "A trade is taken only when it offers at least 1:2.",
+          "quote": "so minimam jo main tred pholo pahale tred jo banaataa hoon jo bhee pahale minimam agar meraa tred 1 2 hai tabhee main us tred ko karoongaa.",
+          "t": "00:13:16"
+        },
+        {
+          "kind": "management",
+          "label": "Cost",
+          "tag": "E",
+          "text": "If the trade stalls, exit at cost; the focus is to bring the risk to cost then secure profit.",
+          "quote": "chalegaa to 1 3 de degaa. naheen bhee chalegaa to kost pe egjit ho jaaegaa.",
+          "t": "00:23:14"
+        },
+        {
+          "kind": "risk",
+          "label": "Capital",
+          "tag": "E",
+          "text": "Not more than 25-30% of capital in any trade.",
+          "quote": "25 se 30% se jyaadaa kaipital mat yooज़ karanaa kisee bhee tred men.",
+          "t": "00:16:05"
+        },
+        {
+          "kind": "filter",
+          "label": "Sideways",
+          "tag": "E",
+          "text": "No strategy makes money in a sideways market.",
+          "quote": "ek baat yaad rakhie koee bhee stretajee ho saaidavej maarket men kabhee paise banaa ke naheen degee.",
+          "t": "00:25:58"
+        }
+      ],
+      "gaps": [
+        "Which touches count as a trend-line touch (wick or body, tolerance) is not defined",
+        "Stop buffer ('halkaa baphar') has no size",
+        "Entry is 'on the breakout candle': close or break of its high is not stated",
+        "The trail after 1:2 (to cost, 9/20 EMA, structure) is not a fixed rule",
+        "200 'de' MA: simple vs exponential and the 15-minute 200 period are not stated exactly",
+        "Whether shorts require the same two-touch rule is by implication ('three or more connections')",
+        "Same speaker states a 1-minute entry but no 1-minute trigger rule"
+      ],
+      "similar_existing": [
+        "DR-01",
+        "DR-02"
+      ],
+      "similar_note": "Same channel and method as DR-01 (EMA 200 side + trend-line breakout, 1:2, 15-minute); a possible duplicate of it"
+    }
+  ]
+}

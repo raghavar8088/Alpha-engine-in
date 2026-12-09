@@ -1,0 +1,221 @@
+{
+  "video": "OOnvfrTfc48",
+  "channel": "The FX Desk",
+  "title": "I Tested the RSI Strategy on Gold 243 Times (It LOST 40%)",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. Fully specified RSI 30/70 hourly mean-reversion with ATR stop, 1:1 target and 24-hour time exit, plus a pre-chosen 200-hour MA trend filter. The speaker's own test shows the plain version lost and the filtered version was about break-even; two entries are given for that reason.",
+  "gave": "Hourly gold RSI(14) 30/70 fade with 1.5 ATR stop, 1:1 target, 24h exit, and a variant that trades only with the 200-hour moving average.",
+  "strategies": [
+    {
+      "long_entry": "RSI crosses below 30 on a closed candle; buy at the next candle.",
+      "short_entry": "RSI crosses above 70 on a closed candle; sell at the next candle.",
+      "confirmation": "not stated",
+      "stop": "1.5 x ATR(14) on the hourly chart.",
+      "target": "Same distance as the stop (1:1).",
+      "rr": "1:1",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "1% of the account at risk per trade.",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "Fading a strong trend (the speaker's conclusion).",
+      "reentry": "not stated",
+      "max_trades": "One trade at a time.",
+      "risk_rules": "not stated",
+      "claims": "243 trades over 2025 and Apr-Oct 2026: lost 40.3% in total (2026: 87 trades, 46% winners, -8.2%; 2025: 156 trades, 38% winners, -35%). A loss, not an edge.",
+      "name": "Gold 1h RSI(14) 30/70 cross fade, stop 1.5 ATR, target 1:1, close after 24 hours",
+      "category": "intraday",
+      "timeframes": [
+        "1h"
+      ],
+      "indicators": [
+        {
+          "name": "RSI",
+          "settings": "14"
+        },
+        {
+          "name": "ATR",
+          "settings": "14 (from the description)"
+        }
+      ],
+      "summary": "On closed one-hour gold candles, buy at the next candle when RSI crosses below 30 and sell when it crosses above 70. Stop 1.5 ATR, target the same distance, close after 24 hours.",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "H1 RSI",
+          "tag": "E",
+          "text": "One-hour gold candles with the standard 14-period RSI.",
+          "quote": "One-hour gold candles, with the standard fourteen-period RSI.",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "entry",
+          "label": "Cross",
+          "tag": "E",
+          "text": "When a candle closes and RSI crosses below 30 buy at the next candle; when it crosses above 70 sell.",
+          "quote": "When a candle closes and RSI crosses below thirty, buy at the next candle. When it crosses above seventy, sell.",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "stop",
+          "label": "ATR stop",
+          "tag": "E",
+          "text": "Stop 1.5 times the ATR (14, hourly).",
+          "quote": "The stop loss is one and a half times the average hourly range, the ATR. The target is the same distance, so every trade risks one to make one.",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "target",
+          "label": "1R",
+          "tag": "E",
+          "text": "Target the same distance as the stop (1:1).",
+          "quote": "The stop loss is one and a half times the average hourly range, the ATR. The target is the same distance, so every trade risks one to make one.",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "exit",
+          "label": "24h",
+          "tag": "E",
+          "text": "If neither stop nor target is hit after 24 hours close the trade.",
+          "quote": "If neither is hit after twenty-four hours,",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "management",
+          "label": "One trade",
+          "tag": "E",
+          "text": "One trade at a time; costs of 40 cents per ounce; 1% of the account at risk.",
+          "quote": "One trade at a time, forty cents per ounce in costs, and exactly one percent of the account at risk.",
+          "t": "00:02:02"
+        }
+      ],
+      "gaps": [
+        "ATR period (14) comes from the video description, not the spoken words",
+        "Whether a signal that arrives while a trade is open is ignored is implied by 'one trade at a time'",
+        "'Next candle' entry is taken as the open of the next hourly candle",
+        "No session or news filter ('No news filter, no session filter')",
+        "Lot-size formula only sketched (about 3.5 oz on $10,000 at 1%)"
+      ],
+      "similar_existing": [
+        "DT-03"
+      ],
+      "similar_note": "No other plain RSI 30/70 hourly fade on the list; included as a tested loser."
+    },
+    {
+      "long_entry": "RSI crosses below 30 while price is above the 200-hour MA; buy at the next candle.",
+      "short_entry": "RSI crosses above 70 while price is below the 200-hour MA; sell at the next candle.",
+      "confirmation": "not stated",
+      "stop": "1.5 x ATR(14).",
+      "target": "Same distance as the stop (1:1).",
+      "rr": "1:1",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "1% of the account at risk.",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "One trade at a time.",
+      "risk_rules": "not stated",
+      "claims": "29 trades in 19 months, about -1.9% in total with a worst drawdown of 7% (creator's test).",
+      "name": "Gold 1h RSI(14) 30/70 cross, only with the 200-hour MA trend, stop 1.5 ATR, target 1:1, 24h exit",
+      "category": "intraday",
+      "timeframes": [
+        "1h"
+      ],
+      "indicators": [
+        {
+          "name": "RSI",
+          "settings": "14"
+        },
+        {
+          "name": "ATR",
+          "settings": "14"
+        },
+        {
+          "name": "SMA/MA",
+          "settings": "200 hours (type not stated)"
+        }
+      ],
+      "summary": "Same RSI hourly rules, but buy oversold dips only when price is above the 200-hour moving average and sell overbought spikes only when price is below it.",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "H1 RSI",
+          "tag": "E",
+          "text": "One-hour gold candles with the standard 14-period RSI.",
+          "quote": "One-hour gold candles, with the standard fourteen-period RSI.",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "entry",
+          "label": "Cross",
+          "tag": "E",
+          "text": "When a candle closes and RSI crosses below 30 buy at the next candle; when it crosses above 70 sell.",
+          "quote": "When a candle closes and RSI crosses below thirty, buy at the next candle. When it crosses above seventy, sell.",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "stop",
+          "label": "ATR stop",
+          "tag": "E",
+          "text": "Stop 1.5 times the ATR (14, hourly).",
+          "quote": "The stop loss is one and a half times the average hourly range, the ATR. The target is the same distance, so every trade risks one to make one.",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "target",
+          "label": "1R",
+          "tag": "E",
+          "text": "Target the same distance as the stop (1:1).",
+          "quote": "The stop loss is one and a half times the average hourly range, the ATR. The target is the same distance, so every trade risks one to make one.",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "exit",
+          "label": "24h",
+          "tag": "E",
+          "text": "If neither stop nor target is hit after 24 hours close the trade.",
+          "quote": "If neither is hit after twenty-four hours,",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "management",
+          "label": "One trade",
+          "tag": "E",
+          "text": "One trade at a time; costs of 40 cents per ounce; 1% of the account at risk.",
+          "quote": "One trade at a time, forty cents per ounce in costs, and exactly one percent of the account at risk.",
+          "t": "00:02:02"
+        },
+        {
+          "kind": "filter",
+          "label": "200h MA",
+          "tag": "E",
+          "text": "Only buy oversold dips when price is above the 200-hour MA; only sell overbought spikes when price is below it.",
+          "quote": "Only buy oversold dips when price is above it. Only sell overbought spikes when price is below it.",
+          "t": "00:06:08"
+        },
+        {
+          "kind": "filter",
+          "label": "MA length",
+          "tag": "E",
+          "text": "The trend filter is the 200-hour moving average.",
+          "quote": "Before looking at any result, we chose one filter. The two hundred hour moving average.",
+          "t": "00:06:08"
+        }
+      ],
+      "gaps": [
+        "ATR period (14) comes from the video description, not the spoken words",
+        "Whether a signal that arrives while a trade is open is ignored is implied by 'one trade at a time'",
+        "'Next candle' entry is taken as the open of the next hourly candle",
+        "No session or news filter ('No news filter, no session filter')",
+        "Lot-size formula only sketched (about 3.5 oz on $10,000 at 1%)",
+        "Moving average type (SMA or EMA) not stated",
+        "Very few trades (29 in 19 months)"
+      ],
+      "similar_existing": [],
+      "similar_note": "Trend-filtered version of the plain RSI fade above."
+    }
+  ]
+}

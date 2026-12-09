@@ -1,0 +1,46 @@
+{
+  "video": "2Us2ROhCkTQ", "channel": "Trader Saket fx", "title": "My Best Trading strategy Revealed to pass prop Firms - Funding Rock Trades Breakdowns with Proofs", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all of it (Hindi, romanised). A gold fib-retracement pullback: draw the fib on the last 2-4 candle impulse, pick the 50/61/78 level that lines up with support/resistance/consolidation, and enter on the break of a reaction candle (doji, hammer, sweep) with 1:2 to 1:2.5 (up to 1:3). The level choice, the reaction candle and the stop placement are judgement and vary by example.",
+  "gave": "Fibonacci 38/50/61/78 zone + support/resistance/consolidation + a reaction candle on a lower timeframe; entry on the break of that candle, 1:2 to 1:2.5 target",
+  "strategies": [
+    {
+      "name": "Gold fib 50/61/78 pullback into prior S/R, reaction candle break entry, stop beyond the zone, 1:2 to 1:2.5 (15m/30m/1h, entry 1m-5m)",
+      "category": "price_action",
+      "timeframes": ["1h", "30m", "15m", "5m", "1m"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "drawn from the start of the 2-3 candle impulse to its end; levels 38, 50, 61, 78"}],
+      "summary": "Draw the fib over a recent impulse of two or three same-colour candles. Choose the 50, 61 or 78 level that coincides with a previous support, resistance or consolidation, then wait for a reaction sign (doji, hammer, liquidity sweep, trend-line break) on a smaller timeframe and enter on the break of that candle.",
+      "long_entry": "At the chosen fib level (with support/resistance/consolidation there), after a reaction candle such as a doji or hammer, buy on the break of that candle.",
+      "short_entry": "Mirror image: sell at the chosen level in a bear impulse retracement after the reaction candle, entry on its break.",
+      "confirmation": "A candle-stick pattern, trend-line break or other extra confirmation (doji, hammer, breakout, liquidity sweep with a close back above).",
+      "stop": "Beyond the zone: below the next/last fib zone (e.g. 78%), or beyond the reaction candle; he says the stop is sometimes large (80-100 pips).",
+      "target": "1:2 to 1:2.5 as his standard, 1:3 possible.",
+      "rr": "1:2 to 1:2.5",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "no lot-size rule stated",
+      "session": "not stated (examples in the Asian session and before London)",
+      "market_conditions": "He says it works in a trend and in a range.",
+      "avoid": "Does not open a new trade just around news; old trades may stay.",
+      "reentry": "not stated", "max_trades": "not stated",
+      "risk_rules": "He says he has no risk rule and no stop rule.",
+      "claims": "One trade gave 7% on a funded challenge; passed phase 1 and phase 2 with single trades.",
+      "rules": [
+        {"kind": "setup", "label": "Fib", "tag": "E", "text": "Draw the fib from where the bullish move started to the end of the impulse (opposite for sells).", "quote": "to aapako jo baay men phib lagaanaa hai vo yahaan se lagaanaa hai jahaan se aapakaa yoo no bul moov staart huaa hai", "t": "00:07:07"},
+        {"kind": "filter", "label": "Zone", "tag": "E", "text": "Pick the fib level (50, 61 or 78) that coincides with a recent support, resistance or consolidation.", "quote": "isake lie naa aapako teen cheejen chaahie. yaa to aapako dekhanaa hai saport yaa to rejistens yaa to kansolideshan reesent.", "t": "00:11:27"},
+        {"kind": "setup", "label": "Reaction", "tag": "E", "text": "At the zone a reaction sign is needed: a candlestick pattern, trend line, doji or hammer, or a breakout.", "quote": "koee kaindal stik paitarn banaa, koee trend laain banee yaa koee saain banaa dojee haimar is taaip kaa yaa phir koee brekaaaut huaa", "t": "00:08:31"},
+        {"kind": "entry", "label": "Break entry", "tag": "E", "text": "Enter on the break of the reaction candle and put the stop beyond it; target 1:2 to 1:3.", "quote": "isake brek pe le sakate ho stop los yahaan rakh sakate ho aur van too 2.5 van too 3 aap ijeelee kaich kar sakate ho", "t": "00:12:51"},
+        {"kind": "stop", "label": "Stop", "tag": "I", "text": "Stop at the last fib zone (78%) in the example, i.e. beyond the zone.", "quote": "main brek pe hee mostalee letaa hoon. stop los meraa thaa 78% men sem vah pahale vaale tred ke hisaab se end mainne olamost van too 2.5 isamen kaich kiyaa.", "t": "00:17:54"},
+        {"kind": "target", "label": "1:2.5", "tag": "E", "text": "His standard target is 1:2 to 1:2.5.", "quote": "main besikalee van too 2.5 hee karataa hoon.", "t": "00:17:54"},
+        {"kind": "risk", "label": "No rules", "tag": "E", "text": "He admits there is no fixed stop or lot-size rule; the stop can be large.", "quote": "thoraa saa stop los baraa hotaa hai risk lenaa kyonki koee risk rool naheen hai. stop los rool naheen hai.", "t": "00:24:14"}
+      ],
+      "gaps": [
+        "Which of 50/61/78 is chosen when several levels qualify (support/resistance is judged by eye)",
+        "What counts as an impulse of '2 to 3 candles' and on which timeframe",
+        "Which reaction candle is valid and the stop placement differs per example (zone edge, 78%, candle low, wick)",
+        "Entry timeframe (1m, 5m, 15m or 30m) is chosen per trade",
+        "Fib levels 38 used or not",
+        "Sizing, session, trade count and exits other than 1:2.5 (he also closed on a red candle before London)"
+      ],
+      "similar_existing": ["TL-04"], "similar_note": "fib retracement + candle reaction; not the same as the EMA 200 engulfing book"
+    }
+  ]
+}

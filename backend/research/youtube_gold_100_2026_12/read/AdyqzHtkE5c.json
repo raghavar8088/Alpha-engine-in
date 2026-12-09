@@ -1,0 +1,130 @@
+{
+ "video": "AdyqzHtkE5c",
+ "channel": "Ak Trading Zone",
+ "title": "Morning Star & Evening Star Strategy | How To Trade These Powerful Reversal Patterns (Forex & Gold)",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Read all 4 min. Defined three-candle pattern (third candle must close beyond 50% of the first), entry at the close, stop beyond the pattern's extreme, target the nearest swing high/low; shown on gold 4h.",
+ "gave": "Morning / evening star: entry at the third candle's close, stop beyond the extreme, targets the first and second swing",
+ "strategies": [
+  {
+   "name": "Gold 4h morning / evening star: entry at the close, stop beyond the pattern, target the nearest swing",
+   "category": "price_action",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [],
+   "summary": "A morning star is a bearish candle, a small middle candle and a bullish third candle that closes above 50% of the first. He buys at the close of the third candle, puts the stop under the pattern's low and targets the nearest swing high, then the next. The evening star is the mirror.",
+   "long_entry": "At the close of the third (bullish) candle of a morning star",
+   "short_entry": "At the close of the third (bearish) candle of an evening star",
+   "confirmation": "not stated",
+   "stop": "Under the pattern low (long) / over its high (short)",
+   "target": "First nearest swing high/low, second swing as extra",
+   "rr": "not stated (swing targets)",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Star rule",
+     "tag": "E",
+     "text": "Third candle must close above 50% of the first (morning star); below 50% for an evening star.",
+     "quote": "yah kamal kam apanee jo laast berish kaindal hai isake 50% eriyaa ke oopar kloj ho tab ham isako morning staar maanenge",
+     "t": "00:00:45"
+    },
+    {
+     "kind": "setup",
+     "label": "Evening star",
+     "tag": "E",
+     "text": "Evening star: the third bearish candle closes below the middle of the first bullish one.",
+     "quote": "agar yahee kaindal apane jo laast bulish kaindal hai usake 50% eriyaa ke neeche klojing degee to ham isako ivaning staar kanseedar karenge",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "entry",
+     "label": "At the close",
+     "tag": "E",
+     "text": "Buy at the close of the third candle.",
+     "quote": "aapane isakee klojing pe jahaan bhee yah klojing de aapane vahaan se isako baay kar denaa hai",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "entry",
+     "label": "Short at close",
+     "tag": "E",
+     "text": "Sell at the close of the evening star.",
+     "quote": "aur isakee klojing par aapane entree le lenee hai aur isakaa jo esael hai vah aapane is haaee ke oopar rakh denaa hai",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "stop",
+     "label": "Below low",
+     "tag": "E",
+     "text": "Long stop under the pattern's low (short: above its high).",
+     "quote": "isakaa jo stop los hai vah apane yah is lo ke neeche rakh ke",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "target",
+     "label": "First swing",
+     "tag": "E",
+     "text": "Target the nearest swing high (long).",
+     "quote": "isakaa jo pharst niyarest sving hai haaee hai usako aapane taaraget kar denaa hai",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "target",
+     "label": "Short target",
+     "tag": "E",
+     "text": "Short target is the last swing low.",
+     "quote": "laast lo hogee sving lo usako aapane taaraget karanaa hai",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "target",
+     "label": "Second swing",
+     "tag": "E",
+     "text": "A second target at the next swing.",
+     "quote": "sekand deepee hai vah aapane sekand kee sving lo dekh ke usako taaraget kar lenaa hai",
+     "t": "00:03:37"
+    },
+    {
+     "kind": "entry",
+     "label": "Alt 50% entry",
+     "tag": "E",
+     "text": "Option: wait for price to retest 50% of the star and buy there.",
+     "quote": "jaise hee maarket apane monistar ke 50% eriyaa men aae den aap isako baay karen",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "timeframe",
+     "label": "4h chart",
+     "tag": "I",
+     "text": "The gold example is a 4-hour chart.",
+     "quote": "yah phor aavar kaa chaart hai gold kaa",
+     "t": "00:02:09"
+    }
+   ],
+   "gaps": [
+    "Timeframe is not a rule, only the example is a 4h chart",
+    "Whether the stop sits at the third candle's or the whole pattern's extreme is read as the pattern low ('is lo')",
+    "Middle candle size is not defined (it may even close bearish)",
+    "No trend precondition stated",
+    "How the 50% retest entry is cancelled if not reached is not stated",
+    "Split between the first and second targets is not stated"
+   ],
+   "similar_existing": [
+    "TC-13"
+   ],
+   "similar_note": "Candle pattern with swing targets; no near twin on the desk."
+  }
+ ]
+}

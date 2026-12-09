@@ -1,0 +1,143 @@
+{
+ "video": "9hD4jlWdPgw",
+ "channel": "RamtinFX",
+ "title": "Fibonacci One Candle Strategy (Backtested 1000 Times)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry at the previous day's high or low, stop at the 0.8 / 0.2 Fibonacci level and target at the 1.4 / -0.4 level (2R) are all spoken, with a London and New York session filter. Generic (any market) video found by the gold search; the entry chart timeframe and order type are not stated.",
+ "gave": "Previous daily candle measured high to low with the Fibonacci tool: enter at the daily high (low), stop at 0.8 (0.2), target 1.4 (-0.4) for 2R, London and New York only.",
+ "strategies": [
+  {
+   "name": "Previous-day high/low Fibonacci one-candle: enter at the level in London/New York, stop 0.8 (0.2), target 1.4 (-0.4), 2R",
+   "category": "price_action",
+   "timeframes": [
+    "1d",
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "drawn on the previous daily candle, high to low (1 = high, 0 = low for buys as spoken)"
+    }
+   ],
+   "summary": "The previous day's candle is measured high to low with the Fibonacci tool. When price breaches the daily high (or low) during the London or New York session, a trade is taken at that level toward the 1.4 (or -0.4) extension with the stop at 0.8 (or 0.2), a fixed 2R. A level already breached no longer counts, and only one trade per daily range is taken.",
+   "long_entry": "Entry at the 1 level, the previous day's high, when price breaches it in the trading hours",
+   "short_entry": "Entry at the 0 level, the previous day's low, when price breaches it in the trading hours",
+   "confirmation": "not stated",
+   "stop": "Long: the 0.8 level. Short: the 0.2 level.",
+   "target": "Long: the 1.4 level. Short: the -0.4 level.",
+   "rr": "2R",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London and New York; no trades from 12:00 p.m. to 1:00 a.m. EST",
+   "market_conditions": "not stated",
+   "avoid": "Entries outside London and New York; a level that has already been breached",
+   "reentry": "Not stated (a stopped-out level is not retraded in the example)",
+   "max_trades": "One position per daily range; he takes no other trade once in",
+   "risk_rules": "not stated",
+   "claims": "About 60% win rate at 2R over thousands of backtested trades; 83% over the 5-winner, 2-loser session shown",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Daily range",
+     "tag": "E",
+     "text": "Measure the previous day's candle from high to low with the Fibonacci tool.",
+     "quote": "the first step for this system is going to be to measure the previous day's candle from high to low with the Fibonacci",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Buy at the daily high (the 1 level).",
+     "quote": "which is going to be the one level for the daily high",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Long stop at the 0.8 level.",
+     "quote": "the 0.8 for your stop loss",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "Sell at the daily low (the 0 level).",
+     "quote": "your entry is going to be at the zero level, which is the daily low",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short stop at the 0.2 level.",
+     "quote": "your stop loss at the 0.2 level",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "target",
+     "label": "Targets 2R",
+     "tag": "E",
+     "text": "Long target at 1.4, short target at -0.4, which is 2R either way.",
+     "quote": "with a profit of 2R per trade, and the short will look the same but inverse, again with a profit of 2R per trade",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "entry",
+     "label": "Breach trigger",
+     "tag": "E",
+     "text": "The trade is the breach of the daily high or low.",
+     "quote": "all we want to do is catch the breach of either the high or the low and anticipate the impulsive move to our",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "session",
+     "label": "Sessions",
+     "tag": "E",
+     "text": "Only London and New York sessions.",
+     "quote": "ideally we're only catching entries in London and New York sessions",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "session",
+     "label": "Dead hours",
+     "tag": "E",
+     "text": "Do not trade from 12:00 p.m. to 1:00 a.m. EST (low liquidity).",
+     "quote": "which is also why we want to avoid trading from the hours of 12:00 p.m.",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "filter",
+     "label": "Level used up",
+     "tag": "E",
+     "text": "Once the low has been breached it is no longer a valid level to trade.",
+     "quote": "that if this low has been breached, this is no longer a valid level to trade",
+     "t": "00:06:34"
+    },
+    {
+     "kind": "management",
+     "label": "One trade",
+     "tag": "E",
+     "text": "After the one position is taken no other trade is looked for; it is left to hit stop or target.",
+     "quote": "We don't need to look for any other trades. We simply already took our position, and we're simply going to let the outcome reveal itself",
+     "t": "00:05:07"
+    }
+   ],
+   "gaps": [
+    "The chart timeframe used to place the entry is not stated (backtest on 'lower time frames', 5-minute used only to check wicks)",
+    "Order type at the level (limit, stop or market) is not stated; the examples enter at the open of the breaching candle or at the level",
+    "Which time zone and clock hour closes the 'previous day' candle is not stated (only EST for the dead hours)",
+    "Whether the level must be touched or closed through, and what happens when both the high and the low are breached in the same session, is not stated",
+    "Whether a trade still open when the next daily range forms is kept is only shown by example (held until stop or target)"
+   ],
+   "similar_existing": [
+    "AF-04"
+   ],
+   "similar_note": "AF-04 also trades a prior-day high/low but needs a 5-minute close and two prior tests; this one is a fixed Fibonacci-level entry at the level with 2R"
+  }
+ ]
+}

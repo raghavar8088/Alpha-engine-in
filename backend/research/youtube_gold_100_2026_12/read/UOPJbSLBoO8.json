@@ -1,0 +1,41 @@
+{
+  "video": "UOPJbSLBoO8", "channel": "Booming Bulls", "title": "How to use RSI Indicator in Trading?", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. A 5-minute RSI (14) re-entry rule from outside 70/30 with a candle confirmation and a 1:2 target is shown on a Bank Nifty chart and on gold, but where the stop goes is never said (only 'put stop loss here'). The RSI divergence part is explicitly rejected by the speaker.",
+  "gave": "RSI (14) on the 5-minute chart: sell when RSI goes above 70 and comes back inside (buy for 30) on a candle of the trade colour, 1:2 target; stop place not stated",
+  "strategies": [
+    {
+      "name": "5-minute RSI (14) back inside 70 / 30 with a candle of the trade's colour, 1:2 (stop not stated)",
+      "category": "intraday",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "RSI", "settings": "14, close, levels 70 and 30"}],
+      "summary": "He uses RSI for reversal: when RSI goes outside the 70 or 30 band and returns inside, he sells (above) or buys (below) on a candle that agrees, a red candle for a sell. The target is 1:2.",
+      "long_entry": "RSI went below 30 and came back inside; buy on a green candle",
+      "short_entry": "RSI went above 70 and came back inside; sell on a red candle",
+      "confirmation": "a candle of the trade's colour (price action), not the indicator alone",
+      "stop": "not stated",
+      "target": "1:2",
+      "rr": "1:2",
+      "trailing": "not stated (he says holding could give a big target)",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "works better as reversal; he warns it fails when the market catches a trend",
+      "avoid": "selling just because RSI is high while the market trends; divergence (he says do not use it)",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "in his Bank Nifty week test 7 targets and 3 stop losses (a demo, not a result)",
+      "rules": [
+        {"kind": "setup", "label": "RSI 14", "tag": "E", "text": "RSI period 14, source close.", "quote": "But I say 14 is best that's why the number is kept here", "t": "00:02:46"},
+        {"kind": "timeframe", "label": "5 minute", "tag": "E", "text": "The RSI is used on the 5-minute chart.", "quote": "So, I have opened RSI in 5 minutes time frame", "t": "00:04:49"},
+        {"kind": "entry", "label": "Back inside", "tag": "E", "text": "Sell when RSI goes out of 70 and enters inside; buy from below 30.", "quote": "this is a better strategy to follow. Whenever it goes out of 70 And enters inside So, sell Buy from below", "t": "00:08:15"},
+        {"kind": "entry", "label": "Candle colour", "tag": "E", "text": "Enter on a candle of the trade's colour (a red candle for a sell), not on any candle.", "quote": "If the candle is like this Will you sell it You won't You need a red candle", "t": "00:11:39"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target is 1:2 from the stop.", "quote": "Then we will put stop loss here. So, 1 is to 2 Is easily achieved", "t": "00:06:11"}
+      ],
+      "gaps": ["where the stop goes", "whether the entry candle is the first one after RSI re-enters or any later one", "whether the target is exactly 1:2 or the exit is held", "how long after RSI re-enters a signal stays valid", "trend filter against the 'does not work in a trend' warning"],
+      "similar_existing": ["MA-04"],
+      "similar_note": "same RSI leaves-and-re-enters 70/30 idea as MA-04; this one is on 5 minutes with a colour candle and no stated stop"
+    }
+  ]
+}

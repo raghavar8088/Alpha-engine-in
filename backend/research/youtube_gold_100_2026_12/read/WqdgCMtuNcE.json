@@ -1,0 +1,40 @@
+{
+  "video": "WqdgCMtuNcE", "channel": "Brad Goh (The Trading Geek) and 2 more", "title": "How I Trade Market Structure Like a Pro (FULL Breakdown)", "language": "en",
+  "verdict": "concept",
+  "why": "Read all of it. A live multi-timeframe market-structure walkthrough on EUR/USD (generic, not gold-specific) that explains swing range, market shift, points of interest and an 'entry model', but the entry model is never defined in rules and the zones are chosen by judgement.",
+  "gave": "Top-down structure process (daily swing range, 4h, 1h), ranked supply/demand zones, and the outline of an entry model: sweep, market shift, pullback to the flip/demand zone, stop below the zone, target the next point of interest",
+  "strategies": [
+    {
+      "name": "Market-shift pullback to a demand/flip zone on 1h to 5m, stop below the zone, target the next supply zone (outline only)",
+      "category": "smc",
+      "timeframes": ["1d", "4h", "1h", "15m", "5m"],
+      "indicators": [],
+      "summary": "He maps the swing range top-down, picks a point of interest, then on the lower timeframe waits for a liquidity sweep, a market shift and a pullback to the zone that caused the shift. Stop goes below the zone and the take profit at the nearest supply zone.",
+      "long_entry": "After a liquidity sweep and a market shift, enter when price pulls back to the flip zone or the demand zone that led to the shift.",
+      "short_entry": "not stated (mirror implied by the bearish scenario he describes)",
+      "confirmation": "Entry model must be seen on the lower timeframe (non-negotiable); higher timeframe pattern optional.",
+      "stop": "Below the point of interest (zone) that is entered.",
+      "target": "Point of interest C, the nearest supply zone (he prefers the safest one).",
+      "rr": "not stated",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Wants a clear bias; if the idea is not obvious he stays out.",
+      "avoid": "Entering in the middle of nowhere before price reaches the 15 minute point of interest.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "none specific",
+      "rules": [
+        {"kind": "entry", "label": "Entry model", "tag": "E", "text": "After the sweep and market shift, wait for a pullback to the flip zone or demand zone that led to the shift.", "quote": "then I'm waiting for price to pull back to the flip zone or the demand zone that led to the market shift itself", "t": "00:35:46"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the point of interest entered.", "quote": "my stop loss will obviously be at a price point that invalidate my trade ideal, which is below the point of", "t": "00:31:28"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Take profit at the nearest supply zone (point of interest C).", "quote": "this is where I'm going to place my take profit all the way up here at point of interest C", "t": "00:31:28"}
+      ],
+      "gaps": [
+        "Definition of market shift beyond 'body close past the last internal low' and of a valid flip zone",
+        "Which zones count as points of interest and how they are drawn",
+        "Exact entry order type and trigger inside the zone",
+        "No R multiple, no time stop, no session",
+        "Bias is decided by judgement ('hit your head like a 2x4')"
+      ],
+      "similar_existing": ["BG-01"], "similar_note": "same family (structure, sweep, point of interest) but not defined in rules"
+    }
+  ]
+}

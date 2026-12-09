@@ -1,0 +1,34 @@
+{
+  "video": "mieguyQOe5k", "channel": "Trade Prime", "title": "My Simple 'TWO CANDLE' Strategy Works Better Than ANY Candlestick Pattern", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all of it. The close-position and close-comparison classification of candles is exact, and the trade example gives entry at the close of a strong candle breaking resistance, stop beyond its extreme and 1:1.5, but the support/resistance level and the market bias are judgement calls and the exit on 'sentiment change' is not defined. Shown on the S&P 500, generic for any market.",
+  "gave": "Two-candle sentiment (close in the top/mid/bottom third, close above/inside/below the previous range) used with support and resistance: buy a high-close bull candle breaking resistance, stop below its low, 1:1.5",
+  "strategies": [
+    {
+      "name": "Two-candle theory: high-close bull candle through resistance, stop below the candle low, 1:1.5",
+      "category": "price_action",
+      "timeframes": ["5m"],
+      "indicators": [],
+      "summary": "Each candle is classed by where it closes in its own range (upper, middle, lower third) and by whether it closes above, inside or below the previous candle's range. After a bullish bias, a strong close-high candle that closes above a resistance level is bought at the close with a stop below that candle's low and a 1:1.5 target; the mirror is sold at a support break.",
+      "long_entry": "A high-close bull candle (closes in the upper third and above the previous high) at the breakout of a resistance level: buy at the close",
+      "short_entry": "A low-close bear candle breaking below a support level after the trend has turned: sell",
+      "confirmation": "Bias from the preceding candles must support the trade",
+      "stop": "Below the low of the entry candle (long); above its high (short)",
+      "target": "1:1.5 risk to reward; exit earlier if the candle sentiment turns against the trade",
+      "rr": "1:1.5", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "A level with several touches and a bias that is building (not sideways)", "avoid": "Do not buy at the first strong candle in a sideways range; wait for the trend to develop",
+      "reentry": "A second entry is possible on another high-close bull candle if the first was missed", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "None with figures",
+      "rules": [
+        {"kind": "setup", "label": "Close position", "tag": "E", "text": "Divide a candle's high-low range into three equal parts and see in which third it closes.", "quote": "we divide the high low range of the candle into three equal parts", "t": "00:02:56"},
+        {"kind": "setup", "label": "Close compare", "tag": "E", "text": "A bull candle closes above the previous candle's high.", "quote": "A bull candle is a candle where the current candle's close is above the previous candle's high", "t": "00:05:47"},
+        {"kind": "filter", "label": "At resistance", "tag": "E", "text": "The strong candle must appear at the breakout of a resistance level.", "quote": "appeared at the breakout of this resistance level. It is a strong sign that the breakout should be successful", "t": "00:21:55"},
+        {"kind": "entry", "label": "Entry at close", "tag": "E", "text": "Buy at the close of the strong breakout candle.", "quote": "So, we enter a buy trade at the close of this candle. We keep our stop loss below the low of the candle.", "t": "00:21:55"},
+        {"kind": "target", "label": "1:1.5", "tag": "E", "text": "Target 1:1.5; leave early if sentiment changes.", "quote": "We will keep the targets at a 1:1.5 riskreward ratio. However, if the sentiment changes while we are in a trade, we will exit the trade.", "t": "00:21:55"},
+        {"kind": "entry", "label": "Short side", "tag": "E", "text": "Short when a low-close bear candle breaks a support level; stop above the high.", "quote": "This low close bare candle breaks below the support level. It is a strong bearish candle. Therefore, we can take a sell trade here.", "t": "00:26:56"}
+      ],
+      "gaps": ["How a support/resistance level is defined", "How bias (bullish, bearish, sideways) is scored over several candles", "What counts as 'sentiment changes' for the exit", "Short-side target not repeated", "Timeframe not fixed (5-minute shown on the S&P)"],
+      "similar_existing": [], "similar_note": "Candle-close breakout with a candle-low stop; no close match on the desk"
+    }
+  ]
+}

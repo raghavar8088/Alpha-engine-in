@@ -1,0 +1,48 @@
+{
+  "video": "coBMd1vk2Lo", "channel": "Chart Fanatics", "title": "The SIMPLE $10 Million ICT Blueprint They Don’t Want You To See (Forex Trading Strategy)", "language": "en",
+  "verdict": "complete",
+  "why": "Read all 59 minutes. Generic (any market) top-down order block / breaker framework: HTF swing leg + order block, LTF sweep of a swing low then break of the high that made it (breaker), stop under the swept low, target the external high, minimum 2R. Order block pick and 'discount' are loosely defined, so the gaps are long.",
+  "gave": "an HTF order-block pullback with an LTF breaker entry after a swing-low sweep, stop under the swept low, target the HTF external high, minimum 2R",
+  "strategies": [
+    {
+      "name": "Top-down order block + breaker: H4 range and order block, 15-minute sweep then break, stop under the swept low, target the range high, 2R minimum",
+      "category": "smc",
+      "timeframes": ["4h", "15m"],
+      "indicators": [],
+      "summary": "On the high time frame mark the swing low to the swing high that broke structure, and the order block (the down move before the break). When price pulls back into that order block in the discount, wait on the execution time frame for a swing low to be swept and the high that made it to be broken, and buy the breaker. Stop under the swept low, target the high time frame high, never less than 2R.",
+      "long_entry": "Price inside the HTF order block, in the lower half of the range. On the execution chart a swing low is taken out, then the high that generated that swing low is broken; the breaker block that forms is the entry.",
+      "short_entry": "Mirror: HTF downtrend, bearish order block in the upper part of the range, swing high swept, the low that made it broken, enter the breaker.",
+      "confirmation": "A large fair value gap / expansive move after the entry is described as proof the move is sponsored; double structure break is better than single.",
+      "stop": "Beyond the swept swing low (the low taken out before the break); alternatively just below the breaker.",
+      "target": "The HTF external range liquidity (the swing high that formed after the structure break); 2R minimum or the trade is skipped.",
+      "rr": "minimum 2:1",
+      "trailing": "not stated",
+      "breakeven": "At about 2R either take half off or move the stop to break even.",
+      "sizing": "Dynamic: more risk (2-3% instead of 1%) with more confluence.",
+      "session": "not stated",
+      "market_conditions": "Trending market with a pullback; in a hard trend the deep discount pullback may not come.",
+      "avoid": "Trades where the stop is wide and the target gives under 2R.",
+      "reentry": "Takes multiple shots if stopped; after a stop-out wait for a new break before entering again.",
+      "max_trades": "not stated",
+      "risk_rules": "Minimum 2R on every entry; 1% normal risk.",
+      "claims": "Says he made over 10 million in forex and crypto with it; need only win 33-40% at 2R.",
+      "rules": [
+        {"kind": "timeframe", "label": "Time frames", "tag": "E", "text": "H4 as the high time frame pairs with M15 as the execution time frame (daily with H1, weekly with daily or H12).", "quote": "If the H4 is my high time frame, my execution time frame becomes the M15.", "t": "00:06:19"},
+        {"kind": "setup", "label": "Swing", "tag": "E", "text": "Swings are three-candle swings.", "quote": "I use just a three candle swing system.", "t": "00:07:01"},
+        {"kind": "setup", "label": "Structure break", "tag": "E", "text": "A structure break is a candle close through the swing high.", "quote": "a market structure break means that we need to see a candle close through this high.", "t": "00:07:43"},
+        {"kind": "setup", "label": "Range", "tag": "E", "text": "Range = the swing low to the swing high that formed after the structure break.", "quote": "So you have the swing low and you take that all the way up to the swing high that formed after the market structure break.", "t": "00:19:05"},
+        {"kind": "setup", "label": "Order block", "tag": "E", "text": "Order block = the down move (one candle or the run of down candles) before the up move that broke structure.", "quote": "it's very simply the down move before a move that went up and broke market structures.", "t": "00:19:49"},
+        {"kind": "filter", "label": "Discount", "tag": "E", "text": "Longs only in the lower half of the range (discount).", "quote": "So that means longs probably higher probability in the lower part of the range.", "t": "00:16:54"},
+        {"kind": "entry", "label": "Sweep and break", "tag": "E", "text": "Inside the HTF order block wait for a swing low to be taken out and then the high that generated that swing low to be broken.", "quote": "I want to now see that swing low get taken out. And then I want to see the high that generated that swing low get broken.", "t": "00:27:30"},
+        {"kind": "entry", "label": "Breaker entry", "tag": "E", "text": "The breaker block that forms after the structure break is the entry.", "quote": "you now have your breaker block that forms right that's your entry.", "t": "00:29:41"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop under the swept low: if that low is taken out the idea is wrong.", "quote": "So I find having my stop here, like if if this low gets taken out, I'm wrong anyways.", "t": "00:31:05"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target the external range high.", "quote": "and then you can target that external range liquidity at the high.", "t": "00:24:44"},
+        {"kind": "risk", "label": "Min 2R", "tag": "E", "text": "Skip any setup whose reward to the target is under 2R.", "quote": "the riskreward has to be a minimum of 2 to one.", "t": "00:33:13"},
+        {"kind": "management", "label": "At 2R", "tag": "E", "text": "At 2R take half off or move the stop to break even.", "quote": "I'm I'm 2R. I drisk. So, I either take half off or I'll move my stop to break even.", "t": "00:31:05"}
+      ],
+      "gaps": ["Which candles form the order block when there are several (all of them or the last one)", "Which HTF pair to use on gold (H4/M15 is his example, not a rule for gold)", "Exact discount threshold (50% implied; 61.8/70.5 only mentioned)", "Whether the breaker is entered at its edge, on a retest or at market, and the buffer on the stop", "Whether the half-off or break-even choice is used (he says it depends on confidence)", "How long to wait after the order block is touched before the sweep must happen", "Mirror short rules are only implied (he shows a short example with the stop above the order-block swing high)"],
+      "similar_existing": ["BG-01", "DT-08"],
+      "similar_note": "Close to BG-01 (HTF structure, point of interest, LTF sweep); differs by the order-block-in-discount filter, the breaker entry and the swept-low stop with a 2R floor."
+    }
+  ]
+}

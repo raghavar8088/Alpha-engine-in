@@ -1,0 +1,10 @@
+{
+ "video": "rbDxGIXG8Jk",
+ "channel": "TradeIQ ",
+ "title": "Heikin Ashi RSI: This 1 Minute Scalping Trading Strategy Makes 1741% In Profit",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full. The entry needs the community 'Heikin Ashi RSI Oscillator by J Rogers' (formula not given; length 10, open smoothing 5) and an unnamed 'higher high lower low' labelling script; the EMA length is never stated. Stop is the recent swing and exits are a staged trail (break-even at 1:1, stop to 1:1 at 2:1).",
+ "gave": "A 1-minute (also 5 and 15) pullback scalp: EMA side, Heikin Ashi RSI in the overbought/oversold zone then a colour flip, no new higher high/lower low, swing stop and a staged R trail",
+ "strategies": []
+}

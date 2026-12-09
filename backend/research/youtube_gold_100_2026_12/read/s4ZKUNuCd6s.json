@@ -1,0 +1,48 @@
+{
+  "video": "s4ZKUNuCd6s", "channel": "The Trading School", "title": "The Most Powerful Fibonacci Setup for Beginner Traders in 2026 | Golden Phantom", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read in full (shown on Bitcoin, any timeframe, found by the gold search). The golden zone (0.5 / 0.618 / 0.786), the entry after a candle closes back out of the 0.5 side, the stop beyond 0.786 and the 1:2 target are spoken, but which impulse swing to draw the fib from is left to judgement ('a strong impulsive move') with no rule, and the stop is 'outside' with no buffer.",
+  "gave": "Fibonacci golden-zone pullback: draw on the impulse, wait for price to enter 0.5-0.786 and then a candle to close back outside 0.5, stop beyond 0.786, 1:2",
+  "strategies": [
+    {
+      "name": "Golden Phantom: pullback into the 0.5-0.786 Fibonacci zone, entry on a candle closing back out past 0.5, stop beyond 0.786, 1:2 (any timeframe)",
+      "category": "price_action",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "levels 0.5, 0.618, 0.786 only, drawn from swing to swing of the impulse, extended to the right"}],
+      "summary": "After a strong impulsive move he draws a Fibonacci on it and only cares about the 0.5 to 0.786 zone. He waits for price to pull back into the zone, show rejection, and a candle to close outside the 0.5 side; he enters there with the stop beyond the 0.786 level and a 1:2 target.",
+      "long_entry": "Uptrend impulse, fib drawn low to high; price returns into the 0.5-0.786 zone, rejects, and a candle closes back above the 0.5 level; enter long.",
+      "short_entry": "Downtrend impulse, fib drawn high to low; price returns into the zone, rejects, a candle closes back below the 0.5 level; enter short.",
+      "confirmation": "A confirmation candle after the rejection; RSI or moving averages are optional extras",
+      "stop": "Outside the golden zone, beyond the 0.786 level",
+      "target": "1:2 (he says 1:3 to 1:5 is possible, 1:2 the most probable)",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "A trending market with a strong impulsive move and a pullback",
+      "avoid": "No trade if price does not reach the zone; no entry just because price touched the zone, wait for the candle to come back out of the 0.5 side",
+      "reentry": "After a new impulse or a fresh high/low a fresh fibonacci is drawn and the same setup is taken again; if the low breaks, redraw",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "none stated as numbers",
+      "rules": [
+        {"kind": "setup", "label": "Golden zone", "tag": "E", "text": "Only the 0.5, 0.618 and 0.786 levels are used; the area between them is the golden zone.", "quote": "hamaaraa jo eriyaa hai 0.5, 0.618 aur 0.786 isee ko ham log", "t": "00:05:37"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Wait for price to pull back into the zone and reject; no trade if price does not reach it.", "quote": "agar praais is eriyaa tak gayaa hai aur yahaan se agar praais rijekshan le rahaa hai", "t": "00:05:37"},
+        {"kind": "entry", "label": "Close out 0.5", "tag": "E", "text": "Enter once a candle closes outside the 0.5 side of the zone after the pullback.", "quote": "jab us eriyaa ke baahar kaindal nikal jaae to vahaan se entree banaaie", "t": "00:14:10"},
+        {"kind": "stop", "label": "Beyond 0.786", "tag": "E", "text": "Stop beyond the 0.786 level.", "quote": "esael rakhie 0.786 ke oopar aur vahaan se aapako apane esael ke lie vet karanaa hai", "t": "00:14:10"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Hold until the trade reaches 1:2.", "quote": "jab tak praais aapako 1:2 kaa taaraget naa de de, tab tak aap is tred men baithe rah sakate ho", "t": "00:08:29"}
+      ],
+      "gaps": [
+        "How to choose the impulse swing (which high and low to draw from) is never defined",
+        "Timeframe not stated (he says any timeframe, shows 15m and 1h on Bitcoin)",
+        "Stop buffer beyond 0.786 and whether by touch or candle close not stated (a separate video is promised)",
+        "Whether 'rejection' needs a specific candle is not defined",
+        "The long-side stop rule is only implied by symmetry",
+        "Optional RSI / moving-average confluence is not specified",
+        "Whether entry is at the confirming candle's close or the next open is not stated"
+      ],
+      "similar_existing": ["BB-16", "TMA-01"], "similar_note": "Close to BB-16 (retracement-zone 50-61.8% sweep) but this uses 0.5-0.786 with a candle close back out of 0.5 and a 1:2 target"
+    }
+  ]
+}

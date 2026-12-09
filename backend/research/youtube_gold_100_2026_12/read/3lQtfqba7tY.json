@@ -1,0 +1,44 @@
+{
+  "video": "3lQtfqba7tY", "channel": "Stock Investment Academy by Amar Bhatia Sir", "title": "Heikin Ashi Strategy | Catch Trend Reversals Before They Happen", "language": "hi",
+  "verdict": "complete",
+  "why": "Generic (Indian stocks shown, works on any chart) Heikin Ashi doji reversal: a doji at the bottom, then a candle with open = low, entry on the break of that candle's high, stop at the doji low, exit on the first red Heikin Ashi candle; 15-minute chart for intraday. Short is the mirror. Exact doji size and tolerance for open = low are left open.",
+  "gave": "a 15-minute Heikin Ashi reversal: doji after a fall, next candle with no lower wick, buy its high break, stop at the doji low, trail the stop, exit on the first red Heikin Ashi candle; mirror for shorts",
+  "strategies": [
+    {
+      "name": "15-minute Heikin Ashi doji reversal: doji, next candle open = low, buy its high break, stop doji low, exit first red candle",
+      "category": "intraday",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "Heikin Ashi candles", "settings": "standard"}],
+      "summary": "After a run of red Heikin Ashi candles a doji appears at the bottom. If the next candle opens at its low (no lower wick), buy when that candle's high is broken. Stop goes at the doji low, the stop is trailed up, and the trade ends when a red Heikin Ashi candle forms at the top. Shorts are the mirror.",
+      "long_entry": "Heikin Ashi doji at the bottom of a fall, then a candle whose open equals its low; buy when that second candle's high is broken",
+      "short_entry": "After green candles a doji at the top, then a candle whose open equals its high; sell when that second candle's low is broken",
+      "confirmation": "both conditions: doji at the extreme, then open = low (long) or open = high (short); a doji alone is not enough",
+      "stop": "long: the doji's low; short: above (the doji high)",
+      "target": "no fixed target: exit when a red Heikin Ashi candle forms at the top (long), the mirror for shorts",
+      "rr": "his example showed about 1:3.5",
+      "trailing": "trail the stop up as price rises",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "a trend reversal after a clear fall (long) or rise (short)",
+      "avoid": "a doji where the next candle does not have open = low (long) or open = high (short); he waits for another candle instead",
+      "reentry": "if the next candle does not satisfy the condition, wait for one more candle and test again",
+      "max_trades": "not stated",
+      "risk_rules": "stops will be hit; says no strategy works 100% and expects 50-70% accuracy",
+      "claims": "50-60-70% accuracy; one example about Rs 190 profit against a Rs 55 stop",
+      "rules": [
+        {"kind": "timeframe", "label": "15m", "tag": "E", "text": "On intraday use the 15-minute chart with Heikin Ashi", "quote": "agar aap intraade yooज़ kar rahe ho to intraade men 15 minats chaart yooज़ karanaa", "t": "00:05:31"},
+        {"kind": "setup", "label": "doji bottom", "tag": "E", "text": "First condition: a doji at the bottom of the fall", "quote": "sabase pahalee kandeeshan hamen ek botam men dojee kaindal dhoondhanee hai", "t": "00:04:49"},
+        {"kind": "filter", "label": "open=low", "tag": "E", "text": "Second condition: the candle after the doji has open equal to low", "quote": "doosaree kandeeshan hai opan ikv too lo honaa chaahie", "t": "00:06:15"},
+        {"kind": "entry", "label": "high break", "tag": "E", "text": "Buy when the high of that second candle breaks", "quote": "usakaa haaee brek ho to ham baay karenge", "t": "00:06:15"},
+        {"kind": "stop", "label": "doji low", "tag": "E", "text": "Stop at the doji candle's low", "quote": "dojee kaindal kaa lo jo hogaa vo hamaaraa esael hogaa, stop los hogaa", "t": "00:06:15"},
+        {"kind": "exit", "label": "red candle", "tag": "E", "text": "Exit when a red Heikin Ashi candle forms at the top", "quote": "jaise hee oopar kee saaid ek red kaindal banegee, top par ek red kaindal banegee, vahaan par ham ise sel kar denge", "t": "00:06:57"},
+        {"kind": "management", "label": "trail", "tag": "E", "text": "Trail the stop up as price rises", "quote": "jaise-jaise ye oopar jaataa jaaegaa, ham apane stop los ko bhee trel karate jaaenge", "t": "00:07:37"},
+        {"kind": "setup", "label": "short doji", "tag": "E", "text": "Short: green candles first, then a doji at the top", "quote": "pahale to kuchh green kaindals milane chaahie hamen. phir green ke baad top par aapako ek dojee dhoondhanee hai", "t": "00:08:17"},
+        {"kind": "entry", "label": "short break", "tag": "E", "text": "Short when the low of the open = high candle breaks", "quote": "jahaan opan ikvals too haaee banaa usakaa lo brek kiyaa. ham vahaan short sel kar denge", "t": "00:09:40"}
+      ],
+      "gaps": ["how small the doji body must be", "how many red candles make the fall", "tolerance for open = low", "short stop exact level (above the doji high is implied)", "short exit rule (mirror of green candle is implied)", "swing (daily) version uses the same rules on the daily chart", "session"],
+      "similar_existing": [], "similar_note": "check Heikin Ashi books on the desk; none known with this doji + open=low trigger"
+    }
+  ]
+}

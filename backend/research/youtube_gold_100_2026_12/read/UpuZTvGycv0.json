@@ -1,0 +1,98 @@
+{
+  "video": "UpuZTvGycv0",
+  "channel": "LUMEN CHART",
+  "title": "How to use the CCI indicator like a trading wizard",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. Three CCI ideas (reversal, breakout, divergence) with no single default; the reversal setup gives a target of 5-10 pips as a range and a stop of half the target, 'reversal candles such as doji and hammer' are not defined, and the breakout and divergence ideas have no stop or target. The trend-filter wording (EMA going down -> only buys) appears reversed in the caption.",
+  "gave": "A 5-minute CCI(9) with +/-150 bands: reversal cross-back plus doji/hammer, target 5-10 pips, stop half the target; also a CCI +/-100 breakout and a divergence idea.",
+  "strategies": [
+    {
+      "long_entry": "CCI crosses up from -150, confirmed by a reversal candle (doji, hammer).",
+      "short_entry": "CCI crosses down from 150, confirmed by a reversal candle.",
+      "confirmation": "Reversal candles such as doji and hammer.",
+      "stop": "Half the distance of the profit target.",
+      "target": "5 to 10 pips.",
+      "rr": "at least 1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Optional 100-period EMA direction filter (caption wording unclear).",
+      "avoid": "Sideways ranges (CCI signals less reliable).",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "not stated",
+      "name": "CCI(9) +/-150 reversal with doji/hammer candle (5m), target 5-10 pips, stop half the target",
+      "category": "scalping",
+      "timeframes": [
+        "5m"
+      ],
+      "indicators": [
+        {
+          "name": "CCI",
+          "settings": "9, bands +/-150, CCI moving average off"
+        },
+        {
+          "name": "EMA",
+          "settings": "100 (optional trend filter)"
+        }
+      ],
+      "summary": "On the 5-minute chart set CCI to length 9 and bands to +/-150. Sell when the CCI crosses down from 150 and buy when it crosses up from -150, confirmed by a reversal candle such as a doji or hammer.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "CCI settings",
+          "tag": "E",
+          "text": "CCI length 9 with bands at 150 and -150, CCI moving average off.",
+          "quote": "the length of the CCI we adjust it to nine periods so that it adapts to faster price movements",
+          "t": "00:01:26"
+        },
+        {
+          "kind": "entry",
+          "label": "Reversal",
+          "tag": "E",
+          "text": "Sell when CCI crosses from 150 down, buy when it crosses from -150 up.",
+          "quote": "when the CCI crosses from 150 down we look for selling opportunities and when it crosses fromus 150 up we look for buying opportunities",
+          "t": "00:02:06"
+        },
+        {
+          "kind": "entry",
+          "label": "Candle",
+          "tag": "E",
+          "text": "Confirm with a reversal candle such as a doji or hammer.",
+          "quote": "to confirm these signals we use reversal candles such as dogee and Hammer",
+          "t": "00:02:06"
+        },
+        {
+          "kind": "target",
+          "label": "Target",
+          "tag": "E",
+          "text": "Capture 5 to 10 pips with at least 1:2 reward to risk.",
+          "quote": "our objective is to capture 5 to 10 Pips with a risk to reward ratio of at least 1 to2",
+          "t": "00:02:06"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "E",
+          "text": "Stop at half the distance of the profit target.",
+          "quote": "making sure to place a stop loss at half the distance of the profit Target",
+          "t": "00:02:06"
+        }
+      ],
+      "gaps": [
+        "Target is a range (5 to 10 pips) with no default",
+        "'Reversal candle' is not defined beyond doji and hammer",
+        "Pip size on gold not stated",
+        "The EMA trend filter says EMA going down means only buys, which looks reversed",
+        "Breakout (CCI near zero to over +/-100 with a strong candle) has no stop or target",
+        "Divergence strategy has no stop or target and needs 'key support and resistance'",
+        "Session not stated"
+      ],
+      "similar_existing": [],
+      "similar_note": "No CCI books on the list."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+ "video": "z7K7Q7mW3bw",
+ "channel": "Simplify Trend",
+ "title": "1 Minute Gold Scalping Strategy | 4 Rules + Real Chart Examples",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry (15m-1h zone, 1-minute sweep, FVG inversion, CISD), stop (10-12 pips beyond the last low) and exit (opposite swing liquidity, 1:2 secure) are spoken, but the higher timeframe zone is a marking judgement he does not define fully ('identifying the right zone is probably the only difficult part'). Read in full; gold XAUUSD.",
+ "gave": "1-minute gold scalp: 15m-1h zone, 1m liquidity sweep, FVG inversion plus CISD, stop 10-12 pips, target opposite swing, secure at 1:2",
+ "strategies": [
+  {
+   "long_entry": "After price reaches the zone and moves up, it returns to sweep that low; the last sell FVG of that move inverts bullish and a 1m CISD forms (either order); enter immediately.",
+   "short_entry": "Same rules in reverse.",
+   "confirmation": "Both the FVG inversion and the CISD are a must.",
+   "stop": "10 to 12 pips below the last low.",
+   "target": "Liquidity of the previously formed opposite structure swing (take profit at the shoulder).",
+   "rr": "at least 1:2 required before exit; liquidity target before 1:2 means skip",
+   "trailing": "not stated",
+   "breakeven": "At 1:2 move stop to break even; better close 80% there.",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Stop larger than 80 pips on the 1-minute; clear FVG against the trade after CISD; liquidity target closer than 1:2; chasing a missed entry; large bullish FVGs not yet mitigated.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Examples show 5x and 9x reward trades; no win rate.",
+   "name": "1-minute zone scalp: 15m-1h zone, 1m sweep, FVG inversion and CISD, stop 10-12 pips past the last low, opposite swing target",
+   "category": "smc",
+   "timeframes": [
+    "15m",
+    "1h",
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "Mark a 15m to 1h point of interest, then on the 1-minute chart wait for a sweep of the recent low, inversion of the last sell FVG and a CISD; enter immediately with a 10-12 pip stop and take profit at the previous opposite swing, securing at 1:2.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "HTF zone",
+     "tag": "E",
+     "text": "A higher timeframe point of interest of 15 minutes to 1 hour is required.",
+     "quote": "Rule number one, higher time frame point of interest. Minimum 15 minutes, maximum 1 hour.",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "setup",
+     "label": "1m sweep",
+     "tag": "E",
+     "text": "On the 1-minute chart price must sweep the recent low it created after leaving the zone.",
+     "quote": "Now price needs to come back and sweep the low it just created.",
+     "t": "00:02:13"
+    },
+    {
+     "kind": "entry",
+     "label": "FVG inversion",
+     "tag": "E",
+     "text": "The last sell FVG, formed in the move that swept the low, must invert to the bullish side.",
+     "quote": "And that last sell FVG must be inverted to the bullish side.",
+     "t": "00:02:53"
+    },
+    {
+     "kind": "entry",
+     "label": "CISD",
+     "tag": "E",
+     "text": "A CISD on the 1-minute chart is also needed; order with the inversion does not matter.",
+     "quote": "Once both FVG and CISD are complete, your entry is valid. You can enter immediately",
+     "t": "00:02:53"
+    },
+    {
+     "kind": "stop",
+     "label": "10-12 pips",
+     "tag": "E",
+     "text": "Stop 10 to 12 pips below the last low.",
+     "quote": "with the stop loss 10 to 12 pips below that last low",
+     "t": "00:02:53"
+    },
+    {
+     "kind": "target",
+     "label": "Opposite swing",
+     "tag": "E",
+     "text": "Target the liquidity of a previous opposite structure swing, taking profit at its shoulder.",
+     "quote": "The target is liquidity of a previously formed structure swing on the opposite side.",
+     "t": "00:03:38"
+    },
+    {
+     "kind": "management",
+     "label": "Secure 1:2",
+     "tag": "E",
+     "text": "At 1:2 move the stop to break even, better close 80% of the position.",
+     "quote": "As soon as price reaches a 1 to 2 risk-to-reward ratio, secure your trade. Move your stop loss to break even.",
+     "t": "00:03:38"
+    },
+    {
+     "kind": "filter",
+     "label": "Skip rule",
+     "tag": "E",
+     "text": "If the liquidity target comes before 1:2, skip the trade.",
+     "quote": "if the liquidity target comes before the 1 to 2 ratio, it is better to skip that trade.",
+     "t": "00:05:04"
+    },
+    {
+     "kind": "filter",
+     "label": "FVG against",
+     "tag": "E",
+     "text": "Skip when a clear FVG against the trade remains after CISD.",
+     "quote": "even after CISD, if there's any clear FVG against your trade, skip that setup.",
+     "t": "00:05:04"
+    },
+    {
+     "kind": "filter",
+     "label": "Stop cap",
+     "tag": "E",
+     "text": "Do not trade the 1-minute if the stop is bigger than 80 pips.",
+     "quote": "Never trade a one minute if your stop loss is bigger than 80 pips.",
+     "t": "00:07:16"
+    }
+   ],
+   "gaps": [
+    "Higher timeframe zone marking is only sketched (retracement, structure high, close above, zone in that leg) and he says it is the hard part",
+    "CISD definition not given in this video",
+    "FVG inversion and sweep detail (bars, which FVG) loosely defined",
+    "Pip size for gold not stated",
+    "Where exactly 'the shoulder' target is",
+    "Exit of the remaining 20% not stated",
+    "No session filter",
+    "Entry candle timing ('the right candle') not defined",
+    "Sells only 'in reverse'"
+   ],
+   "similar_existing": [
+    "RBF-01",
+    "DT-08",
+    "BG-03"
+   ],
+   "similar_note": "Like RBF-01/DT-08 (sweep plus inverse FVG) and BG-03 (1m sweep at a 15m POI); adds CISD, a 10-12 pip stop and the 80% at 1:2 management."
+  }
+ ]
+}

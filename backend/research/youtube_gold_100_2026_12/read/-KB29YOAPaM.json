@@ -1,0 +1,119 @@
+{
+ "video": "-KB29YOAPaM",
+ "channel": "Trading Strategy Audit",
+ "title": "I Tested a \"75% Win Rate\" Gold Strategy. It Won 34%.",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. A reviewer's second-hand description of another creator's (Tradesharpe) 15-minute gold breakout, with entry (buy/sell stop at the breakout candle), stop (other end of that candle) and exit (next level, else 1:1) all spoken; the level definition and the five timeframes are loose. The reviewer's coded test lost (34% win rate), which is a result of his code, not an endorsement.",
+ "gave": "Daily plus 4-hour candle bias, 15-minute close through a green/red candle junction level, stop order at the breakout candle's high or low, stop at the other end, target the next level or 1:1",
+ "strategies": [
+  {
+   "name": "15-minute level breakout: daily and 4h candles agree, close through a level, stop order at candle high/low, next level or 1:1, London first 2 hours",
+   "category": "breakout",
+   "timeframes": [
+    "15m",
+    "4h",
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "Candle levels",
+     "settings": "where a green and a red candle meet, marked on five timeframes from 15m to daily"
+    }
+   ],
+   "summary": "Take only trades in the direction of the last daily and last 4-hour candle when both agree. Mark a level where a green candle meets a red one; when a 15-minute candle closes through it, place a stop order beyond that candle with the stop at its other end. Target the next level or the same distance as the risk.",
+   "long_entry": "Daily and 4h candles both up; a 15-minute candle closes up through a level; buy stop at that candle's high",
+   "short_entry": "Mirror image: both candles down, close below a level, sell stop at that candle's low",
+   "confirmation": "Second setup: pullback, the first candle that closes back up after a new high is the signal, same order and stop",
+   "stop": "At the low of the breakout candle (buy) or its high (sell)",
+   "target": "The next level; if there is none, the same distance as the risk (1:1)",
+   "rr": "1:1 when no level, otherwise to the next level",
+   "trailing": "not stated",
+   "breakeven": "If price reaches a level before the target, the stop moves to break even",
+   "sizing": "not stated",
+   "session": "First 2 hours of London and of New York, one trade per session",
+   "market_conditions": "Daily and 4h candles must agree",
+   "avoid": "No trade when the daily and 4h candles disagree",
+   "reentry": "not stated",
+   "max_trades": "One trade per session",
+   "risk_rules": "1% risk in the reviewer's test",
+   "claims": "Original creator claims 75% win rate over three years; the reviewer's coded test gave 34% win rate over 65 trades in 10 months, about -5.5% at 1% risk",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Bias",
+     "tag": "E",
+     "text": "Use the last daily and last 4-hour candle; trade only in their shared direction.",
+     "quote": "Look at the last daily candle and the last 4-hour candle. Friday's daily closed up. The 4-hour closed up. They agree.",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "filter",
+     "label": "No trade",
+     "tag": "E",
+     "text": "If the two candles disagree, take no trade.",
+     "quote": "If they disagree, there's no trade",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "setup",
+     "label": "Level",
+     "tag": "E",
+     "text": "A level is where a green candle meets a red candle (or the reverse).",
+     "quote": "A green candle then a red candle. Where they meet is a level.",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Breakout",
+     "tag": "E",
+     "text": "A 15-minute candle closing through the level is the signal.",
+     "quote": "At 10:45, the 15-minute candle closes straight through that level. That's the breakout.",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Stop order",
+     "tag": "E",
+     "text": "Buy stop at the signal candle's high; sell stop at its low.",
+     "quote": "A buy stop at that candle's high. The stop loss at its low. The target is the next level above",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "target",
+     "label": "Fallback",
+     "tag": "E",
+     "text": "If there is no next level, target the same distance as the risk.",
+     "quote": "So the target is the same distance as the risk",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "management",
+     "label": "Breakeven",
+     "tag": "E",
+     "text": "Move the stop to break even if price reaches a level before the target.",
+     "quote": "If price reaches a level before the target, the stop moves to break even.",
+     "t": "00:01:32"
+    },
+    {
+     "kind": "session",
+     "label": "Window",
+     "tag": "E",
+     "text": "Trade the first two hours of London and of New York, one trade per session.",
+     "quote": "He trades the first 2 hours of London and New one trade per session",
+     "t": "00:01:32"
+    }
+   ],
+   "gaps": [
+    "Which five timeframes the levels are marked on is not listed (15 minutes up to daily)",
+    "Which price of the green/red candle pair is the level (body edge, close or wick) is not stated",
+    "How far back levels are searched and how a level is judged still active is not stated",
+    "Order expiry if the stop order is not filled is not stated",
+    "Exact session clock times for London and New York are not stated",
+    "Spread/ stop-too-small handling not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match in the list; closest in spirit are the candle-level breakout books"
+  }
+ ]
+}

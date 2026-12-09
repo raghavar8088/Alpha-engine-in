@@ -1,0 +1,35 @@
+{
+  "video": "W5Hxv3hL3vY", "channel": "Tradesharpe", "title": "The ORB Strategy Wasn’t Working… Until I Did This! (Crazy Good)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. An adapted 9:30 New York open range breakout (breakout, pullback to a liquidity grab, rejection candle, break of its high) but the higher-time-frame bias is a judgement, the 'liquidity grab' and 'rejection candle' are not defined, and no profit target is ever stated.",
+  "gave": "A New York opening range (15m box) breakout where he waits for a pullback and a rejection candle, then enters on the break of its high with the stop under the rejection candle; no target given",
+  "strategies": [
+    {
+      "name": "New York 15-minute opening range breakout, pullback and rejection candle on 5m, stop below the rejection candle (no target stated)",
+      "category": "breakout",
+      "timeframes": ["15m", "5m", "1m"],
+      "indicators": [],
+      "summary": "Mark the 9:30-9:45 New York candle as the open range. Follow the higher-time-frame bias (previous daily and 4-hour candle). After a close above the range, do not chase; wait for a pullback, a rejection candle, then enter when the next candle breaks its high.",
+      "long_entry": "Close above the open range in the direction of the bias, a pullback with a rejection candle, enter when the next candle breaks the rejection candle's high.",
+      "short_entry": "not stated (mirror implied only)",
+      "confirmation": "Liquidity grab / rejection candle after the breakout; one candle back inside the range is not enough to trade through the range.",
+      "stop": "Below the rejection candle (nice if it can be back inside the open range).",
+      "target": "not stated", "rr": "not stated", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "New York Stock Exchange open 9:30 Eastern; not London.",
+      "market_conditions": "High volume markets; works on NASDAQ, US30, S&P, gold per the speaker.",
+      "avoid": "Chasing the first breakout candle; entering when the pullback candle pushed back below the open range.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Above 88% win rate for the last quarter (claim).",
+      "rules": [
+        {"kind": "setup", "label": "Open range", "tag": "E", "text": "The 15-minute candle at the New York 9:30 open defines the range.", "quote": "Okay. So that's the New York Stock Exchange open 9:30 a.m. Eastern. And we're looking for the first candle to close.", "t": "00:00:43"},
+        {"kind": "filter", "label": "HTF bias", "tag": "E", "text": "Build the bias from what the previous daily and 4-hour candles did.", "quote": "Look at what your previous daily candle did. Look at what your previous 4hour candle did to build a bias", "t": "00:05:28"},
+        {"kind": "setup", "label": "5m breakout", "tag": "E", "text": "A 5-minute close above the open range is the breakout.", "quote": "So, here we get a 5minute close above the open range.", "t": "00:12:35"},
+        {"kind": "filter", "label": "Wait pullback", "tag": "E", "text": "Do not chase; wait for the pullback, otherwise no trade that day.", "quote": "Wait for the pullback. Wait. If it doesn't happen, it's not your day.", "t": "00:08:19"},
+        {"kind": "entry", "label": "Break of high", "tag": "E", "text": "After the rejection candle, enter when the next candle breaks its high.", "quote": "Wait for next candle to break the high. That's the entry and then boom, you're ready to go.", "t": "00:09:06"},
+        {"kind": "stop", "label": "Below rejection", "tag": "E", "text": "Stop below the rejection candle.", "quote": "Pullback. Rejection candle. Stop loss below rejection candle. Let's go.", "t": "00:11:10"}
+      ],
+      "gaps": ["No profit target or exit rule is stated", "How the daily bias is turned into a rule", "What counts as a liquidity grab and a rejection candle", "Short side not walked through", "Whether the 15m or 5m close is the breakout", "Time limit for the trade"],
+      "similar_existing": ["TP-04", "XS-19"], "similar_note": "Same New York opening range idea but the entry waits for a pullback and rejection candle; no target given."
+    }
+  ]
+}

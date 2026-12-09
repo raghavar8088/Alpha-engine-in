@@ -1,0 +1,123 @@
+{
+ "video": "6T5eHAvu1jo",
+ "channel": "CEO Trades",
+ "title": "Ultimate GOLD Scalping Strategy For 2026 (Beginner Friendly)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "The first 15 minutes after the New York open (2:30 pm UK) form the range; a full-body close outside it is entered at its close, stop on the opposite side of the breakout, 1:2. Stop placement has two stated options (just beyond the breakout candle's extreme, or the entire range); both recorded in gaps. Read all.",
+ "gave": "5-minute New York 15-minute opening-range breakout on a body close, stop beyond, 1:2.",
+ "strategies": [
+  {
+   "name": "5-minute New York 15-minute opening range, a full-body close outside it, stop beyond, 1:2",
+   "category": "breakout",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "Mark the high and low of the first 15 minutes after the 2:30 pm UK New York open. Wait for a candle that closes with its body outside the range (a wick is only a sweep). Enter at that close with the stop on the other side and a 1:2 target.",
+   "long_entry": "close with a full body above the range high, in at the close",
+   "short_entry": "close with a full body below the range low, short at the close",
+   "confirmation": "body close, no wick-only breaks",
+   "stop": "above the high (below the low) of the breakout; or cover the entire range",
+   "target": "1:2 (1:3 optional)",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "from 2:30 pm UK (New York open)",
+   "market_conditions": "direction does not matter",
+   "avoid": "no trade if price stays inside the range",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "none",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Open",
+     "tag": "E",
+     "text": "Start at 2:30 pm UK time, the New York open",
+     "quote": "we're going to start trading at 2:30 p.m. UK time",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "setup",
+     "label": "Range",
+     "tag": "E",
+     "text": "The first 15 minutes of the New York open is the range",
+     "quote": "You're going to identify the first 15 minutes of the New York Stock Exchange open.",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "filter",
+     "label": "No breakout",
+     "tag": "E",
+     "text": "No trade if price stays inside the range",
+     "quote": "if we don't break out of this range, fair enough. We don't do any trading.",
+     "t": "00:02:04"
+    },
+    {
+     "kind": "entry",
+     "label": "Body close",
+     "tag": "E",
+     "text": "A big body candle must close outside the range, no wicks",
+     "quote": "What we need is a big body candle to either close to the downside or close to the upside and it has to be a body candle. No wicks allowed",
+     "t": "00:02:04"
+    },
+    {
+     "kind": "entry",
+     "label": "At close",
+     "tag": "E",
+     "text": "Enter when the breakout candle closes",
+     "quote": "as soon as that candle closes, we can then get in with a long position.",
+     "t": "00:07:41"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just beyond the high of the breakout (short)",
+     "quote": "with our stops just above that high right there",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop options",
+     "tag": "E",
+     "text": "Stop on the opposite side, or cover the whole range",
+     "quote": "we're going to put our stops just on the opposite side, potentially below a low or a high, or you can even cover the entire range if you want.",
+     "t": "00:09:02"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Target 1:2",
+     "quote": "All we're going to do is target a 1:2 risk-to-reward.",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5m",
+     "tag": "E",
+     "text": "5-minute chart only",
+     "quote": "super simple 5-minute gold scalping strategy that utilizes one time frame",
+     "t": "00:00:01"
+    }
+   ],
+   "gaps": [
+    "which high/low exactly the stop uses (breakout candle vs the range extreme)",
+    "maximum candle size / minimum body",
+    "time zone conversion for daylight saving",
+    "how long the trade may stay open",
+    "one trade per day not stated"
+   ],
+   "similar_existing": [
+    "JR-01",
+    "JR-03",
+    "TP-04"
+   ],
+   "similar_note": "same 9:30 New York opening-range idea as JR-03/JR-04 and TP-04; differs by a 15-minute range, 5-minute full-body close entry and 1:2"
+  }
+ ]
+}

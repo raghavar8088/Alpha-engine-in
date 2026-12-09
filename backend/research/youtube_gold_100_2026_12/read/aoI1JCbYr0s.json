@@ -1,0 +1,158 @@
+{
+ "video": "aoI1JCbYr0s",
+ "channel": "Trading Notes",
+ "title": "MASTER Fair Value Gaps in 21 minutes | Smart Money Course Simplified (FVG - SMC)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "States a top-down plan: higher time frame trend and fair value gap, lower time frame liquidity grab with a short-term structure break as the trigger, stop beyond the grab and target the next higher time frame level. Generic (any market), applies to gold; read in full. The target level and the structure break are judged by eye.",
+ "gave": "A 1-hour trend and fair value gap, then a 5-minute liquidity grab with a change of character, stop beyond the grab, target the next higher time frame level",
+ "strategies": [
+  {
+   "name": "1-hour trend and fair value gap, 5-minute liquidity grab and change of character; stop beyond the grab, target the next 1-hour level",
+   "category": "smc",
+   "timeframes": [
+    "1h",
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "Find the 1-hour trend and mark fair value gaps in its direction (fresh, after a break of structure, in the right half of the move). When price pulls back into one, drop to 5 minutes, wait for a liquidity grab that also breaks short-term structure, enter, stop beyond the grab, target the next important level.",
+   "long_entry": "Price in a 1-hour bullish gap; 5-minute sweep of a recent low that reverses up",
+   "short_entry": "Mirror in a bearish gap",
+   "confirmation": "not stated",
+   "stop": "Beyond the grab's extreme",
+   "target": "Next important higher time frame level",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Clear trend on the higher time frame",
+   "avoid": "Mitigated gaps; gaps that lack a break of structure; gaps near major S/R",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "none",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Two frames",
+     "tag": "E",
+     "text": "Use the 1-hour for direction and gaps, the 5-minute for the entry; entry frame at least half the analysis frame.",
+     "quote": "My suggested combination is the 1-hour and 5-minute time frames, but you can adapt it to other time frames as well.",
+     "t": "00:13:51"
+    },
+    {
+     "kind": "setup",
+     "label": "FVG",
+     "tag": "E",
+     "text": "A fair value gap exists when the first candle's low and the third candle's high do not overlap the middle candle's range (bullish).",
+     "quote": "If the low of the first candle and the high of the third candle do not overlap with the middle candle's range, then a gap exists in the price action.",
+     "t": "00:01:27"
+    },
+    {
+     "kind": "filter",
+     "label": "Fresh gap",
+     "tag": "E",
+     "text": "Trade only unmitigated gaps.",
+     "quote": "Tip number three is to use only unmitigated gaps.",
+     "t": "00:06:40"
+    },
+    {
+     "kind": "filter",
+     "label": "After BOS",
+     "tag": "E",
+     "text": "Take gaps formed right after a break of structure.",
+     "quote": "focus specifically on fair value gaps that form right after a break of structure occurs in the market",
+     "t": "00:08:03"
+    },
+    {
+     "kind": "filter",
+     "label": "Lower half",
+     "tag": "E",
+     "text": "For longs only gaps in the lower part of the move (0 to 0.5 box); mirror for shorts.",
+     "quote": "You want only to be trading gaps that are located in the lower portion of this framework.",
+     "t": "00:05:58"
+    },
+    {
+     "kind": "filter",
+     "label": "Away from S/R",
+     "tag": "E",
+     "text": "Skip gaps right under major resistance (above major support) or other obvious levels.",
+     "quote": "Avoid fair value gaps that appear too close to obvious barriers like major support and resistance levels",
+     "t": "00:08:03"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "Wait for price to pull back into the gap on the higher time frame.",
+     "quote": "Once you mark these fair value gaps, wait for price to pull back into one of them.",
+     "t": "00:14:38"
+    },
+    {
+     "kind": "entry",
+     "label": "Liquidity grab",
+     "tag": "E",
+     "text": "Long trigger on the lower time frame: price moves below a recent low then reverses up.",
+     "quote": "One strong signal is a bullish liquidity grab, which happens when price moves below a recent low, takes out retail stop losses, and then quickly reverses upward with conviction.",
+     "t": "00:14:38"
+    },
+    {
+     "kind": "entry",
+     "label": "Structure break",
+     "tag": "E",
+     "text": "Extra confirmation: the move also breaks short-term bearish structure (change of character).",
+     "quote": "If this move also breaks a short-term bearish structure on the lower time frame, it gives you additional confirmation.",
+     "t": "00:14:38"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Short: a bearish liquidity grab above a recent high inside a bearish gap.",
+     "quote": "look for a bearish liquidity grab above a recent high",
+     "t": "00:16:03"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Long stop just below the low of the liquidity grab.",
+     "quote": "You can place your stop loss just below the low of the liquidity grab",
+     "t": "00:15:23"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short stop just above the liquidity grab.",
+     "quote": "Place your stop loss just above the liquidity grab",
+     "t": "00:16:03"
+    },
+    {
+     "kind": "target",
+     "label": "Next level",
+     "tag": "E",
+     "text": "Target the next important level in front of price on the higher time frame.",
+     "quote": "your target can be the next important level in front of price on the higher time frame",
+     "t": "00:15:23"
+    }
+   ],
+   "gaps": [
+    "Is the structure break required or only 'additional confirmation'?",
+    "Which prior low counts as the swept low, and how big the sweep or wick must be, is not defined",
+    "Which higher time frame level is 'the next important level' is not defined",
+    "Trend definition is by eye (higher highs and higher lows)",
+    "Invalidation if price closes inside or below the gap is mentioned but not tied to the trade",
+    "No session, risk or trade-count rules",
+    "Fixed 1h/5m is a suggestion"
+   ],
+   "similar_existing": [
+    "BJ2-03",
+    "XS-13",
+    "XS-10"
+   ],
+   "similar_note": "Similar to BJ2-03/XS-13 (higher time frame FVG, lower time frame sweep); this uses a plain liquidity grab with structure break and a next-level target."
+  }
+ ]
+}

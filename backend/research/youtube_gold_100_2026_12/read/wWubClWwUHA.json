@@ -1,0 +1,49 @@
+{
+  "video": "wWubClWwUHA", "channel": "AlgoTrade Pro", "title": "This Donchian Channel Strategy BEATS AI Indicators - Live Results on Crypto, Forex & Stocks!", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. A Donchian(20) breakout (offset 1) with the 200 EMA side, stop on the ATR bands (multiplier 2), half off at 1:1 with the stop to entry, the rest out when price crosses the channel's middle line. It was backtested on 5-minute, 30-minute, 1-hour and daily charts on five assets including gold; it is generic and there is no single default timeframe.",
+  "gave": "a Donchian (20) breakout with a 200 EMA trend filter, ATR-band stop (x2), half off at 1:1 with break-even, the rest out on a close through the middle line, tested on 5m/30m/1h/daily",
+  "strategies": [
+    {
+      "name": "Donchian (20) breakout in the 200 EMA trend, ATR-band (x2) stop, half at 1:1 with break-even, rest out at the middle line (5m-daily)",
+      "category": "breakout",
+      "timeframes": ["5m", "30m", "1h", "1d"],
+      "indicators": [{"name": "Donchian Channel", "settings": "length 20, offset 1"}, {"name": "EMA", "settings": "200, baseline"}, {"name": "ATR bands", "settings": "multiplier 2 (length not stated)"}],
+      "summary": "With the Donchian offset set to 1, a break above the upper band is a buy and a break below the lower band a sell, only on the side of the 200 EMA. The stop is the ATR band at multiplier 2; half the trade is closed at 1:1 and the stop moved to entry; the rest is held until price crosses back through the channel's middle line.",
+      "long_entry": "price breaks above the upper Donchian (20, offset 1) band while above the 200 EMA",
+      "short_entry": "price breaks below the lower Donchian (20, offset 1) band while below the 200 EMA",
+      "confirmation": "price on the 200 EMA's side",
+      "stop": "the lower ATR band (multiplier 2) for longs, the upper ATR band for shorts",
+      "target": "half at 1:1 with the stop moved to the entry; the rest when price crosses the middle line of the channel against the trade",
+      "rr": "1:1 on half, the rest open (average R:R 1.51 on the daily test)",
+      "trailing": "the middle line cross is the exit for the second half",
+      "breakeven": "stop to the entry once the 1:1 half is taken",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "trending (200 EMA side)",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "if the middle-line cross comes before the 1:1 level, exit the whole position early",
+      "claims": "tests over 7,000 trades: 5-minute 44% win rate and 32% profit, 30-minute 43.2% and almost 60%, 1-hour 44.6% and almost 60%, daily win rate above 50% and profit factor 1.53; gold gave almost 70% on 5 minutes (claims)",
+      "rules": [
+        {"kind": "setup", "label": "Donchian", "tag": "E", "text": "Use the Donchian Channel with length 20 and the offset set to 1.", "quote": "click on the settings icon and under offset, change the value from zero to one", "t": "00:01:27"},
+        {"kind": "entry", "label": "Break", "tag": "E", "text": "A break above the upper band is a buy, a break below the lower band a sell.", "quote": "whenever the price breaks above the upper band, it's viewed as a buy signal and whenever it breaks below the lower band, it's a sell signal", "t": "00:01:27"},
+        {"kind": "filter", "label": "200 EMA", "tag": "E", "text": "Only take breaks on the side of the 200 EMA.", "quote": "using the Dossian channel with a 200 period exponential moving average that will act as a baseline to make sure we only enter in", "t": "00:02:11"},
+        {"kind": "stop", "label": "ATR bands", "tag": "E", "text": "Stop at the ATR band with multiplier 2: the lower band for longs, the upper band for shorts.", "quote": "I advise you to use the ATR bands indicator. This one here with a multiplier of two", "t": "00:02:55"},
+        {"kind": "target", "label": "Half at 1:1", "tag": "E", "text": "Close half at 1:1 and move the stop to the entry.", "quote": "the trade once the one:1 level is reached and place my stop loss on the entry point", "t": "00:03:37"},
+        {"kind": "exit", "label": "Middle line", "tag": "E", "text": "Hold the second half until price crosses back through the channel's middle line.", "quote": "I will stay in the position until the price crosses back through the middle line of the dosian channel", "t": "00:03:37"},
+        {"kind": "exit", "label": "Early exit", "tag": "E", "text": "If the middle-line cross comes before 1:1, exit the whole trade then.", "quote": "If the middle line cross happens before the initial take profit is hit, I will still exit the position early", "t": "00:03:37"}
+      ],
+      "gaps": [
+        "the ATR length of the ATR bands is not stated (only the multiplier 2)",
+        "no single timeframe is chosen: 5m, 30m, 1h and daily were all tested",
+        "whether a break means a close beyond the band or an intrabar touch is not stated",
+        "whether the 200 EMA is on the same timeframe is implied, not stated",
+        "ATR bands are measured from the price/entry candle or the bar's extreme: not stated",
+        "no session, spread or trade-count rule"
+      ],
+      "similar_existing": ["RU-10", "XB-01"], "similar_note": "RU-10 is a Donchian (20) + 200 EMA on 30 minutes with a 1.5R target; this one uses the offset-1 break, an ATR-band stop, half at 1:1 and the middle-line exit"
+    }
+  ]
+}

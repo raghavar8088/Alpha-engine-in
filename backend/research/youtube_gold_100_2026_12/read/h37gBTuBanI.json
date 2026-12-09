@@ -1,0 +1,175 @@
+{
+  "video": "h37gBTuBanI",
+  "channel": "CandleX",
+  "title": "Supply and Demand Explained Simply (Gold Trading Strategy for Beginners)",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. States a zone-retest entry on a confirmation close, a stop beyond the far edge of the zone, and targets at 2R (half off, stop to breakeven) and 3R. Zone detection (what counts as a pause and a strong impulse) is partly judgement, listed under gaps.",
+  "gave": "A 4-hour zone / 1-hour entry supply and demand retest on gold: confirmation close in the zone, stop beyond the far edge, TP1 1:2 (half off, stop to breakeven), TP2 1:3.",
+  "strategies": [
+    {
+      "long_entry": "Price returns to a fresh demand zone and a candle closes green inside/at the zone; enter on that close.",
+      "short_entry": "Price returns to a fresh supply zone and a candle closes red inside/at the zone; enter on that close.",
+      "confirmation": "A candle that closes back in the trade direction (green close in demand, red close in supply).",
+      "stop": "Just beyond the far side of the zone (below a demand zone, above a supply zone); if the zone makes the risk too big, trade smaller, not a tighter stop.",
+      "target": "TP1 at 2R (take half off, stop to breakeven); TP2 at 3R.",
+      "rr": "1:2 and 1:3",
+      "trailing": "not stated",
+      "breakeven": "Move stop to breakeven after TP1 at 2R.",
+      "sizing": "Risk about 1% of the account; position size worked back from the stop distance.",
+      "session": "not stated",
+      "market_conditions": "Trade with the higher-timeframe trend: supply zones in a downtrend, demand zones in an uptrend; zone should be fresh (first or second return) and the impulse should break structure.",
+      "avoid": "Zones much wider than a normal candle; zones already hit several times; no room (next opposite zone closer than 2R); entering before the candle closes; opening a trade just before a big US data release.",
+      "reentry": "After a loss do not revenge trade; wait for the next clean setup.",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Scanner on gold 1h July-November 2026: 33 trades, 13 reached the first target before the stop, 20 hit the stop (the creator says the strategy lost more often than it won in that test).",
+      "name": "Gold supply/demand zone retest, 4h zone, 1h confirmation close, stop beyond zone, 1:2 half off then 1:3",
+      "category": "price_action",
+      "timeframes": [
+        "4h",
+        "1h"
+      ],
+      "indicators": [],
+      "summary": "Mark the pause (base) before a strong impulse leg as a demand or supply zone on the 4-hour chart. When price returns to the zone, enter on a 1-hour candle that closes back in the trade direction, with the stop just beyond the far side of the zone. Take half off at 2R and move the stop to breakeven, the rest at 3R.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "Zone",
+          "tag": "E",
+          "text": "Find a pause (base) that started a strong impulse leg, ideally one that broke structure; box it from the pause low to the pause high.",
+          "quote": "Find a pause that started a strong impulse leg, ideally one that broke structure. Draw the box from the pause low to the pause high.",
+          "t": "00:05:35"
+        },
+        {
+          "kind": "setup",
+          "label": "Zone edges",
+          "tag": "E",
+          "text": "Demand zone: far edge = lowest wick of the pause, near edge = highest candle body of the pause (mirror for supply).",
+          "quote": "The top line goes at the highest candle body of the pause, not the wick.",
+          "t": "00:02:51"
+        },
+        {
+          "kind": "filter",
+          "label": "Fresh zone",
+          "tag": "E",
+          "text": "Prefer the first or second return to the zone; a zone hit again and again is weak.",
+          "quote": "So the first or second return is the one we want.",
+          "t": "00:04:11"
+        },
+        {
+          "kind": "filter",
+          "label": "Trend",
+          "tag": "E",
+          "text": "Trade with the bigger-timeframe trend: sells at supply in a downtrend, buys at demand in an uptrend.",
+          "quote": "In a downtrend, focus on supply zones and sells.",
+          "t": "00:04:54"
+        },
+        {
+          "kind": "timeframe",
+          "label": "HTF zone",
+          "tag": "E",
+          "text": "Find the zones on the 4-hour chart.",
+          "quote": "Find the zones on a higher time frame, like the 4-hour chart.",
+          "t": "00:04:54"
+        },
+        {
+          "kind": "timeframe",
+          "label": "LTF entry",
+          "tag": "E",
+          "text": "Time the entry on the 1-hour chart with the confirmation candle.",
+          "quote": "Then use the 1-hour chart to time the entry and wait for the confirmation candle there.",
+          "t": "00:04:54"
+        },
+        {
+          "kind": "setup",
+          "label": "Wait",
+          "tag": "E",
+          "text": "Do not chase; wait for price to return to the zone, no return means no trade.",
+          "quote": "Do not chase the move. If price never comes back, there is no trade, and that is fine.",
+          "t": "00:05:35"
+        },
+        {
+          "kind": "entry",
+          "label": "Confirm close",
+          "tag": "E",
+          "text": "Enter on the close of a candle that closes back in your direction: green close in demand, red close in supply.",
+          "quote": "A green close in a demand zone, a red close in a supply zone.",
+          "t": "00:05:35"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "E",
+          "text": "Stop just beyond the far side of the zone.",
+          "quote": "Your stop goes just beyond the far side of the zone.",
+          "t": "00:05:35"
+        },
+        {
+          "kind": "filter",
+          "label": "Room",
+          "tag": "E",
+          "text": "Before entering, look for the next opposite zone; if it is closer than 2R skip the trade.",
+          "quote": "Before you enter, look for the next opposite zone.",
+          "t": "00:06:18"
+        },
+        {
+          "kind": "exit",
+          "label": "Invalid",
+          "tag": "E",
+          "text": "If price closes through the zone the idea is wrong and you exit.",
+          "quote": "If price closes through the zone, the idea is wrong and you want to be out.",
+          "t": "00:07:03"
+        },
+        {
+          "kind": "target",
+          "label": "TP1",
+          "tag": "E",
+          "text": "First target at 2R.",
+          "quote": "First target at 2R, twice the risk.",
+          "t": "00:07:03"
+        },
+        {
+          "kind": "management",
+          "label": "Half off",
+          "tag": "E",
+          "text": "At TP1 take half the position off and move the stop to breakeven.",
+          "quote": "Take half the position off there and move your stop to break even.",
+          "t": "00:07:03"
+        },
+        {
+          "kind": "target",
+          "label": "TP2",
+          "tag": "I",
+          "text": "Second target at 3R (shown in the worked example as the second target).",
+          "quote": "The second target at 3R is around 3,853.",
+          "t": "00:11:17"
+        },
+        {
+          "kind": "risk",
+          "label": "1% risk",
+          "tag": "E",
+          "text": "Keep risk per trade small, for example 1% of the account.",
+          "quote": "keep the risk on every trade small, for example, 1% of your account",
+          "t": "00:07:03"
+        }
+      ],
+      "gaps": [
+        "How many small candles make a 'pause', and how strong or large the impulse leg must be, is not defined",
+        "'Break of structure' is described but not given as a mandatory filter ('ideally')",
+        "Maximum zone width is only 'much wider than a normal candle'",
+        "'A little room' beyond the far edge is not quantified",
+        "Exact higher-timeframe trend test (4h or daily, how read) is not defined",
+        "News filter needs an economic calendar; the speaker says not to open a new trade just before a big release but gives no time window",
+        "Whether the 4-hour zone is entered on the 1-hour chart only after the 4-hour zone is touched is implied, not detailed",
+        "Session not stated",
+        "Number of simultaneous trades not stated"
+      ],
+      "similar_existing": [
+        "BG-05",
+        "TP-01"
+      ],
+      "similar_note": "Related to the gold supply/demand zone books; differs by the 4h zone / 1h confirmation-close entry, stop beyond far edge and the 2R half-off / 3R split."
+    }
+  ]
+}

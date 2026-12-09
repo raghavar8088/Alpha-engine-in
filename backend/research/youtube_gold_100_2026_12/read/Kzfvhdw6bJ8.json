@@ -1,0 +1,97 @@
+{
+ "video": "Kzfvhdw6bJ8",
+ "channel": "The Trading Channel (The Trading Channel)",
+ "title": "A RSI Divergence STRATEGY (That Actually Works...)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Gives a rules-based entry (RSI divergence after an overbought/oversold reading, a double bottom, a green kicker candle) but the system version never states a stop or a target; the stop above the previous high belongs to the discretionary trade and he says he had no set target. RSI period not given. Read in full.",
+ "gave": "RSI divergence rules (overbought/oversold first, swing high = two opposite candles) and a system entry of divergence plus a double bottom and a green kicker candle; no stop or target for the system",
+ "strategies": [
+  {
+   "name": "RSI divergence after overbought/oversold with a double bottom and a kicker candle (stop and target missing)",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "RSI",
+     "settings": "period not stated; 70/30 levels"
+    }
+   ],
+   "summary": "Divergence only counts if the first extreme came after an overbought (oversold) reading, and a high or low is only a swing once two opposite candles follow it. The system then waits for a double bottom (top) with a candle of the trade's colour after the divergence.",
+   "long_entry": "RSI divergence at a low after oversold, a double bottom, then a green candle",
+   "short_entry": "Mirror at highs after overbought",
+   "confirmation": "not stated",
+   "stop": "Above the previous high (discretionary example only)",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "OB/OS first",
+     "tag": "E",
+     "text": "Only look for divergence after RSI has been overbought (oversold).",
+     "quote": "the way I do that is by making sure the RSI is either overbought or oversold before I look for divergence",
+     "t": "00:03:36"
+    },
+    {
+     "kind": "setup",
+     "label": "Swing rule",
+     "tag": "E",
+     "text": "A high counts as a swing high only after two pullback candles; only then compare the RSI.",
+     "quote": "I need this swing high to be followed by two red candles",
+     "t": "00:05:42"
+    },
+    {
+     "kind": "setup",
+     "label": "Divergence",
+     "tag": "E",
+     "text": "Price makes a higher high while RSI makes a lower high (mirror for lows).",
+     "quote": "price action itself is making new higher highs here but our indicator is making lower highs",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Double bottom kicker",
+     "tag": "E",
+     "text": "System entry: RSI divergence followed by a double bottom and a green candle after it.",
+     "quote": "having a double bottom with a green candle kicker after the double bottom",
+     "t": "00:16:32"
+    },
+    {
+     "kind": "stop",
+     "label": "Discretionary stop",
+     "tag": "E",
+     "text": "In his discretionary example the stop sat above the previous high.",
+     "quote": "I entered the trade with a stop-loss above our previous high",
+     "t": "00:12:18"
+    }
+   ],
+   "gaps": [
+    "No stop for the system version",
+    "No target for the system version (he did not have a limit order set, 'managing this position')",
+    "RSI period not stated",
+    "What counts as a double bottom (tolerance) is not defined",
+    "Time frame shown is 15-minute but any is implied",
+    "Not a gold example (forex pairs)"
+   ],
+   "similar_existing": [
+    "TC-11",
+    "XI-11",
+    "PT-02"
+   ],
+   "similar_note": "Similar RSI divergence family; this adds a double bottom plus kicker candle, but is incomplete."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "video": "e5gp010i0ss", "channel": "BrightRisk Trading", "title": "BEST MACD Trading Strategy for Scalping (Simple & Profitable)", "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Trend by 200 EMA side and higher highs / lows, entry on a default MACD (12, 26, 9) cross against the zero line side, stop beyond the recent swing, target 2R; a 20 EMA side is an optional final confirmation. The chart timeframe is never named (generic, counted for gold).",
+ "gave": "200 EMA side filter, MACD crossover below the zero line for longs (above for shorts), stop beyond the recent swing, 2R, optional 20 EMA side",
+ "strategies": [
+  {
+   "name": "MACD cross beyond the zero line in the 200 EMA trend, 20 EMA side as final check, swing stop, 2R (timeframe not stated)",
+   "category": "scalping",
+   "timeframes": ["not stated"],
+   "indicators": [{"name": "EMA", "settings": "200 close (trend), 20 close (final confirmation)"}, {"name": "MACD", "settings": "default 12, 26, 9"}],
+   "summary": "Trade only with the 200 EMA side and clear higher highs / lows. Long on a bullish MACD cross that happens below the zero line; short on a bearish cross above the zero line, optionally only when the candle closes on the right side of the 20 EMA. Stop at the recent swing, target twice the stop.",
+   "long_entry": "price above the 200 EMA in an uptrend; MACD line crosses above the signal line below the zero line (optionally price above the 20 EMA)",
+   "short_entry": "price below the 200 EMA in a downtrend; MACD line crosses below the signal line above the zero line, and a candle closes below the 20 EMA",
+   "confirmation": "20 EMA side (a candle close beyond it), described as the final confirmation",
+   "stop": "just below the recent swing low (long); just above the recent high (short)",
+   "target": "two times the stop distance",
+   "rr": "2R",
+   "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+   "market_conditions": "clear trend only; not sideways or choppy",
+   "avoid": "crossovers on the wrong side of the zero line (skipped in the second example); sideways or choppy price",
+   "reentry": "wait for the next valid crossover", "max_trades": "not stated", "risk_rules": "not stated",
+   "claims": "says the 200 EMA filter removes about 80% of bad trades",
+   "rules": [
+    {"kind":"filter","label":"Trend","tag":"E","text":"Trade only in a clear trend: higher highs and lows up, lower highs and lows down; not sideways.","quote":"We only trade when there's a clear direction, not when the price is moving sideways or choppy.","t":"00:00:42"},
+    {"kind":"filter","label":"200 EMA","tag":"E","text":"Above the 200 EMA only longs; below only shorts.","quote":"If the price is above the 200 EMA line, we only look for buy or long positions.","t":"00:01:26"},
+    {"kind":"setup","label":"MACD default","tag":"E","text":"MACD with default settings.","quote":"You don't need to change any settings. The default setup","t":"00:01:26"},
+    {"kind":"entry","label":"Long cross","tag":"E","text":"Long on a bullish MACD crossover below the zero line.","quote":"We spot a bullish MACD crossover happening below the zero line. That's our signal to enter a trade.","t":"00:03:33"},
+    {"kind":"filter","label":"Zero line","tag":"E","text":"Longs only when the crossover is below the zero line; skip those above.","quote":"we only take longs when the MACD crossover happens below the zero line.","t":"00:04:15"},
+    {"kind":"stop","label":"Stop and target","tag":"E","text":"Stop below the recent swing low, target twice the stop.","quote":"We take a long position, place the stop-loss just below the recent swing low, and set our take profit at two times the stop-loss distance.","t":"00:03:33"},
+    {"kind":"entry","label":"Short cross","tag":"E","text":"Shorts on a bearish crossover above the zero line.","quote":"the MACD shows a bearish crossover above the zero line. That's our third confirmation to look for sells.","t":"00:04:56"},
+    {"kind":"entry","label":"20 EMA close","tag":"E","text":"Entry candle closes beyond the 20 EMA on the trade side (final confirmation).","quote":"And finally, a candle closes below the 20 EMA, showing sellers are gaining strength. That's our entry signal.","t":"00:04:56"},
+    {"kind":"stop","label":"Short stop","tag":"E","text":"Short stop just above the recent high, 2R target.","quote":"placed my stop loss just above the recent high, and targeted two times my risk for take profit.","t":"00:05:38"}
+   ],
+   "gaps": ["chart timeframe not stated (the title says scalping)", "'recent swing' lookback not defined", "20 EMA step is an optional upgrade; in the long examples it is not checked", "how long after the cross the 20 EMA close may come", "trend by higher highs / lows has no bar rule", "no session, no trailing"],
+   "similar_existing": ["TL-01", "DT-01", "RU-01"], "similar_note": "close to TL-01 / DT-01 / RU-01 (MACD cross beyond zero in the 200 trend); differs by default MACD, 2R and the optional 20 EMA close"
+  }
+ ]
+}

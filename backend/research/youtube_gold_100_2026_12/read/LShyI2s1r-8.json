@@ -1,0 +1,34 @@
+{
+  "video": "LShyI2s1r-8", "channel": "Jude Umeano", "title": "I Traded Divergence for 4 Months — This Strategy Never Fails", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all of it. Generic (forex/crypto) video. The hidden-divergence method after a break of structure has an entry (0.705 Fibonacci limit), a stop (swing high) and a target (at least 2.5R), but the divergence trigger and the Fibonacci leg depend on chart judgement he does not define, and the RSI settings and timeframe are never given.",
+  "gave": "a hidden-divergence continuation after a break of structure, limit entry at the 0.705 retracement, stop at the swing, 2.5R",
+  "strategies": [
+    {
+      "name": "Hidden RSI divergence after a break of structure, 0.705 Fibonacci limit entry, swing stop, 2.5R (higher timeframe, not stated)",
+      "category": "price_action",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "RSI", "settings": "not stated"}, {"name": "Fibonacci retracement", "settings": "entry level 0.705 (spoken as '705')"}],
+      "summary": "After a break of structure, mark the swing extreme that caused the break on both price and RSI. If that RSI mark is not crossed when price comes back to it, it is a hidden divergence; take a limit order at the 0.705 retracement with the stop at a swing extreme and a target of at least 2.5R.",
+      "long_entry": "Bull case mirrors the short: after a break of structure up, mark the low that caused it on price and RSI and, once broken, pull the Fibonacci and enter at 0.705.",
+      "short_entry": "Break of structure down; mark the high that formed the break on price and on RSI; RSI does not cross that line (hidden divergence); sell limit at 0.705 of the Fibonacci drawn from the top down.",
+      "confirmation": "RSI line not crossed (hidden divergence).",
+      "stop": "At a swing high (short) / swing low (long).",
+      "target": "At least a 2.5 risk-reward ratio.",
+      "rr": "at least 2.5", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "trending market; trades are rare, only a few setups a month", "avoid": "regular divergence; a setup that took a long time to happen he would not take", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "says it almost always hits 2.5R; no numbers",
+      "rules": [
+        {"kind": "timeframe", "label": "Higher TF", "tag": "E", "text": "Use a higher timeframe because there is less noise.", "quote": "you have to stick with the higher time frame because there are less noise in the higher time frame", "t": "00:04:54"},
+        {"kind": "setup", "label": "Break of structure", "tag": "E", "text": "First wait for a break of structure in the direction of the trend.", "quote": "the first thing you do is to look for a breakout structure", "t": "00:04:54"},
+        {"kind": "filter", "label": "Hidden divergence", "tag": "I", "text": "Mark the high that formed the break on price and on RSI; if RSI does not cross its marked line, that is the hidden divergence.", "quote": "we marked the horizontal line we check this one this line is not crossed so this is giving us what a hidden divergence", "t": "00:05:36"},
+        {"kind": "entry", "label": "0.705 limit", "tag": "E", "text": "Draw the Fibonacci from the top down and place a limit sell at 0.705.", "quote": "I'm going to pull this short position, put it at 705, limit order, target, put my stop loss at a swing high", "t": "00:06:18"},
+        {"kind": "stop", "label": "Swing stop", "tag": "E", "text": "Stop at a swing high (short).", "quote": "put my stop loss at a swing high, and target at least a risk ratio of 2.5", "t": "00:06:18"},
+        {"kind": "target", "label": "2.5R", "tag": "E", "text": "Target at least 2.5R.", "quote": "put my stop loss at a swing high, and target at least a risk ratio of 2.5", "t": "00:06:18"},
+        {"kind": "entry", "label": "Bull mirror", "tag": "I", "text": "For longs the same is done at the low that caused the break of structure up, with a Fibonacci retracement entry and a 2.5 target.", "quote": "Once it's broken, I'll go ahead and pull my Fibonacci retracement tool like this.", "t": "00:09:44"}
+      ],
+      "gaps": ["RSI period not stated", "timeframe not stated beyond 'higher'", "which swing the Fibonacci is drawn between is shown on a chart, not defined", "'not crossed' versus 'once this is broken' is stated inconsistently for the bull case", "how long to wait for the retracement (he skipped one that took long)", "which swing high/low the stop uses", "no session or risk size"],
+      "similar_existing": [], "similar_note": "no existing divergence or 0.705 book"
+    }
+  ]
+}

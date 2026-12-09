@@ -1,0 +1,36 @@
+{
+  "video": "9NG0hnwO70g", "channel": "TrippaTrading", "title": "This Heikin Ashi Scalping Strategy is just INSANE!! 📈", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (crypto examples) 1-minute Heikin Ashi scalp. Read all of it. Trend filter (4-hour EMA 50), RSI extreme, Heikin Ashi candle colour closing past a short-term EMA, stop beyond the last extreme and 2R are all spoken; the short-term EMA length and RSI period are never given.",
+  "gave": "a 1-minute Heikin Ashi scalp: price versus the 4-hour EMA 50, RSI overbought/oversold, a coloured Heikin Ashi candle closing past a short EMA, stop at the last extreme, 2R",
+  "strategies": [
+    {
+      "name": "1-minute Heikin Ashi scalp: 4-hour EMA 50 side, RSI extreme, coloured HA candle closing past the short EMA, stop at last extreme, 2R",
+      "category": "scalping",
+      "timeframes": ["1m", "4h"],
+      "indicators": [{"name": "EMA", "settings": "50 on the 4-hour timeframe (trend)"}, {"name": "EMA", "settings": "second EMA on the 1-minute chart close to price, length not stated"}, {"name": "RSI", "settings": "default levels (overbought / oversold lines), period not stated"}, {"name": "Heikin Ashi", "settings": "standard"}],
+      "summary": "Trade only in the direction of price relative to the 4-hour EMA 50. With RSI in the extreme in that direction's favour (overbought for shorts, oversold for longs), enter when a Heikin Ashi candle of the trade's colour closes beyond the short-term EMA. Stop beyond the last extreme, target twice the stop.",
+      "long_entry": "Price above the 4-hour EMA 50; RSI oversold; first green Heikin Ashi candle that closes above the short-term EMA.",
+      "short_entry": "Price below the 4-hour EMA 50; RSI overbought; red Heikin Ashi candle closing completely below the short-term EMA.",
+      "confirmation": "RSI extreme at the same time as a coloured Heikin Ashi candle.",
+      "stop": "Above the last high (short) / below the lowest point (long).",
+      "target": "Twice the stop distance.",
+      "rr": "1:2", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "only with the 4-hour EMA 50 trend", "avoid": "taking positions against the 4-hour EMA 50 side", "reentry": "takes a new signal after a stop out (example shows it)", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "in one 5-hour example 4 positions, 3 winners, 5R net",
+      "rules": [
+        {"kind": "timeframe", "label": "1m", "tag": "E", "text": "Trade on the one minute chart.", "quote": "this strategy is a real day trading strategy that allows you to open multiple positions per day we trade on the one minute time frame", "t": "00:00:02"},
+        {"kind": "setup", "label": "4h EMA 50", "tag": "E", "text": "Add an EMA of length 50 set to the 4-hour timeframe.", "quote": "go to the settings of the upper ema indicator and enter 50 at the length then set the time frame to four hours", "t": "00:00:42"},
+        {"kind": "filter", "label": "Trend side", "tag": "E", "text": "Below the 4-hour EMA 50 only shorts; above it only longs.", "quote": "does the price moves below this line then we can only open short positions does the price moves above this line then we can only open long positions", "t": "00:01:22"},
+        {"kind": "filter", "label": "RSI extreme", "tag": "E", "text": "Overbought RSI (line over the top level) for shorts in a downtrend.", "quote": "the rsi is overbought when the purple line moves over the top line of the indicator", "t": "00:02:05"},
+        {"kind": "entry", "label": "Short entry", "tag": "E", "text": "Red Heikin Ashi candle closing completely below the second, short-term EMA.", "quote": "as a final confirmation we want to see a red hike and ashy candle close below the other ema indicator that is moving close to the price", "t": "00:02:51"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the last high.", "quote": "we now open a short position with a risk reward ratio of two we set our stop loss above the last high", "t": "00:02:51"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Take profit at twice the stop distance.", "quote": "and place our take profit target twice as high", "t": "00:03:33"},
+        {"kind": "entry", "label": "Long entry", "tag": "E", "text": "After an oversold RSI, wait for the first green Heikin Ashi candle that closes above the short-term EMA.", "quote": "we therefore wait a little longer until the first green hike and ashy candle closes above the ema", "t": "00:04:19"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop below the lowest point, target twice the stop.", "quote": "we place our stop loss below the lowest point again and we place the take profit target twice as high", "t": "00:04:19"}
+      ],
+      "gaps": ["length of the second (short-term) EMA", "RSI period and the overbought/oversold levels (default lines assumed)", "'last high / lowest point' lookback", "whether the RSI extreme must be on the same candle or recent", "no session, trade limit or sizing"],
+      "similar_existing": ["XS-05", "JGM-01"], "similar_note": "same family (1-minute Heikin Ashi); differs by the 4-hour EMA 50 side plus RSI extreme and a close past a short EMA"
+    }
+  ]
+}

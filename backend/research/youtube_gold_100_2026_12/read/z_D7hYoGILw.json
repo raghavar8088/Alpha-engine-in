@@ -1,0 +1,7 @@
+{
+  "video": "z_D7hYoGILw", "channel": "Booming Bulls", "title": "How to BACKTEST on Trading View?", "language": "hi",
+  "verdict": "concept",
+  "why": "Read in full. A lesson on logging backtest trades in a sheet and filtering by time and day; the RSI/band example is explicitly a random made-up strategy and the gold strategy is withheld ('I can't tell you the name of the strategy').",
+  "gave": "How to backtest and filter by time of day / weekday; the only gold hint is that 6 to 7 in the evening (pre-New York) showed 17 targets to 9 stops in his own undisclosed strategy",
+  "strategies": []
+}

@@ -1,0 +1,53 @@
+{
+  "video": "Rk2G9E7axXw", "channel": "IQCapital", "title": "This Strategy Wins 70% of the Time. He Proved It Live for 3 Years.", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all of it. A generic (NQ-shown) range-breakout-after-liquidity-wick method with a buy-stop entry, stop under the breakout candle and a 1:1 / next level target, but the bias, 'clean zone', range and 'good bottom wick' are experience-based judgements he says he cannot put a number on.",
+  "gave": "NQ intra-session method: daily + 4h bias, a 5/15-minute range closing out, a bottom-wick candle, buy stop at the breakout high, stop under the breakout candle, 1:1 or next level, break even at 1R",
+  "strategies": [
+    {
+      "name": "5/15-minute range close-out, liquidity bottom-wick candle, buy stop at breakout high, stop under breakout candle, 1:1 or next level",
+      "category": "breakout",
+      "timeframes": ["15m", "5m", "4h", "1d"],
+      "indicators": [],
+      "summary": "Bias comes from the previous daily and previous 4-hour candle colours. In a session window price builds a range of at least two opposite candles, then a candle closes beyond it; the next candle must show a wick against the move, and a stop order beyond the breakout candle's extreme is the entry.",
+      "long_entry": "After a 15 or 5 minute range, a candle closes above it; the next candle makes a bottom wick; a buy stop at the high of the breakout candle is triggered.",
+      "short_entry": "Mirror image: close below the range, top wick on the next candle, sell stop below the breakout candle low (he says 'flip the board upside down').",
+      "confirmation": "Candle closes beyond the range on the same timeframe the range was drawn on; the candle must be strong, not a doji and not too big; next candle needs a real wick against the move (no tiny 'nipple' wick).",
+      "stop": "Below the low of the breakout candle (the one that closed above the range).",
+      "target": "1:1 by default; or the next 15 minute / 1 hour resistance, whichever comes first.",
+      "rr": "mostly 1:1",
+      "trailing": "Optional: after 1R he may trail; he also closes when price moves very fast.",
+      "breakeven": "Move the stop to break even once price reaches 1R.",
+      "sizing": "not stated",
+      "session": "Only inside a session: London open, New York open (9:30 Eastern, trades about an hour), power hour, Asian.",
+      "market_conditions": "Bias needs the previous daily and previous 4h candle in the same direction; avoid buying into a daily resistance; prefers a clean (no levels in between) zone ahead.",
+      "avoid": "Breakout candle bigger than 50% of the range; doji or weak breakout candle; a tiny wick; buying directly at daily resistance; mixed bias near resistance.",
+      "reentry": "If price continues, wait for another structure to form and continue again.",
+      "max_trades": "not stated",
+      "risk_rules": "Always keeps a stop loss; no take-profit order placed so a big volume move is not cut.",
+      "claims": "70-75% win rate, mostly 1:1, public track record of three years.",
+      "rules": [
+        {"kind": "filter", "label": "Bias", "tag": "E", "text": "Go long only when the previous daily candle and the previous 4-hour candle both closed bullish (mirror for short).", "quote": "If you have a previous daily candle the day before closing bullish and before your session the four hour candle is also closing bullish", "t": "00:04:58"},
+        {"kind": "setup", "label": "Range close", "tag": "E", "text": "A candle must close above the range (structure of at least two opposite-colour candles); a wick alone does not count.", "quote": "Something has to close. If it just wicks, it doesn't count. If it closes above, it counts.", "t": "00:50:47"},
+        {"kind": "entry", "label": "Wick candle", "tag": "E", "text": "The candle after the breakout close must have a wick against the move; then the entry is when it breaks the breakout candle's high.", "quote": "As this flip spam breaks the high >> Mm. >> that is where my entry comes.", "t": "00:24:47"},
+        {"kind": "entry", "label": "Buy stop", "tag": "E", "text": "Entry is a buy stop placed at the high of the breakout candle.", "quote": "As soon as we broke out here, I put a buy stop at the high like this.", "t": "00:39:37"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the breakout candle (the candle that closed above the range).", "quote": "Stop loss you'll be able to put below that candle that close above.", "t": "00:24:47"},
+        {"kind": "target", "label": "1:1", "tag": "E", "text": "Default target is 1:1.", "quote": "Yeah, that's a good point actually. So one to one is good.", "t": "00:31:45"},
+        {"kind": "target", "label": "Next level", "tag": "E", "text": "Alternative target: the next 15 min / 1 hour resistance, whichever comes first.", "quote": "The other part is going to be your next level. So it might be a 15 resistance.", "t": "00:31:45"},
+        {"kind": "management", "label": "Break even", "tag": "E", "text": "Move the stop to break even once price is at 1R.", "quote": "you need to move your stop loss to break even, okay? Because you're at a one to one and you don't want to lose this position", "t": "00:45:08"},
+        {"kind": "filter", "label": "Size cap", "tag": "E", "text": "Skip when the breakout candle is bigger than half of the range.", "quote": "So if the candle's bigger than 50% of the range, then it's probably too big.", "t": "00:50:07"},
+        {"kind": "session", "label": "Session", "tag": "E", "text": "Trade only in a session window, e.g. the first hour after the New York open (9:30 Eastern).", "quote": "I'll wait for New York Stock Exchange open 9:30 a.m. Eastern. I'll trade for an hour.", "t": "00:50:47"}
+      ],
+      "gaps": [
+        "How 'clean zone' and market positioning (discount vs resistance) are decided in numbers",
+        "Minimum number of candles / size of the range",
+        "Minimum size of the wick ('nipple' wick) - he refuses to give a number",
+        "How long the buy stop stays valid",
+        "Exact session clock for gold (all times are US index sessions)",
+        "Whether the previous 4h candle is a clock-fixed 4h bar",
+        "When he closes early because of fast price moves"
+      ],
+      "similar_existing": ["JR-04"], "similar_note": "range close-out and 1R like the Jesse Rogers books but with a wick-trigger buy stop and daily/4h bias"
+    }
+  ]
+}

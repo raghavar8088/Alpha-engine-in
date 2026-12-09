@@ -1,0 +1,134 @@
+{
+ "video": "tnL8Qn7W1zw",
+ "channel": "Simplify ICT",
+ "title": "Best ICT Gold Trading Strategy That Works Every Time! (High Winrate)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Window 8 pm to midnight New York, 15-minute liquidity sweep, 1-minute break of structure with a fair value gap, limit at the gap, stop above/below the highs/lows, target the opposite marked 15-minute liquidity. The stop is only 'safely above the highs' (examples about 30-36 pips), so the buffer goes to gaps.",
+ "gave": "A New York 8 pm to midnight gold model: 15-minute liquidity sweep, 1-minute structure break with a fair value gap, limit entry at the gap, target the opposing 15-minute liquidity",
+ "strategies": [
+  {
+   "name": "Gold 8 PM to midnight New York: 15-minute liquidity sweep, 1-minute break with a fair value gap, limit at the gap, stop beyond the swept extreme, target the opposite 15-minute liquidity",
+   "category": "smc",
+   "timeframes": [
+    "15m",
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "Before 8 pm New York mark the major 15-minute swing highs and lows (liquidity). In the 8 pm to midnight window wait for one side to be swept, then on the 1-minute chart wait for a structure break with displacement that leaves a fair value gap and enter at the gap with a limit.",
+   "long_entry": "A major 15-minute low is swept, then on the 1-minute chart price breaks structure upward leaving a fair value gap; buy limit at the gap (the top of the gap in the example).",
+   "short_entry": "A major 15-minute high is swept (closing above it), then on the 1-minute chart price breaks a low with a fair value gap; sell limit at the bottom of the gap.",
+   "confirmation": "Break of structure with displacement (a fair value gap); ideally both the short-term and the major level of structure is taken out, a single level is a lower-confluence trade.",
+   "stop": "Safely beyond the highs (short) or below the low (long) of the move; 30-36 pips in the examples.",
+   "target": "The opposing 15-minute liquidity point marked before 8 pm; optional first take profit at the next 1-minute liquidity.",
+   "rr": "Examples gave about 1:2 to 1:2.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "8:00 pm to midnight New York (UTC minus 5); a trade may be held past midnight.",
+   "market_conditions": "No daily bias needed, but trading with the higher-time-frame direction is extra confluence.",
+   "avoid": "A tag of the level without a clear sweep (price must go beyond it convincingly and reverse); no entry without a fair value gap.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Title says high win rate; examples about 1:2 to 1:3 reward.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Window",
+     "tag": "E",
+     "text": "Trade only the window 8 pm to midnight New York.",
+     "quote": "the time that we're going to be using is 8:00 p.m. to midnight so 12:00 a.m. EST",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Frames",
+     "tag": "E",
+     "text": "15-minute for liquidity, 5-minute and 1-minute for the entry.",
+     "quote": "the main time frames that we're going to be using are the 15 minute time frame",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "setup",
+     "label": "Liquidity",
+     "tag": "E",
+     "text": "Before 8 pm mark the major 15-minute swing high and low (fractal points).",
+     "quote": "we have a major swing low or we have a major fractal low",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "setup",
+     "label": "Sweep",
+     "tag": "E",
+     "text": "A 15-minute push above the high that closes above it counts as the sweep.",
+     "quote": "the 15minute pushes above these previous highs to the left and closes above in this area right here",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "entry",
+     "label": "Break + FVG",
+     "tag": "E",
+     "text": "On the 1-minute chart price must break structure with a fair value gap.",
+     "quote": "we want to see price price action break this low with a fair value Gap",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "entry",
+     "label": "Limit at gap",
+     "tag": "E",
+     "text": "Sell limit at the bottom of the gap (buy mirrored).",
+     "quote": "our entry will be on the bottom of the fair value gap for this sell example",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond highs",
+     "tag": "E",
+     "text": "Stop safely above the highs of the move.",
+     "quote": "our stop loss will be safely above the highs we don't want to be greedy with our stop losses",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "target",
+     "label": "Opposing liquidity",
+     "tag": "E",
+     "text": "Target the opposite 15-minute liquidity marked before 8 pm.",
+     "quote": "overall our take profits are going to be the opposing 15minute uh liquidity points",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "setup",
+     "label": "Long side",
+     "tag": "I",
+     "text": "A sweep of the lows with a valid 1-minute confirmation is traded long.",
+     "quote": "it's also acceptable if these lows do get swept and if we get valid confirmation we will also be taking those buys up",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "management",
+     "label": "Holding",
+     "tag": "E",
+     "text": "The trade may be held past midnight.",
+     "quote": "you don't have to take profits before midnight New York time although that would be ideal you can still hold",
+     "t": "00:08:00"
+    }
+   ],
+   "gaps": [
+    "Stop buffer is only 'safely above the highs' (examples 30-36 pips)",
+    "Exact definition of a major liquidity point (swing size, equal highs and lows) is by eye",
+    "How many 15-minute candles after the sweep a reversal setup stays valid is not stated",
+    "Which of two fair value gaps to use is left to the trader (higher one recommended)",
+    "Limit order expiry and no-fill rule are not stated",
+    "Only one trade per window or several is not stated",
+    "Pip stop in the second example (about 30-36) differs; no ATR or fixed rule"
+   ],
+   "similar_existing": [
+    "FZ-01",
+    "XM-04",
+    "XS-13"
+   ],
+   "similar_note": "Like FZ-01 (8 PM NY, 15-minute sweep, 1-minute shift); differs by an entry at the fair value gap edge and target at the opposite marked 15-minute liquidity."
+  }
+ ]
+}

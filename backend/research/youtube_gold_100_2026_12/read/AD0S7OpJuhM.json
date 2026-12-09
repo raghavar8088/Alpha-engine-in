@@ -1,0 +1,113 @@
+{
+ "video": "AD0S7OpJuhM",
+ "channel": "EMZZTRADEs",
+ "title": "I DESTROYED the london session using this one strategy (92% winrate)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Asian-range sweep in the 7 to 11 London kill zone, market structure shift with displacement, entry on the FVG, stop beyond the FVG's first candle and a target of at least 1:3 are all spoken. Gold is named among the markets; the time zone of '7 to 11' is not given.",
+ "gave": "A London kill-zone Asian-range sweep, structure shift and FVG entry on the 5-minute chart with 1:3 target",
+ "strategies": [
+  {
+   "name": "5-minute London kill zone: Asian range sweep, structure shift with displacement, FVG entry, stop past the FVG, 1:3",
+   "category": "smc",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "3-candle"
+    }
+   ],
+   "summary": "In the 7 to 11 London kill zone, wait for one side of the Asian range to be swept, then trade the opposite way. Wait for a market structure shift with displacement and enter on the fair value gap it leaves. Stop sits beyond the first candle of the gap, target at least 1:3.",
+   "long_entry": "Asian low swept, structure shift up with displacement, enter on the bullish FVG",
+   "short_entry": "Asian high swept, structure shift down with displacement, enter on the bearish FVG (shown)",
+   "confirmation": "not stated",
+   "stop": "beyond the first candle of the FVG",
+   "target": "at least 1:3",
+   "rr": "1:3",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "7 to 11 London kill zone",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "92% win rate in the title",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Kill zone",
+     "tag": "E",
+     "text": "Trade only inside the 7 to 11 London kill zone.",
+     "quote": "you only have to trade within the 7 to 11 kills okay do not enter after this time",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5-minute",
+     "tag": "E",
+     "text": "5-minute chart.",
+     "quote": "make sure you're on a 5 minute time frame also",
+     "t": "00:00:41"
+    },
+    {
+     "kind": "setup",
+     "label": "Asian sweep",
+     "tag": "E",
+     "text": "Whichever side of the Asian range is swept first, trade the opposite side.",
+     "quote": "whichever side gets swept first we're going to be trading the opposite side of it",
+     "t": "00:00:41"
+    },
+    {
+     "kind": "setup",
+     "label": "Structure shift",
+     "tag": "E",
+     "text": "Need a market structure shift with displacement.",
+     "quote": "we need to find a market structure shift with displacement what's the lowest point that we can see right here",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "entry",
+     "label": "FVG entry",
+     "tag": "E",
+     "text": "Mark the fair value gap and enter off it.",
+     "quote": "we're going to be marking out our fair value Gap area it's right there and we're going to be entering off this",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "stop",
+     "label": "FVG stop",
+     "tag": "E",
+     "text": "Stop one candle above the first candle of the FVG (short).",
+     "quote": "candle above one the first candle of the FG right here above the first candle",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "target",
+     "label": "1:3",
+     "tag": "E",
+     "text": "Target at least 1:3, not just 1:2.",
+     "quote": "we're going to be doing at least a one to three",
+     "t": "00:02:10"
+    }
+   ],
+   "gaps": [
+    "Time zone of the 7 to 11 window and the Asian session hours not stated",
+    "Which candle breaks to count as the structure shift and how large a displacement is not defined",
+    "Whether entry is a limit at the gap edge or midpoint (the example 'entered throughout 50%') not stated",
+    "Stop for longs not shown (mirror assumed)",
+    "Only a sell example shown",
+    "What happens if both sides of Asia are swept not stated"
+   ],
+   "similar_existing": [
+    "PT-03",
+    "MH-03",
+    "FZ-02"
+   ],
+   "similar_note": "Asian sweep plus structure shift plus FVG like MH-03/PT-03; this one is limited to the 7-11 kill zone with a 1:3 target"
+  }
+ ]
+}

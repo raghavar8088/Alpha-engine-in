@@ -1,0 +1,46 @@
+{
+  "video": "TSffAeDxoiw", "channel": "Pro Trading School", "title": "The Most Powerful Fibonacci Trading Strategy (Smart Money Edition)", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (any market, so it counts for gold). States the entry (a candle closes back inside the 50%-61.8% zone after a sweep beyond it), the stop (beyond the sweep wick) and the exit (2R) in three timeframe versions. Read in full.",
+  "gave": "A trend retracement into the 50%-61.8% Fibonacci zone, a sweep beyond the zone and a close back inside, stop past the sweep wick, 2R, on 1-minute, 5-minute and 1-hour versions",
+  "strategies": [
+    {
+      "name": "Fibonacci 50-61.8% zone sweep: close back inside after the sweep, stop past the sweep wick, 2R (1m / 5m / 1h)",
+      "category": "smc",
+      "timeframes": ["1m", "5m", "1h"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "50% and 61.8% of the impulsive leg"}],
+      "summary": "In a trend, measure the last impulsive leg and treat 50% to 61.8% as one zone. Wait for price to push beyond the zone (the sweep) and a candle to close back inside it, then enter at that close. Stop beyond the sweep wick, target two times the risk. A higher timeframe in the same direction is checked first.",
+      "long_entry": "Uptrend: measure swing low to swing high; price dips below the discount zone and a candle closes back inside / above it; enter at that close.",
+      "short_entry": "Downtrend: measure swing high to swing low; price pushes above the premium zone and a candle closes back below or inside it; enter at that close.",
+      "confirmation": "Higher timeframe agrees: 1m with 15m, 5m with 30m, 15m with 1h, 1h with daily, 4h with weekly",
+      "stop": "Below the liquidity sweep wick for longs, above it for shorts (the 1-minute example used the support level)",
+      "target": "Two times the risk, placed slightly above the previous high / resistance (1-minute example: the next resistance)",
+      "rr": "2:1", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "Trending only; not inside a range", "avoid": "Entering on the first reaction before the sweep; ranges; against the higher timeframe",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "None with numbers; each example hit the 2:1",
+      "rules": [
+        {"kind": "filter", "label": "Trend only", "tag": "E", "text": "Use the Fibonacci only in a trending market, measuring a retracement inside that trend.", "quote": "You only use Fibonacci during a trending market and only to measure a retracement inside that trend.", "t": "00:05:54"},
+        {"kind": "setup", "label": "Leg", "tag": "E", "text": "Measure only meaningful impulsive legs, not tiny swings.", "quote": "Only measure meaningful moves, not tiny swings.", "t": "00:09:23"},
+        {"kind": "setup", "label": "Zone", "tag": "E", "text": "In a downtrend the 50% and 61.8% together form one premium zone.", "quote": "In a downtrend, 50% and 61.8% together form one area, the premium zone.", "t": "00:10:49"},
+        {"kind": "setup", "label": "Discount zone", "tag": "E", "text": "In an uptrend the 50-61.8% area is treated as one zone, not a single level.", "quote": "We don't guess which exact level will hold. We treat the entire area as one single smart money zone.", "t": "00:12:56"},
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Price must dip beyond the zone and clear the stops behind the recent swing.", "quote": "It dips below the discount zone just enough to clear stop losses sitting under the recent swing low.", "t": "00:12:56"},
+        {"kind": "entry", "label": "Long entry", "tag": "E", "text": "Enter as soon as a candle closes back inside the discount zone after the sweep.", "quote": "As soon as price closes back inside the discount zone after the sweep, stop loss below the liquidity sweep wick target.", "t": "00:13:40"},
+        {"kind": "entry", "label": "Short entry", "tag": "E", "text": "Enter after price closes back below or inside the premium zone after the sweep above it.", "quote": "You wait for price to close back below or inside the premium zone after the sweep.", "t": "00:11:32"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop beyond the sweep wick (above it for shorts).", "quote": "The stop loss is placed above the sweep wick. The target is two times the risk.", "t": "00:20:47"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Target two times the risk; slightly beyond the nearby high or resistance.", "quote": "Aim for a 2:1 reward to risk ratio.", "t": "00:13:40"},
+        {"kind": "filter", "label": "HTF check", "tag": "E", "text": "Confirm with the higher timeframe: 1m with 15m, 5m with 30m.", "quote": "If you scalp on the 1 minute, use the 15minut as your higher time frame. If you day trade on the 5minut, use the 30 minute.", "t": "00:14:21"}
+      ],
+      "gaps": [
+        "Timeframe: three versions (1m, 5m, 1h) with no single default",
+        "What makes a leg 'meaningful' / 'impulsive' is judgement",
+        "How the higher timeframe is judged bullish/bearish (a demand zone rejection, range support) is not defined",
+        "Entry candle: the sweep candle itself or a later one that closes back inside is described both ways",
+        "1-minute version places the stop below the support level, not the wick",
+        "Target 'slightly above the high' has no number",
+        "No session; the 1-hour version holds a few hours, held overnight not stated"
+      ],
+      "similar_existing": ["XI-10", "TU-01"], "similar_note": "Sweep-and-close-back logic like TU-01, but measured against the Fibonacci 50-61.8% zone"
+    }
+  ]
+}

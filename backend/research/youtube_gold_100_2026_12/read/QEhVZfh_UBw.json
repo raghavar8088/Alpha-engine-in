@@ -1,0 +1,43 @@
+{
+  "video": "QEhVZfh_UBw", "channel": "Ara Kerbabian and Currency Pros", "title": "The ONLY 15 Minute Trading Strategy You Need in 2026", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. Entry (limit at 75% or 71%), stop (range high/low) and target (opposite end of the range) are stated, but the entry depends on a four-item checklist where he takes trades with three of four and adds that 'there is always going to be a little bit of discretion'; the minimum score is never fixed and the range definition is by eye. Gold is one of three examples.",
+  "gave": "A 15-minute checklist (4-hour alignment, break of structure, liquidity sweep, imbalance) with a limit at the 75% (or 71%) retracement, stop at the range extreme, target the other end (1:3 or 2.5)",
+  "strategies": [
+    {
+      "name": "15-minute checklist: break of structure, sweep, imbalance at the 75% (71%) retracement, stop at the range high, target its low",
+      "category": "smc",
+      "timeframes": ["15m", "4h"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "75% (second level 71%) of the range"}, {"name": "Volume profile POC", "settings": "bonus confluence only"}],
+      "summary": "Four checks: 4-hour premium/discount alignment, a break of structure, a liquidity sweep before the range, and an imbalance at the chosen Fibonacci level. A limit order sits at 75% (or 71%), stop at the far end of the range and target the other end.",
+      "long_entry": "Bullish range: limit at 75% (or 71%) of the range; stop at the range low, target the range high",
+      "short_entry": "Bearish range: limit at 75% of the range; stop at the range high, target the range low",
+      "confirmation": "trade score: three of four checklist items present was taken; the volume profile point of control near the level is a bonus",
+      "stop": "the high of the range for a short, the low for a long",
+      "target": "the low of the range for a short, the high for a long",
+      "rr": "1:3 at 75%, about 2.5 at 71%",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "sessions and timing do not matter",
+      "market_conditions": "any asset; 4-hour range sets premium/discount",
+      "avoid": "not stated (he accepts a trade without higher time frame alignment)",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "a community member received a $20,000 payout using this on gold and Nasdaq",
+      "rules": [
+        {"kind": "setup", "label": "Four criteria", "tag": "E", "text": "Four entry items: higher time frame alignment, break of structure, liquidity sweep and imbalance.", "quote": "We have higher time frame alignment, a break of structure, a liquidity sweep, and an imbalance.", "t": "00:00:44"},
+        {"kind": "filter", "label": "4h discount", "tag": "E", "text": "Higher time frame alignment: sell only in premium and buy in discount of the 4-hour range.", "quote": "We only want to be selling at a premium and buying at a discount.", "t": "00:02:10"},
+        {"kind": "filter", "label": "Alignment optional", "tag": "E", "text": "A trade without higher time frame alignment was still taken.", "quote": "but as you saw in the previous one, that is not always a deal breaker and it doesn't mean that the trade won't", "t": "00:03:37"},
+        {"kind": "entry", "label": "75% limit", "tag": "E", "text": "Place the entry at the 75% Fibonacci level, which gives 1:3.", "quote": "For me, I like to go with 75% because that gives me a consistent 1:3 risk-reward ratio for every single trade.", "t": "00:00:44"},
+        {"kind": "stop", "label": "Range extreme", "tag": "E", "text": "Stop at the high of the range and take profit at the low (short); mirror for a long.", "quote": "drag the stop loss to the high of the range, and drag the take profit to the low of the range", "t": "00:05:49"},
+        {"kind": "entry", "label": "71% option", "tag": "E", "text": "A second level at 71% gives about 2.5 reward to risk against 1:3 at 75% but more trades.", "quote": "This gives you basically a 2 and 1/2 risk-to-reward ratio at the 71% compared to a 1:3 risk-to-reward ratio at the 75%", "t": "00:07:14"},
+        {"kind": "filter", "label": "Discretion", "tag": "E", "text": "He states discretion remains in the decision (the score threshold is not fixed).", "quote": "there is always going to be a little bit of discretion involved in your trading decisions", "t": "00:02:55"}
+      ],
+      "gaps": ["minimum number of checklist items is not fixed (three of four was taken)", "how the range, break of structure and sweep are defined (indicator, not formula)", "whether the imbalance must overlap the Fibonacci level exactly", "limit order expiry", "break-even or trailing", "the 71% versus the 75% choice has no rule"],
+      "similar_existing": ["ARA-01"],
+      "similar_note": "same family as ARA-01 (same channel, 71% limit); adds the checklist and the 75% option with a range-extreme stop"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "video": "5tKNrpzg4q8", "channel": "Next Screen Trader", "title": "How To Trade With Round Number In Forex Xauusd | Round Level Strategy | Forex Trading Xauusd |", "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Read in full (Hindi, romanised). Round-number levels (50 and 25 dollar steps) with a break of the level, entry after the previous swing breaks, stop at the previous swing; but the target is offered as 1:1, 1.2, 1.5 or 1:2 'as you manage', the entry timeframe is never named and the trigger relies on judgement (candles after the break, a small range).",
+ "gave": "gold psychological levels every 50 (and 25) dollars; after a break of the level, enter when the previous swing also breaks, stop at the previous swing, target 1:1 to 1:2",
+ "strategies": [
+  {
+   "name": "Round-number (psychological) level break on gold, entry on the break of the previous swing, stop at the swing, target 1:1 or 1:2 (timeframe not stated)",
+   "category": "price_action",
+   "timeframes": ["not stated"],
+   "indicators": [{"name": "horizontal levels", "settings": "every 50 dollars (2600, 2650), plus 25 (2675) for accuracy"}],
+   "summary": "Mark psychological levels at every 50 and 25. If price closes beyond a level and the next candle also breaks, price is heading to the next level. If it breaks out and comes back, wait until price leaves the small range and breaks the previous swing, then enter with the stop at the previous swing.",
+   "long_entry": "mirror: price above a round level, break of the previous swing high after the retest",
+   "short_entry": "price closes below the round level, the next candle breaks, then price breaks the previous swing low (the small range) and the entry is taken",
+   "confirmation": "a candle close beyond the level, then the previous swing broken",
+   "stop": "at the previous swing, a little beyond it",
+   "target": "1:1 first, then 1:1.2, 1:1.5 or 1:2, 'manage as you like'; next round level (50 up) as the move target",
+   "rr": "1:1 to 1:2",
+   "trailing": "trail the stop on a larger move (Bitcoin example), rule not given", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+   "market_conditions": "a trend with a psychological level on the way", "avoid": "entering on the first break; he warns of a fake breakout",
+   "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {"kind":"setup","label":"Round levels","tag":"E","text":"Mark psychological levels every 50 dollars and also the 25 in between.","quote":"isee taaip se aapako chaar bhee maark kar lenaa hai jaise ki yahaan par ek 25 vaalaa leval bhee ham maark kar lete hain","t":"00:03:38"},
+    {"kind":"entry","label":"Close and break","tag":"I","text":"A close beyond the level followed by a break of the next candle shows the direction.","quote":"agar isako tor ke neeche kee saaid agar klojing karataa hai to ham samajh jaaenge aur usake baad nekst kaindal brek hotee hai","t":"00:02:12"},
+    {"kind":"filter","label":"Previous swing","tag":"E","text":"Do not enter until the previous swing is broken after a fake break.","quote":"kyonki phrends pichhale sving ko toranaa jarooree hai yah inportent bahut jyaadaa rahataa","t":"00:02:56"},
+    {"kind":"stop","label":"Stop","tag":"E","text":"Stop at the previous swing, slightly beyond it.","quote":"aapakaa stop los honaa chaahie pichhale sving par aap thoraa saa neeche hee rakhen to betar rahegaa","t":"00:04:25"},
+    {"kind":"target","label":"1:1 to 1:2","tag":"E","text":"Target 1:1 first; options up to 1:2.","quote":"pahale 1.1 tak hee yahaan par taaraget rakhen pichhale sving kaa aapako hee dhyaan rakhanaa hai","t":"00:05:06"}
+   ],
+   "gaps": ["entry timeframe not stated", "how small range / consolidation is defined", "target is 1:1, 1.2, 1.5 or 1:2 with no default", "round level step 50 or 25 (25 only 'for accuracy')", "trailing rule not given", "no session or filter"],
+   "similar_existing": [], "similar_note": "no existing round-number book in the list"
+  }
+ ]
+}

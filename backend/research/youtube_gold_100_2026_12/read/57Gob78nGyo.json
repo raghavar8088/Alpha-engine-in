@@ -1,0 +1,42 @@
+{
+  "video": "57Gob78nGyo", "channel": "Trading with Inder", "title": "GOLD LONDON SESSION STRATEGY🔥 | Asian Session to London Session Liquidity Grab Concepts for XAUUSD", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all 20 minutes. The idea (London fakes out the Asian high or low, then a fib retrace entry) is stated, but the swing the fib is drawn on is a judgement, the stop is only 'the swing / candle' and 'the indicator line', and the Asian range comes from a private indicator (the range itself is by clock, so that part is fine).",
+  "gave": "London-session sell after a failed break of the Asian high (buy after a failed break of the low): fib 61.8 / 78 of the small swing for the entry, 50% of the Asian range or the Asian low as targets",
+  "strategies": [
+    {
+      "name": "Gold London: Asian high/low fakeout, entry at the 61.8-78 fib of the reversal swing, target the Asian 50% then the opposite extreme",
+      "category": "smc",
+      "timeframes": ["not stated", "1m"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "61 and 78 levels only (drawn on the small swing after the fakeout); a 50% level of the Asian range is also used"}],
+      "summary": "Mark the Asian session high and low. In the London session do not trade the break of the Asian high; wait for the break to fail and price to fall back, then sell on the retrace into the 61-78 fib of the small swing. Mirror for the low. Targets are the 50% of the Asian range, then the other end of it.",
+      "long_entry": "Mirror image: Asian low broken and the break fails, price rises, then enter long on the retrace into the fib levels (spoken as 'just the opposite').",
+      "short_entry": "After the Asian high is broken and the break fails (price falls back), draw the fib on the small swing and sell when price retraces up to the 61 / 78 levels.",
+      "confirmation": "A rejection candle at the fib level; can use a lower timeframe such as 1 minute and an order block there.",
+      "stop": "Spoken as the small candle's stop at the level / 'the indicator line'; no exact placement stated.",
+      "target": "First target the 50% level of the Asian range (half the position can be booked), second target the Asian low (for a short).",
+      "rr": "Says about 1:4 in the example and at least 1:5-1:6 'has to be'; claim.",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "London session only",
+      "market_conditions": "Works when the market makes the fake break then a one-sided move; does not work in a sideways market.",
+      "avoid": "Do not trade the breakout itself; no trade when the Asian high was never broken and faked out.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Says 8% in a week is easy and 1:5 to 1:6 targets are always found; claims only.",
+      "rules": [
+        {"kind": "setup", "label": "Asian range", "tag": "E", "text": "After the Asian session closes, mark its high and low.", "quote": "jab eshiyan maarket kloj ho jaae to hamen yahaan par isakaa haaee aur lo yahaan par kyaa karanaa hai? maark kar lenaa hai.", "t": "00:01:29"},
+        {"kind": "session", "label": "London only", "tag": "E", "text": "Trade only in the London session.", "quote": "vo hamen sirph landan seshans men kaam karanaa hai. matalab jab landan seshans kaa maarket yahaan par opan hogaa tabhee", "t": "00:00:46"},
+        {"kind": "filter", "label": "No breakout", "tag": "E", "text": "Do not trade the break of the Asian high or low itself.", "quote": "bat hamen yahaan par isake brekaaaut par yahaan par tred naheen lenaa hai.", "t": "00:02:10"},
+        {"kind": "setup", "label": "Failed break", "tag": "E", "text": "Wait for the break of the Asian extreme to fail (price comes back).", "quote": "ham yahaan pe vet karenge ki ye jo brekaaaut hai ye pheld ho jaae.", "t": "00:04:14"},
+        {"kind": "setup", "label": "Fib levels", "tag": "E", "text": "Draw the fib on the small swing and use the 61 and 78 levels.", "quote": "yahaan par ye 61 ye jo et hai aur ye 78 hai inheen donon ko yahaan par kyaa karanaa hai hamen yahaan pe lagaa lenaa hai", "t": "00:03:33"},
+        {"kind": "entry", "label": "Sell at fib", "tag": "E", "text": "When price retraces to the fib level after the failed break of the high, sell.", "quote": "hamen yahaan pe kyaa karanaa hai hamen yahaan pe seling saaid daayarekshan men yahaan pe tred lenaa hai", "t": "00:04:14"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop placed at the indicator line (the end of the rejected candle / level); exact spot unclear.", "quote": "jo hamaaraa yahaan par esael hogaa esael yahaan par ham yahaan par ye jo indiketar kaa ye jo laain hai yahaan par ham rakhenge", "t": "00:09:11"},
+        {"kind": "target", "label": "Target 50%", "tag": "E", "text": "Price should come to the 50% level of the Asian range; first target there.", "quote": "maarket moov karataa huaa eshiyan maarket kaa ye jo 50% kaa leval hotaa hai is 50% ke leval tak aataa hai.", "t": "00:04:14"},
+        {"kind": "target", "label": "Target low", "tag": "E", "text": "Second target the Asian low (for a short).", "quote": "pharst taaraget ham yahaan pe rakh sakate hain. sekand taaraget hamaaraa yahaan tak rakh sakate hain.", "t": "00:04:54"},
+        {"kind": "filter", "label": "No sideways", "tag": "E", "text": "Does not work in a sideways market.", "quote": "agar ye saaidavej maarket rahegaa to vahaan par ye kaam naheen karegaa.", "t": "00:14:44"}
+      ],
+      "gaps": ["which swing the fib is drawn on (small swing from the fake-out high down to the low)", "timeframe of the chart not stated", "exact stop spot (candle high, order block or indicator line)", "Asian session hours are not given (private indicator)", "whether the 61.8/78 are both an entry zone or one entry", "when to book half and the exact trailing", "the entry candle trigger (just touch or a rejection candle)"],
+      "similar_existing": ["XS-09", "XM-03"],
+      "similar_note": "XS-09 sweeps the Asia high in London but enters on a 1-minute close back; this one enters on a fib retrace and aims at the Asian 50%."
+    }
+  ]
+}

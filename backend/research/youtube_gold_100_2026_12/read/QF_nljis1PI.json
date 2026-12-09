@@ -1,0 +1,66 @@
+{
+ "video": "QF_nljis1PI",
+ "channel": "Syed Aun - Official",
+ "title": "Bearish Pin Bar Strategy | Live Gold Market Example",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Read all 10 min. Gold bearish pin bar at a confluence (trend line plus swing resistance), entered with a sell limit at 50% of the pin bar; the stop is only 'above' and the target is not set (1:3 / 1:2.5 are results he mentions), and 'confluence' is a judgement.",
+ "gave": "Gold bearish pin bar at trend line plus resistance, sell limit at 50% of the candle, split between limit and market order",
+ "strategies": [
+  {
+   "name": "Gold 4h bearish pin bar at trend line + swing resistance: sell limit at 50% of the candle",
+   "category": "price_action",
+   "timeframes": [
+    "not stated clearly"
+   ],
+   "indicators": [],
+   "summary": "He picks a bearish pin bar that forms where a downtrend line and a swing resistance meet, and sells with a limit at 50% of the pin bar candle so the stop is tighter. To avoid missing the trade he puts half the risk on the limit and half on a market order at the next open.",
+   "long_entry": "not stated",
+   "short_entry": "Sell limit at 50% of the bearish pin bar",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Mentions 1:3 or 1:4 profit on this trade (result, not a rule)",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Confluence",
+     "tag": "E",
+     "text": "The pin bar must form where two or more things meet (here trend line and swing resistance).",
+     "quote": "aur maarket men ham kanphluent eriyaaj ko dhoondh rahe hote hain",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell limit 50%",
+     "tag": "E",
+     "text": "Sell limit at 50% of the pin bar's length.",
+     "quote": "main is kaindal kee shakl ke 50% ritresament yaanee keematen is pooree kaindal kee jo lenth hai usake kam se kam 50% jaaen oopar",
+     "t": "00:05:40"
+    }
+   ],
+   "gaps": [
+    "Stop is only 'above' the entry; no price",
+    "No target stated (1:3 or 1:2.5 are results of the example)",
+    "Which timeframe: printed 'aavaralee' / 'phor aavaralee', unclear",
+    "'Confluence' is a judgement with no rules",
+    "Split order (half limit, half market) uses two orders; the market order is placed at the next open",
+    "Fraction of the pin bar and a rule to cancel the limit are not stated"
+   ],
+   "similar_existing": [
+    "XP-05"
+   ],
+   "similar_note": "Pin bar family (XP-05), but entered at 50% of the bar."
+  }
+ ]
+}

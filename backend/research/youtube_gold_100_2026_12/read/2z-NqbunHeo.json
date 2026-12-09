@@ -1,0 +1,112 @@
+{
+ "channel": "Brad Goh (The Trading Geek)",
+ "title": "Supply & Demand Trading Course (COMPLETE Beginner to Advanced Guide)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (17 min, generic any-market, found for gold). Zone drawing, retest, stop and target are stated, but 'momentum candle' and the confirmation ('wait for the next candlestick or the next few') are judgements never defined, and the stop is given as two alternatives. Timeframe never stated.",
+ "gave": "a supply/demand zone method: 3+ momentum candles, zone = previous candle's high-low, wait for a retest and a confirmation candle, stop beyond the zone, target the opposite zone",
+ "strategies": [
+  {
+   "long_entry": "After 3+ green momentum candles, box the previous candle's high-low as demand; on the retest wait for rejection wicks then a big bullish engulfing candle and buy.",
+   "short_entry": "Mirror: 3+ red momentum candles, previous candle's high-low is supply, sell after rejection and a bearish confirmation.",
+   "confirmation": "wicks/doji at the zone, then a bullish engulfing candle (or bigger candles after a fakeout through the zone)",
+   "stop": "below the demand zone (safer) or below the last higher low in the first example",
+   "target": "the nearest opposite key supply (demand) zone; optionally the -27 Fibonacci extension",
+   "rr": "about 1:2 in the example ('one is to do')",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "1% risk per trade, 2% with Fibonacci confluence",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "entering on the touch without confirmation",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Supply/demand zone retest (timeframe not stated): zone from the candle before 3 momentum candles, rejection then engulfing, stop beyond the zone, target the opposite zone",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "optional extra confluence: 38.2/50/61.8/78.6, target -27 extension"
+    }
+   ],
+   "summary": "Three or more big candles in a row mark a zone from the high to the low of the candle before them. Price must come back to the zone and show rejection, then a confirming (engulfing) candle. Stop goes beyond the zone, target the opposite supply/demand zone.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Momentum",
+     "tag": "E",
+     "text": "Zone needs at least three momentum candles in a row.",
+     "quote": "least three momentum candles in a row so you can see right here we have spotted three green momentum candles in a row",
+     "t": "00:03:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone box",
+     "tag": "E",
+     "text": "Zone = high to low of the candle before the move.",
+     "quote": "take out your rectangle tool and mark the high and the low of the previous candle",
+     "t": "00:03:29"
+    },
+    {
+     "kind": "filter",
+     "label": "Wait",
+     "tag": "E",
+     "text": "Do not enter on the touch; wait for confirmation.",
+     "quote": "you should not enter yet you must wait for confirmation that is a very important point",
+     "t": "00:07:50"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulf",
+     "tag": "I",
+     "text": "Buy on the big bullish engulfing after the wicks at the zone.",
+     "quote": "price gave us a big green bullish engulfing candlesticks",
+     "t": "00:08:34"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the last higher low, or the safer place below the demand zone.",
+     "quote": "this is where I'll enter for a buy position right here place my stop bus below this last higher low",
+     "t": "00:08:34"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop zone",
+     "tag": "I",
+     "text": "Second and Fibonacci examples put the stop below the demand zone.",
+     "quote": "place my stop loss below this demand Zone take profit at the supply able that is being formed right here",
+     "t": "00:12:04"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at a key opposite supply (resistance) zone.",
+     "quote": "I want to place my take profit at a key resistance aerial or a key Supply even",
+     "t": "00:09:18"
+    }
+   ],
+   "gaps": [
+    "momentum candle size not defined",
+    "'confirmation' is the next candle or the next few candles, not defined",
+    "stop default between last higher low and beyond the zone",
+    "timeframe not stated",
+    "how many retests a zone stays valid not stated",
+    "limit-order entry offered as an alternative to manual entry",
+    "exact buffer beyond the zone not stated"
+   ],
+   "similar_existing": [
+    "BG-05"
+   ],
+   "similar_note": "BG-05 adds an EMA 8 cross; this is the plain zone with an engulfing confirmation, timeframe unstated"
+  }
+ ],
+ "video": "2z-NqbunHeo"
+}

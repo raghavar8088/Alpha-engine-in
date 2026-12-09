@@ -1,0 +1,50 @@
+{
+  "video": "_EQFJ_TLV58", "channel": "JadeCap", "title": "Simple ICT Silver Bullet Strategy | 70% Win Rate", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. A mechanical 5-minute model: after a range high/low is raided, the first 5-minute fair value gap after 10:00 (or 14:00) New York, limit at the gap, stop behind candle one, 2R or close by 16:00. He teaches it on index futures, but the rules are market-generic, so it is coded for gold.",
+  "gave": "the ICT Silver Bullet: a 5-minute first fair value gap in the 10-11 or 14-15 New York window after the Asian, London or 9:00 candle range was swept, limit entry at the gap, stop behind candle one, 2R",
+  "strategies": [
+    {
+      "name": "Silver Bullet (5-minute): first fair value gap after 10:00 (14:00) New York once a range high/low was swept; limit at the gap, stop behind candle one, 2R or out by 16:00",
+      "category": "smc",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "fair value gap", "settings": "three-candle gap on 5 minutes"}, {"name": "session ranges", "settings": "Asian 20:00-24:00 New York, London 02:00-05:00 New York, the 09:00 candle"}],
+      "summary": "Mark the Asian range, the London range and the 09:00 candle. If one of their highs or lows was swept since midnight, wait for the first 5-minute fair value gap after the 10:00 (or 14:00) candle opens, in the direction opposite the sweep. Place a limit order at the gap, stop behind candle one, target 2R or close by 16:00.",
+      "long_entry": "a range low (Asian low, London low or 09:00 candle low) was swept since midnight; the first bullish 5-minute fair value gap after 10:00 or 14:00 appears; place a limit buy at the gap",
+      "short_entry": "a range high was swept since midnight; the first bearish 5-minute fair value gap after 10:00 or 14:00 appears; place a limit sell at the gap",
+      "confirmation": "no sweep of any of the three ranges means no trade",
+      "stop": "behind candle one of the fair value gap (above candle one's high for shorts, below its low for longs); candle two is an optional tighter choice but he says stick to candle one",
+      "target": "2R, or close the trade by 16:00 Eastern if neither stop nor target is hit",
+      "rr": "2:1",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "New York time: the 10:00-11:00 window or the 14:00-15:00 window",
+      "market_conditions": "a raid on liquidity before the window; context from an experienced trader helps but is not required",
+      "avoid": "a fair value gap in the window with no prior raid of the Asian, London or 09:00 candle range",
+      "reentry": "not stated",
+      "max_trades": "one or two windows a day, one per window implied (the first gap only)",
+      "risk_rules": "no discretion except the close by 16:00",
+      "claims": "title says 70% win rate; a student shows 83% win rate and 5.6R average (claims, not tested)",
+      "rules": [
+        {"kind": "session", "label": "Windows", "tag": "E", "text": "Trade only the 10:00-11:00 or the 14:00-15:00 New York window.", "quote": "we are going to focus on trading the 10 to 11: a.m. eastern time window", "t": "00:00:49"},
+        {"kind": "setup", "label": "Ranges", "tag": "E", "text": "Mark the Asian range 20:00-24:00 New York and the London range 02:00-05:00 New York.", "quote": "I will usually use 8:00 p.m. up until midnight so this is all Eastern Standard Time and then the London range I'll use 2 to 5 a.m.", "t": "00:02:14"},
+        {"kind": "filter", "label": "Raid first", "tag": "E", "text": "Require that the Asian, London or 09:00 candle high or low was swept since midnight; otherwise no trade.", "quote": "so has the Asian London or 9:00 a.m. candle high or low been swept since midnight if no we don't have a trade", "t": "00:02:55"},
+        {"kind": "filter", "label": "Bearish", "tag": "E", "text": "A bearish gap needs one of the range highs taken out.", "quote": "if the fair value Gap is bearish one of these range highs need to be taken out", "t": "00:03:37"},
+        {"kind": "filter", "label": "Bullish", "tag": "E", "text": "A bullish gap needs one of the range lows taken out.", "quote": "if the fair value Gap is bullish one of those range lows must be taken out", "t": "00:04:18"},
+        {"kind": "setup", "label": "First FVG", "tag": "E", "text": "Take the first 5-minute fair value gap printed after the 10:00 (14:00) candle opens.", "quote": "when we get a 5 minute fair value Gap that opens or is printed you know it's the first presented fair value Gap after 10: a.m.", "t": "00:01:29"},
+        {"kind": "entry", "label": "Limit at gap", "tag": "E", "text": "Place a limit order at the fair value gap; stop behind candle one of the gap; target 2R or close by end of day.", "quote": "we're going to enter a limit order at the fair value Gap our stop loss is going to go behind candle one of the fair value Gap and we're just going to Target Two r or close by end of day", "t": "00:04:59"},
+        {"kind": "exit", "label": "Time exit", "tag": "E", "text": "If neither stop nor target is hit, close the trade by 16:00 Eastern.", "quote": "I would typically try and exit by 400 p.m. Eastern", "t": "00:04:59"}
+      ],
+      "gaps": [
+        "the stop and entry order is placed 'behind candle one' with no pip buffer stated",
+        "whether a limit order that was not filled by the end of the window is cancelled is not stated",
+        "whether the sweep of a range must happen before the gap or may happen inside the window is only 'one of them swept since midnight'",
+        "how the gap's entry price is chosen (gap edge nearest price, as drawn in the examples) is shown only in charts",
+        "one or both windows a day, and trades after a loss, are not capped",
+        "taught on index futures; its use on gold is generic"
+      ],
+      "similar_existing": ["TU-01", "XS-10"], "similar_note": "TU-01 also uses a sweep with a 5-minute fair value gap but with the previous day extreme and a premium/discount filter; this one uses the three session ranges and a limit at the gap, 2R"
+    }
+  ]
+}

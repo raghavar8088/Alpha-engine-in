@@ -1,0 +1,136 @@
+{
+ "video": "AhKc6JzH6q4",
+ "channel": "XAUUSD STRATEGY",
+ "title": "50 EMA Gold Strategy: The Easiest XAUUSD Trend Flip (5-Min Scalping)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold (XAUUSD), 5-minute chart; the speaker says the same idea also works on higher timeframes. No trading-hours window, only that flips in the quiet Asian session are weaker. Ambiguous because two stop options are offered with no default ('pick one') and the retest is a judgement ('price pops back into the broken level ... and stalls').",
+ "gave": "a 5-minute EMA 50 flip and retest: a long stay on one side, a close through the EMA, then enter on the retest; stop either past the last swing or just past the EMA; target the next swing",
+ "strategies": [
+  {
+   "name": "Gold 5-minute EMA 50 trend flip: a long stay on one side, a close through, enter on the retest of the EMA, stop past the swing or the EMA, target the next swing",
+   "category": "price_action",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "50, close"
+    }
+   ],
+   "summary": "Price spends a long time on one side of the 50 EMA, then a candle closes through it and bias flips. Do not chase; wait for price to come back to the broken level, enter on that retest and aim for the next clear swing.",
+   "long_entry": "after a long stay below the EMA 50 and a candle close above it, buy when price dips back toward the EMA and holds (retest)",
+   "short_entry": "after a long stay above the EMA 50 and a candle close below it, sell when price pops back up under the EMA and stalls (retest)",
+   "confirmation": "the retest of the broken level; no retest means no trade",
+   "stop": "two options, no default: A beyond the last structure high (low); B just beyond the EMA",
+   "target": "the next clear swing low (high); for the buy the overnight high",
+   "rr": "A about 1.5:1, B about 4:1 on his examples (results, not rules)",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated; flips in the quiet Asian session are weaker, be pickier",
+   "market_conditions": "a clean trend before the flip",
+   "avoid": "no retest = no trade; price weaving in and out of the EMA (27 crosses in 6 hours); Asian-session flips",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "stop is always in",
+   "claims": "sell on 8 Sep +$24 / over $35 drop; buy 6 Oct; handpicked examples, not a backtest",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "5 minute",
+     "tag": "E",
+     "text": "Trade it on the 5-minute chart; higher timeframes also work for slower trades.",
+     "quote": "Done. We trade it on the 5-minute chart. The same idea also works on higher timeframes, if you prefer slower trades.",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "filter",
+     "label": "Long stay",
+     "tag": "E",
+     "text": "Price must have spent a long time on one side of the EMA 50 before the break.",
+     "quote": "Before anything else, price needs to have spent a long time on one side of the EMA.",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "setup",
+     "label": "Close through",
+     "tag": "E",
+     "text": "A candle closes through the EMA 50, which flips the bias.",
+     "quote": "Rule two. A candle closes through the EMA.",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Do not chase the breaking candle; enter on the retest of the broken level.",
+     "quote": "we don't chase that candle. We wait for price to come back to us. Rule three, the retest.",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "filter",
+     "label": "No retest",
+     "tag": "E",
+     "text": "If price runs without a retest, skip the trade.",
+     "quote": "Now not every flip gives you a retest.",
+     "t": "00:02:53"
+    },
+    {
+     "kind": "target",
+     "label": "Next swing",
+     "tag": "E",
+     "text": "The target is the next clear swing low (high).",
+     "quote": "Target the next clear swing low, around 4401.",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop A",
+     "tag": "E",
+     "text": "Option A: stop beyond the last structure high (low); safer and wins more often.",
+     "quote": "Option A, above the last structure high 4440. It's safer and wins more often, but the reward to risk is smaller.",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop B",
+     "tag": "E",
+     "text": "Option B: stop just beyond the EMA; tighter, stopped out more often.",
+     "quote": "Option B, just above the EMA 443150.",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "filter",
+     "label": "Choppy",
+     "tag": "E",
+     "text": "Skip when price weaves in and out of the EMA with no clean trend before the flip.",
+     "quote": "27 crosses of the EMA in about 6 hours. There's no clean trend before the flip, so there's no edge.",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "session",
+     "label": "Asia weaker",
+     "tag": "E",
+     "text": "Flips in the quiet Asian session tend to be weaker; be pickier.",
+     "quote": "Flips during the quiet Asian session also tend to be weaker. Be pickier there.",
+     "t": "00:03:34"
+    }
+   ],
+   "gaps": [
+    "No default stop: option A or option B, 'pick one'",
+    "Retest not defined in numbers: how close to the EMA, how long 'stalls' lasts, and what the entry candle or order is",
+    "How long a 'long time' on one side is (bars)",
+    "What counts as 'structure cracking' before the close through",
+    "Which swing is 'the next clear swing'",
+    "Exit if neither target nor stop",
+    "Hours not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "No gold book trades a retest of a broken EMA 50; XP-02 (5-minute run on one side of the 50 EMA, break, change of structure) is the nearest and differs by requiring a structure change and a different entry.",
+   "verdict": "ambiguous"
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/AhKc6JzH6q4.json, 4-5 Dec 2026); ambiguous only in its stop (two options, no default) and the retest judgement: coded here under the option rule where the stated rules allow it."
+}

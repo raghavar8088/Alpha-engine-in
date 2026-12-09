@@ -1,0 +1,95 @@
+{
+ "video": "nQUR3ZipKMQ",
+ "channel": "Hedge Prof",
+ "title": "I Tested This Gold Hedging Strategy... The Results Surprised Me",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "A hedged buy/sell pair with 100-pip stop, 200-pip target and a 1.5x lot martingale after losses; the 50 MA type, timeframe (1h vs 1m) and use of the marked high/low are contradictory or undefined. Martingale risk is unbounded. Read in full.",
+ "gave": "After the 12:00 MT5 hourly candle, a close over/under the 50 MA opens a buy (or sell) plus a half-size opposite hedge, 100 pip stop, 200 pip target, 1.5x lots after each loss",
+ "strategies": [
+  {
+   "long_entry": "Close above the 50 MA: buy original, sell hedge at half size.",
+   "short_entry": "Close below the 50 MA: sell original, buy hedge at half size.",
+   "confirmation": "not stated",
+   "stop": "100 pips.",
+   "target": "200 pips.",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Lot from the maximum risk and pip stop; 1.5x the previous lot after each lost original trade.",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "10 trades a day.",
+   "risk_rules": "not stated",
+   "claims": "Says it wins at least 50% so it is profitable every day.",
+   "name": "Gold hedge: close beyond the 50 MA after the London-open hour opens a full-size trade plus a half-size hedge, 100 pip stop, 200 pip target, 1.5x lots after losses",
+   "category": "intraday",
+   "timeframes": [
+    "1h",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "SMA/MA",
+     "settings": "50 (type not stated)"
+    }
+   ],
+   "summary": "After the 12:00 MT5 1-hour candle, mark its high and low, then wait for a close above or below the 50 MA (the video says the 1-minute chart in the example). Open the original trade in that direction plus an opposite half-size trade, both with 100 pip stop and 200 pip target, and raise the original lot 1.5 times after each stopped trade.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Anchor candle",
+     "tag": "E",
+     "text": "Wait for the 1-hour candle close at London open (12:00 MT5).",
+     "quote": "we will wait for a 1-hour candle close by London open. In my case, it's 12:00 p.m. MT5 time.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "MA close",
+     "tag": "E",
+     "text": "Close above or below the 50 MA gives the direction.",
+     "quote": "Then, we wait for market to close below or above our 50 moving average.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Hedge",
+     "tag": "E",
+     "text": "Buy plus a half-size sell at the same price.",
+     "quote": "we will immediately take a buy trade as the original trade, and then take a sell trade with half the lot size of the buy lot size",
+     "t": "00:01:27"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop and target",
+     "tag": "E",
+     "text": "100 pip stop, 200 pip target.",
+     "quote": "at the same price level with a 100 pips SL and a 200 pips TP",
+     "t": "00:01:27"
+    },
+    {
+     "kind": "risk",
+     "label": "Progression",
+     "tag": "E",
+     "text": "Lot of the original trade times 1.5 after a loss.",
+     "quote": "we will increase the buy lot size by 1.5 times while the sell trade remains on the same lot size",
+     "t": "00:02:08"
+    }
+   ],
+   "gaps": [
+    "MA type and applied timeframe (1h chart vs 1-minute entry) contradict",
+    "Role of the marked 1-hour high and low is never used",
+    "Whether the stop-out resets the sequence or the 10-trade cap ends the day",
+    "Martingale with no loss cap; the recovery maths ignore a long losing streak",
+    "Pip size for gold not defined"
+   ],
+   "similar_existing": [
+    "not stated"
+   ],
+   "similar_note": "martingale hedge; nothing similar on the desk"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "video": "dhWrF4oi8-w",
+ "channel": "10 Pips SL",
+ "title": "I Backtested 10 Pips SL on XAUUSD... Result Shocked Me! 81.82% Win Rate?",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "A replay back-test with a fixed 10-pip stop; the entry zones, 'confirmation' and take-profit levels are marked by eye and never defined. Read the whole video.",
+ "gave": "A 10-pip stop on hand-marked zones with hand-picked take-profit levels; 11 trades claimed.",
+ "strategies": []
+}

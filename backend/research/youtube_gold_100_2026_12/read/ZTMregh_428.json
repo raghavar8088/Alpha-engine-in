@@ -1,0 +1,124 @@
+{
+ "video": "ZTMregh_428",
+ "channel": "TradingLab",
+ "title": "I Found A Secret To Fair Value Gaps",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Six validity rules for a fair value gap, an entry when the candle closes in or above the gap, a take profit at the high of the move and a stop at the low of the candle that made the gap. Generic (stocks/crypto shown), applies to gold; read in full. Time frame not stated.",
+ "gave": "Trade a fresh fair value gap made by a break of structure, in the lower half of the move, entering on a close in or above the gap; stop at the gap candle's low, target the high of the move",
+ "strategies": [
+  {
+   "name": "Fresh fair value gap after a break of structure, lower half of the move, close in the gap; stop at the gap candle's low, target the move's high",
+   "category": "smc",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "Take only a bullish fair value gap that was made by a break of structure, has not been touched, sits in the lower half of the move, and ideally lines up with support. When price returns and a candle closes in or above the gap, enter, stop at the low of the candle that made the gap, target the high of the move.",
+   "long_entry": "Untouched bullish gap after a break of structure, lower half of the move; candle closes in or above the gap",
+   "short_entry": "Mirror: bearish gap in the upper half after a break of the previous low",
+   "confirmation": "not stated",
+   "stop": "Low of the candle that made the gap",
+   "target": "High of the move",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Mitigated gaps; gaps with no break of structure; gaps in the wrong half of the move",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "FVG",
+     "tag": "E",
+     "text": "The gap is marked from the top of the candle wick before the big move to the lower wick after it.",
+     "quote": "You can mark a fair value by simply marking the candles top wick before the big move, to the candles lower wick after the big move.",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "setup",
+     "label": "BOS first",
+     "tag": "E",
+     "text": "A break of structure must happen before the gap is made.",
+     "quote": "you should have a break of structure before the gap is made.",
+     "t": "00:05:32"
+    },
+    {
+     "kind": "filter",
+     "label": "Unmitigated",
+     "tag": "E",
+     "text": "The gap must be untested.",
+     "quote": "The first one is the fair value gap must be unmitigated.",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "filter",
+     "label": "Lower half",
+     "tag": "E",
+     "text": "Skip gaps in the upper part of the move (Gann box 0, 0.5, 1); trade the lower portion (mirror for shorts).",
+     "quote": "In a perfect scenario, you should not be trading any fair value gaps that are in the upper portion of this tool.",
+     "t": "00:04:09"
+    },
+    {
+     "kind": "filter",
+     "label": "Confluence",
+     "tag": "E",
+     "text": "Prefer a gap that coincides with a prior support (resistance).",
+     "quote": "One way to make sure you are trading a strong fair value gap is by adding other confluences.",
+     "t": "00:02:47"
+    },
+    {
+     "kind": "entry",
+     "label": "Close in gap",
+     "tag": "E",
+     "text": "Enter when price returns and the candle closes in the gap or above it.",
+     "quote": "Once it reaches this zone, we make sure the candle either closes in the zone or above the zone.",
+     "t": "00:06:53"
+    },
+    {
+     "kind": "filter",
+     "label": "Invalid close",
+     "tag": "E",
+     "text": "A candle closing through and below the gap makes it invalid.",
+     "quote": "So here, the candle broke through the fair value gap and ended up closing below the gap.",
+     "t": "00:02:04"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the low of the candle that made the fair value gap.",
+     "quote": "set our stop loss at the low of the candle that made the fair value gap",
+     "t": "00:07:36"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at the high of the move.",
+     "quote": "We set our take profit at the high of the move",
+     "t": "00:07:36"
+    }
+   ],
+   "gaps": [
+    "Time frame not stated",
+    "Entry price is not stated (market on the close in the gap is the example)",
+    "'Move' low and high for the Gann box not strictly defined",
+    "Support/resistance confluence is called a plus; not clear if required",
+    "Invalidation wording applies to the reaction candle only",
+    "No session, risk or trade count rules",
+    "Whether the candle's close inside or above is the entry bar close or the next open is not stated"
+   ],
+   "similar_existing": [
+    "TP-01",
+    "BJ2-03"
+   ],
+   "similar_note": "Same fair value gap family as TP-01; this one uses the validity checklist, a close in the gap, stop at the gap candle's low, target the move's high."
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "video": "m-W0CsQ9uhQ",
+ "channel": "FXNX",
+ "title": "Gold Price Action Strategy: How to Trade the XAUUSD \"Wick Trap\"",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Failed engulfing: after a bullish engulfing at support, if the next candle closes back below the engulfing midpoint, trade the opposite way, with an H4 filter and a DXY filter; the stop is only 'about 1.5 times the current 30-minute volatility' in general terms and no target is stated. Read in full.",
+ "gave": "Failed-engulfing reversal at support with H4/DXY filters; no target",
+ "strategies": []
+}

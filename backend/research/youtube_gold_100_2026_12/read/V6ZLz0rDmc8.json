@@ -1,0 +1,99 @@
+{
+ "video": "V6ZLz0rDmc8",
+ "channel": "Esther Mofrey",
+ "title": "The Only Pattern That Is 99% Win. DOUBLE TOP FOREX TRADING STRATEGY",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (10 min). A double-top short with a bearish engulfing entry at the second top and a neckline target, but the chart timeframe is never named, the 'zone' and neckline are drawn by eye, and the stop is only 'about that high' (a vague 50-pip figure in the captions). A second retest/box variant adds more judgement.",
+ "gave": "Short a double top with a bearish engulfing candle at the second top, stop above the high, target the neckline; retest entry with a box breakout after a neckline break",
+ "strategies": [
+  {
+   "long_entry": "not stated",
+   "short_entry": "a bearish engulfing candle at the second top; if the candle is small, draw a box and sell when the box breaks (wait-box-break)",
+   "confirmation": "not stated",
+   "stop": "about that high (above the top)",
+   "target": "the neckline",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "a double top; invalid if a candle body closes above the first top",
+   "avoid": "entering early before the engulfing or the box break",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "title claims 99% win (a claim)",
+   "name": "Double top short: second top at the first top's zone without a body close above it, bearish engulfing sell at once, stop above the high, target the neckline",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "Anticipate a double top: the second attempt must reach the first top's zone without a candle body closing above it. A bearish engulfing candle there is sold immediately, the stop is about the high, the target is the neckline.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Top valid",
+     "tag": "E",
+     "text": "The first top must not be broken by a candle body or it is no longer a double top.",
+     "quote": "if the resistance of the first attempt is broken with the body it is no longer it is no longer a double top",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing sell",
+     "tag": "E",
+     "text": "Sell immediately on a bearish engulfing candle at the second top zone.",
+     "quote": "if you see a bearish engulfing candle on a zone like this we are entering cell immediately",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop is about the high of the top.",
+     "quote": "i've told you our target is the neckline uh stop-loss is about that high",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "target",
+     "label": "Neckline",
+     "tag": "E",
+     "text": "Target is the neckline.",
+     "quote": "i've told you our target is the neckline uh stop-loss is about that high",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "entry",
+     "label": "Box variant",
+     "tag": "E",
+     "text": "If the candle is small, wait for a box break before selling.",
+     "quote": "wait box break that's what wbb means wait i'm waiting for box break because we don't know if this is a fake out",
+     "t": "00:06:25"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "After the neckline breaks, do not sell at once; wait for a retest.",
+     "quote": "but what i tell you guys is that don't sell immediately when you see this uh market wait for retest",
+     "t": "00:05:42"
+    }
+   ],
+   "gaps": [
+    "Chart timeframe not stated",
+    "What counts as the zone of the first top (how close) is drawn by eye",
+    "How the neckline is placed is by eye",
+    "Stop buffer and size not stated clearly (captions say about 50 pips)",
+    "Box size for a small candle not defined",
+    "Retest entry rules (engulfing or box) have no stated stop/target",
+    "Only the short side is shown"
+   ],
+   "similar_existing": [
+    "BG-08"
+   ],
+   "similar_note": "no existing double-top book; nearest is a generic candle-pattern book"
+  }
+ ]
+}

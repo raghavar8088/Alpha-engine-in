@@ -1,0 +1,43 @@
+{
+  "video": "Macxr4jOJJQ", "channel": "Switch Stats", "title": "The BEST Simple 1 Minute EMA Scalping Strategy (High Win Rate BACKTEST!)", "language": "en",
+  "verdict": "complete",
+  "why": "Read all of it. Entry (EMA 50/200 trend, pullback to the EMA 50 and a reversal candle), stop (2 x ATR) and target (1.5R) are spoken. It is a generic forex video (tested on GBPUSD, EURUSD, USDJPY), usable on gold as is.",
+  "gave": "1-minute EMA 50 over 200 trend with price above the 50, a pullback to the 50 and a candle back with the trend, stop 2 x ATR, target 1.5R",
+  "strategies": [
+    {
+      "name": "1-minute EMA 50/200 trend, pullback to the EMA 50 and the next candle back with the trend, 2 x ATR stop, 1.5R",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "EMA", "settings": "50 and 200"}, {"name": "ATR", "settings": "default input (not changed)"}],
+      "summary": "In an uptrend (EMA 50 above EMA 200 and price above the 50) buy the pullback to the EMA 50 once the next candle moves with the trend again; shorts mirror. The stop is twice the ATR and the target is 1.5 times the risk.",
+      "long_entry": "EMA 50 has crossed above EMA 200, price trades above EMA 50, price pulls back to the 50 and reverses; enter when the next candle goes with the trend again.",
+      "short_entry": "EMA 200 above EMA 50, price below the 50, pullback to the 50 followed by a bearish reversal; sell.",
+      "confirmation": "The pullback counts as complete if the next candle goes with the trend.",
+      "stop": "Two times the current ATR value from entry.",
+      "target": "1.5 times the risk",
+      "rr": "1:1.5", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "trending market; price above the 50 EMA avoids ranges", "avoid": "ranging or sideways market",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "100 trades on GBPUSD, EURUSD and USDJPY: 71 wins, 29 losses, profit factor 3.67 (claim, forex, not gold)",
+      "rules": [
+        {"kind": "timeframe", "label": "1-minute", "tag": "E", "text": "The strategy is on the 1-minute timeframe.", "quote": "The strategy works and was backtested on the 1-minute timeframe.", "t": "00:00:00"},
+        {"kind": "setup", "label": "EMA 50/200", "tag": "E", "text": "Use an EMA 200 and an EMA 50 as the trend direction.", "quote": "Headover to the inputs tab and change the length to 50, after that we will also change the color and thickness", "t": "00:00:40"},
+        {"kind": "setup", "label": "Bullish cross", "tag": "E", "text": "For a buy, the EMA 50 must have crossed above the EMA 200.", "quote": "Firstly, there will need to be a bullish EMA cross, this means that the 50-period EMA has", "t": "00:01:21"},
+        {"kind": "filter", "label": "Price above 50", "tag": "E", "text": "Price must be trading above the EMA 50 for a buy.", "quote": "We will also need to make sure that the price is trading above the 50-period EMA", "t": "00:02:03"},
+        {"kind": "entry", "label": "Pullback reversal", "tag": "E", "text": "Wait for a pullback to the EMA 50 and a reversal; enter when the next candle goes with the trend again.", "quote": "we will consider it a completed pull back if the next candle is going with the trend again.", "t": "00:02:03"},
+        {"kind": "entry", "label": "Short side", "tag": "E", "text": "For sells the EMA 200 is above the EMA 50, price below the 50, with a pullback to the 50 followed by a bearish reversal.", "quote": "This means that the 200-period EMA is trading above the 50-period EMA.", "t": "00:04:15"},
+        {"kind": "stop", "label": "2 x ATR", "tag": "E", "text": "The stop distance is twice the ATR value (ATR 33 gives a stop of 66).", "quote": "As you can see the current value of the ATR is 33, this means that we will place the stoploss at 66 since this is two times the ATR value.", "t": "00:02:49"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Take profit at 1.5 times the risk.", "quote": "For the takeprofit we will target a 1.5 times risk-to-reward ratio.", "t": "00:02:49"}
+      ],
+      "gaps": [
+        "ATR period is left at the default (not stated as a number)",
+        "'pullback to the EMA 50' - whether it is a touch or a close beyond is not defined",
+        "the EMA 50 above 200 is described as a fresh cross, but whether an old trend also qualifies is not stated",
+        "ATR stop units: his numbers (33, 66) look like points on a forex pair; applied to gold they must be taken as 2 x ATR in price",
+        "no session filter or trade limit"
+      ],
+      "similar_existing": ["TQ-02", "XS-04"],
+      "similar_note": "TQ-02 is the same family (EMA 50/200 cross, first touch of the 50, 2 ATR stop, 1.5R); this video defines the reversal as the next candle going with the trend."
+    }
+  ]
+}

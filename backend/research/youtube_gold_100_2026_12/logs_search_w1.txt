@@ -1,0 +1,122 @@
+scalping  1 XAUUSD scalping strategy 2025: 40 results, 2 new
+scalping  2 gold scalping strategy 2026: 40 results, 13 new
+scalping  3 XAUUSD 1 min scalping strategy no indicator: 40 results, 10 new
+scalping  4 gold 1 minute strategy EMA 200 RSI: 40 results, 17 new
+scalping  5 XAUUSD m1 strategy entry rules: 40 results, 16 new
+scalping  6 XAUUSD 5 min scalping EMA 9 21: 40 results, 22 new
+scalping  7 gold 5 minute strategy RSI 50: 40 results, 18 new
+scalping  8 XAUUSD 2 minute strategy: 40 results, 10 new
+scalping  9 gold scalping 3 EMA crossover rules: 40 results, 14 new
+scalping 10 XAUUSD scalping bollinger RSI reversal: 40 results, 14 new
+scalping 11 XAUUSD scalping stochastic EMA 50: 40 results, 16 new
+scalping 12 gold scalping MACD histogram: 40 results, 24 new
+scalping 13 XAUUSD scalping VWAP bands: 40 results, 22 new
+scalping 14 gold scalping ATR stop loss rules: 40 results, 23 new
+scalping 15 gold scalping strategy london open 5 minute: 40 results, 9 new
+scalping 16 XAUUSD new york session scalping 1 minute: 40 results, 9 new
+scalping 17 gold scalping strategy asian session: 40 results, 16 new
+scalping 18 XAUUSD scalping trend pullback 5 minute: 40 results, 11 new
+scalping 19 gold scalping breakout 1 minute: 40 results, 15 new
+scalping 20 XAUUSD scalping engulfing candle EMA: 40 results, 17 new
+scalping 21 XAUUSD scalping pin bar 5 minute: 40 results, 25 new
+scalping 22 gold scalping order block fvg 1 minute rules: 40 results, 17 new
+scalping 23 XAUUSD scalping liquidity grab 1 minute: 40 results, 27 new
+scalping 24 gold scalping strategy hindi XAUUSD 1 minute: 40 results, 8 new
+scalping 25 XAUUSD scalping hindi EMA: 40 results, 4 new
+scalping 26 gold scalping strategy backtest 1 year: 40 results, 15 new
+scalping 27 XAUUSD scalping strategy tested 50 trades: 40 results, 6 new
+scalping 28 gold scalping strategy win rate 70: 40 results, 12 new
+scalping 29 XAUUSD scalping ichimoku 5 minute: 40 results, 17 new
+scalping 30 gold scalping hull moving average: 40 results, 28 new
+scalping 31 XAUUSD scalping RSI divergence 5 minute: 40 results, 23 new
+scalping 32 gold scalping strategy heikin ashi EMA: 40 results, 19 new
+scalping 33 XAUUSD scalping pivot points: 40 results, 25 new
+scalping 34 gold scalping strategy fibonacci 1 minute: 40 results, 14 new
+scalping 35 XAUUSD scalping strategy 10 pips: 40 results, 14 new
+scalping 36 XAUUSD scalping SuperTrend EMA: 40 results, 13 new
+scalping 37 gold scalping strategy williams alligator: 40 results, 32 new
+scalping 38 XAUUSD scalping momentum 5 minute ADX: 40 results, 15 new
+scalping 39 gold m1 m5 scalping system: 40 results, 8 new
+scalping 40 XAUUSD scalping strategy for small account rules: 40 results, 12 new
+scalping: 1600 results, 519 distinct new videos from 280 channels
+intraday  1 XAUUSD 15 minute EMA crossover strategy: 40 results, 8 new
+intraday  2 gold 15 minute RSI strategy: 40 results, 14 new
+intraday  3 XAUUSD 1 hour EMA 20 50 strategy: 40 results, 10 new
+intraday  4 gold 1h pullback strategy rules: 40 results, 20 new
+intraday  5 XAUUSD 30 minute bollinger strategy: 40 results, 14 new
+intraday  6 gold 15 minute MACD strategy: 40 results, 18 new
+intraday  7 XAUUSD 15m supertrend strategy: 40 results, 17 new
+intraday  8 gold intraday strategy ATR stop: 40 results, 18 new
+intraday  9 XAUUSD day trading strategy london session 15 minute: 40 results, 7 new
+intraday 10 gold new york session strategy 15 minute: 40 results, 13 new
+intraday 11 XAUUSD trend continuation strategy 15 minute: 40 results, 12 new
+intraday 12 gold intraday reversal strategy RSI bollinger: 40 results, 14 new
+intraday 13 XAUUSD intraday strategy VWAP: 40 results, 17 new
+intraday 14 gold intraday ichimoku cloud strategy: 40 results, 27 new
+intraday 15 XAUUSD 1 hour strategy stochastic: 40 results, 16 new
+intraday 16 gold parabolic SAR strategy 15 minute: 40 results, 22 new
+intraday 17 XAUUSD 15 minute heikin ashi strategy: 40 results, 17 new
+intraday 18 gold intraday pivot point strategy: 40 results, 28 new
+intraday 19 XAUUSD fibonacci retracement strategy 15 minute: 40 results, 21 new
+intraday 20 gold trading strategy 2025 rules: 40 results, 9 new
+intraday 21 XAUUSD day trading strategy 2026: 40 results, 13 new
+intraday 22 gold intraday strategy hindi 15 minute: 40 results, 5 new
+intraday 23 XAUUSD strategy backtest 5 years: 40 results, 11 new
+intraday 24 gold strategy tradingview strategy tester results: 40 results, 13 new
+intraday 25 XAUUSD strategy profit factor: 40 results, 14 new
+intraday 26 gold 1 hour breakout pullback strategy: 40 results, 16 new
+intraday 27 XAUUSD donchian keltner squeeze strategy: 13 results, 3 new
+intraday 28 gold intraday mean reversion VWAP: 40 results, 18 new
+intraday 29 XAUUSD 15 minute trading system: 40 results, 9 new
+intraday 30 gold day trading rules entry stop target: 40 results, 13 new
+intraday 31 XAUUSD 4h trend 1h entry strategy: 40 results, 22 new
+intraday 32 XAUUSD daily open strategy: 40 results, 6 new
+intraday: 1253 results, 396 distinct new videos from 232 channels
+price_action  1 XAUUSD price action strategy 15 minute: 40 results, 7 new
+price_action  2 gold price action scalping strategy: 40 results, 4 new
+price_action  3 XAUUSD support resistance flip strategy: 40 results, 25 new
+price_action  4 gold supply demand zone entry rules: 40 results, 25 new
+price_action  5 XAUUSD trendline strategy 15 minute: 40 results, 10 new
+price_action  6 XAUUSD inside bar breakout gold: 40 results, 19 new
+price_action  7 gold engulfing candle strategy 1 hour: 40 results, 20 new
+price_action  8 XAUUSD pin bar strategy support: 40 results, 30 new
+price_action  9 gold double bottom strategy 15 minute: 40 results, 27 new
+price_action 10 XAUUSD head and shoulders strategy: 40 results, 26 new
+price_action 11 gold flag pattern strategy: 40 results, 24 new
+price_action 12 XAUUSD round number strategy: 40 results, 35 new
+price_action 13 gold candle closing strategy: 40 results, 24 new
+price_action 14 XAUUSD morning star evening star strategy: 40 results, 30 new
+price_action 15 gold triangle pattern breakout: 40 results, 25 new
+price_action: 600 results, 307 distinct new videos from 197 channels
+breakout  1 XAUUSD london open breakout strategy rules: 40 results, 13 new
+breakout  2 gold opening range breakout strategy 5 minute: 40 results, 17 new
+breakout  3 XAUUSD new york open range strategy: 40 results, 7 new
+breakout  4 gold asian range breakout london: 40 results, 18 new
+breakout  5 XAUUSD 15 minute range breakout: 40 results, 13 new
+breakout  6 gold breakout retest strategy rules: 40 results, 16 new
+breakout  7 XAUUSD momentum breakout strategy: 40 results, 6 new
+breakout  8 gold bollinger squeeze breakout: 40 results, 20 new
+breakout  9 XAUUSD previous day high breakout: 40 results, 22 new
+breakout 10 gold first candle strategy: 40 results, 18 new
+breakout 11 XAUUSD hourly candle breakout: 40 results, 24 new
+breakout 12 gold daily range breakout strategy: 40 results, 14 new
+breakout 13 XAUUSD donchian breakout strategy: 40 results, 31 new
+breakout 14 gold volatility expansion strategy: 40 results, 23 new
+breakout 15 XAUUSD inside day breakout: 40 results, 24 new
+breakout: 600 results, 231 distinct new videos from 180 channels
+smc  1 XAUUSD SMC scalping strategy rules: 40 results, 16 new
+smc  2 gold ICT silver bullet 1 minute: 40 results, 28 new
+smc  3 XAUUSD order block entry rules: 40 results, 27 new
+smc  4 gold fair value gap entry 5 minute: 40 results, 25 new
+smc  5 XAUUSD liquidity sweep entry model: 40 results, 29 new
+smc  6 gold CRT candle range theory: 40 results, 33 new
+smc  7 XAUUSD ICT unicorn model: 40 results, 32 new
+smc  8 gold breaker block entry: 40 results, 27 new
+smc  9 XAUUSD ICT OTE strategy: 40 results, 26 new
+smc 10 gold market structure shift entry: 40 results, 29 new
+smc 11 XAUUSD inducement strategy: 40 results, 27 new
+smc 12 gold SMC strategy hindi: 40 results, 23 new
+smc 13 XAUUSD ICT london killzone: 40 results, 28 new
+smc 14 gold ICT new york killzone: 40 results, 28 new
+smc 15 XAUUSD SMC strategy backtest: 40 results, 20 new
+smc: 600 results, 334 distinct new videos from 158 channels

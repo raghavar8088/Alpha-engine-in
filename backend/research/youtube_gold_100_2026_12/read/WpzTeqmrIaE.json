@@ -1,0 +1,104 @@
+{
+ "video": "WpzTeqmrIaE",
+ "channel": "Bharat Jhunjhunwala",
+ "title": "Mastering the Pin Bar | 2 High-Probability Trading Strategies for Pin Bars | High ROI Setups",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Read all 34 min. A continuation pin bar has entry above its nose, stop under the pin bar or swing low, and 2:1, but it is only taken at an 'important' support/resistance flip or moving average, which is a judgement he never defines. His second strategy (two pin bars on daily, then short on the break of the low) has no stated target.",
+ "gave": "A trend-continuation pin bar (wick 2/3, body 1/3) at a flipped support, entry above the nose, stop below the pin / swing low, 2:1; plus a daily double pin bar and pin bar failure idea",
+ "strategies": [
+  {
+   "name": "Continuation pin bar at a flipped S/R level: entry above the nose, stop under the pin or swing low, 2:1",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Moving averages",
+     "settings": "10 and 20 day mentioned as context only"
+    }
+   ],
+   "summary": "He only takes pin bars with the trend that form at a support or resistance (including a flipped level) or at moving averages. A long is taken just above the pin bar's nose; the stop goes under the pin bar or the swing low; the reward is 2:1.",
+   "long_entry": "Just above the nose of a bullish pin bar at support in an uptrend",
+   "short_entry": "Mirror below the nose",
+   "confirmation": "not stated",
+   "stop": "Just below the pin bar or the swing low",
+   "target": "2:1",
+   "rr": "2:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Pin shape",
+     "tag": "E",
+     "text": "Wick at least two thirds of the bar, body about one third.",
+     "quote": "ye jo bodee ye ye jo neeche vaalaa hissaa hai ye 1/3 honaa chaahie",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend side",
+     "tag": "E",
+     "text": "Only trade in the direction of the trend (longs in an uptrend, shorts in a downtrend).",
+     "quote": "agar trend ap trend hai to vee vil tek long treds daaun trend hai to vee vil tek short treds",
+     "t": "00:17:01"
+    },
+    {
+     "kind": "filter",
+     "label": "At a level",
+     "tag": "E",
+     "text": "The pin bar must come at a support/resistance or similar level, not at random.",
+     "quote": "ye hamen aisee jagah chaahie jahaan par ekshan le sake",
+     "t": "00:12:05"
+    },
+    {
+     "kind": "entry",
+     "label": "Above the nose",
+     "tag": "E",
+     "text": "Enter just above the pin bar's nose (long); mirrored for a short.",
+     "quote": "pin baar ke theek noj ke oopar hamaaree entree hogee",
+     "t": "00:16:18"
+    },
+    {
+     "kind": "stop",
+     "label": "Below pin",
+     "tag": "E",
+     "text": "Stop just below the pin bar or below the swing low.",
+     "quote": "ham jo esal lagaaenge vo theek pin baar ke neeche yaa sving lo ke neeche lagaaenge",
+     "t": "00:16:18"
+    },
+    {
+     "kind": "target",
+     "label": "2:1",
+     "tag": "E",
+     "text": "Reward to risk is 2:1.",
+     "quote": "2:1 kaa hamaaraa rivard risk reshiyo hogaa",
+     "t": "00:16:18"
+    }
+   ],
+   "gaps": [
+    "'Important' support/resistance and 'at the moving averages' are judgements; no distance rule",
+    "Timeframe is not stated for the rules (examples are different charts)",
+    "Whether the entry is a stop order or after the break is not exact; the nose break is the trigger",
+    "Trend definition is only 'higher highs and higher lows'",
+    "He also suggests splitting the entry in two halves (half above the nose, half at the 50% pullback) which needs two lots",
+    "Second strategy (daily double pin bar, short on the 3rd day when the low breaks, stop above the high) has no target and is not coded",
+    "Pin bar failure (reverse after a loss within 2-3 bars) has no stop or target"
+   ],
+   "similar_existing": [
+    "XP-05"
+   ],
+   "similar_note": "Same family as XP-05 (pin bar with the trend) but without the 1.5 ATR stop; stop at the pin bar/swing low and 2:1."
+  }
+ ]
+}

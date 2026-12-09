@@ -1,0 +1,43 @@
+{
+  "video": "EpFv0L0sz9c", "channel": "Japanese Ichimoku Trader Kei", "title": "The Only Ichimoku Setup I Trade (Explained in 10 Minutes)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. A clear entry (Chikou span breakout candle after a Tenkan/Kijun cross against the trend, below the cloud for buys) but the stop is offered as 'below Kijun-sen or the swing' and the exit as the next support/resistance, the other side of the cloud on a higher time frame, or riding until Kijun is lost, with no default; no time frame is stated (generic, any market).",
+  "gave": "Ichimoku: an old trend, a Tenkan/Kijun cross against it on the far side of the cloud, then entry on the candle where the Chikou span breaks the past price; stop at Kijun or the swing; target alternatives",
+  "strategies": [
+    {
+      "name": "Ichimoku Chikou span breakout after a Tenkan / Kijun cross below (above) the cloud; stop at Kijun or swing; target alternatives",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Ichimoku", "settings": "standard (Tenkan, Kijun, Kumo, Chikou)"}],
+      "summary": "After a downtrend a Tenkan over Kijun golden cross below the cloud is only a warning. When the Chikou span then breaks above the past candles he buys on that breakout candle. Sells are the mirror above the cloud.",
+      "long_entry": "Downtrend, Tenkan crosses above Kijun below the Kumo, then the Chikou span breaks above past price: buy on the breakout candle",
+      "short_entry": "Uptrend, Tenkan crosses below Kijun above the Kumo, then the Chikou span breaks below past price: sell on that candle",
+      "confirmation": "a clean Chikou breakout, not halfway or inside the candles; a higher time frame cross adds strength",
+      "stop": "below Kijun-sen or the nearest swing low for buys (above for sells)",
+      "target": "the next resistance (support) or the opposite side of the Kumo on a higher time frame; or ride the trend as long as Kijun is respected",
+      "rr": "not stated",
+      "trailing": "ride the trend as long as Kijun-sen is respected",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "best after a long trend, with the cross outside or near the Kumo",
+      "avoid": "Chikou span stuck sideways, ranging market, no clear trend before the cross",
+      "reentry": "not stated",
+      "max_trades": "quality over quantity",
+      "risk_rules": "stop beyond Kijun because once Kijun is broken the setup weakens",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "Old trend", "tag": "E", "text": "Identify the previous trend first.", "quote": "Step one, identify a previous trend, whether downtrend or uptrend.", "t": "00:01:25"},
+        {"kind": "setup", "label": "TK cross", "tag": "E", "text": "For buys look for a Tenkan over Kijun golden cross below the Kumo (do not enter on it).", "quote": "Then, step two, look for a Tenkan-sen and Kijun-sen golden cross below Kumo for buys.", "t": "00:01:25"},
+        {"kind": "entry", "label": "Chikou break", "tag": "E", "text": "Wait for the Chikou span to break above the past candles and enter on that candle.", "quote": "And step three, wait for Chikou Span to break above the past candles.", "t": "00:01:25"},
+        {"kind": "stop", "label": "Kijun or swing", "tag": "E", "text": "Stop below Kijun-sen or the nearest swing.", "quote": "And number four, we enter on the breakout candlestick. Stop loss goes uh below Kijun-sen or uh the nearest swing.", "t": "00:04:15"},
+        {"kind": "target", "label": "Next level", "tag": "E", "text": "For sells the target is the next support level or the major low (mirror for buys).", "quote": "And number four, stop loss above Kijun-sen or the swing high. And the target will be to the next support level or the major low.", "t": "00:05:40"},
+        {"kind": "exit", "label": "Ride Kijun", "tag": "E", "text": "Ride the trend as long as Kijun is respected.", "quote": "And number six, ride the trend as long as Kijun-sen is respected.", "t": "00:08:27"},
+        {"kind": "filter", "label": "No sideways", "tag": "E", "text": "Skip it when the Chikou span is stuck sideways or the market ranges.", "quote": "Avoid trading this setup when Chikou Span is stuck in sideways and or market", "t": "00:06:20"}
+      ],
+      "gaps": ["time frame not stated", "stop: Kijun or swing, no default", "exit: target level, higher-time-frame cloud edge or Kijun trail, no default", "how old the cross may be before the Chikou break still counts", "what counts as a clean breakout (how many candles back)", "the definition of the previous trend"],
+      "similar_existing": ["TPR-01", "JO-01"],
+      "similar_note": "an Ichimoku entry like TPR-01 (which needs cloud, conversion, base and lagging span); this one uses the Chikou break after a TK cross"
+    }
+  ]
+}

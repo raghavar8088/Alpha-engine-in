@@ -1,0 +1,41 @@
+{
+  "video": "wSVcOG7HgHI", "channel": "AKTV", "title": "Ek Baar Samjho Har Baar Jeeto | Multi Time Frame Setup", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all 11 minutes. Generic multi-timeframe plan (1h direction, 15m behaviour, 5m entry; or 4h/1h/15m for swing): wait until all three timeframes trend the same way, enter on a strong candle close above a level, stop a little below the trend line, target the next swing high. But 'trend', 'momentum' and the stop distance are judged by eye and never defined.",
+  "gave": "a three-timeframe alignment (4h / 1h / 15m, or 1h / 15m / 5m for scalps): enter after a strong candle closes beyond a level when all three agree, stop just below the trend line, target the next swing high on the highest timeframe",
+  "strategies": [
+    {
+      "name": "Multi-timeframe alignment (1h / 15m / 5m): strong green close above a level, stop below the trend line, target next higher-timeframe swing high",
+      "category": "intraday",
+      "timeframes": ["1h", "15m", "5m"],
+      "indicators": [],
+      "summary": "Use a direction chart, a behaviour chart and an entry chart. Wait until momentum on all three points the same way, then enter on a strong candle that closes beyond the key level. The stop goes just beyond the trend line and the target is the next swing high on the higher chart.",
+      "long_entry": "all three timeframes show upward momentum; enter after a strong green candle closes above the level on the entry timeframe",
+      "short_entry": "the reverse: all three down, strong red candle close below the level (not demonstrated)",
+      "confirmation": "a strong candle close beyond the level; do not enter on the first touch of a level",
+      "stop": "a little below the trend line",
+      "target": "the next swing high on the 4-hour chart",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "trending markets; it works for swing and intraday",
+      "avoid": "entering when the timeframes disagree; entering at a level without confirmation; hurrying",
+      "reentry": "after a target is hit, wait for price to pull back to the level again and for a new strong candle",
+      "max_trades": "not stated",
+      "risk_rules": "never trade without confirmation",
+      "claims": "none beyond saying it works every time",
+      "rules": [
+        {"kind": "timeframe", "label": "scalp set", "tag": "E", "text": "For quick trades use 1 hour for direction, 15 minutes for behaviour and 5 minutes for entry", "quote": "to doston main 1 ghante ko daayarekshan ke lie 15 minat ko biheviyar ke lie aur 5 minat ke taaim phrem ko entree ke lie yooj karoongaa", "t": "00:02:05"},
+        {"kind": "filter", "label": "alignment", "tag": "E", "text": "Wait until all three timeframes move the same way", "quote": "hamen tab tak intajaar karanaa chaahie jab tak teenon taaim phrems men praais ek hee daayarekshan men naa ho jaae", "t": "00:07:37"},
+        {"kind": "filter", "label": "higher rules", "tag": "E", "text": "The higher timeframe wins over the lower one", "quote": "haayar taaim phrem apane se chhote taaim phrems kaa baap hotaa hai", "t": "00:05:34"},
+        {"kind": "entry", "label": "green close", "tag": "E", "text": "Buy only after a strong green candle closes above the level", "quote": "hamen tab tak kuchh naheen karanaa chaahie jab tak is leval ke oopar ek straang green kaindal kloj naheen kar jaatee", "t": "00:09:03"},
+        {"kind": "stop", "label": "trend line", "tag": "E", "text": "Stop slightly below the trend line", "quote": "hamaaraa stop los is trend laain ke thoraa neeche hogaa", "t": "00:07:37"},
+        {"kind": "target", "label": "swing high", "tag": "E", "text": "Target the 4-hour swing high", "quote": "is tred men hamaaraa taaraget 4 ghante ke taaim phrem men sving haaee hone vaalaa hai", "t": "00:07:37"}
+      ],
+      "gaps": ["how a timeframe's trend or momentum is judged", "which level and how it is drawn", "what makes a candle 'strong'", "stop buffer", "how the 4-hour swing high is chosen when there are two", "whether the scalp set uses a 1-hour target", "short side not demonstrated", "session"],
+      "similar_existing": [], "similar_note": "no close existing book"
+    }
+  ]
+}

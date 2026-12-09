@@ -1,0 +1,35 @@
+{
+  "video": "5EffLeAj8Rc", "channel": "AMN TRADING", "title": "1H to M5 Trading Strategy — How I Find My Best Zones", "language": "en",
+  "verdict": "incomplete",
+  "why": "Defines how the 1-hour demand/supply zone is drawn and asks for a liquidity sweep and an inverse fair value gap on the 5-minute, but the 'six-step model' is never spelled out, the stop is only 'below' and the target only 'higher prices' or an hourly low. Read in full.",
+  "gave": "Hourly demand/supply zones (swing low/high plus a close beyond the lowest bearish / highest bullish candle) then a 5-minute sweep and inverse FVG entry",
+  "strategies": [
+    {
+      "name": "1-hour demand/supply zone, 5-minute liquidity sweep inside it and an inverse fair value gap entry (stop and target not defined)",
+      "category": "smc",
+      "timeframes": ["1h", "5m"],
+      "indicators": [],
+      "summary": "On the 1-hour in an uptrend find the swing low before a break of structure and the lowest bearish candle that price closed above; the zone runs from that candle's high to the swing low. On the 5-minute wait for a sweep of liquidity and then an inverse fair value gap to buy; sells mirror it.",
+      "long_entry": "Price enters the 1-hour demand zone, sweeps liquidity, then closes through a fair value gap (inverse fair value gap).",
+      "short_entry": "Mirror in a 1-hour supply zone after a sweep, a fair value gap that fails to make a new high.",
+      "confirmation": "Inverse fair value gap",
+      "stop": "not stated (only 'stop loss below')", "target": "not stated (higher prices, or the hourly low / high)",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "Clear 1-hour trend", "avoid": "Zones without liquidity on the 5-minute",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "A student reported 10 wins out of 10 in a backtest",
+      "rules": [
+        {"kind": "setup", "label": "Zone", "tag": "E", "text": "A zone needs a swing low or high and a close beyond the lowest bearish (highest bullish) candle.", "quote": "It needs to be a swing low or swing high, and then a close above the lowest bearish or a close above or close below", "t": "00:02:51"},
+        {"kind": "filter", "label": "Liquidity", "tag": "E", "text": "Use the zone only after price sweeps liquidity.", "quote": "So once price comes and sweeps this liquidity only after sweeps it.", "t": "00:05:14"},
+        {"kind": "entry", "label": "Inverse FVG", "tag": "E", "text": "After the sweep, an inverse fair value gap is the confirmation to buy.", "quote": "We have now got a good recovery inverse this gap. Inverse this gap. That tells me that this is now a good long to look for my buy in.", "t": "00:05:14"}
+      ],
+      "gaps": [
+        "The six-step model is not listed",
+        "Stop: only 'below' with no rule",
+        "Target: only higher prices or a prior hourly low, no rule",
+        "Hourly break of structure size is 'more lenient' with no definition"
+      ],
+      "similar_existing": ["XI-08", "BJ2-03"], "similar_note": "Zone plus 5-minute inverse FVG like BJ2-03"
+    }
+  ]
+}

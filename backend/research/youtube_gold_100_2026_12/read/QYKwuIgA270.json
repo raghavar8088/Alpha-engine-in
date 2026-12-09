@@ -1,0 +1,10 @@
+{
+ "video": "QYKwuIgA270",
+ "channel": "deepcharts™",
+ "title": "The Only VWAP Video Your Ever Need",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full. The triggers depend on order-flow 'big trades' (absorbed big buyers/sellers) in a paid DeepCharts platform; no objective entry, stop or target values are given beyond 'stop above the wicks' and standard-deviation take profits.",
+ "gave": "Concept of VWAP and its deviation bands with order-flow based tests of the VWAP and bands (mean reversion on a range day, continuation from the VWAP on a trend day)",
+ "strategies": []
+}

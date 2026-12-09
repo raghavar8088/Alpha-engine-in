@@ -1,0 +1,138 @@
+{
+ "video": "ioHfLLka4x4",
+ "channel": "PineTrades",
+ "title": "DELETE Your Stochastic RSI Now! Use THIS For 10X Gains",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Entry, swing stop and 2.5R target are all stated, but the timeframe is never said and the Stochastic Momentum Index is a TradingView user script whose length/smoothing inputs are not given (only the +/-40 bands); the pullback-touch of the cloud is also judged by eye. Generic, any market (the creator says he scalps gold).",
+ "gave": "EMA 50/200 cloud trend, SMI pullback and cross entry, swing stop, 2.5R",
+ "strategies": [
+  {
+   "name": "EMA 50/200 cloud + Stochastic Momentum Index (+/-40) pullback cross, swing stop, 2.5R (timeframe not stated)",
+   "category": "intraday",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "EMA cloud",
+     "settings": "50 and 200"
+    },
+    {
+     "name": "Stochastic Momentum Index",
+     "settings": "bands +40/-40; length and smoothing not stated"
+    }
+   ],
+   "summary": "Trade pullbacks inside the EMA 50/200 trend. In an up trend wait for the SMI to dip below -40, the price to touch the cloud without closing below it, then the SMI to cross above its signal line above -40 on a green candle.",
+   "long_entry": "Cloud green and price above it; SMI oscillator went below the lower band; price touched the cloud without a close below; SMI crosses above its red EMA above the lower band on a green candle; enter on that candle.",
+   "short_entry": "Mirror: cloud red and price below; SMI above +40 band; price touched cloud without a close above; SMI crosses below its EMA below the upper band on a red candle.",
+   "confirmation": "Crossover candle in the trade direction",
+   "stop": "Long: below the most recent swing low. Short: above the most recent swing high (highest of the last 5 to 10 candles).",
+   "target": "2.5 times the risk",
+   "rr": "1:2.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Trending (cloud colour)",
+   "avoid": "Skip if price never touches the cloud, closes through it, or the cross happens beyond the band, or the candle is the wrong colour",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Titles claim 10X gains; no figures.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Long only when the EMA cloud is green and price is above it; short is the mirror.",
+     "quote": "we just make sure that the EMA trend cloud is colored green and the price is trading above it",
+     "t": "00:07:41"
+    },
+    {
+     "kind": "setup",
+     "label": "Cloud",
+     "tag": "E",
+     "text": "Cloud is the EMA 50 and EMA 200.",
+     "quote": "change the Fast EMA Length to 50 and then change the Slow EMA Length to 200",
+     "t": "00:06:59"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "SMI oscillator must drop below its lower band during the up trend.",
+     "quote": "We're gonna wait for the stochastic oscillator to go below the lower band of the stochastic momentum index indicator",
+     "t": "00:08:22"
+    },
+    {
+     "kind": "filter",
+     "label": "Cloud touch",
+     "tag": "E",
+     "text": "Price must touch the cloud in the pullback without a close below it.",
+     "quote": "the price should touch the EMA Trend cloud without breaking and closing below it",
+     "t": "00:08:22"
+    },
+    {
+     "kind": "entry",
+     "label": "SMI cross",
+     "tag": "E",
+     "text": "SMI crosses above its red EMA, with the cross above the lower band.",
+     "quote": "after the pullback, we want the stochastic oscillator to cross above this red EMA",
+     "t": "00:08:22"
+    },
+    {
+     "kind": "entry",
+     "label": "Candle",
+     "tag": "E",
+     "text": "Crossover candle must be green for a long.",
+     "quote": "we want the crossover candle to be a bullish or a green candle",
+     "t": "00:09:05"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Stop below the most recent swing low.",
+     "quote": "The stop-loss is gonna be set below the most recent swing Low",
+     "t": "00:09:05"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at 2.5 times the risk.",
+     "quote": "set it at 2.5 times the risk. We let the trade run and take profit",
+     "t": "00:09:05"
+    },
+    {
+     "kind": "entry",
+     "label": "Short cross",
+     "tag": "E",
+     "text": "Short mirror: SMI crosses below its EMA and below the upper band.",
+     "quote": "we want the stochastic oscillator to cross below this red EMA, and that crossover should happen below this upper band",
+     "t": "00:09:47"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short stop above the most recent swing high, the highest of the last 5 to 10 candles.",
+     "quote": "Set our stop loss, above the most recent swing high, which is the highest price reached by the last 5 to 10 candles",
+     "t": "00:09:47"
+    }
+   ],
+   "gaps": [
+    "Timeframe never stated",
+    "SMI length, smoothing and signal-EMA inputs not given (user script)",
+    "Exact swing-high/low lookback for the stop (5 to 10 candles for shorts only)",
+    "Whether the SMI cross may be measured on the same bar as the touch",
+    "No session, trade count or management rules"
+   ],
+   "similar_existing": [
+    "DT-03"
+   ],
+   "similar_note": "Same family as the stochastic pullback books but with the EMA 50/200 cloud and a 2.5R target"
+  }
+ ]
+}

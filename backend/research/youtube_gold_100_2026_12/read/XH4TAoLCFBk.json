@@ -1,0 +1,42 @@
+{
+  "video": "XH4TAoLCFBk", "channel": "Justin Bennett", "title": "Steal My Exact Liquidity Sweep Entry Model (Dead Simple)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (16 min). Generic liquidity-sweep reversal shown on EURUSD (not gold, counts as a generic method). The entry (wick above an external high inside OTE, then one close below the sweep-trigger low) is clear, but the stop is offered at several heights and the target as several levels with a 3R minimum, and the 'external high in OTE' context is hand-marked.",
+  "gave": "15-minute liquidity-sweep reversal: price in the 62-79% OTE of a 1-hour trend leg, wick above the external high, enter on the first close below the low that triggered the sweep, stop above the high, target the recent low (about 2.5R to 3.7R)",
+  "strategies": [
+    {
+      "name": "15-minute liquidity sweep in OTE: wick above an external high, first close below the sweep-trigger low, stop above the high, target the recent low (3R minimum)",
+      "category": "smc",
+      "timeframes": ["15m", "1h"],
+      "indicators": [{"name": "Fibonacci retracement (OTE)", "settings": "62% to 79% of the external high to external low leg"}],
+      "summary": "In a 1-hour or 4-hour downtrend, price retraces into the OTE zone of the last leg. On the 15-minute chart a high wicks above and takes the liquidity; the first close below the low that triggered the sweep is the entry.",
+      "long_entry": "Mirror image in an uptrend (he only shows shorts).",
+      "short_entry": "Price in OTE of the last external-high-to-external-low leg; the 15-minute high wicks above; enter when one candle closes below the low that triggered the sweep.",
+      "confirmation": "One close below (acceptance), not a full change of character.",
+      "stop": "Above the high of the sweep; examples range from about 21 to 25 pips, or higher if a fair value gap sits above the high.",
+      "target": "The most logical target is the recent low in the trend; a farther high is an alternative.",
+      "rr": "Minimum 3R for him; examples 2.75R, 3.7R, 2.5R, 2.8R.",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Only from an area that is significant on the higher timeframes, with the trend intact.",
+      "avoid": "not stated", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "Minimum reward of three times the risk.",
+      "claims": "He says every one he called out from a significant higher-timeframe area was a winner in the last few weeks; not a result.",
+      "rules": [
+        {"kind": "filter", "label": "HTF context", "tag": "E", "text": "Use the 1-hour or 4-hour chart for the trend and structure when trading the 15-minute pattern.", "quote": "So for example, if you're trading these or any pattern on a 15 minute time frame, you want to use the one hour or four hour", "t": "00:00:40"},
+        {"kind": "setup", "label": "OTE", "tag": "E", "text": "Price must be in the optimal trade entry zone, 62% to 79% retracement of the leg.", "quote": "I made a video too on OTE, which is optimal trade entry, and that's the area between the 62% and 79% retracements.", "t": "00:02:41"},
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Three steps: the high, a wick above it, then a break of the low that triggered the sweep.", "quote": "The second step here is that wick above. And then the third step is gonna be to break the low,", "t": "00:04:01"},
+        {"kind": "entry", "label": "Acceptance", "tag": "E", "text": "Enter short on one close below the low that triggered the sweep.", "quote": "So the moment that we get acceptance below here, which is just one close below, then we know we have a confirmed short opportunity here.", "t": "00:04:41"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop above the high of the sweep.", "quote": "with a stop loss above this high up here, which is really setting our stop loss and hiding our stop loss above high right here.", "t": "00:07:23"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target the recent low in the downtrend.", "quote": "because we have a downtrend, and because we have this recent low right down here, okay, this would be the most logical target.", "t": "00:07:23"},
+        {"kind": "risk", "label": "Minimum 3R", "tag": "E", "text": "Reward must be at least three times the risk.", "quote": "if your minimum is a 3R, which mine is, meaning that your reward has to be three times your risk", "t": "00:11:24"}
+      ],
+      "gaps": [
+        "External high / external low and the BOS are hand marked.",
+        "Stop height is offered at several places (21 pips, 25 pips, higher over a fair value gap); no single rule.",
+        "Target offered as the recent low or a farther high; the 3R minimum can conflict with the nearer low (an example gave 2.38R).",
+        "Entry on the close of the acceptance candle vs a limit into the imbalance is left open.",
+        "No session, no break-even, no trade limit."
+      ],
+      "similar_existing": ["XI-10", "TS-04"], "similar_note": "Sweep-and-close-back reversal like XI-10 / TS-04; differs by the OTE (62-79%) context and the close below the sweep-trigger low."
+    }
+  ]
+}

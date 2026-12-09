@@ -1,0 +1,52 @@
+{
+  "video": "bfzZYH5vJR4", "channel": "Stock Pro", "title": "StockPro | Heikin Ashi Strategy: How to Spot Entry & Exit in Stocks", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all of it (Hindi, romanised). A generic Heikin Ashi method shown on an Indian stock and Nifty at 30 minutes (works on any chart, so gold is possible). Entry is a flat-bottom green Heikin Ashi candle after a doji in a fall (with 5/10 moving averages as a helper), stop at the doji low, but the exit is offered as several options (next doji / flat-head red candle, a close under the 10 average, 5 crossing under 10) with no single default, and the moving average type is not stated.",
+  "gave": "Heikin Ashi reversal: doji then flat-bottom candle entry on the next candle, stop at the doji low, hold until a candle closes under the 10 moving average, optional 5/10 average cross as a helper",
+  "strategies": [
+    {
+      "name": "Heikin Ashi doji then flat-bottom candle (30m) with 5/10 moving average helper, stop at the doji low, exit under the 10 average",
+      "category": "intraday",
+      "timeframes": ["30m"],
+      "indicators": [
+        {"name": "Heikin Ashi candles", "settings": "standard"},
+        {"name": "Moving average", "settings": "10 (red) and 5 (green); type called SMA"}
+      ],
+      "summary": "In a falling market she waits for a Heikin Ashi doji and then a flat-bottom green candle; the entry is taken on the next candle, with the stop under the doji low. She holds until a candle closes below the 10 average, using the 5 crossing the 10 as extra clarity.",
+      "long_entry": "After a falling market, a doji, then a flat-bottom (no lower wick) green Heikin Ashi candle; entry on the following candle, not on the first one.",
+      "short_entry": "Mirror: a doji at the top of a rise, then a flat-head red candle (price must close under the 10 average); entry on the next candle.",
+      "confirmation": "The 5 average crossing above the 10 average with the flat-bottom candle.",
+      "stop": "The low of the doji candle.",
+      "target": "No fixed target; exit rule instead (below).",
+      "rr": "not stated",
+      "trailing": "Hold until a candle closes under the 10 moving average while the 5 average is still above.",
+      "breakeven": "Mentions closing 'at cost' once in an example without a rule.",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trend reversal after a fall (long) or a rise (short).",
+      "avoid": "Entering on the very first flat-bottom candle.",
+      "reentry": "Re-enter at the next doji and flat-head/bottom sequence.",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "none specific",
+      "rules": [
+        {"kind": "setup", "label": "Doji then flat", "tag": "E", "text": "In a falling market find a doji, and after it a flat-bottom candle.", "quote": "usake baad ek phlait botam kaindal dhoondhanee hai phlait botam kaindal dhoondhanee hai entree ke lie", "t": "00:02:50"},
+        {"kind": "entry", "label": "Second candle", "tag": "E", "text": "Do not enter on the first flat-bottom candle; enter on the second one.", "quote": "aapako pahalee kaindal pe naheen entree lenee hai. doosaree kaindal pe lenee hai", "t": "00:03:31"},
+        {"kind": "setup", "label": "Averages", "tag": "E", "text": "Add a 10 and a 5 moving average as a helper.", "quote": "ek 10 mooving evarej lagaate hain aur ek lagaate hain phaaiv mooving evarej", "t": "00:04:58"},
+        {"kind": "stop", "label": "Doji low", "tag": "E", "text": "The stop sits at the low of the doji.", "quote": "vahaan pe entree le sakate hain vid yor stop los beeing et d dojees lo", "t": "00:05:39"},
+        {"kind": "exit", "label": "Under 10", "tag": "E", "text": "Hold until a candle closes under the 10 moving average.", "quote": "jab tak ek kaindal 10 esaemae ke neeche naa chalee jaae. raait? tab tak aapako hold karake rakhanaa hai.", "t": "00:07:05"},
+        {"kind": "exit", "label": "Doji cross", "tag": "E", "text": "Alternative exit: a doji, then the 5 crosses under the 10 and a flat-head red candle forms.", "quote": "jab dojee ban jaatee hai aur phaaiv esaemae kros karake neeche chalee jaatee hai aur phlait red kaindal banatee hai", "t": "00:06:25"},
+        {"kind": "timeframe", "label": "30m", "tag": "E", "text": "She uses the 30-minute timeframe in her examples.", "quote": "aap isamen dipharent taaim phrems ko yooज़ kar sakate ho jaise main yooज़ kar rahee hoon is samay 30 minats kaa taaim phrem", "t": "00:07:47"}
+      ],
+      "gaps": [
+        "Entry on the second candle: at its open, its break or its close, is not stated",
+        "Exit has two or more variants (10 average close, doji, 5/10 cross) with no default",
+        "Moving average type and price source (called SMA in passing)",
+        "Definition of 'falling market' (how many candles)",
+        "Short side only sketched in a sentence",
+        "No target, no R multiple, no session"
+      ],
+      "similar_existing": ["TDN-01"], "similar_note": "Heikin Ashi with moving averages and exit on the first opposite signal, but this one is a doji then flat-bottom reversal with a 5/10 average helper"
+    }
+  ]
+}

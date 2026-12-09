@@ -1,0 +1,44 @@
+{
+  "video": "oDLt9zh33LE", "channel": "The Simplified Trader", "title": "The Dark Side of ORB Trading (Nobody Tells You This)", "language": "en",
+  "verdict": "complete",
+  "why": "Read all of it. Clear 15-minute opening range, 5-minute close break with a fair value gap, retest into it, engulfing entry, stop at the swing, 2R. Taught on NQ at the 9:30 New York open; generic, so it is applicable to gold at the same open.",
+  "gave": "NY-open 15-minute range, 5-minute breakout candle leaving a fair value gap that overlaps the range edge, entry on an engulfing candle after the retest, stop at the swing, first target 2R",
+  "strategies": [
+    {
+      "name": "9:30 New York 15-minute range, 5-minute breakout with overlapping FVG, retest then engulfing close, stop at the swing, 2R",
+      "category": "breakout",
+      "timeframes": ["15m", "5m"],
+      "indicators": [{"name": "Fair value gap", "settings": "three-candle gap, breakout candle is the middle one"}],
+      "summary": "Mark the first 15-minute candle after the 9:30 New York open. On the 5-minute chart wait for a close outside it that leaves a fair value gap overlapping the range edge, then for price to retest the edge/gap and for a candle to engulf the retest candle. Enter at that close, stop at the swing, first target 2R.",
+      "long_entry": "After a 5-minute close above the range high with an FVG overlapping the high, wait for a bearish candle to trade back into the gap and the high, then enter at the close of the bullish candle that engulfs it.",
+      "short_entry": "Mirror image below the range low.",
+      "confirmation": "The fair value gap must be formed by the same candle that breaks the range (middle candle); better if it overlaps the range high. A plain first close outside the range is not a valid signal.",
+      "stop": "At the swing low (high) of the move, or just beyond for spread; a break there ends the idea.",
+      "target": "First target 2R; then secure partials and leave a small runner on a higher timeframe.",
+      "rr": "2R first target",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "New York 9:30 open",
+      "market_conditions": "Top-down (daily/1 hour) bias optional; the rules are kept mechanical.",
+      "avoid": "Do not take the first 5-minute break and close; two losses in a day means stop for the day.",
+      "reentry": "If price misses the retest level, no trade.",
+      "max_trades": "Done for the day after two losses.",
+      "risk_rules": "After two losses stop trading that day.",
+      "claims": "Examples at 2R and 6.11R; claims only.",
+      "rules": [
+        {"kind": "setup", "label": "Range", "tag": "E", "text": "Mark the high and low of the first 15-minute candle at the open.", "quote": "You mark out the high and the low of the first 15minute candle range. That is your orb box.", "t": "00:00:03"},
+        {"kind": "timeframe", "label": "5m break", "tag": "E", "text": "On the 5-minute chart wait for a break outside the box; a plain close above the level is not a valid signal.", "quote": "we are going to wait for a breakout on the fiveminut chart. We're not just going to wait for the market to go ahead and close above the level.", "t": "00:03:41"},
+        {"kind": "setup", "label": "Overlapping FVG", "tag": "E", "text": "The break must displace and leave a fair value gap overlapping the range level.", "quote": "We're going to wait for the market to come close to this level, displace through that level, and create an overlapping fair value gap.", "t": "00:04:23"},
+        {"kind": "filter", "label": "FVG candle", "tag": "E", "text": "The breakout candle must be the middle candle of the gap; better if the gap overlaps the range high.", "quote": "breaks out of the range. That has to be the middle candle. It is even better if the fair value gap overlaps with the actual range high.", "t": "00:05:08"},
+        {"kind": "setup", "label": "Retest", "tag": "E", "text": "Wait for the market to retest the high or low of the initial candle that has the gap.", "quote": "we're going to wait for the market to retest that high or low of this initial candle that has a fair value gap overlapping it.", "t": "00:05:08"},
+        {"kind": "entry", "label": "Engulfing", "tag": "E", "text": "Take the trade only when the retest candle is engulfed; enter at that candle close.", "quote": "And then step number four, we're only going to take the trade when the retest candle gets engulfed.", "t": "00:05:48"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop at the swing low (long) / high (short) so a raid of it shows the idea is wrong.", "quote": "stop loss at this swing low cuz I do not want to see the market come back and raid this again.", "t": "00:14:13"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "First target 2R.", "quote": "We're going to place our stop loss at this low. And our first target will be a clean 2.", "t": "00:06:32"},
+        {"kind": "management", "label": "Partials", "tag": "E", "text": "Secure partials at 2R and leave a small runner.", "quote": "is a 2 R and then we can secure partials. We go to a higher time frame and we leave a very small runner running.", "t": "00:14:54"},
+        {"kind": "risk", "label": "Two losses", "tag": "E", "text": "Stop for the day after two losses.", "quote": "After two losses, you should be done for the day and you shouldn't take two losses in a single day.", "t": "00:08:39"}
+      ],
+      "gaps": ["the open is 9:30 New York for NQ; for gold the same time is assumed by the video's scope, not stated", "exact stop spot (swing low versus candle low) and buffer", "how big the partial is and where the runner exits", "whether the entry is the engulfing close or the next open", "time limit for the retest", "if the retest FVG is invalid or fully filled"],
+      "similar_existing": ["TP-04", "XS-19"],
+      "similar_note": "TP-04 trades the NY 15-minute range with limits; here the entry waits for an engulfing close after a retest of an overlapping FVG."
+    }
+  ]
+}

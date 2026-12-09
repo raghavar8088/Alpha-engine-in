@@ -1,0 +1,116 @@
+{
+ "video": "epRF8hoDeWw",
+ "channel": "Wayond",
+ "title": "10 Years of Gold Trading Distilled Into One Strategy",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "A top-down method (4h trend, Fibonacci golden zone, 15m change of character, 5m engulfing or morning/evening star at an FVG/OB) but the stop has two alternatives (above the pattern or above the order block) with no default, targets are several Fibonacci / flag levels, and zones (OB, FVG, trend, change of character) are judged by eye. Read in full.",
+ "gave": "A 4h/1h/15m/5m top-down Fibonacci golden-zone (0.5-0.618) plus order block / fair value gap method entered on a 5-minute engulfing or star pattern",
+ "strategies": [
+  {
+   "name": "5-minute engulfing or morning/evening star at the 5m FVG/OB inside the 0.5-0.618 Fibonacci zone after a 15m change of character, 4h trend",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "1h",
+    "15m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "golden zone 0.5 to 0.618; bullish market 0.5 to 0.886, bearish 0.382 to 0.618; target -0.25"
+    }
+   ],
+   "summary": "He marks the 4-hour trend and a Fibonacci golden zone, waits for a 15-minute change of character, then fibs the new leg and takes a 5-minute bullish engulfing or morning star (evening star for sells) at the fair value gap / order block in that zone. Targets are Fibonacci extensions or 80 percent of a flag pole.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Says the setup forms at least twice or thrice a day; shows an example of about 2500 pips (claim).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "4h trend",
+     "tag": "E",
+     "text": "Trade only a trending market on the higher time frame; never a range.",
+     "quote": "This is a strategy which only works on a trending market. So never use it on a range.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Golden zone",
+     "tag": "E",
+     "text": "Apply Fibonacci to the 4-hour swing; the golden level is 0.5 to 0.618.",
+     "quote": "I will then apply fib to find my golden level 0.5 to 0.618.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "filter",
+     "label": "15m change",
+     "tag": "E",
+     "text": "On 15 minutes wait for a structure shift (change of character) against the old trend.",
+     "quote": "So now I have to identify the structure shift which is a ch a change of character from a downtrend to an uptrend.",
+     "t": "00:02:13"
+    },
+    {
+     "kind": "entry",
+     "label": "5m pattern",
+     "tag": "E",
+     "text": "Enter on a 5-minute bullish engulfing or morning star (bearish: engulfing or evening star) in the marked fair value gap / order block zone.",
+     "quote": "it might create a bullish engulfing or it might create a morning star. So these are the two main patterns that you have to identify on 5 minutes.",
+     "t": "00:02:55"
+    },
+    {
+     "kind": "stop",
+     "label": "Aggressive stop",
+     "tag": "E",
+     "text": "Aggressive stop: beyond the candle pattern. The safe alternative is beyond the order block (no default chosen).",
+     "quote": "But to keep an aggressive stop loss, keep it above the candle pattern.",
+     "t": "00:16:22"
+    },
+    {
+     "kind": "target",
+     "label": "Fib target",
+     "tag": "E",
+     "text": "Fibonacci extension target at -0.25 of the leg.",
+     "quote": "Also when you use Fibonacci Fibonacci will give you a target at minus 0.25.",
+     "t": "00:04:22"
+    },
+    {
+     "kind": "target",
+     "label": "Flag target",
+     "tag": "E",
+     "text": "Flag trades may take 80 percent of the pole as target.",
+     "quote": "They cover almost 80%. So, we can take 80% target of always.",
+     "t": "00:12:10"
+    }
+   ],
+   "gaps": [
+    "Which stop is the default: beyond the candle pattern or beyond the order block (both given)",
+    "Which target is the default: Fibonacci extension, 80 percent of a flag, or the TP1/TP2/TP3 multiples (1:1.5, 1:2.3, 1:3.6 shown)",
+    "How an order block and fair value gap are chosen when several exist",
+    "How the 4h trend and the 15m change of character are objectively defined",
+    "How the Fibonacci swing endpoints are picked (wick or body, which swing)",
+    "Whether positions are scaled out at TP1/TP2/TP3 and in what sizes",
+    "Bearish markets use a different zone (0.382 to 0.618) and prefer bearish flags, which are not defined as rules"
+   ],
+   "similar_existing": [
+    "TP-01",
+    "SB-06"
+   ],
+   "similar_note": "Differs by the 4h-1h-15m Fibonacci golden zone and the specific engulfing/star trigger; nearest are the smart-money zone books."
+  }
+ ]
+}

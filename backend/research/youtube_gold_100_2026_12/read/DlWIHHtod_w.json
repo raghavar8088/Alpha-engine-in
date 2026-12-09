@@ -1,0 +1,152 @@
+{
+ "video": "DlWIHHtod_w",
+ "channel": "King Trade Room",
+ "title": "Best Gold Trading Strategy 2026  | 20 EMA & 50 EMA on 5 Minute Chart",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Demonstrated on gold (XAUUSD), 5-minute chart (speaker: 5-minute scalping strategy; no claim it works on other timeframes). No trading-hours window stated. Entry (first candle of the trend colour after a 1-3 candle pullback following the EMA 20/50 cross), stop (beyond the pullback/confirmation candle) and exit (1:1, 1:1.5 optional) are all spoken; the exact stop candle is loosely worded (gap).",
+ "gave": "a 5-minute EMA 20/50 trend scalp: skip the cross itself, wait for a 1-3 candle pullback, enter at the close of the first trend-coloured candle, stop beyond it, 1:1 target, max 3 trades a day",
+ "strategies": [
+  {
+   "name": "Gold 5-minute EMA 20/50: after the cross a 1-3 candle pullback, enter at the close of the first trend-coloured 5-minute candle, stop beyond it, 1:1",
+   "category": "scalping",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "20 (green line) and 50 (red line), close"
+    }
+   ],
+   "summary": "Trend side is set by the 20 EMA above or below the 50 EMA. Do not trade the crossover; after it, wait for price to pull back with one to three counter-trend candles (or one big one), then take the first candle in the trend direction at its close. Stop beyond the pullback, target 1:1.",
+   "long_entry": "20 EMA above 50 EMA (price above the green line), crossover already happened, then 1-3 red candles (or one big red candle) down, then the first green 5-minute candle; buy at its close",
+   "short_entry": "Mirror: price below the 20/50, 1-3 green candles (or one big one) up, then the first red candle; sell at its close",
+   "confirmation": "the first candle of the trend colour after the pullback; the speaker calls the red candle in a downtrend the confirmation candle",
+   "stop": "long: below the setup (the speaker says below it); short: above the high of the confirmation candle - the exact candle is loosely worded",
+   "target": "1:1 (the speaker's choice); 1:1.5 mentioned as an option",
+   "rr": "1:1 default, 1:1.5 option",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "trending market; he says new traders should follow it",
+   "avoid": "taking the trade at the crossover itself",
+   "reentry": "not stated",
+   "max_trades": "at most 2-3 trades, highest three",
+   "risk_rules": "keep trades to 2-3 a day because more trades raise the chance of losing",
+   "claims": "says it was back-tested with a good result; example 1:1 hit within 10 minutes; roughly 30-40 dollars from three trades a day",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "5 minute",
+     "tag": "E",
+     "text": "The strategy is a 5-minute scalping strategy on gold.",
+     "quote": "main aapako pahale bataa detaa hoon. yah 5 minat kee skailping stretajee hai aur kam se kam yahaan par aapako 1:1 kaa",
+     "t": "00:06:28"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA 20 green",
+     "tag": "E",
+     "text": "The 20 EMA is drawn as the green line (with a 50 EMA as the red line).",
+     "quote": "is eeemae kaa kalar ret yah 20 vaalaa eeemae hai aur isakaa apan kalar kar denge green",
+     "t": "00:03:36"
+    },
+    {
+     "kind": "filter",
+     "label": "Long side",
+     "tag": "E",
+     "text": "Look for longs only when price is above the green line with the red line below.",
+     "quote": "yadi maarket is green laain ke oopar hai aur red laain neeche hai to",
+     "t": "00:03:36"
+    },
+    {
+     "kind": "filter",
+     "label": "Short side",
+     "tag": "E",
+     "text": "When price is below, look for sells when price comes back to touch the lines.",
+     "quote": "den phir agen maarket tach karane ke lie aataa hai to vahaan par aapako phir daaun saaid kaa tred lenaa hai",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "filter",
+     "label": "No cross entry",
+     "tag": "E",
+     "text": "Do not enter on the crossover itself.",
+     "quote": "krosaovar hone ke baad aapako imeedietalee tred naheen lenaa hai. sabase jyaadaa tredar yahee galatee karate hain.",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "After the move up, one to three red candles (or one big red candle) form the pullback.",
+     "quote": "oopar jaane ke baad koee bhee red kaindal stik do yaa teen jaise ek hai to isako bhee apan kanseedar kar sakate hain",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "entry",
+     "label": "Green candle",
+     "tag": "E",
+     "text": "After the pullback, a green 5-minute candle forms; buy.",
+     "quote": "yadi green kaindal stik banatee hai 5 minat men ek to jast yahaan par aapako apasaaid kaa tred lenaa hai",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "entry",
+     "label": "At close",
+     "tag": "E",
+     "text": "Enter as soon as that candle closes.",
+     "quote": "jast usake jaise hee vo klojing ho vaise hee aapako imeedietalee tred lenee hai",
+     "t": "00:06:28"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "For shorts the red candle after the pullback is the confirmation candle and the stop goes at its high.",
+     "quote": "vah kanpharmeshan kaindalastik hogee. jast isake aapako jo haaee hai yahaan par aapako apanaa esael lenaa hai",
+     "t": "00:07:08"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "For longs the stop goes below it (the setup).",
+     "quote": "aur isake neeche kaa aapakaa esael hogaa aur taaraget hogaa 1:1.5 kaa aapakaa yahaan par taaraget hogaa",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "target",
+     "label": "1:1",
+     "tag": "E",
+     "text": "Use 1:1 as the target (1:1.5 also mentioned).",
+     "quote": "lekin yahaan par apan to kyaa karenge? 1:1 kaa hee taaraget apan lekar chalenge.",
+     "t": "00:06:28"
+    },
+    {
+     "kind": "risk",
+     "label": "Max 3 trades",
+     "tag": "E",
+     "text": "No more than two to three trades.",
+     "quote": "lekin tred aapakee do se teen se jyaadaa naheen honaa chaahie. haaeeest teen tred hee aapako rakhanaa hai.",
+     "t": "00:07:51"
+    }
+   ],
+   "gaps": [
+    "Which candle's low/high is the stop: the pullback extreme or the confirmation candle (long wording: 'below it'; short wording: 'the high of it') - left to the coder",
+    "How big the 'one big red candle' must be",
+    "Whether the first green candle must close above the 20 EMA or just be green",
+    "Whether price must touch the EMAs or the pullback just needs to be 1-3 candles",
+    "How long after the cross the setup stays valid",
+    "Trading hours not stated",
+    "No breakeven or trailing"
+   ],
+   "similar_existing": [],
+   "similar_note": "No gold book uses the 20/50 EMA pullback with a first-trend-candle trigger; closest in spirit are XS-01 (EMA cross) and XI-01 (Heikin Ashi pullback to EMA 50) but they differ.",
+   "verdict": "complete"
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/DlWIHHtod_w.json, 4-5 Dec 2026); complete; held back by the YouTube 50 only because its 20 scalping places were full."
+}

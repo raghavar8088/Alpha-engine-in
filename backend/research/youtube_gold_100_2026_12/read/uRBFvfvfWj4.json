@@ -1,0 +1,10 @@
+{
+ "video": "uRBFvfvfWj4",
+ "channel": "UNIVERSE - 7",
+ "title": "Real Gold Backtest #1: 7 Gold Trades in One Day (H1→M1, 20 Nov 2024) | U7FX",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "A diary of seven backtest trades: H1 structure break gives direction, M1 entries with 1:2 breakouts and 1:1.5 patterns, but entry triggers and stop placement vary per trade (swing, 1h candle low, box) with no single defined rule. Read in full.",
+ "gave": "H1 direction from structure breaks, M1 entries; breakouts 1:2 (max 1:3), patterns 1:1.5, large patterns 1:1",
+ "strategies": []
+}

@@ -1,0 +1,80 @@
+{
+  "video": "XbUl9kQnIrc",
+  "channel": "Justin Bennett",
+  "title": "Buying Gold Here Is a Trap (Simple XAUUSD SMC Strategy)",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read the whole transcript (28 paragraphs). A weekly outlook with an SMC rule: short only below the protected high, after price taps the 4-hour imbalance (about 4400) in premium and forms a lower-timeframe change of character; the stop is only 'up here' and the target 'way down here', no numbers or levels rule.",
+  "gave": "a bearish SMC outlook: short a tap of the 4-hour imbalance in premium after a 15-minute change of character, below the protected high; stop and target not defined",
+  "strategies": [
+    {
+      "long_entry": "not stated",
+      "short_entry": "Price taps the unmitigated 4-hour imbalance in premium, then a change of character appears on the 15-minute chart.",
+      "confirmation": "A lower-timeframe change of character after the tap; no short if price takes out the protected high or no change of character appears.",
+      "stop": "not stated precisely ('your stop is up here').",
+      "target": "not stated precisely ('way down here'), toward the next unmitigated imbalance (4160).",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Gold in a daily downtrend, below the protected high (4595).",
+      "avoid": "Shorting low after the move, shorting with an imbalance just above, and buying only because a yearly level is tested.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "not stated",
+      "name": "Short only: tap of a 4-hour imbalance in premium below the protected high, a 15-minute change of character; stop and target not defined",
+      "category": "smc",
+      "timeframes": [
+        "4h",
+        "1h",
+        "15m"
+      ],
+      "indicators": [
+        {
+          "name": "Fair value gap / imbalance",
+          "settings": "4-hour imbalance, unmitigated; protected high = highest point of the leg that broke structure"
+        }
+      ],
+      "summary": "With sellers in control after a 4-hour break of structure, wait for price to rally into the unmitigated 4-hour imbalance (premium) and show a change of character on the 15-minute chart, then short toward lower imbalances.",
+      "rules": [
+        {
+          "kind": "filter",
+          "label": "Protected high",
+          "tag": "E",
+          "text": "While price is below the protected high there is no reason to buy; only shorts.",
+          "quote": "As long as gold is below that, then there's really no reason to get bullish here in my opinion, because we are below that protected high up here showing that sellers remain in control.",
+          "t": "00:12:55"
+        },
+        {
+          "kind": "entry",
+          "label": "Tap and CHoCH",
+          "tag": "E",
+          "text": "Short after the imbalance is mitigated and a 15-minute change of character forms.",
+          "quote": "if we come up here, mitigate this imbalance, and then form a change of character on something like the 15-minute timeframe",
+          "t": "00:09:32"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "I",
+          "text": "The stop is placed above the area; no level is given.",
+          "quote": "you're shorting through here, your stop is up here, and look where your target is, way down here, guys",
+          "t": "00:10:12"
+        }
+      ],
+      "gaps": [
+        "Where exactly the stop goes (above the imbalance, above the swing) is not stated",
+        "The target is 'way down here' - no level, R multiple or rule",
+        "The definition of the change of character on 15 minutes is not given",
+        "The imbalance and protected-high levels are drawn on that week's chart, not computed by a rule",
+        "A forecast video for one week; no position sizing or timing"
+      ],
+      "similar_existing": [
+        "TU-01"
+      ],
+      "similar_note": "TU-01 is also a premium short after a sweep; this one starts from a 4-hour imbalance tap and has no stop/target"
+    }
+  ]
+}

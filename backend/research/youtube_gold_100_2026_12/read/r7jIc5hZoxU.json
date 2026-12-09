@@ -1,0 +1,116 @@
+{
+ "video": "r7jIc5hZoxU",
+ "channel": "Trading Data",
+ "title": "Best Moving Average Crossover Trading Strategy Explained 🔥 Moving Average Indicator (20 & 50 MA)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "A 20/50 MA crossover entry with a swing-low stop and a 2x target is stated, but the key filter ('the last two crossovers were successful, price followed through') is a judgement with no defined measure, and the timeframe is offered as 15 minute, 1 hour or 4 hour with no default. Generic (any market).",
+ "gave": "A 20/50 MA crossover taken only after the last two crossovers followed through, optional 200 MA side filter, swing stop and a target twice the stop",
+ "strategies": [
+  {
+   "long_entry": "20 crosses above 50 after two successful previous crossovers: buy",
+   "short_entry": "20 crosses below 50 under the same filter (mirror)",
+   "confirmation": "Optional: 200 period MA - only buys above it, only sells below it",
+   "stop": "Just below the recent swing low",
+   "target": "Twice the size of the stop",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Sideways markets; lower timeframes; skip if even one of the last two crossovers failed",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "200 MA filter turns a 38% win rate into 48% (claim)",
+   "name": "20/50 MA crossover (15m-4h) only after two successful crossovers, swing stop, 2x target",
+   "category": "intraday",
+   "timeframes": [
+    "15m",
+    "1h",
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "MA",
+     "settings": "20 and 50 period, type not stated"
+    },
+    {
+     "name": "MA",
+     "settings": "200 period trend filter (optional)"
+    }
+   ],
+   "summary": "Take the next 20/50 crossover only if the previous two crossovers were followed by price moving in the same direction. Stop just below the recent swing low, target twice the stop; optionally trade only with the 200 MA side.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Timeframes",
+     "tag": "E",
+     "text": "Use 15 minute, 1 hour or 4 hour charts.",
+     "quote": "Stick to higher time frames like 15minut, 1 hour, or even 4hour.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "filter",
+     "label": "Last two",
+     "tag": "E",
+     "text": "Only trade the next crossover if the last two crossovers were both successful.",
+     "quote": "only trade the next crossover. If the last two crossovers were both successful, let me explain.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "filter",
+     "label": "Skip on failure",
+     "tag": "E",
+     "text": "If either of the last two failed, skip.",
+     "quote": "But if even one failed, skip the trade.",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Crossover",
+     "tag": "E",
+     "text": "Enter on a fresh crossover (20 over 50 for a buy).",
+     "quote": "Now we get a fresh crossover upward. Since the last two were successful, we enter a buy.",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing stop",
+     "tag": "E",
+     "text": "Stop just below the recent swing low.",
+     "quote": "the recent swing low and set a target that's twice the size of the stop.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "target",
+     "label": "2x",
+     "tag": "E",
+     "text": "Target twice the stop.",
+     "quote": "the recent swing low and set a target that's twice the size of the stop.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "filter",
+     "label": "200 MA",
+     "tag": "E",
+     "text": "Optionally only buy above the 200 and sell below.",
+     "quote": "If price is above the 200, only take buy signals. If price is below the 200, only take sell signals.",
+     "t": "00:02:51"
+    }
+   ],
+   "gaps": [
+    "'Successful' is not measured (how far or how long price must follow through)",
+    "No default timeframe among 15m, 1h, 4h",
+    "MA type (simple or exponential) is not stated",
+    "Short stop is not stated (mirror assumed)",
+    "Whether the 200 MA filter is part of the base rule or optional"
+   ],
+   "similar_existing": [
+    "DT-01"
+   ],
+   "similar_note": "Differs from the crossover books by the last-two-crossovers-successful filter"
+  }
+ ]
+}

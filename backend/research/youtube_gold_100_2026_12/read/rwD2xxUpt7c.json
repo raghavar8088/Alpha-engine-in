@@ -1,0 +1,42 @@
+{
+  "video": "rwD2xxUpt7c", "channel": "Fit Mom Trader", "title": "My Exact Asia Session Trading Strategy (I Made Over $30K in 2 Weeks)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Whole video read. Asia-session sweeps of the pre-Tokyo range or the previous session's value area, but the entry trigger is only 'a sweep' (one example enters on the first sweep, another waits for VWAP), the stop is a 25-point example, and the target varies (range low, partials and runners, POC). Futures MNQ/MGC; he trades gold (MGC) too.",
+  "gave": "marking the previous session's value area high/low and point of control plus the first Asia range high/low, and trading a liquidity sweep of one of them",
+  "strategies": [
+    {
+      "name": "Asia open sweep of the 6-8 PM range or previous-session value area, stop about 25 points, target the range or the POC",
+      "category": "smc",
+      "timeframes": ["1m", "5m"],
+      "indicators": [{"name": "Volume profile (fixed range)", "settings": "gold: whole previous session from the 6:00 pm Eastern open; VAH, VAL, POC marked"}, {"name": "VWAP", "settings": "optional filter in one example"}],
+      "summary": "Before Tokyo opens, mark the previous session's value area high/low and point of control and the high/low of the first Asia range. Trade a sweep of one of those levels at the Tokyo open. Exits vary by trend: base hit at the range opposite side against the trend, partials plus runners with it.",
+      "long_entry": "Price sweeps below the Asia low (or the value area low) and comes back: buy on the sweep (aggressive) or once above VWAP (safer).",
+      "short_entry": "Price sweeps above the Asia high: sell (mirror, shown in the first example).",
+      "confirmation": "optional: wait for price to pass VWAP",
+      "stop": "Only an example: 25 points on NQ.",
+      "target": "Against the trend: the opposite range side. With the trend: partials at the range low, runners lower. Bullish: the previous day's point of control.",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Asia, around the Tokyo open at 8:00 pm Eastern",
+      "market_conditions": "higher-time-frame trend decides the target style",
+      "avoid": "the first two hours after the open are hard to trade",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "reports large prop-firm payouts; not verified",
+      "rules": [
+        {"kind": "setup", "label": "Gold profile", "tag": "E", "text": "For gold, draw the volume profile across the whole previous session from the 6 p.m. open and mark VAH, VAL and POC.", "quote": "For gold, I mark it for the entire session. So, I pull it from 6:00 p.m. the 6:00 p.m. open all the way till the end of day.", "t": "00:01:24"},
+        {"kind": "setup", "label": "Asia range", "tag": "E", "text": "Mark the high and low of the first hour of the Asia session as the range to watch.", "quote": "So, what I do is I mark off the high and low of the first hour of the range of the Asia session.", "t": "00:04:59"},
+        {"kind": "entry", "label": "Sweep", "tag": "E", "text": "Look for a sweep of one of the marked levels to take a trade.", "quote": "I'm looking for a sweep of one of those levels to see if I can enter a trade.", "t": "00:06:19"},
+        {"kind": "target", "label": "Counter-trend", "tag": "E", "text": "Against the higher-time-frame trend, take a quick profit near the range low.", "quote": "If I am going against the trend on a liquidity sweep, then I'll take that little base hit trade, maybe take it off at the range low, and be done.", "t": "00:07:00"},
+        {"kind": "stop", "label": "25 points", "tag": "I", "text": "In the example, the stop was 25 points on NQ; no rule for gold is given.", "quote": "Like the stop loss is only 25 points and the target, since the overall trend is bullish, I was expecting it to go higher.", "t": "00:09:46"},
+        {"kind": "target", "label": "POC", "tag": "E", "text": "With a bullish trend, target the previous session's point of control.", "quote": "You can target the point of control from the previous day session.", "t": "00:09:46"}
+      ],
+      "gaps": ["no fixed stop rule (25 points on NQ only; gold not given)", "no exact sweep trigger (wick beyond, close back inside, or first touch)", "first hour vs first two hours of Asia range is stated both ways", "trend filter for choosing the target is judgement", "partial size and runner exit not stated", "no R multiple"],
+      "similar_existing": ["PT-03"],
+      "similar_note": "PT-03 also trades a sweep of the Asian range; this one adds the previous session's value area and POC targets"
+    }
+  ]
+}

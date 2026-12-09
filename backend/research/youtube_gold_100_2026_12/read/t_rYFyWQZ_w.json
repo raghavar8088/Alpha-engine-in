@@ -1,0 +1,147 @@
+{
+ "video": "t_rYFyWQZ_w",
+ "channel": "Strategic Stocks",
+ "title": "a GOLDEN strategy for GOLD with PROOF | 5 EMA",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Backtest on gold futures (Indian lot, Rs 5 lakh capital; contract not named) on the 5-minute chart, stated as a 5-minute time frame; no entries before 9 o'clock and exit at 3:00 pm (clock zone not named). The stop is stated two incompatible ways (fixed 1 percent, and the highest high of five bars), the EMA period is unclear (5 versus 'three period') and the RSI numbers (50 for short, 100 for buy) are not a usable filter.",
+ "gave": "a 5-minute '5 EMA' alert-candle breakout (candle not touching the EMA, trade its high/low break) with a 5-bar stop, 3.5x/5x reward and a 3 pm exit, shown only as backtest results from a paid kit",
+ "strategies": [
+  {
+   "long_entry": "Buy on the break of the alert candle's high (the trigger line).",
+   "short_entry": "Sell on the break of the alert candle's low, if volume is above its average.",
+   "confirmation": "Alert candle does not touch the EMA; short side needs volume above average; RSI filter as spoken.",
+   "stop": "Highest high of the last five bars (also said: fixed stop of 1 percent) - contradictory.",
+   "target": "3.5 times risk on longs, 5 times risk on shorts; or exit at 15:00 close.",
+   "rr": "3.5 buy, 5 sell",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "One lot, Rs 5 lakh capital in the backtest",
+   "session": "No trade before 9 o'clock; exit 3:00 pm",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "5-month backtest on 5-minute: about 62 percent return, 57 percent accuracy, 27 percent drawdown, 232 trades (claim, kit sold separately)",
+   "name": "Gold 5-minute 5 EMA alert candle: the candle clear of the EMA, buy its high break (sell its low break), 5-bar stop, 3.5R long / 5R short, out at 15:00",
+   "category": "intraday",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "period said as 5 in the title and 'three period' in the settings talk; close"
+    },
+    {
+     "name": "RSI",
+     "settings": "14, thresholds 50 (short) and 100 (buy) as spoken"
+    }
+   ],
+   "summary": "The 5 EMA strategy: a candle that does not touch the EMA becomes the alert candle; a break of its high is a long and a break of its low a short. The speaker shows only settings from his backtest kit: stop from a five-bar extreme, reward 3.5 times risk on longs and 5 times on shorts, no trade before 9 o'clock and an exit at 3:00.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Alert candle",
+     "tag": "E",
+     "text": "A candle that does not touch the EMA is the alert candle.",
+     "quote": "isako tred kaindal bolenge ham is kaindal ko jo hai eem men tach naheen kar rahaa to hamaaraa yah alat kaindal ho jaaegaa",
+     "t": "00:00:55"
+    },
+    {
+     "kind": "entry",
+     "label": "Long break",
+     "tag": "E",
+     "text": "Long when price breaks the alert candle's high.",
+     "quote": "isake haaee brek karane par aapako baay karanaa hai long entree lenee hai",
+     "t": "00:00:55"
+    },
+    {
+     "kind": "entry",
+     "label": "Short break",
+     "tag": "I",
+     "text": "Short when the low of the alert candle breaks.",
+     "quote": "ye ban rahee hai aur isakaa lo brek naheen huaa hai to nekst trigar laain ko ham pholo karenge usakaa lo kaa vet karenge",
+     "t": "00:01:37"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5-minute",
+     "tag": "E",
+     "text": "Backtested on the 5-minute chart, intraday.",
+     "quote": "phav minats ke taaim phrem men ham dekh rahe hain",
+     "t": "00:02:19"
+    },
+    {
+     "kind": "stop",
+     "label": "5-bar stop",
+     "tag": "E",
+     "text": "Stop at the highest high of the last five bars.",
+     "quote": "dait meens paanch bas men jo haaeeest haaee hogaa vo stop los hogaa",
+     "t": "00:04:24"
+    },
+    {
+     "kind": "target",
+     "label": "Reward",
+     "tag": "E",
+     "text": "Reward is 3.5 times risk on longs.",
+     "quote": "risk rivord kee baat karen to 3.5 kaa baay saaid pe hai",
+     "t": "00:02:59"
+    },
+    {
+     "kind": "target",
+     "label": "Short reward",
+     "tag": "E",
+     "text": "Reward on shorts is 5 times risk.",
+     "quote": "to risk rivord phor sel phaaiv rakhaa hai",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "exit",
+     "label": "3 pm exit",
+     "tag": "E",
+     "text": "Exit time is 3:00 pm.",
+     "quote": "so egjit taaim yahaan par mainne 15 t meens 3:00 baje kaa hee rakhaa huaa hai",
+     "t": "00:04:24"
+    },
+    {
+     "kind": "session",
+     "label": "No early trades",
+     "tag": "E",
+     "text": "No trade before 9 o'clock.",
+     "quote": "biphor 9 o klok naheen karanaa tred",
+     "t": "00:05:06"
+    },
+    {
+     "kind": "filter",
+     "label": "RSI",
+     "tag": "E",
+     "text": "RSI 14 with 50 for shorts and 100 for buys (as spoken; unusable as stated).",
+     "quote": "men jo hai 14 men 50 kaa shot ke lie aur 100 kaa baai ke lie rakhaa huaa",
+     "t": "00:05:06"
+    },
+    {
+     "kind": "filter",
+     "label": "Volume",
+     "tag": "E",
+     "text": "Shorts need volume above its average.",
+     "quote": "taa hee ham short kantar karenge",
+     "t": "00:05:47"
+    }
+   ],
+   "gaps": [
+    "EMA period unclear (title says 5, speaker mentions a three-period EMA)",
+    "stop stated both as fixed 1 percent and as the 5-bar highest high",
+    "RSI thresholds 50/100 not meaningful; what RSI condition applies is open",
+    "which price (close or touch) triggers the alert-candle test and how many bars the trigger line stays valid",
+    "volume average length not stated",
+    "time zone / market (MCX or other) of 9 o'clock and 3 pm not stated",
+    "exact short-side stop and whether longs also have a stop rule beyond the 5-bar extreme"
+   ],
+   "similar_existing": [],
+   "similar_note": "No existing gold book is a 5 EMA alert-candle break; closest idea is SPK-01 (break of a prior candle's extreme) only."
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/t_rYFyWQZ_w.json, 4-5 Dec 2026); ambiguous in its stop (two ways) and the EMA period (5 or 3): coded here under the option rule where the stated rules allow it."
+}

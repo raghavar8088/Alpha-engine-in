@@ -1,0 +1,167 @@
+{
+ "video": "ad8PzBASh_s",
+ "channel": "Trade Snipe",
+ "title": "1-Minute Scalping Strategy: ADX & Keltner Channels (High Win Rate!)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Entry (close back inside the inner Keltner after a push beyond the outer one, ADX over 30), stop (recent swing or the outer band) and 1.5R target are all stated. Demonstrated on EURUSD but stated to apply to any liquid market, so it counts for gold.",
+ "gave": "A 1-minute counter-trend scalp: price beyond the outer Keltner (50, 3.75) closes back inside the inner (50, 2.75) with ADX (12) over 30; stop beyond the swing, 1.5R",
+ "strategies": [
+  {
+   "long_entry": "Price dips below the lower outer band, then a candle closes back inside the inner channel with ADX above 30; open a long at the next candle open",
+   "short_entry": "Price pushes above the upper outer band, then a candle closes inside the inner channel with ADX above 30; short at the next candle",
+   "confirmation": "ADX above 30",
+   "stop": "Slightly beyond the recent swing high (low) or the blue outer Keltner band",
+   "target": "1.5 times the risk",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Position sized so that the stop costs 1% of the account",
+   "session": "not stated",
+   "market_conditions": "Liquid markets without big gaps or wide spreads; skip when ADX is below 30",
+   "avoid": "ADX under 30, or price failing to close back inside the red channel",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "Never risk more than 1% of capital on a single trade",
+   "claims": "not stated",
+   "name": "1-minute double Keltner (50; 3.75 and 2.75) fade with ADX (12) over 30: next-candle entry, stop past the swing or outer band, 1.5R",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "ADX",
+     "settings": "length 12, smoothing 12, level 30"
+    },
+    {
+     "name": "Keltner Channel",
+     "settings": "length 50, multiplier 3.75 (outer)"
+    },
+    {
+     "name": "Keltner Channel",
+     "settings": "length 50, multiplier 2.75 (inner)"
+    }
+   ],
+   "summary": "Wait for price to push beyond the outer Keltner band, then for a candle to close back inside the inner band while ADX is above 30. Enter at the next candle against the push with the stop beyond the swing or outer band and a 1.5R target.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1 minute",
+     "tag": "E",
+     "text": "Run on the 1-minute chart.",
+     "quote": "a powerful, easy to follow scalping strategy that executes on a one minute time frame",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "ADX",
+     "tag": "E",
+     "text": "ADX with a 30 level to filter market strength.",
+     "quote": "Then add a horizontal line at the 30 level on the ADX indicator.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "setup",
+     "label": "Outer band",
+     "tag": "E",
+     "text": "Outer Keltner: length 50, multiplier 3.75.",
+     "quote": "For the first Kelner channel, set the multiplier to 3.75. This will be the outer wider band.",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "setup",
+     "label": "Inner band",
+     "tag": "E",
+     "text": "Inner Keltner: length 50, multiplier 2.75.",
+     "quote": "multiplier to 2.75. Color this one red. This will be our inner band.",
+     "t": "00:02:12"
+    },
+    {
+     "kind": "setup",
+     "label": "Extreme",
+     "tag": "E",
+     "text": "Look for price pushing beyond the outer band.",
+     "quote": "Watch for when price pushes beyond the wider blue Kelner channel bands.",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "entry",
+     "label": "Close inside",
+     "tag": "E",
+     "text": "After the break, wait for a candle to close fully inside the inner channel.",
+     "quote": "wait for it to turn back and fully close a candle inside the inner red Kelner channel.",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "filter",
+     "label": "ADX over 30",
+     "tag": "E",
+     "text": "ADX must be above 30; otherwise no trade.",
+     "quote": "above 30 to confirm the market has enough strength for a volatile move.",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "With ADX above 30 enter the short as the next candle forms.",
+     "quote": "if the same condition happens and ADX is above 30, you open [music] a short position right as the next candle forms, your stop loss goes slightly",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "Mirror below the lower outer band: long at the next candle open.",
+     "quote": "when price dips below the lower blue band and then closes back inside the red channel with ADX above 30, open a long position at the next candle [music] open.",
+     "t": "00:04:17"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Stop above the recent swing high or above the blue Keltner band.",
+     "quote": "above the recent swing high or above the blue Kelner band, and your take-profit is set for a reward 1.5 times your risk.",
+     "t": "00:04:17"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Stop just below the recent low or blue band.",
+     "quote": "Place your stop-loss just below the recent low or blue band and again target 1.5 times your risk for the profit.",
+     "t": "00:04:17"
+    },
+    {
+     "kind": "target",
+     "label": "1.5R",
+     "tag": "E",
+     "text": "Target 1.5 times the risk.",
+     "quote": "target 1.5 times your risk for the profit.",
+     "t": "00:04:17"
+    },
+    {
+     "kind": "risk",
+     "label": "1% rule",
+     "tag": "E",
+     "text": "Risk no more than 1% of capital per trade.",
+     "quote": "Never risk more than 1% of your trading capital on a single trade.",
+     "t": "00:04:57"
+    }
+   ],
+   "gaps": [
+    "ADX 'smoothing period 12 and length 12': taken as DI length 12 and ADX smoothing 12",
+    "Keltner basis (EMA) and ATR length are not stated (length 50 only)",
+    "'Recent swing' is not defined by bar count; stop or outer band, no default stated (the swing is named first)",
+    "Whether the outer-band breach is by wick or close is not stated, nor how many bars may pass before the re-entry candle",
+    "Session, trade count and trailing not stated; demonstrated on EURUSD"
+   ],
+   "similar_existing": [
+    "XI-13",
+    "TC-04"
+   ],
+   "similar_note": "Related to TC-04 (close back inside a band, 1-minute fade) but uses two Keltner channels with ADX over 30 and 1.5R."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "video": "rM24xVmbf-s", "channel": "Laxarr Academy", "title": "Gold Scalping Strategy: Liquidity Sweep, Order Block and IFVG Entry (M5 + M1)", "language": "en",
+  "verdict": "complete",
+  "why": "Gold method with M5 sweep, break of structure and order block, then an M1 sweep, structure shift and inverse fair value gap entry. Entry, stop (5 pips below the M1 sweep low), target (M5 swing high) and the 2R filter are all spoken. Read all of it.",
+  "gave": "an M5 sweep + BOS + order block zone with an M1 sweep, shift and inverse FVG limit entry, 5-pip stop, M5 swing high target, minimum 2R, London and New York only",
+  "strategies": [
+    {
+      "name": "Gold M5 sweep + break of structure + order block, M1 sweep + shift + inverse FVG limit entry, stop 5 pips under the sweep, M5 swing target at least 2R",
+      "category": "smc",
+      "timeframes": ["5m", "1m"],
+      "indicators": [],
+      "summary": "On M5, a clear low is swept and price then closes above the last swing high; mark the last down candle at the bottom of the sweep as the order block and wait for a pullback into it. On M1, after one more sweep and a bullish shift, enter a limit at the top edge of the inverse fair value gap; stop 5 pips under the M1 sweep low, target the M5 swing high if it pays at least 2R.",
+      "long_entry": "Limit order at the top edge of the inverse fair value gap on M1, after the M5 order block is tapped.",
+      "short_entry": "Flip everything: sweep of a high, break of structure down, sell from the bottom edge of the inverse gap.",
+      "confirmation": "M1 sweep of a local low, then a strong bullish candle closing above the last lower high, closing through a bearish fair value gap.",
+      "stop": "Five pips below the one-minute sweep low.",
+      "target": "The five-minute swing high (next pool of liquidity), only if it pays at least 2R.",
+      "rr": "at least 1:2", "trailing": "not stated", "breakeven": "not stated", "sizing": "risk 1 percent of the account, lot from the stop distance",
+      "session": "London and New York only", "market_conditions": "not stated", "avoid": "the minutes around big releases; no trade if the target pays under 2R", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "1 percent per trade example",
+      "claims": "none",
+      "rules": [
+        {"kind": "session", "label": "Sessions", "tag": "E", "text": "Trade only in the London and New York sessions.", "quote": "you trade it only in the London and New York sessions when gold has the volume to move cleanly", "t": "00:01:23"},
+        {"kind": "setup", "label": "Liquidity low", "tag": "E", "text": "On M5 find a clear low that price has respected.", "quote": "Look for a clear low that price has respected", "t": "00:01:23"},
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Price spikes under that low and snaps back up.", "quote": "Price spikes that low, triggers those stops and snaps back up.", "t": "00:01:23"},
+        {"kind": "setup", "label": "BOS", "tag": "E", "text": "Price rallies and closes above the last swing high.", "quote": "Price rallies and closes above the last swing high.", "t": "00:02:05"},
+        {"kind": "setup", "label": "Order block", "tag": "E", "text": "Order block is the last down candle at the bottom of the sweep; wait for a pullback into it.", "quote": "It's the last down candle at the bottom of the sweep, the candle the rally launched from.", "t": "00:02:05"},
+        {"kind": "setup", "label": "Tap", "tag": "E", "text": "When price taps the order block, drop to the one minute chart.", "quote": "Price pulls back slowly and taps the order block. That's your signal to zoom in.", "t": "00:02:05"},
+        {"kind": "setup", "label": "M1 sweep", "tag": "E", "text": "On M1 wait for one more dip below a local low.", "quote": "Watch for one more sweep. A quick dip below a local low taking out the last sellers.", "t": "00:02:50"},
+        {"kind": "setup", "label": "Shift", "tag": "E", "text": "A strong bullish candle closes above the last lower high.", "quote": "A strong bullish candle closes above the last lower high and the short-term downtrend is broken.", "t": "00:02:50"},
+        {"kind": "setup", "label": "IFVG", "tag": "E", "text": "That push closes through a bearish fair value gap, which becomes the inverse FVG entry zone.", "quote": "It closed straight through a bearish fair value gap, a gap left behind by an earlier fast drop.", "t": "00:02:50"},
+        {"kind": "entry", "label": "Limit entry", "tag": "E", "text": "Limit order at the top edge of the inverse fair value gap.", "quote": "limit order at the top edge of the inverse fair value gap. When price pulls back and touches it, you're in.", "t": "00:03:33"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop five pips below the M1 sweep low.", "quote": "Stop, five pips below the one minute sweep low.", "t": "00:03:33"},
+        {"kind": "target", "label": "M5 high", "tag": "E", "text": "Target the M5 swing high.", "quote": "Target, the five minute swing high where the next pool of liquidity is waiting.", "t": "00:03:33"},
+        {"kind": "filter", "label": "2R filter", "tag": "E", "text": "Skip the trade if the target pays less than twice the risk.", "quote": "the target must pay at least two times your risk. If it doesn't, there's no trade.", "t": "00:03:33"},
+        {"kind": "entry", "label": "Sell", "tag": "E", "text": "Sells mirror it: sweep of a high, break of structure down, sell from the bottom edge of the inverse gap.", "quote": "For a sell, flip everything. A sweep of a high, a break of structure down, and a sell from the bottom edge of the inverse gap.", "t": "00:03:33"},
+        {"kind": "risk", "label": "Size", "tag": "E", "text": "Size from the stop distance, example risk 1 percent.", "quote": "So size every trade from your stop. Say your account is $1,000 and you risk 1%.", "t": "00:04:17"},
+        {"kind": "risk", "label": "News", "tag": "E", "text": "Stay out around big releases.", "quote": "So stay out of the market in the minutes around big releases.", "t": "00:05:00"}
+      ],
+      "gaps": ["what counts as a 'clear low' and the M5 swing lookback", "how many bars for the sweep-to-BOS and for the pullback to the order block", "pip size is 0.1 in the video (1 pip = first decimal place)", "which bearish FVG is used on M1 when several exist", "no limit on retries per zone, no expiry for the limit order", "news minutes are not defined"],
+      "similar_existing": ["BG-03"], "similar_note": "differs: BG-03 is a 15-minute point of interest with a 1-minute sweep zone retest; this uses an M5 order block and an M1 inverse FVG limit"
+    }
+  ]
+}

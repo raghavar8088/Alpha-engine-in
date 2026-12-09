@@ -1,0 +1,106 @@
+{
+ "video": "38yZ7ETnnis",
+ "channel": "Pro Trading School",
+ "title": "Support & Resistance Trading: The Only Strategy You’ll Ever Need!",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Generic (forex examples, any market) break-and-retest: the level is judged from several soft criteria ('obvious', 'strong reaction'), the entry candle is one of several confirmations (engulfing, pin bar, inside bar), and the stop is only 'a few pips' and the target 'the next key zone'. Read in full.",
+ "gave": "A break-and-retest of a strong support/resistance zone with a candle confirmation, stop a few pips beyond, target the next key zone",
+ "strategies": [
+  {
+   "name": "15-minute break and retest of a strong resistance (support), candle confirmation, stop a few pips beyond the level, target the next key zone, 1-hour trend agreeing",
+   "category": "price_action",
+   "timeframes": [
+    "15m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "optional 50 or 61.8 percent confluence"
+    }
+   ],
+   "summary": "Mark a strong level, wait for a break, then for a pullback that rejects the broken level with a candle signal and the higher timeframe trend agreeing. Enter after the signal, stop a few pips past the level, target the next key level.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "none",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Break first",
+     "tag": "E",
+     "text": "Wait for price to break the resistance, then wait for a pullback rather than entering at once.",
+     "quote": "once price breaks Above This level it signals that buyers are in control but instead of entering immediately we wait for a pullback",
+     "t": "00:12:13"
+    },
+    {
+     "kind": "filter",
+     "label": "HTF trend",
+     "tag": "E",
+     "text": "The higher timeframe (1 hour for a 15-minute trade) must confirm the trend direction.",
+     "quote": "since this trade is on the 15 minutes chart we need to check the higher time frame the 1H hour chart to confirm that the trend is up",
+     "t": "00:12:57"
+    },
+    {
+     "kind": "entry",
+     "label": "After signal",
+     "tag": "E",
+     "text": "Buy after the confirmation candle (inside bar in his example) when price rejects the old resistance as support.",
+     "quote": "we set up our trade entry after the inside bar formation",
+     "t": "00:12:57"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond level",
+     "tag": "E",
+     "text": "Stop a few pips below the support level (above the resistance for sells).",
+     "quote": "a few Pips below the support level",
+     "t": "00:13:37"
+    },
+    {
+     "kind": "target",
+     "label": "Next zone",
+     "tag": "E",
+     "text": "Take profit at the next key resistance zone (next major support for sells).",
+     "quote": "take profit at the next key resistance Zone",
+     "t": "00:13:37"
+    },
+    {
+     "kind": "entry",
+     "label": "Short mirror",
+     "tag": "E",
+     "text": "Shorts mirror: pin bar at the old support turned resistance, stop a few pips above, target next major support.",
+     "quote": "entry after the formation of the pin bar Candlestick stoploss placed a few Pips above the resistance level",
+     "t": "00:15:03"
+    }
+   ],
+   "gaps": [
+    "What makes a level 'strong': criteria are soft and 'you don't need every one'",
+    "The entry candle: inside bar, engulfing, pin bar or rejection wick, no default",
+    "'A few pips' is not a number",
+    "Next key zone is a judgement; no R multiple",
+    "Fibonacci 50/61.8 confluence is optional, not required",
+    "How the 1-hour trend is defined",
+    "Lines versus zones: zone width not given"
+   ],
+   "similar_existing": [
+    "TP-02",
+    "XI-10"
+   ],
+   "similar_note": "Generic break-retest; no existing gold book trades a retest with a candle confirmation exactly like this."
+  }
+ ]
+}

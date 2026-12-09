@@ -1,0 +1,46 @@
+{
+  "video": "xg4p4xmJe_U", "channel": "TRADING WITH KUMAR", "title": "STEAL This EASY Gold Strategy - True Day Open (70% Win Rate)", "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (romanised Hindi). Entry is the break of the candle of opposite colour that forms away from the True Day Open (the 3:30 AM IST candle's open), stop at the swing, target the nearest swing for at least 2.5R. How far the candle must be from the True Day Open is not defined, and the stop swing is only described as the swing high or low.",
+  "gave": "A 15-minute True Day Open strategy for gold: after a candle of the opposite colour forms away from the 3:30 AM IST open, enter on its break, swing stop, nearest swing target, at least 2.5R",
+  "strategies": [
+    {
+      "name": "15-minute True Day Open: opposite-colour candle away from the 3:30 AM IST open, break entry, swing stop, 2.5R",
+      "category": "price_action",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "True Day Open line", "settings": "open of the 3:30 AM IST candle (Saxo chart, no gap)"}],
+      "summary": "Mark the open price of the 3:30 AM IST candle as the True Day Open. If price is below it, wait for a 15-minute green candle that forms away from the line and sell when its low breaks; if price is above it, wait for a red candle and buy when its high breaks. Stop at the swing, target the nearest swing for at least 2.5R.",
+      "long_entry": "Price above the True Day Open: a 15-minute red candle forms away from the line (not touching it); buy when its high is broken",
+      "short_entry": "Price below the True Day Open: a 15-minute green candle forms away from the line (not touching it); sell when its low is broken",
+      "confirmation": "If the candle touches the True Day Open or the market returns to it, wait for another candle of the same colour",
+      "stop": "swing low for longs, swing high for shorts",
+      "target": "the nearest swing low (short) or high (long), minimum 2.5R; previous support levels or order blocks can mark targets",
+      "rr": "minimum 1:2.5",
+      "trailing": "optional: after 1:1.5 or 1:2 move the stop to cost to hold for bigger targets",
+      "breakeven": "after 1:1.5 or 1:2 the stop may go to cost",
+      "sizing": "on a day with a very big opening candle: skip or trade half quantity",
+      "session": "the day starts at the 3:30 AM IST candle; a morning entry held through the day",
+      "market_conditions": "intraday trades held about 4 hours or more; not for 1 or 5 minute scalpers",
+      "avoid": "candles that touch the True Day Open, doji candles, and (or half size) days with a very big 3:30 candle",
+      "reentry": "if the first candle fails (market touches the True Day Open again) wait for another candle of the same colour; a second trade in a day is possible",
+      "max_trades": "about one trade a day",
+      "risk_rules": "not stated beyond the stop",
+      "claims": "one July month: 14 of about 20 trades hit 2.5R, 6 stops, 70% win rate; about $2900 net with $100 risk per trade at a fixed 2.5R (his backtest)",
+      "rules": [
+        {"kind": "setup", "label": "True Day Open", "tag": "E", "text": "The True Day Open is the price at which the market opens at 3:30 AM IST.", "quote": "to 3:30 am par maarket jis praais se opan hotaa hai vahee aapakaa troo de opan hotaa hai", "t": "00:01:25"},
+        {"kind": "timeframe", "label": "15 minute", "tag": "E", "text": "The strategy is applied on the 15-minute chart.", "quote": "yah stretajee aapako 15 minats taaim phrem par lagaanee hai", "t": "00:03:29"},
+        {"kind": "filter", "label": "Away from line", "tag": "E", "text": "A candle that touches the True Day Open does not count.", "quote": "agar koee green kaindal yahaan par troo de opan ko tach kar rahee hai to us kaindal ko ham kanseedar naheen karenge", "t": "00:03:29"},
+        {"kind": "filter", "label": "No doji", "tag": "E", "text": "A doji candle does not count as the signal candle.", "quote": "yah dojee kaindal hai to isase bhee kanseedar naheen karenge", "t": "00:05:35"},
+        {"kind": "entry", "label": "Short entry", "tag": "E", "text": "Price below the line: a proper green candle forms and the entry is below its low; the stop is the swing high.", "quote": "yah ek propar green kalar kaindal hai. isake lo ke neeche hamaaree entree hogee. sving haaee par ham esael rakhenge.", "t": "00:12:31"},
+        {"kind": "entry", "label": "Long entry", "tag": "E", "text": "Price above the line: a red candle forms and the entry is above its high; the stop is the swing low.", "quote": "15 minat kee red kalar kaindal banee. isake haaee par entree hogee aur sving lo par esael rakhenge.", "t": "00:13:12"},
+        {"kind": "setup", "label": "Retest again", "tag": "I", "text": "If after the signal candle the market comes back to touch the True Day Open before entry, wait for a new candle of the same colour.", "quote": "lekin is kaindal ke banane ke baad maarket ne vaapas troo de opan ko tach kiyaa", "t": "00:06:17"},
+        {"kind": "target", "label": "Nearest swing", "tag": "E", "text": "Target the nearest swing low (short) with a minimum of 2.5R; stop at the swing high.", "quote": "sving haaee par esael rakho aur niyarest sving los ko taaraget rakho. minimam 2.5 aaraaar.", "t": "00:24:28"},
+        {"kind": "management", "label": "Trail to cost", "tag": "E", "text": "After 1:1.5 or 1:2 the stop can be moved to cost for bigger targets.", "quote": "1:1.5 yaa 1:2 ke baad aap apanaa esael kost par trel kar sakate ho", "t": "00:13:12"},
+        {"kind": "filter", "label": "Big candle day", "tag": "E", "text": "If the 3:30 candle is very big, skip the day or trade half quantity.", "quote": "hamaaree 3:30 kee kaindal itanee baree hai to ham is din treding avoid kar sakate hain yaa haaph kvaantitee se tred karenge", "t": "00:09:44"}
+      ],
+      "gaps": ["how far the signal candle must be from the True Day Open is not defined beyond 'not touching it'", "which swing is the stop swing (nearest swing high before the entry?) is not defined", "the nearest swing target and the 2.5R minimum can disagree: no rule for which wins", "what makes a 3:30 candle 'very big'", "break-even or trailing is optional with no default", "the 3:30 AM IST candle is the Saxo-chart day open; the desk's gold feed must supply a matching day open", "whether a signal candle stays valid for the whole day or only until the next touch of the line"],
+      "similar_existing": [],
+      "similar_note": "no close existing book; related only by being a day-open reference level"
+    }
+  ]
+}

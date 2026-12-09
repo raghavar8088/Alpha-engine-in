@@ -1,0 +1,16 @@
+intraday  1 gold 15 minute trading strategy entry stop loss target: 40 results, 8 new
+intraday  2 XAUUSD H1 strategy rules backtest: 40 results, 22 new
+intraday  3 gold 30 minute chart strategy: 40 results, 13 new
+intraday  4 XAUUSD London session strategy 15 minute: 40 results, 9 new
+intraday  5 gold New York session strategy 15 minute: 40 results, 11 new
+intraday  6 XAUUSD 15m EMA crossover strategy: 40 results, 15 new
+intraday  7 gold 1 hour RSI strategy rules: 40 results, 17 new
+intraday  8 XAUUSD 15 minute breakout strategy: 40 results, 11 new
+intraday  9 gold 1 hour supply and demand strategy: 40 results, 21 new
+intraday 10 XAUUSD 15 minute order block strategy: 40 results, 19 new
+intraday 11 gold MACD strategy 1 hour: 40 results, 19 new
+intraday 12 XAUUSD bollinger bands strategy 1 hour: 40 results, 14 new
+intraday 13 gold day trading strategy that works 15m: 40 results, 8 new
+intraday 14 XAUUSD H1 H4 day trading strategy entry 1 hour: 40 results, 19 new
+intraday 15 gold intraday trading strategy 1 hour hindi: 40 results, 17 new
+intraday: 600 results, 180 distinct new videos from 142 channels

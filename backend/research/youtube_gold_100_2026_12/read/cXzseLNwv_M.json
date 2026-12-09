@@ -1,0 +1,41 @@
+{
+  "video": "cXzseLNwv_M", "channel": "KOJO FOREX", "title": "TRENDLINE BREAKOUT STRATEGY THAT WILL CHANGE YOUR LIFE", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (generic forex/index video, found for gold). Entry is a 'strong bearish closure' at a steep trend line with no measure of strong; the stop is only 'just right above the range' and the target is offered as 'any of' several support points with no default; the video itself says to take quick gains.",
+  "gave": "A steep unhealthy-trend trend-line breaker: draw the trend line from the trend's start through a second wick tip, wait for price to trade along it, sell the sharp bearish candle that breaks it (mirror for buys)",
+  "strategies": [
+    {
+      "name": "Steep trend-line breaker (timeframe not stated): sharp candle closes through a steep two-point trend line, stop above the range, target a support point",
+      "category": "price_action",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Trend line", "settings": "from the inception of the trend through the wick tip of a second point"}],
+      "summary": "In a steep, narrow ('unhealthy') uptrend a trend line is drawn from the start of the trend to a second wick tip. The trader waits for price to trade close to that line and then sells the sharp bearish candle that closes through it. The mirror is described for a steep downtrend.",
+      "long_entry": "not stated (only the short is shown; he says all of them play out equally)",
+      "short_entry": "After a steep unhealthy uptrend has traded close to its trend line, a sharp bearish candle breaks and closes below the line; sell.",
+      "confirmation": "Example also had a resistance and a Fibonacci 78.6 retracement tap at the same place (extra confluence, not a rule).",
+      "stop": "Just above the range (the swing high of the move); no distance given.",
+      "target": "Any of the previous support points, the first or one further down; no default given.",
+      "rr": "not stated (a risk to reward tool is placed, no value)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Only steep, narrow, unhealthy trends; a healthy spaced-out trend is traded from the third touch instead.",
+      "avoid": "Does not trade the third touch of a steep trend line because the reward to risk is about 1:1 or worse.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Says the setup is about 99.9 percent accurate and backtested for several years (claim only).",
+      "rules": [
+        {"kind": "setup", "label": "Trend line", "tag": "E", "text": "The line goes from the start of the trend to a second point, and the second point is the tip of a wick.", "quote": "so our point in the market here now is the tip of the wick", "t": "00:06:32"},
+        {"kind": "filter", "label": "Steep trend", "tag": "E", "text": "Only a very steep trend counts, which he calls unhealthy.", "quote": "when the market is actually moving a very steep trend we call it an unhealthy trend", "t": "00:10:46"},
+        {"kind": "setup", "label": "Near line", "tag": "E", "text": "Wait until price trades close to the steep trend line before anything else.", "quote": "you want to really wait for the market to trade close to that steep trend line", "t": "00:12:07"},
+        {"kind": "entry", "label": "Break candle", "tag": "E", "text": "Sell once a strong bearish candle closes through the line.", "quote": "once we have a strong bearish closure then we can shut this market perhaps all the way down to prepare these regions", "t": "00:15:38"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop loss just above the range.", "quote": "putting your stop loss just right above the range beautifully like that", "t": "00:16:19"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Take profit at one of the earlier support points.", "quote": "your take profit could be any of those you know points of release resistance it could be the first standing point here", "t": "00:13:34"}
+      ],
+      "gaps": ["Timeframe is never stated", "How steep is steep (angle or bars) is not defined", "How close price must trade to the line is not defined", "What counts as a strong bearish closure (body size) is not defined", "Stop distance above the range is not given", "Which support point is the target is not decided", "The long side is only said to be the same", "Which candle is the inception of the trend is judged by eye"],
+      "similar_existing": ["TNK-01"], "similar_note": "TNK-01 trades a 4-hour close through a trend line of swing highs with a trailing exit; this one is a steep-trend reversal break with a support target, and is far less defined."
+    }
+  ]
+}

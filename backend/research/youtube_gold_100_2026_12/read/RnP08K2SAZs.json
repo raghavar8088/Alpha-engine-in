@@ -1,0 +1,42 @@
+{
+  "video": "RnP08K2SAZs", "channel": "Pro Trading School", "title": "My Best Liquidity Sweep Trading Strategy (Full Guide)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (15 min). Generic method (any market, any timeframe, a 15-minute example) found for gold. Entry (candle that closes back inside a fresh supply / demand zone after a sweep), stop (above the sweep high) and target (next opposite zone, minimum 3:1) are spoken, but zone quality is judged by eye (large bold candles, break of significant levels) and the target is a hand-picked zone.",
+  "gave": "Supply / demand zone liquidity sweep: fresh zone from a strong structure-breaking move, a sweep that closes back inside it, entry at that candle, stop beyond the sweep, target the next opposite zone with at least 3:1",
+  "strategies": [
+    {
+      "name": "Fresh supply (demand) zone sweep: a candle that pokes beyond the zone and closes back inside, entry there, stop beyond the sweep, target the next opposite zone, minimum 3:1 (15-minute with the 1-hour as higher timeframe)",
+      "category": "smc",
+      "timeframes": ["15m", "1h"],
+      "indicators": [],
+      "summary": "A zone that launched a large, structure-breaking move and has never been retested is marked. When price returns, breaks briefly through the zone and closes back inside it, the trade is placed at that candle with the stop beyond the sweep, aiming at the next opposite zone.",
+      "long_entry": "Mirror in a fresh demand zone: a dip below the zone that closes back inside it.",
+      "short_entry": "In a fresh supply zone, price breaks above the zone and closes back inside; sell at the candle that closed back inside.",
+      "confirmation": "Higher timeframe (1 hour for a 15-minute trade) must agree.",
+      "stop": "Just above the high of the liquidity sweep (below the low for longs).",
+      "target": "The next opposite demand (supply) zone, at least 3:1.",
+      "rr": "Minimum 3:1; the example showed 4:1.", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "Zones from large same-direction candles that break previous highs or lows.",
+      "avoid": "Zones that have been tested before.", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "Only zones that give at least 3 to 1.",
+      "claims": "None with numbers.",
+      "rules": [
+        {"kind": "setup", "label": "Candle size", "tag": "E", "text": "The zone must come from large bold candles moving the same way.", "quote": "large bold candles all moving in the same direction these are the footprints of big institutions", "t": "00:07:21"},
+        {"kind": "filter", "label": "Fresh zone", "tag": "E", "text": "Use only zones never tested before.", "quote": "Golden Rule stick to zones that have never been tested before the first test of a zone is where the magic happens", "t": "00:08:08"},
+        {"kind": "filter", "label": "Minimum RR", "tag": "E", "text": "Only trade zones that offer at least 3 to 1.", "quote": "only trade zones that give you at least a 3 to1 risk to reward ratio", "t": "00:08:08"},
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Price briefly breaks beyond the zone and closes back inside it.", "quote": "it briefly breaks above the Zone before closing back inside the Zone this is what we call the liquidity sweep", "t": "00:11:41"},
+        {"kind": "timeframe", "label": "HTF", "tag": "E", "text": "For a 5 or 15-minute trade the higher timeframe is the hourly chart.", "quote": "if you're trading the 5 minute or 15minute chart your higher time frame is the hourly chart", "t": "00:09:33"},
+        {"kind": "entry", "label": "Entry", "tag": "E", "text": "Enter at the candle that closed back inside the zone after the sweep.", "quote": "place your sell order at the candle that closed back inside the supply Zone after the liquidity sweep", "t": "00:13:08"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop just above the high of the liquidity sweep.", "quote": "your stop loss just above the high of the liquidity sweep this protects you from any unexpected moves", "t": "00:13:49"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target the next demand zone with at least 3:1.", "quote": "Target the next demand Zone on the 15-minute chart this is the most logical level where price is likely to bounce", "t": "00:13:49"}
+      ],
+      "gaps": [
+        "Large bold candles, significant level break and the zone's edges are judged by eye.",
+        "Whether the entry is the close of the sweep candle or a limit at its level is not defined.",
+        "Which higher-timeframe condition counts as aligned is not defined.",
+        "The next opposite zone is hand-picked; the 3:1 check can reject the trade.",
+        "No session, no break-even, no trade limit."
+      ],
+      "similar_existing": ["SB-06", "BB-17"], "similar_note": "Sweep of a level that closes back inside (SB-06); differs by the fresh supply / demand zone and the next-zone, 3:1 target."
+    }
+  ]
+}

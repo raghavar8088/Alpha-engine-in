@@ -1,0 +1,102 @@
+{
+ "video": "Xu8d1K9SMsA",
+ "channel": "Trade Prime",
+ "title": "Fibonacci Trading Course: 3 Advanced Stategies Revealed",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Read in full. Golden-zone (50-61.8) pullback on 4 hours with a swap zone, EMA 50 or anchored VWAP confluence and an engulfing-bar trigger, but the video never states a stop or a target (it says tighter stops and larger targets only in general).",
+ "gave": "Fibonacci 50-61.8 pullback after an impulsive move (fractal-to-fractal swing) with a swap-zone, EMA 50 or anchored VWAP confluence and an engulfing trigger on 4 hours; no stop and no target",
+ "strategies": [
+  {
+   "name": "4-hour Fibonacci golden zone with swap zone / EMA 50 / anchored VWAP confluence and an engulfing bar",
+   "category": "intraday",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "50 and 61.8 golden zone"
+    },
+    {
+     "name": "Fractals",
+     "settings": "5 period"
+    },
+    {
+     "name": "EMA",
+     "settings": "50"
+    }
+   ],
+   "summary": "After an impulsive move, draw the Fibonacci from the fractal at its start to the fractal at its end and enter near the 50-61.8 zone when it coincides with a flipped level, the EMA 50 or an anchored VWAP and an engulfing bar prints.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "E",
+     "text": "Only the pullbacks to the 50-61.8 golden zone are traded.",
+     "quote": "at trade Prime we only trade the pullbacks to these golden zones",
+     "t": "00:04:24"
+    },
+    {
+     "kind": "setup",
+     "label": "Swing",
+     "tag": "E",
+     "text": "Draw from the start fractal to the end fractal of the impulsive move.",
+     "quote": "the move starts from this down fractal and ends up at this up fractal so we draw the Fibonacci retracement from the start to the end",
+     "t": "00:07:20"
+    },
+    {
+     "kind": "timeframe",
+     "label": "4h",
+     "tag": "E",
+     "text": "Trade on the 4-hour chart.",
+     "quote": "we at trade Prime use the four hour time",
+     "t": "00:08:06"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA",
+     "tag": "E",
+     "text": "One variant uses the 50-period EMA coinciding with the zone.",
+     "quote": "for this strategy we will use the 50 period exponential moving average",
+     "t": "00:11:40"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger",
+     "tag": "E",
+     "text": "Enter on an engulfing bar near the zone.",
+     "quote": "when the price reaches near the golden Zone it creates this bullish engulfing candle",
+     "t": "00:17:19"
+    }
+   ],
+   "gaps": [
+    "Stop never stated",
+    "Target never stated",
+    "How near the zone is near",
+    "Three confluence variants with no default",
+    "Anchored VWAP start rule is the impulse start only"
+   ],
+   "similar_existing": [
+    "TF-01"
+   ],
+   "similar_note": "same Fibonacci confluence idea, different engulfing trigger"
+  }
+ ]
+}

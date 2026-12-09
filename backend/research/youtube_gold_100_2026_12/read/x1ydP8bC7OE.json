@@ -1,0 +1,126 @@
+{
+ "video": "x1ydP8bC7OE",
+ "channel": "Omar Agag",
+ "title": "The 4H Pattern NOBODY Talks About (4H, 15M Strategy)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (limit at 50% of the signal candle range on the next 4H open), stop (just beyond the 75% level) and a fixed 2:1 target are all spoken for the engulfing-bar play, with a pin-bar variant. Read the whole transcript; the 15-minute refinement is promised in a later video.",
+ "gave": "A 4-hour engulfing-bar anticipation: after a sweep-and-close engulfing candle, buy a limit at the 50% of its range on the next 4H candle with a stop beyond 75% and a 2:1 target.",
+ "strategies": [
+  {
+   "name": "4H engulfing bar play: limit at 50% of the signal candle on the next 4H open, stop beyond 75%, fixed 2:1",
+   "category": "smc",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "levels 0.25, 0.5, 0.75 and 1 drawn over the signal candle range"
+    }
+   ],
+   "summary": "On the 4-hour chart a bullish engulfing bar sweeps the prior bar low and closes above the prior bar open. The speaker then draws a Fibonacci over that candle and, when the next 4H candle opens and dips toward the 25-50% area, buys at about the 50% with the stop just beyond the 75% and a fixed 2:1 target. Bearish is the mirror. A pin bar (sweep, close back inside the prior range, plus an opposing fair value gap) is traded the same way.",
+   "long_entry": "After a bullish engulfing bar, limit buy near 50% of that candle range once the next 4H candle opens and dips toward 25-50%.",
+   "short_entry": "After a bearish engulfing bar, limit sell near 50% of the range as the next 4H candle pushes above its open.",
+   "confirmation": "not stated",
+   "stop": "Just beyond the 75% level / the signal candle extreme, plus a few points",
+   "target": "Fixed 2:1",
+   "rr": "2:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "4H candles opening 6:00, 10:00, 14:00 (futures time)",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "80%+ / 88% win rate claimed",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Bull engulf",
+     "tag": "E",
+     "text": "Bullish engulfing: the 4H bar sweeps the previous bar's low and closes above the previous bar's open (it need not close above the high).",
+     "quote": "A bullish engulfing is going to be when price sweeps the prior bar's low, and we close above the prior bar's opening price.",
+     "t": "00:03:37"
+    },
+    {
+     "kind": "setup",
+     "label": "Bear engulf",
+     "tag": "E",
+     "text": "Bearish engulfing is the reverse: sweep the prior bar high, close below the prior bar open.",
+     "quote": "We have the price that sweeps the prior bar high, and then we close below the prior bar's opening price.",
+     "t": "00:03:37"
+    },
+    {
+     "kind": "timeframe",
+     "label": "4H",
+     "tag": "E",
+     "text": "The method is run on the 4-hour candles.",
+     "quote": "for the sake of this video, we're going to focus on the 4-hour time frame as we talked about in the beginning",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "session",
+     "label": "Open times",
+     "tag": "E",
+     "text": "Futures 4H candles open at 6:00, 10:00 and 14:00 (FX one hour earlier); these are the three windows to trade.",
+     "quote": "we're going to have a 6:00 a.m. 4-hour candle, we're going to have a 10:00 a.m. 4-hour candle, and this we're going to have a 2:00 p.m. 4-hour bar",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "setup",
+     "label": "Fib range",
+     "tag": "E",
+     "text": "Draw a Fibonacci over the signal candle range with 25%, 50% and 75% levels.",
+     "quote": "we're going to essentially draw out the candle's range where we have 25%, 50%, and 75% of this overall range",
+     "t": "00:06:26"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry 50%",
+     "tag": "E",
+     "text": "On the next 4H candle's open, enter on a limit near the 50% level of the signal candle range (between 25% and 50% also allowed).",
+     "quote": "the entry the best entry's going to be around the 50%",
+     "t": "00:10:41"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop 75%",
+     "tag": "E",
+     "text": "Stop just beyond the 75% level, i.e. below the signal candle low for a buy.",
+     "quote": "your stop loss will have to go below this candle bar's low or below the 75% by a few points",
+     "t": "00:13:31"
+    },
+    {
+     "kind": "target",
+     "label": "2:1",
+     "tag": "E",
+     "text": "Fixed 2:1 reward to risk.",
+     "quote": "And then we're going to go for a fixed 2:1 risk to reward.",
+     "t": "00:10:41"
+    },
+    {
+     "kind": "filter",
+     "label": "Pin bar FVG",
+     "tag": "E",
+     "text": "Pin-bar variant needs an opposing fair value gap in the trade direction.",
+     "quote": "we're going to have to have an opposing fair value gap to the upside",
+     "t": "00:04:21"
+    }
+   ],
+   "gaps": [
+    "Fib direction (which end is 0) is shown only on the chart; inferred 75% is near the far end of the candle",
+    "The 'few points' stop buffer is not given",
+    "Whether a trade is skipped if the 50% is never reached on the next candle, and when to cancel the limit, is not stated",
+    "How the bias for the next candle is chosen when both engulfing types are absent, and how many windows per day are traded, is not stated",
+    "Pin-bar target is the fair value gap or optionally 2:1; the default is not firm",
+    "15-minute refinement is deferred to another video",
+    "Fib levels are shown as 0.5, 0.25, 0.75 and the one"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match on the list."
+  }
+ ]
+}

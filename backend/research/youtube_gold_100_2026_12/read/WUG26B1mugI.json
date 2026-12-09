@@ -1,0 +1,124 @@
+{
+ "video": "WUG26B1mugI",
+ "channel": "AFTechTrades",
+ "title": "90% Win-Rate Supertrend Setup | Best Scalping Strategy 2025",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Three alternative confirmations (EMA 50/200 cross, MACD cross, RSI 50 cross) are offered with Supertrend (10,2) and none is made the default; only the MACD version has a stop (recent high/swing) and an exit (opposite crossover). Read in full.",
+ "gave": "Supertrend (10,2) scalp filter combined with an EMA 50/200 cross, MACD cross or RSI 50 cross; MACD version has swing stop and opposite-cross exit",
+ "strategies": [
+  {
+   "long_entry": "MACD crosses (bullish) while Supertrend is green; enter after the candle closes",
+   "short_entry": "MACD crosses (bearish) while Supertrend is red; enter after the candle closes",
+   "confirmation": "not stated",
+   "stop": "above the most recent high for shorts; below the most recent swing for longs",
+   "target": "exit at the opposite MACD crossover",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "never risk more than 1 to 2% per trade",
+   "claims": "title claims 90% win rate",
+   "name": "1m/5m Supertrend (10,2) colour + MACD cross, swing stop, exit on opposite MACD cross",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Supertrend",
+     "settings": "ATR 10, factor 2"
+    },
+    {
+     "name": "MACD",
+     "settings": "default not stated"
+    }
+   ],
+   "summary": "Take MACD crosses only when the Supertrend colour agrees; enter after the cross candle closes, stop beyond the recent swing, exit when MACD crosses the other way.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "ST settings",
+     "tag": "E",
+     "text": "Supertrend ATR length 10, factor 2 for 1m/5m scalping",
+     "quote": "your ATR which is already 10. You leave it at 10. And your multiplier which is this factor you leave it at two.",
+     "t": "00:01:39"
+    },
+    {
+     "kind": "filter",
+     "label": "ST colour",
+     "tag": "E",
+     "text": "Long only when Supertrend is green (short when red)",
+     "quote": "you can't enter a long position because you need to wait for your SP trend to be green, which you can see here",
+     "t": "00:12:19"
+    },
+    {
+     "kind": "entry",
+     "label": "MACD cross",
+     "tag": "E",
+     "text": "Short on a MACD cross in the sell direction; long on the opposite cross",
+     "quote": "If you if it in the crossover happens above then you start looking for a a sell position.",
+     "t": "00:10:55"
+    },
+    {
+     "kind": "entry",
+     "label": "Candle close",
+     "tag": "E",
+     "text": "Enter after the candle following the cross closes",
+     "quote": "Wait for a candlestick to close for us which happens around this zone right.",
+     "t": "00:11:37"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short stop above the most recent high",
+     "quote": "Your stop loss should be above the recent high the most recent high.",
+     "t": "00:11:37"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Long stop below the recent swing",
+     "quote": "and your stop loss would be in the most recent swing",
+     "t": "00:12:19"
+    },
+    {
+     "kind": "exit",
+     "label": "Opposite cross",
+     "tag": "E",
+     "text": "Exit when the opposite MACD crossover appears",
+     "quote": "Your exit point will be immedately you start seeing sign of another crossover",
+     "t": "00:11:37"
+    },
+    {
+     "kind": "risk",
+     "label": "Risk",
+     "tag": "E",
+     "text": "Risk 1-2% per trade at most",
+     "quote": "Never risk more than 1 to 2% per trade and always follow your rules.",
+     "t": "00:18:48"
+    }
+   ],
+   "gaps": [
+    "MACD settings not stated",
+    "which MACD cross direction is long vs short is garbled in the captions (lines 'cross below the line' = buy)",
+    "'recent swing' lookback not defined",
+    "EMA 50/200 and RSI 50 versions have no stop or exit stated",
+    "no default among the three confirmations",
+    "session and position size not stated"
+   ],
+   "similar_existing": [
+    "DT-02"
+   ],
+   "similar_note": "MACD plus a trend filter with a swing stop; here the filter is Supertrend and the exit is the opposite cross"
+  }
+ ]
+}

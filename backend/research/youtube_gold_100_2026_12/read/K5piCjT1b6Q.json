@@ -1,0 +1,124 @@
+{
+ "channel": "Andre Rizky Investasi",
+ "title": "SECRET XAUUSD (GOLD) TRADING STRATEGY ON THE 15-MINUTE TIMEFRAME",
+ "language": "id",
+ "verdict": "ambiguous",
+ "why": "Read in full (18 min, Indonesian, Latin letters). Teaches H1 view, critical support/trend-line, M30 rejection, M15 entry with a 30 pip max stop (50+ for gold) and TP at 1.5x and 2x the stop, but 'valid reject' and the critical area are judgements never defined and the stop size is two alternatives.",
+ "gave": "a top-down H1 / M30 / M15 gold scalp: buy a rejection at a marked support or trend line, stop 30-50 pips, TP1 1.5x and TP2 2x the stop",
+ "strategies": [
+  {
+   "long_entry": "Buy when price touches the marked critical support/demand and gives a valid rejection candle on M30.",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "fixed pips beyond the entry just under the support: 30 pip example, above 50 pips for gold ('di atas 50 pip itu aman')",
+   "target": "TP1 = 1.5 x stop, TP2 = 2 x stop",
+   "rr": "1:1.5 and 1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "H1 support/trend-line, M30 rejection, M15 entry: stop 30-50 pips, TP1 1.5x, TP2 2x",
+   "category": "price_action",
+   "timeframes": [
+    "1h",
+    "30m",
+    "15m"
+   ],
+   "indicators": [],
+   "summary": "Mark the H1 trend and the critical support/trend line, wait on M30 for a valid rejection there, enter on M15 with the stop first sized at a fixed pip maximum. TP1 is 1.5 times the stop and TP2 twice the stop.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "H1 view",
+     "tag": "E",
+     "text": "First decide the H1 view: up, down or flat.",
+     "quote": "Pertanyaan pertama yaitu view-nya apa? Apakah dia naik, apakah dia turun atau dia tetap?",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "setup",
+     "label": "Mark H1",
+     "tag": "E",
+     "text": "Mark support, waves and trend lines on H1.",
+     "quote": "Jadi, ditandain di H1",
+     "t": "00:07:01"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Entry area",
+     "tag": "E",
+     "text": "Enter near the marked trend line with a small loss and larger target.",
+     "quote": "kita entry di dekat trendline. Loss kecil, target profit bisa lebih",
+     "t": "00:07:01"
+    },
+    {
+     "kind": "entry",
+     "label": "M30 reject",
+     "tag": "E",
+     "text": "Wait on M30 for rejection or break at the line.",
+     "quote": "Nah, di M30 kita akan nyari info, apakah ditembus atau di-reject.",
+     "t": "00:11:59"
+    },
+    {
+     "kind": "entry",
+     "label": "Valid reject",
+     "tag": "E",
+     "text": "Enter when the market gives a valid rejection.",
+     "quote": "Jadi, gimana entry-nya? Yaitu saat market itu valid reject.",
+     "t": "00:10:34"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop first",
+     "tag": "E",
+     "text": "Decide the maximum stop in pips first.",
+     "quote": "Kalian harus tahu dulu max SL kalian berapa",
+     "t": "00:09:04"
+    },
+    {
+     "kind": "target",
+     "label": "TP1",
+     "tag": "E",
+     "text": "TP1 is 1.5 times the stop.",
+     "quote": "Nah, untuk TP pertama itu kalian tinggal kalikan satu setengahnya aja.",
+     "t": "00:09:49"
+    },
+    {
+     "kind": "target",
+     "label": "TP2",
+     "tag": "E",
+     "text": "TP2 is twice the stop.",
+     "quote": "Untuk TP kedua, kalian cukup kalikan dua.",
+     "t": "00:09:49"
+    },
+    {
+     "kind": "stop",
+     "label": "Gold stop",
+     "tag": "E",
+     "text": "For gold the stop should be above 50 pips.",
+     "quote": "Either di area-area harusnya di atas 50 pip itu aman",
+     "t": "00:10:34"
+    }
+   ],
+   "gaps": [
+    "'valid reject' candle never defined",
+    "how the critical support / trend line is picked is judgement",
+    "stop is 30 pips in the example and above 50 for gold, no single default",
+    "what happens after TP1 (partial size, stop move) not stated",
+    "M15 role beyond sizing SL/TP not defined",
+    "no session or news filter"
+   ],
+   "similar_existing": [
+    "TS-04"
+   ],
+   "similar_note": "loosely like support-zone rejection books; none uses the pip-sized stop with 1.5x / 2x targets"
+  }
+ ],
+ "video": "K5piCjT1b6Q"
+}

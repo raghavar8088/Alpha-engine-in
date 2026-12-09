@@ -1,0 +1,100 @@
+{
+ "video": "aHeWIR8kM9o",
+ "channel": "LogicaTrading EN",
+ "title": "RSI Divergence Trading Strategy: Backtesting, Win Rate & XAU/USD",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Trade RSI divergence signals with the EMA 200 side on 15m-1h with a 1:2 target, but the stop location is never stated and the divergence comes from a TradingView indicator option with no pivot settings. Read in full.",
+ "gave": "RSI divergence in the direction of the EMA 200 side, 15m or higher, take profit at twice the stop",
+ "strategies": [
+  {
+   "long_entry": "bullish divergence while price is above the EMA 200",
+   "short_entry": "bearish divergence while price is below the EMA 200",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "twice the stop",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "70% / 68% win rate, 31 trades, +37% on a $1,000 account",
+   "name": "RSI divergence with the EMA 200 side (15m-1h), 1:2",
+   "category": "intraday",
+   "timeframes": [
+    "15m",
+    "30m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "RSI",
+     "settings": "TradingView built-in with Calculate Divergence on; length not stated"
+    },
+    {
+     "name": "EMA",
+     "settings": "200"
+    }
+   ],
+   "summary": "Take bullish RSI divergence only above the EMA 200 and bearish divergence only below it, entering as the divergence signal appears, with take profit at twice the stop.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "EMA 200 side",
+     "tag": "E",
+     "text": "Only trade divergence in the direction of the EMA 200 side",
+     "quote": "So, the EMA will help me determine the trend, and thus I will enter trades with the trend.",
+     "t": "00:02:53"
+    },
+    {
+     "kind": "entry",
+     "label": "Bearish",
+     "tag": "E",
+     "text": "Short on bearish RSI divergence below the EMA 200",
+     "quote": "As soon as the RSI divergence appears like this, I take my trade.",
+     "t": "00:02:53"
+    },
+    {
+     "kind": "entry",
+     "label": "Bullish",
+     "tag": "E",
+     "text": "Long on bullish divergence above the EMA 200",
+     "quote": "I just need to look for divergence in the market when it is above the EMA line.",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Take profit at twice the stop",
+     "quote": "my take profit will be twice my stop loss",
+     "t": "00:02:53"
+    },
+    {
+     "kind": "timeframe",
+     "label": "TF",
+     "tag": "E",
+     "text": "15-minute or higher",
+     "quote": "if you want to take a little risk, you should go down to a 15-minute time frame, no less.",
+     "t": "00:04:21"
+    }
+   ],
+   "gaps": [
+    "stop location not stated",
+    "RSI length and divergence pivot settings not stated",
+    "entry on the signal bar or next bar not stated",
+    "divergence 'errors' filter promised but not defined",
+    "session not stated"
+   ],
+   "similar_existing": [
+    "DT-03"
+   ],
+   "similar_note": "differs: divergence trigger and EMA 200 side"
+  }
+ ]
+}

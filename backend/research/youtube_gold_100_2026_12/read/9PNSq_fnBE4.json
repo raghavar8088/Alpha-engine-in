@@ -1,0 +1,109 @@
+{
+  "video": "9PNSq_fnBE4",
+  "channel": "PipsVision",
+  "title": "Parabolic SAR + CCI Scalping Strategy | 1-Minute Forex Scalping (EUR/USD, GBP/USD)",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. Generic forex scalp (EUR/USD, AUD/USD, GBP/USD) found for gold; entry (SAR vs EMA plus CCI 45 beyond +/-100) and stop (at the EMA) are given, but no target is stated for gold (only pair-specific pip targets) and the SAR-above-EMA wording for a buy is odd.",
+  "gave": "A 1-minute EMA 50 + CCI 45 + Parabolic SAR impulse scalp with stop at the EMA and fixed pip targets for forex pairs.",
+  "strategies": [
+    {
+      "long_entry": "SAR dots above the EMA line and CCI above +100.",
+      "short_entry": "SAR dots below the EMA line and CCI below -100.",
+      "confirmation": "not stated",
+      "stop": "At the EMA level.",
+      "target": "EUR/USD 7-12 pips (aim 10), AUD/USD 5-8, GBP/USD 7-15; nothing for gold.",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "London and New York",
+      "market_conditions": "not stated",
+      "avoid": "Flat choppy markets; skip if the distance to the EMA is much bigger than the target.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "1 or 2% per trade.",
+      "claims": "not stated",
+      "name": "1m EMA 50 + CCI 45 + Parabolic SAR impulse scalp, stop at the EMA, fixed pip target (forex pairs only)",
+      "category": "scalping",
+      "timeframes": [
+        "1m",
+        "5m"
+      ],
+      "indicators": [
+        {
+          "name": "EMA",
+          "settings": "50 on 1m, 21 on 5m"
+        },
+        {
+          "name": "CCI",
+          "settings": "45"
+        },
+        {
+          "name": "Parabolic SAR",
+          "settings": "step 0.02, max 0.2"
+        }
+      ],
+      "summary": "Buy when the SAR dots are above the EMA line and CCI is above +100; sell when the SAR dots are below the EMA line and CCI is below -100. Stop at the EMA and a small quick target.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "EMA",
+          "tag": "E",
+          "text": "EMA 50 on the 1-minute chart (21 on the 5-minute).",
+          "quote": "Add a 50-period EMA on the 1-minute chart",
+          "t": "00:00:02"
+        },
+        {
+          "kind": "setup",
+          "label": "CCI SAR",
+          "tag": "E",
+          "text": "CCI period 45 and Parabolic SAR with step 0.02 and maximum 0.2.",
+          "quote": "Index with a period of 45. Finally, add the parabolic SAR with its standard settings, step 0.02 and maximum 0.2.",
+          "t": "00:00:43"
+        },
+        {
+          "kind": "entry",
+          "label": "Buy",
+          "tag": "E",
+          "text": "Buy when the SAR dots are above the EMA line and CCI is above +100.",
+          "quote": "For a buy, the parabolic SAR dots must be above the EMA line and the",
+          "t": "00:00:43"
+        },
+        {
+          "kind": "entry",
+          "label": "Sell",
+          "tag": "E",
+          "text": "Sell when the SAR dots are below the EMA line and CCI below -100.",
+          "quote": "For a sell, the SAR dots must be below the EMA line and the CCI must be below -100.",
+          "t": "00:00:43"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "E",
+          "text": "Stop loss at the EMA level.",
+          "quote": "The stop loss goes at the EMA level and for EUR/USD,",
+          "t": "00:01:26"
+        },
+        {
+          "kind": "target",
+          "label": "Target",
+          "tag": "E",
+          "text": "Fixed pip target by pair (EUR/USD 7 to 12 pips).",
+          "quote": "Targets depend on the pair. For EUR/USD, aim for 7 to 12 pips.",
+          "t": "00:02:08"
+        }
+      ],
+      "gaps": [
+        "No target for gold",
+        "Buy needs SAR 'above' the EMA, which is unusual for a SAR dot (dots above price in a downtrend); the exact test is unclear",
+        "Whether the CCI condition is a cross or a level is not defined",
+        "Stop at the EMA can be far from entry; only 'skip if the EMA is much further than the target'",
+        "Session filter London/New York is stated, hours are not"
+      ],
+      "similar_existing": [],
+      "similar_note": "No SAR+CCI book on the list."
+    }
+  ]
+}

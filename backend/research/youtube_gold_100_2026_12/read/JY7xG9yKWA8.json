@@ -1,0 +1,109 @@
+{
+ "video": "JY7xG9yKWA8",
+ "channel": "RAJESH MATIA and Rajesh Matia – Trading Psychology Mentor",
+ "title": "15-Minute Candle Concept 🔥 Last 5-Minute Behaviour | Breakout & Breakdown Failure in Gold",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Read in full (8 min, Hindi romanised). The failure setup is described (the last 5-minute candle of a 15-minute candle, the next 5-minute candle breaks it, enter on the break of that candle back the other way with the stop at the candle and 1:3), but 'breaks' is not defined, and it must happen at a support/resistance line the trader marks by eye.",
+ "gave": "Last-5-minute candle breakout/breakdown failure at a marked support or resistance line: entry on the break of that candle's extreme, stop at the candle's other end, target 1:3",
+ "strategies": [
+  {
+   "long_entry": "breakdown failure: buy above the high of the red last-5-minute candle",
+   "short_entry": "breakout failure: sell below the low of the green last-5-minute candle",
+   "confirmation": "not stated",
+   "stop": "the other end of that same candle (high for the sell, low for the buy)",
+   "target": "1:3 (minimum 1:3)",
+   "rr": "1:3",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "only at support/resistance lines marked on a line chart, not at random points",
+   "avoid": "trading at random points away from the lines",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Breakout failure: a 15-minute candle's last 5-minute candle is followed by a breakout candle, sell below that green candle's low, stop at its high, 1:3 (mirror for breakdown failure)",
+   "category": "price_action",
+   "timeframes": [
+    "15m",
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "Look at the last 5-minute candle inside each 15-minute candle. If the very next 5-minute candle breaks out (or down) and price then comes back and breaks the extreme of that last 5-minute candle the other way, take that move with the stop at the candle and a 1:3 target; only near support/resistance lines.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Failure",
+     "tag": "E",
+     "text": "Breakdown failure: the next candle after the last 5-minute candle breaks down.",
+     "quote": "agar ye nekst kaindal hee brekadaaun aataa hai, to ham isako brekadaaun phelaar maanate hain",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Breakout",
+     "tag": "E",
+     "text": "For breakout failure the very next candle must be the breakout.",
+     "quote": "to agar ye brekaaaut phlor ham plaan karanaa hai to imeediet nekst kaindal hee brekaaaut aanaa chaahie",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Buy when price takes out the high of the red candle.",
+     "quote": "jab yahaan se praais jaaegaa, yah red kaindal kaa haaee kategaa, tab yahaan pe entree hogaa aur yahaan pe stop los hogaa",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "Sell below the low of the green candle.",
+     "quote": "tab ham ye green kaindal ke lo ke neeche entree karenge. ye haaee stop los lagaaenge aur ye praais neeche kee taraph jaataa hai",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "target",
+     "label": "1:3",
+     "tag": "E",
+     "text": "Target 1:3.",
+     "quote": "to yahaan se ham 1:3 taaraget plaan kar sakate hain",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "The stop is the candle itself.",
+     "quote": "stop los, risk, manee mainejament saaraa karanaa hai. stop los bhee kaindal kaa hee hai.",
+     "t": "00:07:08"
+    },
+    {
+     "kind": "filter",
+     "label": "At a line",
+     "tag": "E",
+     "text": "Trade only near a marked support/resistance line, not at random points.",
+     "quote": "to ye raindamalee har point men tred naheen karanaa hai laain ke paas hee karanaa hai aavar aavaralee kaindal men laain chaart karo",
+     "t": "00:07:08"
+    }
+   ],
+   "gaps": [
+    "'Break' of the next candle (wick or close) is not defined",
+    "Whether the entry order is a stop order or on a close is not clear from the captions",
+    "Which 5-minute candle in the 15 is 'last' for gold on a continuous chart (clock alignment assumed)",
+    "Support/resistance lines are marked by eye on a line chart",
+    "Stop buffer: he says a small buffer may be added, size not given",
+    "Session and trades per day not stated",
+    "The captions are garbled romanised Hindi; the exact meaning of the break step is uncertain"
+   ],
+   "similar_existing": [
+    "BG-08",
+    "TNU-02"
+   ],
+   "similar_note": "a candle-extreme rejection like BG-08 / TNU-02 but built on the last 5-minute candle of each 15-minute candle"
+  }
+ ]
+}

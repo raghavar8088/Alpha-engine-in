@@ -1,0 +1,10 @@
+{
+ "video": "zJf5B5haBjc",
+ "channel": "Trading with DaviddTech",
+ "title": "I Gave Claude AI Full Access to TradingView… The Scalping Strategy It Built Was Insane",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full. An AI-built Ethereum 30-minute strategy on closed-source Black Cat TradingView indicators (CCI Trader, God Hunter Scalping, CDJX) whose formulas are not given; no settings or exact stop/target given (ATR bands, optimised by the AI). Not gold.",
+ "gave": "Claude-built ETH 30-minute strategy from three closed indicators plus ADX and ATR bands; backtest claim of 4,242%",
+ "strategies": []
+}

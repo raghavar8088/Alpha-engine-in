@@ -1,0 +1,46 @@
+{
+  "video": "sXtmM_KQYiM", "channel": "RP Profits", "title": "The 'ONE CANDLE' Scalping Strategy That Made Me $182,271 in 3 months", "language": "en",
+  "verdict": "complete",
+  "why": "Generic futures method (not gold-specific): mark the 08:00-08:15 New York 15-minute candle, wait for a 1-minute break at or after 9:30, enter at the zone midpoint, stop about 5 points beyond, target 15 points. The stop is described two ways (5 points past the midpoint, or just beyond the zone/Asia low); noted in gaps.",
+  "gave": "an 8 AM New York 15-minute candle zone, 1-minute break after 9:30, limit at the midpoint, 5-point stop, 15-point target",
+  "strategies": [
+    {
+      "name": "8:00 AM New York 15-minute candle zone: 1-minute break after 9:30, entry at the midpoint, stop 5 points, target 15 points",
+      "category": "breakout",
+      "timeframes": ["15m", "1m"],
+      "indicators": [{"name": "Rectangle of the 08:00-08:15 ET candle with midline", "settings": "top wick to bottom wick"}],
+      "summary": "Mark the whole 8:00 to 8:15 a.m. Eastern 15-minute candle (wick to wick) with its midline. On the 1-minute chart wait for a break above or below the zone at about 9:30 or later, then enter at the midpoint with a stop just beyond and a 15-point target.",
+      "long_entry": "After a break above the zone (9:30 ET or later), buy at the midpoint of the zone.",
+      "short_entry": "After a break below the zone (9:30 ET or later), sell at the midpoint.",
+      "confirmation": "The break must happen at about 9:30 ET or after; earlier breaks lack volume.",
+      "stop": "About 5 points below the midpoint (long) or slightly above the top of the zone (short); in examples just beyond the zone/Asia low.",
+      "target": "About 15 points; a nearby all-time high can be the target instead.",
+      "rr": "about 1:3 to 1:4 as shown",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "less risk on news days",
+      "session": "Trade only 9:00-11:00 a.m. Eastern; breaks before 9:30 ignored.",
+      "market_conditions": "not stated",
+      "avoid": "News before 9:30 is ignored; do not trade the break before 9:30.",
+      "reentry": "not stated",
+      "max_trades": "one trade per day in the examples",
+      "risk_rules": "set stop and target before entering",
+      "claims": "over $182,000 in 3 months; $4,300-$6,000 per trade on a live futures account (claims)",
+      "rules": [
+        {"kind": "setup", "label": "8 AM zone", "tag": "E", "text": "Mark the whole 08:00-08:15 ET 15-minute candle from top wick to bottom wick, with its midline.", "quote": "we are going to mark out the entire candle from the top wick all the way down to the bottom wick", "t": "00:02:09"},
+        {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "Switch to the 1-minute chart and wait for a break above or below the zone.", "quote": "you're going to go to the 1 minute time frame and you're going to wait for a break above or below this zone", "t": "00:02:50"},
+        {"kind": "session", "label": "After 9:30", "tag": "E", "text": "The break must occur at about 9:30 ET or later.", "quote": "you want this break to happen at around 9:30 a.m. Eastern Standard Time or anytime after that", "t": "00:02:50"},
+        {"kind": "session", "label": "9 to 11", "tag": "E", "text": "Trade only between 9:00 and 11:00 a.m. Eastern.", "quote": "I only focus on trading between 9 and 11:00 a.m. Eastern Standard Time", "t": "00:01:24"},
+        {"kind": "entry", "label": "Midpoint entry", "tag": "E", "text": "After the break, enter at the midpoint of the zone, in the direction of the break.", "quote": "what I do is I place my entry at this midpoint", "t": "00:02:50"},
+        {"kind": "stop", "label": "5 points", "tag": "E", "text": "Stop about 5 points below the midpoint (long).", "quote": "I place my stop loss around five points below this midpoint", "t": "00:02:50"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "For a short the stop is slightly above the top of the zone.", "quote": "my stop loss is going to be slightly above the top of this zone", "t": "00:05:38"},
+        {"kind": "target", "label": "15 points", "tag": "E", "text": "Target about 15 points.", "quote": "And I like to target around 15 points", "t": "00:02:50"},
+        {"kind": "target", "label": "Nearby high", "tag": "E", "text": "If an all-time high is close, target it instead.", "quote": "we're just going to target this all-time high because price is likely to reverse when it hits this all-time high", "t": "00:08:35"},
+        {"kind": "filter", "label": "News", "tag": "E", "text": "Ignore everything before 9:30, avoid trading news; wait for 9:30.", "quote": "we just avoid that and we wait until 9:30, which is when the institutional money comes in", "t": "00:07:07"}
+      ],
+      "gaps": ["whether the entry is a limit order resting at the midpoint or a market order on touch is not stated precisely (limit shown)", "stop is given as 5 points below the midpoint and also as just beyond the zone/Asia low", "points scale on gold (futures points) not given; 15 points may not map to gold dollars", "what counts as a break (wick or candle close) is not stated", "what happens if the midpoint is never retested is not stated", "no max trades per day, time stop or end-of-window exit", "midline is called a reversal inflection point but no rule uses it beyond the entry"],
+      "similar_existing": ["JR-04", "JR-01"],
+      "similar_note": "same family as the Jesse Rogers 9:30 range books but the zone is the 08:00-08:15 ET candle and entry is the zone midpoint after a break"
+    }
+  ]
+}

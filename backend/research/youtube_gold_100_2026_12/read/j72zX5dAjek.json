@@ -1,0 +1,120 @@
+{
+ "video": "j72zX5dAjek",
+ "channel": "HIYU FX",
+ "title": "This XAUUSD Strategy Prints Trades (9 & 50 EMA)",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Entry is an engulfing candle closing back above 'the EMA' after a red candle closed below it, but the video never says which of the two EMAs; the stop candle is also loosely named and the short side is not shown. Stop and 1:2 target are spoken. Read all; Hindi romanised.",
+ "gave": "A 15-minute gold 9/50 EMA trend setup with an engulfing candle closing across the EMA, stop under the candle low and a 1:2 target.",
+ "strategies": [
+  {
+   "name": "Gold 15m 9/50 EMA trend, engulfing candle closing back above the EMA, stop under the candle low, 1:2",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "9 and 50"
+    }
+   ],
+   "summary": "Trend is read from the 9 and 50 EMA crossover and only trades in that direction are taken. A red candle closes below the EMA, then a green engulfing candle closes back above it; entry on that close, stop at the candle low, target twice the risk.",
+   "long_entry": "Green engulfing candle closes above EMA after red candle closed below it, in a bullish 9/50 trend",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Below candle low",
+   "target": "1:2",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "best strategy claim, no number",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "EMAs",
+     "tag": "E",
+     "text": "Plot EMA 9 and EMA 50 on the gold chart.",
+     "quote": "gold kaa chaart lagaanaa hai aur yahaan pe do eeemae set karane hain. eeemae 9 aur eeemae 50.",
+     "t": "00:00:03"
+    },
+    {
+     "kind": "timeframe",
+     "label": "15m",
+     "tag": "E",
+     "text": "15-minute chart.",
+     "quote": "donon eeemae lagaa dee hai. taaim phrem hamane 15 minat kaa rakhaa hai",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Trade only in the direction the 9/50 crossover shows.",
+     "quote": "agar apane ko ek bulish trend men 950 ke krosaovars mil rahe hain bulish vaale to ham bulish tred hee karenge",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "setup",
+     "label": "Red then green",
+     "tag": "E",
+     "text": "In a bullish trend a red candle comes first, then a green candle.",
+     "quote": "oph kors agar ham bulish tred pakar rahe hain aur trend bulish hai to yahaan par ek red kaindal pahale aanee chaahie aur phir usake baad ek green kaindal aanee chaahie",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Enter on the close of the green engulfing candle.",
+     "quote": "jaise hee aapako green kaindal kloj hote hue dikhatee hai end aapako samajh men aataa hai ki oke ye inalph ho chukaa hai",
+     "t": "00:04:15"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below that candle's low.",
+     "quote": "phir bhee agar stop los rakhanaa hai to is kaindal ke lo ke neeche rakhanaa hogaa",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "exit",
+     "label": "Touch exit",
+     "tag": "E",
+     "text": "Exit as soon as price touches the low.",
+     "quote": "isake lo pe tach hote hee aap egjit kar leejie",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Target twice the risk (19 points risk, 38 points target).",
+     "quote": "to mere ko 38 points kaa taaraget chaahie. sinpalee 1 2",
+     "t": "00:05:43"
+    }
+   ],
+   "gaps": [
+    "Which EMA the engulfing candle must close above is never said (9 or 50)",
+    "Which candle's low is the stop (red or engulfing) is not clear",
+    "Short mirror not demonstrated",
+    "Crossover timing and 'trend running' not defined (how long after the cross)",
+    "Candle engulfing is body-based by his explanation",
+    "Session not stated",
+    "Wick-based stop buffer not given"
+   ],
+   "similar_existing": [
+    "BG-05"
+   ],
+   "similar_note": "Engulfing with an EMA; differs by 9/50 and the 1:2 target."
+  }
+ ]
+}

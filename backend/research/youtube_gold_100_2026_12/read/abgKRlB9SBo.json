@@ -1,0 +1,119 @@
+{
+ "video": "abgKRlB9SBo",
+ "channel": "Emanuele Calcina XAUUSD",
+ "title": "How to Trade Support and Resistance on Gold (XAUUSD Strategy That Actually Works)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Entry (zone + engulfing close + close across the 20 MA), stop (other side of the zone) and target (next zone) are stated, but the zone itself is a judgement ('turned more than once'), its width is 'a few dollars', and the moving average is called '20-day' while the examples use it on the 15-minute chart.",
+ "gave": "Support/resistance zone + engulfing + close across the 20 MA, stop beyond the zone, target the next zone",
+ "strategies": [
+  {
+   "name": "Gold support/resistance zone, engulfing close across the 20 MA, stop beyond the zone, target next zone (15m, zones from 1h)",
+   "category": "price_action",
+   "timeframes": [
+    "1h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "MA",
+     "settings": "20, type not stated; called 20-day"
+    }
+   ],
+   "summary": "Mark one or two zones near price where gold was rejected several times. When price is in the zone, a reversal engulfing candle closes back across the 20 MA, enter on that close. Stop beyond the zone, target the next zone.",
+   "long_entry": "Price in a support zone, bullish engulfing, close back above the 20 MA; enter at that close.",
+   "short_entry": "Price in a resistance zone, bearish engulfing, close below the 20 MA; enter at that close.",
+   "confirmation": "All three of: price in zone, engulfing, close across the 20 MA; one or two is not enough",
+   "stop": "On the other side of the zone with a few dollars of room",
+   "target": "The next zone",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London and New York mentioned",
+   "market_conditions": "not stated",
+   "avoid": "Entering on touch with no confirmation; a stop 2 dollars from entry; lines on every swing",
+   "reentry": "not stated",
+   "max_trades": "Do not overtrade (no number)",
+   "risk_rules": "Do not increase lot size",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "E",
+     "text": "Levels need repeated rejection; a level is a zone a few dollars wide.",
+     "quote": "A real level is a place where the price turned around more than once",
+     "t": "00:01:27"
+    },
+    {
+     "kind": "filter",
+     "label": "Near price",
+     "tag": "E",
+     "text": "Keep only levels close to price, one above and one below.",
+     "quote": "Rule number four, only draw levels that are close to the price",
+     "t": "00:02:13"
+    },
+    {
+     "kind": "entry",
+     "label": "Conf 1",
+     "tag": "E",
+     "text": "Price must be inside the zone.",
+     "quote": "Confirmation one, the price inside the zone.",
+     "t": "00:03:38"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "A big engulfing reversal candle.",
+     "quote": "I want to see a big engulfing candle, whether it comes down from a resistance or it's coming up from a support",
+     "t": "00:03:38"
+    },
+    {
+     "kind": "entry",
+     "label": "MA close",
+     "tag": "E",
+     "text": "Price closes back across the 20-day moving average.",
+     "quote": "Confirmation number three, the price closes back across the 20-day moving average",
+     "t": "00:03:38"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger",
+     "tag": "E",
+     "text": "Enter on the close of the candle that completes the third confirmation.",
+     "quote": "candle that gives me the third confirmation, which means the engulfing. The stop loss goes on the other side of the zone with just few dollars of room",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop on the far side of the zone with a few dollars of room.",
+     "quote": "candle that gives me the third confirmation, which means the engulfing. The stop loss goes on the other side of the zone with just few dollars of room",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target is the next zone.",
+     "quote": "And the target is just the next zone.",
+     "t": "00:04:18"
+    }
+   ],
+   "gaps": [
+    "How many rejections and how wide the zone (a few dollars) is",
+    "Which MA type and whether the 20 MA is on the 15-minute chart (examples) or daily",
+    "Zone timeframe vs entry timeframe (1h zones, 15m entry in the example)",
+    "Exact stop buffer",
+    "Session, trade limits"
+   ],
+   "similar_existing": [
+    "TS-04"
+   ],
+   "similar_note": "Level-based reversal like the previous-day zone books, but with an engulfing + 20 MA close trigger"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "video": "yIYY_jYy3sE",
+ "channel": "Inter Equity Trading",
+ "title": "The ONLY Entry Model You Need (SNIPER ENTRIES)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "A four-candle entry model (buy when price spikes below the third candle's low, stop below) is described, but the target is never stated ('whatever it is to the upside') and direction/bias is left to other videos. Read in full; asset and timeframe are arbitrary.",
+ "gave": "a fractal four-candle liquidity-spike entry: buy when price trades below candle three's low, stop below, target unspecified",
+ "strategies": [
+  {
+   "long_entry": "As candle four trades below candle three's low, press buy (anything above the low of candle two still valid).",
+   "short_entry": "Mirror: price takes out the high of candle three.",
+   "confirmation": "not stated",
+   "stop": "Below the low (above the liquidity block / high for sells).",
+   "target": "not stated (whatever it is to the upside)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Four-candle sweep entry: buy as price spikes below candle three's low (sell above its high), stop beyond, target not stated",
+   "category": "smc",
+   "timeframes": [
+    "any"
+   ],
+   "indicators": [],
+   "summary": "Candle one makes a low, candle two spikes it and closes back up, candle three makes a higher low and closes bullish, candle four spikes below candle three's low. As that low is taken, look for longs, stop below the low.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Four candles",
+     "tag": "E",
+     "text": "Candle one makes a low, candle two spikes it and closes back above, candle three prints a low and closes bullish, candle four spikes below candle three's low.",
+     "quote": "The next one, the very important one, okay, the one ideally we're going to be trading, the fourth one here, comes down and spikes out candle three low.",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry on low taken",
+     "tag": "E",
+     "text": "Buy as soon as candle three's low is taken.",
+     "quote": "as soon as candle three low gets taken, you press buy, stop loss below, and then again, you're you're targeting whatever it is to the upside",
+     "t": "00:02:56"
+    },
+    {
+     "kind": "stop",
+     "label": "Below the low",
+     "tag": "E",
+     "text": "Stop below the low (for sells above the liquidity block).",
+     "quote": "Once price takes out this high, sells are available with stop loss above the liquidity block just like this.",
+     "t": "00:07:50"
+    },
+    {
+     "kind": "filter",
+     "label": "Stay above",
+     "tag": "I",
+     "text": "Longs are valid anywhere below candle three's low as long as price stays above the earlier low.",
+     "quote": "Remember, based off the diagram we talked about, anything above this low is valid still.",
+     "t": "00:06:23"
+    }
+   ],
+   "gaps": [
+    "Target / exit never stated",
+    "Exact stop distance (below which low) is stated loosely",
+    "Direction / bias comes from other videos",
+    "Timeframe not fixed (daily to 15 minutes shown)",
+    "How many candles apart the four candles are not defined",
+    "Whether entry is at candle three's low or anywhere in the zone is flexible"
+   ],
+   "similar_existing": [
+    "DT-08",
+    "SB-06"
+   ],
+   "similar_note": "A sweep entry like DT-08/SB-06, but no exit rule and a different candle model."
+  }
+ ]
+}

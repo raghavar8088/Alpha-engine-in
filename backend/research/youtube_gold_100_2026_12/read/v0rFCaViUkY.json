@@ -1,0 +1,94 @@
+{
+ "video": "v0rFCaViUkY",
+ "channel": "Trades by RM",
+ "title": "EXPOSING TOPG STRATEGY | REAL ACCURACY AND PROFITABILITY | TRADING | CRYPTO | XAUUSD",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Read in full (Hindi, romanised). The method is a 5-minute reversal candle (engulfing or morning/evening star) at an H1 'A plus' level in the New York session with a stop capped near 30-50 pips and 1:2; the H1 A-plus level is never defined, the stop cap is stated inconsistently (30 then 50), and the video is a backtest walk-through, not a rule lesson.",
+ "gave": "H1 A-plus levels only, 5-minute engulfing or morning/evening star confirmation in 17:00-20:30 (New York session), max 50 pip stop, 1:2 target",
+ "strategies": [
+  {
+   "name": "TOPG: H1 A-plus level touched in New York session, 5-minute engulfing or star confirmation, stop up to 50 pips, 1:2",
+   "category": "price_action",
+   "timeframes": [
+    "1h",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Support/resistance levels",
+     "settings": "H1 'A plus' levels, definition not given"
+    }
+   ],
+   "summary": "Only trade H1 A-plus levels, and only during the New York session window. Wait for a 5-minute engulfing or morning/evening star candle at the level, risk at most about 50 pips and aim for 1:2.",
+   "long_entry": "5-minute green engulfing or morning star at an H1 A-plus level",
+   "short_entry": "5-minute red engulfing or evening star at an H1 A-plus level",
+   "confirmation": "5-minute candle confirmation at the H1 level",
+   "stop": "Maximum 50 pips (earlier he says not more than 30 pips)",
+   "target": "1:2 (100 pips against a 50 pip stop)",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "Marks trades risk-free once a second H1 candle wicks away (not defined as a rule)",
+   "sizing": "0.05 lot on a 5000 account in his example",
+   "session": "17:00 to 20:30 (New York session as he states it)",
+   "market_conditions": "New York session only",
+   "avoid": "No London, Asia or other times; no trades outside the window",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "About 2400 pips over July to September 2026 in his backtest, 60% accuracy is enough at 1:2",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "H1 level",
+     "tag": "E",
+     "text": "Trade only H1 A-plus levels.",
+     "quote": "sirph aur sirph H1 taaim phrem ke A plases aur vo bhee jab nyooyork seshan pe vo levals taip hote hain tabhee ham tred karenge",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "session",
+     "label": "Window",
+     "tag": "E",
+     "text": "Trade only between 17:00 and 20:30 in the New York session.",
+     "quote": "shaam ke 5 se leke 8:30 ke taaim men hee ham tred karenge",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "entry",
+     "label": "5m candle",
+     "tag": "I",
+     "text": "Enter on a 5-minute engulfing or morning/evening star candle at the H1 level.",
+     "quote": "sel kyooeml pe tumane entree banaaee hogee. 5 minat ke engal 5 minat ke morning ivaning staar pe",
+     "t": "00:06:21"
+    },
+    {
+     "kind": "stop",
+     "label": "Max 50",
+     "tag": "E",
+     "text": "Stop loss up to a maximum of 50 pips.",
+     "quote": "50 pik kaa tum maiksimam aisaa el rakhate ho 50 pip ke saamane 1:3 yaa phir 1:4",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Target 1:2.",
+     "quote": "main bol bhee naheen rahaa hoon ki tum 1:3 1:5 1:10 taaraget karo bhaaee",
+     "t": "00:12:40"
+    }
+   ],
+   "gaps": [
+    "H1 A-plus level definition is never given",
+    "Stop placement beyond a fixed pip cap is not stated and the cap is 30 in one place and 50 in another",
+    "Whether entry is at the close of the 5-minute candle or on a break of it is not stated",
+    "Time zone of the 17:00-20:30 window is not stated (appears to be Indian time)",
+    "Breakeven rule is only shown as blue lines on the chart",
+    "Candle pattern details (body size, position relative to the level) are not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match"
+  }
+ ]
+}

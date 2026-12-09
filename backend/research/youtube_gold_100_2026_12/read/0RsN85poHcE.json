@@ -1,0 +1,10 @@
+{
+  "video": "0RsN85poHcE",
+  "channel": "Beyond the Markets Trading",
+  "title": "Gold 5-Minute Scalping Indicator Full Tutorial: Tested Presets, Pullback Entries, 3R Targets",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Tutorial for the closed-source pro-plan scanner 'Elite'. The EMA 20/50/238 stack, a pullback to the 20 or 50, break of the signal candle, 3R target and 144-candle time stop are mentioned, but the signal candle, the 4-hour trend filter, the RSI/volatility filters, the stop distance ('beyond the recent candles') and the grades come from hidden preset code. Read in full.",
+  "gave": "Product tutorial: gold 5m EMA 20/50/238 stacked pullback, entry on a break of the signal candle, 3R target, 144-candle time stop, 2:00-9:00 pm UK; stop and filters not defined",
+  "strategies": []
+}

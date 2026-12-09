@@ -1,0 +1,7 @@
+{
+  "video": "a5f5capdZ84", "channel": "Smart Risk", "title": "Order Block Trading Strategy for High-Probability Entries", "language": "en",
+  "verdict": "concept",
+  "why": "Defines an order block (the candle before a fair value gap, wick included on a sweep) and lists five quality filters from a back-test (trend, freshness, structure, volatility, lower time frame confirmation). It gives no fixed entry trigger, no stop distance beyond 'below the wick' and no target. Read in full; Euro Dollar examples, generic.",
+  "gave": "Order block definition and quality filters (with trend, fresh, no first-block-over-another-FVG, mid-week London/New York, lower time frame confirmation)",
+  "strategies": []
+}

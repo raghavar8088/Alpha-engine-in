@@ -1,0 +1,96 @@
+{
+  "video": "SDRyiQMq9L8",
+  "channel": "Victory Trading",
+  "title": "$uper $imple Scalping Strategy - Day Trade Gold using the MACD indicator - 5 minute Scalping XAUUSD",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. Entry is a MACD signal-line cross on the 5-minute chart with zero-line side picking direction, stop 30 pips, take profit 60 pips, plus an early exit when the MACD bars stop rising. MACD settings and pip size are not given.",
+  "gave": "A 5-minute gold MACD cross scalp: buy when MACD crosses up below zero, sell when it crosses down above zero, 30-pip stop, 60-pip target, exit early when the MACD bars turn.",
+  "strategies": [
+    {
+      "long_entry": "MACD below the zero level and crosses to the upside through the red line.",
+      "short_entry": "MACD above the zero level and crosses to the downside through the red line.",
+      "confirmation": "not stated",
+      "stop": "30 pips from entry.",
+      "target": "60 pips take profit; or earlier exit when the MACD bars top out and turn the other way.",
+      "rr": "1:2 (30 stop, 60 target)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Not stated.",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Speaker reports about 12 pips on two example trades and 18-19 pips on the shown trade.",
+      "name": "Gold 5-minute MACD signal-line cross, buy below zero / sell above zero, 30 pip stop, 60 pip target, MACD-turn exit",
+      "category": "scalping",
+      "timeframes": [
+        "5m"
+      ],
+      "indicators": [
+        {
+          "name": "MACD",
+          "settings": "not stated (the speaker uses a MACD with gray lines/histogram and a red signal line)"
+        }
+      ],
+      "summary": "On the 5-minute gold chart, wait for the MACD to cross its red signal line. If the MACD is below zero, a cross up is a buy; if above zero, a cross down is a sell. Stop 30 pips, target 60 pips, and leave early when the MACD bars stop rising (or falling).",
+      "rules": [
+        {
+          "kind": "entry",
+          "label": "Buy",
+          "tag": "E",
+          "text": "Buy when the MACD crosses up through the red line while the MACD is below zero.",
+          "quote": "if we're looking for a buy the macd has to be below the zero crossing to the upside that's a buy signal",
+          "t": "00:10:19"
+        },
+        {
+          "kind": "entry",
+          "label": "Sell",
+          "tag": "E",
+          "text": "Sell when the MACD crosses down through the red line while the MACD is above zero.",
+          "quote": "crossed to the downside through the red line while the macd is above the zero level so that gives us a cell signal",
+          "t": "00:00:48"
+        },
+        {
+          "kind": "stop",
+          "label": "Stop",
+          "tag": "E",
+          "text": "Stop 30 pips below (above for a sell) the entry.",
+          "quote": "the stop loss here is 30 pips below the entry and the take profit target is 60 pips above the entry so it's a two to one ratio",
+          "t": "00:04:27"
+        },
+        {
+          "kind": "target",
+          "label": "Target",
+          "tag": "E",
+          "text": "Take profit 60 pips from entry.",
+          "quote": "the stop loss here is 30 pips below the entry and the take profit target is 60 pips above the entry so it's a two to one ratio",
+          "t": "00:04:27"
+        },
+        {
+          "kind": "exit",
+          "label": "MACD turn",
+          "tag": "I",
+          "text": "Leave the trade when the MACD bars stop rising and turn back (one bar lower, then another lower).",
+          "quote": "when the gray lines start to kind of top out and head back the other way that's your signal to uh to get out",
+          "t": "00:07:22"
+        }
+      ],
+      "gaps": [
+        "MACD settings (fast, slow, signal) not stated",
+        "The speaker calls the histogram 'gray lines' crossing the red line; whether it is the MACD line vs signal line or the histogram crossing is unclear",
+        "How a 'pip' is measured on gold is not stated (0.10 or 0.01 price)",
+        "The MACD exit is described as discretionary near the zero line ('keeping a close eye'); the exact bar-count rule is the inference above",
+        "Session and spread filter not stated",
+        "Position size and max trades not stated",
+        "Part 2 (two same-direction signals in a row) was not covered"
+      ],
+      "similar_existing": [
+        "DT-03"
+      ],
+      "similar_note": "Not the same as the MACD books on the list; differs by the zero-side direction rule and the fixed 30/60 pip exits."
+    }
+  ]
+}

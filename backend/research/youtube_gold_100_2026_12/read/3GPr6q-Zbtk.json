@@ -1,0 +1,41 @@
+{
+  "video": "3GPr6q-Zbtk", "channel": "Rajput TradeR", "title": "How to Capture Sharp Selling in XAUUSD | Using Range Calculation", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all 39 minutes. After a sharp fall he draws a fib and sells a retest of the 0.5-0.618 golden zone with a stop above the high and a target projected by 'range calculation', but the actual entry trigger is left to unnamed setups (displacement candle, red-green setup) taught in other videos, and the swing that counts as a sharp fall is not defined.",
+  "gave": "a sell-the-retracement-after-a-sharp-fall plan on the 15-minute chart: fib 0.5-0.618 golden zone, stop above the high, target = the fall's height projected from the zone; the entry candle is not defined",
+  "strategies": [
+    {
+      "name": "Gold 15-minute sharp-fall retest: sell the 0.5-0.618 zone, stop above the high, target the fall's height projected (range calculation)",
+      "category": "price_action",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "drawn from the top of the fall down to its bottom; zones 0.5 and 0.618 (golden zone)"}],
+      "summary": "After a very sharp fall, wait for price to bounce back into the 0.5-0.618 golden zone and sell when it is rejected there. The fall's height is measured and placed from the 0.6 level to give the sell target. A buy is also possible from the bottom after the target is hit.",
+      "long_entry": "After the sell target is hit, a buy is looked for off the 0.5 level of the fall with its own measured range; details only sketched",
+      "short_entry": "Sell when price has rejected the golden zone after a sharp fall, using a small setup such as a displacement candle or a red-green setup (not defined in this video)",
+      "confirmation": "a small setup (displacement candle, red-green) inside the zone; not defined",
+      "stop": "above the high of the entry candle / the zone high (exact placement not defined)",
+      "target": "the measured height of the fall placed at the 0.6 level, projected downward; first target at that level",
+      "rr": "he says the stop-out against the win paid 1:2.5 on one trade and 1:5 on another (examples only)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "only after a sharp, big fall on gold",
+      "avoid": "does not trade the retracement until price has come back into the zone",
+      "reentry": "if the first sell is missed, wait for the next sharp fall and draw again",
+      "max_trades": "not stated",
+      "risk_rules": "keep the second stop ready after a stop-out",
+      "claims": "says the setup works about 80% on the sell side; 'I have been doing this for 2-3 years'",
+      "rules": [
+        {"kind": "setup", "label": "sharp fall", "tag": "E", "text": "Only trade it after a sharp fall", "quote": "yah renj kailakuleshan hameshaa aapako shaarp phol men pakaranaa hai", "t": "00:02:07"},
+        {"kind": "setup", "label": "fib draw", "tag": "E", "text": "Draw a fib from the top of the fall to the bottom", "quote": "maarket gir rahaa hai to oopar se neeche tak apan ne dro kiyaa", "t": "00:09:03"},
+        {"kind": "entry", "label": "zone retest", "tag": "E", "text": "Sell when price bounces up into 0.5-0.618 and is rejected", "quote": "jab bhee maarket isake 0.5 end 0.6 pe rispekt karegaa, oopar jaane ke baad neeche jaaegaa, to aapako lenee hai tred", "t": "00:17:28"},
+        {"kind": "entry", "label": "trigger", "tag": "I", "text": "The entry candle is a small setup inside the zone, not defined here", "quote": "ab ye tred pe bahut saare setaaps hain. chhote esael karane ke lie, displesament, kaindal, red gen setaap", "t": "00:17:28"},
+        {"kind": "stop", "label": "stop high", "tag": "E", "text": "Stop above the high", "quote": "isakaa haaee kaa esael lagaayaa. aapako pataa hai maarket yahaan tak aaegaa", "t": "00:13:16"},
+        {"kind": "target", "label": "range calc", "tag": "E", "text": "Measure the fall and place it at the 0.6 level to project the target", "quote": "usako uthaa ke leke aanaa hai 0.6 pe lagaa denaa hai", "t": "00:11:55"}
+      ],
+      "gaps": ["what counts as a sharp fall (size, bars)", "which swing top and bottom to draw the fib from", "the entry candle or confirmation", "exact stop buffer above the high", "whether the 0.5 or 0.618 level is the one that is placed for the target", "buy-side rules", "session and trade count"],
+      "similar_existing": [], "similar_note": "no close existing book"
+    }
+  ]
+}

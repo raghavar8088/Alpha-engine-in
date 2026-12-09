@@ -1,0 +1,43 @@
+{
+  "video": "laoyBo25AoE", "channel": "Scarface Trades", "title": "The 1H Pattern Nobody Talks About (1H, 1M Strategy)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Whole video read. The 9:00 Eastern 1-hour candle colour sets the day's direction (clear), but the entry is 'your own strategy' with three different examples, each with a different stop and target, and 'weak/strong price action' is never defined. Stock-market (US open) examples; generic by his words.",
+  "gave": "a daily bias from the colour of the 1-hour candle before the 9:30 open, then a 5-minute first-candle break and retest on the 1-minute chart, stop past it, at least 2R",
+  "strategies": [
+    {
+      "name": "Bias from the 9:00 1-hour candle colour, then 5-minute high/low break and retest (1-minute), stop past the range edge, at least 2R",
+      "category": "breakout",
+      "timeframes": ["1h", "1m"],
+      "indicators": [],
+      "summary": "The colour of the last 1-hour candle before the 9:30 Eastern open decides whether only longs or only shorts are taken that day, in the 9:30 to 11:00 window. Entry is a break of the first-5-minute range and a retest with matching price action, stop at the range edge, target at least 2R.",
+      "long_entry": "Bullish 9:00 candle: after a break above the 5-minute high, buy the retest on strong price action.",
+      "short_entry": "Bearish 9:00 candle: after a break below the 5-minute low, sell the retest on weak price action.",
+      "confirmation": "strong price action for longs, weak price action for shorts",
+      "stop": "Short example: a break back above the 5-minute low (as printed); long example: a break of the candle that broke above the 5-minute high.",
+      "target": "At least 2R; examples use high of day or a whole number",
+      "rr": "at least 1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "9:30 to 11:00 Eastern only",
+      "market_conditions": "not stated",
+      "avoid": "trading against the colour of the 1-hour candle; trading outside 9:30-11:00",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "2R minimum",
+      "claims": "reports a one-year backtest with positive results; not shown in detail",
+      "rules": [
+        {"kind": "session", "label": "9:30-11:00", "tag": "E", "text": "Trade only 9:30 to 11 a.m. Eastern each day.", "quote": "I'll only trade from 9:30 to 11 a.m. Eastern every day. I'll only trade for around 90 minutes a day.", "t": "00:02:08"},
+        {"kind": "filter", "label": "Long bias", "tag": "E", "text": "If the 1-hour candle before the open is green, only look for longs that day.", "quote": "If the 1-hour candle before the market opens is bullish, meaning it is a green candle, then we will look to go long or buy for the day", "t": "00:02:48"},
+        {"kind": "filter", "label": "Short bias", "tag": "E", "text": "If that candle is red, only look for shorts that day.", "quote": "bearish, in this example, this is a bearish candle, then we will look to go short for the day and this way we have a clear thesis coming into the day.", "t": "00:03:33"},
+        {"kind": "entry", "label": "Break, retest", "tag": "E", "text": "After the 5-minute range breaks in the bias direction, wait for the retest and enter.", "quote": "All we need is a break below this 5-minute low and we'll be looking for the retest for a move back to the downside.", "t": "00:04:56"},
+        {"kind": "filter", "label": "Price action", "tag": "E", "text": "Enter on weak price action for shorts and strong price action for longs.", "quote": "then we enter in on the weak price action, of course, if we're looking to short the trade and strong price action if we're looking to go long on the trade", "t": "00:04:56"},
+        {"kind": "stop", "label": "Range edge", "tag": "E", "text": "Stop is a break back through the 5-minute level that was broken.", "quote": "all we have to do is put our stop loss at a break back above that 5minute low.", "t": "00:04:56"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "For every $100 risked the target must pay $200.", "quote": "A 2our multiple simply means for every $100 that we are risking on this trade, we need to make $200 of profit.", "t": "00:05:40"}
+      ],
+      "gaps": ["'weak' and 'strong' price action are undefined", "stop description is inconsistent (range edge vs entry candle vs low of day in the examples)", "this video also shows other entry strategies (one-candle rule, previous-day high) with different stops/targets; only the first-candle one is used here", "9:00 Eastern hourly candle does not map to gold's 1-hour grid or clock without an assumption", "what to do if the 1-hour candle is a doji", "break threshold: close or touch is not stated in this video", "exit if the target is not reached by 11:00"],
+      "similar_existing": ["JR-04"],
+      "similar_note": "JR-04 retests a 9:30-9:35 range with a close outside and 2R; this adds the hourly colour bias and stops at the range edge"
+    }
+  ]
+}

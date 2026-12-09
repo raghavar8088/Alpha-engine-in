@@ -1,0 +1,91 @@
+{
+ "video": "1PKr8nHpmt0",
+ "channel": "Alpha Unpacked",
+ "title": "Price Gap Strategy on XAUUSD: 475 Trades Selling Gold (6-Year Backtest)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Explicit clock rules: at 9:30 New York compare price with the previous 4:00 PM close, sell on a gap of at least 0.2% down, close at 4:00 PM New York, no stop and no target by design (time exit). The stop being 'none' is stated; costs and the buy side are discussed.",
+ "gave": "A one-trade-a-day gold gap momentum: at the 9:30 New York open sell if price is 0.2% or more below yesterday's 4 PM close (buy if 0.2% above, weak), exit at 4 PM, no stop.",
+ "strategies": [
+  {
+   "name": "Gold New York gap momentum: sell at 9:30 if price is 0.2% or more below the previous 4 PM close, exit at 4 PM New York, no stop (sell side; buy side tested)",
+   "category": "intraday",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "At 9:30 New York gold is compared with the 4:00 PM New York price of the day before. A gap down of at least 0.2% is sold (a gap up of 0.2% is bought in the paper's version, but the buy side barely paid) and the trade is closed at 4:00 PM New York with no stop and no target.",
+   "long_entry": "Paper version: buy at 9:30 NY if price is at least 0.2% above yesterday's 4:00 PM price (weak side, 638 trades).",
+   "short_entry": "Sell at the 9:30 NY open if price is at least 0.2% below yesterday's 4:00 PM New York price.",
+   "confirmation": "not stated",
+   "stop": "None - no stop loss by design (worst day lost $746).",
+   "target": "None; time exit at 4:00 PM New York.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Fixed 0.1 lot on a $10,000 account.",
+   "session": "9:30 AM to 4:00 PM New York.",
+   "market_conditions": "not stated",
+   "avoid": "He notes no stop loss exposure; costs of $3-5 per trade at the open.",
+   "reentry": "not stated",
+   "max_trades": "One trade a day.",
+   "risk_rules": "not stated",
+   "claims": "Sell side: 475 trades, $11,969, win rate 52.4%, profit factor 1.44, max drawdown $1,811 (Dec 2020 to Oct 2026); 84% of profit from 10 days; near break-even after realistic costs.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "NY day",
+     "tag": "E",
+     "text": "The day runs from 9:30 to 4:00 PM New York.",
+     "quote": "Our day starts at 9:30 a.m. New York time, the US stock market open, and ends at 4:00 p.m. New York time.",
+     "t": "00:02:13"
+    },
+    {
+     "kind": "entry",
+     "label": "Gap sell",
+     "tag": "E",
+     "text": "At 9:30 compare price with yesterday's 4 PM price; a gap down of at least 0.2% is sold.",
+     "quote": "if price is at least [music] 0.2% lower, that's a gap down, you sell.",
+     "t": "00:02:13"
+    },
+    {
+     "kind": "entry",
+     "label": "Gap buy",
+     "tag": "E",
+     "text": "A gap up of at least 0.2% is bought (the weak side).",
+     "quote": "If it's at least [music] 0.2% higher, you buy.",
+     "t": "00:02:55"
+    },
+    {
+     "kind": "exit",
+     "label": "Time exit",
+     "tag": "E",
+     "text": "Close at 4:00 PM New York; no stop loss, no take profit, nothing overnight.",
+     "quote": "Step three, close the trade at 4:00 p.m. New York. No stop loss, no take profit, nothing held overnight.",
+     "t": "00:02:55"
+    },
+    {
+     "kind": "stop",
+     "label": "No stop",
+     "tag": "E",
+     "text": "No stop loss at all.",
+     "quote": "One trade a day. Open at the New York open, close at the New York close. No indicators, no stop loss.",
+     "t": "00:00:06"
+    }
+   ],
+   "gaps": [
+    "Stop is none - a code version would run unprotected until 4 PM",
+    "Which price at 'yesterday's 4:00 PM' (last 1-minute close assumed)",
+    "Whether the 9:30 price is the open or the first close is not exact",
+    "Gap threshold 0.1-1% was tested; 0.2% is the default",
+    "Buy side weak - sell-only vs both directions is a choice he leaves to the viewer",
+    "Daylight-saving handling of New York time"
+   ],
+   "similar_existing": [
+    "XS-08",
+    "TP-04"
+   ],
+   "similar_note": "Time-of-day New York-open books exist (XS-08 open fade, TP-04 ORB), none trades the overnight gap with a 4 PM exit."
+  }
+ ]
+}

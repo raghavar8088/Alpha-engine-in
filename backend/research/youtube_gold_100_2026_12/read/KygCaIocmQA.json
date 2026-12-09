@@ -1,0 +1,113 @@
+{
+ "video": "KygCaIocmQA",
+ "channel": "FXStreet",
+ "title": "Ichimoku Cloud Explained: The Only Trading System You Need [Part 1]",
+ "language": "en",
+ "verdict": "complete",
+ "why": "A five-point basic Ichimoku system is spoken: cloud colour now and 26 candles ahead, lagging line vs price, trade at span A, stop beyond the trigger candle, 2:1. It is a daily/4H swing method (generic; gold shown on 4H). Read all of it.",
+ "gave": "A basic Ichimoku swing system: only sell under a red cloud with a red future cloud and the lagging line below price, entering where price touches the cloud, stop beyond the trigger candle, 2:1.",
+ "strategies": [
+  {
+   "name": "4H/daily Ichimoku cloud rejection: cloud colour + lagging line filters, entry at the cloud, stop beyond trigger candle, 2:1",
+   "category": "swing",
+   "timeframes": [
+    "4h",
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "Ichimoku",
+     "settings": "standard defaults, cloud (span A/B), lagging line 26 back; periods not stated in this video"
+    }
+   ],
+   "summary": "Trade only in the direction of the cloud colour (red = sells, blue/green = buys) when the cloud projected 26 candles ahead agrees and the lagging line sits beyond price 26 candles back. Enter where price reaches the cloud and rejects (the trigger candle), put the stop beyond that candle and aim for 2:1.",
+   "long_entry": "Blue cloud and blue cloud ahead, lagging line above price, price dips to cloud",
+   "short_entry": "Red cloud and red cloud ahead, lagging line below price, price rallies to cloud",
+   "confirmation": "not stated",
+   "stop": "Beyond trigger candle",
+   "target": "2:1",
+   "rr": "2:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Trending, cloud thick",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Cloud colour",
+     "tag": "E",
+     "text": "Red cloud cover and a red cloud projected 26 candles forward means sell only; the opposite for buys.",
+     "quote": "Number one, red cloud cover and a red cloud projected 26 candles forward highlights",
+     "t": "00:06:16"
+    },
+    {
+     "kind": "filter",
+     "label": "Lagging line",
+     "tag": "E",
+     "text": "The lagging line must be beyond price 26 candles back (below for sells, above for buys).",
+     "quote": "Number two, the lagging line below or above price 26 candles back confirms the structure.",
+     "t": "00:06:16"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Execute at the cloud (span A), entering on the close of the trigger candle that touched the cloud.",
+     "quote": "Number three, we look to execute a trade at span A.",
+     "t": "00:06:16"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger",
+     "tag": "I",
+     "text": "The trigger candle is the one that touches the cloud; entry at its close.",
+     "quote": "Remember, our trigger candle is uh the one that's touched the cloud.",
+     "t": "00:13:17"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop on the other side of the trigger candle.",
+     "quote": "Number four, we place our stop loss the other side of the trigger candle.",
+     "t": "00:06:16"
+    },
+    {
+     "kind": "target",
+     "label": "2:1",
+     "tag": "E",
+     "text": "Target 2:1 reward to risk.",
+     "quote": "And number five, we target a 2:1 reward to risk ratio.",
+     "t": "00:06:16"
+    },
+    {
+     "kind": "timeframe",
+     "label": "TF",
+     "tag": "E",
+     "text": "Daily and 4H are the lowest timeframes for the cloud; 4H uses 26 four-hour segments.",
+     "quote": "Although we can break down into a 4hour chart, this is with 26 4hour segments",
+     "t": "00:01:25"
+    }
+   ],
+   "gaps": [
+    "Ichimoku periods (9/26/52) not spoken in this video",
+    "Whether 'span A' or the nearest cloud edge is the touch level is mixed (examples touch span B)",
+    "'Thick' cloud cover is judged by eye, no thickness threshold",
+    "Stop buffer beyond the trigger candle not given",
+    "Whether the trigger needs a rejection close is loose",
+    "Pending order vs market entry on close is inferred from the example"
+   ],
+   "similar_existing": [
+    "TPR-01",
+    "JO-01"
+   ],
+   "similar_note": "Ichimoku too, but this one trades a touch of the cloud with a lagging-line filter and 2:1, not a close beyond the cloud."
+  }
+ ]
+}

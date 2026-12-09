@@ -1,0 +1,49 @@
+{
+  "video": "kU8J4m9mSt4", "channel": "Trader Chitra", "title": "HOW TO USE CAMARILLA PIVOT POINT | # CAMARILLA TRADING STRATEGY", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (shown on Nifty, any market) 5-minute Camarilla R3/S3 reversal: a confirming candle at S3 (long) or a rejection candle at R3 (short), stop at that candle's extreme, targets at the inner Camarilla levels. Read all of it; the R4/S4 extension is also given.",
+  "gave": "a 5-minute Camarilla pivot reversal at R3/S3 with the signal candle's extreme as stop and S1/S2/S3 (R1) as targets",
+  "strategies": [
+    {
+      "name": "5-minute Camarilla R3/S3: confirming candle back above S3 (rejection at R3), stop at the candle extreme, targets R1/S1, S2, S3",
+      "category": "scalping",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "Camarilla pivots", "settings": "previous day high/low/close; R3, R4, S3, S4 for entries, R1, R2, S1, S2 for targets (extras R5, R6, S5, S6)"}],
+      "summary": "Trade only when price is at the Camarilla R3 or S3. Long on a strong green candle closing above S3 with the candle low as stop and R1 first target; short on a red rejection candle at R3, entered on the break of its low with the high as stop and S1, S2, S3 as targets. Nothing is traded between R3 and R4 or between S3 and S4.",
+      "long_entry": "A strong green candle closes above S3; enter above that candle.",
+      "short_entry": "Price rejects at R3 with a red candle; enter when price breaks the low of that red candle.",
+      "confirmation": "Wait for the strong candle to close; optional 5 EMA for double confirmation.",
+      "stop": "Low of the green candle (long); high of the red candle (short).",
+      "target": "Long: R1 first. Short: S1, then S2, then S3 (full exit at S3).",
+      "rr": "not stated",
+      "trailing": "Optional: with a 5 EMA, close the trade when price closes across it.",
+      "breakeven": "not stated",
+      "sizing": "With several lots, take half at S1 and S2 and the last at S3.",
+      "session": "not stated (intraday, levels from the previous day)",
+      "market_conditions": "Trade only at R3 and S3, not in between.",
+      "avoid": "No entry between R4 and R3 or between S3 and S4; skip an entry candle that is already long and near the first target.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "none",
+      "rules": [
+        {"kind": "timeframe", "label": "5 minute", "tag": "E", "text": "Trade on the 5-minute chart.", "quote": "for this trade we have to select the time frame as 5 minutes", "t": "00:02:52"},
+        {"kind": "setup", "label": "R3 S3 only", "tag": "E", "text": "Enter only when price is at the Camarilla R3 or S3, never in between.", "quote": "we have to enter into the trade only at the R3 and S3 not in between", "t": "00:07:07"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "Long when a green candle goes above S3 (a strong green candle closing above S3).", "quote": "always wait for the strong green candle to close above the S3 in order to enter into the long trade", "t": "00:07:51"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop at the low of the green signal candle.", "quote": "stoploss is the low of this green candle", "t": "00:06:26"},
+        {"kind": "target", "label": "Long target", "tag": "E", "text": "First long target is R1.", "quote": "first Target we can keep it as R1", "t": "00:06:26"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Short when price is rejected from R3 and breaks the low of the red rejection candle.", "quote": "if the price is breaking the low of this red candle one can enter into the short trade", "t": "00:08:32"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop at the high of the red rejection candle.", "quote": "stoploss will be the high of the red candle", "t": "00:08:32"},
+        {"kind": "target", "label": "Short targets", "tag": "E", "text": "Short targets S1, then S2, then S3, full profit at S3.", "quote": "second target will be S2 and third target is S3 so once the price touched to the S3 we can book our full profit", "t": "00:08:32"},
+        {"kind": "management", "label": "Scale out", "tag": "E", "text": "With several lots, take half profits at S1 and S2 and the last part at the third target.", "quote": "if you're trading with multiple Lots you can book your profits half profits at S1", "t": "00:08:32"},
+        {"kind": "filter", "label": "Dead zones", "tag": "E", "text": "No trade when price sits between R4 and R3 or between S3 and S4.", "quote": "if the price is in between between R4 and R3 we should not enter into the trade", "t": "00:09:56"},
+        {"kind": "entry", "label": "S4 break short", "tag": "E", "text": "Extension: short below the red candle that breaks S4, targets S5 then S6.", "quote": "if the price is breaking the S4 below this red candle one can enter into the short trade", "t": "00:14:59"},
+        {"kind": "entry", "label": "R4 long", "tag": "E", "text": "Extension: with price at R4, long above the confirming green candle, stop at its low, first target R5 then R6.", "quote": "here above this green candle one can enter into the long trade so in that case what will be the target the first Target will be the R5", "t": "00:16:20"},
+        {"kind": "exit", "label": "5 EMA trail", "tag": "E", "text": "Optional: close the trade when price closes across the 5 EMA against the trade.", "quote": "if the price is closing above 5m in that case you can close the trade", "t": "00:12:09"}
+      ],
+      "gaps": ["Camarilla formula values not given (standard Camarilla from previous day high, low, close assumed)", "what makes a candle strong is not defined", "short entry and long entry are shown as break of the candle (short) and close above S3 (long): exact trigger price for the long is not stated", "which of the targets to use when R1/S1 is very close is left to judgment", "no risk-reward, session window, max trades or position size", "whether the long target beyond R1 is R2 or R3 is not stated", "R5/R6 and S5/S6 come from a second indicator whose formula is not given"],
+      "similar_existing": [],
+      "similar_note": "no Camarilla book on the desk"
+    }
+  ]
+}

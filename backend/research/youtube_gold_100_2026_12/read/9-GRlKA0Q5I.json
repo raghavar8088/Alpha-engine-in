@@ -1,0 +1,148 @@
+{
+  "video": "9-GRlKA0Q5I",
+  "channel": "adib noorani",
+  "title": "Advance VWAP Masterclass | Gold and Silver Trading Strategy",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all 38 paragraphs. A 5-minute weekly-VWAP + EMA (printed as 1101, he says 99/100/101 is the same) counter-trend trade to the VWAP with a swing stop is given, but the trigger depends on a 'strong candle' he does not define, the buffer is offered as 1% or 0.05%, and the target is the VWAP or about 1:1 with a 50% cost-to-cost partial.",
+  "gave": "a 5-minute weekly-VWAP/EMA 100 counter-trend snap-back to the VWAP, entry below a strong breaking candle's low plus a buffer, swing stop, 1:1 (50% cost to cost)",
+  "strategies": [
+    {
+      "long_entry": "Mirror: price below the EMA below the VWAP; a strong candle breaks up through the EMA; enter above its high plus the buffer.",
+      "short_entry": "Price above the EMA above the VWAP (uptrend); a strong candle breaks down through the EMA; enter below that candle's low less a buffer of about 0.05% of price.",
+      "confirmation": "The EMA must be broken by a strong candle AND the candle's low (for sells) must be taken out with the buffer; a weak break or no break of the low is no trade.",
+      "stop": "At the previous swing high (not at the breakout candle's high, which is too tight and gets cut).",
+      "target": "Toward the VWAP; in his examples about 1:1, with 50% booked at 1:1 and the stop moved to cost; a runner can reach 1:1.8 or more.",
+      "rr": "about 1:1 to 1:1.8 shown",
+      "trailing": "not stated",
+      "breakeven": "50% booked at 1:1 and the stop for the rest at cost.",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Gold, silver, crude (MCX); the weekly VWAP resets every Monday.",
+      "avoid": "Weak breaks; metals he calls manipulated (zinc, lead, copper).",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "He shows examples with 1:1, 1:1.38, 1:1.82 and says the system rarely stops out twice in a row; no win rate.",
+      "name": "5-minute weekly VWAP with an EMA (about 100): a strong candle breaking the EMA against the trend, sell below its low with a 0.05% buffer, stop at the previous swing high, target the VWAP / about 1:1",
+      "category": "intraday",
+      "timeframes": [
+        "5m"
+      ],
+      "indicators": [
+        {
+          "name": "VWAP",
+          "settings": "anchored weekly (session set to weekly, reset on Monday), source HLC/3"
+        },
+        {
+          "name": "EMA",
+          "settings": "about 100 (printed as 1101; he says 99, 100 or 101 are the same), close"
+        }
+      ],
+      "summary": "Use the weekly VWAP and a 100-period EMA on 5 minutes. When price is in a trend (above EMA above VWAP, or below EMA below VWAP) and a strong candle cuts through the EMA against the trend, take the trade toward the VWAP with a small stop.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "Weekly VWAP",
+          "tag": "E",
+          "text": "Set the VWAP session to weekly so it resets once a week, on the Monday.",
+          "quote": "aapako seshan hataa denaa hai aur yahaan par aapako kar denaa hai veekalee.",
+          "t": "00:02:53"
+        },
+        {
+          "kind": "setup",
+          "label": "Reset",
+          "tag": "E",
+          "text": "The weekly VWAP resets on Monday.",
+          "quote": "agar aap dekhoge to yah veek men ek baar riset hotaa hai aur vo riset hone vaalaa din usakaa hotaa hai mande.",
+          "t": "00:12:10"
+        },
+        {
+          "kind": "setup",
+          "label": "EMA",
+          "tag": "E",
+          "text": "A moving average of about 100 periods on the close (printed as 1101).",
+          "quote": "peeriyad kaa isakaa sors rahegaa kloj.",
+          "t": "00:04:20"
+        },
+        {
+          "kind": "timeframe",
+          "label": "5 minutes",
+          "tag": "E",
+          "text": "The chart is the 5-minute.",
+          "quote": "hamen 5 minat kee taaim phrem lagaanee hai. jee haan, 5 minat kee taaim phrem lagaanee hai.",
+          "t": "00:04:20"
+        },
+        {
+          "kind": "setup",
+          "label": "Trend sides",
+          "tag": "I",
+          "text": "Downtrend: price below the EMA below the VWAP; the rally through the EMA runs on to the VWAP.",
+          "quote": "veevap ke neeche 1101 ke neeche praais. praais jab oopar jaakar veevap ko tach karane kee koshish karegaa to vah 1101 ke paar jaroor jaaegaa.",
+          "t": "00:05:44"
+        },
+        {
+          "kind": "target",
+          "label": "To VWAP",
+          "tag": "E",
+          "text": "Cross of the EMA gives a trade running to the VWAP.",
+          "quote": "chhote se esael ke saath aapako veevap tak kee jarnee kaa tred degaa",
+          "t": "00:05:44"
+        },
+        {
+          "kind": "entry",
+          "label": "Strong candle",
+          "tag": "E",
+          "text": "A strong candle cutting the EMA; trade starts after a buffer beyond its low.",
+          "quote": "jab koee straang kaindal kaategee to straang kaindal ke neeche baphar rakh ke 1% kaa main tred karanaa shuroo karoongaa.",
+          "t": "00:13:35"
+        },
+        {
+          "kind": "entry",
+          "label": "Break of low",
+          "tag": "E",
+          "text": "The trade exists only if price goes beyond the low of the strong candle by the buffer.",
+          "quote": "lekin kyaa usake lo ke neeche gayaa? naheen gayaa. usake lo ke neeche baphar ke baad aapakaa tred banataa hai.",
+          "t": "00:09:21"
+        },
+        {
+          "kind": "entry",
+          "label": "Buffer",
+          "tag": "E",
+          "text": "Buffer of 1 or 0.05 percent (he uses 0.05 percent of price).",
+          "quote": "agar van rakho to bhee theek hai. 0.05 rakho to bhee theek hai. ap too yor risk epetaait.",
+          "t": "00:13:35"
+        },
+        {
+          "kind": "stop",
+          "label": "Swing high",
+          "tag": "E",
+          "text": "The short's stop sits above the previous swing high.",
+          "quote": "yah short kaa tool yahaan lagaayaa pichhalee sving ing haaee ke oopar esael lagaa hai.",
+          "t": "00:15:01"
+        },
+        {
+          "kind": "management",
+          "label": "Partial",
+          "tag": "E",
+          "text": "Half is booked at 1:1 and the rest taken at cost.",
+          "quote": "mujhe tred diyaa hai 1.7 to 1:1 kaa aapakaa 50% kaa buk ho gayaa. 50% aap kost too kost laae.",
+          "t": "00:17:47"
+        }
+      ],
+      "gaps": [
+        "'Strong candle' (size, body or close position) is never defined",
+        "Buffer is 1% or 0.05% of price: two values offered; 0.05% used on the examples",
+        "EMA period printed as '1101'; the speaker says 99, 100, 101 are the same, so about 100 is assumed",
+        "Target is the VWAP or about 1:1 - he exits at 1:1, books 50% there and leaves the rest: no rule for the rest",
+        "Whether to take the trade with the EMA slope or any VWAP distance filter is not stated",
+        "Examples are MCX gold-mini futures and crude; spot gold has no volume weighting identical to the futures",
+        "Direction wording in the transcript is auto-caption garbled; the long/short sides are inferred from the examples"
+      ],
+      "similar_existing": [
+        "BBM-01"
+      ],
+      "similar_note": "BBM-01 is a session-VWAP break and retest; this one trades the weekly VWAP snap-back after an EMA break"
+    }
+  ]
+}

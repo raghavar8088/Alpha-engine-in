@@ -1,0 +1,121 @@
+{
+ "video": "6McDHuhdFUQ",
+ "channel": "Atif Hussain",
+ "title": "The 4H Pattern Nobody Talks About - 4H , 15M Strategy",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full (10 min). Generic (gold named in the description, examples on GBPJPY). 4-hour FVG touched, new same-direction 15-minute FVG in a major session is the entry, stop at the high (low) of the FVG's candles, target at least 3:1.",
+ "gave": "A 4-hour fair value gap touched, then a new same-direction 15-minute fair value gap at a major session as the entry, stop at the high or low, 3:1",
+ "strategies": [
+  {
+   "long_entry": "mirror with a bullish 4h FVG and a new bullish 15m FVG",
+   "short_entry": "price rises into a bearish 4h FVG, shoots off and prints a new bearish 15m FVG: sell as the FVG forms",
+   "confirmation": "a new 15-minute FVG in the 4-hour gap's direction",
+   "stop": "at the high of the candles that formed the new FVG (low for bullish); not tight, to survive spread",
+   "target": "at least 3:1, or the nearest liquidity",
+   "rr": "at least 3:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Asia (8:00 p.m. New York), London (2 a.m. New York) or New York; no entries outside key sessions",
+   "market_conditions": "not stated",
+   "avoid": "entering at any random time of day",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "4-hour FVG touch, new same-direction 15-minute FVG in the Asia/London/New York session, stop at the high (low), 3:1",
+   "category": "smc",
+   "timeframes": [
+    "4h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "three-candle gap on 4h and on 15m"
+    }
+   ],
+   "summary": "Mark the most recent 4-hour fair value gap. When price touches it, drop to 15 minutes and wait for price to shoot off and form a new fair value gap in the same direction at a key session time; enter on that gap with the stop at the high (bearish) or low (bullish) and a target of at least 3:1.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "4h FVG",
+     "tag": "E",
+     "text": "Mark the most recent fair value gap on the 4-hour chart.",
+     "quote": "get the 4hour total and you're going to mark out the most recent fair value gap in price action.",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "setup",
+     "label": "Touch",
+     "tag": "E",
+     "text": "Wait for price to hit the 4-hour gap on the 15-minute chart.",
+     "quote": "What we want to see is we want to see price come up, hit this 4hour fair value gap this time on the 15-minute chart.",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "entry",
+     "label": "15m FVG",
+     "tag": "E",
+     "text": "Enter on a new 15-minute FVG formed after price shoots off the 4-hour gap.",
+     "quote": "So price hits the 4hour fair value gap. It shoots off. It gives us a new fair value gap on the 15-minute chart. We enter on that.",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "filter",
+     "label": "Same direction",
+     "tag": "E",
+     "text": "The new FVG must be in the same direction as the 4-hour gap.",
+     "quote": "This is a bearish fair value gap on the 4hour chart. So we want to see a new bearish fair value gap, which is this one here.",
+     "t": "00:05:31"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger moment",
+     "tag": "E",
+     "text": "The entry is as the new FVG forms.",
+     "quote": "The moment this fair value gap forms, this is your entry.",
+     "t": "00:06:11"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the high when bearish and at the low when bullish.",
+     "quote": "Your stop should always be at the high when you're bearish and always at the low when you're bullish at least, right?",
+     "t": "00:06:11"
+    },
+    {
+     "kind": "target",
+     "label": "3:1",
+     "tag": "E",
+     "text": "Target at least 3:1.",
+     "quote": "And then for your take profit, you're going to target, for me personally, you're going to target at least a 3 to one, right?",
+     "t": "00:06:11"
+    },
+    {
+     "kind": "session",
+     "label": "Key sessions",
+     "tag": "E",
+     "text": "Trade only in London, New York or Asia sessions.",
+     "quote": "You need to be trading at one of the major sessions. So London, New York, or Asia, right?",
+     "t": "00:05:31"
+    }
+   ],
+   "gaps": [
+    "Which of the three FVG candles' high/low is the stop is only described as the candle that formed the gap",
+    "Buffer beyond the high/low not given (only 'do not put it tight')",
+    "How long after the 4h touch the 15m FVG may form not stated",
+    "What counts as a major session window (end times) not defined beyond Asia 8 p.m. and London 2 a.m. New York starts",
+    "Second entry at an order block is a lower-probability option, not coded",
+    "Whether the 4h gap must be unmitigated/fresh not stated"
+   ],
+   "similar_existing": [
+    "BJ2-03",
+    "XI-08"
+   ],
+   "similar_note": "closest to BJ2-03 (higher-timeframe FVG with lower-timeframe FVG entry); differs by the 4h gap touch, new same-direction 15m FVG and 3:1"
+  }
+ ]
+}

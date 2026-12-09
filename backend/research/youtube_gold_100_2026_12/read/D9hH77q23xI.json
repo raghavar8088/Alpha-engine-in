@@ -1,0 +1,83 @@
+{
+ "video": "D9hH77q23xI",
+ "channel": "MS E Academy",
+ "title": "How to Trade Breakouts | Bullish Pennant's | Symmetrical Triangles | Gold Trade Opportunity",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. It is one discretionary gold trade plan (hand-drawn trend-line zone, long near 3300, targets 3388 and beyond, stop 3250) with no objective trigger for the trend-line zone and the entry is a price level on that day, not a repeatable rule.",
+ "gave": "A single gold long idea from a bullish pennant on the daily: buy in a trend-line support zone near 3300, target 3388 then beyond resistance, stop 3250, stop to break-even after target 1.",
+ "strategies": [
+  {
+   "name": "Gold bullish pennant long from the lower trend-line zone, 3 positions, stop below the two previous lows (fixed prices, one chart)",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "1d"
+   ],
+   "indicators": [],
+   "summary": "He expects a bullish pennant (converging trend lines) on the daily to resolve upward and wants to buy where price touches the lower trend-line zone. He splits the position in three: two to the first target, one runs beyond the breakout, stop to break-even after target one.",
+   "long_entry": "Go long inside a zone between two trend lines at the pennant's lower side (about 3300 in the example).",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Fixed 3250, placed below the previous low and the historic levels, not at the exact low.",
+   "target": "Target 1 at 3388 (between range-one level and the last pullback high); target 2 beyond the historic resistance, held until momentum fades.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "Move the stop to the entry once target 1 is hit.",
+   "sizing": "Two or three positions: two close at target 1, one runs.",
+   "session": "not stated",
+   "market_conditions": "Daily bullish pennant, price near the range-two support.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Zone entry",
+     "tag": "E",
+     "text": "Enter long somewhere inside the drawn trend-line zone.",
+     "quote": "my entry zone for this position would be somewhere along this line",
+     "t": "00:12:52"
+    },
+    {
+     "kind": "entry",
+     "label": "Positions",
+     "tag": "E",
+     "text": "Three positions long in the zone: two held to the first zone, the last beyond the breakout.",
+     "quote": "I'm going to be going long inside this zone where this red box is holding two of the positions up to this zone",
+     "t": "00:17:41"
+    },
+    {
+     "kind": "target",
+     "label": "Targets",
+     "tag": "E",
+     "text": "Entry 3300, first target 3388 and stop 3250 for the trade shown.",
+     "quote": "My first target is going to be at 33.88 and my stop loss is going to sit at 3250",
+     "t": "00:20:32"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "After target one is hit the stop moves to the entry point.",
+     "quote": "once my target one is hit, I will then move my stop loss to the entry point",
+     "t": "00:19:46"
+    }
+   ],
+   "gaps": [
+    "How the trend lines and the pennant are drawn is judgement",
+    "Entry is a drawn zone, no trigger candle or confirmation",
+    "Stop and targets are absolute prices for one day, no rule to scale them",
+    "Second target and the exit of the runner are discretionary",
+    "Timeframe of the entry is only implied (4-hour touch)",
+    "Not a rule that repeats on other days"
+   ],
+   "similar_existing": [
+    "TNK-01"
+   ],
+   "similar_note": "Related to TNK-01 trend-line break trading, but this buys a trend-line support zone with fixed prices."
+  }
+ ]
+}

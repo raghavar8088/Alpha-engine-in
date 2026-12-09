@@ -1,0 +1,46 @@
+{
+  "video": "U-0rGsmIraE", "channel": "The Brain Titans", "title": "ORB - Opening Range Breakout Strategy MASTERCLASS | The Brain Titans", "language": "hi",
+  "verdict": "complete",
+  "why": "Generic (Indian index examples, any market) single-candle opening range on 3 or 5 minutes: wait for the first normal-sized candle, break, retest, enter at the high of the bullish retest candle, stop under it, at least 2R. He names the other two entry methods and says to avoid them. 'Session open' for gold is not defined.",
+  "gave": "a 5-minute (or 3-minute) single-candle opening range breakout: the first normal-size candle is the range, a close outside it, enter on the retest candle's high, stop under it, target at least 2R; mirror for shorts",
+  "strategies": [
+    {
+      "name": "3/5-minute single-candle opening range: first normal candle, break, retest, enter at retest candle high, stop under it, 2R",
+      "category": "breakout",
+      "timeframes": ["5m", "3m"],
+      "indicators": [],
+      "summary": "Skip the first ten minutes and any oversized candles; the first normal-size candle (wicks included) is the range. After a candle closes outside it and price retests it with a bullish candle, buy at the high of the retest candle with the stop below it. Target is at least twice the stop.",
+      "long_entry": "after a close above the range, price comes back to retest it; enter at the high of the bullish retest candle",
+      "short_entry": "the same mirrored in a bearish trend: break below, retest, enter on the retest candle's low",
+      "confirmation": "the breakout candle must close fully outside the range; a bullish retest candle with a long lower wick",
+      "stop": "below the retest candle",
+      "target": "at least 2R (twice the stop)",
+      "rr": "at least 1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "the day's opening, skipping the first 10 minutes",
+      "market_conditions": "not stated",
+      "avoid": "first 10 minutes; oversized candles as the range; entering on the breakout close itself (method 1) and on the previous-swing-high break after the retest (method 3); trading straight into a higher-timeframe resistance",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "always place a stop",
+      "claims": "none beyond saying the strategy gives good entries",
+      "rules": [
+        {"kind": "session", "label": "skip 10 min", "tag": "E", "text": "Do not mark the range in the first 10 minutes of the session", "quote": "nanbar ek din ke shuruaat men pahale 10 minat men maarket men voletilitee sabase jyaadaa hone ke kaaran aapako kaindal renj", "t": "00:04:12"},
+        {"kind": "setup", "label": "normal candle", "tag": "E", "text": "Wait for a normal-size candle before marking the range", "quote": "jab tak koee normal saaij kee kaindal chaart par naheen banatee tab tak aapako opaning renj ko maark naheen karanaa hai", "t": "00:04:52"},
+        {"kind": "setup", "label": "range with wicks", "tag": "E", "text": "The range is that single candle's high and low including wicks", "quote": "kaindal renj ko maark karate hue kaindal kee donon taraph kee vik ko aapako kanseedar karate hue renj ko dro karanaa hai", "t": "00:04:52"},
+        {"kind": "timeframe", "label": "3-5m", "tag": "E", "text": "Use 5-minute or at most 3-minute candles", "quote": "5 minat yaa phir jyaadaa se jyaadaa 3 minat tak ke chhote taaim phrem kaa istemaal karen", "t": "00:05:34"},
+        {"kind": "filter", "label": "close outside", "tag": "E", "text": "A breakout counts only when a candle closes fully outside the range", "quote": "jab tak kaindal pooree tarah se hamaare renj ke baahar kloj naheen hotee tab tak ham ise brekaaaut naheen maanenge", "t": "00:06:59"},
+        {"kind": "entry", "label": "avoid method 1", "tag": "E", "text": "Do not enter on the breakout candle's close", "quote": "ham is tarah ke singal kaindal brekaaaut ko ho sake to avoid hee karenge", "t": "00:06:59"},
+        {"kind": "entry", "label": "retest high", "tag": "E", "text": "Enter at the high of the bullish retest candle", "quote": "ham us samay chaart par bulish kaindal stik paitarns ko dekhakar yahaan ritest karane vaalee kaindal ke haaee par tred entree karate hain", "t": "00:07:39"},
+        {"kind": "stop", "label": "under retest", "tag": "E", "text": "Stop below the retest candle", "quote": "haaee ko entree point maanate hue usake neeche apanaa stop los lagaakar tred entree karate hain", "t": "00:08:22"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Target at least twice the stop", "quote": "stop los se kam se kam dabal kaa prophit taaraget lagaa sakate hain", "t": "00:11:55"},
+        {"kind": "entry", "label": "short side", "tag": "E", "text": "The same method is used for shorts in a bearish trend", "quote": "isee sem methad ko ham berish trend men short tred entree karane ke lie istemaal kar sakate hain", "t": "00:09:05"},
+        {"kind": "filter", "label": "HTF level", "tag": "E", "text": "Check a higher timeframe for an important resistance level before entering", "quote": "hamen yah dekhanaa paregaa ki yahaan koee inportent rejistent leval chaart par maujood to naheen hai", "t": "00:13:18"}
+      ],
+      "gaps": ["what is the 'opening' for gold (Asian, London or New York open)", "how big is an oversized candle", "how many retest candles / how long to wait", "exact stop buffer", "how a bullish retest candle is judged (long lower wick)", "how to find the higher timeframe level", "day-end exit", "trade count"],
+      "similar_existing": ["TP-04"], "similar_note": "TP-04 is a New York 15-minute ORB with limit entries; this one uses the first normal 3/5-minute candle and a retest-candle-high entry"
+    }
+  ]
+}

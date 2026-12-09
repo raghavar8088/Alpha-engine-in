@@ -1,0 +1,56 @@
+{
+  "video": "Lrv64wYfCU8", "channel": "AbhishekXTrades", "title": "The 15 Minutes Scalping Strategy That Actually Works I Scalping Trading Strategy", "language": "hi",
+  "verdict": "complete",
+  "why": "Complete: the first 2-hour candle of the day gives a high/low range; a 15-minute close beyond it followed by a 15-minute close back inside is the fake-out entry; stop beyond the swing high/low with a buffer; 1:2 target with a move to breakeven at 1:1. Shown on crypto and gold (generic method). The day start used for the 2-hour range is the one open point.",
+  "gave": "A daily 2-hour opening range, 15-minute fake-out (close outside, then close back inside) entry, buffer stop, 1:2 target, breakeven at 1:1",
+  "strategies": [
+    {
+      "name": "Daily first 2-hour range fake-out (15-minute): close outside then back inside, stop past the swing extreme, 1:2, breakeven at 1:1",
+      "category": "breakout",
+      "timeframes": ["2h", "15m"],
+      "indicators": [],
+      "summary": "Mark the high and low of the first 2-hour candle of the day. Wait for a 15-minute candle to close outside the range, then for a later 15-minute candle to close back inside it, and trade that fake-out back across the range. Stop goes beyond the swing extreme with a small buffer, target is 1:2, and the stop is moved to entry once price reaches 1:1.",
+      "long_entry": "A 15-minute candle has first closed below the range low, and a later 15-minute candle closes back above the range low (a close, not a wick).",
+      "short_entry": "A 15-minute candle has first closed above the range high, and a later 15-minute candle closes back below the range high (a close, not a wick).",
+      "confirmation": "Both closes are required; a wick outside the line without a close does not count.",
+      "stop": "Above the nearest swing high (short) or below the nearest swing low (long) of the fake-out, with a small buffer; he shows the day's extreme high with a buffer as the first choice.",
+      "target": "1:2 from the entry.",
+      "rr": "1:2",
+      "trailing": "not stated beyond breakeven; he mentions in passing that trailing is how big profits are made but gives no rule",
+      "breakeven": "When price reaches 1:1, move the stop to the entry price (risk to zero).",
+      "sizing": "not stated",
+      "session": "Range is the first 2-hour candle of the day, which he marks as 5:30 to 7:30 on his chart (crypto day start); levels are valid for that day only.",
+      "market_conditions": "Do nothing while price is inside the range; if the breakout candle has no proper close and only leaves a wick, skip it.",
+      "avoid": "Entering on a wick; entering while price is inside the range; carrying the levels to another day.",
+      "reentry": "Further fake-outs the same day can be traded (he shows three entries in one day), but after a stop-out he also says to close the day on that setup; not consistent.",
+      "max_trades": "not stated",
+      "risk_rules": "Move to breakeven at 1:1 so capital stays protected.",
+      "claims": "Says the strategy gives results on Ethereum, Bitcoin and gold if back-tested over a year; no figures for this setup.",
+      "rules": [
+        {"kind": "timeframe", "label": "Two charts", "tag": "E", "text": "Higher time frame (2 hours) gives the range, 15-minute chart gives the entry.", "quote": "haayar taaim phrem pe ham log baayas banaaenge. loar taaim phrem pe ham log entree banaaenge.", "t": "00:03:06"},
+        {"kind": "setup", "label": "Range", "tag": "E", "text": "After the first 2-hour candle of the day closes, mark its high and low.", "quote": "jab ye kaindal kloj ho jaaegaa, kloj ho jaaegaa jab ye kaindal to hamane is kaindal ke kloj hone ke baad isakaa haaee aur isakaa lo maark kar denaa hai", "t": "00:05:13"},
+        {"kind": "session", "label": "Day start", "tag": "I", "text": "The range candle is the one that opens at the start of the day (5:30 to 7:30 on his chart); levels last for that day only.", "quote": "kyonki yah levals ek hee din ke lie vailid rahenge.", "t": "00:09:23"},
+        {"kind": "filter", "label": "Wait inside", "tag": "E", "text": "Take no trade while price is inside the range.", "quote": "jab tak maarket is renj men hai to aapako kuchh bhee naheen karanaa hai.", "t": "00:06:39"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "After a close above the range, a 15-minute candle closing back below the high line is the short entry.", "quote": "usake baad oopar kloj hone ke baad neeche kloj honaa anivaary hai aur maindetaree hai.", "t": "00:10:08"},
+        {"kind": "entry", "label": "Short close", "tag": "E", "text": "The entry is a candle close below the line, not a wick.", "quote": "aapakee laain ke neeche kloj kar de, bas aap samajh jaaie ki yaheen par aapako entree lenee hai.", "t": "00:08:01"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "Mirror for longs: after a break down, a candle closing back inside above the low is the long entry.", "quote": "agar brekadaaun huaa aur phir maarket oopar andar aakar ke phek aaut kar rahaa hai.", "t": "00:10:08"},
+        {"kind": "filter", "label": "Close needed", "tag": "E", "text": "Wait for the candle to finish; no entry before the close.", "quote": "klojing ke binaa entree naheen lenee hai.", "t": "00:17:15"},
+        {"kind": "stop", "label": "Swing stop", "tag": "E", "text": "Stop just beyond the high (short) of the move with a small buffer.", "quote": "isake oopar thoraa saa baphar lagaa karake stop los rakh liyaa.", "t": "00:11:31"},
+        {"kind": "stop", "label": "Nearer swing", "tag": "E", "text": "If the stop would be large, he uses the nearest swing high/low with a small buffer instead.", "quote": "apane stop los ko niyarest haaee ke aasapaas bhee main rakh sakataa hoon jo niyarest haaee ban rahaa hai", "t": "00:13:39"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Take profit at twice the risk.", "quote": "taaraget rakhoongaa yahaan se 1: 2.", "t": "00:11:31"},
+        {"kind": "management", "label": "Breakeven", "tag": "E", "text": "When price reaches 1:1, move the stop to entry; do not take profit, let the trade run.", "quote": "jaise hee maarket 1:1 jaaegaa, ham prophit to naheen nikaalenge, prophit ko ran hone denge.", "t": "00:15:47"}
+      ],
+      "gaps": [
+        "Which clock defines the start of the day for gold (he marks 5:30 to 7:30 on a crypto chart, probably IST / 00:00 UTC)",
+        "How many 15-minute bars may pass between the first close outside and the close back inside",
+        "Buffer size above or below the swing is not given",
+        "Whether the stop is the day's extreme or the nearest swing is left to the trader (both shown); a default has to be chosen",
+        "Re-entry and daily trade limit are inconsistent (three entries in one day shown, but also 'close the setup after one stop')",
+        "Whether the 2-hour range candle is formed from the 5:30 session or any other day-start on gold",
+        "Time-based exit if neither stop nor target is reached"
+      ],
+      "similar_existing": ["TNU-02", "DT-06", "MH-02"],
+      "similar_note": "Close to other range fake-out fades, but here the range is the first 2 hours of the day, entry needs a close outside and then a close back inside on 15 minutes, 1:2 with breakeven at 1:1."
+    }
+  ]
+}

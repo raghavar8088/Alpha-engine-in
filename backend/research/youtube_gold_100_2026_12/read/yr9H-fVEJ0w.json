@@ -1,0 +1,104 @@
+{
+ "video": "yr9H-fVEJ0w",
+ "channel": "Ajwad Saleem",
+ "title": "200 PIPS a Day XAUUSD 5 Minute Trading Strategy",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "15-minute break of structure, demand/supply zone and pullback, then a 5-minute entry after a second rejection with stop beyond the rejections and target at the recent high/low, but the zone, the rejection and the 'strength' trigger are all judged by eye. Read in full.",
+ "gave": "15m break-of-structure + demand/supply pullback, 5m entry after two rejections, stop under the rejections, target the swing extreme",
+ "strategies": [
+  {
+   "long_entry": "5m: after two rejections at the demand zone and a higher low, enter once buyers show momentum",
+   "short_entry": "mirror at a supply zone after a lower low break",
+   "confirmation": "not stated",
+   "stop": "just below the rejections (above them for shorts)",
+   "target": "the recent higher high (lower low for shorts)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "190-240 pips on two examples",
+   "name": "15m BOS + demand/supply pullback, 5m second-rejection entry, stop beyond rejections, target recent extreme",
+   "category": "price_action",
+   "timeframes": [
+    "15m",
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "Find a 15m break of structure that leaves a demand (or supply) zone, wait for a pullback into it, then enter on the 5m after a second rejection and strength from buyers (sellers).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Trend BOS",
+     "tag": "E",
+     "text": "15m break of structure with a higher high defines direction",
+     "quote": "on a 15 minute time frame we are going to identify the overall trend by identifying the break of structure area",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "E",
+     "text": "Mark the demand zone left by the impulse",
+     "quote": "while we made this big movement to the upside we can see that we also have created a demand level",
+     "t": "00:00:50"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "Wait for a pullback into the zone before buying",
+     "quote": "after we follow our first step the very next step is that we need to wait for a pullback",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Drop to 5m",
+     "tag": "E",
+     "text": "Entry timeframe is 5 minutes",
+     "quote": "we need to go down to five minute time frame because this is where we are going to place our our entry",
+     "t": "00:02:21"
+    },
+    {
+     "kind": "entry",
+     "label": "Second rejection",
+     "tag": "I",
+     "text": "Enter after a second rejection and a higher low, once buyers pick up momentum",
+     "quote": "when we got a second rejection at this area and we also seem to create a higher low right here",
+     "t": "00:03:02"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just below the rejections",
+     "quote": "put our stop loss just below these rejections and our Target at the higher high area",
+     "t": "00:03:02"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the recent higher high",
+     "quote": "put our stop loss just below these rejections and our Target at the higher high area",
+     "t": "00:03:02"
+    }
+   ],
+   "gaps": [
+    "how the zone is drawn (wick or body) not defined",
+    "what counts as a rejection and 'strength' not defined",
+    "stop buffer not stated",
+    "no filter for sessions",
+    "position size and risk not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": ""
+  }
+ ]
+}

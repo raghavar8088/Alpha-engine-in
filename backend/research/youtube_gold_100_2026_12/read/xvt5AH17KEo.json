@@ -1,0 +1,118 @@
+{
+ "video": "xvt5AH17KEo",
+ "channel": "ChartTactix",
+ "title": "How to Trade Liquidity Sweeps (Beginner's Guide)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (wick-only sweep of a prior swing, corrective approach, then an engulfing candle), stop (the swept swing point) and exit (opposing liquidity or 1:2, 1:2 used in every example) are spoken; the timeframe is never named. Read in full (generic market, not gold-specific).",
+ "gave": "a one-timeframe liquidity-sweep reversal: wick-only sweep of a swing, corrective approach, engulfing entry, stop at the swept swing, 1:2",
+ "strategies": [
+  {
+   "long_entry": "Price sweeps a swing low leaving only wicks (no body close below), approached correctively; enter on a bullish engulfing candle.",
+   "short_entry": "Mirror: sweep of a swing high with only wicks, corrective approach, bearish engulfing candle.",
+   "confirmation": "Engulfing candle after the sweep; optionally a fair value gap that approached the level must first be disrespected (second example).",
+   "stop": "At the swing point that was swept (just beyond it).",
+   "target": "The opposing liquidity or 1:2; the examples use 1:2, 1:3 shown as an alternative.",
+   "rr": "1:2 (1:3 optional)",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Impulsive approach into the level; a body close beyond the swept level (that is a breakout).",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Examples only: 1:2 hit, one ran to about 1:3.5.",
+   "name": "Liquidity sweep reversal: wick-only sweep of a swing high/low, corrective approach, engulfing entry, stop at the swept swing, 1:2",
+   "category": "smc",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "Mark previous swing highs and lows. When price takes one out leaving only a wick (no body close beyond it) after approaching it correctively, enter on the next engulfing candle with the stop at the swept swing and a 1:2 target.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Swing levels",
+     "tag": "E",
+     "text": "Mark the previous swing highs and lows and wait for price to take one out.",
+     "quote": "identify your previous swing highs and your previous swing lows. Then simply wait for price to take out either one of those levels.",
+     "t": "00:07:47"
+    },
+    {
+     "kind": "filter",
+     "label": "Wick only",
+     "tag": "E",
+     "text": "The sweep must leave only a wick; no candle body closes beyond the swing point.",
+     "quote": "When price sweeps that swing high or that swing low, you only want price to leave behind a wick.",
+     "t": "00:07:47"
+    },
+    {
+     "kind": "filter",
+     "label": "Corrective",
+     "tag": "E",
+     "text": "Price must approach the swing point correctively, not impulsively.",
+     "quote": "You want price to approach that swing point correctively, not impulsively.",
+     "t": "00:08:29"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "Enter when an engulfing candle forms after the sweep.",
+     "quote": "Once that engulfing candle forms, that's your confirmation to enter the trade.",
+     "t": "00:08:29"
+    },
+    {
+     "kind": "stop",
+     "label": "Swept swing",
+     "tag": "E",
+     "text": "Stop at the swing point that was swept.",
+     "quote": "your stop loss at the swing point that was swept",
+     "t": "00:09:11"
+    },
+    {
+     "kind": "target",
+     "label": "Liquidity or 1:2",
+     "tag": "E",
+     "text": "Target the opposing liquidity or 1:2.",
+     "quote": "then target either the opposing liquidity or a 1:2 riskto-reward ratio",
+     "t": "00:09:11"
+    },
+    {
+     "kind": "target",
+     "label": "Default 1:2",
+     "tag": "I",
+     "text": "The examples all take profit at 1:2, which he calls solid and consistent, so 1:2 is the default.",
+     "quote": "which is why taking profits at 1 to two is still a solid and consistent approach",
+     "t": "00:11:58"
+    },
+    {
+     "kind": "filter",
+     "label": "FVG disrespected",
+     "tag": "I",
+     "text": "In the second example an approaching bearish fair value gap had to be disrespected before the engulfing entry (optional extra).",
+     "quote": "before we take this trade, we first want to see price disrespect that fair value gap before giving us an engulfing candle",
+     "t": "00:12:40"
+    }
+   ],
+   "gaps": [
+    "Timeframe is never stated",
+    "How far past the swing the stop sits ('just above/below') is not given",
+    "Swing high/low definition (bars either side) not given",
+    "'Corrective vs impulsive' approach is shown by eye, no measure",
+    "Engulfing definition (body vs full range) not given",
+    "Choice between opposing liquidity and 1:2 not settled; 1:2 used in examples",
+    "Whether the fair value gap condition is mandatory is unclear",
+    "No session filter, no max trades"
+   ],
+   "similar_existing": [
+    "SB-06",
+    "BG-01",
+    "DT-08"
+   ],
+   "similar_note": "Close to SB-06 (sweep at a level with a rejection trigger); differs by the wick-only rule, corrective approach and engulfing trigger."
+  }
+ ]
+}

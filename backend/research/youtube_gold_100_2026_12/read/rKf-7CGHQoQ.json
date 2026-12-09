@@ -1,0 +1,162 @@
+{
+ "video": "rKf-7CGHQoQ",
+ "channel": "Stockraft",
+ "title": "One 4Hr Candle = Secret 5 min Trade inside | Daily + 4hr + 5min Strategy",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Daily bias from the colour of the first 4-hour candle, then a 5-minute close back through the next 4-hour candle's opening price after price has swept the other side of it, stop beyond the swing, target the opposite liquidity or 1:2 are all spoken. He names gold as the market he trades it on; the exact hour that starts the day and the sweep size are not defined.",
+ "gave": "First 4-hour candle of the daily candle sets the side; in each later 4-hour candle enter when price returns through that candle's open after dipping beyond it (mirror for shorts), stop beyond the swing, target the opposite liquidity or 1:2.",
+ "strategies": [
+  {
+   "name": "Daily first-4-hour-candle bias; a 5-minute close back through the later 4-hour open after a sweep, swing stop, 1:2 or opposite liquidity",
+   "category": "smc",
+   "timeframes": [
+    "1d",
+    "4h",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "PO3 by XO (TradingView)",
+     "settings": "higher timeframe set to daily; only draws the 4-hour candle box and opening line"
+    }
+   ],
+   "summary": "The first 4-hour candle of the day is left to close; if it closes bullish only longs are looked for, if bearish only shorts. In each later 4-hour candle he waits for price to trade beyond that candle's open (below it for longs), then enters when a 5-minute candle closes back across the open, with the stop beyond the swing wick and the target the opposite-side liquidity or 1:2.",
+   "long_entry": "On a bullish day: price goes below the new 4-hour candle's opening price (liquidity sweep), then a candle closes back above the open; enter there",
+   "short_entry": "On a bearish day: price goes above the new 4-hour candle's opening price, then a candle closes back below the open; enter there",
+   "confirmation": "5-minute candle close back across the 4-hour open",
+   "stop": "Beyond the wick / swing low (long) or swing high (short) of the sweep",
+   "target": "Opposite-side liquidity (the next swing) if there is one, otherwise 1:2",
+   "rr": "1:2 minimum",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Any; New York is the highest-momentum session",
+   "market_conditions": "Day must have a clear first-4-hour-candle colour",
+   "avoid": "Waiting (no trade) while price stays on the wrong side of the 4-hour open; counter-bias trades",
+   "reentry": "Examples show a second setup in the same day",
+   "max_trades": "He says not to take many trades, only the important setups",
+   "risk_rules": "not stated",
+   "claims": "He says the first 4-hour candle's colour holds for the rest of the day about 80% of the time",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Bullish bias",
+     "tag": "E",
+     "text": "Bullish day needs the first 4-hour candle to close green.",
+     "quote": "pharst phor aavar kaindal hamen hamaaraa chaahie green bulish kloj honaa chaahie agar hamen bulish tred lenaa hai",
+     "t": "00:02:13"
+    },
+    {
+     "kind": "setup",
+     "label": "Bearish bias",
+     "tag": "E",
+     "text": "Bearish day needs the first 4-hour candle to close red.",
+     "quote": "agar bayarish tred lenaa hai d pharst phor ovar kaindal hamen beyarish lenaa hai",
+     "t": "00:02:13"
+    },
+    {
+     "kind": "filter",
+     "label": "Bias only",
+     "tag": "E",
+     "text": "Trade only in the bias direction, counter moves are ignored.",
+     "quote": "kaisaa bhee bulish moov aae hamen phark naheen parataa hamen chaahie bayarish moov vaalaa tred",
+     "t": "00:07:57"
+    },
+    {
+     "kind": "filter",
+     "label": "Wait above open",
+     "tag": "E",
+     "text": "On a bullish day while price is above the new 4-hour candle's open, wait and take no trade.",
+     "quote": "kaindal kaa jo opaning praais hai usake agar oopar rahataa hai ham log vet karenge koee tred naheen lenge",
+     "t": "00:03:42"
+    },
+    {
+     "kind": "setup",
+     "label": "Sweep below open",
+     "tag": "E",
+     "text": "Longs only after price has dropped below the new 4-hour candle's opening price.",
+     "quote": "hamaaraa baaing sirph aur sirph hogaa bulish phor aavar kaindal ke opan ke neeche hamaaraa baaing banegaa",
+     "t": "00:03:42"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Enter long when price comes back above the open and closes there after the sweep.",
+     "quote": "likviditee sveep hone ke baad jaise hee praais is opan praais ke oopar aake kloj de detaa hai hamen vaheen pe entree kar lenaa hai",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5-minute trigger",
+     "tag": "I",
+     "text": "The close is read on the 5-minute chart; the 4-hour candle gives the side and the 5-minute candle the timing.",
+     "quote": "lekin ek 5 minat taaim phrem kaa kaindal aapako bataaegaa ki karanaa kyaa hai kab karanaa hai",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "On a bearish day sell when price is above the open (sweep) and then closes back below it.",
+     "quote": "kahaan pe aap sel trigar hogaa opan praais ke oopar jab praais chalaa jaaegaa vahaan pe likviditee sveep ho jaaegaa",
+     "t": "00:05:50"
+    },
+    {
+     "kind": "entry",
+     "label": "Short close back",
+     "tag": "E",
+     "text": "Enter once the close back below the open is seen.",
+     "quote": "end den aap vaheen pe ghusoge stop ab entree yahaan pe klojing jaise milaa end stop los lagaaoge",
+     "t": "00:06:33"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Long stop under the wick or swing low.",
+     "quote": "end hamaaraa jo stop los banegaa ye jo veek hai yaa phir sving lo hai usake neeche hamaaraa stop los rahegaa",
+     "t": "00:05:50"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short stop above the swing high.",
+     "quote": "stop los lagaaoge sving haaee ke oopar end taaraget karoge agar oojit saaid likviditee rahegaa vahaan pe yaa phir 1:2",
+     "t": "00:06:33"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the opposite-side liquidity if there is any, otherwise take 1:2.",
+     "quote": "taaraget karenge 1:2 end den jo kaindal oojit saaid likviditee agar rahegaa to oojit saaid likviditee taaraget karenge naheen to 1:2 leke ham log nikal jaaenge",
+     "t": "00:05:50"
+    },
+    {
+     "kind": "management",
+     "label": "Few trades",
+     "tag": "E",
+     "text": "Do not take many trades, only important setups.",
+     "quote": "jyaadaa tred naheen lenaa lenaa hai inportent treds hee ham lenge",
+     "t": "00:03:00"
+    }
+   ],
+   "gaps": [
+    "Which clock hour starts the 'daily' candle and its first 4-hour candle is not stated (the indicator draws it)",
+    "How far price must go beyond the 4-hour open to count as the sweep is not defined",
+    "Whether the entry candle must be a 5-minute close or may be any lower-timeframe close is only implied",
+    "How far beyond the swing the stop sits ('with some buffer') is not given",
+    "What counts as the 'opposite-side liquidity' target (which swing) is not defined",
+    "He mentions a Fibonacci 0.5-0.6 discount zone in the examples but never states it as a required rule",
+    "Whether more than one trade per day or per 4-hour candle is allowed is not defined (examples show two on one day)"
+   ],
+   "similar_existing": [
+    "MH-01"
+   ],
+   "similar_note": "MH-01 also uses a higher-timeframe candle's reversal or continuation; this one is the first-4-hour-candle colour plus a 5-minute close back through each later 4-hour open"
+  }
+ ]
+}

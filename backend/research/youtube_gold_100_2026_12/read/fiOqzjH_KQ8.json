@@ -1,0 +1,46 @@
+{
+  "video": "fiOqzjH_KQ8", "channel": "Lukassen Tutorials", "title": "5 Minute Simple Trading Strategy Using 50 EMA, 200 EMA, and RSI (2022)", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. Generic 5-minute (crypto-style) EMA 50/200 breakthrough plus Stochastic RSI filter with a 1.5R target, but the stop is 'where most retail traders place theirs, a little beyond' - a judgement, never a rule - and the Stochastic RSI settings and 'oversold/overbought' reading are loose. Found for gold; the video is not gold specific.",
+  "gave": "A 5-minute EMA 50/200 breakthrough, wait 2-3 candle closes, Stochastic RSI confirmation, stop beyond the 'retail stop' area, at least 1.5R with a manual trailing stop",
+  "strategies": [
+    {
+      "name": "5-minute EMA 50/200 break through both lines, 2-3 closes later, Stochastic RSI not at the extreme against it, at least 1.5R",
+      "category": "intraday",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "EMA", "settings": "50 and 200, close"}, {"name": "Stochastic RSI", "settings": "default"}],
+      "summary": "Trade only breakthroughs where price has gone through both EMAs and is moving away from them. Wait two or three candle closes, enter if the Stochastic RSI is not already at the extreme that implies a pullback, with a 1.5R target and a manually trailed stop.",
+      "long_entry": "Price breaks up through the 50 EMA then the 200 EMA; after two or three candle closes above, buy if the Stochastic RSI is not overbought (mirror of the short rule; the speaker shows mostly shorts).",
+      "short_entry": "Price breaks down through the 50 EMA and then the 200 EMA; after two or three candle closes below, sell when the Stochastic RSI is in the overbought area (not oversold).",
+      "confirmation": "Stochastic RSI position; a retest of the EMA with a wick is allowed, a retest with a body closing back through is not.",
+      "stop": "Placed a little beyond where most retail traders would put it (beyond the recent candles or the 200 EMA) - not defined",
+      "target": "At least 1.5R; optional manual trailing stop for more",
+      "rr": "1.5 minimum",
+      "trailing": "Manually move the stop with the trade as it goes in profit; no rule given",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Not between the two EMAs, not when price clings to an EMA for a long time",
+      "avoid": "Trading between the 50 and 200 EMA; entries where the Stochastic RSI implies a bounce back to the EMAs",
+      "reentry": "not stated",
+      "max_trades": "Expects 2 or maybe 3 trades a day",
+      "risk_rules": "not stated",
+      "claims": "Example trades of 1.6-8 percent (crypto), with margin 8-16 percent",
+      "rules": [
+        {"kind": "setup", "label": "EMAs", "tag": "E", "text": "Two EMAs, 50 and 200.", "quote": "you want to go over to the second ema and change the length to 200", "t": "00:00:46"},
+        {"kind": "filter", "label": "No middle", "tag": "E", "text": "Never trade while price is between the two EMAs.", "quote": "one of the rules for this strategy is that you don't trade within the emas", "t": "00:01:31"},
+        {"kind": "setup", "label": "Break both", "tag": "E", "text": "Look for price going through both EMAs, away from the other one, in a decent time span.", "quote": "we're looking for the moments where the price went either through both of the emas in a decent time span", "t": "00:02:15"},
+        {"kind": "entry", "label": "Wait closes", "tag": "E", "text": "Enter two or three candle closes after the breakthrough candle.", "quote": "now what you want to do is to wait either two or three candle closes after the breakthrough", "t": "00:03:42"},
+        {"kind": "filter", "label": "StochRSI skip", "tag": "E", "text": "Do not buy when the Stochastic RSI is in the zone that implies price will go back to the EMAs.", "quote": "because the stochastic rsi is in the oversold territory which implies that the price will go back up you won't buy into the trade", "t": "00:02:59"},
+        {"kind": "entry", "label": "Short on top", "tag": "E", "text": "Short when the Stochastic RSI is in the overbought zone and price is below the EMAs.", "quote": "the stochastic rsi is actually in the overbought territory so once again you could open up your short position", "t": "00:09:22"},
+        {"kind": "filter", "label": "Wick retest", "tag": "E", "text": "A retest with a wick may be entered; a retest whose body closes back through the EMA is not.", "quote": "if there's a retest with a wick you're allowed to enter", "t": "00:11:32"},
+        {"kind": "stop", "label": "Retail stop", "tag": "E", "text": "Stop slightly beyond where most retail traders would place theirs (not defined in price terms).", "quote": "the price or below the price where i think that most retail traders will set their stop loss", "t": "00:04:25"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Take profit at least 1.5 times the risk.", "quote": "if you set your take profit at least 1.5 and that's right here", "t": "00:04:25"},
+        {"kind": "management", "label": "Trail", "tag": "E", "text": "Move the stop manually with the trade as it goes into profit.", "quote": "when your trade goes down you're actually going to move your stop loss with the trade", "t": "00:05:07"}
+      ],
+      "gaps": ["The stop is a judgement ('where most retail traders set it, a little beyond')", "Stochastic RSI settings are 'basic' and the overbought/oversold levels are misspoken in the captions (80/20 implied)", "How far price must be beyond the EMAs and what a 'decent time span' is are not defined", "Two or three closes is a choice, not one number", "Long side is only implied by symmetry", "Trailing stop has no rule", "Not gold specific; no session"],
+      "similar_existing": ["TQ-02", "TQ-05"],
+      "similar_note": "Same family as TQ-02 (EMA 50/200) and TQ-05 (Stochastic RSI plus EMA) but trades the break through both EMAs after 2-3 closes."
+    }
+  ]
+}

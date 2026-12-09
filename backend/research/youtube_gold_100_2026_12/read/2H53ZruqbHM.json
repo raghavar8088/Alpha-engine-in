@@ -1,0 +1,10 @@
+{
+ "video": "2H53ZruqbHM",
+ "channel": "TRADING OF DK",
+ "title": "One of the Most Accurate Scalping Indicators on TradingView!",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full. The signal comes from an unnamed TradingView 'scalping indicator' (blue entry line, red stop line) whose formula is not given; only a few input changes are mentioned. 3-minute gold, green/red candle confirm, stop at the indicator's red line, 1:1.5 target, but the trigger cannot be rebuilt.",
+ "gave": "A 3-minute gold scalp from a closed/unnamed indicator's signal with 1:1.5 target",
+ "strategies": []
+}

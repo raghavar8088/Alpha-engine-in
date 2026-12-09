@@ -1,0 +1,254 @@
+{
+ "video": "yksbmOyDvro",
+ "channel": "Forex Strategy Explorer",
+ "title": "Powerfull 1 Min , 5 Min , 15 Min Gold Scalping Strategy To Make Money Trading",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Two methods that share the entry (EMA 10/20 trend, RSI 8 pullback re-cross of 40/60, candle close) and differ only in the stop (last swing vs ATR bands 1.5); both give a 1:2 target. Entry timeframe 1 minute (also stated to work on 5 and 15). Captions in the second method print 'level of 44' for the buy cross, which is read as the 40 of the first method.",
+ "gave": "A 1-minute EMA 10/20 trend with an RSI (8) pullback re-cross of 40 (60) scalp, stop at the last swing or at the ATR bands (1.5), 1:2",
+ "strategies": [
+  {
+   "long_entry": "EMA 10 above EMA 20; RSI (8) enters 26-39 and crosses back above 40 without touching below 25; the bullish candle closes, enter",
+   "short_entry": "EMA 10 below EMA 20; RSI enters 61-74 and crosses back below 60 without going above 75; the bearish candle closes, enter",
+   "confirmation": "Trend still intact and the candle bullish (bearish)",
+   "stop": "Slightly below the last low point (above the last high point for sells)",
+   "target": "1:2",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Back-test of 31 trial runs: 19 wins and 12 stop losses (a claim, not our result)",
+   "name": "Gold 1-minute EMA 10/20 trend, RSI (8) pullback re-cross of 40 (60) and a trend-coloured candle close; stop at the last swing, 1:2",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "10 and 20, close (MA ribbon)"
+    },
+    {
+     "name": "RSI",
+     "settings": "length 8, bands 60/40 plus lines at 75/25"
+    }
+   ],
+   "summary": "Trade in the direction of the EMA 10/20 order. After RSI dips into 26-39 and crosses back above 40 (mirror 61-74 and below 60) and a candle of the trend's colour closes, enter at its close with the stop at the last swing and a 1:2 target.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Bullish trend when EMA 10 is above (crosses above) EMA 20, bearish when below.",
+     "quote": "when the EMA 10 crosses or is above the EMA 20 it indicates a bullish Trend",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "RSI length",
+     "tag": "E",
+     "text": "RSI length 8 with bands at 60/40 and extra lines at 75/25.",
+     "quote": "change the length of RSI to 8",
+     "t": "00:02:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy pullback",
+     "tag": "E",
+     "text": "In a bullish trend wait for RSI to enter the 26-39 area and then cross back up through 40.",
+     "quote": "wait for the RSI line to enter the area between the levels of 26 to 39 then wait for the signal line to cross the level of 40",
+     "t": "00:03:45"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell pullback",
+     "tag": "E",
+     "text": "In a bearish trend wait for RSI to enter 61-74 and then cross back down through 60.",
+     "quote": "wait for the RSI line to enter the area between the levels of 61 to 74 then wait for the signal line to cross the level of 60 downwards",
+     "t": "00:03:45"
+    },
+    {
+     "kind": "filter",
+     "label": "Cancel",
+     "tag": "E",
+     "text": "Cancel the setup if RSI falls below 25 (buys) or rises above 75 (sells) during the pullback.",
+     "quote": "ensure that the RSI signal line doesn't cross or rise above the level of 75 during this process",
+     "t": "00:04:27"
+    },
+    {
+     "kind": "entry",
+     "label": "Candle close",
+     "tag": "E",
+     "text": "The trend must still be in place and the signal candle must be of the trade's colour; enter after it closes.",
+     "quote": "the level of 25 cancel the buy setup five ensure that the trend is still bullish and the Candlestick formed is bullish",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing stop",
+     "tag": "E",
+     "text": "Stop slightly below the last low (above the last high).",
+     "quote": "place the stop loss slightly below the last low point",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Take profit at a 1:2 risk to reward.",
+     "quote": "Target take profit with a risk to reward ratio of 1 to2",
+     "t": "00:08:48"
+    }
+   ],
+   "gaps": [
+    "Whether the EMA 10/20 trend needs a fresh cross or just the 10 above the 20",
+    "RSI 'signal line' is the plain RSI; the cross level is read as 40 / 60",
+    "Candle must be bullish (bearish) means close above (below) open, taken as such",
+    "'Last low point' / 'last high point' (the swing used for the stop) is not defined by bar count",
+    "Session and trade count not stated; applies to 1, 5 and 15 minutes with no differences stated",
+    "Whether a stop-order or a market order is used at the candle close is not stated"
+   ],
+   "similar_existing": [
+    "XI-03",
+    "XS-01"
+   ],
+   "similar_note": "Related to the EMA-cross scalps XS-01 and XI-03 but the trigger here is an RSI (8) pullback re-cross of 40/60 with a swing stop and fixed 1:2."
+  },
+  {
+   "long_entry": "As the first method",
+   "short_entry": "As the first method",
+   "confirmation": "not stated",
+   "stop": "At the bottom line of the ATR bands (top line for sells)",
+   "target": "1:2",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Back-test of 31 trial runs: 19 wins and 12 stop losses (a claim, not our result)",
+   "name": "Same entry with the stop at the lower (upper) ATR band (scale factor 1.5), 1:2",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "10 and 20, close (MA ribbon)"
+    },
+    {
+     "name": "RSI",
+     "settings": "length 8, bands 60/40 plus lines at 75/25"
+    },
+    {
+     "name": "ATR Bands",
+     "settings": "scale factor 1.5"
+    }
+   ],
+   "summary": "Identical entry to the first method; the stop goes on the opposite ATR band (factor 1.5) instead of the last swing and the target is 1:2.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Bullish trend when EMA 10 is above (crosses above) EMA 20, bearish when below.",
+     "quote": "when the EMA 10 crosses or is above the EMA 20 it indicates a bullish Trend",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "RSI length",
+     "tag": "E",
+     "text": "RSI length 8 with bands at 60/40 and extra lines at 75/25.",
+     "quote": "change the length of RSI to 8",
+     "t": "00:02:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy pullback",
+     "tag": "E",
+     "text": "In a bullish trend wait for RSI to enter the 26-39 area and then cross back up through 40.",
+     "quote": "wait for the RSI line to enter the area between the levels of 26 to 39 then wait for the signal line to cross the level of 40",
+     "t": "00:03:45"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell pullback",
+     "tag": "E",
+     "text": "In a bearish trend wait for RSI to enter 61-74 and then cross back down through 60.",
+     "quote": "wait for the RSI line to enter the area between the levels of 61 to 74 then wait for the signal line to cross the level of 60 downwards",
+     "t": "00:03:45"
+    },
+    {
+     "kind": "filter",
+     "label": "Cancel",
+     "tag": "E",
+     "text": "Cancel the setup if RSI falls below 25 (buys) or rises above 75 (sells) during the pullback.",
+     "quote": "ensure that the RSI signal line doesn't cross or rise above the level of 75 during this process",
+     "t": "00:04:27"
+    },
+    {
+     "kind": "entry",
+     "label": "Candle close",
+     "tag": "E",
+     "text": "The trend must still be in place and the signal candle must be of the trade's colour; enter after it closes.",
+     "quote": "the level of 25 cancel the buy setup five ensure that the trend is still bullish and the Candlestick formed is bullish",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "setup",
+     "label": "ATR bands",
+     "tag": "E",
+     "text": "Add ATR Bands with scale factor 1.5.",
+     "quote": "change the ATR band scale factor to 1.5",
+     "t": "00:07:24"
+    },
+    {
+     "kind": "stop",
+     "label": "ATR stop",
+     "tag": "E",
+     "text": "Stop at the bottom line of the ATR bands (top line for sells).",
+     "quote": "place the stop loss at the bottom line of the at bands",
+     "t": "00:08:07"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Take profit at a 1:2 risk to reward.",
+     "quote": "Target take profit with a risk to reward ratio of 1 to2",
+     "t": "00:08:48"
+    }
+   ],
+   "gaps": [
+    "Whether the EMA 10/20 trend needs a fresh cross or just the 10 above the 20",
+    "RSI 'signal line' is the plain RSI; the cross level is read as 40 / 60",
+    "Candle must be bullish (bearish) means close above (below) open, taken as such",
+    "'Last low point' / 'last high point' (the swing used for the stop) is not defined by bar count",
+    "Session and trade count not stated; applies to 1, 5 and 15 minutes with no differences stated",
+    "Whether a stop-order or a market order is used at the candle close is not stated",
+    "ATR length of the bands is not stated (indicator default assumed)"
+   ],
+   "similar_existing": [
+    "XI-03",
+    "XS-01"
+   ],
+   "similar_note": "Same as the first method but with the ATR-band stop."
+  }
+ ]
+}

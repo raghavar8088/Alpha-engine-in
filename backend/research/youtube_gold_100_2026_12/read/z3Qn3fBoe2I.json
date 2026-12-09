@@ -1,0 +1,123 @@
+{
+ "video": "z3Qn3fBoe2I",
+ "channel": "Jesse Rogers | Casper Trading",
+ "title": "The Best Volume Profile Strategy (That Actually Works)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "The trigger needs the trader to judge a 'trap scenario' (P or B profile made by smart money exiting, not entering) which he explains by eye and never defines with numbers. Entry (close back through the point of control), stop (just beyond the point of control) and target (end of the low volume node) are spoken. Shown on ES futures; read in full.",
+ "gave": "The 'vacuum method': a fake-out of a P/B shaped volume profile, entry on a close back through the point of control, stop just beyond it, target the end of the low volume node, trailed stop",
+ "strategies": [
+  {
+   "name": "Volume profile vacuum: fake P/B profile, close back through the point of control, stop beyond it, target the end of the low volume node, trail",
+   "category": "smc",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Volume profile",
+     "settings": "point of control, value area high/low (70%), drawn from the swing leg"
+    }
+   ],
+   "summary": "Spot a P or B shaped profile that looks like a trap (smart money covering, not entering). When price closes back through the point of control against the profile's apparent direction, enter, stop just beyond the point of control, aim for the end of the low volume node, and trail the stop under each candle.",
+   "long_entry": "Mirror of the short: a fake B profile, price closes back above the point of control",
+   "short_entry": "After a fake P profile (trapped buyers) price closes under the point of control",
+   "confirmation": "not stated",
+   "stop": "Just beyond the point of control",
+   "target": "End of the low volume node",
+   "rr": "not stated",
+   "trailing": "Under each candle",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "Takes the setup again after a stop when price retests the POC and closes back through",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Turned 9,000 dollars into over 170,000 in under 90 days (claim); example trades 1R loss then 4R, and 6.7R to 7.3R with the trail",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Profile shape",
+     "tag": "E",
+     "text": "Look for a P or B shaped volume profile that matches a trap scenario.",
+     "quote": "Now, our goal here is to identify a P or a B shape profile matching trap scenarios and we'll get over to those scenarios in step number two",
+     "t": "00:04:13"
+    },
+    {
+     "kind": "filter",
+     "label": "Defensive move",
+     "tag": "E",
+     "text": "The move must have been made by smart money covering or exiting (a defensive move), which is likely to fail.",
+     "quote": "a defensive move, again, is when smart money is just covering or getting out of their trades",
+     "t": "00:06:57"
+    },
+    {
+     "kind": "session",
+     "label": "Early session",
+     "tag": "E",
+     "text": "These setups tend to come early in the day when regular hours open at 9:30.",
+     "quote": "oftentimes these setups happen very early in the day because the smart money is getting back active in the markets with the regular trading hours at 9:30",
+     "t": "00:11:23"
+    },
+    {
+     "kind": "entry",
+     "label": "POC fails",
+     "tag": "E",
+     "text": "Entry trigger: the point of control fails (a close back through it).",
+     "quote": "and then you want to see the point of control fail.",
+     "t": "00:15:44"
+    },
+    {
+     "kind": "entry",
+     "label": "Short example",
+     "tag": "I",
+     "text": "Short: a candle closes under the point of control after the fake P profile; short on that close.",
+     "quote": "So, what you would have done at that moment is you'd have gotten to a short right here",
+     "t": "00:17:48"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop at POC",
+     "tag": "E",
+     "text": "Stop just beyond the point of control.",
+     "quote": "you're just going to put your stop right below that point of control",
+     "t": "00:16:24"
+    },
+    {
+     "kind": "target",
+     "label": "Low volume node",
+     "tag": "E",
+     "text": "Target the end of the low volume node.",
+     "quote": "and you're just going to target the end of the low volume node.",
+     "t": "00:16:24"
+    },
+    {
+     "kind": "management",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Trail the stop under each candle instead of taking full profit at the level.",
+     "quote": "I'm just going to trail my stops up under each candle.",
+     "t": "00:21:22"
+    }
+   ],
+   "gaps": [
+    "The trap scenario (end-of-day covering, news spike, overnight unwind) and 'offensive vs defensive' are judged by eye; no numbers",
+    "Narrowness of the consolidation ('pretty narrow relative to the whole move') is not quantified",
+    "Which swing leg the profile is drawn from is chosen by eye",
+    "Whether a bar close or a touch of the point of control triggers is only shown by example (close)",
+    "Stop is 'just' beyond the point of control, buffer not stated; he also uses the value area low as a stop in one example",
+    "Trail is under each candle, no exact rule for when it starts",
+    "Shown on ES with real volume; gold 1-minute candle volume would have to build the profile",
+    "No session or max trade count; reentry after a stop is shown (retest of the POC again)"
+   ],
+   "similar_existing": [
+    "CA-01",
+    "PAV-01",
+    "BB-09"
+   ],
+   "similar_note": "Volume-profile family like CA-01/PAV-01; this one fades a P/B profile on a point of control reclaim with a stop at the POC."
+  }
+ ]
+}

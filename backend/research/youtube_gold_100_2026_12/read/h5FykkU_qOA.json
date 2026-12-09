@@ -1,0 +1,100 @@
+{
+ "video": "h5FykkU_qOA",
+ "channel": "Tradesharpe",
+ "title": "My 15-Min Forex Scalping Strategy EXPOSED With 75-85% Winrate!",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "The trigger depends on hand-marked support/resistance and a 'clean candle trading zone' that is judged by eye, and the target is 'the next resistance'. Stop is given (below the confirming candle). Read the whole video; one chart example.",
+ "gave": "A 15-minute bias-plus-zone method: previous daily and 4H candle direction sets the bias, then a 15-minute close above resistance in a clean zone followed by a break of its high.",
+ "strategies": [
+  {
+   "name": "15m trend-bias breakout of resistance inside a clean zone, stop below the closing candle, target next resistance",
+   "category": "price_action",
+   "timeframes": [
+    "15m",
+    "1h",
+    "4h",
+    "1d"
+   ],
+   "indicators": [],
+   "summary": "The bias is bullish only if the previous daily and previous 4H candles both closed bullish (bearish likewise), and only that direction is traded in a 1-hour window around London or New York. A buy needs a 15-minute candle closing above a marked resistance inside a clean, low-obstruction zone, then the next candle breaking its high.",
+   "long_entry": "15m bullish close above resistance in a clean zone, then break of its high",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Below the candle that closed above resistance",
+   "target": "Next resistance",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "1h before to 1h after London or NY",
+   "market_conditions": "not stated",
+   "avoid": "Mixed bias days",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "75-85% win rate claimed",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Bias",
+     "tag": "E",
+     "text": "Bias is bearish if the previous daily and 4H candles closed bearish, bullish if both closed bullish; trade only that way.",
+     "quote": "if previous daily candle is closing bearish and previous 4-Hour candle is closing cling bearish that will equal a bearish bias",
+     "t": "00:03:42"
+    },
+    {
+     "kind": "session",
+     "label": "Window",
+     "tag": "E",
+     "text": "Trade only 1 hour before to 1 hour after the London or NY session.",
+     "quote": "trading in the session Time 1 hour before and 1 hour after that's your window",
+     "t": "00:02:57"
+    },
+    {
+     "kind": "setup",
+     "label": "Clean zone",
+     "tag": "E",
+     "text": "Need a clean-candle trading zone above the resistance with no obstruction.",
+     "quote": "what we need is we just need a clean candle Trading Zone",
+     "t": "00:05:05"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "A 15-minute candle closes bullish above the resistance in the zone, then enter when the next candle breaks its high.",
+     "quote": "we need a 15minute candle closing bullish in our Trading Zone like this closing above we need the next candle to then break the high",
+     "t": "00:07:10"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the candle that closed above the resistance.",
+     "quote": "stop loss will go below the candle that closed below",
+     "t": "00:07:10"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at the next resistance.",
+     "quote": "you can take the entry to the next resistance",
+     "t": "00:07:10"
+    }
+   ],
+   "gaps": [
+    "Support and resistance are hand-marked from daily down to 15m with no rule",
+    "'Clean candle trading zone' and 'resistance obstruction' are judgement calls",
+    "Which candle exactly holds the stop ('closed below') and any buffer",
+    "Target is the next resistance, partial or runner is offered as optional",
+    "Sell side only implied by mirror",
+    "No bottom-wick rule defined although he prefers one",
+    "No time-out other than session end"
+   ],
+   "similar_existing": [],
+   "similar_note": "Needs discretionary S/R; no match."
+  }
+ ]
+}

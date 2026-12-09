@@ -1,0 +1,105 @@
+{
+ "video": "Y8efWZ2M1y8",
+ "channel": "Tori Trades",
+ "title": "How To Trade TRENDLINES (Full Guide)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry is the break of a hand-drawn three-touch trend line and the exit is a break of a steeper 'safety line', but both lines come from a judgement-based multi-timeframe drawing method with no numeric definition, and no separate stop price is given. Read the whole transcript (about 45 min, the rest is basics and advertising).",
+ "gave": "A 4-hour three-touch-point trend line break entered at the break, closed when price breaks a steeper safety line.",
+ "strategies": [
+  {
+   "name": "4-hour three-touch trend line break, closed on a break of the steeper safety line",
+   "category": "price_action",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [],
+   "summary": "Draw trend lines top-down (monthly to 4 hour) that touch as many points as possible without price crossing them. When price breaks a three-touch line, enter, and draw a steeper safety line from the latest touch point; close the trade when price breaks the safety line.",
+   "long_entry": "Enter when price breaks a downward three-touch trend line (mirror for shorts on an upward line).",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "The safety line is said to keep risk low; no price or distance is given.",
+   "target": "No target; closed when price breaks the safety line.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated (speaker trades futures)",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "Common rule quoted: risk no more than 1 to 3% per trade.",
+   "claims": "Speaker claims about half a million dollars of profits over 10 years (a claim).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Trend line",
+     "tag": "E",
+     "text": "Lines must touch as many points as possible with no price crossing them.",
+     "quote": "we also capture as many touch points as possible, but without having price poke through or intersect",
+     "t": "00:31:04"
+    },
+    {
+     "kind": "setup",
+     "label": "Steeper line",
+     "tag": "E",
+     "text": "A steeper line starts from the most recent touch point.",
+     "quote": "always utilize the most recent touch point as your new point A for the new trend line",
+     "t": "00:32:29"
+    },
+    {
+     "kind": "timeframe",
+     "label": "4 hour",
+     "tag": "E",
+     "text": "The speaker stops the top-down drawing at the 4 hour chart, his trading time frame.",
+     "quote": "this is the time frame that I trade in. So when I do my top down analysis, I go from monthly, weekly, daily, and then I stop in the 4 hour",
+     "t": "00:34:33"
+    },
+    {
+     "kind": "entry",
+     "label": "Break",
+     "tag": "E",
+     "text": "Enter on the break of the three-touch trend line.",
+     "quote": "We know that this signifies an entry.",
+     "t": "00:35:55"
+    },
+    {
+     "kind": "stop",
+     "label": "Safety line",
+     "tag": "I",
+     "text": "The steeper safety line acts as the risk limit; its break is the exit.",
+     "quote": "this line is called our safety line. This line will keep our risk low.",
+     "t": "00:35:55"
+    },
+    {
+     "kind": "exit",
+     "label": "Safety break",
+     "tag": "E",
+     "text": "Close the trade when price breaks the safety line.",
+     "quote": "So, we know if price breaks our safety line, that's our indication to close our trade.",
+     "t": "00:36:37"
+    },
+    {
+     "kind": "risk",
+     "label": "Risk",
+     "tag": "E",
+     "text": "Risk no more than 1 to 3 percent per trade.",
+     "quote": "A common rule that most traders use is risking no more than 1 to 3% of your capital per trade.",
+     "t": "00:28:16"
+    }
+   ],
+   "gaps": [
+    "Whether the break needs a candle close or a touch is not stated",
+    "Which line counts as a three-touch line and how steep the safety line must be is a hand-drawn judgement",
+    "No stop price or distance at entry",
+    "No profit target",
+    "Gold is not mentioned (generic, other markets shown)"
+   ],
+   "similar_existing": [
+    "TNK-01"
+   ],
+   "similar_note": "Close to TNK-01 (4-hour close through a trend line) but this one exits on a steeper-line break and has no fixed stop."
+  }
+ ]
+}

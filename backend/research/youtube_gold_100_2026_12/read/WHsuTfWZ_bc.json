@@ -1,0 +1,46 @@
+{
+  "video": "WHsuTfWZ_bc", "channel": "The Simplified Trader", "title": "The 4H Candle Secret Nobody Talks About (4H → 15M Strategy)", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. Gives gold times (2:00 a.m. New York 4-hour information candle, 6:00 a.m. candle as the window), an objective context (the information candle trades beyond the previous candle high or low and closes back inside), a 15-minute CISD entry, a stop beyond the CISD invalidation and a fixed 2R. The swing-point, fair value gap and order block variants of the context are left undefined and are listed as gaps, not used.",
+  "gave": "A 4-hour information candle (2:00 a.m. New York for gold) that sweeps the previous candle's high or low and closes back, then a 15-minute change in state of delivery in the next 4-hour window; stop beyond the CISD, 2R",
+  "strategies": [
+    {
+      "name": "Gold 4-hour 2:00 a.m. New York candle sweep of the previous candle's high (low) closing back, 15-minute CISD in the 6:00-10:00 a.m. window; stop beyond the CISD, 2R",
+      "category": "smc",
+      "timeframes": ["4h", "15m"],
+      "indicators": [{"name": "Candles", "settings": "4-hour and 15-minute, no indicator"}],
+      "summary": "The 4-hour candle that opens at 2:00 a.m. New York time (gold) is only an information candle. If it trades beyond the previous candle's high (low) and closes back inside, the next 4-hour candle is expected to expand the other way. On the 15-minute chart a close back through the down-close (up-close) candles that made the low (high) is the entry, with the stop beyond that shift and a target of 2R.",
+      "long_entry": "Context: the 2:00 a.m. candle trades below the previous candle low, rejects and closes back above. In the 6:00 a.m. window, a 15-minute candle closes above the series of down-close candles that made the low (CISD); enter at the market on that close.",
+      "short_entry": "Mirror: the 2:00 a.m. candle trades above the previous candle high, rejects and closes back below; a 15-minute candle closes below the series of up-close candles that made the high.",
+      "confirmation": "The 15-minute change in state of delivery in the direction of the expected expansion; the order block around the shift (a retest of it) is an alternative entry.",
+      "stop": "Beyond the point that invalidates the CISD (examples: at the wick or at the body, covering the high for shorts).",
+      "target": "2R (minimum 2R); in the gold example a draw on liquidity (equal lows) was also marked, 1.91R stretched to 2R.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "Information candle 2:00-6:00 a.m. New York, trade window 6:00-10:00 a.m. New York (gold and futures are one hour later than currencies, which use 1:00 a.m. and 5:00-9:00 a.m.).",
+      "market_conditions": "Only on days when the information candle gives the rejection; otherwise no trade.",
+      "avoid": "Does not enter before the information candle has closed; does not chase the market after the window.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "No win rate given; one loss and two wins are shown as examples.",
+      "rules": [
+        {"kind": "timeframe", "label": "Timeframes", "tag": "E", "text": "4-hour chart for context, 15-minute chart for execution.", "quote": "For this model, I'm using the 4-hour chart for context and the 15-minute chart for execution.", "t": "00:01:28"},
+        {"kind": "session", "label": "Gold times", "tag": "E", "text": "For gold the information candle is the 2:00 a.m. candle and the trade candle the 6:00 a.m. candle.", "quote": "a.m. candle as my info candle, I'm looking at the 2:00 a.m. candle. And instead of trading the 5:00 a.m. candle, I am simply trading the 6:00 a.m. candle.", "t": "00:09:10"},
+        {"kind": "setup", "label": "Short context", "tag": "E", "text": "The information candle trades above the previous candle high, then rejects and closes back below.", "quote": "If the 1:00 a.m. candle trades above the previous candle high and then rejects those prices and closes back below", "t": "00:04:25"},
+        {"kind": "setup", "label": "Long context", "tag": "E", "text": "The information candle trades below the previous candle low, rejects and closes back above.", "quote": "the candle can trade below the previous candle low, reject the prices, and close back above.", "t": "00:05:05"},
+        {"kind": "session", "label": "Window", "tag": "I", "text": "Trade only inside the 4 hours after the information candle closes (6:00-10:00 a.m. for gold).", "quote": "The 1:00 a.m. candle gives me the information, then I have a 4-hour window to look for the opportunity.", "t": "00:08:30"},
+        {"kind": "entry", "label": "CISD", "tag": "E", "text": "On the 15-minute chart wait for a change in the state of delivery in the direction of the expected expansion.", "quote": "this is where I'm looking for a change in the set delivery or CISD in the direction of the expansion I'm expecting.", "t": "00:09:52"},
+        {"kind": "entry", "label": "CISD close", "tag": "E", "text": "The CISD is a close above the series of down-close candles that made the low (mirror for shorts).", "quote": "now we're busy closing above the series of down close candles that made that low.", "t": "00:18:12"},
+        {"kind": "entry", "label": "Market entry", "tag": "E", "text": "Enter at the market on that close (a retest of the order block is the alternative).", "quote": "So, for this example, let's do a market execution, and we are going to take 2R for this trade.", "t": "00:15:26"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop beyond the point that invalidates the CISD.", "quote": "For the stop loss, I want to use or place my stop beyond the point that invalidates the CISD.", "t": "00:11:16"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Target twice the risk.", "quote": "For this model, I am targeting twice my risk.", "t": "00:11:16"},
+        {"kind": "management", "label": "No chase", "tag": "E", "text": "If no setup comes inside the window, do not trade later in the day.", "quote": "If I don't get that set up during that window, I don't need to chase the market later in the day.", "t": "00:08:30"}
+      ],
+      "gaps": ["Eastern time with daylight saving versus the desk's clock must be mapped", "Context from a swing high, fair value gap or order block is 'meaningful' but not defined, so only the previous-candle high or low is usable", "How far past the previous high or low, and whether the close must be inside the range, is not given (close back below / above is stated)", "Stop at the wick or at the body of the CISD candle is left to the trader", "Market entry versus order block retest is left open (market entry was the example)", "If the CISD already happened before the window opens (aggressive entry at the 6:00 open) the rule is only shown, not defined", "Continuation block entry when price is already expanding is mentioned but not defined", "Whether a second trade is allowed in the same window is not stated", "Spread or buffer on the stop is not stated"],
+      "similar_existing": ["HWP-01"], "similar_note": "HWP-01 also uses a 4-hour candle sweep with a 15-minute trigger; this one uses the 2:00 a.m. New York candle, a CISD close entry and a fixed 2R."
+    }
+  ]
+}

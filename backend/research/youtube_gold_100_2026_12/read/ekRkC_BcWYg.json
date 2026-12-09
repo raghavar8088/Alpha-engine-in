@@ -1,0 +1,116 @@
+{
+ "video": "ekRkC_BcWYg",
+ "channel": "Forex Trading Lions",
+ "title": "Best Donchian Channel Scalping Trading Strategy *Win More Trades*",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Generic (shown on EURUSD, found for gold): a Donchian middle-band break in the channel's direction then an engulfing candle, stop just beyond the middle band, 1:1 with half off and break-even, runner out when a candle crosses the middle band. Channel length and timeframe are never stated.",
+ "gave": "Donchian middle-band break, engulfing entry, stop at the middle band, 1:1 half off, runner until the middle band is crossed.",
+ "strategies": [
+  {
+   "name": "Donchian middle-band break then an engulfing candle, stop beyond the middle band, 1:1 half and a runner to the middle-band cross",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Donchian Channel",
+     "settings": "default, length not stated"
+    },
+    {
+     "name": "MACD",
+     "settings": "optional confirmation, default"
+    }
+   ],
+   "summary": "When price breaks the middle band in the channel's direction, wait for an engulfing candle and enter. Stop just beyond the middle band, first target 1:1 with half closed and the stop moved to entry; the rest runs until a candle crosses the middle band back.",
+   "long_entry": "mirror: break above the middle band then a bullish engulfing candle",
+   "short_entry": "price breaks below the middle band, then a bearish engulfing candle",
+   "confirmation": "optional MACD cross in the same direction",
+   "stop": "just above the middle band (short)",
+   "target": "1:1 then the runner",
+   "rr": "1:1 first",
+   "trailing": "runner held until a candle crosses the middle band",
+   "breakeven": "stop to entry after half is closed",
+   "sizing": "half off at the first target",
+   "session": "New York and London sessions",
+   "market_conditions": "a channel moving in one direction",
+   "avoid": "low-volatility late hours",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "shows an 80-pip win and '497 profit' on his own account",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Middle band",
+     "tag": "E",
+     "text": "Overall channel direction down and price recently broke the middle band",
+     "quote": "the overall direction for the dungeon channels is towards the downside and it recently broke this area zone which is the middle band",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "Enter on a bearish engulfing candle",
+     "quote": "if you want to be a little bit smarter and find the better entry that confirms this trade you need a bearish engulfing candlestick",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just above the middle band",
+     "quote": "your stop loss level should be just above the middle band",
+     "t": "00:01:33"
+    },
+    {
+     "kind": "target",
+     "label": "1:1",
+     "tag": "E",
+     "text": "First target at 1:1",
+     "quote": "let's make it fair one to one risk to reward ratio",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "management",
+     "label": "Half off",
+     "tag": "E",
+     "text": "Close half and move the stop to entry",
+     "quote": "this is where you could close half your position and maybe move your stop loss level to entry",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "exit",
+     "label": "Runner",
+     "tag": "E",
+     "text": "Hold the rest until the market breaks the middle band",
+     "quote": "the best way to make more money with donchian channels it's actually just to wait for the market to break the middle band",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "session",
+     "label": "Sessions",
+     "tag": "E",
+     "text": "Trade New York and London sessions",
+     "quote": "i recommend trading the donchian channels when the new york session and the london session is open",
+     "t": "00:05:10"
+    }
+   ],
+   "gaps": [
+    "Donchian length",
+    "timeframe",
+    "what counts as the break of the middle band (close or touch)",
+    "stop buffer size",
+    "long side is only shown by mirror",
+    "MACD rule is optional and loose"
+   ],
+   "similar_existing": [
+    "RU-10",
+    "FL-02"
+   ],
+   "similar_note": "differs from RU-10 (20-bar Donchian band breakout); this trades the middle band with an engulfing candle"
+  }
+ ]
+}

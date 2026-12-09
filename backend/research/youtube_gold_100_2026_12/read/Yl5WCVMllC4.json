@@ -1,0 +1,95 @@
+{
+ "video": "Yl5WCVMllC4",
+ "channel": "Trading Nerd",
+ "title": "I Coded a Supertrend Strategy Backtest - and Here Are the Results",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Generic (any market, shown on a 30-minute chart with a 4-hour higher timeframe, not gold specifically): entry on a lower-timeframe Supertrend flip agreeing with the higher-timeframe Supertrend, exit by the lower Supertrend as trailing stop. Supertrend period and multiplier are never stated, so they go to gaps.",
+ "gave": "30-minute Supertrend flip in the direction of the 4-hour Supertrend, trailing stop on the 30-minute Supertrend",
+ "strategies": [
+  {
+   "name": "Multi-timeframe Supertrend: 30-minute flip with the 4-hour Supertrend agreeing, Supertrend trailing stop, no target",
+   "category": "intraday",
+   "timeframes": [
+    "30m",
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Supertrend",
+     "settings": "period and multiplier not stated; current timeframe 30m and higher timeframe 4h"
+    }
+   ],
+   "summary": "Trade only in the direction of the higher-timeframe Supertrend colour. Enter when the current-timeframe Supertrend changes colour in that direction. The current-timeframe Supertrend line is the trailing stop and there is no take profit.",
+   "long_entry": "Higher-timeframe Supertrend green and the lower-timeframe Supertrend turns green",
+   "short_entry": "Higher-timeframe Supertrend red and the lower-timeframe Supertrend turns red",
+   "confirmation": "Optional ADX filter to skip ranging markets (no value given)",
+   "stop": "The lower-timeframe Supertrend line, trailing",
+   "target": "No take profit; exit when the trailing Supertrend stop is hit (optional take profit mentioned, no value)",
+   "rr": "not stated",
+   "trailing": "Lower-timeframe Supertrend is the trailing stop",
+   "breakeven": "not stated",
+   "sizing": "1% risk per trade in his backtest",
+   "session": "not stated",
+   "market_conditions": "Trending; optional ADX filter against ranges",
+   "avoid": "Entering on the higher-timeframe flip itself (called late, most times stopped out)",
+   "reentry": "Wait for the next Supertrend signal after a pullback",
+   "max_trades": "not stated",
+   "risk_rules": "1% risk per trade, fees and slippage ignored in his tests",
+   "claims": "Backtest on Apple, BTCUSD, GBPJPY: profit factor around 1.5, win rate around 40%, 50-76% profit over 211-287 trades (not gold)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "HTF trend",
+     "tag": "E",
+     "text": "Only long when the higher-timeframe Supertrend is green and only short when it is red.",
+     "quote": "So we will look only for long trades, when the higher timeframe Supertrend is green and only look for short trades when it is red.",
+     "t": "00:01:22"
+    },
+    {
+     "kind": "entry",
+     "label": "Flip",
+     "tag": "E",
+     "text": "Enter long when the lower-timeframe Supertrend turns green, short when it turns red, only if it agrees with the higher timeframe.",
+     "quote": "We will enter a long trade if the Supertrend turns green and short trade if it turns red.",
+     "t": "00:01:22"
+    },
+    {
+     "kind": "stop",
+     "label": "Trail",
+     "tag": "E",
+     "text": "No take profit; the lower-timeframe Supertrend is the trailing stop.",
+     "quote": "As a trailing stop loss price we will use the lower timeframe Supertrend.",
+     "t": "00:01:22"
+    },
+    {
+     "kind": "timeframe",
+     "label": "30m and 4h",
+     "tag": "E",
+     "text": "Backtests used the 30-minute chart with 4-hour candles as the higher timeframe.",
+     "quote": "For these backtests I used the 30 minute chart and for the higher timeframe I chose 4 hour candles.",
+     "t": "00:02:45"
+    },
+    {
+     "kind": "risk",
+     "label": "Risk",
+     "tag": "E",
+     "text": "1% risk per trade.",
+     "quote": "I also used 1% risk per trade and compound interest.",
+     "t": "00:02:45"
+    }
+   ],
+   "gaps": [
+    "Supertrend period and multiplier for each timeframe are not stated",
+    "Whether the initial stop is the Supertrend line at entry is implied by the trailing rule but not spelled out",
+    "Higher-timeframe colour is read live or on the last closed 4h bar: not stated",
+    "No session filter, no max trades"
+   ],
+   "similar_existing": [
+    "DTR-02",
+    "XI-04"
+   ],
+   "similar_note": "Same family as XI-04/DTR-02 (Supertrend flip); differs by using the higher-timeframe Supertrend as the filter and the Supertrend itself as the trailing exit with no target"
+  }
+ ]
+}

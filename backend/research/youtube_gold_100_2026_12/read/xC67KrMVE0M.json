@@ -1,0 +1,107 @@
+{
+ "video": "xC67KrMVE0M",
+ "channel": "Soheil PKO",
+ "title": "EASY 5 Minute Scalping with Price Action Strategy... NO Indicators, ONLY Price Chart",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry (5-minute close beyond the previous 15-minute candle's high/low) and 1.5R target are clear, but the stop is offered as 'below the line' if the range is short or 'in the middle' if far, with no threshold; doji/spinning-top skipping is a judgement. Generic video (no instrument named, UTC times), not demonstrated on gold.",
+ "gave": "A 5-minute scalp: mark the high/low of the last closed 15-minute candle, enter when a 5-minute candle closes beyond it, 1.5R target.",
+ "strategies": [
+  {
+   "name": "5-minute close beyond the last 15-minute candle's high/low, stop below the line or mid-range, 1.5R",
+   "category": "scalping",
+   "timeframes": [
+    "15m",
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "After each 15-minute candle closes, its high and low are marked. On the 5-minute chart, if the fourth candle (after the three inside the next 15-minute period) closes beyond a line, enter at the next open. Target is 1.5 times the risk.",
+   "long_entry": "5-minute candle closes above the marked 15-minute high; enter at the new candle's open",
+   "short_entry": "5-minute candle closes below the marked 15-minute low; enter at the new candle's open",
+   "confirmation": "not stated",
+   "stop": "below the line if the range is short; somewhere in the middle of the 15-minute candle if far (examples: below the low of the third candle)",
+   "target": "1.5 times the risk",
+   "rr": "1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "1 percent rule mentioned, no details",
+   "session": "not stated",
+   "market_conditions": "works best when price is advancing or declining",
+   "avoid": "doji / spinning-top 15-minute candles; flat market",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "1 percent rule",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Mark range",
+     "tag": "E",
+     "text": "When a 15-minute candle closes, mark its high and low.",
+     "quote": "when this candle is closed we mark two lines on the high and low of the candle",
+     "t": "00:00:43"
+    },
+    {
+     "kind": "entry",
+     "label": "Close beyond",
+     "tag": "E",
+     "text": "On the 5-minute chart, a candle closing beyond the line triggers entry at the next open (long above the high).",
+     "quote": "if the fourth candle raised this level we enter a trade we must wait until the candle is closed above this line",
+     "t": "00:02:05"
+    },
+    {
+     "kind": "entry",
+     "label": "Short side",
+     "tag": "E",
+     "text": "Mirror: a 5-minute close below the low enters short at the next open.",
+     "quote": "so we can enter a short position here as the new candle is opened",
+     "t": "00:05:43"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the line if the 15-minute range is short, in the middle of it if far.",
+     "quote": "if the distance is short we can set our stop loss below the line and if it's far from our trade entry we can set it somewhere in the middle",
+     "t": "00:02:05"
+    },
+    {
+     "kind": "target",
+     "label": "Target 1.5R",
+     "tag": "E",
+     "text": "Take profit at 1.5 times the risk.",
+     "quote": "we set our take profit order at the level that makes the rescue reward ratio equals 1.5",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "filter",
+     "label": "Skip doji",
+     "tag": "E",
+     "text": "Do not use doji or spinning-top 15-minute candles.",
+     "quote": "when a doji or a spanning top forms on the chart it's better not to consider them for trading",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "filter",
+     "label": "Not flat",
+     "tag": "E",
+     "text": "Works best in advancing or declining price; stop when flat.",
+     "quote": "this strategy works best when the price is advancing or declining and lose its reliability a little when the market is flat",
+     "t": "00:08:30"
+    }
+   ],
+   "gaps": [
+    "'short' vs 'far' range threshold for the stop is undefined",
+    "how to define a doji / spinning top and a flat market",
+    "whether the 'fourth' 5-minute candle is the only one allowed or any later candle in the period",
+    "no max trades, session or daily limit",
+    "no breakeven or trailing"
+   ],
+   "similar_existing": [
+    "SPK-01"
+   ],
+   "similar_note": "SPK-01 uses 5-minute blocks on a 1-minute chart with a stop past the breaking candle; this uses the 15-minute candle range on 5 minutes"
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/xC67KrMVE0M.json, 4-5 Dec 2026); ambiguous only in its stop (two options, no threshold): coded here under the option rule."
+}

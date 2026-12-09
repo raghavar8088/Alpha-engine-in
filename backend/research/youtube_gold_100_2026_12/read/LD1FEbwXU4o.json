@@ -1,0 +1,38 @@
+{
+  "video": "LD1FEbwXU4o", "channel": "The Moving Average", "title": "How to Trade Liquidity on the 5 Minute Chart Day Trading Strategy", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all 5 minutes. Generic (shown on AUD): daily/4-hour levels, 5-minute tap and rejection, 1:2, stop below the London low; but the entry is several alternatives (rejection wick, engulfing, volume divergence) with no default and the level choice is a judgement.",
+  "gave": "Mark daily / 4-hour untouched highs and lows, on the 5-minute chart wait for a tap and a rejection wick at one, scalp for 1:2 with the stop beyond the session extreme",
+  "strategies": [
+    {
+      "name": "5-minute rejection at an untapped daily/4-hour level, entry on the rejection, stop beyond the London low, 1:2",
+      "category": "price_action",
+      "timeframes": ["1d", "4h", "5m"],
+      "indicators": [{"name": "Horizontal levels", "settings": "recent swing highs and lows and clean levels on the daily or 4-hour chart that have not been tapped"}],
+      "summary": "Mark untapped daily / 4-hour support and resistance. On the 5-minute chart wait for price to reach a level fast with a volume spike, tap it and show a rejection, then scalp the reversal for 1:2. A wick through the level that then reverses is the trap that confirms.",
+      "long_entry": "Price taps a marked support (or wicks below it) and rejects upward: enter on the rejection.",
+      "short_entry": "Mirror at marked resistance.",
+      "confirmation": "Exhaustion candles, long wicks, a bullish or bearish engulfing, or a volume divergence (offered as alternatives).",
+      "stop": "Below the current London low (in the example); beyond the extreme of the tap.",
+      "target": "1:2 risk-to-reward.",
+      "rr": "1:2", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "London or New York open when most stop hunts happen",
+      "market_conditions": "Levels not yet tapped; a weekend gap can be the level.",
+      "avoid": "Entering before price taps the zone; chasing breakouts.",
+      "reentry": "A second reject of the same area (double bottom) gives another 1:2 trade.",
+      "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Example trade on AUD at 1:2; no stats.",
+      "rules": [
+        {"kind": "setup", "label": "HTF levels", "tag": "E", "text": "Mark the recent swing highs and lows and clean levels on the daily or 4-hour chart.", "quote": "mark the higher time frame liquidity zones first start with the daily or the 4hour chart mark the most recent swing highs and lows", "t": "00:01:21"},
+        {"kind": "entry", "label": "Tap and reject", "tag": "E", "text": "On the 5-minute chart wait for a level to be hit and a rejection wick, then enter.", "quote": "you are simply waiting for one of these levels to be hit and then you're looking for that rejection wick", "t": "00:02:01"},
+        {"kind": "setup", "label": "Candle confirm", "tag": "E", "text": "For entries use exhaustion candles, long wicks, engulfing or a volume divergence.", "quote": "for exhaustion candles long wicks bearish or bullish engulfing or a volume divergence now let's break this down on a real trade", "t": "00:03:23"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the London low (for the long example).", "quote": "i kept my stop loss below the current London low and all I had to do was shoot for a 1:2 risk-to-reward ratio", "t": "00:04:04"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target 1:2.", "quote": "you can get into your scalping trade and get a 1 to2 risk-to-reward setup", "t": "00:02:01"},
+        {"kind": "session", "label": "Open", "tag": "E", "text": "Trade around the London or New York open and fade breakouts rather than chase.", "quote": "York open that's when the most stop hunts happen and number three do not chase the breakouts wait for price to trap traders and fade the move", "t": "00:04:44"}
+      ],
+      "gaps": ["which level qualifies as untapped", "entry trigger default (wick, engulfing or volume)", "stop distance beyond the tap", "how 'rapid approach' and 'volume spike' are measured", "session hours", "no default when stop below the London low is not the nearest"],
+      "similar_existing": ["SB-06", "TS-04"],
+      "similar_note": "Close to SB-06 (sweep at a tested level, rejection trigger) but with the 5-minute chart, 1:2 and a session-low stop."
+    }
+  ]
+}

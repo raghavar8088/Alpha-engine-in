@@ -1,0 +1,46 @@
+{
+  "video": "wugii1u5US8", "channel": "Real Tick Lab", "title": "Heikin Ashi + Parabolic SAR on Gold: Real Tick Backtest, Every Setting Shown ($2,000 → $26,297)", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (7 min). Entry, stop and exit are all spoken: 15-minute gold, close vs EMA 200, a green (red) Heikin Ashi candle with no lower (upper) wick, SAR dot on the right side, enter at the candle close, stop on the SAR dot, target two times the risk.",
+  "gave": "A 15-minute gold trend EA: EMA 200 side, Heikin Ashi candle with no wick against it and the Parabolic SAR (0.02 / 0.2) on the same side; stop at the SAR dot, 2R target, one trade at a time",
+  "strategies": [
+    {
+      "name": "Gold 15-minute EMA 200 side with a no-wick Heikin Ashi candle and Parabolic SAR agreeing, entry at the close, stop on the SAR dot, 2R",
+      "category": "intraday",
+      "timeframes": ["15m"],
+      "indicators": [
+        {"name": "EMA", "settings": "200, close"},
+        {"name": "Heikin Ashi", "settings": "calculated from the normal candles"},
+        {"name": "Parabolic SAR", "settings": "0.02 step, 0.2 maximum"}
+      ],
+      "summary": "On the 15-minute gold chart, when the candle closes above the EMA 200, the Heikin Ashi candle is green with no lower wick and the SAR dot is below it, buy at the close. The stop sits on the SAR dot and the target is twice the risk. Sells mirror it.",
+      "long_entry": "Candle closes above the EMA 200, Heikin Ashi candle green with no lower wick, SAR dot below the candle; buy when the candle closes.",
+      "short_entry": "Mirror: closes below the EMA 200, red Heikin Ashi candle with no upper wick, SAR dot above; sell at the close.",
+      "confirmation": "not stated",
+      "stop": "On the Parabolic SAR dot (can be far away on gold; biggest loss in the test about $1,770 on 0.1 lot).",
+      "target": "Two times the risk.",
+      "rr": "1:2", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "Fixed 0.1 lot on every trade; no martingale, grid or averaging down.",
+      "session": "not stated", "market_conditions": "Trend following with the EMA 200 side.", "avoid": "not stated", "reentry": "not stated",
+      "max_trades": "One trade at a time.", "risk_rules": "Same lot win or lose.",
+      "claims": "MT5 real-tick test Jul 2025 to Nov 2026: 323 trades, 40% winners, profit factor 1.31, $2,000 to $26,297; low balance $735. Neighbours: 5-minute PF 1.2, 30-minute 1.12, 1-hour 1.08, EMA 100 1.34, 1.5R 1.08.",
+      "rules": [
+        {"kind": "filter", "label": "EMA 200 side", "tag": "E", "text": "Buys only when the candle closes above the 200 EMA; sells below.", "quote": "To buy, the candle must close above the EMA 200.", "t": "00:01:30"},
+        {"kind": "setup", "label": "HA no wick", "tag": "E", "text": "A strong green Heikin Ashi candle with no lower wick (red, no upper wick for sells).", "quote": "When price is above the EMA and a strong green Heikin Ashi candle appears with no lower wick", "t": "00:00:49"},
+        {"kind": "setup", "label": "SAR side", "tag": "E", "text": "The SAR dot must be below the candle for a buy.", "quote": "and the SAR dots are below the candle, we buy. The stop goes on the SAR dot and the target is two times the risk.", "t": "00:00:49"},
+        {"kind": "entry", "label": "Entry", "tag": "E", "text": "Enter when the candle closes.", "quote": "Enter when the candle closes. The stop loss sits on the SAR dot.", "t": "00:01:30"},
+        {"kind": "timeframe", "label": "Chart", "tag": "E", "text": "Gold on the 15-minute chart with a 200 EMA on the close.", "quote": "Here are the full settings. Gold, 15-minute chart, an exponential moving average of 200", "t": "00:01:30"},
+        {"kind": "setup", "label": "SAR settings", "tag": "E", "text": "Standard Parabolic SAR settings 0.02 and 0.2.", "quote": "the parabolic SAR with the standard settings, 0.02 and 0.2.", "t": "00:01:30"},
+        {"kind": "management", "label": "One trade", "tag": "E", "text": "Sells mirror buys; one trade at a time with a fixed 0.1 lot.", "quote": "Sells are the mirror image, one trade at a time, a fixed 0.1 lot.", "t": "00:02:11"}
+      ],
+      "gaps": [
+        "'Strong' Heikin Ashi candle: only 'no lower wick' is given; body size is not defined.",
+        "Whether the SAR dot at the signal bar or its value at entry is the stop is not stated (read as the dot at the signal bar).",
+        "The stop can be very far; no maximum stop or skip rule.",
+        "No session filter, no break-even or trailing, no time exit.",
+        "Whether a new signal while in a trade is ignored is implied by 'one trade at a time' only."
+      ],
+      "similar_existing": ["YT-18", "XI-01", "MA-02"], "similar_note": "Heikin Ashi colour with a trend filter like YT-18 / XI-01; differs by the EMA 200 side, no-wick candle with Parabolic SAR agreement, the SAR-dot stop and 2R."
+    }
+  ]
+}

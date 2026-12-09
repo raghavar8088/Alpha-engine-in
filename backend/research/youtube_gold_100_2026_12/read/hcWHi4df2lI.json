@@ -1,0 +1,42 @@
+{
+  "video": "hcWHi4df2lI", "channel": "Trading Nerds", "title": "Mastering Pivot Points - All Pivot Points Strategies(Must Watch)", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (any market) pivot tutorial; read all of it. Several pivot ideas are sketched (range, breakout, RSI divergence, stochastic) but only the seventh, EMA 50 + MACD histogram + RSI 50 with a pivot-point break, is given with a trigger, a stop and a target. The chart timeframe and which pivot level is 'the pivot point' are open.",
+  "gave": "a pivot-point break entry with the 50 EMA, MACD histogram and RSI 50 as the trend filter, stop at the pivot, target the next pivot level",
+  "strategies": [
+    {
+      "name": "Daily pivot-point break with EMA 50, MACD histogram and RSI 50 filter, stop at the pivot, target the next pivot level (timeframe not stated)",
+      "category": "intraday",
+      "timeframes": ["not stated"],
+      "indicators": [
+        {"name": "Pivot points", "settings": "traditional (classic), daily pivot timeframe for a scalper or day trader"},
+        {"name": "EMA", "settings": "50"},
+        {"name": "MACD", "settings": "default values, histogram only"},
+        {"name": "RSI", "settings": "14, level 50 (he says it is not required)"}
+      ],
+      "summary": "Buy when price is above the 50 EMA, the MACD histogram is above zero and RSI is above 50, at the moment price breaks above the pivot point; the stop goes below the pivot point and the target is the next resistance level. Sell is the mirror, with an optional wait for a pullback.",
+      "long_entry": "Price above EMA 50, MACD histogram above 0, RSI above 50, and price breaks above the pivot point.",
+      "short_entry": "Price below EMA 50, MACD histogram below 0, RSI below 50; enter when price breaks below the pivot point or wait for a pullback.",
+      "confirmation": "RSI is an extra confirmation he calls not required.",
+      "stop": "Long: below the pivot point. Short: above the pivot point.",
+      "target": "Long: the next resistance level (pivot level). Short: the next support level.",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "not stated", "avoid": "not stated", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "calls the strategy extremely profitable, no numbers",
+      "rules": [
+        {"kind": "setup", "label": "Pivot", "tag": "E", "text": "Pivot point = (previous period high + low + close) / 3, from the previous day for a day trader or scalper.", "quote": "get highest value plus lowest value plus close value and divided by three", "t": "00:04:06"},
+        {"kind": "timeframe", "label": "Pivot TF", "tag": "E", "text": "Use the daily pivot for scalping or day trading.", "quote": "pivot time frame depends on your trading style if you are a scalper or day trader you can use daily pivot", "t": "00:03:11"},
+        {"kind": "setup", "label": "Indicators", "tag": "E", "text": "Add the 50 EMA, MACD with default values and the 14 period RSI.", "quote": "i have added 50 exponential moving average macd indicator with default values", "t": "00:11:24"},
+        {"kind": "filter", "label": "Long filter", "tag": "E", "text": "Long only with price above EMA 50, MACD histogram above zero and RSI above 50.", "quote": "price should be above the 50 exponential moving average macd histogram should be above the zero level at the same time rsi should be above the 50 line", "t": "00:12:06"},
+        {"kind": "entry", "label": "Long entry", "tag": "E", "text": "Enter long when price breaks above the pivot point.", "quote": "you can enter when the price breaks above the pivot point profit target set to next resistance level stop loss below the pivot point", "t": "00:12:06"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop below the pivot point.", "quote": "you can enter when the price breaks above the pivot point profit target set to next resistance level stop loss below the pivot point", "t": "00:12:06"},
+        {"kind": "target", "label": "Long target", "tag": "E", "text": "Target the next resistance level.", "quote": "you can enter when the price breaks above the pivot point profit target set to next resistance level stop loss below the pivot point", "t": "00:12:06"},
+        {"kind": "filter", "label": "Short filter", "tag": "E", "text": "Short only with price below EMA 50, MACD histogram below zero and RSI below 50.", "quote": "price should be below the 50 exponential moving average macd histogram should be below the zero level rsi should be below the 50 line", "t": "00:12:06"},
+        {"kind": "entry", "label": "Short entry", "tag": "E", "text": "Enter short on a break below the pivot point, or wait for a pullback.", "quote": "you can enter when the price breaks below the pivot point or wait for a pullback profit target set to next support level", "t": "00:12:06"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the pivot point.", "quote": "stop loss above the pivot point the standard method of calculating pivot points", "t": "00:12:52"}
+      ],
+      "gaps": ["chart timeframe never stated", "'the next resistance (support) level' means the next classic pivot level (R1/R2, S1/S2) only by implication", "stop at the pivot is a few pips from a break entry: no buffer given", "short entry: break versus pullback is left to the trader", "no session, trade limit, sizing or breakeven rule", "'pivot point' for the break is the central pivot (P) by implication"],
+      "similar_existing": ["TC-13", "TST-02"], "similar_note": "differs: TC-13 is a pin-bar rejection at the pivot, TST-02 uses RSI 80/20 with pivot stops; this one is a pivot break with EMA 50 / MACD histogram / RSI 50"
+    }
+  ]
+}

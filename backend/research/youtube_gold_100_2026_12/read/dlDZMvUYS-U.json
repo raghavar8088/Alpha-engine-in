@@ -1,0 +1,79 @@
+{
+ "video": "dlDZMvUYS-U",
+ "channel": "Wascom FX Academy",
+ "title": "Simple 15-Min Gold Trading Strategy | XAUUSD Entry & Order Block Explained",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Read in full. A rally then pullback to a 15-minute order block with a stop below it (example prices only: entry zone 4172-4175, stop 4160); the order block is never defined by rule, there is no target stated, and the rest is a funded-account advert.",
+ "gave": "After a drastic spike, wait for a pullback to a 15-minute order block with a 50 EMA trend read; stop near 4160 in his example",
+ "strategies": [
+  {
+   "name": "15-minute pullback to an order block after a spike, stop below the zone (target not stated)",
+   "category": "smc",
+   "timeframes": [
+    "15m",
+    "1h",
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "50 on 1h and 4h for trend"
+    }
+   ],
+   "summary": "Read the trend on higher timeframes (50 EMA break), wait for a pullback to a 15-minute order block after a rally, and put the stop under the zone.",
+   "long_entry": "Pullback into the order block after a rally, around 4172-4175 in his example",
+   "short_entry": "not stated",
+   "confirmation": "Description mentions an M15 rejection candle close; spoken text does not define it",
+   "stop": "Below the zone, about 4160 in the example",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "0.01 lots in the description",
+   "session": "not stated",
+   "market_conditions": "Trend read from 50 EMA on 1h/4h",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Trend",
+     "tag": "I",
+     "text": "Higher timeframes bullish after price breaks the 50 EMA; wait for a pullback.",
+     "quote": "On one hour the market broke just broke 50 EMA. We have to just wait for pullback.",
+     "t": "00:02:16"
+    },
+    {
+     "kind": "entry",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "Wait for a rally, then a pullback to the order block, before picking a trade.",
+     "quote": "have to just wait for the market to just rally then pull back to the to the other block before you start picking a trade",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "I",
+     "text": "Stop loss around 160 in the example, below the entry zone.",
+     "quote": "Then make sure you just put your stop loss on this area of 160 all right of 160",
+     "t": "00:04:21"
+    }
+   ],
+   "gaps": [
+    "Order block definition is not given",
+    "No profit target or exit rule",
+    "No short rules",
+    "Entry zone is given only as example prices",
+    "Rejection candle definition missing",
+    "50 EMA period/timeframe use is loose"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match"
+  }
+ ]
+}

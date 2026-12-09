@@ -1,0 +1,44 @@
+{
+  "video": "vX9Rye-rdVA", "channel": "Petko Aleksandrov", "title": "XAUUSD Scalping Strategy // M5 Gold Trading Strategy", "language": "en",
+  "verdict": "complete",
+  "why": "A fully stated M5 robot: +DI/-DI cross (period 9) opens at the next bar, Williams %R (50, levels -70/-30) cross closes it, with a $30 stop and $25 target.",
+  "gave": "a 5-minute directional-indicator cross entry with a Williams %R exit and a $30 stop / $25 target",
+  "strategies": [
+    {
+      "name": "5-minute +DI/-DI (9) cross on the next bar, exit on Williams %R (50) through -70/-30, stop $30, target $25",
+      "category": "scalping",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "ADX / DI", "settings": "period 9, +DI and -DI crossing"}, {"name": "Williams %R", "settings": "period 50, levels -70 and -30"}],
+      "summary": "Buy on the open of the bar after +DI crosses above -DI; sell after -DI crosses above +DI. Exit when Williams %R (50) crosses up through -70 (long) or down through -30 (short), on the next bar open, or at the $30 stop / $25 target.",
+      "long_entry": "+DI crosses -DI upwards; buy on the open of the next bar.",
+      "short_entry": "-DI crosses +DI upwards (+DI down through -DI); sell on the open of the next bar.",
+      "confirmation": "none",
+      "stop": "$30 from entry (3000 pips on a 2-digit broker).",
+      "target": "$25 from entry.",
+      "rr": "about 1:0.83 (stop 30, target 25)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "0.1 lot used in the example; leverage 1:30 to 1:100",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "demo first",
+      "claims": "about $520 average over four months per 1 lot in EA Studio testing (claim)",
+      "rules": [
+        {"kind": "setup", "label": "DI period", "tag": "E", "text": "ADX / DI indicator with period 9; only the +DI and -DI lines are used.", "quote": "I will stick to period of 9 and I will click on ok", "t": "00:01:24"},
+        {"kind": "entry", "label": "Short", "tag": "E", "text": "Sell when the +DI crosses down through the -DI.", "quote": "the positive DI or the green one crossed the negative DI downwards, which is the signal to sell", "t": "00:02:50"},
+        {"kind": "entry", "label": "Long", "tag": "E", "text": "Buy after the positive DI crosses the negative DI, on the open of the next bar.", "quote": "right after the green DI crossed the red DI or the positive cross the negative, on the opening of the next bar there was a trade that opened", "t": "00:04:16"},
+        {"kind": "setup", "label": "Williams %R", "tag": "E", "text": "Williams %R period 50 with levels -70 and -30.", "quote": "as a period I will increase it to 50 and as Levels we have by default -20 and -80, but I will change it to -70 and -30", "t": "00:03:30"},
+        {"kind": "exit", "label": "Long exit", "tag": "E", "text": "Close a long when Williams %R crosses up through -70.", "quote": "we will exit when the Williams Percent Range crosses the level line upwards which means to cross the -70 upwards", "t": "00:04:16"},
+        {"kind": "exit", "label": "Short exit", "tag": "E", "text": "Close a short when Williams %R crosses down through -30, on the next bar open.", "quote": "when it crossed downwards we should close the trade on the opening of the next bar", "t": "00:06:24"},
+        {"kind": "stop", "label": "$30 stop", "tag": "E", "text": "Stop $30 from the entry.", "quote": "when I sell I have to put a Stop Loss $30 above the entry", "t": "00:07:51"},
+        {"kind": "target", "label": "$25 target", "tag": "E", "text": "Take profit $25 from the entry.", "quote": "means that the Stop Loss is $30 and the Take Profit is $25", "t": "00:08:37"}
+      ],
+      "gaps": ["the ADX main line itself is shown but no threshold is given", "whether an opposite DI cross closes an open trade is not stated", "no session filter, spread or max trades", "short exit mirror (-30 down-cross) given; long -70 and short -30 only, opposite levels not used", "settings were optimised in EA Studio on four months of data"],
+      "similar_existing": ["TD-05"],
+      "similar_note": "TD-05 also uses ADX/DI but with a 200 EMA retest; this is a pure DI cross with a Williams %R exit"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "video": "AMlev-gYyHo", "channel": "TJR", "title": "Liquidity Sweeps Explained", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all of it. An outline is given (mark 4-hour and 1-hour highs/lows, wait for a reaction candle after the sweep, then a 1-minute break of structure and fair value gap retrace, stop above the swept highs, target the next liquidity), but the 'reaction' is a judgement, the confirmation is offered as any confluence the trader likes, and no stop buffer or numbers are given. Shown on S&P and NASDAQ, generic.",
+  "gave": "Liquidity sweep method: mark 4h/1h highs and lows, wait for a reaction after the sweep in the session, take a 1-minute break of structure plus fair value gap entry, stop beyond the sweep, target the next liquidity draw",
+  "strategies": [
+    {
+      "name": "Session liquidity sweep: 4h/1h high or low swept, 1-minute BOS + FVG retrace, stop beyond sweep, target next liquidity",
+      "category": "smc",
+      "timeframes": ["4h", "1h", "1m"],
+      "indicators": [{"name": "Fair value gap / break of structure", "settings": "candle defined, 1-minute"}],
+      "summary": "Mark highs and lows of the 4-hour and hourly charts. When price sweeps one in the session and a reaction candle forms, drop to 1 minute, wait for a break of structure and a retrace into a fair value gap, then enter with the stop above the swept high and the target at the next draw on liquidity.",
+      "long_entry": "Sell-side liquidity (lows) swept, reaction candle up, 1-minute BOS, retrace into a bullish FVG: buy",
+      "short_entry": "Buy-side liquidity (highs) swept, reaction candle down, 1-minute BOS, retrace into a bearish FVG: sell",
+      "confirmation": "Break of structure plus fair value gap (other confluences such as order blocks, breaker blocks, inverse FVG are allowed)",
+      "stop": "Above the swept highs (short); below the swept lows (long, mirrored)",
+      "target": "The next draw on liquidity (the next high or low)",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "Marks the session open (New York 9:30; London and Asia possible) and takes the sweep after it",
+      "market_conditions": "not stated", "avoid": "Do not trade the first touch without a reaction; do not press sell just because a high is pushed past",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Over a million dollars of profit across the career (marketing claim)",
+      "rules": [
+        {"kind": "setup", "label": "Mark highs", "tag": "E", "text": "Mark 4-hour and hourly highs and lows as draws on liquidity.", "quote": "I typically just go into the 4H hour time frame and the hourly time frame and I Mark out the highs and lows", "t": "00:22:32"},
+        {"kind": "filter", "label": "Wait", "tag": "E", "text": "Do not trade the first push into liquidity; wait for a reaction.", "quote": "we push P liquidity what do we do do we press sell no we have to wait for confirmation", "t": "00:25:24"},
+        {"kind": "timeframe", "label": "1-minute", "tag": "E", "text": "After the reaction candle, drop to the 1-minute chart.", "quote": "from there I scale down into the one minute time frame and again some", "t": "00:26:08"},
+        {"kind": "entry", "label": "BOS + FVG", "tag": "E", "text": "Wait for a break of structure and a retrace into a fair value gap, then trade the reversal.", "quote": "I see a break of structure boom then what do I see I see price retrace into an imbalance fair value Gap", "t": "00:26:49"},
+        {"kind": "stop", "label": "Above highs", "tag": "E", "text": "Stop loss is above the swept highs.", "quote": "I took this trade boom right here and I had my stop loss above these highs", "t": "00:26:49"},
+        {"kind": "target", "label": "Next liquidity", "tag": "E", "text": "Take profit at the next draw on liquidity.", "quote": "where is Price going to go right after that to another draw on liquidity", "t": "00:27:29"}
+      ],
+      "gaps": ["What counts as a 'reaction' off the swept level", "Break of structure definition (swing length)", "Entry price inside the FVG and stop buffer", "Which of the 4h/1h levels to use", "Alternative confluences are left to the trader", "No risk-reward rule and no time stop"],
+      "similar_existing": ["BG-01", "BG-03", "SB-06"], "similar_note": "Same sweep + 1-minute structure break + FVG approach as BG-01 and BG-03; differs by marking both 4h and 1h levels and targeting the next liquidity"
+    }
+  ]
+}

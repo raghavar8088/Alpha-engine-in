@@ -1,0 +1,44 @@
+{
+  "video": "yuGZZEArBks", "channel": "Wayond", "title": "The Simplest Gold Trading Strategy Using Two Fibonacci Levels", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Entry levels (0.70 and 0.786 of an aggressive leg), stop at the leg's start and a target at the high are stated, but the leg must follow an 'aggressive' sell-off that is never defined, any timeframe works with no default, the target is 'higher highs or this high', and the stop is later moved on a closing candle. Read in full.",
+  "gave": "Buy limits at the 0.70 and 0.786 retracement of an aggressive leg, stop at the leg start, moved after a candle closes in the trade direction",
+  "strategies": [
+    {
+      "name": "Fibonacci 0.70 and 0.786 retracement entries after an aggressive leg, stop at the leg start (any timeframe)",
+      "category": "price_action",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "0.70 and 0.786 only"}],
+      "summary": "After an aggressive move, draw the Fibonacci from the structure low to the structure high and buy half the risk at 0.70 and half at 0.786. The stop is the leg's start. When a candle closes in the trade direction the stop is moved to below that candle and more risk is added.",
+      "long_entry": "Half the risk at 0.70 and half at 0.786 of an aggressive upward leg, on the first tap.",
+      "short_entry": "Mirror (stated as 'you can do the same for sells').",
+      "confirmation": "Wait for a candle to close in the trade direction, then add more risk",
+      "stop": "At the previous low at the beginning of the impulse; after a candle closes in our direction, below that candle",
+      "target": "The higher highs, or just the previous high (no default)",
+      "rr": "not stated", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "2% total risk: 0.5 at 0.70, 0.5 at 0.786, then 1 more after a closing candle",
+      "session": "Not session dependent; London / New York open adds probability",
+      "market_conditions": "Aggressive buys or sells only; not when moving sideways",
+      "avoid": "Sideways market; not the first tap",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "2% per trade in the example",
+      "claims": "Win rate above 80% on the strategy; a gold trade made 35,000 dollars",
+      "rules": [
+        {"kind": "setup", "label": "Aggressive leg", "tag": "E", "text": "Only trade after an aggressive move; the stronger it is the better.", "quote": "you need an aggressive sell-off. Higher the aggressive sells, like the momentum, it will work much better.", "t": "00:05:07"},
+        {"kind": "entry", "label": "Levels", "tag": "E", "text": "Buy as price retraces down to the 0.70 and 0.786 levels.", "quote": "wait for the market to come down to 70 level and 786 level. Take a buy here, that will be", "t": "00:05:07"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop at the previous low at the start of the impulse.", "quote": "Stop loss will be at the previous low, at the beginning, when you're taking this impulse entries.", "t": "00:05:52"},
+        {"kind": "management", "label": "Shift stop", "tag": "E", "text": "After a candle closes bullish, move the stop below it.", "quote": "Once you have a candle closing bullish here, that's when you need to shift the stop loss below this.", "t": "00:05:52"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Aim for higher highs or the previous high.", "quote": "can aim for the higher highs or you can just aim it for this high whenever you're trading.", "t": "00:06:35"}
+      ],
+      "gaps": [
+        "What counts as an aggressive sell-off / buy is not defined",
+        "No default timeframe: 'works on all time frames', he prefers 30 minutes or 1 hour",
+        "Target is offered as higher highs or the previous high with no default",
+        "Which swings anchor the Fibonacci (wick to wick, 'structure' high/low) is judgement",
+        "Higher-time-frame bias is described loosely, not as a rule",
+        "Whether the 0.786 order still fills when the stop is moved, and the add-on size, are loose",
+        "Holding time: a day or two on 1 hour / 30 minutes, a couple of days on 4 hour / daily"
+      ],
+      "similar_existing": ["TF-01"], "similar_note": "Fibonacci retracement entries like TF-01, but with the 0.70 / 0.786 levels and the stop at the leg start"
+    }
+  ]
+}

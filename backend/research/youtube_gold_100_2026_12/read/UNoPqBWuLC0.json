@@ -1,0 +1,122 @@
+{
+ "video": "UNoPqBWuLC0",
+ "channel": "Ross Cameron - Warrior Trading",
+ "title": "Bull Flag Pattern 🐮 The #1 Beginner Day Trading Strategy 🍏",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry is the first candle to make a new high after the pullback (two or more red candles), stop at the pullback low, target the high of day (about 2:1 shown). Taught on stocks and stresses stock selection (news, relative volume) which gold lacks, but the candle rules apply to any chart; flag counts are 'generally' and there are optional extras (9 EMA, volume).",
+ "gave": "A bull flag breakout (long only): buy the first candle to make a new high after two or more red pullback candles, stop at the pullback low, target the high of day",
+ "strategies": [
+  {
+   "name": "Bull flag long on any chart: first candle to a new high after two or more red candles, stop at the pullback low, target the high of day (about 2:1)",
+   "category": "price_action",
+   "timeframes": [
+    "1m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "9, optional pullback support"
+    }
+   ],
+   "summary": "After a run of green candles, price pulls back for two or more red candles without retracing more than half of the run. The first candle that trades above the high of the pullback is the buy, the stop is the low of the pullback and the target is the high of the day.",
+   "long_entry": "The first candle to make a new high after two or more red pullback candles.",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "Low of the pullback",
+   "target": "High of day (about 2:1)",
+   "rr": "About 2:1 in the example; 4:1 if held to the top",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Examples of 2:1 and about 4:1 (claims).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Flag shape",
+     "tag": "E",
+     "text": "A run of about three green candles up followed by two or more red pullback candles.",
+     "quote": "generally we have three green candles moving up followed by two or more red candles pulling back",
+     "t": "00:09:14"
+    },
+    {
+     "kind": "filter",
+     "label": "Max retrace",
+     "tag": "E",
+     "text": "The pullback must not retrace more than 50 percent of the move up, else the pattern is broken.",
+     "quote": "however a bull flag should not retrace more than 50 of the move up",
+     "t": "00:10:37"
+    },
+    {
+     "kind": "filter",
+     "label": "Pullback length",
+     "tag": "E",
+     "text": "At most about four pullback candles before the first candle makes a new high.",
+     "quote": "you'll pull back at most for maybe four candles before the first candle makes a new high",
+     "t": "00:12:04"
+    },
+    {
+     "kind": "filter",
+     "label": "No upper wick",
+     "tag": "E",
+     "text": "The candle that breaks out should not have an upper wick (false breakout).",
+     "quote": "if this candle has an upper wick like this that's no good",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "entry",
+     "label": "Break of high",
+     "tag": "E",
+     "text": "Buy the first candle to make a new high after two consecutive red candles.",
+     "quote": "the entry point is the first candle to make a new high after two consecutive red candles",
+     "t": "00:10:37"
+    },
+    {
+     "kind": "stop",
+     "label": "Pullback low",
+     "tag": "E",
+     "text": "Stop at the low of the pullback.",
+     "quote": "with your stop at the low of the pullback",
+     "t": "00:10:37"
+    },
+    {
+     "kind": "target",
+     "label": "High of day",
+     "tag": "E",
+     "text": "Profit target is the high of the day (about 2:1 in his example).",
+     "quote": "what's the high of day well that's your profit target",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "filter",
+     "label": "9 EMA",
+     "tag": "I",
+     "text": "A perfect five-minute flag pulls back to the 9 EMA (an ideal, not a hard requirement).",
+     "quote": "a perfect five minute bull flag would pull back to the nine ema on the five minute chart",
+     "t": "00:09:55"
+    }
+   ],
+   "gaps": [
+    "Long side only; no short (bear flag) rule is given",
+    "'Three green candles' is 'generally', the minimum run is not fixed",
+    "Stop at the pullback low: exact pick (wick or body) and any buffer not stated",
+    "Target is high of day; if price is already at the high of day there is no room (not addressed); he also mentions scaling out without a rule",
+    "Optional early entry (anticipating the break) and optional volume profile (high on move up, light on pullback) are not defined numerically",
+    "Stock selection (relative volume, news, leading gainer) cannot be applied to gold",
+    "Any timeframe is stated; no session or max trades"
+   ],
+   "similar_existing": [
+    "XS-03",
+    "XM-02"
+   ],
+   "similar_note": "Not the same as any gold book; closest are the break-of-last-candle scalps (XS-03)."
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "video": "XyparcPPBA8",
+ "channel": "Hola Prime Markets",
+ "title": "Gold / XAUUSD Reversal Strategy  | 4H Supply & Demand + 70% Win Rate Setup",
+ "language": "en",
+ "verdict": "complete",
+ "why": "States a clear short setup: 4-hour supply zone after a slowing trend, a full bearish engulfing candle, entry at its open, stop above its high plus 1-2 dollars, targets at the engulfing low (1:2 to 1:3) and the -0.27 fib (up to 4.5R). Zone drawing and 'exhaustion' are judgement; the long side is only mirrored in words ('supply and demand'), never walked through.",
+ "gave": "A 4-hour gold reversal: bearish engulfing inside a supply zone, entry at the engulfing open, stop above its high, target the engulfing low and the -0.27 fib.",
+ "strategies": [
+  {
+   "long_entry": "not stated",
+   "short_entry": "Sell at the open of the bearish engulfing candle that completely engulfs the last bullish candle inside a supply zone (or at the 0.618 to 0.818 fib of the body, a less likely fill).",
+   "confirmation": "Trend slowing into the zone; the engulfing must be full and at least as big as the bullish candle; an evening star (doji between) is also valid.",
+   "stop": "Above the highest point of the engulfing candle (wick top), plus one or two dollars for volatility.",
+   "target": "TP1 at the bottom of the engulfing candle (about 1:2 to 1:3); TP2 at the -0.27 fib of the candle (about 3 to 4.5R).",
+   "rr": "1:2 to 1:4.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Use the same risk on all trades.",
+   "session": "not stated",
+   "market_conditions": "Price must be at a supply or demand zone after a trend move.",
+   "avoid": "Do not force a setup when the engulfing is not clean or price is not at a zone; a non-engulfing candle is a weaker B setup.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "About 70% win rate, 1:3 to 1:5 reward to risk (backtested, forward tested, per creator).",
+   "name": "Gold 4H supply-zone bearish engulfing: enter at engulfing open, stop above its high plus 1-2 dollars, targets at its low and -0.27 fib",
+   "category": "price_action",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci",
+     "settings": "-0.27 extension of the engulfing candle; optional 0.618/0.818 of the body for entry"
+    }
+   ],
+   "summary": "Price runs into a 4-hour supply zone with slowing momentum and prints a bearish engulfing candle that fully swallows the last bullish candle. Sell at the engulfing candle's open, stop above its high, and take profit at the engulfing low then the -0.27 fib extension.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "E",
+     "text": "Mark supply/demand zones where price has reacted several times.",
+     "quote": "So we see that price has reacted three times in this zone.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "filter",
+     "label": "Slowing",
+     "tag": "E",
+     "text": "Trend should be weaker and slower as it reaches the zone.",
+     "quote": "the zone, we want the trend to get weaker and to get slower. That's the first thing.",
+     "t": "00:02:55"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "Need a bearish engulfing at the zone.",
+     "quote": "And then we try to find our candle pattern, which is a bearish engulfing for our confirmation.",
+     "t": "00:02:14"
+    },
+    {
+     "kind": "filter",
+     "label": "Full engulf",
+     "tag": "E",
+     "text": "The engulfing candle must be at least as big as the bullish candle.",
+     "quote": "it can't be even minimally smaller than the bullish candle because then our setup is not valid anymore.",
+     "t": "00:03:36"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Entry at the open of the engulfing candle.",
+     "quote": "Number three was look for your engulfing candle. Number four, put entry at engulfing opening.",
+     "t": "00:12:35"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop above the wick of the engulfing candle, a dollar or two higher.",
+     "quote": "Where do we put the stop loss? Above the wick of this bearish candle.",
+     "t": "00:10:29"
+    },
+    {
+     "kind": "stop",
+     "label": "Buffer",
+     "tag": "E",
+     "text": "Add one or two dollars.",
+     "quote": "Put stop loss at the engulfing candle's highest point. Let me just write plus one or two dollars.",
+     "t": "00:12:35"
+    },
+    {
+     "kind": "target",
+     "label": "TP1",
+     "tag": "E",
+     "text": "First target at the bottom of the engulfing candle.",
+     "quote": "Our first take profit would be at the bottom of this candle.",
+     "t": "00:09:06"
+    },
+    {
+     "kind": "target",
+     "label": "TP2",
+     "tag": "E",
+     "text": "Second target at the -0.27 fib of the candle.",
+     "quote": "And then we go to the minus point 27 level of this candle. And now we would have a second target down here, which would be almost",
+     "t": "00:09:06"
+    },
+    {
+     "kind": "entry",
+     "label": "Fib entry",
+     "tag": "E",
+     "text": "Optional deeper entry at 0.8 of the body.",
+     "quote": "So, we can either take the 0.8 level of this body of the candle as an entry, or we can just take the opening as an entry.",
+     "t": "00:07:44"
+    },
+    {
+     "kind": "filter",
+     "label": "No force",
+     "tag": "E",
+     "text": "Skip if not clean or not at a zone.",
+     "quote": "You can't force a setup. If the engulfing is not clean, if you're not actually at a resistance or supply and demand zone, you cannot force a setup.",
+     "t": "00:11:50"
+    }
+   ],
+   "gaps": [
+    "Zone drawing rule (how many touches, width) is judgement",
+    "'Trend slowing' is not defined numerically",
+    "Long side is not walked through; mirrored by words only",
+    "Which of TP1/TP2 is the final exit and partial sizes are not stated",
+    "Fib entry vs open: the open is the default, fib optional",
+    "Whether a limit entry that is never filled expires after a candle is shown only by example",
+    "Max trades and session not stated"
+   ],
+   "similar_existing": [],
+   "similar_note": "Closest are zone plus engulfing books such as BG-05, but this is a 4-hour engulfing-open entry with a -0.27 fib target."
+  }
+ ]
+}

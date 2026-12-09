@@ -1,0 +1,44 @@
+{
+  "video": "LEIQhXlZDxQ", "channel": "Devansh Rai", "title": "How to Draw Perfect Trendline for Beginners | Market Structure & Technical Analysis", "language": "hi",
+  "verdict": "complete",
+  "why": "Generic (crypto examples, any market) 15-minute trend-line break: line through 2+ touches, enter on a 15-minute candle close through it with a strong body, stop beyond the breakout candle, target the next support/resistance area. Several details (what is a touch, how far the stop sits) are left open and listed in gaps.",
+  "gave": "a 15-minute trend-line breakout: line on two or more touches, breakout candle with body 80% or more, entry on its close, stop beyond that candle, target the next support/resistance, sells only under the 200 EMA",
+  "strategies": [
+    {
+      "name": "15-minute trend-line break: 2+ touch line, close through it with an 80% body candle, stop beyond the candle, target next S/R",
+      "category": "price_action",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "EMA", "settings": "200 (sell side bias)"}],
+      "summary": "Draw a trend line through at least two touches. When a 15-minute candle with a strong body (at least 80% of its range) closes through the line, enter in that direction. Stop goes beyond the breakout candle and the target is the next support or resistance area.",
+      "long_entry": "In a falling market, a line over the lower highs; buy when a bullish 15-minute candle closes above the line and breaks the previous high",
+      "short_entry": "Under the 200 EMA, a line under the rising lows; sell when a bearish 15-minute candle closes below the line and breaks the previous low",
+      "confirmation": "candle body at least 80% of its range; entry only after the 15-minute candle has closed; optional retest of the broken line as new support/resistance (he calls it important but says he limits it)",
+      "stop": "beyond the breakout candle (below it for a buy)",
+      "target": "the next support / resistance area; also the distance between the line's touches projected as a first target",
+      "rr": "not stated",
+      "trailing": "he trailed on one trade but gives no rule",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "sell side taken when price is under the 200 EMA; volume ignored",
+      "avoid": "a candle that only touches the line; entry before the 15-minute candle closes; emotional trading",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "says he made about 41 lakh rupees in a day on Bitcoin and Ethereum with it (a claim)",
+      "rules": [
+        {"kind": "timeframe", "label": "15m", "tag": "E", "text": "Trade it on the 15-minute chart and act on candle closes", "quote": "jabhee bhee ek propar kaindal kee klojing oopar yaa klojing neeche aa jaae 15 ham tred kitane men karate hain? 15 minat taaim phrem pe", "t": "00:09:45"},
+        {"kind": "setup", "label": "two touches", "tag": "E", "text": "A trend line needs more than one touch of the same area", "quote": "jahaan pe do baar se jyaadaa maarket ek jagah par saport kriet karatee hai hamaare lie dait ij trend laain", "t": "00:14:40"},
+        {"kind": "filter", "label": "candle body", "tag": "E", "text": "Breakout candle body must be at least 80% of the candle", "quote": "isamen se hamen kam se kam 80% vaalee bulish kaindal chaahie. tab ham jo hai brekaaaut kanseedar karenge", "t": "00:07:41"},
+        {"kind": "filter", "label": "200 EMA", "tag": "E", "text": "Sells are taken when the market is below the 200 EMA", "quote": "hamaaree stretajee ye hai ki 200 eeemae ke neeche agar maarket rahatee hai to jahaan pe bhee maarket girategirate aa rahee hai", "t": "00:16:04"},
+        {"kind": "entry", "label": "short break", "tag": "E", "text": "Sell when the previous low breaks", "quote": "jahaan par maarket kaa lo naheen toot rahaa hai. aur jahaan par lo tootegaa aap seling le lenge", "t": "00:16:04"},
+        {"kind": "entry", "label": "long break", "tag": "I", "text": "Buy at the break of the previous high, mirror of the sell", "quote": "baaing saaid men kis tareeke se hai ki jahaan pe aapakaa preeviyas haaee toote", "t": "00:16:44"},
+        {"kind": "entry", "label": "wait close", "tag": "E", "text": "No entry until the 15-minute candle has closed", "quote": "15 minat kee kaindal jab tak kloj naheen karatee hai tab tak aapako entree naheen banaanee hai", "t": "00:20:57"},
+        {"kind": "stop", "label": "candle stop", "tag": "E", "text": "Stop beyond the breakout candle", "quote": "jo kaindal brekaaaut karatee hai usake neeche stop los lagaanaa hai", "t": "00:21:41"},
+        {"kind": "target", "label": "next S/R", "tag": "E", "text": "Target the next support/resistance area", "quote": "taaraget jo aapakaa banegaa vo nekst jo rejistens eriyaa hai", "t": "00:21:41"}
+      ],
+      "gaps": ["how many bars/touches apart the two line points must be", "which swing points count for the line", "stop buffer beyond the breakout candle", "how the next support/resistance is found", "whether longs also need the 200 EMA above", "mirror sell wording for stop above the candle", "retest entry as alternative or not"],
+      "similar_existing": [], "similar_note": "no close existing book"
+    }
+  ]
+}

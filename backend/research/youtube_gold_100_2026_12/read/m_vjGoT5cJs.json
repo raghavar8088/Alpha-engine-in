@@ -1,0 +1,133 @@
+{
+ "video": "m_vjGoT5cJs",
+ "channel": "TRADING RUSH",
+ "title": "I TESTED Golden Cross Strategy 200 TIMES... here's what happened!",
+ "language": "en",
+ "verdict": "complete",
+ "why": "The tested rules are spoken: 50/200 SMA cross with price above both, stop below the cross, target 1.5 times the stop, on 30 minutes (gold only long). The stop's exact level is loosely worded (listed in gaps). The speaker's verdict is that the strategy is poor; read in full.",
+ "gave": "A 30-minute SMA 50/200 golden cross with price above both, stop below the cross, target 1.5 times the stop (gold daily 9 EMA filter, long only)",
+ "strategies": [
+  {
+   "long_entry": "The 50-period SMA crosses above the 200-period SMA and price is above both averages.",
+   "short_entry": "The 50 crosses below the 200 (death cross); stop above the crossover. Not used on gold in the test: long only.",
+   "confirmation": "Price above both moving averages when the cross appears.",
+   "stop": "Below the golden cross in a long setup.",
+   "target": "1.5 times the stop-loss distance.",
+   "rr": "1.5:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "1% risk per trade.",
+   "session": "not stated",
+   "market_conditions": "Test split by the daily 9 EMA: price clearly staying above it = trending.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "76% win rate over 78 trades in a very good market, 38% over 100 trades in a bad market, about 42% in a mostly good market with a 40% break-even; speaker rates it poor.",
+   "name": "30-minute SMA 50 / 200 golden cross with price above both, stop below the cross, 1.5R (gold long only, daily 9 EMA uptrend filter)",
+   "category": "intraday",
+   "timeframes": [
+    "30m",
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "SMA",
+     "settings": "50 and 200"
+    },
+    {
+     "name": "EMA",
+     "settings": "9 on the daily chart as trend filter"
+    }
+   ],
+   "summary": "Buy when the 50 SMA crosses above the 200 SMA with price above both, stop below the cross, target 1.5 times the stop distance. For gold he only traded longs, and split the test by whether the daily price was clearly above its 9 EMA.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Golden cross",
+     "tag": "E",
+     "text": "Buy when the 50 SMA crosses above the 200 SMA.",
+     "quote": "When the 50 period moving average crosses above the 200 period moving average, it's a golden opportunity to buy",
+     "t": "00:00:03"
+    },
+    {
+     "kind": "filter",
+     "label": "Price above",
+     "tag": "E",
+     "text": "Require price above both averages when the cross appears.",
+     "quote": "I also made sure the price was above the two moving averages when the cross appeared",
+     "t": "00:00:03"
+    },
+    {
+     "kind": "stop",
+     "label": "Below cross",
+     "tag": "E",
+     "text": "Stop below the golden cross for longs.",
+     "quote": "The stop loss goes below the golden cross in a long setup.",
+     "t": "00:00:03"
+    },
+    {
+     "kind": "target",
+     "label": "1.5x stop",
+     "tag": "E",
+     "text": "Target 1.5 times the stop distance.",
+     "quote": "I set the profit target at 1.5",
+     "t": "00:00:03"
+    },
+    {
+     "kind": "entry",
+     "label": "Death cross",
+     "tag": "E",
+     "text": "Shorts on a 50/200 cross down, stop above the crossover.",
+     "quote": "The stop loss goes above the crossover.",
+     "t": "00:00:45"
+    },
+    {
+     "kind": "timeframe",
+     "label": "30m entry",
+     "tag": "E",
+     "text": "Entry timeframe 30 minutes.",
+     "quote": "The entry time frame where I took trades with the golden cross was 30 minutes.",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "filter",
+     "label": "Daily 9 EMA",
+     "tag": "E",
+     "text": "Daily price clearly above the 9 EMA means a trending market.",
+     "quote": "If the price was clearly staying above this 9 EMA, I saw it as a trending price movement",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "filter",
+     "label": "Long only",
+     "tag": "E",
+     "text": "Only longs on gold.",
+     "quote": "uptrend in the long run, I only took long trades on it",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "risk",
+     "label": "1% risk",
+     "tag": "E",
+     "text": "Risk 1% of the account per trade.",
+     "quote": "by risking only 1% per trade",
+     "t": "00:02:06"
+    }
+   ],
+   "gaps": [
+    "'Below the golden cross' is not a level: candle low at the cross, the 200 SMA or a swing",
+    "Cross detection bar and entry price (close or next open) not stated",
+    "Whether the stop moves is not stated",
+    "'Clearly staying above the 9 EMA' is a visual judgement on the daily chart",
+    "Short side not tested on gold",
+    "Speaker concludes the strategy is not worth using"
+   ],
+   "similar_existing": [
+    "TQ-02",
+    "DT-01"
+   ],
+   "similar_note": "Related to TQ-02 (EMA 50/200 cross); differs by SMA 50/200, stop below the cross and 1.5R with a daily 9 EMA filter."
+  }
+ ]
+}

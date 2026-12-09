@@ -1,0 +1,71 @@
+{
+ "video": "R-3L9DZHxYw",
+ "channel": "Bullish Master FX",
+ "title": "HEAD & SHOULDERS PATTERN – COMPLETE TRADING STRATEGY 📈",
+ "language": "hi",
+ "verdict": "incomplete",
+ "why": "Entry is a neckline break with a retest; the stop and the target are never stated as rules (the speaker only mentions a 1000-point goal and a trailing stop on his own trade). Captions in romanised Hindi; read all of it.",
+ "gave": "Head and shoulders in a trend, entered on the retest of the broken neckline; no stop or target rule.",
+ "strategies": [
+  {
+   "name": "Head and shoulders neckline break and retest (daily example), stop and target not stated",
+   "category": "price_action",
+   "timeframes": [
+    "1d"
+   ],
+   "indicators": [],
+   "summary": "Head and shoulders forms only in a trend (a lower high after a higher high). When price breaks the neckline and retests it, enter in the break direction.",
+   "long_entry": "Inverse pattern: break above the neckline, retest, buy.",
+   "short_entry": "Break below the neckline, retest, sell.",
+   "confirmation": "not stated",
+   "stop": "not stated as a rule (his own trade used a trailing stop)",
+   "target": "not stated as a rule (speaker's goal was 1000 points)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Only in an uptrend or a downtrend, never sideways.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Claims a pattern win rate of 70-87 percent from a web search and a 510 pip live trade (claims).",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend only",
+     "tag": "E",
+     "text": "The pattern is only taken in a trend, not sideways.",
+     "quote": "maarket saaidavej maarket men kabhee bhee hed end sholdar naheen banataa hai",
+     "t": "00:05:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Neckline breaks, retests, then entry.",
+     "quote": "brekadaaun aataa hai, reeitest hotaa hai end entree milatee hai aur yah saaraa hamen taaraget milataa hai",
+     "t": "00:02:03"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Higher",
+     "tag": "E",
+     "text": "Higher time frames work best.",
+     "quote": "taaim phrem jitanaa haayar haaee taaim phrem ham rakhenge utanaa best rahegaa",
+     "t": "00:09:07"
+    }
+   ],
+   "gaps": [
+    "Stop placement",
+    "Target rule",
+    "How the head and shoulders is detected (pivot size)",
+    "Whether the break needs a candle close (description mentions candle close but the captions do not)",
+    "Exact time frame"
+   ],
+   "similar_existing": [],
+   "similar_note": "No close match on the desk."
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "video": "BIQ7g5dfvTc",
+ "channel": "TradingGain",
+ "title": "Previous Day High & Low Strategy: 67% Win Rate in the Last 30 Days (3 Filters)",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Fully specified: a 1-hour sweep of the previous day high or low that closes back inside, with an EMA 80/200 trend filter, wick filter, London/New York session, entry at the close, stop one ATR beyond the wick and 1.5R target. Shown on crypto, generic for gold; captions in romanised Hindi; read all of it.",
+ "gave": "1-hour previous-day-low (high) sweep, EMA 80 over 200 trend, wick of 30% or more, London/New York hours, stop one ATR beyond the wick, 1.5R.",
+ "strategies": [
+  {
+   "name": "1-hour previous-day high/low sweep with EMA 80/200 trend, 30% wick, London/NY hours, stop 1 ATR beyond the wick, 1.5R",
+   "category": "smc",
+   "timeframes": [
+    "1h",
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "80 and 200"
+    },
+    {
+     "name": "ATR",
+     "settings": "period not stated"
+    }
+   ],
+   "summary": "Mark the previous day's high and low. In an EMA 80 over 200 uptrend, take a sweep below the previous day low that closes back above it with a long lower wick during London or New York; shorts mirror in a downtrend. Stop one ATR beyond the wick, target 1.5 times the risk.",
+   "long_entry": "EMA 80 above EMA 200; a candle wicks below the previous day low and closes back above the line; wick at least 30 percent of the candle.",
+   "short_entry": "EMA 80 below EMA 200; wick above the previous day high and the candle closes back below it.",
+   "confirmation": "Entry at the close of the sweep candle (do not enter on the wick).",
+   "stop": "One ATR distance beyond the wick (below for longs).",
+   "target": "1.5 times the risk.",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Only when London and New York are open; skip quiet night sweeps.",
+   "market_conditions": "not stated",
+   "avoid": "Entering before the candle closes; sweeps against the big trend; a stop right at the wick.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "Risk no more than 1 or 2 percent per trade.",
+   "claims": "Creator reports 18 trades in 30 days on BTC, ETH, SOL: 12 wins, 6 losses, 67 percent and +12R (a claim).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Levels",
+     "tag": "E",
+     "text": "Mark the previous day's high and low.",
+     "quote": "preeviyas de haaee yaanee kal kaa sabase haaee praais aur preeviyas de lo yaanee kal kaa sabase lo praais",
+     "t": "00:00:03"
+    },
+    {
+     "kind": "entry",
+     "label": "Sweep close",
+     "tag": "E",
+     "text": "Price wicks beyond the previous day low and an hourly candle closes back above the line.",
+     "quote": "praais kal ke lo ke neeche vik banaae aur ek aavar kee kaindal vaapas laain ke oopar kloj ho",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "EMA 80 above EMA 200 means only buys.",
+     "quote": "agar 80 vaalaa 200 vaale ke oopar hai to baraa trend ap hai aur ham sirph baay karenge",
+     "t": "00:02:05"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend short",
+     "tag": "I",
+     "text": "EMA 80 below 200 means only sells on a high sweep.",
+     "quote": "agar neeche hai to sirph sel yaanee haaee vaalaa sveep",
+     "t": "00:02:05"
+    },
+    {
+     "kind": "filter",
+     "label": "Wick",
+     "tag": "E",
+     "text": "The sweep candle wick must be at least 30 percent of the candle.",
+     "quote": "usakee vik lanbee honee chaahie. kaindal ke poore saaij kaa kam se kam 30%.",
+     "t": "00:02:45"
+    },
+    {
+     "kind": "session",
+     "label": "London NY",
+     "tag": "E",
+     "text": "Trade only while London and New York are open.",
+     "quote": "ham sirph tab tred karenge jab landan aur nyooyork kaa maarket opan ho",
+     "t": "00:02:45"
+    },
+    {
+     "kind": "entry",
+     "label": "At close",
+     "tag": "E",
+     "text": "Enter at the close of the sweep candle.",
+     "quote": "entree sveep vaalee kaindal ke kloj pe. stop los vik ke neeche ek eteeaar kee distens pe.",
+     "t": "00:02:45"
+    },
+    {
+     "kind": "stop",
+     "label": "ATR",
+     "tag": "E",
+     "text": "Stop one ATR below the wick (the transcript prints ATR as eteeaar).",
+     "quote": "entree sveep vaalee kaindal ke kloj pe. stop los vik ke neeche ek eteeaar kee distens pe.",
+     "t": "00:02:45"
+    },
+    {
+     "kind": "target",
+     "label": "1.5R",
+     "tag": "E",
+     "text": "Target is one and a half times the risk.",
+     "quote": "aur taaraget jitanaa risk liyaa usakaa derh gunaa.",
+     "t": "00:03:25"
+    },
+    {
+     "kind": "risk",
+     "label": "Risk",
+     "tag": "E",
+     "text": "Risk not more than 1 or 2 percent per trade.",
+     "quote": "aur risk har tred pe ek yaa 2% se jyaadaa naheen.",
+     "t": "00:07:31"
+    },
+    {
+     "kind": "timeframe",
+     "label": "1 hour",
+     "tag": "I",
+     "text": "The examples are on the 1-hour chart.",
+     "quote": "yah bitakoin kaa ek aavar chaart hai.",
+     "t": "00:03:25"
+    }
+   ],
+   "gaps": [
+    "ATR period is not stated",
+    "London/New York hours are described only as 'afternoon to night' in India time (no clock times)",
+    "Whether the 30 percent wick is measured against the full candle range or the body is slightly loose",
+    "Whether the wick is the part beyond the line or the whole wick",
+    "Tested only on crypto; gold behaviour not shown"
+   ],
+   "similar_existing": [
+    "XI-10",
+    "TS-04",
+    "TU-01"
+   ],
+   "similar_note": "Close to XI-10 (previous-day sweep on 1-hour closes) but with the EMA 80/200 filter, a wick filter and an ATR stop."
+  }
+ ]
+}

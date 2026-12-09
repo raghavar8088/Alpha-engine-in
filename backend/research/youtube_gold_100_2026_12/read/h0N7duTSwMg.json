@@ -1,0 +1,83 @@
+{
+ "video": "h0N7duTSwMg",
+ "channel": "Easy Forex Strategy",
+ "title": "The Best Advanced Engulfing Candle Stick Trading TIPS + Combined With Smart Money Concept",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "An engulfing candle on a higher time frame defines a reversal zone between its low and open/close, and entry waits on a lower time frame for a rejection candle in that zone, but the lower time frame, the rejection candle, the stop and the target are only shown on charts and never defined. Read all of it.",
+ "gave": "Higher-time-frame engulfing candle sets a zone; enter on a lower-time-frame rejection candle in the zone; stop below, target previous highs.",
+ "strategies": [
+  {
+   "name": "Higher-time-frame engulfing zone, lower-time-frame rejection candle entry, target the previous high",
+   "category": "price_action",
+   "timeframes": [
+    "4h",
+    "15m",
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "Mark the zone from the low to the open/close of an engulfing candle on a higher time frame. Wait for price to return into the zone on a lower time frame, take a rejection candle, put the stop below and aim for the previous high.",
+   "long_entry": "Rejection candle (or a demand zone) inside the zone on the lower time frame, long.",
+   "short_entry": "not stated",
+   "confirmation": "Rejection candle on the lower time frame.",
+   "stop": "Below the zone/rejection (shown on chart, no distance).",
+   "target": "Previous highs (shown on chart).",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "If price trades beyond the line first the pattern is invalid; if price never touches the zone, skip.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "I",
+     "text": "The zone is drawn from the low and the open/close of the engulfing candle pair.",
+     "quote": "we have one we have two this is your potential reversal zones reversal area or zones",
+     "t": "00:06:22"
+    },
+    {
+     "kind": "entry",
+     "label": "Rejection",
+     "tag": "I",
+     "text": "On the lower time frame, wait for a rejection candle in the zone.",
+     "quote": "demand Zone around this area and then wait for a rejection Candlestick and let the market move to the upside",
+     "t": "00:07:48"
+    },
+    {
+     "kind": "stop",
+     "label": "Below",
+     "tag": "I",
+     "text": "Stop below, target the previous highs.",
+     "quote": "your entry here stop loss take profit previous highs maybe like this",
+     "t": "00:07:48"
+    },
+    {
+     "kind": "filter",
+     "label": "Invalid",
+     "tag": "E",
+     "text": "Trading beyond the line invalidates the pattern.",
+     "quote": "when price trades above this line here you see this this area here this will invalidate the whole pattern",
+     "t": "00:09:14"
+    }
+   ],
+   "gaps": [
+    "Lower time frame to use is not fixed (15, 45 minutes, 1 and 3 minutes shown)",
+    "Rejection candle is not defined",
+    "Stop distance and target rule are chart illustrations only",
+    "Which two lines make the zone is explained loosely",
+    "Exact reward ratio not stated (one example said 1 to 4)"
+   ],
+   "similar_existing": [
+    "BG-05"
+   ],
+   "similar_note": "Engulfing-based zone like BG-05 but with no EMA cross and no rules for the lower time frame."
+  }
+ ]
+}

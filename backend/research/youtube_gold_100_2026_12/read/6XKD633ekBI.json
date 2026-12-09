@@ -1,0 +1,87 @@
+{
+ "video": "6XKD633ekBI",
+ "channel": "Pips University",
+ "title": "5 Inside Bar Trading Strategies That Are Actually Profitable",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. The basic inside bar breakout has a stated entry (mother bar break), stop (beyond the inside bar) and 3R target; generic for any market and timeframe (daily is emphasised), found for gold by search.",
+ "gave": "An inside bar breakout of the mother bar high/low, stop beyond the inside bar, 3R, with four variants (triple inside, Hikkake, after pin bar, with EMA 10/20 high)",
+ "strategies": [
+  {
+   "name": "Inside bar breakout of the mother bar, stop beyond the inside bar, 3R target",
+   "category": "price_action",
+   "timeframes": [
+    "daily (stated as most reliable)"
+   ],
+   "indicators": [],
+   "summary": "When a candle fits fully inside the previous (mother) candle, buy a break above the mother bar high or sell a break below its low. The stop sits beyond the inside bar on the other side and the target is three times the risk.",
+   "long_entry": "Buy when price breaks above the high of the mother bar",
+   "short_entry": "Sell when price breaks below the low of the mother bar",
+   "confirmation": "not stated",
+   "stop": "Long: just below the inside bar; short: just above the inside bar",
+   "target": "Three times the risk",
+   "rr": "1:3",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Mid-trend, at support/resistance or range turning points",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Inside bar",
+     "tag": "E",
+     "text": "A candle whose high is lower and low is higher than the previous mother candle",
+     "quote": "the top of the small candle is lower than the top of the big candle the bottom of the small candle is higher than the bottom of the big candle",
+     "t": "00:00:00"
+    },
+    {
+     "kind": "entry",
+     "label": "Long break",
+     "tag": "E",
+     "text": "Buy on a break above the mother bar high",
+     "quote": "enter a long position when the price breaks above the high of the mother bar candle",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "entry",
+     "label": "Short break",
+     "tag": "E",
+     "text": "Sell on a break below the mother bar low",
+     "quote": "enter a short position when the price breaks below the low of the mother bar candle",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond inside bar",
+     "tag": "E",
+     "text": "Stop below the inside bar for longs, above for shorts",
+     "quote": "below the inside bar for the long position and then for the short position positions place the stop loss order just above the inside by candle",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "target",
+     "label": "3R",
+     "tag": "E",
+     "text": "Take profit at three times the risk",
+     "quote": "then remember that your take profit must be three times your risk for all these strategies",
+     "t": "00:02:48"
+    }
+   ],
+   "gaps": [
+    "Timeframe not fixed (daily is emphasised, 1 hour mentioned)",
+    "Break by a tick or a candle close not stated",
+    "Stop buffer not stated",
+    "Whether the trade is cancelled if the break does not happen soon not stated",
+    "Variants (triple inside bar, Hikkake, pin bar, EMA 20/10 of highs) are only loosely defined"
+   ],
+   "similar_existing": [],
+   "similar_note": "not stated"
+  }
+ ]
+}

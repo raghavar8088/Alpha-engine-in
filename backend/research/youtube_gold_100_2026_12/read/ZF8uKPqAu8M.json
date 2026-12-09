@@ -1,0 +1,62 @@
+{
+  "video": "ZF8uKPqAu8M", "channel": "Trading Steady", "title": "I Backtested the ORB Breakout + Pullback Strategy (5 Years of Data)", "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. Two complete rule sets on the 9:30 New York open range (the plain 15-minute breakout and the 5-minute breakout-pullback-continuation), each with entry, stop at the range bottom and 1.5R target. Tested on S&P 500, not gold; the creator found the pullback version poor.",
+  "gave": "15-minute ORB with next-open entry, stop at the other end of the range, 1.5R; plus a 5-minute breakout, pullback and continuation variant that backtested badly",
+  "strategies": [
+    {
+      "name": "New York 15-minute ORB: first close outside the 9:30 range, in at the next open, stop at the range's other end, 1.5R, none after 12:00",
+      "category": "breakout",
+      "timeframes": ["15m"],
+      "indicators": [{"name": "ATR", "settings": "recent ATR used to reject too small / too big ranges (period not stated)"}],
+      "summary": "The 9:30 New York 15-minute candle gives the range. The first candle that closes outside it is the signal; enter at the next open. Stop at the opposite end of the range, target 1.5 times the risk.",
+      "long_entry": "First 15-minute candle closing above the range high; buy at the next candle's open.",
+      "short_entry": "Mirror: first close below the range low (implied).",
+      "confirmation": "not stated",
+      "stop": "At the bottom of the range (opposite end).",
+      "target": "1.5 to 1 reward to risk.",
+      "rr": "1.5", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "New York open 9:30; no new entries after the 12:00 candle.",
+      "market_conditions": "Skips ranges too small or too big relative to recent ATR.",
+      "avoid": "Ranges too small or too big by ATR; entries after 12:00.",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Says he made steady profits for 6 months; details in another video.",
+      "rules": [
+        {"kind": "setup", "label": "9:30 range", "tag": "E", "text": "Use the 9:30 New York 15-minute candle's high and low as the opening range.", "quote": "I then look for the 9:30 candle, which is the market open in New York, and that's this green candle here.", "t": "00:00:01"},
+        {"kind": "entry", "label": "Close outside", "tag": "E", "text": "Signal is the first candle closing outside the range; enter at the next candle's open.", "quote": "my signal is this candle here because it's the first one to actually break out and then close outside of that range. I then enter at the open of the next one.", "t": "00:00:44"},
+        {"kind": "stop", "label": "Range bottom", "tag": "E", "text": "Stop at the bottom of the range.", "quote": "After that, the stop loss goes at the bottom of the range.", "t": "00:00:44"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Target 1.5 times the risk.", "quote": "1.5 to one reward to risk. So this takerit would be somewhere around here.", "t": "00:01:26"},
+        {"kind": "session", "label": "Cut off 12:00", "tag": "E", "text": "No entries after the 12:00 candle.", "quote": "I don't trade after the 12:00 candle, which would be here. So that would be my cut off for entering a trade.", "t": "00:01:26"},
+        {"kind": "filter", "label": "ATR range", "tag": "E", "text": "Skip ranges that are too small or too big relative to recent ATR (thresholds not given).", "quote": "I also don't trade ranges that are either too small or too big based on the recent ATR.", "t": "00:01:26"}
+      ],
+      "gaps": ["ATR period and the thresholds for too small / too big", "How the stop is treated for a very large range", "Whether a close beyond the range after a failed trade can be re-entered", "Short side stated only as the mirror", "Exit at session end not stated"],
+      "similar_existing": ["XS-19", "TP-04"], "similar_note": "Same New York 15-minute ORB; this one enters at the next open, stop at the far end of the range, 1.5R, cut-off 12:00."
+    },
+    {
+      "name": "New York 5-minute ORB breakout, pullback through the range closing back, break of its high, stop at the range bottom, 1.5R",
+      "category": "breakout",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "ATR", "settings": "breakout candle height must be at least 1 x ATR (period not stated)"}],
+      "summary": "Range is the first three 5-minute candles (9:30-9:45). After a breakout close above the range, wait for a pullback candle that breaks into the range but closes back above it, then buy when the next candle breaks that candle's high. Stop at the bottom of the range, 1.5R. The creator backtested this on S&P 500 and found it poor.",
+      "long_entry": "After a breakout, a candle breaks through the range but closes back above it; enter on the break of the most recent high.",
+      "short_entry": "Mirror (implied).",
+      "confirmation": "Breakout height at least 1 times ATR.",
+      "stop": "At the bottom of the opening range (or the bottom of the pullback candle as an option).",
+      "target": "1.5 times the risk (other multiples tested).",
+      "rr": "1.5", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "New York open 9:30", "market_conditions": "not stated",
+      "avoid": "If the pullback breaks all the way into the range the trade is invalid.",
+      "reentry": "A second breakout and second pullback was taken.", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Backtest 5 years S&P 500: 130 trades, poor return; limit and midpoint variants worse.",
+      "rules": [
+        {"kind": "setup", "label": "3-candle range", "tag": "E", "text": "On the 5-minute chart the first three candles define the range.", "quote": "My orb range is still defined by the first 15 minutes of the day. But since I'm on the 5-minut time frame now, I have to use the first three candles to define my range high and range low.", "t": "00:02:10"},
+        {"kind": "setup", "label": "Pullback candle", "tag": "E", "text": "Wait for a candle that breaks through the range then closes back above it.", "quote": "what I'm looking for is a candle that's going to break through the range but then close back above it", "t": "00:02:55"},
+        {"kind": "entry", "label": "Break of high", "tag": "E", "text": "Enter on the break of the most recent high after the pullback candle.", "quote": "And I'm going to be waiting for a break of this most recent high.", "t": "00:02:55"},
+        {"kind": "stop", "label": "Range bottom", "tag": "E", "text": "Stop at the bottom of the opening range.", "quote": "The stop loss will still go at the bottom of my opening range. And I will target 1 and 1/2 times for my take-profit ratio.", "t": "00:02:55"},
+        {"kind": "filter", "label": "1 ATR breakout", "tag": "E", "text": "The breakout height must be at least 1 times ATR.", "quote": "And I made sure that this was greater than at least 1 times ATR to be considered a suitable breakout.", "t": "00:04:22"}
+      ],
+      "gaps": ["ATR period", "Whether breakout height is measured from the range edge to the close or the high", "Short side mirror only", "Time cut-off for this variant", "How long after the breakout a pullback is accepted"],
+      "similar_existing": ["XS-19", "TP-04"], "similar_note": "Same opening range as the first entry but with a pullback re-entry; creator found it worse than the plain breakout."
+    }
+  ]
+}

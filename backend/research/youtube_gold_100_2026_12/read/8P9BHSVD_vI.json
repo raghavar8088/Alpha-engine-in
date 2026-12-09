@@ -1,0 +1,155 @@
+{
+ "video": "8P9BHSVD_vI",
+ "channel": "BrandonTrades",
+ "title": "How To Trade The Opening Range Breakout (ORB)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Generic opening-range breakout on S&P futures / stocks (the search found it for gold). The range (first 15 or 30 minutes, 30 preferred) and the stop (just inside the broken edge) are stated, but the entry is 'on the breakout or retest' with no default and the exit is 'at least 1:1, ideally 1.5 to 3R' while scaling out and moving the stop by discretion; 'extremely narrow' ranges and breaks 'straight into resistance' are skipped by judgement.",
+ "gave": "a 15- or 30-minute opening range: trade a close outside on above-average volume or a retest of the broken edge, stop just inside the broken edge, 1:1 minimum (ideally 1.5-3R) with scaling out",
+ "strategies": [
+  {
+   "name": "15- or 30-minute opening range: a close out on above-average volume, or a retest; stop just inside the broken edge, 1:1 to 3R",
+   "category": "breakout",
+   "timeframes": [
+    "15m",
+    "30m"
+   ],
+   "indicators": [
+    {
+     "name": "Volume",
+     "settings": "above average on the breakout candle (average period not stated)"
+    }
+   ],
+   "summary": "After the first 15- or 30-minute candle of the market open closes (he prefers 30), mark its high and low. Trade a break above (below) that range confirmed by above-average volume, a solid candle close beyond it and price holding there, or a retest of the broken edge; the stop goes just back inside the broken edge. Profit is at least 1:1 and ideally 1.5 to 3R, scaling out and moving the stop up.",
+   "long_entry": "Enter on the breakout above the range high (above-average volume, a solid candle close above, price holding) or on a retest of the range high that holds - no default between the two",
+   "short_entry": "Mirror below the range low",
+   "confirmation": "Above-average volume on the break; a solid candle close beyond the level, not just a wick; price holding beyond it or retesting it",
+   "stop": "Just below the broken range high for a long; just above the broken range low for a short ('a very minimal stop-loss')",
+   "target": "At least 1:1, ideally 1.5 to 3R; scale out and move the stop up to capture more",
+   "rr": "1:1 minimum, ideally 1.5-3R (no default)",
+   "trailing": "Moves the stop up while scaling out (no rule given)",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "The market open (S&P futures shown): the first 15 or 30 minutes",
+   "market_conditions": "not stated",
+   "avoid": "An extremely narrow opening range; a break without volume (likely a fake-out); a break running straight into resistance (or down into support); any break without confirmation",
+   "reentry": "not stated",
+   "max_trades": "not stated (the setup does not come every day)",
+   "risk_rules": "'Proper risk management' (not specified)",
+   "claims": "None for the strategy (the stats shown are his YouTube views)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Opening range",
+     "tag": "E",
+     "text": "Wait for the first 15-minute or 30-minute candle to close and mark its high and low.",
+     "quote": "Wait for the first 15minute candle or the first 30 minute candle to close and then you want to mark the high and low of that candle",
+     "t": "00:02:14"
+    },
+    {
+     "kind": "timeframe",
+     "label": "30 preferred",
+     "tag": "E",
+     "text": "He watches the 15- or the 30-minute range, ideally the 30-minute.",
+     "quote": "That's why I like to watch the 15 or the 30 minute, ideally the 30 minute",
+     "t": "00:02:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Two entries",
+     "tag": "E",
+     "text": "Enter on a breakout with confirmation, or on a retest of the level with confirmation.",
+     "quote": "Wait for price to break out with confirmation or wait for price to come back and retest the level with confirmation",
+     "t": "00:04:27"
+    },
+    {
+     "kind": "filter",
+     "label": "Volume",
+     "tag": "E",
+     "text": "The breakout (breakdown) must come on above-average volume.",
+     "quote": "we want to see that breakout or breakdown happen on above average volume",
+     "t": "00:04:27"
+    },
+    {
+     "kind": "filter",
+     "label": "Close",
+     "tag": "E",
+     "text": "A solid candle close beyond the level, not just a wick.",
+     "quote": "We want to see a solid candle close below or above the level to confirm a trade",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "filter",
+     "label": "Hold / retest",
+     "tag": "E",
+     "text": "Then price must hold beyond the level or come back and retest it.",
+     "quote": "we want to see price hold above or below or come back and retest that area to confirm a long or a short entry",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "stop",
+     "label": "Inside edge",
+     "tag": "E",
+     "text": "Long on the breakout or retest above the range high, stop just below that high.",
+     "quote": "you are going to enter on the breakout or retest above the range high, and your stop-loss is going to be just below the breakout high",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short below the range low, stop just above the range low.",
+     "quote": "if you were to go short, your stop loss is right above the opening range low",
+     "t": "00:05:50"
+    },
+    {
+     "kind": "target",
+     "label": "1:1 to 3R",
+     "tag": "E",
+     "text": "At least 1:1, ideally 1.5R to 3R.",
+     "quote": "you want to at least bare minimum be looking for a 1 to1 risk-to-reward. Ideally a 1.5 to3R reward to risk",
+     "t": "00:05:50"
+    },
+    {
+     "kind": "management",
+     "label": "Scale out",
+     "tag": "E",
+     "text": "Scale out of the position and move the stop up to capture more.",
+     "quote": "that's why we just scale out of our position. We move our stop loss up and we look to capture more out of the trade",
+     "t": "00:06:35"
+    },
+    {
+     "kind": "filter",
+     "label": "Skip narrow",
+     "tag": "E",
+     "text": "Skip an extremely narrow opening range and a breakout without volume.",
+     "quote": "If the opening range is extremely narrow, typically I'll avoid it. If there's no volume on the breakout, it's likely a fake out",
+     "t": "00:06:35"
+    },
+    {
+     "kind": "filter",
+     "label": "Skip into S/R",
+     "tag": "E",
+     "text": "Skip a break that runs straight into resistance (or down into support).",
+     "quote": "If the breakout or breakdown happens and we're going straight into resistance or straight down into support, I will avoid the trade",
+     "t": "00:06:35"
+    }
+   ],
+   "gaps": [
+    "Entry: breakout or retest - no default; on which chart the confirming close is judged.",
+    "Range length: 15 or 30 minutes (30 preferred).",
+    "'Above average volume': average over how many bars.",
+    "Stop buffer for 'just below the breakout high' not given.",
+    "Target: 1:1 minimum, ideally 1.5-3R - no single number; how much to scale out and where to move the stop.",
+    "'Extremely narrow' range and 'straight into resistance / support' are not defined.",
+    "Shown on S&P futures; the open for gold, the last entry time and an end-of-day exit are not stated."
+   ],
+   "similar_existing": [
+    "FXP-01",
+    "TP-04"
+   ],
+   "similar_note": "Same opening-range idea as FXP-01 (first 15-minute candle, stop orders both ways, stop on the far side, 1:2) and TP-04 (New York 15-minute ORB, limit at edge / midline / far side); this one adds a volume filter, puts the stop just inside the broken edge and leaves entry and target open."
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/8P9BHSVD_vI.json, 4-5 Dec 2026); ambiguous only in its entry (breakout or retest, no default) and its exit (1:1 to 3R): coded here under the option rule where the stated rules allow it."
+}

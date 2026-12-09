@@ -1,0 +1,106 @@
+{
+ "video": "9VFw5WRrsgs",
+ "channel": "XAUUSD Global",
+ "title": "Bollinger Bands Strategy: Why Your Squeeze Trades Fail on Gold (Beginner to Pro)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Fully stated: Bollinger (20, 2) squeeze at the narrowest of 120 hours / 30 four-hour candles, enter on the first close outside a band, stop 1.5 ATR, target 3 ATR (2R). Gold, 1-hour and 4-hour examples; read in full.",
+ "gave": "a Bollinger squeeze first-close-outside breakout with ATR stop 1.5 and target 3 (2R) on gold",
+ "strategies": [
+  {
+   "name": "1h/4h Bollinger (20,2) squeeze, first close outside the band, 1.5 ATR stop, 3 ATR target",
+   "category": "breakout",
+   "timeframes": [
+    "1h",
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20 close, 2 standard deviations"
+    },
+    {
+     "name": "ATR",
+     "settings": "14"
+    }
+   ],
+   "summary": "When the Bollinger Bands are at their narrowest of the last 120 hours (30 four-hour candles), enter on the first candle that closes outside a band, in that direction. Stop is 1.5 ATR away and target 3 ATR away.",
+   "long_entry": "First close above the upper band after a squeeze, entry at that close",
+   "short_entry": "First close below the lower band after a squeeze, entry at that close",
+   "confirmation": "none beyond the squeeze and the close",
+   "stop": "1.5 ATR from entry",
+   "target": "3 ATR from entry",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Size from the stop distance so money at risk stays the same",
+   "session": "not stated",
+   "market_conditions": "Bands at the narrowest in days",
+   "avoid": "No big news due; do not guess the squeeze direction or fade a band touch",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "Fixed money risk, size from the ATR stop; all six checklist items or no trade",
+   "claims": "three examples all hit 2R (42.8, 113.4 and 122.1 points)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Squeeze",
+     "tag": "E",
+     "text": "Bands at their narrowest of the last 120 hours (30 four-hour candles).",
+     "quote": "The bands are at their narrowest of the last 120 hours, or 30 four-hour candles.",
+     "t": "00:04:05"
+    },
+    {
+     "kind": "entry",
+     "label": "First close",
+     "tag": "E",
+     "text": "Entry on the first close outside a band after the squeeze, at that close.",
+     "quote": "The first close outside a band. That close is the entry.",
+     "t": "00:04:50"
+    },
+    {
+     "kind": "stop",
+     "label": "1.5 ATR",
+     "tag": "E",
+     "text": "Stop 1.5 ATR away; target 3 ATR away.",
+     "quote": "Three: the stop, 1.5 ATR away. Four: the target, 3 ATR away. That's 2R, every time.",
+     "t": "00:04:50"
+    },
+    {
+     "kind": "setup",
+     "label": "Bollinger",
+     "tag": "E",
+     "text": "Bollinger Bands: 20-close average, 2 standard deviations.",
+     "quote": "The middle one is the average of the last 20 closes. The outer two sit 2 standard deviations above and below.",
+     "t": "00:02:41"
+    },
+    {
+     "kind": "setup",
+     "label": "ATR",
+     "tag": "E",
+     "text": "ATR is the average of the last 14 candles' true range.",
+     "quote": "It's simply the average size of the last 14 candles, from high to low, including any gaps.",
+     "t": "00:01:21"
+    },
+    {
+     "kind": "filter",
+     "label": "News",
+     "tag": "E",
+     "text": "Skip when big news is due.",
+     "quote": "Six: the size from the stop, and no big news due. All six, or no trade.",
+     "t": "00:08:51"
+    }
+   ],
+   "gaps": [
+    "Narrowest measured on band width, assumed",
+    "Whether a squeeze must be within a set time before the break",
+    "Trade hold limit or session end exit",
+    "Whether the news filter needs a calendar the desk lacks",
+    "Both 1h and 4h used; no rule for choosing",
+    "Re-entry and max trades per squeeze"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match among existing books"
+  }
+ ]
+}

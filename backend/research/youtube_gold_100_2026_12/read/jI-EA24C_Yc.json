@@ -1,0 +1,114 @@
+{
+ "video": "jI-EA24C_Yc",
+ "channel": "HARKO Day Trading",
+ "title": "This Heikin Ashi 15M Strategy Crushes the Market (80% Win Rate)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Read in full. Entry (break of the first 15-minute Heikin Ashi bar that closes above the 9 EMA) and stop (below the last swing low plus spread plus 2 pips) are spoken, but the exit is never stated as a rule; only a 1:1 box is drawn in the first example. Generic video shown on GBPJPY.",
+ "gave": "A 15-minute Heikin Ashi 9 EMA first-bar breakout in the trend with a swing stop, no stated target",
+ "strategies": [
+  {
+   "name": "15-minute Heikin Ashi bar closing above the 9 EMA, buy its break, stop under the swing low",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "9"
+    },
+    {
+     "name": "Heikin Ashi",
+     "settings": "candles"
+    }
+   ],
+   "summary": "In an uptrend, wait for a 15-minute Heikin Ashi candle that closes above the 9 EMA and buy a break of its high. The stop goes under the last swing low. The exit is shown only as a 1:1 box on the chart.",
+   "long_entry": "Break above the high of a 15-minute Heikin Ashi candle that closed above the 9 EMA",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "under the last swing low, spread plus two pips",
+   "target": "not stated (1:1 box drawn once)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "80-88% win rate over 9 trades in two days",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Candles",
+     "tag": "E",
+     "text": "15-minute Heikin Ashi with a 9 EMA.",
+     "quote": "we just need the 15minute candles and we need the nine exponential moving average",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Trade only with the trend, longs above the 9 EMA.",
+     "quote": "we always trade with the trend",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "setup",
+     "label": "Valid bar",
+     "tag": "E",
+     "text": "A 15-minute candle that closes above the 9 EMA is the first valid candle.",
+     "quote": "has to close above the 9 EMA and that is our first valid candle",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "entry",
+     "label": "Bar break",
+     "tag": "I",
+     "text": "Buy a break of the high of that candle.",
+     "quote": "we'll measure a direct break of that candle for our entry",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing stop",
+     "tag": "E",
+     "text": "Stop under the swing low, spread plus two pips.",
+     "quote": "stop under the swing law the spread plus two Pips under here like so",
+     "t": "00:05:38"
+    },
+    {
+     "kind": "filter",
+     "label": "No close, no trade",
+     "tag": "E",
+     "text": "Skip when the candles do not break above the 9 EMA.",
+     "quote": "but no break above the 9 so walk come by we don't do those",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "session",
+     "label": "No overnight",
+     "tag": "E",
+     "text": "No trades overnight.",
+     "quote": "we don't trade overnight",
+     "t": "00:03:31"
+    }
+   ],
+   "gaps": [
+    "Exit never stated (a 1:1 box is drawn in the first example only; he mentions extending profits in another video)",
+    "How the trend is judged ('pound japani trend is long') not defined",
+    "Whether the break is of the high of the valid candle or a later one, and how long it stays valid, not defined",
+    "Short side not described",
+    "Win-rate claim of 88% across nine trades only"
+   ],
+   "similar_existing": [
+    "TD-01"
+   ],
+   "similar_note": "No close existing book"
+  }
+ ]
+}

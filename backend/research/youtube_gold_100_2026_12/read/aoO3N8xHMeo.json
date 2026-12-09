@@ -1,0 +1,48 @@
+{
+  "video": "aoO3N8xHMeo", "channel": "The Trading Lab", "title": "Gold London Breakout Strategy: 2R Trades, Full Rules + 5-Month Real Test", "language": "en",
+  "verdict": "complete",
+  "why": "Read all of it. Box, size filter, trigger window, stop at the box middle, 2R target, end-of-day exit and one trade a day are all spoken with numbers.",
+  "gave": "Asian-box London breakout on 15 minutes: box 00:00-06:00 UTC, skip if over $45, first 15-minute close outside it 07:00-10:00 UTC, stop at the box middle, 2R, one trade a day",
+  "strategies": [
+    {
+      "name": "Gold London breakout (15 minutes): 00:00-06:00 UTC box under $45, first close outside it 07:00-10:00 UTC, stop at the box middle, 2R",
+      "category": "breakout",
+      "timeframes": ["15m"],
+      "indicators": [],
+      "summary": "Mark the high and low of the Asian box from midnight to 06:00 UTC. If the box is not wider than $45, take the first 15-minute candle that closes outside it between 07:00 and 10:00 UTC, with the stop at the middle of the box and a target of twice the risk.",
+      "long_entry": "A 15-minute candle closes above the box high between 07:00 and 10:00 UTC; enter on that close.",
+      "short_entry": "A 15-minute candle closes below the box low between 07:00 and 10:00 UTC; enter on that close.",
+      "confirmation": "Only the first close counts; no flip if the other side breaks later.",
+      "stop": "At the middle of the box.",
+      "target": "Two times the risk; if neither is hit by the end of the New York session, close the trade.",
+      "rr": "1:2", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "Risk about 1% of the account; position size set so the stop distance costs that amount.",
+      "session": "Box 00:00-06:00 UTC; trigger window 07:00-10:00 UTC; exit by the end of New York",
+      "market_conditions": "Tight Asian box (under $45) and a strong full-bodied breakout candle work best",
+      "avoid": "Box over $45, big news days (US inflation, payrolls, Fed), breakouts after 10:00 UTC, price already run far past the box, thin holiday markets",
+      "reentry": "None: one trade per day, no flip after a failed first break",
+      "max_trades": "One per day", "risk_rules": "About 1% of the account per trade",
+      "claims": "36 trades July to November 2026 on Dukascopy data: 15 targets, 14 stops, 7 closed at the end of day, +20.5 R (claim)",
+      "rules": [
+        {"kind": "setup", "label": "Asian box", "tag": "E", "text": "On the 15-minute chart take the highest high and lowest low between midnight and 06:00 UTC.", "quote": "On the 15-minute chart, find the highest high and the low between midnight and 6:00 in the morning UTC.", "t": "00:01:24"},
+        {"kind": "filter", "label": "Box size", "tag": "E", "text": "Skip the day if the box is wider than $45.", "quote": "So if the box is bigger than $45, skip the day.", "t": "00:02:04"},
+        {"kind": "entry", "label": "First close out", "tag": "E", "text": "Between 07:00 and 10:00 UTC, enter on the first 15-minute candle that closes fully outside the box: above the high buy, below the low sell.", "quote": "After London opens between 7:00 and 10:00 in the morning UTC, wait for a 15-minute candle to close fully outside of the box.", "t": "00:02:04"},
+        {"kind": "entry", "label": "Close not wick", "tag": "E", "text": "A wick outside the box is not enough; it must be a close, and only the first close counts.", "quote": "A wick poking out is not enough. You need a close. And only the first close counts.", "t": "00:02:04"},
+        {"kind": "session", "label": "Cut-off", "tag": "E", "text": "If no candle has closed outside the box by 10:00 UTC, no trade that day.", "quote": "by 10:00, you're done for the day.", "t": "00:02:49"},
+        {"kind": "stop", "label": "Box middle", "tag": "E", "text": "Stop at the middle of the box.", "quote": "Put your stop at the middle of the box, not the other side, the middle.", "t": "00:02:49"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Target twice the stop distance.", "quote": "Aim for two times your risk. So if your stop is $20 away, your target is $40 away.", "t": "00:02:49"},
+        {"kind": "exit", "label": "End of NY", "tag": "E", "text": "If neither stop nor target is hit by the end of the New York session, close the trade.", "quote": "if neither the stop nor the target is hit by the end of the New York session, close the trade.", "t": "00:02:49"},
+        {"kind": "risk", "label": "1% risk", "tag": "E", "text": "Risk about 1% of the account per trade, sizing the position from the stop distance.", "quote": "And keep your risk to around 1% of your account on every trade.", "t": "00:02:49"}
+      ],
+      "gaps": [
+        "the $45 box limit is quoted from his data (a number to code as stated)",
+        "the box and UTC times assume the desk's clock is UTC (no daylight-saving mention)",
+        "end of the New York session is not given as a clock time",
+        "whether a trade is skipped when the entry is already far from the box edge (he says skip but gives no number)",
+        "news-day skip needs a calendar and is left out of the code"
+      ],
+      "similar_existing": ["XB-04", "TST-01", "PT-03"],
+      "similar_note": "XB-04 uses a 4-8 AM range with hourly candles and the far-side stop; TST-01 a four-hour range, 30-minute close, 2-width stop; this one differs by the 00:00-06:00 UTC 15-minute box with a $45 filter, a middle-of-box stop and 2R."
+    }
+  ]
+}

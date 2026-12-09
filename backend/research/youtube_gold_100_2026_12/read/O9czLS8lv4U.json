@@ -1,0 +1,130 @@
+{
+ "video": "O9czLS8lv4U",
+ "channel": "Lewis Kelly",
+ "title": "The Ultimate Order Block Trading Strategy (FULL Masterclass) | SMC",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "The order block definition (last opposite candle before an impulse with a fair value gap, after a liquidity run, inside a break-of-structure leg) and a 1-minute market-structure-shift entry are given, but the entry price inside the block is not stated and the target is 'the next logical high that makes sense' with a 1:5 minimum. Generic method shown on EURUSD; read in full.",
+ "gave": "A trend-aligned order block with an FVG after a liquidity sweep of the Asia low, entered on a 1-minute realignment, stop below the low, minimum 1:5",
+ "strategies": [
+  {
+   "long_entry": "After price sweeps the Asia session low into the 30-minute order block, on 1 minute wait for a shift above the previous high, then take the long from the new 1-minute bullish order block (final sell candle with a fair value gap).",
+   "short_entry": "Mirror (bearish order block above the Asia high), stated as the opposite.",
+   "confirmation": "1-minute market structure shift with displacement.",
+   "stop": "Below the low in the 1-minute order block.",
+   "target": "The next logical high that makes sense, with a minimum of 1 to 5.",
+   "rr": "Minimum 1:5 on the 1-minute entry.",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London session, point of interest below the Asia session low.",
+   "market_conditions": "Pro-trend; external swing structure aligned.",
+   "avoid": "Counter-trend order blocks; blocks without an FVG, without a liquidity run, or not inside a break-of-structure leg.",
+   "reentry": "A second order block that breaks structure again can be traded with the same stop and the same target (1:6.85 in the example).",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Example trades of 1:5 and 1:6.85 on EURUSD.",
+   "name": "Bullish order block below the Asia low on 30 minutes, 1-minute structure shift and order block entry, stop below the low, next high at 1:5 or better",
+   "category": "smc",
+   "timeframes": [
+    "30m",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "Session range",
+     "settings": "Asia 8pm to midnight EST high and low"
+    }
+   ],
+   "summary": "Take the trend direction, mark a bullish order block (final sell candle with an FVG that led to a break of structure) below the Asia low, wait for price to sweep it, then drop to 1 minute and wait for a market structure shift. Buy from the 1-minute order block with the stop below the low and a target at the next logical high, minimum 1:5.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Pro-trend",
+     "tag": "E",
+     "text": "Only trade order blocks in the direction of the external swing structure.",
+     "quote": "rule number one and arguably the most important rule is you must be Pro Trend",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "setup",
+     "label": "Liquidity run",
+     "tag": "E",
+     "text": "The order block's final sell candle must run liquidity (take a low) before the push.",
+     "quote": "you want to wait for some sort of run on liquidity from that sell to buy level",
+     "t": "00:05:00"
+    },
+    {
+     "kind": "setup",
+     "label": "FVG in block",
+     "tag": "E",
+     "text": "The order block must have a fair value gap between candle one and candle three.",
+     "quote": "make sure that this order block this sell to buy has a fair value Gap from candle one to Candle three",
+     "t": "00:05:44"
+    },
+    {
+     "kind": "setup",
+     "label": "BOS leg",
+     "tag": "E",
+     "text": "The order block must belong to a leg that broke structure.",
+     "quote": "make sure that that order block was something that led to a break of structure",
+     "t": "00:06:24"
+    },
+    {
+     "kind": "setup",
+     "label": "Below Asia low",
+     "tag": "E",
+     "text": "For longs the 30-minute point of interest sits below the Asia session low.",
+     "quote": "if I'm buying I want to be buying below that Asia session low",
+     "t": "00:11:19"
+    },
+    {
+     "kind": "timeframe",
+     "label": "1m entry",
+     "tag": "E",
+     "text": "On reaching the area, drop to the 1-minute chart for the entry.",
+     "quote": "I want to get into this area then I want to drop down to the one minute time frame and then I want to take my entry there",
+     "t": "00:12:40"
+    },
+    {
+     "kind": "entry",
+     "label": "1m MSS",
+     "tag": "E",
+     "text": "Wait for a 1-minute market structure shift above the previous high with displacement, then take the long from the 1-minute bullish order block.",
+     "quote": "a reignment a market structure shift Above This high displacing this high and then that would be our confirmation",
+     "t": "00:14:06"
+    },
+    {
+     "kind": "stop",
+     "label": "Below low",
+     "tag": "E",
+     "text": "Stop below the low of the 1-minute order block.",
+     "quote": "going to put our stop loss below this low in here",
+     "t": "00:15:32"
+    },
+    {
+     "kind": "target",
+     "label": "Next high",
+     "tag": "E",
+     "text": "Target the next logical high, minimum 1:5.",
+     "quote": "we want to go for a minimum of 1 to five",
+     "t": "00:15:32"
+    }
+   ],
+   "gaps": [
+    "Entry price inside the order block (open, 50%, edge) not stated",
+    "Which high is 'the next logical high that makes sense' is a judgement; example uses the Asia high",
+    "Stop buffer not stated; stop is below the 'low in here'",
+    "How the 30-minute order block and the 1-minute order block are chosen when several exist",
+    "Pending order versus market entry not stated",
+    "Short side only mirrored by implication",
+    "Whether the trade is cancelled if the target is hit before entry (stated: yes, if take profit is hit before being tagged in)"
+   ],
+   "similar_existing": [
+    "XS-13",
+    "UMR-01"
+   ],
+   "similar_note": "Close to XS-13 (liquidity swept, 1-minute change of character, FVG retrace); differs by the order-block-with-FVG definition, Asia-low point of interest and 1:5 minimum."
+  }
+ ]
+}

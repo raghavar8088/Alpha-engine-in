@@ -1,0 +1,38 @@
+{
+ "video": "Rlu9P1Svyg0", "channel": "RamtinFX", "title": "The 1D Pattern Nobody Talks About (1D, 1H Strategy)", "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Entry, stop and exit are all spoken: after the daily close, when price runs the high or low of that daily range, a limit order at the 50% in the direction of the run, stop at the opposite end of the range, target 3R, order void if not filled within the next daily candle. Generic (forex pairs, any market), counted for gold.",
+ "gave": "Daily-range 50% retest: after price runs the previous daily high (low), a limit at the range midpoint, stop at the opposite extreme, 3R, cancelled at the next daily close",
+ "strategies": [
+  {
+   "name": "Daily range run of the high or low, limit at the range 50% in that direction, stop at the opposite end, 3R, void after one daily candle (1D range, 1H watch)",
+   "category": "price_action",
+   "timeframes": ["1D", "1h"],
+   "indicators": [{"name": "Fibonacci tool as range marker", "settings": "high, low and 50% of the last closed daily candle"}],
+   "summary": "At the daily close (about 5 pm Eastern) mark the high, low and 50% of the daily candle. If price then runs the high, place a buy limit at the 50%; if it runs the low, a sell limit at the 50%. Stop at the opposite end of the range, target 3R; if the limit is not filled before the next daily close, no trade.",
+   "long_entry": "price runs the high of the closed daily range: buy limit at the 50% of the range",
+   "short_entry": "price runs the low of the closed daily range: sell limit at the 50% of the range",
+   "confirmation": "none beyond the run of the high or low",
+   "stop": "buys: at the low of the range; sells: at the high of the range",
+   "target": "3R",
+   "rr": "3R",
+   "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated (he mentions 1% of the account in the results example)",
+   "session": "range set at the daily close, about 5 pm Eastern; one daily candle to get filled",
+   "market_conditions": "not stated", "avoid": "not stated",
+   "reentry": "the next daily range is outlined afresh each day",
+   "max_trades": "not stated", "risk_rules": "he suggests several pairs and one check per day",
+   "claims": "9R across the examples shown, no losses; 'up 5K' for November",
+   "rules": [
+    {"kind":"setup","label":"Daily range","tag":"E","text":"Wait for the daily candle to close (about 5 pm Eastern) and mark its range.","quote":"So, step number one is going to be to let the daily range close.","t":"00:00:45"},
+    {"kind":"entry","label":"Buy at 50%","tag":"E","text":"If the high is run, place a buy limit at the 50% of the range.","quote":"So if price runs the high, we want to place an entry at the 50% of the fib to see price go higher.","t":"00:00:45"},
+    {"kind":"entry","label":"Sell at 50%","tag":"E","text":"If the low is run, place a sell limit at the 50%.","quote":"And if we run the low, we want to place a sell at the 50% to see a continuation lower.","t":"00:01:25"},
+    {"kind":"stop","label":"Stop and target","tag":"E","text":"Entry at the 50%, stop at the opposite end of the range (the low for buys), target 3R.","quote":"we're going to want to have entry at 50%, stop loss at the low. And this is the case of buys with a target at 3R.","t":"00:02:08"},
+    {"kind":"stop","label":"Short stop","tag":"E","text":"For a short the stop sits at the daily high, with a 3R profit.","quote":"Let's place a short right here. Stop loss at the daily high followed by a profit of 3R.","t":"00:05:35"},
+    {"kind":"risk","label":"Void order","tag":"E","text":"If the limit is not filled within the next daily candle, no trade.","quote":"And one more thing I do want to note, if we do not get an entry within the next daily candle","t":"00:02:08"},
+    {"kind":"management","label":"Hold past close","tag":"E","text":"A filled position may be held after the daily range closes.","quote":"Okay, so the daily range closed out. We're still in the position. We can still hold this trade, so it's no worries.","t":"00:06:56"}
+   ],
+   "gaps": ["'runs the high or low' - by a wick or a close - is not defined", "what if both the high and the low are run before a fill", "no time limit for how long a filled trade is held other than 3R or the stop", "whether the limit is placed before or only after the run (he places it after the run)", "daily close time for gold (5 pm Eastern stated)", "no spread or minimum range filter"],
+   "similar_existing": ["TR-03", "XB-05"], "similar_note": "different from TR-03 (limit at 50% of a momentum candle) and XB-05 (candle box); nearest idea is a limit at a range midpoint"
+  }
+ ]
+}

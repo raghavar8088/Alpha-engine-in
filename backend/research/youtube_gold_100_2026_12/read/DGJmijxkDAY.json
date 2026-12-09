@@ -1,0 +1,98 @@
+{
+ "video": "DGJmijxkDAY",
+ "channel": "Candle King",
+ "title": "ENGULFING IN TRADING | CANDLE KING",
+ "language": "hi",
+ "verdict": "incomplete",
+ "why": "Read all 43 minutes. Entry is a limit order at the 50-60% retracement of the whole engulfing pattern at a key level, with 1:1 at the pattern's high and 1:2 further; the stop price is never said in words (only 'entry here, stop here' on the drawing) and the key level is a judgement.",
+ "gave": "Engulfing candle (many shapes) at a reversal zone on 5-15 min or larger, entered by a limit at 50-60% of the pattern, 1:1 / 1:2 targets",
+ "strategies": [
+  {
+   "name": "Engulfing at a key level, limit at 50-60% of the pattern (5-15 min or higher), 1:1 at the pattern high",
+   "category": "price_action",
+   "timeframes": [
+    "5m",
+    "15m"
+   ],
+   "indicators": [],
+   "summary": "He trades an engulfing candle (body larger than the wick) that forms at a key reversal level. Instead of entering at the close he draws the pattern's high and low and places a limit order at 50-60% of that range, which makes the stop smaller; 1:1 is the pattern's high.",
+   "long_entry": "Limit at 50-60% retracement of the bullish engulfing pattern range at a key level",
+   "short_entry": "Mirror (the red engulfing at a top)",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "1:1 at the pattern high, 1:2 with another 50% move",
+   "rr": "1:1 to 1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Back-test accuracy of 60+ out of 100 or 45+ live is enough with 1:2 (his advice, not a result)",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Key level",
+     "tag": "E",
+     "text": "The engulfing only counts at a key level / reversal area.",
+     "quote": "to, aapako jast phokas karanaa hai on d kee leval.",
+     "t": "00:21:13"
+    },
+    {
+     "kind": "setup",
+     "label": "Body over wick",
+     "tag": "E",
+     "text": "The engulfing candle's body must be larger than its wick.",
+     "quote": "isakee jo bodee hai aur isakee jo vik hai isakaa hameshaa bodee kaa saaij hameshaa aapakee vik se baraa honaa chaahie",
+     "t": "00:07:13"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5 min up",
+     "tag": "E",
+     "text": "Confirmations on 5 minutes or larger; 15 minutes is the minimum he likes.",
+     "quote": "ye 5 minat se bare taaim phrem pe honaa chaahie tab ye cheej hone kee jyaadaa probebilitee rahatee hai",
+     "t": "00:17:03"
+    },
+    {
+     "kind": "entry",
+     "label": "Limit 50-60%",
+     "tag": "E",
+     "text": "Mark the pattern's full high and low and place the limit in the 50-60% range measured from the far side.",
+     "quote": "to isakaa pooraa haaee aur lo kaa ham log 50 se 60% kee jo renj hai",
+     "t": "00:18:28"
+    },
+    {
+     "kind": "target",
+     "label": "1:1 at high",
+     "tag": "E",
+     "text": "The first target is the pattern's high (1:1 from the shifted entry).",
+     "quote": "isake haaee tak hee hamaaraa 1:1 ho jaaegaa",
+     "t": "00:19:09"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "For 1:2 only another half of the move is needed.",
+     "quote": "jast vee haiv hamen isakaa bas ek 50% aur moov chaahie",
+     "t": "00:19:50"
+    }
+   ],
+   "gaps": [
+    "Stop location is never stated in words (only 'entry here, stop here' on the drawing), so the code would have to assume the far end of the pattern",
+    "What counts as a key level / reversal area is not defined",
+    "Which engulfing shapes are valid beyond body larger than wick is shown only by name",
+    "Whether the order is cancelled if the 50-60% is never reached is not stated",
+    "The long and short sides are said to be mirrors; no sessions or filters"
+   ],
+   "similar_existing": [
+    "BG-05"
+   ],
+   "similar_note": "BG-05 / TL-04 use an engulfing too, but with an EMA or zone trigger; this one is a limit at 50-60% of the pattern."
+  }
+ ]
+}

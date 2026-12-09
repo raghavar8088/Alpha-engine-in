@@ -1,0 +1,128 @@
+{
+ "video": "UB9BdG4CIq4",
+ "channel": "TraderNick",
+ "title": "How to Trade XAU/USD | Gold Forex Trading Strategy 💰📈",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (27 min). A daily trend-following approach on gold with a 200-day SMA filter, but the entry is offered as two alternatives (retest of a broken level or an aggressive buy/sell stop breakout) with no default, the stop is only 'under structure', and the exit is offered as structure targets, a 20 SMA trail, or no target. The reversal part is a discretionary trend-line idea with no numbers.",
+ "gave": "A daily 200-day SMA trend filter with breakout or retest entries at structure, stop under structure, and structure targets or a 20 SMA trailing exit",
+ "strategies": [
+  {
+   "long_entry": "Price above the 200-day SMA; buy stop above a significant resistance (aggressive), or a buy on the retest of the broken level (his favourite)",
+   "short_entry": "mirror below the 200-day SMA (stated as direction only)",
+   "confirmation": "not stated",
+   "stop": "just under structure",
+   "target": "recent levels of structure (one take profit preferred) or no target with a 20 SMA exit",
+   "rr": "not stated",
+   "trailing": "exit when price hits the 20-period SMA; move the stop up at each new high",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "gold trends for long periods; trade with the trend, avoid fading",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "stop-loss no more than 3 percent of the account",
+   "claims": "not stated",
+   "name": "Daily gold trend continuation: 200-day SMA side, buy stop (or retest) at a broken resistance, stop under structure, trail at the 20 SMA",
+   "category": "swing",
+   "timeframes": [
+    "1d"
+   ],
+   "indicators": [
+    {
+     "name": "SMA",
+     "settings": "200 (trend side); 20 (trailing exit); optional 50"
+    }
+   ],
+   "summary": "Trade gold only in the direction of the 200-day SMA. Enter either on a retest of a broken level or with a buy/sell stop through a major level, put the stop under structure and either target the next structure or trail to the 20 SMA.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend side",
+     "tag": "E",
+     "text": "Trade gold in the direction of the 200-day simple moving average.",
+     "quote": "I'm gonna be looking to trade the direction of the 200-day simple moving average purely because it gives me a longer term slower look at the macro trend",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "setup",
+     "label": "Follow trend",
+     "tag": "E",
+     "text": "Gold trends, so the plan is to follow the trend rather than fade it.",
+     "quote": "in my opinion the best way to trade gold is to follow the trend now",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest entry",
+     "tag": "E",
+     "text": "Option A: buy the retest of a broken resistance when the trend is up.",
+     "quote": "if price breaks through that level on a retest of that zone I'm going to be potentially interested in picking up a buy position",
+     "t": "00:07:06"
+    },
+    {
+     "kind": "entry",
+     "label": "Breakout entry",
+     "tag": "E",
+     "text": "Option B: a buy stop above a significant resistance.",
+     "quote": "meaning that if price breaks above a significant level of resistance then they're looking to get involved on the buy side",
+     "t": "00:08:34"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop placed under structure.",
+     "quote": "you could put a stop underneath structure here and in some cases some people don't even put a target on their trade on gold",
+     "t": "00:08:34"
+    },
+    {
+     "kind": "target",
+     "label": "Structure target",
+     "tag": "E",
+     "text": "One option: target a recent structure level.",
+     "quote": "number one you could target a recent level of structure now of course in hindsight it's gonna look better",
+     "t": "00:12:00"
+    },
+    {
+     "kind": "exit",
+     "label": "20 SMA exit",
+     "tag": "E",
+     "text": "Other option: stop out when price hits the 20-period SMA.",
+     "quote": "you could just say that when it hits the 20 period simple moving average I'm going to stop out of the trade",
+     "t": "00:14:54"
+    },
+    {
+     "kind": "management",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Move the stop up with each new high.",
+     "quote": "if price makes a new high here will you move your stop loss at the same time",
+     "t": "00:15:34"
+    },
+    {
+     "kind": "risk",
+     "label": "3% risk",
+     "tag": "E",
+     "text": "Stop loss amount at most 3 percent of the account.",
+     "quote": "should be no more than three percent of the overall account if you have a thousand dollars in your trading account",
+     "t": "00:24:52"
+    }
+   ],
+   "gaps": [
+    "Entry has two alternatives (retest vs buy stop) with no default",
+    "Which level counts as significant structure is not defined",
+    "Stop buffer under structure not given",
+    "Exit has three alternatives (structure target, 20 SMA exit, no target) with no default",
+    "Short side and the reversal idea are only described in words, no numbers",
+    "Whether the 50 SMA second filter is used is left to the viewer"
+   ],
+   "similar_existing": [
+    "TNK-01",
+    "NK-02"
+   ],
+   "similar_note": "close to TNK-01 / NK-02 (daily trend plus 20 SMA trail); differs by the 200 SMA filter and structure breakout entry"
+  }
+ ]
+}

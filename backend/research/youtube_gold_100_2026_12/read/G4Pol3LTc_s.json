@@ -1,0 +1,43 @@
+{
+  "video": "G4Pol3LTc_s", "channel": "Hector", "title": "This Fibonacci Strategy on Gold Is Crazy Profitable (1Minute Scalping)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Entry at the 0.6 retracement in a trend-line trend, a stop below the previous pivot and a target at the end of the impulse are stated, but the trend and the impulse swing depend on hand-drawn trend lines and an undefined swing choice. Read in full.",
+  "gave": "A 1-minute Fibonacci 0.6 (or 0.5) pullback scalp inside a trend-line trend, stop below the previous pivot, target the impulse end",
+  "strategies": [
+    {
+      "name": "1-minute trend-line trend, entry at the 0.6 Fibonacci retracement, stop below the previous pivot, target the impulse end",
+      "category": "scalping",
+      "timeframes": ["1m", "5m"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "0.5 and 0.6"}],
+      "summary": "In a 1-minute trend defined by a trend line with at least two touches, wait for a pullback to the 0.6 level (0.5 for earlier entries) of the last swing and enter with the trend. Stop is past the previous pivot, target the end of the impulse move.",
+      "long_entry": "In an uptrend, enter long at the 0.6 retracement (0.5 more conservative/earlier) of the swing low to swing high.",
+      "short_entry": "In a downtrend, enter short at the 0.6 retracement of the swing high to swing low.",
+      "confirmation": "The 5-minute chart in the same trend is a 'very powerful confirmation'",
+      "stop": "Below the previous pivot (mirror above for shorts)", "target": "End of the impulse move",
+      "rr": "Typically about 1.6", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "Trending only", "avoid": "Sideways or range-bound markets",
+      "reentry": "Repeat each time price respects the trend line and retraces to the level", "max_trades": "not stated",
+      "risk_rules": "After one loss, expect a possible trend change and look for the opposite trade",
+      "claims": "Win rate above 65%; most trades close in profit within 10 minutes",
+      "rules": [
+        {"kind": "timeframe", "label": "1-minute", "tag": "E", "text": "Use the 1-minute chart.", "quote": "Use the one minute time frame. This strategy is designed specifically for one minute time frame.", "t": "00:01:24"},
+        {"kind": "setup", "label": "Trend line", "tag": "E", "text": "A valid trend line needs at least two touches.", "quote": "A trend line require at least two touches.", "t": "00:01:24"},
+        {"kind": "entry", "label": "0.6 entry", "tag": "E", "text": "Enter with the trend at the 0.6 retracement (0.5 if more conservative).", "quote": "At the 0.6 level, we enter a long position in an uptrend or a short position in a downtrend.", "t": "00:02:04"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the previous pivot.", "quote": "Our stop loss is below the previous pivot and take profit is at the end of the impulse", "t": "00:02:04"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Take profit at the end of the impulse move, typically about 1.6 reward to risk.", "quote": "move. Typically, this gives 1.6 profit to loss ratio.", "t": "00:02:49"},
+        {"kind": "filter", "label": "No range", "tag": "E", "text": "Do not trade sideways or range-bound markets.", "quote": "This strategy does not work during sideway or rangebound market.", "t": "00:03:32"},
+        {"kind": "filter", "label": "5m check", "tag": "E", "text": "A 5-minute uptrend confirms a long on the 1-minute.", "quote": "If M5 show an uptrend, then you look for long entry on M1 using Fibonacci.", "t": "00:04:16"}
+      ],
+      "gaps": [
+        "How the trend line is drawn (which swing points) and when the trend is valid is judgement",
+        "Which swing high / low is used for the Fibonacci is not defined; 'the previous pivot' and 'the end of the impulse' are not defined",
+        "0.6 versus 0.5 is offered as alternatives (0.6 recommended)",
+        "No session, no maximum trades, no breakeven or trailing rule",
+        "The 5-minute confirmation is optional ('powerful') and its trend rule is not defined",
+        "Gold specific numbers are not given; he says it works on any market",
+        "Trades close within about 10 minutes, no overnight holding mentioned"
+      ],
+      "similar_existing": ["TMA-01"], "similar_note": "1-minute Fibonacci scalp like TMA-01, but the entry is at 0.6 inside a trend-line trend with the target at the impulse end"
+    }
+  ]
+}

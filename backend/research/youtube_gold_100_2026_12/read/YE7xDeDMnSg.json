@@ -1,0 +1,45 @@
+{
+  "video": "YE7xDeDMnSg", "channel": "Simplex Trader", "title": "Best Forex Scalping Strategy // XAUUSD", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all 12 minutes. The method is a 1-minute retest of a support/resistance level with a good candle above the 9 EMA, stop under the candle, 1:2 target, but which level counts is never defined (picked by eye, 'only nearby levels') and the candle is 'a good one' (engulfing, hammer or doji).",
+  "gave": "a 1-minute scalp: retest of a nearby support level, price above the 9 EMA, a strong bullish candle (engulfing, hammer, doji), stop under it, 1:2; mirror for sells",
+  "strategies": [
+    {
+      "name": "Gold 1-minute scalp: retest of a support level above the 9 EMA, strong bullish candle, stop under it, 1:2",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "EMA", "settings": "9, close (setting not stressed)"}],
+      "summary": "Mark a nearby support level the market has bounced from. When price retests it while above the 9 EMA and prints a strong bullish candle (engulfing, hammer, doji), buy at that candle. The stop goes under the candle and the target is twice the risk.",
+      "long_entry": "retest of a support level, price above the 9 EMA, then a strong bullish candle (bullish engulfing, hammer or doji); enter on that candle",
+      "short_entry": "the same mirrored: sells work too, retest of a resistance level, price below the EMA, strong bearish candle",
+      "confirmation": "price above the 9 EMA; the candle must not go below the EMA",
+      "stop": "below the entry candle",
+      "target": "2R (twice the stop)",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "risk 0.5% or 1% of the account per trade",
+      "session": "not stated",
+      "market_conditions": "a trend with a clean retest",
+      "avoid": "trades where the candle or price is under the 9 EMA; far-away levels; choppy 'bhasad' price action",
+      "reentry": "not stated",
+      "max_trades": "one or two trades a day",
+      "risk_rules": "0.5% or 1% risk; he leaves the trade rather than hold into noise",
+      "claims": "says the accuracy is very high and that 2R is reached quickly; shows a funded account example",
+      "rules": [
+        {"kind": "timeframe", "label": "1m", "tag": "E", "text": "Trade on the 1-minute chart", "quote": "1 minat taaim phrem pe rahane vaalee hai", "t": "00:00:01"},
+        {"kind": "setup", "label": "9 EMA", "tag": "E", "text": "Put a 9 EMA on the chart", "quote": "to sabase pahale tum log ko eeemae lagaanaa hai. eeemae kee koee seting naheen karanee hai. 9 eeemae lagaanaa hai", "t": "00:00:46"},
+        {"kind": "setup", "label": "retest", "tag": "E", "text": "First look for the retest of a level, then a good bullish candle", "quote": "pahalee baat reeitest dekhanee hai. doosaree baat aapako ek barhiyaa see jo hai baaing kaindal dekhanee hai", "t": "00:01:30"},
+        {"kind": "filter", "label": "above EMA", "tag": "E", "text": "Price must be above the EMA (the biggest confirmation)", "quote": "maarket jo hai vo eeemae ke oopar hai. to ye sabase baree kanpharmeshan rahane vaalee hai", "t": "00:03:34"},
+        {"kind": "entry", "label": "entry", "tag": "E", "text": "Enter on the good candle after the retest", "quote": "bas tumhen yaheen pe entree lenee hai aur esael isake neeche aur do kaa neeche rakhanaa hai", "t": "00:02:10"},
+        {"kind": "entry", "label": "candle type", "tag": "I", "text": "The good candle can be an engulfing, hammer or doji", "quote": "bat ek barhiyaa see inalphing kaindal ho yaa phir haimar", "t": "00:02:52"},
+        {"kind": "stop", "label": "under candle", "tag": "E", "text": "Stop under the entry candle, target 2R", "quote": "bas tumhen yaheen pe entree lenee hai aur esael isake neeche aur do kaa neeche rakhanaa hai", "t": "00:02:10"},
+        {"kind": "filter", "label": "avoid below EMA", "tag": "E", "text": "Skip trades under the EMA", "quote": "kyon avoyad karanaa hai? ye eeemae ke neeche hai", "t": "00:09:14"},
+        {"kind": "risk", "label": "risk", "tag": "E", "text": "Risk 0.5% or 1% per trade", "quote": "agar 0.5% yaa 1% kaa risk liyaa to kuchh soch samajh ke liyaa", "t": "00:11:20"},
+        {"kind": "entry", "label": "sells", "tag": "E", "text": "The same works for sells", "quote": "aur tum sirph baay karanaa bhee ke lie sel men bhee hai", "t": "00:05:42"}
+      ],
+      "gaps": ["what makes a level (touches, size)", "which candle sizes count as 'good'", "the 2R target is spoken only as 'do ka' with the stop; no target quote beyond that", "stop buffer", "session", "sell mirror rules not walked through (he says he rarely sells)", "EMA type and whether the candle may touch the EMA"],
+      "similar_existing": [], "similar_note": "no close existing book"
+    }
+  ]
+}

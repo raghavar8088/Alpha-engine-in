@@ -1,0 +1,166 @@
+{
+ "video": "x5VndK3Zd34",
+ "channel": "CoinSwitch",
+ "title": "TEMA Strategy for Gold: Trendline + 9, 13, 21 EMA Entry Setup (1-Min Chart)",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Read all. Enter when a trendline break and a 9/13/21 EMA crossover agree, stop beyond the breaking candle, 1:1 to 1:1.5 target with a stop trail. The trendline must be drawn by eye from swing points (no fixed rule), listed as a gap.",
+ "gave": "A 1-minute gold scalp: trendline break plus EMA 9 crossover, stop at the breakout candle, 1:1-1:1.5 target with trail",
+ "strategies": [
+  {
+   "name": "1m gold trendline break plus EMA 9/13/21 crossover scalp, stop at breaking candle, 1:1-1:1.5 then trail",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "9, 13 and 21"
+    }
+   ],
+   "summary": "Draw a trendline through swing highs (downtrend) or lows (uptrend) with all three EMAs trending the same way. A break of the trendline is trigger one; the 9 EMA crossing the others the other way is trigger two. Enter on the close once both have happened, with the stop at the extreme of the candle that broke the line.",
+   "long_entry": "Downtrend with trendline and EMAs pointing down; price breaks the trendline up and the 9 EMA crosses above the others; enter at the close of a green candle at the support.",
+   "short_entry": "Mirror: uptrend line broken down, 9 EMA crosses below, enter on the close of the red candle.",
+   "confirmation": "Both triggers must be active; a break without a crossover is a no-trade.",
+   "stop": "Below the low of the candle that broke the trendline (above its high for shorts, with a small margin).",
+   "target": "1:1 to 1:1.5 initially; partly book and trail the rest.",
+   "rr": "1:1 to 1:1.5",
+   "trailing": "Move the stop once about 1:1 is reached; may exit when price closes back through the EMA after a stretched move.",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Instruments with good movement and volatility; the creator also says 1-5 minute charts work.",
+   "avoid": "Trendlines steeper than about 45 degrees; a break without an EMA crossover; trades where no proper trendline exists.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Examples of about 15 points on one buy and 1:1.4 on another (examples only)",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1 minute",
+     "tag": "E",
+     "text": "Trade the 1-minute chart (1 to 5 minutes allowed).",
+     "quote": "sajest karoongaa 1 minat par kyonki gold men 1 minat par aapako achchhe skailping treds mil jaate hain",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "setup",
+     "label": "EMAs",
+     "tag": "E",
+     "text": "Plot EMA 9, 13 and 21.",
+     "quote": "jaise ki eeemae ham teen lenge yahaan par 9, 13 aur 21 eksaponeshiyal mooving evarejes lenge",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "setup",
+     "label": "Trendline",
+     "tag": "E",
+     "text": "Draw the trendline through successive swing highs (down) or lows (up).",
+     "quote": "trend laain kaa konsept ye hai ki ek lo banaa.",
+     "t": "00:05:47"
+    },
+    {
+     "kind": "filter",
+     "label": "Slope",
+     "tag": "E",
+     "text": "Avoid trendlines steeper than about 45 degrees.",
+     "quote": "koshish karo ki 45 digree ke aasapaas is tarah kee thoree see slaanting trend laain ho",
+     "t": "00:11:28"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger 1",
+     "tag": "E",
+     "text": "Price closing across the trendline activates trigger one.",
+     "quote": "trend laain ke oopar aa gae, trigar van ektivet ho gayaa",
+     "t": "00:07:56"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger 2",
+     "tag": "E",
+     "text": "A crossover of the EMAs is the second trigger.",
+     "quote": "ab doosaraa trigar kab hogaa? jab kisee ek eeemae men krosaovar hogaa",
+     "t": "00:12:09"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Enter on the close of the green candle at the support.",
+     "quote": "green kaindal ban rahee hai to ham usake kloj par entree karenge yahaan par",
+     "t": "00:09:22"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Stop below the candle that broke the trendline.",
+     "quote": "ham jis kaindal ne trend laain ko brek kiyaa hai naa usake neeche kaa stop los philahaal rakhenge",
+     "t": "00:09:22"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Short stop slightly above the high of the breaking candle.",
+     "quote": "main us kaindal ke haaee ke jaraa saa oopar maarjin le ke esael lagaa doongaa",
+     "t": "00:12:50"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1:1 to 1:1.5.",
+     "quote": "aur yahaan se ham draig karenge 1:1, 1:1.5.",
+     "t": "00:09:22"
+    },
+    {
+     "kind": "target",
+     "label": "Short target",
+     "tag": "E",
+     "text": "Short: 1:1.5 first, trail the rest.",
+     "quote": "1:1.5 ke aasapaas kaa taaraget rakh loongaa inishiyalee itanaa aur baakee trel karake chaloongaa",
+     "t": "00:12:50"
+    },
+    {
+     "kind": "management",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Near 1:1 move the stop and let the rest run.",
+     "quote": "jab hamen 1:1 ke aasapaas milane lagegaa to ham esael trel kar sakate hain",
+     "t": "00:10:02"
+    },
+    {
+     "kind": "exit",
+     "label": "EMA exit",
+     "tag": "E",
+     "text": "If price stretches far from the EMAs, exit on a close back through the EMA.",
+     "quote": "eeemae ke neeche klojing mil jaae, to bhee tred se nikal sakate ho",
+     "t": "00:15:44"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Mirror for sells with an EMA crossover downward.",
+     "quote": "to ham vahaan par sel karenge us kaindal ke esael se jis kaindal ne trend laain ko breech kiyaa thaa",
+     "t": "00:17:48"
+    }
+   ],
+   "gaps": [
+    "Trendline is drawn by eye; minimum touches, which swings and how many are not fixed",
+    "What counts as a 'crossover' (9 over 13, over 21 or both) is loose",
+    "Entry on the close or a pullback entry for a tighter stop is optional",
+    "Stop margin size not stated",
+    "Whether the crossover must happen within a number of bars after the break is not given",
+    "Trail method (how far, by what) is not defined",
+    "Whether to skip if the stop is too far is left to the trader"
+   ],
+   "similar_existing": [],
+   "similar_note": "No existing book combines trendline break and an EMA 9/13/21 crossover on the 1-minute chart."
+  }
+ ]
+}

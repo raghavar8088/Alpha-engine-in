@@ -1,0 +1,131 @@
+{
+ "video": "3A3ztI-QTs0",
+ "channel": "Deevestments",
+ "title": "The 5-Minute Scalping Strategy I Use Every Single Day",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (retest of the first 5-minute high then a close above the signal bar), stop (below the signal bar) and 2R exit are all spoken; the opening time for gold, wick and trend tests are gaps. Generic video (stocks/options) found for gold.",
+ "gave": "A first-5-minute-candle break and retest with an engulfing signal bar, stop under the signal bar, 2R.",
+ "strategies": [
+  {
+   "name": "5-minute opening-range retest: break of the first 5-minute candle's high with a higher low, retest, signal bar closing above and engulfing, stop under the signal bar, 2R",
+   "category": "breakout",
+   "timeframes": [
+    "5m",
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "Mark the first 5-minute candle of the session, watch the 1-minute chart for a break of its high that makes a valid higher low, wait for a pullback retest instead of chasing, and enter when a bar closes above the signal bar's high engulfing its body. Stop under the signal bar, target about 2R. Mirror for shorts.",
+   "long_entry": "After the break of the first 5-minute high, the pullback retest; enter when a bar closes above the signal bar's high and engulfs its body.",
+   "short_entry": "Mirror (price stays below the opening print, lower highs and lower lows).",
+   "confirmation": "Close above the signal bar's high, engulfing its body; strong close without a big wick.",
+   "stop": "Break below the signal bar.",
+   "target": "2R (said 1.5R or 2R, most likely 2R).",
+   "rr": "2R",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "first 5 minutes after the open (shown on stocks and options; gold session not stated)",
+   "market_conditions": "A clear trend (higher highs and higher lows); price must not close below the opening print while waiting.",
+   "avoid": "Chop or a range; a big rejection wick on the breakout candle; a retest taking more than 30 minutes; news days.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Higher win rate with the two conditions; 80% to about 90% in line with the higher timeframe trend (a claim).",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Clear trend",
+     "tag": "E",
+     "text": "A clear trend of higher highs and higher lows (lower for shorts) is needed.",
+     "quote": "Condition number one is that there has to be a clear trend",
+     "t": "00:49"
+    },
+    {
+     "kind": "filter",
+     "label": "Opening print",
+     "tag": "E",
+     "text": "Price must not close below the opening print while waiting (above it for shorts).",
+     "quote": "you don't want price to close below the opening print at any point while you're waiting for this setup to appear",
+     "t": "01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "First candle",
+     "tag": "E",
+     "text": "Mark the high and low of the first 5-minute candle.",
+     "quote": "First step is to mark out your key levels. You're doing this by watching the first 5-minute um candle play out.",
+     "t": "02:11"
+    },
+    {
+     "kind": "setup",
+     "label": "Break high",
+     "tag": "E",
+     "text": "On the 1-minute chart the break of the 5-minute high turns the pullback into a valid higher low.",
+     "quote": "Once it breaks this high, this higher high, right, here, and forms a new high, this then becomes a valid higher low",
+     "t": "02:54"
+    },
+    {
+     "kind": "entry",
+     "label": "Wait retest",
+     "tag": "E",
+     "text": "Do not chase the breakout; wait for the pullback retest of the 5-minute high.",
+     "quote": "I have found that the best entry is always to wait for the pullback. Don't chase the breakout.",
+     "t": "03:36"
+    },
+    {
+     "kind": "entry",
+     "label": "Confirm",
+     "tag": "E",
+     "text": "Enter after a close above the signal bar's high that engulfs its body.",
+     "quote": "we end up closing above this signal bar's high and engulfing the body of the signal bar",
+     "t": "04:18"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the signal bar.",
+     "quote": "your stop loss is easily, right, the break below this signal bar",
+     "t": "05:03"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Look for 2R (1.5R or 2R mentioned; 2R is the likely result).",
+     "quote": "you will most likely get a 2 R return on the trade",
+     "t": "05:03"
+    },
+    {
+     "kind": "filter",
+     "label": "Candle",
+     "tag": "E",
+     "text": "Skip if the breakout candle has a big rejection wick.",
+     "quote": "you want a strong candle close above the level. Preferably, you don't want to see a big wick",
+     "t": "06:35"
+    },
+    {
+     "kind": "filter",
+     "label": "30 minutes",
+     "tag": "E",
+     "text": "A retest taking over 30 minutes after the break weakens the setup (skip).",
+     "quote": "the retest takes more than 30 minutes to set up after the break, momentum is likely",
+     "t": "07:16"
+    }
+   ],
+   "gaps": [
+    "What the opening is for gold (session time not stated; shown on stocks/options)",
+    "How many bars the 1-minute higher-low break may take",
+    "Whether 1.5R or 2R is used (2R taken as default)",
+    "Meaning of strong candle / big wick not quantified",
+    "Short-side example not shown"
+   ],
+   "similar_existing": [
+    "TWP-01",
+    "XS-19"
+   ],
+   "similar_note": "Close to XS-19 (opening-range candle) but enters on a retest with an engulfing signal bar and a signal bar stop at 2R."
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "_doc": "Why a video whose reading has a complete method was not coded (YouTube 100 study, 6 Dec 2026). kind: duplicate = the same rules as a book already on the desk, in the YouTube 50 or in this study, or the same creator with the same trigger; left out = swing timeframe or not gold; reserve = codeable later, but held back (no timeframe stated, an undefined indicator, or read after its category's places were full). The tab and REPORT.md show the reason.",
+ "HO08dpFHoug": {
+  "kind": "duplicate",
+  "reason": "The same rules as XS-06 in the YouTube 50 (Switch Stats' test of this method): 1-minute EMA 50/150 trend, a pullback with the Stochastic (5, 5, 5) turning back out of its zone, a swing stop and 1.5R."
+ },
+ "6XKD633ekBI": {
+  "kind": "left out",
+  "reason": "Inside-bar breakout taught on the daily chart (the timeframe it names as most important): a swing method, and every book on this desk is intraday."
+ },
+ "8qJSWxJhUtw": {
+  "kind": "left out",
+  "reason": "Taught in Tamil, whose captions are in Tamil script: the quote check matches Latin letters and digits only, so its sweep, break of structure and order block rules cannot be proved against the captions word for word, and the study codes only rules whose quotes are proved."
+ },
+ "q28aAHANDeU": {
+  "kind": "duplicate",
+  "reason": "The same creator and trigger as DR-01 on the gold desk (Devansh Rai): the 200 moving average gives the side and a break of a counter trend line is the entry, with a 1:2 target. This video adds a third-touch condition and a 1-minute entry, but the trend line is drawn by hand."
+ },
+ "LEIQhXlZDxQ": {
+  "kind": "duplicate",
+  "reason": "The same creator and trigger as DR-01 on the gold desk (Devansh Rai): a 15-minute trend-line break on the 200 EMA's side. This video adds a two-touch line and an 80% body breakout candle, but the trend line is drawn by hand."
+ },
+ "NZysv-xr3Ec": {
+  "kind": "duplicate",
+  "reason": "The same rules as TQ-02 on the gold desk (Trade Pro's own test of this method): an EMA 50 / 200 cross, the first touch of the EMA 50 and a candle closing back beyond it, a 2 ATR stop and 1.5R."
+ },
+ "EN6dVFK6YhM": {
+  "kind": "left out",
+  "reason": "Taught on the 4-hour gold chart (a 50 EMA side, a 20 EMA touch and close back, an RSI turn at 50, a 1 ATR stop past the swing, 2R): a swing method, and every book on this desk is intraday."
+ },
+ "s43qxApJq7E": {
+  "kind": "duplicate",
+  "reason": "The same creator and trigger as JGM-01 on the gold desk (Joovier): a 1-minute Heikin Ashi scalp on the EMA 100's side, two flat-sided pullback candles and a big doji, in at the doji's close with the stop at the doji. This video's New York hours (09:30-11:30) and usual 1:2 differ only in the details."
+ },
+ "hcWHi4df2lI": {
+  "kind": "reserve",
+  "reason": "Daily pivot-point break with an EMA 50, MACD histogram and RSI 50 filter, stop at the pivot, target the next pivot: complete, but the video never states the chart timeframe, and the study codes no method without one."
+ },
+ "FPxX4znCK_o": {
+  "kind": "reserve",
+  "reason": "Triple EMA 50 / 100 / 200 pullback, in on the retest of the EMA 50, 3R: complete, but the video never states the chart timeframe, and the study codes no method without one."
+ },
+ "RurnMq5YYx4": {
+  "kind": "reserve",
+  "reason": "Previous day's volume-profile levels (POC / VAH / VAL) with a manipulation candle, in on its close, 1:2: complete, but the video never states the entry candle's timeframe, and the study codes no method without one."
+ },
+ "Macxr4jOJJQ": {
+  "kind": "duplicate",
+  "reason": "The same rules as TQ-02 on the gold desk: a 1-minute EMA 50 / 200 cross ('firstly, there will need to be a bullish EMA cross', 01:21), a pullback to the EMA 50 and the next candle going with the trend, a 2 ATR stop and 1.5R."
+ },
+ "FsrKOqRlXMo": {
+  "kind": "left out",
+  "reason": "ATR false breakout (a candle of 1-2 ATR through a swing faded at its close, 1 ATR stop, 1:1): its only stated chart is the 4-hour (the backtest's timeframe is never named), a swing timeframe, and every book on this desk is intraday."
+ },
+ "ekRkC_BcWYg": {
+  "kind": "reserve",
+  "reason": "Donchian middle-band break then an engulfing candle, stop beyond the middle band, 1:1 with half off and a runner: complete, but the video never states the chart timeframe, and the study codes no method without one."
+ },
+ "iGS7JvTfSzc": {
+  "kind": "duplicate",
+  "of": "JR-03",
+  "reason": "Jesse Rogers (Casper Trading), the creator of JR-03, with the same First Candle Rule: the 9:30 New York 5-minute candle's range, a 1-minute close out of it with a fair value gap, entry at the third candle's close, stop at the first outside candle, 2:1. JR-03 already trades these rules on gold."
+ },
+ "n7mftJK94WU": {
+  "kind": "reserve",
+  "reason": "15-minute one-candle zone with a 1-minute close back over the moving average, stop below the zone, 1:2: complete in outline, but the video never states the 1-minute moving average's period or type (only the 15-minute 20 MA), and the study invents no number."
+ },
+ "19mZnAj23po": {
+  "kind": "reserve",
+  "reason": "1-hour Keltner close beyond the band with ADX over 20 and choppiness under 40, 2.5 ATR stop, 2:1: complete in outline, but the Keltner period and multiplier (optimised in the video and never shown), the ATR period and the ADX and choppiness periods are never stated, and the study invents no number."
+ },
+ "B6qpB7NYrKM": {
+  "kind": "left out",
+  "reason": "Parabolic SAR first flip with a structure break on the 4-hour chart: a swing method (4-hour entries), and this study codes intraday methods only."
+ },
+ "Rlu9P1Svyg0": {
+  "kind": "left out",
+  "reason": "The previous daily candle's range: after price runs its high (low), a limit at its 50%, stop at the far end, 3R, void after one daily candle. A daily-chart setup whose trades run for days (target 1.5 daily ranges away, no time exit): a swing method, and this study codes intraday methods only."
+ },
+ "e5gp010i0ss": {
+  "kind": "reserve",
+  "reason": "MACD (12, 26, 9) cross beyond the zero line in the 200 EMA trend, swing stop, 2R: complete, but the video never states the chart timeframe, and the study codes no method without one. It is also close to RU-01 and TL-01, which already trade MACD crosses beyond zero in the 200 EMA trend."
+ },
+ "8MOGmCmJvw0": {
+  "kind": "reserve",
+  "reason": "Double bottom with an RSI higher low, long at a bullish candle's close, 2:1: complete in outline, but the chart timeframe and the RSI length are never stated, and the stop is only 'quite a bit below' the lows."
+ },
+ "sMlJ9xtCyqU": {
+  "kind": "reserve",
+  "reason": "Two Williams Alligator methods (ADX crossing 25 with price beyond all three lines, stop at the jaw, 1.5R; and the lips/teeth close, stop at the lips, 2R): complete, but the video never states the chart timeframe, and the study codes no method without one."
+ },
+ "xvt5AH17KEo": {
+  "kind": "reserve",
+  "reason": "Liquidity-sweep reversal (a wick-only sweep of a swing, a corrective approach, an engulfing entry, stop at the swept swing, 1:2): complete, but the video never states the chart timeframe, and the study codes no method without one."
+ },
+ "s0mPbbzc0CU": {
+  "kind": "reserve",
+  "reason": "TraderNick's 5-minute London breakout (the first close outside the pre-London range, stop mid-range, 2:1): the range itself is marked by eye as the 'quiet' highs and lows before 03:00 New York, with no stated start time (the Asian session or only the hour before London), and the study does not choose one for it."
+ },
+ "jbKaGpqEMoo": {
+  "kind": "duplicate",
+  "of": "RU-04",
+  "reason": "Williams fractal breakout in the 200 EMA trend, stop beyond the entry candle, 1.5R: the same rules as RU-04 (Trading Rush), which already trades them on gold; the video also never states a timeframe."
+ },
+ "HW1mZb38A5E": {
+  "kind": "reserve",
+  "reason": "Keltner body close beyond the band with Bollinger band width above 0.027, 120-pip stop, 80-pip target: the timeframe is never stated, and the band-width level and the pip sizes are for USDCAD (never converted into gold numbers)."
+ },
+ "UbIhJgth5uw": {
+  "kind": "left out",
+  "reason": "Head and shoulders (and inverse) on the 4-hour or daily chart, entry on a close beyond the neckline, stop beyond the right shoulder, measured-move target: a swing method (4-hour and daily entries), and this study codes intraday methods only."
+ },
+ "cXhhbTnYuT4": {
+  "kind": "duplicate",
+  "reason": "The same rules as DT-06 (Data Trader, on the desk): the first New York 4-hour candle's range, a 5-minute close outside it and then back inside, stop at the breakout's extreme, 2R."
+ },
+ "bYCNSZh4gx4": {
+  "kind": "duplicate",
+  "reason": "The same rules as JR-04 (Jesse Rogers, on the desk), the method this video re-tests: the 9:30 New York 5-minute range, a body closing fully outside it, a retest candle that dips back in and closes outside, stop at the range midpoint, 2R."
+ },
+ "MRJT6tlT4ck": {
+  "kind": "duplicate",
+  "reason": "The same rules as TL-01 (TradingLab, on the desk), the method this video re-tests: a 1-hour MACD cross beyond zero in the EMA 200 trend, stop past the EMA 200, 1.5R."
+ },
+ "zpBl63XrvU0": {
+  "kind": "left out",
+  "reason": "A 4-hour engulfing candle entered at the next 4-hour open, stop at its extreme, 2R: a swing method (4-hour entries), and this study codes intraday methods only."
+ },
+ "XyparcPPBA8": {
+  "kind": "left out",
+  "reason": "A bearish engulfing at a 4-hour supply zone, entered at its open, stop above its high plus $1-2: a swing method (4-hour entries), and this study codes intraday methods only."
+ },
+ "x1ydP8bC7OE": {
+  "kind": "left out",
+  "reason": "The 4-hour engulfing bar play (a limit at 50% of the signal candle on the next 4-hour open, stop beyond 75%, 2:1): a swing method (4-hour entries), and this study codes intraday methods only."
+ },
+ "KygCaIocmQA": {
+  "kind": "left out",
+  "reason": "An Ichimoku cloud rejection on the 4-hour and daily charts: a swing method, and this study codes intraday methods only."
+ },
+ "691ic9_D-HU": {
+  "kind": "left out",
+  "reason": "A 4-hour close above the 55-candle high, stop two average candles away, trailed under the 10-candle low, long only: a swing method (4-hour entries), and this study codes intraday methods only."
+ },
+ "h37gBTuBanI": {
+  "kind": "reserve",
+  "reason": "4-hour supply and demand zones with a 1-hour confirmation close, stop beyond the zone, half at 2R and the rest at 3R: the zone ('a pause that started a strong impulse leg') and the higher-timeframe trend test are judged by eye, with no size or count to code them by."
+ },
+ "SDRyiQMq9L8": {
+  "kind": "reserve",
+  "reason": "A 5-minute MACD signal-line cross (buy below zero, sell above it) with a 30-pip stop and a 60-pip target: the video never says what a pip is on gold (0.10 or 0.01), and this study converts no pip sizes."
+ },
+ "LL-AOhvNuZo": {
+  "kind": "reserve",
+  "reason": "An Asia-range sweep at 9:30 p.m. New York with the 8 p.m. open's bias, a 5-minute close below the up-close candles, a 50% entry, stop above, 1:2: complete, but its entries are on 5 minutes and it was read after the 40 scalping places were full."
+ },
+ "MJ9ul6CdycY": {
+  "kind": "reserve",
+  "reason": "A 5-minute 9 EMA / VWAP cross with a retest, an entry on the break of the prior candle, stop under the trigger candle, half at 1:1.5 and out on a close under the EMA: complete, but read after the 40 scalping places were full."
+ },
+ "YIUwj6SRWMs": {
+  "kind": "reserve",
+  "reason": "A 5-minute EMA 50/100/200 stack after a cross with a CCI (50) dip below zero and back: read after the 40 scalping places were full, and its exit is offered three ways (1:1.5, 1:2, or the EMAs crossing back)."
+ },
+ "BLS21dM8GS4": {
+  "kind": "reserve",
+  "reason": "A 1-hour ATR trail flip gated by ADX above 22, normal ATR, the 200 EMA and the DI side, with an adaptive 4 to 2.5 ATR trail: read after the 30 intraday places were full, and its ATR, ADX and DI periods are not stated."
+ },
+ "uIVq1CwifY8": {
+  "kind": "reserve",
+  "reason": "Two VWAP methods: the momentum one (a 1-minute break and retest of the opening range or previous day's high) was read after the 40 scalping places were full, and the mean-reversion one has a stop garbled in the captions and a second target offered three ways."
+ },
+ "-KB29YOAPaM": {
+  "kind": "reserve",
+  "reason": "A 15-minute level breakout with the daily and 4-hour candles agreeing, a stop order at the candle's extreme, the next level or 1:1, in the first 2 hours of London and New York: a reviewer's second-hand account of another creator's method, with the levels and the five timeframes judged by eye."
+ },
+ "odZZI4tnqtc": {
+  "kind": "reserve",
+  "reason": "A supply or demand zone from three or more momentum candles, an engulfing close after the return, stop below the last swing low, target the next opposite zone: complete, but the video never states the chart timeframe, and the study codes no method without one."
+ },
+ "AdyqzHtkE5c": {
+  "kind": "left out",
+  "reason": "A morning or evening star on the 4-hour chart, entered at the close, stop beyond the pattern, target the nearest swing: a swing method (4-hour entries), and this study codes intraday methods only."
+ },
+ "9hD4jlWdPgw": {
+  "kind": "reserve",
+  "reason": "Resting orders at the previous day's high and low (Fibonacci 1 and 0 levels), stop at 0.8 / 0.2 and target at 1.4 / -0.4 (2R), London and New York hours only (no trades 12:00 p.m. to 1:00 a.m. EST), a level touched outside those hours is void: complete, but it is a breakout of the previous day's range, like the YouTube 50's XB-03 (10% stop, 25% target) and this study's YB-09, and it was read after the 10 breakout places were full. The video also holds a trade for days until its stop or target, which the intraday desk cannot."
+ },
+ "rKf-7CGHQoQ": {
+  "kind": "reserve",
+  "reason": "The colour of the day's first 4-hour candle gives the bias; after a sweep of a later 4-hour candle's opening price, a 5-minute close back through it is the entry, stop beyond the swing, 1:2 or the opposite liquidity: complete, but a smart-money method on 5-minute entries read after the 10 smart-money and the 40 scalping places were full; the clock hour that starts the day and the sweep size are also not stated."
+ },
+ "TSffAeDxoiw": {
+  "kind": "reserve",
+  "reason": "A sweep of the 50-61.8% Fibonacci zone of a leg, a close back inside, stop past the sweep's wick, 2R, taught in three versions (1, 5 and 60 minutes, each with a higher-timeframe check): complete, but a smart-money method read after the 10 smart-money places (and the scalping and intraday places it would count under) were full; a 'meaningful' leg and the higher-timeframe bias are also not defined."
+ },
+ "__RFWliCGpA": {
+  "kind": "reserve",
+  "reason": "A 5-minute candle above (below) both the daily Fibonacci pivot and the 34 EMA, stop at the entry candle's low (high), target R1 (S1): complete, but a 5-minute method read after the 40 scalping places were full; it is taught on Nifty and Bank Nifty, and R1 or R2 as the target is left open."
+ }
+}

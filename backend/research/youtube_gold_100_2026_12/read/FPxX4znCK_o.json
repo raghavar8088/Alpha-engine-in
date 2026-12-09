@@ -1,0 +1,38 @@
+{
+  "video": "FPxX4znCK_o", "channel": "Trader DNA", "title": "🔴 The Easiest 3 EMA Technique (High WinRate SCALPING Strategy)", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (any market) triple-EMA pullback. Read all of it. Entry (retest of EMA 50 after a pullback past 50/100 that stays above EMA 200), stop (below EMA 50 or the last swing, by risk tolerance) and target (3x the stop) are stated; the timeframe is never stated and the stop has two options.",
+  "gave": "a 50/100/200 EMA pullback scalp: retest of the 50 EMA, stop below it or the swing, 3R, with an optional RSI 50 and broken-level filter",
+  "strategies": [
+    {
+      "name": "Triple EMA 50/100/200 pullback retest of the EMA 50, stop below the EMA 50 or swing, 3R (timeframe not stated)",
+      "category": "scalping",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "EMA", "settings": "50, 100 and 200, close"}, {"name": "RSI", "settings": "optional filter, level 50, period not stated"}],
+      "summary": "In a trend where the three EMAs slope the same way and are separated, wait for price to pull back and close past the EMA 50 or 100 without breaking the EMA 200, then enter when price returns to the EMA 50. Stop below the EMA 50 or last swing, target three times the stop.",
+      "long_entry": "EMAs rising and separated, candle outside the EMA 50; price pulls back and closes below the EMA 50 or 100 (not through EMA 200); buy when price retests the EMA 50 again.",
+      "short_entry": "Mirror: EMAs falling, pullback up toward EMA 50 or 100 without passing EMA 200, then sell when price returns to the EMA 50.",
+      "confirmation": "Optional stronger version: RSI above 50 for buys (below 50 for sells) and a trend line or horizontal level broken by the move back through the EMA 50.",
+      "stop": "Below the EMA 50 or below the most recent swing low (above for shorts), depending on risk tolerance.",
+      "target": "Three times the stop distance.",
+      "rr": "1:3", "trailing": "not stated", "breakeven": "not stated", "sizing": "never risk more than 1 percent of capital per trade",
+      "session": "not stated", "market_conditions": "all three EMAs moving the same direction and separated", "avoid": "sideways EMAs and EMAs crossing each other; cancel the setup if price breaks the EMA 200", "reentry": "not stated", "max_trades": "he says you do not have to take every signal; one market only", "risk_rules": "max 1 percent per trade",
+      "claims": "calls it high win rate; the RSI filter makes it 'twice as accurate'; no numbers",
+      "rules": [
+        {"kind": "setup", "label": "EMAs", "tag": "E", "text": "Use EMA 50, 100 and 200.", "quote": "i'm using three exponential moving average indicators with periods of 50 100 and 200", "t": "00:00:03"},
+        {"kind": "filter", "label": "Trend", "tag": "E", "text": "All three EMAs must move in the same direction and be separated; skip sideways or crossing EMAs.", "quote": "we want all three indicators to be moving in the same direction", "t": "00:00:03"},
+        {"kind": "setup", "label": "Candle outside", "tag": "E", "text": "The candle should be completely outside the EMA 50 in the trend direction.", "quote": "you should look for a setup where the candle is completely outside the EMA 50 like this", "t": "00:00:45"},
+        {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Price pulls back and closes beyond the EMA 50 or EMA 100, then we wait for a retest of the EMA 50.", "quote": "EMA 50 or EMA 100 this is the right pullback setup the next step is to wait for the price to retest the EMA 50 again", "t": "00:01:29"},
+        {"kind": "entry", "label": "Retest entry", "tag": "E", "text": "Take the long when price retests the EMA 50.", "quote": "once this happens we will take a long position right here", "t": "00:01:29"},
+        {"kind": "exit", "label": "Cancel", "tag": "E", "text": "Cancel the setup if price breaks the EMA 200.", "quote": "if the price instead goes down and breaks below the EMA 200 we cancel the entire setup", "t": "00:01:29"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop below the EMA 50 or below the most recent swing low.", "quote": "we will set our stop loss below the EMA 50 or below the most recent swing low depending on your tolerance for trading risk", "t": "00:01:29"},
+        {"kind": "target", "label": "3R", "tag": "E", "text": "Target is three times the stop distance.", "quote": "set it at three times the amount of our stop loss", "t": "00:02:09"},
+        {"kind": "entry", "label": "Short entry", "tag": "E", "text": "Short is the mirror: after the pullback toward EMA 50 or 100, sell when price returns to the EMA 50.", "quote": "we wait for the price to return to the EMA 50 again and when that happens we can take a sell position right here", "t": "00:02:52"},
+        {"kind": "filter", "label": "RSI option", "tag": "E", "text": "Optional filter: RSI below 50 for sells (above 50 for buys).", "quote": "Additionally the RSI line should be below 50", "t": "00:04:18"},
+        {"kind": "risk", "label": "1 percent", "tag": "E", "text": "Risk no more than 1 percent of capital per trade.", "quote": "my advice is never to risk more than one percent of your capital in a single trade", "t": "00:07:06"}
+      ],
+      "gaps": ["timeframe not stated", "'closes below the EMA 50 or 100' after the candle was outside: exact number of bars and how deep the pullback must go are left open", "the retest trigger (touch versus close back over the EMA 50) is shown on charts", "stop choice (EMA 50 or swing) left to risk tolerance", "RSI period and which broken support or resistance counts for the optional filter", "no session"],
+      "similar_existing": ["XI-05"], "similar_note": "differs: XI-05 uses an EMA 9/30 re-cross with the EMA 200 trend; this one is a 50/100/200 stack pullback retest"
+    }
+  ]
+}

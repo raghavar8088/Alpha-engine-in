@@ -1,0 +1,37 @@
+{
+  "video": "HlS5WlKVgaA", "channel": "Forex Strategy Explorer", "title": "Best Setting RSI + EMA 200 For Scalping Entry | Gold Scalping 5 Minute | Scalping Strategy", "language": "en",
+  "verdict": "complete",
+  "why": "Gold M5 scalp, read all of it. EMA 200 side, RSI (period 50) cross of its 50 level with a candle of the trade colour, stop at the last swing and a 1:1.5 target are all spoken.",
+  "gave": "a 5-minute gold EMA 200 + RSI(50) 50-level cross scalp, stop at the recent swing, 1:1.5",
+  "strategies": [
+    {
+      "name": "Gold 5-minute EMA 200 side with RSI (50) crossing 50, candle of the trade colour; stop at the last swing, 1:1.5",
+      "category": "scalping",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "EMA", "settings": "200, exponential"}, {"name": "RSI", "settings": "period 50, only the 50 level kept"}],
+      "summary": "Price above the EMA 200 means bullish: buy when RSI crosses above 50 on a bullish candle, entering after that candle closes. Price below the EMA 200 means bearish: sell on an RSI cross below 50 with a bearish candle. Stop at the recent swing, target 1:1.5.",
+      "long_entry": "Candle above the EMA 200, RSI crosses above 50, the formed candle is bullish; enter after it closes.",
+      "short_entry": "Candle below the EMA 200, RSI crosses below 50, the formed candle is bearish; enter after it closes.",
+      "confirmation": "candle colour matches the trade",
+      "stop": "Most recent swing low (long) / swing high (short).",
+      "target": "Risk reward 1 to 1.5.",
+      "rr": "1:1.5", "trailing": "not stated", "breakeven": "not stated", "sizing": "uses a compounding table at 3, 5 or 10 percent risk in the backtest; no rule advised",
+      "session": "not stated", "market_conditions": "not stated", "avoid": "no trade if the conditions do not match", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "100 gold M5 trades Nov 2023 - Jan 2024: 59 wins, 41 losses, about 1813 pips",
+      "rules": [
+        {"kind": "setup", "label": "EMA 200", "tag": "E", "text": "EMA length 200, exponential.", "quote": "change the number to 200 for the method option choose exponential", "t": "00:00:44"},
+        {"kind": "setup", "label": "RSI 50", "tag": "E", "text": "RSI period 50, with the level set to 50.", "quote": "relative strength index in the period section change the number to 50", "t": "00:01:30"},
+        {"kind": "timeframe", "label": "M5 gold", "tag": "E", "text": "Gold on the 5-minute chart.", "quote": "set the pair to gold or X USD and adjust the time frame to 5 minutes", "t": "00:05:02"},
+        {"kind": "filter", "label": "Bull trend", "tag": "E", "text": "Price above the EMA 200 is bullish.", "quote": "if the Candlestick price breaks out or is above the EMA 200 line it indicates a bullish Trend", "t": "00:02:53"},
+        {"kind": "filter", "label": "Bear trend", "tag": "E", "text": "Price below the EMA 200 is bearish.", "quote": "conversely if the Candlestick price breaks out or is below the EMA line it indicates a bearish trend", "t": "00:02:53"},
+        {"kind": "entry", "label": "RSI cross", "tag": "E", "text": "RSI crossing above 50 is the buy trigger; below 50 the sell trigger.", "quote": "if the RSI signal line crosses above the level of 50 it's a bu signal conversely if the RSI signal line crosses below the level of 50 it's a sell signal", "t": "00:03:41"},
+        {"kind": "entry", "label": "Candle close", "tag": "E", "text": "For a buy the formed candle must be bullish; enter after it closes.", "quote": "ensure that the formed Candlestick is a bullish one if all conditions are met execute a by entry after the bullish C Candlestick is closed", "t": "00:04:22"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop at the most recent swing low.", "quote": "place the stop loss at the most recent swing low then use a take-profit target with a risk reward ratio of 1 to 1.5", "t": "00:04:22"},
+        {"kind": "target", "label": "1:1.5", "tag": "E", "text": "Take profit at 1 to 1.5.", "quote": "place the stop loss at the most recent swing low then use a take-profit target with a risk reward ratio of 1 to 1.5", "t": "00:04:22"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Short: stop at the most recent swing high, same 1:1.5 target.", "quote": "place the stop loss at the most recent swing High then use a take-profit target with a risk reward ratio of 1 to 1.5", "t": "00:05:02"}
+      ],
+      "gaps": ["swing definition (how many bars)", "no session filter", "whether a fresh cross is needed after every pullback", "RSI cross and candle colour must be on the same bar (by implication)", "sizing not a rule"],
+      "similar_existing": ["TL-04", "DR-02"], "similar_note": "differs: TL-04 adds an engulfing and a two-candle stop at 2R; this is EMA 200 side + RSI(50) 50 cross, swing stop, 1:1.5"
+    }
+  ]
+}

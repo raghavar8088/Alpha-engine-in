@@ -1,0 +1,42 @@
+{
+  "video": "S6l906N5tXY", "channel": "JadeCap", "title": "Revealing the ICT Asian Range Strategy That Makes $10K+/Week", "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full (15 min). Entries, stops and targets are multiples of 'Asian range deviation' levels drawn by a third-party TradingView indicator (ICT everything by cold brew rush) whose formula is never stated, and the trade also needs a daily bias that is never defined; generic (shown on indices), found for gold.",
+  "gave": "Asian range (20:00-24:00 New York) deviation levels used as entry, stop and target: e.g. sell limit at the Asian range high, stop one deviation, target one to four deviations, only with a bias",
+  "strategies": [
+    {
+      "name": "Asian range (20:00-24:00 NY) fade: limit at the range high (low), stop one standard deviation beyond, target one to two deviations back, with a daily bias",
+      "category": "smc",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "ICT everything (cold brew rush), Asian range deviations", "settings": "Asian range only, SD count 4; formula not stated"}],
+      "summary": "The Asian range from 8 PM to midnight New York is marked each day. With a bearish bias and the Asian high taken out, he sells at the Asian high with the stop at one or two deviations and targets deviations back toward or below the range.",
+      "long_entry": "With a bullish bias after a sweep of the Asian range low, a limit at the Asian range low, stop at one standard deviation, target two deviations.",
+      "short_entry": "With a bearish bias and the Asian range high taken out, a sell limit at the Asian range high, stop at one standard deviation.",
+      "confirmation": "Optional: market structure shift, fair value gap, displacement or turtle soup when they line up with a deviation level.",
+      "stop": "One or two standard deviations beyond the Asian range (examples).",
+      "target": "One to four deviations, or the Asian range low; alternatives per example.",
+      "rr": "Examples 2.76:1 and 2.5:1.", "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "Range 20:00-24:00 New York; trade London / New York after midnight.",
+      "market_conditions": "Tight consolidated Asian ranges use the deviation levels; trending Asian ranges expect 50% of the range to be respected.",
+      "avoid": "Days where the Asian range side is not taken out.", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "Title claims $10K+/week; no results shown.",
+      "rules": [
+        {"kind": "session", "label": "Asian range", "tag": "E", "text": "The Asian range is 20:00 to 24:00 New York.", "quote": "Now, the Asian range is from 8:00 p.m. Eastern to midnight.", "t": "00:00:02"},
+        {"kind": "filter", "label": "Bias", "tag": "E", "text": "Needs a bias and the Asian range side taken out; otherwise no trade.", "quote": "coming into the day and do we take out the Asian range high? Because typically when we don't take out the Asian range high, I typically don't do anything.", "t": "00:07:44"},
+        {"kind": "entry", "label": "Sell limit", "tag": "E", "text": "Sell limit at the Asian range high with a one-deviation stop.", "quote": "let's say you were just to sell uh put a sell limit at the Asian range high and then you used one standard deviation as your stop loss.", "t": "00:08:29"},
+        {"kind": "entry", "label": "Buy limit", "tag": "E", "text": "Buy limit at the Asian range low, stop one deviation, target two deviations.", "quote": "Maybe you want to enter on a limit right at the Asian range lows. Put your stop loss at one standard deviation.", "t": "00:09:50"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target two standard deviations (more room optional).", "quote": "Maybe give yourself a little bit more room and target two standard deviations.", "t": "00:09:50"},
+        {"kind": "filter", "label": "Tight range", "tag": "E", "text": "The deviation levels are used on tight consolidated Asian ranges.", "quote": "When we have very tight consolidated Asian ranges, that's when I'm looking to see if uh these deviation levels are being respected.", "t": "00:12:37"},
+        {"kind": "setup", "label": "Indicator", "tag": "E", "text": "Levels come from a third-party indicator whose formula is not given.", "quote": "there's a really great indicator. It's called ICT everything by cold brew rush.", "t": "00:13:21"}
+      ],
+      "gaps": [
+        "Formula of the Asian range standard-deviation levels is not stated (indicator closed to us).",
+        "Bias is never defined.",
+        "Stop and target are offered as one or two, and one to four, deviations.",
+        "Which candle / time the limit stands, and how long it stays, not stated.",
+        "Timeframe not stated."
+      ],
+      "similar_existing": ["XM-03", "PT-03"], "similar_note": "Asian range sweep family (XM-03, PT-03); differs by the deviation-based stop and target."
+    }
+  ]
+}

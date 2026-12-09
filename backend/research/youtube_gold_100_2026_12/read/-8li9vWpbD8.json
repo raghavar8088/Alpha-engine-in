@@ -1,0 +1,46 @@
+{
+  "video": "-8li9vWpbD8", "channel": "Modern Scalping ", "title": "✅ 5-Minute Scalping Strategy (EMA 9 & 21 + VWAP) – Trade Like a Pro!", "language": "en",
+  "verdict": "complete",
+  "why": "Read all of it. Entry (EMA 9 over 21, pullback to VWAP, strong candle, in after its close), stop (just beyond VWAP) and target (1:2, half off and break even) are spoken. A generic video (BTC example); usable on gold. The candle and VWAP touch are loosely worded.",
+  "gave": "a 5-minute EMA 9/21 cross, wait for the pullback to VWAP, a strong candle in the cross direction closing, stop just beyond VWAP, 1:2 with half off at the first target",
+  "strategies": [
+    {
+      "name": "5-minute EMA 9/21 cross, pullback to VWAP and a strong candle close, stop just beyond VWAP, 1:2 with half off and break even",
+      "category": "scalping",
+      "timeframes": ["5m", "15m"],
+      "indicators": [{"name": "EMA", "settings": "9 and 21"}, {"name": "VWAP", "settings": "session VWAP, not stated further"}],
+      "summary": "After EMA 9 crosses above EMA 21, wait for price to come back to VWAP, make a strong bullish candle and close with EMA 9 still above 21; buy. Stop just below VWAP, target 1:2, half off at the first target and the rest to break even.",
+      "long_entry": "EMA 9 above EMA 21, price returns to VWAP and bounces with a strong bullish candle; enter after the candle has closed.",
+      "short_entry": "Opposite, with the stop above VWAP.",
+      "confirmation": "VWAP slope must agree; the 15-minute EMA 9 over 21 supports a long.",
+      "stop": "Just below VWAP for longs, above VWAP for shorts.",
+      "target": "1:2 or even 1:2.5; close half at the first target and move the stop to entry.",
+      "rr": "1:2", "trailing": "not stated", "breakeven": "Stop to entry after the first target",
+      "sizing": "Beginners half the normal size", "session": "not stated", "market_conditions": "trending only", "avoid": "ranging or flat market (VWAP flat, EMAs crossed); VWAP sloping against the EMA cross",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "none stated",
+      "rules": [
+        {"kind": "timeframe", "label": "5 minutes", "tag": "E", "text": "Chart on 5 minutes with EMA 9, EMA 21 and VWAP.", "quote": "Set the time frame to 5 minutes. Draw EMA 9 and EMA 21 on the chart in different colors", "t": "00:01:26"},
+        {"kind": "setup", "label": "EMA cross", "tag": "E", "text": "EMA 9 crossing above EMA 21 is the first sign of an uptrend, not yet an entry.", "quote": "When the EMA 9 crosses above the EMA 21, it means that the trend is changing to an uptrend.", "t": "00:02:51"},
+        {"kind": "filter", "label": "VWAP agrees", "tag": "E", "text": "Do not enter if VWAP slopes against the EMA direction; no trading in a flat, ranging market.", "quote": "If EMA 9 is above EMA 21 but VBWAP is sloping down, don't enter.", "t": "00:02:08"},
+        {"kind": "setup", "label": "Wait for VWAP", "tag": "E", "text": "After the cross wait for the price to come back to VWAP.", "quote": "You have to wait for the price to return to the V-Booop range because that is where the big traders re-enter.", "t": "00:03:31"},
+        {"kind": "entry", "label": "Strong candle", "tag": "E", "text": "With EMA 9 still above EMA 21, enter long after the confirmation candle has closed.", "quote": "the 9 EMA is still above the 21 EMA. You enter a long position here but only after the confirmation candle has closed.", "t": "00:04:13"},
+        {"kind": "stop", "label": "VWAP stop", "tag": "E", "text": "For longs the stop goes just below VWAP.", "quote": "For long trades, always set your stop loss just below VWAP.", "t": "00:05:40"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "For shorts the stop goes above VWAP.", "quote": "For short trades, it's the opposite. Take loss above VWAP.", "t": "00:05:40"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Risk to reward of 1:2 (or even 1:2.5).", "quote": "The best riskreward ratio for scalping is 1:2 or even 1:2.5.", "t": "00:06:25"},
+        {"kind": "management", "label": "Half off", "tag": "E", "text": "At the first target close half and move the stop to entry.", "quote": "When the price hits your first target, close half of your position and move the rest of your stop-loss to your entry point.", "t": "00:06:25"},
+        {"kind": "filter", "label": "15m trend", "tag": "E", "text": "A long is stronger when the 15-minute EMA 9 is above EMA 21.", "quote": "take a quick look at the 15-minut time frame. If on the 15minut the EMA 9 is above the EMA 21, then the overall trend is up.", "t": "00:07:06"}
+      ],
+      "gaps": [
+        "how close price must come to VWAP and whether a touch or a close counts",
+        "'strong bullish candle' is not defined (body size, close position)",
+        "whether the first target is 1:1 or 1:2 for the half-off is not stated",
+        "the 15-minute filter is described as advice, not as a hard rule",
+        "VWAP anchor/session reset is not stated",
+        "the short side is only described as the opposite"
+      ],
+      "similar_existing": ["BBM-01"],
+      "similar_note": "BBM-01 is a VWAP break and retest on 5 minutes; this one waits for an EMA 9/21 cross, then a VWAP pullback with the stop just beyond VWAP."
+    }
+  ]
+}

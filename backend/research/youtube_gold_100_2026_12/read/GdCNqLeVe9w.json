@@ -1,0 +1,35 @@
+{
+  "video": "GdCNqLeVe9w", "channel": "Stock Learner's YT", "title": "BEGINNER FRIENDLY MASTERCLASS || Best strategy for beginners #xauusdgold", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read all of it (6 min). A 1-minute entry after a break of a previous-day candle high/low line and a swing target are given, but the stop-loss price is never clearly stated (only 'two stop losses' as a count), and the daily candle choice is unclear.",
+  "gave": "Mark the high and low of a daily candle, then on the 1-minute chart buy a green candle whose next candle breaks its high after price passes the level, target the 1-minute swing high; stop price missing",
+  "strategies": [
+    {
+      "name": "Daily candle high/low lines, 1-minute green-candle high break, swing-high target (stop not stated)",
+      "category": "price_action",
+      "timeframes": ["1D", "1m"],
+      "indicators": [],
+      "summary": "Draw lines at the high and low of one daily candle, then switch to the 1-minute chart. After price passes the line, buy when a green candle is followed by a candle that breaks its high, aiming for the last 1-minute swing high. At most two stop-losses are accepted.",
+      "long_entry": "After price breaks the line, a green candle forms and the next candle breaks its high: enter there",
+      "short_entry": "The mirror: after price moves through the level with red candles, a candle that breaks the low of a red candle (as described, 'the opposite')",
+      "confirmation": "not stated",
+      "stop": "not stated (the speaker names an SL but the price is not given in the captions)",
+      "target": "The swing high on the 1-minute chart where the market turned",
+      "rr": "Example shown: 70 pips, 1:3, with 50 to 70 percent taken off",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+      "market_conditions": "not stated", "avoid": "The first red candle may be skipped on the short side", "reentry": "A second trade is taken if the first stops out or hits target, when the price again crosses a green candle's high",
+      "max_trades": "two stop losses allowed", "risk_rules": "Take at most two stop losses",
+      "claims": "Calls it a high-probability simple setup; no figures",
+      "rules": [
+        {"kind": "setup", "label": "Daily lines", "tag": "E", "text": "Take one daily candle and draw a line at its high and a line at its low.", "quote": "ek van de kaa kaindal leejie aur usake donon sire pe ek laain kheenchie", "t": "00:01:31"},
+        {"kind": "timeframe", "label": "1-minute", "tag": "E", "text": "Drop to the 1-minute chart to trade around the lines.", "quote": "chaart ko 1 minat pe shipht kar do. theek hai? kaam ho gayaa. ab aap alart lagaa lo apane treding vyoo men", "t": "00:02:13"},
+        {"kind": "entry", "label": "High break", "tag": "E", "text": "After the level, a green candle forms and the next candle breaks its high: that is the entry.", "quote": "jis bhee jagah pe ek green kaindal banegaa aur agalaa kaindal agar usakaa haaee brek kar rahaa ho to yoo vil entar hiyar", "t": "00:02:56"},
+        {"kind": "target", "label": "Swing high", "tag": "E", "text": "Target is the swing high on the 1-minute chart.", "quote": "taaraget vil bee jahaan se maarket sving karaa hai", "t": "00:02:56"},
+        {"kind": "risk", "label": "Two stops", "tag": "E", "text": "No more than two stop losses are allowed.", "quote": "aapako jo main stop loses de rahaa hoon vo do stop los lenaa hai aapako", "t": "00:02:13"},
+        {"kind": "management", "label": "Second trade", "tag": "E", "text": "A second trade is taken with the same entry and a swing high target.", "quote": "yoo vil tek yor tred nanbar too tred too aur is tred too pe phir se esael entree aur taaraget vil bee sving haaee", "t": "00:03:36"}
+      ],
+      "gaps": ["Which daily candle (the speaker says it should be a specific candle, unclear in captions; likely the previous day)", "Stop-loss price", "Which side of the line counts as the break (the entry candle must be after the break, how far)", "Short side details", "Partial exit rule (50 to 70 percent mentioned)", "Alert and session rules"],
+      "similar_existing": ["TS-04"], "similar_note": "Previous-day level approach, but 1-minute high-break entry without a stated stop"
+    }
+  ]
+}

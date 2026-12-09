@@ -1,0 +1,120 @@
+{
+ "video": "LL-AOhvNuZo",
+ "channel": "DayTradingRauf",
+ "title": "This Asia Session Strategy is Boring but It Makes Money",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read all. A clock-based model (New York time): a dealing range before 9:30 pm, 8 pm opening price for premium/discount, a liquidity sweep of one range side at or after 9:30, a 5-minute close through the candles that formed the high, entry on a 50% hold, stop above the high, 1:2 target. Generic (shown on NASDAQ), usable on gold.",
+ "gave": "an Asia-session range sweep reversal: 8 pm open premium/discount, 9:30 pm sweep, 5-minute change in delivery, 50% entry, stop above the high, 1:2 or the opposite range end",
+ "strategies": [
+  {
+   "name": "Asia range sweep at 9:30 pm NY: 8 pm open bias, M5 close below the up-close candles, 50% entry, stop above, 1:2",
+   "category": "smc",
+   "timeframes": [
+    "15m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "8 pm New York opening price",
+     "settings": "horizontal line"
+    }
+   ],
+   "summary": "Mark the range formed before 9:30 pm New York time. If price sweeps one side at or after 9:30 pm, on the premium side of the 8 pm open (above it) look to sell: when M5 closes below the up-close candles that formed the sweep high, sell when price retraces and holds 50% of them. Stop above the high, aim 1:2 or the far end of the range.",
+   "long_entry": "mirror: sell-side swept below the 8 pm open (discount), M5 closes above the down-close candles, buy on a 50% hold",
+   "short_entry": "buy-side swept above the 8 pm open (premium), M5 closes below the up-close candles made in the liquidity pool, sell when 50% holds",
+   "confirmation": "price closes below the up-close candles, then holds 50% of them",
+   "stop": "just above the high (above the fair value gap in his example)",
+   "target": "1:2, or the opposite end of the range, partial in internal liquidity",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Asia, 9:30 pm New York time onward; range from before 9:30 pm; 8 pm opening price",
+   "market_conditions": "a dealing range forming before 9:30 pm",
+   "avoid": "no trade if the delivery does not change; step away until the next day",
+   "reentry": "not stated",
+   "max_trades": "one setup a day (step away and trade the next day)",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "9:30 pm",
+     "tag": "E",
+     "text": "The liquidity hunt must happen at or after 9:30 pm New York time.",
+     "quote": "The first component to this model and what you actually need to focus on is 9:30 p.m.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "filter",
+     "label": "8 pm open",
+     "tag": "E",
+     "text": "Sell only when above the 8 pm opening price (premium), buy when below (discount).",
+     "quote": "You always want to be selling in a premium and buying in a discount.",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "setup",
+     "label": "Range",
+     "tag": "E",
+     "text": "Identify a range formed before 9:30 and wait for one side to be hunted.",
+     "quote": "So once you've identified a range that's formed within the market before 9:30, you are going to wait for price to hunt liquidity of one side of that range.",
+     "t": "00:05:31"
+    },
+    {
+     "kind": "setup",
+     "label": "Change delivery",
+     "tag": "E",
+     "text": "After the sweep price must close below the up-close candles made in the liquidity pool.",
+     "quote": "So as price closes below the uplo candles made within a liquidity pool. This means that they should hold up 50% of the price level.",
+     "t": "00:02:45"
+    },
+    {
+     "kind": "entry",
+     "label": "50% hold",
+     "tag": "E",
+     "text": "Enter when price retraces and holds 50% of those up-close candles.",
+     "quote": "You're looking for 50% of those up close candles to hold up the market to actually confirm it wants to go lower.",
+     "t": "00:06:53"
+    },
+    {
+     "kind": "filter",
+     "label": "No change",
+     "tag": "E",
+     "text": "If delivery does not change there is no trade that day.",
+     "quote": "you actually have no trade because we haven't confirmed it wanted to go in that direction and all you do now is step away and you trade the next day.",
+     "t": "00:06:13"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just above the high.",
+     "quote": "we can sell at the open high of this candle. Putting a stop loss just above this high targeting the sellside liquidity of the opposing end of the range.",
+     "t": "00:09:39"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Aim for 1:2 (or the opposite end of the range).",
+     "quote": "once you enter, you can aim for a one to two trading setup.",
+     "t": "00:07:34"
+    }
+   ],
+   "gaps": [
+    "which candles count as the 'up-close candles' born in the pool (how many, from where)",
+    "exact entry price: the open of the candle or the 50% level",
+    "stop buffer above the high",
+    "which of 1:2 or the far end of the range is the default exit",
+    "which swing defines the range and its minimum size",
+    "whether the 50% is of the candle range or body"
+   ],
+   "similar_existing": [
+    "TP-03"
+   ],
+   "similar_note": "differs: Asia 9:30 pm NY sweep with 8 pm open filter and an order-block 50% entry"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "video": "nrTMnEEO4qs",
+ "channel": "Algo Signals",
+ "title": "Crossover || 9,21,55 EMA || 3 EMA Crossover Trading Secrets || Secrets of Intraday Strategy ||",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry is clear (EMA 9/21/55 aligned, enter on the close that takes out the swing high/low) but the stop is offered as 2 ATR or swing, and the exit as trail the 55 EMA, trail the 21 EMA, risk multiples or swing zones with no default; generic, any market, 1-hour example.",
+ "gave": "a 9/21/55 EMA alignment with swing-break entry and several optional stop and exit styles",
+ "strategies": []
+}

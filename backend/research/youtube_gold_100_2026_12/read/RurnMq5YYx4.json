@@ -1,0 +1,48 @@
+{
+  "video": "RurnMq5YYx4", "channel": "Gold Brothers", "title": "This Simple Volume Strategy Made Me Win 100% of my Gold Trades!", "language": "en",
+  "verdict": "complete",
+  "why": "Read all of it. Entry (manipulation candle at the previous day's volume-profile level, in on its close), stop (beyond the manipulation candle) and exit (1:2) are all spoken. The chart timeframe of the entry candle is never stated.",
+  "gave": "previous-day volume profile levels (POC / value area high / low) with a manipulation candle (sweeps the prior candle's extreme and closes through the other side), entry on its close, stop beyond it, 1:2",
+  "strategies": [
+    {
+      "name": "Gold previous-day volume-profile level + manipulation candle, in on the close, stop beyond the candle, 1:2 (chart timeframe not stated)",
+      "category": "price_action",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Fixed-range volume profile", "settings": "previous day, 6:00 pm to 5:00 pm New York, computed on the 1-minute chart; levels: POC, value area high (VAH), value area low (VAL), 70% of volume"}],
+      "summary": "Mark the previous day's point of control, value area high and value area low. When price ranges at one of them and prints a manipulation candle (takes out the previous candle's low then closes above its high, or the mirror), enter on that candle's close with the stop beyond it and a 1:2 target.",
+      "long_entry": "A bullish manipulation candle at a previous-day volume level (takes the previous candle's low, also takes its high and closes above the high); buy after the candle closes.",
+      "short_entry": "A bearish manipulation candle (takes the previous candle's high, closes below the previous candle's low) at a previous-day volume level; sell after it closes.",
+      "confirmation": "The candle must form at the previous day's POC / VAH / VAL after a range build-up on it.",
+      "stop": "Below the manipulation candle (longs), above it (shorts).",
+      "target": "1:2 risk to reward; he also uses the Asian low or the previous day's POC as a target in the examples.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "In one example a partial at 1:1 and the runners stopped at break even (a trade example, not a rule).",
+      "sizing": "not stated", "session": "not stated (previous day = 6 pm to 5 pm New York)", "market_conditions": "price ranging around a previous-day volume level", "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "100% win rate over the last four weeks on live streams (a claim)",
+      "rules": [
+        {"kind": "setup", "label": "Prev-day profile", "tag": "E", "text": "Draw the previous day's volume profile and mark its point of control, value area high and value area low.", "quote": "So this is our first step guys and what we will do here we will draw the previous days volume profile", "t": "00:00:02"},
+        {"kind": "setup", "label": "Profile window", "tag": "E", "text": "The profile runs from the 6 pm New York open to the 5 pm close, computed on the 1-minute chart.", "quote": "So 6:00 p.m. New York is market open and then I will just drag this until the market close which is 5:00 p.m.", "t": "00:03:29"},
+        {"kind": "setup", "label": "Range build-up", "tag": "E", "text": "Wait for price to build a range on the previous day's volume levels.", "quote": "the range buildup on the previous days volume pivots", "t": "00:01:24"},
+        {"kind": "filter", "label": "At the level", "tag": "E", "text": "The manipulation candle only counts where it forms from the previous day's point of control (or the other volume levels).", "quote": "But what's actually very very crucial is where this all happens from.", "t": "00:02:06"},
+        {"kind": "entry", "label": "Long trigger", "tag": "E", "text": "Bullish manipulation candle: it takes the previous candle's low, then takes out its high and closes above the high.", "quote": "It takes the previous candle's low and then it also takes out the high of the previous candle and closes above the high and then it becomes a bullish manipulation candle.", "t": "00:02:06"},
+        {"kind": "entry", "label": "Short trigger", "tag": "I", "text": "Mirror for shorts: takes the previous candle's high and closes below its low.", "quote": "Let me show you that we are taking out the high and then we are closing below the low of the previous candle.", "t": "00:07:39"},
+        {"kind": "entry", "label": "Enter on close", "tag": "E", "text": "Enter after the manipulation candle has closed.", "quote": "So right here you will simply enter after the closure of the manipulation candle.", "t": "00:02:47"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop below the manipulation candle for a long.", "quote": "put our stop loss below the manipulation candle", "t": "00:02:47"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the manipulation candle for a short.", "quote": "put our stop loss above the manipulation candle since this is a short position, a sell.", "t": "00:05:36"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target 1:2 risk to reward.", "quote": "And with this strategy, my risk-to-reward ratio is always going to be a 1:2 risk-to-reward.", "t": "00:02:47"}
+      ],
+      "gaps": [
+        "the chart timeframe on which the manipulation candle is read is never stated (examples show 1-minute to 10-minute)",
+        "how long the range build-up must last and how close to the level the candle must form",
+        "whether the stop is at the candle's wick extreme or a buffer beyond it",
+        "which of the three levels is allowed (all three are marked) and whether direction must match a side of the level",
+        "session / time window for entries is not stated",
+        "his exit at the Asian low or the previous POC and a 1:1 partial are shown only in examples"
+      ],
+      "similar_existing": ["BB-09", "CA-01"],
+      "similar_note": "BB-09 trades a value-area trap and CA-01 the overnight volume profile; this one is the manipulation candle at the previous-day POC/VAH/VAL with a 1:2 stop-beyond-candle plan."
+    }
+  ]
+}

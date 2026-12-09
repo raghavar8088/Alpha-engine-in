@@ -1,0 +1,169 @@
+{
+ "channel": "Market Pulse Xau",
+ "title": "XAUUSD Analysis — Candle Confirmation Masterclass: Engulfing & Pin Bar Rules | Gold Trading Strategy",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full (9 min). States objective pin bar / engulfing filters at a pre-marked level, a closed H1-or-higher confirmation candle, entry at the close or retest, stop beyond the wick/engulfing extreme and target the next level at least 1:2. Level choice and buffer are left open (gaps).",
+ "gave": "an H1-or-higher pin bar / engulfing at a pre-marked level with next-candle confirmation, stop beyond the wick, target the next level at 1:2 minimum",
+ "strategies": [
+  {
+   "long_entry": "Bullish pin bar (lower wick at least 2x body, body in the top third) or a bullish engulfing covering 100% of the prior body and closing in the top 25% of its range, at a marked level; enter after the next candle confirms above the hammer's high.",
+   "short_entry": "Mirror: shooting star (body in the bottom third) or bearish engulfing closing in the bottom 25%, confirmed below the pin's low.",
+   "confirmation": "the next candle confirms above the hammer's high or below the shooting star's low; no confirmation, no trade",
+   "stop": "beyond the wick extreme plus a buffer (pin bar), beyond the engulfing low or high (engulfing)",
+   "target": "the next level, zone or round number, minimum 1:2",
+   "rr": "at least 1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London and New York carry weight, Asian candles do not",
+   "market_conditions": "not stated",
+   "avoid": "trading a candle before it closes, patterns away from a level, a pin bar against the trend, an engulfing with a weak close",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "invalidation is a close beyond the wick or back beyond the engulfing extreme; no moving the stop",
+   "claims": "a clean bullish engulfing taken anywhere at 1:2 wins around 36% (expectancy about break-even)",
+   "name": "1-hour pin bar / engulfing at a pre-marked level, next-candle confirmation, stop beyond the wick, next level at 1:2 minimum",
+   "category": "price_action",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "ATR",
+     "settings": "14, candle range filter"
+    }
+   ],
+   "summary": "A pin bar or full engulfing candle that closes on the 1-hour chart or higher at a level marked beforehand. The next candle must confirm beyond the pin's high (low); entry on that close or a retest, stop beyond the wick, target the next level and never under 1:2.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Closed",
+     "tag": "E",
+     "text": "A candle only counts once it has closed.",
+     "quote": "a candle is not a pattern until it closes",
+     "t": "00:00:45"
+    },
+    {
+     "kind": "setup",
+     "label": "Location",
+     "tag": "E",
+     "text": "The pattern must sit at a level marked before it formed (support/resistance, previous day high/low, round number).",
+     "quote": "A pattern only counts at a level you marked before it formed, a support or resistance zone, the previous day's high or low",
+     "t": "00:00:45"
+    },
+    {
+     "kind": "session",
+     "label": "Session",
+     "tag": "E",
+     "text": "Trade London and New York candles, ignore dead Asian ones.",
+     "quote": "London and New York candles carry weight. Dead Asian candles do not.",
+     "t": "00:00:45"
+    },
+    {
+     "kind": "setup",
+     "label": "Pin wick",
+     "tag": "E",
+     "text": "Rejection wick at least 2x the body (ideally 2.5-3x).",
+     "quote": "The rejection wick must be at least two times the length of the body, ideally two and a half to three times.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Pin body",
+     "tag": "E",
+     "text": "Body in the top third for a bullish pin, bottom third for a bearish pin.",
+     "quote": "The body must sit in the top third for a bullish pin or the bottom third for a bearish pin.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "filter",
+     "label": "ATR size",
+     "tag": "I",
+     "text": "Candle range filtered against the 14-period ATR (caption garbled, 0.8 times).",
+     "quote": "The whole candle should be not point eight times the 14 period ATR.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Engulf",
+     "tag": "E",
+     "text": "Engulfing body must cover 100% of the prior body.",
+     "quote": "The engulfing body must cover 100% of the prior candle's body",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "filter",
+     "label": "Engulf close",
+     "tag": "E",
+     "text": "Engulfing must close in the top (bottom) 25% of its range.",
+     "quote": "it must close in the top 25% of its own range or the bottom 25 for a bearish one",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "timeframe",
+     "label": "H1",
+     "tag": "E",
+     "text": "Confirmation candle must close on the 1-hour chart or higher.",
+     "quote": "The confirmation candle must close on the one hour chart or higher.",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Next candle",
+     "tag": "E",
+     "text": "Next candle must confirm beyond the pin's high or low.",
+     "quote": "the next candle confirms above the hammer's high or below the shooting star's low. No confirmation, no trade.",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Enter on the close of the confirmation candle (or the retest).",
+     "quote": "Entry one, on the close of the confirmation candle you are in at the close.",
+     "t": "00:05:04"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop beyond the wick extreme (pin) or engulfing extreme, plus a buffer.",
+     "quote": "For a pinbar beyond the wick extreme plus a buffer. For an engulfing beyond the engulfing low or high.",
+     "t": "00:05:46"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the next level, minimum 1:2.",
+     "quote": "The target is the next level, the next zone, the next round number, and the minimum is one to two risk to reward.",
+     "t": "00:05:46"
+    },
+    {
+     "kind": "exit",
+     "label": "Invalid",
+     "tag": "E",
+     "text": "A close beyond the wick / engulfing extreme kills the idea; the stop is not moved.",
+     "quote": "A close beyond the wick or back beyond the engulfing extreme flips the idea. No moving the stop.",
+     "t": "00:05:46"
+    }
+   ],
+   "gaps": [
+    "which levels qualify beyond the three named kinds is judged",
+    "buffer size beyond the wick not stated",
+    "ATR filter wording is garbled by the captions (0.8 x ATR presumably a minimum)",
+    "retest entry (entry two) has no defined trigger",
+    "pin bar 'with the trend' is only a mistake warning, no trend definition",
+    "target 'next level' not defined numerically",
+    "candle patterns shown only on gold examples with no tested sample"
+   ],
+   "similar_existing": [
+    "XI-11",
+    "XP-05"
+   ],
+   "similar_note": "XP-05 is a 1-hour pin bar with EMA trend and ATR stop; this uses a marked level, a next-candle confirmation and a wick stop"
+  }
+ ],
+ "video": "4G_TcAbirNI"
+}

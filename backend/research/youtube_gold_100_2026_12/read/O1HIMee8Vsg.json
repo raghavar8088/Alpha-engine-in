@@ -1,0 +1,41 @@
+{
+  "video": "O1HIMee8Vsg", "channel": "Trade Like Mishann", "title": "XAUUSD 🔥 GOLD STRATEGY TO CLEAR PROP FIRMS | 1,000 Trades backtested", "language": "hi",
+  "verdict": "complete",
+  "why": "Read all of it. Entry (reversal at the Asian-session high +10 / low -10), stop (10 points) and target (10 points, or 1.5) are all spoken. Gold specific, shown on 5 and 15 minute charts.",
+  "gave": "Asian-session high/low fade: short at the Asian high +10 points, long at the Asian low -10 points, 10-point stop, 10-point target (1:1, optionally 1.5)",
+  "strategies": [
+    {
+      "name": "Asian range sweep fade: limit at Asian high +10 / low -10, 10-point stop, 10-point target (5/15-minute)",
+      "category": "intraday",
+      "timeframes": ["5m", "15m"],
+      "indicators": [{"name": "Trading sessions", "settings": "Asia, London, New York by clock; Asia high and low marked"}],
+      "summary": "Mark the Asian session high and low. Put a reversal level 10 points above the high (for shorts) and 10 points below the low (for longs). When price reaches a level during London or New York, trade the reversal with a 10-point stop and a 10-point target.",
+      "long_entry": "Price reaches the level 10 points below the Asian session low: buy",
+      "short_entry": "Price reaches the level 10 points above the Asian session high: sell",
+      "confirmation": "not stated (no candle confirmation is asked for; the level touch is the trigger)",
+      "stop": "10 points from the entry",
+      "target": "10 points (1:1); 1.5 is optional",
+      "rr": "1:1 by default, 1:1.5 optional",
+      "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "1 lot = 10 dollars of risk at 10 points; prop challenge 2% risk per trade, funded stage 0.5% (risk video promised separately)",
+      "session": "London or New York (after the Asian session has made its high and low)",
+      "market_conditions": "not stated",
+      "avoid": "Do not trade at the Asian high/low themselves, only at the +10 / -10 levels; works on gold only, not on NASDAQ futures per the speaker",
+      "reentry": "not stated", "max_trades": "not stated",
+      "risk_rules": "2% per trade on an evaluation, 0.5% on a funded account (speaker's advice)",
+      "claims": "Speaker reports 75% accuracy over 30 days (16 trading days), 29 of 52 over 90 days, 53% over 200 trades, 1800 of 3800 trades in the full history; all backtests on his own script",
+      "rules": [
+        {"kind": "setup", "label": "Asia range", "tag": "E", "text": "Mark the Asian session high and low every day.", "quote": "aapake lie eshiyaa seshan men jo haaee end lo lagaa hai vo bahut jyaadaa jarooree hai", "t": "00:02:52"},
+        {"kind": "session", "label": "London/NY", "tag": "I", "text": "The sweep is awaited in the London or New York session, after the Asian range is complete.", "quote": "vo landan seshan yaa phir nyooyork seshan men vet karate hain ki maarket ne jo eshiyaa seshan kaa haaee banaayaa", "t": "00:03:37"},
+        {"kind": "setup", "label": "Short level", "tag": "E", "text": "The short reversal level sits 10 points above the Asian high.", "quote": "yahaan pe jo bhee leval aapakaa dikh rahaa hai, jaise ki 4032, yahaan se 10 points oopar aapako apanaa leval lagaa lenaa hai", "t": "00:03:37"},
+        {"kind": "setup", "label": "Long level", "tag": "E", "text": "The long reversal level sits 10 points below the Asian low.", "quote": "aur yah ho gayaa aapakaa rivarsal leval phor long. theek hai? agar maarket yahaan par aatee hai to aapako long kaa tred lenaa hai", "t": "00:05:03"},
+        {"kind": "entry", "label": "Entry", "tag": "E", "text": "Buy when price reaches the lower level, sell when it reaches the upper level.", "quote": "agar maarket yahaan par aatee hai to aapako long kaa tred lenaa hai aur yahaan pe aatee hai to short kaa tred lenaa hai", "t": "00:05:03"},
+        {"kind": "timeframe", "label": "Chart", "tag": "E", "text": "The levels look the same on 5 or 15 minutes.", "quote": "ye chaart aap 15 minat pe dekho, 5 minat pe dekho koee phark naheen parataa", "t": "00:05:03"},
+        {"kind": "stop", "label": "Stop 10", "tag": "E", "text": "Stop loss 10 points and target 10 points once price touches the level.", "quote": "aapako lagaanaa hai 10 points kaa stop los aur 10 point kaa taaraget", "t": "00:05:03"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target 1 (equal to the stop) by default; 1.5 allowed.", "quote": "1.5 bhee rakh sakate ho. lekin main mostalee yahaan pe 1 rakhataa hoon propham tred karane ke lie", "t": "00:05:44"}
+      ],
+      "gaps": ["Exact clock times of the Asian session (an indicator is used, no hours stated)", "Whether entry is a limit order at the level or a market order on touch", "Meaning of a point (examples 4032 to 4042 suggest one price unit per point, not stated)", "Whether only the first touch of a day counts, and the maximum trades per day", "Whether the level is the wick high or the candle close high", "Spread or slippage handling", "Example numbers (4036/4057, 3095) are inconsistent, so only the 10-point rule is taken"],
+      "similar_existing": ["TS-04"], "similar_note": "Asian-range edge reversal; differs from the previous-day wick zones in TS-04 by using the Asian session extremes with a fixed 10-point offset and 10-point stop"
+    }
+  ]
+}

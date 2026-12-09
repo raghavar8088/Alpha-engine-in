@@ -1,0 +1,108 @@
+{
+ "video": "m-G1ag77aVc",
+ "channel": "JeaFx",
+ "title": "The PERFECT ENTRY Strategy That Will 10x Your Results...",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Supply and demand zone refinement: 4-hour zone refined to a 1-hour (or 30-minute) zone, limit at the extreme zone, stop under the low, target the swing high. The trend shift, 'impulse' and zone choice are judged by eye, and a confirmation entry is offered as an alternative for upper zones. Generic (any market) video.",
+ "gave": "A zone-refinement method: mark the last candle before an impulse on 4h, drop to 1h, buy limit at the extreme refined zone, stop under the low, target the recent swing high",
+ "strategies": [
+  {
+   "long_entry": "Buy limit at the extreme refined zone inside the 4-hour demand zone; shorts mirrored from supply",
+   "short_entry": "not stated",
+   "confirmation": "For non-extreme upper zones, a standard confirmation: a new high on the lower timeframe after retesting the zone",
+   "stop": "Under the low",
+   "target": "The recent swing high (recent low for shorts)",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "A market that has just shifted trend direction with a break of structure",
+   "avoid": "Over-refinement: do not go more than two timeframe steps down (4h, 1h, 30m at most)",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "4h demand zone refined to 1h extreme zone, buy limit, stop under the low, target recent swing high (supply mirrored)",
+   "category": "smc",
+   "timeframes": [
+    "4h",
+    "1h",
+    "30m"
+   ],
+   "indicators": [],
+   "summary": "After a trend shift (break of structure) on the 4-hour, mark the demand zone as the last candle before the impulse, drop to the 1-hour and mark smaller zones inside it, and place the buy limit at the extreme (furthest from price) zone. Stop under the low, target the recent swing high.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Trend shift",
+     "tag": "E",
+     "text": "Look for a market that has just shifted trend with a break of structure.",
+     "quote": "We're looking at a market which has just shifted in trend direction.",
+     "t": "00:04:10"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "E",
+     "text": "Mark the zone with the last candle before the impulse away.",
+     "quote": "And my rule is to use the last candle before the impulse away.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Refine",
+     "tag": "E",
+     "text": "Drop from the 4-hour to the 1-hour to find a smaller zone inside the larger one.",
+     "quote": "What we can do here is zoom in to the 1 hour time frame to identify smaller supply zones inside of",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "entry",
+     "label": "Extreme zone",
+     "tag": "E",
+     "text": "Place the order at the extreme zone, the furthest zone from price in the leg.",
+     "quote": "The simple way to approach this is to place your order on what we call the extreme zone.",
+     "t": "00:07:42"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop under the low.",
+     "quote": "still am a fan of putting stops under the low. So, I'd keep that there.",
+     "t": "00:16:52"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the recent swing high.",
+     "quote": "we're just going to look at the swing high.",
+     "t": "00:04:54"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Two steps",
+     "tag": "E",
+     "text": "Refine at most two timeframe steps down.",
+     "quote": "is to go two steps down.",
+     "t": "00:15:29"
+    }
+   ],
+   "gaps": [
+    "What counts as an impulse or a break of structure",
+    "Which swing is the 'low' for the stop and any buffer below the zone",
+    "Which swing high is the target when several exist",
+    "Gold-specific timeframes (examples are NZDJPY 4h/1h)",
+    "Whether the confirmation entry or the limit is the default for upper zones",
+    "Order expiry if the extreme zone is not reached"
+   ],
+   "similar_existing": [
+    "BG-01"
+   ],
+   "similar_note": "BG-01 is also zone-based but uses a 15-minute sweep at a point of interest"
+  }
+ ]
+}

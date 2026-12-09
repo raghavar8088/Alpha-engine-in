@@ -1,0 +1,84 @@
+{
+ "channel": "Trade With JoedaveFx",
+ "title": "How to Catch Gold & Silver Trades Using Candlestick Patterns | XAUUSD & XAGUSD",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (11 min). Walks through a silver and a gold trade as chart examples: daily pin bar sweep gives the bias, then a 1H order block / 4H-15m FVG retest. The zone choice, the target (a judged order block, not a fixed rule) and the gold trade details are not defined as rules; stop only 'below it'.",
+ "gave": "chart walk-through of a daily sweep and pin bar / morning star bias with a 1H order block entry and a 4H FVG with 15-minute entry on gold, no fixed rules",
+ "strategies": [
+  {
+   "long_entry": "Wait for price to come back into the marked 1H order block / candle after a pump and buy.",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "below the order block candle",
+   "target": "the daily high of the sweeping candle, but in a counter-trend trade he took an earlier order block below it",
+   "rr": "minimum 1:5 intended",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Daily sweep and pin bar bias, 1H order block retest, stop below it, target the opposite daily liquidity (example only)",
+   "category": "smc",
+   "timeframes": [
+    "1d",
+    "4h",
+    "1h",
+    "15m"
+   ],
+   "indicators": [],
+   "summary": "A daily candle sweeps a low and closes up as a pin bar, so the next liquidity target is the high of that candle. On the 1H the buy zone is the order block; price returns to it, stop below it, target above.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "I",
+     "text": "The 1H buy zone is the order block candle after the sweep.",
+     "quote": "you can actually see that the zone I marked out was this order block that we have here",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Wait for price to come back into that candle, stop below it, target up.",
+     "quote": "All you just need to wait for is price to come back into that same candle. Put your stop loss below it and you actually want to have your target to the upside.",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "target",
+     "label": "Draw",
+     "tag": "E",
+     "text": "Target is the liquidity above the sweeping daily candle.",
+     "quote": "That means price will be interested in the liquidity above this candle, which is the high here.",
+     "t": "00:05:00"
+    },
+    {
+     "kind": "risk",
+     "label": "Min RR",
+     "tag": "E",
+     "text": "Initial target at least 1:5.",
+     "quote": "my initial target to actually go for on this trade was to have a risk reward of 1 ratio 5 minimum",
+     "t": "00:06:23"
+    }
+   ],
+   "gaps": [
+    "which candle is the order block is judged by eye",
+    "target changed to an earlier order block in the example, no rule",
+    "stop buffer not stated",
+    "gold trade entry on the 15-minute FVG tap is only narrated",
+    "sample is silver, gold only a second example"
+   ],
+   "similar_existing": [
+    "BG-01"
+   ],
+   "similar_note": "higher-timeframe bias plus zone retest like BG-01 / XI-10 but with a daily pin bar and no fixed stop or target rules"
+  }
+ ],
+ "video": "fS1-wjBrkbQ"
+}

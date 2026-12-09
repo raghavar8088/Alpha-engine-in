@@ -1,0 +1,46 @@
+{
+  "video": "1yOSg-R0j0s", "channel": "Legend Of Crypto", "title": "The Amazing 50 EMA & 200 EMA GOLDEN CROSS Strategy Nobody Talks About", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "EMA 50 / 200 cross; entry is a retest of the cross ('retest pe entree') with no definition of the retest, the stop is said to be the indicator itself (exit on the opposite cross), no time frame is named, and the percentage accuracy claims are unsupported. Shown on Bitcoin; generic. Read in full.",
+  "gave": "EMA 50 / 200 crossover, enter on the retest after the cross, hold until the opposite cross",
+  "strategies": [
+    {
+      "name": "EMA 50 / 200 cross, enter on the retest after the cross, exit on the opposite cross",
+      "category": "swing",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "EMA", "settings": "50 and 200, close"}],
+      "summary": "Trade in the direction of an EMA 50 / 200 crossover, but do not enter on the cross itself; wait for a retest of the cross area and enter there so the stop is small. Hold until the EMAs cross the other way (or a news event), which is also the stop.",
+      "long_entry": "50 EMA crosses above 200 EMA (up trend); on the retest after the cross, enter long.",
+      "short_entry": "50 EMA crosses below 200 EMA; on the retest, enter short.",
+      "confirmation": "none beyond the retest",
+      "stop": "Said to be shown by the indicator: leave the trade at the opposite crossover; also mentions a very small stop at the retest but gives no distance.",
+      "target": "None; hold until the opposite crossover.",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trending markets; there are fake-outs between crosses.",
+      "avoid": "Entering at the cross itself, at the peak point.",
+      "reentry": "Missed retest: wait for the next cross.",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Claims 70% to 90% accuracy and 99% on his Telegram signals; unsupported.",
+      "rules": [
+        {"kind": "setup", "label": "EMAs", "tag": "E", "text": "Use a 50 EMA and a 200 EMA; the crossover signals the trend change.", "quote": "isako aapane yahaan pe phevaret kar lenaa hai aur isake oopar do baar taip karanaa hai.", "t": "00:08:28"},
+        {"kind": "entry", "label": "Retest", "tag": "E", "text": "Do not enter at the cross; wait for the retest and enter there.", "quote": "krosaovar hote hee aapane entree naheen lenee. jaise hee krosaovar hotaa hai, maarket hotee hai phul apanee peek point pe.", "t": "00:05:00"},
+        {"kind": "exit", "label": "Opposite cross", "tag": "E", "text": "Hold the trade until the opposite crossover.", "quote": "lekin ham is tred ko us taaim tak kloj naheen karenge jab tak ap saaid pe agen se krosaovar maarket naheen de detee.", "t": "00:07:48"}
+      ],
+      "gaps": [
+        "Time frame is never stated",
+        "What counts as a retest (touch of which line, how close, which candle)",
+        "Stop is the opposite crossover; no price stop distance is given",
+        "Target is open-ended",
+        "Behaviour when no retest occurs (he says skip, but not for how long)",
+        "Filters against the many whipsaw crosses on lower timeframes"
+      ],
+      "similar_existing": ["TQ-02"],
+      "similar_note": "TQ-02 is the EMA 50/200 cross with a first touch of the 50 and a stated ATR stop; this video gives no stop number."
+    }
+  ]
+}

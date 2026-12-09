@@ -1,0 +1,129 @@
+{
+ "video": "FsrKOqRlXMo",
+ "channel": "The Trading Channel (The Trading Channel)",
+ "title": "Master The ATR Indicator (Most Useful Indicator On The PLANET!)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full (generic forex video; the strategy part starts at 14:30, tested on USDCAD, found for gold). Entry (a breakout candle of a swing low whose range is between 1 and 2 ATR, bought at its close), stop (one ATR below the candle's low) and target (1:1) are all spoken. The chart timeframe of the backtest is not stated.",
+ "gave": "an ATR-sized false breakout: a candle breaking a swing low (high) with a range between one and two ATR is faded at its close, stop one ATR beyond its extreme, 1:1",
+ "strategies": [
+  {
+   "long_entry": "A candle breaks a swing low and its high-to-low range is between 1 and 2 ATR (of that candle); buy at the close of the candle.",
+   "short_entry": "A candle breaks a swing high with a range between 1 and 2 ATR; sell at its close.",
+   "confirmation": "The candle size band is the filter (not below 1 ATR, not above 2 ATR).",
+   "stop": "One ATR below the low of the entry candle (long); one ATR above the high (short).",
+   "target": "1:1 on USDCAD; he says bigger targets are possible.",
+   "rr": "1:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "False breakouts of swing highs and lows.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Says 31 opportunities on USDCAD since 2018, 20 wins and 11 losses (65%) with a 1:1 target, a claim, not verified.",
+   "name": "ATR false breakout: a candle breaks a swing low (high) with its high-to-low range between 1 and 2 times its ATR (14); fade it at the close, stop 1 ATR beyond the candle's extreme, 1:1",
+   "category": "price_action",
+   "timeframes": [
+    "4h"
+   ],
+   "indicators": [
+    {
+     "name": "ATR",
+     "settings": "14, the ATR value read on the breakout candle"
+    }
+   ],
+   "summary": "Find a swing low (a low with at least two higher lows before and after). When a candle breaks it and the candle's own high-to-low range is larger than 1 ATR and smaller than 2 ATR of that candle, treat it as a false breakout and buy at that candle's close, with the stop one ATR below the candle's low and a 1:1 target. Sells mirror this at a swing high.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "ATR",
+     "tag": "E",
+     "text": "ATR period 14, read on the candle itself.",
+     "quote": "ATR stands for Average True Range and what this indicator does is gives you the average of the last 14 candles printed on a specific time frame",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "setup",
+     "label": "Swing low",
+     "tag": "E",
+     "text": "A swing low has at least two higher lows before and two after.",
+     "quote": "a swing low would need to be preceded by two higher lows and have at least two higher lows after it",
+     "t": "00:15:57"
+    },
+    {
+     "kind": "setup",
+     "label": "Level",
+     "tag": "E",
+     "text": "Draw a horizontal line at the swing and wait for a break of it.",
+     "quote": "we are placing your horizontal line at that swing high or low like we have right here and waiting on a break",
+     "t": "00:15:57"
+    },
+    {
+     "kind": "filter",
+     "label": "Candle size",
+     "tag": "E",
+     "text": "The breakout candle's high-to-low range must be larger than its own ATR.",
+     "quote": "the candle from high down to low must be larger than the ATR of the breakout candle itself",
+     "t": "00:16:41"
+    },
+    {
+     "kind": "filter",
+     "label": "1-2 ATR band",
+     "tag": "E",
+     "text": "The candle must be between one and two ATR (the captions print 180 R for 1 ATR).",
+     "quote": "I need this candle to be between 180 R and 280 R in this case the ATR of our candle is roughly 80 pips",
+     "t": "00:17:25"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Enter at the close of the breakout candle if it meets the conditions (buy after a swing-low break).",
+     "quote": "I would have an entry at the close of this candle because it is a breakout candle from a previous swing low that is between 1 and 2 ATR",
+     "t": "00:18:05"
+    },
+    {
+     "kind": "setup",
+     "label": "Mirror",
+     "tag": "E",
+     "text": "For a swing high the break would be above it.",
+     "quote": "in this case it would be a break above for a swing high",
+     "t": "00:16:41"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop one ATR below the low of the entry candle (long).",
+     "quote": "stops for me are going to be 180 are below the low of my entry candle on a by trade this would be a by trade",
+     "t": "00:18:05"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "1:1 target gave the 65% he reports.",
+     "quote": "I just used a one to one target that's what produced since 2018 right at a 65% winning percentage",
+     "t": "00:18:48"
+    }
+   ],
+   "gaps": [
+    "Chart timeframe of the strategy is not stated (the ATR demo uses the 4-hour USDCAD chart)",
+    "Whether the candle's close must be back above the swing low (long) is not stated; only the size band and the break",
+    "Whether the stop distance is added to the candle's low or to the swing low (he uses the entry candle's low for this strategy)",
+    "Whether wicks or closes beyond the swing level count as a break",
+    "Larger targets are mentioned but not defined",
+    "Full tutorial was promised later, so details may be missing",
+    "Session, max trades, sizing not stated"
+   ],
+   "similar_existing": [
+    "BO-02",
+    "TC-08"
+   ],
+   "similar_note": "A false-breakout fade like BO-02 / TC-08 but filtered by the breakout candle being 1 to 2 ATR and with an ATR stop; entry at the breakout candle's close."
+  }
+ ]
+}

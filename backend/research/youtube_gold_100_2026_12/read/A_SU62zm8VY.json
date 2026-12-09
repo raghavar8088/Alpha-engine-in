@@ -1,0 +1,44 @@
+{
+  "video": "A_SU62zm8VY", "channel": "Ara Kerbabian", "title": "Day Trading Simplified - EASY 15M STRATEGY!", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. A 4-hour premium/discount bias with a 15-minute limit entry at the 75% Fibonacci retracement and a 1:3 result is stated, but the stop-loss position is never said in words (only shown on the chart); gold is one of four examples (EURUSD, EURNZD, NZDUSD, XAUUSD).",
+  "gave": "A 15-minute limit entry at the 75% retracement of the last extreme-to-extreme leg after a break of structure, with the 4-hour range as the bias, about 1:3; no stop rule",
+  "strategies": [
+    {
+      "name": "15-minute 75% Fibonacci limit after a break of structure, 4-hour range bias, about 1:3 (stop not stated)",
+      "category": "price_action",
+      "timeframes": ["15m", "4h"],
+      "indicators": [{"name": "Fibonacci retracement", "settings": "drawn extreme to extreme, entry at 75%"}],
+      "summary": "On the 4-hour chart the current range is split at 50% into premium and discount, which sets the bias. On the 15-minute chart he waits for a break of structure with a full candle-body close, draws the Fibonacci from extreme to extreme and places a limit order at 75% of the leg. The take profit gives about 1:3.",
+      "long_entry": "Limit at the 75% retracement of the bullish leg after a bullish break of structure, when the higher time frame bias is long",
+      "short_entry": "Limit at the 75% retracement of the bearish leg after a bearish break of structure, when the higher time frame bias is short",
+      "confirmation": "Break of structure with a full candle-body close; imbalance or order block near the 75% level is only a bonus",
+      "stop": "not stated",
+      "target": "about 1:3 risk to reward from the 75% entry (hard take profit set in advance)",
+      "rr": "1:3",
+      "trailing": "not stated",
+      "breakeven": "none on 15-minute trades for the most part",
+      "sizing": "not stated",
+      "session": "not stated (a New York session example is shown)",
+      "market_conditions": "Bias from the 4-hour range: sell in premium, buy in discount",
+      "avoid": "He stays out when price is in the extreme discount of a bullish 4-hour range on gold (a 70-80% retracement means the trend is likely to fail)",
+      "reentry": "scale in a second position on another retracement (manual, discretionary)",
+      "max_trades": "not stated",
+      "risk_rules": "hard stop and take profit set ahead of time",
+      "claims": "win rate around 50 to 60% with a 1:2 or 1:3 ratio when a 15-minute entry is paired with a 4-hour or daily bias",
+      "rules": [
+        {"kind": "setup", "label": "Premium discount", "tag": "E", "text": "Use the 4-hour range: above 50% is premium (sell), below 50% is discount (buy); 75% is the ideal entry.", "quote": "we want to be of course selling in premium and buying in discount the 75% is my ideal entry point for either buying or selling", "t": "00:00:44"},
+        {"kind": "timeframe", "label": "15m on 4h", "tag": "E", "text": "Trade the 15-minute chart with the 4-hour as the bias anchor, including on gold.", "quote": "keeping the higher time frame bias in mind we currently on the 4-Hour time frame I'm able to capitalize on day trading opportunities on the 15-minute time frame", "t": "00:14:36"},
+        {"kind": "setup", "label": "Break of structure", "tag": "E", "text": "Wait for a break of structure with a full candle-body close in the trade direction.", "quote": "we have a break of structure right here with full candle body closure so that's a big deal", "t": "00:11:05"},
+        {"kind": "setup", "label": "Fib extremes", "tag": "E", "text": "Draw the Fibonacci from extreme to extreme and move it along as price makes a new extreme.", "quote": "we're not focused on the minute details we just go from extreme to extreme", "t": "00:11:49"},
+        {"kind": "entry", "label": "75% limit", "tag": "E", "text": "Place a limit order at the 75% retracement.", "quote": "so I simply set a limit order right here based on these parameters and it was right at the 75%", "t": "00:02:05"},
+        {"kind": "target", "label": "1:3", "tag": "E", "text": "Entering from 75% with a limit order gives a 1:3 risk to reward each time.", "quote": "whenever I'm setting limit orders it's very clean it's very predictable it's a 1 to three risk reward every single time because I'm entering from the 75%", "t": "00:18:17"},
+        {"kind": "management", "label": "Left alone", "tag": "E", "text": "He does not move the stop to break even on these short 15-minute trades for the most part.", "quote": "with these uh shorter duration 15minute trades I don't do anything with them for the most part", "t": "00:02:05"},
+        {"kind": "filter", "label": "Gold depth", "tag": "E", "text": "On gold a very deep (70-80%) retracement of the 4-hour range is abnormal and he stays out.", "quote": "it seems to typically retrace about 30 to 50% so seeing a you know a 7 to 80% retracement is very abnormal", "t": "00:23:18"}
+      ],
+      "gaps": ["where the stop goes is never said in words", "how the 4-hour range and bias are fixed in code (swing definition, what counts as a break of structure)", "limit-order expiry and cancel rule", "take profit placement (the 1:3 is stated only as the result of the 75% entry)", "gold rarely reaches 75% of the 4-hour range, so only 15-minute ranges would trigger", "order block / imbalance is optional"],
+      "similar_existing": ["ARA-01"],
+      "similar_note": "same family as ARA-01 (same channel); this one uses 75% and a 1:3 result instead of 71%, and does not state a stop"
+    }
+  ]
+}

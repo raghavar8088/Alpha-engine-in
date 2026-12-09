@@ -1,0 +1,119 @@
+{
+ "video": "fmHOO_cA5aw",
+ "channel": "Trader Rob",
+ "title": "Learn My Simple Inside Bar Gold Scalping Strategy in CL, MCL",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Fully stated: inside bar in an 8-9 AM Central window, stop orders at both ends, stop at the far side of the source candle, 1:1, one trade a session. Futures gold example in ticks, applies to XAUUSD; read in full.",
+ "gave": "a 5-minute inside-bar breakout in the 8-9 AM Central hour with the source-candle stop and 1:1",
+ "strategies": [
+  {
+   "name": "5-minute inside bar in 8-9 AM Central, stop order beyond the bar, stop at source candle far side, 1:1, one trade a session",
+   "category": "price_action",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Inside bar",
+     "settings": "bar closes within body and wick of previous candle; equal high/low also counts"
+    }
+   ],
+   "summary": "In the 8:00-9:00 AM Central hour, wait for an inside bar whose source (previous) candle is also inside the session. Place a buy at the inside bar high and a sell at its low; price decides which fills. Stop at the opposite end of the source candle, target equal to the risk.",
+   "long_entry": "Long order at the top of the inside bar",
+   "short_entry": "Short order at the bottom of the inside bar",
+   "confirmation": "none; price action decides which side triggers",
+   "stop": "Long: bottom of the source candle (candle to the left of the inside bar). Short: top of the source candle",
+   "target": "Same distance as the stop (1:1)",
+   "rr": "1:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "Size so you can hold to full stop or full target; no formula",
+   "session": "8:00 AM to 9:00 AM Central Time; the inside bar and its source candle must both be within the window",
+   "market_conditions": "not stated",
+   "avoid": "Inside bar whose source candle is before 8:00; inside bar forming at 9:00 or later",
+   "reentry": "No",
+   "max_trades": "One trade per session",
+   "risk_rules": "1:1 every time, do not deviate",
+   "claims": "none stated",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Window",
+     "tag": "E",
+     "text": "Trade only 8:00 to 9:00 AM Central (gold).",
+     "quote": "the session that I have found through my back testing that this strategy works really well in is from 8:00 a.m. to 9:00 a.m. Central Time",
+     "t": "00:03:43"
+    },
+    {
+     "kind": "setup",
+     "label": "Inside bar",
+     "tag": "E",
+     "text": "Inside bar = bar closing within body and wick of the previous candle.",
+     "quote": "it is a bar that closes within the body and Wick of the previous candle",
+     "t": "00:05:05"
+    },
+    {
+     "kind": "filter",
+     "label": "Source in session",
+     "tag": "E",
+     "text": "The source candle must be inside the session; an inside bar at 8:00-8:05 is not traded.",
+     "quote": "if this inside bar forms between 8:00 a.m. and 8:05 this bar right here no trade there is no trade on",
+     "t": "00:06:31"
+    },
+    {
+     "kind": "entry",
+     "label": "Both-side orders",
+     "tag": "E",
+     "text": "Buy order at the inside bar high and sell order at its low.",
+     "quote": "you're going to put a long order at the top of your inside bar you're going to put a short order at the bottom of your inside bar",
+     "t": "00:09:55"
+    },
+    {
+     "kind": "stop",
+     "label": "Source candle",
+     "tag": "E",
+     "text": "Long stop at the low of the source candle (mirror for short at its high).",
+     "quote": "in this case since we're going long we go to the bottom of our source candle which is the candle to the left of the inside bar",
+     "t": "00:10:39"
+    },
+    {
+     "kind": "target",
+     "label": "1:1",
+     "tag": "E",
+     "text": "Target equals the stop distance.",
+     "quote": "I go one to one on my risk to reward it's the same exact trade every single time",
+     "t": "00:07:54"
+    },
+    {
+     "kind": "risk",
+     "label": "One trade",
+     "tag": "E",
+     "text": "Only one trade per session.",
+     "quote": "here's another here's another rule we're only taking one trade per session that's it",
+     "t": "00:14:58"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5-minute bars",
+     "tag": "I",
+     "text": "Bars are 5 minutes (8:05 to 8:10 inside bar).",
+     "quote": "inside bar 805 to 810 fits my time condition inside bar",
+     "t": "00:18:29"
+    }
+   ],
+   "gaps": [
+    "Whether the opposite pending order is cancelled once one side fills",
+    "Whether the pending orders expire at 9:00 or stay until filled",
+    "Whether a bar at 8:55-9:00 may be traded",
+    "Minimum or maximum inside bar size",
+    "Spread or tick buffer on the orders",
+    "Bar timeframe is read from examples (5m), not stated outright"
+   ],
+   "similar_existing": [
+    "PT-04"
+   ],
+   "similar_note": "PT-04 is a 4-hour inside-bar breakout; this is a 5-minute inside bar in one session hour with a source-candle stop"
+  }
+ ]
+}

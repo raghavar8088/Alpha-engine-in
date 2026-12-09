@@ -1,0 +1,28 @@
+{
+ "video": "lkq0-1BGYko", "channel": "GiltEdge_Fx", "title": "Secret Gold Strategy for 1:2+ Profits | 1-Min Pinbar", "language": "en",
+ "verdict": "incomplete",
+ "why": "Read in full (630 words). Gives a 1-minute pin bar or engulfing at a marked key zone as the entry idea, but the stop is never stated, the 1:2 target appears only in the title, and the zone and pin bar are not defined.",
+ "gave": "1-minute pin bar or engulfing candle at a marked horizontal key zone with trend-line context; no stop or exit rule spoken",
+ "strategies": [
+  {
+   "name": "1-minute pin bar or engulfing at a marked key zone with trend-line structure (stop and target not stated)",
+   "category": "price_action",
+   "timeframes": ["1m", "5m", "15m"],
+   "indicators": [{"name": "none", "settings": "horizontal key zone, trend line"}],
+   "summary": "Mark a key zone with a clean horizontal line (support or resistance, imbalance candle, liquidity), draw a trend line for structure, and watch the 1, 5 and 15 minute candles at the zone. A 1-minute pin bar or engulfing there is the entry.",
+   "long_entry": "a 1-minute pin bar or engulfing rejecting a support zone (mirror assumed by the speaker's general method)",
+   "short_entry": "the same at resistance",
+   "confirmation": "candle confluence, price rejection aligned with the level, abnormal candles around the area",
+   "stop": "not stated", "target": "not stated (title only: 1:2+)", "rr": "not stated in speech",
+   "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+   "market_conditions": "not stated", "avoid": "not stated", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+   "claims": "free signals with 80% plus (advert)",
+   "rules": [
+    {"kind":"setup","label":"Key zone","tag":"E","text":"Mark the key zone with a clean horizontal line first.","quote":"First mark your keyone with a clean straight horizontal line.","t":"00:00:02"},
+    {"kind":"entry","label":"Pin bar","tag":"E","text":"Entry on a 1-minute pin bar or engulfing at the zone.","quote":"one minute engulfing or one minute pin bar that is my candles the most powerful candles.","t":"00:02:07"}
+   ],
+   "gaps": ["stop not stated", "target / exit not stated (only 1:2+ in the title)", "what makes a key zone (support / resistance, imbalance candle, liquidity) is left to judgement", "pin bar proportions not defined", "no session or trend filter"],
+   "similar_existing": ["XP-05"], "similar_note": "pin bar family; XP-05 is a 1-hour pin bar with fixed ATR stop, not the same"
+  }
+ ]
+}

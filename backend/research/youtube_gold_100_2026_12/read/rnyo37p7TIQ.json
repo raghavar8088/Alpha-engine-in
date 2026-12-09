@@ -1,0 +1,113 @@
+{
+ "video": "rnyo37p7TIQ",
+ "channel": "PrecisionFX",
+ "title": "How to trade the london silverbullet on GOLD",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "The London Silver Bullet is described (3-4am New York window, fair value gap, entry at the 50% of the gap, stop above the high, targets at lows), but the trend is read by eye, the stop 'above that high' is not identified and the take profits are several lows chosen by eye. Read in full.",
+ "gave": "London Silver Bullet: 3:00-4:00 New York, FVG in trend direction, entry at the 50% of the gap, stop above the high, take profits at the lows below",
+ "strategies": [
+  {
+   "long_entry": "Mirror (the video shows only a sell).",
+   "short_entry": "A fair value gap forms in the 3:00-4:00 am New York window in the direction of the trend (down); sell at the 50% of the gap.",
+   "confirmation": "Break of structure and an order block next to the FVG add confluence.",
+   "stop": "Above that high, with a little room in case of the spread.",
+   "target": "The liquidity points (lows) below as take profits; up to 3 or 4 take profits a day.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "3:00 to 4:00 am New York time; can hold for over four hours.",
+   "market_conditions": "Go with the trend.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold London Silver Bullet (3-4am New York): FVG in the downtrend direction, entry at its 50%, stop above the high with spread room, targets at the lows below",
+   "category": "smc",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "midline (50%) drawn"
+    }
+   ],
+   "summary": "Mark 3:00 to 4:00 am New York time. Inside that hour, with the trend, wait for a fair value gap and enter at its 50%. Stop goes above the high with a little room for the spread and the targets are the lows below.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Trade only in the direction of the trend.",
+     "quote": "one of the main things you should look out for with this strategy mainly is to go with the trend",
+     "t": "00:00:01"
+    },
+    {
+     "kind": "session",
+     "label": "3-4am NY",
+     "tag": "E",
+     "text": "The window is 3:00 to 4:00 am New York time.",
+     "quote": "we're going to be looking for the 3:00 a.m. opening window",
+     "t": "00:01:27"
+    },
+    {
+     "kind": "setup",
+     "label": "FVG",
+     "tag": "E",
+     "text": "A fair value gap must appear inside that hour.",
+     "quote": "what we actually looking for is that the market actually gets inside here give us a fair Gap",
+     "t": "00:01:27"
+    },
+    {
+     "kind": "entry",
+     "label": "50% of FVG",
+     "tag": "E",
+     "text": "Enter at the 50% of the fair value gap.",
+     "quote": "you enter on the 50% of the fair bil",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "stop",
+     "label": "Above high",
+     "tag": "E",
+     "text": "Stop above the high with a little room for the spread.",
+     "quote": "our stop loss above that high just give it a little breathing space in case of the spreads",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "target",
+     "label": "Lows",
+     "tag": "E",
+     "text": "Targets are the liquidity points (lows) below.",
+     "quote": "Target those liquidity points down there as our take profits",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "management",
+     "label": "Hold",
+     "tag": "E",
+     "text": "Can hold for more than four hours unless the targets are hit sooner.",
+     "quote": "you can hold for over four hours with this trade unless the TPS are hit earlier",
+     "t": "00:02:07"
+    }
+   ],
+   "gaps": [
+    "Trend definition is by eye",
+    "Which high the stop goes above (the FVG's, the swing's) is not identified",
+    "Which lows are targets and how many is by eye",
+    "Entry chart timeframe not stated",
+    "Whether unfilled orders are cancelled after the window not stated",
+    "Order block next to the FVG is a confluence he likes but does not require",
+    "Long side only mirrored"
+   ],
+   "similar_existing": [
+    "XS-10",
+    "XM-05"
+   ],
+   "similar_note": "Related to XS-10 (1-minute FVG entry in a New York hour); this uses a 3-4am New York window and the 50% of the FVG."
+  }
+ ]
+}

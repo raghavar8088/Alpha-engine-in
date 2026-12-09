@@ -1,0 +1,143 @@
+{
+ "video": "9gW05E65JGI",
+ "channel": "Online Trading Signals ( Scalping Channel )",
+ "title": "15 Minute Trading Strategy : Pullback Magnetic System Vs The Best Bollinger Bands Secret (100% New)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Bollinger (20, 2) on 15 minutes: upper-band candle, lower-band candle (half a body or wick outside), a pullback to the middle band; a trend line through candle 1 and candle 3 and a long on its breakout; stop below the lower band, 1:1.5 or more; shorts by reversing. Generic video (crypto/forex), counted for gold.",
+ "gave": "15-minute Bollinger (20, 2) pullback: trend line from the upper-band candle to the middle-band pullback high, long on its breakout, stop below the lower band, 1:1.5",
+ "strategies": [
+  {
+   "name": "15-minute Bollinger (20,2) pullback magnet: breakout of the trend line from candle 1 to candle 3, stop below the lower band, 1:1.5",
+   "category": "intraday",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Bollinger Bands",
+     "settings": "20, 2, default"
+    }
+   ],
+   "summary": "Find a candle touching the upper band (1), then a candle at least half outside the lower band (2), then a bounce that touches the middle band and turns down (3). Draw the trend line from 1 to 3 and buy when price breaks it.",
+   "long_entry": "trend line breakout from candle 1 to 3",
+   "short_entry": "mirror (not preferred)",
+   "confirmation": "not stated",
+   "stop": "below the lower band at the breakout candle",
+   "target": "1:1.5 or more",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "15m",
+     "tag": "E",
+     "text": "Use the 15-minute chart.",
+     "quote": "let's start by choosing the time frame which is 15 minutes",
+     "t": "00:00:07"
+    },
+    {
+     "kind": "setup",
+     "label": "Settings",
+     "tag": "E",
+     "text": "Default Bollinger 20, 2.",
+     "quote": "to make sure that the indicator is on the default settings which are 20 2 and 0",
+     "t": "00:00:54"
+    },
+    {
+     "kind": "setup",
+     "label": "Candle 1",
+     "tag": "E",
+     "text": "Candle 1 touches or exits the upper band.",
+     "quote": "the first rule in this strategy is to find which candle has exited or touch the upper band and we will call it candle number one",
+     "t": "00:00:54"
+    },
+    {
+     "kind": "setup",
+     "label": "Candle 2",
+     "tag": "E",
+     "text": "Candle 2 crosses the lower band by at least half its body or wick.",
+     "quote": "the second rule is to find the candle that is crossed the lower band at least by half of its body or by half of its wick and we'll call it candle number two",
+     "t": "00:00:54"
+    },
+    {
+     "kind": "setup",
+     "label": "Candle 3",
+     "tag": "E",
+     "text": "Candle 3 is a bounce that touches the middle band and turns down.",
+     "quote": "the third rule is to find that the candles bounced from the lower band and touch the middle band which is the orange line here and then bounce down again even by one red candle",
+     "t": "00:00:54"
+    },
+    {
+     "kind": "filter",
+     "label": "Lower",
+     "tag": "E",
+     "text": "Point 3 must be lower in price than point 1.",
+     "quote": "in short the number three which is the pullback movement should be lower in price than the number one",
+     "t": "00:05:21"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Buy when price breaks the trend line from candle 1 to 3.",
+     "quote": "then we wait for a breakout to occur and when the breakout occurs as we can see here we enter into a long position",
+     "t": "00:01:37"
+    },
+    {
+     "kind": "filter",
+     "label": "Strong",
+     "tag": "E",
+     "text": "A breakout candle crossing the middle band strengthens the signal.",
+     "quote": "it is good to see that the breakout candle has crossed the middle band as well even with a small part of its body because this greatly enhances the signal strength",
+     "t": "00:04:38"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the lower band; RR 1:1.5 or more.",
+     "quote": "the stop loss can also be placed below the lower band when the breakout candle appears and risked reward ratio can be set from 1 to 1.5 or even more",
+     "t": "00:11:16"
+    },
+    {
+     "kind": "exit",
+     "label": "Fakeout",
+     "tag": "E",
+     "text": "Exit if the breakout proves false.",
+     "quote": "when this fake breakout is confirmed it is better to exit the trade and look for another opportunity",
+     "t": "00:11:16"
+    },
+    {
+     "kind": "setup",
+     "label": "Shorts",
+     "tag": "E",
+     "text": "Shorts by reversing the conditions (he prefers longs).",
+     "quote": "this strategy can be used even in short positions just reverse the trends and conditions and you will get the short signals",
+     "t": "00:10:29"
+    }
+   ],
+   "gaps": [
+    "Candle 1 at the highest high; how many bars back is not fixed",
+    "Stop placement is worded as 'can also be placed below the lower band' (exact buffer not stated)",
+    "Target 1:1.5 'or even more' - default 1:1.5 assumed from the first number",
+    "How a fake breakout is confirmed is not defined",
+    "Short side stated only as a mirror"
+   ],
+   "similar_existing": [
+    "XI-12",
+    "TL-02"
+   ],
+   "similar_note": "differs: trend-line breakout after the band touches, not W/M or RSI mean reversion"
+  }
+ ]
+}

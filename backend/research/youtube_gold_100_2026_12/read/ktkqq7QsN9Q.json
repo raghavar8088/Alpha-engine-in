@@ -1,0 +1,136 @@
+{
+ "video": "ktkqq7QsN9Q",
+ "channel": "Trader Drysdale",
+ "title": "Stop Using VWAP Wrong: The One Trick That Saved My Account",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Four VWAP-band setups on futures (NQ/ES); the first (price discovery continuation) has an entry, stop and target, but its entry depends on order-flow/tape judgement ('first sign of strength') and undefined acceptance, so it is not codable without assumptions. Generic (futures) video found for gold.",
+ "gave": "Four session-VWAP +/-1 standard deviation band setups (continuation, fade of value extremes, return to value, VWAP bounce); setup 1 detailed with stop and target",
+ "strategies": [
+  {
+   "long_entry": "After acceptance above the upper band, first back test of the band, on the first sign of strength (or first touch).",
+   "short_entry": "Mirror (described for the long side only)",
+   "confirmation": "Order flow / tape: buyers stepping in at the band",
+   "stop": "A few points below the testing candle (NQ 20-30 points, ES 3-5 points)",
+   "target": "A revisit of the recent highs, or scalp to the midpoint of the distance",
+   "rr": "at least 1 to 1.5 times the stop",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Globex session VWAP, 6 pm to 5 pm Eastern",
+   "market_conditions": "Trending / price discovery day",
+   "avoid": "First 15 minutes of the open; 5-10 minutes before major news; volume 30% below average; after two consecutive losses",
+   "reentry": "Only the first pullback is A+; the second touch has lower probability",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Session VWAP band: after acceptance outside the 1 SD band, enter the first back test of the band, stop a few points beyond the testing candle, 1-1.5R or recent high",
+   "category": "intraday",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "VWAP with bands",
+     "settings": "one standard deviation bands, Globex session start"
+    }
+   ],
+   "summary": "Price leaves the VWAP value area (between the +/-1 SD bands), is accepted outside it, then pulls back to the band; enter on the first back test when buyers show strength. Stop just beyond the testing candle; target the recent high or at least 1-1.5 times the stop.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "VWAP bands",
+     "tag": "E",
+     "text": "Value area is the space between the two VWAP bands, one standard deviation above and below the VWAP.",
+     "quote": "the two bands on the VWAP. That's one standard deviation above and below.",
+     "t": "00:05:39"
+    },
+    {
+     "kind": "setup",
+     "label": "Session",
+     "tag": "E",
+     "text": "VWAP is taken over the Globex session.",
+     "quote": "we normally look at the Globex session.",
+     "t": "00:05:39"
+    },
+    {
+     "kind": "setup",
+     "label": "Long zone",
+     "tag": "E",
+     "text": "Longs come off the value area high / upper VWAP deviation band after a break.",
+     "quote": "The best places to go long are off the value area high or the upper VWAP deviation band.",
+     "t": "00:13:14"
+    },
+    {
+     "kind": "filter",
+     "label": "Acceptance",
+     "tag": "E",
+     "text": "Acceptance = several consecutive closes outside the band or a significant time outside value.",
+     "quote": "Either price closes multiple consecutive candles outside the band or price spends a significant time trading outside of the value area.",
+     "t": "00:13:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Back test",
+     "tag": "E",
+     "text": "Enter on the first back test of the band once acceptance exists.",
+     "quote": "And once we have acceptance, entry is on the first back test of the band.",
+     "t": "00:13:57"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop a few points beyond the testing candle.",
+     "quote": "The stop goes a few points below the testing candle.",
+     "t": "00:13:57"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the recent highs or the midpoint of the distance.",
+     "quote": "The target is either a revisit of the recent highs or scalp to the midpoint of the distance.",
+     "t": "00:13:57"
+    },
+    {
+     "kind": "target",
+     "label": "Minimum R",
+     "tag": "E",
+     "text": "Aim for at least 1 to 1.5 times the stop.",
+     "quote": "I usually aim for at least one to one to 1.5 my stop.",
+     "t": "00:13:57"
+    },
+    {
+     "kind": "filter",
+     "label": "Volume",
+     "tag": "E",
+     "text": "Skip when volume is 30% below average.",
+     "quote": "Third, when the volume is 30% below average.",
+     "t": "00:20:20"
+    },
+    {
+     "kind": "risk",
+     "label": "Two losses",
+     "tag": "E",
+     "text": "Stop trading after two consecutive losses.",
+     "quote": "after two consecutive losses, that's not the setup failing, that's me.",
+     "t": "00:20:20"
+    }
+   ],
+   "gaps": [
+    "Number of consecutive closes / time that counts as acceptance",
+    "'First sign of strength' is read from order flow and the tape, which the desk lacks",
+    "Stop buffer in points for gold is not given (only NQ/ES)",
+    "Chart timeframe not stated (he says longer-term candles, 5-20 minutes to decide)",
+    "VWAP session start for gold not defined (Globex hours given for futures)",
+    "Target choice between recent high and midpoint not fixed",
+    "Setups 2-4 stated more loosely"
+   ],
+   "similar_existing": [
+    "BBM-01"
+   ],
+   "similar_note": "BBM-01 trades a break and retest of session VWAP; this one uses the 1 SD band and acceptance outside value"
+  }
+ ]
+}

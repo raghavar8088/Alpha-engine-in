@@ -1,0 +1,198 @@
+{
+ "video": "YIUwj6SRWMs",
+ "channel": "trader misterius",
+ "title": "Scalping XAUUSD Menggunakan Exponential Moving Average Dan CCI | Scalping Gold M5",
+ "language": "id",
+ "verdict": "complete",
+ "why": "Indonesian captions (Latin letters, auto-captions with errors). Complete: a 5-minute gold scalp with EMA 50/100/200 stacked after a cross, CCI (50, HLC3) dipping across zero and returning, a breakout candle, stop at the nearest swing, targets 1:1.5, 1:2 and an EMA cross back. Read in full.",
+ "gave": "A 5-minute gold scalp: EMA 50 crossing over 100 and 200 in stacked order, a CCI (50) zero-line dip and return, a bullish candle closing above all three, nearest-swing stop, 1:1.5 / 1:2 / EMA cross exit",
+ "strategies": [
+  {
+   "name": "Gold 5-minute EMA 50/100/200 stack after a cross, CCI (50) dips under 0 and back over, a bullish candle above all three; swing stop, 1:1.5, 1:2, exit on the EMA cross back",
+   "category": "scalping",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "50, 100, 200"
+    },
+    {
+     "name": "CCI",
+     "settings": "length 50, source HLC3, zero line"
+    }
+   ],
+   "summary": "Wait for the EMA 50 to cross above the EMA 100 and 200 with the order 50 over 100 over 200, then for the CCI to dip below zero and come back above it. When a bullish candle closes above all three EMAs, buy at its close with the stop at the nearest swing low; take profit at 1:1.5 and 1:2 and exit the rest when the EMAs cross back. Sells are the mirror.",
+   "long_entry": "EMA 50 crosses above the 100 and 200, order 50 over 100 over 200; CCI goes below 0 and then back above 0; a bullish candle closed above all three EMAs; buy after it closes",
+   "short_entry": "Mirror: EMA 50 crosses below, order 200 over 100 over 50; CCI above 0 then back below 0; a bearish candle closed below all three; sell after it closes",
+   "confirmation": "The candle must break out above (below) all three EMAs",
+   "stop": "At the low (nearest swing low) for a buy; the nearest swing high for a sell",
+   "target": "TP1 1:1.5, TP2 1:2, TP3 when the EMA lines cross back",
+   "rr": "1:1.5 and 1:2",
+   "trailing": "A trailing stop can be used once TP1 is reached (optional)",
+   "breakeven": "After TP1 keep a few positions and move the stop to entry (an optimisation)",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Not in sideways markets",
+   "avoid": "A CCI cross with the EMAs not yet crossed, or the EMA 50 crossing the 100 while still under the 200, is a failed setup",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "50 tests from 25 Jan to 7 Mar 2023: 36 wins and 14 losses, to TP1 only (claim)",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "5-minute gold",
+     "tag": "E",
+     "text": "Tested on XAUUSD on the 5-minute chart.",
+     "quote": "akan diuji pada per XL USD dengan menggunakan time frame 5 menit",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA 50",
+     "tag": "I",
+     "text": "An EMA of length 50.",
+     "quote": "pada Emma yang pertama kita akan menggunakan ma50 dan warna yang akan kita pilih adalah warna merah",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA 100",
+     "tag": "I",
+     "text": "An EMA of length 100.",
+     "quote": "untuk tema kedua kita akan mengatur panjang Manya menjadi 100 dan kita akan menggunakan warna hitam",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA 200",
+     "tag": "E",
+     "text": "An EMA of length 200 sets the trend side.",
+     "quote": "terakhir kita akan menggunakan emma200 dimana Emma ini akan kita set menjadi warna biru",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "setup",
+     "label": "CCI",
+     "tag": "E",
+     "text": "CCI with length 50, source HLC3.",
+     "quote": "Sisi yang akan kita gunakan kali ini adalah Sisi dengan panjang leng 50 dan untuk pilihan",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "setup",
+     "label": "CCI source",
+     "tag": "E",
+     "text": "Source HLC3.",
+     "quote": "source gunakan hlc 3 Mari kita bahas Bagaimana cara melakukan by",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend side",
+     "tag": "E",
+     "text": "Above the 200 EMA focus on buys; below, sells.",
+     "quote": "jika candlestick berada di atas ma 200 maka Fokus utama kita adalah melakukan entry buy",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "entry",
+     "label": "EMA cross",
+     "tag": "E",
+     "text": "Wait for the EMA 50 to cross above the EMA 100 and EMA 200.",
+     "quote": "kita akan menunggu hingga garis ma50 memotong emma100 dan Ma 200 ke arah atas",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA order",
+     "tag": "E",
+     "text": "Order from top: 50, 100, 200 (buy).",
+     "quote": "pada posisi yang paling atas adalah ma50 di posisi kedua ada emma100 dan posisi paling bawah adalah ma200",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "filter",
+     "label": "CCI dip",
+     "tag": "E",
+     "text": "The CCI line must first go back below zero.",
+     "quote": "maka tunggu hingga garis sinyal Sisi kembali ke bawah level 0 terlebih dahulu",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "entry",
+     "label": "CCI return",
+     "tag": "E",
+     "text": "Then wait for the CCI to cross zero upward again.",
+     "quote": "maka tunggu kembali hingga garis Sisinya kembali melewati level 0 ke arah atas",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "entry",
+     "label": "Trigger candle",
+     "tag": "E",
+     "text": "A bullish candle that breaks out above all three EMAs.",
+     "quote": "maka pastikan Kendal Sig yang terbentuk adalah candlestick bullish dan posisi candlestick telah Breakout atau berada di atas ketiga Ma",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry at close",
+     "tag": "E",
+     "text": "Enter after that bullish candle closes.",
+     "quote": "kemudian barulah kita dapat melakukan entry buy setelah candlestick bullish tersebut selesai ditutup",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing stop",
+     "tag": "E",
+     "text": "Stop at the nearest swing low.",
+     "quote": "atau swing low terdekat yang ke-8 tempatkan target TB dengan menggunakan RR 1 banding satu setengah untuk tp1",
+     "t": "00:03:31"
+    },
+    {
+     "kind": "target",
+     "label": "TP1 TP2 TP3",
+     "tag": "E",
+     "text": "TP1 at 1:1.5, TP2 at 1:2, TP3 when the EMAs cross back.",
+     "quote": "untuk tp1 1 banding 2 untuk tp2 dan tunggu hingga garis Emma memotong kembali ke arah bawah untuk tp3",
+     "t": "00:03:31"
+    },
+    {
+     "kind": "filter",
+     "label": "Failed setup",
+     "tag": "E",
+     "text": "A CCI cross upward while the EMAs have not crossed is a failed signal.",
+     "quote": "ketika sinyal Sisi memotong ke arah atas level 0 sedangkan garis yang belum crossing maka itu adalah sinyal yang gagal",
+     "t": "00:04:28"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "After TP1 keep a few positions and move the stop to entry.",
+     "quote": "maka Sisakan beberapa posisi saja dan segera pindahkan SL ke entry break even point",
+     "t": "00:09:30"
+    }
+   ],
+   "gaps": [
+    "The sequence of the EMA cross and the CCI dip is not clear in time (how old the cross may be, a CCI dip before or after it)",
+    "'Breakout above all three EMAs' needs a candle-close definition (close vs high)",
+    "'Low or nearest swing low' stop: the swing definition (bars either side) is not stated",
+    "Which part of the position closes at each take profit is not stated",
+    "TP3 'EMA cross back' needs which EMAs",
+    "Sideways filter is only 'do not use in a sideways market' (no numeric test)",
+    "Session and trade count are not stated",
+    "Short side is described as the mirror image"
+   ],
+   "similar_existing": [
+    "MA-03",
+    "XS-01"
+   ],
+   "similar_note": "EMA stack plus oscillator pullback trigger like MA-03/XS-01 but with CCI (50) and the 50/100/200 cross"
+  }
+ ]
+}

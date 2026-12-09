@@ -1,0 +1,51 @@
+{
+  "video": "kozesVBKkg4", "channel": "The Rumers", "title": "2 Stupid Simple VWAP Trading Strategies", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Two VWAP reversion ideas (the separator and the kiss pivot) with a VWAP target and a stop just beyond the extreme, but the entry hangs on judgement: 'enough separation', 'some sort of fatigue candle' at a hand-marked prior-day pivot, and 'any kind of reversal candle'. No distance from VWAP, no candle definition, no stop size. Generic (stocks/futures), not gold-specific; read in full.",
+  "gave": "VWAP mean reversion: fade an extended move at a prior-day pivot with a reversal candle, target the VWAP; then trade the bounce off the VWAP back to the extreme",
+  "strategies": [
+    {
+      "name": "VWAP separator: fade a stretched move at a prior-day pivot on a fatigue candle, target the VWAP (kiss pivot as the second leg)",
+      "category": "intraday",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "VWAP", "settings": "centre line only, session, 24-hour data, no bands"}],
+      "summary": "When price is far from the session VWAP and at a prior-day pivot, enter against the move on a fatigue / reversal candle and target the VWAP. After the return, the VWAP itself is used as support or resistance for a bounce back toward the first extreme.",
+      "long_entry": "Mirror: price stretched below the VWAP at a support level, a reversal candle, buy; kiss pivot long: bounce off the VWAP with a reversal candle.",
+      "short_entry": "Price far above the VWAP at the nearest prior-day pivot, a fatigue candle (example: an impulsive green bar followed by a 50% retracement), enter at about half of the big green bar.",
+      "confirmation": "Reversal or fatigue candle at a marked level; he mentions a long upper wick candle as well.",
+      "stop": "Slightly above the extreme / high of the day for the separator; slightly under the VWAP for the kiss pivot long.",
+      "target": "The VWAP for the separator; back into the first extreme range for the kiss pivot.",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated (he uses a small 300 shares on a late-day trade as a preference)",
+      "session": "90% of the best separator trades come in the first 15 to 20 minutes after the open of the session being traded (Asian, London or New York).",
+      "market_conditions": "Prefers reversal trades after a fast move away from the VWAP.",
+      "avoid": "Buying something this extended without a pullback toward the VWAP; trading late in the day.",
+      "reentry": "Several separator and kiss-pivot trades can occur on the same chart in a day.",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Says he has used it for years for monthly profits; no figures.",
+      "rules": [
+        {"kind": "setup", "label": "Separation", "tag": "E", "text": "Trade the gap between price and the VWAP; the stretch is the entry, the return to the VWAP is the exit.", "quote": "we're going to take advantage of the separation between that assets price and the VWAP", "t": "00:11:19"},
+        {"kind": "session", "label": "Open", "tag": "E", "text": "Best trades happen in the first 15 to 20 minutes after the open of the session.", "quote": "90% of these trades, the very best ones, happen at the first 15 to 20 minutes of market open.", "t": "00:12:01"},
+        {"kind": "filter", "label": "Level", "tag": "E", "text": "Wait for a fatigue / reversal candle between two marked prior-day pivot lines.", "quote": "I would be looking for some sort of fatigue or candle or something to appear between these two lines as a definitive signal to get me in short", "t": "00:14:08"},
+        {"kind": "entry", "label": "50% entry", "tag": "E", "text": "Example entry: after an impulsive bar and a 50% retracement of it, enter at the half of the big bar.", "quote": "I've got an impulsive green followed by a 50% retracement of the previous bar. I would enter right there at that 50% half of this big green bar.", "t": "00:15:33"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop slightly beyond the extreme above the entry.", "quote": "My stop would be somewhere slightly up here and I would target that VWAP for a profit.", "t": "00:15:33"},
+        {"kind": "target", "label": "VWAP", "tag": "E", "text": "Exit at the VWAP.", "quote": "My stop would be somewhere slightly up here and I would target that VWAP for a profit.", "t": "00:15:33"},
+        {"kind": "entry", "label": "Kiss pivot", "tag": "E", "text": "After the return, buy the bounce off the VWAP with the stop slightly under it and target the original extreme.", "quote": "So, my entry would be about right there with a stop slightly under the VWAP. And my target would be to go back up in to that range", "t": "00:16:58"}
+      ],
+      "gaps": [
+        "How far from the VWAP counts as 'separated' (points, ATR or percent)",
+        "What a 'fatigue' or 'reversal' candle is in numbers",
+        "How the prior-day pivots are marked (which highs and lows)",
+        "Stop distance beyond the extreme",
+        "Whether the 50% retracement entry is a limit order",
+        "Gold session open clock and how VWAP resets on gold (24-hour market)",
+        "Time stop or daily trade limit"
+      ],
+      "similar_existing": ["BBM-01", "DHN-01"],
+      "similar_note": "Related to other VWAP strategies; this one fades a stretch from the VWAP at a prior-day pivot and targets the VWAP, with no band or distance rule."
+    }
+  ]
+}

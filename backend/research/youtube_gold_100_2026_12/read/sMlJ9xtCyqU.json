@@ -1,0 +1,67 @@
+{
+  "video": "sMlJ9xtCyqU", "channel": "Trading Journal", "title": "Williams Alligator Indicator: How to Day Trade with 2 Profitable Strategies", "language": "en",
+  "verdict": "complete",
+  "why": "Generic (any market, shown on forex/crypto charts, no timeframe stated) but found for gold. Both strategies state an entry, a stop (the Alligator jaw / lips line) and a risk:reward target (1.5 and 2). Read in full (about 10.5 minutes).",
+  "gave": "Two Williams Alligator methods: (1) ADX crossing 25 with price beyond all three lines, jaw stop, 1.5R; (2) lips at the bottom (top), a close beyond the teeth then the next open beyond it, lips stop, 2R",
+  "strategies": [
+    {
+      "name": "Alligator + ADX: ADX crosses above 25 with price beyond all three Alligator lines and the lines apart; stop at the jaw, 1.5R",
+      "category": "scalping",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Williams Alligator", "settings": "lips 5 smoothed 3, teeth 8 smoothed 5, jaw 13 smoothed 8 (as described by the speaker)"}, {"name": "ADX", "settings": "level 25; length not stated"}],
+      "summary": "Enter at the close of the candle on which the ADX crosses above 25, only if price is above (below) all three Alligator lines and the lines are spread apart. The stop sits just beyond the jaw and the target is 1.5 times the risk.",
+      "long_entry": "ADX crosses above 25 on the candle, price above all three Alligator lines, lines far from each other; buy at the close of that candle",
+      "short_entry": "Same ADX cross with price below all three lines; sell at the close of that candle",
+      "confirmation": "Alligator lines not touching each other",
+      "stop": "Long: just below the jaw (blue line); short: slightly above the jaw. In forex 2 to 3 pips of buffer",
+      "target": "1.5 times the risk",
+      "rr": "1.5",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "Trending (lines apart, ADX over 25)", "avoid": "Lines close together or crossing",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "Back-test at least 100 times before use",
+      "claims": "none stated",
+      "rules": [
+        {"kind": "entry", "label": "ADX cross", "tag": "E", "text": "Enter when the ADX crosses above the 25 level.", "quote": "We will enter the trade when the ADX value crosses above the 25 level.", "t": "00:04:58"},
+        {"kind": "filter", "label": "Price side long", "tag": "E", "text": "Long only when price is above all three Alligator lines.", "quote": "We would take a long position, only if the price is above the 3 moving averages.", "t": "00:04:58"},
+        {"kind": "filter", "label": "Price side short", "tag": "E", "text": "Short only when price is below the three lines.", "quote": "And similarly, we will take a short position, only if the price is below the lines.", "t": "00:04:58"},
+        {"kind": "filter", "label": "Lines apart", "tag": "E", "text": "The three lines must be far from each other.", "quote": "Moving average lines should be far from each other.", "t": "00:04:58"},
+        {"kind": "entry", "label": "Entry at close", "tag": "E", "text": "Open the position at the close of the candle where the ADX crosses 25.", "quote": "we will open a position, at the closing of the candle where the ADX value crosses over 25 level", "t": "00:05:38"},
+        {"kind": "stop", "label": "Jaw stop", "tag": "E", "text": "Stop at the jaw (blue line); just below it for longs.", "quote": "We will use the jaw, which is the blue line, as our stop-loss.", "t": "00:05:38"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "For shorts the stop is slightly above the blue line.", "quote": "in the short setups, our stop-loss will be slightly above the blue line", "t": "00:05:38"},
+        {"kind": "target", "label": "1.5R", "tag": "E", "text": "Target 1.5 times the risk.", "quote": "Our risk-reward ratio will be 1.5.", "t": "00:05:38"}
+      ],
+      "gaps": ["Timeframe is never stated", "ADX length not stated (standard 14 assumed by a coder)", "How far apart the lines must be is not defined", "Whether the ADX cross must be a fresh cross only (price already above lines) is not stated", "Buffer past the jaw is 2 to 3 pips in forex only; a gold buffer is not stated", "No stop management or max trades"],
+      "similar_existing": ["RU-03", "TD-05"], "similar_note": "Not the same: RU-03 uses RSI through 70/30 with ADX 25 in the EMA 200 trend; TD-05 is ADX/DI with an EMA 200 retest. Alligator lines as filter and stop differ from both (FL-02 and BV-01 use the Alligator differently)."
+    },
+    {
+      "name": "Alligator lips: lips at the bottom (top), a close beyond the teeth then the next candle opens beyond it; stop at the lips, 2R",
+      "category": "scalping",
+      "timeframes": ["not stated"],
+      "indicators": [{"name": "Williams Alligator", "settings": "lips 5 smoothed 3, teeth 8 smoothed 5, jaw 13 smoothed 8 (as described by the speaker)"}],
+      "summary": "With the green lips line under the other lines, wait for a candle to close above the red line and buy as the next candle opens above it. The lips are the stop and the target is twice the risk; shorts are the mirror.",
+      "long_entry": "Lips (green) at the bottom, a candle closes above the red line, buy as the next candle opens above the red line",
+      "short_entry": "Lips at the top, a candle closes below the red line, sell as the next candle opens below the red line",
+      "confirmation": "Not waiting for the full crossover (the Alligator lags)",
+      "stop": "Long: the green line (lips); short: just above the green line",
+      "target": "2 times the risk",
+      "rr": "2",
+      "trailing": "Slide the stop in the trade's direction once it runs, 'riding the trend without any risk'", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated", "market_conditions": "not stated", "avoid": "not stated (he notes a stop very close to the entry is riskier)",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "none stated",
+      "rules": [
+        {"kind": "setup", "label": "Lips below", "tag": "E", "text": "For longs the green line (lips) must be at the bottom.", "quote": "The green line must be at the bottom for the long entry.", "t": "00:08:23"},
+        {"kind": "entry", "label": "Close above", "tag": "E", "text": "Wait for a candle to close above the red line.", "quote": "We will wait for a candle to close above the red line.", "t": "00:09:06"},
+        {"kind": "entry", "label": "Next open", "tag": "E", "text": "Buy when the next candle opens above the red line.", "quote": "as soon as we see the next candle opening above the red line, we will go long", "t": "00:09:06"},
+        {"kind": "stop", "label": "Lips stop", "tag": "E", "text": "Stop on the green line.", "quote": "The green line will be our stop-loss.", "t": "00:09:06"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Target 2 times the risk.", "quote": "Our risk-reward ratio will be 2.And I like this strategy a lot, because if the market goes as you have planned", "t": "00:09:06"},
+        {"kind": "management", "label": "Slide stop", "tag": "E", "text": "Once in profit the stop may be slid to ride the trend risk-free (no rule for how far).", "quote": "you can slide your stop-loss above, and continue riding the trend without any risk", "t": "00:09:06"},
+        {"kind": "setup", "label": "Lips above", "tag": "E", "text": "For shorts the green line is on top.", "quote": "In short entries, the green line has to be up top.", "t": "00:09:50"},
+        {"kind": "entry", "label": "Short close", "tag": "E", "text": "Wait for a close below the red line, sell as the next candle opens below it.", "quote": "And we will wait for a candle to close below the red line.", "t": "00:09:50"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Short stop a little above the green line.", "quote": "And our stop loss will be just a little bit above the green line.", "t": "00:09:50"}
+      ],
+      "gaps": ["Timeframe is never stated", "The 'red line' is the teeth (earlier called pink); the speaker calls it red here", "Whether the candle must close beyond only the teeth or all lines is not stated beyond 'above the red line'", "Whether the close above the red line must be the first such close after the lips went to the bottom is not stated", "Stop so close to entry loses; no minimum stop distance given", "How the stop is slid is not stated; trailing is optional"],
+      "similar_existing": ["BV-01", "FL-02"], "similar_note": "Different from BV-01 (fractal close with the Alligator side) and FL-02 (5-minute candle clear of all three lines and engulfing); here the trigger is a close across the teeth with the lips as the stop."
+    }
+  ]
+}

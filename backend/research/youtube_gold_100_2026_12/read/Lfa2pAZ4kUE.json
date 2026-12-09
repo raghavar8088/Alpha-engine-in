@@ -1,0 +1,10 @@
+{
+ "video": "Lfa2pAZ4kUE",
+ "channel": "The Soup Room",
+ "title": "I Backtested CRT So You Don’t Have To | Insane Results! | 9am CRT Model",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. The 8 a.m. 1-hour and 9 a.m. 15-minute candle ranges with a 9:30 turtle-soup entry on an order block are described, but the order block is a judgement ('thick and heavy'), the entry is offered at several places (order block top, mean threshold, breaker) and the target varies by example (candle range high, midpoint, partials); the range to use also changes by day.",
+ "gave": "A 9 a.m. candle-range-theory model: 8 a.m. 1h range and 9 a.m. 15m range, 1-minute turtle soup at 9:30 into an order block, stop at the swing low or order block high, minimum 1:3 (down to 2.5).",
+ "strategies": []
+}

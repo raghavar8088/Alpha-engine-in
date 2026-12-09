@@ -1,0 +1,46 @@
+{
+  "video": "n7mftJK94WU", "channel": "Mathew Odong", "title": "The 1 Minute Scalping Strategy That Works Every Day (PROVEN RESULTS)", "language": "en",
+  "verdict": "complete",
+  "why": "On gold: in a 15-minute trend (higher highs/lows, price above the 20 MA) mark the last closed trend-coloured candle's close-to-low zone, then on the 1-minute chart buy when price, inside the zone, closes below the moving average and the next candle closes back above it; stop below the zone, at least 1:2. Which candle to mark and the 1-minute MA period are loose (gaps).",
+  "gave": "a 15-minute one-candle tradeable zone with a 1-minute moving-average cross-back entry, stop below the zone and 1:2",
+  "strategies": [
+    {
+      "name": "15-minute one-candle zone (close to low of the last closed trend candle), 1-minute close back above the MA inside the zone, stop below the zone, 1:2",
+      "category": "scalping",
+      "timeframes": ["15m", "1m"],
+      "indicators": [{"name": "Moving average", "settings": "20 period on the 15-minute chart; same style MA on the 1-minute chart (period not stated)"}],
+      "summary": "Confirm the 15-minute trend (higher highs and lows, price above the 20 MA). Mark the last closed candle of the trend colour from its close to its low as a tradeable zone. On the 1-minute chart wait for price to drop into the zone and close below the MA, then take the next candle that closes above the MA with the stop below the zone and a 1:2 target.",
+      "long_entry": "Price in or near the zone, a close below the 1-minute MA, then the next candle that closes above the MA.",
+      "short_entry": "Mirror in a downtrend: mark the red candle, enter on the next close below the MA after a close above it (stated only as the mirror).",
+      "confirmation": "none beyond the MA recross",
+      "stop": "Just below the tradeable zone (below the sweep low on re-entries).",
+      "target": "At least 1:2.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trend must be clear on the 15-minute chart.",
+      "avoid": "Do not chase an entry far above the zone; do not mark the still-forming candle.",
+      "reentry": "After a break above the zone, wait for a pullback into it and a new close above the MA; one zone can give several entries.",
+      "max_trades": "not stated",
+      "risk_rules": "at least 1:2 reward to risk",
+      "claims": "one zone can give five to six trades; one example hit target in 16 minutes",
+      "rules": [
+        {"kind": "filter", "label": "15m trend", "tag": "E", "text": "Only trade with a 15-minute trend: higher highs and higher lows with price above the 20 MA (mirror for shorts).", "quote": "it is making higher highs and higher lows. And the price is above the 20 period moving average", "t": "00:02:07"},
+        {"kind": "setup", "label": "Mark candle", "tag": "E", "text": "In an uptrend mark only bullish candles, ignore red ones; only closed candles.", "quote": "do not mark any red candle. Ignore the red candles and only mark the bullish candles", "t": "00:02:52"},
+        {"kind": "setup", "label": "Zone", "tag": "E", "text": "The tradeable zone lies between the marked candle's close and its low.", "quote": "I've marked that candle's close and I've marked that candle's low and I'll put a tradeable zone in between those two lines", "t": "00:04:24"},
+        {"kind": "setup", "label": "Wait for discount", "tag": "E", "text": "Do not chase; wait for price to come down into or near the zone.", "quote": "you want to wait for the price to give you a discount into this tradeable zone or near it", "t": "00:05:04"},
+        {"kind": "entry", "label": "MA recross", "tag": "E", "text": "On the 1-minute chart, after a close below the MA, the next candle closing above the MA is the long entry.", "quote": "the market to close below this moving average right here. And then the next candle that closes above the moving average", "t": "00:05:04"},
+        {"kind": "stop", "label": "Below zone", "tag": "E", "text": "Stop just below the tradeable zone.", "quote": "I'll put my stop loss just below this tradeable zone because that is the low that I see is relevant", "t": "00:06:30"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target at least 1:2 risk to reward.", "quote": "Just always try to get at least a 1:2 risk-to-reward ratio in your trading", "t": "00:06:30"},
+        {"kind": "filter", "label": "No chasing", "tag": "E", "text": "Do not enter far above the zone; price tends to pull back and stop you out.", "quote": "to enter trade up here is not good because if you enter trade up here price will normally pull back down", "t": "00:07:13"},
+        {"kind": "management", "label": "Re-entry", "tag": "E", "text": "When price returns to the zone after breaking above it, wait for a close above the MA again and enter once more.", "quote": "Now wait for the market to come back down and break above this moving average. then you will be able to get another entry.", "t": "00:10:06"},
+        {"kind": "setup", "label": "Short mirror", "tag": "E", "text": "In a downtrend mark only red candles.", "quote": "if the market is in a downtrend, only mark the red candles. Ignore the green candles.", "t": "00:02:52"}
+      ],
+      "gaps": ["1-minute moving-average period and type not stated (20 MA is the 15-minute one)", "which closed candle to mark (the latest closed trend-coloured candle, how far back) is not defined", "how near the zone counts as near", "short entry trigger is only implied as a mirror", "stop buffer below the zone not given", "no session filter, max trades or loss limit", "no exit if the target is not reached; trades may run for two hours"],
+      "similar_existing": [],
+      "similar_note": "no one-candle zone book on the desk"
+    }
+  ]
+}

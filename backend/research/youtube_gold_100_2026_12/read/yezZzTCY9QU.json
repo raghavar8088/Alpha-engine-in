@@ -1,0 +1,159 @@
+{
+ "video": "yezZzTCY9QU",
+ "channel": "RSI Pro",
+ "title": "Bollinger Bands Don’t Mean Buy | Gold Scalping Rules",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Demonstrated on gold on the 5-minute chart; the speaker says it works on the 1-minute or 5-minute chart (5-minute recommended for beginners). No trading-hours window is stated beyond avoiding major news. Entry and stop are clear, but the target is 'at the band' (the sell target is cut off as 'at the end') with no statement of which band, the deviation is 'two or 2.2', and the confirmation candle is a judgement (engulfing or pin bar).",
+ "gave": "RSI (8, HLC3) above 60 / below 40 as the bias, Bollinger (20, 2 or 2.2) outside-and-back-inside, then a confirmation candle; stop at the last swing, target at the band.",
+ "strategies": [
+  {
+   "name": "Gold 1/5-minute RSI (8) 60/40 bias with a Bollinger (20, 2-2.2) outside-and-back-in, confirmation candle, swing stop, target at the band",
+   "verdict": "ambiguous",
+   "category": "scalping",
+   "timeframes": [
+    "5m",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "RSI",
+     "settings": "8, source HLC3, levels 60 and 40"
+    },
+    {
+     "name": "Bollinger Bands",
+     "settings": "20, deviation 2 or 2.2"
+    }
+   ],
+   "summary": "RSI above 60 means look only for buys, below 40 only for sells, between them no trade. In a buy bias wait for price to touch or slightly pierce the lower Bollinger band, come back inside, then enter after a bullish engulfing or pin bar closes. Stop beyond the last swing, target at the band.",
+   "long_entry": "RSI above 60; price moves down to the lower band (touch or slight break); price closes back inside the band; enter after a bullish engulfing or pin bar candle closes.",
+   "short_entry": "RSI below 40; price moves up to the upper band; back inside the band; enter after a bearish confirmation candle closes.",
+   "confirmation": "Bullish (bearish) engulfing candle or pin bar, entered only after the candle closes.",
+   "stop": "Just below the last swing low (above the last swing high for sells).",
+   "target": "'At the band' (which band is not said; the buy example 'moves up and touches band').",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Trend filter from the RSI: 60/40",
+   "avoid": "Major news events; RSI flat in the middle (40-60); entering before the confirmation candle closes.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "none beyond 'clean, simple' examples",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1m or 5m",
+     "tag": "E",
+     "text": "Works on the 1-minute or 5-minute chart; the 5-minute is recommended.",
+     "quote": "This strategy works based on the one minute time frame or the five minute time frame.",
+     "t": "00:00:46"
+    },
+    {
+     "kind": "setup",
+     "label": "RSI settings",
+     "tag": "E",
+     "text": "RSI with period 8 and source HLC3.",
+     "quote": "set the period to eight. A shorter period reacts faster to gold's movements",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "filter",
+     "label": "Bullish bias",
+     "tag": "E",
+     "text": "RSI above 60 means look only for buys.",
+     "quote": "If RSI is above 60, the market is bullish. So, we'll look only for buy trades.",
+     "t": "00:02:11"
+    },
+    {
+     "kind": "filter",
+     "label": "Bearish bias",
+     "tag": "E",
+     "text": "RSI below 40 means only sells; between 40 and 60 no trade.",
+     "quote": "is bearish. We look only for sell trades. If RSI is between 40 and 60, we do nothing.",
+     "t": "00:02:53"
+    },
+    {
+     "kind": "setup",
+     "label": "Bollinger",
+     "tag": "E",
+     "text": "Bollinger Bands with period 20 and deviation 2 or 2.2.",
+     "quote": "we use bowlinger bands with a period of 20 and a deviation of two or 2.2",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "setup",
+     "label": "Band touch",
+     "tag": "E",
+     "text": "In a buy bias price moves down to the lower band, touching or slightly breaking it, with no entry yet.",
+     "quote": "Second, price moves down toward the lower bowlinger band. It may touch it or slightly break it.",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "setup",
+     "label": "Back inside",
+     "tag": "E",
+     "text": "Price must come back inside the band.",
+     "quote": "Third, price comes back inside the bowlinger band. This shows rejection of lower prices.",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy trigger",
+     "tag": "E",
+     "text": "Enter after a bullish engulfing or pin bar candle closes.",
+     "quote": "Finally, we wait for a bullish confirmation candle to close. This could be a bullish engulfing candle or a pin bar.",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell trigger",
+     "tag": "E",
+     "text": "Mirror: RSI below 40, upper band, back inside, then a bearish confirmation candle closes.",
+     "quote": "Finally, we wait for a bearish confirmation candle. After it closes, we enter the sell trade.",
+     "t": "00:04:54"
+    },
+    {
+     "kind": "stop",
+     "label": "Buy stop and target",
+     "tag": "E",
+     "text": "Stop just below the last swing low; take profit at the band.",
+     "quote": "We place the stop loss just below the last swing low and the takerit at the band.",
+     "t": "00:05:34"
+    },
+    {
+     "kind": "stop",
+     "label": "Sell stop",
+     "tag": "E",
+     "text": "Stop just above the last swing high.",
+     "quote": "We set the stop loss just above the last swing high and the takerit at the end.",
+     "t": "00:06:20"
+    },
+    {
+     "kind": "filter",
+     "label": "Avoid",
+     "tag": "E",
+     "text": "No trading during major news or when RSI is flat in the middle.",
+     "quote": "One, don't trade during major news events. Two, don't trade when RSI is flat in the middle.",
+     "t": "00:07:00"
+    }
+   ],
+   "gaps": [
+    "Target band is never named (opposite band is implied only by the example) and the sell target text is cut off",
+    "Bollinger deviation is 2 or 2.2 with no default",
+    "Confirmation candle is engulfing or pin bar, with no definition of a pin bar",
+    "How long price may stay outside the band, and how many bars after the band touch the entry may come",
+    "No hours, no news calendar",
+    "Whether the target band is the band at entry time or a fixed price"
+   ],
+   "similar_existing": [
+    "TL-02",
+    "XS-14"
+   ],
+   "similar_note": "Related to TL-02 and XS-14 (Bollinger plus RSI / confirmation candle) but this one uses RSI (8, HLC3) at 60/40 as a trend filter, a band touch and re-entry, and a swing stop"
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/yezZzTCY9QU.json, 4-5 Dec 2026); ambiguous only in options (deviation 2 or 2.2, the target band): coded here under the option rule."
+}

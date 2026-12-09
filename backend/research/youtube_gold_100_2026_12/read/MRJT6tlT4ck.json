@@ -1,0 +1,106 @@
+{
+ "video": "MRJT6tlT4ck",
+ "channel": "Backtest Verdict",
+ "title": "I Tested the \"86% Win Rate\" MACD Strategy on 9 Years of Gold",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. A backtest of the TradingLab MACD + EMA 200 rule on gold 1h: cross beyond zero in the EMA 200 trend, stop just beyond the EMA 200, 1.5R. His verdict is FAIL (40.4% win, -31% after costs).",
+ "gave": "MACD cross beyond zero with EMA 200 side on XAUUSD 1h, stop just past the EMA 200, 1.5R; 539 trades, 40.4% win, -31% with 35 cents cost.",
+ "strategies": [
+  {
+   "name": "Gold 1-hour MACD cross beyond zero in the EMA 200 trend, stop past the EMA 200, 1.5R",
+   "category": "intraday",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "MACD",
+     "settings": "not stated (standard)"
+    },
+    {
+     "name": "EMA",
+     "settings": "200"
+    }
+   ],
+   "summary": "Buy when the MACD line crosses up through the signal line below zero with price above the EMA 200; short the mirror. Stop just beyond the EMA 200; target 1.5 times the risk.",
+   "long_entry": "MACD up through signal below zero, price above EMA 200",
+   "short_entry": "MACD down through signal above zero, price below EMA 200",
+   "confirmation": "not stated",
+   "stop": "just beyond the EMA 200",
+   "target": "1.5 times the risk",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Long cross",
+     "tag": "E",
+     "text": "Buy when the MACD line crosses up through the signal line.",
+     "quote": "The rule: buy when the MACD line crosses up through the signal line",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "filter",
+     "label": "Below zero",
+     "tag": "E",
+     "text": "The cross must happen below the zero line (above zero for shorts).",
+     "quote": "but only if that cross happens below zero",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA 200",
+     "tag": "E",
+     "text": "Longs only when price is above the EMA 200, shorts only below it.",
+     "quote": "Longs only when price is above it. Shorts only when price is below it.",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just below the EMA 200 (above it for shorts).",
+     "quote": "The stop goes just below the 200 EMA, so price has to break the trend to stop you out.",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "target",
+     "label": "1.5R",
+     "tag": "E",
+     "text": "Target one and a half times the risk.",
+     "quote": "The target is one and a half times the risk.",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "entry",
+     "label": "Fill",
+     "tag": "I",
+     "text": "In his test the entry was on the next candle's open, one trade at a time.",
+     "quote": "Entry on the next candle's open. One trade at a time.",
+     "t": "00:01:25"
+    }
+   ],
+   "gaps": [
+    "MACD settings not stated",
+    "Buffer 'just below' the EMA 200 not stated",
+    "Entry on the next candle open is his test assumption",
+    "He notes tiny stops when price sits on the EMA 200 (53 trades with stop under $2); no minimum-stop rule given"
+   ],
+   "similar_existing": [
+    "TL-01",
+    "DT-01"
+   ],
+   "similar_note": "Same rules as TL-01 (MACD cross beyond zero, stop past EMA 200, 1.5R)."
+  }
+ ]
+}

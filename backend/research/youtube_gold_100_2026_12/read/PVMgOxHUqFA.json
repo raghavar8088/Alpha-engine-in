@@ -1,0 +1,103 @@
+{
+ "video": "PVMgOxHUqFA",
+ "channel": "SCI",
+ "title": "easiest trading strategy in the game",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "A trend-pullback method is described on gold (higher-timeframe bullish, 15-minute correction ends when price breaks above the last lower high), with the stop 'here or here' and the target the 1-hour high; the 4-hour/1-hour bias is judged by eye and the stop level is offered as alternatives. Read in full.",
+ "gave": "Buy when the 15-minute (or 5-minute) correction breaks above its last lower high inside a bullish 4-hour/1-hour trend, stop under the last low, target the 1-hour high",
+ "strategies": [
+  {
+   "long_entry": "Price stops making lower lows (a higher low forms) and then breaks above the last lower high on 15 minutes (or 5 minutes).",
+   "short_entry": "Mirror, implied for bearish higher-timeframe trends; not shown.",
+   "confirmation": "not stated",
+   "stop": "Under the level where you do not want to see price broken (the last low); he says 'either here or here' whichever you want to use.",
+   "target": "The 1-hour high.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "London and New York; more movement in New York.",
+   "market_conditions": "4-hour and 1-hour bullish; trades only with the trend.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Examples of 1:10 and 1:32 are quoted by the speaker.",
+   "name": "Gold 15-minute (or 5-minute) correction end: close back above the last lower high in a bullish 4-hour/1-hour trend, stop under the low, target the 1-hour high",
+   "category": "intraday",
+   "timeframes": [
+    "15m",
+    "5m",
+    "1h",
+    "4h"
+   ],
+   "indicators": [],
+   "summary": "With the 4-hour and 1-hour trend bullish, mark the highs and lows on the 15-minute chart during the pullback. When price stops making lower lows and then breaks above the last lower high, buy with the stop under the low and aim for the 1-hour high.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "HTF bias",
+     "tag": "E",
+     "text": "Trade only when the 4-hour and 1-hour trend is bullish.",
+     "quote": "since you're on that 15 minute time frame and you know the 4 hour and the one hour is bullish",
+     "t": "00:05:38"
+    },
+    {
+     "kind": "setup",
+     "label": "Higher low",
+     "tag": "E",
+     "text": "The correction ends when price stops making lower lows and holds.",
+     "quote": "price stops making a lower low. This is our last lower low.",
+     "t": "00:04:15"
+    },
+    {
+     "kind": "entry",
+     "label": "Break lower high",
+     "tag": "E",
+     "text": "Buy when price breaks above the last lower high.",
+     "quote": "the second thing that confirms that would be price breaking above that lower high",
+     "t": "00:04:55"
+    },
+    {
+     "kind": "stop",
+     "label": "Under level",
+     "tag": "E",
+     "text": "Stop under the level that must not be broken.",
+     "quote": "putting your stop loss under that level where you don't want to see price get broken",
+     "t": "00:05:38"
+    },
+    {
+     "kind": "target",
+     "label": "1h high",
+     "tag": "E",
+     "text": "Target the 1-hour high.",
+     "quote": "you'll target that 1 hour high",
+     "t": "00:08:30"
+    },
+    {
+     "kind": "session",
+     "label": "London NY",
+     "tag": "E",
+     "text": "Gold moves in the London and New York sessions.",
+     "quote": "gold moves during London session and New York session",
+     "t": "00:01:30"
+    }
+   ],
+   "gaps": [
+    "How the 4-hour and 1-hour bias is decided is not defined",
+    "Swing definition for 'lower high' and 'lower low' not given",
+    "Stop is offered as two possible levels with no default",
+    "Buffer under the level not stated",
+    "Choice of 15-minute or 5-minute entry chart is 'whichever is clearest'",
+    "Close or wick break of the lower high not stated",
+    "Short side not shown"
+   ],
+   "similar_existing": [
+    "XI-15",
+    "XP-02"
+   ],
+   "similar_note": "Similar to XI-15 (30-minute change of character, close over the last lower high); differs by the 1-hour-high target and a higher-timeframe bullish filter."
+  }
+ ]
+}

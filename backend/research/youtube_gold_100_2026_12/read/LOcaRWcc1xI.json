@@ -1,0 +1,127 @@
+{
+ "video": "LOcaRWcc1xI",
+ "channel": "JackTrades",
+ "title": "The 4H Pattern Nobody Talks About (4H, 15M Strategy)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry is mechanical (10:00 New York 4-hour candle open, nearest 15-minute FVG, a 1-minute power-of-three into it, entry on a candle body closing through the last FVG) and the stop is the manipulation high, but the target is offered as the bottom of the accumulation range or nearby liquidity or 2-3R with no default, and the direction rests on an undefined 'bias'. Generic futures-style video found by the gold search; no gold shown.",
+ "gave": "A 4-hour candle-order idea traded on 15m/1m: 10:00 ET open, 15m FVG tap with a 1m PO3, inversion FVG entry, stop at the manipulation extreme, target range bottom / liquidity / 2-3R",
+ "strategies": [
+  {
+   "name": "4-hour candle order: 10:00 ET open, 15m FVG tap with 1m power of three, inversion FVG entry, stop at manipulation high",
+   "category": "smc",
+   "timeframes": [
+    "4h",
+    "15m",
+    "1m"
+   ],
+   "indicators": [],
+   "summary": "At the 10:00 Eastern 4-hour candle open, find the nearest 15-minute fair value gap; when a 1-minute accumulation/manipulation taps it, enter when a candle body closes through the most recent opposite 1-minute FVG, with the stop at the manipulation extreme.",
+   "long_entry": "Mirror of the shown short (bias bullish; low formed by manipulation into a 15m gap, then candle body closes through the most recent bearish FVG)",
+   "short_entry": "Manipulation up into the nearest 15-minute FVG; mark the most recent bullish 1-minute FVG; enter when a candle body closes through it",
+   "confirmation": "A 1-minute power of three (accumulate, manipulate, distribute) into the 15-minute gap; alternatively a change in the state of delivery",
+   "stop": "At the manipulation high (top of the 4-hour candle); mirror at the low",
+   "target": "Bottom of the accumulation range if the risk reward is there, or nearby liquidity; typically about 2R, sometimes 3R",
+   "rr": "about 2, sometimes 3",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "0.5% of the account per trade",
+   "session": "From the 10:00 a.m. Eastern 4-hour candle open",
+   "market_conditions": "Direction follows the trader's bias (undefined); no entry if price has not tapped the 15m gap",
+   "avoid": "No trade when price does not tap the 15-minute gap",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "0.5% risk per trade for prop accounts; separate top/bottom-tick account without confirmation (discretionary)",
+   "claims": "Prop firm payouts shown (testimonials)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "10:00 open",
+     "tag": "E",
+     "text": "Focus on the 4-hour candle that opens at 10:00 Eastern",
+     "quote": "We want to be focusing on the 4-hour candle that opens at 10:00 a.m. Eastern.",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "setup",
+     "label": "15m FVG",
+     "tag": "E",
+     "text": "On 15 minutes find the most recent fair value gap closest to price",
+     "quote": "look for the most recent 15-minute fair value gap that's going to be closest to price",
+     "t": "00:04:07"
+    },
+    {
+     "kind": "setup",
+     "label": "1m PO3",
+     "tag": "E",
+     "text": "Want a power of three on the 1-minute chart tapping into the 15-minute gap",
+     "quote": "Step three is you want to see a PO3 on the 1-minute time frame tapping into that 15-minute gap",
+     "t": "00:04:07"
+    },
+    {
+     "kind": "entry",
+     "label": "Inversion FVG",
+     "tag": "E",
+     "text": "Mark the most recent opposite FVG and enter when a candle body closes through it",
+     "quote": "I mark out the most recent bullish fair value gap. The second I see a candle body close through that fair value gap, I'm entering my trade.",
+     "t": "00:05:29"
+    },
+    {
+     "kind": "entry",
+     "label": "Alternative CISD",
+     "tag": "E",
+     "text": "Alternatively a change in the state of delivery gives the entry",
+     "quote": "Here we can clearly see a change in the state of delivery back to the downside. I'm going to enter there.",
+     "t": "00:06:53"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the manipulation high that formed the top of the 4-hour candle (short)",
+     "quote": "leave my stop loss at that manipulation high that we just made, the top of the 4-hour candle",
+     "t": "00:05:29"
+    },
+    {
+     "kind": "target",
+     "label": "Range bottom",
+     "tag": "E",
+     "text": "Target the bottom of the accumulation range if the risk reward allows, or liquidity lower",
+     "quote": "You can take the bottom of the accumulation range if you do have the risk reward, or you can even target some liquidity lower down",
+     "t": "00:06:10"
+    },
+    {
+     "kind": "target",
+     "label": "2R or 3R",
+     "tag": "E",
+     "text": "Typically about 2R, sometimes 3R",
+     "quote": "Typically, I'm going for around a two risk reward, sometimes a three.",
+     "t": "00:07:35"
+    },
+    {
+     "kind": "risk",
+     "label": "0.5% risk",
+     "tag": "E",
+     "text": "Risk 0.5% of the account on each trade",
+     "quote": "I'm going to be risking 0.5% of whatever my account size is on that trade.",
+     "t": "00:07:35"
+    }
+   ],
+   "gaps": [
+    "Target has no default: range bottom, nearest liquidity, 2R or 3R",
+    "'Bias' that decides long or short is never defined",
+    "Which swing/high counts as the manipulation extreme on the 1-minute is shown, not defined",
+    "Which candles' fair value gap to invert beyond 'most recent' is loose",
+    "Market shown is not named and is not gold",
+    "No time limit for the setup after 10:00",
+    "Trailing, break-even not stated"
+   ],
+   "similar_existing": [
+    "DT-08",
+    "MH-02"
+   ],
+   "similar_note": "Inverse-FVG entry like DT-08 but anchored to the 10:00 ET 4-hour candle open and a 15-minute gap; fake-out idea like MH-02"
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12/read/LOcaRWcc1xI.json, 4-5 Dec 2026); ambiguous in its target (three options) and an undefined 'bias': coded here under the option rule where the stated rules allow it."
+}

@@ -1,0 +1,100 @@
+{
+  "video": "hVpFXRjKwJg",
+  "channel": "Market Yaatra",
+  "title": "RSI और MACD को एक साथ उपयोग करके ट्रेडिंग कैसे करें? RSI + MACD की POWERFUL Strategy 🔥",
+  "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read all 66 paragraphs. A generic RSI + MACD (default settings) entry on Nifty/Bank Nifty/stocks is given (RSI in the overbought/oversold area plus a MACD crossover on the right side of the zero line, histogram fading as the exit hint), but the stop and the target are explicitly left for a next video and the direction of the crossover is not clearly stated.",
+  "gave": "RSI (14) zone plus MACD cross relative to the zero line on 5-minute (also 15-minute), with an exit when the histogram shrinks; stop and target not given",
+  "strategies": [
+    {
+      "long_entry": "RSI oversold (around 30) and a MACD crossover below the zero line.",
+      "short_entry": "RSI overbought (around 70) and a MACD crossover above the zero line.",
+      "confirmation": "Both indicators must agree; a crossover on the wrong side of the zero line (for example a buy-looking cross above zero) is a trap.",
+      "stop": "Not stated (he says it is for the next video).",
+      "target": "Not stated; an exit hint only: leave when the histogram becomes pale and small; for 5 days or less on the daily chart.",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Skip sideways and news-driven markets; the histogram must be present (volume) before trading.",
+      "avoid": "Entries on the wrong side of the zero line; sideways markets; changing the indicator settings.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "not stated",
+      "name": "RSI overbought/oversold with a MACD cross on the matching side of the zero line (5-minute); exit as the MACD histogram fades; stop and target not stated",
+      "category": "intraday",
+      "timeframes": [
+        "5m",
+        "15m"
+      ],
+      "indicators": [
+        {
+          "name": "MACD",
+          "settings": "default settings (not changed)"
+        },
+        {
+          "name": "RSI",
+          "settings": "default settings, levels 30/70, middle 50"
+        }
+      ],
+      "summary": "Buy when RSI is oversold and the MACD cross happens below the zero line; sell when RSI is overbought and the cross happens above the zero line. No trade when the market is sideways (flat histogram). Exit is when the histogram turns pale and small.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "Defaults",
+          "tag": "E",
+          "text": "Use the indicators with their default settings.",
+          "quote": "kuchh bhee naheen chenj karanaa aapako.",
+          "t": "00:03:34"
+        },
+        {
+          "kind": "entry",
+          "label": "Buy",
+          "tag": "E",
+          "text": "Buy when the MACD crossover is below the zero line after RSI is in the oversold area.",
+          "quote": "neeche krosaovar agar aapako milataa hai aaraesaaaee ovarasold hone ke baad isakaa matalab baay kaa signal hai.",
+          "t": "00:16:09"
+        },
+        {
+          "kind": "entry",
+          "label": "Sell",
+          "tag": "E",
+          "text": "Sell when the MACD crossover is above the zero line with RSI overbought.",
+          "quote": "agar jeero laain ke oopar aapako krosaovar milataa hai. isakaa matalab sel kaa signal hai.",
+          "t": "00:16:09"
+        },
+        {
+          "kind": "filter",
+          "label": "Sideways",
+          "tag": "E",
+          "text": "In sideways and news-based markets no strategy works, do not trade.",
+          "quote": "saaidavej maarket aur nyooz besd maarket men koee bhee stretajee kaam naheen karatee hai.",
+          "t": "00:22:21"
+        },
+        {
+          "kind": "exit",
+          "label": "Histogram",
+          "tag": "E",
+          "text": "Get out when the histogram becomes small instead of waiting for the opposite cross.",
+          "quote": "jab histograam pheekaa ho jaae tab sel naheen karanaa. jab yah chhotaa ho jaae naa tab sel karanaa hai.",
+          "t": "00:34:22"
+        }
+      ],
+      "gaps": [
+        "Stop loss is not stated (deferred to a next video)",
+        "Profit target is not stated; only 'exit when the histogram shrinks' and 'within 5-6 days' on the daily chart",
+        "The crossover direction rules are inconsistent (the speaker calls a cross above zero a sell, a cross below zero a buy)",
+        "RSI zone threshold ('around 70/30', 'near the zone') is loose",
+        "Exit rule for the histogram needs a size/shrink definition",
+        "Same-direction MACD cross definition is MACD line vs signal line only by implication"
+      ],
+      "similar_existing": [
+        "DT-03"
+      ],
+      "similar_note": "DT-03 also pairs an oscillator zone with a MACD cross; this one has no stop or target"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+ "video": "T5uZqbbJIdk",
+ "channel": "Rayner Teo",
+ "title": "Head and Shoulders Pattern (Trading Strategy)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Read in full. Entries (short on a break of the build-up low or of the first-pullback swing low, or on a neckline retest) and a stop above the swing high are given; no target or exit is ever stated (the trailing exit is sold in another guide). Generic, not gold-specific.",
+ "gave": "Head and shoulders: build-up, first pullback and retest entries with the stop above the nearby swing high; no target",
+ "strategies": [
+  {
+   "name": "Head and shoulders short on the break of the build-up low, stop above the build-up swing high, no target stated",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "After a head and shoulders pattern, wait for a tight consolidation (build-up) near the neckline instead of shorting the neckline break, and put the stop just above that swing high. Target is not given.",
+   "long_entry": "not stated",
+   "short_entry": "Short when price breaks below the build-up (or, if it broke without one, below the swing low on the first pullback after the break); also on a rejected retest of the broken neckline.",
+   "confirmation": "Prefer a pattern that is not fighting a long, strong prior trend.",
+   "stop": "Just above the swing high of the build-up / pullback / retest, not above the head.",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Avoid when the pattern is short against a long, strong trend.",
+   "avoid": "Shorting on the plain neckline break with the stop above the head.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Build-up",
+     "tag": "E",
+     "text": "Look for a tight consolidation after the pattern instead of shorting the neckline break.",
+     "quote": "this neckline we are looking for a build up so a build up is basically a tight consolidation looking like this right",
+     "t": "00:05:00"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just above the build-up swing high instead of above the head.",
+     "quote": "instead of putting your stop-loss at the hit you can just put it just above this swing high over here",
+     "t": "00:05:00"
+    },
+    {
+     "kind": "entry",
+     "label": "First pullback",
+     "tag": "E",
+     "text": "If no build-up, short the break of the swing low after a small-bodied retracement (bear flag look).",
+     "quote": "you can continue to shop this market when the market break below this swing low and again your stop-loss you can reference it from this",
+     "t": "00:07:01"
+    },
+    {
+     "kind": "filter",
+     "label": "Prior trend",
+     "tag": "E",
+     "text": "Do not fade a strong, long trend with a short pattern.",
+     "quote": "if the trend is very strong right this pattern often and not will fill",
+     "t": "00:02:11"
+    }
+   ],
+   "gaps": [
+    "Target / exit never stated",
+    "Entry bar after the build-up (break of its low) is implied, not defined",
+    "Timeframe not stated",
+    "What counts as a tight consolidation or a strong trend is not numeric"
+   ],
+   "similar_existing": [],
+   "similar_note": "no close match on the desk"
+  }
+ ]
+}

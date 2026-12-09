@@ -1,0 +1,110 @@
+{
+ "video": "8MOGmCmJvw0",
+ "channel": "Mind Math Money",
+ "title": "🎯 How to Trade the Double Bottom Pattern CORRECTLY (Chart Pattern Trading Strategy)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. A double bottom with an RSI higher low and a bullish candle confirmation: entry at the confirming candle's close, stop below the double bottom, target 2:1. Timeframe and RSI length are never stated and only the long side is taught.",
+ "gave": "A double bottom with RSI bullish divergence and a bullish candle close; stop below the bottom, 2:1 (long only, any timeframe)",
+ "strategies": [
+  {
+   "long_entry": "Two lows at pretty much the same level with an RSI higher low; enter after the close of a bullish candle (any bullish candlestick pattern)",
+   "short_entry": "not stated",
+   "confirmation": "A bullish Japanese candlestick pattern (for example a piercing pattern) at the second low",
+   "stop": "Below the double bottom, with wiggle room, quite a bit below the lowest point",
+   "target": "2:1 risk to reward",
+   "rr": "2:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Double bottom with an RSI higher low: long at the close of a bullish candle, stop below the bottom, 2:1 (timeframe not stated)",
+   "category": "price_action",
+   "timeframes": [],
+   "indicators": [
+    {
+     "name": "RSI",
+     "settings": "length not stated (default), no bands or moving average"
+    }
+   ],
+   "summary": "Find two lows at about the same level while the RSI makes a higher second low (bullish divergence). Enter long at the close of a bullish candle at the second low, stop well below the lows and target twice the risk.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Double bottom",
+     "tag": "E",
+     "text": "Two lows at pretty much the same level.",
+     "quote": "the important thing about the double bottom is that these two lows should be pretty much at the exact same level",
+     "t": "00:00:45"
+    },
+    {
+     "kind": "setup",
+     "label": "RSI divergence",
+     "tag": "E",
+     "text": "Price prints a second low at the same level while RSI prints a higher low.",
+     "quote": "you want to see the price printing one low and then another low at the same level",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "setup",
+     "label": "RSI higher low",
+     "tag": "E",
+     "text": "The RSI makes a low and then a higher low.",
+     "quote": "while you want to see the RSI print one low and then a higher low",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "filter",
+     "label": "Bullish candle",
+     "tag": "E",
+     "text": "Any bullish candlestick pattern can be the confirmation.",
+     "quote": "for this strategy you can use any bullish Candlestick pattern",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Enter long at the close of the confirming bullish candle.",
+     "quote": "after the candle close of this piercing pattern this is our entry point so we enter our long position right here",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the double bottom, with some room.",
+     "quote": "I usually set the stop loss quite a bit below the lowest point right",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "target",
+     "label": "2:1",
+     "tag": "E",
+     "text": "Target a simple 2:1 reward to risk.",
+     "quote": "a simple two to one risk to reward ratio is usually the way to go in this case",
+     "t": "00:04:12"
+    }
+   ],
+   "gaps": [
+    "Timeframe is never stated",
+    "RSI length is not stated (default 14 assumed)",
+    "How close the two lows must be is not given in numbers",
+    "How far 'quite a bit below' is for the stop is not given",
+    "Short side (double top) is not taught",
+    "Maximum bars between the two lows, session and trade count not stated"
+   ],
+   "similar_existing": [
+    "XI-11",
+    "TC-11"
+   ],
+   "similar_note": "Similar to RSI-divergence books XI-11 and TC-11 but anchored on a double bottom with a bullish-candle close and 2:1."
+  }
+ ]
+}

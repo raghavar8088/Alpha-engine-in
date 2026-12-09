@@ -1,0 +1,48 @@
+{
+  "video": "Lj4i4ahZJuw", "channel": "Pkr Trading", "title": "🔴Master Trading with Just One Daily Candle📊‼️ pkr trading", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Previous daily candle close is marked; next day wait for a break of that close, a retracement back to a zone, and a 'reversal sign' (sweeping wick, engulfing); stop beyond the zone; target is the nearest swing high OR twice the stop (no default). The reversal sign and the zone are judgement and the target is offered as alternatives. The first half of the video is a candle-anatomy lesson. Read in full.",
+  "gave": "Previous day's close and high marked on the 5-minute chart, break then retracement to a zone with a reversal candle, stop beyond the zone, target nearest swing or 2x stop",
+  "strategies": [
+    {
+      "name": "Previous-day close break and retest on 5 minutes with a reversal candle, stop beyond the zone, target nearest swing or 2x the stop",
+      "category": "price_action",
+      "timeframes": ["1d", "5m"],
+      "indicators": [],
+      "summary": "Mark the previous daily candle's close and high/low on the 5-minute chart. On the next day wait for price to break the previous close, retrace to a demand (supply) zone or the current day's low (high), show a reversal sign, and then enter in the direction of the break. Stop sits beyond the zone; target is the nearest swing high (low) or double the stop distance.",
+      "long_entry": "After the previous day's bullish candle, price breaks above its close, retraces down to a support / demand zone and shows a reversal sign (long lower wick sweeping candle or bullish engulfing); buy.",
+      "short_entry": "Mirror after a bearish previous day: break below the previous close, retrace up to a supply zone, bearish reversal confirmation (bearish candlestick formation); sell.",
+      "confirmation": "Reversal candle at the retracement; no impulsive entry without confirmation.",
+      "stop": "Below the reaction zone for longs, slightly above it for shorts.",
+      "target": "The nearest swing high (low) or double the stop-loss distance (he gives both).",
+      "rr": "2x the stop distance as one option",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "The day after the daily candle, from market open.",
+      "market_conditions": "Previous day's sentiment is used as a filter (a close back inside the range after a low break means bullish sentiment the next day).",
+      "avoid": "Impulsive entries without confirmation.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Says the win rate of the technique is quite good; no figures.",
+      "rules": [
+        {"kind": "setup", "label": "Break", "tag": "E", "text": "Do not trade at once; wait for price to break through the previous day's close.", "quote": "ham turant tred naheen karate balki peshentalee vet karate hain ki praais preeviyas de ke klojing ko torakar oopar nikale.", "t": "00:08:39"},
+        {"kind": "entry", "label": "Reversal sign", "tag": "E", "text": "After the retracement into the zone, buy when a reversal sign appears.", "quote": "jab praais vahaan aakar kisee bhee tarah kaa rivarsal kaa saain dikhaataa hai, tab ham vahaan se baaing kaa tred plaan karate hain.", "t": "00:09:19"},
+        {"kind": "stop", "label": "Stop and target", "tag": "E", "text": "Long: stop beneath the level; target the nearest swing high or double the stop.", "quote": "apanaa stop los hamen is leval ke neeche rakhanaa hai aur taaraget niyarest sving haaee tak yaa apane stop los kaa dabal rakhanaa hai.", "t": "00:12:05"},
+        {"kind": "target", "label": "Alt targets", "tag": "E", "text": "Target is either the nearest swing or twice the stop; no default is named.", "quote": "aur hamaaraa taaraget niyarest sving haaee tak yaa phir hamaare stop los kaa dabal hotaa hai.", "t": "00:09:19"}
+      ],
+      "gaps": [
+        "Which previous-day levels (close, high, low) are traded and when",
+        "How the demand / supply zone is defined",
+        "What counts as a reversal sign or confirmation candle",
+        "Target: nearest swing high or 2x the stop is left open; no default",
+        "Stop buffer size",
+        "Time window and trade limit",
+        "Gold day boundary"
+      ],
+      "similar_existing": ["TS-04", "BB-07"],
+      "similar_note": "A previous-day level retest with a reversal candle; target alternatives make it not codeable without a choice."
+    }
+  ]
+}

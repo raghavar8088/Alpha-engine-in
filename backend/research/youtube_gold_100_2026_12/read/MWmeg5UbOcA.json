@@ -1,0 +1,101 @@
+{
+ "video": "MWmeg5UbOcA",
+ "channel": "Trade Tactics TV",
+ "title": "XAUUSD Gold Scalping Strategy 🔥 15M Trend + 5M Entry | Entry, SL & 3 Take Profits",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "A trend-pullback-break scheme (15m higher highs/lows, pullback to an undefined area, 5m break of a short-term swing, stop beyond the 5m swing, three structure take profits) but pullback area, targets and distances are left to judgement ('first logical resistance', 'depends on volatility'). Read in full.",
+ "gave": "15m structure bias, pullback, 5m swing break entry, stop beyond the 5m swing, three structure targets (no numbers)",
+ "strategies": [
+  {
+   "long_entry": "15m higher highs and higher lows; after a pullback, 5m price breaks above the short-term lower high.",
+   "short_entry": "Mirror with lower highs and lows and a break below the short-term swing low.",
+   "confirmation": "not stated",
+   "stop": "Below the recent 5-minute swing low that invalidates the setup (above the swing high for sells); distance varies, no fixed points.",
+   "target": "TP1 first resistance/support, TP2 next significant structure level, TP3 a larger move; no distances.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "Unclear 15m structure, after a huge impulsive candle, just because a level was touched, major economic news.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "15m structure trend, pullback, 5m short-term swing break, stop beyond the 5m swing, three structure take profits",
+   "category": "scalping",
+   "timeframes": [
+    "15m",
+    "5m"
+   ],
+   "indicators": [],
+   "summary": "Read the 15m higher-high/higher-low (or lower) structure, wait for a pullback, then on 5m enter on a break of the short-term swing high (low). Stop beyond the invalidating 5m swing; three targets at structure levels.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "15m bias",
+     "tag": "E",
+     "text": "Long bias needs higher highs and higher lows on the 15-minute chart, short bias lower highs and lower lows.",
+     "quote": "Think of this as trend first, pullback second, entry confirmation third.",
+     "t": "00:02:16"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "After the 15m direction is known, wait for a pullback instead of chasing.",
+     "quote": "We do not chase a large candle.",
+     "t": "00:02:16"
+    },
+    {
+     "kind": "entry",
+     "label": "5m break",
+     "tag": "E",
+     "text": "On the 5-minute chart a break of the short-term swing high after the pullback is the buy trigger (swing low break for sells).",
+     "quote": "If price then breaks above that short-term high, this can provide an",
+     "t": "00:03:02"
+    },
+    {
+     "kind": "stop",
+     "label": "5m swing",
+     "tag": "E",
+     "text": "Stop below the recent 5-minute swing low that invalidates the setup, above the swing high for sells.",
+     "quote": "one logical location can be below the recent 5-minute",
+     "t": "00:04:29"
+    },
+    {
+     "kind": "target",
+     "label": "Three TPs",
+     "tag": "E",
+     "text": "Three take profits: first support/resistance, next significant structure level, a larger extension.",
+     "quote": "TP1 can be placed at the first logical resistance or",
+     "t": "00:05:09"
+    },
+    {
+     "kind": "filter",
+     "label": "Skip",
+     "tag": "E",
+     "text": "Do not enter after a huge impulsive candle or when 15m structure is unclear, and be careful around major news.",
+     "quote": "Do not enter after a huge impulsive candle, simply because you are afraid of missing the move.",
+     "t": "00:08:04"
+    }
+   ],
+   "gaps": [
+    "The pullback area (where buyers might step in) is undefined",
+    "Swing high definition on 5m not given",
+    "Take-profit levels have no numbers, only 'logical' structure levels",
+    "Share closed at each TP not stated",
+    "Stop buffer not stated",
+    "No session, no RR minimum ('reasonable')",
+    "News filter has no calendar rule"
+   ],
+   "similar_existing": [
+    "HF-01",
+    "FST-01"
+   ],
+   "similar_note": "Generic trend pullback with a swing break; nothing nearer on the desk, loosely like HF-01's 1-hour trend with 5m trigger."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "video": "cnQq6NFR3qE", "channel": "Modern Scalping", "title": "I Tested EMA 9 + RSI for 30 Days — Here's the Truth", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read all of it. Entry (RSI-based MA 9 crossing the RSI line, price on the right side of EMA 9) and exit (1:1.5 or 1:2, or RSI cross reverses) are given, but where the stop goes is never stated, only that one is needed. The title's 30-day test shows no results in the video.",
+  "gave": "a 1-minute gold scalp: RSI-based EMA (9) crossing the RSI (21) line, price on the EMA 9 side, take profit 1:1.5 or 1:2, exit on the reverse cross; no stop location",
+  "strategies": [
+    {
+      "name": "Gold 1-minute RSI-based MA 9 crossing RSI 21 line with price beyond EMA 9, 1:1.5 or 1:2, exit on the reverse cross (stop not stated)",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [{"name": "RSI", "settings": "two instances: one showing only its EMA (length 9), one showing only the RSI line (length 21), in one pane"}, {"name": "EMA", "settings": "9 on the price chart"}],
+      "summary": "A buy when the RSI-based EMA (9) crosses up through the RSI line (21) with price above the EMA 9 on the chart; a sell on the opposite cross with price below. Exit at a preset 1:1.5 or 1:2, or when the cross reverses.",
+      "long_entry": "RSI-based EMA length 9 crosses the RSI line from below, and price is above EMA 9.",
+      "short_entry": "RSI-based EMA crosses the RSI line from above, and price is below EMA 9.",
+      "confirmation": "Crossovers near 50 are most valid; a strong candle (engulfing or marubozu) is a great entry; Fibonacci 38% or 61% on a bounce of the EMA 9 is a bonus.",
+      "stop": "not stated",
+      "target": "A preset limit such as 1:1.5 or 1:2, or exit when the RSI cross reverses.",
+      "rr": "1:1.5 or 1:2", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "Risk no more than 1 to 2% per trade", "session": "not stated", "market_conditions": "check that the 5 and 15 minute trend is not opposite", "avoid": "a cross with price on the wrong side of EMA 9",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "1-2% per trade",
+      "claims": "title and description claim a 90% win rate (not shown in the video)",
+      "rules": [
+        {"kind": "setup", "label": "RSI lines", "tag": "E", "text": "Two RSI indicators in one pane: the RSI-based MA set to EMA length 9 and the RSI line (length 21).", "quote": "The other is the EMA extracted from within the RSI indicator itself and has a length of 9.", "t": "00:02:11"},
+        {"kind": "entry", "label": "Long cross", "tag": "E", "text": "Buy when the 9-length RSI EMA crosses up through the length-21 RSI line.", "quote": "Whenever the EMA line i.e. the RSI based MA with length 9 crosses the RSI line with length 21 from below and goes up a buy signal.", "t": "00:02:11"},
+        {"kind": "filter", "label": "Near 50", "tag": "E", "text": "Prefer crossovers around the middle of the RSI window (50).", "quote": "it is best to have these crossovers occur near the middle of the RSI window, i.e. around 50, as this is where they are most valid.", "t": "00:02:56"},
+        {"kind": "filter", "label": "Price vs EMA 9", "tag": "E", "text": "For a buy the price must be above EMA 9.", "quote": "let's see if the price on the main chart is also above EMA 9. If yes, it means we have confirmation and can enter the position.", "t": "00:05:46"},
+        {"kind": "entry", "label": "Short cross", "tag": "E", "text": "Sell when the RSI EMA crosses the RSI line from above and the price is below EMA 9.", "quote": "Conversely, if the price is below EMA 9 and we see a negative RSI intersection, we have a more reliable sell signal.", "t": "00:04:18"},
+        {"kind": "target", "label": "Preset limit", "tag": "E", "text": "Set the take profit in advance, for example 1:1.5 or 1:2 to the loss limit.", "quote": "be sure to specify a takerit limit in advance. For example, in the ratio of 1 to 1.5 or 1:2 to the loss limit.", "t": "00:06:28"},
+        {"kind": "exit", "label": "Reverse cross", "tag": "E", "text": "If the RSI intersection reverses, exit.", "quote": "If the RSI intersection reverses, that is also an exit signal.", "t": "00:06:28"}
+      ],
+      "gaps": [
+        "the stop location is never stated (only 'always have a clear stop loss')",
+        "RSI period is unclear: he says set the length 21 on the RSI-line instance and 9 on the MA instance; the base RSI length is not separated",
+        "'1 to 1.5 or 1:2' is not a single default",
+        "'important resistance or support' as an early exit is not defined",
+        "at 05:46 he words the sell filter as 'EMA 9 is below the price', which contradicts his earlier 'price is below EMA 9'; the earlier wording is used",
+        "Fibonacci 38%/61% confirmation is optional and without swing definition"
+      ],
+      "similar_existing": ["XS-02"],
+      "similar_note": "XS-02 is a dual RSI (5 and 21) crossing; this one crosses an RSI-based EMA 9 with the RSI 21 line and filters by EMA 9 on price."
+    }
+  ]
+}

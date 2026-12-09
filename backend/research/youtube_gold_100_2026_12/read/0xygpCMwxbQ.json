@@ -1,0 +1,47 @@
+{
+  "video": "0xygpCMwxbQ", "channel": "TTrades", "title": "A+ ICT Entry Checklist - ICT Concepts", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. A checklist (stop raid, market structure shift, discount, a PD array) where the entry model is any of several (fair value gap, order block, OTE, breaker, box setup) 'I just do what catches my eye the most', the stop is placed by eye on the PD array's low and the target is 'buy side liquidity'. Examples on NASDAQ and ES, a daily bias is assumed.",
+  "gave": "an ICT entry checklist: low raided, structure shifted by displacement, price back into the discount, entry on a fair value gap / order block / OTE / breaker, partial and run to opposite liquidity",
+  "strategies": [
+    {
+      "name": "ICT A+ checklist (15m/5m/1m): stop raid, market structure shift, return to discount, entry at a PD array, stop at the PD array's far end, target the opposite liquidity",
+      "category": "smc",
+      "timeframes": ["15m", "5m", "1m"],
+      "indicators": [{"name": "fair value gap / order block / OTE / breaker", "settings": "chosen by eye"}],
+      "summary": "After a daily bias, a low is raided, structure shifts with displacement, and price retraces into the discount of the displacement range; he enters on a PD array there and aims for the buy side liquidity above with a partial.",
+      "long_entry": "after a swept low and a break of the previous high with displacement, price returns into the discount (below 0.5, ideally the OTE) and an entry is taken at a fair value gap / order block / breaker there",
+      "short_entry": "mirror: a high is raided, displacement down, return into premium and an entry at a PD array",
+      "confirmation": "a stop raid before the displacement; without it he does not trade",
+      "stop": "on the low of the PD array (order block low); the exact point is shown on charts only",
+      "target": "buy side liquidity above (opposite liquidity); partial or stop to break even first; or the initial highs from the morning",
+      "rr": "not stated as a number",
+      "trailing": "let runners run",
+      "breakeven": "optionally move the stop to break even at the partial",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "a daily bias or direction first",
+      "avoid": "a gap in the premium of the range; a displacement with no prior stop raid",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "balance between risk to reward and getting filled",
+      "claims": "none",
+      "rules": [
+        {"kind": "setup", "label": "Stop raid", "tag": "E", "text": "First a low (high) must be raided or broken before the move.", "quote": "the first thing I focus on is a stop raid this just means that a low was put in before it was rated or broken", "t": "00:00:04"},
+        {"kind": "setup", "label": "Structure shift", "tag": "E", "text": "Then a previous high is broken with displacement.", "quote": "a market structure shift or displacement this means that a previous high was broken and aggressively moved over", "t": "00:00:04"},
+        {"kind": "filter", "label": "Discount", "tag": "E", "text": "Enter only when price returns into the discount, below 0.5 of the displacement range (tighter: the OTE).", "quote": "ideally with this displacement range I'm not looking too long Above This 0.5 I'd want to be longing this green section down here", "t": "00:02:11"},
+        {"kind": "entry", "label": "PD array", "tag": "E", "text": "Enter on a PD array in that area: a fair value gap, order block, OTE or breaker block, blended by what catches his eye.", "quote": "each one of these Concepts could be used as an entry model by themselves however I like to blend one two or three of these Concepts together", "t": "00:00:45"}
+      ],
+      "gaps": [
+        "which PD array to choose is 'what catches my eye' with no priority rule",
+        "the entry price inside the array is chosen by risk-to-reward and fill chance, not by a rule",
+        "the stop is shown on charts only (the array's low), no buffer",
+        "the target and partial level are not defined beyond 'buy side liquidity'",
+        "daily bias is assumed and not defined",
+        "the number of candles for 'displacement' is not defined",
+        "examples are NASDAQ and ES, none on gold"
+      ],
+      "similar_existing": ["XS-13", "MH-03"], "similar_note": "same smart-money sweep/shift/fair value gap family; differs by the discount filter and the open choice of PD array"
+    }
+  ]
+}

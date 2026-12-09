@@ -1,0 +1,42 @@
+{
+  "video": "yCR4KHaPLSk", "channel": "The Trading Guide", "title": "RSI & EMA Scalping Strategy 5 minute", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all of it. Entry needs a hand-drawn trend line on the RSI (8) peaks plus a break of 50 and the EMA 20 with a trend from his own higher-high / lower-low indicator, which is judgement; the exit is 'at least the previous low' or ride the RSI, offered as alternatives. The stop is clear (previous candle's extreme).",
+  "gave": "a 5-minute scalp: trend by higher highs / lower lows, pullback to the EMA 20, break of an RSI (8) trend line through 50 and the EMA 20 as entry, stop at the previous candle, target the previous swing or ride the RSI",
+  "strategies": [
+    {
+      "name": "5-minute EMA 20 pullback with an RSI (8) trend-line break through 50 in a higher-high / lower-low trend, stop at the previous candle",
+      "category": "scalping",
+      "timeframes": ["5m"],
+      "indicators": [{"name": "EMA", "settings": "20"}, {"name": "RSI", "settings": "length 8, 50 level"}, {"name": "Higher high / lower low lines", "settings": "his own TradingView indicator, default settings"}],
+      "summary": "Trend by a broken previous low plus a lower high (shorts). Wait for price back to the EMA 20, draw a trend line over the RSI peaks, and enter when the RSI breaks that line and 50 while price breaks the EMA 20.",
+      "long_entry": "After a previous high is broken, price comes down to the EMA 20, the RSI peaks to the upside are joined by a trend line, and the RSI breaks it while price is above the EMA 20 (a bullish engulfing helps).",
+      "short_entry": "After a previous low is broken and a lower high forms, price returns to the EMA 20; the RSI trend line over its peaks breaks down through 50 and price breaks below the EMA 20.",
+      "confirmation": "Price action such as a bullish engulfing.",
+      "stop": "The high (short) or low (long) of the previous candle.",
+      "target": "At least the previous low (short) / previous high (long); or hold while the RSI keeps falling (rising), closing when it turns, or at RSI 80 and a doji.",
+      "rr": "about 1:3 to 1:4 in his examples", "trailing": "not stated", "breakeven": "not stated",
+      "sizing": "not stated", "session": "not stated", "market_conditions": "trend by higher highs / lower lows", "avoid": "not stated",
+      "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "examples of about 1:3 on gold and 1:4 on US30; backtest promised, not shown",
+      "rules": [
+        {"kind": "setup", "label": "Trend", "tag": "E", "text": "Short bias after a previous low is broken and a lower high is made.", "quote": "you see me just broke a low and we also made a lower high so good indication for going short here", "t": "00:00:00"},
+        {"kind": "setup", "label": "Indicators", "tag": "E", "text": "Use an EMA 20 and an RSI of length 8.", "quote": "but i just display here the rsi with a length of 8 and i also show the outer side colors", "t": "00:00:40"},
+        {"kind": "filter", "label": "Near EMA 20", "tag": "E", "text": "Only trade near the 20 EMA: shorts below it, longs above it.", "quote": "in this strategy we only buy or sell when we are close to the 20 ema but for going short we have to be below and for going along we have to be above", "t": "00:01:24"},
+        {"kind": "entry", "label": "RSI line break", "tag": "E", "text": "Draw a trend line across the RSI peaks and enter when it breaks together with the RSI 50 level and the EMA 20.", "quote": "and wait for the break and here we go breaking the trend line breaking the level of 50 and breaking the 20 ema and this is my entry", "t": "00:02:10"},
+        {"kind": "stop", "label": "Previous candle", "tag": "E", "text": "Stop at the high of the previous candle (for a short).", "quote": "i set the stop loss to the high of the previous candle and the take profit at least to the previous low", "t": "00:02:54"},
+        {"kind": "target", "label": "Previous low", "tag": "E", "text": "Take profit at least at the previous low (short).", "quote": "i set the stop loss to the high of the previous candle and the take profit at least to the previous low", "t": "00:02:54"},
+        {"kind": "exit", "label": "RSI turns", "tag": "E", "text": "Optionally stay in while the RSI is falling and close when it rises again.", "quote": "or you stay in the trade as long as the rsi is falling and when it is rising again you close the trade", "t": "00:02:54"}
+      ],
+      "gaps": [
+        "the RSI trend line is hand-drawn from peaks he chooses; no rule for which peaks",
+        "the higher-high / lower-low indicator is his own and its swing definition is not given",
+        "target 'at least the previous low' versus riding the RSI: no default",
+        "long-side stop is the previous candle's low but only mentioned briefly",
+        "no session or risk rule"
+      ],
+      "similar_existing": [],
+      "similar_note": "no close existing book; nearest in spirit is RSI-based entries such as XS-18 but this uses an RSI trend-line break."
+    }
+  ]
+}

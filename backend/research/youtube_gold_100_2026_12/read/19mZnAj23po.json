@@ -1,0 +1,139 @@
+{
+ "video": "19mZnAj23po",
+ "channel": "Quant Tactics",
+ "title": "Keltner Channel Strategy made 126% Profit! (Full Tutorial)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. Close through the Keltner band with ADX over 20 and choppiness below 40, in on the next candle, stop 2.5 ATR from the signal close, 2:1; tested on 1 hour. Keltner period/multiplier and the other values were optimised and are not stated. Generic (crypto FIL test), counted for gold.",
+ "gave": "1-hour Keltner Channel (SMA midline) breakout with ADX over 20 and choppiness under 40, 2.5 ATR stop, 2:1",
+ "strategies": [
+  {
+   "name": "1-hour Keltner breakout with ADX over 20 and choppiness under 40, 2.5 ATR stop, 2:1",
+   "category": "breakout",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Keltner Channel",
+     "settings": "SMA midline, ATR bands, period and multiplier not stated"
+    },
+    {
+     "name": "ADX",
+     "settings": "above 20"
+    },
+    {
+     "name": "Choppiness Index",
+     "settings": "below 40"
+    },
+    {
+     "name": "ATR",
+     "settings": "2.5 x for the stop"
+    }
+   ],
+   "summary": "Buy when price crosses above the upper Keltner band while ADX is above 20 and the choppiness index is below 40; enter on the next candle, stop 2.5 ATR below the signal close, target 2:1. Shorts mirror.",
+   "long_entry": "close above the upper Keltner band, ADX above 20, chop below 40, in on the next candle",
+   "short_entry": "mirror",
+   "confirmation": "not stated",
+   "stop": "2.5 ATR from the signal close",
+   "target": "2:1",
+   "rr": "2:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "126 percent return on FIL perpetuals over a year, 14 percent drawdown (the market -48 percent)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Midline",
+     "tag": "E",
+     "text": "The Keltner midline is an SMA, bands are ATR multiples.",
+     "quote": "The middle line, which is usually an exponential moving average, but in our case, we'll use a simple moving average.",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "entry",
+     "label": "Cross",
+     "tag": "E",
+     "text": "Long when price crosses above the upper band.",
+     "quote": "Price crosses above the Kelton channel upper band. This indicates a potential breakout to the upside",
+     "t": "00:03:04"
+    },
+    {
+     "kind": "filter",
+     "label": "ADX",
+     "tag": "E",
+     "text": "ADX above 20.",
+     "quote": "A DX is above 20. This confirms that the market is in a strong trend helping us avoid false breakouts",
+     "t": "00:03:04"
+    },
+    {
+     "kind": "filter",
+     "label": "Chop",
+     "tag": "E",
+     "text": "Choppiness below 40.",
+     "quote": "Choppiness index is below 40. This shows that the market is trending rather than moving sideways",
+     "t": "00:03:04"
+    },
+    {
+     "kind": "entry",
+     "label": "Timing",
+     "tag": "E",
+     "text": "Enter on the next candle.",
+     "quote": "Once all of these conditions are met, we enter the long trade on the next candle.",
+     "t": "00:03:47"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop = signal close minus 2.5 ATR.",
+     "quote": "we subtract 2.5 times the average true range ATR from the closing price of the signal candle",
+     "t": "00:03:47"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at 2:1.",
+     "quote": "For the takerit, we use a 2:1 reward to risk ratio.",
+     "t": "00:03:47"
+    },
+    {
+     "kind": "setup",
+     "label": "Shorts",
+     "tag": "E",
+     "text": "Shorts mirror the long conditions.",
+     "quote": "Entering a short position works similarly to a long trade, but with the conditions flipped.",
+     "t": "00:03:47"
+    },
+    {
+     "kind": "timeframe",
+     "label": "1h",
+     "tag": "E",
+     "text": "Tested on the 1-hour chart.",
+     "quote": "We'll test on the 1 hour time frame and split the data",
+     "t": "00:05:11"
+    }
+   ],
+   "gaps": [
+    "Keltner period and ATR multiple not stated (optimised)",
+    "ATR period and ADX/chop periods not stated",
+    "Stop wording mixes 'below the low of the signal candle' with 2.5 ATR from the close; the 2.5 ATR from the close was used",
+    "Chop value 40 taken as stated although usual scales differ",
+    "'Crosses' vs 'closes above' band not exact"
+   ],
+   "similar_existing": [
+    "RU-10",
+    "DTR-01"
+   ],
+   "similar_note": "differs: Keltner band close with ADX and choppiness filters, ATR stop, fixed 2:1"
+  }
+ ]
+}

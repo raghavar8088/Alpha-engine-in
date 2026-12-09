@@ -1,0 +1,44 @@
+{
+  "video": "pzdCFSDPnIE", "channel": "Novo Legacy", "title": "The 8PM GOLD CRT Strategy Is All You Need To (never lose a trade again)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (8 min). The window (20:00-22:00 New York), the 15-minute high / low sweep, the 1-minute structure shift, 1:2 target and break-even at 1:1 are spoken, but the entry has alternatives (close of the shift or a limit at an order block / fair value gap), the stop is only 'below' the new impulse with 'some room', the sweep deadline is garbled in the captions, and two models (turtle soup and 8 PM candle range) are mixed.",
+  "gave": "Gold 8-10 PM New York window: a sweep of the 15-minute recent high or low (or of the 8 PM candle's range), a 1-minute market structure shift, entry at its close or on an order block / FVG, target 1:2, break-even at 1:1",
+  "strategies": [
+    {
+      "name": "Gold 8 PM NY turtle-soup model: 15-minute recent high / low swept inside 20:00-22:00, 1-minute market structure shift, entry at its close or on the order block / FVG, 1:2, break-even at 1:1",
+      "category": "smc",
+      "timeframes": ["15m", "1m"],
+      "indicators": [],
+      "summary": "From 8 PM to 10 PM New York, mark the 15-minute recent high and low. When one is swept, drop to the 1-minute chart and wait for a market structure shift, then enter and aim for 1:2.",
+      "long_entry": "After a sweep of the recent low and a 1-minute structure shift up, buy at the close of the shift candle or on a pullback to its order block / FVG.",
+      "short_entry": "After a sweep of the recent high and a 1-minute structure shift down, sell the same way.",
+      "confirmation": "1-minute displacement or market structure shift after the sweep.",
+      "stop": "Below (above) the new impulse / order block, with some room; the distance is not given.",
+      "target": "1:2; optionally leave 20% to run to the opposite 15-minute high / low.",
+      "rr": "1:2", "trailing": "not stated", "breakeven": "Move to break-even at 1:1.", "sizing": "not stated",
+      "session": "20:00 to 22:00 New York; no entries after 22:00.",
+      "market_conditions": "Counter-trend and continuation versions are both shown.",
+      "avoid": "No entries after 10 PM; a move that is not a full structure shift is not taken.", "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+      "claims": "'Never lose a trade' in the title; examples only.",
+      "rules": [
+        {"kind": "session", "label": "Window", "tag": "E", "text": "Trade only between 20:00 and 22:00 New York time.", "quote": "we are only trading in between the time window of 8:00 p.m. Eastern Standard Time towards 10:00 p.m. Eastern Standard Time", "t": "00:00:02"},
+        {"kind": "setup", "label": "Sweep", "tag": "E", "text": "Wait for a sweep of the 15-minute recent high or low.", "quote": "the next part is you have to wait for a sweep of either the F minute high and low", "t": "00:00:44"},
+        {"kind": "entry", "label": "1m shift", "tag": "E", "text": "After the sweep, look for a displacement / market structure shift on the 1-minute chart.", "quote": "after this you want to Simply look for a displacement or Mark structure shift on the 1 minute time frame", "t": "00:01:25"},
+        {"kind": "entry", "label": "Entry choice", "tag": "E", "text": "Enter at the close of the shift candle or on a tap of an order block or fair value gap.", "quote": "you can either enter at the candle closure of the market structure shift or you could wait for price to tap into some sort of order block or fair value Gap", "t": "00:01:25"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Target 1:2.", "quote": "irregardless you have to understand that you targeting a 1 to2 all right and", "t": "00:01:25"},
+        {"kind": "management", "label": "Break-even", "tag": "E", "text": "Go to break-even at 1:1.", "quote": "you're going break even at Day One to1 price makes that one minute displacement and starts to move downside", "t": "00:02:06"},
+        {"kind": "session", "label": "No late entries", "tag": "E", "text": "No entries after 10 PM.", "quote": "and after that 10 p.m. no more entries okay from here on you also have an optional way to still scale up your profits", "t": "00:02:06"},
+        {"kind": "stop", "label": "Stop", "tag": "I", "text": "Stop below (above) the new impulse that caused the shift.", "quote": "you're either ENT with the new impulse placing stop L below targeting a one to two", "t": "00:04:12"}
+      ],
+      "gaps": [
+        "Sweep deadline is printed '1: p.m.' in the captions and conflicts with the 10 PM window; unreadable.",
+        "Stop distance / buffer ('give you a stop loss some room') is not given.",
+        "Entry has two alternatives (close of the shift, or an order block / FVG tap) with no default.",
+        "Which 15-minute highs / lows count (must have made a retracement) is judged by eye.",
+        "The 8 PM candle range model is a second variant (recommended 4-hour or 1-hour candle, sweep then shift) with the same exit.",
+        "Which candle is the 'displacement' on the 1-minute chart is hand judged."
+      ],
+      "similar_existing": ["FZ-01", "XM-04", "MH-01"], "similar_note": "Same 8 PM New York window as FZ-01 / XM-04; differs by the 15-minute recent high / low sweep and the 1:2 with break-even at 1:1."
+    }
+  ]
+}

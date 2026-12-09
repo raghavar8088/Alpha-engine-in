@@ -1,0 +1,153 @@
+{
+ "video": "p3AYIx704WI",
+ "channel": "Forex Trader USA",
+ "title": "XAUUSD Trading Strategy: 15-Min Market Structure Plan (BOS + POI)",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. A liquidity sweep, then a break of structure by a body close, a pull back into the fair value gap, a bullish confirmation candle closing back inside the zone, a stop under the pullback low and a target at the nearest buy-side high with a minimum ratio are spoken. Only the long is walked through; shorts are not described.",
+ "gave": "A 15-minute gold sweep, BOS, FVG point-of-interest long with confirmation candle, pullback-low stop and nearest-high target (skip under 1:2)",
+ "strategies": [
+  {
+   "name": "Gold 15-minute sweep, body-close BOS, pullback into the FVG, confirmation close inside, nearest-high target, skip if under 1:2",
+   "category": "smc",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "3-candle"
+    }
+   ],
+   "summary": "After a liquidity sweep of a low and a break of structure by a candle body close, wait for price to pull back into the fair value gap left by the push. Buy when a strong bullish candle closes back inside the zone. Stop goes under the pullback low and the target is the nearest buy-side high; skip the trade if the ratio is below 1:2.",
+   "long_entry": "After sweep and body-close BOS, price pulls back into the FVG and a strong bullish candle closes inside the zone",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "under the pullback low",
+   "target": "nearest buy-side high, skip if under 1:2",
+   "rr": "at least 1:2",
+   "trailing": "not stated",
+   "breakeven": "only after new structure forms",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Sweep",
+     "tag": "E",
+     "text": "A poke beyond a level that closes back inside is a liquidity sweep.",
+     "quote": "That is a liquidity sweep, a poke beyond the level that closes back inside.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "setup",
+     "label": "BOS",
+     "tag": "E",
+     "text": "Break of structure needs a candle body close beyond the swing high; a wick is not enough.",
+     "quote": "A break of structure, or BOS, needs a candle body close beyond it. A wick is not enough.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Order",
+     "tag": "E",
+     "text": "Sweep first, then BOS.",
+     "quote": "Sweep first, then BOS.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "POI",
+     "tag": "E",
+     "text": "The point of interest is the fair value gap left by the push.",
+     "quote": "The cleaner POI is the fair value gap, an imbalance where price moved too fast.",
+     "t": "00:02:14"
+    },
+    {
+     "kind": "setup",
+     "label": "Pullback",
+     "tag": "E",
+     "text": "Wait for price to pull back into the gap; do not chase.",
+     "quote": "Step one, wait for the pull back.",
+     "t": "00:02:58"
+    },
+    {
+     "kind": "entry",
+     "label": "Confirmation",
+     "tag": "E",
+     "text": "Enter when a strong bullish candle closes back inside the zone.",
+     "quote": "a strong bullish candle closed at 4058.00, back inside the zone. That is our trigger.",
+     "t": "00:02:58"
+    },
+    {
+     "kind": "stop",
+     "label": "Pullback low",
+     "tag": "E",
+     "text": "Stop under the pullback low.",
+     "quote": "a stop at 4038.0 under the pullback low",
+     "t": "00:02:58"
+    },
+    {
+     "kind": "target",
+     "label": "Nearest high",
+     "tag": "E",
+     "text": "Target the nearest buy-side high.",
+     "quote": "The nearest buy side high is 4084.10, which is 26.10 away.",
+     "t": "00:02:58"
+    },
+    {
+     "kind": "filter",
+     "label": "Min ratio",
+     "tag": "E",
+     "text": "Skip the trade when the ratio to that target is under 1:2.",
+     "quote": "That is about 1.421, under 1.2, so skip.",
+     "t": "00:02:58"
+    },
+    {
+     "kind": "management",
+     "label": "Break-even",
+     "tag": "E",
+     "text": "Move the stop to break even only after new structure forms.",
+     "quote": "Move the stop to break even only after new structure forms, not too early.",
+     "t": "00:03:40"
+    },
+    {
+     "kind": "exit",
+     "label": "Invalidation",
+     "tag": "E",
+     "text": "A close below the sweep low means the idea is wrong.",
+     "quote": "A close below 4001.60 would say the idea is wrong.",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "filter",
+     "label": "Higher timeframe",
+     "tag": "E",
+     "text": "Check the one hour or four hour bias; counter-trend BOS is lower quality.",
+     "quote": "Avoid high impact news, check the one hour or four hour bias",
+     "t": "00:04:20"
+    }
+   ],
+   "gaps": [
+    "Short side not described (mirror assumed)",
+    "'Strong' bullish confirmation candle not defined",
+    "Swing high/low selection and how old a swept level may be not defined",
+    "Minimum ratio is printed as '1.2' (captions); read as 1:2",
+    "Partial at 1R is optional, size not given",
+    "Time window and news avoidance need a calendar",
+    "Whether the one-hour or four-hour bias is mandatory or advisory not stated"
+   ],
+   "similar_existing": [
+    "BG-01",
+    "TP-02"
+   ],
+   "similar_note": "Gold sweep then structure shift then zone entry like BG-01/TP-02; here the entry is a confirmation close inside the FVG with a nearest-high target"
+  }
+ ]
+}

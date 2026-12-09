@@ -1,0 +1,52 @@
+{
+  "video": "F3LiE_N2s-I", "channel": "Mudrex", "title": "Gold Scalping का असली Game | 5 Min Timeframe पर ऐसे करें Trading", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all of it (Hindi, romanised). A gold 5-minute zone filter (EMA 288 and a Supertrend, settings not given): long only above both, short only below both, no trading in between. The entry is a 'micro pullback' he never defines in numbers, the Supertrend settings are not stated and the stop/target are shown only as an example (6 points and about 9 points).",
+  "gave": "5-minute gold zone rule from EMA 288 + Supertrend (long above both, short below both, flat between), micro-pullback entries, max 3 trades per Supertrend run, example stop 6 points / target about 9 points",
+  "strategies": [
+    {
+      "name": "Gold 5-minute EMA 288 + Supertrend zones: longs above both, shorts below both, micro-pullback entry, ~6 point stop, 1:1 to 1:1.5",
+      "category": "scalping",
+      "timeframes": ["5m"],
+      "indicators": [
+        {"name": "EMA", "settings": "288"},
+        {"name": "Supertrend", "settings": "not stated (default left unchanged)"}
+      ],
+      "summary": "Price above both the 288 EMA and the Supertrend is zone 1 (only buys); below both is zone 3 (only sells); in between is a no-trade zone. Inside the allowed zone he buys or sells a small pullback in the direction of the trend, with a small stop and a target about one and a half times it.",
+      "long_entry": "Price above the EMA 288 and above the Supertrend: buy on a 'micro pullback' in the trend.",
+      "short_entry": "Price below the EMA 288 and below the Supertrend: sell on a micro pullback.",
+      "confirmation": "He also watches the angle (slope) of the EMA for clear momentum.",
+      "stop": "Example: about 6 points (placed under the micro pullback).",
+      "target": "Example: about 9 points.",
+      "rr": "1:1 to about 1:1.5 (he says 1:1 is easily achievable)",
+      "trailing": "not stated",
+      "breakeven": "He mentions 'cost to cost' once without explaining it.",
+      "sizing": "not stated",
+      "session": "Trades during the week; Saturday/Sunday price goes sideways so he avoids it (he says weekday work).",
+      "market_conditions": "Trend zones only: zone 1 or zone 3.",
+      "avoid": "Zones 2 and 4 (price between the EMA and the Supertrend).",
+      "reentry": "Repeat in the same trend, at most 3 trades per Supertrend run.",
+      "max_trades": "3 per Supertrend run (per zone stretch)",
+      "risk_rules": "not stated",
+      "claims": "none specific; says it works very accurately on gold.",
+      "rules": [
+        {"kind": "setup", "label": "EMA", "tag": "E", "text": "Use an EMA of length 288 on the 5-minute chart, with the Supertrend.", "quote": "eeemae rahegaa 288 eeemae rahegaa 288", "t": "00:02:07"},
+        {"kind": "filter", "label": "Zone 1", "tag": "E", "text": "Zone 1 is price above both the EMA and the Supertrend; only look for buys.", "quote": "ज़on van kab hotaa hai? jab praais eeemae ke oopar supar trend ke oopar hotaa hai", "t": "00:12:32"},
+        {"kind": "filter", "label": "Zone 3", "tag": "E", "text": "Zone 3 is price below both; only look for sells.", "quote": "ज़on van men long ke treds dekhanaa hai. ज़on three men short ke treds dekhanaa hai.", "t": "00:12:32"},
+        {"kind": "filter", "label": "No trade", "tag": "E", "text": "When price is between the EMA and the Supertrend (zone 2 or 4), do not trade.", "quote": "iph yoo aar in ज़on too. no tred ज़on.", "t": "00:09:47"},
+        {"kind": "entry", "label": "Micro pullback", "tag": "E", "text": "The entry is a micro pullback in the trend direction.", "quote": "dis iज़ maaikro pulabak end dis iज़ yor entree", "t": "00:08:21"},
+        {"kind": "stop", "label": "Stop 6", "tag": "I", "text": "In the example the stop is about 6 points and the target about 9 points.", "quote": "ye aapakaa stop los hotaa 6 point aur ye aapakaa taaraget hotaa naain points ke aasapaas.", "t": "00:08:21"},
+        {"kind": "risk", "label": "Max 3", "tag": "E", "text": "At most three trades inside one Supertrend run.", "quote": "ek rool hai ki ek supar trend men aap maiksimam teen baar tred karoge.", "t": "00:06:57"}
+      ],
+      "gaps": [
+        "Supertrend period and multiplier",
+        "How a 'micro pullback' is defined (bars, retracement, trigger candle)",
+        "Whether the stop is a fixed 6 points or the pullback low, and whether the 9 point target is fixed",
+        "Whether the Supertrend colour or only the price side counts",
+        "Exit if neither stop nor target is hit; breakeven rule ('cost to cost')",
+        "Session or time filter (he only says avoid Saturday-Sunday flat markets)"
+      ],
+      "similar_existing": ["PR-12"], "similar_note": "Supertrend trend filter on gold, but this one is a 5-minute scalp with an EMA 288 zone rule"
+    }
+  ]
+}

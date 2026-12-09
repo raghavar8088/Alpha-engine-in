@@ -1,0 +1,91 @@
+{
+ "video": "_45l-jl-2Uk",
+ "channel": "XAURA Gold",
+ "title": "Candlestick Patterns That Actually Work on Gold (Doji, Pin Bar, Engulfing & More)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "A general candlestick guide with a 4-step entry method (wait for close; enter at the close or on a break of the pattern high; stop beyond the pattern; target the next key level at 2R or more). The trigger is offered as two alternatives and 'key level' and trend are undefined; no timeframe is given.",
+ "gave": "A catalogue of seven candle patterns with a shared rule: trend plus key level plus pattern, stop beyond the pattern, target the next key level at 2R or better",
+ "strategies": [
+  {
+   "name": "Candle pattern at a key level in the trend: enter at the close or the pattern's break, stop beyond the pattern, next key level at 2R or more",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [],
+   "summary": "Take a candlestick pattern (pin bar, engulfing, inside bar, star, tweezer) only when it forms at a key support/resistance zone and agrees with the trend. Enter at its close or on its break, stop beyond the pattern, target the next key level if at least twice the risk.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "At least 2:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Context",
+     "tag": "E",
+     "text": "Ignore a pattern unless it is at a key level and agrees with the trend.",
+     "quote": "So every time you see a pattern, ask yourself, where is it and does it agree with the trend? If the answer is no, ignore it.",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry choice",
+     "tag": "E",
+     "text": "Enter at the close of the pattern, or wait for a break of its high (buy); no default.",
+     "quote": "You can enter at the close of the pattern or wait for price to break the",
+     "t": "00:07:03"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond pattern",
+     "tag": "E",
+     "text": "Stop beyond the pattern: below its low for a bullish pattern.",
+     "quote": "Step three, place your stop loss beyond the pattern.",
+     "t": "00:07:45"
+    },
+    {
+     "kind": "target",
+     "label": "Next level",
+     "tag": "E",
+     "text": "Target the next key level; skip if the reward is under twice the risk.",
+     "quote": "set your target at the next key level and make sure the reward is at least twice the risk.",
+     "t": "00:07:45"
+    },
+    {
+     "kind": "entry",
+     "label": "Example",
+     "tag": "E",
+     "text": "His gold example enters at the close of the bullish engulfing, stop below the pattern low, target the previous high.",
+     "quote": "We enter at the close of the engulfing candle. The stop loss goes below the low of the pattern, and the target is the previous high.",
+     "t": "00:08:25"
+    }
+   ],
+   "gaps": [
+    "Which pattern(s) to trade is not chosen: doji, pin bar, engulfing, inside bar, stars and tweezers all offered",
+    "Entry at close or on a break of the pattern high: alternatives with no default",
+    "'Key level' and 'trend' are not defined objectively",
+    "No timeframe stated (only a warning against very low ones)",
+    "Target is the next key level, a judgement, with only a 2R minimum",
+    "No session, max trades, or break-even rule"
+   ],
+   "similar_existing": [
+    "TL-04",
+    "XP-05"
+   ],
+   "similar_note": "Generic; closest is the engulfing book TL-04 and the pin bar book XP-05."
+  }
+ ]
+}

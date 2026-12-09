@@ -1,0 +1,10 @@
+{
+ "video": "cUTsoU-15Tc",
+ "channel": "Fabervaale ENG and deepcharts™",
+ "title": "The Simplest Orderflow Trading Model",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full. The method is an opening-range (initial balance) breakout paired with order flow absorption/aggression confirmation and a closed-source DeepCharts IVB algorithm that plots the profit target; needs order-flow data and a proprietary model, and no stop or exit numbers are given.",
+ "gave": "Concept of a 15/30-minute New York initial-balance breakout with volume profile and order-flow confirmation (US index context, paid IVB tool)",
+ "strategies": []
+}

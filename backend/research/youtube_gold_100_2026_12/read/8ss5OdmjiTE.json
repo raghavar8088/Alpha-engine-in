@@ -1,0 +1,129 @@
+{
+ "video": "8ss5OdmjiTE",
+ "channel": "CoinSwitch  and Nifty Technicals by AK",
+ "title": "Gold RSI Reversal Scalping Strategy: Buy Above RSI 30, Sell Below RSI 70 (1-Min Chart)",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Read in full. The title and description promise an RSI (10) reversal but the spoken transcript teaches a different method, a 15-minute range break-and-return reversal traded on the 1-minute chart with no indicator; the rules below are what is spoken. Entry (close back inside the range then a close beyond that candle's low/high), stop (trigger candle's high/low) and target (1:2) are all stated.",
+ "gave": "a 1-minute reversal after a failed break of the last 15-minute candle's range: close back inside, mark that candle's low (high), enter on a close beyond it, stop at the trigger candle's far end, 1:2",
+ "strategies": [
+  {
+   "long_entry": "Price breaks below the 15-minute range, then a 1-minute candle closes back inside it; mark that candle's high; a later candle closing above that high is the buy trigger.",
+   "short_entry": "Price breaks above the 15-minute range, then a 1-minute candle closes back inside it; mark that candle's low; a later candle closing below that low is the sell trigger.",
+   "confirmation": "A close (not just a wick) beyond the marked level; he may instead wait for a small retracement if the candle is very big.",
+   "stop": "Sell: above the high of the trigger candle (long: below its low); at other places in the video he places it just outside the range.",
+   "target": "1:2 (1:1.5 or 1:1 are acceptable, he fixes 1:2 in the main examples).",
+   "rr": "1:2",
+   "trailing": "Trail the stop once 1:1.5 is reached (stated loosely).",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Works because gold gives moves both ways all day; he suggests the US session start and the Europe open afternoon as the best hours.",
+   "avoid": "Does not take the trade if a candle only wicks back inside without closing inside.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Says the strategy gives high-probability trades and admits stop-losses are hit; no figures.",
+   "name": "Gold 15-minute range failed-break reversal on the 1-minute chart: after a break of the last 15-minute candle's range a 1-minute close back inside, a close beyond that candle's low (high); stop at the trigger candle's high (low), 1:2",
+   "category": "scalping",
+   "timeframes": [
+    "15m",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "none",
+     "settings": "the speaker plots no indicator, only the 15-minute candle's high and low"
+    }
+   ],
+   "summary": "The high and low of the just-completed 15-minute candle form a range for the next 15 minutes. If price breaks that range and then a 1-minute candle closes back inside it, that candle's low (high) is marked; the first following candle to close beyond that mark triggers the trade against the failed break, with the stop at the trigger candle's far end and a 1:2 target.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Timeframes",
+     "tag": "E",
+     "text": "Analyse the 15-minute chart and trade on the 1-minute chart.",
+     "quote": "enaalisis kaa taaim phrem 15 minats kaa rahegaa aur treding kaa taaim phrem ham 1 minat kaa yooj karenge",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "setup",
+     "label": "Range",
+     "tag": "E",
+     "text": "Mark the high and low of the completed 15-minute candle; they are the range for the next 15 minutes.",
+     "quote": "hamane 15 minat kee kaindal kaa haaee aur lo maark kar liyaa",
+     "t": "00:02:59"
+    },
+    {
+     "kind": "filter",
+     "label": "No indicator",
+     "tag": "E",
+     "text": "No other indicator is used.",
+     "quote": "isamen ham koee aur indiketar plot naheen kar rahe hain",
+     "t": "00:03:40"
+    },
+    {
+     "kind": "setup",
+     "label": "Short setup",
+     "tag": "E",
+     "text": "A break above the range followed by price returning inside it sets up a sell.",
+     "quote": "ye 15 minat kee renj agar oopar kee taraph brek hotee hai aur usake baad praais vaapas is renj ke andar aataa hai, to ham sel saaid kee treds egjeekyoot karenge",
+     "t": "00:02:59"
+    },
+    {
+     "kind": "setup",
+     "label": "Long setup",
+     "tag": "E",
+     "text": "A break below the range followed by price returning inside it sets up a buy.",
+     "quote": "ye oopar kee taraph aataa hai vaapas apanee renj ke andar, to ham baay saaid ke skailping treds egjeekyoot karenge",
+     "t": "00:03:40"
+    },
+    {
+     "kind": "setup",
+     "label": "Mark candle",
+     "tag": "E",
+     "text": "The first 1-minute candle that closes back inside the range is the one whose low (high) is marked.",
+     "quote": "jo bhee kaindal is renj ke andar kloj karatee hai, klojing detee hai. ham us renj kaindal ke lo ko maark",
+     "t": "00:05:01"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Sell when a following candle closes below the marked low (buy mirrored above the marked high).",
+     "quote": "agar agalee kaindal yaa usake baad vaalee kaindal yaa usake baad vaalee kaindal is lo ke neeche klojing de detee hai to ham yahaan par sel kaa tred lenge",
+     "t": "00:05:44"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "I",
+     "text": "Stop above the high of the trigger candle for sells (below its low for buys).",
+     "quote": "isee kaindal kaa jo trigar kaindal thee, isake haaee kaa ham esael plot karenge",
+     "t": "00:05:44"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1:2.",
+     "quote": "1:2 kaa taaraget ham yahaan par rakhenge aur is tred ko egjeeyookyoot kar denge",
+     "t": "00:07:08"
+    }
+   ],
+   "gaps": [
+    "How many candles after the return inside may pass before the setup expires (he shows up to three: the next, the one after, the one after that)",
+    "Whether entry is at the close of the trigger candle or the next open, or a limit on a small retracement (he says he may wait for a retracement when the candle is very big, no rule)",
+    "Stop is described in two ways (the trigger candle's high, or just outside the range); the default taken here is the trigger candle",
+    "Break of the range: whether a wick or a close beyond it counts (he uses a break by price)",
+    "What happens if a second range break happens inside the same 15 minutes",
+    "Session / time-of-day filter (only suggestions)",
+    "Trailing method after 1:1.5 is not defined"
+   ],
+   "similar_existing": [
+    "MH-02"
+   ],
+   "similar_note": "Close to MH-02 (15-minute fake-out with a 1-minute flip) but this uses the previous 15-minute candle's range and a close beyond the first inside-closing candle, stop at the trigger candle, 1:2."
+  }
+ ]
+}

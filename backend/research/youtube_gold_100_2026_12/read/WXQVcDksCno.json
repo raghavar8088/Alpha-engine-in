@@ -1,0 +1,137 @@
+{
+ "video": "WXQVcDksCno",
+ "channel": "Investalogy",
+ "title": "200 EMA Intraday Strategy Explained | Best Trading Strategy for Crypto & Gold",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Read in full (Hindi, romanised; generic, found for gold, shown on gold). Entry is a 5-minute close through the recent swing in the direction of the 15-minute EMA 200 side, stop at the recent swing, target 1:2 then trail.",
+ "gave": "15-minute EMA 200 side, 5-minute close through the recent swing high/low after a pullback, swing stop, 1:2 then trail until an opposite candle.",
+ "strategies": [
+  {
+   "name": "Gold EMA 200 side (15m), 5-minute swing-break close, swing stop, 1:2 then trail",
+   "category": "intraday",
+   "timeframes": [
+    "15m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "200, 15m and 5m, close"
+    }
+   ],
+   "summary": "Take the 15-minute side of the EMA 200 as the only allowed direction. On the 5-minute chart wait for a pullback after a swing high/low, then enter on the candle that closes through it. Stop at the recent swing; first target 1:2, then trail.",
+   "long_entry": "5-minute candle closes above the recent swing high after a pullback, 15m and 5m above EMA 200",
+   "short_entry": "5-minute candle closes below the recent support line, 15m below EMA 200",
+   "confirmation": "not stated",
+   "stop": "recent swing low (long) / swing high (short)",
+   "target": "1:2 first, then trail",
+   "rr": "1:2 minimum",
+   "trailing": "trail while green candles continue until a red candle forms",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "shows trades of 1:7, 1:3 and 1:8 on screen; no win rate",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "15m trend",
+     "tag": "E",
+     "text": "On the 15-minute chart, price below the EMA 200 means a downtrend; above it means an uptrend. Only sell in the downtrend, only buy in the uptrend.",
+     "quote": "jab aap dekhenge ki maarket is 200 eeemae ke neeche hai. isakaa matalab maarket men daaun trend hai",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "filter",
+     "label": "Long only",
+     "tag": "E",
+     "text": "With the 15-minute price above the EMA 200 take longs only; below it, shorts only.",
+     "quote": "ham sirph baay pojeeshan banaaenge, long tred lenge aur jab maarket 200 eeemae ke neeche hogaa 15 minat taaim phrem men ham sirph sel pojeeshan banaaenge",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Entry chart",
+     "tag": "E",
+     "text": "After the 15-minute side is known, switch to the 5-minute chart for the entry.",
+     "quote": "sekand step men ham taaim phrem ko 5 minat selekt karenge",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "setup",
+     "label": "5m EMA",
+     "tag": "E",
+     "text": "The 5-minute price must also be on the same side of the EMA 200.",
+     "quote": "5 minat taaim phrem men bhee maarket 200 eee ke oopar hai",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "setup",
+     "label": "Swing high",
+     "tag": "E",
+     "text": "Mark the recent swing high (resistance) with a line; wait for a pullback.",
+     "quote": "to ham is reistent haaee ko maark kar lenge ek laain ke throo",
+     "t": "00:01:25"
+    },
+    {
+     "kind": "entry",
+     "label": "Long break",
+     "tag": "E",
+     "text": "Long when a 5-minute candle closes above the recent swing high; enter at that close.",
+     "quote": "ab dekho ye green kaindal reesent sving haaee ko brek kiyaa aur oopar jaakar kloj kiyaa",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing low",
+     "tag": "E",
+     "text": "Stop at the recent swing low.",
+     "quote": "ham vahaan entree lenge aur hamaaraa stop los hogaa reesent sving lo",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "First target 1:2.",
+     "quote": "hamaaraa taaraget hogaa pharst taaraget 1:2 is kaindal tak hogaa",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "management",
+     "label": "Trail",
+     "tag": "E",
+     "text": "Afterwards trail the profit while green candles keep forming, until a red candle forms.",
+     "quote": "jab tak naa ek red kaindal phorm hotaa hai tab tak aap prophit kamaa sakate ho",
+     "t": "00:04:22"
+    },
+    {
+     "kind": "entry",
+     "label": "Short break",
+     "tag": "E",
+     "text": "Short when a 5-minute candle closes below the recent support line; enter at that close; stop at the recent swing high (or the support zone if the swing is too far).",
+     "quote": "jab ham dekhenge ki kisee kaindal is saport laain ke neeche aakar kloj kiyaa. ham us klojing point par hee entree lenge",
+     "t": "00:05:03"
+    }
+   ],
+   "gaps": [
+    "Swing point definition (bars each side) not stated",
+    "Which red candle ends the trail: any red candle, or a close below something, is loose",
+    "Stop buffer beyond the swing not stated",
+    "Short stop uses the recent swing high, but he switches to the support zone when the swing is too far; no distance rule",
+    "Whether to re-enter after a stopped trade is shown but with no rule",
+    "Second target (re-entry after 1:2 and moving stop to the new swing) is loosely described"
+   ],
+   "similar_existing": [
+    "TL-01",
+    "DR-02"
+   ],
+   "similar_note": "Same EMA 200 side idea as DR-01/DR-02 but the trigger is a 5-minute swing-break close with a swing stop and a 1:2 target."
+  }
+ ]
+}

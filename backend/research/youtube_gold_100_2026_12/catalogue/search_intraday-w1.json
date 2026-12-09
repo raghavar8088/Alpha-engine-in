@@ -1,0 +1,4467 @@
+{
+ "built": "2026-12-06T05:23:55.344Z",
+ "category": "intraday",
+ "queries": [
+  "XAUUSD 15 minute EMA crossover strategy",
+  "gold 15 minute RSI strategy",
+  "XAUUSD 1 hour EMA 20 50 strategy",
+  "gold 1h pullback strategy rules",
+  "XAUUSD 30 minute bollinger strategy",
+  "gold 15 minute MACD strategy",
+  "XAUUSD 15m supertrend strategy",
+  "gold intraday strategy ATR stop",
+  "XAUUSD day trading strategy london session 15 minute",
+  "gold new york session strategy 15 minute",
+  "XAUUSD trend continuation strategy 15 minute",
+  "gold intraday reversal strategy RSI bollinger",
+  "XAUUSD intraday strategy VWAP",
+  "gold intraday ichimoku cloud strategy",
+  "XAUUSD 1 hour strategy stochastic",
+  "gold parabolic SAR strategy 15 minute",
+  "XAUUSD 15 minute heikin ashi strategy",
+  "gold intraday pivot point strategy",
+  "XAUUSD fibonacci retracement strategy 15 minute",
+  "gold trading strategy 2025 rules",
+  "XAUUSD day trading strategy 2026",
+  "gold intraday strategy hindi 15 minute",
+  "XAUUSD strategy backtest 5 years",
+  "gold strategy tradingview strategy tester results",
+  "XAUUSD strategy profit factor",
+  "gold 1 hour breakout pullback strategy",
+  "XAUUSD donchian keltner squeeze strategy",
+  "gold intraday mean reversion VWAP",
+  "XAUUSD 15 minute trading system",
+  "gold day trading rules entry stop target",
+  "XAUUSD 4h trend 1h entry strategy",
+  "XAUUSD daily open strategy"
+ ],
+ "n": 40,
+ "results": 1253,
+ "hits": [
+  {
+   "id": "R5paDQRdk0c",
+   "title": "The PROVEN 1-Hour Trading Strategy 85% Win Rate You Can Start Today",
+   "channel": "BKTraders - Boris Schlossberg",
+   "channelId": "UCQwqJIxI3fhZVym9BLBAmMg",
+   "minutes": 9,
+   "views": 200374,
+   "queries": [
+    "XAUUSD 1 hour EMA 20 50 strategy",
+    "gold 1h pullback strategy rules",
+    "XAUUSD 30 minute bollinger strategy",
+    "XAUUSD 1 hour strategy stochastic",
+    "gold 1 hour breakout pullback strategy",
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "QEhVZfh_UBw",
+   "title": "The ONLY 15 Minute Trading Strategy You Need in 2026",
+   "channel": "Ara Kerbabian and Currency Pros",
+   "channelId": "",
+   "minutes": 12,
+   "views": 100449,
+   "queries": [
+    "XAUUSD day trading strategy london session 15 minute",
+    "gold new york session strategy 15 minute",
+    "XAUUSD fibonacci retracement strategy 15 minute",
+    "XAUUSD day trading strategy 2026",
+    "XAUUSD 15 minute trading system",
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "HfZTCZTDfWk",
+   "title": "The PROVEN 4-Hour Trading Strategy 85% Win Rate You Can Start Today",
+   "channel": "BKTraders - Boris Schlossberg",
+   "channelId": "UCQwqJIxI3fhZVym9BLBAmMg",
+   "minutes": 11,
+   "views": 209976,
+   "queries": [
+    "gold 1h pullback strategy rules",
+    "XAUUSD 30 minute bollinger strategy",
+    "XAUUSD 1 hour strategy stochastic",
+    "gold 1 hour breakout pullback strategy",
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "k_kSCjdf8D0",
+   "title": "BEST Moving Average Strategy for Daytrading Forex (Easy Crossover Strategy)",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 9,
+   "views": 1756341,
+   "queries": [
+    "XAUUSD 15 minute EMA crossover strategy",
+    "XAUUSD 1 hour EMA 20 50 strategy",
+    "gold 15 minute MACD strategy",
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "ZF8uKPqAu8M",
+   "title": "I Backtested the ORB Breakout + Pullback Strategy (5 Years of Data)",
+   "channel": "Trading Steady",
+   "channelId": "UCSvU0JqZV5pQ9AIOT_7ZPaA",
+   "minutes": 11,
+   "views": 67430,
+   "queries": [
+    "gold 1h pullback strategy rules",
+    "XAUUSD strategy backtest 5 years",
+    "gold strategy tradingview strategy tester results",
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "IgfJI34XcqU",
+   "title": "The only 15 min London killzone trading strategy you need to watch",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 11,
+   "views": 709352,
+   "queries": [
+    "XAUUSD day trading strategy london session 15 minute",
+    "gold new york session strategy 15 minute",
+    "XAUUSD trend continuation strategy 15 minute"
+   ]
+  },
+  {
+   "id": "01HWfhlme3k",
+   "title": "This NEW TradingView Indicator Pinpoints EXACT BUY & SELL Levels (LATEST UPDATE)",
+   "channel": "STOCK MARKET US",
+   "channelId": "UCDGSGvVSJZ5nVyVTrcRLbog",
+   "minutes": 8,
+   "views": 252310,
+   "queries": [
+    "XAUUSD 15m supertrend strategy",
+    "gold intraday strategy ATR stop",
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "LD1FEbwXU4o",
+   "title": "How to Trade Liquidity on the 5 Minute Chart Day Trading Strategy",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 5,
+   "views": 124820,
+   "queries": [
+    "gold 15 minute MACD strategy",
+    "XAUUSD trend continuation strategy 15 minute",
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "r7jIc5hZoxU",
+   "title": "Best Moving Average Crossover Trading Strategy Explained 🔥 Moving Average Indicator (20 & 50 MA)",
+   "channel": "Trading Data",
+   "channelId": "UCV9hkwgSFkAwS4hN_0oxinA",
+   "minutes": 5,
+   "views": 80862,
+   "queries": [
+    "XAUUSD 15 minute EMA crossover strategy",
+    "XAUUSD 1 hour EMA 20 50 strategy",
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "l-2iKbcm5UI",
+   "title": "The Only 15 Minute Trading Strategy You'll Ever Need",
+   "channel": "The Trading Academy",
+   "channelId": "UCwzXx0aDwkWfCdTrQu9A9AA",
+   "minutes": 8,
+   "views": 64806,
+   "queries": [
+    "XAUUSD day trading strategy london session 15 minute",
+    "XAUUSD trend continuation strategy 15 minute",
+    "XAUUSD 15 minute trading system"
+   ]
+  },
+  {
+   "id": "MKsjbL0WNjg",
+   "title": "My Secret 15 Minute Trading Strategy (2 Lines)",
+   "channel": "Mulham Trading",
+   "channelId": "UCJFDZ3Xab4vXDSQJrvaFXIw",
+   "minutes": 36,
+   "views": 50996,
+   "queries": [
+    "gold new york session strategy 15 minute",
+    "XAUUSD trend continuation strategy 15 minute",
+    "XAUUSD 15 minute trading system"
+   ]
+  },
+  {
+   "id": "GSOmCRvMAvw",
+   "title": "I Found The Highest Win Rate 15 Minute Scalping Trading Strategy Ever",
+   "channel": "",
+   "channelId": "",
+   "minutes": 9,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy",
+    "gold 15 minute MACD strategy",
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "kis7l0y1JUg",
+   "title": "Trading SECRETS: Pro Entry & Exit Strategies Explained",
+   "channel": "Brad Goh (The Trading Geek)",
+   "channelId": "UC2I5dxN4qhaV1dw55u31JWw",
+   "minutes": 12,
+   "views": 1915508,
+   "queries": [
+    "XAUUSD trend continuation strategy 15 minute",
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "JpQybUVffVI",
+   "title": "Best Pullback Trading Strategies In Forex - The Pullback Mastery Guide",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 14,
+   "views": 1052129,
+   "queries": [
+    "gold 1h pullback strategy rules",
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "z_D7hYoGILw",
+   "title": "How to BACKTEST on Trading View?",
+   "channel": "Booming Bulls",
+   "channelId": "UC2sIhf108S02F0Qlb2a88eQ",
+   "minutes": 19,
+   "views": 833127,
+   "queries": [
+    "XAUUSD strategy backtest 5 years",
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "9LNiDc1KTH8",
+   "title": "90% of Traders Use VWAP Wrong! (Fix This to Win)",
+   "channel": "Trade Prime",
+   "channelId": "UC6L_ZtUQqoeISYDvXxEsQvQ",
+   "minutes": 20,
+   "views": 555146,
+   "queries": [
+    "XAUUSD intraday strategy VWAP",
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "zTYjC5MfGUI",
+   "title": "The Easiest Trading Strategy for Beginners (Explained in 20 Mins)",
+   "channel": "Umar Punjabi",
+   "channelId": "UCJsptLfnA0JQUU8Hs0Qqakw",
+   "minutes": 22,
+   "views": 496890,
+   "queries": [
+    "gold new york session strategy 15 minute",
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "ksCYTqjoiyA",
+   "title": "Best 1 Hour Day Trading Strategy (Advanced Price Action)",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 15,
+   "views": 445539,
+   "queries": [
+    "gold 1h pullback strategy rules",
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "SxX2JqSlFWE",
+   "title": "VWAP Trading Strategy - BEST INDICATOR for Beginner Day Trading",
+   "channel": "Humbled Trader",
+   "channelId": "UCcIvNGMBSQWwo1v3n-ZRBCw",
+   "minutes": 14,
+   "views": 419216,
+   "queries": [
+    "XAUUSD intraday strategy VWAP",
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "seH8Y0RLyjA",
+   "title": "Trading the 15 minute ORB the MAX way!",
+   "channel": "Max Options Trading",
+   "channelId": "UC72h7j1uru3iopWJkaR958g",
+   "minutes": 17,
+   "views": 408378,
+   "queries": [
+    "XAUUSD day trading strategy london session 15 minute",
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "cKKLujAdvzk",
+   "title": "Best Pullback Trading Strategy That Will Change The Way You Trade",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 10,
+   "views": 363551,
+   "queries": [
+    "gold 1h pullback strategy rules",
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "1DGMq0RRAgo",
+   "title": "How to Swing Trade for Beginners. It's Much Easier than Day Trading",
+   "channel": "Matthew Manuel",
+   "channelId": "UCFasPY5wDBF_2dabVUDWQXg",
+   "minutes": 16,
+   "views": 330656,
+   "queries": [
+    "gold trading strategy 2025 rules",
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "118vzo8kijs",
+   "title": "Perfect Entry, Target and Stoploss MASTERCLASS in Trading | Trading for Beginners | Neeraj Joshi",
+   "channel": "Neeraj joshi",
+   "channelId": "UCfYHvYyFICHwHVO9lHwmiig",
+   "minutes": 8,
+   "views": 237162,
+   "queries": [
+    "gold intraday strategy ATR stop",
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "Lnc5ghDytmU",
+   "title": "Trading With the VWAP Golden Rules 💎",
+   "channel": "UKspreadbetting",
+   "channelId": "UCnKPQUoCRb1Vu-qWwWituGQ",
+   "minutes": 7,
+   "views": 192897,
+   "queries": [
+    "XAUUSD intraday strategy VWAP",
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "1HFoStW_wsc",
+   "title": "Ultimate VWAP Strategy for Day Trading (Institutional Grade)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 21,
+   "views": 167041,
+   "queries": [
+    "XAUUSD intraday strategy VWAP",
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "35Zooh92otw",
+   "title": "20 EMA High Low + Heikin Ashi Candles Strategy – Live Trading!",
+   "channel": "GeekOnDaily",
+   "channelId": "UCfNDZqsoNS8J6OfIabg52rw",
+   "minutes": 9,
+   "views": 162141,
+   "queries": [
+    "XAUUSD 1 hour EMA 20 50 strategy",
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "VTxrwXFo4lc",
+   "title": "MACD & 20 EMA Trading Strategy for Trend Reversals | Live Trading Example",
+   "channel": "GeekOnDaily",
+   "channelId": "UCfNDZqsoNS8J6OfIabg52rw",
+   "minutes": 11,
+   "views": 162022,
+   "queries": [
+    "gold 15 minute MACD strategy",
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "Zkz9vv71kws",
+   "title": "The 1-HOUR 5 Minute Scalping Strategy (Full Course)",
+   "channel": "Trade with Pat",
+   "channelId": "UC04-HvUvHG4hpMnQx07ObYQ",
+   "minutes": 11,
+   "views": 130190,
+   "queries": [
+    "gold 1h pullback strategy rules",
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "AD0S7OpJuhM",
+   "title": "I DESTROYED the london session using this one strategy (92% winrate)",
+   "channel": "EMZZTRADEs",
+   "channelId": "UC1JiSOqnjx3UulhHezylrMQ",
+   "minutes": 7,
+   "views": 128564,
+   "queries": [
+    "XAUUSD day trading strategy london session 15 minute",
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "2aRWWAX7Ekg",
+   "title": "Try the BEST 1-Hour Trading Strategy (The Most Profitable Trading Strategy on 1H Timeframe)",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 6,
+   "views": 124485,
+   "queries": [
+    "XAUUSD 15m supertrend strategy",
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "VayX0BEdAoQ",
+   "title": "The ONLY Simple Pullback Trading Strategy You Will Need (Beginner To Advanced)",
+   "channel": "Day Trading Addict",
+   "channelId": "UCeuG9uHlLCW9zDBu_1hmvRg",
+   "minutes": 14,
+   "views": 123559,
+   "queries": [
+    "gold 1h pullback strategy rules",
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "A_SU62zm8VY",
+   "title": "Day Trading Simplified - EASY 15M STRATEGY!",
+   "channel": "Ara Kerbabian",
+   "channelId": "UCbFcKTYqZLnPMC6ZSWaMvmw",
+   "minutes": 26,
+   "views": 123483,
+   "queries": [
+    "XAUUSD trend continuation strategy 15 minute",
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "FHaK_rCdyDY",
+   "title": "How To Trade VWAP 10x EASIER (New Indicator)",
+   "channel": "LuxAlgo",
+   "channelId": "UC-luaBAGSqZ---25Wifnnhg",
+   "minutes": 5,
+   "views": 100699,
+   "queries": [
+    "XAUUSD intraday strategy VWAP",
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "bQp37aD1JLE",
+   "title": "Master The 4H Chart And You've Mastered Trading",
+   "channel": "Atif Hussain",
+   "channelId": "UCjpzeWEU0-629Baz_RA-LbQ",
+   "minutes": 11,
+   "views": 75081,
+   "queries": [
+    "XAUUSD trend continuation strategy 15 minute",
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "uL1feIcsgv0",
+   "title": "I Use This VWAP Strategy To Make 6 Figures a Trade",
+   "channel": "Asia Forex Mentor – Ezekiel Chew",
+   "channelId": "UCkfxUoN3MoZosHVA3Ugambg",
+   "minutes": 19,
+   "views": 64687,
+   "queries": [
+    "XAUUSD intraday strategy VWAP",
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "Ekdc3QsUZVU",
+   "title": "9/20 EMA Strategy Secret 🤯 | How Pro Traders Actually Use EMA (No Fake Signals)",
+   "channel": "Price Lesson हिंदी",
+   "channelId": "UCdNc-81q_LeJ0ErrAOYEELQ",
+   "minutes": 13,
+   "views": 56996,
+   "queries": [
+    "XAUUSD 15 minute EMA crossover strategy",
+    "XAUUSD 1 hour EMA 20 50 strategy"
+   ]
+  },
+  {
+   "id": "jI-EA24C_Yc",
+   "title": "This Heikin Ashi 15M Strategy Crushes the Market (80% Win Rate)",
+   "channel": "HARKO Day Trading",
+   "channelId": "UCcnrqZVHQs-VI1z2QvDy9hA",
+   "minutes": 7,
+   "views": 51067,
+   "queries": [
+    "XAUUSD 15 minute EMA crossover strategy",
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "dnCVVu6NacQ",
+   "title": "The Only 15-Minute Trading Strategy You Need | Live Trading",
+   "channel": "Mr P Fx",
+   "channelId": "UCy16NXS1zPmrrPpOMN8tmjg",
+   "minutes": 9,
+   "views": 29021,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute",
+    "XAUUSD 15 minute trading system"
+   ]
+  },
+  {
+   "id": "-eVZHF8Mtgo",
+   "title": "Trade Every 4 Hours and Become Profitable — 4H, 5M Strategy",
+   "channel": "pipwhiz",
+   "channelId": "UCTWZZB8OUujGyqt4TBjVy0A",
+   "minutes": 13,
+   "views": 27405,
+   "queries": [
+    "XAUUSD trend continuation strategy 15 minute",
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "cZQ2txm2nN4",
+   "title": " My Simple 15-Minute Order Block Strategy Explained 📈 || Simple Gold Trading strategy in malayalam 💸",
+   "channel": "MQ FX",
+   "channelId": "UCwecBIF_uyUiYeZMRoyfqtw",
+   "minutes": 10,
+   "views": 10903,
+   "queries": [
+    "XAUUSD 15m supertrend strategy",
+    "XAUUSD day trading strategy london session 15 minute"
+   ]
+  },
+  {
+   "id": "Rtrs3IotnJw",
+   "title": "Can This Simple 2-Indicator Gold Trading Strategy Actually Work? | XAUUSD",
+   "channel": "TakePropips Trading Solutions",
+   "channelId": "UC005Ccc15JWbKXp2KFXz5Rg",
+   "minutes": 4,
+   "views": 286,
+   "queries": [
+    "XAUUSD 15m supertrend strategy",
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "IKMeoXnD0UI",
+   "title": "How I Made $13,000 Trading Gold 15 Minute Chart Strategy",
+   "channel": "Trade Like skillx",
+   "channelId": "UCFj7woQ-cugHEenff78hskw",
+   "minutes": 15,
+   "views": 87,
+   "queries": [
+    "XAUUSD trend continuation strategy 15 minute",
+    "XAUUSD 15 minute trading system"
+   ]
+  },
+  {
+   "id": "ky8PMGNGpho",
+   "title": "PRO RSI Settings for GOLD Day Trading | 💰15M–30M Timeframes",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy",
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "YHBaEjZ4opU",
+   "title": "RSI Advanced Strategy for Intraday & Swing Trading | Secret Techniques You Won’t Find Elsewhere",
+   "channel": "",
+   "channelId": "",
+   "minutes": 27,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy",
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "Hh3yBjZrOjg",
+   "title": "Stochastic RSI Trading Strategy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy",
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "EN6dVFK6YhM",
+   "title": "Best Indicator for Gold Trading: The Only 3 You Need (Beginner to Pro)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 10,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy",
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "bQP-hyXwHTU",
+   "title": "#1 PARABOLIC SAR Trading Strategy: FOR PROS",
+   "channel": "",
+   "channelId": "",
+   "minutes": 16,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic",
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "e-QmGJU1XYc",
+   "title": "The Only Trading Strategy You'll Ever Need",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 9,
+   "views": 2468676,
+   "queries": [
+    "gold trading strategy 2025 rules"
+   ]
+  },
+  {
+   "id": "Xu8d1K9SMsA",
+   "title": "Fibonacci Trading Course: 3 Advanced Stategies Revealed",
+   "channel": "Trade Prime",
+   "channelId": "UC6L_ZtUQqoeISYDvXxEsQvQ",
+   "minutes": 19,
+   "views": 1348148,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "HYCdwPCLc8U",
+   "title": "The Only Trading Strategy You Need To Be Profitable | Swing Trading",
+   "channel": "fxalexg ",
+   "channelId": "UCgPeeHdxYRal0HTNeAkjqLg",
+   "minutes": 18,
+   "views": 1326529,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "m-G1ag77aVc",
+   "title": "The PERFECT ENTRY Strategy That Will 10x Your Results...",
+   "channel": "JeaFx",
+   "channelId": "UC1Jp-8YnEz3pjPkhCC555gA",
+   "minutes": 18,
+   "views": 1130748,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "bIdCX0d0FN4",
+   "title": "How to use FIBONACCI RETRACEMENT (MY SECRET)",
+   "channel": "Umar Punjabi",
+   "channelId": "UCJsptLfnA0JQUU8Hs0Qqakw",
+   "minutes": 19,
+   "views": 1081727,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "FsrKOqRlXMo",
+   "title": "Master The ATR Indicator (Most Useful Indicator On The PLANET!)",
+   "channel": "The Trading Channel (The Trading Channel)",
+   "channelId": "UCGL9ubdGcvZh_dvSV2z1hoQ",
+   "minutes": 23,
+   "views": 1050297,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "cfOITddizSc",
+   "title": "Fibonacci Retracement Trading For Beginners (Go Pro FAST!)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 9,
+   "views": 1010055,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "KsUCmWpyqh8",
+   "title": "ULTIMATE Bollinger Bands Trading Course (INSANELY ACCURATE)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 20,
+   "views": 927702,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "tM1o5Zii0qI",
+   "title": "Fibonacci Trading Full Course, Retracement, Extension, Entries & Targets",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 50,
+   "views": 774786,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "ADnslyKOwFE",
+   "title": "STEAL This INSANE Simple 90% Win Rate Trading Strategy (1:20+ RR) - TG Capital",
+   "channel": "Chart Fanatics",
+   "channelId": "UC2GyeAMRDA4cRIiISejML2g",
+   "minutes": 48,
+   "views": 769020,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "OwvElpGjLKI",
+   "title": "How to Backtest a Trading Strategy on Tradingview",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 8,
+   "views": 758878,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "7Ds9djcEKB4",
+   "title": "BEST Day Trading Strategy for Beginners (with ZERO experience)",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 9,
+   "views": 717931,
+   "queries": [
+    "gold trading strategy 2025 rules"
+   ]
+  },
+  {
+   "id": "LJF3frcDgRM",
+   "title": "Intro to Swing Trading Stocks: Strategies and Indicators",
+   "channel": "Charles Schwab",
+   "channelId": "UCToe3dspZyw2L_JY-JmP3Mw",
+   "minutes": 7,
+   "views": 676716,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "LBQIkLkU8WY",
+   "title": "ATR Indicator Secrets: Powerful Strategies to Profit in Bull & Bear Markets",
+   "channel": "Rayner Teo",
+   "channelId": "UCFSn-h8wTnhpKJMteN76Abg",
+   "minutes": 29,
+   "views": 659319,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "dgfQkFSzhiY",
+   "title": "VWAP Trading Strategy Crash Course - BEST Day Trading Indicator",
+   "channel": "Humbled Trader",
+   "channelId": "UCcIvNGMBSQWwo1v3n-ZRBCw",
+   "minutes": 43,
+   "views": 642789,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "SMPIxMLF-2w",
+   "title": "HEIKIN ASHI + EMA TRADING STRATEGY - 100%  WIN RATE",
+   "channel": "exTRADING",
+   "channelId": "UCz7CM_HNmvld-Q1UBgm-fIQ",
+   "minutes": 5,
+   "views": 642242,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "W_2LWsTpVqg",
+   "title": "Forex and Gold Advanced Course",
+   "channel": "Booming Bulls",
+   "channelId": "UC2sIhf108S02F0Qlb2a88eQ",
+   "minutes": 45,
+   "views": 627051,
+   "queries": [
+    "gold trading strategy 2025 rules"
+   ]
+  },
+  {
+   "id": "cnHZIxHFtXo",
+   "title": "🔴 The Only \"ICHIMOKU CLOUD\" Day Trading Strategy You Will Ever Need (FULL TUTORIAL)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 14,
+   "views": 612028,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "RvO3iQjXui0",
+   "title": "How to trade continuations - Full Course",
+   "channel": "JeaFx",
+   "channelId": "UC1Jp-8YnEz3pjPkhCC555gA",
+   "minutes": 39,
+   "views": 578000,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "V-dnip2p3O4",
+   "title": "Trading Up-Close: Stop and Stop-Limit Orders",
+   "channel": "Charles Schwab",
+   "channelId": "UCToe3dspZyw2L_JY-JmP3Mw",
+   "minutes": 4,
+   "views": 552720,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "O5oortK3IAE",
+   "title": "ULTIMATE Ichimoku Cloud Trading Strategy (PRO INSTANTLY)",
+   "channel": "Wysetrade",
+   "channelId": "UC32oVb-nfyRBNlWzUw3dC5Q",
+   "minutes": 22,
+   "views": 543463,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "RjR2kTErlq4",
+   "title": "Smart Money Concepts: How I Combine Liquidity Sweeps, FVGs & Order Blocks (Full Strategy)",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 13,
+   "views": 533707,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "hgu-8ODzb6c",
+   "title": "Only Trade These 4 Hours: My Proven Strategy for Forex Profits",
+   "channel": "Umar Punjabi",
+   "channelId": "UCJsptLfnA0JQUU8Hs0Qqakw",
+   "minutes": 12,
+   "views": 525221,
+   "queries": [
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "iL76k2A9ono",
+   "title": "The ULTIMATE Fibonacci Retracement Tool Guide - Best Tips & Tricks",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 12,
+   "views": 505487,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "oc2zqnvsqi0",
+   "title": "3 Key Tips for Trading Gold!",
+   "channel": "TraderNick",
+   "channelId": "UCPCPE5MoI7DS1WiVB_-mzNw",
+   "minutes": 9,
+   "views": 483221,
+   "queries": [
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "s2GmnJPa6Ek",
+   "title": "Anchored VWAP: The Only Trading Tool You Need",
+   "channel": "Trade Prime",
+   "channelId": "UC6L_ZtUQqoeISYDvXxEsQvQ",
+   "minutes": 15,
+   "views": 463646,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "txXUUeMDos8",
+   "title": "How To Know Where to Set Your Stop Loss",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 7,
+   "views": 458028,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "5MFXsjZGkDQ",
+   "title": "How To Trade Fibonacci In 2026",
+   "channel": "Tom Crown",
+   "channelId": "UCiuD3eNaZ95eSXImp_eSIww",
+   "minutes": 9,
+   "views": 452355,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "W5Irol-rTsU",
+   "title": "Easy Trading Strategy for Beginners in 2026 | Perfect for Students & Job Holders.",
+   "channel": "The Trading School",
+   "channelId": "UCUzGUWt1zx8krC5i3Lzv7rA",
+   "minutes": 17,
+   "views": 443989,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "TUke1NybhrM",
+   "title": "Best Top Down Analysis Strategy (SMC + Price Action)",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 15,
+   "views": 431103,
+   "queries": [
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "iHVomaO4hP8",
+   "title": "Best SMC Entry Techniques for Low-Risk Trades. #smc #forex #financialfreedom",
+   "channel": "HCNFXACADEMY",
+   "channelId": "UCo0X0qtUcTP0Y4j_dIP10Mg",
+   "minutes": 37,
+   "views": 412691,
+   "queries": [
+    "XAUUSD trend continuation strategy 15 minute"
+   ]
+  },
+  {
+   "id": "CkBH4qlgmaA",
+   "title": "Heikin Ashi Strategy **Best for Swing Trading**",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 11,
+   "views": 399479,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "dfijk5dkito",
+   "title": "The Best ATR Indicator for Setting Stoploss",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 8,
+   "views": 389216,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "fyQYWLttyW0",
+   "title": "Proven to Work VWAP Trading Strategy to MAGNIFY Your PROFITS",
+   "channel": "Bybit Learn Official",
+   "channelId": "UCxN-vHggV1YARdNnzwV4sUg",
+   "minutes": 17,
+   "views": 381840,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "9e7OUfKTw6Y",
+   "title": "Ichimoku Trading Was Hard, Until I Found This Powerful Strategy (Cloud Trading Strategies)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 16,
+   "views": 375195,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "4cT8WTyxhYY",
+   "title": "I Reveal My Reversal Strategy [AMAZING]",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 10,
+   "views": 374328,
+   "queries": [
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "zm2CyPrD5Uk",
+   "title": "High-Quality Fair Value Gap Trading Strategy",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 13,
+   "views": 372130,
+   "queries": [
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "5yVnbVE-vZ0",
+   "title": "CPR Pivot Points: The Biggest Secret They Keep From You",
+   "channel": "Switch Stats",
+   "channelId": "UCEkVJGsIpaiJpEm8wtOBauA",
+   "minutes": 10,
+   "views": 365863,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "JL7HdUKRxfI",
+   "title": "The Only Swing Trading Video Beginners will Ever Need! (Step by Step Guide)",
+   "channel": "Trade with Pat",
+   "channelId": "UC04-HvUvHG4hpMnQx07ObYQ",
+   "minutes": 20,
+   "views": 354442,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "iBbbLJO6-kk",
+   "title": "If You Want to Win at Trading, Enter and Exit This Way",
+   "channel": "Day Trading Addict",
+   "channelId": "UCeuG9uHlLCW9zDBu_1hmvRg",
+   "minutes": 17,
+   "views": 350598,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "yfMOm98W-Pk",
+   "title": "🔴 Once you SEE this EMA signal… you can’t UNSEE it",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 23,
+   "views": 336401,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "rr8gRzM4Ngk",
+   "title": "BEST Parabolic SAR Indicator Strategy for Daytrading Crypto, Forex & Stocks (High Profit Strategy)",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 11,
+   "views": 332922,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "Jn3P-SSCiRU",
+   "title": "The Only BOLLINGER BANDS Strategies You Will Ever Need",
+   "channel": "Trade Prime",
+   "channelId": "UC6L_ZtUQqoeISYDvXxEsQvQ",
+   "minutes": 11,
+   "views": 331085,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "E_m8LwjiL30",
+   "title": "This is why smart traders prefer higher timeframes",
+   "channel": "Tori Trades",
+   "channelId": "UC0ep2A36j7gTFdqW2Yvngbg",
+   "minutes": 9,
+   "views": 328418,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "GR-D8nqzJvI",
+   "title": "How to Turn Any TradingView Indicator into a Profitable Strategy with ChatGPT! (Step-by-Step Guide)",
+   "channel": "FRZ Trading",
+   "channelId": "UCliEGErjGNysQIVr5kvrKlQ",
+   "minutes": 5,
+   "views": 324116,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "1dUx8c62x4s",
+   "title": "How To Use The Average True Range For Beginners (MUST KNOW SECRETS)",
+   "channel": "The Trading Channel (The Trading Channel)",
+   "channelId": "UCGL9ubdGcvZh_dvSV2z1hoQ",
+   "minutes": 15,
+   "views": 301822,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "5v62y75DcQ4",
+   "title": "20 EMA High & Low Trading Strategy – (Step-by-Step Guide)",
+   "channel": "GeekOnDaily",
+   "channelId": "UCfNDZqsoNS8J6OfIabg52rw",
+   "minutes": 9,
+   "views": 294142,
+   "queries": [
+    "XAUUSD 1 hour EMA 20 50 strategy"
+   ]
+  },
+  {
+   "id": "Rw7j9rm888Y",
+   "title": "🔴 Best \"EMA Parabolic SAR\" Trading Strategy | Insanely Simple & Profitable Forex & Stocks Trading",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 10,
+   "views": 288324,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "BNd9SSOnskc",
+   "title": "VWAP Indicator Strategy for Profitable Intraday Trading | Learn Technical Analysis Malayalam Ep 60",
+   "channel": "Sharique Samsudheen",
+   "channelId": "UC9CKy1ai9qI8p6_Oh0Qa3Rg",
+   "minutes": 25,
+   "views": 287317,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "GDaxZhmzPVM",
+   "title": "Only 1% Traders have Mastered MACD | Complete analysis",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 27,
+   "views": 266094,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "bTjA_RcYEHQ",
+   "title": "Mastering Pivot Points Like a Pro | Urban Forex",
+   "channel": "Urban Forex",
+   "channelId": "UCUy6cn93Nijaz1_Q_tbrPDg",
+   "minutes": 47,
+   "views": 255958,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "HAHCo-554uo",
+   "title": "Ichimoku Cloud Explained: Read Any Chart in One Glance (Part 1)",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 43,
+   "views": 252395,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "k-X0164r66U",
+   "title": "The 2 Swing Trading Strategies That Made me Millions",
+   "channel": "TheOneLanceB",
+   "channelId": "UCzksXiC-Ju-DTIZmMiaOVfQ",
+   "minutes": 13,
+   "views": 248190,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "H9eILCI5nJo",
+   "title": "Ichimoku Cloud: What It Means and How to Use It",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 9,
+   "views": 245098,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "1qLhnuy60dk",
+   "title": "Best Scalping Timeframe - 1 min - 3 min - 5 min - 15min",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 4,
+   "views": 244671,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "VhPz82M_9tg",
+   "title": "STOP Losing: The Real Reason Your Trades Reverse 90% of the Time (Secret Indicator Revealed)",
+   "channel": "Umar Punjabi",
+   "channelId": "UCJsptLfnA0JQUU8Hs0Qqakw",
+   "minutes": 8,
+   "views": 242271,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "qRtXQ97V5vU",
+   "title": "Trading SECRETS: How To Enter Like a Pro *2 Entry Models*",
+   "channel": "JeaFx",
+   "channelId": "UC1Jp-8YnEz3pjPkhCC555gA",
+   "minutes": 7,
+   "views": 238721,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "R2X7AgWI4QQ",
+   "title": "The 1H Pattern Nobody Talks About — 1H, 1M Strategy",
+   "channel": "pipwhiz",
+   "channelId": "UCTWZZB8OUujGyqt4TBjVy0A",
+   "minutes": 20,
+   "views": 236131,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "rbcLFn07z4k",
+   "title": "Perfect Entry Strategy For Smart Money Concepts | High Probability Entries In SMC & ICT",
+   "channel": "MS Trading",
+   "channelId": "UCmpuGAfQQ0ljdBiVxieAENg",
+   "minutes": 44,
+   "views": 235226,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "hcWHi4df2lI",
+   "title": "Mastering Pivot Points - All Pivot Points Strategies(Must Watch)",
+   "channel": "Trading Nerds",
+   "channelId": "UCFRXrLa9I1-SDksAh2A3eTA",
+   "minutes": 15,
+   "views": 224520,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "JjGH92Zdw1Y",
+   "title": "\"Heikin Ashi\" Are The Easiest Way To Become Profitable FAST",
+   "channel": "Jooviers Gems",
+   "channelId": "UCYcMY5CPgjwtkBGj21341Vg",
+   "minutes": 17,
+   "views": 219475,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "1sdYRBpthnM",
+   "title": "Easy MONEY With Easy 1-Minute Scalping Strategy [Most Accurate Signals Ever]",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 10,
+   "views": 211490,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "FFNQ1PyoNLo",
+   "title": "I Make 6 FIGURES A Trade Using ONLY This Fibonacci Retracement Strategy",
+   "channel": "Asia Forex Mentor – Ezekiel Chew",
+   "channelId": "UCkfxUoN3MoZosHVA3Ugambg",
+   "minutes": 22,
+   "views": 206814,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "Pdpcy_FGV7I",
+   "title": "Day Trading Strategy For Pivot Points Traders (Forex Trading System For Beginners)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 9,
+   "views": 202683,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "kfOOr5oQkBk",
+   "title": "Highly Profitable Day Trading Strategy: Heikin Ashi + Parabolic Sar + EMA",
+   "channel": "Trading Journal",
+   "channelId": "UCVnTVr3lGr1Z0_7DtWQ-gWA",
+   "minutes": 8,
+   "views": 199249,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "aNRZG4yPs0c",
+   "title": "🔴 9-12-26 EMA-MACD SCALPING Strategy - One of The Best Absolute Methods for Trading (FULL TUTORIAL)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 14,
+   "views": 197671,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "s4ZKUNuCd6s",
+   "title": "The Most Powerful Fibonacci Setup for Beginner Traders in 2026 | Golden Phantom",
+   "channel": "The Trading School",
+   "channelId": "UCUzGUWt1zx8krC5i3Lzv7rA",
+   "minutes": 15,
+   "views": 195753,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "fd1gLJCznL0",
+   "title": "I Tested UT BOT ALERTS TradingView Strategy for an ENTIRE MONTH",
+   "channel": "Trades By Mo",
+   "channelId": "UCLOW877VVPi7BBGUqQ6bWeg",
+   "minutes": 7,
+   "views": 193885,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "wodJgZRYII4",
+   "title": "Pivot Points Basic To Advanced Strategies | Hindi |",
+   "channel": "PhyZan",
+   "channelId": "UCFBdqcViAQitMIWYMDEuIvA",
+   "minutes": 36,
+   "views": 185236,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "749DyLprirs",
+   "title": "How To Set A Correct Stop Loss And Avoid Stop Hunting (Video 9 Of 12)",
+   "channel": "Rayner Teo",
+   "channelId": "UCFSn-h8wTnhpKJMteN76Abg",
+   "minutes": 12,
+   "views": 185131,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "t_QgbVfAVPc",
+   "title": "1 HOUR Candle - ये आपको कोई नहीं सिखाएगा",
+   "channel": "PaisaToBanega",
+   "channelId": "UCbO3u2wkdFXl_LcHSFOzGQA",
+   "minutes": 30,
+   "views": 183653,
+   "queries": [
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "MEFws0iLTMA",
+   "title": "Pivot Point Trading Strategy Explained",
+   "channel": "Tradeciety.com",
+   "channelId": "UC9qrrcSPGThjS_YfuX_RGag",
+   "minutes": 5,
+   "views": 182905,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "aRiLCgpHUnc",
+   "title": "The Only 3 GOLD Trading Patterns That Works (Step-by-Step Guide)",
+   "channel": "Tony snip3r",
+   "channelId": "UCDYdjcFANlYjy7p9N0qrAlA",
+   "minutes": 17,
+   "views": 179513,
+   "queries": [
+    "gold trading strategy 2025 rules"
+   ]
+  },
+  {
+   "id": "cReaqWRtd_I",
+   "title": "The BEST Heikin Ashi Trading Guide You'll EVER FIND",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 17,
+   "views": 176155,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "-QkFsIBmqSA",
+   "title": "The BEST Support & Resistance Trading Strategy (17 Year Professional)",
+   "channel": "Trade with Pat",
+   "channelId": "UC04-HvUvHG4hpMnQx07ObYQ",
+   "minutes": 15,
+   "views": 175847,
+   "queries": [
+    "gold trading strategy 2025 rules"
+   ]
+  },
+  {
+   "id": "wAxOa0XIUto",
+   "title": "Pivot Points, VWAP and EMA: Intraday Price Action Analysis for Nifty",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 32,
+   "views": 173983,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "omiWhaIMpJM",
+   "title": "The HEIKIN ASHI Trading Strategy (Best Settings & TradingView Setup)",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 17,
+   "views": 170875,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "TSffAeDxoiw",
+   "title": "The Most Powerful Fibonacci Trading Strategy (Smart Money Edition)",
+   "channel": "Pro Trading School",
+   "channelId": "UCB5dISM93_Vr5i5AvZgTGFg",
+   "minutes": 22,
+   "views": 166261,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "rbDxGIXG8Jk",
+   "title": "Heikin Ashi RSI: This 1 Minute Scalping Trading Strategy Makes 1741% In Profit",
+   "channel": "TradeIQ ",
+   "channelId": "UClZ5L3WaEnQE0eERGMtmhlA",
+   "minutes": 10,
+   "views": 165438,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "di_UoCcHen8",
+   "title": "The BEST Asian Session Trading Strategy for Gold (Simple & Proven)",
+   "channel": "Peachy Investor",
+   "channelId": "UCr9PVIuy5OEsu8QxqQ5AaVg",
+   "minutes": 40,
+   "views": 161974,
+   "queries": [
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "9ZkKToXediU",
+   "title": "Crazy Daily Candle Close Strategy to Quit Your Day Job!  🥰🔥",
+   "channel": "FX Trading Hub",
+   "channelId": "UCkINECqRiZOnqhzhQ-5TjLg",
+   "minutes": 18,
+   "views": 159554,
+   "queries": [
+    "XAUUSD daily open strategy"
+   ]
+  },
+  {
+   "id": "pAqir3dQfQs",
+   "title": "I Backtested 10 Viral YouTube Trading Strategies (Only 1 Made Money on Every Market)",
+   "channel": "BACKTEST THE HYPE",
+   "channelId": "UCllze4XDBfSqsimOf2Vcqrw",
+   "minutes": 8,
+   "views": 159314,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "wmc4wkT1gb8",
+   "title": "CPR Trading Strategy That Made Gomathi Shankar a Successful Trader",
+   "channel": "Upsurge Club",
+   "channelId": "UCQQojT_AmVWGb4Eg-QniuBA",
+   "minutes": 48,
+   "views": 152715,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "Ssf3yOJvf2I",
+   "title": "Trade Gold Futures with This Standard Deviation Strategy | Futures Trading Strategy",
+   "channel": "IBBM Academy",
+   "channelId": "UCo3lgUBXbJR7ngT3NwTyPIg",
+   "minutes": 40,
+   "views": 151727,
+   "queries": [
+    "gold trading strategy 2025 rules"
+   ]
+  },
+  {
+   "id": "tPxdzR8n2-o",
+   "title": "Ichimoku Cloud Trading | Ichimoku Cloud Entry And Exit Criteria | Bazaar Ke Mahir| BKM",
+   "channel": "Bazaar Ke Mahir and AbhishekXTrades",
+   "channelId": "",
+   "minutes": 24,
+   "views": 151569,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "iMmePmSltWw",
+   "title": "BACKTESTING 100x SuperTrend Indicator Strategy 85% Win Rate ??? || TradingView Indicator Backtest",
+   "channel": "Forex Sarjana",
+   "channelId": "UCWeDiYmXtJgZTd4YB2zWP3A",
+   "minutes": 11,
+   "views": 149093,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "hZHwYFsln_U",
+   "title": "Master Fibonacci Retracement: Reversal & Continuation Setups",
+   "channel": "Smart Risk",
+   "channelId": "UCX_LoZNPSLM4pm31TKDB6jw",
+   "minutes": 15,
+   "views": 143679,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "X1gtbGZHJJM",
+   "title": "I Tried The Super Accurate MACD Trading Strategy",
+   "channel": "Chad Trades",
+   "channelId": "UCbt25w_cMLEoDSn2qEhqO6w",
+   "minutes": 12,
+   "views": 143498,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "pd85tVv7ynk",
+   "title": "ATR Indicator Secrets! How To Use ATR Indicator?",
+   "channel": "Trading with Groww",
+   "channelId": "UC9o1F_8M5B1hZ00posMaY0g",
+   "minutes": 12,
+   "views": 142577,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "I4mJ6-gPJOo",
+   "title": "MACD Indicator Explained: 2 Advanced Strategy",
+   "channel": "Price Lesson हिंदी",
+   "channelId": "UCdNc-81q_LeJ0ErrAOYEELQ",
+   "minutes": 4,
+   "views": 139869,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "4rCZn2Qi_NQ",
+   "title": "The Easiest Fibonacci Retracement Strategy for Big Profits (Perfect for All Traders)",
+   "channel": "Pro Trading School",
+   "channelId": "UCB5dISM93_Vr5i5AvZgTGFg",
+   "minutes": 12,
+   "views": 137556,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "aRUismWDV40",
+   "title": "5-Min High Accuracy Pivot Points & Bollinger Bands Strategy for Intraday Traders",
+   "channel": "CoinDCX and adib noorani",
+   "channelId": "",
+   "minutes": 25,
+   "views": 131661,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "JRiiQWeooMc",
+   "title": "Market Mechanics Ep 20: Where to Place Your Stop Loss & Take Profit",
+   "channel": "Brad Goh (The Trading Geek) and 2 more",
+   "channelId": "",
+   "minutes": 21,
+   "views": 128389,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "3U2phEBklFk",
+   "title": "📈📉 RSI & Bollinger Bands: The ULTIMATE Mean Reversal Trading Strategy 🎯🎯🎯 (High Probability Setups)",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 33,
+   "views": 127597,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "CniaInMpugI",
+   "title": "Trading Pivot Points With A Twist (Central Pivot Range Strategy For Forex & Stock Market)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 11,
+   "views": 126424,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "l5VVp4xvqpA",
+   "title": "I Found a SECRET Method that Perfectly PREDICTS Reversals! [Nobody Knows This Strategy!]",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 6,
+   "views": 125273,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "HUB9PSBudwM",
+   "title": "Ichimoku Cloud Trading Strategy in Hindi | No Loss Strategy",
+   "channel": "The Brain Titans",
+   "channelId": "UC40f8_PO3IawJPM1-sV7gXw",
+   "minutes": 5,
+   "views": 123271,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "I3104laFiCA",
+   "title": "Watch this before you trade Gold again. #forex #xauusd",
+   "channel": "HCNFXACADEMY",
+   "channelId": "UCo0X0qtUcTP0Y4j_dIP10Mg",
+   "minutes": 20,
+   "views": 121168,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "mKNeAQXINio",
+   "title": "Master VWAP Trading Strategy in 8 Minutes",
+   "channel": "TopDogTrading",
+   "channelId": "UCcjyImdSWDTCGCa7G24faIQ",
+   "minutes": 8,
+   "views": 119030,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "vvXX2ycveuw",
+   "title": "The Simple MACD Strategy to Spot Big Winners Early (5,712% Example)",
+   "channel": "Ross Cameron - Warrior Trading",
+   "channelId": "UCBayuhgYpKNbhJxfExYkPfA",
+   "minutes": 32,
+   "views": 118655,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "nxBbXXMZq8I",
+   "title": "Pivot Point Trading Strategy 🔥 | Best Intraday Setup for Beginners | Stock Market Tips in Hindi",
+   "channel": "King Research Academy",
+   "channelId": "UCKEwC0TszMVyyPwQNuG2Geg",
+   "minutes": 13,
+   "views": 118352,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "ktkqq7QsN9Q",
+   "title": "Stop Using VWAP Wrong: The One Trick That Saved My Account",
+   "channel": "Trader Drysdale",
+   "channelId": "UCxGX_A0NZ-NP06072FcF4sw",
+   "minutes": 24,
+   "views": 117468,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "bkSS_kPCctQ",
+   "title": "Trading With Fibonacci Pivot Points Made Easy (Forex & Stock Market Strategy For Beginners)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 11,
+   "views": 117316,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "G89oF-uMtNE",
+   "title": "BEST Ichimoku Cloud Strategy for Daytrading Forex & Stocks (Ichimoku Explained)",
+   "channel": "Data Trader",
+   "channelId": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+   "minutes": 9,
+   "views": 117139,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "MXwid8vNPmg",
+   "title": "Intraday Trading Golden Rules | Intraday Trading Rules in Hindi",
+   "channel": "Stock Dictionary.",
+   "channelId": "UC8wdJvi3u2hJfdST5AMVvQg",
+   "minutes": 7,
+   "views": 116878,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "MiqUQ4P2cpI",
+   "title": "With THIS Settings of EMA, It's EASY to Find Accurate Buy/Sell Signals!",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 12,
+   "views": 115894,
+   "queries": [
+    "XAUUSD 1 hour EMA 20 50 strategy"
+   ]
+  },
+  {
+   "id": "zJf5B5haBjc",
+   "title": "I Gave Claude AI Full Access to TradingView… The Scalping Strategy It Built Was Insane",
+   "channel": "Trading with DaviddTech",
+   "channelId": "UC7NJLsf6IonOy8QI8gt5BeA",
+   "minutes": 14,
+   "views": 106923,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "SbKjSvIL3kM",
+   "title": "Pivot Points With Accumulation/Distribution Trading Strategy Tested 100 Times",
+   "channel": "Trade Pro",
+   "channelId": "UCrXjzUN6EtlyhaaAerbPfkQ",
+   "minutes": 9,
+   "views": 106744,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "tBnP2wFuxTk",
+   "title": "Gold Does This Every Morning at 3 AM While You’re Asleep (Most Traders Miss It)",
+   "channel": "BKTraders - Boris Schlossberg",
+   "channelId": "UCQwqJIxI3fhZVym9BLBAmMg",
+   "minutes": 15,
+   "views": 105829,
+   "queries": [
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "GIn-X89vGaA",
+   "title": "Pivot point strategy | How to use pivot points in trading? | New trading strategy |",
+   "channel": "Anant Ladha",
+   "channelId": "UCWHCXSKASuSzao_pplQ7SPw",
+   "minutes": 14,
+   "views": 104701,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "g3XV1hjCv_8",
+   "title": "I TESTED a Simple Heikin Ashi Trading Strategy - Full Tutorial with Examples (High Win-Rate)",
+   "channel": "Trading Strategy Testing",
+   "channelId": "UCWeqA6O3quJZNwZWsnZrivg",
+   "minutes": 10,
+   "views": 104472,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "xqcnV-mzW8A",
+   "title": "I Connected Claude to TradingView - This Shouldn't Be Free",
+   "channel": "Day Trading & Jesus",
+   "channelId": "UCS5_gAI-iB-aw6_kihiU_FQ",
+   "minutes": 21,
+   "views": 102832,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "rwD2xxUpt7c",
+   "title": "My Exact Asia Session Trading Strategy (I Made Over $30K in 2 Weeks)",
+   "channel": "Fit Mom Trader",
+   "channelId": "UCQVPFO5plv20WVSQjDgyHZw",
+   "minutes": 12,
+   "views": 100090,
+   "queries": [
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "--jF8fTYN5o",
+   "title": "Bollinger Band & Relative Strength Index Strategy that works wonders (MUST WATCH)",
+   "channel": "FxScouts",
+   "channelId": "UCVPQUtPu_R4d4yO2l8f-q2w",
+   "minutes": 6,
+   "views": 97162,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "x1ydP8bC7OE",
+   "title": "The 4H Pattern NOBODY Talks About (4H, 15M Strategy)",
+   "channel": "Omar Agag",
+   "channelId": "UC1kbp4IVrNLyE6jbDcELb-A",
+   "minutes": 19,
+   "views": 95967,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "mfarUX0sm7k",
+   "title": "Is Bollinger Bands Indicator + RSI Trading Strategy Profitable? - Full Tutorial with Trade Examples",
+   "channel": "Trading Strategy Testing",
+   "channelId": "UCWeqA6O3quJZNwZWsnZrivg",
+   "minutes": 10,
+   "views": 93526,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "h5FykkU_qOA",
+   "title": "My 15-Min Forex Scalping Strategy EXPOSED With 75-85% Winrate!",
+   "channel": "Tradesharpe",
+   "channelId": "UCl_kgnFsEqCsXiqRowBCpZA",
+   "minutes": 16,
+   "views": 93372,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "l6NcKYG7FY8",
+   "title": "How to Do Your First Automated Backtest on TradingView",
+   "channel": "Trading Heroes",
+   "channelId": "UC8Bc7VF3LmCVFX83pJ-ZFcA",
+   "minutes": 7,
+   "views": 92197,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "lIXUuq9XSKM",
+   "title": "Use MACD Like This and See the Result! Nobody Knows This Secret Method!",
+   "channel": "Soheil PKO",
+   "channelId": "UC7QqMi_dhkGuFaA0TrYJTAw",
+   "minutes": 9,
+   "views": 89305,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "Hy6IFFizAs4",
+   "title": "ICT True Day Open & Mid Day Open Strategy | Most Powerful Intraday Setup Explained Simply",
+   "channel": "MS Trading",
+   "channelId": "UCmpuGAfQQ0ljdBiVxieAENg",
+   "minutes": 44,
+   "views": 85481,
+   "queries": [
+    "XAUUSD daily open strategy"
+   ]
+  },
+  {
+   "id": "RleN2xbGBnc",
+   "title": "I Tested a Parabolic SAR Trading Strategy 100 Times 🤔",
+   "channel": "Trading Strategy Testing",
+   "channelId": "UCWeqA6O3quJZNwZWsnZrivg",
+   "minutes": 10,
+   "views": 83267,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "QYKwuIgA270",
+   "title": "The Only VWAP Video Your Ever Need",
+   "channel": "deepcharts™",
+   "channelId": "UCgom07TeQBQ2wKxHbgN8cow",
+   "minutes": 16,
+   "views": 81330,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "ttIYwcFSLXE",
+   "title": "How to Trade Gold Like a Pro – Stop Losing Money",
+   "channel": "Tony snip3r",
+   "channelId": "UCDYdjcFANlYjy7p9N0qrAlA",
+   "minutes": 15,
+   "views": 78279,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "2lspEDmqlD8",
+   "title": "15-Minute Intraday Trading Strategy 😱 Liquidity Sweep Setup 🔥 | Harsh Bhagat",
+   "channel": "Harsh Bhagat",
+   "channelId": "UCf4Fz3WKKeMuNtistrqwPyQ",
+   "minutes": 26,
+   "views": 77796,
+   "queries": [
+    "gold intraday strategy hindi 15 minute"
+   ]
+  },
+  {
+   "id": "SF4_BAEz9jg",
+   "title": "*NEW* Gold Trading Strategy That Works Everyday! (High Winrate)",
+   "channel": "Faiz SMC",
+   "channelId": "UC9N9JnSg9aL2w4D0kITQcaw",
+   "minutes": 13,
+   "views": 77367,
+   "queries": [
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "7ooVl0tqhNE",
+   "title": "Liquidity Strategy For Gold || Major Liquidity Sweep - Pranjal Pratap Singh",
+   "channel": "Trade Time With Pranjal ",
+   "channelId": "UC5Pug1yQPkk3FG9ii04kVCg",
+   "minutes": 21,
+   "views": 75071,
+   "queries": [
+    "gold intraday strategy hindi 15 minute"
+   ]
+  },
+  {
+   "id": "4cZVXum12Tk",
+   "title": "Why Pro Traders Use Pivot Points (And You DONT!)",
+   "channel": "Tom Crown",
+   "channelId": "UCiuD3eNaZ95eSXImp_eSIww",
+   "minutes": 6,
+   "views": 72550,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "IlfFo_3exos",
+   "title": "The Only Fibonacci Video You'll Ever Need",
+   "channel": "BrandonTrades",
+   "channelId": "UCNuU4q4XLKyqAHQ3-zwHIkw",
+   "minutes": 15,
+   "views": 70565,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "p1RHAA7gAf0",
+   "title": "Expongo Los 5 Secretos Ocultos De Las Bandas De Bollinger",
+   "channel": "Alex Ruiz",
+   "channelId": "UCKP8me8NRKaGZZHAuKSSuvA",
+   "minutes": 15,
+   "views": 68634,
+   "queries": [
+    "XAUUSD donchian keltner squeeze strategy"
+   ]
+  },
+  {
+   "id": "d2WPhrRuXMg",
+   "title": "SSL Hybrid Advanced Indicator With Zero Losses On Tradingview | Powerful Buy/Sell Signals",
+   "channel": "TRADING OF DK",
+   "channelId": "UCboibG5_8646-4qE5plMbaA",
+   "minutes": 8,
+   "views": 68552,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "YIaga0UvsiQ",
+   "title": "STEAL this ICT Gold Trading Strategy & Pass Your Challenges (XAUUSD)",
+   "channel": "The Trading Tiger",
+   "channelId": "UChn5jFwD9VBWkTGK1U3SNSw",
+   "minutes": 9,
+   "views": 67295,
+   "queries": [
+    "XAUUSD daily open strategy"
+   ]
+  },
+  {
+   "id": "R_GpzpGxiR8",
+   "title": "The SuperTrend Is Broken — This FREE Indicator Fixes It!",
+   "channel": "AlgoTrade Pro",
+   "channelId": "UC1DSaMtiJf1w7yOEI1ePkuQ",
+   "minutes": 6,
+   "views": 66527,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "71UjAMeScyk",
+   "title": "🔴 All Traders WANT This EASY INDICATOR & TRICK... (Full Tutorial: Beginner To Advanced)",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 13,
+   "views": 64003,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "qvAHgzcmbaI",
+   "title": "No loss Parabolic sar strategy for intraday live trading (1)",
+   "channel": "ajay raipuriya",
+   "channelId": "UCv7_8_HnXAadqvcMEaMiXRg",
+   "minutes": 12,
+   "views": 63619,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "QClj7uQ8hqo",
+   "title": "Ichimoku Cloud Trading Strategy: The Only 3 Setups You Need",
+   "channel": "Bharat Jhunjhunwala",
+   "channelId": "UCiyqiag20iAsOwL9SHJMQ4g",
+   "minutes": 34,
+   "views": 63188,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "HzkU6cbcI1o",
+   "title": "Ultimate ATR Indicator Strategy For Day Trading & Scalping",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 11,
+   "views": 61480,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "q-GRJGv_QdY",
+   "title": "Groww Me Gold Me Trading Kaise Kare - How To Trade In Commodities In Groww 2026",
+   "channel": "Trading Aur Nivesh",
+   "channelId": "UCmUnXsoghTn-6czzXtyK-qw",
+   "minutes": 10,
+   "views": 61328,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "qJ_0VhzB0kI",
+   "title": "The ONLY 2 Indicators I Used to Make $27,380 Trading",
+   "channel": "Trade with Pat",
+   "channelId": "UC04-HvUvHG4hpMnQx07ObYQ",
+   "minutes": 11,
+   "views": 61033,
+   "queries": [
+    "XAUUSD 1 hour EMA 20 50 strategy"
+   ]
+  },
+  {
+   "id": "2rhbEXH734Q",
+   "title": "Best Pivot Points Trading Strategy (Simple)",
+   "channel": "Eivindfx",
+   "channelId": "UCnGsbo6Rzzyg-Ywbzvmc8EA",
+   "minutes": 14,
+   "views": 60276,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "hzQdf5Rf0K0",
+   "title": "Pivot Point Trading Strategy (Beginner to ADVANCED Guide)",
+   "channel": "Wealth Lesson",
+   "channelId": "UCFHQ9s5jFhGQDA2f-Sck3Nw",
+   "minutes": 10,
+   "views": 60066,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "1EvDpBKjZIA",
+   "title": "100% ACCURATE Heiken Ashi + EMA & MACD SCALPING Trading Strategy, Day trading || Very High Winrate",
+   "channel": "exTRADING",
+   "channelId": "UCz7CM_HNmvld-Q1UBgm-fIQ",
+   "minutes": 8,
+   "views": 59690,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "mI63eSPLtHw",
+   "title": "My Heikin Ashi Scalping Strategy That Makes Me $18,504/Month",
+   "channel": "Jooviers Gems",
+   "channelId": "UCYcMY5CPgjwtkBGj21341Vg",
+   "minutes": 26,
+   "views": 59141,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "jUeiDKw0MD8",
+   "title": "4H Candle That PRINTS MONEY !   ( 1 M Entry Setup ) 🔥 HINDI",
+   "channel": "Logic Trading",
+   "channelId": "UC0-5xWJU8SEdz52RWN2NocA",
+   "minutes": 23,
+   "views": 58325,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "Z2uJRbkb2pA",
+   "title": "The Only VWAP Strategy I Use Every Day (15 Years of Trading)",
+   "channel": "Trader Drysdale",
+   "channelId": "UCxGX_A0NZ-NP06072FcF4sw",
+   "minutes": 16,
+   "views": 58129,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "vb0Aj5wcPhI",
+   "title": "RSI + EMA + MACD: The Ultimate Trading Combo for 2025",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 5,
+   "views": 57437,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "8V-F8s4knMY",
+   "title": "What Is Ichimoku Cloud Trading? | Ichimoku Cloud Entry And Exit Criteria | Trading With Groww",
+   "channel": "Trading with Groww",
+   "channelId": "UC9o1F_8M5B1hZ00posMaY0g",
+   "minutes": 19,
+   "views": 56918,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "qR2aK5fWDXc",
+   "title": "My Favorite Pivot Point Trading Strategy – How to Trade with CPR Trading Strategy - Full Tutorial",
+   "channel": "Trading Strategy Testing",
+   "channelId": "UCWeqA6O3quJZNwZWsnZrivg",
+   "minutes": 10,
+   "views": 56586,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "EpFv0L0sz9c",
+   "title": "The Only Ichimoku Setup I Trade (Explained in 10 Minutes)",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 10,
+   "views": 56562,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "KygCaIocmQA",
+   "title": "Ichimoku Cloud Explained: The Only Trading System You Need [Part 1]",
+   "channel": "FXStreet",
+   "channelId": "UC7xoPVyj6Av0deAoQqfeJZw",
+   "minutes": 18,
+   "views": 56521,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "MJ9ul6CdycY",
+   "title": "The 5-Minute 9 EMA + VWAP Strategy That Catches Big Crypto Moves",
+   "channel": "CoinSwitch  and Nifty Technicals by AK",
+   "channelId": "",
+   "minutes": 16,
+   "views": 56229,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "Ju-cTa_dHAk",
+   "title": "Stop Taking Trades Until You See This (Pullback)",
+   "channel": "TradingLab",
+   "channelId": "UCCbv0qixG-cyokxEY3kELtg",
+   "minutes": 10,
+   "views": 55545,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "XAY5WhsblvA",
+   "title": "🔴 The ADVANCED SIMPLIFIED \"Goichi Hosoda\" GENIUS Ichimoku and KUMO Trading Strategy",
+   "channel": "Trader DNA",
+   "channelId": "UC9aJvG8qRKxN4MgrYIX4IrQ",
+   "minutes": 11,
+   "views": 55061,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "7OafSZ3HqXI",
+   "title": "The \"2-Level\" Signal Hiding on Every Chart | Simple 50 EMA Trading Strategy",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 15,
+   "views": 54992,
+   "queries": [
+    "XAUUSD 1 hour EMA 20 50 strategy"
+   ]
+  },
+  {
+   "id": "UF1jitpkAWQ",
+   "title": "How ATR Can Make or Break Your Trading Strategy | Set Perfect Stop-Losses with ATR | Dhan",
+   "channel": "Dhan ⚡",
+   "channelId": "UCEzHCpvFWoF85UabbzKTkOQ",
+   "minutes": 19,
+   "views": 54552,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "ajsUrsg9_OI",
+   "title": "ICHIMOKU TRADING STRATEGIES| ICHIMOKU CLOUD INTRADAY TRADING STRATEGY|ICHIMOKU CLOUD INDICATOR HINDI",
+   "channel": "Equity2Commodity",
+   "channelId": "UCfJDLFYo0sSdBTGnrJGyCjw",
+   "minutes": 23,
+   "views": 53417,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "7QeiL-CiR8k",
+   "title": "Supertrend Trading Strategy Explained | Himanshu Arora",
+   "channel": "Himanshu Arora",
+   "channelId": "UCPOi4Pw3uVcJqSAeGD5mKjA",
+   "minutes": 14,
+   "views": 51986,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "e5gp010i0ss",
+   "title": "BEST MACD Trading Strategy for Scalping (Simple & Profitable)",
+   "channel": "BrightRisk Trading",
+   "channelId": "UCQY7_lwf52KdP5e2w5yPXfA",
+   "minutes": 6,
+   "views": 51820,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "hrt_CwYiPRI",
+   "title": "The Swing Trading Strategy That Made Me Profitable - Forex",
+   "channel": "realbrianh",
+   "channelId": "UCE3iVj01OUsY1diX0YtH0ZA",
+   "minutes": 21,
+   "views": 51076,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "d0kLmbKtSpg",
+   "title": "How to Use Ichimoku Cloud (Step-By-Step) – Beginner Friendly!",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 8,
+   "views": 50937,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "Yl5WCVMllC4",
+   "title": "I Coded a Supertrend Strategy Backtest - and Here Are the Results",
+   "channel": "Trading Nerd",
+   "channelId": "UCimOFJl3LbFX72m3UdLvWQg",
+   "minutes": 5,
+   "views": 49304,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "wxYzXp08qdE",
+   "title": "1 Hour Breakout USD/JPY Open Breakout Strategy 🖖",
+   "channel": "UKspreadbetting",
+   "channelId": "UCnKPQUoCRb1Vu-qWwWituGQ",
+   "minutes": 6,
+   "views": 47602,
+   "queries": [
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "ZGsVQLoCD3M",
+   "title": "Ichimoku Kinko Hyo Explained: Complete Trading Strategy for Beginners",
+   "channel": "Pro Trading School",
+   "channelId": "UCB5dISM93_Vr5i5AvZgTGFg",
+   "minutes": 18,
+   "views": 47292,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "W1maTHKXf_4",
+   "title": "This 15-Minute ICT Liquidity Sweep Trading Strategy is too Simple",
+   "channel": "SMC Trading Academy",
+   "channelId": "UCZRJ8gES0OEsVvwn_aQ5tSg",
+   "minutes": 19,
+   "views": 44176,
+   "queries": [
+    "gold intraday strategy hindi 15 minute"
+   ]
+  },
+  {
+   "id": "7y0SzD6OxQ8",
+   "title": "The Only VWAP Strategy You’ll Ever Need for Trading Futures",
+   "channel": "Trader Drysdale",
+   "channelId": "UCxGX_A0NZ-NP06072FcF4sw",
+   "minutes": 20,
+   "views": 43086,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "_m7hPHU9JXg",
+   "title": "Pivot Point Indicator Explained in Tamil | Pivot Point Trading Strategy",
+   "channel": "The Simple Trade",
+   "channelId": "UCYRB8kDbaW6a1Gufr_qwVTA",
+   "minutes": 11,
+   "views": 42545,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "QdyGbie_zg8",
+   "title": "EMA Trading Strategy in Tamil | EMA Crossover Explained for beginners",
+   "channel": "The Simple Trade",
+   "channelId": "UCYRB8kDbaW6a1Gufr_qwVTA",
+   "minutes": 8,
+   "views": 42079,
+   "queries": [
+    "XAUUSD 15 minute EMA crossover strategy"
+   ]
+  },
+  {
+   "id": "WHsuTfWZ_bc",
+   "title": "The 4H Candle Secret Nobody Talks About (4H → 15M Strategy)",
+   "channel": "The Simplified Trader",
+   "channelId": "UCZyY3tBHGPQ7FoEMLffNMeA",
+   "minutes": 23,
+   "views": 41871,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "TUHGLyuzhT0",
+   "title": "How to Trade PULLBACKS? Trading Strategy",
+   "channel": "SMC Trading Academy",
+   "channelId": "UCZRJ8gES0OEsVvwn_aQ5tSg",
+   "minutes": 13,
+   "views": 41520,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "VnqxnT6plwY",
+   "title": "Best EMA Strategy for Scalping & Intraday  (High–Low Secret Trick) in Hindi ",
+   "channel": "The Chartistt",
+   "channelId": "UCuihMZ4XSl-1NGnoD8vWrnw",
+   "minutes": 14,
+   "views": 40370,
+   "queries": [
+    "XAUUSD 15 minute EMA crossover strategy"
+   ]
+  },
+  {
+   "id": "nkKiHhdiFNs",
+   "title": "MA Crossover + VWAP 🔥 Perfect Entry Secret പുറത്ത്! 😱",
+   "channel": "Dhan Malayalam",
+   "channelId": "UCke4iLOyaAoQykY8mCzgQog",
+   "minutes": 46,
+   "views": 39887,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "TMv1wJsU5lA",
+   "title": "Pivot Points Day Trading Strategy That Actually Works!",
+   "channel": "Black Girl Stocks ",
+   "channelId": "UCrInGjpOV2aiU936VFNut5g",
+   "minutes": 18,
+   "views": 39254,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "17FLOkh6o6c",
+   "title": "#1 ATR INDICATOR Trading Strategy: FOR PROS",
+   "channel": "Asia Forex Mentor – Ezekiel Chew",
+   "channelId": "UCkfxUoN3MoZosHVA3Ugambg",
+   "minutes": 18,
+   "views": 37321,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "m_gw3gVKh9Y",
+   "title": "The ONLY VWAP Trading Strategy You Need To Know! (Free Indicator)",
+   "channel": "Flux Charts",
+   "channelId": "UCb6tunLXIlcTPuAgxok2u1Q",
+   "minutes": 12,
+   "views": 36248,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "DfeIb9w1brM",
+   "title": "Testing a 91% Win Rate Trading Strategy - Get Funded FAST ( High RR's )",
+   "channel": "TradeProof",
+   "channelId": "UCqHeVQUVgf27Y1x-mTlTDww",
+   "minutes": 8,
+   "views": 36039,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "-hRM5eRDCpo",
+   "title": "Pocket Option “Heikin Ashi” Strategy Nobody Saw Coming... Holy Grail?",
+   "channel": "MARK TRADES",
+   "channelId": "UCkA2jNrvf_G2pcG4Tre87Hw",
+   "minutes": 20,
+   "views": 35743,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "0O9onHjSiR8",
+   "title": "Parabolic SAR Ka Magic 💥 | Best Buy/Sell Strategy for Stock Market Beginners | Simple Guide in Hindi",
+   "channel": "King Research Academy",
+   "channelId": "UCKEwC0TszMVyyPwQNuG2Geg",
+   "minutes": 11,
+   "views": 34975,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "1J3v7FXVvMs",
+   "title": "What Makes a Really Good TradingView Strategy? Max Drawdown, Profit Factor, Win Rate, ...",
+   "channel": "Michael Automates",
+   "channelId": "UCC0O5FKSMcjzrvOUa08hS_A",
+   "minutes": 20,
+   "views": 34911,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "Y4MGPJN6DW8",
+   "title": "Magic Heikin Ashi Strategy. That Only The Top 5% Use [ Super High Winrate ]",
+   "channel": "Simple Trading Strategy",
+   "channelId": "UCcILF_GahRWsXEX0i25LlQQ",
+   "minutes": 8,
+   "views": 33694,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "EGM1u7ecvi8",
+   "title": "Keltnar & Bollinger Indicator Strategy for Big Gains | Options Trading",
+   "channel": "Trading Chanakya",
+   "channelId": "UCUgUjyt6jcyxfM4FCmxZcgw",
+   "minutes": 26,
+   "views": 33334,
+   "queries": [
+    "XAUUSD donchian keltner squeeze strategy"
+   ]
+  },
+  {
+   "id": "DB5gY1xrMpM",
+   "title": "How to trade pullback 📊‼️ Pullback Trading strategy ‼️ High quality setup ‼️ pkr trading",
+   "channel": "Pkr Trading",
+   "channelId": "UCclPUjjKRLmr2-ESYVkbcdw",
+   "minutes": 17,
+   "views": 33017,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "kwm02tr7Cro",
+   "title": "PIVOT POINT TRADING STRATEGY (Auto TradingView Indicator)",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 5,
+   "views": 32272,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "rKf-7CGHQoQ",
+   "title": "One 4Hr Candle = Secret 5 min Trade inside | Daily + 4hr + 5min Strategy",
+   "channel": "Stockraft",
+   "channelId": "UCEf5TGahU9gd72tUAGgouEw",
+   "minutes": 15,
+   "views": 31246,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "qw9ypnmAQ-E",
+   "title": "VWAP Trading Strategy Explained (Best Entry & Exit Setup)",
+   "channel": "P4 Provider",
+   "channelId": "UCCywfURfkXqqv7qnIQGNldw",
+   "minutes": 17,
+   "views": 31107,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "64gzLpg1Tj8",
+   "title": "🔥 Best Liquidity Strategy for XAUUSD (Gold) | Liquidity Sweep Trading Strategy in Marathi",
+   "channel": "VIP Trader",
+   "channelId": "UCztrpf7pdsiy7UTz9IYqeMw",
+   "minutes": 13,
+   "views": 30755,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "iAfRTrQ-RyU",
+   "title": "Pivot Points Trading Strategy | Simple Intraday Strategy for Consistent Profits | CoinDCX",
+   "channel": "CoinDCX",
+   "channelId": "UC3tRLIiVt1HdFsfJQu-9rzA",
+   "minutes": 19,
+   "views": 30602,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "BW4z845CF44",
+   "title": "4 Hour Range Strategy That Banks Use (Liquidity Trap Setup)",
+   "channel": "Stock Menthol",
+   "channelId": "UC5-09Heo3sFRvVyTqWsXy7Q",
+   "minutes": 11,
+   "views": 30403,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "HOQFI7Zxi0U",
+   "title": "The 15m → 5m → 1-Min Rule: High Accuracy No-Indicator Strategy for Intraday Traders | CoinDCX",
+   "channel": "CoinDCX and adib noorani",
+   "channelId": "",
+   "minutes": 29,
+   "views": 30059,
+   "queries": [
+    "gold intraday strategy hindi 15 minute"
+   ]
+  },
+  {
+   "id": "UQ-Xsnm4O1M",
+   "title": "High-Probability EMA + MACD Strategy | Live BTC/USD Trading",
+   "channel": "GeekOnDaily",
+   "channelId": "UCfNDZqsoNS8J6OfIabg52rw",
+   "minutes": 10,
+   "views": 29598,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "-rtHjvY-XU0",
+   "title": "Bollinger Bands + Stochastic RSI | High-Probability Live Trading Strategy",
+   "channel": "GeekOnDaily",
+   "channelId": "UCfNDZqsoNS8J6OfIabg52rw",
+   "minutes": 9,
+   "views": 29086,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "yr9H-fVEJ0w",
+   "title": "200 PIPS a Day XAUUSD 5 Minute Trading Strategy",
+   "channel": "Ajwad Saleem",
+   "channelId": "UCMbEqJQb0-Fyxj6613yZy7A",
+   "minutes": 6,
+   "views": 27134,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "Ow0U7o5c0EM",
+   "title": "Ichimoku Cloud Trading Strategy 🌩️ (Ichimoku Cloud TradingView Indicator)",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 12,
+   "views": 24971,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "R1wdJv6H0zo",
+   "title": "The ONLY Ichimoku Cloud Strategy You’ll Ever Need (4-Layer System)",
+   "channel": "Asia Forex Mentor – Ezekiel Chew",
+   "channelId": "UCkfxUoN3MoZosHVA3Ugambg",
+   "minutes": 18,
+   "views": 24532,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "pI8K0xM9GJ8",
+   "title": "tradingview indicators for day trading 200 EMA Filtered Parabolic SAR",
+   "channel": "Trade Grade",
+   "channelId": "UCdkl1yJ4yHNz5gQ7XxkmYeQ",
+   "minutes": 9,
+   "views": 24066,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "6McDHuhdFUQ",
+   "title": "The 4H Pattern Nobody Talks About - 4H , 15M Strategy",
+   "channel": "Atif Hussain",
+   "channelId": "UCjpzeWEU0-629Baz_RA-LbQ",
+   "minutes": 10,
+   "views": 23665,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "sgH7zdxwwzc",
+   "title": "SIMPLE Parabolic SAR Indicator Trading Strategy + Best Settings TradingView, Crypto, Forex & Stocks",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 10,
+   "views": 23424,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "w6ueBY0x6ho",
+   "title": "Average True Range (ATR Indicator) · Best Settings & Trading Strategy",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 11,
+   "views": 23349,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "A-7l31__-P0",
+   "title": "Ichimoku Sanyaku Strategy. Robot Backtest by FTO (No Guessing)",
+   "channel": "Japanese Ichimoku Trader Kei",
+   "channelId": "UCfa5vWovUbQLIoT5eebT-dA",
+   "minutes": 15,
+   "views": 21727,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "1F4N1b4424s",
+   "title": "Parabolic SAR Trading Strategy & Best TradingView Indicator Settings",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 19,
+   "views": 21371,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "rWrqz7YtV4M",
+   "title": "ATR Indicator Trading Strategy (TradingView Indicator)",
+   "channel": "Mind Math Money",
+   "channelId": "UCTdlDD6JgJeplt4axozFmSQ",
+   "minutes": 6,
+   "views": 21318,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "p1eoiiNbZNw",
+   "title": "1 Minute Forex Strategy: Scalping With Parabolic SAR | Powerful Trading Indicator",
+   "channel": "Forex Trading Lions",
+   "channelId": "UCvVzc64qn4WSISogKIbyFMg",
+   "minutes": 12,
+   "views": 21291,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "5Ts1qvUgCFw",
+   "title": "\"Mastering ATR Indicator: Best Strategies for Stop Loss & Trading Success\"",
+   "channel": "GLOBAL TRADE INSIGHTS",
+   "channelId": "UCwZG-6MwqxgWHuMfGfElbTA",
+   "minutes": 8,
+   "views": 20852,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "SZqp8mEfraE",
+   "title": "RSI + OBV = Pro Trading Strategy for Big Profits | ep 15",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 5,
+   "views": 20583,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "kwynT99g0Qw",
+   "title": "XAUUSD Trading Strategy",
+   "channel": "Kirubakaran Rajendran",
+   "channelId": "UCDOGn9ZG0Rjb-tsq0KqR1Xg",
+   "minutes": 13,
+   "views": 20314,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "gG3pDmXeoB4",
+   "title": "The Heiken Ashi Scalping Strategy That Changed EVERYTHING!",
+   "channel": "Switch Stats",
+   "channelId": "UCEkVJGsIpaiJpEm8wtOBauA",
+   "minutes": 5,
+   "views": 19776,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "R4lbRgwewKY",
+   "title": "Ichimoku Indicator: The Most Powerful Trading Tool for Stocks, Crypto & Forex!",
+   "channel": "Kumar Singh",
+   "channelId": "UCSpVo25u6chATZGaLIClw0Q",
+   "minutes": 32,
+   "views": 19584,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "nkCqJhJkscM",
+   "title": "Master The 15 Min. Master Day Trading.",
+   "channel": "Atif Hussain",
+   "channelId": "UCjpzeWEU0-629Baz_RA-LbQ",
+   "minutes": 7,
+   "views": 19158,
+   "queries": [
+    "XAUUSD trend continuation strategy 15 minute"
+   ]
+  },
+  {
+   "id": "__RFWliCGpA",
+   "title": "BEST Fibonacci Trading Strategy (EASY Tutorial) || Intraday Strategy",
+   "channel": "Trader Chitra",
+   "channelId": "UCnEcTfUdZlg5rWCCloLsS9A",
+   "minutes": 13,
+   "views": 18900,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "iLo2eJyrVr4",
+   "title": "How I Trade This 15-Minute Strategy Every Week (Trades Explained)",
+   "channel": "Ara Kerbabian",
+   "channelId": "UCbFcKTYqZLnPMC6ZSWaMvmw",
+   "minutes": 7,
+   "views": 18247,
+   "queries": [
+    "XAUUSD 15 minute trading system"
+   ]
+  },
+  {
+   "id": "pUSWEe03dXs",
+   "title": "Easiest ICT GOLD Trading Strategy (2025)",
+   "channel": "Liam Merrilees",
+   "channelId": "UCybBge9PO4eEm7RNRI9HcKA",
+   "minutes": 9,
+   "views": 16848,
+   "queries": [
+    "gold trading strategy 2025 rules"
+   ]
+  },
+  {
+   "id": "tIEOV8CczVM",
+   "title": "Fibonacci Trading on the 5 minute Chart",
+   "channel": "The Moving Average",
+   "channelId": "UCYFQzaZyTUzY-Tiytyv3HhA",
+   "minutes": 4,
+   "views": 16734,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "3pGWeS0_MZY",
+   "title": "I Tried The \"London Open\" Strategy For A Week... And It Shocked Me",
+   "channel": "FX Playbook",
+   "channelId": "UCDSqoMnImbrK3y7z_q7u7Yw",
+   "minutes": 8,
+   "views": 16432,
+   "queries": [
+    "XAUUSD day trading strategy london session 15 minute"
+   ]
+  },
+  {
+   "id": "fmHNF1mrSh4",
+   "title": "The ONLY Pivot Points Trading Strategy That Hasn't Let Me Down (CPR Exposed)",
+   "channel": "The Secret Mindset",
+   "channelId": "UC9yk_6ks1g1ipJJsxtLKLcA",
+   "minutes": 13,
+   "views": 15488,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "ZP0khAeSG-Q",
+   "title": "Use This XAU/USD CRT Model to Pass Any Prop Firm Challenge",
+   "channel": "Sky Trading",
+   "channelId": "UC59r1cHVjdhi2bY412h8EKw",
+   "minutes": 10,
+   "views": 14815,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "SZAMMVthZI0",
+   "title": "Ichimoku Cloud Strategy || Complete Trading Setup | Angel One",
+   "channel": "Angel One",
+   "channelId": "UCHzAyAwFbp2KVwvZ_fJuH0Q",
+   "minutes": 8,
+   "views": 14783,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "YYbcB4x0qeU",
+   "title": "20 & 50 EMA Strategy || Positional Strategy || English Subtitle",
+   "channel": "TradBuilder",
+   "channelId": "UCIaCP4uF4NpYXnx1Nq7JK-Q",
+   "minutes": 13,
+   "views": 14748,
+   "queries": [
+    "XAUUSD 1 hour EMA 20 50 strategy"
+   ]
+  },
+  {
+   "id": "NdR1L_wJ94g",
+   "title": "How to use 9/15 EMA Setup in Gold | 9 -15 Ema strategy analysis in GOLD",
+   "channel": "Bull Bear Journey",
+   "channelId": "UCjyYk2ECqGCjmkjqfbFPHFQ",
+   "minutes": 19,
+   "views": 14568,
+   "queries": [
+    "XAUUSD 15 minute EMA crossover strategy"
+   ]
+  },
+  {
+   "id": "vktIOnRDpZ8",
+   "title": "My Secret Winning Strategy - ATR as a Stop-Loss - Make more money, stop losing trades!",
+   "channel": "Kobra Trading",
+   "channelId": "UCo9W81jalEhR-nNj7RvEEXg",
+   "minutes": 15,
+   "views": 14139,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "MX_v7DmViIE",
+   "title": "Simple 1 Hour Trading Strategy (Step-by-Step Live Trade)",
+   "channel": "Mindfully Trading",
+   "channelId": "UC_wNdiqBZaYi0q4PV4G5dow",
+   "minutes": 11,
+   "views": 13801,
+   "queries": [
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "ld0qIYO6iu0",
+   "title": "BEST Parabolic SAR Indicator Strategy for Daytrading | High Profit Strategy | Learn Share Market",
+   "channel": "Indian Institute of Stock Market",
+   "channelId": "UCiGXygTm5m3RJy_Poh0Targ",
+   "minutes": 13,
+   "views": 13411,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "4cRWlrdarjU",
+   "title": "Parabolic SAR Explained: Trends, Reversals & Stops",
+   "channel": "TradingView",
+   "channelId": "UCfOflihrkOKDQZ_ZKtF2VfQ",
+   "minutes": 9,
+   "views": 12509,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "ADgYrz-IyFI",
+   "title": "Ichimoku and Fibonacci: A High-Precision Scalping Strategy Explained.",
+   "channel": "PHOENIX TRADES",
+   "channelId": "UCoTgYjBJCjRrz5TCTn03J9g",
+   "minutes": 9,
+   "views": 12414,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "ZtNQf9nNWVg",
+   "title": "The Ichimoku Setup That Spots Breakouts Before They Happen [Part 3]",
+   "channel": "FXStreet",
+   "channelId": "UC7xoPVyj6Av0deAoQqfeJZw",
+   "minutes": 7,
+   "views": 12245,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "fg3w4VmVbtU",
+   "title": "Midnight Opening Range | 90% Accurate Trading Setup",
+   "channel": "Trade with setup ",
+   "channelId": "UCC6VU5MCiAQ4nyMHXFR-NFA",
+   "minutes": 17,
+   "views": 11716,
+   "queries": [
+    "XAUUSD daily open strategy"
+   ]
+  },
+  {
+   "id": "BQfB9EFjkFY",
+   "title": "Proven 15-Min Asia Session Strategy That Works for Futures Traders | 50% Retracement Rule | CoinDCX",
+   "channel": "CoinDCX and Wise Stock Research",
+   "channelId": "",
+   "minutes": 16,
+   "views": 11424,
+   "queries": [
+    "gold new york session strategy 15 minute"
+   ]
+  },
+  {
+   "id": "tqaOOfvLvqE",
+   "title": "How to Download 5 Years of Historical Data for Backtesting | Algo Trading Software | TradeHull",
+   "channel": "TradeHull",
+   "channelId": "UCSYMNk-rvYENUwj3ZBggNAw",
+   "minutes": 7,
+   "views": 11172,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "NHFLQtinB48",
+   "title": "Mean Reversion Trading — Part 2 | The Long & The Short Ep.17",
+   "channel": "In The Money by Zerodha",
+   "channelId": "UCraobmW5aEASA18BT9Iz-fA",
+   "minutes": 14,
+   "views": 11113,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "qfqo8JWczZU",
+   "title": "The BEST ATR Indicator for Setting Stoploss Like a Pro! 🚀 Pro-Level Trading Secret 💡",
+   "channel": "Syed Aun - Official",
+   "channelId": "UCGeO2nNnWqYpSZyORa55MLA",
+   "minutes": 17,
+   "views": 10734,
+   "queries": [
+    "gold intraday strategy ATR stop"
+   ]
+  },
+  {
+   "id": "pgGN3kWvGUE",
+   "title": "How to Use Fibonacci Levels in Gold Trading. Fib Retracement, Confluence Zones Explained XAUUSD",
+   "channel": "VasilyTrader",
+   "channelId": "UCFTBnYJjZFiT_znFiGgWpEA",
+   "minutes": 7,
+   "views": 10676,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "d8XpxWTla-A",
+   "title": "Scalping Strategy That Works On 1 Min – 5 Min – 15 Min Charts : Best Scalping Moving Average",
+   "channel": "scalping day trading fx",
+   "channelId": "UCFqXza4QdjBVlUS62di_K1g",
+   "minutes": 7,
+   "views": 9916,
+   "queries": [
+    "XAUUSD 15 minute EMA crossover strategy"
+   ]
+  },
+  {
+   "id": "UOr6x8lGjaI",
+   "title": "Most Traders Use RSI Wrong – Try This Pullback Strategy Instead (2 EMA + RSI)",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 10,
+   "views": 9291,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "fGji9OZYKII",
+   "title": "📊 Golden Pullback Swing Trading Strategy",
+   "channel": "Stocks Trader by Seiri Investment",
+   "channelId": "UCbrzodypxhc9_cOg5kqre6Q",
+   "minutes": 26,
+   "views": 9283,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "HsMfRFEBLeA",
+   "title": "Gold Advanced Trading Strategy | Unlock Pro-Level Techniques | Dhan",
+   "channel": "Dhan ⚡ and Commodities by Dhan",
+   "channelId": "",
+   "minutes": 14,
+   "views": 9075,
+   "queries": [
+    "gold trading strategy 2025 rules"
+   ]
+  },
+  {
+   "id": "GujnDsXo3Xc",
+   "title": "Easiest & Probably The Most Effective Ichimoku Strategy!",
+   "channel": "PHOENIX TRADES",
+   "channelId": "UCoTgYjBJCjRrz5TCTn03J9g",
+   "minutes": 6,
+   "views": 8961,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "EUYZeR7Ag6E",
+   "title": "Volume 1: The 9 & 21 EMA Pullback Strategy | The EMA Files",
+   "channel": "sixlots ",
+   "channelId": "UCdesP33Vw52nFqMWyP-XKEA",
+   "minutes": 7,
+   "views": 8929,
+   "queries": [
+    "gold 1 hour breakout pullback strategy"
+   ]
+  },
+  {
+   "id": "yb4294rWMrk",
+   "title": "💎This RSI Bollinger Bands Scalping Strategy Finds Dynamic Reversal Entries",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 9,
+   "views": 7822,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "1Q_25Gq-Ef4",
+   "title": "90% Accuracy Parabolic SAR 5 Minute Trend Forex Scalping Trading System",
+   "channel": "Atlantis 2.0",
+   "channelId": "UCpwNxFu7Oebq4WFrpO5DeXw",
+   "minutes": 7,
+   "views": 6773,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "C-mzzd_TJxc",
+   "title": "Master Intraday Trading with Pivot Points and CPR (Pivot Point trading strategy) | Pivots and Price",
+   "channel": "Pivots and Price",
+   "channelId": "UCKgb0SKfCg7IdhaCj_4HAZg",
+   "minutes": 24,
+   "views": 6661,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "8ss5OdmjiTE",
+   "title": "Gold RSI Reversal Scalping Strategy: Buy Above RSI 30, Sell Below RSI 70 (1-Min Chart)",
+   "channel": "CoinSwitch  and Nifty Technicals by AK",
+   "channelId": "",
+   "minutes": 15,
+   "views": 6658,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "N-Xh7dklaHg",
+   "title": "RSI + Parabolic SAR Strategy Is So Simple... It Actually Works! 🤯",
+   "channel": "RSI Pro",
+   "channelId": "UCfbE1lNN-GvNi8in1TSKn1A",
+   "minutes": 5,
+   "views": 6494,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "CcWPxKQAizE",
+   "title": "Gold Trading Strategy That Caught 1000 Points 🔥 (Insane Backtest)",
+   "channel": "Rathod Darshan",
+   "channelId": "UCDb338RA2RYx8upJnYdD8Pg",
+   "minutes": 15,
+   "views": 5908,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "edkFnZ0_1LU",
+   "title": "Simple GOLD XAUUSD Fibonacci Trading Strategy",
+   "channel": "VasilyTrader",
+   "channelId": "UCFTBnYJjZFiT_znFiGgWpEA",
+   "minutes": 7,
+   "views": 4897,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "HdXx6wOqHpk",
+   "title": "Do this now on Gold (Xauusd) || Advanced SMC 1:10 RR Setup Blueprint",
+   "channel": "AKfx Academy ",
+   "channelId": "UCHQlHXwGqthlWAAYRfW4QDw",
+   "minutes": 24,
+   "views": 4764,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "xg4p4xmJe_U",
+   "title": "STEAL This EASY Gold Strategy - True Day Open (70% Win Rate)",
+   "channel": "TRADING WITH KUMAR ",
+   "channelId": "UClHf-_-rznLGKaqod4bfR7A",
+   "minutes": 27,
+   "views": 4567,
+   "queries": [
+    "XAUUSD daily open strategy"
+   ]
+  },
+  {
+   "id": "B6qpB7NYrKM",
+   "title": "Best Parabolic SAR Settings for 4-Hour Chart Revealed!",
+   "channel": "The Professor Trades",
+   "channelId": "UCIJYJqWt0qHZnqVvnmuL0OA",
+   "minutes": 9,
+   "views": 4093,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "tXaYYXJoy7U",
+   "title": "Best Asian Session Strategy for Gold | Morning 5:30 AM Strategy | XAUUSD Gold Trading",
+   "channel": "TMT - Thought's Magic Trading",
+   "channelId": "UCacfz1wdwZe-ebPYPWCbRew",
+   "minutes": 10,
+   "views": 3958,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "j3FpCHvPqCI",
+   "title": "Mastering Camarilla Pivots for Day Trading (Reversals & Breakouts)",
+   "channel": "RisingPhoenixTrading",
+   "channelId": "UCCamvszx6D8ZbyJpZMbs3KQ",
+   "minutes": 6,
+   "views": 3157,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "sjm3qz48zVY",
+   "title": "I Wasted 5 Years Until I Found This Strategy 2027",
+   "channel": "PRODEL",
+   "channelId": "UCa59ZKO03g1Z8eBXdPaty4w",
+   "minutes": 26,
+   "views": 3077,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "bkQ4PW2s3bM",
+   "title": "If Mean Reversion Strategy Has Never Worked for You, Watch This",
+   "channel": "NinjaTrader",
+   "channelId": "UCUXNA8JJOiMrqhB8NVNgClA",
+   "minutes": 7,
+   "views": 2983,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "1IgJAG9_tRo",
+   "title": "Episode 1: 4H #CRT ON #XAUUSD 1 AM CANDLE | INDEPTH ANALYSIS",
+   "channel": "The Liquidity Trader",
+   "channelId": "UCom7v3Wn9RZLmwTlnMXVZnw",
+   "minutes": 4,
+   "views": 2824,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "uIVq1CwifY8",
+   "title": "Easiest gold trading strategy for beginners",
+   "channel": "FxScouts",
+   "channelId": "UCVPQUtPu_R4d4yO2l8f-q2w",
+   "minutes": 14,
+   "views": 2798,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "oWI11oWH5xI",
+   "title": "Best 15-Min Gold Scalping Indicator on TradingView | XAUUSD Strategy | Free Tradingview Indicator",
+   "channel": "ForexLia",
+   "channelId": "UC53vvfdlTgtACVRbusR1u7Q",
+   "minutes": 4,
+   "views": 2694,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "G4Pol3LTc_s",
+   "title": "This Fibonacci Strategy on Gold Is Crazy Profitable (1Minute Scalping)",
+   "channel": "Hector ",
+   "channelId": "UCkIygDBRg_XMFT4CtCNZasg",
+   "minutes": 6,
+   "views": 2471,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "rkk7R0rvC4I",
+   "title": "This Gold Strategy Stops False Breakouts Cold",
+   "channel": "TradeGenius",
+   "channelId": "UCczAAe-OV6Ga81ygM5CxnNA",
+   "minutes": 9,
+   "views": 2416,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "JY7xG9yKWA8",
+   "title": "15-Minute Candle Concept 🔥 Last 5-Minute Behaviour | Breakout & Breakdown Failure in Gold",
+   "channel": "RAJESH MATIA and Rajesh Matia – Trading Psychology Mentor",
+   "channelId": "",
+   "minutes": 8,
+   "views": 2349,
+   "queries": [
+    "gold intraday strategy hindi 15 minute"
+   ]
+  },
+  {
+   "id": "UOtRkBHrFNc",
+   "title": "VWAP + EMA = PROFIT! 💰 XAUUSD Trading Strategy Revealed | harika_trading01",
+   "channel": "Harika_trading01",
+   "channelId": "UCAFJve2hlJIMrHNn2ehKFJg",
+   "minutes": 18,
+   "views": 2159,
+   "queries": [
+    "XAUUSD intraday strategy VWAP"
+   ]
+  },
+  {
+   "id": "Pi4sHtR4sGM",
+   "title": "Simple Mean Reversion Strategy For Day Trading Futures",
+   "channel": "Brad Finn Futures",
+   "channelId": "UCPJ6FpMgYR_hkw68zwA8gjA",
+   "minutes": 15,
+   "views": 2097,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "eB5YHTRYWeY",
+   "title": "Gold Sniper Trading Strategy || Never Loss Again || Grow 100$ to 5000$ Easily 99.8 % Win Rate!",
+   "channel": "The Trading Pinnacle",
+   "channelId": "UClfnGoXGd1blLeX_aOQtnYg",
+   "minutes": 9,
+   "views": 2029,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "9hEMWxl7nP4",
+   "title": "🔴 Pivot Point Strategy - Easiest Entry & Exit Trading Strategy Known To Man",
+   "channel": "BK WEALTH ACADEMY",
+   "channelId": "UC6cJx33d5FONSbllc5wfFIA",
+   "minutes": 19,
+   "views": 1851,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "HS-k7cwkGaE",
+   "title": "HOW TO USE PIVOTS & MOVING AVERAGES = FULL DAY TRADE STRATEGY",
+   "channel": "The Scruffy Trader",
+   "channelId": "UCC5gLHCPz_49xt2CDraKCnQ",
+   "minutes": 23,
+   "views": 1694,
+   "queries": [
+    "gold intraday pivot point strategy"
+   ]
+  },
+  {
+   "id": "tSF6NWajJGg",
+   "title": "The Simplest Ichimoku Strategy for Gold | 12 Years Backtest & Optimization",
+   "channel": "TradeGar Ali",
+   "channelId": "UCaJHs8_Hl_Hg4vp6kKFuFag",
+   "minutes": 14,
+   "views": 1317,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "imU5KO6pElM",
+   "title": "Gold 15 Minute Trading Strategy | This Wil Change The Way You Trade | Get Live Signals On Gold 100%",
+   "channel": "Husnain Ali",
+   "channelId": "UCUev_fvE4TXzCVvwvZypg8Q",
+   "minutes": 21,
+   "views": 1232,
+   "queries": [
+    "XAUUSD 15 minute heikin ashi strategy"
+   ]
+  },
+  {
+   "id": "SDRyiQMq9L8",
+   "title": "$uper $imple Scalping Strategy - Day Trade Gold using the MACD indicator - 5 minute Scalping XAUUSD",
+   "channel": "Victory Trading",
+   "channelId": "UC3B1V6tblh8gUqrMxvjVpkQ",
+   "minutes": 12,
+   "views": 1171,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "qElhIvjIjPM",
+   "title": "Crude oil trading for beginners | Trend following vs Mean reversion",
+   "channel": "Commodities with Groww",
+   "channelId": "UCnCGiuQs6Wm46UvkHVBaAtQ",
+   "minutes": 14,
+   "views": 1137,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "KG6UGaxEbi4",
+   "title": "Ichimoku Cloud Strategy on Gold: Simple Forex Trade Setup for Consistent Profits",
+   "channel": "The Scruffy Trader",
+   "channelId": "UCC5gLHCPz_49xt2CDraKCnQ",
+   "minutes": 15,
+   "views": 1052,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "yNUOMlNHKl8",
+   "title": "I Found The Best Gold Trading Strategy Ever (LuxAlgo, 15 Min)",
+   "channel": "Lux IQ Trading",
+   "channelId": "UCZomP7eIOv13Apfu1I5xmuQ",
+   "minutes": 9,
+   "views": 1039,
+   "queries": [
+    "XAUUSD 15 minute trading system"
+   ]
+  },
+  {
+   "id": "BTnXe_coPwM",
+   "title": "The Gold Price Shock: What Every Trader Needs To Know For Next Week",
+   "channel": "Ankit Jain-Official",
+   "channelId": "UCicQcnDBr_zjNmNveQWEqDg",
+   "minutes": 13,
+   "views": 1025,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "nPhw3ZvalJs",
+   "title": "How to Use Fibonacci Retracement in Gold XAUUSD Trading",
+   "channel": "VasilyTrader",
+   "channelId": "UCFTBnYJjZFiT_znFiGgWpEA",
+   "minutes": 8,
+   "views": 777,
+   "queries": [
+    "XAUUSD fibonacci retracement strategy 15 minute"
+   ]
+  },
+  {
+   "id": "PbRDeBGFe7A",
+   "title": "This XAUUSD AI Scalper is INSANE! 12.69 Profit Factor & 0.05% Drawdown (Review: MATrader AI)",
+   "channel": "HG Trade",
+   "channelId": "UCaeCszVku7k5XCYJETItkTg",
+   "minutes": 5,
+   "views": 722,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "FOLzmlRvQC4",
+   "title": "XAUUSD MT5 EA Backtest – LutaAlgo Turns $300 into $3,780  Gold Trading Strategy",
+   "channel": "LutaMarkets",
+   "channelId": "UCuZf7lOCRs4UvCUV6tasrpA",
+   "minutes": 6,
+   "views": 630,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "FsDGqdcP0Lg",
+   "title": "XAUUSD TradingView Indicator — Backtest Results & How It Works (Gold Trading)",
+   "channel": "Tradingview Indicator By Ethical Hacker",
+   "channelId": "UCJO7o2n5vCc-Yz4hYIMeedQ",
+   "minutes": 7,
+   "views": 545,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "twnpeMLiOoI",
+   "title": "Mean Reversion Trade Gold Futures, Market Profile and Vwap 5.12.2014",
+   "channel": "The Private Banker",
+   "channelId": "UCavWc5bvDnSii6-M1-pwPRg",
+   "minutes": 8,
+   "views": 500,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "p3AYIx704WI",
+   "title": "XAUUSD Trading Strategy: 15-Min Market Structure Plan (BOS + POI)",
+   "channel": "Forex Trader USA",
+   "channelId": "UCoN3YCkZQgRFBHkM72UuGeA",
+   "minutes": 5,
+   "views": 479,
+   "queries": [
+    "XAUUSD 15 minute trading system"
+   ]
+  },
+  {
+   "id": "EPn4qD9HHaE",
+   "title": "I Tested the MACD + Parabolic SAR Strategy on Gold... Does It Actually Work?",
+   "channel": "TakePropips Trading Solutions",
+   "channelId": "UC005Ccc15JWbKXp2KFXz5Rg",
+   "minutes": 4,
+   "views": 471,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "h_1wVA3Pp-k",
+   "title": "Best XAUUSD Swing Trading Strategy Backtest Results || Gold Swing Trading",
+   "channel": "Trading Ghar Se",
+   "channelId": "UCvuCfwiNpJitwj8H3exsUAQ",
+   "minutes": 5,
+   "views": 389,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "w-HDaE6kdAI",
+   "title": "XAUUSD Intraday Trading Strategy | Dealing Range + Fibonacci (15-Minute Chart)",
+   "channel": "Trade Track",
+   "channelId": "UClOfsbbgHW29A4zm1L84cDA",
+   "minutes": 18,
+   "views": 384,
+   "queries": [
+    "XAUUSD trend continuation strategy 15 minute"
+   ]
+  },
+  {
+   "id": "8n2hs2gJ7Es",
+   "title": "Gold Futures Mean Reversion, Vwap and Market Auction Theory",
+   "channel": "The Private Banker",
+   "channelId": "UCavWc5bvDnSii6-M1-pwPRg",
+   "minutes": 9,
+   "views": 376,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "WUG26B1mugI",
+   "title": "90% Win-Rate Supertrend Setup | Best Scalping Strategy 2025",
+   "channel": "AFTechTrades",
+   "channelId": "UC8V-w3qiflKgLDOycrOtzPQ",
+   "minutes": 20,
+   "views": 360,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "mificmFTVoQ",
+   "title": "MACD Will Trick You on Gold (XAUUSD) – Use It Like This",
+   "channel": "The High Probability Trading",
+   "channelId": "UC2bsMAPth3a96xVKUAO-HXA",
+   "minutes": 7,
+   "views": 306,
+   "queries": [
+    "gold 15 minute MACD strategy"
+   ]
+  },
+  {
+   "id": "O1jmF0Y90xw",
+   "title": "Best Free TradingView Strategy 2026 | Gold & Crypto Backtest + Settings Tutorial",
+   "channel": "Ario PineLab",
+   "channelId": "UC863slH1Q4PbJbT2SBWr2Vg",
+   "minutes": 15,
+   "views": 293,
+   "queries": [
+    "gold strategy tradingview strategy tester results"
+   ]
+  },
+  {
+   "id": "K7QmmphqeAk",
+   "title": "My Daily Open Strategy Explained 🔥 | How I Trade XAUUSD (Gold)",
+   "channel": "Jay | ColezTrades",
+   "channelId": "UCvgMJoMugMdaa5AY7HWRSoQ",
+   "minutes": 5,
+   "views": 245,
+   "queries": [
+    "XAUUSD daily open strategy"
+   ]
+  },
+  {
+   "id": "CljWPCPUZvg",
+   "title": "Trading for Beginners: Bollinger Band & RSI Trading Strategy ",
+   "channel": "TradeVerse",
+   "channelId": "UCy9NEz7x7EfLvPID3LUlu_g",
+   "minutes": 5,
+   "views": 243,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "CTa7nZuUR20",
+   "title": "XAUUSD 1 Minute Premium EA MT5 🔥 | Gold Trading Bot M1 Backtest & Full Performance Review",
+   "channel": "Utazima FX Labs📈",
+   "channelId": "UCLXBEZQsqSbSht2P3ZGuw6Q",
+   "minutes": 9,
+   "views": 222,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "HGym-qZZgtY",
+   "title": "RSI Bollinger Bands Reversal Strategy Explained for XAUUSD on M5",
+   "channel": "TakePropips Trading Solutions",
+   "channelId": "UC005Ccc15JWbKXp2KFXz5Rg",
+   "minutes": 4,
+   "views": 175,
+   "queries": [
+    "gold intraday reversal strategy RSI bollinger"
+   ]
+  },
+  {
+   "id": "eTF21YCXe2k",
+   "title": "AurumNarra XAUUSD Strategy Backtest: +6.99% in 2 Months | All Trades Shown",
+   "channel": "AurumNarra - TradingView Indicator",
+   "channelId": "UCeMT6ccnji7oQyUYR0Ryc3A",
+   "minutes": 8,
+   "views": 131,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "4F_5PEwBU54",
+   "title": "Parabolic SAR And Williams%R 2 Minute Scalp Trading Strategy For Beginners Top Forex Strategy 2026",
+   "channel": "Gus Schmidt",
+   "channelId": "UCP7QrI61WwqPZnzBFWnd5EA",
+   "minutes": 12,
+   "views": 100,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "hqu3A_qbBg0",
+   "title": "HYDRA Breakout Scalper MT5 | 12-Engine Gold EA for XAUUSD | Strategy, Risk Management & Backtests",
+   "channel": "XAU Breakout Scalper MT5",
+   "channelId": "UCLeZebN-oHrFk9XLLG1AmLw",
+   "minutes": 10,
+   "views": 88,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "GcwDkKRYPC0",
+   "title": "Gold RSI Divergence Backtest: 36 Trades with EMA50 | XAUUSD",
+   "channel": "StrategyLab — Algo Trading & Backtesting",
+   "channelId": "UCH5hrg4mRHhked8MDA9bZCg",
+   "minutes": 5,
+   "views": 83,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "5_MMViZ82kw",
+   "title": "XAUUSD FOREX STRATEGY THAT WORKS! 💰 💲",
+   "channel": "TradeLabs",
+   "channelId": "UCmc1vNPowgsMMPleXNC9TUw",
+   "minutes": 9,
+   "views": 80,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "UFuv48DRqNU",
+   "title": "The only 15 minute Gold Trading Strategy you will ever need. XAUUSD Trading Strategy - KS TRADES",
+   "channel": "Kabir Singh ",
+   "channelId": "UCeX3wvm266qS4K-kepU6lgQ",
+   "minutes": 4,
+   "views": 72,
+   "queries": [
+    "XAUUSD 15 minute trading system"
+   ]
+  },
+  {
+   "id": "3tnv_lsvDq4",
+   "title": "Supertrend Made +82% on Gold. Then I Removed 10 Trades.",
+   "channel": "Tested Pips",
+   "channelId": "UCtzk5zt_kVKkiltxVa15Lfg",
+   "minutes": 10,
+   "views": 68,
+   "queries": [
+    "XAUUSD 15m supertrend strategy"
+   ]
+  },
+  {
+   "id": "1PKr8nHpmt0",
+   "title": "Price Gap Strategy on XAUUSD: 475 Trades Selling Gold (6-Year Backtest)",
+   "channel": "Alpha Unpacked",
+   "channelId": "UCVgbVOnuoGUblBQ8K2OsTmg",
+   "minutes": 9,
+   "views": 54,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "wugii1u5US8",
+   "title": "Heikin Ashi + Parabolic SAR on Gold: Real Tick Backtest, Every Setting Shown ($2,000 → $26,297)",
+   "channel": "Real Tick Lab",
+   "channelId": "UCwjY72TwfW0nJRz-HsUA9dQ",
+   "minutes": 7,
+   "views": 52,
+   "queries": [
+    "gold parabolic SAR strategy 15 minute"
+   ]
+  },
+  {
+   "id": "7a3Wmeh4Vfo",
+   "title": "Gold Trading Strategy for Beginners | 4H + 1H + 3M Confirmation Setup",
+   "channel": "Wascom FX Academy",
+   "channelId": "UC_4QzwbojUgqPq6znR8TUaQ",
+   "minutes": 5,
+   "views": 44,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "Le706XFXIWw",
+   "title": "I Backtested a Gold Trading Strategy Over 6 Years — 305 Trades",
+   "channel": "Trade with Shams",
+   "channelId": "UCGdy_Phta7zMzIqJcTlsptQ",
+   "minutes": 6,
+   "views": 43,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "JgR2R5cpLLI",
+   "title": "EMA 20/50 Pullback Strategy for Gold: Tested on 106 Real Trades",
+   "channel": "The Golden Toad",
+   "channelId": "UC_Wgou5IWBNHWKX2_E8IDMA",
+   "minutes": 8,
+   "views": 37,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "Mg-XKo0alw8",
+   "title": "9/21 SMA Strategy Backtest: 1 Year vs 5 Years | Does It Really Work?",
+   "channel": "Trade Tested",
+   "channelId": "UCR6AQNcnL6vmF7Ka_HIfT-A",
+   "minutes": 12,
+   "views": 36,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "tqK86jkSNEg",
+   "title": "🔥 **Gold Trading Strategy Using SMC | 4H to 5M Smart Money Entry Model | XAU/USD**",
+   "channel": "Tradelogy",
+   "channelId": "UCp8Qd3NbAe7MUQt96Fn5S_A",
+   "minutes": 6,
+   "views": 26,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "_hOkO47jBKA",
+   "title": "How Funds Trade Gold Intraday: 6 Strategies + Risk Rules | Gold From Scratch",
+   "channel": "Money Unspun",
+   "channelId": "UCa0KaoJA6_L8-8h-a0M8Dvg",
+   "minutes": 12,
+   "views": 25,
+   "queries": [
+    "gold intraday mean reversion VWAP"
+   ]
+  },
+  {
+   "id": "aTftplAdX8k",
+   "title": "Ichimoku Cloud: 19,917 Trades Tested | Quantum Algo",
+   "channel": "Quantum Algo",
+   "channelId": "UCiC-7YRWuAPnW3tw5BMssUg",
+   "minutes": 9,
+   "views": 24,
+   "queries": [
+    "gold intraday ichimoku cloud strategy"
+   ]
+  },
+  {
+   "id": "Sz-lg06cCqI",
+   "title": "Backtesting My XAU/USD Strategy #5 | My Trading Journey",
+   "channel": "Leec FX",
+   "channelId": "UCj_Hb8rbYL6w4rMJAN8_2YQ",
+   "minutes": 8,
+   "views": 14,
+   "queries": [
+    "XAUUSD strategy backtest 5 years"
+   ]
+  },
+  {
+   "id": "GK3afWtOEYE",
+   "title": "The Ultimate XAUUSD Gold Trading Strategy for 2027 | Complete Entry Setup #xauusd #trading #viral ",
+   "channel": "MrBabloo",
+   "channelId": "UCx3t9mTGg9k3HghPa3adjHA",
+   "minutes": 14,
+   "views": 13,
+   "queries": [
+    "XAUUSD 4h trend 1h entry strategy"
+   ]
+  },
+  {
+   "id": "pvUmJk8dUeQ",
+   "title": "Lezione 2. Come Sfruttare Trend Forti, Squeeze e Pullback con la Workstation IntelliAI",
+   "channel": "Quantia Systems",
+   "channelId": "UCwNVCBb7CzN4tTIaTNuYO3A",
+   "minutes": 10,
+   "views": 12,
+   "queries": [
+    "XAUUSD donchian keltner squeeze strategy"
+   ]
+  },
+  {
+   "id": "8ClXsFfZPi8",
+   "title": "LIVE GOLD TRADING 🔴 |  Live Trade with Entry, Stop Loss & Target | Intraday Trading Rules  special",
+   "channel": "Stock Vision India",
+   "channelId": "UCpr9ynmBa9fZIKDI2OreG7A",
+   "minutes": 5,
+   "views": 10,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "7jfupuz4l5E",
+   "title": "Pullback or Reversal? Read Market Structure | Real Gold Chart Walkthrough",
+   "channel": "The Price Trace FX",
+   "channelId": "UCkGH8pL6jMne8uaMZrBc0tA",
+   "minutes": 11,
+   "views": 8,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "R03NMZRpJ6Y",
+   "title": "Gold Break of Structure Strategy: Real Data Test (Avg Winner +3.1R)",
+   "channel": "The Trading Lab",
+   "channelId": "UCJ_jOY9-v7tF7HpRAGqRD6Q",
+   "minutes": 8,
+   "views": 1,
+   "queries": [
+    "gold 1h pullback strategy rules"
+   ]
+  },
+  {
+   "id": "ihlOSfO22hE",
+   "title": "1-Min Gold Scalping Indicator Replay: What a Run of Stops Looks Like",
+   "channel": "Zeus Gold",
+   "channelId": "UCRmEfnnFmpKEqwIHf_bioYw",
+   "minutes": 4,
+   "views": 1,
+   "queries": [
+    "XAUUSD strategy profit factor"
+   ]
+  },
+  {
+   "id": "k-6qzy6c-co",
+   "title": "Entry, Stop, Target Explained: Long and Short (Trading Basics on Gold)",
+   "channel": "Fool's Gold Lab",
+   "channelId": "UCMtY6UyUznTnytRvTV58KGw",
+   "minutes": 5,
+   "views": 1,
+   "queries": [
+    "gold day trading rules entry stop target"
+   ]
+  },
+  {
+   "id": "VDLc0Wx7J_8",
+   "title": "Double RSI Strategy for 5 & 15 Minute Charts (Not a Cross Setup)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 9,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "TtiTPMTH1QU",
+   "title": "Best 15-Minute RSI Strategy – Spot High-Accuracy Setups With This Incredibly Simple Method",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "jFECp-6EphE",
+   "title": "High Accuracy 200 EMA & RSI Strategy for Intraday Traders | 15-Min Setup For Daily Profits | CoinDCX",
+   "channel": "CoinDCX",
+   "channelId": "",
+   "minutes": 19,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "0k9gU8U5FHk",
+   "title": "The RSI Divergence Scalping Strategy Explained in 5 Minutes",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "NT_qg2qPR1c",
+   "title": "You're Using The RSI WRONG...",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "gbEW2EnWHo8",
+   "title": "The MOST ACCURATE Buy Sell Signals from Mix of 2 RSI with SPECIAL Settings!",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "L-MRU_0MUqs",
+   "title": "Simple Sell Trades using RSI and EMA 5 on m15 | 2026, RSI Part 2",
+   "channel": "",
+   "channelId": "",
+   "minutes": 20,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "2pKe4kQi1cw",
+   "title": "BEST RSI Trading Strategy 15 minute Scalping Strategy for Forex, Crypto and Stocks (CRAZY RESULTS)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 11,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "KjX6_4bjx9c",
+   "title": "RSI Strategy for 15 Min/Day | Trading Made Easy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 22,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "aeWiIohA1Ow",
+   "title": "BEST RSI STRATEGY with high accuracy level",
+   "channel": "",
+   "channelId": "",
+   "minutes": 15,
+   "views": null,
+   "queries": [
+    "gold 15 minute RSI strategy"
+   ]
+  },
+  {
+   "id": "16mLwS1Qk4c",
+   "title": "🔴 The Only \"DOUBLE BOLLINGER BANDS\" Trading Strategy You Will Ever Need (FULL TUTORIAL)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 9,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "9gW05E65JGI",
+   "title": "15 Minute Trading Strategy : Pullback Magnetic System Vs The Best Bollinger Bands Secret (100% New)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 12,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "tZmx1htjoh4",
+   "title": "🚨 5:30 AM GOLD SECRET STRATEGY 🤫 | XAUUSD Trading Setup Explained",
+   "channel": "",
+   "channelId": "",
+   "minutes": 11,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "HGpcTGqWBGE",
+   "title": "Scalping Trading Strategy in Hindi 📈 | Bollinger Bands + RSI",
+   "channel": "The Market Edge",
+   "channelId": "",
+   "minutes": 13,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "bZwIVEIS354",
+   "title": "Bollinger Bands Breakout Strategy - Easy Scalping Guide & Live Trade!",
+   "channel": "",
+   "channelId": "",
+   "minutes": 9,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "dnSoD4iO0YU",
+   "title": "MASTER Bollinger Bands Trading in 45 Minutes (Complete BB Course)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 45,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "pINt34y0qNI",
+   "title": "Bollinger Bands Trading Strategy for Beginners | Master in 30 Mins | Stock Market Tips in Hindi",
+   "channel": "",
+   "channelId": "",
+   "minutes": 27,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "XfzRmAoz2b0",
+   "title": "Special Bollinger Bands Settings (Advanced TradingView Indicator)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "msgBY7QfCMU",
+   "title": "Free Signal Forex Trading XAUUSD / GOLD 3/4/2021 Bollinger Bands(BBMA)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "8xFR_V9vJuM",
+   "title": "🔴 Low-Risk SCALPING With \"BOLLINGER BANDS & RSI TRENDLINE BREAKS\" (Full Tutorial)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 14,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "aKgZ5xkL88g",
+   "title": "Catch the Operator's Moves | 30-Minute IB Trading Strategy | Single Candle Intraday Strategy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 17,
+   "views": null,
+   "queries": [
+    "XAUUSD 30 minute bollinger strategy"
+   ]
+  },
+  {
+   "id": "bFY_M4BZmVU",
+   "title": "NEVER Use Stochastic RSI Again – This Tool is 10x Better!",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "UhFzFZF8TVQ",
+   "title": "How Pro Traders Use the Stochastic Oscillator to Catch Reversals",
+   "channel": "",
+   "channelId": "",
+   "minutes": 7,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "YqqKUsSyl5s",
+   "title": "H1 Winning XAUUSD Forex Strategy Moving Average MA FX",
+   "channel": "",
+   "channelId": "",
+   "minutes": 11,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "nUsMyuESyFA",
+   "title": "Stochastic Oscillator Trading Strategy | Forex Trading Course",
+   "channel": "",
+   "channelId": "",
+   "minutes": 14,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "42j_la_mu00",
+   "title": "Another 99 99% Forex Mobile Strategy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "SyUycjVwCTg",
+   "title": "XAU/USD Profitable Strategy Target Bands and Stochastic Oscillator",
+   "channel": "",
+   "channelId": "",
+   "minutes": 9,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "LShyI2s1r-8",
+   "title": "I Traded Divergence for 4 Months — This Strategy Never Fails",
+   "channel": "",
+   "channelId": "",
+   "minutes": 11,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "YX_U12UdsZs",
+   "title": "Stochastic oscillator divergence strategy",
+   "channel": "",
+   "channelId": "",
+   "minutes": 8,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "KEoVHggh1MM",
+   "title": "Master the 1 Hour Chart | Best Timeframe for Intraday & Swing Trading",
+   "channel": "",
+   "channelId": "",
+   "minutes": 44,
+   "views": null,
+   "queries": [
+    "XAUUSD 1 hour strategy stochastic"
+   ]
+  },
+  {
+   "id": "kJVaVdmOTrA",
+   "title": "The ONLY Trading Strategy You Need for 2026",
+   "channel": "",
+   "channelId": "",
+   "minutes": 14,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "7BQPMJ39WpI",
+   "title": "How to Trade Gold in 2026 | The ONLY Simple Strategy You Need",
+   "channel": "",
+   "channelId": "",
+   "minutes": 12,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "C4ZMvM9iuYE",
+   "title": "The Only 1 Minute Gold Scalping Strategy You Need In 2026 (Beginner to Pro)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 23,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "zwT1rjF81ck",
+   "title": "Explaining the Best GOLD strategy in 2026.",
+   "channel": "",
+   "channelId": "",
+   "minutes": 10,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "9AL41xON3hA",
+   "title": "The Only Trading Strategy You Need For 2026",
+   "channel": "",
+   "channelId": "",
+   "minutes": 15,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "8PYgFVB0GHE",
+   "title": "My UPDATED Day Trading Strategy (2026)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 59,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "795tKU5Zxu8",
+   "title": "The Only Day Trading Plan You Need in 2026",
+   "channel": "",
+   "channelId": "",
+   "minutes": 16,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "W6Cd0yiOTtc",
+   "title": "The Only GOLD Trading Strategy You Need In 2026! (Stupid Simple)",
+   "channel": "",
+   "channelId": "",
+   "minutes": 14,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "rRWrZCWZ7cs",
+   "title": "Supply & Demand Trading Strategy That Actually Works in 2026!",
+   "channel": "",
+   "channelId": "",
+   "minutes": 14,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "EfOCdewdAr4",
+   "title": "XAUUSD Gold Trading Strategy That Actually Works | Best Gold Trading Strategy 2026 | Marathi Video",
+   "channel": "",
+   "channelId": "",
+   "minutes": 12,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "UnP7abkvVvw",
+   "title": "The Foolproof Strategy To Become Profitable In 2026",
+   "channel": "",
+   "channelId": "",
+   "minutes": 16,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  },
+  {
+   "id": "8wN0xUK1m9Y",
+   "title": "How to Trade for Beginners: Profitable Strategy Guide for 2026",
+   "channel": "",
+   "channelId": "",
+   "minutes": 17,
+   "views": null,
+   "queries": [
+    "XAUUSD day trading strategy 2026"
+   ]
+  }
+ ]
+}

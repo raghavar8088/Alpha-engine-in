@@ -1,0 +1,10 @@
+{
+ "video": "FDQSFWNJeyI",
+ "channel": "FX Trading Hub",
+ "title": "Make Money Daily Using the Daily Candle Close Strategy - Previous Day's High and Low Strategy",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Method: mark the previous daily candle's close and the current day's wick (shadow) on the daily chart, wait on M5/M15 for price to return to that intersection, then enter on a change of character plus a return to an order block or fair value gap. No stop and no exit/target are ever stated, and the entry confirmation is a smart-money judgement (read in full).",
+ "gave": "A daily-close x current-day-wick zone, with a lower-timeframe CHoCH / order block / FVG entry; no stop or target",
+ "strategies": []
+}

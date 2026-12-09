@@ -1,0 +1,123 @@
+{
+ "video": "qR2aK5fWDXc",
+ "channel": "Trading Strategy Testing",
+ "title": "My Favorite Pivot Point Trading Strategy – How to Trade with CPR Trading Strategy - Full Tutorial",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (generic CPR video, found for gold). The entry is a judgement ('arrests its rally and retraces back above the TC', 'candles with short tails', 'narrow' CPR never defined) and the target is 'the second resistance' with a partial at the first; the stop is stated only as 'below the CPR range'.",
+ "gave": "CPR day-trade: in a narrow CPR buy the retracement back above the top central pivot, stop below the CPR range, target the second resistance with a partial at the first (mirror for sells)",
+ "strategies": [
+  {
+   "long_entry": "Narrow CPR, price above TC, after a rally it retraces back above the TC line; enter on candles with short tails (no pending orders).",
+   "short_entry": "Narrow CPR, price below BC, after a bearish spike wait for a reversal and go short with the CPR acting as resistance.",
+   "confirmation": "Short tails during the retracement; 200 SMA optional.",
+   "stop": "Below the CPR range (long); a few pips above the CPR range (short).",
+   "target": "Second resistance (long) / any of the supports (short); part closed at the first level, especially with pin bars.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Intraday, CPR is from the previous day.",
+   "market_conditions": "Narrow CPR = trending day; a wide CPR = sideways, where the levels act as support and resistance.",
+   "avoid": "Weekly / monthly pivots between entry and target.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Says CPR is not 100% win but higher probability when traded properly.",
+   "name": "Narrow CPR trend day (5 or 15 minutes): price above TC retraces and holds above it with short-tailed candles; stop below the CPR range, target R2 with a partial at R1",
+   "category": "intraday",
+   "timeframes": [
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Pivot points / CPR",
+     "settings": "daily central pivot range (TC, pivot, BC) with R1/R2/S1/S2; weekly and monthly optional; 200 SMA optional"
+    }
+   ],
+   "summary": "On a day with a narrow central pivot range (trending), look to buy when price is above the top central pivot, rallies, then retraces back above the TC line with short-tailed candles; the stop sits below the CPR range and the target is the second resistance, part closed at the first. Sells mirror this below the bottom central.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Timeframe",
+     "tag": "E",
+     "text": "5 or 15-minute chart.",
+     "quote": "it's recommended to use it in a 5 or 15 minutes chart for forex high beta stocks or indices",
+     "t": "00:04:49"
+    },
+    {
+     "kind": "filter",
+     "label": "Narrow CPR",
+     "tag": "E",
+     "text": "Trade the trend setup only when the CPR is narrow.",
+     "quote": "when the cpr range is narrow that means we're looking at a trending market look for buying opportunities when the current market price is higher than top central pivot tc",
+     "t": "00:06:09"
+    },
+    {
+     "kind": "entry",
+     "label": "Pullback entry",
+     "tag": "I",
+     "text": "Buy once price stops rallying and retraces back above the TC line, using candles with short tails and no pending orders.",
+     "quote": "you can now wait till the price arrests its rally and retraces back above the tc line avoid using pending orders",
+     "t": "00:06:49"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the CPR range.",
+     "quote": "your stop loss should be below the cpr range as the price will struggle to break through the key level",
+     "t": "00:06:49"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the second resistance.",
+     "quote": "you can target the second resistance but",
+     "t": "00:06:49"
+    },
+    {
+     "kind": "management",
+     "label": "Partial",
+     "tag": "E",
+     "text": "Close part of the position at the first resistance.",
+     "quote": "consider closing a part of your position when the price hits the first one",
+     "t": "00:07:29"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Mirror: narrow CPR, price below BC, go short after a bearish spike.",
+     "quote": "we should look for a forex pair with a narrow cpr the price is below the bottom central level we go short after a bearish spike is formed",
+     "t": "00:07:29"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Stop a few pips above the CPR range.",
+     "quote": "protect our stop loss by placing it a few pips above it",
+     "t": "00:07:29"
+    }
+   ],
+   "gaps": [
+    "'Narrow' CPR is not given a width",
+    "What exactly triggers the entry (a candle close, a break, a touch) after the retracement",
+    "'Short tails' not defined",
+    "Which pivot formula and whether TC/BC use the standard (pivot-BC) formula",
+    "Stop distance below the CPR range not given",
+    "Size of the partial and where the rest exits",
+    "Wide-CPR (sideways) rules are not given",
+    "Weekly / monthly levels only as protection"
+   ],
+   "similar_existing": [
+    "TC-13",
+    "TST-02"
+   ],
+   "similar_note": "Pivot-based like TC-13 (central pivot rejection) and TST-02 (daily pivots), but this is the narrow-CPR trend-day pullback."
+  }
+ ]
+}

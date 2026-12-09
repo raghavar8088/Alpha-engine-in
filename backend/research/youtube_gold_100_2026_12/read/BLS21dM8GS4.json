@@ -1,0 +1,141 @@
+{
+ "video": "BLS21dM8GS4",
+ "channel": "Build with Adil",
+ "title": "Gold Trail Strategy for XAUUSD | Adaptive ATR + ADX Gate",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Complete: on the 1-hour XAUUSD chart a trend gate (ADX above 22, ATR ratio between 0.8 and 1.5), a direction filter (200 EMA with the DI lines), an entry when the ATR trailing line flips, the stop being the adaptive trailing line itself and the exit when price closes through it. ATR and ADX periods are not stated (gaps). Results are simulated data. Read in full.",
+ "gave": "A 1-hour gold ATR-trail flip entry gated by ADX above 22 and normal volatility, direction by the 200 EMA and DI lines, an adaptive multiplier (4 to 2.5) and exit on the opposite close",
+ "strategies": [
+  {
+   "name": "Gold 1-hour ATR-trail flip gated by ADX above 22 and normal volatility, 200 EMA and DI side; adaptive 4 to 2.5 ATR trail is the stop and the exit",
+   "category": "intraday",
+   "timeframes": [
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "ATR trailing line",
+     "settings": "multiplier 4 at ADX 22, 3 at ADX 37, 2.5 from about 45; ratchets only in the trade's favour"
+    },
+    {
+     "name": "ADX / DI",
+     "settings": "gate above 22; plus DI vs minus DI"
+    },
+    {
+     "name": "EMA",
+     "settings": "200"
+    },
+    {
+     "name": "ATR ratio",
+     "settings": "ATR divided by its 100-bar average, between 0.8 and 1.5"
+    }
+   ],
+   "summary": "A regime gate allows new trades only when ADX is above 22 and the ATR is normal (0.8 to 1.5 of its 100-bar average). Longs need price above the 200 EMA with plus DI over minus DI (shorts the opposite) and an entry fires when the ATR trailing line flips. The trailing line is the stop and the exit; it sits 4 ATR away when the trend is young and tightens to 2.5 ATR as ADX rises.",
+   "long_entry": "Gate = trend (ADX above 22 and ATR ratio normal), price above the 200 EMA, plus DI above minus DI, and the ATR trailing line flips up",
+   "short_entry": "The opposite: price below the 200 EMA, minus DI above plus DI, the trailing line flips down",
+   "confirmation": "not stated",
+   "stop": "The ATR trailing line (multiplier 4 at ADX 22, 3 at 37, 2.5 from about 45), which only moves in the trade's favour",
+   "target": "No fixed target; exit when price closes through the trailing line",
+   "rr": "not stated",
+   "trailing": "The adaptive ATR line itself; it tightens as ADX rises and never loosens",
+   "breakeven": "not stated",
+   "sizing": "Size so the stop distance is 1% of the account (example: $46 per ounce on $10,000)",
+   "session": "not stated; 1-hour chart",
+   "market_conditions": "Trending only; stand aside in range (ADX at or below 22) and in shock (ATR ratio above 1.5)",
+   "avoid": "No new entries in range or shock; do not trade while the gate is closed",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "1% of the account per trade",
+   "claims": "Simulated: plus 13R average over 12 simulated gold markets, positive in 11 of 12 (claims, not real gold results)",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1 hour",
+     "tag": "E",
+     "text": "Run on the XAUUSD 1-hour chart.",
+     "quote": "Set them on XAUUSD 1-hour chart and the strategy will tell you when to act",
+     "t": "00:07:18"
+    },
+    {
+     "kind": "filter",
+     "label": "ADX gate",
+     "tag": "E",
+     "text": "New trades only when ADX is above 22.",
+     "quote": "We measure that with ADX. Above 22, the market is trending. Below it, price is drifting sideways.",
+     "t": "00:01:32"
+    },
+    {
+     "kind": "filter",
+     "label": "Volatility gate",
+     "tag": "E",
+     "text": "ATR divided by its 100-bar average: below 0.8 asleep, above 1.5 shock; only normal volatility allowed.",
+     "quote": "We divide today's ATR by its average over the last 100 bars.",
+     "t": "00:01:32"
+    },
+    {
+     "kind": "filter",
+     "label": "Direction",
+     "tag": "E",
+     "text": "Longs need price above the 200 EMA with plus DI above minus DI; shorts the opposite.",
+     "quote": "longs need price above the 200 EMA with the plus DI line above the minus DI line. Shorts need the opposite.",
+     "t": "00:02:16"
+    },
+    {
+     "kind": "entry",
+     "label": "Flip entry",
+     "tag": "E",
+     "text": "Enter only when the trailing line flips, the gate says trend and the direction filter agrees.",
+     "quote": "An entry fires only when the line flips, the gate says trend and the direction filter agrees.",
+     "t": "00:07:18"
+    },
+    {
+     "kind": "stop",
+     "label": "Trailing stop",
+     "tag": "E",
+     "text": "In a long the ATR line sits below price, only moves up, and a close below it ends the trade.",
+     "quote": "In a long, the line sits a few ATRs below price. It can only move up, never down. If price closes below it, the line flips above price and the trade is over.",
+     "t": "00:00:07"
+    },
+    {
+     "kind": "management",
+     "label": "Adaptive multiplier",
+     "tag": "E",
+     "text": "The multiplier is 4 ATR for a young trend and shrinks to 2.5 as ADX climbs.",
+     "quote": "When ADX is just above 22, the trend is young and the trail sits four ATRs away.",
+     "t": "00:02:16"
+    },
+    {
+     "kind": "management",
+     "label": "Multiplier steps",
+     "tag": "E",
+     "text": "At ADX 37 the multiplier is 3, from about 45 up it is 2.5.",
+     "quote": "At 37, it's three times. From about 45 up, it's two and a half times and it stays there.",
+     "t": "00:03:02"
+    },
+    {
+     "kind": "risk",
+     "label": "Sizing",
+     "tag": "E",
+     "text": "Size so the stop distance equals 1% of the account.",
+     "quote": "Size the position so that $46 per ounce is 1% of your account.",
+     "t": "00:04:26"
+    }
+   ],
+   "gaps": [
+    "ATR period (only the 100-bar average is given) is not stated",
+    "ADX and DI periods are not stated",
+    "How the multiplier is interpolated between ADX 22, 37 and 45 is not stated",
+    "The initial trailing-line seed and the flip rule beyond 'close through the line' are not detailed",
+    "Short side details are only 'the opposite'",
+    "Whether an open trade is closed when the gate turns to range/shock is not stated (the stop line is the only exit)",
+    "Whether the multiplier uses the live ADX each bar is implied, not stated"
+   ],
+   "similar_existing": [
+    "TQ-05",
+    "DTR-02"
+   ],
+   "similar_note": "Trend-following flip entry like DTR-02 but gated by ADX and ATR regime with an adaptive ATR trail stop"
+  }
+ ]
+}

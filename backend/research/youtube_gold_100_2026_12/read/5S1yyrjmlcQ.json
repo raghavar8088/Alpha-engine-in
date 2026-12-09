@@ -1,0 +1,47 @@
+{
+  "video": "5S1yyrjmlcQ", "channel": "Stockraft", "title": "Every 1HR Candle Contains This Hidden 1MIN Setup", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all 15 minutes. Entry (order block after an impulse, strong candle at it), stop (just beyond the order block), target (recent opposite swing, about 1:2) and a time window are stated, but 'impulsive move' and 'strong candle' are judgements ('you can consider it as you like'), and the time frame of the impulse and the sessions are loose.",
+  "gave": "Asian-session gold: in each 1-hour window enter in the first 30 minutes on a 1-minute order block formed by a back-to-back impulsive move, stop beyond the block, target the recent swing (about 1:2), out within 40-50 minutes",
+  "strategies": [
+    {
+      "name": "Gold Asian session, 1-minute order block inside the first 30 minutes of each hour, stop past the block, recent swing / 1:2, exit within 40-50 minutes",
+      "category": "smc",
+      "timeframes": ["1h", "1m"],
+      "indicators": [{"name": "Order block", "settings": "last opposite candle (full body area) before a strong impulsive move that sweeps the previous two candles' liquidity"}],
+      "summary": "Mark each 1-hour window. Inside it, find a strong one-directional displacement on the 1-minute chart and mark the last opposite candle as an order block. When price returns to the block and a strong rejection candle forms, enter within the first 30 minutes of the hour, stop just beyond the block, target the recent swing on the opposite side, usually about 1:2, and be out within 40-50 minutes.",
+      "long_entry": "Bullish order block (the last candle whose low went lowest before the rise) retested with a strong bullish candle forming.",
+      "short_entry": "Mirror: bearish order block retested with a strong bearish candle.",
+      "confirmation": "Impulsive move of about five candles back to back in one direction (stated as a rough count); a pullback into the block that has not already been retraced.",
+      "stop": "Just beyond the order block (below for a long); alternatively beyond the swing low.",
+      "target": "The recent swing high (long) on the opposite side; takes about 1:2.",
+      "rr": "1:2, do not take more than 1:2 unless partials are booked and the rest trailed",
+      "trailing": "After partial booking above 1:2 trail the rest.",
+      "breakeven": "not stated", "sizing": "Risk 0.5% a trade.",
+      "session": "Asian session only",
+      "market_conditions": "Needs a displacement then a pullback inside the window.",
+      "avoid": "Entries after the first 30 minutes of the hour; setups where price made no pullback to the block.",
+      "reentry": "not stated",
+      "max_trades": "Maximum two trades a day.",
+      "risk_rules": "0.5% risk per trade; at most two trades a day; out of a trade within 40-50 minutes.",
+      "claims": "Says it is backtested and performs well; no numbers.",
+      "rules": [
+        {"kind": "session", "label": "Asian only", "tag": "E", "text": "Use the setup only in the Asian session.", "quote": "onalee in eshiyan seshan. daits it.", "t": "00:01:26"},
+        {"kind": "setup", "label": "Impulse", "tag": "E", "text": "Look for the market to make an impulsive swing with a displacement.", "quote": "hamen kyaa dekhanaa paregaa ki maarket ek inpalsiv ek sving banaaen.", "t": "00:02:48"},
+        {"kind": "filter", "label": "Impulse size", "tag": "I", "text": "The impulse is a run of back-to-back candles in one direction to be counted as a displacement.", "quote": "jaise ki mainne bolaa hai baik too baik green baik too baik red kaindal banaanaa paregaa. us inpalsiv moov ko kanseedareshan hone lene ke lie.", "t": "00:10:34"},
+        {"kind": "setup", "label": "Order block", "tag": "E", "text": "The last opposite candle where the impulsive fall started is marked and extended as the order block.", "quote": "usakaa jo laast biyarish kaindal thaa jahaan se ye phol shuroo huaa thaa usako kanseedar karo.", "t": "00:03:28"},
+        {"kind": "entry", "label": "Entry window", "tag": "E", "text": "The entry must happen in the first 30 minutes of the 1-hour window.", "quote": "ye jo pooraa 1 aavar vindo hai isake pahale 30 minat men hee hamaaraa entree ho jaanaa chaahie.", "t": "00:04:55"},
+        {"kind": "entry", "label": "Entry candle", "tag": "E", "text": "Enter where price taps the order block and a strong bullish candle forms.", "quote": "hamaaraa ordar blok taip kiyaa end straang ek bulish kaindal yahaan pe banate hue hamen dikhaaee diyaa. bas yaheen pe ham log entree karenge.", "t": "00:04:55"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop just below the order block (long).", "quote": "stop los is ordar blok ke theek neeche lagaa denge.", "t": "00:04:55"},
+        {"kind": "target", "label": "Swing target", "tag": "E", "text": "Target the recent swing high on the opposite side.", "quote": "jo oojit saaid kaa jo reesent sving haaee rahegaa usako ham log taaraget karenge", "t": "00:05:39"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Aim for no more than 1:2; beyond that book partials and trail.", "quote": "taaraget karo ki 1:2 se jyaadaa naa lo agar 1:2 ke oopar jaanaa hai den paarshiyal buk karane ke baad aap usako trel karate jaao", "t": "00:05:39"},
+        {"kind": "exit", "label": "Time exit", "tag": "E", "text": "Be out within 40 to 50 minutes.", "quote": "meraa jo egjit honaa chaahie vo hamaaraa a 40 se 50 minat ke andar egjit ho jaanaa chaahie.", "t": "00:06:20"},
+        {"kind": "risk", "label": "Max trades", "tag": "E", "text": "At most two trades a day.", "quote": "1 din men maiks too maiks do tred aapako lenaa hai.", "t": "00:14:02"},
+        {"kind": "risk", "label": "Risk", "tag": "E", "text": "Risk 0.5% a trade.", "quote": "par tred men 0.5% kaa risk lo.", "t": "00:14:02"}
+      ],
+      "gaps": ["definition of the impulse (the speaker says almost 5 candles back to back, 'as you like')", "what 'strong candle' means (size, close)", "which Asian hours; the 1-hour windows are not tied to a clock", "whether the entry is the candle close or the order block touch", "stop buffer", "what to do when the block is already retraced", "the speaker's indicator is private (draws the hourly boxes) but this only draws hour boundaries"],
+      "similar_existing": ["BG-03"],
+      "similar_note": "Different from BG-03: here the order block is on the 1-minute chart in the first 30 minutes of each hour."
+    }
+  ]
+}

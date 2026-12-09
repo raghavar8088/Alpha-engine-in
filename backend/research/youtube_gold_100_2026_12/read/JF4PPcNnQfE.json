@@ -1,0 +1,46 @@
+{
+  "video": "JF4PPcNnQfE", "channel": "Stock Pro", "title": "StockPro | HEIKEN-ASHI + 5/21 SMA STRATEGY EXPLAINED", "language": "hi",
+  "verdict": "complete",
+  "why": "Read all 7 minutes (Hindi, romanised). Generic Heikin Ashi chart with SMA 5 and SMA 21 on 1 hour, shown on silver and applied to gold: a 5/21 cross down, a rejection at the 21 SMA by a doji (open equal to high), short below that candle, stop at that point, 1:3, or hold until a green Heikin Ashi candle closes above the 21 SMA. The stop wording ('at this point', a chart mark) is loose so it is an inference.",
+  "gave": "a 1-hour Heikin Ashi short (long mirrored) when the 5 SMA is under the 21 SMA and price is rejected at the 21 SMA by a doji, stop above that candle, 1:3 or hold until a green candle closes over the 21 SMA",
+  "strategies": [
+    {
+      "name": "1-hour Heikin Ashi with SMA 5 / 21: rejection at the 21 SMA after the cross, stop above the rejection candle, 1:3",
+      "category": "intraday",
+      "timeframes": ["1h"],
+      "indicators": [{"name": "Heikin Ashi", "settings": "candles"}, {"name": "SMA", "settings": "5 and 21"}],
+      "summary": "Use Heikin Ashi candles on the 1-hour chart with an SMA 5 and an SMA 21. When the 5 crosses below the 21 and price is then rejected from the 21 by a doji (open equal to high), short under that candle with the stop at its high, and aim for 1:3 or hold until a green candle closes above the 21 SMA.",
+      "long_entry": "Mirror of the short (implied): 5 SMA above 21 SMA, support at the 21 SMA shown by a candle rejecting it, buy once the prior candle is broken upward.",
+      "short_entry": "5 SMA crosses below the 21 SMA, price is rejected from the 21 SMA by a doji whose open equals its high; sell below that candle.",
+      "confirmation": "The doji marks that the trend is about to change or continue depending on the next candle; the next candle goes the trend's way.",
+      "stop": "At the high of the rejection candle ('stop loss at this point').",
+      "target": "1:3 risk to reward; or keep the short until a green Heikin Ashi candle forms and closes above the 21 SMA.",
+      "rr": "1:3",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trending moves; he warns of whipsaws and suggests adding another indicator.",
+      "avoid": "A cross with no support or resistance reaction (he then takes a simpler cross-only trade only if the cross itself is clear).",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "A trade needs the rule set, otherwise skip it.",
+      "claims": "Says silver gave a 4000-point move in one day and later 8000 to 10000.",
+      "rules": [
+        {"kind": "setup", "label": "Candles", "tag": "E", "text": "Chart type is Heikin Ashi candles.", "quote": "pahalaa to aapako haaeekanishee kaindals lagaanee hai.", "t": "00:00:02"},
+        {"kind": "timeframe", "label": "1 hour", "tag": "E", "text": "Time frame is 1 hour.", "quote": "pleej rimenbar taaim phrem ij going too bee van ovar.", "t": "00:00:02"},
+        {"kind": "setup", "label": "SMA 5 and 21", "tag": "E", "text": "Two SMAs, 21 and 5; the 21 acts as support or resistance.", "quote": "do esaemaes lagaane vaale hain. pahalee esaemae rahegee 21 kee aur doosaree rahegee phaaiv kee.", "t": "00:00:46"},
+        {"kind": "setup", "label": "Doji", "tag": "E", "text": "A doji shows the trend is about to change or continue, depending on the next candle.", "quote": "hakanishee kaindals men mainne aapako bataayaa ki jab bhee dojee phorm hotee hai to isakaa matalab ki trend chenj hone vaalaa hai", "t": "00:01:26"},
+        {"kind": "entry", "label": "Cross and rejection", "tag": "E", "text": "5 SMA crosses the 21 SMA and price is rejected from the 21 SMA by a doji (open equal to high).", "quote": "isamen agar aapako krosaovar hotaa hai phaaiv esaemae kroses 21 esaemae aur deyar iज़ a rejistens dait beeing tekan phrom d 21 esaemae baay a dojee", "t": "00:01:26"},
+        {"kind": "entry", "label": "Short below", "tag": "E", "text": "Short below the rejection candle.", "quote": "is kaindal ke neeche aap short kar sakate hain vith d stop los beeing et dis point.", "t": "00:02:11"},
+        {"kind": "stop", "label": "Stop", "tag": "I", "text": "Stop at the marked point of the candle, taken as its high.", "quote": "is kaindal ke neeche aap short kar sakate hain vith d stop los beeing et dis point.", "t": "00:02:11"},
+        {"kind": "target", "label": "1:3", "tag": "E", "text": "Risk to reward 1:3.", "quote": "aur 1:3 kaa aapako risk rivord reshiyo rakhanaa hai aur yahaan tak aapako ek taaraget aaraam se milegaa.", "t": "00:02:11"},
+        {"kind": "exit", "label": "Green candle", "tag": "E", "text": "Alternative exit: hold the short until a green candle forms and goes above the 21 SMA.", "quote": "yoo kain short end kantinyoo holding til a green kaindal phorms end goज़ abav 21 esaemae to ye pooraa moov aap kaipchar kar sakate ho", "t": "00:05:03"},
+        {"kind": "entry", "label": "Long mirror", "tag": "I", "text": "For longs, support at the 21 SMA and a break of the prior candle (mirror).", "quote": "jahaan pe aap dekho saport lagaa hai. yahaan pe is kaindal se saport lagaa hai.", "t": "00:05:46"}
+      ],
+      "gaps": ["Exact stop price (high of the doji, high of the cross candle, or a buffer)", "Whether the 5/21 cross must happen on the same or an earlier candle, and how many bars may pass", "Whether a doji with open equal to high is needed or any candle touching the 21 SMA counts", "Choice between the 1:3 target and the green-candle exit", "Long side is shown on silver/gold only loosely", "Sessions, trade limits and whipsaw filter not stated (he suggests combining another indicator)"],
+      "similar_existing": ["MA-02", "TD-01"],
+      "similar_note": "MA-02 uses Heikin Ashi too, but this one is SMA 5 / 21 with a rejection at the 21; TD-01 uses an EMA cross at a tested level."
+    }
+  ]
+}

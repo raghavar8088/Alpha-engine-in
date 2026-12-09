@@ -1,0 +1,138 @@
+{
+ "video": "zspMXJVbfAY",
+ "channel": "The Rumers",
+ "title": "How Trading Like an Idiot Makes Me $10,000/Month (15 Minutes a Day)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry (price crossing the sneaky candle), stop (under the big buyer) and target (back to the other levels) are all spoken, but the opening candle ('strong, bold') is a judgement, the stop has no distance and the target is offered as either the candle top or the opposing level. Demonstrated on stocks and futures, not gold; read all of it.",
+ "gave": "A 15-minute 'sneaky pivot': three-candle sequence at the previous day high/low and the next swing level, entered when price crosses the second candle.",
+ "strategies": [
+  {
+   "name": "15-minute sneaky pivot at previous-day range and swing levels, entry on the cross of the second candle",
+   "category": "price_action",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [],
+   "summary": "Mark the previous day high and low plus the next swing high and low beyond them, and only buy at the lower two lines or sell at the upper two. After a bold opening 15-minute candle at a level, a following sneaky candle shows the level held; enter when price crosses that candle, stop beyond the level, target back across the range.",
+   "long_entry": "At a lower line: after the sneaky candle, buy when price pushes above that candle.",
+   "short_entry": "Mirror at the upper lines (stop above the big seller).",
+   "confirmation": "The sneaky candle, the 15-minute candle after the opening one.",
+   "stop": "Right under the big buyer (above the big seller for shorts); lines are a range, not literal.",
+   "target": "Either the top of the candle or somewhere back against the bigger seller; the range high or swing high for longs.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "First hours of the day; third candle usually at the 45-minute mark.",
+   "market_conditions": "Range-bound.",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Live demo on two stocks (one win, one loss).",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "15 minute",
+     "tag": "E",
+     "text": "One time frame only, the 15 minute chart.",
+     "quote": "Sneaky Pivot only needs one time frame. And the one time frame is a 15-minute.",
+     "t": "00:02:16"
+    },
+    {
+     "kind": "setup",
+     "label": "Range lines",
+     "tag": "E",
+     "text": "Range high and low are the previous day's high and low.",
+     "quote": "The range high and low is going to be the previous day's high and low price of the asset you're trading.",
+     "t": "00:02:58"
+    },
+    {
+     "kind": "setup",
+     "label": "Swing lines",
+     "tag": "E",
+     "text": "Swing high and low are the next levels above the range high and below the range low.",
+     "quote": "the swing high and swing low in this case is the next level up above the range high and the next level below the range low",
+     "t": "00:03:41"
+    },
+    {
+     "kind": "filter",
+     "label": "Only at lines",
+     "tag": "E",
+     "text": "Trade only when price is at one of the four lines.",
+     "quote": "We are only, I mean only going to buy or sell the asset we're trading if and only if it is at one of those lines.",
+     "t": "00:05:46"
+    },
+    {
+     "kind": "filter",
+     "label": "Direction",
+     "tag": "E",
+     "text": "Sell at the upper two lines, buy at the lower two.",
+     "quote": "We want to sell at the upper two lines. We want to buy at the lower two lines.",
+     "t": "00:07:08"
+    },
+    {
+     "kind": "setup",
+     "label": "Opening candle",
+     "tag": "E",
+     "text": "A strong, bold opening 15-minute candle starts the sequence.",
+     "quote": "We're looking for a strong, bold opening 15-minute candle. We're going to call this the opening range candle.",
+     "t": "00:08:39"
+    },
+    {
+     "kind": "setup",
+     "label": "Sneaky candle",
+     "tag": "I",
+     "text": "The next candle shows the level held (a green candle at the swing low in the long example).",
+     "quote": "So this is that sneaky candle which means the market is intending on being bought back up.",
+     "t": "00:12:08"
+    },
+    {
+     "kind": "entry",
+     "label": "Cross",
+     "tag": "E",
+     "text": "Enter when price crosses above the sneaky candle.",
+     "quote": "When the price crossed that 15-minute candle, which was 49 521, that is the entry.",
+     "t": "00:12:50"
+    },
+    {
+     "kind": "stop",
+     "label": "Under buyer",
+     "tag": "E",
+     "text": "Stop goes right under the big buyer.",
+     "quote": "what we're going to do is place that stop loss right underneath the big buyer",
+     "t": "00:12:50"
+    },
+    {
+     "kind": "stop",
+     "label": "Short side",
+     "tag": "E",
+     "text": "For shorts the stop is above the big seller.",
+     "quote": "If our stop loss is under the big buyer or above the big seller",
+     "t": "00:13:32"
+    },
+    {
+     "kind": "target",
+     "label": "Range",
+     "tag": "E",
+     "text": "Target is the candle top or the opposing level.",
+     "quote": "Either the top of the candle or somewhere back against the bigger seller.",
+     "t": "00:14:12"
+    }
+   ],
+   "gaps": [
+    "Definition of a strong, bold opening candle",
+    "Whether the sneaky candle must be a specific colour or size",
+    "Stop distance below the level or candle low",
+    "Which target to use (candle top or opposing level)",
+    "Gold has no daily open; which clock time is the 'opening' candle",
+    "Whether to use the opening candle high and low when the range is large (mentioned as an option)"
+   ],
+   "similar_existing": [
+    "XB-03"
+   ],
+   "similar_note": "Different from XB-03 (previous-day stop orders); this is a reversal at the previous-day and swing levels."
+  }
+ ]
+}

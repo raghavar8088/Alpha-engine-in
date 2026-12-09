@@ -1,0 +1,44 @@
+{
+  "video": "FOVhnNiP8AI", "channel": "Scarface Trades", "title": "The Dark Side of ORB Trading (Nobody Tells You This)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Whole video read. A 5-minute opening-range break-and-retest with a 2R target and a stop at the entry candle, but the trigger needs 'strong price action' that is never defined, and the breakout candle stop is only described in examples. Shown on US stocks at the 9:30 open; generic ORB, applied to gold only by analogy.",
+  "gave": "a 5-minute opening-range high/low, a 1-minute close beyond it, a retest of the broken level and a 'strong price action' candle, stop past the entry candle, 2R",
+  "strategies": [
+    {
+      "name": "5-minute opening-range break and retest on the 1-minute chart, strong-candle entry, stop past the entry candle, 2R",
+      "category": "breakout",
+      "timeframes": ["5m", "1m"],
+      "indicators": [],
+      "summary": "Mark the high and low of the first five minutes. Wait for a 1-minute candle close beyond the range, then for a retest of the broken level and a strong candle, and enter there instead of on the breakout. Stop goes past that candle, target at least 2R.",
+      "long_entry": "A 1-minute candle closes above the 5-minute high, price retests the high, buyers step in with strong price action: enter long.",
+      "short_entry": "Mirror: close below the 5-minute low, retest, weak price action: enter short.",
+      "confirmation": "strong (long) or weak (short) price action at the retest",
+      "stop": "A break back past the candle that is entered on (long: its low; the examples also use a 'down close candle').",
+      "target": "At least 2R; the example uses a whole psychological number",
+      "rr": "2R",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "first 90 minutes of the US open (9:30 Eastern)",
+      "market_conditions": "avoid days that are consolidating (a low-probability breakout)",
+      "avoid": "buying the breakout itself, chasing, entering without price confirmation",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "2R minimum",
+      "claims": "creator reports a year of improved results; not verified",
+      "rules": [
+        {"kind": "setup", "label": "5m range", "tag": "E", "text": "Mark the high and low of the first 5 minutes after the open.", "quote": "we want to mark out the first 5 minutes after market open. This is going to be the 5-minute high and the 5minute low.", "t": "00:02:07"},
+        {"kind": "timeframe", "label": "1m chart", "tag": "E", "text": "Work on the 1-minute chart with the 5-minute high and low marked.", "quote": "we are on the 1 minute time frame and we will mark out the 5minut high and we will mark out the 5-minute low", "t": "00:09:17"},
+        {"kind": "entry", "label": "Close beyond", "tag": "E", "text": "A breakout counts only on a candle close beyond the range.", "quote": "For breakouts I will be using candle closures.", "t": "00:09:59"},
+        {"kind": "entry", "label": "Buy retest", "tag": "E", "text": "Do not buy the breakout; buy the pullback to the broken range edge.", "quote": "we do not want to buy this breakout, but rather we're going to buy the retest back into the 5-minute high or this pullback", "t": "00:07:05"},
+        {"kind": "filter", "label": "Strong candle", "tag": "E", "text": "Wait for strong price action at the retest before entering.", "quote": "we want to wait for strong price action. This will confirm our entry every single time.", "t": "00:07:05"},
+        {"kind": "entry", "label": "Both sides", "tag": "I", "text": "The same break-retest-continuation is traded down as well as up.", "quote": "So for our entry what we want is simply a break above a retest and continuation to either side whether it be to the downside or to the upside.", "t": "00:09:17"},
+        {"kind": "stop", "label": "Entry candle", "tag": "E", "text": "Stop is a break back past the candle entered on.", "quote": "And our stop loss is simply a breakback above the candle that we're entering on.", "t": "00:09:59"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Aim for a 2R multiple every time.", "quote": "So let's say we're aiming for two R multiple. That's what I aim for every single time like I talked about.", "t": "00:09:59"}
+      ],
+      "gaps": ["'strong / weak price action' is never defined (no body or wick rule)", "how deep a retest must go and how long it may take", "stop for longs on the retest: the examples use the down-close candle or the entry candle, with no buffer", "ORB window for gold (no 9:30 Eastern clock is given for gold; US-stock open used)", "end-of-window exit not stated", "a consolidating day filter is not defined"],
+      "similar_existing": ["JR-04"],
+      "similar_note": "JR-04 is a 9:30-9:35 range with a retest close outside and 2R, but stop at the midpoint; this one stops past the entry candle and needs a 'strong candle'"
+    }
+  ]
+}

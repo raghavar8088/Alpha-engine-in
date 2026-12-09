@@ -1,0 +1,54 @@
+{
+  "video": "T0H_jpQXdVI", "channel": "The Rumers", "title": "This 15-Minute Scalping Strategy Shouldn't Work... But It Makes Me $2,392/Day", "language": "en",
+  "verdict": "complete",
+  "why": "Entry (break of the high/low of a hammer / inverted-hammer candle on 5 minutes after a manipulation opening 15-minute candle), stop (beyond that wick, or the day extreme) and target (the opposite side of the opening-range candle) are all spoken. Generic video taught on stocks (Google, META ETF) found by the gold search; for gold the 'market open' must be chosen by us. Read in full.",
+  "gave": "Pattern scalp: first 15-minute candle of the session boxed, called manipulation if its range exceeds 20% of the daily ATR, then fade it on 5 minutes after a hammer/engulfing candle, stop beyond the wick, target the opposite end of the opening candle",
+  "strategies": [
+    {
+      "name": "Opening 15-minute manipulation candle fade: 5-minute hammer high break, stop under the wick, target the opening range",
+      "category": "intraday",
+      "timeframes": ["15m", "5m", "1D"],
+      "indicators": [{"name": "ATR", "settings": "daily chart, default period (not stated)"}],
+      "summary": "Wait for the first 15-minute candle of the session to close and box its high and low. If its size is more than 20% of the daily ATR it is a manipulation candle and is expected to reverse. On the 5-minute chart wait for a hammer (long wick) or a large engulfing candle and enter when the next candle breaks its high (or low), targeting the other end of the opening candle.",
+      "long_entry": "After a downward manipulation candle, a hammer ('John Wick') appears on 5 minutes; enter when a later candle takes out the high of the hammer.",
+      "short_entry": "After an upward manipulation candle, an inverted hammer appears; enter when a later candle goes through the low (base) of it. Engulfing variant: enter when the opposite candle has taken out 50% of the previous large candle.",
+      "confirmation": "The hammer or engulfing candle itself is the confirmation that a big buyer/seller stepped in; no trade without one of the two candles.",
+      "stop": "Long: just below the hammer (the big buyer). Short: toward the high of the day. Engulfing variant: at the high (or low) of the day.",
+      "target": "Back up to the very top of the opening range (the opposite end of the boxed first 15-minute candle); partial profit possible.",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "The first hour of each trading session, the first 15-minute candle being the range",
+      "market_conditions": "Opening manipulation candle larger than 20% of the daily ATR (he prefers 70-80%); previous breakout level as support adds context.",
+      "avoid": "Do not trade before the first 15-minute candle has closed; do not trade without a hammer or engulfing candle; small engulfing candles do not count.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Creator claims $2,392 per day and a 26-year trading career; not verified.",
+      "rules": [
+        {"kind": "setup", "label": "Opening candle", "tag": "E", "text": "On a 15-minute chart let the first candle of the session close, then box its high and low.", "quote": "we are going to allow the very first 15-minute candle out of each market open to completely finish and completely close", "t": "00:01:21"},
+        {"kind": "timeframe", "label": "15 minute", "tag": "E", "text": "The range is built on the 15-minute chart.", "quote": "I want you to take that whatever you're trading and move that whatever to a 15-minute time frame", "t": "00:01:21"},
+        {"kind": "filter", "label": "Manipulation", "tag": "E", "text": "The opening 15-minute candle must be bigger than 20% of the daily ATR.", "quote": "is more than 20% of that daily ATR, you're looking at a manipulation candle", "t": "00:06:55"},
+        {"kind": "timeframe", "label": "5 minute", "tag": "E", "text": "Drop to the 5-minute chart to find the entry.", "quote": "we're going to bounce that down to an intraday 5-minute time frame", "t": "00:08:18"},
+        {"kind": "entry", "label": "Hammer break", "tag": "E", "text": "Long: enter on the next candle that breaks the high of the hammer candle; do not enter on the hammer itself.", "quote": "the next candle that pops through the high of that candle, we enter immediately as it breaks the top of that candle", "t": "00:09:46"},
+        {"kind": "entry", "label": "Short mirror", "tag": "E", "text": "Short: enter when a later candle goes through the base of the inverted hammer.", "quote": "We're looking to enter on the next candle that goes through the base of that John Wick.", "t": "00:10:28"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Long stop goes under the hammer (the big buyer).", "quote": "place our stop underneath of that big buyer, and then we'll talk about the targets here in just a second", "t": "00:10:28"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Short stop goes toward the high of the day.", "quote": "Our stop would go towards the high of the day.", "t": "00:10:28"},
+        {"kind": "entry", "label": "Engulfing 50%", "tag": "E", "text": "Alternative entry: after a huge candle, enter when the opposite candle has taken out 50% of it, stop at the extreme.", "quote": "if the red candle comes by and takes out 50% of that previous green candle, I normally enter right there with a stop at the high", "t": "00:11:09"},
+        {"kind": "target", "label": "Opening range", "tag": "E", "text": "Target is the far end of the opening range candle.", "quote": "what we look forward to typically in a target is to go right back up to the very top", "t": "00:13:17"}
+      ],
+      "gaps": [
+        "What exactly is a hammer candle (wick-to-body ratio) is not defined",
+        "Gold has no stock-style open; the session start (London, New York, or Asia) must be chosen",
+        "Daily ATR period not stated",
+        "Is the stop under the wick low or with a buffer; 'high of the day' for shorts is the day high so far",
+        "Time limit for the entry candle after the hammer (he says it can be 1 or 10 candles later)",
+        "Exact exit if the target is not reached; no time stop",
+        "What counts as a 'big' engulfing candle"
+      ],
+      "similar_existing": ["JR-01", "TP-04"],
+      "similar_note": "Opening-range idea like JR-01 / TP-04 but a fade of an oversized first candle after a hammer; entry is a 5-minute wick break and target the opposite range edge"
+    }
+  ]
+}

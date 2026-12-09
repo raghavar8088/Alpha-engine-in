@@ -1,0 +1,145 @@
+{
+ "video": "2MOqqIveus8",
+ "channel": "SimplySafeFx",
+ "title": "Best 5 Minute Gold Scalping Strategy | Supply & Demand Explained",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Fully stated: 30-minute completed-candle context, 5-minute fresh zone from a closed structural break, first-return rejection candle, entry at the next 5-minute open, stop beyond zone or rejection wick plus 0.1 x ATR(14), target the prior confirmed swing, minimum 2R else skip, no management. Swing and rejection definitions are loose (gaps).",
+ "gave": "A 30-minute context, 5-minute demand/supply first-return rejection scalp with an ATR-buffer stop, prior-swing target and a 2R minimum.",
+ "strategies": [
+  {
+   "long_entry": "Price closes above an established swing high, marking the last bearish candle at the origin as demand; on its first return take a completed bullish rejection (long lower wick, close near the top of the range) and buy at the next 5-minute open.",
+   "short_entry": "Price closes below an established swing low, marking the last bullish candle at the origin as supply; on its first return take a bearish rejection (long upper wick, close in the lower part) and sell at the next 5-minute open.",
+   "confirmation": "Completed rejection candle; body colour does not matter.",
+   "stop": "Buy: below the lower of the demand boundary or the deepest wick in the testing sequence, minus 1/10 of ATR(14) of 5-minute candles. Sell: mirror above.",
+   "target": "Prior confirmed 5-minute swing high (buy) or swing low (sell); a nearer opposing level counts.",
+   "rr": "Minimum 2:1 from the available entry price, otherwise skip.",
+   "trailing": "None; original stop and target, no partials or break-even moves.",
+   "breakeven": "None.",
+   "sizing": "Size follows the risk budget; a wider stop means a smaller position.",
+   "session": "not stated",
+   "market_conditions": "30-minute trend (rising or falling swings) preferred; a ranging market is a separate reaction model.",
+   "avoid": "Do not enter if the delayed entry no longer offers 2R; do not widen or tighten the stop to fix the ratio; a wick through the level is not a break.",
+   "reentry": "A later return to the zone is a separate test; only the first return qualifies.",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Gold 5-minute fresh demand/supply first-return rejection, entry next open, stop beyond zone or wick plus 0.1 ATR(14), prior-swing target, min 2R",
+   "category": "scalping",
+   "timeframes": [
+    "30m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "ATR",
+     "settings": "14 on 5-minute, buffer 1/10 of it"
+    }
+   ],
+   "summary": "Use completed 30-minute candles for direction (rising swings buy pullbacks, falling swings sell), mark a fresh 5-minute zone at the origin of a move that closes through a swing, and on the first return enter after a rejection candle. Skip unless the prior swing gives at least 2R.",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "30m context",
+     "tag": "E",
+     "text": "Use rising or falling 30-minute swings to prefer pullback direction.",
+     "quote": "In the bullish example, the established swing highs and swing lows are rising. We prioritize buying a pullback.",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "filter",
+     "label": "Closed candles",
+     "tag": "E",
+     "text": "Use only completed 30-minute candles.",
+     "quote": "Use only 30-minute candles that have completed at the time of the decision.",
+     "t": "00:00:45"
+    },
+    {
+     "kind": "setup",
+     "label": "Break",
+     "tag": "E",
+     "text": "Zone needs a close through an established swing.",
+     "quote": "In the bullish example, price closes above an established swing high. In the bearish example, it closes below an established swing low.",
+     "t": "00:01:27"
+    },
+    {
+     "kind": "setup",
+     "label": "Zone",
+     "tag": "E",
+     "text": "Demand is the full range of the last bearish candle at the origin.",
+     "quote": "For demand, use the full high to low range of the last bearish candle at the origin of the upward departure.",
+     "t": "00:01:27"
+    },
+    {
+     "kind": "entry",
+     "label": "Rejection",
+     "tag": "E",
+     "text": "On first return, wait for a bullish rejection candle.",
+     "quote": "At demand, we wait for a completed bullish rejection, a long lower wick and a close near the upper part of the candle's range.",
+     "t": "00:02:12"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry",
+     "tag": "E",
+     "text": "Enter at the next 5-minute open after the signal closes.",
+     "quote": "Once the signal closes, the next 5-minute opening price becomes our reference entry.",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop beyond the zone or the deepest wick.",
+     "quote": "For a buy, the stop goes below whichever is lower, the demand boundary or the deepest wick in the testing sequence.",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "stop",
+     "label": "Buffer",
+     "tag": "E",
+     "text": "Buffer of one tenth of ATR(14) on 5-minute candles.",
+     "quote": "These examples add a buffer equal to 1/10 of the simple average true range over the last 14 completed 5-minute candles.",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target the prior confirmed swing.",
+     "quote": "Here, the buy uses a prior confirmed swing high. The sell uses a prior confirmed swing low.",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "risk",
+     "label": "Min 2R",
+     "tag": "E",
+     "text": "Skip unless reward is at least twice the risk.",
+     "quote": "Our minimum is two units of potential reward for every one unit of risk.",
+     "t": "00:03:34"
+    },
+    {
+     "kind": "management",
+     "label": "Fixed",
+     "tag": "E",
+     "text": "No partials, break-even or trailing.",
+     "quote": "The original stop and target with no partial exits, break-even moves, or trailing stop.",
+     "t": "00:05:05"
+    }
+   ],
+   "gaps": [
+    "Swing high/low definition (lookback, fractal width) not given",
+    "'Decisive' departure and 'long' wick / 'near the top' not quantified",
+    "Whether the ATR buffer is the stated default or example-only ('these examples add')",
+    "Ranging-market reaction model only mentioned, no rules",
+    "Entry session and daily trade limit not stated",
+    "Entry when price has already left the open (miss rule) not stated beyond the 2R check",
+    "Zone expiry after the first return not stated"
+   ],
+   "similar_existing": [
+    "TP-01"
+   ],
+   "similar_note": "Same family as 5-minute zone books but with a closed-swing break zone, rejection-wick trigger and ATR buffer; not the same rules."
+  }
+ ]
+}

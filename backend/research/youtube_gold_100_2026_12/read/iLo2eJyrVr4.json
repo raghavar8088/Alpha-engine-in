@@ -1,0 +1,100 @@
+{
+ "video": "iLo2eJyrVr4",
+ "channel": "Ara Kerbabian",
+ "title": "How I Trade This 15-Minute Strategy Every Week (Trades Explained)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Two trade walk-throughs of a checklist (4-hour premium/discount, break of structure, liquidity sweep, imbalance on the 67%/75% Fibonacci levels) with a limit order at the 75%. The stop and the take profit are shown on the chart but never stated in words. Read in full.",
+ "gave": "A 15-minute (or 30-minute) smart-money checklist and a limit entry at the 75% retracement; no stop or target rule",
+ "strategies": [
+  {
+   "name": "15-minute checklist: 4-hour discount (premium), break of structure, liquidity sweep and imbalance; limit at the 75% retracement (stop and target not stated)",
+   "category": "smc",
+   "timeframes": [
+    "4h",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci retracement",
+     "settings": "67% and 75% levels"
+    },
+    {
+     "name": "Volume profile",
+     "settings": "high-volume area near the entry preferred"
+    }
+   ],
+   "summary": "The higher time frame (4-hour) must be in discount for a buy (premium for a sell), followed by a break of structure and a liquidity sweep; a Fibonacci retracement with the 67% and 75% levels on an imbalance gives a pending limit order at the 75% where the volume profile is dense.",
+   "long_entry": "4-hour at a discount, break of structure, a liquidity sweep, imbalance on the 67%/75% levels; a pending limit at the 75%",
+   "short_entry": "Mirror in premium (the gold example is a short)",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "filter",
+     "label": "Higher time frame",
+     "tag": "E",
+     "text": "The 4-hour time frame must be in discount for buys (premium for sells).",
+     "quote": "we want to buy in discount and sell in premium. So if my higher time frame is at a discount, then I want to be looking for a buying position on the lower time frame",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "setup",
+     "label": "Break of structure",
+     "tag": "E",
+     "text": "A break of structure is required.",
+     "quote": "Next on the list is a break of structure.",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "setup",
+     "label": "Liquidity sweep",
+     "tag": "E",
+     "text": "A liquidity sweep (false breakout) reversing aggressively is required.",
+     "quote": "Next up, we have the liquidity sweep, which is of course right here.",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "setup",
+     "label": "Fibonacci levels",
+     "tag": "E",
+     "text": "Two Fibonacci levels, 67% and 75%, ideally on an imbalance.",
+     "quote": "I have two Fibonacci levels set here, the 67 and the 75%.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "entry",
+     "label": "75% limit",
+     "tag": "E",
+     "text": "A pending limit order at the 75% level.",
+     "quote": "And so I had set a pending limit order at the 75%",
+     "t": "00:02:13"
+    }
+   ],
+   "gaps": [
+    "Stop loss is never stated",
+    "Take profit is never stated ('final take profit' shown on chart only)",
+    "Which swing the Fibonacci is drawn on is not defined",
+    "Premium/discount definition for the 4-hour is not given",
+    "The speaker takes a trade that fails the higher-time-frame check, so the checklist is not strict",
+    "Why 75% over 67% depends on the volume profile (judged)"
+   ],
+   "similar_existing": [
+    "ARA-01"
+   ],
+   "similar_note": "Same channel's 4-hour premium/discount, sweep, BOS and limit idea as ARA-01 (71% there)"
+  }
+ ]
+}

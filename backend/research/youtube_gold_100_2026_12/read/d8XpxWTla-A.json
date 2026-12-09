@@ -1,0 +1,123 @@
+{
+ "video": "d8XpxWTla-A",
+ "channel": "scalping day trading fx",
+ "title": "Scalping Strategy That Works On 1 Min – 5 Min – 15 Min Charts : Best Scalping Moving Average",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full. EMA 20/50/100 ribbon fanned out, a retest of the EMA area, the default CCI leaving the outer band and crossing the middle band, a candle of the trade's colour; stop at the last swing, 1:1.5. Generic (USDCAD demo, gold named in the description), counted for gold; 5-minute shown, 1/15 also allowed.",
+ "gave": "5-minute EMA 20/50/100 trend with an EMA retest and CCI leaving the band across zero, stop at the last swing, 1:1.5",
+ "strategies": [
+  {
+   "name": "5-minute EMA 20/50/100 retest with the CCI leaving its band across the middle, swing stop, 1:1.5",
+   "category": "scalping",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "20, 50, 100"
+    },
+    {
+     "name": "CCI",
+     "settings": "default (20, bands +100/-100)"
+    }
+   ],
+   "summary": "Trade only when the EMAs are stacked 20 over 50 over 100 (or the reverse). After price retests the EMA area and the CCI leaves the outer band and crosses the middle level, enter at the close of a candle of the trade's colour; stop at the last swing, target 1:1.5.",
+   "long_entry": "mirror of the sell",
+   "short_entry": "EMAs 20<50<100 stacked down, retest, CCI exits upper band and crosses below zero, bearish candle closes",
+   "confirmation": "not stated",
+   "stop": "last swing high / low",
+   "target": "1:1.5",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "5m",
+     "tag": "E",
+     "text": "5-minute chart (1 and 15 also named).",
+     "quote": "CAD then set the time frame to a 5minute time frame next go to",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "setup",
+     "label": "EMAs",
+     "tag": "E",
+     "text": "EMA 20, 50 and 100.",
+     "quote": "change ma number one to Ema and set the EMA length to 20 then change ma number two to Ema and set the length to 50 next change Ma number three to Ema and set the length to 100",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend",
+     "tag": "E",
+     "text": "Bull: 20 on top, 50 middle, 100 bottom; bear the reverse.",
+     "quote": "if EMA ma 20 and EMA 50 are above EMA 100 that indicates a bullish Trend however to confirm the trend strength make sure that EMA 20 is at the top EMA 50 is in the middle and EMA 100 is at the bottom",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "setup",
+     "label": "CCI",
+     "tag": "E",
+     "text": "CCI on default settings.",
+     "quote": "next configure the commodity Channel index or CCI indicator in the input tab leave it on the default settings",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell",
+     "tag": "E",
+     "text": "Retest of the EMA area, CCI in the upper band, then it exits and crosses the middle.",
+     "quote": "wait until the CCI signal line exits the upper band area and has crossed or is below the middle band level as confirmation ensure the formed",
+     "t": "00:04:15"
+    },
+    {
+     "kind": "entry",
+     "label": "Close",
+     "tag": "E",
+     "text": "Sell after the bearish candle closes.",
+     "quote": "if all conditions are met you can place a cell order after the bearish Candlestick has closed",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the last swing high; 1:1.5.",
+     "quote": "place the stop loss at the last swing High use a take-profit target with a risk to reward ratio of 1 to 1.5",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy",
+     "tag": "E",
+     "text": "Buy mirror: CCI in the lower band, exits and crosses above the middle.",
+     "quote": "ensure that the CCI signal line is in the lower band area wait until the CCI signal line exits the lower band area and has crossed or is above the middle band level",
+     "t": "00:05:40"
+    }
+   ],
+   "gaps": [
+    "'Retest of the EMA area' not defined (which EMA, touch or close)",
+    "Swing lookback for the stop not stated",
+    "CCI default 20 and +/-100 assumed from 'default'",
+    "Order after candle close: market at close assumed",
+    "No session or trade limits stated"
+   ],
+   "similar_existing": [
+    "XS-04",
+    "TIQ-01"
+   ],
+   "similar_note": "differs: EMA 20/50/100 ribbon with CCI across zero (XS-04 uses EMA 50/100/150 pullback candle)"
+  }
+ ]
+}

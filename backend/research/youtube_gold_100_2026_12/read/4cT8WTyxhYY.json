@@ -1,0 +1,97 @@
+{
+ "video": "4cT8WTyxhYY",
+ "channel": "TradingLab",
+ "title": "I Reveal My Reversal Strategy [AMAZING]",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. The idea (liquidity grab at support/resistance, entry at the grab candle, stop just beyond the grab, target a recent high/low) is stated, but the entry price relative to the candle is vague (the 'entry signal' comes from his private indicator), 'recent high' and 'support' are judgement, and the higher-time-frame filter is discretionary.",
+ "gave": "A reversal after a liquidity grab (support/resistance broken then failed): enter at the grab candle, stop just beyond the grab, target the recent high/low; best at the extremes of a higher-time-frame range.",
+ "strategies": [
+  {
+   "name": "Liquidity-grab reversal at support/resistance: entry at the grab candle, stop just beyond the grab, target the recent high/low (example 15-minute)",
+   "category": "price_action",
+   "timeframes": [
+    "15m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Private TradingLab indicator",
+     "settings": "formula not given; used to mark the grab and the entry signal"
+    }
+   ],
+   "summary": "Price breaks support or resistance, fakes out and heads back the other way (a liquidity grab). He enters at the candle that made the grab, puts the stop right beyond it and the target at a recent high or low, and prefers grabs at higher-time-frame support/resistance.",
+   "long_entry": "After a break below support that fails, long at the candle that made the liquidity grab.",
+   "short_entry": "After a break above resistance that fails, short at the bottom of the candle that made the grab.",
+   "confirmation": "Optional: momentum-oscillator divergence; grabs whose two peaks are less than 10 candles apart; the signal sits on a higher-time-frame support/resistance.",
+   "stop": "Right below (above) the liquidity grab.",
+   "target": "A recent high (low).",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Best at the tops or bottoms of big moves, not in the middle of a range.",
+   "avoid": "Signals in the middle of a higher-time-frame range.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Back tests quoted from another trader (14,000 trades) say grabs beat non-grabs; no win rate for the method.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Liquidity grab",
+     "tag": "E",
+     "text": "A break of support/resistance that fakes out and moves the other way.",
+     "quote": "a liquidity grab is simply when price breaks a support or resistance and does a fake out and heads in the opposite direction",
+     "t": "00:00:47"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry candle",
+     "tag": "E",
+     "text": "Long entry at the candle that made the grab; short at the bottom of that candle.",
+     "quote": "your short entry would be at the bottom of this candle that initiated this liquidity grab",
+     "t": "00:03:30"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop right beyond the liquidity grab.",
+     "quote": "you would enter here set your stop loss right right below the liquidity grab and you're going to set your take profit at a recent high",
+     "t": "00:04:11"
+    },
+    {
+     "kind": "target",
+     "label": "Recent high",
+     "tag": "E",
+     "text": "Take profit at a recent high (low for shorts).",
+     "quote": "set your stop loss right right below the liquidity grab and you're going to set your take profit at a recent high",
+     "t": "00:04:11"
+    },
+    {
+     "kind": "filter",
+     "label": "HTF level",
+     "tag": "E",
+     "text": "Only trade it when the signal sits at a higher-time-frame support or resistance.",
+     "quote": "we see this Buy Signal signal happened exactly at a support on a higher time frame",
+     "t": "00:08:34"
+    }
+   ],
+   "gaps": [
+    "Entry is 'at the candle' - price (candle open, low, close, market on close) not defined",
+    "The 'entry signal' comes from a private indicator",
+    "Support/resistance and 'recent high' are discretionary",
+    "Higher time frame for the check is not fixed (1 hour for a 15-minute chart)",
+    "10-candle and divergence extras are optional",
+    "No trailing or break-even rule"
+   ],
+   "similar_existing": [
+    "TP-02",
+    "SB-06"
+   ],
+   "similar_note": "Similar to the level sweep books SB-06 and TP-02; this one enters at the grab candle with a recent-high target."
+  }
+ ]
+}

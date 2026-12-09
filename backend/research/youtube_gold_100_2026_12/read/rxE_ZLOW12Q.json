@@ -1,0 +1,42 @@
+{
+  "video": "rxE_ZLOW12Q", "channel": "Trader Dale", "title": "VOLUME PROFILE | How to Trade Point of Control (POC)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Entry (first pullback to the daily point of control, or the start of the heavy volume zone) is stated, but the stop and target depend on judged 'low volume area' and 'heavy volume barrier' with no numbers, and entry is offered as two variants (the speaker prefers the zone edge). Generic (any market); read in full.",
+  "gave": "Daily-profile POC pullback: first touch after price leaves the POC, stop behind the heavy volume zone, target before the next heavy volume zone, minimum 1R, reversal trade if the POC fails",
+  "strategies": [
+    {
+      "name": "Daily volume profile POC first-pullback entry (30-minute chart), stop behind the heavy volume zone, target before the next one",
+      "category": "price_action",
+      "timeframes": ["30m"],
+      "indicators": [{"name": "Volume profile", "settings": "daily profiles, point of control and heavy volume zone"}],
+      "summary": "Mark the daily point of control, wait for price to move away and pull back to it, and enter at the first touch (or at the start of the heavy volume zone). The stop sits behind the heavy volume barrier and the target before the next heavy volume zone, at least 1R.",
+      "long_entry": "price moved up away from the POC, pullback, buy at the first touch of the POC (preferred variant: the beginning of the heavy volume zone)",
+      "short_entry": "mirror: price moved down away from the POC, pullback, sell at the first touch",
+      "confirmation": "not stated",
+      "stop": "behind the heavy volume barrier, in the low volume area",
+      "target": "before price reaches the next heavy volume zone; in a rotation the POC itself is the target",
+      "rr": "at least 1",
+      "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "trending away from the POC; not in a sideways rotation",
+      "avoid": "sideways rotation channel (POC is a magnet there)",
+      "reentry": "if the POC fails, a reversal trade from the other side at the same level after a pullback",
+      "max_trades": "only the first test of the level",
+      "risk_rules": "minimum risk reward of one",
+      "claims": "none stated",
+      "rules": [
+        {"kind": "timeframe", "label": "Profile", "tag": "E", "text": "Intraday traders use the daily point of control", "quote": "you'll probably be interested in a daily point of control, you'll be trading that.", "t": "00:07:15"},
+        {"kind": "entry", "label": "Pullback", "tag": "E", "text": "Wait for price to leave the POC and pull back to it", "quote": "Then you want to wait for the price to move away from the point of control. Let's say that it goes up and then you wait for a pullback.", "t": "00:11:27"},
+        {"kind": "entry", "label": "First touch", "tag": "E", "text": "Enter at the first touch only", "quote": "And then you enter the trade at first touch. That means you go long from here.", "t": "00:11:27"},
+        {"kind": "entry", "label": "Zone edge", "tag": "E", "text": "Preferred variant: enter at the beginning of the heavy volume zone instead of the POC line", "quote": "only you don't place the trade entry at the point of control but at the beginning of the volume zone.", "t": "00:12:09"},
+        {"kind": "filter", "label": "No rotation", "tag": "E", "text": "Skip the strategy in a sideways rotation", "quote": "then you don't want to trade the strategy of point of control pullbacks", "t": "00:17:58"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop in the low volume area behind the heavy volume barrier", "quote": "stop loss needs to go behind a heavy volume barrier like in here.", "t": "00:20:55"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Take profit before the next heavy volume zone", "quote": "you want to take the profit before the price reaches heavy volume zone.", "t": "00:20:55"},
+        {"kind": "risk", "label": "Minimum R", "tag": "E", "text": "At least 1:1", "quote": "My rule for this is that I want to trade at least with risk reorder ratio one.", "t": "00:25:22"},
+        {"kind": "management", "label": "Reversal", "tag": "E", "text": "If the POC fails, take the opposite trade at the same level", "quote": "you can take a reversal trade. Reversal trade is that you trade the same point of control again but from the other side.", "t": "00:30:27"}
+      ],
+      "gaps": ["how wide the heavy volume zone is and what makes its beginning (no volume threshold)", "how far price must move away from the POC before a pullback counts", "how far behind the barrier the stop goes (he widened it by eye in one trade)", "what counts as the next heavy volume barrier for the target", "profile session boundaries on 24h gold", "whether the POC or the zone edge is the default entry"],
+      "similar_existing": ["PAV-01", "CA-01"], "similar_note": "PAV-01 is a value-area edge limit with a trend filter; this is the daily POC / heavy zone first pullback with no trend filter"
+    }
+  ]
+}

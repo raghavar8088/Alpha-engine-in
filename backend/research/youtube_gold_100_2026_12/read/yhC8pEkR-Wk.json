@@ -1,0 +1,153 @@
+{
+ "video": "yhC8pEkR-Wk",
+ "channel": "Jesse Rogers | Casper Trading",
+ "title": "One Candle Is All You Need.",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read in full (16 min). Generic (any market, shown on futures/forex), found for gold. Range = 9:30 New York 5-minute candle; 1-minute fair value gap outside it; engulfing at the gap; stop one tick beyond the engulfed candle; fixed 3:1.",
+ "gave": "9:30 5-minute candle range, 1-minute fair value gap outside it, retrace into the gap, engulfing entry, stop beyond the engulfed candle, 3:1",
+ "strategies": [
+  {
+   "long_entry": "mirror: upward fair value gap outside the range, retrace into it, bullish engulfing at close",
+   "short_entry": "a downward fair value gap outside the range, price retraces into the gap, a candle engulfs the previous candle's body: sell at its close",
+   "confirmation": "an engulfing candle at the fair value gap",
+   "stop": "one tick beyond the candle that was engulfed",
+   "target": "fixed 3:1 risk to reward",
+   "rr": "3:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "range from the 9:30 a.m. EST 5-minute candle; no trading while price is inside the range",
+   "market_conditions": "no trades inside the range; only from its edges",
+   "avoid": "entering on the gap forming (FOMO) or on a wick or close outside the level without the retrace and engulfing",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "creator says the strategy has a 70% win rate (a claim)",
+   "name": "9:30 New York 5-minute range: 1-minute fair value gap outside it, engulfing at the gap, stop one tick beyond the engulfed candle, 3:1",
+   "category": "breakout",
+   "timeframes": [
+    "5m",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap",
+     "settings": "three-candle gap between the wicks of candle 1 and 3; one of the three must close outside the range"
+    }
+   ],
+   "summary": "Mark the high and low of the 9:30 a.m. Eastern 5-minute candle. On the 1-minute chart wait for a fair value gap outside the range, then for price to retrace into the gap and print an engulfing candle; enter at its close with the stop one tick beyond the engulfed candle and a fixed 3:1 target.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Range",
+     "tag": "E",
+     "text": "Range is the high and low of the 5-minute candle at 9:30 a.m. EST.",
+     "quote": "This is formed by the high and the low of the 5-minute candle that prints at 9:30 a.m. EST.",
+     "t": "00:02:54"
+    },
+    {
+     "kind": "filter",
+     "label": "No mid-range",
+     "tag": "E",
+     "text": "No trades while price is inside the range.",
+     "quote": "It's quite simple, really. When price is inside this range, you don't trade.",
+     "t": "00:04:24"
+    },
+    {
+     "kind": "timeframe",
+     "label": "1-minute",
+     "tag": "E",
+     "text": "Switch to the 1-minute chart to read direction.",
+     "quote": "Well, for that, we go to the one minute chart and look for what I call explosive direction.",
+     "t": "00:05:07"
+    },
+    {
+     "kind": "setup",
+     "label": "FVG outside",
+     "tag": "E",
+     "text": "Wait for price to move aggressively outside the range and create a fair value gap.",
+     "quote": "what we're looking for here is the market to move aggressively outside of the range and create a fair value gap",
+     "t": "00:10:17"
+    },
+    {
+     "kind": "setup",
+     "label": "FVG definition",
+     "tag": "E",
+     "text": "Three candles moving with force leave a gap between the wicks of the first and third candle.",
+     "quote": "three candles moving with violent force that leaves a gap in between the wicks of the first and the third candle",
+     "t": "00:05:51"
+    },
+    {
+     "kind": "setup",
+     "label": "Which candle outside",
+     "tag": "E",
+     "text": "It is enough that one of the three FVG candles closes outside the range.",
+     "quote": "As long as one of the three candles closes outside the range that creates the fair value gap, that's all you need.",
+     "t": "00:11:42"
+    },
+    {
+     "kind": "setup",
+     "label": "Direction",
+     "tag": "E",
+     "text": "The side of the move outside the range gives the direction (downward gap = bearish).",
+     "quote": "This means that the direction would be bearish since this is occurring to the downside.",
+     "t": "00:10:17"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing entry",
+     "tag": "E",
+     "text": "After price trades back into the gap, wait for an engulfing candle.",
+     "quote": "After the market has traded into the fair value gap, we want to wait for an engulfing.",
+     "t": "00:12:24"
+    },
+    {
+     "kind": "entry",
+     "label": "Enter at close",
+     "tag": "E",
+     "text": "Enter as soon as the engulfing candle closes.",
+     "quote": "Now, you would enter the trade as soon as the engulfing candle closed, and you put your stop loss one tick beyond the candle that you engulfed.",
+     "t": "00:10:59"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop one tick beyond the candle that was engulfed.",
+     "quote": "you put your stop loss one tick beyond the candle that you engulfed. And then you're going to target a fixed 3:1 risk-to-reward.",
+     "t": "00:10:59"
+    },
+    {
+     "kind": "target",
+     "label": "3:1",
+     "tag": "E",
+     "text": "Target a fixed 3:1.",
+     "quote": "you're going to target a fixed 3:1 risk-to-reward.",
+     "t": "00:10:59"
+    },
+    {
+     "kind": "filter",
+     "label": "Engulfing body",
+     "tag": "E",
+     "text": "The engulfing candle must engulf the previous candle's body.",
+     "quote": "Now, as you can see with this candle, it engulfs the previous candle's body.",
+     "t": "00:10:17"
+    }
+   ],
+   "gaps": [
+    "How long after 9:30 the setup stays valid / when to stop looking is not stated",
+    "Whether the engulfing candle must be inside the gap or only touch it is not defined",
+    "How many trades per day not stated",
+    "Whether price must trade fully through the gap before the engulfing is not stated",
+    "Trailing stop is mentioned only as covered in other videos",
+    "Tick size on gold not given"
+   ],
+   "similar_existing": [
+    "JR-01",
+    "JR-03"
+   ],
+   "similar_note": "same Jesse Rogers 9:30 family; differs from JR-01 (FVG limit entry) and JR-03 (FVG break market entry) by waiting for an engulfing candle at the gap with the engulfed candle's stop and 3R"
+  }
+ ]
+}

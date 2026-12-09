@@ -1,0 +1,98 @@
+{
+ "video": "4nyPH5AsOFM",
+ "channel": "Pkr Trading",
+ "title": "🔴3 Pin bar strategies to make $200/Day📊‼️Pkr Trading",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Three pin bar setups (at support/resistance, at a trend line, at a Fibonacci 50/61.8 level) with the stop beyond the pin bar and a target of twice the risk or the nearest swing, but the zone is a drawn judgement and the target is given as two alternatives. Captions in romanised Hindi; read all of it.",
+ "gave": "Pin bar (wick at least 2-3 times the body) at support/resistance, trend line or Fibonacci level; stop beyond the pin bar, target double the risk or the nearest swing.",
+ "strategies": [
+  {
+   "name": "Pin bar at support or resistance on 5/15 minutes, stop beyond the pin bar, target twice the risk or the nearest swing",
+   "category": "price_action",
+   "timeframes": [
+    "5m",
+    "15m"
+   ],
+   "indicators": [],
+   "summary": "Mark support and resistance where price reversed before. When price returns and prints a pin bar with a long wick of at least two to three times the body, enter in the reversal direction with the stop beyond the pin bar.",
+   "long_entry": "Bullish pin bar (long lower wick) at a support level.",
+   "short_entry": "Bearish pin bar (long upper wick) at a resistance level.",
+   "confirmation": "not stated",
+   "stop": "A little below the pin bar low for longs, a little above the high for shorts.",
+   "target": "Twice the risk, or the nearest swing high (low); another place says double the stop.",
+   "rr": "2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Title claims 200 dollars a day (a claim).",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Pin bar",
+     "tag": "E",
+     "text": "The pin bar wick must be at least two to three times the body.",
+     "quote": "yah vik bodee se kam se kam do yaa teen gunaa lanbee honee chaahie.",
+     "t": "00:04:16"
+    },
+    {
+     "kind": "setup",
+     "label": "At support",
+     "tag": "E",
+     "text": "Price returns to a support level and prints a pin bar there.",
+     "quote": "agar praais is saport leval par dobaaraa aataa hai aur yahaan par ek aisee pin baar kaindal ban jaatee hai",
+     "t": "00:06:22"
+    },
+    {
+     "kind": "stop",
+     "label": "Beyond bar",
+     "tag": "E",
+     "text": "Stop below the pin bar low for longs, target double the stop.",
+     "quote": "isamen hamaaraa stop los pin baar kaindal ke lo ke neeche rakhanaa hai aur hamaaraa taaraget hamaare stop los ke dabal rakhanaa hai",
+     "t": "00:07:48"
+    },
+    {
+     "kind": "stop",
+     "label": "Short side",
+     "tag": "E",
+     "text": "Short: stop above the pin bar high, target double the risk.",
+     "quote": "isamen hamen apanaa stop los is pin baar kaindal ke haaee tak rakhanaa hai aur hamaaraa taaraget hamaare risk kaa dabal rakhanaa hai",
+     "t": "00:09:52"
+    },
+    {
+     "kind": "target",
+     "label": "Alternative",
+     "tag": "E",
+     "text": "The other version of the target is double or the nearest swing high.",
+     "quote": "dabal yaa niyarest sving haaee point tak rakhanaa hai",
+     "t": "00:07:08"
+    },
+    {
+     "kind": "timeframe",
+     "label": "5 and 15",
+     "tag": "E",
+     "text": "The speaker uses it on 5 and 15 minutes for intraday.",
+     "quote": "intraade ke lie main is stretajee ko 5 minat aur 15 minat taaim phrem par yooj karataa hoon",
+     "t": "00:18:22"
+    }
+   ],
+   "gaps": [
+    "How a support or resistance zone is defined",
+    "Entry timing (pin bar close or a break of its extreme) is not stated",
+    "Target is offered as double the risk or the nearest swing",
+    "Stop buffer is only 'a little'",
+    "The trend line and Fibonacci variants add judgement (trend line of two highs/lows, 50% and 61.8% retracement)"
+   ],
+   "similar_existing": [
+    "XP-05"
+   ],
+   "similar_note": "Same pin bar idea as XP-05 but without its EMA and ATR stop; here at drawn levels."
+  }
+ ]
+}

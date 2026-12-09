@@ -1,0 +1,112 @@
+{
+ "channel": "Jay | ColezTrades",
+ "title": "My Daily Open Strategy Explained 🔥 | How I Trade XAUUSD (Gold)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (5 min). Stop 1.2 fib, target the impulse low (about 5R, or 2-3R), breakeven at 1R are stated, but the 'impulse move' in Asia and which wick/high to sell are judged on the chart and the entry level is only 'the one on the fib'.",
+ "gave": "a daily-open fib method: after Asia's impulse, sell a retrace to the high (wick at the daily open) with a 1.2 fib stop and the low as target",
+ "strategies": [
+  {
+   "long_entry": "mirror after an up impulse (fib from the low)",
+   "short_entry": "After a down impulse, sell off the high / top wick (the 1 on the fib) as price retraces to tag the fresh daily open.",
+   "confirmation": "not stated",
+   "stop": "the 1.2 fib level",
+   "target": "the 0 fib (the impulse low), about 5R; 2R or 3R as simpler options",
+   "rr": "about 5R (2R or 3R alternatives)",
+   "trailing": "not stated",
+   "breakeven": "move to break even at 1R",
+   "sizing": "not stated",
+   "session": "daily open about 10 or 11 p.m. UK time, after the Asian impulse, trades at the lowest volume",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "'performed really well last night' (one example)",
+   "name": "Daily open (about 23:00 UK): after Asia's impulse sell off the high with a fib, stop at 1.2, target the low (about 5R), breakeven at 1R",
+   "category": "price_action",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Fibonacci",
+     "settings": "from the impulse high to its low; entry 1, stop 1.2, target 0"
+    }
+   ],
+   "summary": "At the daily open Asia shows an impulse move. A fib is pulled over that impulse and the trade is taken off the high back down (mirror for up) with the stop at 1.2 and the target at the low.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Open",
+     "tag": "E",
+     "text": "Work the daily open when volume is lowest.",
+     "quote": "we uh we look to attack the market as it's at its lowest volume",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "Impulse",
+     "tag": "E",
+     "text": "Asia shows an impulse move; trade the pullback back down.",
+     "quote": "the daily open strat works around Asia showing us an impulse move,",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "entry",
+     "label": "Retrace",
+     "tag": "I",
+     "text": "Price retraces up to the daily open, then is pushed back down to the low.",
+     "quote": "we then retraced up to the daily open here, and then pushed back down with our TP target at the low",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "entry",
+     "label": "Fib",
+     "tag": "E",
+     "text": "Pull the fib from the high to the low; sell off the high.",
+     "quote": "looking for a sell off this high. Pull the fib up from this high here to this low. Have your 1.2 fib here as your stop loss.",
+     "t": "00:03:39"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the 1.2 fib; target the low, about 5R.",
+     "quote": "You need the 1.2 fib here for your stop loss. And then, you need your TP at the low like this, and it should equate to about 5R.",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "management",
+     "label": "BE",
+     "tag": "E",
+     "text": "Break even at 1R.",
+     "quote": "I always go break even at 1R.",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "target",
+     "label": "Shorter",
+     "tag": "E",
+     "text": "A 3R target is another option.",
+     "quote": "setting your TP about 3R is a is another good thing to do",
+     "t": "00:02:09"
+    }
+   ],
+   "gaps": [
+    "'impulse move' size / duration not defined",
+    "which wick / high is the entry is read by eye",
+    "limit at the high versus waiting for a candle not stated",
+    "fib 1 vs the daily open price: entry is described both as the high and as the daily open tag",
+    "timeframe not stated",
+    "target 5R, 3R or 2R without a default beyond his own 5R",
+    "UK time of the open varies with daylight saving"
+   ],
+   "similar_existing": [
+    "XI-07"
+   ],
+   "similar_note": "XI-07 is also a post-18:00 New York Asia open trade but uses an opening-range break, not a fib retrace"
+  }
+ ],
+ "video": "K7QmmphqeAk"
+}

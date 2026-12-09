@@ -1,0 +1,97 @@
+{
+ "video": "HCbx3MjV8hU",
+ "channel": "First Mind",
+ "title": "Rejection Block: The Real Entry Secret (90% Traders Get This Wrong)",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "A liquidity sweep of a swing high or low leaves a rejection candle; the 50 percent of its wick is marked, entry is the tap of that level, stop beyond the sweep and target at least 1:2 (a gold 15-minute example is shown). Captions in romanised Hindi; read all of it.",
+ "gave": "Rejection block: sweep of a swing low (high), 50% of the rejection candle wick, entry on the tap, stop beyond the low, 1:2.",
+ "strategies": [
+  {
+   "name": "15-minute rejection block: sweep of a swing, entry at 50% of the rejection wick, stop beyond the low, 1:2",
+   "category": "smc",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [],
+   "summary": "After price sweeps the liquidity beyond a swing low and reverses, the wick of the rejection candle is the block. Mark its 50 percent area, enter when price taps it, stop beyond the low and a minimum 1:2 target.",
+   "long_entry": "After a swing low is swept and a rejection candle forms, buy when price taps 50 percent of its wick area.",
+   "short_entry": "Mirror after a swing high is swept (price taps 50 percent area and moves down).",
+   "confirmation": "More confluence is better: change in state of delivery, higher time frame PD array; the speaker calls the rejection block the last option.",
+   "stop": "Below the low (above the high for shorts).",
+   "target": "Minimum 1:2.",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Chart examples on EURUSD, Nifty and gold; no statistics.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Sweep",
+     "tag": "E",
+     "text": "Price sweeps the sell-side liquidity under a swing low and reverses, leaving a rejection candle.",
+     "quote": "ab jab maarket vaapas neeche jaake likviditee ko le letaa hai aur vaapas rivars bhee ho jaataa hai to yahaan par botam par rijekshan kaindal banatee hai",
+     "t": "00:00:41"
+    },
+    {
+     "kind": "setup",
+     "label": "50 percent",
+     "tag": "E",
+     "text": "Mark 50 percent of the rejection candle's wick.",
+     "quote": "aapako isakee vik kaa 50% eriyaa ko maark karanaa hai",
+     "t": "00:00:41"
+    },
+    {
+     "kind": "entry",
+     "label": "Tap",
+     "tag": "E",
+     "text": "Enter when price taps the 50 percent area.",
+     "quote": "to dekho praais rivars hotaa hai aur egjaikt is rijekshan blok ke 50% eriyaa par taip kar detaa hai. to main yahaan par entree loongaa.",
+     "t": "00:02:43"
+    },
+    {
+     "kind": "stop",
+     "label": "Below low",
+     "tag": "E",
+     "text": "Stop under the low.",
+     "quote": "yahaan par main entree karoongaa is green kaindal par aur stop los lagaaoongaa is lo ke neeche",
+     "t": "00:04:05"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Target at least 1:2.",
+     "quote": "rijekshan blok men aapako taaraget rakhanaa hai 1:2 kaa",
+     "t": "00:02:43"
+    },
+    {
+     "kind": "timeframe",
+     "label": "15 minute",
+     "tag": "E",
+     "text": "Examples on the 15 minute chart.",
+     "quote": "mainne gold kaa chaart opan kiyaa hai 15 minat ke taaim men",
+     "t": "00:04:05"
+    }
+   ],
+   "gaps": [
+    "Which wick (of one candle or several) and which swing counts as the sweep",
+    "Whether entry is a limit order at the 50 percent level or a market order on a candle after the tap",
+    "Exact stop price (the low of the sweep or the block)",
+    "Size of the swing is not defined",
+    "Optional confirmations (change in state of delivery, higher time frame PD array) are not coded"
+   ],
+   "similar_existing": [
+    "SB-06"
+   ],
+   "similar_note": "Liquidity sweep and rejection like SB-06, but the entry is the 50 percent tap of the rejection wick."
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "video": "aNIn-Um3MVs",
+ "channel": "Bunnex Investment Group",
+ "title": "The 1-Hour Candle Break Strategy That Changes Everything",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Entry (1-hour close beyond the second impulse's low/high) and stop (beyond the breaking candle) are stated, but the target is offered as '2:1 or 1.5 to 1' with no default, and the 'impulse' is shown on daily days yet applied on any timeframe (euro-dollar examples).",
+ "gave": "A three-impulse structure: after two valid impulses, a 1-hour candle closing beyond the second impulse's low (high); entry at the close, stop beyond that candle, target 1.5R or 2R.",
+ "strategies": []
+}

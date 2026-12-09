@@ -1,0 +1,133 @@
+{
+ "video": "jgwZj0wWhok",
+ "channel": "Forex Trading Lions",
+ "title": "I Found By FAR The Most Effective 1-Minute Scalping Strategy Ever",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Entry (1-minute engulfing in the 15-minute trend and at a 5-minute location), stop (beyond the 5-minute EMA 50 'with some space') and target (previous area of supply) are all spoken but the location, the buffer and the target are judgement calls ('stack confluence', 'not always mechanical'). Generic forex; read in full.",
+ "gave": "A 1-minute engulfing candle taken only with the 15-minute 20/50 MA trend and a 5-minute pullback to the 20/50 MA, stop covering the 5-minute EMA 50, target the previous supply",
+ "strategies": [
+  {
+   "name": "1-minute engulfing in the 15-minute trend, 5-minute pullback to the 20/50 MA; stop past the 5-minute EMA 50, target the previous supply/demand area",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Moving average",
+     "settings": "20 and 50 (200 optional); the video says EMA 50 for the stop"
+    }
+   ],
+   "summary": "The 15-minute chart gives the trend (20/50 moving averages), the 5-minute chart gives the location (price pulled back between or near the 20 and 50), and a 1-minute engulfing candle in the trend direction is the trigger. The stop covers the 5-minute 50 with some room and the target is the previous area of supply (demand).",
+   "long_entry": "15-minute uptrend, 5-minute pullback to the 20/50, 1-minute bullish engulfing",
+   "short_entry": "Mirror in a downtrend with a bearish engulfing",
+   "confirmation": "not stated",
+   "stop": "Past the 5-minute 50 EMA with some space",
+   "target": "Previous supply (demand) area",
+   "rr": "About 1.3 in the example",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Seven trades all profitable; one live trade closed at 660 dollars net (claims)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Bias",
+     "tag": "E",
+     "text": "The 15-minute chart sets the bias with the 20 and 50 moving averages.",
+     "quote": "bias time frame 15-minute chart",
+     "t": "00:05:53"
+    },
+    {
+     "kind": "setup",
+     "label": "Moving averages",
+     "tag": "E",
+     "text": "Use the 20 and 50 moving averages (200 optional).",
+     "quote": "I like to use the 20 and 50 moving average lines.",
+     "t": "00:02:57"
+    },
+    {
+     "kind": "setup",
+     "label": "Location",
+     "tag": "E",
+     "text": "The 5-minute chart gives the location: price pulled back between the 20 and 50 moving averages.",
+     "quote": "the price is currently in between the 20 and 50 moving averages, which is perfect.",
+     "t": "00:07:15"
+    },
+    {
+     "kind": "entry",
+     "label": "Engulfing",
+     "tag": "E",
+     "text": "Trigger: a 1-minute bullish (bearish) engulfing candle in the bias direction while approaching the zone.",
+     "quote": "We wait for a bullish engulfing candlestick. We are approaching an area zone.",
+     "t": "00:08:00"
+    },
+    {
+     "kind": "filter",
+     "label": "With the trend",
+     "tag": "E",
+     "text": "Take engulfing candles only with the higher time frame trend (sells in a bearish bias).",
+     "quote": "since it's bearish, you will have a lot more success trading the candlestick pattern for a sell rather than a buy",
+     "t": "00:04:28"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop covers at least the 5-minute 50 EMA, with some room.",
+     "quote": "least with the 5-minute 50 EMA line",
+     "t": "00:08:40"
+    },
+    {
+     "kind": "target",
+     "label": "Supply/demand",
+     "tag": "E",
+     "text": "Target the previous area of supply (demand).",
+     "quote": "I would target the previous area of supply.",
+     "t": "00:08:40"
+    },
+    {
+     "kind": "target",
+     "label": "RR",
+     "tag": "E",
+     "text": "Example risk to reward about 1.3.",
+     "quote": "13 pips to 10 pips. A 1.3 risk to reward ratio. Very simple.",
+     "t": "00:09:20"
+    },
+    {
+     "kind": "filter",
+     "label": "Context",
+     "tag": "E",
+     "text": "A single engulfing candle without market context is not traded.",
+     "quote": "you're trading a single candlestick pattern without any market context, which doesn't make any sense",
+     "t": "00:02:11"
+    }
+   ],
+   "gaps": [
+    "Engulfing definition (body or range) not given",
+    "Slope or separation of the 20/50 on the 15-minute not defined; 'trend' is by eye",
+    "'Pulled back near the averages' not quantified; other locations (pivots, Fibonacci, round numbers, clusters) are optional",
+    "Stop buffer ('give it some space') not stated",
+    "Target 'previous area of supply' is by eye",
+    "'It's not always as mechanical as it seems'",
+    "No session, max trades or risk rules",
+    "Which 5-minute average (20 or 50) must be touched is loose"
+   ],
+   "similar_existing": [
+    "FL-02",
+    "TL-04",
+    "CD-02"
+   ],
+   "similar_note": "Same channel's FL-02 (Alligator) is different; this is a multi-time frame 20/50 MA pullback with an engulfing trigger."
+  }
+ ]
+}

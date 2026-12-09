@@ -1,0 +1,38 @@
+{
+ "video": "kis7l0y1JUg", "channel": "Brad Goh (The Trading Geek)", "title": "Trading SECRETS: Pro Entry & Exit Strategies Explained", "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full. Three examples (reversal at a key level, trend continuation after a higher low, reversal after exhaustion) with stop beyond a level/swing and 1:2 or 1:3, but the triggers rest on judgement ('long wicks', 'momentum shift', 'nice close') and the target is 2 or 3 times with no default for all three. Generic (any market).",
+ "gave": "1-hour trend and key levels, 15-minute entries on a strong close or rejection wicks at the level, stop beyond the level or swing, 1:3 (1:2 in one example)",
+ "strategies": [
+  {
+   "name": "1-hour trend and key level, 15-minute rejection or break-of-minor-level candle, stop beyond the level or swing, 1:3",
+   "category": "price_action",
+   "timeframes": ["1h", "15m"],
+   "indicators": [{"name": "none", "settings": "horizontal levels and swing points only"}],
+   "summary": "Mark a key level on the 1 hour, wait for price to return to it, then enter on the 15 minute when candles show momentum has shifted (small candle, long wicks, then a close through a minor level). Stop beyond the level or swing; target a multiple of the stop.",
+   "long_entry": "after a retrace through the last higher low, long wicks rejecting support and a big green candle; or a retest of a broken resistance with a rejection candle",
+   "short_entry": "price at a key resistance, small red candle after big green ones, then a nice close below the minor support level",
+   "confirmation": "nice red (green) body close beyond a minor level, or long-wick candles rejecting the level",
+   "stop": "above the little support level (short); below the swing low or the retested level (long)",
+   "target": "two times the stop in the first example, three times in the other two; 'I always aim to get one to three'",
+   "rr": "1:3 (1:2 in the first example)",
+   "trailing": "not stated", "breakeven": "not stated", "sizing": "not stated", "session": "not stated",
+   "market_conditions": "a clear structure (uptrend) on the 1 hour",
+   "avoid": "entering in the middle of nowhere or while price is pushing; waiting for the retrace first",
+   "reentry": "not stated", "max_trades": "not stated", "risk_rules": "not stated",
+   "claims": "three winning examples shown",
+   "rules": [
+    {"kind":"timeframe","label":"Two charts","tag":"E","text":"Use the 1 hour for structure and the 15 minute for the entry.","quote":"we are only using two time frames for this strategy the one hour time frame and the 15 minute","t":"00:00:02"},
+    {"kind":"setup","label":"Key level","tag":"E","text":"Wait for price to come back to a marked key level instead of trading mid-range.","quote":"we want to wait for the market to come back to a key level so that we can have additional confluence","t":"00:00:43"},
+    {"kind":"entry","label":"Close beyond level","tag":"I","text":"Short after a nice close below the minor level at the resistance (long mirrored).","quote":"i want to look for like a very nice close below like a nice red body below this key support level then our enter","t":"00:04:18"},
+    {"kind":"stop","label":"Stop short","tag":"E","text":"Stop above the minor level that was broken.","quote":"place my stop-loss above this little support level that we have drawn right here","t":"00:04:18"},
+    {"kind":"target","label":"2x","tag":"E","text":"First example target at twice the stop.","quote":"place my take profit at two times my stop-loss which is all the way down here two times my stop-loss","t":"00:04:18"},
+    {"kind":"entry","label":"Momentum shift","tag":"I","text":"Long when long-wick candles reject the support and the next candle confirms.","quote":"this is the momentum shift that we are looking for price has literally just went from like a huge retracement to shifting the momentum","t":"00:07:13"},
+    {"kind":"stop","label":"Stop long","tag":"E","text":"Stop below the swing low; target three times the stop.","quote":"place my stop-loss below this swing low right here and i'll place my take profit at three times my stop loss","t":"00:07:13"},
+    {"kind":"target","label":"1:3","tag":"E","text":"He aims for 1:3 as a default.","quote":"i always aim to get one to three risk to reward","t":"00:10:41"}
+   ],
+   "gaps": ["momentum shift / long wick / nice close are judgements with no numbers", "how many rejection candles or which minor level to use", "2R or 3R: he says it does not matter", "how key levels are chosen on the 1 hour", "trend definition is visual higher highs / higher lows"],
+   "similar_existing": ["SB-06", "BG-01"], "similar_note": "generic key-level rejection; no close existing book, nearest SB-06 (level rejection trigger)"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "video": "-9qwa1blNuk",
+ "channel": "sixlots ",
+ "title": "The Only EMA Scalping Strategy You’ll Ever Need",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read in full (generic, found for gold, example on EURUSD). The 20/50 EMA cross and pullback to the 20 EMA have a stop, but the entry candle is a judgement ('reject it', 'strong candle') and the exit is offered as two alternatives (1:2 or trailing) with no default; the timeframe is never named.",
+ "gave": "20/50 EMA cross, pullback and rejection of the 20 EMA, swing stop, at least 1:2 or trail until a break of the 20 EMA.",
+ "strategies": [
+  {
+   "name": "20/50 EMA cross, pullback rejection of the 20 EMA, swing stop, 1:2 or trail",
+   "category": "intraday",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "EMA",
+     "settings": "20 and 50"
+    }
+   ],
+   "summary": "After a 20/50 cross with price on the same side of both, wait for a pullback to the 20 EMA that is rejected by a strong candle and enter. Stop beyond the swing; exit at 1:2 or by trailing until price breaks the 20 EMA.",
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "just beyond the swing low/high",
+   "target": "at least 1:2 or trail until price breaks the 20 EMA",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Cross",
+     "tag": "E",
+     "text": "20 EMA above 50 EMA for buys, below for sells.",
+     "quote": "Step one, wait for the crossover. 20 above 50 for buys, 20 under 50 for",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "filter",
+     "label": "Price side",
+     "tag": "E",
+     "text": "Price above both EMAs for buys, below both for sells.",
+     "quote": "Step two, make sure price is above both EMAs if you're buying or below both EMAs if you're selling.",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "entry",
+     "label": "Pullback",
+     "tag": "I",
+     "text": "Wait for a pullback to the 20 EMA that rejects it with a strong candle in the trade direction; enter then.",
+     "quote": "Let it come back, touch that 20 EMA, reject it, and give you a strong candle in your direction.",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop just below the swing low (buy) or above the swing high (sell).",
+     "quote": "Your stop loss goes just below the swing low if you're buying or just above the swing high if you're selling.",
+     "t": "00:02:06"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Either at least 1:2, or a trailing stop until the market breaks below the 20 EMA.",
+     "quote": "One, aim for at least a 1:2 risk-to-reward ratio. Two, use a trailing stop and ride the trend until the market breaks below the 20 EMA.",
+     "t": "00:02:48"
+    }
+   ],
+   "gaps": [
+    "Timeframe not stated",
+    "'Strong candle' and 'reject' not defined",
+    "Target choice between 1:2 and trailing not decided",
+    "Whether the cross must be recent not stated",
+    "Swing definition not stated"
+   ],
+   "similar_existing": [
+    "TD-01"
+   ],
+   "similar_note": "Similar family to the 9/20 EMA cross (TD-01) but entry is a 20 EMA pullback."
+  }
+ ]
+}
