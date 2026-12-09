@@ -360,7 +360,7 @@ export default function GoldDeskPage() {
           <GoldTop5Panel />
         </GlassPanel>
       ) : fac ? (
-        <FactoryDeskView desk="gold" dayColumns />
+        <FactoryDeskView desk="gold" dayColumns subDesks />
       ) : lab ? (
         <GlassPanel title="Gold Lab — seven tested strategies" note="Tier B: profitable in every test period, not proven better than holding gold">
           <GoldLabPanel />

@@ -13,6 +13,7 @@ import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from 
 import MarginTiles from "../intraday-stocks/MarginTiles";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
+import { DeltaSubDeskTags, useSubDeskTags } from "../../components/DeltaSubDeskTag";
 
 export type MarketPnl = { market: string; trades: number; pnl: number };
 export type Account = {
@@ -238,6 +239,8 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
   // "View all details": one account's day-by-day P&L analysis, over the page (DayByDay.tsx)
   const [pnlOf, setPnlOf] = useState<DbdTarget | null>(null);
   const closePnl = useCallback(() => setPnlOf(null), []);
+  // "Also on Premium Crypto / Premium Gold Desk" under an account whose book trades on one (9 Dec 2026, DeltaSubDeskTag.tsx)
+  const subTags = useSubDeskTags();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30000);
@@ -351,6 +354,7 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
                         <span className="pd-id">{a.id}</span> {a.name}
                       </button>
                       <div className="pd-sub">{a.channel}</div>
+                      <DeltaSubDeskTags list={subTags?.acct.get(a.id)} />
                       <button className="ps-chip dbd-open" title="Day-by-day P&L, cumulative curve, win rates, drawdown and projection"
                         onClick={(e) => { e.stopPropagation(); setPnlOf({ id: a.id, name: a.name, capital: a.capital, channel: a.channel, stamp: a.updated_at,
                           risk: board?.rows[a.id] ? { row: board.rows[a.id], n: board.n } : undefined }); }}>

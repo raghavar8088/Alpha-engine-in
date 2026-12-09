@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch } from "../../lib/api";
 import { DAY_COL_TITLES, dayCell, istDaysSince, pctCell, perDayTraded, toneOf } from "../../lib/dayReturns";
+import { DeltaSubDeskTags, useSubDeskTags } from "../../components/DeltaSubDeskTag";
 
 type PickInfo = { rank: number; strategy_id: string; name: string; timeframe: string; family: string; score: number;
   trades: number; win_rate: number; profit_factor: number | null; net_usd: number; t: number | null; bp: number | null };
@@ -187,6 +188,8 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
   open: SfCopy[]; closed: SfCopy[]; busy: boolean; note: string | null; onRun: () => void;
 }) {
   const shown = useMemo(() => ov.accounts.filter((a) => set === "all" || a.band === set), [ov.accounts, set]);
+  // "Also on Premium Gold Desk" under an account whose strategy that desk trades (9 Dec 2026, DeltaSubDeskTag.tsx)
+  const subTags = useSubDeskTags();
   const started = ov.accounts.map((a) => a.started_at).filter((x): x is string => !!x).sort()[0] ?? null;
   const cur = acct ? ov.accounts.find((a) => a.id === acct) : undefined;
   const bandOf = (k: string) => ov.bands.find((b) => b.band === k);
@@ -238,7 +241,8 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
                   title="Show this account's positions">
                   <td className="l">{bandOf(a.band)?.label ?? a.band}</td>
                   <td>{a.rank}</td>
-                  <td className="l"><span className="sf-dim">{a.strategy_id}</span> {a.name}</td>
+                  <td className="l"><span className="sf-dim">{a.strategy_id}</span> {a.name}
+                    <DeltaSubDeskTags list={subTags?.sf.get(a.strategy_id)} /></td>
                   <td className="l sf-dim">{`${a.pick.score.toFixed(1)} · ${a.pick.trades} trades · ${usd(a.pick.net_usd, true)}`}</td>
                   <td>{inr(a.equity)}</td>
                   <td>{a.closed_positions}</td>

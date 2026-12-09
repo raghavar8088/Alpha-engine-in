@@ -8,6 +8,7 @@ import ErrorBanner from "./ErrorBanner";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "./StrategyRank";
 import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
 import { DAY_COL_TITLES, dayCell, istDaysSince, pctCell, perDayTraded, toneOf, totalReturnPct } from "../lib/dayReturns";
+import { DeltaSubDeskTags, useSubDeskTags } from "./DeltaSubDeskTag";
 import {
   FactoryDeskKey,
   FactoryDeskRow,
@@ -29,7 +30,11 @@ const num = (v: number | null | undefined, dp = 2) =>
 
 // `dayColumns` (2026-11-18, the Gold Desk): days traded, days since the tab began, total return and return per day
 // traded on the strategies board. A 24/7 market's days are calendar days, so only the gold tab turns them on.
-export default function FactoryDeskView({ desk, dayColumns = false }: { desk: FactoryDeskKey; dayColumns?: boolean }) {
+// `subDesks` (2026-12-09, the Gold Desk): "Also on Premium Gold Desk" under a strategy that desk trades
+// (DeltaSubDeskTag.tsx); only the gold tab turns it on.
+export default function FactoryDeskView({ desk, dayColumns = false, subDesks = false }: {
+  desk: FactoryDeskKey; dayColumns?: boolean; subDesks?: boolean;
+}) {
   const [summary, setSummary] = useState<FactoryDeskSummary | null>(null);
   const [rows, setRows] = useState<FactoryDeskRow[]>([]);
   const [family, setFamily] = useState<string | null>(null);
@@ -39,6 +44,7 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
   const [positions, setPositions] = useState<FactoryPosition[]>([]);
   const [error, setError] = useState<string | null>(null);
   const ranks = useStrategyRanks("factory-desks", { desk });
+  const subTags = useSubDeskTags(subDesks);
   // Daily performance, View all details and the table filters (StrategyDays.tsx), from the same board as the Rank; in
   // dollars where this tab's money is (the gold tab), by the same test as `usd` below
   const sd = useStrategyDays("factory-desks", { desk }, { usd: summary?.currency === "USD" });
@@ -196,6 +202,7 @@ export default function FactoryDeskView({ desk, dayColumns = false }: { desk: Fa
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td style={{ textAlign: "left" }}>
                       <span className="dim">{r.strategy_id}</span> {r.name}
+                      <DeltaSubDeskTags list={subTags?.sf.get(r.strategy_id)} />
                       <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name}
                         market={summary ? `Strategy Factory · ${summary.module}` : undefined}
                         capital={summary?.per_strategy_capital}
