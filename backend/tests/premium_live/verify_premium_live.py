@@ -3726,9 +3726,12 @@ async def main():
           and (gs.risk_usd, gs.daily_stop_usd) == (M.RISK_USD, M.DAILY_STOP_USD),
           [(p.acct, p.mkt) for p in gs.picks])
     check("52: nineteen are the gold desk's own books (the owner: \"even if already there, add them in this set also\"); "
-          "TNU-02's is on no other desk; the gold desk's backtest note carried over for each of its nineteen",
+          "TNU-02's is on no other desk of this account (since 9 Dec, night, also on the Premium Gold Desk, a "
+          "sub-account's); the gold desk's backtest note carried over for each of its nineteen",
           all(k in gd.pick for k in ORDER52 if k[0] != "TNU-02")
-          and not any(("TNU-02", "XAUTUSD") in d.pick for k, d in M.DESKS.items() if k != "premium_gold_set01")
+          and not any(("TNU-02", "XAUTUSD") in d.pick for k, d in M.DESKS.items()
+                      if k not in ("premium_gold_set01", "premium_gold_desk"))
+          and M.DESKS["premium_gold_desk"].account == "gold_sub"
           and all(p.backtest == gd.pick[(p.acct, p.mkt)].backtest for p in gs.picks if p.acct != "TNU-02")
           and gs.pick[("TNU-02", "XAUTUSD")].backtest == "never backtested",
           [k for k in ORDER52 if k not in gd.pick])

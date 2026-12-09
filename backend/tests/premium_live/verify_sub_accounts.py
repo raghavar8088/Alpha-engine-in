@@ -4,7 +4,8 @@ sub-account and the crypto another ... do not change anything in the existing li
 
 Two desks on Delta sub-accounts of their own (premium_live.Desk.account, ACCOUNTS), empty at first ("Empty, I'll send
 lists"); the lists came that night (9 Dec): six of the bitcoin desk's books on the Premium Crypto Desk, eleven of the
-gold desk's on the Premium Gold Desk. What this pins down:
+gold desk's on the Premium Gold Desk, and the next night TNU-02 there too (the gold Set 01's own pick). What this pins
+down:
 - the registry: the two desks LAST, OFF at first, their own collections, order-id salts and key files; the owner's two
   lists, each the other desk's own picks unchanged, at 1 lot each (lots are per account); the six desks on the original
   account as they were (their order, owners, keys);
@@ -163,21 +164,25 @@ async def main():
     check("the two desks come LAST, after the six on the original account, in their order",
           list(M.DESKS) == SIX + ["premium_crypto_desk", "premium_gold_desk"], list(M.DESKS))
     check("their titles are the tabs' names", (pc.title, pg.title) == ("Premium Crypto Desk", "Premium Gold Desk"))
-    def same(desk, src, books):      # the other desk's own picks, unchanged but for an explicit pick time (theirs)
+    def same(desk, src, books, part=slice(None)):  # the other desk's own picks, unchanged but for an explicit pick time
         d, s = M.DESKS[desk], M.DESKS[src]
-        return ([(p.acct, p.mkt) for p in d.picks] == books
+        ps = d.picks[part]
+        return ([(p.acct, p.mkt) for p in ps] == books
                 and all(replace(p, picked_at=None) == replace(s.pick[(p.acct, p.mkt)], picked_at=None)
-                        and p.picked_at == (s.pick[(p.acct, p.mkt)].picked_at or s.picked_at) for p in d.picks))
+                        and p.picked_at == (s.pick[(p.acct, p.mkt)].picked_at or s.picked_at) for p in ps))
     check("the owner's bitcoin list (9 Dec): six of the bitcoin desk's books, its own picks, in the owner's order",
           same("premium_crypto_desk", "crypto", [(a, "BTCUSD") for a in ("DT-01", "TL-03", "DT-05", "SB-04", "PT-04",
                                                                          "TH-04")])
           and pc.products == ["BTCUSD"], [(p.acct, p.mkt) for p in pc.picks])
     check("the owner's gold list (9 Dec): eleven of the gold desk's books (five its Strategy Factory tab's), its own "
-          "picks, in the owner's order",
-          same("premium_gold_desk", "gold", [("SF0451", "XAUTUSD"), ("RU-02", "XAUTUSD"), ("SF0419", "XAUTUSD"),
-                                             ("CP-27", "XAUUSD"), ("RU-06", "XAUTUSD"), ("CP-22", "XAUUSD"),
-                                             ("SF0352", "XAUTUSD"), ("SF0228", "XAUTUSD"), ("SF0466", "XAUTUSD"),
-                                             ("YT-18", "XAUUSD"), ("DT-01", "XAUTUSD")])
+          "picks, in the owner's order; then TNU-02 (9 Dec, night), the gold Set 01's own pick - twelve",
+          len(pg.picks) == 12
+          and same("premium_gold_desk", "gold", [("SF0451", "XAUTUSD"), ("RU-02", "XAUTUSD"), ("SF0419", "XAUTUSD"),
+                                                 ("CP-27", "XAUUSD"), ("RU-06", "XAUTUSD"), ("CP-22", "XAUUSD"),
+                                                 ("SF0352", "XAUTUSD"), ("SF0228", "XAUTUSD"), ("SF0466", "XAUTUSD"),
+                                                 ("YT-18", "XAUUSD"), ("DT-01", "XAUTUSD")], slice(0, 11))
+          and same("premium_gold_desk", "premium_gold_set01", [("TNU-02", "XAUTUSD")], slice(11, None))
+          and ("TNU-02", "XAUTUSD") not in M.DESKS["gold"].pick
           and pg.products == ["XAUTUSD"] and [p.acct for p in pg.picks if p.src == M.GOLD_SF]
           == ["SF0451", "SF0419", "SF0352", "SF0228", "SF0466"], [(p.acct, p.mkt) for p in pg.picks])
     LISTS = {"premium_crypto_desk": pc.picks, "premium_gold_desk": pg.picks}    # the scenes start empty (scene())
@@ -258,13 +263,13 @@ async def main():
     await V.cyc(db)
     sc, sg_ = await M.status("premium_crypto_desk"), await M.status("premium_gold_desk")
     cfg = {f'{p["acct"]}|{p["mkt"]}': p["cfg"] for p in sc["picks"] + sg_["picks"]}
-    check("their status lists the six and the eleven, in the owner's order, both desks OFF",
+    check("their status lists the six and the twelve, in the owner's order, both desks OFF",
           [p["acct"] for p in sc["picks"]] == [p.acct for p in LISTS["premium_crypto_desk"]]
           and [p["acct"] for p in sg_["picks"]] == [p.acct for p in LISTS["premium_gold_desk"]]
           and sc["mode"] == sg_["mode"] == "off", (sc["mode"], sg_["mode"]))
     check("the original account's lots (DT-05 7 on the bitcoin desk, SF0451 70 on the gold desk) do not carry over: "
-          "all seventeen at 1 lot and ON on the two desks; the shared-lot write stays among the six",
-          r1["ok"] and r2["ok"] and len(cfg) == 17 and all(c["contracts"] == 1 and c["on"] for c in cfg.values())
+          "all eighteen at 1 lot and ON on the two desks; the shared-lot write stays among the six",
+          r1["ok"] and r2["ok"] and len(cfg) == 18 and all(c["contracts"] == 1 and c["on"] for c in cfg.values())
           and all(a["desk"] in SIX for a in r1.get("also", []) + r2.get("also", [])), (r1, r2, cfg))
     check("a DT-05 signal while they are OFF: the bitcoin desk takes it on the original account, nothing reaches "
           "either sub-account", (tr(db, "crypto", tid) or {}).get("status") == "open"
@@ -424,6 +429,20 @@ async def main():
     check("the watcher: both targets reached, each trade closed on its own account",
           n == 2 and tm["status"] == "closed" and ts["status"] == "closed" and not size(fm, GOLD) and not size(fg, GOLD),
           (n, tm["status"], ts["status"], fm.pos, fg.pos))
+
+    section("S7b. TNU-02 (9 Dec, night): the Premium Gold Desk's twelfth strategy trades real money on its sub-account")
+    db, fm, fc, fg = scene({"premium_gold_desk": LISTS["premium_gold_desk"]}, sub_live=("premium_gold_desk",))
+    t2 = V.paper(db, "TNU-02", "XAUTUSD", 1, 3885.0, 3878.0, 3899.0)
+    await V.cyc(db)
+    ts = tr(db, "premium_gold_desk", t2)
+    sg_ = await M.status("premium_gold_desk")
+    cfg_t = next((p["cfg"] for p in sg_["picks"] if (p["acct"], p["mkt"]) == ("TNU-02", "XAUTUSD")), None)
+    check("listed at one lot and ON (the default) on the live desk", sg_["mode"] == "live"
+          and cfg_t is not None and cfg_t["contracts"] == 1 and cfg_t["on"], (sg_["mode"], cfg_t))
+    check("its signal: a real trade on the gold sub-account; the original account, where only the gold Set 01 (OFF "
+          "here) lists it, takes nothing", ts and ts["status"] == "open" and ts["contracts"] >= 1
+          and size(fg, GOLD) == ts["contracts"] and not size(fm, GOLD) and tr(db, "premium_gold_set01", t2) is None
+          and tr(db, "gold", t2) is None, (ts and ts.get("status"), fg.pos, fm.pos))
 
     section("S8. The caches keyed per account; the original account's keys exactly as before")
     with M._use("premium_gold_desk"):

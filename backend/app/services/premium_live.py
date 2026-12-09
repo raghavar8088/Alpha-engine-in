@@ -384,6 +384,13 @@ sub-account. Asked which strategies they start with, the owner chose "Empty, I'l
   desks' own on one netted position. A user id Delta does not give is a warning, as STAYS_ON has it.
 - Nothing changes for the six desks on the original account: the same client, the same desks in every check, the
   same caches and locks, the same records and page figures.
+
+9 DEC 2026 (NIGHT): TNU-02 ON THE PREMIUM GOLD DESK. The owner, with a screenshot of its row on the Premium Strategies
+Gold board: "add this strategy to the premium gold desk tab strategies list ... this strategy also should trade with
+the real money like existing strategies in the desk". TNU-02 (Trading Nut, the Version 2 gold list) is on no gold desk
+book, so the desk's twelfth strategy is the gold Set 01's own pick, unchanged (its paper book, record at its pick and
+backtest note): one lot and ON, the pick_cfg default, on a desk the owner keeps ON - so its signals trade real money on
+the gold sub-account from the first cycle, its lots the owner's to set on the page. Nothing else changes.
 """
 
 from __future__ import annotations
@@ -1554,7 +1561,10 @@ PREMIUM_CRYPTO_DESK_PICKS: tuple[Pick, ...] = _picks_of(CRYPTO_PICKS, CRYPTO_PIC
 PREMIUM_GOLD_DESK_PICKS: tuple[Pick, ...] = _picks_of(GOLD_PICKS, PICKED_AT, (
     ("SF0451", "XAUTUSD"), ("RU-02", "XAUTUSD"), ("SF0419", "XAUTUSD"), ("CP-27", "XAUUSD"), ("RU-06", "XAUTUSD"),
     ("CP-22", "XAUUSD"), ("SF0352", "XAUTUSD"), ("SF0228", "XAUTUSD"), ("SF0466", "XAUTUSD"), ("YT-18", "XAUUSD"),
-    ("DT-01", "XAUTUSD")))
+    ("DT-01", "XAUTUSD"))) + _picks_of(PREMIUM_GOLD_SET01_PICKS, NEW_PICKED_AT_10, (
+    # 9 Dec 2026, night: the owner's TNU-02, "like existing strategies in the desk" - the gold Set 01's own pick (the
+    # only gold book it is on), unchanged
+    ("TNU-02", "XAUTUSD"),))
 _SUB_NOTES = (
     "Its own switch (it starts OFF), lots, trades, results and account check. The other desks' switches never move it, "
     "nor its switch theirs.",
@@ -1586,13 +1596,15 @@ PREMIUM_GOLD_DESK_NOTES = (
     "Real money on its own Delta Exchange India sub-account (the gold sub-account; its API keys in their own file on "
     "the server): nothing this desk does reaches the account the gold desk, the bitcoin desk and their books trade, "
     "and nothing they do reaches this one.",
-    "Eleven gold strategies you sent on 9 Dec 2026 from your rows on the gold desk: SF0451, RU-02, SF0419, CP-27, RU-06, "
-    "CP-22, SF0352, SF0228, SF0466, YT-18 and DT-01, all on Delta's XAUTUSD. Each is the gold desk's own pick: the same "
-    "paper book (the five SF ones: the Gold Desk's Strategy Factory tab), record at its pick and backtest note.",
+    "Twelve gold strategies you sent on 9 Dec 2026, all on Delta's XAUTUSD. Eleven from your rows on the gold desk: "
+    "SF0451, RU-02, SF0419, CP-27, RU-06, CP-22, SF0352, SF0228, SF0466, YT-18 and DT-01, each the gold desk's own pick: "
+    "the same paper book (the five SF ones: the Gold Desk's Strategy Factory tab), record at its pick and backtest note. "
+    "And that night TNU-02 (Trading Nut, the Version 2 gold list) from the Premium Strategies Gold board: the gold Set "
+    "01's own pick, the only gold book it was on.",
     "None is proven: the five Factory strategies are graded only by the Factory's own backtest, whose replay reads "
     "future 4-hour bars (none of its 546 is validated); RU-02 and YT-18 lose in their backtests, DT-01 earns there "
-    "without significance, and CP-27, RU-06 and CP-22 were never backtested.",
-    "EVERY signal becomes a real position, as on the gold desk: an open paper trade (or Factory position) of the eleven "
+    "without significance, and CP-27, RU-06, CP-22 and TNU-02 were never backtested.",
+    "EVERY signal becomes a real position, as on the gold desk: an open paper trade (or Factory position) of the twelve "
     "is copied however late this desk sees it, with its own stop (a stop more than 7% away is pulled in to 7%) and its "
     "target: on XAUTUSD the 80 stops nearest the price rest on Delta, this server watches the others and every target, "
     "and one safety stop covers the account's gold position. A copy waits while the price is not inside its stop and "
