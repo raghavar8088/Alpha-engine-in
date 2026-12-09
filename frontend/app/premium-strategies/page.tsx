@@ -28,6 +28,7 @@ import GoldV2 from "./GoldV2";
 import dynamic from "next/dynamic";
 // The YouTube 50 view loads its data (rules and five-year backtests) only when its chip is opened.
 const Gold50 = dynamic(() => import("./Gold50"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 50 strategies…</p> });
+const Gold100 = dynamic(() => import("./Gold100"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 100 strategies…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
 import IndiaV2 from "./IndiaV2";
@@ -152,7 +153,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -231,6 +232,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
           </button>
+          <button role="tab" aria-selected={goldView === "yg100"} className={`ps-chip${goldView === "yg100" ? " on" : ""}`} onClick={() => setGoldView("yg100")}>
+            YouTube 100 Strategies (new){goldBooks.youtube_gold_100 ? ` · ${goldBooks.youtube_gold_100}` : ""}
+          </button>
           <button role="tab" aria-selected={goldView === "yg50"} className={`ps-chip${goldView === "yg50" ? " on" : ""}`} onClick={() => setGoldView("yg50")}>
             YouTube 50 Strategies (new){goldBooks.youtube_gold_50 ? ` · ${goldBooks.youtube_gold_50}` : ""}
           </button>
@@ -262,6 +266,14 @@ export default function PremiumStrategiesPage() {
           study's strategies only; the study's own write-up (its channels, every strategy's rules, the videos) folds below. */}
       {/* YouTube 50 Strategies (4-5 Dec 2026, the owner's brief): the live board for its 50 paper accounts, then the
           collection's switches, five-year backtest leaderboard and ranking, and each strategy's charts and rules. */}
+      {/* YouTube 100 Strategies (6 Dec 2026, the owner's request for 100 more): the live board for its paper accounts,
+          then the collection's switches, five-year backtest leaderboard and ranking, and each strategy's charts and rules. */}
+      {tab === "gold" && goldView === "yg100" && (
+        <>
+          <Segments key="gold-yg100" market="gold" summary={summary} error={error} lockStudy="youtube_gold_100" />
+          <Gold100 summary={summary} error={error} onOpen={openSeg} />
+        </>
+      )}
       {tab === "gold" && goldView === "yg50" && (
         <>
           <Segments key="gold-yg50" market="gold" summary={summary} error={error} lockStudy="youtube_gold_50" deltaLive />
