@@ -43,9 +43,10 @@
 // 8 Dec 2026 (the owner's ask): two more views, "Premium Crypto Desk" and "Premium Gold Desk" - real money, each on a
 // Delta sub-account of its own (SubDesk.tsx). Nothing above counts them: their accounts are not the one the six books
 // share. ?view=premium-crypto or premium-gold opens one; each tab shows once the server has its desk.
-// 10 Dec 2026 (the owner's asks): every strategies table of the Main Desk adds a strategy to the sub-account desk of its
-// market from its row (DeltaAddPick: gold to the Premium Gold Desk, crypto to the Premium Crypto Desk), and each desk
-// has a "Total strategies" tab (TotalStrategies.tsx): every strategy of its market on every desk that trades it, with
+// 10 Dec 2026 (the owner's asks): every strategies table of the Main Desk sets the desks a strategy trades on from its
+// row (DeltaAddPick, a checkbox a desk: gold on the Main Gold Desk, the Premium Gold Desk or both; crypto on the Main BTC
+// Desk, the Premium Crypto Desk or both), and each desk has a "Total strategies" tab (TotalStrategies.tsx): every
+// strategy of its market on every desk that trades it, with
 // the live trades, read only. ?tab=total (with ?desk=gold for gold) opens it.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -248,14 +249,14 @@ export default function DeltaLiveTradingPage() {
   const totalSub: SubKey | null = pageView === "desks" && tab === "total"
     ? (desk === "gold" ? "premium_gold_desk" : "premium_crypto_desk") : null;
   const subs = useSubDesks(subDef?.key ?? totalSub);
-  // 10 Dec 2026: a strategy added to (or removed from) a sub-account desk from a row here: both desks read again, so
-  // their labels and the Total strategies tab show it at once
+  // 10 Dec 2026: a strategy's desks changed from a row here (DeltaAddPick): the six books and both sub-account desks
+  // read again, so the tables, their labels and the Total strategies tab show it at once
   const subLoad = subs.load;
   useEffect(() => {
-    const f = () => { for (const x of SUB_DESKS) void subLoad(x.key); };
+    const f = () => { void load(); for (const x of SUB_DESKS) void subLoad(x.key); };
     window.addEventListener("delta-picks-changed", f);
     return () => window.removeEventListener("delta-picks-changed", f);
-  }, [subLoad]);
+  }, [subLoad, load]);
   const subHas = (k: (typeof SUB_DESKS)[number]["key"]) => !!subs.st[k] || (!!subs.err[k] && subs.err[k] !== "Not Found");
   const subMissing = !!subDef && subs.err[subDef.key] === "Not Found";
   useEffect(() => {
@@ -277,8 +278,9 @@ export default function DeltaLiveTradingPage() {
     }
     return m;
   }, [subs.st]);
-  // 10 Dec 2026 (the owner): every strategies table of the Main Desk adds a strategy to its market's sub-account desk
-  const addTo: PageDeskKey[] = desk === "gold" ? ["premium_gold_desk"] : ["premium_crypto_desk"];
+  // 10 Dec 2026 (the owner): every strategies table of the Main Desk sets the desks of its market a strategy trades on -
+  // the Main Desk's own and the sub-account one, either or both
+  const addTo: PageDeskKey[] = desk === "gold" ? ["gold", "premium_gold_desk"] : ["crypto", "premium_crypto_desk"];
   // ... and the Total strategies tab's desks: every desk that trades the shown desk's market, the sub-account one last
   const tDesk = (k: BookKey): TotalDesk => ({ key: k, label: BOOKS.find((b) => b.key === k)?.label ?? k, s: st[k],
     err: err[k], sub: false });

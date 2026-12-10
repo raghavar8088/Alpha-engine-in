@@ -6,8 +6,9 @@
 // account, and the Premium Gold Desk on its own sub-account; crypto: the bitcoin desk, Premium 7 Strategies and the
 // bitcoin Premium Strategies Set 01, and the Premium Crypto Desk on its own sub-account - with every open real trade and
 // the latest closed ones. Read only, from the statuses the page already reads (nothing new from the server): switches,
-// lots and trades are changed on each desk's own tab. The one control is the add control on a main-account strategy's
-// row (DeltaAddPick), as on the Main Desk's tables. A desk that cannot be read is named and left out of every sum.
+// lots and trades are changed on each desk's own tab. The one control is a strategy's desks, on every row (DeltaAddPick:
+// a checkbox for the Main Desk's desk of the market and one for its sub-account desk), as on the Main Desk's tables. A
+// desk that cannot be read is named and left out of every sum.
 import { useState } from "react";
 import { usd, tone, spct, px, ist, ago, freshStatus, type LiveStatus, type LiveTrade, type Rank }
   from "../premium-strategies/LiveDelta";
@@ -314,7 +315,7 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                       {p.src === "gold_sf" ? <span className="dts-tag">Strategy Factory</span> : null}
                       <div className="dts-sub">{p.name}</div>
                       {r.also.length ? <div className="dts-sub dts-also">{`also on: ${r.also.join(", ")}`}</div> : null}
-                      {!d.sub && addTo?.length ? (
+                      {addTo?.length ? (
                         <DeltaAddPick strategyKey={r.key} mkt={p.mkt} name={p.name} targets={addTo} pagePicks={pagePicks} />
                       ) : null}
                     </td>

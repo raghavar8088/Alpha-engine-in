@@ -22,8 +22,8 @@
        trade on it, on every desk, booked closed with no order
   POST /api/premium-paper/live/books/match       {"product", "side", "size", "confirm"}: ONE market order on Delta for
        the difference, so the account holds what every desk's open trades hold (reduce-only when it only reduces)
-  GET  /api/premium-paper/live/page-picks        the three desks a strategy is added to from the Premium Strategies page
-       (gold, premium_gold_desk, premium_crypto_desk) and every Premium book each lists (10 Dec 2026)
+  GET  /api/premium-paper/live/page-picks        the four desks a strategy is added to from the Premium Strategies page
+       (gold, crypto, premium_gold_desk, premium_crypto_desk) and every Premium book each lists (10 Dec 2026)
   POST /api/premium-paper/live/desk/{desk}/add-pick     {"key": "acct|mkt", "confirm": "REAL MONEY", "contracts"?}: a
        Premium paper book added to that desk from the page; real money from the desk's next pass
   POST /api/premium-paper/live/desk/{desk}/remove-pick  {"key"}: one the page added, taken off (none open there)
@@ -248,9 +248,9 @@ async def live_desk_pick(desk: str, payload: dict = Body(...), _user: dict = Dep
 
 @router.get("/live/page-picks")
 async def live_page_picks(_user: dict = Depends(get_current_user)):
-    """What the Premium Strategies page reads to add a strategy (10 Dec 2026): the three desks that take one (the gold
-    desk, the Premium Gold Desk, the Premium Crypto Desk), each with its switch, products and every Premium book it lists
-    (lots, switch, added from the page or not). Read only."""
+    """What the Premium Strategies page reads to add a strategy (10 Dec 2026): the four desks that take one (the gold
+    desk and the bitcoin desk of the Main Desk, the Premium Gold Desk, the Premium Crypto Desk), each with its switch,
+    products and every Premium book it lists (lots, switch, added from the page or not). Read only."""
     from app.services import premium_live
     return await premium_live.page_picks()
 

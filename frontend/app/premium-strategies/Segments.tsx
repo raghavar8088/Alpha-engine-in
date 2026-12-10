@@ -291,12 +291,13 @@ function totalsOf(rows: { b: BookRow }[], positions: SegTrade[], recent: SegTrad
   return t;
 }
 
-// "+ Add to Delta Live" under a strategy (10 Dec 2026, the owner's ask; DeltaAddPick.tsx): on the Premium Strategies
-// page's Crypto and Gold boards, a gold strategy to the Main Desk's gold desk or the Premium Gold Desk, a crypto one to
-// the Premium Crypto Desk. Real money once added (the control asks first); a row of any other market shows nothing.
+// "+ Add to Delta Live" under a strategy (10 Dec 2026, the owner's asks; DeltaAddPick.tsx): on the Premium Strategies
+// page's Crypto and Gold boards, a checkbox a desk - a gold strategy on the Main Gold Desk, the Premium Gold Desk or
+// both, a crypto one on the Main BTC Desk, the Premium Crypto Desk or both - changed at any time. Real money once ticked
+// (the control asks first); a row of any other market shows nothing.
 const ADD_TO: Record<string, PageDeskKey[]> = {
   XAUUSD: ["gold", "premium_gold_desk"], XAUTUSD: ["gold", "premium_gold_desk"],
-  BTCUSD: ["premium_crypto_desk"], ETHUSD: ["premium_crypto_desk"],
+  BTCUSD: ["crypto", "premium_crypto_desk"], ETHUSD: ["crypto", "premium_crypto_desk"],
 };
 
 function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, deltaPicks, subTags, pagePicks }: {

@@ -424,7 +424,16 @@ have added:
 Removed from the page (remove_pick): only a strategy the page added, and only while no trade of it is open on that desk
 (switch it OFF in the desk's table, and remove it once the trade has closed). A change waits for the desk's pass in
 progress to end (its lock), so a pass never sees its list change. The desks' own lists, switches and every other rule
-are unchanged; GET /live/page-picks tells the page what the three desks list.
+are unchanged; GET /live/page-picks tells the page what the four desks list.
+
+10 DEC 2026 (LATER): A DESK, THE OTHER OR BOTH. The owner: "if gold strategy is there, I can add it to only the main gold
+desk, or only to the premium gold desk, or I can add it to both; same for crypto BTC strategies" - a checkbox for each
+desk, changed at any time. So the bitcoin desk (the Main Desk's "Delta Exchange Live Trading", on the original account)
+takes page-added bitcoin and ether books too (PAGE_DESKS), as the gold desk takes gold ones. The page ticks and unticks:
+ticking adds the strategy (add_pick), or switches it ON where it is listed and OFF (set_pick: the words and the PIN as
+ever); unticking removes one the page added (remove_pick), or switches it OFF (a desk's own, or one with a trade open
+there, which then closes as ever). Ticked on both desks of a market it trades on both Delta accounts: a real trade on
+each a signal, at each desk's own lots (lots are shared, and one real trade a signal holds, only within one account).
 """
 
 from __future__ import annotations
@@ -508,8 +517,11 @@ LOTS_DEFAULT = 1
 LOTS_MAX = {"BTCUSD": 10, "ETHUSD": 30, "XAUTUSD": 250}
 PICK_LOG_N = 200               # the last changes to the strategies' sizes and switches kept in the desk's state
 # Strategies added from the Premium Strategies page (10 Dec 2026, add_pick): the desks that take them, each with the
-# Delta products a page-added strategy may trade there, and each paper market's Delta product.
-PAGE_DESKS: dict[str, tuple[str, ...]] = {"gold": ("XAUTUSD",), "premium_gold_desk": ("XAUTUSD",),
+# Delta products a page-added strategy may trade there, and each paper market's Delta product. The bitcoin desk (the
+# Main Desk's, on the original account) joined later that evening: a crypto strategy to it, to the Premium Crypto Desk
+# or to both, as a gold one to the gold desk, the Premium Gold Desk or both.
+PAGE_DESKS: dict[str, tuple[str, ...]] = {"gold": ("XAUTUSD",), "crypto": ("BTCUSD", "ETHUSD"),
+                                          "premium_gold_desk": ("XAUTUSD",),
                                           "premium_crypto_desk": ("BTCUSD", "ETHUSD")}
 PAGE_PRODUCT = {"XAUTUSD": "XAUTUSD", "XAUUSD": "XAUTUSD", "BTCUSD": "BTCUSD", "ETHUSD": "ETHUSD"}
 PAGE_ADDED_MAX = 500           # page-added strategies one desk keeps: a bound on its state document, not on trading
@@ -5462,8 +5474,8 @@ async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confi
     trades real money from the desk's next pass. `contracts`: its lot size (1..LOTS_MAX of its product), else the one it
     has on another desk of the account, else one. `name`: the page's, used only when its paper account has none."""
     if desk not in PAGE_DESKS or desk not in DESKS:
-        return {"ok": False, "why": "a strategy is added from the page only to the gold desk (the Main Desk), the Premium "
-                                    "Gold Desk or the Premium Crypto Desk"}
+        return {"ok": False, "why": "a strategy is added from the page only to the gold desk or the bitcoin desk (the "
+                                    "Main Desk), the Premium Gold Desk or the Premium Crypto Desk"}
     db = _db()
     if db is None:
         return {"ok": False, "why": "the paper desk's database is not configured on this server"}
@@ -5473,10 +5485,9 @@ async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confi
                                     "the Premium Strategies page"}
     acct, mkt, product = pk
     k = f"{acct}|{mkt}"
-    title = DESKS[desk].title
+    title, name_ = DESKS[desk].title, _book_name(desk)
     if product not in PAGE_DESKS[desk]:
-        return {"ok": False, "why": f"the {title} trades {' and '.join(PAGE_DESKS[desk])}: a {mkt} book is not added "
-                                    "to it"}
+        return {"ok": False, "why": f"{name_} trades {' and '.join(PAGE_DESKS[desk])}: a {mkt} book is not added to it"}
     want = None
     if contracts is not None and str(contracts).strip() != "":
         try:
@@ -5494,7 +5505,7 @@ async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confi
     async with _LOCKS[desk]:                    # never inside the desk's pass: it sees its list whole
         with _use(desk):
             if (acct, mkt) in _d().pick:
-                return {"ok": False, "already": True, "why": f"{k} is already on the {title}"}
+                return {"ok": False, "already": True, "why": f"{k} is already on {name_}"}
             st = await _state(db)
             why = await _check_pin(db, st, pin)
             if why:
@@ -5502,7 +5513,7 @@ async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confi
             rows = [x for x in (st.get("added_picks") or []) if isinstance(x, dict)
                     and f"{x.get('acct')}|{x.get('mkt')}" != k]
             if len(rows) >= PAGE_ADDED_MAX:
-                return {"ok": False, "why": f"the {title} already holds {PAGE_ADDED_MAX} strategies added from the page"}
+                return {"ok": False, "why": f"{name_} already holds {PAGE_ADDED_MAX} strategies added from the page"}
             at = _iso_now()
             # its data where another desk has it - the code's pick first (a strategy's data the same in every set that
             # lists it; a Gold Desk H1 or Strategy Factory strategy only so) - else a Premium paper book's own
@@ -5510,7 +5521,7 @@ async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confi
                         and p.added_at is None), None) or next(
                 (p for d in DESKS.values() for p in d.picks if (p.acct, p.mkt) == (acct, mkt)), None)
             if src is not None and src.product != product:
-                return {"ok": False, "why": f"{k} trades {src.product} on its other desks, which the {title} does not"}
+                return {"ok": False, "why": f"{k} trades {src.product} on its other desks, which {name_} does not"}
             if src is not None:
                 src_desk = next(d for d in DESKS.values() if src in d.picks)
                 p = dataclass_replace(src, picked_at=src.picked_at or src_desk.picked_at, added_at=at)
@@ -5553,8 +5564,8 @@ async def remove_pick(desk: str, key) -> dict:
     only while no trade of it is open on that desk - switch it OFF in the desk's table and let the trade close first.
     It only takes risk away, so neither the words nor the PIN, as switching a strategy off."""
     if desk not in PAGE_DESKS or desk not in DESKS:
-        return {"ok": False, "why": "a strategy is removed from the page only from the gold desk (the Main Desk), the "
-                                    "Premium Gold Desk or the Premium Crypto Desk"}
+        return {"ok": False, "why": "a strategy is removed from the page only from the gold desk or the bitcoin desk "
+                                    "(the Main Desk), the Premium Gold Desk or the Premium Crypto Desk"}
     db = _db()
     if db is None:
         return {"ok": False, "why": "the paper desk's database is not configured on this server"}
@@ -5563,19 +5574,19 @@ async def remove_pick(desk: str, key) -> dict:
         return {"ok": False, "why": f"{str(key or '')[:PAGE_KEY_MAX]!r} is not a strategy of the page"}
     acct, mkt, _ = pk
     k = f"{acct}|{mkt}"
-    title = DESKS[desk].title
+    title, name_ = DESKS[desk].title, _book_name(desk)
     await _added_ready(db)
     async with _LOCKS[desk]:
         with _use(desk):
             p = _d().pick.get((acct, mkt))
             if p is None:
-                return {"ok": False, "why": f"{k} is not on the {title}"}
+                return {"ok": False, "why": f"{k} is not on {name_}"}
             if p.added_at is None:
-                return {"ok": False, "why": f"{k} is one of the {title}'s own strategies, not one added from the page: "
+                return {"ok": False, "why": f"{k} is one of {name_}'s own strategies, not one added from the page: "
                                             "switch it OFF in the desk's table instead"}
             held = await _tc(db).find_one({"acct": acct, "mkt": mkt, "status": {"$in": list(OPEN_STATUSES)}})
             if held is not None:
-                return {"ok": False, "open": True, "why": f"{k} has a trade open on the {title}: switch it OFF in the "
+                return {"ok": False, "open": True, "why": f"{k} has a trade open on {name_}: switch it OFF in the "
                                                           "desk's table, and remove it once that trade has closed"}
             st = await _state(db)
             cur = _cfg(st, p)

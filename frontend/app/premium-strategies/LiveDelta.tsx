@@ -75,7 +75,7 @@ import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import { loadRealTrades, useDeskDays } from "./deltaDays";
 import { dollars } from "./format";
-// 10 Dec 2026 (the owner): the Delta page's Main Desk adds a strategy to a sub-account desk from its row (addTo)
+// 10 Dec 2026 (the owner): the Delta page's Main Desk sets the desks a strategy trades on from its row (addTo)
 import { DeltaAddPick, usePagePicks, type PageDeskKey } from "../../components/DeltaAddPick";
 
 type Rec = { trades: number; wins: number; pnl_usd: number; open: number };
@@ -2583,6 +2583,19 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     const t = setInterval(load, 15000);
     return () => clearInterval(t);
   }, [load]);
+  // 10 Dec 2026: a strategy's desks changed from a row's Delta Live control (DeltaAddPick): this desk read again now,
+  // past the caches, so a strategy added, taken off or switched shows at once
+  useEffect(() => {
+    const f = async () => {
+      try {
+        setS(await apiFetch(`${base}?fresh=true`));
+        setErr(null);
+      } catch { /* the next read (15 s) shows it */ }
+      setNow(Date.now() / 1000);
+    };
+    window.addEventListener("delta-picks-changed", f);
+    return () => window.removeEventListener("delta-picks-changed", f);
+  }, [base]);
   const loadNotes = useCallback(async () => {
     try {
       const r = await apiFetch(notesUrl);

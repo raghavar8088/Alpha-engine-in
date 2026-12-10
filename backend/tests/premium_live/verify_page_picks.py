@@ -1,10 +1,12 @@
 """10 Dec 2026, the owner: "give me configuration in the premium strategies for crypto and the gold strategies
 leaderboard, when I can add that strategy to the Delta Exchange Live Trading module, main desk and premium gold desk if
 the strategy is gold, and to premium crypto desk if the strategy is crypto" - and the same at the strategy level on the
-Main Desk: a gold strategy to the Premium Gold Desk, a crypto one to the Premium Crypto Desk.
+Main Desk: a gold strategy to the Premium Gold Desk, a crypto one to the Premium Crypto Desk. Later that evening: "if gold
+strategy is there, I can add it to only the main gold desk, or only to the premium gold desk, or I can add it to both,
+same for crypto BTC strategies" - so the Main Desk's bitcoin desk takes a crypto strategy too (P10).
 
-premium_live.add_pick / remove_pick / page_picks on PAGE_DESKS (the gold desk, the Premium Gold Desk, the Premium Crypto
-Desk), with no deploy: the strategy is kept in the desk's state (added_picks) and joins its list LAST. What this pins down:
+premium_live.add_pick / remove_pick / page_picks on PAGE_DESKS (the gold desk and the bitcoin desk of the Main Desk, the
+Premium Gold Desk, the Premium Crypto Desk), with no deploy: the strategy is kept in the desk's state (added_picks) and joins its list LAST. What this pins down:
 - the keys: a gold book (XAUTUSD or XAUUSD paper) trades XAUTUSD, a bitcoin or ether book BTCUSD or ETHUSD; nothing else;
 - the refusals: another desk, another product, no REAL MONEY, already listed, no such paper account, a bad lot size - and
   a refusal changes nothing;
@@ -17,7 +19,9 @@ Desk), with no deploy: the strategy is kept in the desk's state (added_picks) an
   the lot size the strategy has on the account's other desks, or at the size the page names;
 - ether joining the Premium Crypto Desk trades there;
 - removed: never the code's own, never while a trade of it is open there; then it takes no new trade;
-- the routes.
+- the routes;
+- a crypto strategy on the bitcoin desk, the Premium Crypto Desk or both: on both, a real trade on each account at each
+  desk's own lots; taken off one (switched OFF while its trade is open, removed once closed), the other keeps it.
 
 Run:  python backend/tests/premium_live/verify_page_picks.py
 It reuses verify_sub_accounts' scenes (three fake Delta accounts) and verify_premium_live's fake exchange, clock and
@@ -82,9 +86,10 @@ async def main():
     S.key_files()
 
     section("P1. The desks and the keys")
-    check("three desks take a strategy from the page: the gold desk (Main Desk), the Premium Gold Desk, the Premium "
-          "Crypto Desk; gold on XAUTUSD, crypto on BTCUSD and ETHUSD",
-          M.PAGE_DESKS == {"gold": ("XAUTUSD",), PG: ("XAUTUSD",), PC: ("BTCUSD", "ETHUSD")}, M.PAGE_DESKS)
+    check("four desks take a strategy from the page: the gold desk and the bitcoin desk (Main Desk), the Premium Gold "
+          "Desk, the Premium Crypto Desk; gold on XAUTUSD, crypto on BTCUSD and ETHUSD",
+          M.PAGE_DESKS == {"gold": ("XAUTUSD",), "crypto": ("BTCUSD", "ETHUSD"), PG: ("XAUTUSD",),
+                           PC: ("BTCUSD", "ETHUSD")}, M.PAGE_DESKS)
     check("every pick the code lists has no added_at", all(p.added_at is None for d in M.DESKS.values() for p in d.picks))
     good = {"YS-01|XAUTUSD": ("YS-01", "XAUTUSD", "XAUTUSD"), "CP-23|XAUUSD": ("CP-23", "XAUUSD", "XAUTUSD"),
             "DD-04|ETHUSD": ("DD-04", "ETHUSD", "ETHUSD"), " DT-05|BTCUSD ": ("DT-05", "BTCUSD", "BTCUSD"),
@@ -106,6 +111,10 @@ async def main():
         "no REAL MONEY": (await M.add_pick(PG, "YS-01|XAUTUSD", None, None, None), "REAL MONEY"),
         "a bitcoin book to the gold desk": (await M.add_pick(PG, "DT-05|BTCUSD", None, None, WORDS), "trades XAUTUSD"),
         "a gold book to the crypto desk": (await M.add_pick(PC, "YS-01|XAUTUSD", None, None, WORDS), "trades BTCUSD"),
+        "a gold book to the bitcoin desk": (await M.add_pick("crypto", "YS-01|XAUTUSD", None, None, WORDS),
+                                            "the bitcoin desk trades BTCUSD"),
+        "a bitcoin book to the gold desk": (await M.add_pick("gold", "DT-05|BTCUSD", None, None, WORDS),
+                                            "the gold desk trades XAUTUSD"),
         "silver": (await M.add_pick(PG, "CP-24|XAGUSD", None, None, WORDS), "not a gold, bitcoin or ether"),
         "already listed (TNU-02)": (await M.add_pick(PG, "TNU-02|XAUTUSD", None, None, WORDS), "already on"),
         "no such paper account": (await M.add_pick(PG, "NOPE-1|XAUTUSD", None, None, WORDS), "no Premium paper account"),
@@ -144,10 +153,11 @@ async def main():
           and s["pick_log"][-1]["key"] == "YS-01|XAUTUSD" and "added" in s["pick_log"][-1]["via"], s.get("pick_log", [])[-1:])
     pp = await M.page_picks()
     row = pp["desks"][PG]["picks"].get("YS-01|XAUTUSD")
-    check("page_picks: the three desks; YS-01 added from the page at one lot ON; TNU-02 the desk's own",
+    check("page_picks: the four desks; YS-01 added from the page at one lot ON; TNU-02 the desk's own",
           pp["ok"] and set(pp["desks"]) == set(M.PAGE_DESKS) and row and row["added_at"] and row["contracts"] == 1
           and row["on"] and pp["desks"][PG]["picks"]["TNU-02|XAUTUSD"]["added_at"] is None
           and pp["desks"][PG]["account"] == "gold_sub" and pp["desks"]["gold"]["account"] == "main"
+          and pp["desks"]["crypto"]["account"] == "main" and pp["desks"][PC]["account"] == "crypto_sub"
           and pp["markets"]["XAUUSD"] == "XAUTUSD" and pp["confirm"] == WORDS, (row, list(pp["desks"])))
     sg = await M.status(PG)
     sp = next((x for x in sg["picks"] if (x["acct"], x["mkt"]) == ("YS-01", "XAUTUSD")), None)
@@ -307,7 +317,7 @@ async def main():
     rr = await R.live_desk_remove_pick(PG, {"key": "YS-03|XAUUSD"}, _user={})
     check("remove through the route", rr["ok"] and "YS-03|XAUUSD" not in rr["page"]["desks"][PG]["picks"], rr.get("why"))
     gp = await R.live_page_picks(_user={})
-    check("GET page-picks", gp["ok"] and set(gp["desks"]) == {"gold", PG, PC})
+    check("GET page-picks: the four desks", gp["ok"] and set(gp["desks"]) == {"gold", "crypto", PG, PC})
     codes = []
     for fn, arg in ((R.live_desk_add_pick, {"key": "YS-03|XAUTUSD", "confirm": WORDS}), (R.live_desk_remove_pick, {"key": "x"})):
         try:
@@ -316,6 +326,85 @@ async def main():
         except S.HTTPException as exc:
             codes.append(exc.status_code)
     check("an unknown desk is 404", codes == [404, 404], codes)
+
+    section("P10. A desk, the other or both (later on 10 Dec): the Main Desk's bitcoin desk takes a crypto strategy too")
+    db, fm, fc, fg = S.scene({PC: REAL[PC]}, sub_live=(PC,))
+    st_of(db, "crypto")["sizing"] = "min"          # as on the server: each strategy's lots (the old suite sizes by risk)
+    accounts(db, "BB-01")
+    n_c = len(M.DESKS["crypto"].picks)
+    r = await M.add_pick("crypto", "BB-01|BTCUSD", None, None, WORDS)
+    pb = M.DESKS["crypto"].pick.get(("BB-01", "BTCUSD"))
+    check("a new Premium bitcoin book to the bitcoin desk (the Main Desk): one lot and ON, LAST, the desk's own list "
+          "untouched, still BTCUSD and ETHUSD", r["ok"] and r["contracts"] == 1 and r["on"] and r["lots_from"] == "default"
+          and pb is not None and pb.product == "BTCUSD" and pb.src == M.PREMIUM and pb.added_at
+          and len(M.DESKS["crypto"].picks) == n_c + 1 and M.DESKS["crypto"].picks[-1] == pb
+          and M.DESKS["crypto"].picks[:n_c] == V._REAL_DESKS["crypto"].picks
+          and M.DESKS["crypto"].products == ["BTCUSD", "ETHUSD"], r)
+    r = await M.add_pick(PC, "BB-01|BTCUSD", 2, None, WORDS)
+    check("... and to the Premium Crypto Desk too (both), at the 2 lots the page names: lots of its own there, another "
+          "Delta account (the bitcoin desk keeps 1)", r["ok"] and r["contracts"] == 2 and r["lots_from"] == "default"
+          and ("BB-01", "BTCUSD") in M.DESKS[PC].pick
+          and st_of(db, "crypto")["pick_cfg"]["BB-01|BTCUSD"]["contracts"] == 1, r)
+    pp = await M.page_picks()
+    bb = {x: pp["desks"][x]["picks"].get("BB-01|BTCUSD") for x in ("crypto", PC)}
+    check("page_picks: the bitcoin desk on the main account, BTCUSD and ETHUSD; BB-01 on both, added, ON, each at its "
+          "own lots", pp["desks"]["crypto"]["account"] == "main" and pp["desks"]["crypto"]["products"] == ["BTCUSD", "ETHUSD"]
+          and all(v and v["added_at"] and v["on"] for v in bb.values())
+          and (bb["crypto"]["contracts"], bb[PC]["contracts"]) == (1, 2), bb)
+    t5 = V.paper(db, "BB-01", "BTCUSD", 1, 69000.0, 68800.0, 69400.0)
+    await V.cyc(db)
+    tc, tp = S.tr(db, "crypto", t5), S.tr(db, PC, t5)
+    check("its signal: a real trade of 1 on the original account (the bitcoin desk) and one of 2 on the crypto "
+          "sub-account (the Premium Crypto Desk) - a trade on each account",
+          tc and tc["status"] == "open" and tc["contracts"] == 1 and tp and tp["status"] == "open"
+          and tp["contracts"] == 2 and S.size(fm, BTC) == 1 and S.size(fc, BTC) == 2,
+          (tc and tc.get("status"), tp and tp.get("status"), fm.pos, fc.pos))
+    r = await M.remove_pick("crypto", "BB-01|BTCUSD")
+    check("unticked on the bitcoin desk while its trade is open there: not removed (open)",
+          not r["ok"] and r.get("open") and "trade open on the bitcoin desk" in r["why"]
+          and ("BB-01", "BTCUSD") in M.DESKS["crypto"].pick, r)
+    r = await M.set_pick("BB-01|BTCUSD", None, False, None, None, desk="crypto")
+    cfg_c, cfg_p = st_of(db, "crypto")["pick_cfg"]["BB-01|BTCUSD"], st_of(db, PC)["pick_cfg"]["BB-01|BTCUSD"]
+    check("... so the page switches it OFF there, with no words; the Premium Crypto Desk's switch and lots untouched",
+          r["ok"] and not cfg_c["on"] and cfg_p["on"] and cfg_p["contracts"] == 2, (r.get("why"), cfg_c, cfg_p))
+    V.close_paper(db, t5, "target", 69400.0)
+    V.advance(20)
+    await V.cyc(db)
+    if S.tr(db, "crypto", t5)["status"] != "closed" or S.tr(db, PC, t5)["status"] != "closed":
+        V.advance(20)
+        await V.cyc(db)
+    check("its paper trade closed: both real trades closed with it (switched OFF, the open one was still managed)",
+          S.tr(db, "crypto", t5)["status"] == "closed" and S.tr(db, PC, t5)["status"] == "closed"
+          and not S.size(fm, BTC) and not S.size(fc, BTC),
+          (S.tr(db, "crypto", t5)["status"], S.tr(db, PC, t5)["status"], fm.pos, fc.pos))
+    r = await M.remove_pick("crypto", "BB-01|BTCUSD")
+    check("then removed from the bitcoin desk: only the Premium Crypto Desk lists it",
+          r["ok"] and ("BB-01", "BTCUSD") not in M.DESKS["crypto"].pick and ("BB-01", "BTCUSD") in M.DESKS[PC].pick
+          and "BB-01|BTCUSD" not in (await M.page_picks())["desks"]["crypto"]["picks"], r)
+    V.advance(60)
+    t6 = V.paper(db, "BB-01", "BTCUSD", 1, 69000.0, 68800.0, 69400.0)
+    await V.cyc(db)
+    t6p = S.tr(db, PC, t6)
+    check("its next signal: a real trade of 2 on the crypto sub-account only", S.tr(db, "crypto", t6) is None
+          and t6p and t6p["status"] == "open" and t6p["contracts"] == 2 and not S.size(fm, BTC) and S.size(fc, BTC) == 2,
+          (t6p and t6p.get("status"), fm.pos, fc.pos))
+    s01 = st_of(db, "premium_set01")               # the bitcoin Set 01's state (the passes above wrote one): SA-02 at 3
+    if s01:
+        s01["pick_cfg"] = {**(s01.get("pick_cfg") or {}), "SA-02|ETHUSD": {"contracts": 3, "on": True}}
+    else:
+        db.live_pset01_state.docs.append({"_id": "state", "mode": "off", "since": V.CLOCK[0] - 3600, "errors_in_row": 0,
+                                          "pin_fails": [], "pick_cfg": {"SA-02|ETHUSD": {"contracts": 3, "on": True}}})
+    src = M.DESKS["premium_set01"].pick[("SA-02", "ETHUSD")]
+    r = await M.add_pick("crypto", "SA-02|ETHUSD", None, None, WORDS)
+    pe = M.DESKS["crypto"].pick.get(("SA-02", "ETHUSD"))
+    check("an ether book of the bitcoin Set 01 to the bitcoin desk: the Set 01's own pick (name, record), at its 3 lots "
+          "there (one lot size a strategy on an account)", r["ok"] and r["contracts"] == 3 and r["lots_from"] == "shared"
+          and pe is not None and replace(pe, added_at=None, picked_at=None) == replace(src, picked_at=None), r)
+    own = M.DESKS["crypto"].picks[0]
+    r1 = await M.add_pick("crypto", f"{own.acct}|{own.mkt}", None, None, WORDS)
+    r2 = await M.remove_pick("crypto", f"{own.acct}|{own.mkt}")
+    check("one of the bitcoin desk's own: already on it, and never removed from the page (switched OFF instead)",
+          not r1["ok"] and r1.get("already") and not r2["ok"] and "own strategies" in r2["why"], (r1, r2))
 
     finish()
 
