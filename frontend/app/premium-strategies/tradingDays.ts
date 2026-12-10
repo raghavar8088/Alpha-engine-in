@@ -40,6 +40,8 @@ const GV_STARTS = new Map(GV.map((s) => [s.id, s.paperStart]));   // batch 2 (th
 const YG50_START = "2026-12-06T23:00:00Z";     // settings.PREMIUM_YG50_START: the YouTube 50 gold strategies
 const YG100_START = "2026-12-09T23:00:00Z";    // settings.PREMIUM_YG100_START: the YouTube 100 gold strategies
 const GSC_STARTS = new Map(GSC.map((s) => [s.id, s.paperStart]));   // settings.ygs_start(set): the gold scalping list, a start per set
+// settings.PREMIUM_DXO_START: the YouTube option strategies on Delta (BTC and XAUT options; every day, weekends too)
+export const DXO_START = "2026-12-10T18:00:00Z";
 const GY_START = "2026-11-22T22:00:00Z";      // settings.PREMIUM_YC5_START: the gold channels 21-40
 const SL_START = new Map(SL.map((s) => [s.id, s.paperStart]));
 
@@ -50,6 +52,7 @@ export type StartStatus = { paper_start?: string; btc_start?: string; sh_start?:
 export function calendarOf(market: string): Cal | null {
   const m = market.toLowerCase();
   if (/bitcoin|ether|btc|eth/.test(m)) return "crypto";
+  if (/gold options/.test(m)) return "crypto";        // Delta's XAUT options trade (and expire) every day
   if (/^(nifty|bank nifty|nse)/.test(m)) return "nse";
   if (/nasdaq|s&p|apple|dow/.test(m)) return "us";
   if (/gold|silver|eur|gbp|jpy|usd/.test(m)) return "weekdays";
@@ -75,6 +78,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "youtube_gold_50") return YG50_START;
   if (source === "youtube_gold_100") return YG100_START;
   if (source === "youtube_gold_scalp") return GSC_STARTS.get(id) || null;
+  if (source === "youtube_delta_options") return DXO_START;
   if (calendarOf(market) === "crypto") return (source === "sniper_headshot" ? status?.sh_start : status?.btc_start) ?? null;
   return status?.paper_start ?? null;
 }

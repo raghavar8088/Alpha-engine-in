@@ -1,0 +1,10 @@
+{
+  "video": "RhYaJT5Y1G4",
+  "channel": "Delta Exchange",
+  "title": "Delta Exchange - How to Trade Gold Token Options | Beginner’s Guide & Tutorial",
+  "language": "hi",
+  "verdict": "concept",
+  "why": "Read in full (24 min). A platform tutorial: XAUT option chain, 0/1/2-day expiries at 9:30 PM IST, $10 strikes, lot 0.001 XAUT, cross/isolated margin only, fees, TP/SL brackets, strategy builder and analytics (OI, PCR, IV vs RV). The trades on screen (a 4000 put sold, a 0DTE ATM short straddle, two OTM next-expiry buys 'a kind of calendar') are demos with no entry time, strike rule or exit. The one signal-like idea - IV minus RV at +2 standard deviations = option-selling opportunity, at -2 SD = option-buying opportunity - names no structure, strikes, expiry or exit, and its bands come from Delta's analytics history.",
+  "gave": "an XAUT options platform tour; demo sells of a 4000 put and a 0DTE ATM straddle; the idea 'IV-RV beyond +2 SD favours selling, beyond -2 SD favours buying' with no trade rules",
+  "strategies": []
+}

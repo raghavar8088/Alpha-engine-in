@@ -1,0 +1,61 @@
+{
+  "video": "ZtRIblmQr44",
+  "channel": "Edward Kay",
+  "title": "IRON CONDOR with $100 Account | LIVE BITCOIN Trading on DERIBIT",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. Expiry (next day, about 16 hours away), wings (the next strike, $1,000 out) and exit (held to expiry, all legs expired worthless) are clear. But the short strikes are the upper and lower bounds of a sideways channel he draws by eye, only checked against delta (0.08-0.12, 'about 90% probability'). The entry condition is 'sideway movement, the volatility is quite low', never defined.",
+  "gave": "a next-day BTC iron condor on Deribit: short put and call at the bounds of a 20-day sideways channel (delta ~0.08-0.12), long wings one $1,000 strike further out, held to expiry; claims 5% a day at 90% win rate",
+  "strategies": [
+    {
+      "name": "BTC next-day iron condor ~16h before expiry: short at channel bounds (delta ~0.1), $1k wings, hold to expiry",
+      "underlying_taught": "BTC",
+      "market_origin": "Deribit (BTC-margined options)",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "the lower bound of the sideways channel, checked to have delta about 0.08-0.09 (the $94,000 bound; he sold $94,500 at delta 0.09 after the price fell)", "expiry": "the expiry tomorrow, about 16 hours away", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "the next strike below the short put ($93,000)", "expiry": "same as the short put", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "the upper bound of the sideways channel ($98,000, delta 0.12)", "expiry": "same expiry", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "the next strike above the short call ($99,000)", "expiry": "same expiry", "ratio": 1}
+      ],
+      "entry": "when BTC has moved sideways for about 20 days with low volatility, using options that expire the next day, about 16 hours before expiry; no clock time stated",
+      "stop": "not stated (risk is capped by the long wings: about $100-150 for 0.1 BTC)",
+      "target": "keep the full premium when all legs expire worthless",
+      "time_exit": "held to expiry (all options expired worthless in the worked trade)",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated (he says he uses it very often when the market is sideways)",
+      "sizing": "0.1 BTC per leg for about $100 risk per side; 1 BTC gives about $1,200 average risk and $60 profit",
+      "market_conditions": "sideways market with low volatility",
+      "claims": "5% profit per day with 90% probability of success; he has used it 'very successful for many times'",
+      "rules": [
+        {"kind": "setup", "label": "sideways", "tag": "E", "text": "Use it when BTC is moving sideways with low volatility.", "quote": "Bitcoin right now has a sideway movement the volatility is quite low and this is the best time to use this strategy", "t": "00:00:45"},
+        {"kind": "setup", "label": "channel", "tag": "E", "text": "Find the upper and lower bound of the price channel; in the example BTC had stayed between them for 20 days.", "quote": "first of all I have to find the upper bound and also the lower bound of the channel", "t": "00:01:25"},
+        {"kind": "setup", "label": "20-day range", "tag": "I", "text": "The channel in the example is the range BTC held for the last 20 days.", "quote": "the price move between these two price levels already for 20 days", "t": "00:01:25"},
+        {"kind": "expiry", "label": "next day", "tag": "E", "text": "Use options that expire the next day.", "quote": "I already have options that will expire tomorrow so this is exactly what I need", "t": "00:03:29"},
+        {"kind": "entry", "label": "16 h left", "tag": "I", "text": "The trade is opened about 16 hours before expiry.", "quote": "with probability of more than 90% price of Bitcoin will will not reach this price level after 16 hours", "t": "00:03:29"},
+        {"kind": "strike", "label": "delta check", "tag": "E", "text": "Delta at the bound is read as the probability of reaching it; 0.08 means about a 92% chance of profit.", "quote": "$94,000 is equal to 0.08 so it means there is only 8% of probability that the price will reach this price", "t": "00:04:11"},
+        {"kind": "strike", "label": "re-pick put", "tag": "I", "text": "When the price moved he sold the $94,500 put instead, still at delta 0.09.", "quote": "the Delta for this strike price is equal to 0.0 9 so it means I still have a really high probability of success", "t": "00:05:37"},
+        {"kind": "strike", "label": "put wing", "tag": "E", "text": "Hedge the short put by buying the next strike down.", "quote": "I have to sell put option and also at the same time I have to buy a put option with the next strike price", "t": "00:04:57"},
+        {"kind": "strike", "label": "put legs", "tag": "I", "text": "Worked trade: short $94,000 put, long $93,000 put.", "quote": "I'm going to sell the put option with a strike price of $94,000 and then I'm going to buy the strike price of $93,000", "t": "00:04:57"},
+        {"kind": "expiry", "label": "call side", "tag": "E", "text": "Do the same with calls on the same expiry.", "quote": "now I have to do the same with a call options I will use the options with the same expiration date", "t": "00:07:01"},
+        {"kind": "strike", "label": "call wing", "tag": "I", "text": "Worked trade: buy the $99,000 call, the next strike above the $98,000 short call.", "quote": "I will buy a call option with a strike price of $99,000", "t": "00:07:43"},
+        {"kind": "risk", "label": "risk per side", "tag": "E", "text": "Aim for about $100 total risk per side and about 5% profit on it.", "quote": "I would like to have a total risk of $100 and earn 5% of profit", "t": "00:04:11"},
+        {"kind": "exit", "label": "expiry", "tag": "I", "text": "Held to expiry; all four options expired worthless.", "quote": "the price is still $11,000 away from the strike price so it means all the option will expires worthless", "t": "00:12:36"},
+        {"kind": "risk", "label": "scale", "tag": "E", "text": "Scale by trading more BTC per leg; 1 BTC gives about $1,200 average risk and $60 profit.", "quote": "by trading one Bitcoin my total risk on average will be equal to $1,200 and a daily profit will be equal to $60", "t": "00:11:50"}
+      ],
+      "gaps": [
+        "how the channel bounds are found (timeframe, lookback, how many days 'sideways' counts); he draws them by eye",
+        "an objective volatility test for 'volatility is quite low'",
+        "whether delta or the channel bound wins when they disagree (target delta stated only as about 0.08-0.12 / 90% probability)",
+        "the entry clock time: only 'about 16 hours' to the next-day expiry. The video does not state the expiry time (Deribit dailies settle at 08:00 UTC; Delta BTC dailies at 12:00 UTC)",
+        "the wing width when strikes are not $1,000 apart: 'the next strike price'",
+        "a stop: never mentioned (loss capped by the wings)",
+        "adjustments: none mentioned",
+        "weekday or weekend filters"
+      ],
+      "similar": "His 0DTE iron condor in xxFQBKvKQu8 (short strikes at support/range bounds, $500 wings) is the same idea. Optionables' LrBXT5C_YYY sets the short strikes at fixed distances instead (250 points, 2 PM-5:30 PM). Standard short-delta iron condor."
+    }
+  ]
+}

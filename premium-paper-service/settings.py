@@ -119,6 +119,10 @@ YC6B_START_DATE = min(datetime.fromtimestamp(YC6B_START_T, IST).date(), datetime
 # release: flat until this minute, then forward on real data (no backtests, the owner's instruction).
 YC6G_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC6G_START", "2026-12-08T03:45:00Z")).timestamp())
 YC6G_START_DATE = min(datetime.fromtimestamp(YC6G_START_T, IST).date(), datetime.fromtimestamp(YC6G_START_T, timezone.utc).date())
+# Delta options (catalog.DXO; backend/research/youtube_delta_options_2026_12): option strategies from YouTube on Delta
+# Exchange India's real BTC and XAUT option quotes, recorded every minute by dx_chain.py (the owner's ask of 10 Dec 2026).
+# The books are flat until this minute, then trade forward; nothing before it is back-filled (no backtests).
+DXO_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_DXO_START", "2026-12-10T18:00:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

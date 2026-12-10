@@ -137,8 +137,8 @@ print("CP-01:", {m: (r["state"], r["reason"][:90]) for m, r in cp01.items()})
 check("books: CP-01 bitcoin is live or in a trade", cp01["BTCUSD"]["state"] in ("live", "in trade"), cp01["BTCUSD"])
 segs = status["segments"]
 print({k: (v["books"], v["trades"], v["states"]) for k, v in segs.items()})
-n_crypto = sum(1 for a in C.ACCOUNTS for mk, _ in a.books if mk in ("BTCUSD", "BTC_SPOT"))
-n_gold = sum(1 for a in C.ACCOUNTS for mk, _ in a.books if mk in ("XAUUSD", "XAUTUSD"))
+n_crypto = sum(1 for a in C.ACCOUNTS for mk, _ in a.books if mk in ("BTCUSD", "BTC_SPOT", "ETHUSD", "BTC_OPT"))   # + Delta options
+n_gold = sum(1 for a in C.ACCOUNTS for mk, _ in a.books if mk in ("XAUUSD", "XAUTUSD", "XAUT_OPT"))
 check("segments: crypto and gold are separate", segs["crypto"]["books"] == n_crypto and segs["gold"]["books"] == n_gold, (n_crypto, n_gold))
 crypto_rows = [(a, r) for a, rows in books.items() for r in rows if r["segment"] == "crypto"]
 for a, r in crypto_rows:

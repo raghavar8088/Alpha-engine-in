@@ -1,0 +1,56 @@
+{
+  "video": "cX-V38wxSBM",
+  "channel": "Theta Gainers",
+  "title": "Weekly Iron Fly In Bitcoin | Iron fly Strategy | Theta Gainers",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read in full. A live, view-driven iron fly: the body is placed above spot because of his bullish read of a 4-hour-chart support, the wings are moved by eye until risk:reward is about 1:3, entry waits for 'a good retracement', and no exit rule is given beyond the loss showing at expiry; he also offers bull put / debit spreads as alternatives.",
+  "gave": "a bullish-tilted BTC iron fly 3 days out (body 96k with spot ~94k, wings ~4k then reshaped to 95k put / 99k call), aiming for at least 1:3 risk:reward, placed on a 4h support judgement",
+  "strategies": [
+    {
+      "name": "BTC iron fly ~3 days to expiry, body above spot on a bullish 4h-support view, wings shaped for >=1:3 R:R",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India",
+      "style": "hedged_selling",
+      "structure": "iron fly (bullish-tilted, later a broken-wing shape)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "body above spot per his bullish view (96,000 with spot ~94,000)", "expiry": "about 3 days out (31 Dec trade -> 3 Jan expiry)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "same body strike (96,000); later moved down to 95,000", "expiry": "about 3 days out", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "about 4,000 below the body (~92,000)", "expiry": "about 3 days out", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "about 4,000 above the body (~100,000); later moved to 99,000", "expiry": "about 3 days out", "ratio": 1}
+      ],
+      "entry": "after a retracement to an area on the 4-hour chart where he judges the market has taken support and can jump; no clock time",
+      "stop": "not stated (defined-risk structure; max loss ~$728-1,100 per 1 BTC shown at expiry)",
+      "target": "not stated as a rule; he is happy with 10-30% on the margin, not doubling it",
+      "time_exit": "not stated (loss is said to occur only at expiry on the third day, implying hold toward expiry)",
+      "adjustments": "strikes moved by eye on entry to improve the payoff (put sale 96k -> 95k, call buy 100k -> 99k)",
+      "reentry": "not stated; expects 2-4 such trades a month in sideways phases after a move",
+      "days": "not stated",
+      "sizing": "1 BTC per leg; uses portfolio margin rather than isolated margin; about Rs 80,000 margin",
+      "market_conditions": "after a sharp move BTC tends to go sideways for 5-7 days; requires a directional view",
+      "claims": "risk:reward of about 1:3 on the shown structure (to lose 728, to gain about 2.2k); no results",
+      "rules": [
+        {"kind": "timeframe", "label": "4h chart", "tag": "E", "text": "He uses the 4-hour chart to find where the market recently dropped and touched support.", "quote": "main chaar ghante kaa chaart lagaataa hoon chaar ghante chaar ghante ham niyar abaaut et dis point oph taaim", "t": "00:02:11"},
+        {"kind": "setup", "label": "support area", "tag": "E", "text": "The touched area is where he expects the market can jump from (a judgement).", "quote": "yah point mere lie vo eriyaa banataa hai jahaan se maarket janp kar sakataa hai", "t": "00:02:52"},
+        {"kind": "expiry", "label": "3 days out", "tag": "E", "text": "Use an expiry about three days ahead (31 Dec -> 3 Jan), not tomorrow's, because one-day premiums are too small.", "quote": "mainne teen din aage kiyaa jaise aaj 31 taareekh chal rahee hai to main 3 janavaree vaale ko taaraget karoongaa", "t": "00:05:01"},
+        {"kind": "strike", "label": "body above spot", "tag": "E", "text": "Sell the straddle body above the current market because of a bullish view.", "quote": "main apanaa jo stodal bechoongaa naa main yahaan par naheen bechoongaa jahaan par maarket hai aaee vil sel abov dait meraa ek bulish", "t": "00:05:01"},
+        {"kind": "strike", "label": "96k body", "tag": "I", "text": "Worked trade: sold the 96,000 call and put at market with spot about 94,000.", "quote": "96000 kaa kol sel aur put sel theek hai inako maarket praais par daalaa mainne", "t": "00:05:41"},
+        {"kind": "strike", "label": "wings", "tag": "I", "text": "Bought hedges about 4,000 away: the ~92,000 put (and the ~100,000 call).", "quote": "main 400 point door jaake hes baay kar letaa hoon to 96 men se saa gae to lagabhag lagabhag 92 91 500", "t": "00:07:05"},
+        {"kind": "adjustment", "label": "put to 95k", "tag": "I", "text": "Moved the short put down to 95,000 for a better trade.", "quote": "agar main isako 95000 pe bhee le aaoongaa to aaee think ek betar tred hee banegee", "t": "00:09:13"},
+        {"kind": "adjustment", "label": "call wing 99k", "tag": "I", "text": "Moved the long call to 99,000 to cut the upside loss.", "quote": "kol saaid kaa ek isako 99 p laanaa paregaa", "t": "00:09:56"},
+        {"kind": "risk", "label": "1:3 R:R", "tag": "E", "text": "Only take the trade at about 1:3 risk:reward or better.", "quote": "gud risk rivard inportent 1:3 usake oopar hee baat karanee hai usake neeche baat naheen kar sakate", "t": "00:20:45"},
+        {"kind": "exit", "label": "expiry", "tag": "I", "text": "The loss would show only when it expires on the third day (held toward expiry).", "quote": "to ye thard ko matalab thard jain ko jab ye eksapaayar hogaa tabhee aapako los hogaa", "t": "00:08:32"},
+        {"kind": "risk", "label": "portfolio margin", "tag": "E", "text": "Use portfolio margin, not isolated margin, for multi-leg option structures.", "quote": "aap aaisoleted maarjin yooj mat karo", "t": "00:06:22"}
+      ],
+      "gaps": [
+        "Entry trigger is a judgement of 'support' and 'a good retracement' on the 4h chart - not defined.",
+        "Body offset above spot depends on his bullish view; no rule for how far.",
+        "Wing width stated as ~4,000 but then reshaped by eye to reach ~1:3 risk:reward; no fixed rule.",
+        "No stop, no profit target, no time exit before expiry.",
+        "Clock time of entry not stated.",
+        "Alternatives offered with no default: bull put credit spread on the 10 Jan weekly, debit call spread."
+      ],
+      "similar": "Standard directional (broken-wing) iron fly; unlike the other Theta Gainers videos in this batch it is multi-day and view-driven, not a timed daily sell."
+    }
+  ]
+}

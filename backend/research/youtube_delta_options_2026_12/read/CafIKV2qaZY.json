@@ -1,0 +1,55 @@
+{
+  "video": "CafIKV2qaZY",
+  "channel": "Edward Kay",
+  "title": "Bitcoin Butterfly Strategy | High Reward, Low Risk",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. The structure is clear: sell 2 calls at the strike nearest spot, and buy 1 call at support and 1 at resistance, the same distance away, all on one expiry. But the wings come from support and resistance levels he never defines, or from 'tighter or wider... $2,000 or maybe $5,000' with no default. The expiry is only the example's 12 December (about 2-3 weeks out). Entry needs only a 'trading range'. There is no exit rule beyond 'close the position and realize the profit'.",
+  "gave": "a BTC long call butterfly: short 2 ATM calls, long calls at support and resistance an equal distance away ($4,000 in the example), about 2-3 weeks to expiry, no stated exit",
+  "strategies": [
+    {
+      "name": "BTC call butterfly, ~2-3 wk expiry: -2 ATM calls, +1 call each at support/resistance equidistant; no exit",
+      "underlying_taught": "BTC",
+      "market_origin": "Bybit position builder and Deribit combo book",
+      "style": "spread",
+      "structure": "long call butterfly (1:-2:1)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "the support level, the same distance below the middle strike as the upper wing is above it ($84,000 with BTC near $88,000)", "expiry": "same expiry for all legs; the example used 12 December (about 2-3 weeks out)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "the strike nearest the current BTC price (ATM; $88,000 in the example)", "expiry": "same expiry for all legs; the example used 12 December", "ratio": 2},
+        {"side": "buy", "type": "call", "strike": "the resistance level, the same distance above the middle strike ($92,000 in the example; $4,000 each side, or 'tighter or wider... $2,000 or maybe $5,000')", "expiry": "same expiry for all legs; the example used 12 December", "ratio": 1}
+      ],
+      "entry": "when BTC is in a sideways trading range between a support and a resistance level he picks on the chart; no clock time or objective trigger stated",
+      "stop": "not stated (the maximum loss is the debit paid, $720 for 1 BTC in the Bybit example)",
+      "target": "not stated as a number; maximum profit if BTC expires at the middle strike, and he says he can close early and take the profit",
+      "time_exit": "not stated (implicitly held to expiry, or closed early at his discretion)",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "1 butterfly (calls on 1 BTC each) in the Bybit example; described as 'a risky part of your portfolio'",
+      "market_conditions": "BTC moving sideways in a trading range",
+      "claims": "turn $700 into more than $3,000; up to 4x profit; a trade opened on 20 November was at 2x profit after 4 days",
+      "rules": [
+        {"kind": "setup", "label": "range market", "tag": "E", "text": "Use it when BTC is moving sideways in a trading range.", "quote": "Bitcoin stays very often in a trading crunch and moves sideways for many days, this strategy could be very profitable", "t": "00:00:50"},
+        {"kind": "strike", "label": "middle strike", "tag": "E", "text": "The two short calls go at the strike nearest the current BTC price.", "quote": "we need to find the closest strike price to the current market price. In this case, this will be $88,000", "t": "00:03:33"},
+        {"kind": "strike", "label": "wings", "tag": "E", "text": "The long calls go at the support and resistance levels, each the same distance from the current price.", "quote": "after that we just need to take our support level and resistance level. And both of them have to have the same distance from the current market price", "t": "00:04:13"},
+        {"kind": "strike", "label": "wing width", "tag": "E", "text": "The wing distance can vary; he gives $2,000 or $5,000 as alternatives to the example's $4,000, with no default.", "quote": "But in your case, this distance could be tighter or wider. For example, it could be $2,000 or maybe $5,000.", "t": "00:09:53"},
+        {"kind": "setup", "label": "ratio", "tag": "E", "text": "Sell 2 calls at the middle strike, buy 1 call below and 1 call above.", "quote": "So I'm going to sell two call options in the middle and then buy one call option on the downside and buy one call option", "t": "00:04:54"},
+        {"kind": "expiry", "label": "same expiry", "tag": "E", "text": "All four calls share one expiry.", "quote": "And all of them have to have the same expiration date.", "t": "00:02:52"},
+        {"kind": "expiry", "label": "example expiry", "tag": "I", "text": "The worked trade uses the 12 December expiry, picked in late November, which is about 2-3 weeks out.", "quote": "So, first of all, let's select the expiration date. So, let's take for example the 12th of December.", "t": "00:04:13"},
+        {"kind": "exit", "label": "close early", "tag": "E", "text": "He may close early once the position shows a large profit; no level is given.", "quote": "I will have a massive profit and I can just close the position and realize the profit. So I'm very flexible here.", "t": "00:06:21"}
+      ],
+      "gaps": [
+        "how support and resistance are found (timeframe, lookback); he picks them by eye",
+        "the wing distance: $4,000 in the example, '$2,000 or maybe $5,000' offered, no default and no rule tying it to support/resistance when they are not equidistant",
+        "the expiry rule: only the example (12 December, from about 20-23 November); captions also say 'after 90 days', which does not match",
+        "entry timing: no clock time or objective range test",
+        "the profit target: 'close the position and realize the profit' with no level",
+        "a stop: never mentioned (the loss is capped at the debit)",
+        "a time exit, or whether to hold to expiry",
+        "sizing beyond 1 butterfly on 1 BTC",
+        "a strike rule when the nearest strike is not exactly at spot"
+      ],
+      "similar": "Standard long call butterfly centred ATM. Same range-bound idea as his iron condors (ZtRIblmQr44, xxFQBKvKQu8), but a debit with no stop instead of a credit."
+    }
+  ]
+}

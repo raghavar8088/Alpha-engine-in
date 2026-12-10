@@ -1,0 +1,10 @@
+{
+  "video": "hsfa51QeUm0",
+  "channel": "Cryptarbitrage",
+  "title": "How To Trade Options On Deribit - Live Options Trading Examples",
+  "language": "en",
+  "verdict": "concept",
+  "why": "Read in full (16 min). An order-placement walkthrough on Deribit: it buys an ETH 1,550 call and put (a long straddle) and closes it about 13 hours later only 'for the purposes of this example', then sells an ETH $2,000 call about 10.5 days out against 1 ETH (covered call) and holds it to expiry; the speaker presents these as demonstrations and says the strike/expiry choice 'is up to the individual trader', so by the live-trade rule no method is stated.",
+  "gave": "how to read the Deribit chain, place limit orders between bid and ask, track P&L/greeks, close legs, and open a covered call that expires worthless; two demo trades, no rules",
+  "strategies": []
+}

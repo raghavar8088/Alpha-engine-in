@@ -1,0 +1,71 @@
+{
+  "video": "5j9sBjAFumU",
+  "channel": "Delta Exchange",
+  "title": "Delta Exchange Crypto Options| Stop Naked Option Selling! Use This Safer BTC Options Strategy",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (15 min). The legs, ratio and exit are spoken: sell week-1 OTM put and call at about $300 premium, buy week-2 put and call at the same premium in a 5:3 sell:buy ratio, after 2-3 sideways days buy the next OTM strike beyond each short in the same size, and close everything together by the week-1 expiry. The Friday entry (about 11:00 IST) is inferred from her Friday-to-Sunday weekend analysis and 'if we make the trade on Friday'. No stop or profit target is given.",
+  "gave": "a weekly BTC 'Hawk spread': Friday, sell week-1 OTM strangle (~$300/leg) 5x and buy next-week strangle at the same premium 3x; after 2-3 sideways days buy the next OTM strike past each short (same qty); square off all by week-1 expiry",
+  "strategies": [
+    {
+      "name": "BTC weekly 5:3 ratio double calendar: sell wk1 OTM call+put ~$300, buy wk2 same premium, Friday entry, add wings later, close by wk1 expiry",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta (Delta Exchange India BTC weekly options; AlgoTest simulator only to illustrate the payoff)",
+      "style": "calendar",
+      "structure": "ratio double calendar (5:3), later converted with long wings next to the shorts ('Hawk spread')",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "OTM put with premium about $300 (example 62,000 with spot ~66,800)", "expiry": "week 1: the weekly a week out (10 Apr from a Friday 3 Apr video)", "ratio": 5},
+        {"side": "sell", "type": "call", "strike": "OTM call with premium about $300 (strike garbled in the captions)", "expiry": "week 1", "ratio": 5},
+        {"side": "buy", "type": "put", "strike": "week-2 put with premium about $300 (example 58,000)", "expiry": "week 2: the following weekly (17 Apr)", "ratio": 3},
+        {"side": "buy", "type": "call", "strike": "week-2 call with premium about $300 (strike garbled in the captions)", "expiry": "week 2", "ratio": 3},
+        {"side": "buy", "type": "put", "strike": "adjustment, added after 2-3 sideways days: the immediate next OTM strike below the sold week-1 put (62,000 -> 61,000)", "expiry": "week 1", "ratio": 5},
+        {"side": "buy", "type": "call", "strike": "adjustment: the immediate next OTM strike above the sold week-1 call, same gap", "expiry": "week 1", "ratio": 5}
+      ],
+      "entry": "Friday (her data window starts Friday 11:00 IST and she says 'if we make the trade on Friday ... and hold it at least over the weekend'); week-1 and week-2 weeklies",
+      "stop": "not stated",
+      "target": "not stated (payoff example: about $159 minimum to $274 maximum profit for 500:300 lots inside the ~61,000-71,000 breakevens)",
+      "time_exit": "hold at most until the week-1 expiry and square off all positions together; after the adjustment she suggests closing before expiry",
+      "adjustments": "after 2-3 days, if the market stayed sideways and some profit has accrued (and given macro fears), buy the immediate next OTM strike beyond each sold week-1 strike, in the same quantity as sold, to lock profit and gain from a trend",
+      "reentry": "not stated (weekly cycle implied)",
+      "days": "Friday entry, held over the weekend (Friday 11:00 to Sunday 17:00 IST is the low-move window she measured)",
+      "sizing": "5:3 sell:buy; example 500 lots sold, 300 bought, 'according to your capital'",
+      "market_conditions": "sideways BTC; weekend moves smaller (average 0.69% Fri 11:00 - Sun 17:00 IST vs 2.3% a week)",
+      "claims": "last 6 months: only 2-3 of 25 weeks breached the breakevens, about 90% win rate; later 'about 80-85%'; breakevens ~6.6% up and ~8% down",
+      "rules": [
+        {"kind": "setup", "label": "two weeks", "tag": "E", "text": "The strategy uses two weekly expiries.", "quote": "to aaj ham ek aisee opshan stretajee banaane vaale hain jisamen ham do veeks ko yooj karenge", "t": "00:03:43"},
+        {"kind": "expiry", "label": "10 and 17 Apr", "tag": "E", "text": "She uses the 10 April and 17 April weekly contracts (video made Friday 3 April).", "quote": "aaj kee stretajee men main 10th aprail end 17th aprail ke kontraikts ko yooज़ karane vaalee hoon", "t": "00:00:46"},
+        {"kind": "setup", "label": "ratio 5:3", "tag": "E", "text": "Remember the ratio 5:3 (sell:buy); the initial trades are made in this ratio.", "quote": "yahaan par hamen ek resho yaad karanee inportent hai vhich iज़ 5:3", "t": "00:03:43"},
+        {"kind": "setup", "label": "twist later", "tag": "E", "text": "A twist (the adjustment) is added a few days later.", "quote": "plas ham isamen ek tvist daalenge kuchh din baad", "t": "00:03:43"},
+        {"kind": "strike", "label": "sell wk1, buy wk2", "tag": "E", "text": "Sell week-1 options and buy week-2 options at the same premium, in a different ratio.", "quote": "ham yahaan par veek van kee eksapaayaree ke opshans ko sel kar rahe hain end sem preemiyam ke veek too men baay karenge", "t": "00:04:24"},
+        {"kind": "strike", "label": "wk1 OTM put", "tag": "E", "text": "First select an OTM put on the week-1 expiry.", "quote": "hamen yahaan par sabase pahale ek put oteeem opshans ko selekt karanaa hai phor veek van eksapaayaree", "t": "00:04:24"},
+        {"kind": "strike", "label": "~$300 premium", "tag": "E", "text": "Sell the put whose premium is about 300.", "quote": "phor egjaanpal main ek aise opshan ko sel kar rahee hoon jisakaa preemiyam abhee 300 ke kareeb chal rahaa hai", "t": "00:04:24"},
+        {"kind": "strike", "label": "62,000 put", "tag": "I", "text": "Example: spot about 66,800, sold the 62,000 put.", "quote": "so lets jast selekt 62000 kee straaik praais phor end ise", "t": "00:04:24"},
+        {"kind": "strike", "label": "call ~$300", "tag": "E", "text": "Likewise sell the OTM call with premium about $300.", "quote": "ab similaralee mujhe kol ke lie bhee ek aisaa opshan dhoondhanaa hogaa jisakaa preemiyam eproksametalee $300 chal rahaa ho", "t": "00:05:06"},
+        {"kind": "strike", "label": "wk2 58,000 put", "tag": "I", "text": "Week 2: bought the 58,000 put at about $300 (and a call at about $300).", "quote": "to hamen yahaan pe ek straaik milee hai $58,000 kee jahaan par hamaaraa preemiyam araaund $300 chal rahaa hai", "t": "00:05:48"},
+        {"kind": "risk", "label": "5 sell : 3 buy", "tag": "E", "text": "Quantity sold on the near expiry is five, bought on the far expiry three.", "quote": "niyar eksapaayaree men jo hamane sel karaa hai usakee kvaantitee phaaiv end jo hamane baay karaa hai usakee kvaantitee vil bee three", "t": "00:12:47"},
+        {"kind": "risk", "label": "500 lots", "tag": "E", "text": "Example size 500 lots sold, according to your capital.", "quote": "ab yahaan par jo hamen lot saaij isakaa rakhanaa hai vo hamen rakhanaa hai 550 500 akording too yor kaipital", "t": "00:05:06"},
+        {"kind": "entry", "label": "Friday", "tag": "I", "text": "Make the trade on Friday and hold it at least over the weekend.", "quote": "to agar ham phraaide ko tred banaate hain jab yooes maarket opan hotee hai end usako hold karate hain etaleest veekends ke lie", "t": "00:09:20"},
+        {"kind": "session", "label": "Fri 11:00 IST", "tag": "I", "text": "Her measured window runs from Friday 11:00 IST to Sunday 17:00 IST.", "quote": "aur yahaan par mujhe phraaide 11 am aaeeesatee se lekar sande 5 PM aaeeesatee kee bhee moovs mil gaee hain", "t": "00:02:12"},
+        {"kind": "exit", "label": "wk1 expiry", "tag": "E", "text": "Always hold only until the week-1 expiry and square off all positions together.", "quote": "too not ki is tred ko ham hameshaa veek van eksapaayaree tak hee rakhenge. hamen saaree pojeeshans ko ek saath hee skveyar oph karanaa hai", "t": "00:07:56"},
+        {"kind": "adjustment", "label": "after 2-3 days", "tag": "I", "text": "The adjustment comes after two or three days if the market stays sideways.", "quote": "so yahaan par abhee hamen thoree see imejineshan yooज़ karenge end ye sochenge ki hamaare do-teen din nikal gae end maarket saaidavej hai", "t": "00:10:01"},
+        {"kind": "adjustment", "label": "why adjust", "tag": "I", "text": "She adjusts to stop taking more risk because of macro conditions and to protect profit.", "quote": "ab ham chaahate hain ki ham aur jyaadaa risk naa len bikoज़ maikro kandeeshans aisee hain end ham protekt hokar chalanaa chaahate hain", "t": "00:10:01"},
+        {"kind": "adjustment", "label": "next OTM strike", "tag": "E", "text": "On week 1, buy the immediate next OTM strike beyond each strike sold.", "quote": "hamen jaanaa hai veek van pe aur vhaat vee vil doo jo straaik hamane sel karee hai usakee jast imeediet nekst oteeem straaik ko ham baay kar lenge", "t": "00:10:44"},
+        {"kind": "adjustment", "label": "62k -> 61k", "tag": "I", "text": "Example: 62,000 put sold, 61,000 put bought.", "quote": "jaise yahaan par mainne $62,000 kaa put opshan sel karaa thaa. to yahaan par $61,000 kaa put opshan main baay kar loongee", "t": "00:10:44"},
+        {"kind": "adjustment", "label": "same qty", "tag": "E", "text": "Buy the wings in the same quantity as sold on week 1 (500 lots), on both put and call.", "quote": "to hamane yahaan par 500 lots jo hai imeediet nekst oteeem straaik ke phor veek van put end kol donon ke lie yahaan par aid kar lie hain", "t": "00:11:25"},
+        {"kind": "exit", "label": "close early", "tag": "I", "text": "After the adjustment, closing before expiry very likely ends in the profit zone.", "quote": "agar aap eksapaayaree se pahale is pojeeshan ko kloj karate hain jaise ki ye bloo laain dekh sakate hain", "t": "00:14:09"}
+      ],
+      "gaps": [
+        "Entry day and time are inferred (Friday, about 11:00 IST) from her weekend-window analysis; she also says 'when the US market is open'; no explicit clock rule.",
+        "Week 1 = the weekly about 7 days out and week 2 = the one after, inferred from the 10/17 April contracts on a 3 April (Friday) video; not stated as a rule.",
+        "'About $300' premium per leg is her example (in the simulator she used $100 on 0/1-DTE); whether it scales with expiry or volatility is not stated.",
+        "Call strikes are garbled in the captions ('$500', '$4,000').",
+        "Adjustment timing '2-3 days later' (after the weekend?) and its condition (sideways, some profit, macro fear) are not defined precisely; whether it is always done is not clear.",
+        "'Immediate next OTM strike ... same gap': the strike step to use (1,000 in the example) is not defined.",
+        "No stop loss and no profit target; the only exit is squaring off everything by the week-1 expiry (or earlier after the adjustment, time not stated).",
+        "Exact exit time on week-1 expiry day (before 17:30 IST) not stated.",
+        "Re-entry / next week's cycle not stated."
+      ],
+      "similar": "No duplicate in this batch; resembles a standard double calendar but the long next-week legs are further OTM at equal premium and in a 5:3 ratio, and the later wings turn the near-week short strangle into an iron condor (cf. B4XQ313bW-s)."
+    }
+  ]
+}

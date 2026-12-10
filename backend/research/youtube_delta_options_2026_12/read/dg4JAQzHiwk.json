@@ -1,0 +1,10 @@
+{
+  "video": "dg4JAQzHiwk",
+  "channel": "Commodities by Dhan",
+  "title": "Gold & Silver Option Selling Strategy For Working Professional | Hull Suite + PowerScalper",
+  "language": "hi",
+  "verdict": "blocked",
+  "why": "Read in full (9 min). Every entry and exit is a Hull Suite colour (green/red) on the 10-minute chart of each sold option's own premium. Hull Suite is a TradingView community indicator: he gives only the lengths ('default 55' and a second at 165) and never says which Hull variant or what makes a line green or red. PowerScalper is only Dhan's screen with the underlying on the left and the option charts on the right; it gives no signal. Even with Hull Suite coded, the strike rule is loose ('OTM call and OTM put'), the expiry is not stated and the far stop has no number.",
+  "gave": "about 9:00-9:30 AM sell an OTM call and an OTM put on MCX silver/gold (worked: silver 2,43,000 -> 2,45,000 call and 2,41,000 put, rounded to 5,000 multiples so 2,40,000), 10-minute normal candles, two Hull Suites (length 55 'default' and 165); do not sell an option whose two Hulls are both green; exit a sold option when both Hulls on its premium chart turn green; if both Hulls on silver turn red, exit the put once the put's Hulls are both green; keep a far stop on each sold option for black-swan moves (no number); track every 15-60 min until about 5:00 PM; best 3-5 days before expiry",
+  "strategies": []
+}

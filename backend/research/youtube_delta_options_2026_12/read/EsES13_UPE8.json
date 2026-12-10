@@ -1,0 +1,64 @@
+{
+  "video": "EsES13_UPE8",
+  "channel": "Delta Exchange",
+  "title": "Straddle vs Strangle: Which Options Strategy Should You Use?",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read in full (13 min, a two-person discussion). The legs are clear (sell the ATM call and put) but the expiry is offered as monthly or weekly with no firm default, the entry is 'after an event, once BTC starts going sideways, on a Monday' (an undefined judgement; he also says it can be deployed any time), and the target and stop are given as 5-10% ranges (of margin / of premium) on a combined MTM basis.",
+  "gave": "a BTC short ATM straddle, monthly (next month) or weekly, entered on a Monday after an event once BTC turns sideways, target about 10% of credit ($65 on $650), stop about 5-10% on combined MTM, held at most 7-8 days",
+  "strategies": [
+    {
+      "name": "BTC short ATM straddle, monthly or weekly, Monday after an event, target 5-10%, combined MTM stop 5-10%",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India BTC options (live on screen)",
+      "style": "selling",
+      "structure": "short straddle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "ATM: the strike nearest to where BTC trades; if that exact strike is not listed (monthly, liquidity), the nearest available / liquid one (62,500 with BTC at 62,594 in the weekly demo)", "expiry": "monthly (next month's: August while July runs) in the first demo; weekly shown as an alternative", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "same ATM strike as the call", "expiry": "same as the call", "ratio": 1}
+      ],
+      "entry": "no clock time: after an event has passed and BTC starts going sideways; put it on Monday, do not touch weekends; he also says it can be deployed any time",
+      "stop": "combined (both legs together), on MTM loss: 5-10% ('almost 10% of premium'; about $40-50 on the $650 monthly credit); he warns against a NIFTY-style pair-premium stop as too large",
+      "target": "5-10% (monthly), e.g. $65 on a $650 credit; exit with profit if BTC stays sideways for even two days",
+      "time_exit": "hold at most 7-8 days",
+      "adjustments": "hedging to cap the unlimited loss promised for the next video",
+      "reentry": "not stated",
+      "days": "enter on Monday; avoid weekends",
+      "sizing": "100 lots (0.1 BTC) as the standard",
+      "market_conditions": "sideways market, typically right after an event; he says BTC is sideways 60-70% of the time",
+      "claims": "monthly ATM straddle credit about 100% of order margin (about 10% of price), range about 14,000 points (20%); weekly credit about double the margin ($280 credit on about $50 margin), range about 5,000 points (8%); 1:1 to 1:2 reward",
+      "rules": [
+        {"kind": "strike", "label": "ATM", "tag": "E", "text": "Sell the call and the put at the strike where the underlying is trading (ATM).", "quote": "matalab jahaan pe andaralaain chal rahaa hai usee kaa kol sel karenge. usee kaa put sel karenge", "t": "00:01:23"},
+        {"kind": "strike", "label": "nearest", "tag": "E", "text": "ATM = the strike nearest to the BTC price.", "quote": "matalab jo bitakoin jidhar tred kar rahaa hai usake sabase najadeek vaalee straaik", "t": "00:01:23"},
+        {"kind": "setup", "label": "short", "tag": "E", "text": "Both ATM options are sold: a short straddle.", "quote": "ham log donon et d manee ko sel karane vaale hain. isalie isako bolaa jaataa hai short staidal", "t": "00:02:04"},
+        {"kind": "entry", "label": "any time", "tag": "E", "text": "He also says it can be deployed at any time, since no one knows where BTC will go.", "quote": "aise samay pe naheen isako bhee aap kabhee bhee diploy kar sakate ho bikoज़ aapako bhee naheen pataa naa", "t": "00:03:29"},
+        {"kind": "expiry", "label": "monthly", "tag": "E", "text": "Monthly first: with July running, sell August's straddle.", "quote": "sapoj karo agar julaaee chal rahaa hai to abhee agast kaa stradal bech ke dekhate hain kyaa preemiyam mil rahaa hai", "t": "00:03:29"},
+        {"kind": "strike", "label": "liquidity", "tag": "E", "text": "In the monthly the exact strike may not be listed; take one a little above or below.", "quote": "sem straaik bikoज़ oफ़ likviditee end ol. to thoड़aa saa aage peechhe bhee chal", "t": "00:04:10"},
+        {"kind": "target", "label": "5-10%", "tag": "E", "text": "Profit target 5-10% (of margin); monthly target 5-10%.", "quote": "isamen bhee 5 too 10% kaa hee hamaaraa prophit maarjin kaa sem hee hai. manthalee aapako 5 too 10% taaraget karanaa hai", "t": "00:07:02"},
+        {"kind": "stop", "label": "5-10% SL", "tag": "E", "text": "Stop 5-10%: exit as soon as it hits.", "quote": "sem aap risk ke kes men bhee 5 too 10% kaa stop los jaise hee hit hotaa hai aap leke nikal jaao isako", "t": "00:07:02"},
+        {"kind": "target", "label": "example", "tag": "E", "text": "On about $650 credit: target $65, stop about $40-50.", "quote": "matalab $65 kaa meraa prophit kaa taaraget hai aur lagabhag 40 too $50 kaa meraa stop los kaa taaraget hai", "t": "00:07:42"},
+        {"kind": "filter", "label": "after event", "tag": "E", "text": "Timing: an event has just passed.", "quote": "to aapako dhyaan rakhanaa hai ki koee ivent abhee aake gayaa hai", "t": "00:08:22"},
+        {"kind": "entry", "label": "sideways", "tag": "E", "text": "Enter when, after the event, BTC starts going sideways.", "quote": "usake baad jab saaidavej honaa shuroo kiyaa naa us samay agar lagaaoge naa to bahut achchhaa hai", "t": "00:08:22"},
+        {"kind": "session", "label": "Monday", "tag": "E", "text": "Put it on Monday; do not touch the weekend.", "quote": "matalab mande ko lagaao. veekend ko tach mat karo. veekend ko tranp aaegaa", "t": "00:08:22"},
+        {"kind": "expiry", "label": "weekly alt", "tag": "E", "text": "The same strategy can be done on the weekly, with a smaller range.", "quote": "isee stretajee ko agar aap veekalee men kar sakate ho obviyasalee veekalee men aapako aur bahut chhotee see renj milegee", "t": "00:08:22"},
+        {"kind": "strike", "label": "weekly ATM", "tag": "I", "text": "Weekly demo: BTC at 62,594, he sells the liquid 62,500 strike.", "quote": "to 62500 likvid hai. so lets tek 62500 to dekho gaais maarket lagabhag 62594 pe chal rahaa hai", "t": "00:09:02"},
+        {"kind": "risk", "label": "100 lots", "tag": "E", "text": "100 lots is the standard size.", "quote": "ab isamen bhee aap 10000 lot le sakate ho. 100 lot ij a staindard", "t": "00:09:02"},
+        {"kind": "exit", "label": "2 days", "tag": "E", "text": "If the market stays sideways even two days, take the profit and exit.", "quote": "agar do din bhee maarket saaidavej ho gayaa to aap prophit leke nikal", "t": "00:09:46"},
+        {"kind": "exit", "label": "7-8 days", "tag": "E", "text": "Hold the straddle at most 7-8 days.", "quote": "maiksimam ye aap stadee daaloge saat se aath din ke lie", "t": "00:09:46"},
+        {"kind": "stop", "label": "10% premium", "tag": "E", "text": "Exit if a stop of almost 10% of the premium is hit.", "quote": "agar olamost 10% kaa stop los aa jaataa hai preemiyam kaa to main nikal jaaoongaa", "t": "00:10:30"},
+        {"kind": "stop", "label": "combined", "tag": "E", "text": "P&L and risk are watched on the total of both legs.", "quote": "staidal men bhee donon legs kaa total dekhoongaa main hameshaa. haan hameshaa", "t": "00:11:12"},
+        {"kind": "stop", "label": "no pair SL", "tag": "E", "text": "Not a NIFTY-style pair-premium stop: that would be too big a risk here.", "quote": "joree kaa stop los lagaa dete hain. yahaan pe vo lagaaenge to bahut baraa risk ho jaaegaa aapake paas", "t": "00:11:12"},
+        {"kind": "stop", "label": "MTM basis", "tag": "E", "text": "Manage the stop on MTM loss.", "quote": "to isalie main to boloongaa ki emateeem los ke bes pe hee aapako karanaa chaahie", "t": "00:11:12"}
+      ],
+      "gaps": [
+        "Expiry: monthly (next month) and weekly are both shown; no firm default.",
+        "Entry: 'after an event, when BTC starts going sideways' is undefined; Monday is named but no clock time, and he also says 'any time'.",
+        "Target and stop are ranges (5-10%), and their base is unclear (margin vs. premium; about equal for the monthly).",
+        "Stop monitoring (combined MTM) frequency and price source not stated.",
+        "What happens at 7-8 days if neither target nor stop is hit (exit assumed) and how it maps to a weekly expiry is not stated.",
+        "No re-entry rule; adjustments/hedges deferred to the next video."
+      ],
+      "similar": "The ATM version of the channel's strangle videos; unlike dK3FCfA6PcI / ZNtE_tkycvw (daily far-OTM15 strangle at night with leg-wise SL) this sells ATM, on monthly/weekly expiries, with a combined MTM stop. A standard short straddle."
+    }
+  ]
+}

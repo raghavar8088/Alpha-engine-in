@@ -1,0 +1,50 @@
+{
+  "video": "x0Gq-RFkHSQ",
+  "channel": "Theta Gainers",
+  "title": "Bitcoin 0DTE Options Selling 🔥 +400% Backtest | FREE Algo Deploy on Delta Exchange — Step by Step",
+  "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read in full (8 min). A deployment walkthrough of the earlier 0DTE strategy (ZkSHMniltv4): it states the 9 AM entry, the same-day expiry and an exit around 5 PM, but the strike rule and the SL are only said to be 'pre-fed' in the algo template and are never read out.",
+  "gave": "the 09:00 entry / ~17:00 exit window and lot-multiplier settings of a hosted BTC 0DTE call+put selling algo; strikes and SL not shown",
+  "strategies": [
+    {
+      "name": "BTC 0DTE call+put selling algo, entry 09:00, exit ~17:00; strikes and SL preset in template, not stated",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India (via a third-party algo platform)",
+      "style": "selling",
+      "structure": "short strangle (call and put sold; strike rule not stated in this video)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "not stated (refers to the previous video's settings)", "expiry": "same day (0DTE, e.g. 15 June expiry traded on 15 June)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "not stated (refers to the previous video's settings)", "expiry": "same day (0DTE)", "ratio": 1}
+      ],
+      "entry": "9:00 AM (the algo places the first trade at 9 AM the day after it is deployed)",
+      "stop": "not stated (SL said to be pre-fed in the template)",
+      "target": "not stated",
+      "time_exit": "around 5:00 PM; trades only between 9 and 5",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated (daily implied)",
+      "sizing": "multiplier = number of lots (1 lot = 0.001 BTC); multiplier 1000 = 1 BTC; for 1 BTC keep at least Rs 1.2-1.5 lakh margin (cross margin needs ~$654); start small and test 1-2 weeks",
+      "market_conditions": "not stated",
+      "claims": "title +400% backtest; template shows about Rs 8 lakh profit in one year with a drawdown of '150' (claims)",
+      "rules": [
+        {"kind": "expiry", "label": "0DTE", "tag": "E", "text": "Use the same-day (zero DTE) expiry, e.g. the 15 June expiry on 15 June.", "quote": "matalab ye 15 joon vaalee eksapaayaree. theek hai? 15 joon kee eksapaayaree to jo hamaaree treds hai", "t": "00:00:56"},
+        {"kind": "entry", "label": "9 AM", "tag": "E", "text": "The trade is placed at 9:00 AM.", "quote": "ab 15 joon kee eksapaayaree hai to obviyasalee tred kab lagegee? subah 9:00 baje.", "t": "00:00:56"},
+        {"kind": "exit", "label": "~5 PM", "tag": "E", "text": "The trade ends around 5:00 PM; trading only between 9 and 5.", "quote": "shaam ko 5:00 baje ke aasapaas. to ham 9:00 se 5 ke beech men hee treding kar rahe hain", "t": "00:00:56"},
+        {"kind": "session", "label": "only 9-5", "tag": "E", "text": "Outside the morning-to-5 window the 0DTE is never traded.", "quote": "alaavaa kabhee bhee ham tred naheen kar rahe is ज़eero deetee ko", "t": "00:01:40"},
+        {"kind": "entry", "label": "next-day start", "tag": "E", "text": "After deploying, the algo first trades at 9 AM the next day.", "quote": "kyonki vo seting hee hai is tareeke se ki agale din subah 9:00 baje hee tred lagegee", "t": "00:05:13"},
+        {"kind": "stop", "label": "SL preset", "tag": "E", "text": "SL and everything else are already fed into the template (values not read).", "quote": "stretajee olaredee pheeded hai pahale se sab kuchh esaelavas sab kuchh isake", "t": "00:04:32"},
+        {"kind": "risk", "label": "multiplier", "tag": "E", "text": "Multiplier = lot size; 1000 = 1 BTC.", "quote": "malteeplaayar van matalab besikalee lot saaij hai. lot saaij matalab ek lot hai ye", "t": "00:05:13"},
+        {"kind": "risk", "label": "1 BTC margin", "tag": "E", "text": "For 1 BTC keep at least Rs 1.2-1.5 lakh.", "quote": "aapako agar 1 BTC karanaa hai to main yahee boloongaa haiv etaleest 1.2 laakh yaa 1.5 laiks", "t": "00:02:24"}
+      ],
+      "gaps": [
+        "Strike rule not stated here (ZkSHMniltv4 gives premium near $100 per leg).",
+        "Stop size and type not read out (ZkSHMniltv4 gives ~105% per leg).",
+        "Exact exit minute ('around 5').",
+        "Lot arithmetic garbled: says 100 lots = 'one bitcoin' and also 1000 lots = 1 BTC (Delta lot = 0.001 BTC, so 100 lots = 0.1 BTC).",
+        "Days of week not stated."
+      ],
+      "similar": "Deployment of ZkSHMniltv4 (09:00 IST 0DTE strangle, ~$100 premium legs, leg-wise 105% SL, 17:00 exit); adds no new rule."
+    }
+  ]
+}

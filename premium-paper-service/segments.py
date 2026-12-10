@@ -41,6 +41,7 @@ from settings import YCG2B_START_T  # noqa: E402
 from settings import YG50_START_T  # noqa: E402
 from settings import YG100_START_T  # noqa: E402
 from settings import YC6_START_T  # noqa: E402
+from settings import DXO_START_T  # noqa: E402
 
 log = logging.getLogger("premium.segments")
 
@@ -51,6 +52,9 @@ SEGMENT = {"NIFTY": "in_options", "BANKNIFTY": "in_options", "NIFTY_D": "in_opti
 FEED_OF = {"XAUTUSD": "XAUUSD", "BTC_SPOT": "BTCUSD", "VWAP": "NSE", "NSE15": "NSE", "NSE5": "NSE", "MIRROR15": "NSE"}
 SEGMENT["NIFTY_OPTS"] = "in_options"          # Version 2's sold option books
 FEED_OF["NIFTY_OPTS"] = "NIFTY_OPT"
+# The Delta-options books (dx_desk): real BTC and XAUT option quotes, recorded every minute by dx_chain.py
+SEGMENT["BTC_OPT"] = "crypto"
+SEGMENT["XAUT_OPT"] = "gold"
 DAILY = ("NSED", "NIFTY_D", "SPX500_D", "NAS100_D")
 SOURCE = {
     "BTCUSD": ("Delta Exchange India", "BTCUSD perpetual, 1-minute candles"),
@@ -67,6 +71,10 @@ SOURCE = {
     "NIFTY_D": ("Angel One", "Nifty 50 daily, from the 1-minute store"),
     "NSE": ("Angel One, through the app's backend", "NSE stocks, 5-minute"), "NSED": ("NSE", "daily bhavcopy"),
 }
+SOURCE["BTC_OPT"] = ("Delta Exchange India, recorded every minute by the paper desk",
+                     "BTC options: every listed expiry, best bid and ask, mark, IV and delta of each strike")
+SOURCE["XAUT_OPT"] = ("Delta Exchange India, recorded every minute by the paper desk",
+                      "XAUT (gold token) options: daily expiries, best bid and ask, mark, IV and delta of each strike")
 STALE_S = {"crypto": 600, "gold": 600, "global": 1500, "in_options": 600, "in_equity": 1800}
 
 
@@ -181,6 +189,7 @@ def feeds_now(group: str, info: dict) -> dict:
         for fid, store in pairs:
             t, p = _last_bar(store)
             out[fid] = {"last_t": t, "last_price": p, "fetch_error": errors.get(f"feed {fid}")}
+        out.update(_optchain_feeds())
     elif group == "index":
         for fid in ("NIFTY", "BANKNIFTY"):
             t = F.LIVE_LAST.get(fid)
@@ -200,7 +209,24 @@ def feeds_now(group: str, info: dict) -> dict:
     return out
 
 
+def _optchain_feeds() -> dict:
+    """The Delta option chains (BTC_OPT, XAUT_OPT) as the recorder last wrote them (dx_chain's status file)."""
+    try:
+        st = json.loads((DATA / "optchain_delta" / "status.json").read_text())
+    except Exception:  # noqa: BLE001 - no recorder status yet: the feeds read "no data"
+        return {}
+    out = {}
+    for und in ("BTC", "XAUT"):
+        err = st.get(f"error_{und}") or {}
+        newer = err.get("at") and err["at"] > (st.get(f"last_t_{und}") or 0)
+        out[f"{und}_OPT"] = {"last_t": st.get(f"last_t_{und}"), "last_price": st.get(f"spot_{und}"),
+                             "fetch_error": err.get("error") if newer else None}
+    return out
+
+
 def _start_of(mk: str, acct=None) -> datetime:
+    if acct is not None and acct.source == getattr(C, "DXO", None):
+        return datetime.fromtimestamp(DXO_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YCI2", None):
         return datetime.fromtimestamp(YCI2_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YC6", None):
@@ -278,7 +304,7 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
         if fd["state"] != "live":
             why += f" Its feed: {fd.get('short') or fd['reason']}"
         return "in trade", why
-    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None))
+    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None))
     if fd["state"] != "live":
         if yc2 and fd["state"] == "closed":
             return "armed", f"Armed — waiting for market open. {fd.get('short') or fd['reason']}"
@@ -352,7 +378,7 @@ def _refresh(db, group: str, info: dict) -> None:
             s = stats.get(key, blank)
             fid = FEED_OF.get(mk, mk)
             state, why = _book_state(a, mk, key, s, feeds.get(fid), signals.get(key) or {}, errors, rec, now)
-            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None)):
+            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None)):
                 sg = signals.get(key) or {}
                 extra = {"signal": {k: sg.get(k) for k in ("last_t", "today", "taken", "why", "n_today")}}
             else:

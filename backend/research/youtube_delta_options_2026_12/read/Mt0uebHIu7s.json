@@ -1,0 +1,59 @@
+{
+  "video": "Mt0uebHIu7s",
+  "channel": "Theta Gainers",
+  "title": "Bitcoin Daily Straddle Option Selling Strategy in Hindi | Crypto Option Selling | Theta Gainers",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full. States the entry (6 PM IST every day, any time 6-7 PM), the contracts (ATM call and ATM put, next day's daily expiry) and all three exits (TP at 50% of the total credit, combined SL equal to the total credit, else let it expire).",
+  "gave": "a daily BTC naked short ATM straddle sold at 18:00-19:00 IST on the next-day (17:30 IST) expiry, TP 50% of credit, combined SL = 100% of credit, else hold to expiry",
+  "strategies": [
+    {
+      "name": "BTC daily short ATM straddle, next-day expiry, entry 18:00 IST (18-19), TP 50% of credit, combined SL 100%, else expiry",
+      "underlying_taught": "BTC",
+      "market_origin": "Cosmic options terminal and Delta Exchange India (both expire 5:30 PM IST); backtest on Cosmic/Delta data",
+      "style": "selling",
+      "structure": "short straddle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "ATM (at the money at entry)", "expiry": "the next day's daily expiry (17:30 IST next day)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "ATM (same strike as the call)", "expiry": "the next day's daily expiry (17:30 IST next day)", "ratio": 1}
+      ],
+      "entry": "every day at 6:00 PM IST; any time between 6 PM and 7 PM IST is allowed",
+      "stop": "combined: exit the whole straddle when the loss equals the total credit received (e.g. $1000 credit -> exit at $1000 loss)",
+      "target": "combined: exit the whole straddle when the profit is 50% of the total credit received",
+      "time_exit": "none before expiry: if neither TP nor SL is hit, let it expire (17:30 IST next day)",
+      "adjustments": "none stated (naked straddle, no hedge)",
+      "reentry": "not stated (the trade is cut 'for that day' on TP/SL, implying one trade per day)",
+      "days": "every day ('evreede'); the 67 backtest trades in 10 weeks imply weekends are traded too (inferred)",
+      "sizing": "0.1 BTC per $500 of capital; he plans 1-2 BTC himself",
+      "market_conditions": "none; reasons that crypto has higher IV/premium and no overnight gap",
+      "claims": "10-week backtest (Jul-Sep 2026) with $10 slippage and fees: 78% win rate, 44 of 67 trades hit TP (66%), $500 -> $605 (+$105, 21%) at 0.1 BTC; SL trades cost $973 in total; says losses are 'very rare' and calls it a 'sure shot' (claims)",
+      "rules": [
+        {"kind": "setup", "label": "three exits", "tag": "E", "text": "Simple set-up: take profit, stop loss, and exit at expiry; nothing else.", "quote": "hamane sinpal setaap rakhaa hai. teepee, esael end eksapaayaree pe egjit. daits it.", "t": "00:01:39"},
+        {"kind": "entry", "label": "6 PM daily", "tag": "E", "text": "Enter every day at 6 PM.", "quote": "to entree ke lie mainne chunaa hai 6 PM 6 PM evreede", "t": "00:02:23"},
+        {"kind": "session", "label": "6-7 PM window", "tag": "E", "text": "The entry may be anywhere between 6 PM and 7 PM; 6:00 exactly is not required.", "quote": "jarooree naheen hai ki aapako 6:00 pm ye tred daalanee hai. aap 6 too 7 PM rakh sakate ho", "t": "00:03:06"},
+        {"kind": "session", "label": "IST clock", "tag": "E", "text": "The 6:00 entry time is in IST.", "quote": "to hamen 6:00 baje daalanee hai aaeeesatee pe", "t": "00:05:11"},
+        {"kind": "strike", "label": "ATM both", "tag": "E", "text": "Sell the ATM call and the ATM put available at that time.", "quote": "aapako eteeem kol end put bechanaa hai. jo bhee us taaim pe avelebal ho praaising eteeem kol end put bechanaa hai", "t": "00:03:06"},
+        {"kind": "expiry", "label": "next day", "tag": "E", "text": "Use the next day's daily expiry.", "quote": "obviyas see baat hai eksapaayaree kis din kee hogee? agale din kee.", "t": "00:05:11"},
+        {"kind": "expiry", "label": "17:30 IST", "tag": "E", "text": "Delta's and Cosmic's daily expiry time is 5:30 PM (IST).", "quote": "ab dekho deltaa kaa aur kosmik kaa jo eksapaayaree kaa taaim hai 5:30 PM hee hai", "t": "00:17:17"},
+        {"kind": "target", "label": "TP 50% credit", "tag": "E", "text": "Take profit is half of the total credit received (combined).", "quote": "jo bhee aap total kamaane vaale ho kredit vo aapakaa esael hai aur usakaa aadhaa aapakaa teepee", "t": "00:13:38"},
+        {"kind": "target", "label": "TP example", "tag": "E", "text": "Example: $500 credit on each leg ($1000 total); exit the day's trade once $500 profit is made.", "quote": "to aapako agar $500 mil jaate hain kabhee bhee to aapako tred kaat denee hai us din kee", "t": "00:03:50"},
+        {"kind": "stop", "label": "SL = credit", "tag": "E", "text": "Stop loss on the combined position equals the total credit: with $1000 credit, exit when $1000 is lost.", "quote": "agar aapake $1000 kabhee chale jaate hain to aapako ye tred kaat denee hai", "t": "00:03:50"},
+        {"kind": "stop", "label": "combined exit", "tag": "E", "text": "TP or SL closes the whole (total) trade, not one leg.", "quote": "teepee hit hogaa to ye kat jaaegee. esael hit hogaa to ye kat jaaegee total tred", "t": "00:13:38"},
+        {"kind": "exit", "label": "else expiry", "tag": "E", "text": "Third exit: if neither TP nor SL is hit, let it expire.", "quote": "teesaraa eksapaayar hone denaa hai seedhaa-seedhaa. koee opshan naheen.", "t": "00:03:50"},
+        {"kind": "target", "label": "sim example", "tag": "I", "text": "Worked simulator trade (1 BTC): credit about $1600, TP about $800, SL about $1600 - the 50% / 100% rule.", "quote": "$800 aur 800 lagabhag $1600 kaa hamaaraa yahaan pe esael hai aur $800 kaa teepee hamaaraa", "t": "00:06:32"},
+        {"kind": "risk", "label": "size", "tag": "E", "text": "With $500 capital trade 0.1 BTC.", "quote": "kaipital saaijing agar aapake paas $500 hain kaipital men to aap point van tred karo point van", "t": "00:12:56"}
+      ],
+      "gaps": [
+        "Exact entry minute inside 6-7 PM IST (backtest and simulator use 6:00 PM).",
+        "How ATM is picked (strike nearest the index/spot, or nearest the futures) and the tie rule.",
+        "Which price TP/SL are measured on (mark, last, bid/ask) and how often they are checked; his live trade uses a platform 'Smart Exit' bracket.",
+        "SL is stated as a loss equal to the credit, i.e. the straddle's buy-back cost reaching about 2x the credit (interpretation of 'credit = SL').",
+        "Whether weekends are traded is not said outright (every day + 67 trades in 10 weeks implies yes).",
+        "Re-entry after an early TP/SL on the same evening is not discussed.",
+        "Backtest cost settings stated loosely: $10 slippage, fee stated once as $.01 and once as 0.1%.",
+        "Sizing beyond $500 -> 0.1 BTC is garbled in captions ('$000 hai to troo tred karo')."
+      ],
+      "similar": "2f4EEUYsIMg (same channel): also an evening ATM BTC daily straddle to next-day expiry, but entered at the 17:30 contract open with a tight combined stop (~+13%) and re-entries, no 50% target; standard 'daily short straddle, 50% TP / 100% SL'."
+    }
+  ]
+}

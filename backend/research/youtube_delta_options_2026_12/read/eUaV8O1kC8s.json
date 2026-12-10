@@ -1,0 +1,53 @@
+{
+  "video": "eUaV8O1kC8s",
+  "channel": "Theta Gainers",
+  "title": "Option Selling Strategy: Bitcoin Strangle Adjustment in a Trending Market | Theta Gainers",
+  "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read in full. This follow-up manages the monthly strangle from eOv7LBJnHNY after it became a straddle in a falling market, and does not restate the entry or strike rules. The roll rule's numbers (chapters 'Rolling the put: 71K to 63K', 'Rule after the straddle (3x, 6,000 pts)') fall in caption gaps (02:01-03:10, 04:03-07:07, 11:38-14:15). The spoken stop is 'whatever loss you are ready to bear' ($500 for him), and close-vs-roll has no default.",
+  "gave": "a live monthly BTC strangle turned straddle in a 21,000-point fall: past the straddle, if no SL hit and the 3x ratio triggers, roll the tested put further away (or book the loss and start a new trade); dollar stop via Cosmic Smart Exit ($500); book the TP when it comes",
+  "strategies": [
+    {
+      "name": "BTC monthly strangle follow-up: after straddle, on 3x ratio roll the tested put further OTM (or close); Smart Exit $ SL; book TP",
+      "underlying_taught": "BTC",
+      "market_origin": "Cosmic options terminal (BTC monthly options), Smart Exit",
+      "style": "selling",
+      "structure": "short strangle (adjusted to a straddle, then rolled)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "not stated in captions; his live put was near 71,000 (almost a straddle) and is rolled further away when the 3x rule triggers in a fall", "expiry": "monthly (the November trade)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "not stated (the existing call of the monthly strangle)", "expiry": "monthly", "ratio": 1}
+      ],
+      "entry": "not stated (refers to the monthly strangle of Part 1)",
+      "stop": "combined dollar loss you are ready to bear, set in Cosmic Smart Exit (his: $500 on a $2000 account)",
+      "target": "book the TP when it comes; amount not stated here (his missed target was about $600)",
+      "time_exit": "not stated",
+      "adjustments": "after the strangle has reached a straddle, with neither SL nor TP hit: if the 3x premium ratio triggers again, cut the tested put and move it further away in the direction of the fall (roll distance not in captions); the alternative is to book the full loss and start a new trade",
+      "reentry": "after a stop, take the next month's trade",
+      "days": "not stated",
+      "sizing": "not stated (his account about $2000)",
+      "market_conditions": "trending (falling) market; he notes the drops came between 5:00 and 8:00 AM IST on both days; RSI about 20-22 on the daily",
+      "claims": "October trade successful; current November trade about $500 net loss after booking $1300-1400; with breakevens 60,000/74,000 he expects to finish about $100 profitable; 21-22k-point moves came 3 times in about a year (Feb 2026, May 2026, Oct-Nov)",
+      "rules": [
+        {"kind": "risk", "label": "TP/SL at entry", "tag": "E", "text": "Decide the TP and SL when the strangle is opened.", "quote": "pahalaa sabase pahale straingal daalate hue aap teepee esael divaaid kar do.", "t": "00:14:15"},
+        {"kind": "stop", "label": "dollar SL", "tag": "E", "text": "The SL is the dollar loss you are ready to bear (his: $500), set in Smart Exit.", "quote": "jo bhee aapako lagataa hai ki yah los main jhelane ko taiyaar hoon, jaise main 500 dolar jhelane ko taiyaar hoon", "t": "00:07:51"},
+        {"kind": "target", "label": "book TP", "tag": "E", "text": "Use Smart Exit for the SL and book the TP when it comes.", "quote": "esael aap smaart egjit se yooj kar sakate hain aur teepee agar aa rahaa hai to buk kar len", "t": "00:10:13"},
+        {"kind": "adjustment", "label": "post-straddle", "tag": "E", "text": "The trigger: no SL, no TP, position already a straddle, and the 3x rule fires.", "quote": "aapakaa esael naheen lagaa hai aur teepee bhee naheen lagaa hai aur aapakee pojeeshan stredal tak pahunch gaee hai, to usake baad agar 3x rool aataa hai", "t": "00:14:55"},
+        {"kind": "adjustment", "label": "roll put away", "tag": "E", "text": "In a fall, cut the put and move it further away.", "quote": "to aap apane put ko kaat ke put ko door le jaa sakate ho", "t": "00:14:55"},
+        {"kind": "adjustment", "label": "lower the put", "tag": "E", "text": "If the SL has not hit, the put position can be shifted lower.", "quote": "agar kabhee bhee aisaa ho ki aapakaa esael hit naheen huaa hai to aap kyaa kar sakate ho ki aap apanee put kee pojeeshan ko giraa sakate ho", "t": "00:03:10"},
+        {"kind": "exit", "label": "or close", "tag": "E", "text": "The alternative: book the whole loss and start a new trade.", "quote": "yaa to pooraa los buk kar lo aur naee tred daalo yaa to agar isee tred men kuchh bachaa buchoo ke", "t": "00:03:53"},
+        {"kind": "setup", "label": "live state", "tag": "I", "text": "Live: the put was near 71,000 and the position had almost become a straddle.", "quote": "yahaan pe jo meraa put thaa, vo niyaralee 71000 ke aasapaas thaa jo olamost stredal ban chukaa thaa.", "t": "00:01:27"},
+        {"kind": "adjustment", "label": "new breakevens", "tag": "I", "text": "After the roll, his breakevens are 60,000 and 74,000.", "quote": "meree tred kaa brek ivan 60,000 aur 74,000 hai.", "t": "00:14:55"}
+      ],
+      "gaps": [
+        "Roll distance / new put strike: chapter titles say '71K to 63K' and '3x, 6,000 pts', but the captions are missing there (04:03-07:07).",
+        "When to roll vs when to book the loss and restart: no default given.",
+        "The SL amount: 'what you are ready to bear' ($500 for him); no rule tied to the credit here (Part 1 says SL = full credit).",
+        "TP amount not restated (Part 1: 50-70% of credit).",
+        "Whether the call is also moved after the put roll.",
+        "Entry, expiry and strike rules are not restated; they come from eOv7LBJnHNY.",
+        "The garbled caption at 07:07 ('300 above, 30000 below, 3000, 5 am, 80% take profit') hints at a Telegram trade setup that cannot be read."
+      ],
+      "similar": "eOv7LBJnHNY is Part 1 of the same monthly strangle (entry, matched strikes, 3x roll up to straddle, SL = credit, TP 50-70%). This video adds the post-straddle put roll in a trend and a dollar Smart Exit stop."
+    }
+  ]
+}

@@ -24,9 +24,9 @@ from settings import APP_SECRET, BACKEND, now_ist
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("premium.main")
 HERE = Path(__file__).resolve().parent
-TIMEOUT_S = {"live": 120, "index": 300, "stocks": 900, "global": 1500, "daily": 900}   # a full pass also does the quick
+TIMEOUT_S = {"live": 120, "index": 300, "stocks": 900, "global": 1500, "daily": 900, "options": 300}   # a full pass also does the quick
                                                                                       # work every minute (16 Nov 2026)
-ORDER = ("live", "index", "stocks", "global", "daily")     # due groups run in this order: the quick pass first
+ORDER = ("live", "index", "stocks", "global", "daily", "options")     # due groups run in this order: the quick pass first
 MODULE = "premium_strategies"
 
 
@@ -52,6 +52,9 @@ def interval_s(group: str) -> int:
         return 300 if session else 1800
     if group == "stocks":
         return 900 if session else 3600
+    if group == "options":
+        return 120              # the Delta-options books (dx_desk), every 2 minutes all week: each cycle reads only the
+                                # option-chain minutes recorded since the last one
     if group == "live":
         return 60               # the books a real-money desk copies, with the Delta candles, every minute (15 Nov 2026)
     if group == "global":
@@ -64,7 +67,8 @@ def interval_s(group: str) -> int:
 def run(group: str) -> None:
     t0 = time.time()
     try:
-        p = subprocess.run(["nice", "-n", "10", sys.executable, str(HERE / "cycle.py"), group], cwd=HERE, timeout=TIMEOUT_S[group])
+        script = "dx_cycle.py" if group == "options" else "cycle.py"      # the option books import nothing else
+        p = subprocess.run(["nice", "-n", "10", sys.executable, str(HERE / script), group], cwd=HERE, timeout=TIMEOUT_S[group])
         log.info("%s exited %s after %.0fs", group, p.returncode, time.time() - t0)
     except subprocess.TimeoutExpired:
         log.warning("%s killed after %ss", group, TIMEOUT_S[group])
@@ -76,6 +80,11 @@ def main() -> None:
     log.info("premium paper desk starting")
     import delta_flow
     threading.Thread(target=delta_flow.run_forever, name="delta-flow", daemon=True).start()   # bitcoin order flow, all week
+    try:                                    # Delta's BTC and XAUT option chains, every minute (dx_chain.py)
+        import dx_chain
+        threading.Thread(target=dx_chain.run_forever, name="delta-optchain", daemon=True).start()
+    except Exception:  # noqa: BLE001 - the option books then wait; nothing else depends on it
+        log.exception("option-chain recorder")
     try:
         db = L.database()
         L.ensure_indexes(db)

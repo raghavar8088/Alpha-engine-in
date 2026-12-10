@@ -1,0 +1,50 @@
+{
+  "video": "lJ6Zy7zp7os",
+  "channel": "Commodities by Dhan",
+  "title": "Gold Mini: Trading the Trend via Options | Gold Trading Strategy | Dhan",
+  "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read in full (9 min). The strike rule is stated: on a long signal, buy the nearest-500 ATM Gold Mini call and sell the call 1,000 points higher, current monthly expiry. But the long signal (ascending CPR, a moving-average crossover, price above CPR) comes from an earlier video and its MA periods and timeframe are not given here. The exit is never stated: there is no target or stop level, only 'moves of 500-1,000 points' and 'if my loss hits today'.",
+  "gave": "on the earlier trend-following long signal, a Gold Mini bull call spread: buy nearest-500 ATM call, sell call 1,000 points above; generally intraday; exits not stated",
+  "strategies": [
+    {
+      "name": "MCX Gold Mini trend signal -> bull call spread: buy nearest-500 ATM call, sell +1,000 call, monthly; exit not stated",
+      "underlying_taught": "MCX gold",
+      "market_origin": "MCX (Gold Mini options, Dhan Options Trader strategy builder)",
+      "style": "spread",
+      "structure": "bull call debit spread",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "ATM, rounded to the nearest 500 strike for liquidity (futures 1,21,300 -> 1,21,500)", "expiry": "current monthly expiry ('several weeks away')", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "1,000 points above the bought call", "expiry": "same expiry", "ratio": 1}
+      ],
+      "entry": "on a long signal of the earlier trend-following strategy: ascending CPR, moving averages cross over, price above CPR (MA periods and timeframe not given here)",
+      "stop": "not stated (he refers to 'if my loss hits today' with no level)",
+      "target": "not stated (his strategy usually sees 500-1,000 point moves; profit capped above +1,000)",
+      "time_exit": "not stated ('generally an intraday strategy', may be carried overnight)",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "not stated (1 lot on screen)",
+      "market_conditions": "trend (long signal); short side not taught",
+      "claims": "max loss cut by about 80% versus a naked ATM call (about ₹25,000 at risk -> about ₹5,000)",
+      "rules": [
+        {"kind": "entry", "label": "prior signal", "tag": "E", "text": "Enter on the long signal of the earlier trend-following strategy: ascending CPR and a moving-average crossover (price above CPR).", "quote": "hamaare pichhale treding stretajee ke hisaab se asending seepeeaar thaa. mooving evarejes ne krosaovar de diyaa", "t": "00:02:12"},
+        {"kind": "strike", "label": "nearest 500", "tag": "E", "text": "Gold Mini option liquidity is in the 500-multiple strikes, so take the nearest 500 strike as ATM.", "quote": "gold minee ke opshans men likviditee jo hai vo niyarest 500 straaiks men jyaadaa hotee hai vee vil bee luking et niyarest 500 straaik", "t": "00:01:29"},
+        {"kind": "strike", "label": "buy ATM call", "tag": "I", "text": "With futures at about 1,21,300 he buys the 1,21,500 call as the nearest ATM call.", "quote": "121500 121 31500 kaa hamaaraa niyarest eteeem kol opshan aa gayaa jo hamane baay kar liyaa", "t": "00:01:29"},
+        {"kind": "setup", "label": "not naked", "tag": "E", "text": "The bought call is not left naked; another call is sold against it.", "quote": "jahaan par hamane kol opshan to baay kar liyaa hai lekin ham usako andhaa kol opshan baay karake naheen jaane vaale hain", "t": "00:02:53"},
+        {"kind": "strike", "label": "+1,000 call", "tag": "E", "text": "Sell the call 1,000 points above.", "quote": "lekin agar ham ek kol opshan bech bhee dete hain 1000 point oopar kaa", "t": "00:02:53"},
+        {"kind": "setup", "label": "move size", "tag": "E", "text": "The width follows the strategy's usual 500-1,000 point move.", "quote": "hamane jo dekhaa hai apanee stretajee men jyaadaatar 500 se 1000 point kaa moov aataa hai", "t": "00:02:53"},
+        {"kind": "expiry", "label": "monthly", "tag": "I", "text": "The expiry used is weeks away (the current monthly contract).", "quote": "ab eksapaayaree yahaan se jo hai vo kaaphee baad men hai. kaee din baad men hai", "t": "00:06:21"},
+        {"kind": "session", "label": "intraday", "tag": "E", "text": "Generally an intraday strategy, though it may have to be carried overnight.", "quote": "agar vo sem de ho rahaa hai janaralee hamaaree intraade stretajee hai. lekin agar aapako ovaranaait bhee kairee karanaa parataa hai", "t": "00:07:03"}
+      ],
+      "gaps": [
+        "the long signal's moving-average periods/type, chart timeframe and CPR definition are in an earlier video, not this one",
+        "exit: no profit target, stop level or time exit is stated for the spread",
+        "whether intraday positions are squared off at a fixed time",
+        "short-side (bearish) version not taught",
+        "lot count"
+      ],
+      "similar": "Standard bull call debit spread on a trend signal; the D-stOH-qIGQ MA system in this batch sells credit spreads instead."
+    }
+  ]
+}

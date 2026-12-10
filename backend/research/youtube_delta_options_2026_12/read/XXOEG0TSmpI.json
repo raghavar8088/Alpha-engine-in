@@ -1,0 +1,10 @@
+{
+  "video": "XXOEG0TSmpI",
+  "channel": "AlgoTest",
+  "title": "Crypto Algo Trading Strategies: Bitcoin Option Selling Strategy with 497% returns",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full (8 min). The one strategy shown is Boom Trader's premium Crypto Bazar algo (unlock plan about Rs 2,000/month); the video gives only its type (intraday BTC option selling), margin (Rs 2,500), backtest figures and a weekday filter (drop Sunday, Wednesday, Tuesday) - entry time, strikes, expiry, stop, target and re-entry are never shown, so the paid strategy's rules are hidden. No other strategy's rules are shown.",
+  "gave": "a marketplace walkthrough of a paid intraday BTC option-selling algo: claimed 497% in 1.5 years on Rs 2,500 margin (5% slippage + charges), 61% win rate, max DD Rs 1,600; weekday filter removes Sun/Wed/Tue; rules not shown",
+  "strategies": []
+}

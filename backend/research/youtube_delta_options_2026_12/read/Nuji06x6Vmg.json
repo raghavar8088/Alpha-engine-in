@@ -1,0 +1,10 @@
+{
+  "video": "Nuji06x6Vmg",
+  "channel": "Deribit",
+  "title": "2.6 Option chains - Deribit Options Course Basics",
+  "language": "en",
+  "verdict": "concept",
+  "why": "Read in full (9 min). A course lesson on how to read an option chain (strikes down the middle, calls left, puts right, bid/ask columns, expiry lists, optional IV/delta/OI columns) shown on tastyworks, Interactive Brokers and Deribit; no trade, no entry, strike or exit rule.",
+  "gave": "how to read an option chain on tastyworks, IBKR and Deribit (strike column, call/put bid and ask, expiries, extra stat columns)",
+  "strategies": []
+}

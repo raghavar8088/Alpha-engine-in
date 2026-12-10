@@ -1,0 +1,67 @@
+{
+  "video": "CmFEx-gT5us",
+  "channel": "Pushkar Raj Thakur: Stock Market Educator 📈",
+  "title": "Gold Option Trading Setup | Calender Spreads Explained for Beginners 🔥| #XAUT Options",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (17 min). States when (Friday morning, whenever you wake up; his trade is at 12:30 IST), which contracts (sell today's-expiry XAUT call at the ATM strike, buy the same strike call of tomorrow's expiry, same quantity; a second such calendar one strike skipped above) and how it closes (do nothing until today's 9:30 PM IST expiry; optional cut by 7 PM IST if afraid of a big move). The long leg's close is inferred from his worked P&L, and the side of the second calendar is his choice.",
+  "gave": "a Friday XAUT call calendar: sell 0DTE ATM call, buy next-day same-strike call (plus one more calendar two $10 strikes away), held to the 9:30 PM IST expiry, no stop",
+  "strategies": [
+    {
+      "name": "XAUT Friday call calendar: sell 0DTE ATM call / buy next-day same strike, + 2nd calendar 2 strikes up, hold to 21:30 IST, no stop",
+      "underlying_taught": "XAUT",
+      "market_origin": "Delta Exchange India (XAUT options)",
+      "style": "calendar",
+      "structure": "call calendar spread (two calendars: ATM and two strikes above)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money (spot 4276 -> 4280 strike)", "expiry": "today (same-day expiry, 9:30 PM IST)", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "same strike as the sold call (4280)", "expiry": "next day (tomorrow's expiry)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "two $10 strikes from the ATM strike, skipping one (4300 in his trade; above or below is 'your choice')", "expiry": "today", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "same strike as the second sold call (4300)", "expiry": "next day", "ratio": 1}
+      ],
+      "entry": "Friday morning, whenever you wake up (his trade is placed at about 12:30 PM IST); at market",
+      "stop": "none: do nothing in between; the max loss is the structure's defined loss",
+      "target": "not stated (whatever the position is worth at today's expiry)",
+      "time_exit": "short calls expire at today's 9:30 PM IST expiry; optional: cut by 7:00 PM IST if you fear a big move at the US open",
+      "adjustments": "optional extra calendar at 4240 (sell today / buy tomorrow) if you think gold may fall to 4240 - a judgement",
+      "reentry": "not stated",
+      "days": "Friday only ('weekend special'; the bought leg is the Saturday expiry)",
+      "sizing": "same quantity in every leg; he uses 10 XAUT per leg, then 1 XAUT per leg ('koee phark naheen parataa')",
+      "market_conditions": "not stated (assumes gold stays near the strikes for the ~9 hours to expiry)",
+      "claims": "accuracy almost 75%; risk-reward at least 1:2 or 1:3; on screen about $385 max profit vs small max loss for 10 XAUT per leg",
+      "rules": [
+        {"kind": "session", "label": "Friday", "tag": "E", "text": "Trade it on Friday (a weekend special trade).", "quote": "ye tred maaranee kab hai? ye tred aapako aaraam se subah-subah utho phraaide ko. mainne kahaa veekend speshal tred hai", "t": "00:11:49"},
+        {"kind": "entry", "label": "wake-up time", "tag": "E", "text": "Open the position on Friday morning whenever you wake up, then leave the market alone.", "quote": "jab aapakaa uthane kaa taaim hai. abhee d taaim yoo vek ap aap ye tred maar do", "t": "00:11:49"},
+        {"kind": "entry", "label": "12:30 IST", "tag": "I", "text": "His worked trade is placed at about 12:30 PM IST, about 9 hours before the 9:30 PM expiry.", "quote": "indiyaa men is vakt taaim ho rahaa hai 12 baj ke matalab 12:30 ho rahe hain", "t": "00:08:23"},
+        {"kind": "strike", "label": "ATM", "tag": "E", "text": "Use the at-the-money strike: with XAUT at 4276 the ATM strike is 4280.", "quote": "4276 par gold chal rahaa hai. to jo hamaaree aid d manee straaik hai vo hai 4280", "t": "00:03:28"},
+        {"kind": "expiry", "label": "today vs tomorrow", "tag": "E", "text": "Sell the option of today's expiry (the 7th) and buy the option of the next day's expiry (the 8th).", "quote": "7 taareekh vaalee ko sel maaranaa hai. 8 taareekh vaalee ko khareedanaa hai", "t": "00:06:59"},
+        {"kind": "setup", "label": "calendar", "tag": "E", "text": "The structure is a calendar spread.", "quote": "ise bolate hain kailendar spred. mujhe pataa hai kailendar spred samajhaanaa thoraa mushkil hotaa hai", "t": "00:05:35"},
+        {"kind": "strike", "label": "same strike", "tag": "E", "text": "The bought leg is tomorrow's option at the same 4280 strike, in the same quantity.", "quote": "kal kee straaik ko jaake mainne 4280 ko jaake ye dekho ye rahee. ise baay kar liyaa aur sem", "t": "00:05:35"},
+        {"kind": "setup", "label": "call side", "tag": "E", "text": "He builds the calendars on the call side (says a put-side calendar is also possible, not taught here).", "quote": "ab ek savaal aapakaa ho sakataa hai ki mainne kol saaid se kyon banaayaa hai?", "t": "00:12:32"},
+        {"kind": "setup", "label": "two calendars", "tag": "E", "text": "Build a spread rather than one calendar because the close may not be exactly at the strike.", "quote": "main yahaan pe ek spred banaaoongaa. kyonki mujhe naheen pataa ki maarket eksajektalee yaheen par kloj hogee", "t": "00:06:59"},
+        {"kind": "strike", "label": "2nd strike", "tag": "E", "text": "The second calendar goes two strikes below or two strikes above - his words: your choice.", "quote": "aap do straaik neeche le lo yaa phir do straaik oopar le lo. ye aapakee chois hai", "t": "00:06:59"},
+        {"kind": "strike", "label": "skip one", "tag": "I", "text": "In his trade the second calendar is at 4300 (one strike skipped above 4280), and he stresses that a strike was skipped.", "quote": "ab isamen mainne ek straaik chhor ke maaree thee ye dhyaan rakhanaa", "t": "00:12:32"},
+        {"kind": "strike", "label": "4300", "tag": "I", "text": "He sells today's 4300 call (and buys tomorrow's 4300 call).", "quote": "4300 ko bhee mainne sel maar diyaa", "t": "00:07:42"},
+        {"kind": "exit", "label": "expiry 21:30", "tag": "E", "text": "Today's sold options expire at 9:30 PM IST; the profit lands by then.", "quote": "yah jo eksapaayaree hai yahaan par dekho 9 ghante ke baad 9:30 kee eksapaayaree hai", "t": "00:09:06"},
+        {"kind": "stop", "label": "no stop", "tag": "E", "text": "After entry do nothing until the evening - no stop, no touching.", "quote": "beech men kuchh naheen karanaa. koee ungalee naheen karanee", "t": "00:11:49"},
+        {"kind": "exit", "label": "7 PM cut", "tag": "E", "text": "Optional: cut the trade by 7:00 PM IST (before the US open) if you fear a big move; most of the profit is in by then.", "quote": "kaat lo 7:00 baje tak isake andar aapako motaa-motaa prophit aa jaaegaa", "t": "00:11:08"},
+        {"kind": "exit", "label": "long leg", "tag": "I", "text": "The bought next-day option is not expired at the evening; his P&L counts it at its remaining value (22 -> about 15) against the sold option going to zero, i.e. it is closed when the short expires.", "quote": "$ kaa nukasaan hogaa aur $18 kaa prophit hogaa. to net prophit aaegaa $1 kaa", "t": "00:05:35"},
+        {"kind": "adjustment", "label": "bias leg", "tag": "E", "text": "If you think gold may fall to 4240, also sell today's 4240 call and buy tomorrow's 4240 call.", "quote": "aaj men main ise bhee sel maaranaa chaahataa hoon aur kal kaa main ye 42 40 ise baay maar detaa hoon", "t": "00:09:48"},
+        {"kind": "risk", "label": "size", "tag": "E", "text": "He uses 10 XAUT per leg, then shows 1 XAUT per leg; quantity does not matter.", "quote": "aap ek-ek bhee le sakate ho. koee phark naheen parataa", "t": "00:08:23"},
+        {"kind": "entry", "label": "market order", "tag": "E", "text": "He places the order at market; limit orders are allowed for a better price.", "quote": "main ise maarket pe maar rahaa hoon. theek hai? aap log limit pe bhee maar sakate ho", "t": "00:09:06"}
+      ],
+      "gaps": [
+        "entry clock time: 'when you wake up' on Friday; only his example time (about 12:30 IST) is given",
+        "ATM rule when spot sits between strikes (4276 -> 4280: nearest strike or the strike above?)",
+        "second calendar above or below the ATM one is left to the trader; his trade went above (4300)",
+        "the 4240 extra calendar depends on a downside view he never defines",
+        "how and when the bought next-day leg is sold is never said; inferred to be at the short leg's 9:30 PM IST expiry (or with the 7 PM cut)",
+        "the 7 PM IST cut is optional ('if you fear a big move'); no rule for when to use it",
+        "no profit target or stop beyond the defined max loss",
+        "whether the strategy is for other weekdays (he calls it Friday / weekend special)",
+        "fills: he uses market orders; slippage not quantified"
+      ],
+      "similar": "Standard short-dated calendar spread (sell front expiry, buy next expiry, same strike); in this batch the Delta tutorial RhYaJT5Y1G4 only demos 'a kind of calendar' without rules."
+    }
+  ]
+}

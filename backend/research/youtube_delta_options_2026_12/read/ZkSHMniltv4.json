@@ -1,0 +1,57 @@
+{
+  "video": "ZkSHMniltv4",
+  "channel": "Theta Gainers",
+  "title": "0DTE Options Selling on Crypto पूरी Strategy + Live Proof | Theta Gainers",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full. States the entry (every day 9 AM), the contracts (call and put each with premium near $100, same-day 0DTE expiry ending 5:30 PM), the stop (about 100-105% on each leg separately, other leg keeps running) and the time exit (5 PM, not waiting for 5:30).",
+  "gave": "a 09:00 IST BTC 0DTE short strangle, each leg's premium near $100, leg-wise SL 100-105%, exit 17:00 IST, no target",
+  "strategies": [
+    {
+      "name": "BTC 0DTE short strangle at 09:00 IST, each leg ~$100 premium, leg-wise SL 105%, exit 17:00 IST, no TP",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India (data from Delta's API since April 2024; forward test on his own server)",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "the OTM call whose premium is near $100", "expiry": "same day (0DTE daily expiry, ends 5:30 PM)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "the OTM put whose premium is near $100", "expiry": "same day (0DTE daily expiry, ends 5:30 PM)", "ratio": 1}
+      ],
+      "entry": "every day at 9:00 AM (Indian time implied; the daily expiry he names as 5:30 PM)",
+      "stop": "leg-wise: about 100-105% stop on each leg (he wants a leg's loss to be about its premium received); when one leg is stopped the other keeps running",
+      "target": "none stated; legs not stopped are held to the time exit",
+      "time_exit": "exit at 5:00 PM; do not wait for the 5:30 PM expiry",
+      "adjustments": "none (stopped leg is not replaced or rolled)",
+      "reentry": "not stated (one trade a day)",
+      "days": "every day ('evareede'); his statistics count all 365 days of a year (weekends included, inferred)",
+      "sizing": "1 BTC per leg needs about $900 (Rs 1 lakh) margin; start with 0.1 BTC; he suggests ~Rs 2 lakh for 1 BTC; his algo sells as much BTC as 50% of the account balance allows (compounding)",
+      "market_conditions": "none; chose 9 AM-4/5 PM after an hourly study of the lowest-volatility window",
+      "claims": "1-year backtest (Delta data from April 2024, 1 BTC): about Rs 8.41 lakh profit, win rate ~57%, profit factor 2.18, Sharpe 4.64; both legs kept 22% of days, one leg stopped 69%, both stopped 9% (34 days); average entry premium ~100 call / 98 put; forward test from 5 May 2026 about 1 month: ~130% on ~$900 (claims)",
+      "rules": [
+        {"kind": "timeframe", "label": "quiet window", "tag": "E", "text": "His hourly study found the quietest window (theta decays, SLs rarely hit) from about 9:15 to the afternoon.", "quote": "to vo taaim thaa 9:15 se leke dopahar ke lagabhag 34 baje ke aasapaas tak", "t": "00:03:44"},
+        {"kind": "entry", "label": "9 AM", "tag": "E", "text": "Enter at exactly 9:00 AM, selling the call side with premium near $100.", "quote": "theek subah 9:00 baje matalab theek subah 9:00 baje hamen 100 dolars $100 ke niyar kaa preemiyam kol saaid men", "t": "00:04:30"},
+        {"kind": "strike", "label": "$100 premium", "tag": "E", "text": "Sell a call and a put each with premium near $100.", "quote": "$100 ke niyar kaa preemiyam kol saaid men end $100 ke niyar kaa preemiyam put saaid men bechanaa hai", "t": "00:04:30"},
+        {"kind": "entry", "label": "daily recap", "tag": "E", "text": "Recap: every day at 9 AM sell $100 puts and calls with a 105% SL on both sides.", "quote": "evareede et 9 am vee sel $100 puts end kols. ek 105% kaa esael rakhenge donon saaid men", "t": "00:19:23"},
+        {"kind": "expiry", "label": "0DTE", "tag": "I", "text": "Expiry is the daily that ends 5:30 PM the same day (it starts 5:30 PM the previous day): zero days to expiry.", "quote": "vo shaam ko 5:30 staart hotee hai delee vaalee aur agale din shaam ko 5:30 khatm hotee hai", "t": "00:03:03"},
+        {"kind": "expiry", "label": "zero DTE", "tag": "E", "text": "He calls the 9 AM set-up trading zero DTE.", "quote": "iph yoo aar treding jeero de deetee vaalaa matalab subah 9:00 baje se jo mainne ye setaap banaayaa", "t": "00:09:24"},
+        {"kind": "stop", "label": "loss = premium", "tag": "E", "text": "Aim: never lose more on a leg than the premium received.", "quote": "chaahataa hoon ki jo mil rahaa hai utanaa hee jaanaa chaahie. usase jyaadaa kabhee los naa ho.", "t": "00:05:14"},
+        {"kind": "stop", "label": "105% per leg", "tag": "E", "text": "About 105% SL on the call side and 105% on the put side, separately.", "quote": "to mainne in donon pe lagabhag lagabhag 105% ke aasapaas kaa esael lagaa diyaa hai. matalab 105% oph kol saaid, 105% oph put saaid", "t": "00:05:14"},
+        {"kind": "stop", "label": "legs independent", "tag": "E", "text": "If one side's SL hits, the other side keeps running.", "quote": "agar ek saaid kaa esaes hit hotaa hai, doosaree saaid ran karegee. agar doosaree saaid kaa esael hit hotaa hai sekand saaid ran karegee", "t": "00:05:57"},
+        {"kind": "setup", "label": "backtest name", "tag": "E", "text": "The backtested version: short strangle, 100 SL, end-of-day exit, nothing else.", "quote": "short strengal 100 esael eeodee egjit. matalab bilkul sinpal varjan men rakhaa hai mainne", "t": "00:05:14"},
+        {"kind": "exit", "label": "5 PM exit", "tag": "E", "text": "Exit at 5:00 PM; do not wait until 5:30.", "quote": "aur egjit kitane baje? egjit aap 5:00 baje kar sakate ho. 5:30 tak kaa intajaar mat karo.", "t": "00:19:23"},
+        {"kind": "risk", "label": "margin", "tag": "E", "text": "Running both legs at the backtest size needs about Rs 1 lakh, i.e. about $900 margin.", "quote": "yoo vil need ₹1 laakh maarjin. matalab $900 ke aasapaas aapako need paregaa", "t": "00:09:24"},
+        {"kind": "risk", "label": "50% balance", "tag": "E", "text": "His algo compounds: it uses 50% of the account balance and sells as many BTC as that allows.", "quote": "matalab mere men jo bhee bailens rahataa hai usakaa 50% hee ye yooज़ karataa hai aur usake besis pe jitane bitakoin bik sakate hain utane bitakoin ye bechegaa", "t": "00:18:40"},
+        {"kind": "risk", "label": "start 0.1", "tag": "E", "text": "Start with 0.1 BTC.", "quote": "bat main yahee boloongaa ki 0.1 BTC se staart karanaa", "t": "00:18:40"}
+      ],
+      "gaps": [
+        "Strike when no strike has exactly $100 premium: nearest above or below, and on which price (bid, mark); premium per 1 BTC.",
+        "Stop size given as both 100% (backtest name) and 105% (rule); interpreted as a leg's loss of ~100-105% of its premium (leg price about 2.0-2.05x entry) - the speaker never says 'premium doubles'.",
+        "Which price triggers the leg stop (mark vs last vs ask) and check frequency.",
+        "Time zone not spoken in this video (IST implied by the 5:30 PM Delta daily expiry).",
+        "Exit time stated as 5:00 PM in the recap, 'till 5' earlier, a 9-to-4 window elsewhere, and 5:15 in the video chapters; 5:00 PM taken as the spoken rule.",
+        "Weekends not mentioned explicitly (365-day statistics imply daily incl. weekends)."
+      ],
+      "similar": "x0Gq-RFkHSQ is the free-algo deployment of this same 9:00-17:00 0DTE strangle; Mt0uebHIu7s is the evening ATM straddle with combined TP/SL; standard '0DTE short strangle with leg-wise 100% SL'."
+    }
+  ]
+}

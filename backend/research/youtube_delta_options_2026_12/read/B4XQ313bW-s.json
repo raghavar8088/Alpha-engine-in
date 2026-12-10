@@ -1,0 +1,106 @@
+{
+  "video": "B4XQ313bW-s",
+  "channel": "Delta Exchange",
+  "title": "Iron Condor Strategy: How to Limit Your Maximum Loss",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (17 min). Monthly and weekly versions are spoken: sell the OTM call and put at the strangle premium ($1000 monthly, $200 weekly), buy wings at about 40% of that premium, book profit at 5-10% (10% default) and optionally cut at a 5% loss; he says there is no entry timing (any day), with a one-day wait after a booked trade. The daily version (sell ~$100) has no fixed wing rule, and the ETH version is not tradable on the desk, so neither is entered.",
+  "gave": "a BTC iron condor: shorts at the strangle premium ($1000 monthly / $200 weekly), wings at ~40% of that premium, book at 10% (5-10%), optional exit at 5% loss, enter any time, wait a day before re-entering",
+  "strategies": [
+    {
+      "name": "BTC monthly iron condor, sell OTM call+put near $1000 premium, buy wings near $400 (40%), target 10%, optional 5% loss exit",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta (Delta Exchange India BTC options)",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "OTM call with premium near $1000 (example: ~68,000-69,000, spot ~62,000)", "expiry": "monthly (the episode's monthly strangle used next month's expiry)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "OTM put with premium near $1000", "expiry": "monthly, same as the call", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "further OTM call with premium about 40% of the sold one (~$400); same distance on both sides if possible", "expiry": "same monthly", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "further OTM put with premium about 40% of the sold one (~$400; example ~453)", "expiry": "same monthly", "ratio": 1}
+      ],
+      "entry": "no timing: 'no timing calculation for putting it on' - any date, or several at different times; after a booked profit or loss wait about a day for a new range",
+      "stop": "optional and set by the user's risk appetite; his example: with a 10% target, exit at a 5% loss (1:2); the wings cap the maximum loss; exit if the range is already broken and the loss is large",
+      "target": "book profit at 5-10% (10% default; example $15 of a $125 maximum profit)",
+      "time_exit": "not stated; advises against holding to expiry",
+      "adjustments": "none; the user may move the bought legs nearer or farther to suit risk appetite",
+      "reentry": "after booking (profit or loss), wait about a day, then re-enter on the new range",
+      "days": "not stated",
+      "sizing": "example 100 lots on every leg, same lot size on all legs",
+      "market_conditions": "range-bound BTC; protects against sudden 10-20% moves",
+      "claims": "monthly example: max profit ~$125 vs max loss ~$375 per 100 lots (about 1:3); range about 54,000-69,000 (22-24%)",
+      "rules": [
+        {"kind": "setup", "label": "iron condor", "tag": "E", "text": "Sell an OTM call and an OTM put, and also buy hedges on both sides (four legs).", "quote": "donon saaid se oteeem aaut oph d manee kol sel karate ho. aaut oph d manee put sel karate ho. usake baad saath men ham haijes bhee baay karate hain", "t": "00:02:07"},
+        {"kind": "strike", "label": "short $1000", "tag": "E", "text": "Same entry rule as the strangle: monthly, sell the strikes near $1000 premium.", "quote": "rool sem rakhenge ki ₹1000 ke najadeek vaalaa agar manthalee men kaam kar rahaa hoon main to ₹1000 preemiyam ke najadeek vaalaa mujhe bechanaa hai", "t": "00:04:15"},
+        {"kind": "strike", "label": "wings 40%", "tag": "E", "text": "Sell $1000 and buy about $400: spend 40% of the sold premium on each wing.", "quote": "so raphalee ₹1000 kaa bechanaa hai end ₹400 kaa baay karanaa hai. 40% kaa baay karanaa hai. 40% aap kharch kar rahe ho", "t": "00:04:15"},
+        {"kind": "strike", "label": "equal distance", "tag": "I", "text": "Keep the wing distance the same on both sides so the payoff is symmetric (exact equality not always possible).", "quote": "agar aap distens sem rakhoge to donon saaid kaa pe oph chaart sem ho jaaegaa", "t": "00:04:58"},
+        {"kind": "risk", "label": "same lots", "tag": "E", "text": "Same lot size on both sides (example 100 lots).", "quote": "ham lot saaij donon saaid sem kar dete hain yahaan pe", "t": "00:04:58"},
+        {"kind": "risk", "label": "100 lots", "tag": "E", "text": "Example size 100 lots, which everyone can afford.", "quote": "lets go vith 100 lot onalee. bikoज़ 100 lot se sab log kar paaenge", "t": "00:03:33"},
+        {"kind": "expiry", "label": "monthly", "tag": "I", "text": "The strategy is shown on the monthly expiry first (then weekly, then daily).", "quote": "to sapoज़ karo manthalee men kisee ko karanaa hai to jo bhee stretajee gaais main bataaoongaa usako main manthalee men bhee traaee karoongaa", "t": "00:01:26"},
+        {"kind": "entry", "label": "no timing", "tag": "E", "text": "There is no timing rule for putting it on.", "quote": "to best paart ye hai tanmay ki isakaa daalane kaa koee taaiming kaa hisaab kitaab naheen hai", "t": "00:00:02"},
+        {"kind": "entry", "label": "any date", "tag": "E", "text": "Put it on on any date, or keep putting it on at different times.", "quote": "matalab aap ek taareekh ko hee daalo yaa 10 taareekh ko hee daalo yaa main kanteenyooas ye alag-alag taaims pe daalate jaaoon jabhee bhee bitakoin hilataa hai", "t": "00:09:53"},
+        {"kind": "target", "label": "5-10%", "tag": "E", "text": "Always book profit in a 5-10% bracket; do not be greedy.", "quote": "prophit ke kes men hameshaa mainne 5 too 10% kaa braiket rakhaa hai. usase jyaadaa laalach naheen karanaa hai", "t": "00:10:37"},
+        {"kind": "target", "label": "example $15", "tag": "I", "text": "Monthly example: book about $15 out of a ~$125 maximum profit.", "quote": "bat ye maiks los thoड़ee aaegaa jab tak renj naheen kros karegaa. matalab lagabhag $125 men se mujhe $15 kaa", "t": "00:07:08"},
+        {"kind": "stop", "label": "5% loss", "tag": "E", "text": "Example risk-reward: book at 10% and you can exit when a 5% loss comes.", "quote": "ki chalo ham 10% pe buk karenge. to jab 5% kaa los aa rahaa hai to aap nikal bhee sakate ho", "t": "00:07:08"},
+        {"kind": "stop", "label": "no SL technique", "tag": "E", "text": "No stop technique is needed as such (the loss is limited by the wings).", "quote": "to isamen stop los kaa to kuchh teknik naheen kar sakate", "t": "00:07:08"},
+        {"kind": "stop", "label": "risk appetite", "tag": "E", "text": "The loss exit is set by the user's own risk appetite in dollars.", "quote": "to dait iज़ haau dis iज़ totalee dipending on deyar risk epetaait ki kitane dolar kaa los lenaa chaahie unako", "t": "00:13:27"},
+        {"kind": "reentry", "label": "wait a day", "tag": "E", "text": "After a booked profit or loss, wait a day and re-enter on the new range.", "quote": "ek baar aapane prophit buk kar liyaa los ho gayaa usake baad ek din ruk ke aap naee renj ke hisaab se vet karake kar sakate", "t": "00:11:23"}
+      ],
+      "gaps": [
+        "Entry clock time: he says there is no timing (any date); the coder must pick a time and whether to run it continuously.",
+        "Which monthly expiry is not stated here (the strangle episode used next month's).",
+        "Target base: the 5-10% is read as a share of the net credit (maximum profit), from '$15 of $125'; elsewhere he calls '$5 on a ~$100 margin' 5%, so the base (credit vs margin) is not consistent.",
+        "Stop is optional and user-set; only the example '5% loss against a 10% target' is given.",
+        "Wing rule is 'about 40% of the sold premium' ($400 for $1000); exact strike choice when premiums do not match is not defined; he took 453 on the put side in the example.",
+        "No time exit stated; he only says holding to expiry makes the loss bigger and to exit if the range is already broken with a large loss (judgement).",
+        "Price source (mark, last, bid/ask) not stated.",
+        "Daily version: sell about $100, but the example sold ~131-184 and bought ~100-133 'keeping the distance', with no fixed wing rule.",
+        "ETH version (monthly net credit $50-75, no daily) is not on the desk."
+      ],
+      "similar": "Zv8_s1wmw6g's monthly short strangle with the same $1000 short legs, plus wings at 40% premium; YITmmWvQmUo is the ATM (iron fly) version."
+    },
+    {
+      "name": "BTC weekly iron condor (7-10 days out), sell OTM call+put near $200, buy wings near $80 (40%), target 10%, exit ~$2-2.5 loss",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta (Delta Exchange India BTC options)",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "OTM call with premium near $200 (example 287)", "expiry": "weekly about 7-10 days out", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "OTM put with premium near $200", "expiry": "same weekly", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "further OTM call with premium about 40% of the sold one (~$80; example 'about half')", "expiry": "same weekly", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "further OTM put with premium about 40% of the sold one (~$80)", "expiry": "same weekly", "ratio": 1}
+      ],
+      "entry": "no timing (any date); after booking, wait about a day before the next one",
+      "stop": "his weekly example: exit at a loss of about $2-2.5 per 100 lots (printed 'do se aadhaa'); otherwise user-set; wings cap the loss",
+      "target": "about 10% profit, $3-4 per 100 lots on a ~$33 maximum profit",
+      "time_exit": "not stated",
+      "adjustments": "none",
+      "reentry": "after a booked profit wait a day or so for movement and a new range",
+      "days": "not stated",
+      "sizing": "example 100 lots each leg",
+      "market_conditions": "range-bound BTC",
+      "claims": "weekly example: max profit ~$33, margin ~$100 per 100 lots",
+      "rules": [
+        {"kind": "setup", "label": "same as monthly", "tag": "E", "text": "The same construction is applied on the weekly.", "quote": "sem thing aap veekalee men bhee aplaaee kar lete ho", "t": "00:07:52"},
+        {"kind": "strike", "label": "short $200, wing 40%", "tag": "E", "text": "Weekly: sell near $200 and buy about 40% of it, ~$80.", "quote": "veekalee ke kes men hamane 200 pakaraa thaa to usakaa hee 40% ₹80 ke kareeb dhoondhanaa hai mujhe", "t": "00:07:52"},
+        {"kind": "expiry", "label": "7-10 days", "tag": "I", "text": "Weekly example takes the expiry 7-10 days away.", "quote": "sapoज़ karo ham yahaan pe jaate hain veekalee men 10 din baad kee eksapaayaree le rahe hain 7 aath din baad kee", "t": "00:09:13"},
+        {"kind": "strike", "label": "live example", "tag": "I", "text": "Live weekly example: sell around $200 and buy about half of it.", "quote": "to isamen hamako $200 kaa bechanaa hai ham aur isamen agar dekho haaph mil rahaa hai aapako baay kaa", "t": "00:09:13"},
+        {"kind": "entry", "label": "no timing", "tag": "E", "text": "Any date, or repeatedly at different times; no timing rule.", "quote": "matalab aap ek taareekh ko hee daalo yaa 10 taareekh ko hee daalo yaa main kanteenyooas ye alag-alag taaims pe daalate jaaoon jabhee bhee bitakoin hilataa hai", "t": "00:09:53"},
+        {"kind": "target", "label": "10% = $3-4", "tag": "E", "text": "Weekly target roughly 10% profit, $3-4, then exit.", "quote": "end veekalee men bhee isamen raphalee mujhe 10% prophit banaanaa hai. 3 se $4 end is pe nikal jaanaa hai", "t": "00:10:37"},
+        {"kind": "target", "label": "$5 of $33", "tag": "I", "text": "From the $33 maximum profit, take $5-10 when it decays.", "quote": "isamen se $33 men se agar $10 bhee ho gayaa, $5 bhee dake ho gayaa to aap leke nikal sakate ho 5% aa gayaa", "t": "00:09:53"},
+        {"kind": "stop", "label": "~$2-2.5 loss", "tag": "I", "text": "Exit when the loss is about two to two and a half dollars (caption 'do se aadhaa').", "quote": "lagabhag do se aadhaa los ho jaataa hai mujhe. to isase nikal ke baahar jaanaa hai", "t": "00:10:37"},
+        {"kind": "reentry", "label": "wait a day", "tag": "E", "text": "After booking a profit on the weekly, wait a day or so and let the market move.", "quote": "prophit buk karane ke baad veekalee men aaee shud se ek aadh din kaa vet kar leejie. thoraa moovament aane deejie", "t": "00:11:23"}
+      ],
+      "gaps": [
+        "Entry clock time not given (any time).",
+        "Which weekly: '7-10 days away' in the example; no fixed rule.",
+        "Wing: rule says 40% (~$80) but the live example bought 'about half'.",
+        "Stop: the caption 'do se aadhaa' (about $2-2.5 per 100 lots) is garbled; otherwise user-set.",
+        "Target base: $3-4 called 10% fits the $33 maximum profit, but '$5 ... 5%' fits the ~$100 margin.",
+        "Price source and time exit not stated."
+      ],
+      "similar": "Zv8_s1wmw6g weekly strangle ($200 shorts) with 40% wings added; monthly entry above."
+    }
+  ]
+}

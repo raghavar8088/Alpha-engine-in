@@ -1,0 +1,99 @@
+{
+  "video": "LrBXT5C_YYY",
+  "channel": "Optionables",
+  "title": "Bitcoin Options Trading| Iron Condor With a twist | System Trade Modifications Update | Optionables",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full. The modified system states all three rules: same-day expiry, entry 2:00-2:15 PM; sell calls and puts 250 points from the BTC price; buy calls and puts 500 points away at 10% extra quantity; no stop loss; exit by the 5:30 PM settlement. It also restates the previous system in full (2 PM entry, short strangle 750 points away hedged 1,000 points away, 100% stop, 5:30 PM exit). Open: the time zone (IST implied) and the live trade's deviation (short about 150 points away, hedge 200 points beyond it).",
+  "gave": "a Delta Exchange same-day BTC iron condor at 2:00-2:15 PM: short 250 points from spot, long 500 points from spot at 110% quantity, no stop, exit 5:30 PM settlement; plus the prior system (750-point short strangle, 1,000-point hedge, 100% SL, 2 PM-5:30 PM)",
+  "strategies": [
+    {
+      "name": "BTC same-day iron condor 2:00-2:15 PM: short +/-250 pts, long +/-500 pts at 1.1x qty, no SL, exit 5:30 PM",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (BTC daily options, USD premiums, settled 5:30 PM)",
+      "style": "hedged_selling",
+      "structure": "iron condor with 10% extra quantity on the long wings",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "250 points above the BTC price at entry (42,250 with BTC at 42,000)", "expiry": "same day (current-day expiry, settles 5:30 PM)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "250 points below the BTC price at entry (41,750 with BTC at 42,000)", "expiry": "same day", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "500 points above the BTC price at entry (42,500)", "expiry": "same day", "ratio": 1.1},
+        {"side": "buy", "type": "put", "strike": "500 points below the BTC price at entry (41,500)", "expiry": "same day", "ratio": 1.1}
+      ],
+      "entry": "every day between 2:00 and 2:15 PM (time zone not stated; IST implied by the 5:30 PM settlement), on the current-day expiry; strikes computed from the spot/index price at entry",
+      "stop": "none: 'we are not keeping any stop loss'; risk is controlled by position size (lose at most 1-1.5% of capital)",
+      "target": "none set; the max profit is the net credit if all legs expire worthless",
+      "time_exit": "exit by 5:30 PM, when the same-day options settle",
+      "adjustments": "none: 'i won't be adjusting the position as of now'",
+      "reentry": "not stated",
+      "days": "daily expiry, every day; the live trade was on Sunday 27 March 2022",
+      "sizing": "size so that the worst case loses no more than 1-1.5% of capital (max 2% per trade); the live trade sold 600 contracts (0.6 BTC) per short leg and bought 660 per long leg on about $5,000 capital",
+      "market_conditions": "not stated (no filter)",
+      "claims": "about $56 profit on the live day; account grew from about $5,000 to about $5,700 over the weeks of the system",
+      "rules": [
+        {"kind": "expiry", "label": "same day", "tag": "E", "text": "Trade the current-day expiry.", "quote": "initially you start with uh the current day expiry so today is 27th march", "t": "00:10:02"},
+        {"kind": "entry", "label": "2:00-2:15 PM", "tag": "E", "text": "Enter between 2:00 and 2:15 PM, not earlier, because premiums do not decay right away.", "quote": "you take this trade around 2 to 2 15 pm any time between this because immediately premiums won't decay", "t": "00:10:02"},
+        {"kind": "strike", "label": "spot reference", "tag": "E", "text": "Compute the strikes from the spot/index price at entry.", "quote": "we have to check the spot price index price is somewhere around 44 658", "t": "00:10:02"},
+        {"kind": "strike", "label": "short 250", "tag": "E", "text": "Sell the call and the put 250 points from the BTC price.", "quote": "we sell 250 points away option calls and 250 points of your option puts and what we do as a hedge", "t": "00:05:03"},
+        {"kind": "strike", "label": "hedge 500", "tag": "E", "text": "Hedge by buying the call and the put 500 points from the BTC price.", "quote": "we hedge it closely so we buy 500 points away options that is 500 points of equals and find 500 points away puts", "t": "00:05:03"},
+        {"kind": "strike", "label": "example", "tag": "E", "text": "Example: BTC 42,000 at 2 PM, sell the 42,250 call and 41,750 put, buy the 42,500 call and 41,500 put.", "quote": "we are selling to forty two thousand two fifty calls and forty one thousand seven fifty puts", "t": "00:05:44"},
+        {"kind": "entry", "label": "2 PM", "tag": "E", "text": "Entry at 2 PM with strikes taken from the BTC price then.", "quote": "so let us assume bitcoin is trading around 42 000 at 2 pm is the entry", "t": "00:05:03"},
+        {"kind": "setup", "label": "extra hedge", "tag": "E", "text": "Buy 10% more quantity on each long leg than the short leg, so a 5-10% move makes money.", "quote": "buy hedge legs or buy options with 10 extra quantity of the sell options", "t": "00:07:13"},
+        {"kind": "setup", "label": "660 vs 600", "tag": "E", "text": "Example: 600 short calls, 660 long calls.", "quote": "if i buy i'll be buying now 42 500 call option 660 quantity so because 600 quantity is the short options", "t": "00:07:53"},
+        {"kind": "stop", "label": "no stop", "tag": "E", "text": "No stop loss; a closer strike and no stop are the two changes.", "quote": "one we are coming closest strike price and two we are not keeping any stop loss", "t": "00:05:44"},
+        {"kind": "risk", "label": "size cap", "tag": "E", "text": "Size the position so a violent move costs at most 1-1.5% of capital.", "quote": "if market moves violently or if it is out of our range we are not losing one to one 1.5 percent of our capital", "t": "00:06:28"},
+        {"kind": "exit", "label": "5:30 PM", "tag": "E", "text": "No stop; exit by 5:30 PM.", "quote": "so we are not keeping the stop loss and we are exiting it by 5 30 pm", "t": "00:09:21"},
+        {"kind": "adjustment", "label": "none", "tag": "E", "text": "No exits or adjustments before 5:30 PM for now.", "quote": "i won't be exiting or i won't be adjusting the position as of now", "t": "00:09:21"},
+        {"kind": "exit", "label": "settlement", "tag": "I", "text": "The legs are held into the 5:30 PM settlement rather than closed by hand.", "quote": "5 30 pm the trades will be settled yeah i think all my trades are here", "t": "00:15:54"},
+        {"kind": "risk", "label": "max 2%", "tag": "E", "text": "The overall risk rule caps the loss on any trade at 2%.", "quote": "we try to cut our loss with maximum two percent in a particular trade", "t": "00:00:48"}
+      ],
+      "gaps": [
+        "the time zone of 2 PM and 5:30 PM (IST implied: an Indian channel on Delta Exchange, where BTC dailies settle at 17:30 IST)",
+        "rounding when spot is not 250/500 from a listed strike: the live trade had spot 44,658 but he shorted the call priced 72-75 (about 44,800) and bought the hedge 'some 200 points away' from the short, not 500 from spot",
+        "the put strikes in the live trade were not stated",
+        "the exact quantity formula: '1-1.5% of capital' worst case; 600 contracts on about $5,000 in the live trade",
+        "order type: he used market orders and started about $14-15 down from slippage",
+        "whether to skip a day for news or volatility: no filter given"
+      ],
+      "similar": "The modified version of the old system in the next entry (closer 250/500 strikes and no stop instead of a 750/1,000 strangle with 100% SL). Edward Kay's iron condors (ZtRIblmQr44, xxFQBKvKQu8) place the shorts at chart bounds or delta ~0.1 instead of fixed distances."
+    },
+    {
+      "name": "BTC same-day hedged short strangle 2 PM: short +/-750 pts, long +/-1,000 pts, 100% SL on shorts, exit 5:30 PM",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (BTC daily options)",
+      "style": "hedged_selling",
+      "structure": "short strangle hedged with further OTM longs (iron condor shape) with a leg-wise 100% stop",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "about 750 points above the BTC price", "expiry": "same day (daily expiry)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "about 750 points below the BTC price", "expiry": "same day", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "about 1,000 points above the BTC price", "expiry": "same day", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "about 1,000 points below the BTC price", "expiry": "same day", "ratio": 1}
+      ],
+      "entry": "around 2 PM (time zone not stated; IST implied)",
+      "stop": "100% stop on each short option (the premium doubling; e.g. a $20-25 premium stopped around $40)",
+      "target": "not stated (keep the premium)",
+      "time_exit": "around 5:30 PM",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "daily expiry",
+      "sizing": "not stated for this version beyond the channel's max 2% loss per trade",
+      "market_conditions": "not stated",
+      "claims": "P&L shared in an earlier video; he dropped it because a 0.5-1% BTC move triggered the 100% stop on the 750-point short and the option then went to zero",
+      "rules": [
+        {"kind": "entry", "label": "2 PM-5:30 PM", "tag": "E", "text": "Enter around 2 PM and exit around 5:30 PM.", "quote": "the entry for the strategy what we had deployed was around uh 2 pm and exit was around 5 30", "t": "00:02:17"},
+        {"kind": "strike", "label": "750 / 1,000", "tag": "E", "text": "Sell options about 750 points from the BTC price; hedge with options 1,000 points away.", "quote": "strike price were around 750 point away option based on the bitcoin price and we used to hedge it with thousand point away option", "t": "00:02:59"},
+        {"kind": "stop", "label": "100% SL", "tag": "E", "text": "A 100% stop loss on the short options.", "quote": "entry was 2 pm exit was around 5 30 p.m and uh stop losses of the options were around 100", "t": "00:03:40"},
+        {"kind": "setup", "label": "summary", "tag": "E", "text": "Restated: sell 750-point OTM options with a 100% stop, hedged with 1,000-point options.", "quote": "previous system was simple sell out of money option of 750 points away and keep 100 stop loss then you also hedge it with a thousand points away option", "t": "00:08:36"},
+        {"kind": "stop", "label": "stop level", "tag": "I", "text": "100% means the stop sits at double the short premium (about $40 on a $20-25 premium).", "quote": "it is used to be around somewhere around 20 to 25 dollars and 100 percent of it is around 40", "t": "00:04:22"}
+      ],
+      "gaps": [
+        "the time zone (IST implied)",
+        "whether the long hedge is closed when a short leg's stop hits",
+        "whether a stop is on the bid/ask, the mark, or the last price",
+        "rounding to the nearest listed strike for 750 and 1,000 points",
+        "position size",
+        "whether the stopped leg is re-entered"
+      ],
+      "similar": "The predecessor of the first entry (same 2 PM-5:30 PM window and same-day expiry, but further strikes and a 100% stop). Close to the standard Indian intraday hedged short strangle with leg-wise SL."
+    }
+  ]
+}

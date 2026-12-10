@@ -1,0 +1,60 @@
+{
+  "video": "2f4EEUYsIMg",
+  "channel": "Theta Gainers",
+  "title": "Intraday Options Trading in Bitcoin Options | Theta Gainers",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full. Live trade presented as his every-day method: sell the ATM call and put when the new daily contracts open at 5:30 PM, combined-premium stop (1860 -> 2100 in the worked trade), re-enter if the same strikes' total falls back below the entry level (2-3 times max), otherwise hold to the next day's 5:30 PM expiry; the stop size is shown only as this trade's number.",
+  "gave": "a BTC ATM short straddle sold at the 17:30 IST daily-contract open, combined SL 2100 on 1860 credit (~+13%), re-entry below 1800-1860 up to 2-3 times, hold to next-day 17:30 expiry",
+  "strategies": [
+    {
+      "name": "BTC daily ATM short straddle at 17:30 IST open, combined SL 1860->2100, re-enter below credit (max 2-3), expiry",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India",
+      "style": "selling",
+      "structure": "short straddle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "ATM (96,200 with BTC at 96,223)", "expiry": "the daily that opened at 5:30 PM and expires 5:30 PM the next day", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "ATM (same strike)", "expiry": "the daily that opened at 5:30 PM and expires 5:30 PM the next day", "ratio": 1}
+      ],
+      "entry": "every day when the new daily contracts open at 5:30 PM (IST); limit orders at the best bid, not market orders",
+      "stop": "combined premium of the two legs: worked trade sold for ~1860 total, exit if the total reaches 2100 (~+240, ~13%)",
+      "target": "none fixed; while the total stays below ~1800 he 'brings it down $100 at a time' (stop trailed, step not defined)",
+      "time_exit": "hold until the expiry at 5:30 PM the next day",
+      "adjustments": "none (both legs exit together)",
+      "reentry": "if the same strikes' total premium comes back below the entry level (1800 / 1860), sell again; do this at most 2-3 times",
+      "days": "every day ('evaree de')",
+      "sizing": "2 BTC each leg in the live trade; says 0.2 BTC works the same; portfolio margin mode on",
+      "market_conditions": "non-directional; a rise of the straddle price means a one-sided move / higher volatility, so exit",
+      "claims": "no results; says 50,000 on ~3.2 lakh margin in a day would be 15-20% of capital (claim)",
+      "rules": [
+        {"kind": "expiry", "label": "daily open", "tag": "E", "text": "Daily-expiry contracts open at 5:30 PM and expire 5:30 PM the next day; he trades within that one day.", "quote": "5:30 baje opshans ke kaantraikt opan hote hain delee eksapaayaree vaale aur kal 5:30 baje eksapaayar ho jaaenge aur main isee ek din men tred karanaa chaahataa hoon", "t": "00:01:26"},
+        {"kind": "entry", "label": "at 17:30 open", "tag": "I", "text": "Enters right as the next day's contracts open at 5:30.", "quote": "abhee-abhee kal ke kaantraikts opan hue hain matalab 13 pheb ke kaantraikt aaj opan ho chuke hain abhee isee vakt 5:30 pe", "t": "00:00:46"},
+        {"kind": "entry", "label": "every day", "tag": "E", "text": "He will sell this on the daily expiry every day.", "quote": "end aaee vil traaee too sel it aur ye cheej men delee eksapaayaree pe evaree de karoongaa", "t": "00:10:37"},
+        {"kind": "strike", "label": "ATM", "tag": "E", "text": "Strike = the at-the-money strike (96,200 with BTC at 96,223).", "quote": "isakaa matalab jo et d manee hogaa vo kahaan pe hogaa ye ye jo aapako skreen men dikh rahaa hai 962 isakaa et d manee hai", "t": "00:02:53"},
+        {"kind": "setup", "label": "straddle", "tag": "E", "text": "Sell the ATM straddle to use its range.", "quote": "to main isee stedal kaa phaayadaa uthaane kaa traaee kar rahaa hoon", "t": "00:03:35"},
+        {"kind": "entry", "label": "limit at bid", "tag": "I", "text": "Sell each leg with a limit at the best bid instead of a market order (spread cost).", "quote": "to sel kie mainne do lot put best bid 920 kee aa rahee hai", "t": "00:04:58"},
+        {"kind": "stop", "label": "combined", "tag": "E", "text": "Work on the combined (total) premium of what was sold, not each leg.", "quote": "ham total pe vark karenge total matalab jo mainne bechaa hai", "t": "00:09:57"},
+        {"kind": "stop", "label": "1860->2100", "tag": "I", "text": "Worked trade: ~1860 total premium collected; SL when the total reaches 2100.", "quote": "1860 kaa preemiyam mere paas hai aur main isamen ek esael leke chal letaa hoon jaise ki phor egjaanpal le lete hain 2100", "t": "00:09:57"},
+        {"kind": "stop", "label": "restated", "tag": "E", "text": "If the total rises above 1860 and reaches 2100, exit the trade.", "quote": "agar vo 1860 ke oopar jaane lagataa hai aur 2100 tak pahunch jaataa hai total praaising to main is tred se egjit ho jaaoongaa", "t": "00:18:23"},
+        {"kind": "reentry", "label": "below 1800", "tag": "E", "text": "Re-enter if the same two strikes' total falls back below 1800.", "quote": "aaee vil reeentar agen agar inheen donon sem straaik kaa praais jo total hai vah 1800 ke", "t": "00:09:57"},
+        {"kind": "reentry", "label": "below 1860", "tag": "E", "text": "Re-enter when the same strike's total comes back below 1860 (market went and reversed).", "quote": "straaik agar vah 1860 ke neeche aataa hai to isakaa matalab yah huaa hai ki maarket ap yaa daaun kaheen gaee thee", "t": "00:19:05"},
+        {"kind": "reentry", "label": "max 2-3", "tag": "E", "text": "Do the stop-and-re-enter cycle only 2-3 times.", "quote": "is cheej ko main do se teen baar me bee do do se teen baar hee karoongaa", "t": "00:15:31"},
+        {"kind": "exit", "label": "to 17:30 next", "tag": "E", "text": "The trade is held until 5:30 tomorrow.", "quote": "abhee ye tred mainne daalee hai ye kal 5:30 tak ke lie hai", "t": "00:12:43"},
+        {"kind": "target", "label": "trail $100", "tag": "E", "text": "If it stays below 1800, keep bringing it down $100 at a time.", "quote": "agar ye 1800 ke neeche hee rahee to dheere-dheere karake ham 100 100 100 100 aise dolar karake neeche ko laate rahenge", "t": "00:12:43"},
+        {"kind": "risk", "label": "size", "tag": "E", "text": "He trades 2 BTC; 0.2 BTC works the same.", "quote": "bat yoo kain doo it phrom point too beeteesee aalso koee phark naheen parane vaalaa hai", "t": "00:13:23"}
+      ],
+      "gaps": [
+        "Stop size as a general rule: only the worked numbers (1860 -> 2100, ~+13%) are given; earlier he also says '$100 above' - no percent or formula.",
+        "Re-entry level stated as both 1800 and 1860 (the entry credit); which one is not settled.",
+        "The trailing 'bring it down $100 at a time' is not defined (what moves - the stop level? - and on what trigger).",
+        "Whether a re-entry uses the same strikes (he says 'same strike') even if ATM has moved - stated as same strikes; whether a new stop is set relative to the new fill.",
+        "Exact entry minute (contracts open 17:30 IST; he placed it shortly after).",
+        "Which price the combined stop watches (mark / LTP; he points at mark price and LTP).",
+        "His '$300 loss on ~$4000' does not match 2 BTC x 240; position-level dollars unclear.",
+        "He says it is his first day running it (live experiment)."
+      ],
+      "similar": "Mt0uebHIu7s (same channel): evening ATM daily straddle to next-day expiry, but 18-19 IST entry with 50% TP and 100% combined SL and no re-entry; resembles his Bank Nifty combined-premium straddle with SL and re-entry."
+    }
+  ]
+}

@@ -14,7 +14,7 @@ import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { SOURCE_LABEL, type Account, type Summary } from "./PaperDesk";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
-import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
+import { DAYS_NOTE, DXO_START, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
 import { DeltaAddPick, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
@@ -71,11 +71,11 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["youtube_gold_scalp", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
-const studyLabel = (s: string) => (s === "youtube_gold_scalp" ? "Gold scalping list · Version 2" : s === "youtube_gold_100" ? "YouTube 100 Strategies" : s === "youtube_gold_50" ? "YouTube 50 Strategies" : s === "youtube_v2" ? "Version 2 · 100-channel Indian list" : s === "youtube_gold_v2" ? "Version 2 · 100-channel gold list" : s === "youtube_index_v2" ? "Version 2 · 100-channel index option-buying list" : s === "youtube_gold" ? "Gold strategies v2 · 20 channels (21-40)" : s === "youtube_traderoom" ? "The Trade Room (new)" : s === "youtube_shortlist" ? "Channel shortlist (new)" : s === "youtube_channels20" ? "20 channels" : SOURCE_LABEL[s] ?? s.replace(/^youtube_/, "YouTube ").replace(/_/g, " "));
+const studyLabel = (s: string) => (s === "youtube_gold_scalp" ? "Gold scalping list · Version 2" : s === "youtube_delta_options" ? "Options on Delta (YouTube)" : s === "youtube_gold_100" ? "YouTube 100 Strategies" : s === "youtube_gold_50" ? "YouTube 50 Strategies" : s === "youtube_v2" ? "Version 2 · 100-channel Indian list" : s === "youtube_gold_v2" ? "Version 2 · 100-channel gold list" : s === "youtube_index_v2" ? "Version 2 · 100-channel index option-buying list" : s === "youtube_gold" ? "Gold strategies v2 · 20 channels (21-40)" : s === "youtube_traderoom" ? "The Trade Room (new)" : s === "youtube_shortlist" ? "Channel shortlist (new)" : s === "youtube_channels20" ? "20 channels" : SOURCE_LABEL[s] ?? s.replace(/^youtube_/, "YouTube ").replace(/_/g, " "));
 
 const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
   in_options: {
@@ -95,12 +95,12 @@ const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
   },
   crypto: {
     label: "Crypto",
-    feeds: ["BTCUSD", "ETHUSD"],
+    feeds: ["BTCUSD", "ETHUSD", "BTC_OPT"],
     note: "Bitcoin from Delta Exchange India: the BTCUSD perpetual's 1-minute candles, read every 2 minutes, with Delta's taker fee (0.05% plus 18% GST a side), half a $1 spread and 2 bp of slippage. The order-flow strategies (CP-14, CP-15) also need Delta's live trade feed, recorded minute by minute. Ether (Delta ETHUSD, 0.01 contracts) is NJ-33's comparison market and DR-04's own market.",
   },
   gold: {
     label: "Gold",
-    feeds: ["XAUUSD", "XAGUSD"],
+    feeds: ["XAUUSD", "XAGUSD", "XAUT_OPT"],
     note: "Gold from Delta Exchange India: the XAUTUSD perpetual (Tether Gold, one token per troy ounce), read every 2 minutes, with Delta's fee (0.01% plus 18% GST a side), a $0.02 half spread and $0.10 of slippage. XAUTUSD trades every day, but these strategies follow the gold market's week, as they were tested: nothing trades from Friday 17:00 to Sunday 17:00 New York. Silver (Yahoo) is only CP-24's comparison market.",
   },
   global: {
@@ -134,6 +134,7 @@ const FEED_NAME: Record<string, string> = {
   NIFTY: "Nifty 50", BANKNIFTY: "Nifty Bank", NIFTY_D: "Nifty 50 daily", NSE: "NSE stocks", NSED: "NSE stocks daily", BTCUSD: "Bitcoin", ETHUSD: "Ether",
   XAUUSD: "Gold", XAGUSD: "Silver", EURUSD: "EUR/USD", GBPUSD: "GBP/USD", NAS100: "Nasdaq 100", AAPL: "Apple",
   SPX500_D: "S&P 500 daily", NAS100_D: "Nasdaq 100 daily",
+  BTC_OPT: "Bitcoin options (Delta)", XAUT_OPT: "Gold options (Delta XAUT)",
 };
 const STATE: Record<string, { label: string; cls: string; rank: number }> = {
   "in trade": { label: "In a trade", cls: "trade", rank: 0 },
@@ -147,7 +148,10 @@ const STATE: Record<string, { label: string; cls: string; rank: number }> = {
   error: { label: "Error", cls: "bad", rank: 6 },
 };
 const REASON: Record<string, string> = { stop: "Stop", stop_gap: "Stop (gap)", be_stop: "Breakeven stop", target: "Target", time: "Session end",
-  exit_signal: "Exit signal", vwap_trail: "VWAP trail", open: "Open" };
+  exit_signal: "Exit signal", vwap_trail: "VWAP trail", open: "Open",
+  // the Delta-options books (dx_engine): a position's last leg's reason
+  "time exit": "Time exit", expiry: "Expiry", "trailing stop": "Trailing stop", "3x roll": "Roll",
+  "moving-average order changed": "MA order changed", "sold calls expired": "Short calls expired" };
 const STALE_DESK_MIN = 15;
 const ACTIVE = ["live", "running", "in trade"];
 
@@ -384,7 +388,12 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   return (
     <div className="sg-seg">
       <p className="sg-note">{def.note}</p>
-      {seg === "crypto" && btcStart ? (
+      {study === "youtube_delta_options" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">Since {istTime(Date.parse(DXO_START) / 1000)} IST</span>
+          <span>{`These option strategies trade forward from ${istTime(Date.parse(DXO_START) / 1000)} IST on Delta Exchange India's real ${seg === "gold" ? "XAUT" : "BTC"} option quotes, recorded every minute by the desk (best bid and ask of every strike); nothing before that is back-filled, and none of them was backtested.`}</span>
+        </div>
+      ) : seg === "crypto" && btcStart ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">Since {istTime(btcStart)} IST</span>
           <span>{`The bitcoin strategies trade forward from ${istTime(btcStart)} IST on Delta Exchange's live candles; nothing before that is back-filled. The daily Fear & Greed book (CP-29) starts with the others${paperStart ? ` on ${day(paperStart)}` : ""}.${shStart ? ` The Sniper-headshot books (SH-00 to SH-04) start at ${istTime(shStart)} IST, also flat and with nothing back-filled.` : ""}`}</span>

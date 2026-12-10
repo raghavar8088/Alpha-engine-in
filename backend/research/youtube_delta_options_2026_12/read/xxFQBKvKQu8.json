@@ -1,0 +1,94 @@
+{
+  "video": "xxFQBKvKQu8",
+  "channel": "Edward Kay",
+  "title": "43% Return in 24 Hours With 0DTE Options Trading",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. There are two 0DTE examples, each held to expiry. (1) A bull put credit spread: short put at the strike just below spot, long put $1,500 lower, opened at 8:00 a.m. (no time zone) when the trader 'assumes' BTC keeps rising after a 'strong rally' and a 'nice bullish pattern with three green candles' (no timeframe), a judgement call. (2) An iron condor: short put at a chart support he picks by eye and short call at an 'upper bound' he never defines, $500 wings. Neither gives an objective entry or a strike rule for every leg.",
+  "gave": "two 0DTE BTC ideas held to expiry: a bullish put credit spread (short the strike just below spot, long $1,500 lower) and a low-volatility iron condor (shorts at support and an upper bound, $500 wings); claims 43% and 41% in a day",
+  "strategies": [
+    {
+      "name": "BTC 0DTE bull put spread at 8:00 a.m. after a rally: short put just below spot, long $1,500 lower, to expiry",
+      "underlying_taught": "BTC",
+      "market_origin": "Deribit / Bybit (USD premiums shown)",
+      "style": "spread",
+      "structure": "bull put credit spread",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "the strike just below the current price ($69,500 with BTC at $69,500)", "expiry": "0DTE (expires in less than 24 hours)", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "a lower strike: $68,000 in the example ($1,500 below the short); no rule stated", "expiry": "same 0DTE expiry", "ratio": 1}
+      ],
+      "entry": "at 8:00 a.m. (no time zone) when the trader expects BTC to keep rising after a strong rally with a bullish pattern of three green candles",
+      "stop": "not stated (loss capped by the long put)",
+      "target": "keep the full credit when both puts expire worthless",
+      "time_exit": "held to expiry (both puts expired worthless in the example)",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "1 BTC per leg in the example (credit $452, capital at risk $1,048)",
+      "market_conditions": "bullish: BTC in a strong rally",
+      "claims": "43% return in one day ($452 on $1,048 at risk)",
+      "rules": [
+        {"kind": "expiry", "label": "0DTE", "tag": "E", "text": "Trade options that expire in less than 24 hours.", "quote": "zero DTE options means zero day to expiry options. So, that means options that expire in a less than 24 hours", "t": "00:00:03"},
+        {"kind": "setup", "label": "bullish pattern", "tag": "I", "text": "The setup is a strong BTC rally with a bullish pattern of three green candles (timeframe not stated).", "quote": "strong rally. And also here we can see a nice bullish pattern with three green candles", "t": "00:01:29"},
+        {"kind": "entry", "label": "8 a.m.", "tag": "I", "text": "The example trade opens at 8:00 a.m. on a view that BTC keeps rising.", "quote": "trader at 8:00 a.m. assumes that the price of Bitcoin will continue to increase", "t": "00:01:29"},
+        {"kind": "expiry", "label": "chain", "tag": "E", "text": "Open the chain with less than 24 hours to expiry.", "quote": "trader opened the option chain with time to expiry less than 24 hours. So, zero DTE options", "t": "00:01:29"},
+        {"kind": "strike", "label": "short put", "tag": "E", "text": "Sell the put at the strike just below the current price ($69,500 with BTC at $69,500).", "quote": "trader looks directly at the strike price which is below the current market price. And in this case, this is a strike price of $69,500", "t": "00:01:29"},
+        {"kind": "strike", "label": "long put", "tag": "I", "text": "Buy a put $1,500 lower ($68,000) for the same quantity.", "quote": "looking at the strike price of buy one put option at the strike price of $68,000 and pays for that $417", "t": "00:02:15"},
+        {"kind": "exit", "label": "expiry", "tag": "I", "text": "Held to expiry; both puts expired worthless and the credit was kept.", "quote": "Bitcoin price was higher than the both put options, both of them expired worthless. As a result, trader makes profit of $452", "t": "00:04:55"}
+      ],
+      "gaps": [
+        "an objective bullish trigger: 'strong rally' and 'three green candles' with no timeframe or size",
+        "the time zone of 8:00 a.m., and whether 8:00 a.m. is a rule or only the example's time",
+        "the spread width: $1,500 in the example, no rule",
+        "a stop or early exit: never mentioned",
+        "sizing beyond 1 BTC per leg",
+        "the expiry time of the 0DTE contract (not stated)"
+      ],
+      "similar": "Standard 0DTE bull put credit spread. The put half of his own 0DTE iron condor (next entry), but placed just below spot on a bullish view rather than at support."
+    },
+    {
+      "name": "BTC 0DTE iron condor on low vol: short put at support, short call at range top, $500 wings, to expiry",
+      "underlying_taught": "BTC",
+      "market_origin": "Deribit / Bybit (USD premiums shown)",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "a support level the price often bounces from ($66,500)", "expiry": "0DTE (about 24 hours)", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "$500 below the short put ($66,000)", "expiry": "same", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "the expected upper bound of the 24-hour range ($69,000); how it is chosen is not stated", "expiry": "same", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "$500 above the short call ($69,500)", "expiry": "same", "ratio": 1}
+      ],
+      "entry": "on a low-volatility, sideways day; no clock time or objective trigger stated",
+      "stop": "not stated (loss capped by the wings: $353 for 1 BTC)",
+      "target": "keep the full credit when all legs expire worthless",
+      "time_exit": "held to expiry (BTC touched both bounds intraday but expired in between)",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "low-volatility days; he names summer and holiday periods like December",
+      "sizing": "1 BTC per leg; can be raised (e.g. 5 BTC) for more premium and more risk",
+      "market_conditions": "low volatility, sideways price",
+      "claims": "over 41% return in one day ($147 credit on $353 at risk)",
+      "rules": [
+        {"kind": "setup", "label": "low vol", "tag": "E", "text": "Use it when volatility is low and price is moving sideways.", "quote": "this strategy is best suited when there is a low volatility in the market and the price is tends to move sideways", "t": "00:06:23"},
+        {"kind": "strike", "label": "support", "tag": "I", "text": "The short put goes at a support level the price often bounces from ($66,500).", "quote": "the Bitcoin price very often bounce back from the price level of $66,500. And trader decides to use this information", "t": "00:07:04"},
+        {"kind": "setup", "label": "range", "tag": "E", "text": "The trade profits if BTC expires between the two short strikes after about 24 hours.", "quote": "if the Bitcoin price after 24 hours will stay somewhere in between $69,000 and $66,500, trader will make a profit", "t": "00:07:45"},
+        {"kind": "strike", "label": "short put", "tag": "I", "text": "Sell the $66,500 put.", "quote": "trader opened the option chain and start to execute this strategy. And first of all, trader sells $66,500 put option", "t": "00:07:45"},
+        {"kind": "strike", "label": "long put", "tag": "I", "text": "Buy the $66,000 put.", "quote": "the trader buys a put option with a strike price of $66,000", "t": "00:08:26"},
+        {"kind": "strike", "label": "short call", "tag": "I", "text": "Sell the $69,000 call.", "quote": "trader sells a call option with a strike price of $69,000", "t": "00:08:26"},
+        {"kind": "strike", "label": "long call", "tag": "I", "text": "Buy the $69,500 call, same quantity.", "quote": "Immediately after, trader buys a call option with a strike price of $69,500. Exactly the same quantity of one call option", "t": "00:09:46"},
+        {"kind": "strike", "label": "$500 wings", "tag": "I", "text": "Each wing is $500 from its short strike.", "quote": "because the difference between the strike prices on puts and calls is equal to $500", "t": "00:10:27"},
+        {"kind": "exit", "label": "expiry", "tag": "I", "text": "Held to expiry; all four legs expired worthless and the full premium was kept.", "quote": "all put options and all call options expires worthless. And as a result, trader keeps the full premium that he received in the beginning", "t": "00:11:48"}
+      ],
+      "gaps": [
+        "how the support level is found (timeframe, lookback); picked by eye",
+        "how the upper bound ($69,000) is chosen: never explained",
+        "the spot price at entry (not stated) and so the short strikes' distance from it",
+        "an objective low-volatility filter",
+        "entry clock time",
+        "wing width: $500 in the example, no rule",
+        "a stop: never mentioned"
+      ],
+      "similar": "His next-day iron condor in ZtRIblmQr44 (channel bounds checked by delta ~0.1, $1,000 wings). Optionables' LrBXT5C_YYY uses fixed 250/500-point distances instead of support."
+    }
+  ]
+}

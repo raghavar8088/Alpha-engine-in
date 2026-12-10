@@ -1,0 +1,10 @@
+{
+  "video": "SjL_EXh-UUQ",
+  "channel": "Options Insight",
+  "title": "Crypto Options Trading Strategies for Developing Trends in Bitcoin & Ethereum",
+  "language": "en",
+  "verdict": "concept",
+  "why": "Read in full (10 min). A weekly market commentary (13 Jul 2023) on BTC/ETH realised vs implied vol, term structure, ETH-BTC vol spread, skew, block flows and dealer gamma positioning; the only trade leanings - gamma sellers 'harvesting a bit of risk premium' and a possible ETH 'play the pin' around 1900 - come with no structure, strike, expiry, entry or exit, and the pin idea rests on dealer gamma positioning and block flows the desk does not have.",
+  "gave": "market colour: variance risk premium back to ~10 vol points (good for gamma sellers), front-end vols falling, skew swings, observed block trades (calls, call spreads, a 1x2 put ratio), dealer gamma positioning; no repeatable rule",
+  "strategies": []
+}

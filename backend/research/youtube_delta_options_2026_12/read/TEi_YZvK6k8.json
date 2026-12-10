@@ -1,0 +1,10 @@
+{
+  "video": "TEi_YZvK6k8",
+  "channel": "AlgoTest",
+  "title": "Algo Trading Strategies for Bitcoin Options Selling | Backtest + Live Result",
+  "language": "hi",
+  "verdict": "blocked",
+  "why": "Read in full (7 min). The only strategy is 'Auriga BTC Coded 1', a premium Crypto Bazar algo by Auriga Quantrade unlocked for Rs 2000/month; the video says only that it is an intraday BTC option-selling algo with leg-wise SL and target, no overall SL/target, several re-entry rules, 10 lots, portfolio margin - its entry time, strikes, expiry, SL/target % and re-entry rules are never shown, so the paid strategy's rules are hidden. No other strategy's rules are shown.",
+  "gave": "a marketplace walkthrough of a paid intraday BTC option-selling algo (10 lots, leg-wise SL + target, re-entry logic), backtested ~1.5 years on Delta data with charges, GST and 5% slippage; rules locked behind the subscription",
+  "strategies": []
+}

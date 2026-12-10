@@ -1,0 +1,68 @@
+{
+  "video": "ZNtE_tkycvw",
+  "channel": "Delta Exchange",
+  "title": "BTC Daily Expiry Option Selling Setup | 11 PM Expiry Strategy | Part 2",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (9 min). States entry 11:00 PM and exit 5:15 PM, sell the 15 OTM put and 15 OTM call of the BTC daily expiry (ATM taken from futures), 100% SL on each leg with leg-wise (partial) exit, and two re-cost re-entries. It is part 2 of dK3FCfA6PcI and changes part 1's rules: entry 11:30 PM -> 11:00 PM, SL 50% -> 100%, re-entries 4 -> 2 (he says part 1 had too many re-entries); he still calls 11:30 PM 'an option' and 11 PM the choice for fewer trades.",
+  "gave": "a BTC daily-expiry short strangle sold at 11:00 PM (IST), 15 OTM put + call (ATM from futures), 100% leg-wise SL, 2 re-cost re-entries, time exit 5:15 PM next day",
+  "strategies": [
+    {
+      "name": "BTC daily-expiry short strangle, 15 OTM put+call, entry 23:00 IST, 100% leg SL, 2 re-cost re-entries, exit 17:15",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India BTC options, backtested and automated on AlgoTest",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "15 OTM ('15 oteeem straaik', AlgoTest strike type; ATM measured on the futures underlying, not cash)", "expiry": "daily expiry (not weekly or monthly); the one expiring 5:30 PM the next day", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "15 OTM, symmetric to the put ('simitrikalee 15 oteeem')", "expiry": "same daily expiry", "ratio": 1}
+      ],
+      "entry": "11:00 PM at night (no zone spoken; the description's 'exit before 5:30 PM expiry' = 17:30 IST, so IST); strategy type intraday in AlgoTest; no chart or premium condition",
+      "stop": "leg-wise: 100% of each leg's sold premium (SL at 2x entry premium); partial booking, so one leg's SL does not close the other; trade monitoring 'on candle close' in the AlgoTest execution settings",
+      "target": "not stated (legs not stopped are held to the 5:15 PM time exit)",
+      "time_exit": "5:15 PM next day (cover at 5:15, before the 5:30 PM daily expiry)",
+      "adjustments": "not stated",
+      "reentry": "re-cost re-entry, 2 times: after a leg's SL, sell it again when its premium returns to the original entry price (re-cost; he says RE-momentum and RE-ASAP also exist but re-cost gives the best results)",
+      "days": "every night; no weekday or weekend filter stated; be patient if the Asia session is volatile",
+      "sizing": "1000 lots per leg in the backtest (1 BTC on Delta); start forward tests with small lots",
+      "market_conditions": "rationale: the US market opens 7 PM (summer) / 8 PM (winter); by 10-11 PM its volatile morning session is done and far OTM premiums start to decay overnight; best when the market does not trend hard one way (a one-way move inflates that side's premium)",
+      "claims": "AlgoTest backtest with 5% slippage, taxes and charges: 2025 (June to December) profit 36000, RoMDD 8.71; 2026 to June about 2 lakh profit, RoMDD 5.41; overall profit printed as 56000, average profit per trade 1400, average win 4300, average loss 5400, max drawdown 84,000, win streak 12, max trades in drawdown 42, risk-reward and expectancy printed as '79' and '26'; example 10 June: sold the $58,000 put at about $1 and the 64,800 call at about $3, both kept. Caption numbers do not fully agree.",
+      "rules": [
+        {"kind": "reentry", "label": "fewer re-entries", "tag": "E", "text": "Change from part 1 (11:30 PM): part 1 had too many re-cost entries, so this version uses fewer.", "quote": "to is partikular veediyo men jo aap elgo dekhenge usamen rikos entreej hamane thoड़e se kam kie hain", "t": "00:00:02"},
+        {"kind": "setup", "label": "BTC daily", "tag": "E", "text": "Traded on bitcoin, using the daily expiries.", "quote": "nanbar van bitakoin pe ye tred ran hogee. nanbar sekand is tred men vee vil yooज़ dee delee eksapaayareej", "t": "00:00:42"},
+        {"kind": "expiry", "label": "daily only", "tag": "E", "text": "Not the weekly or monthly expiries, only the daily ones.", "quote": "vee vil not yooज़ dee veekalee end manthalee eksapaayareeज़ bat redar d delee eksapaayareeज़", "t": "00:00:42"},
+        {"kind": "session", "label": "night entry", "tag": "E", "text": "The strategy trades at night, around 11 PM.", "quote": "dait dis stretajeeज़ goज़ in d naait. to naait men 11 PM ke aasapaas kaheen naa kaheen isake treds jaaenge", "t": "00:00:42"},
+        {"kind": "session", "label": "Asia session", "tag": "E", "text": "If the Asia session is volatile, stay patient with the trade (no extra exit).", "quote": "to yoo haiv too aalso andarastaind ki maarket thoड़aa saa agar eshiyaa seshan men voletaail rahataa hai to vee haiv too bee", "t": "00:00:42"},
+        {"kind": "entry", "label": "entry/exit", "tag": "E", "text": "Intraday strategy type, entry at 11:00 PM, exit at 5:15 PM.", "quote": "stretajee taaip rahegaa intraade entree taaiming rahegee 11:00 PM par end egjit taaiming rahegee 5:15 PM par", "t": "00:02:05"},
+        {"kind": "strike", "label": "futures ATM", "tag": "E", "text": "The underlying used (for ATM/strike selection) is the futures, not the cash index.", "quote": "hameshaa ham jo andaralaain yooज़ karate hain vee yooज़ d phyoochars vee doo not yooज़ d kaish andaralaain", "t": "00:02:05"},
+        {"kind": "stop", "label": "partial", "tag": "E", "text": "Leg-wise partial booking, not complete booking (one leg's SL must not close the whole strategy).", "quote": "leg vaaiज़ agar aap dekhoge to leg vaaiज़ ham paarshiyal buking hee karate hain. vee doo not yooज़ d kanpleet buking", "t": "00:02:05"},
+        {"kind": "stop", "label": "put 100% SL", "tag": "E", "text": "First leg: sell the put, with a 100% SL.", "quote": "jo pahalaa leg hai it iज़ going too bee d sel pojeeshan phor d put saaid. esael isamen rahegaa 100% kaa", "t": "00:02:05"},
+        {"kind": "strike", "label": "15 OTM", "tag": "E", "text": "The strike sold is the 15 OTM strike.", "quote": "end jo straaik ham yahaan par sel kar rahe hain vee aar seling dee 15 oteeem straaik", "t": "00:02:05"},
+        {"kind": "strike", "label": "call leg", "tag": "E", "text": "On the call side, symmetrically sell the 15 OTM call at 11:00 at night.", "quote": "men bhee simitrikalee 15 oteeem 15 aaut oph d manee kee jo kols hai vo kaheen naa kaheen ham sel kar rahe hain raat men 11:00 baje", "t": "00:02:50"},
+        {"kind": "stop", "label": "both 100%", "tag": "E", "text": "Both strikes carry a 100% SL.", "quote": "esael hamaaraa kyaa rahegaa? donon hee straaiks pe esael ham leke chal rahe hain 100% kaa", "t": "00:02:50"},
+        {"kind": "reentry", "label": "re-cost x2", "tag": "E", "text": "Re-cost re-entry is used two times.", "quote": "rikost entree kee agar ham baat karenge to rikost entree vee aar yoojing phor d too taaims", "t": "00:02:50"},
+        {"kind": "risk", "label": "summary", "tag": "E", "text": "Backtest settings: 15 OTM, 1000 lots, 100% SL, re-cost entry two times.", "quote": "15 oteeem 1000 lots pe ham baik test karenge. 100% hamaaraa esael rahegaa. rikost entree raheng too taaims", "t": "00:02:50"},
+        {"kind": "setup", "label": "US open", "tag": "E", "text": "US market opens 8 PM in winter, 7 PM in summer; the entry comes after its volatile first hours.", "quote": "kanseedaring in vintars 8:00 peem end in samar 7 pm yooes maarket opan hotaa hai", "t": "00:03:30"},
+        {"kind": "setup", "label": "decay", "tag": "E", "text": "After the US morning session the premiums start to decay, which the overnight short captures.", "quote": "usake baad maarket men jo bhee deltaa maarket ne oopar yaa neeche shipht kiyaa hai vo kaheen naa kaheen dik honaa chaaloo ho jaataa hai", "t": "00:03:30"},
+        {"kind": "risk", "label": "start small", "tag": "E", "text": "For a forward test, start with small lots.", "quote": "agar aapako phrant test karanaa hai to olavej aaee olavej sajest staart vid dee smaal lots", "t": "00:05:00"},
+        {"kind": "strike", "label": "example", "tag": "I", "text": "Backtest example on 10 June: the 15 OTM legs were the $58,000 put at about $1 and the 64,800 call at about $3 (far, cheap tails).", "quote": "10th oफ़ joon ko $58,000 kaa put sel kiyaa thaa isane araaund $1 end 64,800 kaa kol sel kiyaa thaa araaund $3", "t": "00:06:23"},
+        {"kind": "exit", "label": "cover 5:15", "tag": "E", "text": "Same settings in the automated version: short at 11:00 PM, cover at 5:15.", "quote": "sem setings hai 11:00 PM par short kiyaa thaa. 5:15 par ham kavar kar rahe hain", "t": "00:07:05"},
+        {"kind": "stop", "label": "candle close", "tag": "E", "text": "Execution setting: the trade is monitored on candle close (timeframe not stated).", "quote": "yahaan par yoo kain see dait ki maarket men on kaindal kloj aapakaa tred monitaring rahegaa", "t": "00:07:48"},
+        {"kind": "entry", "label": "limit order", "tag": "E", "text": "Entry order type: limit order with a percentage buffer.", "quote": "aaphtar dait yoo aar yoojing entree ordar taaip men parsanalee limit ordar parasentej taaip baphar men le sakate ho", "t": "00:07:48"},
+        {"kind": "entry", "label": "buffers", "tag": "E", "text": "Trigger buffer 5, limit buffer 10.", "quote": "trigar men phaaiv lenaa hai limit men limit baphar men yoo haiv too tek d 10", "t": "00:07:48"},
+        {"kind": "session", "label": "11:30 option", "tag": "E", "text": "11:30 PM remains an option; choose 11 PM for fewer trades.", "quote": "11:30 PM ek opshan hai aapake paas. bat agar aapako les amaaunt oफ़ treds karane hain end 11 PM par tred karane hain", "t": "00:08:29"}
+      ],
+      "gaps": [
+        "Time zone of 11:00 PM and 5:15 PM is not spoken (exit before the 5:30 PM daily expiry implies IST).",
+        "'15 OTM' is not defined in words (strike count from ATM vs. some distance) and the strike interval is not stated; the 10 June example (58,000 put, 64,800 call) is the only anchor.",
+        "Which daily expiry is traded at 11 PM is not spelled out (taken to be the one expiring 5:30 PM next day).",
+        "SL trigger price and the candle timeframe of 'on candle close' monitoring are not stated.",
+        "Stop on a re-entered leg and the latest re-entry time are not stated.",
+        "Units of the 'trigger 5' and 'limit buffer 10' order settings are not explicit (percentage buffer type).",
+        "No profit target, no combined stop, no weekday or weekend filter mentioned.",
+        "Whether part 1's 11:30 PM / 50% / 4 re-entries version is retired or kept alongside: he calls 11:30 PM 'an option'."
+      ],
+      "similar": "dK3FCfA6PcI (part 1): same BTC daily 15 OTM short strangle with leg-wise SL, re-cost re-entry and a 5:15 PM exit, but entry 11:30 PM, 50% SL, 4 re-entries; this part 2 adds ATM-from-futures and limit-order settings."
+    }
+  ]
+}

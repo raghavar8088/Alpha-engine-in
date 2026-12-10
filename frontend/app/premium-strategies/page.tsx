@@ -30,6 +30,7 @@ import dynamic from "next/dynamic";
 const Gold50 = dynamic(() => import("./Gold50"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 50 strategies…</p> });
 const Gold100 = dynamic(() => import("./Gold100"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 100 strategies…</p> });
 const GoldScalp = dynamic(() => import("./GoldScalp"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the gold scalping list…</p> });
+const DeltaOptions = dynamic(() => import("./DeltaOptions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the option strategies…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
 import IndiaV2 from "./IndiaV2";
@@ -154,7 +155,10 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gsc" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
+  // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
+  const [cryptoView, setCryptoView] = useState<"dxo" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -163,6 +167,7 @@ export default function PremiumStrategiesPage() {
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
     if (SEG_PLACE[f.seg].tab === "gold") setGoldView("accounts");
+    if (SEG_PLACE[f.seg].tab === "crypto") setCryptoView("accounts");
     if (SEG_PLACE[f.seg].tab === "indian") setIndianView("accounts");
     setTab(SEG_PLACE[f.seg].tab);
     tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -173,16 +178,22 @@ export default function PremiumStrategiesPage() {
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   // every strategy's gold book on the desk (what the All gold paper accounts board lists), and how many of them are
   // each study's - the counts on the Gold tab's chips
-  const goldBooks = useMemo(() => {
+  // (and the same for the Crypto tab's chips)
+  const segBooks = useMemo(() => {
     const src: Record<string, string> = {};
     (summary?.accounts ?? []).forEach((a) => { src[a.id] = a.source; });
-    const n: Record<string, number> = { all: 0 };
-    Object.entries((summary?.status as { books?: Record<string, { segment?: string }[]> } | undefined)?.books ?? {}).forEach(([id, bs]) => {
-      const k = bs.filter((b) => b.segment === "gold").length;
-      if (k) { n.all += k; n[src[id] ?? "other"] = (n[src[id] ?? "other"] ?? 0) + k; }
-    });
-    return n;
+    const count = (seg: string) => {
+      const n: Record<string, number> = { all: 0 };
+      Object.entries((summary?.status as { books?: Record<string, { segment?: string }[]> } | undefined)?.books ?? {}).forEach(([id, bs]) => {
+        const k = bs.filter((b) => b.segment === seg).length;
+        if (k) { n.all += k; n[src[id] ?? "other"] = (n[src[id] ?? "other"] ?? 0) + k; }
+      });
+      return n;
+    };
+    return { gold: count("gold"), crypto: count("crypto") };
   }, [summary]);
+  const goldBooks = segBooks.gold;
+  const cryptoBooks = segBooks.crypto;
   const byId = useMemo(() => {
     const m: Record<string, Account> = {};
     (summary?.accounts ?? []).forEach((a) => { m[a.id] = a; });
@@ -237,6 +248,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={goldView === "gsc"} className={`ps-chip${goldView === "gsc" ? " on" : ""}`} onClick={() => setGoldView("gsc")}>
             Gold scalping list · Version 2 (new){goldBooks.youtube_gold_scalp ? ` · ${goldBooks.youtube_gold_scalp}` : ""}
           </button>
+          <button role="tab" aria-selected={goldView === "dxo"} className={`ps-chip${goldView === "dxo" ? " on" : ""}`} onClick={() => setGoldView("dxo")}>
+            Gold options · Delta XAUT (YouTube, new){goldBooks.youtube_delta_options ? ` · ${goldBooks.youtube_delta_options}` : ""}
+          </button>
           <button role="tab" aria-selected={goldView === "yg100"} className={`ps-chip${goldView === "yg100" ? " on" : ""}`} onClick={() => setGoldView("yg100")}>
             YouTube 100 Strategies (new){goldBooks.youtube_gold_100 ? ` · ${goldBooks.youtube_gold_100}` : ""}
           </button>
@@ -248,6 +262,16 @@ export default function PremiumStrategiesPage() {
           </button>
           <button role="tab" aria-selected={goldView === "v2"} className={`ps-chip${goldView === "v2" ? " on" : ""}`} onClick={() => setGoldView("v2")}>
             Gold strategies v2 · 20 channels{goldBooks.youtube_gold ? ` · ${goldBooks.youtube_gold}` : ""}
+          </button>
+        </div>
+      )}
+      {tab === "crypto" && (
+        <div className="ps-chips" role="tablist" aria-label="Crypto views">
+          <button role="tab" aria-selected={cryptoView === "accounts"} className={`ps-chip${cryptoView === "accounts" ? " on" : ""}`} onClick={() => setCryptoView("accounts")}>
+            All crypto paper accounts{cryptoBooks.all ? ` · ${cryptoBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={cryptoView === "dxo"} className={`ps-chip${cryptoView === "dxo" ? " on" : ""}`} onClick={() => setCryptoView("dxo")}>
+            Bitcoin options · Delta (YouTube, new){cryptoBooks.youtube_delta_options ? ` · ${cryptoBooks.youtube_delta_options}` : ""}
           </button>
         </div>
       )}
@@ -285,6 +309,21 @@ export default function PremiumStrategiesPage() {
           <GoldScalp summary={summary} error={error} onOpen={openSeg} />
         </>
       )}
+      {/* Options on Delta (10 Dec 2026, the owner's ask): the YouTube option strategies, paper traded on Delta Exchange's real
+          option quotes - gold (XAUT options) here, bitcoin (BTC options) on the Crypto tab; the same strategies also show on
+          the All accounts boards. Paper only: no Delta Live control is offered for an option book. */}
+      {tab === "gold" && goldView === "dxo" && (
+        <>
+          <Segments key="gold-dxo" market="gold" summary={summary} error={error} lockStudy="youtube_delta_options" />
+          <DeltaOptions und="XAUT" />
+        </>
+      )}
+      {tab === "crypto" && cryptoView === "dxo" && (
+        <>
+          <Segments key="crypto-dxo" market="crypto" summary={summary} error={error} lockStudy="youtube_delta_options" />
+          <DeltaOptions und="BTC" />
+        </>
+      )}
       {tab === "gold" && goldView === "yg100" && (
         <>
           <Segments key="gold-yg100" market="gold" summary={summary} error={error} lockStudy="youtube_gold_100" />
@@ -314,7 +353,7 @@ export default function PremiumStrategiesPage() {
       {/* All Indian paper accounts: Options & F&O, Equity intraday and Equity daily each carry the 100-channel Indian list
           as a sub-tab (6 Dec 2026, the owner's ask): the same board as Intraday Stocks > Version 2, on that market; that tab
           stays where it is, and the list's strategies stay on All strategies too. */}
-      {((tab === "indian" && indianView === "accounts") || tab === "crypto" || (tab === "gold" && goldView === "accounts") || tab === "global") && (
+      {((tab === "indian" && indianView === "accounts") || (tab === "crypto" && cryptoView === "accounts") || (tab === "gold" && goldView === "accounts") || tab === "global") && (
         <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus}
           deltaLive={tab === "crypto" || tab === "gold"}
           studyTab={tab === "indian" ? {

@@ -1,0 +1,64 @@
+{
+  "video": "dUuK0ebNP2g",
+  "channel": "AlgoTest",
+  "title": "Bitcoin Options Trading Strategy That Breaks All The Myths",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (9 min). The builder screen is read aloud: BTC, entry 7:30 PM, exit next day 5:29 PM, buy call and put of 'today' expiry at the strike with premium closest to 80, simple momentum +140% to trigger each leg, 60% SL, trailing SL 6/5, run only Tue/Wed/Thu/Sun; open points (premium unit, which contract 'today' means after 17:30, SL base after momentum) are gaps.",
+  "gave": "a BTC option-buying system: at 19:30 IST lock the call and put with premium nearest 80, buy each only if its premium rises 140%, 60% SL with a 6%/5% trail, exit 17:29 IST next day, Tue/Wed/Thu/Sun only",
+  "strategies": [
+    {
+      "name": "BTC momentum buy: 19:30 IST lock call+put nearest 80 premium, buy on +140%, 60% SL, trail 6/5, exit 17:29 next day",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India (built and backtested on AlgoTest)",
+      "style": "buying",
+      "structure": "long call + long put, each leg bought separately on a simple-momentum trigger",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "closest premium 80 (spoken as '₹80') at 7:30 PM; the strike is locked then", "expiry": "'today' as set in AlgoTest (held to next day 5:29 PM, i.e. the contract expiring next day 5:30 PM IST - inferred)", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "closest premium 80 (spoken as '₹80') at 7:30 PM; the strike is locked then", "expiry": "same as the call leg", "ratio": 1}
+      ],
+      "entry": "7:30 PM (AlgoTest clock, IST): lock the call and the put whose premium is closest to 80; each leg is bought only when its locked premium goes 140% up (simple momentum)",
+      "stop": "60% leg-wise SL; trailing SL 6/5: every 6% in profit moves the SL by 5%",
+      "target": "not stated (none set)",
+      "time_exit": "5:29 PM next day (one minute before the 5:30 PM IST expiry)",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "only Tuesday, Wednesday, Thursday and Sunday (Monday, Friday, Saturday dropped after his day-wise review)",
+      "sizing": "100 lots per leg as shown",
+      "market_conditions": "momentum filter meant to skip sideways markets and trade only when a big move comes",
+      "claims": "Backtest 2025 to video date with 1% slippage + taxes/charges, all days: 2025 +Rs 52,000, 2026 +Rs 44,000, total +Rs 97,000, win 34%, risk-reward 2.72, max DD ~Rs 38-39,000 (June 2025), 145-day DD duration, expectancy 0.27, losing streak 18 days. Tue/Wed/Thu/Sun only: 2025 +72,000, 2026 +51,000, max DD Rs 19,000, losing streak 12 days, expectancy 0.59, win 37%, risk-reward 3.25",
+      "rules": [
+        {"kind": "setup", "label": "underlying", "tag": "E", "text": "Index selected: Bitcoin.", "quote": "so indeks mainne bitakoin selekt kar liyaa hai", "t": "00:00:08"},
+        {"kind": "entry", "label": "19:30 / 17:29", "tag": "E", "text": "Entry time 7:30 PM, exit time next day 5:29 PM (almost 24 hours).", "quote": "so entree taaim meraa 7:30 PM kaa hai end egjit taaim meraa hai nekst de 5:29 PM", "t": "00:00:08"},
+        {"kind": "setup", "label": "buy call", "tag": "E", "text": "Buy a call option; shown at 100 lots.", "quote": "isalie main aapako ye 100 lots men dikhaa rahaa hoon jisamen kol opshan baay huaa hai", "t": "00:00:51"},
+        {"kind": "expiry", "label": "expiry today", "tag": "E", "text": "Expiry set to 'today'; strike by closest premium 80.", "quote": "eksapaayaree [sangeet] tude kaa hee main le rahaa hoon. klojest preemiyam ₹80 hai", "t": "00:00:51"},
+        {"kind": "strike", "label": "premium 80", "tag": "E", "text": "At exactly 7:30 PM, the strike whose premium is 80 is selected.", "quote": "isakaa ye matalab hai ki egjaiktalee 7:30 PM par jis bhee straaik kaa preemiyam ₹80 kaa hogaa vo baay hogaa", "t": "00:00:51"},
+        {"kind": "strike", "label": "nearest", "tag": "E", "text": "Not exactly 80: the strike with premium nearest 80 (could be 75 or 85).", "quote": "jis bhee straaik kaa preemiyam 80 ke sabase klojest hogaa vo preemiyam baay hogaa", "t": "00:00:51"},
+        {"kind": "stop", "label": "60% SL", "tag": "E", "text": "Stop loss 60% per leg.", "quote": "jisamen stop los hai meraa 60% kaa", "t": "00:00:51"},
+        {"kind": "stop", "label": "trail 6/5", "tag": "E", "text": "Trailing SL 6 and 5 percent.", "quote": "end trel esael bhee main karoongaa jisamen trel hogaa 6 end 5 parasentej", "t": "00:01:32"},
+        {"kind": "stop", "label": "trail rule", "tag": "E", "text": "Each time the position gains 6%, the SL trails up by 5%.", "quote": "isakaa matalab jab bhee meraa pojitiv 6% oopar jaaegaa vahaan pe meraa stop los bhee 5% se trel hogaa", "t": "00:01:32"},
+        {"kind": "entry", "label": "momentum 140%", "tag": "E", "text": "Simple momentum feature of 140% added to the entry.", "quote": "end sinpal momentam kaa pheechar bhee mainne aid kiyaa hai jo 140% kaa hai", "t": "00:01:32"},
+        {"kind": "entry", "label": "lock strike", "tag": "E", "text": "At 7:30 PM the premium-80 strike is not bought; it is locked and its premium tracked.", "quote": "balki ₹80 vaalaa preemiyam jo bhee straaik hai, vo lok kar legaa", "t": "00:01:32"},
+        {"kind": "entry", "label": "trigger", "tag": "E", "text": "The leg is bought when that locked premium goes 140% up.", "quote": "end jab bhee vo ₹80 vaalaa preemiyam 140% oopar jaaegaa", "t": "00:02:16"},
+        {"kind": "filter", "label": "skip sideways", "tag": "E", "text": "Purpose: enter only when a strong move comes, not in sideways markets.", "quote": "main chaahataa hoon ki jab bhee achchhee khaasee moovament aanee ho maarket men usee sichueshan pe meree tred bananee chaahie", "t": "00:02:16"},
+        {"kind": "strike", "label": "put leg", "tag": "E", "text": "The put leg is the same: premium 80, SL 60%, trailing SL, simple momentum.", "quote": "egjaiktalee sem eksapleneshan saaraa put opshan kaa bhee rahane vaalaa hai jisamen ₹80 kaa preemiyam hai, stop los 60%", "t": "00:02:16"},
+        {"kind": "risk", "label": "1% slippage", "tag": "E", "text": "Backtest with 1% slippage plus taxes and charges.", "quote": "to yahaan pe main 1% slipej aid kar detaa hoon end taikses end chaarjes bhee ham aid kar dete hain", "t": "00:02:56"},
+        {"kind": "filter", "label": "4 days", "tag": "E", "text": "Run only on Tuesday, Wednesday, Thursday and Sunday.", "quote": "ab ye stretajee men main poore haphte men sirph chaar din intarested rahoongaa jo hai tyoosade, vedanesade, tharsade end sande", "t": "00:07:28"},
+        {"kind": "filter", "label": "skip days", "tag": "E", "text": "Monday, Friday and Saturday are left for some other strategy.", "quote": "baakee ke jo din hai mande, phraaide, saitarade in dinon men main koee aur stretajee ke baare men dephinetalee soch sakataa hoon", "t": "00:07:28"}
+      ],
+      "gaps": [
+        "Premium unit: spoken as '₹80' though Delta lists BTC option premiums in USD; whether 80 means $80 or a rupee figure is not stated",
+        "Which contract 'expiry today' selects at 7:30 PM IST, after that day's 5:30 PM expiry: the next-day 5:29 PM exit implies the contract expiring next day 5:30 PM IST, not said outright",
+        "Momentum '140% up' read as the locked premium rising by 140% (to about 2.4x); whether it means 140% of the price instead, and which price is watched (last traded, mark, ask), not stated",
+        "How long the momentum trigger may wait (until the 5:29 PM exit?) and that no trade is taken if it never fires - not stated",
+        "Whether the 60% SL is measured from the momentum entry price or from the 7:30 PM lock price ('₹80 pe 60%') - not stated",
+        "Base of the 6/5 trail (percent of entry premium) assumed from AlgoTest's trail X/Y; not spelled out",
+        "Time zone not spoken; IST inferred (AlgoTest clock; 5:29 PM is one minute before Delta's 5:30 PM IST expiry)",
+        "Which calendar day the weekday filter uses (the 7:30 PM entry day) not stated",
+        "No target and no re-entry stated; both legs may trigger on the same day - not addressed",
+        "The weekday filter was chosen from the same backtest (in-sample)"
+      ],
+      "similar": "Buying mirror of 7dU4FfLZltY (same AlgoTest/Delta clock, 17:29 IST exit) which sells OTM4 at 09:20. Standard: AlgoTest-style premium-momentum breakout buying (lock a fixed-premium strike, buy on a % premium spike), like a long strangle where only the leg that spikes is entered."
+    }
+  ]
+}

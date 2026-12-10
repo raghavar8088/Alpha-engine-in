@@ -32,6 +32,9 @@ COPY backend/research/youtube_gold_scalp_2026_12/gsc_m01.py backend/research/you
 COPY backend/research/youtube_v2_2026_11/v2_strategies.py backend/research/youtube_v2_2026_11/v2_india.py backend/research/youtube_v2_2026_11/v2_gold.py backend/research/youtube_v2_2026_11/v2_opt.py /app/backend/research/youtube_v2_2026_11/
 COPY backend/research/youtube_v2_stocks_2026_12/sj_lib.py backend/research/youtube_v2_stocks_2026_12/sj_strategies.py backend/research/youtube_v2_stocks_2026_12/sj_w1.py backend/research/youtube_v2_stocks_2026_12/sj_w2.py backend/research/youtube_v2_stocks_2026_12/sj_w3.py backend/research/youtube_v2_stocks_2026_12/sj_w4.py /app/backend/research/youtube_v2_stocks_2026_12/
 COPY backend/research/youtube_v2_g_2026_12/sg_strategies.py backend/research/youtube_v2_g_2026_12/sg_w2.py backend/research/youtube_v2_g_2026_12/sg_w3.py backend/research/youtube_v2_g_2026_12/sg_w4.py /app/backend/research/youtube_v2_g_2026_12/
+# The Delta-options books (10 Dec 2026): the multi-leg option engine and the YouTube option strategies, run by dx_desk.py
+# on the BTC / XAUT option chains dx_chain.py records.
+COPY backend/research/youtube_delta_options_2026_12/dx_engine.py backend/research/youtube_delta_options_2026_12/dx_strategies.py /app/backend/research/youtube_delta_options_2026_12/
 COPY backend/app/services/index_intraday/data.py /app/backend/app/services/index_intraday/data.py
 # The liquidity-sweep books run the app's own strategy classes (liquidity_sweep.py): the shared domain/contracts package and
 # the three strategy files they import. These are not the library's package __init__s, which import every strategy.

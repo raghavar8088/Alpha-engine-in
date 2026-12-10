@@ -1,0 +1,62 @@
+{
+  "video": "YITmmWvQmUo",
+  "channel": "Delta Exchange",
+  "title": "Iron Fly Strategy: Turn a Short Straddle into a Limited-Risk Trade",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (17 min). His stated main use is spoken: a daily BTC iron fly on tomorrow's expiry, ATM call and put sold, wings bought 600 points up and down, put on in the evening and taken off early next morning; a general ~10% target and ~10% stop are also stated. The evening and morning clock hours are not given (gaps). The monthly and weekly versions are only comparisons with wings chosen by risk appetite, and the ETH version is not on the desk, so they are not entered.",
+  "gave": "a daily BTC iron fly: sell ATM call+put on tomorrow's expiry, buy call and put 600 points away, deploy in the evening, exit early next morning",
+  "strategies": [
+    {
+      "name": "BTC next-day iron fly, sell ATM call+put, buy wings ±600 points, deploy evening, exit early next morning (~10% target)",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta (Delta Exchange India BTC options)",
+      "style": "hedged_selling",
+      "structure": "iron fly",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "ATM (example 62,600 with BTC ~62,600)", "expiry": "tomorrow's daily expiry (17:30 IST; he says '5:30 expiry')", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "ATM (same strike as the call)", "expiry": "tomorrow's daily expiry", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "600 points above the ATM strike (example 63,200)", "expiry": "same daily expiry", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "600 points below the ATM strike (example 62,000)", "expiry": "same daily expiry", "ratio": 1}
+      ],
+      "entry": "in the evening (shaam), on tomorrow's daily expiry; he does this every day",
+      "stop": "no separate daily stop; the wings cap the loss (example max loss ~$11-12 per 100 lots on ~$100 margin); a general ~10% stop is stated for the iron fly",
+      "target": "no fixed daily target; general ~10% target for the strategy (example: $10 on a $100 margin overnight)",
+      "time_exit": "early next morning (subah-subah); the full $47 max profit would need holding to the 17:30 IST expiry, which he does not do",
+      "adjustments": "none",
+      "reentry": "daily, every evening",
+      "days": "not stated",
+      "sizing": "examples of 100 lots (one caption says 10000); cross-margin mode recommended",
+      "market_conditions": "sideways BTC; gap up/down nights cost $5-10 at most, one sideways night in three or four recovers them",
+      "claims": "daily example: max profit ~$47 vs max loss ~$11-12 per 100 lots on ~$100 margin (about 1:4); he has run it for about a year; not 100% hit rate",
+      "rules": [
+        {"kind": "setup", "label": "short straddle", "tag": "E", "text": "Start from the short straddle: ATM call and ATM put sold.", "quote": "straidal men hamane eteeem kaa kol aur eteeem kaa put bechaa thaa. bilkul sahee", "t": "00:02:10"},
+        {"kind": "setup", "label": "buy OTM wings", "tag": "E", "text": "Sell ATM and buy OTM as the hedge.", "quote": "to eteeem aapane sel kiyaa aur oteeem jaake ham baay karane vaale hain", "t": "00:02:10"},
+        {"kind": "strike", "label": "ATM short", "tag": "E", "text": "The rule is to sell at the money (as in the straddle).", "quote": "to rool to sem hee hai. et d manee hee sel karanaa hai aapako", "t": "00:09:16"},
+        {"kind": "expiry", "label": "tomorrow", "tag": "E", "text": "Daily: use tomorrow's expiry.", "quote": "to sapoj karo abhee hamaare paas eksapaayaree hai. yas. so lets doo it phor tumaaro", "t": "00:11:23"},
+        {"kind": "expiry", "label": "expires tomorrow", "tag": "I", "text": "The BTC option bought/sold expires tomorrow (evening); the result is known by then.", "quote": "yaa to kal subah tak aapakaa yaa kal shaam tak eksapaayaree hotee hai hamaaraa bitakoin kaa", "t": "00:12:09"},
+        {"kind": "strike", "label": "600 points", "tag": "E", "text": "If the premium is good, buy the call and the put 600 points up and down.", "quote": "isamen main kyaa bolataa hoon ki agar aapako achchhee khaasee mil rahee hai to 600", "t": "00:11:23"},
+        {"kind": "strike", "label": "wings up/down", "tag": "E", "text": "Buy the call and the put that many points up and down.", "quote": "point ap end daaun kaa aap kol aur put baay kar sakate ho", "t": "00:12:09"},
+        {"kind": "strike", "label": "example wings", "tag": "I", "text": "Example: straddle at 62,600, buy the 62,000 put and the 63,200 call.", "quote": "to agar 62600 kaa kiyaa hai to ham kyaa karenge? 62,000 kaa put baay kar lenge. oopar men 63,200 kaa kol baay kar lenge", "t": "00:12:09"},
+        {"kind": "entry", "label": "evening", "tag": "E", "text": "Deploy in the evening, take it off early next morning.", "quote": "isako yoojualee main kyaa karataa hoon ki shaam ko diplaaee kiyaa subah-subah nikaal diyaa", "t": "00:12:50"},
+        {"kind": "session", "label": "daily", "tag": "E", "text": "He tells his community to do the iron fly on a daily basis.", "quote": "main apanee kamyunitee men bhee bataataa hoon hameshaa aayaran phlaaee delee besis pe karane ke lie", "t": "00:09:56"},
+        {"kind": "exit", "label": "morning outcome", "tag": "I", "text": "At the morning exit a losing night costs only $5-6, not the full max loss.", "quote": "agar los ज़on men bhee rahegaa naa to pooraa $1 kaa los naheen rahegaa. aapakaa $5 se $6 kaa los rahegaa", "t": "00:12:50"},
+        {"kind": "target", "label": "~10%", "tag": "E", "text": "The iron fly keeps a target of about 10% and a stop of about 10%.", "quote": "jisamen sar phir se ham ek 10% ke kareeb taaraget rakhenge end stop los bhee 10% ke kareeb rakh denge", "t": "00:07:48"},
+        {"kind": "target", "label": "$10 on $100", "tag": "I", "text": "Even $10 on a $100 margin overnight is a good result (about 10%).", "quote": "bat main bolataa hoon ki agar $10 bhee aayaa lets imejin $10 to kain yoo imejin $100 pe $10", "t": "00:12:50"},
+        {"kind": "exit", "label": "not to expiry", "tag": "E", "text": "He does not think the position should be carried all the way to expiry.", "quote": "mujhe mujhe naheen lagataa hai ki usako aapako ekadam eksapaayaree tak leke jaanaa chaahie", "t": "00:07:06"},
+        {"kind": "risk", "label": "capped loss", "tag": "E", "text": "Even a 10,000-20,000 point move only costs the capped loss.", "quote": "maarket yahaan se 10,000 point 20,000 point bhee oopar chalaa gayaa to kyaa hogaa aapakaa? $1 $10 hee jaane vaalaa hai", "t": "00:13:37"}
+      ],
+      "gaps": [
+        "Clock hours of 'evening' entry and 'early morning' exit are not given.",
+        "Wing distance '600 points' is conditioned on 'if you are getting a good amount' (of premium); no rule for when premium is not good; on Delta's grid the ±600 strikes may need rounding.",
+        "ATM: nearest strike to spot assumed (example 62,600 with BTC ~62,600).",
+        "Target/stop of ~10% are stated for the iron fly in general (in the monthly discussion); their base (margin vs credit) and whether they apply on the overnight daily before the morning exit are not stated.",
+        "Price source for any target/stop not stated.",
+        "Lot size: examples use 100 lots; one caption reads 10000 lots.",
+        "Monthly version (next month's ATM straddle, wings bought at a premium chosen by risk appetite, e.g. 1200 vs 3000 sold) and weekly version (spend ~$500 per wing) are comparisons without entry timing; not entered.",
+        "ETH version (sell ATM, buy wings 30-40 points away, tomorrow's expiry) is not on the desk."
+      ],
+      "similar": "B4XQ313bW-s iron condor (OTM shorts at a set premium, 40% wings, monthly/weekly) is the OTM cousin; standard iron butterfly; nI3xJ1SZuJ0 is also overnight but an unhedged 2% OTM strangle with fixed 21:00/17:00 IST times."
+    }
+  ]
+}

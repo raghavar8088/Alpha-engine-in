@@ -1,0 +1,10 @@
+{
+  "video": "BDbYH8aoRgs",
+  "channel": "Options Insight",
+  "title": "Low Vol Regime: Preference for Vega Over Gamma",
+  "language": "en",
+  "verdict": "concept",
+  "why": "Read in full (10 min). A weekly market commentary (26 Sep 2023): realised vol in the mid-20s, positive carry rewarding gamma sellers, a 'preference for Vega over gamma' (own longer-dated vol, avoid paying time decay), 'roll premium out' when markets are range-bound, maybe buy vol before the mid-October SEC ETF decisions; none of it is given as a rule with structure, strikes, expiry or exit, and the timing leans on a news calendar and vol-level judgement the desk does not have.",
+  "gave": "market colour: carry positive, prefer long-dated vega to short-dated gamma, roll long premium out in ranges, possibly buy vol before the October ETF catalyst; skew, flows and dealer gamma review; no repeatable rule",
+  "strategies": []
+}

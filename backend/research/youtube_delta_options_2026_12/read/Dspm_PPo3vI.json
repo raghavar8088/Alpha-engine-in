@@ -1,0 +1,56 @@
+{
+  "video": "Dspm_PPo3vI",
+  "channel": "AlgoTest",
+  "title": "Gold Mini Option Selling Backtest | Re-Entry on Stop Loss Explained",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full, but the saved captions cover only 0:00-0:03, 2:40-4:03, 6:06-8:08 and 9:46-10:06 (the call-leg chapter 1:04-2:40, slippage/margin 4:27-6:06 and the optimised 14-DTE result 8:44-9:30 are missing). What is spoken still gives when (4:30 PM, in his example), which contracts (sell 1 lot OTM-1 monthly call and put) and how they close (75% target, 30% stop per leg, one re-entry at the original price). The 11:00 PM time exit is only in the description; which DTE days to trade is left open.",
+  "gave": "an MCX Gold Mini 4:30 PM short strangle: sell OTM-1 monthly call and put, 1 lot each, leg-wise 75% target / 30% SL, one re-entry when the stopped leg's premium returns to the entry price",
+  "strategies": [
+    {
+      "name": "MCX Gold Mini 16:30 IST short strangle, OTM-1 monthly call+put, leg 75% target / 30% SL, 1 re-entry at cost",
+      "underlying_taught": "MCX gold",
+      "market_origin": "MCX (Gold Mini options, backtested on AlgoTest)",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "OTM 1 (first out-of-the-money strike)", "expiry": "monthly", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "OTM 1 (first out-of-the-money strike)", "expiry": "monthly", "ratio": 1}
+      ],
+      "entry": "4:30 PM IST (MCX evening session), both legs sold together",
+      "stop": "each leg: 30% above its sell price (sold at 100 -> stop at 130)",
+      "target": "each leg: 75% target profit (premium decay)",
+      "time_exit": "not spoken in the saved captions; the description says fixed entry/exit times 4:30 PM - 11:00 PM",
+      "adjustments": "none stated",
+      "reentry": "re-entry on SL, re-cost 1: if a stopped leg's premium falls back to the original sell price, the same strike is sold again at once (once)",
+      "days": "every day in the base backtest; he then filters by DTE (0 DTE up to 12-13 DTE studied; an 'optimised 14 DTE' chapter whose words are missing)",
+      "sizing": "1 lot per leg",
+      "market_conditions": "not stated",
+      "claims": "backtest: 0, 1, 2 and 4 DTE good, 3 DTE has high drawdown; up to 12 DTE total 274 (units not stated in captions)",
+      "rules": [
+        {"kind": "entry", "label": "4:30 PM", "tag": "I", "text": "Legs are sold at exactly 4:30 PM IST (his example; the description confirms a fixed 4:30 PM entry).", "quote": "Suppose exactly 4:30 PM mainne 100 kaa kol opshan sel kiyaa jis pe meraa 30% kaa stop los hai", "t": "00:02:43"},
+        {"kind": "stop", "label": "30% SL", "tag": "E", "text": "Leg-wise stop at 30% above the sell premium: a call sold at 100 has its stop at 130.", "quote": "so 100 vaalaa kol opshan hai end 130 kaa meraa stop los ho gayaa", "t": "00:02:43"},
+        {"kind": "stop", "label": "leg closed", "tag": "E", "text": "Once a leg is stopped it stays closed however far the premium runs (only the re-entry rule can reopen it).", "quote": "agar vo 140 150 kitanaa bhee oopar chale jaae usase mujhe koee paravaa naheen hai", "t": "00:02:43"},
+        {"kind": "reentry", "label": "back to cost", "tag": "E", "text": "If the stopped leg's premium falls back to the original sell price (100)...", "quote": "us samay agar vo phol karake vaapas se 100 par aataa hai vahee sem", "t": "00:02:43"},
+        {"kind": "reentry", "label": "resell same", "tag": "E", "text": "...the same strike, same leg is sold again immediately.", "quote": "straaik to turant vahaan pe sem leg dobaaraa sel ho jaaegaa", "t": "00:03:25"},
+        {"kind": "setup", "label": "call = put", "tag": "E", "text": "The call leg rules are exactly the same as the put leg rules.", "quote": "ab ye jo mainne aapako kol opshan men eksapleneshan bataayaa hai egjaiktalee [music] sem eksapleneshan put opshan kaa bhee rahane vaalaa hai", "t": "00:03:25"},
+        {"kind": "strike", "label": "OTM 1 monthly", "tag": "E", "text": "Each leg: sell 1 lot, monthly expiry, strike type OTM 1.", "quote": "to put opshan men bhee ek lot sel hai, eksapaayaree manthalee hai, straaik taaip mainne oteeem van liyaa hai", "t": "00:03:25"},
+        {"kind": "target", "label": "75% / 30%", "tag": "E", "text": "Each leg: target profit 75%, stop loss 30%, re-entry on SL re-cost 1.", "quote": "end taaraget prophit meraa 75% hai, stop los 30% kaa hai end ree entree on esael ree kost van hai", "t": "00:03:25"},
+        {"kind": "filter", "label": "DTE study", "tag": "E", "text": "He checks results by days to expiry because the strategy may only work on some DTE.", "quote": "ho sakataa hai ki meree ye stretajee sirph kuchh hee deetee par vark karen end baakee deetee par ekadam bekaar ho", "t": "00:06:54"},
+        {"kind": "filter", "label": "up to 12 DTE", "tag": "E", "text": "Adding DTE days from 0 up to 12 DTE his total is 274; 13 DTE changes it a lot (the chosen DTE cut is in the missing part).", "quote": "12 deetee tak jab mainne ye baik test kiyaa hai to meraa total hai 274", "t": "00:07:40"}
+      ],
+      "gaps": [
+        "time exit: 11:00 PM IST appears only in the description; the spoken call-leg chapter (1:04-2:40) is missing from the captions",
+        "the 4:30 PM entry is spoken inside an example ('Suppose exactly 4:30 PM ...')",
+        "DTE filter actually recommended (studied up to 12-13 DTE; a chapter 'Optimized 14 DTE Result' whose words are missing)",
+        "75% target read as the premium falling 75% from the sell price (description: '75% target, 30% SL on a ₹100 premium'); not spelled out in the captions",
+        "OTM 1 measured from the Gold Mini futures or spot, and the strike interval used, not stated",
+        "whether a re-entered leg gets the same 75% / 30% levels and whether only one re-entry per leg per day (re-cost 1 suggests one)",
+        "whether a target hit can be re-entered (not stated)",
+        "monthly expiry roll near expiry day not stated; slippage and margin figures are in the missing part",
+        "what price triggers the stop (LTP vs close) not stated"
+      ],
+      "similar": "Standard AlgoTest fixed-time OTM short strangle with leg-wise % SL and re-entry at cost; nothing else in this batch is a timed strangle (tastylive -6rgywCakT0 is a 45-day GLD strangle)."
+    }
+  ]
+}

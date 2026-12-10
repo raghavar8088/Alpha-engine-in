@@ -1,0 +1,60 @@
+{
+  "video": "D9ZubFgO19o",
+  "channel": "Theta Gainers",
+  "title": "BTC Intraday Option Selling 🚀  | Daily Strangle Strategy | Theta Gainers",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "He states the morning entry (9:00 AM IST as the entry rule, about 9:35 AM in the backtest and closing summary) and the strikes (OTM5 call and put, 5 strikes from the ATM straddle, on the same-day daily expiry). He also states the exit: a 75% SL on each leg (chosen after testing 75/100/150/200%), one re-entry per side after an SL, and a square-off at about 5:25 PM IST. Left open: the exact entry minute (9:00 vs 9:35) and the re-entry strike.",
+  "gave": "a 9:00-9:35 AM IST BTC same-day (0DTE) short strangle at OTM5 each side, 75% SL per leg, one re-entry per side after an SL, square-off 5:20-5:25 PM IST",
+  "strategies": [
+    {
+      "name": "BTC 0DTE short strangle 5 strikes OTM each side, entry 9:00-9:35 AM IST, 75% leg SL, one re-entry per side, exit 5:25 PM IST",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (backtest on Delta tick data, 320 days); free algo offered via Cosmic",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "OTM5: 5 strikes above the ATM (straddle) strike", "expiry": "same-day daily expiry ('aaj kee eksapaayaree', 17:30 IST)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "OTM5: 5 strikes below the ATM (straddle) strike", "expiry": "same-day daily expiry", "ratio": 1}
+      ],
+      "entry": "morning: about 9:00 AM IST as stated in the entry rule ('9:15, 9:30, any time'); the backtest and closing summary use about 9:35 AM IST. Avoids the night period (1:00-4:00 AM) volatility.",
+      "stop": "leg-wise SL on premium: 75% on each leg (chosen; 75%, 100%, 150% and 200% all tested; the first statement of the entry rule says 200%)",
+      "target": "none stated; legs decay until the time exit",
+      "time_exit": "square-off at about 5:25 PM IST (5:20 also allowed), before the 5:30 PM IST expiry",
+      "adjustments": "none",
+      "reentry": "if a leg's SL hits, re-enter that side once at that time with the same 75% SL; if the re-entered leg's SL hits again, that side is done for the day; at most 3-4 trades a day",
+      "days": "every day ('ripeet mod men evareede')",
+      "sizing": "1 BTC notional per leg (about 1000 contracts on Delta); suggested capital about Rs 1.5-2 lakh",
+      "market_conditions": "trade only in the quieter day window, not the night (1:00-4:00 AM) moves; lower crypto option fees now make 3-5 trades a day viable",
+      "claims": "320-day backtest on Delta tick data: OTM5 SL not hit about 64% of days, fully decayed by 5:25 about 63%. With a 75% SL: average PnL per day about $27.9, max drawdown $845, worst day $521, best day about $800, win rate 46% (trades), profit factor 1.34, expectancy 9.24, only March 2026 a losing month. About $8000 a year gross, about Rs 2.4 lakh fees, about $5000 net after 2% slippage.",
+      "rules": [
+        {"kind": "strike", "label": "OTM5", "tag": "E", "text": "Sell the strikes 5 above and 5 below the ATM (straddle) strike.", "quote": "ham jo taaraget karane vaale hain, ham taaraget karane vaale hain OTM5 ko. OTM 5 matalab stradal se paanch straaik oopar. stradal se paanch straaik neeche", "t": "00:03:44"},
+        {"kind": "entry", "label": "9:00 AM", "tag": "E", "text": "Sell OTM5 at 9:00 AM IST (9:15 or 9:30 also fine).", "quote": "ham oteeem 5 ko taaraget karane vaale hain subah 9:00 baje. subah 9:15 9:30 aap kabhee bhee", "t": "00:03:44"},
+        {"kind": "session", "label": "skip night", "tag": "E", "text": "Avoid the night volatility; enter in the morning.", "quote": "main raat vaale paart kaa jo voletilitee leval hai usako naheen chaahataa hoon.", "t": "00:04:26"},
+        {"kind": "setup", "label": "strangle", "tag": "E", "text": "Structure: one call and one put sold at OTM5.", "quote": "yahaan pe main ek straayangal bech rahaa hoon. ek kol saaid aur ek put saaid oteeem 5 pe.", "t": "00:04:26"},
+        {"kind": "expiry", "label": "same day", "tag": "E", "text": "The entry rule: at 9:00 AM sell today's expiry OTM5 call and put.", "quote": "entree rool subah 9:00 baje aaj kee eksapaayaree ke oteeem5 kol aur put ham donon ko bechane vaale hain.", "t": "00:05:07"},
+        {"kind": "entry", "label": "backtest 9:35", "tag": "E", "text": "The backtest enters at about 9:35 AM IST and squares off at about 5:25 PM IST on the same-day expiry.", "quote": "sem de kee Bteec opshan kee eksapaayaree pe. entree karenge ham lagabhag 9:35 pe aur skvaayar oph karenge lagabhag 5:25 ke aasapaas.", "t": "00:06:30"},
+        {"kind": "exit", "label": "5:25 PM", "tag": "E", "text": "Hold until 5:25 PM (or 5:20) IST.", "quote": "main rakhanaa chaahataa hoon shaam ke 5:25 tak yaa 5:20 tak aap rakh sakate ho.", "t": "00:04:26"},
+        {"kind": "stop", "label": "SLs tested", "tag": "E", "text": "Leg SLs of 75%, 100%, 150% and 200% were all tested.", "quote": "75% 100% 150% 200% 200% se leke 75% ke beech men ham alag-alag saare ke saare esael yahaan pe dekhane vaale hain", "t": "00:06:30"},
+        {"kind": "stop", "label": "75% chosen", "tag": "E", "text": "On drawdown, 75% is the SL he picks.", "quote": "to ham 75% ke esael pe aaraam se chun sakate the.", "t": "00:18:37"},
+        {"kind": "entry", "label": "summary 9:35", "tag": "E", "text": "Summary: sell OTM5 at about 9:35 AM IST.", "quote": "oteeem5 lenaa hai subah 9:35 ke aasapaas. usako bechanaa hai.", "t": "00:18:37"},
+        {"kind": "stop", "label": "75% each leg", "tag": "E", "text": "Put a 75% SL on both legs.", "quote": "pe ek esael lagaanaa hai 75% kaa donon taraph.", "t": "00:19:18"},
+        {"kind": "reentry", "label": "re-enter once", "tag": "E", "text": "If either side's SL hits, re-enter that side at that time with a 75% SL.", "quote": "agar esael hit hotaa hai kisee bhee saaid kaa to hamen usee taaim pe esep entree kar lenee hai 75% pe.", "t": "00:19:18"},
+        {"kind": "reentry", "label": "one only", "tag": "E", "text": "Only one re-entry is allowed; if its SL hits again, that side is closed for the day.", "quote": "ek hee entree alaaud hai. agar usakaa esael dobaaraa hit hotaa hai to vee aar dan klojd. kuchh naheen karanaa usake baad.", "t": "00:19:18"},
+        {"kind": "reentry", "label": "one per window", "tag": "E", "text": "In the roughly 8-hour window only one re-entry is allowed.", "quote": "to us 8 ghante men ham sirph ek baar entree alaoo karenge.", "t": "00:05:48"},
+        {"kind": "session", "label": "daily", "tag": "E", "text": "Repeat the trade every day.", "quote": "to ye cheej hamen ripeet mod men evareede karanee hai.", "t": "00:19:18"},
+        {"kind": "risk", "label": "1 BTC per leg", "tag": "E", "text": "Size: 1 BTC notional per leg (about 1000 contracts).", "quote": "mainne van bitakoin rakhaa hai noshanal par leg.", "t": "00:06:30"}
+      ],
+      "gaps": [
+        "Entry minute: 9:00 AM IST in the entry rule vs about 9:35 AM IST in the backtest and the closing summary.",
+        "Re-entry strike: the same strike as before, or OTM5 re-picked at re-entry time ('esep entree' is unclear); and the latest time a re-entry is allowed.",
+        "SL basis: premium measure (mark vs last traded) and whether the re-entry SL is 75% of the new entry price.",
+        "The entry-rule passage first says a 200% SL; the final rule is 75%. Coders may test both.",
+        "How '5 strikes' is counted when BTC strike steps are uneven (listed strikes vs fixed dollar steps), and how ATM is picked (nearest strike to spot vs straddle).",
+        "No combined stop or profit target is stated.",
+        "Weekends: not stated (said 'every day')."
+      ],
+      "similar": "N1EwDo3fdmU (same channel) is a night strangle: entry 10:30 PM IST on the day-after-tomorrow expiry, strikes ATM straddle x1.8 away, 100% leg SL, no re-entry. This one is an intraday same-day OTM5 strangle with a 75% SL and one re-entry. Standard: the Indian-market intraday 'OTM short strangle with leg SL and re-entry' algo."
+    }
+  ]
+}

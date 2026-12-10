@@ -1,0 +1,64 @@
+{
+  "video": "nI3xJ1SZuJ0",
+  "channel": "Delta Exchange",
+  "title": "Bitcoin Short Strangle Strategy for Sideways Markets | 73% Win Rate Backtest | Rule-Based",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (17 min). Entry time (21:00 IST), strikes (call and put about 2% from spot), target (70% of the combined premium), stop (100% of the combined premium) and time exit (17:00 IST next day) are all spoken; no weekend trades. The expiry is never named but the next-day 17:00 IST exit implies the next day's daily expiry; the extra macro-event filter (CPI, FOMC, jobs) needs a calendar the desk lacks and was not in the backtest.",
+  "gave": "a 21:00 IST BTC short strangle about 2% OTM each side (delta ~0.18), exit at 70% combined-premium decay, stop at 100% of the combined premium, else exit 17:00 IST next day; no Sat/Sun",
+  "strategies": [
+    {
+      "name": "BTC next-day expiry short strangle, call+put ~2% from spot, enter 21:00 IST, target 70% decay, SL 100% combined, exit 17:00 IST next day",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta (Delta Exchange India BTC options)",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "OTM, roughly 2% above BTC spot (delta about 0.18 in the example)", "expiry": "not named; inferred next day's daily expiry (position is closed by 17:00 IST next day)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "OTM, roughly 2% below BTC spot (example: spot ~65,000, put 63,700, delta about 0.18)", "expiry": "same as the call", "ratio": 1}
+      ],
+      "entry": "exactly 21:00 IST, look at the BTC option chain and sell the strangle; no trades on Saturday and Sunday",
+      "stop": "on the combined premium: exit both legs at 100% of the combined premium collected (read as combined premium doubling, e.g. $440 -> $880); do not defend, exit",
+      "target": "70% decay of the total combined premium collected (example: $440 collected, exit when the combined premium falls to $132)",
+      "time_exit": "if neither target nor stop hits, exit at 17:00 (5 PM) IST the next day",
+      "adjustments": "none; the trade is not defended",
+      "reentry": "not stated (one trade per evening implied)",
+      "days": "no trades on weekends (Saturday, Sunday); the backtest also removed weekends; suggested extra filter: skip macro event days (CPI, FOMC, jobs data)",
+      "sizing": "not stated (warns against over-sizing)",
+      "market_conditions": "works when BTC stays in a range and IV does not spike; fails in aggressive trends, IV spikes, event days, when the SL is ignored or the size is increased",
+      "claims": "backtest over ~13 months, weekends removed: 214 traded days of 365, target hit on 156 days, SL on 57 days, 73.4% profitable days; net P&L after fees $6,923 (fees about $3,522); average premium $293, median $257; average win ~$190, average loss ~$397; largest win $725, largest loss $924-925; 12 of 13 months profitable (loss in November 2025); lot size of the backtest not stated",
+      "rules": [
+        {"kind": "entry", "label": "21:00 IST", "tag": "E", "text": "Enter at exactly 21:00 IST by looking at the BTC option chain.", "quote": "et egjaiktalee 9:00 p.m. aaeeesatee vee haiv too luk et bitakoin opshan chen", "t": "00:02:49"},
+        {"kind": "setup", "label": "short strangle", "tag": "E", "text": "Sell a BTC short strangle: one call above spot and one put below spot.", "quote": "vee sel a beeteesee short traigal matalab ek kol sel karate hain", "t": "00:02:49"},
+        {"kind": "strike", "label": "2% OTM", "tag": "E", "text": "Call above spot and put below spot, both strikes roughly 2% away from BTC spot.", "quote": "abov dee spot end put sel karate hain bilo dee spot. donon straaiks ko ham raphlee 2% ave phrom bitakoin spot jo hai vo chooज़ karate hain", "t": "00:03:35"},
+        {"kind": "strike", "label": "example strikes", "tag": "I", "text": "Worked example: spot about 65,000, put strike 63,700 (2% away), put premium 220 and call premium 220, combined 440.", "quote": "2% door kaa hee hamane put straaik liyaa vhich vaaज़ 63,700. so jab in straaiks ko hamane sel kiyaa hai to put kaa preemiyam hamen milaa hai 220", "t": "00:04:21"},
+        {"kind": "strike", "label": "delta ~0.18", "tag": "I", "text": "In the example each leg has a delta of about 0.18 (descriptive; he says live trades vary 0.16-0.20).", "quote": "donon kaa hee deltaa lagabhag indivijual 0.18 hai. par ek cheej jo aapako short straayangal ke baare men pataa honee chaahie", "t": "00:05:01"},
+        {"kind": "expiry", "label": "next day", "tag": "I", "text": "Expiry is not named; 21:00 IST is chosen because the next day's option premium still has decay left, and the trade is closed by 17:00 IST next day, so the next day's daily expiry (17:30 IST) is implied.", "quote": "end nekst de opshan preemiyam men abhee bhee inaph dake bachaa hai", "t": "00:02:49"},
+        {"kind": "target", "label": "70% decay", "tag": "E", "text": "Target 70% of the total premium collected (do not wait for full decay).", "quote": "ham taaraget karane vaale hain 70% oph dee total preemiyam jo hamane kalekt kiyaa hai", "t": "00:05:46"},
+        {"kind": "target", "label": "combined at 30%", "tag": "I", "text": "Exit when the combined premium has fallen from $440 to $132, i.e. to 30% of the entry credit.", "quote": "matalab ki jab yah preemiyam $440 se ghatakar $132 rah jaaegaa den vee vil egjit phrom dis tred", "t": "00:06:28"},
+        {"kind": "target", "label": "book, no zero", "tag": "E", "text": "When the target hits, book and exit; do not wait for the premium to go to zero.", "quote": "end iph in kes taaraget hit ho jaataa hai buk end egjit. dont vet phor jeero", "t": "00:09:54"},
+        {"kind": "stop", "label": "100% combined", "tag": "E", "text": "Stop loss is 100% of the combined premium collected (both legs closed together).", "quote": "end hamaaraa esael hamen kyaa rakhanaa thaa? 100% oफ़ aavar kanbaaind preemiyam", "t": "00:11:20"},
+        {"kind": "stop", "label": "premium-based", "tag": "E", "text": "The stop is premium-based; when the combined premium enters the risk zone, do not defend the trade, exit.", "quote": "iph loojing saaid eksapends agresivalee end kanbaaind preemiyam risk ज़on men aa jaataa hai to tred diphend naheen karanaa. egjit le lenaa hai", "t": "00:07:49"},
+        {"kind": "exit", "label": "monitor combined", "tag": "I", "text": "Target and stop are watched on the combined premium of both legs.", "quote": "vahaan pe hamen monitar karanaa hai hamaaraa kanbaaind preemiyam", "t": "00:10:37"},
+        {"kind": "exit", "label": "17:00 IST next day", "tag": "E", "text": "If neither target nor stop is hit, exit at 17:00 IST the next day.", "quote": "end in kes iph naaidar taaraget nor esael hits to ham nekst de 5 pm par egjit kar denge", "t": "00:10:37"},
+        {"kind": "filter", "label": "no weekends", "tag": "E", "text": "No trades on Saturday and Sunday (premiums thin, payoff skewed).", "quote": "end ivan maarket iज़ saaidavej rivord atraiktiv naheen hogaa. so saitarade sande vee", "t": "00:08:31"},
+        {"kind": "filter", "label": "backtest no weekends", "tag": "E", "text": "Stay out of the market on weekends for this strategy; the backtest parameters also exclude weekends.", "quote": "sinpalee ste aaut oph d maarket in dis partikular stretajee end hamane jo saare yahaan par baik testing pairaameetars die hain vo bhee vidaaut veekends hain", "t": "00:09:12"},
+        {"kind": "filter", "label": "macro events", "tag": "E", "text": "Also add a macro event filter: skip CPI, FOMC and jobs-data days (not part of the backtest).", "quote": "maik ivent philtar bhee aid karane chaahie. bikoज़ seepeeaaee, ephaoemasee, jobs detaa ye sab short opshan stretajee ko daimej kar sakate hain", "t": "00:14:56"},
+        {"kind": "strike", "label": "quarterly review", "tag": "E", "text": "Every three months recompute BTC's movement range over the last 365 days and decide the strike distance from it.", "quote": "aap har three manths ke intaraval ke baad laast 365 dej kaa ek moovament renj bitakoin ke lie nikaal lo", "t": "00:09:54"}
+      ],
+      "gaps": [
+        "The expiry is never named; the next day's daily expiry (17:30 IST) is inferred from the 17:00 IST next-day exit.",
+        "'Roughly 2%' only: how to round to the strike grid (nearest strike, at least 2%, equal distance each side) is not stated; the call strike of the example is not given.",
+        "Delta ~0.18 is descriptive, not a selection rule.",
+        "'SL at 100% of the combined premium' is read as a loss equal to the credit (combined premium twice the entry value, $440 -> $880); he also calls a combined premium above $560-600 a 'danger zone' without making that the stop.",
+        "Price used for target/stop checks (mark, last, bid/ask) and how often they are checked are not stated.",
+        "Weekend filter: Saturday and Sunday are out, but whether a Friday 21:00 entry (held to Saturday 17:00) or a Sunday 21:00 entry is taken is not stated; the backtest had 214 traded days of 365, fewer than the ~261 weekdays, and the other exclusions are not explained.",
+        "Macro event filter (CPI, FOMC, jobs data) needs an event calendar the desk lacks; it was not used in the backtest.",
+        "Position size / lots per trade not stated (nor the backtest's lot size).",
+        "Quarterly strike-distance review: how the 365-day movement range maps to a new distance is not defined.",
+        "Re-entry after an early target or stop the same night: not stated."
+      ],
+      "similar": "Zv8_s1wmw6g is also a BTC short strangle but picks strikes by premium ($1000 monthly / $200 weekly), stops when a leg doubles and targets 10% of the credit; this one is an overnight 21:00 IST next-day strangle 2% OTM with a 70% decay target and 100% combined stop."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "video": "8-oQMPX-WBo",
+  "channel": "Edward Kay",
+  "title": "How To Choose The Right Strike Price | Bitcoin Deribit & ByBit & Binance Options",
+  "language": "en",
+  "verdict": "concept",
+  "why": "Read in full. It compares buying a BTC call ATM ($78,000), OTM ($80,000) and far OTM ($85,000) on one 5-day expiry: premium, breakeven, payoff and how fast each reacts (delta). His closing 'framework' only says to take ATM or near-OTM for a moderate expected move and go further OTM for a larger one. There is no entry trigger, no fixed strike or expiry rule, and no exit beyond 'you can sell it for a profit before expiration'.",
+  "gave": "an explainer on choosing the strike for a long BTC call (ATM vs OTM vs far OTM, breakevens, delta), with a discretionary 'match the strike to your expected move' framework",
+  "strategies": []
+}

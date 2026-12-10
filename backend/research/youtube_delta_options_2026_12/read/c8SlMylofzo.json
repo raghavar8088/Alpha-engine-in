@@ -1,0 +1,44 @@
+{
+  "video": "c8SlMylofzo",
+  "channel": "Options Insight",
+  "title": "Best Crypto Options Trading Strategy While BTC Holds & ETH Stumbles",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full (10 min). A weekly market commentary (21 Jun 2023); its one trade idea - fade the BlackRock-news pop in BTC by 'selling short day calls or call spreads' - offers two structures with no default, no strike, no expiry beyond 'short dated', no exit, and its timing rests on a discretionary news read; the rest (vol, skew, flows, dealer gamma) is colour.",
+  "gave": "one discretionary idea: sell short-dated BTC calls or call spreads to fade a news-driven rally in the near term; plus vol/skew/flow/gamma commentary",
+  "strategies": [
+    {
+      "name": "BTC: fade a news-driven rally by selling short-dated calls or call spreads (no strike, expiry or exit given)",
+      "underlying_taught": "BTC",
+      "market_origin": "not stated (crypto options market commentary using Deribit-style block and on-screen flows)",
+      "style": "selling",
+      "structure": "short call or call credit spread (alternatives, no default)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "not stated", "expiry": "short-dated ('short day'), exact expiry not stated", "ratio": 1}
+      ],
+      "entry": "after the recent news-driven pop in BTC (BlackRock news), as a near-term fade - a discretionary read",
+      "stop": "not stated",
+      "target": "not stated",
+      "time_exit": "not stated",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "not stated",
+      "market_conditions": "positive news seen as long-term rather than immediate bullish; risk assets may pull back into month end",
+      "claims": "not stated",
+      "rules": [
+        {"kind": "entry", "label": "fade pop", "tag": "E", "text": "Fade the recent BTC pop by selling short-dated calls or call spreads, expected to work in the near term.", "quote": "we suspect fading the recent pop in Bitcoin uh, via via and spot by selling short day calls or call spreads will most likely work in the near term", "t": "00:01:26"},
+        {"kind": "setup", "label": "reason", "tag": "E", "text": "Reason: the news is long-term bullish, not immediately bullish.", "quote": "as the recent positive news flow is more of a long term bullish piece of news than an immediate bullish piece of news", "t": "00:01:26"}
+      ],
+      "gaps": [
+        "Structure: short call OR call spread, no default",
+        "Strike(s) and spread width not stated",
+        "Expiry only 'short day' (short-dated); which expiry not stated",
+        "No stop, target or time exit",
+        "Trigger ('the recent pop' after news) is a discretionary news judgement; no objective condition",
+        "Sizing not stated"
+      ],
+      "similar": "Same Options Insight weekly format as SjL_EXh-UUQ and BDbYH8aoRgs (concept); a standard bear call spread / short OTM call."
+    }
+  ]
+}

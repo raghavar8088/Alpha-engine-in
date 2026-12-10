@@ -1,0 +1,62 @@
+{
+  "video": "7dU4FfLZltY",
+  "channel": "AlgoTest",
+  "title": "Bitcoin Options Selling Strategy With Auto Re-Entry | Recost Explained on AlgoTest",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (12 min). The builder screen is read aloud: BTC on Delta, intraday expiry-day, entry 9:20, exit 5:29 PM (one minute before the 5:30 PM IST expiry), sell call + put at OTM4 of today's expiry, 100% leg-wise SL, one RE-COST re-entry a day; numbers left open (strike step behind 'OTM4', SL on the re-entered leg, order settings) are gaps.",
+  "gave": "a 09:20 IST BTC same-day short strangle at OTM4 call + OTM4 put, 100% SL per leg, one re-entry at the original price (RE COST) after an SL, exit 17:29 IST",
+  "strategies": [
+    {
+      "name": "BTC same-day short strangle: sell OTM4 call + OTM4 put at 09:20 IST, 100% leg SL, 1 RE-COST re-entry, exit 17:29 IST",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India (built, backtested and automated on AlgoTest)",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "OTM4 (AlgoTest strike type 'OTM 4'; his example: the OTM4 option trading near $50)", "expiry": "today (the same day's 5:30 PM IST expiry)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "OTM4 (identical copy of the call leg)", "expiry": "today (the same day's 5:30 PM IST expiry)", "ratio": 1}
+      ],
+      "entry": "09:20 in the morning (AlgoTest clock, IST), intraday on expiry day",
+      "stop": "leg-wise, 100% of that leg's entry premium (sold at $50 -> SL when the same strike reaches $100); no combined SL",
+      "target": "not stated (none set)",
+      "time_exit": "05:29 PM IST, one minute before Delta India's 5:30 PM IST expiry of the day's contracts",
+      "adjustments": "not stated",
+      "reentry": "RE COST on SL: after a leg's SL hits, sell the same strike again if its price comes back to the original entry price; once a day",
+      "days": "not stated (no weekday filter; backtested every day from 1 Jan 2025)",
+      "sizing": "1 lot = 0.01 BTC; backtest shown at 1000 lots (1 BTC) per leg; 10 or 100 lots suggested for smaller capital",
+      "market_conditions": "not stated",
+      "claims": "Backtest from 1 Jan 2025 with Delta charges + taxes and 5% slippage at 1000 lots: last year went well, January of this year in loss; max drawdown around 1 67000 (unit not spoken); about Rs 1 lakh margin trade-to-trade plus drawdown, ~Rs 3 lakh total with portfolio margin",
+      "rules": [
+        {"kind": "setup", "label": "underlying", "tag": "E", "text": "Underlying is BTC (BTCUSD index) options on Delta Exchange.", "quote": "to hamaaree stretajee aaj kee rahane vaalee hai agen bitakoin ke oopar BTC yooesadee pe", "t": "00:01:29"},
+        {"kind": "session", "label": "intraday expiry", "tag": "E", "text": "Intraday strategy trading the expiry-day contracts.", "quote": "yah ek intraade stretajee hai end eksapaayaree de kee treding kee stretajee hai", "t": "00:01:29"},
+        {"kind": "entry", "label": "09:20", "tag": "E", "text": "Enter at 9:20 in the morning.", "quote": "daal rahaa hoon yahaan pe 9:20 kaa. to subah 9:20 pe ye stretajee staart hotee hai", "t": "00:02:09"},
+        {"kind": "exit", "label": "17:29 exit", "tag": "E", "text": "Time exit at 5:29 PM.", "quote": "isakaa egjit taaim main leke chal rahaa hoon 0529 PM kaa", "t": "00:02:09"},
+        {"kind": "session", "label": "IST clock", "tag": "I", "text": "Clock is IST: the exit is set one minute before the 5:30 PM IST expiry of Delta India's same-day contracts, so the 9:20 entry is 09:20 IST.", "quote": "kyonki 5:30 baje indiyan staindard taaim pe deltaa eksachenj indiyaa ke oopar jo aaj kee eksapaayaree ke kontraikt hote hain", "t": "00:02:09"},
+        {"kind": "expiry", "label": "sell call today", "tag": "E", "text": "Leg 1: sell a call of today's expiry, options segment, 1 lot in the template.", "quote": "leke chal rahaa hoon. pojeeshan vil bee sel kol eksapaayaree tude. straaik taaip vil bee", "t": "00:02:50"},
+        {"kind": "strike", "label": "OTM4", "tag": "E", "text": "Strike type OTM4 for a strangle.", "quote": "main straayangal banaane vaalaa hoon. to is vajah se mainne yahaan pe straaik taaip apanaa oteeem phor le liyaa", "t": "00:02:50"},
+        {"kind": "strike", "label": "put leg", "tag": "E", "text": "Leg 2 is an identical copy for the put (sell OTM4 put, today's expiry).", "quote": "end meree ye do leg ban gaee kyonki main kol put donon banaanaa chaahataa hoon. end donon aaidentikal legs hain", "t": "00:04:52"},
+        {"kind": "stop", "label": "100% leg SL", "tag": "E", "text": "Stop loss is percentage-based on the leg's premium: 100%.", "quote": "aur main stop los bhee yahaan pe daal rahaa hoon 100% kaa", "t": "00:02:50"},
+        {"kind": "stop", "label": "SL example", "tag": "E", "text": "Example: OTM4 sold at $50, a 100% SL hits when the same strike reaches $100.", "quote": "ab usakaa 100% esael kaa matalab hai ki meraa jo esael hogaa vo hogaa ab $100 ke oopar", "t": "00:03:32"},
+        {"kind": "reentry", "label": "RE COST", "tag": "E", "text": "After an SL, the re-entry type is RE COST.", "quote": "aur main reeentree kyaa lene vaalaa hoon reeentree main lene vaalaa hoon reekost", "t": "00:04:12"},
+        {"kind": "reentry", "label": "cost level", "tag": "E", "text": "RE COST: if the same strike's price comes back to the original entry price, sell it again.", "quote": "ab agar sem straaik kaa praais kabhee vaapas se jo orijinal meree entree praais thaa vahaan pe aa jaaegaa to main vaapas se isakee tred le loongaa", "t": "00:04:12"},
+        {"kind": "reentry", "label": "once a day", "tag": "E", "text": "Only one re-entry a day.", "quote": "baaree ye pheechar chaahataa hoon. ree entree ek baaree main chaahataa hoon", "t": "00:04:52"},
+        {"kind": "risk", "label": "lot size", "tag": "E", "text": "One Delta lot is 0.01 BTC.", "quote": "ab deltaa eksachenj pe van lot kaa matalab hotaa hai 0.01 kvaantitee oph bitakoin", "t": "00:04:52"},
+        {"kind": "risk", "label": "1000 lots", "tag": "E", "text": "Backtest sized at 1000 lots (1 BTC) per leg.", "quote": "to main isako intoo 1000 lots le letaa hoon", "t": "00:04:52"},
+        {"kind": "risk", "label": "5% slippage", "tag": "E", "text": "Backtest includes Delta charges/taxes and 5% slippage.", "quote": "mainne yahaan pe apanee 5% slipejes bhee inklood kar dee hai", "t": "00:06:28"}
+      ],
+      "gaps": [
+        "'OTM4' is AlgoTest's strike type (4 strikes from ATM); the strike step it counts in on Delta's BTC chain and how ATM is fixed at 09:20 (index spot vs futures) are not stated",
+        "Time zone of the 9:20 entry is not spoken; IST inferred from the 5:29 PM exit tied to the 5:30 PM IST expiry",
+        "Whether the re-entered leg carries the same 100% SL, and whether 'once a day' is per leg or for the whole strategy, not stated",
+        "Whether re-entry may happen at any time up to the 17:29 exit, not stated",
+        "SL trigger reference (traded price vs another price), buffer, and market vs limit orders are set 'as you like' in execution settings - not stated",
+        "No target and no combined (strategy-level) SL or target stated",
+        "No weekday filter stated; weekends assumed traded since BTC has daily expiries",
+        "One caption reads '10000%' for the SL after copying the leg; taken as the same 100% he set on the first leg",
+        "Which price the SL % is measured on (fill price after slippage vs quoted premium) not stated"
+      ],
+      "similar": "dUuK0ebNP2g (same AlgoTest/Delta set-up and 17:29 IST exit) is the buying mirror: buys premium-80 calls/puts on a momentum trigger; this one sells fixed OTM4 strikes at 09:20. Standard: the Nifty '9:20 short strangle' with 100% leg SL and cost re-entry."
+    }
+  ]
+}

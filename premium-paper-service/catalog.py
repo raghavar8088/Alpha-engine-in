@@ -1292,6 +1292,46 @@ YCI2_STRATEGIES = (
 )
 for _sid, _name, _ch, _mkts in YCI2_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YCI2, _name, _ch, *[(_m, "V0") for _m in _mkts]))
+# YOUTUBE OPTION STRATEGIES ON DELTA EXCHANGE (10 Dec 2026, the owner: the Bitcoin and gold option strategies of the
+# YouTube videos he listed, paper traded on Rs 10 lakh each with Delta Exchange's real option quotes; gold under the
+# Gold tab, Bitcoin under the Crypto tab). 42 videos read (backend/research/youtube_delta_options_2026_12/read), the 23
+# complete strategies coded there (dx_strategies.py, with every assumption listed). Multi-leg positions on Delta India's
+# BTC and XAUT option chains, recorded every minute by dx_chain.py and run by dx_desk.py (cycle group "options"). One
+# unit = one contract of each leg (x its ratio); the ledger sizes units at 1% of equity at risk, and each trade states
+# its own margin per unit (`margin_unit`). Paper only: no live desk can copy an option book (their markets are not
+# BTCUSD / XAUTUSD).
+DXO = "youtube_delta_options"
+MONEY["BTC_OPT"] = Money("options", "USD", margin=1.0, step=1.0, overnight=True)
+MONEY["XAUT_OPT"] = Money("options", "USD", margin=1.0, step=1.0, overnight=True)
+LABEL["BTC_OPT"] = "Bitcoin options (Delta)"
+LABEL["XAUT_OPT"] = "Gold options (Delta XAUT)"
+DXO_STRATEGIES = (
+    ('DXB-01', "BTC 0DTE strangle at 09:20 IST: sell today's OTM4 call and put; each leg stopped at 100% (premium doubled); one re-cost re-entry per leg (sold again when its price is back at the entry); out 17:29 IST", 'AlgoTest', ('BTC_OPT',)),
+    ('DXB-02', "BTC premium-80 momentum buy: at 19:30 IST lock the call and the put of the next day's expiry priced nearest $80; buy either once its price is 140% above the lock; stop 60% under the entry, raised 5% of the entry for each 6% gained; out 17:29 IST next day; Tue, Wed, Thu and Sun only", 'AlgoTest', ('BTC_OPT',)),
+    ('DXB-03', "BTC overnight strangle at 23:00 IST: sell the OTM15 call and put of the next day's expiry; each leg stopped at 100%; up to two re-cost re-entries per leg; out 17:15 IST next day", 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-04', "BTC overnight strangle at 23:30 IST: sell the OTM15 call and put of the next day's expiry; each leg stopped at 50%; up to four re-cost re-entries per leg; out 17:15 IST next day", 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-05', "BTC 2% strangle at 21:00 IST: sell the call and put nearest 2% from spot on the next day's expiry; out when the pair has lost 70% of its premium or costs twice the credit, else 17:00 IST next day; no weekend trades", 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-06', "BTC monthly strangle: sell next month's monthly call and put priced nearest $1000 each; when either leg's price doubles close both; book at 10% of the credit; open a new one at once after either", 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-07', "BTC weekly strangle: sell the call and put priced nearest $200 on the first Friday expiry at least 7 days out; when either leg's price doubles close both; book at 10% of the credit; open a new one at once after either", 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-08', "BTC monthly iron condor: on next month's monthly sell the call and put priced nearest $1000, buy wings further out priced nearest 40% of each; book at 10% of the net credit, cut at a 5% loss; wait a day, then the next", 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-09', 'BTC weekly iron condor: on the first Friday expiry at least 7 days out sell the call and put priced nearest $200, buy wings priced nearest 40% of each ($80); book at 10% of the net credit, cut at a 7% loss; wait a day, then the next', 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-10', "BTC next-day iron fly: at 20:00 IST sell the next day's ATM call and put, buy the call and put 600 points away; out at a 10% profit or loss of the maximum loss, else 08:00 IST", 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-11', "BTC 5:3 double calendar (Hawk spread): Friday 11:00 IST sell 5 of the next Friday's call and put priced nearest $300, buy 3 of the following Friday's call and put priced nearest $300; Monday 11:00 IST, if in profit, buy 5 of the next strike beyond each sold one; everything out 11:00 IST on the first expiry day, and the next one opens", 'Delta Exchange', ('BTC_OPT',)),
+    ('DXB-12', "BTC 0DTE iron condor at 14:00 IST: sell today's call and put nearest 250 points from BTC, buy 1.1 times as many nearest 500 points away; no stop; held to the 17:30 IST settlement", 'Optionables', ('BTC_OPT',)),
+    ('DXB-13', "BTC 0DTE hedged strangle at 14:00 IST: sell today's call and put nearest 750 points from BTC, buy the ones nearest 1,000 points away; each sold leg stopped when its price doubles; held to the 17:30 IST settlement", 'Optionables', ('BTC_OPT',)),
+    ('DXB-14', "BTC 0DTE strangle at 09:35 IST: sell today's OTM5 call and put; each leg stopped at 75%; after a stop sell that side again at once at OTM5 (once per side); out 17:25 IST", 'Theta Gainers', ('BTC_OPT',)),
+    ('DXB-15', "BTC 0DTE strangle at 09:00 IST: sell today's call and put priced nearest $100 each; each leg stopped at 105%; out 17:00 IST", 'Theta Gainers', ('BTC_OPT',)),
+    ('DXB-16', "BTC ATM straddle at 18:00 IST: sell the next day's ATM call and put; out when 50% of the credit is earned or the loss equals the credit; else held to expiry", 'Theta Gainers', ('BTC_OPT',)),
+    ('DXB-17', "BTC 2-day strangle at 22:30 IST: on the expiry two days out sell the call and put 1.8 times the ATM straddle's price away from ATM; each leg stopped at 100%; out 17:25 IST on the expiry day; a new one every night", 'Theta Gainers', ('BTC_OPT',)),
+    ('DXB-18', "BTC ATM straddle at 17:31 IST: sell the new daily's ATM call and put; out when the pair costs 2100/1860 of the credit; then sell the same strikes again when their total is back at the first credit, at most twice; else held to expiry", 'Theta Gainers', ('BTC_OPT',)),
+    ('DXB-19', "BTC monthly matched strangle: sell the farthest listed call and put of the monthly (this month's in its first 5 days, else next month's), the cheaper side moved in to match the other's premium; when one leg costs 3 times the other, buy back the cheaper and sell that side at the expensive leg's premium, until a straddle; out at 70% of the first credit earned or a loss equal to it", 'Theta Gainers', ('BTC_OPT',)),
+    ('DXG-01', "XAUT Friday call calendars at 12:30 IST: sell today's ATM call and buy tomorrow's same strike, and the same two strikes ($20) higher; no stop; the sold calls expire 21:30 IST, the bought ones are sold then", 'Pushkar Raj Thakur', ('XAUT_OPT',)),
+    ('DXG-02', 'XAUT bear call spread on 9 < 30 < 100 hourly moving averages: sell the call about 1.04% above gold, buy the one about 1.04% higher; held while the order lasts (renewed after each expiry), bought back when it breaks', 'Dhan', ('XAUT_OPT',)),
+    ('DXG-03', 'XAUT bull put spread on 9 > 30 > 100 hourly moving averages: sell the put about 1.5% below gold, buy the one 2.1% under it; held while the order lasts (renewed after each expiry), bought back when it breaks', 'Dhan', ('XAUT_OPT',)),
+    ('DXG-04', 'XAUT strangle at 16:30 IST: sell the OTM1 call and put; each leg out at a 75% target or a 30% stop; one re-cost re-entry per leg after a stop; everything out 23:00 IST; Monday to Friday', 'AlgoTest', ('XAUT_OPT',)),
+)
+for _sid, _name, _ch, _mkts in DXO_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, DXO, _name, _ch, *[(_m, "V0") for _m in _mkts]))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

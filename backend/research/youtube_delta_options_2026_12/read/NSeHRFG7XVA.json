@@ -1,0 +1,61 @@
+{
+  "video": "NSeHRFG7XVA",
+  "channel": "Optionables",
+  "title": "CRYPTO OPTION TRADING UPDATE | MONTHLY OPTIONS STRATEGY WITH ADJUSTMENTS",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. Stated: the expiry (month-end, about 20-30 days), the ratio (1:2 to 1:4, net credit; he used 1:3), the exit (stop at a 2-2.5% capital loss, no more than 3 adjustments) and the adjustment type. Missing: the strike rule (with BTC at 19,197 he simply buys the 23,000 call and sells the 25,000 call, with no rule for either strike) and an entry trigger beyond 'consolidation'. The adjustment trigger is never given, and the adjustment is offered as short strangle/iron condor OR short straddle/iron fly with no default.",
+  "gave": "a monthly BTC call ratio spread on Delta Exchange (buy 1 far-OTM call, sell 3 further-OTM calls for a net credit, about 33 days out) for a consolidating market; stop at a 2-2.5% capital loss, adjust the extra short calls into a strangle/condor or straddle/fly at most 3 times",
+  "strategies": [
+    {
+      "name": "BTC month-end call ratio spread 1:3 for net credit (long 23k / short 25k, spot 19.2k), 2-2.5% capital stop",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (BTC options, monthly expiry)",
+      "style": "spread",
+      "structure": "call ratio spread (front ratio, net credit)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "not stated as a rule: 23,000 with BTC at 19,197 (about 20% OTM)", "expiry": "month-end option, or about 20-30 days out (25 November, taken on 22 October)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "not stated as a rule: 25,000 (2,000 points above the long call)", "expiry": "same as the long call", "ratio": 3}
+      ],
+      "entry": "when BTC is consolidating in a range (19,000-21,000 for two months in the example); no clock time or objective trigger",
+      "stop": "exit the trade at a 2-2.5% loss of capital (also given as 2-3%)",
+      "target": "not stated as a number; the call-spread part can be closed once its full payoff is reached or held to expiry",
+      "time_exit": "not stated (the call-spread part may be held to expiry)",
+      "adjustments": "treat it as a bull call spread plus naked short calls; adjust only the naked short calls by turning them into a short strangle/iron condor or a short straddle/iron fly (adding puts); no more than 3 adjustments, then exit",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "0.5 BTC (500 contracts) long and 1.5 BTC (1,500 contracts) short in the example; 2% of the crypto trading capital at risk per trade",
+      "market_conditions": "a consolidating, range-bound BTC market",
+      "claims": "none (the trade was just opened, about $21 down from market-order fills); payoff shown as max profit about $2,000 at 25,000 and a loss only above about 25,800-26,000 at expiry",
+      "rules": [
+        {"kind": "setup", "label": "consolidation", "tag": "E", "text": "Trade it when BTC is consolidating in a range.", "quote": "from August September markets are being consolidating in the range of nineteen thousand to twenty one thousand", "t": "00:00:01"},
+        {"kind": "expiry", "label": "month-end", "tag": "E", "text": "Use the month-end expiry, or one about 20-25 days out.", "quote": "we prefer ratio splits on the month end option uh or somewhere expiry or somewhere around 20 days or 25 days", "t": "00:08:21"},
+        {"kind": "expiry", "label": "example expiry", "tag": "E", "text": "Example: 25 November expiry taken on 22 October, about 30 days out.", "quote": "November 25th expiry because today is 22nd of October and we have almost around 30 days for the expiry", "t": "00:09:08"},
+        {"kind": "setup", "label": "ratio", "tag": "E", "text": "Buy and sell calls in a ratio of 1:2, 1:3 or 1:4.", "quote": "it will be in the ratio one is to 2 or 1 is to 3 or 1 is to four", "t": "00:09:48"},
+        {"kind": "setup", "label": "net credit", "tag": "E", "text": "The whole position must be a net credit.", "quote": "overall strategy should be a credit strategy that means you are collecting more premium than giving the premium", "t": "00:09:48"},
+        {"kind": "strike", "label": "long call", "tag": "I", "text": "Example: buy 0.5 BTC of the 25 November 23,000 call (BTC at 19,197).", "quote": "what we'll do is win by 0.5 23 000 call option of November 25th expiry", "t": "00:10:28"},
+        {"kind": "strike", "label": "short call", "tag": "I", "text": "Example: sell three times that quantity of the 25,000 call.", "quote": "I'll go and sell 1.5 3 times the quantity of Pi position", "t": "00:11:14"},
+        {"kind": "setup", "label": "usual ratio", "tag": "E", "text": "The usual ratio range is 1:2 to 1:4; more is close to naked selling.", "quote": "we usually go with one is to two to one is to 4 the range", "t": "00:11:58"},
+        {"kind": "setup", "label": "why 1:3", "tag": "I", "text": "He picked 1:3 because that ratio of short premium (about 89) to long premium (about 225) gives a net credit.", "quote": "I have gone in the ratio of one is to three because my premium buy premium it was almost around to 25 cell premium was almost around 89", "t": "00:12:44"},
+        {"kind": "stop", "label": "2-2.5%", "tag": "E", "text": "Exit at a 2-2.5% loss of capital.", "quote": "if we hit a loss of followers around two to two and a half percent industry we'll be exiting the trade", "t": "00:14:46"},
+        {"kind": "target", "label": "spread part", "tag": "E", "text": "The call-spread part can be closed at its full payoff or held to expiry.", "quote": "you can also close that position uh if the complete the payoff is reached you can do that or you can hold on the position till expiry", "t": "00:16:58"},
+        {"kind": "adjustment", "label": "strangle/condor", "tag": "E", "text": "Adjust the extra short calls by adding puts: a short strangle or iron condor.", "quote": "I'll just convert this naked say and short strangle or iron Condor basically I hedge it", "t": "00:16:58"},
+        {"kind": "adjustment", "label": "straddle/fly", "tag": "E", "text": "Alternative adjustment: a short straddle or iron fly.", "quote": "so I do iron corners or short stranded our second option is short straddle", "t": "00:16:58"},
+        {"kind": "adjustment", "label": "max 3", "tag": "E", "text": "No more than three adjustments.", "quote": "I'll not adjust more than three times because it's of no use", "t": "00:18:36"},
+        {"kind": "exit", "label": "after 3", "tag": "E", "text": "If three adjustments do not work, exit with at most a 2-3% capital loss.", "quote": "within three times if you can get good and if it is not then exit your trade with Max loss of around two to three percent of your Capital", "t": "00:18:36"}
+      ],
+      "gaps": [
+        "the strike rule for the long call (23,000 with spot 19,197: no distance, delta or premium rule stated)",
+        "the strike rule for the short call (25,000, 2,000 above the long: no rule)",
+        "how to pick the ratio beyond 'whatever gives a net credit' within 1:2 to 1:4",
+        "an objective consolidation test for entry, and an entry time",
+        "when to adjust (price level, loss, or delta trigger): never stated",
+        "which adjustment by default (strangle/condor vs straddle/fly), and the strikes of the added puts",
+        "the profit target for the whole position and any time exit",
+        "quantity mismatch: he says 1,500 short contracts but later 'minus 2500'",
+        "the stop is given as 2-2.5% and also 2-3% of capital"
+      ],
+      "similar": "Standard front call ratio spread (1x2/1x3) for a net credit. Unlike Optionables' own same-day iron condor (LrBXT5C_YYY), it is monthly, bullish-neutral and managed by adjustments."
+    }
+  ]
+}

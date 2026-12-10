@@ -1,0 +1,73 @@
+{
+  "video": "eOv7LBJnHNY",
+  "channel": "Theta Gainers",
+  "title": "Option Selling Strategy for Bitcoin: Monthly Strangle Strangle Entry, Adjustment & Exit #CosmicTrade",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Most rules are spoken. Entry: in the first 5 days of the month on the monthly expiry (28 Oct example: the Nov expiry). Strikes: the farthest listed put and call, with the cheaper leg moved in until the premiums match. Adjustment: at a 3x premium ratio, book the decayed leg and resell at the expensive leg's premium, up to a straddle. Exit: combined SL = full initial credit and TP 50-70% of the credit, both fixed. Not stated: the entry clock time or any exit if neither TP nor SL hits before expiry.",
+  "gave": "a monthly BTC short strangle opened in the first 5 days of the month at the farthest listed strikes with premiums matched, 3x-premium-ratio rolls of the decayed leg up to a straddle, SL = full initial credit, TP 50-70% of credit (Cosmic Smart Exit)",
+  "strategies": [
+    {
+      "name": "BTC monthly short strangle, farthest strikes with premiums matched, 3x-ratio roll up to straddle, SL = initial credit, TP 50-70% of credit",
+      "underlying_taught": "BTC",
+      "market_origin": "Cosmic options terminal / Strategy Builder (BTC options); compares to Nifty / Bank Nifty monthly strangles",
+      "style": "selling",
+      "structure": "short strangle (adjusted toward a straddle)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "start at the farthest (last listed) put strike of the monthly expiry (example: 68,000 with BTC at 80,480); if the put is the cheaper leg, move it toward the money until its premium matches the call's", "expiry": "monthly (last-Friday) expiry about a month out: the current month's if entering in the first 5 days, else the next month's (example: on 28 Oct the 27 Nov expiry)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "start at the farthest listed call (example 97,000); it was the cheaper leg (about $180 vs about $360), so he moved it toward the money (93,000) until its premium about matched the put's", "expiry": "same monthly expiry as the put", "ratio": 1}
+      ],
+      "entry": "in the first 5 days of a month on that month's monthly expiry (example: on 28 Oct he opened the 27 Nov monthly); clock time not stated",
+      "stop": "combined: SL = the full credit collected at entry (total loss, including losses booked in adjustments, reaching the initial credit closes everything); set in Cosmic Smart Exit and never changed after adjustments",
+      "target": "combined: TP = 70% of the initial credit ('50% se 70%' is fine; demo set $500); never raised after adjustments, even when rolls raise the credit",
+      "time_exit": "not stated",
+      "adjustments": "3x rule: when one leg's running premium (LTP / mark) becomes 3x the other's, close the decayed (profitable) leg and sell a new strike on that side whose premium equals the expensive leg's. Repeat on either side until the call and put strikes meet (straddle), then stop adjusting. Example roll: call 93,000 to 90,000.",
+      "reentry": "repeat month by month",
+      "days": "not stated",
+      "sizing": "1 BTC per leg (1000 lots) in his trade; 0.05 BTC also fine; about Rs 1.5 lakh capital per 1 BTC strangle; trade in portfolio-margin mode, not isolated; split big orders into 1 BTC slices",
+      "market_conditions": "monthly rather than 0DTE/daily because 24-hour crypto volatility forces many costly adjustments on daily expiries; weekly version only after a 2-3 day directional move (see gaps)",
+      "claims": "October trades: win rate about 70%, $594 gross, $27 fees; probability of profit about 90%; breakevens cover about +/-15-16% moves; 15-20% BTC moves came only 3-4 times in 3 years",
+      "rules": [
+        {"kind": "setup", "label": "monthly", "tag": "E", "text": "Use monthly, not 0DTE, option selling in crypto.", "quote": "isee vajah se aaj ham kripto ke andar manthalee opshan seling kaise kar sakate hain vah ham seekhane vaale hain", "t": "00:00:43"},
+        {"kind": "entry", "label": "first 5 days", "tag": "E", "text": "Open the trade in the first five days of the month.", "quote": "aap manth ke bigining ke paanch din men ye stretajee daal sakate ho.", "t": "00:04:18"},
+        {"kind": "expiry", "label": "current month", "tag": "E", "text": "If it is early in the month (e.g. 5 Oct), use that month's expiry.", "quote": "bat agar yahee chal rahaa hotaa 5 aktoobar to main aktoobar kee eksapaayaree kee tred daalataa.", "t": "00:04:18"},
+        {"kind": "expiry", "label": "next month", "tag": "E", "text": "On 28 Oct he uses the next month's (Nov) expiry.", "quote": "jaise abhee chal rahaa hai 28 aktoobar to main 1 maheene baad kee jo navanbar kee eksapaayaree hai usako daal sakataa hoon.", "t": "00:04:18"},
+        {"kind": "strike", "label": "farthest strikes", "tag": "E", "text": "Pick the last (farthest) listed strikes.", "quote": "main karane kyaa vaalaa hoon naa vidaaut dimaag lagaae aapako karanaa kyaa hai naa aapako sabase laast kee straaiks chunanee hai.", "t": "00:04:18"},
+        {"kind": "strike", "label": "example strikes", "tag": "I", "text": "Example: the farthest put is 68,000 and the farthest call 97,000 on the 27 Nov expiry.", "quote": "put kee saaid men mere paas sabase aakhiree straaik hai 68,000 27 navanbar kee aur kol kee saaid men mere paas sabase aakhiree straaik hai 97,000", "t": "00:05:01"},
+        {"kind": "strike", "label": "move cheap leg", "tag": "I", "text": "The call was cheaper, so he moves the call strike down toward the money.", "quote": "kol kee straaik ko thoraa neeche laane kaa traaee karataa hoon.", "t": "00:06:30"},
+        {"kind": "strike", "label": "premiums match", "tag": "E", "text": "Stop moving when the two premiums about match.", "quote": "ab dekho ek point aayaa jahaan pe donon ke preemiyam olamost maich kar gaee hai olamost", "t": "00:06:30"},
+        {"kind": "strike", "label": "match rule", "tag": "E", "text": "Rule: take the farthest strikes, see which side's premium is bigger, and match the other side to it.", "quote": "sabase aakhiree ke straaik uthaane hain. dekhanaa hai kis saaid ke straaik kaa preemiyam laast men baड़aa kisakaa hai.", "t": "00:10:39"},
+        {"kind": "adjustment", "label": "3x trigger", "tag": "E", "text": "One leg's premium must never be 3x the other's.", "quote": "jahaan pe aap apanee tred daal rahe ho kabhee bhee ek doosare kaa 3x naheen honaa chaahie.", "t": "00:11:26"},
+        {"kind": "adjustment", "label": "adjust at 3x", "tag": "E", "text": "Adjust when the gap between the two premiums reaches 3x.", "quote": "aur jab ye 3x ho jaaegaa vahee jagah hai jahaan pe hamen edajastament karanee hai.", "t": "00:12:48"},
+        {"kind": "adjustment", "label": "book decayed leg", "tag": "E", "text": "Close the leg that is in profit (decayed).", "quote": "jis saaid aap prophit men hote ho jo gal gaee hotee hai aapako usako kaatanaa hotaa hai", "t": "00:13:30"},
+        {"kind": "adjustment", "label": "resell matched", "tag": "E", "text": "Sell a new strike on that side with a premium equal to the expensive leg.", "quote": "jo doosaree saaid kaa preemiyam hai jo barh gayaa hai usase baraabaree men vaapas se apanaa straaik bechanaa hotaa hai", "t": "00:13:30"},
+        {"kind": "adjustment", "label": "LTP/mark basis", "tag": "E", "text": "The 3x check uses running premiums (LTP / mark); exit the cheaper leg.", "quote": "donon ke preemiyam ke beech kaa gaip raning preemiyam elateepee maark praais ke beech kaa gaip agar 3x ho gayaa hai to kam vaale ko egjit kar denaa hai", "t": "00:24:41"},
+        {"kind": "adjustment", "label": "stop at straddle", "tag": "E", "text": "Adjust only until the position becomes a straddle.", "quote": "kab tak edajast karanaa hai? stradal tak edajast karanaa hai. bas stradal tak.", "t": "00:24:41"},
+        {"kind": "adjustment", "label": "strikes meet", "tag": "E", "text": "When call and put strikes meet, stop adjusting.", "quote": "aapakee kol aur put kee straaik ek jagah pe aa jaaengee. end dait ij d point jahaan pe aapako ruk jaanaa hai.", "t": "00:17:40"},
+        {"kind": "stop", "label": "SL = credit", "tag": "E", "text": "The SL is the full credit collected at entry.", "quote": "jo bhee bigining kaa nanbar hogaa tred daalate vakt vo is esael men daalanaa hai aapakaa phul kredit.", "t": "00:20:29"},
+        {"kind": "stop", "label": "SL what you earn", "tag": "E", "text": "Set the SL equal to what the strangle can earn.", "quote": "to mujhe sabase pahale esael vo lagaanaa hai jitanaa main arn kar rahaa hoon.", "t": "00:19:49"},
+        {"kind": "target", "label": "TP 70%", "tag": "E", "text": "TP is 70% of the initial credit.", "quote": "aur teepee ke andar aapako kyaa daalanaa hai? teepee ke andar aapako daalanaa hai besikalee isee kaa jast 70%", "t": "00:20:29"},
+        {"kind": "target", "label": "TP 50-70%", "tag": "E", "text": "TP between 50% and 70% of credit is acceptable.", "quote": "to is jagah pe main tek prophit 50% se 70% kaa rakh sakataa hoon.", "t": "00:21:13"},
+        {"kind": "risk", "label": "never change", "tag": "E", "text": "TP and SL never change during adjustments.", "quote": "edajastament ke beech men kabhee naheen badalegaa. ye laain ko kaheen likh lo, chhaap lo.", "t": "00:19:07"},
+        {"kind": "risk", "label": "fixed at straddle", "tag": "E", "text": "Even at the straddle, the TP/SL stays as set at the start.", "quote": "aur stradal pe pahunchane ke baad bhee aapakaa teepeeesael vahee rahegaa jo bigining men thaa. usako badalanaa mat.", "t": "00:24:41"},
+        {"kind": "exit", "label": "TP closes all", "tag": "E", "text": "Once the TP amount is earned, close the trade however many adjustments were made.", "quote": "jab bhee jor jaar ke aap $500 kamaa chuke ho teepee $500 aap kamaa chuke ho to aapako ye tred kloj kar denee hai kaise bhee", "t": "00:22:37"},
+        {"kind": "exit", "label": "SL incl booked", "tag": "E", "text": "Count losses booked during adjustments; when the total loss reaches the SL, close the trade.", "quote": "us los ko yaad rakho ki vo kaheen $900 pe to naheen pahunch gae hain. aapako vahaan pe tred kloj kar denee hai.", "t": "00:23:15"},
+        {"kind": "risk", "label": "1 BTC", "tag": "E", "text": "Size used: 1 BTC (1000 lots) per leg.", "quote": "aur isake bhee ham lot kar dete hain van bitakoin. 1000 lot besikalee.", "t": "00:05:43"},
+        {"kind": "risk", "label": "portfolio mode", "tag": "E", "text": "Trade in portfolio-margin mode, not isolated.", "quote": "aaisoleted mod men treding naheen karanee hai. aapako portapholiyo mod men treding karanee hai.", "t": "00:27:28"},
+        {"kind": "session", "label": "monthly repeat", "tag": "E", "text": "Repeat the trade month after month.", "quote": "aur isako manth vaaij manth aapako karate jaanaa hai.", "t": "00:25:24"}
+      ],
+      "gaps": [
+        "Entry clock time (IST) and which of the first 5 days; he also entered on 28 Oct for the Nov expiry, so the actual rule may be about a month to expiry.",
+        "'Farthest listed strike' depends on the exchange's listed range at entry; Delta's far strikes may differ from Cosmic's.",
+        "Premium-match tolerance ('olamost maich'), and whether he matches by premium or by delta (he mentions delta-neutral).",
+        "How often the 3x ratio is checked (continuously vs at intervals) and which price is used (he says LTP / mark).",
+        "The new strike after a roll: the nearest strike whose premium equals the expensive leg's (tolerance not stated).",
+        "No exit stated if neither TP nor SL hits before expiry (hold to the monthly expiry is implied, never said).",
+        "TP percentage: 70% stated, '50-70%' allowed, and the demo sets $500 (about half the credit shown).",
+        "Whether the SL/TP count fees and slippage: he suggests adding slippage to the SL and fees to the TP.",
+        "Weekly variant ('after a 2-3 day continuous move, then sell'): move size and strike rule not defined, so it is not coded as a separate strategy."
+      ],
+      "similar": "eUaV8O1kC8s (follow-up on the same monthly trade) adds a rule for after the straddle in a trend: on a 3x ratio, roll the tested put further away or book the loss, with a Smart Exit dollar stop. Standard: the Indian 'monthly Bank Nifty short strangle with a premium-ratio (3x) adjustment'. Unlike N1EwDo3fdmU / D9ZubFgO19o (daily expiries, leg-wise SL), this one uses a combined SL/TP and rolls."
+    }
+  ]
+}

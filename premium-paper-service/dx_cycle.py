@@ -1,0 +1,39 @@
+"""One cycle of the Delta-options books (dx_desk), as its own short process: `python dx_cycle.py options`.
+
+It imports only the catalog, the ledger and the option study, never the other studies (cycle.py loads all of them), and
+leaves the status page to the other groups' refresh, which reads every book's trades anyway and the option-chain
+recorder's own status file (segments.feeds_now).
+"""
+
+from __future__ import annotations
+
+import logging
+import resource
+import sys
+import time
+
+import ledger as L
+from settings import now_ist
+
+log = logging.getLogger("premium.dxo")
+
+
+def main(group: str = "options") -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+    db = L.database()
+    t0 = time.time()
+    try:
+        import dx_desk
+        info = dx_desk.run(db, now_ist())
+        info["peak_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+        L.note_cycle(db, group, True, time.time() - t0, info)
+        log.info("%s done in %.1fs: %s", group, time.time() - t0, info)
+        return 0
+    except Exception as exc:  # noqa: BLE001
+        log.exception("%s failed", group)
+        L.note_cycle(db, group, False, time.time() - t0, {}, str(exc)[:500])
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "options"))

@@ -1,0 +1,65 @@
+{
+  "video": "WD_1jKtU5VU",
+  "channel": "Delta Exchange",
+  "title": "Bitcoin Stuck in a Range? This Is the Options Strategy I Use",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read in full (captions start at 0:25). The short strikes have an objective premium rule (about $400 each side in the near weekly) but the trade is only taken when a range can be 'predicted' from support/resistance drawn by eye, the long (next-week) strikes are moved by eye until the payoff and greeks look balanced, there is no entry time, no stop (adjustments deferred to a next video) and the target is a 40-60% range.",
+  "gave": "a BTC weekly 'balanced calendar spread' (really a double diagonal): sell near-week put+call at ~$400 premium near the S/R range edges, buy next-week put+call further out (~$500 premium), book at 40-60% of max profit a day or two before expiry and roll",
+  "strategies": [
+    {
+      "name": "BTC weekly double diagonal: sell near-week ~$400 put+call at S/R range, buy next-week wings, book 40-60%",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India BTC options (live on screen, strategy builder)",
+      "style": "calendar",
+      "structure": "double diagonal (called a 'balanced calendar spread'; different strikes in the two expiries)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "premium about $400 (about $800 total both sides), checked against the range's support: 57,000 in the example (range 58,000-65,000)", "expiry": "near weekly (27 Nov in the example; the 22 Nov weekly skipped as too close to today)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "premium near $400: 65,000 in the example, at the range's resistance", "expiry": "near weekly (27 Nov)", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "further OTM, premium searched around $500, moved until the payoff has no dip in the middle: 55,000 in the example (after trying 57,000 at ~800 and 56,000 at ~630)", "expiry": "next weekly (4 Dec)", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "further OTM the same way: 67,000 in the example (after trying 66,000)", "expiry": "next weekly (4 Dec)", "ratio": 1}
+      ],
+      "entry": "not stated as a time or weekday; when the speaker can predict a range from support and resistance (top-down, also checked on the 4-hour chart)",
+      "stop": "not stated (she says the loss can be large and promises adjustments in the next video)",
+      "target": "book when 40-60% ('40 ah 50-60%') of the expected max profit is available a day or two before expiry, e.g. $50-55 of the $73 max",
+      "time_exit": "a day or two before the near expiry if the target is reached; otherwise not stated",
+      "adjustments": "promised for the next video, not given",
+      "reentry": "after booking, roll over into the next calendar spread",
+      "days": "not stated",
+      "sizing": "not stated (example margin about $127-130 in portfolio margin mode)",
+      "market_conditions": "range-bound market: favourable as long as a predictable range can be drawn; she expects about an 8,000-point range for the week (58,000-66,000)",
+      "claims": "example: margin about $127-130 (portfolio margin), max profit $73 if BTC expires inside the range, 'about 50% on margin'; delta neutral, theta about 5, vega roughly balanced",
+      "rules": [
+        {"kind": "setup", "label": "balance greeks", "tag": "E", "text": "'Balanced' means trying to balance delta, theta and vega in the structure.", "quote": "deltaa, theetaa aur vegaa. ye teenon hee greeks ko ham traaee karenge ki is stretajee men bailens aaut karen", "t": "00:00:25"},
+        {"kind": "filter", "label": "range", "tag": "E", "text": "Use it only when a predictable range can be found for the market.", "quote": "jab tak maarket kee aap ek prediktebal renj nikaal paate ho ye partikular stretajee us kandeeshan men phevarebal hai", "t": "00:00:25"},
+        {"kind": "setup", "label": "S/R range", "tag": "E", "text": "Find the range with support and resistance lines (top-down).", "quote": "phataak se ek saport end rejistens ke throo renj phaaind aaut karane kee koshish karate hain", "t": "00:01:09"},
+        {"kind": "timeframe", "label": "4h check", "tag": "E", "text": "Also check the range on the 4-hour chart.", "quote": "phor aavar taaim phrem par bhee aap isako ek baar chek karane kee koshish karo", "t": "00:01:09"},
+        {"kind": "setup", "label": "sell near", "tag": "E", "text": "Sell the near expiry, buy the far expiry.", "quote": "jisamen jo niyar eksapaayaree hotee hai usako ham sel karate hain veyar ej phaar eksapaayaree jo hotee hai usako ham baay karate hain", "t": "00:01:52"},
+        {"kind": "setup", "label": "CE+PE", "tag": "E", "text": "Both calls and puts are combined to profit from a range.", "quote": "ham seeee aur peeee donon kaa kombo lekar ham stretajee ye banaaenge taaki hamen ek renj kaa beniphit mil jaae", "t": "00:01:52"},
+        {"kind": "expiry", "label": "weekly", "tag": "E", "text": "Weekly or monthly both possible; she builds it on weekly expiries.", "quote": "main yahaan par kol end put kee jo eksapaayaree hai vo veekalee besis yaanee baay veekalee besis par le rahee hoon", "t": "00:01:52"},
+        {"kind": "expiry", "label": "skip closest", "tag": "I", "text": "The weekly expiring very soon (22nd) is skipped as too close; the next weekly is sold.", "quote": "kyonki 22 kee jo veekalee eksapaayaree hai vo kaaphee jyaadaa kloj hai aaj se", "t": "00:02:34"},
+        {"kind": "expiry", "label": "pair", "tag": "I", "text": "Near (sold) expiry 27 Nov, next (bought) expiry 4 Dec: consecutive weeklies.", "quote": "niyar eksapaayaree jo ham le rahe hain vo hai 27 navanbar end jo nekst eksapaayaree le rahe hain vo hamaaree 4th disanbar kee hai", "t": "00:02:34"},
+        {"kind": "strike", "label": "short put", "tag": "E", "text": "Sell the put with about $400 premium ($800 total both sides): the 57,000 put.", "quote": "agar mujhe eprokseemetalee 400 kaa preemiyam hai total 800 kaa preemiyam both saaid riseev karanaa hai to aaee vaanaa tek 57000 kaa put main sel kar doongee", "t": "00:02:34"},
+        {"kind": "strike", "label": "short call", "tag": "E", "text": "Sell the OTM call whose premium is near $400: about 65,000, which matches the range.", "quote": "main 400 ke niyar abaaut kaun saa preemiyam mere ko par rahaa hai to dait vil bee eprokseemetalee 65000", "t": "00:02:34"},
+        {"kind": "adjustment", "label": "payoff dip", "tag": "I", "text": "If the payoff shows a loss in the middle, move the long strikes.", "quote": "pe oph graaph hamen beech men negetiv dikhaa rahaa hai to agar ise hamen thoraa saa aur edajast karanaa hai", "t": "00:03:15"},
+        {"kind": "strike", "label": "long put", "tag": "I", "text": "Long put in the next weekly moved out to 55,000, searching for a premium around 500.", "quote": "57000 vil bee too mach lets doo it 55000 ab 500 ke aproksimetalee ham neeche bhee preemiyam sarch kar rahe hain", "t": "00:03:55"},
+        {"kind": "strike", "label": "long call", "tag": "I", "text": "Long call found at 67,000; the payoff then shows two peaks.", "quote": "ah 67,000 par hamen yahaan mil rahaa hai. yahaan par aap dekho to total aapako karv mil rahaa hai", "t": "00:03:55"},
+        {"kind": "target", "label": "40-60%", "tag": "E", "text": "Book if 40-60% of the expected maximum is available before expiry day.", "quote": "agar aapako eksapaayaree de ke pahale oph yor eksapekted maarjin se 40 ah 50-60% mil rahaa hai to aap buk kar sakate ho", "t": "00:04:39"},
+        {"kind": "target", "label": "example", "tag": "E", "text": "Example: $50-55 profit seen a day or two before expiry.", "quote": "agar aapako eksapaayar de ke ek do din pahale agar aapako $50 yaa ah ah $55 ke lagabhag agar aapako apanaa prophit dikh rahaa hai", "t": "00:04:39"},
+        {"kind": "reentry", "label": "roll", "tag": "E", "text": "After booking, roll over into the next calendar spread.", "quote": "to aap usako buk karake nekst kailendar spred ko rol ovar kar sakate ho", "t": "00:04:39"},
+        {"kind": "adjustment", "label": "next video", "tag": "E", "text": "Adjustments to limit drawdown are left to the next video.", "quote": "nekst veediyo men main aapako eksaplen karane vaalee hoon ki is partikular stretajee men edajastament kaise karanaa hai", "t": "00:05:26"}
+      ],
+      "gaps": [
+        "Range from support/resistance is drawn by eye: no objective rule for when the market is 'in a range'.",
+        "Entry time and weekday are not stated.",
+        "Long-leg strikes are tuned by eye on the payoff graph and greeks; the 'about $500' premium is only inferred from the worked trade.",
+        "Whether the $400 / $500 premium amounts are fixed dollars or scale with BTC price or lot size is not stated.",
+        "No stop loss; adjustments deferred to another video.",
+        "Target given as a range (40-60%); what to do if the near expiry arrives without the target is not stated.",
+        "Sizing (lots) not stated.",
+        "How 'balanced' theta/vega must be (tolerance) is not stated."
+      ],
+      "similar": "A standard double diagonal / double calendar on weekly expiries; unlike the daily far-OTM strangles in this batch (dK3FCfA6PcI, ZNtE_tkycvw) it buys next-week wings, so the risk is capped and it is a weekly, discretionary range trade."
+    }
+  ]
+}

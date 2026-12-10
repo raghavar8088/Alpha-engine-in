@@ -1,0 +1,58 @@
+{
+  "video": "XmalBP1o4j8",
+  "channel": "Delta Exchange",
+  "title": "Bitcoin Options Credit Spread Strategy | Trade Options on Delta Exchange",
+  "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read in full (16 min). Gives a delta rule for the strikes (sell about 0.25-0.30/0.35 delta, buy about 0.15-0.20/0.25 delta) but never states the expiry, gives no entry timing beyond the trader's own bearish/bullish/sideways view, and no exit: no stop, no target, no time exit (only 'close manually on expiry day if there is fair profit' against pin risk).",
+  "gave": "a BTC/ETH credit spread explainer: bear call when bearish, bull put when bullish or sideways, short leg ~0.25-0.35 delta, hedge leg ~0.15-0.25 delta; worked 83,400/84,000 call spread on 100 contracts",
+  "strategies": [
+    {
+      "name": "BTC credit spread (bear call / bull put): sell ~0.25-0.35 delta, buy ~0.15-0.25 delta; no expiry or exit rule",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India BTC options (strategy builder, live on screen); ETH mentioned too",
+      "style": "spread",
+      "structure": "credit spread (bear call spread when bearish; bull put spread when bullish or sideways)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "delta 25-30 (later 25-35); example: the call near 0.30-0.32 delta (83,400 in the worked trade). For a bull put spread the same deltas on puts.", "expiry": "not stated", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "further OTM hedge, delta 15-20 (later 15-25; in the worked trade 'between 20 and 25'): 84,000 call, a $600-wide spread", "expiry": "not stated (same as the short leg in the example)", "ratio": 1}
+      ],
+      "entry": "not stated as a time or condition: when the trader has a direction (bearish -> bear call spread; bullish or sideways -> bull put spread)",
+      "stop": "not stated (max loss = spread width minus premium received)",
+      "target": "not stated (max profit = net premium received)",
+      "time_exit": "against pin risk: on expiry day close manually if BTC is near the short strike and there is fair profit; otherwise not stated",
+      "adjustments": "'adjust by delta as you like' / move the hedge closer if you can take less risk - not defined",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "worked trade on 100 contracts (0.1 BTC; 1 lot = 1000 contracts); use portfolio margin",
+      "market_conditions": "avoid short-expiry credit spreads when implied volatility is very high; trade liquid strikes for an easy exit",
+      "claims": "worked example on 100 contracts: net premium about $16.8 (max profit), max loss about $43.2 on the $600-wide spread; margin about $6-7 versus about $9.5 for the naked short call (caption numbers garbled)",
+      "rules": [
+        {"kind": "setup", "label": "bearish", "tag": "E", "text": "Bear call spread when the trader is somewhat bearish and wants a credit spread.", "quote": "agar main maarket ko lekar thoree berish hoon aur mujhe aisaa lagataa hai ki main kredit spred banaanaa chaahatee hoon", "t": "00:05:17"},
+        {"kind": "strike", "label": "short delta", "tag": "E", "text": "The leg sold (nearer the money) should have delta 25-30.", "quote": "jo aapakee in d manee opshan hai usakaa deltaa 25 too 30 honaa chaahie", "t": "00:05:17"},
+        {"kind": "strike", "label": "hedge delta", "tag": "E", "text": "The leg bought (further OTM) should have delta 15-20.", "quote": "veyar ej jo aapakaa aaut oph d manee opshan hai usakaa deltaa 15 too 20 honaa chaahie", "t": "00:05:17"},
+        {"kind": "strike", "label": "pick ~0.30", "tag": "I", "text": "In the worked trade she looks for the call whose delta is about 30 to sell.", "quote": "main a deltaa dekhoongee ki kisakaa deltaa meraa 30 ke eprokseemet chal rahaa hai", "t": "00:05:17"},
+        {"kind": "strike", "label": "hedge 20-25", "tag": "I", "text": "In the worked trade the hedge is bought at a delta between 20 and 25.", "quote": "ab mujhe hej agenst baay karanaa hai jisakaa deltaa 20 too 25 ke beech men chal rahaa ho", "t": "00:05:57"},
+        {"kind": "strike", "label": "width", "tag": "I", "text": "Worked trade: short 83,400 call, long 84,000 call, a $600-wide spread.", "quote": "hamane 84 kee kol ko baay kiyaa hai aur hamane 83 400 kee kol ko short kiyaa hai to jo dipharens aaegaa vah hamaaraa 600", "t": "00:08:08"},
+        {"kind": "target", "label": "max profit", "tag": "E", "text": "Maximum profit equals the premium collected.", "quote": "is stretejee men aap jitanaa preemiyam kalekt karoge vahee aapakaa maiksimam prophit hotaa hai", "t": "00:08:08"},
+        {"kind": "setup", "label": "when", "tag": "E", "text": "Best time: when the market looks sideways or a bit bullish (or bearish).", "quote": "best taaim kyaa hai in spreds ko yooj karane men jab maarket aapako thoraa saaid vej lag rahaa ho yaa phir thoraa bulish yaa phir lag rahaa ho", "t": "00:10:55"},
+        {"kind": "setup", "label": "which spread", "tag": "E", "text": "At such times build a bear call spread or a bull put spread.", "quote": "to aise taaim pe aap beyar beyar kol spred aur bul put spred ko banaa sakate ho", "t": "00:10:55"},
+        {"kind": "strike", "label": "sell 25-35", "tag": "E", "text": "Later restated: the sold strike usually has delta 25-35.", "quote": "jab aap straaik praais ko sel kar rahe ho to yoojualee deltaa aapakaa 25 too 35 ke beech men ho to it vil vark", "t": "00:11:36"},
+        {"kind": "strike", "label": "buy 15-25", "tag": "E", "text": "Later restated: the hedge bought has delta 15-25.", "quote": "jab aap straaik praais ko baay kar rahe ho hej ke taur pe to usakaa deltaa 15 too 25 agar hotaa hai to dait vil vark", "t": "00:11:36"},
+        {"kind": "exit", "label": "pin risk", "tag": "E", "text": "On expiry day, close the trade manually (if near the strike with fair profit) to avoid pin risk.", "quote": "eksapaayaree ke din agar aapako mainualee kloj karanaa hai tred to aap mainualee straaik praais ko kloj kar do", "t": "00:12:17"},
+        {"kind": "filter", "label": "liquidity", "tag": "E", "text": "Trade strikes with high liquidity for an easy exit.", "quote": "haaee likviditee vaale straaik praais par tred karo jahaan par aapako likviditee achchhaa dikh rahaa ho taaki ijee egjit mil jaae", "t": "00:12:17"},
+        {"kind": "filter", "label": "high IV", "tag": "E", "text": "Avoid short-expiry credit spreads when implied volatility is very high.", "quote": "short eksapaayaree kredit spred avoid karo agar enployad volet bahut jyaadaa hai", "t": "00:12:17"},
+        {"kind": "risk", "label": "portfolio margin", "tag": "E", "text": "Use portfolio margin on Delta Exchange for option strategies.", "quote": "aaee vil aalso sajest yoo too yooz portapholiyo maarjin bikoz deltaa eksachenj men portapholiyo maarjin best rahataa hai", "t": "00:14:21"}
+      ],
+      "gaps": [
+        "Entry: no time, weekday or objective condition; direction is the trader's own view.",
+        "Expiry of the legs is never stated.",
+        "No stop loss, no profit target, no time exit; only a discretionary manual close on expiry day against pin risk.",
+        "Delta bands are given three ways (sell 25-30 or 25-35; buy 15-20, 15-25 or 20-25).",
+        "What counts as 'very high' implied volatility for the avoid-filter is not defined.",
+        "Sizing beyond the 100-contract example not stated."
+      ],
+      "similar": "A standard bear call / bull put vertical credit spread; the only defined-risk vertical in this batch (dK3FCfA6PcI and ZNtE_tkycvw are naked daily strangles, WD_1jKtU5VU a double diagonal)."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "video": "N1EwDo3fdmU",
+  "channel": "Theta Gainers",
+  "title": "1DTE Bitcoin Option Selling Strategy | Strangle Option Strategy | Theta Gainers",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "All three rules are spoken and shown in the AlgoTest setup. Entry is after 10:30 PM IST (backtest 10:30 PM, live 10:45 PM), skipping the 6:00-10:30 PM New York open. He sells the call and put of the day-after-tomorrow daily expiry, each about ATM straddle x 1.8 from the ATM strike. Each leg has a 100% stop, and the trade is held to 5:25-5:28 PM IST on expiry day or left to expire. The open numbers are which expiry's straddle sets the distance, 1.8 vs 2, and the exact entry and exit minutes.",
+  "gave": "a 10:30-10:45 PM IST BTC short strangle on the day-after-tomorrow daily expiry, strikes ATM straddle x 1.8 from ATM, 100% SL on each leg, held to 5:25-5:28 PM IST on expiry day",
+  "strategies": [
+    {
+      "name": "BTC short strangle, daily expiry 2 days out, strikes ATM straddle x1.8 from ATM, entry 10:30 PM IST, 100% SL per leg, exit 5:25-5:28 PM IST",
+      "underlying_taught": "BTC",
+      "market_origin": "Cosmic options terminal (live deploy); backtest on AlgoTest; says an earlier version was deployed on Delta",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "OTM call about (ATM straddle premium x 1.8) points above the ATM strike; example: straddle about 1,200 points with BTC about 84,000, so about 2,200-2,500 points away (AlgoTest: 'straddle width' 1.8x)", "expiry": "the day-after-tomorrow daily expiry (17:30 IST), not tomorrow's ('kal kee eksapaayaree naa leke parason kee'); backtest entry 1 Jan, exit 3 Jan", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "OTM put the same distance below the ATM strike (ATM straddle x 1.8)", "expiry": "same as the call (the day-after-tomorrow daily expiry)", "ratio": 1}
+      ],
+      "entry": "after 10:30 PM IST (backtest entry 10:30 PM; live example 'around 10:45'; '10:30 se 11:00 ke aasapaas'). No trade during 6:00-10:30 PM IST (the US / New York open).",
+      "stop": "leg-wise: 100% SL on each leg (stop at 2x the premium sold, e.g. sold 153, SL 306; sold 177, SL 354); the legs are independent, so one leg can stop out while the other stays",
+      "target": "none apart from decay; after the SLs are placed, the trade is left to expire",
+      "time_exit": "5:25 PM IST on the expiry day (backtest exit 5:28 PM), or let it expire at 5:30 PM",
+      "adjustments": "none ('kuchh bhee naheen karanaa')",
+      "reentry": "not stated",
+      "days": "not stated (the backtest runs every day from 1 Jan 2025)",
+      "sizing": "0.5 BTC per leg (500 lots/contracts); margin about $420-550; capital 4x the margin (about Rs 2 lakh)",
+      "market_conditions": "higher IV / premium gives a higher win rate; the ATM straddle price (jodi bhav) is used as the IV gauge; the 6:00-10:30 PM IST window is avoided because 6 years of data show the biggest BTC swings then",
+      "claims": "AlgoTest backtest Jan 2025 to Sep 2026 with fees and 5% slippage: about Rs 14.54 lakh on about $500 margin, every month green, win rate about 68%, average win Rs 6,000 vs average loss Rs 5,000, expectancy about 5, return/max DD 16.25, Monte Carlo 95th percentile DD about Rs 79,000; both legs decay about 63% of the time, one-leg SL 20-25%, both-leg SL 10-12%",
+      "rules": [
+        {"kind": "session", "label": "skip NY open", "tag": "E", "text": "Do not trade between 6:00 PM and 10:30 PM IST (New York session open).", "quote": "isee men agar ham lagaa den philtar nanbar too ki mujhe naa 6:00 baje se leke 10 end 10:30 tak treding naheen karanee hai", "t": "00:08:39"},
+        {"kind": "entry", "label": "after 10:30 PM", "tag": "E", "text": "The entry is taken after 10:30 PM IST.", "quote": "hamen ek entree chaahie jo ham 10:30 ke baad len. kitanaa? 10:30 ke baad 10:30 PM.", "t": "00:04:26"},
+        {"kind": "entry", "label": "entry window", "tag": "E", "text": "Start the trade around 10:30 to 11:00 PM IST.", "quote": "main apanee tred hee lagabhag 10:30 se staart karoon 10:30 se 11:00 ke aasapaas staart karoon", "t": "00:09:20"},
+        {"kind": "entry", "label": "backtest entry", "tag": "E", "text": "In the AlgoTest backtest the entry time is 10:30 PM IST.", "quote": "ham kyaa karenge entree taaim rakhenge apanaa 10:30 pm jo hamane diskas kiyaa", "t": "00:17:02"},
+        {"kind": "entry", "label": "live 10:45", "tag": "E", "text": "In the live walk-through the strikes are picked at about 10:45 PM IST.", "quote": "kuchh bhee dimaag naa lagaate hue aaj raat ko kitane baje? 10:45 ke aasapaas", "t": "00:12:55"},
+        {"kind": "setup", "label": "straddle gauge", "tag": "E", "text": "Use the ATM straddle price (jodi bhav) as the expected-move / IV gauge.", "quote": "to opshans ke stradal ke praais ke besis pe ham aaeevee ko jaj kar sakate hain", "t": "00:05:07"},
+        {"kind": "strike", "label": "straddle reading", "tag": "E", "text": "Example: the ATM (84,000) straddle for tomorrow's expiry is about 1,200 points.", "quote": "84,000 ke et d manee pe aaj abhee is vakt agar dekhaa jaae kal ke preemiyam ke lie lagabhag 1,200 point hai hamaare paas", "t": "00:12:55"},
+        {"kind": "strike", "label": "x1.8 distance", "tag": "E", "text": "Multiply the straddle points by 1.8 (about double) to get the strike distance.", "quote": "aapako sinpalee isakaa 1.8 kaa intoo kar denaa hai. 1.8 matalab niyaralee do gunaa.", "t": "00:10:00"},
+        {"kind": "strike", "label": "call 2200-2500 away", "tag": "E", "text": "Find the call strike about 2,200-2,500 points from ATM (in the example).", "quote": "aapako vah straaik dhoondhanee hai jo isase lagabhag 2200 se 2500 point door ho. kol saaid", "t": "00:12:55"},
+        {"kind": "strike", "label": "put same distance", "tag": "E", "text": "Pick the OTM put at the same distance and sell both.", "quote": "men oteeem men dhoondhane kee baat hai aur put saaid men bhee sem distens pe door ho. usako bech denaa hai.", "t": "00:13:35"},
+        {"kind": "strike", "label": "AlgoTest 1.8x", "tag": "E", "text": "In AlgoTest the strike is set by straddle width at 1.8x.", "quote": "ab mainne isako kiyaa stradal kee vidth lagaaee mainne aur mainne kar diyaa hai 1.8 x.", "t": "00:17:43"},
+        {"kind": "strike", "label": "live example", "tag": "I", "text": "Live: straddle about 1,200 points, 2,500 points away; the call sold is 85,500.", "quote": "2500 point door jaanaa hai to 84,000 men ek kol saaid men aa gae ham 85,500 ye rahaa", "t": "00:26:11"},
+        {"kind": "expiry", "label": "day after next", "tag": "E", "text": "Skip tomorrow's daily expiry and sell the day-after-tomorrow expiry.", "quote": "to isase kyaa hogaa ki ham aaj jab tred kar rahe hain to kal kee eksapaayaree naa leke parason kee eksapaayaree", "t": "00:12:15"},
+        {"kind": "expiry", "label": "2-day hold", "tag": "I", "text": "Backtest trades enter on day D and exit on day D+2 (one day skipped).", "quote": "entree det kyaa hai? 1 janavaree. egjit det kyaa hai? 3 janavaree.", "t": "00:19:48"},
+        {"kind": "stop", "label": "2x per leg", "tag": "E", "text": "Each leg has its own SL at 2x the premium sold.", "quote": "aap in donon leg pe indivijual esael lagaane vaale ho 2x kaa matalab 100 * 2", "t": "00:14:58"},
+        {"kind": "stop", "label": "100% SL", "tag": "E", "text": "The SL is 100% of the premium (double).", "quote": "stop los lagaanaa hai mujhe dabal kaa. to mainne parasentej pe 100% kaa esael lagaa diyaa hai.", "t": "00:18:26"},
+        {"kind": "stop", "label": "partial legs", "tag": "E", "text": "Legs exit independently: one side can stop out while the other stays.", "quote": "aapako bas yahaan pe leg chunanaa hai is paarshiyal leg. isase kyaa hogaa ki ek saaid kat jaaegaa to ek saaid rahegaa.", "t": "00:18:26"},
+        {"kind": "stop", "label": "live SL double", "tag": "I", "text": "Live: SL orders are placed at double the fill (153 to 306).", "quote": "esael lagaanaa hai kitanaa? phataaphat se aapane kitane men bechaa hai? 153 men to isakaa dabal kitanaa hotaa hai?", "t": "00:27:33"},
+        {"kind": "exit", "label": "5:25 PM", "tag": "E", "text": "Hold through tomorrow and exit at 5:25 PM IST on the day-after-tomorrow expiry.", "quote": "aapako isase le kal rakhanee hai tred pooree aur parason rakhanee hai eksapaayaree ke taaim tak 520 aap 5:25 bhee kar sakate ho", "t": "00:13:35"},
+        {"kind": "exit", "label": "backtest 5:28", "tag": "E", "text": "The backtest exit is 5:28 PM IST.", "quote": "egjit taaim ham rakhenge seedhe 5 29 kar rahaa hoon main. theek hai? 5:28 kar rahaa hoon. 5:28 PM", "t": "00:17:02"},
+        {"kind": "exit", "label": "let expire", "tag": "E", "text": "After placing the SLs, do nothing and let it expire.", "quote": "aapako kuchh bhee naheen karanaa hai. isako isake baad eksapaayar hone denaa hai. kuchh bhee naheen karanaa.", "t": "00:28:15"},
+        {"kind": "risk", "label": "0.5 BTC", "tag": "E", "text": "Size: 0.5 BTC, i.e. 500 lots per leg.", "quote": "to main lene vaalaa hoon lagabhag 0.5 matalab 500 lot.", "t": "00:17:43"},
+        {"kind": "risk", "label": "capital 4x", "tag": "E", "text": "Keep capital at four times the margin for the same quantity.", "quote": "agar aapako sem kvaantitee daalanee hai to hameshaa chaar gunaa rakhanaa.", "t": "00:23:17"}
+      ],
+      "gaps": [
+        "Which expiry's ATM straddle sets the distance: his spoken example uses tomorrow's expiry; AlgoTest's 'straddle width' probably uses the traded (day-after-tomorrow) expiry. He also says the range was 'doubled' because one day became two.",
+        "Multiplier: 1.8 is the stated rule and the backtest value, but he also says 'do gunaa' / 'yaa too' (2x), and his examples come out at 2,200-2,500 points.",
+        "What the straddle is measured on (mark vs mid vs last price) and at which minute (at entry?).",
+        "How the strike is rounded to the listed strike step, and whether the distance is from the ATM strike or from spot.",
+        "Exact entry minute: 10:30 PM (backtest), 10:45 PM (live), or anywhere in 10:30-11:00 PM.",
+        "Exact exit: 5:25 PM, 5:28 PM, or hold to the 5:30 PM expiry.",
+        "Whether a new strangle opens every night while the previous one (2-day hold) is still open. The backtest enters daily, so positions overlap.",
+        "SL trigger price basis (mark vs last traded) and order type.",
+        "Weekend / weekday filter: not stated.",
+        "Minimum premium or IV filter: not stated (he only says high IV helps)."
+      ],
+      "similar": "D9ZubFgO19o (same channel) is a same-day 0DTE OTM5 strangle from 9:00-9:35 AM to 5:25 PM IST with a 75% leg SL and one re-entry. This one enters at night on the day-after-tomorrow expiry, sets strikes by straddle x1.8, uses a 100% leg SL and has no re-entry. Standard: an overnight short strangle with leg-wise stops."
+    }
+  ]
+}

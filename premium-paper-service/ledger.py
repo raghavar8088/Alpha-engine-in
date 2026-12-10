@@ -11,6 +11,9 @@ with a value cap of 125% of equity a position at 5x intraday leverage and 20% ma
 than the free margin allows. A lot-sized market still takes one lot if that risks at most 5% of equity.
 Since 29 Nov 2026 a setup those limits refuse is still taken on paper (`paper_qty`, never `qty`): see OVER_LIMIT.
 Dollar markets convert at the USD/INR rate of the entry date.
+A multi-leg option position (the Delta-options books, 10 Dec 2026) carries `margin_unit`, the dollars one unit blocks
+(the structure's maximum loss, or each sold leg's premium plus 1% of notional); every other trade has none and is sized
+exactly as before.
 """
 
 from __future__ import annotations
@@ -132,10 +135,13 @@ def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float,
             q = min(q, cfg.notional_cap * cash / entry)
         if d.get("vol_cap") is not None:
             q = min(q, d["vol_cap"])
-        q = min(q, free / (cfg.margin * entry))
+        mu = d.get("margin_unit")         # a multi-leg option position states its own margin per unit (dollars)
+        q = min(q, free / (mu * rate)) if mu else min(q, free / (cfg.margin * entry))
         q = math.floor(q / cfg.step + 1e-9) * cfg.step
         if q <= 0:
             return 0.0, 0.0, "below minimum size"
+        if mu:
+            return q, q * mu * rate, None
     return q, q * entry * cfg.margin, None
 
 
@@ -155,6 +161,8 @@ def _size_past_limits(d: dict, cash: float, rate: float) -> tuple[float, float]:
         return q, margin
     cfg = MONEY[d["mkt"]]
     q = float(cfg.lot) if cfg.lot else float(cfg.step)
+    if d.get("margin_unit"):
+        return q, q * d["margin_unit"] * rate
     return q, q * d["entry"] * rate * cfg.margin
 
 

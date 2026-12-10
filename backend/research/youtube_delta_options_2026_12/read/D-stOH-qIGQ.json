@@ -1,0 +1,106 @@
+{
+  "video": "D-stOH-qIGQ",
+  "channel": "Dhan ⚡",
+  "title": "Gold Options Strategy for Every Market Condition Explained in 16 Mins | Dhan",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (16 min). One regime system on the 1-hour MCX Gold chart with 9/30/100 moving averages: bearish order -> bear call spread, bullish order -> bull put spread, tangled -> short iron condor. The two credit spreads are complete: entry on the MA order, strikes from the worked trades (sell about 1,000 OTM, buy 1,000-2,000 further, next expiry), exit on the next MA signal (switch to the new regime's spread) or at expiry. The sideways iron condor is incomplete (no strikes, wings or expiry ever given) and is left out.",
+  "gave": "1h MCX Gold MA 9/30/100 regime switch: 9<30<100 -> bear call spread (sell 97,000 / buy 98,000 with futures 96,000), 9>30>100 -> bull put spread (sell 95,000 / buy 93,000), tangled -> short iron condor (no strikes)",
+  "strategies": [
+    {
+      "name": "MCX Gold 1h MA 9<30<100 -> bear call spread: sell ~1,000 OTM call, buy 1,000 higher, next expiry; exit on next MA signal",
+      "underlying_taught": "MCX gold",
+      "market_origin": "MCX (Gold 1 kg options; Gold Mini charts said to be the same)",
+      "style": "spread",
+      "structure": "bear call credit spread",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "out of the money, 'higher delta / higher premium' call: 97,000 with futures at 96,000 (multiples of 500/1,000 for liquidity)", "expiry": "next expiry (25 July 2025 in the example)", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "one strike further OTM: 98,000 (or higher, e.g. 99,000)", "expiry": "same next expiry", "ratio": 1}
+      ],
+      "entry": "on the 1-hour chart, when the 9 MA is below the 30 MA and the 30 MA below the 100 MA (his example signal at 3:00 PM IST, 30 Apr 2025)",
+      "stop": "no fixed stop; exit the sold call if the market goes sharply bullish; the MA order reversing means switching position",
+      "target": "not stated (profit shown at expiry; faster profit if the market falls quickly)",
+      "time_exit": "expiry of the next-expiry contract (implied by the expiry-day profit figure)",
+      "adjustments": "when the MAs give another signal, shift to that regime's position (bull put spread or iron condor)",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "1 lot shown (margin about ₹7.5 lakh for the big Gold contract)",
+      "market_conditions": "bearish: 9 < 30 < 100 on the 1-hour chart",
+      "claims": "about ₹55,000 at expiry on ~₹7.46 lakh margin (~7-8% a month max); ~1.5% safety; a ~2% fall next day gave ~₹25,000-26,000 in a day",
+      "rules": [
+        {"kind": "timeframe", "label": "1 hour", "tag": "E", "text": "Use the 1-hour chart of MCX Gold (or Gold Mini).", "quote": "to yahaan par likhie ki gold men aap taaim phrem yooz karenge van ovar kaa chaart", "t": "00:02:53"},
+        {"kind": "setup", "label": "MA x/3x/9x", "tag": "E", "text": "Three moving averages with periods about x, 3x and 9x.", "quote": "agar aapakee pahalee mooving evarej x hai to doosaree mooving evarej eproksimetalee 3x honee chaahie", "t": "00:06:26"},
+        {"kind": "setup", "label": "MA 9", "tag": "E", "text": "His first MA is 9 periods...", "quote": "jaise ki meree pahalee mooving evarej hai naain peeriyad", "t": "00:06:26"},
+        {"kind": "setup", "label": "MA 30/100", "tag": "E", "text": "...the second rounded to 30 and the third (9x = 90) rounded to 100.", "quote": "30 to mainne le liyaa 30 aur teesaree agen malteeplaaee baay 3", "t": "00:06:26"},
+        {"kind": "entry", "label": "bearish order", "tag": "E", "text": "Bearish trend when 9 is lowest, 30 above it and 100 on top.", "quote": "sabase neeche naain usake oopar 30 usake oopar 100 matalab trend biyarish hai", "t": "00:07:06"},
+        {"kind": "entry", "label": "signal bar", "tag": "I", "text": "His example signal: 9 under 30 and 30 under 100 at 3:00 PM on 30 April 2025.", "quote": "dopahar ke 3:00 baj rahe hain 30 aprail 2025 ko", "t": "00:07:06"},
+        {"kind": "setup", "label": "bear call", "tag": "E", "text": "In the bearish case build a bear call spread on the next expiry.", "quote": "to biyarish vaalee kaa naam hai biyar kol spred. aaj jo meree nekst eksapaayaree hai", "t": "00:07:48"},
+        {"kind": "strike", "label": "sell call", "tag": "E", "text": "Sell a higher-delta / higher-premium call, but try to keep it out of the money.", "quote": "mujhe ek haayar deltaa vaalee yaa phir ek haayar preemiyam vaalee kol ko sel karanaa hai", "t": "00:07:48"},
+        {"kind": "strike", "label": "97,000", "tag": "I", "text": "Worked trade: futures at 96,000, sells the 97,000 call (the next 1,000 strike above).", "quote": "to maarket abhee chal rahee hai 96,000. to mujhe chaahie aisaa opshan jo phor egjaanpal 97,000 kee kol mainne yahaan par sel kar dee", "t": "00:08:34"},
+        {"kind": "strike", "label": "buy 98,000", "tag": "I", "text": "Buys a further-OTM, lower-premium call: 98,000.", "quote": "isase bhee kam preemiyam kee kol mujhe baay karanee hai aur vo main kar letaa hoon 98,000 kee kol baay", "t": "00:08:34"},
+        {"kind": "strike", "label": "or higher", "tag": "E", "text": "The bought call may also be further up (e.g. 99,000).", "quote": "98,000 yaa phir isase bhee oopar kee kol aap baay kar sakate hain", "t": "00:09:20"},
+        {"kind": "strike", "label": "500 multiples", "tag": "E", "text": "Trade strikes in multiples of 500 and 1,000, where liquidity is best.", "quote": "to aap jab treding staart karenge to 500 aur 1000 ke malteepals men kaam karenge", "t": "00:08:34"},
+        {"kind": "exit", "label": "at expiry", "tag": "I", "text": "He counts the profit on expiry day (held to expiry unless the regime changes).", "quote": "to eksapaayaree ke din par aapakaa jo prophit hogaa vo ₹55,000 kaa hogaa", "t": "00:09:20"},
+        {"kind": "risk", "label": "1.5% safety", "tag": "E", "text": "The spread stays safe unless gold rises about 1.5% before expiry.", "quote": "aaj se 1 maheene ke andar agar ye maarket bahut jyaadaa oopar naheen jaatee hai 1 1/2% ke aasapaas tak kee meree sephtee hai", "t": "00:09:20"},
+        {"kind": "exit", "label": "MA reverses", "tag": "E", "text": "A loss only comes on a big rise, and then the moving averages will have reversed.", "quote": "mujhe los kab hogaa? jab maarket bahut jyaadaa oopar jaaegee. aur doston aisaa hone par to meree jo mooving evarej hai vo rivars kar jaaegee", "t": "00:10:47"},
+        {"kind": "adjustment", "label": "switch", "tag": "E", "text": "When the MAs give another signal, shift the position to the bear call or bull put spread.", "quote": "jab vo koee aur signal degee to main pojeeshan shipht kar loongaa. to main biyar kol yaa bul put men chalaa jaaoongaa", "t": "00:14:20"},
+        {"kind": "stop", "label": "sharp rise", "tag": "E", "text": "If the market goes sharply bullish, exit the sold call.", "quote": "matalab agar ye maarket shaarpalee bulish jaa rahee hai to sel kol se egjit kar jaaenge", "t": "00:14:20"}
+      ],
+      "gaps": [
+        "moving-average type (simple or exponential) never stated - 'any moving average you like' with x / 3x / 9x periods",
+        "whether the signal is taken on the 1-hour candle close and how soon after it the spread is opened",
+        "short-call distance as a rule: 'higher delta but OTM'; only the worked trade (1,000 above futures 96,000) gives a number",
+        "hedge width: 1,000 in the worked trade, but 'or higher' is allowed; the bull put example uses 2,000",
+        "which expiry when the signal comes close to expiry (example uses the next monthly expiry)",
+        "'sharply bullish' exit is a judgement; no stop level",
+        "on a regime change: whether the old spread is closed at once (implied by 'shift') and what happens when the MAs only tangle (iron condor strikes never given)",
+        "no profit target before expiry",
+        "lot count and days/hours (MCX session) not stated"
+      ],
+      "similar": "Mirror of the bull put spread entry below; a standard MA-trend credit spread. No other video in this batch uses MA regimes."
+    },
+    {
+      "name": "MCX Gold 1h MA 9>30>100 -> bull put spread: sell ~1.5% OTM put (95,000), buy 2,000 lower, next expiry; exit on next MA signal",
+      "underlying_taught": "MCX gold",
+      "market_origin": "MCX (Gold options)",
+      "style": "spread",
+      "structure": "bull put credit spread",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "a 'higher delta' put a little away from the market, about 1.5% safety: 95,000 in the worked trade", "expiry": "next expiry (not restated; same contract as the bear call example)", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "lower put: 93,000 (2,000 below the sold put)", "expiry": "same expiry", "ratio": 1}
+      ],
+      "entry": "on the 1-hour chart, when 9 MA > 30 MA > 100 MA",
+      "stop": "no fixed stop; exit the sold put if the market falls sharply; shift when the MAs give another signal",
+      "target": "not stated (profit if gold rises, stays or dips a little)",
+      "time_exit": "expiry (implied)",
+      "adjustments": "on another MA signal shift to the bear call spread or iron condor",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "1 lot shown (margin about ₹7.5 lakh)",
+      "market_conditions": "bullish: 9 > 30 > 100 on the 1-hour chart",
+      "claims": "about 3% return in a day when gold moved ~1.2% his way",
+      "rules": [
+        {"kind": "timeframe", "label": "1 hour", "tag": "E", "text": "Use the 1-hour chart of MCX Gold.", "quote": "to yahaan par likhie ki gold men aap taaim phrem yooz karenge van ovar kaa chaart", "t": "00:02:53"},
+        {"kind": "entry", "label": "bullish order", "tag": "E", "text": "Bullish trend when the 9, 30 and 100 MAs are in order: 9 on top, then 30, then 100.", "quote": "agar aapakee teenon mooving evarej naain, 30 aur 100 sink men chal rahee hain. sabase oopar naain usake neeche 30 usake neeche 100 isakaa matalab trend bulish hai", "t": "00:07:06"},
+        {"kind": "entry", "label": "bull put", "tag": "E", "text": "When the market turns up (bullish signal) create a bull put spread.", "quote": "ab main aapako bulish egjaanpal dikhaataa hoon. jab ye maarket yahaan se oopar jaatee hai", "t": "00:12:10"},
+        {"kind": "setup", "label": "credit", "tag": "E", "text": "The bull put spread is also a credit spread.", "quote": "phaast kriet pe jaake main bul put spred kriet karataa hoon. ye bhee kredit hotaa hai", "t": "00:12:56"},
+        {"kind": "strike", "label": "higher delta", "tag": "E", "text": "Again sell a higher-delta option; it profits as the market rises.", "quote": "agen ek haayar deltaa aap yahaan par notis keejie. maarket ke oopar jaane par mujhe prophit ho rahaa hai", "t": "00:12:56"},
+        {"kind": "strike", "label": "95,000 / 93,000", "tag": "I", "text": "Worked trade: a little away from the market, sell the 95,000 put and buy the 93,000 put.", "quote": "main thoraa saa door chalataa hoon maarket se. to yahaan par 95,000 kee put sel aur 93,000 kee put baay", "t": "00:12:56"},
+        {"kind": "risk", "label": "1.5% safety", "tag": "E", "text": "Safe for about a 1.5% move against.", "quote": "ab aap dekhie main agen eproksimametalee 1 1/2% tak seph hoon", "t": "00:12:56"},
+        {"kind": "expiry", "label": "next expiry", "tag": "I", "text": "Uses the next expiry, as in the bear call example (same margin shown).", "quote": "to biyarish vaalee kaa naam hai biyar kol spred. aaj jo meree nekst eksapaayaree hai", "t": "00:07:48"},
+        {"kind": "strike", "label": "500 multiples", "tag": "E", "text": "Strikes in multiples of 500 and 1,000 for liquidity.", "quote": "to aap jab treding staart karenge to 500 aur 1000 ke malteepals men kaam karenge", "t": "00:08:34"},
+        {"kind": "adjustment", "label": "switch", "tag": "E", "text": "When the MAs give another signal, shift the position.", "quote": "jab vo koee aur signal degee to main pojeeshan shipht kar loongaa. to main biyar kol yaa bul put men chalaa jaaoongaa", "t": "00:14:20"},
+        {"kind": "stop", "label": "sharp fall", "tag": "E", "text": "If the market is going down, exit the sold put.", "quote": "agar ye maarket neeche jaa rahee hai to sel put se egjit kar jaaenge", "t": "00:14:20"}
+      ],
+      "gaps": [
+        "moving-average type and signal-bar timing (as in the bear call entry)",
+        "futures level at the bull put example not spoken, so the sold put's distance is only '~1.5% safety' / 'a little away'",
+        "hedge width 2,000 here vs 1,000 in the bear call example",
+        "expiry for this example not restated",
+        "'market going down' exit is a judgement; no stop level",
+        "no profit target before expiry; lot count; days/hours"
+      ],
+      "similar": "Mirror of the bear call spread entry above (same MA regime system)."
+    }
+  ]
+}

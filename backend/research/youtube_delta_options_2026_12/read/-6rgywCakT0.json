@@ -1,0 +1,10 @@
+{
+  "video": "-6rgywCakT0",
+  "channel": "tastylive",
+  "title": "Gold Volatility Just Spiked , Here's the Trade | Options Trades Today",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full (3 min). The trade is opened because GLD's IV rank is 'in the 70s' ('IV rank is very important to us when we're looking to sell premium'), and the desk has no year of implied-volatility history for an IV rank. Beyond that, the method is a 45-day (44 DTE) GLD short strangle: sell the 16-delta put near the 45-day low (425) and the 535 call outside the 45-day high, as a delta-neutral trade, for a $9.50 credit. The profit target is offered as alternatives ('take profits a little bit sooner. Maybe a buck, two, or three'; the 50% he mentions was another trade) and no stop is mentioned.",
+  "gave": "GLD 45-day short strangle when IV rank is high (70s): sell 16-delta put at the 45-day low area, sell call beyond the 45-day high for delta neutral, ~$9.50 credit, early take-profit 'a buck, two, or three', no stop; he guesses a ~2-week hold",
+  "strategies": []
+}
