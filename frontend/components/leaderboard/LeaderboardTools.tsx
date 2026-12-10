@@ -11,8 +11,8 @@
 //
 //   * a bar above the table: Search, Performance, Date range, Win rate, Winning days %, Return %, Top rank, More filters
 //     (Avg daily return %, Trading days, Total trades, Profit factor, saved filter sets), Reset and Export;
-//   * on the Premium Strategies page only, Winning streak (10 Dec 2026, the owner's ask): 1 to 10 days, the strategies
-//     whose latest N day boxes in Daily performance are all green;
+//   * Winning streak (10 Dec 2026, the owner's ask: first on the Premium Strategies page, then the same evening on every
+//     module's leaderboard): 1 to 10 days, the strategies whose latest N day boxes in Daily performance are all green;
 //   * a filter button on every column head (Excel-style: >, <, >=, <=, =, between, has a value, no value; text: contains);
 //   * the active filters as removable chips with Clear all, and "Showing X of Y";
 //   * the last filters remembered per page and table, named filter sets saved per page.
@@ -146,7 +146,7 @@ type MetricKey = "win" | "wdays" | "ret" | "avgd" | "tdays" | "trades" | "pf";
 type F = {
   q: string; perf: Perf; range: RangeKey; from: string; to: string; top: number | null;
   m: Partial<Record<MetricKey, Thr>>; cols: Record<string, Thr>;
-  /** Winning streak: the latest this many days with a closed trade all in profit (Premium Strategies only) */
+  /** Winning streak: the latest this many days with a closed trade all in profit */
   streak: number | null;
 };
 const EMPTY: F = { q: "", perf: "all", range: "all", from: "", to: "", top: null, m: {}, cols: {}, streak: null };
@@ -156,8 +156,6 @@ const RANGES: [RangeKey, string][] = [["all", "All time"], ["today", "Today"], [
   ["15d", "Last 15 days"], ["30d", "Last 30 days"], ["3m", "Last 3 months"], ["6m", "Last 6 months"], ["custom", "Custom range"]];
 const TOPS = [5, 10, 25, 50, 100];
 const STREAKS = [1, 2, 3, 4, 5, 7, 10];
-/** Where the Winning streak filter shows: the Premium Strategies page (its sub-pages included). */
-const streakPage = () => window.location.pathname.startsWith("/premium-strategies");
 const streakText = (n: number) => `Winning streak ≥ ${n} day${n === 1 ? "" : "s"}`;
 
 const ge = (a: number): Thr => ({ op: "gte", a });
@@ -476,7 +474,7 @@ const validF = (x: unknown): F | null => {
   const f = { ...EMPTY, ...(x as Partial<F>) };
   if (typeof f.q !== "string" || !PERF.some(([k]) => k === f.perf) || !RANGES.some(([k]) => k === f.range)) return null;
   return { ...f, m: { ...(f.m || {}) }, cols: { ...(f.cols || {}) },
-    streak: typeof f.streak === "number" && STREAKS.includes(f.streak) && streakPage() ? f.streak : null };
+    streak: typeof f.streak === "number" && STREAKS.includes(f.streak) ? f.streak : null };
 };
 
 /** The table's name for its saved filters: its columns, without the ones that appear once data loads. */
@@ -524,7 +522,6 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
   const [hasSource, setHasSource] = useState(false);
   const [sets, setSets] = useState<{ name: string; f: F }[]>(() => readJson<{ name: string; f: F }[]>(setsKey) ?? []);
   const [custom, setCustom] = useState<Partial<Record<MetricKey, boolean>>>({});
-  const streakHere = streakPage();
   const fRef = useRef(f);
   fRef.current = f;
   const handlers = useRef<{ col: (th: HTMLTableCellElement, btn: HTMLElement) => void; row: (tr: HTMLTableRowElement) => void }>({
@@ -837,14 +834,12 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
           )}
         </span>
         {MAIN_METRICS.map(metricSelect)}
-        {streakHere && (
-          <select className={`lbf-sel lbf-streak${f.streak ? " on" : ""}`} aria-label="Winning streak" value={f.streak ?? ""}
-            title="The strategies whose latest N days in Daily performance (the days with a closed trade) were all in profit: green for the last N day boxes, the latest included. It reads the whole day-by-day record, whatever the date range."
-            onChange={(e) => set({ streak: e.target.value ? Number(e.target.value) : null })}>
-            <option value="">Winning streak: any</option>
-            {STREAKS.map((s) => <option key={s} value={s}>{streakText(s)}</option>)}
-          </select>
-        )}
+        <select className={`lbf-sel lbf-streak${f.streak ? " on" : ""}`} aria-label="Winning streak" value={f.streak ?? ""}
+          title="The strategies whose latest N days in Daily performance (the days with a closed trade) were all in profit: green for the last N day boxes, the latest included. It reads the whole day-by-day record, whatever the date range."
+          onChange={(e) => set({ streak: e.target.value ? Number(e.target.value) : null })}>
+          <option value="">Winning streak: any</option>
+          {STREAKS.map((s) => <option key={s} value={s}>{streakText(s)}</option>)}
+        </select>
         <select className={`lbf-sel${f.top ? " on" : ""}`} aria-label="Top rank" value={f.top ?? ""}
           title="The strategies ranked 1 to N by the table's Rank column (its order on the page when it has none)"
           onChange={(e) => set({ top: e.target.value ? Number(e.target.value) : null })}>
