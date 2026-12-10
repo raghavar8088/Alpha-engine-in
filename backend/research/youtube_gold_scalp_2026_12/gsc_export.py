@@ -40,6 +40,10 @@ NOT_RANKED = {
                "reads Delta Exchange's real per-minute volume."),
 }
 
+# Sets the owner asked to leave without a backtest ("do not do the backtest, skip the backtesting", 10 Dec 2026, set 2):
+# their strategies carry no backtest block (bt null), are never ranked, and say why. Code checks still run.
+NOT_BACKTESTED = {2: "not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book."}
+
 
 def _j(p: Path, default=None):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -109,6 +113,8 @@ def build(starts: dict) -> tuple[dict, list, list, list]:
     for r in rows:
         if r["id"] in NOT_RANKED:
             r["rankNote"] = "Not ranked: " + NOT_RANKED[r["id"]]
+        elif not r["bt"] and r["set"] in NOT_BACKTESTED:
+            r["rankNote"] = "Not ranked: " + NOT_BACKTESTED[r["set"]]
     not_coded = []
     for x in list_rows:
         if x["status"] != "not_coded":

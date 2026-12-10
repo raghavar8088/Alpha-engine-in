@@ -1,0 +1,10 @@
+{
+ "video": "ZPZ2qn-XWTw",
+ "channel": "PRODEL",
+ "title": "I Made Market Structure 100% Mechanical (Never Guess Again)",
+ "language": "en",
+ "verdict": "concept",
+ "why": "Read in full (21 min). Part 1 of a four-part MS-SNR series and only the market-structure step: a retracement is valid only if it holds a candle-continuation pair (two consecutive same-colour candles, the second breaking the first's high / low) and an engulfing (the whole earlier candle, wicks included, broken by the next of the opposite colour; several candles may be engulfed if no opposite candle sits between), and only then does the break of its extreme count as a structure break; follow the internal structure and wait for the external to align. No zone, entry, stop or target is spoken, although the description's chapters (Entry Confirmation, Stop Loss, Breakeven and 1:2) promise them: the transcript under those times is still structure. Fit to the owner's row-69 note (5-minute structure, 1-minute execution): good for the structure half (he says he uses the 5-minute structure at 8:53 and introduces the series as 5-minute and 1-minute), but this part has no 1-minute execution. It is the same MS-SNR method as JtpnT7Q2SIM and supplies the swing-validity rule that video leaves open (00:00:42, 00:16:37 here); what counts as a break (wick or close) is still not said.",
+ "gave": "Market-structure rules only (5-minute): a pull back is a valid retracement when it contains a same-colour candle-continuation pair and an engulfing; its extreme then marks the structure, and a break of the last valid high (low) is a structure break / shift; mark one external structure and the internal ones inside it; trade the internal structure's direction and, when internal and external disagree, wait for the external to align; no zones, entries, stops or targets",
+ "strategies": []
+}

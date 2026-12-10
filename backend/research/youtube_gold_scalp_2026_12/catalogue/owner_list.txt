@@ -1,0 +1,115 @@
+I found 100 video sources across 65 YouTube channels for researching gold scalping strategies.
+
+I screened their public titles, descriptions, and available chapters. These are research leads—not 100 verified, unique, profitable strategies. Some teach variations of the same method; others are demonstrations or supporting lessons. I have not transcribed all 100 videos.
+
+The clickable setup names open the videos. Most cover XAUUSD; futures and MCX content is marked. Start with videos 1–20 for your YouTube Analyzer.
+#	YouTube channel	Direct video / setup to investigate	Timeframe or useful note
+1	The Forex Guide	Volume Spread Analysis: buy-side setup	1-minute; volume, structure and EMA confirmation.
+2	The Forex Guide	Volume Spread Analysis: sell-side setup	1-minute; companion lesson to #1.
+3	Pipshere	9 SMA + volume + rejection candles	1–5-minute trend continuation.
+4	AM Trading Tips	50 MA pullbacks and resistance retests	5-minute; worked winning and losing examples. YouTube
+5	RSI Pro	EMA 50 + RSI 8 + MACD	1–5-minute; settings 1:48, examples 7:23.
+6	CoinSwitch	10 EMA + Stochastic RSI reversal	1–5-minute entries with a 15-minute filter. YouTube
+7	CoinSwitch	Liquidity sweeps and swing reversals	1–5-minute; indicator-free entry and stop logic.
+8	JSXPRO ID	Triple EMA + ATR gold scalping	5-minute; trading plan starts 3:45. YouTube
+9	BikoTrading	Order-flow absorption and trend continuation	Futures/order-flow tools; setup 7:25, absorption 10:40. YouTube
+10	Smart Risk	Three SMC gold scalping setups	1–5-minute; extract the three models separately. YouTube
+11	The Moving Average	XAUUSD scalping walkthrough	5-minute gold entries.
+12	RSI Pro	RSI + Bollinger Bands confirmation	5-minute; direction, timing and candle confirmation. Gold Scalping Rules - YouTube
+13	RSI Pro	Liquidity sweep + RSI divergence	Bullish setup 5:11; bearish setup 7:06.
+14	RSI Pro	Fibonacci + RSI pullbacks	3–5-minute; confirmation candle 4:46.
+15	Bullish Bull Master	VWAP break-and-retest gold strategy	VWAP bias, structure, entry and exit lesson.
+16	GeekOnDaily	8/14 EMA + Parabolic SAR	1-minute gold examples with stops and targets.
+17	ForexMindsHub	8/21/50 EMA + DMI	1-minute pullback and momentum setup. YouTube
+18	TradeGenius	Donchian Channel + CCI momentum	5-minute; structure plus momentum filtering.
+19	PRODEL	Market structure + candle continuation	1-hour context, 1-minute entries; risk rules 5:09. YouTube
+20	Fernanda Quirama	Liquidity-based gold scalping walkthrough	Entries 6:50; exits and management 8:03. YouTube
+These next sources focus on moving averages, trend filters, and indicator combinations. Several require checking the indicator’s underlying code before automation.
+#	YouTube channel	Direct video / setup to investigate	Timeframe or useful note
+21	Modern Scalping	9/21/34 EMA + MACD	1-minute momentum and pullbacks.
+22	Modern Scalping	9/21 EMA + RSI filters	1-minute; trend versus ranging conditions.
+23	Modern Scalping	34 EMA + ZLEMA + ATR	1-minute; entry, exit and volatility rules. YouTube
+24	Modern Scalping	9/21/200 EMA + slope filter	1-minute; creator-reported testing. YouTube
+25	Modern Scalping	9/21 EMA + VWAP + Fibonacci	Comparison of 1-minute and 5-minute execution. YouTube
+26	Modern Scalping	20/200 EMA + structure confirmation	1-minute; pullbacks and liquidity confirmation. YouTube
+27	Modern Scalping	21 EMA + Supertrend + Heikin-Ashi	1-minute momentum filtering.
+28	King Trade Room	20/50 EMA gold strategy	5-minute trend setup. YouTube
+29	Easy Trading Tips	EMA + Supertrend gold scalping	Hindi; 1/5/15-minute application. YouTube
+30	Forex Strategies Resources	Supertrend + moving-average + MTF filters	5/15-minute; script-based system. YouTube
+31	Forex Strategies Resources	Ichimoku scalping on range bars	Gold and indices; non-time-based charts.
+32	Forex Strategy Explorer	Smoothed Heikin-Ashi + ADX	5-minute; custom TradingView indicators.
+33	Forex Strategy Explorer	Hull Suite + filtered Stochastic	15-minute gold setup.
+34	Forex Strategy Explorer	MA ribbon + RSI Swing + fractals	5-minute trend-following setup. YouTube
+35	Forex Strategy Explorer	Williams %R + Follow Line	Gold examples on 1/5/15-minute charts. YouTube
+36	scalping day trading fx	Supertrend Zone + Twin Range Filter	Break-and-retest approach.
+37	scalping day trading fx	RSI Top Bottoms + Parabolic SAR	5-minute gold reversal setup.
+38	scalping day trading fx	CCI histogram + Intraday Buy Sell	5-minute; custom indicator signals.
+39	scalping day trading fx	RSI/MFI + Xtreme Trend	1/5/15-minute gold examples. YouTube
+40	scalping day trading fx	UT Bot Alerts + Trend Alert	1-minute; gold included. YouTube
+These sources add oscillators, reversal models, and automated-system ideas. A different indicator combination does not automatically mean a genuinely different strategy.
+#	YouTube channel	Direct video / setup to investigate	Timeframe or useful note
+41	scalping day trading fx	High/Low OTT + UT Bot retests	Multi-asset setup including gold. YouTube
+42	scalping day trading fx	BTMM TDI + Vumanchu Swing	Reversal method; gold included. YouTube
+43	scalping day trading fx	SSL/QQE + RMI + Squeeze Momentum	Custom-indicator combination; verify dependencies. YouTube
+44	trader misterius	CCI divergence + kernel regression	1/5/15-minute; check indicator repainting.
+45	trader misterius	Sniper Stochastic + Halftrend	Reversal method on 1/5/15-minute charts. YouTube
+46	RSI Pro	QQE MOD + EMA 50	5-minute gold momentum setup. YouTube
+47	RSI Pro	RSI 8 settings and trend entries	1–5-minute; settings and signal lesson. YouTube
+48	RSI Pro	RSI + EMA 50 trend filter	1–5-minute; related variation of #47. YouTube
+49	Easy Trading Tips	Stochastic + RSI gold scalping	Hindi; entry and momentum confirmation. YouTube
+50	Easy Trading Tips	Five-minute RSI gold method	Hindi; entries, exits and risk management.
+51	ForexMindsHub	Heikin-Ashi + EMA 50 + RSI 14	2-minute; multi-asset method including gold.
+52	ForexMindsHub	21/50 EMA pullback + RSI 14	Short video; incomplete standalone specification. YouTube
+53	Street Scalper	CCI entries + ATR exits	1-minute gold scalping.
+54	Win The Trade	EMA 9 + VWAP + ATR trailing stop	Pine Script tutorial; performance claim unverified. YouTube
+55	Forex Worker	Money Flow Index gold scalping	Indicator-focused lesson. YouTube
+56	Kursus Forex	RSI 7 level-crossing robot	1-minute; explicitly examine overlapping-position rules. YouTube
+57	Data Trader	Three-step five-minute scalping checklist	Examples include gold, forex and crypto.
+58	The Moving Average	RSI divergence on gold	Divergence plus RSI re-entry confirmation.
+59	Hector	Fibonacci + market structure	1-minute gold setup.
+60	The High Probability Trading	Bollinger squeeze + EMA 200 + RSI	15-minute context; 5-minute execution.
+These sources focus on price action, liquidity, market structure, and trading sessions. Session-based intraday trades may last longer than a typical scalp.
+#	YouTube channel	Direct video / setup to investigate	Timeframe or useful note
+61	The High Probability Trading	New York liquidity trap + structure shift	Description contains placeholder timestamps; verify against video.
+62	Samuel Tochi	New York price-action scalping	Entry confirmation, stops, targets and management.
+63	Samuel Tochi	Compact gold price-action guide	“3 minutes” refers to lesson length, not chart interval. YouTube
+64	Aaron Trades	Higher-timeframe bias + five-minute execution	Worked gold trade and management process.
+65	ThisIsDaryl	Two M30 candles + M5 entry	Higher-timeframe momentum with lower-timeframe execution.
+66	Mathias Putra Master Trader	Break of structure + supply/demand	1-minute gold price action.
+67	Sourabh Sambrekar	Order-block gold scalping	1-minute; exact block-selection rules need extraction.
+68	Take Profit Carlos	Liquidity sweep + inverted fair-value gap	Entry-gap stops and hourly support/resistance obstacles.
+69	PRODEL	Market structure + support/resistance	5-minute structure; 1-minute execution.
+70	Mulham Trading	One-wick, four-step gold setup	Stop-loss and targets chapter 6:29. YouTube
+71	Stephvibes	ICT/SMC gold scalping model	1-minute; liquidity and structure rules need extraction. YouTube
+72	hoaifx_trader_crt	CRT Model 1 on gold	15-minute context; 1-minute entry demonstration. YouTube
+73	The day Trading Channel	Silver Bullet + ATR risk levels	Session-based model; creator-reported test. ICT Strategy Revealed - YouTube
+74	XAUUSD Global	Asian-range breakout and fakeout	Session intraday; includes range and news filters.
+75	QuantCrawler	Asia opening-range breakout	MGC futures; 5-minute trigger.
+76	Arelis Rodriguez	London-session candle strategy	Clarify timezone and conflicting 9:00/9:30 wording. YouTube
+77	FX Gold	Drawing gold supply/demand zones	Supporting lesson; not a complete trading system.
+78	Raja Banks	Gold strategy overview	General gold lesson; chart interval needs checking.
+79	mentfx	Lower-timeframe gold trend system	Part 1; broader framework for lower-timeframe execution. YouTube
+80	Trader Abdullah Masood	London-session gold using ICT/SMC	Session and market-structure lesson. ICT SMC - YouTube
+The final group includes regional-language lessons, proprietary-tool setups, reviews, and execution demonstrations.
+#	YouTube channel	Direct video / setup to investigate	Timeframe or useful note
+81	Trade with Pat	Gold scalping strategy guide	14-minute lesson; chart interval unspecified in description.
+82	A.C.T. Forex	Five-minute trend-following gold setup	Strategy 1:05; entry recap 4:40.
+83	Devansh Rai	One-minute gold scalping	Hindi lesson.
+84	Telugu Trader Shyam	Gold futures price-action scalping	Telugu; verify the demonstrated contract.
+85	Mana Telugu Trader	9/15 EMA gold entries and exits	Telugu; entry, stop and target lesson.
+86	HOLD with Priyank Live	Bollinger W/M patterns + structure break	15-minute; gold/silver token examples.
+87	Avictrade	Liquidity, bias and points of interest	1-minute; Hindi; series part 1.
+88	Avictrade	TradingView gold scalping indicator	5-minute; custom-tool dependency.
+89	Andre Rizky Investasi	One-minute XAUUSD rules and practice	Indonesian; rules 2:40, examples 8:05.
+90	SOC GOLD	One-minute gold entry/exit walkthrough	Full rules need transcript extraction. YouTube
+91	EzTrades	Swing-failure pattern at EzAlgo levels	1–2-minute; proprietary indicator.
+92	Anthonys Trading Channel	VWAP + volume-profile fading	1-minute; proprietary tools included. YouTube
+93	Alexander Schmeichel	Fixed-range volume-profile scalping	5-minute; restricted daily trading window.
+94	AlgoTrade Pro	Gold system with trend and volume filters	Creator-reported results; not independently replicated. Full Results! - YouTube
+95	Unfiltered Finance With Sahil	EMA 21 + low-volume breakout review	3-minute; review of a Forex Guide method, not a new source strategy. Backtest by Sahil Sawhney - YouTube
+96	Candle Pe Command	Indicator-free MCX gold scalping	MCX; clarify timeframe wording from the video. Unlock Quick Intraday Moves! - YouTube
+97	Riley Coleman	One-minute strategy with a gold example	Gold-specific segment begins 56:20. YouTube
+98	Don Vo	Gold price-action trading session	Live recording; extract rules separately from individual calls.
+99	Renko Trader	Renko gold execution example	High-risk account challenge; study mechanics, not account-growth claims.
+100	Trading HeadQuarters	Gold/BTC scalping demonstration	Mixed live session; isolate gold segments. Real-Time Trades + Analysis - YouTube
+For your application, use these as an extraction queue: capture entry, stop-loss, target, exit, session, indicator settings and supporting timestamps, then remove duplicate rule sets. Before enabling a setup in the Delta paper-trading module, verify its instrument mapping, data requirements and execution costs; an XAUUSD video alone does not establish compatibility or profitability.

@@ -67,7 +67,9 @@ def main() -> None:
           f"Five years of spot XAU/USD 1-minute candles ({bt.get('from', '?')} to {bt.get('to', '?')}), the desk's costs "
           f"({_cell(json.dumps(bt.get('costs')))}), {bt.get('risk', '?')}% risk a trade on Rs {bt.get('capital', 0):,} "
           f"(margin {bt.get('margin', '?')}), the rules exactly as coded (v1), never re-tuned. Ranked by t when there are at "
-          f"least {bt.get('min_trades', '?')} trades.", "",
+          f"least {bt.get('min_trades', '?')} trades." + "".join(
+              f" Set {n} is not backtested: {why}" for n, why in sorted(EX.NOT_BACKTESTED.items())
+              if any(s["set"] == n for s in meta["sets"])), "",
           "| Id | Strategy | Trades | Net | Return | Win % | PF | Avg R | t | Worst fall | Rank |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: (r["rank"] is None, r["rank"] or 0, r["id"])):

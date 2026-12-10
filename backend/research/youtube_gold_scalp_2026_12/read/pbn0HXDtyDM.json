@@ -1,0 +1,53 @@
+{
+  "video": "pbn0HXDtyDM",
+  "channel": "Forex Strategies Resources",
+  "title": "Master Range Bar Trading with Ichimoku – Gold & Indices Scalping Strategy",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read all of it (a Whisper transcript of a short voice-over; captions existed only as an Arabic auto-dub). The method runs on range bars (gold range 18 pips for scalping), a non-time chart the desk cannot build faithfully from 1-minute candles, and its confirmation needs an MT4 'ZB matrix' indicator whose formula is never given; the stop is also offered two ways (behind the Kijun or 1.5 range sizes).",
+  "gave": "an Ichimoku Kumo breakout on range bars: two consecutive candles beyond the cloud, in at the third candle's open, AO not contradicting, 1:1.3 fixed, 07:00-20:00 GMT, max 5 trades a day",
+  "strategies": [
+    {
+      "name": "Range-bar Ichimoku Kumo breakout: two candles beyond the cloud, in at the third's open, AO agreeing, stop behind the Kijun or 1.5 range sizes, 1:1.3",
+      "category": "breakout",
+      "timeframes": ["range bars (gold 18 pips for scalping, 100-120 intraday)"],
+      "indicators": [{"name": "Ichimoku Cloud", "settings": "native (defaults)"}, {"name": "Awesome Oscillator", "settings": "not stated"}, {"name": "ZB matrix (MT4)", "settings": "not stated; formula not given"}],
+      "summary": "On range bars, a break of the Ichimoku cloud followed by two consecutive candles beyond it triggers an entry at the third candle's open, with the Awesome Oscillator not contradicting and an MT4 'ZB matrix' agreeing. Fixed 1:1.3 reward to risk, trading 07:00-20:00 GMT only.",
+      "long_entry": "price breaks above the Kumo cloud, two consecutive green range bars above the cloud, enter at the open of the third green candle",
+      "short_entry": "price breaks below the Kumo cloud, two consecutive red range bars below the cloud, enter at the open of the third red candle",
+      "confirmation": "AO must not contradict (preferably green bars above zero for buys, red below zero for sells); ZB matrix green (red) on MT4",
+      "stop": "behind the Kijun or 1.5 times the range size (two alternatives)",
+      "target": "1.3 times the stop (reward to risk 1:1.3 fixed)",
+      "rr": "1:1.3",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "0.5% to 1% risk, max 1.5% with confluence",
+      "session": "07:00-20:00 GMT (London open to New York close); no trades 00:00-04:00 GMT",
+      "market_conditions": "avoid flat Kumo breakouts and low-volume environments",
+      "avoid": "candles formed in the restricted time zone (00:00-04:00 GMT)",
+      "reentry": "max one re-entry per trend: a pullback to a key level or a tight range, a new range-bar breakout in the same direction, Chikou confirming, AO neutral or aligned",
+      "max_trades": "5 a day; stop after 3 losses",
+      "risk_rules": "pause trading if the weekly loss exceeds 4-5%",
+      "claims": "19 trades with 16 winners and 3 losers in the New York session example (as transcribed: '19 trades, 61 and 3 losers')",
+      "rules": [
+        {"kind": "timeframe", "label": "Range bars", "tag": "E", "text": "Chart type range bars; gold range 18 to 200 pips, 100-120 for intraday and 18 for scalping.", "quote": "Chart Type Range Bars: Gold, range 18 to 200 pips. typical 100 to 120 for intraday, 18 for scalping.", "t": "00:01:39"},
+        {"kind": "entry", "label": "Long entry", "tag": "E", "text": "Price breaks above the Kumo cloud; two consecutive green candles above the cloud; enter at the open of the third green candle.", "quote": "2 consecutive green candles above the cloud range bars. Entry at the open of the third green candle.", "t": "00:05:05"},
+        {"kind": "filter", "label": "AO and ZB", "tag": "E", "text": "The Awesome Oscillator must not contradict (preferably green bars above zero) and the MT4 ZB matrix is green.", "quote": "AO must not contradict, preferably, green bars above zero. ZB matrix is green MT4.", "t": "00:05:05"},
+        {"kind": "entry", "label": "Short entry", "tag": "E", "text": "Price breaks below the Kumo cloud; two consecutive red candles below it; enter at the open of the third red candle.", "quote": "Two consecutive red candles below the cloud. Entry at the open of the third red candle.", "t": "00:05:05"},
+        {"kind": "stop", "label": "Stop", "tag": "E", "text": "Stop behind the Kijun or 1.5 times the range size (two alternatives).", "quote": "Reward risk 1 to 1.3 fixed. A sell behind Kijun or 1.5 time range sites.", "t": "00:05:47"},
+        {"kind": "target", "label": "Target", "tag": "E", "text": "Take profit at 1.3 times the stop.", "quote": "TP 1.3 time stop. Max 5 trades per day stop after 3 losses.", "t": "00:06:28"},
+        {"kind": "session", "label": "Hours", "tag": "E", "text": "Trade London open to New York close, 07:00-20:00 GMT; no trades 00:00-04:00 GMT.", "quote": "Preferred trading sessions: London open to NY close. 7:00 to 20:00 GMT.", "t": "00:02:22"},
+        {"kind": "management", "label": "Re-entry", "tag": "E", "text": "At most one re-entry per trend.", "quote": "AO neutral or aligned. Never more than one re-entry per trend.", "t": "00:05:47"}
+      ],
+      "gaps": [
+        "range bars: a non-time chart that needs tick data to form; the desk has only time candles",
+        "the MT4 'ZB matrix' indicator: its formula is never given",
+        "the stop is offered two ways (behind the Kijun or 1.5 range sizes) with no default",
+        "what counts as the cloud 'break' before the two candles (a close beyond the cloud or any touch)",
+        "AO 'preferably' beyond zero: whether it is required"
+      ],
+      "similar_existing": [],
+      "similar_note": "no Ichimoku range-bar book on the desk"
+    }
+  ]
+}

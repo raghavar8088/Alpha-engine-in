@@ -1,0 +1,10 @@
+{
+  "video": "JdHyNyCL9mQ",
+  "channel": "Forex Strategy Explorer",
+  "title": "Gold Scalping Strategy 5 min Chart | XAUUSD Scalping Strategy 5 Minute Chart",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full (8 min, voice-over; buy and sell rules each said twice). The trend filter is 'PP signal super smoother Heiken Ashi Trend follow' by PPSignal (TradingView 'PpSignal Super Smoother Haiken Ashi Trend Folow' by PpSignal01), which TradingView lists as a PROTECTED (closed-source) script; the video never says how its 'EMA' line (green / red) and 'median' line are calculated, so the trend condition (EMA line green with the median above it, mirror for sells) cannot be coded. Everything else is stated: on 5-minute gold a DI+ / DI- cross (ADX and DI by BeikabuOyaji, defaults), a candle of the trade's colour, entry after its close, stop at the most recent swing low (high), 1:2.",
+  "gave": "A 5-minute gold scalp: a closed-source smoothed Heikin-Ashi trend line pair (EMA line green and median line above it = bullish) as the side filter, a DI+ over DI- cross (ADX and DI by BeikabuOyaji, default 14) and a bullish candle as the trigger, entry after the candle closes, stop at the most recent swing low, 1:2 (mirror for sells). Closest books: XI-13, YS-26 and TD-05 (DI crosses with other filters).",
+  "strategies": []
+}

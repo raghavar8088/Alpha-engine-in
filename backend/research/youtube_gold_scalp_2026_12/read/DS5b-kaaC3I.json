@@ -1,0 +1,69 @@
+{
+  "video": "DS5b-kaaC3I",
+  "channel": "Forex Strategy Explorer",
+  "title": "The Profitable Gold Scalping Strategy No One Wants You To Know (Exposed)",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (7 min, voice-over, every rule said twice). On the 15-minute gold chart: Hull Suite (InSilico's public open-source script, length 200) green (red) sets the side; the Step-MA Filtered Stochastic (Loxx's public open-source script, period 50) colours the candles, and a candle turning from red to green (green to red) is the signal; buy (sell) after that candle closes, stop at the most recent low (high), 1:1.5. Both indicators' formulas come from their published source, and which input 'period' is and which of the script's signal types colours the bars are left to the script's defaults (gaps).",
+  "gave": "A 15-minute gold Hull Suite (200) side filter with a Step-MA Filtered Stochastic (50) bar-colour flip as the trigger, entry after the flip candle closes, stop at the most recent low (high), 1:1.5.",
+  "strategies": [
+    {
+      "name": "Gold 15-minute Hull Suite (200) green (red), Step-MA Filtered Stochastic (50) bar colour red-to-green (green-to-red), in after the close; stop at the most recent low (high), 1:1.5",
+      "category": "intraday",
+      "timeframes": ["15m"],
+      "indicators": [
+        {"name": "Hull Suite (InSilico, TradingView, open-source)", "settings": "length 200; every other input at its default (captions 'In Silico')"},
+        {"name": "Step-MA Filtered Stochastic (loxx, TradingView, open-source; captions 'by Locks')", "settings": "the input 'period' set to 50; the long / short markers switched off in the style tab; only its bar colouring is used"}
+      ],
+      "summary": "Hull Suite colour sets the side: green means look only for buys, red only for sells. The Step-MA Filtered Stochastic colours the candles; when the candle colour changes from red to green (green to red) with the Hull Suite on that side, buy (sell) after that candle closes. Stop at the most recent low (high), take profit at 1:1.5.",
+      "long_entry": "Hull Suite green; the Step-MA Filtered Stochastic bar colour changes from red to green; buy after that candle has closed.",
+      "short_entry": "Hull Suite red; the Step-MA Filtered Stochastic bar colour changes from green to red; sell after that candle has closed.",
+      "confirmation": "The candle that changed colour must have closed before the order is placed.",
+      "stop": "At the most recent low (most recent high for sells).",
+      "target": "1:1.5 risk-to-reward.",
+      "rr": "1:1.5",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trade only on the Hull Suite's side (green = buys, red = sells).",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "'Always maintain your money management' - no numbers given.",
+      "claims": "The creator says the backtests show it works 'very consistently' on gold 15-minute and the description says 'highly profitable'; no figures are given (claims, not results).",
+      "rules": [
+        {"kind": "timeframe", "label": "15-minute", "tag": "E", "text": "Gold on the 15-minute chart, using two free TradingView buy/sell indicators.", "quote": "a scalping strategy for gold or XAU/USD on the 15-minute time frame using only two free buy/sell indicators from TradingView.", "t": "00:00:01"},
+        {"kind": "setup", "label": "Hull Suite", "tag": "E", "text": "Add the Hull Suite indicator by InSilico.", "quote": "Next, select the Hull Suite indicator by In Silico. After that, make a few adjustments to the Hull Suite indicator.", "t": "00:01:25"},
+        {"kind": "setup", "label": "Hull length", "tag": "E", "text": "Hull Suite length 200.", "quote": "In the input tab, change the Hull Suite length to 200. Once done, simply click okay to confirm the changes.", "t": "00:01:25"},
+        {"kind": "filter", "label": "Hull green", "tag": "E", "text": "Hull Suite green = bullish trend: look only for buys.", "quote": "If the Hull Suite is green, it indicates a bullish trend. In this situation, your main focus should be finding the best points to place buy orders.", "t": "00:01:25"},
+        {"kind": "filter", "label": "Hull red", "tag": "E", "text": "Hull Suite red = bearish trend: look only for sells.", "quote": "if the whole suite is red, it indicates a bearish trend. In this situation, your main focus should be finding the best points to place sell orders.", "t": "00:01:25"},
+        {"kind": "setup", "label": "Step-MA Stoch", "tag": "E", "text": "Add the Step-MA Filtered Stochastic by Loxx (captions 'Locks').", "quote": "type step MA filtered stochastic. Then, select the step MA filtered stochastic indicator by Locks.", "t": "00:02:10"},
+        {"kind": "setup", "label": "Period 50", "tag": "E", "text": "Set its 'period' input to 50.", "quote": "Go to the input tab and change the period value to 50.", "t": "00:02:10"},
+        {"kind": "setup", "label": "Markers off", "tag": "E", "text": "Switch off its long and short markers; only the candle colour is read.", "quote": "In the style tab, uncheck the boxes for long and short. Once done, simply click okay to confirm the changes.", "t": "00:02:50"},
+        {"kind": "entry", "label": "Colour flip", "tag": "E", "text": "A candle colour change from red to green is a buy signal, green to red a sell signal.", "quote": "you only need to observe the color of the candlesticks formed. If a candlestick changes from red to green, it signals a buy.", "t": "00:02:50"},
+        {"kind": "filter", "label": "Buy side", "tag": "E", "text": "Buys only while the Hull Suite is green.", "quote": "How to place a buy order? If the whole suite indicator is green, it indicates a bullish trend.", "t": "00:02:50"},
+        {"kind": "entry", "label": "Buy trigger", "tag": "E", "text": "Wait for the candle colour to change from red to green.", "quote": "Wait until the candlestick changes from red to green. Once the candlestick has changed from red to green, it signals a buy.", "t": "00:03:34"},
+        {"kind": "entry", "label": "After close", "tag": "E", "text": "Buy after that candle has closed.", "quote": "If all conditions are met, you can place a buy order after the candlestick has closed.", "t": "00:03:34"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop at the most recent low.", "quote": "Set your stop loss at the most recent low.", "t": "00:03:34"},
+        {"kind": "target", "label": "1:1.5", "tag": "E", "text": "Take profit at 1:1.5 risk-to-reward.", "quote": "Use a take profit target with a risk to reward ratio of 1:1.5.", "t": "00:03:34"},
+        {"kind": "filter", "label": "Sell side", "tag": "E", "text": "Sells only while the Hull Suite is red.", "quote": "How to place a sell order. If the Hull Suite indicator is red, it indicates a bearish trend.", "t": "00:05:44"},
+        {"kind": "entry", "label": "Sell trigger", "tag": "E", "text": "Wait for the candle colour to change from green to red.", "quote": "Wait until the candlestick changes from green to red. Once the candlestick has changed from green to red, it signals a sell.", "t": "00:05:44"},
+        {"kind": "entry", "label": "Sell close", "tag": "E", "text": "Sell after that candle has closed.", "quote": "If all conditions are met, you can place a sell order after the candlestick has closed.", "t": "00:05:44"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop at the most recent high.", "quote": "Set your stop loss at the most recent high.", "t": "00:05:44"},
+        {"kind": "target", "label": "Short 1:1.5", "tag": "E", "text": "Short take profit at 1:1.5.", "quote": "Use a take profit target with a risk to reward ratio of 1 to 1.5.", "t": "00:05:44"}
+      ],
+      "gaps": [
+        "formula not stated in the video: taken from the public open-source script Hull Suite by InSilico (length 200, the other inputs - source, Hull variation, length multiplier - at their defaults); the green / red colour rule is the script's own (check the source)",
+        "formula not stated in the video: taken from the public open-source script Step-MA Filtered Stochastic [Loxx] by loxx; which input the speaker calls 'period' (set to 50) and which of the script's signal types drives the bar colouring are not said - use the script's defaults (check the source)",
+        "Whether the Hull Suite must already be green (red) when the candle colour flips, or may turn in the same bar, is not said (code: green on the flip bar)",
+        "Entry price: 'after the candlestick has closed' - at that close or the next open is not said",
+        "'Most recent low (high)': the swing definition and any buffer are not stated",
+        "Whether a flip that comes while a trade is open, or several flips in a row, are traded is not said",
+        "No session, no daily limit, no management after entry"
+      ],
+      "similar_existing": ["YI-10", "FSE-01"],
+      "similar_note": "No Hull Suite + Step-MA Stochastic book exists. YI-10 also uses the Hull Suite colour, but on 1 hour with length 55 x 3, the SMA 200 and EMA 5/8 and a pullback entry; this one is a 15-minute Hull Suite (200) side with a Step-MA Filtered Stochastic (50) bar-colour flip, a recent-low stop and 1:1.5. FSE-01 is the same channel's 1-minute Parabolic SAR + Williams %R scalp with the same 1:1.5 target."
+    }
+  ]
+}

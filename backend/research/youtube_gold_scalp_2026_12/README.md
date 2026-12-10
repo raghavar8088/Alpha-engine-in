@@ -5,6 +5,9 @@ links) and asked for them to be read in sets of ten channels: extract each compl
 and paper trade it on its own Rs 10 lakh account in the gold module's Version 2 tab, with its own switch and a master
 switch. Set 1 is deployed before set 2 is read.
 
+For set 2 on, the owner asked to skip the backtest ("do not do the backtest, skip the backtesting", 10 Dec 2026):
+the strategies are read, coded, checked for look-ahead and fills, and paper traded; the app shows them not ranked.
+
 Paper only: nothing in this study can place a real order. Every earlier collection (the YouTube 50 and 100, Gold
 Version 2, the channel studies) is left unchanged. This package only imports their shared helpers (`g50_common.py`,
 the 11-channel engine) and the YouTube 100's export helpers.
@@ -16,7 +19,10 @@ Gold Trading.
 ## Sets
 
 - A set is about ten channels, taken in the list's order. It includes every row of the list from those channels,
-  wherever the row sits (set 1: rows 1-15 plus rows 46, 47, 48 and 58, so 19 videos from 10 channels).
+  wherever the row sits (set 1: rows 1-15 plus rows 46, 47, 48 and 58, so 19 videos from 10 channels; set 2:
+  rows 16-35 plus rows 49-52 and 69, so 25 videos from the next 10 channels).
+- A row the list gave without a link and with two matching videos (set 2: rows 24 and 69) has both read; the row
+  names the one decided on and its note names the other.
 - `catalogue/list.tsv` holds the owner's rows; `catalogue/set<N>.json` holds each row's outcome:
   - `coded`: this collection's book, `GS<row>-<n>`;
   - `on_desk`: an earlier collection already trades the same video, so the row is linked to that book, never booked
@@ -39,7 +45,7 @@ Gold Trading.
 | 9. Register them with the channel engine | `gsc_strategies.py` | `yc_strategies.STRATEGIES` |
 | 10. Fire test (counts only, no P&L) | `gsc_smoke.py SIDs 250` | trades a day, exit mix |
 | 11. Look-ahead and fill checks | `gsc_checks.py 12 120` | `results/checks.json` |
-| 12. Five-year backtest, run once on the finished v1 rules | `gsc_backtest.py` | `results/backtest.json`, `results/bt/<sid>.json` |
+| 12. Five-year backtest, run once on the finished v1 rules (set 1 only: skipped from set 2 on, the owner's ask) | `gsc_backtest.py` | `results/backtest.json`, `results/bt/<sid>.json` |
 | 13. App data and report | `gsc_export.py --start <set>=<ISO>`, `gsc_report.py` | `frontend/app/premium-strategies/goldScalpData.ts`, `REPORT.md` |
 | 14. Desk lines for a set | `gsc_desk_patch.py <desk dir> <set> <start>` | catalog, cycle, settings, segments, research (+ the Dockerfile line, set 1) |
 
@@ -81,3 +87,13 @@ scalp's risk). Set 1 adds:
   smooths once, which changes the colours slightly.
 - **Trade count:** GS07-1 trades far more often than its video's "a trade or so every hour", because the swept high
   is the previous candle's (the video's examples); no filter was added to slow it.
+
+Set 2 adds:
+
+- **Not backtested:** the owner's ask; the look-ahead and fill checks still pass for every strategy.
+- **Public TradingView scripts:** GS33-1 (Hull Suite by InSilico, Step-MA Filtered Stochastic by loxx), GS34-1
+  (MA Ribbon by JustUncleL, RSI Swing Indicator by MrDinasty) and GS35-1 (Follow Line by Dreadblitz) port the
+  scripts' published open-source code; the videos name the scripts and their settings, not the formulas. The RSI
+  Swing labels repaint on TradingView: the code uses only what the chart shows at each bar.
+- **Trade count:** GS16-1 enters on every 1-minute touch of the EMA 14 while its trend conditions hold (about 38 a
+  day on the check window): the video gives no session or cap, and none was added.

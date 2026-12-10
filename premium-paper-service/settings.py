@@ -100,6 +100,7 @@ YG100_START_DATE = min(datetime.fromtimestamp(YG100_START_T, IST).date(), dateti
 # flat at the start, entering only on fresh bars like the other channel books; nothing before it is back-filled.
 YGS_STARTS = {
     1: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_1", "2026-12-10T17:40:00+00:00")).timestamp()),
+    2: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_2", "2026-12-10T19:00:00+00:00")).timestamp()),
 }
 
 

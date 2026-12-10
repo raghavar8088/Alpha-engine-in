@@ -1,14 +1,15 @@
 # Gold scalping list: report
 
-Written by `gsc_report.py` on 2026-12-10 from the package's own files; nothing is typed by hand.
+Written by `gsc_report.py` on 2026-12-11 from the package's own files; nothing is typed by hand.
 
-The owner's list holds 100 videos. It is read in sets of about ten channels; 1 set(s) so far.
+The owner's list holds 100 videos. It is read in sets of about ten channels; 2 set(s) so far.
 
 ## Sets
 
 | Set | List rows | Channels | Coded here | Already a book | Not coded | Paper from |
 |---|---|---|---|---|---|---|
 | 1 | 19 | 10 | 6 | 5 | 7 | 2026-12-10T17:40:00+00:00 |
+| 2 | 25 | 10 | 10 | 3 | 12 | 2026-12-10T19:00:00+00:00 |
 
 ## Every list row
 
@@ -33,10 +34,35 @@ The owner's list holds 100 videos. It is read in sets of about ten channels; 1 s
 | 1 | 47 | RSI Pro | [peZtSu1uZug](https://www.youtube.com/watch?v=peZtSu1uZug) BEST RSI Settings for Gold Scalping 💰(1–5 Min Timeframes) | not coded (incomplete): RSI 8 (HLC3) settings and buy / sell signals with the trend, but no stop and no target or exit. |
 | 1 | 48 | RSI Pro | [PJ_VbiZDdYc](https://www.youtube.com/watch?v=PJ_VbiZDdYc) 💎Gold Scalping 2026: Why RSI 14 Fails on XAUUSD (Use This RSI Setting Instead) | not coded (incomplete): RSI 8 pullback to 40 / 60 with the EMA 50 side and a confirming candle, but neither a stop nor any exit is given. |
 | 1 | 58 | The Moving Average | [RJH-2TD1fZk](https://www.youtube.com/watch?v=RJH-2TD1fZk) RSI Divergence (GOLD) Trading Strategy | already the paper book MA-04 (Gold channels 21-40): linked, not booked twice |
+| 2 | 16 | GeekOnDaily | [OzSa0XAWcvE](https://www.youtube.com/watch?v=OzSa0XAWcvE) 8-14 EMA Scalping Strategy – Live Trade with Target Profit & Stop-Loss! | coded as GS16-1 |
+| 2 | 17 | ForexMindsHub | [5U-dIJtAg1o](https://www.youtube.com/watch?v=5U-dIJtAg1o) The Best 1 Minute Gold Scalping Strategy for Forex! | coded as GS17-1 |
+| 2 | 18 | TradeGenius | [39A_nlisR2c](https://www.youtube.com/watch?v=39A_nlisR2c) You Will NEVER Scalp Gold Profitably If You Ignore This Momentum Rule | coded as GS18-1 |
+| 2 | 19 | PRODEL | [pEQgFvK5Yko](https://www.youtube.com/watch?v=pEQgFvK5Yko) How I Trade Gold Every Day Using This Simple Strategy | coded as GS19-1 |
+| 2 | 20 | Fernanda Quirama | [fXCGSmkcly0](https://www.youtube.com/watch?v=fXCGSmkcly0) SCALPING en ORO [2025] – Estrategia PASO a PASO con Backtesting Real | not coded (ambiguous): Read in full (22 min). The zone is a judgement she never defines (retail 'mass liquidity', then an institutional 'manipulation' that must be 'clean', then a break of its low); the entry is the start of the manipulation, its middle or a polarity zone ('decisiones de cada uno'), the stop is only 'stoploss por debajo', and the exit is 1:2, 1:3 or 'zones the market has reasons to return to', with no default. |
+| 2 | 21 | Modern Scalping | [MPmLEzjjOfM](https://www.youtube.com/watch?v=MPmLEzjjOfM) Stop Losing on Gold! Use This 1 Min EMA 9-21-34 Scalping Setup wow! | not coded (ambiguous): Read in full (8 min). Entry (EMA 9 crosses below EMA 21, price returns to the EMA 34, a bearish engulfing at the EMA 34 with MACD 'still showing bearish momentum') and stop (5 pips above the EMA 34) are spoken, but the target is offered as 'either the next support zone or a minimum two to one risk reward' with no default (and the support zone is undefined); the MACD filter is never defined and the trigger is later called just 'a rejection candle'. Only the sell side is taught. If 'a minimum 2:1' is read as the default it would be a short-only 2R book. |
+| 2 | 22 | Modern Scalping | [wb09xNtWV3k](https://www.youtube.com/watch?v=wb09xNtWV3k) Why Gold Scalping Fails (It's Not the Strategy) / EMA 9/21 + RSI Fix | not coded (ambiguous): The filters (EMA 21 slope, EMA 9 gap, higher highs and lows, RSI beyond 50) and the pullback-to-EMA 9 idea are taught, but slope, gap and the 'candlestick confirmation' are never given thresholds and the stop is offered as two alternatives. Market: gold, 1-minute (speaker: 'trading 1-minute gold'); no trading-hours window. Different entry model from XS-02 (dual RSI 5/21) and XS-05 (Heikin Ashi + Supertrend): this one is an EMA 9/21 cross filtered by structure and RSI 50, entered on a pullback to the EMA 9. Closest existing book is XS-01 (EMA cross + RSI 50 beyond). |
+| 2 | 23 | Modern Scalping | [gj8XGrWmlj0](https://www.youtube.com/watch?v=gj8XGrWmlj0) 1-Minute Gold Scalping Strateg With EMA 34 & ZLEMA (Low Risk, Fast Results) | not coded (incomplete): Entry (price beyond EMA 34 plus a ZLEMA cross of price) and exits (ZLEMA reversal, price back across EMA 34) are spoken, but the stop is only 'use ATR' with no multiple and the ZLEMA length is never given. Market: no chart is walked through in the captions (title says gold, speaker says 'on a 1 minute chart'); timeframe stated is 1 minute ('designed for one minute scalping'); no trading-hours window. Different entry model from XS-02 (dual RSI 5/21) and XS-05 (Heikin Ashi + Supertrend): this one is price crossing a ZLEMA on the EMA 34 side. |
+| 2 | 24 | Modern Scalping | [S7iNbORSGOc](https://www.youtube.com/watch?v=S7iNbORSGOc) I Tested Gold 1Minute Scalping ema 9/21+200 — 3 Work Are Destroy Your Win Rate | coded as GS24-1 |
+| 2 | 25 | Modern Scalping | [s3J6vs22hH8](https://www.youtube.com/watch?v=s3J6vs22hH8) 1-Minute or 5-Minute Scalping? I Tested Both EMA 9/21 + VWAP on Gold to Find Out! | not coded (incomplete): Gold Version 2 read it (MSC-01): the EMA 9 / 21 + VWAP entries are taught, but 'our predefined risk and target' is never given. |
+| 2 | 26 | Modern Scalping | [JPacEZO_JgU](https://www.youtube.com/watch?v=JPacEZO_JgU) this 1 min Scalping EMA 200 : 80% Win Rate Strategy! | coded as GS26-1 |
+| 2 | 27 | Modern Scalping | [7wlw14cjMTc](https://www.youtube.com/watch?v=7wlw14cjMTc) I Found Money Printer! 1MIN Scalping Strategy {Gold EMA21} IN 8min? | already the paper book XS-05 (YouTube 50 Strategies): linked, not booked twice |
+| 2 | 28 | King Trade Room | [DlWIHHtod_w](https://www.youtube.com/watch?v=DlWIHHtod_w) Best Gold Trading Strategy 2026  / 20 EMA & 50 EMA on 5 Minute Chart | already the paper book YS-04 (YouTube 100 Strategies): linked, not booked twice |
+| 2 | 29 | Easy Trading Tips | [KnVrEWeMw68](https://www.youtube.com/watch?v=KnVrEWeMw68) Gold Trading Strategy in Forex (Hindi/Urdu) / How to Trade XAUUSD? | not coded (blocked): Read in full (10 min). The first condition is a community TradingView auto trend-line breakout indicator (searched as 'tren laain', 12,000+ likes, gives a break arrow) whose formula is not given, and the Supertrend is a three-line script left on 'default' settings (only '321' is said). No EMA is used: the third filter is a plain 'moving average' of length 50, type not stated. Entry (a 30% retrace of the signal candle), stop (past the previous candle) and 1:1.5 are stated. |
+| 2 | 30 | Forex Strategies Resources | [5YCWzTotCIs](https://www.youtube.com/watch?v=5YCWzTotCIs) Gold Scalping Strategy EXPOSED – High Accuracy with MTF Filters - TradingView | not coded (blocked): Read in full (10 min, 767 words, a voice-over reading the script's feature list). The method is the channel's own TradingView script 'Gold Scalping' (reworked from 'AI Gold Digger', offered as a free download, not explained line by line), and the spoken rules are not enough to code it without the script: the Supertrend's ATR period and multiplier are never given (only a 'sensitivity' input, captions 'sensitive for' / 'sensitivity for', probably 4, with no mapping); the price filter is called both 'the 9 period EMA' and 'SMA filters'; the fixed take profit 800 and stop 1,200 (or 1,200 / 1,500) are in 'points' with no unit (a TradingView point depends on the feed's tick size); and PSAR, an Ichimoku cloud and support / resistance zones are listed as components without saying whether they gate the buy / sell label. |
+| 2 | 31 | Forex Strategies Resources | [pbn0HXDtyDM](https://www.youtube.com/watch?v=pbn0HXDtyDM) Master Range Bar Trading with Ichimoku – Gold & Indices Scalping Strategy | not coded (blocked): Read all of it (a Whisper transcript of a short voice-over; captions existed only as an Arabic auto-dub). The method runs on range bars (gold range 18 pips for scalping), a non-time chart the desk cannot build faithfully from 1-minute candles, and its confirmation needs an MT4 'ZB matrix' indicator whose formula is never given; the stop is also offered two ways (behind the Kijun or 1.5 range sizes). |
+| 2 | 32 | Forex Strategy Explorer | [JdHyNyCL9mQ](https://www.youtube.com/watch?v=JdHyNyCL9mQ) Gold Scalping Strategy 5 min Chart / XAUUSD Scalping Strategy 5 Minute Chart | not coded (blocked): Read in full (8 min, voice-over; buy and sell rules each said twice). The trend filter is 'PP signal super smoother Heiken Ashi Trend follow' by PPSignal (TradingView 'PpSignal Super Smoother Haiken Ashi Trend Folow' by PpSignal01), which TradingView lists as a PROTECTED (closed-source) script; the video never says how its 'EMA' line (green / red) and 'median' line are calculated, so the trend condition (EMA line green with the median above it, mirror for sells) cannot be coded. Everything else is stated: on 5-minute gold a DI+ / DI- cross (ADX and DI by BeikabuOyaji, defaults), a candle of the trade's colour, entry after its close, stop at the most recent swing low (high), 1:2. |
+| 2 | 33 | Forex Strategy Explorer | [DS5b-kaaC3I](https://www.youtube.com/watch?v=DS5b-kaaC3I) The Profitable Gold Scalping Strategy No One Wants You To Know (Exposed) | coded as GS33-1 |
+| 2 | 34 | Forex Strategy Explorer | [cpL3gekciMg](https://www.youtube.com/watch?v=cpL3gekciMg) Scalping Without Fear: The 5-Minute Gold Strategy You Need | coded as GS34-1 |
+| 2 | 35 | Forex Strategy Explorer | [-ymNtsmhdPo](https://www.youtube.com/watch?v=-ymNtsmhdPo) Scalping Strategy That Works on 1 Min, 5 Min, and 15 Min Charts – Quick Profits | coded as GS35-1 |
+| 2 | 49 | Easy Trading Tips | [QxQVFa-anwU](https://www.youtube.com/watch?v=QxQVFa-anwU) Gold Trading Strategy Using Stochastic & RSI in Hindi | not coded (incomplete): Read all 9 minutes. Buy signal: Stochastic (5,3,3) drops from 80 to below 20 with its two lines never touching, then RSI (4) crosses 30 upward; enter at that candle's close, 1:1.5 target. The stop is only shown on the chart (the video mentions the wick taking the stop, so it sits near the candle's low) and the sell side is only 'the mirror'. |
+| 2 | 50 | Easy Trading Tips | [AkTBexTQ_p0](https://www.youtube.com/watch?v=AkTBexTQ_p0) RSI 4 Indicator Se Gold Trading Kaise Kare? | not coded (incomplete): Read in full (6 min). The stop is never stated (only 'a 1:1.5 target'), and the RSI 'shape' filter (a near-vertical run, no zigzag) is a judgement. The timeframe actually stated is 1 minute, not 5: the '4' is the RSI period ('phor peeriyad'), with 80/20 levels and a 200 EMA trend filter. |
+| 2 | 51 | ForexMindsHub | [bipFpBbNUOo](https://www.youtube.com/watch?v=bipFpBbNUOo) 90% Win Rate 2 Minute Scalping Strategy - Fast, Easy & Profitable! | coded as GS51-1 |
+| 2 | 52 | ForexMindsHub | [4S5afC5Im0s](https://www.youtube.com/watch?v=4S5afC5Im0s) I Tested A 90% Win Rate Gold Scalping Strategy #shorts #scalping #trading | already the paper book XS-18 (YouTube 50 Strategies): linked, not booked twice |
+| 2 | 69 | PRODEL | [JtpnT7Q2SIM](https://www.youtube.com/watch?v=JtpnT7Q2SIM) Day Trading Gold for Beginners 2027: Complete MS-SNR Strategy Course | not coded (ambiguous): Read in full (28 min). Entry (at the close of a strong engulfing candle on the lower timeframe inside a marked zone), stop (the pull back's high / low) and exit (break-even at 1:1.5, full take profit at 1:3) are spoken, but the zones are not mechanical in this video: the internal swing highs / lows are picked by eye (no rule for what makes a swing; the rule is given in ZPZ2qn-XWTw), what counts as a structure break (wick or close) is not said, the apex and QM points are pointed at on the chart, and 'strong' engulfing criteria 2 ('bigger and more powerful than anything around it') and 3 ('at least a medium wick') are judgements that his private Discord indicator filters. Fit to the owner's row-69 note (5-minute structure, 1-minute execution): weak; he states 15-minute zones with 3-minute entries as his own pair (daily / 1 hour and 5 minutes / 1 hour offered as alternatives) and never a 1-minute execution. |
 
 ## Backtest
 
-Five years of spot XAU/USD 1-minute candles (2021-10-18 to 2026-10-16), the desk's costs ("desk"), 0.01% risk a trade on Rs 1,000,000.0 (margin 0.05), the rules exactly as coded (v1), never re-tuned. Ranked by t when there are at least 100 trades.
+Five years of spot XAU/USD 1-minute candles (2021-10-18 to 2026-10-16), the desk's costs ("desk"), 0.01% risk a trade on Rs 1,000,000.0 (margin 0.05), the rules exactly as coded (v1), never re-tuned. Ranked by t when there are at least 100 trades. Set 2 is not backtested: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
 
 | Id | Strategy | Trades | Net | Return | Win % | PF | Avg R | t | Worst fall | Rank |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -46,6 +72,16 @@ Five years of spot XAU/USD 1-minute candles (2021-10-18 to 2026-10-16), the desk
 | GS04-1 | Gold 5-minute pullback in a lower-high / lower-low trend below the 50 MA into a broken swi | 10341 | -Rs 1,000,000 | -100.00% | 22.3 | 0.26 | -1.250 | -48.82 | +100.00% | 4 |
 | GS07-1 | Gold 1-minute liquidity sweep reversal: a candle takes the previous candle's high (low) an | 84087 | -Rs 1,000,000 | -100.00% | 34.2 | 0.38 | -0.719 | -160.22 | +100.00% | 5 |
 | GS01-1 | Gold 1-minute VSA scalp on the 1-minute structure's side: a close beyond the last opposite | 4524 | -Rs 1,000,000 | -100.00% | 21.7 | 0.35 | -0.477 | -27.59 | +100.00% | - |
+| GS16-1 | Gold 1-minute EMA 8 over EMA 14 with the Parabolic SAR below price: buy limit at the EMA 1 | - | - | - | - | - | - | - | - | - |
+| GS17-1 | Gold 1-minute EMA 8/21/50 stack, a pullback into the EMA 21-50 zone, then a bullish (beari | - | - | - | - | - | - | - | - | - |
+| GS18-1 | Gold 5-minute CCI (200) beyond -50 (+50), a retracement closing through the Donchian (100) | - | - | - | - | - | - | - | - | - |
+| GS19-1 | Gold 1-hour candle continuation: the previous hour's broken high (low) is the POI for the  | - | - | - | - | - | - | - | - | - |
+| GS24-1 | Gold 1-minute EMA 9 crossing back above (below) EMA 21 after a correction, on the EMA 200' | - | - | - | - | - | - | - | - | - |
+| GS26-1 | Gold 1-minute EMA 200 side: a correction sweeping the last swing low (high), a change of c | - | - | - | - | - | - | - | - | - |
+| GS33-1 | Gold 15-minute Hull Suite (200) green (red) and the Step-MA Filtered Stochastic (50) bar c | - | - | - | - | - | - | - | - | - |
+| GS34-1 | Gold 5-minute MA Ribbon (EMA 100/200) green (red), RSI Swing (8, 80/20) higher low (lower  | - | - | - | - | - | - | - | - | - |
+| GS35-1 | Gold 15-minute Williams %R (144) back out of the -95 (-5) zone, then a Follow Line flip re | - | - | - | - | - | - | - | - | - |
+| GS51-1 | Gold 2-minute Heikin Ashi close beyond the EMA 50, an opposite-colour pullback, then a no- | - | - | - | - | - | - | - | - | - |
 
 ## The coded strategies
 
@@ -380,6 +416,465 @@ Not stated in the video (left out, never invented):
 - The target 'previous swing high' is presumably the top of the measured move (the Fibonacci 100% level)
 - No session, hours or higher-timeframe trend filter
 
+### GS16-1: Gold 1-minute EMA 8 over EMA 14 with the Parabolic SAR below price: buy limit at the EMA 14 for the pullback; stop at the SAR dot, target the previous swing high (long only)
+
+- Source: GeekOnDaily, list row 16 (set 2): [OzSa0XAWcvE](https://www.youtube.com/watch?v=OzSa0XAWcvE) - 8-14 EMA Scalping Strategy – Live Trade with Target Profit & Stop-Loss!
+- Category scalping; timeframes 1m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (28858 signals, 4403 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 1 minute | The trades are taken on gold on the 1-minute chart. | 00:08:42 |
+| E | Indicators | Indicators: EMA 8 (green), EMA 14 (red), Parabolic SAR (blue dots). | 00:09:24 |
+| E | SAR below | The Parabolic SAR below price signals an upward move (long setup). | 00:00:07 |
+| E | EMA 8 > 14 | The EMA 8 above the EMA 14 confirms bullish momentum (trade 2). | 00:06:30 |
+| E | Above dots | Momentum stays bullish while price stays above the SAR dots. | 00:07:17 |
+| E | At EMA 14 | Enter the long as close to the red EMA 14 as possible. | 00:01:31 |
+| E | Pullback touch | The ideal entry is when price pulls back and touches (or comes close to) the EMA before bouncing up. | 00:02:13 |
+| E | EMA bounce | Trade 2: price approaches the EMAs and is bought for a bounce off them. | 00:05:48 |
+| E | Marubozu | Trade 1 only: a white marubozu (long bullish body, no lower wick) is extra confirmation. | 00:01:31 |
+| E | Marubozu shape | The white marubozu has a long solid bullish body and no lower shadow. | 00:00:51 |
+| E | SAR dot | Trade 2: the stop goes right at the Parabolic SAR dot. | 00:08:00 |
+| E | Beyond dots | Trade 1: the stop goes just beyond the SAR dots (he says 'above' on a long; the dots are below price). | 00:02:54 |
+| E | Rejected level | Trade 1's stop level is also where price was rejected before. | 00:03:42 |
+| E | Dot crossed | A cross below the SAR dot confirms a momentum shift and the trade is exited (the stop). | 00:08:00 |
+| E | Previous high | Trade 1: the target is the previous high. | 00:02:13 |
+| E | Previous high | Trade 2: the target is again the previous market high. | 00:06:30 |
+| A | Assumption | Long only: the video shows and explains buys only (two buy trades, no sell rules), so no sell side is coded; a mirrored short would be an invented rule. |  |
+| A | Assumption | Both stated trend conditions are required together at the last closed 1-minute candle: the Parabolic SAR below price (its trend up) and the EMA 8 above the EMA 14 (trade 1 names the SAR, trade 2 both). |  |
+| A | Assumption | The white marubozu (no lower wick) is left out: it is an extra confirmation in trade 1 only and is not mentioned in trade 2. |  |
+| A | Assumption | Indicators: EMAs of 1-minute closes (the source is not stated); the Parabolic SAR at TradingView's defaults (start 0.02, increment 0.02, maximum 0.2), since the video gives no settings; both on the continuous 1-minute chart. |  |
+| A | Assumption | Entry: a buy limit at the EMA 14's value at the last closed candle ('as close to the red EMA as possible', 'touches or comes close to'), placed only while that close is above the EMA 14 (so price must pull back to fill it) and renewed at every close while the conditions hold, each order valid for the next minute only (it follows the EMA); the touch is the entry, no bounce candle is waited for. |  |
+| A | Assumption | Stop: right at the SAR dot of the candle the order is placed from (trade 2's 'right at the SAR dot level'; no buffer), fixed for the trade: no trailing is shown, and the stated exit on a cross below the dot is that stop. An order is placed only when the dot is below the EMA 14, since a pullback to the EMA through the dot would flip the SAR. |  |
+| A | Assumption | Target: 'the previous high' is the most recent confirmed swing high, a 2-bar fractal (higher than the two candles on each side) known two candles after it, on the continuous 1-minute chart, since the video gives no lookback; an order is placed only when that swing high lies above the last close (price is pulling back from it; a high already traded through is no longer 'the previous high' of the pullback), and the whole position exits there (no fixed R). |  |
+| A | Assumption | No session, trade cap or loss limit is stated: one position at a time, any number a day (Limits(99)), any time of the gold day; an order placed while a trade is open is skipped. |  |
+
+Not stated in the video (left out, never invented):
+
+- Sell side never stated (both trades are buys); a mirror would be an assumption
+- The two trades list different confirmations (trade 1: SAR below price + marubozu; trade 2: EMA 8 over 14 + SAR); which are required is not said
+- Entry price: 'as close to the red EMA as possible' / 'touches or comes close to'; a limit at the EMA 14 is the reading, how close counts is not said
+- Whether a bounce candle is needed after the touch ('before bouncing back up') or the touch itself is the entry
+- Parabolic SAR settings and EMA source not stated
+- Stop: at the dot (trade 2) or slightly beyond it (trade 1); buffer not stated; whether it is fixed at entry or trailed with the SAR
+- 'Previous high': which swing (lookback) not defined; what happens if price is already above it
+- No session, no maximum trades, no sizing, no break-even
+- The speaker refers to an earlier video for the strategy's detailed rules
+
+### GS17-1: Gold 1-minute EMA 8/21/50 stack, a pullback into the EMA 21-50 zone, then a bullish (bearish) close back beyond the EMA 8 with +DI (-DI) over 25 and rising; stop 3 pips past the candle, 2R, break-even at 1R, London and New York opening hours
+
+- Source: ForexMindsHub, list row 17 (set 2): [5U-dIJtAg1o](https://www.youtube.com/watch?v=5U-dIJtAg1o) - The Best 1 Minute Gold Scalping Strategy for Forex!
+- Category scalping; timeframes 1m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (839 signals, 759 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 1 minute | The strategy uses the 1-minute chart. | 00:00:40 |
+| E | EMAs | Three EMAs: 8, 21 and 50. | 00:00:40 |
+| E | DMI | DMI with ADX, DX and ADXR hidden; only +DI and -DI, default period 14. | 00:02:00 |
+| E | Level 25 | A horizontal line at 25 on the DMI. | 00:02:41 |
+| E | Buy stack | Buys: EMA 8 on top, EMA 21 in the middle, EMA 50 at the bottom. | 00:03:21 |
+| E | Pullback | Price must pull back between the EMA 21 and EMA 50; the pullback candle may be bearish, or bullish with a long wick. | 00:03:21 |
+| E | Close > EMA 8 | Confirmation for buys: a bullish candle closes above the EMA 8. | 00:04:01 |
+| E | +DI > 25 | +DI must be above 25 and increasing compared with the previous candles. | 00:04:01 |
+| E | After close | Enter after the bullish candle closes above the EMA 8. | 00:04:42 |
+| E | Past candle | Buys: stop a few pips below the entry candle. | 00:04:42 |
+| E | 2R | Take profit at twice the stop distance (2:1). | 00:04:42 |
+| E | Clean pullback | Avoid setups where price barely touches the EMA 21 and shoots up. | 00:05:22 |
+| E | Sell stack | Sells: EMA 8 at the bottom, EMA 21 in the middle, EMA 50 at the top. | 00:05:22 |
+| E | Sell pullback | Sells: pullback between the EMA 21 and 50; the candle may be bullish, or bearish with a long wick. | 00:06:04 |
+| E | Sell trigger | Sells: a bearish candle closes below the EMA 8 with -DI above 25 and increasing. | 00:06:04 |
+| E | Sell stop | Sells: enter after the close below the EMA 8, stop a few pips above the entry candle. | 00:06:46 |
+| E | Sell 2R | Sells: take profit at 2x the stop. | 00:06:46 |
+| E | Body size | The confirmation candle needs a good body; tiny candles show weak momentum. | 00:07:28 |
+| E | London / NY | Trade the first 2-2.5 hours of London and about 3 hours of New York. | 00:07:28 |
+| E | 1-2% | Risk no more than 1-2% on a single trade. | 00:09:30 |
+| E | Structure | Even with the EMAs aligned, require higher highs / higher lows for buys and lower highs / lower lows for sells. | 00:10:11 |
+| E | No range | Stay out when the market is ranging or fails to break previous highs (lows). | 00:10:11 |
+| E | Break-even | At 1R in profit move the stop to break-even. | 00:12:12 |
+| E | No consolidation | Avoid a setup where price consolidates after the new high instead of a clean pullback. | 00:12:12 |
+| I | Room for 2R | His avoided example had room for only about 1-1.5R, so a setup that cannot reach 2R is skipped (what blocks it is not named). | 00:12:52 |
+| E | News | Avoid trading during news events; check the news calendar. | 00:12:52 |
+| E | Oversized candle | Avoid the pullback right after a sudden oversized (news) candle. | 00:14:12 |
+| A | Assumption | EMAs of 1-minute closes (the source is not stated); the DMI is Wilder's (TradingView's) with the stated period 14, only +DI and -DI used. |  |
+| A | Assumption | The pullback is a candle that trades down to or below the EMA 21 (into the zone between the EMA 21 and the EMA 50) while the stack is in order (8 over 21 over 50) and that closes above the EMA 50; a close at or below the EMA 50, or a broken stack, cancels the setup. Sells mirror it (a candle up to or above the EMA 21, closing below the EMA 50, with 8 under 21 under 50). |  |
+| A | Assumption | The confirmation is a later candle than the pullback candle ('wait for confirmation'): the first bullish candle (close above open) closing above the EMA 8 decides, and it is taken only if +DI is above 25 and above the previous candle's +DI (his examples compare with the previous candle); either way the setup ends and a new pullback is needed. Candles closing above the EMA 8 that are not bullish do not decide. Entry at the next minute's open. |  |
+| A | Assumption | +DI above -DI is not required, as the video does not say so (mirrored: -DI for sells). |  |
+| A | Assumption | 'A few pips' past the entry candle is three gold pips, $0.30 (a pip is $0.10), below the candle's low (above its high for sells), fixed at that price; the video never sizes it. |  |
+| A | Assumption | Exits as stated: the target is 2 x the distance from the fill to the stop, and the stop moves to the entry once the trade is 1R in favour; no trailing. |  |
+| A | Assumption | Sessions on the New York clock, London opening at 03:00 and New York at 08:00 New York (this study's convention; London's local open can be an hour off in the weeks when UK and US daylight saving dates differ): signal candles starting 03:00-05:30 (the upper end of 'the first two to two and a half hours') or 08:00-11:00 ('around 3 hours'); a pullback may come before the window, only the confirmation candle is bound to it. |  |
+| A | Assumption | Not coded, as the video gives no number or definition: market structure (higher highs / higher lows, ranging), the confirmation candle's 'good body', a pullback that 'barely touches' the EMA 21, consolidation instead of a clean pullback, room for 2R to the next level, and the oversized news candle; the news-calendar filter cannot be coded (no calendar on the desk). |  |
+| A | Assumption | No trade cap or loss limit is stated: one position at a time, any number a day (Limits(99)); a signal while a trade is open is skipped. The 1-2% risk per trade is the desk's sizing, not coded. |  |
+
+Not stated in the video (left out, never invented):
+
+- Pip size for 'a few pips' beyond the entry candle not stated
+- 'Between EMA 21 and EMA 50': whether the candle must close there, only trade into it, or may pierce the EMA 50
+- +DI rising: compared with the previous candle (his examples) or several previous candles ('previous candles'); whether +DI must also exceed -DI is not said
+- 'Good body size' of the confirmation candle not quantified
+- Market structure (higher highs / higher lows) and 'ranging' are not defined in bars
+- Session clock times not given (London's first 2-2.5 hours, New York's about 3 hours)
+- The 2R-room filter (avoided example) does not name the level that blocks 2R
+- News filter needs a news calendar the desk lacks; the oversized-candle rule has no size
+- No maximum trades per session
+
+### GS18-1: Gold 5-minute CCI (200) beyond -50 (+50), a retracement closing through the Donchian (100) midline, then a red (green) candle closing back across it with the CCI still beyond the level; stop past the most recent swing (the retracement's high / low), 1.5R
+
+- Source: TradeGenius, list row 18 (set 2): [39A_nlisR2c](https://www.youtube.com/watch?v=39A_nlisR2c) - You Will NEVER Scalp Gold Profitably If You Ignore This Momentum Rule
+- Category scalping; timeframes 5m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (376 signals, 233 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 5 minutes | Gold on the 5-minute chart. | 00:00:02 |
+| E | Midline | The Donchian midline is the centre of the strategy. | 00:00:42 |
+| E | Donchian 100 | Donchian Channel length changed from 20 to 100. | 00:01:27 |
+| E | Offset 0 | Donchian offset stays at 0. | 00:02:13 |
+| E | CCI 200 | CCI length 200 instead of the default. | 00:02:56 |
+| E | CCI levels | CCI smoothing type SMA; levels at +50 and -50. | 00:03:36 |
+| E | No-trade zone | CCI between -50 and +50: no trades. | 00:04:16 |
+| E | Long side | CCI above +50 permits long setups. | 00:04:16 |
+| E | Short side | Sells: CCI must be below -50 first. | 00:04:57 |
+| E | Retrace | Sells: wait for price to retrace up into the Donchian midline and push above it. | 00:05:39 |
+| E | No chasing | Do not chase the first drop; wait for the retracement. | 00:05:39 |
+| E | Close back | Trigger: a red candle closes back below the midline while CCI is below -50; a touch or wick does not count. | 00:05:39 |
+| E | On the close | A full candle body closing below the midline; enter on that close. | 00:06:19 |
+| E | Swing / midline | Sells: stop at the most recent swing high or just above the midline, whichever makes more structural sense. | 00:06:19 |
+| E | 1.5R | Take profit at 1.5 times the risk. | 00:06:19 |
+| E | 1% | Never risk more than 1% of the account per trade. | 00:06:19 |
+| E | Buy mirror | Buys: CCI above +50, price retraces down into the midline and dips below it. | 00:07:04 |
+| E | Buy close | Buys: a green candle closes back above the midline with the CCI still bullish; enter on that close. | 00:07:04 |
+| E | Buy stop | Buys: stop below the recent swing low or the midline; target 1.5R. | 00:07:04 |
+| A | Assumption | Option rule: the stop is 'the most recent swing high or just above the midline, whichever makes more structural sense' (mirrored for buys); that choice is a judgement, so the first stated option, the swing (named first on both sides), is always used and the midline stop is not coded. |  |
+| A | Assumption | The most recent swing high (low for buys) is the top (bottom) of the retracement: the highest high (lowest low) of the unbroken run of 5-minute candles that traded at or above (at or below) the midline, through the trigger candle; the stop sits one tick ($0.01) beyond it. The video marks the swing by eye; a fractal pivot needs candles after it that the trigger, often one candle after the top, does not leave, and no swing size or buffer is stated. |  |
+| A | Assumption | The CCI is the raw CCI (200) line of the typical price (TradingView's default source, hlc3) tested against +50 / -50: the 'SMA' smoothing setting adds a separate smoothed line whose length the video never gives, so it is not used. |  |
+| A | Assumption | The CCI is tested where the video tests it and nowhere else: the 'first condition' is at least one close with the CCI below -50 (above +50 for buys) in the run of closes below (above) the midline from which the retracement starts, and 'still' is the CCI below -50 (above +50) at the trigger candle's close; during the retracement it may leave the zone, since the video does not say it must stay beyond the level. |  |
+| A | Assumption | 'Pushes above the midline' is a 5-minute close above it (below it for buys), which makes the trigger a real close 'back' across; the trigger is the first later close back below (above) the midline, which must be a red (green) candle with the CCI beyond the level. If that first close back does not qualify the setup ends and a new push is needed; there is no candle limit between the push and the trigger (none is stated). |  |
+| A | Assumption | 'A full candle body closing below the midline, not a touch or a wick' is read as the candle's close (the end of its body) below the midline; its open may be above it, as a candle closing back below after a close above opens there. |  |
+| A | Assumption | The Donchian midline is the average of the highest high and the lowest low of the last 100 5-minute candles, the current one included (TradingView's Donchian Channels, offset 0). The indicators run on the continuous 5-minute chart; a waiting setup is dropped at the gold day's roll and an order needs a next minute on the same gold day. |  |
+| A | Assumption | Entry at the next minute's open after the trigger candle closes ('that close is your entry'); the target is 1.5 times the distance from the actual fill to the stop. |  |
+| A | Assumption | No session, trade cap, loss limit, break-even or trailing is stated: one position at a time, any number a day (Limits(99)); a signal while a trade is open is skipped. The 1% risk per trade is the desk's sizing, not coded. |  |
+
+Not stated in the video (left out, never invented):
+
+- Stop: 'the most recent swing high or just above the midline, whichever makes more structural sense' - a judgement; the swing is named first both times (sell and buy); swing lookback and buffer not stated
+- CCI 'smoothing type SMA': on TradingView this adds a separate smoothed line (length not stated, default 14); whether the +/-50 test uses the raw CCI line or the smoothed one is not said
+- Whether the CCI must stay beyond +/-50 during the whole retracement or only at the first condition and at the trigger ('still')
+- 'Pushes above' the midline: a high above it or a close above it is not said; how long the trigger may come after the retracement
+- 'Full candle body' below the midline: whether the open must also be on the far side or only the close
+- No session, no maximum trades, no break-even or trailing
+
+### GS19-1: Gold 1-hour candle continuation: the previous hour's broken high (low) is the POI for the next hour; on 1 minute a close through it and back, an inverse fair value gap and a close beyond the last candle range; stop past the dip, target the high (low) the pullback came from, break-even at 50%, skip under 1:1; London 2-5 and New York 9-12
+
+- Source: PRODEL, list row 19 (set 2): [pEQgFvK5Yko](https://www.youtube.com/watch?v=pEQgFvK5Yko) - How I Trade Gold Every Day Using This Simple Strategy
+- Category scalping; timeframes 1m, 1h; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (224 signals, 135 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 1h + 1m | 1 hour is the higher timeframe, 1 minute the lower (entry) timeframe. | 00:00:43 |
+| E | windows | Trade London 2:00-5:00 AM and New York 9:00 AM-12:00 PM. | 00:00:43 |
+| E | sessions only | Use it only in the London or New York session. | 00:07:27 |
+| E | CCT POI | If a candle breaks the previous candle's high or low, that previous candle's high or low becomes the POI for the third candle. | 00:01:26 |
+| E | example | Example: the 1 AM candle breaks the 12 AM candle's high, so the 12 AM high is the POI for the 2 AM candle. | 00:01:26 |
+| E | after close | The POI is read once the breaking 1-hour candle has closed. | 00:01:26 |
+| E | no break | If a 1-hour candle breaks neither the previous candle's high nor low, the next hour has no POI and no trade. | 00:15:28 |
+| E | fresh POI | A POI already touched by a candle's wick is unfresh and skipped; the next one is used. | 00:08:09 |
+| E | direction | While a bullish 1-hour candle's range holds he looks only for buys; a bearish candle breaking that range would make him look for sells. | 00:06:15 |
+| E | buys only | With the bullish candle's range holding the market, only buys. | 00:06:15 |
+| E | criterion 1 | Bullish case: on 1 minute a candle closes below the POI and then a candle closes above it. | 00:02:08 |
+| E | criterion 2 | Second: an inverse fair value gap. | 00:03:28 |
+| E | iFVG close | The inversion is a candle close above the fair value gap's box. | 00:03:28 |
+| E | candle range | The candle range is the last red candle that closed through the previous candle's low. | 00:04:11 |
+| E | criterion 3 | Third: price breaks the high of that most recent candle range. | 00:04:11 |
+| E | all three | The three criteria together: close below and back above the POI, an inverse FVG, and a close above the candle range. | 00:04:52 |
+| E | enter | When the three criteria are met, enter. | 00:04:52 |
+| E | swing low | Stop at the swing low. | 00:04:52 |
+| E | liquidity | Target the high that is the liquidity point. | 00:04:52 |
+| E | origin high | That high is the highest point from which the market pulled back to the POI; the setup is valid only until price reaches it. | 00:02:48 |
+| E | valid until | The trade stays valid until price takes that liquidity. | 00:02:48 |
+| E | target first | If price reaches the target point before all criteria are met, there is no entry. | 00:10:55 |
+| E | break-even | The break-even point is 50% of the range (entry to target). | 00:04:52 |
+| E | BE move | Move the stop to break-even at the 50% level. | 00:05:33 |
+| E | min 1:1 | If the trade does not offer at least 1:1, do not take it. | 00:16:59 |
+| E | New York start | In New York, entries are looked for after 9:00 AM. | 00:07:27 |
+| E | London end | No London trade after 5 AM. | 00:17:47 |
+| E | re-entry | After a break-even exit, another entry at the same POI is taken when the criteria form again. | 00:12:18 |
+| I | 1h close | Inferred from one example: once the 1-hour candle closes through the POI, there is no entry from it. | 00:20:37 |
+| A | Assumption | The session times are New York time (the video names no time zone; the ICT killzone indicator he shows and the usual reading of gold's 'London 2-5 AM, New York 9 AM-12 PM' use it), so the POI hours traded are the 1-hour candles opening at 02:00, 03:00 and 04:00 (London) and 09:00, 10:00 and 11:00 (New York). |  |
+| A | Assumption | A 1-hour candle breaks the previous candle's high (low) when it trades above (below) it by any amount: the video says 'broken' without a close, and a wick also counts as touching a level in his freshness rule. |  |
+| A | Assumption | A POI is valid only during the one 1-hour candle after the candle that broke it ('the POI for the third candle'); every 1-minute step must complete inside that hour, so an hour that breaks nothing leaves the next hour with no POI and a POI that its hour closes through is never traded later (the inferred 1-hour close rule). |  |
+| A | Assumption | When the breaking candle also takes out older 1-hour highs (lows) of the same gold day (from 17:00 New York; he 'looks left' with no limit), each one that no wick had reached between its candle and the breaking candle is a fresh POI too (his 'unfresh' level is one an earlier wick already touched); each fresh POI is its own setup, the most recent candle's level kept when two give a signal on the same minute (he names no order). |  |
+| A | Assumption | The 1-hour side: long once a green candle closes above the previous candle's high (a bullish candle range) and long until a red candle closes below the low of the latest such candle, then short until a green candle closes above the high of the latest red candle that closed below its previous candle's low; only POIs on that side are traded ('a bullish candle range holding the market: only buys'), and none before the first such candle. |  |
+| A | Assumption | Price reaches the POI at the first 1-minute candle of the hour whose low (high, for sells) trades at or through it; the target is the highest high (lowest low) from the start of the breaking 1-hour candle to that minute, the point the pullback came from, since the breaking candle's extreme is made after the break. |  |
+| A | Assumption | The three criteria count only from that touch on, in any order, each as its latest state: a 1-minute close below the POI then a close above it (a later close below resets it); a close above the upper edge of the latest bearish three-candle fair value gap (third candle's high below the first candle's low, any size) of the leg from the target high, a newer gap replacing it; a close above the high of the latest red candle of that leg that closed below the previous candle's low, a newer one replacing it. |  |
+| A | Assumption | Entry is a market order at the next 1-minute open after the candle that completes the last of the three; if price trades at the target before that close, the POI gives no more entries. |  |
+| A | Assumption | The stop is one tick beyond the lowest low (highest high) since price reached the POI or since the previous entry, i.e. the swing of the dip through the POI; the video gives no swing size or buffer. |  |
+| A | Assumption | The 1:1 minimum is checked at the signal candle's close (the fill is the next open): reward to the target at least the risk to the stop, else the setup waits until a criterion breaks and forms again. |  |
+| A | Assumption | After an entry the three criteria start again from the next candle, so a new full set at the same POI gives another entry while the hour lasts and the target is untaken (he re-enters after a break-even and after losses); one position at a time and no daily cap (Limits(99)), as the video states no maximum. |  |
+| A | Assumption | Break-even moves the stop to the entry once price has covered 50% of the distance from the actual fill to the target; an open trade is not closed when the session window ends (the video does not say), only by its stop, break-even, target or gold's day end. |  |
+| A | Assumption | Sells are the reading's inferred mirror (he explains buys and says a bearish candle breaking the bullish range makes him look for sells): the broken low is the POI, a close above it and back below, a bullish gap closed below, a close below the low of the latest green candle that closed above the previous high; stop above the spike, target the low the pullback came from. |  |
+
+Not stated in the video (left out, never invented):
+
+- Time zone of the 2-5 AM and 9 AM-12 PM windows (likely New York time, from the ICT killzone indicator; not said).
+- How long a POI stays valid: he says it is the POI 'for the third candle' (the next hour) but does not say whether it expires when that hour ends.
+- When one 1-hour candle breaks several earlier candles' highs (lows), several POIs exist; he takes the nearest fresh one but gives no rule for the order.
+- Whether 'broken' on 1 hour means a wick through or a close through the previous candle's high (low).
+- Which fair value gap is inverted when there are several on 1 minute (presumably the latest one in the move into the POI); gap size not given.
+- The order of the three criteria is not fixed; entry at the close of the candle that completes the last one is assumed.
+- Candle range: whether the breaking candle must close (he says 'closed') through the previous candle's low or only trade through it.
+- Stop: exactly which low (the lowest low since the POI touch is assumed) and any buffer.
+- Target: the highest high between the 1-hour break and the POI touch is assumed.
+- Sell side is only stated as a mirror ('look for the sell entry'), never walked through.
+- Maximum trades per session or day; what happens to an open trade when the window ends.
+
+### GS24-1: Gold 1-minute EMA 9 crossing back above (below) EMA 21 after a correction, on the EMA 200's side, in after the cross candle closes; stop past the correction's low (high), 1:2
+
+- Source: Modern Scalping, list row 24 (set 2): [S7iNbORSGOc](https://www.youtube.com/watch?v=S7iNbORSGOc) - I Tested Gold 1Minute Scalping ema 9/21+200 — 3 Work Are Destroy Your Win Rate
+- Category scalping; timeframes 1m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (3054 signals, 1552 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | EMA 200 side | Above the 200 EMA buys only; below it sells only. | 00:00:50 |
+| E | Not cross only | Enter on the EMA 9/21 confirmation, but the cross alone is not enough. | 00:01:36 |
+| E | Continuation | Price must move with the main trend and show continuation. | 00:01:36 |
+| E | Correction | Long example: after a short correction price returns to the short-term EMAs, then EMA 9 crosses above EMA 21 again. | 00:02:16 |
+| E | Candle close | That cross is the entry point, taken after the confirmation candle closes. | 00:02:16 |
+| E | Correction low | Stop below the last low formed in the correction. | 00:02:16 |
+| E | 1:2 | Target at 1:2. | 00:02:16 |
+| E | General | General rule: stop behind the last important price range; target fixed before each trade. | 00:01:36 |
+| E | Short side | Short example: price below the 200 EMA, so only sells. | 00:02:57 |
+| E | Short close | After EMA 9 falls back below EMA 21 and the confirmation candle closes, sell. | 00:02:57 |
+| E | Short stop | Short: stop above the last correction high, target twice the risk. | 00:03:43 |
+| E | Three filters | The three filters: 200 EMA side, the 9/21 confirmation, and entry after the correction. | 00:02:57 |
+| E | Range middle | Do not enter in the middle of a range. | 00:04:23 |
+| E | Powerless | Crosses with no clear trend and no support / resistance behind the move lose. | 00:05:51 |
+| E | Room | Enter where price still has room to move, not after the move has ended. | 00:07:14 |
+| A | Assumption | Timeframe: the 1-minute chart, which only the title names ('Gold 1Minute Scalping'); the speech never names one. |  |
+| A | Assumption | The EMAs (9, 21, 200) are of 1-minute closes on the continuous chart (the source is not stated). |  |
+| A | Assumption | The correction is the run of candles since EMA 9 first went below EMA 21 after its last cross above (above it for sells): 'EMA 9 crossed above EMA 21 again' means it had crossed under first. The re-cross candle is the first candle that closes with EMA 9 back above (below) EMA 21; it is the confirmation candle, and the entry is the next minute's open after it closes. How deep the correction must be or how close price must come to the EMAs is not stated, so nothing beyond the EMA 9 dip under EMA 21 is tested. |  |
+| A | Assumption | The EMA 200 side: the re-cross candle closes above the EMA 200 for buys (below for sells), as stated, and so does the candle on which the correction began, since a correction is a pullback inside a trend already on the 200's side (otherwise the cross is a reversal, not a re-cross); the candles in between are not tested. |  |
+| A | Assumption | The stop sits one tick ($0.01) beyond the lowest low (highest high) from the correction's first candle through the re-cross candle ('below the last low formed in the correction'); no buffer is stated. The target is twice the distance from the actual fill to the stop. |  |
+| A | Assumption | The 'sign of continuation of the movement' filter has no rule or number, so it is left out (no threshold invented). |  |
+| A | Assumption | The 'do not enter in the middle of a range' filter has no rule or number, so it is left out. |  |
+| A | Assumption | The 'powerless area' filter (no clear trend and no support / resistance behind the move) has no rule or number, so it is left out. |  |
+| A | Assumption | The 'enter where price still has room to move' filter has no rule or number, so it is left out. |  |
+| A | Assumption | The correction and the re-cross must fall on the same gold day (nothing carries over the 17:00 New York roll); an order needs a next minute on the same day. |  |
+| A | Assumption | No session, trade cap or loss limit is stated: one position at a time, any number a day (Limits(99)); a signal while a trade is open is skipped. |  |
+
+Not stated in the video (left out, never invented):
+
+- Timeframe only in the title ('1Minute'); the speech never names one
+- How deep the 'short correction' must be (must EMA 9 actually cross under 21 first, as 'again' implies?) and how close price must come to the EMAs
+- 'Confirmation candle' = the candle that closes with the re-cross; no body / colour rule beyond that
+- 'Sign of continuation', 'powerless area', range middle and 'room to move' are judgement filters with no rule; code can only drop them or approximate
+- Correction low / high: bar window and stop buffer not stated
+- No 200 EMA slope rule, no session, no maximum trades, no break-even or trailing
+
+### GS26-1: Gold 1-minute EMA 200 side: a correction sweeping the last swing low (high), a change of character, then a strong candle bouncing off the EMA 20 in early London / New York; stop past the sweep, half at the nearest previous high (low) with the stop to entry, the rest at 1:2
+
+- Source: Modern Scalping, list row 26 (set 2): [JPacEZO_JgU](https://www.youtube.com/watch?v=JPacEZO_JgU) - this 1 min Scalping EMA 200 : 80% Win Rate Strategy!
+- Category scalping; timeframes 1m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (521 signals, 308 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 1 minute | A 1-minute setup on EMA 20 and EMA 200. | 00:00:01 |
+| E | EMA 200 side | Above EMA 200 only buy; below only sell. | 00:00:41 |
+| E | Pullback | Wait for a corrective move toward EMA 20. | 00:00:41 |
+| E | Sweep low | Look for a liquidity sweep of the short-term low (a small bottom taken). | 00:01:23 |
+| E | CHoCH | Then a change of character (structure break the trade's way). | 00:01:23 |
+| E | Long | Buy on the pullback to the break area or EMA 20. | 00:01:23 |
+| E | Sweep top | Sells: a sweep of the short-term top (a false top). | 00:02:05 |
+| E | Bear CHoCH | Then a bearish CHoCH or break of structure. | 00:02:05 |
+| E | Short | Sell after the pullback to the break area or EMA 20 when a strong bearish candle (e.g. engulfing) forms. | 00:02:05 |
+| E | Final rule | Final checklist: EMA 200 side, sweep + CHoCH, enter on the EMA 20, active session, strong momentum candle. | 00:06:42 |
+| E | Last swing | Stop just behind the last major high or low. | 00:04:27 |
+| E | TP1 / TP2 | TP1 at the closest liquidity (previous high / low); TP2 at 1:2 or more. | 00:02:49 |
+| E | Half + BE | At TP1 close half and move the stop to the entry. | 00:02:49 |
+| E | 2x stop | Take profit at least twice the stop. | 00:04:27 |
+| E | 1-2% | Risk at most 1-2% of capital per trade. | 00:04:27 |
+| E | Open sessions | Real moves come in the early London or early New York session. | 00:05:59 |
+| E | Low volume | A setup in low-volume times is more likely a fake move. | 00:05:59 |
+| E | Strong candle | The confirmation candle should have a large body and a small shadow. | 00:05:59 |
+| E | No doji | Skip a weak or doji confirmation candle. | 00:06:42 |
+| A | Assumption | Option rule: the scenarios offer a pullback to 'the breakdown (breakout) area or EMA 20'; the final checklist says only 'enter on EMA 20', so the EMA 20 is the entry and the break-area entry is not coded. |  |
+| A | Assumption | Swing points are 2-bar Williams fractals on the 1-minute chart, read inside each gold day and known two bars after the pivot: the video gives no size for the 'short-term low' or for the swing the change of character breaks, and 2 is the common neutral default. |  |
+| A | Assumption | The sweep: a 1-minute candle trades below the most recent confirmed swing low of the day (above the swing high for sells) by any amount; each swing can be swept once. The setup starts only if that candle closes above (below) the EMA 200, so the trend is on the 200's side when the correction runs. The 'corrective move toward EMA 20' is the dip that makes the sweep; how near it must come to the EMA 20 is not stated, so only the entry's pullback to the EMA 20 is tested. |  |
+| A | Assumption | The change of character: after the sweep, the first 1-minute close above the most recent confirmed swing high (below the swing low for sells), whichever swing that is (the video accepts a CHoCH or a BOS); a lower low (higher high) before it extends the sweep. |  |
+| A | Assumption | The entry: after the change-of-character candle, the first strong candle of the trade's colour whose low reaches the EMA 20 (at or below it; for sells the high at or above it) and which closes beyond the EMA 20 and on the EMA 200's side ('enter on EMA 20' with a strong candle); entry at the next minute's open. A low below the sweep's low (high above its high) after the change of character voids the setup; otherwise it waits, through any number of EMA 20 touches, until the day's last window ends (the video sets no expiry). |  |
+| A | Assumption | A strong candle ('large body, small shadow', not weak or a doji) is a candle of the trade's colour whose body is at least half of its range (the study's 50% body rule); the video gives no number. |  |
+| A | Assumption | The stop sits one tick ($0.01) beyond the sweep's extreme ('just behind the last major low, for buys the low made by the sweep'); no buffer is stated. |  |
+| A | Assumption | TP1, 'the closest liquidity, previous high (low)', is the nearest confirmed swing high of the gold day above the entry candle's close (swing low below it for sells): half is booked there and the stop moves to the entry, as stated; with no such swing the whole trade runs to TP2. TP2 'at least 1:2' is 2R from the actual fill. |  |
+| A | Assumption | Session: 'early London or early New York' has no hours, so entry candles must start 03:00-05:00 or 08:00-10:00 New York time (the first two hours after London's open at 08:00 London = 03:00 New York and New York's 08:00 open); the sweep and the change of character may form earlier in the gold day. 'Avoid low-volume times' is taken as met by these windows. |  |
+| A | Assumption | Sells mirror the buys in the buy scenario's order (sweep, change of character, pullback, strong candle): the sell captions are garbled ('approach the EMA 20, but break through'). |  |
+| A | Assumption | No trade cap or loss limit is stated ('take only the best setups' has no rule): one position at a time, any number a day (Limits(99)); a signal while a trade is open is skipped. The 1-2% risk is the desk's sizing, not coded. |  |
+
+Not stated in the video (left out, never invented):
+
+- Swing definitions: which 'short-term low' must be swept and which swing the CHoCH must break (fractal size not stated)
+- Entry level: 'the breakdown area or EMA 20' in the buy and sell scenarios; the final checklist says 'enter on EMA 20' (use the EMA 20 as default); how close the pullback must come
+- Strong candle: body and shadow thresholds not stated; entry at its close is implied
+- Stop: 'the last major high or low' (the sweep extreme in the examples); buffer not stated
+- TP1 'closest liquidity' = the nearest previous high (low); TP2 'at least 1:2' taken as 1:2
+- Early London / early New York hours not given; how long a setup stays valid not stated
+- Sell scenario says price 'approach the EMA 20, but break through' (caption garble); ordering of sweep, CHoCH and pullback taken from the buy scenario
+- No maximum trades, no trailing
+
+### GS33-1: Gold 15-minute Hull Suite (200) green (red) and the Step-MA Filtered Stochastic (50) bar colour turning red to green (green to red), in after that close; stop at the most recent swing low (high), 1:1.5
+
+- Source: Forex Strategy Explorer, list row 33 (set 2): [DS5b-kaaC3I](https://www.youtube.com/watch?v=DS5b-kaaC3I) - The Profitable Gold Scalping Strategy No One Wants You To Know (Exposed)
+- Category intraday; timeframes 15m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (76 signals, 62 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 15-minute | Gold on the 15-minute chart, using two free TradingView buy/sell indicators. | 00:00:01 |
+| E | Hull Suite | Add the Hull Suite indicator by InSilico. | 00:01:25 |
+| E | Hull length | Hull Suite length 200. | 00:01:25 |
+| E | Hull green | Hull Suite green = bullish trend: look only for buys. | 00:01:25 |
+| E | Hull red | Hull Suite red = bearish trend: look only for sells. | 00:01:25 |
+| E | Step-MA Stoch | Add the Step-MA Filtered Stochastic by Loxx (captions 'Locks'). | 00:02:10 |
+| E | Period 50 | Set its 'period' input to 50. | 00:02:10 |
+| E | Markers off | Switch off its long and short markers; only the candle colour is read. | 00:02:50 |
+| E | Colour flip | A candle colour change from red to green is a buy signal, green to red a sell signal. | 00:02:50 |
+| E | Buy side | Buys only while the Hull Suite is green. | 00:02:50 |
+| E | Buy trigger | Wait for the candle colour to change from red to green. | 00:03:34 |
+| E | After close | Buy after that candle has closed. | 00:03:34 |
+| E | Long stop | Stop at the most recent low. | 00:03:34 |
+| E | 1:1.5 | Take profit at 1:1.5 risk-to-reward. | 00:03:34 |
+| E | Sell side | Sells only while the Hull Suite is red. | 00:05:44 |
+| E | Sell trigger | Wait for the candle colour to change from green to red. | 00:05:44 |
+| E | Sell close | Sell after that candle has closed. | 00:05:44 |
+| E | Short stop | Stop at the most recent high. | 00:05:44 |
+| E | Short 1:1.5 | Short take profit at 1:1.5. | 00:05:44 |
+| A | Assumption | Hull Suite is InSilico's published script at the script's defaults except the video's length 200 (source close, 'Hma' variation, length multiplier 1, no higher timeframe): HULL = WMA(2 x WMA(close, 100) - WMA(close, 200), 14) (200 / 2 = 100 exactly, round(sqrt 200) = 14), on the continuous 15-minute chart. Green = HULL above its value two bars earlier (the script's own colour rule), red otherwise; no signal while either value is still na. |  |
+| A | Assumption | Step-MA Filtered Stochastic [Loxx] at the script's defaults except the video's 'period' 50, read as the script's main 'Period' input (the stochastic length; the video does not say which input, and that is the neutral reading): %K (50) of close, high and low through the script's step filter (sensitivity 4, step size 5, step multiplier 0.5), ported line by line. The default signal type 'Middle Crosses' colours the bars: green while the stepped line is above 50, red below it, grey exactly at 50. The %D line (3) does not colour bars under that signal type, so it is not used; the long / short markers the video switches off are not used either. |  |
+| A | Assumption | 'The candle changes from red to green' = a bar coloured green whose previous bar was red (a grey bar between them does not count; the stepped line lands exactly on 50 practically never). The Hull Suite must be green on that same bar (the reading's code note). Sells mirror it: green to red with the Hull Suite red. |  |
+| A | Assumption | Entry at the next 15-minute bar's open once the colour-change bar has closed ('after the candlestick has closed'); a change on the gold day's last bar is not traded. |  |
+| A | Assumption | 'The most recent low' = the most recent confirmed swing low, a 2-bar fractal (lower than the two bars on each side) known two bars after it, on the 15-minute chart; the stop sits at that low with no buffer (the video says 'at'). If that low is not below the signal close (price already broke it) there is no trade, as the video gives no other low. Sells use the most recent swing high. |  |
+| A | Assumption | Target 1.5 x the risk measured from the fill; no breakeven, trailing or other management (none is stated). |  |
+| A | Assumption | No session, trade cap or loss limit is stated: one position at a time, any number a day (Limits(99)); a colour change while a trade is open is skipped. |  |
+
+Not stated in the video (left out, never invented):
+
+- formula not stated in the video: taken from the public open-source script Hull Suite by InSilico (length 200, the other inputs - source, Hull variation, length multiplier - at their defaults); the green / red colour rule is the script's own (check the source)
+- formula not stated in the video: taken from the public open-source script Step-MA Filtered Stochastic [Loxx] by loxx; which input the speaker calls 'period' (set to 50) and which of the script's signal types drives the bar colouring are not said - use the script's defaults (check the source)
+- Whether the Hull Suite must already be green (red) when the candle colour flips, or may turn in the same bar, is not said (code: green on the flip bar)
+- Entry price: 'after the candlestick has closed' - at that close or the next open is not said
+- 'Most recent low (high)': the swing definition and any buffer are not stated
+- Whether a flip that comes while a trade is open, or several flips in a row, are traded is not said
+- No session, no daily limit, no management after entry
+
+### GS34-1: Gold 5-minute MA Ribbon (EMA 100/200) green (red), RSI Swing (8, 80/20) higher low (lower high), then a red (green) Williams fractal arrow on a bullish (bearish) close; stop at the fractal, half at 1.5R, rest at 2R
+
+- Source: Forex Strategy Explorer, list row 34 (set 2): [cpL3gekciMg](https://www.youtube.com/watch?v=cpL3gekciMg) - Scalping Without Fear: The 5-Minute Gold Strategy You Need
+- Category scalping; timeframes 5m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (183 signals, 182 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 5-minute | A 5-minute gold (XAUUSD) scalp. | 00:00:03 |
+| E | MA Ribbon | Add the MA Ribbon by JustUncleL (captions 'just uncle L'). | 00:00:03 |
+| E | Ribbon 100/200 | Fast MA length 100, slow EMA length 200. | 00:00:03 |
+| E | Lines hidden | Hide the fast, slow and medium MA lines; only the ribbon is read. | 00:00:51 |
+| E | Ribbon green | Ribbon green = bullish trend: buys only. | 00:00:51 |
+| E | Ribbon red | Ribbon red = bearish trend: sells only. | 00:00:51 |
+| E | RSI Swing | Add the RSI Swing Indicator by MrDinasty (captions 'Mr. Dynasty'). | 00:02:14 |
+| E | RSI length 8 | RSI length 8. | 00:02:14 |
+| E | 80 / 20 | Overbought 80, oversold 20. | 00:02:58 |
+| E | Higher low | In a bullish structure buy at the higher low; the RSI Swing Indicator marks the potential higher lows. | 00:03:41 |
+| E | Fractals | Add TradingView's default Williams Fractals as the confirmation filter. | 00:03:41 |
+| E | Arrow colours | A red fractal arrow confirms a buy, a green one a sell. | 00:04:25 |
+| E | Buy side | Buys only while the ribbon is green. | 00:04:25 |
+| E | HL + fractal | Wait for the RSI Swing Indicator's higher low (buy signal), then for a red fractal arrow. | 00:04:25 |
+| E | Bull close | The candle formed must be bullish; buy after it closes. | 00:04:25 |
+| E | Long stop | Stop at the tip of the lower fractal. | 00:05:14 |
+| E | TP1 / TP2 | First take profit at 1:1.5, second at 1:2. | 00:05:14 |
+| E | Sell side | Sells only while the ribbon is red. | 00:05:14 |
+| E | LH + fractal | Wait for the RSI Swing Indicator's lower high (sell signal), then for a green fractal arrow. | 00:05:54 |
+| E | Bear close | The candle formed must be bearish; sell after it closes. | 00:05:54 |
+| E | Short stop | Stop at the tip of the upper fractal. | 00:05:54 |
+| E | Short targets | Short TP1 at 1:1.5, TP2 at 1:2. | 00:05:54 |
+| E | All conditions | No order unless every condition is met. | 00:07:26 |
+| A | Assumption | MA Ribbon is JustUncleL's published script (release R5.2, the saved source) with the video's fast length 100 and slow length 200; the MA types are not said, so the script's defaults stay: EMA and EMA, of close, medium MA off (length 1), no anchor timeframe. The ribbon is green while the fast EMA is above the slow EMA (the script's fill colour) and red otherwise; the EMAs start like TradingView's (the SMA of their first n bars) on the continuous 5-minute chart. |  |
+| A | Assumption | RSI Swing Indicator is BalintDavid's published script (the video's 'Mr. Dynasty' upload) with RSI (Wilder) 8 of close, overbought 80 (RSI 80 or more) and oversold 20 (20 or less), ported statement by statement. |  |
+| A | Assumption | Its labels repaint, so the code reads them causally, exactly as the script draws them after each 5-minute close using bars 0..j only: a low label is created on the first oversold bar after an overbought spell and reads HL when that bar's low is above the price where the previous low label ended, else LL; until the next overbought reading it moves to every new equal-or-lower low and its text is re-checked each time (an HL can turn into an LL, never back). 'The RSI Swing shows a higher low' = at the bar the trade is decided, the newest label is the low label and it reads HL as it stands at that bar. Sells mirror it with the high label reading LH. 'A higher low or a buy signal' is read as this one HL condition: the script draws no separate buy or sell signal (its labels HH / LH / HL / LL and swing lines are all it plots). |  |
+| A | Assumption | Williams fractals are TradingView's built-in (periods 2): a low fractal's low is below the two lows after it and below the two before it (the built-in lets up to four equal-or-higher lows sit right before it); its red arrow is drawn under the pivot but appears only when the second bar after it closes, and that is the bar the code reads. Highs (green arrows) mirrored. |  |
+| A | Assumption | Sequence: the fractal is the higher low itself (the indicator marks 'higher low points used as entries' and the stop goes at 'the lower fractal'): a red arrow appears at a close and, as the labels stand at that close, the newest label is the low label, it reads HL and it sits on the arrow's bar (that bar's low is the lowest since the label appeared); the candle that closes as the arrow appears must be bullish (close above open: 'the candlestick formed'); the ribbon must be green at that close. If that candle is not bullish this arrow gives no trade; if price later makes a lower low the label moves there and a new arrow under it can qualify while the label still reads HL. No bar limit beyond that: the HL is usable while it is the newest label (until RSI reaches 80). Sells mirror it (a green arrow over the LH label's high, a bearish close, a red ribbon). |  |
+| A | Assumption | Entry at the next 5-minute bar's open; the stop at the fractal's tip (its low for buys, high for sells) with no buffer (the video says 'at the tip'). |  |
+| A | Assumption | TP1 1:1.5 and TP2 1:2 with the split not stated: the engine books half, so half at 1.5R and the rest at 2R; the stop stays at the fractal after TP1, since no breakeven or other move is stated. The '1:5' said once is the caption slip for the 1:1.5 stated twice before (the reading). |  |
+| A | Assumption | No session, trade cap or loss limit is stated: one position at a time, any number a day (Limits(99)); a setup while a trade is open is skipped. |  |
+
+Not stated in the video (left out, never invented):
+
+- formula not stated in the video: taken from the public open-source script MA Ribbon by JustUncleL (fast MA 100, slow EMA 200); the fast and medium MA types and the medium length are not said, and how the ribbon is coloured green / red (fast over slow, or candle colour) is the script's own rule (check the source and which release - 'MA Ribbon R2 by JustUncleL' or later - has these inputs)
+- formula not stated in the video: taken from the public open-source script RSI Swing Indicator by MrDinasty (RSI 8, overbought 80, oversold 20); the script labels HH / LH / HL / LL on price swings marked from RSI extremes and may move a label while RSI stays in the zone, so the bar on which a 'higher low' counts as known must be taken from the source with no look-ahead. 'A higher low or a buy signal' is read as one condition (the HL label); the script's author says its labels are not buy / sell signals
+- Williams Fractals: TradingView's built-in default (periods 2) plots a red arrow under a fractal low and a green arrow over a fractal high, two bars after the fractal bar (offset back); the fractal is known only two bars later - code it without look-ahead
+- How many bars may pass between the higher-low label, the fractal arrow and the bullish candle, and whether the bullish candle must be the bar on which the fractal is confirmed, is not said
+- Whether the fractal must be the higher low itself (the stop at 'the lower fractal' suggests so) is not said
+- Entry price: 'after the bullish candlestick closes' - at that close or the next open is not said
+- Stop buffer beyond the fractal tip is not stated
+- How the position is split between TP1 (1:1.5) and TP2 (1:2) and what happens to the stop after TP1 are not stated; the last repetition says '1:5 for the first take-profit target' - a caption slip for the 1:1.5 said twice before
+- No session, no daily limit
+
+### GS35-1: Gold 15-minute Williams %R (144) back out of the -95 (-5) zone, then a Follow Line flip red to blue (blue to red) on a bullish (bearish) close; stop at the latest swing low (high), 1:1.5
+
+- Source: Forex Strategy Explorer, list row 35 (set 2): [-ymNtsmhdPo](https://www.youtube.com/watch?v=-ymNtsmhdPo) - Scalping Strategy That Works on 1 Min, 5 Min, and 15 Min Charts – Quick Profits
+- Category intraday; timeframes 15m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (68 signals, 68 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 15 / 5 / 1 min | Shown on 15 minutes; said to work on 5 and 1 minute too. | 00:00:02 |
+| E | Set 15m | Chart set to gold, 15 minutes. | 00:00:46 |
+| E | %R 144 | TradingView's default Williams %R, length 144. | 00:00:46 |
+| E | Bands -5/-95 | Upper band -5, lower band -95. | 00:01:29 |
+| E | OB / OS | %R above the upper band or below the lower band = overbought / oversold. | 00:01:29 |
+| E | Zone side | In the lower band area look for buys; in the upper band area look for sells. | 00:02:10 |
+| E | In and out | %R must fully enter and then exit the band area before any order. | 00:02:10 |
+| E | Follow Line | Add the Follow Line indicator by Dreadblitz, default settings. | 00:03:06 |
+| E | Line colours | Follow Line red to blue = buy signal; blue to red = sell signal. | 00:03:06 |
+| E | Sell setup | Sell: %R enters the upper band area and exits back downwards. | 00:03:06 |
+| E | Sell trigger | Then the Follow Line turns blue to red and the candle is bearish. | 00:03:47 |
+| E | Sell close | Sell after the bearish candle closes. | 00:03:47 |
+| E | Short stop | Stop at the latest swing high; 1:1.5 target. | 00:03:47 |
+| E | Buy setup | Buy: %R enters the lower band area, exits back upwards, then the Follow Line turns red to blue. | 00:04:40 |
+| E | Buy close | The candle must be bullish; buy after it closes. | 00:04:40 |
+| E | Long stop | Stop at the latest swing low. | 00:04:40 |
+| E | 1:1.5 | Take profit at 1:1.5 (both sides). | 00:04:40 |
+| A | Assumption | Coded on the 15-minute chart, the one shown; the 5- and 1-minute charts are offered with the same settings and are not separate books. |  |
+| A | Assumption | Williams %R is TradingView's built-in with the video's length 144 of close: 100 x (close - highest high) / (highest high - lowest low) over 144 bars, on the continuous 15-minute chart; bands at the video's -5 and -95. |  |
+| A | Assumption | 'Fully entered and exited the upper band area' = a 15-minute close with %R above -5, then the first later close with %R back below -5 (a close exactly on -5 is neither); the lower band mirrored (below -95, then back above). |  |
+| A | Assumption | Window (not stated): after the exit the setup waits, with no bar limit, for the first Follow Line change from blue to red (red to blue for buys), on the exit bar itself or later; it ends without a trade if %R closes inside either zone again first (a new visit to the same zone starts a new setup at its own exit, the opposite zone is the other side's setup). Only the first flip in the window counts, so one flip per zone visit. |  |
+| A | Assumption | Follow Line is Dreadblitz's published script at its defaults, ported statement by statement: Bollinger (21, deviation 1, population deviation) of close; a close above the upper band sets the line to low - ATR (5), never lower than before; below the lower band to high + ATR (5), never higher than before; otherwise it holds; blue while its last move was up, red while down. As TradingView runs it, each of the two atr(5) calls inside an if block keeps its own Wilder average, advanced only on the bars where that block runs (Pine's rule for calls in local blocks); true range uses the previous bar's close. |  |
+| A | Assumption | The flip bar must close in the trade's colour (bearish, close below open, for a sell; bullish for a buy), per the reading's code note; entry at the next 15-minute bar's open; a flip on the gold day's last bar is not traded. |  |
+| A | Assumption | 'The latest swing high (low)' = the most recent confirmed swing high (low), a 2-bar fractal known two bars after it on the 15-minute chart; the stop sits at it with no buffer (the video says 'at'). If it is not beyond the signal close there is no trade (the setup is spent by its flip). |  |
+| A | Assumption | Target 1.5 x the risk measured from the fill; no breakeven, trailing or other management (none is stated). |  |
+| A | Assumption | No session, trade cap or loss limit is stated: one position at a time, any number a day (Limits(99)); a setup while a trade is open is skipped. |  |
+
+Not stated in the video (left out, never invented):
+
+- formula not stated in the video: taken from the public open-source script Follow Line Indicator by Dreadblitz, default settings (as published, a Bollinger (21, 1) breakout line offset by ATR (5) with the ATR filter on, blue when rising and red when falling - check the source)
+- How many bars may pass between %R leaving the band area and the Follow Line flip, and whether the flip may come on the same bar, is not said
+- Whether %R must still be outside the zone again, or only once, before the flip (one zone visit per trade) is not said
+- Whether the candle of the trade's colour must be the flip bar itself or the next bar is not said (code: the flip bar must close in the trade's colour)
+- Entry price: 'after the candlestick closes' - at that close or the next open is not said
+- 'Latest swing high (low)': the swing definition and any buffer are not stated
+- Default timeframe 15 minutes; 5 and 1 minute are offered as alternatives with the same settings
+- No session, no daily limit, no management after entry
+
 ### GS46-1: Gold 5-minute QQE MOD (RSI 8, smoothing 5) red to blue (blue to red) on the EMA 50's side, then a strong candle closing near its high (low), in at the next open; stop past the most recent swing, 1:2
 
 - Source: RSI Pro, list row 46 (set 1): [KIzoAvjwTGY](https://www.youtube.com/watch?v=KIzoAvjwTGY) - 🟢I Replaced RSI With This New Trading Indicator
@@ -435,4 +930,58 @@ Not stated in the video (left out, never invented):
 - 'Major resistance very close to our entry' / 'enough room' - which levels and how close are not defined (skip filter)
 - 'Keeps crossing the EMA 50', 'keeps changing between blue and red' and 'very large candle far from the EMA 50' are not quantified
 - No session or hours
+
+### GS51-1: Gold 2-minute Heikin Ashi close beyond the EMA 50, an opposite-colour pullback, then a no-wick trend candle with RSI (14) beyond 50 and moving the trade's way; stop 3 pips past the pullback, 1.5R
+
+- Source: ForexMindsHub, list row 51 (set 2): [bipFpBbNUOo](https://www.youtube.com/watch?v=bipFpBbNUOo) - 90% Win Rate 2 Minute Scalping Strategy - Fast, Easy & Profitable!
+- Category scalping; timeframes 2m; paper from 2026-12-10T19:00:00+00:00
+- Code checks: look-ahead pass, fills pass (2855 signals, 1468 trades in the check window)
+- Not ranked: not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book.
+
+| Tag | Rule | Text | Video time |
+|---|---|---|---|
+| E | 2 minutes | The strategy uses the 2-minute chart. | 00:00:40 |
+| E | Indicators | Indicators: EMA 50, RSI 14 and Heikin Ashi candles. | 00:00:40 |
+| E | Any market | Generic method for forex, indices, futures and stocks (gold appears only in the description). | 00:00:00 |
+| E | Structure | Buys need higher highs and higher lows; sells lower highs and lower lows. | 00:02:03 |
+| E | EMA 50 side | Above the EMA 50 only buys; below it only sells. | 00:02:03 |
+| E | Close > EMA | Buy step 1: a bullish Heikin Ashi candle closes above the EMA 50. | 00:02:45 |
+| E | Pullback | Then wait for a bearish candle to form first (the pullback). | 00:02:45 |
+| E | No lower wick | After the pullback wait for a bullish candle with no wick at the bottom. | 00:02:45 |
+| E | Wick both sides | A bullish candle with wicks on both sides is not taken. | 00:02:45 |
+| E | Momentum | The signal candle must show good momentum (not a small candle). | 00:03:27 |
+| E | After close | Enter right after the signal candle closes. | 00:03:27 |
+| E | Past pullback | Buys: stop a few pips below the bearish pullback candle. | 00:03:27 |
+| E | 1.5R | Take profit at 1.5 times the stop. | 00:03:27 |
+| E | RSI > 50 rising | RSI must be above 50 and higher than on the previous candle. | 00:04:07 |
+| E | Sell close | Sell step 1: a bearish Heikin Ashi candle closes below the EMA 50. | 00:05:27 |
+| E | Sell pullback | Then a bullish candle (pullback) must form first. | 00:05:27 |
+| E | No upper wick | Then a bearish candle with no wick on top. | 00:05:27 |
+| E | RSI < 50 falling | Sells: RSI below 50 and lower than on the previous candle. | 00:06:08 |
+| E | Sell stop | Sells: stop a few pips above the bullish pullback candle; target 1.5x the stop. | 00:06:08 |
+| E | Flat EMA | Avoid trades with no significant trend or a flat EMA 50. | 00:06:48 |
+| E | London / NY | Best in the New York and London sessions with high volatility. | 00:06:48 |
+| E | Opposite first | The key: an opposite candle first, then the confirmation candle that resumes the trend. | 00:07:30 |
+| E | Round levels | Mark round-number levels before trading, as price often reverses there (no rule given for how to use them). | 00:04:47 |
+| A | Assumption | Gold: the video shows the method on NASDAQ and names gold only in its description; the stated rules and numbers are applied unchanged to the 2-minute gold chart. |  |
+| A | Assumption | Heikin Ashi candles are TradingView's formula on the 2-minute candles of the continuous chart; the EMA 50 and the RSI 14 are computed on the Heikin Ashi closes, as TradingView does when they sit on a Heikin Ashi chart. |  |
+| A | Assumption | Orders fill on real prices: the entry is the next minute's real open after the signal candle closes ('right after the close'), and the stop and the 1.5R target are real price levels. |  |
+| A | Assumption | Step 1 is any bullish Heikin Ashi candle closing above the EMA 50, not only the first one ('above the EMA 50 only buys'); every candle of the setup must close above the EMA 50 (a close at or below it resets the setup); the pullback need not reach the EMA 50: any bearish candle counts. Sells mirror it. |  |
+| A | Assumption | After one or more bearish pullback candles, bullish candles with a lower wick are skipped (the video's 'wick on both sides, not considered') and later bearish candles extend the pullback; the first bullish candle with no lower wick decides: it is taken only if RSI is above 50 and above the previous candle's RSI, and either way the next trade needs a new pullback (the video's 'wait for the next pullback' in a running trend). |  |
+| A | Assumption | 'No wick' on real data: the Heikin Ashi open minus the Heikin Ashi low (the high minus the open for sells) is at most one tick ($0.01), a tolerance for computed Heikin Ashi prices. |  |
+| A | Assumption | The stop is three gold pips ($0.30; 'a few pips', unsized) below the lowest low of the pullback's bearish candles (above the highest high of the bullish ones for sells); with several pullback candles the extreme of all of them is used. A bearish Heikin Ashi candle's low is the real candle's low, so the stop is past the real pullback too. |  |
+| A | Assumption | Sessions: 'the New York and London sessions' are coded as signal candles starting 03:00-17:00 New York (London opens 03:00, New York closes at 17:00, the gold day's end); the Asian hours are left out. The video gives no clock times. |  |
+| A | Assumption | Not coded, as the video gives no number or definition: the 'good momentum' size of the signal candle, higher highs / higher lows, a flat EMA 50, and round numbers / support and resistance. |  |
+| A | Assumption | No trade cap, break-even or loss limit is stated: one position at a time, any number a day (Limits(99)); a signal while a trade is open is skipped. A setup is not carried over the gold day's roll. |  |
+
+Not stated in the video (left out, never invented):
+
+- Heikin Ashi prices are not real prices: whether the entry, the stop ('below this bearish candle') and the EMA / RSI use Heikin Ashi values (TradingView computes them on the HA chart) or real candles is not said
+- Which pullback candle the stop goes under when there are several (his example points at one bearish candle); 'a few pips' not sized
+- Whether the pullback must reach the EMA 50 (one example pulled back 'all the way to EMA 50') or any opposite candle counts
+- 'Good momentum' of the signal candle not quantified
+- Market structure (higher highs / higher lows) and a 'flat' EMA 50 not defined in bars or slope
+- Round-number / support-resistance caution has no rule
+- Session clock times not given; no maximum trades, break-even or sizing
+- Demonstrated on NASDAQ only; gold is named only in the description
 

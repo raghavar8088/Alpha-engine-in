@@ -1,0 +1,10 @@
+{
+  "video": "5YCWzTotCIs",
+  "channel": "Forex Strategies Resources",
+  "title": "Gold Scalping Strategy EXPOSED – High Accuracy with MTF Filters - TradingView",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full (10 min, 767 words, a voice-over reading the script's feature list). The method is the channel's own TradingView script 'Gold Scalping' (reworked from 'AI Gold Digger', offered as a free download, not explained line by line), and the spoken rules are not enough to code it without the script: the Supertrend's ATR period and multiplier are never given (only a 'sensitivity' input, captions 'sensitive for' / 'sensitivity for', probably 4, with no mapping); the price filter is called both 'the 9 period EMA' and 'SMA filters'; the fixed take profit 800 and stop 1,200 (or 1,200 / 1,500) are in 'points' with no unit (a TradingView point depends on the feed's tick size); and PSAR, an Ichimoku cloud and support / resistance zones are listed as components without saying whether they gate the buy / sell label.",
+  "gave": "A script-based 3- / 5-minute gold scalp: long when price crosses above a hidden Supertrend line with price above the 9-period EMA (optionally above an SMA 9 on the 1-hour), short the mirror, closed candles only, exit only at a fixed take profit (800 points) or stop (1,200 points); three tested presets with claimed win rates of 69%, 96% and 80%. Closest books: YS-02 (5-minute Supertrend flip on the EMA 200 side), YI-26, YI-27 and DTR-02 (Supertrend flips).",
+  "strategies": []
+}

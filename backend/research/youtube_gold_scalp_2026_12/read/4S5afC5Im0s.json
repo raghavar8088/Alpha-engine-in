@@ -1,0 +1,53 @@
+{
+ "video": "4S5afC5Im0s",
+ "channel": "ForexMindsHub",
+ "title": "I Tested A 90% Win Rate Gold Scalping Strategy #shorts #scalping #trading",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Read in full (a 35-second Short, 94 words). It states only the session (first 2.5 hours of London, 2.5-3 hours of New York), the buy-side trend (EMA 21 above EMA 50) and 'wait for a pullback between EMA 21 and EMA 50'; no entry trigger, no stop and no exit are spoken, and it sends viewers to the full video. RSI 14 appears only in the description, not in the speech.",
+ "gave": "A teaser for the gold EMA 21/50 pullback scalp: London / New York opening hours, EMA 21 above EMA 50, wait for a pullback between them (no trigger, stop or target).",
+ "strategies": [
+  {
+   "name": "Gold EMA 21 over 50, wait for a pullback between them, London / New York opening hours (teaser: no trigger, stop or target)",
+   "category": "scalping",
+   "timeframes": [],
+   "indicators": [
+    {"name": "EMA", "settings": "21 and 50"}
+   ],
+   "summary": "During the first 2.5 hours of London and 2.5-3 hours of New York, a buy setup needs the EMA 21 above the EMA 50 and a pullback between the two EMAs before entering. Nothing else is said; the Short points to the full video.",
+   "long_entry": "EMA 21 above EMA 50; wait for a pullback between the EMA 21 and EMA 50 'before entering' (the entry itself is not stated).",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "not stated",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "The first 2.5 hours of London and 2.5 to 3 hours of New York.",
+   "market_conditions": "High volatility (the session windows).",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Title: 90% win rate (claim).",
+   "rules": [
+    {"kind": "session", "label": "London / NY", "tag": "E", "text": "Best in the first 2.5 hours of London and 2.5-3 hours of New York.",
+     "quote": "This gold scalping strategy works best during the first 2 and 1/2 hours of London and 2 and 1/2 to 3 hours of New York sessions", "t": "00:00:02"},
+    {"kind": "filter", "label": "EMA 21 > 50", "tag": "E", "text": "Buy setup: the EMA 21 must be above the EMA 50.",
+     "quote": "Here's how the buy setup works. EMA 21 must be above EMA 50.", "t": "00:00:02"},
+    {"kind": "setup", "label": "Pullback", "tag": "E", "text": "Wait for a pullback between the EMA 21 and EMA 50 before entering.",
+     "quote": "Wait for a pullback between EMA 21 and EMA 50. We're waiting for the pullback before entering.", "t": "00:00:02"},
+    {"kind": "setup", "label": "Full video", "tag": "E", "text": "The rest is in the full video (five tips, London and New York examples).",
+     "quote": "Watch the full video for five key tips and live trade examples from London and New York sessions.", "t": "00:00:02"}
+   ],
+   "gaps": [
+    "No entry trigger (XS-18's close back beyond the EMA 21 is not said here)",
+    "No RSI filter spoken (RSI 14 is only in the description)",
+    "No stop, no target, no timeframe, no sell side"
+   ],
+   "similar_existing": ["XS-18"],
+   "similar_note": "A teaser for XS-18's video (SbfkkAzO-i4): what the Short says matches XS-18 exactly (EMA 21 above EMA 50, a pullback between them, the first 2.5 hours of London and 2.5-3 hours of New York, 'five key tips' and London / New York examples), with nothing that conflicts. It omits XS-18's trigger (close back beyond the EMA 21 with RSI 14 beyond 50), its stop (a few points past the candle), its 1.5R target and its 2-minute timeframe, so on its own words it is incomplete; nothing new to book."
+  }
+ ]
+}

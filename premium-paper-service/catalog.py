@@ -965,6 +965,22 @@ YGS_STRATEGIES = YGS_STRATEGIES + YGS_SET01
 YGS_SET.update({_r[0]: 1 for _r in YGS_SET01})
 for _sid, _name, _ch, _mkts in YGS_SET01:
     ACCOUNTS.append(_a(_sid, YGS, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+YGS_SET02 = (
+    ('GS16-1', 'Gold 1-minute EMA 8 over EMA 14 with the Parabolic SAR below price: buy limit at the EMA 14 for the pullback; stop at the SAR dot, target the previous swing high (long only)', 'GeekOnDaily', ('XAUUSD',)),
+    ('GS17-1', 'Gold 1-minute EMA 8/21/50 stack, a pullback into the EMA 21-50 zone, then a bullish (bearish) close back beyond the EMA 8 with +DI (-DI) over 25 and rising; stop 3 pips past the candle, 2R, break-even at 1R, London and New York opening hours', 'ForexMindsHub', ('XAUUSD',)),
+    ('GS18-1', "Gold 5-minute CCI (200) beyond -50 (+50), a retracement closing through the Donchian (100) midline, then a red (green) candle closing back across it with the CCI still beyond the level; stop past the most recent swing (the retracement's high / low), 1.5R", 'TradeGenius', ('XAUUSD',)),
+    ('GS19-1', "Gold 1-hour candle continuation: the previous hour's broken high (low) is the POI for the next hour; on 1 minute a close through it and back, an inverse fair value gap and a close beyond the last candle range; stop past the dip, target the high (low) the pullback came from, break-even at 50%, skip under 1:1; London 2-5 and New York 9-12", 'PRODEL', ('XAUUSD',)),
+    ('GS24-1', "Gold 1-minute EMA 9 crossing back above (below) EMA 21 after a correction, on the EMA 200's side, in after the cross candle closes; stop past the correction's low (high), 1:2", 'Modern Scalping', ('XAUUSD',)),
+    ('GS26-1', 'Gold 1-minute EMA 200 side: a correction sweeping the last swing low (high), a change of character, then a strong candle bouncing off the EMA 20 in early London / New York; stop past the sweep, half at the nearest previous high (low) with the stop to entry, the rest at 1:2', 'Modern Scalping', ('XAUUSD',)),
+    ('GS33-1', 'Gold 15-minute Hull Suite (200) green (red) and the Step-MA Filtered Stochastic (50) bar colour turning red to green (green to red), in after that close; stop at the most recent swing low (high), 1:1.5', 'Forex Strategy Explorer', ('XAUUSD',)),
+    ('GS34-1', 'Gold 5-minute MA Ribbon (EMA 100/200) green (red), RSI Swing (8, 80/20) higher low (lower high), then a red (green) Williams fractal arrow on a bullish (bearish) close; stop at the fractal, half at 1.5R, rest at 2R', 'Forex Strategy Explorer', ('XAUUSD',)),
+    ('GS35-1', 'Gold 15-minute Williams %R (144) back out of the -95 (-5) zone, then a Follow Line flip red to blue (blue to red) on a bullish (bearish) close; stop at the latest swing low (high), 1:1.5', 'Forex Strategy Explorer', ('XAUUSD',)),
+    ('GS51-1', "Gold 2-minute Heikin Ashi close beyond the EMA 50, an opposite-colour pullback, then a no-wick trend candle with RSI (14) beyond 50 and moving the trade's way; stop 3 pips past the pullback, 1.5R", 'ForexMindsHub', ('XAUUSD',)),
+)
+YGS_STRATEGIES = YGS_STRATEGIES + YGS_SET02
+YGS_SET.update({_r[0]: 2 for _r in YGS_SET02})
+for _sid, _name, _ch, _mkts in YGS_SET02:
+    ACCOUNTS.append(_a(_sid, YGS, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
 # Version 2 (backend/research/youtube_v2_2026_11, 29 Nov - 1 Dec 2026): the owner's 100-channel Indian list
 # (list G; batch 1 = channels 1-25), each video read from its captions with the Trading Video Lab and every
 # complete method written as exact rules (cards/<video>.txt: E stated in the video with its time, A assumed),

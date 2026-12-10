@@ -1,0 +1,68 @@
+{
+  "video": "-ymNtsmhdPo",
+  "channel": "Forex Strategy Explorer",
+  "title": "Scalping Strategy That Works on 1 Min, 5 Min, and 15 Min Charts – Quick Profits",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (7 min, voice-over; the sell rules are said twice). Shown on the 15-minute gold chart (also said to work on 5 and 1 minute): Williams %R (144) enters the zone beyond -5 (-95) and comes back out, then the Follow Line (Dreadblitz's public open-source script, default settings) turns from blue to red (red to blue) and a bearish (bullish) candle closes; sell (buy) after that close, stop at the latest swing high (low), 1:1.5. The Follow Line formula comes from its published source; the bar gap allowed between the %R exit and the line flip is a gap.",
+  "gave": "A 15-minute gold Williams %R (144, -5 / -95) zone exit followed by a Follow Line colour flip and a candle of the trade's colour, entry after its close, stop at the latest swing, 1:1.5 (also offered for 5 and 1 minute).",
+  "strategies": [
+    {
+      "name": "Gold 15-minute Williams %R (144) back out of the -5 (-95) zone, then a Follow Line flip blue-to-red (red-to-blue) and a bearish (bullish) close; stop at the latest swing, 1:1.5",
+      "category": "intraday",
+      "timeframes": ["15m", "5m", "1m"],
+      "indicators": [
+        {"name": "Williams %R (TradingView built-in)", "settings": "length 144; upper band -5, lower band -95; middle level and background hidden"},
+        {"name": "Follow Line Indicator (Dreadblitz, TradingView, open-source; captions 'dread Blitz')", "settings": "default settings"}
+      ],
+      "summary": "Williams %R (144) with bands at -5 and -95 marks overbought and oversold. For a sell, %R must go above -5 and come back below it, then the Follow Line must turn from blue to red and the candle must be bearish; sell after it closes, stop at the latest swing high, take profit at 1:1.5. Buys are the mirror (below -95 and back above, Follow Line red to blue, bullish candle, stop at the latest swing low).",
+      "long_entry": "Williams %R enters the lower band area (below -95) and exits back upwards; then the Follow Line changes from red to blue; the candle formed is bullish; buy after that bullish candle closes.",
+      "short_entry": "Williams %R enters the upper band area (above -5) and exits back downwards; then the Follow Line changes from blue to red; the candle formed is bearish; sell after that bearish candle closes.",
+      "confirmation": "The Follow Line colour flip after the %R zone exit, and a closed candle of the trade's colour.",
+      "stop": "At the latest swing low (buys) / latest swing high (sells).",
+      "target": "1:1.5 risk-to-reward.",
+      "rr": "1:1.5",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Overbought / oversold reversals: %R beyond -5 or -95 'generally' precedes a correction or reversal.",
+      "avoid": "Entering before %R has fully entered and exited the band area.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "'Always maintain your money management' - no numbers given.",
+      "claims": "Called 'very effective'; no figures given (claims, not results).",
+      "rules": [
+        {"kind": "timeframe", "label": "15 / 5 / 1 min", "tag": "E", "text": "Shown on 15 minutes; said to work on 5 and 1 minute too.", "quote": "although we use a 15-minute time frame example this trading strategy can also work well if you want to use it on a 5 minute or 1 minute time frame", "t": "00:00:02"},
+        {"kind": "timeframe", "label": "Set 15m", "tag": "E", "text": "Chart set to gold, 15 minutes.", "quote": "next set the time frame to 15 minutes after that you can go to the indicator search tab", "t": "00:00:46"},
+        {"kind": "setup", "label": "%R 144", "tag": "E", "text": "TradingView's default Williams %R, length 144.", "quote": "just select the default Williams percent range indicator from Trading view next go to the indicator settings tab in the input tab change the length to 144", "t": "00:00:46"},
+        {"kind": "setup", "label": "Bands -5/-95", "tag": "E", "text": "Upper band -5, lower band -95.", "quote": "change the upper band value to minus5 also change the lower band value to minus 95", "t": "00:01:29"},
+        {"kind": "setup", "label": "OB / OS", "tag": "E", "text": "%R above the upper band or below the lower band = overbought / oversold.", "quote": "if the signal line is above the upper band area or below the lower band it means the price is starting to reach an overbought or oversold condition", "t": "00:01:29"},
+        {"kind": "filter", "label": "Zone side", "tag": "E", "text": "In the lower band area look for buys; in the upper band area look for sells.", "quote": "if the price is in the lower band area your main focus is to find the best point to place a buy order", "t": "00:02:10"},
+        {"kind": "filter", "label": "In and out", "tag": "E", "text": "%R must fully enter and then exit the band area before any order.", "quote": "make sure that the percent range signal line has fully entered and exited the lower band or upper band area", "t": "00:02:10"},
+        {"kind": "setup", "label": "Follow Line", "tag": "E", "text": "Add the Follow Line indicator by Dreadblitz, default settings.", "quote": "then just select the follow line indicator by dread Blitz for the follow line indicator leave the settings at default", "t": "00:03:06"},
+        {"kind": "entry", "label": "Line colours", "tag": "E", "text": "Follow Line red to blue = buy signal; blue to red = sell signal.", "quote": "if the follow line indicator changes from red to blue it is a buy signal", "t": "00:03:06"},
+        {"kind": "entry", "label": "Sell setup", "tag": "E", "text": "Sell: %R enters the upper band area and exits back downwards.", "quote": "if the Williams percent range signal line has entered the upper band area wait until the Williams percent Range Line exits back downwards", "t": "00:03:06"},
+        {"kind": "entry", "label": "Sell trigger", "tag": "E", "text": "Then the Follow Line turns blue to red and the candle is bearish.", "quote": "follow line indicator to change from Blue to red as a confirmation make sure that the Candlestick formed is a bearish Candlestick", "t": "00:03:47"},
+        {"kind": "entry", "label": "Sell close", "tag": "E", "text": "Sell after the bearish candle closes.", "quote": "if all conditions are met you can place a sell order after after the bearish Candlestick", "t": "00:03:47"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop at the latest swing high; 1:1.5 target.", "quote": "place the stop loss at the latest swing High use a take-profit target with a risk reward ratio of 1 to 1.5", "t": "00:03:47"},
+        {"kind": "entry", "label": "Buy setup", "tag": "E", "text": "Buy: %R enters the lower band area, exits back upwards, then the Follow Line turns red to blue.", "quote": "if the Williams percent range signal line has entered the lower band area wait until the Williams percent Range Line exits back upwards then wait for the follow line indicator to change from red to blue", "t": "00:04:40"},
+        {"kind": "entry", "label": "Buy close", "tag": "E", "text": "The candle must be bullish; buy after it closes.", "quote": "make sure that the Candlestick formed is a bullish candlestick if all conditions are met you can place a buy order after the bullish Candlestick", "t": "00:04:40"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop at the latest swing low.", "quote": "place the stop loss at the latest swing low use a take-profit target with a risk reward ratio of 1 to 1.5", "t": "00:04:40"},
+        {"kind": "target", "label": "1:1.5", "tag": "E", "text": "Take profit at 1:1.5 (both sides).", "quote": "use a take-profit target with a risk reward ratio of 1 to 1.5", "t": "00:04:40"}
+      ],
+      "gaps": [
+        "formula not stated in the video: taken from the public open-source script Follow Line Indicator by Dreadblitz, default settings (as published, a Bollinger (21, 1) breakout line offset by ATR (5) with the ATR filter on, blue when rising and red when falling - check the source)",
+        "How many bars may pass between %R leaving the band area and the Follow Line flip, and whether the flip may come on the same bar, is not said",
+        "Whether %R must still be outside the zone again, or only once, before the flip (one zone visit per trade) is not said",
+        "Whether the candle of the trade's colour must be the flip bar itself or the next bar is not said (code: the flip bar must close in the trade's colour)",
+        "Entry price: 'after the candlestick closes' - at that close or the next open is not said",
+        "'Latest swing high (low)': the swing definition and any buffer are not stated",
+        "Default timeframe 15 minutes; 5 and 1 minute are offered as alternatives with the same settings",
+        "No session, no daily limit, no management after entry"
+      ],
+      "similar_existing": ["FSE-01", "TD-03"],
+      "similar_note": "FSE-01 is the same channel's twin: Williams %R (140) leaving the -95 (-5) zone with a Parabolic SAR flip and a candle of the trade's colour, stop at the SAR, 1:1.5, on 1 minute. This one uses %R 144 with the same -5 / -95 bands, a Follow Line flip instead of the SAR, a latest-swing stop, and the 15-minute chart by default. TD-03 is another trailing-line flip (UT Bot) book."
+    }
+  ]
+}

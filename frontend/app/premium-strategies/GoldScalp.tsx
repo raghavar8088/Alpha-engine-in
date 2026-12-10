@@ -307,7 +307,7 @@ function Detail({ s, account, books, onOpen, ctl }: { s: G50Strategy; account?: 
           </div>
         </>
       ) : (
-        <p className="g50-dim">{b ? "No trade in the five-year test." : "Backtest not run yet."}</p>
+        <p className="g50-dim">{b ? "No trade in the five-year test." : "Not backtested: the owner asked to skip the backtest for this set; judge it on its paper book."}</p>
       )}
       <Rules s={s} />
     </div>
@@ -424,6 +424,7 @@ export default function GoldScalp({ summary, onOpen }: { summary: Summary | null
   const onDesk = G50.filter((s) => byId[s.id]).length;
   const ranked = G50.filter((s) => s.rank != null).length;
   const winners = G50.filter((s) => (s.bt?.ret ?? 0) > 0).length;
+  const tested = G50.filter((s) => s.bt).length;
   const shown = useMemo(() => {
     const col = COLS.find((c) => c.k === sort.k) ?? COLS[0];
     const rows = G50.filter((s) => (cat === "all" || s.category === cat) && (!top || (s.rank != null && s.rank <= top)));
@@ -444,15 +445,15 @@ export default function GoldScalp({ summary, onOpen }: { summary: Summary | null
       <GlassPanel title="Gold scalping list — Version 2" note={`${G50.length} coded · paper trading · ₹10 lakh each (₹${(G50.length * 10 / 100).toFixed(1)} crore)`}>
         <p className="g50-intro">
           {`The owner's list of ${m.listSize} gold scalping videos from 65 YouTube channels, read in sets of about ten channels (${m.sets.length} of 10 sets so far: ${GSC_ROWS.length} videos). Each video was read in full from its captions (a video without captions from a Whisper transcript of its audio). `}
-          {`${G50.length} complete methods are coded here; ${onDeskRows} videos were already paper trading as an earlier collection's strategy and are linked to it, not booked twice; ${notCodedRows} were not coded, each with its reason (no stop or exit, several exits with no default, order-flow data the desk lacks, no timeframe). `}
+          {`${G50.length} complete methods are coded here; ${onDeskRows} videos were already paper trading as an earlier collection's strategy and are linked to it, not booked twice; ${notCodedRows} were not coded, each with its reason (no stop or exit, several exits with no default, order-flow data or a closed-source indicator the desk lacks, no timeframe). `}
           {`A method is coded only when its video states an entry, a stop and an exit; each is written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption.`}
         </p>
         <p className="g50-intro">
-          {`Backtest: ${bt.from ?? "—"} to ${bt.to ?? "—"} on spot gold 1-minute candles, with the desk's own Delta charges (fee, spread and slippage), ₹10 lakh risking 1% of the account a trade (at most 20× leverage), the original rules unchanged — nothing was fitted. ${winners} of ${G50.length} made money after costs; ${ranked} have the ${bt.min_trades ?? 100} trades a ranking needs. `}
+          {`Backtest: ${bt.from ?? "—"} to ${bt.to ?? "—"} on spot gold 1-minute candles, with the desk's own Delta charges (fee, spread and slippage), ₹10 lakh risking 1% of the account a trade (at most 20× leverage), the original rules unchanged — nothing was fitted. ${winners} of ${tested} backtested made money after costs; ${ranked} have the ${bt.min_trades ?? 100} trades a ranking needs.${tested < G50.length ? ` The other ${G50.length - tested} are not backtested: the owner asked to skip the backtest from set 2 on.` : ""} `}
           {`Creators' own claims are shown separately and are not verified. A backtest is not a forecast.`}
         </p>
         <p className="g50-intro">
-          {`Paper trading, each set from its own start (set 1 from ${istTime(m.paperStart)} IST): each strategy has its own ₹10 lakh account on Delta Exchange's XAUTUSD 1-minute candles, flat at its start, entering only on fresh bars (no entry on stale or missing data), net of Delta's fee, the spread and slippage, and flat by 16:55 New York. No real order is ever placed. ${m.checked} of ${G50.length} passed the look-ahead and fill checks.`}
+          {`Paper trading, each set from its own start (${m.sets.map((s) => `set ${s.set} from ${istTime(s.paperStart)} IST`).join(", ")}): each strategy has its own ₹10 lakh account on Delta Exchange's XAUTUSD 1-minute candles, flat at its start, entering only on fresh bars (no entry on stale or missing data), net of Delta's fee, the spread and slippage, and flat by 16:55 New York. No real order is ever placed. ${m.checked} of ${G50.length} passed the look-ahead and fill checks.`}
           {summary ? ` ${onDesk} of ${G50.length} accounts are on the desk.` : ""}
         </p>
         <div className="g50-master">
