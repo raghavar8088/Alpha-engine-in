@@ -75,8 +75,9 @@ async def summary(_user: dict = Depends(get_current_user)):
     db = _database()
     if db is None:
         return {"accounts": [], "status": {}, "configured": False}
-    # every account (277 on 10 Nov 2026 with the 20-channel books; a cap of 200 hid the newest ones)
-    rows = await db.premium_accounts.find({}, {"positions": 0, "curve": 0}).to_list(1000)
+    # every account, uncapped: a cap of 200 hid the newest ones (277 on 10 Nov 2026) and a cap of 1000 did again (1011
+    # on 11 Dec 2026, with the Delta-options list 2)
+    rows = await db.premium_accounts.find({}, {"positions": 0, "curve": 0}).to_list(None)
     for r in rows:
         r["id"] = r.pop("_id")
     status = await db.premium_meta.find_one({"_id": "status"}) or {}
