@@ -99,7 +99,7 @@ YG100_START_DATE = min(datetime.fromtimestamp(YG100_START_T, IST).date(), dateti
 # 10 Dec 2026, read in sets. Each set's books trade forward from that set's activation (PREMIUM_YGS_START_<set>),
 # flat at the start, entering only on fresh bars like the other channel books; nothing before it is back-filled.
 YGS_STARTS = {
-    1: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_1", "2026-12-10T23:00:00+00:00")).timestamp()),
+    1: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_1", "2026-12-10T17:40:00+00:00")).timestamp()),
 }
 
 

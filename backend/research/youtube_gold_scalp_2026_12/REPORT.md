@@ -8,7 +8,7 @@ The owner's list holds 100 videos. It is read in sets of about ten channels; 1 s
 
 | Set | List rows | Channels | Coded here | Already a book | Not coded | Paper from |
 |---|---|---|---|---|---|---|
-| 1 | 19 | 10 | 6 | 5 | 7 | 2026-12-10T23:00:00+00:00 |
+| 1 | 19 | 10 | 6 | 5 | 7 | 2026-12-10T17:40:00+00:00 |
 
 ## Every list row
 
@@ -52,7 +52,7 @@ Five years of spot XAU/USD 1-minute candles (2021-10-18 to 2026-10-16), the desk
 ### GS01-1: Gold 1-minute VSA scalp on the 1-minute structure's side: a close beyond the last opposite candle starts the pullback, a low-volume momentum close beyond its biggest-volume candle (sells also under the EMA 5); stop past the pullback extreme, 1:2, break-even at 1:1
 
 - Source: The Forex Guide, list row 1 (set 1): [2mKEfO85D04](https://www.youtube.com/watch?v=2mKEfO85D04), [JWmETwP7sx0](https://www.youtube.com/watch?v=JWmETwP7sx0) - VSA Buy Side Scalping Strategy for Gold | 1-Minute Setup Part 1
-- Category scalping; timeframes 1m; paper from 2026-12-10T23:00:00+00:00
+- Category scalping; timeframes 1m; paper from 2026-12-10T17:40:00+00:00
 - Code checks: look-ahead pass, fills pass (574 signals, 492 trades in the check window)
 - Not ranked: the five-year data's gold volume is Dukascopy's hourly tick volume spread evenly over the hour (every minute of an hour has the same volume), so the VSA rules - the biggest-volume candle and a lower-volume momentum candle - can only change at the hour and are not tested; judge it on the paper book, which reads Delta Exchange's real per-minute volume.
 
@@ -169,7 +169,7 @@ Not stated in the video (left out, never invented):
 ### GS04-1: Gold 5-minute pullback in a lower-high / lower-low trend below the 50 MA into a broken swing low or the MA, one or two bearish candles closing back below it; stop above the level and the MA, target the low the pullback started from (mirror for buys)
 
 - Source: AM Trading Tips, list row 4 (set 1): [kVBgzGtYWbc](https://www.youtube.com/watch?v=kVBgzGtYWbc) - Best Gold Scalping Strategy — 5 Live XAUUSD Trades (4 Wins, 1 Loss)
-- Category scalping; timeframes 5m; paper from 2026-12-10T23:00:00+00:00
+- Category scalping; timeframes 5m; paper from 2026-12-10T17:40:00+00:00
 - Code checks: look-ahead pass, fills pass (1155 signals, 1069 trades in the check window)
 - t = -48.82 on 10341 trades: the average trade is -1.250R after costs, below zero; profit factor 0.26, worst fall 100.0%.
 
@@ -228,7 +228,7 @@ Not stated in the video (left out, never invented):
 ### GS07-1: Gold 1-minute liquidity sweep reversal: a candle takes the previous candle's high (low) and closes back below (above) it, then a close through that candle's low (high); stop past the sweep candle's extreme, 1:1.5
 
 - Source: CoinSwitch, list row 7 (set 1): [K4ND17DFhAY](https://www.youtube.com/watch?v=K4ND17DFhAY) - No Indicators. Just Pure Price Action
-- Category scalping; timeframes 1m; paper from 2026-12-10T23:00:00+00:00
+- Category scalping; timeframes 1m; paper from 2026-12-10T17:40:00+00:00
 - Code checks: look-ahead pass, fills pass (30163 signals, 9175 trades in the check window)
 - t = -160.22 on 84087 trades: the average trade is -0.719R after costs, below zero; profit factor 0.38, worst fall 100.0%.
 
@@ -273,7 +273,7 @@ Not stated in the video (left out, never invented):
 ### GS08-1: Gold 5-minute fresh close above EMA 8 and 14 (EMA 8 over 14) on the EMA 100 side, in at the next open; stop 2 x ATR (14), targets 1/2/3 ATR with the stop stepped to break-even and TP1, entries 08:00-18:00 WIB
 
 - Source: JSXPRO ID, list row 8 (set 1): [3xfoErhcSzg](https://www.youtube.com/watch?v=3xfoErhcSzg) - SCALPING GOLD (XAUUSD) 5 MENIT - TRIPLE EMA + ATR --  CUAN TERUS TIAP HARI !!
-- Category scalping; timeframes 5m; paper from 2026-12-10T23:00:00+00:00
+- Category scalping; timeframes 5m; paper from 2026-12-10T17:40:00+00:00
 - Code checks: look-ahead pass, fills pass (1018 signals, 594 trades in the check window)
 - t = -22.82 on 6248 trades: the average trade is -0.260R after costs, below zero; profit factor 0.38, worst fall 100.0%.
 
@@ -327,7 +327,7 @@ Not stated in the video (left out, never invented):
 ### GS14-1: Gold 5-minute Fibonacci pullback: the larger swing's 50% / 61.8% reached, RSI 14 turning back, then a strong large-body candle; stop past the pullback low, target the previous swing high, at least 1:1.5 (mirror for sells)
 
 - Source: RSI Pro, list row 14 (set 1): [s8WMKCBMH4I](https://www.youtube.com/watch?v=s8WMKCBMH4I) - 🟢How to Scalp Gold With Fibonacci + RSI | 5-Minute Setup
-- Category scalping; timeframes 5m; paper from 2026-12-10T23:00:00+00:00
+- Category scalping; timeframes 5m; paper from 2026-12-10T17:40:00+00:00
 - Code checks: look-ahead pass, fills pass (396 signals, 345 trades in the check window)
 - t = -16.79 on 3398 trades: the average trade is -0.438R after costs, below zero; profit factor 0.46, worst fall 100.0%.
 
@@ -383,7 +383,7 @@ Not stated in the video (left out, never invented):
 ### GS46-1: Gold 5-minute QQE MOD (RSI 8, smoothing 5) red to blue (blue to red) on the EMA 50's side, then a strong candle closing near its high (low), in at the next open; stop past the most recent swing, 1:2
 
 - Source: RSI Pro, list row 46 (set 1): [KIzoAvjwTGY](https://www.youtube.com/watch?v=KIzoAvjwTGY) - 🟢I Replaced RSI With This New Trading Indicator
-- Category scalping; timeframes 5m; paper from 2026-12-10T23:00:00+00:00
+- Category scalping; timeframes 5m; paper from 2026-12-10T17:40:00+00:00
 - Code checks: look-ahead pass, fills pass (721 signals, 379 trades in the check window)
 - t = -8.13 on 3818 trades: the average trade is -0.171R after costs, below zero; profit factor 0.68, worst fall 99.88%.
 
