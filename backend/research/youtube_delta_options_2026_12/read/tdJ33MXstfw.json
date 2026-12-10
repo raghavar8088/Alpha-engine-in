@@ -1,0 +1,56 @@
+{
+  "list": 2, "row": 22,
+  "video": "tdJ33MXstfw", "channel": "OptionsPlay", "title": "Butterfly Options Trading Secrets FINALLY Revealed l Full Guide", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all 71 min. A long put butterfly (buy 1 / sell 2 / buy 1, 8 calendar days, close when it doubles, no stop) is shown on Booking Holdings, but the entry trigger is a bearish judgement never defined, and the strike rule is given three ways (worked example 4040/4020/4000, 5% width, short strike 30 to 35 delta) that do not agree.",
+  "gave": "A webinar on the long put butterfly on a $4,000 stock, 8 days out, 20 points wide, exit when it doubles, plus a modified (narrower lower wing) and a skip strike butterfly",
+  "strategies": [
+    {
+      "name": "BKNG (a $4,000 stock) long put butterfly, 8 calendar days, buy 4040 put / sell 2x 4020 puts / buy 4000 put, enter when bearish (Monday after the open preferred), sell when it doubles, no stop",
+      "underlying_taught": "Booking Holdings (BKNG), also SPX / SPY / generic",
+      "market_origin": "US listed options (stock, index, ETF)",
+      "style": "spread",
+      "structure": "long put butterfly (1x2x1)",
+      "legs": [
+        {"side": "buy", "type": "put", "strike": "just out of the money, strike C (worked example 4040 with the stock at 4047)", "expiry": "8 calendar days (September 28th expiration in the example)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "strike B, middle strike (worked example 4020); short strike about 30 to 35 delta put", "expiry": "same 8 calendar days", "ratio": 2},
+        {"side": "buy", "type": "put", "strike": "strike A, 20 points below strike C (worked example 4000)", "expiry": "same 8 calendar days", "ratio": 1}
+      ],
+      "entry": "when bearish on the market; he would prefer Monday, after the market opens, to avoid the weekend gap. The bearish view itself is not defined by any rule.",
+      "stop": "none: he has never used a stop order on a butterfly, risk is the net debit ($225 in the example) and is managed by the number of butterflies",
+      "target": "sell when it doubles (debit 225, sell at 450; or $5 on a $2.25 debit); never hold for the maximum profit",
+      "time_exit": "get out if the stock comes all the way down to strike A; otherwise he lets time decay work toward expiry, shorter expiries only",
+      "adjustments": "with several lots he might sell half or more of the position as days go by and keep one alive; the adjustment for a losing butterfly is for a later video",
+      "reentry": "not stated",
+      "days": "prefers Monday entry after the open; Friday to Friday expiry",
+      "sizing": "a 5 lot or 10 lot in his own account; risk limited to the net debit per butterfly",
+      "market_conditions": "bearish view; for a bullish view use call butterflies on the opposite side. Wants volatility high on entry and falling after.",
+      "claims": "max profit 20 minus 2.25 = $1,775 per butterfly in the example; no win rate given",
+      "rules": [
+        {"kind": "setup", "label": "structure", "tag": "E", "text": "Buy a put at strike A, sell two puts at strike B, buy a put at strike C", "quote": "here's the standard setup for a butterfly you're going to buy a put at strike a and then you're going to sell two puts at strike B", "t": "00:07:06"},
+        {"kind": "entry", "label": "bearish view", "tag": "E", "text": "Use the long put butterfly when bearish", "quote": "if I'm bearish on the marketplace I like to use this strategy", "t": "00:05:38"},
+        {"kind": "strike", "label": "worked strikes", "tag": "I", "text": "Stock 4047: buy 4040 put, sell two 4020 puts, buy 4000 put", "quote": "the put that we're buying is going to be four points below at the uh 4040 strike put and we're going to sell two of the 4020 strike puts and then go down and buy the 4,000 uh put", "t": "00:14:29"},
+        {"kind": "strike", "label": "first leg OTM", "tag": "E", "text": "The first (highest) leg is out of the money", "quote": "so the first leg is actually out of the money to start", "t": "00:22:15"},
+        {"kind": "strike", "label": "width 5%", "tag": "E", "text": "Wing width is 20 points, about 5% of the underlying price", "quote": "20 points is 5% of the underlying stock price and that would be the way that I would approach my butterflies", "t": "00:57:36"},
+        {"kind": "strike", "label": "short strike delta", "tag": "E", "text": "Middle (short) strike about a 30 to 35 delta put", "quote": "you're targeting uh 30 to 35 Delta put somewhere in there as my short strike", "t": "01:03:50"},
+        {"kind": "expiry", "label": "8 days", "tag": "I", "text": "Expiry 8 calendar days away in the example", "quote": "we're going to look at the September 28th expiration which is 8 days away", "t": "00:13:48"},
+        {"kind": "expiry", "label": "short dated", "tag": "E", "text": "Always short-term expirations for these butterflies", "quote": "I'm always using the shorter term expirations on these butterflies", "t": "00:24:19"},
+        {"kind": "entry", "label": "Monday open", "tag": "E", "text": "Prefers to enter on Monday after the open to avoid the weekend gap", "quote": "I would rather do this with to literally let the market open on Monday see where it's at and then put on the trade", "t": "00:44:37"},
+        {"kind": "target", "label": "double", "tag": "E", "text": "Sell the butterfly when it doubles in value", "quote": "if I put it on for 225 and I can sell it for 450 that's a really good solid butterfly trade in my mind", "t": "00:41:06"},
+        {"kind": "target", "label": "do not wait", "tag": "E", "text": "If it doubles, get out rather than wait for max profit", "quote": "if I do double on the trade I'm going to get out of that trade I'm not going to hang around", "t": "00:18:43"},
+        {"kind": "stop", "label": "no stop", "tag": "E", "text": "No stop order is used", "quote": "I've never personally used a stop order to protect myself if the market goes against me", "t": "00:27:56"},
+        {"kind": "exit", "label": "at strike A", "tag": "E", "text": "Exit if the stock falls all the way to the lowest strike", "quote": "if this stock came all the way down from Strike C and was sitting on strike a I'd get out of the butterfly", "t": "00:41:46"},
+        {"kind": "adjustment", "label": "scale out", "tag": "E", "text": "With several lots, sell part each day and keep one", "quote": "I might sell half of the position every single day that goes by", "t": "00:24:19"}
+      ],
+      "gaps": [
+        "What makes him bearish is never defined (no chart or indicator condition)",
+        "Strike rule is inconsistent: worked example has the short strike 27 points (under 1%) below spot, while the text says 30 to 35 delta, one standard deviation, and a 5% wide wing",
+        "Which of 'sell when it doubles' versus 'sell half each day' applies is not fixed",
+        "No stop; max loss is the debit, but entry debit limit is not stated",
+        "Entry clock time not stated beyond 'Monday after the open'",
+        "Call butterfly for a bullish view is only mentioned, no rule for choosing the direction"
+      ],
+      "similar": "Standard long put or call butterfly (Options Playbook); also close to any debit butterfly in a batch, differs by the 'sell on double' exit"
+    }
+  ]
+}

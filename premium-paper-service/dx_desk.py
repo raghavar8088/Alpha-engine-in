@@ -38,9 +38,10 @@ UND = {"BTC_OPT": "BTC", "XAUT_OPT": "XAUT"}
 SEALED_ALL = "9999-12-31"        # a finished trade is final at once: its quotes were recorded and never change
 
 
-def _start_t() -> int:
+def _start_t(acct_id: str | None = None) -> int:
+    """A book's start: its list's (settings.dxo_start; list 1 without an id)."""
     import settings as S
-    return S.DXO_START_T
+    return S.dxo_start(getattr(C, "DXO_LIST", {}).get(acct_id, 1)) if acct_id else S.DXO_START_T
 
 
 def _state_file(acct: str, mk: str, slot=None) -> Path:
@@ -144,7 +145,7 @@ def run(db, now: datetime) -> dict:
                 continue
             try:
                 rec = DS.STRATEGIES[a.id]
-                t0 = max(start_t, rec.start_t or 0)
+                t0 = max(_start_t(a.id), rec.start_t or 0)
                 if now_ts < t0:                          # not started: no state yet, so a book whose history is seeded
                     info["waiting"] = info.get("waiting", 0) + 1   # (the gold averages) gets every bar up to its start
                     continue

@@ -1,0 +1,51 @@
+{
+  "video": "uXWpE55C6n8", "list": 2, "row": 33,
+  "channel": "Options With Davis", "title": "The Beginner's Guide to Trading Strangles (Safely & Profitably)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all 17 min. Short strangle with three types (neutral 16-20 delta, bullish, bearish) chosen by his market view, exits 'latest 21 DTE', 50% profit on some trades, staggered exits and a buying-power stop; but the entry DTE and timing are never stated and the type depends on a judgement he does not define.",
+  "gave": "Short strangle, neutral 16-20 delta (or shifted bullish/bearish), exit at latest 21 DTE or 50% profit, close if loss reaches the initial buying power, roll only the untested side",
+  "strategies": [
+    {
+      "name": "Neutral short strangle 16-20 delta, exit by 21 DTE or 50% profit, stop at loss = initial buying power",
+      "underlying_taught": "generic (example price 179; stocks/ETFs on tastytrade)",
+      "market_origin": "US equity and ETF options (tastytrade studies cited)",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "16 to 20 delta for the neutral type (bullish: more than 20 delta, 20 to 35; bearish: 5 to 15 delta)", "expiry": "not stated", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "16 to 20 delta for the neutral type (bullish: 5 to 15 delta; bearish: more than 20 delta)", "expiry": "not stated", "ratio": 1}
+      ],
+      "entry": "not stated; the type is chosen from his view of the underlying market",
+      "stop": "close if the loss exceeds the initial buying power requirement for putting on the trade",
+      "target": "take profit at 50% on some trades",
+      "time_exit": "latest exit around 21 DTE; with several positions at the same DTE he staggers the exits (e.g. one at 23 DTE, one at 22, the last at 21)",
+      "adjustments": "roll only if a short strike is tested, and then roll only the untested side; with several tested positions he rolls only some",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "several positions open at once; buying power per trade; no size rule",
+      "market_conditions": "neutral for the 16-20 delta type; bullish or bearish types when he expects a move",
+      "claims": "Last 100 trades: win rate 79%, loss rate 21%, average win about $27, average loss $221, expectancy about $17.12; tastytrade study of 16-20 delta strangles closed at 21 DTE: win rate about 74-75%.",
+      "rules": [
+        {"kind": "strike", "label": "Neutral strikes", "tag": "E", "text": "Neutral strangle: short put and short call at 16 to 20 delta.", "quote": "for both the uh short put as well the short call is around 16 to 20 Deltas", "t": "00:04:56"},
+        {"kind": "strike", "label": "Bullish put", "tag": "E", "text": "Bullish strangle: short put above 20 delta (20 to 35), short call further away at 5 to 15 delta.", "quote": "so it's more than 20 Delta so sometimes I go for 20 to 25 to 30 35 depending on you know how bullish I am", "t": "00:07:55"},
+        {"kind": "strike", "label": "Bearish", "tag": "E", "text": "Bearish strangle: short call above 20 delta, short put at 5 to 15 delta.", "quote": "now the short call will be more than 20 deltas and the short put will be somewhere 5 to 15 Delta", "t": "00:07:55"},
+        {"kind": "exit", "label": "21 DTE", "tag": "E", "text": "Latest exit is around 21 DTE.", "quote": "my latest exit will be around 21 DTE in terms of time", "t": "00:09:27"},
+        {"kind": "target", "label": "50% profit", "tag": "E", "text": "Take profit at 50% of the credit on some trades.", "quote": "I also choose to take profit at 50% right", "t": "00:10:11"},
+        {"kind": "exit", "label": "Stagger", "tag": "E", "text": "When several strangles share the same DTE, close them on consecutive days rather than all at once.", "quote": "DTE then I'll generally stagger my exits right so here's what I mean", "t": "00:11:38"},
+        {"kind": "stop", "label": "Buying power stop", "tag": "E", "text": "Close the trade when the loss reaches the initial buying power requirement.", "quote": "if the loss exceeds the initial buying power requirement for putting on the trade then I I close the trade", "t": "00:12:20"},
+        {"kind": "adjustment", "label": "Roll if tested", "tag": "E", "text": "Roll only when a short strike is tested.", "quote": "I only decide whether to roll if either of my short strikes are tested", "t": "00:13:45"},
+        {"kind": "adjustment", "label": "Untested side", "tag": "E", "text": "When rolling, roll only the untested side, never the tested one.", "quote": "if I do roll I only roll the untested side", "t": "00:14:29"}
+      ],
+      "gaps": [
+        "entry DTE or expiry never stated (45 DTE is not said in this video)",
+        "no entry day, clock time or trigger",
+        "strangle type (neutral, bullish, bearish) depends on his unstated view of the market",
+        "50% profit is used on 'some' trades; no rule says which",
+        "buying power requirement is broker margin, not a number the speaker gives",
+        "roll distance and new expiry not stated",
+        "sizing not stated"
+      ],
+      "similar": "Same 16-20 delta, 21 DTE tastytrade method as the iron condor in JIGBUXQo9UE but naked (no wings)"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "list": 2, "row": 2,
+  "video": "fvTfvYyFpdU", "channel": "Crypto Options Academy", "title": "Bitcoin Pre-Expiry Calendar Strangle Option Strategy | Wide Breakeven & Smart Adjustments", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Legs and strikes are stated (buy 30 call + 30 put 500 out in the 24h+ expiry, sell 40 call + 40 put 500 out in the 48h+ expiry) with a rally adjustment, but the entry day or time is never given and the exit is only 'keep the trade 24 to 48 hours'. Read fully (7 min).",
+  "gave": "BTC calendar strangle: buy 30 call + 30 put 500 pts out in the 24h+ expiry, sell 40 call + 40 put 500 out in the 48h+ expiry; exit the short calls at a 3500 point rally; 10x leverage",
+  "strategies": [
+    {
+      "name": "Delta BTC calendar strangle: buy 30 call+put 500 out in 24h+ expiry, sell 40 call+put 500 out in 48h+ expiry; exit short side on a 3500 pt move; no clear exit time",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "calendar", "structure": "calendar strangle (long near-expiry strangle, short further-expiry strangle, ratio 30:40)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "500 points out of the money", "expiry": "greater than 24 hours days to expiry", "ratio": 30},
+        {"side": "buy", "type": "put", "strike": "500 points out of the money", "expiry": "greater than 24 hours days to expiry", "ratio": 30},
+        {"side": "sell", "type": "call", "strike": "500 points out of the money", "expiry": "greater than 48 hours days to expiry", "ratio": 40},
+        {"side": "sell", "type": "put", "strike": "500 points out of the money", "expiry": "greater than 48 hours days to expiry", "ratio": 40}
+      ],
+      "entry": "not stated (a pre-expiry trade; the demo selects the 24h+ expiry of 15 September and the 48h+ expiry of 16 September)",
+      "stop": "not stated", "target": "not stated",
+      "time_exit": "the speaker says to keep the trade only 24 to 48 hours (no clock time)",
+      "adjustments": "if BTC rallies more than about 3500 points in one or two days (very rare): exit the 40 calls sold at once and keep the winning short side; optionally add a protective OTM hedge on the trending side",
+      "reentry": "not stated", "days": "not stated", "sizing": "30 lots long, 40 lots short per side; 10x leverage recommended",
+      "market_conditions": "short-term gamma advantage; helps in sharp intraday spikes of 250 to 800 points",
+      "claims": "demo: max profit 2.74 USD (minimum 5 USD? as printed) on 945 margin (about 1.35% in one day), 5% minimum return as printed; breakeven about 11915 / 111875 as printed",
+      "rules": [
+        {"kind": "strike", "label": "long strangle", "tag": "E", "text": "Buy 30 lots of the call and 30 lots of the put 500 points out of the money in the expiry with more than 24 hours.", "quote": "sabase pahale aapako baay karanaa hai 30 lots bitakoin kee kol opshan gretar den 24 aavars kee deeteeee men", "t": "00:00:44"},
+        {"kind": "strike", "label": "short strangle", "tag": "E", "text": "Sell 40 lots of the call and 40 lots of the put 500 points out of the money in the expiry with more than 48 hours.", "quote": "sel karanaa hai 40 lots kee bitakoin kee kol opshan gretar dan 48 aavars kee deeteeee daज़ too eksapaayaree men 500 points aaut oph d manee jaake", "t": "00:00:44"},
+        {"kind": "adjustment", "label": "big rally", "tag": "E", "text": "If BTC rallies strongly (more than 3500 points in one or two days), exit the 40 calls sold at once and hold the winning short side.", "quote": "bitakoin jyaadaa railee karataa hai to 40 kols jo aapane sel kiyaa thaa usako imeedietalee egjit kar denaa hai", "t": "00:01:25"},
+        {"kind": "exit", "label": "24-48 hours", "tag": "E", "text": "Keep the trade only from 24 to 48 hours.", "quote": "sirph 24 se leke 48 aavars tak aapako is tred ko rakhanaa hai", "t": "00:04:15"}
+      ],
+      "gaps": ["No entry day or clock time", "The exit '24 to 48 hours' is not tied to a clock or to the expiries (the long leg expires first in the demo)", "The long legs are in the nearer expiry and the short legs are in the farther one, as printed", "Hedge on the trending side is optional with no rule", "Demo numbers contain caption errors"],
+      "similar": "4M5ew2MtC0g (hedged short strangle across two daily expiries, but long ATM there)"
+    }
+  ]
+}

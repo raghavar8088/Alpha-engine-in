@@ -1,0 +1,39 @@
+{
+"list": 2, "row": 21,
+"video": "MKC1iCr15k4", "channel": "Option Alpha", "title": "Tasty's \"Best Practices\" Iron Condor Automated", "language": "en",
+"verdict": "blocked",
+"why": "Read all. The rule set is fully specified (45+ DTE 20-delta iron condor, $15 wings, close at 50% or 21 DTE) but the bot skips new trades when the VIX is above 35, and the desk has no VIX; everything else is fillable. The later manual Schwab call-spread trade is a one-off, not a method.",
+"gave": "Tasty Condor bot: 45+ DTE 20-delta iron condor with $15 wings, 50% of credit or 21 DTE exit, no entries when VIX above 35, at most one every 5 days, one per expiry",
+"strategies": [
+{
+"name": "Generic iron condor 45+ DTE, 20-delta shorts, $15 wings, close at 50% credit or 21 DTE, no entry if VIX above 35 (BLOCKED: needs VIX)",
+"underlying_taught": "generic (underlying not stated)", "market_origin": "US options (Option Alpha / tastytrade rules)",
+"style": "hedged_selling", "structure": "iron condor",
+"legs": [
+{"side": "sell", "type": "call", "strike": "20 delta", "expiry": "45 DTE or more", "ratio": 1},
+{"side": "sell", "type": "put", "strike": "20 delta", "expiry": "45 DTE or more", "ratio": 1},
+{"side": "buy", "type": "call", "strike": "$15 spread width above the short call", "expiry": "same", "ratio": 1},
+{"side": "buy", "type": "put", "strike": "$15 spread width below the short put", "expiry": "same", "ratio": 1}
+],
+"entry": "open a new iron condor at 45 DTE or more, at a maximum frequency of every 5 days, only if no position already exists in that expiration, and VIX is not above 35",
+"stop": "not stated (none mentioned)", "target": "profit at 50% of the credit",
+"time_exit": "close at 21 DTE", "adjustments": "not stated", "reentry": "next condor after 5 days if the expiration is not already held",
+"days": "not stated", "sizing": "one contract at a time; position limit 4 at once; 1 new position per day",
+"market_conditions": "no new positions when VIX is above 35",
+"claims": "Tastytrade backtest: $10, $15, $20 wings best when held to expiry; $15 wing stands out at 50% profit; chance of max loss for a $20-wide 30-delta condor 0.07%. Bot trades about every 10 days.",
+"rules": [
+{"kind": "expiry", "label": "45+ DTE", "tag": "E", "text": "Trade expirations 45 days or more out.", "quote": "I'm choosing to enter in 45 DTE or higher.", "t": "00:02:11"},
+{"kind": "strike", "label": "20 delta", "tag": "E", "text": "Short legs at 20 delta.", "quote": "it's opening up the iron condor here using a 20 del delta", "t": "00:04:14"},
+{"kind": "strike", "label": "$15 wings", "tag": "E", "text": "Wing width $15.", "quote": "I'm choosing to trade the $15 spread with as was tested within the video.", "t": "00:03:34"},
+{"kind": "target", "label": "50% profit", "tag": "E", "text": "Exit at 50% profit.", "quote": "profits at 50% and expiration 21 DTE.", "t": "00:03:34"},
+{"kind": "exit", "label": "21 DTE", "tag": "E", "text": "Exit at 21 days to expiration.", "quote": "which is profits at 50% and expiration 21 DTE.", "t": "00:03:34"},
+{"kind": "filter", "label": "VIX below 35", "tag": "E", "text": "Do not open new positions when VIX is above 35 (needs VIX).", "quote": "I'm also choosing not to open any new positions when the VIX is above 35.", "t": "00:03:34"},
+{"kind": "entry", "label": "Every 5 days", "tag": "E", "text": "At most one new condor every 5 days.", "quote": "at a maximum frequency of every 5 days.", "t": "00:04:14"},
+{"kind": "filter", "label": "One per expiry", "tag": "E", "text": "Skip if a position already exists in that expiration.", "quote": "it filters to see if it already has a position open in a particular expiration.", "t": "00:04:14"},
+{"kind": "risk", "label": "Limits", "tag": "E", "text": "One contract; one position per day; at most four open.", "quote": "I set the scan speed to every one minute. And I also changed the daily positions to one per day", "t": "00:04:56"}
+],
+"gaps": ["underlying not stated", "VIX needed", "clock time of entry not stated", "no stop mentioned", "50% is of credit received", "'45 DTE or more' leaves the upper bound open"],
+"similar": "Standard tastytrade 45 DTE 16-20 delta iron condor; the IWM 10-day condor in gHGcgUuJpaU differs (10 DTE, 15/5 delta)"
+}
+]
+}

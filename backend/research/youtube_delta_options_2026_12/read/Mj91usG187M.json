@@ -1,0 +1,39 @@
+{
+  "list": 2, "row": 2,
+  "video": "Mj91usG187M", "channel": "Crypto Options Academy", "title": "Bitcoin Calendar Option Selling Strategy |Hedging with Different Expiries to Capture Volatility", "language": "hi",
+  "verdict": "complete",
+  "why": "States the entry (30+ DTE long straddle, about 17-18 DTE short strangle 4000 out), the holding period (only 17 days), a stop (3% to 5%) and a full close of all four legs; the breakout adjustments are alternatives and go to gaps. Read fully (7 min).",
+  "gave": "BTC calendar: buy 1 ATM call + 1 ATM put in the 30+ day expiry, sell the call and put 4000 pts out in the 17-18 day expiry; hold 17 days; stop 3-5%, then close all four legs",
+  "strategies": [
+    {
+      "name": "Delta BTC calendar: buy ATM call+put (30+ DTE), sell call+put 4000 out (17-18 DTE); hold 17 days; stop 3-5%; close all legs",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "calendar", "structure": "long ATM straddle in a far expiry against a short strangle in a nearer expiry (calendar)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "at the money", "expiry": "more than 30 days to expiry", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "at the money", "expiry": "more than 30 days to expiry", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "4000 points out of the money", "expiry": "about 17 to 18 days to expiry", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "4000 points out of the money", "expiry": "about 17 to 18 days to expiry", "ratio": 1}
+      ],
+      "entry": "open on the 30+ day chain (the demo enters on 24 November for the 25 December and 11 December expiries); no clock time",
+      "stop": "a stop loss of 3% to 5% (basis not stated), then close all four legs",
+      "target": "not stated", "time_exit": "keep the trade only 17 days",
+      "adjustments": "BTC breaks the upper breakeven (about 68,483): hold, or move the short call from 64,000 to 72,000, or close the put pair (long 60,000 put and short 56,000 put) and bring it nearer ATM. BTC breaks the lower breakeven (about 52,874): hold if slow, or roll the 56,000 short put down to 50,000, or close the call side and use the freed margin to bring it nearer ATM.",
+      "reentry": "not stated", "days": "not stated", "sizing": "1 lot each leg; margin about 8.21 USD",
+      "market_conditions": "profits from a big move either way",
+      "claims": "demo: max profit 1.31 USD on 8.21 margin; breakeven 52,000 to 68,000 with BTC near 60,000",
+      "rules": [
+        {"kind": "expiry", "label": "long expiry", "tag": "E", "text": "Use the expiry more than 30 days out for the long legs.", "quote": "hamen sabase pahale jaanaa hai araaund 30 dej ke oopar vaalaa eksapaayaree", "t": "00:00:01"},
+        {"kind": "strike", "label": "long straddle", "tag": "E", "text": "Buy 1 lot of the ATM call and 1 lot of the ATM put (about 60,000 in the demo).", "quote": "aid d manee yaanee 60,000 men baaing karanaa hai van van lot", "t": "00:00:43"},
+        {"kind": "strike", "label": "short strangle", "tag": "E", "text": "In the expiry about 17 to 18 days out sell the call and the put 4000 points out of the money.", "quote": "lagabhag 17 too 18 dej kee eksapaayaree vaalaa opshan chen aur vahaan pe jaa ke hamen 4,000 points aaut oph d manee jaa ke seling karanaa hai", "t": "00:00:43"},
+        {"kind": "exit", "label": "17 days", "tag": "E", "text": "Keep the trade only 17 days.", "quote": "is tred ko aapako rakhanaa hai sirph 17 din", "t": "00:01:26"},
+        {"kind": "adjustment", "label": "up breach", "tag": "E", "text": "On a quick rise through the upper breakeven, exit the short call at 64,000 and sell the call at a higher strike (72,000).", "quote": "jo hamane kol sel kiyaa thaa, usako egjit karanaa hai aur ek haayar point pe kol ko sel karanaa hai", "t": "00:04:10"},
+        {"kind": "adjustment", "label": "down breach", "tag": "E", "text": "On a fast fall, exit the 56,000 short put and sell a put lower, at 50,000.", "quote": "usako aapako egjit kar denaa hai aur loar jaa ke 50,000 men jaa ke aapako ek sel karanaa hai", "t": "00:05:33"},
+        {"kind": "stop", "label": "3-5% stop", "tag": "E", "text": "Keep a stop loss of 3% to 5%.", "quote": "aur aapako ek stop los bhee rakhanaa hai. agar maarket bahut jyaadaa moovament kar jaae, vo aapake kanphart ke oopar hai. aap 3% too 5% kaheen", "t": "00:05:33"},
+        {"kind": "exit", "label": "close all", "tag": "E", "text": "At the stop, exit all four legs.", "quote": "to vahaan pe jaa ke aapako saaraa chaar legs jo hai egjit kar denaa hai", "t": "00:06:15"}
+      ],
+      "gaps": ["Stop basis (percent of what) is not stated and is left to 'your comfort' within 3 to 5%", "Every breach adjustment is optional with alternatives (hold / roll / close a side) and no choice rule", "Entry clock time and weekday not stated", "'17 days' equals the short expiry, so the short legs expire as the trade ends; whether the long legs are sold then is implied", "No profit target"],
+      "similar": "fvTfvYyFpdU (calendar strangle, but long near / short far there; here long far / short near)"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "list": 2, "row": 2,
+  "video": "Gad03TQJZ1k", "channel": "Crypto Options Academy", "title": "Bitcoin Option Strategy for Volatile Markets | With Powerful Adjustments", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Legs and strikes are stated (buy 1 ATM put, sell 7 puts 10,000 points out, 30+ day expiry) with an adjustment trigger, but there is no entry day or time and no exit, stop or hold-to-expiry rule; the adjustments are offered as several alternatives. Read fully (6 min).",
+  "gave": "BTC 30+ DTE put ratio spread: buy 1 ATM put, sell 7 puts 10,000 pts out; adjust only when BTC nears the short put (78-79k with BTC 91k); no exit",
+  "strategies": [
+    {
+      "name": "Delta BTC 30+ DTE: buy 1 ATM put, sell 7 puts 10,000 pts OTM (put ratio spread, 1:7); no exit stated",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "put ratio backspread-like 1:7 put structure (long ATM put, 7 short far puts)",
+      "legs": [
+        {"side": "buy", "type": "put", "strike": "at the money", "expiry": "more than 30 days to expiry", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "10,000 points out of the money", "expiry": "same expiry", "ratio": 7}
+      ],
+      "entry": "not stated (only the expiry: more than 30 days)",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated",
+      "adjustments": "only when the market approaches the short put (about 78,000 to 79,000 in the demo): buy back 2 to 3 of the 7 short puts; and/or roll the long put down 2000 to 4000 points; or convert to a ratio put spread by adding an ATM or slightly OTM put",
+      "reentry": "not stated", "days": "not stated", "sizing": "1 long, 7 short; 25x leverage in the demo (margin about 30.86 USD)",
+      "market_conditions": "call side risk free; put side wide breakeven",
+      "claims": "demo: max profit 18.51 USD on 30.86 margin (about 60%), 8.51 USD (27%) if BTC goes up, about 2 USD (38%? as printed) if sideways; downside breakeven 77,913 with BTC near 91,000",
+      "rules": [
+        {"kind": "strike", "label": "long ATM put", "tag": "E", "text": "Open the 30+ day expiry and buy 1 lot of the ATM put.", "quote": "aapako selekt karanaa hai mor den 30 dej too eksapaayaree vaalaa opshan chen aur vahaan pe jaake aapako baay karanaa hai van lot put opshan et d manee pe", "t": "00:00:03"},
+        {"kind": "strike", "label": "short puts", "tag": "E", "text": "Sell 7 lots of the put 10,000 points out of the money in the same expiry.", "quote": "usake baad aapako sel karanaa hai sevan lot put opshan. vahee sem eksapaayaree men 10,000 points aaut oph d manee jaake", "t": "00:00:03"},
+        {"kind": "adjustment", "label": "trigger", "tag": "E", "text": "Adjust only when the market approaches the short put; no other adjustment is needed.", "quote": "khaalee aapako edajastament tabhee karanaa hai agar maarket aapakee short put ko aproch kare", "t": "00:02:06"},
+        {"kind": "adjustment", "label": "buy back", "tag": "E", "text": "Buy back 2 to 3 of the 7 short puts to cut exposure.", "quote": "to saat men se do-teen lot aap baayabaik karake egjit kar sakate ho", "t": "00:00:45"},
+        {"kind": "adjustment", "label": "roll long put", "tag": "E", "text": "Roll the long put down 2000 to 4000 points to increase delta protection.", "quote": "rol daaun kar sakate ho baay 2000 too 4000 points too inkrees d deltaa protekshan", "t": "00:01:26"},
+        {"kind": "adjustment", "label": "level", "tag": "E", "text": "In the demo adjust when BTC comes to about 78,000 or 79,000.", "quote": "aapako edajastament tabhee karanaa hai jab maarket 78,000 yaa 79,000 ke aasapaas aataa hai", "t": "00:03:31"}
+      ],
+      "gaps": ["No entry day or clock time", "No exit, stop, target or hold-to-expiry statement", "Adjustments are alternatives with no choice rule, and 'approaches' is defined only by the demo levels 78,000 to 79,000", "Whether the buy-back, the roll or the conversion comes first is not said"],
+      "similar": "ejWqqeNeDVU (far OTM short puts with a long put in a longer expiry, put side only)"
+    }
+  ]
+}

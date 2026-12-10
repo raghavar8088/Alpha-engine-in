@@ -1,0 +1,35 @@
+{
+ "list": 2, "row": 38,
+ "video": "VVdHkJbddxo", "channel": "Quantsapp", "title": "Systematic Options Selling Strategies in Nifty/Banknifty", "language": "hi",
+ "verdict": "incomplete",
+ "why": "Read all 50 min (webinar, last 5 min is a product pitch). Teaches a next-day NIFTY selling framework: 14-day daily ATR range (about 200 points) around the current price, shifted by the recent trend, check reward-to-risk of at least 1:1, but entry time is expressly not tested, strikes end up being the Quantsapp tool's range and the exit is only stop at the range and a notification trail.",
+ "gave": "ATR (200 NIFTY points) range around the current price as the strike zone, skewed by the trend, sold for the next day, reward/risk at least 1:1",
+ "strategies": [
+  {
+   "name": "NIFTY next-day short call + short put at the daily 14 ATR range (about 200 points), shifted closer on the trend side",
+   "underlying_taught": "NIFTY", "market_origin": "NSE NIFTY options (Quantsapp Option Writer tool)",
+   "style": "selling", "structure": "short strangle",
+   "legs": [
+    {"side": "sell", "type": "call", "strike": "current price plus the range (ATR about 200 points), moved further away in an up-trend", "expiry": "next day (kal ke din ke lie); up to 5 days possible in the tool", "ratio": 1},
+    {"side": "sell", "type": "put", "strike": "current price minus the range (ATR about 200 points), moved closer in an up-trend", "expiry": "next day; up to 5 days possible in the tool", "ratio": 1}
+   ],
+   "entry": "not stated; he says he did not back-test any specific time (9:20 or 9:30)",
+   "stop": "loss if the range is hit (the call or put strike level), shown in the tool (example max loss about 5580 at one end)",
+   "target": "maximum profit if the market stays unchanged (example 4420) and reward/risk should be 1:1 or more",
+   "time_exit": "not stated",
+   "adjustments": "not stated", "reentry": "not stated", "days": "not stated", "sizing": "not stated",
+   "market_conditions": "a range forecast from ATR or Bollinger Band; the tool also uses open interest highest-OI levels",
+   "claims": "none given as results",
+   "rules": [
+    {"kind": "setup", "label": "ATR range", "tag": "E", "text": "Get the 14-day average true range of NIFTY on the daily chart; here 200 points up and down from the current price is the forecast range.", "quote": "to hamako e tee aar ne bataayaa kee 200 point kaa munh e sakataa hai maarket men to hamane kyaa kiyaa karant bhaav se", "t": "00:21:39"},
+    {"kind": "strike", "label": "trend skew", "tag": "E", "text": "Keep the same 200-point range but shift it: the put closer, the call further away, because the NIFTY is in a bullish pattern.", "quote": "meraa pat opshan kareeb ho gayaa aur meraa kal opshan door ho gayaa theek hai so let men jast theek hai", "t": "00:30:45"},
+    {"kind": "filter", "label": "reward to risk", "tag": "E", "text": "Prefers the strategy only when reward divided by risk at the range ends is 1:1 or above.", "quote": "agar 1:1 ke oopar aataa hai to theek hai abhee 1:1 naheen hai bat aaee em giving yoo kee agar 1:1 ke oopar aataa hai", "t": "00:20:41"},
+    {"kind": "expiry", "label": "next day", "tag": "I", "text": "Options are sold for the next day (the day after today's expiry day zero in the tool).", "quote": "kyaa ham yah donon kal aur pat opshan bechakar kyaa baajaar men paisaa kaam sakataa hai", "t": "00:09:14"},
+    {"kind": "stop", "label": "range hit", "tag": "I", "text": "Stop loss is when the market hits the range level; the tool shows the loss there.", "quote": "los theek hai yaanee kee aapakaa renj ke hit hone par aapako kitanaa nukasaan ho rahaa hai to vah 5580 theek hai", "t": "00:19:47"},
+    {"kind": "target", "label": "max profit", "tag": "I", "text": "Target is the maximum profit, if the market stays where it is.", "quote": "kitanaa maiksimam prophit dekh kaa rahe ho aap ye stretajee yaanee kee jyaadaa se jyaadaa agar aap kamaate ho", "t": "00:19:47"}
+   ],
+   "gaps": ["entry day and clock time (no time tested)", "exact strikes (the 17770 / 17000 range is from Quantsapp's proprietary tool)", "how much to shift the range with the trend", "stop loss in points or premium", "time exit", "what to do on a stop (no re-entry rule)", "position size", "Bollinger Band alternative as a second way to pick the range, with no default"],
+   "similar": "Quantsapp 7_UMsYTp4TU (ATR check); standard NIFTY 1-day short strangle"
+  }
+ ]
+}

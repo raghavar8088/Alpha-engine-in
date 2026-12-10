@@ -1,0 +1,95 @@
+{
+ "video": "6C35sMW6lsU",
+ "list": 2,
+ "row": 31,
+ "channel": "projectoption",
+ "title": "How to Make Money Selling Strangles | Options Trading Study",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Read all. A backtest of a fully specified rule set: monthly 16-delta SPY strangle, closed at a loss equal to the credit, otherwise held to expiration; the speaker favours this loss-taking approach over profit-taking only.",
+ "gave": "First trading day of month, SPY 16 delta short strangle in the standard cycle 43-52 DTE, stop at a loss of 100% of the credit, else hold to expiration",
+ "strategies": [
+  {
+   "name": "SPY monthly 16-delta short strangle, entered first trading day of the month, 43-52 DTE, stop at loss = 100% of credit, otherwise held to expiration",
+   "underlying_taught": "SPY",
+   "market_origin": "US, S&P 500 ETF (SPY) standard monthly options",
+   "style": "selling",
+   "structure": "short strangle",
+   "legs": [
+    {
+     "side": "sell",
+     "type": "call",
+     "strike": "delta near .16 (16 delta)",
+     "expiry": "standard expiration cycle of the following month, 43 to 52 days to expiration",
+     "ratio": 1
+    },
+    {
+     "side": "sell",
+     "type": "put",
+     "strike": "delta near .16 (16 delta)",
+     "expiry": "standard expiration cycle of the following month, 43 to 52 days to expiration",
+     "ratio": 1
+    }
+   ],
+   "entry": "first trading day of each month",
+   "stop": "close when the loss equals 100% of the credit (sold for $2, closed when the strangle price reaches $4)",
+   "target": "none in this approach, held to expiration",
+   "time_exit": "held to expiration if the loss limit is not hit",
+   "adjustments": "not stated",
+   "reentry": "next month's first trading day",
+   "days": "first trading day of each month",
+   "sizing": "not stated",
+   "market_conditions": "not stated",
+   "claims": "Backtest Jan 2007 to early 2017: loss-taking approach net profit about $6,100 and 71% success rate; profit-taking-only (close at 50% of max profit, else expiration) about $3,500 and 89% success, lost about $4,500 in 2008 vs about $750 for loss-taking.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "monthly entry",
+     "tag": "E",
+     "text": "Open on the first trading day of each month.",
+     "quote": "for our trade entry dates we used the first trading day of each month",
+     "t": "00:01:38"
+    },
+    {
+     "kind": "expiry",
+     "label": "43-52 DTE",
+     "tag": "E",
+     "text": "Use the standard expiration cycle of the following month, 43 to 52 days to expiration.",
+     "quote": "standard expiration Cycles in the following month which means the expiration cycle had 43 to 52 days to expiration",
+     "t": "00:02:20"
+    },
+    {
+     "kind": "strike",
+     "label": "16 delta",
+     "tag": "E",
+     "text": "Sell a call and a put, each near 16 delta.",
+     "quote": "a short strangle with 16 Delta calls and 16 Delta puts",
+     "t": "00:02:20"
+    },
+    {
+     "kind": "stop",
+     "label": "100% loss",
+     "tag": "E",
+     "text": "Close when the loss equals 100% of the maximum profit (the credit).",
+     "quote": "now the second management approach we tested was to close unprofitable strangles for NE 100% of the maximum profit potential",
+     "t": "00:03:05"
+    },
+    {
+     "kind": "exit",
+     "label": "hold to expiry",
+     "tag": "E",
+     "text": "If the loss limit is not reached, hold to expiration; no profit target.",
+     "quote": "closing losing strangles for a loss equal to the maximum profit potential or letting the trades run to expiration",
+     "t": "00:03:48"
+    }
+   ],
+   "gaps": [
+    "Exact delta tolerance not stated",
+    "Position size is one strangle",
+    "Fee and slippage not stated",
+    "Whether stop is checked on mid or closing prices not stated"
+   ],
+   "similar": "Standard 16-delta monthly short strangle (tastytrade style) with a 1x credit stop and no profit target"
+  }
+ ]
+}

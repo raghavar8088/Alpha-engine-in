@@ -1,0 +1,39 @@
+{
+"list": 2, "row": 21,
+"video": "OI7LU8IcH9Y", "channel": "Option Alpha", "title": "Is Gold (GLD) Reaching a Top? Here's My Trade Idea", "language": "en",
+"verdict": "ambiguous",
+"why": "Read all. A one-off discretionary bearish GLD call credit spread chosen because RSI and MACD look overstretched, picked from a platform filter list (20-45 DTE, probability of profit 60%+, EV, Alpha, width, % out of the money) sorted by Option Alpha's Alpha; the exact contract is a judgement and Alpha/EV are platform metrics, with filter numbers tried in turn.",
+"gave": "GLD bear call spread idea: 20-45 DTE, POP 60%+, width $3 or less, 2.5% or more out of the money, exit at 75% of credit or 1 day before expiry",
+"strategies": [
+{
+"name": "GLD bear call spread 20-45 DTE, 2.5%+ out of the money, width $3 or less, POP 60%+, close at 75% of credit or 1 day before expiry",
+"underlying_taught": "GLD", "market_origin": "US ETF options (Option Alpha trade ideas)",
+"style": "spread", "structure": "credit spread (bear call spread)",
+"legs": [
+{"side": "sell", "type": "call", "strike": "at least 2.5% out of the money, chosen from the filtered list", "expiry": "20 to 45 days", "ratio": 1},
+{"side": "buy", "type": "call", "strike": "spread no wider than $3", "expiry": "same", "ratio": 1}
+],
+"entry": "discretionary: when GLD looks overstretched on RSI and MACD; pick from the filtered list sorted by Alpha; limit order walked down from the mid",
+"stop": "none (he does not use a stop loss)", "target": "75% of the credit", "time_exit": "close one day before expiration",
+"adjustments": "may ladder into another position if GLD keeps rising", "reentry": "not stated",
+"days": "not stated", "sizing": "small position, about $300 or less of risk (spread $3 or less wide)",
+"market_conditions": "overstretched uptrend (RSI and MACD overbought)",
+"claims": "No results; he took the trade at about a 26 credit.",
+"rules": [
+{"kind": "setup", "label": "Overstretched", "tag": "E", "text": "Bearish view because GLD and its RSI and MACD are overstretched (no numeric thresholds).", "quote": "some of the te uh technical indicators I use like RSI and macd are super super overstretched", "t": "00:00:01"},
+{"kind": "strike", "label": "Bear call spread", "tag": "E", "text": "Use a call credit spread.", "quote": "I definitely want a call spread that's my Outlook on the market", "t": "00:02:08"},
+{"kind": "expiry", "label": "20-45 DTE", "tag": "E", "text": "Expirations 20 to 45 days out.", "quote": "I'll filter this down to uh 20 to 45 days", "t": "00:02:52"},
+{"kind": "filter", "label": "POP 60%", "tag": "E", "text": "Probability of profit at least 60%.", "quote": "I want something that's at least 60% right it's got to be high probability", "t": "00:03:34"},
+{"kind": "filter", "label": "EV and Alpha", "tag": "E", "text": "Expected value above 5 and Alpha above 2 (Option Alpha platform metrics).", "quote": "I filter for expected value more than five and Alpha more than two", "t": "00:03:34"},
+{"kind": "filter", "label": "Width $3", "tag": "E", "text": "Spread no wider than $3.", "quote": "I only want positions that are say let's let's say $3 wide or less", "t": "00:04:16"},
+{"kind": "strike", "label": "2.5% OTM", "tag": "E", "text": "Short strike at least about 2.5% out of the money.", "quote": "so let's back it down to about two and a half that gives us more Choice here", "t": "00:05:41"},
+{"kind": "filter", "label": "Reward/risk", "tag": "E", "text": "Filter for reward-to-risk of 35% or better.", "quote": "let's get anything 35% or lower out of here so we want to get some good reward to risk ratios", "t": "00:05:41"},
+{"kind": "target", "label": "75% profit", "tag": "E", "text": "Take profit at 75% of the credit.", "quote": "if I get 75% of the credit take it off", "t": "00:07:10"},
+{"kind": "exit", "label": "1 day before", "tag": "E", "text": "Close one day before expiration.", "quote": "if we get to one day before expiration just go ahead and close the position", "t": "00:07:10"},
+{"kind": "stop", "label": "No stop", "tag": "E", "text": "He does not use a stop loss.", "quote": "profit taking and stop loss which I don't have I don't use", "t": "00:09:22"}
+],
+"gaps": ["entry trigger is judgement of 'overstretched', no RSI or MACD levels", "which candidate from the filtered list is taken (sorted by Alpha, platform metric)", "reward/risk direction is ambiguously spoken ('35% or lower')", "Alpha and expected value are platform metrics", "clock time not stated"],
+"similar": "Generic 20-45 DTE out-of-the-money bear call credit spread; differs from the IWM put spread in YH7s8EwmB7c by being discretionary and bearish"
+}
+]
+}

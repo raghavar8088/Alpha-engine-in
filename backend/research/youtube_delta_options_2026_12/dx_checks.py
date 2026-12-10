@@ -1,4 +1,4 @@
-"""Checks of the Delta-options engine and the 23 strategies (run: python -I dx_checks.py [--real DIR]).
+"""Checks of the Delta-options engine and the strategies (run: python -I dx_checks.py [--real DIR] [--only IDS]).
 
 On a synthetic option chain (Black-Scholes prices with a bid/ask spread, Delta's expiry calendar and strike grids;
 the numbers mean nothing, only the mechanics are checked):
@@ -231,11 +231,16 @@ def main():
     ap.add_argument("--days", type=float, default=36)
     ap.add_argument("--step", type=int, default=300)
     ap.add_argument("--real", help="a PREMIUM_DATA_DIR with optchain_delta/ to smoke-run every book on")
+    ap.add_argument("--only", help="comma-separated ids (or id prefixes) to check, e.g. DXB-2,DXB-3,DXG-05")
     a = ap.parse_args()
+    only = [x.strip() for x in a.only.split(",")] if a.only else None
+    recs = {sid: r for sid, r in DS.STRATEGIES.items() if only is None or any(sid.startswith(o) for o in only)}
     t_start = time.time()
     problems = 0
     data = {}
     for und, seed in (("BTC", 11), ("XAUT", 12)):
+        if not any(r.und == und for r in recs.values()):
+            continue                                      # no book here: spare the memory (a long --days is large)
         snaps = synth(und, a.days, a.step, seed)
         chains = [E.Chain(s) for s in snaps]
         other = synth(und, a.days, a.step, 999)           # another future, for the look-ahead check
@@ -243,7 +248,7 @@ def main():
     print(f"synthetic chains: {a.days} days every {a.step}s ({time.time() - t_start:.0f}s)")
     start_t = T0 + 3600
     print(f"{'book':7} {'trades':>6} {'win':>4}  reasons")
-    for sid, rec in DS.STRATEGIES.items():
+    for sid, rec in recs.items():
         snaps, chains, by_t, other = data[rec.und]
         engs = run(rec, snaps, start_t, chains)
         trades = all_trades(engs)
@@ -297,7 +302,7 @@ def main():
                             snaps.append(sn)
             snaps.sort(key=lambda x: x["t"])
             print(f"recorded {und}: {len(snaps)} snapshots")
-            for sid, rec in DS.STRATEGIES.items():
+            for sid, rec in recs.items():
                 if rec.und != und or not snaps:
                     continue
                 engs = run(rec, snaps, snaps[0]["t"])

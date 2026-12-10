@@ -1,0 +1,9 @@
+{
+  "list": 2, "row": 34,
+  "video": "LIItjS6pXQI", "channel": "Outlier Trading", "title": "My Top 4 Option Trading Strategies", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. A survey of his four structures (covered strangle, ratio diagonal, short strangle 0DTE); the 0DTE strangle gives a 10 to 35 delta range (about 25) but entry is 'at different points throughout the day' and no exit or stop is stated.",
+  "gave": "an overview of profit mechanisms and four structures: covered strangle, ratio call diagonal, SPX 0DTE short strangle at about 25 delta (sometimes with wings)",
+  "strategies": [],
+  "unused": "0DTE strangle: 'somewhere in the range of a 10 delta to 35 delta typically around 25 delta'; no entry time rule, stop, target or exit"
+}

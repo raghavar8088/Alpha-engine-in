@@ -1,0 +1,52 @@
+{
+  "video": "TGgAe6aJxUg", "list": 2, "row": 1, "channel": "P R Sundar",
+  "title": "Long Term BITCOIN Trading Strategy - EASY Money Between 24K to 61K!",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. The September BTC call-ratio plus put-sell structure is fully specified by strikes and quantities with spot about 39.6K, but no stop, target or hold-to-expiry rule is stated (only 'following it up until the end of September'), and entry is a range-bound bullish view.",
+  "gave": "BTC September expiry on Delta Exchange at spot about 39.6K: buy 200 of the 35K call, sell 800 of the 55K call, sell 200 of the 20K put, sell 400 of the 25K put; breakevens about 24.6K to 62.5K; no exit.",
+  "strategies": [
+    {
+      "name": "BTC September expiry, buy 35K call x200 / sell 55K call x800 / sell 25K put x400 / sell 20K put x200 at spot ~39.6K; low IV; no exit stated",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (USD prices, option chain with June and September expiries)",
+      "style": "hedged_selling",
+      "structure": "1:4 call ratio spread plus short puts",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "35,000 (about 5,000 points in the money, spot 39,576)", "expiry": "September (about 5 months)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "55,000 (about 15,000 out of the money)", "expiry": "September", "ratio": 4},
+        {"side": "sell", "type": "put", "strike": "25,000 (about 15,000 out of the money)", "expiry": "September", "ratio": 2},
+        {"side": "sell", "type": "put", "strike": "20,000", "expiry": "September", "ratio": 1}
+      ],
+      "entry": "Recorded day (about 1.5 months before June expiry, when September options were newly listed); chosen because IV is low (65-70) and he is range-bound bullish. No clock time.",
+      "stop": "not stated",
+      "target": "not stated",
+      "time_exit": "He says he may follow the position up until the end of September; no explicit exit.",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "200 / 800 / 200 / 400 units; margin not shown because margin benefit needed existing positions squared off; extra short calls (600) matched by short puts (400 + 200).",
+      "market_conditions": "Low implied volatility (65-70 vs earlier 120-130), BTC range-bound between 35,000 and 45,000, bullish bias; expects 35K-55K range.",
+      "claims": "Profit from about 24,600 to 62,500 at expiry (strategy builder); 'nice strategy' with fantastic premiums.",
+      "rules": [
+        {"kind": "setup", "label": "low IV buy+sell", "tag": "E", "text": "With low IV, avoids short straddles/strangles and uses a mix of bought and sold options, since buy and sell premiums are both cheap.", "quote": "short straddle you do it when the IV is very high when the IV is very low option premiums will be low", "t": "00:02:12"},
+        {"kind": "expiry", "label": "September", "tag": "E", "text": "Uses the newly listed September expiry.", "quote": "they open up September expiry so maybe I thought", "t": "00:00:04"},
+        {"kind": "setup", "label": "spot ref", "tag": "E", "text": "BTC spot about 39,576, 5,000 points in the money means a strike near 35,000.", "quote": "Bitcoin is closer to 40,000 when it is closer to 40,000 let us say 5,000 point in the money you buy an option", "t": "00:02:54"},
+        {"kind": "strike", "label": "call ratio", "tag": "E", "text": "Buy the in-the-money call and sell the call 15,000 out of the money at 1 to 4.", "quote": "so you see it works out to be almost 1 is 4 see where is 1 is 11", "t": "00:03:40"},
+        {"kind": "strike", "label": "puts", "tag": "E", "text": "Sell the 20,000 put x200 and the 25,000 put x400.", "quote": "55,000 call option we sold 800 quantity price 97.5 okay so 1 is to 4 20,000 put option we sold 200 quantity price 340", "t": "00:06:32"},
+        {"kind": "strike", "label": "buy call leg", "tag": "E", "text": "Bought the 35,000 call, 200 units.", "quote": "so first one we have taken is 35,000 call option so we have done 200 quantity we bought it price at which we bought is 8512 point5", "t": "00:05:42"},
+        {"kind": "risk", "label": "put sizing", "tag": "E", "text": "Excess 600 short calls are matched by 600 short puts, split 400 at 25,000 and 200 at 20,000 to avoid one strike.", "quote": "so that's why I put 400 at 25,000 200 at 20,000 so I may be following it up with you this strategy until the end of September", "t": "00:09:14"},
+        {"kind": "setup", "label": "bullish range", "tag": "E", "text": "Expects range-bound move from 35,000 to 55,000 with a bullish view.", "quote": "I'm expecting a range bound move from 35,000 to 55,000 and of course if it goes higher we will be making more profit", "t": "00:07:53"}
+      ],
+      "gaps": [
+        "No stop, target, time exit or explicit hold-to-expiry; only 'following it up until the end of September'.",
+        "Entry has no objective condition; it is the recording day plus a range-bound/bullish view and low IV.",
+        "Exact September expiry date not given.",
+        "No numeric IV threshold for 'low IV' (he mentions IV about 65-70 versus 120-130 earlier).",
+        "Strike distances are absolute prices, relation to spot only 5K ITM and 15K OTM from the worked example.",
+        "Quoted fill prices are inconsistent in the captions (97.5 vs 1,897 for the 55K call)."
+      ],
+      "similar": "Same idea as AkMcae6Z3ts (buy ITM call, sell more far OTM calls plus short puts); here 1:4 and no put purchase."
+    }
+  ]
+}

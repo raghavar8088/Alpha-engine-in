@@ -1,0 +1,41 @@
+{
+  "list": 2, "row": 45,
+  "video": "K0nfhVjzzFQ", "channel": "Aeromir", "title": "Using Excel to Simplify Order Entry for a Breakeven Iron Condor", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read all 14 minutes. Gives short legs 5-15 delta, SPX, a stop and profit-target mechanic around the credit, but never states the entry time of day, the expiry (0DTE appears only as 'day training strategy' and the description), which delta pair to pick, or a time exit; it is mainly a spreadsheet demonstration.",
+  "gave": "John Einar's Breakeven Iron Condor on SPX: short legs 5-15 delta, when one spread's price reaches the credit take that whole side off; 35 cent closing order and stop orders on each side in thinkorswim",
+  "strategies": [
+    {
+      "name": "SPX Breakeven Iron Condor: shorts 5-15 delta, close the tested spread at the credit received (day trade)",
+      "underlying_taught": "SPX",
+      "market_origin": "US (SPX options, thinkorswim)",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "short leg between 5 and 15 delta (example 8 delta)", "expiry": "not stated (a day trading strategy, 5 expirations a week)", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "wing width chosen on the sheet (example 25 wide: 4045 long, 4070 short; 20 or 15 also shown)", "expiry": "same as short", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "short leg between 5 and 15 delta", "expiry": "same as the put side", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "wing width chosen on the sheet (example 4190 short, 4215 long)", "expiry": "same as short", "ratio": 1}
+      ],
+      "entry": "not stated (a day-trading entry; John's 588 trades were about 3 a day)",
+      "stop": "On each spread, a stop at 5 or 10 cents below the fill (credit) price; example $2.10 credit, stop-limit at $1.90 / limit $1.95, market order at $2.00",
+      "target": "Closing order at a small debit such as 35 cents on the whole condor (example: $2.10 credit, $1.75 profit)",
+      "time_exit": "not stated ('you can close it later in the day if you want to')",
+      "adjustments": "Once one side is closed at about the credit, the other spread remains as a put spread (or call spread)",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "Average buying power of 12 to 15 thousand dollars in the write-up",
+      "market_conditions": "not stated",
+      "claims": "John Einar's April-December 2022: 588 trades, $9,000 after commissions, about 41% winners and 59% losers, average winner 2.5 times average loser, a minus one-times-credit loss about 3% of the time",
+      "rules": [
+        {"kind": "strike", "label": "Short 5-15 delta", "tag": "E", "text": "Short legs between 5 and 15 delta.", "quote": "the Delta range is the short legs are between 5 and 15 Delta", "t": "00:04:13"},
+        {"kind": "stop", "label": "Take side off at credit", "tag": "E", "text": "When one spread's price rises to about the credit received, close that whole side.", "quote": "this portion and that becomes just around two dollars you're gonna just take the whole thing this whole site off", "t": "00:02:06"},
+        {"kind": "stop", "label": "Stop 5-10c below fill", "tag": "E", "text": "Stop set 5 or 10 cents below the fill price of the condor.", "quote": "So to stop I do it five or ten cents below the fill price", "t": "00:06:29"},
+        {"kind": "target", "label": "35 cents", "tag": "I", "text": "A closing order on the whole condor at about 35 cents.", "quote": "that just takes us out of the Condor decreases down to a certain price and you could do that you know maybe say uh 35 cents", "t": "00:05:46"},
+        {"kind": "stop", "label": "OCO stop on spread", "tag": "I", "text": "On each side, an order that triggers at 1.90 to close the spread at 1.95, market at 2.00, one cancels the other.", "quote": "the stop is gonna wait until the price of the put spread gets to a dollar ninety and once it does that it'll put in an order to close that put spread at 1.95", "t": "00:07:53"}
+      ],
+      "gaps": ["Entry clock time not stated", "Expiry never stated in speech (0DTE only from the video description)", "Which short delta pair within 5-15 to pick (he picks by credit, 1.00-1.25 or 'about a dollar')", "Wing width fixed at 25 in the example but 20/15/10 are shown as options with no default", "Whether the 35 cent profit order is part of John's method or his optional example", "No time exit stated", "Stop price is relative to the credit he got and the total credit, not clearly the spread's own credit"],
+      "similar": "Resembles HEMNjxnC52I (Tachyon) as an SPX 0DTE iron condor, but this one has intraday stops instead of holding to settlement"
+    }
+  ]
+}

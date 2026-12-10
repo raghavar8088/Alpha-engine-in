@@ -1,0 +1,42 @@
+{
+  "video": "g_vbR6oHz3s", "list": 2, "row": 42,
+  "channel": "In The Money by Zerodha",
+  "title": "Seven Years of the 9:20 Straddle – Past, Present, and Future | In The Money by Zerodha",
+  "language": "en",
+  "verdict": "complete",
+  "why": "States the 9:20 straddle fully: sell an at-the-money straddle at 9:20 a.m., 20% stop on each leg, square off at 3:20 p.m., and walks through a 2019-2025 backtest of exactly those rules by DTE. Read the whole transcript (18 min). Expiry choice is by DTE (4DT to 0DT), no default.",
+  "gave": "NIFTY 9:20 a.m. ATM short straddle, 20% stop on each leg, close 3:20 p.m., backtested per days-to-expiry; edge best on 0DT and recently 2DT.",
+  "strategies": [
+    {
+      "name": "NIFTY 9:20 a.m. ATM short straddle, 20% stop on each leg, close at 3:20 p.m., weekly expiry by DTE",
+      "underlying_taught": "NIFTY",
+      "market_origin": "NSE India index options (weekly expiry)",
+      "style": "selling",
+      "structure": "short straddle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money (same strike as the put)", "expiry": "the expiry the DTE refers to; tested separately for 4DT, 3DT, 2DT, 1DT and 0DT", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "at the money (same strike as the call)", "expiry": "same as the call", "ratio": 1}
+      ],
+      "entry": "9:20 a.m. (Indian market time) each day",
+      "stop": "20% above entry premium on each leg separately (example: call sold at 100 stops at 120, put sold at 120 stops at 144)",
+      "target": "none stated",
+      "time_exit": "square off around 3:20 p.m.",
+      "adjustments": "none; the speaker lists variations to test (combined-premium or MTM stops, trailing stops, fixed-premium strangles, later entry such as 12:20, volatility filter) but does not teach them as the method",
+      "reentry": "not stated",
+      "days": "tested on each of the days 4DT to 0DT separately; 4DT and 3DT did not work, 2DT and 0DT worked in recent years",
+      "sizing": "backtest used five lots, lot size normalised to 75; not viable up to five lots because of costs",
+      "market_conditions": "worked best in a falling-India-VIX year like 2021; edge reduced since 2023 with lower implied volatility and higher margins",
+      "claims": "Seven-year backtest net of costs Rs 20 per order and 0.25% slippage per leg: strong 2019, 2022; weak 2023; mellow positive 2024 and 2025; 0DT most consistent, 2DT emerging",
+      "rules": [
+        {"kind": "entry", "label": "9:20 entry", "tag": "E", "text": "At 9:20 a.m. sell an at-the-money call and put at the same strike with a 20% stop on each leg.", "quote": "At 9:20 a.m., you sell an addin straddle, one call and one put at the same strike with a 20% stop loss on each leg.", "t": "00:02:07"},
+        {"kind": "stop", "label": "20% leg stop", "tag": "E", "text": "Each leg's stop is 20% above its entry price.", "quote": "Then you set stop losses at 20% above your entry.", "t": "00:02:07"},
+        {"kind": "exit", "label": "3:20 square off", "tag": "E", "text": "Run until stops hit or square off around 3:20 p.m.", "quote": "You let the trade run until either or both stop losses a hit or you square it off around 3:20 p.m.", "t": "00:02:07"},
+        {"kind": "expiry", "label": "DTE by day", "tag": "E", "text": "Backtest is split by days to expiry from 4DT to 0DT, to avoid weekday and expiry-day-shift issues.", "quote": "I have chosen to test it DT- wise to avoid any day of the week issues due to holidays", "t": "00:08:29"},
+        {"kind": "entry", "label": "backtest rules", "tag": "E", "text": "Backtest rule set for every DTE: ATM straddle at 9:20, 20% stop-loss on each leg, close everything at 3:20 p.m.", "quote": "we sell an at the minute straddle at 9:20 a.m. Put a 20% stop-loss on each leg and then simply close everything at 3:20 p.m.", "t": "00:09:11"},
+        {"kind": "filter", "label": "skip 3-4 DTE", "tag": "E", "text": "The 4DT and 3DT days did not work; 2DT worth exploring, 0DT working.", "quote": "So that takes 2 days off the table. 4DT and 3DT just don't cut it.", "t": "00:12:13"}
+      ],
+      "gaps": ["Weekly expiry used per DTE is not explicit beyond DTE counts; no default DTE chosen", "ATM strike rounding rule not stated", "No profit target", "Whether a stopped leg is re-entered is not stated", "Whether the stop is checked on last price or ask is not stated", "Time zone implied Indian market (IST)"],
+      "similar": "Sensex 0DTE straddle basket (bhDftVkZGaY): same idea with 6 entry times and 50% stop"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "list": 2, "row": 2,
+  "video": "xrm4mBsFVVY", "channel": "Crypto Options Academy", "title": "Bitcoin Daily Expiry Option Buying Strategy | Benefit from Proper Money Management", "language": "hi",
+  "verdict": "complete",
+  "why": "States entry (every day, 4 to 5 hours before the daily expiry), legs (buy the call 1000 above and the put 1000 below spot, 50 lots), no adjustments, and the held-to-expiry payoff is the worked case (max loss the premium, profit only past 1000 points). Exit is never said in a sentence, so it is tagged I. Read fully (5 min).",
+  "gave": "BTC daily long strangle: every day 4-5 hours before expiry buy the call 1000 pts above spot and the put 1000 below, 50 lots, no adjustments, held to expiry",
+  "strategies": [
+    {
+      "name": "Delta BTC daily long strangle: buy call 1000 above spot + put 1000 below spot, 50 lots, 4-5 h before daily expiry, held to expiry, no adjustments",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "buying", "structure": "long strangle",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "1000 points above spot", "expiry": "daily expiry, 4 to 5 hours away", "ratio": 50},
+        {"side": "buy", "type": "put", "strike": "1000 points below spot", "expiry": "daily expiry, 4 to 5 hours away", "ratio": 50}
+      ],
+      "entry": "every day, 4 to 5 hours before the expiry",
+      "stop": "none: no adjustment; maximum loss is the premium paid (about 3 USD)", "target": "not stated", "time_exit": "held to expiry (inferred from the payoff and from 'the premium paid is the maximum loss')",
+      "adjustments": "none",
+      "reentry": "not stated", "days": "every day", "sizing": "50 lots; about 3 USD of premium risked each day",
+      "market_conditions": "captures large moves on volatile days; small loss on flat days",
+      "claims": "30-day assumption: 14 days flat (-3 USD each = -42), 7 days with a 2000 point move (+45 each = +315), 2 days with larger moves (+90 each = +180) gives about 453 USD for about 90 USD spent",
+      "rules": [
+        {"kind": "entry", "label": "timing", "tag": "E", "text": "Enter every day 4 to 5 hours before the expiry.", "quote": "har roj chaar se paanch ghantaa pahale aapako entar karanaa hai", "t": "00:02:06"},
+        {"kind": "strike", "label": "strikes", "tag": "E", "text": "Buy the call 1000 points above spot and the put 1000 points below spot, 50 lots.", "quote": "aapako baay karanaa hai kol saaid men 1000 points abav d spot end 1000 points bilo d spot. 50 lots aapako lenaa hai", "t": "00:02:06"},
+        {"kind": "expiry", "label": "daily", "tag": "E", "text": "Open the daily expiry and buy when it is 4 to 5 hours from expiry.", "quote": "delee eksapaayaree opan karanaa hai aur phor too phaaiv aavars ke beech men hamen jo hai opshan baaing", "t": "00:00:01"},
+        {"kind": "adjustment", "label": "none", "tag": "E", "text": "There is no adjustment.", "quote": "50 lots aapako lenaa hai aur edajastament isamen koee naheen hai", "t": "00:02:06"},
+        {"kind": "exit", "label": "to expiry", "tag": "I", "text": "The trade is held to the expiry payoff: loss is the premium paid and profit starts only beyond 1000 points.", "quote": "maiksimam los jaise ki main bataayaa preemiyam ped hai aur brek ivan aapakaa tabhee hotaa hai jab maarket 1000 point aaut oph d manee moov karen", "t": "00:02:46"}
+      ],
+      "gaps": ["No sentence says when the position is closed; hold to expiry is inferred from the payoff diagram", "Lot size: one spoken line says 'tee lots' (three) and another 50 lots; premium of 3 USD matches the money-management example", "Premium paid depends on the chain (about 3 USD in the demo)", "Entry clock: daily expiry is 17:30 IST so 4 to 5 hours before is about 12:30 to 13:30 IST (not said)"],
+      "similar": "Opposite of 4M5ew2MtC0g's short strangle; the long wing there is straddle"
+    }
+  ]
+}

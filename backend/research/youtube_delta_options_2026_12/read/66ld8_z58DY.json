@@ -1,0 +1,26 @@
+{
+  "video": "66ld8_z58DY", "list": 2, "row": 19, "channel": "OptionStrat", "title": "GLD Trade Update: Fixing Downside Risk Fast", "language": "en",
+  "verdict": "incomplete",
+  "why": "An update on an already open GLD skewed iron condor: shows one discretionary adjustment (close the put leg and re-open it nearer the money once the trade is up about 12%) with no strikes, trigger level or entry. Read the whole transcript.",
+  "gave": "adjustment of an open GLD skewed iron condor: close the two put strikes and re-open closer to the market, cutting max loss from 187 to 85",
+  "strategies": [
+    {
+      "name": "GLD skewed iron condor adjustment: close put spread and re-open closer to the money when trade is up about 12%",
+      "underlying_taught": "GLD",
+      "market_origin": "US GLD options (OptionStrat paper trade)",
+      "style": "hedged_selling",
+      "structure": "skewed iron condor (adjustment only)",
+      "legs": [],
+      "entry": "not stated (the original trade is in another video)",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated",
+      "adjustments": "when the trade is working, close the two put strikes and open a put spread closer to the current market",
+      "reentry": "not stated", "days": "not stated", "sizing": "not stated", "market_conditions": "gold bounced off about the 400 range",
+      "claims": "max loss cut from 187 to 85, max profit about 312-315",
+      "rules": [
+        {"kind": "adjustment", "label": "roll up", "tag": "E", "text": "Close the two put strikes and open them closer to the current market after the trade is in profit.", "quote": "I will close out these two strikes, essentially this whole leg here, then I'll move it closer to the current market.", "t": "00:00:46"}
+      ],
+      "gaps": ["original entry and strikes not given", "adjustment trigger is a judgement (trade is working)", "new strikes not stated", "no exit"],
+      "similar": "fh5FQ5ETEOY continues this same trade"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "list": 2, "row": 9,
+  "video": "hnD_0TwHyIw", "channel": "Bybit", "title": "How to Place an Options Order | Bybit 101", "language": "zh",
+  "verdict": "blocked",
+  "why": "captions in Chinese: the quotes cannot be checked",
+  "gave": "Title-only note: by title and description it is a Bybit order-entry tutorial (USDC options, calls and puts, strike, expiry, in-the-money, buying an order), so no trading method.",
+  "strategies": []
+}

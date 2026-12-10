@@ -1,0 +1,30 @@
+{
+ "list": 2, "row": 38,
+ "video": "7_UMsYTp4TU", "channel": "Quantsapp", "title": "Simple Option Selling Strategies | #optionsellingstrategies", "language": "en",
+ "verdict": "incomplete",
+ "why": "Read all 11 min. Gives a selection guide (sell straddles close to expiry, strangles far from expiry, check the strategy's break-even range against the 14-day daily ATR) but no entry time, no stop rule and no target or exit.",
+ "gave": "straddle when close to expiry, strangle when far from expiry, break-evens should cover the 14-day daily ATR (about 200 NIFTY points)",
+ "strategies": [
+  {
+   "name": "NIFTY short straddle near expiry / short strangle far from expiry, strikes widened until the range covers the daily 14 ATR",
+   "underlying_taught": "NIFTY", "market_origin": "NSE NIFTY weekly and monthly options (Quantsapp)",
+   "style": "selling", "structure": "short straddle or short strangle",
+   "legs": [
+    {"side": "sell", "type": "call", "strike": "ATM (example 17,400) near expiry; OTM (example 17,600) far from expiry", "expiry": "closest weekly near expiry; monthly when far", "ratio": 1},
+    {"side": "sell", "type": "put", "strike": "ATM (example 17,400) near expiry; OTM (example 17,100) far from expiry", "expiry": "closest weekly near expiry; monthly when far", "ratio": 1}
+   ],
+   "entry": "not stated", "stop": "not stated (he mentions a stop of 25 or 22 rupees on a 13 rupee strangle premium only as a point that it gets hit often)", "target": "not stated", "time_exit": "not stated",
+   "adjustments": "not stated", "reentry": "not stated", "days": "not stated", "sizing": "not stated",
+   "market_conditions": "a strategy is worth it if its profit range beats the average NIFTY range",
+   "claims": "none",
+   "rules": [
+    {"kind": "setup", "label": "near expiry straddle", "tag": "E", "text": "Close to expiry prefer writing straddles (ATM).", "quote": "second thing if you are closer to the expiry prefer writing students okay you will prefer writing status number one", "t": "00:07:03"},
+    {"kind": "setup", "label": "far expiry strangle", "tag": "E", "text": "Far from expiry (monthly) prefer strangles.", "quote": "so instead of that prefer selling strangles when you are far away from the expiry", "t": "00:08:24"},
+    {"kind": "filter", "label": "ATR range", "tag": "E", "text": "Use the 14-period ATR on the daily chart of NIFTY; the strategy's profit range should cover it, otherwise widen strikes.", "quote": "it is a 14 period I do it on a daily chart so do it on a daily chart generally because you are writing option", "t": "00:09:13"},
+    {"kind": "strike", "label": "widen", "tag": "E", "text": "If the range does not cover the ATR, move to more out-of-the-money options.", "quote": "if not I will keep on shifting my range broader and broader okay how can I do it I can do it simple", "t": "00:09:53"}
+   ],
+   "gaps": ["entry day and clock time", "stop loss rule", "profit target or exit time", "how many days counts as close to expiry", "straddle/strangle strike distance", "position size"],
+   "similar": "Quantsapp VVdHkJbddxo (ATR range for strike choice); 3PMvsNrjBoU"
+  }
+ ]
+}

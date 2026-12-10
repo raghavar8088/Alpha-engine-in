@@ -14,7 +14,8 @@ import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { SOURCE_LABEL, type Account, type Summary } from "./PaperDesk";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
-import { DAYS_NOTE, DXO_START, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
+import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
+import { DX_STARTS } from "./deltaOptionsStarts";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
 import { DeltaAddPick, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
@@ -388,11 +389,21 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   return (
     <div className="sg-seg">
       <p className="sg-note">{def.note}</p>
-      {study === "youtube_delta_options" ? (
-        <div className="ps-banner pd-wait" role="status">
-          <span className="ps-pill ps-pill-neutral">Since {istTime(Date.parse(DXO_START) / 1000)} IST</span>
-          <span>{`These option strategies trade forward from ${istTime(Date.parse(DXO_START) / 1000)} IST on Delta Exchange India's real ${seg === "gold" ? "XAUT" : "BTC"} option quotes, recorded every minute by the desk (best bid and ask of every strike); nothing before that is back-filled, and none of them was backtested.`}</span>
-        </div>
+      {study === "youtube_delta_options" ? ((() => {
+        // A start per list of the owner's (deltaOptionsStarts.ts, the desk's settings.dxo_start): DXG- gold, DXB- bitcoin.
+        const own = Object.entries(DX_STARTS).filter(([id]) => id.startsWith(seg === "gold" ? "DXG-" : "DXB-"));
+        const starts = [...new Set(own.map(([, t]) => t))].sort();
+        const at = (t: string) => `${istTime(Date.parse(t) / 1000)} IST`;
+        const from = starts.length > 1
+          ? `from their list's start (${starts.map((t) => `${own.filter(([, x]) => x === t).length} from ${at(t)}`).join(", ")})`
+          : `from ${starts.length ? at(starts[0]) : "their start"}`;
+        return (
+          <div className="ps-banner pd-wait" role="status">
+            <span className="ps-pill ps-pill-neutral">Since {starts.length ? at(starts[0]) : "start"}</span>
+            <span>{`These option strategies trade forward ${from} on Delta Exchange India's real ${seg === "gold" ? "XAUT" : "BTC"} option quotes, recorded every minute by the desk (best bid and ask of every strike); nothing before that is back-filled, and none of them was backtested.`}</span>
+          </div>
+        );
+      })()
       ) : seg === "crypto" && btcStart ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">Since {istTime(btcStart)} IST</span>

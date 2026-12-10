@@ -1,0 +1,41 @@
+{
+  "list": 2, "row": 2,
+  "video": "Z6xJx177cUM", "channel": "Crypto Options Academy", "title": "Bitcoin Option Selling Strategy for Volatile Markets | Smart Adjustments", "language": "hi",
+  "verdict": "complete",
+  "why": "States the expiry (30 days to expiry, long wings in the 60 day), every leg, a roll adjustment, a time exit (do not hold the final 3 days) and a loss exit (30 to 35% of maximum possible margin). Entry has no clock time, only the 30-day chain. Read fully (6 min).",
+  "gave": "BTC 30-day short straddle (3 lots) + short strangle 8000 out (4 lots) with 3 long call and 3 long put 5000 out in the 60-day expiry; exit 3 days before expiry or at a 30-35% margin loss",
+  "strategies": [
+    {
+      "name": "Delta BTC, 30 DTE: sell 3 ATM call+put, sell 4 call+put 8000 out, buy 3 call+put 5000 out in 60 DTE; exit before last 3 days or at 30-35% of max margin lost",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "short straddle + short strangle hedged with longer-dated long strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money", "expiry": "30 days to expiry", "ratio": 3},
+        {"side": "sell", "type": "put", "strike": "at the money", "expiry": "30 days to expiry", "ratio": 3},
+        {"side": "sell", "type": "call", "strike": "8000 points out of the money", "expiry": "30 days to expiry", "ratio": 4},
+        {"side": "sell", "type": "put", "strike": "8000 points out of the money", "expiry": "30 days to expiry", "ratio": 4},
+        {"side": "buy", "type": "call", "strike": "5000 points out of the money", "expiry": "next option chain, 60 days to expiry", "ratio": 3},
+        {"side": "buy", "type": "put", "strike": "5000 points out of the money", "expiry": "next option chain, 60 days to expiry", "ratio": 3}
+      ],
+      "entry": "open on the 30 days to expiry option chain; no clock time or weekday stated",
+      "stop": "exit all if total loss reaches 30 to 35% of the maximum possible margin",
+      "target": "not stated", "time_exit": "do not hold the final 3 days: exit before them",
+      "adjustments": "BTC runs up very fast: close the ATM put side, and roll up the call spread he built (the short call 8000 out and the long call 5000 out) by exiting it and re-creating it at higher prices. BTC falls sharply: close the ATM call side and roll down the put spreads.",
+      "reentry": "not stated", "days": "not stated", "sizing": "3 / 4 / 3 lots; 10x leverage in the demo",
+      "market_conditions": "volatile markets, multiple expiry hedging",
+      "claims": "demo: max profit 24.69 USD on about 145 margin (17%), about 8 to 9% if half; breakeven 97500 to 78800 with BTC at 88000",
+      "rules": [
+        {"kind": "expiry", "label": "short expiry", "tag": "E", "text": "Sell legs are in the 30 days to expiry option chain.", "quote": "sabase pahale aapako selekt karanaa hai 30 dej too eksapaayaree vaalaa opshan chen", "t": "00:00:02"},
+        {"kind": "strike", "label": "ATM straddle", "tag": "E", "text": "Sell 3 lots of the ATM call and 3 lots of the ATM put.", "quote": "sel karanaa hai teen lot bitakoin kee kol opshan et d manee pe", "t": "00:00:02"},
+        {"kind": "strike", "label": "short wings", "tag": "E", "text": "Sell 4 lots of the call and 4 lots of the put 8000 points out of the money.", "quote": "sel karanaa hai chaar lot bitakoin kee kol opshan 8000 points aaut oph d manee jaake", "t": "00:00:02"},
+        {"kind": "strike", "label": "long hedge", "tag": "E", "text": "In the 60 day expiry buy 3 lots of the call and 3 lots of the put 5000 points out of the money.", "quote": "vahaan pe jaake aapako baay karanaa hai teen lot bitakoin kee kol opshan 5000 points aaut oph d manee jaake", "t": "00:00:44"},
+        {"kind": "adjustment", "label": "fast up move", "tag": "E", "text": "When BTC runs up very fast, close the ATM put side and roll up the call spread to higher prices.", "quote": "jo put saaid kee aid d manee hai usako aapako kloj kar denaa hai aur jo hai aap jo hai", "t": "00:00:44"},
+        {"kind": "adjustment", "label": "sharp down move", "tag": "E", "text": "When BTC falls sharply, close the ATM call side and roll down the put spreads.", "quote": "bitakoin agar neeche girataa hai bahut shaarpalee aapako kol saaid ko kloj karanaa hai jo et d manee vaalaa", "t": "00:01:25"},
+        {"kind": "exit", "label": "last 3 days", "tag": "E", "text": "Do not hold into the final 3 days before expiry; exit before.", "quote": "is stretajee ko phaainal 3 din tak aapako hold naheen karanaa hai", "t": "00:01:25"},
+        {"kind": "stop", "label": "30-35% loss", "tag": "E", "text": "Exit everything if the total loss reaches 30 to 35% of the maximum possible margin.", "quote": "agar aapake total los 30 too 35% oफ़ maiksimam", "t": "00:01:25"}
+      ],
+      "gaps": ["No clock time or weekday for entry", "'Very fast' / 'sharply' move thresholds are not defined", "Roll-up strikes ('higher price') not given; the call-spread legs are named 'point number three to point number six' in the captions, which is unclear (presumably legs 3 and 6 of the list)", "No profit target stated", "'Maximum possible margin' loss base not defined precisely"],
+      "similar": "_u2vRKoDFfg (30-day ATM straddle with far wings and protection)"
+    }
+  ]
+}

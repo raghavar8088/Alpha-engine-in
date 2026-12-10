@@ -1,0 +1,43 @@
+{
+  "list": 2, "row": 4,
+  "video": "lHG0MWZBrog", "channel": "Ganesh Sharma", "title": "सिर्फ BTC Hold मत करो! 🔥 Bitcoin Covered Call Strategy Explained", "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all 33 min. A covered call (hold spot BTC, sell one OTM call of equal quantity, about 28-30 days, hold to expiry) but entry depends on 'when my analysis says the market will be sideways', which is never defined, and the strike is only 'any OTM strike' (83,20,000 is just his example). Also needs a spot BTC leg.",
+  "gave": "BTC covered call on CoinSwitch: long spot BTC plus a short OTM call (example 83.2 lakh with spot about 80.7 lakh), same quantity, about 28-day expiry, premium kept if it expires worthless; payoff walk-throughs only",
+  "strategies": [
+    {
+      "name": "BTC covered call: hold spot BTC and sell an OTM call of equal quantity, about 28-30 days, spot kept, call expires or is squared off",
+      "underlying_taught": "BTC",
+      "market_origin": "CoinSwitch (INR, Indian crypto platform) spot plus BTC options",
+      "style": "hedged_selling",
+      "structure": "covered call (long spot + short OTM call)",
+      "legs": [
+        {"side": "buy", "type": "spot BTC", "strike": "spot price at purchase", "expiry": "not applicable (spot held)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "any out-of-the-money strike above spot; example 83,20,000 with spot about 80,67,12x", "expiry": "at least about 28-30 days; example the 27 November expiry, 28 days", "ratio": 1}
+      ],
+      "entry": "only when his analysis says the market will go sideways (not defined)",
+      "stop": "not stated",
+      "target": "keep the whole call premium: the call must expire worthless",
+      "time_exit": "hold the short call to expiry; spot BTC is not sold",
+      "adjustments": "not stated",
+      "reentry": "after expiry, if the market still looks sideways, sell a fresh call on the same spot BTC",
+      "days": "not stated",
+      "sizing": "call quantity equal to the spot BTC quantity (example 0.01 BTC, the minimum lot)",
+      "market_conditions": "sideways market with low volatility",
+      "claims": "no win rate; hypothetical payoff examples only (net premium about 2,630 on 0.01 BTC)",
+      "rules": [
+        {"kind": "setup", "label": "covered call", "tag": "E", "text": "Hold spot BTC and short an out-of-the-money call against it.", "quote": "men aap kyaa karate ho ki jo aapane spot men jo bhee andaralaain baay kiyaa hai usake saath-saath ek aaut oph d manee kol opshan ko aap kyaa kar sakate hain?", "t": "00:00:46"},
+        {"kind": "setup", "label": "equal quantity", "tag": "E", "text": "The short call quantity must equal the spot BTC quantity.", "quote": "jab aap doosaraa leg banaaenge short jab karenge kisee kol opshan ko aaut oph d manee ko to kvaantitee 0.1 hee honee chaahie", "t": "00:02:08"},
+        {"kind": "expiry", "label": "28-30 days", "tag": "E", "text": "Choose an expiry at least about 28-30 days out.", "quote": "kam se kam main 30 dej yaa 28 dej vaalee 27 navanbar vaalee jo ye eksapaayaree dikhaa rahaa hai isako mainne selekt kar liyaa", "t": "00:07:54"},
+        {"kind": "strike", "label": "OTM call", "tag": "I", "text": "Example strike 83,20,000 chosen from many OTM strikes above spot; no rule how far out.", "quote": "ham log 8,3,20,000 vaalee ye jo straaik hai isako ham logon ne maan leejie selekt kar liyaa", "t": "00:08:37"},
+        {"kind": "filter", "label": "sideways view", "tag": "E", "text": "Trade it only when his analysis says the market will move sideways.", "quote": "kyonki aapane ye stretajee par kaam kiyaa hee tab hogaa jab aapakaa enaalisis ye kahataa hogaa ki maarket saaidavej hone vaalaa hai", "t": "00:13:04"},
+        {"kind": "exit", "label": "worthless expiry", "tag": "E", "text": "The strategy works when the sold call expires worthless; premium is kept.", "quote": "ye baat dhyaan rakhanaa ki hamaaree ye jo stretajee hai ye jis straaik kee baat ho rahee hai us vo us straaik kaa varthales eksapaayar honaa jarooree hai", "t": "00:13:44"},
+        {"kind": "filter", "label": "low volatility", "tag": "E", "text": "Wants volatility low and the market sideways.", "quote": "maarket men voletilitee lo banee rahe aur maarket saaidavej banaa rahe ye bahut jarooree hai", "t": "00:30:13"},
+        {"kind": "exit", "label": "spot kept", "tag": "E", "text": "Only the call is squared off or expires; spot BTC is not sold.", "quote": "keval kol opshan ko skvaayar oph karanaa paregaa yaa vo varthales eksapaayar ho jaaegaa", "t": "00:32:14"},
+        {"kind": "reentry", "label": "resell call", "tag": "E", "text": "If it still looks sideways, sell a new call on the same spot BTC.", "quote": "agar aapako lag rahaa hai ki stil maarket jo hai vo saaidavej rahane vaalaa hai to phir se aapane kol opshan ko kyaa kiyaa? asort kiyaa", "t": "00:31:33"}
+      ],
+      "gaps": ["How 'sideways' is judged (no indicator or rule)", "How far OTM the call is (delta, percent or points not given)", "Exact expiry choice beyond 'at least 28-30 days'", "Entry day or clock time", "No stop or adjustment if the market rallies through the strike or falls", "Needs a spot BTC leg which the option desk may not model"],
+      "similar": "Standard covered call; close to the zero-cost collar of video QbqiEKjx_J4 without the long put"
+    }
+  ]
+}

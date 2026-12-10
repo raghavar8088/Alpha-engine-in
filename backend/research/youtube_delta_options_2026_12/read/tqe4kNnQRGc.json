@@ -1,0 +1,37 @@
+{
+"list": 2, "row": 46,
+"video": "tqe4kNnQRGc", "channel": "Options Trading IQ", "title": "The Two Rules That Tell You Exactly When to Close an Iron Condor", "language": "en",
+"verdict": "incomplete",
+"why": "Read all 10 minutes. A clear exit system for an iron condor (close at 50% of the credit by a GTC order, or close or roll at 21 DTE, whichever comes first) but the entry, strikes and width are never given, only 'start the trade 45 days out'.",
+"gave": "Iron condor exit rules: GTC buyback at 50% of credit, and close or roll at 21 DTE (10 to 14 DTE also OK), whichever first",
+"strategies": [
+ {
+  "name": "Iron condor exit system: GTC buyback at 50% of credit, else close or roll at 21 DTE (entry and strikes not stated)",
+  "underlying_taught": "generic (Nvidia example)",
+  "market_origin": "US equity options",
+  "style": "spread",
+  "structure": "iron condor",
+  "legs": [{"side": "sell", "type": "put", "strike": "not stated", "expiry": "started about 45 days out", "ratio": 1}, {"side": "buy", "type": "put", "strike": "not stated", "expiry": "same", "ratio": 1}, {"side": "sell", "type": "call", "strike": "not stated", "expiry": "same", "ratio": 1}, {"side": "buy", "type": "call", "strike": "not stated", "expiry": "same", "ratio": 1}],
+  "entry": "not stated (trade started 45 days out)",
+  "stop": "not stated",
+  "target": "buy the condor back at 50% of the credit received, entered as a good-till-canceled order as soon as the trade fills (credit 1.40, buyback 70 cents)",
+  "time_exit": "at 21 DTE close it or roll it to the next month, regardless of P&L; 10 to 14 DTE is also mentioned as acceptable",
+  "adjustments": "at 21 DTE on a loser: close, roll out to a later expiry, or manage just the threatened side; no specific trigger or terms",
+  "reentry": "not stated",
+  "days": "not stated",
+  "sizing": "not stated",
+  "market_conditions": "not stated",
+  "claims": "cites tastytrade research that closing winners around 50% improves risk-adjusted returns and exiting around 21 DTE cuts the size of losses",
+  "rules": [
+   {"kind": "entry", "label": "Start DTE", "tag": "E", "text": "The trade is started about 45 days out.", "quote": "Whereas when we start the trade 45 days out, gamma is pretty low.", "t": "00:04:13"},
+   {"kind": "target", "label": "50% profit", "tag": "E", "text": "On fill, place a GTC order to buy the condor back at half the credit (70 cents on 1.40).", "quote": "we can just put in a good-till-canceled order to buy back that condor for 70 cents and that's our 50% profit target already hit", "t": "00:02:49"},
+   {"kind": "exit", "label": "21 DTE", "tag": "E", "text": "At 21 days to expiration close or manage regardless of P&L.", "quote": "pretty strict for me when the position reaches 21 days to expiration, you either close it or", "t": "00:02:49"},
+   {"kind": "exit", "label": "10 to 14 DTE", "tag": "E", "text": "An exit at 10 to 14 DTE is also acceptable instead of 21.", "quote": "you can do 21 days, sometimes you could do 10 to 14 days is okay as well.", "t": "00:03:31"},
+   {"kind": "exit", "label": "First hit", "tag": "E", "text": "Whichever of the profit and DTE rules triggers first ends the trade.", "quote": "principle is simple. You just use whichever one comes first.", "t": "00:05:38"},
+   {"kind": "adjustment", "label": "Roll at 21", "tag": "E", "text": "At 21 DTE, close it or roll to the next month.", "quote": "DTE range gets hit, either close it out or roll it out to the next month.", "t": "00:06:22"}
+  ],
+  "gaps": ["No entry day, time or condition.", "No short strike rule, wing width or delta.", "Exact expiry choice only 'about 45 days out'.", "No stop loss on the position.", "21 DTE versus 10 to 14 DTE left to the trader.", "Roll terms (strikes, width, credit) not given; managing one side is mentioned with no rule."],
+  "similar": "tastytrade 50% profit / 21 DTE iron condor management; also the exit half of bWhPzzklndo in this batch (50 to 75% or 10 to 14 DTE)"
+ }
+]
+}

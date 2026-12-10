@@ -1,0 +1,88 @@
+{
+ "video": "KXnuZ3DtqmI",
+ "list": 2,
+ "row": 31,
+ "channel": "projectoption",
+ "title": "Short Put Option Strategy: Backtest Results from 41,600 Trades [STUDY]",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read all. A study of 16 management combinations on a SPY 16-delta short put at about 45 DTE; the speaker personally prefers a 50% profit target 'with some loss management' but never picks a loss level, and no default is set.",
+ "gave": "SPY 16-delta short put every trading day at about 45 DTE; tested 25/50/75% profit targets and 100/200/300% stops; results by VIX bucket",
+ "strategies": [
+  {
+   "name": "SPY 16-delta short put, every trading day, standard cycle closest to 45 DTE, 50% profit target with some loss limit (level not chosen)",
+   "underlying_taught": "SPY",
+   "market_origin": "US, S&P 500 ETF (SPY) standard monthly options",
+   "style": "selling",
+   "structure": "short put",
+   "legs": [
+    {
+     "side": "sell",
+     "type": "put",
+     "strike": "16 delta",
+     "expiry": "standard expiration cycle closest to 45 days to expiration",
+     "ratio": 1
+    }
+   ],
+   "entry": "every single trading day in the study",
+   "stop": "tested 100%, 200% or 300% of the entry credit; speaker says only 'some loss management'",
+   "target": "tested 25%, 50%, 75% of max profit or expiration; speaker personally prefers 50%",
+   "time_exit": "held to expiration if no limit hit",
+   "adjustments": "not stated (speaker notes re-selling a 16 delta put after a profit take rolls the strike up)",
+   "reentry": "not stated",
+   "days": "every trading day",
+   "sizing": "one contract",
+   "market_conditions": "best results in high VIX entries (VIX above about 23.5) with loss limits; VIX buckets below 14, 14-17.5, 17.5-23.5, above 23.5",
+   "claims": "About 41,600 trades Jan 2007 to May 2017; expiration-only average P&L about $53 per trade with 10th percentile P&L about -$1,900; expiration or 300% stop average about $48 with 10th percentile about -$561.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "every day",
+     "tag": "E",
+     "text": "Study enters every trading day.",
+     "quote": "we're looking at trade entry dates on every single trading day to maximize the amount of data",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "strike",
+     "label": "16 delta put",
+     "tag": "E",
+     "text": "Sell the 16 delta put.",
+     "quote": "the exact trade that we're going to look at is selling the 16 Delta put option",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "expiry",
+     "label": "closest 45 DTE",
+     "tag": "E",
+     "text": "Standard (not weekly, not quarterly) cycle closest to 45 DTE.",
+     "quote": "we're choosing the expiration cycle that is closest to 45 days to expiration and is a standard expiration cycle",
+     "t": "00:01:31"
+    },
+    {
+     "kind": "stop",
+     "label": "loss levels",
+     "tag": "E",
+     "text": "Tested 25/50/75% profit levels against 100/200/300% stop-loss.",
+     "quote": "we're going to test the 2550 and 75% profit levels against a 100% 200% and 300% stoploss",
+     "t": "00:02:15"
+    },
+    {
+     "kind": "target",
+     "label": "preferred 50%",
+     "tag": "E",
+     "text": "Speaker's personal preference: 50% profit target with some loss management.",
+     "quote": "personally I would probably opt for that 50% profit Target level with some loss management",
+     "t": "00:11:24"
+    }
+   ],
+   "gaps": [
+    "Loss limit level not chosen",
+    "Profit-taking re-entry rule not stated",
+    "VIX effect needs VIX data the desk lacks",
+    "Whether to trade it every day or once per cycle not decided"
+   ],
+   "similar": "Standard 16-delta 45 DTE short put (tastytrade style) with 50% target; differs by no chosen stop"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "video": "KWu6tuH45y4", "list": 2, "row": 14, "channel": "Volametric", "title": "Eight checks before you open an iron condor — the live entry gate", "language": "en",
+  "verdict": "blocked",
+  "why": "Read all of it (about 200 words). It is an entry-gate checklist for a short iron condor, not a full method: strikes, exits and thresholds are never given, and the gate needs IV rank over a yearly range, the realised-vs-implied premium, a scheduled-events calendar and a vol index (not on the desk).",
+  "gave": "an eight-point go/no-go gate for opening a BTC short iron condor on Deribit (IV rank, vol premium, events, range vs trend, vol index, cooldown, strikes, liquidity); no strikes, exits or thresholds except IV rank 6.1 being 'the floor'",
+  "strategies": [
+    {
+      "name": "BTC (Deribit) short iron condor entry gate: open only if IV rank, vol premium, event window and range-vs-trend checks pass; strikes, stop, target not stated",
+      "underlying_taught": "BTC",
+      "market_origin": "Deribit",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [{"side": "sell", "type": "call", "strike": "not stated", "expiry": "25 September expiry, 26 days out (example)", "ratio": 1}, {"side": "buy", "type": "call", "strike": "not stated", "expiry": "same", "ratio": 1}, {"side": "sell", "type": "put", "strike": "not stated", "expiry": "same", "ratio": 1}, {"side": "buy", "type": "put", "strike": "not stated", "expiry": "same", "ratio": 1}],
+      "entry": "only when the eight-point gate is not red; the gate refreshes every 15 minutes",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated", "adjustments": "not stated", "reentry": "cooldown after the last shock is a check, length not stated",
+      "days": "not stated", "sizing": "not stated", "market_conditions": "a range, not a trend; implied vol not at the floor of its yearly range; no big scheduled events inside the expiry window",
+      "claims": "verdict on the recording day: do not open, four checks red, two green, two grey",
+      "rules": [
+        {"kind": "filter", "label": "IV rank", "tag": "E", "text": "Implied volatility against its own yearly range (IV rank); a reading of 6.1 is the floor and fails because the seller would be selling something cheap. Needs a year of IV history.", "quote": "First check, implied volatility against its own yearly range. IV rank 6.1. That is the floor.", "t": "00:00:07"},
+        {"kind": "filter", "label": "Events", "tag": "E", "text": "Scheduled events (payrolls, inflation, producer prices) inside the expiry window make the check red. Needs an event calendar.", "quote": "Third, the events inside the expiry window. Six of them. Payrolls on the fourth, inflation on the 11th, producer prices on the 12th.", "t": "00:00:50"},
+        {"kind": "filter", "label": "Range vs trend", "tag": "E", "text": "A short condor wants a range; RSI 83 and a 50-day slope up 5% counted as a trend (red). Exact thresholds not stated.", "quote": "Fourth. Range against trend. RSI 83, the 50-day slope up 5%. A short condor wants a range and this is a trend.", "t": "00:00:50"},
+        {"kind": "filter", "label": "Verdict", "tag": "E", "text": "With four checks red and two green the verdict is do not open.", "quote": "Four red, two green. The verdict, do not open.", "t": "00:00:50"}
+      ],
+      "gaps": ["strikes / wing widths of the condor", "stop, target, time exit", "thresholds for each check except the IV rank 'floor'", "how many checks must be green to open", "vol premium check uses realised volatility; definition and window not stated", "vol index state and cooldown length not stated", "needs IV rank over a year, an events calendar and a vol index: none on the desk"],
+      "similar": "Any short iron condor entry filter (tastytrade-style IV rank gate); no other strategy in this batch"
+    }
+  ]
+}

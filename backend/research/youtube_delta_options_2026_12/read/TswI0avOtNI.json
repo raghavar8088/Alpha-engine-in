@@ -1,0 +1,40 @@
+{
+  "list": 2, "row": 44,
+  "video": "TswI0avOtNI", "channel": "Sheridan Risk Management", "title": "15-Day Calendar in SPX | With Dan Sheridan", "language": "en",
+  "verdict": "complete",
+  "why": "Read all 4 minutes. States Thursday entry, short expiry 15 days out, long 5 days further, at-the-money strike, calls, and a time exit by Monday targeting about 10 percent. No stop is stated.",
+  "gave": "SPX 15-day at-the-money call calendar every Thursday, long leg 5 days past the short, out by Monday for about 10 percent",
+  "strategies": [
+    {
+      "name": "SPX Thursday 15-day at-the-money call calendar, long 5 days past short, out by Monday, 10% goal",
+      "underlying_taught": "SPX (index about 4130 in the example)",
+      "market_origin": "US (SPX options)",
+      "style": "calendar",
+      "structure": "call calendar spread",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money (41.30 area, nearest strike)", "expiry": "two weeks out from tomorrow (Friday), 15 days (May 26 example)", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "same strike as the short", "expiry": "5 days after the short (May 31 example, 20 days)", "ratio": 1}
+      ],
+      "entry": "Every Thursday, generally",
+      "stop": "not stated",
+      "target": "usually try to get 10 percent",
+      "time_exit": "the latest he is in is Monday (4 days)",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "Thursday entry",
+      "sizing": "not stated",
+      "market_conditions": "not stated",
+      "claims": "none beyond expecting the probabilities to favour staying inside the break-evens for 4 days",
+      "rules": [
+        {"kind": "entry", "label": "Thursday", "tag": "E", "text": "Puts the 15-day calendar on every Thursday.", "quote": "one of my favorite trades of 15-day calendar I like to put these on on Thursday", "t": "00:00:09"},
+        {"kind": "expiry", "label": "Short 15 days", "tag": "E", "text": "Sells the expiry two weeks out from Friday, i.e. 15 days out.", "quote": "so I go two weeks out from tomorrow so I'm going to sell the May 26 expiration that's two weeks from Tomorrow 15 days out", "t": "00:00:09"},
+        {"kind": "expiry", "label": "Long 5 days later", "tag": "E", "text": "Long leg is 5 days past the short.", "quote": "a 15-day calendar five days between long and the short", "t": "00:03:43"},
+        {"kind": "strike", "label": "At the money", "tag": "E", "text": "Same strike in both legs, closely at the money.", "quote": "doing it the strike you know closely at the money right at the money 41.30", "t": "00:00:09"},
+        {"kind": "setup", "label": "Calls", "tag": "I", "text": "Both legs are calls (May 26 calls short, May 31 long).", "quote": "your May 26 uh calls expire in 15 days uh your May 31s expire in 20 days", "t": "00:00:49"},
+        {"kind": "exit", "label": "Out by Monday", "tag": "E", "text": "When put on Thursday the latest he stays in is Monday, aiming for about 10 percent.", "quote": "put them on on a Thursday the latest I'm in is Monday uh to usually try to get 10 percent", "t": "00:02:13"}
+      ],
+      "gaps": ["No stop or adjustment rule", "Whether 10 percent is an exit order or a hope is not stated", "Entry clock time not stated", "Strike skew for bullish/bearish (41.50 / 41.10 offered as alternatives) has no trigger", "Short leg expiry on a non-Friday listed date"],
+      "similar": "wJ_mebWmf3M (same Thursday 15-day calendar) and fVzVpICLQ9M"
+    }
+  ]
+}

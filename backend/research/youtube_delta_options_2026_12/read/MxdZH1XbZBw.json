@@ -1,0 +1,65 @@
+{
+  "list": 2,
+  "row": 40,
+  "video": "MxdZH1XbZBw",
+  "channel": "Trading & Investing 1M+",
+  "title": "Option Selling Made Easy - His Trading Setup & Strategy Revealed !! #Face2Face with Vineet Mehra",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read all 56 min. Vineet Mehra's weekly credit-spread method has a clear Monday 10:15 entry checklist (hourly Supertrend 10/3, hourly SMA 21, weekly CPR), a premium-based stop (+70%) and exits, but the short strike is offered as two alternatives with no default (the Supertrend level OR just below the weekly pivot) and the hedge width is given as 500-600 points on Bank Nifty and 200-250 on Nifty.",
+  "gave": "Monday 10:15 IST weekly NIFTY / Bank Nifty credit spread (bull put or bear call) when price, hourly Supertrend (10,3), hourly SMA 21 and weekly CPR all agree; 500-600 pt hedge; half off at 50% decay; stop when the sold premium rises 70%",
+  "strategies": [
+    {
+      "name": "NIFTY / Bank Nifty weekly credit spread: Monday 10:15 after the hourly 9:15 candle, sold strike at Supertrend (10,3) hourly level or just below weekly CPR, hedge 500-600 pts away, half off at 50% decay, stop at +70% premium",
+      "underlying_taught": "NIFTY / Bank Nifty",
+      "market_origin": "NSE index weekly options (rupee premiums, Wednesday Bank Nifty weekly expiry as he says)",
+      "style": "spread",
+      "structure": "credit spread (bull put spread when bullish, bear call spread when bearish)",
+      "legs": [
+        {"side": "sell", "type": "put (bullish) / call (bearish)", "strike": "the Supertrend level, or the strike just below (bull) / above (bear) the weekly CPR pivot; he gives both and picks per trade", "expiry": "the weekly expiry of that week", "ratio": 1},
+        {"side": "buy", "type": "same type as the sold leg", "strike": "500-600 points away from the sold strike on Bank Nifty (about 200-250 points on Nifty)", "expiry": "same weekly expiry", "ratio": 1}
+      ],
+      "entry": "Monday morning 10:15 (close of the hourly 9:15 candle), only if all checklist conditions hold: price vs weekly CPR, Supertrend (10,3) on the 1-hour chart and price vs SMA 21 of the 1-hour chart agree",
+      "stop": "if the sold premium rises 70% (e.g. sold at Rs 100, now Rs 170) square off; stops are judged on the premium, not the chart",
+      "target": "book half the quantity when the premium falls 50%; hold the rest to expiry, trailing",
+      "time_exit": "if the rest is at 80-90% decay a day before expiry, close it that day; on expiry day square off when the premium goes to single digits; otherwise hold to expiry",
+      "adjustments": "none stated apart from partial booking and trailing the balance",
+      "reentry": "not stated",
+      "days": "Monday entry; skip the week on a no-trade condition (event days, narrow range, conflicting signals, candle closing inside the CPR, price overstretched beyond R1)",
+      "sizing": "example in the video: 3 lots about Rs 1 lakh margin; example capital Rs 5 lakh",
+      "market_conditions": "trending week away from the weekly CPR; avoid compressed volatility",
+      "claims": "back-tested by hand on 203 weeks (12 Oct 2020 to 26 Aug 2024): 141 weeks profitable (69.5%), 52 no-trade weeks (25.6%), 10 loss weeks (4.9%); average weekly return 1.25% taken conservatively; yearly returns 37.8% (2021), 39 (2022?) and 29.8% as printed, about 25% in 2024 so far",
+      "rules": [
+        {"kind": "timeframe", "label": "1h chart", "tag": "E", "text": "The setup is traded on the 1-hour timeframe.", "quote": "so dis ij d setaap isakaa taaim phrem hogaa ek ghante kaa taaim phrem ham isako tred karenge", "t": "00:10:19"},
+        {"kind": "setup", "label": "Weekly CPR", "tag": "E", "text": "Weekly central pivot range (CPR) is used as the key support/resistance zone.", "quote": "vil bee yoojing veekalee sentral pit renj jo veekalee seepeeaar hai vee vil go thoraa ditel", "t": "00:11:03"},
+        {"kind": "setup", "label": "Weekly pivot calc", "tag": "E", "text": "The pivot comes from last week's high, low and close divided by three.", "quote": "veekalee pichhale haphte kaa haaee pichhale haphte kaa lo end pichhale haphte kaa kloj divaaid baay th karenge to hamako pivet mil jaaegaa", "t": "00:12:24"},
+        {"kind": "setup", "label": "Supertrend 10,3", "tag": "E", "text": "Supertrend (10, 3) and a simple moving average of 21 are plotted on the chart.", "quote": "dis ij d supar trend 103 oke end dis blaik laain ij sinpal mooving evarej 21 oke", "t": "00:15:16"},
+        {"kind": "entry", "label": "Monday 10:15", "tag": "E", "text": "Entry is checked on Monday morning at 10:15, after the 9:15 hourly candle closes.", "quote": "ham mande subah 10:15 baje a entree dekhenge kyaa dekhenge ham van aa taaim phrem pe", "t": "00:18:29"},
+        {"kind": "entry", "label": "Bull checklist", "tag": "E", "text": "Bullish: price above the weekly CPR, Supertrend below price (bullish signal) and price above SMA 21 on the 1-hour chart.", "quote": "praais seepeeaar ke oopar hai ki naheen hai oke a supar trend seepeeaar ke neeche hai ki naheen hai", "t": "00:18:29"},
+        {"kind": "entry", "label": "Bull put spread", "tag": "E", "text": "If all three bullish items tick, take a bull put spread.", "quote": "ye agar aapake chekalist tik ho rahaa hai ye teenon aaitam to aap bul put spred le sakate ho", "t": "00:19:10"},
+        {"kind": "entry", "label": "Bear checklist", "tag": "E", "text": "Bearish is the reverse: price below the weekly CPR, Supertrend above, price below SMA 21; then a bear call spread.", "quote": "praais shud bee bilo veekalee seepeeaar supar trend shud bee abov d veekalee seepeeaar pivet aur praais shud bee bilo d esae 21", "t": "00:19:50"},
+        {"kind": "strike", "label": "Sold strike", "tag": "E", "text": "The sold strike is the Supertrend level, or alternatively the strike just below the weekly CPR; he gives both with no default.", "quote": "supar trend kee jo straaik hai vo chooj kar leejie yaa phir jast veekalee seepeeaar ke neeche vaalee straaik chooj kar leejie", "t": "00:19:10"},
+        {"kind": "strike", "label": "Hedge 500-600", "tag": "E", "text": "The bought hedge strike is 500-600 points beyond the sold strike (Bank Nifty); he says the same is about 200-250 points in Nifty.", "quote": "500 600 points agar ham niphtee kee baat karen it ij laaik 200 too 250 points", "t": "00:21:51"},
+        {"kind": "expiry", "label": "Weekly expiry", "tag": "E", "text": "The trade is held within the week; the Bank Nifty weekly contract expires on Wednesday as he says.", "quote": "baink niphtee kaa veekalee kaantraikt aataa hai venasade ko", "t": "00:23:15"},
+        {"kind": "target", "label": "Half at 50%", "tag": "E", "text": "When the sold premium falls by 50%, square off half the quantity and trail the balance.", "quote": "jaise aapakaa preemiyam 50 par ghat jaataa hai aap 50 par kvaantitee skveyar oph karie end baakee ej aaee sed vet karie eksapaayaree tak", "t": "00:35:57"},
+        {"kind": "stop", "label": "+70% premium", "tag": "E", "text": "If the sold premium rises by 70% (sold at Rs 100, now Rs 170), cut the position.", "quote": "agar aapakaa los a se aapakaa jo seling preemiyam hai vo 70 par barh jaataa hai se aapane ₹1 kaa preemiyam bechaa thaa vo 170 ho chukaa hai 170 aap kaat deejie usako", "t": "00:24:42"},
+        {"kind": "exit", "label": "Day before expiry", "tag": "E", "text": "If the premium is already 80-90% decayed a day before expiry, close it that day.", "quote": "to usee din kar deejie ek din pahale hee kar deejie", "t": "00:36:39"},
+        {"kind": "exit", "label": "Single digit", "tag": "E", "text": "On expiry day, square off when the premium goes to single digits.", "quote": "aaee skveyar it oph oke agar iph aaee haiv too vet til d eksapaayaree de den jaise hee singal dijit men aataa hai aaee skveyar it oph", "t": "00:29:43"},
+        {"kind": "filter", "label": "Conflicting signals", "tag": "E", "text": "No trade when the signals conflict (e.g. SMA 21 says up while Supertrend says down) and on event days.", "quote": "phorth point i konphleting signals matalab se phor egjaanpal ese men oopar hai lekin supar trend neeche hai konphleting signal hai dont doo it end ivent dej avoid", "t": "00:26:51"},
+        {"kind": "filter", "label": "Candle in CPR", "tag": "E", "text": "If the 9:15 candle closes inside the weekly CPR, skip the week.", "quote": "agar kaindal kloj usake beech men kloj ho gaee chhor deejie", "t": "00:26:09"},
+        {"kind": "filter", "label": "Narrow range", "tag": "E", "text": "No trade when the range between the weekly high and previous week low is very narrow (less than 2%, as printed).", "quote": "veekalee aarav end preeviyas veek lo kaa renj jo hai bahut nairo ho gayaa hai les dan 2 par ye isake baare men", "t": "00:25:26"},
+        {"kind": "filter", "label": "Overstretched", "tag": "E", "text": "No bullish trade when price has already gone far beyond R1 (overstretched).", "quote": "kyonki praais r1 kee bahut aage jaa chukee hai jee its ovar strechd naau it kain kam baik", "t": "00:50:41"}
+      ],
+      "gaps": [
+        "Sold strike has two alternatives (Supertrend level or just below weekly CPR) and no default rule for choosing; the live trades (e.g. 25800 put sold with 25300 bought) are rounded by feel",
+        "Hedge width is 500-600 points (Bank Nifty) but about 200-250 points on Nifty; which index he trades each week is not fixed",
+        "The 'narrow range' filter threshold (less than 2%) and the exact range being measured are garbled in the captions",
+        "Whether the 70% stop is checked live or only at hourly closes is not stated",
+        "How the remaining half is trailed after the 50% booking is not defined",
+        "Event days to skip are not listed (he mentions the 23 July budget day)",
+        "Delta XAUT / BTC expiries do not have a weekly Wednesday expiry; mapping left to the coder"
+      ],
+      "similar": "Weekly Supertrend-filtered credit spread; close to a standard trend-following bull put / bear call spread with a pivot filter; nothing else in this batch (the other video is discretionary)."
+    }
+  ]
+}

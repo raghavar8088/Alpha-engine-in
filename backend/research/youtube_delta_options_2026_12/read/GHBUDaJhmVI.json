@@ -1,0 +1,32 @@
+{
+  "video": "GHBUDaJhmVI", "list": 2, "row": 3, "channel": "CoinSwitch", "title": "How to Trade Strangles in Crypto! Step-by-Step Guide on CoinSwitch", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all of it. A short strangle on BTC held to the weekly expiry is shown, but the strikes come from the speaker's own price view (above 80,000 / below 120,000, then moved to 88,000 / 121,000 on the chain), with no objective strike rule, no entry time and no stop; it is mainly a platform demo.",
+  "gave": "BTC (spot about 97,000) weekly short strangle on CoinSwitch: sell the 88,000 put and the 121,000 call for the 21 Nov expiry, 7 days out, profit if price stays between; no stop stated",
+  "strategies": [
+    {
+      "name": "BTC weekly short strangle on CoinSwitch, strikes from a price view (example 88,000 put / 121,000 call at spot 97,000), held to expiry",
+      "underlying_taught": "BTC",
+      "market_origin": "CoinSwitch (Delta-based INR options)",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "a level the speaker expects price to stay above (view 80,000; sold the 88,000 put, delta 0.09, with spot about 97,000)", "expiry": "next weekly, 7 days out", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "a level the speaker expects price to stay below (view 120,000; sold the 121,000 call, delta 0.01)", "expiry": "next weekly, 7 days out", "ratio": 1}
+      ],
+      "entry": "not stated (shown at one moment, 7 days before expiry)",
+      "stop": "not stated", "target": "not stated", "time_exit": "none, held to expiry (profit if price stays between the two strikes by the expiry)", "adjustments": "mentions selling multiple strikes (multiple strangle) depending on the trend; not explained", "reentry": "not stated",
+      "days": "not stated", "sizing": "one lot each in the demo; margin about 4,000 rupees for the put in portfolio margin mode", "market_conditions": "range-bound crypto market",
+      "claims": "about 7.1% return on margin if price stays between the lines (6.11% put plus 0.72% call)",
+      "rules": [
+        {"kind": "strike", "label": "View strikes", "tag": "E", "text": "Strikes are chosen from a view of where price will stay: above a low level and below a high level.", "quote": "So Bitcoin right now is around 97,000. So we can take a view that the price will be above 80,000.", "t": "00:00:02"},
+        {"kind": "expiry", "label": "Weekly expiry", "tag": "E", "text": "Use the next weekly expiry, 7 days out.", "quote": "let's take the expiry as 21st. Okay. That is the next weekly expiry.", "t": "00:00:42"},
+        {"kind": "exit", "label": "Hold to expiry", "tag": "I", "text": "Both legs are held until the expiry; profit if price ends between the strikes.", "quote": "If as long as the price is below this blue line and above this blue", "t": "00:00:42"},
+        {"kind": "strike", "label": "Put strike", "tag": "I", "text": "The put actually sold is the 88,000 strike, with delta 0.09.", "quote": "you see the 88,000 put that we have sold is of 0.09 09 delta and the 121 call that we decided is of 0.01 delta.", "t": "00:03:33"},
+        {"kind": "strike", "label": "Call strike", "tag": "I", "text": "The call is the nearest listed strike above the view level (no 120,000, so 121,000).", "quote": "since there is no 120 we can do 121", "t": "00:02:50"}
+      ],
+      "gaps": ["strike rule is a personal view; no delta, percent distance or premium rule", "entry day and time of day", "no stop loss or exit before expiry", "why 88,000 was chosen when the view said 80,000", "sizing beyond the one-lot demo", "multiple-strangle variant mentioned but not taught"],
+      "similar": "Xoin6UW5Kh8 (same CoinSwitch weekly BTC premium selling, there with several strikes and a 4% capital stop)"
+    }
+  ]
+}

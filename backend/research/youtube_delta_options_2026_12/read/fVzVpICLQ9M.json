@@ -1,0 +1,40 @@
+{
+  "list": 2, "row": 44,
+  "video": "fVzVpICLQ9M", "channel": "Sheridan Risk Management", "title": "Short Term Calendars in SPX | Dan Sheridan", "language": "en",
+  "verdict": "complete",
+  "why": "Read all 10 minutes (last 3 are class advertising). Worked example he says he does regularly: sell the expiry 16 days out, buy 5 days later, at the money, out at the end of Friday (about 20% of duration), or off if outside break-evens. Weekday in the video is inconsistent (Monday vs Wednesday).",
+  "gave": "SPX 16-day at-the-money calendar with the long leg 5 days later, out by Friday end of day or on leaving the expiration break-evens",
+  "strategies": [
+    {
+      "name": "SPX 16-DTE at-the-money calendar, long 5 days past short, out in about 20% of duration (Friday close) or outside break-evens",
+      "underlying_taught": "SPX (about 4115 in the example)",
+      "market_origin": "US (SPX options, Thinkorswim)",
+      "style": "calendar",
+      "structure": "calendar spread",
+      "legs": [
+        {"side": "sell", "type": "not stated (call or put)", "strike": "at the money (4115 in the example)", "expiry": "two weeks from this Friday, 16 days till expiration (March 3)", "ratio": 1},
+        {"side": "buy", "type": "same type as the short", "strike": "same strike as the short", "expiry": "5 days after the short (March 8)", "ratio": 1}
+      ],
+      "entry": "The day he looks at it (Wednesday Feb 15 in the video) with the short expiry the Friday two weeks out, 16 days",
+      "stop": "Take it off or adjust if SPX goes outside the expiration break-evens",
+      "target": "not stated",
+      "time_exit": "Out by Friday at the end of the day, about 20 percent of the duration",
+      "adjustments": "Outside the break-evens 'take it off for adjust or do something' (no definite action)",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "not stated",
+      "market_conditions": "Likes it in low volatility, range-bound markets (VIX near 18, in the lower end of its range)",
+      "claims": "His class wins about 75 percent of the trades with proper risk management",
+      "rules": [
+        {"kind": "expiry", "label": "Short 16 DTE", "tag": "E", "text": "Sell the expiry two weeks from this Friday, 16 days to expiration.", "quote": "I'm looking to sell the March 3s two weeks from this Friday so this would be 16 days till expiration", "t": "00:03:06"},
+        {"kind": "expiry", "label": "Long 5 days later", "tag": "E", "text": "Buy 5 days beyond the short to keep the cost low.", "quote": "maybe go five days between the long and the short so maybe I'll buy a March 8th", "t": "00:03:06"},
+        {"kind": "strike", "label": "At the money", "tag": "E", "text": "Same strike in both legs; at the money when neutral.", "quote": "if you're neutral on the stock you're doing more at the money bullish use a higher strike", "t": "00:03:50"},
+        {"kind": "exit", "label": "Out Friday", "tag": "E", "text": "Be in about 20 percent of the duration, out Friday at the end of the day.", "quote": "I'd like to be in about 20 percent of the duration so I'd like to be out by Friday at the end of the day", "t": "00:05:57"},
+        {"kind": "stop", "label": "Break-even exit", "tag": "E", "text": "If price goes outside the expiration break-evens, take it off or adjust.", "quote": "the expiration break evens then you got to take it off for adjust or do something", "t": "00:07:23"},
+        {"kind": "filter", "label": "Low vol", "tag": "I", "text": "He puts the calendar on in a low-volatility environment (VIX near 18, not a number rule).", "quote": "staying in that mode Let's just look at a basic trade here uh being in this low volatility environment uh a calendar trade", "t": "00:02:23"}
+      ],
+      "gaps": ["Call or put side not stated", "Entry weekday unclear: he says both Monday and Wednesday Feb 15", "Entry clock time not stated", "No profit target", "What 'adjust or do something' means", "Break-even levels are read from a platform graph (about 450 down, 'near 70 points' per side)", "Low-volatility preference has no numeric threshold"],
+      "similar": "wJ_mebWmf3M and TswI0avOtNI (Dan Sheridan Thursday calendars); differs by 16 days and Friday exit"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "list": 2, "row": 2,
+  "video": "1qQ6y3fx5-A", "channel": "Crypto Options Academy", "title": "Bitcoin Options Strategy with Smart Adjustments | Iron Fly + Wide Strangle", "language": "hi",
+  "verdict": "complete",
+  "why": "States the expiry (30 days to expiry), all legs and strikes, two adjustments, and exits (70 to 80% of max profit, or at 7 to 10 days left). Entry has no clock time, only the 30-day chain. Read fully (5 min).",
+  "gave": "BTC 30-DTE iron fly (ATM short, long 500 pts wings) + 15-lot short strangle 20,000 pts out; roll or convert on a fast move; exit at 70-80% of max profit or with 7-10 days left",
+  "strategies": [
+    {
+      "name": "Delta BTC, 30 DTE: iron fly (sell ATM call+put, buy 500 out) + sell 15 call and 15 put 20,000 out; exit at 70-80% of max profit or 7-10 days left",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "iron fly plus wide short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money", "expiry": "30 days to expiry", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "at the money", "expiry": "30 days to expiry", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "500 points out of the money (spoken; the demo uses 5000)", "expiry": "30 days to expiry", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "500 points out of the money (spoken; the demo uses 5000)", "expiry": "30 days to expiry", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "20,000 points out of the money", "expiry": "30 days to expiry", "ratio": 15},
+        {"side": "sell", "type": "put", "strike": "20,000 points out of the money", "expiry": "30 days to expiry", "ratio": 15}
+      ],
+      "entry": "open on the 30 days to expiry chain; no clock time or weekday stated",
+      "stop": "not stated",
+      "target": "exit when 70 to 80% of maximum profit is achieved",
+      "time_exit": "at the latest when 7 to 10 days remain to expiry",
+      "adjustments": "if BTC moves fast in one direction and nears the breakeven: (a) close the losing ATM option and re-sell the same type at the new ATM in the same expiry, or (b) convert to a directional spread by closing the short option on the losing side and keeping the winning side",
+      "reentry": "not stated", "days": "not stated", "sizing": "1 lot each on the iron fly, 15 lots each on the wide strangle; margin about 147 USD in the demo",
+      "market_conditions": "not stated",
+      "claims": "demo: max profit 10.44 USD on 147 margin (7.1%), 5.44 USD (3.7%) if BTC stays in the range; breakeven 11363 to 69636 within 33 days (as printed)",
+      "rules": [
+        {"kind": "expiry", "label": "30 DTE", "tag": "E", "text": "Use the option chain with 30 days to expiry.", "quote": "selekt karanaa hai yah mor den 30 dej too eksapaayaree vaalaa opshan chen", "t": "00:00:01"},
+        {"kind": "strike", "label": "short ATM", "tag": "E", "text": "Sell 1 lot of the ATM call and 1 lot of the ATM put.", "quote": "sel karanaa hai van lot bitakoin kee kol opshan et d manee pe", "t": "00:00:01"},
+        {"kind": "strike", "label": "long wings", "tag": "E", "text": "Buy 1 lot of the call and put 500 points out of the money (the demo uses 5000 away: 85,000 put and 95,000 call with BTC about 90,000).", "quote": "baay karanaa hai van lot bitakoin kee kol opshan 500 points aaut oph d manee jaake", "t": "00:00:01"},
+        {"kind": "strike", "label": "wide strangle", "tag": "E", "text": "Sell 15 lots of the call and 15 lots of the put 20,000 points out of the money.", "quote": "sel karanaa hai 15 lot bitakoin kee kol opshan 20,000 points aaut oph d manee jaake", "t": "00:00:01"},
+        {"kind": "adjustment", "label": "roll ATM", "tag": "E", "text": "If BTC moves fast and nears the breakeven, close the losing ATM option and re-sell at the new ATM in the same expiry.", "quote": "jo loojing et d manee kol yaa put hai usako klaज़ karanaa hai aur phir aapako risel karanaa hai sem opshan", "t": "00:00:42"},
+        {"kind": "adjustment", "label": "convert", "tag": "E", "text": "Alternatively convert to a directional spread: close the short option on the losing side and keep the winning side.", "quote": "jo oojit saaid ke short opshan hai usako kloj kar sakate ho aur vining saaid ko intaikt rakh sakate ho", "t": "00:01:22"},
+        {"kind": "target", "label": "70-80%", "tag": "E", "text": "Exit when 70 to 80% of maximum profit is achieved.", "quote": "egjit karanaa hai vhen 70 too 80% oफ़ maiks prophit iज़ acheevd", "t": "00:01:22"},
+        {"kind": "exit", "label": "7-10 days left", "tag": "E", "text": "Exit at the latest when 7 to 10 days of the expiry remain, to avoid gamma risk.", "quote": "els 7 se 10 din jab eksapaayaree ke bache hue rahenge, aapako isako egjit kar denaa hai too avoid gaamaa risk", "t": "00:01:22"}
+      ],
+      "gaps": ["The spoken wing distance is 500 points but the demo uses 5000 (85,000 / 95,000 with BTC near 90,000)", "The two adjustments are offered as alternatives with no choice rule", "'Fast move near the breakeven' has no number", "No clock time or weekday for entry; no stop"],
+      "similar": "_u2vRKoDFfg (ATM straddle with far wide strangle, 30 DTE); standard iron fly"
+    }
+  ]
+}

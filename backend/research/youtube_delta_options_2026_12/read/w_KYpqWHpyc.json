@@ -1,0 +1,7 @@
+{
+  "video": "w_KYpqWHpyc", "list": 2, "row": 14, "channel": "Volametric", "title": "Reading the Analyzer: 1182 structures on live BTC options, ranked by expected value", "language": "en",
+  "verdict": "concept",
+  "why": "Read all of it (about 700 words). It is a tour of a paid/free analyzer tool and how to read its table columns; it ranks structures by expected value but gives no rule for when to open, which strikes or how to close, and says explicitly that the tool does not decide.",
+  "gave": "a software walk-through: filters, expected-value ranking, a neutral calendar at 78,000 (sell 18 Sep, buy 25 Sep) shown as the top row, short strangles shown as a poor expected-value example",
+  "strategies": []
+}

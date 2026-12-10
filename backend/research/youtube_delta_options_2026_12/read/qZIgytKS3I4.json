@@ -1,0 +1,38 @@
+{
+  "list": 2, "row": 2,
+  "video": "qZIgytKS3I4", "channel": "Crypto Options Academy", "title": "Bitcoin Daily Option Selling Strategy with Unique Hedging System | Powerful Adjustments", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Daily ATM straddle with 5% protection in the daily and weekly expiry and three detailed adjustments (2% move, 3-day volatility skip, 5% move) are stated, but the video never says how a day's trade is closed (stop, target or hold to expiry) and gives no entry clock time except the next-day 5:30 check. Read fully (6 min).",
+  "gave": "BTC calendar shield butterfly: each day sell ATM call+put (1 lot) in the daily expiry, buy 5% OTM put and call in the daily and in the weekly expiry; re-centre at a 2% move, skip after 3 volatile days, roll weekly shield at a 5% move",
+  "strategies": [
+    {
+      "name": "Delta BTC daily: sell 1 ATM call+put (daily expiry), buy 5% OTM call/put in daily and weekly expiry; adjust on 2% / 5% move; skip after 3 volatile days",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "short straddle with 5% protective wings in daily and weekly expiry (calendar shield butterfly)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money", "expiry": "daily expiry", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "at the money", "expiry": "daily expiry", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "5% below spot", "expiry": "daily expiry", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "5% above spot", "expiry": "daily expiry", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "5% below spot", "expiry": "weekly expiry (the Friday expiry)", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "5% above spot", "expiry": "weekly expiry (the Friday expiry)", "ratio": 1}
+      ],
+      "entry": "every day; the video says to check at 5:30 the next day (the daily expiry time) whether to re-enter; the clock time zone is not said",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated",
+      "adjustments": "1) BTC moves more than 2%: close the old daily sell and buy legs and create a new set at the new spot; do not touch the weekly shield. 2) If the last 3 days were very volatile: do not open the 4 daily legs, keep the weekly shield, re-check at 5:30 the next day. 3) BTC moves more than 5% up or down: close the old weekly buy protection, sell it and buy a new weekly option; daily legs unchanged.",
+      "reentry": "re-check at 5:30 the next day and re-open daily legs if BTC is not very volatile", "days": "every day", "sizing": "1 lot call and 1 lot put sold per day",
+      "market_conditions": "skip daily legs when the last three days were very volatile",
+      "claims": "5-year backtest: with adjustments 57 of 60 profitable months, total profit 685%, worst month -3.4%, biggest drawdown 9.7%; without adjustments 51 of 60, 531%, worst month -9.6%, drawdown 23.7%",
+      "rules": [
+        {"kind": "setup", "label": "daily straddle", "tag": "E", "text": "Every day in the daily expiry sell 1 lot call and 1 lot put at the money.", "quote": "delee eksapaayaree men aake van lot kol aur van lot put sel karanaa hai", "t": "00:00:01"},
+        {"kind": "strike", "label": "daily shield", "tag": "E", "text": "In the daily expiry buy a put and a call 5% below and above spot.", "quote": "delee eksapaayaree men 5% bilo d spot praais jaa ke aapako ek protekshan lenaa hai, baay karanaa hai put aur kol", "t": "00:00:01"},
+        {"kind": "strike", "label": "weekly shield", "tag": "E", "text": "In the weekly expiry buy the same 5% put and 5% call.", "quote": "usake baad aapako veekalee eksapaayaree men jaanaa hai aur vahee sem 5% bilo jaa ke put saaid aur kol saaid men baaing karanaa hai", "t": "00:00:42"},
+        {"kind": "adjustment", "label": "2% move", "tag": "E", "text": "If BTC moves more than 2%, change all four daily legs to the new spot; leave the weekly shield alone.", "quote": "sabase pahale agar bitakoin 2% se jyaadaa moov karataa hai to aapako chaaron legs chenj karanaa hai", "t": "00:02:06"},
+        {"kind": "filter", "label": "3-day volatile", "tag": "E", "text": "If the last three days were very volatile, do not open the daily legs but keep the weekly shield; re-check at 5:30 the next day.", "quote": "agar pichhale teen din jyaadaa voletaail hai to aapako delee legs opan naheen karanaa hai par apane veekalee sheeld ko intaikt rakhanaa hai", "t": "00:02:06"},
+        {"kind": "adjustment", "label": "5% move", "tag": "E", "text": "If BTC moves more than 5% up or down, replace the two weekly shield legs and keep the daily legs.", "quote": "agar bitakoin 5% se jyaadaa moov karataa hai oopar yaa neeche to aapako do veekalee sheeld legs ko chenj karanaa hai par delee legs aapako rakh denaa hai", "t": "00:02:06"}
+      ],
+      "gaps": ["No stop, target or time exit; whether the daily legs are held to the 5:30 expiry is implied but never said", "Entry clock time for the daily legs not stated", "'Very volatile in the last three days' is not defined numerically", "Weekly expiry date is not specified beyond 'the Friday expiry'", "In the 2% adjustment the new daily legs' 5% protection is part of the daily set"],
+      "similar": "Related to Z6xJx177cUM and _u2vRKoDFfg (ATM straddle with protection in a longer expiry), but daily"
+    }
+  ]
+}

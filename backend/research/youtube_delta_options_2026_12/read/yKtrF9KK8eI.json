@@ -1,0 +1,33 @@
+{
+  "video": "yKtrF9KK8eI", "list": 2, "row": 19, "channel": "OptionStrat", "title": "GLD Bullish Spread | The Setup Everyone's Missing", "language": "en",
+  "verdict": "incomplete",
+  "why": "A discretionary paper trade on GLD (put spread plus a skewed call spread) with example strikes, but entry rests on a chart judgement (stabilisation near 400 support) and no exit, stop or target is ever stated. Read the whole transcript.",
+  "gave": "GLD paper trade: sell 404/395 put spread (April 17, about 25 days) plus a 420/422 or 423 call spread, a broken wing iron condor with no upside risk",
+  "strategies": [
+    {
+      "name": "GLD broken wing iron condor paper trade: sell 404/395 put spread, sell 420 / buy 422-423 call, April 17 expiry (about 25 days), entry on support holding, no exit stated",
+      "underlying_taught": "GLD",
+      "market_origin": "US GLD options (OptionStrat paper trade)",
+      "style": "hedged_selling",
+      "structure": "broken wing iron condor",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "404 (GLD at about 400-404 area)", "expiry": "April 17th, about 25 days out", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "395, a $5 wide put spread", "expiry": "April 17th", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "420", "expiry": "April 17th", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "422 (or 423, $3 wide)", "expiry": "April 17th", "ratio": 1}
+      ],
+      "entry": "after GLD shows stabilisation near the 400 prior support; judgement, not an objective condition",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated", "adjustments": "not stated", "reentry": "not stated",
+      "days": "not stated", "sizing": "not stated",
+      "market_conditions": "bullish bias, expects GLD back near 420",
+      "claims": "max risk just under $300 and max profit 207 on the put spread alone; with the call spread max loss 217",
+      "rules": [
+        {"kind": "setup", "label": "support", "tag": "E", "text": "Entry premise is GLD stabilising at prior support around 400.", "quote": "I was expecting that it might fall down to around 400, and that this prior support would probably kick into place.", "t": "00:00:03"},
+        {"kind": "strike", "label": "put spread", "tag": "E", "text": "Sell the 404 put and buy the 395 put, April 17 expiry.", "quote": "I'm going out here to April 17th, about 25 days out. If I sell the 404, buy the 395, so that's a $5 wide put spread.", "t": "00:00:43"},
+        {"kind": "strike", "label": "call spread", "tag": "E", "text": "Add a short 420 call with a long call just above it to cap upside risk.", "quote": "by doing this and selling that 420, buying a 422, I've only got $2 in risk to the upside.", "t": "00:02:06"}
+      ],
+      "gaps": ["no exit, target or stop is stated", "entry is a chart judgement (stabilisation) with no objective trigger", "the long call strike is shown as 422 and then possibly 423", "sizing not stated", "put strike chosen by eye relative to support"],
+      "similar": "fh5FQ5ETEOY and 66ld8_z58DY are updates to the same GLD condor"
+    }
+  ]
+}

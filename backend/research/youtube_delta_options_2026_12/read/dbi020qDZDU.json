@@ -1,0 +1,12 @@
+{
+  "list": 2,
+  "row": 15,
+  "video": "dbi020qDZDU",
+  "channel": "Option Prophets",
+  "title": "Trading Gold Options on Crypto Exchanges: First Steps",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. A first live trade in gold options on a crypto exchange (gold as traded on Bybit, expiry this Friday): buy an OTM call and an OTM put chosen from two opposing forecasts, with take-profit orders (put 45, call 110); sizes and strikes are discretionary and he says he does not yet know whether the premiums are cheap, so no repeatable rule is stated.",
+  "gave": "A live gold (XAU/USD) weekly long strangle, buy OTM call (about 4600) and OTM put (about 4300) in uneven sizes, with 100% take-profit limit orders; discretionary.",
+  "strategies": []
+}

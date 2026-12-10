@@ -1,0 +1,12 @@
+{
+  "list": 2,
+  "row": 15,
+  "video": "snbAR8NttkA",
+  "channel": "Option Prophets",
+  "title": "Live Options Trading: We Risk Real Money on Bitcoin - Will It Pay Off?",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. Despite the title the live trade is ETH: a Friday covered short strangle (iron condor: sell 2450 put and 2540 call, buy 2400 put and 2600 call) opened after a drawn price forecast, with strikes picked by eye and no stop, target or exit stated; the first part is a review of a butterfly that expired in the money's centre.",
+  "gave": "A live ETH Friday iron condor (short 2450 put / 2540 call, long 2400 put / 2600 call) opened on a discretionary forecast; no stated entry, strike or exit rule.",
+  "strategies": []
+}

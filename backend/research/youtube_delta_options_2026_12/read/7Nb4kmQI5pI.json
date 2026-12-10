@@ -1,0 +1,10 @@
+{
+  "video": "7Nb4kmQI5pI", "list": 2, "row": 42,
+  "channel": "Zerodha Varsity",
+  "title": "How to Compare Short Straddles Across Stocks? | A Simple Options Framework",
+  "language": "en",
+  "verdict": "concept",
+  "why": "Explainer on short-straddle break-evens and how time, implied volatility and IV percentile change premiums across stocks. The speaker says it is not about a strategy to trade; no entry, strikes rule or exit. Read the whole transcript (8 min).",
+  "gave": "A comparison framework (break-even range as a percent of price, IV percentile ranking), explicitly not a trading method.",
+  "strategies": []
+}

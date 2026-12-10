@@ -1,0 +1,12 @@
+{
+  "list": 2,
+  "row": 17,
+  "video": "XT5WzZkJZJ4",
+  "channel": "Learning With Raavinder",
+  "title": "Gold & Silver Option Chain Seekho! | Part 2",
+  "language": "hi",
+  "verdict": "concept",
+  "why": "Read all 20 minutes. Explains IV, IV percentile (above 70 rich, below 30 cheap), delta, gamma, theta, vega, put-call ratio and max pain, with only loose guidance (for example buy when IV is cheap, trail a premium target of 25 to 30 on a Rs 45 move); no complete entry, strike and exit plan is given and strategies are deferred to a later part.",
+  "gave": "Option greeks, IV percentile, PCR and max pain explained for MCX gold and crude; no specific trade plan",
+  "strategies": []
+}

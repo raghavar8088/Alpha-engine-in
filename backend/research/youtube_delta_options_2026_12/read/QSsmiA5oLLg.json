@@ -1,0 +1,37 @@
+{
+  "video": "QSsmiA5oLLg", "list": 2, "row": 3, "channel": "CoinSwitch", "title": "90% of Option Sellers Ignore This Bollinger Bands Setup (Big Mistake!)", "language": "hi",
+  "verdict": "complete",
+  "why": "Read all of it. Entry (60-minute BTC candle breaking the 1-SD Bollinger band), contracts (sell the out-of-the-money option at the strike equal to the opposite Bollinger band, daily expiry) and exit (hold to expiry, stop at 2x the premium) are all spoken; exact timing of the entry candle and the band value he marks are only shown on screen.",
+  "gave": "BTC 60-minute chart, Bollinger (SMA 20, 1 SD): breakout above the upper band sells the out-of-the-money put at the strike of the lower band, breakout below sells the call at the upper band; daily expiry, hold to expiry, stop at 2x the sold premium",
+  "strategies": [
+    {
+      "name": "BTC daily-expiry short OTM option on 60m Bollinger(20,1) breakout: sell put at lower-band strike after upside break, call at upper-band strike after downside break; stop 2x premium",
+      "underlying_taught": "BTC",
+      "market_origin": "CoinSwitch (Delta-based daily BTC options)",
+      "style": "directional",
+      "structure": "short put or short call (single leg, naked, trend-following)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "after an upside breakout: the out-of-the-money put at the strike nearest the value of the lower Bollinger band on the 60-minute chart", "expiry": "daily (same-day) expiry; next day's expiry if the signal comes early, e.g. 10:30", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "after a downside breakout: the out-of-the-money call at the strike nearest the value of the upper Bollinger band on the 60-minute chart", "expiry": "daily (same-day) expiry; next day's expiry if the signal comes early, e.g. 10:30", "ratio": 1}
+      ],
+      "entry": "on a 60-minute BTC candle breaking out of the Bollinger band (above the upper band: sell the put; below the lower band: sell the call); only one day's position at a time",
+      "stop": "stop loss at least 2 times the premium sold (e.g. premium 400, stop above 800), a stop on the option's price",
+      "target": "none; hold to expiry so the out-of-the-money option decays to zero", "time_exit": "expiry (he says the daily cycle expires around 1:30 pm); close earlier only on the stop", "adjustments": "not stated", "reentry": "a new breakout the next day gives a new trade; the previous trade is closed by then",
+      "days": "every day; weekly or monthly also possible on a larger time frame", "sizing": "not fixed; example 0.01 bitcoin works with about 8,000 margin", "market_conditions": "trending breakout (price outside the 1-SD band)",
+      "claims": "if the band holds all day the sold option expires at zero and the whole premium is kept; safe if the market goes sideways or the right way",
+      "rules": [
+        {"kind": "timeframe", "label": "60m chart", "tag": "E", "text": "BTC 60-minute chart is used (24 candles = one day).", "quote": "abhee main meraa taaim phrem dekho main 60 minats ke chaart men hoon bitakoin ke.", "t": "00:05:04"},
+        {"kind": "setup", "label": "Bollinger 20,1", "tag": "E", "text": "Bollinger Bands on a moving average with the standard deviation set to 1 (he keeps an SMA 20 style average).", "quote": "aur staindard devieshan ko ham log van kar lete hain.", "t": "00:05:04"},
+        {"kind": "entry", "label": "Upper break", "tag": "E", "text": "A breakout above the upper band means the market runs up: take the put-selling trade.", "quote": "abhee agar Binjer baind ke oopar praais kaa brekaaaut hotaa hai usakaa matalab ye hai ki ye yahaan se bhaagegaa.", "t": "00:05:04"},
+        {"kind": "strike", "label": "Put at lower band", "tag": "E", "text": "On the breakout mark the value of the lower Bollinger band on the 60-minute chart and sell the out-of-the-money put at that strike.", "quote": "jaise hee mujhe yahaan pe brekaaaut dikhataa hai us taaim pe main isake neeche bolinjar baind kee vailyoo maark kar loongaa", "t": "00:05:46"},
+        {"kind": "entry", "label": "Sell the put", "tag": "E", "text": "On the long-side signal the out-of-the-money put at the lower band strike is shorted.", "quote": "jaise hee hamen long saaid kaa tred milataa hai meens baay kaa tred mil rahaa hai to ham log neeche ke boling baind ke vailyoo kaa jo", "t": "00:06:29"},
+        {"kind": "entry", "label": "Short side", "tag": "I", "text": "On a sell signal (downside breakout) the out-of-the-money call at the strike of the upper band value is shorted.", "quote": "abhee sel kaa signal aayaa isakaa matalab ye kyaa bol rahaa hai? daaun trend men jaanaa hai.", "t": "00:07:12"},
+        {"kind": "expiry", "label": "Daily expiry", "tag": "E", "text": "Daily expiry; if the trade comes early in the day (10:30) the next day's expiry can be chosen.", "quote": "agar 10:30 ko hee tred milataa hai to aap nekst de kaa eksapaayaree selekt kar sakate ho kyonki", "t": "00:07:56"},
+        {"kind": "stop", "label": "2x premium stop", "tag": "E", "text": "Put the stop at least two times the price at which the option was sold.", "quote": "usase etaleest too taaims oopar kaa stop los daal do", "t": "00:08:37"},
+        {"kind": "exit", "label": "Hold to expiry", "tag": "E", "text": "Out-of-the-money option decays to zero by expiry; one day's position only, then a fresh trade the next day.", "quote": "ek hee din kee pojeeshan hai. aapako khaalee ek hee din monitar karanaa hai. phir nekst de nayaa tred hai.", "t": "00:10:44"}
+      ],
+      "gaps": ["whether the signal needs a candle close beyond the band or only a touch", "which listed strike is used when the band value falls between strikes (nearest, next one out)", "the band value shown is garbled in the captions", "entry time zone and daily expiry time (he says 1:30 pm, time zone not stated)", "what to do if a signal comes while a position is open", "no stop on the underlying; the stop is on the option premium only", "lot size not fixed"],
+      "similar": "s83fy0ZNHc0 (same CoinSwitch speaker: also sells a one-day option on a trend signal; there a pivot/Ichimoku trend)"
+    }
+  ]
+}

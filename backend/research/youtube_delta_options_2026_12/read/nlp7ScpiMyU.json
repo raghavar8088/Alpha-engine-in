@@ -1,0 +1,48 @@
+{
+  "video": "nlp7ScpiMyU", "list": 2, "row": 50,
+  "channel": "Karl Domm - REAL P&L Trading",
+  "title": "This Option Strategy Is Boring, But Makes Me $7,915.88/Month",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read all 22 min. Only the structure (long 2 at -30 delta, short 4 at -18 delta, long 4 at -3 delta) is stated; no expiry, entry timing, target or exit rule is given, and the management uses four variables (days in trade, the tent, P&L, position delta) with no thresholds. The rest is marketing and an attack on another trader.",
+  "gave": "PL5 modified broken wing butterfly on puts (-30/-18/-3 delta, 2:4:4); managed by four undefined variables; trade examples only",
+  "strategies": [
+    {
+      "name": "SPX PL5 modified put broken wing butterfly, long 2 at -30d / short 4 at -18d / long 4 at -3d; expiry, entry timing, exit not stated",
+      "underlying_taught": "SPX",
+      "market_origin": "US (SPX options)",
+      "style": "hedged_selling",
+      "structure": "modified broken wing butterfly (all puts)",
+      "legs": [
+        {"side": "buy", "type": "put", "strike": "-30 delta", "expiry": "not stated", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "-18 delta", "expiry": "not stated", "ratio": 2},
+        {"side": "buy", "type": "put", "strike": "-3 delta", "expiry": "not stated", "ratio": 2}
+      ],
+      "entry": "not stated",
+      "stop": "not stated; he says protection is built into the structure instead of stop losses",
+      "target": "not stated (an example had an original profit target of approximately $3,000)",
+      "time_exit": "not stated",
+      "adjustments": "he manages with four variables: days in trade, the tent, P&L and the position delta; no thresholds given; an adjustment or a trade about every 10 days",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "not stated",
+      "market_conditions": "none",
+      "claims": "21.95% CAGR and 9.89% max realized drawdown from 2015, Sortino 2.93, MAR 2.22; account up $94,990 in a year; August 2024 trade closed for over $25,000, portfolio up nearly 8% that day",
+      "rules": [
+        {"kind": "setup", "label": "structure", "tag": "E", "text": "Modified put broken wing butterfly: long 2 at -30 delta, short 4 at -18 delta, long 4 at -3 delta.", "quote": "I trade a modified broken wing butterfly that is long two puts at minus 30 delta, and it is short four puts at minus 18 delta, and long four puts at minus three delta.", "t": "00:11:12"},
+        {"kind": "adjustment", "label": "four variables", "tag": "E", "text": "Management looks only at four variables (days in trade, the tent, P&L, position delta); their trigger levels are not given.", "quote": "Just those four variables is all I need to manage my positions.", "t": "00:11:54"},
+        {"kind": "exit", "label": "example close", "tag": "I", "text": "One example was opened 27 Jan 2025 with SPX at 5982 and closed a month later with no adjustment; this is an example, not a rule.", "quote": "I closed the trade for over $7,000 in profit without making a single adjustment the entire time.", "t": "00:13:29"},
+        {"kind": "target", "label": "example target", "tag": "I", "text": "An example position had an original profit target of approximately $3,000.", "quote": "you can see the original profit target was approximately $3,000", "t": "00:18:42"}
+      ],
+      "gaps": [
+        "expiry / DTE at entry",
+        "when to open (schedule or condition)",
+        "profit target rule and time exit",
+        "what 'the tent' means and the thresholds of the four variables",
+        "adjustment action when a variable says adjust",
+        "stop (he says structure replaces stops)"
+      ],
+      "similar": "iQrIP5inOZo (same PL5 structure with 100 DTE and targets) and v0F83deGjtU"
+    }
+  ]
+}

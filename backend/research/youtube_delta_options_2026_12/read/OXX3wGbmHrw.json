@@ -1,0 +1,36 @@
+{
+  "list": 2, "row": 2,
+  "video": "OXX3wGbmHrw", "channel": "Crypto Options Academy", "title": "Bitcoin Option Selling Strategy for all Market Scenarios | Ratio Iron Condor with Smart Adjustments", "language": "hi",
+  "verdict": "incomplete",
+  "why": "The four legs and strikes of the 3:2 ratio iron condor are stated, but there is no entry time or trigger, no exit, stop or hold-to-expiry rule, and the adjustment strikes are given as a range (5000 or 6000 points). Read fully (4 min).",
+  "gave": "BTC 3:2 ratio iron condor on the 80+ day expiry (buy 2 at 7000 out, sell 3 at 3000 out, both sides) with roll and extra-long adjustments; no exit",
+  "strategies": [
+    {
+      "name": "Delta BTC, 80+ day expiry: ratio iron condor, sell 3 at 3000 pts out, buy 2 at 7000 pts out each side; no entry time, no exit",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "ratio iron condor (3:2)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "7000 points out of the money", "expiry": "more than 80 days", "ratio": 2},
+        {"side": "sell", "type": "call", "strike": "3000 points out of the money", "expiry": "more than 80 days", "ratio": 3},
+        {"side": "buy", "type": "put", "strike": "7000 points out of the money", "expiry": "more than 80 days", "ratio": 2},
+        {"side": "sell", "type": "put", "strike": "3000 points out of the money", "expiry": "more than 80 days", "ratio": 3}
+      ],
+      "entry": "not stated (only the expiry: more than 80 days)",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated",
+      "adjustments": "BTC runs up strongly: roll the short call from 3000 out to 5000 or 6000 out, optionally add an extra long call; very strong momentum: close the whole call side and keep the put side. Mirror on the downside. If the breakdown continues, exit the put side and keep the call side.",
+      "reentry": "not stated", "days": "not stated", "sizing": "3 lots sold and 2 lots bought per side; 20x leverage in the demo",
+      "market_conditions": "delta neutral, theta positive",
+      "claims": "demo: max profit 15.61 USD on about 33 USD margin (46.9%), breakeven 73614 to 52384 with BTC near 63642",
+      "rules": [
+        {"kind": "expiry", "label": "expiry", "tag": "E", "text": "Use the option chain with more than 80 days to expiry.", "quote": "sabase pahale ye jo eksapaayaree aapako lenaa hai mor dan 80 dej too eksapaayaree vaalaa jo opshan chen hai usamen lenaa hai", "t": "00:00:01"},
+        {"kind": "strike", "label": "long call", "tag": "E", "text": "Buy 2 lots of the call 7000 points out of the money.", "quote": "sabase pahale aapako baay karanaa hai do lot bitakoin kee kol opshan", "t": "00:00:01"},
+        {"kind": "strike", "label": "short call", "tag": "E", "text": "Sell 3 lots of the call 3000 points out of the money.", "quote": "phir aapako sel karanaa hai teen lot bitakoin kee kol opshan. 3000 points aaut", "t": "00:00:01"},
+        {"kind": "strike", "label": "put side", "tag": "E", "text": "Buy 2 lots of the put 7000 out and sell 3 lots of the put 3000 out of the money.", "quote": "usake baad aapako baay karanaa hai do lot bitakoin kee put opshan. 7000 points aaut oph d manee jaake", "t": "00:00:45"},
+        {"kind": "adjustment", "label": "call roll", "tag": "E", "text": "If BTC moves strongly up out of range on the call side, roll the short call from 3000 out to 5000 or 6000 out and optionally add an extra long call.", "quote": "aapako rol karanaa hai jo short kol hai phardar ap jo 3000 point door short kol thaa usako egjit karake", "t": "00:00:45"},
+        {"kind": "adjustment", "label": "put roll", "tag": "E", "text": "If BTC falls quickly, move the short put from 3000 out to 5000 or 6000 out, or add an extra long put.", "quote": "jo 3000 points ah aaut oph d manee thaa usako 5000 yaa 6000 points pe karanaa hai", "t": "00:01:26"}
+      ],
+      "gaps": ["No entry day or time", "No exit, stop, profit target or hold-to-expiry statement", "Roll strike offered as 5000 or 6000 with no default; 'extra long' is optional", "How strong a move triggers the adjustment is not defined (only 'moves very strongly')"],
+      "similar": "Structure is a standard iron condor with a 3:2 ratio; related to Z6xJx177cUM (long wings in a far expiry)"
+    }
+  ]
+}

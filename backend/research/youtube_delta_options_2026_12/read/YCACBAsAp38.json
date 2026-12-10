@@ -1,0 +1,37 @@
+{
+"list": 2, "row": 46,
+"video": "YCACBAsAp38", "channel": "Options Trading IQ", "title": "The Best Strike (Delta) and DTE for Selling Puts (A Clear Framework)", "language": "en",
+"verdict": "incomplete",
+"why": "Read all 6 minutes. A framework of delta and DTE ranges for cash-secured puts (20 to 30 delta, 30 to 45 DTE, shift to 10 to 15 delta when IV is high) but no entry trigger, no single strike, and no exit or stop is ever stated; the IV adjustment gives no measurable threshold.",
+"gave": "A put-selling baseline of 20 to 30 delta and 30 to 45 DTE on US stocks (NVDA, AAPL examples), with 'IV high' moving to 10 to 15 delta; nothing on entry day or exit",
+"strategies": [
+ {
+  "name": "US stock cash-secured put, 20 to 30 delta, 30 to 45 DTE, no entry time or exit stated",
+  "underlying_taught": "generic (single US stocks, Nvidia and Apple examples)",
+  "market_origin": "US equity options",
+  "style": "selling",
+  "structure": "cash-secured put (short put)",
+  "legs": [{"side": "sell", "type": "put", "strike": "20 to 30 delta (30 delta on the baseline, about 6% out of the money on Nvidia)", "expiry": "30 to 45 DTE", "ratio": 1}],
+  "entry": "not stated",
+  "stop": "not stated",
+  "target": "not stated",
+  "time_exit": "not stated",
+  "adjustments": "when the stock moves toward the strike there is enough time to roll the position (no trigger stated)",
+  "reentry": "not stated",
+  "days": "not stated",
+  "sizing": "not stated",
+  "market_conditions": "IV high: move to 10 to 15 delta; IV low and market bullish: accept lower income, or move closer to the money, or do not trade",
+  "claims": "30 delta and 45 DTE is roughly a 70% probability trade; Nvidia monthly put at 17 or 18 delta about $260 premium, 30 delta about $505, 46 delta about $905",
+  "rules": [
+   {"kind": "strike", "label": "Delta range", "tag": "E", "text": "Baseline put strike is 20 to 30 delta.", "quote": "The 20 to 30 delta is the sweet spot for most traders. This is where I spend most of my time.", "t": "00:00:44"},
+   {"kind": "expiry", "label": "DTE range", "tag": "E", "text": "Sell 30 to 45 days to expiration.", "quote": "For most traders, 30 to 45 days is going to be a good sweet spot.", "t": "00:02:49"},
+   {"kind": "strike", "label": "30 delta 45 DTE", "tag": "E", "text": "Roughly 30 delta at 45 DTE is the stated baseline.", "quote": "The combination of a roughly 30 delta strike and 45 DTE gives you a roughly 70% probability trade", "t": "00:04:16"},
+   {"kind": "filter", "label": "High IV", "tag": "E", "text": "When IV is high, use 10 to 15 delta.", "quote": "When IV is high, move down to 10 to 15 delta range.", "t": "00:04:16"},
+   {"kind": "adjustment", "label": "Roll", "tag": "E", "text": "With 30 to 45 DTE there is time to roll if the stock moves toward the strike (no trigger given).", "quote": "If the stock moves towards your strike, you typically have enough time to roll a position before it goes too deep in the money.", "t": "00:04:16"},
+   {"kind": "setup", "label": "Summary", "tag": "E", "text": "Start 20 to 30 delta, 30 to 45 DTE, adjust delta for IV.", "quote": "Start at the 20 to 30 delta range, 30 to 45 DTE, and adjust your delta based on the IV environment.", "t": "00:05:42"}
+  ],
+  "gaps": ["No entry day, time or trigger.", "No exit: no profit target, stop, DTE exit or hold-to-expiry stated.", "Single strike inside 20 to 30 delta not chosen.", "'IV high' and 'IV low' never defined (no IV level or rank).", "Roll trigger and roll terms not given.", "Strike is also meant to be a price the trader is happy to own the stock at, a judgement."],
+  "similar": "Generic 30 delta short put at 45 DTE (tastytrade style); the same speaker's iron condor videos use 15 delta at 30 to 45 DTE"
+ }
+]
+}

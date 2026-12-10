@@ -1,0 +1,43 @@
+{
+  "list": 2, "row": 2,
+  "video": "7bMAW89YFKw", "channel": "Crypto Options Academy", "title": "Gold XAUT Intraday Expiry Hedged Option Selling Strategy | No Adjustment Required", "language": "hi",
+  "verdict": "complete",
+  "why": "States entry (about 1.5 to 2 hours before the daily XAUT expiry), all four legs with strikes and expiries, no adjustment, and a time exit (hold only about 1.5 hours). Read fully (7 min). The captions print the hold as '1ढ़ ghante'; read as 1.5 hours.",
+  "gave": "XAUT on Delta: 1.5-2 h before daily expiry buy 50 call + 50 put 20 pts out in the expiring daily, sell 20 ATM call + put in the next weekly (6-7 days), buy 50 call + put 20 pts out in the weekly; exit after about 1.5 h",
+  "strategies": [
+    {
+      "name": "Delta XAUT, 1.5-2 h before daily expiry: buy 50 call+put 20 pts out (daily), sell 20 ATM call+put (weekly), buy 50 call+put 20 out (weekly); exit after about 1.5 h",
+      "underlying_taught": "XAUT (gold token)", "market_origin": "Delta Exchange (XAUT options)",
+      "style": "hedged_selling", "structure": "long strangle in the expiring daily expiry combined with a short ATM straddle hedged by a long strangle in the weekly expiry",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "20 points out of the money", "expiry": "daily expiry that expires in about 2 hours", "ratio": 50},
+        {"side": "buy", "type": "put", "strike": "20 points out of the money", "expiry": "daily expiry that expires in about 2 hours", "ratio": 50},
+        {"side": "sell", "type": "call", "strike": "at the money", "expiry": "next weekly expiry, about 6 to 7 days away", "ratio": 20},
+        {"side": "sell", "type": "put", "strike": "at the money", "expiry": "next weekly expiry, about 6 to 7 days away", "ratio": 20},
+        {"side": "buy", "type": "call", "strike": "20 points out of the money", "expiry": "same weekly expiry", "ratio": 50},
+        {"side": "buy", "type": "put", "strike": "20 points out of the money", "expiry": "same weekly expiry", "ratio": 50}
+      ],
+      "entry": "between 1.5 and 2 hours before the daily expiry, every day (the demo: spot about 4460, long strikes 4440 and 4480)",
+      "stop": "none: no adjustment, 'max loss nothing' as he says on the payoff", "target": "not stated",
+      "time_exit": "hold the trade only about 1.5 hours, neither longer nor shorter, then close it",
+      "adjustments": "none",
+      "reentry": "not stated", "days": "every day", "sizing": "50 lots long, 20 lots short; 10x leverage on the sells in the demo (margin about 21.4)",
+      "market_conditions": "profits in the range, up or down per the payoff shown",
+      "claims": "demo: at least 34 USD profit at minimum, about 1.63% of margin per day minimum (21.42 margin), more with movement",
+      "rules": [
+        {"kind": "entry", "label": "timing", "tag": "E", "text": "Take the trade between 1.5 and 2 hours before the daily expiry, using the expiry that expires in 2 hours.", "quote": "1 1/2 ghante se 2 ghante ke beech men hee aapako lenaa hai", "t": "00:04:11"},
+        {"kind": "expiry", "label": "daily expiry", "tag": "E", "text": "Pick the option chain of the expiry that expires in 2 hours.", "quote": "jo eksapaayaree jo 2 ghante men eksapaayar hone vaalaa hai usakaa opshan chen aapako nikaalanaa hai", "t": "00:00:45"},
+        {"kind": "strike", "label": "daily longs call", "tag": "E", "text": "Buy 50 lots of the call 20 points out of the money.", "quote": "baay kar lenaa hai 50 lots eksayootee gold kee kol opshan 20 points aaut oph d manee jaake", "t": "00:00:45"},
+        {"kind": "strike", "label": "daily longs put", "tag": "E", "text": "Buy 50 lots of the put 20 points out of the money.", "quote": "put saaid men 50 lot baay karanaa hai 20 points aaut oph d manee jaake put saaid men bhee", "t": "00:01:26"},
+        {"kind": "strike", "label": "weekly short call", "tag": "E", "text": "In the next weekly expiry sell 20 lots of the ATM call.", "quote": "seling karanaa hai 20 lots kee eksayootee kee gold kee kol opshan veekalee eksapaayaree men et d manee pe", "t": "00:01:26"},
+        {"kind": "strike", "label": "weekly short put", "tag": "E", "text": "In the same weekly expiry sell 20 lots of the ATM put.", "quote": "sel karanaa hai 20 lot eksayootee kee gold kee put opshan veekalee eksapaayaree men et d manee pe", "t": "00:01:26"},
+        {"kind": "strike", "label": "weekly hedge call", "tag": "E", "text": "Hedge: in the same weekly expiry buy 50 lots of the call 20 points out of the money.", "quote": "vahee veekalee eksapaayaree men jahaan pe hamane seling kiyaa thaa vahaan pe baay karenge 50 lot eksayootee gold kee kol opshan 20 points aaut oph d manee jaake", "t": "00:01:26"},
+        {"kind": "strike", "label": "weekly hedge put", "tag": "E", "text": "And buy 50 lots of the put 20 points out of the money in the weekly expiry.", "quote": "baay karanaa hai 50 lot kee eksyootee gold kee put opshan veekalee eks eksapaayaree men 20 points aaut oph d manee jaake", "t": "00:02:06"},
+        {"kind": "adjustment", "label": "none", "tag": "E", "text": "No adjustment is needed.", "quote": "koee bhee tareeke kee edajastament bhee karane kee jaroorat naheen hai", "t": "00:02:06"},
+        {"kind": "exit", "label": "hold 1.5h", "tag": "E", "text": "Keep the trade only about 1.5 hours; close it neither later nor earlier.", "quote": "naa to jyaadaa rakhanaa hai naa to usake neeche rakhanaa hai", "t": "00:04:53"}
+      ],
+      "gaps": ["The hold time is printed '1ढ़ ghante' (1.5 hours as read from the other sentence '1 1/2 ghante se 2 ghante')", "The entry clock is not stated: Delta's XAUT daily expiry is 16:00 UTC (21:30 IST), so about 19:30 to 20:00 IST is the coder's reading", "Whether the weekly long and short legs are all closed at the exit is implied (close this trade)", "No stop is needed per the speaker, who says max loss is nothing; the payoff is not seen in the captions"],
+      "similar": "4M5ew2MtC0g and MS6PZLUrARU (daily expiry with next-expiry hedge, but BTC)"
+    }
+  ]
+}

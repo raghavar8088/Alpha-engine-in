@@ -1,0 +1,50 @@
+{
+  "video": "h3-ad3E6g8c", "list": 2, "row": 50,
+  "channel": "Karl Domm - REAL P&L Trading",
+  "title": "This 15-Minute Option Trade Beats 10,000 Hours Of Trading",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read all 22 min. The Earnings Edge needs stock earnings dates (entry is 'going into earnings'), which the desk lacks; also strikes, expiries, the six qualifying questions, target and time stop are never given.",
+  "gave": "Earnings Edge outline: buy two long options (one each direction) into earnings, sell options to finance, exit before IV drops; no strikes or numbers",
+  "strategies": [
+    {
+      "name": "Earnings Edge on single stocks: buy a call and a put into earnings, sell options to finance, exit before the IV drop; strikes undisclosed",
+      "underlying_taught": "single stocks (examples TSM, Nvidia, a July 2026 stock)",
+      "market_origin": "US equity options",
+      "style": "directional",
+      "structure": "long call and long put financed by sold options (details not shown)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "not stated", "expiry": "not stated", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "not stated", "expiry": "not stated", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "not stated", "expiry": "not stated", "ratio": 1}
+      ],
+      "entry": "once a week, on stocks coming into earnings, after six yes/no questions (not shown)",
+      "stop": "not stated",
+      "target": "a profit target exists but is not given",
+      "time_exit": "a time stop exists but is not given; exit before the post-earnings IV drop",
+      "adjustments": "none",
+      "reentry": "not stated",
+      "days": "weekly",
+      "sizing": "not stated; one student risks $2,500 margin per trade",
+      "market_conditions": "stock must be coming into earnings (needs earnings dates)",
+      "claims": "83% win rate since January 2025: 36 wins, 7 losses, 4 break-evens; average win $1,254, average loss $811; $6,000 to over $41,000 in about 1.5 years",
+      "rules": [
+        {"kind": "filter", "label": "earnings", "tag": "E", "text": "Trade stocks coming into earnings; needs an earnings calendar (blocked).", "quote": "So we buy two long options going into earnings. This allows us to bet on both sides of the market.", "t": "00:10:53"},
+        {"kind": "setup", "label": "two long sides", "tag": "E", "text": "One trade profits if the stock goes up, the other if it goes down.", "quote": "So, step one, set up two trades. One trade that makes money if the stock goes up. The other makes money if the stock goes down.", "t": "00:10:12"},
+        {"kind": "setup", "label": "financing", "tag": "E", "text": "Add a sold option position to lower the cost; its strikes are not shown.", "quote": "Step two, add a trade that helps pay for it or finance it, right?", "t": "00:10:12"},
+        {"kind": "exit", "label": "before decay", "tag": "E", "text": "Close before the options lose value after earnings.", "quote": "So, step three, we exit before the decay hits.", "t": "00:10:12"},
+        {"kind": "filter", "label": "six questions", "tag": "E", "text": "Six yes/no questions filter the stocks; they are not listed.", "quote": "you wait and you ask six black and white questions and it eliminates any stock that doesn't qualify.", "t": "00:15:04"},
+        {"kind": "exit", "label": "target or time stop", "tag": "E", "text": "Close at the profit target or at the time stop; levels not given.", "quote": "If you hit the profit target, close it. If you hit the time stop, close it.", "t": "00:15:50"}
+      ],
+      "gaps": [
+        "earnings dates (not on the desk)",
+        "strike selection and expiry of every leg",
+        "the six questions",
+        "profit target and time stop values",
+        "which weekday and how many days before earnings to enter",
+        "single stocks are not on the Delta desk"
+      ],
+      "similar": "none in this batch"
+    }
+  ]
+}

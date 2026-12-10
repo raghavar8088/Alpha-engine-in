@@ -1,0 +1,34 @@
+{
+  "list": 2, "row": 2,
+  "video": "ejWqqeNeDVU", "channel": "Crypto Options Academy", "title": "Bitcoin Option Selling Strategy | Low Risk Setup with Ultra Wide Breakeven", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Legs are stated (sell 5 puts 10,000 out and 4 puts 11,000 out in the monthly expiry, buy 1 put 2,000 ITM in the next monthly) with one adjustment, but there is no entry day or time, and no exit, stop or hold-to-expiry rule. Read fully (4 min).",
+  "gave": "BTC monthly 25-30 day put selling: sell 5 puts 10,000 pts out and 4 puts 11,000 out, buy 1 put 2,000 pts in the money in the next monthly; one roll adjustment; no exit",
+  "strategies": [
+    {
+      "name": "Delta BTC, 25-30 DTE monthly: sell 5 puts 10,000 out + 4 puts 11,000 out, buy 1 put 2,000 ITM next monthly; no exit",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "short put ladder with ITM long put in the next month (put-side only)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "10,000 points out of the money", "expiry": "monthly expiry with about 25 to 30 days to expiry", "ratio": 5},
+        {"side": "sell", "type": "put", "strike": "11,000 points out of the money", "expiry": "same monthly expiry", "ratio": 4},
+        {"side": "buy", "type": "put", "strike": "2,000 points in the money", "expiry": "the next monthly expiry", "ratio": 1}
+      ],
+      "entry": "not stated (only the expiry: monthly with 25 to 30 days left)",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated",
+      "adjustments": "if the market moves toward the put side breakeven and closes near it, exit the 5 lots and re-sell 5 lots a further 5,000 points back from the original 10,000 out strike",
+      "reentry": "not stated", "days": "not stated", "sizing": "5, 4 and 1 lots; 10 USD margin in the demo",
+      "market_conditions": "no call side: no upside risk",
+      "claims": "demo: margin 10 USD, max profit 12 USD; if 45 USD were earned that would be about 50%; breakeven about 46,948 with BTC at 59,000",
+      "rules": [
+        {"kind": "expiry", "label": "monthly", "tag": "E", "text": "Open the monthly expiry with about 25 to 30 days to go.", "quote": "to sabase pahale aapako opan karanaa hai manthalee eksapaayaree jo ki lagabhag 25 dej too 30 dej kee opshan chen hai", "t": "00:00:01"},
+        {"kind": "strike", "label": "puts 10k", "tag": "E", "text": "Sell 5 lots of the put 10,000 points out of the money.", "quote": "sel karanaa hai phaaiv lot bitakoin kee put opshan manthalee eksapaayaree men 10,000 points aaut oph d manee jaa ke", "t": "00:00:01"},
+        {"kind": "strike", "label": "puts 11k", "tag": "E", "text": "Sell 4 lots of the put 11,000 points out of the money.", "quote": "sel karanaa hai phor lot bitakoin kee put opshan manthalee eksapaayaree men 11,000 points aaut oph d manee jaa ke", "t": "00:00:01"},
+        {"kind": "strike", "label": "long put", "tag": "E", "text": "In the next monthly expiry buy 1 lot of the put 2,000 points in the money.", "quote": "vahaan pe jaa ke aapako baay karanaa hai van lot bitakoin kee put opshan 2,000", "t": "00:00:01"},
+        {"kind": "adjustment", "label": "put roll", "tag": "E", "text": "If the market advances to the put-side breakeven and closes near it, exit the 5 lots sold and sell 5 lots again 5,000 points further back than the original 10,000 out strike.", "quote": "to aap point nanbar van ko egjit kar sakate ho. jo aapane sel kiyaa thaa paanch lot usako egjit karake", "t": "00:00:47"}
+      ],
+      "gaps": ["No entry weekday or time", "No exit, stop, target or hold-to-expiry rule", "Roll trigger is 'when the market comes near the breakeven' (about 48,000 to 46,000) with no exact level", "Speaker says the roll is optional ('you can')"],
+      "similar": "Same ideas as _u2vRKoDFfg (far OTM short options in a 30-day expiry with a long hedge) but put side only"
+    }
+  ]
+}

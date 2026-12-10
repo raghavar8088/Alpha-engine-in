@@ -1,0 +1,51 @@
+{
+  "video": "9I0ZHsbGAjE", "list": 2, "row": 33,
+  "channel": "Options With Davis", "title": "High Probability SPX Option Strategy (PERFECT For Beginners)", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read all 21 min. A 45 DTE XSP/SPX put credit spread (short 20 delta, about $10 wide) financed into a put debit spread held to expiration, but the debit spread strikes are only 'shift until it is a net credit' with no width or strike rule, and no entry timing is given.",
+  "gave": "XSP/SPX 45 DTE: short 20 delta put credit spread plus an out-of-the-money put debit spread adjusted until the whole trade is a credit; hold to expiration, no stop",
+  "strategies": [
+    {
+      "name": "XSP/SPX 45 DTE put credit spread (20 delta short, ~$10 wide) plus put debit spread priced to a net credit, hold to expiration",
+      "underlying_taught": "XSP (mini SPX) / SPX",
+      "market_origin": "US cash-settled index options",
+      "style": "spread",
+      "structure": "put credit spread plus put debit spread (bearish-skewed combination)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "about 20 delta (524 with XSP near 561 in the example)", "expiry": "45 DTE", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "about $10 below the short put (525 and 515 in the example), adjusted to the dollar risk", "expiry": "45 DTE", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "debit spread long leg: starts at the money (561), then moved out of the money until the whole trade is a credit (554 in the example)", "expiry": "45 DTE", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "debit spread short leg: a few points below its long leg (550 with the 554 long in the example)", "expiry": "45 DTE", "ratio": 1}
+      ],
+      "entry": "not stated (no clock, weekday or chart condition); opened at 45 DTE",
+      "stop": "none: he cites tastytrade studies that stop losses do worse than holding to expiration; the long put sets the max loss",
+      "target": "none, held to expiration (max profit zone is between the two short put strikes)",
+      "time_exit": "hold all the way to expiration (cash settled)",
+      "adjustments": "not stated",
+      "reentry": "he keeps several of these open at different DTEs; no re-entry rule stated",
+      "days": "not stated",
+      "sizing": "long put of the credit spread chosen so max loss is at his dollar limit, e.g. not more than $500",
+      "market_conditions": "any; designed so he wants the market to fall into the max profit zone while the credit keeps the upside from losing money",
+      "claims": "Platform probability of profit about 82% at the 20 delta short put (about 78% with the $10 wide spread); he says it is about 80% win rate; example max profit about $412, max loss about $506 after the one-strike adjustment.",
+      "rules": [
+        {"kind": "setup", "label": "Underlying", "tag": "E", "text": "Trade cash-settled index options, XSP for small accounts, SPX for larger ones.", "quote": "I have put up the XSP which is the mini SPX", "t": "00:01:26"},
+        {"kind": "expiry", "label": "45 DTE", "tag": "E", "text": "Open the structure at 45 DTE.", "quote": "so for this I'm going to open up the 45 DTE", "t": "00:02:54"},
+        {"kind": "strike", "label": "Short put", "tag": "E", "text": "Short put of the credit spread at about 20 delta.", "quote": "if I was to go for the 20 Delta one and I was to just to click on 524", "t": "00:03:35"},
+        {"kind": "strike", "label": "Long put", "tag": "I", "text": "Credit spread is $10 wide (525 and 515 in the worked example), width adjusted to the dollar risk.", "quote": "maybe let me just make it a round number right 525 and 515 so this way 10o wide", "t": "00:05:01"},
+        {"kind": "strike", "label": "Debit spread start", "tag": "E", "text": "Build the put debit spread starting at the money.", "quote": "very simply we can just start off by going to the at the money options", "t": "00:05:43"},
+        {"kind": "strike", "label": "Net credit", "tag": "E", "text": "Shift the debit spread until the whole trade is a net credit, so there is no risk to the upside.", "quote": "ideally I would like to have one where there's no risk to the upside because in case I'm wrong in", "t": "00:06:23"},
+        {"kind": "strike", "label": "Further OTM", "tag": "E", "text": "Moving the debit spread further out of the money improves risk to reward until a credit is reached.", "quote": "you can shift it further out of the money because when you shift it further out of the money like this", "t": "00:07:49"},
+        {"kind": "exit", "label": "Hold to expiry", "tag": "E", "text": "No stop loss; hold the spread to expiration, with the long put deciding the max risk.", "quote": "over the long term holding to expiration does better than having a stop- loss", "t": "00:18:41"},
+        {"kind": "risk", "label": "Long put sizes risk", "tag": "E", "text": "Choose the long put so max loss equals the dollar loss you accept.", "quote": "your long put should be the one that decides how much risk you take on the trade", "t": "00:20:02"}
+      ],
+      "gaps": [
+        "no entry day, clock time or trigger",
+        "debit spread long and short strikes and width are not a rule: only 'start at the money, shift out of the money until a credit' (worked examples 561/559, 558, 554/550)",
+        "short put delta stated as about 20 but other deltas (e.g. 524 versus 533 for 75%) are shown without a default",
+        "credit spread width depends on his dollar risk",
+        "no re-entry or management rule"
+      ],
+      "similar": "Not in this batch; closest is a put credit spread at 20 delta (a common tastytrade structure) with an added OTM put debit spread, so the 45 DTE iron condor in JIGBUXQo9UE is a different shape"
+    }
+  ]
+}

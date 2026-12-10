@@ -1,0 +1,35 @@
+{
+  "video": "1OunpSlHGqQ", "list": 2, "row": 8, "channel": "Crypto Mastery with RK Gupta", "title": "Calendar Spread in Crypto Options | High Reward, Limited Risk", "language": "hi",
+  "verdict": "complete",
+  "why": "Read all of it. Weekly Thursday set-up: sell Saturday's daily call and buy Sunday's call at the same near-the-money strike, hold two days (debit is the maximum loss); the speaker takes small profits any time in the two days and leaves adjustments to a later video, so exit detail is thin.",
+  "gave": "weekly weekend calendar spread on BTC and ETH on Delta: Thursday, sell the Saturday daily call and buy the Sunday call at the same near-the-money strike, hold 2 days, loss limited to the debit",
+  "strategies": [
+    {
+      "name": "BTC/ETH Thursday weekend call calendar: sell Saturday daily call, buy Sunday daily call, same ATM strike, hold 2 days",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (via CoinGreeks tool)",
+      "style": "calendar",
+      "structure": "call calendar spread (debit)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "near the money, a round number near spot (BTC example 64,600; ETH example 1,920, slightly bullish pick)", "expiry": "Saturday's daily expiry", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "same strike as the sold call", "expiry": "Sunday's daily expiry (one day later)", "ratio": 1}
+      ],
+      "entry": "on Thursday, sell the Saturday call and buy the Sunday call; the opportunity comes once a week",
+      "stop": "none; the maximum loss is the net debit (about 4 dollars on 100 lots in BTC)", "target": "not fixed; he says a profit of 5 or 10 dollars may be taken any time in the two days, a full profit case of about 34 dollars", "time_exit": "trade is held for only 2 days", "adjustments": "sell a small call at the level if the market goes up and a put if it falls; left to a later video", "reentry": "next week's Thursday",
+      "days": "Thursday entry; Saturday to Sunday legs", "sizing": "100 lots minimum (margin about 50 dollars); up to 1,000 lots with capital; ETH 600 lots in the live demo", "market_conditions": "not stated",
+      "claims": "risk about 4 dollars (BTC) against reward about 34 dollars; ETH risk about 1 dollar against 15 dollars (1:10 to 1:14 risk reward)",
+      "rules": [
+        {"kind": "entry", "label": "Thursday set-up", "tag": "E", "text": "On Thursday sell Saturday's call and buy Sunday's call.", "quote": "aaj main tharsade pe baithaa hoon to main kyaa karoongaa? saitarade kaa kol sel karoongaa aur sande kaa kol baay karoongaa.", "t": "00:01:28"},
+        {"kind": "strike", "label": "Same strike", "tag": "E", "text": "Same strike on both legs: sell the near expiry and buy the next one.", "quote": "sem straaik yoo haiv too sel end nekst eksapaayaree kaa baay karanaa hai", "t": "00:04:19"},
+        {"kind": "strike", "label": "Round number", "tag": "I", "text": "Pick a round-number strike near spot; a slightly higher one if a bit bullish.", "quote": "aapako raaund nanbar karanaa hai to raaund nanbar bhee kar sakate ho.", "t": "00:06:27"},
+        {"kind": "entry", "label": "Once a week", "tag": "E", "text": "This opportunity comes only once a week.", "quote": "aur yah aporchunitee keval haphte men ek hee baar milatee hai.", "t": "00:03:35"},
+        {"kind": "risk", "label": "Max loss = debit", "tag": "E", "text": "Maximum loss equals the premium difference paid (debit spread).", "quote": "hotaa hai jo donon ke preemiyam dipharens hotaa hai.", "t": "00:07:11"},
+        {"kind": "exit", "label": "Two-day hold", "tag": "I", "text": "The trade is placed for two days; a small profit may be taken in between.", "quote": "bat beech men kaheen bhee 2 din men aapako aporchunitee mile $5 $10 men nikal jaao naa", "t": "00:02:10"},
+        {"kind": "adjustment", "label": "Hint", "tag": "E", "text": "If the market moves up or down, sell a small call or a put at the new level to recover the loss (details promised later).", "quote": "samajho maarket yahaan pe hai idhar chalaa gayaa. to ek chhotaa saa kol sel kar denaa is leval kaa.", "t": "00:02:51"},
+        {"kind": "risk", "label": "Size", "tag": "E", "text": "At least 100 lots, up to 1,000 lots with more capital.", "quote": "aaee vaant evree van oph yoo too doo etaleest vid 100 lots", "t": "00:02:51"}
+      ],
+      "gaps": ["time of day of entry on Thursday", "exact exit time and profit target (he says take 5 or 10 dollars any time)", "calls only? he mentions put calendar as possible", "which strike when spot sits between strikes", "adjustments are not taught", "ETH uses Sunday leg when the Saturday expiry is illiquid"],
+      "similar": "AMKCCfCL174 (same speaker, same weekend ATM call or put calendar; there ATM at the time, here a round number)"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "list": 2, "row": 2,
+  "video": "MS6PZLUrARU", "channel": "Crypto Options Academy", "title": "Bitcoin Intraday Option Trading Strategy | Smart Hedging for Daily Expiry", "language": "hi",
+  "verdict": "complete",
+  "why": "States entry (at least 20 hours before the daily expiry), all four call legs, exits (70 to 80% of max profit, or at least 4 hours before the expiry) and rally adjustments (offered as two alternatives). Read fully (5 min).",
+  "gave": "BTC daily expiry call-only structure: buy 1 call 2000 out, sell 2 calls 3000 out, buy 3 calls 4000 out, sell 8 calls 5000 out; exit at 70-80% of max profit or 4 hours before expiry",
+  "strategies": [
+    {
+      "name": "Delta BTC, 20+ h before daily expiry: buy 1 call 2000 out, sell 2 call 3000, buy 3 call 4000, sell 8 call 5000; exit at 70-80% max profit or 4h before expiry",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "call-side only ratio / butterfly-like spread (1 : -2 : +3 : -8)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "2000 points out of the money", "expiry": "the expiry 20 to 24 hours away", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "3000 points out of the money", "expiry": "same expiry", "ratio": 2},
+        {"side": "buy", "type": "call", "strike": "4000 points out of the money", "expiry": "same expiry", "ratio": 3},
+        {"side": "sell", "type": "call", "strike": "5000 points out of the money", "expiry": "same expiry", "ratio": 8}
+      ],
+      "entry": "minimum 20 hours before the daily expiry",
+      "stop": "not stated",
+      "target": "exit when 70 to 80% of max profit is achieved",
+      "time_exit": "at least 4 hours before the daily expiry",
+      "adjustments": "if BTC rallies fast to around the 3000 or 5000 OTM call sells: buy back 50% of the sold calls, or shift the 5000 OTM call sell further away to 6000 or 7000; if BTC falls sharply no adjustment is needed",
+      "reentry": "not stated", "days": "not stated", "sizing": "1 / 2 / 3 / 8 lots; 25x leverage in the demo (margin about 31.74 USD)",
+      "market_conditions": "intraday; put side fully safe, call side breakeven more than 5000 points away",
+      "claims": "demo: max profit 2.04 USD on 31.74 margin (6.42%); upper breakeven about 83540 with BTC near 78200",
+      "rules": [
+        {"kind": "entry", "label": "timing", "tag": "E", "text": "Enter at least 20 hours before the daily expiry.", "quote": "is tred ko aapako lenaa hai minimam 20 aavars biphor d delee eksapaayaree oफ़ bitakoin", "t": "00:00:01"},
+        {"kind": "strike", "label": "long call 2000", "tag": "E", "text": "Buy 1 lot of the call 2000 points out of the money in the expiry about 24 hours away.", "quote": "baay karanaa hai van lot bitakoin kee kol opshan 24 aavars pahale kee eksapaayaree men 2000 points aaut oph d manee jaake", "t": "00:00:01"},
+        {"kind": "strike", "label": "short call 3000", "tag": "E", "text": "Sell 2 lots of the call 3000 points out of the money, same expiry.", "quote": "sel karanaa hai do lot bitakoin kee kol opshan 3000 point aaut", "t": "00:00:01"},
+        {"kind": "strike", "label": "long call 4000", "tag": "E", "text": "Buy 3 lots of the call 4000 points out of the money.", "quote": "phir aapako baay karanaa hai teen lot bitakoin kee kol opshan 4000 point aaut", "t": "00:00:45"},
+        {"kind": "strike", "label": "short call 5000", "tag": "E", "text": "Sell 8 lots of the call 5000 points out of the money.", "quote": "aur usake baad aapako sel karanaa hai et lot bitakoin kee kol opshan 5000 points aaut oph d manee jaake", "t": "00:00:45"},
+        {"kind": "adjustment", "label": "rally", "tag": "E", "text": "If BTC rallies to the OTM sold calls (3000 to 5000), buy back 50% of the sold calls, or shift the 5000 call sell to 6000 or 7000 out.", "quote": "aap 50% oph d sold kols ko baayabaik kar sakate ho aur naheen to aap shipht kar sakate ho 5000 oteeem kol sel ko phardar ave", "t": "00:01:25"},
+        {"kind": "target", "label": "70-80% profit", "tag": "E", "text": "Exit when 70 to 80% of the maximum profit is achieved.", "quote": "egjit kab karanaa hai? 70 too 80% oफ़ maiks prophit jab bhee aapako acheev ho jaae", "t": "00:01:25"},
+        {"kind": "exit", "label": "4h before expiry", "tag": "E", "text": "Exit at least 4 hours before the daily expiry.", "quote": "etaleest 4 aavars biphor dee delee eksapaayaree aapako egjit kar denaa hai", "t": "00:01:25"}
+      ],
+      "gaps": ["Adjustment on a rally is offered as two alternatives with no default (buy back 50% or shift the 5000 sell to 6000 or 7000)", "Exact trigger distance for the adjustment ('around 3000 or 5000') not defined", "The 8-lot sell is printed 'et lot' (eight); 'shift to 6000 7000' has no choice rule", "No stop", "Caption says 'sell 8 lots ... 5000' but the demo describes it as 'around 4000 points'; spoken rule is 5000"],
+      "similar": "x9tikG-s3ws and 4M5ew2MtC0g (daily-expiry hedged short options), but this one is call-side only"
+    }
+  ]
+}

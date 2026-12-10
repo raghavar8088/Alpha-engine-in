@@ -1,0 +1,38 @@
+{
+  "list": 2, "row": 44,
+  "video": "PUirX0zWsjI", "channel": "Sheridan Risk Management", "title": "The Conservative Calendar and Double Diagonal for Monthly Income", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read all 5 minutes (a class preview). Gives a 30-day at-the-money SPX calendar and a double diagonal with example strikes, but no entry rule, no exit rule or stop, and the double diagonal's long legs and expiries are never given.",
+  "gave": "A 30-day at-the-money SPX call calendar (sell May 28 4190, buy June 18) held 7 to 9 days, and a double diagonal shown with short 4240 calls and 4110 puts",
+  "strategies": [
+    {
+      "name": "SPX 30-day at-the-money call calendar (sell May 28 4190, buy June 18), held about 7-9 days",
+      "underlying_taught": "SPX (4187 at the time)",
+      "market_origin": "US (SPX options, Thinkorswim)",
+      "style": "calendar",
+      "structure": "call calendar spread",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money (4190 with SPX at 4187)", "expiry": "May 28 (about 30 days from April 26)", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "same strike (4190)", "expiry": "June 18", "ratio": 1}
+      ],
+      "entry": "not stated",
+      "stop": "not stated",
+      "target": "not stated",
+      "time_exit": "he expects to be in the trade 7 to 9 days or so",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "SPY version would be about a $500 trade",
+      "market_conditions": "not stated",
+      "claims": "none; says break-evens are almost 100 points either way",
+      "rules": [
+        {"kind": "setup", "label": "30-day calendar", "tag": "E", "text": "A 30-day calendar, buying the back month.", "quote": "we're going to do a 30-day calendar, uh meaning we're going to we're going to buy in this example", "t": "00:00:49"},
+        {"kind": "strike", "label": "At the money", "tag": "E", "text": "At-the-money calendar, strike 4190 with SPX at 4187.", "quote": "So, this will be an at-the-money calendar. 4190 will be the strike price", "t": "00:01:30"},
+        {"kind": "expiry", "label": "Short May 28", "tag": "I", "text": "Short leg is the May 28 4190 call, long June 18.", "quote": "I'm selling one May 28th 4190 call", "t": "00:01:30"},
+        {"kind": "exit", "label": "Hold 7-9 days", "tag": "I", "text": "He expects to be in the trade for 7 to 9 days or so.", "quote": "if we look to be in this trade for 7 to 9 days or so, you get a lot of room", "t": "00:02:10"}
+      ],
+      "gaps": ["Entry day or time not stated", "No stop, target or exit trigger (7-9 days is only an expectation)", "Double diagonal: long legs, expiries and exit never stated, only short strikes 4240 call and 4110 put", "Call or put kind of the calendar read only from 'call'"],
+      "similar": "wJ_mebWmf3M (same calendar, shorter dated); the double diagonal resembles an iron condor with mixed expiries"
+    }
+  ]
+}

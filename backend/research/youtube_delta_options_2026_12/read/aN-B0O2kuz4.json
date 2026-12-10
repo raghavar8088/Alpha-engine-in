@@ -1,0 +1,37 @@
+{
+ "list": 2, "row": 47,
+ "video": "aN-B0O2kuz4", "channel": "Sasha the Options Coach", "title": "How to Make $870 a Week Selling Weekly Iron Condors on the SPX", "language": "en",
+ "verdict": "incomplete",
+ "why": "Read all of it. Gives about 7 days to expiry, short strikes at 10-20 delta and a loose dollar stop, but never states the wing width (only the dollar risk of the example), an entry day or time, or a single delta; the exit is 'expire or get out early' as alternatives.",
+ "gave": "SPX iron condor about 7 days out, short strikes between 10 and 20 delta, example credit 285 for 715 risk, stop around 250 dollars, optional staggering at 7/14/21/28 DTE",
+ "strategies": [
+  {
+   "name": "SPX iron condor, about 7 days to expiry, short strikes 10-20 delta, stop around 250 dollars, hold to expiry or exit early",
+   "underlying_taught": "SPX", "market_origin": "US, SPX index options (thinkorswim)",
+   "style": "hedged_selling", "structure": "iron condor",
+   "legs": [
+    {"side": "sell", "type": "put", "strike": "delta somewhere between 20 and 10 (example 14-15 delta)", "expiry": "about 7 days out", "ratio": 1},
+    {"side": "buy", "type": "put", "strike": "not stated (one strike below the short in the example, width not given)", "expiry": "about 7 days out", "ratio": 1},
+    {"side": "sell", "type": "call", "strike": "delta somewhere between 20 and 10", "expiry": "about 7 days out", "ratio": 1},
+    {"side": "buy", "type": "call", "strike": "not stated (width not given)", "expiry": "about 7 days out", "ratio": 1}
+   ],
+   "entry": "Opened when the expiry is about 7 days out; no weekday or clock time stated",
+   "stop": "around 250 dollars of loss on a trade aiming at about 280-290 credit (one contract); not as soon as the spot touches a short strike",
+   "target": "let it expire (about 30 percent return on risk) or get out early for 8-10 percent; no fixed target",
+   "time_exit": "may be held to expiry",
+   "adjustments": "not stated", "reentry": "stagger further condors at 14, 21, 28 DTE",
+   "days": "not stated", "sizing": "one contract in the example",
+   "market_conditions": "not stated",
+   "claims": "title: about 870 dollars a week; example one contract collects 285 on 715 risk, about 40 percent return on risk if held",
+   "rules": [
+    {"kind": "expiry", "label": "7 days out", "tag": "E", "text": "Use the SPX expiry about 7 days out.", "quote": "so anyways when we start doing something like this and doing a construction we're looking at about 7 days out", "t": "00:01:21"},
+    {"kind": "strike", "label": "short delta", "tag": "E", "text": "Short strikes between 20 and 10 delta.", "quote": "somewhere between 20 and 10 I would say is a nice sweet spot", "t": "00:02:01"},
+    {"kind": "stop", "label": "stop 250", "tag": "E", "text": "Stop out around 250 dollars when aiming to make about 280.", "quote": "you may want to stop out around somewhere 250", "t": "00:03:29"},
+    {"kind": "exit", "label": "expire or early", "tag": "E", "text": "May let the condor expire or exit early as it decays or moves against.", "quote": "you may not let these go to expirations you may let them Decay a bit or start moving against you and you get out early", "t": "00:02:48"},
+    {"kind": "entry", "label": "stagger", "tag": "E", "text": "Optionally stagger further condors at 14, 21 and 28 DTE.", "quote": "so now you've got um Iron Condors going in at 7 DTE uh 14 21 28", "t": "00:04:54"}
+   ],
+   "gaps": ["wing width never stated", "entry weekday and clock time not stated", "a single delta not chosen (range 10-20)", "stop of 250 is for the one-contract example, no rule as share of credit", "no adjustment rules", "expiry could also be 1-6 days; 7 days only the example"],
+   "similar": "generic 7 DTE iron condor; differs from the weekly 16-delta tastytrade condors only by its 10-20 delta range"
+  }
+ ]
+}

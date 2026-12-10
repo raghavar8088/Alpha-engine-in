@@ -1,0 +1,12 @@
+{
+  "list": 2,
+  "row": 15,
+  "video": "dTgNrTcB2Rk",
+  "channel": "Option Prophets",
+  "title": "ETH Long Volatility Strangle — Betting on the Breakout",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. An ETH (not BTC) long strangle bought after the hosts' daily price forecast; strikes are picked live by comparing cost and payoff in a position builder (2050 put + 2125 call) and entry depends on a judgement forecast, with no stated rule. Only the 45 take-profit is shown; no stop or time exit is stated.",
+  "gave": "A live ETH long strangle (buy 2050 put + 2125 call) with 45 take-profit limit orders on each leg, chosen from a discretionary forecast; no repeatable entry or strike rule.",
+  "strategies": []
+}

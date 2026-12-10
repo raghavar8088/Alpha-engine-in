@@ -1,0 +1,50 @@
+{
+  "video": "HKHWrRFoNk4", "list": 2, "row": 33,
+  "channel": "Options With Davis", "title": "This Options Strategy Wins 90.42% of The Time  - The Jade Lizard", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all 27 min. Jade lizard (short put plus short call spread for a credit above the call spread width) at 30-45 DTE, put 15-25 delta, call spread 25-35 delta, 50% profit; but deltas and DTE are ranges with no default, entry is a 'sideways, neutral to bullish' view with no timing, and the loss handling is a judgement (assignment, roll or let expire).",
+  "gave": "Jade lizard on index ETFs at 30-45 DTE: short put 15-25 delta, bear call spread short 25-35 delta with total credit above the spread width, take profit at 50%",
+  "strategies": [
+    {
+      "name": "Index ETF jade lizard, 30-45 DTE, short put 15-25 delta, bear call spread 25-35 delta, credit above call width, 50% profit",
+      "underlying_taught": "generic (IWM, SPY examples; index ETFs preferred over single stocks)",
+      "market_origin": "US index ETF options (TD Ameritrade platform)",
+      "style": "hedged_selling",
+      "structure": "jade lizard (short put plus bear call spread)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "15 to 25 delta (cash secured)", "expiry": "30 to 45 days", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "25 to 35 delta", "expiry": "same as the put", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "above the short call so that total credit is more than the width of the call spread (width about 4 in the SPY example)", "expiry": "same as the put", "ratio": 1}
+      ],
+      "entry": "not stated beyond a neutral-to-bullish, sideways market view; opened at 30 to 45 days to expiration with a single three-leg order",
+      "stop": "no price stop; if the market goes below the break-even, close the bear call spread and then either take assignment, roll the put out or out and down, or let it expire",
+      "target": "take off the trade at 50% of the premium received (GTC order placed at entry)",
+      "time_exit": "not stated beyond the 50% order",
+      "adjustments": "below break-even: close the bear call spread (about 80% or more profit by then), then leave the put to be assigned, roll out, or roll out and down",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "put leg must be affordable to be assigned 100 shares per contract (cash secured)",
+      "market_conditions": "market going sideways, neutral to bullish",
+      "claims": "Title says 90.42% win rate; cash secured put alone 89.5% win rate; example IWM trade sold at 2.12 and closed at 1.05 after 15 days for $214 on two contracts, 13.02% annualised.",
+      "rules": [
+        {"kind": "expiry", "label": "30-45 days", "tag": "E", "text": "Use 30 to 45 days to expiration.", "quote": "ideally you want to go somewhere between 30 to 45 days right", "t": "00:04:12"},
+        {"kind": "strike", "label": "Put strike", "tag": "E", "text": "Short cash secured put at 15 to 25 delta.", "quote": "generally i like to use for the cash carpool anywhere from 15 to 25 deltas", "t": "00:07:58"},
+        {"kind": "strike", "label": "Call spread short", "tag": "E", "text": "Short call of the bear call spread at 25 to 35 delta.", "quote": "delta of roughly 25 to 35 deltas right then from there you want to see where you can", "t": "00:15:23"},
+        {"kind": "strike", "label": "Credit above width", "tag": "E", "text": "Choose the long call so the total credit is more than the width of the call spread, giving no upside risk.", "quote": "the whole idea down here is that this total credit has to be more than the width of this", "t": "00:15:23"},
+        {"kind": "strike", "label": "30% from call spread", "tag": "E", "text": "The bear call spread should bring about 30% of the total premium (put about 70%).", "quote": "you want roughly to be about 30 of the", "t": "00:07:13"},
+        {"kind": "target", "label": "50% profit", "tag": "E", "text": "Take profit when 50% of the premium received is reached.", "quote": "generally you want to just take off 50 when it reaches 50 of the premium you receive", "t": "00:08:43"},
+        {"kind": "adjustment", "label": "Below break-even", "tag": "E", "text": "If the market goes below the break-even price, close the bear call spread first.", "quote": "you want to do is you want to close out this part of the trade so this part of the trade which is the bad call spread", "t": "00:09:24"},
+        {"kind": "adjustment", "label": "Roll the put", "tag": "E", "text": "Then the put can be left to assignment, rolled out at the same strike, or rolled out and down.", "quote": "you can either roll it out that means you roll out to a further expiration date at the same strike price", "t": "00:09:24"}
+      ],
+      "gaps": [
+        "no entry day, clock time or chart trigger; only a sideways, neutral to bullish view",
+        "put delta (15-25) and call delta (25-35) are ranges with no default; DTE 30 to 45 with no default",
+        "long call strike / width not fixed: set by the credit-above-width and 30% rules, which can conflict (he accepts a lower share)",
+        "no time exit or DTE exit, and no stop on the put; below break-even he lists assign, roll or expire with no default",
+        "roll details (how far down, how far out) not stated",
+        "50% profit is on the total premium of the combined trade, order type GTC"
+      ],
+      "similar": "Related to the 16-20 delta short strangle in uXWpE55C6n8 (adds a defined call side); closest standard strategy is a cash secured put with a bear call spread (Jade Lizard from tastytrade)"
+    }
+  ]
+}

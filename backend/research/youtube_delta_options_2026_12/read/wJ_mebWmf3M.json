@@ -1,0 +1,43 @@
+{
+  "list": 2, "row": 44,
+  "video": "wJ_mebWmf3M", "channel": "Sheridan Risk Management", "title": "How To Set up and Consistently Trade an Options Calendar Strategy every Week", "language": "en",
+  "verdict": "complete",
+  "why": "Read all 7 minutes. States a weekly Thursday entry of a ~15-day at-the-money calendar (long 3 days beyond the short), exit by Tuesday/Wednesday or when 10 points past the expiration break-evens. Call/put side and SPX are only implied.",
+  "gave": "A Thursday ~15-day SPX same-strike calendar, 3 days between legs, out by Tue/Wed or 10 points beyond the expiration break-evens, 10-15% target",
+  "strategies": [
+    {
+      "name": "SPX weekly 15-day calendar, same strike near the money, put on Thursday, out by Tue/Wed or 10 pts past expiration break-even",
+      "underlying_taught": "SPX (S&P 500 index, index level about 5740 in the example)",
+      "market_origin": "US (SPX options, thinkorswim/tastytrade style platform)",
+      "style": "calendar",
+      "structure": "calendar spread (long back month, short front month, same strike)",
+      "legs": [
+        {"side": "sell", "type": "not stated (call or put)", "strike": "at the money (example 5740)", "expiry": "about 13-15 days out (example: 13 days left when shown on Saturday; 15 days out when put on Thursday)", "ratio": 1},
+        {"side": "buy", "type": "same type as the short", "strike": "same strike as the short", "expiry": "3 days after the short expiry (example: 16 days)", "ratio": 1}
+      ],
+      "entry": "Every week on Thursday, 15 days out ('two weeks from the next day Friday')",
+      "stop": "Get out if SPX goes about 10 points past the expiration break-even (where the expiration line crosses zero)",
+      "target": "10 to 15 percent of the debit",
+      "time_exit": "Out by Tuesday or Wednesday of the next week (about 30% of the trade's duration, 4-5 days at most)",
+      "adjustments": "After a stop, he says you can reposition it at the money over the next day or two",
+      "reentry": "Reposition at the money the next day or two after getting out",
+      "days": "Put on Thursdays, one each week",
+      "sizing": "A three-wide ($250 debit) one-lot is the beginner example",
+      "market_conditions": "not stated",
+      "claims": "Expects a high probability of winning; 'you'd be looking for 10 to 15 percent and at the most probably you lose 0 to 5%'. No backtest.",
+      "rules": [
+        {"kind": "setup", "label": "Structure", "tag": "E", "text": "A calendar is a mixed-month spread with the same strike in both legs.", "quote": "a calendar is a mixed month spread uh uh with same strikes", "t": "00:00:04"},
+        {"kind": "entry", "label": "Thursday 15-day", "tag": "E", "text": "His favourite is a 15-day calendar put on Thursday.", "quote": "my favorite calendar is a 15-day calendar that you'd put on Thursday", "t": "00:02:06"},
+        {"kind": "expiry", "label": "Gap between legs", "tag": "I", "text": "The short and long expiries are 3 days apart (example: short 13 days, long 16 days).", "quote": "there's three days between the long and the short", "t": "00:00:04"},
+        {"kind": "strike", "label": "At the money", "tag": "I", "text": "Both legs use the strike at or very near the current index price.", "quote": "5738 but close to 5740 that's where our strike is", "t": "00:01:26"},
+        {"kind": "setup", "label": "Width", "tag": "E", "text": "For a beginner he suggests a three-wide calendar, put on Thursdays, one each week.", "quote": "put one on each week you know put a three wide on you can put it on Thursdays", "t": "00:04:10"},
+        {"kind": "exit", "label": "Time exit", "tag": "E", "text": "Out by Tuesday or Wednesday of the following week.", "quote": "if you put it on Thursday you don't want to be in it more than Tuesday or Wednesday of the next week", "t": "00:04:10"},
+        {"kind": "stop", "label": "Break-even stop", "tag": "E", "text": "Close if price moves about 10 points beyond the expiration break-even.", "quote": "if we go maybe 10 points past your expiration break evens where the Blue Line crosses zero just get out", "t": "00:04:10"},
+        {"kind": "reentry", "label": "Reposition", "tag": "E", "text": "After getting out, reposition the calendar at the money over the next day or two.", "quote": "the next day or two just reposition it at the money", "t": "00:04:51"},
+        {"kind": "target", "label": "Profit goal", "tag": "E", "text": "Aim for 10 to 15 percent profit.", "quote": "you're either going to make a profit of you know you'd be looking for you know 10 to 15 uh percent", "t": "00:05:35"}
+      ],
+      "gaps": ["Call or put calendar is never stated (strikes only called 'o 14' / 'a 11' expiries)", "Exact entry clock time not stated", "Whether the 10-15% target is an exit order is not stated", "Break-evens are read from a platform graph, no formula given", "Which index strike 'near the money' means when between strikes", "How the 'expected move' is used as a filter is explanatory, not a rule"],
+      "similar": "Same family as TswI0avOtNI (15-day Thursday calendar) and fVzVpICLQ9M (16-day calendar); this one adds the 10-points-past-break-even stop and Tue/Wed exit"
+    }
+  ]
+}

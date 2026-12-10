@@ -1,0 +1,29 @@
+{
+  "video": "s83fy0ZNHc0", "list": 2, "row": 3, "channel": "CoinSwitch", "title": "Stop Guessing Crypto Trades, Use This Pivot Point Strategy", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read all of it. The pivot (CPR) plus Ichimoku trend method is taught in full for perpetual futures (entry, stop at R1, partial exit), but the option application only says to sell an out-of-the-money one-day option in the trend direction with no strike rule, only an on-screen example (96,700 call).",
+  "gave": "daily CPR pivot plus 1-hour Ichimoku trend, entry on the 15-minute chart; for futures: short below CPR, stop above R1, scale out at S1; for options a loose idea of selling the out-of-the-money one-day call (or put) when the trend is down (or up)",
+  "strategies": [
+    {
+      "name": "BTC one-day option: sell an out-of-the-money call after a close below the daily CPR when the 1h Ichimoku trend is down (strike not defined)",
+      "underlying_taught": "BTC",
+      "market_origin": "CoinSwitch / Delta perpetual futures and daily options",
+      "style": "directional",
+      "structure": "short call (mirror: short put)",
+      "legs": [{"side": "sell", "type": "call", "strike": "not stated (a far out-of-the-money strike; example 96,700 call with spot near 96,000 at the time)", "expiry": "one-day expiry", "ratio": 1}],
+      "entry": "daily candle closes below the CPR (central pivot range) while price is below the Ichimoku cloud on the 1-hour chart; entry on the 15-minute chart",
+      "stop": "futures version: stop just above R1; option version not stated",
+      "target": "futures version: first target S1; option version: hold so the premium goes to zero",
+      "time_exit": "not stated", "adjustments": "futures version: trail the stop to the previous day's S1 and re-add below the CPR", "reentry": "re-enter when price closes back below the CPR",
+      "days": "not stated", "sizing": "not stated", "market_conditions": "trending day (pivot lines tight) in the direction of the 1-hour Ichimoku trend",
+      "claims": "if the option does not reach the level in one day the out-of-the-money premium goes to zero",
+      "rules": [
+        {"kind": "setup", "label": "CPR daily", "tag": "E", "text": "Daily central pivot range lines; pivot formula (high plus low plus close, divided by three) gives the next day's levels.", "quote": "it iज़ haaee plas lo plas kloj divaaided baay 3.", "t": "00:02:15"},
+        {"kind": "setup", "label": "Trend by Ichimoku", "tag": "E", "text": "Price below all averages and the cloud on the 1-hour chart is a down trend; price above is an up trend.", "quote": "aur praais jab ichokoo ke saare ke saare klaaud ke oopar hai tabhee hamaare lie trend oopar hai.", "t": "00:08:32"},
+        {"kind": "timeframe", "label": "1h and 15m", "tag": "E", "text": "Trend on the 1-hour chart, entry only on the 15-minute chart.", "quote": "to 1 ghante ke chaart pe main ichee kaa trend dekhataa hoon aur sirph 15 minat ke chaart men main entree maarataa hoon.", "t": "00:09:18"}
+      ],
+      "gaps": ["strike rule for the option is never stated", "option stop and target not given (futures stop at R1 only)", "entry time and exact trigger on the 15-minute chart", "which expiry time (he says daily)", "mixed with a long perpetual futures example"],
+      "similar": "QSsmiA5oLLg (same speaker: sell a far out-of-the-money one-day option on a trend signal, there a Bollinger breakout)"
+    }
+  ]
+}

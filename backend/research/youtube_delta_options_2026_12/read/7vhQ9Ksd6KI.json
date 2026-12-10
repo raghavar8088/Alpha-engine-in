@@ -1,0 +1,42 @@
+{
+  "video": "7vhQ9Ksd6KI", "list": 2, "row": 43,
+  "channel": "Option Pit",
+  "title": "How to Build an Options Trade:  Option Pit Rules of the Road",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Walks through one discretionary NKE diagonal call spread; the entry depends on his view (fade a boycott selloff, expects about 135) and no objective entry rule, strike rule or expiry rule is given as a standing method. Exit target and roll plan are given for that one trade. Read the whole transcript (6 min).",
+  "gave": "One worked NKE diagonal: buy April 133 call, sell the 135 call of the next weekly, target 3 dollars, roll or hedge with puts.",
+  "strategies": [
+    {
+      "name": "NKE diagonal call spread: buy April 133 calls, sell near-dated 135 calls, target 3 dollars, view-driven entry",
+      "underlying_taught": "NKE (single stock)",
+      "market_origin": "US equity options (Option Pit)",
+      "style": "spread",
+      "structure": "diagonal call spread",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "133, close to at the money (one example)", "expiry": "April regular, expiring on the 16th", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "135, where he thinks the stock is going", "expiry": "near dated, the week he expects 135 (his words: next Friday close about 135)", "ratio": 1}
+      ],
+      "entry": "Opened when he thinks the stock will rise after a boycott selloff; paid about 2.05 for the diagonal in the example. No objective trigger.",
+      "stop": "not stated as a level; if the stock dives he buys a put or two to hedge and move delta back toward neutral",
+      "target": "about 3 dollars out of the spread",
+      "time_exit": "not stated",
+      "adjustments": "If the stock sits, buy back the short 135 calls for about 15 cents (Wednesday or Thursday) and roll them to the next week; repeating that turns it into a regular call spread",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "not stated",
+      "market_conditions": "Implied volatility relatively low; near-dated options more expensive than long-dated ones",
+      "claims": "Trade up about 65 cents at the time of recording",
+      "rules": [
+        {"kind": "setup", "label": "volatility first", "tag": "E", "text": "Starts the plan with implied volatility: low volatility, with near-dated options pricier than longer-dated ones.", "quote": "i always start with volatility when i'm building a plan so the implied volatility could go lower but it's relatively low", "t": "00:00:46"},
+        {"kind": "strike", "label": "long leg", "tag": "E", "text": "Buys the April 133 calls for 2.78.", "quote": "i'm buying april regular so they expire on the 16th 133 calls i paid 2.78 cents for these", "t": "00:02:08"},
+        {"kind": "strike", "label": "short leg", "tag": "E", "text": "Sells the near-dated 135 calls against it, 135 being where he thinks the stock goes.", "quote": "i think it's gonna go to about 135 i then sold against it uh the april 135 calls", "t": "00:02:50"},
+        {"kind": "target", "label": "3 dollar goal", "tag": "E", "text": "Aims to take about 3 dollars out of the spread.", "quote": "my goal is to get three dollars out of this spread all right now what if we just kind of sit here", "t": "00:04:13"},
+        {"kind": "adjustment", "label": "roll short", "tag": "E", "text": "If the stock sits, buys back the short 135 calls for about 15 cents and rolls them to the next week.", "quote": "i'm gonna buy back these 135 calls for about 15 cents all right that would probably be like wednesday", "t": "00:04:13"},
+        {"kind": "adjustment", "label": "hedge with puts", "tag": "E", "text": "If the stock dives, buys a put or two to hedge and move delta back toward neutral.", "quote": "i will probably start buying a put or two to hedge off some of that risk and and move my delta back", "t": "00:04:58"}
+      ],
+      "gaps": ["Entry is a discretionary view (fade the boycott), no objective trigger", "No stop level or time exit", "Strike choice shown for one example only, no delta or distance rule", "Short-leg expiry only implied as the next weekly", "Sizing not stated"],
+      "similar": "Standard diagonal / poor man's covered call"
+    }
+  ]
+}

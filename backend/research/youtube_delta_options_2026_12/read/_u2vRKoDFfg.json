@@ -1,0 +1,38 @@
+{
+  "list": 2, "row": 2,
+  "video": "_u2vRKoDFfg", "channel": "Crypto Options Academy", "title": "Bitcoin Option Selling Strategy with an Ultra-Wide Breakeven Range | Pro Trader Setup", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Legs and strikes of the 30+ day short straddle with far-OTM short wings and a protective long put are stated, with two adjustments, but there is no entry time, and no exit, stop or hold-to-expiry rule; the adjustment trigger for the straddle roll is only 'a 10% move'. Read fully (5 min).",
+  "gave": "BTC 34-day short ATM straddle (2 lots) + long 5 puts 8000 out + short 60 calls 30000 out + short 50 puts 19000 out, with buy-back/roll adjustments; no exit",
+  "strategies": [
+    {
+      "name": "Delta BTC, 30+ day expiry: sell 2 ATM call + 2 ATM put, buy 5 puts 8000 out, sell 60 calls 30000 out, sell 50 puts 19000 out; no exit",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "short straddle with protective put and far-OTM short strangle (ratio)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money", "expiry": "more than 30 days", "ratio": 2},
+        {"side": "sell", "type": "put", "strike": "at the money", "expiry": "more than 30 days", "ratio": 2},
+        {"side": "buy", "type": "put", "strike": "8000 points out of the money", "expiry": "more than 30 days", "ratio": 5},
+        {"side": "sell", "type": "call", "strike": "30000 points out of the money", "expiry": "more than 30 days", "ratio": 60},
+        {"side": "sell", "type": "put", "strike": "19000 points out of the money", "expiry": "more than 30 days", "ratio": 50}
+      ],
+      "entry": "not stated (only the expiry: more than 30 days)",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated",
+      "adjustments": "If BTC moves about 10%: buy back (partly or fully) the 60 short calls 30000 out and roll the ATM short straddle to the new spot; can also hedge with call debit spreads or long futures. If BTC falls a lot: book profit on 2 of the 5 long ATM puts and roll the ATM short straddle down to the new spot.",
+      "reentry": "not stated", "days": "not stated", "sizing": "2 / 5 / 60 / 50 lots as listed; 20x leverage in the demo",
+      "market_conditions": "volatility management, theta advantage; profits most if BTC falls",
+      "claims": "demo: max profit 78 USD on 637 margin (12.2%), about 6% at half; breakeven 89340 to 140000 (about 51000 points) over 34 days",
+      "rules": [
+        {"kind": "expiry", "label": "expiry", "tag": "E", "text": "Use the option chain with more than 30 days to expiry.", "quote": "sabase pahale aapako mor den 30 daज़ tu eksapaayaree vaalaa opshan chen selekt kar lenaa hai", "t": "00:00:01"},
+        {"kind": "strike", "label": "ATM straddle", "tag": "E", "text": "Sell 2 lots of the at-the-money call and 2 lots of the at-the-money put.", "quote": "sel karanaa hai do lot bitakoin kee kol opshan et d manee pe", "t": "00:00:01"},
+        {"kind": "strike", "label": "long put", "tag": "E", "text": "Buy 5 lots of the put 8000 points out of the money.", "quote": "baay karanaa hai paanch lot bitakoin kee put opshan 8000 points aaut oph d manee jaake", "t": "00:00:01"},
+        {"kind": "strike", "label": "far calls", "tag": "E", "text": "Sell 60 lots of the call 30000 points out of the money.", "quote": "sel karanaa hai 60 lots bitakoin", "t": "00:00:01"},
+        {"kind": "strike", "label": "far puts", "tag": "E", "text": "Sell 50 lots of the put 19000 points out of the money, same expiry.", "quote": "sel karanaa hai 50 lots bitakoin kee put opshan mor den 30 dej too eksapaayaree vaalaa 19000 points aaut oph d manee jaake", "t": "00:00:44"},
+        {"kind": "adjustment", "label": "up move", "tag": "E", "text": "If BTC moves 10% up, buy back the 60 short calls partially or fully and roll the ATM short straddle to the new spot.", "quote": "agar maarket mor den 10% kee moov dikhaataa hai bitakoin men tab aapako kyaa edajastament karanaa paregaa", "t": "00:00:44"},
+        {"kind": "adjustment", "label": "down move", "tag": "E", "text": "If BTC falls a lot, book profit on 2 of the 5 long ATM-side puts and roll the short ATM straddle down to the new spot price.", "quote": "aapako buk karanaa hai prophit on too aaut oph phaaiv long oteeem puts jo aapane point nanbar three men paanch lot baay kiyaa hai", "t": "00:01:24"}
+      ],
+      "gaps": ["No entry day or time", "No exit, stop, target or hold-to-expiry statement", "The down-move adjustment calls them the 'five long OTM puts' (8000 away): book profit on 2 of the 5", "Roll triggers are 'more than 10%' / 'falls a lot' with no exact level", "Optional hedges (call debit spreads or long futures) have no sizing"],
+      "similar": "Z6xJx177cUM (30-day ATM straddle + far wings + longer-dated protection); 1qQ6y3fx5-A (ATM + wide strangle)"
+    }
+  ]
+}

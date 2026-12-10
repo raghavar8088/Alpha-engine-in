@@ -1,0 +1,28 @@
+{
+  "video": "BphnSQeI4RI", "list": 2, "row": 20, "channel": "NavigationTrading", "title": "How To Exit a Profitable Iron Condor - GLD", "language": "en",
+  "verdict": "incomplete",
+  "why": "Teaches only the exit of a winning iron condor (take it off at 40 percent of maximum profit) shown on a GLD condor opened a month earlier; the entry and strikes are not taught here. Read the whole transcript.",
+  "gave": "exit rule for a short iron condor: buy it back at 40 percent of max profit; GLD example sold at 0.79 and bought back at 0.45 after 28 days",
+  "strategies": [
+    {
+      "name": "Short iron condor (GLD example) exit: buy back at 40 percent of max profit, never hold to expiration",
+      "underlying_taught": "GLD",
+      "market_origin": "US GLD options, thinkorswim",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [],
+      "entry": "not stated in this video (example put on March 28, closed April 26)",
+      "stop": "not stated",
+      "target": "40 percent of maximum profit potential",
+      "time_exit": "never let trades go all the way to expiration",
+      "adjustments": "not stated here", "reentry": "redeploy the capital into another trade", "days": "not stated", "sizing": "10 contracts in the example, 1 to start", "market_conditions": "not stated",
+      "claims": "example: sold for 79 cents, bought back for 45 cents, about 350 dollars profit, over 15 percent return on capital in under a month",
+      "rules": [
+        {"kind": "target", "label": "40% of max", "tag": "E", "text": "Close a winning iron condor when it reaches 40 percent of maximum profit.", "quote": "when we closed a winning trade we're looking to take the trade off when it reaches 40 percent of our maximum profit potential", "t": "00:00:06"},
+        {"kind": "exit", "label": "not to expiry", "tag": "E", "text": "Do not hold to expiration; take it off at about 40 percent and redeploy.", "quote": "we never let trades go all the way to expiration we want to take them off at about 40% of max profit and then redeploy that capital", "t": "00:00:50"}
+      ],
+      "gaps": ["entry timing, strikes, expiry for the condor are not given here", "no stop or loss rule here (promised in a later video)"],
+      "similar": "Fo6EtVyTGsU: the same channel's iron condor entry rules, whose exit is this one"
+    }
+  ]
+}

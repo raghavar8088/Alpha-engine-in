@@ -1,0 +1,43 @@
+{
+  "list": 2, "row": 34,
+  "video": "iS-EvlwliI8", "channel": "Outlier Trading", "title": "0DTE SPX Short Straddle Option Strategy", "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full. Entry is gated on a 'catalyst' day (retail sales, fed speakers: needs an economic calendar the desk lacks) plus a judged 'IV overstated vs realized vol' view; the stop is discretionary (ATR/ADR, 'five times loss' worst case).",
+  "gave": "an ATM same-day SPX short straddle sold about 7:30 am Pacific on a catalyst day when IV looks above realized vol, held to cash-settled expiry, exited by discretion if the move nears the 5-day ATR",
+  "strategies": [
+    {
+      "name": "SPX 0DTE ATM short straddle ~7:30 am Pacific on catalyst days, hold to expiry, discretionary exit near ATR, 5x-loss worst case",
+      "underlying_taught": "SPX",
+      "market_origin": "US, SPX index options (cash settled)",
+      "style": "selling",
+      "structure": "short straddle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "same strike as the put, about 50 delta (48 or 49 delta in the example); 4125 with SPX near 4125", "expiry": "same day (16 May)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "same strike as the call, about 50 delta", "expiry": "same day (16 May)", "ratio": 1}
+      ],
+      "entry": "shortly after the US open, about 7:30 am Pacific, on a busy catalyst day when implied vol looks overstated against realized vol",
+      "stop": "discretionary: get out if the day's move nears the 5-day average daily range / ATR (about 1 percent); absolute worst case a five times loss, which he says he almost never holds to; no hard stop orders",
+      "target": "none stated; keep the credit by holding to expiry",
+      "time_exit": "held into cash-settled expiry (about 14:50 in his clock)",
+      "adjustments": "none stated",
+      "reentry": "not stated",
+      "days": "days with catalysts (economic releases, fed speakers)",
+      "sizing": "10 lots on portfolio margin in the example; scale down or use SPY",
+      "market_conditions": "sideways market, IV above realized vol, busy news day",
+      "claims": "example trade collected 18,080 dollars on 10 lots, made 3,130 dollars, 0.53 percent return on invested capital",
+      "rules": [
+        {"kind": "entry", "label": "time", "tag": "E", "text": "Opened shortly after the US open, about 7:30 am Pacific.", "quote": "this was shortly after the open it was around 7 30 a.m Pacific time", "t": "00:02:52"},
+        {"kind": "filter", "label": "catalyst", "tag": "E", "text": "Needs a catalyst day; this is the data-calendar dependency.", "quote": "I saw a catalyst I observed IV to HB and then I wanted to understand if there's anything else going on", "t": "00:06:24"},
+        {"kind": "filter", "label": "IV vs HV", "tag": "E", "text": "Implied vol must look overstated against realized vol.", "quote": "really what matters here is implied volatility looked overstated compared to realize volatility", "t": "00:05:01"},
+        {"kind": "strike", "label": "ATM straddle", "tag": "E", "text": "Sell the same-day call and put at the same strike near the money.", "quote": "I sold the 16 May 4125 calls and puts so it was a straddle at 1808", "t": "00:06:24"},
+        {"kind": "strike", "label": "delta", "tag": "E", "text": "Deltas about 48 or 49, not exactly 50.", "quote": "the Deltas weren't perfect 50 50 when I put it on I think it was like 48 or 49", "t": "00:06:24"},
+        {"kind": "exit", "label": "hold to expiry", "tag": "E", "text": "Held to cash-settled expiry.", "quote": "I just took it into expiration it expired around 14.50", "t": "00:08:30"},
+        {"kind": "stop", "label": "ATR exit", "tag": "E", "text": "Exit by judgement when the move nears the 5-day average range or ATR.", "quote": "if we started getting close to the ATR that tells me that we're trending we're trending in a pretty big way and it probably makes sense for me to get out", "t": "00:09:55"},
+        {"kind": "stop", "label": "5x loss", "tag": "E", "text": "Absolute worst-case exit at a five times loss.", "quote": "if these ever get to essentially like a five times loss I'm getting out that's absolute worst case scenario", "t": "00:10:39"},
+        {"kind": "risk", "label": "size", "tag": "E", "text": "10 lots in the example.", "quote": "I had a 10 lot so on a 10 lot I collected eighteen thousand and eighty dollars", "t": "00:06:24"}
+      ],
+      "gaps": ["which days count as catalyst days (needs an economic calendar)", "how much IV above realized vol is 'overstated'", "exact entry time rule beyond 'shortly after the open'", "stop is judgement, no number except ATR/ADR proximity and a 5x loss worst case", "whether 5x means five times the credit"],
+      "similar": "generic 0DTE ATM short straddle; differs by a catalyst and IV-vs-HV filter and no hard stop"
+    }
+  ]
+}

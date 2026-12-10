@@ -1,0 +1,36 @@
+{
+  "video": "Xoin6UW5Kh8", "list": 2, "row": 5, "channel": "HavenArk Academy", "title": "Bitcoin Options Selling Strategy: The Weekly Expiry Framework", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all of it. The frame is clear (Friday-to-Friday BTC weekly, many out-of-the-money strikes sold one by one, 2% weekly target, 4% of capital combined stop) but which strikes and when each is sold is left to his own view of the chart and posted live on a channel, and adjustments are discretionary.",
+  "gave": "Strat 50K: sell OTM BTC calls and puts across a week (expiry Friday 1:30 pm), strikes picked by his market view, target 2% of capital per week, close everything if booked plus unrealised loss crosses 4% of capital",
+  "strategies": [
+    {
+      "name": "BTC weekly (Friday 1:30 pm expiry) multi-strike OTM selling, strikes by chart view, 2% weekly target, 4% of capital combined stop",
+      "underlying_taught": "BTC",
+      "market_origin": "CoinSwitch Pro (INR, portfolio margin)",
+      "style": "selling",
+      "structure": "multi-strike short calls and puts (layered short strangle)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "out of the money, a level he expects price to stay below (example: sell two lots of the 77,000 call; several strikes)", "expiry": "the weekly Friday expiry", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "out of the money, a level he expects price to stay above (for example 50,000, 51,000, 52,000); more puts when bullish", "expiry": "the weekly Friday expiry", "ratio": 1}
+      ],
+      "entry": "positions are added one by one across the week as the market moves, not all at once; first views are from the previous Friday expiry on",
+      "stop": "no stop per strike; close all trades when booked trades plus unrealised loss together cross 4% of invested capital, then start fresh next week",
+      "target": "2% of invested capital per week (1,000 rupees on 50,000), realistic average 1.5%", "time_exit": "expiry every Friday at 1:30 p.m., all trades closed and booked", "adjustments": "exit one lot or the full strike, or sell another strike, depending on market conditions", "reentry": "start fresh the next week",
+      "days": "weekly, Friday to Friday", "sizing": "capital in multiples of 50,000 rupees; only 15,000 margin used in the example; maximum 10% of total capital to crypto", "market_conditions": "more puts than calls when the chart is bullish, more calls when bearish",
+      "claims": "target 2% a week, realistic average 1.5% a week, risking about 4% to make 2%",
+      "rules": [
+        {"kind": "expiry", "label": "Weekly Friday", "tag": "E", "text": "Trades run for one week and close at the Friday expiry (time zone not stated, 1:30 p.m.).", "quote": "The expiry is every Friday at 1:30 p.m. That's when we close and book all our trades.", "t": "00:00:01"},
+        {"kind": "entry", "label": "One by one", "tag": "E", "text": "Positions are not all placed at once; each strike is added as the market moves.", "quote": "when I start trading a week, I don't put all my positions at once. I select one by one as the market moves.", "t": "00:00:46"},
+        {"kind": "strike", "label": "Call/put skew", "tag": "E", "text": "More puts and fewer calls when the chart is bullish (the reverse when bearish).", "quote": "if my uh view is it's going to be bullish, then I'll be selling more of puts and less of calls", "t": "00:02:08"},
+        {"kind": "strike", "label": "OTM only", "tag": "E", "text": "Only out-of-the-money options are sold, never in-the-money.", "quote": "we purely deal in out-of-the-money options. So, make sure that you are not accidentally placing or selling any in-the-money option trades.", "t": "00:08:24"},
+        {"kind": "target", "label": "2% weekly", "tag": "E", "text": "Several strikes are sold so that the total premium equals about 2% of capital (1,000 rupees on 50,000).", "quote": "Now, we'll be selling multiple strikes in order to get our 2%. So, 2% on 50k capital is 1,000 rupees.", "t": "00:04:12"},
+        {"kind": "stop", "label": "No leg stop", "tag": "E", "text": "No stop loss on individual strikes; the stop is on the collective position.", "quote": "but in our strategy we don't put stop loss on individual strike. We put stop loss on the collective thing.", "t": "00:05:37"},
+        {"kind": "stop", "label": "4% capital stop", "tag": "E", "text": "Close all when booked plus unrealised loss crosses 4% of invested capital.", "quote": "When my booked trades plus unrealized loss together crosses 4% of my invested capital, I close all my trades and we start fresh for the next week.", "t": "00:09:53"},
+        {"kind": "adjustment", "label": "Discretionary", "tag": "E", "text": "Adjustments (exit one lot, exit a strike fully, sell another strike) depend on market conditions.", "quote": "Now depending on the market condition, I would put adjustments. I would say exit one lot of 77k or I would say sell another strike etc.", "t": "00:06:59"}
+      ],
+      "gaps": ["how far out of the money each strike is (no delta, percent or premium rule)", "which day and time each strike is added; entry is by his chart view", "how bullish/bearish is judged", "how many lots per strike", "when adjustments are made", "whether the 4% stop is checked at a fixed time", "expiry time zone not stated (1:30 p.m.)"],
+      "similar": "GHBUDaJhmVI (CoinSwitch weekly BTC short strangle; same speaker family, there one strangle with no stop)"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+ "list": 2, "row": 38,
+ "video": "3PMvsNrjBoU", "channel": "Quantsapp", "title": "Intraday Option Selling Strategies in Hindi", "language": "hi",
+ "verdict": "incomplete",
+ "why": "Read all 17 min. Gives a loose intraday NIFTY selling plan (nearest expiry, ATM call+put, start 9:45-10:00, premium stop and a time exit around 2:30) but the speaker says he never back-tested a time, the stop and target are only worked on an example premium (100 -> 50 -> 70, 20), and the captions are garbled; no stated stop for the combined position.",
+ "gave": "sell the nearest-expiry ATM call and put on NIFTY from 9:45-10:00 IST, re-entry stop at 70 after a fall to 50, no wait for zero, exit about 2:30 pm",
+ "strategies": [
+  {
+   "name": "NIFTY nearest-expiry ATM short straddle, sold 9:45-10:00 IST, exit before zero around 2:30 pm (example premiums only)",
+   "underlying_taught": "NIFTY", "market_origin": "NSE NIFTY weekly options (Quantsapp)",
+   "style": "selling", "structure": "short straddle",
+   "legs": [
+    {"side": "sell", "type": "call", "strike": "ATM when implied volatility is low", "expiry": "closest (immediate) expiry", "ratio": 1},
+    {"side": "sell", "type": "put", "strike": "ATM when implied volatility is low", "expiry": "closest (immediate) expiry", "ratio": 1}
+   ],
+   "entry": "start writing between 9:45 and 10:00 (IST), not in the first minutes",
+   "stop": "not stated for the position; in the 100-premium example: after the premium falls to 50 and rebounds, exit at 70",
+   "target": "do not wait for zero; exit when the sold option has decayed to about 20-30",
+   "time_exit": "about 2:30 pm (the transcript prints 230)",
+   "adjustments": "not stated", "reentry": "not stated", "days": "closest expiry day preferred; no other weekday filter", "sizing": "not stated",
+   "market_conditions": "ATM when implied volatility is low; higher IV he prefers to go away from ATM (garbled)",
+   "claims": "none; he says he has not back-tested any specific time",
+   "rules": [
+    {"kind": "expiry", "label": "closest expiry", "tag": "E", "text": "Sell in the immediate (closest) expiry because theta benefit is greater.", "quote": "jo bhee imeediet eksapaayar hai aap usamen usamen bechanaa prephar karenge kyon", "t": "00:06:33"},
+    {"kind": "entry", "label": "start window", "tag": "E", "text": "Start writing options between 9:45 and 10:00.", "quote": "945 se lekar 10 is van oph dee sveet taaims yahaan par aap opshans likhanaa shuroo kar sakate hain", "t": "00:04:54"},
+    {"kind": "strike", "label": "ATM", "tag": "E", "text": "When implied volatility is low, take the ATM strike.", "quote": "inplaayad vairaayatee jab kam hotaa hai tab aapako tipikalee eteeem ke aasapaas vaalaa straaik pakaranaa chaahie", "t": "00:07:14"},
+    {"kind": "setup", "label": "call and put", "tag": "I", "text": "Sells both call and put (straddle/strangle) taking 100 premium in total.", "quote": "₹100 kaa preemiyam milaa kal aur pat donon bechain ₹100 kaa aapako preemiyam mil gayaa to hogaa kyaa", "t": "00:10:38"},
+    {"kind": "stop", "label": "70 stop", "tag": "I", "text": "Example: after the premium falls to 50 and comes back, stop at 70.", "quote": "jebee bhee ye preemiyam toot kar let se 50 e gayaa to abhee main jo stop los lagaaoongaa aaee bil kap mee stok plas 70", "t": "00:11:38"},
+    {"kind": "exit", "label": "no wait for zero", "tag": "E", "text": "Does not wait for the sold option to reach zero.", "quote": "ye sabase kritikal phaiktar hai aapakaa opshan raaiting tred men ye 20 vaalaa jeero hone kaa vet naheen karoongaa main", "t": "00:12:38"},
+    {"kind": "exit", "label": "time exit", "tag": "I", "text": "By the time it has decayed to 20-30 it will be about 2:30.", "quote": "jab ye 20 vaalaa ho chukaa hogaa yaa 30 tak e chukaa hogaa to yoo no taaim hogaa lagabhag 230 ke aasapaas", "t": "00:13:19"}
+   ],
+   "gaps": ["strike distance when IV is not low", "what IV counts as low (IV chart read by eye)", "straddle versus strangle not fixed", "initial stop before any decay not stated", "exact exit level (20 vs 30) and time", "no weekday filter", "position size"],
+   "similar": "Quantsapp 7_UMsYTp4TU (sell ATM near expiry) and VVdHkJbddxo; standard intraday ATM short straddle"
+  }
+ ]
+}

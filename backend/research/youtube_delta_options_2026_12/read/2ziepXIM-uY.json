@@ -1,0 +1,38 @@
+{
+  "list": 2, "row": 2,
+  "video": "2ziepXIM-uY", "channel": "Crypto Options Academy", "title": "Bitcoin Weekly Option Selling Strategy | Rolling Credit Spread with Smart Adjustments", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Weekly credit spreads (put spread 4000/5500 below, call spread 1500/2000 above) and several adjustments are stated, but there is no entry weekday or clock time (only 'about 7 days before' the expiry) and no exit, stop or hold-to-expiry rule; spoken strikes and the demo disagree. Read fully (7 min).",
+  "gave": "BTC weekly: sell 2 puts 4000 below spot and buy 2 puts 5500 below, sell 1 call 1500 above and buy 1 call 2000 above, about 7 days before expiry; re-centre at most twice a week; skip puts after a 12% crash week; lock profit; 2.5-3x size after a loss week",
+  "strategies": [
+    {
+      "name": "Delta BTC weekly (about 7 days out): put credit spread 4000/5500 below spot (2 lots) + call credit spread 1500/2000 above spot (1 lot); no exit stated",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "spread", "structure": "iron condor of two credit spreads (rolling credit spread system)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "4000 points below spot", "expiry": "weekly, about 7 days away", "ratio": 2},
+        {"side": "buy", "type": "put", "strike": "5500 points below spot", "expiry": "weekly, about 7 days away", "ratio": 2},
+        {"side": "sell", "type": "call", "strike": "1500 points above spot", "expiry": "weekly, about 7 days away", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "2000 points above spot", "expiry": "weekly, about 7 days away", "ratio": 1}
+      ],
+      "entry": "about 7 days before the weekly expiry (the demo shows 11 June for the 19 June expiry); no clock time",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated",
+      "adjustments": "1) BTC crashes badly: close all four legs and re-open the same structure at lower strikes where BTC now is, at most twice a week. 2) Bad crash trend (12% week): in the next week sell only the call side, no put side; week three back to normal. 3) Profit lock: if the month is already in profit, lock it by exiting all sides. 4) If the week is at a loss, raise next week's size to 2.5x or 3x.",
+      "reentry": "re-open at lower strikes after a close, twice a week at most", "days": "weekly", "sizing": "2 lots put spread, 1 lot call spread; 2.5x or 3x next week after a losing week",
+      "market_conditions": "no chart reading or prediction needed",
+      "claims": "5-year backtest: 55 of 60 profitable months, only 5 red months, with these adjustments",
+      "rules": [
+        {"kind": "strike", "label": "short put", "tag": "E", "text": "Sell 2 lots of the put 4000 points below spot.", "quote": "sel karanaa hai do lot kee put opshan 4000 points bilo d spot praais", "t": "00:00:44"},
+        {"kind": "strike", "label": "long put", "tag": "E", "text": "Buy 2 lots of the put 5500 points below spot.", "quote": "usake baad aapako baay karanaa hai do lot kee put opshan 5500 point bilo d spot praais", "t": "00:00:44"},
+        {"kind": "strike", "label": "short call", "tag": "E", "text": "Sell 1 lot of the call 1500 points above spot.", "quote": "phir aapako sel karanaa hai van lot kee kol opshan 1500 points abav d spot praais", "t": "00:00:44"},
+        {"kind": "strike", "label": "long call", "tag": "E", "text": "Buy 1 lot of the call 2000 points above spot.", "quote": "phir aapako baay karanaa hai van lot kee kol opshan 2000 points abav d spot praais", "t": "00:00:44"},
+        {"kind": "expiry", "label": "weekly", "tag": "E", "text": "Take the weekly expiry about 7 days ahead (the demo: 11 June for the 19 June expiry).", "quote": "is tred ko hamen lenaa hai lagabhag 7 din baad kee jo eksapaayaree hai jo hai 19th oफ़ joon ko", "t": "00:01:29"},
+        {"kind": "adjustment", "label": "crash re-centre", "tag": "E", "text": "If BTC crashes badly, close all four legs and reopen the same structure at lower strikes where BTC is; only twice a week.", "quote": "aapako pahale kloj kar denaa hai saaraa legs phir reeopan karanaa hai vahee sem strakchar et a loar straaik praais", "t": "00:03:39"},
+        {"kind": "adjustment", "label": "crash week", "tag": "E", "text": "If BTC crashes 12% in a week, sell only the call side the second week (no puts); in week three go back to the normal setup.", "quote": "usamen put saaids aapako naheen sel karanaa hai khaalee kol saaid sel karanaa hai", "t": "00:05:01"},
+        {"kind": "adjustment", "label": "size up", "tag": "E", "text": "If the week is at a loss, the next week's position size can be raised to 2.5x or 3x.", "quote": "jo agalaa veek hai usamen aap apanaa pojeeshan saaij ko thoraa barhaa sakate ho. 2.5x kar sakate ho yaa phir 3x bhee kar sakate ho", "t": "00:05:01"}
+      ],
+      "gaps": ["No entry weekday or clock time", "No exit, stop, target or hold-to-expiry statement", "Spoken call strikes are 1500 above (64000) and 2000 above 'which will come to 65500' (that is 3000), while the demo buys 64,500: the demo and the words disagree", "'Crashes badly' has no numeric trigger except the 12% week example", "Profit lock and size-up are optional ('you can')"],
+      "similar": "Standard weekly iron condor made of two credit spreads; ratio of 2:1 lots between put and call side"
+    }
+  ]
+}

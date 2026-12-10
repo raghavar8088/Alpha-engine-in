@@ -1,0 +1,12 @@
+{
+  "list": 2,
+  "row": 15,
+  "video": "LTIfQBqz8hw",
+  "channel": "Option Prophets",
+  "title": "BTC Options Review: How to Increase Risk When Buying Volatility Without Blowing Up",
+  "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. A weekly BTC strangle buy (82 call + 74 put, May 8 weekly) whose corridor is chosen by a judgement forecast and by reading a backtester's return-to-drawdown ratio and win rate, with no fixed strike rule; sizing by 2% weekly risk (4% limit) is stated, but the exit during the week is only 'partially lock in profits or adjust' with no numbers.",
+  "gave": "A weekly BTC long strangle on Deribit-style weeklies, corridor about 6% each side picked by backtester, weekly risk about 1.9% of deposit, loose management; no fixed exit or strike rule.",
+  "strategies": []
+}

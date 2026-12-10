@@ -225,8 +225,9 @@ def _optchain_feeds() -> dict:
 
 
 def _start_of(mk: str, acct=None) -> datetime:
-    if acct is not None and acct.source == getattr(C, "DXO", None):
-        return datetime.fromtimestamp(DXO_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "DXO", None):   # Delta options: its list's start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.dxo_start(getattr(C, "DXO_LIST", {}).get(acct.id, 1)), timezone.utc)
     if acct is not None and acct.source == getattr(C, "YCI2", None):
         return datetime.fromtimestamp(YCI2_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YC6", None):

@@ -1,0 +1,28 @@
+{
+  "video": "fh5FQ5ETEOY", "list": 2, "row": 19, "channel": "OptionStrat", "title": "GLD Iron Condor Close Out for 15  profit", "language": "en",
+  "verdict": "incomplete",
+  "why": "A review of the closed GLD skewed condor paper trade: closed for a 15% gain in about 10 days because the thesis was exceeded, a judgement decision with no entry, strikes or objective exit rule. Read the whole transcript.",
+  "gave": "closing the GLD skewed iron condor for a 15% return in about 10 days after the price blew past the call side",
+  "strategies": [
+    {
+      "name": "GLD skewed iron condor review: close for about 15% return after price passes the call spread",
+      "underlying_taught": "GLD",
+      "market_origin": "US GLD options (OptionStrat paper trade)",
+      "style": "hedged_selling",
+      "structure": "skewed iron condor (close-out only)",
+      "legs": [],
+      "entry": "not stated",
+      "stop": "not stated",
+      "target": "closed at about a 15% return; a decision, not a preset target",
+      "time_exit": "not stated",
+      "adjustments": "roll the put spread up for extra premium (max loss from about 200 to 85)",
+      "reentry": "not stated", "days": "not stated", "sizing": "not stated", "market_conditions": "GLD rose well above the 420 expectation",
+      "claims": "15% return in about 10 days",
+      "rules": [
+        {"kind": "exit", "label": "take profit", "tag": "E", "text": "He closed the whole trade for about a 15% return because price passed his thesis range and no plan fitted.", "quote": "I've got a 15% return in about 10 days.", "t": "00:02:16"}
+      ],
+      "gaps": ["entry and strikes not stated", "exit is discretionary", "adjustment trigger not defined"],
+      "similar": "66ld8_z58DY: the same trade, earlier adjustment"
+    }
+  ]
+}

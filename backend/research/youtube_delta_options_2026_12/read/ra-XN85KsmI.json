@@ -1,0 +1,51 @@
+{
+  "video": "ra-XN85KsmI", "list": 2, "row": 1, "channel": "P R Sundar",
+  "title": "CRYPTO STRATEGY",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. Gives last week's 91,000 short straddle (Jan expiry) as an update and a new BTC put ratio: buy 90K put, sell 2x 80K put, sell 125K call, all market orders; but the expiry of the new trade is not stated, entry is a view, and no stop, target or exit is ever given.",
+  "gave": "BTC (Nov 2025, spot about 90K) on Delta Exchange: buy 0.1 BTC 90,000 put, sell double the quantity of 80,000 put, sell 125,000 call, margin $404; no exit.",
+  "strategies": [
+    {
+      "name": "BTC long-dated (2-3 months), buy 90K put / sell 2x 80K put / sell 125K call at spot ~90K; market orders; no exit stated",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange India (BTC in USD terms, he says he himself trades global exchanges)",
+      "style": "hedged_selling",
+      "structure": "put ratio spread with a short far OTM call, near zero net premium",
+      "legs": [
+        {"side": "buy", "type": "put", "strike": "90,000 (about at the money; spot about 90,000)", "expiry": "not stated (long-term, 2-3 months)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "80,000 (about 10,000 below spot)", "expiry": "same as the bought put", "ratio": 2},
+        {"side": "sell", "type": "call", "strike": "125,000 (the all-time high; about 35,000 above spot)", "expiry": "same as the bought put", "ratio": "not stated (size to cover about $550 shortfall in premium)"}
+      ],
+      "entry": "On the recording day (Saturday video), wanting to profit if crypto falls again after BTC went from 89K to about 80K and back; all legs by market order at once. No clock time.",
+      "stop": "not stated",
+      "target": "not stated",
+      "time_exit": "not stated",
+      "adjustments": "Says he will report adjustments in later P&L updates; none specified.",
+      "reentry": "not stated",
+      "days": "Videos posted Saturdays; no trading-day rule.",
+      "sizing": "0.1 BTC on the long put, double on the 80K put; margin $404; about 15-20% of a portfolio at most in crypto.",
+      "market_conditions": "Bearish-leaning: wants to profit if the market falls; BTC about 90K, all-time high 125K.",
+      "claims": "Last week's 91K short straddle showed about $115 unrealised profit on about $230 margin after 1 week (about 50%); he suggests such trades could earn $50-100 a week; immediate loss of about $26-30 after market-order fills.",
+      "rules": [
+        {"kind": "setup", "label": "bearish want", "tag": "E", "text": "Opens it to make a profit if crypto falls, by using a bought put.", "quote": "So, once again, if the crypto market falls, I want to make some profit. So, how to make profit when the market falls?", "t": "00:05:40"},
+        {"kind": "strike", "label": "buy 90K put", "tag": "E", "text": "Buy the 90,000 put for 0.1 BTC with BTC around 90,000.", "quote": "I'm going to buy 90,000 put option. Right? Because last week when I took the trade, uh, Bitcoin was around 89,000", "t": "00:05:40"},
+        {"kind": "strike", "label": "sell 80K put", "tag": "E", "text": "Sell the 80,000 put at double the bought quantity.", "quote": "after buying the 90,000 put option for 0.1 Bitcoin, I'm going to sell 80,000 put option, double the quantity.", "t": "00:06:21"},
+        {"kind": "strike", "label": "sell 125K call", "tag": "E", "text": "Sell the 125,000 call to collect the remaining shortfall in premium.", "quote": "So, that money I want to collect by selling 125,000 dollar call option.", "t": "00:07:01"},
+        {"kind": "strike", "label": "call at ATH", "tag": "I", "text": "The call strike is the all-time high, chosen as an unlikely level.", "quote": "the all-time high for Bitcoin is 125,000. So, that's why the probability of market going there is very low.", "t": "00:08:22"},
+        {"kind": "setup", "label": "profit zone", "tag": "E", "text": "Profits between 70,000 (lower breakeven) and 90,000; problem below 70K and above 125K.", "quote": "So, I will be making some money as long as Bitcoin is trading between 70,000 and 90,000.", "t": "00:07:42"},
+        {"kind": "entry", "label": "market orders", "tag": "E", "text": "All legs sent as market orders at once, accepting an immediate small loss, so all legs fill together.", "quote": "And I'm putting all the prices at market order only, because I don't want to put the price limit order, then wait for some time.", "t": "00:08:22"},
+        {"kind": "setup", "label": "long-dated", "tag": "E", "text": "He prefers long-dated options (2-3 months) in crypto; liquidity is thin until they get closer.", "quote": "especially in the long term, like 2 month, 3 month away, the liquidity is an issue.", "t": "00:04:19"}
+      ],
+      "gaps": [
+        "Expiry of the put ratio never stated.",
+        "Call quantity not stated, only 'about 500-550 shortfall' covered by the call.",
+        "No stop, target, time exit or hold-to-expiry statement.",
+        "Entry has no objective trigger beyond a bearish wish.",
+        "Last week's 91K short straddle (Jan expiry) is mentioned only as an update; its exit is also not stated.",
+        "Adjustments promised but never defined."
+      ],
+      "similar": "Same family as Jc5X6i41954 (long put financed by selling more lower puts and a far OTM call), here 1:2 and a single call."
+    }
+  ]
+}

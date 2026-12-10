@@ -1,0 +1,39 @@
+{
+"list": 2, "row": 21,
+"video": "nTzLgWtbneU", "channel": "Option Alpha", "title": "Low Risk SPX Day Trading Strategy + Create a Bot to Automate", "language": "en",
+"verdict": "complete",
+"why": "Read all. A daily SPX iron butterfly at 10:00 a.m., centred on the previous close, $10 wings, held to the end of the day; entry, strikes and exit are all stated. No stop is mentioned.",
+"gave": "Flat Fly: SPX iron butterfly every day at 10:00 a.m. centred on the previous close, $10 wings, hold to end of day, bid-ask filter",
+"strategies": [
+{
+"name": "SPX daily iron butterfly at 10:00 a.m., centre = previous day's close, $10 wings, held to end of day",
+"underlying_taught": "SPX", "market_origin": "US index options (Option Alpha)",
+"style": "hedged_selling", "structure": "iron fly",
+"legs": [
+{"side": "sell", "type": "call", "strike": "previous day's close price", "expiry": "same day (held until the end of the day)", "ratio": 1},
+{"side": "sell", "type": "put", "strike": "previous day's close price", "expiry": "same day", "ratio": 1},
+{"side": "buy", "type": "call", "strike": "$10 above the centre", "expiry": "same day", "ratio": 1},
+{"side": "buy", "type": "put", "strike": "$10 below the centre", "expiry": "same day", "ratio": 1}
+],
+"entry": "every day at 10:00 a.m. (bot scans 10:00 to 10:15 a.m. so it can retry); time zone not stated; only when the bid-ask spread is $2 or less",
+"stop": "not stated", "target": "none stated",
+"time_exit": "hold the position until the end of the day", "adjustments": "not stated", "reentry": "next trading day",
+"days": "every day",
+"sizing": "one contract in the base test; second version scales contracts to $500 risk per trade; live bot account $5,000",
+"market_conditions": "Test B: only open if current price is within 0.5% plus or minus of the previous close",
+"claims": "3-year backtest, 1 contract: average loss $117/day, average win $471, max loss about 70% of days, win rate about 25%, $17,000 profit on $1,600 max drawdown; with 10 cents slippage about 600%; with $500 risk sizing $92,000 on $6,000 drawdown, profit factor 1.57, average loss $430, average win about $2,000.",
+"rules": [
+{"kind": "entry", "label": "10:00 a.m.", "tag": "E", "text": "Open an SPX iron butterfly every day at 10:00 a.m.", "quote": "you open an iron butterfly in SPX every day at 10:00 a.m.", "t": "00:00:02"},
+{"kind": "strike", "label": "Centre prev close", "tag": "E", "text": "Centre (short strikes) at the previous day's close, wings $10 wide.", "quote": "the center of the iron butterfly is positioned on the previous day's close price, and the wings are $10", "t": "00:00:02"},
+{"kind": "exit", "label": "End of day", "tag": "E", "text": "Hold until the end of the day.", "quote": "You hold the position until the end of the day.", "t": "00:00:42"},
+{"kind": "filter", "label": "Bid-ask $2", "tag": "E", "text": "Only open when bid-ask spread is $2 or less.", "quote": "only opens positions when the bid-ask spread is $2 or less.", "t": "00:01:26"},
+{"kind": "filter", "label": "Within 0.5%", "tag": "E", "text": "Variant B: open only if price is within 0.5% of the previous close.", "quote": "if the current price is within 0.5% plus or minus of the previous day's close.", "t": "00:01:26"},
+{"kind": "entry", "label": "Scan window", "tag": "E", "text": "Bot scans 10:00 to 10:15 a.m. so it can retry if the first try does not fill.", "quote": "it scans between 10:00 and 10:15 a.m. to try to enter that position.", "t": "00:04:20"},
+{"kind": "risk", "label": "Slippage 10c", "tag": "E", "text": "Opening order may slip up to 10 cents.", "quote": "I'm going to allow it to slip up to 10 cents, like we discussed during the backtest.", "t": "00:04:20"},
+{"kind": "risk", "label": "$500 risk", "tag": "E", "text": "Scaled version sizes contracts up to $500 risk per trade.", "quote": "instead, I allowed it to scale the number of contracts up to $500", "t": "00:02:51"}
+],
+"gaps": ["time zone (US Eastern implied for SPX, not stated)", "no stop loss mentioned", "no profit target mentioned", "which weekdays (says every day)", "how the centre strike is rounded to the strike grid"],
+"similar": "No other in this batch; a classic 0DTE ATM iron fly, but centred on the previous close rather than the current price"
+}
+]
+}

@@ -1,0 +1,34 @@
+{
+ "list": 2, "row": 47,
+ "video": "xPlylS2iTzk", "channel": "Sasha the Options Coach", "title": "10X Your Money With This 0-DTE Strategy", "language": "en",
+ "verdict": "incomplete",
+ "why": "Read all of it. A cheap 1-DTE long butterfly on stocks (Tesla, CRM, AMD) near the money, but wing width, entry time, exact center strike and any exit other than 'let them expire' are not specified; centers are chosen by eye.",
+ "gave": "long call butterfly bought for a debit of about 26 to 43 dollars, 1 DTE, center at the money or a little out of the money, held to expiry worst case",
+ "strategies": [
+  {
+   "name": "Long butterfly, 1 DTE, center at or slightly out of the money, debit 25-45 dollars, held to expiry",
+   "underlying_taught": "generic (examples TSLA, CRM, AMD; also NVDA, SPX)", "market_origin": "US stock options (thinkorswim)",
+   "style": "directional", "structure": "long butterfly",
+   "legs": [
+    {"side": "buy", "type": "call", "strike": "lower wing, width not stated", "expiry": "1 DTE (or longer, e.g. 11 days)", "ratio": 1},
+    {"side": "sell", "type": "call", "strike": "at the money or a little bit out of the money (a strike or two out of the money in CRM example)", "expiry": "1 DTE", "ratio": 2},
+    {"side": "buy", "type": "call", "strike": "upper wing, width not stated (2.50 wide in CRM example)", "expiry": "1 DTE", "ratio": 1}
+   ],
+   "entry": "not stated (shown on screen after the close, one day to expiry)",
+   "stop": "none; the most you can lose is what you paid",
+   "target": "not stated (about 75-150 dollars hoped for, max about 220)",
+   "time_exit": "can be left to expire",
+   "adjustments": "not stated", "reentry": "not stated", "days": "not stated", "sizing": "risk about 25 to 45 dollars per butterfly",
+   "market_conditions": "a slightly bullish set-up in the Tesla example",
+   "claims": "risk 26 dollars for max about 220; only about one winner in four or five needed to break even",
+   "rules": [
+    {"kind": "expiry", "label": "1 DTE", "tag": "E", "text": "Use the next-day (1 DTE) expiry.", "quote": "We'll go to the one DTE here because the market's closed right now.", "t": "00:03:31"},
+    {"kind": "strike", "label": "center", "tag": "E", "text": "Center at the money or a little out of the money; sell two there and buy the outer wings.", "quote": "we can go to at the money or a little bit out of the money. So, you're trying to pin something with a butterfly.", "t": "00:03:31"},
+    {"kind": "exit", "label": "expire", "tag": "E", "text": "Worst case let it expire; loss capped at the debit paid.", "quote": "the most you can risk is what you paid for it. You can just let them expire fully", "t": "00:06:17"},
+    {"kind": "risk", "label": "debit size", "tag": "I", "text": "Pick butterflies costing about 25-45 dollars.", "quote": "you're risking 25, maybe you could pull out a hundred, maybe 75 bucks.", "t": "00:07:43"}
+   ],
+   "gaps": ["wing width not stated (2.50 only in one example)", "entry time and weekday not stated", "exact center strike chosen by eye relative to recent moves", "call vs put butterfly and direction not defined", "no profit target or time exit before expiry", "only long call butterfly shown"],
+   "similar": "standard 1-DTE long call butterfly; opposite of a 0DTE iron condor"
+  }
+ ]
+}

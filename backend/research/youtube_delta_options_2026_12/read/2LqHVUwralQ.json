@@ -1,0 +1,8 @@
+{
+  "list": 2, "row": 36,
+  "video": "2LqHVUwralQ", "channel": "The Options Industry Council (OIC)", "title": "Iron Condor Options Strategy", "language": "en",
+  "verdict": "concept",
+  "why": "Read in full. An explainer of the iron condor with one worked payoff example (stock 87.50, 28 days, 80/85 puts and 90/95 calls); no entry timing, strike rule or exit.",
+  "gave": "what an iron condor is and its payoff at expiry",
+  "strategies": []
+}

@@ -1,0 +1,55 @@
+{
+  "video": "iQrIP5inOZo", "list": 2, "row": 50,
+  "channel": "Karl Domm - REAL P&L Trading",
+  "title": "Copy This Options Strategy, It Made Me $586,670",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read all 21 min. The three-leg put structure, strike deltas and about 100 days to expiry are stated, but the entry schedule ('I enter on a schedule') is never defined, the profit target is a dollar amount tied to his size ($3,000 / $500-$1,000), and the 'time stop when hedges become too weak' and any adjustments are not defined.",
+  "gave": "PL5 Pro on SPX: long 2 puts at -30 delta, short 4 at -18 delta, long 4 at -3 delta, about 100 DTE, no stop, dollar profit target, time stop undefined",
+  "strategies": [
+    {
+      "name": "SPX PL5 Pro: all-puts broken wing butterfly, long 2 at -30d / short 4 at -18d / long 4 at -3d, about 100 DTE, no stop, dollar target",
+      "underlying_taught": "SPX",
+      "market_origin": "US (SPX index options, thinkorswim, portfolio margin)",
+      "style": "hedged_selling",
+      "structure": "broken wing butterfly (all puts, ratio 1:2:2 units of long -30d : short -18d : long -3d), opened for a net debit",
+      "legs": [
+        {"side": "buy", "type": "put", "strike": "as close as possible to -30 delta", "expiry": "close to 100 days to expiration", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "as close as possible to -18 delta", "expiry": "same expiry, about 100 DTE", "ratio": 2},
+        {"side": "buy", "type": "put", "strike": "as close as possible to -3 delta", "expiry": "same expiry, about 100 DTE", "ratio": 2}
+      ],
+      "entry": "on a schedule, no indicator, at close to 100 days to expiration; the schedule itself is not stated; order worked from below the mark upward in 5-cent steps until filled",
+      "stop": "no traditional stop-loss; a time stop when the hedges become too weak (not defined)",
+      "target": "about $3,000 profit in the backtest example; about $500 to $1,000 in the live example (dollar targets for his size); a GTC order is set to take profits",
+      "time_exit": "closed before expiration; the 'time stop' is not defined; average winners held 35 days, losers 16 days (stats, not a rule)",
+      "adjustments": "he says he makes a trade or an adjustment on average every 10 days; no adjustment rule is shown",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "backtest example 10 / 20 / 20 contracts; live example 1 / 2 / 2; margin about $10,400 for the live one under portfolio margin",
+      "market_conditions": "none; non-directional, no chart analysis",
+      "claims": "73% win rate, average win $740 and average loss $618, risk to reward 2.2 to 1, about 22% a year, max realized drawdown -9.89%, $125,000 to $711,000; real money 90% win rate over 31 trades in 14 months",
+      "rules": [
+        {"kind": "setup", "label": "all puts", "tag": "E", "text": "Only out-of-the-money SPX puts are used.", "quote": "I use all out of the money puts and I use long two puts at the minus30 delta", "t": "00:02:49"},
+        {"kind": "strike", "label": "short -18d", "tag": "I", "text": "Sell (4 in his base ratio) the put nearest -18 delta; the caption says 'minus8' in his first description but he picks -18 on screen.", "quote": "Now that I've got that, I'm going to look at the minus 18 delta. So I just keep going till I find that minus 18 delta or close as I can.", "t": "00:04:51"},
+        {"kind": "strike", "label": "long -3d", "tag": "E", "text": "Buy the put nearest -3 delta, same count as the short puts.", "quote": "And I'm going to go to the three delta. As close as I can get to three delta minus three delta, I should say because we're dealing with puts", "t": "00:04:51"},
+        {"kind": "expiry", "label": "100 DTE", "tag": "E", "text": "Open with close to 100 days to expiration.", "quote": "I'm going to go to uh close to 100 days uh to expiration. That's where I want to open this trade.", "t": "00:04:11"},
+        {"kind": "entry", "label": "scheduled", "tag": "E", "text": "Entry is on a schedule with no indicator; the schedule is not defined.", "quote": "I'm going to trade with SPX and I enter on a schedule. There's not no indicator or anything.", "t": "00:04:11"},
+        {"kind": "stop", "label": "no stop", "tag": "E", "text": "No traditional stop-loss.", "quote": "I don't have a traditional stop-loss for this, so I'm not worried about that.", "t": "00:07:41"},
+        {"kind": "target", "label": "$3,000", "tag": "E", "text": "Profit target about $3,000 for that backtest position.", "quote": "Now, I have approximately a $3,000 profit target with this particular position.", "t": "00:07:41"},
+        {"kind": "target", "label": "live $500-1000", "tag": "E", "text": "Profit target for the 1/2/2 live position is $500 to $1,000.", "quote": "Now, my profit target here is going to be about $500 to $1,000 profit target", "t": "00:18:52"},
+        {"kind": "exit", "label": "GTC target", "tag": "E", "text": "A GTC order takes profit automatically.", "quote": "I set a GTC to automatically take profits. And on average, my positions hit their profit target around every 40 days.", "t": "00:01:29"},
+        {"kind": "exit", "label": "time stop", "tag": "E", "text": "Sometimes a time stop closes the trade if the hedges become too weak; the test is not defined.", "quote": "there are times when I will have a time stop based on a lot of times if the hedges become too weak then I'll I'll stop out of the position.", "t": "00:09:46"}
+      ],
+      "gaps": [
+        "when a new position is opened (the 'schedule') and how often",
+        "the profit target in dollars scales with size; no % of debit or width given",
+        "what makes 'hedges too weak' and the time stop days",
+        "no adjustment rule (he says he adjusts about every 10 days)",
+        "about 100 DTE exceeds the longest Delta option expiry (about 80 days)",
+        "needs portfolio margin; width of the long -30d to short -18d gap depends on the chain",
+        "first spoken description says short 'minus8' (caption) while the on-screen pick is -18"
+      ],
+      "similar": "nlp7ScpiMyU and v0F83deGjtU teach the same PL5 structure; this one adds the 100 DTE, the dollar targets and no-stop statements"
+    }
+  ]
+}

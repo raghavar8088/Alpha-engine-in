@@ -1,0 +1,65 @@
+{
+"list": 2, "row": 21,
+"video": "YH7s8EwmB7c", "channel": "Option Alpha", "title": "IWM Monthly Short Put Spread & GLD 90-Day Iron Condor Backtesting Results", "language": "en",
+"verdict": "complete",
+"why": "Read all but ~3 min of allocation stress-testing (20:14-23:02). Two backtested rule sets: the IWM 30-DTE short put spread is fully specified (complete); the GLD 90-DTE iron condor is fully specified too but needs IV rank 50-100, so that entry is blocked on the IV rank filter.",
+"gave": "IWM weekly-entry ~30 DTE 30-delta/10-delta short put spread, 50% profit take, exit 2 days before expiry, no stop; and GLD ~90 DTE 10-delta/5-delta iron condor when IV rank 50-100, 25% profit take, exit 5 DTE, no stop (BLOCKED: needs IV rank)",
+"strategies": [
+{
+"name": "IWM put credit spread, new one every week at ~30 DTE, short 30 delta / long 10 delta, take 50%, out 2 days before expiry, no stop",
+"underlying_taught": "IWM", "market_origin": "US ETF options (Option Alpha backtester)",
+"style": "spread", "structure": "credit spread (short put spread)",
+"legs": [
+{"side": "sell", "type": "put", "strike": "about 30 delta, or closest to it", "expiry": "around 30 days to expiration", "ratio": 1},
+{"side": "buy", "type": "put", "strike": "about 10 delta, or closest to it", "expiry": "same expiry as the short put", "ratio": 1}
+],
+"entry": "every week, try to open a new position in the contracts closest to around 30 days to expiration, if available; no IV filter",
+"stop": "none (no stop loss)",
+"target": "profit taking at 50% (of the premium sold)",
+"time_exit": "exit 2 days before expiration",
+"adjustments": "not stated", "reentry": "a new position is attempted every week",
+"days": "not stated", "sizing": "backtest tested $1,000 / $3,000 / $5,000 (max 10% of total) of risk per position on $30,000 start; also $2,000 fixed and 5% / 10% of capital per position; about one contract at $2,000",
+"market_conditions": "no IV rank filter; earnings ignored",
+"claims": "Backtest from Jan 2007: $3,000 risk per position had the best CAGR and P&L with max drawdown about 24%; 10% of capital per position gave a 63% drawdown; $2,000 fixed was more stable; high win rate; positions held about two weeks on average; losing streaks of five trades possible.",
+"rules": [
+{"kind": "setup", "label": "Weekly entry", "tag": "E", "text": "Try to open a new position every week although the options are monthly.", "quote": "the frequency of getting into new positions was on a weekly basis", "t": "00:00:48"},
+{"kind": "expiry", "label": "30 DTE", "tag": "E", "text": "Use the contracts closest to about 30 days to expiration.", "quote": "it would be the new contracts that are closest to around 30 days to expiration, right?", "t": "00:02:10"},
+{"kind": "strike", "label": "30/10 delta", "tag": "E", "text": "Sell the put at about 30 delta, buy the put at about 10 delta.", "quote": "we entered our long delta at about a 10 delta, and our short strikes at about 30.", "t": "00:02:50"},
+{"kind": "filter", "label": "No IV filter", "tag": "E", "text": "No implied volatility rank filter was applied.", "quote": "IV rank, we did not filter out anything for IV.", "t": "00:03:32"},
+{"kind": "target", "label": "50% profit", "tag": "E", "text": "Close at 50% profit.", "quote": "We did profit taking at 50%.", "t": "00:03:32"},
+{"kind": "stop", "label": "No stop", "tag": "E", "text": "No stop loss.", "quote": "No stop loss. That was important, so no stop loss.", "t": "00:03:32"},
+{"kind": "exit", "label": "2 days before", "tag": "E", "text": "Exit 2 days before expiration.", "quote": "we exit 2 days before expiration.", "t": "00:04:13"}
+],
+"gaps": ["weekday and clock time of the weekly entry are not stated", "profit target is '50%' of premium sold, taken as % of credit", "width in dollars is set by the 30/10 delta strikes (not stated)", "which expiry is chosen when none is near 30 DTE", "behaviour when 28-35 DTE all qualify"],
+"similar": "The IWM 10-day iron condor in gHGcgUuJpaU (same weekly cadence, put side only, 30 DTE instead of 10)"
+},
+{
+"name": "GLD iron condor ~90 DTE, weekly entry only when IV rank 50-100, short 10 delta / long 5 delta, take 25%, exit 5 DTE, no stop (BLOCKED: needs IV rank)",
+"underlying_taught": "GLD", "market_origin": "US ETF options (Option Alpha backtester)",
+"style": "hedged_selling", "structure": "iron condor",
+"legs": [
+{"side": "sell", "type": "call", "strike": "around 10 delta", "expiry": "about 90 days to expiration", "ratio": 1},
+{"side": "sell", "type": "put", "strike": "around 10 delta", "expiry": "about 90 days to expiration", "ratio": 1},
+{"side": "buy", "type": "call", "strike": "5 delta", "expiry": "same as short", "ratio": 1},
+{"side": "buy", "type": "put", "strike": "5 delta", "expiry": "same as short", "ratio": 1}
+],
+"entry": "weekly, open a new ~90 DTE condor, only in periods when GLD implied volatility rank is 50 to 100",
+"stop": "none (no stop loss)", "target": "profit taking at 25%", "time_exit": "exit 5 days to expiration",
+"adjustments": "not stated", "reentry": "new position every week while the filter holds; the old one is not allowed to mature first",
+"days": "not stated", "sizing": "3% / 5% / 7% of capital per position tested on $100,000 and $10,000; 6% per position with 15% total cap; 15% per position",
+"market_conditions": "GLD IV rank 50 to 100",
+"claims": "From 2008: super low drawdowns, very high profit factors, few positions; average hold about 20 days; on the $10,000 test 91 wins and only 2 losses; 3% of capital was too little on $10,000.",
+"rules": [
+{"kind": "filter", "label": "IV rank 50-100", "tag": "E", "text": "Only enter when GLD implied volatility rank is between 50 and 100 (needs IV rank history).", "quote": "specifically time periods where GLD implied volatility rank was 50 to 100.", "t": "00:24:30"},
+{"kind": "expiry", "label": "90 DTE weekly", "tag": "E", "text": "Enter a new condor about 90 days to expiration, every week.", "quote": "you're trying to get into a new 90-day or close to 90-day position every week.", "t": "00:23:45"},
+{"kind": "strike", "label": "10 / 5 delta", "tag": "E", "text": "Short strikes about 10 delta, long strikes 5 delta.", "quote": "the short delta here was around 10.", "t": "00:24:30"},
+{"kind": "strike", "label": "Long 5 delta", "tag": "E", "text": "Long wings at 5 delta.", "quote": "The long delta was a five, right?", "t": "00:24:30"},
+{"kind": "target", "label": "25% profit", "tag": "E", "text": "Take profit at 25%.", "quote": "you're taking profits at 25%.", "t": "00:24:30"},
+{"kind": "stop", "label": "No stop", "tag": "E", "text": "No stop loss.", "quote": "Again, no stop loss here.", "t": "00:25:13"},
+{"kind": "exit", "label": "5 DTE", "tag": "E", "text": "Exit 5 days to expiration.", "quote": "And then we exited 5 days to expiration.", "t": "00:25:13"}
+],
+"gaps": ["IV rank cannot be computed on the desk (needs IV history)", "'short delta around 10' is stated once for both call and put sides", "clock time of entry not stated", "profit target percent is of the credit, not further defined"],
+"similar": "The IWM 10-day iron condor in gHGcgUuJpaU (far-delta condor, weekly entry; there the filter is IV above 20 not IV rank)"
+}
+]
+}

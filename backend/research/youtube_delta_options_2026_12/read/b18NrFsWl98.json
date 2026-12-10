@@ -1,0 +1,53 @@
+{
+  "list": 2,
+  "row": 40,
+  "video": "b18NrFsWl98",
+  "channel": "Trading & Investing 1M+",
+  "title": "The ONLY Options Trading Strategy You Need in 2026 | Verified P&L #Face2Face with Rohit Yadav",
+  "language": "hi",
+  "verdict": "ambiguous",
+  "why": "Read about 70 of the 81 min (all the strategy, entry, capital, view, risk and live-trade chapters; the last minutes are the three takeaways). Rohit Yadav sells Nifty / Bank Nifty monthly calls and puts around a fundamentals-based 'fair value' mid point, but the view is a judgement he never defines, strikes, sizes and adjustments are by feel, and there is no fixed stop.",
+  "gave": "A discretionary monthly Nifty / Bank Nifty short strangle/window around a self-estimated fair value, entered in 25% then 50% steps, adjusted by shifting strikes, no stop loss, loss capped by a 3% gap-down simulation to 4% of portfolio",
+  "strategies": [
+    {
+      "name": "Bank Nifty / Nifty monthly option selling around a fundamentals-based fair-value mid point, staggered entry 25% / 50%, shift strikes instead of stop loss",
+      "underlying_taught": "NIFTY / Bank Nifty",
+      "market_origin": "NSE index monthly options (rupee premiums)",
+      "style": "hedged_selling",
+      "structure": "short strangle (calls and puts around a mid point; puts sometimes converted to futures)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "above the mid point of his fair-value view (the example uses a window 26500 above and 25500 below a 26000 mid point); fewer calls when fear is high", "expiry": "monthly", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "below the mid point; for example the 57500 put when the view range is 58000-62000", "expiry": "monthly", "ratio": 1}
+      ],
+      "entry": "at the start of each month, after estimating a fair mid point; first about 25% of the planned size in the first days, 50% after 3-4 days of watching news, then up to 75-90%",
+      "stop": "none: he does not take stop losses, he adjusts; caps total size so a 3% gap-down loses at most 4% of the portfolio",
+      "target": "not stated as a number; premiums decay to expiry",
+      "time_exit": "not stated",
+      "adjustments": "if the market breaks his window, shift the window down or up, sell more of the threatened side (e.g. sell the 57500 put and add a 61000 call of about Rs 200), or square up old positions; stop adjusting once 90% of capital is deployed",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "capital deployed in tranches 25%, 50%, 75-90% of the plan; position size from a 3% gap-down simulation, loss capped near 4% of the portfolio",
+      "market_conditions": "fair value comes from fundamentals (earnings, interest rates, FII flows) and 200 / 400 DMA, 'about 70% of it comes from fundamentals'",
+      "claims": "targets 2% a month from option selling; 2025 Bank Nifty and Nifty example with a 60,000 Bank Nifty fair level for January",
+      "rules": [
+        {"kind": "setup", "label": "Fair value mid", "tag": "E", "text": "The method starts with deciding a fair value mid point; market option sells are placed around it (he leans on fundamentals and moving averages, which he never turns into a rule).", "quote": "jo meraa deltaa nyootral vaalaa komponent hai ki bhaaee mid point rakh ke donon saaid kol put bech do", "t": "00:55:17"},
+        {"kind": "strike", "label": "Strikes by view", "tag": "E", "text": "Calls and puts are sold using the fair value as the centre.", "quote": "ab pheyar vailyoo ko kanseedar karate hue aap kol aur put bechate hain", "t": "01:07:21"},
+        {"kind": "entry", "label": "25% first", "tag": "E", "text": "Enter only about a quarter of the planned size in the first week or first day.", "quote": "to pahale haphte yaa pahale din aapane 1/4 jo aapane plaan kiyaa aapane entar kar diyaa", "t": "01:00:11"},
+        {"kind": "entry", "label": "50% next", "tag": "E", "text": "After a few days of watching news the position is lifted to 50%.", "quote": "lets se 50% aapane entar kar diyaa", "t": "01:00:54"},
+        {"kind": "stop", "label": "No stop loss", "tag": "E", "text": "He does not take stop losses.", "quote": "dont tek stop loses so phreekventalee", "t": "01:00:11"},
+        {"kind": "adjustment", "label": "Add and shift", "tag": "E", "text": "On a move he does not book the loss first; he adds a further put and sells a call close by.", "quote": "to main loses buk naheen karoongaa sabase pahale", "t": "01:08:04"},
+        {"kind": "risk", "label": "90% cap", "tag": "E", "text": "Once about 90% of capital is deployed he stops adjusting with more leverage and begins booking losses.", "quote": "to jab 90% kros hone lagataa hai usake baad aaee dont traaee too edajast baay teking mor levarej", "t": "01:08:45"},
+        {"kind": "risk", "label": "3% gap-down", "tag": "E", "text": "Positions are sized so that a 3% gap-down loses no more than 4% of the portfolio.", "quote": "main kabhee bhee itanee pojeeshanans kairee naheen karataa ki mujhe 4% se jyaadaa los hogaa", "t": "01:09:29"}
+      ],
+      "gaps": [
+        "The fair-value view is a judgement from fundamentals, earnings and moving averages and is never defined as a rule",
+        "Strike distances are not stated (only examples such as 26000 mid with a 25500-26500 window, 57500 put, 61000 call)",
+        "Exact entry day of the month and expiry rule (current or next monthly) are not fixed",
+        "No profit target, time exit or reentry rule",
+        "Adjustment is by judgement ('depends on the reason behind the move')",
+        "Needs a delta, PnL-by-price simulation tool (Sensibull) for sizing"
+      ],
+      "similar": "A discretionary short strangle with scaling in; the MxdZH1XbZBw video is a rules-based weekly credit spread and does not duplicate it."
+    }
+  ]
+}

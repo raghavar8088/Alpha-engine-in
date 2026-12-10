@@ -1,0 +1,32 @@
+{
+ "list": 2, "row": 47,
+ "video": "ny2bFyNraQA", "channel": "Sasha the Options Coach", "title": "The Perfect Spot to Selling Vertical Put Spreads for Beginners", "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read all of it. The strike choice is a judgement (pick the width where the credit about equals the loss at break even, about 25 delta in the example) with no entry timing, no stop rule and no exit stated; the 'perfect spot' is chosen by eye.",
+ "gave": "short put vertical credit spread about 25 delta, chosen so the max profit roughly equals the loss at the break-even point; examples on a 95 stock, CRM 24 days out, CAT 17 days out",
+ "strategies": [
+  {
+   "name": "Short put credit spread, about 25 delta short strike, chosen where credit equals loss at break even, 17-24 days",
+   "underlying_taught": "generic (examples a 95 stock, CRM, CAT)", "market_origin": "US stock options (thinkorswim)",
+   "style": "spread", "structure": "credit spread",
+   "legs": [
+    {"side": "sell", "type": "put", "strike": "about 25 delta (25.5 in example), where credit about equals loss at break even", "expiry": "17 to 24 days in the examples", "ratio": 1},
+    {"side": "buy", "type": "put", "strike": "one dollar below (1-wide) in the stock example, 5 wide in the CAT example", "expiry": "same", "ratio": 1}
+   ],
+   "entry": "not stated",
+   "stop": "not stated as a rule; the point where you want to stop out is where the loss equals the credit",
+   "target": "not stated (collect the credit, e.g. about 23)", "time_exit": "not stated",
+   "adjustments": "not stated", "reentry": "not stated", "days": "not stated", "sizing": "not stated",
+   "market_conditions": "not stated; call side can be built similarly but is less violent",
+   "claims": "none of returns",
+   "rules": [
+    {"kind": "strike", "label": "25 delta", "tag": "E", "text": "Choose the short put at about 25 delta.", "quote": "That delta in this case is about a 25 delta. It's not perfect, but 25.5 delta.", "t": "00:03:37"},
+    {"kind": "setup", "label": "credit equals loss", "tag": "E", "text": "Pick the spread where the break-even loss is about the credit received.", "quote": "where the break even is right around the amount that you're making", "t": "00:07:08"},
+    {"kind": "stop", "label": "risk one make one", "tag": "I", "text": "Intended stop is where the loss about equals the credit, risking one to make one.", "quote": "you're getting out also at about $20, you're risking one to make one.", "t": "00:05:02"},
+    {"kind": "expiry", "label": "17-24 days", "tag": "I", "text": "Worked examples use 24 and 17 days to expiry.", "quote": "Uh, let's go to we'll do 24 days out.", "t": "00:07:55"}
+   ],
+   "gaps": ["the 'perfect spot' is judged from the P&L graph, no formula for it", "spread width not stated as a rule (1 wide, 5 wide in examples)", "entry day/time not stated", "no stop, target or time exit rule", "expiry not fixed (17-24 days only in examples)", "no market filter"],
+   "similar": "generic 25-delta put credit spread; no differences in exits since none are given"
+  }
+ ]
+}

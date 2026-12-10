@@ -22,6 +22,7 @@
 import { SL } from "./shortlistData";
 import { GV } from "./goldV2Data";
 import { GSC } from "./goldScalpData";
+import { DX_STARTS } from "./deltaOptionsStarts";
 
 // NSE closures on weekdays, 2026 - a copy of shared/tradingai_shared/nse_calendar.py NSE_HOLIDAYS, the list every
 // backend service reads. Add the next year's circular there and here.
@@ -40,7 +41,8 @@ const GV_STARTS = new Map(GV.map((s) => [s.id, s.paperStart]));   // batch 2 (th
 const YG50_START = "2026-12-06T23:00:00Z";     // settings.PREMIUM_YG50_START: the YouTube 50 gold strategies
 const YG100_START = "2026-12-09T23:00:00Z";    // settings.PREMIUM_YG100_START: the YouTube 100 gold strategies
 const GSC_STARTS = new Map(GSC.map((s) => [s.id, s.paperStart]));   // settings.ygs_start(set): the gold scalping list, a start per set
-// settings.PREMIUM_DXO_START: the YouTube option strategies on Delta (BTC and XAUT options; every day, weekends too)
+// settings.PREMIUM_DXO_START: the YouTube option strategies on Delta (BTC and XAUT options; every day, weekends too). The
+// owner's second list starts at its own time (settings.dxo_start(2)): DX_STARTS holds each strategy's, from dx_export.py.
 export const DXO_START = "2026-12-10T18:00:00Z";
 const GY_START = "2026-11-22T22:00:00Z";      // settings.PREMIUM_YC5_START: the gold channels 21-40
 const SL_START = new Map(SL.map((s) => [s.id, s.paperStart]));
@@ -78,7 +80,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "youtube_gold_50") return YG50_START;
   if (source === "youtube_gold_100") return YG100_START;
   if (source === "youtube_gold_scalp") return GSC_STARTS.get(id) || null;
-  if (source === "youtube_delta_options") return DXO_START;
+  if (source === "youtube_delta_options") return DX_STARTS[id] ?? DXO_START;
   if (calendarOf(market) === "crypto") return (source === "sniper_headshot" ? status?.sh_start : status?.btc_start) ?? null;
   return status?.paper_start ?? null;
 }

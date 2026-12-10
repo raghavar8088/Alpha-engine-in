@@ -1,0 +1,74 @@
+{
+  "video": "z9nviVN6pa8", "list": 2, "row": 42,
+  "channel": "In The Money by Zerodha",
+  "title": "I Backtested the Famous 45 DTE Strategy on NIFTY | The Long & The Short Ep. 48",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Backtest of a fully specified rule set: sell a NIFTY monthly ATM straddle (or 30 or 16 delta strangle) 45 calendar days before expiry at 3:15 p.m., close at 50% of credit, stop at 200% of credit, time exit at 21 calendar days before expiry. The unfiltered baseline is complete; the VIX-percentile filter variants need a one-year VIX history the desk lacks. Read the whole transcript (15 min).",
+  "gave": "Tastytrade-style 45 DTE short straddle / 30-delta / 16-delta strangle on NIFTY monthly, 50% target, 200% stop, 21 DTE exit, plus a VIX percentile filter test and sizing advice.",
+  "strategies": [
+    {
+      "name": "NIFTY monthly ATM short straddle at 45 calendar days to expiry, 3:15 p.m. entry, 50% target, 200% stop, exit 21 days before expiry",
+      "underlying_taught": "NIFTY",
+      "market_origin": "NSE India NIFTY monthly index options",
+      "style": "selling",
+      "structure": "short straddle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money (current index level)", "expiry": "NIFTY monthly expiry, 45 calendar days away", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "at the money (current index level)", "expiry": "same monthly expiry", "ratio": 1}
+      ],
+      "entry": "45 calendar days before the monthly expiry at 3:15 p.m. (Indian market time)",
+      "stop": "combined premium doubles to 200% of the credit",
+      "target": "combined premium falls to 50% of the credit",
+      "time_exit": "21 calendar days before expiry if neither is hit",
+      "adjustments": "none; strikes are not adjusted",
+      "reentry": "not stated",
+      "days": "monthly cycles only, no weeklies",
+      "sizing": "one lot; keep leverage to about 1.5x on notional (about 11 lakh capital per lot when notional was 16 lakh)",
+      "market_conditions": "optional VIX percentile filter (blocked, needs a year of VIX history): above 25, 50 or 75th percentile of the last 252 sessions",
+      "claims": "Jan 2019 to Jun 2026 backtest net of costs, in points: straddle best of the three; win rate about 70% unfiltered; 90% in 2025, 55% in 2020; worst trade over 1,000 points on a gap; above 75th percentile VIX win rate near 86% with about 20 trades",
+      "rules": [
+        {"kind": "setup", "label": "monthly only", "tag": "E", "text": "Trades the NIFTY monthly expiry only, not weeklies.", "quote": "The strategy is all about Nifty monthly expiry. I am not touching weeklies here.", "t": "00:02:11"},
+        {"kind": "entry", "label": "45 DTE 3:15pm", "tag": "E", "text": "Enter 45 calendar days before monthly expiry at 3:15 p.m. selling an ATM call and put, one lot each.", "quote": "I enter 45 calendar days before the monthly expiry at 3:15 p.m. by selling at the money call and at the money put together, one lot each.", "t": "00:02:11"},
+        {"kind": "target", "label": "50% of credit", "tag": "E", "text": "Close for profit when the combined premium falls to 50% of the credit.", "quote": "If the combined premium falls to 50% of what I had sold it for, I close that for profit as a target.", "t": "00:02:55"},
+        {"kind": "stop", "label": "200% of credit", "tag": "E", "text": "Close for a loss when the combined premium doubles to 200% of the credit.", "quote": "If it instead doubles to 200% of the credit, I close for a loss. That's the stop.", "t": "00:02:55"},
+        {"kind": "exit", "label": "21 DTE exit", "tag": "E", "text": "If neither is hit, exit 21 calendar days before expiry.", "quote": "at 21 calendar days before expiry, a time stop of sorts. So, I'm never sitting in the position through the final weeks of expiry.", "t": "00:03:35"},
+        {"kind": "timeframe", "label": "hourly checks", "tag": "E", "text": "Target and stop are evaluated at hourly closes (seven checks a day) on the last traded price, not continuously.", "quote": "evaluated only at seven time windows through the trading day on the hourly close using the last traded price at or before each", "t": "00:03:35"},
+        {"kind": "risk", "label": "sizing", "tag": "E", "text": "Size against notional, keep leverage to about 1.5x at most.", "quote": "better size against the notional, not on the margin. Keep the leverage to about 1.5x", "t": "00:13:27"},
+        {"kind": "filter", "label": "VIX percentile", "tag": "E", "text": "Optional filter: enter only when VIX is above a percentile (25, 50 or 75) of its own past year; needs VIX history.", "quote": "VIX above the 75th percentile means today is more elevated than 75% of past year's values, high relative to this market's own recent normal", "t": "00:08:33"}
+      ],
+      "gaps": ["Which strike rounding for ATM not stated", "45 calendar days may fall on a non-trading day, handling not stated", "Fills assumed at last traded price, not bid/ask", "The VIX filter is optional and left to the viewer"],
+      "similar": "Tastytrade 45 DTE short straddle (50% target, 21 DTE exit) with an added 200% stop"
+    },
+    {
+      "name": "NIFTY monthly 30-delta short strangle at 45 calendar days, 3:15 p.m., 50% target, 200% stop, exit 21 days before expiry",
+      "underlying_taught": "NIFTY",
+      "market_origin": "NSE India NIFTY monthly index options",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "30 delta", "expiry": "NIFTY monthly expiry, 45 calendar days away", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "30 delta", "expiry": "same monthly expiry", "ratio": 1}
+      ],
+      "entry": "45 calendar days before the monthly expiry at 3:15 p.m. (Indian market time)",
+      "stop": "combined premium doubles to 200% of the credit",
+      "target": "combined premium falls to 50% of the credit",
+      "time_exit": "21 calendar days before expiry",
+      "adjustments": "none",
+      "reentry": "not stated",
+      "days": "monthly cycles only",
+      "sizing": "one lot",
+      "market_conditions": "no filter in the baseline; VIX percentile filter is optional",
+      "claims": "30 delta strangle: win rate not higher than the straddle, average premium sold almost 50% lower, 12 stop-loss hits against 4 for the straddle; straddle average P&L per trade almost double; a 16 delta version was also tested and did worst (average P&L 7.3 points)",
+      "rules": [
+        {"kind": "strike", "label": "30 or 16 delta", "tag": "E", "text": "Also tested strangles at 30 delta and 16 delta with all other rules the same.", "quote": "I also tested two strangles, which are 30 and 16 delta. The rest of the rules remain the same.", "t": "00:02:55"},
+        {"kind": "entry", "label": "45 DTE 3:15pm", "tag": "E", "text": "Same entry timing as the straddle: 45 calendar days before monthly expiry at 3:15 p.m.", "quote": "I enter 45 calendar days before the monthly expiry at 3:15 p.m. by selling at the money call and at the money put together, one lot each.", "t": "00:02:11"},
+        {"kind": "target", "label": "50% of credit", "tag": "E", "text": "Close for profit at 50% of the credit.", "quote": "If the combined premium falls to 50% of what I had sold it for, I close that for profit as a target.", "t": "00:02:55"},
+        {"kind": "stop", "label": "200% of credit", "tag": "E", "text": "Stop at 200% of the credit.", "quote": "If it instead doubles to 200% of the credit, I close for a loss. That's the stop.", "t": "00:02:55"},
+        {"kind": "exit", "label": "21 DTE exit", "tag": "E", "text": "Exit at 21 calendar days before expiry.", "quote": "at 21 calendar days before expiry, a time stop of sorts. So, I'm never sitting in the position through the final weeks of expiry.", "t": "00:03:35"}
+      ],
+      "gaps": ["Strike delta measured how (call and put delta at entry) not stated", "Same gaps as the straddle"],
+      "similar": "The straddle entry above with 30-delta strikes; the 16-delta strangle is the same rules with 16 delta"
+    }
+  ]
+}

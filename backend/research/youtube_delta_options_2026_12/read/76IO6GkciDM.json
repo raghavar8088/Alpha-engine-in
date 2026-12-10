@@ -1,0 +1,30 @@
+{
+  "video": "76IO6GkciDM", "list": 2, "row": 20, "channel": "NavigationTrading", "title": "Option Strategies: The Best Way to Trade Calendar Spreads", "language": "en",
+  "verdict": "blocked",
+  "why": "Entry needs IV rank or IV percentile under 10, which the desk cannot compute; the video also never states an exit, stop or target for the calendar. Read the whole transcript.",
+  "gave": "ATM calendar spread entry: IV rank under 10, sell front month 30-40 DTE, buy back month about 28 days further out, same ATM strike; no exit",
+  "strategies": [
+    {
+      "name": "ATM call/put calendar, sell front 30-40 DTE, buy back month about 28 days later, IV rank under 10, no exit stated",
+      "underlying_taught": "SPX (example), liquid index or ETF first",
+      "market_origin": "US index and ETF options, thinkorswim",
+      "style": "calendar",
+      "structure": "calendar spread",
+      "legs": [
+        {"side": "sell", "type": "not stated (call or put)", "strike": "at-the-money; if between two strikes, the lower one", "expiry": "front month, 30 to 40 days to expiration, regular monthly cycle not weekly", "ratio": 1},
+        {"side": "buy", "type": "same type", "strike": "same strike as the short", "expiry": "back month about 28 days further out, 58 to 68 days to expiration", "ratio": 1}
+      ],
+      "entry": "when the underlying's IV rank or IV percentile is under 10",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated", "adjustments": "not stated", "reentry": "not stated", "days": "not stated", "sizing": "not stated",
+      "market_conditions": "low implied volatility; delta neutral, positive theta, positive vega",
+      "claims": "defined risk; example SPX 2150 max loss about 1,430 up and 1,512 down per contract",
+      "rules": [
+        {"kind": "filter", "label": "IV rank", "tag": "E", "text": "Enter only when IV rank or IV percentile is under 10 (needs IV rank history).", "quote": "I prefer to put the trade on when IV rank or IV percentile is under 10.", "t": "00:01:26"},
+        {"kind": "expiry", "label": "front DTE", "tag": "E", "text": "Front month 30 to 40 days to expiration, back month about 28 days further.", "quote": "in the front month, our optimal days to expiration, we want that to be somewhere between 30 and 40 days to expiration.", "t": "00:02:47"},
+        {"kind": "strike", "label": "ATM", "tag": "E", "text": "Both legs at the at-the-money strike; the lower strike if between two.", "quote": "If it's right in between the strikes like that, I like to choose the lower one.", "t": "00:04:57"}
+      ],
+      "gaps": ["needs IV rank / IV percentile", "no exit, stop, target or time exit", "call or put not stated", "sizing not stated"],
+      "similar": "ZY0fpw2buCY: another calendar-family method of the same channel"
+    }
+  ]
+}

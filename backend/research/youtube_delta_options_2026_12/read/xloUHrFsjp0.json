@@ -1,0 +1,39 @@
+{
+  "list": 2, "row": 23,
+  "video": "xloUHrFsjp0", "channel": "Schwab Network", "title": "Options Corner: GLD", "language": "en",
+  "verdict": "incomplete",
+  "why": "Read all 6 min. One example GLD bull call vertical (buy 365 call, sell 390 call, 42 days) is shown, but there is no entry rule beyond a bullish view, no stop and no exit rule; only max profit and break even are quoted.",
+  "gave": "An example GLD bullish call vertical, Nov 21 monthly, buy ATM 365 call and sell 390 call for about a $9 debit",
+  "strategies": [
+    {
+      "name": "GLD bull call vertical, Nov 21 monthly (42 DTE), buy ATM 365 call / sell 390 call, about $9 debit, no exit stated",
+      "underlying_taught": "GLD (SPDR Gold Trust)",
+      "market_origin": "US listed GLD options",
+      "style": "spread",
+      "structure": "bull call spread (debit)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "at the money (365 with GLD near 366)", "expiry": "November 21st monthly, 42 days to expiration", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "25 dollars above the long strike (390)", "expiry": "same November 21st monthly", "ratio": 1}
+      ],
+      "entry": "when you think the ETF will keep going up and make more all time highs",
+      "stop": "not stated; risk is the debit",
+      "target": "not stated; max profit about $1,600 per spread (25 wide minus 9 debit) if GLD is about 6.5% higher",
+      "time_exit": "not stated",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "not stated",
+      "market_conditions": "bullish on gold; for an overbought view he suggests a put vertical instead",
+      "claims": "risk 9 to make potentially 16; break even about 374, 1.7% above the price",
+      "rules": [
+        {"kind": "expiry", "label": "42 days", "tag": "E", "text": "Buy the November 21st monthly, 42 days to expiration", "quote": "I went out to the November 21st monthly option. So we got 42 days to expiration.", "t": "00:03:45"},
+        {"kind": "strike", "label": "ATM long call", "tag": "E", "text": "Buy the at the money 365 call and sell the 390 call", "quote": "we're going to buy the at the money 365 strike call. And then against it to offset some of the costs on the bullish call purchase.", "t": "00:04:31"},
+        {"kind": "strike", "label": "25 wide", "tag": "E", "text": "A $25 wide call vertical", "quote": "So a bullish $25 wide call vertical. And if GLD opens up around 366 where it's trading right now", "t": "00:04:31"},
+        {"kind": "entry", "label": "bullish view", "tag": "E", "text": "Enter when expecting GLD to keep rising to new highs", "quote": "If you think this ETF is going to continue to move to the upside and make more all time highs, this will take advantage of it.", "t": "00:03:45"},
+        {"kind": "target", "label": "max profit", "tag": "E", "text": "Max profit about $1,600 at about 6.5% above the price (not an exit rule)", "quote": "to get to max profitability, where you can make about $1,600 on this trade, it's only about 6.5% above the current share price", "t": "00:04:31"}
+      ],
+      "gaps": ["No exit, stop or target rule", "Bullish view is a judgement with no rule", "Entry day and time not stated", "Long strike chosen at the money only in the example"],
+      "similar": "Any ATM bull call debit spread, 40 to 45 DTE; differs only by the wide 25 dollar width"
+    }
+  ]
+}

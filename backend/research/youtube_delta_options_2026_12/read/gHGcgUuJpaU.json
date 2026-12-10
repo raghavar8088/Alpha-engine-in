@@ -1,0 +1,37 @@
+{
+"list": 2, "row": 21,
+"video": "gHGcgUuJpaU", "channel": "Option Alpha", "title": "Backtesting A Trading Strategy (10-Day Iron Condors)", "language": "en",
+"verdict": "complete",
+"why": "Read all. Fully specified baseline: weekly entry, ~10 DTE, 15-delta short / 5-delta long iron condor, underlying IV above 20, take 30%, exit one day before expiry; the rest is testing across tickers. The IV filter is an IV level (above 20), not IV rank.",
+"gave": "IWM weekly ~10 DTE iron condor, shorts 15 delta, longs 5 delta, IV above 20, 30% profit take, exit 1 day before expiry",
+"strategies": [
+{
+"name": "IWM iron condor ~10 DTE, weekly entry, short 15 delta / long 5 delta, underlying IV above 20, 30% profit, out 1 day before expiry",
+"underlying_taught": "IWM (also tested on EEM, TLT, GLD, SPY, XLU, FXI, XRT, XOP)", "market_origin": "US ETF options (Option Alpha backtester)",
+"style": "hedged_selling", "structure": "iron condor",
+"legs": [
+{"side": "sell", "type": "call", "strike": "15 delta", "expiry": "about 10 days to expiration (9 to 12)", "ratio": 1},
+{"side": "sell", "type": "put", "strike": "15 delta", "expiry": "about 10 days to expiration", "ratio": 1},
+{"side": "buy", "type": "call", "strike": "5 delta", "expiry": "same", "ratio": 1},
+{"side": "buy", "type": "put", "strike": "5 delta", "expiry": "same", "ratio": 1}
+],
+"entry": "weekly, when able to get into the position; only if the underlying's IV is above 20 (VIX does not matter)",
+"stop": "not stated", "target": "profit taking around 30 percent", "time_exit": "exit the position one day before expiration",
+"adjustments": "not stated", "reentry": "weekly while no position conflicts; up to 10 positions at one time",
+"days": "not stated", "sizing": "one contract; $5,000 capital given; max 10 positions at one time",
+"market_conditions": "underlying IV above 20; no entries in low IV periods",
+"claims": "IWM: 675 trades, average hold about 5 days, average win about $24, average loss $110, profit factor about 1.44, drawdown about 14, good win rate; capital use at most about 20-25% of $5,000; weak 2009-2012 and 2017-2020 stretches; mostly fine across the other tickers, XLU the only major outlier.",
+"rules": [
+{"kind": "expiry", "label": "~10 DTE", "tag": "E", "text": "Target about 10 days to expiration.", "quote": "it's targeting about the 10-day to expiration option", "t": "00:00:43"},
+{"kind": "entry", "label": "Weekly", "tag": "E", "text": "Enter weekly, one contract.", "quote": "if you can get into the position weekly you're doing just one contract", "t": "00:00:43"},
+{"kind": "strike", "label": "15 / 5 delta", "tag": "E", "text": "Short legs 15 delta, long legs 5 delta.", "quote": "for long and short legs we basically did the 15 and the five", "t": "00:01:25"},
+{"kind": "filter", "label": "IV above 20", "tag": "E", "text": "Underlying IV must be above 20; VIX is irrelevant.", "quote": "the underlyings IV has to be above 20", "t": "00:01:25"},
+{"kind": "risk", "label": "Max 10", "tag": "E", "text": "Up to 10 positions at once.", "quote": "said that you could get into max positions 10 at any one time", "t": "00:02:05"},
+{"kind": "target", "label": "30% profit", "tag": "E", "text": "Take profit around 30 percent.", "quote": "this was profit taking around 30 percent and exiting the position one day perform expiration", "t": "00:02:45"},
+{"kind": "exit", "label": "1 day before", "tag": "E", "text": "Exit one day before expiration.", "quote": "this was profit taking around 30 percent and exiting the position one day perform expiration", "t": "00:02:45"}
+],
+"gaps": ["weekday and clock time of entry not stated", "no stop loss mentioned", "'IV above 20' unit (percent of the underlying's IV) not defined further", "whether profit 30% is of credit not stated explicitly", "condor wing width follows from the deltas"],
+"similar": "The GLD 90 DTE condor in YH7s8EwmB7c (same far-delta condor idea, different DTE and IV rank filter)"
+}
+]
+}

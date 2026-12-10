@@ -1,0 +1,53 @@
+{
+  "video": "AkMcae6Z3ts", "list": 2, "row": 1, "channel": "P R Sundar",
+  "title": "BITCOIN Option Trading Strategy - Max 100% ROI & WIDE Breakeven (15K to 60K)",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full (the first 6 minutes are tax and Ethereum commentary). The BTC 6-leg June structure is fully named by strikes and ratios, but entry is only a bearish-to-neutral 'Bitcoin has crashed' view with no objective condition, and no stop, target or time exit is ever stated (he only places the orders).",
+  "gave": "BTC June-expiry long-dated structure on Delta Exchange: buy 35,000 call, sell 2x 50,000 call, sell 1x 55,000 call, buy 25,000 put, sell 2x 20,000 put, with spot about 35-36K and breakevens 15K to 60K; no exit.",
+  "strategies": [
+    {
+      "name": "BTC June expiry, buy 35K call / sell 2x 50K call / sell 55K call / buy 25K put / sell 2x 20K put at spot ~35-36K; entry on his view, no exit stated",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (international platform, USD prices, 25x leverage selected)",
+      "style": "hedged_selling",
+      "structure": "call ratio spread plus put ratio spread (long-dated)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "35,000 (about spot; spot 35-36K)", "expiry": "June", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "50,000 (about 14-15K above spot)", "expiry": "June", "ratio": 2},
+        {"side": "sell", "type": "call", "strike": "55,000 (about 19-20K above spot)", "expiry": "June", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "25,000 (about 10-11K below spot)", "expiry": "June", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "20,000 (about 15-16K below spot)", "expiry": "June", "ratio": 2}
+      ],
+      "entry": "Immediately in the video after deciding to buy Bitcoin exposure because it has already crashed from the 69,000 all-time high to 35-36K; no clock time or chart condition. Buy leg by market order, sell legs by limit orders near the bid.",
+      "stop": "not stated",
+      "target": "not stated",
+      "time_exit": "not stated",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "100 units for 1x legs, 200 units for 2x legs; margin about $1,500 at 25x leverage (about $750 at 50x); he says any fraction (50 or 25 units) can be traded.",
+      "market_conditions": "Bitcoin crashed from 69,000 ATH to 35-36K; wants profit anywhere between 15,000 and 60,000.",
+      "claims": "Lower breakeven about 15,000, upper breakeven 60,000 at expiry; payoff chart shows profit from about 20K to 38K even tomorrow; 'what if' analysis shows profit rising after 1-2 months.",
+      "rules": [
+        {"kind": "setup", "label": "long-dated", "tag": "E", "text": "Trades long-dated options; this one is the June expiry.", "quote": "I always tra trade in the long term so this is a June expiring 35,000 call", "t": "00:06:25"},
+        {"kind": "strike", "label": "buy call", "tag": "E", "text": "Buy the 35,000 call, 100 units, with BTC around 35-36K.", "quote": "I'm going to buy the option I'm going to buy 35,000 call option this is a strategy Builder here", "t": "00:06:25"},
+        {"kind": "strike", "label": "sell calls", "tag": "E", "text": "Sell the 50,000 call at double the quantity and the 55,000 call at one times the quantity.", "quote": "I'm going to sell 50,000 call option double the quantity I'm going to sell then 1 55,000 call option I'm going to sell 100 units", "t": "00:07:05"},
+        {"kind": "strike", "label": "put side", "tag": "E", "text": "Buy the 25,000 put and sell the 20,000 put at double the quantity.", "quote": "I'm going to buy one 25,000 put option 100 and then sell 20,000 put option double the quantity", "t": "00:07:48"},
+        {"kind": "setup", "label": "spot level", "tag": "E", "text": "BTC spot at the time was about 35-36K, so the upper breakeven 60K is about 25K above it.", "quote": "now it is trading around $35 $36,000 $60,000 is our upper break even", "t": "00:07:48"},
+        {"kind": "setup", "label": "breakevens", "tag": "E", "text": "Intended profit zone at expiry is 15,000 to 60,000.", "quote": "that means as long as Bitcoin is trading between 15,000 and 60,000", "t": "00:07:48"},
+        {"kind": "entry", "label": "order types", "tag": "E", "text": "Buy leg by market order; sell legs by limit orders near the bid, adjusting if not filled.", "quote": "we are going to place a market order enter the quantity 100 click buy you are going to pay P the premium", "t": "00:09:51"},
+        {"kind": "risk", "label": "leverage margin", "tag": "E", "text": "25x leverage selected, margin about $1,500.", "quote": "the margin for this strategy is about $1,500 as we have chosen 25x as The Leverage", "t": "00:12:38"}
+      ],
+      "gaps": [
+        "No stop, profit target, time exit or 'hold to expiry' statement.",
+        "Entry has no objective trigger: it is opened on the day he records because BTC 'has crashed'.",
+        "Exact June expiry date not given.",
+        "Strike distances are absolute prices of the day, no percentage or delta rule; spot ratios only implied by the worked example.",
+        "No adjustment or defence if BTC leaves the 15K-60K range.",
+        "Premium unit sizes (100 vs 200 units) relate to Delta's 0.001 BTC contract, no rule for scaling."
+      ],
+      "similar": "Same family as TGgAe6aJxUg (buy ITM call, sell 4x far OTM call, sell puts) but this one adds a put ratio and 2x 50K call."
+    }
+  ]
+}

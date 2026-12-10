@@ -1,0 +1,33 @@
+{
+  "video": "Fo6EtVyTGsU", "list": 2, "row": 20, "channel": "NavigationTrading", "title": "Option Strategies: The Best Way to Trade Iron Condors", "language": "en",
+  "verdict": "blocked",
+  "why": "Entry requires IV rank or IV percentile over 50, which the desk cannot compute; this video also gives no exit rule. Read the whole transcript.",
+  "gave": "short iron condor: IV rank over 50, 30-60 (about 45) DTE, short strikes at about 20 percent probability in the money, long strikes 3 points away on a 100 dollar vehicle; no exit",
+  "strategies": [
+    {
+      "name": "Short iron condor, 30-60 (about 45) DTE, shorts at about 20 percent probability ITM, wings 3 points, IV rank over 50, no exit here",
+      "underlying_taught": "generic liquid index, ETF or futures (TLT example)",
+      "market_origin": "US index and ETF options, thinkorswim",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "at or near 20 percent probability of being in the money", "expiry": "about 45 days, anywhere 30 to 60 days, regular cycle not weekly", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "3 points lower than the short put (for vehicles around 100 dollars)", "expiry": "same", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "at or near 20 percent probability of being in the money", "expiry": "same", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "3 points higher than the short call", "expiry": "same", "ratio": 1}
+      ],
+      "entry": "when IV rank or IV percentile is over 50",
+      "stop": "not stated", "target": "not stated in this video", "time_exit": "not stated", "adjustments": "not stated", "reentry": "not stated", "days": "not stated", "sizing": "contracts depend on account size and risk",
+      "market_conditions": "high implied volatility, delta neutral",
+      "claims": "wins about 85% of the time; TLT example credit about 91 cents on a 3 point wide condor, max loss 209 per contract",
+      "rules": [
+        {"kind": "filter", "label": "IV rank", "tag": "E", "text": "High IV means IV rank or IV percentile over 50 (needs IV rank history).", "quote": "we Define High implied volatility as having an implied volatility rank or implied volatility percentile over 50", "t": "00:02:13"},
+        {"kind": "expiry", "label": "DTE", "tag": "E", "text": "Enter at about 45 days to expiration, any time 30 to 60 days.", "quote": "the optimal days to expiration that we look to enter a trade is about 45 days to expiration and actually any time between 30 and 60", "t": "00:02:13"},
+        {"kind": "strike", "label": "short strikes", "tag": "E", "text": "Short put and short call at or near 20 percent probability in the money.", "quote": "the short putut should be at or near the 20% probability of being in the money", "t": "00:03:38"},
+        {"kind": "strike", "label": "wings", "tag": "E", "text": "Long strikes about three points beyond the short strikes on vehicles near 100 dollars.", "quote": "you want those long strikes to be about three points away from the short so on the put side you want the long put to be three points lower", "t": "00:03:38"}
+      ],
+      "gaps": ["needs IV rank / IV percentile", "no exit, stop or target in this video (40 percent of max profit is in BphnSQeI4RI)", "wing width for other prices is on his private watch list", "probability in the money source not defined"],
+      "similar": "BphnSQeI4RI supplies the exit for this same condor"
+    }
+  ]
+}

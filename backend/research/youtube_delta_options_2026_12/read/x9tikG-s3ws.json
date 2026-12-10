@@ -1,0 +1,35 @@
+{
+  "list": 2, "row": 2,
+  "video": "x9tikG-s3ws", "channel": "Crypto Options Academy", "title": "Bitcoin Intraday Option Selling Strategy | Fast Theta Decay with Volatility Protection", "language": "hi",
+  "verdict": "complete",
+  "why": "States entry (at least 20 hours before the daily expiry), legs and strikes (sell 10 calls 3000 out, buy 1 put 500 out next day), an adjustment trigger (50 to 60% of the 3000 distance covered) and a time exit (6 to 8 hours before expiry). Read fully (5 min).",
+  "gave": "BTC: 20+ hours before daily expiry sell 10 calls 3000 pts out, buy 1 put 500 pts out in the next day expiry; buy back some calls when BTC covers 50-60% of the distance; exit 6-8 hours before expiry",
+  "strategies": [
+    {
+      "name": "Delta BTC, 20+ h before daily expiry: sell 10 calls 3000 pts OTM, buy 1 put 500 pts OTM next-day expiry; buy back calls at 50-60% of distance; exit 6-8 h before expiry",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "short call with long put hedge in next expiry",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "3000 points out of the money", "expiry": "nearest daily expiry, 24 hours or less away", "ratio": 10},
+        {"side": "buy", "type": "put", "strike": "500 points out of the money", "expiry": "next day expiry", "ratio": 1}
+      ],
+      "entry": "minimum 20 hours before the daily expiry",
+      "stop": "not stated", "target": "not stated",
+      "time_exit": "close the whole trade, put too, 6 to 8 hours before expiry",
+      "adjustments": "if BTC moves up fast and covers 50 to 60% of the 3000 point distance, buy back (exit) some of the short calls; if BTC falls no action is needed",
+      "reentry": "not stated", "days": "not stated", "sizing": "10 lots short calls, 1 lot long put; 25x leverage in the demo",
+      "market_conditions": "intraday, fast theta decay; long put helps in a crash and short-term volatility expansion",
+      "claims": "demo: max profit 2.85 USD on 32.56 margin (8.7%); speaker says expect 1% to 8.7%; breakeven 81912 up with BTC near 78600",
+      "rules": [
+        {"kind": "entry", "label": "timing", "tag": "E", "text": "Enter at least 20 hours before the daily expiry.", "quote": "to 20 aavars biphor d delee eksapaayaree aapako lenaa hai. minimam 20 aavars biphor", "t": "00:00:02"},
+        {"kind": "expiry", "label": "short expiry", "tag": "E", "text": "Use the nearest daily expiry (about 24 hours away) for the short calls.", "quote": "sabase pahale aapako selekt karanaa hai 24 aavars kee eksapaayaree jo ki sabase najadeek eksapaayaree hai", "t": "00:00:02"},
+        {"kind": "strike", "label": "short calls", "tag": "E", "text": "Sell 10 lots of the call 3000 points out of the money.", "quote": "vahaan pe jaa ke aapako sel karanaa hai 10 lot bitakoin kee kol opshan", "t": "00:00:02"},
+        {"kind": "strike", "label": "long put", "tag": "E", "text": "Buy 1 lot of the put 500 points out of the money in the next day expiry.", "quote": "baay karanaa hai van lot bitakoin kee put opshan nekst de kee eksapaayaree men 500 points aaut of the manee jaa ke", "t": "00:00:45"},
+        {"kind": "adjustment", "label": "rally", "tag": "E", "text": "If BTC covers 50 to 60% of the 3000 point distance quickly, buy back (exit) some of the short calls.", "quote": "agar bitakoin bahut jaldee moov ap karataa hai aur 3000 point men se 500 too 60% oph d distens kavar kar letaa hai", "t": "00:01:29"},
+        {"kind": "exit", "label": "6-8h before", "tag": "E", "text": "Close the whole trade including the put 6 to 8 hours before the expiry.", "quote": "aapako isako ek taaim besd ve men egjit bhee karanaa hai 6 se 8 ghante biphor d eksapaayaree kol aapako jaroor is yahaan pe egjit karanaa hai", "t": "00:02:09"}
+      ],
+      "gaps": ["'500 too 60%' is printed for 50 to 60%", "How many calls to buy back is not stated ('some')", "Worked trade puts the long put at 79,000 with BTC at 78,600, which is in the money, while the spoken rule says 500 points out of the money", "No stop; no profit target", "Exit window 6 to 8 hours before expiry has no exact time"],
+      "similar": "4M5ew2MtC0g and MS6PZLUrARU (daily expiry hedged short options)"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+"list": 2, "row": 46,
+"video": "qBWknMzYzFU", "channel": "Options Trading IQ", "title": "Delta Neutral Option Strategy - Short Straddle with Delta Hedging", "language": "en",
+"verdict": "blocked",
+"why": "Read all of it. A short straddle with weekly share delta hedging is walked through on Philip Morris, but it is entered when implied volatility is at a 12-month high after an earnings drop, which needs IV history the desk lacks; the exit is also never made a rule (closed May 22 as the example ended).",
+"gave": "A 2008 Philip Morris short straddle (June, 82.50 strike) hedged to delta-neutral with shares every Wednesday, entered after an IV spike to a 12-month high",
+"strategies": [
+ {
+  "name": "Short ATM straddle (~2 months out) after IV spike, delta-hedged with shares weekly on Wednesday",
+  "underlying_taught": "a single US stock (Philip Morris, PM)",
+  "market_origin": "US equity options, 2008",
+  "style": "hedged_selling",
+  "structure": "short straddle with share delta hedge",
+  "legs": [
+   {"side": "sell", "type": "call", "strike": "at the money, centred slightly above spot (82.50 with stock at 81.81)", "expiry": "June (traded 25 April)", "ratio": 2},
+   {"side": "sell", "type": "put", "strike": "same strike as the call", "expiry": "same", "ratio": 2}],
+  "entry": "after a beaten-down stock's IV spikes to its highest level in 12 months (PM fell about 15% on earnings); example date April 25",
+  "stop": "not stated",
+  "target": "not stated",
+  "time_exit": "example closed May 22 with the June options still open; no rule stated",
+  "adjustments": "every week on Wednesday buy or sell shares to bring total position delta to zero (April 25 sold 6 shares; May 3 sold 55; May 10 bought 53)",
+  "reentry": "not stated",
+  "days": "hedge on Wednesday each week",
+  "sizing": "2 contracts per leg; margin requirement 4,700",
+  "market_conditions": "high implied volatility after a sharp drop; naked options carry unlimited risk",
+  "claims": "trade closed at +311 dollars; about +400 from the straddle and about -100 from hedging; would have been more profitable unhedged",
+  "rules": [
+   {"kind": "filter", "label": "IV spike", "tag": "E", "text": "Sell the straddle when IV is at its highest in 12 months (blocks: needs IV history).", "quote": "below you can see the spike in implied authority to the highest level in 12 months that's a great time to get short volved", "t": "00:02:11"},
+   {"kind": "setup", "label": "Beaten down", "tag": "E", "text": "Looks for beaten-down stocks with high implied volatility.", "quote": "take advantage of the high implied volatility one such trade that jumped out in 2008 was on p.m.", "t": "00:01:29"},
+   {"kind": "strike", "label": "ATM strike", "tag": "I", "text": "Sell 2 calls and 2 puts at the 82.50 strike, slightly above the stock price, June expiry.", "quote": "we centered the straddle at 82 50 slightly above the stock price sold two of the June 8250 puts and also two of the June 82 50 calls", "t": "00:02:11"},
+   {"kind": "adjustment", "label": "Weekly hedge", "tag": "E", "text": "Neutralise delta with shares every Wednesday, no delta band.", "quote": "neutralize the Delta every week on Wednesday rather than had a predefined level of Delta", "t": "00:02:11"},
+   {"kind": "adjustment", "label": "Initial hedge", "tag": "I", "text": "Sell shares at entry to start delta-neutral (6 shares short).", "quote": "so I needed to sell a few shares to start perfectly delta-neutral so here we sold six years at Phillip Morris", "t": "00:02:51"},
+   {"kind": "adjustment", "label": "Hedge 1", "tag": "I", "text": "On positive delta of 55 sell 55 shares.", "quote": "we sell another 55 shares at 80 point 1 0 which gives us a net share position of negative 61", "t": "00:04:18"},
+   {"kind": "adjustment", "label": "Hedge 2", "tag": "I", "text": "On negative delta of 53 buy 53 shares.", "quote": "so what we do is we buy 53 shares to get us our total position back to completely delta-neutral", "t": "00:05:44"},
+   {"kind": "exit", "label": "Close", "tag": "I", "text": "Trade closed on May 22 at 311 dollars; no exit rule is taught.", "quote": "as if we close a business on May 22nd the trade was at three hundred and eleven dollars", "t": "00:07:06"}
+  ],
+  "gaps": ["Needs IV at a 12-month high (no IV history on the desk).", "Needs a beaten-down stock after an earnings drop (earnings dates).", "Exit never stated; closed May 22 with no rule.", "No stop, no target.", "Hedge uses shares; hedge on the 4th week was skipped by judgement.", "Hedge trigger is a weekly clock; he says he prefers a delta level but states none.", "Expiry about 2 months out only by example."],
+  "similar": "Standard delta-hedged short straddle; compare the other short-vol entries on a 12-month IV high"
+ }
+]
+}

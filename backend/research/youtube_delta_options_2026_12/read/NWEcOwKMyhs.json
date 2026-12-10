@@ -1,0 +1,8 @@
+{
+  "list": 2, "row": 35,
+  "video": "NWEcOwKMyhs", "channel": "InTheMoney", "title": "Iron Condors on Robinhood | An Option Tutorial for the Laymen", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read in full. Short strikes are set by eye at chart support and resistance (SPY 282 put and 294 call) with no objective rule, expiry is 'within a month or a little bit over', and the only exit is 'buy to close at any point' with no target or stop.",
+  "gave": "an iron condor tutorial: sell the support/resistance strikes on SPY, buy wings one dollar further out, about a month to expiry",
+  "strategies": []
+}

@@ -1,0 +1,29 @@
+{"list":2,"row":48,"video":"GoD7WcCEeXQ","channel":"Barchart","title":"Winning With Long Calls: The Secret Formula for Consistent Profits","language":"en",
+"verdict":"ambiguous","why":"Read all 59 min. Option selection is specific (in-the-money call, time value under 2% of stock price, delta 0.5-0.9, 15-60 DTE) but the stock choice relies on Barchart's lists and Trend Seeker signal, the entry moment is not defined, and the stop is a judgement between a delta-based risk figure, support levels and a swing low; the target is expected move times delta.",
+"gave":"Deep-in-the-money long call on a bullish stock: time value under 2% of stock price, delta 0.5-0.9, 15-60 DTE, target = expected move x delta, risk set as a share of that profit","strategies":[
+{"name":"Stocks (AAPL, UPS, Rio Tinto examples): buy ITM call 5%+ in the money, time value under 2% of stock, delta 0.5-0.9, 15-60 DTE; target expected move x delta; stop about half of that profit via delta or support","underlying_taught":"US single stocks (AAPL, UPS, Rio Tinto, GLW examples)","market_origin":"US listed stock options, Barchart screener","style":"directional","structure":"long call (in the money)",
+"legs":[{"side":"buy","type":"call","strike":"in the money by 5% or greater, time value under 2% of the stock price, delta 0.5 to 0.9 (best 0.75 to 0.90), strike with high open interest","expiry":"15 to 60 days to expiration (examples 30 and 37 days out)","ratio":1}],
+"entry":"On a stock already on a bullish list or trending up and passing the screener; exact entry moment not stated (he says he could time the buy on a day the stock moves by its ATR)",
+"stop":"Risk a chosen share of the expected profit (example make $10, risk $5, i.e. 50% of premium or profit); the stock fall allowed = risk divided by delta; place near support or a swing low; may exit if it falls back below that level",
+"target":"Expected move of the stock (from implied move) times the delta, e.g. $5.35 x 0.79 = about $4.22 profit",
+"time_exit":"not stated","adjustments":"none stated","reentry":"not stated","days":"not stated","sizing":"not stated",
+"market_conditions":"Bullish, up-trending stock with rising volatility, ATR about 1.5% or more of price",
+"claims":"Example AAPL 260 call at $21.95, delta 83, target about $10 = about 46% return in 37 days; he says 10, 15 or 25% return is a good return",
+"rules":[
+{"kind":"strike","label":"Time value cap","tag":"E","text":"Buy the in-the-money call whose time value is under 2% of the stock price.","quote":"we're going to look for those strikes that have a time value that is less than 2% of the stock price","t":"00:08:42"},
+{"kind":"strike","label":"Moneyness","tag":"E","text":"Strike must be in the money by 5% or more.","quote":"we're going to look at in the money of 5% or greater","t":"00:12:56"},
+{"kind":"expiry","label":"DTE window","tag":"E","text":"Expiration between 15 and 60 days.","quote":"A days to expiration, 15 to 60 days.","t":"00:13:36"},
+{"kind":"strike","label":"Delta range","tag":"E","text":"Screen delta 0.5 to 0.9; best candidates 0.75 to 0.90.","quote":"Delta, we're going to set between .5 to .9.","t":"00:14:16"},
+{"kind":"strike","label":"Best delta","tag":"E","text":"Ideal delta is 75 to 90.","quote":"Ideally, we're going to find our best candidates in the 75 to 90 uh range.","t":"00:14:16"},
+{"kind":"filter","label":"ATR","tag":"E","text":"Stock average true range about 1.5% of price or more.","quote":"I want to say and find an average true range that is 1 and 1/2 percent of uh the price of our equity","t":"00:18:37"},
+{"kind":"filter","label":"Trend Seeker","tag":"E","text":"Trend Seeker filter so only up-trending stocks pass (Barchart proprietary signal).","quote":"this kind of identifies or guarantees that I'm only looking at up-trending candidates","t":"00:20:03"},
+{"kind":"setup","label":"Candidate lists","tag":"E","text":"Candidates are drawn from Barchart lists (up-trending stocks, breakout reversal, new highs); these are Barchart's screens, not a stated price rule.","quote":"Barchart provides numerous lists based on technical and themed ideas","t":"00:09:25"},
+{"kind":"filter","label":"Open interest","tag":"E","text":"Prefer strikes with real open interest; no open interest means an inactive name.","quote":"If you have no open interest, that's not a very active stock.","t":"00:50:05"},
+{"kind":"target","label":"Expected move x delta","tag":"E","text":"Target profit is the expected move times delta.","quote":"take this expected price movement and all things being equal, times our delta","t":"00:28:30"},
+{"kind":"stop","label":"Risk half of profit","tag":"E","text":"Risk a fraction of the target; example risk $5 against a $10 target.","quote":"if I'm going to make $10, well, maybe I'll risk $5.","t":"00:31:23"},
+{"kind":"stop","label":"Stock fall via delta","tag":"E","text":"Stock fall that costs 50% of the potential profit equals risk divided by delta; put it near a support or swing low.","quote":"how much would the price of the stock have to fall for you to lose that 50% of your potential profit","t":"00:53:59"},
+{"kind":"stop","label":"Support exit","tag":"I","text":"Exit if price falls back below the chosen support (UPS example: below 96).","quote":"then maybe I would might exit that particular um trade","t":"00:40:03"}
+],
+"gaps":["entry moment (which day or time) after the stock qualifies is not stated","stop is a judgement between delta-based risk, support levels and swing lows; the risk multiple (1:1, 2:1, 3:1) is not fixed","no time exit or DTE exit stated","no profit-taking beyond expected-move target; no position size","stock candidate lists and Trend Seeker are Barchart tools, not stated price rules","expected move is taken from the Barchart platform (IV based)","no mention of what happens at the target (full close assumed)"],
+"similar":"Standard deep ITM stock-replacement long call; no other strategy in this batch"}
+]}

@@ -1,0 +1,69 @@
+{
+  "video": "bhDftVkZGaY", "list": 2, "row": 42,
+  "channel": "In The Money by Zerodha",
+  "title": "SENSEX 0DTE: Straddle or Strangle? The Diversification Divide | The Long & The Short Ep. 39",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Backtest of a specified Sensex 0DTE rule set: six independent entries at 9:20, 10:20, 11:20, 12:20, 1:20 and 2:20, each a straddle or a 20 delta strangle with a 50% stop on each leg. The time exit is not stated for this video (only the Nifty video's 3:20 is mentioned). Read the whole transcript (16 min).",
+  "gave": "Sensex zero-DTE basket: ATM straddles or 20-delta strangles entered six times a day, 50% stop per leg; straddles better diversified across the day, strangles best at 9:20.",
+  "strategies": [
+    {
+      "name": "SENSEX 0DTE ATM short straddle entered 9:20 to 2:20 hourly, 50% stop per leg",
+      "underlying_taught": "SENSEX",
+      "market_origin": "BSE Sensex index options, same-day expiry (India)",
+      "style": "selling",
+      "structure": "short straddle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money", "expiry": "same day (0DTE)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "at the money", "expiry": "same day (0DTE)", "ratio": 1}
+      ],
+      "entry": "six independent entries a day at 9:20, 10:20, 11:20, 12:20, 1:20 and 2:20 (Indian market time)",
+      "stop": "50% stop on each leg",
+      "target": "not stated",
+      "time_exit": "not stated for this test (the Nifty video held to 3:20)",
+      "adjustments": "none; re-entry after a stop is listed only as an idea to test",
+      "reentry": "not stated",
+      "days": "Sensex expiry days (0DTE)",
+      "sizing": "one lot per entry, normalised lot size 20, Rs 5 lakh allocated per lot",
+      "market_conditions": "not stated",
+      "claims": "Three-year backtest net of costs (Rs 20 per order, 0.25% slippage per leg): basket of six entries gave return-to-max-drawdown 2.56 against 0.64 for a 6x size 9:20 entry; basket makes about 51% less profit with a 63.5% smaller drawdown; the 10:20 entry alone had max drawdown duration 243 days",
+      "rules": [
+        {"kind": "setup", "label": "Sensex 0DTE", "tag": "E", "text": "Focus is Sensex zero-DTE options.", "quote": "That's exactly what this episode is about, and specifically, it's focused on Sensex zero DTE options.", "t": "00:00:46"},
+        {"kind": "entry", "label": "six entries", "tag": "E", "text": "Enter six independent times a day: 9:20, 10:20, 11:20, 12:20, 1:20 and 2:20.", "quote": "Instead of entering once at 9:20, we enter six times during the day at 9:20, 10:20, 11:20, 12:20, 1:20, and 2:20.", "t": "00:02:53"},
+        {"kind": "stop", "label": "50% per leg", "tag": "E", "text": "Each entry is an independent trade with a 50% stop on each leg.", "quote": "Each of these is an independent trade with a 50% stop loss on each leg.", "t": "00:02:53"},
+        {"kind": "strike", "label": "ATM straddle", "tag": "I", "text": "Straddle legs are at the money.", "quote": "it's quite possible that an at-the-money straddle entered at 9:20 a.m. may have a negative correlation with the one entered at 2:30 p.m.", "t": "00:14:12"},
+        {"kind": "risk", "label": "sizing", "tag": "E", "text": "One lot per trade with Rs 5 lakh allocated per lot.", "quote": "And for this back test, I have taken one lot and allocated five lakh for each lot.", "t": "00:02:11"}
+      ],
+      "gaps": ["Time exit for the Sensex test not stated (rules were on screen only)", "No profit target stated", "ATM rounding not stated", "Whether stopped legs are re-entered: not in the test", "Expiry day of the week for Sensex not stated"],
+      "similar": "g_vbR6oHz3s NIFTY 9:20 straddle: same structure with a 20% stop and one entry"
+    },
+    {
+      "name": "SENSEX 0DTE 20-delta short strangle entered 9:20 to 2:20 hourly, 50% stop per leg",
+      "underlying_taught": "SENSEX",
+      "market_origin": "BSE Sensex index options, same-day expiry (India)",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "20 delta (delta of 0.2)", "expiry": "same day (0DTE)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "20 delta (delta of 0.2)", "expiry": "same day (0DTE)", "ratio": 1}
+      ],
+      "entry": "same six entries 9:20 to 2:20; for strangles the 9:20 entry alone at 6x size beat the basket",
+      "stop": "50% stop on each leg",
+      "target": "not stated",
+      "time_exit": "not stated",
+      "adjustments": "none",
+      "reentry": "not stated",
+      "days": "Sensex expiry days (0DTE)",
+      "sizing": "one lot per entry, Rs 5 lakh per lot",
+      "market_conditions": "not stated",
+      "claims": "9:20 at 6x size return-to-max-drawdown 4.0 versus 2.96 for the basket; basket gives up 59% of profit for 44% less drawdown; 2:20 entry made about 2,700 rupees in three years",
+      "rules": [
+        {"kind": "strike", "label": "20 delta", "tag": "E", "text": "Strangle legs are the 20-delta strikes with the same parameters as the straddle.", "quote": "Now, let's look at strangles, 20 delta strangles, that is. Same parameters, but obviously a very different structure.", "t": "00:07:09"},
+        {"kind": "entry", "label": "six entries", "tag": "E", "text": "Same six entry times as the straddle.", "quote": "Instead of entering once at 9:20, we enter six times during the day at 9:20, 10:20, 11:20, 12:20, 1:20, and 2:20.", "t": "00:02:53"},
+        {"kind": "stop", "label": "50% per leg", "tag": "E", "text": "50% stop on each leg.", "quote": "Each of these is an independent trade with a 50% stop loss on each leg.", "t": "00:02:53"}
+      ],
+      "gaps": ["Time exit and target not stated", "Whether 20 delta is read at entry from each leg is not stated"],
+      "similar": "Same as the straddle entry above with 20-delta strikes"
+    }
+  ]
+}

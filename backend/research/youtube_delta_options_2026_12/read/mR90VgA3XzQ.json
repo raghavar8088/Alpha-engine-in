@@ -1,0 +1,42 @@
+{
+  "list": 2, "row": 2,
+  "video": "mR90VgA3XzQ", "channel": "Crypto Options Academy", "title": "Bitcoin Intraday Option Strategy with Low Margin and Wide Breakeven", "language": "hi",
+  "verdict": "complete",
+  "why": "States entry (7 to 8 pm, any day, next-day expiry), all six legs and strikes, no adjustment, a 2% stop on the overall trade and a profit exit (2%), and holds the trade for one day only. Read fully (7 min).",
+  "gave": "BTC: 7-8 pm IST sell 1 ATM call + 1 ATM put, buy 2 calls and 2 puts 600 pts out, sell 2 calls and 2 puts 2000 pts out, next-day expiry; 2% stop; one day only",
+  "strategies": [
+    {
+      "name": "Delta BTC, 7-8 pm, next-day expiry: sell 1 ATM call+put, buy 2 call+put 600 out, sell 2 call+put 2000 out; 2% stop, take about 2% profit, one day only",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "iron fly with ratio wings plus far short strangle (call and put sides)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money", "expiry": "next day expiry", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "at the money", "expiry": "next day expiry", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "600 points out of the money", "expiry": "next day expiry", "ratio": 2},
+        {"side": "buy", "type": "put", "strike": "600 points out of the money", "expiry": "next day expiry", "ratio": 2},
+        {"side": "sell", "type": "call", "strike": "2000 points out of the money", "expiry": "next day expiry", "ratio": 2},
+        {"side": "sell", "type": "put", "strike": "2000 points out of the money", "expiry": "next day expiry", "ratio": 2}
+      ],
+      "entry": "any day, between 7:00 and 8:00 in the evening (the crypto expiry is about 5:30), not at the expiry time itself",
+      "stop": "2% stop loss on the overall trade",
+      "target": "if about 2% profit comes, close the trade; maybe take it earlier when BTC moves up",
+      "time_exit": "hold only one day, then take it out",
+      "adjustments": "none needed",
+      "reentry": "not stated", "days": "any day", "sizing": "1 lot ATM, 2 lots each on the wings and far strikes; leverage 25x to 50x, never 100x",
+      "market_conditions": "intraday stress-free; not for long holds because crypto is volatile",
+      "claims": "demo: max profit about 1 USD on 27.13 USD margin (about 3.6% at 25x, 7.2% at 50x); breakeven about 110977 upper and 1522 lower (as printed, caption errors); the speaker says 3% is already a lot and to leave at 2%",
+      "rules": [
+        {"kind": "entry", "label": "evening", "tag": "E", "text": "Take the trade any day between 7:00 and 8:00 in the evening, not right at the expiry time.", "quote": "is tred ko aap jo hai koee bhee din 7:00 se 8:00 baje ke beech men shaam ko jo hai le sakate ho", "t": "00:00:49"},
+        {"kind": "strike", "label": "ATM sells", "tag": "E", "text": "Sell 1 lot of the next day's call and 1 lot of the put at the money.", "quote": "pahale aapako van lot BTC nekst de eksapaayaree kaa kol opshan sel karanaa hai et d manee pe", "t": "00:01:29"},
+        {"kind": "strike", "label": "600 wings", "tag": "E", "text": "Buy 2 lots of the next-day put 600 points out of the money (and the demo buys the call side too).", "quote": "usake baad aapako baay kar lenaa hai do lot BTC nekst de eksapaayaree put opshan 600 points aaut oph d manee jaake", "t": "00:01:29"},
+        {"kind": "strike", "label": "2000 sells", "tag": "E", "text": "Sell 2 lots of the call and 2 lots of the put 2000 points out of the money.", "quote": "aapako sel karanaa hai do lot BTC nekst eksapaayaree kol opshan 2000 points aaut oph d manee jaake", "t": "00:01:29"},
+        {"kind": "stop", "label": "2% stop", "tag": "E", "text": "Put a 2% stop loss on the overall trade.", "quote": "stop los kee baat karoon to bahut sinpal hai. 2% kaa stop los aapako lagaa ke rakhanaa hai ovaraol tred ke oopar", "t": "00:02:10"},
+        {"kind": "exit", "label": "one day", "tag": "E", "text": "Hold the position for only one day, then take it out.", "quote": "sirph aur sirph ek din aapako yah stretajee ko rakhanaa hai. usake baad nikaal denaa hai", "t": "00:00:02"},
+        {"kind": "target", "label": "2% profit", "tag": "E", "text": "If about 2% profit comes, close the trade and leave.", "quote": "agar aapako 2% kaa prophit yahaan pe mil jaataa hai to aap tred ko kloj karake aaraam se nikal jaanaa", "t": "00:06:20"},
+        {"kind": "adjustment", "label": "none", "tag": "E", "text": "No adjustment is needed.", "quote": "to koee bhee edajastament kee bhee jaroorat naheen hai. bahut hee sinpal tred hai", "t": "00:00:49"}
+      ],
+      "gaps": ["The spoken legs list the 600 out buy as a put twice (the demo buys the call side too)", "'2% stop on the overall trade' has no base stated (of margin or of spot)", "'Next day expiry' versus 'expires at 5:30': taking a 7 to 8 pm entry puts the trade in the expiry about 22 hours later (time zone IST implied)", "Where the exit falls (clock time) the next day is not stated", "Demo shows the price as '188000' and a demo breakeven that are caption errors (BTC about 1,887 hundred?)"],
+      "similar": "1qQ6y3fx5-A and _u2vRKoDFfg (iron fly plus far strangle) but intraday"
+    }
+  ]
+}

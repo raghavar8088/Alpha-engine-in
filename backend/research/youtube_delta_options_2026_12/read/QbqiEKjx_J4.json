@@ -1,0 +1,42 @@
+{
+  "list": 2, "row": 4,
+  "video": "QbqiEKjx_J4", "channel": "Ganesh Sharma", "title": "BTC Crash में भी Loss Fixed! Zero-Cost Collar Strategy", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read all 34 min. A zero-cost collar (hold spot BTC, sell an OTM call, buy a put of about equal premium, 30-day expiry), but the entry time or condition is never stated, the call strike is just 'any OTM above spot', and the put strike is only 'about the same premium as the call'. No exit other than expiry payoffs.",
+  "gave": "BTC zero-cost collar on CoinSwitch: long spot BTC, short OTM call, long put paying about the call premium, 23-30 day expiry, payoff examples only",
+  "strategies": [
+    {
+      "name": "BTC zero-cost collar: long spot BTC + short OTM call + long put at about equal premium, 30-day expiry, to expiry",
+      "underlying_taught": "BTC",
+      "market_origin": "CoinSwitch (INR, Indian crypto platform) spot plus BTC options",
+      "style": "hedged_selling",
+      "structure": "zero-cost collar (long spot + short OTM call + long put)",
+      "legs": [
+        {"side": "buy", "type": "spot BTC", "strike": "spot price at purchase", "expiry": "not applicable (spot held)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "any OTM strike above spot (example 83,20,000 with spot about 78.4 lakh)", "expiry": "at least 30 days, example 23 days (27 November)", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "put whose premium is about equal to the call premium received (example 79.4 lakh printed in the captions)", "expiry": "same as the call", "ratio": 1}
+      ],
+      "entry": "not stated",
+      "stop": "none stated; loss is capped by the put",
+      "target": "none stated; upside capped by the call",
+      "time_exit": "held to expiry in his payoff examples",
+      "adjustments": "not stated",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "equal quantity in all three legs (example 0.01 BTC)",
+      "market_conditions": "prefers sideways when the net is a credit",
+      "claims": "none; hypothetical payoff examples only",
+      "rules": [
+        {"kind": "setup", "label": "zero-cost collar", "tag": "E", "text": "Spot plus short OTM call plus long put funded by the call premium.", "quote": "to jab aap is tarah kee stretajee par vark karate hain to use ham log jeero kolar stretajee bolate hain", "t": "00:00:51"},
+        {"kind": "setup", "label": "equal quantity", "tag": "E", "text": "Call quantity equals spot quantity.", "quote": "ab jo short kol jo aapane sel kee hai vo ikvivelent hee honee chaahie utanee hee kvaantitee honee chaahie jitanee kvaantitee aapane aapane spot men baay kie hain", "t": "00:04:21"},
+        {"kind": "strike", "label": "call above spot", "tag": "E", "text": "Call strike is any strike above the spot price.", "quote": "kol opshan to ab aapako yah dhyaan rakhanaa hai bas 78,000 se oopar honaa chaahie", "t": "00:11:57"},
+        {"kind": "expiry", "label": "30 days", "tag": "E", "text": "Take an expiry at least 30 days out.", "quote": "vo thoraa saa aapako door kaa lenaa hogaa. kam se kam 30 dej kaa aap eksapaayaree lekar chalo", "t": "00:12:32"},
+        {"kind": "strike", "label": "put premium match", "tag": "E", "text": "Pick the put whose premium is about the call premium received.", "quote": "inamen se koee utanee hee vailyoo kaa aapako dekhanaa hai jitanee vailyoo aapako preemiyam men kol straaik men riseev ho rahee hai", "t": "00:14:38"},
+        {"kind": "filter", "label": "net credit", "tag": "E", "text": "Prefers net credit, or zero cost, over net debit.", "quote": "lekin agar aapakaa kredit jyaadaa hai aur debit kam hai, put vaalee jo hai usamen aapako kam pe karanaa paraa, to us kes men aapako net kredit men hoge", "t": "00:19:26"},
+        {"kind": "exit", "label": "to expiry", "tag": "I", "text": "Payoffs are shown at expiry; he wants spot to finish between the put and call strikes.", "quote": "ab main yah chaahoongaa ki jab eksapaayaree kaa din aae to jo long jahaan jo spot kee jo straaik hai maarket usee ke aasapaas jo hai vo eksapaayar ho jaae", "t": "00:21:32"}
+      ],
+      "gaps": ["Entry day or clock time or any chart condition", "How far OTM the call is", "Put strike is only 'premium about equal'; the example put strike prints higher than spot in the captions, so unclear", "No stop or early exit", "Needs a spot BTC leg which the option desk may not model", "Expiry used in the demo was 23 days, not 30"],
+      "similar": "Covered call of video lHG0MWZBrog plus a protective put; the standard collar"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "vaDfR385NQc": {
+    "verdict": "incomplete",
+    "note": "Not coded: both rule sets need choices the video leaves open. The NIFTY one enters on an RSI read from a point and figure chart whose construction (what the RSI is computed on, the reversal size) is never given, and its spread is 100, 200 or 300 points wide by risk appetite. The Midcap one enters on a swing breakout whose lookback is never fixed (20 to 40 bricks and a 5-column high are both mentioned), with moving averages of an unstated type."
+  }
+}

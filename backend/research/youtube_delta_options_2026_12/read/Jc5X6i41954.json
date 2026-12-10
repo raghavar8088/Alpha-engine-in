@@ -1,0 +1,53 @@
+{
+  "video": "Jc5X6i41954", "list": 2, "row": 1, "channel": "P R Sundar",
+  "title": "An INVINCIBLE Bitcoin Trading Strategy - Excellent Returns, Minimal Risk!",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full. The bearish BTC structure (buy ITM 22K put, sell 4x 15K put, sell 13K put, sell 25K call, sell 30K call) is named, but the expiry is never stated (only 'about 2 and half months from now'), one strike is garbled in the captions, and no stop, target or exit is given; only 'adjustments along the way'.",
+  "gave": "A bearish-biased BTC multi-leg structure on Delta Exchange at spot about 20K: buy 22K put, sell 4x 15K put, sell 13K put, sell 25K call, sell 30K call, no loss between 12.8K and 25K; no exit.",
+  "strategies": [
+    {
+      "name": "BTC about 2.5 months expiry, buy 22K put / sell 4x 15K put / sell 13K put / sell 25K call / sell 30K call at spot ~20K; bearish view; no exit stated",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (USD prices, 20x leverage)",
+      "style": "hedged_selling",
+      "structure": "put ratio spread with extra short put and short call strangle on the wings",
+      "legs": [
+        {"side": "buy", "type": "put", "strike": "22,000 (deep in the money, spot about 20,000)", "expiry": "not stated (about 2.5 months out)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "15,000 (about 5K below spot)", "expiry": "same as above", "ratio": 4},
+        {"side": "sell", "type": "put", "strike": "13,000 (printed as 133,000 in the captions; lower break even is about 12,800)", "expiry": "same as above", "ratio": "not stated"},
+        {"side": "sell", "type": "call", "strike": "25,000 (about 5K above spot)", "expiry": "same as above", "ratio": "not stated"},
+        {"side": "sell", "type": "call", "strike": "30,000 (about 10K above spot)", "expiry": "same as above", "ratio": "not stated"}
+      ],
+      "entry": "On the day of recording (Friday 14 Oct 2022), after a 7-8% rally he reads as a technical bounce; used as an opportunity to take a bearish-biased position. No clock time.",
+      "stop": "not stated",
+      "target": "He says he assumes capturing about 1/4 of the maximum profit (about $1,500-1,700), not a rule.",
+      "time_exit": "not stated",
+      "adjustments": "Says he may make adjustments along the way and may not have time to tell viewers; none specified.",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "1,000 quantity on the buy and 4,000 on the 15K put; 20x leverage, margin about $1,100 at his size, scale proportionally.",
+      "market_conditions": "Bearish: expects markets to stabilise or fall after a short-covering rally; BTC range of last months 17.7K to 25K.",
+      "claims": "No loss between about 12,800 and 25,000 at expiry; maximum profit about $7,000 for margin about $1,000-1,100; about 6% a month if a quarter of max profit is captured. Earlier ETH short straddle showed about $1,200 profit on about $2,200 margin.",
+      "rules": [
+        {"kind": "setup", "label": "bearish view", "tag": "E", "text": "Opens it because of a bearish view of markets after the short-covering rally.", "quote": "my assumption is that the markets May stabilize or may even fall but the probability of Market going significantly higher from here is very very low", "t": "00:04:59"},
+        {"kind": "strike", "label": "buy put", "tag": "E", "text": "Buy the deep in-the-money 22,000 put with BTC closer to 20,000.", "quote": "I bought 22 2,000 put option now it is trading closer to 20,000", "t": "00:05:42"},
+        {"kind": "strike", "label": "sell 15K put", "tag": "E", "text": "Sell the 15,000 put at four times the quantity to finance the buy.", "quote": "I sold 15,000 put option four times the quantity around $626", "t": "00:06:22"},
+        {"kind": "strike", "label": "sell wings", "tag": "E", "text": "Also sell a put near 13,000 (garbled as 133,000), the 25,000 call and the 30,000 call.", "quote": "and also I sold uh $133,000 put $328 then $25,000 call I sold around $540 and 30,000 call also I sold for $167", "t": "00:06:22"},
+        {"kind": "setup", "label": "range basis", "tag": "I", "text": "The lower breakeven sits about 5K under the trailing range low; the zone of no loss is 12.8K to 25K.", "quote": "basically I have created a strategy where there will be no loss between 12,800 to 25,000 which is a very very wide range", "t": "00:07:49"},
+        {"kind": "expiry", "label": "about 2.5 months", "tag": "I", "text": "Expiry inferred as about 2.5 months out from the return calculation (not a named date).", "quote": "that's a matter of about 2 and half months from now so that gives you about 6% return per month", "t": "00:08:30"},
+        {"kind": "risk", "label": "sizing", "tag": "E", "text": "Quantity 1,000 on the long put against 4,000 on the short 15K put.", "quote": "I have done 1,000 quantity 1,000 into 4,000 so 1 is to 4 1,000 and 4,000", "t": "00:09:17"},
+        {"kind": "adjustment", "label": "adjust along", "tag": "E", "text": "May adjust along the way, no specific rule given.", "quote": "so like that you know along the way we may be making some adjustments", "t": "00:10:39"}
+      ],
+      "gaps": [
+        "Expiry never stated as a date; only 'about 2 and half months'.",
+        "Quantities of the 13K put, 25K call and 30K call not stated.",
+        "One strike printed as '133,000 put' (garbled, likely 13,000).",
+        "No stop, target or time exit; the quarter-of-max-profit figure is only an illustration.",
+        "Entry trigger is a macro bearish view, not an objective condition.",
+        "Adjustments are mentioned but never defined."
+      ],
+      "similar": "Related to ra-XN85KsmI (buy put, sell 2x lower puts, sell call) but 4x ratio with extra wings and an in-the-money long put."
+    }
+  ]
+}

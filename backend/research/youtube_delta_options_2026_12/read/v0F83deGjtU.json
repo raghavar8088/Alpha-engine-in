@@ -1,0 +1,47 @@
+{
+  "video": "v0F83deGjtU", "list": 2, "row": 50,
+  "channel": "Karl Domm - REAL P&L Trading",
+  "title": "High Probability SPX Strategy (With Low Risk)",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read all 15 min. It explains why the PL5 put structure is better than credit spreads and long options and gives its three strikes by delta, but states no expiry, entry rule, exit or stop; it is mostly argument and one example.",
+  "gave": "PL5: long 2 puts at -30 delta, short 4 at -18 delta, long 4 at -3 delta, opened for a debit about 95% of the time; no expiry or exit rule",
+  "strategies": [
+    {
+      "name": "SPX PL5 put structure, long 2 at -30d / short 4 at -18d / long 4 at -3d, debit entry; expiry and exit not stated",
+      "underlying_taught": "SPX",
+      "market_origin": "US (SPX options)",
+      "style": "hedged_selling",
+      "structure": "broken wing butterfly (all puts), opened mostly for a net debit",
+      "legs": [
+        {"side": "buy", "type": "put", "strike": "-30 delta", "expiry": "not stated", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "-18 delta", "expiry": "not stated", "ratio": 2},
+        {"side": "buy", "type": "put", "strike": "-3 delta", "expiry": "not stated", "ratio": 2}
+      ],
+      "entry": "not stated; example opened 27 Jan 2025 with SPX at 5982 for a $4.95 debit",
+      "stop": "not stated",
+      "target": "about $1,000 in one risk-graph example",
+      "time_exit": "example closed exactly 1 month later; no rule stated",
+      "adjustments": "none stated; he says it matures from negative to positive theta without adjustments",
+      "reentry": "not stated",
+      "days": "not stated",
+      "sizing": "one tranche stats given; large size scaled over $500,000",
+      "market_conditions": "none",
+      "claims": "73% win rate, average win $765 and average loss $449 per tranche",
+      "rules": [
+        {"kind": "setup", "label": "long -30d", "tag": "E", "text": "Trade all puts; long 2 puts at -30 delta.", "quote": "we're trading all puts and you go long two puts at minus 30 delta, short", "t": "00:04:59"},
+        {"kind": "strike", "label": "short -18d", "tag": "E", "text": "Short 4 puts at -18 delta, long 4 puts at -3 delta.", "quote": "four puts at minus 18 delta, and long four puts at minus three delta.", "t": "00:05:40"},
+        {"kind": "entry", "label": "debit", "tag": "E", "text": "It is opened for a net debit about 95% of the time.", "quote": "it's put on for a debit approximately 95% of the time and it has high win rates", "t": "00:05:40"},
+        {"kind": "exit", "label": "let it mature", "tag": "I", "text": "The example is held a month so negative theta turns positive; no exit rule given.", "quote": "And exactly 1 month later, I closed the trade for a credit.", "t": "00:07:45"}
+      ],
+      "gaps": [
+        "expiry / DTE at entry",
+        "when the trade is opened",
+        "any profit target, stop or time exit",
+        "adjustments",
+        "sizing"
+      ],
+      "similar": "iQrIP5inOZo and nlp7ScpiMyU (same PL5 structure; this one adds only the debit and example numbers)"
+    }
+  ]
+}

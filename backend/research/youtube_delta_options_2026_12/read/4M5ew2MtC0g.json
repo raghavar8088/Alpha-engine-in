@@ -1,0 +1,36 @@
+{
+  "list": 2, "row": 2,
+  "video": "4M5ew2MtC0g", "channel": "Crypto Options Academy", "title": "Bitcoin Intraday Option Selling Strategy with No Adjustments | Low Drawdown Trade", "language": "hi",
+  "verdict": "complete",
+  "why": "Entry (4 to 5 hours before the daily expiry), all legs and strikes, no adjustments, and a time exit (close 1 hour before expiry) are all stated. Read fully (4 min).",
+  "gave": "BTC: 4 to 5 hours before daily expiry sell 3 call + 3 put 1000 pts out, buy 4 ATM call + 4 ATM put of next day expiry; no adjustment; close 1 hour before expiry",
+  "strategies": [
+    {
+      "name": "Delta BTC, 4-5h before daily expiry: sell 3 call+put 1000 pts OTM (today), buy 4 ATM call+put (next day expiry); close 1 hour before expiry",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "short strangle hedged with a longer-dated long straddle (ratio 3:4)",
+      "legs": [
+        {"side": "buy", "type": "call", "strike": "at the money", "expiry": "next day expiry", "ratio": 4},
+        {"side": "buy", "type": "put", "strike": "at the money", "expiry": "next day expiry", "ratio": 4},
+        {"side": "sell", "type": "call", "strike": "1000 points out of the money", "expiry": "daily expiry expiring in 4 to 5 hours", "ratio": 3},
+        {"side": "sell", "type": "put", "strike": "1000 points out of the money", "expiry": "daily expiry expiring in 4 to 5 hours", "ratio": 3}
+      ],
+      "entry": "4 to 5 hours before the daily expiry; every day implied (no weekday stated)",
+      "stop": "none: no adjustments needed", "target": "not stated", "time_exit": "close the whole trade 1 hour before expiry",
+      "adjustments": "none, 'no need to make any adjustment'",
+      "reentry": "not stated", "days": "not stated", "sizing": "4 lots long, 3 lots short per side; 10x leverage in the demo (margin about 50 USD)",
+      "market_conditions": "not stated",
+      "claims": "demo: maximum drawdown about 0.01 USD, max profit 1.59 USD on 50.29 margin (about 3.16% a day on average); the speaker says it will not be profit every day",
+      "rules": [
+        {"kind": "entry", "label": "timing", "tag": "E", "text": "Take the trade 4 to 5 hours before the daily expiry.", "quote": "is tred ko aapako lenaa hai phor too 5 aavars biphor d delee eksapaayaree", "t": "00:00:01"},
+        {"kind": "strike", "label": "long straddle", "tag": "E", "text": "Buy 4 lots of the ATM call and 4 lots of the ATM put in the next day's expiry.", "quote": "aapako baay karanaa hai phor lot bitakoin kee kol opshan nekst de kee eksapaayaree men et d manee pe", "t": "00:00:01"},
+        {"kind": "strike", "label": "short call", "tag": "E", "text": "In the daily expiry that expires in 4 to 5 hours sell 3 lots of the call 1000 points out of the money.", "quote": "sel karanaa hai teen lot bitakoin kee kol opshan 1000 point aaut oph d manee jaake", "t": "00:00:44"},
+        {"kind": "strike", "label": "short put", "tag": "E", "text": "Sell 3 lots of the put 1000 points out of the money in the same expiry.", "quote": "sel karanaa hai teen lot bitakoin kee put opshan 1000 point aaut oph d manee jaake", "t": "00:00:44"},
+        {"kind": "adjustment", "label": "none", "tag": "E", "text": "No adjustment is needed on this trade.", "quote": "yah karane ke baad aapako koee bhee edajastament karane kee jaroorat naheen hai is tred ke oopar", "t": "00:00:44"},
+        {"kind": "exit", "label": "1h before expiry", "tag": "E", "text": "Close the trade 1 hour before the expiry.", "quote": "aapako is tred ko eksapaayaree se 1 ghantaa pahale kloj kar denaa hai", "t": "00:00:44"}
+      ],
+      "gaps": ["Whether the long legs (next-day expiry) are also closed at the same time is implied (close the trade) but the words are 'close this trade'", "No profit target or stop", "Weekday filters not stated", "Daily expiry is 17:30 IST so the entry clock is about 12:30 to 13:30 IST (not said by the speaker)"],
+      "similar": "x9tikG-s3ws and MS6PZLUrARU (intraday daily expiry short OTM calls/puts with hedge)"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "video": "JIGBUXQo9UE", "list": 2, "row": 33,
+  "channel": "Options With Davis", "title": "STEAL My $10K Iron Condor Trading Plan (From Entry to Exit)", "language": "en",
+  "verdict": "ambiguous",
+  "why": "Read all 27 min. A 7-step iron condor plan on index ETFs, ~45 DTE, short strikes 16 to 20 delta, even wings sized to the dollar risk, exit at 50% profit or 21 DTE; but the delta is a range with no default, the three exits are offered as alternatives (50%, 21 DTE, or the combo) and the entry timing / lookback of 'previous high and low' are never defined.",
+  "gave": "Generic 45 DTE iron condor on index ETFs: short strikes 16-20 delta, wings $5-$6 wide by risk, limit order, close at 50% profit and/or 21 DTE",
+  "strategies": [
+    {
+      "name": "Index ETF iron condor, ~45 DTE, short strikes 16-20 delta, even wings sized to $ risk, exit at 50% profit or 21 DTE",
+      "underlying_taught": "generic (index ETFs preferred; tastytrade platform, US options, no ticker named)",
+      "market_origin": "US index ETF and stock options (tastytrade platform, tastytrade studies cited)",
+      "style": "hedged_selling",
+      "structure": "iron condor",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "16 to 20 delta (around the expected move)", "expiry": "around 45 DTE", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "short put strike minus the wing width ($5 to start, then $6 so max risk is near $500)", "expiry": "same as the short put", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "16 to 20 delta (around the expected move)", "expiry": "around 45 DTE", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "short call strike plus the same wing width", "expiry": "same as the short call", "ratio": 1}
+      ],
+      "entry": "No clock or weekday given. Pick an underlying whose current price is inside its previous high and low; open at about 45 DTE with a limit order near the mid price.",
+      "stop": "none stated as a price stop; the exits below are the only risk control",
+      "target": "close at 50% of the credit (50% winner)",
+      "time_exit": "close at 21 DTE (days left to expiration); or whichever of 50% profit and 21 DTE comes first",
+      "adjustments": "not stated",
+      "reentry": "in the cited study a new condor is put on after each exit; not stated for his own trading",
+      "days": "not stated",
+      "sizing": "wing width chosen so max loss (width minus credit) is just under the dollar risk per trade, e.g. $500; both wings the same width for a beginner",
+      "market_conditions": "market expected to stay in a range; index ETFs preferred over single stocks",
+      "claims": "Tastytrade studies he cites: win rate at expected move about 65-68% theoretical, actual occurrences 71% (16 delta) and 85% (expected move formula, he says the labels are swapped); exiting at 21 DTE beat holding to expiration in a 2007-2018 study on 20 delta $10 wide condors.",
+      "rules": [
+        {"kind": "setup", "label": "Underlying", "tag": "E", "text": "Prefer broad index ETFs over single stocks for iron condors.", "quote": "when it comes to trading iron Condors my preferred approach would be to trade the index ETFs", "t": "00:00:42"},
+        {"kind": "filter", "label": "Inside range", "tag": "E", "text": "Trade an underlying only when its current price sits inside its previous high and low.", "quote": "if the current market price is inside of the previous highs and lows this this will be the underlying to place an iron Condor on", "t": "00:03:37"},
+        {"kind": "expiry", "label": "45 DTE", "tag": "E", "text": "Use expirations around 45 DTE.", "quote": "generally we want around the 45 DTE Mark to have a long-term", "t": "00:04:19"},
+        {"kind": "strike", "label": "Short strikes", "tag": "E", "text": "Short put and short call at 16 to 20 delta.", "quote": "that will be the range of roughly 16 to 20 Delta so this is where we would want to place our iron Condor short strikes", "t": "00:08:34"},
+        {"kind": "strike", "label": "Wing width", "tag": "E", "text": "Wing width is set by the dollar risk per trade; start with a $5 width on both sides and widen by a strike while max risk stays under the limit.", "quote": "you just go with a $5 width on both sides right you construct a $5 width on your call spread side", "t": "00:13:33"},
+        {"kind": "entry", "label": "Limit order", "tag": "E", "text": "Enter with a limit order at or slightly above the mid price, then step the price down in small steps until filled.", "quote": "you always want to place a limit order on your iron Condor so that you can control the price at which you get in", "t": "00:17:13"},
+        {"kind": "exit", "label": "50% and 21 DTE", "tag": "E", "text": "Combo exit: close at 50% take profit or at 21 DTE, whichever comes first.", "quote": "do both the 50% takeprofit or the 21 DTE whichever comes first", "t": "00:23:50"}
+      ],
+      "gaps": [
+        "no entry day, clock time or trigger beyond 'price inside previous high/low'; lookback of the previous high and low is not defined",
+        "short strike delta is a range (16 to 20) with no default; expected-move alternative also offered",
+        "exits offered as 50% only, 21 DTE only, or the combo; combo is described but not declared the default",
+        "no price stop; what to do if a short strike is breached before 21 DTE is not stated",
+        "wing width depends on the trader's dollar risk, not a fixed rule",
+        "re-entry rule for his own trading not stated"
+      ],
+      "similar": "Standard tastytrade 45 DTE 16-delta iron condor; same family as the 45 DTE short strangle in uXWpE55C6n8 but with wings"
+    }
+  ]
+}

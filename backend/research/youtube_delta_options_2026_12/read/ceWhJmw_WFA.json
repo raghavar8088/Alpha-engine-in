@@ -1,0 +1,52 @@
+{
+  "list": 2, "row": 2,
+  "video": "ceWhJmw_WFA", "channel": "Crypto Options Academy", "title": "Safest Stress Free Bitcoin Option Selling Strategy with Powerful Adjustment", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Five legs, strike distances in points out of the money, the 75+ day expiry, a 60 to 70 day hold and two rally adjustments are stated, but no entry day or time or condition is given, and the adjustments are offered as alternatives with a vague trigger (70 to 75% of the distance to the call break-even). Read fully (6 min).",
+  "gave": "BTC 75+ day expiry five-leg: sell 1 put 4000 out, sell 1 put 7000 out, buy 2 puts 5000 out, sell 5 calls 19000 out, buy 1 call 21000 out; hold 60 to 70 days; roll or buy back short calls on a big rally",
+  "strategies": [
+    {
+      "name": "Delta BTC, 75+ day expiry: asymmetric broken-wing put butterfly (1 sold 4000 out, 2 bought 5000 out, 1 sold 7000 out) plus call ratio spread (sell 5 calls 19000 out, buy 1 call 21000 out); hold 60 to 70 days",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options, demo account)",
+      "style": "hedged_selling",
+      "structure": "broken-wing put butterfly plus call ratio spread (five legs)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "4000 points out of the money", "expiry": "above about 75 days", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "7000 points out of the money", "expiry": "above about 75 days", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "5000 points out of the money", "expiry": "above about 75 days", "ratio": 2},
+        {"side": "sell", "type": "call", "strike": "19000 points out of the money", "expiry": "above about 75 days", "ratio": 5},
+        {"side": "buy", "type": "call", "strike": "21000 points out of the money", "expiry": "above about 75 days", "ratio": 1}
+      ],
+      "entry": "not stated (only that the expiry must be about 75 days or more out)",
+      "stop": "none stated; he says the put side cannot lose whatever the market does",
+      "target": "not stated as a rule; max profit shown on the payoff chart as 2.65 USD on about 29 USD cost (about 9%)",
+      "time_exit": "hold about 60 to 70 days",
+      "adjustments": "when BTC has covered 70 to 75% of the distance to the call break-even, roll the 5 short calls to a higher strike at a later expiry, or buy back 2 or 3 of them, or buy 4 more calls at the 21,000 points out strike",
+      "reentry": "not stated", "days": "not stated", "sizing": "1 / 1 / 2 / 5 / 1 lots as above",
+      "market_conditions": "not stated",
+      "claims": "max profit 2.65 USD on about 29.33 USD outlay, about 9%; put side cannot lose; call side break-even about 97,600 with BTC near 68,000",
+      "rules": [
+        {"kind": "expiry", "label": "75+ day expiry", "tag": "E", "text": "Use an expiry more than about 75 days out.", "quote": "is tred ko aapako lenaa hai lagabhag 75 dej ke oopar vaale eksapaayaree men bitakoin kee opshan chen men", "t": "00:00:02"},
+        {"kind": "strike", "label": "Short put 4000", "tag": "E", "text": "Sell 1 lot put 4000 points out of the money.", "quote": "sel karanaa hai aur bitakoin kee put opshan sel karanaa hai van lot 4000 points aaut oph d manee jaa ke", "t": "00:00:02"},
+        {"kind": "strike", "label": "Short put 7000", "tag": "E", "text": "Sell 1 lot put 7000 points out of the money.", "quote": "usake baad aapako sel karanaa hai van lot bitakoin kee put opshan 7000 points aaut oph d manee jaa", "t": "00:00:02"},
+        {"kind": "strike", "label": "Long puts 5000", "tag": "E", "text": "Buy 2 lots put 5000 points out of the money.", "quote": "usake baad aapako baay karanaa hai too lot bitakoin kee put opshan 5000 point aaut oph d manee jaa ke", "t": "00:00:47"},
+        {"kind": "strike", "label": "Short calls 19000", "tag": "E", "text": "Sell 5 lots call 19000 points out of the money.", "quote": "aapako sel karanaa hai phaaiv lot bitakoin kee kol opshan 19000 points aaut oph d manee jaa ke", "t": "00:00:47"},
+        {"kind": "strike", "label": "Long call 21000", "tag": "E", "text": "Buy 1 lot call 21000 points out of the money.", "quote": "aapako baay karanaa hai van lot bitakoin kee kol opshan 21000 point aaut oph d manee jaa ke", "t": "00:00:47"},
+        {"kind": "exit", "label": "Hold 60-70 days", "tag": "E", "text": "Hold the position about 60 to 70 days.", "quote": "isako ham log hold karenge lagabhag 60 se 70 din tak", "t": "00:00:47"},
+        {"kind": "adjustment", "label": "Roll short calls", "tag": "E", "text": "When BTC has covered 70 to 75% of the distance to the call break-even, roll the 5 short calls to a higher strike at a later expiry (75+ days).", "quote": "to aap kyaa kar sakate ho jo paanch short kol hai usako aap rol karake haayar straaik praais men leke jaa sakate ho et e letar eksapaayaree", "t": "00:01:29"},
+        {"kind": "adjustment", "label": "Buy back or add calls", "tag": "E", "text": "If BTC keeps rallying, buy back 2 or 3 of the 5 short calls, or buy 4 more calls at the 21,000 points out strike.", "quote": "to paanch short kol men se do yaa teen ko aap baay baik kar sakate ho yaa phir aap edishanal chaar kols khareed sakate ho 21,000 points kee oteeem straaik pe", "t": "00:02:12"},
+        {"kind": "adjustment", "label": "Trigger 70-75%", "tag": "E", "text": "Adjust only when the market has moved above 70 to 75% of the way; otherwise do nothing.", "quote": "ej par ye do edajastament aapako tabhee karanaa hai jab maarket jo hai 70 too 75% ke oopar jaataa hai", "t": "00:02:12"},
+        {"kind": "setup", "label": "Put side safe", "tag": "E", "text": "He says the put side cannot lose however far BTC falls.", "quote": "maarket chaahe kidhar bhee chalee jaae, aapako koee bhee nukasaan naheen hogaa", "t": "00:00:47"}
+      ],
+      "gaps": [
+        "no entry day, clock time or chart condition: only that the expiry is 75+ days out",
+        "which exact expiry (75 or more days, the demo used 29 Jan 2027 with BTC near 68,000)",
+        "'points out of the money' is measured from spot, not stated explicitly; the demo put strikes (bought 63,000, sold 61,000 and 64,000 with BTC near 68,000) fit 5000, 7000 and 4000 out, but the call strikes are only read as 19,000 and 21,000 in the captions",
+        "no stop loss on the call side, no profit target, only 'hold 60 to 70 days'",
+        "the adjustment trigger '70 to 75% of the distance to break-even' is not defined precisely, and the roll target strike and expiry are open; the choice between roll, buy back or buy 4 calls is a judgement",
+        "late in the video he says to roll the sold call or put in the direction the market moves to raise profit, with no trigger or distance"
+      ],
+      "similar": "Gad03TQJZ1k (same channel, 30+ DTE put ratio spread with adjustments): here the structure is five-leg with a put butterfly plus call ratio spread at 75+ DTE."
+    }
+  ]
+}

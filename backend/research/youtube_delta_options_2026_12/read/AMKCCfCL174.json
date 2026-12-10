@@ -1,0 +1,33 @@
+{
+  "video": "AMKCCfCL174", "list": 2, "row": 8, "channel": "Crypto Mastery with RK Gupta", "title": "My Favorite Crypto Options Strategy Setup | Calendar Spread in Crypto Explained", "language": "hi",
+  "verdict": "complete",
+  "why": "Read all of it. Every Thursday: sell Saturday's at-the-money option (call or put) and buy Sunday's at-the-money option, hold only 2 days; the exact exit moment is not given and adjustments are left to a paid camp.",
+  "gave": "weekly BTC and ETH calendar spread on Delta: on Thursday sell Saturday's at-the-money call (or put) and buy Sunday's at-the-money one, hold two days, loss limited to a small debit",
+  "strategies": [
+    {
+      "name": "BTC/ETH Thursday weekend ATM calendar: sell Saturday call/put, buy Sunday same strike, hold 2 days",
+      "underlying_taught": "BTC",
+      "market_origin": "Delta Exchange (via CoinGreeks tool)",
+      "style": "calendar",
+      "structure": "call (or put) calendar spread (debit)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "at the money at the time of the trade (BTC example 77,000)", "expiry": "Saturday's daily expiry", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "same at-the-money strike", "expiry": "Sunday's daily expiry (next day)", "ratio": 1}
+      ],
+      "entry": "every Thursday, using the at-the-money strike of that moment",
+      "stop": "none; maximum loss is the small debit (about 6 dollars on BTC, 2 dollars on ETH in the examples)", "target": "not fixed; even 10 dollars out of a 57 dollar possible reward would be fine", "time_exit": "keep the trade only 2 days", "adjustments": "adjustments exist but are taught in his boot camp, not here", "reentry": "next Thursday",
+      "days": "Thursday entry; works only because of the Saturday and Sunday expiries (Friday to Saturday is not the same)", "sizing": "BTC deploys with under 100 dollars; ETH about 50 dollars", "market_conditions": "not stated",
+      "claims": "BTC risk about 6 dollars (call: max loss a few dollars) against about 57 dollars reward; ETH 2 dollars loss against 3 dollars profit",
+      "rules": [
+        {"kind": "entry", "label": "Thursday", "tag": "E", "text": "This opportunity comes every Thursday in both bitcoin and ethereum.", "quote": "kailendar sped jaisaa ki maaloom hai gaais evree tharsade dis aporchunitee kams in bitakoin end itheriyam both", "t": "00:00:54"},
+        {"kind": "strike", "label": "At the money", "tag": "E", "text": "Use whatever strike is at the money when the video is watched / trade placed.", "quote": "jab bhee aap yah veediyo dekh rahe ho us samay jo bhee et d manee hogaa vo aap sel kar sakate ho", "t": "00:01:35"},
+        {"kind": "entry", "label": "Sell Sat, buy Sun", "tag": "E", "text": "Sell Saturday's at-the-money and buy Sunday's at-the-money.", "quote": "jab bhee aap ye veediyo dekh rahe ho us samay jo bhee eteeem hogaa saitarade kaa eteeem ko sel karanaa hai aur sande ke eteeem ko baay karanaa hai", "t": "00:02:56"},
+        {"kind": "setup", "label": "Call or put", "tag": "E", "text": "Puts can be used in place of calls with similar risk-reward.", "quote": "yahaan pe see kee jagah peeee karanaa hai to pee bhee kar sakate ho.", "t": "00:02:56"},
+        {"kind": "exit", "label": "Two days", "tag": "E", "text": "The trade is held for only two days.", "quote": "keval 2 din ke lie tred ko rakhanaa hai.", "t": "00:05:06"},
+        {"kind": "risk", "label": "Small debit", "tag": "I", "text": "Risk is a few dollars against a possible reward many times larger.", "quote": "saamane men $57 kaa risk rivord hai.", "t": "00:01:35"}
+      ],
+      "gaps": ["entry time of day on Thursday", "whether he exits at Saturday expiry or earlier; no profit-taking rule", "ETH expiry timing and strike rule", "adjustments not taught", "lot count not fixed", "call versus put choice is not defined"],
+      "similar": "1OunpSlHGqQ (same speaker, same weekend call calendar, round-number strike)"
+    }
+  ]
+}

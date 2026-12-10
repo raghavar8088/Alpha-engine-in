@@ -1,0 +1,50 @@
+{
+"list": 2, "row": 46,
+"video": "bWhPzzklndo", "channel": "Options Trading IQ", "title": "How to Trade Your First Iron Condor", "language": "en",
+"verdict": "ambiguous",
+"why": "Read all 14 minutes. Gives 30 to 45 DTE monthly, short strikes around 15 delta (or at support and resistance), 5 to 10 wide, profit at 50 to 75% of credit, exit or roll at 10 to 14 DTE, alert halfway to the short strike; but the strike method has an alternative with no default, the profit target is a range, no entry day or trigger is given, and the adjustments are judgement.",
+"gave": "A beginner iron condor on liquid US stocks/ETFs: 15 delta shorts, 5 wide, 30 to 45 DTE monthly, take 50 to 75% of credit, exit or roll at 10 to 14 DTE, alerts halfway to short strikes",
+"strategies": [
+ {
+  "name": "US stock/ETF iron condor, 15 delta shorts, 5 wide, 30 to 45 DTE monthly, take 50 to 75% of credit or exit 10 to 14 DTE",
+  "underlying_taught": "SPY, QQQ, large caps (Apple worked example)",
+  "market_origin": "US equity options, Interactive Brokers",
+  "style": "spread",
+  "structure": "iron condor",
+  "legs": [
+   {"side": "sell", "type": "put", "strike": "around 15 delta (or below support)", "expiry": "30 to 45 DTE, main monthly", "ratio": 1},
+   {"side": "buy", "type": "put", "strike": "5 points below the short put (5 to 10 wide)", "expiry": "same", "ratio": 1},
+   {"side": "sell", "type": "call", "strike": "around 15 delta (or above resistance)", "expiry": "same", "ratio": 1},
+   {"side": "buy", "type": "call", "strike": "5 points above the short call (5 to 10 wide)", "expiry": "same", "ratio": 1}],
+  "entry": "not stated (no day or trigger); expect the underlying to stay rangebound, avoid events; limit order near mid",
+  "stop": "no loss stop; if a price alert halfway between spot and a short strike is hit, adjust or close; never let the stock go past a short strike",
+  "target": "take profits when 50 to 75% of the credit has been captured (Apple: about 50 to 60 on a 100 to 110 credit; credit 1.50 close at 75 cents to a dollar)",
+  "time_exit": "consider exiting or rolling at around 10 to 14 DTE",
+  "adjustments": "if one side is threatened: roll the challenged side, roll the unchallenged side, or roll out in time; avoid over-adjusting; no definite action",
+  "reentry": "not stated",
+  "days": "avoid earnings, Fed announcements and big economic data",
+  "sizing": "never risk more than 1 to 2% of the account on one condor, using max loss; start with one contract",
+  "market_conditions": "rangebound or choppy market with subdued IV; not a strongly trending market",
+  "claims": "Apple example: about $100 to $110 credit and about $390 max risk at 5 wide; $175 to $180 credit at 10 wide",
+  "rules": [
+   {"kind": "filter", "label": "Liquidity", "tag": "E", "text": "Trade only liquid underlyings with at least 5,000 daily option volume.", "quote": "One of my filters is minimum 5,000 uh daily option volume.", "t": "00:00:47"},
+   {"kind": "filter", "label": "No events", "tag": "E", "text": "Avoid entering into earnings, Fed or big data releases.", "quote": "try and avoid trading them into big events like earnings, Fed announcements, or big economic data releases.", "t": "00:00:47"},
+   {"kind": "expiry", "label": "30 to 45 DTE", "tag": "E", "text": "Use 30 to 45 days to expiration.", "quote": "a really good starting point is 30 to 45 days to expiration.", "t": "00:00:47"},
+   {"kind": "expiry", "label": "Monthlies", "tag": "E", "text": "Stick with main monthly expirations, not weeklies.", "quote": "try to stick with the main monthly expirations rather than using the weekly expirations.", "t": "00:01:30"},
+   {"kind": "strike", "label": "15 delta", "tag": "E", "text": "Short strikes around 15 delta.", "quote": "aim for the short strikes around a 15 delta.", "t": "00:01:30"},
+   {"kind": "strike", "label": "Support resistance", "tag": "E", "text": "Alternative: shorts beyond support and resistance, ideally also near 15 delta.", "quote": "try and place your short calls above some resistance levels and your short puts below support levels.", "t": "00:02:14"},
+   {"kind": "strike", "label": "Width", "tag": "E", "text": "Wing width 5 to 10 points on ETFs; 5 on stocks like AAPL.", "quote": "a great rule of thumb is five to 10 points wide on ETFs like SPY", "t": "00:02:14"},
+   {"kind": "entry", "label": "Worked trade", "tag": "I", "text": "Apple example: short put and short call both around 15 delta, 5 wide each.", "quote": "We're setting our short put at around the 15 delta and our short call at around the 15 delta.", "t": "00:02:58"},
+   {"kind": "entry", "label": "Order", "tag": "E", "text": "Enter at the mid price with limit orders, never market orders.", "quote": "You also want to make sure you're using limit orders and that you're near the mid price.", "t": "00:04:19"},
+   {"kind": "risk", "label": "Sizing", "tag": "E", "text": "Risk no more than 1 to 2% of the account per condor.", "quote": "Never risk more than 1 to 2% of your account on any one iron condor trade.", "t": "00:08:42"},
+   {"kind": "stop", "label": "Alert", "tag": "E", "text": "Set price alerts halfway between spot and each short strike; on a hit, adjust or close.", "quote": "I set a price alert halfway between the current stock price and the short strike.", "t": "00:09:22"},
+   {"kind": "exit", "label": "Short strike", "tag": "E", "text": "Adjust or close before the stock goes past a short strike.", "quote": "we always want to adjust or close the trade before the stock breaks through the short strikes.", "t": "00:09:22"},
+   {"kind": "target", "label": "50 to 75%", "tag": "E", "text": "Take profit at 50 to 75% of the credit.", "quote": "a lot of traders will take profits when 50 to 75% of the credit has been captured.", "t": "00:10:46"},
+   {"kind": "exit", "label": "10 to 14 DTE", "tag": "E", "text": "Consider exiting or rolling at around 10 to 14 DTE.", "quote": "consider exiting or rolling at around 10 to 14 DTE days to", "t": "00:10:46"},
+   {"kind": "adjustment", "label": "Roll options", "tag": "E", "text": "Threatened side: roll it, roll the other side, or roll out in time (judgement).", "quote": "If one side is threatened, you have a couple of choices. You could roll the challenge side to cut the risk.", "t": "00:11:41"}
+  ],
+  "gaps": ["No entry day, time or chart trigger.", "Strike method: 15 delta or support and resistance, no default if they disagree.", "Wing width 5 to 10, no rule for choosing.", "Profit target a range, 50 to 75%.", "Time exit 10 to 14 DTE a range and 'consider'.", "No loss stop in dollars or percent of credit; only alerts at halfway.", "Adjustment choice left to judgement; no definite trigger and action.", "'Rangebound, subdued IV' not measured."],
+  "similar": "tqe4kNnQRGc in this batch (same speaker's exit rules 50% and 21 DTE); standard 15 delta 45 DTE iron condor"
+ }
+]
+}

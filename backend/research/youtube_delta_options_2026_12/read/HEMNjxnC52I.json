@@ -1,0 +1,50 @@
+{
+  "list": 2, "row": 45,
+  "video": "HEMNjxnC52I", "channel": "Aeromir", "title": "How I Trade SPX 0DTE in 9 Minutes a Day", "language": "en",
+  "verdict": "blocked",
+  "why": "Read the whole 62-minute webinar. The trade (SPX 0DTE iron condor at 15:51 ET, Tuesday-Friday, held to settlement, min credit 0.90) is specified, but the bullish / neutral / skip decision comes from a paid, closed futures signal ('Tachyon') whose rules are not shown.",
+  "gave": "Tachyon: SPX 0DTE iron condor (or bull put spread on bullish days) entered 15:51 ET Tue-Fri, closest delta to a signal target, min credit $0.90, no stops, held to cash settlement; direction/skip signal is hidden",
+  "strategies": [
+    {
+      "name": "Tachyon: SPX 0DTE iron condor / bull put spread at 15:51 ET, Tue-Fri, min credit $0.90, hold to settlement (signal hidden)",
+      "underlying_taught": "SPX (S&P 500 index)",
+      "market_origin": "US (SPX 0DTE, thinkorswim, ES futures signal)",
+      "style": "hedged_selling",
+      "structure": "iron condor (bull put spread on bullish days)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "short delta closest to the signal's target (range about 15 to 25 delta, higher delta on quiet days)", "expiry": "same day (0DTE)", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "5 wide (10 or 5 mostly used, wider allowed)", "expiry": "same day (0DTE)", "ratio": 1},
+        {"side": "sell", "type": "call", "strike": "short delta closest to the signal's target (neutral days only)", "expiry": "same day (0DTE)", "ratio": 1},
+        {"side": "buy", "type": "call", "strike": "5 wide (neutral days only)", "expiry": "same day (0DTE)", "ratio": 1}
+      ],
+      "entry": "15:51 Eastern, Tuesday to Friday, only if the futures signal says trade and credit is at least 90 cents; order cancels if unfilled by 15:53",
+      "stop": "none: no stops, no adjustments, held to cash settlement",
+      "target": "none, held to settlement",
+      "time_exit": "cash settlement at the 16:00 ET close (official settlement value)",
+      "adjustments": "none",
+      "reentry": "none; no waiting past 15:52 for credit",
+      "days": "Tuesday through Friday, no Mondays",
+      "sizing": "One contract of a five-wide spread from about $6,000-$7,000; account sizes from a Monte Carlo 95th percentile drawdown",
+      "market_conditions": "Trades about 55% of eligible days; skips when the futures signal momentum/volatility conditions fail",
+      "claims": "About 80.5% win rate, $22,417 net over 4 years (457 trades) on the standard tier, profit factor 2.11, max drawdown about $1,281 (backtest on 1-minute data; 5 live trades, 1 loss)",
+      "rules": [
+        {"kind": "entry", "label": "15:51 ET", "tag": "E", "text": "Enter at 15:51 Eastern; the position cash-settles at 16:00.", "quote": "You enter at 1551 Eastern, which is 9 minutes before the 1600 close, and the position cash settles at 1,600.", "t": "00:02:24"},
+        {"kind": "setup", "label": "0DTE condor", "tag": "E", "text": "A 0DTE SPX iron condor, mostly.", "quote": "It's a 0DTE SPX iron condor signal service. Now, it's not always iron condor", "t": "00:01:40"},
+        {"kind": "session", "label": "No Mondays", "tag": "E", "text": "Does not trade Mondays.", "quote": "So we don't trade Mondays cuz I think in two years it made", "t": "00:03:11"},
+        {"kind": "session", "label": "Tue-Fri", "tag": "E", "text": "Eligible days are Tuesday through Friday.", "quote": "which is Tuesday through Friday. And skipping the trade is part of the edge.", "t": "00:19:06"},
+        {"kind": "filter", "label": "Min credit", "tag": "E", "text": "Minimum credit 90 cents at 15:51 or no trade that day.", "quote": "we do skip Mondays and the minimum credit is 90s and that's one of the filters that you use too", "t": "00:14:01"},
+        {"kind": "filter", "label": "No wait", "tag": "E", "text": "If no strike pair reaches the minimum credit, there is no trade and he does not wait.", "quote": "if there's no strike pair that gets your minimum, then there's no trade. So, you don't wait.", "t": "00:17:35"},
+        {"kind": "strike", "label": "Closest delta", "tag": "E", "text": "Short strike is the available strike closest to the signal's delta target, not a maximum.", "quote": "if it says use a 20 delta and your choices are 21 and 17, it's going to pick 21", "t": "00:16:09"},
+        {"kind": "strike", "label": "Delta range", "tag": "E", "text": "Delta targets range from about 25 down to 15 or 17, wider window when volatile.", "quote": "And the ranges are from, I think, 25 to 15 or 17. I have to look.", "t": "00:18:22"},
+        {"kind": "setup", "label": "Neutral = condor", "tag": "E", "text": "Neutral days trade a balanced iron condor.", "quote": "And then the neutral days is just a balanced iron condor.", "t": "00:18:22"},
+        {"kind": "setup", "label": "Bull = put spread", "tag": "E", "text": "On bullish days he sells just a put spread.", "quote": "so in bold days you're just doing a put spread. You could, like I said, do an unbalanced condor", "t": "00:17:35"},
+        {"kind": "setup", "label": "Width", "tag": "E", "text": "Spread width mostly 5 or 10, larger allowed.", "quote": "10 or five is what we mostly use, but you can use bigger ones if you want", "t": "00:48:28"},
+        {"kind": "exit", "label": "No management", "tag": "E", "text": "Once filled there are no stops, adjustments or closing trade; it settles.", "quote": "And then once you get filled, again, there's no stops, there's no adjustments, there's no management. It just settles", "t": "00:19:06"},
+        {"kind": "entry", "label": "Cancel time", "tag": "E", "text": "A valid order not filled by 15:53 is cancelled.", "quote": "So if the order is not filled by 1553, it cancels.", "t": "00:38:47"},
+        {"kind": "filter", "label": "Futures signal", "tag": "E", "text": "Direction (neutral or bullish), delta target and skip come from a paid futures-based momentum/volatility signal that is not disclosed.", "quote": "it's tested combinations of momentum and volatility and a few different indicators that are validating the signal", "t": "00:31:34"}
+      ],
+      "gaps": ["Futures signal (momentum, volatility indicators on ES) is closed and paid: direction, delta target and skip days not disclosed", "Delta target per day only roughly 15-25", "Which wing delta or width on the call side of an unbalanced condor", "Conservative tier min credit about $1.10-$1.15 is approximate ('I think')", "Settlement uses the official settlement value (SOQ), not the 16:00 print", "Pre-alert at 15:45 is only a heads-up"],
+      "similar": "Not close to any other in this batch; resembles a generic end-of-day 0DTE iron condor held to settlement"
+    }
+  ]
+}

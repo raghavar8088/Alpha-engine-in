@@ -1,0 +1,27 @@
+{
+  "video": "p8EASNS1fYs", "list": 2, "row": 19, "channel": "OptionStrat", "title": "GLD BWB", "language": "en",
+  "verdict": "incomplete",
+  "why": "A discretionary GLD broken wing butterfly paper trade: only the March 13 expiry and the 460 / 470 area are mentioned, with no stated strikes for each leg, no entry rule beyond a breakout view, and no exit. Read the whole transcript.",
+  "gave": "GLD broken wing butterfly paper trade expiring March 13, credit $1,120, max risk 580, no upside risk, breakeven 458.83",
+  "strategies": [
+    {
+      "name": "GLD broken wing butterfly paper trade, March 13 expiry, body near 470, net credit, no upside risk, no exit stated",
+      "underlying_taught": "GLD",
+      "market_origin": "US GLD options (OptionStrat paper trade)",
+      "style": "hedged_selling",
+      "structure": "broken wing butterfly",
+      "legs": [],
+      "entry": "after gold gapped up through resistance; judgement",
+      "stop": "none stated; says max loss is 580 if he does not adjust", "target": "not a target; max profit 1120 at 470 but he is not shooting for it", "time_exit": "not stated", "adjustments": "mentions he can adjust to boost profit, no rule", "reentry": "not stated",
+      "days": "not stated", "sizing": "not stated",
+      "market_conditions": "bullish, expects breakout above resistance",
+      "claims": "net credit 1,120, max risk 580, break even 458.83",
+      "rules": [
+        {"kind": "setup", "label": "breakout", "tag": "E", "text": "View: gold breaks above resistance; place the butterfly so a pullback to about 460 does little damage.", "quote": "The market can come all the way back down here to 460 and I'm still not taking a lot of heat on this trade.", "t": "00:00:43"},
+        {"kind": "expiry", "label": "expiry", "tag": "E", "text": "Expiry March 13th.", "quote": "If I were to expire right at 470 on expiration date of March 13th, that would be my profitability.", "t": "00:01:30"}
+      ],
+      "gaps": ["strikes of each leg and wing widths never stated", "no entry timing rule", "no exit, stop or target", "no days to expiry stated"],
+      "similar": "yKtrF9KK8eI: another OptionStrat GLD hedged-selling paper trade"
+    }
+  ]
+}

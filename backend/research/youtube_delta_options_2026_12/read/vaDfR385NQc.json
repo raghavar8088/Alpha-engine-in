@@ -1,0 +1,100 @@
+{
+  "list": 2,
+  "row": 39,
+  "video": "vaDfR385NQc",
+  "channel": "Definedge",
+  "title": "Can Options Trading Really Generate Income? | The Systematic Approach",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read all 108 minutes. Dushyant Thakker gives two fully specified trend-following credit-spread rule sets (NIFTY point and figure RSI above 50 plus turtle follow-through; Nifty Midcap Select 1-minute renko with triple moving average and swing breakout), each with entry signal, spread strikes, expiry and exits, and walks through their backtests. A third pattern (strike back bullish) is only sketched and left out.",
+  "gave": "Bullish put credit spreads (and, for the Midcap one, bearish call credit spreads): sell the ATM put on a round 100 strike, buy 100 to 300 points lower, next weekly or monthly expiry; entered on a trend filter plus a breakout trigger; exit at 75 percent of the credit (60 percent bearish for Midcap) or when the trend filter flips",
+  "strategies": [
+    {
+      "name": "NIFTY bullish put credit spread: sell ATM put, buy 100-300 points lower, next-week expiry; enter on PNF RSI(14) above 50 plus turtle follow-through; exit RSI below 50 or 75% of credit",
+      "underlying_taught": "NIFTY",
+      "market_origin": "NSE NIFTY 50 index options (weekly expiry), lot size 65 as of August 2026, backtested on Definedge's platform",
+      "style": "spread",
+      "structure": "credit spread (bullish put credit spread)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "ATM, on a round 100 strike", "expiry": "next weekly expiry; he wants at least 3 days in hand", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "100, 200 or 300 points below the sold strike by risk appetite (300-point spread is his worked example)", "expiry": "same as the sold put", "ratio": 1}
+      ],
+      "entry": "When the point and figure chart (NIFTY 50, 0.03 percent box on 1-minute closes) has RSI above 50 AND a turtle breakout (close above the 5-column high) followed by a double-top buy follow-through; no clock time",
+      "stop": "no price stop; the spread's maximum loss (width minus credit) is the defined risk; the trade is also closed when RSI falls below 50",
+      "target": "75 percent of the credit received (bullish side)",
+      "time_exit": "not stated; average holding was 1.74 days in the backtest; he wants the trade to stay at least overnight",
+      "adjustments": "none",
+      "reentry": "not stated (a new signal gives a new trade)",
+      "days": "not stated; wants at least 3 days to expiry, avoids the last 3 days of expiry (gamma)",
+      "sizing": "size by the maximum loss, not the margin: keep about Rs 1.5 lakh per lot-spread (about Rs 85,000 margin, mostly pledged), and trade only as many spreads as you can lose in full at once",
+      "market_conditions": "long (bullish) side only in this test; trending days",
+      "claims": "Backtest 1 June 2022 to 31 May 2023 on NIFTY points: 73 trades a year, success rate 36 percent, risk-reward 3.27, average holding 1.74 days, drawdown 3.95 percent, 33 to 37 percent winners, average winner 1.07 percent against average loser 0.33 percent; he says these numbers are creator claims, not proof",
+      "rules": [
+        {"kind": "setup", "label": "RSI above 50", "tag": "E", "text": "Bullish trend filter: RSI above 50 means bullish, below 50 bearish.", "quote": "aaraesaaaee abav 50 matalab bulish hai momentam ij estaiblishd sinpal theek hai aaraesaaaee bilo 50 ham log ginenge berish hai", "t": "01:01:04"},
+        {"kind": "setup", "label": "PNF chart", "tag": "E", "text": "Use a NIFTY 50 point and figure chart with box size 0.03 percent (changed from 0.02) on 1-minute closes.", "quote": "yah mainne PNF kaa niphtee 50 kaa chaart lagaayaa hai aur isako mainne chenj kiyaa hai 0.03%.", "t": "01:04:28"},
+        {"kind": "entry", "label": "Turtle breakout", "tag": "E", "text": "The turtle breakout is the close above the high of the last 5 columns.", "quote": "kaa jo haaee hai yaa vah tootataa hai oopar kee taraph to usako tartal brekaaaut kahate hain bulish", "t": "01:05:58"},
+        {"kind": "entry", "label": "Follow-through", "tag": "E", "text": "Enter after the turtle breakout once a double top buy gives the follow-through (confirmation), with RSI above 50.", "quote": "ye tartal bulish banaa usake baad koee dabal top baay mil rahaa hai matalab ye point end phigar", "t": "01:05:58"},
+        {"kind": "strike", "label": "Sold put ATM", "tag": "E", "text": "Sell the put at the at-the-money strike, rounded to 100.", "quote": "to 100 kaa straaik aapako raaund phigar karanaa hai aur aap udhar kaa opshan agar aapako bulish jaanaa hai to aap put opshan sel kar denge", "t": "00:25:34"},
+        {"kind": "strike", "label": "Bought put", "tag": "E", "text": "Buy the hedge put 100, 200 or 300 points below the sold strike.", "quote": "aur saamane aap 100 200 300 point jo ham aaenge strakchar pe aapako baay karanaa hai.", "t": "00:26:16"},
+        {"kind": "expiry", "label": "Next week", "tag": "E", "text": "Use the next week's expiry so that at least 3 days remain.", "quote": "main yoojualee nekst veek kee eksapaayaree karataa hoon kyonki mujhe teen din se lanbaa rahanaa hai kyonki veekalee hai", "t": "00:54:00"},
+        {"kind": "target", "label": "75% bullish", "tag": "E", "text": "On the bullish side book the spread at 75 percent of the credit.", "quote": "ki long saaid men 75% kaa taaraget rakho short saaid men 50% kaa hee taaraget rakho.", "t": "00:42:21"},
+        {"kind": "exit", "label": "Trend flip", "tag": "E", "text": "Close the spread when the trend indicator flips (RSI below 50), before the target if needed.", "quote": "prophit buking taaraget hogaa yaa ham log indiketar jab phlip hotaa hai, matalab bulish kaa berish ho gayaa, to ham log egjit kar denge", "t": "00:55:25"},
+        {"kind": "risk", "label": "Size by max loss", "tag": "E", "text": "Size by the largest loss you can take in a day; a 300-wide spread with 100 net credit loses at most 200 points.", "quote": "agar 300 kaa spred hai. aapako 100 point net mile hain. 200 point kaa aapako los ho", "t": "00:45:58"}
+      ],
+      "gaps": [
+        "spread width (100, 200 or 300 points) is left to risk appetite; 300 is only the worked example",
+        "'ATM' with a round 100 strike: nearest 100 below or above spot is not stated",
+        "a turtle follow-through needs the point and figure chart rebuilt from 1-minute closes at a 0.03 percent box; box reversal count (3 boxes) is not stated",
+        "double top buy definition beyond 'a double top buy after the turtle breakout' is not stated",
+        "no stop other than the RSI flip and the spread's defined risk",
+        "entry time of day not stated; the signal can come at any time",
+        "which weekly expiry when two are available is not stated beyond 'next week with at least 3 days'",
+        "the bearish side was not tested for NIFTY in this set; only the long side",
+        "the third setup (strike back bullish with a triple moving average, 6-column pattern) is not defined fully enough to code"
+      ],
+      "similar": "Same family as the Midcap renko spread in this video; differs by the NIFTY point and figure chart and RSI trend filter"
+    },
+    {
+      "name": "Nifty Midcap Select credit spread both ways: 1-minute 0.05% renko triple MA plus swing breakout; exit on MA flip or 75% (bull) / 60% (bear) of credit",
+      "underlying_taught": "Nifty Midcap Select",
+      "market_origin": "NSE Nifty Midcap Select index options (monthly expiry), lot size 120 as of August 2026, backtested on Definedge's platform",
+      "style": "spread",
+      "structure": "credit spread (put credit spread when bullish, call credit spread when bearish)",
+      "legs": [
+        {"side": "sell", "type": "put", "strike": "bullish: ATM, on a round 100 strike (he says use the 100 strikes, the 25 and 50 strikes are a liquidity trap)", "expiry": "next week's expiry within the monthly series, at least 3 days left", "ratio": 1},
+        {"side": "buy", "type": "put", "strike": "300 points below the sold put (his spread width in the test); bearish side mirrored with calls: sell ATM call, buy 300 points above", "expiry": "same as the sold leg", "ratio": 1}
+      ],
+      "entry": "Bullish: triple moving average (fast above mid above slow, all in one direction) on the 1-minute 0.05 percent renko chart AND a swing breakout above the previous high; bearish is the mirror image (calls)",
+      "stop": "no price stop; the trade is closed when the triple moving average flips (stop and reverse); defined risk is the spread width minus the credit",
+      "target": "75 percent of the credit on the bullish side; 60 percent on the bearish side for Midcap",
+      "time_exit": "not stated; average holding about 1.5 days",
+      "adjustments": "none",
+      "reentry": "the signal reverses the position (stop and reverse), so a flip opens the opposite spread",
+      "days": "not stated; he avoids positions in the last 3 days to expiry (gamma)",
+      "sizing": "keep about double the margin needed (75,000 margin means keep 1.5 lakh) because the backtest had 18 percent drawdown",
+      "market_conditions": "trending; Midcap is the one index where bearish trades work",
+      "claims": "Backtest of 4 years 2 months: 559 bullish and 542 bearish trades, about 10,000 to 14,650 points, profit factor about 2, 76 to 82 percent of months profitable, average holding 1.5 days, 18 percent worst drawdown; he says bearish holding is only 9 days at the longest",
+      "rules": [
+        {"kind": "setup", "label": "Renko chart", "tag": "E", "text": "Use 0.05 percent renko bricks built on 1-minute closes of Nifty Midcap Select.", "quote": "ham isamen 0.05% rainko breks print kie hamane on 1 minat taaim phrem on 1 minat taaim phrem", "t": "01:19:51"},
+        {"kind": "setup", "label": "Triple MA", "tag": "E", "text": "Triple moving average (10, 15, 20): fast above mid above slow.", "quote": "shud bee abav slo mooving evarej end yoo no slo matalab ye ek laain men honee chaahie", "t": "01:20:35"},
+        {"kind": "entry", "label": "Swing breakout", "tag": "E", "text": "After the triple moving average lines up, enter on a swing breakout (the previous high is broken).", "quote": "aur usake baad aapako sving brekaaaut bulish milataa hai. achchhaa. theek hai. es a kanpharmeshan", "t": "01:13:48"},
+        {"kind": "strike", "label": "100 strike", "tag": "E", "text": "Use the 100 strikes; the in-between 25 and 50 strikes are a liquidity trap.", "quote": "ham ab straaik 100 straaik lenge to bahut hee betar hai kyonki beech men jo mid kaip men 25 straaik hai", "t": "00:44:31"},
+        {"kind": "strike", "label": "Sold ATM, 300", "tag": "E", "text": "Bullish put spread with a 300-point width in the backtest.", "quote": "bulish saaid ke put spred lie aur 300 kaa agar ham log spred karenge bat isamen spred kaa to naheen hai daataa", "t": "01:15:38"},
+        {"kind": "strike", "label": "Bear = calls", "tag": "E", "text": "Selling the call at the money and buying the hedge call makes the bearish (call credit) spread.", "quote": "agar isee ko ham aise kol bech den et d manee. theek hai? aur haiej baay kar len to yah negetiv saaid kaa spred ban gayaa.", "t": "00:32:31"},
+        {"kind": "expiry", "label": "Next week", "tag": "E", "text": "Use next week's expiry of the monthly series because at least 3 days are needed.", "quote": "main yoojualee nekst veek kee eksapaayaree karataa hoon kyonki mujhe teen din se lanbaa rahanaa hai kyonki veekalee hai", "t": "00:54:00"},
+        {"kind": "exit", "label": "MA flip", "tag": "E", "text": "Exit when the triple moving average flips (stop and reverse).", "quote": "end egjit kab karenge isako? tripal mooving evarej jab phlip ho gayaa tab. oke.", "t": "01:14:28"},
+        {"kind": "target", "label": "75% / 60%", "tag": "E", "text": "Book at 75 percent of the credit on the bullish side and 60 percent on the bearish side, for Midcap.", "quote": "it givs mee dait 75% end berish saaid men isako bhee main 60 tak rakhataa hoon mid kaip ke lie hee", "t": "01:24:11"}
+      ],
+      "gaps": [
+        "swing breakout lookback not defined (last 20 to 40 bricks and a 5-column high were both mentioned)",
+        "moving average type and lengths: default 10, 15, 20 mentioned, but whether simple or exponential is not clear",
+        "which expiry is used in the monthly series (next week of the Midcap monthly) is not precise",
+        "a renko chart on 0.05 percent bricks must be rebuilt from 1-minute closes by the coder",
+        "entry time of day not stated",
+        "ATM rounding to the nearest 100 strike not stated",
+        "bearish strikes are only implied by the mirror image, not shown in a worked trade"
+      ],
+      "similar": "Same family as the NIFTY point and figure spread above; differs by the 1-minute renko chart, a moving-average trend filter and trading both directions"
+    }
+  ]
+}

@@ -124,6 +124,17 @@ YC6G_START_DATE = min(datetime.fromtimestamp(YC6G_START_T, IST).date(), datetime
 # Exchange India's real BTC and XAUT option quotes, recorded every minute by dx_chain.py (the owner's ask of 10 Dec 2026).
 # The books are flat until this minute, then trade forward; nothing before it is back-filled (no backtests).
 DXO_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_DXO_START", "2026-12-10T18:00:00+00:00")).timestamp())
+# The owner's second list (50 more channels, the same day): its books (catalog.DXO_LIST = 2) are flat until its own start,
+# Fri 11 Dec 2026 01:15 IST (a few minutes after its deploy).
+DXO_STARTS = {
+    1: DXO_START_T,
+    2: int(datetime.fromisoformat(os.getenv("PREMIUM_DXO2_START", "2026-12-10T19:45:00+00:00")).timestamp()),
+}
+
+
+def dxo_start(list_no: int) -> int:
+    """The start of a Delta-options list's books (unix seconds)."""
+    return DXO_STARTS.get(list_no) or DXO_STARTS[1]
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

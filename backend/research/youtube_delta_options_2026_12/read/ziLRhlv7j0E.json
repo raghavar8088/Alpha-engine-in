@@ -1,0 +1,60 @@
+{
+  "list": 2,
+  "row": 39,
+  "video": "ziLRhlv7j0E",
+  "channel": "Definedge",
+  "title": "How to Earn from Sideways Markets? | Passive Options Selling Strategy | Short Strangle Strategy",
+  "language": "hi",
+  "verdict": "blocked",
+  "why": "Read all 24 minutes. The monthly NIFTY short strangle (300 points each side) is entered only when the India VIX chart is in a downtrend (VIX indicator negative), and India VIX is data the desk lacks. The rest (strangle premium chart under a triple moving average, swing-high stop, anchor-column exit, re-entry) is filled in so the coder can see everything else it needs.",
+  "gave": "NIFTY monthly-expiry short strangle 300 points above and below, shorted when the strangle's 1-minute point and figure chart is below its moving averages while India VIX trends down; stop at the swing high of the strangle premium (55 points in the example); re-entry on a fresh double-bottom sell below the moving average",
+  "strategies": [
+    {
+      "name": "NIFTY monthly short strangle, 300 points OTM call and put, enter below the 10/15/20 moving averages of the strangle premium chart when India VIX is in a downtrend, stop at the swing high, re-enter on a new double bottom sell",
+      "underlying_taught": "NIFTY",
+      "market_origin": "NSE NIFTY index options, monthly expiry (example dated 3 December with the 29 December expiry)",
+      "style": "selling",
+      "structure": "short strangle",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "300 points above NIFTY (example 26,200 with NIFTY near 25,900); 400 points when he used 26,200 / 25,400; 500 points possible at the start of the expiry", "expiry": "monthly (29 December in the example)", "ratio": 1},
+        {"side": "sell", "type": "put", "strike": "300 points below NIFTY (example 25,400 in the 400-point version)", "expiry": "monthly (29 December in the example)", "ratio": 1}
+      ],
+      "entry": "Short when the combined call plus put premium chart (1-minute point and figure, triple moving average added) is below its moving averages, but only while India VIX is in a downtrend (VIX indicator negative); not at all when India VIX is rising or at a very low level",
+      "stop": "the swing high of the strangle premium chart: shorted at 601, swing high 651, so about 55 points of stop loss; after the next entry he sets the stop at 530 against a short at 601",
+      "target": "not stated",
+      "time_exit": "not stated",
+      "adjustments": "none: he prefers exiting to adjusting (adjusting needs more capital and skill)",
+      "reentry": "after an exit, re-enter on a first double bottom sell with the strangle chart below the moving average again; he says re-entry is just a brokerage away",
+      "days": "monthly expiry preferred over weekly; he avoids trading the last 10 days before expiry for 300-point strikes only because the premium is too small",
+      "sizing": "position sizing and money management are very important; fix the possible loss before the trade (no numbers given)",
+      "market_conditions": "sideways markets; avoid strangles when India VIX is rising",
+      "claims": "markets are sideways 60 to 70 percent of the time; no win rate or profit figures given",
+      "rules": [
+        {"kind": "expiry", "label": "Monthly", "tag": "E", "text": "Sell the strangle on the monthly expiry, not the weekly.", "quote": "karataa hoon ye manthalee men hee karanaa chaahie. veekalee men log karate hain lekin aise log karate hain", "t": "00:02:21"},
+        {"kind": "strike", "label": "300 points", "tag": "E", "text": "Sell the call 300 points above and the put 300 points below on NIFTY.", "quote": "abhee sar aapane abhee baaton baaton men ye bolaa ki 300 point oopar 300 point neeche karanaa hai. matalab niphtee men", "t": "00:03:02"},
+        {"kind": "strike", "label": "Sweet spot", "tag": "E", "text": "He calls 300 the sweet spot; 500 is possible early in the expiry.", "quote": "to jitanaa jyaadaa preemiyam short karane ke lie to vo 300 ek sveet spot hai jo mainne", "t": "00:03:47"},
+        {"kind": "strike", "label": "500 early", "tag": "E", "text": "At the start of the expiry the strikes can be 500 points away.", "quote": "eksapaayaree ke shuroo men 500 bhee kar sakate hain. oke. theek hai sar", "t": "00:04:31"},
+        {"kind": "timeframe", "label": "1-minute chart", "tag": "E", "text": "Chart the combined premium of the call and the put on a 1-minute point and figure chart.", "quote": "to isakaa point end phigar men hameshaa van minat taaim phrem kaa hee chaart honaa chaahie", "t": "00:08:44"},
+        {"kind": "setup", "label": "Triple MA", "tag": "E", "text": "Add a triple moving average of 10, 15 and 20 on the columns of that chart.", "quote": "tripal mooving evarej baay dipholt 10 15 aur 20 ye nanbars hai jisake evarejes hai", "t": "00:08:44"},
+        {"kind": "filter", "label": "India VIX down", "tag": "E", "text": "India VIX must be in a downtrend (its indicator negative) before shorting; this needs the India VIX chart.", "quote": "so pahale to viks daaun trend men honaa chaahie. matalab usakaa mast indiketar negetiv honaa chaahie.", "t": "00:14:22"},
+        {"kind": "entry", "label": "Below MA", "tag": "E", "text": "Short the strangle when its premium chart is below the moving averages (he shorts at 601 in the example).", "quote": "bat besikalee bilo 601 yoo kain short. isakaa stop los kyaa hai? d sving haaee. sving haaee thaa 651 to abaaut 55 points kaa", "t": "00:14:22"},
+        {"kind": "stop", "label": "Swing high", "tag": "I", "text": "The stop is the swing high of the strangle premium chart (651 against a 601 short, about 55 points).", "quote": "isakaa stop los kyaa hai? d sving haaee. sving haaee thaa 651 to abaaut 55 points kaa", "t": "00:14:22"},
+        {"kind": "exit", "label": "Anchor column", "tag": "I", "text": "He treats an anchor column follow-through (bullish anchor column on the put leg) as an exit signal.", "quote": "dait ij en egjit. oke. matalab yahaan pe tartal brekaaaut dikh rahaa hai. enkar kolam kaa bhee pholo throo", "t": "00:16:23"},
+        {"kind": "reentry", "label": "Re-entry", "tag": "E", "text": "Re-enter on a first double bottom sell with the strangle chart below the moving average again.", "quote": "pharst dabal botam sel bilo mooving evarej ye phir se ho gaee entree 525", "t": "00:17:47"},
+        {"kind": "adjustment", "label": "Exit not adjust", "tag": "E", "text": "He prefers a clear chart exit to adjusting the legs.", "quote": "Okay pahale egjit karo kyonki edajastament men problam kyaa hai matalab jo mainne phes kiyaa thaa", "t": "00:04:31"}
+      ],
+      "gaps": [
+        "needs the India VIX chart and its trend indicator (not on the desk): blocks the method",
+        "what 'VIX indicator negative' means in numbers is not defined",
+        "whether the entry needs the strangle premium below one, two or all three moving averages is unclear ('koee bhee')",
+        "box size of the strangle point and figure chart: 0.5 percent? 1 percent was mentioned and corrected; not stated clearly",
+        "profit target and time exit are not stated; only the stop and the anchor-column exit",
+        "the anchor-column exit is not defined in numbers (13 boxes mentioned)",
+        "stop is a swing high with no lookback or rule for how it is found",
+        "quantity and capital are not stated",
+        "strike choice moves between 300, 400 and 500 points by days to expiry, with no rule"
+      ],
+      "similar": "Generic monthly 300-point short strangle; differs by the premium-chart moving-average entry and the India VIX downtrend filter"
+    }
+  ]
+}

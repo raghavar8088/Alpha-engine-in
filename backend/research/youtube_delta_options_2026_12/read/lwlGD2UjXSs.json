@@ -1,0 +1,37 @@
+{
+  "list": 2, "row": 2,
+  "video": "lwlGD2UjXSs", "channel": "Crypto Options Academy", "title": "Bitcoin Intraday Option Selling Strategy | Smart Adjustments for Breakouts", "language": "hi",
+  "verdict": "incomplete",
+  "why": "Legs and strikes are stated (4 lots sold 2000 points out each side in the under-24h expiry, 3 lots bought 1000 points out in the 48h expiry) but the video never says how or when the trade is closed (no stop, target or time exit; only breakout adjustments) and gives no clock time. Read fully (5 min).",
+  "gave": "BTC short strangle 2000 pts out (4 lots) hedged by 3 lots long 1000 pts out in the next expiry, with two breakout adjustments; no exit rule",
+  "strategies": [
+    {
+      "name": "Delta BTC, expiry under 24h: sell 4 call + 4 put 2000 pts OTM, buy 3 call + 3 put 1000 pts OTM in the 48h expiry; no clock time, no exit",
+      "underlying_taught": "BTC", "market_origin": "Delta Exchange (BTC options)",
+      "style": "hedged_selling", "structure": "short strangle with farther-expiry long wings (ratio 4:3)",
+      "legs": [
+        {"side": "sell", "type": "call", "strike": "2000 points out of the money", "expiry": "less than 24 hours to expiry", "ratio": 4},
+        {"side": "sell", "type": "put", "strike": "2000 points out of the money", "expiry": "less than 24 hours to expiry", "ratio": 4},
+        {"side": "buy", "type": "call", "strike": "1000 points out of the money", "expiry": "less than 48 hours to expiry (the two-day option chain)", "ratio": 3},
+        {"side": "buy", "type": "put", "strike": "1000 points out of the money", "expiry": "less than 48 hours to expiry (the two-day option chain)", "ratio": 3}
+      ],
+      "entry": "when the nearest expiry is less than 24 hours away; no clock time stated",
+      "stop": "not stated", "target": "not stated", "time_exit": "not stated",
+      "adjustments": "call side: if BTC gets within 50 points of the short call strike, buy back 50% of the short calls or add 1 more long call in the 48h expiry, or close the whole call side; put side: if BTC gets within 500 points of the short put strike, buy back 50% of short puts or add one extra long put in the 48h expiry",
+      "reentry": "not stated", "days": "not stated", "sizing": "4 lots short and 3 lots long per side; about 10x leverage on the sell side in the demo",
+      "market_conditions": "range-bound intraday",
+      "claims": "demo: max profit 2.1 USD on 58.46 margin, about 3 to 3.5% per day at best; breakeven range about 6000 points",
+      "rules": [
+        {"kind": "expiry", "label": "short expiry", "tag": "E", "text": "Sell legs are in the expiry that is less than 24 hours away.", "quote": "les dain 24 aavars too eksapaayaree vaalaa opshan chen men", "t": "00:00:01"},
+        {"kind": "strike", "label": "short call", "tag": "E", "text": "Sell 4 lots of the call 2000 points out of the money.", "quote": "sel karanaa hai phor lot bitakoin kee kol opshan 2000 points aaut oph d manee jaake", "t": "00:00:01"},
+        {"kind": "strike", "label": "short put", "tag": "E", "text": "Sell 4 lots of the put 2000 points out of the money in the same expiry.", "quote": "sel karanaa hai phor lots bitakoin kee put opshan vahee sem 24 aavars se neeche vaalaa eksapaayaree men", "t": "00:00:01"},
+        {"kind": "strike", "label": "long wings", "tag": "E", "text": "Buy 3 lots of the call 1000 points out of the money (and the same on the put side) in the 48h expiry.", "quote": "baay karanaa hai teen lot bitakoin kee kol opshan 1000 points aaut oph d manee jaake", "t": "00:00:01"},
+        {"kind": "expiry", "label": "long expiry", "tag": "E", "text": "The bought options are in the 48 hour (two-day) expiry.", "quote": "les dain 48 aavars too eksapaayaree vaalaa opshan chen men yaanee ki do din ke opshan chen men", "t": "00:00:41"},
+        {"kind": "adjustment", "label": "call breakout", "tag": "E", "text": "If BTC rushes to within 50 points of the short call strike, buy back 50% of the short calls (two of four lots) or convert to a ratio spread by adding one more long call.", "quote": "agar bitakoin bahut hee straangalee moov ap karataa hai aur praais pahunch jaataa hai short kol straaik ke 50 points renj ke andar", "t": "00:00:41"},
+        {"kind": "adjustment", "label": "put breakout", "tag": "E", "text": "If BTC falls to within 500 points of the short put strike, buy back 50% of the short puts or add one extra long put in the 48h expiry.", "quote": "put saaid men agar maarket bahut hee neeche aataa hai to jo short put straaik hai usake 500 points ke beech men agar pahunch jaataa hai", "t": "00:01:25"}
+      ],
+      "gaps": ["No stop, target or time exit is stated; the payoff shown is only the expiry diagram", "No clock time or weekday; only 'less than 24 hours to expiry'", "Both adjustments offer alternatives with no default (buy back 50% / ratio / close whole side / extra long)", "Whether to hold to expiry is not said"],
+      "similar": "Same family as 4M5ew2MtC0g and MS6PZLUrARU (short OTM options hedged with longs, daily expiry)"
+    }
+  ]
+}
