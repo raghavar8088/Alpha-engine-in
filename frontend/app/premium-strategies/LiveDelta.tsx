@@ -75,6 +75,8 @@ import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import { loadRealTrades, useDeskDays } from "./deltaDays";
 import { dollars } from "./format";
+// 10 Dec 2026 (the owner): the Delta page's Main Desk adds a strategy to a sub-account desk from its row (addTo)
+import { DeltaAddPick, usePagePicks, type PageDeskKey } from "../../components/DeltaAddPick";
 
 type Rec = { trades: number; wins: number; pnl_usd: number; open: number };
 /** A pick's own paper trades now (18 Nov): its closed record since the paper desk started it, and its open trades. */
@@ -591,8 +593,8 @@ const ACTED = new Set(["open", "entering", "closing", "closed", "waiting", "pend
  *   - paper trades from before the start, unless one is still open or this desk acted on it.
  *  Each strategy's paper record is counted from the paper trades kept. The server lists only its latest, so once the
  *  oldest listed is after the start the record covers those only (partial). Real trades, results, switches and lots
- *  are this desk's own from the start, and stay as they are. */
-function freshStatus(s: LiveStatus): LiveStatus {
+ *  are this desk's own from the start, and stay as they are. Also the Delta page's Total strategies tab's (10 Dec 2026). */
+export function freshStatus(s: LiveStatus): LiveStatus {
   const from = (Date.parse(s.picked_at) || 0) / 1000;
   const all = s.signals ?? [];
   const signals = s.signals ? s.signals.filter((x) => x.open || x.entry_t >= from || ACTED.has(x.desk.status)) : s.signals;
@@ -1099,7 +1101,7 @@ const COL_ORDER: Record<ColOrder, ColGroup[]> = {
 export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, saved, ask, pendingRisk, busy, msg, onToggle,
   onShadow, onFlatten, onRisk, onSubmitPin, onCancel, onForgetPin, intro, onPick, pickBusy = null, pendingPick = null, pickMsg = null, notes = null, onNote, noteBusy = null,
   noteMax = 1000, scope = null, cols = "classic", onCloseTrade, closeBusy = null, closeMsg = null, onBookClosed,
-  bookBusy = null, alsoOn = null }: {
+  bookBusy = null, alsoOn = null, addTo = null }: {
   s: LiveStatus; now: number; pin: string; setPin: (v: string) => void; remember: boolean; setRemember: (v: boolean) => void;
   saved: boolean; ask: Ask; pendingRisk: number | "min" | null; busy: string | null; msg: string | null; onToggle: () => void;
   onShadow: () => void; onFlatten: () => void; onRisk: (r: number | "min") => void; onSubmitPin: () => void; onCancel: () => void;
@@ -1123,8 +1125,12 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   // the Main Desk's strategies also on the Premium Crypto or Premium Gold Desk, by acct|mkt (9 Dec 2026): each is
   // labelled under its name in the strategies table; absent, no label
   alsoOn?: Record<string, AlsoOn[]> | null;
+  // the desks a strategy can be added to from its row (10 Dec 2026, the owner: the Delta page's Main Desk offers the
+  // Premium Gold Desk for gold, the Premium Crypto Desk for crypto); absent, no control
+  addTo?: PageDeskKey[] | null;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const pagePicks = usePagePicks(!!addTo?.length);      // what those desks list, read once for every row (DeltaAddPick)
   const isLive = s.mode === "live";
   const pinNeeded = s.pin_required !== false;     // an older server, or one with PREMIUM_LIVE_REQUIRE_PIN=1
   const m = MODE[s.mode] ?? MODE.off;
@@ -1821,6 +1827,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     {p.src === "gold_sf" ? <span className="ld-chip ld-chip-src">Strategy Factory</span> : null}
                     <div className="ld-sub">{p.name}</div>
                     {alsoOn ? <AlsoOnTags list={alsoOn[key]} /> : null}
+                    {addTo?.length ? <DeltaAddPick strategyKey={key} mkt={p.mkt} name={p.name} targets={addTo} pagePicks={pagePicks} /> : null}
                     {notes && onNote ? <NoteCtl note={notes[key]} max={noteMax} busy={noteBusy === key} onSave={(v) => onNote(p, v)} /> : null}
                     {showDays ? (
                       <button type="button" className="ld-dbd"
@@ -2524,7 +2531,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
 }
 
 export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic", fresh = false,
-  alsoOn = null }: {
+  alsoOn = null, addTo = null }: {
   desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01"
     | "premium_crypto_desk" | "premium_gold_desk"; intro?: ReactNode;
   // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
@@ -2535,7 +2542,9 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
   // the desk's own data only, from its start (9 Dec 2026, freshStatus): the Premium Crypto and Premium Gold Desk tabs
   fresh?: boolean;
   // the Main Desk's strategies also on the Premium Crypto or Premium Gold Desk, labelled under their names (9 Dec 2026)
-  alsoOn?: Record<string, AlsoOn[]> | null }) {
+  alsoOn?: Record<string, AlsoOn[]> | null;
+  // the desks each strategy can be added to from its row (10 Dec 2026): the Delta page's Main Desk only
+  addTo?: PageDeskKey[] | null }) {
   // the gold desk keeps the original routes (they work on every server build); other desks use /live/desk/{desk}
   const base = desk === "gold" ? "/api/premium-paper/live" : `/api/premium-paper/live/desk/${desk}`;
   const [s, setS] = useState<LiveStatus | null>(null);
@@ -2836,5 +2845,5 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     notes={notes} onNote={onNote} noteBusy={noteBusy} noteMax={noteMax}
     scope={scoped ? { ...scoped.info, onMain } : null} cols={cols}
     onCloseTrade={cols === "delta" ? onCloseTrade : undefined} closeBusy={closeBusy} closeMsg={closeMsg}
-    onBookClosed={cols === "delta" ? onBookClosed : undefined} bookBusy={bookBusy} alsoOn={alsoOn} />;
+    onBookClosed={cols === "delta" ? onBookClosed : undefined} bookBusy={bookBusy} alsoOn={alsoOn} addTo={addTo} />;
 }

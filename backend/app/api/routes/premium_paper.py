@@ -22,6 +22,11 @@
        trade on it, on every desk, booked closed with no order
   POST /api/premium-paper/live/books/match       {"product", "side", "size", "confirm"}: ONE market order on Delta for
        the difference, so the account holds what every desk's open trades hold (reduce-only when it only reduces)
+  GET  /api/premium-paper/live/page-picks        the three desks a strategy is added to from the Premium Strategies page
+       (gold, premium_gold_desk, premium_crypto_desk) and every Premium book each lists (10 Dec 2026)
+  POST /api/premium-paper/live/desk/{desk}/add-pick     {"key": "acct|mkt", "confirm": "REAL MONEY", "contracts"?}: a
+       Premium paper book added to that desk from the page; real money from the desk's next pass
+  POST /api/premium-paper/live/desk/{desk}/remove-pick  {"key"}: one the page added, taken off (none open there)
   GET  /api/premium-paper/live/notes/{desk}      each strategy's own note, {"notes": {"acct|mkt": {"text", "at"}}}
   POST /api/premium-paper/live/notes/{desk}      {"key": "acct|mkt", "text"}: set one (at most NOTE_MAX characters; an empty
        text removes it). Notes are the owner's words only: kept apart from the desks' state, never read by the engine.
@@ -239,6 +244,36 @@ async def live_desk_pick(desk: str, payload: dict = Body(...), _user: dict = Dep
     r = await premium_live.set_pick(payload.get("key"), payload.get("contracts"), payload.get("on"), payload.get("pin"),
                                     payload.get("confirm"), desk=desk)
     return {**r, "status": await premium_live.status(desk)}
+
+
+@router.get("/live/page-picks")
+async def live_page_picks(_user: dict = Depends(get_current_user)):
+    """What the Premium Strategies page reads to add a strategy (10 Dec 2026): the three desks that take one (the gold
+    desk, the Premium Gold Desk, the Premium Crypto Desk), each with its switch, products and every Premium book it lists
+    (lots, switch, added from the page or not). Read only."""
+    from app.services import premium_live
+    return await premium_live.page_picks()
+
+
+@router.post("/live/desk/{desk}/add-pick")
+async def live_desk_add_pick(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """A Premium paper book added to a desk from the Premium Strategies page (10 Dec 2026): {"key": "acct|mkt",
+    "confirm": "REAL MONEY", "contracts"?, "pin"?, "name"?}. Real money from the desk's next pass."""
+    from app.services import premium_live
+    _desk_or_404(desk)
+    r = await premium_live.add_pick(desk, payload.get("key"), payload.get("contracts"), payload.get("pin"),
+                                    payload.get("confirm"), payload.get("name"))
+    return {**r, "page": await premium_live.page_picks()}
+
+
+@router.post("/live/desk/{desk}/remove-pick")
+async def live_desk_remove_pick(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """A strategy the Premium Strategies page added, taken off the desk (10 Dec 2026): {"key": "acct|mkt"}. Refused for
+    the desk's own strategies and while a trade of it is open there."""
+    from app.services import premium_live
+    _desk_or_404(desk)
+    r = await premium_live.remove_pick(desk, payload.get("key"))
+    return {**r, "page": await premium_live.page_picks()}
 
 
 @router.post("/live/desk/{desk}/close")

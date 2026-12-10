@@ -11,6 +11,8 @@
 //
 //   * a bar above the table: Search, Performance, Date range, Win rate, Winning days %, Return %, Top rank, More filters
 //     (Avg daily return %, Trading days, Total trades, Profit factor, saved filter sets), Reset and Export;
+//   * on the Premium Strategies page only, Winning streak (10 Dec 2026, the owner's ask): 1 to 10 days, the strategies
+//     whose latest N day boxes in Daily performance are all green;
 //   * a filter button on every column head (Excel-style: >, <, >=, <=, =, between, has a value, no value; text: contains);
 //   * the active filters as removable chips with Clear all, and "Showing X of Y";
 //   * the last filters remembered per page and table, named filter sets saved per page.
@@ -92,7 +94,9 @@ function cellText(td: Element | null): string {
   const walk = (n: Node) => {
     if (n.nodeType === Node.TEXT_NODE) { s += n.textContent ?? ""; return; }
     if (!(n instanceof HTMLElement)) return;
-    if (n.hidden || n.hasAttribute("data-lbf-dl") || n.hasAttribute("data-lbf-btn") || n.tagName === "STYLE" || n.tagName === "svg") return;
+    // data-delta-add: a row's "+ Add to Delta Live" control (DeltaAddPick.tsx), not part of the strategy's name
+    if (n.hidden || n.hasAttribute("data-lbf-dl") || n.hasAttribute("data-lbf-btn") || n.hasAttribute("data-delta-add")
+      || n.tagName === "STYLE" || n.tagName === "svg") return;
     if (n.tagName === "BUTTON" && /^view all details$/i.test(n.textContent?.trim() ?? "")) return;
     n.childNodes.forEach(walk);
     if (n.tagName === "DIV" || n.tagName === "BR") s += " ";
@@ -142,13 +146,19 @@ type MetricKey = "win" | "wdays" | "ret" | "avgd" | "tdays" | "trades" | "pf";
 type F = {
   q: string; perf: Perf; range: RangeKey; from: string; to: string; top: number | null;
   m: Partial<Record<MetricKey, Thr>>; cols: Record<string, Thr>;
+  /** Winning streak: the latest this many days with a closed trade all in profit (Premium Strategies only) */
+  streak: number | null;
 };
-const EMPTY: F = { q: "", perf: "all", range: "all", from: "", to: "", top: null, m: {}, cols: {} };
+const EMPTY: F = { q: "", perf: "all", range: "all", from: "", to: "", top: null, m: {}, cols: {}, streak: null };
 
 const PERF: [Perf, string][] = [["all", "All"], ["profit", "Profitable"], ["loss", "Loss making"], ["flat", "Breakeven"], ["none", "No trades"]];
 const RANGES: [RangeKey, string][] = [["all", "All time"], ["today", "Today"], ["yesterday", "Yesterday"], ["7d", "Last 7 days"],
   ["15d", "Last 15 days"], ["30d", "Last 30 days"], ["3m", "Last 3 months"], ["6m", "Last 6 months"], ["custom", "Custom range"]];
 const TOPS = [5, 10, 25, 50, 100];
+const STREAKS = [1, 2, 3, 4, 5, 7, 10];
+/** Where the Winning streak filter shows: the Premium Strategies page (its sub-pages included). */
+const streakPage = () => window.location.pathname.startsWith("/premium-strategies");
+const streakText = (n: number) => `Winning streak ≥ ${n} day${n === 1 ? "" : "s"}`;
 
 const ge = (a: number): Thr => ({ op: "gte", a });
 // `short`: the dropdown's own name (shown while it is off) and the start of each choice
@@ -404,6 +414,18 @@ function traded(r: Row, rg: [string, string] | null, cols: Cols): boolean | null
   return rg ? r.days.some((d) => d.date >= rg[0] && d.date <= rg[1]) : r.days.length > 0;
 }
 
+/** A row's current winning streak: how many of its latest days with a closed trade (the last boxes of its Daily
+ *  performance, whatever the date range) were in profit, one after another; undefined while its days load, null when
+ *  the page holds no days for it. */
+function winStreak(r: Row): number | null | undefined {
+  if (r.dayState === "loading") return undefined;
+  if (r.dayState !== "ready" || !r.days) return null;
+  const ds = [...r.days].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  let n = 0;
+  for (let i = ds.length - 1; i >= 0 && ds[i].pnl > EPS; i -= 1) n += 1;
+  return n;
+}
+
 type Stats = {
   total: number; shown: number; loading: number; cur: "INR" | "USD";
   period: { from: string; to: string; traded: number; net: number; up: number; days: number } | null;
@@ -427,7 +449,7 @@ function isNumericCol(rows: Row[], c: ColInfo): boolean {
 }
 
 function activeCount(f: F): number {
-  return (f.q.trim() ? 1 : 0) + (f.perf !== "all" ? 1 : 0) + (rangeOf(f) ? 1 : 0) + (f.top ? 1 : 0)
+  return (f.q.trim() ? 1 : 0) + (f.perf !== "all" ? 1 : 0) + (rangeOf(f) ? 1 : 0) + (f.top ? 1 : 0) + (f.streak ? 1 : 0)
     + Object.values(f.m).filter(live).length + Object.values(f.cols).filter(live).length;
 }
 
@@ -453,7 +475,8 @@ const validF = (x: unknown): F | null => {
   if (!x || typeof x !== "object") return null;
   const f = { ...EMPTY, ...(x as Partial<F>) };
   if (typeof f.q !== "string" || !PERF.some(([k]) => k === f.perf) || !RANGES.some(([k]) => k === f.range)) return null;
-  return { ...f, m: { ...(f.m || {}) }, cols: { ...(f.cols || {}) } };
+  return { ...f, m: { ...(f.m || {}) }, cols: { ...(f.cols || {}) },
+    streak: typeof f.streak === "number" && STREAKS.includes(f.streak) && streakPage() ? f.streak : null };
 };
 
 /** The table's name for its saved filters: its columns, without the ones that appear once data loads. */
@@ -501,6 +524,7 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
   const [hasSource, setHasSource] = useState(false);
   const [sets, setSets] = useState<{ name: string; f: F }[]>(() => readJson<{ name: string; f: F }[]>(setsKey) ?? []);
   const [custom, setCustom] = useState<Partial<Record<MetricKey, boolean>>>({});
+  const streakHere = streakPage();
   const fRef = useRef(f);
   fRef.current = f;
   const handlers = useRef<{ col: (th: HTMLTableCellElement, btn: HTMLElement) => void; row: (tr: HTMLTableRowElement) => void }>({
@@ -596,6 +620,10 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
           }
         }
         for (const [k, t] of Object.entries(cur.m) as [MetricKey, Thr][]) if (live(t)) res.push(passThr(figure(r, k, rg, C), t));
+        if (cur.streak) {
+          const s = winStreak(r);
+          res.push(s === undefined ? undefined : s !== null && s >= cur.streak);
+        }
         if (cur.top) {
           const rk = figure(r, "rank", rg, C);
           res.push(rk === undefined ? undefined : rk !== null && rk <= cur.top);
@@ -775,6 +803,7 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
     const t = f.m[k];
     if (live(t)) chips.push({ key: k, text: `${METRICS[k].label} ${thrText(t, METRICS[k].unit)}`, clear: () => { setM(k, null); setCustom((c) => ({ ...c, [k]: false })); } });
   }
+  if (f.streak) chips.push({ key: "streak", text: streakText(f.streak), clear: () => set({ streak: null }) });
   if (f.top) chips.push({ key: "top", text: `Top ${f.top} by rank`, clear: () => set({ top: null }) });
   for (const [key, t] of Object.entries(f.cols)) {
     if (!live(t)) continue;
@@ -808,6 +837,14 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
           )}
         </span>
         {MAIN_METRICS.map(metricSelect)}
+        {streakHere && (
+          <select className={`lbf-sel lbf-streak${f.streak ? " on" : ""}`} aria-label="Winning streak" value={f.streak ?? ""}
+            title="The strategies whose latest N days in Daily performance (the days with a closed trade) were all in profit: green for the last N day boxes, the latest included. It reads the whole day-by-day record, whatever the date range."
+            onChange={(e) => set({ streak: e.target.value ? Number(e.target.value) : null })}>
+            <option value="">Winning streak: any</option>
+            {STREAKS.map((s) => <option key={s} value={s}>{streakText(s)}</option>)}
+          </select>
+        )}
         <select className={`lbf-sel${f.top ? " on" : ""}`} aria-label="Top rank" value={f.top ?? ""}
           title="The strategies ranked 1 to N by the table's Rank column (its order on the page when it has none)"
           onChange={(e) => set({ top: e.target.value ? Number(e.target.value) : null })}>
@@ -1029,6 +1066,7 @@ export default function LeaderboardTools() {
       .lbf-sel { height: 30px; padding: 0 4px; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--canvas-soft);
         color: var(--text-muted); font-size: 11.5px; font-weight: 700; cursor: pointer; max-width: 170px; }
       .lbf-sel.on { color: var(--purple); border-color: var(--purple); background: var(--purple-dim); }
+      .lbf-sel.lbf-streak { max-width: 200px; }
       .lbf-sel:focus-visible, .lbf-btn:focus-visible, .lbf-num:focus-visible { outline: 2px solid var(--purple); outline-offset: 1px; }
       .lbf-op { max-width: 86px; }
       .lbf-custom { display: inline-flex; align-items: center; gap: 4px; }

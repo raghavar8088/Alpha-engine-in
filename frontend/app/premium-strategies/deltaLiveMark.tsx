@@ -49,10 +49,18 @@ export function useDeltaPicks(market: string, enabled: boolean): DeltaPicks | nu
   useEffect(() => {
     if (!enabled || !DESKS_OF[market]) { setPicks(null); return; }
     let live = true;
-    const hit = cache[market];
-    if (!hit || Date.now() - hit.at > TTL_MS) cache[market] = { at: Date.now(), p: load(market) };
-    cache[market].p.then((m) => { if (live) setPicks(m); }).catch(() => { if (live) setPicks(null); });
-    return () => { live = false; };
+    let seq = 0;   // only the latest read's answer is shown
+    const read = () => {
+      const n = ++seq;
+      const hit = cache[market];
+      if (!hit || Date.now() - hit.at > TTL_MS) cache[market] = { at: Date.now(), p: load(market) };
+      cache[market].p.then((m) => { if (live && n === seq) setPicks(m); }).catch(() => { if (live && n === seq) setPicks(null); });
+    };
+    read();
+    // a strategy added to or removed from a desk on this page (DeltaAddPick.tsx, 10 Dec 2026): read the desks again now
+    const changed = () => { delete cache[market]; read(); };
+    window.addEventListener("delta-picks-changed", changed);
+    return () => { live = false; window.removeEventListener("delta-picks-changed", changed); };
   }, [market, enabled]);
   return picks;
 }

@@ -227,7 +227,7 @@ export default function PremiumStrategiesPage() {
         <Link href="/premium-strategies/intraday" prefetch={false} className="ps-tab">Premium Intraday Strategies</Link>
       </div>
 
-      {tab === "paper" && <PaperDesk summary={summary} error={error} />}
+      {tab === "paper" && <PaperDesk summary={summary} error={error} noOpen />}
       {tab === "gold" && (
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
@@ -795,6 +795,10 @@ export default function PremiumStrategiesPage() {
         .pd-name { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: var(--text); cursor: pointer; text-align: left;
                    white-space: normal; max-width: 330px; }
         .pd-name:hover { color: var(--purple); }
+        /* a strategy's row and name that open nothing (10 Dec 2026): text, not a button */
+        .pd-row.sg-still, .pd-name.sg-still { cursor: auto; }
+        .pd-name.sg-still { display: inline-block; }
+        .pd-name.sg-still:hover { color: var(--text); }
         .pd-id { font-weight: 800; color: var(--purple); margin-right: 2px; }
         .pd-sub { font-size: 11px; color: var(--text-faint); white-space: normal; max-width: 330px; margin-top: 2px; }
         .pd-mkts { white-space: normal !important; max-width: 170px; color: var(--text-muted) !important; text-align: left !important; }

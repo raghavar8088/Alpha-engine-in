@@ -60,13 +60,18 @@ export function useSubDeskTags(enabled = true): SubDeskTags | null {
   useEffect(() => {
     if (!enabled) { setTags(null); return; }
     let live = true;
+    let seq = 0;   // only the latest read's answer is shown
     const read = () => {
+      const n = ++seq;
       if (!cache || Date.now() - cache.at > TTL_MS) cache = { at: Date.now(), p: load() };
-      cache.p.then((m) => { if (live) setTags(m); }).catch(() => { if (live) setTags(null); });
+      cache.p.then((m) => { if (live && n === seq) setTags(m); }).catch(() => { if (live && n === seq) setTags(null); });
     };
     read();
     const t = setInterval(read, TTL_MS);
-    return () => { live = false; clearInterval(t); };
+    // a strategy added to or removed from a desk (DeltaAddPick.tsx, 10 Dec 2026): read both desks again now
+    const changed = () => { cache = null; read(); };
+    window.addEventListener("delta-picks-changed", changed);
+    return () => { live = false; clearInterval(t); window.removeEventListener("delta-picks-changed", changed); };
   }, [enabled]);
   return tags;
 }

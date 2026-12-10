@@ -17,6 +17,7 @@ import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type Ri
 import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
+import { DeltaAddPick, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
 
 type Feed = {
   source?: string; instrument?: string; last_t?: number | null; last_price?: number | null; last_session?: string;
@@ -290,11 +291,20 @@ function totalsOf(rows: { b: BookRow }[], positions: SegTrade[], recent: SegTrad
   return t;
 }
 
-function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, deltaPicks, subTags }: {
+// "+ Add to Delta Live" under a strategy (10 Dec 2026, the owner's ask; DeltaAddPick.tsx): on the Premium Strategies
+// page's Crypto and Gold boards, a gold strategy to the Main Desk's gold desk or the Premium Gold Desk, a crypto one to
+// the Premium Crypto Desk. Real money once added (the control asks first); a row of any other market shows nothing.
+const ADD_TO: Record<string, PageDeskKey[]> = {
+  XAUUSD: ["gold", "premium_gold_desk"], XAUTUSD: ["gold", "premium_gold_desk"],
+  BTCUSD: ["premium_crypto_desk"], ETHUSD: ["premium_crypto_desk"],
+};
+
+function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, deltaPicks, subTags, pagePicks }: {
   seg: SegId; summary: Summary; now: number; study: string; setStudy: (s: string) => void; initialOpen?: string | null;
   locked?: boolean;    // a study's own tab: this study only, no study filter (the gold study tabs, 1 Dec 2026)
   deltaPicks?: DeltaPicks | null;   // the Delta desks' picks by `${id}|${mkt}` (Crypto and Gold on Premium Strategies)
   subTags?: SubDeskTags | null;     // the same boards: the Premium Crypto / Premium Gold Desk's, by `${id}|${mkt}`
+  pagePicks?: PagePicks | null;     // the same boards: what the desks a row can be added to list (ADD_TO)
 }) {
   const status = summary.status as SegStatus;
   const def = SEG[seg];
@@ -429,7 +439,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         </div>
       )}
 
-      <GlassPanel title={locked ? `Strategies · ${studyLabel(study)}` : "Strategies"} note="ranked · click a row for its trades">
+      <GlassPanel title={locked ? `Strategies · ${studyLabel(study)}` : "Strategies"} note={daysFirst ? "ranked" : "ranked · click a row for its trades"}>
         <div className="ps-chips">
           {(["all", "active", "idle"] as const).map((k) => (
             <button key={k} className={`ps-chip${filter === k ? " on" : ""}`} onClick={() => setFilter(k)}>
@@ -461,15 +471,26 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                   // this market's trades of the strategy, by their session date (one read, shared by both places)
                   const dayCells = <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000} />;
                   return (
-                    <tr key={key} className={`pd-row${isOpen ? " on" : ""}`} onClick={() => setOpenKey(isOpen ? null : key)}>
+                    // Premium Strategies (10 Dec 2026, the owner: "disable this feature, not required"): a click on a row or
+                    // its name opens nothing there; a book opened from a link (initialOpen) still shows above the table.
+                    // Other boards keep the click.
+                    <tr key={key} className={`pd-row${isOpen ? " on" : ""}${daysFirst ? " sg-still" : ""}`}
+                      onClick={daysFirst ? undefined : () => setOpenKey(isOpen ? null : key)}>
                       <RiskRankTd board={board} id={key} />
                       <td>
-                        <button className="pd-name" aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpenKey(isOpen ? null : key); }}>
-                          <span className="pd-id">{id}</span> {acct?.name ?? ""}
-                        </button>
+                        {daysFirst ? (
+                          <span className="pd-name sg-still"><span className="pd-id">{id}</span> {acct?.name ?? ""}</span>
+                        ) : (
+                          <button className="pd-name" aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpenKey(isOpen ? null : key); }}>
+                            <span className="pd-id">{id}</span> {acct?.name ?? ""}
+                          </button>
+                        )}
                         <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter(Boolean).join(" · ")}</div>
                         <DeltaLiveTag listings={deltaPicks?.get(key)} />
                         <DeltaSubDeskTags list={subTags?.book.get(key)} />
+                        {pagePicks && ADD_TO[b.mkt] && (
+                          <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={ADD_TO[b.mkt]} pagePicks={pagePicks} />
+                        )}
                         <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -543,6 +564,8 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   const deltaPicks = useDeltaPicks(market, !!deltaLive);
   // "Also on Premium Crypto / Premium Gold Desk" (9 Dec 2026): the same boards, the two sub-account desks (DeltaSubDeskTag.tsx)
   const subTags = useSubDeskTags(!!deltaLive);
+  // "+ Add to Delta Live" (10 Dec 2026): the same boards, one read of the desks for every row (DeltaAddPick.tsx)
+  const pagePicks = usePagePicks(!!deltaLive);
   const segs = MARKET_SEGS[market];
   const [sub, setSub] = useState<SegId>(focus && segs.includes(focus.seg) ? focus.seg : segs[0]);
   // The study filter holds across Indian Market's sub-tabs, so a study opened from its own tab stays shown.
@@ -618,7 +641,7 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
           <SegmentView key={tabStudy ? `${seg}|${tabStudy}` : seg} seg={seg} summary={summary} now={now} study={tabStudy ?? study}
             setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabStudy} deltaPicks={deltaPicks}
-            subTags={subTags} />
+            subTags={subTags} pagePicks={pagePicks} />
         </>
       )}
       <style jsx global>{`
@@ -659,6 +682,10 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
         .sg-facts b { color: var(--text); font-weight: 800; }
         .sg-open-state { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); margin-bottom: 10px; }
         .sg-book-detail { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
+        /* Premium Strategies: the row and its name open nothing, so they look like text, not a button */
+        .pd-row.sg-still, .pd-name.sg-still { cursor: auto; }
+        .pd-name.sg-still { display: inline-block; }
+        .pd-name.sg-still:hover { color: var(--text); }
         @media (max-width: 640px) {
           .sg-status { min-width: 200px; }
         }

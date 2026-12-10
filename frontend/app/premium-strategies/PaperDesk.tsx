@@ -233,7 +233,12 @@ function AccountDetail({ a }: { a: Account }) {
   );
 }
 
-export default function PaperDesk({ summary, error }: { summary: Summary | null; error: string | null }) {
+export default function PaperDesk({ summary, error, noOpen }: {
+  summary: Summary | null; error: string | null;
+  // Premium Strategies (10 Dec 2026, the owner: "disable this feature, not required"): a click on a row or its name
+  // opens nothing and the page stays where it is, as on its market boards (Segments.tsx); View all details stays
+  noOpen?: boolean;
+}) {
   const [source, setSource] = useState("all");
   const [openId, setOpenId] = useState<string | null>(null);
   // "View all details": one account's day-by-day P&L analysis, over the page (DayByDay.tsx)
@@ -327,7 +332,7 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
         </div>
       )}
 
-      <GlassPanel title="Every strategy's account" note="ranked · click a row for its trades · click a heading to sort">
+      <GlassPanel title="Every strategy's account" note={noOpen ? "ranked · click a heading to sort" : "ranked · click a row for its trades · click a heading to sort"}>
         <div className="ps-chips">
           {["all", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_traderoom", "youtube_shortlist", "vwap", "booming_bulls", "youtube_top20", "crypto_playlist", "sniper_headshot", "youtube_channels11", "youtube_channels20", "liquidity_sweep"].map((k) => (
             <button key={k} className={`ps-chip${source === k ? " on" : ""}`} onClick={() => setSource(k)}>
@@ -347,12 +352,17 @@ export default function PaperDesk({ summary, error }: { summary: Summary | null;
                 const pnl = a.equity - a.capital;
                 const isOpen = openId === a.id;
                 return [
-                  <tr key={a.id} className={`pd-row${isOpen ? " on" : ""}`} onClick={() => setOpenId(isOpen ? null : a.id)}>
+                  <tr key={a.id} className={`pd-row${isOpen ? " on" : ""}${noOpen ? " sg-still" : ""}`}
+                    onClick={noOpen ? undefined : () => setOpenId(isOpen ? null : a.id)}>
                     <RiskRankTd board={board} id={a.id} />
                     <td>
-                      <button className="pd-name" aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpenId(isOpen ? null : a.id); }}>
-                        <span className="pd-id">{a.id}</span> {a.name}
-                      </button>
+                      {noOpen ? (
+                        <span className="pd-name sg-still"><span className="pd-id">{a.id}</span> {a.name}</span>
+                      ) : (
+                        <button className="pd-name" aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpenId(isOpen ? null : a.id); }}>
+                          <span className="pd-id">{a.id}</span> {a.name}
+                        </button>
+                      )}
                       <div className="pd-sub">{a.channel}</div>
                       <DeltaSubDeskTags list={subTags?.acct.get(a.id)} />
                       <button className="ps-chip dbd-open" title="Day-by-day P&L, cumulative curve, win rates, drawdown and projection"

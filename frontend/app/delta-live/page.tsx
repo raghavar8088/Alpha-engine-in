@@ -43,6 +43,10 @@
 // 8 Dec 2026 (the owner's ask): two more views, "Premium Crypto Desk" and "Premium Gold Desk" - real money, each on a
 // Delta sub-account of its own (SubDesk.tsx). Nothing above counts them: their accounts are not the one the six books
 // share. ?view=premium-crypto or premium-gold opens one; each tab shows once the server has its desk.
+// 10 Dec 2026 (the owner's asks): every strategies table of the Main Desk adds a strategy to the sub-account desk of its
+// market from its row (DeltaAddPick: gold to the Premium Gold Desk, crypto to the Premium Crypto Desk), and each desk
+// has a "Total strategies" tab (TotalStrategies.tsx): every strategy of its market on every desk that trades it, with
+// the live trades, read only. ?tab=total (with ?desk=gold for gold) opens it.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
@@ -60,11 +64,13 @@ import Conversion from "./Conversion";
 // 6 Dec 2026 (the owner's screenshot): the equity curves - all desks, the shown desk or set, a desk's views
 import EquityCurve, { addDays, type EqDay, type EqSeries, type EqStats } from "./EquityCurve";
 import { useDeskDayRows } from "../premium-strategies/deltaDays";
-import SubDesk, { SUB_DESKS, isSubView, useSubDesks, type SubView } from "./SubDesk";
+import SubDesk, { SUB_DESKS, isSubView, useSubDesks, type SubView, type SubKey } from "./SubDesk";
+import TotalStrategies, { totalUnique, type TotalDesk } from "./TotalStrategies";
+import type { PageDeskKey } from "../../components/DeltaAddPick";
 
 type DeskKey = "crypto" | "gold";
 type BookKey = DeskKey | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01";
-type GoldTab = "all" | "premium" | "set01" | ScopeKey;
+type GoldTab = "all" | "premium" | "set01" | ScopeKey | "total";
 const isScope = (t: string | null): t is ScopeKey => !!t && (SCOPE_KEYS as string[]).includes(t);
 // the four views' own lines at the top of their tab (29 Nov, evening)
 const SCOPE_INTRO: Record<ScopeKey, string> = {
@@ -201,6 +207,8 @@ export default function DeltaLiveTradingPage() {
       // ?tab=btc (eth, best-btc, best-eth) one of the bitcoin desk's (29 Nov, night)
       const v = sp.get("tab");
       if (isScope(v) && (SCOPES[v].desk === "gold" ? q === "gold" : q === "crypto" || !q)) { setDesk(SCOPES[v].desk); setTab(v); }
+      // ?tab=total opens the bitcoin desk's Total strategies tab, ?desk=gold&tab=total the gold desk's (10 Dec 2026)
+      if (v === "total" && (q === "gold" || q === "crypto" || !q)) { setDesk(q === "gold" ? "gold" : "crypto"); setTab("total"); }
       if (sp.get("view") === "tracker") setPageView("tracker");
       if (sp.get("view") === "conversion") setPageView("conversion");
       const sv = sp.get("view");
@@ -212,7 +220,7 @@ export default function DeltaLiveTradingPage() {
       const u = new URL(window.location.href);
       if (k === "crypto") u.searchParams.delete("desk"); else u.searchParams.set("desk", k);
       if (t === "premium" || t === "set01") u.searchParams.set("book", t); else u.searchParams.delete("book");
-      if (isScope(t) && SCOPES[t].desk === k) u.searchParams.set("tab", t); else u.searchParams.delete("tab");
+      if ((isScope(t) && SCOPES[t].desk === k) || t === "total") u.searchParams.set("tab", t); else u.searchParams.delete("tab");
       window.history.replaceState(null, "", u.toString());
     } catch { /* no URL */ }
   };
@@ -236,7 +244,18 @@ export default function DeltaLiveTradingPage() {
   // 8 Dec 2026: the two desks on Delta sub-accounts of their own, read apart from BOOKS (SubDesk.tsx); a tab shows once
   // the server has its desk (no flash of a tab an older server would then take away), its view only then
   const subDef = SUB_DESKS.find((x) => x.view === pageView) ?? null;
-  const subs = useSubDesks(subDef?.key ?? null);
+  // 10 Dec 2026: the Total strategies tab lists its market's sub-account desk too: read it as often as the six books
+  const totalSub: SubKey | null = pageView === "desks" && tab === "total"
+    ? (desk === "gold" ? "premium_gold_desk" : "premium_crypto_desk") : null;
+  const subs = useSubDesks(subDef?.key ?? totalSub);
+  // 10 Dec 2026: a strategy added to (or removed from) a sub-account desk from a row here: both desks read again, so
+  // their labels and the Total strategies tab show it at once
+  const subLoad = subs.load;
+  useEffect(() => {
+    const f = () => { for (const x of SUB_DESKS) void subLoad(x.key); };
+    window.addEventListener("delta-picks-changed", f);
+    return () => window.removeEventListener("delta-picks-changed", f);
+  }, [subLoad]);
   const subHas = (k: (typeof SUB_DESKS)[number]["key"]) => !!subs.st[k] || (!!subs.err[k] && subs.err[k] !== "Not Found");
   const subMissing = !!subDef && subs.err[subDef.key] === "Not Found";
   useEffect(() => {
@@ -258,6 +277,24 @@ export default function DeltaLiveTradingPage() {
     }
     return m;
   }, [subs.st]);
+  // 10 Dec 2026 (the owner): every strategies table of the Main Desk adds a strategy to its market's sub-account desk
+  const addTo: PageDeskKey[] = desk === "gold" ? ["premium_gold_desk"] : ["premium_crypto_desk"];
+  // ... and the Total strategies tab's desks: every desk that trades the shown desk's market, the sub-account one last
+  const tDesk = (k: BookKey): TotalDesk => ({ key: k, label: BOOKS.find((b) => b.key === k)?.label ?? k, s: st[k],
+    err: err[k], sub: false });
+  const tSub = (k: SubKey): TotalDesk => ({ key: k, label: SUB_DESKS.find((x) => x.key === k)?.label ?? k, s: subs.st[k],
+    err: subs.err[k], sub: true });
+  const totalDesks: TotalDesk[] = desk === "gold"
+    ? [tDesk("gold"), tDesk("premium_gold"), tDesk("premium_gold_set01"), tSub("premium_gold_desk")]
+    : [tDesk("crypto"), tDesk("premium_btc"), tDesk("premium_set01"), tSub("premium_crypto_desk")];
+  const totalN = totalUnique(totalDesks);
+  // a desk's name there opens its own tab (a sub-account desk: its view)
+  const openDesk = (k: string) => {
+    const x = SUB_DESKS.find((y) => y.key === k);
+    if (x) { chooseView(x.view); return; }
+    chooseTab(k === "premium_gold" || k === "premium_btc" ? "premium"
+      : k === "premium_set01" || k === "premium_gold_set01" ? "set01" : "all");
+  };
 
   // every real-money book on the account: the two desks and, from 24 Nov, the Premium Gold book (once the server has it)
   const both = BOOKS.map((d) => st[d.key]).filter((x): x is LiveStatus => !!x);
@@ -826,6 +863,12 @@ export default function DeltaLiveTradingPage() {
                 {SCOPES[k].label} <span className="dlx-book-n">{st.crypto ? scopePicks(st.crypto.picks, k).length : "…"}</span>
               </button>
             ))}
+            {/* 10 Dec 2026 (the owner): every crypto strategy on every desk that trades crypto, read only */}
+            <button type="button" role="tab" id="dlx-btc-total" aria-selected={tab === "total"} aria-controls="dlx-book-panel"
+              className={`dlx-book${tab === "total" ? " on" : ""}`} onClick={() => chooseTab("total")}
+              title="Every crypto strategy on every desk that trades crypto, each row naming its desk, with the live trades">
+              Total strategies <span className="dlx-book-n">{totalN ?? "…"}</span>
+            </button>
           </div>
         )}
         {desk === "gold" && (
@@ -854,10 +897,20 @@ export default function DeltaLiveTradingPage() {
                 {SCOPES[k].label} <span className="dlx-book-n">{st.gold ? scopePicks(st.gold.picks, k).length : "…"}</span>
               </button>
             ))}
+            {/* 10 Dec 2026 (the owner): every gold strategy on every desk that trades gold, read only */}
+            <button type="button" role="tab" id="dlx-book-total" aria-selected={tab === "total"} aria-controls="dlx-book-panel"
+              className={`dlx-book${tab === "total" ? " on" : ""}`} onClick={() => chooseTab("total")}
+              title="Every gold strategy on every desk that trades gold, each row naming its desk, with the live trades">
+              Total strategies <span className="dlx-book-n">{totalN ?? "…"}</span>
+            </button>
           </div>
         )}
         <div id="dlx-book-panel" role="tabpanel"
           aria-labelledby={desk === "gold" ? `dlx-book-${tab}` : `dlx-btc-${tab}`}>
+          {tab === "total" ? (
+            // 10 Dec 2026 (the owner): its own boxes, equity curve and tables, over every desk of the market
+            <TotalStrategies key={desk} market={desk} desks={totalDesks} now={now} addTo={addTo} onOpen={openDesk} />
+          ) : (<>
           {/* 6 Dec 2026 (the owner): this tab's equity curve - the desk or set at the strategy level, or a view's strategies */}
           <div className="dlx-eq">
             <EquityCurve key={`${desk}:${tab}`} title={eqTitle} series={viewSeries} why={eqWhy}
@@ -868,10 +921,11 @@ export default function DeltaLiveTradingPage() {
           </div>
           {scope ? (
             <LiveDelta key={`${desk}:${scope}`} desk={desk} scope={scope} intro={<>{SCOPE_INTRO[scope]}</>}
-              onMain={() => chooseTab("all")} cols="delta" alsoOn={alsoOn} />
+              onMain={() => chooseTab("all")} cols="delta" alsoOn={alsoOn} addTo={addTo} />
           ) : (
-            <LiveDelta key={view} desk={view} intro={<>{cur.intro}</>} cols="delta" alsoOn={alsoOn} />
+            <LiveDelta key={view} desk={view} intro={<>{cur.intro}</>} cols="delta" alsoOn={alsoOn} addTo={addTo} />
           )}
+          </>)}
         </div>
       </div>
 
