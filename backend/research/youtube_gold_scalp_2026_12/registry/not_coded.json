@@ -1,0 +1,7 @@
+{
+ "_doc": "Why a video read as complete was not coded (the export shows the reason first).",
+ "IQbAYvr9JT4": {
+  "kind": "reserve",
+  "reason": "No timeframe, RSI length or confirmation-candle rule is stated in the video."
+ }
+}

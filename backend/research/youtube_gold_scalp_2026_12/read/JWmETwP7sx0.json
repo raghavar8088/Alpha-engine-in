@@ -1,0 +1,353 @@
+{
+ "video": "JWmETwP7sx0",
+ "channel": "The Forex Guide",
+ "title": "How to Short Gold Using VSA | Sell Side Scalping Strategy Part 2",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Entry, stop and exit are spoken for the sell side: in a bearish 1-minute structure a close above the last sell candle's high starts the retracement, the sell is a low-volume momentum candle closing below the low of that retracement's biggest-volume candle (and under the EMA 5), the stop goes above the high (the previous high when no new break of structure), out at 1:2. Whisper transcript with lost passages: the stop buffer is not restated, the 1:1 break-even is only begun, and no session is named.",
+ "gave": "a 1-minute gold sell scalp on volume: in a bearish structure, the up retracement's biggest-volume candle and a low-volume momentum close below its low and under the EMA 5, stop above the high (or the previous high), 1:2",
+ "strategies": [
+  {
+   "name": "1-minute VSA sell scalp: in a bearish structure a close above the last sell candle's high starts the retracement; a low-volume momentum candle closing below its biggest-volume candle's low and under the EMA 5; stop above the high (previous high without a new break of structure), 1:2",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "Volume",
+     "settings": "the chart's volume bars on the 1-minute XAUUSD chart of one named chart/broker feed (name garbled: 'daakaa aur nagaa chaart'), which he calls the standard volume; added from the indicator search"
+    },
+    {
+     "name": "EMA",
+     "settings": "5 ('the EMA 5 we turned on'); added as 'moving average exponential' from the indicator search"
+    }
+   ],
+   "summary": "The sell side of Part 1's volume scalp on the 1-minute gold chart. Sell only once the confirmed higher low has broken downside and price makes lower highs and lower lows, until price breaks its high. A retracement starts when a candle closes above the last sell candle's high; in it mark the biggest-volume candle and sell when a momentum candle on low volume breaks below its low and below the EMA 5; stop above the high (the previous high if price has not broken structure again), target 1:2.",
+   "long_entry": "not stated (the buy side is Part 1, 2mKEfO85D04)",
+   "short_entry": "1-minute structure bearish: the confirmed higher low broken downside, highs no longer breaking and lows breaking; sell only until price breaks its (lower) high. A retracement has started when a candle closes above the high of the last sell candle. In that retracement mark the candle with the biggest volume (in the example it is a buy candle). Sell when a momentum candle on low volume breaks below that candle's low and below the EMA 5. A break on high volume is not taken: wait for one more candle to break downside, or for the next retracement.",
+   "confirmation": "Momentum candle; low volume (not high volume); the EMA 5 'should also' be broken (the example has two candles closed below it) - 'in scalping you need only this much evidence'.",
+   "stop": "Above the high: above this high when price had made a break of structure; if it had not, at (above) the previous high. No buffer is restated in Part 2; example stops: 16 pips made 20, and 24-25 pips to the previous high.",
+   "target": "1:2 below.",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "He begins 'when your trade makes 1:1 ...' (13:06) but the rest is lost in the transcript; not stated in full in Part 2 (Part 1: compulsory at 1:1).",
+   "sizing": "not stated",
+   "session": "not stated in Part 2 (he says the strategies work 'at every time'); Part 1 names the New York session as the best time.",
+   "market_conditions": "A trending market (any good strategy works when the market trends); bearish 1-minute structure for sells.",
+   "avoid": "Selling after price has broken its high; a break made on high volume; for traders who mark levels, selling into a 15-minute or daily level just below; one VSA trade in the example is called not recommended (the reason is lost).",
+   "reentry": "Every new retracement (a close above the last sell candle's high) gives another sell; five entries in about an hour of the example, some open together.",
+   "max_trades": "not stated (five 1:2 trades in about one hour of the example)",
+   "risk_rules": "not stated",
+   "claims": "Five 1:2 trades possible in about one hour of one day this week; the average trade 48 pips (he rounds to 55); the first trade's 1:2 target 'hit so easily'; he says the strategies work on 1 minute and daily, at every time.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1 minute",
+     "tag": "E",
+     "text": "The method is a 1-minute, volume-based scalp (Part 1's method, here for sells).",
+     "quote": "kis tareeke se aap sirph van minit kee skailping karake voliyam bes paart van pahale aap jaroor dekh len",
+     "t": "00:00:00"
+    },
+    {
+     "kind": "filter",
+     "label": "trend side",
+     "tag": "E",
+     "text": "Sell-scalp only when the 1-minute trend is bearish at the time.",
+     "quote": "agar aapakaa van minit kaa vaktee tor par trend beerish chal rahaa hai to aap beerish skailping kar sakate hain",
+     "t": "00:01:00"
+    },
+    {
+     "kind": "setup",
+     "label": "turns bearish",
+     "tag": "E",
+     "text": "The bullish trend turns bearish when the confirmed higher low breaks downside.",
+     "quote": "jab aapakaa bulish trend chalate chalate beerish ho jab beerish kab hogaa jab aapakaa koee kanpharm haair lo brek hogaa daaunasaaid",
+     "t": "00:01:00"
+    },
+    {
+     "kind": "setup",
+     "label": "bearish structure",
+     "tag": "E",
+     "text": "After the break of structure price makes its lows: highs stop breaking and lows start breaking.",
+     "quote": "break of structure ke baad price ne apane low banaanaa shuroo kar dee hai high break honaa band ho gayaa hai aur low break honaa shuroo ho gayaa hai",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "setup",
+     "label": "lower high",
+     "tag": "I",
+     "text": "The lower high is the high made before price broke a previous low downside (the mirror of Part 1's confirmed higher low, shown on the chart).",
+     "quote": "yah isakaa logar haaee ban gayaa ek previous structure ko break kiyaa downside isakaa low break kar diyaa",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "filter",
+     "label": "stop selling",
+     "tag": "E",
+     "text": "Stay bearish and sell-scalp only until price breaks its high.",
+     "quote": "ab aap beerish rah sakate hain skailping tret kar sakate hain us vakt tak jab tak praais apanaa haaee brek naa kar de",
+     "t": "00:02:49"
+    },
+    {
+     "kind": "setup",
+     "label": "impulse",
+     "tag": "E",
+     "text": "The impulse wave is the big one that broke structure downside; the retracement wave after it is the one to watch.",
+     "quote": "yah inpals vev hai bare vaalee jisane strakchar brek kiyaa daaunasaaid yah ritresment kee vev aapane dekhanee hotee hai",
+     "t": "00:07:01"
+    },
+    {
+     "kind": "setup",
+     "label": "retracement",
+     "tag": "E",
+     "text": "A retracement has started when a candle breaks the high of the last sell candle.",
+     "quote": "priviyas jo aakharee kendal thee sel kee isakaa haaee brek ho gayaa matalab kiyaa ki ritresment staart ho gee hai",
+     "t": "00:11:00"
+    },
+    {
+     "kind": "setup",
+     "label": "close above",
+     "tag": "E",
+     "text": "The break is a candle closing above that last sell candle's high.",
+     "quote": "aakharee sel kee ke lie vaalee hai isake upar kendal kloj ho gaee hai yah ritresment aanaa shuroo ho gaee hai",
+     "t": "00:08:51"
+    },
+    {
+     "kind": "filter",
+     "label": "under the high",
+     "tag": "I",
+     "text": "In the example the retracement's buy candles did not break the previous high (the structure's high held while the sells were taken).",
+     "quote": "is pooree ritresment men jo paayaa kee kaindals banee hain inhonne privis haaee brek naheen kiyaa",
+     "t": "00:09:51"
+    },
+    {
+     "kind": "setup",
+     "label": "volume on",
+     "tag": "E",
+     "text": "Turn on the volume from the indicators, on one named chart whose volume he calls the standard volume to trade on (the chart's name is garbled).",
+     "quote": "isee kaa vaaliyam mere nijdeek staindard vaaliyam hai jis par ham bahut achchhee treding kar sakate hain",
+     "t": "00:05:28"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA on",
+     "tag": "E",
+     "text": "The second tool is the exponential moving average, the EMA 5 of Part 1.",
+     "quote": "yah men sarch karenge to yah muving evarij eksaponishal yahaan se aaun kar lenge",
+     "t": "00:05:28"
+    },
+    {
+     "kind": "setup",
+     "label": "volume candle",
+     "tag": "E",
+     "text": "The candle to watch is the biggest-volume candle of the retracement wave; its break downside gives the sell.",
+     "quote": "is ritresment kee vev thee isakaa sabase jo baraa vaalim thaa vo brek ho gayaa daaun saait",
+     "t": "00:15:02"
+    },
+    {
+     "kind": "setup",
+     "label": "buy candle",
+     "tag": "I",
+     "text": "The biggest-volume candle of the up retracement can be a buy candle.",
+     "quote": "dekhen naa sabase barhaa vaalim to yah thaa baaekaa",
+     "t": "00:16:56"
+    },
+    {
+     "kind": "entry",
+     "label": "low break",
+     "tag": "E",
+     "text": "Sell when the low of the biggest-volume candle breaks.",
+     "quote": "sabase baraa vaalim yah thaa isakaa lobrek ho gayaa aapakee ek aur sel ke intre aage yahaan se aap sel mentar honge",
+     "t": "00:17:44"
+    },
+    {
+     "kind": "entry",
+     "label": "momentum candle",
+     "tag": "E",
+     "text": "The breakout must be made by a momentum candle.",
+     "quote": "breakout aapane kaise dhoonaa hai pahale isakee cheej yah hotee hai ki momentum candle se hotaa hai theek hai jee momentum candle se breakout honaa chaahie",
+     "t": "00:07:01"
+    },
+    {
+     "kind": "filter",
+     "label": "low volume",
+     "tag": "E",
+     "text": "The breakout must come on low volume.",
+     "quote": "isamen ki lo vaalim se breakout honaa chaahie lo vaalim breakout honaa chaahie",
+     "t": "00:07:43"
+    },
+    {
+     "kind": "filter",
+     "label": "high volume",
+     "tag": "E",
+     "text": "A breakout on high volume is not taken: wait for one more candle to break downside.",
+     "quote": "haaee vaalim se breakout huaa hai abhee ham yahaan par vet karenge ki ek aur kendal neeche downside break ho jaae",
+     "t": "00:07:43"
+    },
+    {
+     "kind": "filter",
+     "label": "no trade",
+     "tag": "E",
+     "text": "A momentum break whose volume is big: stop there, no trade.",
+     "quote": "isakaa brek aaut hai vah to mentam karane se lekin vaalim barhaa ho gayaa to yahaan par ruk jaaenge koee tred naheen yahaan par",
+     "t": "00:16:56"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA 5 break",
+     "tag": "E",
+     "text": "The EMA 5 should also be broken downside (a proper break).",
+     "quote": "jo eme 5 hamane on kiyaa thaa naa isakaa bhee breakout honaa chaahi propar brek bhee kar diyaa daaunasaait",
+     "t": "00:07:43"
+    },
+    {
+     "kind": "entry",
+     "label": "evidence",
+     "tag": "E",
+     "text": "With the close below the EMA 5 as well, that is all the evidence a scalp needs.",
+     "quote": "isane ye men phaaiv jo thaa usake neeche bhee achchhaa brek aaut ek diyaa diyaa to skailiping men bas aapako itanaa hee evidens chaahie",
+     "t": "00:07:43"
+    },
+    {
+     "kind": "stop",
+     "label": "above the high",
+     "tag": "E",
+     "text": "Stop above this high when price had made a break of structure.",
+     "quote": "isee haaee ke opar stop lagaaenge kyonke brek aph stokchar isane kar diyaa thaa",
+     "t": "00:15:02"
+    },
+    {
+     "kind": "stop",
+     "label": "previous high",
+     "tag": "E",
+     "text": "If price had not broken structure, the stop goes to the previous high.",
+     "quote": "agar isane brek naheen kiyaa balake to aap isako pichhale vaale par haaee lagaa den pichhale haaee par aap isakaa stop le jaaen",
+     "t": "00:15:02"
+    },
+    {
+     "kind": "stop",
+     "label": "no new BOS",
+     "tag": "E",
+     "text": "Example: no new break of structure, so the stop goes above the previous high.",
+     "quote": "ab isane brek aap strakchar naheen kiyaa to jo preevis haaee thaa usake par stopras kar len",
+     "t": "00:17:44"
+    },
+    {
+     "kind": "stop",
+     "label": "stop size",
+     "tag": "I",
+     "text": "Example: a stop to the previous high measures 24 pips, taken as a 24-25 pip stop (shows his pip scale on gold).",
+     "quote": "prives haaee tak to yah 24 pip kar ban rahe chobis pachchhee staapras",
+     "t": "00:11:00"
+    },
+    {
+     "kind": "stop",
+     "label": "rounded stop",
+     "tag": "I",
+     "text": "First example: a 16-pip stop that he makes 20 (the words before it are lost).",
+     "quote": "jis tegaa par sirph solaa pips kaa stop rahaa saap isako 20 kar",
+     "t": "00:08:51"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Take the sell to 1:2 below.",
+     "quote": "isako bhee van desho too par leje neeche",
+     "t": "00:11:00"
+    },
+    {
+     "kind": "target",
+     "label": "1:2 hit",
+     "tag": "E",
+     "text": "The first trade's 1:2 target was hit.",
+     "quote": "jo pahalee tred aapane lee thee yah valee jisakaa apane van dish too taagit rakhaa thaa vo kitanee araam se hit ho gayaa",
+     "t": "00:13:06"
+    },
+    {
+     "kind": "management",
+     "label": "at 1:1",
+     "tag": "I",
+     "text": "He starts to add a step for when the trade reaches 1:1 (Part 1's break-even); the rest of the sentence is lost in the transcript.",
+     "quote": "ek baat main yaad naheen rahee jib ban rahee ho jaae yahaan tak aajae van dish van jab ban rahee aapake tred",
+     "t": "00:13:06"
+    },
+    {
+     "kind": "management",
+     "label": "re-entry",
+     "tag": "E",
+     "text": "When the next big-volume candle's low breaks, enter again: another short entry.",
+     "quote": "ab aap dubaar antree lenge yahaan se yah phir ek aur aapakee short antree rakh sakate hain",
+     "t": "00:12:06"
+    },
+    {
+     "kind": "filter",
+     "label": "not recommended",
+     "tag": "E",
+     "text": "One more trade that VSA allows in the example is not recommended (the reason is lost in the transcript).",
+     "quote": "veese yah bataataa hai ki aap yahaan se ek tred aur le sakate hain lekin main aapako yah naheen bataa rahaa hai aapake lie rikmenr naheen hai",
+     "t": "00:09:51"
+    },
+    {
+     "kind": "filter",
+     "label": "levels below",
+     "tag": "E",
+     "text": "Caution for traders who mark levels: a 15-minute or a daily level is coming just below.",
+     "quote": "neeche ko 15 mit kaa leval hai neeche ko delee kaa leval aa rahaa hai",
+     "t": "00:13:54"
+    },
+    {
+     "kind": "filter",
+     "label": "stop at level",
+     "tag": "E",
+     "text": "Knowing the level is there, such a trader stops himself from trading (selling) into it.",
+     "quote": "aapako pataa hogaa ki yah phlaan leval hai theek hai to aap khud rok jaaenge tred karane se",
+     "t": "00:13:54"
+    },
+    {
+     "kind": "timeframe",
+     "label": "every time",
+     "tag": "E",
+     "text": "He works gold on 1 minute and daily and says these strategies work 'at every time' (Part 2 names no session).",
+     "quote": "main kaam karataa hoon hameshaa gold pe aur usamen men van minit pe bhee karataa hoon",
+     "t": "00:18:51"
+    },
+    {
+     "kind": "filter",
+     "label": "gold bias",
+     "tag": "E",
+     "text": "Closing tip: gold is mostly bullish by nature, so he starts with buys; the rest of the tip is cut by a transcript loop.",
+     "quote": "gold ke saab se vah yah ki gold muslee bulish rahataa hai jyaadaa tar gold bulish hotaa hai",
+     "t": "00:19:51"
+    },
+    {
+     "kind": "risk",
+     "label": "example count",
+     "tag": "I",
+     "text": "Example frequency: five 1:2 trades in about one hour of the chart (not a cap).",
+     "quote": "ab yah paanch treds aapakee van disho too kee mumkin hai",
+     "t": "00:18:51"
+    }
+   ],
+   "gaps": [
+    "'Momentum candle' has no numbers (body size, allowed wick); Part 2 gives no definition",
+    "'Low volume' has no ratio; Part 2 only contrasts it with a high-volume break (Part 1 shows it smaller than the big-volume candle's)",
+    "After a high-volume break, 'wait for one more candle to break downside': whether that candle must close below the same big-volume candle's low or below the high-volume candle is not stated",
+    "Whether the EMA 5 break is required for sells: Part 2 says it 'should also' break and counts it in the evidence; Part 1 called the EMA optional",
+    "How 1-minute swing highs and lows (the lower high, the lower low) are marked is not defined; 'when price stops breaking its lows' is called a matter of experience",
+    "Stop buffer beyond the high not restated in Part 2 (Part 1: 5-7 pips); pips per $1 on gold never stated (example stops 16-25 pips, average trade 48-55 pips)",
+    "Which high when several exist: 'this high' after a break of structure, else 'the previous high'; the break of structure is not defined in numbers",
+    "Break-even at 1:1 only begun at 13:06 (the words are lost); partial booking not stated in Part 2",
+    "No session or trading window in Part 2 (Part 1: New York is the best time)",
+    "The 15-minute / daily level caution has no level definition (from another series)",
+    "Why one VSA trade at 09:51 is not recommended (the words are lost)",
+    "The closing tip that gold is mostly bullish (buys first, 5/15/30-minute bullish) is cut by a transcript loop: whether sells need higher-timeframe agreement is not stated",
+    "The named chart whose volume he reads is garbled ('daakaa aur nagaa chaart'); tick or traded volume is not said; the desk's volume is a different feed",
+    "Maximum number of open trades and position size"
+   ],
+   "similar_existing": [],
+   "similar_note": "No existing gold book triggers on volume (nearest in shape: 1-minute pull back scalps such as TLB-01). Against a mirror of Part 1 (2mKEfO85D04): (1) the EMA 5 is stated as a condition ('should also' break, part of 'all the evidence') where Part 1 called it optional; (2) a break on high volume is explicitly skipped - wait for one more candle to break, or the next retracement - where Part 1 only waited out a big-wick break; (3) the stop is above 'this high' after a break of structure, else above the previous high, with no buffer restated (Part 1: 5-7 pips under the low); (4) no session (Part 1: New York best); (5) break-even at 1:1 is only begun (words lost); (6) new cautions: do not sell into a 15-minute or daily level just below (for level markers), one VSA trade called not recommended (reason lost), and a closing tip that gold is mostly bullish so he starts with buys (cut by a loop). Structure (higher low broken downside, sell until the high breaks), the retracement trigger (close above the last sell candle's high), the biggest-volume candle, the momentum + low-volume close below its low and the 1:2 target mirror Part 1."
+  }
+ ]
+}

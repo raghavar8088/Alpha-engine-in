@@ -211,6 +211,9 @@ def _start_of(mk: str, acct=None) -> datetime:
             import settings as _ST
             return datetime.fromtimestamp(_ST.YC6B_START_T, timezone.utc)
         return datetime.fromtimestamp(YC6_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "YGS", None):   # gold scalping list: its set's start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.ygs_start(getattr(C, "YGS_SET", {}).get(acct.id, 1))[0], timezone.utc)
     if acct is not None and acct.source == getattr(C, "YG100", None):
         return datetime.fromtimestamp(YG100_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "YG50", None):
@@ -275,7 +278,7 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
         if fd["state"] != "live":
             why += f" Its feed: {fd.get('short') or fd['reason']}"
         return "in trade", why
-    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None))
+    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None))
     if fd["state"] != "live":
         if yc2 and fd["state"] == "closed":
             return "armed", f"Armed — waiting for market open. {fd.get('short') or fd['reason']}"
@@ -349,7 +352,7 @@ def _refresh(db, group: str, info: dict) -> None:
             s = stats.get(key, blank)
             fid = FEED_OF.get(mk, mk)
             state, why = _book_state(a, mk, key, s, feeds.get(fid), signals.get(key) or {}, errors, rec, now)
-            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None)):
+            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None)):
                 sg = signals.get(key) or {}
                 extra = {"signal": {k: sg.get(k) for k in ("last_t", "today", "taken", "why", "n_today")}}
             else:

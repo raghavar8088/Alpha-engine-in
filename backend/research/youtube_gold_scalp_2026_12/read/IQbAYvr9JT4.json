@@ -1,0 +1,71 @@
+{
+  "video": "IQbAYvr9JT4",
+  "channel": "RSI Pro",
+  "title": "🟢Liquidity Sweep + RSI: The Gold Reversal Setup You Need to Know",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (11 min). All three rules are spoken for both sides: in the trend, price breaks a previous low (high) and quickly comes back above (below) it with an RSI divergence, then a bullish (bearish) confirmation candle closes and the trade is entered at the next candle's open; stop below (above) the sweep low (high); target a fixed 1:2. No timeframe, RSI length or EMA length is stated, and the confirmation-candle rules are left to a separate video, so those go to gaps.",
+  "gave": "A gold liquidity-sweep reversal: previous swing low (high) swept and reclaimed, RSI regular divergence, trend by higher highs / higher lows or an EMA, a confirmation candle close, entry at the next open, stop past the sweep extreme, 1:2.",
+  "strategies": [
+    {
+      "name": "Gold liquidity sweep of a previous low (high) closing back inside with an RSI divergence, in the trend (structure or EMA side); a bullish (bearish) confirmation candle, in at the next open; stop past the sweep, 1:2",
+      "category": "smc",
+      "timeframes": ["not stated"],
+      "indicators": [
+        {"name": "RSI", "settings": "not stated (length and source never given in this video)"},
+        {"name": "EMA", "settings": "optional trend filter, length not stated"}
+      ],
+      "summary": "Trade only with the overall trend (higher highs and higher lows, or price above an EMA for buys). When gold pulls back to a previous low, breaks below it and quickly moves back above it while RSI makes a higher low against price's lower low, wait for a bullish confirmation candle to close and buy at the next candle's open. Stop below the sweep low, target 1:2; sells are the mirror.",
+      "long_entry": "Uptrend (higher highs and higher lows, or price above the EMA); price pulls back to a previous low, breaks below it and quickly moves back above it; price makes a lower low while RSI makes a higher low (bullish divergence); after price is back above the previous low a bullish confirmation candle closes; enter at the open of the next candle.",
+      "short_entry": "Downtrend (lower highs and lower lows, or price below the EMA); price pulls back to a previous high, breaks above it and quickly moves back below it; price makes a higher high while RSI makes a lower high (bearish divergence); a bearish confirmation candle closes; enter at the open of the next candle.",
+      "confirmation": "A bullish (bearish) confirmation candle closing after price is back inside; its rules are in a separate video (not defined here). The quiz describes the bullish candle as closing 'above the previous high'.",
+      "stop": "Below the sweep low for buys; above the sweep high for sells.",
+      "target": "Fixed risk-to-reward 1:2.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trade with the overall trend: market structure (higher highs / higher lows) or, for less experienced traders, price above / below an EMA.",
+      "avoid": "A break that closes beyond the level and keeps going (no rejection); a sweep without RSI divergence (RSI also makes a new extreme); a messy sideways market with price moving above and below several nearby highs and lows.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "none (examples reach the 1:2 target)",
+      "rules": [
+        {"kind": "filter", "label": "Uptrend", "tag": "E", "text": "For buys the overall trend must be up: higher highs and higher lows.", "quote": "First, we want to see an overall uptrend. Price is making higher highs and higher lows showing that buyers are in control.", "t": "00:04:58"},
+        {"kind": "filter", "label": "EMA filter", "tag": "E", "text": "An EMA may be used as the trend filter: price above it means look for buys.", "quote": "you can use an EMA as a simple trend filter. If price is above the EMA, we'll look for bullish setups.", "t": "00:04:58"},
+        {"kind": "setup", "label": "Sweep low", "tag": "E", "text": "Price breaks below a previous low and, instead of continuing, quickly moves back above it.", "quote": "Price breaks below this low, which may look like a bearish breakout. But, instead of continuing lower, price quickly moves back above the previous low.", "t": "00:05:38"},
+        {"kind": "setup", "label": "Bull divergence", "tag": "E", "text": "Price makes a lower low while RSI makes a higher low (bullish RSI divergence).", "quote": "Price has made a new lower low, but RSI makes a higher low. This creates a bullish RSI divergence.", "t": "00:05:38"},
+        {"kind": "entry", "label": "Confirm candle", "tag": "E", "text": "After price is back above the previous low, wait for a bullish confirmation candle to close.", "quote": "After price moves back above the previous low, we wait for a bullish confirmation candle to close.", "t": "00:05:38"},
+        {"kind": "entry", "label": "Long entry", "tag": "E", "text": "Buy at the open of the candle after the confirmation candle closes.", "quote": "Once the confirmation candle closes, we can consider a long entry at the open of the next candle.", "t": "00:06:24"},
+        {"kind": "stop", "label": "Long stop", "tag": "E", "text": "Stop below the sweep low.", "quote": "For risk management, the stop loss can be placed below the sweep low.", "t": "00:06:24"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target a fixed risk-to-reward of 1:2.", "quote": "For the target, we can use a fixed risk-to-reward ratio, such as 1:2.", "t": "00:06:24"},
+        {"kind": "filter", "label": "Short filter", "tag": "E", "text": "With the EMA filter, price below the EMA means look for sells.", "quote": "If you're using an EMA as a trend filter, and price is below the EMA, we'll look for bearish setups.", "t": "00:07:06"},
+        {"kind": "setup", "label": "Sweep high", "tag": "E", "text": "Price breaks above a previous high and quickly moves back below it.", "quote": "Price breaks above this high, which may look like a bullish breakout. But, instead of continuing higher, price quickly moves back below the previous high.", "t": "00:07:06"},
+        {"kind": "setup", "label": "Bear divergence", "tag": "E", "text": "Price makes a higher high while RSI makes a lower high (bearish RSI divergence).", "quote": "but RSI makes a lower high. This creates a bearish RSI divergence.", "t": "00:07:47"},
+        {"kind": "entry", "label": "Short entry", "tag": "E", "text": "Wait for a bearish confirmation candle to close, then sell at the next candle's open.", "quote": "we wait for a bearish confirmation candle to close. Once the confirmation candle closes, we can consider a short entry at the open of the next candle.", "t": "00:07:47"},
+        {"kind": "stop", "label": "Short stop", "tag": "E", "text": "Stop above the sweep high.", "quote": "For risk management, the stop loss can be placed above the sweep high.", "t": "00:07:47"},
+        {"kind": "target", "label": "Short 1:2", "tag": "E", "text": "Short target is also a fixed 1:2.", "quote": "And for the target, we can use a fixed risk to reward ratio such as 1:2.", "t": "00:07:47"},
+        {"kind": "filter", "label": "No acceptance", "tag": "E", "text": "Skip when price closes beyond the level and keeps making new highs (lows): no rejection.", "quote": "gold breaks above the previous high, closes above it, and continues making higher highs. That's not kind of rejection we are looking for.", "t": "00:08:27"},
+        {"kind": "filter", "label": "Need divergence", "tag": "E", "text": "Skip a sweep where RSI also makes a new extreme (no divergence).", "quote": "If price sweeps a high, but RSI also makes a stronger new high, we don't have the bearish divergence we are looking for.", "t": "00:09:09"},
+        {"kind": "filter", "label": "No chop", "tag": "E", "text": "Skip messy sideways markets where price keeps moving above and below nearby highs and lows.", "quote": "If price keeps moving above and below several nearby highs and lows, the chart can become full of weak and conflicting signals.", "t": "00:09:09"}
+      ],
+      "gaps": [
+        "Timeframe is never stated (only 'gold'); the channel's other gold videos use 1-5 minute charts",
+        "RSI length and source are not stated in this video",
+        "Trend filter: market structure (higher highs / higher lows) is the main rule, an EMA is offered for less experienced traders; the EMA length is not stated",
+        "What counts as a 'previous low / high' (swing definition, lookback) is not defined",
+        "'Quickly moves back above' - how many bars, and whether a candle close back above the level is required",
+        "The confirmation candle's rules are left to a separate video; here it is only 'a bullish (bearish) confirmation candle'. The quiz adds 'closes above the previous high', which could mean the previous candle's high",
+        "Which RSI points form the divergence (RSI at the sweep low vs RSI at the swept low) and how many bars apart",
+        "How many bars after the sweep the confirmation candle may come",
+        "Stop buffer beyond the sweep low / high",
+        "'Messy sideways market' is not quantified",
+        "No session or hours"
+      ],
+      "similar_existing": ["PT-02", "TC-11", "XI-11", "SB-06"],
+      "similar_note": "Close to PT-02 (RSI divergence + engulfing with the 1-hour trend, 2R) and TC-11 (RSI divergence, close beyond the high between the swings, 2R); differs by requiring a sweep of the previous swing low (high) that comes back inside, an EMA / structure trend filter, an undefined confirmation candle with entry at the next open, a stop past the sweep extreme, and no stated timeframe. SB-06 is a sweep without the RSI divergence; XI-11 is 1-hour divergence targeting the previous swing."
+    }
+  ]
+}

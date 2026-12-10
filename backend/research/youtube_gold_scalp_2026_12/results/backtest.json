@@ -1,0 +1,1249 @@
+{
+ "strategies": {
+  "GS01-1": {
+   "trades": 4524,
+   "capital": 1000000.0,
+   "equity": 0.0,
+   "net": -1000000.0,
+   "gross": -199223.0,
+   "charges": 800777.0,
+   "return_pct": -100.0,
+   "capped_trades": 462,
+   "days": 1291,
+   "from": "2021-10-18",
+   "to": "2026-10-16",
+   "ranked": true,
+   "wins": 980,
+   "losses": 3544,
+   "win_rate": 21.7,
+   "pf": 0.35,
+   "avg_r": -0.477,
+   "expectancy": -221.0,
+   "t_stat": -27.59,
+   "avg_win_r": 1.51,
+   "avg_loss_r": -1.03,
+   "payoff": 1.47,
+   "cost_r": 0.361,
+   "max_dd_pct": 100.0,
+   "max_dd_rs": 1000000.0,
+   "max_wins_row": 4,
+   "max_losses_row": 31,
+   "trading_days": 1159,
+   "profit_days": 281,
+   "day_win_rate": 24.2,
+   "avg_day_pnl": -863.0,
+   "avg_day_ret_pct": -1.5555,
+   "avg_month_ret_pct": -27.69,
+   "pos_months": 0,
+   "months": 61,
+   "cagr_pct": -98.21,
+   "sharpe": -10.57,
+   "sortino": -7.66,
+   "recovery": -1.0,
+   "avg_hold_min": 63.0,
+   "trades_per_day": 3.5,
+   "by_year": {
+    "2021": {
+     "trades": 169,
+     "win_rate": 23.1,
+     "avg_r": -0.559,
+     "pf": 0.35,
+     "pnl": -581866.0,
+     "return_pct": -58.19
+    },
+    "2022": {
+     "trades": 952,
+     "win_rate": 21.7,
+     "avg_r": -0.501,
+     "pf": 0.35,
+     "pnl": -414199.0,
+     "return_pct": -99.06
+    },
+    "2023": {
+     "trades": 511,
+     "win_rate": 22.1,
+     "avg_r": -0.611,
+     "pf": 0.38,
+     "pnl": -3689.0,
+     "return_pct": -93.76
+    },
+    "2024": {
+     "trades": 1007,
+     "win_rate": 22.2,
+     "avg_r": -0.507,
+     "pf": 0.41,
+     "pnl": -243.0,
+     "return_pct": -99.12
+    },
+    "2025": {
+     "trades": 1021,
+     "win_rate": 22.6,
+     "avg_r": -0.379,
+     "pf": 0.46,
+     "pnl": -2.0,
+     "return_pct": -97.67
+    },
+    "2026": {
+     "trades": 864,
+     "win_rate": 19.2,
+     "avg_r": -0.436,
+     "pf": 0.32,
+     "pnl": -0.0,
+     "return_pct": -97.77
+    }
+   },
+   "by_trend": {
+    "bull": {
+     "trades": 2084,
+     "win_rate": 22.1,
+     "avg_r": -0.416,
+     "pf": 0.48,
+     "pnl": -99424.0
+    },
+    "bear": {
+     "trades": 594,
+     "win_rate": 23.9,
+     "avg_r": -0.38,
+     "pf": 0.44,
+     "pnl": -33278.0
+    },
+    "sideways": {
+     "trades": 1846,
+     "win_rate": 20.5,
+     "avg_r": -0.578,
+     "pf": 0.33,
+     "pnl": -867298.0
+    }
+   },
+   "by_vol": {
+    "high": {
+     "trades": 1588,
+     "win_rate": 20.4,
+     "avg_r": -0.435,
+     "pf": 0.45,
+     "pnl": -83251.0
+    },
+    "normal": {
+     "trades": 2736,
+     "win_rate": 22.3,
+     "avg_r": -0.485,
+     "pf": 0.34,
+     "pnl": -914846.0
+    },
+    "low": {
+     "trades": 200,
+     "win_rate": 23.5,
+     "avg_r": -0.701,
+     "pf": 0.29,
+     "pnl": -1903.0
+    }
+   },
+   "by_session": {
+    "Asia (17:00-03:00 New York)": {
+     "trades": 1475,
+     "win_rate": 21.7,
+     "avg_r": -0.493,
+     "pf": 0.36,
+     "pnl": -308648.0
+    },
+    "London (03:00-08:00)": {
+     "trades": 1078,
+     "win_rate": 17.6,
+     "avg_r": -0.544,
+     "pf": 0.28,
+     "pnl": -327271.0
+    },
+    "New York (08:00-17:00)": {
+     "trades": 1971,
+     "win_rate": 23.8,
+     "avg_r": -0.428,
+     "pf": 0.39,
+     "pnl": -364081.0
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 2379,
+     "win_rate": 22.0,
+     "avg_r": -0.467,
+     "pf": 0.38,
+     "pnl": -477334.0
+    },
+    "short": {
+     "trades": 2145,
+     "win_rate": 21.3,
+     "avg_r": -0.488,
+     "pf": 0.32,
+     "pnl": -522666.0
+    }
+   },
+   "exits": {
+    "be_stop": 858,
+    "stop": 2497,
+    "target": 785,
+    "time": 384
+   },
+   "signals": 6682,
+   "rejects": {
+    "after_forced_exit": 6,
+    "position_open": 858
+   },
+   "publication": {
+    "published": "2024-12-27",
+    "before": {
+     "trades": 2627,
+     "win_rate": 22.0,
+     "avg_r": -0.532,
+     "pf": 0.35,
+     "pnl": -999998.0
+    },
+    "after": {
+     "trades": 1897,
+     "win_rate": 21.2,
+     "avg_r": -0.401,
+     "pf": 0.49,
+     "pnl": -2.0
+    }
+   }
+  },
+  "GS04-1": {
+   "trades": 10341,
+   "capital": 1000000.0,
+   "equity": 0.0,
+   "net": -1000000.0,
+   "gross": 125846.0,
+   "charges": 1125846.0,
+   "return_pct": -100.0,
+   "capped_trades": 6703,
+   "days": 1291,
+   "from": "2021-10-18",
+   "to": "2026-10-16",
+   "ranked": true,
+   "wins": 2306,
+   "losses": 8035,
+   "win_rate": 22.3,
+   "pf": 0.26,
+   "avg_r": -1.25,
+   "expectancy": -97.0,
+   "t_stat": -48.82,
+   "avg_win_r": 1.33,
+   "avg_loss_r": -1.99,
+   "payoff": 0.67,
+   "cost_r": 1.286,
+   "max_dd_pct": 100.0,
+   "max_dd_rs": 1005669.0,
+   "max_wins_row": 8,
+   "max_losses_row": 38,
+   "trading_days": 1161,
+   "profit_days": 91,
+   "day_win_rate": 7.8,
+   "avg_day_pnl": -861.0,
+   "avg_day_ret_pct": -2.6451,
+   "avg_month_ret_pct": -33.62,
+   "pos_months": 0,
+   "months": 61,
+   "cagr_pct": -100.0,
+   "sharpe": -12.0,
+   "sortino": -8.76,
+   "recovery": -0.99,
+   "avg_hold_min": 9.1,
+   "trades_per_day": 8.01,
+   "by_year": {
+    "2021": {
+     "trades": 475,
+     "win_rate": 21.9,
+     "avg_r": -1.342,
+     "pf": 0.26,
+     "pnl": -944354.0,
+     "return_pct": -94.44
+    },
+    "2022": {
+     "trades": 2233,
+     "win_rate": 20.2,
+     "avg_r": -1.263,
+     "pf": 0.24,
+     "pnl": -55646.0,
+     "return_pct": -100.0
+    },
+    "2023": {
+     "trades": 1159,
+     "win_rate": 15.4,
+     "avg_r": -1.623,
+     "pf": 0.23,
+     "pnl": -0.0,
+     "return_pct": -99.97
+    },
+    "2024": {
+     "trades": 2205,
+     "win_rate": 21.4,
+     "avg_r": -1.276,
+     "pf": 0.25,
+     "pnl": -0.0,
+     "return_pct": -99.99
+    },
+    "2025": {
+     "trades": 2336,
+     "win_rate": 23.2,
+     "avg_r": -1.292,
+     "pf": 0.23,
+     "pnl": -0.0,
+     "return_pct": 0.0
+    },
+    "2026": {
+     "trades": 1933,
+     "win_rate": 28.9,
+     "avg_r": -0.909,
+     "pf": 0.52,
+     "pnl": -0.0,
+     "return_pct": 0.0
+    }
+   },
+   "by_trend": {
+    "bull": {
+     "trades": 4582,
+     "win_rate": 23.4,
+     "avg_r": -1.181,
+     "pf": 0.35,
+     "pnl": -7609.0
+    },
+    "bear": {
+     "trades": 1389,
+     "win_rate": 22.8,
+     "avg_r": -1.138,
+     "pf": 0.12,
+     "pnl": -208.0
+    },
+    "sideways": {
+     "trades": 4370,
+     "win_rate": 21.0,
+     "avg_r": -1.358,
+     "pf": 0.26,
+     "pnl": -992182.0
+    }
+   },
+   "by_vol": {
+    "high": {
+     "trades": 3737,
+     "win_rate": 25.0,
+     "avg_r": -1.118,
+     "pf": 0.32,
+     "pnl": -6012.0
+    },
+    "normal": {
+     "trades": 6179,
+     "win_rate": 21.4,
+     "avg_r": -1.293,
+     "pf": 0.26,
+     "pnl": -993988.0
+    },
+    "low": {
+     "trades": 425,
+     "win_rate": 12.0,
+     "avg_r": -1.788,
+     "pf": 0.11,
+     "pnl": -0.0
+    }
+   },
+   "by_session": {
+    "Asia (17:00-03:00 New York)": {
+     "trades": 4043,
+     "win_rate": 20.5,
+     "avg_r": -1.385,
+     "pf": 0.24,
+     "pnl": -400829.0
+    },
+    "London (03:00-08:00)": {
+     "trades": 2376,
+     "win_rate": 23.3,
+     "avg_r": -1.171,
+     "pf": 0.25,
+     "pnl": -219351.0
+    },
+    "New York (08:00-17:00)": {
+     "trades": 3922,
+     "win_rate": 23.5,
+     "avg_r": -1.159,
+     "pf": 0.27,
+     "pnl": -379820.0
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 5397,
+     "win_rate": 21.6,
+     "avg_r": -1.248,
+     "pf": 0.24,
+     "pnl": -532427.0
+    },
+    "short": {
+     "trades": 4944,
+     "win_rate": 23.1,
+     "avg_r": -1.252,
+     "pf": 0.27,
+     "pnl": -467573.0
+    }
+   },
+   "exits": {
+    "stop": 6717,
+    "target": 3559,
+    "time": 65
+   },
+   "signals": 14436,
+   "rejects": {
+    "after_forced_exit": 7,
+    "entry_beyond_stop": 16,
+    "entry_beyond_target": 680,
+    "position_open": 355
+   },
+   "publication": {
+    "published": "2026-08-14",
+    "before": {
+     "trades": 9900,
+     "win_rate": 22.2,
+     "avg_r": -1.255,
+     "pf": 0.26,
+     "pnl": -1000000.0
+    },
+    "after": {
+     "trades": 441,
+     "win_rate": 24.7,
+     "avg_r": -1.133,
+     "pf": 0.32,
+     "pnl": -0.0
+    }
+   }
+  },
+  "GS07-1": {
+   "trades": 84087,
+   "capital": 1000000.0,
+   "equity": 0.0,
+   "net": -1000000.0,
+   "gross": 223341.0,
+   "charges": 1223341.0,
+   "return_pct": -100.0,
+   "capped_trades": 40097,
+   "days": 1291,
+   "from": "2021-10-18",
+   "to": "2026-10-16",
+   "ranked": true,
+   "wins": 28785,
+   "losses": 55302,
+   "win_rate": 34.2,
+   "pf": 0.38,
+   "avg_r": -0.719,
+   "expectancy": -12.0,
+   "t_stat": -160.22,
+   "avg_win_r": 1.01,
+   "avg_loss_r": -1.62,
+   "payoff": 0.62,
+   "cost_r": 0.717,
+   "max_dd_pct": 100.0,
+   "max_dd_rs": 1000000.0,
+   "max_wins_row": 10,
+   "max_losses_row": 28,
+   "trading_days": 1162,
+   "profit_days": 7,
+   "day_win_rate": 0.6,
+   "avg_day_pnl": -861.0,
+   "avg_day_ret_pct": -2.3536,
+   "avg_month_ret_pct": -8.15,
+   "pos_months": 0,
+   "months": 61,
+   "cagr_pct": -100.0,
+   "sharpe": -4.06,
+   "sortino": -1.02,
+   "recovery": -1.0,
+   "avg_hold_min": 13.6,
+   "trades_per_day": 65.13,
+   "by_year": {
+    "2021": {
+     "trades": 3436,
+     "win_rate": 30.2,
+     "avg_r": -0.952,
+     "pf": 0.38,
+     "pnl": -1000000.0,
+     "return_pct": -100.0
+    },
+    "2022": {
+     "trades": 17964,
+     "win_rate": 32.8,
+     "avg_r": -0.794,
+     "pf": 0.27,
+     "pnl": -0.0,
+     "return_pct": -100.0
+    },
+    "2023": {
+     "trades": 8647,
+     "win_rate": 31.0,
+     "avg_r": -0.99,
+     "pf": 0.41,
+     "pnl": -0.0,
+     "return_pct": null
+    },
+    "2024": {
+     "trades": 18779,
+     "win_rate": 33.1,
+     "avg_r": -0.828,
+     "pf": 0.34,
+     "pnl": -0.0,
+     "return_pct": null
+    },
+    "2025": {
+     "trades": 19431,
+     "win_rate": 36.1,
+     "avg_r": -0.615,
+     "pf": 0.28,
+     "pnl": -0.0,
+     "return_pct": null
+    },
+    "2026": {
+     "trades": 15830,
+     "win_rate": 37.5,
+     "avg_r": -0.435,
+     "pf": 0.45,
+     "pnl": -0.0,
+     "return_pct": null
+    }
+   },
+   "by_trend": {
+    "bull": {
+     "trades": 39028,
+     "win_rate": 35.2,
+     "avg_r": -0.647,
+     "pf": 0.36,
+     "pnl": -0.0
+    },
+    "bear": {
+     "trades": 11549,
+     "win_rate": 34.7,
+     "avg_r": -0.652,
+     "pf": 0.33,
+     "pnl": -0.0
+    },
+    "sideways": {
+     "trades": 33510,
+     "win_rate": 33.0,
+     "avg_r": -0.827,
+     "pf": 0.38,
+     "pnl": -1000000.0
+    }
+   },
+   "by_vol": {
+    "high": {
+     "trades": 30219,
+     "win_rate": 35.5,
+     "avg_r": -0.581,
+     "pf": 0.48,
+     "pnl": -0.0
+    },
+    "normal": {
+     "trades": 50849,
+     "win_rate": 33.7,
+     "avg_r": -0.776,
+     "pf": 0.38,
+     "pnl": -1000000.0
+    },
+    "low": {
+     "trades": 3019,
+     "win_rate": 29.7,
+     "avg_r": -1.142,
+     "pf": 0.28,
+     "pnl": -0.0
+    }
+   },
+   "by_session": {
+    "Asia (17:00-03:00 New York)": {
+     "trades": 33238,
+     "win_rate": 33.3,
+     "avg_r": -0.828,
+     "pf": 0.3,
+     "pnl": -457635.0
+    },
+    "London (03:00-08:00)": {
+     "trades": 19260,
+     "win_rate": 35.0,
+     "avg_r": -0.685,
+     "pf": 0.38,
+     "pnl": -268700.0
+    },
+    "New York (08:00-17:00)": {
+     "trades": 31589,
+     "win_rate": 34.7,
+     "avg_r": -0.626,
+     "pf": 0.47,
+     "pnl": -273665.0
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 42503,
+     "win_rate": 34.3,
+     "avg_r": -0.714,
+     "pf": 0.41,
+     "pnl": -501018.0
+    },
+    "short": {
+     "trades": 41584,
+     "win_rate": 34.2,
+     "avg_r": -0.724,
+     "pf": 0.34,
+     "pnl": -498982.0
+    }
+   },
+   "exits": {
+    "stop": 54459,
+    "target": 28819,
+    "time": 809
+   },
+   "signals": 370759,
+   "rejects": {
+    "after_forced_exit": 1045,
+    "day_limit": 107,
+    "entry_beyond_stop": 11,
+    "position_open": 260492
+   },
+   "publication": {
+    "published": "2026-07-31",
+    "before": {
+     "trades": 79674,
+     "win_rate": 34.0,
+     "avg_r": -0.733,
+     "pf": 0.38,
+     "pnl": -1000000.0
+    },
+    "after": {
+     "trades": 4413,
+     "win_rate": 38.6,
+     "avg_r": -0.464,
+     "pf": 0.58,
+     "pnl": -0.0
+    }
+   }
+  },
+  "GS08-1": {
+   "trades": 6248,
+   "capital": 1000000.0,
+   "equity": 0.0,
+   "net": -1000000.0,
+   "gross": 60007.0,
+   "charges": 1060007.0,
+   "return_pct": -100.0,
+   "capped_trades": 59,
+   "days": 1291,
+   "from": "2021-10-18",
+   "to": "2026-10-16",
+   "ranked": true,
+   "wins": 2019,
+   "losses": 4229,
+   "win_rate": 32.3,
+   "pf": 0.38,
+   "avg_r": -0.26,
+   "expectancy": -160.0,
+   "t_stat": -22.82,
+   "avg_win_r": 0.81,
+   "avg_loss_r": -0.77,
+   "payoff": 1.05,
+   "cost_r": 0.28,
+   "max_dd_pct": 100.0,
+   "max_dd_rs": 1024290.0,
+   "max_wins_row": 8,
+   "max_losses_row": 19,
+   "trading_days": 1162,
+   "profit_days": 328,
+   "day_win_rate": 28.2,
+   "avg_day_pnl": -861.0,
+   "avg_day_ret_pct": -1.2448,
+   "avg_month_ret_pct": -22.04,
+   "pos_months": 1,
+   "months": 61,
+   "cagr_pct": -96.01,
+   "sharpe": -8.93,
+   "sortino": -6.63,
+   "recovery": -0.98,
+   "avg_hold_min": 40.8,
+   "trades_per_day": 4.84,
+   "by_year": {
+    "2021": {
+     "trades": 303,
+     "win_rate": 30.4,
+     "avg_r": -0.352,
+     "pf": 0.37,
+     "pnl": -660141.0,
+     "return_pct": -66.01
+    },
+    "2022": {
+     "trades": 1469,
+     "win_rate": 30.8,
+     "avg_r": -0.313,
+     "pf": 0.38,
+     "pnl": -336624.0,
+     "return_pct": -99.05
+    },
+    "2023": {
+     "trades": 710,
+     "win_rate": 27.3,
+     "avg_r": -0.476,
+     "pf": 0.35,
+     "pnl": -3126.0,
+     "return_pct": -96.63
+    },
+    "2024": {
+     "trades": 1419,
+     "win_rate": 33.0,
+     "avg_r": -0.277,
+     "pf": 0.44,
+     "pnl": -107.0,
+     "return_pct": -98.15
+    },
+    "2025": {
+     "trades": 1326,
+     "win_rate": 34.1,
+     "avg_r": -0.17,
+     "pf": 0.64,
+     "pnl": -2.0,
+     "return_pct": -90.09
+    },
+    "2026": {
+     "trades": 1021,
+     "win_rate": 35.4,
+     "avg_r": -0.101,
+     "pf": 0.75,
+     "pnl": -0.0,
+     "return_pct": -65.81
+    }
+   },
+   "by_trend": {
+    "bull": {
+     "trades": 2751,
+     "win_rate": 33.6,
+     "avg_r": -0.196,
+     "pf": 0.5,
+     "pnl": -69951.0
+    },
+    "bear": {
+     "trades": 849,
+     "win_rate": 32.5,
+     "avg_r": -0.216,
+     "pf": 0.4,
+     "pnl": -31785.0
+    },
+    "sideways": {
+     "trades": 2648,
+     "win_rate": 30.9,
+     "avg_r": -0.341,
+     "pf": 0.36,
+     "pnl": -898263.0
+    }
+   },
+   "by_vol": {
+    "high": {
+     "trades": 2108,
+     "win_rate": 32.1,
+     "avg_r": -0.199,
+     "pf": 0.44,
+     "pnl": -74393.0
+    },
+    "normal": {
+     "trades": 3868,
+     "win_rate": 33.0,
+     "avg_r": -0.271,
+     "pf": 0.37,
+     "pnl": -923441.0
+    },
+    "low": {
+     "trades": 272,
+     "win_rate": 24.6,
+     "avg_r": -0.582,
+     "pf": 0.2,
+     "pnl": -2166.0
+    }
+   },
+   "by_session": {
+    "Asia (17:00-03:00 New York)": {
+     "trades": 3948,
+     "win_rate": 32.1,
+     "avg_r": -0.276,
+     "pf": 0.33,
+     "pnl": -758987.0
+    },
+    "London (03:00-08:00)": {
+     "trades": 2300,
+     "win_rate": 32.6,
+     "avg_r": -0.233,
+     "pf": 0.49,
+     "pnl": -241013.0
+    },
+    "New York (08:00-17:00)": {
+     "trades": 0
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 3257,
+     "win_rate": 32.7,
+     "avg_r": -0.261,
+     "pf": 0.39,
+     "pnl": -511421.0
+    },
+    "short": {
+     "trades": 2991,
+     "win_rate": 31.9,
+     "avg_r": -0.26,
+     "pf": 0.36,
+     "pnl": -488579.0
+    }
+   },
+   "exits": {
+    "be_stop": 2953,
+    "stop": 2253,
+    "target": 1042
+   },
+   "signals": 13504,
+   "rejects": {
+    "after_forced_exit": 10,
+    "position_open": 5100
+   },
+   "publication": {
+    "published": "2023-11-17",
+    "before": {
+     "trades": 2315,
+     "win_rate": 30.2,
+     "avg_r": -0.351,
+     "pf": 0.38,
+     "pnl": -999723.0
+    },
+    "after": {
+     "trades": 3933,
+     "win_rate": 33.5,
+     "avg_r": -0.207,
+     "pf": 0.33,
+     "pnl": -276.0
+    }
+   }
+  },
+  "GS14-1": {
+   "trades": 3398,
+   "capital": 1000000.0,
+   "equity": 1.0,
+   "net": -999999.0,
+   "gross": -43364.0,
+   "charges": 956636.0,
+   "return_pct": -100.0,
+   "capped_trades": 467,
+   "days": 1291,
+   "from": "2021-10-18",
+   "to": "2026-10-16",
+   "ranked": true,
+   "wins": 963,
+   "losses": 2435,
+   "win_rate": 28.3,
+   "pf": 0.46,
+   "avg_r": -0.438,
+   "expectancy": -294.0,
+   "t_stat": -16.79,
+   "avg_win_r": 1.72,
+   "avg_loss_r": -1.29,
+   "payoff": 1.33,
+   "cost_r": 0.408,
+   "max_dd_pct": 100.0,
+   "max_dd_rs": 999999.0,
+   "max_wins_row": 5,
+   "max_losses_row": 25,
+   "trading_days": 1135,
+   "profit_days": 312,
+   "day_win_rate": 27.5,
+   "avg_day_pnl": -881.0,
+   "avg_day_ret_pct": -1.0756,
+   "avg_month_ret_pct": -20.2,
+   "pos_months": 3,
+   "months": 61,
+   "cagr_pct": -93.93,
+   "sharpe": -7.01,
+   "sortino": -5.89,
+   "recovery": -1.0,
+   "avg_hold_min": 66.1,
+   "trades_per_day": 2.63,
+   "by_year": {
+    "2021": {
+     "trades": 163,
+     "win_rate": 28.8,
+     "avg_r": -0.569,
+     "pf": 0.43,
+     "pnl": -573087.0,
+     "return_pct": -57.31
+    },
+    "2022": {
+     "trades": 744,
+     "win_rate": 30.1,
+     "avg_r": -0.444,
+     "pf": 0.5,
+     "pnl": -408184.0,
+     "return_pct": -95.61
+    },
+    "2023": {
+     "trades": 383,
+     "win_rate": 24.8,
+     "avg_r": -0.639,
+     "pf": 0.4,
+     "pnl": -16748.0,
+     "return_pct": -89.43
+    },
+    "2024": {
+     "trades": 740,
+     "win_rate": 27.8,
+     "avg_r": -0.507,
+     "pf": 0.43,
+     "pnl": -1922.0,
+     "return_pct": -97.06
+    },
+    "2025": {
+     "trades": 746,
+     "win_rate": 29.2,
+     "avg_r": -0.347,
+     "pf": 0.51,
+     "pnl": -54.0,
+     "return_pct": -92.76
+    },
+    "2026": {
+     "trades": 622,
+     "win_rate": 27.8,
+     "avg_r": -0.298,
+     "pf": 0.7,
+     "pnl": -4.0,
+     "return_pct": -86.09
+    }
+   },
+   "by_trend": {
+    "bull": {
+     "trades": 1565,
+     "win_rate": 27.0,
+     "avg_r": -0.43,
+     "pf": 0.49,
+     "pnl": -146333.0
+    },
+    "bear": {
+     "trades": 446,
+     "win_rate": 29.8,
+     "avg_r": -0.397,
+     "pf": 0.55,
+     "pnl": -57025.0
+    },
+    "sideways": {
+     "trades": 1387,
+     "win_rate": 29.4,
+     "avg_r": -0.459,
+     "pf": 0.45,
+     "pnl": -796642.0
+    }
+   },
+   "by_vol": {
+    "high": {
+     "trades": 1263,
+     "win_rate": 28.0,
+     "avg_r": -0.346,
+     "pf": 0.5,
+     "pnl": -138838.0
+    },
+    "normal": {
+     "trades": 1981,
+     "win_rate": 28.5,
+     "avg_r": -0.478,
+     "pf": 0.45,
+     "pnl": -853657.0
+    },
+    "low": {
+     "trades": 154,
+     "win_rate": 28.6,
+     "avg_r": -0.664,
+     "pf": 0.41,
+     "pnl": -7505.0
+    }
+   },
+   "by_session": {
+    "Asia (17:00-03:00 New York)": {
+     "trades": 1317,
+     "win_rate": 28.0,
+     "avg_r": -0.462,
+     "pf": 0.53,
+     "pnl": -338376.0
+    },
+    "London (03:00-08:00)": {
+     "trades": 677,
+     "win_rate": 27.3,
+     "avg_r": -0.464,
+     "pf": 0.46,
+     "pnl": -206692.0
+    },
+    "New York (08:00-17:00)": {
+     "trades": 1404,
+     "win_rate": 29.1,
+     "avg_r": -0.402,
+     "pf": 0.39,
+     "pnl": -454931.0
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 1499,
+     "win_rate": 28.4,
+     "avg_r": -0.476,
+     "pf": 0.48,
+     "pnl": -439632.0
+    },
+    "short": {
+     "trades": 1899,
+     "win_rate": 28.3,
+     "avg_r": -0.407,
+     "pf": 0.45,
+     "pnl": -560368.0
+    }
+   },
+   "exits": {
+    "stop": 2250,
+    "target": 793,
+    "time": 355
+   },
+   "signals": 5289,
+   "rejects": {
+    "after_forced_exit": 3,
+    "entry_beyond_stop": 6,
+    "entry_beyond_target": 1,
+    "position_open": 805
+   },
+   "publication": {
+    "published": "2026-10-13",
+    "before": {
+     "trades": 3387,
+     "win_rate": 28.3,
+     "avg_r": -0.438,
+     "pf": 0.46,
+     "pnl": -999999.0
+    },
+    "after": {
+     "trades": 11,
+     "win_rate": 27.3,
+     "avg_r": -0.361,
+     "pf": 0.61,
+     "pnl": -0.0
+    }
+   }
+  },
+  "GS46-1": {
+   "trades": 3818,
+   "capital": 1000000.0,
+   "equity": 1215.0,
+   "net": -998785.0,
+   "gross": -50866.0,
+   "charges": 947919.0,
+   "return_pct": -99.88,
+   "capped_trades": 48,
+   "days": 1291,
+   "from": "2021-10-18",
+   "to": "2026-10-16",
+   "ranked": true,
+   "wins": 1316,
+   "losses": 2502,
+   "win_rate": 34.5,
+   "pf": 0.68,
+   "avg_r": -0.171,
+   "expectancy": -262.0,
+   "t_stat": -8.13,
+   "avg_win_r": 1.5,
+   "avg_loss_r": -1.05,
+   "payoff": 1.43,
+   "cost_r": 0.185,
+   "max_dd_pct": 99.88,
+   "max_dd_rs": 1046375.0,
+   "max_wins_row": 5,
+   "max_losses_row": 19,
+   "trading_days": 1161,
+   "profit_days": 474,
+   "day_win_rate": 40.8,
+   "avg_day_pnl": -860.0,
+   "avg_day_ret_pct": -0.4939,
+   "avg_month_ret_pct": -9.91,
+   "pos_months": 8,
+   "months": 61,
+   "cagr_pct": -73.03,
+   "sharpe": -3.54,
+   "sortino": -3.02,
+   "recovery": -0.95,
+   "avg_hold_min": 198.2,
+   "trades_per_day": 2.96,
+   "by_year": {
+    "2021": {
+     "trades": 182,
+     "win_rate": 31.9,
+     "avg_r": -0.24,
+     "pf": 0.65,
+     "pnl": -365265.0,
+     "return_pct": -36.53
+    },
+    "2022": {
+     "trades": 842,
+     "win_rate": 34.2,
+     "avg_r": -0.206,
+     "pf": 0.69,
+     "pnl": -526620.0,
+     "return_pct": -82.97
+    },
+    "2023": {
+     "trades": 425,
+     "win_rate": 32.0,
+     "avg_r": -0.301,
+     "pf": 0.6,
+     "pnl": -78084.0,
+     "return_pct": -72.22
+    },
+    "2024": {
+     "trades": 877,
+     "win_rate": 34.5,
+     "avg_r": -0.187,
+     "pf": 0.75,
+     "pnl": -24304.0,
+     "return_pct": -80.93
+    },
+    "2025": {
+     "trades": 847,
+     "win_rate": 36.0,
+     "avg_r": -0.109,
+     "pf": 0.83,
+     "pnl": -3604.0,
+     "return_pct": -62.93
+    },
+    "2026": {
+     "trades": 645,
+     "win_rate": 35.0,
+     "avg_r": -0.078,
+     "pf": 0.86,
+     "pnl": -908.0,
+     "return_pct": -42.78
+    }
+   },
+   "by_trend": {
+    "bull": {
+     "trades": 1714,
+     "win_rate": 35.3,
+     "avg_r": -0.13,
+     "pf": 0.77,
+     "pnl": -143091.0
+    },
+    "bear": {
+     "trades": 515,
+     "win_rate": 32.8,
+     "avg_r": -0.185,
+     "pf": 0.61,
+     "pnl": -156991.0
+    },
+    "sideways": {
+     "trades": 1589,
+     "win_rate": 34.1,
+     "avg_r": -0.21,
+     "pf": 0.66,
+     "pnl": -698703.0
+    }
+   },
+   "by_vol": {
+    "high": {
+     "trades": 1280,
+     "win_rate": 37.3,
+     "avg_r": -0.077,
+     "pf": 0.72,
+     "pnl": -172646.0
+    },
+    "normal": {
+     "trades": 2376,
+     "win_rate": 33.0,
+     "avg_r": -0.209,
+     "pf": 0.67,
+     "pnl": -790259.0
+    },
+    "low": {
+     "trades": 162,
+     "win_rate": 33.3,
+     "avg_r": -0.344,
+     "pf": 0.57,
+     "pnl": -35880.0
+    }
+   },
+   "by_session": {
+    "Asia (17:00-03:00 New York)": {
+     "trades": 1863,
+     "win_rate": 32.4,
+     "avg_r": -0.221,
+     "pf": 0.61,
+     "pnl": -717249.0
+    },
+    "London (03:00-08:00)": {
+     "trades": 705,
+     "win_rate": 33.9,
+     "avg_r": -0.144,
+     "pf": 0.83,
+     "pnl": -103486.0
+    },
+    "New York (08:00-17:00)": {
+     "trades": 1250,
+     "win_rate": 37.9,
+     "avg_r": -0.111,
+     "pf": 0.72,
+     "pnl": -178050.0
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 2000,
+     "win_rate": 35.2,
+     "avg_r": -0.168,
+     "pf": 0.7,
+     "pnl": -465622.0
+    },
+    "short": {
+     "trades": 1818,
+     "win_rate": 33.7,
+     "avg_r": -0.174,
+     "pf": 0.65,
+     "pnl": -533163.0
+    }
+   },
+   "exits": {
+    "stop": 2109,
+    "target": 932,
+    "time": 777
+   },
+   "signals": 9286,
+   "rejects": {
+    "after_forced_exit": 2,
+    "position_open": 4163
+   },
+   "publication": {
+    "published": "2026-10-20",
+    "before": {
+     "trades": 3818,
+     "win_rate": 34.5,
+     "avg_r": -0.171,
+     "pf": 0.68,
+     "pnl": -998785.0
+    },
+    "after": {
+     "trades": 0
+    }
+   }
+  }
+ },
+ "built": "2026-12-10",
+ "costs": "desk",
+ "capital": 1000000.0,
+ "risk": 0.01,
+ "margin": 0.05,
+ "from": "2021-10-18",
+ "to": "2026-10-16",
+ "rows": 2094496,
+ "data": {
+  "base_last": "1792184280",
+  "thin_patched": "0",
+  "tail_rows": "0",
+  "overlap_rows": "4140",
+  "overlap_median_abs_diff": "0.025000000000545697"
+ },
+ "min_trades": 100
+}

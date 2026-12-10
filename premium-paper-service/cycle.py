@@ -77,6 +77,9 @@ def _yc_start(a) -> tuple[int, date]:
             import settings as _ST
             return _ST.YC6B_START_T, _ST.YC6B_START_DATE
         return YC6_START_T, YC6_START_DATE
+    if a.source == getattr(C, "YGS", None):            # gold scalping list: each set from its own start
+        import settings as _ST
+        return _ST.ygs_start(getattr(C, "YGS_SET", {}).get(a.id, 1))
     if a.source == getattr(C, "YG100", None):
         return YG100_START_T, YG100_START_DATE
     if a.source == getattr(C, "YG50", None):
@@ -116,7 +119,7 @@ def _fresh_only(db, a, market: str, docs: list[dict]) -> list[dict]:
     """The 20-channel books enter only on fresh bars: a trade this desk has not recorded before is taken only if its entry
     bar is recent (settings.YC2_LATE_S for the market's group). After a stale or missing feed, or while the desk was down,
     bars that arrive late are used for indicators and exits, but never for new entries."""
-    if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None)) or not docs:
+    if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None)) or not docs:
         return docs
     known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
     late = time.time() - YC2_LATE_S.get(C.MONEY[market].group, 1200)
@@ -243,6 +246,52 @@ def _yg100_idle(db, a, market: str) -> bool:
     return (a.id, market) in _yg100_idle_books(db, [(a, market)])
 
 
+def _ygs_windows(db, a) -> list:
+    """The 'off' windows that apply to a gold scalping list book: the collection's master switch plus its own."""
+    ctl = db.premium_meta.find_one({"_id": "ygs_controls"}) or {}
+    return list((ctl.get("master") or {}).get("off") or []) + list(((ctl.get("books") or {}).get(a.id) or {}).get("off") or [])
+
+
+def _ygs_gate(db, a, market: str, docs: list[dict]) -> list[dict]:
+    """Gold scalping list entry switches (premium_meta _id "ygs_controls", the shape of "yg100_controls": {"master":
+    {"off": [[from_t, to_t or None], ...]}, "books": {sid: {"off": [...]}}}): a trade this desk has not recorded yet is
+    not taken when its entry falls inside an 'off' window of the master switch or of its own. Recorded trades always
+    stay, so their stops, targets and forced exits run unchanged. No document means every switch is on."""
+    if a.source != getattr(C, "YGS", None) or not docs:
+        return docs
+    wins = _ygs_windows(db, a)
+    if not wins:
+        return docs
+    known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
+
+    def off(t) -> bool:
+        return any(w[0] <= t and (w[1] is None or t < w[1]) for w in wins)
+    return [d for d in docs if d["_id"] in known or not off(d["entry_t"])]
+
+
+def _ygs_idle_books(db, books: list) -> set:
+    """(account id, market) of the gold scalping list books switched off right now (the master switch or their own)
+    that have nothing left to manage - no trade still unsealed. They are not replayed at all and do not widen the replay
+    window of the market's other books; replayed again from the cycle the switch is back on (entries inside the 'off'
+    window stay refused by _ygs_gate). One read of the switches per call; when in doubt every book runs as usual."""
+    ys = [(b[0], b[1]) for b in books if b[0].source == getattr(C, "YGS", None)]
+    if not ys:
+        return set()
+    try:
+        ctl = db.premium_meta.find_one({"_id": "ygs_controls"}) or {}
+        now = time.time()
+
+        def off(w) -> bool:
+            return any(x[0] <= now and (x[1] is None or now < x[1]) for x in ((w or {}).get("off") or []))
+        master = off(ctl.get("master"))
+        own = ctl.get("books") or {}
+        return {(a.id, mk) for a, mk in ys
+                if (master or off(own.get(a.id)))
+                and db.premium_trades.count_documents({"book": f"{a.id}|{mk}", "sealed": False}, limit=1) == 0}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
 def _v2_gate(db, a, market: str, docs: list[dict]) -> list[dict]:
     """Version 2 entry switches (premium_meta _id "v2_controls", the same shape as "ycg2_controls": {"master": {"off":
     [[from_t, to_t or None], ...]}, "books": {sid: {"off": [...]}}}): a trade this desk has not recorded yet is not taken
@@ -268,6 +317,7 @@ def _save_book(db, a, market, trades, m, overnight, start, final, live_day):
     docs = _ycg2_gate(db, a, market, docs)
     docs = _yg50_gate(db, a, market, docs)
     docs = _yg100_gate(db, a, market, docs)
+    docs = _ygs_gate(db, a, market, docs)
     docs = _v2_gate(db, a, market, docs)
     return L.persist(db, a.id, market, docs, start.isoformat(), final, overnight)
 
@@ -653,7 +703,8 @@ def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, win
     if not mine:
         return 0
     idle = (_yg50_idle_books(db, window if window is not None else mine)   # YouTube 50 / 100 books switched off, nothing open
-            | _yg100_idle_books(db, window if window is not None else mine))
+            | _yg100_idle_books(db, window if window is not None else mine)
+            | _ygs_idle_books(db, window if window is not None else mine))   # and the gold scalping list's
     if idle:
         mine = [b for b in mine if (b[0].id, b[1]) not in idle]
         if window is not None:

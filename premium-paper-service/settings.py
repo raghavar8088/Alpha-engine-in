@@ -95,6 +95,18 @@ YG50_START_DATE = min(datetime.fromtimestamp(YG50_START_T, IST).date(), datetime
 # the other channel books; nothing before it is back-filled.
 YG100_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YG100_START", "2026-12-09T23:00:00+00:00")).timestamp())
 YG100_START_DATE = min(datetime.fromtimestamp(YG100_START_T, IST).date(), datetime.fromtimestamp(YG100_START_T, timezone.utc).date())
+# Gold scalping list (catalog.YGS_STRATEGIES; backend/research/youtube_gold_scalp_2026_12): the owner's 100-video list of
+# 10 Dec 2026, read in sets. Each set's books trade forward from that set's activation (PREMIUM_YGS_START_<set>),
+# flat at the start, entering only on fresh bars like the other channel books; nothing before it is back-filled.
+YGS_STARTS = {
+    1: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_1", "2026-12-10T23:00:00+00:00")).timestamp()),
+}
+
+
+def ygs_start(set_no: int):
+    """(start epoch, start date) of a gold scalping list set (the date as the other sources count it)."""
+    t = YGS_STARTS.get(set_no) or YGS_STARTS[1]
+    return t, min(datetime.fromtimestamp(t, IST).date(), datetime.fromtimestamp(t, timezone.utc).date())
 # Version 2 (catalog.YC6_STRATEGIES; backend/research/youtube_v2_2026_11): the owner's 100-channel Indian list,
 # flat until this minute, then every book trades forward on real data (no backtests, the owner's instruction).
 YC6_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC6_START", "2026-12-02T03:30:00+00:00")).timestamp())

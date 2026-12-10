@@ -942,6 +942,29 @@ YG100_STRATEGIES = (
 )
 for _sid, _name, _ch, _mkts in YG100_STRATEGIES:
     ACCOUNTS.append(_a(_sid, YG100, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+# Gold scalping list (backend/research/youtube_gold_scalp_2026_12, 10 Dec 2026): the owner's 100-video list of gold scalping
+# sources, read in sets of about ten channels. Each complete method is written as exact rules (read/<video>.json:
+# E stated, I inferred, each with its video time; the A rules the code assumed are in each record's assume list),
+# checked for look-ahead and fills, version v1, backtested on five years of spot gold (gsc_backtest.py). A video an
+# earlier collection already trades is linked to that book, never booked twice. Each set trades from its own start
+# (settings.ygs_start(set)), flat at the start, Rs 10 lakh each, on Delta Exchange's XAUTUSD candles with simulated
+# orders only; new entries obey their own switches (cycle._ygs_gate, premium_meta ygs_controls), exits never do.
+YGS = "youtube_gold_scalp"
+YC_SOURCES = YC_SOURCES + (YGS,)
+YGS_STRATEGIES: tuple = ()
+YGS_SET: dict = {}                                   # strategy id -> the set it came in (its start)
+YGS_SET01 = (
+    ('GS01-1', "Gold 1-minute VSA scalp on the 1-minute structure's side: a close beyond the last opposite candle starts the pullback, a low-volume momentum close beyond its biggest-volume candle (sells also under the EMA 5); stop past the pullback extreme, 1:2, break-even at 1:1", 'The Forex Guide', ('XAUUSD',)),
+    ('GS04-1', 'Gold 5-minute pullback in a lower-high / lower-low trend below the 50 MA into a broken swing low or the MA, one or two bearish candles closing back below it; stop above the level and the MA, target the low the pullback started from (mirror for buys)', 'AM Trading Tips', ('XAUUSD',)),
+    ('GS07-1', "Gold 1-minute liquidity sweep reversal: a candle takes the previous candle's high (low) and closes back below (above) it, then a close through that candle's low (high); stop past the sweep candle's extreme, 1:1.5", 'CoinSwitch', ('XAUUSD',)),
+    ('GS08-1', 'Gold 5-minute fresh close above EMA 8 and 14 (EMA 8 over 14) on the EMA 100 side, in at the next open; stop 2 x ATR (14), targets 1/2/3 ATR with the stop stepped to break-even and TP1, entries 08:00-18:00 WIB', 'JSXPRO ID', ('XAUUSD',)),
+    ('GS14-1', "Gold 5-minute Fibonacci pullback: the larger swing's 50% / 61.8% reached, RSI 14 turning back, then a strong large-body candle; stop past the pullback low, target the previous swing high, at least 1:1.5 (mirror for sells)", 'RSI Pro', ('XAUUSD',)),
+    ('GS46-1', "Gold 5-minute QQE MOD (RSI 8, smoothing 5) red to blue (blue to red) on the EMA 50's side, then a strong candle closing near its high (low), in at the next open; stop past the most recent swing, 1:2", 'RSI Pro', ('XAUUSD',)),
+)
+YGS_STRATEGIES = YGS_STRATEGIES + YGS_SET01
+YGS_SET.update({_r[0]: 1 for _r in YGS_SET01})
+for _sid, _name, _ch, _mkts in YGS_SET01:
+    ACCOUNTS.append(_a(_sid, YGS, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
 # Version 2 (backend/research/youtube_v2_2026_11, 29 Nov - 1 Dec 2026): the owner's 100-channel Indian list
 # (list G; batch 1 = channels 1-25), each video read from its captions with the Trading Video Lab and every
 # complete method written as exact rules (cards/<video>.txt: E stated in the video with its time, A assumed),

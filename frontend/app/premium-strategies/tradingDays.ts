@@ -21,6 +21,7 @@
 // The daily averages are arithmetic (total / days), not compounded.
 import { SL } from "./shortlistData";
 import { GV } from "./goldV2Data";
+import { GSC } from "./goldScalpData";
 
 // NSE closures on weekdays, 2026 - a copy of shared/tradingai_shared/nse_calendar.py NSE_HOLIDAYS, the list every
 // backend service reads. Add the next year's circular there and here.
@@ -38,6 +39,7 @@ const GV_START = "2026-12-01T04:00:00Z";      // settings.PREMIUM_YCG2_START: Go
 const GV_STARTS = new Map(GV.map((s) => [s.id, s.paperStart]));   // batch 2 (the searches): settings.YCG2B_START_T
 const YG50_START = "2026-12-06T23:00:00Z";     // settings.PREMIUM_YG50_START: the YouTube 50 gold strategies
 const YG100_START = "2026-12-09T23:00:00Z";    // settings.PREMIUM_YG100_START: the YouTube 100 gold strategies
+const GSC_STARTS = new Map(GSC.map((s) => [s.id, s.paperStart]));   // settings.ygs_start(set): the gold scalping list, a start per set
 const GY_START = "2026-11-22T22:00:00Z";      // settings.PREMIUM_YC5_START: the gold channels 21-40
 const SL_START = new Map(SL.map((s) => [s.id, s.paperStart]));
 
@@ -72,6 +74,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "youtube_gold") return GY_START;
   if (source === "youtube_gold_50") return YG50_START;
   if (source === "youtube_gold_100") return YG100_START;
+  if (source === "youtube_gold_scalp") return GSC_STARTS.get(id) || null;
   if (calendarOf(market) === "crypto") return (source === "sniper_headshot" ? status?.sh_start : status?.btc_start) ?? null;
   return status?.paper_start ?? null;
 }

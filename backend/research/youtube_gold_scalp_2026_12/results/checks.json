@@ -1,0 +1,84 @@
+{
+ "results": {
+  "GS01-1": {
+   "signals": 574,
+   "trades": 492,
+   "reasons": {
+    "be_stop": 83,
+    "stop": 289,
+    "time": 41,
+    "target": 79
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 2.7
+  },
+  "GS04-1": {
+   "signals": 1155,
+   "trades": 1069,
+   "reasons": {
+    "stop": 782,
+    "target": 285,
+    "time": 2
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 2.6
+  },
+  "GS07-1": {
+   "signals": 30163,
+   "trades": 9175,
+   "reasons": {
+    "stop": 6507,
+    "target": 2589,
+    "time": 79
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 10.5
+  },
+  "GS08-1": {
+   "signals": 1018,
+   "trades": 594,
+   "reasons": {
+    "be_stop": 302,
+    "stop": 210,
+    "target": 82
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 1.4
+  },
+  "GS14-1": {
+   "signals": 396,
+   "trades": 345,
+   "reasons": {
+    "stop": 250,
+    "time": 27,
+    "target": 68
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 2.5
+  },
+  "GS46-1": {
+   "signals": 721,
+   "trades": 379,
+   "reasons": {
+    "stop": 208,
+    "time": 80,
+    "target": 91
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 5.6
+  }
+ },
+ "problems": {}
+}

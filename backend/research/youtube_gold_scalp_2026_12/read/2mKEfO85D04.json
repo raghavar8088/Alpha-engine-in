@@ -1,0 +1,278 @@
+{
+ "video": "2mKEfO85D04",
+ "channel": "The Forex Guide",
+ "title": "VSA Buy Side Scalping Strategy for Gold | 1-Minute Setup Part 1",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Entry, stop and exit are all spoken for the buy side on gold: a body close under the last buy candle's low starts the retracement, the buy is a low-volume momentum candle closing above the high of that retracement's biggest-volume candle, the stop goes 5-7 pips under the low, break-even at 1:1 and out at 1:2. Buy side only (sells are left to Part 2); 'momentum candle' and the structure marking have no numbers.",
+ "gave": "a 1-minute gold buy scalp on volume: in a bullish structure, the pull back's biggest-volume candle and a low-volume momentum close above its high, stop 5-7 pips under the low, break-even at 1:1, out at 1:2 (EMA 5 as an optional extra)",
+ "strategies": [
+  {
+   "name": "1-minute VSA buy scalp: in a bullish structure a body close under the last buy candle's low starts the pull back; a low-volume momentum candle closing above its biggest-volume candle's high; stop 5-7 pips under the low, 1:2, break-even at 1:1",
+   "category": "scalping",
+   "timeframes": [
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "Volume",
+     "settings": "the chart's volume bars on the 1-minute XAUUSD chart (he insists on one named broker's chart for volume; the name is garbled in the captions)"
+    },
+    {
+     "name": "EMA",
+     "settings": "5 (changed from 9), optional extra confirmation only"
+    }
+   ],
+   "summary": "On the 1-minute gold chart he buys only while the structure is bullish (impulse waves breaking the earlier highs, the confirmed higher low intact). A retracement counts only once a candle's body breaks the low of the last buy candle; inside it he marks the candle with the biggest volume and buys when a momentum candle closes above that candle's high on lower volume. The stop goes 5-7 pips under the low, the stop is moved to break-even at 1:1 and the trade is closed at 1:2.",
+   "long_entry": "1-minute structure bullish and the confirmed higher low not broken. A retracement has started when a candle's body breaks (closes below) the low of the last buy candle. In that retracement mark the candle with the biggest volume (if a bigger-volume candle prints later, watch that one instead). Buy when a momentum candle closes above that candle's high and its own volume is low (smaller than the big-volume candle's).",
+   "short_entry": "not stated (the sell side is left to Part 2 of the series)",
+   "confirmation": "The breaking candle must be a momentum candle, not a big-wick candle, and its volume must be low. Optional extra: it closes above the 5-period EMA.",
+   "stop": "Below the low (the low the retracement made under the entry), 5-7 pips lower so a wick or the spread does not take it.",
+   "target": "1:2. The first target is 1:1, where the stop is moved to break-even (he allows booking part or all of it there and letting the rest run past 1:2).",
+   "rr": "1:2 (1:1 is the first, 'safest' target)",
+   "trailing": "not stated (after break-even the trade is simply left to run)",
+   "breakeven": "Compulsory once 1:1 is reached.",
+   "sizing": "not stated",
+   "session": "New York session is the best time; it starts at 6 PM Pakistan time (13:00 UTC).",
+   "market_conditions": "Trending 1-minute market only; bullish structure for buys.",
+   "avoid": "Ranges; buying after the confirmed higher low has broken; a break made by a big-wick candle instead of a momentum candle.",
+   "reentry": "Every new retracement gives a new buy; a second big-volume candle broken inside the same retracement gives another entry with the same stop under the low.",
+   "max_trades": "not stated (four trades in 1 hour 30 minutes in the example, some open together)",
+   "risk_rules": "Practise on a demo account first; always move the stop to break-even at 1:1.",
+   "claims": "Four trades in 1 hour 30 minutes of one New York session; 'every trade is giving TP'; 100-200 pips even at 1:1, single trades of 75 pips, held trades of about 250 pips; an example risk of 26 pips paid back in a few minutes.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "1 minute",
+     "tag": "E",
+     "text": "The method is a 1-minute scalp.",
+     "quote": "abhee ham van minat kee baat kar rahe hain aur yah n minat kee skalp aapako main test karavaaoongee",
+     "t": "00:01:24"
+    },
+    {
+     "kind": "filter",
+     "label": "trend side",
+     "tag": "E",
+     "text": "Scalp only on the side of the trend: for buys the 1-minute chart itself must be bullish.",
+     "quote": "jis taraph trend hai usee taraph skalp hogee n minat p aap dekh rahe hain to aapako n minat bulish chaahie",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "setup",
+     "label": "impulse",
+     "tag": "E",
+     "text": "An impulse wave is a wave that breaks the structure on its left (a break of structure); a retracement follows it.",
+     "quote": "inpals vev hameshaa vo hotee hai jo apane lepht saaid kaa strakchar brek karatee hai",
+     "t": "00:02:10"
+    },
+    {
+     "kind": "setup",
+     "label": "higher low",
+     "tag": "E",
+     "text": "The confirmed higher low is the deepest point made before the previous high was broken; it is marked once that high breaks.",
+     "quote": "jab y haaee brek ho gayaa naa vev lag gaee hai to sabase jo lo point thaa usako maark kar le vo aapakaa kanpharm haayar lo hai",
+     "t": "00:07:49"
+    },
+    {
+     "kind": "filter",
+     "label": "stop buying",
+     "tag": "E",
+     "text": "Buys are allowed only while that confirmed higher low holds; when it breaks, stop buying.",
+     "quote": "agar ye brek ho jaae to bas aapane baay karanaa band kar denaa hai",
+     "t": "00:30:10"
+    },
+    {
+     "kind": "setup",
+     "label": "retracement",
+     "tag": "E",
+     "text": "A retracement has come only when a candle's body breaks below the low of the last buy candle.",
+     "quote": "agar bodee neeche brek kar gaee hai aakharee baay kee kaindal ke to bas isakaa matalab yah hai ki aapake paas inpals vev ke baad ab ritresament aa chukee",
+     "t": "00:05:45"
+    },
+    {
+     "kind": "filter",
+     "label": "wick only",
+     "tag": "E",
+     "text": "A wick under that low with the close back above it (a sweep) is not a break and not a retracement.",
+     "quote": "ek vik lagee hai lekin klojing praais ke oopar huee hai bodee parar kloj huee hai to yah brek naheen huaa isako main ritresament naheen letaa",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "setup",
+     "label": "volume on",
+     "tag": "E",
+     "text": "The tool is the chart's volume, switched on first.",
+     "quote": "skaalping ke lie koee tool chaahie koee cheej saath chaahie pahale to aap on karenge isakaa volyoom",
+     "t": "00:11:12"
+    },
+    {
+     "kind": "setup",
+     "label": "volume candle",
+     "tag": "E",
+     "text": "In the retracement mark the candle with the biggest volume.",
+     "quote": "jo bhee ritresament lag rahee hai usamen sabase baraa volyoom jaise isamen yah thaa isako maark kar le",
+     "t": "00:32:19"
+    },
+    {
+     "kind": "setup",
+     "label": "newer volume",
+     "tag": "I",
+     "text": "If the marked candle's high has not broken and a candle with bigger volume prints later in the retracement, that newer candle becomes the one to watch.",
+     "quote": "pahale yah baraa volyoom thaa isakaa haaee brek naheen huaa naa hotaa to ham yahee se tred kar lete",
+     "t": "00:13:15"
+    },
+    {
+     "kind": "entry",
+     "label": "high break",
+     "tag": "E",
+     "text": "Buy when a candle closes above the high of the biggest-volume candle.",
+     "quote": "ye sabase baraa volyoom thaa isake oopar isane klojing kar dee is jagah pe ab aapakee tred yahaan se hogee",
+     "t": "00:18:23"
+    },
+    {
+     "kind": "entry",
+     "label": "momentum candle",
+     "tag": "E",
+     "text": "The candle that breaks the high must be a momentum candle.",
+     "quote": "d entree aise hogee ki aapako chaahie momentam kaindal brek aaut",
+     "t": "00:13:59"
+    },
+    {
+     "kind": "filter",
+     "label": "low volume",
+     "tag": "E",
+     "text": "The breakout must come on low volume, not high volume.",
+     "quote": "main kahataa hoon ki aap lo volyoom kaa brek aaut dekhen",
+     "t": "00:14:42"
+    },
+    {
+     "kind": "filter",
+     "label": "volume smaller",
+     "tag": "I",
+     "text": "Low volume means the breaking candle's volume is smaller than the big-volume (sell) candle's.",
+     "quote": "momentam kaindal hai aur volyoom baay kee kaindal se chhotaa hai theek hai sel kee kaindal se chhotaa hai",
+     "t": "00:20:28"
+    },
+    {
+     "kind": "filter",
+     "label": "big wick",
+     "tag": "E",
+     "text": "If the break comes as a big-wick candle instead of a momentum candle, wait for a momentum candle to form.",
+     "quote": "agar aapako yahaan par momentam kaindal naheen milatee par baree vik aa jaatee hai to phir aap vet karenge momentam kaindal ke banane kaa",
+     "t": "00:21:51"
+    },
+    {
+     "kind": "stop",
+     "label": "below the low",
+     "tag": "E",
+     "text": "Stop below the low, with a gap of 5-7 pips for wicks and the spread.",
+     "quote": "stop los aap rakhenge is lo ke neeche paach saa p kaa phark daal diyaa karen",
+     "t": "00:15:25"
+    },
+    {
+     "kind": "stop",
+     "label": "which low",
+     "tag": "I",
+     "text": "The low is the previous low made by the retracement; every entry of that retracement uses the same one.",
+     "quote": "isakaa bhee lo yahee banataa hair preeviyas lo yahee aa rahaa hai isee ke neeche aapakaa stop las yahaan par hogaa",
+     "t": "00:21:11"
+    },
+    {
+     "kind": "target",
+     "label": "1:2",
+     "tag": "E",
+     "text": "Break-even at 1:1 and close the trade at 1:2.",
+     "quote": "1:1 pe aap isako brek ivan karenge aur 1:2 p jaake aap isako band karenge",
+     "t": "00:24:39"
+    },
+    {
+     "kind": "management",
+     "label": "break-even",
+     "tag": "E",
+     "text": "Moving the stop to break-even is compulsory whenever 1:1 is reached.",
+     "quote": "to aapane kyaa karanaa hai kiko brek ivan kar denaa laajamee theek hai n rev jab bhee ho jaae",
+     "t": "00:23:57"
+    },
+    {
+     "kind": "management",
+     "label": "first target",
+     "tag": "E",
+     "text": "1:1 (reward equal to the risk) is the first and safest target.",
+     "quote": "re kaa matalab hai jitanaa aapane risk kiyaa utanaa hee aapako rivard chaahie ye isakaa sabase seph taaraget hotaa hai rev kaa ye 1:1",
+     "t": "00:25:22"
+    },
+    {
+     "kind": "management",
+     "label": "re-entry",
+     "tag": "E",
+     "text": "Each time the last buy candle's low breaks again a new retracement has come and another entry is prepared.",
+     "quote": "jab lo brek ho gayaa to ab hamen pataa chal gayaa ki hamen ritres mil gaee hai ab ham dobaaraa redee hai ek aur entree ke lie",
+     "t": "00:18:23"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA 5",
+     "tag": "E",
+     "text": "Optional extra confirmation: the momentum candle closes above the 5-period EMA.",
+     "quote": "kyaa kaindal eee ph ke oopar kloj kar rahee hai momentam ke saath to bas vo ek ekstraa kanpharmeshan hai",
+     "t": "00:27:24"
+    },
+    {
+     "kind": "setup",
+     "label": "EMA setting",
+     "tag": "E",
+     "text": "The EMA length is changed from 9 to 5.",
+     "quote": "yahaan par naain kee jagah aap karenge ph aur isako oke kar denge",
+     "t": "00:11:54"
+    },
+    {
+     "kind": "session",
+     "label": "New York",
+     "tag": "E",
+     "text": "The best time for the strategy is the New York (US) session.",
+     "quote": "stretejee ke lie best taaim jo hai vah aapakaa nyooyork seshan isako aap enavaaee seshan kahate hain",
+     "t": "00:09:09"
+    },
+    {
+     "kind": "session",
+     "label": "start time",
+     "tag": "E",
+     "text": "That session starts at 6 PM Pakistan time.",
+     "quote": "jo ki paakistaanee shaam ko 6:00 baje shuroo hotaa hai 6 peeem shaam 600 baje",
+     "t": "00:09:09"
+    },
+    {
+     "kind": "filter",
+     "label": "no range",
+     "tag": "E",
+     "text": "Do not apply it in a range.",
+     "quote": "to renj men aapane isako aplaaee naheen karanaa renj men treding hotee naheen hai",
+     "t": "00:08:29"
+    },
+    {
+     "kind": "risk",
+     "label": "example risk",
+     "tag": "I",
+     "text": "Example trade: a risk of 26 pips was returned at 1:1 within a few minutes (shows the pip scale he uses on gold).",
+     "quote": "aapane jo risk liyaa thaa 26 pis kaa utane pisane aapako de die",
+     "t": "00:16:08"
+    }
+   ],
+   "gaps": [
+    "'Momentum candle' has no numbers (body size, allowed wick); only contrasted with a big-wick candle",
+    "'Low volume' on the breaking candle has no ratio; only shown as smaller than the big-volume candle's",
+    "Whether the biggest-volume candle must be a sell candle (he says the break may be of a buy or a sell candle)",
+    "How 1-minute swing highs and lows are marked for the bullish structure and the confirmed higher low (he refers to another series)",
+    "Exactly which low the stop sits under when several lows exist (shown on the chart as the retracement's low); pip size on gold is not defined (examples: 26 and 30-35 pip stops)",
+    "At 1:1 he allows either only break-even or closing part or all; how much to book is not stated, and the runner past 1:2 has no rule",
+    "End of the trading window (only the New York start is given) and what a 'range' is in numbers",
+    "Maximum number of open trades and position size",
+    "He insists on one named broker's chart for the volume (name garbled in the captions); the desk's volume is a different feed",
+    "Sell side is not in this video (Part 2)"
+   ],
+   "similar_existing": [],
+   "similar_note": "None of the existing gold books triggers on volume; nearest in shape are 1-minute pull back scalps such as TLB-01, but the trigger here is a low-volume close above the pull back's biggest-volume candle."
+  }
+ ],
+ "origin": "Read for the YouTube 50 study (youtube_gold_50_2026_12, 4-6 Dec 2026) and held there as a reserve because volume spread analysis needs traded volume; copied here unchanged (rules, quotes, gaps) and coded with its sell-side Part 2 (JWmETwP7sx0) as one method."
+}

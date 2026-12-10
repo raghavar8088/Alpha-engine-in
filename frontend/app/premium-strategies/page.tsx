@@ -29,6 +29,7 @@ import dynamic from "next/dynamic";
 // The YouTube 50 view loads its data (rules and five-year backtests) only when its chip is opened.
 const Gold50 = dynamic(() => import("./Gold50"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 50 strategies…</p> });
 const Gold100 = dynamic(() => import("./Gold100"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 100 strategies…</p> });
+const GoldScalp = dynamic(() => import("./GoldScalp"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the gold scalping list…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
 import IndiaV2 from "./IndiaV2";
@@ -153,7 +154,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"gsc" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -233,6 +234,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
           </button>
+          <button role="tab" aria-selected={goldView === "gsc"} className={`ps-chip${goldView === "gsc" ? " on" : ""}`} onClick={() => setGoldView("gsc")}>
+            Gold scalping list · Version 2 (new){goldBooks.youtube_gold_scalp ? ` · ${goldBooks.youtube_gold_scalp}` : ""}
+          </button>
           <button role="tab" aria-selected={goldView === "yg100"} className={`ps-chip${goldView === "yg100" ? " on" : ""}`} onClick={() => setGoldView("yg100")}>
             YouTube 100 Strategies (new){goldBooks.youtube_gold_100 ? ` · ${goldBooks.youtube_gold_100}` : ""}
           </button>
@@ -269,6 +273,18 @@ export default function PremiumStrategiesPage() {
           collection's switches, five-year backtest leaderboard and ranking, and each strategy's charts and rules. */}
       {/* YouTube 100 Strategies (6 Dec 2026, the owner's request for 100 more): the live board for its paper accounts,
           then the collection's switches, five-year backtest leaderboard and ranking, and each strategy's charts and rules. */}
+      {/* Gold scalping list (10 Dec 2026, the owner's 100-video list, read in sets): the live board for its paper accounts,
+          then the list set by set, the collection's switches, backtest leaderboard and each strategy's charts and rules.
+          Its home module is Gold Desk › Version 2 (the same view). */}
+      {tab === "gold" && goldView === "gsc" && (
+        <>
+          <p style={{ fontSize: 12, color: "var(--text-muted)", margin: "0 0 8px" }}>
+            {"Also on the gold module: "}<a href="/gold-desk/version2">{"Gold Desk › Version 2 →"}</a>
+          </p>
+          <Segments key="gold-gsc" market="gold" summary={summary} error={error} lockStudy="youtube_gold_scalp" />
+          <GoldScalp summary={summary} error={error} onOpen={openSeg} />
+        </>
+      )}
       {tab === "gold" && goldView === "yg100" && (
         <>
           <Segments key="gold-yg100" market="gold" summary={summary} error={error} lockStudy="youtube_gold_100" />
