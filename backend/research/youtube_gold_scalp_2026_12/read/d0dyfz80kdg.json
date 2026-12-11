@@ -1,0 +1,85 @@
+{
+ "video": "d0dyfz80kdg",
+ "channel": "Renko Trader",
+ "title": "50% Gain in 11 Minutes? $10 Gold Scalping Challenge (Part 1)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Read all 12 min. Entry is a Renko break of a prior high/low with a three-block target and a stop at the swing plus one block, but the Renko brick size and its source (fixed or ATR) are never stated, and the entry trigger ('we broke below here') is shown by eye on the chart.",
+ "gave": "A Renko gold scalp: sell after a close below the high that drove the low (buy on a close above), target three blocks, stop at the swing point plus one block.",
+ "strategies": [
+  {
+   "name": "Renko gold scalp: close beyond the last swing, 3-block target, stop swing + 1 block (brick size not stated)",
+   "category": "scalping",
+   "timeframes": [
+    "Renko"
+   ],
+   "indicators": [
+    {
+     "name": "Renko bricks",
+     "settings": "brick size and source not stated"
+    }
+   ],
+   "summary": "After price closes a brick below the high that drove the last low he sells, targeting three blocks, with the stop at the swing high plus one block of breathing room; mirror for buys.",
+   "long_entry": "A brick close above the high that drove the lower price.",
+   "short_entry": "A brick close below the low, after which he sells.",
+   "confirmation": "not stated",
+   "stop": "At the swing point, plus one block of breathing space.",
+   "target": "Three blocks.",
+   "rr": "Negative risk-to-reward, offset by a claimed high win rate",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "Filmed around the New York open; no rule stated.",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "Takes one trade after another, reversing on a close beyond the last level.",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "52% account gain in 11 minutes on a 10 pound account; a claim only.",
+   "rules": [
+    {
+     "kind": "entry",
+     "label": "Break",
+     "tag": "I",
+     "text": "Short when a Renko brick closes below the structure; he went for three blocks.",
+     "quote": "We broke below uh here as you can see. Um and because we broke below, I felt we would probably come down a little bit further.",
+     "t": "00:04:57"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop at the high that drove the low, plus one block of room.",
+     "quote": "Um stops up here because this is sort of the high that drove that low. And then I like to give it one block of breathing space above.",
+     "t": "00:04:57"
+    },
+    {
+     "kind": "target",
+     "label": "3 blocks",
+     "tag": "E",
+     "text": "Target three blocks.",
+     "quote": "I'd normally just be targeting three blocks and that's all I do.",
+     "t": "00:08:39"
+    },
+    {
+     "kind": "entry",
+     "label": "Close above",
+     "tag": "I",
+     "text": "Mirror: buy on a close above the high that drove the lower price.",
+     "quote": "if we get a close below here I would be going to sell. Uh if we get a close above here I could buy again.",
+     "t": "00:07:09"
+    }
+   ],
+   "gaps": [
+    "Brick size and its source (fixed price or ATR) not stated",
+    "Exact swing definition for the entry level",
+    "Whether the entry is on the brick close or intrabar",
+    "Actually uses no stop normally ('I don't really put a stop in')",
+    "No session, risk size or max trades rule",
+    "Renko strategy detail lives in other videos"
+   ],
+   "similar_existing": [],
+   "similar_note": "No Renko gold book on the desk."
+  }
+ ]
+}

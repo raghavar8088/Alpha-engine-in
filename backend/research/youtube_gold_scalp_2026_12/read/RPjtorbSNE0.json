@@ -1,0 +1,125 @@
+{
+ "video": "RPjtorbSNE0",
+ "channel": "scalping day trading fx",
+ "title": "Better Than Premium - Free Tradingview Indicators Buy Sell For Gold Scalping",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (RSI+MFI extreme, Xtreme Trend triangle beyond EMA 200, candle of the trade's colour), stop (latest swing) and 1:1.5 target are spoken; indicator formulas come from the published scripts. Read in full.",
+ "gave": "A 1-minute gold scalp: RSI/MFI extreme then an Xtreme Trend triangle beyond the EMA 200, swing stop, 1:1.5",
+ "strategies": [
+  {
+   "long_entry": "RSI and MFI oversold together; blue triangle; candle closes above EMA 200 and is bullish; enter after it closes.",
+   "short_entry": "RSI and MFI overbought together; yellow triangle; candle closes below EMA 200 and is bearish; enter after it closes.",
+   "confirmation": "not stated",
+   "stop": "Latest swing low (long) / latest swing high (short).",
+   "target": "Risk:reward 1 to 1.5",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "1-minute RSI (10) + MFI both extreme, then Xtreme Trend triangle with a close beyond EMA 200 on a candle of the trade's colour; swing stop, 1:1.5",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "RSI MFI",
+     "settings": "author said as 'Krypt TOA' (transcript spelling); length 10; MFI plot and background hidden; oversold = green bar and RSI under 20 with yellow cloud, overbought = red bar and RSI over 80 with navy cloud"
+    },
+    {
+     "name": "Xtreme Trend",
+     "settings": "author said as 'kakro stocks' (transcript spelling); defaults; EMA 200 line shown white; blue triangle buy, yellow triangle sell"
+    }
+   ],
+   "summary": "Wait until RSI and MFI are both oversold (overbought), then a blue (yellow) Xtreme Trend triangle whose candle closes above (below) the EMA 200 and is bullish (bearish). Stop at latest swing, 1:1.5.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "RSI length",
+     "tag": "E",
+     "text": "RSI MFI length 10, 1-minute gold example.",
+     "quote": "in the input tab change the length to 10 then go to the style tab",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "setup",
+     "label": "Oversold",
+     "tag": "E",
+     "text": "Both must be oversold at once: green bar and RSI under 20.",
+     "quote": "you must wait until both the RSI and mfi indicators enter the oversold and overbought areas simultaneously before placing an order",
+     "t": "00:02:46"
+    },
+    {
+     "kind": "filter",
+     "label": "Signal valid",
+     "tag": "E",
+     "text": "Blue triangle valid only with a close above EMA 200; yellow only with a close below.",
+     "quote": "if a blue triangle appears and the Candlestick closes above the ema2 200 it is a valid by signal",
+     "t": "00:04:08"
+    },
+    {
+     "kind": "entry",
+     "label": "Long trigger",
+     "tag": "E",
+     "text": "After oversold, wait for the blue triangle above EMA 200 and a bullish candle.",
+     "quote": "wait for a blue triangle to appear and the Candlestick must close above the EMA 200",
+     "t": "00:04:51"
+    },
+    {
+     "kind": "entry",
+     "label": "Long entry",
+     "tag": "E",
+     "text": "Enter after the bullish candle closes.",
+     "quote": "if all conditions are met you can place a by order after the bullish Candlestick closes",
+     "t": "00:04:51"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Stop at the latest swing low.",
+     "quote": "place a stoploss at the latest swing low set a take-profit Target using a risk and reward ratio of 1 to",
+     "t": "00:05:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Short trigger",
+     "tag": "E",
+     "text": "After overbought, yellow triangle below EMA 200 and a bearish candle.",
+     "quote": "wait for a valid cell signal from the extreme Trend indicator in other words wait for a yellow triangle to appear",
+     "t": "00:05:35"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Stop at latest swing high, target 1:1.5.",
+     "quote": "place a stop lock at the latest swing High set a takeprofit Target using a risk and reward ratio of 1 to",
+     "t": "00:06:19"
+    }
+   ],
+   "gaps": [
+    "RSI MFI and Xtreme Trend: formula from the script's published source (confirm both are open source; Xtreme Trend triangle logic is not given)",
+    "How long after the RSI/MFI extreme the triangle may appear is not stated",
+    "Swing definition and any stop buffer not stated; target '1 to' is cut in the transcript, 1.5 stated in the previous sentence-pair",
+    "Settings for 5 and 15 minute are not different; only 1-minute shown",
+    "No session, max trades, trailing or breakeven stated"
+   ],
+   "similar_existing": [
+    "XS-02",
+    "XS-01"
+   ],
+   "similar_note": "Differs: dual extreme RSI+MFI zone then an Xtreme Trend triangle beyond the EMA 200; swing stop, 1:1.5."
+  }
+ ]
+}

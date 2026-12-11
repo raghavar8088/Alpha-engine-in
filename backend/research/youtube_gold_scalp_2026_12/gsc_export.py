@@ -29,7 +29,7 @@ import gsc_strategies as ZG  # noqa: E402
 import g100_export as GX  # noqa: E402  (the YouTube 100's field builders: backtest block, ranking, parameter display)
 
 GX.MIN_TRADES = 100
-VERDICTS = GX.VERDICTS
+VERDICTS = {**GX.VERDICTS, "not_found": "No video found"}       # a list row whose video could not be identified
 
 
 # Backtests that cannot test a strategy's rules: shown, never ranked; the reason is the strategy's rank note.
@@ -42,7 +42,8 @@ NOT_RANKED = {
 
 # Sets the owner asked to leave without a backtest ("do not do the backtest, skip the backtesting", 10 Dec 2026, set 2):
 # their strategies carry no backtest block (bt null), are never ranked, and say why. Code checks still run.
-NOT_BACKTESTED = {2: "not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book."}
+_SKIP = "not backtested - the owner asked to skip the backtest for this set (10 Dec 2026); judge it on its paper book."
+NOT_BACKTESTED = {n: _SKIP for n in (2, 3, 4, 5, 6, 7)}          # sets 3-7: the owner's "now complete all the sets" (11 Dec)
 
 
 def _j(p: Path, default=None):
@@ -130,7 +131,8 @@ def build(starts: dict) -> tuple[dict, list, list, list]:
             verdicts[x.get("verdict", "?")] = verdicts.get(x.get("verdict", "?"), 0) + 1
     meta = {
         "built": date.today().isoformat(), "paperStart": starts.get("1", ""), "picks": len(list_rows),
-        "captions": sum(1 for x in list_rows if x.get("transcript")), "read": len(list_rows), "verdicts": verdicts,
+        "captions": sum(1 for x in list_rows if x.get("transcript")), "read": sum(1 for x in list_rows if x.get("video")),
+        "verdicts": verdicts,
         "coded": len(rows), "categories": {k: sum(1 for r in rows if r["category"] == k) for k in ZG.CATEGORIES},
         "categoryNames": ZG.CATEGORIES, "searches": {},
         "backtest": {k: bts.get(k) for k in ("built", "costs", "capital", "risk", "margin", "from", "to", "rows", "data",
@@ -175,7 +177,7 @@ def main() -> None:
             "// status: coded (this collection's book: sid) | on_desk (an earlier collection's book: book, collection - never booked twice)\n"
             "// | not_coded (verdict, kind, why). readBy: the study whose reading is used.\n"
             "export type GSCRow = { set: number; row: number; video: string; channel: string; title: string; upload: string; minutes: number;\n"
-            "  transcript: string; status: \"coded\" | \"on_desk\" | \"not_coded\"; sid?: string; book?: string; source?: string; collection?: string;\n"
+            "  transcript: string; status: \"coded\" | \"on_desk\" | \"not_coded\"; sid?: string; sids?: string[]; book?: string; source?: string; collection?: string;\n"
             "  verdict?: string; kind?: string; why?: string; note?: string; readBy?: string };\n"
             f"export const GSC_META: GSCMeta = {json.dumps(meta, ensure_ascii=False)};\n"
             f"export const GSC: GSCStrategy[] = {json.dumps(rows, ensure_ascii=False, separators=(',', ':'))};\n"

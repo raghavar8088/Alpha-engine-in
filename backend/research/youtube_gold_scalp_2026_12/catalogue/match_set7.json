@@ -1,0 +1,57 @@
+{
+ "96": {
+  "video": "Tis4_gK-FH8",
+  "title": "MCX Gold Scalping Secrets in Hindi | Unlock Quick Intraday Moves!",
+  "channel": "Candle Pe Command ",
+  "minutes": 18,
+  "confidence": "high",
+  "why": "Title ends 'Unlock Quick Intraday Moves!' (the row's citation) and the Hindi description calls it a completely indicator-free MCX Gold scalping setup on a '10 time frame' - the wording the row asks to clarify.",
+  "alternates": []
+ },
+ "97": {
+  "video": "ihXGBo83UeM",
+  "title": "Steal This Easy 1 Minute Scalping Strategy",
+  "channel": "Riley Coleman",
+  "minutes": 68,
+  "confidence": "high",
+  "why": "A 1-minute scalping strategy whose chapter 'Trade 6 Using This Strategy On Gold Making $2,090' starts at 56:20, exactly the row's gold segment.",
+  "alternates": []
+ },
+ "98": {
+  "video": "zmDdIFnCsJs",
+  "title": "🔴Live Day Trading | Price Action | EPISODE 56 (GOLD XAUUSD)",
+  "channel": "Don Vo",
+  "minutes": 131,
+  "confidence": "low",
+  "why": "The row's words match Don Vo's 'Live Day Trading | Price Action | EPISODE N (GOLD XAUUSD)' live-stream series (dozens of near-identical gold price-action streams, the row gives no per-episode clue); this episode is YouTube's top hit for the row's words in both find queries, so the exact episode is a guess.",
+  "alternates": [
+   "CZx0lJo9dIQ",
+   "io5nyxudnyo",
+   "vREKC6m7tU8"
+  ]
+ },
+ "99": {
+  "video": "d0dyfz80kdg",
+  "title": "50% Gain in 11 Minutes? $10 Gold Scalping Challenge (Part 1)",
+  "channel": "Renko Trader",
+  "minutes": 12,
+  "confidence": "high",
+  "why": "A '$10 to $1,000' gold (XAUUSD) challenge on a micro account, scalped live with the channel's Renko setup - the row's high-risk account challenge used as a Renko gold execution example.",
+  "alternates": [
+   "6AtI6i5O-Y4"
+  ]
+ },
+ "100": {
+  "video": "AWEwUR7zrtg",
+  "title": "🔴 LIVE Bitcoin & Gold Scalping | Real-Time Trades + Analysis",
+  "channel": "Trading HeadQuarters",
+  "minutes": 219,
+  "confidence": "low",
+  "why": "Title ends 'Real-Time Trades + Analysis' (the row's citation) on a mixed BTC and gold live scalping stream, but 160 streams share this exact title and description; this is the most viewed (19k) and ranks in the top 4 for the exact title, so the exact stream is a guess.",
+  "alternates": [
+   "1NeeTtJpqvk",
+   "SX1WX7XzMCQ",
+   "r0lMM1KTEbo"
+  ]
+ }
+}

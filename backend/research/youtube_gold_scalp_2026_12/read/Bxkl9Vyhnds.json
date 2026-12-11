@@ -1,0 +1,21 @@
+{"video":"Bxkl9Vyhnds","channel":"The High Probability Trading","title":"XAUUSD: New York Session Liquidity Trap Strategy (Gold Trading)","language":"en",
+"verdict":"ambiguous",
+"why":"Sweep of Asian/London highs-lows plus a swing-high break is stated, but the entry is a retracement to 'a suitable area', the stop 'depends on the structure' and the target is 'the next meaningful liquidity level'; none is defined. The description's timestamps are placeholders; chapters were checked against the transcript (all read).",
+"gave":"A New York sweep of Asian/London extremes, structure shift on 1 minute, retracement entry, stop beyond invalidation, target next liquidity",
+"strategies":[{
+"name":"New York sweep of Asian/London high-low, 1-minute structure shift, retracement entry (undefined area)",
+"category":"smc","timeframes":["1m","5m"],
+"indicators":[{"name":"Session highs and lows","settings":"Asian and London, chart in UTC"}],
+"summary":"Mark Asian and London highs and lows. When New York price sweeps one and returns, wait for a break of the previous swing with a strong candle, then a retracement into the displacement leg.",
+"long_entry":"sweep of a low and back above, strong close above previous swing high, then retracement into the leg","short_entry":"mirror: sweep of a high, break of swing low","confirmation":"strong displacement candle breaking swing",
+"stop":"beyond the relevant invalidation point, exact placement not stated","target":"next meaningful liquidity level","rr":"compare reward to stop before entry; no minimum stated","trailing":"not stated","breakeven":"not stated","sizing":"not stated","session":"New York","market_conditions":"not stated","avoid":"no confirmation, no entry; skip if target too close or no retracement","reentry":"not stated","max_trades":"not stated","risk_rules":"never increase risk as trade moves in favour","claims":"not stated",
+"rules":[
+{"kind":"setup","label":"Session levels","tag":"E","text":"Mark Asian high/low and London high/low before New York.","quote":"The Asian session high, the Asian session low, the London session high and the London session low.","t":"00:01:21"},
+{"kind":"setup","label":"Sweep","tag":"E","text":"Price pushes through the level and moves back across it.","quote":"Price fails to hold below the level and moves back above it.","t":"00:02:43"},
+{"kind":"filter","label":"Structure shift","tag":"E","text":"A strong candle breaking the previous swing high confirms a long.","quote":"If price breaks above that high with a strong bullish candle, we have evidence that buyers may be taking control.","t":"00:03:25"},
+{"kind":"entry","label":"Retracement","tag":"E","text":"Wait for a retracement into the displacement leg (area not defined).","quote":"If price returns to a suitable area within this move, we can evaluate whether the market is offering a reasonable entry.","t":"00:04:05"},
+{"kind":"stop","label":"Stop","tag":"E","text":"Stop beyond invalidation; exact placement depends on structure.","quote":"The exact placement depends on the structure of the setup.","t":"00:04:45"},
+{"kind":"target","label":"Target","tag":"E","text":"Target the next meaningful liquidity level.","quote":"We identify the next meaningful liquidity level below price.","t":"00:04:45"}
+],
+"gaps":["Retracement area (50%, FVG, order block?) is undefined","Stop distance or buffer","Which liquidity level is the target and minimum reward","New York open time in UTC (DST)","Which swing high counts","'Strong' candle definition","Time limit for the shift after sweep"],
+"similar_existing":["BG-03","RBF-01"],"similar_note":"Same sweep then shift family as BG-03 and RBF-01, which have a defined entry zone, stop and target; this video does not."}]}

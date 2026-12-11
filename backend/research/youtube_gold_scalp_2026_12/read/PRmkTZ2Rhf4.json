@@ -1,0 +1,10 @@
+{
+ "video": "PRmkTZ2Rhf4",
+ "channel": "EzTrades",
+ "title": "How To Trade Swing Failure Patterns Using EzAlgo Levels | Trading Tutorial",
+ "language": "en",
+ "verdict": "blocked",
+ "why": "Read in full (10 min; a generic crypto-chart video traded with 50-100x leverage, found for gold). The levels to swing-fail are EzAlgo's automatic, non-repainting support / resistance 'low and high levels' (paid; its 'sr2' set to the 30-minute pins them on the 5-minute) and no formula is given; he says a level 'can also be a wick' but never says which wick, so the levels cannot be built in standard terms. Even with a level the exit is not stated: entry 'as soon as it starts retracing' back through the level (or a limit order at it), a 'super tight' stop just past the level moved to break even once price is back in, then only 'trail it' or 'you would probably take profit right here'.",
+ "gave": "A swing failure pattern at EzAlgo levels: levels read on the 30-minute / 1-hour (the most extreme high and low levels preferred), entry on the 5-minute as price pierces the level and starts retracing back (or a limit order at the level), a super-tight stop past the level moved to break even, then a trailing stop with no rule (an EzAlgo sell / buy signal is a reason to stay in). Closest books: BO-02 (false break of a daily key level, back inside), SB-06 (sweep at a tested level), PT-01 (stop hunt at a tested level), GS07-1 (1-minute sweep reversal).",
+ "strategies": []
+}

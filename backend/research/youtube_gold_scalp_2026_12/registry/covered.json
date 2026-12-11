@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T16:48:13+00:00",
+ "built": "2026-12-11T16:59:07+00:00",
  "videos": {
   "--2sQGm_zK0": {
    "studies": [
@@ -54,8 +54,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "-1LMileWPF0": {
@@ -81,8 +81,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-3dwZhJ3230": {
@@ -100,7 +100,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "-6zknc7Dmpg": {
@@ -171,7 +172,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "-B0nzW66QRA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -269,8 +278,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "-L27xnz-CtI": {
@@ -305,8 +314,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-QdmFbDyY2U": {
@@ -423,8 +432,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-auj9apHORw": {
@@ -443,8 +452,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-cJhfItkA0Q": {
@@ -470,8 +479,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "-dDgearsA8s": {
@@ -497,8 +506,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-h04bjdenQg": {
@@ -522,6 +531,15 @@
    "studies": [
     "youtube_shortlist",
     "video_lab_card"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "-j-DfthNnVM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -556,14 +574,23 @@
     "analyzed"
    ]
   },
+  "-oAJHa53hy0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "-ogElzwPKeo": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-pyqGEzEJw0": {
@@ -591,8 +618,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-qzAPXVEiCI": {
@@ -668,8 +695,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-w0LCfL5Eqs": {
@@ -678,8 +705,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "-xs3ZYAwUp0": {
@@ -703,6 +730,14 @@
   "-y0r79nadZQ": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "-ymNtsmhdPo": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -739,6 +774,14 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "04Kk-XWokeo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "08mQdMmAMT4": {
@@ -809,8 +852,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "0Fc3xbeYNjk": {
@@ -880,8 +923,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "0R61Y6Pn74Q": {
@@ -902,8 +945,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "0RsN85poHcE": {
@@ -938,8 +981,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "0XfcnDAVY7Y": {
@@ -1008,11 +1051,12 @@
   "0cGQXcAzCjA": {
    "studies": [
     "youtube_channels20",
-    "video_lab_evidence"
+    "video_lab_evidence",
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "0eEhp4WO66U": {
@@ -1037,8 +1081,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "0ijuvzcn34Y": {
@@ -1057,8 +1101,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "0lQqlkuPtU0": {
@@ -1076,6 +1120,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "0mH1BADlmLk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "0mRcHti9WZU": {
@@ -1138,8 +1190,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "0rfjzS0WKik": {
@@ -1245,6 +1297,14 @@
     "analyzed"
    ]
   },
+  "0zzhQzu8NXw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "100-deposit": {
    "studies": [
     "booming_bulls_2026_11"
@@ -1259,8 +1319,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "10TBjKK2qQA": {
@@ -1344,6 +1404,14 @@
     "selected"
    ]
   },
+  "1CANPjTFnH8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "1DCiIGD8pDw": {
    "studies": [
     "youtube_shortlist",
@@ -1362,8 +1430,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "1ETU3KhFJ7E": {
@@ -1401,8 +1469,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "1HFoStW_wsc": {
@@ -1453,8 +1521,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "1J3v7FXVvMs": {
@@ -1482,6 +1550,14 @@
     "selected"
    ]
   },
+  "1KzCJIFk2rA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "1MdYQPVT5AY": {
    "studies": [
     "youtube_channels11",
@@ -1501,14 +1577,23 @@
     "cited"
    ]
   },
+  "1OunpSlHGqQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "1P2q17kSyxI": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "1PEyddA1y5E": {
@@ -1615,8 +1700,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "1eRYKQYRUro": {
@@ -1697,14 +1782,22 @@
     "analyzed"
    ]
   },
+  "1jZQ_y0q6xE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "1jiVUtvOLmk": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "1kx9BqLAMFs": {
@@ -1748,6 +1841,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "1qQ6y3fx5-A": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "1qvDjEFpHiE": {
@@ -1811,8 +1913,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "1wpVmVBYfFY": {
@@ -1840,8 +1942,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "1zOF_7kVSfE": {
@@ -1877,6 +1979,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "20S9Nv9ltBE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "2176SVyz814": {
@@ -1932,8 +2042,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "29hrdG83WtM": {
@@ -1979,8 +2089,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "2G78zkuQSc0": {
@@ -2010,8 +2120,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "2GAAK_JhNW0": {
@@ -2030,8 +2140,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "2GOJGulzrTE": {
@@ -2107,6 +2217,15 @@
     "analyzed"
    ]
   },
+  "2LqHVUwralQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "2LrVG8sX0oc": {
    "studies": [
     "youtube_gold",
@@ -2117,6 +2236,14 @@
     "analyzed",
     "selected",
     "cited"
+   ]
+  },
+  "2MFUu-Oe5sk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "2MMqHWo5Pvw": {
@@ -2142,8 +2269,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "2PCXlKwzNms": {
@@ -2152,8 +2279,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "2PU0x8r_-PY": {
@@ -2182,8 +2309,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "2QtDD7c_TbY": {
@@ -2299,8 +2426,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "2ZiSuLkMVmA": {
@@ -2319,8 +2446,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "2aRWWAX7Ekg": {
@@ -2355,7 +2482,23 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "2cvlhxOiP7Y": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "2dNj_VBVJy4": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -2375,8 +2518,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "2e4WayvjLJo": {
@@ -2395,7 +2538,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "2h5ryPi6ZYo": {
@@ -2404,8 +2548,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "2hZVGM4tnc0": {
@@ -2433,8 +2577,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "2l6JbbbRU9A": {
@@ -2443,8 +2587,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "2lTCVsai2-4": {
@@ -2500,7 +2644,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "2qzNG4WkMso": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -2541,14 +2693,22 @@
     "selected"
    ]
   },
+  "2w8XI0jnQzM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "2w_7l7x9Zu8": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "2y29sS9_zYM": {
@@ -2566,6 +2726,15 @@
   "2z-NqbunHeo": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "2ziepXIM-uY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -2630,6 +2799,14 @@
     "selected"
    ]
   },
+  "35jmRgeAhzw": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "37h6TLZQQoU": {
    "studies": [
     "youtube_channels11",
@@ -2656,6 +2833,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "39A_nlisR2c": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "39NBrVE064M": {
@@ -2754,6 +2939,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "3PMvsNrjBoU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "3Pj8dr9AIU4": {
@@ -2855,8 +3049,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "3Z9GHMwol2U": {
@@ -2884,8 +3078,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "3_TQTDfkUEg": {
@@ -2911,8 +3105,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "3e2xQo-dsOI": {
@@ -2949,8 +3143,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "3kHLk5tWBRg": {
@@ -2959,8 +3153,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "3kbNyrlDNC0": {
@@ -2977,8 +3171,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "3lQtfqba7tY": {
@@ -3051,8 +3245,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "3v9nvXaW0QQ": {
@@ -3061,8 +3255,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "3vFEbgznWTs": {
@@ -3079,13 +3273,21 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "3wkA7SyeG-k": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "3xfoErhcSzg": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -3115,8 +3317,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "44_xiY5ArzY": {
@@ -3170,6 +3372,15 @@
    "kinds": [
     "selected",
     "cited"
+   ]
+  },
+  "48t3hQIKTH4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "49VyiKUlKmg": {
@@ -3285,8 +3496,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4KBfuVY8pok": {
@@ -3304,6 +3515,23 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "4M5ew2MtC0g": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "4M6Ddj8bCqg": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "4NoBrAlZZlM": {
@@ -3332,14 +3560,22 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4QFQ3PnohEg": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "4S5afC5Im0s": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -3360,8 +3596,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4VNp1dhXWUw": {
@@ -3422,8 +3658,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4cRWlrdarjU": {
@@ -3449,8 +3685,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "4duquAjsKno": {
@@ -3495,8 +3731,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4iGdnVu_pwk": {
@@ -3505,8 +3741,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4iPEKSo_vwY": {
@@ -3550,8 +3786,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4kfGvMdPYBA": {
@@ -3560,8 +3796,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4lRqFbiFdvk": {
@@ -3607,8 +3843,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "4qACsGl7N3k": {
@@ -3636,6 +3872,14 @@
    "kinds": [
     "selected",
     "cited"
+   ]
+  },
+  "4sLhVZIjrlA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "4sRDnVmLcMk": {
@@ -3715,8 +3959,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "50oecJPVxHM": {
@@ -3733,8 +3977,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "52Gr5_T8yqU": {
@@ -3779,8 +4023,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "591h2x1NezE": {
@@ -3835,8 +4079,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "5HIJtXp0o1M": {
@@ -3883,8 +4127,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "5NCnVr7NzqU": {
@@ -3924,6 +4168,14 @@
     "analyzed",
     "selected",
     "cited"
+   ]
+  },
+  "5QjZoaPYQqE": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "5QvzsnwAPek": {
@@ -3990,6 +4242,14 @@
     "selected"
    ]
   },
+  "5U-dIJtAg1o": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "5VU3CJMuk0w": {
    "studies": [
     "youtube_shortlist",
@@ -4006,13 +4266,29 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
+   ]
+  },
+  "5YCWzTotCIs": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "5_MMViZ82kw": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "5atGNKV4DUo": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -4035,6 +4311,15 @@
    "kinds": [
     "selected",
     "cited",
+    "analyzed"
+   ]
+  },
+  "5d9NI2SrFnk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
     "analyzed"
    ]
   },
@@ -4068,8 +4353,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "5glwOHR6nEA": {
@@ -4087,8 +4372,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "5i4VRyFPaxg": {
@@ -4115,7 +4400,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "5k5t8nonFb4": {
@@ -4124,8 +4410,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "5lHaE2hg5x4": {
@@ -4169,8 +4455,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "5s_6CLbEa2g": {
@@ -4257,8 +4543,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "619wKtFFh_g": {
@@ -4291,8 +4577,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "64tEe0HuciA": {
@@ -4321,6 +4607,15 @@
     "analyzed"
    ]
   },
+  "66ld8_z58DY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "68_65YqI_BQ": {
    "studies": [
     "booming_bulls_2026_11",
@@ -4336,8 +4631,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "691ic9_D-HU": {
@@ -4359,6 +4654,15 @@
     "analyzed"
    ]
   },
+  "6C35sMW6lsU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "6Db5k_gJcqY": {
    "studies": [
     "youtube_gold_100_2026_12",
@@ -4374,8 +4678,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "6E_K1wVkHyw": {
@@ -4392,8 +4696,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "6FsqMIBY6V4": {
@@ -4728,8 +5032,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "6jLa6vKd56s": {
@@ -4746,8 +5050,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "6oRHzaYwsVI": {
@@ -4792,8 +5096,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "6qZh8gZrCF4": {
@@ -4802,8 +5106,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "6rc19A3AgnY": {
@@ -4812,8 +5116,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "6s2M61NbO2Q": {
@@ -4839,8 +5143,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "6yILFC_RF8Y": {
@@ -4900,8 +5204,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "76IO6GkciDM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "7896wGFL1Zo": {
@@ -4938,8 +5251,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "7B_vikBZ74M": {
@@ -5025,6 +5338,14 @@
     "selected"
    ]
   },
+  "7Hu0X3GAQKM": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "7JdVdETuEr8": {
    "studies": [
     "youtube_shortlist",
@@ -5050,6 +5371,15 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "7Nb4kmQI5pI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "7OMSX9WsMcg": {
@@ -5122,7 +5452,16 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "analyzed",
+    "cited"
+   ]
+  },
+  "7_UMsYTp4TU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
     "analyzed"
    ]
   },
@@ -5132,8 +5471,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "7a3Wmeh4Vfo": {
@@ -5170,12 +5509,22 @@
     "cited"
    ]
   },
+  "7bMAW89YFKw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "7dU4FfLZltY": {
    "studies": [
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "7es2AnoWe1w": {
@@ -5184,8 +5533,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "7gTY8bS7a5w": {
@@ -5221,8 +5570,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "7kbI7lZLSXM": {
@@ -5335,6 +5684,15 @@
     "analyzed"
    ]
   },
+  "7vhQ9Ksd6KI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "7wlw14cjMTc": {
    "studies": [
     "youtube_gold_50_2026_12",
@@ -5359,7 +5717,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "8-uJYdvZUag": {
@@ -5488,6 +5847,14 @@
     "analyzed"
    ]
   },
+  "8ER4KXWnRhI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "8HC6Cv0y9oQ": {
    "studies": [
     "youtube_gold_50_2026_12",
@@ -5533,8 +5900,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "8LQsR7B2vQ0": {
@@ -5543,8 +5910,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "8LWxfgro8dk": {
@@ -5672,8 +6039,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "8X67v5NfY6I": {
@@ -5682,8 +6049,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "8X6wMkpLiqY": {
@@ -5729,8 +6096,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "8cgqRS7s3jo": {
@@ -5739,8 +6106,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "8eqtve2iOeU": {
@@ -5786,8 +6153,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "8n2hs2gJ7Es": {
@@ -5905,8 +6272,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "8v-Z5oyKVG0": {
@@ -5915,8 +6282,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "8vJsq0Hc5ms": {
@@ -5983,8 +6350,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "90GyDp1Qz_8": {
@@ -6067,8 +6434,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "9HEYZ9c0Yq0": {
@@ -6083,6 +6450,15 @@
     "cited"
    ]
   },
+  "9I0ZHsbGAjE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "9IADhg-bMSg": {
    "studies": [
     "youtube_intraday4",
@@ -6091,8 +6467,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "9IdwcPDWYbA": {
@@ -6208,8 +6584,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "9O6JU5_xTd8": {
@@ -6280,9 +6656,9 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
     "analyzed",
-    "selected"
+    "cited"
    ]
   },
   "9VFw5WRrsgs": {
@@ -6349,8 +6725,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "9aeO8pEHSv8": {
@@ -6429,8 +6805,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "9hUT5Etmcjc": {
@@ -6449,8 +6825,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "9hn68C9Q_G8": {
@@ -6490,6 +6866,14 @@
   "9kacICxX8AY": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "9l6kKtpHBGU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -6586,8 +6970,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "A-jFW8JOF98": {
@@ -6612,8 +6996,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "A3TeAC2M31A": {
@@ -6695,7 +7079,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "A8zkyc4MFlo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -6788,6 +7180,14 @@
     "analyzed"
    ]
   },
+  "AJp2gleqnz8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "ALKPdRapRyY": {
    "studies": [
     "youtube_shortlist",
@@ -6831,6 +7231,15 @@
     "selected"
    ]
   },
+  "AMKCCfCL174": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "AMlev-gYyHo": {
    "studies": [
     "youtube_gold_100_2026_12",
@@ -6867,8 +7276,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "AOz1YPOKvEs": {
@@ -6909,8 +7318,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "AQI0sXVj3_0": {
@@ -6984,14 +7393,22 @@
     "analyzed"
    ]
   },
+  "AWEwUR7zrtg": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "AXQOIfp7sXI": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "AY7fWmE1CBk": {
@@ -7000,8 +7417,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "AYO62d__Bog": {
@@ -7084,13 +7501,29 @@
     "analyzed"
    ]
   },
+  "AemUsRfR7tk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "AgDZVDuxrec": {
    "studies": [
     "youtube_channels20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "AhBuFjEJLV8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -7104,6 +7537,14 @@
     "selected",
     "cited",
     "analyzed"
+   ]
+  },
+  "AjJHNbRZ594": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "AjgY_aSwZr0": {
@@ -7126,10 +7567,20 @@
     "cited"
    ]
   },
+  "AkMcae6Z3ts": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "AkTBexTQ_p0": {
    "studies": [
     "youtube_gold_100_2026_12",
-    "youtube_gold_50_2026_12"
+    "youtube_gold_50_2026_12",
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -7143,8 +7594,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "AlsXNhTm4AA": {
@@ -7170,6 +7621,14 @@
   "AnIDGb5PgAw": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "AnUZSV4gyzA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -7232,8 +7691,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "AutcoBKLmY4": {
@@ -7295,6 +7754,14 @@
     "selected"
    ]
   },
+  "B-A8wtdxL-o": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "B-IOU3IiU2A": {
    "studies": [
     "youtube_gold_50_2026_12",
@@ -7342,7 +7809,16 @@
    ],
    "kinds": [
     "selected",
-    "cited"
+    "cited",
+    "analyzed"
+   ]
+  },
+  "B4_6LxeP2R0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "B5SpGbtsEsM": {
@@ -7441,6 +7917,15 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "BG0q0t26FJY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -7518,8 +8003,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "BQAam7KjOQQ": {
@@ -7545,8 +8030,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "BRVCzeiAwJI": {
@@ -7628,8 +8113,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Baa6Ysja22c": {
@@ -7675,8 +8160,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "BflzbPlAb9s": {
@@ -7712,8 +8197,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Bh_blDiokHQ": {
@@ -7740,8 +8225,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "BjfEAxRWz0w": {
@@ -7777,6 +8262,23 @@
     "selected"
    ]
   },
+  "Boetne5Ty1E": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "BphnSQeI4RI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "BqnCy9krk2k": {
    "studies": [
     "youtube_gold_v2_2026_11",
@@ -7795,8 +8297,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "BrE1WRnplek": {
@@ -7880,6 +8382,14 @@
   "BxaxP9q67bI": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "Bxkl9Vyhnds": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -8112,6 +8622,14 @@
     "analyzed"
    ]
   },
+  "CGfluw_U8Gk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "CH5JuqcX6TA": {
    "studies": [
     "youtube_shortlist",
@@ -8231,8 +8749,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "CYFpxAYEblI": {
@@ -8259,8 +8777,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "C_1i8kZNRqM": {
@@ -8294,7 +8812,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Cah1gHEo-fM": {
@@ -8326,6 +8845,14 @@
     "cited"
    ]
   },
+  "CcU40-TjdZM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "CcWPxKQAizE": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -8340,8 +8867,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "CdkCkHJ_Qfo": {
@@ -8370,8 +8897,8 @@
     "youtube_traderoom"
    ],
    "kinds": [
-    "cited",
     "selected",
+    "cited",
     "analyzed"
    ]
   },
@@ -8415,8 +8942,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "CicpDJso2qY": {
@@ -8450,7 +8977,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "CmzhzksQM-g": {
@@ -8477,8 +9005,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Confluences": {
@@ -8523,8 +9051,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Cs_9RcJzbJU": {
@@ -8533,8 +9061,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "CtOhJaYQX0k": {
@@ -8596,7 +9124,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "D04gg1pMgu0": {
@@ -8681,6 +9210,14 @@
     "analyzed"
    ]
   },
+  "D9Lf4duOt5M": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "D9ZubFgO19o": {
    "studies": [
     "youtube_channels11",
@@ -8688,8 +9225,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "D9hH77q23xI": {
@@ -8727,8 +9265,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "DDs9_ng2GIQ": {
@@ -8738,6 +9276,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "DEMbMttQ8tI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "DGJmijxkDAY": {
@@ -8784,8 +9330,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "DKrDlOcGUuk": {
@@ -8845,6 +9391,22 @@
   "DR_CiMf_q1Y": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "DS5b-kaaC3I": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "DTOY2QpkMdM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -8983,8 +9545,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "DmRFA0cZ0C8": {
@@ -8993,8 +9555,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "DoRwrw7JPes": {
@@ -9032,8 +9594,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "DsZ0mYyQXec": {
@@ -9071,7 +9633,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "DvnJhyrtJrc": {
@@ -9081,6 +9644,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "DwF71VIxw14": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "DzNn5wzzL0Y": {
@@ -9121,8 +9692,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "E4BEM-wONSc": {
@@ -9141,7 +9712,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "E7GLJcIw6Zs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -9151,8 +9730,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "E81ABLIFv6U": {
@@ -9190,8 +9769,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "E9ffNQEUS_Q": {
@@ -9207,6 +9786,14 @@
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "E9uRCvwkJQc": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -9235,8 +9822,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "EGyyxeQgLfw": {
@@ -9245,8 +9832,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EHBAP49rtqU": {
@@ -9273,8 +9860,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "EISy2AIXZrg": {
@@ -9283,8 +9870,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EITmOSIhzn4": {
@@ -9293,8 +9880,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EIWrOfr8m-w": {
@@ -9363,8 +9950,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ELwPJGv8u9s": {
@@ -9399,8 +9986,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EPn4qD9HHaE": {
@@ -9426,8 +10013,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EV8MLTTz9zU": {
@@ -9513,8 +10100,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EadEsI4WPGg": {
@@ -9538,6 +10125,14 @@
     "analyzed"
    ]
   },
+  "EcsErh9Airs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "EeEer9BnXi8": {
    "studies": [
     "youtube_channels11",
@@ -9553,8 +10148,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "Eg8IyTPoaQY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "Ei0MtKztZtA": {
@@ -9632,8 +10236,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EoH_Xr9_HHo": {
@@ -9678,8 +10282,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EpmNNATDxyg": {
@@ -9730,7 +10334,8 @@
    ],
    "kinds": [
     "selected",
-    "cited"
+    "cited",
+    "analyzed"
    ]
   },
   "Etj4-T8Hikk": {
@@ -9746,6 +10351,14 @@
   "Ewj2P3Eeeok": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "Exgf1WiwLbk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -9773,8 +10386,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "EyYCPbZpf0g": {
@@ -9783,8 +10396,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Ezlqgr74DC0": {
@@ -9810,8 +10423,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "F2RhGVVtxeM": {
@@ -9871,8 +10484,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "F9rF3s6ySVY": {
@@ -9908,8 +10521,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "FDQSFWNJeyI": {
@@ -10099,6 +10712,14 @@
     "cited"
    ]
   },
+  "FW43NgEJrPc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "FWci5i-AyhQ": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -10123,8 +10744,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "FZRFbOrI7ug": {
@@ -10133,8 +10754,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "FZ_feWDhzhk": {
@@ -10256,8 +10877,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "FnRGHpJ9VrI": {
@@ -10285,6 +10906,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "Fo6EtVyTGsU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "Fohs0XaAue0": {
@@ -10456,9 +11086,18 @@
     "selected"
    ]
   },
+  "G2Y8xHODzRI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "G4Pol3LTc_s": {
    "studies": [
-    "youtube_gold_100_2026_12"
+    "youtube_gold_100_2026_12",
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected",
@@ -10538,8 +11177,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "GCAM2v39qqE": {
@@ -10558,8 +11197,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "GDaxZhmzPVM": {
@@ -10596,8 +11235,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "GFuf7XFfP-8": {
@@ -10608,6 +11247,31 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "GGNzBVrKeSk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "GHBUDaJhmVI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "GI1wK8Cy22U": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "GIn-X89vGaA": {
@@ -10649,8 +11313,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "GR-D8nqzJvI": {
@@ -10687,8 +11351,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "GWAIgf4outQ": {
@@ -10708,8 +11372,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "GZBl62jO8SY": {
@@ -10718,13 +11382,31 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "GZKlOuuMP_8": {
    "studies": [
     "youtube_v2_stocks_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "GZY4jBNT4ME": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "Gad03TQJZ1k": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -10737,8 +11419,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "GcwDkKRYPC0": {
@@ -10845,12 +11527,38 @@
     "analyzed"
    ]
   },
+  "GoD7WcCEeXQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "Golden-hour": {
    "studies": [
     "youtube_channels11"
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "Gp3LdpD7Wos": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "Gph0aLRc9Mc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "GqGgloWYvyM": {
@@ -10877,6 +11585,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "GrNsB4F6SJI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "GrZMcKk6ClA": {
@@ -10912,8 +11628,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "GujnDsXo3Xc": {
@@ -10995,6 +11711,7 @@
   "H2QLMvoZM5w": {
    "studies": [
     "youtube_gold_50_2026_12",
+    "youtube_gold_scalp_2026_12",
     "world_market_info"
    ],
    "kinds": [
@@ -11006,6 +11723,7 @@
   "H2WLMTF69Kg": {
    "studies": [
     "youtube_gold_50_2026_12",
+    "youtube_gold_scalp_2026_12",
     "world_market_info"
    ],
    "kinds": [
@@ -11020,8 +11738,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "H3rP-S923Lg": {
@@ -11038,8 +11756,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "H75naz3lJOg": {
@@ -11072,6 +11790,7 @@
   "HAN7v7wMZcI": {
    "studies": [
     "youtube_v2",
+    "youtube_delta_options_2026_12",
     "youtube_v2_2026_11"
    ],
    "kinds": [
@@ -11110,16 +11829,26 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "HDz4P1VJRCo": {
    "studies": [
+    "youtube_delta_options_2026_12",
     "youtube_index_v2_2026_12"
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "HEMNjxnC52I": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "HEiPIiYGjcM": {
@@ -11164,8 +11893,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "HKHWrRFoNk4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "HLLWXjZ_iAc": {
@@ -11177,6 +11915,15 @@
    "kinds": [
     "selected",
     "cited",
+    "analyzed"
+   ]
+  },
+  "HLRmO_BYElY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
     "analyzed"
    ]
   },
@@ -11214,8 +11961,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "HOQFI7Zxi0U": {
@@ -11233,6 +11980,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "HOjVfQ4w9SQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "HPC3M0jYwX4": {
@@ -11278,8 +12033,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "HUYBdYnXUNc": {
@@ -11359,7 +12114,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "HbV4sTEyoBM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -11426,8 +12189,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Heikin-Ashi": {
@@ -11444,8 +12207,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Hh3yBjZrOjg": {
@@ -11518,8 +12281,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Hn7Q5QbPzjc": {
@@ -11636,8 +12399,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "HzjhGbaTgQI": {
@@ -11646,8 +12409,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "I-LZM-39d3g": {
@@ -11733,8 +12496,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "I4mJ6-gPJOo": {
@@ -11760,6 +12523,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "I76YCW1YleY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "I7l0WQdtNjI": {
@@ -11856,8 +12627,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IJcfC6wAPZU": {
@@ -11894,8 +12665,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IMMvXUJUTxk": {
@@ -11942,13 +12713,21 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IPZY6cbQJJY": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "IQbAYvr9JT4": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -11968,8 +12747,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IRwkhXO5pfE": {
@@ -12014,8 +12793,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IW4dLk3KBkI": {
@@ -12043,8 +12822,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "IXwKp-tBBOQ": {
@@ -12094,8 +12873,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Iabq6NaWqVE": {
@@ -12113,8 +12892,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IbBVdsqIcOc": {
@@ -12123,8 +12902,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IbQrxkF0ftg": {
@@ -12176,8 +12955,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IgfJI34XcqU": {
@@ -12194,8 +12973,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "IiHyrSAoSc8": {
@@ -12305,8 +13084,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Iv8TlCSpscE": {
@@ -12320,6 +13099,14 @@
   "IvvUbh-cnX4": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "Iw6gvVDmLU4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -12356,7 +13143,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "J0tozd9-LIk": {
@@ -12405,8 +13193,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "J6VRMhDnVrM": {
@@ -12437,8 +13225,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "J9FA7Ouc9i0": {
@@ -12447,8 +13235,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "J9mz71XaF3I": {
@@ -12457,8 +13245,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "JCXAFGJqvLU": {
@@ -12477,6 +13265,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "JDw405cWto8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "JF4PPcNnQfE": {
@@ -12505,6 +13301,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "JIGBUXQo9UE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "JIursSIXsKg": {
@@ -12564,7 +13369,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "JPacEZO_JgU": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -12575,6 +13388,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "JS9Wvidt5G0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "JSEjmObICFQ": {
@@ -12593,8 +13414,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "JSetkeDxS1g": {
@@ -12604,8 +13425,8 @@
     "youtube_traderoom"
    ],
    "kinds": [
-    "cited",
     "selected",
+    "cited",
     "analyzed"
    ]
   },
@@ -12646,7 +13467,8 @@
   },
   "JWmETwP7sx0": {
    "studies": [
-    "youtube_gold_100_2026_12"
+    "youtube_gold_100_2026_12",
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -12678,14 +13500,23 @@
     "analyzed"
    ]
   },
+  "Jc5X6i41954": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "JchD2CK6dM0": {
    "studies": [
     "youtube_channels20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "JdE8PqOy6kw": {
@@ -12694,7 +13525,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "JdHyNyCL9mQ": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -12739,8 +13578,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "Ji1HM6SJJYY": {
@@ -12886,14 +13725,22 @@
     "analyzed"
    ]
   },
+  "JtpnT7Q2SIM": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "Jvg9c7Ba36M": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Jvj2mN0PW5Y": {
@@ -12977,10 +13824,44 @@
     "selected"
    ]
   },
+  "K0nfhVjzzFQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "K13w1oArT3I": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "K31xH-6g9Vc": {
    "studies": [
     "youtube_gold_100_2026_12",
     "youtube_gold_50_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "K3mTEbPw6VE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "K4ND17DFhAY": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -13028,6 +13909,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "KCZ4YFqP6ZE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "KD2564rxu9o": {
@@ -13095,6 +13984,22 @@
     "analyzed"
    ]
   },
+  "KIzoAvjwTGY": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "KKW2PTkF-vc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "KLTaCh0jt7o": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -13126,8 +14031,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "KQyCaIuDcog": {
@@ -13144,8 +14049,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "KSCBybE9dVw": {
@@ -13154,8 +14059,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "KSE-FPoefdg": {
@@ -13190,6 +14095,24 @@
     "cited"
    ]
   },
+  "KWu6tuH45y4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "KXnuZ3DtqmI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "KXrVZRCGSnU": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -13216,8 +14139,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "KaGCRCXVOVc": {
@@ -13226,8 +14149,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "KbgCpNEJr1M": {
@@ -13254,8 +14177,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "KboToNRuFh4": {
@@ -13292,6 +14215,14 @@
     "analyzed"
    ]
   },
+  "KjtuvKUJHAA": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "KkoWNrWSQlI": {
    "studies": [
     "youtube_shortlist",
@@ -13300,6 +14231,22 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "KlvIeWTdqSQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "KnVrEWeMw68": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "KpQs0GnjCDw": {
@@ -13327,8 +14274,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "KraoAartkbU": {
@@ -13422,6 +14369,14 @@
     "analyzed"
    ]
   },
+  "KzmKuzuz2DQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "L2jn1bFihIw": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -13433,6 +14388,14 @@
   "L3bDI4v_PrI": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "L3f2jMZA9tI": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -13453,8 +14416,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "L8cnyJ0D_NY": {
@@ -13545,8 +14508,26 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "LIItjS6pXQI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "LJczl_nbIlI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "LJkYLhAputg": {
@@ -13628,13 +14609,22 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "LShyI2s1r-8": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "LTIfQBqz8hw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -13743,8 +14733,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Lfa2pAZ4kUE": {
@@ -13762,8 +14752,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "LgI3TLiTBtk": {
@@ -13772,8 +14762,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Lj4i4ahZJuw": {
@@ -13814,6 +14804,22 @@
     "analyzed"
    ]
   },
+  "LpPx56faRFs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "LpaeJt9kT9A": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "Lr5oKNd_uVg": {
    "studies": [
     "youtube_v2",
@@ -13828,7 +14834,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "LrILW6JRNq8": {
@@ -13837,8 +14844,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Lrv64wYfCU8": {
@@ -13881,6 +14888,14 @@
   "LtCBAgiAllI": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "LuJQ2vlHHGc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -13936,8 +14951,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Ly4zwWfuXjw": {
@@ -13985,6 +15000,14 @@
     "selected"
    ]
   },
+  "M2sNFYLHz2Q": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "M2vonvlfrZ4": {
    "studies": [
     "youtube_channels11",
@@ -14011,8 +15034,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "M51L5OXN-E4": {
@@ -14057,6 +15080,15 @@
     "selected"
    ]
   },
+  "M7PrSBTP5e8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "M8kRr-6Uvv8": {
    "studies": [
     "youtube_v2_stocks_2026_12"
@@ -14096,6 +15128,14 @@
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "MBGPbNzaHlc": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -14173,8 +15213,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "MIX_PbJLWfg": {
@@ -14210,8 +15250,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "MK47z07tGNM": {
@@ -14220,7 +15260,16 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "analyzed",
+    "cited"
+   ]
+  },
+  "MKC1iCr15k4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
     "analyzed"
    ]
   },
@@ -14234,6 +15283,14 @@
     "analyzed",
     "selected",
     "cited"
+   ]
+  },
+  "MKtEJyEqJoU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "MLQLt97sKno": {
@@ -14257,6 +15314,15 @@
     "analyzed"
    ]
   },
+  "MMYZeJHT_e0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "MMjR_LRhfK0": {
    "studies": [
     "world_market_info"
@@ -14271,13 +15337,29 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "MPLuSf5-Dko": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
   "MPeeE55rNOw": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "MPmLEzjjOfM": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -14300,6 +15382,15 @@
     "analyzed"
    ]
   },
+  "MS6PZLUrARU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "MSQp5nTD8_w": {
    "studies": [
     "youtube_shortlist",
@@ -14316,7 +15407,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "MU0cSEdbTeg": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -14334,8 +15433,16 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
+   ]
+  },
+  "MVscOHAaeLs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "MWEI3nieANQ": {
@@ -14472,14 +15579,23 @@
     "cited"
    ]
   },
+  "Mj91usG187M": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "MjN06gyjKK8": {
    "studies": [
     "youtube_channels20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "MjSUrUnqce8": {
@@ -14518,6 +15634,14 @@
     "analyzed"
    ]
   },
+  "MrPgJ5cpWBg": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "Msh9GqQ2vzk": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -14533,8 +15657,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "MtBcbuYR8Wg": {
@@ -14543,8 +15668,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "MtuYD31U0w4": {
@@ -14553,6 +15678,15 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "MxdZH1XbZBw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "MxygA1AFspI": {
@@ -14587,8 +15721,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "N-zQVvzkhmg": {
@@ -14616,8 +15750,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "N23YyEm9Mf4": {
@@ -14645,8 +15780,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "N3iPf10awFs": {
@@ -14694,8 +15829,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "NC8-iqmSiyw": {
@@ -14723,8 +15858,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "NEIdghSvHOc": {
@@ -14733,8 +15868,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "NExCB6jKVTA": {
@@ -14850,8 +15985,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "NNL5DiTaBsc": {
@@ -14937,7 +16072,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "NT9dV-1BANE": {
@@ -14956,8 +16092,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "NV0zEk6PIpI": {
@@ -14968,6 +16104,15 @@
    "kinds": [
     "selected",
     "cited"
+   ]
+  },
+  "NWEcOwKMyhs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "NWwcFTL6gGs": {
@@ -15040,8 +16185,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Neerajjoshi": {
@@ -15076,8 +16221,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "NrcAiwQDsl8": {
@@ -15111,7 +16256,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Nuorx9oVz8o": {
@@ -15120,8 +16266,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "NvQCerlr6co": {
@@ -15157,8 +16303,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "NxhzUWzXGKE": {
@@ -15184,8 +16330,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "Nze7_u29y9k": {
@@ -15194,7 +16340,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "NzlQvY_i2Ms": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -15284,11 +16438,12 @@
   "O5eC5lY7ZXY": {
    "studies": [
     "youtube_channels20",
-    "video_lab_evidence"
+    "video_lab_evidence",
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "O5oortK3IAE": {
@@ -15356,11 +16511,20 @@
   },
   "OCNj3jRoogM": {
    "studies": [
-    "youtube_gold_100_2026_12"
+    "youtube_gold_100_2026_12",
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "ODwoorquO7M": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "OESPr1g7kPc": {
@@ -15396,8 +16560,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "OH9EvJMmaW4": {
@@ -15406,8 +16570,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "OI7LU8IcH9Y": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "OIDyBMjN-7M": {
@@ -15430,6 +16603,14 @@
   "OIz50nkGNnE": {
    "studies": [
     "youtube_v2_stocks_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "OJ_vO1VcTTQ": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -15470,6 +16651,14 @@
     "selected"
    ]
   },
+  "OR1U1x_7w3I": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "ORA0mPFkVik": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -15500,6 +16689,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "OXX3wGbmHrw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "OYWulfrtz4E": {
@@ -15555,6 +16753,14 @@
     "analyzed"
    ]
   },
+  "ObAQi5-VCEw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "ObJIK7pxwOw": {
    "studies": [
     "youtube_v2_stocks_2026_12"
@@ -15562,6 +16768,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "ObqRjkpxY0U": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "Obrd9RI7Ce0": {
@@ -15603,8 +16817,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Olv3IrKacP0": {
@@ -15641,8 +16855,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "OoilOgjzUdQ": {
@@ -15706,8 +16920,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Order-block": {
@@ -15716,6 +16930,14 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "OursbnJZyog": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "Ow3YkBfuanA": {
@@ -15769,8 +16991,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "OzIt1SEisBY": {
@@ -15779,7 +17001,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "OzSa0XAWcvE": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -15832,8 +17062,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "P5ssmewUFNA": {
@@ -15937,8 +17167,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "PG11Mb4BYes": {
@@ -16012,8 +17242,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "PN80x5XUeKI": {
@@ -16032,7 +17262,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "PRmkTZ2Rhf4": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -16091,6 +17329,15 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "PUirX0zWsjI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "PVE_uYxexxQ": {
@@ -16179,6 +17426,14 @@
     "analyzed"
    ]
   },
+  "PhQgG16i9Qk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "Phmse1s2eOI": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -16230,8 +17485,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "PnIkSLm2yRk": {
@@ -16240,8 +17495,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "PpavrpMKvy8": {
@@ -16277,6 +17532,14 @@
    ],
    "kinds": [
     "analyzed"
+   ]
+  },
+  "Pqz7m6JNZXw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "Pr17vq1gbdA": {
@@ -16327,8 +17590,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Pw74EDSHYSw": {
@@ -16371,8 +17634,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Q-iKBb2BO6c": {
@@ -16410,6 +17673,14 @@
     "cited"
    ]
   },
+  "Q4iDR6Rvt2I": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "Q57JUq0O1bk": {
    "studies": [
     "world_market_info"
@@ -16425,6 +17696,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "Q8A0WXbXXgA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "Q9AafRH2BWg": {
@@ -16452,8 +17731,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QBKkLAvTssw": {
@@ -16471,8 +17750,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QBwWB71NnMY": {
@@ -16489,7 +17768,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "QE93EDMNvKQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -16508,8 +17795,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QFF8lNfZ4xg": {
@@ -16545,8 +17832,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QGXmyjwJ1aE": {
@@ -16555,8 +17842,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QH3KAJGumos": {
@@ -16687,8 +17974,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QRJ4zRiPucI": {
@@ -16705,6 +17992,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "QSsmiA5oLLg": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "QT4hhXlTHQw": {
@@ -16729,6 +18025,14 @@
   "QTbVGvdmNZU": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "QTziTHi2rIg": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -16813,6 +18117,15 @@
     "selected"
    ]
   },
+  "QbqiEKjx_J4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "QdmMGUwafMQ": {
    "studies": [
     "youtube_v2_g_2026_12"
@@ -16837,8 +18150,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QgGXXRbiEm4": {
@@ -16847,8 +18160,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QhowsVqI2NI": {
@@ -16857,8 +18170,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Qhqvl-kVPUs": {
@@ -16889,6 +18202,14 @@
   "QkRmburt_kg": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "QkhF8rwag9c": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -16927,14 +18248,22 @@
     "selected"
    ]
   },
+  "QpLArpcdlig": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "QqQLqWMjcsc": {
    "studies": [
     "youtube_top20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "QqmXATKq-pA": {
@@ -16980,8 +18309,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Qu9_ugsG6Z8": {
@@ -16990,8 +18319,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QvjkNusQsSk": {
@@ -17037,8 +18366,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "QyEhAuFem6Y": {
@@ -17181,14 +18510,22 @@
     "cited"
    ]
   },
+  "RBMljtJneMM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "RD7hrmPTWm0": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "RDhFoEY6AUI": {
@@ -17252,8 +18589,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "RNDCxbWTuSM": {
@@ -17278,8 +18615,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "RP3NGYqyOLI": {
@@ -17289,6 +18626,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "RPjtorbSNE0": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "RPmS_MRqjhk": {
@@ -17360,7 +18705,15 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
+    "selected",
+    "analyzed"
+   ]
+  },
+  "RW3JAph8Tag": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -17388,7 +18741,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "RZCnxzu1Csw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -17450,6 +18811,7 @@
   },
   "RdT_6VfM2Jk": {
    "studies": [
+    "youtube_gold_scalp_2026_12",
     "youtube_gold_v2_2026_11",
     "world_market_info"
    ],
@@ -17516,7 +18878,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "RhoAvjhWa9A": {
@@ -17533,8 +18896,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "RiMGGWnlFdU": {
@@ -17624,8 +18987,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "RqNZkVIM-8M": {
@@ -17643,8 +19006,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Rtrs3IotnJw": {
@@ -17654,6 +19017,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "RuC1Aoh9Vns": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "RuNXkWCOggg": {
@@ -17737,8 +19108,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "S1lQVyNrnJY": {
@@ -17817,6 +19188,14 @@
     "analyzed"
    ]
   },
+  "S7iNbORSGOc": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "S7xCiXCkD9I": {
    "studies": [
     "youtube_gold_100_2026_12",
@@ -17862,12 +19241,30 @@
     "selected"
    ]
   },
+  "S9omIsZbvJ0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "SAvakD1MRhw": {
    "studies": [
     "youtube_index_v2_2026_12"
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "SB8fO13T8dY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "SBSSOS7LX9o": {
@@ -17930,13 +19327,29 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "SGhIh5oJLb8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
   "SHyCufKm2jY": {
    "studies": [
     "youtube_v2_stocks_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "SKo8_k08VeE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -18020,8 +19433,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "SW4kxaqJ9QQ": {
@@ -18085,8 +19498,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "SXm1QICK-vE": {
@@ -18095,8 +19508,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "SZAMMVthZI0": {
@@ -18177,8 +19590,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "SduNtuHVPXw": {
@@ -18250,7 +19663,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "SjfS_hQCbgc": {
@@ -18277,14 +19691,22 @@
     "cited"
    ]
   },
+  "SnvCSxuTbHI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "SoCTj459O6Y": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "SoQi6HsL0Nw": {
@@ -18403,8 +19825,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "T04vDiuAG4w": {
@@ -18498,8 +19920,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "T4skXSeY3mM": {
@@ -18565,6 +19987,15 @@
     "cited"
    ]
   },
+  "TAG7gDSKsM0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "TC9gZ7MPUVg": {
    "studies": [
     "youtube_v2_stocks_2026_12"
@@ -18591,8 +20022,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "TEIocbL-gxk": {
@@ -18609,7 +20040,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "TFLcWx-Eufk": {
@@ -18618,8 +20050,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "TFkFtKuJmWc": {
@@ -18637,6 +20069,23 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "TG3yMdxYvGE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "TGgAe6aJxUg": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "TIQeTWWc1-8": {
@@ -18732,8 +20181,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "TQYEWBhMQM0": {
@@ -18742,8 +20191,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "TRe7Qon84TI": {
@@ -18936,6 +20385,14 @@
     "cited"
    ]
   },
+  "Tis4_gK-FH8": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "Tj2KS3Vcafg": {
    "studies": [
     "world_market_info"
@@ -18950,8 +20407,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "TlEv5kTEDNU": {
@@ -19083,6 +20540,15 @@
     "selected"
    ]
   },
+  "TswI0avOtNI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "Tt96pG9s8Co": {
    "studies": [
     "youtube_gold_100_2026_12",
@@ -19171,8 +20637,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "U2DGJtNS03M": {
@@ -19181,8 +20647,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "U3_47LWge-Y": {
@@ -19191,8 +20657,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "U3_aSvNEk1Q": {
@@ -19365,8 +20831,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ULH0f6i_8pI": {
@@ -19446,8 +20912,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "UTnKqNQD6kQ": {
@@ -19473,8 +20939,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "UVBtQKooOAU": {
@@ -19551,8 +21017,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Uac5xGvOzJg": {
@@ -19589,8 +21055,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Ucrfbg-EvGA": {
@@ -19621,6 +21087,14 @@
     "cited"
    ]
   },
+  "UdU77dwVoc4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "Udi8iWZAVg0": {
    "studies": [
     "world_market_info"
@@ -19643,8 +21117,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "UgAXWT7NLKg": {
@@ -19678,8 +21152,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "UjrKaTs-YDc": {
@@ -19720,7 +21194,8 @@
   },
   "Un9tBXidTVc": {
    "studies": [
-    "youtube_gold_100_2026_12"
+    "youtube_gold_100_2026_12",
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -19738,6 +21213,14 @@
   "UqhGgsFI4s0": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "Ur_IDok5WY4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -19780,8 +21263,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Uv3aqixv-Kw": {
@@ -19803,6 +21286,14 @@
     "selected",
     "cited",
     "analyzed"
+   ]
+  },
+  "UwvhLj34hpo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "V-1wvCH8F7w": {
@@ -19847,8 +21338,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "V6ZLz0rDmc8": {
@@ -19892,8 +21383,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "VCd6D4y0Kkc": {
@@ -19932,6 +21423,14 @@
     "analyzed"
    ]
   },
+  "VFv72nJo-KY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "VHUAvxCVrq0": {
    "studies": [
     "youtube_v2_stocks_2026_12"
@@ -19947,7 +21446,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "VJyOekDlsdA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -19957,8 +21464,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "VKbs5iGX9xc": {
@@ -20064,8 +21571,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "VSsvcYq5eUw": {
@@ -20075,6 +21582,15 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "VVdHkJbddxo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "VX-JFo3w0AQ": {
@@ -20100,8 +21616,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "VYNEvDhcV1k": {
@@ -20110,8 +21626,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "VYjFoksdH5c": {
@@ -20167,8 +21683,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "VgDMavcUpBg": {
@@ -20233,8 +21749,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Vl-l775iFfk": {
@@ -20299,8 +21815,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Vss9k7Toy2g": {
@@ -20387,8 +21903,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "W1maTHKXf_4": {
@@ -20460,8 +21976,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "WB-hLQ_OZLE": {
@@ -20499,7 +22015,8 @@
    ],
    "kinds": [
     "selected",
-    "cited"
+    "cited",
+    "analyzed"
    ]
   },
   "WEhmadJArQo": {
@@ -20516,6 +22033,14 @@
    "studies": [
     "youtube_gold_100_2026_12",
     "youtube_gold_50_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "WHKmewojrmI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -20554,8 +22079,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "WLpj1787v10": {
@@ -20591,7 +22116,23 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "WMUZlrp6pZ8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "WNb6NK0zeno": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -20613,8 +22154,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "analyzed",
     "selected",
+    "analyzed",
     "cited"
    ]
   },
@@ -20652,8 +22193,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "WToBEAIrHJU": {
@@ -20679,8 +22220,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "WUt-mnwcQ4Q": {
@@ -20872,8 +22413,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Whu0KMg9ga0": {
@@ -20882,8 +22423,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "WiLIFP-P2BY": {
@@ -21010,8 +22551,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "WvClVAQQaBA": {
@@ -21041,8 +22582,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "X0Ddbr2Bj38": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "X1gtbGZHJJM": {
@@ -21063,6 +22613,14 @@
     "analyzed"
    ]
   },
+  "X4WJeuA0YBQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "X50-c54BWV8": {
    "studies": [
     "youtube_shortlist",
@@ -21079,8 +22637,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "X6AuARByQZo": {
@@ -21144,8 +22702,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "XC447eCThUI": {
@@ -21163,8 +22721,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "XCVgwFgjx3s": {
@@ -21246,6 +22804,14 @@
     "selected"
    ]
   },
+  "XHbVxqxn-Qs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "XIlGVsPpIRw": {
    "studies": [
     "youtube_intraday4",
@@ -21255,8 +22821,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "analyzed",
     "selected",
+    "analyzed",
     "cited"
    ]
   },
@@ -21266,8 +22832,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "XKwffRpqEs0": {
@@ -21322,6 +22888,15 @@
     "selected"
    ]
   },
+  "XT5WzZkJZJ4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "XWuUn3KhbaY": {
    "studies": [
     "world_market_info"
@@ -21336,8 +22911,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "XXOEG0TSmpI": {
@@ -21345,7 +22920,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "XYlA-Fh1VxY": {
@@ -21372,8 +22948,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "XbUl9kQnIrc": {
@@ -21419,8 +22995,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "XiU9JHUM5NE": {
@@ -21447,8 +23023,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "XlryGjTWQjk": {
@@ -21473,7 +23049,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Xn5wp02u3-g": {
@@ -21494,6 +23071,15 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "Xoin6UW5Kh8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "XpbhO5_w9WQ": {
@@ -21547,7 +23133,16 @@
     "youtube_traderoom"
    ],
    "kinds": [
+    "selected",
     "cited",
+    "analyzed"
+   ]
+  },
+  "XxQCvNbYCx4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected",
     "analyzed"
    ]
@@ -21602,8 +23197,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Y4MGPJN6DW8": {
@@ -21632,8 +23227,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Y8efWZ2M1y8": {
@@ -21670,6 +23265,15 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "YCACBAsAp38": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "YCbLJYCudjY": {
@@ -21717,8 +23321,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "YGOY8SJ2m58": {
@@ -21727,6 +23331,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "YH7s8EwmB7c": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "YHUdPJv1hJg": {
@@ -21744,7 +23357,8 @@
    ],
    "kinds": [
     "selected",
-    "cited"
+    "cited",
+    "analyzed"
    ]
   },
   "YIUwj6SRWMs": {
@@ -21768,6 +23382,15 @@
   "YJ-gzbH41EY": {
    "studies": [
     "youtube_v2_g_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "YKYwrQV-how": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -21937,8 +23560,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "YWNloLjXqeI": {
@@ -22056,8 +23679,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Yc-fwhNz8do": {
@@ -22130,8 +23753,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Yj2OGY3NDbc": {
@@ -22166,8 +23789,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "Ynyy1wmldVQ": {
@@ -22194,8 +23817,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "YqBMB6paQGY": {
@@ -22274,6 +23897,14 @@
     "analyzed"
    ]
   },
+  "Z38SDPa7TKk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "Z3Cdxew4Ds4": {
    "studies": [
     "youtube_gold_v2_2026_11",
@@ -22290,6 +23921,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "Z6xJx177cUM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "Z7XI1DJM96M": {
@@ -22412,12 +24052,21 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "ZO7wBZG9H6s": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "ZPZ2qn-XWTw": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -22461,6 +24110,15 @@
     "cited"
    ]
   },
+  "ZY0fpw2buCY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "ZZ-e9wxARSI": {
    "studies": [
     "youtube_gold_100_2026_12",
@@ -22502,8 +24160,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ZgDLzUagIoI": {
@@ -22529,8 +24187,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ZinecOslkCQ": {
@@ -22557,8 +24215,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "Zkz9vv71kws": {
@@ -22573,6 +24232,14 @@
   "Zl3KP7rjzdw": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "ZlAxwrcoUKM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -22594,8 +24261,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ZniDTRbVMsw": {
@@ -22606,8 +24273,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Znti4ybd95s": {
@@ -22642,8 +24309,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ZsIZCuyY2Sw": {
@@ -22668,7 +24335,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "Zu3FG3Wy1ig": {
@@ -22699,7 +24367,8 @@
    ],
    "kinds": [
     "selected",
-    "cited"
+    "cited",
+    "analyzed"
    ]
   },
   "Zw-0ImGVUY0": {
@@ -22730,14 +24399,22 @@
     "selected"
    ]
   },
+  "_0_cbgP9x3Q": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "_2dwmtv1u90": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "_45l-jl-2Uk": {
@@ -22913,8 +24590,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "_Wo_uPgN6Gg": {
@@ -22941,8 +24618,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "__RFWliCGpA": {
@@ -22995,8 +24672,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "_d94SlxZzH4": {
@@ -23054,8 +24731,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "_kRoHbfzK3I": {
@@ -23073,8 +24750,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "_l0BGTopryk": {
@@ -23092,8 +24769,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "_nsWwFiQwxc": {
@@ -23132,8 +24809,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "_okXB-LApYY": {
@@ -23180,13 +24857,22 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "_t11Nv-L2M4": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "_u2vRKoDFfg": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -23271,6 +24957,14 @@
     "selected"
    ]
   },
+  "_yTNs1m91iA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "_zDLYdZ9-8g": {
    "studies": [
     "youtube_gold_v2_2026_11",
@@ -23323,8 +25017,25 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "a1ACVA9wjGY": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
+   ]
+  },
+  "a1UVFPxsg0o": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "a1fQlYNsO84": {
@@ -23451,8 +25162,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "aGTXZ3TJNjs": {
@@ -23498,8 +25209,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "aKD4qOKvU5c": {
@@ -23525,8 +25236,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "aMYWAEVVGno": {
@@ -23535,6 +25246,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "aN-B0O2kuz4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "aN6dVC4R58c": {
@@ -23604,6 +25324,7 @@
   "aPSgyUgqw64": {
    "studies": [
     "youtube_gold_50_2026_12",
+    "youtube_gold_scalp_2026_12",
     "world_market_info"
    ],
    "kinds": [
@@ -23661,8 +25382,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "aVp3km3OUSc": {
@@ -23681,8 +25402,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "aXOvQ4docRA": {
@@ -23718,6 +25439,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "aZuVnVS4xVs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "aaLg2byBY0M": {
@@ -23857,8 +25587,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "asmpdqxIY-8": {
@@ -23920,8 +25650,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "b18NrFsWl98": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "b2yQB4jAhZU": {
@@ -23960,8 +25699,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "b6ZUjR_achc": {
@@ -24004,8 +25743,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "b91aWRm0B8I": {
@@ -24032,7 +25771,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "bA6vrbt2SeE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -24131,6 +25878,14 @@
     "cited"
    ]
   },
+  "bIhShigCLUs": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "bItfkMUC490": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -24158,8 +25913,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "bMCjT6VvsgE": {
@@ -24212,8 +25967,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "bRCLewwFH4E": {
@@ -24222,8 +25977,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "bRC_IPcuhwI": {
@@ -24268,8 +26023,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "bWhPzzklndo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "bXLuL7yykqQ": {
@@ -24368,6 +26132,14 @@
     "analyzed"
    ]
   },
+  "bgNc4G4ihOw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "bh-QJayhADM": {
    "studies": [
     "youtube_channels11",
@@ -24375,6 +26147,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "bhDftVkZGaY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "bhwg7B3NG2s": {
@@ -24385,14 +26166,22 @@
     "cited"
    ]
   },
+  "bipFpBbNUOo": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "bj6hVKjweZ8": {
    "studies": [
     "youtube_top20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "bl2aj8VyMkY": {
@@ -24453,8 +26242,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "buKsS3fCw1Y": {
@@ -24581,6 +26370,15 @@
     "cited"
    ]
   },
+  "c60q4OPMH_k": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "c6OD-46tJTw": {
    "studies": [
     "youtube_gold_100_2026_12",
@@ -24597,8 +26395,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "c8SlMylofzo": {
@@ -24606,7 +26404,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "c9-SIpy3dEw": {
@@ -24683,8 +26482,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "cFzD500aQFM": {
@@ -24693,8 +26492,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "cGs6bACdq4Y": {
@@ -24711,8 +26510,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "cHsrNhr5yZ4": {
@@ -24721,8 +26520,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "cI5hzBpeFOY": {
@@ -24738,6 +26537,14 @@
   "cIgdAKxQYao": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "cKEBHktURQI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -24778,8 +26585,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "cUTsoU-15Tc": {
@@ -24831,8 +26638,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "cXLwt6rI058": {
@@ -24884,8 +26692,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "c_5iwPRFVdU": {
@@ -24922,9 +26730,26 @@
     "selected"
    ]
   },
+  "ceWhJmw_WFA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "cfxNX4l9IEE": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "cgHUOF46wYs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -25063,7 +26888,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "cpL3gekciMg": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -25073,8 +26906,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "cro82Dk_ULs": {
@@ -25108,8 +26941,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ctpGuhCCAtE": {
@@ -25118,8 +26951,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "cu1FXt4JEs8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "current-day": {
@@ -25160,8 +27002,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "cxhIEtGNHhk": {
@@ -25208,8 +27050,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "d-AhDHD7Xmg": {
@@ -25219,6 +27061,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "d0dyfz80kdg": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "d0kLmbKtSpg": {
@@ -25235,8 +27085,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "d1ZyL70nOuM": {
@@ -25264,8 +27114,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "d8XpxWTla-A": {
@@ -25343,6 +27193,14 @@
     "analyzed"
    ]
   },
+  "dDBQ3Gp2PHM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "dDLG5VEVRL8": {
    "studies": [
     "youtube_shortlist",
@@ -25367,8 +27225,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "dH13AkWz2N4": {
@@ -25412,8 +27270,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "dMEZFnN9HrU": {
@@ -25422,8 +27281,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "dMQJgSv_NPI": {
@@ -25502,6 +27361,15 @@
     "cited"
    ]
   },
+  "dTgNrTcB2Rk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "dUYuHyqNpxg": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -25511,6 +27379,15 @@
    ]
   },
   "dUuK0ebNP2g": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "dVM2Q8Lzxgk": {
    "studies": [
     "youtube_delta_options_2026_12"
    ],
@@ -25587,6 +27464,15 @@
     "analyzed"
    ]
   },
+  "dbi020qDZDU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "dbvDPT7hxhg": {
    "studies": [
     "youtube_shortlist",
@@ -25636,8 +27522,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "dg4JAQzHiwk": {
@@ -25645,7 +27531,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "dhWrF4oi8-w": {
@@ -25682,8 +27569,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "dkeXOXd1j-Y": {
@@ -25701,6 +27588,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "dlHK8vCbnG0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "dmE9hddZJnY": {
@@ -25726,8 +27621,8 @@
     "youtube_traderoom"
    ],
    "kinds": [
-    "cited",
     "selected",
+    "cited",
     "analyzed"
    ]
   },
@@ -25753,8 +27648,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "dwvLnvUm57w": {
@@ -25818,8 +27713,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "e5-S4IhDCv4": {
@@ -25912,6 +27807,14 @@
     "cited"
    ]
   },
+  "eCz_16zw7iw": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "eF5cFe10vjU": {
    "studies": [
     "youtube_gold_50_2026_12",
@@ -25958,8 +27861,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "eOFexfe1Xa0": {
@@ -25978,8 +27881,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "ePQJK_R5h_E": {
@@ -26031,7 +27935,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "eVqCSx887G8": {
@@ -26042,8 +27947,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "eXQ2IT3ajZQ": {
@@ -26069,8 +27974,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "eYDWa9olk1U": {
@@ -26196,6 +28101,15 @@
     "analyzed"
    ]
   },
+  "ejWqqeNeDVU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "ekRkC_BcWYg": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -26219,8 +28133,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "enTnUBgtUek": {
@@ -26237,8 +28151,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "epRF8hoDeWw": {
@@ -26266,8 +28180,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "esneuP3G-qc": {
@@ -26366,8 +28280,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "f3TGioebdfk": {
@@ -26386,19 +28300,35 @@
     "selected"
    ]
   },
+  "f5DN75U88Gk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "f5ZW47Wlaek": {
    "studies": [
     "youtube_channels20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "f5jD85lxn5c": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "f6jXwU-4Qpw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -26447,8 +28377,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "fBbwDhtER9c": {
@@ -26466,8 +28396,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "fE_yV1oThPY": {
@@ -26502,8 +28432,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "fG5U4dsY1SA": {
@@ -26512,8 +28442,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "fGJHiueqPkQ": {
@@ -26583,8 +28513,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "fOmi87waEH0": {
@@ -26633,13 +28563,30 @@
     "analyzed"
    ]
   },
+  "fVzVpICLQ9M": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "fWtaHzVCln0": {
    "studies": [
     "youtube_channels20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "fXCGSmkcly0": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -26665,8 +28612,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "f__fpl_v-ww": {
@@ -26713,8 +28660,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "fd5HJ5txy_8": {
@@ -26756,6 +28703,15 @@
   "fgN6QBFY3Ss": {
    "studies": [
     "youtube_v2_g_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "fh5FQ5ETEOY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -26839,8 +28795,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "foDuDDgaL_I": {
@@ -26892,6 +28848,15 @@
     "selected"
    ]
   },
+  "fvTfvYyFpdU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "fw9HYrSBVo0": {
    "studies": [
     "youtube_gold",
@@ -26928,8 +28893,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "fyLOmQhfDdY": {
@@ -26957,8 +28922,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "g-euVQWqCac": {
@@ -26995,8 +28960,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "g1kQbotrKDM": {
@@ -27081,14 +29046,22 @@
     "analyzed"
    ]
   },
+  "gCQH7HZYve8": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "gDaxOMHgN-Y": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "gECKHjUnEjU": {
@@ -27097,8 +29070,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "gFYRgUhTr1k": {
@@ -27109,9 +29082,26 @@
     "selected"
    ]
   },
+  "gGQyHOUeMaY": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "gGYWgBKri0k": {
    "studies": [
     "youtube_v2_g_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "gHGcgUuJpaU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -27148,8 +29138,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "gNoByC3ZEOo": {
@@ -27159,8 +29149,8 @@
     "video_lab_card"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "gOEDwTe4JuE": {
@@ -27252,14 +29242,23 @@
     "analyzed"
    ]
   },
+  "gXGWxYyilrU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "gXhm3UI0aT8": {
    "studies": [
     "youtube_channels20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "gYD-3OP6GMw": {
@@ -27296,6 +29295,15 @@
     "selected"
    ]
   },
+  "g_vbR6oHz3s": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "gcISbgnD0lo": {
    "studies": [
     "youtube_gold_50_2026_12",
@@ -27313,8 +29321,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "gd3z9yK8sgg": {
@@ -27470,8 +29478,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "greoiEcI2xg": {
@@ -27517,6 +29525,14 @@
     "selected"
    ]
   },
+  "h-XV_7-TBVI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "h-Z7CEqBO3s": {
    "studies": [
     "youtube_intraday4",
@@ -27525,8 +29541,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "h-cAk7QcJ44": {
@@ -27553,8 +29569,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "h0N7duTSwMg": {
@@ -27570,6 +29586,23 @@
    "studies": [
     "youtube_shortlist",
     "video_lab_card"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "h1t7KM8_m0Q": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "h3-ad3E6g8c": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -27684,8 +29717,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "hHlJgsgCPag": {
@@ -27753,6 +29786,14 @@
     "analyzed"
    ]
   },
+  "hR4MSl8tJMU": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "hS_GbrVLZJ0": {
    "studies": [
     "youtube_v2_stocks_2026_12"
@@ -27768,8 +29809,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "hVpFXRjKwJg": {
@@ -27905,8 +29946,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "hhOgBvRmPhY": {
@@ -27975,13 +30016,21 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "hleDHS58_Y0": {
    "studies": [
     "youtube_gold_50_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "hmX22QSY2qk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -27999,6 +30048,15 @@
   "hmviFx7oPV0": {
    "studies": [
     "youtube_v2_g_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "hnD_0TwHyIw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -28054,8 +30112,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "hrt_CwYiPRI": {
@@ -28072,7 +30130,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "htmJgsNc3zQ": {
@@ -28090,8 +30149,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "hvTI7QcKOkg": {
@@ -28130,6 +30189,14 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "hyGnavRhpYg": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "hyW_6JxijIg": {
@@ -28210,8 +30277,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "i7iViUAUp38": {
@@ -28278,8 +30345,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "iCuyFW48agI": {
@@ -28323,8 +30390,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "iHHEL_x5g1k": {
@@ -28417,6 +30484,15 @@
     "selected"
    ]
   },
+  "iQrIP5inOZo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "iRmtJRVik3o": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -28431,6 +30507,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "iS-EvlwliI8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "iTWMIaqYLJg": {
@@ -28456,8 +30541,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "iVfUCNRc3xs": {
@@ -28477,6 +30562,22 @@
     "analyzed"
    ]
   },
+  "iXZ7pVXHWCk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "i_ET6NWn0TA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "i_X6n-_MP1k": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -28493,8 +30594,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "ibdPUxvvDJ4": {
@@ -28533,8 +30634,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ieZ--wMeSxE": {
@@ -28561,8 +30662,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ig0ozehO9Yk": {
@@ -28584,6 +30685,14 @@
     "selected",
     "cited",
     "analyzed"
+   ]
+  },
+  "ihXGBo83UeM": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "ihlOSfO22hE": {
@@ -28617,8 +30726,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ioHfLLka4x4": {
@@ -28827,6 +30936,7 @@
   "jHEXI0JQtn0": {
    "studies": [
     "youtube_gold_50_2026_12",
+    "youtube_gold_scalp_2026_12",
     "world_market_info"
    ],
    "kinds": [
@@ -28930,6 +31040,7 @@
   "jSce35pRyCA": {
    "studies": [
     "youtube_gold_50_2026_12",
+    "youtube_gold_scalp_2026_12",
     "world_market_info"
    ],
    "kinds": [
@@ -28973,8 +31084,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "jUNSZnP9MVI": {
@@ -28985,8 +31096,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "jV19Bpo3cn4": {
@@ -29013,8 +31124,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "jX6AxsaRmq8": {
@@ -29101,8 +31212,16 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
+   ]
+  },
+  "jemivoxLFJA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "jfz9oUZybZk": {
@@ -29139,6 +31258,14 @@
    "kinds": [
     "selected",
     "analyzed"
+   ]
+  },
+  "jh7v41uysPI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "jipuENyoLgQ": {
@@ -29340,8 +31467,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "k-6qzy6c-co": {
@@ -29395,6 +31522,14 @@
     "cited"
    ]
   },
+  "k25hkuFJ2f0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "k27PxFClo48": {
    "studies": [
     "youtube_v2_g_2026_12"
@@ -29410,8 +31545,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "k3S3uImDTEE": {
@@ -29426,6 +31561,14 @@
    "studies": [
     "youtube_gold_100_2026_12",
     "youtube_gold_50_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "k4GXJdmR4ww": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -29456,8 +31599,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "k9HmCHvgS-w": {
@@ -29497,8 +31640,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "kCxz5ESvlt4": {
@@ -29507,8 +31650,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "kD9TaX_FKhE": {
@@ -29683,7 +31826,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "kVBgzGtYWbc": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -29722,6 +31873,22 @@
     "selected"
    ]
   },
+  "kXS47OMij0I": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "kXd4qoEGFcQ": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "kY7KweiMQbc": {
    "studies": [
     "youtube_v2",
@@ -29738,8 +31905,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "k_El3ptcPg8": {
@@ -29784,7 +31951,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "kcx4BHQhia4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -29862,6 +32037,7 @@
   "kkmrTPWNv0c": {
    "studies": [
     "youtube_gold_50_2026_12",
+    "youtube_gold_scalp_2026_12",
     "world_market_info"
    ],
    "kinds": [
@@ -30166,8 +32342,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "lGUA8e0hALQ": {
@@ -30190,14 +32366,23 @@
     "analyzed"
    ]
   },
+  "lHG0MWZBrog": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "lHhtVfeoCdQ": {
    "studies": [
     "youtube_top20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "lHu4aVRqUJ0": {
@@ -30216,8 +32401,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "lJ6Zy7zp7os": {
@@ -30225,7 +32410,8 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "lJOtLwSSiFg": {
@@ -30264,8 +32450,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "lMMdvriN0d8": {
@@ -30274,8 +32460,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "lNmBBd2MIhU": {
@@ -30299,6 +32485,14 @@
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "lOYCYFV7834": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -30342,6 +32536,14 @@
     "analyzed"
    ]
   },
+  "lY4B145Rc7A": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "lYThcYGUw7I": {
    "studies": [
     "youtube_gold_50_2026_12",
@@ -30376,8 +32578,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "laoyBo25AoE": {
@@ -30481,6 +32683,14 @@
     "selected"
    ]
   },
+  "lkdyX63D0Jk": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "lkq0-1BGYko": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -30522,8 +32732,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "lp7-UEEaBv8": {
@@ -30548,6 +32758,15 @@
    ],
    "kinds": [
     "selected"
+   ]
+  },
+  "ls59mk3INgo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "ls_versions": {
@@ -30585,6 +32804,15 @@
   "lvHZd7b3uSY": {
    "studies": [
     "youtube_v2_stocks_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "lwlGD2UjXSs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -30638,6 +32866,14 @@
     "analyzed"
    ]
   },
+  "m-aZCCuh9wM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "m-ijk6nGhyw": {
    "studies": [
     "youtube_v2",
@@ -30650,6 +32886,14 @@
   "m0b2t480mqM": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "m14BuxXLKDE": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -30669,8 +32913,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "m5AO4C2Qjec": {
@@ -30781,8 +33025,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "mETNGRc9cgU": {
@@ -30803,8 +33047,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "mHaKEqdS2lw": {
@@ -30824,8 +33068,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "mKfl8A1VOEM": {
@@ -30843,8 +33087,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "mOSuaJONpXI": {
@@ -30853,8 +33097,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "mOvPo4kw2rI": {
@@ -30867,14 +33111,31 @@
     "analyzed"
    ]
   },
+  "mR90VgA3XzQ": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "mSA6jLQfIws": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "mTEvVQ3AWf0": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "mXWAXNTh1Q4": {
@@ -31011,8 +33272,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "mfarUX0sm7k": {
@@ -31085,8 +33346,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "money-maker": {
@@ -31165,14 +33426,22 @@
     "cited"
    ]
   },
+  "mv0zHEWFD2g": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "mv2b0R1ovoQ": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "mwKRqohLGa0": {
@@ -31189,8 +33458,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "n1V23sldf9I": {
@@ -31207,8 +33476,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "n3aumdwdJmo": {
@@ -31298,8 +33567,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "nBnToK5eHgA": {
@@ -31321,6 +33590,7 @@
   "nCBF6wrOKic": {
    "studies": [
     "youtube_shortlist",
+    "youtube_gold_scalp_2026_12",
     "video_lab_card"
    ],
    "kinds": [
@@ -31370,6 +33640,14 @@
     "cited"
    ]
   },
+  "nH3EXpDKLEw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "nI3xJ1SZuJ0": {
    "studies": [
     "youtube_channels20",
@@ -31377,8 +33655,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "nIZ2YuC5V_M": {
@@ -31413,8 +33692,8 @@
     "youtube_traderoom"
    ],
    "kinds": [
-    "cited",
     "selected",
+    "cited",
     "analyzed"
    ]
   },
@@ -31504,7 +33783,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "nSFJmf4OHx0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -31525,6 +33812,15 @@
     "selected"
    ]
   },
+  "nTzLgWtbneU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "nVG4mXMcsAA": {
    "studies": [
     "youtube_intraday4",
@@ -31533,8 +33829,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "nY5mbAP00iM": {
@@ -31543,8 +33839,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "nYrXM1h4QCk": {
@@ -31631,8 +33927,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "nhhiJyyyd6k": {
@@ -31682,8 +33978,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "nkCqJhJkscM": {
@@ -31713,8 +34009,17 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
+   ]
+  },
+  "nlp7ScpiMyU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "nmffSjdZbWQ": {
@@ -31723,8 +34028,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "nmiBsDvWD2Y": {
@@ -31742,8 +34047,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "nr5cM-1EadM": {
@@ -31803,8 +34108,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "nwxm6LD04sI": {
@@ -31838,8 +34143,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "ny2bFyNraQA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "nySh1Ij5Srg": {
@@ -31973,8 +34287,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "oDLt9zh33LE": {
@@ -31995,8 +34309,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
     "analyzed",
+    "cited",
     "selected"
    ]
   },
@@ -32006,8 +34320,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "oFEVWGMJOVA": {
@@ -32062,6 +34376,14 @@
     "analyzed"
    ]
   },
+  "oMb-DmjNwH0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "oPG1kavcc0I": {
    "studies": [
     "youtube_gold_50_2026_12",
@@ -32089,8 +34411,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "oPxktw8-NM4": {
@@ -32099,8 +34421,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "oQqou4WY2g8": {
@@ -32191,6 +34513,14 @@
     "analyzed"
    ]
   },
+  "odD2bVN9D2E": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "odWuPKX2tYA": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -32249,8 +34579,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "oh-DCU34GXQ": {
@@ -32296,8 +34626,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "oiQ4hcDbiOA": {
@@ -32339,8 +34669,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "oljg7vh22u4": {
@@ -32378,6 +34708,15 @@
     "selected"
    ]
   },
+  "onsdXF7mqz4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "onzAxhcLES8": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -32392,7 +34731,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "opTgSmkiwdc": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -32404,6 +34751,14 @@
     "cited"
    ]
   },
+  "oqY52tWMvGo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "oqzgq4StNS8": {
    "studies": [
     "youtube_top20",
@@ -32411,8 +34766,8 @@
     "video_lab_card"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "order-block": {
@@ -32421,6 +34776,14 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "otI62O4Z73A": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "otTTDxUYy4k": {
@@ -32564,6 +34927,14 @@
     "selected"
    ]
   },
+  "p5BRiV9Ct04": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "p6H_pgga0rE": {
    "studies": [
     "youtube_gold_v2_2026_11",
@@ -32602,6 +34973,15 @@
    "kinds": [
     "selected",
     "cited",
+    "analyzed"
+   ]
+  },
+  "p8EASNS1fYs": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
     "analyzed"
    ]
   },
@@ -32647,8 +35027,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "pCqONpSvpn8": {
@@ -32709,6 +35089,14 @@
     "cited"
    ]
   },
+  "pEQgFvK5Yko": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "pG_kH1TbT6w": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -32759,8 +35147,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "pNo6jo82NH0": {
@@ -32815,6 +35203,14 @@
     "analyzed"
    ]
   },
+  "pSc2WcOeKuc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "pSog5mibYWE": {
    "studies": [
     "youtube_shortlist",
@@ -32831,8 +35227,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "pWBEx1ijzBQ": {
@@ -32846,6 +35242,14 @@
   "pbiaPEc8S-Q": {
    "studies": [
     "youtube_gold_100_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "pbn0HXDtyDM": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -32947,8 +35351,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "pgwehFGoS0Y": {
@@ -32985,8 +35389,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "pjiYezL6NQU": {
@@ -33003,8 +35407,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "pre-decided": {
@@ -33058,8 +35462,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "pzdCFSDPnIE": {
@@ -33087,14 +35491,22 @@
     "selected"
    ]
   },
+  "q-KWJeJUeWg": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "q-PVrUCuUWI": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "q02_LyIXZlk": {
@@ -33103,8 +35515,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "q0oAwBKDuFg": {
@@ -33153,8 +35565,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "q5SYM2zIw-k": {
@@ -33226,6 +35638,15 @@
     "analyzed"
    ]
   },
+  "qBWknMzYzFU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "qDaEKmJ2AI4": {
    "studies": [
     "booming_bulls_2026_11",
@@ -33267,7 +35688,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "qKYD7IC3BwU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -33293,8 +35722,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "qM8XpTKke8s": {
@@ -33303,8 +35732,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "qMQnQLo_39I": {
@@ -33313,8 +35742,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "qPBdLsiEa3s": {
@@ -33406,8 +35835,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "qXelaVMAx44": {
@@ -33421,14 +35850,23 @@
     "analyzed"
    ]
   },
+  "qZIgytKS3I4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "qZYsR4mivbQ": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "qZaY5z7m5SQ": {
@@ -33437,8 +35875,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "qahputPP5VU": {
@@ -33483,8 +35921,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "qeQtENmrTIY": {
@@ -33501,7 +35939,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "qjkFnDZ2YME": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -33516,6 +35962,14 @@
   "qnFoFePDxo4": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "qovDa8_8iYY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -33629,8 +36083,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "qz3UPcGbnMk": {
@@ -33639,7 +36093,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "qzk1M7IPWsI": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -33657,8 +36119,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "r04XWQ8Lbxk": {
@@ -33684,8 +36146,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "r3-O8IV3J9s": {
@@ -33771,8 +36233,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "r9rpXQSo-0E": {
@@ -33791,8 +36253,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "rBa3JaZ9VRE": {
@@ -33941,8 +36403,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "rQA7W0t53-w": {
@@ -33970,8 +36432,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "rV4fo417LKk": {
@@ -34004,8 +36466,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "rYCvvixaHJ8": {
@@ -34023,8 +36485,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "rZlRz-dg5LE": {
@@ -34033,8 +36495,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "r_Te-gevqQs": {
@@ -34045,14 +36507,23 @@
     "selected"
    ]
   },
+  "ra-XN85KsmI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "raW-ZcsXXgs": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "range-bound": {
@@ -34103,8 +36574,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "rdYiilD4wWg": {
@@ -34129,8 +36600,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "rgVCDtx1yLc": {
@@ -34139,8 +36610,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "rihkKQAUho8": {
@@ -34159,6 +36630,14 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "rjAHhrlkIDc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "rkEISMboNjI": {
@@ -34201,6 +36680,14 @@
   "rlaE1SruPZw": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "rlySHquOzv0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -34325,8 +36812,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "s0mPbbzc0CU": {
@@ -34408,7 +36895,24 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "s83fy0ZNHc0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "s8WMKCBMH4I": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -34418,8 +36922,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "s95D05i_6ao": {
@@ -34428,8 +36932,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "s9EK5JElF2A": {
@@ -34534,7 +37038,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "sWywfCjZPq4": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -34544,8 +37056,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "sXh-MKPjHYg": {
@@ -34617,8 +37129,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "scb8zkhV8fU": {
@@ -34693,8 +37205,8 @@
     "video_lab_card"
    ],
    "kinds": [
-    "cited",
     "selected",
+    "cited",
     "analyzed"
    ]
   },
@@ -34704,8 +37216,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "slz7BKU6oxk": {
@@ -34731,6 +37243,15 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "snbAR8NttkA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "srBq9ig4ZWU": {
@@ -34814,8 +37335,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "sy5RwezT_CE": {
@@ -34824,8 +37345,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "t-e2SwkxMYE": {
@@ -34850,6 +37371,14 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "t2RyIu98thY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
    ]
   },
   "t2SOoqoRug8": {
@@ -34918,8 +37447,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "tD5apb1P55E": {
@@ -34966,8 +37495,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "tIbfEf3soUI": {
@@ -34976,8 +37505,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "tK7DGC9F00w": {
@@ -35021,6 +37550,15 @@
     "selected"
    ]
   },
+  "tNIYXeecn4w": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "tOP5TjGFhoA": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -35035,8 +37573,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "tPNPT_T6ujk": {
@@ -35077,8 +37615,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "tSF6NWajJGg": {
@@ -35182,6 +37720,14 @@
     "cited"
    ]
   },
+  "tYqedPCDWMM": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "tZOX354_h_w": {
    "studies": [
     "youtube_shortlist"
@@ -35217,8 +37763,8 @@
     "world_market_info"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "t_ziTZLkiXA": {
@@ -35265,8 +37811,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "tdJ33MXstfw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "tdjrwxzY4fI": {
@@ -35275,8 +37830,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "te7cuuLIZes": {
@@ -35319,8 +37874,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "third-party": {
@@ -35415,6 +37970,15 @@
     "selected"
    ]
   },
+  "tqe4kNnQRGc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "trend-angle": {
    "studies": [
     "youtube_channels20"
@@ -35437,8 +38001,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ttIYwcFSLXE": {
@@ -35455,8 +38019,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "tusB5BwupCY": {
@@ -35550,8 +38114,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "u3XqxZrnBDY": {
@@ -35596,8 +38160,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "u7Npiub4iAA": {
@@ -35607,8 +38171,8 @@
     "youtube_traderoom"
    ],
    "kinds": [
-    "cited",
     "selected",
+    "cited",
     "analyzed"
    ]
   },
@@ -35626,8 +38190,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "uBV_voVMJSM": {
@@ -35705,8 +38269,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "uGowTGk-0ro": {
@@ -35811,8 +38375,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "uRPhcMJ0Slk": {
@@ -35839,8 +38403,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "uTkqtI4GGxs": {
@@ -35905,6 +38469,15 @@
     "analyzed"
    ]
   },
+  "uXWpE55C6n8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "uYG04SOChx4": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -35919,8 +38492,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "u_JKGPoC2WM": {
@@ -35938,11 +38511,12 @@
   "u_TGW73x9Uk": {
    "studies": [
     "youtube_channels20",
-    "video_lab_evidence"
+    "video_lab_evidence",
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "uawFFrtLBIs": {
@@ -35987,8 +38561,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "uf3TMjU8xWo": {
@@ -36051,8 +38625,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ujhbYB2Pa0Y": {
@@ -36080,8 +38654,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ul22YYIrP3U": {
@@ -36090,8 +38664,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ul34Jfh-LOk": {
@@ -36135,7 +38709,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "utghvecsE8c": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -36153,8 +38735,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "uubXcSLalqY": {
@@ -36174,8 +38756,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "uxNQDwjREuc": {
@@ -36208,8 +38790,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "uzrZnWWMc3w": {
@@ -36220,14 +38802,23 @@
     "selected"
    ]
   },
+  "v0F83deGjtU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "v0IUgWuqn-g": {
    "studies": [
     "youtube_channels20",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "v0rFCaViUkY": {
@@ -36311,6 +38902,15 @@
   "v8pCR_bA0_0": {
    "studies": [
     "youtube_v2_g_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "vBMezhtUdKA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -36404,8 +39004,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "vLbLZWi_Ypc": {
@@ -36507,6 +39107,14 @@
     "selected"
    ]
   },
+  "vZpkDGd4PpY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "vZv1wKxXR2M": {
    "studies": [
     "youtube_shortlist",
@@ -36523,8 +39131,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "vaDfR385NQc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "vaV88W6BLGY": {
@@ -36568,8 +39185,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "vfsP1kuxoX8": {
@@ -36629,8 +39246,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "vldS7qhIYE8": {
@@ -36648,8 +39265,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "vmNYGDQtc-M": {
@@ -36701,8 +39318,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "vxf1SuPNViU": {
@@ -36711,7 +39328,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "vy5IdfNJ1Zg": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -36745,6 +39370,14 @@
   "w0_I1viqP9c": {
    "studies": [
     "youtube_index_v2_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "w113wqN-tuU": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected"
@@ -36810,8 +39443,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "w8zSzTqFzdM": {
@@ -36899,6 +39532,15 @@
     "cited"
    ]
   },
+  "wJ_mebWmf3M": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "wLP8CeYai48": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -36955,8 +39597,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "wRiUYPp-Ri4": {
@@ -37029,8 +39671,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "wXVnLrxaBk0": {
@@ -37049,8 +39691,17 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
+   ]
+  },
+  "w_KYpqWHpyc": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "waPaDKVZQ_M": {
@@ -37078,8 +39729,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "wch7m96yZ2M": {
@@ -37090,8 +39741,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "wf6s7HHUP_8": {
@@ -37333,8 +39984,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "wzCeHQknu5Q": {
@@ -37362,8 +40013,9 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
     "cited",
-    "selected"
+    "analyzed"
    ]
   },
   "x0dUGDCxpEE": {
@@ -37440,6 +40092,15 @@
     "selected"
    ]
   },
+  "x9tikG-s3ws": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "xAMkbZRgiPM": {
    "studies": [
     "youtube_gold_100_2026_12",
@@ -37504,8 +40165,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "xF6aPEO_r_8": {
@@ -37529,14 +40190,22 @@
     "analyzed"
    ]
   },
+  "xFmDQdnudFA": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "xG8jxyTp7uc": {
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "xGHKhmqR_O0": {
@@ -37553,8 +40222,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "analyzed"
+    "analyzed",
+    "cited"
    ]
   },
   "xJi3L2TFw-c": {
@@ -37591,8 +40260,8 @@
     "youtube_traderoom"
    ],
    "kinds": [
-    "cited",
     "selected",
+    "cited",
     "analyzed"
    ]
   },
@@ -37615,6 +40284,15 @@
     "analyzed"
    ]
   },
+  "xPlylS2iTzk": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "xQd-dzI8lmM": {
    "studies": [
     "world_market_info"
@@ -37629,8 +40307,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "xTA4FbLYelE": {
@@ -37648,8 +40326,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "xWU-1_eAk8s": {
@@ -37680,6 +40358,7 @@
   },
   "xXy2CBssQQA": {
    "studies": [
+    "youtube_gold_scalp_2026_12",
     "youtube_gold_v2_2026_11",
     "world_market_info"
    ],
@@ -37748,8 +40427,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "xcT2Hdo5c2Q": {
@@ -37766,8 +40445,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "xdK-XHfebXc": {
@@ -37855,6 +40534,15 @@
     "cited"
    ]
   },
+  "xloUHrFsjp0": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "xmRyk4y2j2c": {
    "studies": [
     "booming_bulls_2026_11",
@@ -37907,6 +40595,24 @@
     "selected"
    ]
   },
+  "xrm4mBsFVVY": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "xt-_YKrGjgw": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "xvOUvmqcIYA": {
    "studies": [
     "youtube_shortlist",
@@ -37940,6 +40646,15 @@
     "youtube_delta_options_2026_12"
    ],
    "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "xxwOBgPN1lo": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -37956,6 +40671,14 @@
    "studies": [
     "youtube_channels11",
     "video_lab_evidence"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "xzHE83j0Wtw": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
    ],
    "kinds": [
     "selected"
@@ -38138,6 +40861,14 @@
     "analyzed"
    ]
   },
+  "yJxB_29TXo8": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "yKfSKDoUCE0": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -38153,6 +40884,15 @@
    ],
    "kinds": [
     "cited"
+   ]
+  },
+  "yKtrF9KK8eI": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
    ]
   },
   "yM-qSKJEylI": {
@@ -38199,8 +40939,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "yUCYvEDhBBI": {
@@ -38209,7 +40949,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "yXg6r2QvD38": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -38235,8 +40983,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "ybigcO913kc": {
@@ -38273,8 +41021,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "yenWJ-44HuE": {
@@ -38594,6 +41342,15 @@
     "selected"
    ]
   },
+  "z9nviVN6pa8": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
   "zBypFrG_x4A": {
    "studies": [
     "youtube_index_v2_2026_12"
@@ -38645,8 +41402,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "zFsy0PukFEE": {
@@ -38692,7 +41449,15 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
+    "selected",
+    "cited"
+   ]
+  },
+  "zJA3NWnAZyo": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
     "selected"
    ]
   },
@@ -38711,8 +41476,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "zKgQwXt3z9o": {
@@ -38721,8 +41486,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "zLSFY-ka-2U": {
@@ -38769,8 +41534,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "zOgwfSO8fjo": {
@@ -38815,8 +41580,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "zTHSfQATU5g": {
@@ -38877,8 +41642,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "zhEukjCzXwM": {
@@ -38896,6 +41661,15 @@
   "ziLIWJsSz_M": {
    "studies": [
     "youtube_v2_stocks_2026_12"
+   ],
+   "kinds": [
+    "selected",
+    "analyzed"
+   ]
+  },
+  "ziLRhlv7j0E": {
+   "studies": [
+    "youtube_delta_options_2026_12"
    ],
    "kinds": [
     "selected",
@@ -38957,6 +41731,22 @@
     "cited"
    ]
   },
+  "zmDdIFnCsJs": {
+   "studies": [
+    "youtube_gold_scalp_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
+  "zmLpyhF6Tek": {
+   "studies": [
+    "youtube_delta_options_2026_12"
+   ],
+   "kinds": [
+    "selected"
+   ]
+  },
   "zpBl63XrvU0": {
    "studies": [
     "youtube_gold_100_2026_12"
@@ -38985,8 +41775,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "zqr_tq5_Pfc": {
@@ -39022,8 +41812,8 @@
     "youtube_intraday4_2026_11"
    ],
    "kinds": [
-    "analyzed",
-    "selected"
+    "selected",
+    "analyzed"
    ]
   },
   "zspMXJVbfAY": {
@@ -39053,8 +41843,8 @@
     "video_lab_evidence"
    ],
    "kinds": [
-    "cited",
-    "selected"
+    "selected",
+    "cited"
    ]
   },
   "zubpbdkor3Q": {

@@ -1,0 +1,72 @@
+{
+ "set": 7,
+ "decided": "2026-12-11",
+ "channels": 5,
+ "rows": [
+  {
+   "row": 96,
+   "video": "Tis4_gK-FH8",
+   "channel": "Candle Pe Command ",
+   "title": "MCX Gold Scalping Secrets in Hindi | Unlock Quick Intraday Moves!",
+   "upload": "2025-09-29",
+   "minutes": 18,
+   "transcript": "YouTube auto-captions (hi-orig)",
+   "status": "coded",
+   "sid": "GS96-1",
+   "read_by": "youtube_gold_scalp_2026_12",
+   "note": "An MCX gold video (IST clock): its 100-point target is an MCX amount (rupees per 10 grams) and is never converted, so the book takes the video's own alternative, a target equal to the stop (1:1). Entries from 16:00 IST to MCX's evening close; the big-candle filter has no size and is left out."
+  },
+  {
+   "row": 97,
+   "video": "ihXGBo83UeM",
+   "channel": "Riley Coleman",
+   "title": "Steal This Easy 1 Minute Scalping Strategy",
+   "upload": "2026-01-14",
+   "minutes": 68,
+   "transcript": "YouTube auto-captions (en-orig)",
+   "status": "not_coded",
+   "verdict": "ambiguous",
+   "read_by": "youtube_gold_scalp_2026_12",
+   "why": "Read all 68 min (generic futures method, gold example at 56:20). Stop (below the previous swing low / high) and target (2R minimum, ideally 3R) are spoken, but the entry depends on undefined judgement: hand-drawn support/resistance zones, a 'strong flush', a 'broken trend', a head-and-shoulders or double bottom, and an unnamed fair-value-gap indicator; the gold trade was taken on feel ('my intuition', 'I need more of a pullback')."
+  },
+  {
+   "row": 98,
+   "video": "zmDdIFnCsJs",
+   "channel": "Don Vo",
+   "title": "🔴Live Day Trading | Price Action | EPISODE 56 (GOLD XAUUSD)",
+   "upload": "2026-11-20",
+   "minutes": 131,
+   "transcript": "YouTube auto-captions (en-orig)",
+   "status": "not_coded",
+   "verdict": "not_applicable",
+   "read_by": "youtube_gold_scalp_2026_12",
+   "why": "A 131-minute live gold (XAUUSD) trading stream with discretionary calls on the chart. I read the first 30 minutes in full, then searched the rest for stop loss, target, entry, strategy, setup, risk, rule and stop and read the passages around the hits (about 00:38-00:52 and 01:33-01:40). The speaker names concepts (wick entry sells, leg candle, invisible candle, drive/range/liquidity cycles) and marks zones live, but never states an objective entry trigger, stop placement or exit as a rule; wick entries depend on judgement ('need a top wick', 'no structure') and the playbook is sold separately. Matched with low confidence: the list names no episode and dozens of streams share this title."
+  },
+  {
+   "row": 99,
+   "video": "d0dyfz80kdg",
+   "channel": "Renko Trader",
+   "title": "50% Gain in 11 Minutes? $10 Gold Scalping Challenge (Part 1)",
+   "upload": "2026-01-05",
+   "minutes": 12,
+   "transcript": "YouTube auto-captions (en-orig)",
+   "status": "not_coded",
+   "verdict": "incomplete",
+   "read_by": "youtube_gold_scalp_2026_12",
+   "why": "Read all 12 min. Entry is a Renko break of a prior high/low with a three-block target and a stop at the swing plus one block, but the Renko brick size and its source (fixed or ATR) are never stated, and the entry trigger ('we broke below here') is shown by eye on the chart."
+  },
+  {
+   "row": 100,
+   "video": "AWEwUR7zrtg",
+   "channel": "Trading HeadQuarters",
+   "title": "🔴 LIVE Bitcoin & Gold Scalping | Real-Time Trades + Analysis",
+   "upload": "2026-09-06",
+   "minutes": 219,
+   "transcript": "YouTube auto-captions (hi-orig)",
+   "status": "not_coded",
+   "verdict": "not_applicable",
+   "read_by": "youtube_gold_scalp_2026_12",
+   "why": "A 219-minute Hindi (romanised) live stream that is almost entirely Bitcoin, Solana, Ethereum and other crypto calls, with support/resistance, order block and trend line commentary and chat chatter. I read the first 30 minutes in full, then searched the rest for stop los, taaraget, entree, risk and gold and read the passages the hits pointed to (about 01:30-01:50 and 03:06-03:18). Stops and targets appear only as one-off statements on live trades (for example a BTC stop at 79,800), with no stated rule set, and gold appears only once, in a broker question at about 03:10. Matched with low confidence: the list names no episode and dozens of streams share this title."
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "video": "OJ_vO1VcTTQ",
+ "channel": "A.C.T. Forex",
+ "title": "Simple 5-Minute Gold Scalping Strategy (High Win Rate)",
+ "language": "en",
+ "verdict": "incomplete",
+ "why": "Entry (5m support bounce, higher low, close above prior bodies, lower-wick candle, buy stop above its high) and stop (below entry candle low) are stated, but the exit/target is never stated (only that the example made 100+ pips). Support level choice is by eye.",
+ "gave": "A 5-minute price-action continuation buy from a marked support: bounce, higher low, close above bodies, 20-30 pip lower wick, buy stop above wick candle high, stop below its low",
+ "strategies": [
+  {
+   "long_entry": "buy stop above the high of the candle with the 20-30 pip lower wick, after the support tap, bounce, higher low and close above prior bodies",
+   "short_entry": "mirror at resistance (stated as 'vice versa')",
+   "confirmation": "decent lower wick of about 20-30 pips on the entry candle; no entry if price goes straight up without that wick",
+   "stop": "below the low of the entry (wick) candle; scalps within 50-60 pips, up to 70 max",
+   "target": "not stated",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "entries without the wick; stops above about 70 pips",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "example trade of about 100 pips; 'high win rate' in title",
+   "name": "Gold 5m support bounce: higher low, close above bodies, 20-30 pip lower-wick candle, buy stop above its high, stop below its low (no exit)",
+   "category": "price_action",
+   "timeframes": [
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Asian range high/low",
+     "settings": "marks the Asian range, orientation only"
+    }
+   ],
+   "summary": "At a marked support level, wait for price to tap it, bounce, make a higher low, and close above the bodies of candles to the left. The next candle must show a lower wick of about 20-30 pips; place a buy stop above its high with the stop below its low. Mirror at resistance.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Support tap",
+     "tag": "E",
+     "text": "Price taps a pre-marked support level.",
+     "quote": "what we wanted to see prior to the entry was price tapping into that level",
+     "t": "00:01:05"
+    },
+    {
+     "kind": "setup",
+     "label": "Structure",
+     "tag": "E",
+     "text": "Bounce, higher low, then a close above the bodies of candles to the left.",
+     "quote": "price bouncing off it, third, we made a bit of a pullback to create a higher low",
+     "t": "00:04:17"
+    },
+    {
+     "kind": "filter",
+     "label": "Lower wick",
+     "tag": "E",
+     "text": "Entry candle needs a lower wick of about 20-30 pips.",
+     "quote": "you probably want it to be about 20 to 30 pip lower wick because of the volatility on gold",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy stop",
+     "tag": "E",
+     "text": "Buy stop above the high of the entry candle.",
+     "quote": "I can safely place my stop buy stop order above the high of the entry candle",
+     "t": "00:06:29"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Stop below the entry candle low.",
+     "quote": "stop loss, it was actually below the entry candle's low, guys.",
+     "t": "00:05:03"
+    },
+    {
+     "kind": "risk",
+     "label": "Stop size",
+     "tag": "E",
+     "text": "Scalp stops kept to 50-60 pips, 70 at most.",
+     "quote": "I try to keep my stop losses to within that 50-60, maybe stretching out to 70 pip max range",
+     "t": "00:02:09"
+    }
+   ],
+   "gaps": [
+    "exit or target never stated",
+    "how the support level is marked is by eye",
+    "how far above prior bodies counts as 'well and truly above'",
+    "buy-stop expiry and what to do if the wick candle fails",
+    "session and trading hours not stated (he streams the London session)",
+    "breakeven or trailing not stated"
+   ],
+   "similar_existing": [
+    "TP-02"
+   ],
+   "similar_note": "No close duplicate found; it is a support-bounce price-action setup, differing from TP-02 (sweep of a tested level plus trend-line break, EMA 200)."
+  }
+ ]
+}

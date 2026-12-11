@@ -1,0 +1,61 @@
+{
+ "video": "hR4MSl8tJMU",
+ "channel": "Unfiltered Finance With Sahil",
+ "title": "95% से ज्यादा accuracy/win rate of this Gold Scalping strategy | Backtest by Sahil Sawhney",
+ "language": "hi",
+ "verdict": "complete",
+ "why": "Read in full (a 64-second Short; the description repeats the rules). On the 3-minute gold chart the three rules are spoken: price above the EMA 21 and a candle breaking the recent resistance with volume below the previous two or three candles, entry at that candle's close; stop at the EMA; target 1:2; sells the mirror. It is the reviewer's one-paragraph retelling of The Forex Guide's method, which he then backtests in Python; the 'recent support / resistance' level is marked by hand and never defined (a gap, not a missing rule).",
+ "gave": "A 3-minute gold low-volume breakout: price above (below) the EMA 21, a candle breaking the recent resistance (support) on volume lower than the previous two or three candles, in at its close; stop at the EMA 21, 1:2. His 1-year Python backtest: +61% on Rs 1 lakh, 41% winners, 24% maximum drawdown.",
+ "strategies": [
+  {
+   "name": "Gold 3-minute low-volume breakout on the EMA 21's side: a close through recent resistance (support), stop at the EMA, 1:2",
+   "category": "scalping",
+   "timeframes": ["3m"],
+   "indicators": [{"name": "Volume", "settings": "the chart's volume bars"}, {"name": "EMA", "settings": "21"}],
+   "summary": "On the 3-minute gold chart with volume and an EMA 21, mark the recent support and resistance levels. Buy at the close of the candle that breaks resistance while price is above the EMA, provided that candle's volume is lower than the previous two or three candles; stop at the EMA, target 1:2. Sells are the mirror below the EMA through support.",
+   "long_entry": "Price above the EMA 21; a candle breaks the recent resistance level with volume lower than the previous two or three candles; enter at that candle's close.",
+   "short_entry": "The opposite: price below the EMA 21, a candle breaks the recent support with volume lower than the previous two or three candles; sell at its close.",
+   "confirmation": "Low volume on the breakout candle (below the previous two or three candles).",
+   "stop": "At the EMA (21).",
+   "target": "1:2.",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "A breakout candle whose volume is not lower than the previous two or three candles (implied by the rule).",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Tests The Forex Guide's '95%+ accuracy' claim; his 1-year Python backtest: 61% return on Rs 1 lakh, 41% winning trades, 24% maximum drawdown (claims, not results).",
+   "rules": [
+    {"kind": "timeframe", "label": "3 minute", "tag": "E", "text": "Use the 3-minute gold chart with the volume and an EMA of length 21.",
+     "quote": "aapako gold ke 3 minat ke chaart pe aanaa hai. volyoom aur eeemae oph lenth 21 indiketars ko lagaanaa hai", "t": "00:00:02"},
+    {"kind": "setup", "label": "Levels", "tag": "E", "text": "Mark the recent support and resistance levels.",
+     "quote": "phir reesent kee saport aur rejistens leval ko maark karanaa hai", "t": "00:00:02"},
+    {"kind": "filter", "label": "EMA side", "tag": "E", "text": "Price above the EMA and breaking the resistance.",
+     "quote": "jab praais eeemae se oopar ho aur rejistens ko tor de", "t": "00:00:02"},
+    {"kind": "entry", "label": "Low volume", "tag": "E", "text": "But the breakout candle's volume must be lower than the previous two or three candles; enter at the close.",
+     "quote": "par volyoom pichhalee do-teen kaindals se kam ho to lenee hai kloj pe entree", "t": "00:00:02"},
+    {"kind": "stop", "label": "At EMA", "tag": "E", "text": "The stop loss goes at the EMA.",
+     "quote": "kloj pe entree. stop los hogaa eeemae pe", "t": "00:00:02"},
+    {"kind": "target", "label": "1:2", "tag": "E", "text": "The target is 1:2.",
+     "quote": "stop los hogaa eeemae pe aur taaraget hogaa 1:2 kaa", "t": "00:00:02"},
+    {"kind": "entry", "label": "Sell mirror", "tag": "E", "text": "Do the opposite for sell trades.",
+     "quote": "isee kaa aap ultaa karenge sel tred lene ke lie", "t": "00:00:02"}
+   ],
+   "gaps": [
+    "'Recent support and resistance' are marked by hand: which swing high (low) and how many bars back",
+    "'Breaks' the level: a close beyond it (implied by the entry at the breakout candle's close) or any trade through it",
+    "Volume 'less than the previous two-three candles': two or three, each candle or their average",
+    "Price above the EMA: the close or the whole candle above the EMA 21",
+    "Stop 'at the EMA': the EMA 21's value at entry, fixed; no buffer; no rule when the EMA is far from the entry",
+    "No session, no maximum trades, no break-even or trailing",
+    "The rules are the reviewer's summary of The Forex Guide's method; how his Python backtest defined the levels is not shown"
+   ],
+   "similar_existing": ["GS01-1"],
+   "similar_note": "Same source creator and the same low-volume-breakout idea as GS01-1 (The Forex Guide's own 1-minute VSA videos, rows 1-2), but NOT the same rules: this Short uses 3 minutes (GS01-1: 1 minute), the EMA 21's side (GS01-1: the 1-minute structure, EMA 5 only on sells), a low-volume close through a recent support / resistance level (GS01-1: a low-volume momentum close beyond the retracement's biggest-volume candle), and a stop at the EMA 21 (GS01-1: 5-7 pips past the pull back's extreme, above the high on sells); both take 1:2, but GS01-1 also moves to break-even at 1:1. A simplified retelling, not a duplicate; coded, it would be a separate book."
+  }
+ ]
+}

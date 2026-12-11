@@ -1,0 +1,144 @@
+{
+ "video": "nCBF6wrOKic",
+ "channel": "Trade with Pat",
+ "title": "ULTIMATE Gold Scalping Strategy in 14 Minutes (Beginner to PRO)",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Opening-range direction and three entry models are given, but stop and target are discretionary and different in each example (below range, below EMA, below midline; resistance level or Fibonacci extension about 2R) with no default; he says there is a lot of discretion.",
+ "gave": "Buy-only New York 15-minute opening range (9:30-9:45 UTC-4) with 5-minute close breakout, three entry models (retest of range top, midline, FVG), EMA 200 filter",
+ "strategies": [
+  {
+   "long_entry": "After a 5m close above the range top: (1) retest of the top of the range after an impulsive move out, (2) pullback to the range midline, (3) pullback into the fair value gap created by the impulse; price above EMA 200",
+   "short_entry": "not used (buy-only on gold; a break of the bottom is 'not in good shape')",
+   "confirmation": "5-minute candle breaks and closes outside the range; EMA 200 below price as extra confirmation",
+   "stop": "varies: below the range bottom, below the EMA, or below the middle of the range; no default",
+   "target": "varies: previous resistance level, or Fibonacci extension for about 2R (one trade 2.25); partial profit and stop to breakeven shown",
+   "rr": "about 2 in one example",
+   "trailing": "not stated",
+   "breakeven": "partial profit then stop to breakeven shown in one trade",
+   "sizing": "not stated",
+   "session": "New York open 9:30-9:45 range (UTC-4), trading about 2 hours a day",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "19 wins and 5 losses in a month in his VIP room (claim)",
+   "name": "Gold buy-only NY 15m ORB (9:30-9:45 UTC-4): 5m close above, enter range-top retest / midline / FVG, EMA 200 (stop and target discretionary)",
+   "category": "breakout",
+   "timeframes": [
+    "15m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Opening Range with Breakout and Targets (TradingView, author not named)",
+     "settings": "15 minute period, custom range 9:30-9:45, UTC-4; formula from the script's published source"
+    },
+    {
+     "name": "EMA",
+     "settings": "200, close, 5m"
+    }
+   ],
+   "summary": "Gold is traded buy-only. Mark the high and low of the 9:30-9:45 New York candle, wait on 5m for a close above the top, then buy on a retest of the range top, the range midline or a fair value gap.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Direction",
+     "tag": "E",
+     "text": "Gold buy-only.",
+     "quote": "Step one, we are in buy only mode on gold.",
+     "t": "00:00:44"
+    },
+    {
+     "kind": "setup",
+     "label": "ORB range",
+     "tag": "E",
+     "text": "Mark high and low of the 9:30-9:45 New York 15-minute candle.",
+     "quote": "So, we're looking at the first candle here at 9:30 to 9:45. New York Stock Exchange open.",
+     "t": "00:01:32"
+    },
+    {
+     "kind": "entry",
+     "label": "Breakout",
+     "tag": "E",
+     "text": "On 5m wait for a close above the range top.",
+     "quote": "On this time frame, we are just waiting for the price to break out the top or the bottom and close.",
+     "t": "00:02:12"
+    },
+    {
+     "kind": "entry",
+     "label": "Model 1",
+     "tag": "E",
+     "text": "Impulsive move out of the range then retest and buy at the range top.",
+     "quote": "when we get an impulsive move outside of the orb and we simply retest an enter at the top of the orb",
+     "t": "00:03:33"
+    },
+    {
+     "kind": "entry",
+     "label": "Model 2",
+     "tag": "E",
+     "text": "Breakout then pullback to the range midline.",
+     "quote": "when we break out of the top of the orb and we come back to that range midline for an entry",
+     "t": "00:03:33"
+    },
+    {
+     "kind": "entry",
+     "label": "Model 3",
+     "tag": "E",
+     "text": "Impulse leaves a fair value gap; buy when price retraces into it.",
+     "quote": "big impulsive move out that creates a fair value gap. Price then retraces to that fair value gap",
+     "t": "00:04:15"
+    },
+    {
+     "kind": "filter",
+     "label": "EMA 200",
+     "tag": "E",
+     "text": "Price above the 200 EMA as extra confirmation.",
+     "quote": "I'm using the 200 period EMA. I just want price to be above that level as an extra confirmation.",
+     "t": "00:05:42"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop ex.1",
+     "tag": "E",
+     "text": "Midline example: stop below the range.",
+     "quote": "We could put our stop loss below the range right there.",
+     "t": "00:08:37"
+    },
+    {
+     "kind": "target",
+     "label": "Target ex.1",
+     "tag": "E",
+     "text": "Target the nearest strong resistance on the left.",
+     "quote": "Where do we want to take profit? Well, we we should look left again.",
+     "t": "00:08:37"
+    },
+    {
+     "kind": "target",
+     "label": "Fib ext",
+     "tag": "E",
+     "text": "With no resistance, use a Fibonacci extension for about 1:2 risk-reward.",
+     "quote": "And we could use an Fibonacci extension right here. Maybe we're looking for a riskreward around two.",
+     "t": "00:12:12"
+    }
+   ],
+   "gaps": [
+    "stop is placed three different ways with no default",
+    "target is a resistance level or a Fibonacci extension chosen by eye",
+    "fair value gap entry price (middle or bottom) not fixed",
+    "which retest level of the top is entered is discretionary ('lot of discretion')",
+    "partial profit size and breakeven rule only shown live",
+    "what to do on a break below the range not defined",
+    "no max trades or time exit",
+    "the opening-range script's author and source not named; its formula needs the published source"
+   ],
+   "similar_existing": [
+    "TP-04",
+    "TP-05",
+    "TP-03"
+   ],
+   "similar_note": "Same channel and the same three entry models as TP-04 (New York 15-minute ORB, entry at edge / midline / far side by impulse). This video adds buy-only gold bias, a 5m close breakout, EMA 200 filter and an FVG entry and leaves stop and target open; no new method beyond TP-04."
+  }
+ ]
+}

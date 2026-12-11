@@ -1,0 +1,10 @@
+{
+ "video": "gGQyHOUeMaY",
+ "channel": "Kursus Forex",
+ "title": "Robot EA MT5 Gold Scalping M1 RSI",
+ "language": "id",
+ "verdict": "incomplete",
+ "why": "The spoken transcript (all 230 words read) is a channel intro and a results screenshot ('target equity 600 reached', EA stops trading after the equity target); no rule is spoken. The RSI 7 cross 30/70 rules, trailing stop and cut-loss settings exist only in the description, which cannot be quoted; no stop distance is given. 'Double Shoot' is not mentioned in the speech.",
+ "gave": "An MT5 robot on XAUUSD 1-minute (cent account from 5 USD); only the intro and an equity-target result are spoken; RSI 7 cross 30/70 appears only in the description text (printed: Ujung RSI Period 7 Cross UP Level 30 EA Buy; Cross Down 70 EA Sell/close)",
+ "strategies": []
+}

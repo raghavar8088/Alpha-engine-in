@@ -1,0 +1,119 @@
+{
+ "video": "qzk1M7IPWsI",
+ "channel": "Arelis Rodriguez",
+ "title": "Mi sencilla ESTRATEGIA de scalping ''Vela de las 9:30'' (Guía completa)",
+ "language": "es",
+ "verdict": "ambiguous",
+ "why": "Entry depends on undefined judgement (a break of structure then a Fibonacci retracement zone with no level given, direction by an unquantified trend read). Stop (50 pips in one example) and minimum 1:3 target are stated only as examples; the clock/time zone is never named (only 'Londres 9 to 12'). The 9:30 candle of the title is never defined in the transcript.",
+ "gave": "A London-session (9:00-12:00) structure-break plus Fibonacci pullback trade with ~50-pip stop, minimum 1:3 and breakeven before 12:00",
+ "strategies": [
+  {
+   "long_entry": "not stated",
+   "short_entry": "not stated",
+   "confirmation": "not stated",
+   "stop": "50 pips in the worked example (a 'small stop'); a bigger stop is possible for a larger ratio",
+   "target": "minimum 1:3 (TP2 / final target; examples reached 1:5 and 1:6)",
+   "rr": "minimum 1:3",
+   "trailing": "not stated",
+   "breakeven": "5 or 10 minutes before 12:00 move the trade to breakeven if the final target is not reached",
+   "sizing": "not stated",
+   "session": "9:00 to 12:00 (called the London session; time zone not stated)",
+   "market_conditions": "trend continuation: with an uptrend wait for a new high after the 9:00 open and buy; with a downtrend sell",
+   "avoid": "no trades before 9:00 or after 12:00",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "10 years of experience, 'highly consistent'; examples of 1:5 and 1:6",
+   "name": "Gold 9:00-12:00 'London session' structure break + Fibonacci pullback entry, 50-pip stop, min 1:3, breakeven before 12:00 (5m, incomplete entry)",
+   "category": "smc",
+   "timeframes": [
+    "5m",
+    "15m",
+    "1h"
+   ],
+   "indicators": [
+    {
+     "name": "Golden Hour (TradingView, her own script)",
+     "settings": "marks 9:00-12:00 session; formula not needed, session by clock"
+    },
+    {
+     "name": "Fibonacci retracement",
+     "settings": "drawn on the impulse, levels not stated"
+    }
+   ],
+   "summary": "Trade only 9:00-12:00 in the direction of the higher-timeframe structure. After a break of structure, draw a Fibonacci retracement over the impulse and enter in the retracement zone with a stop (50 pips in the example) and at least 1:3. Protect at breakeven shortly before 12:00.",
+   "rules": [
+    {
+     "kind": "session",
+     "label": "Hours",
+     "tag": "E",
+     "text": "Trade only between 9:00 and 12:00.",
+     "quote": "No voy a operar antes de las 9 y no voy a operar después de las 12.",
+     "t": "00:01:28"
+    },
+    {
+     "kind": "setup",
+     "label": "Trend",
+     "tag": "E",
+     "text": "In an uptrend wait for the 9:00 open to make a new high, then continue buying.",
+     "quote": "voy a esperar que abra el mercado a las 9 de la mañana y que me cree un nuevo máximo",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Structure",
+     "tag": "E",
+     "text": "Look for smaller breaks of structure in the Fibonacci zone, or enter with a bigger stop.",
+     "quote": "voy a buscar quiebre de estructura más pequeños o puedo hacer una venta con un stop más grande",
+     "t": "00:05:41"
+    },
+    {
+     "kind": "entry",
+     "label": "Fibonacci",
+     "tag": "E",
+     "text": "Draw the Fibonacci retracement and wait for the entry zone (level not stated).",
+     "quote": "voy a desplegar mi Fibonacci de izquierda a derecha y a esperar mi zona de venta",
+     "t": "00:06:21"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop",
+     "tag": "E",
+     "text": "Example stop of 50 pips.",
+     "quote": "Con un stop loss, en este caso, es un stop loss pequeño, un stop loss de 50 pips",
+     "t": "00:06:21"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Minimum 1:3 reward to risk.",
+     "quote": "Voy a buscar un ratio riesgo beneficio mínimo 1:3.",
+     "t": "00:06:21"
+    },
+    {
+     "kind": "management",
+     "label": "Breakeven",
+     "tag": "E",
+     "text": "Before 12:00 protect the trade at breakeven.",
+     "quote": "Por lo menos 5 o 10 minutos antes de las 12 proteger ese trade.",
+     "t": "00:07:01"
+    }
+   ],
+   "gaps": [
+    "time zone / which clock '9:00' refers to is not stated (she records at 12:30 local; London named)",
+    "'9:30 candle' of the title never defined",
+    "trend direction rule not quantified (structures on 1h/15m read by eye)",
+    "Fibonacci levels for the entry zone not given",
+    "which swing the Fibonacci is drawn on is judged by eye",
+    "stop is 50 pips in one example only, rule for placement not stated",
+    "entry order type and confirmation candle not defined",
+    "TP1/TP2 split not defined"
+   ],
+   "similar_existing": [
+    "BG-08"
+   ],
+   "similar_note": "Not found as a duplicate; closest in spirit are session-based structure plus retracement books; BG-08 is a 15-minute candle range theory and differs (no Fibonacci pullback session window)."
+  }
+ ]
+}

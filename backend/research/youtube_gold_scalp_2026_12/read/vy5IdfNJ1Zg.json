@@ -1,0 +1,159 @@
+{
+ "video": "vy5IdfNJ1Zg",
+ "channel": "scalping day trading fx",
+ "title": "Scalping Day Trading Swing Trading - Sniper Entry Strategy",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (SSL trend colour, RMI Trend Sniper arrow, same-colour Squeeze Momentum bar and candle), stop (recent swing) and 1:1.5 target are spoken; generic multi-asset method. All three scripts are named public ones (Sniper Supertrend SSL Hybrid QQE MOD by Duda95, RMI Trend Sniper, Squeeze Momentum by LazyBear); coder ports published code. Timeframe is not stated.",
+ "gave": "Sniper Supertrend SSL Hybrid trend colour + RMI Trend Sniper arrow + Squeeze Momentum bar colour, swing stop, 1:1.5",
+ "strategies": [
+  {
+   "long_entry": "Baseline navy; RMI Trend Sniper buy (green arrow); squeeze momentum bar green; bullish candle; buy after it closes",
+   "short_entry": "Baseline red; RMI Trend Sniper sell (red arrow); squeeze momentum bar red; bearish candle; sell after it closes",
+   "confirmation": "not stated",
+   "stop": "most recent swing low (buy) / swing high (sell)",
+   "target": "risk reward 1:1.5",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "SSL Hybrid trend colour + RMI Trend Sniper arrow + Squeeze Momentum bar colour, recent-swing stop, 1:1.5",
+   "category": "scalping",
+   "timeframes": [
+    "not stated"
+   ],
+   "indicators": [
+    {
+     "name": "Sniper Supertrend SSL Hybrid QQE MOD",
+     "settings": "author Duda95 (as printed 'Duda 95' / 'dudu95'); default inputs; only MA baseline, baseline upper channel and baseline lower channel shown"
+    },
+    {
+     "name": "RMI Trend Sniper",
+     "settings": "author as printed 'Zach'; 'show range MA' unchecked; plot candle and bar colour off; other inputs default"
+    },
+    {
+     "name": "Squeeze Momentum Indicator",
+     "settings": "author LazyBear; default inputs; second plot hidden; histogram bars used for colour"
+    }
+   ],
+   "summary": "The SSL hybrid baseline colour (navy bullish, red bearish) sets the direction. Take the RMI Trend Sniper arrow in that direction when the Squeeze Momentum bar has the same colour and the candle is the same colour, entering after the close. Stop at the recent swing, target 1:1.5.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "SSL default",
+     "tag": "E",
+     "text": "Sniper Supertrend SSL Hybrid at default settings; show only the baseline and its channels.",
+     "quote": "indicator go to the indicator settings tab in the input tab leave the settings at their default then go to the style tab",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend colour",
+     "tag": "E",
+     "text": "Navy baseline means bullish (only buys).",
+     "quote": "the sniper super Trend SSL hybrid indicator will be used as a trend guide in the market when the line of the sniper super Trend SSL hybrid indicator is Navy it indicates a bullet Trend",
+     "t": "00:01:26"
+    },
+    {
+     "kind": "setup",
+     "label": "RMI setup",
+     "tag": "E",
+     "text": "RMI Trend Sniper with show range MA unchecked.",
+     "quote": "next go to the RMI Trend sniper indicator settings tab in the input tab uncheck the box for show range",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "entry",
+     "label": "RMI arrow",
+     "tag": "E",
+     "text": "Green arrow is a buy signal, red arrow a sell signal.",
+     "quote": "if a green arrow appears it is a by signal in this situation you will place a by order",
+     "t": "00:02:48"
+    },
+    {
+     "kind": "setup",
+     "label": "Squeeze",
+     "tag": "E",
+     "text": "Squeeze Momentum at default settings.",
+     "quote": "then select the squeeze momentum indicator by lazy bear next go to the squeeze momentum indicator settings tab in the input tab leave the settings at their default",
+     "t": "00:03:31"
+    },
+    {
+     "kind": "filter",
+     "label": "Momentum bar",
+     "tag": "E",
+     "text": "Green bar bullish, red bar bearish, no bar no momentum.",
+     "quote": "when a green bar appears it indicates bullish momentum when a red bar appears it indicates bearish momentum",
+     "t": "00:04:12"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "Buy on the RMI buy signal when the squeeze momentum bar is green.",
+     "quote": "if the Buy Signal from the RMI Trend sniper indicator appears ensure that the squeeze momentum bar is also green for final confirmation",
+     "t": "00:04:56"
+    },
+    {
+     "kind": "entry",
+     "label": "Candle",
+     "tag": "E",
+     "text": "Candle bullish; enter after it closes.",
+     "quote": "ensure that the forming Candlestick is a bullish Candlestick if all conditions are met you can place a by order after the bullish Candlestick",
+     "t": "00:04:56"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Sell on the RMI sell signal when the squeeze momentum bar is red.",
+     "quote": "wait for a cell signal from the RMI Trend sniper indicator if the cell signal from the RMI Trend sniper indicator appears ensure that the squeeze momentum bar is also red for final confirmation",
+     "t": "00:05:46"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop long",
+     "tag": "E",
+     "text": "Stop at the most recent swing low.",
+     "quote": "set your stop loss at the most recent swing low use a take-profit target with a risk to reward ratio of 1 to",
+     "t": "00:04:56"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop short",
+     "tag": "E",
+     "text": "Stop at the most recent swing high.",
+     "quote": "set your stop loss at the most recent swing High use a take-profit target with a risk to reward ratio of 1 to",
+     "t": "00:06:27"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at 1:1.5.",
+     "quote": "with a risk to reward ratio of 1 to 1.5",
+     "t": "00:07:51"
+    }
+   ],
+   "gaps": [
+    "Formulas of the SSL Hybrid, RMI Trend Sniper and Squeeze Momentum scripts from their published source (formula from the script's published source)",
+    "Timeframe not stated (any timeframe; no demo frame in the transcript)",
+    "The QQE MOD part of the SSL Hybrid script is left at default; whether it is used as a signal is not said (only the baseline colour is used)",
+    "Whether the RMI arrow and the squeeze bar colour must be on the same bar is not stated",
+    "Swing-point definition not stated",
+    "No session, trailing, break-even, re-entry or max-trades rule"
+   ],
+   "similar_existing": [
+    "GS46-1"
+   ],
+   "similar_note": "Related only by QQE MOD in the script; the rules differ (SSL baseline + RMI arrow + squeeze bar vs QQE colour change on EMA 50), so not a duplicate."
+  }
+ ]
+}

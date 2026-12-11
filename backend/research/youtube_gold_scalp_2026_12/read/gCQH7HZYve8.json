@@ -1,0 +1,24 @@
+{"video":"gCQH7HZYve8","channel":"Win The Trade","title":"98% Win Rate Gold Strategy? EMA 9 + VWAP Pine Script Tutorial","language":"en",
+"verdict":"complete",
+"why":"Entry (EMA 9 crossing VWAP, both ways), the stop/exit (an ATR trailing stop instead of a fixed take profit) and the 5-minute timeframe are spoken; ATR length, multiplier and VWAP anchor are not given. The 98% figure is a backtest claim.",
+"gave":"A 5-minute EMA 9 / VWAP cross reversal strategy on gold with an ATR trailing stop, London and New York sessions",
+"strategies":[{
+"name":"5-minute EMA 9 / VWAP cross, always in the market, ATR trailing stop, London and New York",
+"category":"scalping","timeframes":["5m"],
+"indicators":[{"name":"EMA","settings":"9"},{"name":"VWAP","settings":"not stated (session VWAP assumed by default)"},{"name":"ATR","settings":"length and multiplier not stated"}],
+"summary":"Buy when EMA 9 crosses above VWAP and sell when it crosses below. There is no fixed take profit; an ATR trailing stop protects profit and ends the trade. Best on the 5-minute chart at the London and New York opens.",
+"long_entry":"EMA 9 crosses above VWAP","short_entry":"EMA 9 crosses below VWAP","confirmation":"not stated",
+"stop":"ATR trailing stop (the only stop mentioned)","target":"no fixed take profit; the ATR trailing stop is the exit","rr":"not stated","trailing":"ATR trailing stop","breakeven":"not stated",
+"sizing":"not stated","session":"London open and New York open; avoid low-volatility Asian session unless moving strongly","market_conditions":"momentum shifts in London and New York","avoid":"Asian session unless the market is moving strongly",
+"reentry":"not stated","max_trades":"not stated","risk_rules":"general: manage risk, forward test",
+"claims":"98% win rate in backtest (speaker warns it is not a guarantee)",
+"rules":[
+{"kind":"entry","label":"Cross entry","tag":"E","text":"Buy when EMA 9 crosses above VWAP; sell when it crosses below.","quote":"VWAP, the strategy enters a buy. When the 9 EMA crosses below VWAP, the strategy enters a sell.","t":"00:00:43"},
+{"kind":"exit","label":"ATR trail","tag":"E","text":"No fixed take profit; the trade is exited by an ATR trailing stop.","quote":"Instead of using a fixed take profit, the strategy uses an ATR trailing stop.","t":"00:01:33"},
+{"kind":"stop","label":"ATR trail stop","tag":"I","text":"The ATR trailing stop doubles as the protective stop (no other stop is spoken).","quote":"Instead of using a fixed take profit, the strategy uses an ATR trailing stop.","t":"00:01:33"},
+{"kind":"timeframe","label":"5-minute","tag":"E","text":"Works best on the 5-minute chart.","quote":"For gold, I found the strategy works best on the 5-minute chart.","t":"00:01:33"},
+{"kind":"session","label":"London / NY","tag":"E","text":"Trade the London open and New York open.","quote":"Recommended sessions, London open and New York open.","t":"00:01:33"},
+{"kind":"filter","label":"EMA 200 option","tag":"E","text":"Optional filter: only buys above the 200 EMA.","quote":"For example, only take buys if price is above the 200 EMA.","t":"00:02:14"}
+],
+"gaps":["ATR length and multiplier of the trailing stop","VWAP type and reset (session or anchored)","Whether EMA 9 is on close","Whether a sell reverses an open buy (always in market) or only enters when flat","Initial stop before the trail activates","Optional 200 EMA / higher time frame / session filters are not made default","Exact London and New York open times"],
+"similar_existing":["BBM-01"],"similar_note":"No book trades an EMA 9 / VWAP cross with an ATR trail; BBM-01 is only the nearest VWAP book and differs (VWAP break and retest, 1:2)."}]}

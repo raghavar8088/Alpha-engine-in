@@ -1,0 +1,99 @@
+{
+ "75": {
+  "video": "jHEXI0JQtn0",
+  "title": "I Found an Asia Gold Opening Range Strategy That Works (7.29 Profit Factor)",
+  "channel": "QuantCrawler ",
+  "minutes": 13,
+  "confidence": "high",
+  "why": "The channel's only Asia-session gold ORB video: its description marks the 18:00-18:30 opening range on the MGC 30-minute chart and enters on a 5-minute candle body closing outside it (row: MGC futures, 5-minute trigger).",
+  "alternates": []
+ },
+ "76": {
+  "video": "qzk1M7IPWsI",
+  "title": "Mi sencilla ESTRATEGIA de scalping ''Vela de las 9:30'' (Guía completa)",
+  "channel": "Arelis Rodriguez",
+  "minutes": 11,
+  "confidence": "high",
+  "why": "Spanish video (English auto-title: My Simple \"9:30 AM Candle\" Scalping STRATEGY) teaching gold in the London session, whose description says the pattern repeats 'every day at 9:00' while the title says 9:30 - the exact 9:00/9:30 conflict the row flags; the channel's only London/candle gold video.",
+  "alternates": []
+ },
+ "77": {
+  "video": "DwF71VIxw14",
+  "title": "Gold (XAUUSD) Daily Analysis | Key Support & Resistance Zones For Monday| FX GOLD ZONE",
+  "channel": "Fx Gold",
+  "minutes": 6,
+  "confidence": "low",
+  "why": "No channel named FX Gold has a zone-drawing lesson (checked FX Gold UCgRcTXwrc1airkMRHhxJy9g: 8 videos, 1,384 Bangla live streams, 158 shorts; @FXGold 'FXGOLD': 32 French forex lessons; FX Gold Prediction: 462 daily forecasts; about 10 searches), so this is the only gold supply/demand-zone video from a channel named 'Fx Gold' (1 upload; description: XAUUSD supply & demand zones, daily levels), but it is a daily zone analysis, not a how-to lesson.",
+  "alternates": [
+   "YX7ZN0HxG48"
+  ]
+ },
+ "78": {
+  "video": "RdT_6VfM2Jk",
+  "title": "Gold Trading ki Asaan Strategy",
+  "channel": "Raja Banks",
+  "minutes": 16,
+  "confidence": "medium",
+  "why": "The only Raja Banks upload with both 'gold' and 'strategy' in its title ('easy gold trading strategy', 16 minutes) and a description that gives no chart interval (row: interval needs checking); but it is spoken in Hindi, which the row does not say, and the English alternatives are long gold simulation streams.",
+  "alternates": [
+   "s96BrHAScRc",
+   "tcEZaXB0CxI"
+  ]
+ },
+ "79": {
+  "video": "B-A8wtdxL-o",
+  "title": "Part 1/2: HOW TO TRADE GOLD (XAUUSD). the only trend system worth executing",
+  "channel": "mentfx",
+  "minutes": 94,
+  "confidence": "high",
+  "why": "Title 'Part 1/2: HOW TO TRADE GOLD (XAUUSD). the only trend system' and a description about trading his system on a lower timeframe match the row's part 1 lower-timeframe gold trend framework.",
+  "alternates": []
+ },
+ "80": {
+  "video": "xxwOBgPN1lo",
+  "title": "LEC 26: How to trade Gold in London Session | ICT SMC",
+  "channel": "Trader Abdullah Masood",
+  "minutes": 35,
+  "confidence": "high",
+  "why": "Title ends '| ICT SMC' (the row's 'ICT SMC - YouTube' citation) and it is a lecture on trading gold in the London session, the row's session and market-structure lesson; spoken in Hindi/Urdu.",
+  "alternates": [
+   "sTFAkn4O0NE"
+  ]
+ },
+ "81": {
+  "video": "nCBF6wrOKic",
+  "title": "ULTIMATE Gold Scalping Strategy in 14 Minutes (Beginner to PRO)",
+  "channel": "Trade with Pat",
+  "minutes": 14,
+  "confidence": "high",
+  "why": "Title 'ULTIMATE Gold Scalping Strategy in 14 Minutes', 14:24 long, and its description names no chart interval - the row's 14-minute lesson with the interval unspecified.",
+  "alternates": []
+ },
+ "82": {
+  "video": "OJ_vO1VcTTQ",
+  "title": "Simple 5-Minute Gold Scalping Strategy (High Win Rate)",
+  "channel": "A.C.T. Forex",
+  "minutes": 10,
+  "confidence": "high",
+  "why": "Chapters sit exactly at the row's times - 1:05 'Explaining the 5-Minute Strategy' and 4:40 'Recap of the entry rules' - and the description calls it a trend-following XAUUSD 5-minute setup.",
+  "alternates": []
+ },
+ "83": {
+  "video": "0cGQXcAzCjA",
+  "title": "Best Gold Trading Strategy (XAUUSD) | Scalping Trading Strategy For Gold In 1 Minute Timeframe Hindi",
+  "channel": "Devansh Rai",
+  "minutes": 16,
+  "confidence": "high",
+  "why": "Hindi (spoken hi) gold (XAUUSD) scalping strategy on the 1-minute timeframe, as its title says.",
+  "alternates": []
+ },
+ "84": {
+  "video": "eCz_16zw7iw",
+  "title": "Gold Scalping Strategy Telugu || How to Trade Gold Futures ? బంగారం లాంటి PRICE ACTION స్ట్రాటజీ",
+  "channel": "Telugu Trader Shyam",
+  "minutes": 13,
+  "confidence": "high",
+  "why": "Telugu gold scalping video on how to trade gold futures with a price-action strategy, as its title says; the contract shown still needs checking in the video.",
+  "alternates": []
+ }
+}

@@ -20,7 +20,15 @@ Gold Trading.
 
 - A set is about ten channels, taken in the list's order. It includes every row of the list from those channels,
   wherever the row sits (set 1: rows 1-15 plus rows 46, 47, 48 and 58, so 19 videos from 10 channels; set 2:
-  rows 16-35 plus rows 49-52 and 69, so 25 videos from the next 10 channels).
+  rows 16-35 plus rows 49-52 and 69, so 25 videos from the next 10 channels). Sets 3-7 hold the other 56 rows from
+  45 channels and were done together on the owner's "now complete all the sets now only" (11 Dec 2026): set 3 rows
+  36-45, 53-57 and 59-63; set 4 rows 64-68 and 70-74; set 5 rows 75-84; set 6 rows 85-95; set 7 rows 96-100.
+- From set 3 on, an agent matched each row to its video from the search hits and the channel's uploads
+  (`catalogue/match_set<N>.json`: the video, its confidence and why). A row with no matching video (set 3: row 55,
+  Forex Worker's Money Flow Index lesson) is listed with no video and the reason.
+- A multi-hour live stream (set 7: rows 98 and 100, matched with low confidence) is judged from its first 30 minutes
+  and every passage a search for rules finds; captions that cannot be quoted (Telugu script, or English
+  auto-captions that catch a few words of Telugu speech) make a video `blocked`.
 - A row the list gave without a link and with two matching videos (set 2: rows 24 and 69) has both read; the row
   names the one decided on and its note names the other.
 - `catalogue/list.tsv` holds the owner's rows; `catalogue/set<N>.json` holds each row's outcome:
@@ -97,3 +105,20 @@ Set 2 adds:
   Swing labels repaint on TradingView: the code uses only what the chart shows at each bar.
 - **Trade count:** GS16-1 enters on every 1-minute touch of the EMA 14 while its trend conditions hold (about 38 a
   day on the check window): the video gives no session or cap, and none was added.
+
+Sets 3-7 add:
+
+- **Not backtested:** the owner's ask, as for set 2; the look-ahead and fill checks pass for GS93-1, GS95-1 and GS96-1.
+- **TradingView community scripts:** nine complete methods (rows 36, 37, 39 and 40-45) run on community TradingView
+  scripts (Twin Range Filter, UT Bot Alerts, HalfTrend and others; each row names them). Their published code could not
+  be read in this session (TradingView refused an anonymous request for it, and fetching it another way was not
+  permitted), so they are held, never approximated (`registry/not_coded.json`: "script source needed"); they can be
+  coded once the source can be ported, as set 2 did for GS33-1, GS34-1 and GS35-1.
+- **Pips and points:** row 73's stop is given only in pips, so it is a reserve. GS96-1's 100-point target is an MCX
+  amount (rupees per 10 grams) and is never converted; the book uses the video's own alternative, a target equal to the
+  stop (1:1). Row 54's ATR trailing stop has no length or multiplier, so it is a reserve too.
+- **Filters judged by eye are left out:** GS93-1's profile-shape filter (even / P / b) and its "not too far past the
+  other value-area edge" check, and GS96-1's big-candle and doji filters; each is an A rule. GS96-1 trades about 5
+  times a day on the check window against the video's 3-4 signals for that reason.
+- **Volume:** GS95-1's low-volume rule reads Delta's traded volume on the desk; the check data's hourly volume can
+  only change at the hour, so the check-window count understates it.

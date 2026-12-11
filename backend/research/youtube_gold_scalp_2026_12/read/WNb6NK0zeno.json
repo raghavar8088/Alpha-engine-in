@@ -1,0 +1,19 @@
+{"video":"WNb6NK0zeno","channel":"The High Probability Trading","title":"Bollinger Bands Squeeze Strategy for Gold XAUUSD – Real Entry Method","language":"en",
+"verdict":"ambiguous",
+"why":"The trigger rests on undefined judgements: the squeeze, the drawn breakout level, 'momentum returns' (no RSI level or setting) and a 'better position' pullback; Bollinger settings never stated. Stop is only 'below structure' and target 'next level'.",
+"gave":"A 15-minute Bollinger squeeze + EMA 200 side + RSI context with a 5-minute breakout, pullback and momentum-return entry",
+"strategies":[{
+"name":"15-minute Bollinger squeeze, EMA 200 side, 5-minute breakout-retest entry (incomplete rules)",
+"category":"breakout","timeframes":["15m","5m"],
+"indicators":[{"name":"Bollinger Bands","settings":"not stated"},{"name":"EMA","settings":"200, close"},{"name":"RSI","settings":"not stated"}],
+"summary":"On 15 minutes spot a squeeze and mark breakout levels; EMA 200 sets the side. On 5 minutes wait for the breakout, a return to the level and returning momentum.",
+"long_entry":"price above EMA 200; after squeeze and breakout of marked level, pullback, then momentum returns","short_entry":"mirror below EMA 200","confirmation":"RSI for momentum, level not stated",
+"stop":"below structure","target":"next level","rr":"not stated","trailing":"not stated","breakeven":"not stated","sizing":"not stated","session":"not stated","market_conditions":"squeeze then expansion","avoid":"if bands are tight, no trade; do not chase the breakout","reentry":"not stated","max_trades":"not stated","risk_rules":"not stated","claims":"not stated",
+"rules":[
+{"kind":"setup","label":"Squeeze","tag":"E","text":"15-minute bands tight and close together is a squeeze.","quote":"Do you see the bands getting tight? Very close, no space. This is a squeeze.","t":"00:02:03"},
+{"kind":"filter","label":"EMA 200 side","tag":"E","text":"Buys only above EMA 200, sells only below.","quote":"If price is above EMA 200, we look for buys only. If price is below, we look for sells only.","t":"00:02:43"},
+{"kind":"entry","label":"Momentum return","tag":"E","text":"Enter on the 5-minute chart after breakout and pullback when momentum returns.","quote":"Price came back, gave me a better position. Then I saw momentum return and this is where I entered.","t":"00:04:44"},
+{"kind":"stop","label":"Stop and target","tag":"E","text":"Stop below structure, target the next level.","quote":"Stop loss below structure target next level.","t":"00:05:25"}
+],
+"gaps":["Bollinger length and deviation","Squeeze definition (band width threshold)","How breakout levels are drawn","What 'momentum returns' means; RSI period and threshold","Pullback depth","Stop buffer and which structure","Which next level is the target","Short side only implied"],
+"similar_existing":["DTR-01"],"similar_note":"DTR-01 is a defined 15-minute Bollinger squeeze breakout; this video differs by EMA 200 side and a 5-minute retest entry, and lacks numbers."}]}

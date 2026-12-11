@@ -1,0 +1,141 @@
+{
+ "video": "a1ACVA9wjGY",
+ "channel": "trader misterius",
+ "title": "Scalping Winrate 85% ?? Coba Strategy Scalping ini !!!",
+ "language": "id",
+ "verdict": "complete",
+ "why": "Entry (stochastic extreme then HalfTrend arrow, outside the zone, candle close), stop (last swing) and exit (1:1) are all spoken in both directions. Both indicators are named public scripts (author everget, 'spread Eagle'); formulas must come from the published sources. Read in full; timeframe only in the description.",
+ "gave": "HalfTrend (amplitude 4) + Sniper Stochastic reversal, stop at last swing, 1:1",
+ "strategies": [
+  {
+   "name": "Gold reversal: Sniper Stochastic all three lines in the extreme, HalfTrend (amplitude 4) arrow, candle close entry, stop at last swing, 1:1",
+   "category": "scalping",
+   "timeframes": [
+    "1m",
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "HalfTrend",
+     "settings": "author everget; amplitude 4; other inputs not mentioned (default)"
+    },
+    {
+     "name": "Sniper Stochastic",
+     "settings": "author printed as 'spread Eagle'; inputs default (only style changed); overbought/oversold levels not stated"
+    }
+   ],
+   "summary": "Reversal trade: once all three Sniper Stochastic lines have reached overbought (oversold) and then left the zone, a HalfTrend sell (buy) arrow with a bearish (bullish) candle triggers entry after the candle closes. Stop at the last swing, target 1:1.",
+   "long_entry": "All three stochastic lines were oversold and are back outside; HalfTrend green buy arrow; bullish candle closed; buy after the close",
+   "short_entry": "All three stochastic lines were overbought and are back outside; HalfTrend red sell arrow; bearish candle closed; sell after the close",
+   "confirmation": "HalfTrend arrow is the confirmation of the stochastic extreme",
+   "stop": "Last swing low (long) / last swing high (short)",
+   "target": "1:1 risk-reward",
+   "rr": "1:1",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated (only 'keep money management')",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Title claims 85% win rate (claim only)",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "HalfTrend",
+     "tag": "E",
+     "text": "HalfTrend by everget, amplitude changed to 4 (other inputs not mentioned); only colours and hiding ATR lines changed.",
+     "quote": "ketikkan half trend kemudian pilih saja hal trend dari everget setelah itu lakukan sedikit pengaturan pada indikator hal trend pada tab input ganti amplitude menjadi 4",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Sniper Stochastic",
+     "tag": "E",
+     "text": "Sniper Stochastic by 'spread Eagle' as printed; only style (colours, line widths) changed, so inputs stay default.",
+     "quote": "Pilih Saja Sniper stokastic dari spread Eagle setelah itu lakukan sedikit pengaturan pada indikator Sniper stokastic ini",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "filter",
+     "label": "HalfTrend colour",
+     "tag": "E",
+     "text": "Green HalfTrend line = bullish trend, trade on the green arrow; red line = bearish, trade on the red arrow.",
+     "quote": "Jika garis halftrend berwarna hijau maka itu adalah tanda tren bolis dan kita dapat melakukan order pada saat muncul panah berwarna hijau",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "filter",
+     "label": "Zone",
+     "tag": "E",
+     "text": "All three Sniper Stochastic lines must have entered the oversold (overbought) zone.",
+     "quote": "kita wajib untuk memastikan ketiga garis sinyal sudah memasuki area oversold ataupun overboke",
+     "t": "00:04:18"
+    },
+    {
+     "kind": "setup",
+     "label": "Sell signal",
+     "tag": "E",
+     "text": "With all three lines overbought, wait for the HalfTrend sell signal as confirmation.",
+     "quote": "tunggu hingga muncul tanda sinyal sell dari indikator half trend sebagai konfirmasi",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "filter",
+     "label": "Sell exit-zone",
+     "tag": "E",
+     "text": "The stochastic lines must already be back outside the overbought zone and the signal candle must be bearish.",
+     "quote": "pastikan bahwa garis sinyal stokastic sudah berada di luar area overbook dan candlestick yang terbentuk adalah candlestick beres",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "entry",
+     "label": "Sell entry",
+     "tag": "E",
+     "text": "Enter sell after the bearish candle has closed.",
+     "quote": "jika semua syarat sudah sesuai maka kita dapat menempatkan entry Cell setelah candlestick Berry selesai di",
+     "t": "00:04:58"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop/target",
+     "tag": "E",
+     "text": "Stop at the last swing high; take profit at 1:1.",
+     "quote": "tempatkan stop loss pada swing ha terakhir dan gunakan target take profit dengan menggunakan Ris and reward ratio 1 banding 1",
+     "t": "00:05:39"
+    },
+    {
+     "kind": "setup",
+     "label": "Buy signal",
+     "tag": "E",
+     "text": "With all three lines oversold, wait for the HalfTrend buy signal as confirmation, lines back outside oversold, bullish candle.",
+     "quote": "tunggu hingga muncul tanda sinyal byy dari indikator half trend sebagai konfirmasi maka pastikan bahwa garis sinyal stokastik sudah berada di luar area oversold",
+     "t": "00:07:02"
+    },
+    {
+     "kind": "entry",
+     "label": "Buy entry/stop",
+     "tag": "E",
+     "text": "Enter buy after the bullish candle closes; stop at the last swing low; take profit 1:1.",
+     "quote": "tempatkan stop Los pada swing load terakhir dan gunakan target take profit dengan Risk and reward ratio 1 Bing 1",
+     "t": "00:07:02"
+    }
+   ],
+   "gaps": [
+    "Timeframe not spoken in the transcript (description says M1, M5, M15; example pair read as 'per USD')",
+    "Sniper Stochastic: formula from the script's published source (the coder ports the published code); its length/smoothing inputs and OB/OS levels are not stated",
+    "HalfTrend: formula from the script's published source; arrows may repaint intrabar, so entry only after the candle closes; other inputs besides amplitude not stated",
+    "Sequence ambiguity: the 'signal' arrow may appear while the lines are still inside the zone; speaker requires lines to be already outside it - how many bars back the zone visit may be is not stated",
+    "Definition of 'last swing' (lookback) not stated"
+   ],
+   "similar_existing": [
+    "XS-16",
+    "DT-03"
+   ],
+   "similar_note": "Differs: stochastic extreme plus HalfTrend arrow, 1:1 target; XS-16 uses Bollinger/EMA 200, DT-03 uses RSI/MACD."
+  }
+ ]
+}

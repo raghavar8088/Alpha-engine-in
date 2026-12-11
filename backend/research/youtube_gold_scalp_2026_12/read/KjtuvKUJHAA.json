@@ -1,0 +1,158 @@
+{
+ "video": "KjtuvKUJHAA",
+ "channel": "trader misterius",
+ "title": "Scalping Gold Super Akurat: Strategi Ampuh Untuk Semua Timeframe : Scalping M1 - M5 - M15",
+ "language": "id",
+ "verdict": "complete",
+ "why": "Entry (divergence + overlay trend flip + CCI vs zero, after candle close), stop (last swing) and exit (1:2) are all spoken for both directions, using the indicators' defaults. The overlay is a named script whose formula is not given and which may repaint; the coder must port its published source. Read in full (generic market, gold used as example).",
+ "gave": "A 15-minute (M1/M5/M15 claimed) reversal: overlay overbought/oversold band + CCI divergence + trend flip, stop at last swing, 1:2",
+ "strategies": [
+  {
+   "name": "Gold 15-minute (also 1/5-minute) Kernel Regression overlay band + CCI divergence: enter on trend flip with CCI past zero; stop at last swing, 1:2",
+   "category": "scalping",
+   "timeframes": [
+    "15m",
+    "1m",
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "Triple Confirmation Kernel Regression Overlay",
+     "settings": "author printed in captions as Quantra System; input tab default; Mid and background colour hidden (style only)"
+    },
+    {
+     "name": "CCI (Commodity Channel Index)",
+     "settings": "TradingView default, input default (20); background off"
+    }
+   ],
+   "summary": "Counter-trend reversal: price sits in the overlay's oversold (overbought) band in a bearish (bullish) trend, the CCI shows a bullish (bearish) divergence, then the overlay trend flips and the CCI signal line is across zero. Enter after that candle closes, stop at the last swing, target 1:2.",
+   "long_entry": "Price in oversold band, bearish overlay trend, price lower low vs CCI higher low; overlay flips to bullish and CCI above zero; buy after candle close",
+   "short_entry": "Price in overbought band, bullish overlay trend, price higher high vs CCI lower high; overlay flips to bearish and CCI below zero; sell after candle close",
+   "confirmation": "Trend lines drawn on price and on CCI to validate the divergence",
+   "stop": "Last swing low (long) / last swing high (short)",
+   "target": "1:2 risk-reward",
+   "rr": "1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "'Super akurat' / 'very profitable' (no figures)",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "Chart",
+     "tag": "E",
+     "text": "Demonstrated on gold (XAUUSD) on the 15-minute chart; the title and intro say it works on M1, M5 and M15.",
+     "quote": "kemudian setting time frame menjadi 15 menit setelah itu masuk ke tab search Indicator",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "setup",
+     "label": "Kernel overlay",
+     "tag": "E",
+     "text": "Triple Confirmation Kernel Regression Overlay (Quantra System), input tab left at default; purple/navy bands mark overbought/oversold; navy candles = bullish trend, purple candles = bearish trend.",
+     "quote": "tab pengaturan indikator pada tab input Biarkan saja indikator pada pengaturan default",
+     "t": "00:02:07"
+    },
+    {
+     "kind": "setup",
+     "label": "CCI",
+     "tag": "E",
+     "text": "CCI (TradingView default, input left at default) used for divergence.",
+     "quote": "kemudian Pilih Saja Sisi atau commodity channel index default dari trading view",
+     "t": "00:06:21"
+    },
+    {
+     "kind": "filter",
+     "label": "Buy zone",
+     "tag": "E",
+     "text": "Long only when price is in the oversold band while the overlay trend is bearish and structure makes a lower low.",
+     "quote": "cara menempatkan entry buy jika tik harga berada pada area oversold dan tren yang terbentuk adalah tren beris maka perhatikan",
+     "t": "00:07:48"
+    },
+    {
+     "kind": "setup",
+     "label": "Bull divergence",
+     "tag": "E",
+     "text": "At the same time CCI makes a higher low against the price lower low (bullish divergence).",
+     "quote": "jika pada saat yang sama indikator CCI membentuk titik low dan higher low baru Maka itu adalah tanda bullish divergence",
+     "t": "00:07:48"
+    },
+    {
+     "kind": "entry",
+     "label": "Long trigger",
+     "tag": "E",
+     "text": "Wait for the overlay trend to flip from bearish to bullish and the CCI signal line to cross above zero; buy after the candle closes.",
+     "quote": "pada saat tren berubah dari tren beris menjadi tren Bull tulis maka pastikan bahwa garis sinyal CCI sudah memotong dan berada di atas level nol",
+     "t": "00:08:30"
+    },
+    {
+     "kind": "entry",
+     "label": "Long on close",
+     "tag": "E",
+     "text": "When all conditions are confirmed, enter buy once the candle has closed.",
+     "quote": "jika semua syarat sudah terkonfirmasi maka kita dapat menempatkan entry buy setelah candlestick selesai",
+     "t": "00:08:30"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop/target",
+     "tag": "E",
+     "text": "Stop at the last swing low; take profit at 1:2 risk-reward.",
+     "quote": "tempatkan stop loss pada swing low terakhir dan gunakan target take profit dengan menggunakan Risk and reward ratio 1 banding du",
+     "t": "00:09:22"
+    },
+    {
+     "kind": "filter",
+     "label": "Sell zone",
+     "tag": "E",
+     "text": "Short only when price is in the overbought band while the overlay trend is bullish and structure makes a higher high.",
+     "quote": "cara menempatkan entry Cell Jika candlestick harga berada pada area overbo dan tren yang terbentuk adalah tren bullish maka perhatikan pergerakan harga",
+     "t": "00:09:22"
+    },
+    {
+     "kind": "setup",
+     "label": "Bear divergence",
+     "tag": "E",
+     "text": "At the same time CCI makes a lower high against the price higher high (bearish divergence).",
+     "quote": "CCI membentuk titik highke dan lower highke baru Maka itu adalah tanda berish dvergence untuk mengkonfirmasi",
+     "t": "00:10:04"
+    },
+    {
+     "kind": "entry",
+     "label": "Short trigger",
+     "tag": "E",
+     "text": "Wait for the overlay trend to flip from bullish to bearish and the CCI signal line to be below zero.",
+     "quote": "pada saat tren berubah dari trend bullish menjadi trend beris maka pastikan bahwa garis sinyal CCI sudah memotong atau berada di bawah level 0",
+     "t": "00:10:45"
+    },
+    {
+     "kind": "stop",
+     "label": "Short entry/stop/target",
+     "tag": "E",
+     "text": "Enter sell after the candle closes; stop at the last swing high; take profit at 1:2.",
+     "quote": "maka kita dapat menempatkan entry sell setelah candlestick selesai ditutup tempatkan stop loss pada swing hack terakhir dan gunakan target take profit dengan menggunakan Risk and reward ratio 1 Bing",
+     "t": "00:10:45"
+    }
+   ],
+   "gaps": [
+    "Kernel overlay's formula, bandwidth and band rules are not stated: port from the published source of the Triple Confirmation Kernel Regression Overlay (formula from the script's published source); whether it is open source is not stated in the video",
+    "Kernel regression overlays typically redraw past values (repaint); the video does not mention repainting - the owner's note asks to check it",
+    "How many bars/pivots define the divergence and the 'last swing' is not stated",
+    "'Signal line' of the CCI is not defined (CCI line vs a smoothing line)",
+    "Whether the trend flip must occur while price is still in the band is not defined",
+    "Only the 15-minute chart is shown; M1/M5 claimed in title but no settings given for them"
+   ],
+   "similar_existing": [
+    "TIQ-01",
+    "XI-03"
+   ],
+   "similar_note": "Different: no existing book combines a kernel regression overlay with CCI divergence; TIQ-01/XI-03 use CCI with Supertrend/EMA."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "video": "Tis4_gK-FH8", "channel": "Candle Pe Command", "title": "MCX Gold Scalping Secrets in Hindi | Unlock Quick Intraday Moves!", "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (18 min). Entry (a red candle's low broken by the next candle, which turns green; buy its high break), stop (other end of that candle) and exit (100-point target, or 1:1 as an option) are all spoken. The 10-minute chart and 'after 4 PM' (evening IST) are stated; the end of the window, candle-closing and tick details are left open.",
+  "gave": "an indicator-free MCX gold 10-minute two-candle scalp (candle reverses through the prior candle's extreme), evenings after 16:00 IST, stop at the signal candle's far end, 100-point target",
+  "strategies": [
+    {
+      "name": "MCX gold 10-minute two-candle reversal scalp after 16:00 IST: break of the signal candle's high (low), stop at its low (high), 100 points",
+      "category": "scalping",
+      "timeframes": ["10m"],
+      "indicators": [],
+      "summary": "On the 10-minute October gold futures chart, after 4 PM IST, a red candle is followed by a candle that breaks the red candle's low and becomes green. Buy when that green candle's high breaks, stop under its low, take 100 points. Sells mirror it: a green candle followed by a candle that breaks its high and turns red, sell on the red candle's low break, stop at its high.",
+      "long_entry": "A red candle, then the next candle breaks the red candle's low and forms as a green candle; buy when that green candle's high breaks.",
+      "short_entry": "A green candle, then the next candle breaks the green candle's high and forms as a red candle; sell when that red candle's low breaks.",
+      "confirmation": "none beyond the two-candle formation; no indicator is used",
+      "stop": "Buy: below the low of the signal (green) candle. Sell: at the high of the signal (red) candle.",
+      "target": "100 points (default); the speaker also allows a target equal to the stop distance (1:1) if 100 points looks too risky for the stop",
+      "rr": "not stated (100-point target against the candle-size stop; 1:1 offered as the smaller option)",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "mega lot 1 point = Rs 100, mini 1 point = Rs 10 (stated only to show profit per point)",
+      "session": "Only after 4:00 PM (evening, IST); no trades before 4:00 PM",
+      "market_conditions": "Works in any trend direction; in a small range, wait until the range breaks and one scalp works before trading again",
+      "avoid": "Signals formed by very large candles (risk too big); signals where the 'green' candle is a doji; small sideways ranges; trading before 4 PM",
+      "reentry": "not stated; he says 3-4 signals a day appear and that one failure should not be repeated through the day",
+      "max_trades": "not stated (3 to 4 signals a day expected)",
+      "risk_rules": "Skip big-candle signals because the risk is too large; do not keep repeating mistakes in a range",
+      "claims": "3-4 signals a day; each signal moves 100-200+ points; accuracy 'very high' but not 100%",
+      "rules": [
+        {"kind": "timeframe", "label": "10-minute chart", "tag": "E", "text": "Use the 10-minute chart of October gold futures with no indicator.", "quote": "jo aap gold kaa chaart opan karate ho usamen bas aap 10 minat kaa taaim phrem aplaaee kar do", "t": "00:02:13"},
+        {"kind": "session", "label": "After 4 PM", "tag": "E", "text": "Trade only in the evening after 4:00 PM; take nothing before 4:00.", "quote": "aapako shaam ko 4:00 baje se pahale koee tred hee naheen lagaanaa hai", "t": "00:02:13"},
+        {"kind": "setup", "label": "Red then green", "tag": "E", "text": "A red candle, then the next candle breaks the red candle's low and becomes a green candle.", "quote": "is red kaindal kaa agalee kaindal ne matalab yah jo green kaindal banee hai, is green kaindal ne lo brek kar diyaa hai", "t": "00:04:22"},
+        {"kind": "entry", "label": "Buy high break", "tag": "E", "text": "Buy when the high of that green candle breaks; stop below its low.", "quote": "yah jo green kaindal hai, isakaa haaee brek hogaa, to ham baay saaid men chale jaaenge aur isee kaindal kaa lo ke neeche ham apanaa stop los lagaa lenge", "t": "00:04:22"},
+        {"kind": "target", "label": "100 points", "tag": "E", "text": "Target 100 points on gold for each scalp.", "quote": "to 100 point kaa taaraget bare aaraam se yah moov kar jaataa hai skailping parpas ke lie", "t": "00:05:02"},
+        {"kind": "target", "label": "1:1 option", "tag": "E", "text": "If 100 points looks like bigger risk than the stop, a target equal to the stop (1:1) is also fine.", "quote": "yaa aapako lagataa hai ki 100 point se baraa risk hai to 1 kaa aap taaraget lagaa ke chal", "t": "00:06:25"},
+        {"kind": "setup", "label": "Green then red", "tag": "E", "text": "Sell mirror: a green candle, then the next candle breaks its high and forms as a red candle.", "quote": "is green kaindal kaa haaee brek karane ke baad yah kaindal apane aap ko red men phorm kar liyaa", "t": "00:07:06"},
+        {"kind": "entry", "label": "Sell low break", "tag": "E", "text": "Sell on the low break of that red candle; place the stop at its high.", "quote": "is red kaindal kaa lo brek hogaa to aap daaun saaid men aa jaaoge. isee ke haaee pe apanaa stop los lagaa ke rakhoge", "t": "00:07:50"},
+        {"kind": "filter", "label": "Skip big candles", "tag": "E", "text": "Do not take signals that form on big candles because the risk is too large.", "quote": "to aapako us pe kaam naheen karanaa hai. pro tredars bhee usako avoid kar dete hain", "t": "00:10:45"},
+        {"kind": "filter", "label": "No doji green", "tag": "I", "text": "A doji-type green candle does not count as the signal.", "quote": "lekin yahaan par dojee kaindal ban gaee hai jo green kaindal hai. to yahaan par naheen maany hogaa", "t": "00:15:10"}
+      ],
+      "gaps": [
+        "End of the trading window after 16:00 IST is not stated (MCX gold evening session continues to late night)",
+        "Whether the signal candle must close green before the entry, or the high is broken intrabar while it is still forming, is not defined",
+        "Whether the first candle must be red/green by close, and whether the signal candle must close beyond the red candle's low, is not stated beyond 'breaks the low and forms green'",
+        "'Big candle' size that is skipped is not defined; the doji exclusion is only shown on one example",
+        "Whether to use the 100-point target or the 1:1 target is left to the trader (100 points is the default)",
+        "Gold points: contract (October future) and tick size are stated only by example; the 100-point target is in MCX gold price points",
+        "No trade limit, re-entry rule, trailing or breakeven; range handling ('wait for a scalp to work after a range breaks') is vague",
+        "Whether stop distance can exceed 100 points (target smaller than stop) is not addressed"
+      ],
+      "similar_existing": ["GS07-1", "XS-15"],
+      "similar_note": "Related to GS07-1 (1-minute sweep of the previous candle's extreme and close back) but this is a 10-minute, evening-IST, two-candle reversal with a fixed 100-point target, no sweep-close confirmation or 1.5R; no duplicate on the desk."
+    }
+  ]
+}

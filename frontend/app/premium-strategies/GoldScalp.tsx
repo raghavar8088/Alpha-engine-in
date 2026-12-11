@@ -354,15 +354,16 @@ function ListTable({ rows, byId, booksById, onOpen, pick }: {
   rows: GSCRow[]; byId: Record<string, Account>; booksById: Record<string, Book[]>; onOpen?: OpenFn; pick: (sid: string) => void;
 }) {
   const sets = Array.from(new Set(rows.map((r) => r.set))).sort((a, b) => a - b);
+  const missing = rows.filter((r) => !r.video).length;
   return (
     <details className="g50-sec g50-wide" open>
-      <summary>{`The owner's list, set by set (${rows.length} of ${G50_META.listSize} videos read so far)`}</summary>
+      <summary>{`The owner's list, set by set (${rows.length} of ${G50_META.listSize} rows${rows.length < G50_META.listSize ? " so far" : ""}${missing ? `; ${missing} with no video found` : ""})`}</summary>
       {sets.map((n) => {
         const st = G50_META.sets.find((x) => x.set === n);
         return (
           <div key={n} className="gsc-set">
             <div className="g50-glabel">
-              {`Set ${n} · ${st?.channels ?? "—"} channels · ${st?.rows ?? 0} videos · ${st?.coded ?? 0} coded · ${st?.onDesk ?? 0} already on the desk · ${st?.notCoded ?? 0} not coded`}
+              {`Set ${n} · ${st?.channels ?? "—"} channels · ${st?.rows ?? 0} rows · ${st?.coded ?? 0} coded · ${st?.onDesk ?? 0} already on the desk · ${st?.notCoded ?? 0} not coded`}
               {st?.paperStart ? ` · paper from ${istTime(st.paperStart)} IST` : ""}
             </div>
             <table className="g50-tbl">
@@ -377,14 +378,20 @@ function ListTable({ rows, byId, booksById, onOpen, pick }: {
                       <td>{r.row}</td>
                       <td>{r.channel}</td>
                       <td>
-                        <a href={`https://youtu.be/${r.video}`} target="_blank" rel="noreferrer">{r.title || r.video}</a>
-                        <span className="g50-dim">{` · ${r.minutes} min${r.transcript.startsWith("Whisper") ? " · Whisper transcript" : ""}`}</span>
+                        {r.video ? (
+                          <>
+                            <a href={`https://youtu.be/${r.video}`} target="_blank" rel="noreferrer">{r.title || r.video}</a>
+                            <span className="g50-dim">{` · ${r.minutes} min${r.transcript.startsWith("Whisper") ? " · Whisper transcript" : ""}`}</span>
+                          </>
+                        ) : (
+                          <span className="g50-dim">No video found</span>
+                        )}
                       </td>
                       <td>
                         <span className={`g50-tag${r.status === "coded" ? " ok" : ""}`}>{OUTCOME[r.status]}</span>
-                        {r.status === "coded" && r.sid && (
-                          <button className="g50-openbtn" onClick={() => pick(r.sid as string)}>{r.sid}</button>
-                        )}
+                        {r.status === "coded" && (r.sids ?? (r.sid ? [r.sid] : [])).map((sid) => (
+                          <button key={sid} className="g50-openbtn" onClick={() => pick(sid)}>{sid}</button>
+                        ))}
                         {r.status === "on_desk" && r.book && (
                           <span className="g50-dim">{` ${r.book} · ${r.collection ?? r.source}`}</span>
                         )}
@@ -393,7 +400,7 @@ function ListTable({ rows, byId, booksById, onOpen, pick }: {
                             {`Open ${r.book} →`}
                           </button>
                         )}
-                        {r.status === "not_coded" && r.verdict && <span className="g50-dim">{` ${r.kind ? `${r.verdict}, ${r.kind}` : r.verdict}`}</span>}
+                        {r.status === "not_coded" && r.verdict && <span className="g50-dim">{` ${r.verdict === "not_found" ? "no video found" : r.kind ? `${r.verdict}, ${r.kind}` : r.verdict}`}</span>}
                         {a && <span className={`g50-dim ${tone(a.return_pct)}`}>{` · paper ${pct(a.return_pct)} on ${a.closed ?? 0} trades`}</span>}
                       </td>
                       <td className="gsc-why">{r.why || r.note || ""}{r.readBy && r.readBy !== "youtube_gold_scalp_2026_12" ? <span className="g50-dim">{` (reading from ${r.readBy})`}</span> : null}</td>
@@ -440,12 +447,14 @@ export default function GoldScalp({ summary, onOpen }: { summary: Summary | null
   const tier = (r: number | null) => (r == null ? "" : r <= 5 ? "t5" : r <= 10 ? "t10" : r <= 20 ? "t20" : "");
   const onDeskRows = GSC_ROWS.filter((r) => r.status === "on_desk").length;
   const notCodedRows = GSC_ROWS.filter((r) => r.status === "not_coded").length;
+  const noVideoRows = GSC_ROWS.filter((r) => !r.video).length;
+  const uncodedSets = m.sets.filter((s) => !s.coded).map((s) => s.set);
   return (
     <>
       <GlassPanel title="Gold scalping list — Version 2" note={`${G50.length} coded · paper trading · ₹10 lakh each (₹${(G50.length * 10 / 100).toFixed(1)} crore)`}>
         <p className="g50-intro">
-          {`The owner's list of ${m.listSize} gold scalping videos from 65 YouTube channels, read in sets of about ten channels (${m.sets.length} of 10 sets so far: ${GSC_ROWS.length} videos). Each video was read in full from its captions (a video without captions from a Whisper transcript of its audio). `}
-          {`${G50.length} complete methods are coded here; ${onDeskRows} videos were already paper trading as an earlier collection's strategy and are linked to it, not booked twice; ${notCodedRows} were not coded, each with its reason (no stop or exit, several exits with no default, order-flow data or a closed-source indicator the desk lacks, no timeframe). `}
+          {`The owner's list of ${m.listSize} gold scalping videos from 65 YouTube channels, read in sets of about ten channels (${m.sets.length} sets: ${GSC_ROWS.length} of ${m.listSize} rows${GSC_ROWS.length < m.listSize ? " so far" : ""}${noVideoRows ? `; ${noVideoRows} row${noVideoRows > 1 ? "s" : ""} with no video found` : ""}). Each video was read in full from its captions (a video without captions from a Whisper transcript of its audio; a multi-hour live stream from its first 30 minutes and every passage a search for rules found). `}
+          {`${G50.length} complete methods are coded here; ${onDeskRows} videos were already paper trading as an earlier collection's strategy and are linked to it, not booked twice; ${notCodedRows} were not coded, each with its reason (no stop or exit, several exits with no default, order-flow data or a closed-source indicator the desk lacks, a TradingView community script whose code could not be read, a stop given only in pips, captions that cannot be quoted, no timeframe). `}
           {`A method is coded only when its video states an entry, a stop and an exit; each is written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption.`}
         </p>
         <p className="g50-intro">
@@ -453,7 +462,7 @@ export default function GoldScalp({ summary, onOpen }: { summary: Summary | null
           {`Creators' own claims are shown separately and are not verified. A backtest is not a forecast.`}
         </p>
         <p className="g50-intro">
-          {`Paper trading, each set from its own start (${m.sets.map((s) => `set ${s.set} from ${istTime(s.paperStart)} IST`).join(", ")}): each strategy has its own ₹10 lakh account on Delta Exchange's XAUTUSD 1-minute candles, flat at its start, entering only on fresh bars (no entry on stale or missing data), net of Delta's fee, the spread and slippage, and flat by 16:55 New York. No real order is ever placed. ${m.checked} of ${G50.length} passed the look-ahead and fill checks.`}
+          {`Paper trading, each set from its own start (${m.sets.filter((s) => s.coded > 0 && s.paperStart).map((s) => `set ${s.set} from ${istTime(s.paperStart)} IST`).join(", ")}${uncodedSets.length ? `; no strategy was coded from set${uncodedSets.length > 1 ? "s" : ""} ${uncodedSets.join(", ")}` : ""}): each strategy has its own ₹10 lakh account on Delta Exchange's XAUTUSD 1-minute candles, flat at its start, entering only on fresh bars (no entry on stale or missing data), net of Delta's fee, the spread and slippage, and flat by 16:55 New York. No real order is ever placed. ${m.checked} of ${G50.length} passed the look-ahead and fill checks.`}
           {summary ? ` ${onDesk} of ${G50.length} accounts are on the desk.` : ""}
         </p>
         <div className="g50-master">

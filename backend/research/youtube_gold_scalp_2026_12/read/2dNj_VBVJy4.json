@@ -1,0 +1,140 @@
+{
+ "video": "2dNj_VBVJy4",
+ "channel": "scalping day trading fx",
+ "title": "Best Tradingview Indicators for Scalping: Effective Reversal Trading Strategies",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (TDI signal line in oversold/overbought, then a Vumanchu Swing signal with a same-colour candle), stop (last swing) and 1:1.5 target are spoken; generic multi-asset method. The oversold/overbought levels are not numbered and BTMM TDI is a public script whose published source is needed.",
+ "gave": "A 15-minute-or-higher reversal: TDI signal line in oversold/overbought, Vumanchu Swing Free (multiplier 4.5) signal, stop at last swing, 1:1.5",
+ "strategies": [
+  {
+   "long_entry": "TDI signal line has entered oversold; Vumanchu Swing Free buy signal; bullish candle; buy after it closes",
+   "short_entry": "TDI signal line has entered overbought; Vumanchu Swing Free sell signal; bearish candle; sell after it closes",
+   "confirmation": "not stated",
+   "stop": "last swing low (buy) / last swing high (sell)",
+   "target": "risk reward 1:1.5",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "15-minute BTMM TDI oversold/overbought + Vumanchu Swing Free (4.5) signal reversal, last-swing stop, 1:1.5",
+   "category": "scalping",
+   "timeframes": [
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "BTMM TDI",
+     "settings": "author The Trading Jedi; RSI colour set to white (cosmetic); only RSI, RSI trend line, upper level and lower level shown; other inputs default"
+    },
+    {
+     "name": "Vumanchu Swing Free (as printed 'vamanu swing free')",
+     "settings": "author Jazzal (as printed 'jazzle'); swing multiplier 4.5; filter, high band, low band, bar colour and band fills hidden"
+    }
+   ],
+   "summary": "On a 15-minute or higher chart, when the TDI signal line is in the oversold area look for buys, in overbought look for sells. Take the Vumanchu Swing Free signal when its candle is in that direction, entering after the close. Stop at the last swing, target 1:1.5.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "15 minute",
+     "tag": "E",
+     "text": "Works on almost any timeframe; best results at a minimum of 15 minutes.",
+     "quote": "but for the best results we recommend using a minimum 15-minute time frame to use this",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "setup",
+     "label": "TDI zones",
+     "tag": "E",
+     "text": "TDI signal line in the oversold area points to buys; in overbought to sells.",
+     "quote": "if the signal line enters the oversold area your main focus is to find the best point to place a by order",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "TDI display",
+     "tag": "E",
+     "text": "Show only RSI, RSI trend line, upper and lower level.",
+     "quote": "change the RSI color to white then go to the style tab remove all marks and leave only RSI RSI trend line upper level and lower",
+     "t": "00:01:29"
+    },
+    {
+     "kind": "setup",
+     "label": "Swing mult",
+     "tag": "E",
+     "text": "Vumanchu Swing Free swing multiplier 4.5.",
+     "quote": "change the swing multiplier value to 4.5 then go to the style tab",
+     "t": "00:02:09"
+    },
+    {
+     "kind": "entry",
+     "label": "Signal",
+     "tag": "E",
+     "text": "Follow the Vumanchu Swing Free buy/sell signals.",
+     "quote": "if the vamanu swing free indicator gives a byy signal then that's the sign to place a by order",
+     "t": "00:02:52"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "Buy after the swing buy signal while TDI was oversold, bullish candle, after close.",
+     "quote": "until a by signal appears from the vamanu swing free indicator as confirmation make sure the formed Candlestick is a bullish Candlestick",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Sell: TDI overbought, swing sell signal, bearish candle, after close.",
+     "quote": "wait until a cell signal appears from the vamanu swing free indicator as confirmation make sure the formed Candlestick is a bearish Candlestick",
+     "t": "00:04:32"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop long",
+     "tag": "E",
+     "text": "Stop at the last swing low.",
+     "quote": "place the stop loss at the last swing low use a take-profit target with a risk and reward ratio of 1 to 1 .5",
+     "t": "00:03:32"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop short",
+     "tag": "E",
+     "text": "Stop at the last swing high.",
+     "quote": "place the stop loss at the last swing High use a take profit Target with a risk and reward ratio of 1 to 1.5",
+     "t": "00:04:32"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at 1:1.5.",
+     "quote": "use a take-profit target with a risk and reward ratio of 1 to 1 .5",
+     "t": "00:03:32"
+    }
+   ],
+   "gaps": [
+    "Formulas of BTMM TDI and Vumanchu Swing Free from the scripts' published source (formula from the script's published source)",
+    "Oversold/overbought levels of the TDI are not numbered (the script's upper/lower levels are assumed)",
+    "Whether the swing signal must come while the signal line is still in the zone, or within some bars after it left, is not stated",
+    "Which TDI line is the 'signal line' must be read from the source",
+    "Swing-point definition not stated",
+    "Demo was GBPUSD; no gold example",
+    "No session, trailing, break-even, re-entry or max-trades rule"
+   ],
+   "similar_existing": [
+    "DTR-01"
+   ],
+   "similar_note": "No close match; reversal logic with TDI zones and Vumanchu swing signals is new relative to the listed books (DTR-01 is only a Bollinger squeeze)."
+  }
+ ]
+}

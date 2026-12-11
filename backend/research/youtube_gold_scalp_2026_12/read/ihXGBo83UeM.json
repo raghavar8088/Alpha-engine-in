@@ -1,0 +1,180 @@
+{
+ "video": "ihXGBo83UeM",
+ "channel": "Riley Coleman",
+ "title": "Steal This Easy 1 Minute Scalping Strategy",
+ "language": "en",
+ "verdict": "ambiguous",
+ "why": "Read all 68 min (generic futures method, gold example at 56:20). Stop (below the previous swing low / high) and target (2R minimum, ideally 3R) are spoken, but the entry depends on undefined judgement: hand-drawn support/resistance zones, a 'strong flush', a 'broken trend', a head-and-shoulders or double bottom, and an unnamed fair-value-gap indicator; the gold trade was taken on feel ('my intuition', 'I need more of a pullback').",
+ "gave": "A discretionary 1-minute reversal scalp after a flush into a drawn zone at 15/30 minutes after the cash open: trend break, break of the last swing high, stop under the swing low, 2-3R target.",
+ "strategies": [
+  {
+   "name": "1-minute reversal at a key zone 15/30 min after the open: flush, trend break, break of the swing high, stop under the swing low, 2-3R",
+   "category": "price_action",
+   "timeframes": [
+    "1m",
+    "5m",
+    "15m"
+   ],
+   "indicators": [
+    {
+     "name": "Fair value gap indicator",
+     "settings": "unnamed; used to show an overextended move (several large gaps)"
+    }
+   ],
+   "summary": "After the US cash open, look for a fast flush into a pre-marked support/resistance zone at a reversal timing (15 or 30 minutes after the open). Once the current trend is broken and a swing high (low) is broken by a strong candle, enter on a stop order beyond it, stop beyond the previous swing, aim for 2-3 times the risk.",
+   "long_entry": "After a flush down into a marked support zone at a timing window, the downtrend breaks (higher low, then higher high) and a big bullish candle breaks the swing high: enter on a stop order above that high.",
+   "short_entry": "Mirror: flush up into resistance, uptrend breaks (a lower high), break of the swing low.",
+   "confirmation": "Several fair value gaps from the flush (overextension), a key level, a timing window, a clear structure such as double bottom / head and shoulders.",
+   "stop": "Below the previous swing low (above the swing high for shorts); on the gold trade, below the low of the structure.",
+   "target": "At least 2R, ideally 3R; also the open or the bottom of the main move; trail after that.",
+   "rr": "2R minimum, 3R preferred",
+   "trailing": "After 2R, trail below candles / swing lows; take half off at an aggressive stop (example).",
+   "breakeven": "Move to breakeven once about 2R is reached (varies by trade).",
+   "sizing": "Contracts sized so the dollar risk (about $500-$1,400 in examples) is roughly the same each trade, from entry-to-stop distance.",
+   "session": "US cash open 9:30 ET (7:30 in his time); windows 15 and 30 minutes after the open (also a 10:00 window mentioned).",
+   "market_conditions": "Volatile, fast flush; choppy slow markets avoided.",
+   "avoid": "Reversals without a key level, in middle of the range, or slow reversals; a trend not yet broken.",
+   "reentry": "not stated",
+   "max_trades": "Does not trade every morning; one setup at a time.",
+   "risk_rules": "not stated",
+   "claims": "Shows winning futures examples ($4,600, $2,090 on gold); profit claims only.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Key zones",
+     "tag": "E",
+     "text": "Mark support/resistance zones from the overnight and pre-market action where a reversal is expected.",
+     "quote": "marking off key areas of support or resistance where I think the market is likely",
+     "t": "00:01:22"
+    },
+    {
+     "kind": "session",
+     "label": "Open",
+     "tag": "E",
+     "text": "Watch the first 15 minutes after the open on a 1-minute chart, looking for reversal timing windows 15 and 30 minutes after the open.",
+     "quote": "Then I go into a one minute chart of the same market and I look for 30 minutes after the market opens.",
+     "t": "00:01:22"
+    },
+    {
+     "kind": "filter",
+     "label": "Volatility",
+     "tag": "E",
+     "text": "Skip choppy markets: the flush must be easy and fast.",
+     "quote": "If the market's all choppy and not moving easily, it's unlikely to reverse easily.",
+     "t": "00:02:51"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend break",
+     "tag": "E",
+     "text": "The prior trend must break: lower lows/highs stop and a higher low then higher high forms.",
+     "quote": "Once the market stops making lower lows and lower highs and starts making a higher low and potentially a higher high",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Break high",
+     "tag": "E",
+     "text": "Enter long on a stop order when a big bullish candle breaks the swing high (mirror short).",
+     "quote": "have this big bullish candlestick break the highs here. And then when that happens, I enter in an order betting that the market's going to go higher",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "entry",
+     "label": "Stop order",
+     "tag": "E",
+     "text": "Enter on a break above the previous high, after the pullback, not on a limit order.",
+     "quote": "I find when I enter in on a stop market order or a break above a previous high is you're entering in when that pullback has already happened",
+     "t": "00:17:41"
+    },
+    {
+     "kind": "stop",
+     "label": "Swing stop",
+     "tag": "E",
+     "text": "Stop below the previous swing low.",
+     "quote": "I put my stop below the previous swing low because I'm going with the swings of the market.",
+     "t": "00:03:35"
+    },
+    {
+     "kind": "target",
+     "label": "2-3R",
+     "tag": "E",
+     "text": "Target at least 2R, ideally 3R.",
+     "quote": "ideally, at a minimum, I'm going for two times my risk or even better is three",
+     "t": "00:04:19"
+    },
+    {
+     "kind": "management",
+     "label": "Breakeven",
+     "tag": "I",
+     "text": "Move the stop to breakeven around 2R.",
+     "quote": "I don't think I'll go break even until it kind of comes up here to 2x.",
+     "t": "00:04:59"
+    },
+    {
+     "kind": "filter",
+     "label": "FVG overextension",
+     "tag": "E",
+     "text": "A fair value gap indicator popping up means the move is overextended and should reverse.",
+     "quote": "I essentially see the fair value gap indicator pop up. And to me what that says is that this market is overextended to the downside and it needs to reverse.",
+     "t": "00:47:15"
+    },
+    {
+     "kind": "filter",
+     "label": "Key level",
+     "tag": "E",
+     "text": "Only trade these off a key level.",
+     "quote": "You have to have a key level to be trading these off of. You do not want to be just trading them randomly.",
+     "t": "00:53:04"
+    },
+    {
+     "kind": "filter",
+     "label": "Lower high",
+     "tag": "E",
+     "text": "On a flush up, need a lower high after the uptrend stops before the short.",
+     "quote": "I need to see that stop and it make a lower high. This is a massive key factor here.",
+     "t": "00:55:09"
+    },
+    {
+     "kind": "management",
+     "label": "Gold BE+limit",
+     "tag": "E",
+     "text": "On the gold trade: breakeven and a limit at 2R.",
+     "quote": "move to break even, and set a limit order here at two times my risk",
+     "t": "00:55:54"
+    },
+    {
+     "kind": "entry",
+     "label": "Gold retest",
+     "tag": "I",
+     "text": "On gold he waited for a pullback retest of the level before going long.",
+     "quote": "I think I'd rather focus on gold here. I need more of a pullback though. It needs to come down to here essentially like retest this.",
+     "t": "00:57:23"
+    },
+    {
+     "kind": "risk",
+     "label": "Sizing",
+     "tag": "E",
+     "text": "Size contracts from the entry-to-stop distance for a fixed dollar risk.",
+     "quote": "and my entry is here and my stop loss is here, how many contracts do I need to trade?",
+     "t": "00:19:05"
+    }
+   ],
+   "gaps": [
+    "Zone drawing is manual: no rule for which support/resistance counts",
+    "'Strong flush' size and speed not defined",
+    "Trend-break rule has no number of swings or trend line definition",
+    "Fair value gap indicator is not named, so its settings and formula are unknown",
+    "Reversal timings are at 15 and 30 minutes after the US open; gold has no such open (clock time not given for gold)",
+    "Stop buffer and the exact 'head and shoulders' / double-bottom rule not defined",
+    "Gold trade managed by feel: no fixed gold stop or target stated",
+    "Breakeven and trailing differ trade by trade"
+   ],
+   "similar_existing": [
+    "JR-03",
+    "TP-03"
+   ],
+   "similar_note": "Differs: JR-03 uses a defined 9:30-9:35 range and 1-minute FVG with 2R; this one is discretionary reversal at drawn zones with trend-break confirmation."
+  }
+ ]
+}

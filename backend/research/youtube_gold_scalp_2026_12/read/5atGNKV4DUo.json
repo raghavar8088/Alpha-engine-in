@@ -1,0 +1,59 @@
+{
+  "video": "5atGNKV4DUo",
+  "channel": "AlgoTrade Pro",
+  "title": "This Gold Scalping Strategy Made +120% in 3 Months | Full Results!",
+  "language": "en",
+  "verdict": "incomplete",
+  "why": "Read in full (9 min; episode 2 of a series). It states the 5-minute chart, the Gaussian channel as the trigger (chosen in episode 1; its signal and settings are not given here), the Ichimoku Kijun-sen at length 120 as the trend filter and the Volume Accumulation Percentage (LazyBear) histogram colour as the volume filter, but no stop and no exit: exits are left to episode 3 ('What's the best way to exit a trade?'). Generic across commodities, found for gold.",
+  "gave": "a 5-minute commodity scalp filter stack: Gaussian channel trigger + Kijun-sen (120) trend filter + LazyBear Volume Accumulation Percentage green / red, with no stop or exit (deferred to episode 3); claimed +120% in 3 months",
+  "strategies": [
+    {
+      "name": "5-minute Gaussian channel signal with the Kijun-sen (120) side and the LazyBear Volume Accumulation % histogram colour agreeing; stop and exit not stated",
+      "category": "scalping",
+      "timeframes": ["5m"],
+      "indicators": [
+        {"name": "Gaussian channel (TradingView script; author not named)", "settings": "not stated in this episode (chosen in episode 1)"},
+        {"name": "Ichimoku Kijun-sen (base line)", "settings": "length 120"},
+        {"name": "Volume Accumulation Percentage (LazyBear, TradingView, free)", "settings": "not stated; histogram green allows longs, red allows shorts"}
+      ],
+      "summary": "Three layers on the 5-minute chart: the Gaussian channel gives the entry signal, the Kijun-sen set to 120 must agree with the direction, and the LazyBear Volume Accumulation Percentage histogram must be green for longs (red for shorts). A trade is taken only when all three agree; how it is exited is left to the next episode.",
+      "long_entry": "Gaussian channel long signal (not defined here), the Kijun-sen (120) trend filter bullish, the Volume Accumulation Percentage histogram green.",
+      "short_entry": "Gaussian channel short signal, Kijun-sen (120) bearish, histogram red.",
+      "confirmation": "All three must agree; if any says no, skip.",
+      "stop": "not stated",
+      "target": "not stated (exits are tested in episode 3)",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trade with the trend filter and only when the volume filter confirms activity.",
+      "avoid": "Signals against the trend filter or with the volume histogram the other colour.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Gaussian channel alone 50.19% win rate; with the Kijun-sen (120) filter 53.5%; with the volume filter 54%; above 120% net profit in three months over five commodities, about 90 trades a month, profit factor 1.3, Sharpe ratio 7.2 (claims, not results).",
+      "rules": [
+        {"kind": "timeframe", "label": "5-minute", "tag": "E", "text": "The series uses the 5-minute chart.", "quote": "We chose the 5-minut time frame and tested over 90 indicators on five commodities.", "t": "00:00:42"},
+        {"kind": "entry", "label": "Gaussian", "tag": "E", "text": "The Gaussian channel is the entry trigger (from episode 1).", "quote": "we keep the Gaussian channel as the trigger and combine each trend indicator as a secondary filter.", "t": "00:01:22"},
+        {"kind": "filter", "label": "Trend agrees", "tag": "E", "text": "Trade only if the trend filter confirms the direction, else skip.", "quote": "If the filter confirms the direction, we trave. If not, we skip.", "t": "00:01:22"},
+        {"kind": "filter", "label": "Price side", "tag": "I", "text": "A long needs price above the trend line (shown with the EMA 200 example); applied to the Kijun-sen (120) by inference.", "quote": "Same long signal, but the price is above the 200 EMA. Now, the trend is aligned and the trade gets the green light.", "t": "00:02:03"},
+        {"kind": "filter", "label": "Kijun 120", "tag": "E", "text": "The trend filter is the Ichimoku base line (Kijun-sen) at length 120.", "quote": "in first place, we have the Kim Jun Sunline from the Ichimoku cloud set to a 120 length, a surprise winner.", "t": "00:03:26"},
+        {"kind": "filter", "label": "Official filter", "tag": "E", "text": "The Kijun-sen (120) is the strategy's trend filter.", "quote": "And so this will be our official trend filter going forward.", "t": "00:04:06"},
+        {"kind": "filter", "label": "Volume filter", "tag": "E", "text": "The volume filter is Volume Accumulation Percentage by LazyBear.", "quote": "However, in first place, we have the volume accumulation percentage by Lazy Bear.", "t": "00:05:28"},
+        {"kind": "filter", "label": "Histogram", "tag": "E", "text": "Longs only when its histogram is green, shorts only when red.", "quote": "It only allows long positions when the histogram is green and shorts when red.", "t": "00:06:08"},
+        {"kind": "entry", "label": "All agree", "tag": "E", "text": "Trade only when trigger, trend and volume all agree.", "quote": "Trigger says go, trend filter agrees, and volume confirms. Only then we take the trade. If any of these say no, we skip.", "t": "00:04:46"},
+        {"kind": "exit", "label": "No exit yet", "tag": "E", "text": "No exit is given: exits are tested in episode 3.", "quote": "So, in episode 3, we are going to test multiple exit strategies and find the one that gets the most out of every winning trade.", "t": "00:07:31"}
+      ],
+      "gaps": [
+        "Stop and exit: not stated (deferred to episode 3); the backtests' exit settings are not given",
+        "Gaussian channel: the long / short signal (a close beyond a band? the filter line's colour?) and its settings come from episode 1 and are not stated; the script's author is not named - formula from the script's published source once identified",
+        "Kijun-sen (120) rule: price above / below the line is inferred from the EMA 200 example; slope or cross not said",
+        "Volume Accumulation Percentage (LazyBear): formula from the script's published source; its length is not stated",
+        "Session, sizing and daily limits not stated"
+      ],
+      "similar_existing": ["YS-34"],
+      "similar_note": "No Gaussian-channel or Kijun-sen (120) book exists. YS-34 is the same channel's 5-minute Donchian (20) break on the 200 EMA side with an ATR-band stop and half off at 1:1; this episode's stack has no exit yet."
+    }
+  ]
+}

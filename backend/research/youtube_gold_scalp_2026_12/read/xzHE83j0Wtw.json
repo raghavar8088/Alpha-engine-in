@@ -1,0 +1,142 @@
+{
+ "video": "xzHE83j0Wtw",
+ "channel": "scalping day trading fx",
+ "title": "Gold Scalping Like a Pro – This Support Resistance Trick Works!",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (zone retest + Twin Range Filter signal on a candle of the trade's colour), stop (far Supertrend Zone line) and exit (1:1.5) are all spoken; indicator formulas come from the published scripts. Read in full.",
+ "gave": "A 15-minute gold scalp: Supertrend Zone (factor 5) retest with a Twin Range Filter signal, stop at the far zone line, 1:1.5",
+ "strategies": [
+  {
+   "long_entry": "Zone green and below price; price retraces to the zone and is rejected; Twin Range Filter buy signal; the signal candle is bullish; enter after it closes.",
+   "short_entry": "Zone red and above price; price retraces to the zone and is rejected; Twin Range Filter sell signal; the signal candle is bearish; enter after it closes.",
+   "confirmation": "Twin Range Filter signal on a candle of the trade's colour.",
+   "stop": "Long: the lowest Supertrend Zone line. Short: the highest Supertrend Zone line.",
+   "target": "Take profit at risk:reward 1 to 1.5",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "Supertrend Zone (factor 5) retest + Twin Range Filter signal, 15m (also 5m/1m), stop at far zone line, 1:1.5",
+   "category": "scalping",
+   "timeframes": [
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "indicators": [
+    {
+     "name": "Supertrend Zone",
+     "settings": "author printed as 'Omega tools'; Supertrend Factor 5, other inputs default; only the zone lines shown"
+    },
+    {
+     "name": "Twin Range Filter",
+     "settings": "default inputs; only the long and short signals shown; author said as 'kenas bilic' (transcript spelling)"
+    }
+   ],
+   "summary": "Trade with the Supertrend Zone colour: in a green zone below price wait for a pullback into the zone and a rejection, then a Twin Range Filter buy signal on a bullish candle; mirror for sells. Enter after the candle closes, stop at the far zone line, target 1:1.5.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "Zone input",
+     "tag": "E",
+     "text": "Supertrend Zone Factor is set to 5.",
+     "quote": "in the input tab change the super Trend Factor value to",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "filter",
+     "label": "Bull zone",
+     "tag": "E",
+     "text": "Green zone below price = bullish; zone acts as support (mirror red above = bearish, resistance).",
+     "quote": "if the super Trend Zone indicator is green and positioned below the price Candlestick it indicates a",
+     "t": "00:00:48"
+    },
+    {
+     "kind": "timeframe",
+     "label": "Timeframe",
+     "tag": "E",
+     "text": "Works best on 15 minutes, also 5 and 1 minute.",
+     "quote": "this scalping strategy is most effective when used on a 15-minute time frame",
+     "t": "00:02:50"
+    },
+    {
+     "kind": "entry",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Long: wait for a pullback to the zone and a rejection.",
+     "quote": "wait until the price Candlestick retraces to the super Trend Zone area after the retracement and a rejection occurs",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "TRF buy",
+     "tag": "E",
+     "text": "Then a Twin Range Filter buy signal as confirmation.",
+     "quote": "wait for the twin range filter indicator to generate a Buy Signal as confirmation ensure that the",
+     "t": "00:04:14"
+    },
+    {
+     "kind": "entry",
+     "label": "Enter",
+     "tag": "E",
+     "text": "Enter after the bullish candle closes.",
+     "quote": "if all conditions are met you can place a byy entry after the bullish Candlestick closes",
+     "t": "00:04:54"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Stop at the lowest Supertrend Zone line.",
+     "quote": "set your stop loss at the lowest super Trend zone line use a take-profit target with a risk reward ratio of 1 to 1.5",
+     "t": "00:04:54"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Short: pullback to the red zone, rejection, then a Twin Range Filter sell signal.",
+     "quote": "wait for the twin range filter indicator to generate a cell signal as confirmation ensure that the candle stick formed is a bearish Candlestick",
+     "t": "00:05:40"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Stop at the highest Supertrend Zone line, target 1:1.5.",
+     "quote": "set your stop loss at the highest super Trend zone line use a take-profit target with a risk reward ratio of 1 to 1.5",
+     "t": "00:06:20"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Target 1:1.5.",
+     "quote": "use a take-profit target with a risk reward ratio of 1 to 1.5",
+     "t": "00:04:54"
+    }
+   ],
+   "gaps": [
+    "Supertrend Zone (Omega tools) ATR length and band formula not stated - formula from the script's published source; confirm the script is open source before coding",
+    "Twin Range Filter inputs left default - formula from the script's published source",
+    "'Rejection' of the zone is not defined in candle terms",
+    "Whether a signal must come on the rejection candle or may come several candles later is not stated",
+    "Which zone line counts as 'lowest' (several lines) - inferred as the outer/far line",
+    "No session, no max trades, no trailing or breakeven stated"
+   ],
+   "similar_existing": [
+    "XI-04",
+    "DTR-02"
+   ],
+   "similar_note": "Not the same: uses Supertrend Zone retest plus Twin Range Filter; XI-04 and DTR-02 are plain Supertrend flips."
+  }
+ ]
+}

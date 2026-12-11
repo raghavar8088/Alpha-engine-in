@@ -1,0 +1,147 @@
+{
+ "video": "QTziTHi2rIg",
+ "channel": "scalping day trading fx",
+ "title": "100% Free Setup to Catch High & Low Points Like a Pro! The Secret RSI Scalping Method",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (arrow, confirming candle close, SAR side), stop (SAR point) and exit (1:1.5 / 1:2) are all spoken; arrow and SAR formulas come from the published scripts, and the SAR increment is missing. Read in full.",
+ "gave": "A 5-minute gold scalp: RSI Top Bottoms (20) arrow plus confirming candle and Parabolic SAR side, stop at the SAR, 1:1.5 and 1:2",
+ "strategies": [
+  {
+   "long_entry": "Green arrow from RSI Top Bottoms; next candle closes bullish; Parabolic SAR below price; enter after that candle closes.",
+   "short_entry": "Red arrow; next candle closes bearish; Parabolic SAR above price; enter after that candle closes.",
+   "confirmation": "Next candle closes in the trade direction; SAR on the trade's side.",
+   "stop": "At the Parabolic SAR point.",
+   "target": "First target 1:1.5, second target 1:2",
+   "rr": "1:1.5 and 1:2",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "5-minute RSI Top Bottoms (length 20) arrow + next candle close + Parabolic SAR side; stop at the SAR dot, 1:1.5 then 1:2",
+   "category": "scalping",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "RSI Top Bottoms",
+     "settings": "by 'Lonesome the blue' (as said); RSI length 20, other inputs default"
+    },
+    {
+     "name": "Parabolic SAR",
+     "settings": "by everget; start 0.04; increment value is garbled in the transcript; maximum default; buy/sell labels hidden"
+    }
+   ],
+   "summary": "A red (green) RSI Top Bottoms arrow marks a too-high (too-low) price. Wait for the next candle to close bearish (bullish) with Parabolic SAR above (below) price, then enter, stop at the SAR point, two targets 1:1.5 and 1:2.",
+   "rules": [
+    {
+     "kind": "setup",
+     "label": "RSI length",
+     "tag": "E",
+     "text": "RSI Top Bottoms RSI length set to 20.",
+     "quote": "Set the RSI length value to 20.",
+     "t": "00:01:35"
+    },
+    {
+     "kind": "setup",
+     "label": "Timeframe",
+     "tag": "E",
+     "text": "5-minute gold chart.",
+     "quote": "a scalping strategy for gold or scalping XUSD on the 5-minut time frame using RSI top bottoms",
+     "t": "00:00:02"
+    },
+    {
+     "kind": "filter",
+     "label": "SAR start",
+     "tag": "E",
+     "text": "Parabolic SAR start value 0.04.",
+     "quote": "Change the start value to",
+     "t": "00:03:02"
+    },
+    {
+     "kind": "filter",
+     "label": "SAR trend",
+     "tag": "E",
+     "text": "SAR below price = only buys; above = only sells.",
+     "quote": "If the parabolic S indicator is below the price candlestick, then that is a confirmation signal of an uptrend.",
+     "t": "00:03:42"
+    },
+    {
+     "kind": "setup",
+     "label": "Arrow",
+     "tag": "E",
+     "text": "Sell setup: red RSI Top Bottoms arrow.",
+     "quote": "If the RSI top bottoms indicator has already shown a red arrow, that means the indicator detects that the price is too high.",
+     "t": "00:04:28"
+    },
+    {
+     "kind": "entry",
+     "label": "Confirm candle",
+     "tag": "E",
+     "text": "Next candle must close bearish.",
+     "quote": "If the next candlestick closes as a bearish candlestick, that is a sign of a valid sell signal.",
+     "t": "00:05:11"
+    },
+    {
+     "kind": "entry",
+     "label": "Short entry",
+     "tag": "E",
+     "text": "Enter the sell after the bearish candle closes with SAR above price.",
+     "quote": "If all the conditions are confirmed, you can place a sell entry after the bearish candlestick has finished",
+     "t": "00:05:11"
+    },
+    {
+     "kind": "stop",
+     "label": "Short stop",
+     "tag": "E",
+     "text": "Stop at the Parabolic SAR point.",
+     "quote": "Place the stop loss at the parabolic SR point.",
+     "t": "00:05:11"
+    },
+    {
+     "kind": "target",
+     "label": "Targets",
+     "tag": "E",
+     "text": "Two targets: 1:1.5 and 1:2.",
+     "quote": "Use a take-profit target with a risk and reward ratio of 1: 1.5 for the first take-profit target",
+     "t": "00:05:11"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "Buy mirror: green arrow, next candle bullish, SAR below.",
+     "quote": "If the next candlestick closes as a bullish candlestick, that is a sign of a valid buy signal.",
+     "t": "00:06:42"
+    },
+    {
+     "kind": "stop",
+     "label": "Long stop",
+     "tag": "E",
+     "text": "Stop at SAR point; targets 1:1.5 and 1:2.",
+     "quote": "Place the stop loss at the parabolic SR point. Use a take-profit target with a risk and reward ratio of 1 to 1.5",
+     "t": "00:07:26"
+    }
+   ],
+   "gaps": [
+    "RSI Top Bottoms arrow formula - formula from the script's published source (confirm it is open source)",
+    "Parabolic SAR increment value not audible (transcript cut); maximum not stated - use default",
+    "How much of the position closes at the first target and whether the stop moves is not stated (a split between 1:1.5 and 1:2 is implied)",
+    "The arrow candle itself: whether SAR must already be on the trade's side at the arrow or only at the confirmation candle - the latter implied",
+    "No session, max trades, trailing or breakeven stated"
+   ],
+   "similar_existing": [
+    "XS-07",
+    "DT-02"
+   ],
+   "similar_note": "Differs: trigger is the RSI Top Bottoms arrow with a confirmation candle; SAR is only a side filter and the stop; XS-07 trades the SAR flip."
+  }
+ ]
+}

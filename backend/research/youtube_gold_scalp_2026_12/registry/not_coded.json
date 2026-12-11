@@ -3,5 +3,49 @@
  "IQbAYvr9JT4": {
   "kind": "reserve",
   "reason": "No timeframe, RSI length or confirmation-candle rule is stated in the video."
+ },
+ "xzHE83j0Wtw": {
+  "kind": "script source needed",
+  "reason": "Read in full: A 15-minute gold scalp: Supertrend Zone (factor 5) retest with a Twin Range Filter signal, stop at the far zone line, 1:1.5. Entry, stop and target are spoken, but the method runs on TradingView community scripts (Supertrend Zone, Twin Range Filter) whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "QTziTHi2rIg": {
+  "kind": "script source needed",
+  "reason": "Read in full: A 5-minute gold scalp: RSI Top Bottoms (20) arrow plus confirming candle and Parabolic SAR side, stop at the SAR, 1:1.5 and 1:2. Entry, stop and target are spoken, but the method runs on TradingView community script (RSI Top Bottoms) whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "RPjtorbSNE0": {
+  "kind": "script source needed",
+  "reason": "Read in full: A 1-minute gold scalp: RSI/MFI extreme then an Xtreme Trend triangle beyond the EMA 200, swing stop, 1:1.5. Entry, stop and target are spoken, but the method runs on TradingView community scripts (RSI MFI, Xtreme Trend) whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "lkdyX63D0Jk": {
+  "kind": "script source needed",
+  "reason": "Read in full: A 1-minute UT Bot Alerts (key 5) signal taken only in the direction of a 1-hour Trend Alert colour, stop on the UT Bot ATR line, 1:2 target. Entry, stop and target are spoken, but the method runs on TradingView community scripts (UT Bot Alerts, Trend Alert) whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "MU0cSEdbTeg": {
+  "kind": "script source needed",
+  "reason": "Read in full: A 5-minute High/Low OTT trend side with a retest, UT Bot (default) signal entry, stop at the last swing, 1:1.5 target. Entry, stop and target are spoken, but the method runs on TradingView community scripts (High and Low Optimized Trend Tracker (HL OTT), UT Bot) whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "2dNj_VBVJy4": {
+  "kind": "script source needed",
+  "reason": "Read in full: A 15-minute-or-higher reversal: TDI signal line in oversold/overbought, Vumanchu Swing Free (multiplier 4.5) signal, stop at last swing, 1:1.5. Entry, stop and target are spoken, but the method runs on TradingView community scripts (BTMM TDI, Vumanchu Swing Free (as printed 'vamanu swing free')) whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "vy5IdfNJ1Zg": {
+  "kind": "script source needed; no timeframe",
+  "reason": "Read in full: Sniper Supertrend SSL Hybrid trend colour + RMI Trend Sniper arrow + Squeeze Momentum bar colour, swing stop, 1:1.5. Entry, stop and target are spoken, but the method runs on TradingView community scripts (Sniper Supertrend SSL Hybrid QQE MOD, RMI Trend Sniper, Squeeze Momentum Indicator) whose published code could not be read here: held until it can be ported exactly, never approximated. The video also states no timeframe (the study holds such a video as a reserve)."
+ },
+ "KjtuvKUJHAA": {
+  "kind": "script source needed",
+  "reason": "Read in full: A 15-minute (M1/M5/M15 claimed) reversal: overlay overbought/oversold band + CCI divergence + trend flip, stop at last swing, 1:2. Entry, stop and target are spoken, but the method runs on TradingView community script (Triple Confirmation Kernel Regression Overlay) whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "a1ACVA9wjGY": {
+  "kind": "script source needed",
+  "reason": "Read in full: HalfTrend (amplitude 4) + Sniper Stochastic reversal, stop at last swing, 1:1. Entry, stop and target are spoken, but the method runs on TradingView community scripts (HalfTrend, Sniper Stochastic) whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "gCQH7HZYve8": {
+  "kind": "reserve",
+  "reason": "Read in full (3 min). Entry (EMA 9 crosses VWAP) and exit (an ATR trailing stop, no fixed target) are spoken, but the trailing stop's ATR length and multiplier are never said (the Pine code is offered only on request), so the stop cannot be coded without inventing a number: held as a reserve."
+ },
+ "K13w1oArT3I": {
+  "kind": "reserve",
+  "reason": "Read in full (10 min). Entry (in the 03:00-04:00 or 10:00-11:00 New York window, the previous hour's high or low is taken: a close back inside fades it, a close beyond follows it), a fixed 1:2 and a 12:00 exit are spoken, but the stop is given only in pips (25 pips when the ATR line is under 2, else 50, with no ATR setting) and the study never converts pips into gold prices: held as a reserve."
  }
 }

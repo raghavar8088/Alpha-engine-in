@@ -1,0 +1,46 @@
+{
+  "video": "xxwOBgPN1lo", "channel": "Trader Abdullah Masood", "title": "LEC 26: How to trade Gold in London Session | ICT SMC", "language": "hi",
+  "verdict": "blocked",
+  "why": "Read in full (35 min). It is a review of one London-session gold trade whose entry depends on the dollar (DXY) 15-minute fair value gap being filled and on SMT divergence between gold and silver, i.e. second markets, plus a monthly fair value gap target and discretionary 'confirmations'. No repeatable trigger without those markets.",
+  "gave": "a post-trade walk-through of a long gold trade at the London open (1 AM-2:30 AM New York) with a 4-point stop and a 51-point target at a monthly fair value gap quadrant, justified by dollar and silver behaviour",
+  "strategies": [
+    {
+      "name": "London-session gold long after the dollar's 15-minute bullish FVG is filled and gold/silver SMT divergence; 1-minute entry, 4-point stop, monthly FVG quadrant target (one example)",
+      "category": "smc",
+      "timeframes": ["1m", "5m", "15m"],
+      "indicators": [],
+      "summary": "The speaker explains one trade: gold and silver diverge (SMT) before the London open, a new-day-opening gap rejects at 50%, the dollar's 15-minute bullish FVG is filled at 2:30 AM, gold fills a 5-minute bullish FVG and he enters on 1-minute, stop 4 points below, target the monthly bearish FVG's lower quadrant 51 points away.",
+      "long_entry": "Long on the 1-minute after the dollar fills its 15-minute bullish FVG and gold fills a 5-minute bullish FVG (only this one example is shown; the exact candle trigger is not defined)",
+      "short_entry": "not stated",
+      "confirmation": "gold/silver SMT divergence, dollar's 15-minute FVG killed, gold's inversion of a bearish FVG into a bullish one",
+      "stop": "4 points below the entry (4572 vs 4576), under the low that must not be killed; no rule for placing it in general",
+      "target": "the lower quadrant of the monthly bearish FVG (about 4627), 51 points",
+      "rr": "about 1:13 in this example",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "lot size 3.5 in the example; risk = points x 100 x lots",
+      "session": "London session (starts 1 AM New York, as the speaker says); 15-minute / 5-minute / 1-minute charts",
+      "market_conditions": "daily bias should come first from the previous day's high and low being untouched",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated beyond the risk-to-reward calculation",
+      "claims": "he says he has traded gold daily with these concepts for a month; no figures",
+      "rules": [
+        {"kind": "setup", "label": "Dollar FVG filled", "tag": "E", "text": "Gold longs are comfortable only once the dollar's 15-minute bullish fair value gap is killed (needs a second market, the dollar).", "quote": "dolar ki is bulish ephaeejee kaa kil honaa jarooree thaa gold ke longs men kanphartebal hone ke lie", "t": "00:14:56"},
+        {"kind": "setup", "label": "SMT divergence", "tag": "E", "text": "Gold and silver diverge into the London open (gold makes a higher low, silver a lower low), which marks strength (needs silver).", "quote": "goldoo loar lo naheen banaa paa rahaa. silvar loar lo banaa rahaa hai. matalab maarket straang hai oopar kee taraph", "t": "00:11:17"},
+        {"kind": "stop", "label": "4-point stop", "tag": "E", "text": "In the example the entry is 4576 and the stop is 4572, 4 points.", "quote": "576 pe entree hai. 572 pe stop los hai. chaar points kaa stop los hai", "t": "00:24:46"},
+        {"kind": "target", "label": "Monthly FVG quadrant", "tag": "E", "text": "The target is the lower quadrant of the weekly/monthly bearish FVG, about 4627.", "quote": "mainne meraa jo leval thaa tek prophit teepee kaa vo veekalee ephaeejee kaa loar kvaadrent thaa", "t": "00:31:40"}
+      ],
+      "gaps": [
+        "Entry needs the dollar index (DXY) 15-minute fair value gap state and gold-silver SMT divergence: second markets the desk lacks",
+        "No objective candle trigger for the 1-minute entry; 'confirmations' are discretionary judgements",
+        "Stop placement rule is not general (4 points under the low in one example)",
+        "Target is a monthly/weekly FVG quadrant whose selection is not defined",
+        "Short side, filters, trade limits, trailing and break-even are not stated"
+      ],
+      "similar_existing": ["MH-03", "FZ-02"],
+      "similar_note": "Loosely resembles the smart-money London/Asian sweep books (MH-03, FZ-02) but depends on the dollar and silver, which those do not; not a duplicate."
+    }
+  ]
+}

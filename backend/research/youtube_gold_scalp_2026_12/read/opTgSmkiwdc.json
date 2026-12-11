@@ -1,0 +1,70 @@
+{
+ "video": "opTgSmkiwdc",
+ "channel": "Sourabh Sambrekar",
+ "title": "1 Minute Gold Order Block Scalping Strategy 🔥",
+ "language": "hi",
+ "verdict": "ambiguous",
+ "why": "Read in full (2.5 min, his first video, a beginner indicator setup). The blocks come from a named order-block indicator (captions 'ordar blok ditaktar baay elgo' with the input 'volyoom peevot lenth': LuxAlgo's public 'Order Block Detector', Volume Pivot Length changed, probably to 7), and the entry (price comes back, taps the block and a buying-side candle prints) and the stop (below the block; 'here' for sells) are spoken. But the exit is only a range given in two scales with no unit and no default: '3 4 phaaiv pips' on the buy and '30 40 50 pes' on the sell (probably $3-5 both times, never said); the entry is also said once as the tap itself and once as the tap plus a buying-side candle.",
+ "gave": "A 1-minute gold scalp on an order-block indicator's blocks (Order Block Detector, only Volume Pivot Length changed, captions 'too sevanth'): after price pushes away from a block, buy (sell) when it comes back, taps the block and a buying-side candle (a rejection) prints; stop beyond the block; out after a few pips ('3 4 5' / '30 40 50'); a block price runs through is ignored for the next one; 15 minutes or 1 hour for swing trades.",
+ "strategies": [
+  {
+   "name": "Gold 1-minute order-block retest: a tap plus a bullish (bearish) candle, stop beyond the block, out after a few pips (3-5 / 30-50)",
+   "category": "smc",
+   "timeframes": ["1m"],
+   "indicators": [
+    {"name": "Order Block Detector (captions 'ordar blok ditaktar baay elgo'; its 'Volume Pivot Length' input matches LuxAlgo's public open-source 'Order Block Detector [LuxAlgo]')", "settings": "one change only: Volume Pivot Length to 'sevanth' (captions 'too sevanth', probably 7; the script's default is 5); everything else default"}
+   ],
+   "summary": "Load the order-block indicator on the 1-minute gold chart. When price has pushed away from a bullish block and comes back to retest it, buy as it taps the block and a buying-side candle appears; stop below the block, out after a few pips. Sells mirror this at bearish blocks after a rejection on the retest; a block that price runs through is ignored and the next block is watched.",
+   "long_entry": "After price pushes up away from a bullish order block, it comes back and taps the block (the retest); buy when a buying-side candle shows there (first said as buying on the tap itself).",
+   "short_entry": "Mirror: price comes back up to a bearish order block and takes rejection on the retest; sell there.",
+   "confirmation": "A buying-side candle at the block for buys (said the second time); a rejection on the retest for sells.",
+   "stop": "Below the order block for buys; 'here' on the chart (beyond the block) for sells.",
+   "target": "A few pips: '3 4 phaaiv pips' on the buy, '30 40 50 pes' on the sell; no unit, no default.",
+   "rr": "not stated",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "Scalps only on 1 minute; for swing trades the same blocks on 15 minutes or 1 hour.",
+   "avoid": "A block that price has run through (gone from the chart): ignore it, price is heading for the next block.",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "Description: '90% of traders miss this simple GOLD scalping strategy'; no win rate or results spoken.",
+   "rules": [
+    {"kind": "setup", "label": "Indicator", "tag": "E", "text": "Load the order-block indicator 'Order Block Detector' (by '...algo' in the captions) and set it up.",
+     "quote": "to aapako yah indiketar lenaa hai ordar blok ditaktar baay elgo aur aap isamen yah seting kar sakate ho", "t": "00:00:03"},
+    {"kind": "setup", "label": "Pivot length", "tag": "E", "text": "Only one setting changes: the volume pivot length (to 'sevanth', probably 7).",
+     "quote": "ek hee chenj karanaa hai a volyoom peevot lenth too sevanth oke kar do", "t": "00:00:03"},
+    {"kind": "setup", "label": "Retest", "tag": "E", "text": "After price pushes away from the block, wait for it to come back to retest it.",
+     "quote": "jab bhee yahaan se praais push hotaa hai aur yah vaapas se yahaan par jab aaegaa yah ritest karane ke lie", "t": "00:00:45"},
+    {"kind": "entry", "label": "Tap buy", "tag": "E", "text": "When price taps the block, open a buy; the stop goes below it.",
+     "quote": "isako idhar jab taip karegaa tab aapako baay ordar baay kholanaa hai aur stop los hogaa aapakaa isake neeche", "t": "00:00:45"},
+    {"kind": "timeframe", "label": "1 minute", "tag": "E", "text": "The setup shown is on 1 minute for scalps; use a bigger timeframe for swings.",
+     "quote": "sving ke lie aap baraa taaim phrem yooz kar sakate ho. ye abhee 1 minat taaim phrem pe hai", "t": "00:00:45"},
+    {"kind": "target", "label": "Few pips", "tag": "E", "text": "When price reverses from the block, take just 3, 4 or 5 pips and book.",
+     "quote": "yahaan se jab ye rivars jaaegaa bas itanaa hee chhotaa hee 3 4 phaaiv pips aap leke buk nikal sakate ho", "t": "00:00:45"},
+    {"kind": "filter", "label": "Gone block", "tag": "E", "text": "If price runs through the block, ignore it: price is going to the next block.",
+     "quote": "agar ye ordar blok chalaa jaaegaa yahaan se to samajh jaao ki ye nekst ordar blok kee taraph aaegaa. to usako ignor kar do", "t": "00:00:45"},
+    {"kind": "entry", "label": "Buy candle", "tag": "E", "text": "Buy when price taps the block and a buying-side candle shows; the stop goes below it.",
+     "quote": "yahaan pe jab taip karegaa aur ek baaing baaing saaid kaindal dikhegee tab aapako baay karanaa hai yahaan pe aur stop los isake neeche hogaa", "t": "00:01:26"},
+    {"kind": "entry", "label": "Sell side", "tag": "E", "text": "Sells are the same: price comes to the block, takes rejection on the retest, and the stop goes 'here' (beyond the block).",
+     "quote": "sem aapako sem sel saaid bhee aise hee hai. yah jab yahaan par jaaegaa yahaan se rijekshan legaa ritest aur stop los aapako yahaan pe rakhanaa hai", "t": "00:01:26"},
+    {"kind": "target", "label": "Sell pips", "tag": "E", "text": "Enter the sell and get out after 30, 40 or 50 pips (a scalp).",
+     "quote": "yahaan pe aapako entree sel karanaa hai. bas ek 30 40 50 pes leke nikal jaao skailp ke lie", "t": "00:01:26"},
+    {"kind": "timeframe", "label": "Swing", "tag": "E", "text": "For swing trading choose 15 minutes or 1 hour instead.",
+     "quote": "agar aapako sving treding karanee hai to taaim phrem aap 15 minats yaa 1 ovar bhee", "t": "00:01:26"}
+   ],
+   "gaps": [
+    "Target: '3 4 5 pips' on the buy against '30 40 50 pips' on the sell; a range in two scales with no default (most likely $3-5, i.e. 30-50 pips of $0.10, but never said)",
+    "Entry: on the tap itself or only after a buying-side candle prints at the block; what a 'buying-side candle' is (a green close, inside the block or not, which bar)",
+    "Formula from the script's published source: confirm it is LuxAlgo's 'Order Block Detector' (captions 'ordar blok ditaktar baay elgo'); Volume Pivot Length 'too sevanth' (probably 7); the other inputs (how many blocks shown, wick or close mitigation) left at default",
+    "Which block when several show (the nearest unmitigated one is implied by 'the next order block'); how far price must push away before a return counts as a retest",
+    "Stop buffer and whether the stop sits at the block's far edge",
+    "No session, no trend filter, no maximum trades, no break-even or trailing"
+   ],
+   "similar_existing": ["YS-27", "YP-07", "BB-17"],
+   "similar_note": "YS-27 (5-minute Asian-session tap of a fresh order block / fair value gap) and YP-07 (5-minute fresh demand / supply from the last opposite candle before a swing break) trade a tap of a candle-defined block on 5 minutes; BB-17 trades a block's 50%. None uses this indicator's volume-pivot blocks on 1 minute or a fixed few-pip target. Not a duplicate."
+  }
+ ]
+}

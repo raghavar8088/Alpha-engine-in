@@ -981,6 +981,21 @@ YGS_STRATEGIES = YGS_STRATEGIES + YGS_SET02
 YGS_SET.update({_r[0]: 2 for _r in YGS_SET02})
 for _sid, _name, _ch, _mkts in YGS_SET02:
     ACCOUNTS.append(_a(_sid, YGS, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+YGS_SET06 = (
+    ('GS93-1', 'Gold 5-minute fixed-range volume profile 03:00-07:00 New York (1,000 rows, 70% value area): after 07:00 a close outside the value area, then a close back inside, in at that close; stop one tick past the extreme made outside, 1:2', 'Alexander Schmeichel', ('XAUUSD',)),
+    ('GS95-1', 'Gold 3-minute close above (below) the EMA 21 through the last swing high (low) on lower volume than each of the two candles before it, in at that close; stop at the EMA 21, 1:2', 'Unfiltered Finance With Sahil', ('XAUUSD',)),
+)
+YGS_STRATEGIES = YGS_STRATEGIES + YGS_SET06
+YGS_SET.update({_r[0]: 6 for _r in YGS_SET06})
+for _sid, _name, _ch, _mkts in YGS_SET06:
+    ACCOUNTS.append(_a(_sid, YGS, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+YGS_SET07 = (
+    ('GS96-1', "Gold 10-minute two-candle reversal after 16:00 IST: a red (green) candle, then a candle breaking its low (high) and closing green (red); buy (sell) the break of that candle's high (low), stop below its low (at its high), 1:1", 'Candle Pe Command', ('XAUUSD',)),
+)
+YGS_STRATEGIES = YGS_STRATEGIES + YGS_SET07
+YGS_SET.update({_r[0]: 7 for _r in YGS_SET07})
+for _sid, _name, _ch, _mkts in YGS_SET07:
+    ACCOUNTS.append(_a(_sid, YGS, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
 # Version 2 (backend/research/youtube_v2_2026_11, 29 Nov - 1 Dec 2026): the owner's 100-channel Indian list
 # (list G; batch 1 = channels 1-25), each video read from its captions with the Trading Video Lab and every
 # complete method written as exact rules (cards/<video>.txt: E stated in the video with its time, A assumed),

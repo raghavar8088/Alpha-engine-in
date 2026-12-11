@@ -1,0 +1,148 @@
+{
+ "video": "MU0cSEdbTeg",
+ "channel": "scalping day trading fx",
+ "title": "Scalping Made Easy: Break and Retest with Best Free Tradingview Indicators",
+ "language": "en",
+ "verdict": "complete",
+ "why": "Entry (retest of the HL OTT area, then UT Bot signal, after candle close), stop (last swing) and 1:1.5 target are spoken; generic multi-asset method (gold named in the description). Both scripts are public; coder ports the published code. 'Retest of the area' is loosely defined.",
+ "gave": "A 5-minute High/Low OTT trend side with a retest, UT Bot (default) signal entry, stop at the last swing, 1:1.5 target",
+ "strategies": [
+  {
+   "long_entry": "Price candle above HL OTT (navy); price retests the HL OTT area; UT Bot buy signal; buy after the candle closes",
+   "short_entry": "Price candle below HL OTT (red); retest of the area; UT Bot sell signal; sell after the candle closes",
+   "confirmation": "not stated",
+   "stop": "last swing low (buy) / last swing high (sell)",
+   "target": "risk reward 1:1.5",
+   "rr": "1:1.5",
+   "trailing": "not stated",
+   "breakeven": "not stated",
+   "sizing": "not stated",
+   "session": "not stated",
+   "market_conditions": "not stated",
+   "avoid": "not stated",
+   "reentry": "not stated",
+   "max_trades": "not stated",
+   "risk_rules": "not stated",
+   "claims": "not stated",
+   "name": "5-minute High/Low OTT (EMA) trend + retest + UT Bot (default) signal, stop at last swing, 1:1.5",
+   "category": "scalping",
+   "timeframes": [
+    "5m"
+   ],
+   "indicators": [
+    {
+     "name": "High and Low Optimized Trend Tracker (HL OTT)",
+     "settings": "author Kivanc Ozbilgic (as printed 'kenas bilic'); moving average type EMA; other inputs default"
+    },
+    {
+     "name": "UT Bot",
+     "settings": "author Yo Adrian; default settings; trailing stop and bar colour display off"
+    }
+   ],
+   "summary": "Price above the navy HL OTT line is bullish; below it in red is bearish. Wait for price to retest the HL OTT area, then take a UT Bot signal in the trend direction at the candle close. Stop at the last swing, target 1:1.5.",
+   "rules": [
+    {
+     "kind": "timeframe",
+     "label": "5 minute",
+     "tag": "E",
+     "text": "Demonstrated on the 5-minute chart; the speaker says almost any timeframe works.",
+     "quote": "in this example we will demonstrate this scalping strategy on Forex Trading using the 5 minute time frame",
+     "t": "00:00:42"
+    },
+    {
+     "kind": "setup",
+     "label": "HL OTT",
+     "tag": "E",
+     "text": "HL OTT with moving average type EMA.",
+     "quote": "change the moving average type to Ema once done just click okay to confirm the changes",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "filter",
+     "label": "Trend side",
+     "tag": "E",
+     "text": "Price above HL OTT and navy is bullish; below and red is bearish.",
+     "quote": "if the price Candlestick is above the indicator and is Navy it indicates a bullish Trend",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "setup",
+     "label": "Retest",
+     "tag": "E",
+     "text": "Wait for a retest of the HL OTT area before an order.",
+     "quote": "you must wait for a retest to the area of the high and low optimized Trend tracker indicator before placing a buy or sell order",
+     "t": "00:01:23"
+    },
+    {
+     "kind": "setup",
+     "label": "UT Bot",
+     "tag": "E",
+     "text": "UT Bot at default settings.",
+     "quote": "after that set up the UT bot indicator in the input tab leave the indicator at its default settings",
+     "t": "00:02:05"
+    },
+    {
+     "kind": "entry",
+     "label": "Long",
+     "tag": "E",
+     "text": "After the retest, a UT Bot buy signal.",
+     "quote": "wait until the price Candlestick retests the area of the high and low optimized Trend tracker indicator after that wait for a Buy Signal from the UT bot indicator",
+     "t": "00:03:49"
+    },
+    {
+     "kind": "entry",
+     "label": "Entry time",
+     "tag": "E",
+     "text": "Enter after the signal candle closes.",
+     "quote": "if all conditions are met you can place a by order after the Candlestick",
+     "t": "00:03:49"
+    },
+    {
+     "kind": "entry",
+     "label": "Short",
+     "tag": "E",
+     "text": "Below HL OTT, after the retest, a UT Bot sell signal.",
+     "quote": "wait until the price Candlestick retests the area of the high and low optimized Trend tracker indicator after that wait for a cell signal from the UT bot indicator",
+     "t": "00:04:55"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop long",
+     "tag": "E",
+     "text": "Stop at the last swing low for buys.",
+     "quote": "place the stop loss at the last swing low use a take-profit target with a risk to reward ratio of 1 to 1.5",
+     "t": "00:03:49"
+    },
+    {
+     "kind": "stop",
+     "label": "Stop short",
+     "tag": "E",
+     "text": "Stop at the last swing high for sells.",
+     "quote": "place the stop loss at the last swing High use a take-profit target with a risk to reward ratio of 1 to",
+     "t": "00:04:55"
+    },
+    {
+     "kind": "target",
+     "label": "Target",
+     "tag": "E",
+     "text": "Take profit at 1:1.5.",
+     "quote": "place the stop loss at the last swing low use a take-profit target with a risk to reward ratio of 1 to 1.5",
+     "t": "00:03:49"
+    }
+   ],
+   "gaps": [
+    "Formulas of HL OTT and UT Bot from the scripts' published source (formula from the script's published source)",
+    "HL OTT length / percent inputs: only the MA type is changed, others default (values not spoken)",
+    "What counts as a retest of the HL OTT 'area' (touch, wick, close inside) is not defined",
+    "How long after the retest the UT Bot signal may come is not stated",
+    "Swing-point definition (bars each side) not stated",
+    "Gold was not the demo asset (forex 5-minute)",
+    "No session, trailing, break-even, re-entry or max-trades rule"
+   ],
+   "similar_existing": [
+    "TD-03"
+   ],
+   "similar_note": "UT Bot trigger like TD-03 but with an HL OTT retest filter, 5-minute, swing stop and 1:1.5 target; not a duplicate of any listed book."
+  }
+ ]
+}
