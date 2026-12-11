@@ -131,6 +131,13 @@ DXO_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_DXO_START", "2026-12
 DXO_STARTS = {
     1: DXO_START_T,
     2: int(datetime.fromisoformat(os.getenv("PREMIUM_DXO2_START", "2026-12-10T19:45:00+00:00")).timestamp()),
+    # List 3 (11 Dec 2026): the owner's channels 51-100 (no book yet: this start is set again at its deploy, a few minutes
+    # after it).
+    3: int(datetime.fromisoformat(os.getenv("PREMIUM_DXO3_START", "2026-12-12T18:30:00+00:00")).timestamp()),
+    # List 4 (11 Dec 2026): list-2 videos whose missing rules the coder completed under one fixed policy (the owner's
+    # "can't you add complete rules by yourself?"); flat until their own start, Sat 12 Dec 2026 01:00 IST (a few minutes
+    # after their deploy).
+    4: int(datetime.fromisoformat(os.getenv("PREMIUM_DXO4_START", "2026-12-11T19:30:00+00:00")).timestamp()),
 }
 
 

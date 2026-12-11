@@ -70,14 +70,17 @@ def _seed(cls, start_t: int) -> list | None:
     sd = getattr(cls, "SEED", None)
     if not sd:
         return None
-    width = {"1h": 3600}[sd["resolution"]]
+    width = {"1h": 3600, "1d": 86400}[sd["resolution"]]
     frm = start_t - width * (sd["bars"] + 24)
     q = urllib.parse.urlencode({"resolution": sd["resolution"], "symbol": sd["symbol"], "start": frm, "end": start_t})
     req = urllib.request.Request(f"{X.API}/v2/history/candles?{q}", headers={"User-Agent": "premium-paper-desk"})
     with urllib.request.urlopen(req, timeout=20) as r:
         bars = json.load(r).get("result") or []
-    out = sorted([int(b["time"]), float(b["close"])] for b in bars
-                 if b.get("close") is not None and int(b["time"]) + width <= start_t)
+    done = [b for b in bars if b.get("close") is not None and int(b["time"]) + width <= start_t]
+    if sd.get("ohlc"):                           # [t, open, high, low, close] (list 4's daily and hourly ranges, 11 Dec 2026)
+        out = sorted([int(b["time"]), float(b["open"]), float(b["high"]), float(b["low"]), float(b["close"])] for b in done)
+    else:
+        out = sorted([int(b["time"]), float(b["close"])] for b in done)
     return out[-sd["bars"]:]
 
 
