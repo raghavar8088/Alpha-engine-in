@@ -47,7 +47,7 @@ const listeners = new Set<(d: ModuleStatusMap) => void>();
 
 /** Modules that place real orders: switching one OFF asks for an explicit confirmation. The server
  *  says so itself (`real_money`); this list covers a server from before it did. */
-export const REAL_MONEY_MODULES: ReadonlySet<string> = new Set(["live_trading", "delta_live"]);
+export const REAL_MONEY_MODULES: ReadonlySet<string> = new Set(["live_trading", "delta_live", "option_live"]);
 
 function publish(data: ModuleStatusMap) {
   cache = { at: Date.now(), data };

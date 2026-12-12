@@ -1,0 +1,905 @@
+"""Indian Market Option Live Trading (REAL MONEY): does it order what it should, and nothing else?
+
+Run:  python backend/tests/option_live/verify_option_live.py
+
+No Mongo, no Angel, no network. The collections are in-memory fakes and Angel One is a small fake exchange that
+RECORDS every order and cancel it is sent, fills them by the rule a test sets, and keeps its own order book, trade
+book and position book. The most important checks are negative ones: in the situations below, NO real order may go
+out (a strategy switched off, a paper trade already copied, a price that ran away, a position Angel no longer holds).
+"""
+
+import asyncio
+import sys
+import types
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "instrument_search"))
+for p in ("broker-clients", "shared", "backtesting-service"):
+    sys.path.insert(0, str(ROOT / p))
+from _stub_infra import stub_infra  # noqa: E402
+
+stub_infra()
+for name in ("redis", "redis.asyncio"):
+    if name not in sys.modules:
+        try:
+            __import__(name)
+        except ImportError:
+            sys.modules[name] = types.ModuleType(name)
+
+import app.services.option_live_engine as OL  # noqa: E402
+from app.services.angel_client import AngelAPIError  # noqa: E402
+
+FAILURES: list[str] = []
+IST = OL.IST
+
+
+def check(label, ok, detail=""):
+    print(f"  {'PASS' if ok else 'FAIL'}  {label}{(' - ' + str(detail)) if detail else ''}")
+    if not ok:
+        FAILURES.append(label)
+
+
+def section(title):
+    print(f"\n{title}\n{'-' * len(title)}")
+
+
+# ── fakes ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+def _get(doc, path):
+    cur = doc
+    for part in path.split("."):
+        if not isinstance(cur, dict):
+            return None
+        cur = cur.get(part)
+    return cur
+
+
+def _matches(doc, query):
+    for key, want in (query or {}).items():
+        got = _get(doc, key)
+        if isinstance(want, dict):
+            for op, val in want.items():
+                if op == "$in" and got not in val:
+                    return False
+                if op == "$gte" and not (got is not None and got >= val):
+                    return False
+                if op == "$gt" and not (got is not None and got > val):
+                    return False
+                if op == "$lt" and not (got is not None and got < val):
+                    return False
+                if op == "$ne" and got == val:
+                    return False
+        elif got != want:
+            return False
+    return True
+
+
+class _Cursor:
+    def __init__(self, docs):
+        self._docs = docs
+
+    def sort(self, *a, **k):
+        return self
+
+    def limit(self, n):
+        self._docs = self._docs[:n]
+        return self
+
+    def __aiter__(self):
+        async def gen():
+            for d in self._docs:
+                yield d
+        return gen()
+
+
+class FakeCollection:
+    def __init__(self, docs=None):
+        self.docs = [dict(d) for d in (docs or [])]
+        self._n = 0
+
+    async def find_one(self, query, projection=None):
+        hits = [d for d in self.docs if _matches(d, query)]
+        return dict(hits[0]) if hits else None
+
+    def find(self, query=None, projection=None):
+        return _Cursor([dict(d) for d in self.docs if _matches(d, query)])
+
+    async def insert_one(self, doc):
+        doc = dict(doc)
+        if "_id" not in doc:
+            self._n += 1
+            doc["_id"] = f"oid{self._n}"
+        self.docs.append(doc)
+
+    async def update_one(self, query, update, upsert=False):
+        for d in self.docs:
+            if _matches(d, query):
+                d.update(update.get("$set", {}))
+                return types.SimpleNamespace(matched_count=1, upserted_id=None)
+        if upsert:
+            doc = {**{k: v for k, v in query.items() if not isinstance(v, dict)},
+                   **update.get("$setOnInsert", {}), **update.get("$set", {})}
+            self.docs.append(doc)
+            return types.SimpleNamespace(matched_count=0, upserted_id=doc["_id"])
+        return types.SimpleNamespace(matched_count=0, upserted_id=None)
+
+    async def count_documents(self, query):
+        return sum(1 for d in self.docs if _matches(d, query))
+
+    async def distinct(self, key, query=None):
+        return sorted({d.get(key) for d in self.docs if _matches(d, query) and d.get(key) is not None})
+
+    async def create_index(self, *a, **k):
+        return "ok"
+
+
+class FakeAngel:
+    """A small exchange: every order and cancel is recorded; `mode` says what the next order does."""
+
+    def __init__(self):
+        self.quotes: dict[str, dict] = {}
+        self.cash = 100_000.0
+        self.margin = 150_000.0
+        self.posts: list[tuple[str, dict]] = []
+        self.orders: list[dict] = []
+        self.trades: list[dict] = []
+        self.mode = "complete"      # complete | open | partial | rms_reject | refuse | lost | unreached
+        self.fill_px: dict[str, float] = {}
+        self.margin_calls: list[list[dict]] = []
+        self.hand: dict[str, int] = {}
+        self.echo_tag = True
+        self.n = 0
+
+    def configured(self):
+        return True
+
+    def sent(self, kind="placeOrder"):
+        return [p for path, p in self.posts if path.endswith(kind)]
+
+    async def funds(self):
+        return {"availablecash": str(self.cash), "net": str(self.cash)}
+
+    async def full_quote(self, req):
+        return {t: dict(self.quotes[t]) for toks in req.values() for t in toks if t in self.quotes}
+
+    async def margin_batch(self, positions):
+        self.margin_calls.append(positions)
+        return self.margin
+
+    def _fill(self, row, qty):
+        px = self.fill_px.get(row["tradingsymbol"], row["price"])
+        row["filledshares"] = str(qty)
+        row["averageprice"] = px
+        row["status"] = "complete" if qty == int(row["quantity"]) else "open"
+        self.trades.append({"orderid": row["orderid"], "tradingsymbol": row["tradingsymbol"],
+                            "transactiontype": row["transactiontype"], "fillsize": str(qty), "fillprice": str(px),
+                            "producttype": "INTRADAY"})
+
+    async def _post(self, path, payload):
+        self.posts.append((path, dict(payload)))
+        if path.endswith("cancelOrder"):
+            for o in self.orders:
+                if o["orderid"] == payload["orderid"] and o["status"] == "open":
+                    o["status"] = "cancelled"
+            return {"status": True, "data": {"orderid": payload["orderid"]}}
+        mode = self.mode
+        if mode == "refuse":
+            raise AngelAPIError("Angel error: Invalid symboltoken")
+        if mode == "unreached":
+            raise TimeoutError("connect timed out")
+        self.n += 1
+        row = {"orderid": f"A{self.n}", "ordertag": payload.get("ordertag") if self.echo_tag else "",
+               "tradingsymbol": payload["tradingsymbol"], "transactiontype": payload["transactiontype"],
+               "quantity": payload["quantity"], "price": float(payload["price"]), "producttype": "INTRADAY",
+               "status": "open", "filledshares": "0", "averageprice": 0, "text": ""}
+        self.orders.append(row)
+        qty = int(payload["quantity"])
+        if mode in ("complete", "lost"):
+            self._fill(row, qty)
+        elif mode == "partial":
+            self._fill(row, qty // 2)
+        elif mode == "rms_reject":
+            row.update(status="rejected", text="RMS: margin exceeds")
+        if mode == "lost":
+            raise TimeoutError("read timed out")
+        return {"status": True, "data": {"orderid": row["orderid"]}}
+
+    async def order_book(self):
+        return [dict(o) for o in self.orders]
+
+    async def trade_book(self):
+        return [dict(t) for t in self.trades]
+
+    async def broker_positions(self):
+        net: dict[str, int] = {}
+        for o in self.orders:
+            q = int(o["filledshares"])
+            net[o["tradingsymbol"]] = net.get(o["tradingsymbol"], 0) + (q if o["transactiontype"] == "BUY" else -q)
+        for ts, q in self.hand.items():
+            net[ts] = net.get(ts, 0) + q
+        return [{"tradingsymbol": ts, "producttype": "INTRADAY", "exchange": "NFO", "netqty": str(q)}
+                for ts, q in net.items()]
+
+    def hand_close(self, ts, qty, side, px):
+        """The owner closes a position by hand in the Angel app."""
+        self.hand[ts] = self.hand.get(ts, 0) + (qty if side == "BUY" else -qty)
+        self.trades.append({"orderid": f"HAND{len(self.trades)}", "tradingsymbol": ts, "transactiontype": side,
+                            "fillsize": str(qty), "fillprice": str(px), "producttype": "INTRADAY"})
+
+
+CLOCK = {"t": datetime(2026, 12, 14, 10, 0, tzinfo=IST)}
+OL._ist = lambda: CLOCK["t"]
+OL._now = lambda: CLOCK["t"].astimezone(timezone.utc)
+OL._mono = lambda: CLOCK["t"].timestamp()
+
+
+def at(hhmm, day="2026-12-14", sec=0):
+    h, m = map(int, hhmm.split(":"))
+    y, mo, d = map(int, day.split("-"))
+    CLOCK["t"] = datetime(y, mo, d, h, m, sec, tzinfo=IST)
+
+
+def advance(seconds):
+    CLOCK["t"] += timedelta(seconds=seconds)
+
+
+def epoch(hhmm, day="2026-12-14", sec=0):
+    h, m = map(int, hhmm.split(":"))
+    y, mo, d = map(int, day.split("-"))
+    return int(datetime(y, mo, d, h, m, sec, tzinfo=IST).timestamp())
+
+
+PAPER = types.SimpleNamespace(premium_trades=FakeCollection())
+OL._paper_db = lambda: PAPER
+
+NIFTY_TOK, BANK_TOK = "99926000", "99926009"
+
+
+def contracts():
+    docs = []
+    n = 1000
+    for exp in ("2026-12-15", "2026-12-22", "2026-12-29"):
+        for k in range(25400, 25901, 50):
+            for opt in ("CE", "PE"):
+                n += 1
+                docs.append({"asset_class": "INDEX_OPTION", "underlying_symbol": "NIFTY", "expiry": exp,
+                             "strike": float(k), "option_type": opt, "lot_size": 65, "tick_size": 0.05,
+                             "angel_token": str(n), "angel_exchange": "NFO",
+                             "angel_tradingsymbol": OL.angel_symbol("NIFTY", exp, k, opt)})
+    for exp in ("2026-12-29", "2027-01-25"):
+        for k in range(63000, 64501, 100):
+            for opt in ("CE", "PE"):
+                n += 1
+                docs.append({"asset_class": "INDEX_OPTION", "underlying_symbol": "BANKNIFTY", "expiry": exp,
+                             "strike": float(k), "option_type": opt, "lot_size": 30, "tick_size": 0.05,
+                             "angel_token": str(n), "angel_exchange": "NFO",
+                             "angel_tradingsymbol": OL.angel_symbol("BANKNIFTY", exp, k, opt)})
+    return docs
+
+
+def token_of(ts):
+    for d in OL.instruments_collection.docs:
+        if d["angel_tradingsymbol"] == ts:
+            return d["angel_token"]
+    raise KeyError(ts)
+
+
+def quote(ts, ltp, bid=None, ask=None):
+    ANGEL.quotes[token_of(ts)] = {"ltp": ltp, "bid": bid if bid is not None else ltp - 0.5,
+                                  "ask": ask if ask is not None else ltp + 0.5}
+
+
+def index(under, ltp):
+    ANGEL.quotes[NIFTY_TOK if under == "NIFTY" else BANK_TOK] = {"ltp": ltp}
+
+
+ANGEL = FakeAngel()
+
+
+def fresh():
+    global ANGEL
+    ANGEL = FakeAngel()
+    OL.angel_client = ANGEL
+    OL.positions_coll = FakeCollection()
+    OL.state_coll = FakeCollection()
+    OL.settings_coll = FakeCollection()
+    OL.events_coll = FakeCollection()
+    OL.instruments_collection = FakeCollection(contracts())
+    PAPER.premium_trades = FakeCollection()
+    OL._broker_at = -1e9
+    OL._waiting.clear()
+    OL._expiry_cache.clear()
+    OL._funds_cache.update(at=-1e9, data=None)
+    OL._costs_cache.update(at=-1e9, data=None)
+    OL._paper_cache.update(at=-1e9, data=None)
+    at("10:00")
+    return ANGEL
+
+
+def paper(acct, mkt, sym, side, entry, stop, target, t, open_=True, qty=65.0, reason=None):
+    _id = f"{acct}|{mkt}|{sym}|{t}|{side}"
+    PAPER.premium_trades.docs.append({"_id": _id, "acct": acct, "mkt": mkt, "book": f"{acct}|{mkt}", "sym": sym,
+                                      "side": side, "date": "2026-12-14", "entry_t": t, "entry": entry,
+                                      "stop": stop, "target": target, "open": open_, "qty": qty,
+                                      "reason": reason, "pnl": 0.0, "setup": "TEST"})
+    return _id
+
+
+def close_paper(_id, reason="target", pnl=500.0):
+    for d in PAPER.premium_trades.docs:
+        if d["_id"] == _id:
+            d.update(open=False, reason=reason, pnl=pnl)
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+def on(book, lots=1):
+    run(OL.set_strategy(book, on=True, lots=lots))
+
+
+def positions():
+    return [dict(d) for d in OL.positions_coll.docs]
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+section("THE STRATEGIES AND THEIR SWITCHES")
+
+books = {p.book for p in OL.PICKS}
+want = {"AT2-03|NIFTY_OPTS", "AX-03|NIFTY", "FP-01|NIFTY", "G39-01|BANKNIFTY", "UP-01|NIFTY", "TS-02|NIFTY"}
+check("the owner's six books (12 Dec 2026) are the desk's strategies", want <= books, sorted(books))
+check("every book's market is one the desk can trade", all(p.mkt in OL.MARKETS for p in OL.PICKS))
+check("AT2-03 is a sold-contract book; the other five are index books",
+      OL.PICKS_BY_BOOK["AT2-03|NIFTY_OPTS"].kind == "contract"
+      and all(OL.PICKS_BY_BOOK[b].kind == "index" for b in want - {"AT2-03|NIFTY_OPTS"}))
+
+fresh()
+s = run(OL.settings_map())
+check("every strategy starts OFF at 1 lot", all(v["on"] is False and v["lots"] == 1 for v in s.values()))
+r = run(OL.set_strategy("AX-03|NIFTY", lots=3))
+check("lots are saved", r["lots"] == 3 and r["on"] is False)
+for bad in (0, OL.MAX_LOTS + 1):
+    try:
+        run(OL.set_strategy("AX-03|NIFTY", lots=bad))
+        check(f"lots {bad} refused", False)
+    except OL.OptionLiveError:
+        check(f"lots {bad} refused", True)
+try:
+    run(OL.set_strategy("ZZ-99|NIFTY", on=True))
+    check("an unknown book is refused", False)
+except OL.OptionLiveError:
+    check("an unknown book is refused", True)
+
+section("CONTRACT NAMES, STRIKES AND PRICES")
+
+check("Angel's symbol for the 15 Dec 2026 25600 call", OL.angel_symbol("NIFTY", "2026-12-15", 25600, "CE")
+      == "NIFTY15DEC2625600CE")
+check("the paper's contract name is read", OL.parse_paper_symbol("NIFTY 15DEC26 25600 PE")
+      == ("NIFTY", "2026-12-15", 25600.0, "PE"))
+check("anything else is not", OL.parse_paper_symbol("NIFTY") is None and OL.parse_paper_symbol("X 1 2 FUT") is None)
+check("ATM strikes round to the step", OL.atm_strike(25624.9, 50) == 25600 and OL.atm_strike(25625, 50) == 25650
+      and OL.atm_strike(63549, 100) == 63500)
+check("a buy's limit is above the offer, on the tick", OL.order_limit("BUY", {"ask": 100.0}, 0.05, 0.02) == 102.0
+      and OL.order_limit("BUY", {"ask": 100.03}, 0.05, 0.02) == 102.05)
+check("a sale's limit is below the bid, on the tick", OL.order_limit("SELL", {"bid": 100.0}, 0.05, 0.03) == 97.0)
+check("no price, no limit", OL.order_limit("BUY", {}, 0.05, 0.02) is None)
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+section("AN INDEX BOOK: AX-03 SHORT -> BUY THE ATM PUT")
+
+fresh()
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0, bid=119.5, ask=120.5)
+run(OL.tick())
+check("switched OFF: no order, no claim", ANGEL.sent() == [] and OL.state_coll.docs == [])
+
+on("AX-03|NIFTY", lots=2)
+run(OL.tick())
+orders = ANGEL.sent()
+check("switched ON: one real order", len(orders) == 1, orders)
+o = orders[0] if orders else {}
+check("it BUYS the ATM put of the nearest expiry (not today's)", o.get("transactiontype") == "BUY"
+      and o.get("tradingsymbol") == "NIFTY15DEC2625650PE", o.get("tradingsymbol"))
+check("2 lots = 130, a marketable LIMIT 2% over the offer, INTRADAY, tagged",
+      o.get("quantity") == "130" and o.get("ordertype") == "LIMIT" and o.get("price") == "122.95"
+      and o.get("producttype") == "INTRADAY" and str(o.get("ordertag", "")).startswith("OL"), o)
+claim = OL.state_coll.docs[0] if OL.state_coll.docs else {}
+check("the claim was written, and says ordered", claim.get("_id") == f"copy|{pid}" and claim.get("decision") == "ordered")
+pos = positions()[0]
+check("the position waits for its fill", pos["status"] == "PENDING")
+
+run(OL.tick())
+pos = positions()[0]
+check("Angel's order book says complete: OPEN at Angel's average fill", pos["status"] == "OPEN"
+      and pos["entry_price"] == 122.95 and pos["qty_open"] == 130, (pos["status"], pos.get("entry_price")))
+check("the next tick orders nothing more (the claim)", len(ANGEL.sent()) == 1)
+
+section("ITS EXITS")
+
+quote("NIFTY15DEC2625650PE", 140.0, bid=139.5, ask=140.5)
+close_paper(pid, "target")
+run(OL.tick())
+ex = ANGEL.sent()[1:] if len(ANGEL.sent()) > 1 else []
+check("the paper trade closed: one SELL of the whole position", len(ex) == 1 and ex[0]["transactiontype"] == "SELL"
+      and ex[0]["quantity"] == "130", ex)
+check("its limit is 3% under the bid", ex and ex[0]["price"] == "135.30", ex[0]["price"] if ex else None)
+run(OL.tick())
+pos = positions()[0]
+check("filled: CLOSED, booked at Angel's fill, after charges", pos["status"] == "CLOSED"
+      and pos["exit_price"] == 135.3 and pos["exit_reason"] == "paper_target"
+      and abs(pos["gross_pnl"] - (135.3 - 122.95) * 130) < 0.01 and pos["fees"] > 0
+      and abs(pos["realized_pnl"] - (pos["gross_pnl"] - pos["fees"])) < 0.01,
+      (pos.get("exit_price"), pos.get("gross_pnl"), pos.get("fees"), pos.get("realized_pnl")))
+check("nothing else was sent", len(ANGEL.sent()) == 2 and ANGEL.sent("cancelOrder") == [])
+
+fresh()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+index("NIFTY", 25760.0)            # through the paper stop, before the paper desk sees it
+run(OL.tick())
+check("the live index through the paper stop: exit at once", len(ANGEL.sent()) == 2
+      and positions()[0].get("exit_reason") == "stop")
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+at("15:12")
+run(OL.tick())
+check("the desk's 15:12 square-off", len(ANGEL.sent()) == 2 and positions()[0].get("exit_reason") == "square_off")
+
+fresh()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+at("15:19")
+close_paper(pid)
+run(OL.tick())
+check("after 15:18 no exit order: Angel's own 15:20 square-off closes it", len(ANGEL.sent()) == 1)
+
+section("BROKER FIRST")
+
+fresh()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+ANGEL.hand_close("NIFTY15DEC2625650PE", 65, "SELL", 131.0)       # the owner sold it in the Angel app
+close_paper(pid)
+run(OL.tick())
+pos = positions()[0]
+check("Angel no longer holds it: NO exit order", len(ANGEL.sent()) == 1, ANGEL.sent()[1:])
+check("booked at Angel's own closing fill", pos["status"] == "CLOSED" and pos["exit_reason"] == "broker_squared_off"
+      and pos["exit_price"] == 131.0, (pos["status"], pos.get("exit_reason"), pos.get("exit_price")))
+
+fresh()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+ANGEL.hand["NIFTY15DEC2625650PE"] = -30      # Angel shows 35 where the desk holds 65
+close_paper(pid)
+run(OL.tick())
+pos = positions()[0]
+check("Angel disagrees: marked, and NO exit order", len(ANGEL.sent()) == 1 and pos["reconcile_status"] == "mismatch")
+
+section("ORDERS THAT DO NOT FILL, AND LOST REPLIES")
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+ANGEL.mode = "open"
+run(OL.tick())
+advance(10)
+run(OL.tick())
+check("not filled within 30 s: no cancel yet", ANGEL.sent("cancelOrder") == [])
+advance(25)
+run(OL.tick())
+check("after 30 s: cancelled", len(ANGEL.sent("cancelOrder")) == 1)
+run(OL.tick())
+pos = positions()[0]
+check("cancelled with nothing filled: VOID, no exit", pos["status"] == "VOID" and len(ANGEL.sent()) == 1)
+check("the claim says why", "not opened" in (OL.state_coll.docs[0].get("decision") or ""))
+
+fresh()
+on("AX-03|NIFTY", lots=2)
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+ANGEL.mode = "partial"
+run(OL.tick())
+advance(31)
+run(OL.tick())
+run(OL.tick())
+pos = positions()[0]
+check("half filled, then cancelled: OPEN with what filled", pos["status"] == "OPEN" and pos["qty_open"] == 65)
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+ANGEL.mode = "lost"                 # Angel took the order; the reply never came back
+run(OL.tick())
+ANGEL.mode = "complete"
+check("a lost reply: one order, and the position waits", len(ANGEL.sent()) == 1 and positions()[0]["status"] == "PENDING")
+run(OL.tick())
+pos = positions()[0]
+check("found by its tag in Angel's order book: OPEN, never sent twice", pos["status"] == "OPEN"
+      and pos["entry"]["order_id"] == "A1" and len(ANGEL.sent()) == 1)
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+ANGEL.mode = "lost"
+ANGEL.echo_tag = False              # an order book that does not echo the tag
+run(OL.tick())
+run(OL.tick())
+check("without the tag: found by its shape", positions()[0]["status"] == "OPEN" and len(ANGEL.sent()) == 1)
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+ANGEL.mode = "unreached"            # the request never got there
+run(OL.tick())
+ANGEL.mode = "complete"
+advance(60)
+run(OL.tick())
+check("not in the order book after 60 s: still waiting", positions()[0]["status"] == "PENDING")
+advance(61)
+run(OL.tick())
+check("not in the order book after 2 minutes: VOID, never re-sent", positions()[0]["status"] == "VOID"
+      and len(ANGEL.sent()) == 1)
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+ANGEL.mode = "refuse"
+run(OL.tick())
+run(OL.tick())
+check("Angel refuses the request: VOID at once, the claim says so, never retried",
+      positions()[0]["status"] == "VOID" and len(ANGEL.sent()) == 1
+      and "refused" in OL.state_coll.docs[0]["decision"])
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+ANGEL.mode = "rms_reject"
+run(OL.tick())
+run(OL.tick())
+check("Angel's RMS rejects the order: VOID with its text", positions()[0]["status"] == "VOID"
+      and "RMS" in positions()[0]["void_reason"])
+
+section("EXITS THAT DO NOT FILL, OR ARE REJECTED")
+
+fresh()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0, bid=119.5)
+run(OL.tick())
+run(OL.tick())
+ANGEL.mode = "open"
+close_paper(pid)
+run(OL.tick())
+advance(21)
+run(OL.tick())
+check("an exit not filled in 20 s is cancelled", len(ANGEL.sent("cancelOrder")) == 1)
+ANGEL.mode = "complete"
+run(OL.tick())
+run(OL.tick())
+ex = [o for o in ANGEL.sent() if o["transactiontype"] == "SELL"]
+check("then sent again, 2 points lower", len(ex) == 2 and float(ex[1]["price"]) < float(ex[0]["price"]),
+      [o["price"] for o in ex])
+check("and the position closes on that fill", positions()[0]["status"] == "CLOSED")
+
+fresh()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+ANGEL.mode = "refuse"
+close_paper(pid)
+run(OL.tick())
+run(OL.tick())
+check("an exit Angel refuses is not re-sent at once", len([o for o in ANGEL.sent() if o["transactiontype"] == "SELL"]) == 1)
+advance(31)
+ANGEL.mode = "complete"
+run(OL.tick())
+check("it is re-sent 30 s later", len([o for o in ANGEL.sent() if o["transactiontype"] == "SELL"]) == 2)
+
+section("THE COPY RULES")
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:35"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+check("a paper entry 25 minutes old: never copied", ANGEL.sent() == [])
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25710.0)             # 47 points against it: past half the 91-point stop distance
+quote("NIFTY15DEC2625700PE", 100.0)
+run(OL.tick())
+check("the price ran more than half the stop distance: waits, no claim", ANGEL.sent() == []
+      and OL.state_coll.docs == [])
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+check("back within it: copied", len(ANGEL.sent()) == 1)
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25638.0)
+run(OL.tick())
+check("already at the paper target: never copied", ANGEL.sent() == [] and len(OL.state_coll.docs) == 1)
+
+fresh()
+on("AX-03|NIFTY")
+ANGEL.cash = 5_000.0
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+check("not enough cash for the premium: no order, and the claim says so", ANGEL.sent() == []
+      and "needs about Rs" in OL.state_coll.docs[0]["decision"])
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+for d in OL.instruments_collection.docs:
+    if d["angel_tradingsymbol"] == "NIFTY15DEC2625650PE":
+        d["angel_tradingsymbol"] = "NIFTY15DEC2625700PE"
+run(OL.tick())
+check("a contract record that names another contract: no order", ANGEL.sent() == []
+      and "disagrees" in OL.state_coll.docs[0]["decision"])
+
+fresh()
+on("AX-03|NIFTY")
+at("10:00", day="2026-12-15")
+PAPER.premium_trades.docs.clear()
+_id = paper("AX-03", "NIFTY", "NIFTY", 1, 25663.45, 25600.0, 25688.45, epoch("09:58", day="2026-12-15"))
+PAPER.premium_trades.docs[-1]["date"] = "2026-12-15"
+index("NIFTY", 25660.0)
+quote("NIFTY22DEC2625650CE", 150.0)
+run(OL.tick())
+o = ANGEL.sent()[0] if ANGEL.sent() else {}
+check("on an expiry day: the next expiry's ATM call for a long", o.get("tradingsymbol") == "NIFTY22DEC2625650CE",
+      o.get("tradingsymbol"))
+
+fresh()
+on("G39-01|BANKNIFTY", lots=2)
+paper("G39-01", "BANKNIFTY", "BANKNIFTY", 1, 64228.45, 64070.4, 64268.45, epoch("09:59"), qty=60.0)
+index("BANKNIFTY", 64230.0)
+quote("BANKNIFTY29DEC2664200CE", 400.0)
+run(OL.tick())
+o = ANGEL.sent()[0] if ANGEL.sent() else {}
+check("Bank Nifty: the monthly ATM call, 100-point strikes, 2 lots of 30",
+      o.get("tradingsymbol") == "BANKNIFTY29DEC2664200CE" and o.get("quantity") == "60", o)
+
+section("THE STRADDLE: AT2-03 SELLS BOTH LEGS")
+
+fresh()
+on("AT2-03|NIFTY_OPTS")
+t0 = epoch("09:59", sec=2)
+ce = paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 CE", -1, 225.25, 332.96, None, t0)
+pe = paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 PE", -1, 100.40, 156.68, None, t0, qty=130.0)
+quote("NIFTY15DEC2625600CE", 226.0, bid=225.5, ask=226.5)
+quote("NIFTY15DEC2625600PE", 100.0, bid=99.5, ask=100.5)
+ANGEL.margin = 250_000.0
+run(OL.tick())
+check("margin above the cash: neither leg is sold", ANGEL.sent() == [] and len(ANGEL.margin_calls) == 1
+      and len(ANGEL.margin_calls[0]) == 2, ANGEL.margin_calls)
+check("both claims say why", all("margin" in d["decision"] for d in OL.state_coll.docs) and len(OL.state_coll.docs) == 2)
+
+fresh()
+on("AT2-03|NIFTY_OPTS")
+ce = paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 CE", -1, 225.25, 332.96, None, t0)
+pe = paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 PE", -1, 100.40, 156.68, None, t0, qty=130.0)
+quote("NIFTY15DEC2625600CE", 226.0, bid=225.5, ask=226.5)
+quote("NIFTY15DEC2625600PE", 100.0, bid=99.5, ask=100.5)
+ANGEL.cash = 300_000.0
+ANGEL.margin = 180_000.0
+run(OL.tick())
+sells = ANGEL.sent()
+check("enough margin: both legs SOLD, 1 lot each, limits under the bids",
+      len(sells) == 2 and all(o["transactiontype"] == "SELL" and o["quantity"] == "65" for o in sells)
+      and sells[0]["price"] == "220.95" and sells[1]["price"] == "97.50", [(o["tradingsymbol"], o["price"]) for o in sells])
+check("the margin was asked once, for both legs together", len(ANGEL.margin_calls) == 1
+      and {p["tradeType"] for p in ANGEL.margin_calls[0]} == {"SELL"})
+run(OL.tick())
+check("both legs OPEN", [p["status"] for p in positions()] == ["OPEN", "OPEN"])
+quote("NIFTY15DEC2625600CE", 340.0, bid=339.5, ask=340.5)       # the call through its paper stop
+run(OL.tick())
+buys = [o for o in ANGEL.sent() if o["transactiontype"] == "BUY"]
+check("the call's live price through its premium stop: bought back (3% over the offer)", len(buys) == 1
+      and buys[0]["tradingsymbol"] == "NIFTY15DEC2625600CE" and buys[0]["price"] == "350.75", buys)
+run(OL.tick())
+cpos = next(p for p in positions() if p["contract"]["option_type"] == "CE")
+check("a sold leg's P&L is entry minus exit, after charges", cpos["status"] == "CLOSED"
+      and abs(cpos["gross_pnl"] - (220.95 - 350.75) * 65) < 0.01 and cpos["realized_pnl"] < cpos["gross_pnl"])
+ppos = next(p for p in positions() if p["contract"]["option_type"] == "PE")
+check("the other leg stays open on its own paper trade", ppos["status"] == "OPEN")
+
+fresh()
+on("AT2-03|NIFTY_OPTS")
+paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 CE", -1, 225.25, 332.96, None, t0)
+paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 PE", -1, 100.40, 156.68, None, t0, qty=130.0)
+quote("NIFTY15DEC2625600CE", 226.0)
+quote("NIFTY15DEC2625600PE", 100.0)
+ANGEL.cash = 300_000.0
+ANGEL.margin = 180_000.0
+ANGEL.mode = "refuse"
+run(OL.tick())
+check("Angel refuses the first leg: the second is not sent", len(ANGEL.sent()) == 1
+      and any("another leg" in d["decision"] for d in OL.state_coll.docs))
+
+section("THE OWNER'S CONTROLS")
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+pid_ = positions()[0]["_id"]
+run(OL.request_close(pid_))
+check("Close: one SELL at once", len(ANGEL.sent()) == 2 and positions()[0]["exit_reason"] == "manual")
+try:
+    run(OL.request_close("OL-nope"))
+    check("Close on an unknown id is refused", False)
+except OL.OptionLiveError:
+    check("Close on an unknown id is refused", True)
+
+fresh()
+on("AX-03|NIFTY")
+on("UP-01|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+res = run(OL.close_all())
+s = run(OL.settings_map())
+check("Close all: every strategy OFF and every position sent its exit", not any(v["on"] for v in s.values())
+      and len(ANGEL.sent()) == 2 and res["positions"] == 1)
+
+fresh()
+on("AX-03|NIFTY")
+paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick(entries=False))
+check("a tick without entries (Main Control OFF) orders nothing new", ANGEL.sent() == [])
+at("15:01")
+run(OL.tick())
+check("past the 15:00 entry cutoff: nothing new", ANGEL.sent() == [])
+
+section("A POSITION LEFT FROM AN EARLIER DAY")
+
+fresh()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+check("set-up: one position open", positions()[0]["status"] == "OPEN" and len(ANGEL.sent()) == 1)
+close_paper(pid)
+at("09:20", day="2026-12-15")            # the next session; Angel squared it off at 15:20 yesterday
+run(OL.tick())
+pos = positions()[0]
+check("the next day: NO order for it (a sale would open a fresh short)", len(ANGEL.sent()) == 1, ANGEL.sent()[1:])
+check("closed in the ledger at the last price seen, marked for the contract note", pos["status"] == "CLOSED"
+      and pos["exit_reason"] == "broker_squared_off" and pos["reconcile_status"] == "needs_contract_note"
+      and pos["exit_price"] == 120.0, (pos["status"], pos.get("exit_reason"), pos.get("exit_price")))
+
+section("THE PAGE")
+
+fresh()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+quote("NIFTY15DEC2625650CE", 130.0)
+run(OL.tick())
+run(OL.tick())
+quote("NIFTY15DEC2625650PE", 140.0)
+close_paper(pid)
+run(OL.tick())
+run(OL.tick())
+sm = run(OL.summary())
+row = next(s for s in sm["strategies"] if s["book"] == "AX-03|NIFTY")
+check("the summary lists every strategy with its switch and lots", len(sm["strategies"]) == len(OL.PICKS)
+      and row["on"] is True and row["lots"] == 1)
+check("its real record: 1 trade, a win, net after charges", row["real"]["trades"] == 1 and row["real"]["wins"] == 1
+      and row["real"]["net_pnl"] > 0 and row["real"]["days"] == 1, row["real"])
+check("the cost of a lot is shown", (row.get("cost") or {}).get("lot_size") == 65
+      and (row.get("cost") or {}).get("premium_per_lot"), row.get("cost"))
+check("today's decision is listed", any(d["decision"] == "ordered" for d in sm["decisions"]))
+dd = run(OL.daily())
+check("the day's net P&L", len(dd) == 1 and dd[0]["date"] == "2026-12-14" and dd[0]["trades"] == 1)
+log = run(OL.order_log())
+check("the order log has every order", sum(1 for e in log if e["kind"] == "order") == 2)
+
+section("THE API")
+
+from fastapi import FastAPI  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.api.deps import get_current_user  # noqa: E402
+from app.api.routes import option_live as routes  # noqa: E402
+
+fresh()
+api = FastAPI()
+api.include_router(routes.router)
+api.dependency_overrides[get_current_user] = lambda: {"email": "test"}
+client = TestClient(api)
+r = client.post("/api/option-live/strategy", json={"book": "AX-03|NIFTY", "on": True})
+check("switching ON without the confirmation is refused", r.status_code == 400
+      and not run(OL.settings_map())["AX-03|NIFTY"]["on"], r.text[:120])
+r = client.post("/api/option-live/strategy", json={"book": "AX-03|NIFTY", "on": True, "confirm": "REAL MONEY"})
+check("with it, the strategy is ON", r.status_code == 200 and r.json()["on"] is True, r.text[:120])
+r = client.post("/api/option-live/strategy", json={"book": "AX-03|NIFTY", "on": False})
+check("switching OFF needs no confirmation", r.status_code == 200 and r.json()["on"] is False)
+r = client.post("/api/option-live/strategy", json={"book": "AX-03|NIFTY", "lots": OL.MAX_LOTS + 1})
+check("lots above the top are refused", r.status_code == 422)
+r = client.post("/api/option-live/close-all", json={})
+check("Close all without the confirmation is refused", r.status_code == 400)
+r = client.post("/api/option-live/positions/OL-none/close")
+check("Close on an unknown position is a 404", r.status_code == 404)
+r = client.get("/api/option-live/positions?status=open")
+check("positions read", r.status_code == 200 and r.json() == {"positions": []})
+
+section("MAIN CONTROL")
+
+from app.services import desk_switches as sw  # noqa: E402
+from app.services.module_registry import REGISTRY, is_exit, resolve  # noqa: E402
+
+check("the module is registered, drains, and is REAL MONEY", "option_live" in REGISTRY
+      and REGISTRY["option_live"].drains and "option_live" in sw.REAL_MONEY)
+check("its API resolves to it", resolve("/api/option-live/summary") == "option_live")
+check("Close and Close all pass while it is OFF", is_exit("POST", "/api/option-live/positions/OL-1/close")
+      and is_exit("POST", "/api/option-live/close-all"))
+check("switching a strategy on does not", not is_exit("POST", "/api/option-live/strategy"))
+
+print(f"\n{'ALL PASSED' if not FAILURES else f'{len(FAILURES)} FAILED: ' + '; '.join(FAILURES)}")
+sys.exit(1 if FAILURES else 0)

@@ -1,0 +1,1433 @@
+"""Indian Market Option Live Trading — REAL MONEY: Premium Strategies' Nifty and Bank Nifty books, copied into real
+NFO option orders on Angel One.
+
+Built 12 Dec 2026 at the owner's request ("create a module below the Delta Exchange Live Trading ... the Indian market
+option live trading ... live trading from the Angel One live data with the real money in Angel One, same like the
+Live Trading module"). The same day the owner chose its six strategies, each with its own On/Off switch and lots,
+like the Delta Exchange desk:
+
+    AT2-03  NIFTY_OPTS  VWAP straddle: the ATM straddle sold below its VWAP, bought back above it (AlgoTest)
+    AX-03   NIFTY       9:30-10:00 range break, fixed 25-point scalp (AbhishekXTrades)
+    FP-01   NIFTY       Spot touches the daily pivot, R1 or S1: 60-point bracket, ATM option proxy (FessorPro)
+    G39-01  BANKNIFTY   Morning reversal candle at a level, 5-minute index, to 12:00 (PKR Trading)
+    UP-01   NIFTY       The 9:15 open-price cross, out by 9:30, options with an index proxy (Upsurge Club)
+    TS-02   NIFTY       First 1-hour range sweep fade on 1-hour candles (The Trading School)
+
+None of them was tested for real money: the paper records are days to weeks long. Every strategy starts OFF and
+takes a real trade only after the owner switches it on.
+
+WHERE THE TRADES COME FROM. The Premium paper desk (premium-paper-service) writes each paper trade to `premium_trades`
+in the box's own MongoDB (premium_paper._database). This desk copies the trades the paper account took (qty > 0) of a
+switched-on book, entered today and still open. Its index group runs every 5 minutes, so a paper entry reaches this
+desk up to about 5 minutes after it was made; COPY_WINDOW_S allows for that, and a trade the price has run away from
+waits (more than MAX_DRIFT_R of its stop distance) or is skipped (beyond its stop, at its target).
+
+WHAT IS BOUGHT OR SOLD
+  * Index books (NIFTY, BANKNIFTY): the paper trades the index itself. A long buys the at-the-money CALL, a short the
+    at-the-money PUT, of the nearest expiry (the next one on an expiry day: SKIP_EXPIRY_DAY). The position follows
+    the paper trade's index stop and target on Angel's live index.
+  * Contract books (NIFTY_OPT bought, NIFTY_OPTS sold): the same contract as the paper trade, bought or sold, held to
+    the paper trade's premium stop and target on Angel's live option price. AT2-03's straddle is two paper trades,
+    one per leg; both are checked for margin together and sold together.
+  Every position also closes when its paper trade closes, when the paper trade disappears (MISSING_GRACE_S), at the
+  desk's own square-off (SQUARE_OFF_HHMM), or on the owner's Close.
+
+ORDERS. Angel One said in April 2026 that market orders are not allowed for API algos, so every order is a
+marketable LIMIT (ORDER_TYPE): a buy a little above the best offer, a sell a little below the best bid, at the
+contract's tick. An order not filled within its wait is cancelled; an entry is then given up (a partial fill is kept
+at what filled) and an exit is sent again at a fresh price. Every order carries its own `ordertag`, so an order whose
+reply was lost is found in Angel's order book rather than sent twice. Product INTRADAY: Angel squares F&O intraday
+positions off itself at 15:20, and this desk sends no exit after EXIT_LAST_HHMM; what Angel closes is booked at
+Angel's own fills (broker first, below).
+
+SAFETY
+  * Each strategy has its own switch and lots, saved in `option_live_settings`; all start OFF. Main Control's switch
+    for the module stops new entries (open positions are still managed to their exits).
+  * A claim per paper trade (`option_live_state`, "copy|<paper id>") is written BEFORE the order, so a paper trade is
+    never ordered twice: not by a restart, not by a retry.
+  * BROKER FIRST: Angel's own position book is read before exits. A contract Angel shows flat while the ledger holds
+    it was closed by Angel (its 15:20 square-off, or a margin call): it is booked at Angel's own closing fills and no
+    order is sent. Anything that does not add up is marked, and a marked position gets no automatic exit.
+  * Charges on every close: Angel's option rate card (angel_fees.option_round_trip), the contract note is the final
+    word.
+  * Money: a buy needs its premium in Angel's available cash; a sale needs the margin Angel's own calculator quotes.
+  * No daily loss stop and no automatic switch-off (the owner's standing rules). Warnings are shown instead.
+
+Collections: option_live_positions, option_live_state, option_live_settings, option_live_events (an order log).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import math
+import os
+import time
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from uuid import uuid4
+
+from app.core.db import db, instruments_collection
+from app.services.angel_client import AngelAPIError, angel_client
+from app.services.angel_fees import option_round_trip
+
+logger = logging.getLogger("option_live")
+
+IST = timezone(timedelta(hours=5, minutes=30))
+DESK = "option_live"                      # the Main Control key
+
+positions_coll = db["option_live_positions"]
+state_coll = db["option_live_state"]
+settings_coll = db["option_live_settings"]
+events_coll = db["option_live_events"]
+
+
+class OptionLiveError(RuntimeError):
+    """A request this desk refuses, with a reason the page can show."""
+
+
+# ── the strategies (the owner's 12 Dec 2026 list) ─────────────────────────────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class Pick:
+    acct: str            # the paper account (premium_trades.acct)
+    mkt: str             # its paper book's market (premium_trades.mkt)
+    name: str
+    channel: str = ""
+    added: str = "2026-12-12"
+
+    @property
+    def book(self) -> str:
+        return f"{self.acct}|{self.mkt}"
+
+    @property
+    def kind(self) -> str:
+        return MARKETS[self.mkt]["kind"]
+
+    @property
+    def underlying(self) -> str:
+        return MARKETS[self.mkt]["underlying"]
+
+
+MARKETS: dict[str, dict] = {
+    "NIFTY": {"kind": "index", "underlying": "NIFTY",
+              "label": "Nifty index signal: buys the ATM call (long) or put (short)"},
+    "BANKNIFTY": {"kind": "index", "underlying": "BANKNIFTY",
+                  "label": "Bank Nifty index signal: buys the ATM call (long) or put (short)"},
+    "NIFTY_OPT": {"kind": "contract", "underlying": "NIFTY",
+                  "label": "Nifty options bought: the paper trade's own contract"},
+    "NIFTY_OPTS": {"kind": "contract", "underlying": "NIFTY",
+                   "label": "Nifty options sold: the paper trade's own contracts (straddle legs sold together)"},
+}
+
+UNDERLYINGS: dict[str, dict] = {
+    "NIFTY": {"index_token": "99926000", "step": 50},
+    "BANKNIFTY": {"index_token": "99926009", "step": 100},
+}
+
+PICKS: tuple[Pick, ...] = (
+    Pick("AT2-03", "NIFTY_OPTS", "VWAP straddle: the ATM straddle sold on a 5-minute close of its combined premium "
+         "below its VWAP, bought back on a close above it, re-entered", "AlgoTest"),
+    Pick("AX-03", "NIFTY", "9:30-10:00 range break, fixed 25-point scalp", "AbhishekXTrades"),
+    Pick("FP-01", "NIFTY", "Spot touches the daily pivot, R1 or S1: 60-point OCO bracket (ATM option proxy), 1:1, "
+         "one a day", "FessorPro"),
+    Pick("G39-01", "BANKNIFTY", "Morning reversal candle at a level (5-minute index, to 12:00): previous close, the "
+         "day's open or a 500-point level, confirmed by the next close; 40 points", "PKR Trading"),
+    Pick("UP-01", "NIFTY", "The 9:15 open-price cross, out by 9:30 (options, index proxy)", "Upsurge Club"),
+    Pick("TS-02", "NIFTY", "First 1-hour range sweep fade on 1-hour candles", "The Trading School"),
+)
+PICKS_BY_BOOK: dict[str, Pick] = {p.book: p for p in PICKS}
+
+# ── settings ───────────────────────────────────────────────────────────────────────────────────────────────────────
+
+TICK_S = float(os.getenv("OPTION_LIVE_TICK_S", "10"))
+START_DELAY_S = 60.0
+SESSION = ("09:15", "15:30")                      # IST: the loop works only in these hours of a trading day
+ENTRY_CUTOFF_HHMM = os.getenv("OPTION_LIVE_ENTRY_CUTOFF", "15:00")
+SQUARE_OFF_HHMM = os.getenv("OPTION_LIVE_SQUARE_OFF", "15:12")
+EXIT_LAST_HHMM = "15:18"                          # no exit order after this: Angel squares F&O intraday off at 15:20
+COPY_WINDOW_S = float(os.getenv("OPTION_LIVE_COPY_WINDOW_S", "1200"))
+MAX_DRIFT_R = 0.5
+MISSING_GRACE_S = 300.0
+ENTRY_WAIT_S = float(os.getenv("OPTION_LIVE_ENTRY_WAIT_S", "30"))
+EXIT_WAIT_S = float(os.getenv("OPTION_LIVE_EXIT_WAIT_S", "20"))
+CANCEL_RESEND_S = 15.0
+UNKNOWN_GRACE_S = 120.0                           # an order whose reply was lost, looked for in the order book this long
+EXIT_RETRY_S = 30.0                               # after Angel rejects an exit
+BROKER_CHECK_S = 30.0
+ENTRY_PAD = 0.02                                  # a buy's limit 2% above the best offer, a sale's 2% below the bid
+EXIT_PAD, EXIT_PAD_STEP, EXIT_PAD_MAX = 0.03, 0.02, 0.15
+ORDER_TYPE = os.getenv("OPTION_LIVE_ORDER_TYPE", "LIMIT").strip().upper()
+PRODUCT = "INTRADAY"
+MAX_LOTS = int(os.getenv("OPTION_LIVE_MAX_LOTS", "20"))      # the stepper's top: one order stays under the freeze qty
+SKIP_EXPIRY_DAY = os.getenv("OPTION_LIVE_SKIP_EXPIRY_DAY", "on").strip().lower() not in ("off", "0", "false", "no")
+COSTS_TTL_S = 120.0
+FUNDS_TTL_S = 20.0
+PAPER_STATS_TTL_S = 300.0
+
+ORDER_PATH = "/rest/secure/angelbroking/order/v1/placeOrder"
+CANCEL_PATH = "/rest/secure/angelbroking/order/v1/cancelOrder"
+
+LIVE = ("PENDING", "OPEN")                        # statuses this desk still manages
+TERMINAL = ("complete", "rejected", "cancelled", "canceled")
+
+_lock = asyncio.Lock()                            # every order decision runs under it: never two exits for one position
+_broker_at = -1e9
+_waiting: dict[str, str] = {}                     # paper trade id -> why its copy is still waiting (this process)
+_expiry_cache: dict[str, tuple[float, list[str]]] = {}
+_costs_cache: dict = {"at": -1e9, "data": None}
+_funds_cache: dict = {"at": -1e9, "data": None}
+_paper_cache: dict = {"at": -1e9, "data": None}
+_last_tick: dict = {}
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _ist() -> datetime:
+    return datetime.now(IST)
+
+
+def _mono() -> float:
+    return time.monotonic()
+
+
+def _today() -> str:
+    return _ist().date().isoformat()
+
+
+def _aware(x):
+    if isinstance(x, datetime) and x.tzinfo is None:
+        return x.replace(tzinfo=timezone.utc)
+    return x
+
+
+def _iso(x) -> str | None:
+    x = _aware(x)
+    return x.isoformat() if isinstance(x, datetime) else None
+
+
+def _clamp_lots(v) -> int:
+    try:
+        n = int(v)
+    except (TypeError, ValueError):
+        return 1
+    return min(MAX_LOTS, max(1, n))
+
+
+# ── contracts and prices ─────────────────────────────────────────────────────────────────────────────────────────
+
+_MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+
+
+def angel_symbol(under: str, expiry: str, strike: float, opt: str) -> str:
+    """Angel's NFO trading symbol: NIFTY + 15DEC26 + 25600 + CE."""
+    d = date.fromisoformat(expiry)
+    k = float(strike)
+    ks = str(int(k)) if k.is_integer() else f"{k:g}"
+    return f"{under}{d.day:02d}{_MONTHS[d.month - 1]}{d.year % 100:02d}{ks}{opt}"
+
+
+def parse_paper_symbol(sym: str) -> tuple[str, str, float, str] | None:
+    """'NIFTY 15DEC26 25600 CE' -> ('NIFTY', '2026-12-15', 25600.0, 'CE'); None for anything else."""
+    parts = str(sym or "").split()
+    if len(parts) != 4 or parts[3] not in ("CE", "PE"):
+        return None
+    try:
+        exp = datetime.strptime(parts[1].title(), "%d%b%y").date().isoformat()
+        strike = float(parts[2])
+    except ValueError:
+        return None
+    return parts[0], exp, strike, parts[3]
+
+
+def atm_strike(spot: float, step: int) -> float:
+    return float(math.floor(spot / step + 0.5) * step)
+
+
+def _tick_round(px: float, tick: float, up: bool) -> float:
+    tick = tick if tick and tick > 0 else 0.05
+    n = px / tick
+    n = math.ceil(n - 1e-9) if up else math.floor(n + 1e-9)
+    return round(max(n, 1) * tick, 2)
+
+
+def order_limit(side: str, q: dict | None, tick: float, pad: float) -> float | None:
+    """A marketable limit: a buy `pad` above the best offer (else the last trade), a sale `pad` below the best bid."""
+    if not q:
+        return None
+    if side == "BUY":
+        ref = q.get("ask") or q.get("ltp")
+        return _tick_round(float(ref) * (1 + pad), tick, up=True) if ref else None
+    ref = q.get("bid") or q.get("ltp")
+    return _tick_round(float(ref) * (1 - pad), tick, up=False) if ref else None
+
+
+async def _expiries(under: str) -> list[str]:
+    hit = _expiry_cache.get(under)
+    if hit and _mono() - hit[0] < 600:
+        return hit[1]
+    vals = await instruments_collection.distinct(
+        "expiry", {"asset_class": "INDEX_OPTION", "underlying_symbol": under})
+    out = sorted(v for v in vals if isinstance(v, str))
+    _expiry_cache[under] = (_mono(), out)
+    return out
+
+
+async def pick_expiry(under: str, today: str) -> str | None:
+    """The nearest listed expiry; on an expiry day the next one (SKIP_EXPIRY_DAY)."""
+    ahead = [e for e in await _expiries(under) if e >= today]
+    if SKIP_EXPIRY_DAY and ahead and ahead[0] == today:
+        ahead = ahead[1:]
+    return ahead[0] if ahead else None
+
+
+async def find_contract(under: str, expiry: str, strike: float, opt: str) -> tuple[dict | None, str | None]:
+    """The contract record with its Angel token, or (None, why)."""
+    doc = await instruments_collection.find_one({
+        "asset_class": "INDEX_OPTION", "underlying_symbol": under, "expiry": expiry,
+        "strike": float(strike), "option_type": opt})
+    want = angel_symbol(under, expiry, strike, opt)
+    if not doc:
+        return None, f"no contract record for {want}"
+    if not doc.get("angel_token"):
+        return None, f"{want} has no Angel token yet (the instrument sync stamps it)"
+    ts = str(doc.get("angel_tradingsymbol") or "")
+    if ts and ts != want:
+        # The record's token belongs to some other contract: ordering it would trade the wrong thing.
+        return None, f"the contract record disagrees: wanted {want}, Angel's symbol on file is {ts}"
+    lot = int(doc.get("lot_size") or 0)
+    if lot <= 0:
+        return None, f"{want} has no lot size on file"
+    return {"tradingsymbol": want, "token": str(doc["angel_token"]),
+            "exchange": doc.get("angel_exchange") or "NFO", "underlying": under, "expiry": expiry,
+            "strike": float(strike), "option_type": opt, "lot_size": lot,
+            "tick_size": float(doc.get("tick_size") or 0.05)}, None
+
+
+async def _quotes(nfo_tokens=(), unders=()) -> dict[str, dict]:
+    """Angel FULL quotes: {token: {ltp, bid, ask, ...}}; index tokens for the underlyings."""
+    req: dict[str, list[str]] = {}
+    nfo = sorted({str(t) for t in nfo_tokens if t})
+    idx = sorted({UNDERLYINGS[u]["index_token"] for u in unders if u in UNDERLYINGS})
+    if nfo:
+        req["NFO"] = nfo
+    if idx:
+        req["NSE"] = idx
+    if not req:
+        return {}
+    return await angel_client.full_quote(req) or {}
+
+
+def _index_ltp(quotes: dict, under: str) -> float | None:
+    q = quotes.get(UNDERLYINGS.get(under, {}).get("index_token", ""))
+    v = float((q or {}).get("ltp") or 0.0)
+    return v or None
+
+
+# ── Angel calls ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+async def _event(kind: str, **kw) -> None:
+    try:
+        await events_coll.insert_one({"at": _now(), "kind": kind, **kw})
+    except Exception:  # noqa: BLE001 - the log never stops an order decision
+        logger.exception("[option_live] could not write the order log")
+
+
+async def _send(contract: dict, side: str, qty: int, limit: float | None, purpose: str, pos_id: str) -> dict:
+    """Send ONE real order. state: 'placed' (Angel gave an order id), 'rejected' (Angel refused the request: no order
+    exists) or 'unknown' (the reply was lost: the order is looked for by its tag in Angel's order book)."""
+    tag = "OL" + uuid4().hex[:10].upper()
+    payload = {
+        "variety": "NORMAL", "tradingsymbol": contract["tradingsymbol"], "symboltoken": str(contract["token"]),
+        "transactiontype": side, "exchange": contract.get("exchange") or "NFO", "ordertype": ORDER_TYPE,
+        "producttype": PRODUCT, "duration": "DAY",
+        "price": f"{limit:.2f}" if ORDER_TYPE == "LIMIT" and limit else "0",
+        "squareoff": "0", "stoploss": "0", "quantity": str(int(qty)), "ordertag": tag,
+    }
+    rec = {"tag": tag, "side": side, "qty": int(qty), "limit": limit, "placed_at": _now(), "order_id": None,
+           "status": None, "filled": 0, "avg": 0.0, "cancel_sent_at": None, "error": None}
+    try:
+        body = await angel_client._post(ORDER_PATH, payload)
+    except AngelAPIError as exc:
+        msg = str(exc)
+        # "Angel error: ..." is Angel's own status:false reply: the request was refused and no order exists. Anything
+        # else (a non-JSON reply, a gateway error) may have reached Angel after all.
+        rec.update(state="rejected" if msg.startswith("Angel error:") else "unknown", error=msg[:200])
+    except Exception as exc:  # noqa: BLE001
+        rec.update(state="unknown", error=f"{type(exc).__name__}: {exc}"[:200])
+    else:
+        oid = ((body or {}).get("data") or {}).get("orderid") if isinstance(body, dict) else None
+        if oid:
+            rec.update(state="placed", order_id=str(oid))
+        else:
+            rec.update(state="unknown", error=f"no order id in Angel's reply: {str(body)[:150]}")
+    await _event("order", purpose=purpose, position_id=pos_id, tradingsymbol=contract["tradingsymbol"],
+                 side=side, qty=int(qty), limit=limit, order_type=ORDER_TYPE, state=rec["state"],
+                 order_id=rec["order_id"], tag=tag, error=rec["error"])
+    level = logging.WARNING if rec["state"] == "placed" else logging.ERROR
+    logger.log(level, "[option_live] REAL %s %s %s x%s @%s: %s %s", purpose, side, contract["tradingsymbol"], qty,
+               limit, rec["state"], rec["order_id"] or rec["error"] or "")
+    return rec
+
+
+async def _cancel(order_id: str, pos_id: str) -> bool:
+    try:
+        await angel_client._post(CANCEL_PATH, {"variety": "NORMAL", "orderid": str(order_id)})
+        ok, err = True, None
+    except Exception as exc:  # noqa: BLE001 - the order is looked at again on the next tick
+        ok, err = False, str(exc)[:200]
+    await _event("cancel", position_id=pos_id, order_id=str(order_id), ok=ok, error=err)
+    return ok
+
+
+async def account_funds(force: bool = False) -> dict:
+    """Angel's RMS funds, read fresh before every entry (force) and cached briefly for the page."""
+    if not force and _funds_cache["data"] and _mono() - _funds_cache["at"] < FUNDS_TTL_S:
+        return _funds_cache["data"]
+    err = None
+    for attempt in range(2):
+        try:
+            f = await angel_client.funds()
+            data = {"ok": True, "available": float(f.get("availablecash") or 0.0),
+                    "net": float(f.get("net") or 0.0), "utilised": float(f.get("utiliseddebits") or 0.0),
+                    "m2m_realized": float(f.get("m2mrealized") or 0.0),
+                    "m2m_unrealized": float(f.get("m2munrealized") or 0.0), "at": _iso(_now())}
+            break
+        except Exception as exc:  # noqa: BLE001
+            err = exc
+            if attempt == 0:
+                await asyncio.sleep(0.5)
+    else:
+        data = {"ok": False, "available": 0.0, "net": 0.0, "error": str(err)[:160], "at": _iso(_now())}
+    _funds_cache.update(at=_mono(), data=data)
+    return data
+
+
+async def sell_margin(legs: list[tuple[dict, int]]) -> float | None:
+    """Angel's own margin for selling these legs together ((contract, qty) pairs); None when it cannot be read."""
+    positions = [{"exchange": c.get("exchange") or "NFO", "qty": int(q), "price": 0, "productType": PRODUCT,
+                  "token": str(c["token"]), "tradeType": "SELL", "orderType": "MARKET"} for c, q in legs]
+    try:
+        got = float(await angel_client.margin_batch(positions))
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("[option_live] Angel margin calculator failed: %s", exc)
+        return None
+    # A throttled calculator answers 0, which can never be true for a sold option.
+    return got if got > 0 else None
+
+
+# ── the paper desk ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+def _paper_db():
+    """The box's local MongoDB that holds the Premium paper desk; None when not configured."""
+    from app.api.routes.premium_paper import _database
+    return _database()
+
+
+def _paper_view(t: dict) -> dict:
+    return {"id": t["_id"], "acct": t.get("acct"), "mkt": t.get("mkt"), "sym": t.get("sym"),
+            "side": int(t.get("side") or 0), "entry": float(t.get("entry") or 0.0),
+            "stop": float(t.get("stop") or 0.0), "target": float(t.get("target") or 0.0) or None,
+            "entry_t": int(t.get("entry_t") or 0), "setup": t.get("setup"), "date": t.get("date")}
+
+
+async def _paper_entries(books: set[str], since_t: int) -> list[dict]:
+    pdb = _paper_db()
+    if pdb is None:
+        raise OptionLiveError("the Premium paper desk's database is not configured (FACTORY_MONGO_URL)")
+    accts = sorted({b.split("|", 1)[0] for b in books})
+    q = {"acct": {"$in": accts}, "date": _today(), "open": True, "qty": {"$gt": 0}, "entry_t": {"$gte": since_t}}
+    out = [_paper_view(t) async for t in pdb.premium_trades.find(q) if f"{t.get('acct')}|{t.get('mkt')}" in books]
+    out.sort(key=lambda t: (t["entry_t"], t["id"]))
+    return out
+
+
+async def _paper_status(ids: list[str]) -> tuple[dict[str, str], set[str]]:
+    """(closed paper trades with their reason, every id the paper desk still has). Raises when unreadable."""
+    pdb = _paper_db()
+    if pdb is None:
+        raise OptionLiveError("the Premium paper desk's database is not configured")
+    closed: dict[str, str] = {}
+    seen: set[str] = set()
+    async for t in pdb.premium_trades.find({"_id": {"$in": list(ids)}}, {"open": 1, "reason": 1}):
+        seen.add(t["_id"])
+        if not t.get("open"):
+            closed[t["_id"]] = t.get("reason") or "closed"
+    return closed, seen
+
+
+def copy_check(paper: dict, x: float | None, now_utc: datetime) -> tuple[str | None, bool]:
+    """(why not, final) for copying a paper trade at live level `x` (the index for an index book, the option price for
+    a contract book). (None, True) = copy it. A final reason is recorded once; a passing one is retried each tick while
+    the paper entry is younger than COPY_WINDOW_S."""
+    side, entry, stop, target = paper["side"], paper["entry"], paper["stop"], paper["target"]
+    if side not in (1, -1) or entry <= 0 or stop <= 0 or entry == stop:
+        return "the paper trade has no usable side, entry or stop", True
+    age = now_utc.timestamp() - paper["entry_t"]
+    if age > COPY_WINDOW_S:
+        return f"the paper entry is more than {COPY_WINDOW_S / 60:.0f} minutes old", True
+    if not x:
+        return "no live price yet", False
+    if side * (x - stop) <= 0:
+        return "the price is already beyond the paper stop", True
+    if target and side * (x - target) >= 0:
+        return "the price is already at the paper target", True
+    if abs(x - entry) > MAX_DRIFT_R * abs(entry - stop):
+        return f"the price has moved more than {MAX_DRIFT_R:g} of the stop distance since the paper entry", False
+    return None, True
+
+
+# ── settings (the page's switches and lots) ───────────────────────────────────────────────────────────────────────
+
+
+async def settings_map() -> dict[str, dict]:
+    out = {p.book: {"on": False, "lots": 1, "updated_at": None} for p in PICKS}
+    async for s in settings_coll.find({"_id": {"$in": list(out)}}):
+        cur = out.get(s["_id"])
+        if cur is not None:
+            cur.update(on=bool(s.get("on")), lots=_clamp_lots(s.get("lots", 1)), updated_at=_iso(s.get("updated_at")))
+    return out
+
+
+async def set_strategy(book: str, on: bool | None = None, lots: int | None = None) -> dict:
+    if book not in PICKS_BY_BOOK:
+        raise OptionLiveError(f"{book} is not one of this desk's strategies")
+    upd: dict = {"updated_at": _now()}
+    if on is not None:
+        upd["on"] = bool(on)
+    if lots is not None:
+        if int(lots) != lots or not 1 <= int(lots) <= MAX_LOTS:
+            raise OptionLiveError(f"lots must be a whole number from 1 to {MAX_LOTS}")
+        upd["lots"] = int(lots)
+    await settings_coll.update_one({"_id": book}, {"$set": upd}, upsert=True)
+    await _event("setting", book=book, on=upd.get("on"), lots=upd.get("lots"))
+    logger.warning("[option_live] %s: %s", book, {k: v for k, v in upd.items() if k != "updated_at"})
+    return (await settings_map())[book]
+
+
+# ── the tick: orders, broker, exits, entries ──────────────────────────────────────────────────────────────────────
+
+
+async def open_count() -> int:
+    """Main Control's probe: positions this desk still manages."""
+    return int(await positions_coll.count_documents({"status": {"$in": list(LIVE)}}))
+
+
+async def _live_positions() -> list[dict]:
+    return [p async for p in positions_coll.find({"status": {"$in": list(LIVE)}})]
+
+
+async def _save(pos: dict, **fields) -> None:
+    fields["updated_at"] = _now()
+    pos.update(fields)
+    await positions_coll.update_one({"_id": pos["_id"]}, {"$set": fields})
+
+
+def _find_order(rec: dict, by_id: dict, by_tag: dict, book: list, linked: set, tsym: str) -> dict | None:
+    if rec.get("order_id"):
+        return by_id.get(str(rec["order_id"]))
+    o = by_tag.get(rec["tag"])
+    if o:
+        return o
+    # The order book may not echo the tag: a lone order of ours in shape (contract, side, size, price), not
+    # linked to any position, is taken as it.
+    cands = [o for o in book
+             if str(o.get("tradingsymbol") or "") == tsym
+             and str(o.get("transactiontype") or "").upper() == rec["side"]
+             and int(float(o.get("quantity") or 0)) == rec["qty"]
+             and rec.get("limit") is not None and abs(float(o.get("price") or 0) - float(rec["limit"])) < 1e-6
+             and str(o.get("orderid") or "") not in linked]
+    return cands[0] if len(cands) == 1 else None
+
+
+def _ob(o: dict) -> tuple[str, int, float, str]:
+    st = str(o.get("status") or o.get("orderstatus") or "").strip().lower()
+    filled = int(float(o.get("filledshares") or 0))
+    if st == "complete" and filled <= 0:
+        filled = int(float(o.get("quantity") or 0))
+    return st, filled, float(o.get("averageprice") or 0.0), str(o.get("text") or "")[:160]
+
+
+async def _sync_orders(live: list[dict]) -> dict:
+    """Bring every working order of ours up to date from Angel's order book: fills, rejections, cancels, waits."""
+    need = [p for p in live if p["status"] == "PENDING" or p.get("exit_working")]
+    if not need:
+        return {"checked": 0}
+    try:
+        book = list(await angel_client.order_book() or [])
+    except Exception as exc:  # noqa: BLE001 - nothing is decided without the book; the next tick reads again
+        return {"checked": len(need), "error": f"order book unavailable: {exc}"[:200]}
+    by_id = {str(o.get("orderid")): o for o in book if o.get("orderid")}
+    by_tag = {str(o.get("ordertag")): o for o in book if o.get("ordertag")}
+    linked: set[str] = set()
+    async for p in positions_coll.find({"opened_on": _today()}):
+        for rec in [p.get("entry") or {}, *(p.get("exit_orders") or [])]:
+            if rec.get("order_id"):
+                linked.add(str(rec["order_id"]))
+    out = {"checked": len(need), "filled": 0, "void": 0, "closed": 0, "cancels": 0}
+    now = _now()
+    for p in need:
+        tsym = p["contract"]["tradingsymbol"]
+        if p["status"] == "PENDING":
+            e = dict(p["entry"])
+            o = _find_order(e, by_id, by_tag, book, linked, tsym)
+            if o is None:
+                if not e.get("order_id") and (now - _aware(e["placed_at"])).total_seconds() >= UNKNOWN_GRACE_S:
+                    await _void(p, e, f"no order with tag {e['tag']} reached Angel (its order book, "
+                                      f"{UNKNOWN_GRACE_S:.0f} s after sending)")
+                    out["void"] += 1
+                continue
+            st, filled, avg, text = _ob(o)
+            e.update(order_id=str(o.get("orderid")), status=st, filled=filled, avg=avg, text=text)
+            linked.add(e["order_id"])
+            if st in TERMINAL:
+                if filled > 0:
+                    await _opened(p, e, filled, avg)
+                    out["filled"] += 1
+                else:
+                    await _void(p, e, f"Angel {st} the entry order" + (f": {text}" if text else "")
+                                + ("" if st == "rejected" else f" (not filled at the limit {e.get('limit')})"))
+                    out["void"] += 1
+                continue
+            waited = (now - _aware(e["placed_at"])).total_seconds() >= ENTRY_WAIT_S
+            if (waited or p.get("close_requested")) and _cancel_due(e, now):
+                e["cancel_sent_at"] = now
+                e["cancel_ok"] = await _cancel(e["order_id"], p["_id"])
+                out["cancels"] += 1
+            await _save(p, entry=e)
+            continue
+        # an exit order is working
+        orders = [dict(x) for x in p.get("exit_orders") or []]
+        x = orders[-1]
+        o = _find_order(x, by_id, by_tag, book, linked, tsym)
+        if o is None:
+            if not x.get("order_id") and (now - _aware(x["placed_at"])).total_seconds() >= UNKNOWN_GRACE_S:
+                x.update(status="not found", error=(x.get("error") or "") + " | not in Angel's order book")
+                await _save(p, exit_orders=orders, exit_working=False)
+            continue
+        st, filled, avg, text = _ob(o)
+        x.update(order_id=str(o.get("orderid")), status=st, filled=filled, avg=avg, text=text)
+        linked.add(x["order_id"])
+        if st in TERMINAL:
+            fills = list(p.get("exit_fills") or [])
+            if filled > 0:
+                fills.append({"qty": filled, "price": avg, "order_id": x["order_id"]})
+            qty_open = int(p["qty_open"]) - filled
+            upd: dict = {"exit_orders": orders, "exit_fills": fills, "exit_working": False, "qty_open": qty_open}
+            if st == "rejected":
+                upd.update(exit_rejects=int(p.get("exit_rejects") or 0) + 1, last_exit_error=text or "rejected",
+                           next_exit_at=now + timedelta(seconds=EXIT_RETRY_S))
+            await _save(p, **upd)
+            if qty_open <= 0:
+                await _book_close(p, basis="Angel's fills of this desk's exit orders")
+                out["closed"] += 1
+            continue
+        if (now - _aware(x["placed_at"])).total_seconds() >= EXIT_WAIT_S and _cancel_due(x, now):
+            x["cancel_sent_at"] = now
+            x["cancel_ok"] = await _cancel(x["order_id"], p["_id"])
+            out["cancels"] += 1
+        await _save(p, exit_orders=orders)
+    return out
+
+
+def _cancel_due(rec: dict, now: datetime) -> bool:
+    sent = _aware(rec.get("cancel_sent_at"))
+    return sent is None or (now - sent).total_seconds() >= CANCEL_RESEND_S
+
+
+async def _opened(p: dict, e: dict, filled: int, avg: float) -> None:
+    price = avg or float(e.get("limit") or 0.0)
+    await _save(p, entry=e, status="OPEN", qty_open=int(filled), qty=int(filled), entry_price=round(price, 2),
+                entry_basis="Angel's average fill" if avg else "the order's limit (Angel showed no average)",
+                filled_at=_now(), premium=round(price * filled, 2))
+    await _event("filled", position_id=p["_id"], qty=int(filled), price=round(price, 2), order_id=e.get("order_id"))
+
+
+async def _void(p: dict, e: dict, why: str) -> None:
+    await _save(p, entry=e, status="VOID", exit_reason="entry_not_filled", void_reason=why[:240], qty_open=0,
+                realized_pnl=0.0, gross_pnl=0.0, fees=0.0, closed_at=_now(), closed_on=_today())
+    await _decide(p.get("claim"), f"not opened: {why}"[:240])
+    logger.error("[option_live] %s %s voided: %s", p.get("book"), p["contract"]["tradingsymbol"], why)
+
+
+def _charges(leg: str, entry: float, exit_: float, qty: int) -> dict:
+    """Gross, Angel's charges and net for one round trip; a sale's legs are the other way round (STT on the sale)."""
+    sign = 1 if leg == "BUY" else -1
+    gross = round(sign * (exit_ - entry) * qty, 2)
+    buy_px, sell_px = (entry, exit_) if leg == "BUY" else (exit_, entry)
+    fb = option_round_trip(buy_px, sell_px, lots=int(qty), lot_size=1)
+    return {"gross_pnl": gross, "fees": round(fb.total, 2), "fee_breakdown": fb.as_dict(),
+            "realized_pnl": round(gross - fb.total, 2), "charges_basis": "rate_card"}
+
+
+async def _book_close(p: dict, basis: str, reason: str | None = None) -> None:
+    fills = p.get("exit_fills") or []
+    q = sum(int(f["qty"]) for f in fills)
+    px = sum(float(f["price"]) * int(f["qty"]) for f in fills) / q if q else float(p.get("ltp") or 0.0)
+    money = _charges(p["leg"], float(p["entry_price"]), px, int(p["qty"]))
+    await _save(p, status="CLOSED", qty_open=0, exit_price=round(px, 2), exit_basis=basis,
+                exit_reason=reason or p.get("exit_reason") or "closed", unrealized_pnl=0.0,
+                closed_at=_now(), closed_on=_today(), **money)
+    await _event("closed", position_id=p["_id"], price=round(px, 2), reason=p["exit_reason"],
+                 net=money["realized_pnl"])
+    logger.warning("[option_live] CLOSED %s %s x%s @%.2f (%s): net %.2f after %.2f charges", p.get("book"),
+                   p["contract"]["tradingsymbol"], p["qty"], px, p["exit_reason"], money["realized_pnl"],
+                   money["fees"])
+
+
+async def _reconcile_broker(force: bool = False) -> dict:
+    """Bring OPEN positions in line with Angel's own position book. Never sends an order."""
+    global _broker_at
+    live = await _live_positions()
+    rows = [p for p in live if p["status"] == "OPEN" and not p.get("exit_working") and int(p.get("qty_open") or 0) > 0]
+    if not rows:
+        return {"checked": 0}
+    if not force and _mono() - _broker_at < BROKER_CHECK_S:
+        return {"checked": 0, "throttled": True}
+    _broker_at = _mono()
+    busy = {p["contract"]["tradingsymbol"] for p in live if p["status"] == "PENDING" or p.get("exit_working")}
+    try:
+        book = list(await angel_client.broker_positions() or [])
+    except Exception as exc:  # noqa: BLE001
+        return {"checked": len(rows), "error": f"position book unavailable: {exc}"[:200]}
+    if not book:
+        return {"checked": len(rows), "note": "empty position book; nothing inferred"}
+    net: dict[str, int] = {}
+    for b in book:
+        if str(b.get("producttype") or "").upper() not in ("INTRADAY", "MIS"):
+            continue
+        ts = str(b.get("tradingsymbol") or "")
+        net[ts] = net.get(ts, 0) + int(float(b.get("netqty") or 0))
+    ours: dict[str, list[dict]] = {}
+    for p in rows:
+        ours.setdefault(p["contract"]["tradingsymbol"], []).append(p)
+    out = {"checked": len(rows), "closed_by_broker": 0, "mismatch": 0, "net": net}
+    trades = None
+    for ts, group in ours.items():
+        if ts in busy or ts not in net:
+            continue
+        legs = {p["leg"] for p in group}
+        ledger = sum(int(p["qty_open"]) * (1 if p["leg"] == "BUY" else -1) for p in group)
+        if net[ts] == ledger:
+            for p in group:
+                if p.get("reconcile_status") == "mismatch":
+                    await _save(p, reconcile_status="ok", reconcile_note=None)
+            continue
+        if net[ts] == 0 and len(legs) == 1:
+            close_side = "SELL" if ledger > 0 else "BUY"
+            if trades is None:
+                try:
+                    trades = list(await angel_client.trade_book() or [])
+                except Exception:  # noqa: BLE001
+                    trades = []
+            known = {str(r.get("order_id")) for p in group
+                     for r in [p.get("entry") or {}, *(p.get("exit_orders") or [])] if r.get("order_id")}
+            fills = [t for t in trades if str(t.get("tradingsymbol") or "") == ts
+                     and str(t.get("transactiontype") or "").upper() == close_side
+                     and str(t.get("orderid") or "") not in known]
+            qty = sum(float(t.get("fillsize") or 0) for t in fills)
+            if qty <= 0:
+                for p in group:
+                    await _save(p, reconcile_status="mismatch",
+                                reconcile_note="Angel is flat but its trade book shows no closing fill")
+                    out["mismatch"] += 1
+                continue
+            px = sum(float(t.get("fillprice") or 0) * float(t.get("fillsize") or 0) for t in fills) / qty
+            for p in group:
+                fl = list(p.get("exit_fills") or [])
+                fl.append({"qty": int(p["qty_open"]), "price": round(px, 2), "order_id": "broker"})
+                await _save(p, exit_fills=fl)
+                await _book_close(p, basis=f"Angel's own closing fills ({int(qty)} qty)", reason="broker_squared_off")
+                out["closed_by_broker"] += 1
+            continue
+        why = f"Angel's net {net[ts]:+d} vs this desk's {ledger:+d} in {ts}"
+        for p in group:
+            if p.get("reconcile_status") != "mismatch":
+                await _event("mismatch", position_id=p["_id"], note=why)
+            await _save(p, reconcile_status="mismatch", reconcile_note=why)
+            out["mismatch"] += 1
+    return out
+
+
+def _exit_reason(p: dict, quotes: dict, closed: dict, seen: set | None, now_ist: datetime) -> tuple[str | None, dict]:
+    """(why this position must close now, fields to save)."""
+    save: dict = {}
+    if p.get("close_requested"):
+        return "manual", save
+    if now_ist.strftime("%H:%M") >= SQUARE_OFF_HHMM:
+        return "square_off", save
+    pid = p["paper_id"]
+    if pid in closed:
+        return f"paper_{closed[pid]}", save
+    if seen is not None:
+        if pid not in seen:
+            since = _aware(p.get("paper_missing_since"))
+            if since is None:
+                save["paper_missing_since"] = _now()
+            elif (_now() - since).total_seconds() >= MISSING_GRACE_S:
+                return "paper_gone", save
+        elif p.get("paper_missing_since"):
+            save["paper_missing_since"] = None
+    paper = p["paper"]
+    if p["basis"] == "index":
+        x = _index_ltp(quotes, p["underlying"])
+    else:
+        x = float((quotes.get(p["contract"]["token"]) or {}).get("ltp") or 0.0) or None
+    if x:
+        side, stop, target = paper["side"], paper["stop"], paper["target"]
+        if side * (x - stop) <= 0:
+            return "stop", save
+        if target and side * (x - target) >= 0:
+            return "target", save
+    return None, save
+
+
+async def _manage(quotes: dict) -> dict:
+    live = await _live_positions()
+    rows = [p for p in live if p["status"] == "OPEN" and not p.get("exit_working") and int(p.get("qty_open") or 0) > 0]
+    out = {"exits_sent": 0, "held": []}
+    if not rows:
+        return out
+    try:
+        closed, seen = await _paper_status([p["paper_id"] for p in rows])
+    except Exception as exc:  # noqa: BLE001 - without the paper desk a missing trade is never taken as gone
+        logger.warning("[option_live] paper desk unreadable for exits: %s", exc)
+        closed, seen = {}, None
+    now_ist, now = _ist(), _now()
+    due: list[dict] = []
+    for p in rows:
+        if p.get("reconcile_status") == "mismatch":
+            out["held"].append(f"{p['contract']['tradingsymbol']}: disagrees with Angel's book; no automatic exit")
+            continue
+        reason = p.get("exit_reason")
+        if not reason:
+            reason, save = _exit_reason(p, quotes, closed, seen, now_ist)
+            if save:
+                await _save(p, **save)
+            if not reason:
+                continue
+            await _save(p, exit_reason=reason, exit_decided_at=now)
+            await _event("exit_decided", position_id=p["_id"], reason=reason)
+        if now_ist.strftime("%H:%M") >= EXIT_LAST_HHMM:
+            out["held"].append(f"{p['contract']['tradingsymbol']}: past {EXIT_LAST_HHMM}, Angel's 15:20 square-off "
+                               "closes it")
+            continue
+        nxt = _aware(p.get("next_exit_at"))
+        if nxt and now < nxt:
+            continue
+        due.append(p)
+    if not due:
+        return out
+    # BROKER FIRST, fresh, before any exit order: a position Angel no longer holds (closed by hand in the Angel app,
+    # or by Angel's own square-off) is booked at Angel's fills instead, and one that disagrees gets no order. On NFO
+    # there is no reduce-only order: an exit for a position that is gone would open a new one.
+    out["broker"] = await _reconcile_broker(force=True)
+    fresh = {q["_id"]: q for q in await _live_positions()}
+    for p in due:
+        p = fresh.get(p["_id"])
+        if (not p or p["status"] != "OPEN" or p.get("exit_working") or int(p.get("qty_open") or 0) <= 0
+                or p.get("reconcile_status") == "mismatch"):
+            continue
+        reason = p.get("exit_reason") or "exit"
+        attempts = int(p.get("exit_attempts") or 0)
+        side = "SELL" if p["leg"] == "BUY" else "BUY"
+        pad = min(EXIT_PAD_MAX, EXIT_PAD + EXIT_PAD_STEP * attempts)
+        limit = order_limit(side, quotes.get(p["contract"]["token"]), p["contract"]["tick_size"], pad)
+        if limit is None and ORDER_TYPE == "LIMIT":
+            out["held"].append(f"{p['contract']['tradingsymbol']}: no live price to set the exit's limit")
+            continue
+        rec = await _send(p["contract"], side, int(p["qty_open"]), limit, f"exit ({reason})", p["_id"])
+        orders = [*(p.get("exit_orders") or []), rec]
+        upd: dict = {"exit_orders": orders, "exit_attempts": attempts + 1,
+                     "exit_working": rec["state"] in ("placed", "unknown")}
+        if rec["state"] == "rejected":
+            upd.update(exit_rejects=int(p.get("exit_rejects") or 0) + 1, last_exit_error=rec["error"],
+                       next_exit_at=now + timedelta(seconds=EXIT_RETRY_S))
+        await _save(p, **upd)
+        out["exits_sent"] += 1
+    return out
+
+
+async def _mark(quotes: dict) -> None:
+    """Live price and P&L on every open position, for the page."""
+    for p in await _live_positions():
+        if p["status"] != "OPEN" or not p.get("entry_price"):
+            continue
+        q = quotes.get(p["contract"]["token"]) or {}
+        ltp = float(q.get("ltp") or 0.0)
+        if ltp <= 0:
+            continue
+        sign = 1 if p["leg"] == "BUY" else -1
+        upnl = round(sign * (ltp - float(p["entry_price"])) * int(p.get("qty_open") or 0), 2)
+        idx = _index_ltp(quotes, p["underlying"])
+        await _save(p, ltp=ltp, ltp_at=_now(), unrealized_pnl=upnl, index_ltp=idx)
+
+
+async def _decide(claim: str | None, decision: str) -> None:
+    if claim:
+        await state_coll.update_one({"_id": claim}, {"$set": {"decision": decision[:240], "decided_at": _now()}})
+
+
+async def _claim(claim: str, paper: dict, pick: Pick, decision: str, extra: dict | None = None) -> bool:
+    """Write the claim BEFORE any order: False when this paper trade was decided before."""
+    res = await state_coll.update_one({"_id": claim}, {"$setOnInsert": {
+        "at": _now(), "book": pick.book, "acct": pick.acct, "mkt": pick.mkt, "strategy_name": pick.name,
+        "paper_sym": paper["sym"], "side": paper["side"], "paper_entry": paper["entry"],
+        "paper_entry_t": paper["entry_t"], "decision": decision[:240], **(extra or {})}}, upsert=True)
+    return res.upserted_id is not None
+
+
+async def _take_entries() -> dict:
+    hhmm = _ist().strftime("%H:%M")
+    if not SESSION[0] <= hhmm < ENTRY_CUTOFF_HHMM:
+        return {"opened": 0, "notes": [f"No new entries outside {SESSION[0]}-{ENTRY_CUTOFF_HHMM} IST."]}
+    st = await settings_map()
+    active = {b: PICKS_BY_BOOK[b] for b, s in st.items() if s["on"]}
+    if not active:
+        return {"opened": 0, "notes": ["No strategy is switched on."]}
+    since = int((_now() - timedelta(seconds=COPY_WINDOW_S + 4 * TICK_S)).timestamp())
+    try:
+        papers = await _paper_entries(set(active), since)
+    except Exception as exc:  # noqa: BLE001 - nothing copied this tick; the next one reads again
+        return {"opened": 0, "notes": [f"The Premium paper desk could not be read: {str(exc)[:120]}"]}
+    todo = []
+    for t in papers:
+        if not await state_coll.find_one({"_id": f"copy|{t['id']}"}, {"_id": 1}):
+            todo.append(t)
+    if not todo:
+        return {"opened": 0, "notes": []}
+    notes: list[str] = []
+    opened = 0
+    today = _today()
+    # 1) live levels: the index for index books, each paper contract for contract books
+    plan: list[dict] = []
+    for t in todo:
+        pick = active[f"{t['acct']}|{t['mkt']}"]
+        item = {"t": t, "pick": pick, "claim": f"copy|{t['id']}", "why": None, "final": True, "contract": None}
+        if pick.kind == "contract":
+            parsed = parse_paper_symbol(t["sym"])
+            if parsed is None:
+                item["why"] = f"cannot read the paper contract '{t['sym']}'"
+            else:
+                item["contract"], item["why"] = await find_contract(*parsed)
+            item["leg"] = "BUY" if t["side"] > 0 else "SELL"
+        else:
+            item["leg"] = "BUY"
+        plan.append(item)
+    try:
+        quotes = await _quotes([i["contract"]["token"] for i in plan if i["contract"]],
+                               [i["pick"].underlying for i in plan])
+    except Exception as exc:  # noqa: BLE001
+        return {"opened": 0, "notes": [f"Angel quotes unavailable: {str(exc)[:120]}"]}
+    # 2) index books: the at-the-money call or put of the chosen expiry
+    for i in plan:
+        if i["pick"].kind != "index" or i["why"]:
+            continue
+        spot = _index_ltp(quotes, i["pick"].underlying)
+        i["level"] = spot
+        if not spot:
+            i["why"], i["final"] = "no live index price yet", False
+            continue
+        exp = await pick_expiry(i["pick"].underlying, today)
+        if not exp:
+            i["why"] = f"no {i['pick'].underlying} option expiry on file"
+            continue
+        opt = "CE" if i["t"]["side"] > 0 else "PE"
+        i["contract"], i["why"] = await find_contract(i["pick"].underlying, exp,
+                                                      atm_strike(spot, UNDERLYINGS[i["pick"].underlying]["step"]), opt)
+    need = [i["contract"]["token"] for i in plan if i["contract"] and i["contract"]["token"] not in quotes]
+    if need:
+        try:
+            quotes.update(await _quotes(need))
+        except Exception as exc:  # noqa: BLE001
+            return {"opened": 0, "notes": [f"Angel option quotes unavailable: {str(exc)[:120]}"]}
+    # 3) the copy rules, the size and the limit price
+    now = _now()
+    st_lots = {b: s["lots"] for b, s in st.items()}
+    for i in plan:
+        if i["why"]:
+            continue
+        c, t = i["contract"], i["t"]
+        q = quotes.get(c["token"]) or {}
+        level = i.get("level") if i["pick"].kind == "index" else (float(q.get("ltp") or 0.0) or None)
+        i["why"], i["final"] = copy_check(t, level, now)
+        if i["why"]:
+            continue
+        i["qty"] = st_lots[i["pick"].book] * c["lot_size"]
+        i["lots"] = st_lots[i["pick"].book]
+        i["limit"] = order_limit(i["leg"], q, c["tick_size"], ENTRY_PAD)
+        i["quote"] = {k: q.get(k) for k in ("ltp", "bid", "ask", "bid_qty", "ask_qty")}
+        if ORDER_TYPE == "LIMIT" and not i["limit"]:
+            i["why"], i["final"] = f"no live {'offer' if i['leg'] == 'BUY' else 'bid'} for {c['tradingsymbol']}", False
+    # 4) money: a purchase from available cash, a sale from Angel's margin (a straddle's legs together)
+    groups: dict[tuple, list[dict]] = {}
+    for i in plan:
+        if not i["why"]:
+            i["group"] = (i["pick"].book, i["t"]["entry_t"], i["leg"])
+            groups.setdefault(i["group"], []).append(i)
+    committed = 0.0                      # premium or margin the groups before this one will use, this same tick
+    for (_book, _et, leg), items in groups.items():
+        funds = await account_funds(force=True)
+        if not funds["ok"]:
+            for i in items:
+                i["why"], i["final"] = "Angel's funds could not be read", False
+            continue
+        free = funds["available"] - committed
+        if leg == "BUY":
+            for i in items:
+                cost = float(i["limit"] or i["quote"].get("ltp") or 0.0) * i["qty"]
+                i["money"] = {"premium": round(cost, 2), "available": round(free, 2)}
+                if cost > free:
+                    i["why"] = f"needs about Rs {cost:,.0f} of premium; Angel shows Rs {free:,.0f} available"
+                else:
+                    committed += cost
+                    free -= cost
+            continue
+        margin = await sell_margin([(i["contract"], i["qty"]) for i in items])
+        if margin is None:
+            for i in items:
+                i["why"], i["final"] = "Angel's margin calculator could not be read", False
+            continue
+        for i in items:
+            i["money"] = {"margin": round(margin, 2), "legs": len(items), "available": round(free, 2)}
+            if margin > free:
+                i["why"] = (f"needs Rs {margin:,.0f} of margin for {len(items)} leg(s); Angel shows "
+                            f"Rs {free:,.0f} available")
+        if margin <= free:
+            committed += margin
+    # 5) claim, then order. When Angel refuses one leg of a sold group, the legs after it are not sent: one sold leg
+    # without its pair is a different trade from the paper's.
+    refused: set[tuple] = set()
+    for i in plan:
+        t, pick, claim = i["t"], i["pick"], i["claim"]
+        if not i["why"] and i.get("group") in refused:
+            i["why"] = "not sent: Angel refused another leg of the same entry"
+        label = f"{pick.acct} {'long' if t['side'] > 0 else 'short'} {t['sym']}"
+        if i["why"] and not i["final"]:
+            _waiting[t["id"]] = i["why"]
+            notes.append(f"Waiting: {label}: {i['why']}.")
+            continue
+        why = i["why"]
+        if why and t["id"] in _waiting:
+            why = f"{why} (last wait: {_waiting[t['id']]})"
+        _waiting.pop(t["id"], None)
+        if not await _claim(claim, t, pick, why or "ordering",
+                            {"tradingsymbol": (i["contract"] or {}).get("tradingsymbol")}):
+            continue
+        if why:
+            notes.append(f"Not copied: {label}: {why}.")
+            continue
+        if not (await settings_map())[pick.book]["on"]:
+            await _decide(claim, "switched off just before the order")
+            continue
+        c = i["contract"]
+        pos_id = "OL-" + uuid4().hex[:12]
+        rec = await _send(c, i["leg"], i["qty"], i["limit"], "entry", pos_id)
+        pos = {
+            "_id": pos_id, "book": pick.book, "acct": pick.acct, "mkt": pick.mkt, "strategy_name": pick.name,
+            "claim": claim, "paper_id": t["id"], "paper": t, "basis": "index" if pick.kind == "index" else "option",
+            "underlying": pick.underlying, "contract": c, "leg": i["leg"], "lots": i["lots"], "qty": i["qty"],
+            "qty_open": 0, "entry": rec, "entry_quote": i["quote"], "money_check": i.get("money"),
+            "status": "PENDING" if rec["state"] in ("placed", "unknown") else "VOID",
+            "opened_on": today, "opened_at": now, "updated_at": now,
+        }
+        if rec["state"] == "rejected":
+            pos.update(void_reason=f"Angel refused the order: {rec['error']}", exit_reason="entry_not_filled",
+                       realized_pnl=0.0, gross_pnl=0.0, fees=0.0, closed_at=now, closed_on=today)
+        await positions_coll.insert_one(pos)
+        if rec["state"] == "rejected":
+            if i["leg"] == "SELL":
+                refused.add(i["group"])
+            await _decide(claim, f"Angel refused the order: {rec['error']}")
+            notes.append(f"Angel refused {label}: {rec['error']}.")
+            continue
+        await _decide(claim, "ordered" if rec["state"] == "placed" else "ordered; Angel's reply was lost, "
+                      "looking for it by its tag")
+        opened += 1
+        notes.append(f"REAL {i['leg']} {i['qty']} {c['tradingsymbol']} at limit {i['limit']} ({label}).")
+    return {"opened": opened, "notes": notes}
+
+
+async def _close_stale() -> int:
+    """Positions this desk still has from an EARLIER day. Every order here is INTRADAY, which Angel squares off at 15:20
+    the same day, so such a position no longer exists at Angel: an automatic exit for it would OPEN a new one (a sale
+    of an option the account does not hold is a fresh short). They are closed in the ledger, never sent an order: at
+    the last price this desk saw, marked for the contract note. An entry order still unresolved is voided."""
+    today = _today()
+    n = 0
+    for p in await _live_positions():
+        day = p.get("opened_on")
+        if not day or day >= today:
+            continue
+        n += 1
+        if p["status"] == "PENDING":
+            await _void(p, dict(p.get("entry") or {}), f"its entry order was still unresolved at the end of {day}")
+            continue
+        last = float(p.get("ltp") or p.get("entry_price") or 0.0)
+        fl = [*(p.get("exit_fills") or []), {"qty": int(p.get("qty_open") or 0), "price": round(last, 2),
+                                            "order_id": "estimate"}]
+        await _save(p, exit_fills=fl, reconcile_status="needs_contract_note",
+                    reconcile_note=f"still open in this desk's records after {day}: Angel squares INTRADAY positions off "
+                                   "at 15:20, so it was closed at Angel; priced at the last price this desk saw, check "
+                                   "Angel's contract note")
+        await _book_close(p, basis="estimated: the last price this desk saw (no order sent)", reason="broker_squared_off")
+        await _event("stale_closed", position_id=p["_id"], day=day, price=round(last, 2))
+    return n
+
+
+async def tick(entries: bool = True, note: str | None = None) -> dict:
+    """One pass: working orders first, then Angel's position book, live prices, exits, and new entries."""
+    async with _lock:
+        out: dict = {"at": _iso(_now())}
+        stale = await _close_stale()
+        if stale:
+            out["stale_closed"] = stale
+        live = await _live_positions()
+        if live:
+            out["orders"] = await _sync_orders(live)
+            out["broker"] = await _reconcile_broker()
+        live = await _live_positions()
+        opn = [p for p in live if p["status"] == "OPEN"]
+        quotes: dict = {}
+        if opn:
+            try:
+                quotes = await _quotes([p["contract"]["token"] for p in opn], [p["underlying"] for p in opn])
+            except Exception as exc:  # noqa: BLE001 - exits that need no price (paper closed) still go out
+                out["quotes_error"] = str(exc)[:160]
+            await _mark(quotes)
+            out["manage"] = await _manage(quotes)
+        out["entries"] = await _take_entries() if entries else {"opened": 0, "notes": [note] if note else []}
+        if entries or note:
+            _last_tick.clear()
+            _last_tick.update(out)
+        return out
+
+
+async def _loop_tick() -> dict:
+    from app.services.desk_switches import entries_blocked
+    blocked = entries_blocked()
+    return await tick(entries=not blocked, note="Main Control has this module OFF: open positions are managed to "
+                                                "their exits; no new entries." if blocked else None)
+
+
+async def loop() -> None:
+    """Every TICK_S seconds in the session of a trading day, through Main Control's gate (OFF with open positions:
+    exits only). Started from main.py."""
+    from app.services import market_calendar
+    from app.services.desk_switches import gated
+    await asyncio.sleep(START_DELAY_S)
+    logger.info("[option_live] loop started: %d strategies, ticks every %.0f s", len(PICKS), TICK_S)
+    while True:
+        try:
+            now = _ist()
+            if market_calendar.is_trading_day(now) and SESSION[0] <= now.strftime("%H:%M") <= SESSION[1]:
+                await gated(DESK, _loop_tick)
+        except Exception:  # noqa: BLE001 - the loop must survive any one bad tick
+            logger.exception("[option_live] tick failed")
+        await asyncio.sleep(TICK_S)
+
+
+async def ensure_indexes() -> None:
+    try:
+        await positions_coll.create_index([("status", 1), ("opened_on", 1)])
+        await positions_coll.create_index([("book", 1), ("closed_on", 1)])
+        await state_coll.create_index([("at", 1)])
+        await events_coll.create_index([("at", -1)])
+    except Exception:  # noqa: BLE001 - a startup hook never raises
+        logger.exception("[option_live] could not create indexes")
+
+
+# ── the owner's controls ──────────────────────────────────────────────────────────────────────────────────────────
+
+
+async def request_close(position_id: str) -> dict:
+    p = await positions_coll.find_one({"_id": position_id})
+    if not p or p.get("status") not in LIVE:
+        raise OptionLiveError("no open position with that id")
+    await positions_coll.update_one({"_id": position_id}, {"$set": {"close_requested": True, "updated_at": _now()}})
+    await _event("close_requested", position_id=position_id)
+    return await _act_now()
+
+
+async def close_all(switch_off: bool = True) -> dict:
+    """The owner's stop: every strategy OFF (when asked) and every open position closed."""
+    if switch_off:
+        for p in PICKS:
+            await settings_coll.update_one({"_id": p.book}, {"$set": {"on": False, "updated_at": _now()}}, upsert=True)
+    n = 0
+    for p in await _live_positions():
+        await positions_coll.update_one({"_id": p["_id"]}, {"$set": {"close_requested": True, "updated_at": _now()}})
+        n += 1
+    await _event("close_all", positions=n, switch_off=switch_off)
+    out = await _act_now()
+    out["positions"] = n
+    return out
+
+
+async def _act_now() -> dict:
+    """Run the exits at once (in session), rather than on the next tick. Never takes entries."""
+    hhmm = _ist().strftime("%H:%M")
+    if not SESSION[0] <= hhmm <= SESSION[1]:
+        return {"ran": False, "note": "the market is closed: open positions close at the next session's first tick"}
+    res = await tick(entries=False)
+    return {"ran": True, "manage": res.get("manage"), "orders": res.get("orders")}
+
+
+# ── read models for the page ──────────────────────────────────────────────────────────────────────────────────────
+
+
+async def lot_costs(force: bool = False) -> dict:
+    """What one lot of each strategy costs now: the ATM premium for the index books, the premium and Angel's margin
+    for the straddle. Cached COSTS_TTL_S; never raises."""
+    if not force and _costs_cache["data"] is not None and _mono() - _costs_cache["at"] < COSTS_TTL_S:
+        return _costs_cache["data"]
+    out: dict = {"at": _iso(_now()), "books": {}, "error": None}
+    try:
+        today = _today()
+        unders = sorted({p.underlying for p in PICKS})
+        q = await _quotes((), unders)
+        atm: dict[str, dict] = {}
+        for u in unders:
+            spot = _index_ltp(q, u)
+            exp = await pick_expiry(u, today)
+            if not spot or not exp:
+                continue
+            k = atm_strike(spot, UNDERLYINGS[u]["step"])
+            ce, _ = await find_contract(u, exp, k, "CE")
+            pe, _ = await find_contract(u, exp, k, "PE")
+            if ce and pe:
+                atm[u] = {"spot": spot, "expiry": exp, "strike": k, "ce": ce, "pe": pe}
+        oq = await _quotes([c[x]["token"] for c in atm.values() for x in ("ce", "pe")])
+        for p in PICKS:
+            a = atm.get(p.underlying)
+            if not a:
+                continue
+            lot = a["ce"]["lot_size"]
+            ce_q, pe_q = oq.get(a["ce"]["token"]) or {}, oq.get(a["pe"]["token"]) or {}
+            ce_px = float(ce_q.get("ask") or ce_q.get("ltp") or 0.0)
+            pe_px = float(pe_q.get("ask") or pe_q.get("ltp") or 0.0)
+            row = {"lot_size": lot, "underlying": p.underlying, "spot": a["spot"], "expiry": a["expiry"],
+                   "strike": a["strike"], "ce": a["ce"]["tradingsymbol"], "pe": a["pe"]["tradingsymbol"],
+                   "ce_price": ce_px or None, "pe_price": pe_px or None}
+            if p.mkt == "NIFTY_OPTS":
+                bid = float(ce_q.get("bid") or ce_q.get("ltp") or 0.0) + float(pe_q.get("bid") or pe_q.get("ltp") or 0.0)
+                row["premium_per_lot"] = round(bid * lot, 2) if bid else None
+                row["margin_per_lot"] = await sell_margin([(a["ce"], lot), (a["pe"], lot)])
+                row["what"] = "ATM straddle sold: premium received and Angel's margin for one lot of each leg"
+            else:
+                px = [v for v in (ce_px, pe_px) if v]
+                row["premium_per_lot"] = round(sum(px) / len(px) * lot, 2) if px else None
+                row["what"] = "ATM option bought: about this much premium a lot (the call and put average)"
+            out["books"][p.book] = row
+    except Exception as exc:  # noqa: BLE001 - the page shows the error; nothing else depends on this
+        out["error"] = str(exc)[:200]
+    _costs_cache.update(at=_mono(), data=out)
+    return out
+
+
+async def paper_stats(force: bool = False) -> dict:
+    """Each book's own paper record (closed trades the paper account took), for comparison on the page."""
+    if not force and _paper_cache["data"] is not None and _mono() - _paper_cache["at"] < PAPER_STATS_TTL_S:
+        return _paper_cache["data"]
+    out: dict[str, dict] = {}
+    try:
+        pdb = _paper_db()
+        if pdb is not None:
+            books = {p.book for p in PICKS}
+            async for t in pdb.premium_trades.find(
+                    {"acct": {"$in": sorted({p.acct for p in PICKS})}, "open": False, "qty": {"$gt": 0}},
+                    {"acct": 1, "mkt": 1, "pnl": 1, "date": 1}):
+                b = f"{t.get('acct')}|{t.get('mkt')}"
+                if b not in books:
+                    continue
+                r = out.setdefault(b, {"trades": 0, "wins": 0, "net_pnl": 0.0, "days": set()})
+                pnl = float(t.get("pnl") or 0.0)
+                r["trades"] += 1
+                r["wins"] += 1 if pnl > 0 else 0
+                r["net_pnl"] += pnl
+                if t.get("date"):
+                    r["days"].add(t["date"])
+        for r in out.values():
+            r["net_pnl"] = round(r["net_pnl"], 2)
+            r["win_rate"] = round(r["wins"] / r["trades"] * 100, 1) if r["trades"] else None
+            r["days"] = len(r["days"])
+    except Exception:  # noqa: BLE001
+        logger.exception("[option_live] paper stats unavailable")
+    _paper_cache.update(at=_mono(), data=out)
+    return out
+
+
+def _row(p: dict) -> dict:
+    c = p.get("contract") or {}
+    e = p.get("entry") or {}
+    return {
+        "id": p["_id"], "book": p.get("book"), "acct": p.get("acct"), "mkt": p.get("mkt"),
+        "strategy_name": p.get("strategy_name"), "status": p.get("status"), "leg": p.get("leg"),
+        "tradingsymbol": c.get("tradingsymbol"), "underlying": p.get("underlying"), "expiry": c.get("expiry"),
+        "strike": c.get("strike"), "option_type": c.get("option_type"), "lots": p.get("lots"),
+        "lot_size": c.get("lot_size"), "qty": p.get("qty"), "qty_open": p.get("qty_open"),
+        "entry_price": p.get("entry_price"), "entry_limit": e.get("limit"), "entry_order_id": e.get("order_id"),
+        "entry_state": e.get("state"), "entry_status": e.get("status"), "exit_price": p.get("exit_price"),
+        "exit_reason": p.get("exit_reason"), "exit_working": bool(p.get("exit_working")),
+        "exit_attempts": p.get("exit_attempts") or 0, "last_exit_error": p.get("last_exit_error"),
+        "ltp": p.get("ltp"), "index_ltp": p.get("index_ltp"), "unrealized_pnl": p.get("unrealized_pnl"),
+        "gross_pnl": p.get("gross_pnl"), "fees": p.get("fees"), "realized_pnl": p.get("realized_pnl"),
+        "premium": p.get("premium"), "money_check": p.get("money_check"),
+        "paper": {k: (p.get("paper") or {}).get(k) for k in ("sym", "side", "entry", "stop", "target", "setup")},
+        "paper_id": p.get("paper_id"), "void_reason": p.get("void_reason"),
+        "reconcile_status": p.get("reconcile_status"), "reconcile_note": p.get("reconcile_note"),
+        "close_requested": bool(p.get("close_requested")),
+        "opened_at": _iso(p.get("opened_at")), "filled_at": _iso(p.get("filled_at")),
+        "closed_at": _iso(p.get("closed_at")), "opened_on": p.get("opened_on"), "closed_on": p.get("closed_on"),
+    }
+
+
+async def positions(status: str | None = None, limit: int = 200) -> list[dict]:
+    q: dict = {}
+    if status == "open":
+        q = {"status": {"$in": list(LIVE)}}
+    elif status == "closed":
+        q = {"status": "CLOSED"}
+    elif status == "void":
+        q = {"status": "VOID"}
+    rows = [_row(p) async for p in positions_coll.find(q).sort("opened_at", -1).limit(int(limit))]
+    return rows
+
+
+async def daily(limit: int = 120) -> list[dict]:
+    """Net P&L per IST day a real position closed, newest first, with each strategy's share."""
+    days: dict[str, dict] = {}
+    async for p in positions_coll.find({"status": "CLOSED"}, {"closed_on": 1, "realized_pnl": 1, "fees": 1,
+                                                                "book": 1, "premium": 1, "money_check": 1}):
+        d = p.get("closed_on")
+        if not d:
+            continue
+        r = days.setdefault(d, {"date": d, "trades": 0, "wins": 0, "net_pnl": 0.0, "fees": 0.0, "by_book": {}})
+        net = float(p.get("realized_pnl") or 0.0)
+        r["trades"] += 1
+        r["wins"] += 1 if net > 0 else 0
+        r["net_pnl"] += net
+        r["fees"] += float(p.get("fees") or 0.0)
+        r["by_book"][p.get("book")] = round(r["by_book"].get(p.get("book"), 0.0) + net, 2)
+    rows = sorted(days.values(), key=lambda r: r["date"], reverse=True)[:limit]
+    for r in rows:
+        r["net_pnl"] = round(r["net_pnl"], 2)
+        r["fees"] = round(r["fees"], 2)
+    return rows
+
+
+def _capital(p: dict) -> float:
+    """What a position tied up: its premium (bought) or the margin Angel quoted for it (sold)."""
+    if p.get("leg") == "SELL":
+        m = p.get("money_check") or {}
+        legs = int(m.get("legs") or 1)
+        return float(m.get("margin") or 0.0) / max(legs, 1)
+    return float(p.get("premium") or 0.0)
+
+
+async def summary() -> dict:
+    from app.services.desk_switches import is_on
+    st = await settings_map()
+    today = _today()
+    real: dict[str, dict] = {p.book: {"trades": 0, "wins": 0, "net_pnl": 0.0, "fees": 0.0, "capital": 0.0,
+                                      "days": set(), "today_net": 0.0, "today_trades": 0, "open": 0,
+                                      "unrealized": 0.0} for p in PICKS}
+    open_rows, warnings = [], []
+    async for p in positions_coll.find({"status": {"$in": ["CLOSED", *LIVE]}}):
+        r = real.get(p.get("book"))
+        if p["status"] in LIVE:
+            open_rows.append(_row(p))
+            if r is not None:
+                r["open"] += 1
+                r["unrealized"] += float(p.get("unrealized_pnl") or 0.0)
+                r["capital"] += _capital(p)
+            if p.get("reconcile_status") == "mismatch":
+                warnings.append(f"{p['contract']['tradingsymbol']} ({p.get('acct')}): {p.get('reconcile_note')}. "
+                                "No automatic exit is sent for it: check the Angel app.")
+            placed = _aware((p.get("entry") or {}).get("placed_at"))
+            if p["status"] == "PENDING" and placed and (_now() - placed).total_seconds() > ENTRY_WAIT_S + 90:
+                warnings.append(f"{p['contract']['tradingsymbol']} ({p.get('acct')}): its entry order has not resolved "
+                                f"in Angel's order book for {(_now() - placed).total_seconds() / 60:.0f} minutes.")
+            if int(p.get("exit_rejects") or 0) >= 3:
+                warnings.append(f"{p['contract']['tradingsymbol']} ({p.get('acct')}): Angel rejected its exit "
+                                f"{p['exit_rejects']} times ({p.get('last_exit_error')}). Retried every "
+                                f"{EXIT_RETRY_S:.0f} s; Angel squares it off at 15:20.")
+            continue
+        if r is None:
+            continue
+        net = float(p.get("realized_pnl") or 0.0)
+        r["trades"] += 1
+        r["wins"] += 1 if net > 0 else 0
+        r["net_pnl"] += net
+        r["fees"] += float(p.get("fees") or 0.0)
+        r["capital"] += _capital(p)
+        if p.get("closed_on"):
+            r["days"].add(p["closed_on"])
+        if p.get("closed_on") == today:
+            r["today_net"] += net
+            r["today_trades"] += 1
+    costs = await lot_costs()
+    paper = await paper_stats()
+    strategies = []
+    for p in PICKS:
+        r = real[p.book]
+        r["days"] = len(r["days"])
+        for k in ("net_pnl", "fees", "capital", "today_net", "unrealized"):
+            r[k] = round(r[k], 2)
+        r["win_rate"] = round(r["wins"] / r["trades"] * 100, 1) if r["trades"] else None
+        r["return_pct"] = round(r["net_pnl"] / r["capital"] * 100, 2) if r["capital"] else None
+        strategies.append({
+            "book": p.book, "acct": p.acct, "mkt": p.mkt, "name": p.name, "channel": p.channel, "added": p.added,
+            "kind": p.kind, "underlying": p.underlying, "market_label": MARKETS[p.mkt]["label"],
+            "on": st[p.book]["on"], "lots": st[p.book]["lots"], "max_lots": MAX_LOTS,
+            "setting_updated_at": st[p.book]["updated_at"], "real": r, "paper": paper.get(p.book),
+            "cost": (costs.get("books") or {}).get(p.book),
+        })
+    decisions = []
+    start = datetime.combine(_ist().date(), datetime.min.time(), IST).astimezone(timezone.utc)
+    async for d in state_coll.find({"at": {"$gte": start}}).sort("at", 1):
+        if str(d.get("_id", "")).startswith("copy|"):
+            decisions.append({"at": _iso(d.get("at")), "book": d.get("book"), "acct": d.get("acct"),
+                              "paper_sym": d.get("paper_sym"), "side": d.get("side"),
+                              "tradingsymbol": d.get("tradingsymbol"), "decision": d.get("decision")})
+    try:
+        mc_on = await is_on(DESK)
+    except Exception:  # noqa: BLE001
+        mc_on = None
+    now = _ist()
+    hhmm = now.strftime("%H:%M")
+    totals = {
+        "net_pnl": round(sum(s["real"]["net_pnl"] for s in strategies), 2),
+        "today_net": round(sum(s["real"]["today_net"] for s in strategies), 2),
+        "trades": sum(s["real"]["trades"] for s in strategies),
+        "wins": sum(s["real"]["wins"] for s in strategies),
+        "open": len(open_rows), "unrealized": round(sum(float(r.get("unrealized_pnl") or 0) for r in open_rows), 2),
+        "on": sum(1 for s in strategies if s["on"]),
+    }
+    return {
+        "desk": {"main_control_on": mc_on, "now_ist": now.isoformat(), "session": list(SESSION),
+                 "in_session": SESSION[0] <= hhmm <= SESSION[1] and now.weekday() < 5,
+                 "entry_cutoff": ENTRY_CUTOFF_HHMM, "square_off": SQUARE_OFF_HHMM, "exit_last": EXIT_LAST_HHMM,
+                 "order_type": ORDER_TYPE, "product": PRODUCT, "skip_expiry_day": SKIP_EXPIRY_DAY,
+                 "copy_window_min": round(COPY_WINDOW_S / 60), "max_lots": MAX_LOTS,
+                 "angel_configured": angel_client.configured(), "last_tick": _last_tick.get("at"),
+                 "last_notes": (_last_tick.get("entries") or {}).get("notes") or [],
+                 "held": (_last_tick.get("manage") or {}).get("held") or []},
+        "account": await account_funds(),
+        "strategies": strategies, "open_positions": open_rows, "decisions": decisions,
+        "totals": totals, "warnings": warnings, "costs_at": costs.get("at"), "costs_error": costs.get("error"),
+    }
+
+
+async def order_log(limit: int = 100) -> list[dict]:
+    rows = []
+    async for e in events_coll.find({}).sort("at", -1).limit(int(limit)):
+        e.pop("_id", None)
+        e["at"] = _iso(e.get("at"))
+        rows.append(e)
+    return rows

@@ -141,6 +141,11 @@ _MODULES: list[Module] = [
             "entries on both, whatever each desk's own off/shadow/live mode says; trades already "
             "open keep being managed to their close, with their stop and target orders on the "
             "venue. Flatten still works while OFF; changing a desk's mode or size does not."),
+    _m("option_live", "Indian Market Option Live Trading (REAL MONEY)", "Trading", "/option-live-trading",
+       ["/api/option-live"],
+       note="Real NFO option orders on Angel One, copied from six Premium Strategies books (each with "
+            "its own switch and lots). OFF stops new entries; open positions keep being managed to "
+            "their exits. Close and Close all still work while OFF; switching a strategy on does not."),
     _m("index_intraday", "Indian Index Intraday Trading", "Trading", "/index-intraday",
        ["/api/index-intraday"],
        note="Cash-market index intraday, paper only. OFF stops new paper entries, its Angel "
@@ -269,6 +274,9 @@ _OFF_BEHAVIOUR: dict[str, tuple[tuple[str, ...], bool]] = {
     # real money on Delta: premium_live.loop runs through gated() and _cycle_one checks
     # entries_blocked() before its entry pass; the count covers both desks (bitcoin + gold)
     "delta_live": (("app.services.premium_live:open_count",), True),
+    # real money on Angel One NFO: option_live_engine.loop runs through gated() and _loop_tick takes no
+    # entries while entries_blocked(); the count is its PENDING and OPEN positions
+    "option_live": (("app.services.option_live_engine:open_count",), True),
     # entries here are only ever YOUR orders, which the API refuses while OFF; orders and
     # positions already placed keep being worked until flat
     "paper_broker": (("pt_positions",), True),

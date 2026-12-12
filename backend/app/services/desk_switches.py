@@ -421,4 +421,4 @@ async def status() -> dict:
 
 
 # Switching one of these off asks for an explicit confirmation in the UI.
-REAL_MONEY: frozenset[str] = frozenset({"live_trading", "delta_live"})
+REAL_MONEY: frozenset[str] = frozenset({"live_trading", "delta_live", "option_live"})

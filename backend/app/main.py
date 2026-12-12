@@ -1219,6 +1219,27 @@ except Exception:  # noqa: BLE001
     logger.exception("could not load the News-Based Intraday Trading router")
 
 
+# Indian Market Option Live Trading (12 Dec 2026; /api/option-live): REAL MONEY - six Premium Strategies Nifty and Bank
+# Nifty books copied into NFO option orders on Angel One, each with its own switch and lots (all start OFF). Its loop
+# obeys Main Control (key option_live). app/services/option_live_engine.py. A failure here must not stop the app.
+try:
+    from app.api.routes.option_live import router as option_live_router
+    app.include_router(option_live_router)
+except Exception:  # noqa: BLE001
+    logger.exception("could not load the Indian Market Option Live Trading router")
+
+
+@app.on_event("startup")
+async def start_option_live() -> None:
+    try:
+        from app.services import option_live_engine as _ol
+        await _ol.ensure_indexes()
+        asyncio.create_task(_ol.loop())
+        logger.info("Indian Market Option Live Trading loop started: %d strategies", len(_ol.PICKS))
+    except Exception:  # noqa: BLE001 - a startup hook never stops the app
+        logger.exception("Indian Market Option Live Trading loop did not start")
+
+
 @app.on_event("startup")
 async def start_news_intraday() -> None:
     """The News-Based Intraday Trading engine (Main Control key news_intraday); off without its database."""

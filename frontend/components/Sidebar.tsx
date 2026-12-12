@@ -109,6 +109,19 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Below Delta Exchange Live Trading (and its World Market Info child), as asked (2026-12-12). REAL money on
+        // Angel One: Premium Strategies' Nifty and Bank Nifty books copied into NFO option orders. The Delta desk's bolt,
+        // in a square instead of a ring: live, and Indian options rather than crypto.
+        href: "/option-live-trading",
+        label: "Indian Market Option Live Trading",
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+            <path d="M13 6.5l-4.5 6.5h4l-1.5 4.5 4.5-6.5h-4l1.5-4.5z" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.
