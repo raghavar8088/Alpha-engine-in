@@ -1,0 +1,22 @@
+video: Md7zNSg1J0w
+topic: india_swing
+module: premium-strategies
+summary: Siddharth Bhanushali (February 2023, Hindi and English, 17 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec - Whisper chose Hindi; the only caption track was YouTube's Arabic auto-rendering): the 44 moving average's support 'levels' by its shape - level 1 a support candle on a rising 44 MA, level 2 on a flat one, level 3 on a falling one; buy above the support candle's high with the stop below its low; the exact opposite for shorts (a bearish candle at a falling average sold below its low, stop above its high). He trades only level 1 and uses the others to read the market; a daily level 2 can be the stock selection with a 5-minute level 1 for the entry; a candle far from the average is not traded. No target or exit is stated (one level 2 example 'maybe only 1:1'): G27-06 incomplete, close to his coded 44 SMA methods (J20-01 Blast, G27-01 HVC at the 44 SMA) and the desk catalogue's YT-12a.
+instruments: NSE stocks; NIFTY
+timeframes: 1d, 5m
+style: swing
+= G27-06 | 44 MA support levels: a candle at a rising (level 1), flat (level 2) or falling (level 3) 44 MA bought above its high, stop below its low (sold below a bearish candle's low at a falling average); no target
+R setup E 00:00 | Level 1, 2 and 3 trades on the 44 moving average. | "aaj ke veediyo men ham 44 moving average ke advance layers pe jaaenge level 1 trades, level 2 trades and level 3 trades"
+R setup E 00:47 | All three are supports on the 44 MA; the moving average's shape tells them apart. | "the shape of moving average because teeno support to 44 moving average pe hee hai"
+R entry E 01:10 | Level 3: a support on a falling average, bought above the high, stop below the low. | "support on a falling moving average so why about the high stop loss below the low"
+R setup E 01:15 | Level 2: a support on an almost flat, sideways average. | "so that is your level 2 support which is almost on a flat sideways moving average"
+R entry E 01:15 | Level 1: a support on a rising average, bought above the high, stop below the low. | "aapakaa rising moving average par, so you buy about a high stop loss below the low"
+R setup E 10:22 | Rising = level 1, sideways = level 2, falling = level 3. | "rising moving average level 1, sideways moving average level 2, and falling moving average level 3"
+R entry E 10:35 | The exact opposite for shorts: on a falling average the short is level 1. | "isee kaa exact opposite shot men ho jaataa hai falling moving average men aapako shot aataa hai"
+R stop E 13:10 | A short on a bearish candle below its low, the stop above its high. | "yes bearish candle shot will do do do lo stop loss about high and it work really well"
+R filter E 03:11 | He trades only level 1. | "so I trade only level 1"
+R filter E 11:12 | A candle far from the average is not traded. | "this is your far from the average so trade naheen hogaa"
+R timeframe E 03:50 | A daily level 2 as the stock selection, then a level 1 on 5-minute candles for the entry. | "so daily chart par level 2 banaa that is your stock selection ke abhee buy karenge and intraday par 5 minit men jaake level 1 banaa"
+R target E 11:33 | Example only: a level 2 buy that 'maybe achieves just 1:1'. | "that's your level 2 buy jo aapakaa maybe 1 is to 1 hee achieve hogaa sirph"
+T incomplete | no target or exit is stated (only a 1:1 remark on one level 2 example); how near the average a candle must be ('far from the average' is judged by eye) and what makes a candle a support candle are not said; close to J20-01 (his Blast double bottom on the 44 SMA, coded), G27-01 (HVC at the 44 SMA, coded) and YT-12a (the desk catalogue's 44 SMA bullish candle)
+U The 'double bottom on the 44 moving average' on 5-minute candles (05:00) points to his Blast method (J20-01).

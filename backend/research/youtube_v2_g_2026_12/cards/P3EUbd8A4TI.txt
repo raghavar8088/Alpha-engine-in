@@ -1,0 +1,7 @@
+video: P3EUbd8A4TI
+topic: india_stocks
+module: intraday-stocks
+summary: Sahasra (Market talks telugu, Kartheek Nagidi): 'How to select stocks for intraday trading, price action' (Telugu, February 2022, 19 minutes). Its English auto-caption was a 291-word fragment; the Whisper transcript (large-v3-turbo, Telugu, 13 Dec) has 722 words for 19 minutes, every half-minute repeated garbled syllables (only 'first' at 02:00 and 'ranges' at 05:00 can be read). No selection rule, entry, stop or target can be read: unreadable, no method recorded.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

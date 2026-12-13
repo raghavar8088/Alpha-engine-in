@@ -1,0 +1,7 @@
+video: t-e2SwkxMYE
+topic: india_index
+module: index-intraday
+summary: Trading Panthulu's 'Pre Open Market: how to trade in the pre-open market, SGX Nifty' (Telugu, March 2021, 26 minutes); its only caption track was a garbled Hindi auto-caption. The Whisper transcript (large-v3-turbo, Telugu, 13 Dec) has 1,123 words for 26 minutes, almost every half-minute repeated garbled syllables; a short run at 19:00-20:21 comes out as broken English (NIFTY and Bank Nifty in 'the same situation', 'the same trend line breakout', 'buy or buy or buy', a three-hour break) and a few numbers (10 rupees at 10:30, 750 / 700 ranges at 22:55, 32,800 at 23:55). Nothing about the pre-open session, SGX Nifty or any entry, stop or target can be read: unreadable, no method recorded.
+instruments: NIFTY; Bank Nifty
+timeframes: not stated
+style: intraday

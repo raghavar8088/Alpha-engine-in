@@ -27,6 +27,8 @@ OUT = Path(__import__("os").getenv("SG_EXPORT_OUT") or HERE.parents[2] / "fronte
 if len(sys.argv) < 2:
     raise SystemExit("usage: python -I sg_export.py <paper start ISO>")
 PAPER_START = sys.argv[1]
+# Strategies that went live later than list G (catalog.YC6H_IDS, wave H) show their own start; set at each wave's deploy:
+LATE_START: dict[str, str] = {s: "2026-12-13T16:35:00Z" for s in ("G40-04", "G98-05", "G98-06", "G98-08", "G98-09")}  # wave H, 13 Dec 2026 22:05 IST
 MODULE_LABEL = {"index-intraday": "Indian Index Intraday", "intraday-stocks": "Intraday Stocks",
                 "premium-strategies": "NSE daily (swing)", "options": "NIFTY options bought"}
 MARKET_LABEL = {"NIFTY": "NIFTY", "BANKNIFTY": "Bank Nifty", "NSE5": "NSE stocks (5-minute pool)",
@@ -100,7 +102,7 @@ def main() -> None:
             "claims": [{"value": f"{x['value']} ({x['period']})" if x.get("period") else x["value"], "at": _t(vid, x["at"])}
                        for x in c["claims"]],
             "cites": [], "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
-            "paperStart": PAPER_START, "checks": checks, "batch": "G", "missing": s.get("reasons") or []})
+            "paperStart": LATE_START.get(sid, PAPER_START), "checks": checks, "batch": "G", "missing": s.get("reasons") or []})
     chan_of_vid = {vid: key for vid, key, *_ in picks}
     not_coded = []
     for sid, (status, why, dup) in spec["NOT_CODED"].items():

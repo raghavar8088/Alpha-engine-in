@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T07:37:49Z",
+ "built": "2026-12-13T10:28:38Z",
  "pool": 30,
  "days": 40,
  "results": {
@@ -629,6 +629,48 @@
    "cuts": 19,
    "fill_problems": 0,
    "seconds": 4.4
+  },
+  "J17-01": {
+   "signals": 0,
+   "trades": 0,
+   "reasons": {},
+   "stocks_with_trades": 0,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 3,
+   "fill_problems": 0,
+   "seconds": 0.1
+  },
+  "J17-02": {
+   "signals": 47,
+   "trades": 47,
+   "reasons": {
+    "stop": 27,
+    "trail_stop": 17,
+    "be_stop": 2,
+    "time": 1
+   },
+   "stocks_with_trades": 24,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 4.8
+  },
+  "J17-04": {
+   "signals": 3136,
+   "trades": 32,
+   "reasons": {
+    "stop": 10,
+    "time": 20,
+    "be_stop": 2
+   },
+   "stocks_with_trades": 12,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 12.9
   }
  },
  "problems": {}

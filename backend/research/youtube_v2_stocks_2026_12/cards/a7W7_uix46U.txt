@@ -1,0 +1,43 @@
+video: a7W7_uix46U
+topic: india_index
+module: index-intraday
+summary: Face2Face / Elearnmarkets (October 2019, Hindi, 22 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec): part 2 of Chetan Panchamiya's ACRR with Vivek Bajaj (part 1, dqDKZtWVO7w, is coded as J17-01 on Bank Nifty and J17-02 on the NSE stock pool), on the principles around it. Discipline: a written plan, never more than 2-5% of capital at risk in one trade (2-3%, the quantity set from the stop), intraday in the cash market (shorts too, never overnight; brokers square off at 3:15), a trade journal. Money management: a normal expectation of about 5% a month; at most two trades in one setup; a professional works 4-5 setups on 12-15 stocks; the stop placed before the trade, the loss counted in rupees and points; once a trade has been in profit for half an hour (an hour) and the market comes back, out at cost, or a trailing stop does it (no trailing rule is given). Entry: early, where the stop is small; one risked for 1.5-2; the exit points planned (where to book), part of the position always trailed; let profits run, cut losses fast. The edge restated: the morning's actionable candle, the retest of its level, the buyers (sellers) entering a second time. This management now runs in J17-01 / J17-02 (J17-03 here is the same method, its quotes kept); a NIFTY option-buying setup is only announced for a webinar.
+instruments: Bank Nifty; NSE stocks
+timeframes: 5m
+style: intraday
+= J17-03 | ACRR's trade and money management (part 2 of J17-01 / J17-02): the stop before the trade, out at cost after half an hour in profit, part booked at a planned exit aiming at 1.5-2 for one risked, the rest trailed; two trades per setup at most
+R setup E 00:27 | Recap: the first 15 minutes matter, the candle with action-based buying or selling. | "isalie pahalaa pandar minit ko inportan jaadaa de rahe hain vahee kendar jisake andar men yaa to ekshan bes baaing huee hai"
+R setup E 19:07 | The edge: the morning's actionable candle where buyers or sellers entered, the retest of that level ... | "maurning men apane ekshanibal kendal khoj rahen ki yahaan par baayar ghusaa yaa selar ghusaa hai vaapas us leval par reetest kar rahe hain"
+R entry E 19:07 | ... and the buyers entering there a second time. | "vahaan se sekand taaim yah baayaa rahe hain vahaan par gus rahe hain ek treding ej hai"
+R entry E 16:18 | The entry always where the stop is small ... | "entree hameshaa aapakaa intree chhote stop los ke jagah pe honaa chaahie"
+R entry E 17:16 | ... and early: by the time everyone feels safe the stop has become too big. | "tab tak kyaa hai stop loss bahut barhaa ho jaataa hai jaldee khusanaa hogaa"
+R stop E 14:14 | The stop-loss is placed before the trade. | "aur ek principle, saudhaa karane ke pahale stop loss lagaa deejiyaa"
+R sizing E 14:35 | The loss is counted in rupees and in points before the trade. | "jab ghaataa calculate kar rahe ho, to rupiye terms aur actual point donon milaa ke ghaataa calculate karen"
+R sizing E 02:13 | Never more than 2 or 5% of capital at risk in a single trade ... | "never risk more than 2 or 5% capital per single trade"
+R sizing E 02:57 | ... 2-3% of capital at most per trade ... | "capital kaa 2-3% per trade men maximum loss honaa"
+R sizing E 03:20 | ... the quantity set from the stop. | "stop loss ke saath aap apanee quantity change karenge"
+R market E 03:31 | Intraday traders should trade in the cash market ... | "isalie intraade tredar ko main hameshaa bolataa hoon ki aap cash men karie"
+R market E 03:45 | ... shorts too, intraday only, never overnight. | "cash market men aap short bhee kar sakate hain lekin intraday basis par aap overnight position mat karee"
+R session E 04:02 | Brokers' software squares intraday trades off automatically at 3:15. | "bahut saare sophafes men viveg jee sabaa teen baje aatamaatikalee tred skuer oph ho jaataa hai"
+R sizing E 10:07 | Taking all five calls of one setup would risk five times as much ... | "agar 5 call men agar 5 vo 5 le letaa hoon to meraa risk ho jaataa hai 10,000 rupayaa"
+R sizing E 10:23 | ... so at most two trades in a single setup. | "singal set ap men main do se jaadaa tred naheen loogaa"
+R market E 10:28 | A professional works 4-5 setups a day on 12-15 selected stocks. | "isee stok selekshan jo hai vivek jee 12-15 hee rahatee hai"
+R management E 15:20 | After an hour in profit the trade must not turn into a loss. | "mere ko ek gante naphaa aa gayaa ab main isako gaataa men naheen kar sakataa hoon"
+R management E 15:29 | In the Bank Nifty example the market stayed up an hour and a half, then came back ... | "ek det gante maarket upar rahe ke vaapas maarket beeche aa gayaa"
+R management E 15:32 | ... so that trade should go out at cost when it was not sold higher up. | "mere ko bhaav vah vah saudhaa ek jit kar jaanaa agar main upar bech naheen paayaa hoon"
+R management E 15:36 | A trailing stop-loss does that work. | "to treling stop los aapakaa khaam kar degaa"
+R management E 15:52 | Whenever the market comes down after half an hour in profit ... | "jabee bhee aap dekh rahe hain aade ghantaa prophit rahane ke baad aap maarket neeche aa rahaa hai"
+R management E 15:56 | ... better out at cost (within an hour, out at cost). | "betar hai bhaav bhaav ekjit kar jaao ek gantaa men bhaav ekjit kar jaao"
+R target E 16:48 | Risking one rupee, the aim is that 1.5 or 2 remain. | "ek rupiyaa bedaa ke cheshtaa ye karanee hai ki derd rupayaa bache do rupayaa bache"
+R target E 18:17 | One rupee in for 1.5 or 2 back (Vivek Bajaj's summary). | "lagane ko 1 rupayaa aur aane ko der rupayaa do rupayaa"
+R exit E 17:25 | Know the exit points: where to book ... | "exit points mere ko pataa honaa cheee ki mere ko kahaan book karanaa hai"
+R management E 17:30 | ... and always trail part of the position. | "aur part position vibeg jee hameshaa trail karanaa chalanaa hai"
+R management E 17:40 | Let profits run, cut losses fast. | "kamaaee jab tak chal rahee ho chalane do nukasaan jaldee kaat lo"
+T duplicate | the same ACRR method as part 1's J17-01 (Bank Nifty) and J17-02 (NSE stocks), restated at 19:07; this part's management runs in them: out at cost after half an hour in profit (six 5-minute closes in a row beyond the entry, or at 1.75R if earlier), part booked at a planned exit (half at 4.75R from part 1's worked trade; the 1.5-2 here is said under the principles of entry, the least a trade must offer, not a booking point) and part always trailed (at the last half hour's low, part 1 17:35); two trades per setup a day is one trade a day on Bank Nifty and is not applied across the stock pool (the desk caps 4 open positions at once); the 2-3% risk is replaced by the desk's sizing
+D J17-01 | part 2 of the same pair of videos: ACRR with its trade management, coded in J17-01 and J17-02
+V half an hour in profit | J17-03 R management 15:52 | 15:52 | not measured; 'an hour' is also said (15:20, 15:56) | six 5-minute closes in a row beyond the entry price, then the stop at that price
+V where to book | J17-03 R exit 17:25 | 17:25 | no level is given; the 1.5-2 for one risked (16:48, 18:17) is the least an entry must offer | half booked at 4.75R, part 1's worked trade (1206 / 1202, half at 1225-1230)
+V trailing stop | J17-03 R management 17:30 | 15:36 | no trailing rule is given here | part 1 17:35 read as the last half hour's low: the stop at the lowest low (highest high) of the last six 5-minute candles
+C expectation | 08:50 | about 5% a month, 50-70% a year for an experienced trader | an expectation, not a result | "monthly expectation 5% return aur yearly yah aapako 50-70% ho jaae"
+U A NIFTY option-buying setup with automatic stop changes is announced for a webinar (10:58-11:39) and not described.
+U How the 12-15 stocks are chosen is not said (10:28-10:58, garbled).

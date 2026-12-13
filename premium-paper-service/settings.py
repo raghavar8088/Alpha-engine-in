@@ -122,6 +122,9 @@ YC6B_START_DATE = min(datetime.fromtimestamp(YC6B_START_T, IST).date(), datetime
 # release: flat until this minute, then forward on real data (no backtests, the owner's instruction).
 YC6G_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC6G_START", "2026-12-08T03:45:00Z")).timestamp())
 YC6G_START_DATE = min(datetime.fromtimestamp(YC6G_START_T, IST).date(), datetime.fromtimestamp(YC6G_START_T, timezone.utc).date())
+# Version 2, wave H (catalog.YC6H_IDS): list-J / list-G strategies coded after list G's start; flat until this minute.
+YC6H_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YC6H_START", "2026-12-13T16:35:00Z")).timestamp())
+YC6H_START_DATE = min(datetime.fromtimestamp(YC6H_START_T, IST).date(), datetime.fromtimestamp(YC6H_START_T, timezone.utc).date())
 # Delta options (catalog.DXO; backend/research/youtube_delta_options_2026_12): option strategies from YouTube on Delta
 # Exchange India's real BTC and XAUT option quotes, recorded every minute by dx_chain.py (the owner's ask of 10 Dec 2026).
 # The books are flat until this minute, then trade forward; nothing before it is back-filled (no backtests).

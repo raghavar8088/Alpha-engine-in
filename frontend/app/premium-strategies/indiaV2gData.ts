@@ -9,7 +9,7 @@ export type Iv2gStrategy = Iv2Strategy & { batch: string; missing: string[] };
 export type Iv2gNotCoded = Iv2NotCoded & { missing: string[] };
 export type Iv2gChannel = Omit<Iv2Channel, "videos"> & { videos: (Iv2Video & { role: string })[] };
 
-export const IV2G_META = {"built": "2026-12-07", "paperStart": "2026-12-08T03:45:00Z", "channels": 75, "batch": "G", "list": "channels 26-100 of the owner's first 100-channel Indian list (29 Nov 2026)", "videos": 237, "read": 210, "noTranscript": 24, "unreadable": 30, "noStrategy": 33, "whisper": 15, "coded": 63, "notCoded": 180, "incomplete": 90, "duplicates": 6, "blocked": 52, "concept": 32, "checked": 63, "capital": 1000000, "source": "youtube_v2"};
+export const IV2G_META = {"built": "2026-12-13", "paperStart": "2026-12-08T03:45:00Z", "channels": 75, "batch": "G", "list": "channels 26-100 of the owner's first 100-channel Indian list (29 Nov 2026)", "videos": 237, "read": 230, "noTranscript": 7, "unreadable": 16, "noStrategy": 39, "whisper": 39, "coded": 68, "notCoded": 207, "incomplete": 101, "duplicates": 6, "blocked": 54, "concept": 46, "checked": 68, "capital": 1000000, "source": "youtube_v2"};
 export const IV2G: Iv2gStrategy[] = [
  {
   "id": "G27-01",
@@ -3603,6 +3603,432 @@ export const IV2G: Iv2gStrategy[] = [
   "batch": "G",
   "missing": [
    "'parabolic' (three strong same-colour candles, the third closing through the level), a strong candle (a body at least half the range), the 0.05% stop buffer, the swing points (2 candles each side), the levels limited to those that need no drawing, the timeframe (5 minutes, as in his morning video), one trade a day and both sides (stated for any support or resistance, 10:41) are assumptions"
+  ]
+ },
+ {
+  "id": "G40-04",
+  "version": "v1",
+  "name": "Beginner trap system: in a daily buying trend, an intraday selling swing of lower lows, then a higher low and a break of the swing high; the seller-trap candle's high bought, stop the recent swing low (not too wide), 1:2 (long)",
+  "full": "Beginner trap system (5-minute stocks, long): the previous daily close above its 9-day SMA; an intraday selling swing to a swing low under the 09:15 candle's low, then a higher low and a close above the first swing high after it; the next red candle with more volume than the one before (a seller trap) is bought Rs 0.05 above its high within 3 candles (before 14:45, cancelled under its stop), stop at the recent swing low (skipped beyond 3 ATR; after a skipped or failed trap a new close above the high since the break first), target 1:2",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Ayush Thakur",
+  "video": "gdVp948P6OY",
+  "title": "INTRADAY TRADING STRATEGY FOR BEGINNERS | PRICE ACTION | AYUSH THAKUR |",
+  "uploaded": "2022-08-20",
+  "minutes": 9,
+  "summary": "Ayush Thakur (August 2022, Hindi, 9 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec, its auto-captions being unreadable): the beginner-friendly price-action system of his series (the trapping method), shown on NIFTY futures (August expiry) on 5-minute candles. The trend is read on the daily chart (easy to see; a 9-period moving average may be plotted), in any market or stock. In a buying trend, wait in the session for a selling swing (lower lows); once a higher low forms and the swing high breaks, buy on the break of the seller-trap candle's high - a red 5-minute candle with more selling volume than the candle before - with the stop at the recent swing low; when that stop is very big against an average-size stop, the trap is skipped and the next awaited; target 1:2. Its drawback: a trend reversal or a whipsaw hits the stop. Only the buying side is taught. Coded on the NSE stock pool, long only (G40-04): the index rows have no volume for the trap candle; the swing points, 'lower lows', the stop-size limit and the order's life are assumed.",
+  "timeframes": [
+   "1d",
+   "5m"
+  ],
+  "overnight": false,
+  "market": "NSE stocks (5-minute pool)",
+  "module": "intraday-stocks",
+  "moduleLabel": "Intraday Stocks",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "The examples are on the NIFTY chart of the current (August) expiry.",
+    "quote": "So current month August expiry kaa index kaa chart yahaan par mainne open kiyaa hai",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "01:32"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Any market or any stock; the index as the example.",
+    "quote": "suppose agar koee bhee market yaa koee bhee particular stock suppose index dekhate hain",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "02:33"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE 5-minute stock pool (NSE5), long only (only the buying side is taught; the video's NIFTY futures need volume that the desk's index rows lack); one trade per stock a day; out at 15:10; the desk's sizing.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The trades are on the 5-minute chart.",
+    "quote": "lekin 5-minute chart ko open karate hain",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "02:54"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "... easy to see; a 9-period moving average can be plotted.",
+    "quote": "to trend dekhanaa kaaphee easy hai chaahen to ek 9 period kaa moving average plot kar sakate hain",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "02:44"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "The system is based on the trapping method (buyer and seller traps).",
+    "quote": "to kaaphee simple trading system hai which is based on trapping method",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "01:43"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "A buying trend goes on through higher highs and higher lows after each pullback.",
+    "quote": "market bind trend men kaise perform karataa hai higher highs and higher lows ke creation men",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "03:45"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Rule 1: a buying trend first.",
+    "quote": "is basic system kaa ki aapakaa sabase pahale vahaan par bind trend honaa chaahie",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "05:53"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Rule 2: in it, wait for a selling momentum ...",
+    "quote": "doosaraa point hai ki vahaan par us buying trend men ham ek selling momentum kaa wait karenge",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "06:01"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "... in the session, a creation of lower lows.",
+    "quote": "aap intra day men wait karenge ek lower lows ke creation kaa",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "04:36"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "A",
+    "text": "Swing points: session fractals on 5-minute candles (a high above, a low below, the 2 candles on each side; known 2 candles later). The selling swing: a swing low that is the session's lowest low so far (so below the 09:15 candle's low; SL1; a lower one replaces it and starts over); SH1: the first swing high after SL1; the break: a 5-minute close above SH1; the higher low: a swing low after SL1 above it.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "As soon as higher highs begin, the market is continuing the trend.",
+    "quote": "jaise hee higher high banane lagegaa isakaa matalab kiyaa market is continuing the trend",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "04:43"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Rule 3: once a higher low is made and the highs break, trade the trapping candle.",
+    "quote": "jab higher low creation ho jaaegaa higher highs break ho jaaege tab vahaan par phir ham trapping candle par trade karenge",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "06:14"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Always buy, using the seller-trapping candle ...",
+    "quote": "to hameshaa ham buy karenge in this beginner friendly trading system using the seller trapping candle",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "06:50"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "... a red candle with more selling volume than the previous 5-minute candle ...",
+    "quote": "seller trapping candle ek aisaa red candle hotaa hai, jisamen increasing volume men selling aayaa ho previous 5 minute candle se",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "06:50"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "... bought on the break of its high.",
+    "quote": "to usake high break par buying positions ko liyaa jaaegaa",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "06:50"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The trap is looked for only after the high break.",
+    "quote": "to dekhiegaa yahaan par trapping candle find out karenge only after the high break",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "07:14"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Example: the first red candle sold on more volume than the green candle before it: a seller trap.",
+    "quote": "previous 5 minute jo kee green candle hai jaadaa volume men yahaan par selling aayaa hai previous 5 minute candle se to this is a seller trap",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "07:30"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "After the skipped trap: once the market is again in high creation, the entry is taken there.",
+    "quote": "ek baar maarket agar haaee ke kreshan men aa gayaa to entree vahaan par liyaa jaaegaa",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "08:10"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "After the break and the higher low, a red 5-minute candle with more volume than the candle before is a trap: a stop-buy Rs 0.05 above its high, placed one candle at a time for up to the next 3 candles, fills only in candles starting before 14:45, cancelled once a candle trades under its stop; after a trap is skipped, or its order expires or is cancelled, the next trap only after a new 5-minute close above the highest high since the break (the market again in higher-high creation, 08:10).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "The stop at the recent swing low; an average-size stop is used ...",
+    "quote": "recent swing low par SL rakhenge, to ek average size ke SL kaa yahaan par use kiyaa jaaegaa",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "07:40"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "A",
+    "text": "Stop at the lowest low since the latest swing low (the recent swing low); a trap whose risk is above 3 ATR (14) of the 5-minute candles is skipped (the 'average-size' stop) and the next trap then needs a new higher high (R entry A); target 2R; out at 15:10.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "The stop at the low and a 1:2 target in the basic system.",
+    "quote": "low kaa SL rakhenge aur 1 ratio 2 kaa target basic systems men expect kiyaa jaataa hai",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "08:40"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Its drawback: entries at a trend reversal (or in whipsaws) are stopped out.",
+    "quote": "jab trend reversal hogaa us point par agar entry lenge to stop loss will be hit",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "04:57"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "The trend on the daily chart: the index in a continuous buying trend ...",
+    "quote": "to index ko agar daily chart par dekhenge to index is in a continuous buying trend",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "02:39"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "A",
+    "text": "The daily buying trend: the previous session's close above the 9-session simple average of the daily closes (the moving average is optional in the video and its type is not said).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "The selling swing is the wrong trend for an entry: avoid it.",
+    "quote": "aapako kyaa karanaa hai selling swing ko avoid karanaa hai jo ki wrong trend hai entry ke lie",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "04:13"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "... here the stop is very big, so the entry is not taken.",
+    "quote": "to SL yahaan kaaphee jaadaa baraa ho jaaegaa, to entry ko naheen liyaa jaaegaa",
+    "times": [
+     {
+      "v": "gdVp948P6OY",
+      "t": "07:40"
+     }
+    ]
+   }
+  ],
+  "vague": [
+   {
+    "term": "average size",
+    "at": {
+     "v": "gdVp948P6OY",
+     "t": "07:40"
+    },
+    "why": "no size is given",
+    "coded": "the risk at most 3 ATR (14) of the 5-minute candles"
+   },
+   {
+    "term": "lower lows",
+    "at": {
+     "v": "gdVp948P6OY",
+     "t": "04:36"
+    },
+    "why": "'a creation of lower lows' is not counted",
+    "coded": "a swing low that is the session's lowest so far (below the 09:15 candle's low); one such swing low is enough"
+   },
+   {
+    "term": "9 period moving average",
+    "at": {
+     "v": "gdVp948P6OY",
+     "t": "02:44"
+    },
+    "why": "optional ('chaahen to') and its type is not said",
+    "coded": "the previous daily close above the 9-session SMA"
+   },
+   {
+    "term": "increasing volume",
+    "at": {
+     "v": "gdVp948P6OY",
+     "t": "06:50"
+    },
+    "why": "compared with the previous candle only",
+    "coded": "a red candle with more volume than the candle before"
+   }
+  ],
+  "claims": [
+   {
+    "value": "most of the time the trend continues and the targets are hit (claimed, not verified)",
+    "at": {
+     "v": "gdVp948P6OY",
+     "t": "05:10"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
+  "paperStart": "2026-12-13T16:35:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 279,
+   "trades": 48
+  },
+  "batch": "G",
+  "missing": [
+   "the moving average's type and the 'previous close above it' test, the fractal swings (2 candles), 'lower lows' as a swing low under the 09:15 candle's low, the break on a close, the order's life (3 candles, one at a time, before 14:45, cancelled under its stop), the re-arming on a new close above the highest high since the break and the buffer and the 3-ATR limit for an 'average-size' stop are ours",
+   "long only (the selling side is not taught)",
+   "the video's NIFTY futures are not coded (the trap candle needs volume, which the desk's index rows lack)"
   ]
  },
  {
@@ -15671,6 +16097,1080 @@ export const IV2G: Iv2gStrategy[] = [
    "the overnight hold rests on the caption track at 01:29-01:37 ('position hai ek do teen chaar din tak chal sakti hai': a short-term position that can run one to four days, garbled in the Whisper transcript) and on his script having no session exit (the title says intraday)",
    "Bank Nifty index points stand in for his contract"
   ]
+ },
+ {
+  "id": "G98-05",
+  "version": "v1",
+  "name": "Moving averages 5 / 13 / 27 on NIFTY's 15-minute chart: the 5 crossing above the 13 and the 27 buys, crossing below the 13 and the 27 sells, out and reversed on the opposite signal, a 50-point trailing stop once in profit (positional, both sides, as his NIFTY futures)",
+  "full": "AlgoBulls moving averages (Ajay Deokar) on NIFTY's 15-minute candles, positional: simple averages of 5, 13 and 27 closes; the 5 newly above both the 13 and the 27 buys, newly below both the 13 and the 27 sells short, at the next open; out and reversed at the next open after the opposite signal; from the first point of profit the stop trails 50 points behind the best price, before that a 250-point protective stop; held across sessions to the opposite signal, the trail or the protective stop (no square-off)",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "AlgoBulls (moving average webinar, Ajay Deokar)",
+  "video": "YR-wTKO7avk",
+  "title": "Moving average strategy with AlgoBulls | Best Algotrading platform in India  #AlgoBulls #AlgoTrading",
+  "uploaded": "2022-02-01",
+  "minutes": 64,
+  "summary": "An AlgoBulls webinar hosted with Alice Blue (Ajay Deokar, founder of NSTI Mumbai; Hindi with some English, 64 minutes, uploaded February 2022, recorded on 3 November 2021), read from a Whisper transcript (large-v3-turbo, 13 Dec); its Hindi auto-caption track had been unreadable. About half of the transcript repeats words in loops (00:00-03:00, 03:26-03:56, 04:40-05:10, 07:44-08:14, 09:23-09:53, 11:29-11:59, 12:53-13:23, 14:44-16:14, 19:12-20:06, 25:00-25:30, 26:34-28:04, 28:34-29:04, 29:34-30:34, 41:13-56:41, 57:34-58:04, 58:34-59:00, 01:00:06-01:00:36, 01:00:59-01:01:29, 01:01:59 to the end), the host's AlgoBulls platform demo (41:13-56:11) among them; the presenter's rules (13:23-24:50, 30:34-41:13) can be read. His moving-average strategy: three simple moving averages on investing.com or TradingView, 5 (green), 13 (red) and 27 (black), read on NIFTY's 15-minute chart. The 5 crossing up through the 13 and the 27 is a buy signal (futures, a call, or the stock as a short-term swing); the 5 crossing down through the 13 is a sell signal (short futures or buy a put). Entry and exit both come from the averages, so a trade runs to the opposite signal, and once in profit a trailing stop-loss follows 50 points behind (how he places it was left for later); every NIFTY trade he shows is held for days (the 26 October 13:15 buy near 18178 to the 27 October 14:30 sell, that short to 1 November), and intraday use is fine too; in a sideways market the averages do no work. Stock examples: Reliance on 15-minute candles, SBI (a 13:30 sell; a 1 November buy held two days) and ICICI Bank (an intraday short near 801 at 10:30). To cap a future's unlimited loss he buys the at-the-money weekly option (about Rs 30,000 of margin instead of about Rs 1.08 lakh, at most about Rs 5,000 lost; making it zero was left for the next session). The Q&A (56:41-59:44) is a NIFTY outlook with Fibonacci levels and targets, not a method. Coded: G98-05 (NIFTY points, positional, both sides, out and reversed on the opposite signal, the 50-point trail), G98-08 (its intraday version), G98-06 (the same signals on NSE stocks, intraday, both sides) and G98-09 (the stock long held as a short-term swing); G98-07 blocked (the bought-option hedge and the option vehicles); G98-05 to G98-09 changed or added on 13 Dec after the independent review, before any deploy. His EMA 7 / 21 with MACD talk is G98-01.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": true,
+  "market": "NIFTY",
+  "module": "index-intraday",
+  "moduleLabel": "Indian Index Intraday",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "NIFTY, Bank Nifty or any particular stock; a put bought, or equity shorted.",
+    "quote": "aap niphtee baink niphtee yaa koee partikalar stop pe aapako tred karanaa hai poot lenaa hai yaa to ikvitee ko shot karanaa hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "39:23"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: NIFTY index points (standing for his NIFTY futures) on 15-minute candles from 09:15; simple moving averages of 5, 13 and 27 fifteen-minute closes, continuous across sessions; both sides, held across sessions; the desk's sizing applies.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "His NIFTY signals are on the 15-minute chart.",
+    "quote": "27 aktobar ko aapako shot karane kaa siganal diyaa hai yah 15 mirt kaa chainal 15",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "17:08"
+     }
+    ]
+   },
+   {
+    "kind": "session",
+    "label": "Session",
+    "tag": "E",
+    "text": "Kept for intraday, it works too (that allowance is G98-08).",
+    "quote": "agar yahaan par intraade ke lie rakhoge n to bhee chalegaa",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "17:39"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "Three moving averages, 5, 13 and 27 (the green, red and black lines).",
+    "quote": "ek phaaid isakaa hai tharteen des kaa evarej muving abarej end 27 des kaa ek muving",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "09:53"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "The red line's input is 13.",
+    "quote": "red kalar input men deoongaa main 13",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "07:39"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "I",
+    "text": "Simple averages: the 5 line is the average price from today back over the last five.",
+    "quote": "aaj se leke laast phaaides tak kaa agar main muvee evarej nikaalataa hoon to usakaa praaij itanaa ho jaataa hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "10:23"
+     }
+    ]
+   },
+   {
+    "kind": "indicator",
+    "label": "Indicators and settings",
+    "tag": "E",
+    "text": "On investing.com or TradingView, both the same.",
+    "quote": "There are two sites. One is a trading view and investing.com. Both are same.",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "13:42"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The 5 moving average crossing upward through the 13 and the 27 is a buying signal.",
+    "quote": "five five days moving average crossing upwards means these uh upwards to 13 days and uh 20 days 27 days isameens baaing singal",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "14:01"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "14:09"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Whenever the green line crosses the red and the black lines going up, it is a buy signal (his 26 October 13:15 buy near 18178).",
+    "quote": "jab bhee green laain red laain end blaik laain ko kros karake upar jaa rahaa hai is meens baais siganal",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "17:26"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "17:39"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The green line crossing the red line downward is a sell signal ...",
+    "quote": "green laain red laain ko kros karake neeche takee taraph jaa rahaa hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "16:14"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "... at that point short the future, or buy a put.",
+    "quote": "yah point par aapako phyoochar ko short karanaa hai yaa to phir aapshan men kut baaik karanaa hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "16:29"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "I",
+    "text": "His worked sell, 27 October around 14:30, is the first 15-minute close with the 5 below both the 13 and the 27 on NIFTY's own data (the 13 alone gives 12:45): the sell is the mirror of the buy.",
+    "quote": "aaraaund 1430 ko aapako short kaa siganal diyaa hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "17:18"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:27"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "On a complete 15-minute candle (any time; the 15:15 candle's signal fills at the next session's 09:15 open): the 5 closing above both the 13 and the 27 when it was not above both at the candle before buys at the next open; the 5 closing below both the 13 and the 27 when it was not below both at the candle before sells short at the next open; one position at a time, any number a day; no sideways filter (the video gives no test for a sideways market).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "Once in profit, trail: a trailing stop-loss 50 points down ...",
+    "quote": "aapako phophit jaataa hai to aapako treling karen yah to phiphitee points daaun par aapako treling stop los",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "17:56"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "... how it is placed he would show later (it is not in the readable transcript).",
+    "quote": "vo kaise lagaa rahaa hai main aapako aage men bataane vaalaa hoon",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:14"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "The moving average gives an entry with a small stop-loss; what that stop is he would tell shortly, and he goes on to the hedge (G98-07).",
+    "quote": "boving aapako kam stoplas men entree delaa degaa",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "22:39"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "22:53"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "A",
+    "text": "From the first point of profit, a stop 50 NIFTY points behind the best price since entry, moved on each one-minute row; before that a protective stop 250 points from the fill (about 1%: the video gives no starting stop) that sizes the trade and closes it if reached.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Entry and exit both by the moving averages.",
+    "quote": "agar aap entree aur iseed bubee gevarej ko dekhake loge naa aap jeero los par pred karoge itanaa shur hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:59"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "I",
+    "text": "The buy's profit ran until the sell signal (27 October 14:30); after it no buy signal came while the market fell.",
+    "quote": "yahaan tak aapako aaraand yahaan tak prophit diyaa hai agar usake baat men isane sel kaa singal diyaa hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:14"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:27"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "I",
+    "text": "From 27 October to 1 November the market stayed in its fall: the short was held across sessions.",
+    "quote": "parst novenbar tak maarket daaun phol men hee hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:43"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:52"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "A long is closed at the next open after a 15-minute close with the 5 below both the 13 and the 27, a short at the next open after one with the 5 above both the 13 and the 27, and the opposite trade opens at that open (stop and reverse); no target; held across sessions (his 26 Oct 13:15 buy to the 27 Oct 14:30 sell, the short to 1 Nov, 18:14-18:52).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "E",
+    "text": "Hedging the future is optional ('if you hedge it', about Rs 40,000 then; the hedge is G98-07).",
+    "quote": "agar aapako usako haijing karenge to aur phortee thaaujan eproks inveshment lagegaa",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "16:44"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "In a sideways market the moving averages do no work.",
+    "quote": "saaid men maarket men muveen evarej kaa kuchh kaam naheen hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "22:09"
+     }
+    ]
+   }
+  ],
+  "vague": [
+   {
+    "term": "trailing stop-loss",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "17:56"
+    },
+    "why": "'if you are in profit, trail: 50 points down' - when the trail starts and from which price it is measured are not said (he would show it later); no threshold number can be read in either track (see the U line); on NIFTY's own data the 50-point trail closes his 26 October buy at 09:16 on 27 October and his 27 October short at 11:18 on 28 October, so the book's trades are much shorter than his examples (54 of 58 checked trades end on the trail)",
+    "coded": "from the first point of profit, 50 points behind the best price since entry, row by row"
+   },
+   {
+    "term": "no starting stop",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "22:53"
+    },
+    "why": "he promises the stop-loss, then explains a bought at-the-money call against the short future (G98-07)",
+    "coded": "a 250-point protective stop for sizing; the opposite signal is the exit"
+   },
+   {
+    "term": "sell signal",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "16:14"
+    },
+    "why": "the sell is said as the 5 crossing the 13 (in both the Whisper transcript and the caption track); whether it must also cross the 27 is not said",
+    "coded": "the 5 below both the 13 and the 27 (his 27 October 14:30 sell)"
+   },
+   {
+    "term": "days",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "09:53"
+    },
+    "why": "the averages are named in days ('5 days', '13 days', '27 days') while his signals are read on the 15-minute chart; '20 days' at 14:09 is said once before '27 days'",
+    "coded": "5, 13 and 27 fifteen-minute candles"
+   },
+   {
+    "term": "early exit",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "40:33"
+    },
+    "why": "'leaving in between with 5-10 points is not wrong' is optional",
+    "coded": "not coded: the opposite signal is the exit"
+   }
+  ],
+  "claims": [
+   {
+    "value": "the moving averages tell the market's trend, up or down, with 90% (accuracy), and the result comes out good (-)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "21:25"
+    }
+   },
+   {
+    "value": "entry and exit by the moving averages trade 'at zero loss, that much is sure' (-)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "18:59"
+    }
+   },
+   {
+    "value": "about 250 points of profit on NIFTY's 26 October buy (the caption track's number; the Whisper words are garbled) (26-27 Oct 2021)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "17:56"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
+  "paperStart": "2026-12-13T16:35:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 64,
+   "trades": 58
+  },
+  "batch": "G",
+  "missing": [
+   "the video gives no starting stop: the exit is the opposite signal (as in G81-02 and G86-02) and the 250-point protective stop is ours",
+   "when the 50-point trail starts ('if you are in profit') and how it is measured are not said, he would show it later",
+   "the sell is said as the 5 crossing the 13 (16:14), but his 27 October 14:30 sell (17:18, 18:27) is the first 15-minute close with the 5 below both the 13 and the 27 on NIFTY's own data (the 13-only rule sells at 12:45 and gives nothing at 14:30), so the mirror of the buy is coded",
+   "simple averages are inferred from his five-day average (10:23)",
+   "held overnight like all his NIFTY trades",
+   "his 'intraday works too' (17:39) is an allowance, coded as G98-08",
+   "the bought-call hedge is optional (16:44) and stays in G98-07",
+   "the sideways-market caution has no test and is not coded",
+   "Bank Nifty is named (39:23) but the 50-point trail is a NIFTY number, so only NIFTY is coded"
+  ]
+ },
+ {
+  "id": "G98-06",
+  "version": "v1",
+  "name": "The same 5 / 13 / 27 crossings on NSE stocks' 15-minute candles (his Reliance, SBI and ICICI Bank examples): out and reversed on the opposite signal (intraday, both sides)",
+  "full": "AlgoBulls moving averages (Ajay Deokar) on NSE stocks' 15-minute candles: simple averages of 5, 13 and 27 closes; the 5 newly above both the 13 and the 27 buys, newly below both the 13 and the 27 sells short, at the next open; out and reversed at the next open after the opposite signal; a 2% protective stop (it sizes the trade and closes it if reached); entries to 14:45, out at 15:10",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "AlgoBulls (moving average webinar, Ajay Deokar)",
+  "video": "YR-wTKO7avk",
+  "title": "Moving average strategy with AlgoBulls | Best Algotrading platform in India  #AlgoBulls #AlgoTrading",
+  "uploaded": "2022-02-01",
+  "minutes": 64,
+  "summary": "An AlgoBulls webinar hosted with Alice Blue (Ajay Deokar, founder of NSTI Mumbai; Hindi with some English, 64 minutes, uploaded February 2022, recorded on 3 November 2021), read from a Whisper transcript (large-v3-turbo, 13 Dec); its Hindi auto-caption track had been unreadable. About half of the transcript repeats words in loops (00:00-03:00, 03:26-03:56, 04:40-05:10, 07:44-08:14, 09:23-09:53, 11:29-11:59, 12:53-13:23, 14:44-16:14, 19:12-20:06, 25:00-25:30, 26:34-28:04, 28:34-29:04, 29:34-30:34, 41:13-56:41, 57:34-58:04, 58:34-59:00, 01:00:06-01:00:36, 01:00:59-01:01:29, 01:01:59 to the end), the host's AlgoBulls platform demo (41:13-56:11) among them; the presenter's rules (13:23-24:50, 30:34-41:13) can be read. His moving-average strategy: three simple moving averages on investing.com or TradingView, 5 (green), 13 (red) and 27 (black), read on NIFTY's 15-minute chart. The 5 crossing up through the 13 and the 27 is a buy signal (futures, a call, or the stock as a short-term swing); the 5 crossing down through the 13 is a sell signal (short futures or buy a put). Entry and exit both come from the averages, so a trade runs to the opposite signal, and once in profit a trailing stop-loss follows 50 points behind (how he places it was left for later); every NIFTY trade he shows is held for days (the 26 October 13:15 buy near 18178 to the 27 October 14:30 sell, that short to 1 November), and intraday use is fine too; in a sideways market the averages do no work. Stock examples: Reliance on 15-minute candles, SBI (a 13:30 sell; a 1 November buy held two days) and ICICI Bank (an intraday short near 801 at 10:30). To cap a future's unlimited loss he buys the at-the-money weekly option (about Rs 30,000 of margin instead of about Rs 1.08 lakh, at most about Rs 5,000 lost; making it zero was left for the next session). The Q&A (56:41-59:44) is a NIFTY outlook with Fibonacci levels and targets, not a method. Coded: G98-05 (NIFTY points, positional, both sides, out and reversed on the opposite signal, the 50-point trail), G98-08 (its intraday version), G98-06 (the same signals on NSE stocks, intraday, both sides) and G98-09 (the stock long held as a short-term swing); G98-07 blocked (the bought-option hedge and the option vehicles); G98-05 to G98-09 changed or added on 13 Dec after the independent review, before any deploy. His EMA 7 / 21 with MACD talk is G98-01.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": false,
+  "market": "NSE stocks (15-minute pool)",
+  "module": "intraday-stocks",
+  "moduleLabel": "Intraday Stocks",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Another stock, any one: Reliance, or your favourite.",
+    "quote": "dusare kaa stok letaa hoon main koee bhee rilaains kaa letaa hoon",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "35:08"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Backtest it for any stock and see.",
+    "quote": "aapako koee bhee stok ke lie aap baiktesh karake dekhie",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "38:28"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE stock pool on 15-minute candles (NSE15), both sides, intraday; simple moving averages of 5, 13 and 27 fifteen-minute closes, continuous across sessions; the desk's sizing applies.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "Reliance on 15-minute candles.",
+    "quote": "aadhee elaains kendal kintin mirits kaa",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "35:23"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Reliance's trend too: a sell signal (the market fell from 27 October).",
+    "quote": "rilaais kaa bhee trend dekhee hai isel kaa singanal hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "36:04"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "When the green line crosses the red and also the black line going up: buy futures, a call, or the stock as a short-term swing.",
+    "quote": "jaise ki yah green laain red laain ko to pros tuch kiyaa bhee blaik laain ko bhee kros karake upar gayaa naa to aapako",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "36:33"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "36:45"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "SBI: a sell signal at 13:30, 15-20 points of profit within one candle.",
+    "quote": "ki astee tarik ko 1330 ko usako se lie kaa singal janret ho gayaa aur vitin van kendal",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "37:19"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "ICICI Bank: a sell signal, a short near 801 at 10:30, for intraday.",
+    "quote": "tain thartee ko et-0-1 par shot karane bolaa usane yah intraade ke lie",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "39:43"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "39:57"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "As G98-08: on a complete 15-minute candle ending by 14:45, the 5 newly above both the 13 and the 27 buys, the 5 newly below both the 13 and the 27 sells short, at the next open; one position at a time per stock, any number a day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Leaving in between with 5-10 points of profit is not wrong either.",
+    "quote": "agar phaait vich point beech men nikal jaate ho prophit kamaa lete ho to bhee kuchh buraa naheen hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "40:33"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Out at the next open after a 15-minute close with the opposite condition, the opposite trade opening there (stop and reverse); a protective stop 2% from the fill (the video gives no stop for stocks) that sizes the trade and closes it if reached; no target; out at 15:10.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "trailing stop-loss",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "17:56"
+    },
+    "why": "'if you are in profit, trail: 50 points down' - when the trail starts and from which price it is measured are not said (he would show it later); no threshold number can be read in either track (see the U line); on NIFTY's own data the 50-point trail closes his 26 October buy at 09:16 on 27 October and his 27 October short at 11:18 on 28 October, so the book's trades are much shorter than his examples (54 of 58 checked trades end on the trail)",
+    "coded": "from the first point of profit, 50 points behind the best price since entry, row by row"
+   },
+   {
+    "term": "no starting stop",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "22:53"
+    },
+    "why": "he promises the stop-loss, then explains a bought at-the-money call against the short future (G98-07)",
+    "coded": "a 250-point protective stop for sizing; the opposite signal is the exit"
+   },
+   {
+    "term": "sell signal",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "16:14"
+    },
+    "why": "the sell is said as the 5 crossing the 13 (in both the Whisper transcript and the caption track); whether it must also cross the 27 is not said",
+    "coded": "the 5 below both the 13 and the 27 (his 27 October 14:30 sell)"
+   },
+   {
+    "term": "days",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "09:53"
+    },
+    "why": "the averages are named in days ('5 days', '13 days', '27 days') while his signals are read on the 15-minute chart; '20 days' at 14:09 is said once before '27 days'",
+    "coded": "5, 13 and 27 fifteen-minute candles"
+   },
+   {
+    "term": "early exit",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "40:33"
+    },
+    "why": "'leaving in between with 5-10 points is not wrong' is optional",
+    "coded": "not coded: the opposite signal is the exit"
+   }
+  ],
+  "claims": [
+   {
+    "value": "the moving averages tell the market's trend, up or down, with 90% (accuracy), and the result comes out good (-)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "21:25"
+    }
+   },
+   {
+    "value": "entry and exit by the moving averages trade 'at zero loss, that much is sure' (-)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "18:59"
+    }
+   },
+   {
+    "value": "about 250 points of profit on NIFTY's 26 October buy (the caption track's number; the Whisper words are garbled) (26-27 Oct 2021)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "17:56"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
+  "paperStart": "2026-12-13T16:35:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 1765,
+   "trades": 1538
+  },
+  "batch": "G",
+  "missing": [
+   "the stock examples give no price stop: the opposite signal is the exit (18:59) and the 2% protective stop is ours (wide, so the opposite signal stays the exit)",
+   "his 50-point trail is a NIFTY number and is not applied to stocks",
+   "the optional early exit with 5-10 points (40:33) is not coded",
+   "the stock futures and calls are not separate books",
+   "his SBI buy held for two days is coded as G98-09 (the long swing), while this book stays intraday on both sides (the ICICI Bank short is 'for intraday', and a cash short cannot be carried overnight)"
+  ]
+ },
+ {
+  "id": "G98-08",
+  "version": "v1",
+  "name": "The same NIFTY rules intraday (his 'kept for intraday, it works too'): entries to 14:45, out at 15:10, the same trail and protective stop",
+  "full": "AlgoBulls moving averages (Ajay Deokar) on NIFTY's 15-minute candles, intraday: G98-05's signals on candles ending by 14:45 (the 5 newly above both the 13 and the 27 buys, newly below both the 13 and the 27 sells short, next open); out and reversed on the opposite signal; from the first point of profit the stop trails 50 points behind the best price, before that a 250-point protective stop; out at 15:10",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "AlgoBulls (moving average webinar, Ajay Deokar)",
+  "video": "YR-wTKO7avk",
+  "title": "Moving average strategy with AlgoBulls | Best Algotrading platform in India  #AlgoBulls #AlgoTrading",
+  "uploaded": "2022-02-01",
+  "minutes": 64,
+  "summary": "An AlgoBulls webinar hosted with Alice Blue (Ajay Deokar, founder of NSTI Mumbai; Hindi with some English, 64 minutes, uploaded February 2022, recorded on 3 November 2021), read from a Whisper transcript (large-v3-turbo, 13 Dec); its Hindi auto-caption track had been unreadable. About half of the transcript repeats words in loops (00:00-03:00, 03:26-03:56, 04:40-05:10, 07:44-08:14, 09:23-09:53, 11:29-11:59, 12:53-13:23, 14:44-16:14, 19:12-20:06, 25:00-25:30, 26:34-28:04, 28:34-29:04, 29:34-30:34, 41:13-56:41, 57:34-58:04, 58:34-59:00, 01:00:06-01:00:36, 01:00:59-01:01:29, 01:01:59 to the end), the host's AlgoBulls platform demo (41:13-56:11) among them; the presenter's rules (13:23-24:50, 30:34-41:13) can be read. His moving-average strategy: three simple moving averages on investing.com or TradingView, 5 (green), 13 (red) and 27 (black), read on NIFTY's 15-minute chart. The 5 crossing up through the 13 and the 27 is a buy signal (futures, a call, or the stock as a short-term swing); the 5 crossing down through the 13 is a sell signal (short futures or buy a put). Entry and exit both come from the averages, so a trade runs to the opposite signal, and once in profit a trailing stop-loss follows 50 points behind (how he places it was left for later); every NIFTY trade he shows is held for days (the 26 October 13:15 buy near 18178 to the 27 October 14:30 sell, that short to 1 November), and intraday use is fine too; in a sideways market the averages do no work. Stock examples: Reliance on 15-minute candles, SBI (a 13:30 sell; a 1 November buy held two days) and ICICI Bank (an intraday short near 801 at 10:30). To cap a future's unlimited loss he buys the at-the-money weekly option (about Rs 30,000 of margin instead of about Rs 1.08 lakh, at most about Rs 5,000 lost; making it zero was left for the next session). The Q&A (56:41-59:44) is a NIFTY outlook with Fibonacci levels and targets, not a method. Coded: G98-05 (NIFTY points, positional, both sides, out and reversed on the opposite signal, the 50-point trail), G98-08 (its intraday version), G98-06 (the same signals on NSE stocks, intraday, both sides) and G98-09 (the stock long held as a short-term swing); G98-07 blocked (the bought-option hedge and the option vehicles); G98-05 to G98-09 changed or added on 13 Dec after the independent review, before any deploy. His EMA 7 / 21 with MACD talk is G98-01.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": false,
+  "market": "NIFTY",
+  "module": "index-intraday",
+  "moduleLabel": "Indian Index Intraday",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: as G98-05 (NIFTY index points on 15-minute candles from 09:15, simple moving averages of 5, 13 and 27 closes continuous across sessions, both sides), intraday; the desk's sizing applies.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "session",
+    "label": "Session",
+    "tag": "E",
+    "text": "Kept for intraday, it works too.",
+    "quote": "agar yahaan par intraade ke lie rakhoge n to bhee chalegaa",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "17:39"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The 5 crossing upward through the 13 and the 27 is a buying signal.",
+    "quote": "five five days moving average crossing upwards means these uh upwards to 13 days and uh 20 days 27 days isameens baaing singal",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "14:01"
+     },
+     {
+      "v": "YR-wTKO7avk",
+      "t": "14:09"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The 5 (green) crossing the 13 (red) downward is a sell signal.",
+    "quote": "green laain red laain ko kros karake neeche takee taraph jaa rahaa hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "16:14"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "As G98-05, but only on complete 15-minute candles ending by 14:45; one position at a time, any number a day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "Once in profit, trail: a trailing stop-loss 50 points down.",
+    "quote": "aapako phophit jaataa hai to aapako treling karen yah to phiphitee points daaun par aapako treling stop los",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "17:56"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "A",
+    "text": "As G98-05: from the first point of profit a stop 50 NIFTY points behind the best price since entry, moved on each one-minute row; before that a protective stop 250 points from the fill that sizes the trade and closes it if reached.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Entry and exit both by the moving averages.",
+    "quote": "agar aap entree aur iseed bubee gevarej ko dekhake loge naa aap jeero los par pred karoge itanaa shur hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:59"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "As G98-05: out and reversed at the next open after the opposite signal; no target; out at 15:10.",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "trailing stop-loss",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "17:56"
+    },
+    "why": "'if you are in profit, trail: 50 points down' - when the trail starts and from which price it is measured are not said (he would show it later); no threshold number can be read in either track (see the U line); on NIFTY's own data the 50-point trail closes his 26 October buy at 09:16 on 27 October and his 27 October short at 11:18 on 28 October, so the book's trades are much shorter than his examples (54 of 58 checked trades end on the trail)",
+    "coded": "from the first point of profit, 50 points behind the best price since entry, row by row"
+   },
+   {
+    "term": "no starting stop",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "22:53"
+    },
+    "why": "he promises the stop-loss, then explains a bought at-the-money call against the short future (G98-07)",
+    "coded": "a 250-point protective stop for sizing; the opposite signal is the exit"
+   },
+   {
+    "term": "sell signal",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "16:14"
+    },
+    "why": "the sell is said as the 5 crossing the 13 (in both the Whisper transcript and the caption track); whether it must also cross the 27 is not said",
+    "coded": "the 5 below both the 13 and the 27 (his 27 October 14:30 sell)"
+   },
+   {
+    "term": "days",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "09:53"
+    },
+    "why": "the averages are named in days ('5 days', '13 days', '27 days') while his signals are read on the 15-minute chart; '20 days' at 14:09 is said once before '27 days'",
+    "coded": "5, 13 and 27 fifteen-minute candles"
+   },
+   {
+    "term": "early exit",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "40:33"
+    },
+    "why": "'leaving in between with 5-10 points is not wrong' is optional",
+    "coded": "not coded: the opposite signal is the exit"
+   }
+  ],
+  "claims": [
+   {
+    "value": "the moving averages tell the market's trend, up or down, with 90% (accuracy), and the result comes out good (-)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "21:25"
+    }
+   },
+   {
+    "value": "entry and exit by the moving averages trade 'at zero loss, that much is sure' (-)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "18:59"
+    }
+   },
+   {
+    "value": "about 250 points of profit on NIFTY's 26 October buy (the caption track's number; the Whisper words are garbled) (26-27 Oct 2021)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "17:56"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
+  "paperStart": "2026-12-13T16:35:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 57,
+   "trades": 53
+  },
+  "batch": "G",
+  "missing": [
+   "the intraday allowance (17:39) of G98-05's method: entries to 14:45 and the 15:10 square-off are ours (his own NIFTY trades were held for days, G98-05)",
+   "the rest as G98-05: no starting stop in the video, the trail's start and measure ours, the sell below both the 13 and the 27 (his 27 October 14:30 sell)"
+  ]
+ },
+ {
+  "id": "G98-09",
+  "version": "v1",
+  "name": "The stock long as a short-term swing (his SBI buy held two days): on NSE stocks' 15-minute candles the 5 newly above both the 13 and the 27 buys, out at the next open after the 5 closes below both the 13 and the 27; long only, held across sessions",
+  "full": "AlgoBulls moving averages (Ajay Deokar) on NSE stocks' 15-minute candles, the long as a short-term swing: the 5 newly above both the 13 and the 27 buys at the next open (any candle; the 15:15 candle's order at the next 09:15 open); out at the next open after a close with the 5 below both the 13 and the 27; a 2% protective stop (it sizes the trade and closes it if reached); long only, held across sessions",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "AlgoBulls (moving average webinar, Ajay Deokar)",
+  "video": "YR-wTKO7avk",
+  "title": "Moving average strategy with AlgoBulls | Best Algotrading platform in India  #AlgoBulls #AlgoTrading",
+  "uploaded": "2022-02-01",
+  "minutes": 64,
+  "summary": "An AlgoBulls webinar hosted with Alice Blue (Ajay Deokar, founder of NSTI Mumbai; Hindi with some English, 64 minutes, uploaded February 2022, recorded on 3 November 2021), read from a Whisper transcript (large-v3-turbo, 13 Dec); its Hindi auto-caption track had been unreadable. About half of the transcript repeats words in loops (00:00-03:00, 03:26-03:56, 04:40-05:10, 07:44-08:14, 09:23-09:53, 11:29-11:59, 12:53-13:23, 14:44-16:14, 19:12-20:06, 25:00-25:30, 26:34-28:04, 28:34-29:04, 29:34-30:34, 41:13-56:41, 57:34-58:04, 58:34-59:00, 01:00:06-01:00:36, 01:00:59-01:01:29, 01:01:59 to the end), the host's AlgoBulls platform demo (41:13-56:11) among them; the presenter's rules (13:23-24:50, 30:34-41:13) can be read. His moving-average strategy: three simple moving averages on investing.com or TradingView, 5 (green), 13 (red) and 27 (black), read on NIFTY's 15-minute chart. The 5 crossing up through the 13 and the 27 is a buy signal (futures, a call, or the stock as a short-term swing); the 5 crossing down through the 13 is a sell signal (short futures or buy a put). Entry and exit both come from the averages, so a trade runs to the opposite signal, and once in profit a trailing stop-loss follows 50 points behind (how he places it was left for later); every NIFTY trade he shows is held for days (the 26 October 13:15 buy near 18178 to the 27 October 14:30 sell, that short to 1 November), and intraday use is fine too; in a sideways market the averages do no work. Stock examples: Reliance on 15-minute candles, SBI (a 13:30 sell; a 1 November buy held two days) and ICICI Bank (an intraday short near 801 at 10:30). To cap a future's unlimited loss he buys the at-the-money weekly option (about Rs 30,000 of margin instead of about Rs 1.08 lakh, at most about Rs 5,000 lost; making it zero was left for the next session). The Q&A (56:41-59:44) is a NIFTY outlook with Fibonacci levels and targets, not a method. Coded: G98-05 (NIFTY points, positional, both sides, out and reversed on the opposite signal, the 50-point trail), G98-08 (its intraday version), G98-06 (the same signals on NSE stocks, intraday, both sides) and G98-09 (the stock long held as a short-term swing); G98-07 blocked (the bought-option hedge and the option vehicles); G98-05 to G98-09 changed or added on 13 Dec after the independent review, before any deploy. His EMA 7 / 21 with MACD talk is G98-01.",
+  "timeframes": [
+   "15m"
+  ],
+  "overnight": true,
+  "market": "NSE stocks (15-minute pool)",
+  "module": "intraday-stocks",
+  "moduleLabel": "Intraday Stocks",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE stock pool on 15-minute candles (NSE15), long only, held across sessions; simple moving averages of 5, 13 and 27 fifteen-minute closes, continuous across sessions; the desk's sizing applies.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "At a buy signal: buy futures, a call, or the stock as a short-term swing.",
+    "quote": "yah to phyoochar bhaaee keejie yah to kol baaee keejie yah to ekvitee men shot tanb ke lie sving kar sakate hain",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "36:45"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "SBI's buy: the line crossed over the red and the black lines around 1 November 2021, the Monday ...",
+    "quote": "laain pros ovar red laain end blaik laain on is det arond pharst novenbar 2021",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "37:55"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "At the next open after any complete 15-minute candle on which the 5 closes above both the 13 and the 27 when it was not above both at the candle before (the 15:15 candle's signal fills at the next session's 09:15 open); one position at a time per stock.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "... 15 points of profit in two days.",
+    "quote": "ek pandaraa point kaa prophit do deen men diyaa usane",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "38:12"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Entry and exit both by the moving averages.",
+    "quote": "agar aap entree aur iseed bubee gevarej ko dekhake loge naa aap jeero los par pred karoge itanaa shur hai",
+    "times": [
+     {
+      "v": "YR-wTKO7avk",
+      "t": "18:59"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "A",
+    "text": "Out at the next open after a 15-minute close with the 5 below both the 13 and the 27 (the sell signal); a protective stop 2% from the fill (the video gives none) that sizes the trade and closes it if reached; no target, no reversal (long only).",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "trailing stop-loss",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "17:56"
+    },
+    "why": "'if you are in profit, trail: 50 points down' - when the trail starts and from which price it is measured are not said (he would show it later); no threshold number can be read in either track (see the U line); on NIFTY's own data the 50-point trail closes his 26 October buy at 09:16 on 27 October and his 27 October short at 11:18 on 28 October, so the book's trades are much shorter than his examples (54 of 58 checked trades end on the trail)",
+    "coded": "from the first point of profit, 50 points behind the best price since entry, row by row"
+   },
+   {
+    "term": "no starting stop",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "22:53"
+    },
+    "why": "he promises the stop-loss, then explains a bought at-the-money call against the short future (G98-07)",
+    "coded": "a 250-point protective stop for sizing; the opposite signal is the exit"
+   },
+   {
+    "term": "sell signal",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "16:14"
+    },
+    "why": "the sell is said as the 5 crossing the 13 (in both the Whisper transcript and the caption track); whether it must also cross the 27 is not said",
+    "coded": "the 5 below both the 13 and the 27 (his 27 October 14:30 sell)"
+   },
+   {
+    "term": "days",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "09:53"
+    },
+    "why": "the averages are named in days ('5 days', '13 days', '27 days') while his signals are read on the 15-minute chart; '20 days' at 14:09 is said once before '27 days'",
+    "coded": "5, 13 and 27 fifteen-minute candles"
+   },
+   {
+    "term": "early exit",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "40:33"
+    },
+    "why": "'leaving in between with 5-10 points is not wrong' is optional",
+    "coded": "not coded: the opposite signal is the exit"
+   }
+  ],
+  "claims": [
+   {
+    "value": "the moving averages tell the market's trend, up or down, with 90% (accuracy), and the result comes out good (-)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "21:25"
+    }
+   },
+   {
+    "value": "entry and exit by the moving averages trade 'at zero loss, that much is sure' (-)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "18:59"
+    }
+   },
+   {
+    "value": "about 250 points of profit on NIFTY's 26 October buy (the caption track's number; the Whisper words are garbled) (26-27 Oct 2021)",
+    "at": {
+     "v": "YR-wTKO7avk",
+     "t": "17:56"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk, list J's (registry/desk_library.txt) and the rest of list G",
+  "paperStart": "2026-12-13T16:35:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 983,
+   "trades": 701
+  },
+  "batch": "G",
+  "missing": [
+   "the video's equity long is a short-term swing (36:45), his SBI buy held two days (37:55-38:12)",
+   "its exit at the sell signal is the opposite signal (18:59)",
+   "the 2% protective stop is ours",
+   "long only, since a cash short cannot be carried overnight (G98-06 keeps the intraday shorts)",
+   "no holding limit is stated"
+  ]
  }
 ];
 export const IV2G_NOT: Iv2gNotCoded[] = [
@@ -15774,6 +17274,26 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   ]
  },
  {
+  "id": "G27-06",
+  "name": "44 MA support levels: a candle at a rising (level 1), flat (level 2) or falling (level 3) 44 MA bought above its high, stop below its low (sold below a bearish candle's low at a falling average); no target",
+  "channel": "Siddharth Bhanushali",
+  "videos": [
+   {
+    "v": "Md7zNSg1J0w",
+    "title": "44 Moving Average Advanced Strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "44 MA support levels (Md7zNSg1J0w, Whisper transcript): a support candle at a rising (level 1), flat (level 2) or falling (level 3) 44 MA bought above its high with the stop below its low, the mirror for shorts, only level 1 traded, a daily level 2 as the stock selection with a 5-minute level 1 entry: no target or exit is stated, and how near the average a candle must be and what makes a support candle are judged by eye; close to J20-01, G27-01 and YT-12a",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no target or exit is stated (only a 1:1 remark on one level 2 example)",
+   "how near the average a candle must be ('far from the average' is judged by eye) and what makes a candle a support candle are not said",
+   "close to J20-01 (his Blast double bottom on the 44 SMA, coded), G27-01 (HVC at the 44 SMA, coded) and YT-12a (the desk catalogue's 44 SMA bullish candle)"
+  ]
+ },
+ {
   "id": "G27-05",
   "name": "Market phase from the 200 / 44 moving average: buy only while the averages rise",
   "channel": "Siddharth Bhanushali",
@@ -15790,6 +17310,25 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   "missing": [
    "a market-phase filter (the side and slope of the 200 / 44 moving average) with no entry, stop or exit of its own",
    "the weekly NIFTY 30-average in-and-out example is given explicitly as an illustration not to be followed"
+  ]
+ },
+ {
+  "id": "G28-01",
+  "name": "The character of a breakout: a real one leaves no chance to enter and has broad participation; a false one fails to extend, stalls in a range above and is cancelled within days",
+  "channel": "Sunil Minglani",
+  "videos": [
+   {
+    "v": "tusB5BwupCY",
+    "title": "🔰🔶Breakout का Character | Sunil Minglani LIVE | 7th February 2019 | www.sunilminglani.com"
+   }
+  ],
+  "status": "concept",
+  "reason": "the character of a breakout (tusB5BwupCY, Whisper transcript), read on NIFTY's daily move above its 11,000 ceiling: a real one leaves no chance to enter and comes with broad participation (more stocks rising than falling), a false one cannot extend beyond the range it left, stalls in a range just above it and is cancelled within about three days, and against a short-term downtrend an upside breakout is more likely false: characteristics with no entry trigger, stop-loss, target or exit; participation needs the advance / decline ratio, which the desk does not have",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "how to tell a real breakout from a false one, read on NIFTY's daily move above 11,000: no entry trigger, stop-loss, target or exit is given ('no chance to enter' and 'cancelled within about three days' describe breakouts, they are not trade rules)",
+   "participation is judged from the advance / decline ratio, which the desk does not have"
   ]
  },
  {
@@ -16474,6 +18013,29 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   ]
  },
  {
+  "id": "G40-03",
+  "name": "Gap against the trend, then the trend resumes: after a gap down in a buying trend (a gap up in a selling trend), the opening support and resistance, a higher low (lower high) and a strong close beyond the previous swing high (low); entry at that close, stop the nearest swing, 1:2",
+  "channel": "Ayush Thakur",
+  "videos": [
+   {
+    "v": "r8cYwyeNuzk",
+    "title": "ADVANCE GAP TRADING STRATEGY | PRICE ACTION | AYUSH THAKUR |"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "Ayush Thakur's advanced gap system (r8cYwyeNuzk, Whisper transcript): in a buying trend a gap-down day, the opening support then resistance, a higher low and a strong close above the previous swing high bought at the close, stop the nearest swing low, 1:2 or trailed (the mirror on a gap up in a selling trend): the 'buying / selling trend' that picks the side and the day is defined in his earlier gap video, not here; the chart's timeframe is not said; the 'strength closing', the gap's size and the hand-marked support / resistance are not measured; the same gap logic as G40-01",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the 'buying trend' / 'selling trend' that picks the side and the day is not defined in this video (it is his earlier gap video's and the series' basic system's",
+   "the trend is shown on the chart)",
+   "the chart's timeframe is not said (G40-01's VWAP version uses 5 minutes)",
+   "'strength closing' and the gap's size are not measured",
+   "the support, resistance and swings are marked by hand",
+   "the wide-stop fallback is garbled"
+  ]
+ },
+ {
   "id": "G40-02",
   "name": "Halt analysis: the first halt after the opening move, continuation on a break of the swing, reversal when the next swing undoes most of it, with the 100 SMA as the mean",
   "channel": "Ayush Thakur",
@@ -16646,6 +18208,26 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   "missing": [
    "the Supertrend's length and factor and the chart's timeframe are garbled in the auto-captions ('Paytm lenth', 'phaiktar 0', 'niphtee-50 minat'), so the signal cannot be set up",
    "the stop is only the Supertrend's own reversal"
+  ]
+ },
+ {
+  "id": "G43-04",
+  "name": "Gaps and the trend: most gaps open with the trend; a gap against it is a pullback to fade back into the trend, judged on the overnight SGX Nifty chart's structure",
+  "channel": "Trend Trader Karan",
+  "videos": [
+   {
+    "v": "wgkPS6kevT8",
+    "title": "🔥 Gap Trading Secrets No One Ever Tells You About , known by top 5% only"
+   }
+  ],
+  "status": "concept",
+  "reason": "gaps and the trend (wgkPS6kevT8, Whisper transcript): most gaps (60-70%) open in the trend's direction and a gap against it is a pullback after which the trend resumes, judged on the overnight SGX Nifty chart's structure (a resistance area, a structure break): no entry trigger beyond a 'reversal pattern' found by analysis, no stop, no target or exit; the trend is taught in other videos; the SGX (GIFT) Nifty chart is not on the desk",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a reading of gaps against the trend with no entry trigger (a 'reversal pattern' found by analysis), no stop and no target or exit rule",
+   "the trend is taught in other videos",
+   "the direction is judged on the overnight SGX (GIFT) Nifty chart's structure, which the desk does not have"
   ]
  },
  {
@@ -17015,6 +18597,47 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   "module": "",
   "missing": [
    "the confirmation candle is chosen from several patterns by eye, the stop is shown on a chart without a rule and no target is given (the exit is the lower timeframe's opposite signal)"
+  ]
+ },
+ {
+  "id": "G50-03",
+  "name": "Breakaway gap with volume: a full gap up out of a consolidation range on volume above the 50-day average, bought on a 15-minute breakout, the profit trailed to the day's end",
+  "channel": "Vishal B. Mehta",
+  "videos": [
+   {
+    "v": "VvKUw8lzXu4",
+    "title": "Tradecraft: Trade or Fade the Gap"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "breakaway gaps (VvKUw8lzXu4, Whisper transcript): a full gap up out of a consolidation range on volume above the 50-day average, bought on a 15-minute breakout (his trade around 127) and trailed to the day's end: no stop-loss is stated, the entry candle is shown only on examples, the consolidation range is read on the chart and the trail is not defined",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no stop-loss is stated",
+   "the entry is shown only on examples (a 15-minute breakout, a buy 'around 127') with no rule for the entry candle",
+   "the consolidation range is read on the chart",
+   "the trail is not defined",
+   "Investar's scanner conditions are not given beyond the full gap and the volume"
+  ]
+ },
+ {
+  "id": "G50-04",
+  "name": "Continuation (runaway) gaps in a strong trend after a breakaway gap, partial gaps preferred; common and exhaustion gaps not traded",
+  "channel": "Vishal B. Mehta",
+  "videos": [
+   {
+    "v": "VvKUw8lzXu4",
+    "title": "Tradecraft: Trade or Fade the Gap"
+   }
+  ],
+  "status": "concept",
+  "reason": "continuation (runaway) gaps in a strong trend, partial gaps preferred, with common and exhaustion gaps not traded (VvKUw8lzXu4, Whisper transcript): a classification with no entry, stop or exit",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a classification of gaps and their tendencies",
+   "no entry, stop or exit is given for the continuation gap"
   ]
  },
  {
@@ -17702,6 +19325,27 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   ]
  },
  {
+  "id": "G66-01",
+  "name": "VWAP: a candle closing below the line sells, price coming above it buys; the stop and the exit garbled",
+  "channel": "DAY TRADER Telugu",
+  "videos": [
+   {
+    "v": "y80JbTMAAr4",
+    "title": "VWAP-Volume Weighted Average Price | Stock Market | Telugu"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "DAY TRADER Telugu's VWAP (y80JbTMAAr4, Whisper transcript, mostly loops): a candle closing below 'the line' sells and price coming above it buys, with heavy volume; the stop-loss ('if it closes this way, that is a stop-loss for us') and any exit are garbled, no target is heard, whether the line is the VWAP or a line drawn on the trend is not clear and the timeframe is not heard",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the stop-loss and the exit are garbled (05:10, 09:40) and no target is heard",
+   "whether 'the line' is the VWAP or a line drawn on the trend (03:00) is not clear",
+   "the timeframe is not heard",
+   "most of the transcript repeats garbled syllables"
+  ]
+ },
+ {
   "id": "G72-01",
   "name": "Option buying at a marked support on the option chart: candles losing selling power at the level, entry when one's high is broken",
   "channel": "Arunish - Nifty Intraday Option Buyer",
@@ -17718,6 +19362,66 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   "missing": [
    "an option-buying method (index options",
    "the option-chain book is a later phase): the support levels and the candle readings are by eye, the trend view and the strike selection come from his paid course, and no stop-loss or target rule is stated"
+  ]
+ },
+ {
+  "id": "G73-01",
+  "name": "NR7: a candle whose high-low range is the smallest of the last seven (daily in his example), crossed on either side the next day and entered there, a trailing stop once in good profit, closed the same day",
+  "channel": "Tamil Share",
+  "videos": [
+   {
+    "v": "-VEBcsMgIF4",
+    "title": "INTRADAY TRADING STRATEGY| NR7 Strategy | NR4 | Tamil Share | Trading Tips | No Loss Strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "Tamil Share's NR7 (-VEBcsMgIF4, Whisper transcript): a candle whose high-low range (not open-close) is the smallest of the last seven - daily in his Titan example, 5-, 15- or 30-minute candles for intraday traders - from a ready-made Chartink NR7 scanner; whichever side it is crossed the next day is entered there, a trailing stop-loss once 'in a good profit', the trade closed the same day (held overnight: gap risk, lower accuracy): where the stop goes is never said and the trail has no rule; about two thirds of the transcript loops; close to J43-04 and G71-07",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no stop-loss: where the stop goes is never said, only a trailing stop-loss once 'in a good profit' (10:16), with no rule for the trail",
+   "the entry is 'at that place' once the narrow candle is crossed the next day, with no buffer, trigger candle or time window",
+   "no target (the exit is the trail and the same day's close)",
+   "about two thirds of the transcript loops (the introduction at 00:33-03:03 and the passages right after the rule, 09:33-10:03 and 10:44-11:14, among them), so whatever was said there cannot be read",
+   "close to J43-04 (Fortune Talks: an NR4 / NR7 day's high broken, stop at its low, trailed 1.5 ATR, NSE daily, long) and G71-07 (marketfeed: NR7 stocks with the previous day's high or low crossed intraday, stop beyond the candle before the breakout, 1.5R)"
+  ]
+ },
+ {
+  "id": "G73-02",
+  "name": "NR4: a day whose high-low range is under that of the three days before it, expected to break out the next day",
+  "channel": "Tamil Share",
+  "videos": [
+   {
+    "v": "-VEBcsMgIF4",
+    "title": "INTRADAY TRADING STRATEGY| NR7 Strategy | NR4 | Tamil Share | Trading Tips | No Loss Strategy"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "Tamil Share's NR4 (-VEBcsMgIF4, Whisper transcript): a fourth day whose high-low range is under that of the three days before it, expected to break out the next day ('the accuracy is higher'): only the definition is readable, the passage then loops (05:29-06:29), so no entry level or side, stop-loss, target or exit is said for it; close to J43-04",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "only NR4's definition and its expected breakout the next day are readable (05:13-05:26), the passage then loops (05:29-06:29): no entry level or side, stop-loss, target or exit is said for NR4, and G73-01's plan has no stop either",
+   "close to J43-04 (Fortune Talks: NR4 / NR7 days on NSE daily)"
+  ]
+ },
+ {
+  "id": "G74-01",
+  "name": "RSI's turn: the level where RSI stops falling read as the market's reversal point",
+  "channel": "Trading Panthulu",
+  "videos": [
+   {
+    "v": "oA3JIJ0VbU4",
+    "title": "Relative Strength Index (RSI) | How to Read Relative Strength Index | Trading Panthulu | Telugu |"
+   }
+  ],
+  "status": "concept",
+  "reason": "Trading Panthulu's RSI (oA3JIJ0VbU4, Whisper transcript, mostly loops): only fragments can be read - the level where RSI stops falling read as the market's reversal point; no RSI setting, no rule for judging that level, no entry, stop or target",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "only fragments are readable: the level where RSI stops falling is read as the reversal point, but the RSI's setting, how the stopping level is judged, the entry, the stop and any target are lost in repeated syllables",
+   "the passages are mostly garbled, so nothing more is taken from them"
   ]
  },
  {
@@ -18616,6 +20320,88 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   ]
  },
  {
+  "id": "G87-09",
+  "name": "Head and shoulders (sell) and inverted head and shoulders (buy): the neckline's break (upside breaks with volume), entry beyond the break bar, stop at the previous bar's other end, target the head-to-neckline height projected from the neckline",
+  "channel": "5paisa",
+  "videos": [
+   {
+    "v": "kmWsg0XtrLA",
+    "title": "Reversal Trading Strategies|Trade Reversal Pattern|Masterclass with Vishal Mehta Part 4|5paisa Live"
+   }
+  ],
+  "status": "concept",
+  "reason": "head and shoulders (sell) and the inverted head and shoulders (buy) after a trend, never in a sideways range (kmWsg0XtrLA, Whisper transcript): the neckline's break, an upside break with volume, bought on the high of the break bar, the stop at the previous bar's low, the target the head-to-neckline height projected from the neckline: the head, the shoulders and the neckline (which may slope) are drawn by eye with no tolerance, look-back or extent and he says live patterns are imperfect (as G84-04); the top is a sell (a daily short needs overnight shorts); close to NJ-16",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the head, the shoulders and the neckline (which may slope) are drawn on the chart by eye with no tolerance, look-back or extent, and he says live patterns are imperfect (as G84-04)",
+   "which bar is 'the previous bar' of the stop is ambiguous (27:26: the bar before the breakout bar",
+   "30:49 and 37:54 for the sells: the breakdown bar itself)",
+   "the head-and-shoulders top is a sell (a daily short needs overnight shorts, as G80-07)",
+   "close to the desk's NJ-16 (a double bottom / top neckline break on BANKNIFTY 5-minute candles)"
+  ]
+ },
+ {
+  "id": "G87-10",
+  "name": "Double and triple tops and bottoms: the break of the lowest point between the tops (the high between the bottoms), stop at the break bar's other end, target 100% of the pattern's height",
+  "channel": "5paisa",
+  "videos": [
+   {
+    "v": "kmWsg0XtrLA",
+    "title": "Reversal Trading Strategies|Trade Reversal Pattern|Masterclass with Vishal Mehta Part 4|5paisa Live"
+   }
+  ],
+  "status": "concept",
+  "reason": "double and triple tops and bottoms (kmWsg0XtrLA, Whisper transcript): the break of the lowest point between the tops (the high between the bottoms), the stop at the breakdown bar's high, the target 100% of the pattern's height: the tops, the bottoms and their zone are read on the chart by eye with no tolerance, look-back or extent (as G84-04 and G92-03); the tops are sells; close to NJ-16 and J20-01",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the tops, the bottoms and their zone are read on the chart by eye with no tolerance, look-back or extent (as G84-04 and G92-03)",
+   "the bottoms' entry bar and stop come only from G87-09's words",
+   "the tops are sells (a daily short needs overnight shorts, as G80-07)",
+   "close to NJ-16 (BANKNIFTY 5-minute neckline break) and J20-01 (a double bottom with a rising 44 SMA, coded from that video's own rules)"
+  ]
+ },
+ {
+  "id": "G87-11",
+  "name": "Cup and handle: the volume dries up as the cup forms; a breakout above it with volume confirms",
+  "channel": "5paisa",
+  "videos": [
+   {
+    "v": "kmWsg0XtrLA",
+    "title": "Reversal Trading Strategies|Trade Reversal Pattern|Masterclass with Vishal Mehta Part 4|5paisa Live"
+   }
+  ],
+  "status": "concept",
+  "reason": "cup and handle (kmWsg0XtrLA, Whisper transcript): the volume dries up in the cup and a breakout with volume confirms: the shape is read on the chart, the passage loops and no stop or target is said for it",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the cup and the handle are read on the chart",
+   "the passage loops (40:01-41:01, 41:31-44:31) and no stop or target is said for it"
+  ]
+ },
+ {
+  "id": "G87-12",
+  "name": "Support zone (TCS): old resistance broken on the weekly chart and now support; on the daily chart buy above the bar at the zone, stop at the previous bar's low",
+  "channel": "5paisa",
+  "videos": [
+   {
+    "v": "kmWsg0XtrLA",
+    "title": "Reversal Trading Strategies|Trade Reversal Pattern|Masterclass with Vishal Mehta Part 4|5paisa Live"
+   }
+  ],
+  "status": "concept",
+  "reason": "a support zone on TCS's weekly chart (old resistance broken), bought above a daily bar there with the stop at the previous bar's low (kmWsg0XtrLA, Whisper transcript): the zone is read by eye and no target rule is given (3500 to 3900 is an example); one example",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the support zone is read on the weekly chart by eye",
+   "no target rule (3500 to 3900 is an example of the move)",
+   "one example on TCS"
+  ]
+ },
+ {
   "id": "G88-01",
   "name": "Short-term breakout (daily): a daily close above a high made 3-12 months before (a 52-week high), above the daily and weekly 200 / 400 SMAs, bought on the retest of that high; stop 5%, target 1:3 (15%)",
   "channel": "Alice Blue",
@@ -18802,6 +20588,62 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   ]
  },
  {
+  "id": "G86-03",
+  "name": "Bullish (bearish) engulfing after a down (up) trend: a later session's move above (below) the pattern bought (sold); stop and target not readable",
+  "channel": "Motilal Oswal",
+  "videos": [
+   {
+    "v": "DDs9_ng2GIQ",
+    "title": "Equity Master Class on 'Price pattern &Candlestick Chart Techniques ' By Mr. Piyush Bohra"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the bullish (bearish) engulfing after a down (up) trend, bought when a later session goes above it and sold when its low is breached (DDs9_ng2GIQ, Whisper transcript): the stop words are garbled ('stop log ke neeche vie vyaav'), no target or exit is given (targets are decided per setup, 01:16:52) and the prior trend is not defined; a daily short would need overnight shorts",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the entry above (below) the engulfing pattern on a later session is readable, but its stop words are garbled ('stop log ke neeche vie vyaav'), no target or exit is given (targets are decided per setup) and the prior trend is not defined",
+   "the short side would need overnight shorts on the daily pool"
+  ]
+ },
+ {
+  "id": "G86-04",
+  "name": "Morning star, hammer and doji after a trend: the pattern's low as the stop; the entry and the target not readable",
+  "channel": "Motilal Oswal",
+  "videos": [
+   {
+    "v": "DDs9_ng2GIQ",
+    "title": "Equity Master Class on 'Price pattern &Candlestick Chart Techniques ' By Mr. Piyush Bohra"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "the morning star (the third candle closing above the first's midpoint after a downtrend), the hammer and the doji (DDs9_ng2GIQ, Whisper transcript): the pattern's low as the stop is readable, the entry trigger and any target are not (the passages loop or garble)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the stop at the pattern's low is readable, but the entry trigger and any target are not (the passages at 30:48-34:23, 39:17-41:17 and 42:17-44:48 loop or garble)",
+   "targets are decided per setup (01:16:52)"
+  ]
+ },
+ {
+  "id": "G86-05",
+  "name": "Chart patterns and ranges: range breakouts, head and shoulders, cup and handle, double tops and bottoms, flags",
+  "channel": "Motilal Oswal",
+  "videos": [
+   {
+    "v": "DDs9_ng2GIQ",
+    "title": "Equity Master Class on 'Price pattern &Candlestick Chart Techniques ' By Mr. Piyush Bohra"
+   }
+  ],
+  "status": "concept",
+  "reason": "range breakouts (no trade inside a range), head and shoulders and cup and handle (a first target of 50% of the height), double tops and bottoms and flags (DDs9_ng2GIQ, Whisper transcript): drawn on the chart by eye (as G84-04 and G87-09 / 10), mostly in looped or garbled passages, with no readable stop",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the patterns, ranges and necklines are drawn on the chart by eye (as G84-04 and G87-09 / 10), most of the passages loop or garble, and no stop is readable for them"
+  ]
+ },
+ {
   "id": "G86-01",
   "name": "RSI (14) crossing 30 from below buys, out when RSI enters the overbought zone above 70",
   "channel": "Motilal Oswal",
@@ -18964,6 +20806,178 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   ]
  },
  {
+  "id": "G92-04",
+  "name": "Bullish RSI divergence on NIFTY's daily chart at the strike with the new series' highest put open interest, bought with a stop just under that strike",
+  "channel": "Trading Campus",
+  "videos": [
+   {
+    "v": "CPpZjIwRpq0",
+    "title": "NSE Academy & Trading Campus certified course on “Live Trading Strategies”"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "a bullish RSI divergence on NIFTY's daily chart (a lower price low, a higher RSI low) at the strike with the new series' highest put open interest (10,000 against a 10,004 low), entered with a four-point stop (CPpZjIwRpq0, Whisper transcript): no target or exit is stated (the 690-point rise is the example's), the entry trigger is not stated (the low is known only afterwards), the swings are read on the chart and the put open interest needs NIFTY's option chain, which the desk does not have",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no target or exit is stated (the 690-point rise is the example's high so far)",
+   "the entry trigger is not stated (the low of 10,004 is known only afterwards) and the four-point stop is the example's distance to the 10,000 strike",
+   "the divergence's swings are read on the chart",
+   "the highest put open interest needs NIFTY's option chain, which the desk does not have"
+  ]
+ },
+ {
+  "id": "G92-05",
+  "name": "NIFTY's monthly trend-line support: a red monthly candle that cannot close below the line along the monthly lows, read as a coming U-turn",
+  "channel": "Trading Campus",
+  "videos": [
+   {
+    "v": "CPpZjIwRpq0",
+    "title": "NSE Academy & Trading Campus certified course on “Live Trading Strategies”"
+   }
+  ],
+  "status": "concept",
+  "reason": "NIFTY's monthly trend-line support (CPpZjIwRpq0): an October red candle that could not close below the line drawn along the monthly lows, read as a coming U-turn; the line is drawn by eye and no entry, stop or target is given",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the line is drawn by eye through the lows",
+   "no entry trigger, stop-loss or target is given (he cites about 600 points of rise in November as the outcome)"
+  ]
+ },
+ {
+  "id": "G92-06",
+  "name": "Trading Campus I, the paid intraday screener's setups: base violation, consolidation breakout, boomerang, rider, gunshot, rockets and missiles",
+  "channel": "Trading Campus",
+  "videos": [
+   {
+    "v": "CPpZjIwRpq0",
+    "title": "NSE Academy & Trading Campus certified course on “Live Trading Strategies”"
+   }
+  ],
+  "status": "blocked",
+  "reason": "Trading Campus I, the presenter's paid intraday screener (CPpZjIwRpq0): base violation, consolidation breakouts, boomerang (gainers / losers), rider, gunshot, rockets and missiles are proprietary scripts whose rules and any stop or target are not disclosed",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "the setups are the presenter's paid screener's proprietary scripts: their rules (what makes a base, a consolidation, a boomerang, a rider, a gunshot or a rocket) and any stop or target are not disclosed"
+  ]
+ },
+ {
+  "id": "G92-07",
+  "name": "End-of-day scan: SMA 9 crossing over SMA 20 (bullish), optionally with RSI above 70",
+  "channel": "Trading Campus",
+  "videos": [
+   {
+    "v": "CPpZjIwRpq0",
+    "title": "NSE Academy & Trading Campus certified course on “Live Trading Strategies”"
+   }
+  ],
+  "status": "concept",
+  "reason": "an end-of-day scan for SMA 9 crossing over SMA 20 (bullish), optionally with RSI above 70, on NIFTY, Bank Nifty, Midcap 50 or F&O stocks (CPpZjIwRpq0): a scanner with no entry trigger, stop-loss, target or exit",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a scanner with no trade plan: no entry trigger, stop-loss, target or exit is given"
+  ]
+ },
+ {
+  "id": "G92-08",
+  "name": "Price with open interest (F&O stocks) and with delivery percentage (cash stocks) as the direction",
+  "channel": "Trading Campus",
+  "videos": [
+   {
+    "v": "CPpZjIwRpq0",
+    "title": "NSE Academy & Trading Campus certified course on “Live Trading Strategies”"
+   }
+  ],
+  "status": "concept",
+  "reason": "price with open interest (rising price and OI bullish, falling price with rising OI bearish) and delivery percentage up 100% with the price (CPpZjIwRpq0): direction filters with no entry, stop or exit; stock futures' OI and NSE's delivery data are not on the desk",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "direction filters with no entry, stop-loss or exit",
+   "they need stock futures' open interest and NSE's delivery data, which the desk does not have"
+  ]
+ },
+ {
+  "id": "G92-09",
+  "name": "Spreads instead of naked options: a bull call spread (buy the at- or in-the-money call, sell an out-of-the-money one) and its relatives",
+  "channel": "Trading Campus",
+  "videos": [
+   {
+    "v": "CPpZjIwRpq0",
+    "title": "NSE Academy & Trading Campus certified course on “Live Trading Strategies”"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "an option method (NIFTY options; the option-chain book is a later phase): spreads instead of naked options, a bull call spread bought on a bullish view (his 10,700 / 11,000 calls for about 69, at most 230 at the expiry) (CPpZjIwRpq0): the entry is a view ('I feel that nifty might go to 11,000'), not a signal, the strikes are one example and the other structures are only named",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "an option method (NIFTY options",
+   "the option-chain book is a later phase): the entry is a bullish view ('I feel that nifty might go to 11,000'), not a signal, and the strikes are one example",
+   "the other structures (ratio spreads, straddles, strangles, butterflies, condors) are only named in the platform's menu"
+  ]
+ },
+ {
+  "id": "G92-10",
+  "name": "The strike with the highest call (put) open interest as resistance (support): stocks whose spot reaches it, bearish (bullish) opportunities sought there",
+  "channel": "Trading Campus",
+  "videos": [
+   {
+    "v": "CPpZjIwRpq0",
+    "title": "NSE Academy & Trading Campus certified course on “Live Trading Strategies”"
+   }
+  ],
+  "status": "concept",
+  "reason": "the strikes with the highest call (put) open interest as resistance (support), stocks whose spot reaches them screened for bearish (bullish) opportunities 'combined with other technical indicators' (CPpZjIwRpq0): no entry, stop or target; the F&O stocks' option chains are not on the desk",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "no entry trigger, stop-loss or target ('combine it with other technical indicators')",
+   "the screener needs the F&O stocks' option chains, which the desk does not have (his examples: Ajanta Pharma 1120, IndiGo 1050, L&T near 1430 with a doji, Infosys 650)"
+  ]
+ },
+ {
+  "id": "G92-11",
+  "name": "Fundamental stock selection for 8-25-year investing: no PSUs, market leaders, ROE and ROCE, debt to equity under 0.5, positive operating cash flow, no equity dilution",
+  "channel": "Trading Campus",
+  "videos": [
+   {
+    "v": "CPpZjIwRpq0",
+    "title": "NSE Academy & Trading Campus certified course on “Live Trading Strategies”"
+   }
+  ],
+  "status": "concept",
+  "reason": "a fundamental checklist for 8-25-year investing (CPpZjIwRpq0): no PSUs, market leaders, ROE and ROCE, debt to equity under 0.5, positive operating cash flow, no equity dilution: no entry timing, stop or exit; fundamental data are not on the desk",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "an investing checklist (with the market leader, its innovation, ROE and ROCE, and their screener's market-cap classes) with no entry timing, stop or exit (held 8-25 years)",
+   "fundamental data are not on the desk"
+  ]
+ },
+ {
+  "id": "G96-07",
+  "name": "Tradetron template: at 10:00 rank a list by the change from the previous close, buy the top 5 gainers with daily RSI above 55, sell the bottom 2 losers with RSI below 40-45 (example conditions), out at 15:10",
+  "channel": "Tradetron",
+  "videos": [
+   {
+    "v": "FsAgqXVFbaQ",
+    "title": "Create strategy on top gainers/losers from a list of stocks on Tradetron"
+   }
+  ],
+  "status": "incomplete",
+  "reason": "Tradetron's top gainers / losers template (FsAgqXVFbaQ, Whisper transcript): a list (Bank Nifty's stocks in the demo) ranked at a set time (10:00) by the change from the previous close, the top 5 gainers bought with a daily RSI above 55 and the bottom 2 losers sold with it below 40-45, one share, out at 15:10, P&L limits: every condition and number is an example ('let's say') of the platform's tool, not a method he trades, and no per-trade stop is set (only an example P&L figure, -50)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a platform demo of the ranking template: the RSI conditions, the counts (top 5, bottom 2), the time and the P&L limits are examples ('let's say'), not a method he trades",
+   "no per-trade stop is set (only an example P&L figure on one share) and no target beyond an unnamed P&L number"
+  ]
+ },
+ {
   "id": "G97-01",
   "name": "11 AM Bank Nifty short strangle at about Rs 120 premium per leg, 20% leg stops, one re-entry when a stopped leg's premium closes back below its entry price on one minute, out at 14:25",
   "channel": "Quantiply",
@@ -19093,6 +21107,25 @@ export const IV2G_NOT: Iv2gNotCoded[] = [
   ]
  },
  {
+  "id": "G98-07",
+  "name": "The same signals with the futures hedged by a bought at-the-money weekly option, or traded with bought calls and puts",
+  "channel": "AlgoBulls",
+  "videos": [
+   {
+    "v": "YR-wTKO7avk",
+    "title": "Moving average strategy with AlgoBulls | Best Algotrading platform in India  #AlgoBulls #AlgoTrading"
+   }
+  ],
+  "status": "blocked",
+  "reason": "OPTIONS (option-chain book: a later phase): G98-05's signals traded with options (YR-wTKO7avk, Whisper transcript): a bought at-the-money weekly call capping a short future's unlimited loss (about Rs 30,000 of margin instead of Rs 1.08 lakh, at most about Rs 5,000 lost), and the same hedge talk for a bought future (29:04-31:53), or bought calls and puts instead of futures; the unhedged futures are G98-05",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "OPTIONS (option-chain book: a later phase): G98-05's signals traded with options: a bought at-the-money weekly call capping a short future's unlimited loss (and the same hedge talk for a bought future, 29:04-31:53), or bought calls and puts instead of futures",
+   "the unhedged futures are G98-05"
+  ]
+ },
+ {
   "id": "G79-01",
   "name": "Systematic swing framework: category index above its 21-day MA, a 10-day-high close (or Renko / flag) entry, five positions, a trailing exit (21-day MA, Supertrend or 3-4% off the peak)",
   "channel": "Markets by Zerodha",
@@ -19209,8 +21242,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2023-02-03",
     "role": "extra",
     "minutes": 17,
-    "captions": "YouTube auto-captions (ar-orig)",
-    "what": "not readable: the only caption track is YouTube's Arabic auto-rendering (ar-orig) of the Hindi talk; it reads coherently (44 MA 'level 1/2/3' supports: a bullish candle at a rising / flat / falling 44 MA bought above its high with the stop below its low, the mirror for sells; he trades only level 1; no target is heard), but quotes in Arabic script cannot be checked by sg_quotes.py: Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G27-06 (incomplete)"
    },
    {
     "id": "V9taHnO0lBU",
@@ -19236,7 +21269,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
    "G27-02",
    "G27-04"
   ],
-  "skipped": "four videos picked (all uncovered; his intraday lessons were covered by top20 / shortlist / list J): the HVC swing setup is coded at the 44 SMA (G27-01) and on a 20-session breakout (G27-02), its support variant is drawn by eye (G27-03); the 2MA strategy is coded (G27-04); the 44 MA & 200 MA video is a market-phase talk (G27-05 concept); 44 MA Advanced (Md7zNSg1J0w) has only an Arabic auto-rendering of its Hindi audio (Whisper queued). Not duplicates of J20-01 (Blast) or the catalogue's 44 SMA bullish candle (YT-12a): G27-01 needs a high-volume candle, G27-04 the 44 / 200 golden cross"
+  "skipped": "four videos picked (all uncovered; his intraday lessons were covered by top20 / shortlist / list J): the HVC swing setup is coded at the 44 SMA (G27-01) and on a 20-session breakout (G27-02), its support variant is drawn by eye (G27-03); the 2MA strategy is coded (G27-04); the 44 MA & 200 MA video is a market-phase talk (G27-05 concept); 44 MA Advanced (Md7zNSg1J0w), read from its Whisper transcript (13 Dec), gives the 44 MA support levels with an entry and a stop but no target (G27-06 incomplete). Not duplicates of J20-01 (Blast) or the catalogue's 44 SMA bullish candle (YT-12a): G27-01 needs a high-volume candle, G27-04 the 44 / 200 golden cross"
  },
  {
   "pos": 28,
@@ -19255,8 +21288,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2019-02-07",
     "role": "extra",
     "minutes": 61,
-    "captions": "",
-    "what": "Whisper queued: no caption track (61-minute live session)"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G28-01 (concept)"
    },
    {
     "id": "uawFFrtLBIs",
@@ -19278,7 +21311,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
    }
   ],
   "coded": [],
-  "skipped": "three picks (his intraday lessons were covered by top20 / shortlist / list J): the 61-minute live 'Breakout ka Character' has no captions (Whisper queued); the exit-strategy and stop-loss-area episodes are management advice with no strategy"
+  "skipped": "three picks (his intraday lessons were covered by top20 / shortlist / list J): the 61-minute live 'Breakout ka Character' has no captions and was read from its Whisper transcript (13 Dec): how to tell a real breakout from a false one, with no trade rules (G28-01 concept); the exit-strategy and stop-loss-area episodes are management advice with no strategy"
  },
  {
   "pos": 29,
@@ -19873,8 +21906,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2022-08-24",
     "role": "extra",
     "minutes": 10,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: the Hindi auto-captions (880 words for 10 minutes, music under the voice) are unreadable: 'sabsakraaib' in most lines; only fragments survive (buy in a buying trend after a gap-down once a support and a higher low form, short in a selling trend after a gap-up once a resistance forms, entry at the close, stop the nearest swing); a Whisper transcript could recover the gap system that -vR-LGVl24U builds on"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G40-03 (incomplete)"
    },
    {
     "id": "1ppCOc6LAKI",
@@ -19891,12 +21924,14 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2022-08-20",
     "role": "extra",
     "minutes": 9,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: the Hindi auto-captions have 267 words for 9 minutes (music under the voice), almost all 'sabsakraaib'; nothing of the beginner system can be read: Whisper could recover it"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G40-04 (coded)"
    }
   ],
-  "coded": [],
-  "skipped": "right channel (AYUSH THAKUR); four picks: the VWAP gap fade is on NIFTY futures' VWAP with the trend from another video (G40-01 blocked), the halt analysis is chart reading (G40-02 incomplete), and the advance gap and beginners' videos have unreadable Hindi auto-captions (Whisper could recover them; the gap system behind G40-01 is there)"
+  "coded": [
+   "G40-04"
+  ],
+  "skipped": "right channel (AYUSH THAKUR); four picks: the VWAP gap fade is on NIFTY futures' VWAP with the trend from another video (G40-01 blocked), the halt analysis is chart reading (G40-02 incomplete), the advance gap video, read from its Whisper transcript (13 Dec), states the counter-trend gap entry, stop and 1:2 target but not the trend that picks the side or the timeframe (G40-03 incomplete), and the beginners' video, read from its Whisper transcript (13 Dec), is the series' basic trapping system - the trend on the daily chart (a 9-period moving average optional), the seller-trap candle bought after an intraday selling swing, a higher low and a break of the swing high, stop the recent swing low, 1:2 - coded on the NSE stock pool, long (G40-04)"
  },
  {
   "pos": 41,
@@ -20044,12 +22079,12 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2022-06-18",
     "role": "extra",
     "minutes": 27,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: the Hindi auto-captions (2118 words for 27 minutes) are unreadable word salad ('sabsakraaib', 'niyukt' in most lines); only that gaps with the trend and against it are both traded can be guessed: Whisper could recover it"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G43-04 (concept)"
    }
   ],
   "coded": [],
-  "skipped": "right channel (TREND TRADER KARAN); four picks: MACD + 200 EMA intraday with no exit rule (G43-01 incomplete), a long-only NIFTY Supertrend whose settings are garbled (G43-02 incomplete), the 200 EMA bounce judged by eye (G43-03 incomplete) and gap-trading secrets with unreadable captions"
+  "skipped": "right channel (TREND TRADER KARAN); four picks: MACD + 200 EMA intraday with no exit rule (G43-01 incomplete), a long-only NIFTY Supertrend whose settings are garbled (G43-02 incomplete), the 200 EMA bounce judged by eye (G43-03 incomplete) and the gap-trading talk, read from its Whisper transcript (13 Dec): gaps mostly follow the trend and counter-trend gaps fade, judged on the SGX Nifty chart, with no entry, stop or target (G43-04 concept)"
  },
  {
   "pos": 44,
@@ -20380,8 +22415,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2023-06-17",
     "role": "extra",
     "minutes": 37,
-    "captions": "YouTube auto-captions (ar-orig)",
-    "what": "not readable: the only caption track is YouTube's Arabic auto-rendering (ar-orig) of a 37-minute session with a guest from Investar: it reads coherently - gap types (common, breakaway, continuation, exhaustion), the breakaway and continuation gaps preferred, volume against the 50-day average, a scanner for a breakout with volume above average by 9:30 and a trailing exit - but no stop or target is heard and Arabic quotes cannot be checked by sg_quotes.py: Whisper queued (likely a concept)"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G50-03 (incomplete); G50-04 (concept)"
    },
    {
     "id": "fGLKoDh4Mr0",
@@ -20389,12 +22424,12 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2021-08-13",
     "role": "extra",
     "minutes": 8,
-    "captions": "YouTube auto-captions (ro-orig)",
-    "what": "not readable: the only caption track is a Romanian auto-caption (ro-orig, 431 words for 8 minutes) of a talk in English or Hindi: word salad with a few English fragments; nothing of the trend-following system can be read: Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "no strategy: Vishal Mehta (CMT) in an EnhanceShots clip (August 2021, English, 8 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec - Whisper chose English; the only caption track "
    }
   ],
   "coded": [],
-  "skipped": "right channel ('Vishal Mehta,CMT', his systematic-trading channel; his methods elsewhere are on the desk as YT-19 and J31-08); four picks: the Teji Mandi Ka King Bank Nifty strangle (G50-01 blocked, options) and its staggered version (G50-02 incomplete, options), a gap-trading session whose only captions are an Arabic auto-rendering and a trend-following short whose only captions are Romanian word salad (both Whisper queued): nothing coded"
+  "skipped": "right channel ('Vishal Mehta,CMT', his systematic-trading channel; his methods elsewhere are on the desk as YT-19 and J31-08); four picks: the Teji Mandi Ka King Bank Nifty strangle (G50-01 blocked, options) and its staggered version (G50-02 incomplete, options), a gap-trading session with Investar, read from its Whisper transcript (13 Dec): the breakaway gap with volume has no stop (G50-03 incomplete), the continuation gap is a concept (G50-04); and a trend-following short, also read from its Whisper transcript, with principles only (no strategy): nothing coded"
  },
  {
   "pos": 51,
@@ -21007,8 +23042,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2019-02-26",
     "role": "extra",
     "minutes": 9,
-    "captions": "YouTube auto-captions (en-orig)",
-    "what": "not readable: DAY TRADER Telugu's 'Opening Range Breakout ORB' (9 min, Telugu speech): the only track is an English auto-caption (2,007 words) of the Telugu speech, readable only in fragments (the 09:15-10:15 range, a 5-minute close beyond it, a 14:45 closing range); its stop and target cannot be read; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: DAY TRADER Telugu's 'Opening Range Breakout ORB' (9 min, Telugu speech): the English auto-caption (2,007 words) is readable only in fragments (the 09:15-10:15 range, a 5-minute close beyond it, a 14:45 closing range), and the Whisper transcript (large-v3-turbo, 13 Dec, 347 words) repeats garbled syllables in every half-minute (only 'that range', 'lowest' and 'market' can be read): its stop, target and exit cannot be read"
    },
    {
     "id": "ls3iua0UUg0",
@@ -21016,8 +23051,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2019-04-27",
     "role": "extra",
     "minutes": 20,
-    "captions": "",
-    "what": "not readable: DAY TRADER Telugu's 'Pivot Points strategy' (20 min, Telugu): no caption track in any language; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: DAY TRADER Telugu's 'Pivot Points strategy' (20 min, Telugu): no caption track in any language; the Whisper transcript (large-v3-turbo, 13 Dec, 853 words) repeats garbled syllables in nearly every half-minute, and its few readable words give no pivot formula, level, entry, stop or target"
    },
    {
     "id": "y80JbTMAAr4",
@@ -21025,12 +23060,12 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2019-01-31",
     "role": "extra",
     "minutes": 13,
-    "captions": "",
-    "what": "not readable: DAY TRADER Telugu's 'VWAP' (13 min, Telugu): no caption track in any language; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G66-01 (incomplete) - partly readable: read from a Whisper transcript (large-v3-turbo, 13 Dec, 514 words; no caption track): fragments at 01:00, 02:00-05:40, 06:40-08:10, 08:40-10:10 and 11:10 are readable, but the rest repeats garbled syllables (00:00-00:30, 01:30-02:00, 05:40-06:40, 08:10-08:40, 10:10-11:10, 11:40 to the end), so the stop, the exit and the timeframe cannot be read"
    }
   ],
   "coded": [],
-  "skipped": "the registry's pick (DAY TRADER Telugu) is the right channel; three picks (ORB, pivot points, VWAP): two have no captions in any language and the ORB has only an English auto-caption of the Telugu speech: all no transcript, Whisper queued"
+  "skipped": "the registry's pick (DAY TRADER Telugu) is the right channel; three picks (ORB, pivot points, VWAP): two have no captions in any language and the ORB has only an English auto-caption of the Telugu speech; their Whisper transcripts (large-v3-turbo, 13 Dec) are mostly repeated garbled syllables: the ORB and the pivot points are unreadable, the VWAP gives fragments only (G66-01 incomplete: the stop and exit garbled)"
  },
  {
   "pos": 67,
@@ -21049,8 +23084,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2022-02-13",
     "role": "extra",
     "minutes": 19,
-    "captions": "YouTube auto-captions (en-orig)",
-    "what": "not readable: Sahasra (Market talks telugu) 'How to select stocks for intraday' (19 min, Telugu): only a 291-word English auto-caption fragment; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: Sahasra (Market talks telugu) 'How to select stocks for intraday' (19 min, Telugu): only a 291-word English auto-caption fragment, and the Whisper transcript (large-v3-turbo, 13 Dec, 722 words) repeats garbled syllables in every half-minute (only 'first' and 'ranges' can be read)"
    },
    {
     "id": "VhT3IuwiGU0",
@@ -21072,7 +23107,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
    }
   ],
   "coded": [],
-  "skipped": "the registry's pick UCLGo5qU14grMVt-dHN4sTBQ is now named 'Finance with NK' (@Kartheek1880; formerly 'Market talks telugu'); its speaker introduces himself as Kartheek Nagidi, the founder of the Sahasra trading community (GeDl36fnrvQ 00:10), so it is Sahasra's channel (identity confirmed); the three picks (stock selection, option strike selection, option chain) have only English auto-caption fragments of the Telugu speech: no transcript, Whisper queued"
+  "skipped": "the registry's pick UCLGo5qU14grMVt-dHN4sTBQ is now named 'Finance with NK' (@Kartheek1880; formerly 'Market talks telugu'); its speaker introduces himself as Kartheek Nagidi, the founder of the Sahasra trading community (GeDl36fnrvQ 00:10), so it is Sahasra's channel (identity confirmed); the three picks (stock selection, option strike selection, option chain) have only English auto-caption fragments of the Telugu speech: no transcript, Whisper queued; the stock-selection video's Whisper transcript (13 Dec) is all repeated garbled syllables: unreadable"
  },
  {
   "pos": 68,
@@ -21119,8 +23154,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2020-04-26",
     "role": "extra",
     "minutes": 29,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: Sharique Samsudheen's 'How to select stocks for intraday' (29 min, Malayalam): the only track is a Hindi auto-caption that renders the Malayalam speech as garbled Hindi words; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: Sharique Samsudheen's 'How to select stocks for intraday' (29 min, Malayalam): the only track is a Hindi auto-caption that renders the Malayalam speech as garbled Hindi words, and the Whisper transcript (large-v3-turbo, 13 Dec, 468 words) is all repeated garbled syllables: no word of the method can be read"
    },
    {
     "id": "8BhMHU95JC4",
@@ -21128,8 +23163,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2020-04-16",
     "role": "extra",
     "minutes": 22,
-    "captions": "YouTube auto-captions (en-orig)",
-    "what": "not readable: Sharique Samsudheen's 'Volume analysis strategy' (22 min, Malayalam): the only track is an English auto-caption of the Malayalam speech, unreadable; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: Sharique Samsudheen's 'Volume analysis strategy' (22 min, Malayalam): the only track is an English auto-caption of the Malayalam speech, unreadable, and the Whisper transcript (large-v3-turbo, 13 Dec, 274 words) is all repeated garbled syllables"
    },
    {
     "id": "wptZZ1MydW0",
@@ -21137,8 +23172,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2020-04-20",
     "role": "extra",
     "minutes": 25,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: Sharique Samsudheen's 'Moving average crossover strategy' (25 min, Malayalam): only a garbled Hindi auto-caption; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: Sharique Samsudheen's 'Moving average crossover strategy' (25 min, Malayalam): only a garbled Hindi auto-caption, and the Whisper transcript (large-v3-turbo, 13 Dec, 346 words) is all repeated garbled syllables"
    },
    {
     "id": "rkq5TuTDkyM",
@@ -21146,12 +23181,12 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2020-04-15",
     "role": "extra",
     "minutes": 27,
-    "captions": "YouTube auto-captions (en-orig)",
-    "what": "not readable: Sharique Samsudheen's 'Support and resistance, pivot points' (27 min, Malayalam): only a garbled English auto-caption; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: Sharique Samsudheen's 'Support and resistance, pivot points' (27 min, Malayalam): only a garbled English auto-caption, and the Whisper transcript (large-v3-turbo, 13 Dec, 272 words) is all repeated garbled syllables"
    }
   ],
   "coded": [],
-  "skipped": "the registry's pick (Sharique Samsudheen) is the right channel (his Malayalam technical analysis series, the episodes not covered elsewhere); all four picks have only wrong-language auto-captions of the Malayalam speech: no transcript, Whisper queued"
+  "skipped": "the registry's pick (Sharique Samsudheen) is the right channel (his Malayalam technical analysis series, the episodes not covered elsewhere); all four picks have only wrong-language auto-captions of the Malayalam speech, and their Whisper transcripts (large-v3-turbo, 13 Dec, 272-468 words each) are all repeated garbled syllables: unreadable"
  },
  {
   "pos": 71,
@@ -21280,12 +23315,12 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2018-08-15",
     "role": "extra",
     "minutes": 13,
-    "captions": "",
-    "what": "not readable: Tamil Share's 'NR7 strategy, NR4' (13 min, Tamil): the only track is an English auto-caption of the Tamil speech, unreadable; Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G73-01 (incomplete); G73-02 (incomplete) - partly readable: read from a Whisper transcript (large-v3-turbo, Tamil, 13 Dec): the NR7 / NR4 passages (03:03-03:11, 03:41-04:00, 04:30-04:43, 05:13-05:29, 06:29-07:29, 07:59-08:49, 09:19-09:33, 10:03-10:44, 11:14-11:29, 11:59-12:26) are readable, but about two thirds of the transcript repeats words in loops (00:00-00:30, 00:33-03:03, 03:11-03:41, 04:00-04:30, 04:43-05:13, 05:29-06:29, 07:29-07:59, 08:49-09:19, 09:33-10:03, 10:44-11:14, 11:29-11:59, 12:26 to the end), so the introduction, the rest of the NR4 passage and the passages right after the NR7 rule cannot be read"
    }
   ],
   "coded": [],
-  "skipped": "the registry's pick (Tamil Selvan) is another creator; the channel is Tamil Share (Muthukumar, UCaGwH4JooqsvBt-gJtB85Lg), found in list J's search results; 3UmJxKIgWjg and A6xHavYsNSI are covered by list J, so one uncovered method video was picked (-VEBcsMgIF4, NR7 / NR4), which has only an English auto-caption of the Tamil speech: no transcript, Whisper queued"
+  "skipped": "the registry's pick (Tamil Selvan) is another creator; the channel is Tamil Share (Muthukumar, UCaGwH4JooqsvBt-gJtB85Lg), found in list J's search results; 3UmJxKIgWjg and A6xHavYsNSI are covered by list J, so one uncovered method video was picked (-VEBcsMgIF4, NR7 / NR4), which has only an English auto-caption of the Tamil speech; read from its Whisper transcript (large-v3-turbo, 13 Dec), about two thirds of it loops: the NR7 candle crossed the next day with a trailing stop in profit (G73-01) and NR4 (G73-02) are both incomplete (where the stop goes is never said)"
  },
  {
   "pos": 74,
@@ -21313,8 +23348,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2020-05-14",
     "role": "extra",
     "minutes": 17,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: Trading Panthulu's 'Relative Strength Index' (17 min, Telugu): only a garbled Hindi auto-caption (520 words); Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G74-01 (concept) - partly readable: read from a Whisper transcript (large-v3-turbo, 13 Dec, 551 words; the Hindi auto-caption was garbled): fragments at 00:36, 05:10, 06:10-08:40, 09:10-09:18, 10:18-11:18 and 12:48-12:55 are readable, but the rest repeats garbled syllables (00:06-00:36, 01:10-01:40, 02:10-05:10, 05:40-06:10, 08:40-09:10, 09:18-10:48, 11:18-12:48, 13:25 to the end), so the RSI setting, the entry, the stop and any target cannot be read"
    },
    {
     "id": "t-e2SwkxMYE",
@@ -21322,8 +23357,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2021-03-15",
     "role": "extra",
     "minutes": 26,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: Trading Panthulu's 'Pre Open Market' (26 min, Telugu): only a garbled Hindi auto-caption (1,343 words); Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: Trading Panthulu's 'Pre Open Market' (26 min, Telugu): only a garbled Hindi auto-caption (1,343 words), and the Whisper transcript (large-v3-turbo, 13 Dec, 1,123 words) repeats garbled syllables in almost every half-minute, with only a short run of broken English (19:00-20:21) and a few numbers: nothing about the pre-open session can be read"
    },
    {
     "id": "7B_vikBZ74M",
@@ -21331,12 +23366,12 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2020-06-04",
     "role": "extra",
     "minutes": 13,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: Trading Panthulu's 'Support and Resistance' (13 min, Telugu): only a garbled Hindi auto-caption (367 words); Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: Trading Panthulu's 'Support and Resistance' (13 min, Telugu): the only caption track is a garbled Hindi auto-caption (367 words), and the Whisper transcript (large-v3-turbo, 13 Dec, 377 words) is nearly all repeated garbled syllables; its few readable words (a support breaking, a previous support) give no level rule, entry, stop or target"
    }
   ],
   "coded": [],
-  "skipped": "the registry's pick (Trading Panthulu, Telugu) is the right channel (list J has J41-01 from it); the four picks (Bank Nifty buying / selling, RSI, pre-open market, support and resistance) have only garbled Hindi auto-captions of the Telugu speech: no transcript, Whisper queued"
+  "skipped": "the registry's pick (Trading Panthulu, Telugu) is the right channel (list J has J41-01 from it); the four picks (Bank Nifty buying / selling, RSI, pre-open market, support and resistance) have only garbled Hindi auto-captions of the Telugu speech: no transcript, Whisper queued; three were transcribed with Whisper on 13 Dec and are mostly repeated garbled syllables: the support and resistance and the pre-open market videos are unreadable, the RSI video gives fragments only (G74-01 concept: the level where RSI stops falling as the reversal point)"
  },
  {
   "pos": 75,
@@ -21919,14 +23954,14 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2022-04-02",
     "role": "extra",
     "minutes": 83,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: Hindi auto-captions of a Hindi-English master class garbled throughout (unrelated words); no rule can be read; Whisper could rescue it"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G86-03 (incomplete); G86-04 (incomplete); G86-05 (concept) - partly readable: read from a Whisper transcript (large-v3-turbo, 13 Dec): the first 16 minutes are silence or music and about 60% of the talk repeats filler words in loops (17:29-29:56, 31:48-34:23, 39:17-41:17, 42:17-44:48, 47:05-58:30, 59:22-01:03:28, 01:05:50-01:16:22, 01:17:22 to the end); only fragments of the candlestick and chart-pattern rules can be read (30:26, 35:25-37:55, 41:17-42:17, 45:32, 57:33-59:22, 01:13:09, 01:16:52)"
    }
   ],
   "coded": [
    "G86-02"
   ],
-  "skipped": "two extras: a 4-minute RSI lesson without captions, read from its Whisper transcript (6 Dec): the 50-line rule coded (G86-02, daily, long), the 30 / 70 rule incomplete (G86-01: no exit for a failing trade); and a candlestick master class with garbled captions (unreadable)"
+  "skipped": "two extras: a 4-minute RSI lesson without captions, read from its Whisper transcript (6 Dec): the 50-line rule coded (G86-02, daily, long), the 30 / 70 rule incomplete (G86-01: no exit for a failing trade); and a candlestick master class with garbled captions, read from its Whisper transcript (13 Dec) but mostly looped or garbled: the engulfing, morning star, hammer and doji rules lack a readable stop, entry or target (G86-03 / G86-04 incomplete) and the chart patterns are drawn by eye (G86-05 concept)"
  },
  {
   "pos": 87,
@@ -21972,15 +24007,15 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2021-10-30",
     "role": "extra",
     "minutes": 59,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: Hindi auto-captions garbled and sparse (long gaps, repeated 'subscribe'); no complete rule can be read; Whisper could rescue it"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G87-09 (concept); G87-10 (concept); G87-11 (concept); G87-12 (concept) - partly readable: read on 13 Dec from a Whisper transcript (large-v3-turbo, 7 Dec): the rules (05:34-08:46, 15:14-15:59, 19:57, 23:59-25:29, 27:19-27:26, 30:02-31:03, 33:03-35:19, 36:26-39:56, 41:01-41:31, 46:31-48:06, 53:39-54:21) are readable, but about half the transcript repeats filler words in loops (00:00-03:30, 12:14-14:44, 16:08-18:47, 31:33-33:03, 41:31-44:31, 48:12-52:12, 54:26 to the end), so parts of the chart examples cannot be read"
    }
   ],
   "coded": [
    "G87-03",
    "G87-08"
   ],
-  "skipped": "four master classes not read by list J (whose J31 videos are other 5paisa uploads): two Ashwani Gujral (pivots, moving-average channel) and two Vishal Mehta (indicator combinations; reversal patterns, unreadable); after the review the pivot trend's sell side (G87-08) and the moving-average channel pullback (G87-03) were coded"
+  "skipped": "four master classes not read by list J (whose J31 videos are other 5paisa uploads): two Ashwani Gujral (pivots, moving-average channel) and two Vishal Mehta (indicator combinations; reversal patterns, unreadable in its captions and read on 13 Dec from its Whisper transcript (7 Dec): head and shoulders, double / triple tops and bottoms and the cup and handle traded on the neckline's break, plus a support-zone buy on TCS, every pattern and zone drawn by eye, G87-09..12 concept); after the review the pivot trend's sell side (G87-08) and the moving-average channel pullback (G87-03) were coded"
  },
  {
   "pos": 88,
@@ -22175,8 +24210,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2018-11-18",
     "role": "extra",
     "minutes": 71,
-    "captions": "",
-    "what": "not readable: no captions (71 minutes); Whisper queued"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G92-04 (incomplete); G92-05 (concept); G92-06 (blocked); G92-07 (concept); G92-08 (concept); G92-09 (incomplete); G92-10 (concept); G92-11 (concept)"
    },
    {
     "id": "2RhsShIGy8A",
@@ -22207,7 +24242,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
    }
   ],
   "coded": [],
-  "skipped": "four NSE Academy / Trading Campus videos, none with captions; the lead is transcribing them with Whisper (2RhsShIGy8A and 6PX3SBQlo-k done: the gap screener in two parts, a classification with no trade plan, concept; oJlWts2sZxM done, 6 Dec: pivot points and pivot confluences as support / resistance zones, G92-02 concept, and one double-top short at a confluence read by eye, G92-03 incomplete)"
+  "skipped": "four NSE Academy / Trading Campus videos, none with captions; the lead is transcribing them with Whisper (2RhsShIGy8A and 6PX3SBQlo-k done: the gap screener in two parts, a classification with no trade plan, concept; oJlWts2sZxM done, 6 Dec: pivot points and pivot confluences as support / resistance zones, G92-02 concept, and one double-top short at a confluence read by eye, G92-03 incomplete); CPpZjIwRpq0 read from its Whisper transcript (13 Dec): the course's promotional tour, its methods only in outline (G92-04 to G92-11: two incomplete, one blocked proprietary screener, five concepts), nothing complete"
  },
  {
   "pos": 93,
@@ -22277,8 +24312,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2020-08-21",
     "role": "extra",
     "minutes": 39,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: the only caption track is a Hindi auto-caption of mostly English speech, garbled throughout; Whisper could rescue it"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G96-07 (incomplete)"
    },
    {
     "id": "jTERs7D_Mok",
@@ -22306,7 +24341,7 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
    "G96-03",
    "G96-04"
   ],
-  "skipped": "four strategy-builder webinars: three coded (open = high / low G96-01, NR4 / NR7 G96-03 / 04, the inside bar G96-05 / 06); the top-gainers build is unreadable"
+  "skipped": "four strategy-builder webinars: three coded (open = high / low G96-01, NR4 / NR7 G96-03 / 04, the inside bar G96-05 / 06); the top-gainers build, read from its Whisper transcript (7 Dec), is a demo of the ranking template with example conditions (G96-07 incomplete)"
  },
  {
   "pos": 97,
@@ -22376,8 +24411,8 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
     "uploaded": "2022-02-01",
     "role": "extra",
     "minutes": 64,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: the Hindi auto-caption track is garbled throughout; the averages, entry, stop and exit cannot be read; Whisper could rescue it"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "G98-05 (coded); G98-06 (coded); G98-07 (blocked); G98-08 (coded); G98-09 (coded) - partly readable: read from a Whisper transcript (large-v3-turbo, 13 Dec; the Hindi auto-caption track is garbled throughout): the presenter's rules (13:23-14:44, 16:14-19:12, 20:06-25:00, 30:34-41:13) and parts of the Q&A (56:41-59:44) are readable, but about half the transcript repeats words in loops (00:00-03:00, 03:26-03:56, 04:40-05:10, 07:44-08:14, 09:23-09:53, 11:29-11:59, 12:53-13:23, 14:44-16:14, 19:12-20:06, 25:00-25:30, 26:34-28:04, 28:34-29:04, 29:34-30:34, 41:13-56:41, 57:34-58:04, 58:34-59:00, 01:00:06-01:00:36, 01:00:59-01:01:29, 01:01:59 to the end), so the host's AlgoBulls platform demo (41:13-56:11) and how he places the trailing stop cannot be read"
    },
    {
     "id": "iHp1C1bBqlE",
@@ -22399,9 +24434,13 @@ export const IV2G_CHANNELS: Iv2gChannel[] = [
    }
   ],
   "coded": [
-   "G98-04"
+   "G98-04",
+   "G98-05",
+   "G98-06",
+   "G98-08",
+   "G98-09"
   ],
-  "skipped": "four webinars: the first-candle retest on the index coded (G98-04); the EMA 7 / 21 + MACD and RSI talks lack stops or exits; the moving-average webinar is unreadable"
+  "skipped": "four webinars: the first-candle retest on the index coded (G98-04); the EMA 7 / 21 + MACD and RSI talks lack stops or exits; the moving-average webinar (YR-wTKO7avk), unreadable in its captions, was read from its Whisper transcript (13 Dec, about half loops): Ajay Deokar's 5 / 13 / 27 moving-average crossings coded on NIFTY's 15-minute candles, positional (G98-05) and intraday (G98-08), and on NSE stocks, intraday both sides (G98-06) and as a long swing held across sessions (G98-09); the futures hedged with a bought option and the option vehicles blocked (G98-07)"
  },
  {
   "pos": 99,

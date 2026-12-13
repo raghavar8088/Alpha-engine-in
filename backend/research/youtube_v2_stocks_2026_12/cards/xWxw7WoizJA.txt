@@ -1,0 +1,7 @@
+video: xWxw7WoizJA
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Secrets (Malayalam): 'Intraday stock selection - preparing a stock list for intraday trading' (October 2023, 19 minutes; the owner's pointer for this channel). Its only caption track was an 83-word English auto-caption of the Malayalam speech. The Whisper transcript (large-v3-turbo, Malayalam, 13 Dec; 796 words) is mostly repeated syllables, with a few sentences rendered in English: a stock list prepared in an Excel file from the previous session's NSE data (a CSV of 20 October), 'levels and support', buying and selling 'to form a new strategy' to be uploaded later, and a trade setup of 'multi-dimensional confirmations' (volume analysis, chart formation, support and resistance, fair value gaps, imbalance, timeframe) left for later videos. No selection criterion, entry, stop or target can be read: unreadable, no method recorded.
+instruments: NSE stocks
+timeframes: intraday
+style: intraday

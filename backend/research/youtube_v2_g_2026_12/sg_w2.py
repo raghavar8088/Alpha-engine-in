@@ -686,6 +686,93 @@ def g39_08_x(m, B, p, cache):
     return XExits(target_r=None)                           # the target is the nearest swing (each signal's target_px)
 
 
+# ═══ G40-04 Ayush Thakur: the beginner trap system - in a daily buying trend, an intraday selling swing of lower lows, ═══
+# ═══ then a higher low and a break of the swing high; the seller-trap candle's high bought, stop the recent swing low, 1:2 ═══
+
+def g40_04(m, B, p, cache):
+    """Long only, NSE stocks on 5-minute candles (the video's NIFTY futures need volume the desk's index rows lack). A session
+    trades when the previous daily close is above the 9-session SMA of the daily closes (the daily buying trend). Swing
+    points are session fractals (2 candles each side, known 2 candles later). The selling swing: a swing low that is the
+    session's lowest so far (so below the 09:15 candle's low; SL1; a lower swing low replaces it and starts over). SH1: the
+    first swing high after SL1. The break: a close above SH1. The higher low: a swing low after SL1 that is above it.
+    After the break and the higher low, a red candle with more volume than the candle before is a seller trap: a stop-buy
+    Rs 0.05 above its high, placed one candle at a time for up to the next 3 candles and only for candles starting before
+    14:45, cancelled once a candle trades under its stop; the stop at the lowest low since the latest swing low (the recent
+    swing low). A trap whose risk is above 3 ATR (14) of the 5-minute candles is skipped (the 'average-size' stop). After a
+    skipped, expired or cancelled trap the setup re-arms: the next trap needs a new close above the highest high since the
+    break (the market again in higher-high creation, 08:10). Review decisions of 13 Dec applied."""
+    b = B[5]
+    dc = L.daily(m, cache)[3]
+    vol = L.bar_vol(m, b, cache)
+    atr = ctx(m, B, 5, cache).atr(14)
+    out = []
+    for d in range(10, m.n_days):
+        x = np.asarray(dc[d - 9:d], float)
+        if not np.all(np.isfinite(x)) or not dc[d - 1] > float(np.mean(x)):
+            continue
+        js = L.days(b, d)
+        if len(js) < 8 or int(b.ist0[js[0]]) != T(9, 15):
+            continue
+        a0, n = js[0], len(js)
+        before = [k for k in range(n) if int(b.ist0[a0 + k]) < L.LAST_ENTRY]
+        if not before:
+            continue
+        last = before[-1]                               # the last candle an order may fill in (starts before 14:45)
+        h, l = np.asarray(b.h[a0:a0 + n], float), np.asarray(b.l[a0:a0 + n], float)
+        fh, fl = _sess_fractals(h, l, 2)
+        sl1 = sl1_i = sh1 = brk = None
+        hl = False
+        last_sl = None                                  # the latest confirmed swing low (session index)
+        order = None                                    # (trigger, stop, setup, re-placements left), live for this candle
+        for q in range(n):
+            j = a0 + q
+            if order is not None:                       # the order placed on the candle before was live for this one
+                tp, stop, left = order
+                if h[q] >= tp:                          # it filled: one trade a day
+                    break
+                order = None
+                if l[q] >= stop and left > 0 and q + 1 <= last:
+                    out.append(sig(b, j, 1, stop, "G4004_SELLER_TRAP_HIGH_BREAK", entry_stop=tp,
+                                   expire_k=L.expire(b, j, 1, js)))
+                    order = (tp, stop, left - 1)
+                elif brk is not None:                   # expired or cancelled: re-arm on a new higher high
+                    sh1, brk = float(np.max(h[brk:q + 1])), None
+            s = q - 2                                   # the fractal at s is known now
+            if s >= 2:
+                if fl[s]:
+                    last_sl = s
+                    if l[s] < float(np.min(l[:s])):
+                        sl1, sl1_i, sh1, brk, hl = float(l[s]), s, None, None, False
+                    elif sl1 is not None and s > sl1_i and l[s] > sl1:
+                        hl = True
+                if fh[s] and sl1 is not None and s > sl1_i and sh1 is None:
+                    sh1 = float(h[s])
+            if sl1 is None or sh1 is None:
+                continue
+            if brk is None:
+                if b.c[j] > sh1:
+                    brk = q
+                continue
+            if order is not None or not hl or q <= brk or q >= last:
+                continue
+            if not (b.c[j] < b.o[j] and q >= 1 and vol[j] > vol[j - 1]):
+                continue
+            if last_sl is None:
+                continue
+            stop = float(np.min(l[last_sl:q + 1]))
+            tp = float(h[q]) + 0.05
+            if not (tp > stop and np.isfinite(atr[j]) and tp - stop <= 3.0 * float(atr[j])):
+                sh1, brk = float(np.max(h[brk:q + 1])), None     # skipped: wait for a new higher high
+                continue
+            out.append(sig(b, j, 1, stop, "G4004_SELLER_TRAP_HIGH_BREAK", entry_stop=tp, expire_k=L.expire(b, j, 1, js)))
+            order = (tp, stop, 2)
+    return sorted_out(out)
+
+
+def g40_04_x(m, B, p, cache):
+    return XExits(target_r=2.0)
+
+
 # ═══ G44-01 Vijay Thakkar: trend-following swing - a 52-week closing high, then each close above the last swing-high close ═══
 # INACTIVE (lead's review, 6 Dec): the video pauses the whole strategy while NIFTY or the Sensex is below its nearest swing
 # low (15:37-15:58); the desk's NSE daily pass serves its books no NIFTY daily closes, so that pause is not coded here and
@@ -1020,6 +1107,13 @@ RECORDS = [
          "other colour is traded at the next open, stop 0.05% beyond the level, target the nearest swing",
          fn=g39_08, ex=g39_08_x, markets=("BANKNIFTY", "NIFTY"), tfs=(5,), limits=Limits(1), chan="PKR Trading",
          video="RS7iNXxWMxQ", module="index-intraday"),
+    dict(sid="G40-04", name="Beginner trap system (5-minute stocks, long): the previous daily close above its 9-day SMA; an "
+         "intraday selling swing to a swing low under the 09:15 candle's low, then a higher low and a close above the first "
+         "swing high after it; the next red candle with more volume than the one before (a seller trap) is bought Rs 0.05 "
+         "above its high within 3 candles (before 14:45, cancelled under its stop), stop at the recent swing low (skipped "
+         "beyond 3 ATR; after a skipped or failed trap a new close above the high since the break first), target 1:2",
+         fn=g40_04, ex=g40_04_x, markets=("NSE5",), tfs=(5,), limits=Limits(1), chan="Ayush Thakur",
+         video="gdVp948P6OY", module="intraday-stocks"),
     dict(sid="G44-04", name="Box swing (daily stocks): after a 52-week high, a box of 4-20 sessions whose top is tested again "
          "within 1% and whose support holds on closes; a stop-buy at the top each next session, stop the last box "
          "candle's low, target the box's height above the top (long)", fn=g44_04, ex=g44_04_x, markets=("NSED",),

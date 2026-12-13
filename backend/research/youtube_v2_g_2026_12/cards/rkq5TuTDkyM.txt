@@ -1,0 +1,7 @@
+video: rkq5TuTDkyM
+topic: india_stocks
+module: intraday-stocks
+summary: Sharique Samsudheen's 'How to do intraday trading with support and resistance: pivot points' (Malayalam, April 2020, 27 minutes); its only caption track was an English auto-caption of the Malayalam speech. The Whisper transcript (large-v3-turbo, Malayalam, 13 Dec) has 272 words, all of them repeated garbled syllables or other scripts' characters: not one word of the method can be read. Unreadable, no method recorded.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

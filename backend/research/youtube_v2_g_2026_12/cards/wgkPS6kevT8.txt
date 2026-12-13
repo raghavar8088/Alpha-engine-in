@@ -1,0 +1,25 @@
+video: wgkPS6kevT8
+topic: india_index
+module: index-intraday
+summary: Trend Trader Karan (June 2022, Hindi, 27 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec, its auto-captions being unreadable) on NIFTY's opening gaps. A gap is the overnight trading in SGX Nifty that the Indian chart does not show; most gaps (60-70%) open in the trend's direction, the rest against it; a gap against the trend is usually a pullback, after which the trend resumes (a gap up in a downtrend sold off, a gap down in an uptrend recovered), and gaps need not fill. Which way the day goes is judged from the SGX Nifty chart's overnight structure (higher highs and lows, a resistance area, a structure break), with examples on 27-28 December, 10-13 June and the 160-point gap up of 16 June that sold off from a resistance zone after an 11 am structure break; the trend itself is taught in other videos. No entry trigger, stop or target is given beyond buying 'after a reversal pattern' found by analysis: G43-04 concept; the overnight SGX (GIFT) Nifty chart is not on the desk.
+instruments: NIFTY; SGX Nifty
+timeframes: 15m
+style: intraday
+= G43-04 | Gaps and the trend: most gaps open with the trend; a gap against it is a pullback to fade back into the trend, judged on the overnight SGX Nifty chart's structure
+R setup E 02:20 | A gap is the SGX Nifty trading overnight. | "jo gap up hai vo SGX nifty men jo trading huee hai usake saab se huaa hai"
+R setup E 05:25 | Most gaps open in the trend's direction ... | "paddhen gaip jo hoenge to zyaadaa tar trend kee daarekshan men hee hoenge"
+R setup E 05:42 | ... a 60-70% probability; 20-30% of the time the opposite. | "maximum matalab higher probability 60-70% hai par doosare aise 20-30% time se jab vo aapako usake opposite bhee milegaa"
+R setup E 06:13 | On the SGX Nifty chart a counter-trend gap shows as just a pullback. | "SGX Nifty ke chaart par aapako dekhanaa parataa hai ki ye ek khaalee pullback hai"
+R setup E 13:02 | Which gap to sell and which to buy is the question. | "kaun se gaip par sel karanaa cheee kaun se gaip par baaee karanaa cheee"
+R entry E 13:33 | After a gap down in an uptrend, analysis finds a full reversal pattern and you buy; the trend continues. | "to aap apanee analysis karoge is tareeke se aapako ek pooraa reversal pattern mil jaaegaa to yahaan se buy karoge to trend continue hogaa"
+R setup E 16:00 | Gaps in the trend's direction have the high probability. | "jo trend kee direction hotee hai us tarah gaps hone kee high probability hai"
+R setup E 17:11 | The trend itself is judged as taught in his other videos. | "trend ke se pakaranaa hai trend ke se jaj karanaa hai aage vah sab veediyo banaa hongo"
+R timeframe E 18:42 | The recent examples are on NIFTY's 15-minute chart. | "to 15 mit kaa main niphtee kaa chaart khul letaa hoon"
+R setup E 19:26 | Gaps need not fill. | "jo bahut log bolate hain gaipas phil hone vaale aisaa jaroovee naheen hotaa hai"
+R setup E 24:06 | 16 June: the open sat in a resistance area of the overnight structure ... | "ki yah ek resistens eriyaa hai aage bhee idar is eriyaa se rijekshan milen"
+R setup E 25:01 | ... so a 160-point gap up still sold off ... | "yah 160 points kaa gap up hone ke baaupajood bhee sell-off kyon aagayaa"
+R filter E 25:20 | ... no bullishness until the structure clearly breaks out. | "jab tak yah srakchar kliyaralee brekon kine nikalataa hai tab tak bulishanes naheen aane vaalee hai"
+R exit E 26:20 | The short comes here and can be held down to there (on the chart). | "aapakaa shaurt aataa hai yahaan se aap ghol kar sakate ho"
+T concept | a reading of gaps against the trend with no entry trigger (a 'reversal pattern' found by analysis), no stop and no target or exit rule; the trend is taught in other videos; the direction is judged on the overnight SGX (GIFT) Nifty chart's structure, which the desk does not have
+C success rate | 05:42 | 60-70% of gaps open in the trend's direction | claimed, not verified | "maximum matalab higher probability 60-70% hai par doosare aise 20-30% time se jab vo aapako usake opposite bhee milegaa"
+U The 28 December and 13 June examples are read on TradingView's SGX Nifty chart (16:36: 'aap treding dot kom par jaa sakate ho'); parts of 01:00-02:54 and 25:20-26:20 loop.

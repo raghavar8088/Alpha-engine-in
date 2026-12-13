@@ -1,0 +1,27 @@
+video: VvKUw8lzXu4
+topic: india_stocks
+module: intraday-stocks
+summary: Vishal Mehta (CMT) with Himanshu Patil of Investar (June 2023, English and Hindi, 37 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec - Whisper chose English; the only caption track was YouTube's Arabic auto-rendering): 'Trade or fade the gap'. Gaps come from overnight order imbalances; a partial gap opens inside the previous day's range, a full gap beyond its high or low. Four types: common gaps inside a range (filled fast), breakaway gaps out of a consolidation (with volume they rarely fail), continuation (runaway) gaps in a strong trend (partial ones did better in their testing) and exhaustion gaps (known only afterwards); only breakaway and continuation gaps are worth trading, with today's volume against its 50-day average. Investar's scanner lists them on daily candles. The trades shown: a breakaway gap with the day's highest volume against its 50-day average (NSE 500), checked on 15-minute, hourly and daily charts, bought around 127 with the profit trailed to the day's end; Ashok Leyland's 15-minute breakout, exited when it turned down. No stop and no rule for the entry candle or the consolidation range: G50-03 incomplete, G50-04 concept.
+instruments: NSE stocks
+timeframes: 1d, 15m
+style: intraday
+= G50-03 | Breakaway gap with volume: a full gap up out of a consolidation range on volume above the 50-day average, bought on a 15-minute breakout, the profit trailed to the day's end
+R setup E 11:55 | Four types of gaps: common, breakout, continuation and exhaustion. | "as we know there are four types of gaps which is one is a common gap breakout gaps continuation gaps and exhaustion gap"
+R setup E 16:08 | A breakout gap breaks a support, a resistance or a significant trend line. | "the breakout gaps is breaking the support or resistance or a significant trend line in the form of the gap"
+R setup E 16:57 | Look for a consolidation range where a full gap up turns out to be a breakout gap. | "You want to look out for a consolidation range, where the full gap up is a turn out to be a breakout gap."
+R filter E 17:16 | Breakout gaps with significant volume do not fail fast. | "Breakout gaps with significant volume do not fail very fast."
+R setup E 19:28 | A full gap up opens above the previous day's close and above its high. | "it was a full gap up it opened above previous days close it also opened above previous days high that means it was a full gap"
+R filter E 22:08 | Today's volume is compared with its 50-day average volume. | "is the average 50 day volume and today's volume is compared to like what is today's volume compared to the last 50 day average volume"
+R filter E 26:32 | The volume and the breakaway gap together are the indication. | "the volume and the breakaway gap together, which is the indication"
+R market E 33:59 | His trade: the NSE 500 stock with the most volume against its 50-day average. | "If I had the NSE 500 track the most volume in the Calean Zuellers was compared to its 50-day average."
+R timeframe E 33:15 | Checked on 15-minute, hourly and daily charts. | "I have written three layers 15 minutes one hour and daily chart that is the highest volume today compared to its 50 day average volume"
+R entry E 34:09 | Long around 127; the profit trailed and held to the day's end. | "I went long at around 127 levels and obviously I could also add a trade to trail the profit and wait till the end of the day."
+R exit E 34:26 | Ashok Leyland: the 15-minute breakout continued; out when it turned down. | "15 minute breakout continued and then when it went down you can get out of your position or book it out"
+T incomplete | no stop-loss is stated; the entry is shown only on examples (a 15-minute breakout, a buy 'around 127') with no rule for the entry candle; the consolidation range is read on the chart; the trail is not defined; Investar's scanner conditions are not given beyond the full gap and the volume
+C performance | 17:16 | breakout gaps with significant volume do not fail fast | claimed, not verified | "Breakout gaps with significant volume do not fail very fast."
+= G50-04 | Continuation (runaway) gaps in a strong trend after a breakaway gap, partial gaps preferred; common and exhaustion gaps not traded
+R setup E 25:05 | Only breakout and continuation gaps are worth mastering ... | "the breakout and the continuation these are the two types of trades that you can really really master"
+R setup E 20:48 | ... in continuation trades the partial gaps did very well. | "the partial gaps in a continuation trade used to do very well"
+R no_trade E 24:52 | Common and exhaustion gaps are not worth the time. | "common gap and exhaustion gaps are not worth your time or are just illusive"
+R setup E 12:46 | Common gaps inside a range get filled fast. | "common gaps generally get filled relatively fast"
+T concept | a classification of gaps and their tendencies; no entry, stop or exit is given for the continuation gap

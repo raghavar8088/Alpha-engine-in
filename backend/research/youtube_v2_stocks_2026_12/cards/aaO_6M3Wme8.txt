@@ -1,7 +1,20 @@
 video: aaO_6M3Wme8
 topic: india_stocks
 module: intraday-stocks
-summary: Fun Techni's Chartink scanner for trending intraday stocks with moving averages (2020). The auto-captions are almost entirely garbled (repeated filler words); apart from moving averages in line and a gap between them, no rule can be read. Recorded as unreadable; no strategy taken.
-instruments: NSE stocks
+summary: Fun Techni By Adarsh: a Chartink scanner for trending intraday stocks with moving averages (19 Apr 2020, Hindi, 27 min). The auto-captions were almost entirely garbled; read from the Whisper transcript of 7 Dec (large-v3-turbo, 3523 words), readable apart from loops at 00:00 and 16:06 and a long talk on trading psychology (09:42-13:55). The scanner: on 5-minute candles, two EMAs (15 and 30, or 20 and 50; 5 and 10 or 10 and 15 for aggressive stocks) that never touch over the last 75 candles (the minimum of their difference above zero, 07:45-16:03), no close under the slower EMA (23:29), the close above 50 or 100 rupees and a 20-day average volume over 5 lakh (16:36-17:21); the bearish mirror (24:36-25:12); run after the close for the next day (25:47). The trade is only "the breakout, or the pullback to the moving average" (04:14-04:20), and he says he is not telling you to trade it that way (04:36): no entry trigger, stop or target, so the method is a concept.
+instruments: NSE stocks (futures segment; Axis Bank, Reliance, Havells, Marico, Hindustan Unilever in the examples)
 timeframes: 5m
 style: intraday
+= J78-04 | Trending-stock scanner: EMA 15 over EMA 30 (or 20 / 50) on every one of the last 75 five-minute candles, no close under the slower EMA (the mirror for downtrends) - no trade plan
+R setup E 07:45 | A gap between EMA 15 and EMA 30 for a bullish stock ... | "agar mujhe yahaan par 15 aur 30 ke beech men ek gyaap chaahie main abhee bulee stok ke lie baat kar rahaa hoon"
+R setup E 14:44 | ... the gap between the two above zero (they never touch) ... | "ki is donon ke beech men gyaap 0 se zyaadaa honaa chaahie"
+R setup E 15:50 | ... the minimum over the last 75 candles. | "minimum selection karoongaa, aur mainne minimum 75 kaa lenaa hai"
+R setup E 23:29 | No candle closes under the slower EMA (50). | "ek bhee candle isake neeche close naheen huaa"
+R filter E 16:36 | The close above 50 or 100 rupees. | "laates kloj gretar dan 50 yaa 100 yaa aapakaa marjee"
+R filter E 17:15 | The 20-day average volume over 5 lakh (or 10 lakh). | "greater than kitanaa hai 5 lak main aapako ekjaampal ke lie 5 lak letaa hoon"
+R setup E 19:28 | Aggressive stocks: EMAs 5 and 10 instead. | "agar aggressive stock dhoonanaa hai to aapako yahaan par 5 and 10 ko use"
+R setup E 24:39 | The sell side: the shorter EMA stays under the longer. | "cell side men aapakaa moving average neeche baalaa jo moving average hai chhotaa baalaa moving average neeche rahegaa"
+R session E 25:47 | Run after the market closes: the stocks that trended that day, for the next day. | "jab Market Close hone ke baad isako scan karoge to aapako har ek stock milegaa jo stock trending huaa ho usee din"
+R entry E 04:14 | Trade the breakout, or the pullback to the moving average's support (04:20). | "yah breakout ko trading kar sakate ho naheen to yah baalaa jo pullback hai naa"
+R entry E 04:36 | He is not telling you to trade it that way - the scanner is the lesson. | "aisaa treding karane ke lie main naheen bol rahaa hoon"
+T concept | a stock scanner with no trade plan: "the breakout or the pullback" (04:14) defines no entry trigger, no stop and no target, and he says he is not telling you to trade it that way (04:36)

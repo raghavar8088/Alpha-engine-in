@@ -1,0 +1,60 @@
+video: CPpZjIwRpq0
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Campus's promotional webinar for the NSE Academy certified course on 'Live Trading Strategies' (English, November 2018, 71 minutes), read from a Whisper transcript (large-v3-turbo, 13 Dec, auto language; no caption track). It is a tour of the course and its tools, with methods only in outline. Technical charting: NIFTY's monthly trend-line support (an October red candle that could not close below the line drawn along the monthly lows, read as a coming U-turn) and a daily bullish RSI divergence at 10,004 next to the highest put open interest of the new series at 10,000, entered with a four-point stop (690 points of rise since); RSI above 60 or below 40 and a bearish engulfing at an earlier gap-down zone are mentioned in passing. Screeners: the paid intraday 'Trading Campus I' setups (base violation, consolidation, boomerang, rider, gunshot, rockets and missiles: proprietary, undisclosed), an end-of-day scan for SMA 9 crossing over SMA 20 (optionally with RSI above 70), price with open interest and with delivery percentage for direction, the intraday gap screener (gap up, gap down, gap up bearish: G92-01's), and a backtester demo of an undisclosed EMA / SMA template on hourly NIFTY ('only good for longs'). Options: a Greeks market watch, spreads instead of naked options (a 10,700 / 11,000 bull call spread costing 69 for at most 230) and the highest call / put open interest strikes as resistance / support. Investing: a fundamental checklist (no PSUs, market leaders, ROE, ROCE, debt to equity under 0.5, positive operating cash flow, no dilution) and a fundamentals screener. No method has an entry, a stop and an exit or target together: nothing is coded (G92-04 and G92-09 incomplete, G92-06 blocked, the rest concepts).
+instruments: NIFTY; NSE stocks; NIFTY options
+timeframes: 1M, 1d, 60m, 15m, 5m
+style: intraday, swing, investing
+= G92-04 | Bullish RSI divergence on NIFTY's daily chart at the strike with the new series' highest put open interest, bought with a stop just under that strike
+R timeframe E 08:57 | On the daily chart, divergence. | "Within the daily timeframe chart, we use a concept called divergence."
+R setup E 09:46 | Bullish divergence: price making a lower low while RSI makes a higher low. | "the bullish divergence here when the price was making lower low and RSI was making higher low"
+R filter E 10:15,10:23 | From the new series (after the expiry), the strike with the highest put open interest on NSE's option chain: 10,000. | "So highest put option open interest was at 10,000."
+R setup E 10:38 | The put open interest says NIFTY will be bullish (its low, 10,004, next to 10,000). | "So put option is saying that Nifty is going to be bullish."
+R stop E 10:45 | Entered with a stop-loss of just four points; NIFTY rose to 10,695 since. | "So with a stop loss of just four rupees we could enter into this index"
+T incomplete | no target or exit is stated (the 690-point rise is the example's high so far); the entry trigger is not stated (the low of 10,004 is known only afterwards) and the four-point stop is the example's distance to the 10,000 strike; the divergence's swings are read on the chart; the highest put open interest needs NIFTY's option chain, which the desk does not have
+C performance | 11:01 | a four-point risk for a 690-point reward in his example | Oct-Nov 2018 | "What was our risk just four rupees and what is the reward 690 rupees."
+= G92-05 | NIFTY's monthly trend-line support: a red monthly candle that cannot close below the line along the monthly lows, read as a coming U-turn
+R timeframe E 07:44 | On the monthly chart, a support line connecting the candles' lows. | "So when we are on a monthly timeframe chart and if you draw a support line like this connecting all the lows of the candles"
+R setup E 08:02 | October's red candle could not close below the line ... | "So within this what we can observe is this red candle it was not able to close below this support line."
+R setup E 08:11 | ... rejected from the trend-line support, the fall is not sustainable and a U-turn can come. | "So when it is not able to close below the support line and when it got rejected from the trend line support"
+T concept | the line is drawn by eye through the lows; no entry trigger, stop-loss or target is given (he cites about 600 points of rise in November as the outcome)
+= G92-06 | Trading Campus I, the paid intraday screener's setups: base violation, consolidation breakout, boomerang, rider, gunshot, rockets and missiles
+R setup E 13:29,13:36 | Several intraday setups based on their proprietary trading strategies. | "got several intraday setups which are based on our proprietary trading strategies"
+R setup E 13:41,13:47 | Base violation: a bullish or bearish first half of the session suddenly violated, the phase shifting. | "base violation which tells you like in the first half of the session the stock"
+R setup E 14:29 | Consolidation: when the range's high breaks the stock turns super bullish, when its low breaks super bearish. | "If the high gets broken, then stock will be super bullish and if the low gets broken, the stock is going to be super bearish."
+R setup E 14:40,15:16 | Boomerang (NSE's gainers and losers), rider (a resistance faced for many days), gunshot (candlestick patterns), rockets and missiles (consolidation patterns). | "then we have rockets and missiles so even this also comes under consolidation patterns"
+R filter E 15:37,15:46 | The stocks come out at the day's end for the watch-list; the next day the chosen category's buy or sell alerts show in the live screener. | "I know the stocks are displayed every day at EOD. So these stocks you can keep them in your watchlist."
+R no_trade E 16:47 | An alert whose last traded price is already far from the alert price is not entered. | "price and last added price is very far from that we would not"
+T blocked | the setups are the presenter's paid screener's proprietary scripts: their rules (what makes a base, a consolidation, a boomerang, a rider, a gunshot or a rocket) and any stop or target are not disclosed
+= G92-07 | End-of-day scan: SMA 9 crossing over SMA 20 (bullish), optionally with RSI above 70
+R market E 17:33 | Stocks of NIFTY, Bank Nifty, Midcap 50 or every F&O stock. | "So within the here you can select the index like you want to trade on stocks which are there in Nifty or in"
+R indicator E 18:01 | Stocks where SMA 9 crossed over SMA 20. | "I want to scan those stocks where simple moving average 9 crossed over SMA 20."
+R setup E 18:07 | A lower average crossing over a higher one is bullish in the near term. | "So that is a bullish indication actually if lower moving average is crossing over higher moving average."
+R filter E 18:58 | Optionally with RSI above 70. | "So I want those stocks where a bullish crossover has happened and RSI is greater than 70."
+T concept | a scanner with no trade plan: no entry trigger, stop-loss, target or exit is given
+= G92-08 | Price with open interest (F&O stocks) and with delivery percentage (cash stocks) as the direction
+R setup E 20:31 | Price rising with rising open interest is bullish ... | "So when price is rising along with rise in OI that is considered as bullish."
+R setup E 21:37 | ... price falling with rising open interest bearish. | "those stocks where there is a reduction in the price as well as increase in OI."
+R setup E 24:31 | Delivery percentage up 100% with the price rising: bullish (positions carried forward, not intraday ones). | "So these stocks there is an increase of percentage delivery by 100% and price is also increasing."
+T concept | direction filters with no entry, stop-loss or exit; they need stock futures' open interest and NSE's delivery data, which the desk does not have
+= G92-09 | Spreads instead of naked options: a bull call spread (buy the at- or in-the-money call, sell an out-of-the-money one) and its relatives
+R setup E 36:02,36:07 | Instead of naked positions, buy the at- or in-the-money option and sell an out-of-the-money one ... | "you can actually buy and add the money or in the money option and then sell out of the money option."
+R setup E 36:17 | ... on calls it is a bull spread (on puts a bear spread). | "If you do it on call option, we call it as bull spread."
+R entry E 36:44 | His example: NIFTY near 10,600 and a view that it may reach 11,000 this month ... | "So I feel that nifty might go to 11,000 this month."
+R entry E 38:12,38:27 | ... buy the 10,700 call and sell the 11,000 call, about 69 paid ... | "let us say 10,700 strike price the call option i want to buy and 11,000 strike price"
+R target E 39:17,39:57 | ... held to the expiry: at most the 69 paid is lost and at most 230 gained. | "your maximum profit will be 230 it will not be more than that."
+T incomplete | an option method (NIFTY options; the option-chain book is a later phase): the entry is a bullish view ('I feel that nifty might go to 11,000'), not a signal, and the strikes are one example; the other structures (ratio spreads, straddles, strangles, butterflies, condors) are only named in the platform's menu
+= G92-10 | The strike with the highest call (put) open interest as resistance (support): stocks whose spot reaches it, bearish (bullish) opportunities sought there
+R setup E 45:51 | The highest put open interest strike acts as support (the highest call open interest strike as resistance). | "is a highest OI in put option at certain strike price that is going to act as a support."
+R setup E 47:22,47:36 | At the call resistance look for bearish opportunities; at the put support, bullish ones. | "strike price that means you need to start finding a bullish opportunity in that stock."
+R filter E 49:17 | Combine it with other technical indicators before concluding. | "Now you need to combine it with other technical indicators and then you need to come to a conclusion"
+T concept | no entry trigger, stop-loss or target ('combine it with other technical indicators'); the screener needs the F&O stocks' option chains, which the desk does not have (his examples: Ajanta Pharma 1120, IndiGo 1050, L&T near 1430 with a doji, Infosys 650)
+= G92-11 | Fundamental stock selection for 8-25-year investing: no PSUs, market leaders, ROE and ROCE, debt to equity under 0.5, positive operating cash flow, no equity dilution
+R setup E 54:40 | A stock bought to be held at least 8 years (8 to 25). | "8 years. If I am holding that stock for 8 years or 25 years, I need to have a solid"
+R filter E 54:54 | Never a PSU company. | "condition for that is you should never choose a PSU company to invest your money."
+R filter E 56:59 | Debt to equity below 0.5. | "debt to equity should always be less than 0.5 then what is the operating cash flow so"
+R filter E 57:05 | Operating cash flow always positive. | "So operating cash flow should always be positive, which should never be negative."
+R filter E 57:17 | No equity dilution. | "So that is operating cash flow, then no equity dilution."
+T concept | an investing checklist (with the market leader, its innovation, ROE and ROCE, and their screener's market-cap classes) with no entry timing, stop or exit (held 8-25 years); fundamental data are not on the desk
+U The backtester demo (26:46-30:42) runs an EMA / SMA template on hourly NIFTY whose rules are not shown (a year's cumulative 32,546 on one lot; 'only good for longs'): no strategy can be read from it.
+U The intraday gap screener (31:28-32:18: gap up, gap down, gap up bearish, 'the most profitable strategy') is G92-01's classification.

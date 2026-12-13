@@ -1,7 +1,21 @@
 video: FsAgqXVFbaQ
 topic: india_stocks
 module: intraday-stocks
-summary: A Tradetron webinar (2020, 39 minutes) on building a strategy that trades the top gainers and losers of a stock list. The only caption track is a Hindi auto-caption of mostly English speech and is garbled throughout (unrelated words; only fragments such as 'top gainer', 'top loser', '10:30' and 'stop loss' survive), so the ranking, the entry, the stop and the exit cannot be read. Unreadable; Whisper could rescue it.
-instruments: NSE stocks
-timeframes: 5m
+summary: A Tradetron webinar (English, 2020, 39 minutes; read from a Whisper transcript, large-v3-turbo, 7 Dec) on the platform's top gainers / losers template: a Python block ranks the stocks of a list (the Bank Nifty list in the demo, or one's own) by their percentage change from the previous close at a set time (10:00 in the demo); a set trades the top N gainers (5 in the demo) and another the bottom N losers (2), each with its own conditions, which he fills with examples ('let's say' a daily RSI above 55 for the gainers, below 40 or 45 for the losers), one share, a universal exit at 15:10 and P&L limits ('let's say -50'); the rest of the hour is platform Q&A. The conditions and numbers illustrate the tool, not a method he trades, and no per-trade stop is set (only an example P&L figure): G96-07 incomplete.
+instruments: NSE stocks (the Bank Nifty list in the demo)
+timeframes: 1d, 1m
 style: intraday
+= G96-07 | Tradetron template: at 10:00 rank a list by the change from the previous close, buy the top 5 gainers with daily RSI above 55, sell the bottom 2 losers with RSI below 40-45 (example conditions), out at 15:10
+R setup E 07:36 | The template ranks the stocks by their change from yesterday's close up to the check time. | "rank the stocks based on the percent stage change from yesterday's close"
+R setup E 08:12 | The time of the ranking is set, e.g. 10 AM. | "So let's say at 10 am I want to find which are the top gainers or losers in my list"
+R market E 09:31 | The demo's list is Bank Nifty's stocks. | "for this strategy we'll select bank nifty as a predefined list"
+R setup E 10:02 | The list's name takes a top gainer or top loser suffix. | "suffix it with top gainer or top loser"
+R entry E 10:18 | Trade only the top 5 of the list. | "So if I want to trade in top 5, so I can just change it to"
+R filter E 10:44 | An example condition: the daily RSI above 55 for the gainers. | "if I want to check whether in top safe RSI on daily basis is greater than 55 then only I want to take trade"
+R filter E 11:48 | For the losers the RSI below 40, 'let's say', or 45. | "So it should be less than number 40, let's say, or 45"
+R sizing E 12:10 | One share of each selected stock. | "I want to buy one share of the list which I have selected"
+R entry E 12:23 | The short side: 'let's say' the bottom two stocks. | "On the short side, I just want to take let's say bottom two stocks"
+R exit E 12:43 | The universal exit for an intraday strategy: 'let's say' 15:10. | "if it's an intraday strategy you can write time greater than some numbers let's say 1510"
+R stop E 13:08 | A hard stop on the strategy's P&L, 'let's say' -50. | "if PNL goes below some number, let's say -50"
+R setup E 28:44 | A template to duplicate and build one's own strategies on. | "please duplicate this template and create your strategies around it"
+T incomplete | a platform demo of the ranking template: the RSI conditions, the counts (top 5, bottom 2), the time and the P&L limits are examples ('let's say'), not a method he trades; no per-trade stop is set (only an example P&L figure on one share) and no target beyond an unnamed P&L number

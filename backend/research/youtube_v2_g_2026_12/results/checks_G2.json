@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T15:34:16Z",
+ "built": "2026-12-13T10:30:41Z",
  "pool": 30,
  "days": 40,
  "results": {
@@ -251,6 +251,21 @@
    "cuts": 6,
    "fill_problems": 0,
    "seconds": 2.6
+  },
+  "G40-04": {
+   "signals": 279,
+   "trades": 48,
+   "reasons": {
+    "stop": 23,
+    "time": 18,
+    "target": 7
+   },
+   "stocks_with_trades": 28,
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "cuts": 19,
+   "fill_problems": 0,
+   "seconds": 13.3
   }
  },
  "problems": {}

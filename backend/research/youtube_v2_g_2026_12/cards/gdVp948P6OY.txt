@@ -1,0 +1,43 @@
+video: gdVp948P6OY
+topic: india_stocks
+module: intraday-stocks
+summary: Ayush Thakur (August 2022, Hindi, 9 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec, its auto-captions being unreadable): the beginner-friendly price-action system of his series (the trapping method), shown on NIFTY futures (August expiry) on 5-minute candles. The trend is read on the daily chart (easy to see; a 9-period moving average may be plotted), in any market or stock. In a buying trend, wait in the session for a selling swing (lower lows); once a higher low forms and the swing high breaks, buy on the break of the seller-trap candle's high - a red 5-minute candle with more selling volume than the candle before - with the stop at the recent swing low; when that stop is very big against an average-size stop, the trap is skipped and the next awaited; target 1:2. Its drawback: a trend reversal or a whipsaw hits the stop. Only the buying side is taught. Coded on the NSE stock pool, long only (G40-04): the index rows have no volume for the trap candle; the swing points, 'lower lows', the stop-size limit and the order's life are assumed.
+instruments: NIFTY futures; NSE stocks
+timeframes: 1d, 5m
+style: intraday
+= G40-04 | Beginner trap system: in a daily buying trend, an intraday selling swing of lower lows, then a higher low and a break of the swing high; the seller-trap candle's high bought, stop the recent swing low (not too wide), 1:2 (long)
+R market E 01:32 | The examples are on the NIFTY chart of the current (August) expiry. | "So current month August expiry kaa index kaa chart yahaan par mainne open kiyaa hai"
+R market E 02:33 | Any market or any stock; the index as the example. | "suppose agar koee bhee market yaa koee bhee particular stock suppose index dekhate hain"
+R setup E 01:43 | The system is based on the trapping method (buyer and seller traps). | "to kaaphee simple trading system hai which is based on trapping method"
+R filter E 02:39 | The trend on the daily chart: the index in a continuous buying trend ... | "to index ko agar daily chart par dekhenge to index is in a continuous buying trend"
+R indicator E 02:44 | ... easy to see; a 9-period moving average can be plotted. | "to trend dekhanaa kaaphee easy hai chaahen to ek 9 period kaa moving average plot kar sakate hain"
+R timeframe E 02:54 | The trades are on the 5-minute chart. | "lekin 5-minute chart ko open karate hain"
+R setup E 03:45 | A buying trend goes on through higher highs and higher lows after each pullback. | "market bind trend men kaise perform karataa hai higher highs and higher lows ke creation men"
+R setup E 05:53 | Rule 1: a buying trend first. | "is basic system kaa ki aapakaa sabase pahale vahaan par bind trend honaa chaahie"
+R setup E 06:01 | Rule 2: in it, wait for a selling momentum ... | "doosaraa point hai ki vahaan par us buying trend men ham ek selling momentum kaa wait karenge"
+R no_trade E 04:13 | The selling swing is the wrong trend for an entry: avoid it. | "aapako kyaa karanaa hai selling swing ko avoid karanaa hai jo ki wrong trend hai entry ke lie"
+R setup E 04:36 | ... in the session, a creation of lower lows. | "aap intra day men wait karenge ek lower lows ke creation kaa"
+R entry E 04:43 | As soon as higher highs begin, the market is continuing the trend. | "jaise hee higher high banane lagegaa isakaa matalab kiyaa market is continuing the trend"
+R entry E 06:14 | Rule 3: once a higher low is made and the highs break, trade the trapping candle. | "jab higher low creation ho jaaegaa higher highs break ho jaaege tab vahaan par phir ham trapping candle par trade karenge"
+R entry E 06:50 | Always buy, using the seller-trapping candle ... | "to hameshaa ham buy karenge in this beginner friendly trading system using the seller trapping candle"
+R entry E 06:50 | ... a red candle with more selling volume than the previous 5-minute candle ... | "seller trapping candle ek aisaa red candle hotaa hai, jisamen increasing volume men selling aayaa ho previous 5 minute candle se"
+R entry E 06:50 | ... bought on the break of its high. | "to usake high break par buying positions ko liyaa jaaegaa"
+R entry E 07:14 | The trap is looked for only after the high break. | "to dekhiegaa yahaan par trapping candle find out karenge only after the high break"
+R entry E 07:30 | Example: the first red candle sold on more volume than the green candle before it: a seller trap. | "previous 5 minute jo kee green candle hai jaadaa volume men yahaan par selling aayaa hai previous 5 minute candle se to this is a seller trap"
+R entry E 08:10 | After the skipped trap: once the market is again in high creation, the entry is taken there. | "ek baar maarket agar haaee ke kreshan men aa gayaa to entree vahaan par liyaa jaaegaa"
+R stop E 07:40 | The stop at the recent swing low; an average-size stop is used ... | "recent swing low par SL rakhenge, to ek average size ke SL kaa yahaan par use kiyaa jaaegaa"
+R no_trade E 07:40 | ... here the stop is very big, so the entry is not taken. | "to SL yahaan kaaphee jaadaa baraa ho jaaegaa, to entry ko naheen liyaa jaaegaa"
+R target E 08:40 | The stop at the low and a 1:2 target in the basic system. | "low kaa SL rakhenge aur 1 ratio 2 kaa target basic systems men expect kiyaa jaataa hai"
+R exit E 04:57 | Its drawback: entries at a trend reversal (or in whipsaws) are stopped out. | "jab trend reversal hogaa us point par agar entry lenge to stop loss will be hit"
+R market A - | Desk version: the NSE 5-minute stock pool (NSE5), long only (only the buying side is taught; the video's NIFTY futures need volume that the desk's index rows lack); one trade per stock a day; out at 15:10; the desk's sizing. | ""
+R filter A - | The daily buying trend: the previous session's close above the 9-session simple average of the daily closes (the moving average is optional in the video and its type is not said). | ""
+R setup A - | Swing points: session fractals on 5-minute candles (a high above, a low below, the 2 candles on each side; known 2 candles later). The selling swing: a swing low that is the session's lowest low so far (so below the 09:15 candle's low; SL1; a lower one replaces it and starts over); SH1: the first swing high after SL1; the break: a 5-minute close above SH1; the higher low: a swing low after SL1 above it. | ""
+R entry A - | After the break and the higher low, a red 5-minute candle with more volume than the candle before is a trap: a stop-buy Rs 0.05 above its high, placed one candle at a time for up to the next 3 candles, fills only in candles starting before 14:45, cancelled once a candle trades under its stop; after a trap is skipped, or its order expires or is cancelled, the next trap only after a new 5-minute close above the highest high since the break (the market again in higher-high creation, 08:10). | ""
+R stop A - | Stop at the lowest low since the latest swing low (the recent swing low); a trap whose risk is above 3 ATR (14) of the 5-minute candles is skipped (the 'average-size' stop) and the next trap then needs a new higher high (R entry A); target 2R; out at 15:10. | ""
+T with_assumptions | the moving average's type and the 'previous close above it' test, the fractal swings (2 candles), 'lower lows' as a swing low under the 09:15 candle's low, the break on a close, the order's life (3 candles, one at a time, before 14:45, cancelled under its stop), the re-arming on a new close above the highest high since the break and the buffer and the 3-ATR limit for an 'average-size' stop are ours; long only (the selling side is not taught); the video's NIFTY futures are not coded (the trap candle needs volume, which the desk's index rows lack)
+V average size | R stop 07:40 | 07:40 | no size is given | the risk at most 3 ATR (14) of the 5-minute candles
+V lower lows | R setup 04:36 | 04:36 | 'a creation of lower lows' is not counted | a swing low that is the session's lowest so far (below the 09:15 candle's low); one such swing low is enough
+V 9 period moving average | R indicator 02:44 | 02:44 | optional ('chaahen to') and its type is not said | the previous daily close above the 9-session SMA
+V increasing volume | R entry 06:50 | 06:50 | compared with the previous candle only | a red candle with more volume than the candle before
+C performance | 05:10 | most of the time the trend continues and the targets are hit | claimed, not verified | "but maximum time agar market trend continue karataa hai to we will be hitting targets"
+U The second example (08:10-08:40) is partly garbled ('aaj sach koee isu naheen hai'); after the skipped trap the entry comes once the market is again in (higher) high creation (08:10), and it repeats the 1:2 target.

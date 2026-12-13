@@ -13,7 +13,7 @@ VIDEOS = [  # (video, channel key, role, outcome, note) - outcome: coded | not c
     ("Ts28YPUYbPQ", "strategicstocks", "extra", "not coded", "J77-04 incomplete (captions too garbled to read the trade's direction; lead's review 6 Dec)"),
     # 78 Fun Techni
     ("N8Yg4WKl-kQ", "funtechni", "pointer", "not coded", "J78-01 incomplete (no stop, target or exit readable)"),
-    ("aaO_6M3Wme8", "funtechni", "extra", "unreadable", "auto-captions almost entirely garbled filler"),
+    ("aaO_6M3Wme8", "funtechni", "extra", "not coded", "J78-04 concept (Whisper transcript (large-v3-turbo), 7 Dec: a trending-stock EMA scanner with no trade plan)"),
     ("xZqMBPrdlbI", "funtechni", "extra", "coded", "J78-02"),
     ("aNMzA8H7ehA", "funtechni", "extra", "coded", "J78-03 (Whisper transcript (large-v3-turbo), 6 Dec: the gap scanner and the third 5-minute candle - the gap-fill side on a touch, the gap-direction side after a hold; from 1 PM booked at the morning's high / low; the second trade at 1:2)"),
     # 79 King Research
@@ -48,7 +48,7 @@ VIDEOS = [  # (video, channel key, role, outcome, note) - outcome: coded | not c
     ("bHtumKTVYEo", "growwtelugu", "extra", "unreadable", "45-word English auto-caption of Telugu speech"),
     ("l1-_4dxHgPc", "growwtelugu", "extra", "unreadable", "65-word English auto-caption of Telugu speech"),
     # 86 Groww Malayalam
-    ("8BSdZF11-EQ", "growwmalayalam", "pointer", "unreadable", "43-word English auto-caption of Malayalam speech"),
+    ("8BSdZF11-EQ", "growwmalayalam", "pointer", "unreadable", "43-word English auto-caption of Malayalam speech; the Whisper transcript (213 words) is repeated garbled syllables, no readable rule; card with the header only; Whisper transcript (large-v3-turbo), 13 Dec"),
     ("48hLwCExVJM", "growwmalayalam", "extra", "coded", "J86-01"),
     ("wzDKaB7kt4E", "growwmalayalam", "extra", "unreadable", "35-word English auto-caption of Malayalam speech"),
     ("T3UNt5JnLmk", "growwmalayalam", "extra", "unreadable", "45-word English auto-caption of Malayalam speech"),
@@ -125,6 +125,10 @@ NOT_CODED = {  # sid: (status, reason, duplicate_of or None) - every method of a
                "range low above it for the short) suggest a fade of the gap, while the first reading coded continuation; the "
                "essence is never guessed (code kept in sj_w4.INACTIVE)", None),
     "J78-01": ("incomplete", "no stop, target or exit can be read (the video builds a scanner; its 5-minute condition is garbled)", None),
+    "J78-04": ("concept", "a Chartink scanner for trending stocks (two 5-minute EMAs, 15 / 30 or 20 / 50, that never touch over the "
+               "last 75 candles, no close under the slower one, price and volume filters; run after the close) with no trade "
+               "plan: 'the breakout or the pullback to the moving average' (04:14) has no entry trigger, stop or target, and "
+               "he says he is not telling you to trade it that way (04:36)", None),
     "J79-02": ("incomplete", "captions badly garbled: the stop placement, the entry deadline and the exit cannot be read", None),
     "J80-01": ("incomplete", "the Whisper transcript (large-v3-turbo, 6 Dec, Kannada; 496 words) is mostly repetition loops: the pre-open "
                "selection (NIFTY 50 stocks' change from yesterday's close, the top gainer) and 'trade in the market's direction' "
@@ -202,7 +206,9 @@ NOT_CODED = {  # sid: (status, reason, duplicate_of or None) - every method of a
 }
 
 READ_NOTES = {  # video: why it could not be read
-    "aaO_6M3Wme8": "auto-captions almost entirely garbled (repeated filler words); only 'moving averages in line' can be read",
+    "aaO_6M3Wme8": "auto-captions almost entirely garbled (repeated filler words); read on 7 Dec from a Whisper (large-v3-turbo, "
+                   "3523 words) transcript, readable apart from loops at 00:00 and 16:06: a scanner with no trade plan (J78-04 "
+                   "concept)",
     "4EdMNULriAY": "the only caption track is a Hindi auto-caption of Kannada speech; read on 6 Dec from a Whisper (large-v3-turbo, "
                    "Kannada, 496 words) transcript that is mostly repetition loops (nearly all of 00:03-01:03, 01:46-05:48 and "
                    "06:49-10:49): only the pre-open selection and the market-direction rule can be read (J80-01 incomplete)",
@@ -214,7 +220,7 @@ READ_NOTES = {  # video: why it could not be read
                    "losers, NIFTY's gap and the first 15-minute candle's lines can be read (J85-02 incomplete)",
     "bHtumKTVYEo": "the only caption track is a 45-word English auto-caption of Telugu speech",
     "l1-_4dxHgPc": "the only caption track is a 65-word English auto-caption of Telugu speech",
-    "8BSdZF11-EQ": "the only caption track is a 43-word English auto-caption of Malayalam speech",
+    "8BSdZF11-EQ": "the only caption track is a 43-word English auto-caption of Malayalam speech, and the Whisper transcript (large-v3-turbo, 13 Dec, 213 words) is repeated garbled syllables (only word-like fragments such as 'long term', 'intraday trading' and 'sell', 02:00-07:00): no rule can be read",
     "wzDKaB7kt4E": "the only caption track is a 35-word English auto-caption of Malayalam speech",
     "T3UNt5JnLmk": "the only caption track is a 45-word English auto-caption of Malayalam speech",
     "PBaOts39-68": "the only caption track is a Hindi auto-caption of Tamil speech",
@@ -238,9 +244,10 @@ CHANNEL_NOTES = {  # channel key: what happened (pointer covered by study X / ch
     "abhishekkar": "pointer read (concept); three extras: one coded (J76-02), one duplicate of YT-01, one concept / incomplete",
     "strategicstocks": "pointer incomplete (garbled); extras _IiquET-V5o and VEXeIa0bJnY already covered (youtube_index_v2, "
                        "youtube_shortlist); one coded (J77-02), one incomplete (J77-04: garbled direction), one duplicate of NJ-01",
-    "funtechni": "pointer incomplete (garbled scanner video); one coded (J78-02); one unreadable; the extra aNMzA8H7ehA (no "
-                 "captions) transcribed on 6 Dec with large-v3-turbo: the gap scanner with the third 5-minute candle's break "
-                 "and a 1:2 second trade, coded (J78-03); two coded (J78-02, J78-03)",
+    "funtechni": "pointer incomplete (garbled scanner video); one coded (J78-02); the extra aNMzA8H7ehA (no captions) "
+                 "transcribed on 6 Dec with large-v3-turbo: the gap scanner with the third 5-minute candle's break and a 1:2 "
+                 "second trade, coded (J78-03); the extra aaO_6M3Wme8 (garbled captions) transcribed on 7 Dec: a trending-stock "
+                 "EMA scanner with no trade plan (J78-04 concept); two coded (J78-02, J78-03)",
     "kingresearch": "pointer ATyrCCyJOhw has no captions: after two failed or looping Whisper runs it was re-transcribed on 6 Dec "
                     "with large-v3-turbo (5617 words; the stop passage re-decoded with beam search): the 9:25 setup coded "
                     "(J79-03), the 9:20 setup incomplete (J79-04: its stop is only on screen); QkRmburt_kg already covered "
@@ -266,7 +273,7 @@ CHANNEL_NOTES = {  # channel key: what happened (pointer covered by study X / ch
                    "the pointer 00LYL0ZBl7Q, re-transcribed on 6 Dec with Whisper large-v3-turbo (Telugu), is mostly loops: "
                    "J85-02 incomplete (the pre-market top losers, NIFTY's gap and the first 15-minute lines readable; the "
                    "side, trigger, stop and target not)",
-    "growwmalayalam": "every caption track but one is an English auto-caption of Malayalam speech (unreadable); one coded (J86-01)",
+    "growwmalayalam": "every caption track but one is an English auto-caption of Malayalam speech (unreadable); one coded (J86-01); the pointer 8BSdZF11-EQ's Whisper transcript (13 Dec) is repeated garbled syllables: still unreadable",
     "dhankannada": "pointer is the Kannada version of DH-02 (duplicate); bRC_IPcuhwI and 9NNyiNIPoVc already covered "
                    "(youtube_index_v2, Video Lab); two coded (J87-02, J87-03), one blocked",
     "alicebluetamil": "pointer cczyuBdMBeo already covered (youtube_index_v2); three extras read: incomplete, concept, blocked",

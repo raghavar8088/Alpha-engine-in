@@ -1,0 +1,7 @@
+video: 7B_vikBZ74M
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Panthulu's 'Support and Resistance' (Telugu, June 2020, 13 minutes). Its only caption track was a garbled Hindi auto-caption. The Whisper transcript (large-v3-turbo, Telugu, 13 Dec) has 377 words for 13 minutes, nearly all repeated garbled syllables; the few readable words (how a support breaks and the market goes up, a previous support, 11:00; 'March, April, May', 06:00; 'I will show you', 11:30) give no level rule, entry, stop or target. Unreadable, no method recorded.
+instruments: NSE stocks
+timeframes: not stated
+style: swing

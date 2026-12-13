@@ -1,0 +1,7 @@
+video: 1pADqTHncxk
+topic: india_stocks
+module: intraday-stocks
+summary: Sharique Samsudheen's 'How to select stocks for intraday trading' (Malayalam, April 2020, 29 minutes); its only caption track was a garbled Hindi auto-caption of the Malayalam speech. The Whisper transcript (large-v3-turbo, Malayalam, 13 Dec) has 468 words, all of them repeated garbled syllables or other scripts' characters: not one word of the method can be read. Unreadable, no method recorded.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

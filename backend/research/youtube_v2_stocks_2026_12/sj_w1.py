@@ -1637,6 +1637,262 @@ def j16_04_x(m, B, p, cache):
     return XExits(target_r=2.0, trail=("dist_r", 1.0, 0.5))
 
 
+# ═══ J17-01 / J17-02 Face2Face (Chetan Panchamiya): ACRR - action, confirmation, retest, reconfirmation on 5 minutes ═══
+# Entry rules from part 1 (dqDKZtWVO7w); trade management from part 1's worked trade (17:17-17:35) and part 2
+# (a7W7_uix46U, its card's J17-03 section); review decisions of 13 Dec applied (trail, 1.75R / 4.75R, the retest window).
+
+def _acrr_raw(m, B, cache):
+    """ACRR's signals as (signal candle, side, stop), one setup a day, both sides (cached). Action: the 09:15 candle's body
+    is at least 60% of its range and at least twice the 5-minute ATR (14) of the candle before it (the previous session's
+    last); green = buying, red = selling; the line is its close. Confirmation: the next three candles (09:20, 09:25, 09:30)
+    all close beyond the line on the action's side. Retest: the first later candle that trades back to the line (low at or
+    below it for a long, high at or above it for a short). Reconfirmation: a close back beyond the line by the retest
+    candle or one of the next three (at most three closes inside the level; a fourth voids the day's setup). The signal is
+    that close (a market order at the next open); the stop 0.05% beyond the extreme of the candles from the retest to the
+    signal; signal candles end by 14:45."""
+    key = ("j17_acrr",)
+    if key in cache:
+        return cache[key]
+    b = B[5]
+    a = ctx(m, B, 5, cache).atr(14)
+    out = []
+    for d in range(m.n_days):
+        js = L.days(b, d)
+        if len(js) < 6 or int(b.ist0[js[0]]) != T(9, 15):
+            continue
+        j0 = js[0]
+        if j0 < 1 or not np.isfinite(a[j0 - 1]) or not a[j0 - 1] > 0:
+            continue
+        r, bd = rng(b, j0), body(b, j0)
+        if not (r > 0 and bd >= 0.6 * r and bd >= 2.0 * a[j0 - 1]):
+            continue
+        side = 1 if green(b, j0) else (-1 if red(b, j0) else 0)
+        if side == 0:
+            continue
+        line = float(b.c[j0])
+        conf = js[1:4]
+        if any(side * (b.c[j] - line) <= 0 for j in conf):
+            continue
+        rest = js[4:]
+        rt = None
+        for i, j in enumerate(rest):
+            if int(b.ist0[j]) + int(b.tf) > L.LAST_ENTRY:
+                break
+            if (b.l[j] <= line) if side > 0 else (b.h[j] >= line):
+                rt = i
+                break
+        if rt is None:
+            continue
+        for i in range(rt, min(rt + 4, len(rest))):
+            j = rest[i]
+            if int(b.ist0[j]) + int(b.tf) > L.LAST_ENTRY:
+                break
+            if side * (b.c[j] - line) > 0:
+                seg = rest[rt:i + 1]
+                if side > 0:
+                    st = float(min(b.l[k] for k in seg)) * (1 - 0.0005)
+                else:
+                    st = float(max(b.h[k] for k in seg)) * (1 + 0.0005)
+                out.append((int(j), side, st))
+                break
+    cache[key] = out
+    return out
+
+
+def _acrr_sigs(m, B, cache, tag):
+    b = B[5]
+    return sorted_out([sig(b, j, s, st, tag + ("_LONG" if s > 0 else "_SHORT")) for j, s, st in _acrr_raw(m, B, cache)])
+
+
+def _acrr_cost_levels(b, raw):
+    """Part 2's 'after half an hour in profit, out at cost' and the trail of both parts: per signal (candle j, side) the
+    entry is the next candle's open; at the first candle t0 whose close and the five closes before it (all from the entry
+    candle on) are beyond that price, the stop moves to it; at every later candle t of the day the stop trails at the
+    last half hour's extreme - max(entry, the lowest low of candles t-5..t) for a long, min(entry, the highest high of
+    t-5..t) for a short (part 1 17:35). A 'level' trail on the 5-minute candles (NaN elsewhere); the engine applies a
+    level only when it tightens the stop, from the next row. Each level uses only candles up to its own."""
+    lv, sv = np.full(len(b.c), np.nan), np.full(len(b.c), np.nan)
+    for j, s, _ in raw:
+        e = j + 1
+        if e >= len(b.c) or b.day[e] != b.day[j]:
+            continue
+        px = float(b.o[e])
+        out = lv if s > 0 else sv
+        run, t, t0 = 0, e, None
+        while t < len(b.c) and b.day[t] == b.day[j]:
+            if t0 is None:
+                run = run + 1 if s * (b.c[t] - px) > 0 else 0
+                if run >= 6:
+                    t0 = t
+                    out[t] = px
+            elif s > 0:
+                out[t] = max(px, float(np.min(b.l[t - 5:t + 1])))
+            else:
+                out[t] = min(px, float(np.max(b.h[t - 5:t + 1])))
+            t += 1
+    return lv, sv
+
+
+def _acrr_x(m, B, p, cache):
+    """Part 1's worked trade (entry 1206, stop 1202: the stop to cost at 1213-14, half booked at 1225-1230) in R: the stop
+    to the entry at 1.75R or after part 2's half hour in profit, whichever comes first; half booked at 4.75R, the stop
+    then at the entry; from the half-hour cost move on the stop trails at the last half hour's low (high); no target;
+    out at 15:10 at the latest."""
+    b = B[5]
+    lv, sv = _acrr_cost_levels(b, _acrr_raw(m, B, cache))
+    return XExits(target_r=None, be_at_r=1.75, partial_at_r=4.75, partial_be=True, trail=("level", b, lv, sv))
+
+
+def j17_01(m, B, p, cache):
+    return _acrr_sigs(m, B, cache, "J1701_ACRR_BANKNIFTY")
+
+
+def j17_01_x(m, B, p, cache):
+    return _acrr_x(m, B, p, cache)
+
+
+def j17_02(m, B, p, cache):
+    return _acrr_sigs(m, B, cache, "J1702_ACRR_STOCK")
+
+
+def j17_02_x(m, B, p, cache):
+    return _acrr_x(m, B, p, cache)
+
+
+# ═══ J17-04 Face2Face (Chetan Panchamiya): a stored top gainer (loser) back among the gainers (losers) after a rest day, ═══
+# ═══ volatile top-100 stocks only; the first 10 minutes' high (low) broken, stop at the intraday low (high)          ═══
+# Review decisions of 13 Dec applied: never on yesterday's list; the stop at the day's low (high) when the order fills;
+# at most two buys and two sells a day (the strongest at 09:25); NSE's NIFTY Next 50 list has no local copy (stand-in kept).
+
+_FF_LISTS: dict = {}                    # one entry: the last sj_morning context and its lists (the context is held)
+
+
+def _ff_lists(cx):
+    """The pool-wide lists of J17-04, once per sj_morning context, each from data known at its time:
+    groups[date] = (the NIFTY 50 names that day, the Next-50 stand-in: the 50 other pool stocks with the largest mean
+    traded value over the 10 sessions before - value_prev of the date and of the 9 dates before it);
+    full[date] = (gainers, losers) of the whole session: the 10 largest rises (falls) from the previous close within each
+    group, known at the next session's 09:15 (its prev_close is this session's close);
+    early[date] = (gainers, losers) at 09:25: the 10 largest rises (falls) of chg0925 within each group;
+    cand[date] = (buys, sells): the stocks on the early list of their side that were on the same side's full list two or
+    three sessions before, are NOT on it for the session just before (a rest day), and whose daily volatility - the
+    standard deviation of the 20 log returns of their 21 prev_close values on this date and the 20 dates before it (the
+    closes of sessions D-21 .. D-1), in per cent - is above 2.22; at most two a side, the two largest moves at 09:25
+    (|chg0925|, ties by name). Every field is known at 09:25.
+    Returns (dates, {date: index}, cand)."""
+    hit = _FF_LISTS.get(id(cx))
+    if hit is not None and hit[0] is cx:
+        return hit[1]
+    dates = sorted(cx)
+    groups, full, early, cand = {}, {}, {}, {}
+    none = (frozenset(), frozenset())
+
+    def _top(rows, up):
+        rows = sorted(rows, key=lambda x: ((-x[0]) if up else x[0], x[1]))[:10]
+        return {n for v, n in rows if (v > 0 if up else v < 0)}
+
+    def _vol(nm, i):
+        if i < 20:
+            return float("nan")
+        xs = [cx[w][nm]["prev_close"] if nm in cx[w] else np.nan for w in dates[i - 20:i + 1]]
+        x = np.asarray(xs, float)
+        if not np.all(np.isfinite(x)) or not np.all(x > 0):
+            return float("nan")
+        return float(np.std(np.diff(np.log(x)), ddof=1) * 100.0)
+
+    for i, dt in enumerate(dates):
+        day = cx[dt]
+        win = dates[max(0, i - 9):i + 1]
+        val = {}
+        for nm in day:
+            if nm in L.NIFTY50:
+                continue
+            xs = [cx[w][nm].get("value_prev", np.nan) for w in win if nm in cx[w]]
+            xs = [x for x in xs if np.isfinite(x)]
+            if xs:
+                val[nm] = float(np.mean(xs))
+        nxt = frozenset(sorted(val, key=lambda n: (-val[n], n))[:50])
+        n50 = frozenset(n for n in day if n in L.NIFTY50)
+        groups[dt] = (n50, nxt)
+        eg, el = set(), set()
+        for grp in (n50, nxt):
+            rows = [(float(day[n]["chg0925"]), n) for n in grp if np.isfinite(day[n].get("chg0925", np.nan))]
+            eg |= _top(rows, True)
+            el |= _top(rows, False)
+        early[dt] = (frozenset(eg), frozenset(el))
+        if i >= 1:                                          # the previous session's full-day lists
+            pdt = dates[i - 1]
+            prev = cx[pdt]
+            fg, fl = set(), set()
+            for grp in groups[pdt]:
+                rows = []
+                for n in grp:
+                    if n in day and n in prev:
+                        c0, c1 = float(prev[n]["prev_close"]), float(day[n]["prev_close"])
+                        if c0 > 0 and np.isfinite(c1):
+                            rows.append((c1 / c0 - 1, n))
+                fg |= _top(rows, True)
+                fl |= _top(rows, False)
+            full[pdt] = (frozenset(fg), frozenset(fl))
+        if i >= 3:                                          # the day's candidates, at most two a side
+            f1, f2, f3 = full.get(dates[i - 1], none), full.get(dates[i - 2], none), full.get(dates[i - 3], none)
+            sides = []
+            for sd, pool in ((0, eg), (1, el)):
+                ok = [n for n in pool if n not in f1[sd] and (n in f2[sd] or n in f3[sd]) and _vol(n, i) > 2.22]
+                ok.sort(key=lambda n: (-abs(float(day[n]["chg0925"])), n))
+                sides.append(frozenset(ok[:2]))
+            cand[dt] = (sides[0], sides[1])
+    res = (dates, {dt: i for i, dt in enumerate(dates)}, cand)
+    _FF_LISTS.clear()
+    _FF_LISTS[id(cx)] = (cx, res)
+    return res
+
+
+def j17_04(m, B, p, cache):
+    """On session D, a stock among the day's candidates (_ff_lists: on its group's 10 top gainers at 09:25 and on its
+    group's 10 top gainers of the whole session two or three sessions before, not on that list for the session just
+    before, daily volatility above 2.22%, one of the two strongest such buys of the pool): after every completed candle
+    from the 09:20 one, a stop-buy Rs 0.05 above the 09:15-09:25 high valid for the next candle, with the stop at the day's
+    low so far (the intraday low when it fills); the last order is for the candle ending 14:45. Top losers the same way
+    with a stop-sell Rs 0.05 below the 09:15-09:25 low, stop at the day's high so far. One trade a day (Limits(1))."""
+    cx = (p.get("ctx") or {}).get("sj_morning") or {}
+    if not cx:
+        return []
+    dates, pos, cand = _ff_lists(cx)
+    b = B[5]
+    out = []
+    for d in range(1, m.n_days):
+        dt = str(m.date[d])
+        if dt not in cand or not L.full_day(m, d):
+            continue
+        buys, sells = cand[dt]
+        side = 1 if m.name in buys else (-1 if m.name in sells else 0)
+        if side == 0:
+            continue
+        js = L.days(b, d)
+        if len(js) < 3 or int(b.ist0[js[0]]) != T(9, 15) or int(b.ist0[js[1]]) != T(9, 20):
+            continue
+        hi, lo = float(max(b.h[js[0]], b.h[js[1]])), float(min(b.l[js[0]], b.l[js[1]]))
+        if not hi > lo:
+            continue
+        for q in range(1, len(js) - 1):
+            j = js[q]
+            if int(b.ist0[j + 1]) + int(b.tf) > L.LAST_ENTRY:
+                break
+            if side > 0:
+                out.append(sig(b, j, 1, float(np.min(b.l[js[0]:j + 1])), "J1704_STORED_GAINER_10M_HIGH",
+                               entry_stop=hi + 0.05, expire_k=int(b.i1[j + 1])))
+            else:
+                out.append(sig(b, j, -1, float(np.max(b.h[js[0]:j + 1])), "J1704_STORED_LOSER_10M_LOW",
+                               entry_stop=lo - 0.05, expire_k=int(b.i1[j + 1])))
+    return sorted_out(out)
+
+
+def j17_04_x(m, B, p, cache):
+    """The stop to the entry once the trade is 1R in favour; no target: held to 15:10."""
+    return XExits(target_r=None, be_at_r=1.0)
+
+
 def _i_pivot_lows(lo, w: int = 3):
     """True at k when lo[k] is below the lows of the w candles on each side (known w candles after k)."""
     n = len(lo)
@@ -1959,6 +2215,27 @@ RECORDS = [
          "before 12:00, stop beyond the signal candle and the one before, 0.5R trail from 1R, 2R",
          fn=j16_04, ex=j16_04_x, markets=("NSE5",), tfs=(5,), limits=Limits(1), chan="Vivek Bajaj", video="zNR_MYrj8EA",
          module="intraday-stocks", needs=("sj_morning",)),
+    dict(sid="J17-01", name="ACRR on Bank Nifty (5 minutes): a strong 09:15 candle (body at least 60% of its range and twice "
+         "the ATR 14) sets a line at its close; the next three candles close beyond it; the first retest of the line, a close "
+         "back beyond it after at most three closes inside enters; stop 0.05% past the retest's extreme; the stop to cost at 1.75R "
+         "or after half an hour in profit (six 5-minute closes beyond the entry), half at 4.75R, the rest trailed at the last "
+         "half hour's low (high), out by 15:10 (both sides, index points)",
+         fn=j17_01, ex=j17_01_x, markets=("BANKNIFTY",), tfs=(5,), limits=Limits(1), chan="Face2Face / Elearnmarkets",
+         video="dqDKZtWVO7w", module="index-intraday"),
+    dict(sid="J17-02", name="ACRR on NSE stocks (5 minutes): a strong 09:15 candle (body at least 60% of its range and twice "
+         "the ATR 14) sets a line at its close; the next three candles close beyond it; the first retest of the line, a close "
+         "back beyond it after at most three closes inside enters; stop 0.05% past the retest's extreme; the stop to cost at 1.75R "
+         "or after half an hour in profit (six 5-minute closes beyond the entry), half at 4.75R, the rest trailed at the last "
+         "half hour's low (high), out by 15:10 (both sides; part 2's at most two trades a day is not applied across the pool)",
+         fn=j17_02, ex=j17_02_x, markets=("NSE5",), tfs=(5,), limits=Limits(1), chan="Face2Face / Elearnmarkets",
+         video="dqDKZtWVO7w", module="intraday-stocks"),
+    dict(sid="J17-04", name="Stored top gainer (loser) back after a rest day: a top-100 stand-in stock (NIFTY 50 + 50 most traded "
+         "others) with a 20-day daily volatility above 2.22%, among its group's 10 top gainers of a session two or three "
+         "sessions back but not yesterday, and again among them at 09:25, at most the two strongest buys and two sells a "
+         "day; stop-buy above the 09:15-09:25 high (stop-sell below the low) re-placed each candle, stop at the day's low "
+         "(high) so far, the stop to cost at 1R, held to 15:10 (both sides)",
+         fn=j17_04, ex=j17_04_x, markets=("NSE5",), tfs=(5,), limits=Limits(1), chan="Face2Face / Elearnmarkets",
+         video="ygiIB1e2ho4", module="intraday-stocks", needs=("sj_morning",)),
     dict(sid="J20-01", name="Blast (daily): a rising 44 SMA (above its value 5 sessions back) and a double bottom - a 3-candle pivot "
          "low 5-40 sessions back, the green signal candle's 5-session low within 1.5% of it, a 3% bounce and no lower low between, "
          "at most 3% below the SMA; stop-buy at its high for 3 sessions, stop its low, half at 2R, the rest at 3R",

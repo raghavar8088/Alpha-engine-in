@@ -1,7 +1,34 @@
 video: DDs9_ng2GIQ
 topic: india_swing
 module: premium-strategies
-summary: A Motilal Oswal equity master class (Piyush Bohra, 83 minutes) on price patterns and candlestick charts. The Hindi auto-captions of this Hindi-English talk are garbled throughout (unrelated words replace most of the speech); candle names (doji, hammer, dragonfly), head and shoulders with its neckline and support / resistance can be made out, but no rule, entry, stop or target can be read. Unreadable; Whisper could rescue it.
+summary: A Motilal Oswal equity master class (Piyush Bohra, April 2022, Hindi and English, 83 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec, its auto-captions being unreadable) on price patterns and candlesticks. The first 16 minutes are silence or music, and most of the talk loops or garbles (whole half-minutes of repeated words: 17:29-29:56, 31:48-34:23, 39:17-41:17, 42:17-44:48, 47:05-58:30, 59:22-01:03:28, 01:05:50-01:16:22, 01:17:22 to the end), so only fragments can be read. Candles: a doji (open and close near each other) read against the trend; the bullish engulfing (after a downtrend a red candle whose whole body the next green one engulfs) bought when a later session goes above it, the bearish engulfing sold when its low is breached, with stop words that are garbled; the morning star (the third candle closing above the first's midpoint) with the pattern's low as the stop; the hammer after a downtrend. Chart patterns: range breakouts (no trade inside a range), head and shoulders and cup and handle (a first target of 50% of the height), double tops and bottoms, flags. Targets are not fixed and are chosen per setup; the risk-reward must be favourable; intraday on 15- or 30-minute charts, positional on daily and weekly ones. No complete rule can be read: G86-03 and G86-04 incomplete, G86-05 concept.
 instruments: NSE stocks
-timeframes: 1d
+timeframes: 1d, 15m
 style: swing
+= G86-03 | Bullish (bearish) engulfing after a down (up) trend: a later session's move above (below) the pattern bought (sold); stop and target not readable
+R setup E 35:25 | Bullish engulfing: the prior trend negative, the first candle red, the second engulfing its whole body. | "agar samajho praair taran negetiv e to phirs el berish pahalaa ke lie jo negetiv honaa cheee aur sekand jo phors pooree bodee ko engal karanaa cheee"
+R entry E 35:55 | When a bullish engulfing has formed, buy if on the third day the stock goes above it. | "venevar yoo venevar yoo phaaind bulish engal phing banaa hai to aap rer vil bhee agar abhee thard de par yah agar jo hai bulish engal phing usake oopar agar shtok jaataa hai to vil baaee"
+R entry E 36:55 | Bearish engulfing: when its low is breached, sell ... | "venevar yah jo lo hai verish engal phing kaa yah breech hoegaa vil sel"
+R stop E 36:55 | ... its stop is garbled. | "isakaa stop log ke neeche vie vyaav too sel ki ping hai is top los"
+R filter E 37:55 | Within about a 10% range the risk-reward and the entry are very good. | "lenaa cheee tak to 10 par sant genj men isamen risk rivaat aur entree entree vil beree good"
+R target E 01:16:52 | Targets are not fixed; each is decided by the setup. | "to taaget nummalee phiks nee rahate hain taraget apane ko disaaid karanaa paregaa ki kaisaa set ap hai"
+T incomplete | the entry above (below) the engulfing pattern on a later session is readable, but its stop words are garbled ('stop log ke neeche vie vyaav'), no target or exit is given (targets are decided per setup) and the prior trend is not defined; the short side would need overnight shorts on the daily pool
+= G86-04 | Morning star, hammer and doji after a trend: the pattern's low as the stop; the entry and the target not readable
+R setup E 38:17 | The morning star pattern ... | "ab yah mauning staar petan hai"
+R setup E 41:17 | ... after a negative prior trend ... | "yah praair trend jo hai vo kyaa hai raair tend is negetiv"
+R setup E 41:17 | ... the third candle closing above the first one's midpoint. | "yah thard jo hai jo ploj vaa isaken mit point ke upar tarph"
+R stop E 41:47 | In every setup the low of the pattern's days is the stop. | "ki stopros isamen phiks hai lo kaa stopros rahegaa"
+R setup E 42:17 | A hammer after a trend counts for much more; the setup and the prior trend decide the trade. | "dekhanaa bahut jarooree hai praaitend ke baad tek ke vaaee kyaa usamen sat ap hai aur tekar tred"
+R setup E 30:26 | A proper doji: the open and the close near each other, read against the trend. | "nichchhe ke aas paas closing hoen to yah propar dojee aur shabase pahalee cheej vep toop in maaind ki apane ko yah trend ke agens trend lenaa hai"
+T incomplete | the stop at the pattern's low is readable, but the entry trigger and any target are not (the passages at 30:48-34:23, 39:17-41:17 and 42:17-44:48 loop or garble); targets are decided per setup (01:16:52)
+= G86-05 | Chart patterns and ranges: range breakouts, head and shoulders, cup and handle, double tops and bottoms, flags
+R no_trade E 45:32 | In a sideways range, no trade until a proper indication ... | "to saaires men jab tak propar indikeshan yah tab tak vil not tekar tre"
+R entry E 45:32 | ... a trade after the range breaks. | "agar saaires maarket hai renj maarket hai usamen agar hai maryaa kuchh achchhaa banaa aur vah renj brek huaa hai to usake baad tekar tred"
+R setup E 57:33 | The cup and handle, shaped like a tea cup. | "yah jo aapan chaay peete vaisaa kap banataa hai"
+R target E 58:33 | A first target of 50% of the pattern's high-to-low. | "isakaa jo haaee aur isakaa jo lo hai isakaa jo 50 par sant rahaa det vie phars taarget"
+R setup E 59:22 | A double top: the stock topped there once. | "matalab stok ne ek baar ke lie tenpar banaa dee"
+R setup E 01:03:28 | The flag breakout. | "to yah polan phlek jaise aapane disaks kiyaa yah polan phlek brikaat hai"
+R timeframe E 01:13:09 | Intraday on 15- and 30-minute charts; positional on daily and weekly charts. | "ki is to intraade 15 minit aur 30 minit bahut propar hai aur agar apanaa vyoo pooshishanal hai to delee aur veekalee"
+R management E 01:04:50 | The trade's risk-reward must always be favourable. | "kabhee dhyaan rakho ki kabhee bhee is teking tred risk rivard ekadam phevar men honaa cheee"
+T concept | the patterns, ranges and necklines are drawn on the chart by eye (as G84-04 and G87-09 / 10), most of the passages loop or garble, and no stop is readable for them
+U About 60% of the transcript is repeated filler words; the first 16 minutes are silence or music before the session starts.

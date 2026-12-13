@@ -9,7 +9,7 @@ export type Iv2bStrategy = Iv2Strategy & { batch: string; missing: string[] };
 export type Iv2bNotCoded = Iv2NotCoded & { missing: string[] };
 export type Iv2bChannel = Omit<Iv2Channel, "videos"> & { videos: (Iv2Video & { role: string })[] };
 
-export const IV2B_META = {"built": "2026-12-07", "paperStart": "2026-12-07T03:45:00Z", "channels": 100, "batch": "J", "list": "the owner's 100-channel Indian stock-intraday list (4 Dec 2026)", "videos": 353, "read": 306, "noTranscript": 12, "unreadable": 59, "noStrategy": 50, "whisper": 47, "coded": 115, "notCoded": 215, "incomplete": 98, "duplicates": 19, "blocked": 41, "concept": 57, "checked": 115, "capital": 1000000, "source": "youtube_v2"};
+export const IV2B_META = {"built": "2026-12-13", "paperStart": "2026-12-07T03:45:00Z", "channels": 100, "batch": "J", "list": "the owner's 100-channel Indian stock-intraday list (4 Dec 2026)", "videos": 353, "read": 310, "noTranscript": 9, "unreadable": 55, "noStrategy": 50, "whisper": 53, "coded": 118, "notCoded": 217, "incomplete": 98, "duplicates": 20, "blocked": 41, "concept": 58, "checked": 118, "capital": 1000000, "source": "youtube_v2"};
 export const IV2B: Iv2bStrategy[] = [
  {
   "id": "J01-01",
@@ -10388,6 +10388,1476 @@ export const IV2B: Iv2bStrategy[] = [
    "the take-profit number and the positive stop's distance are not readable (2R and a 0.5R trail from 1R assumed)",
    "which index and how many top movers are not said (the pool's 5 a side)",
    "the 12:00 cut-off follows the title and the first two to three hours"
+  ]
+ },
+ {
+  "id": "J17-01",
+  "version": "v1",
+  "name": "ACRR on Bank Nifty (5 minutes): a strong first candle's close as the line, three candles beyond it, the first retest, a close back beyond it after at most three closes inside; stop past the retest's extreme; cost at 1.75R or after half an hour in profit, half at 4.75R, the rest trailed at the last half hour's low",
+  "full": "ACRR on Bank Nifty (5 minutes): a strong 09:15 candle (body at least 60% of its range and twice the ATR 14) sets a line at its close; the next three candles close beyond it; the first retest of the line, a close back beyond it after at most three closes inside enters; stop 0.05% past the retest's extreme; the stop to cost at 1.75R or after half an hour in profit (six 5-minute closes beyond the entry), half at 4.75R, the rest trailed at the last half hour's low (high), out by 15:10 (both sides, index points)",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Face2Face / Elearnmarkets",
+  "video": "dqDKZtWVO7w",
+  "title": "Intraday Share Trading करने का एक सरल और अच्छा तरीका (Part 1)",
+  "uploaded": "2019-09-28",
+  "minutes": 21,
+  "summary": "Face2Face / Elearnmarkets (September 2019, Hindi, 21 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec): Chetan Panchamiya with Vivek Bajaj, part 1 of his intraday method ACRR - action, confirmation, retest, reconfirmation. Action: the first 5-minute candle shows strong buying or selling from its open to its close (Bank Nifty 27,850 to 27,950, 100 points) and a line is drawn at its close; a first candle with a small body is not taken. Confirmation: the market sustains beyond that close for 15-20 minutes. Retest: it comes back into the level, staying there three candles at most (after that the buyers' power has gone); reconfirmation: it holds, the trade is taken at the level with the stop below the recent low; 5-minute candles, not 15; Bank Nifty or any stock; rare, 4-5 days a month. Trade management here only on a hypothetical Reliance trade (entry 1206, stop 1202, the stop to cost at 1213-14, half booked at 1225-1230, the rest trailed; the trail's words are garbled); part 2 (a7W7_uix46U, read 13 Dec, its card's J17-03 section) states it: out at cost once a trade has been in profit for half an hour and comes back, part booked at a planned exit with one risked for 1.5-2, the rest trailed (no trailing rule). Coded on Bank Nifty (J17-01) and on the NSE stock pool (J17-02), the management from the worked trade in R (the stop to cost at 1.75R or after part 2's half hour in profit, half at 4.75R) and the rest trailed at the last half hour's low (17:35, read as such); the strength of the action candle and the confirmation's length assumed; changed on 13 Dec after an independent review (before any deploy).",
+  "timeframes": [
+   "5m"
+  ],
+  "overnight": false,
+  "market": "Bank Nifty",
+  "module": "index-intraday",
+  "moduleLabel": "Indian Index Intraday",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Bank Nifty example: 27,850 to 27,950, a 100-point move from open to close in the first 5 minutes.",
+    "quote": "27,850 se leke 27,950 pahale 5 minit men 100 point kaa usane closing diyaa from open to close",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "06:15"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "It works in Bank Nifty or any stock as long as the four points are valid.",
+    "quote": "yah koee bhee stok men vivek jee kaam karegaa es long es yah chaar points vailidet hote hain",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "10:19"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: Bank Nifty index points on 5-minute candles from 09:15 (no volume used); both sides; one trade a day; out at 15:10; the desk's sizing.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "The action is the first 5-minute candle.",
+    "quote": "to main abhee yah mere action men meraa action rahegaa pahalaa paanch minit kaa candle",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "05:46"
+     }
+    ]
+   },
+   {
+    "kind": "timeframe",
+    "label": "Timeframe",
+    "tag": "E",
+    "text": "Not on 15-minute candles: their width is too big for the right entry.",
+    "quote": "isako 15 minit kaa candle men viveg jee karane ke baad kyaa hogaa ki candle kaa jo width hai bahut baraa ho jaaegaa",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "13:30"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "The method's name, ACRR: action, confirmation, retest, reconfirmation.",
+    "quote": "usakaa pooraa naam hai step 1 action step 2 confirmation step 3 retest step 4 reconfirmation",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "01:54"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Action: clear buying or selling in the first 5 minutes after the open.",
+    "quote": "jahaan par morning men khulake aapako buying dikh rahee ho yaa selling dikh rahee ho pahale 5 minit men",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "05:28"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "A line at that candle's close.",
+    "quote": "to mainne immediately us close pe line banaa lee",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "06:33"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Strong buying or strong selling in the first 5 minutes (both sides).",
+    "quote": "strong buying yaa strong selling pahale 5 minute hue hai",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "09:05"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Confirmation: the market sustains above that close for 15-20 minutes.",
+    "quote": "confirmation agar yah close ke oopar market sustain kar gayaa 15-20 minute",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "07:11"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Retest: coming back into the level, not turning near the line.",
+    "quote": "reetest kaa matalab hai vivek jee, laain se ghoomanaa naheen, us leval men vaapas aanaa",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "09:31"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Below the line it must not stay more than 2-3 candles: that is the retest.",
+    "quote": "agar yah line ke neeche market jaake 2-3 candle se jyaadaa sustaining kar rahaa hoon to usako ham log bolate hain third point retest",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "07:36"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "A",
+    "text": "Action: the 09:15 candle's real body is at least 60% of its range and at least twice the 5-minute ATR (14) of the candle before it (the previous session's last); green = buying (long), red = selling (short); the line is its close.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "A",
+    "text": "Confirmation: the 09:20, 09:25 and 09:30 candles all close beyond the line on the action's side (15 minutes); otherwise no trade that day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "After the retest, enter at that level ...",
+    "quote": "vaapas pretest ke baad men us leval men apane ko ghusanaa hai",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "12:25"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Reconfirmation: as it sustains there, the entry comes close to a small stop.",
+    "quote": "jaise yah sustain ho rahaa hai mere lie entry chhotee stop loss ke paas yah ban rahee hai",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "13:04"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "Retest: the first later candle whose low reaches the line (whose high reaches it for a short); reconfirmation: a close back beyond the line by that candle or one of the next three (at most three closes inside the level: 08:04, 09:31; a fourth voids the setup), the signal candle ending by 14:45; a market order at the next open; one attempt a day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "... with the stop below the recent low.",
+    "quote": "aur jo reesent lo hai isake neeche apane ko stop los lagaanaa hai",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "12:25"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "A",
+    "text": "Stop 0.05% beyond the lowest low (highest high) of the candles from the retest to the signal.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "Half booked at 1225-1230, the other half trailed.",
+    "quote": "1230-1225 ke leval par mainne aadhaa buk kar liyaa aur phir main aadhaa vaapas ab trel kar rahaa hoon",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "17:35"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "A",
+    "text": "Half booked at 4.75R (the worked trade's 1225 on 1206 / 1202; 1230 would be 6R), the stop then at the entry; from the half-hour cost move on, the stop trails at the lowest low (highest high) of the last six 5-minute candles, the half hour (17:35); no target; out at 15:10 at the latest. Part 2's one risked for 1.5-2 (16:48, 18:17 there) is said under the principles of entry - the least a small-stop entry must offer - not as a booking point, so the earlier 2R booking was dropped (half at 2R with the rest back at cost nets 1R, below it).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "E",
+    "text": "Manage the position when in profit.",
+    "quote": "aap position ko manage kar sakate ho when you are in profit",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "17:04"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "E",
+    "text": "Hypothetical: entry 1206, stop 1202; at 1213-14 the stop goes to 1206 (cost).",
+    "quote": "yahaan par lee 1206 men ab jaise maarkit 1213-14 ho gayaa mere ko apanaa stop loss jo 1202 hai usako modify karake 1206 men",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "17:17"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "I",
+    "text": "The other half is trailed at the last half hour's low ('laas ke aadhaa-dhaa ghante ke log par' read as 'last ke aadhe ghante ke low par').",
+    "quote": "aur phir main aadhaa vaapas ab trel kar rahaa hoon laas ke aadhaa-dhaa ghante ke log par",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "17:35"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "A",
+    "text": "The stop to the entry price (the entry candle's open) at 1.75R in favour (the worked trade's 1213-14 on 1206 / 1202) or, if earlier, once six 5-minute closes in a row from the entry candle on are beyond it (part 2's half hour in profit, a7W7_uix46U 15:52, J17-03 on its card).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "A first candle with a very small real body is not taken.",
+    "quote": "candle kee jo body hai, real body, open or close, bahut chhotee hai, bahut chhotee hai, to isako ham log lenge naheen",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "11:12"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "Without the confirmation (it did not sustain) the pattern is not valid.",
+    "quote": "confirmation jo 0.2 vaalaa jo step hai vo aayaa hee naheen vo sustaining naheen kar paayaa",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "10:54"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "Three candles at most; after three candles it generally breaks the low and the buyers' power has gone.",
+    "quote": "teen kaindal dikhenge ki chaar kaindal dikhenge naheen teen kaindal maiksimam",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "08:04"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "After the retest, more than three closes inside the level void the setup.",
+    "quote": "reetest karane ke baad, maarket teen kendal se zyaadaa gar usake andar klos kar gayaa",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "09:31"
+     }
+    ]
+   }
+  ],
+  "vague": [
+   {
+    "term": "strong action",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "06:15"
+    },
+    "why": "'100 point from open to close' is one example, no threshold",
+    "coded": "a body at least 60% of the range and twice the 5-minute ATR (14)"
+   },
+   {
+    "term": "15-20 minutes",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "07:11"
+    },
+    "why": "how 'sustain' is measured is not said",
+    "coded": "the next three 5-minute candles close beyond the line"
+   },
+   {
+    "term": "three candles maximum",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "08:04"
+    },
+    "why": "09:31 counts the closes inside the level ('more than three')",
+    "coded": "at most three closes inside: the retest candle and the next three, the first close back beyond the line enters"
+   },
+   {
+    "term": "management levels",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "17:17"
+    },
+    "why": "the worked trade's prices (entry 1206, stop 1202, cost at 1213-14, half at 1225-1230), not a rule in R",
+    "coded": "coded from the worked trade's levels in R: cost at 1.75R (or after part 2's half hour in profit), half at 4.75R"
+   },
+   {
+    "term": "trail",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "17:35"
+    },
+    "why": "'laas ke aadhaa-dhaa ghante ke log par' is read as 'last ke aadhe ghante ke low par' (the transcript writes low as 'lo' / 'log'; part 2 15:36, 17:30 says part is always trailed)",
+    "coded": "the stop at the lowest low (highest high) of the last six 5-minute candles, from the half-hour cost move on"
+   },
+   {
+    "term": "strong action",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "06:15"
+    },
+    "why": "no threshold for a stock; the 100 points are a Bank Nifty example",
+    "coded": "a body at least 60% of the range and twice the 5-minute ATR (14)"
+   },
+   {
+    "term": "two trades a day",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "10:23"
+    },
+    "why": "part 2 (a7W7_uix46U 10:02-10:23) takes at most two trades of one setup a day across the stocks; the desk has no such per-book cap and the pool's other signals are not visible to one stock",
+    "coded": "not applied across the pool: one trade per stock a day; the desk caps 4 open positions at once"
+   },
+   {
+    "term": "management levels",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "17:17"
+    },
+    "why": "the worked trade's prices (entry 1206, stop 1202, cost at 1213-14, half at 1225-1230), not a rule in R",
+    "coded": "coded from the worked trade's levels in R: cost at 1.75R (or after part 2's half hour in profit), half at 4.75R"
+   },
+   {
+    "term": "trail",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "17:35"
+    },
+    "why": "'laas ke aadhaa-dhaa ghante ke log par' is read as 'last ke aadhe ghante ke low par' (the transcript writes low as 'lo' / 'log'; part 2 15:36, 17:30 says part is always trailed)",
+    "coded": "the stop at the lowest low (highest high) of the last six 5-minute candles, from the half-hour cost move on"
+   }
+  ],
+  "claims": [
+   {
+    "value": "the Bank Nifty example gave 100-500 points (one example, not verified)",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "08:46"
+    }
+   },
+   {
+    "value": "a rare pattern, at most 4-5 days a month (claimed, not verified)",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "11:12"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk (registry/desk_library.txt) and the rest of list J",
+  "paperStart": "2026-12-13T16:35:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 0,
+   "trades": 0
+  },
+  "batch": "J",
+  "missing": [
+   "the action candle's strength (a 60% body, twice the ATR), the confirmation's length (three candles) and the stop's buffer are ours",
+   "the retest allows three closes inside (08:04, 09:31)",
+   "the management is the worked trade's levels in R (cost at 1.75R, half at 4.75R) with part 2's half hour in profit (six 5-minute closes in a row) as the earlier cost move, and the trail of the rest at the last half hour's low is our reading of 17:35",
+   "part 2's limit of two trades per setup is one trade a day here",
+   "rare: 0 signals on the check's 40 Bank Nifty sessions, 13 in 250"
+  ]
+ },
+ {
+  "id": "J17-02",
+  "version": "v1",
+  "name": "ACRR on NSE stocks (5 minutes): the same rules on the stock pool (cost at 1.75R or after half an hour in profit, half at 4.75R, the rest trailed at the last half hour's low)",
+  "full": "ACRR on NSE stocks (5 minutes): a strong 09:15 candle (body at least 60% of its range and twice the ATR 14) sets a line at its close; the next three candles close beyond it; the first retest of the line, a close back beyond it after at most three closes inside enters; stop 0.05% past the retest's extreme; the stop to cost at 1.75R or after half an hour in profit (six 5-minute closes beyond the entry), half at 4.75R, the rest trailed at the last half hour's low (high), out by 15:10 (both sides; part 2's at most two trades a day is not applied across the pool)",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Face2Face / Elearnmarkets",
+  "video": "dqDKZtWVO7w",
+  "title": "Intraday Share Trading करने का एक सरल और अच्छा तरीका (Part 1)",
+  "uploaded": "2019-09-28",
+  "minutes": 21,
+  "summary": "Face2Face / Elearnmarkets (September 2019, Hindi, 21 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec): Chetan Panchamiya with Vivek Bajaj, part 1 of his intraday method ACRR - action, confirmation, retest, reconfirmation. Action: the first 5-minute candle shows strong buying or selling from its open to its close (Bank Nifty 27,850 to 27,950, 100 points) and a line is drawn at its close; a first candle with a small body is not taken. Confirmation: the market sustains beyond that close for 15-20 minutes. Retest: it comes back into the level, staying there three candles at most (after that the buyers' power has gone); reconfirmation: it holds, the trade is taken at the level with the stop below the recent low; 5-minute candles, not 15; Bank Nifty or any stock; rare, 4-5 days a month. Trade management here only on a hypothetical Reliance trade (entry 1206, stop 1202, the stop to cost at 1213-14, half booked at 1225-1230, the rest trailed; the trail's words are garbled); part 2 (a7W7_uix46U, read 13 Dec, its card's J17-03 section) states it: out at cost once a trade has been in profit for half an hour and comes back, part booked at a planned exit with one risked for 1.5-2, the rest trailed (no trailing rule). Coded on Bank Nifty (J17-01) and on the NSE stock pool (J17-02), the management from the worked trade in R (the stop to cost at 1.75R or after part 2's half hour in profit, half at 4.75R) and the rest trailed at the last half hour's low (17:35, read as such); the strength of the action candle and the confirmation's length assumed; changed on 13 Dec after an independent review (before any deploy).",
+  "timeframes": [
+   "5m"
+  ],
+  "overnight": false,
+  "market": "NSE stocks (5-minute pool)",
+  "module": "intraday-stocks",
+  "moduleLabel": "Intraday Stocks",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "It works in Bank Nifty or any stock as long as the four points are valid.",
+    "quote": "yah koee bhee stok men vivek jee kaam karegaa es long es yah chaar points vailidet hote hain",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "10:19"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE 5-minute stock pool (NSE5), every stock; both sides; one trade per stock a day; out at 15:10; the desk's sizing.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "The method's name, ACRR: action, confirmation, retest, reconfirmation.",
+    "quote": "usakaa pooraa naam hai step 1 action step 2 confirmation step 3 retest step 4 reconfirmation",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "01:54"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Action: clear buying or selling in the first 5 minutes after the open.",
+    "quote": "jahaan par morning men khulake aapako buying dikh rahee ho yaa selling dikh rahee ho pahale 5 minit men",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "05:28"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "A line at that candle's close.",
+    "quote": "to mainne immediately us close pe line banaa lee",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "06:33"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Strong buying or strong selling in the first 5 minutes (both sides).",
+    "quote": "strong buying yaa strong selling pahale 5 minute hue hai",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "09:05"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Confirmation: the market sustains above that close for 15-20 minutes.",
+    "quote": "confirmation agar yah close ke oopar market sustain kar gayaa 15-20 minute",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "07:11"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Retest: coming back into the level, not turning near the line.",
+    "quote": "reetest kaa matalab hai vivek jee, laain se ghoomanaa naheen, us leval men vaapas aanaa",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "09:31"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "A",
+    "text": "Action: the 09:15 candle's real body is at least 60% of its range and at least twice the 5-minute ATR (14) of the candle before it (the previous session's last); green = buying (long), red = selling (short); the line is its close.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "A",
+    "text": "Confirmation: the 09:20, 09:25 and 09:30 candles all close beyond the line on the action's side (15 minutes); otherwise no trade that day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "After the retest, enter at that level ...",
+    "quote": "vaapas pretest ke baad men us leval men apane ko ghusanaa hai",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "12:25"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Reconfirmation: as it sustains there, the entry comes close to a small stop.",
+    "quote": "jaise yah sustain ho rahaa hai mere lie entry chhotee stop loss ke paas yah ban rahee hai",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "13:04"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "Retest: the first later candle whose low reaches the line (whose high reaches it for a short); reconfirmation: a close back beyond the line by that candle or one of the next three (at most three closes inside the level: 08:04, 09:31; a fourth voids the setup), the signal candle ending by 14:45; a market order at the next open; one attempt a day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "... with the stop below the recent low.",
+    "quote": "aur jo reesent lo hai isake neeche apane ko stop los lagaanaa hai",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "12:25"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "A",
+    "text": "Stop 0.05% beyond the lowest low (highest high) of the candles from the retest to the signal.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "Half booked at 1225-1230, the other half trailed.",
+    "quote": "1230-1225 ke leval par mainne aadhaa buk kar liyaa aur phir main aadhaa vaapas ab trel kar rahaa hoon",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "17:35"
+     }
+    ]
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "A",
+    "text": "Half booked at 4.75R (the worked trade's 1225 on 1206 / 1202; 1230 would be 6R), the stop then at the entry; from the half-hour cost move on, the stop trails at the lowest low (highest high) of the last six 5-minute candles, the half hour (17:35); no target; out at 15:10 at the latest. Part 2's one risked for 1.5-2 (16:48, 18:17 there) is said under the principles of entry - the least a small-stop entry must offer - not as a booking point, so the earlier 2R booking was dropped (half at 2R with the rest back at cost nets 1R, below it).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "E",
+    "text": "Hypothetical (Reliance prices): entry 1206, stop 1202; at 1213-14 the stop goes to 1206 (cost).",
+    "quote": "yahaan par lee 1206 men ab jaise maarkit 1213-14 ho gayaa mere ko apanaa stop loss jo 1202 hai usako modify karake 1206 men",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "17:17"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "I",
+    "text": "The other half is trailed at the last half hour's low ('laas ke aadhaa-dhaa ghante ke log par' read as 'last ke aadhe ghante ke low par').",
+    "quote": "aur phir main aadhaa vaapas ab trel kar rahaa hoon laas ke aadhaa-dhaa ghante ke log par",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "17:35"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "A",
+    "text": "The stop to the entry price (the entry candle's open) at 1.75R in favour (the worked trade's 1213-14 on 1206 / 1202) or, if earlier, once six 5-minute closes in a row from the entry candle on are beyond it (part 2's half hour in profit, a7W7_uix46U 15:52, J17-03 on its card).",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "On Reliance: a first candle with a very small real body is not taken.",
+    "quote": "candle kee jo body hai, real body, open or close, bahut chhotee hai, bahut chhotee hai, to isako ham log lenge naheen",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "11:12"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "On Reliance: without the confirmation the pattern is not valid.",
+    "quote": "confirmation jo 0.2 vaalaa jo step hai vo aayaa hee naheen vo sustaining naheen kar paayaa",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "10:54"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "Three candles at most at the level.",
+    "quote": "teen kaindal dikhenge ki chaar kaindal dikhenge naheen teen kaindal maiksimam",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "08:04"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "After the retest, more than three closes inside the level void the setup.",
+    "quote": "reetest karane ke baad, maarket teen kendal se zyaadaa gar usake andar klos kar gayaa",
+    "times": [
+     {
+      "v": "dqDKZtWVO7w",
+      "t": "09:31"
+     }
+    ]
+   }
+  ],
+  "vague": [
+   {
+    "term": "strong action",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "06:15"
+    },
+    "why": "'100 point from open to close' is one example, no threshold",
+    "coded": "a body at least 60% of the range and twice the 5-minute ATR (14)"
+   },
+   {
+    "term": "15-20 minutes",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "07:11"
+    },
+    "why": "how 'sustain' is measured is not said",
+    "coded": "the next three 5-minute candles close beyond the line"
+   },
+   {
+    "term": "three candles maximum",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "08:04"
+    },
+    "why": "09:31 counts the closes inside the level ('more than three')",
+    "coded": "at most three closes inside: the retest candle and the next three, the first close back beyond the line enters"
+   },
+   {
+    "term": "management levels",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "17:17"
+    },
+    "why": "the worked trade's prices (entry 1206, stop 1202, cost at 1213-14, half at 1225-1230), not a rule in R",
+    "coded": "coded from the worked trade's levels in R: cost at 1.75R (or after part 2's half hour in profit), half at 4.75R"
+   },
+   {
+    "term": "trail",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "17:35"
+    },
+    "why": "'laas ke aadhaa-dhaa ghante ke log par' is read as 'last ke aadhe ghante ke low par' (the transcript writes low as 'lo' / 'log'; part 2 15:36, 17:30 says part is always trailed)",
+    "coded": "the stop at the lowest low (highest high) of the last six 5-minute candles, from the half-hour cost move on"
+   },
+   {
+    "term": "strong action",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "06:15"
+    },
+    "why": "no threshold for a stock; the 100 points are a Bank Nifty example",
+    "coded": "a body at least 60% of the range and twice the 5-minute ATR (14)"
+   },
+   {
+    "term": "two trades a day",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "10:23"
+    },
+    "why": "part 2 (a7W7_uix46U 10:02-10:23) takes at most two trades of one setup a day across the stocks; the desk has no such per-book cap and the pool's other signals are not visible to one stock",
+    "coded": "not applied across the pool: one trade per stock a day; the desk caps 4 open positions at once"
+   },
+   {
+    "term": "management levels",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "17:17"
+    },
+    "why": "the worked trade's prices (entry 1206, stop 1202, cost at 1213-14, half at 1225-1230), not a rule in R",
+    "coded": "coded from the worked trade's levels in R: cost at 1.75R (or after part 2's half hour in profit), half at 4.75R"
+   },
+   {
+    "term": "trail",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "17:35"
+    },
+    "why": "'laas ke aadhaa-dhaa ghante ke log par' is read as 'last ke aadhe ghante ke low par' (the transcript writes low as 'lo' / 'log'; part 2 15:36, 17:30 says part is always trailed)",
+    "coded": "the stop at the lowest low (highest high) of the last six 5-minute candles, from the half-hour cost move on"
+   }
+  ],
+  "claims": [
+   {
+    "value": "the Bank Nifty example gave 100-500 points (one example, not verified)",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "08:46"
+    }
+   },
+   {
+    "value": "a rare pattern, at most 4-5 days a month (claimed, not verified)",
+    "at": {
+     "v": "dqDKZtWVO7w",
+     "t": "11:12"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk (registry/desk_library.txt) and the rest of list J",
+  "paperStart": "2026-12-13T16:35:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 47,
+   "trades": 47
+  },
+  "batch": "J",
+  "missing": [
+   "the same assumptions as J17-01 (the action candle's strength, three confirmation candles, the stop's buffer, the worked trade's levels in R - cost at 1.75R, half at 4.75R - with part 2's half hour in profit as the earlier cost move, the rest trailed at the last half hour's low as read at 17:35)",
+   "the stock universe is the desk's pool ('any stock')",
+   "the video's at-most-two-trades-a-day limit is not applied across the pool",
+   "the desk caps 4 open positions at once (one trade per stock a day)"
+  ]
+ },
+ {
+  "id": "J17-04",
+  "version": "v1",
+  "name": "Stored top gainer (loser) back among the gainers (losers) after a rest day (not on yesterday's list), volatile top-100 stocks, at most two buys and two sells a day: the first 10 minutes' high (low) broken, stop at the intraday low (high), break-even once in profit, held to the day's end",
+  "full": "Stored top gainer (loser) back after a rest day: a top-100 stand-in stock (NIFTY 50 + 50 most traded others) with a 20-day daily volatility above 2.22%, among its group's 10 top gainers of a session two or three sessions back but not yesterday, and again among them at 09:25, at most the two strongest buys and two sells a day; stop-buy above the 09:15-09:25 high (stop-sell below the low) re-placed each candle, stop at the day's low (high) so far, the stop to cost at 1R, held to 15:10 (both sides)",
+  "status": "coded",
+  "readiness": "assumptions",
+  "channel": "Face2Face / Elearnmarkets",
+  "video": "ygiIB1e2ho4",
+  "title": "३० मिनट में intraday trading सीखें, एक ट्रेडर से |",
+  "uploaded": "2019-08-12",
+  "minutes": 32,
+  "summary": "Face2Face / Elearnmarkets (August 2019, Hindi, 32 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec): Chetan Panchamiya with Vivek Bajaj, 'learn intraday trading in 30 minutes'. Rule 1: liquid and volatile stocks only - the NIFTY 50 and NIFTY Next 50 (tight bid-ask spreads), kept when NSE's daily volatility is above 2.22% (2.3 in the rule; 66 stocks in his example, the file checked weekly). Then the scan: note the day's top gainers and losers of the NIFTY 50 and Next 50 that pass the volatility filter, never trade them the next day (a rest of one or two days), and when one is again among the gainers (losers) early on a later session, buy the break of the first 10 minutes' high (sell the break of the low) with the stop at the intraday low (high). Closing rules: the quantity from a fixed rupee risk and the stop, a break-even point once in profit, no more than two buys and two sells a day, small losses and the profit held the whole day. A Reliance example (a top loser again after one or two days of rest; the 15-minute low broken, 1144 to 1129 in about two hours) and a StockEdge end-of-day screen of bearish indicators as an extra filter. Coded on the NSE stock pool as J17-04 (a Next-50 stand-in, a 20-session volatility, the ranks, the rest days and the break-even distance assumed; revised on 13 Dec after an independent review, before any deploy: yesterday's movers are skipped, at most two buys and two sells a day, the stop at the day's low or high when the order fills).",
+  "timeframes": [
+   "5m"
+  ],
+  "overnight": false,
+  "market": "NSE stocks (5-minute pool)",
+  "module": "intraday-stocks",
+  "moduleLabel": "Intraday Stocks",
+  "sells": false,
+  "rules": [
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Rule 1: stocks with both liquidity and volatility.",
+    "quote": "pahalaa rool focus on stocks jisamen liquidity aur volatility donon ho",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "05:07"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "Only the NIFTY 50 and NIFTY Next 50 shares, the top liquid ones.",
+    "quote": "jo nifty ke 50 shares hai aur nifty next ke jo 50 share hai vo hee top liquid shares hai usee men aap kaam karenge",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "05:45"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "E",
+    "text": "The bid-ask spread is the day trader's cost.",
+    "quote": "yah jo beran aas kaa jo spread hai vah yah day trader kaa cost hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "07:20"
+     }
+    ]
+   },
+   {
+    "kind": "market",
+    "label": "Market and instruments",
+    "tag": "A",
+    "text": "Desk version: the NSE 5-minute pool (NSE5); the top-100 stand-in on each session: the NIFTY 50 names (the desk's list) and the 50 other pool stocks with the largest mean traded value over the 10 sessions before (the desk has no NIFTY Next 50 list); both sides; one trade per stock a day; out at 15:10; the desk's sizing.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "Note the day's top gainers and top losers (NSE's site) ...",
+    "quote": "ab dekhate hain vivek jee, top gainers and top losers to main isakaa note rakhongaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "15:09"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "... those that also pass the volatility filter are stored ...",
+    "quote": "isee ke jo top gainers hai aur jo mere volatility filter men match karate hain usakaa main naam likhake store karake rakhongaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "16:48"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "... 4 or 5 of the 10 + 10 = 20 gainers.",
+    "quote": "aaj ye 10-10-20 share gainers men mere 4 yaa yaa 5",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "16:58"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "After a day of buying a rest of one or two days may come.",
+    "quote": "ek din buying ke baad vahaan pe ek period of rest aa sakataa hai, ek do din ke lie",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "16:08"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "One day of cool-off, then see whether the day after shows the same nature and activity.",
+    "quote": "ham ek din kaa kul aap denge ham dekhinge ki kyaa par so bhee yah staauk kesee tarah kaa sem nechar sem aktivitee dikhaa rahaa hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "19:44"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "In the sessions after, if they come back among the top gainers, there is buying in them.",
+    "quote": "isake baad vaale jo trading sessions aa rahe hain, usamen agar ye vaapas top gainers bharake aa rahe hain",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "17:08"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "E",
+    "text": "E.g. Tuesday's list: on Thursday, a share among the gainers early in the morning is studied at once.",
+    "quote": "Thursday ko ye vaalee list se agar koee sheyar early morning men mere gainers aa rahe main immediately inakaa chart khuloongaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "15:45"
+     }
+    ]
+   },
+   {
+    "kind": "setup",
+    "label": "Setup",
+    "tag": "A",
+    "text": "Top gainers (losers) of a session: the 10 largest rises (falls) from the previous close within each group (the NIFTY 50; the stand-in), as NSE's two top-10 lists; stored when that session is two or three sessions before the trade day (one or two rest days), and the stock must NOT be on the same side's list of the session just before the trade day (a rest day is a rest: yesterday's top gainer or loser is never traded, 15:34, 17:04, 19:33); early gainers (losers): the 10 largest rises (falls) within each group at 09:25 (the 09:20 candle's close over the previous close); the stock must be in both lists on its side and pass the volatility filter that day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "The most common strategy: buy above the first 10 minutes' high when it breaks.",
+    "quote": "ek sabase common strategy kyaa hai? pahalaa 10 minute kaa high market toopataa hai usake upar main buy karoongaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "20:46"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Sell when the first 10 minutes' low breaks in a share that is among the top losers and was among them before.",
+    "quote": "pahalaa 10 minute kaa low, jo top losers men shares hai aur jo shares mere top losers men pahale aae hue usakaa low toopataa hai to main sell karoongaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "20:54"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "Reliance example: a top loser, one or two days of cooling off, back among the losers yesterday ...",
+    "quote": "ek do din usane cooling off period diyaa vaapas kal isane top loser men yah vaapas aayaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "23:10"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "E",
+    "text": "... on the 15-minute chart its low broke ...",
+    "quote": "to phandaa minaat kaa lod tootaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "23:31"
+     }
+    ]
+   },
+   {
+    "kind": "entry",
+    "label": "Entry and confirmation",
+    "tag": "A",
+    "text": "A stop-buy Rs 0.05 above the 09:15-09:25 high (a stop-sell Rs 0.05 below its low for a loser), placed after every completed candle from the 09:20 one and valid for the next candle, the last one ending 14:45; one trade a day.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "E",
+    "text": "The stop: the intraday low (the intraday high for a sell).",
+    "quote": "stop loss kyaa rahataa hai? intraday low yaa intraday high vo aapakaa stop loss ban jaataa hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "21:05"
+     }
+    ]
+   },
+   {
+    "kind": "stop",
+    "label": "Stop-loss",
+    "tag": "A",
+    "text": "Stop at the intraday low (high) when the order fills: the day's low (high) up to the candle before the fill (21:05-21:09); the stop to the entry once the trade is 1R in favour; no target; out at 15:10.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "target",
+    "label": "Target",
+    "tag": "E",
+    "text": "... 1144 to 1129 within about two hours (an example, no target rule).",
+    "quote": "1144 kaa khliyar aapako 1129 nekst det se do ghante ke andar usane giyaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "23:43"
+     }
+    ]
+   },
+   {
+    "kind": "exit",
+    "label": "Exit",
+    "tag": "E",
+    "text": "Small losses, and try to hold the big profit the whole day.",
+    "quote": "aur chhotaa ghaataa aur try karie baraa profit pooraa den tak ap hold kar paaen",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "31:05"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "E",
+    "text": "Know the quantity, the stop and the exit before the trade.",
+    "quote": "to aapako quantity pataa honee chaahie, stop loss aur exit pahale pataa honaa chaahie",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "30:29"
+     }
+    ]
+   },
+   {
+    "kind": "management",
+    "label": "Trade management",
+    "tag": "E",
+    "text": "Once in profit, never let the trade become a loss: a break-even point.",
+    "quote": "profit kaa saudhaa kabhee bhee aapako loss men naheen kaatanaa chaahie aapako ek break even point lagaa denaa chaahie",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "30:38"
+     }
+    ]
+   },
+   {
+    "kind": "sizing",
+    "label": "Position sizing and risk",
+    "tag": "E",
+    "text": "A Rs 4,000 maximum loss with a Rs 10 stop means 400 shares.",
+    "quote": "to meraa das upayaa kaa ghaataa hai to main 400 quantity men kaam karoongaa",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "30:26"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "By the rule, stocks above 2.3 daily volatility give an intraday trader better odds ...",
+    "quote": "ab niyam ke hisaab se 2.3 ke upar jo stocks hote hain daily volatility ke upar",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "12:20"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "... the sorted list above 2.22 is kept ...",
+    "quote": "isako sort karake greater than 2.22 jo aataa hai list mainne volatility filter se",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "13:32"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "... 66 stocks to track ...",
+    "quote": "yah 66 stocks hee mere ko track karanaa hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "13:58"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "... the file is checked one day every week.",
+    "quote": "yah every week mere ko ek din yah phaail khol ke nikaal lenee hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "14:26"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "Optional (not coded): StockEdge's end-of-day screen - week and month lows, a close below the month's ...",
+    "quote": "ye stock week kaa low banaa rahaa hai month kaa low banaa rahaa hai closing bhee month ke neeche hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "27:36"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "E",
+    "text": "... red indicators mean the bears are in control.",
+    "quote": "ye saare indicators suggest karen ki ye stock mandee vaalon ke kantrol men hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "27:47"
+     }
+    ]
+   },
+   {
+    "kind": "filter",
+    "label": "Filters",
+    "tag": "A",
+    "text": "Daily volatility: the standard deviation of the stock's last 20 daily log returns (its 21 previous closes, from the morning context), above 2.22% (NSE's file uses its own long-memory daily volatility; the desk keeps about 56 sessions); computed every session, not weekly.",
+    "quote": "",
+    "times": []
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "Not traded the next day: today's move has already had its major impact.",
+    "quote": "ye kal ke lie main treding naheen rakhongaa kyonki aaj aaj maarket men isakaa major impact aa chukaa hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "15:34"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "Not for the next trading day.",
+    "quote": "lekin ye kal trading ke lie naheen hai vivek jeen, not for the next trading day",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "17:04"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "Buying today's top gainer tomorrow is the common mistake.",
+    "quote": "aaj koee stock agar top gainer hai to ham lapak ke kal usako lene kee koshish karate hain yah galatee naheen karanaa hai",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "19:33"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "No over-trading: after two buy calls and two sell calls ...",
+    "quote": "mere ko over trading naheen karanaa chaahie agar mere 2 buy call aa gaye hain 2 sell call aa gaye hain",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "30:51"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "E",
+    "text": "... no more trades that day, even if calls come.",
+    "quote": "phir agar call aa bhee naheen hai poore din men mere ko trade naheen karanaa chaahie",
+    "times": [
+     {
+      "v": "ygiIB1e2ho4",
+      "t": "30:58"
+     }
+    ]
+   },
+   {
+    "kind": "no_trade",
+    "label": "When not to trade",
+    "tag": "A",
+    "text": "At most two buys and two sells a day (30:51-31:00): of the day's candidates, the two with the largest moves at 09:25 on each side (the size of chg0925, ties by name) are traded and the others are not (the desk cannot know which order fills first across the pool).",
+    "quote": "",
+    "times": []
+   }
+  ],
+  "vague": [
+   {
+    "term": "early morning",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "15:45"
+    },
+    "why": "no time is given",
+    "coded": "among the group's 10 top gainers (losers) at 09:25, when the first 10 minutes end"
+   },
+   {
+    "term": "one or two days of rest",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "16:08"
+    },
+    "why": "'ek do din' and 'last three days' (20:14) give no fixed count",
+    "coded": "the stored lists of the sessions two and three before"
+   },
+   {
+    "term": "break even point",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "30:38"
+    },
+    "why": "no distance is given",
+    "coded": "the stop to the entry at 1R in favour"
+   },
+   {
+    "term": "2.3 or 2.22",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "12:20"
+    },
+    "why": "the rule says 2.3 (12:20); the list is cut at 2.22 (13:34, 13:48, 14:23)",
+    "coded": "above 2.22%"
+   },
+   {
+    "term": "15-minute low",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "23:31"
+    },
+    "why": "the Reliance example breaks the 15-minute low; the rule says 10 minutes (20:46)",
+    "coded": "the 10-minute range"
+   },
+   {
+    "term": "NIFTY Next 50",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "05:45"
+    },
+    "why": "NSE's NIFTY Next 50 list has no local copy (the repo and data folders were searched on 13 Dec; the app loads it from niftyindices.com into its database, and only the NIFTY 50 CSV of 8 Nov 2026 is in the research folders)",
+    "coded": "the traded-value stand-in: the 50 most traded other pool stocks over the 10 sessions before"
+   },
+   {
+    "term": "two buys and two sells",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "30:51"
+    },
+    "why": "the order in which calls come is not known in advance across the pool",
+    "coded": "the two largest moves of each side at 09:25"
+   },
+   {
+    "term": "weekly volatility file",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "14:26"
+    },
+    "why": "NSE's file changes little in five days and is read weekly; a 20-return standard deviation moves faster (one big day stays in it for four weeks)",
+    "coded": "kept at 20 returns, recomputed every session"
+   }
+  ],
+  "claims": [
+   {
+    "value": "only about 10-15% of intraday traders make money (a statistic quoted, not verified)",
+    "at": {
+     "v": "ygiIB1e2ho4",
+     "t": "03:50"
+    }
+   }
+  ],
+  "cites": [],
+  "duplicateCheck": "checked against every strategy on the desk (registry/desk_library.txt) and the rest of list J",
+  "paperStart": "2026-12-13T16:35:00Z",
+  "checks": {
+   "lookahead": true,
+   "fills": true,
+   "signals": 3136,
+   "trades": 32
+  },
+  "batch": "J",
+  "missing": [
+   "the NIFTY Next 50 stand-in (no local copy of NSE's list), the volatility measure (20 sessions, not NSE's file), the 10-per-group ranks, the two-or-three-session look-back for the stored list with the session just before excluded, the 09:25 rank for 'early morning', the two strongest at 09:25 for the daily cap of two buys and two sells, the order's buffer and 1R for the break-even are ours",
+   "the StockEdge bearish screen and the results-day volatility are not coded"
   ]
  },
  {
@@ -29984,6 +31454,28 @@ export const IV2B_NOT: Iv2bNotCoded[] = [
   ]
  },
  {
+  "id": "J17-03",
+  "name": "ACRR's trade and money management (part 2 of J17-01 / J17-02): the stop before the trade, out at cost after half an hour in profit, part booked at a planned exit aiming at 1.5-2 for one risked, the rest trailed; two trades per setup at most",
+  "channel": "Face2Face Podcast 1M / Elearnmarkets",
+  "videos": [
+   {
+    "v": "a7W7_uix46U",
+    "title": "Intraday Share Trading करने का एक सरल और अच्छा तरीका (Part 2)"
+   }
+  ],
+  "status": "duplicate",
+  "reason": "part 2 of ACRR (a7W7_uix46U): the same method as J17-01 / J17-02 (restated at 19:07) with its trade and money management, which they now run - out at cost after half an hour in profit (six 5-minute closes in a row beyond the entry, or 1.75R if earlier), part booked at a planned exit (half at 4.75R from part 1's worked trade; the 1.5-2 for one risked is the least an entry must offer) and part always trailed (the last half hour's low, part 1 17:35); its limit of two trades per setup is not applied across the stock pool (the desk caps 4 open positions at once)",
+  "duplicateOf": "J17-01",
+  "module": "",
+  "missing": [
+   "the same ACRR method as part 1's J17-01 (Bank Nifty) and J17-02 (NSE stocks), restated at 19:07",
+   "this part's management runs in them: out at cost after half an hour in profit (six 5-minute closes in a row beyond the entry, or at 1.75R if earlier), part booked at a planned exit (half at 4.75R from part 1's worked trade",
+   "the 1.5-2 here is said under the principles of entry, the least a trade must offer, not a booking point) and part always trailed (at the last half hour's low, part 1 17:35)",
+   "two trades per setup a day is one trade a day on Bank Nifty and is not applied across the stock pool (the desk caps 4 open positions at once)",
+   "the 2-3% risk is replaced by the desk's sizing"
+  ]
+ },
+ {
   "id": "J19-01",
   "name": "Multi-timeframe support / resistance selection: a daily consolidation or support, an hourly trend line / flag / double bottom, enter on the level's break, stop below the day's low, 1:2",
   "channel": "Booming Bulls",
@@ -32134,6 +33626,24 @@ export const IV2B_NOT: Iv2bNotCoded[] = [
   ]
  },
  {
+  "id": "J78-04",
+  "name": "Trending-stock scanner: EMA 15 over EMA 30 (or 20 / 50) on every one of the last 75 five-minute candles, no close under the slower EMA (the mirror for downtrends) - no trade plan",
+  "channel": "Fun Techni By Adarsh",
+  "videos": [
+   {
+    "v": "aaO_6M3Wme8",
+    "title": "Chartink Intraday Scanner For Trending Stock I Use EMA Method I Share Market Trick I Fun Techni"
+   }
+  ],
+  "status": "concept",
+  "reason": "a Chartink scanner for trending stocks (two 5-minute EMAs, 15 / 30 or 20 / 50, that never touch over the last 75 candles, no close under the slower one, price and volume filters; run after the close) with no trade plan: 'the breakout or the pullback to the moving average' (04:14) has no entry trigger, stop or target, and he says he is not telling you to trade it that way (04:36)",
+  "duplicateOf": null,
+  "module": "",
+  "missing": [
+   "a stock scanner with no trade plan: \"the breakout or the pullback\" (04:14) defines no entry trigger, no stop and no target, and he says he is not telling you to trade it that way (04:36)"
+  ]
+ },
+ {
   "id": "J79-02",
   "name": "Top gainers opening 0.5-2% up: buy above the high of the first two 5-minute candles, stop at their low (exit unreadable)",
   "channel": "King Research Academy",
@@ -33857,8 +35367,8 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2019-09-28",
     "role": "extra",
     "minutes": 21,
-    "captions": "",
-    "what": "not readable: no captions in any language and not among the block's six Whisper slots"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J17-01 (coded); J17-02 (coded)"
    },
    {
     "id": "a7W7_uix46U",
@@ -33866,8 +35376,8 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2019-10-04",
     "role": "extra",
     "minutes": 22,
-    "captions": "",
-    "what": "not readable: no captions in any language and not among the block's six Whisper slots"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J17-03 (duplicate)"
    },
    {
     "id": "ygiIB1e2ho4",
@@ -33875,12 +35385,16 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2019-08-12",
     "role": "extra",
     "minutes": 32,
-    "captions": "",
-    "what": "not readable: no captions in any language and not among the block's six Whisper slots"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J17-04 (coded)"
    }
   ],
-  "coded": [],
-  "skipped": "the pointer 2VQc7HwgS7M (Yashraj Rana) is covered by youtube_v2 (not read); the three picks have no captions in any language and were not in the six Whisper slots, so nothing else was readable"
+  "coded": [
+   "J17-01",
+   "J17-02",
+   "J17-04"
+  ],
+  "skipped": "the pointer 2VQc7HwgS7M (Yashraj Rana) is covered by youtube_v2 (not read); the three picks have no captions in any language and were not in the six Whisper slots; Chetan Panchamiya's ACRR in two parts, both read from Whisper transcripts (13 Dec): part 1 (dqDKZtWVO7w) gives the entry and stop, part 2 (a7W7_uix46U, J17-03 duplicate) the trade management; coded on Bank Nifty (J17-01) and the NSE stock pool (J17-02); 'learn intraday trading in 30 minutes' (ygiIB1e2ho4, Whisper transcript, 13 Dec): the volatile top-100 stock that is a top gainer (loser) again after a rest day, traded on the first 10 minutes' range, coded as J17-04"
  },
  {
   "pos": 18,
@@ -36271,8 +37785,8 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2023-10-20",
     "role": "pointer",
     "minutes": 19,
-    "captions": "",
-    "what": "not readable: English auto-caption of Malayalam speech (83 words)"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: English auto-caption of Malayalam speech (83 words); the Whisper transcript (large-v3-turbo, 13 Dec, 796 words) is mostly repeated syllables, with only a few sentences rendered in English (00:00-00:15, 01:24-01:48, 03:22-03:33, 12:39-12:51, 15:29-15:49, 16:55-18:21: an Excel stock list built from the previous session's NSE data, the setup left for later videos): no selection criterion or rule can be read"
    },
    {
     "id": "xcT2Hdo5c2Q",
@@ -36303,7 +37817,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
    }
   ],
   "coded": [],
-  "skipped": "all four picks carry only tiny English auto-captions of Malayalam speech: unreadable"
+  "skipped": "all four picks carry only tiny English auto-captions of Malayalam speech: unreadable; the pointer xWxw7WoizJA's Whisper transcript (13 Dec) is mostly repeated syllables too (a stock list prepared in Excel, the setup left for later videos): still unreadable"
  },
  {
   "pos": 69,
@@ -36778,8 +38292,8 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2020-04-19",
     "role": "extra",
     "minutes": 27,
-    "captions": "YouTube auto-captions (hi-orig)",
-    "what": "not readable: auto-captions almost entirely garbled (repeated filler words); only 'moving averages in line' can be read"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "J78-04 (concept) - partly readable: auto-captions almost entirely garbled (repeated filler words); read on 7 Dec from a Whisper (large-v3-turbo, 3523 words) transcript, readable apart from loops at 00:00 and 16:06: a scanner with no trade plan (J78-04 concept)"
    },
    {
     "id": "xZqMBPrdlbI",
@@ -36804,7 +38318,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
    "J78-02",
    "J78-03"
   ],
-  "skipped": "pointer incomplete (garbled scanner video); one coded (J78-02); one unreadable; the extra aNMzA8H7ehA (no captions) transcribed on 6 Dec with large-v3-turbo: the gap scanner with the third 5-minute candle's break and a 1:2 second trade, coded (J78-03); two coded (J78-02, J78-03)"
+  "skipped": "pointer incomplete (garbled scanner video); one coded (J78-02); the extra aNMzA8H7ehA (no captions) transcribed on 6 Dec with large-v3-turbo: the gap scanner with the third 5-minute candle's break and a 1:2 second trade, coded (J78-03); the extra aaO_6M3Wme8 (garbled captions) transcribed on 7 Dec: a trending-stock EMA scanner with no trade plan (J78-04 concept); two coded (J78-02, J78-03)"
  },
  {
   "pos": 79,
@@ -37152,8 +38666,8 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
     "uploaded": "2023-01-22",
     "role": "pointer",
     "minutes": 21,
-    "captions": "YouTube auto-captions (en-orig)",
-    "what": "not readable: the only caption track is a 43-word English auto-caption of Malayalam speech"
+    "captions": "Whisper transcription on this PC (large-v3-turbo q5_0, greedy, max-context 0)",
+    "what": "not readable: the only caption track is a 43-word English auto-caption of Malayalam speech, and the Whisper transcript (large-v3-turbo, 13 Dec, 213 words) is repeated garbled syllables (only word-like fragments such as 'long term', 'intraday trading' and 'sell', 02:00-07:00): no rule can be read"
    },
    {
     "id": "48hLwCExVJM",
@@ -37186,7 +38700,7 @@ export const IV2B_CHANNELS: Iv2bChannel[] = [
   "coded": [
    "J86-01"
   ],
-  "skipped": "every caption track but one is an English auto-caption of Malayalam speech (unreadable); one coded (J86-01)"
+  "skipped": "every caption track but one is an English auto-caption of Malayalam speech (unreadable); one coded (J86-01); the pointer 8BSdZF11-EQ's Whisper transcript (13 Dec) is repeated garbled syllables: still unreadable"
  },
  {
   "pos": 87,

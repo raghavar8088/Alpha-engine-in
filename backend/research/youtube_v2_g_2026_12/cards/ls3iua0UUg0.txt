@@ -1,0 +1,7 @@
+video: ls3iua0UUg0
+topic: india_stocks
+module: intraday-stocks
+summary: DAY TRADER Telugu's 'Pivot Points strategy' (Telugu, April 2019, 20 minutes; no caption track). The Whisper transcript (large-v3-turbo, Telugu, 13 Dec) has 853 words for 20 minutes: nearly every half-minute repeats garbled syllables; the few readable words (buyers showing no interest while others sell, 01:30; 'this is the best price', 02:30; an indicator, 05:30; 'my suggestion', 06:00; a line, 08:00; a setup, 11:00) give no pivot formula, level, entry, stop or target. Unreadable, no method recorded.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday

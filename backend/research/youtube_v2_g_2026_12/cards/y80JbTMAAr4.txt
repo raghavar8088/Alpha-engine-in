@@ -1,0 +1,17 @@
+video: y80JbTMAAr4
+topic: india_stocks
+module: intraday-stocks
+summary: DAY TRADER Telugu's 'VWAP - Volume Weighted Average Price' (Telugu, January 2019, 13 minutes; no caption track), read from a Whisper transcript (large-v3-turbo, Telugu, 13 Dec) of 514 words in which most half-minutes repeat garbled syllables (00:00-00:30, 01:30-02:00, 05:40-06:40, 08:10-08:40, 10:10-11:10, 11:40 to the end) and the rest is broken. Readable fragments: a moving average considers only price, the volume weighted average price takes the volume too (01:00); in an uptrend a line is drawn and broken (03:00); a sell when a candle closes below 'the line' (03:40), and a buy when price comes above it (09:40); 'if it closes this way, that is a stop-loss for us' (05:10), the rest of the stop and any exit garbled; trade with heavy volume (11:10). Whether 'the line' is the VWAP or a line drawn on the trend, the timeframe, the stop and the exit cannot be read: G66-01 incomplete.
+instruments: NSE stocks
+timeframes: not stated
+style: intraday
+= G66-01 | VWAP: a candle closing below the line sells, price coming above it buys; the stop and the exit garbled
+R indicator E 01:00 | A moving average considers only price; the volume weighted average price takes the volume too. | "అది ఉన్లి ప్రిస్ మాత్రమే కంస్డ్ చేస్తుంది మనా వాల్యుమ్ వేటడ అవరైస్ ప్రిస్"
+R setup E 03:00 | In an uptrend a line is drawn (and then broken). | "ఇది అప్ట్రిండి మీకడు కోకు లాఇన్ గీస్తే"
+R entry E 03:40 | Sell when a candle closes below the line ... | "సెల్ ఏప్రి లాయన్ కిందక్ కాడిల్ క్లోస్ ఆపీందో"
+R entry E 04:10 | ... here too a sell, as it came to the line. | "ఇక్కడు కోడా సెల్నిలే అంటి లాఇన్టు కోచ్చిందు కదా"
+R entry E 09:40 | If price comes above the line, buy; the stop-loss words then trail off into repeated syllables. | "కొంద్ను అలైన్ పై కొస్తే బాయ్ స్ట్ప్లాస్"
+R stop E 05:10 | 'If it closes this way, that is a stop-loss for us': which way, and where the stop goes, is garbled. | "ఇరకంగా క్లోసే పోతే స్టప్లాసే మనకి"
+R filter E 11:10 | Always trade with heavy volume. | "ఎప్ప్డు కొడా హేవి వాలుంస్ తో ట్రేడ్"
+T incomplete | the stop-loss and the exit are garbled (05:10, 09:40) and no target is heard; whether 'the line' is the VWAP or a line drawn on the trend (03:00) is not clear; the timeframe is not heard; most of the transcript repeats garbled syllables
+U The Whisper transcript has 514 words for 13 minutes; the looped half-minutes are 00:00-00:30, 01:30-02:00, 05:40-06:40, 08:10-08:40, 10:10-11:10 and 11:40 to the end.

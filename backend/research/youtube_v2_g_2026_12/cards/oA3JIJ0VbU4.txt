@@ -1,0 +1,15 @@
+video: oA3JIJ0VbU4
+topic: india_stocks
+module: intraday-stocks
+summary: Trading Panthulu's 'Relative Strength Index (RSI) - how to read it' (Telugu, May 2020, 17 minutes); its only caption track was a garbled Hindi auto-caption. The Whisper transcript (large-v3-turbo, Telugu, 13 Dec) has 551 words for 17 minutes and most half-minutes repeat garbled syllables (00:06-00:36, 01:10-01:40, 02:10-05:10, 05:40-06:10, 08:40-09:10, 09:18-10:48, 11:18-12:48, 13:25 to the end). Readable fragments: the common advice 'below 30, buy' at the start; RSI shows whether a stock really goes on (06:40); at a particular level RSI stopped falling (07:40); where the fall stops, RSI tells (10:48); 'it stopped right here and started reversing' and 'at this particular point it reverses' (12:48-12:55). An idea that the level where RSI stops falling marks the reversal can be read, but no RSI setting, entry, stop or target: G74-01 concept.
+instruments: NSE stocks
+timeframes: not stated
+style: swing
+= G74-01 | RSI's turn: the level where RSI stops falling read as the market's reversal point
+R setup E 00:36 | The common advice he starts from: below 30, buy. | "30 బిలో అస్తే బాయ్ చేయండి"
+R setup E 06:40 | RSI shows whether the stock really goes on ... | "అరస్యి మనాకి చూపిసుంది అసల్ నిదం కాని స్టాక్ ఎల్తుందా"
+R setup E 07:40 | ... at a particular level RSI stopped falling ... | "పట్టిక్లా లేంచి అరస్యి పడడం ఆగి పోయిండి అంటే జన్రలు గారస్యి ఇంకా కింద"
+R setup E 10:48 | ... where the fall stops, RSI tells ... | "పడాదరవాత ఎకడా పడా పడా ఆగుతుందానే విషమ రసే యప్తుంది"
+R setup E 12:48,12:55 | ... it stopped right there and started reversing: at that particular point the market reverses. | "ఇక్కడదాకే ఆగి పోయ్ రివర్స్ చేడం స్టాట్ యేసునుగోడి"
+T concept | only fragments are readable: the level where RSI stops falling is read as the reversal point, but the RSI's setting, how the stopping level is judged, the entry, the stop and any target are lost in repeated syllables; the passages are mostly garbled, so nothing more is taken from them
+U The Whisper transcript has 551 words for 17 minutes; the looped half-minutes are 00:06-00:36, 01:10-01:40, 02:10-05:10, 05:40-06:10, 08:40-09:10, 09:18-10:48, 11:18-12:48 and 13:25 to the end.

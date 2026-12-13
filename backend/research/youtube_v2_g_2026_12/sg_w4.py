@@ -1367,6 +1367,121 @@ def g90_07_x(m, B, p, cache):
     return XExits(target_r=None, xbars=b, xlong=done & (r5 < 55.0), xshort=np.zeros(len(b.c), bool))
 
 
+# ═══ G98-05 / 06 / 08 / 09 AlgoBulls with Alice Blue (Ajay Deokar): simple moving averages of 5, 13 and 27
+# fifteen-minute closes - the 5 crossing up through the 13 and the 27 buys, crossing down through the 13 and the 27
+# sells; out (and reversed) on the opposite signal. NIFTY with a 50-point trailing stop from the first profit:
+# positional, both sides, as his NIFTY futures (G98-05), and his intraday allowance (G98-08); NSE stocks intraday, both
+# sides (G98-06), and the stock long as a short-term swing held across sessions (G98-09). Changed on 13 Dec after the
+# independent reviews (post_F; post_G: the sell needs both averages, as his 27 October 14:30 sell), before any deploy ═══
+
+_G98_PROT_PTS = 250.0           # the NIFTY books' protective stop in points (about 1%): the video gives no starting stop
+
+
+def _g98_states(m, B, cache):
+    """The 15-minute candles and, at each one's close: up = the 5 above both the 13 and the 27, dn = the 5 below both the
+    13 and the 27 (the mirror of the buy: his 27 October 14:30 sell, 17:18 / 18:27, is the first such close on NIFTY's
+    data), ok = all three known. Simple averages of the closes (10:23: the 5-day line is the average of the last five
+    days' prices), continuous across sessions as on his chart (09:53: 5, 13 and 27)."""
+    key = ("g98_states",)
+    if key not in cache:
+        b = B[15]
+        c = np.asarray(b.c, float)
+        s5, s13, s27 = sma(c, 5), sma(c, 13), sma(c, 27)
+        ok = np.isfinite(s5) & np.isfinite(s13) & np.isfinite(s27)
+        with np.errstate(invalid="ignore"):
+            up = ok & (s5 > s13) & (s5 > s27)
+            dn = ok & (s5 < s13) & (s5 < s27)
+        cache[key] = (b, up, dn, ok)
+    return cache[key]
+
+
+def _g98_signals(m, B, cache, tag, stop_of, info, last_entry=L.LAST_ENTRY, sides=(1, -1)):
+    """14:01-14:18, 17:26-17:39: on a complete 15-minute candle (ending by last_entry; None = any candle, the 15:15
+    candle's order filling at the next session's 09:15 open in an overnight book), the 5 above both the 13 and the 27
+    when it was not at the candle before buys at the next open; 16:14-16:29 (and his 27 October 14:30 sell): the 5 below
+    both when it was not sells short (only the sides named)."""
+    b, up, dn, ok = _g98_states(m, B, cache)
+    c = np.asarray(b.c, float)
+    t0s = np.asarray(b.ist0, np.int64)
+    ist = np.asarray(m.ist, np.int64)
+    out = []
+    for d in range(m.n_days):
+        js = L.days(b, d)
+        if not _starts_open(b, js):
+            continue
+        a, z = int(m.d0[d]), int(m.d1[d])
+        step = int(ist[a + 1] - ist[a]) if z - a >= 2 else 5          # minutes between rows: 1 (index), 5 (stocks)
+        for j in js:
+            t0 = int(t0s[j])
+            if last_entry is not None and t0 + 15 > last_entry:
+                break
+            if j < 1 or not ok[j - 1] or int(ist[int(b.i1[j])]) + step != t0 + 15:
+                continue                                              # a complete candle, the averages known before it
+            if up[j] and not up[j - 1] and 1 in sides:
+                out.append(sig(b, j, 1, stop_of(c[j], 1), tag + "_LONG", info=dict(info)))
+            elif dn[j] and not dn[j - 1] and -1 in sides:
+                out.append(sig(b, j, -1, stop_of(c[j], -1), tag + "_SHORT", info=dict(info)))
+    return sorted_out(out)
+
+
+def g98_05(m, B, p, cache):
+    """NIFTY, his chart (17:08 the 15-minute chart), positional as all his NIFTY trades (17:26-18:52: the 26 October
+    13:15 buy held to the 27 October 14:30 sell, that short to 1 November): any complete candle may signal (the record is
+    overnight, no square-off); a protective stop 250 points from the actual fill (it sizes the trade and closes it if
+    reached before the trail takes over)."""
+    return _g98_signals(m, B, cache, "G9805_SMA5_13_27_NIFTY15",
+                        lambda px, s: float(px) - s * _G98_PROT_PTS, {"stop_dist": _G98_PROT_PTS}, last_entry=None)
+
+
+def g98_05_x(m, B, p, cache):
+    """18:14, 18:59: out at the next open after a 15-minute close with the opposite condition (the reversal's order fills
+    there: the record's reverse=True); 17:56: from the first point of profit the stop trails 50 points behind the best
+    price since entry (1 / 250 and 50 / 250 of the 250-point stop); no target (G98-05 is held across sessions, G98-08
+    goes out at 15:10)."""
+    b, up, dn, _ = _g98_states(m, B, cache)
+    return XExits(target_r=None, xbars=b, xlong=dn, xshort=up,
+                  trail=("dist_r", 1.0 / _G98_PROT_PTS, 50.0 / _G98_PROT_PTS))
+
+
+def g98_08(m, B, p, cache):
+    """His intraday allowance (17:39 'kept for intraday, it works too'): G98-05's signals on candles ending by 14:45, the
+    same 250-point protective stop; the record squares off at 15:10."""
+    return _g98_signals(m, B, cache, "G9808_SMA5_13_27_NIFTY15_INTRADAY",
+                        lambda px, s: float(px) - s * _G98_PROT_PTS, {"stop_dist": _G98_PROT_PTS})
+
+
+g98_08_x = g98_05_x
+
+
+def g98_06(m, B, p, cache):
+    """NSE stocks (his Reliance, SBI and ICICI Bank examples, 35:08-40:33): the same signals; a protective stop 2% from
+    the fill (the video gives no stop for stocks; it sizes the trade and closes it if reached - wide, so the opposite
+    signal stays the exit)."""
+    return _g98_signals(m, B, cache, "G9806_SMA5_13_27_STOCK15",
+                        lambda px, s: float(px) * (1 - s * 0.02), {"stop_frac": 0.02})
+
+
+def g98_06_x(m, B, p, cache):
+    """Out (and reversed) at the next open after a 15-minute close with the opposite condition; no target; out at 15:10."""
+    b, up, dn, _ = _g98_states(m, B, cache)
+    return XExits(target_r=None, xbars=b, xlong=dn, xshort=up)
+
+
+def g98_09(m, B, p, cache):
+    """The stock long as a short-term swing (36:45; his SBI buy of 1 November held two days, 37:55-38:12): the buy signal
+    on any complete 15-minute candle (the 15:15 candle's order fills at the next session's 09:15 open), long only; a
+    protective stop 2% from the fill (the video gives none; it sizes the trade and closes it if reached)."""
+    return _g98_signals(m, B, cache, "G9809_SMA5_13_27_STOCK15_SWING_LONG",
+                        lambda px, s: float(px) * (1 - s * 0.02), {"stop_frac": 0.02}, last_entry=None, sides=(1,))
+
+
+def g98_09_x(m, B, p, cache):
+    """18:59: out at the next open after a 15-minute close with the 5 below both the 13 and the 27 (the sell signal); no
+    reversal (long only), no target; held across sessions."""
+    b, up, dn, _ = _g98_states(m, B, cache)
+    return XExits(target_r=None, xbars=b, xlong=dn, xshort=np.zeros(len(dn), bool))
+
+
 RECORDS = [
     dict(sid="G76-01", name="EMA 200 / EMA 20 trend pullback on 5 minutes: after a close at or below the 20 EMA, a green candle back above it with EMA 20 over a rising EMA 200 (mirror short under a falling one), stop 2 ATR (14), 1:2, entries 09:20-14:00",
          fn=g76_01, ex=g76_01_x, markets=("NSE5",), tfs=(5,), limits=_MANY(2), chan="Dhan", video="FqKZ1-I2__4",
@@ -1468,6 +1583,21 @@ RECORDS = [
     dict(sid="G90-07", name="Bank Nifty hourly RSI (Vivek Gadodia): on a complete hourly candle RSI (5) above 70 with RSI (14) above 50 buys the next open; out the next open after an hourly close with RSI (5) under 55; long only, held overnight; a protective stop 2% under the fill (it sizes the trade and also closes it if reached)",
          fn=g90_07, ex=g90_07_x, markets=("BANKNIFTY",), tfs=(60,), limits=Limits(99, False, False), chan="Samco (Vivek Gadodia)",
          video="4KBfuVY8pok", module="index-intraday", overnight=True),
+    # added 13 Dec, after list G's release (Whisper transcript of YR-wTKO7avk): each needs an independent review and its
+    # own deploy and start
+    dict(sid="G98-05", name="AlgoBulls moving averages (Ajay Deokar) on NIFTY's 15-minute candles, positional: simple averages of 5, 13 and 27 closes; the 5 newly above both the 13 and the 27 buys, newly below both the 13 and the 27 sells short, at the next open; out and reversed at the next open after the opposite signal; from the first point of profit the stop trails 50 points behind the best price, before that a 250-point protective stop; held across sessions to the opposite signal, the trail or the protective stop (no square-off)",
+         fn=g98_05, ex=g98_05_x, markets=("NIFTY",), tfs=(15,), limits=_MANY(99),
+         chan="AlgoBulls (moving average webinar, Ajay Deokar)", video="YR-wTKO7avk", module="index-intraday", reverse=True,
+         overnight=True),
+    dict(sid="G98-06", name="AlgoBulls moving averages (Ajay Deokar) on NSE stocks' 15-minute candles: simple averages of 5, 13 and 27 closes; the 5 newly above both the 13 and the 27 buys, newly below both the 13 and the 27 sells short, at the next open; out and reversed at the next open after the opposite signal; a 2% protective stop (it sizes the trade and closes it if reached); entries to 14:45, out at 15:10",
+         fn=g98_06, ex=g98_06_x, markets=("NSE15",), tfs=(15,), limits=_MANY(99),
+         chan="AlgoBulls (moving average webinar, Ajay Deokar)", video="YR-wTKO7avk", module="intraday-stocks", reverse=True),
+    dict(sid="G98-08", name="AlgoBulls moving averages (Ajay Deokar) on NIFTY's 15-minute candles, intraday: G98-05's signals on candles ending by 14:45 (the 5 newly above both the 13 and the 27 buys, newly below both the 13 and the 27 sells short, next open); out and reversed on the opposite signal; from the first point of profit the stop trails 50 points behind the best price, before that a 250-point protective stop; out at 15:10",
+         fn=g98_08, ex=g98_08_x, markets=("NIFTY",), tfs=(15,), limits=_MANY(99),
+         chan="AlgoBulls (moving average webinar, Ajay Deokar)", video="YR-wTKO7avk", module="index-intraday", reverse=True),
+    dict(sid="G98-09", name="AlgoBulls moving averages (Ajay Deokar) on NSE stocks' 15-minute candles, the long as a short-term swing: the 5 newly above both the 13 and the 27 buys at the next open (any candle; the 15:15 candle's order at the next 09:15 open); out at the next open after a close with the 5 below both the 13 and the 27; a 2% protective stop (it sizes the trade and closes it if reached); long only, held across sessions",
+         fn=g98_09, ex=g98_09_x, markets=("NSE15",), tfs=(15,), limits=Limits(99, False, False),
+         chan="AlgoBulls (moving average webinar, Ajay Deokar)", video="YR-wTKO7avk", module="intraday-stocks", overnight=True),
 ]
 
 # INACTIVE (lead, 7 Dec): the paper desk's NSE daily pool holds only ~383 sessions a stock (23 May 2025 on; at least 260),

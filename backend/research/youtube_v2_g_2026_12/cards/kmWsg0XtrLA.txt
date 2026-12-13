@@ -1,7 +1,54 @@
 video: kmWsg0XtrLA
 topic: india_swing
 module: premium-strategies
-summary: A 5paisa master class with Vishal Mehta (part 4, 59 minutes) on reversal chart patterns: head and shoulders, double and triple tops and bottoms, cup and handle, with entries, stops and measured targets. The Hindi auto-captions are garbled and sparse (long gaps, repeated "subscribe"); only fragments (the neckline, a stop at the previous bar if the pattern fails, the head-to-neckline projection) can be made out, and no complete rule can be read. Unreadable; Whisper could rescue it.
-instruments: NSE stocks; NIFTY
-timeframes: 1d
+summary: A 5paisa master class with Vishal Mehta (CMT, Hindi and English, 59 minutes, part 4, October 2021), read on 13 Dec from a Whisper transcript (large-v3-turbo, 7 Dec); about half of the transcript repeats filler words in loops (00:00-03:30, 12:14-14:44, 16:08-18:47, 31:33-33:03, 41:31-44:31, 48:12-52:12, 54:26 to the end), so parts of the chart examples cannot be read. He teaches the reversal patterns of the accumulation and distribution phases (after a trend, never in a sideways range): head and shoulders and its inverse, double and triple tops and bottoms, the cup and handle. The neckline (it need not be flat) is the lowest point between the tops (the high between the bottoms); its break is the signal, an upside break with volume (a breakdown may go without); he buys on the high of the bar that breaks the neckline with the stop at the previous bar's low (sells with the stop at the breakdown bar's high: a stop costs one bar), the target 100% of the pattern's height projected from the neckline (or Fibonacci extensions, levels and trend lines), and adds that historically 70% of these breakouts fail. Every pattern, zone and neckline is drawn on the chart by eye with the mouse, and he says live patterns are imperfect: as in G84-04, the methods are written down and not coded (concept); a TCS example buys above a daily bar at a weekly support zone (concept).
+instruments: NSE stocks
+timeframes: 1d, 1w, 5m
 style: swing
+= G87-09 | Head and shoulders (sell) and inverted head and shoulders (buy): the neckline's break (upside breaks with volume), entry beyond the break bar, stop at the previous bar's other end, target the head-to-neckline height projected from the neckline
+R setup E 05:34 | A trend-reversal pattern needs a trend to reverse. | "vo trend rivarsal paitan se to rivars karane ke lie kuchh to honaa chaahie"
+R filter E 05:44 | A head and shoulders (or double top) forming in a sideways consolidation means nothing ... | "agar vah saaidaves konsalideshan men hoke hain incholar ban rahaa hai to is no minee bat"
+R filter E 05:49,05:55 | ... after higher tops and higher bottoms it implies the trend is about to reverse. | "den chuldar paitan is phorm is mujh mur inpalikeshan vo trend abhee rivars hone vaalaa hai"
+R setup E 08:46 | Reversal patterns are looked for in the accumulation and distribution phases. | "the accumulation phase and the distribution phase these are the places where i'm going to look for"
+R setup E 06:02 | Live patterns will be imperfect, not as in the textbook. | "lekin ab jab bhee laaiv tred karoge paitars vil bee inparphekt"
+R setup E 12:03 | The shoulders and the head are marked on the chart with the mouse. | "main maaus se kar rahaa hoon"
+R setup E 19:57 | The neckline need not be flat. | "nekalaain is not phlait nekalaain is not phlait"
+R setup E 33:03 | In an inverted head and shoulders the right shoulder should be a little higher. | "agar main invarted edan shuldar bhee dekh rahaa hoon to meraa raait shuldar thoraa upar rahanaa thaahie"
+R entry E 15:22 | The neckline's violation is the signal, ideally a breakout with volume. | "you draw a neckline and when it gets violated ideally i want to see the breakout with volume"
+R filter E 53:39 | A breakdown without volume is fine (gravity brings the price down) ... | "in de brekdaavan men agar volyam naheen hogaa to chalegaa"
+R filter E 53:56 | ... but an upside break needs a volume confirmation. | "I need to have a volume confirmation"
+R entry E 25:17 | Inverted head and shoulders: buy on the high of the neckline-violation bar. | "trader i will buy on the high of this neckline violation"
+R stop E 27:26 | Stop: the previous bar's low, the bar before the breakout bar. | "preevie baar kaa lo jo bhee breek aaut baar usake preevie baar kaa lo is main stop los"
+R stop E 34:17 | Whenever there is a breakout, the previous bar's low is his stop. | "venevar der is brek aaut aaee ekchalee pot van baar lo preeviyas baar lo ej maaee stop los"
+R target E 25:23 | Target: the head-to-neckline difference, projected from the neckline. | "then what is my target i take the difference between the head and the neckline"
+R target E 54:12 | Measuring implication: the neckline to the high, the same amount, is the target. | "measuring implication I take the neckline to the high that is my target price"
+R management E 23:59 | Find a low-risk area where the stop is the least and the target the most. | "yoo phaaind aaot yoo intiphaaee alo risk eriyaa jahaan par apanaa stop los kam se kam rakh sako"
+R timeframe E 33:47 | On daily charts a pattern plays out over 10-15 days to a month, on 5 minutes the whole day, on weekly charts some months. | "aap delee pe dekh rahe ho to yoo vil aap leest das se pandaraa den yaa ek mahine tak vo paitan chal sakatee hai"
+T concept | the head, the shoulders and the neckline (which may slope) are drawn on the chart by eye with no tolerance, look-back or extent, and he says live patterns are imperfect (as G84-04); which bar is 'the previous bar' of the stop is ambiguous (27:26: the bar before the breakout bar; 30:49 and 37:54 for the sells: the breakdown bar itself); the head-and-shoulders top is a sell (a daily short needs overnight shorts, as G80-07); close to the desk's NJ-16 (a double bottom / top neckline break on BANKNIFTY 5-minute candles)
+C success rate | 34:33 | historically 70% of head-and-shoulders breakouts fail | historical, not verified | "histaareekalee 70 parasant aaph dem vil phil"
+U Good traders reverse a losing position, even doubling it the other way (35:08); no rule for when or how is given.
+U Two kinds of breakout entry, at the break and on a retracement, are named in garbled words (27:19); neither is described.
+= G87-10 | Double and triple tops and bottoms: the break of the lowest point between the tops (the high between the bottoms), stop at the break bar's other end, target 100% of the pattern's height
+R setup E 30:02 | A zone where the double top forms. | "ek jon dikh rahaa hoon jahaan par ye dabal top ban rahaa hai"
+R setup E 30:13 | The neckline: the lowest point between the two tops. | "there is a double top zone then what will i do i will identify the lowest point between the two"
+R entry E 36:58 | Triple top: the horizontal breakdown of the lowest point is the early indication. | "usane horizontal breakdown kar diyaa at 2760 that is your early indication"
+R stop E 30:49 | Stop: the breakdown candle's high. | "abriviyas baar kaa stop los yah jo brik aaut kendal daa brik daaun kendal usakaa haaee"
+R stop E 37:54 | Not the previous bar's high: in this case the breakdown bar's high. | "brek daaun yaa brek aat jo bhee bolanaa hai do privis baar kaa haaee no in is kes"
+R stop E 31:03 | If the stop is hit he loses only one bar. | "is main stop los gung gayaa to main khalee ek baar kaa los kar gayaa"
+R target E 38:14 | The breakout bar's high is the stop and the target is 100% (of the pattern's height). | "what we call them high is my stop loss so we can have a target of 100%"
+R target E 38:21 | Or targets from Fibonacci extensions, horizontal support and resistance and trend lines. | "Fibonacci extensions or retracement for targets we can also have some horizontal support and resistance"
+R entry E 38:49 | Double bottom: confirmed only once the high between the bottoms is taken out. | "unless and until this high is not taken out the double bottom pattern has not been confirmed"
+R target E 39:02 | Example: the height from 68 to 50, about Rs 18, projected above the break. | "dipharens betven is 68 aur 50 jo maine nikaalaa huaa hai almos atharaa rupiyaa"
+R entry E 39:32 | Triple bottom: confirmed once (its high) is taken out. | "triple bottom confirmation once this is taken out"
+T concept | the tops, the bottoms and their zone are read on the chart by eye with no tolerance, look-back or extent (as G84-04 and G92-03); the bottoms' entry bar and stop come only from G87-09's words; the tops are sells (a daily short needs overnight shorts, as G80-07); close to NJ-16 (BANKNIFTY 5-minute neckline break) and J20-01 (a double bottom with a rising 44 SMA, coded from that video's own rules)
+= G87-11 | Cup and handle: the volume dries up as the cup forms; a breakout above it with volume confirms
+R setup E 41:01 | The cup: the price keeps coming down ... | "kap endal paitan luks laaik praaij neeche aa rahe"
+R setup E 41:01 | ... and the volume dries down as it forms. | "volyoom ekchulee draaij daaun ho jaataa hai"
+R entry E 41:31 | A breakout above it with volume is the confirmation. | "usake upar jabhee brek ot diyaa vit volyoom"
+T concept | the cup and the handle are read on the chart; the passage loops (40:01-41:01, 41:31-44:31) and no stop or target is said for it
+= G87-12 | Support zone (TCS): old resistance broken on the weekly chart and now support; on the daily chart buy above the bar at the zone, stop at the previous bar's low
+R setup E 46:49 | Resistance broken out, the price now coming to a support level. | "resistance, resistance, resistance, broken out, now coming at a support level"
+R entry E 46:59 | He would buy above this bar's high. | "main kyaa karoongaa yah baar kaa jo haaee hai"
+R stop E 47:49 | As soon as it breaks, go long with the previous bar's low as the stop. | "jaise hee yah brek ho jaataa hai vod go long vid preevies baar lo aj main sop lost"
+R target E 47:49 | Example only: to go from 3500 to 3900 it must first break this bar. | "samajh lo yahaan se 3500 se 3900 jaanaa hai to usako pahale yah to brek karanaa hee paregaa"
+T concept | the support zone is read on the weekly chart by eye; no target rule (3500 to 3900 is an example of the move); one example on TCS

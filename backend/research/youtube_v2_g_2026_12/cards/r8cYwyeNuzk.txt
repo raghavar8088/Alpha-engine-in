@@ -1,0 +1,32 @@
+video: r8cYwyeNuzk
+topic: india_index
+module: index-intraday
+summary: Ayush Thakur (August 2022, Hindi, 10 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec, its auto-captions being unreadable): the 'advanced' gap system of his price-action series, five rules, shown on NIFTY futures. Buy only in a buying trend on a day that opens with a gap down; sell only in a selling trend on a gap-up day (the gap counts as a swing against the trend). After a gap down the market first makes a support, then a resistance; buy at the close of a strong candle that, after a higher low, breaks the previous swing high; stop at the nearest swing low; target 1:2 or trailed. The mirror after a gap up: resistance, then support, a lower high, a strong close below the previous swing low, stop at the nearest swing high. The trend turns only when a higher low (lower high) comes with a push through the resistance (support); otherwise the gap is a retracement. The 'buying / selling trend' is not defined here (his earlier gap video and the basic trapping-candle system of the series) and the chart's timeframe is not said: G40-03 incomplete. It is the gap logic behind G40-01 (his VWAP version, blocked).
+instruments: NIFTY futures
+timeframes: not stated
+style: intraday
+= G40-03 | Gap against the trend, then the trend resumes: after a gap down in a buying trend (a gap up in a selling trend), the opening support and resistance, a higher low (lower high) and a strong close beyond the previous swing high (low); entry at that close, stop the nearest swing, 1:2
+R setup E 00:09 | Part of his price-action series, after the basic trapping-candle system. | "ye veediyo ek Next Part hai Price Action Trading Series kaa"
+R market E 00:43 | Buy only when the market gaps down in a buying trend ... | "buy sirph ham karenge market men jab market buying trend men gap down hogaa"
+R market E 00:56 | ... short only on a gap up in a selling trend. | "sirph selling trend men gap up par short kiyaa jaaegaa buying trend men gap down par buy kiyaa jaaegaa"
+R market E 01:08 | The examples are on the NIFTY 50 August future. | "to currently hamaare skreen par Nifty 50 kaa August future yahaan par upan hai"
+R setup E 01:08 | As told in his gap-up / gap-down video, after a gap down the market first makes a support. | "jab bhee doston market gap down hotaa hai market sabase pahale support banaataa hai"
+R setup E 03:11 | Mark the support first, then the resistance (a range). | "agar gap down hogaa to sabase pahale support mark karanaa hai phir resistance mark karenge"
+R entry E 01:46 | Buy when, with a higher low, a strong buying close breaks the previous swing high. | "jab market ek higher low creation ke saath vahaan par ek buying side kaa strength kaa closing degaa aur apane highs ko previous swing high ko break karegaa"
+R entry E 02:29 | Entry at the closing price of that green candle ... | "to yahaan par ham is particular green candle men buy karenge entry line hogaa onto the closing price"
+R stop E 02:36 | ... the stop at the nearest swing low ... | "stop loss yahaan par lagaayaa jaaegaa nearest swing low kaa"
+R target E 02:52 | ... a 1:2 target, or the target trailed. | "1 ratio 2 ke general target ko yahaan par ham expect karenge yaa target ko trail"
+R setup E 03:14 | The logic: a gap down in a buying trend is a selling swing, after which the market finds support and resumes the trend. | "market jab bhee buying trend men gap down hotaa hai to gap down count hotaa hai ek selling swing men"
+R market E 05:38 | Rule 1 for a sell: a selling trend; rule 2: a gap up in it. | "pahalaa rule hai market should be in a selling trend second rule hai market vahaan par selling trend men gap up honaa cheee"
+R setup E 05:33 | The trend is shown on the chart (a continuous selling trend). | "yahaan dekh sakate hain market continuous selling trend men hai"
+R setup E 06:01 | After a gap up the market first makes a resistance, then a support. | "market jab bhee gap up hotaa hai sabase pahale resistance banaataa hai aur phir usake baad support banaataa hai"
+R entry E 06:12 | Sell on a strong close after a lower high that breaks the swing lows ... | "sell kap karenge ek lower high creation ke saath jab strength kaa closing aaegaa aur market neeche taraph swing lows ko break karengaa"
+R stop E 07:04 | ... entry at the close, the stop near a swing high. | "closing par entry lenge near a swing high kaa SL hogaa"
+R setup E 08:06 | The trend turns only when a higher low comes and buyers push through the resistance ... | "jab again buyer men itanaa strength hogaa ki resistance level ko taraph push kar degaa tab vahaan chances hoge ki trend reverse hogaa"
+R setup E 08:14 | ... otherwise a lower high confirms the trend. | "otherwise agar ek lower high creation hotaa hai to it's a confirmation"
+R stop E 08:51 | When the swing stop is far, (garbled) an average-size entry with the stop trailed. | "SL jaadaa door hai to to average size ke entry men SL ko trail kiyaa jaaegaa"
+R target E 08:55 | 1:2 expected; further targets may be trailed. | "1 ratio 2 kaa expectation rakhenge aur further targets ko trail bhee kar sakate hain"
+T incomplete | the 'buying trend' / 'selling trend' that picks the side and the day is not defined in this video (it is his earlier gap video's and the series' basic system's; the trend is shown on the chart); the chart's timeframe is not said (G40-01's VWAP version uses 5 minutes); 'strength closing' and the gap's size are not measured; the support, resistance and swings are marked by hand; the wide-stop fallback is garbled
+C move | 02:46 | the first example moved 1:3 and even 1:4 | one example, not verified | "easily 1 ratio 3 aur even 1 ratio 4 kaa momentum yahaan par market ne bind side kaa kiyaa hai"
+C performance | 09:09 | good results can be had easily with the system | claimed, not verified | "kaaphee easily ek achchhe result is system par obtain kiyaa jaa sakate hain"
+U He offers a backtesting video if viewers ask (09:14); none is shown here.

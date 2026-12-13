@@ -1,0 +1,7 @@
+video: fGLKoDh4Mr0
+topic: india_index
+module: index-intraday
+summary: Vishal Mehta (CMT) in an EnhanceShots clip (August 2021, English, 8 minutes; read from a Whisper transcript, large-v3-turbo, 13 Dec - Whisper chose English; the only caption track was a Romanian auto-caption) on trend-following principles, not a system: a 30-40% win rate is normal; never use fixed targets or time-based exits (a Supertrend rides the whole trend, and trends pause on the way); more than 80% of the profits come from fewer than 20% of the trades, so outlier trades must not be dropped from tests and one should not switch between paper and live trading after a losing streak; the equity spends long periods under water. No entry, stop or exit is given: no strategy.
+instruments: NIFTY; NSE stocks
+timeframes: not stated
+style: intraday

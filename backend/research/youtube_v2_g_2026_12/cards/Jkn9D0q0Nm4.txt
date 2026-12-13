@@ -1,0 +1,7 @@
+video: Jkn9D0q0Nm4
+topic: india_stocks
+module: intraday-stocks
+summary: DAY TRADER Telugu's 'Opening Range Breakout ORB' (Telugu, February 2019, 9 minutes). Its only caption track, an English auto-caption of the Telugu speech, gave fragments (the 09:15-10:15 range, a 5-minute close beyond it, a 14:45 closing range). The Whisper transcript (large-v3-turbo, Telugu, 13 Dec) has 347 words for 9 minutes: every half-minute repeats garbled syllables, and only a few words can be read ('that range for us', 05:00; 'lowest', 02:00; 'market', 07:30). No rule can be read: unreadable, no method recorded.
+instruments: NSE stocks
+timeframes: 5m
+style: intraday
