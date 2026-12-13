@@ -10,6 +10,9 @@ strategy, run under the head of iv_b3.py; how a snippet is written: the head of 
    signal and closed trade known before the cut must equal the full run's (iv_checks' rule).
 
     python -X utf8 -I iv_try.py <snippet.py | SID> [--cuts 40] [--seed 11] [--at 09:22,09:47] [--out file.json] [--legs 12]
+                                [--head D:/tmp/iv2/s01/s01_head.py]
+--head: a set snippet of the 20-set plan (13 Dec 2026) runs under its set's head (sNN_head.py), as a stand-in set
+module that iv_opt.set_modules() returns with the real ones; without it, a batch-3 snippet under iv_b3's head.
 """
 
 from __future__ import annotations
@@ -39,9 +42,11 @@ def _arg(argv, name, default=None):
     return default
 
 
-def load_snippet(path: Path):
+def load_snippet(path: Path, head_path: Path = HEAD):
     """The snippet run under the head of iv_b3.py as a module named iv_b3 (so iv_opt.CONTEXT finds its context
-    function): (module, sid, META). Its own top-level names must carry the strategy's prefix."""
+    function), or under a set's head (sNN_head.py) as the module iv_try_set (main() adds it to iv_opt.set_modules; the
+    real iv_b3, which a set head imports from, stays): (module, sid, META). Its own top-level names must carry the
+    strategy's prefix."""
     src = path.read_text(encoding="utf-8")
     metas = re.findall(r"^META_([A-Z0-9]+)\s*=", src, re.M)
     if len(metas) != 1:
@@ -53,11 +58,12 @@ def load_snippet(path: Path):
     stray = sorted(n for n in names if not (n.startswith(f"_{p}") or n.startswith(p) or n.startswith(P) or n == f"META_{P}"))
     if stray:
         raise SystemExit(f"{path.name}: top-level names without the prefix {p}: {stray}")
-    head = HEAD.read_text(encoding="utf-8")
-    mod = types.ModuleType("iv_b3")
+    head = head_path.read_text(encoding="utf-8")
+    name = "iv_try_set" if re.fullmatch(r"s\d\d_head\.py", head_path.name) else "iv_b3"
+    mod = types.ModuleType(name)
     mod.__file__ = str(path)
-    sys.modules["iv_b3"] = mod
-    exec(compile(head, str(HEAD), "exec"), mod.__dict__)           # separately, so tracebacks give the snippet's own lines
+    sys.modules[name] = mod
+    exec(compile(head, str(head_path), "exec"), mod.__dict__)      # separately, so tracebacks give the snippet's own lines
     exec(compile(src, str(path), "exec"), mod.__dict__)
     meta = mod.__dict__[f"META_{P}"]
     sid = meta["sid"]
@@ -81,15 +87,19 @@ def main() -> None:
     at = [x for x in (_arg(argv, "--at", "") or "").split(",") if x]
     n_legs = int(_arg(argv, "--legs", 12))
     snippet = Path(target) if target.endswith(".py") else None
+    head_path = Path(_arg(argv, "--head") or HEAD)
     import iv_strategies as IS  # noqa: E402  (sets the import paths; registers the coded books)
     import iv_checks as C
     import iv_opt as OP
     import yc_strategies as YS
     import ze_opt as O
     if snippet is not None:
-        mod, sid, meta, p = load_snippet(snippet)
+        mod, sid, meta, p = load_snippet(snippet, head_path)
         if sid in YS.STRATEGIES:
             raise SystemExit(f"{sid} is already registered: pick another id")
+        if mod.__name__ == "iv_try_set":                           # a set snippet: one more set module for CONTEXT
+            _real_sets = OP.set_modules
+            OP.set_modules = lambda: [*_real_sets(), mod]
         lim = {"L3": IS.L3, "FREE": IS.FREE}[meta.get("limits", "L3")]
         rec = IS._r(sid, meta["name"], mod.__dict__[p], mod.__dict__[f"{p}_x"], IS.NIFTY, tuple(meta.get("tfs", (1,))), lim,
                     meta["chan"], meta["video"])

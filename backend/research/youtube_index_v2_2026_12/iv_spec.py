@@ -692,10 +692,10 @@ READ_NOTES.update({
 SCREENED: dict = {}
 
 
-def _load_b3() -> None:
+def _load_b3(name: str = "iv_spec_b3.json") -> None:
     import json
     from pathlib import Path
-    f = Path(__file__).resolve().parent / "iv_spec_b3.json"
+    f = Path(__file__).resolve().parent / name
     if not f.exists():
         return
     d = json.loads(f.read_text(encoding="utf-8"))
@@ -707,6 +707,20 @@ def _load_b3() -> None:
     NOT_CODED.extend(tuple(x) for x in d["not_coded"])
     READ_NOTES.update(d.get("read_notes") or {})
     SCREENED.update(d.get("screened") or {})
+    KNOWLEDGE_ONLY.update(d.get("knowledge_only") or {})
+    sup = d.get("supersedes") or {}          # a set's book completing an earlier not-coded method: {old id: new sid}
+    if sup:
+        NOT_CODED[:] = [n for n in NOT_CODED if n[0] not in sup]
+        SUPERSEDED.update(sup)
 
 
+# ══ the 20-set plan (13 Dec 2026, the owner's ask "100 more"): set 01 Neeraj Joshi's playlists, sets 02-04 the read
+#    methods left incomplete (completed by us), sets 05-20 the searched videos no study had read. Each set's records are
+#    data in iv_spec_sNN.json, the same shape as batch 3's plus each strategy's "origin" (creator / completed / moved);
+#    KNOWLEDGE_ONLY: videos read for the option-buying knowledge base only (no tradable method), what each one is. ═══════
+
+KNOWLEDGE_ONLY: dict = {}
+SUPERSEDED: dict = {}        # earlier not-coded method id -> the set's strategy that completes it (that row then leaves NOT_CODED)
 _load_b3()
+for _f in sorted(__import__("pathlib").Path(__file__).resolve().parent.glob("iv_spec_s[0-9][0-9].json")):
+    _load_b3(_f.name)

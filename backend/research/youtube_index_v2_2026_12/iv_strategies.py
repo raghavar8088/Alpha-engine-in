@@ -127,6 +127,15 @@ if B3 is not None:
         _fn = _m["sid"].replace("-", "").lower()
         _NEW.append(_r(_m["sid"], _m["name"], getattr(B3, _fn), getattr(B3, _fn + "_x"), NIFTY, tuple(_m["tfs"]),
                        _LIMITS[_m["limits"]], _m["chan"], _m["video"]))
+# the 20-set plan (13 Dec 2026): iv_s01.py, iv_s02.py ... (OP.set_modules), each with SET_META in B3_META's shape plus
+# "origin": creator (the video's own rules), completed (a gap completed by us) or moved (to NIFTY from another market)
+ORIGIN: dict = {}
+for _mod in OP.set_modules():
+    for _m in _mod.SET_META:
+        _fn = _m["sid"].replace("-", "").lower()
+        _NEW.append(_r(_m["sid"], _m["name"], getattr(_mod, _fn), getattr(_mod, _fn + "_x"), NIFTY, tuple(_m["tfs"]),
+                       _LIMITS[_m["limits"]], _m["chan"], _m["video"]))
+        ORIGIN[_m["sid"]] = _m.get("origin", "creator")
 NEW = [r.sid for r in _NEW]
 VIDEO = {r.sid: r.video for r in _NEW}
 

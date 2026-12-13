@@ -22,6 +22,15 @@ DEFAULT_START = "2026-12-02T03:45:00Z"
 SEARCH_START = "2026-12-04T03:45:00Z"     # batch 2 (the YouTube search): added to the desk on 3 Dec at night
 SEARCH3_START = "2026-12-07T03:45:00Z"    # batch 3 (the wider search): added to the desk on 6 Dec, first session Mon 7 Dec
 BATCH_OF = {"picks_S5": "search", "picks_S6": "search3"}   # pick files of the searches; the others are the 100-channel list
+# the 20-set plan (13 Dec 2026): catalogue/picks_setNN.tsv holds set NN's videos (batch "setNN"); registry/sets.json
+# each set's title, what it covers and its paper start (the deploy time: the desk never back-fills)
+SETS = json.loads((HERE / "registry" / "sets.json").read_text(encoding="utf-8")) if (HERE / "registry" / "sets.json").exists() else {}
+KB = ROOT / "backend" / "research" / "option_buying_kb" / "kb.json"
+
+
+def batch_of(stem: str) -> str:
+    return stem[6:] if re.fullmatch(r"picks_set\d\d", stem) else BATCH_OF.get(stem, "list")
+
 
 import iv_quotes as Q  # noqa: E402
 import iv_spec as SP  # noqa: E402
@@ -67,13 +76,16 @@ def main() -> None:
         for line in f.read_text(encoding="utf-8").splitlines()[1:]:
             c = line.split("\t")
             if len(c) >= 4 and re.fullmatch(r"[A-Za-z0-9_-]{11}", c[0]):
-                picks.append({"v": c[0], "key": c[1], "why": c[3], "batch": BATCH_OF.get(f.stem, "list")})
+                picks.append({"v": c[0], "key": c[1], "why": c[3], "batch": batch_of(f.stem)})
     checks = json.loads((HERE / "results" / "checks.json").read_text(encoding="utf-8"))
     morning = json.loads((HERE / "results" / "checks_morning.json").read_text(encoding="utf-8")) if (HERE / "results" / "checks_morning.json").exists() else {}
     bt = json.loads((HERE / "results" / "backtest.json").read_text(encoding="utf-8"))
     full = {r.sid: r.name for r in IS._NEW}
     READ_NOTES = getattr(SP, "READ_NOTES", {})          # videos read in full that hold no method (video -> what they are)
     SCREENED = getattr(SP, "SCREENED", {})              # batch 3: videos screened from their captions only (video -> outcome)
+    KNOWLEDGE_ONLY = getattr(SP, "KNOWLEDGE_ONLY", {})  # the sets: videos read in full for the knowledge base only
+    kb = json.loads(KB.read_text(encoding="utf-8")).get("entries", []) if KB.exists() else []
+    kb_of = Counter(e["video"] for e in kb)
     # the records citing each video
     cites: dict = {}
     for s in SP.STRATEGIES:
@@ -83,7 +95,8 @@ def main() -> None:
         for v in vids:
             cites.setdefault(v, []).append((nid, status, name))
     LABEL = {"coded": "coded, paper trading", "blocked": "needs data the desk lacks", "duplicate": "already read / on the desk",
-             "concept": "no testable rule", "incomplete": "rules incomplete (kept inactive)"}
+             "concept": "no testable rule", "incomplete": "rules incomplete (kept inactive)",
+             "not_buying": "not option buying (selling, futures or positional)"}
     strategies = []
     for s in SP.STRATEGIES:
         mv = vmeta(s["video"])
@@ -107,8 +120,14 @@ def main() -> None:
             "backtest": {k: b.get(k) for k in ("trades", "wins", "win_rate", "net", "return_pct", "profit_factor", "max_dd_pct",
                                                 "days_traded", "green_days")} | {"curve": b.get("curve") or []},
             # batch 2 went onto the desk on 3 Dec at night, batch 3 on 6 Dec: their first sessions are 4 and 7 Dec (the desk
-            # never back-fills)
-            "paperStart": {"search": SEARCH_START, "search3": SEARCH3_START}.get(s.get("batch", "list"), start),
+            # never back-fills); a set starts when it is deployed
+            "paperStart": ({"search": SEARCH_START, "search3": SEARCH3_START} | {k: v["start"] for k, v in SETS.items()})
+            .get(s.get("batch", "list"), start),
+            # creator = every trading rule from the video; completed = rules completed by us (the set defaults);
+            # moved = a stock / Bank Nifty method moved to NIFTY options; moved+completed = both
+            "origin": s.get("origin", "creator"),
+            # earlier not-coded records (ids) this strategy completes
+            "replaces": sorted(k for k, v in getattr(SP, "SUPERSEDED", {}).items() if v == s["id"]),
         })
     not_coded = [{"id": nid, "name": name, "channel": ch, "videos": [{"v": v, "title": vmeta(v)["title"]} for v in vids],
                   "status": status, "reason": why, "duplicateOf": dup} for (nid, name, ch, vids, status, why, dup) in SP.NOT_CODED]
@@ -139,17 +158,34 @@ def main() -> None:
         man = manifest(p["v"])
         recs = cites.get(p["v"], [])
         what = ("; ".join(f"{i}: {LABEL.get(st, st)}" for i, st, _n in recs) or READ_NOTES.get(p["v"]) or SCREENED.get(p["v"])
+                or KNOWLEDGE_ONLY.get(p["v"])
                 or ("not read: no readable captions" if not mv["captions"] else "captions saved, not read yet"))
+        if p["batch"].startswith("set") and kb_of.get(p["v"]):
+            what += f" · {kb_of[p['v']]} points in the option-buying knowledge base"
         search.append({"id": p["v"], "batch": p["batch"], "title": mv["title"],
                        "channel": ((man.get("meta") or {}).get("channel") or "").strip(),
                        "uploaded": mv["uploaded"], "minutes": mv["minutes"], "captions": mv["captions"], "what": what,
-                       "coded": [i for i, st, _n in recs if st == "coded"]})
-    early = [p for p in picks if p["batch"] != "search3"]       # the list and batch 2 (batch 3 is counted on its own)
+                       "coded": [i for i, st, _n in recs if st == "coded"], "knowledge": kb_of.get(p["v"], 0)})
+    early = [p for p in picks if p["batch"] in ("list", "search")]   # the list and batch 2 (batch 3 and the sets: on their own)
     n_read = sum(1 for p in early if p["v"] in cites or p["v"] in READ_NOTES)
     n_captioned = sum(1 for p in early if vmeta(p["v"])["captions"])
     s2 = [x for x in search if x["batch"] == "search"]
     s3 = [x for x in search if x["batch"] == "search3"]
     cnt = Counter(x["status"] for x in not_coded)
+    nc_of: dict = {}                                    # the not-coded methods of each set (by the set's videos)
+    for x in not_coded:
+        for b in {p["batch"] for p in picks if p["batch"].startswith("set") and p["v"] in {v["v"] for v in x["videos"]}}:
+            nc_of.setdefault(b, []).append(x)
+    sets = []
+    for b, info in sorted(SETS.items()):
+        vids = [x for x in search if x["batch"] == b]
+        coded = [s for s in strategies if s["batch"] == b]
+        og = Counter(s["origin"] for s in coded)
+        sets.append({"id": b, "title": info.get("title", b), "what": info.get("what", ""), "start": info["start"],
+                     "videos": len(vids), "read": sum(1 for x in vids if not x["what"].startswith(("not read", "captions saved"))),
+                     "coded": len(coded), "creator": og.get("creator", 0), "completed": og.get("completed", 0),
+                     "moved": og.get("moved", 0) + og.get("moved+completed", 0), "movedCompleted": og.get("moved+completed", 0),
+                     "notCoded": len(nc_of.get(b, [])), "knowledge": sum(x["knowledge"] for x in vids)})
     meta = {"built": SP.BUILT, "paperStart": start, "channels": len(reg), "channelsFound": sum(1 for r in reg.values() if r.get("pick")),
             "channelsWithPicks": len(by_key), "videos": len(early), "read": n_read, "captioned": n_captioned, "coded": len(strategies),
             "listVideos": sum(1 for p in picks if p["batch"] == "list"), "searchVideos": len(s2),
@@ -161,7 +197,9 @@ def main() -> None:
             "search3Coded": sum(1 for s in strategies if s.get("batch") == "search3"), "search3Start": SEARCH3_START,
             "search3Hits": hit["search3"]["hits"], "search3New": hit["search3"]["new"], "search3Queries": hit["search3"]["queries"],
             "notCoded": len(not_coded), "blocked": cnt.get("blocked", 0), "duplicates": cnt.get("duplicate", 0),
-            "concept": cnt.get("concept", 0), "incomplete": cnt.get("incomplete", 0),
+            "concept": cnt.get("concept", 0), "incomplete": cnt.get("incomplete", 0), "notBuying": cnt.get("not_buying", 0),
+            "sets": sets, "setsCoded": sum(x["coded"] for x in sets),
+            "kbPoints": len(kb), "kbVideos": len({e["video"] for e in kb}),
             "checked": sum(1 for s in strategies if s["checks"]["lookahead"] and s["checks"]["fills"]),
             "capital": 1_000_000, "source": IS.SOURCE, "module": "/prelive?index=v2",
             "chain": (bt.get("_meta") or {}).get("chain"), "sizing": (bt.get("_meta") or {}).get("sizing"),
@@ -181,15 +219,19 @@ def main() -> None:
             "  checks: { lookahead: boolean; fills: boolean; signals: number | null; trades: number | null; cuts: number; days: string | null };\n"
             "  backtest: { trades: number | null; wins: number | null; win_rate: number | null; net: number | null; return_pct: number | null;\n"
             "    profit_factor: number | null; max_dd_pct: number | null; days_traded: number | null; green_days: number | null; curve: [string, number][] };\n"
-            "  paperStart: string };\n"
+            "  paperStart: string; origin: string; replaces: string[] };\n"
             "export type IvNotCoded = { id: string; name: string; channel: string; videos: { v: string; title: string }[];\n"
-            "  status: \"blocked\" | \"duplicate\" | \"concept\" | \"incomplete\"; reason: string; duplicateOf: string | null };\n"
+            "  status: \"blocked\" | \"duplicate\" | \"concept\" | \"incomplete\" | \"not_buying\"; reason: string; duplicateOf: string | null };\n"
             "export type IvVideo = { id: string; title: string; uploaded: string; minutes: number; captions: string; what: string; why: string };\n"
             "export type IvChannel = { pos: number; key: string; name: string; found: string; channelId: string; section: string;\n"
             "  focus: string; earlier: string; uncertain: boolean; videos: IvVideo[]; coded: string[]; skipped: string };\n"
             "export type IvSearch = { id: string; batch: string; title: string; channel: string; uploaded: string; minutes: number; captions: string;\n"
-            "  what: string; coded: string[] };\n\n")
+            "  what: string; coded: string[]; knowledge: number };\n"
+            "export type IvSet = { id: string; title: string; what: string; start: string; videos: number; read: number; coded: number;\n"
+            "  creator: number; completed: number; moved: number; movedCompleted: number; notCoded: number; knowledge: number };\n\n")
+    sets_out = meta.pop("sets")                         # typed on its own (IvSet[]), not inferred inside IV_META
     body = (f"export const IV_META = {json.dumps(meta, ensure_ascii=False)};\n"
+            f"export const IV_SETS: IvSet[] = {json.dumps(sets_out, ensure_ascii=False, indent=1)};\n"
             f"export const IV: IvStrategy[] = {json.dumps(strategies, ensure_ascii=False, indent=1)};\n"
             f"export const IV_NOT: IvNotCoded[] = {json.dumps(not_coded, ensure_ascii=False, indent=1)};\n"
             f"export const IV_CHANNELS: IvChannel[] = {json.dumps(channels, ensure_ascii=False, indent=1)};\n"

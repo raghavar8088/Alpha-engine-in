@@ -19,9 +19,16 @@ import { usePaperSummary, type Account, type Summary } from "./PaperDesk";
 import ShortlistPaper, { type ShortlistBook } from "./ShortlistPaper";
 import Segments from "./Segments";
 import PsBoardStyles from "./PsBoardStyles";
-import { IV, IV_CHANNELS, IV_META, IV_NOT, IV_SEARCH, type IvStrategy, type IvTime } from "./indexV2Data";
+import { IV, IV_CHANNELS, IV_META, IV_NOT, IV_SEARCH, IV_SETS, type IvStrategy, type IvTime } from "./indexV2Data";
 
-const BATCHES: [string, string][] = [["list", "The 100-channel list"], ["search", "Batch 2"], ["search3", "Batch 3"]];
+const BATCHES: [string, string][] = [["list", "The 100-channel list"], ["search", "Batch 2"], ["search3", "Batch 3"],
+  ...IV_SETS.map((x): [string, string] => [x.id, `Set ${x.id.slice(3)}`])];
+/** The 20-set plan (13 Dec 2026): where a strategy's rules come from. "creator" = every trading rule from the video. */
+const ORIGIN: Record<string, { label: string; cls: string }> = {
+  completed: { label: "Rules completed by us", cls: "warn" },
+  moved: { label: "Moved to NIFTY options", cls: "" },
+  "moved+completed": { label: "Moved to NIFTY options · rules completed by us", cls: "warn" },
+};
 
 type Rule = IvStrategy["rules"][number];
 const TITLE = Object.fromEntries(IV_CHANNELS.flatMap((c) => c.videos.map((v) => [v.id, v.title]))) as Record<string, string>;
@@ -30,6 +37,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
   blocked: { label: "Needs data the desk lacks", cls: "bad" },
   duplicate: { label: "Already read / on the desk", cls: "idle" },
   concept: { label: "No testable rule", cls: "idle" },
+  not_buying: { label: "Not option buying", cls: "idle" },
 };
 const SECTION: Record<string, string> = {
   S1: "1–30 · strategy lessons, setups and interviews",
@@ -122,6 +130,8 @@ function Card({ s, account, books }: { s: IvStrategy; account?: Account; books?:
       <div className="ivx-tags">
         {s.batch === "search" && <span className="ivx-tag">Batch 2 · YouTube search</span>}
         {s.batch === "search3" && <span className="ivx-tag">Batch 3 · wider YouTube search</span>}
+        {s.batch.startsWith("set") && <span className="ivx-tag">{`Set ${s.batch.slice(3)} · ${IV_SETS.find((x) => x.id === s.batch)?.title ?? ""}`}</span>}
+        {ORIGIN[s.origin] && <span className={`ivx-tag ${ORIGIN[s.origin].cls}`}>{ORIGIN[s.origin].label}</span>}
         <span className={`ivx-tag ${s.readiness === "ready" ? "ok" : "warn"}`}>{s.readiness === "ready" ? "Every rule stated" : "Coded with documented assumptions"}</span>
         <span className={`ivx-tag ${s.checks.lookahead && s.checks.fills ? "ok" : "bad"}`}>
           {s.checks.lookahead && s.checks.fills ? `Look-ahead (${s.checks.cuts} cuts) and fill checks passed` : "Code check failed: not trading"}
@@ -149,7 +159,7 @@ function Card({ s, account, books }: { s: IvStrategy; account?: Account; books?:
       </details>
       {ours.length > 0 && (
         <details className="ivx-sec">
-          <summary>{`Our assumptions used to code it (${ours.length})`}</summary>
+          <summary>{s.origin.includes("completed") ? `Rules completed by us: what the video leaves out (${ours.length})` : `Our assumptions used to code it (${ours.length})`}</summary>
           <ul className="ivx-rules">
             {ours.map((r, i) => <li key={i}><span className="ivx-t A">A</span> <b>{r.label}:</b> {r.text}</li>)}
           </ul>
@@ -167,6 +177,9 @@ function Card({ s, account, books }: { s: IvStrategy; account?: Account; books?:
         </details>
       )}
       <div className="ivx-dim">{`Not a duplicate: ${s.duplicateCheck}.`}</div>
+      {s.replaces.length > 0 && (
+        <div className="ivx-dim">{`Completes ${s.replaces.join(", ")}: read in an earlier batch and left without an account then.`}</div>
+      )}
       <div className="ivx-dim">{`Code check on the recorded chain: ${s.checks.signals ?? 0} signals, ${s.checks.trades ?? 0} simulated fills (${s.checks.days ?? ""}).`}</div>
     </div>
   );
@@ -197,11 +210,11 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
         )}
         <p className="ivx-intro">
           {`The owner's list of ${m.channels} YouTube channels for NIFTY 50, Bank Nifty and Sensex option buying (${m.channelsFound} found on YouTube). For each channel the video the owner pointed at was looked for first; videos an earlier study had already read were not read again (their strategies are listed with the record that has them). ${m.listVideos} videos from ${m.channelsWithPicks} channels were picked; a YouTube search then added ${m.searchVideos} more (batch 2, below). ${m.read} of the ${m.videos} were read from their captions with the Trading Video Lab (the YouTube Analyzer's engine). A second, wider search (batch 3, below) picked ${m.search3Videos} more: ${m.search3Screened} were screened from their captions, the ${m.search3Read} that looked complete were read in full and every complete method was checked against the captions by a second reader. `}
-          {`They hold ${m.coded} strategies (${m.coded - m.searchCoded - m.search3Coded} from the list, ${m.searchCoded} from the first search, ${m.search3Coded} from the second) complete enough to trade on the desk's data — an entry, a stop and an exit stated in the video — each written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption. `}
-          {`${m.notCoded} more methods have no account: ${m.incomplete} leave out the stop, the exit or how a level is chosen (kept inactive, as the brief asks), ${m.duplicates} repeat a strategy already read or on the desk, ${m.concept} teach no testable rule and ${m.blocked} need data the desk does not have yet — among them the complete Bank Nifty and Sensex methods, which wait for those option chains to be recorded. `}
+          {`They hold ${m.coded} strategies (${m.coded - m.searchCoded - m.search3Coded - m.setsCoded} from the list, ${m.searchCoded} from the first search, ${m.search3Coded} from the second${m.setsCoded ? `, ${m.setsCoded} from the 20-set plan below` : ""}) complete enough to trade on the desk's data — an entry, a stop and an exit stated in the video${m.setsCoded ? ", or, in the 20-set plan, completed by us with fixed defaults where the video leaves a gap (marked on each card)" : ""} — each written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption. `}
+          {`${m.notCoded} more methods have no account: ${m.incomplete} leave out the stop, the exit or how a level is chosen (kept inactive, as the brief asks), ${m.duplicates} repeat a strategy already read or on the desk, ${m.concept} teach no testable rule${m.notBuying ? `, ${m.notBuying} are not option buying (selling, futures or positional)` : ""} and ${m.blocked} need data the desk does not have yet — among them the complete Bank Nifty and Sensex methods, which wait for those option chains to be recorded. `}
         </p>
         <p className="ivx-intro">
-          {`${m.checked === m.coded ? `All ${m.coded}` : `${m.checked} of ${m.coded}`} coded strategies passed the look-ahead test (the chain cut at random and at fixed morning minutes, every decision before the cut unchanged) and the fill test, and were backtested on the app's recorded NIFTY option chain (${m.chain?.sessions ?? "?"} sessions since ${m.chain?.first ?? "5 Oct"}). Each paper trades its own ₹10 lakh account on the recorded NIFTY option quotes from ${istTime(m.paperStart)} IST (batch 2 from 4 Dec, batch 3 from ${istTime(m.search3Start)} IST), flat at the start: buys fill at the recorded ask and sales at the recorded bid with NSE option costs, sized at 1% of equity at risk in whole lots of 65, the premium paid in full, at most two contracts open, flat by 15:14 IST. A missing or stale quote never makes a price: no new entry is taken on old minutes. No real order is ever placed.`}
+          {`${m.checked === m.coded ? `All ${m.coded}` : `${m.checked} of ${m.coded}`} coded strategies passed the look-ahead test (the chain cut at random and at fixed morning minutes, every decision before the cut unchanged) and the fill test, and were backtested on the app's recorded NIFTY option chain (${m.chain?.sessions ?? "?"} sessions since ${m.chain?.first ?? "5 Oct"}). Each paper trades its own ₹10 lakh account on the recorded NIFTY option quotes from ${istTime(m.paperStart)} IST (batch 2 from 4 Dec, batch 3 from ${istTime(m.search3Start)} IST${IV_SETS.map((x) => `, set ${x.id.slice(3)} from ${istTime(x.start)} IST`).join("")}), flat at the start: buys fill at the recorded ask and sales at the recorded bid with NSE option costs, sized at 1% of equity at risk in whole lots of 65, the premium paid in full, at most two contracts open, flat by 15:14 IST. A missing or stale quote never makes a price: no new entry is taken on old minutes. No real order is ever placed.`}
           {summary ? ` ${onDesk} of ${m.coded} accounts are on the desk${totals.capital ? `: ₹${Math.round(totals.capital).toLocaleString("en-IN")} allocated, equity ${inr(totals.equity)}, ${totals.closed} trades closed, ${totals.open} open.` : "."}` : ""}
           {error ? ` The paper desk could not be read: ${error}` : ""}
         </p>
@@ -273,6 +286,50 @@ function IndexV2About({ summary, error, inModule = false }: { summary: Summary |
           </tbody>
         </table>
       </details>
+      {IV_SETS.length > 0 && (
+        <GlassPanel title="The 20-set plan (13 Dec 2026)" note={`${m.setsCoded} coded so far · ${m.kbPoints} knowledge points stored`}>
+          <p className="ivx-intro">
+            {"The owner's ask of 13 Dec 2026, done set by set: read Neeraj Joshi's two playlists (set 01), complete the 117 methods the earlier batches left incomplete (sets 02-04), and read the 1,714 searched videos no study has read yet (sets 05-20). Where a video leaves a gap — the stop, the exit, a level drawn by eye — the gap is filled with the same fixed defaults in every set (stated on each card) and the strategy is labelled \"Rules completed by us\"; a method shown on stocks or Bank Nifty is moved to NIFTY options and labelled so. The defaults are never tuned on results. "}
+            {`Everything the videos teach about Indian option buying is stored as checked points (each with the speaker's words and the moment in the video) in the option-buying knowledge base, backend/research/option_buying_kb: ${m.kbPoints} points from ${m.kbVideos} videos so far, for building the next strategies.`}
+          </p>
+          <table className="ivx-table">
+            <thead><tr><th>Set</th><th>What it covers</th><th>Videos read</th><th>Coded</th><th>Creator&apos;s rules only / completed by us / moved to NIFTY options</th><th>No account</th><th>Knowledge points</th><th>Paper from</th></tr></thead>
+            <tbody>
+              {IV_SETS.map((x) => (
+                <tr key={x.id}>
+                  <td>{x.id.slice(3)}</td>
+                  <td>{x.what}</td>
+                  <td>{`${x.read} of ${x.videos}`}</td>
+                  <td>{x.coded}</td>
+                  <td>{`${x.creator} / ${x.completed} / ${x.moved}${x.movedCompleted ? ` (${x.movedCompleted === x.moved ? "all" : x.movedCompleted} of them completed by us too)` : ""}`}</td>
+                  <td>{x.notCoded}</td>
+                  <td>{x.knowledge}</td>
+                  <td>{`${istTime(x.start)} IST`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </GlassPanel>
+      )}
+      {IV_SETS.map((x) => (
+        <details key={x.id} className="ivx-sec ivx-wide">
+          <summary>{`Set ${x.id.slice(3)} - ${x.title}: ${x.videos} videos, ${x.read} read in full, ${x.coded} coded, ${x.knowledge} knowledge points`}</summary>
+          <table className="ivx-table">
+            <thead><tr><th>Video</th><th>Channel</th><th>Date</th><th>Min</th><th>What it gave</th></tr></thead>
+            <tbody>
+              {IV_SEARCH.filter((v) => v.batch === x.id).map((v) => (
+                <tr key={v.id}>
+                  <td><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer">{v.title || v.id}</a></td>
+                  <td>{v.channel || "-"}</td>
+                  <td>{v.uploaded || "-"}</td>
+                  <td>{v.minutes || "-"}</td>
+                  <td>{v.what}{v.captions ? "" : " (no readable captions)"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      ))}
       <details className="ivx-sec ivx-wide">
         <summary>{`All ${m.channels} channels: the videos picked and what they gave, or why none was picked`}</summary>
         {Object.entries(SECTION).map(([sk, label]) => (

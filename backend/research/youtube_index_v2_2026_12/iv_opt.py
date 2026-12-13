@@ -1118,15 +1118,36 @@ CTX_FN = {"DDN-01": _ddn01_ctx, "SBH-01": _sbh01_ctx, "MKV-01": _mkv01_ctx, "ALG
           "VJI-01": _vji01_ctx, "DKN-01": _dkn01_ctx, "DKN-02": _dkn02_ctx}
 
 
+def set_modules() -> list:
+    """The strategy files of the 20-set plan (13 Dec 2026): iv_s01.py, iv_s02.py ... in this folder, imported in order.
+    Each holds its strategies' code and SET_META (one dict per strategy, as iv_b3's B3_META) and CTX_FN. A file that
+    fails to import is reported and skipped, so the other books keep trading."""
+    import importlib
+    import re as _re
+    import sys as _sys
+    from pathlib import Path as _Path
+    out = []
+    for f in sorted(_Path(__file__).resolve().parent.glob("iv_s[0-9][0-9].py")):
+        if not _re.fullmatch(r"iv_s\d\d\.py", f.name):
+            continue
+        try:
+            out.append(importlib.import_module(f.stem))
+        except Exception as e:  # noqa: BLE001
+            print(f"iv_opt: {f.name} not loaded: {e!r}", file=_sys.stderr)
+    return out
+
+
 def context_fns() -> dict:
     """{sid: its context function}: this file's, then batch 3's (iv_b3.py, imported here so either file can be imported
-    first); a strategy file that fails to import leaves the others trading."""
+    first), then each set file's (set_modules); a strategy file that fails to import leaves the others trading."""
     out = dict(CTX_FN)
     try:
         import iv_b3
         out.update(iv_b3.CTX_FN)
     except ImportError:
         pass
+    for m in set_modules():
+        out.update(m.CTX_FN)
     return out
 
 
