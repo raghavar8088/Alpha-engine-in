@@ -1163,6 +1163,19 @@ async def status(desk: str) -> dict:
             "pick_log": (st.get("pick_log") or [])[-50:], "now": _now()}
 
 
+async def trades(desk: str, key) -> dict:
+    """Every real trade of one strategy on the desk (copies with a fill), newest first: its View all details. Read only."""
+    if desk not in DESKS:
+        return {"ok": False, "why": f"no options desk {desk!r}"}
+    db = _db()
+    if db is None:
+        return {"ok": False, "why": "the paper desk's database is not configured on this server"}
+    k = str(key or "")[:PAGE_KEY_MAX]
+    rows = [c async for c in getattr(db, TRADES).find({"desk": desk, "key": k}) if c.get("filled")]
+    rows.sort(key=lambda c: float(c.get("closed_at") or c.get("created_at") or 0), reverse=True)
+    return {"ok": True, "desk": desk, "key": k, "trades": [_copy_view(c) for c in rows]}
+
+
 async def page_picks() -> dict:
     """What the two options desks list, for the Premium Strategies rows' desk checkboxes (DeltaAddPick)."""
     db = _db()

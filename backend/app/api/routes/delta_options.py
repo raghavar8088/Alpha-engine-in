@@ -26,6 +26,13 @@ async def options_desk_status(desk: str, _user: dict = Depends(get_current_user)
     return await O.status(_desk(desk))
 
 
+@router.get("/desk/{desk}/trades")
+async def options_desk_trades(desk: str, key: str = "", _user: dict = Depends(get_current_user)):
+    """One strategy's real trades on the desk (its View all details). Read only."""
+    from app.services import delta_options_live as O
+    return await O.trades(_desk(desk), key)
+
+
 @router.post("/desk/{desk}/mode")
 async def options_desk_mode(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
     """{"mode": "off" | "live", "confirm": "REAL MONEY" (live only), "pin"?}."""

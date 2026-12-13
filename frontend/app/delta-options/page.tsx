@@ -8,11 +8,15 @@
 // here, leverage 10x on every contract. Each desk starts OFF; its switch (and each strategy's) is the owner's.
 // Backend: app/services/delta_options_live.py, /api/premium-paper/live/options.
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
 import { apiFetch } from "../../lib/api";
 import { DayBlock, DayStrip, type StripDay } from "../premium-strategies/dailyStrip";
 import { dollars } from "../premium-strategies/format";
+import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
+import type { DbdTrade } from "../premium-strategies/dailyPnl";
+import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
 
 type DeskId = "crypto" | "gold";
 const DESK_KEY: Record<DeskId, string> = { crypto: "opt_crypto", gold: "opt_gold" };
@@ -87,6 +91,16 @@ const legName = (sym: string) => {
   return `${u} ${k} ${t === "C" ? "call" : "put"} · ${d.slice(0, 2)} ${m}`;
 };
 const lotsText = (n: number) => `${n} lot${n === 1 ? "" : "s"}`;
+/** The IST day of an epoch second, "2026-12-14": the day a real trade closed (the server's own day key). */
+const istDay = (t: number) => new Date((t + 19800) * 1000).toISOString().slice(0, 10);
+/** A copied position as View all details reads it: a closed one on the IST day it closed with its net P&L after Delta's
+ *  fees, an open one with its P&L now (in no day). */
+const toDbd = (c: Copy): DbdTrade => ({
+  id: c.id, date: c.status === "closed" && c.closed_at ? istDay(c.closed_at) : "", open: c.status !== "closed",
+  pnl: c.status === "closed" ? c.pnl_usd ?? 0 : c.unrealised_usd ?? 0,
+  sym: c.paper?.sym || c.legs.map((x) => `${x.side > 0 ? "bought" : "sold"} ${legName(x.sym)}`).join(" + "),
+  side: c.legs.some((x) => x.side < 0) ? -1 : 1, qty: c.lots, entry_t: c.opened_at, exit_t: c.closed_at, reason: c.close_reason,
+});
 
 async function post(desk: DeskId, what: string, body: Record<string, unknown>) {
   return apiFetch(`${BASE}/desk/${DESK_KEY[desk]}/${what}`, { method: "POST", body: JSON.stringify(body) });
@@ -159,6 +173,9 @@ export default function DeltaOptionsTradingPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [now, setNow] = useState(() => Date.now() / 1000);
+  // a strategy's View all details (its every real trade on this desk, read when opened)
+  const [dbd, setDbd] = useState<DbdTarget | null>(null);
+  const closeDbd = useCallback(() => setDbd(null), []);
 
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
@@ -262,6 +279,15 @@ export default function DeltaOptionsTradingPage() {
       + "order at the best price on Delta (what does not fill is tried again every pass). Its paper trade carries on; this "
       + "position is never copied again. The desk's and the strategy's switches stay as they are.")) return;
     void run(`close:${c.id}`, () => post(desk, "close", { id: c.id, confirm: s.confirm }), `${c.acct}: closing.`);
+  };
+
+  const openDetails = (p: Pick) => {
+    const d = desk;
+    setDbd({ id: p.acct, name: p.name, capital: p.results.capital_usd, market: `${DESK_INFO[d].product} · Delta`,
+      real: { load: async () => {
+        const r = await apiFetch(`${BASE}/desk/${DESK_KEY[d]}/trades?key=${encodeURIComponent(p.key)}`);
+        return ((r?.trades ?? []) as Copy[]).map(toDbd);
+      } } });
   };
 
   const waiting = useMemo(() => Object.entries(s?.waiting ?? {}), [s]);
@@ -442,6 +468,8 @@ export default function DeltaOptionsTradingPage() {
                   <th>Trades</th>
                   <th>Win %</th>
                   <th className="l">Daily performance</th>
+                  <th className="l" title={MONTH_HEAD_TITLE}>Monthly performance</th>
+                  <th className="l" title={EQ_HEAD_TITLE}>Equity curve</th>
                   <th>Paper: trades</th>
                   <th>Paper: net a lot</th>
                   <th className="l">Paper position now</th>
@@ -457,6 +485,12 @@ export default function DeltaOptionsTradingPage() {
                         <b>{p.acct}</b>
                         {p.added_at ? <span className="dox-chip">added from Premium Strategies</span> : null}
                         <div className="dox-sub">{p.name}</div>
+                        {r.trades || r.open ? (
+                          <button type="button" className="dox-dbd" onClick={() => openDetails(p)}
+                            title="Its day-by-day real-money P&L: the daily boxes, win and loss days, the calendar, the daily table, cumulative curve, overall figures and every real trade">
+                            View all details
+                          </button>
+                        ) : null}
                       </td>
                       <td className="l">
                         <button type="button" className={`dox-mini${p.cfg.on ? " on" : ""}`} disabled={busy !== null}
@@ -479,6 +513,8 @@ export default function DeltaOptionsTradingPage() {
                         {r.by_day.length ? <DayStrip days={r.by_day} max={12} capital={r.capital_usd || undefined} money={dollars} />
                           : <span className="dox-dim">no closed real trade yet</span>}
                       </td>
+                      <MonthEquityTds id={p.key} label={`${p.acct} ${p.name}`} days={r.by_day}
+                        capital={r.capital_usd || undefined} money={dollars} />
                       <td className="dox-num">{p.paper.trades}{p.paper.trades ? <span className="dox-sub">{` ${p.paper.wins} won`}</span> : null}</td>
                       <td className={`dox-num ${tone(p.paper.net_usd)}`}>{p.paper.trades ? usd(p.paper.net_usd, true) : "—"}</td>
                       <td className="l">
@@ -608,8 +644,15 @@ export default function DeltaOptionsTradingPage() {
         <p className="dox-dim dox-empty">{err[desk] ? `This desk could not be read: ${err[desk]}` : "Reading the desk…"}</p>
       )}
 
+      {dbd && typeof document !== "undefined" && createPortal(<DayByDay target={dbd} onClose={closeDbd} />, document.body)}
+
       <style jsx global>{`
         .dox { display: flex; flex-direction: column; gap: 14px; }
+        .dox .dox-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;
+          background: var(--canvas-soft); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .dox .dox-dbd:hover { border-color: var(--panel-border-hover); color: var(--text); }
+        .dox .dox-dayc .ps-pos { color: var(--gain); }
+        .dox .dox-dayc .ps-neg { color: var(--loss); }
         .dox .gain { color: var(--gain); }
         .dox .loss { color: var(--loss); }
         .dox-back { font-size: 12.5px; font-weight: 700; color: var(--brand); text-decoration: none; padding: 6px 10px;

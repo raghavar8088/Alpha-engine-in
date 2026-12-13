@@ -654,6 +654,11 @@ async def main():
           p["lot_capital_usd"])
     check("desk results add up", st["results"]["trades"] >= 6, st["results"]["trades"])
     check("recent lists filled copies only", all(r["filled"] for r in st["recent"]))
+    tr = await O.trades("opt_crypto", "DXB-16|BTC_OPT")
+    check("View all details: the strategy's filled copies, newest first, adding up to its net",
+          tr["ok"] and len(tr["trades"]) == 3 and abs(sum(c["pnl_usd"] for c in tr["trades"]) - p["results"]["net_usd"]) < 1e-6
+          and tr["trades"][0]["closed_at"] >= tr["trades"][-1]["closed_at"], [c["pnl_usd"] for c in tr["trades"]])
+    check("View all details: an unknown desk refused", not (await O.trades("nope", "x"))["ok"])
     check("wallet shown", st["wallet"]["balance"] == 500.0)
     check("account options listed", isinstance(st["account"], list))
     check("no client id but o5 sent", all(o["cid"].startswith("o5") for o in X.orders))
