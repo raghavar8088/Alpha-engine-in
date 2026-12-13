@@ -29,8 +29,9 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // the most margin it held at one time (the desk's Return % basis). Absent: a Premium paper account, as before.
   // `angel` (5 Dec 2026, the Live Trading module): real RUPEE trades on Angel One instead - rupees, Angel's charges, and
   // `capital` = the desk's ceiling, the pool its strategies share; `lead` (after the amount), `basis` (the calendar's, with
-  // the amount) and `label` (the figures table's) say so. Absent: Delta, as above.
-  real?: { load: () => Promise<DbdTrade[]>; angel?: { lead: string; basis: string; label: string } };
+  // the amount) and `label` (the figures table's) say so. Absent: Delta, as above. `source` (13 Dec 2026, the Indian
+  // Market Option Live Trading module): its closing line about where the figures come from; absent, the Live Trading desk's.
+  real?: { load: () => Promise<DbdTrade[]>; angel?: { lead: string; basis: string; label: string; source?: string } };
   // an account outside the Premium desk with its own trades in rupees (4 Dec 2026, the Fundamentally Strong Bull-Run
   // Stocks paper desk): its trades come from `load`, the paper wording and the rupee figures stay, and the modal brings
   // the same copied styles as the Delta one (it opens off the Premium page). `source` replaces the closing line about
@@ -396,7 +397,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             {skippedN ? ` ${skippedN} signal${skippedN === 1 ? " was" : "s were"} not taken (the account could not size ${skippedN === 1 ? "it" : "them"}) and ${skippedN === 1 ? "is" : "are"} not listed.` : ""}
           </p>
           {angel ? (
-            <p className="ps-foot">{"Calculated from the Live Trading desk's own records of its real trades on Angel One - the rows its Trade history lists."}</p>
+            <p className="ps-foot">{angel.source ?? "Calculated from the Live Trading desk's own records of its real trades on Angel One - the rows its Trade history lists."}</p>
           ) : real ? (
             <p className="ps-foot">{"Calculated from the desk's own records of this strategy's real trades on Delta Exchange."}</p>
           ) : own?.source ? (

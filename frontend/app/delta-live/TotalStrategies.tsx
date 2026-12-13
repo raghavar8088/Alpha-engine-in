@@ -9,11 +9,21 @@
 // lots and trades are changed on each desk's own tab. The one control is a strategy's desks, on every row (DeltaAddPick:
 // a checkbox for the Main Desk's desk of the market and one for its sub-account desk), as on the Main Desk's tables. A
 // desk that cannot be read is named and left out of every sum.
-import { useState } from "react";
-import { usd, tone, spct, px, ist, ago, freshStatus, type LiveStatus, type LiveTrade, type Rank }
+// 13 Dec 2026 (the owner: the desk tables' Daily performance, Monthly performance and Equity curve, with the Winning
+// streak filter, on every strategies table): each row's days and View all details are its desk's own tab's - the same
+// read of the desk's real-money days, the same basis and the same details.
+import { useCallback, useState } from "react";
+import { createPortal } from "react-dom";
+import { usd, tone, spct, px, ist, ago, freshStatus, deltaDayBasis, deltaDbdTarget, type LiveStatus, type LiveTrade, type Rank }
   from "../premium-strategies/LiveDelta";
 import { DeltaAddPick, usePagePicks, type PageDeskKey } from "../../components/DeltaAddPick";
 import EquityCurve, { addDays, type EqDay, type EqSeries } from "./EquityCurve";
+import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
+import { DayStrip, WinLossBar, dayCounts } from "../premium-strategies/dailyStrip";
+import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
+import { useDesksDays } from "../premium-strategies/deltaDays";
+import { dollars } from "../premium-strategies/format";
+import { lbAttrs } from "../../components/leaderboard/lbRegistry";
 
 /** One desk of the market as the page reads it: its status, or why not; sub = on a Delta sub-account of its own. */
 export type TotalDesk = { key: string; label: string; s: LiveStatus | null; err: string | null; sub: boolean };
@@ -74,6 +84,12 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
   const failed = unread.filter((d) => !!d.err);      // named, and left out of every sum
   const loading = unread.filter((d) => !d.err);      // left out until read
   const sum = (f: (s: LiveStatus) => number) => read.reduce((a, d) => a + f(d.s!), 0);
+  // 13 Dec 2026: each desk's strategies' real-money days, read again when one of them closes a real trade (the stamp its
+  // own tab gives, so the two share one read), and a strategy's View all details
+  const dd = useDesksDays(read.filter((d) => !!d.s!.desk).map((d) => ({ desk: d.s!.desk!,
+    stamp: String(d.s!.picks.reduce((a, p) => a + (p.results?.trades ?? 0), 0)) })));
+  const [dbd, setDbd] = useState<DbdTarget | null>(null);
+  const closeDbd = useCallback(() => setDbd(null), []);
 
   // the boxes: each desk's OWN figures added up, so each real trade counts once
   const openN = sum((s) => liveOpen(s).length);
@@ -295,6 +311,15 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                 <th><span title="Its own switch on that desk (the desk's own Live trading switch is in the table above)">Switch</span></th>
                 <th>Lots</th><th><span title="Its open real trades on that desk">Open now</span></th><th>{"Open P&L"}</th>
                 <th><span title="Closed real trades">Real trades</span></th><th>Win %</th><th>{"Net P&L"}</th><th>Return %</th>
+                <th className="l" title={"One box per IST day this strategy closed a real trade, as its desk's own tab shows them: the number "
+                  + "is the day of the month, boxes read oldest to latest under each month, the latest day is outlined; the latest 12 show, +N "
+                  + "more days shows the rest; green in profit, red in loss, grey flat. Hover a box for its date, net P&L after Delta's fees, "
+                  + "return on the most margin it held and trades"}>Daily performance</th>
+                <th className="l" title={MONTH_HEAD_TITLE}>Monthly performance</th>
+                <th className="l" title={EQ_HEAD_TITLE}>Equity curve</th>
+                <th title="Days in profit, of the days with a closed real trade">Win days</th>
+                <th title="Days in loss, of the days with a closed real trade">Loss days</th>
+                <th className="l" title="Days in profit as a share of the days with a closed real trade; the bar shows profit, flat and loss days">Win/Loss %</th>
                 <th><span title="Its paper trades closed (on a sub-account desk: since that desk started)">Paper trades</span></th>
                 <th>Paper win %</th><th><span title="Its paper trades' R added up">Paper R</span></th>
                 <th><span title="Its rank on that desk">Rank</span></th><th className="l">Tier</th></tr>
@@ -306,10 +331,17 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                 const k = p.rank;
                 const tier = k?.tier ? TIER[k.tier] as { label: string; cls: string } | undefined : undefined;
                 const on = p.cfg ? p.cfg.on !== false : null;
+                // 13 Dec 2026: its days on its desk, as the desk's own tab reads them (none on a desk without the route)
+                const dk = d.s!.desk;
+                const got = dk ? dd[dk] : undefined;
+                const dayState = !dk || got?.state === "missing" ? "none" : got?.days ? "ready" : got?.state === "error" ? "error" : "loading";
+                const ds = dayState === "ready" ? got!.days![r.key] ?? [] : null;
+                const dc = ds ? dayCounts(ds) : null;
+                const basis = deltaDayBasis(p);
                 return (
                   <tr key={`${d.key}|${r.key}`} className={on === false ? "dts-off" : r.open.length ? "dts-in" : ""}>
                     <td className="l">{deskCell(d)}</td>
-                    <td className="l dts-strat">
+                    <td className="l dts-strat" {...(dk ? lbAttrs(r.key, { kind: "delta", desk: dk }, { name: p.name, market: p.product }) : {})}>
                       <b>{p.acct}</b>
                       {p.src === "gold_h1" ? <span className="dts-tag">Gold Desk H1</span> : null}
                       {p.src === "gold_sf" ? <span className="dts-tag">Strategy Factory</span> : null}
@@ -317,6 +349,12 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                       {r.also.length ? <div className="dts-sub dts-also">{`also on: ${r.also.join(", ")}`}</div> : null}
                       {addTo?.length ? (
                         <DeltaAddPick strategyKey={r.key} mkt={p.mkt} name={p.name} targets={addTo} pagePicks={pagePicks} />
+                      ) : null}
+                      {dayState !== "none" ? (
+                        <button type="button" className="dts-dbd" onClick={() => setDbd(deltaDbdTarget(d.s!, p))}
+                          title="Its day-by-day real-money P&L on this desk, as its desk's own tab shows it: the daily boxes, win and loss days, the daily table, cumulative curve, overall figures, a projection and every real trade">
+                          View all details
+                        </button>
                       ) : null}
                     </td>
                     <td className="l">{p.product}</td>
@@ -328,6 +366,15 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                     <td>{res && typeof res.win_pct === "number" ? `${res.win_pct.toFixed(1)}%` : "—"}</td>
                     <td className={res ? tone(res.net_usd) : ""}>{res && res.trades ? usd(res.net_usd, true) : "—"}</td>
                     <td className={res ? tone(res.return_pct) : ""}>{res ? spct(res.return_pct) : "—"}</td>
+                    <td className="l dts-dayc" data-lb-days={dayState === "none" ? undefined : dayState}>
+                      {ds && ds.length ? <DayStrip days={ds} max={12} capital={res?.peak_margin_usd || undefined} money={dollars} />
+                        : <span className="dts-dim">{ds ? "no closed real trade yet" : dayState === "loading" ? "…" : dayState === "error" ? "could not read" : "—"}</span>}
+                    </td>
+                    <MonthEquityTds id={`${d.key}|${r.key}`} label={`${p.acct} ${p.name}`} days={ds} capital={basis.capital} start={basis.start}
+                      state={dayState === "loading" ? "loading" : "ready"} money={dollars} />
+                    <td className="gain">{dc && dc.n ? dc.up : "—"}</td>
+                    <td className="loss">{dc && dc.n ? dc.down : "—"}</td>
+                    <td className="l dts-dayc">{ds && ds.length ? <WinLossBar days={ds} /> : "—"}</td>
                     <td>{p.paper ? p.paper.trades : "—"}</td>
                     <td>{p.paper ? winPct(p.paper.wins, p.paper.trades) : "—"}</td>
                     <td className={p.paper ? tone(p.paper.sum_r) : ""}>{p.paper && p.paper.trades ? sn(p.paper.sum_r) : "—"}</td>
@@ -400,7 +447,19 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
         </p>
       )}
 
+      {dbd && typeof document !== "undefined" && createPortal(<DayByDay target={dbd} onClose={closeDbd} />, document.body)}
+
       <style jsx>{`
+        .dts-t td.dts-dayc { min-width: 150px; white-space: normal; }
+        .dts-dayc :global(.ps-pos) { color: var(--gain); }
+        .dts-dayc :global(.ps-neg) { color: var(--loss); }
+        /* :global - MonthEquityTds builds the Monthly performance and Equity curve cells, where styled-jsx adds no scope class */
+        .dts-t :global(td.mec-mon), .dts-t :global(td.mec-eq) { padding: 6px 8px; border-bottom: 1px solid var(--panel-border);
+          vertical-align: top; }
+        .dts-t tr.dts-in :global(td.mec-mon), .dts-t tr.dts-in :global(td.mec-eq) { background: var(--panel-tint, transparent); }
+        .dts-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;
+          background: var(--canvas-soft); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .dts-dbd:hover { border-color: var(--panel-border-hover); color: var(--text); }
         .dts { display: flex; flex-direction: column; gap: 12px; }
         .dts-intro { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
         .dts-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }

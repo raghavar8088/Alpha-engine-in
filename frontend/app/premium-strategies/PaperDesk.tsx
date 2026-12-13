@@ -13,6 +13,7 @@ import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from 
 import MarginTiles from "../intraday-stocks/MarginTiles";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
+import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import { DeltaSubDeskTags, useSubDeskTags } from "../../components/DeltaSubDeskTag";
 
 export type MarketPnl = { market: string; trades: number; pnl: number };
@@ -347,7 +348,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
         <ScrollBox className="ps-scroll">
           <table className="ps-table pd-table">
             <thead>
-              <tr><RiskRankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th><th title="One box per day this strategy closed a trade: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
+              <tr><RiskRankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th><th title="One box per day this strategy closed a trade: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
             </thead>
             <tbody>
               {ranked.flatMap((a) => {
@@ -388,7 +389,9 @@ export default function PaperDesk({ summary, error, noOpen }: {
                         <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
                       </>);
                     })()}
-                    <DayCells id={a.id} stamp={a.updated_at} mkt={null} capital={a.capital || 1000000} />
+                    <DayCells id={a.id} stamp={a.updated_at} mkt={null} capital={a.capital || 1000000}
+                      extra={(ds, st) => <MonthEquityTds id={a.id} label={`${a.id} ${a.name ?? ""}`} days={ds} state={st}
+                        capital={a.capital || 1000000} money={inr} />} />
                     <td className={tone(a.today_pnl)}>{a.today_pnl ? inr(a.today_pnl) : "—"}</td>
                     <td>{a.closed + a.open}</td>
                     <td>{a.win_rate == null ? "—" : `${a.win_rate.toFixed(1)}%`}</td>

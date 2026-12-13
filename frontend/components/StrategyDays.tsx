@@ -22,6 +22,7 @@ import DayByDay from "../app/premium-strategies/DayByDay";
 import type { DbdTrade } from "../app/premium-strategies/dailyPnl";
 import { DayStrip, WinLossBar, dayCounts, type StripDay } from "../app/premium-strategies/dailyStrip";
 import { dollars, inr } from "../app/premium-strategies/format";
+import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../app/premium-strategies/EquitySpark";
 import type { RankParams } from "./StrategyRank";
 import { lbAttrs } from "./leaderboard/lbRegistry";
 import type { ExportContext, ExportSource } from "../lib/strategyExport";
@@ -57,6 +58,7 @@ export type StrategyDays = {
 };
 
 const REFRESH_MS = 60000;
+const SDY = { "data-sdy": "1" };
 const NONE: StripDay[] = [];
 const EPS = 1e-9;
 
@@ -132,10 +134,10 @@ const STRIP_TITLE = "One box per day this strategy closed a trade: the number is
   + "rest; green in profit, red in loss, grey flat";
 
 /** Many pages style their tables with styled-jsx's scoped CSS (`th { ... }` in the page's <style jsx>), which reaches only
- *  the elements the page renders itself - they carry its `jsx-<hash>` class. These four cells are rendered here, so they
+ *  the elements the page renders itself - they carry its `jsx-<hash>` class. These cells are rendered here, so they
  *  take that class from another cell of their row: the page's own rules (padding, borders, header case, hover) then apply
- *  to them exactly as to its other cells. `ref` goes on the first of the four; a page styled globally has no such class
- *  and nothing changes. */
+ *  to them exactly as to its other cells. `ref` goes on the first of them; a page styled globally has no such class
+ *  and nothing changes. Since 13 Dec 2026 there are six: Monthly performance and Equity curve follow Daily performance. */
 function usePageCellScope<T extends HTMLTableCellElement>() {
   const ref = useRef<T>(null);
   useLayoutEffect(() => {
@@ -147,26 +149,29 @@ function usePageCellScope<T extends HTMLTableCellElement>() {
     if (!donor) return;
     const scoped = Array.from(donor.classList).filter((k) => k.startsWith("jsx-"));
     let c: Element | null = first;
-    for (let i = 0; i < 4 && c && (c as HTMLElement).dataset.sdy; i += 1, c = c.nextElementSibling) {
+    for (let i = 0; i < 6 && c && (c as HTMLElement).dataset.sdy; i += 1, c = c.nextElementSibling) {
       for (const k of scoped) c.classList.add(k);
     }
   });
   return ref;
 }
 
-/** The four column heads: Daily performance, Win days, Loss days, Win/Loss %. */
+/** The column heads: Daily performance, Monthly performance, Equity curve (13 Dec 2026), Win days, Loss days, Win/Loss %. */
 export function DayHeads({ sd }: { sd: StrategyDays }) {
   const ref = usePageCellScope<HTMLTableCellElement>();
   if (!sd.ready) return null;
   return (<>
     <th ref={ref} data-sdy="1" title={STRIP_TITLE}>Daily performance</th>
+    <th data-sdy="1" title={MONTH_HEAD_TITLE}>Monthly performance</th>
+    <th data-sdy="1" title={EQ_HEAD_TITLE}>Equity curve</th>
     <th data-sdy="1" title="Days in profit, of the days with a closed trade">Win days</th>
     <th data-sdy="1" title="Days in loss, of the days with a closed trade">Loss days</th>
     <th data-sdy="1" title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th>
   </>);
 }
 
-/** A row's four cells. `capital`: the return basis of a box's daily return (the page's own; else its largest position). */
+/** A row's cells. `capital`: the return basis of a box's daily return (the page's own; else its largest position); the
+ *  Monthly performance calendar takes the same. */
 export function DayTds({ sd, id, capital }: { sd: StrategyDays; id: string; capital?: number | null }) {
   const ref = usePageCellScope<HTMLTableCellElement>();
   if (!sd.ready) return null;
@@ -177,6 +182,7 @@ export function DayTds({ sd, id, capital }: { sd: StrategyDays; id: string; capi
     <td ref={ref} data-sdy="1" className="sdy-td" data-lb-days="ready" {...lbAttrs(id, exportSource(sd), { capital: capital || undefined })}>
       {days.length ? <DayStrip days={days} max={12} capital={cap} money={sd.money} /> : <span className="dst-count">no closed trade yet</span>}
     </td>
+    <MonthEquityTds id={id} label={id} days={days} capital={cap} money={sd.money} cellProps={SDY} />
     <td data-sdy="1" className="dst-num sdy-up">{c.n ? c.up : "—"}</td>
     <td data-sdy="1" className="dst-num sdy-down">{c.n ? c.down : "—"}</td>
     <td data-sdy="1" className="sdy-wl">{c.n ? <WinLossBar days={days} /> : "—"}</td>

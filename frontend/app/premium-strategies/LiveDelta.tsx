@@ -485,6 +485,28 @@ const inTrade = (p: Pick) => !!p.paper && p.paper.open.length > 0;
 const isOff = (p: Pick) => p.cfg?.on === false;
 const pkey = (p: Pick) => `${p.acct}|${p.mkt}`;
 
+/** A Delta desk strategy's View all details: its real trades and its return basis. Shared by the desk's own tab and the
+ *  Delta page's Total strategies tabs (13 Dec 2026), so both open the same details. */
+export function deltaDbdTarget(s: LiveStatus, p: Pick): DbdTarget {
+  const key = pkey(p);
+  return { id: p.acct, name: p.name,
+    // 5 Dec 2026: its trades on every book that lists it, so its return basis is the most margin it held on any
+    capital: Math.max(p.results?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0),
+    market: `${p.product}${s.title ? ` · ${s.title}` : ""}${p.history ? " · with its trades on the other books" : ""}`,
+    exportCtx: s.desk ? { source: { kind: "delta", desk: s.desk }, module: `Delta Exchange Live Trading${s.title ? ` · ${s.title}` : ""}`,
+      strategies: [{ id: key, name: p.name, market: p.product }], only: { id: key, name: p.name } } : undefined,
+    real: { load: () => loadRealTrades(s.desk!, key, bookLabel) } };
+}
+
+/** The basis of a Delta strategy's Monthly performance and Equity curve cells, as its View all details takes it: the
+ *  most margin it held on any book that lists it, and the IST day of its first real trade on any of them. */
+export function deltaDayBasis(p: Pick): { capital: number | undefined; start: string | null } {
+  const r = p.results;
+  const t0 = Math.min(...[r?.first_at, p.history?.first_at].filter((x): x is number => !!x));
+  return { capital: Math.max(r?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0) || undefined,
+    start: Number.isFinite(t0) ? new Date((t0 + 19800) * 1000).toISOString().slice(0, 10) : null };
+}
+
 // ── a desk's views (29 Nov 2026: the gold desk's in the evening, the bitcoin desk's at night) ──────────────────────────
 /** A view of a desk's strategies. The gold desk: its Premium Strategies books, its Gold Desk module strategies, or the
  *  best performers of either. The bitcoin desk, whose strategies are all Premium Strategies books: its bitcoin (BTCUSD)
@@ -1304,16 +1326,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const [dbd, setDbd] = useState<DbdTarget | null>(null);
   const closeDbd = useCallback(() => setDbd(null), []);
   // a strategy's View all details, the same from its button and from its Equity curve cell (13 Dec 2026)
-  const dbdOf = (p: Pick): DbdTarget => {
-    const key = pkey(p);
-    return { id: p.acct, name: p.name,
-      // 5 Dec 2026: its trades on every book that lists it, so its return basis is the most margin it held on any
-      capital: Math.max(p.results?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0),
-      market: `${p.product}${s.title ? ` · ${s.title}` : ""}${p.history ? " · with its trades on the other books" : ""}`,
-      exportCtx: s.desk ? { source: { kind: "delta", desk: s.desk }, module: `Delta Exchange Live Trading${s.title ? ` · ${s.title}` : ""}`,
-        strategies: [{ id: key, name: p.name, market: p.product }], only: { id: key, name: p.name } } : undefined,
-      real: { load: () => loadRealTrades(s.desk!, key, bookLabel) } };
-  };
+  const dbdOf = (p: Pick): DbdTarget => deltaDbdTarget(s, p);
   // the Equity curve cells are memoised, so they get one lasting handler that opens the row's latest details
   const openRef = useRef<(key: string) => void>(() => {});
   useEffect(() => {
@@ -1814,9 +1827,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     const dc = ds ? dayCounts(ds) : null;
                     // View all details' return basis (the most margin it held on any book that lists it) and its curve's
                     // start (the IST day of its first real trade on any of them)
-                    const dCap = Math.max(r?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0) || undefined;
-                    const t0 = Math.min(...[r?.first_at, p.history?.first_at].filter((x): x is number => !!x));
-                    const dStart = Number.isFinite(t0) ? new Date((t0 + 19800) * 1000).toISOString().slice(0, 10) : null;
+                    const { capital: dCap, start: dStart } = deltaDayBasis(p);
                     return (
                       <>
                         <td className="l ld-dayc" data-lb-days={dd.days ? "ready" : dd.state === "loading" ? "loading" : "error"}>

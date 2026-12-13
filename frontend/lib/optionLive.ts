@@ -190,7 +190,8 @@ export const fetchClosed = (limit = 200): Promise<{ positions: Position[] }> =>
   apiFetch(`${OL}/positions?status=closed&limit=${limit}`);
 export const fetchVoid = (limit = 50): Promise<{ positions: Position[] }> =>
   apiFetch(`${OL}/positions?status=void&limit=${limit}`);
-export const fetchDaily = (): Promise<{ days: Day[] }> => apiFetch(`${OL}/daily`);
+// limit: the most days, newest first (the route's default 120 when absent, at most 400)
+export const fetchDaily = (limit?: number): Promise<{ days: Day[] }> => apiFetch(`${OL}/daily${limit ? `?limit=${limit}` : ""}`);
 export const fetchOrders = (limit = 100): Promise<{ orders: OrderEvent[] }> => apiFetch(`${OL}/orders?limit=${limit}`);
 
 const post = (path: string, body: unknown) =>

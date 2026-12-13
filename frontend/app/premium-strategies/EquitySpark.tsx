@@ -11,9 +11,18 @@
 import { memo, useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { curvePoints } from "../delta-live/EquityCurve";
-import type { StripDay } from "./dailyStrip";
+import { DayMonthCell, monthCellKey, type StripDay } from "./dailyStrip";
 import { MONTHS } from "./format";
 import { useRowSeen } from "./rowSeen";
+
+/** The row's own "View all details" button, pressed (13 Dec 2026): an Equity curve cell opens exactly the details its
+ *  row's button opens - the same strategy, capital basis and trades. Nothing happens in a row without one. */
+export function openRowDetails(_id: string, el: HTMLElement): void {
+  const tr = el.closest("tr");
+  const b = tr ? Array.from(tr.querySelectorAll<HTMLButtonElement>("button"))
+    .find((x) => /^view all details$/i.test(x.textContent?.trim() ?? "")) : undefined;
+  b?.click();
+}
 
 const W = 132, H = 38, PAD = 3;
 const dayMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
@@ -37,7 +46,8 @@ export const EquitySpark = memo(function EquitySpark({ id, label, days, start, m
   /** the IST day its first real trade opened: the curve's 0 sits there when it is before its first close day */
   start?: string | null;
   money: (n: number, signed?: boolean) => string;
-  onOpen?: (id: string) => void }) {
+  /** a click: open its full curve; absent, the row's own View all details button is pressed (openRowDetails) */
+  onOpen?: (id: string, el: HTMLElement) => void }) {
   const [ref, seen] = useRowSeen<HTMLButtonElement>();
   const [tip, setTip] = useState<Tip | null>(null);
   useEffect(() => {          // the card is placed on the page, so any scroll drops it (as the day boxes' card)
@@ -80,10 +90,10 @@ export const EquitySpark = memo(function EquitySpark({ id, label, days, start, m
   const dayPnl = tip && tip.i > 0 ? pts[tip.i].value - pts[tip.i - 1].value : null;
 
   return (
-    <button ref={ref} type="button" className={`eqs ${cls}`} disabled={!onOpen}
+    <button ref={ref} type="button" className={`eqs ${cls}`}
       aria-label={`${label}: cumulative closed net P&L ${money(end, true)} from ${full(from)} to ${full(to)}. Open its full equity curve and day-by-day record.`}
       title="Open its full equity curve and day-by-day record (View all details)"
-      onClick={(e) => { e.stopPropagation(); setTip(null); onOpen?.(id); }}>
+      onClick={(e) => { e.stopPropagation(); setTip(null); (onOpen ?? openRowDetails)(id, e.currentTarget); }}>
       <span className="eqs-val">{money(end, true)}</span>
       {seen && g ? (
         <svg className="eqs-svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"
@@ -106,8 +116,7 @@ export const EquitySpark = memo(function EquitySpark({ id, label, days, start, m
       <style jsx global>{`
         .eqs { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 2px 4px; margin: -2px -4px;
           border: 1px solid transparent; border-radius: 7px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-        .eqs:hover:not(:disabled), .eqs:focus-visible { border-color: var(--panel-border-hover); background: var(--canvas-soft); }
-        .eqs:disabled { cursor: default; }
+        .eqs:hover, .eqs:focus-visible { border-color: var(--panel-border-hover); background: var(--canvas-soft); }
         .eqs-val { font-family: var(--font-data); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .eqs.up .eqs-val { color: var(--gain); }
         .eqs.down .eqs-val { color: var(--loss); }
@@ -129,3 +138,37 @@ export const EquitySpark = memo(function EquitySpark({ id, label, days, start, m
     </button>
   );
 });
+
+// ── the two columns, for any strategies table that has Daily performance (13 Dec 2026, the owner: "do this for all the
+// strategies tables in this application") ─────────────────────────────────────────────────────────────────────────────
+export const MONTH_HEAD_TITLE = "Its own trading calendar, one month at a time: the latest month with a closed trade first, "
+  + "‹ › for the others, the month's return beside its name. A day on which it closed a trade shows its date and, under it, "
+  + "that day's return on the capital its daily boxes use (its net P&L where there is none), shaded green or red by its size "
+  + "against its biggest day; a day without one shows only its date; the latest day is outlined. Hover a day for its card. "
+  + "Sorts by the return of the month it shows first.";
+export const EQ_HEAD_TITLE = "The running total of its closed trades' net P&L after costs, one point for each day it closed a "
+  + "trade, from 0 before its first: the same curve as its full Equity curve in View all details, whose last value it "
+  + "always equals. Open trades are not in it. Green above zero, red below. Hover the line for a day's total; click it for "
+  + "the full curve and its day-by-day record. Sorts by the total.";
+
+/** A strategy row's Monthly performance and Equity curve cells, from the same days and return basis as its Daily
+ *  performance boxes. `days` null: still being read (`state`); `cellProps` go on both cells (e.g. a table's own marker). */
+export function MonthEquityTds({ id, label, days, capital, money, start, state = "ready", cellProps }: {
+  id: string; label: string; days: StripDay[] | null; capital?: number; money: (n: number, signed?: boolean) => string;
+  start?: string | null; state?: "ready" | "loading" | "error"; cellProps?: Record<string, string> }) {
+  const has = !!days && days.length > 0;
+  const empty = <span className="dst-count">{state === "loading" ? "…" : "—"}</span>;
+  return (<>
+    <td {...cellProps} className="mec-mon" data-sort={has ? (monthCellKey(days!, capital)?.toFixed(4) ?? "") : ""}>
+      {has ? <DayMonthCell days={days!} capital={capital} money={money} /> : empty}
+    </td>
+    <td {...cellProps} className="mec-eq" data-sort={has ? days!.reduce((a, d) => a + d.pnl, 0).toFixed(4) : ""}>
+      {has ? <EquitySpark id={id} label={label} days={days!} start={start} money={money} /> : empty}
+    </td>
+    <style jsx global>{`
+      .mec-mon, .mec-eq { text-align: left !important; }
+      .mec-mon { min-width: 318px; }
+      .mec-eq { min-width: 150px; }
+    `}</style>
+  </>);
+}

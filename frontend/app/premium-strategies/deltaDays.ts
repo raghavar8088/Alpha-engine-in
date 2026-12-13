@@ -51,6 +51,28 @@ export function useDeskDays(desk: string | undefined, stamp: string): DeskDays {
   return st;
 }
 
+/** Several desks' days at once, by desk, each as useDeskDays reads it - the same read and cache, so a desk's own tab and
+ *  these share one read when they give the same stamp (13 Dec 2026: the Delta page's Total strategies tabs). A desk not
+ *  answered yet is absent. */
+export function useDesksDays(list: { desk: string; stamp: string }[]): Record<string, DeskDays> {
+  const sig = JSON.stringify(list.map((x) => [x.desk, x.stamp]));
+  const [st, setSt] = useState<Record<string, DeskDays>>({});
+  useEffect(() => {
+    let live = true;
+    for (const [desk, stamp] of JSON.parse(sig) as [string, string][]) {
+      read(desk, stamp).then((r) => {
+        if (!live) return;
+        setSt((x) => ({ ...x, [desk]: !r?.days ? { days: x[desk]?.days ?? null, state: "error" } : { state: "ok",
+          days: Object.fromEntries(Object.entries(r.days).map(([k, xs]) => [k, xs.map(([date, trades, wins, pnl]) => ({ date, pnl, trades, wins }))])) } }));
+      }).catch((e) => {
+        if (live) setSt((x) => ({ ...x, [desk]: { days: x[desk]?.days ?? null, state: missing(e) ? "missing" : "error" } }));
+      });
+    }
+    return () => { live = false; };
+  }, [sig]);
+  return st;
+}
+
 /** One strategy day with its winning trades kept: the same read as useDeskDays. */
 export type DayRow = { date: string; trades: number; wins: number; pnl: number };
 

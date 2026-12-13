@@ -11,7 +11,7 @@
 // rebuild that day for every market, so it is not used here.) One market of an account: its trades on that market.
 // A row loads only once it is on screen, at most MAX_PARALLEL reads at a time, and once per account update (`stamp` =
 // the account's updated_at), shared with the details panel and the rank through one cache.
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import { NEED_DAYS, lbAttrs, setRowDays } from "../../components/leaderboard/lbRegistry";
@@ -601,7 +601,9 @@ export function Consistency({ days, title }: { days: StripDay[]; title?: string 
 }
 
 /** A leaderboard row's four cells - Daily performance, Win days, Loss days, Win/Loss % - loaded once the row is on screen. */
-export function DayCells({ id, stamp, mkt, capital, max = 12 }: { id: string; stamp: string; mkt: string | null; capital?: number; max?: number }) {
+export function DayCells({ id, stamp, mkt, capital, max = 12, extra }: { id: string; stamp: string; mkt: string | null; capital?: number; max?: number;
+  /** cells right after Daily performance, given its days once read (13 Dec 2026: Monthly performance, Equity curve) */
+  extra?: (days: StripDay[] | null, state: "ready" | "loading" | "error") => ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [seen, setSeen] = useState(false);
   const [days, setDays] = useState<StripDay[] | null>(null);
@@ -632,6 +634,7 @@ export function DayCells({ id, stamp, mkt, capital, max = 12 }: { id: string; st
           : <span className="dst-count">{err ? "could not read" : "…"}</span>}
       </span>
     </td>
+    {extra ? extra(days, days ? "ready" : err ? "error" : "loading") : null}
     <td className="dst-num ps-pos">{c && c.n ? c.up : "—"}</td>
     <td className="dst-num ps-neg">{c && c.n ? c.down : "—"}</td>
     <td>{days && days.length ? <WinLossBar days={days} /> : "—"}</td>

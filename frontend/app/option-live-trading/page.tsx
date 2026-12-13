@@ -5,11 +5,16 @@
 // AT2-03 sells the at-the-money straddle. Each strategy has its own switch and lots, like the Delta Exchange desk, and
 // starts OFF. Backend: app/services/option_live_engine.py, /api/option-live.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import { refreshing } from "../../lib/api";
+import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
+import type { DbdTrade } from "../premium-strategies/dailyPnl";
+import { DayStrip, WinLossBar, dayCounts, type StripDay } from "../premium-strategies/dailyStrip";
+import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
 import {
   closeAll,
   closePosition,
@@ -54,6 +59,39 @@ function whyClosed(r: string | null): string {
     broker_squared_off: "Closed at Angel (its square-off, or by hand)",
     entry_not_filled: "Entry not filled",
   } as Record<string, string>)[r] ?? r;
+}
+
+// 13 Dec 2026 (the owner: the Delta tables' Daily performance, Monthly performance and Equity curve, with the Winning
+// streak filter, on every strategies table). No new backend: a strategy's days are the Daily P&L table's own "By
+// strategy" figures - its net P&L after Angel's charges on each IST day a real trade closed - so its boxes add up to its
+// Net P&L. The route's most days are read; the Daily P&L table still lists its latest 120, as before.
+const DAYS_READ = 400;
+const DAILY_ROWS = 120;
+
+/** Each strategy's days, oldest first, keyed by its book, from the Daily P&L rows (newest first from the API). */
+function daysByBook(days: Day[]): Record<string, StripDay[]> {
+  const by: Record<string, StripDay[]> = {};
+  [...days].sort((a, b) => a.date.localeCompare(b.date)).forEach((d) => {
+    Object.entries(d.by_book ?? {}).forEach(([book, pnl]) => { (by[book] = by[book] ?? []).push({ date: d.date, pnl }); });
+  });
+  return by;
+}
+
+const secs = (iso: string | null | undefined): number | null => {
+  const t = iso ? Date.parse(iso) : NaN;
+  return Number.isNaN(t) ? null : t / 1000;
+};
+
+/** A strategy's real trades as View all details reads them, newest first: a closed one on the IST day it closed with its
+ *  net P&L after Angel's charges, an open one with its P&L now (it counts in no day). */
+function toDbd(closed: Position[], open: Position[]): DbdTrade[] {
+  const side = (p: Position) => (p.leg === "SELL" ? -1 : 1);
+  const live = open.map((p): DbdTrade => ({ id: p.id, date: "", open: true, pnl: p.unrealized_pnl ?? 0, sym: p.tradingsymbol,
+    side: side(p), qty: p.qty_open || p.qty, entry: p.entry_price, last: p.ltp, entry_t: secs(p.filled_at ?? p.opened_at) }));
+  const shut = closed.map((p): DbdTrade => ({ id: p.id, date: p.closed_on ?? "", pnl: p.realized_pnl ?? 0, sym: p.tradingsymbol,
+    side: side(p), qty: p.qty, entry: p.entry_price, exit: p.exit_price, entry_t: secs(p.filled_at ?? p.opened_at),
+    exit_t: secs(p.closed_at), reason: whyClosed(p.exit_reason) }));
+  return [...live, ...shut.sort((a, b) => (b.exit_t ?? 0) - (a.exit_t ?? 0))];
 }
 
 function stateText(p: Position): { text: string; cls: string } {
@@ -130,6 +168,10 @@ export default function OptionLiveTradingPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
+  // 13 Dec 2026: the strategies' days (from the Daily P&L rows) and a strategy's View all details
+  const [daysSt, setDaysSt] = useState<"loading" | "ready" | "error">("loading");
+  const [dbd, setDbd] = useState<DbdTarget | null>(null);
+  const closeDbd = useCallback(() => setDbd(null), []);
   const alive = useRef(true);
 
   const loadSummary = useCallback(async () => {
@@ -148,10 +190,11 @@ export default function OptionLiveTradingPage() {
   }, []);
 
   const loadSlow = useCallback(async () => {
-    const [c, d, o] = await Promise.allSettled([fetchClosed(200), fetchDaily(), fetchOrders(100)]);
+    const [c, d, o] = await Promise.allSettled([fetchClosed(200), fetchDaily(DAYS_READ), fetchOrders(100)]);
     if (!alive.current) return;
     if (c.status === "fulfilled") setClosed(c.value.positions ?? []);
-    if (d.status === "fulfilled") setDays(d.value.days ?? []);
+    if (d.status === "fulfilled") { setDays(d.value.days ?? []); setDaysSt("ready"); }
+    else setDaysSt((x) => (x === "ready" ? x : "error"));
     if (o.status === "fulfilled") setOrders(o.value.orders ?? []);
   }, []);
 
@@ -217,6 +260,23 @@ export default function OptionLiveTradingPage() {
   const s = summary;
   const desk = s?.desk;
   const t = s?.totals;
+
+  // 13 Dec 2026: each strategy's days, and its View all details - every real trade of its book (the route's most closed
+  // ones) and its open positions, on its capital invested (the table's Return % basis)
+  const bookDays = useMemo(() => (daysSt === "ready" ? daysByBook(days) : null), [days, daysSt]);
+  const openDetails = (x: Strategy) => {
+    const open = (s?.open_positions ?? []).filter((p) => p.book === x.book);
+    setDbd({ id: x.acct, name: x.name, capital: x.real.capital, market: `${x.market_label} · Angel One`,
+      real: {
+        load: async () => toDbd((await fetchClosed(1000)).positions.filter((p) => p.book === x.book), open),
+        angel: {
+          lead: "its capital invested: the premium its real trades paid, or the margin of a sold leg (the table's Return % basis)",
+          basis: `its ${inr(x.real.capital)} capital invested (the table's Return % basis)`,
+          label: "Capital basis (capital invested)",
+          source: "Calculated from this desk's own records of its real trades on Angel One - the rows its Closed real trades table lists.",
+        },
+      } });
+  };
 
   return (
     <div className="ol">
@@ -295,6 +355,15 @@ export default function OptionLiveTradingPage() {
                     <th className="r">Win %</th>
                     <th className="r">Today</th>
                     <th className="r">Open</th>
+                    <th title={"One box per IST day this strategy closed a real trade: the number is the day of the month, boxes read oldest to "
+                      + "latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more "
+                      + "days shows the rest; green in profit, red in loss, grey flat. Hover a box for its date, net P&L after Angel's charges "
+                      + "and return on its capital invested"}>Daily performance</th>
+                    <th title={MONTH_HEAD_TITLE}>Monthly performance</th>
+                    <th title={EQ_HEAD_TITLE}>Equity curve</th>
+                    <th className="r" title="Days in profit, of the days with a closed real trade">Win days</th>
+                    <th className="r" title="Days in loss, of the days with a closed real trade">Loss days</th>
+                    <th title="Days in profit as a share of the days with a closed real trade; the bar shows profit, flat and loss days">Win/Loss %</th>
                     <th>Paper record</th>
                   </tr>
                 </thead>
@@ -305,6 +374,12 @@ export default function OptionLiveTradingPage() {
                         <div><b>{x.acct}</b> <span className="ol-chip">{MKT[x.mkt] ?? x.mkt}</span></div>
                         <div className="ol-desc">{x.name}</div>
                         <div className="ol-dim">{x.channel}{x.channel ? " · " : ""}{x.market_label}</div>
+                        {x.real.trades || x.real.open ? (
+                          <button type="button" className="ol-dbd" onClick={() => openDetails(x)}
+                            title="Its day-by-day real-money P&L: the daily boxes, win and loss days, the calendar, the daily table, cumulative curve, overall figures, a projection and every real trade">
+                            View all details
+                          </button>
+                        ) : null}
                       </td>
                       <td><Toggle on={x.on} disabled={busy !== null} label={`${x.acct} trading`} onClick={() => toggle(x)} /></td>
                       <td>
@@ -319,6 +394,23 @@ export default function OptionLiveTradingPage() {
                       <td className="r">{pct(x.real.win_rate)}</td>
                       <td className={`r ${tone(x.real.today_net)}`}>{x.real.today_trades ? sinr(x.real.today_net) : "—"}</td>
                       <td className="r">{x.real.open || "—"}</td>
+                      {(() => {
+                        // 13 Dec 2026: its days, on its capital invested (the Return % basis)
+                        const ds = bookDays ? bookDays[x.book] ?? [] : null;
+                        const dc = ds ? dayCounts(ds) : null;
+                        const cap = x.real.capital || undefined;
+                        const st = ds ? "ready" : daysSt === "error" ? "error" : "loading";
+                        return (<>
+                          <td className="ol-dayc" data-lb-days={st}>
+                            {ds && ds.length ? <DayStrip days={ds} max={12} capital={cap} money={sinr} />
+                              : <span className="ol-dim">{ds ? "no closed real trade yet" : st === "error" ? "could not read" : "…"}</span>}
+                          </td>
+                          <MonthEquityTds id={x.book} label={`${x.acct} ${x.name}`} days={ds} state={st} capital={cap} money={sinr} />
+                          <td className="r g">{dc && dc.n ? dc.up : "—"}</td>
+                          <td className="r l">{dc && dc.n ? dc.down : "—"}</td>
+                          <td className="ol-dayc">{ds && ds.length ? <WinLossBar days={ds} /> : "—"}</td>
+                        </>);
+                      })()}
                       <td className="ol-dim">
                         {x.paper ? `${x.paper.trades} trades · ${pct(x.paper.win_rate)} won · ${sinr(x.paper.net_pnl)} · ${x.paper.days} days` : "—"}
                       </td>
@@ -336,6 +428,9 @@ export default function OptionLiveTradingPage() {
                 + "target (it is skipped). Orders are marketable limits a little beyond the best price; one not filled in 30 seconds is cancelled. "
                 + "Capital invested = premium paid, or the margin of a sold leg; Return % = net P&L ÷ capital invested. Paper record = the paper "
                 + "account's own closed trades, at its own sizes."}
+              {" Daily performance, Monthly performance and Equity curve: a strategy's net P&L after Angel's charges on each IST day it closed "
+                + "a real trade, as the Daily P&L table's \"By strategy\" shows it, so they add up to its Net P&L; a day's return is on its capital "
+                + "invested, the Return % basis, and open positions count in none. View all details lists its every real trade."}
               {s.costs_error ? ` Costs could not be read: ${s.costs_error}.` : ""}
             </p>
           </GlassPanel>
@@ -442,7 +537,7 @@ export default function OptionLiveTradingPage() {
                 <table className="ol-t">
                   <thead><tr><th>Day</th><th className="r">Trades</th><th className="r">Won</th><th className="r">Net P&amp;L</th><th className="r">Charges</th><th>By strategy</th></tr></thead>
                   <tbody>
-                    {days.map((d) => (
+                    {days.slice(0, DAILY_ROWS).map((d) => (
                       <tr key={d.date}>
                         <td>{d.date}</td>
                         <td className="r">{d.trades}</td>
@@ -484,8 +579,18 @@ export default function OptionLiveTradingPage() {
         </>
       )}
 
+      {dbd && typeof document !== "undefined" && createPortal(<DayByDay target={dbd} onClose={closeDbd} />, document.body)}
+
       <style jsx>{`
         .ol { display: flex; flex-direction: column; gap: 16px; }
+        .ol-t td.ol-dayc { min-width: 150px; white-space: normal; }
+        .ol-t :global(td.mec-mon), .ol-t :global(td.mec-eq) { padding: 9px 10px; border-bottom: 1px solid var(--panel-border); vertical-align: top; }
+        .ol-strats tr.off :global(td.mec-mon), .ol-strats tr.off :global(td.mec-eq) { opacity: 0.6; }
+        .ol-dayc :global(.ps-pos) { color: var(--gain); }
+        .ol-dayc :global(.ps-neg) { color: var(--loss); }
+        .ol-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;
+          background: var(--canvas-soft); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .ol-dbd:hover { border-color: var(--panel-border-hover); color: var(--text); }
         .ol :global(.g) { color: var(--gain); }
         .ol :global(.l) { color: var(--loss); }
         .ol :global(.w) { color: var(--warn); }

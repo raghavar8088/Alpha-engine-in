@@ -12,6 +12,7 @@ import { lbAttrs } from "../../components/leaderboard/lbRegistry";
 import type { ExportSource } from "../../lib/strategyExport";
 import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
 import { DayBlock, DayCalendar, DayStrip, WinLossBar, dayCounts } from "../premium-strategies/dailyStrip";
+import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
 import { daysByStrategy, deskDays, openStrategy, toDbd } from "./liveDays";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
 import {
@@ -617,6 +618,8 @@ export default function LiveTradingPage() {
                 <th>Net P&L</th>
                 <th>Account</th>
                 <th title="One box per IST day this strategy closed a real trade: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat. Hover a box for its date, net P&L, return on the desk's ceiling and trades">Daily performance</th>
+                <th title={MONTH_HEAD_TITLE}>Monthly performance</th>
+                <th title={EQ_HEAD_TITLE}>Equity curve</th>
                 <th title="Days in profit, of the days with a closed real trade">Win days</th>
                 <th title="Days in loss, of the days with a closed real trade">Loss days</th>
                 <th title="Days in profit as a share of the days with a closed real trade; the bar shows profit, flat and loss days">Win/Loss %</th>
@@ -663,6 +666,9 @@ export default function LiveTradingPage() {
                         {ds && ds.length ? <DayStrip days={ds} max={12} capital={deskCap || undefined} money={rs} />
                           : <span className="muted">{ds ? "no closed real trade yet" : closedErr ? "could not read" : "…"}</span>}
                       </td>
+                      {/* 13 Dec 2026: Monthly performance and Equity curve, on the boxes' basis (the desk's ceiling) */}
+                      <MonthEquityTds id={s.strategy_id} label={s.name} days={ds} state={ds ? "ready" : closedErr ? "error" : "loading"}
+                        capital={deskCap || undefined} money={rs} />
                       <td className="gain">{dc && dc.n ? dc.up : "—"}</td>
                       <td className="loss">{dc && dc.n ? dc.down : "—"}</td>
                       <td className="lt-dayc">{ds && ds.length ? <WinLossBar days={ds} /> : "—"}</td>

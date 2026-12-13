@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import GlassPanel from "../../components/GlassPanel";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
+import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import GroupDays, { type GroupMember } from "./GroupDays";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
@@ -382,8 +383,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const opened = rows.find((r) => `${r.id}|${r.b.mkt}` === openKey) ?? null;
   const lev = LEV[seg];
   const daysFirst = useContext(PremiumBoardLayout);
-  const dayHeads = (<>
-    <th title="One box per day this strategy closed a trade on this market: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th>
+  // 13 Dec 2026 (the owner: Monthly performance and Equity curve on every strategies table): right after the row's first
+  // Daily performance only - on the Premium Strategies page's boards the four day columns show twice (after Trades and
+  // near the end), and one calendar and one curve a row is enough
+  const dayHeads = (more: boolean) => (<>
+    <th title="One box per day this strategy closed a trade on this market: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th>{more && <><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th></>}<th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th>
   </>);
 
   return (
@@ -479,7 +483,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           )}
           <ScrollBox className="ps-scroll">
             <table className="ps-table sg-table">
-              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title="Net P&L divided by the trading days">Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads}<th>Open</th></tr></thead>
+              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title="Net P&L divided by the trading days">Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads(!daysFirst)}<th>Open</th></tr></thead>
               <tbody>
                 {shown.map(({ acct, id, b }) => {
                   const key = `${id}|${b.mkt}`;
@@ -490,7 +494,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                   const f = dailyFigures(b.pnl, cap, days);
                   const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
                   // this market's trades of the strategy, by their session date (one read, shared by both places)
-                  const dayCells = <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000} />;
+                  const dayCells = (more: boolean) => (
+                    <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000}
+                      extra={more ? (ds, st) => <MonthEquityTds id={key} label={`${id} ${acct?.name ?? ""}`} days={ds} state={st}
+                        capital={acct?.capital || 1000000} money={inr} /> : undefined} />
+                  );
                   return (
                     // Premium Strategies (10 Dec 2026, the owner: "disable this feature, not required"): a click on a row or
                     // its name opens nothing there; a book opened from a link (initialOpen) still shows above the table.
@@ -531,7 +539,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                         )}
                       </td>
                       <td>{b.closed + b.open}{b.skipped ? <div className="pd-sub">{b.skipped} not sized</div> : null}</td>
-                      {daysFirst && dayCells}
+                      {daysFirst && dayCells(true)}
                       <td>{winPct}</td>
                       <td className={tone(b.pnl)}>{b.trades ? inr(b.pnl) : "—"}</td>
                       <td>{cap ? rupees(cap) : "N/A"}</td>
@@ -542,7 +550,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                       {lev && <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(timesShown(f.avgPct, lev.x), 3)}</td>}
                       <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
                       {lev && <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(rupeesTimesShown(f.avgRs, lev.x))}</td>}
-                      {dayCells}
+                      {dayCells(!daysFirst)}
                       <td>{b.open || "—"}</td>
                     </tr>
                   );
