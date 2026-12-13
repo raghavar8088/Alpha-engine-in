@@ -272,8 +272,10 @@ _OFF_BEHAVIOUR: dict[str, tuple[tuple[str, ...], bool]] = {
     # morning_desk.loop runs through gated() and tick() checks entries_blocked() before any entry
     "stock_momentum": (("app.services.screener.morning_desk:open_count",), True),
     # real money on Delta: premium_live.loop runs through gated() and _cycle_one checks
-    # entries_blocked() before its entry pass; the count covers both desks (bitcoin + gold)
-    "delta_live": (("app.services.premium_live:open_count",), True),
+    # entries_blocked() before its entry pass; the count covers both desks (bitcoin + gold), and
+    # (13 Dec 2026) the option positions of its Delta Options Trading desks, whose own loop opens
+    # nothing new while this switch is OFF and always manages what is open
+    "delta_live": (("app.services.premium_live:open_count", "app.services.delta_options_live:open_count"), True),
     # real money on Angel One NFO: option_live_engine.loop runs through gated() and _loop_tick takes no
     # entries while entries_blocked(); the count is its PENDING and OPEN positions
     "option_live": (("app.services.option_live_engine:open_count",), True),
@@ -314,7 +316,8 @@ _EXTRA_HREFS: dict[str, tuple[str, ...]] = {
     "stock_books": ("/stock-prelive-selling",),
     "fno_positions": ("/positions",),
     # the gold desk's own switches are also on Premium Strategies' "Real money" tab
-    "delta_live": ("/premium-strategies",),
+    # its Delta Options Trading sub-module (13 Dec 2026): the option desks follow this switch
+    "delta_live": ("/premium-strategies", "/delta-options"),
 }
 
 REGISTRY: dict[str, Module] = {

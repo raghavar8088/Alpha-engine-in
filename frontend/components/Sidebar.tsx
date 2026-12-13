@@ -109,6 +109,21 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Child of Delta Exchange Live Trading (2026-12-13, the owner's ask): Delta Options Trading - REAL money on Delta
+        // India's BTC and XAUT options, two desks (crypto, gold) on the Main Desk's account, copying Premium Strategies'
+        // Delta-options paper books leg by leg. Its own route; its header shows the Delta module's Main Control switch.
+        // The ring of the Delta desk with an option's payoff (flat, then rising) in place of the bolt.
+        href: "/delta-options",
+        label: "Delta Options Trading",
+        child: true,
+        icon: (
+          <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M6.5 14.5h5l5-5.5" />
+          </>
+        ),
+      },
+      {
         // Below Delta Exchange Live Trading (and its World Market Info child), as asked (2026-12-12). REAL money on
         // Angel One: Premium Strategies' Nifty and Bank Nifty books copied into NFO option orders. The Delta desk's bolt,
         // in a square instead of a ring: live, and Indian options rather than crypto.

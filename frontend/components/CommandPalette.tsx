@@ -44,6 +44,7 @@ const PAGES: { label: string; href: string; hint: string }[] = [
   { label: "Strategy Factory", href: "/strategy-factory", hint: "546 composed strategies" },
   { label: "Live Trading", href: "/live-trading", hint: "real-money desk" },
   { label: "Indian Market Option Live Trading", href: "/option-live-trading", hint: "real-money Nifty options on Angel One" },
+  { label: "Delta Options Trading", href: "/delta-options", hint: "real-money BTC and gold options on Delta" },
   { label: "Chart", href: "/chart", hint: "candles and drawings" },
   { label: "Portfolio", href: "/portfolio", hint: "holdings and P&L" },
   { label: "Main Control", href: "/main-control", hint: "switch any module on or off" },

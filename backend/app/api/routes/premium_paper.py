@@ -164,6 +164,14 @@ async def _start_premium_live() -> None:
         _live_tasks.add(asyncio.create_task(premium_live.watch()))
     except Exception:  # noqa: BLE001
         logger.exception("premium live desk not started")
+    # 13 Dec 2026: Delta Options Trading's two real-money option desks (their own loop; a fault there never stops the
+    # futures desks above)
+    try:
+        import asyncio
+        from app.services import delta_options_live
+        _live_tasks.add(asyncio.create_task(delta_options_live.loop()))
+    except Exception:  # noqa: BLE001
+        logger.exception("the Delta options desks are not started")
 
 
 @router.get("/live")
@@ -497,3 +505,12 @@ try:
     router.include_router(_tracker_router)
 except Exception:  # noqa: BLE001
     logger.exception("the Delta P&L tracker's routes are not mounted")
+
+
+# Delta Exchange Live Trading -> Delta Options Trading (13 Dec 2026): the two real-money option desks' routes, under
+# premium-paper/live/options (never cached at the door). A fault there must never break these routes or the desks' start.
+try:
+    from app.api.routes.delta_options import router as _options_router
+    router.include_router(_options_router)
+except Exception:  # noqa: BLE001
+    logger.exception("the Delta options desks' routes are not mounted")

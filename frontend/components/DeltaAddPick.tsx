@@ -18,10 +18,14 @@
 // GET /api/premium-paper/live/page-picks says what each desk lists, read once for every row of the page (shared, read
 // again every minute and after each change). A desk the server does not offer has no box; a server without the route
 // (404) shows nothing extra.
+// 13 Dec 2026 (the owner: "configuration for the strategies to add this options desk from the premium strategies, as it
+// is for the futures desks"): the two desks of Delta Options Trading - bitcoin option books (BTC_OPT) on the Delta
+// Options Crypto Desk, gold option books (XAUT_OPT) on the Delta Options Gold Desk, both on the Main Desk's account -
+// read from /api/premium-paper/live/options/page-picks and merged in; their changes go to live/options/desk/...
 import { useEffect, useState } from "react";
 import { apiFetch } from "../lib/api";
 
-export type PageDeskKey = "gold" | "crypto" | "premium_gold_desk" | "premium_crypto_desk";
+export type PageDeskKey = "gold" | "crypto" | "premium_gold_desk" | "premium_crypto_desk" | "opt_crypto" | "opt_gold";
 export type PageDeskPick = { contracts: number; on: boolean; added_at: string | null; src?: string | null };
 export type PageDesk = {
   title: string; account: string; mode: string | null; switched_off: string | null; products: string[];
@@ -37,7 +41,13 @@ export const PAGE_DESK_INFO: Record<PageDeskKey, { name: string; where: string; 
   crypto: { name: "Main BTC Desk", where: "the main Delta account", href: "/delta-live?desk=crypto" },
   premium_gold_desk: { name: "Premium Gold Desk", where: "its own gold sub-account", href: "/delta-live?view=premium-gold" },
   premium_crypto_desk: { name: "Premium Crypto Desk", where: "its own crypto sub-account", href: "/delta-live?view=premium-crypto" },
+  opt_crypto: { name: "Delta Options · Crypto Desk", where: "the main Delta account", href: "/delta-options?desk=crypto" },
+  opt_gold: { name: "Delta Options · Gold Desk", where: "the main Delta account", href: "/delta-options?desk=gold" },
 };
+
+/** The option desks (Delta Options Trading): their own routes, and every position copied leg by leg. */
+export const OPTION_DESKS: PageDeskKey[] = ["opt_crypto", "opt_gold"];
+const isOpt = (t: PageDeskKey) => OPTION_DESKS.includes(t);
 
 const TTL_MS = 60_000;
 let store: { at: number; data: PagePicks | null; loading: Promise<void> | null } = { at: 0, data: null, loading: null };
@@ -47,16 +57,33 @@ const emit = () => subs.forEach((f) => f());
 
 /** Read what the desks list again (every row of the page shows the new answer). `fresh`: past every cache, and never
  *  the answer of a read already under way (after a change). */
+const missing = (e: unknown) => /not found|404/i.test(String((e as Error)?.message ?? ""));
+/** One side's answer: its desks, null when the server has no such route, undefined on a blip (keep what is shown). */
+const readSide = (path: string) => apiFetch(path)
+  .then((d) => (d?.ok ? (d as PagePicks) : null))
+  .catch((e) => (missing(e) ? null : undefined));
+
+function merge(a: PagePicks | null, b: PagePicks | null): PagePicks | null {
+  if (!a) return b;
+  if (!b) return a;
+  return { ...a, desks: { ...a.desks, ...b.desks }, markets: { ...a.markets, ...b.markets },
+    lots_max: { ...a.lots_max, ...b.lots_max }, pin_required: a.pin_required || b.pin_required };
+}
+
+const sides: { fut: PagePicks | null; opt: PagePicks | null } = { fut: null, opt: null };
+
 export function reloadPagePicks(fresh = false): Promise<void> {
   if (store.loading && !fresh) return store.loading;
   const my = ++seq;
-  const p = apiFetch(`/api/premium-paper/live/page-picks${fresh ? "?fresh=true" : ""}`)
-    .then((d) => { if (my === seq) store = { at: Date.now(), data: d?.ok ? (d as PagePicks) : null, loading: null }; })
-    .catch((e) => {
-      // a server without the route: nothing extra; a blip: what is shown stays until the next read
-      if (my === seq) {
-        store = { at: Date.now(), data: /not found|404/i.test(String(e?.message ?? "")) ? null : store.data, loading: null };
-      }
+  const q = fresh ? "?fresh=true" : "";
+  const p = Promise.all([readSide(`/api/premium-paper/live/page-picks${q}`),
+    readSide(`/api/premium-paper/live/options/page-picks${q}`)])
+    .then(([fut, opt]) => {
+      // a server without a route: nothing from it; a blip: that side's last answer stays until the next read
+      if (my !== seq) return;
+      if (fut !== undefined) sides.fut = fut;
+      if (opt !== undefined) sides.opt = opt;
+      store = { at: Date.now(), data: merge(sides.fut, sides.opt), loading: null };
     })
     .finally(emit);
   store = { ...store, loading: p };
@@ -85,6 +112,8 @@ type Note = { ok: boolean; text: string };
 function post(path: string, body: Record<string, unknown>) {
   return apiFetch(`/api/premium-paper/live/${path}`, { method: "POST", body: JSON.stringify(body) });
 }
+/** A desk's own route: the option desks' under live/options. */
+const deskPath = (t: PageDeskKey, what: string) => `${isOpt(t) ? "options/" : ""}desk/${t}/${what}`;
 
 /** The row's control: "+ Add to Delta Live" (or "Delta Live · <desk>", "Delta Live · both desks"), opening a checkbox
  *  for each desk this place offers that trades the row's market, and Save. Nothing when there is no such desk. */
@@ -106,6 +135,7 @@ export function DeltaAddPick({ strategyKey, mkt, name, targets, pagePicks, label
   const offered = targets.filter((t) => !!product && !!pagePicks.desks[t]?.products.includes(product));
   if (!offered.length || !product) return null;
   const hi = pagePicks.lots_max?.[product] ?? 1;
+  const optRow = offered.some(isOpt);
   const id = strategyKey.split("|")[0];
   const nm = (t: PageDeskKey) => PAGE_DESK_INFO[t].name;
   const pickOf = (t: PageDeskKey) => pagePicks.desks[t]?.picks[strategyKey] ?? null;
@@ -149,14 +179,19 @@ export function DeltaAddPick({ strategyKey, mkt, name, targets, pagePicks, label
       if (p) return `- ${nm(t)}, ${PAGE_DESK_INFO[t].where}: switch it ON at its ${lotsText(p.contracts)}${idle}`;
       const n = sizes[t];
       return `- ${nm(t)}, ${PAGE_DESK_INFO[t].where}: add it at `
-        + `${n == null ? "its lot size on the account's other desks, else 1 lot" : lotsText(n)}${idle}`;
+        + `${n == null ? (isOpt(t) ? "1 lot" : "its lot size on the account's other desks, else 1 lot") : lotsText(n)}${idle}`;
     };
     const both = offered.length > 1 && offered.every(ticked);
+    const optOns = ons.some(isOpt);
     if (!window.confirm(`${id}${name ? ` (${name})` : ""} on Delta Exchange Live Trading:\n\n`
       + `${[...offs, ...ons].map(line).join("\n")}\n\n`
-      + (ons.length ? "REAL MONEY: from each desk's next pass (about 20 seconds) every signal of this strategy is a real order "
+      + (ons.length && !optOns ? "REAL MONEY: from each desk's next pass (about 20 seconds) every signal of this strategy is a real order "
         + "on that desk's Delta account, with its stop and target; a paper trade of it open now is copied at once."
         + (both ? " On both desks it trades on both accounts: a real trade on each." : "") + "\n\n" : "")
+      + (optOns ? "REAL MONEY: from the desk's next pass (about 20 seconds) every option position of this strategy is copied "
+        + "leg by leg as real Delta option orders (1 lot = the paper's own contracts a leg, at 10x leverage), and each leg "
+        + "follows the paper's exits; a paper position of it open now is copied at once, at today's prices. Sold options "
+        + "can lose more than their premium.\n\n" : "")
       + "Switching it OFF or taking it off a desk opens no new trade there; a trade already open is managed to its close.")) return;
     let pin: string | null = null;
     if (ons.length && pagePicks.pin_required) {
@@ -173,18 +208,18 @@ export function DeltaAddPick({ strategyKey, mkt, name, targets, pagePicks, label
         const refused = (r: { why?: string } | null) => ({ ok: false, text: `${nm(t)}: ${r?.why ?? "the server refused it"}` });
         try {
           if (!draft[t]) {
-            const rm = p?.added_at ? await post(`desk/${t}/remove-pick`, { key: strategyKey }) : null;
+            const rm = p?.added_at ? await post(deskPath(t, "remove-pick"), { key: strategyKey }) : null;
             if (rm?.ok) { out.push({ ok: true, text: `${nm(t)}: taken off.` }); continue; }
             if (rm && !rm.open) { out.push(refused(rm)); continue; }
-            const r = await post(`desk/${t}/pick`, { key: strategyKey, on: false });
+            const r = await post(deskPath(t, "pick"), { key: strategyKey, on: false });
             out.push(r?.ok ? { ok: true, text: `${nm(t)}: switched OFF.${rm?.open ? " A trade of it is open there and is "
               + "managed to its close; Remove (here) takes it off the desk's list once that trade has closed." : ""}` } : refused(r));
           } else if (p) {
-            const r = await post(`desk/${t}/pick`, { key: strategyKey, on: true, confirm: words, ...(pin ? { pin } : {}) });
+            const r = await post(deskPath(t, "pick"), { key: strategyKey, on: true, confirm: words, ...(pin ? { pin } : {}) });
             out.push(r?.ok ? { ok: true, text: `${nm(t)}: switched ON at ${lotsText(r.contracts ?? p.contracts)}.` } : refused(r));
           } else {
             const n = sizes[t];
-            const r = await post(`desk/${t}/add-pick`, { key: strategyKey, confirm: words,
+            const r = await post(deskPath(t, "add-pick"), { key: strategyKey, confirm: words,
               ...(n == null ? {} : { contracts: n }), ...(pin ? { pin } : {}), ...(name ? { name } : {}) });
             out.push(r?.ok ? { ok: true, text: `${nm(t)}: added at ${lotsText(r.contracts)}, ON.`
               + `${r?.lots && !r.lots.ok ? ` Its lot size could not be set: ${r.lots.why}` : ""}` } : refused(r));
@@ -206,7 +241,7 @@ export function DeltaAddPick({ strategyKey, mkt, name, targets, pagePicks, label
     setNotes([]);
     let out: Note[] = [];
     try {
-      const r = await post(`desk/${t}/remove-pick`, { key: strategyKey });
+      const r = await post(deskPath(t, "remove-pick"), { key: strategyKey });
       out = [r?.ok ? { ok: true, text: `${nm(t)}: taken off.` } : { ok: false, text: `${nm(t)}: ${r?.why ?? "the server refused it"}` }];
     } catch (e) {
       out = [{ ok: false, text: `${nm(t)}: ${e instanceof Error ? e.message : "the request failed"}` }];
@@ -291,11 +326,19 @@ export function DeltaAddPick({ strategyKey, mkt, name, targets, pagePicks, label
               <button type="button" style={plain} onClick={(e) => { stop(e); reset(); }}>Undo</button>
             )}
           </div>
-          <div style={{ fontSize: 11.5, lineHeight: 1.45, color: "var(--text-muted)" }}>
-            Real money: a ticked desk trades every signal of this strategy as a real Delta order from its next pass. A desk
-            it is new to takes the lots given, else its size on the account&apos;s other desks, else 1. Both ticked: a real
-            trade on each account. Unticked: taken off that desk (one of the desk&apos;s own list is switched OFF).
-          </div>
+          {optRow ? (
+            <div style={{ fontSize: 11.5, lineHeight: 1.45, color: "var(--text-muted)" }}>
+              Real money: a ticked options desk copies every option position of this strategy, leg by leg, as real Delta
+              option orders from its next pass, at the lots given (else 1 lot = the paper&apos;s own contracts a leg),
+              leverage 10x. Unticked: taken off that desk (one of the desk&apos;s own list is switched OFF).
+            </div>
+          ) : (
+            <div style={{ fontSize: 11.5, lineHeight: 1.45, color: "var(--text-muted)" }}>
+              Real money: a ticked desk trades every signal of this strategy as a real Delta order from its next pass. A desk
+              it is new to takes the lots given, else its size on the account&apos;s other desks, else 1. Both ticked: a real
+              trade on each account. Unticked: taken off that desk (one of the desk&apos;s own list is switched OFF).
+            </div>
+          )}
           {notes.map((n, i) => (
             <div key={i} style={{ fontSize: 12, fontWeight: 700, color: n.ok ? "var(--gain)" : "var(--loss)" }}>{n.text}</div>
           ))}

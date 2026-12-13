@@ -301,9 +301,12 @@ function totalsOf(rows: { b: BookRow }[], positions: SegTrade[], recent: SegTrad
 // page's Crypto and Gold boards, a checkbox a desk - a gold strategy on the Main Gold Desk, the Premium Gold Desk or
 // both, a crypto one on the Main BTC Desk, the Premium Crypto Desk or both - changed at any time. Real money once ticked
 // (the control asks first); a row of any other market shows nothing.
+// 13 Dec 2026: the Delta-options books (bitcoin options on the Crypto board, gold options on the Gold board) go to the
+// two desks of Delta Options Trading instead (the same control, their own desks).
 const ADD_TO: Record<string, PageDeskKey[]> = {
   XAUUSD: ["gold", "premium_gold_desk"], XAUTUSD: ["gold", "premium_gold_desk"],
   BTCUSD: ["crypto", "premium_crypto_desk"], ETHUSD: ["crypto", "premium_crypto_desk"],
+  BTC_OPT: ["opt_crypto"], XAUT_OPT: ["opt_gold"],
 };
 
 function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, deltaPicks, subTags, pagePicks }: {
