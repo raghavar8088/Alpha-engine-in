@@ -640,7 +640,7 @@ export default function FundamentalsPage() {
         .page {
           padding: 28px 32px 64px;
           max-width: 1180px;
-          margin: 0 auto;
+          margin: 0;
         }
         .page.wide {
           max-width: 1560px;

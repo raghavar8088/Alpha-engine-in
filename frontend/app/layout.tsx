@@ -35,10 +35,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandPalette />
         <Sidebar />
         <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
-          <main className="app-main" style={{ flex: 1, minWidth: 0, padding: "32px 40px 0", maxWidth: 1320, width: "100%", margin: "0 auto" }}>
+          {/* The page fills the space beside the sidebar. It used to stop at 1320px and centre itself, so on a
+              wide screen or a zoomed-out browser it floated away from the sidebar with an empty band between
+              them (the owner's 13 Dec 2026 report). */}
+          <main className="app-main" style={{ flex: 1, minWidth: 0, padding: "32px 40px 0", width: "100%" }}>
             {children}
           </main>
-          <div className="app-footer-wrap" style={{ maxWidth: 1320, width: "100%", margin: "0 auto", padding: "0 40px" }}>
+          <div className="app-footer-wrap" style={{ width: "100%", padding: "0 40px" }}>
             <Footer />
           </div>
         </div>
