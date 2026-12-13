@@ -73,9 +73,10 @@ function applySort(table: HTMLTableElement) {
   const rows = Array.from(tbody.rows);
   if (rows.length < 2) return;
 
+  // a cell may name its own sort value in data-sort (13 Dec 2026: a chart cell, whose text is not its value); "" = none
   const keyed = rows.map((row) => ({
     row,
-    key: parseCell(row.cells[index]?.textContent ?? ""),
+    key: parseCell(row.cells[index]?.dataset.sort ?? row.cells[index]?.textContent ?? ""),
   }));
   // Stable: equal keys keep the order the page produced them in.
   keyed.sort((x, y) => compare(x.key, y.key, st.dir));

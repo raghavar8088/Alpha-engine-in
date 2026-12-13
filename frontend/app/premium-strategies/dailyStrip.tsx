@@ -11,12 +11,13 @@
 // rebuild that day for every market, so it is not used here.) One market of an account: its trades on that market.
 // A row loads only once it is on screen, at most MAX_PARALLEL reads at a time, and once per account update (`stamp` =
 // the account's updated_at), shared with the details panel and the rank through one cache.
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import { NEED_DAYS, lbAttrs, setRowDays } from "../../components/leaderboard/lbRegistry";
 import { analyse, type DbdTrade } from "./dailyPnl";
 import { MONTHS, day, inr, pct } from "./format";
+import { useRowSeen } from "./rowSeen";
 
 /** `wins`: the day's winning trades, where the source has them (the leaderboard filters' trade win rate over a range). */
 export type StripDay = { date: string; pnl: number; trades?: number; wins?: number };
@@ -280,16 +281,10 @@ export function DayBlock({ days, capital, money, title = "Daily performance", no
 const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SHADES = ["down3", "down2", "down1", "flat", "up1", "up2", "up3"];
 
-/** The trading calendar heatmap (3 Dec 2026, the owner's design): every month from the first day with a closed trade to
- *  the last, Monday first. A day with one shows its date and its return on `capital` (`basis` says what that is) - its
- *  net P&L when there is no capital to measure it against - shaded green or red, deeper the bigger the day against the
- *  biggest day shown (three shades each); a day without one is grey; the latest is outlined. `months` keeps the latest
- *  that many (the desk cards). Hover a day for its card. Spans only, so it can sit inside a card that is a button. */
-export function DayCalendar({ days, capital, money = inr, months, basis }: { days: StripDay[]; capital?: number;
-  money?: (n: number) => string; months?: number; basis?: string }) {
-  const { tip, show, hide } = useDayTip();
-  const n = days.length;
-  if (!n) return null;
+/** The calendar's scale, shared by the full calendar and its one-month cell (13 Dec 2026): a day's value is its return
+ *  on `capital` (its net P&L when there is none), its shade is green or red, deeper the bigger the day against the
+ *  biggest of `days` (three shades each), and its text is that return - or that P&L. */
+function calScale(days: StripDay[], capital: number | undefined, money: (n: number) => string) {
   const val = (d: StripDay) => (capital ? (100 * d.pnl) / capital : d.pnl);
   const top = Math.max(...days.map((d) => Math.abs(val(d))));
   const shade = (d: StripDay) => {
@@ -303,7 +298,13 @@ export function DayCalendar({ days, capital, money = inr, months, basis }: { day
     const v = val(d);
     return pct(v, Math.abs(v) < 0.1 ? 3 : 2);
   };
-  const at = new Map(days.map((d, i) => [d.date, i]));
+  return { val, shade, text };
+}
+
+/** Every month ("2026-11") from the first day's to the last day's, oldest first. */
+function calMonths(days: StripDay[]): string[] {
+  const n = days.length;
+  if (!n) return [];
   const first = days[0].date, last = days[n - 1].date;
   const list: string[] = [];
   let y = +first.slice(0, 4), m = +first.slice(5, 7);
@@ -312,6 +313,23 @@ export function DayCalendar({ days, capital, money = inr, months, basis }: { day
     list.push(`${y}-${String(m).padStart(2, "0")}`);
     if (m === 12) { y += 1; m = 1; } else m += 1;
   }
+  return list;
+}
+
+/** The trading calendar heatmap (3 Dec 2026, the owner's design): every month from the first day with a closed trade to
+ *  the last, Monday first. A day with one shows its date and its return on `capital` (`basis` says what that is) - its
+ *  net P&L when there is no capital to measure it against - shaded green or red, deeper the bigger the day against the
+ *  biggest day shown (three shades each); a day without one is grey; the latest is outlined. `months` keeps the latest
+ *  that many (the desk cards). Hover a day for its card. Spans only, so it can sit inside a card that is a button. */
+export function DayCalendar({ days, capital, money = inr, months, basis }: { days: StripDay[]; capital?: number;
+  money?: (n: number) => string; months?: number; basis?: string }) {
+  const { tip, show, hide } = useDayTip();
+  const n = days.length;
+  if (!n) return null;
+  const { shade, text } = calScale(days, capital, money);
+  const at = new Map(days.map((d, i) => [d.date, i]));
+  const last = days[n - 1].date;
+  const list = calMonths(days);
   const shown = months ? list.slice(-months) : list;
   return (
     <span className="dcal">
@@ -399,6 +417,118 @@ export function DayCalendar({ days, capital, money = inr, months, basis }: { day
     </span>
   );
 }
+
+/** A month's days added up: its return on `capital` (the sum of its days' returns, no compounding), else its net P&L. */
+function monthSum(days: StripDay[], ym: string, capital?: number): number {
+  let s = 0;
+  for (const d of days) if (d.date.startsWith(ym)) s += d.pnl;
+  return capital ? (100 * s) / capital : s;
+}
+
+/** What a Monthly performance cell sorts by: its first-shown month's total (the latest month with a closed trade). */
+export function monthCellKey(days: StripDay[], capital?: number): number | null {
+  const list = calMonths(days);
+  return list.length ? monthSum(days, list[list.length - 1], capital) : null;
+}
+
+/** A strategy's Monthly performance cell (13 Dec 2026, the owner's ask on the Delta Exchange Live Trading module's
+ *  strategies tables): the trading calendar above, one month at a time and small enough for a table row - the latest
+ *  month with a closed trade first, ‹ › for the others, the month's total beside its name. The same days, shades, text,
+ *  latest-day outline and hover card as the full calendar given the same `capital` (View all details' "Trading
+ *  calendar"): a day with a closed trade shows its date and, under it, that day's return on `capital`; a day without one
+ *  only its date. The grid is drawn once its row nears the view (useRowSeen): until then an empty box of its size. */
+export const DayMonthCell = memo(function DayMonthCell({ days, capital, money = inr }: { days: StripDay[]; capital?: number;
+  money?: (n: number) => string }) {
+  const [ref, seen] = useRowSeen<HTMLSpanElement>();
+  const { tip, show, hide } = useDayTip();
+  const list = useMemo(() => calMonths(days), [days]);
+  const sc = useMemo(() => calScale(days, capital, money), [days, capital, money]);
+  const at = useMemo(() => new Map(days.map((d, i) => [d.date, i])), [days]);
+  const [pick, setPick] = useState<string | null>(null);      // null: the latest month
+  const n = days.length;
+  if (!n) return null;
+  const ym = pick && list.includes(pick) ? pick : list[list.length - 1];
+  const k = list.indexOf(ym);
+  const yy = +ym.slice(0, 4), mm = +ym.slice(5, 7);
+  const last = days[n - 1].date;
+  const end = ym === last.slice(0, 7) ? +last.slice(8, 10) : new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+  const lead = (new Date(Date.UTC(yy, mm - 1, 1)).getUTCDay() + 6) % 7;     // Monday first
+  const weeks = Math.ceil((lead + end) / 7);
+  const tot = monthSum(days, ym, capital);
+  const go = (to: string) => { setPick(to); hide(); };
+  return (
+    <span ref={ref} className="dmc">
+      <span className="dmc-head">
+        {/* first in the markup, as a column filter reads a cell's first number; shown at the right */}
+        <span className={`dmc-tot ${kind(tot)}`} title={capital ? "The month's return: its days' returns added up" : "The month's net P&L"}>
+          {capital ? pct(tot, 2) : money(tot)}</span>
+        <button type="button" className="dmc-nav" disabled={k <= 0} aria-label="Previous month"
+          title={k > 0 ? `${FULL_MONTHS[+list[k - 1].slice(5, 7) - 1]} ${list[k - 1].slice(0, 4)}` : "No earlier month with a closed trade"}
+          onClick={(e) => { e.stopPropagation(); if (k > 0) go(list[k - 1]); }}>‹</button>
+        <b className="dmc-title">{`${MONTHS[mm - 1]} ${yy}`}</b>
+        <button type="button" className="dmc-nav" disabled={k >= list.length - 1} aria-label="Next month"
+          title={k < list.length - 1 ? `${FULL_MONTHS[+list[k + 1].slice(5, 7) - 1]} ${list[k + 1].slice(0, 4)}` : "No later month with a closed trade"}
+          onClick={(e) => { e.stopPropagation(); if (k < list.length - 1) go(list[k + 1]); }}>›</button>
+      </span>
+      {seen ? (
+        <span className="dmc-grid">
+          {WEEK.map((w) => <span key={w} className="dmc-wd" aria-hidden="true">{w[0]}</span>)}
+          {Array.from({ length: lead }, (_, b) => <span key={`b${b}`} aria-hidden="true" />)}
+          {Array.from({ length: end }, (_, j) => {
+            const iso = `${ym}-${String(j + 1).padStart(2, "0")}`;
+            const i = at.get(iso);
+            if (i === undefined) {
+              return <span key={iso} className="dmc-day" aria-label={`${fullDate(iso)}: no closed trade`}><span className="dmc-d">{j + 1}</span></span>;
+            }
+            const d = days[i];
+            const v = sc.text(d);
+            return (
+              <span key={iso} className={`dmc-day ${sc.shade(d)}${iso === last ? " latest" : ""}`}
+                aria-label={`${fullDate(iso)}: ${money(d.pnl)}${capital ? `, ${v}` : ""}${d.trades != null ? `, ${d.trades} trade${d.trades === 1 ? "" : "s"}` : ""}`}
+                onMouseEnter={(e) => show(i, e.currentTarget)} onMouseLeave={hide}>
+                <span className="dmc-d">{j + 1}</span>
+                <span className={`dmc-v${v.length > 7 ? " long" : ""}`}>{v}</span>
+              </span>
+            );
+          })}
+        </span>
+      ) : <span className="dmc-grid" style={{ height: 11 + weeks * 32 }} aria-hidden="true" />}
+      <DayTipCard tip={tip} days={days} capital={capital} money={money} />
+      <style jsx global>{`
+        .dmc { display: inline-flex; flex-direction: column; gap: 4px; width: 306px; vertical-align: top; text-align: left; }
+        .dmc-head { display: flex; align-items: center; gap: 5px; }
+        .dmc-title { font-size: 11px; font-weight: 800; color: var(--text); white-space: nowrap; }
+        .dmc-tot { order: 9; margin-left: auto; font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; }
+        .dmc-tot.up { color: var(--gain); }
+        .dmc-tot.down { color: var(--loss); }
+        .dmc-nav { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0;
+          border: 1px solid var(--panel-border); border-radius: 5px; background: var(--panel); color: var(--text-muted);
+          font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
+        .dmc-nav:hover:not(:disabled) { border-color: var(--panel-border-hover); color: var(--text); }
+        .dmc-nav:disabled { opacity: .35; cursor: default; }
+        /* 42px a day: every return up to "−99.99%" fits at 9px; a longer one ("+979.60%") is set at 8px */
+        .dmc-grid { display: grid; grid-template-columns: repeat(7, 42px); gap: 2px; }
+        .dmc-wd { height: 11px; font-size: 9px; font-weight: 700; line-height: 11px; color: var(--text-faint); text-align: center; }
+        .dmc-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0;
+          height: 30px; padding: 0 1px; border-radius: 5px; background: var(--canvas-soft); color: var(--text-faint);
+          font-variant-numeric: tabular-nums; cursor: default; }
+        .dmc-d { font-size: 10.5px; font-weight: 700; line-height: 1.1; }
+        .dmc-v { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; font-weight: 800;
+          line-height: 1.1; letter-spacing: -0.02em; }
+        .dmc-v.long { font-size: 8px; }
+        /* the full calendar's shades (.dcal-day), here too in case no full calendar is on the page */
+        .dmc-day.up1 { background: rgba(var(--gain-rgb), 0.22); color: var(--text); }
+        .dmc-day.up2 { background: rgba(var(--gain-rgb), 0.46); color: var(--text); }
+        .dmc-day.up3 { background: var(--gain-solid); color: var(--on-accent); }
+        .dmc-day.down1 { background: rgba(var(--loss-rgb), 0.22); color: var(--text); }
+        .dmc-day.down2 { background: rgba(var(--loss-rgb), 0.44); color: var(--text); }
+        .dmc-day.down3 { background: var(--loss-solid); color: var(--on-accent); }
+        .dmc-day.flat { background: var(--canvas-soft); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--panel-border); }
+        .dmc-day.latest { outline: 2px solid var(--text); outline-offset: -1px; }
+      `}</style>
+    </span>
+  );
+});
 
 /** What the colours mean, under a table that shows the boxes. */
 export function DayLegend() {

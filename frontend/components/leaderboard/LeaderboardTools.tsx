@@ -106,7 +106,8 @@ function cellText(td: Element | null): string {
 }
 
 const DAILY_HEAD = /^daily performance/;
-const DYNAMIC = /^(rank|#|daily performance|win days|loss days|win\/loss %)$/;
+// 13 Dec 2026: Monthly performance and Equity curve (the Delta Exchange Live Trading tables) come with Daily performance
+const DYNAMIC = /^(rank|#|daily performance|monthly performance|equity curve|win days|loss days|win\/loss %)$/;
 
 function isLeaderboard(t: HTMLTableElement): boolean {
   if (t.closest(".dbd-back, .sxp-back, [data-lbf-off]")) return false;

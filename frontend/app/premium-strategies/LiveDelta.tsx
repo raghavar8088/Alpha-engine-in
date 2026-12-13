@@ -67,12 +67,17 @@
 // days and Win/Loss % after the real results, and "View all details" under each strategy opens its day-by-day record
 // (DayByDay in its real-money mode). Read from GET /live/desk/{desk}/days (deltaDays.ts); a server without that route
 // shows the tables as before. The Premium Strategies page's copy (cols="classic") is unchanged.
+// 13 Dec 2026 (the owner's "Final strategy table layout": Daily performance, Monthly performance, Equity curve), the same
+// tables only: right after Daily performance, Monthly performance (the strategy's own trading calendar, a month at a time,
+// each closed day's return % in its tile: DayMonthCell) and Equity curve (its running closed net P&L, the full panel's
+// curve in small: EquitySpark; a click opens View all details). Both read the row's days above; nothing else changes.
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import { lbAttrs } from "../../components/leaderboard/lbRegistry";
 import DayByDay, { type DbdTarget } from "./DayByDay";
-import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
+import { DayBlock, DayCalendar, DayLegend, DayMonthCell, DayStrip, WinLossBar, dayCounts, monthCellKey, type StripDay } from "./dailyStrip";
+import { EquitySpark } from "./EquitySpark";
 import { loadRealTrades, useDeskDays } from "./deltaDays";
 import { dollars } from "./format";
 // 10 Dec 2026 (the owner): the Delta page's Main Desk sets the desks a strategy trades on from its row (addTo)
@@ -1298,6 +1303,26 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   }, [isDelta, scope, R, dd.days, s.picks]);
   const [dbd, setDbd] = useState<DbdTarget | null>(null);
   const closeDbd = useCallback(() => setDbd(null), []);
+  // a strategy's View all details, the same from its button and from its Equity curve cell (13 Dec 2026)
+  const dbdOf = (p: Pick): DbdTarget => {
+    const key = pkey(p);
+    return { id: p.acct, name: p.name,
+      // 5 Dec 2026: its trades on every book that lists it, so its return basis is the most margin it held on any
+      capital: Math.max(p.results?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0),
+      market: `${p.product}${s.title ? ` · ${s.title}` : ""}${p.history ? " · with its trades on the other books" : ""}`,
+      exportCtx: s.desk ? { source: { kind: "delta", desk: s.desk }, module: `Delta Exchange Live Trading${s.title ? ` · ${s.title}` : ""}`,
+        strategies: [{ id: key, name: p.name, market: p.product }], only: { id: key, name: p.name } } : undefined,
+      real: { load: () => loadRealTrades(s.desk!, key, bookLabel) } };
+  };
+  // the Equity curve cells are memoised, so they get one lasting handler that opens the row's latest details
+  const openRef = useRef<(key: string) => void>(() => {});
+  useEffect(() => {
+    openRef.current = (key: string) => {
+      const p = s.picks.find((x) => pkey(x) === key);
+      if (p) setDbd(dbdOf(p));
+    };
+  });
+  const openDetails = useCallback((key: string) => openRef.current(key), []);
   // the strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night): COL_ORDER[cols]
   // lays them out - the owner's order on the Delta Exchange Live Trading module, the order of 21-29 Nov elsewhere
   const heads: Record<ColGroup, ReactNode> = {
@@ -1345,6 +1370,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
     days: showDays ? (
                 <>
                   <th className="l" title="One box per IST day on which one of its real trades closed, numbered with the day of the month and read oldest to latest: green in profit after Delta's fees, red in loss, grey flat; the latest day is outlined. The latest 12 show; +N more days shows the rest.">Daily performance</th>
+                  <th className="l" title="Its own trading calendar, one month at a time: the latest month with a closed real trade first, ‹ › for the others, the month's return beside its name. A day on which one of its real trades closed shows its date and, under it, that day's net return after Delta's fees on the most margin it held at one time (the basis View all details uses), shaded green or red by its size against its biggest day; a day without one shows only its date; the latest day is outlined. Hover a day for its card. Sorts by the return of the month it shows first.">Monthly performance</th>
+                  <th className="l" title="The running total of its closed real trades' net P&L after Delta's fees, by IST close day, from 0 at its first real trade: the same curve as its full Equity curve in View all details, which the last value always equals. Open trades are not in it. Green above zero, red below. Hover the line for a day's total; click it for the full curve and its day-by-day record. Sorts by the total.">Equity curve</th>
                   <th title="Days in profit, of the days with a closed real trade">Win days</th>
                   <th title="Days in loss, of the days with a closed real trade">Loss days</th>
                   <th title="Days in profit as a share of the days with a closed real trade; the bar shows profit, flat and loss days">Win/Loss %</th>
@@ -1785,11 +1812,26 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 days: showDays ? (() => {
                     const ds = dd.days?.[key] ?? null;
                     const dc = ds ? dayCounts(ds) : null;
+                    // View all details' return basis (the most margin it held on any book that lists it) and its curve's
+                    // start (the IST day of its first real trade on any of them)
+                    const dCap = Math.max(r?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0) || undefined;
+                    const t0 = Math.min(...[r?.first_at, p.history?.first_at].filter((x): x is number => !!x));
+                    const dStart = Number.isFinite(t0) ? new Date((t0 + 19800) * 1000).toISOString().slice(0, 10) : null;
                     return (
                       <>
                         <td className="l ld-dayc" data-lb-days={dd.days ? "ready" : dd.state === "loading" ? "loading" : "error"}>
                           {ds && ds.length ? <DayStrip days={ds} max={12} capital={r?.peak_margin_usd || undefined} money={dollars} />
                             : <span className="ld-dim">{dd.days ? "no closed real trade yet" : dd.state === "error" ? "could not read" : "…"}</span>}
+                        </td>
+                        {/* 13 Dec 2026: Monthly performance and Equity curve, on View all details' basis and start */}
+                        <td className="l ld-monc" data-sort={ds && ds.length ? (monthCellKey(ds, dCap)?.toFixed(4) ?? "") : ""}>
+                          {ds && ds.length ? <DayMonthCell days={ds} capital={dCap} money={dollars} />
+                            : <span className="ld-dim">{dd.days || dd.state === "error" ? "—" : "…"}</span>}
+                        </td>
+                        <td className="l ld-eqc" data-sort={ds && ds.length ? ds.reduce((a, d) => a + d.pnl, 0).toFixed(4) : ""}>
+                          {ds && ds.length ? <EquitySpark id={key} label={`${p.acct} ${p.name}`} days={ds} start={dStart} money={dollars}
+                            onOpen={openDetails} />
+                            : <span className="ld-dim">{dd.days || dd.state === "error" ? "—" : "…"}</span>}
                         </td>
                         <td className="ld-num gain">{dc && dc.n ? dc.up : "—"}</td>
                         <td className="ld-num loss">{dc && dc.n ? dc.down : "—"}</td>
@@ -1832,13 +1874,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     {showDays ? (
                       <button type="button" className="ld-dbd"
                         title="Its day-by-day real-money P&L: the daily boxes, win and loss days, the daily table, cumulative curve, overall figures, a projection and every real trade"
-                        onClick={() => setDbd({ id: p.acct, name: p.name,
-                          // 5 Dec 2026: its trades on every book that lists it, so its return basis is the most margin it held on any
-                          capital: Math.max(r?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0),
-                          market: `${p.product}${s.title ? ` · ${s.title}` : ""}${p.history ? " · with its trades on the other books" : ""}`,
-                          exportCtx: s.desk ? { source: { kind: "delta", desk: s.desk }, module: `Delta Exchange Live Trading${s.title ? ` · ${s.title}` : ""}`,
-                            strategies: [{ id: key, name: p.name, market: p.product }], only: { id: key, name: p.name } } : undefined,
-                          real: { load: () => loadRealTrades(s.desk!, key, bookLabel) } })}>
+                        onClick={() => setDbd(dbdOf(p))}>
                         View all details
                       </button>
                     ) : null}
@@ -1885,7 +1921,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           <p className="ld-foot">
             {"Daily performance, Win days, Loss days and Win/Loss %: one box per IST day on which one of its real trades closed, that "
               + "day's net P&L after Delta's fees (the same days as Trading days); hovering a box also shows the day's return on the "
-              + "most margin the strategy held at one time (its Return % basis). View all details opens its day-by-day record and "
+              + "most margin the strategy held at one time (its Return % basis). Monthly performance is its own calendar, a month at a "
+              + "time: each day with a closed real trade shows its date and that day's return on the most margin it held on any book "
+              + "that lists it; a day without one shows only its date. Equity curve is the running total of its closed real trades' "
+              + "net P&L after fees, by IST close day, from 0 at its first real trade, the same curve as in View all details (open "
+              + "trades are not in it); click it for the full curve. View all details opens its day-by-day record and "
               + `every real trade.${dd.state === "error" ? " The days could not be read just now; they are read again with the next closed trade." : ""}`}
             <br /><DayLegend />
           </p>
@@ -2175,6 +2215,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       <style jsx global>{`
         .ld { display: flex; flex-direction: column; gap: 14px; }
         .ld .ld-strats td.ld-dayc { min-width: 150px; }
+        .ld .ld-strats td.ld-monc { min-width: 324px; }
+        .ld .ld-strats td.ld-eqc { min-width: 150px; }
         .ld .ld-res-days { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--panel-border); }
         .ld .ld-res-cal { margin-top: 16px; }
         .ld .ld-dayc .ps-pos { color: var(--gain); }
