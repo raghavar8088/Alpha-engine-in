@@ -1,0 +1,114 @@
+{
+  "video": "jCuKGC6a__0",
+  "channel": "Trader DNA",
+  "title": "🔴 5-8-13 EMA \"SCALPING\" (FULL TUTORIAL for Beginners) - One of The Best Absolute Methods for Trading",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (13 min; a generic forex / stocks / crypto video found for gold). The 'short-term' method is complete on the hourly chart: EMA 5 crossing above EMA 8 and 13, EMA 8 above 13, the Parabolic SAR dot below the candles; stop below the recent swing low with a buffer of five pips; reward at least 1:3 (mirrored for sells). The buffer is in forex pips, which this study never converts into gold prices. The 'long-term' EMA + MACD method names no timeframe ('any time frame').",
+  "gave": "an hourly EMA 5/8/13 cross with the Parabolic SAR on the trade's side, stop past the last swing plus 5 pips, at least 1:3; and a timeframe-free EMA + MACD variant",
+  "strategies": [
+    {
+      "name": "1-hour EMA 5 crossing above EMA 8 and 13 with EMA 8 over 13 and the Parabolic SAR below the candles; stop past the last swing low plus 5 pips, at least 1:3",
+      "category": "intraday",
+      "timeframes": [
+        "1h"
+      ],
+      "indicators": [
+        {
+          "name": "EMA",
+          "settings": "5, 8 and 13"
+        },
+        {
+          "name": "Parabolic SAR",
+          "settings": "not stated"
+        }
+      ],
+      "summary": "On the hourly chart, buy when EMA 5 crosses above EMA 8 and EMA 13, EMA 8 crosses above EMA 13 and the Parabolic SAR dot is below the candles; sell on the mirror image. The stop sits past the recent swing low (high) with a five-pip buffer and the reward is at least three times the risk.",
+      "long_entry": "EMA 5 crosses above EMA 13 and EMA 8, EMA 8 crosses above EMA 13, SAR dot below price: buy.",
+      "short_entry": "EMA 5 crosses below EMA 13 and EMA 8, EMA 8 crosses below EMA 13, SAR dot above price: sell.",
+      "confirmation": "The Parabolic SAR dot on the trade's side.",
+      "stop": "Below the recent swing low with a buffer of five pips (above the swing high for sells).",
+      "target": "Anything greater than 1:3.",
+      "rr": "1:3",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Assets with enough volatility.",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "'One of the best absolute methods'; no figures.",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "hourly",
+          "tag": "E",
+          "text": "The short-term method runs on the hourly chart.",
+          "quote": "this strategy will work fine in the hourly chart of any market",
+          "t": "00:03:54"
+        },
+        {
+          "kind": "entry",
+          "label": "EMA 5 cross",
+          "tag": "E",
+          "text": "EMA 5 crosses above EMA 13 and EMA 8.",
+          "quote": "the red five email line crosses above the green thirteen email line and blue eighty malign",
+          "t": "00:04:38"
+        },
+        {
+          "kind": "entry",
+          "label": "EMA 8 cross + SAR",
+          "tag": "E",
+          "text": "EMA 8 crosses above EMA 13 and the SAR dot is below the candles.",
+          "quote": "eighty m line crosses above the green thirteen email line third the parabolic sar dot appears below price candles",
+          "t": "00:05:19"
+        },
+        {
+          "kind": "stop",
+          "label": "swing + 5 pips",
+          "tag": "E",
+          "text": "Stop below the recent swing low with a five-pip buffer.",
+          "quote": "put an initial stop loss will be below the recent swing low with a buffer of five pips",
+          "t": "00:05:19"
+        },
+        {
+          "kind": "target",
+          "label": "1:3 or more",
+          "tag": "E",
+          "text": "Reward anything greater than 1:3.",
+          "quote": "an appropriate risk reward ratio tends to be anything greater than one three",
+          "t": "00:05:19"
+        },
+        {
+          "kind": "entry",
+          "label": "sell SAR",
+          "tag": "E",
+          "text": "Sells need the SAR dot above the candles.",
+          "quote": "third the parabolic sar dot appears above price candles",
+          "t": "00:06:01"
+        },
+        {
+          "kind": "stop",
+          "label": "sell stop",
+          "tag": "E",
+          "text": "Sell stop above the recent swing high with a five-pip buffer.",
+          "quote": "put an initial stop loss will be above the recent swing high with a buffer of five pips",
+          "t": "00:06:01"
+        }
+      ],
+      "gaps": [
+        "The five-pip buffer is in forex pips: never converted into a gold price in this study.",
+        "The Parabolic SAR settings (TradingView's 0.02 / 0.02 / 0.2 is the plain reading).",
+        "How close together the two EMA crosses must come.",
+        "How the swing low is found."
+      ],
+      "similar_existing": [
+        "XI-02",
+        "7oSP-o5fWaY"
+      ],
+      "similar_note": "XI-02 is a 30-minute EMA 5/8/13 with a close beyond all three and 1:2; this one is hourly with the Parabolic SAR and 1:3 - different timeframe, filter and target."
+    }
+  ]
+}

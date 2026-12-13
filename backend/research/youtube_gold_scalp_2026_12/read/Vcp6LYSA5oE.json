@@ -1,0 +1,253 @@
+{
+  "video": "Vcp6LYSA5oE",
+  "channel": "Trading Learners",
+  "title": "Gold Scalping for Beginners! Master This 2-Candle Liquidity Sweep Strategy | XAUUSD",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (27 min, Hindi auto-captions, romanised; the first two minutes are a broker advert). Gold 1-minute: mark the previous day's high and low. Below the low, after red candles, the first green candle raises the alert and the next green candle whose BODY closes above the first green's high is bought at its close (a third green with no red in between may do it, if it clears both earlier candles; a wick break or a red candle in between voids it). Stop below the lower of the green candle and the red candle before it; target the swing high from which the fall began. Above the high it mirrors with two red candles. After a trade, the next one needs a new low (high) to break, and re-entries forming only $10-15 past the new low are avoided ('at least $20-25'). Two losses end the day (three if a trade has won). Partial exits at a judged liquidity are left to the trader.",
+  "gave": "a 1-minute previous-day high / low sweep with a two-candle body break, stop past the two candles, target the swing the move came from; new-low re-entries at least $20 past; two losses end the day",
+  "strategies": [
+    {
+      "name": "Gold 1-minute previous-day low (high) sweep: two green (red) candles in a row, the second's body closing past the first's high (low); stop past the lower (higher) of the first candle and the one before it; target the swing the move came from",
+      "category": "scalping",
+      "timeframes": [
+        "1d",
+        "1m"
+      ],
+      "indicators": [
+        {
+          "name": "Previous day high / low",
+          "settings": "the previous daily candle"
+        }
+      ],
+      "summary": "Mark the previous day's high and low. When price trades below the low, wait for the first green candle, then buy when the next green candle's body closes above the first green's high (a third green may do it if no red came between and it clears both earlier candles). The stop goes below the lower of the first green and the red candle before it; the target is the swing high the fall started from. Above the previous high, sell the mirror with two red candles. After each trade the next one needs the market to break the newest low (high) first, at least $20-25 beyond it. Two losses end the day; with a winner, three.",
+      "long_entry": "Price below the previous day's low; the first green candle; the next green candle closes with its body above that candle's high: buy at the close.",
+      "short_entry": "Price above the previous day's high; the first red candle; the next red candle closes with its body below that candle's low: sell at the close.",
+      "confirmation": "Two candles of the new colour in a row with a body break (no wick-only break, no opposite candle between).",
+      "stop": "Below the lower of the first green candle and the red candle before it (above the higher of the first red and the green before it).",
+      "target": "The swing high (low) from which the move into the level started.",
+      "rr": "not stated",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "A sweep of the previous day's high or low.",
+      "avoid": "Re-entries only $10-15 past a new low or high; a wick-only break; a red (green) candle between the two.",
+      "reentry": "After a trade, only below the newest low (above the newest high), at least $20-25 beyond it.",
+      "max_trades": "Two losses end the day; after a winning or part-booked trade, three losses.",
+      "risk_rules": "Partial exits at a clear liquidity (judged).",
+      "claims": "150-500 pip examples; '$1,000-2,000' on a live trade.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "previous day",
+          "tag": "E",
+          "text": "On the daily chart, mark the previous candle's low and high.",
+          "quote": "delee kaa chaart kholanaa hai de kaa gold kaa de kaa chaart aur jo isakee preeviyas kaindal hai bas usakaa lo maark kar",
+          "t": "00:02:46"
+        },
+        {
+          "kind": "setup",
+          "label": "two cases",
+          "tag": "E",
+          "text": "A trade comes only when price goes above the high or below the low.",
+          "quote": "to apan kee tred aporchunitee kab banegee jab ye oopar jaae aur jab ye neeche jaae",
+          "t": "00:03:29"
+        },
+        {
+          "kind": "entry",
+          "label": "first green",
+          "tag": "E",
+          "text": "Below the level, the first green candle raises the alert.",
+          "quote": "is leval ke neeche ke baad jaane ke jaise hee pahalee green kaindal banatee hai",
+          "t": "00:03:29"
+        },
+        {
+          "kind": "entry",
+          "label": "next green",
+          "tag": "E",
+          "text": "Enter when the next green candle breaks its high.",
+          "quote": "aur jaise hee jaise hee agalee green kaindal isakaa haaee brek karatee",
+          "t": "00:03:29"
+        },
+        {
+          "kind": "entry",
+          "label": "body break",
+          "tag": "E",
+          "text": "The break must be by the body.",
+          "quote": "haaee matalab brek karatee matalab bodee brek karanaa chaahie",
+          "t": "00:04:14"
+        },
+        {
+          "kind": "filter",
+          "label": "wick only",
+          "tag": "E",
+          "text": "A wick-only break is not entered.",
+          "quote": "ye brek naheen kar rahee hai ye isakaa vik brek kar rahaa hai to is kes men aapako entree naheen lenaa hai",
+          "t": "00:04:55"
+        },
+        {
+          "kind": "entry",
+          "label": "sell side",
+          "tag": "E",
+          "text": "Above the high, wait for a red candle and mark its low.",
+          "quote": "to aapako bas kuchh naheen karanaa hai vet karanaa hai red aane kaa",
+          "t": "00:05:35"
+        },
+        {
+          "kind": "stop",
+          "label": "first candle",
+          "tag": "E",
+          "text": "The stop goes below the green candle.",
+          "quote": "bas yah jo do green kaindal hai naa to isakee jo yah vaalee green kaindal hai naa to isake neeche",
+          "t": "00:06:17"
+        },
+        {
+          "kind": "stop",
+          "label": "candle before",
+          "tag": "E",
+          "text": "For higher accuracy, below the low of the red candle just before.",
+          "quote": "to aap kyaa karenge ki isake jast pahale vaalee jo red kaindal hogee isake lo ke neeche esael lagaa denge",
+          "t": "00:06:59"
+        },
+        {
+          "kind": "stop",
+          "label": "lower of the two",
+          "tag": "E",
+          "text": "The stop goes below whichever of the two is lower.",
+          "quote": "matalab esael sabase in donon men se sabase neeche jo ho usake neeche esael hogaa",
+          "t": "00:18:11"
+        },
+        {
+          "kind": "target",
+          "label": "swing",
+          "tag": "E",
+          "text": "The target is that day's swing high or swing low.",
+          "quote": "teepee apan kaa hogaa us din kaa sving haaee yaa phir sving lo",
+          "t": "00:07:44"
+        },
+        {
+          "kind": "target",
+          "label": "where the fall began",
+          "tag": "E",
+          "text": "The swing high is where the market started falling.",
+          "quote": "sving haaee jo apan kaa men taaraget hogaa sving haaee idhar se maarket giranaa chaaloo huaa hai",
+          "t": "00:18:56"
+        },
+        {
+          "kind": "exit",
+          "label": "partials",
+          "tag": "E",
+          "text": "Keep partial exits in mind.",
+          "quote": "aapako paarshiyal pojeeshan egjit karane kaa hameshaa dhyaan rakhanaa hai",
+          "t": "00:11:15"
+        },
+        {
+          "kind": "reentry",
+          "label": "new low",
+          "tag": "E",
+          "text": "Mark the lowest point; trade again only when the market goes below it with the same criteria.",
+          "quote": "jo tumane sabase loest maark kiyaa hai usako maark kar lenaa hai aur jab maarket usake neeche chale jaae aur phir se sem kraaiteriyaa dikhaae",
+          "t": "00:13:18"
+        },
+        {
+          "kind": "reentry",
+          "label": "every new low",
+          "tag": "E",
+          "text": "Each new low must break before the next trade.",
+          "quote": "to har baar ek lo banegaa ye tootegaa phir nayaa lo banegaa ye tootegaa to lo nae lo ke neeche tred lenee hai",
+          "t": "00:15:12"
+        },
+        {
+          "kind": "limit",
+          "label": "two losses",
+          "tag": "E",
+          "text": "After two losses, no more trades that day.",
+          "quote": "jab bhee tumhaaraa do los ho jaae",
+          "t": "00:15:12"
+        },
+        {
+          "kind": "limit",
+          "label": "three losses",
+          "tag": "E",
+          "text": "With a winning or part-booked trade, three losses are allowed.",
+          "quote": "par ek men tumane ek men tumane prophit kiyaa yaa phir paarshiyal prophit kiyaa hai to tum teen loses aphord kar sakate ho",
+          "t": "00:15:12"
+        },
+        {
+          "kind": "timeframe",
+          "label": "1 minute",
+          "tag": "E",
+          "text": "The trades are taken on the 1-minute chart.",
+          "quote": "aur 1 minat ke chaart men aae hain",
+          "t": "00:15:56"
+        },
+        {
+          "kind": "entry",
+          "label": "close",
+          "tag": "E",
+          "text": "Wait for the close.",
+          "quote": "tumako klojing kaa vet karanaa hai",
+          "t": "00:16:38"
+        },
+        {
+          "kind": "entry",
+          "label": "consecutive",
+          "tag": "E",
+          "text": "Two green candles in a row; a red one in between voids it.",
+          "quote": "beech men koee red kaindal aae to tred naheen lenaa hai",
+          "t": "00:17:21"
+        },
+        {
+          "kind": "entry",
+          "label": "third candle",
+          "tag": "E",
+          "text": "With no red between, a third green breaking the high is also valid.",
+          "quote": "beech men koee red naheen aur isakee teesaree kaindal teesaree kaindal jo hai isakaa haaee brek kar de to ye ye bhee ek vailid entree hai",
+          "t": "00:18:56"
+        },
+        {
+          "kind": "entry",
+          "label": "clears both",
+          "tag": "E",
+          "text": "A third candle counts only if it breaks both earlier candles' levels.",
+          "quote": "tabhee vailid hai ki jo pahale kee do kaindal hai in donon ke leval ko ye jo teesaree kaindal hai brek kar de",
+          "t": "00:24:03"
+        },
+        {
+          "kind": "filter",
+          "label": "daily low",
+          "tag": "E",
+          "text": "Below the daily low itself, even within $10, the trade can be taken.",
+          "quote": "to delee lo yaad rakhanaa delee lo ke neeche agar 10 10 dolar se neeche koee dikkat naheen tab tum tred le sakate ho",
+          "t": "00:21:11"
+        },
+        {
+          "kind": "filter",
+          "label": "new-low distance",
+          "tag": "E",
+          "text": "A re-entry forming only $10-15 from the new low is avoided.",
+          "quote": "usake agar sirph 10-15 dolar ke aasapaas tred ban rahaa hai to vo lo ekyooresee usako avoid karo",
+          "t": "00:21:11"
+        },
+        {
+          "kind": "filter",
+          "label": "$20-25",
+          "tag": "E",
+          "text": "Take new trades only about $20-25 beyond.",
+          "quote": "to kam se kam 20-25 dolar ke aasapaas hee jo naee tred hai naa vo lenaa theek hai",
+          "t": "00:21:51"
+        }
+      ],
+      "gaps": [
+        "Which swing is 'the swing the fall began from' is judged on the chart.",
+        "How far below the candle the stop goes.",
+        "Where the partial exits go ('a clear liquidity') and what happens when the far target is not reached.",
+        "The re-entry distance is a range ($20-25, and $10-15 to avoid); where the new low sits after an untaken bounce.",
+        "The day boundary of the daily candle."
+      ],
+      "similar_existing": [],
+      "similar_note": "No other book here trades a previous-day high / low sweep with a two-candle body break."
+    }
+  ]
+}

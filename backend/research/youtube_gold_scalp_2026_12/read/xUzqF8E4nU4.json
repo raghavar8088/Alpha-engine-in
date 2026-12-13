@@ -1,0 +1,126 @@
+{
+  "video": "xUzqF8E4nU4",
+  "channel": "Dream Trader Kuldip",
+  "title": "3-Candle Breakout Strategy 🔥 | 1 Minute Trading Strategy | Gold & Forex",
+  "language": "hi",
+  "verdict": "incomplete",
+  "why": "Read in full (16 min, Hindi auto-captions, romanised). Gold 1-minute: three candles of one colour in a row; mark the third candle's low (high) and enter as soon as it breaks (or on a candle close - the second option), stop at the third candle's high (low). There is no exit rule: trail the stop 'as far as your strength reaches', move it to cost once the market moves 'a little', and '30 or 40 pips is enough' - in pips, which this study never converts into a gold price.",
+  "gave": "a 1-minute three-same-colour-candle breakout with the stop at the third candle's other end; no exit rule",
+  "strategies": [
+    {
+      "name": "Gold 1-minute three red (green) candles in a row, sell (buy) the break of the third candle's low (high); stop at its high (low); exit not stated",
+      "category": "scalping",
+      "timeframes": [
+        "1m"
+      ],
+      "indicators": [],
+      "summary": "On the 1-minute chart, after three red candles in a row mark the third candle's low; when it breaks, sell with the stop at the third candle's high. Three green candles mirror it: buy the break of the third candle's high, stop at its low. No break, no trade. The exit is a trailed stop and break-even after a small move, with no levels given.",
+      "long_entry": "Three green candles in a row; the third candle's high breaks: buy.",
+      "short_entry": "Three red candles in a row; the third candle's low breaks: sell.",
+      "confirmation": "The break of the third candle's extreme (or a candle close beyond it).",
+      "stop": "The third candle's high (sells) or low (buys).",
+      "target": "not stated",
+      "rr": "not stated",
+      "trailing": "Trail the stop 'as far as you can' (no method).",
+      "breakeven": "Stop to cost once the market moves up 'a little'.",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Trending rallies.",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "'70-80% accuracy'; 70-150 pip examples.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "three candles",
+          "tag": "E",
+          "text": "Trade the breakout of three candles, not of the first candle.",
+          "quote": "kyonki isamen ham pahalee kaindal par naheen balki teen kaindal ke brekaaaut pe tred karane vaale hain",
+          "t": "00:00:07"
+        },
+        {
+          "kind": "timeframe",
+          "label": "1 minute",
+          "tag": "E",
+          "text": "A simple 1-minute three-candle breakout.",
+          "quote": "aaj kee is veediyo men main aapako 1 minat taaim phrem kee ek sinpal teen kaindal brekaaaut kee",
+          "t": "00:00:07"
+        },
+        {
+          "kind": "filter",
+          "label": "no break",
+          "tag": "E",
+          "text": "Three green candles whose high never breaks: no entry.",
+          "quote": "lekin yahaan pe is cheej kaa haaee brekaaaut naheen huaa to ham log yahaan pe entree naheen le sakate",
+          "t": "00:03:41"
+        },
+        {
+          "kind": "entry",
+          "label": "third low",
+          "tag": "E",
+          "text": "Mark the third candle's low.",
+          "quote": "1 2 3 yah thard kaindal kaa ham log yahaan pe lo maark kar lenge",
+          "t": "00:04:24"
+        },
+        {
+          "kind": "stop",
+          "label": "third high",
+          "tag": "E",
+          "text": "Sell on the break; the stop is the third candle's high.",
+          "quote": "ham log yahaan pe entree banaa lenge sel saaid kee aur hamaaraa stop los hogaa thard kaindal kaa haaee",
+          "t": "00:04:24"
+        },
+        {
+          "kind": "stop",
+          "label": "buy stop",
+          "tag": "E",
+          "text": "For buys the stop is the third candle's low.",
+          "quote": "thard kaindal kaa lo yahaan pe lo stop los rahegaa",
+          "t": "00:08:02"
+        },
+        {
+          "kind": "exit",
+          "label": "trail",
+          "tag": "E",
+          "text": "Trail the stop and ride further.",
+          "quote": "aap log jaake yahaan pe stop los ko trel karate hue aage tak bhee leke jaa sakate hain",
+          "t": "00:05:10"
+        },
+        {
+          "kind": "breakeven",
+          "label": "to cost",
+          "tag": "E",
+          "text": "Move the stop to cost and sit in the rally.",
+          "quote": "stop los ko kost pe kar denaa hai aur sinpalee aapako railee men baithanaa hai",
+          "t": "00:10:06"
+        },
+        {
+          "kind": "entry",
+          "label": "close or break",
+          "tag": "E",
+          "text": "Enter either on the close or on the break.",
+          "quote": "yaa to isakee klojing par entree lenge yaa to brekau par",
+          "t": "00:12:10"
+        },
+        {
+          "kind": "target",
+          "label": "30-40 pips",
+          "tag": "E",
+          "text": "Covering even 30 or 40 pips is enough.",
+          "quote": "agar aap logon ne yahaan pe 30 peep yaa phir 40 peep bhee kavar kar lie",
+          "t": "00:09:24"
+        }
+      ],
+      "gaps": [
+        "No exit rule: the trail has no method, break-even comes after 'a little', and '30-40 pips is enough' is in pips - never converted into a gold price in this study.",
+        "Whether a fourth same-colour candle restarts the count, and how long the break may take.",
+        "Entry on the break or on a candle close (two options).",
+        "No session (one example starts at 7-8 in the morning)."
+      ],
+      "similar_existing": [],
+      "similar_note": "not stated"
+    }
+  ]
+}

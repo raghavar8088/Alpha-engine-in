@@ -1,0 +1,86 @@
+{
+  "video": "Frisv97BlS0",
+  "channel": "trader misterius",
+  "title": "Scalping 1 Menit – Scalping Gold M1 Menggunakan Rsi Heiken Ashi | Backtest 100x eps 18",
+  "language": "id",
+  "verdict": "complete",
+  "why": "Read in full (8 min, Indonesian captions). Entry, stop (latest swing) and target (1:2) are stated on gold 1-minute, but the signals come from two TradingView community scripts whose formulas are not given: 'RSI Primed' by ChartPrime (RSI 14 drawn as Heikin Ashi candles, its colour change out of oversold/overbought) and 'Trend Indicator A-V2' by dziwne (EMA 25, smoothing 25, blue/red). Held until the scripts' published code can be ported exactly.",
+  "gave": "a 1-minute gold RSI-Heikin-Ashi colour turn out of oversold/overbought with a community trend line's colour, stop at the last swing, 1:2",
+  "strategies": [
+    {
+      "name": "Gold 1-minute RSI Primed (14) Heikin Ashi candle turning green out of oversold (red out of overbought) with Trend Indicator A-V2 (25/25) on that side; stop at the last swing, 1:2",
+      "category": "scalping",
+      "timeframes": [
+        "1m"
+      ],
+      "indicators": [
+        {
+          "name": "RSI Primed (ChartPrime, community)",
+          "settings": "Heikin Ashi style, length 14, auto MA off"
+        },
+        {
+          "name": "Trend Indicator A-V2 (dziwne, community)",
+          "settings": "EMA, period 25, smoothing 25"
+        }
+      ],
+      "summary": "Buy when the community trend line is blue, the RSI Primed Heikin Ashi candles have reached oversold and turn from red to green, and the price candle is bullish; enter after it closes, stop at the latest swing low, target 1:2. Sells mirror it.",
+      "long_entry": "Trend Indicator A-V2 blue; RSI Primed HA candle in oversold turns red to green; price candle bullish; enter after it closes.",
+      "short_entry": "Trend line red; RSI Primed HA candle in overbought turns green to red; price candle bearish; enter after it closes.",
+      "confirmation": "The price candle in the trade's colour.",
+      "stop": "At the latest swing low (high).",
+      "target": "1:2.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "No trading from 30 minutes before relevant news.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Their 100-trade backtest: 58% winners, +74R (their result).",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "1-min gold",
+          "tag": "E",
+          "text": "Gold on the 1-minute chart with RSI Heikin Ashi.",
+          "quote": "scalping 1 menit scalping gold m1 menggunakan rsi heiken ashi",
+          "t": "00:00:00"
+        },
+        {
+          "kind": "setup",
+          "label": "RSI Primed",
+          "tag": "E",
+          "text": "The RSI is ChartPrime's 'RSI Primed' community script.",
+          "quote": "ketikkan rsi primed dan pilih rsi primed dari chartprime",
+          "t": "00:00:00"
+        },
+        {
+          "kind": "entry",
+          "label": "HA colour turn",
+          "tag": "E",
+          "text": "In oversold, wait for the RSI Heikin Ashi candle to turn from red to green.",
+          "quote": "tunggu hingga candlestick heikin ashi berubah dari warna merah menjadi warna hijau",
+          "t": "00:02:54"
+        },
+        {
+          "kind": "stop",
+          "label": "swing + 1:2",
+          "tag": "E",
+          "text": "Stop at the latest swing low; take profit 1:2.",
+          "quote": "Tempatkan stop loss pada swing low terbaru. Kemudian tempatkan take profit dengan menggunakan RR 1:2",
+          "t": "00:03:36"
+        }
+      ],
+      "gaps": [
+        "The two community scripts' formulas (RSI Primed's Heikin Ashi candles, Trend Indicator A-V2) are not given.",
+        "The oversold / overbought levels of RSI Primed.",
+        "How the swing is found."
+      ],
+      "similar_existing": [],
+      "similar_note": "Not compared: held for the scripts' code."
+    }
+  ]
+}

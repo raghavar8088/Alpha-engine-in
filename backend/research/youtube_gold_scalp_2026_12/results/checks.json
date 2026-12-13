@@ -12,7 +12,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 2.4
+   "seconds": 2.9
   },
   "GS04-1": {
    "signals": 1155,
@@ -25,7 +25,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 1.8
+   "seconds": 2.0
   },
   "GS07-1": {
    "signals": 30163,
@@ -38,7 +38,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 7.7
+   "seconds": 9.1
   },
   "GS08-1": {
    "signals": 1018,
@@ -51,7 +51,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 1.0
+   "seconds": 1.2
   },
   "GS14-1": {
    "signals": 396,
@@ -64,7 +64,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 1.8
+   "seconds": 2.1
   },
   "GS16-1": {
    "signals": 28858,
@@ -77,7 +77,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 11.3
+   "seconds": 11.7
   },
   "GS17-1": {
    "signals": 839,
@@ -91,7 +91,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 3.8
+   "seconds": 4.1
   },
   "GS18-1": {
    "signals": 376,
@@ -104,7 +104,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 1.1
+   "seconds": 1.2
   },
   "GS19-1": {
    "signals": 224,
@@ -117,7 +117,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 0.8
+   "seconds": 1.0
   },
   "GS24-1": {
    "signals": 3054,
@@ -130,7 +130,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 3.1
+   "seconds": 3.9
   },
   "GS26-1": {
    "signals": 521,
@@ -144,7 +144,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 2.4
+   "seconds": 3.0
   },
   "GS33-1": {
    "signals": 76,
@@ -157,7 +157,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 0.7
+   "seconds": 0.9
   },
   "GS34-1": {
    "signals": 183,
@@ -170,7 +170,7 @@
    "conservative_fills": 1,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 0.7
+   "seconds": 0.8
   },
   "GS35-1": {
    "signals": 68,
@@ -196,7 +196,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 3.8
+   "seconds": 6.9
   },
   "GS51-1": {
    "signals": 2855,
@@ -209,7 +209,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 2.7
+   "seconds": 9.7
   },
   "GS93-1": {
    "signals": 515,
@@ -222,7 +222,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 0.7
+   "seconds": 3.0
   },
   "GS95-1": {
    "signals": 188,
@@ -235,7 +235,7 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 2.1
+   "seconds": 5.1
   },
   "GS96-1": {
    "signals": 1305,
@@ -248,7 +248,164 @@
    "conservative_fills": 0,
    "lookahead_ok": true,
    "fill_problems": 0,
-   "seconds": 0.7
+   "seconds": 0.8
+  },
+  "GS101-1": {
+   "signals": 252,
+   "trades": 244,
+   "reasons": {
+    "stop": 154,
+    "target": 69,
+    "time": 21
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 2.1
+  },
+  "GS103-1": {
+   "signals": 1516,
+   "trades": 1062,
+   "reasons": {
+    "target": 265,
+    "stop": 748,
+    "time": 49
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 8.6
+  },
+  "GS104-1": {
+   "signals": 13768,
+   "trades": 2992,
+   "reasons": {
+    "target": 740,
+    "stop": 2244,
+    "time": 8
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 5.9
+  },
+  "GS105-1": {
+   "signals": 57,
+   "trades": 53,
+   "reasons": {
+    "stop": 35,
+    "time": 12,
+    "target": 1,
+    "be_stop": 5
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "GS108-1": {
+   "signals": 2454,
+   "trades": 2272,
+   "reasons": {
+    "stop": 1709,
+    "target": 533,
+    "time": 30
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 2.5
+  },
+  "GS112-1": {
+   "signals": 566,
+   "trades": 442,
+   "reasons": {
+    "target": 110,
+    "stop": 276,
+    "time": 56
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 1.4
+  },
+  "GS117-1": {
+   "signals": 96,
+   "trades": 81,
+   "reasons": {
+    "target": 47,
+    "stop": 34
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "GS119-1": {
+   "signals": 478,
+   "trades": 458,
+   "reasons": {
+    "target": 154,
+    "stop": 260,
+    "time": 29,
+    "exit_signal": 15
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.6
+  },
+  "GS120-1": {
+   "signals": 119,
+   "trades": 119,
+   "reasons": {
+    "stop": 41,
+    "time": 65,
+    "target": 13
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.2
+  },
+  "GS121-1": {
+   "signals": 50,
+   "trades": 50,
+   "reasons": {
+    "target": 11,
+    "stop": 39
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.3
+  },
+  "GS125-1": {
+   "signals": 120,
+   "trades": 118,
+   "reasons": {
+    "stop": 102,
+    "time": 7,
+    "target": 9
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 0.9
+  },
+  "GS127-1": {
+   "signals": 10677,
+   "trades": 1175,
+   "reasons": {
+    "stop": 678,
+    "target": 204,
+    "be_stop": 289,
+    "time": 4
+   },
+   "conservative_fills": 0,
+   "lookahead_ok": true,
+   "fill_problems": 0,
+   "seconds": 3.9
   }
  },
  "problems": {}

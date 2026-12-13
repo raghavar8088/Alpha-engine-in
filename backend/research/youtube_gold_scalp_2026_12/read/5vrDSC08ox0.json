@@ -1,0 +1,180 @@
+{
+  "video": "5vrDSC08ox0",
+  "channel": "Qazi Forex Tips",
+  "title": "Gold Scalping Strategy on the 5-Minute Chart with Stochastic RSI | Urdu/Hindi",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (23 min, Urdu/Hindi auto-captions, romanised). Gold only: regular divergence between price and the Stochastic RSI (K 3, D 3, length 14). The first indicator swing must be at 80 or above (20 or below for buys) and the second must not be below 50 (above 50 for buys); enter after the candle on which the blue K line crosses the orange D line, and if the second swing is above 80 wait for K to close back below 80 (above 20). Stop a little past the extreme between the two swings plus the spread, at least 15 pips (a stop under 10 pips is widened to 15); target 2.5 times the stop. Trade 12:00-21:00 Pakistan time only (London open to the New York session's first three hours). The minimum stop is in pips, which this study never converts into a gold price, and the swings are picked by eye (a 'major swing' is defined in another video).",
+  "gave": "a 5-minute Stochastic RSI regular divergence (first swing past 80/20, second not past 50) entered on the K/D cross; stop past the swing extreme, at least 15 pips; target 2.5 times the stop",
+  "strategies": [
+    {
+      "name": "Gold 5-minute Stochastic RSI regular divergence: first swing past 80 (20), second not below (above) 50, entry on the K/D cross; stop past the extreme, at least 15 pips; target 2.5 x the stop",
+      "category": "scalping",
+      "timeframes": [
+        "5m"
+      ],
+      "indicators": [
+        {
+          "name": "Stochastic RSI",
+          "settings": "K 3, D 3, length 14 (default)"
+        }
+      ],
+      "summary": "Mark two swings on price and the matching swings on the Stochastic RSI. A sell needs a regular bearish divergence - price higher, indicator lower - with the first indicator swing at 80 or above and the second not below 50; sell after the candle on which K crosses below D, and when the second swing is above 80 wait for K to close below 80. Buys mirror it with 20 and 50. Stop a little beyond the extreme between the two swings plus the spread, never less than 15 pips; target 2.5 times the stop. Only from 12:00 to 21:00 Pakistan time.",
+      "long_entry": "Price makes a lower low while the Stochastic RSI makes a higher low, the first swing at or below 20 and the second not above 50; after the candle on which K crosses above D (and K is back above 20): buy.",
+      "short_entry": "Price makes a higher high while the Stochastic RSI makes a lower high, the first swing at or above 80 and the second not below 50; after the candle on which K crosses below D (and K is back below 80): sell.",
+      "confirmation": "The K line crossing the D line; K closing back inside 80 (20) when the second swing is beyond it.",
+      "stop": "A little beyond the highest (lowest) point between the two swings, plus the spread; at least 15 pips.",
+      "target": "2.5 times the stop.",
+      "rr": "1:2.5",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Equal risk on every trade, 1-2% of the account.",
+      "session": "12:00-21:00 Pakistan time (London open to the first three hours of New York).",
+      "market_conditions": "Active sessions.",
+      "avoid": "Slow or ranging markets; a second swing beyond 50 on the wrong side.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "1-2% equal risk per trade.",
+      "claims": "'A priceless gift'; 'all my strategies are profitable' with equal risk; no figures.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "Stochastic RSI",
+          "tag": "E",
+          "text": "Stochastic RSI at its default settings: K 3, D 3, length 14.",
+          "quote": "inaput men k3d3 isee jo lenth hai vah 14 yah dipholt seting rakhane ke baad aapane isako oke kar denaa hai",
+          "t": "00:02:05"
+        },
+        {
+          "kind": "setup",
+          "label": "regular divergence",
+          "tag": "E",
+          "text": "The strategy combines the two into regular divergence.",
+          "quote": "to isalie in donon ko kanbaain karake ek stretajee banaaee hai mainne regular daayavarjens kee",
+          "t": "00:02:45"
+        },
+        {
+          "kind": "session",
+          "label": "Pakistan time",
+          "tag": "E",
+          "text": "Trade only from 12:00 to 21:00 Pakistan time.",
+          "quote": "aapane isako paakistaanee vakt ke mutaabik subah 12:00 se raat 9:00 baje tak",
+          "t": "00:03:25"
+        },
+        {
+          "kind": "session",
+          "label": "London to New York",
+          "tag": "E",
+          "text": "That is London open to the first three hours of the New York session.",
+          "quote": "jab landan seshan opan hotaa hai use vakt se lekar nyooyork seshan ke pahale teen ghante yaanee kee 9:00 baje tak",
+          "t": "00:03:25"
+        },
+        {
+          "kind": "filter",
+          "label": "no slow market",
+          "tag": "E",
+          "text": "Used in a slow or ranging market it can lose.",
+          "quote": "aapane jab maarket slo ho renj men ho agar isako aplaaee kiyaa to aapako laash ho sakataa hai",
+          "t": "00:04:06"
+        },
+        {
+          "kind": "entry",
+          "label": "divergence",
+          "tag": "E",
+          "text": "Price rising while the indicator falls is regular divergence.",
+          "quote": "praais chaart ke oopar praais oopar jaa rahee hai oopar kee taraph lekin see par praais oopar se neeche kee taraph e rahee hai",
+          "t": "00:06:09"
+        },
+        {
+          "kind": "entry",
+          "label": "K/D cross",
+          "tag": "E",
+          "text": "Enter when the blue line crosses the orange line.",
+          "quote": "jab yah jo bloo laain hai yah kros karen orenj laain ko tab hamane intree lenee hai",
+          "t": "00:07:45"
+        },
+        {
+          "kind": "filter",
+          "label": "second swing",
+          "tag": "E",
+          "text": "The second swing must not be below the 50 level.",
+          "quote": "lekin yah jo 50 kaa leval hai isase neeche naheen honaa chaahie",
+          "t": "00:08:42"
+        },
+        {
+          "kind": "filter",
+          "label": "second swing",
+          "tag": "E",
+          "text": "A second swing below 50 is not traded.",
+          "quote": "50 ke leval se neeche agar doosaraa sving banataa hai to usako ham tred naheen karenge",
+          "t": "00:09:29"
+        },
+        {
+          "kind": "filter",
+          "label": "first swing",
+          "tag": "E",
+          "text": "The first swing must be at 80 or above, or below 20.",
+          "quote": "e tee yaa e tee se oopar honaa chaahie yaa 20 se neeche honaa chaahie",
+          "t": "00:09:29"
+        },
+        {
+          "kind": "entry",
+          "label": "back below 80",
+          "tag": "E",
+          "text": "If the second swing is above 80, wait for the blue line to close below 80.",
+          "quote": "80 se oopar hai to ham vet karenge kee yah jo blooprint apanaa bloo jo laain hai isakee yah 80 se neeche kloj ho tab hamane intree lenee hai",
+          "t": "00:09:29"
+        },
+        {
+          "kind": "stop",
+          "label": "past the extreme",
+          "tag": "E",
+          "text": "The stop goes a little above the highest point, adding the spread.",
+          "quote": "haaeeest point yah to isase ham thoraa saa oopar rakhenge yah yaad rakhie spred kaa dipharens aapane aid",
+          "t": "00:10:09"
+        },
+        {
+          "kind": "stop",
+          "label": "15-pip minimum",
+          "tag": "E",
+          "text": "A stop under 10 pips is widened to at least 15 pips.",
+          "quote": "agar aapakaa esael 10 tips se kam ban rahaa hai to aapane usako khud edajast karanaa hai 15 peps minimam aapane usakaa rakhanaa hai",
+          "t": "00:10:50"
+        },
+        {
+          "kind": "target",
+          "label": "2.5 x stop",
+          "tag": "E",
+          "text": "The target is two and a half times the stop.",
+          "quote": "kahaan pe rakhanaa hai teepee rakhane ke lie ham usakaa dhaaee gunaa karenge jitanaa hamaaraa esael hogaa",
+          "t": "00:11:33"
+        },
+        {
+          "kind": "stop",
+          "label": "buy stop",
+          "tag": "E",
+          "text": "For buys, a little below the lowest point between the two points.",
+          "quote": "is point se is point ke daramiyaan loest point ab ye hai to ham isase thoraa neeche rakhenge",
+          "t": "00:13:47"
+        },
+        {
+          "kind": "entry",
+          "label": "back above 20",
+          "tag": "E",
+          "text": "For buys, wait for the line to come back into the 20 range.",
+          "quote": "ham isako 20 kee renj men daakhil hone kaa vet karenge",
+          "t": "00:17:27"
+        }
+      ],
+      "gaps": [
+        "The minimum stop (15 pips, widened when under 10) is in pips: never converted into a gold price in this study.",
+        "The timeframe is spoken where the captions break; the title says the 5-minute chart.",
+        "Which swings count is judged by eye; a 'major swing' is defined in another video, and a single swing is sometimes used.",
+        "How far past the extreme 'a little' is, and the spread.",
+        "How far apart the two swings may be."
+      ],
+      "similar_existing": [],
+      "similar_note": "No other book in this study trades a Stochastic RSI divergence with 80/50 swing rules."
+    }
+  ]
+}

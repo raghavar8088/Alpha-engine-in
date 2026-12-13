@@ -996,6 +996,24 @@ YGS_STRATEGIES = YGS_STRATEGIES + YGS_SET07
 YGS_SET.update({_r[0]: 7 for _r in YGS_SET07})
 for _sid, _name, _ch, _mkts in YGS_SET07:
     ACCOUNTS.append(_a(_sid, YGS, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
+YGS_SET08 = (
+    ('GS101-1', 'Gold 5-minute EMA 35/65 trend, a retest of the EMA band, Stochastic (24, 3, 3) signal line in 75-95 (5-25) with %K below (above) it, the Parabolic SAR flipping above (below) and a candle of that colour; in after it closes, stop at the SAR, half at 1.5R, rest at 2R', 'trader misterius', ('XAUUSD',)),
+    ('GS103-1', 'Gold 1-minute CCI (20) divergence at a lower low (higher high), then EMA 5 and 8 crossing EMA 13 into a 5 > 8 > 13 stack (13 > 8 > 5) and a candle of that colour; in after it closes, stop at the last swing, 1:2', 'Forex Strategy Explorer', ('XAUUSD',)),
+    ('GS104-1', 'Gold 1-minute EMA 9 above EMA 21 and price above the session VWAP, a pullback to the EMA 9 holding above the VWAP, a bullish candle; buy stop above its high, stop below the pullback, 1:1.5 (mirrored)', 'Modern Scalping', ('XAUUSD',)),
+    ('GS105-1', 'Gold 15-minute sweep of the 07:00-08:30 New York range on the side the previous 13:30 price vs its 20-day EMA allows, the sweep candle or one of the next two closing red (green); stop entry past it, stop past its other end, 6R, break-even at 2R', 'Transparent Fx Academy', ('XAUUSD',)),
+    ('GS108-1', "Gold 1-minute Heikin Ashi EMA 9/27 crossover box: a candle forming clear of the crossover candle's box, then a close beyond that candle; stop at that candle, 1:2", 'The Trading Pinnacle', ('XAUUSD',)),
+    ('GS112-1', "Gold 5-minute EMA 9 crossing EMA 21 with the 15-minute price over (under) a rising (falling) EMA 21, a pullback to the EMA 9 and a bullish (bearish) engulfing there; stop past the pullback's swing, 1:2", 'Trade With Navtej', ('XAUUSD',)),
+    ('GS117-1', 'Gold 15-minute Asian range (Tokyo open to Frankfurt open): after the first close beyond its high (low), a limit back at that edge; stop past the candle that made it, 1:1; written off at 10:00 New York', 'A.C.T. Forex', ('XAUUSD',)),
+    ('GS119-1', "Gold 15-minute EMA 9/21 cross, in at the next candle's open; stop 1 ATR, target 1.5 ATR, else out when the EMAs cross back", 'Shaw Trading Room', ('XAUUSD',)),
+    ('GS120-1', 'Gold New York 15-minute opening range (09:30-09:45): the first 5-minute close outside it, stop on the far side, 2R; one trade a day, none after 12:00, out at 12:00', 'Emanuele Calcina', ('XAUUSD',)),
+    ('GS121-1', 'Gold 1-minute three red (green) candles each touching the lower (upper) Bollinger band, then a fourth candle whose body engulfs all three; in at its close, stop one tick past it, 1:2', 'FX Playbook', ('XAUUSD',)),
+    ('GS125-1', "Gold 1-minute previous-day low (high) sweep: two green (red) candles, the second's body closing past the first's high (low); stop past the lower (higher) of the first candle and the one before it; target the swing the move came from; two losses end the day", 'Trading Learners', ('XAUUSD',)),
+    ('GS127-1', 'Gold 1-minute $10 level breakaway: two closes outside the $1 box of a touched $10 level with the 1/5/15/60-minute candles agreeing, a limit at the box edge for 15 candles; stop $3, stop to entry at $3, out at $6', 'Beyond the Markets', ('XAUUSD',)),
+)
+YGS_STRATEGIES = YGS_STRATEGIES + YGS_SET08
+YGS_SET.update({_r[0]: 8 for _r in YGS_SET08})
+for _sid, _name, _ch, _mkts in YGS_SET08:
+    ACCOUNTS.append(_a(_sid, YGS, _name, _ch, *[(YC2_BOOK_MARKET.get(_m, _m), "V0") for _m in _mkts]))
 # Version 2 (backend/research/youtube_v2_2026_11, 29 Nov - 1 Dec 2026): the owner's 100-channel Indian list
 # (list G; batch 1 = channels 1-25), each video read from its captions with the Trading Video Lab and every
 # complete method written as exact rules (cards/<video>.txt: E stated in the video with its time, A assumed),

@@ -1,0 +1,178 @@
+{
+  "video": "VSGwjYyIR_U",
+  "channel": "The Trading Pinnacle",
+  "title": "Best Gold 1 Minute Super Scalping Setup💎Grow Small Acount Easily | 95% Accuracy Explained.",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (10 min, Hindi auto-captions, romanised). Gold 1-minute Heikin Ashi chart with EMA 9 and EMA 27. Do not enter on the crossover itself: mark the crossover candle with a box, wait for a candle that forms outside the box without touching it (not even with its wick), and enter when the next candle closes beyond that candle; a setup with no such close fails. Stop at the previous candle (first option; or the box), target 1:2 at first, then whatever the momentum gives with a trail that is not defined.",
+  "gave": "a 1-minute Heikin Ashi EMA 9/27 crossover box: a candle clear of the box, then a close beyond it; stop at the previous candle, 1:2",
+  "strategies": [
+    {
+      "name": "Gold 1-minute Heikin Ashi EMA 9/27 crossover box: a candle clear of the crossover candle's box, then a close beyond that candle; stop at the previous candle, target 1:2",
+      "category": "scalping",
+      "timeframes": [
+        "1m"
+      ],
+      "indicators": [
+        {
+          "name": "EMA",
+          "settings": "9 and 27"
+        },
+        {
+          "name": "Heikin Ashi candles",
+          "settings": "chart type"
+        }
+      ],
+      "summary": "Switch the 1-minute chart to Heikin Ashi and add EMA 9 and EMA 27. When EMA 9 crosses EMA 27, mark that crossover candle with a box instead of entering. Wait for a candle that forms completely outside the box on the crossover's side without touching it, wick included; when the next candle closes beyond that candle, enter. The stop goes at the previous candle (or at the box); take 1:2 at first and let momentum run with a trail.",
+      "long_entry": "EMA 9 crosses above EMA 27; box the crossover candle; a candle forms above the box without touching it; the next candle closes above that candle: buy.",
+      "short_entry": "EMA 9 crosses below EMA 27; box the crossover candle; a candle forms below the box without touching it; a candle breaks below that candle's low: sell.",
+      "confirmation": "The untouched candle beyond the box and the close beyond it.",
+      "stop": "At the previous candle (first option), or at the box's low (high).",
+      "target": "1:2 at first, then as much as the momentum gives.",
+      "rr": "1:2",
+      "trailing": "Trail with the momentum after 1:2 (no method given).",
+      "breakeven": "not stated",
+      "sizing": "0.01-0.05 lots for accounts under $100.",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "A crossover candle so large that no candle clears its box.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "'95% accuracy', 'the stop loss will not hit', 1:5 to 1:10 shown on hand-picked examples.",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "1 minute",
+          "tag": "E",
+          "text": "The timeframe is 1 minute.",
+          "quote": "taaim phrem phrends 1 minat kaa rahegaa",
+          "t": "00:00:50"
+        },
+        {
+          "kind": "setup",
+          "label": "Heikin Ashi",
+          "tag": "E",
+          "text": "Change the candles to Heikin Ashi.",
+          "quote": "sabase pahale aapako yahaan kaindal men aake aur isako haikan aarasee men chenj kar lenaa hai",
+          "t": "00:00:50"
+        },
+        {
+          "kind": "setup",
+          "label": "EMA 9 / 27",
+          "tag": "E",
+          "text": "One EMA at 27, the first at 9.",
+          "quote": "isako 27 rakhanaa aur pharst vaale ko naain rakhanaa",
+          "t": "00:01:30"
+        },
+        {
+          "kind": "entry",
+          "label": "crossover",
+          "tag": "E",
+          "text": "EMA 9 crossing EMA 27 is the golden crossover.",
+          "quote": "jab hamaaraa 9 emae aur 27 eeemae isako kros karegaa to yah hogaa hamaaraa goldan krosaovar",
+          "t": "00:02:13"
+        },
+        {
+          "kind": "entry",
+          "label": "not at once",
+          "tag": "E",
+          "text": "Do not enter immediately on the crossover.",
+          "quote": "bat hamen yahaan par imeedietalee phrends entree plaan naheen karanee",
+          "t": "00:02:13"
+        },
+        {
+          "kind": "entry",
+          "label": "box",
+          "tag": "E",
+          "text": "Mark the 1-minute crossover candle with a box.",
+          "quote": "jis kaindal men krosaovar milaa hai us 1 minat kee kaindal ko aapako is boks se maark kar lenaa hai",
+          "t": "00:02:13"
+        },
+        {
+          "kind": "entry",
+          "label": "outside the box",
+          "tag": "E",
+          "text": "Wait for a candle outside the box that does not touch it.",
+          "quote": "ab aapako vet kyaa karanaa hai ki is boks ke baahar hamaaree koee kaindal bane jo is boks",
+          "t": "00:02:13"
+        },
+        {
+          "kind": "entry",
+          "label": "no wick touch",
+          "tag": "E",
+          "text": "Its wick must not touch the box either.",
+          "quote": "usakee vik bhee boks ko tach naheen karanee chaahie phrends",
+          "t": "00:02:57"
+        },
+        {
+          "kind": "entry",
+          "label": "close beyond",
+          "tag": "E",
+          "text": "Enter when the next candle closes above that candle.",
+          "quote": "ab jab hamen koee aisee kaindal mil jaaegee usase nekst kaindal jab is kaindal ke oopar klojing de degee vahaan par phrends hamaaree entree plaan hogee",
+          "t": "00:02:57"
+        },
+        {
+          "kind": "stop",
+          "label": "previous candle",
+          "tag": "E",
+          "text": "Stop at the previous candle, or at the box.",
+          "quote": "stop los aap phrends preeviyas kaindal kaa bhee rakh sakate ho yaa phir is boks tak kaa bhee rakh sakate ho",
+          "t": "00:02:57"
+        },
+        {
+          "kind": "target",
+          "label": "1:2",
+          "tag": "E",
+          "text": "Take 1:2 at the start.",
+          "quote": "taaraget jo aap staarting men loge phrends 1:2 loge",
+          "t": "00:02:57"
+        },
+        {
+          "kind": "exit",
+          "label": "momentum",
+          "tag": "E",
+          "text": "After that capture whatever the momentum gives.",
+          "quote": "den usake baad momentam men jitanaa mil jaaegaa aap utanaa kaipchar karoge",
+          "t": "00:02:57"
+        },
+        {
+          "kind": "filter",
+          "label": "failed setup",
+          "tag": "E",
+          "text": "No candle closing beyond the box: the setup failed.",
+          "quote": "agar aap is vaalee kaindal ko ej e boks maark karate to dekho kyaa koee bhee nekst kaindal isake neeche klojing dee naheen dee",
+          "t": "00:03:40"
+        },
+        {
+          "kind": "entry",
+          "label": "sell break",
+          "tag": "E",
+          "text": "Sells: no break of that candle's low, no entry.",
+          "quote": "is vaalee kaindal kaa kisee ne lo hee brek naheen karaa to yahaan par bhee hamaaree tred men entree plaan naheen hogee",
+          "t": "00:04:24"
+        },
+        {
+          "kind": "exit",
+          "label": "trail",
+          "tag": "E",
+          "text": "Take at least 1:2-1:3 and trail.",
+          "quote": "taaraget aap minimam 1:2 1:3 lete hue isako trel karate hue jaaoge",
+          "t": "00:05:06"
+        }
+      ],
+      "gaps": [
+        "How long a setup stays alive after the crossover.",
+        "Whether only the very next candle may close beyond the untouched candle; 'above this candle' is read as above its high (sells: below its low).",
+        "The trail after 1:2 has no method.",
+        "'At least $23' of stop is said once on one example (likely $2-3); no rule.",
+        "Whether the box and stop use the Heikin Ashi or the real candle's prices (the chart shows Heikin Ashi)."
+      ],
+      "similar_existing": [
+        "bipFpBbNUOo"
+      ],
+      "similar_note": "Row 51 is a 2-minute Heikin Ashi trade on the EMA 50 with RSI; this one is a 1-minute EMA 9/27 crossover box - different."
+    }
+  ]
+}

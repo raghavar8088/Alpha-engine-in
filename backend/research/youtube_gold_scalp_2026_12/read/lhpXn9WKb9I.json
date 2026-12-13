@@ -1,0 +1,110 @@
+{
+  "video": "lhpXn9WKb9I",
+  "channel": "trader misterius",
+  "title": "Scalping Gold 1 Menit – Scalping XAUUSD 1 Menit Super Akurat - Backtest",
+  "language": "id",
+  "verdict": "complete",
+  "why": "Read in full (8 min, Indonesian auto-captions). Entry, stop (the last low / high) and target (1:2) are stated on gold 1-minute, but both signals come from TradingView community scripts whose code is not given: 'Trend Alert' (set to 1 hour) as the trend filter and 'Range Filter Buy and Sell 5min' (range multiplier 5) for the signal. Held until their published code can be ported exactly.",
+  "gave": "a 1-minute gold Range Filter buy/sell signal taken with a 1-hour Trend Alert colour and a candle of that colour, stop at the last swing, 1:2",
+  "strategies": [
+    {
+      "name": "Gold 1-minute Range Filter (multiplier 5) buy (sell) signal with the 1-hour Trend Alert green (red) and a candle of that colour; stop at the last low (high), 1:2",
+      "category": "scalping",
+      "timeframes": [
+        "1m",
+        "1h"
+      ],
+      "indicators": [
+        {
+          "name": "Trend Alert (community)",
+          "settings": "resolution 1 hour"
+        },
+        {
+          "name": "Range Filter Buy and Sell 5min (community)",
+          "settings": "range multiplier 5"
+        }
+      ],
+      "summary": "Buy when the Range Filter prints a buy signal, the 1-hour Trend Alert shows a bullish trend and the candle is bullish; enter after it closes, stop at the last low, target 1:2. Sells mirror it.",
+      "long_entry": "Range Filter buy signal; Trend Alert green; a bullish candle closes: buy.",
+      "short_entry": "Range Filter sell signal; Trend Alert red; a bearish candle closes: sell.",
+      "confirmation": "Trend Alert's colour and the candle's colour.",
+      "stop": "At the last low (high).",
+      "target": "1:2.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Their test: 32 signals, 22 targets, 69% winners (their result).",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "1-min gold",
+          "tag": "E",
+          "text": "Gold on the 1-minute chart.",
+          "quote": "strategi scalping 1 menit pada trading gold atau Exa USD",
+          "t": "00:00:02"
+        },
+        {
+          "kind": "filter",
+          "label": "Trend Alert",
+          "tag": "E",
+          "text": "The 'Trend Alert' community script is the trend filter.",
+          "quote": "ketikkan trend alert kemudian pilih saja indikator trend alert dari Creator",
+          "t": "00:01:26"
+        },
+        {
+          "kind": "filter",
+          "label": "1-hour",
+          "tag": "E",
+          "text": "Trend Alert's resolution is set to 1 hour.",
+          "quote": "ganti pilihan pada race MT menjadi 1 hour",
+          "t": "00:01:26"
+        },
+        {
+          "kind": "entry",
+          "label": "Range Filter",
+          "tag": "E",
+          "text": "The signal comes from the 'Range Filter Buy and Sell 5min' script.",
+          "quote": "kemudian ketikkan range Filter byy and sell 5 menit",
+          "t": "00:02:51"
+        },
+        {
+          "kind": "entry",
+          "label": "buy signal",
+          "tag": "E",
+          "text": "A Range Filter buy signal must be confirmed before buying.",
+          "quote": "jika muncul tanda buy dari indikator range filter maka kita harus mengkonfirmasi bahwa itu adalah tanda sinyal buy yang valid",
+          "t": "00:04:11"
+        },
+        {
+          "kind": "entry",
+          "label": "confirmations",
+          "tag": "E",
+          "text": "Trend Alert bullish and a bullish candle.",
+          "quote": "juga menunjukkan tanda trend bullish konfirmasi terakhir pastikan candlestick yang terbentuk adalah candlestick bulis",
+          "t": "00:04:51"
+        },
+        {
+          "kind": "stop",
+          "label": "last low + 1:2",
+          "tag": "E",
+          "text": "Stop at the last low; take profit 1:2.",
+          "quote": "tempatkan stop loss pada load terakhir dan kemudian gunakan target take profit menggunakan RR 1 Bing 2",
+          "t": "00:04:51"
+        }
+      ],
+      "gaps": [
+        "The two community scripts' code (Trend Alert, Range Filter Buy and Sell 5min) is not given.",
+        "How the last low / high is found."
+      ],
+      "similar_existing": [],
+      "similar_note": "Not compared: held for the scripts' code (row 40 of the owner's list uses the same Trend Alert script)."
+    }
+  ]
+}

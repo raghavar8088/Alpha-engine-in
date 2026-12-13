@@ -1,0 +1,50 @@
+{
+  "video": "NTsX5oLF40U",
+  "channel": "Shaw Trading Room",
+  "title": "I Tested a Gold Scalping Strategy 182 Times on XAUUSD — Real Results, No Hype",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (7 min). Every rule is stated: gold 15-minute EMA 9/21 cross (buy the cross up, sell the cross down) at the next candle's open, stop 1 ATR from entry, target 1.5 ATR, else out on the cross back, one trade at a time. The three changes at the end (longs only, a session filter, a 2 ATR target) are ideas to test, not the rules.",
+  "gave": "a gold 15-minute EMA 9/21 cross at the next open, stop 1 ATR, target 1.5 ATR, out on the opposite cross",
+  "strategies": [
+    {
+      "name": "Gold 15-minute EMA 9/21 cross, in at the next candle's open; stop 1 ATR, target 1.5 ATR, else out when the EMAs cross back",
+      "category": "intraday",
+      "timeframes": ["15m"],
+      "indicators": [
+        {"name": "EMA", "settings": "9 and 21"},
+        {"name": "ATR", "settings": "length not stated"}
+      ],
+      "summary": "On gold's 15-minute chart, buy when EMA 9 crosses above EMA 21 and sell when it crosses below, entering at the next candle's open. The stop is one ATR from the entry and the target one and a half ATR; if neither is hit, the trade closes when the averages cross back. One trade at a time.",
+      "long_entry": "EMA 9 crosses above EMA 21: buy at the open of the next candle.",
+      "short_entry": "EMA 9 crosses below EMA 21: sell at the open of the next candle.",
+      "confirmation": "not stated",
+      "stop": "One ATR from the entry.",
+      "target": "One and a half ATR from the entry (1:1.5).",
+      "rr": "1:1.5",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "0.01 lot (1 ounce) in his figures.",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "One trade at a time.",
+      "max_trades": "One open trade at a time.",
+      "risk_rules": "not stated",
+      "claims": "His test: 182 trades, 40.1% winners, about break-even before costs and a loss after a realistic spread (his result, not ours).",
+      "rules": [
+        {"kind": "setup", "label": "15-min EMAs", "tag": "E", "text": "Gold 15-minute chart with EMA 9 and EMA 21.", "quote": "Gold, 15 minute chart, two exponential moving averages, the fast one, nine periods, and the slow one, 21 periods", "t": "00:00:02"},
+        {"kind": "entry", "label": "cross up", "tag": "E", "text": "Buy when EMA 9 crosses above EMA 21.", "quote": "When the nine crosses above the 21, I buy", "t": "00:00:02"},
+        {"kind": "entry", "label": "cross down", "tag": "E", "text": "Sell when it crosses below; enter at the next candle's open.", "quote": "it crosses below, I sell. Entry at the open of the next candle", "t": "00:00:43"},
+        {"kind": "stop", "label": "1 ATR", "tag": "E", "text": "Stop 1 ATR from entry, target 1.5 ATR.", "quote": "Stop loss one ATR below entry, target one and a half ATR above", "t": "00:00:43"},
+        {"kind": "exit", "label": "cross back", "tag": "E", "text": "If neither stop nor target is hit, exit when the EMAs cross back; one trade at a time.", "quote": "If neither the stop nor the target gets hit, I exit when the averages cross back, one trade at a time", "t": "00:00:43"}
+      ],
+      "gaps": [
+        "The ATR's length (TradingView's default 14 is the plain reading) and which bar's ATR sets the stop.",
+        "No session, trade cap or break-even."
+      ],
+      "similar_existing": ["XI-05", "GS24-1"],
+      "similar_note": "XI-05 is a 15-minute EMA 9/30 re-cross with an EMA 200 filter and GS24-1 a 1-minute EMA 9/21 re-cross after a correction; this one takes every 9/21 cross on 15 minutes with ATR stop and target and an exit on the cross back - different."
+    }
+  ]
+}

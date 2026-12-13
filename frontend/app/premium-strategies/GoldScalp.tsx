@@ -217,7 +217,7 @@ function Detail({ s, account, books, onOpen, ctl }: { s: G50Strategy; account?: 
     <div className="g50-detail" id={`gsc-${s.id}`}>
       <div className="g50-dhead">
         <div>
-          <div className="g50-dtitle">{`${s.id} · ${s.version} · ${CATS[s.category] ?? s.category} · list row ${s.row} · set ${s.set}`}</div>
+          <div className="g50-dtitle">{`${s.id} · ${s.version} · ${CATS[s.category] ?? s.category} · ${SEARCH_SETS.has(s.set) ? "search row" : "list row"} ${s.row} · set ${s.set}`}</div>
           <div className="g50-dname">{s.name}</div>
           <div className="g50-dim">
             {s.channel}{" · "}
@@ -349,21 +349,26 @@ const COLS: Col[] = [
 // ── the owner's list, set by set: every row's outcome ─────────────────────────────────────────────────────────────
 
 const OUTCOME: Record<GSCRow["status"], string> = { coded: "Coded here", on_desk: "Already on the desk", not_coded: "Not coded" };
+// Sets of videos our own YouTube search found (set 8 on: the owner's "I want more gold scalping strategies, search in the
+// youtube", 13 Dec 2026), counted apart from the owner's list.
+const SEARCH_SETS = new Set(G50_META.sets.filter((x) => x.source === "search").map((x) => x.set));
 
 function ListTable({ rows, byId, booksById, onOpen, pick }: {
   rows: GSCRow[]; byId: Record<string, Account>; booksById: Record<string, Book[]>; onOpen?: OpenFn; pick: (sid: string) => void;
 }) {
   const sets = Array.from(new Set(rows.map((r) => r.set))).sort((a, b) => a - b);
   const missing = rows.filter((r) => !r.video).length;
+  const listN = rows.filter((r) => !SEARCH_SETS.has(r.set)).length;
+  const searchN = rows.length - listN;
   return (
     <details className="g50-sec g50-wide" open>
-      <summary>{`The owner's list, set by set (${rows.length} of ${G50_META.listSize} rows${rows.length < G50_META.listSize ? " so far" : ""}${missing ? `; ${missing} with no video found` : ""})`}</summary>
+      <summary>{`The owner's list, set by set (${listN} of ${G50_META.listSize} rows${listN < G50_META.listSize ? " so far" : ""}${missing ? `; ${missing} with no video found` : ""})${searchN ? `, then ${searchN} more videos from our own YouTube search` : ""}`}</summary>
       {sets.map((n) => {
         const st = G50_META.sets.find((x) => x.set === n);
         return (
           <div key={n} className="gsc-set">
             <div className="g50-glabel">
-              {`Set ${n} · ${st?.channels ?? "—"} channels · ${st?.rows ?? 0} rows · ${st?.coded ?? 0} coded · ${st?.onDesk ?? 0} already on the desk · ${st?.notCoded ?? 0} not coded`}
+              {`Set ${n}${st?.source === "search" ? ` · ${st.label || "YouTube search"}` : ""} · ${st?.channels ?? "—"} channels · ${st?.rows ?? 0} rows · ${st?.coded ?? 0} coded · ${st?.onDesk ?? 0} already on the desk · ${st?.notCoded ?? 0} not coded`}
               {st?.paperStart ? ` · paper from ${istTime(st.paperStart)} IST` : ""}
             </div>
             <table className="g50-tbl">
@@ -449,11 +454,14 @@ export default function GoldScalp({ summary, onOpen }: { summary: Summary | null
   const notCodedRows = GSC_ROWS.filter((r) => r.status === "not_coded").length;
   const noVideoRows = GSC_ROWS.filter((r) => !r.video).length;
   const uncodedSets = m.sets.filter((s) => !s.coded).map((s) => s.set);
+  const listSets = m.sets.filter((s) => s.source !== "search");
+  const searchSets = m.sets.filter((s) => s.source === "search");
+  const listRowsN = GSC_ROWS.filter((r) => !SEARCH_SETS.has(r.set)).length;
   return (
     <>
       <GlassPanel title="Gold scalping list — Version 2" note={`${G50.length} coded · paper trading · ₹10 lakh each (₹${(G50.length * 10 / 100).toFixed(1)} crore)`}>
         <p className="g50-intro">
-          {`The owner's list of ${m.listSize} gold scalping videos from 65 YouTube channels, read in sets of about ten channels (${m.sets.length} sets: ${GSC_ROWS.length} of ${m.listSize} rows${GSC_ROWS.length < m.listSize ? " so far" : ""}${noVideoRows ? `; ${noVideoRows} row${noVideoRows > 1 ? "s" : ""} with no video found` : ""}). Each video was read in full from its captions (a video without captions from a Whisper transcript of its audio; a multi-hour live stream from its first 30 minutes and every passage a search for rules found). `}
+          {`The owner's list of ${m.listSize} gold scalping videos from 65 YouTube channels, read in sets of about ten channels (${listSets.length} sets: ${listRowsN} of ${m.listSize} rows${listRowsN < m.listSize ? " so far" : ""}${noVideoRows ? `; ${noVideoRows} row${noVideoRows > 1 ? "s" : ""} with no video found` : ""}).${searchSets.length ? ` Then, when the owner asked for more, our own YouTube search: ${searchSets.map((s) => `set ${s.set}, ${s.rows} videos from ${s.channels} channels (${s.label || "YouTube search"})`).join("; ")}, each a video no earlier collection had read.` : ""} Each video was read in full from its captions (a video without captions from a Whisper transcript of its audio; a multi-hour live stream from its first 30 minutes and every passage a search for rules found). `}
           {`${G50.length} complete methods are coded here; ${onDeskRows} videos were already paper trading as an earlier collection's strategy and are linked to it, not booked twice; ${notCodedRows} were not coded, each with its reason (no stop or exit, several exits with no default, order-flow data or a closed-source indicator the desk lacks, a TradingView community script whose code could not be read, a stop given only in pips, captions that cannot be quoted, no timeframe). `}
           {`A method is coded only when its video states an entry, a stop and an exit; each is written as exact rules (version v1), every stated rule linked to its moment in the video and every gap we filled marked as our assumption.`}
         </p>

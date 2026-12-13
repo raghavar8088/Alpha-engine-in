@@ -46,11 +46,15 @@ def main() -> None:
     L = ["# Gold scalping list: report", "",
          f"Written by `gsc_report.py` on {meta['built']} from the package's own files; nothing is typed by hand.", "",
          f"The owner's list holds {meta['listSize']} videos. It is read in sets of about ten channels; "
-         f"{len(meta['sets'])} set(s) so far.", ""]
-    L += ["## Sets", "", "| Set | List rows | Channels | Coded here | Already a book | Not coded | Paper from |",
-          "|---|---|---|---|---|---|---|"]
+         f"{sum(1 for s in meta['sets'] if s.get('source') != 'search')} set(s) so far."
+         + "".join(f" Set {s['set']} is not from the list: {s['rows']} videos the study's own YouTube search found "
+                   f"({s['label'] or 'YouTube search'}), read and coded under the same rules."
+                   for s in meta["sets"] if s.get("source") == "search"), ""]
+    L += ["## Sets", "", "| Set | From | List rows | Channels | Coded here | Already a book | Not coded | Paper from |",
+          "|---|---|---|---|---|---|---|---|"]
     for s in meta["sets"]:
-        L.append(f"| {s['set']} | {s['rows']} | {s['channels']} | {s['coded']} | {s['onDesk']} | {s['notCoded']} | "
+        src = s.get("label") or "YouTube search" if s.get("source") == "search" else "the owner's list"
+        L.append(f"| {s['set']} | {src} | {s['rows']} | {s['channels']} | {s['coded']} | {s['onDesk']} | {s['notCoded']} | "
                  f"{s['paperStart'] or 'not set'} |")
     L += ["", "## Every list row", "",
           "| Set | Row | Channel | Video | Outcome |", "|---|---|---|---|---|"]

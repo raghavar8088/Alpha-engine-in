@@ -3,7 +3,9 @@
 On 10 Dec 2026 the owner gave a list of 100 gold scalping videos (65 channels; titles, channels and lengths, no
 links) and asked for them to be read in sets of ten channels: extract each complete method exactly, code it, test it,
 and paper trade it on its own Rs 10 lakh account in the gold module's Version 2 tab, with its own switch and a master
-switch. Set 1 is deployed before set 2 is read.
+switch. Set 1 is deployed before set 2 is read. On 13 Dec 2026 the owner asked for more ("I want more gold scalping
+strategies, search in the youtube, get videos, analyse videos, extract"): set 8 comes from the study's own YouTube
+search, not from the list, and follows the same rules.
 
 For set 2 on, the owner asked to skip the backtest ("do not do the backtest, skip the backtesting", 10 Dec 2026):
 the strategies are read, coded, checked for look-ahead and fills, and paper traded; the app shows them not ranked.
@@ -37,12 +39,18 @@ Gold Trading.
     twice;
   - `not_coded`: its verdict (incomplete, ambiguous, blocked or a reserve) and the reason.
 - Each set trades from its own start (`catalogue/starts.json`, the desk's `settings.YGS_STARTS`), flat at the start.
+- **Set 8 (13 Dec 2026) is a YouTube search, not the owner's list.** `gsc_search.mjs` ran 55 YouTube searches in two
+  waves (`catalogue/search_w1.json`, `search_w2.json`: worded apart from the YouTube 50 / 100 studies' searches, plus
+  newest-first ones) and kept 377 videos of 4-60 minutes that no study had picked or read (`registry/covered.json`,
+  4,619 videos, rebuilt first). 30 of them, from 26 channels, were picked by hand and became rows 101-130 of
+  `catalogue/list.tsv` (`catalogue/picks_set8.tsv`). `catalogue/set8.json` carries `"source": "search"`, so the
+  app counts the owner's 100 rows apart from the search's.
 
 ## How a list row becomes a strategy
 
 | Step | Script | Output |
 |---|---|---|
-| 1. Find each listed video on YouTube: title and channel search, confirmed by length and chapter times | `gsc_find.mjs`, `gsc_meta.mjs` | `catalogue/find_set<N>.json`, `catalogue/list.tsv` |
+| 1. Find each listed video on YouTube: title and channel search, confirmed by length and chapter times (set 8: search YouTube for new videos instead) | `gsc_find.mjs`, `gsc_meta.mjs` (set 8: `gsc_search.mjs`) | `catalogue/find_set<N>.json`, `catalogue/list.tsv` (set 8: `catalogue/search_w<N>.json`, `catalogue/picks_set8.tsv`) |
 | 2. Mark videos an earlier study already read or booked | `gsc_covered.py` | `registry/covered.json`, `registry/gold_books.txt` |
 | 3. Save captions (no media); a video with no captions is transcribed from its audio (Whisper) | `gsc_fetch.mjs` | the Trading Video Lab's evidence folder |
 | 4. Video details from the Lab's saved manifests | `gsc_videos.py` | `catalogue/videos.json` |
@@ -122,3 +130,18 @@ Sets 3-7 add:
   times a day on the check window against the video's 3-4 signals for that reason.
 - **Volume:** GS95-1's low-volume rule reads Delta's traded volume on the desk; the check data's hourly volume can
   only change at the hour, so the check-window count understates it.
+
+Set 8 adds:
+
+- **Not backtested:** the owner's standing ask; the look-ahead and fill checks pass for all twelve (GS101-1, GS103-1,
+  GS104-1, GS105-1, GS108-1, GS112-1, GS117-1, GS119-1, GS120-1, GS121-1, GS125-1, GS127-1).
+- **Pips:** rows 102 (a minimum stop of 15 pips) and 129 (a five-pip buffer under the swing low) are complete but give
+  part of the stop only in forex pips, so they are reserves.
+- **TradingView community scripts:** rows 106 (RSI Primed by ChartPrime) and 115 (Trend Alert) are complete but signal
+  from community scripts whose code is not given: held as "script source needed", like rows 36-45.
+- **Trade count:** the 1-minute methods, read literally, trade often on the check window: GS104-1 about 25 a day (its
+  video's 'sideways around VWAP' and 'tangled EMAs' filters are judged by eye and are not coded) and GS108-1 about 19
+  a day, each with at most one trade per EMA cross (an A rule); GS127-1 about 10 and GS103-1 about 9. No filter was
+  added to slow them.
+- **Generic videos:** rows 128 and 129 are general forex / stocks / crypto lessons the search found for gold; they are
+  read like the others.

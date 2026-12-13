@@ -1,0 +1,235 @@
+{
+  "video": "JQuNjniUUzk",
+  "channel": "trader misterius",
+  "title": "Scalping Terbaik Menggunakan EMA + Stochastic –  Scalping Forex, Gold atau XAUUSD Dan Crypto",
+  "language": "id",
+  "verdict": "complete",
+  "why": "Read in full (11 min, Indonesian auto-captions). On gold 5-minute: the EMA 35 / EMA 65 order gives the trend; a retest of the EMA 35-65 area, the Stochastic (24, 3, 3) signal line in the 75-95 sell area (5-25 buy area; past 95 / below 5 cancels), %K crossing below (above) %D, the Parabolic SAR flipping above (below) the candles and a bearish (bullish) candle; enter after it closes, stop at the SAR dot, TP1 at 1:1.5 and TP2 at 1:2.",
+  "gave": "a 5-minute gold EMA 35/65 pullback with a Stochastic (24,3,3) 75-95 / 5-25 turn and a Parabolic SAR flip; stop at the SAR, TP1 1.5R, TP2 2R",
+  "strategies": [
+    {
+      "name": "Gold 5-minute EMA 35/65 trend, a retest of the EMA band, Stochastic (24,3,3) turning in its 75-95 (5-25) zone and the SAR flipping; in after a candle of that colour, stop at the SAR, half at 1.5R, rest 2R",
+      "category": "scalping",
+      "timeframes": [
+        "5m"
+      ],
+      "indicators": [
+        {
+          "name": "EMA",
+          "settings": "35 and 65 (Moving Average Ribbon)"
+        },
+        {
+          "name": "Stochastic",
+          "settings": "%K 24, %K smoothing 3, %D smoothing 3; zones 5-25 and 75-95"
+        },
+        {
+          "name": "Parabolic SAR",
+          "settings": "TradingView default"
+        }
+      ],
+      "summary": "Sell only while EMA 35 is below EMA 65: wait for price to retest the EMA 35-65 area, the Stochastic signal line to enter the 75-95 sell area, %K to cross below %D, the Parabolic SAR to flip above the candles and a bearish candle; sell after it closes. The stop is at the SAR dot; TP1 is 1.5 times the risk and TP2 twice. A signal line above 95 cancels the sell setup. Buys mirror it (5-25 area; below 5 cancels).",
+      "long_entry": "EMA 35 > EMA 65; a retest of the EMA area; Stochastic signal line in 5-25; %K crosses above %D; SAR flips below the candles; a bullish candle closes: buy.",
+      "short_entry": "EMA 35 < EMA 65; a retest of the EMA area; signal line in 75-95; %K crosses below %D; SAR flips above; a bearish candle closes: sell.",
+      "confirmation": "The SAR flip and a candle in the trade's colour.",
+      "stop": "At the Parabolic SAR dot.",
+      "target": "TP1 at 1:1.5, TP2 at 1:2.",
+      "rr": "1:1.5 and 1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "Cancel the buy setup if the signal line falls below 5; cancel the sell setup above 95.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "Keep money management.",
+      "claims": "'Very good accuracy'; no figures.",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "5-min gold",
+          "tag": "E",
+          "text": "Gold on the 5-minute chart.",
+          "quote": "kami akan menggunakan cara scalping 5 menit ini menggunakan pair gold atau XA USD 5 menit",
+          "t": "00:00:44"
+        },
+        {
+          "kind": "setup",
+          "label": "EMA 65",
+          "tag": "E",
+          "text": "The second moving average is an EMA of 65.",
+          "quote": "dan kemudian atur leng Ema menjadi 65",
+          "t": "00:02:12"
+        },
+        {
+          "kind": "setup",
+          "label": "trend",
+          "tag": "E",
+          "text": "EMA 35 above EMA 65 marks a bullish trend.",
+          "quote": "jika ma35 berada di atas ma65 maka itu adalah tanda trend bolish",
+          "t": "00:02:12"
+        },
+        {
+          "kind": "setup",
+          "label": "Stochastic",
+          "tag": "E",
+          "text": "Stochastic %K length 24, %K smoothing 3 (%D smoothing 3).",
+          "quote": "ganti angka presenten leng menjadi 24 kemudian ganti angka presenka smooting menjadi tig",
+          "t": "00:03:39"
+        },
+        {
+          "kind": "setup",
+          "label": "bands",
+          "tag": "E",
+          "text": "Upper band 95, lower band 5.",
+          "quote": "band menjadi 95 setelah itu ganti juga angka pada lower band menjadi l",
+          "t": "00:04:21"
+        },
+        {
+          "kind": "setup",
+          "label": "lines 25/75",
+          "tag": "E",
+          "text": "Horizontal lines at 25 and 75.",
+          "quote": "setelah itu masukkan garis horizontal kedua dan kemudian atur levelnya menjadi 75",
+          "t": "00:05:01"
+        },
+        {
+          "kind": "filter",
+          "label": "sell area",
+          "tag": "E",
+          "text": "The signal line between 75 and 95 is the sell area.",
+          "quote": "Jika garis sinyal stokastik osilator berada di antara level 75 hingga 95 maka itu tandanya ini indikator stokastik osilator sudah memasuki area jual",
+          "t": "00:05:42"
+        },
+        {
+          "kind": "filter",
+          "label": "buy area",
+          "tag": "E",
+          "text": "Between 5 and 25 is the buy area.",
+          "quote": "osilator berada di antara level 5 hingga 25 maka itu tandanya indikator stokastik osilator sudah memasuki area beli",
+          "t": "00:05:42"
+        },
+        {
+          "kind": "filter",
+          "label": "cancel buy",
+          "tag": "E",
+          "text": "A signal line below 5 cancels the buy setup.",
+          "quote": "namun jika garis sinyal stokastik melewati level 5 ke arah bawah maka batalkan setup buy",
+          "t": "00:05:42"
+        },
+        {
+          "kind": "filter",
+          "label": "cancel sell",
+          "tag": "E",
+          "text": "Above 95 cancels the sell setup.",
+          "quote": "Jika garis nyal stokastik melewati level 95 ke arah atas maka batalkan setup sell",
+          "t": "00:05:42"
+        },
+        {
+          "kind": "stop",
+          "label": "SAR guide",
+          "tag": "E",
+          "text": "The SAR guides the order and the stop.",
+          "quote": "indikator parabolic shar ini akan digunakan sebagai pemandu untuk menempatkan order dan sekaligus pemandu untuk menempatkan stop loss",
+          "t": "00:07:10"
+        },
+        {
+          "kind": "setup",
+          "label": "sell trend",
+          "tag": "E",
+          "text": "EMA 35 below EMA 65: bearish, sells only.",
+          "quote": "Jika garis ma35 berada di bawah Ma 65 maka itu adalah tanda tren beres",
+          "t": "00:07:10"
+        },
+        {
+          "kind": "entry",
+          "label": "retest + zone",
+          "tag": "E",
+          "text": "A retest of the EMA 35-65 area, then the signal line enters the sell area.",
+          "quote": "melakukan retest ke area ma35 dan ma65 tunggu hingga garis sinyal stokastik memasuk ke area jual",
+          "t": "00:07:51"
+        },
+        {
+          "kind": "entry",
+          "label": "%K cross",
+          "tag": "E",
+          "text": "%K crosses or is below %D.",
+          "quote": "tunggu hingga garis persen k memotong atau berada di bawah garis persen D",
+          "t": "00:07:51"
+        },
+        {
+          "kind": "entry",
+          "label": "SAR flip",
+          "tag": "E",
+          "text": "The SAR moves above the candles.",
+          "quote": "tunggu hingga posisi indikator parabolik Sar berpindah dan berada di atas candlestick harga",
+          "t": "00:07:51"
+        },
+        {
+          "kind": "entry",
+          "label": "bear candle",
+          "tag": "E",
+          "text": "The last confirmation: a bearish candle.",
+          "quote": "pastikan bahwa candlestick yang terbentuk adalah candlestick beres",
+          "t": "00:07:51"
+        },
+        {
+          "kind": "stop",
+          "label": "at the SAR",
+          "tag": "E",
+          "text": "Sell after the bearish candle closes; stop at the SAR point.",
+          "quote": "maka kita dapat menempatkan order sell setelah candlestick beris selesai ditutup tempatkan stop loss pada titik parabolik Sar",
+          "t": "00:08:31"
+        },
+        {
+          "kind": "target",
+          "label": "TP1 / TP2",
+          "tag": "E",
+          "text": "TP1 at 1:1.5, TP2 at 1:2.",
+          "quote": "gunakan target TP dengan menggunakan RR 1 banding 1,5 untuk tp1 dan 1 banding 2 untuk tp2",
+          "t": "00:08:31"
+        },
+        {
+          "kind": "entry",
+          "label": "buy trend",
+          "tag": "E",
+          "text": "Buys: EMA 35 above EMA 65.",
+          "quote": "Jika garis Ma 35 berada di atas ma65 maka itu adalah tanda trend bullish",
+          "t": "00:09:21"
+        },
+        {
+          "kind": "entry",
+          "label": "buy %K",
+          "tag": "E",
+          "text": "%K crosses or is above %D.",
+          "quote": "tunggu hingga garis persen k memotong atau berada di atas garis pers D",
+          "t": "00:09:21"
+        },
+        {
+          "kind": "entry",
+          "label": "buy SAR",
+          "tag": "E",
+          "text": "The SAR moves below the candles.",
+          "quote": "indikator parabolik Sar berpindah dan berada di bawah candlestick harga",
+          "t": "00:10:03"
+        },
+        {
+          "kind": "stop",
+          "label": "buy stop",
+          "tag": "E",
+          "text": "Buy stop at the SAR point.",
+          "quote": "tempatkan stop l pada titik parabolik Sar",
+          "t": "00:10:03"
+        }
+      ],
+      "gaps": [
+        "The first moving average's length (35) is set in a garbled caption; 35 comes from 'ma35' in the rules.",
+        "What counts as a 'retest' of the EMA area, and how many bars the steps may take.",
+        "How TP1 and TP2 split the position (half and half is the plain reading).",
+        "No session or trade cap."
+      ],
+      "similar_existing": [],
+      "similar_note": "No desk book combines an EMA 35/65 pullback with a Stochastic (24,3,3) zone turn and a SAR flip."
+    }
+  ]
+}

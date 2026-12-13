@@ -1,0 +1,152 @@
+{
+  "video": "MnLqSL9M0YQ",
+  "channel": "Trade With Navtej",
+  "title": "Stop Trading Every EMA Crossover! Try This 9 EMA + 21 EMA Gold Strategy",
+  "language": "hi",
+  "verdict": "complete",
+  "why": "Read in full (6 min, Hindi auto-captions, romanised). Gold: the 15-minute price above a rising EMA 21 (below a falling one for sells), then on 5 minutes EMA 9 crossing above (below) EMA 21, a pullback to the EMA 9 / EMA 21 zone (no chasing), and a bullish (bearish) confirmation candle near it - 'for example a bullish engulfing, a strong bullish rejection or a break of the previous candle's high' - entering after it closes; stop below the recent swing low (above the swing high), at least 1:2. No trade when the EMAs cross repeatedly or are flat, in choppy markets or around major news.",
+  "gave": "a 5-minute gold EMA 9/21 cross with a 15-minute EMA 21 trend, a pullback to the EMA zone and a confirmation candle; stop past the swing, 1:2",
+  "strategies": [
+    {
+      "name": "Gold 5-minute EMA 9 crossing EMA 21 with the 15-minute price over a rising EMA 21, a pullback to the EMA 9/21 zone and a bullish engulfing candle; stop below the swing low, 1:2",
+      "category": "scalping",
+      "timeframes": [
+        "15m",
+        "5m"
+      ],
+      "indicators": [
+        {
+          "name": "EMA",
+          "settings": "9 and 21"
+        }
+      ],
+      "summary": "Take direction from the 15-minute chart: price above the EMA 21 with the EMA sloping up. On 5 minutes, after EMA 9 crosses above EMA 21, do not buy at once: wait for a pullback to the EMA 9 or EMA 21 zone and a strong bullish confirmation candle there (a bullish engulfing, a strong rejection or a break of the previous candle's high), and buy after it closes. The stop goes below the recent swing low and the target is at least twice the risk. Sells mirror it.",
+      "long_entry": "15-minute: price above a rising EMA 21. 5-minute: EMA 9 crosses above EMA 21, price pulls back to the EMA zone, a bullish confirmation candle closes there: buy.",
+      "short_entry": "15-minute: price below the EMA zone, both EMAs falling. 5-minute: EMA 9 crosses below EMA 21, a pullback to the EMA zone, a bearish confirmation candle: sell.",
+      "confirmation": "A strong bullish (bearish) candle at the EMA zone: e.g. an engulfing, a strong rejection, a break of the previous candle's high (low).",
+      "stop": "Below the recent swing low (above the recent swing high).",
+      "target": "At least 1:2.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "A trending market.",
+      "avoid": "EMAs crossing again and again or flat, price flipping around the EMAs, choppy markets, major news, abnormal volatility.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "None.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "EMA 9/21",
+          "tag": "E",
+          "text": "Only EMA 9 and EMA 21 build the setup.",
+          "quote": "sirph 9 eeemae aur 21 eeemae ko yooz karake ham ek strakcharard setaap banaa sakate hain",
+          "t": "00:00:02"
+        },
+        {
+          "kind": "timeframe",
+          "label": "15m / 5m",
+          "tag": "E",
+          "text": "15 minutes for direction, 5 minutes for the entry.",
+          "quote": "meraa prephard strakchar hai haayar taaim phrem 15 minats aur jo hamaaraa entree taaim phrem hogaa vo hamaaraa hogaa 5 minats kaa",
+          "t": "00:00:44"
+        },
+        {
+          "kind": "filter",
+          "label": "15m trend",
+          "tag": "E",
+          "text": "On 15 minutes price is above the EMA 21 and the EMA slopes upward.",
+          "quote": "praais aaidiyalee 21 eeemae ke oopar ho aur eeemae apavard slop kar rahaa ho",
+          "t": "00:01:26"
+        },
+        {
+          "kind": "entry",
+          "label": "5m cross",
+          "tag": "E",
+          "text": "On 5 minutes EMA 9 crosses above EMA 21.",
+          "quote": "hamen chaahie 9 eeemae kroses abav 21 eeemae",
+          "t": "00:01:26"
+        },
+        {
+          "kind": "entry",
+          "label": "pullback",
+          "tag": "E",
+          "text": "Wait for price to pull back toward the EMA 9 or, better, the EMA 21.",
+          "quote": "ab vet karo praais ko 9 eeemae yaa prepharebalee 21 eeemae",
+          "t": "00:02:07"
+        },
+        {
+          "kind": "entry",
+          "label": "confirmation",
+          "tag": "E",
+          "text": "A confirmation candle: a bullish engulfing, a strong rejection or a break of the previous candle's high.",
+          "quote": "phor egjaanpal bulish enangalphing yaa straang bulish rijekshan yaa preeviyas kaindal kaa haaee brek ho",
+          "t": "00:02:07"
+        },
+        {
+          "kind": "entry",
+          "label": "after the close",
+          "tag": "E",
+          "text": "Enter only after the confirmation candle closes.",
+          "quote": "kanpharmeshan kaindal kloj hone ke baad hee entree kanseedar karo",
+          "t": "00:02:07"
+        },
+        {
+          "kind": "stop",
+          "label": "swing low",
+          "tag": "E",
+          "text": "Stop below the swing low.",
+          "quote": "to stop los eproksametalee sving lo ke neeche hogaa",
+          "t": "00:02:51"
+        },
+        {
+          "kind": "target",
+          "label": "1:2",
+          "tag": "E",
+          "text": "At least 1:2.",
+          "quote": "ab hamen minimam risk ij too rivord jo reshyo hai vo 1:2 chaahie",
+          "t": "00:02:51"
+        },
+        {
+          "kind": "entry",
+          "label": "sell cross",
+          "tag": "E",
+          "text": "Sells: on 5 minutes EMA 9 crosses below EMA 21.",
+          "quote": "ham 5 minats kaa chaart kholenge. 9 eeemae krosaovar bilo 21 eeemae",
+          "t": "00:03:32"
+        },
+        {
+          "kind": "stop",
+          "label": "sell stop",
+          "tag": "E",
+          "text": "Sell stop above the recent swing high, target 1:2.",
+          "quote": "stop los hamaaraa kyaa hogaa reesent sving haaee ke oopar taaraget ham lenge 1:2",
+          "t": "00:03:32"
+        },
+        {
+          "kind": "filter",
+          "label": "no trade",
+          "tag": "E",
+          "text": "No trade while the EMAs cross again and again or are both flat.",
+          "quote": "jab 9 eeemae aur 21 eeemae baar-baar kros kar rahe ho jab donon eeemae phlait hai",
+          "t": "00:03:32"
+        }
+      ],
+      "gaps": [
+        "The confirmation candle is given by examples (engulfing, strong rejection, previous-high break) with no default.",
+        "How close to the EMAs the pullback must come.",
+        "How the swing low is found and how far below it the stop goes.",
+        "'Choppy', 'flat' EMAs and abnormal volatility are judged by eye; no news calendar.",
+        "No session or trade cap."
+      ],
+      "similar_existing": [
+        "GS24-1",
+        "YS-19"
+      ],
+      "similar_note": "GS24-1 is a 1-minute EMA 9/21 re-cross on the EMA 200's side and YS-19 a 5-minute EMA 9/21 cross with a VWAP pullback; this one adds the 15-minute EMA 21 slope and an engulfing at the EMA zone - different."
+    }
+  ]
+}

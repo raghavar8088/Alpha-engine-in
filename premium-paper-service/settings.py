@@ -103,6 +103,7 @@ YGS_STARTS = {
     2: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_2", "2026-12-10T19:00:00+00:00")).timestamp()),
     6: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_6", "2026-12-11T18:30:00+00:00")).timestamp()),
     7: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_7", "2026-12-11T18:30:00+00:00")).timestamp()),
+    8: int(datetime.fromisoformat(os.getenv("PREMIUM_YGS_START_8", "2026-12-13T18:45:00+00:00")).timestamp()),
 }
 
 

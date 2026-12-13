@@ -1,0 +1,52 @@
+{
+  "video": "dnNLX_1kBI8",
+  "channel": "Emanuele Calcina XAUUSD",
+  "title": "I Tested the ORB Strategy on Gold for 6 Months (Honest Results)",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (7 min). The rules are stated in full for gold: the 09:30-09:45 New York range, a 5-minute close outside it (buy above, sell below), stop on the other side of the range, target 2R, one trade a day, no trade after 12:00 and any open trade closed at 12:00. The four 'fixes' tested afterwards (1R, a 30-minute range, the London direction, a retest) are variations, not the default.",
+  "gave": "a gold New York 15-minute opening-range breakout on a 5-minute close, stop at the far side, 2R, one a day, out by 12:00 New York",
+  "strategies": [
+    {
+      "name": "Gold New York 15-minute opening range (09:30-09:45): a 5-minute close outside it, stop on the far side, 2R; one trade a day, none after 12:00, out at 12:00",
+      "category": "breakout",
+      "timeframes": ["15m", "5m"],
+      "indicators": [],
+      "summary": "Mark the high and low of gold's first 15 minutes after the 09:30 New York stock open. When a 5-minute candle closes above the high, buy; below the low, sell. The stop goes on the other side of the range and the target is twice the risk. One trade a day; no trade if nothing happens by 12:00, and anything open is closed at 12:00.",
+      "long_entry": "A 5-minute candle closes above the 09:30-09:45 New York range high: buy.",
+      "short_entry": "A 5-minute candle closes below the range low: sell.",
+      "confirmation": "not stated",
+      "stop": "On the other side of the opening range.",
+      "target": "Two times the risk.",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "Smallest lot in his test.",
+      "session": "From the 09:30 New York open; no new trade after 12:00 New York, open trades closed at 12:00.",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "One trade per day.",
+      "max_trades": "One per day.",
+      "risk_rules": "not stated",
+      "claims": "His own test, June-November: 128 trades, 60 winners, minus $29 on the smallest lot (a result he reports, not ours).",
+      "rules": [
+        {"kind": "timeframe", "label": "gold", "tag": "E", "text": "Tested on gold prices.", "quote": "So I tested it on six months of real gold prices", "t": "00:00:03"},
+        {"kind": "session", "label": "09:30 open", "tag": "E", "text": "The range starts at the 09:30 New York stock open.", "quote": "The New York stock market opens at 9:30 in the morning, New York time", "t": "00:00:43"},
+        {"kind": "setup", "label": "15-min range", "tag": "E", "text": "The opening range is the high and low of the first 15 minutes.", "quote": "the high and the low of the first 15 minutes. That is the opening range", "t": "00:00:43"},
+        {"kind": "entry", "label": "5-min close", "tag": "E", "text": "Wait for a 5-minute candle to close outside the range.", "quote": "Then you wait for a five minute candle to close outside the range", "t": "00:00:43"},
+        {"kind": "entry", "label": "direction", "tag": "E", "text": "A close below the low sells (above the high buys); the stop goes on the other side of the range.", "quote": "Close below the low, you sell. Your stop goes on the other side of the range", "t": "00:01:25"},
+        {"kind": "target", "label": "2R", "tag": "E", "text": "Target two times the risk; one trade a day.", "quote": "Your target is two times your risk. One trade per day", "t": "00:01:25"},
+        {"kind": "session", "label": "12:00 cut-off", "tag": "E", "text": "No trade if nothing happens by 12:00.", "quote": "If nothing happens by 12:00, no trade", "t": "00:01:25"},
+        {"kind": "exit", "label": "12:00 exit", "tag": "E", "text": "Any open trade is closed at 12:00.", "quote": "And any open trade is closed at 12", "t": "00:01:25"},
+        {"kind": "entry", "label": "example", "tag": "I", "text": "The entry is at the breaking candle's close (his example buys at the 10:25 close).", "quote": "At 10:25, a candle closes above the high. Buy", "t": "00:01:25"}
+      ],
+      "gaps": [
+        "Whether the entry is at the close or the next candle's open (the next minute's open after the close is the plain reading).",
+        "Whether 'the other side of the range' carries a buffer.",
+        "What happens on a day when both sides break (one trade a day: the first close outside wins)."
+      ],
+      "similar_existing": ["FXP-01", "TP-04", "JR-01"],
+      "similar_note": "FXP-01 trades the first 15-minute candle of London and New York with stop orders both ways; TP-04 and JR-01 enter by limits or fair value gaps. This one enters on a 5-minute close outside the 09:30-09:45 range, with a 12:00 cut-off - a different entry."
+    }
+  ]
+}

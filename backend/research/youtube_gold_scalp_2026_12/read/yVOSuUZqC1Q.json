@@ -1,0 +1,167 @@
+{
+  "video": "yVOSuUZqC1Q",
+  "channel": "A.C.T. Forex",
+  "title": "Make Daily Profits Trading XAUUSD(GOLD) The Simple Way Using This Scalping Strategy",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (8 min). All steps are spoken for gold on 15 minutes: the Asian range from the Tokyo open to the Frankfurt open, a candle closing beyond its high (low), a buy (sell) limit back at that high (low), the stop past the 'trigger candle' that made the range's extreme, target 1:1. The write-off time is given as 'about 2 hours into NY session' and then 'maybe the first hour'; a half-way break-even is mentioned but not advised.",
+  "gave": "a 15-minute gold Asian-range breakout and retest: limit at the broken edge, stop past the candle that made that extreme, 1:1, nothing late into New York",
+  "strategies": [
+    {
+      "name": "Gold 15-minute Asian range (Tokyo open to Frankfurt open): after a close beyond its high (low), a limit back at that edge; stop past the candle that made it, 1:1",
+      "category": "breakout",
+      "timeframes": [
+        "15m"
+      ],
+      "indicators": [
+        {
+          "name": "Asian range",
+          "settings": "high and low from the Tokyo open (11:00 his time) to the Frankfurt open (18:00 his time)"
+        }
+      ],
+      "summary": "Mark gold's Asian range from the Tokyo open to the Frankfurt open. When a 15-minute candle closes above the range high, place a buy limit back at the high (a sell limit at the low after a close below it). The stop goes below the candle that made the range high (above the candle that made the low for sells) and the target is 1:1. Leave it once New York is a couple of hours old.",
+      "long_entry": "A 15-minute close above the Asian range high, then a buy limit at the range high.",
+      "short_entry": "A 15-minute close below the Asian range low, then a sell limit at the range low.",
+      "confirmation": "The close beyond the range edge.",
+      "stop": "Below the trigger candle (the candle that made the range high) for buys; above the candle that made the range low for sells.",
+      "target": "1:1.",
+      "rr": "1:1",
+      "trailing": "not stated",
+      "breakeven": "Optional idea: break-even half-way to 1R ('Not saying to do it').",
+      "sizing": "not stated",
+      "session": "Range Tokyo open to Frankfurt open; write it off about 2 hours into the New York session (also 'maybe the first hour').",
+      "market_conditions": "not stated",
+      "avoid": "Setups too late into the day.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "'Stupidly simple'; examples shown, no figures.",
+      "rules": [
+        {
+          "kind": "setup",
+          "label": "Asian range",
+          "tag": "E",
+          "text": "The range comes from an Asian-range indicator.",
+          "quote": "search for the Asian range by Niko",
+          "t": "00:00:02"
+        },
+        {
+          "kind": "session",
+          "label": "Tokyo open",
+          "tag": "E",
+          "text": "The range begins at the Tokyo open.",
+          "quote": "So, it will begin for at the Tokyo Open",
+          "t": "00:00:44"
+        },
+        {
+          "kind": "session",
+          "label": "Frankfurt open",
+          "tag": "E",
+          "text": "The range ends at the Frankfurt open.",
+          "quote": "the close of the range will be at Frankfurt Open",
+          "t": "00:00:44"
+        },
+        {
+          "kind": "timeframe",
+          "label": "15 minutes",
+          "tag": "E",
+          "text": "The entry runs on the 15-minute chart.",
+          "quote": "the time frame we're going to be using for this entry is the 15minute time frame",
+          "t": "00:00:44"
+        },
+        {
+          "kind": "entry",
+          "label": "close beyond",
+          "tag": "E",
+          "text": "Wait for a break and close above the high or below the low of the Asian range.",
+          "quote": "wait for either break of the high or and a close has to close above or a break and close below the low of the Asian session range",
+          "t": "00:01:24"
+        },
+        {
+          "kind": "entry",
+          "label": "limit order",
+          "tag": "E",
+          "text": "After a close above, a buy limit; after a close below, a sell limit.",
+          "quote": "we can then look for a potential buy limit order in this case or if the closes below a potential sell limit order",
+          "t": "00:01:24"
+        },
+        {
+          "kind": "entry",
+          "label": "retest",
+          "tag": "E",
+          "text": "The limit sits at the range edge for the retest.",
+          "quote": "in anticipation that price going to pull back to retest the Asian range high or the Asian range low",
+          "t": "00:01:24"
+        },
+        {
+          "kind": "stop",
+          "label": "trigger candle",
+          "tag": "E",
+          "text": "For buys the stop is below the trigger candle.",
+          "quote": "stop loss will be below in in in a buy below the trigger candle",
+          "t": "00:02:07"
+        },
+        {
+          "kind": "stop",
+          "label": "trigger defined",
+          "tag": "E",
+          "text": "The trigger candle made the highest point of the Asian range.",
+          "quote": "A trigger count candle is the candle that creates the highest point of the Asian session range",
+          "t": "00:02:07"
+        },
+        {
+          "kind": "stop",
+          "label": "sell stop",
+          "tag": "E",
+          "text": "For sells the stop is above the trigger candle (the one that made the low).",
+          "quote": "if it's to the downside, you want to place your stop loss above the trigger candle",
+          "t": "00:02:07"
+        },
+        {
+          "kind": "target",
+          "label": "1:1",
+          "tag": "E",
+          "text": "Target one to one.",
+          "quote": "Simply target a onetoone, guys",
+          "t": "00:02:07"
+        },
+        {
+          "kind": "entry",
+          "label": "limit at the high",
+          "tag": "E",
+          "text": "The buy limit goes back at the Asian range high, the stop below the trigger candle.",
+          "quote": "you place your buy limit order back at the high of the Asian session range, stop loss below trigger candle",
+          "t": "00:04:15"
+        },
+        {
+          "kind": "session",
+          "label": "cut-off",
+          "tag": "E",
+          "text": "Write the setup off about 2 hours into the New York session.",
+          "quote": "if I would write it off come about 2 hours into NY session",
+          "t": "00:03:34"
+        },
+        {
+          "kind": "session",
+          "label": "cut-off option",
+          "tag": "E",
+          "text": "A second, tighter option: before the first hour of the New York session.",
+          "quote": "I'd probably look for it to happen prior to about maybe the first hour of the MI session",
+          "t": "00:03:34"
+        }
+      ],
+      "gaps": [
+        "The clock behind '11:00 a.m.' and '6 p.m.' (his own time zone, not named).",
+        "The New York session's start time for the cut-off, and which of the two cut-offs (2 hours, or maybe 1 hour) applies.",
+        "How far past the trigger candle the stop sits.",
+        "What happens when both edges break, or a second close comes after a loss.",
+        "No trade cap."
+      ],
+      "similar_existing": [
+        "XI-07",
+        "XM-03"
+      ],
+      "similar_note": "XI-07 trades a 30-minute Asia opening range on a 5-minute close and XM-03 an Asian-range fake-out; this one breaks out of the whole Tokyo-to-Frankfurt range and enters on a limit retest of the broken edge, 1:1 - different."
+    }
+  ]
+}

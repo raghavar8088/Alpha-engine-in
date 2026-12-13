@@ -1,0 +1,180 @@
+{
+  "video": "wRkNeyYVGG8",
+  "channel": "Transparent Fx Academy",
+  "title": "I Tested a 15-Minute Gold Scalping Strategy for 5 Years",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (13 min). Every rule is spoken: the previous day's 13:30 New York (gold settlement) price against its 20-day EMA picks sells or buys; the 07:00-08:30 New York range (six 15-minute candles); a sweep above the high (below the low) closing back inside; a red (green) candle among the sweep candle and the next two; a stop entry one point past that candle, the stop just past its other end, 6R, break-even at 2R.",
+  "gave": "a gold 15-minute morning-range liquidity sweep with a 13:30 settlement / 20-day EMA bias: stop entry past the signal candle, 6R, break-even at 2R",
+  "strategies": [
+    {
+      "name": "Gold 15-minute sweep of the 07:00-08:30 New York range on the side the prior 13:30 price vs its 20-day EMA allows, a red (green) candle within three; stop entry past it, stop past it, 6R, break-even at 2R",
+      "category": "smc",
+      "timeframes": [
+        "15m",
+        "1d"
+      ],
+      "indicators": [
+        {
+          "name": "EMA",
+          "settings": "20 days, on the daily 13:30 New York price"
+        }
+      ],
+      "summary": "Each day, compare gold's 13:30 New York price (the futures settlement) from the day before with its 20-day EMA: below means sells only, above means buys only. Mark the 07:00-08:30 New York range. For sells, wait for a 15-minute candle to sweep above the range high and close back inside; then one of the sweep candle and the next two must close red, and a sell stop goes one point below that candle's low. The stop is just above its high, the target six times the risk, and the stop moves to entry at 2R. Buys mirror it at the range low.",
+      "long_entry": "Prior 13:30 price above its 20-day EMA; a 15-minute candle sweeps below the 07:00-08:30 range low and closes back inside; the sweep candle or one of the next two closes green; buy one point above that candle's high.",
+      "short_entry": "Prior 13:30 price below its 20-day EMA; a candle sweeps above the range high and closes back inside; the sweep candle or one of the next two closes red; sell one point below that candle's low.",
+      "confirmation": "A candle closing in the trade's colour among the sweep candle and the next two; none of them = skip.",
+      "stop": "Just beyond the signal candle's other end (above its high for sells).",
+      "target": "6R.",
+      "rr": "1:6",
+      "trailing": "not stated",
+      "breakeven": "Stop to entry once price has moved 2R in profit.",
+      "sizing": "Fixed risk per trade in his EA.",
+      "session": "Range 07:00-08:30 New York; entries in the morning after it.",
+      "market_conditions": "not stated",
+      "avoid": "No trade if none of the three candles closes in the trade's colour.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "His MT5 five-year test: +1,755%, 41% winners, about 29% drawdown (his result).",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "15-min gold",
+          "tag": "E",
+          "text": "A 15-minute gold liquidity sweep strategy.",
+          "quote": "In this video, I will share a 15 minutes gold scalping strategy. It is a liquidity sweep strategy",
+          "t": "00:00:02"
+        },
+        {
+          "kind": "setup",
+          "label": "13:30 settlement",
+          "tag": "E",
+          "text": "13:30 New York is gold futures' daily settlement, the reference price.",
+          "quote": "at that time, the gold futures have their daily settlement",
+          "t": "00:00:42"
+        },
+        {
+          "kind": "filter",
+          "label": "20-day EMA",
+          "tag": "E",
+          "text": "The 13:30 price below its 20-day EMA: sells only.",
+          "quote": "If the close at the 1:30 is below the 20 the 20 day EMA, then we're looking for a sell",
+          "t": "00:00:42"
+        },
+        {
+          "kind": "filter",
+          "label": "direction",
+          "tag": "E",
+          "text": "Above: buys only; below: sells only.",
+          "quote": "Above, we're looking for a buy. Below, we're looking for a sell",
+          "t": "00:01:22"
+        },
+        {
+          "kind": "session",
+          "label": "range end",
+          "tag": "E",
+          "text": "The morning range ends at 08:30.",
+          "quote": "the morning range, we stop it specifically at 8:30 in the morning",
+          "t": "00:02:03"
+        },
+        {
+          "kind": "session",
+          "label": "six candles",
+          "tag": "E",
+          "text": "The range is the six 15-minute candles before 08:30.",
+          "quote": "we take six 15 minutes candles before that",
+          "t": "00:02:46"
+        },
+        {
+          "kind": "session",
+          "label": "07:00-08:30",
+          "tag": "E",
+          "text": "07:00-08:30 New York is the morning range.",
+          "quote": "We have between 7:00 and 8:30, that is our morning range",
+          "t": "00:02:46"
+        },
+        {
+          "kind": "setup",
+          "label": "watch the high",
+          "tag": "E",
+          "text": "With a sell bias, watch the range high.",
+          "quote": "we're only looking for sells. That is why I have here that we have to watch for the high",
+          "t": "00:03:26"
+        },
+        {
+          "kind": "setup",
+          "label": "watch the low",
+          "tag": "E",
+          "text": "With a buy bias, watch the range low.",
+          "quote": "we're only looking for buys and we have to look at the range low",
+          "t": "00:03:26"
+        },
+        {
+          "kind": "entry",
+          "label": "sweep",
+          "tag": "E",
+          "text": "Price goes above the range high and closes back below it.",
+          "quote": "We want the market to go all the way up above the a high of the range, but then we want it to close back below",
+          "t": "00:04:08"
+        },
+        {
+          "kind": "entry",
+          "label": "red candle",
+          "tag": "E",
+          "text": "The sweep candle or one of the next two must close red.",
+          "quote": "Either the one that creates the liquidity sweep closes red or we have two candles after that that can close red",
+          "t": "00:04:52"
+        },
+        {
+          "kind": "filter",
+          "label": "skip",
+          "tag": "E",
+          "text": "If none of the three closes red, skip.",
+          "quote": "If neither of the three candles, so the one that created the sweep, the one after that, and the one after again is red, then we have to skip the setup",
+          "t": "00:04:52"
+        },
+        {
+          "kind": "entry",
+          "label": "stop entry",
+          "tag": "E",
+          "text": "Sell as soon as price moves one point below the signal candle.",
+          "quote": "as soon as the market moves even just one point below the candle, that is the signal candle, at that point you sell",
+          "t": "00:05:32"
+        },
+        {
+          "kind": "stop",
+          "label": "candle high",
+          "tag": "E",
+          "text": "The stop is just above the signal candle's high.",
+          "quote": "The stop is just above the high of the",
+          "t": "00:05:32"
+        },
+        {
+          "kind": "target",
+          "label": "6R",
+          "tag": "E",
+          "text": "Take profit at six times the risk.",
+          "quote": "candle and the take profit is essentially at six times the risk",
+          "t": "00:06:12"
+        },
+        {
+          "kind": "management",
+          "label": "break-even 2R",
+          "tag": "E",
+          "text": "At 2R in profit, the stop moves to entry.",
+          "quote": "so two times essentially our risk, we have to move our stop loss at entry",
+          "t": "00:06:53"
+        }
+      ],
+      "gaps": [
+        "The size of 'one point' past the candle and 'just above' its high.",
+        "How long the stop entry waits, and until when in the day a sweep counts.",
+        "One trade a day or more.",
+        "Which price the 20-day EMA is taken on (the daily 13:30 price is the plain reading)."
+      ],
+      "similar_existing": [],
+      "similar_note": "No book on the desk uses the 13:30 settlement bias or the 07:00-08:30 New York range."
+    }
+  ]
+}

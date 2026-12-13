@@ -1,0 +1,10 @@
+{
+  "video": "9g3AN5BVzpU",
+  "channel": "Fx MENTOR US",
+  "title": "Forex 1 Minute xauusd (gold) Scalping Strategy",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full (6 min). The buy and sell signals come from a community TradingView script ('G Trend ... by Luis gandar', ATR period 20, multiplier 5) whose formula is not given, filtered by the EMA 200; the stop is 'the previous high' and the targets are picked on the chart ('Target something like this'), with no exit rule.",
+  "gave": "1-minute gold signals from a community trend script (ATR 20, x5) taken on the EMA 200's side; stop at the previous swing, targets by eye",
+  "strategies": []
+}

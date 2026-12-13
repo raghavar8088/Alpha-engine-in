@@ -47,5 +47,21 @@
  "K13w1oArT3I": {
   "kind": "reserve",
   "reason": "Read in full (10 min). Entry (in the 03:00-04:00 or 10:00-11:00 New York window, the previous hour's high or low is taken: a close back inside fades it, a close beyond follows it), a fixed 1:2 and a 12:00 exit are spoken, but the stop is given only in pips (25 pips when the ATR line is under 2, else 50, with no ATR setting) and the study never converts pips into gold prices: held as a reserve."
+ },
+ "5vrDSC08ox0": {
+  "kind": "reserve",
+  "reason": "Read in full (23 min). Entry (a 5-minute Stochastic RSI regular divergence: the first swing past 80 or 20, the second not past 50, in on the K/D cross), stop (past the extreme between the two swings plus the spread) and target (2.5 times the stop) are spoken, but the stop has a minimum given only in pips (at least 15; a stop under 10 pips is widened to 15) and the study never converts pips into gold prices: held as a reserve."
+ },
+ "Frisv97BlS0": {
+  "kind": "script source needed",
+  "reason": "Read in full: a gold 1-minute trade on 'RSI Primed' (ChartPrime: RSI 14 drawn as Heikin Ashi candles, its colour change out of oversold / overbought) with 'Trend Indicator A-V2' (dziwne: EMA 25, smoothing 25) as the trend; stop at the latest swing, 1:2. Entry, stop and target are spoken, but the method runs on TradingView community scripts whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "lhpXn9WKb9I": {
+  "kind": "script source needed",
+  "reason": "Read in full: a gold 1-minute trade on 'Range Filter Buy and Sell 5min' (range multiplier 5) with 'Trend Alert' set to 1 hour as the trend filter; stop at the last low / high, 1:2. Entry, stop and target are spoken, but the method runs on TradingView community scripts whose published code could not be read here: held until it can be ported exactly, never approximated."
+ },
+ "jCuKGC6a__0": {
+  "kind": "reserve",
+  "reason": "Read in full (13 min). Entry (on the hourly chart, EMA 5 crossing above EMA 8 and 13 with EMA 8 over 13 and the Parabolic SAR below price, mirrored for sells) and target (at least 1:3) are spoken, but the stop's buffer is given only in pips (the last swing plus 5 pips) and the study never converts pips into gold prices: held as a reserve."
  }
 }

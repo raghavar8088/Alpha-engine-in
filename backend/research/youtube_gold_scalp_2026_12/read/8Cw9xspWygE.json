@@ -1,0 +1,182 @@
+{
+  "video": "8Cw9xspWygE",
+  "channel": "Beyond the Markets Trading",
+  "title": "Gold Rush: 1-Minute Gold Scalping Scanner Full Tutorial | $10 Levels, Entry, Stop + 2 Exits (XAUUSD)",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (10 min). A paid scanner, but every rule is spoken: gold 1-minute, a $1 box either side of each $10 level price reaches, two candles in a row closing outside the box on one side, the 1/5/15/60-minute candles all agreeing, a limit at the box edge (cancelled after 15 candles, or if exit one comes first), stop $3 (30 pips at 10 cents a pip, his own conversion), exit one $3 with the stop to entry, exit two $6, one trade at a time, no new idea around 08:30 and 09:30 New York.",
+  "gave": "a 1-minute gold round-number ($10) box breakaway: two closes outside a $1 box with four timeframes agreeing, limit at the box edge, stop $3, stop to entry at $3, out at $6",
+  "strategies": [
+    {
+      "name": "Gold 1-minute $10 level breakaway: two closes outside a $1 box with the 1/5/15/60-minute candles agreeing, a limit at the box edge; stop $3, stop to entry at $3, out at $6",
+      "category": "scalping",
+      "timeframes": [
+        "1m",
+        "5m",
+        "15m",
+        "1h"
+      ],
+      "indicators": [
+        {
+          "name": "round numbers",
+          "settings": "every $10, box $1 either side"
+        }
+      ],
+      "summary": "When gold reaches a $10 level, a box $1 above and below it is watched. If a candle closes outside the box and the next candle also closes outside on the same side, a trade idea forms in that direction, but only if the current 1-, 5-, 15- and 60-minute candles all point the same way. The entry is a limit at the box edge (cancelled after 15 candles or if exit one is reached first); the stop is $3 away, the stop moves to entry when exit one ($3) is hit, and the trade ends at exit two ($6).",
+      "long_entry": "Two consecutive 1-minute closes above the box of a $10 level, all four timeframes' candles up: a buy limit at the box's upper edge.",
+      "short_entry": "Two consecutive closes below the box, all four candles down: a sell limit at the box's lower edge.",
+      "confirmation": "The 1, 5, 15 and 60-minute candles all agree with the direction.",
+      "stop": "30 pips ($3) from the entry.",
+      "target": "Exit one at 30 pips ($3, the stop moves to entry), exit two at 60 pips ($6).",
+      "rr": "1:2 (with break-even at 1R)",
+      "trailing": "not stated",
+      "breakeven": "The stop moves to the entry when exit one is reached.",
+      "sizing": "Risk 1% or less (advice).",
+      "session": "No new idea around 08:30 and 09:30 New York.",
+      "market_conditions": "not stated",
+      "avoid": "Counter-trend ideas; chasing after the zone.",
+      "reentry": "One trade at a time.",
+      "max_trades": "One at a time.",
+      "risk_rules": "not stated",
+      "claims": "Their own four-week test: roughly break-even before costs, slightly down after the spread (their result).",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "1-minute gold",
+          "tag": "E",
+          "text": "Built for gold on the 1-minute chart.",
+          "quote": "Gold Rush is built for one job, gold on the one minute chart",
+          "t": "00:00:02"
+        },
+        {
+          "kind": "setup",
+          "label": "$10 levels",
+          "tag": "E",
+          "text": "Round-number levels every $10; two clean closes away from one.",
+          "quote": "It watches the round number levels every $10, waits for price to break away from one with two clean closes",
+          "t": "00:00:02"
+        },
+        {
+          "kind": "setup",
+          "label": "$1 box",
+          "tag": "E",
+          "text": "When price reaches a level, a box $1 above and $1 below it.",
+          "quote": "a grey box appears around it, $1 above and $1 below",
+          "t": "00:02:09"
+        },
+        {
+          "kind": "entry",
+          "label": "first close",
+          "tag": "E",
+          "text": "Wait for a candle to close outside the box.",
+          "quote": "Rush waits for candle to close outside the box",
+          "t": "00:02:09"
+        },
+        {
+          "kind": "entry",
+          "label": "second close",
+          "tag": "E",
+          "text": "The trade comes only if the next candle also closes outside on the same side.",
+          "quote": "The sell comes if the next candle also closes below the box",
+          "t": "00:02:09"
+        },
+        {
+          "kind": "entry",
+          "label": "back inside",
+          "tag": "E",
+          "text": "If the next candle closes back inside, no trade.",
+          "quote": "If the next candle had closed back inside the box, it would have gone grey again and there would be no trade",
+          "t": "00:02:09"
+        },
+        {
+          "kind": "filter",
+          "label": "four timeframes",
+          "tag": "E",
+          "text": "The 1, 5, 15 and 60-minute candles must all agree.",
+          "quote": "The 1-minute, 5-minute, 15-minute, and 1-hour candles must all agree",
+          "t": "00:06:35"
+        },
+        {
+          "kind": "filter",
+          "label": "bias",
+          "tag": "E",
+          "text": "All up = buys only, all down = sells only, anything else = no trade.",
+          "quote": "All up means buys only. All down means sells only. Anything else means mixed, no trade",
+          "t": "00:05:48"
+        },
+        {
+          "kind": "entry",
+          "label": "box edge",
+          "tag": "E",
+          "text": "The entry sits right at the edge of the box.",
+          "quote": "how deep the zone of action is zero, so the entry sits right at the edge of the box",
+          "t": "00:07:19"
+        },
+        {
+          "kind": "stop",
+          "label": "30 pips",
+          "tag": "E",
+          "text": "Stop 30 pips, exit one 30 pips, exit two 60 pips; a pip is 10 cents on gold.",
+          "quote": "a 30 pip stop, exit one at 30 pips and exit two at 60 with one pip set to 10 cents",
+          "t": "00:07:19"
+        },
+        {
+          "kind": "target",
+          "label": "$6 for $3",
+          "tag": "E",
+          "text": "In dollars: $6 from the entry for a $3 risk.",
+          "quote": "That's $6 an ounce from the entry with a risk of $3",
+          "t": "00:03:37"
+        },
+        {
+          "kind": "management",
+          "label": "break-even",
+          "tag": "E",
+          "text": "At exit one the stop moves to the entry.",
+          "quote": "The stop moves down to the entry price at 3719",
+          "t": "00:02:55"
+        },
+        {
+          "kind": "entry",
+          "label": "15 candles",
+          "tag": "E",
+          "text": "An unfilled idea is cancelled after 15 candles.",
+          "quote": "back within 15 candles the idea is canceled",
+          "t": "00:04:21"
+        },
+        {
+          "kind": "entry",
+          "label": "missed",
+          "tag": "E",
+          "text": "If exit one is reached before the entry fills, the idea is missed.",
+          "quote": "if exit one is reached before the entry fills, the idea is missed",
+          "t": "00:06:35"
+        },
+        {
+          "kind": "risk",
+          "label": "one at a time",
+          "tag": "E",
+          "text": "Only one trade at a time.",
+          "quote": "Gold Rush only ever runs one trade at a time",
+          "t": "00:05:48"
+        },
+        {
+          "kind": "session",
+          "label": "news skip",
+          "tag": "E",
+          "text": "No new ideas around 08:30 and 09:30 New York.",
+          "quote": "Gold Rush skips new ideas around half past 8:00 and half past 9:00 New York time",
+          "t": "00:06:35"
+        }
+      ],
+      "gaps": [
+        "How long a grey box waits before it expires (a setting, default not said).",
+        "Whether the four timeframes' candles are read as forming or last closed (both are settings; 'as it stands right now' is described).",
+        "How wide 'around' 08:30 / 09:30 is.",
+        "Whether part of the trade is booked at exit one ('up to you')."
+      ],
+      "similar_existing": [],
+      "similar_note": "No book on the desk trades $10 round-number boxes."
+    }
+  ]
+}

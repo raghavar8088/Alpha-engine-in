@@ -1,0 +1,62 @@
+{
+  "video": "6Os8adDzDU8",
+  "channel": "Modern Scalping",
+  "title": "I Scalped 1MINUTE VWAP + EMA 9/21 on Gold 100 Times So You Don't Have To!",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (8 min). On the 1-minute gold chart: EMA 9 above EMA 21 and price above the session VWAP, a pullback toward the moving averages that holds above the VWAP, then a bullish confirmation candle; a buy stop above its high, the stop below the pullback structure, a fixed 1:1.5 (sells mirrored). The 'VWAP reclaim' near the end is offered as another setup to test, an optional extra.",
+  "gave": "a 1-minute gold EMA 9/21 + session VWAP pullback with a stop entry past the confirmation candle, stop past the pullback, 1:1.5",
+  "strategies": [
+    {
+      "name": "Gold 1-minute EMA 9 over EMA 21 above the session VWAP, a pullback to the EMAs holding above the VWAP, a bullish candle; buy stop above its high, stop below the pullback, 1:1.5",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [
+        {"name": "EMA", "settings": "9 and 21"},
+        {"name": "VWAP", "settings": "session VWAP"}
+      ],
+      "summary": "Buy only while EMA 9 is above EMA 21 and price trades above the session VWAP: wait for a pullback toward the moving averages that holds above the VWAP, then a bullish confirmation candle, and buy above its high once it has closed. The stop goes below the pullback structure and the target is 1.5 times the risk. Sells are the exact opposite.",
+      "long_entry": "EMA 9 > EMA 21, price above the session VWAP, a pullback toward the EMAs that holds above the VWAP, then a bullish confirmation candle; after it closes, enter above its high.",
+      "short_entry": "EMA 9 < EMA 21, price below the session VWAP, a pullback toward the EMAs, then a bearish confirmation candle; after it closes, enter below its low.",
+      "confirmation": "A bullish (bearish) confirmation candle after the pullback.",
+      "stop": "Beyond the structure that invalidates the setup: below the pullback structure for buys (above it for sells).",
+      "target": "A fixed 1:1.5 risk-to-reward.",
+      "rr": "1:1.5",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "Stay out when price moves sideways around the VWAP or the moving averages are tangled together.",
+      "avoid": "Price moving sideways around VWAP; EMAs tangled together; no proper pullback and confirmation.",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "No changing the rules after a loss.",
+      "claims": "100 trades taken; the running results are announced but no numbers are given.",
+      "rules": [
+        {"kind": "timeframe", "label": "1-minute gold", "tag": "E", "text": "Gold on the 1-minute chart.", "quote": "tested the setup across 100 trades on the 1 minute gold chart", "t": "00:00:03"},
+        {"kind": "setup", "label": "session VWAP", "tag": "E", "text": "Session VWAP added, settings and reset kept constant.", "quote": "I also added session VWAP, keeping its settings and reset consistent throughout the test", "t": "00:00:46"},
+        {"kind": "setup", "label": "trend", "tag": "E", "text": "Buys need EMA 9 above EMA 21.", "quote": "For a buy setup, I wanted EMA 9 above EMA 21 showing short-term bullish momentum", "t": "00:00:46"},
+        {"kind": "filter", "label": "above VWAP", "tag": "E", "text": "Price must trade above the VWAP for buys.", "quote": "Price also had to be trading above VWAP", "t": "00:00:46"},
+        {"kind": "entry", "label": "pullback", "tag": "E", "text": "Wait for a pullback toward the moving averages that holds above the VWAP.", "quote": "I waited for price to pull back toward the moving averages while holding above VWAP", "t": "00:00:46"},
+        {"kind": "entry", "label": "stop entry", "tag": "E", "text": "After a bullish confirmation candle closes, buy above its high.", "quote": "Then I looked for a bullish confirmation candle. Once that candle closed, I placed my entry above its high", "t": "00:00:46"},
+        {"kind": "entry", "label": "sell side", "tag": "E", "text": "Sells: EMA 9 below EMA 21 and price below VWAP.", "quote": "For a sell setup, I followed the exact opposite rules. EMA 9 had to be below EMA 21", "t": "00:00:46"},
+        {"kind": "entry", "label": "sell entry", "tag": "E", "text": "Sells: a pullback, a bearish confirmation candle, entry below its low after it closes.", "quote": "After the candle closed, I looked for an entry below its low", "t": "00:01:29"},
+        {"kind": "stop", "label": "structure", "tag": "E", "text": "Stop beyond the structure that invalidates the setup.", "quote": "My stop loss was placed beyond the structure that invalidated the setup", "t": "00:01:29"},
+        {"kind": "stop", "label": "pullback low", "tag": "I", "text": "For buys that structure is the pullback's low (as in his example).", "quote": "I entered above its high and placed my stop loss below the pullback structure", "t": "00:02:55"},
+        {"kind": "target", "label": "1:1.5", "tag": "E", "text": "A fixed 1:1.5 target.", "quote": "I also used the same predefined risk-to-reward target throughout the challenge, 1 to 1.5", "t": "00:01:29"},
+        {"kind": "filter", "label": "no chop", "tag": "E", "text": "No trade while price moves sideways around the VWAP.", "quote": "If price was moving sideways around VWAP, I stayed out", "t": "00:03:38"},
+        {"kind": "filter", "label": "tangled EMAs", "tag": "E", "text": "No trade while the moving averages are tangled together.", "quote": "If the moving averages were tangled together, I waited", "t": "00:04:18"}
+      ],
+      "gaps": [
+        "How close the pullback must come to the moving averages (touching EMA 9 or EMA 21 is the plain reading).",
+        "What a 'confirmation candle' is beyond its colour.",
+        "How far beyond the pullback low the stop goes, and how long the stop entry stays valid.",
+        "'Sideways around VWAP' and 'tangled' EMAs are judged by eye.",
+        "Which session the VWAP resets at.",
+        "No session, trade cap or break-even."
+      ],
+      "similar_existing": ["YS-19"],
+      "similar_note": "YS-19 (same channel) is a 5-minute EMA 9/21 cross with a pullback to the VWAP and a close back above it; this one is 1-minute, the pullback is to the EMAs above the VWAP, the entry is a stop above the confirmation candle and the target 1:1.5 - a different setup."
+    }
+  ]
+}

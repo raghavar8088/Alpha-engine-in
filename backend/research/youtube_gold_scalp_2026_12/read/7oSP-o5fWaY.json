@@ -1,0 +1,62 @@
+{
+  "video": "7oSP-o5fWaY",
+  "channel": "Forex Strategy Explorer",
+  "title": "1-Minute Scalping: EMA & CCI Divergence Trading Strategy For Forex, Gold, And Crypto Markets",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (8 min). Demonstrated on gold (XAUUSD) 1-minute: a CCI (default) divergence at a lower low (higher high), then EMA 5 and EMA 8 crossing EMA 13 in stacked order and a candle of that colour, entry after the candle closes, stop at the most recent swing, target 1:2. The sell side's target is cut off in the captions ('a risk and reward ratio of 1 don't forget'), so the buy side's 1:2 is the stated number.",
+  "gave": "a 1-minute gold CCI-divergence reversal entered on the EMA 5/8 cross of EMA 13, stop at the last swing, 1:2",
+  "strategies": [
+    {
+      "name": "Gold 1-minute CCI divergence at a lower low (higher high), then EMA 5 and 8 crossing EMA 13 in order and a candle of that colour; stop at the last swing, 1:2",
+      "category": "scalping",
+      "timeframes": ["1m"],
+      "indicators": [
+        {"name": "EMA", "settings": "5, 8 and 13 (three exponential moving averages)"},
+        {"name": "CCI", "settings": "TradingView default (length 20)"}
+      ],
+      "summary": "After price makes a lower low while the CCI makes a higher low (bullish divergence), wait for EMA 5 and EMA 8 to cross above EMA 13 with EMA 5 on top, EMA 8 in the middle and EMA 13 at the bottom, and a bullish candle; buy after that candle closes. Stop at the most recent swing low, target twice the risk. Sells mirror it after a bearish divergence at a higher high.",
+      "long_entry": "Bullish CCI divergence (price lower low, CCI higher low), then EMA 5 and EMA 8 cross above EMA 13 (5 > 8 > 13) and the candle is bullish; enter after that candle completes.",
+      "short_entry": "Bearish CCI divergence (price higher high, CCI lower high), then EMA 5 and EMA 8 cross below EMA 13 (13 > 8 > 5) and the candle is bearish; enter after that candle completes.",
+      "confirmation": "The candle at the cross is bullish (bearish for sells).",
+      "stop": "At the most recent swing low (swing high for sells).",
+      "target": "Risk-reward 1:2 (stated for buys; the sell side's number is cut off in the captions).",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "not stated",
+      "session": "not stated",
+      "market_conditions": "A strong bearish trend with a new low and lower low before buys (a strong bullish trend with a higher high before sells).",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Called 'highly effective and profitable'; no figures.",
+      "rules": [
+        {"kind": "timeframe", "label": "1-minute gold", "tag": "E", "text": "Gold (XAUUSD) on the 1-minute chart.", "quote": "we will apply this trading strategy to the gold pair or X USD with a 1 minute time frame", "t": "00:05:07"},
+        {"kind": "setup", "label": "EMAs", "tag": "E", "text": "Three EMAs of lengths 5, 8 and 13.", "quote": "change the short length to five the intermediate length to 8 and the long length to 13", "t": "00:00:42"},
+        {"kind": "setup", "label": "CCI", "tag": "E", "text": "The CCI at TradingView's default settings.", "quote": "next go to the indicator settings in the input tab leave it at the default settings", "t": "00:02:48"},
+        {"kind": "setup", "label": "divergence", "tag": "E", "text": "Bullish divergence: price makes a new lower low while the CCI makes a higher low (mirrored for bearish).", "quote": "bullish Divergence occurs when the price forms a new lower low but the indicator forms a new higher low", "t": "00:03:34"},
+        {"kind": "filter", "label": "lower low", "tag": "E", "text": "Buys come after a bearish move that makes a new low and a lower low, with the CCI making a higher low.", "quote": "if there is a strong bearish Trend with the formation of a new low and lower low pay attention to the commodity Channel index", "t": "00:05:07"},
+        {"kind": "entry", "label": "EMA cross", "tag": "E", "text": "After the divergence, wait for EMA 5 and EMA 8 to cross above EMA 13.", "quote": "once bullish Divergence is confirmed wait for the five period exponential moving average EMA and 8 period EMA to cross above the 13 period EMA", "t": "00:05:48"},
+        {"kind": "entry", "label": "EMA order", "tag": "E", "text": "EMA 5 above EMA 8 above EMA 13 for buys.", "quote": "ensure that the 5 EMA is at the top the 8 EMA is in the middle and the 13 EMA is at the bottom", "t": "00:05:48"},
+        {"kind": "entry", "label": "bullish candle", "tag": "E", "text": "The candle must be bullish; enter after it closes.", "quote": "confirm that the Candlestick formed is bullish five after all conditions are met enter a bu position after the completion of the bullish Candlestick", "t": "00:05:48"},
+        {"kind": "stop", "label": "swing low", "tag": "E", "text": "Stop at the most recent swing low for buys.", "quote": "place a stop loss at the most recent swing low", "t": "00:05:48"},
+        {"kind": "target", "label": "1:2", "tag": "E", "text": "Target at twice the risk.", "quote": "use a Target take profit based on a risk and reward ratio of one to", "t": "00:06:31"},
+        {"kind": "entry", "label": "sell cross", "tag": "E", "text": "Sells: after a bearish divergence, EMA 5 and EMA 8 cross below EMA 13.", "quote": "wait for the five period exponential moving average or EMA and 8 period EMA to cross below the 13 period EMA", "t": "00:07:11"},
+        {"kind": "stop", "label": "swing high", "tag": "E", "text": "Stop at the most recent swing high for sells.", "quote": "place a stop loss at the most recent swing High", "t": "00:07:11"},
+        {"kind": "target", "label": "sell target", "tag": "I", "text": "The sell side's target is cut off after '1'; the buy side's stated 1:2 is used, as every other sell step mirrors the buy.", "quote": "Target take profit based on a risk and reward ratio of 1 don't forget to retest this trading strategy", "t": "00:07:52"}
+      ],
+      "gaps": [
+        "How swing lows/highs (for the divergence and the stop) are found: marked by eye with trend lines.",
+        "How many bars may pass between the divergence and the EMA cross.",
+        "Which two swing points form the divergence (the last two swings is the plain reading).",
+        "What makes the trend 'strong'.",
+        "The sell side's target number (cut off in the captions).",
+        "No session, trade cap or break-even."
+      ],
+      "similar_existing": ["XI-03", "TIQ-01"],
+      "similar_note": "XI-03 is a 15-minute EMA 10/20 cross with CCI on the same side of zero, and TIQ-01 a Supertrend + CCI pullback; this one needs a CCI divergence first and an EMA 5/8/13 stack on the 1-minute chart - different entry and timeframe."
+    }
+  ]
+}

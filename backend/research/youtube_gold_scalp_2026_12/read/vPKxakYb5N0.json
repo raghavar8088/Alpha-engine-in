@@ -1,0 +1,10 @@
+{
+  "video": "vPKxakYb5N0",
+  "channel": "XBRAT Trading Indicators",
+  "title": "Opening Range Breakout Trading Strategy for Gold Futures",
+  "language": "en",
+  "verdict": "blocked",
+  "why": "Read in full (6 min). An indicator vendor's slide on a 5-minute gold-futures pit-open range breakout: the bias, its confirmation and the exit mode come from the vendor's paid indicators (the range breakout indicator's colour, the 'bias depth heat map' over six timeframes, the 'manager ribbon'), whose formulas are not given; the order-cancel rule is 'discussed within the lessons'.",
+  "gave": "a 5-minute gold-futures opening-range breakout gated by the vendor's paid bias indicators, entry two ticks past the range, tick-based break-even and trailing",
+  "strategies": []
+}

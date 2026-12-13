@@ -1,0 +1,103 @@
+{
+  "video": "CQzavwRc2Jk",
+  "channel": "FX Playbook",
+  "title": "The Insane Gold Scalping Strategy That Doubled My Account",
+  "language": "en",
+  "verdict": "complete",
+  "why": "Read in full (10 min). A viewer's rules, stated at the start and followed on nine live gold 1-minute trades: three candles in one direction touching or near the outer Bollinger band, a fourth candle engulfing all three as the entry, the stop just beyond the fourth candle, take profit 1:2 or 1:3 (every trade used 1:2).",
+  "gave": "a 1-minute gold three-line strike at the outer Bollinger band: the fourth candle engulfing three, stop past it, 1:2",
+  "strategies": [
+    {
+      "name": "Gold 1-minute three candles pressing the outer Bollinger band, then a fourth candle engulfing all three; in at its close, stop just past it, 1:2",
+      "category": "scalping",
+      "timeframes": [
+        "1m"
+      ],
+      "indicators": [
+        {
+          "name": "Bollinger Bands",
+          "settings": "not stated"
+        }
+      ],
+      "summary": "On gold's 1-minute chart, wait for three candles in one direction touching or near the outer Bollinger band; when the fourth candle engulfs all three, enter in its direction. The stop goes just beyond the fourth candle and the target is 1:2 (1:3 offered as an alternative).",
+      "long_entry": "Three bearish candles at the lower Bollinger band, then a bullish candle engulfing all three.",
+      "short_entry": "Three bullish candles at the upper band, then a bearish candle engulfing all three.",
+      "confirmation": "The engulfing fourth candle.",
+      "stop": "Just beyond the fourth (engulfing) candle.",
+      "target": "1:2 (or 1:3).",
+      "rr": "1:2",
+      "trailing": "not stated",
+      "breakeven": "not stated",
+      "sizing": "The viewer risked 10% of a $100 account a trade (not followed by the desk).",
+      "session": "not stated",
+      "market_conditions": "not stated",
+      "avoid": "not stated",
+      "reentry": "not stated",
+      "max_trades": "not stated",
+      "risk_rules": "not stated",
+      "claims": "Nine trades, six wins, the $100 account to $221.80 (his live test).",
+      "rules": [
+        {
+          "kind": "timeframe",
+          "label": "1-minute gold",
+          "tag": "E",
+          "text": "Gold on the 1-minute chart.",
+          "quote": "asking me to try their gold scalping strategy on the 1 minute chart",
+          "t": "00:00:01"
+        },
+        {
+          "kind": "setup",
+          "label": "three candles",
+          "tag": "E",
+          "text": "Three candles in one direction touching or near the outer Bollinger band.",
+          "quote": "Wait for three candles in one direction touching or near the outer Ballinger band",
+          "t": "00:00:01"
+        },
+        {
+          "kind": "entry",
+          "label": "engulfing",
+          "tag": "E",
+          "text": "The fourth candle must engulf all three: the entry signal.",
+          "quote": "Then the fourth candle must engulf all three of those candles. That's the entry signal",
+          "t": "00:00:01"
+        },
+        {
+          "kind": "stop",
+          "label": "past candle 4",
+          "tag": "E",
+          "text": "The stop goes just beyond the fourth candle.",
+          "quote": "The stop loss goes just beyond the fourth candle",
+          "t": "00:00:01"
+        },
+        {
+          "kind": "target",
+          "label": "1:2 or 1:3",
+          "tag": "E",
+          "text": "Take profit 1:2 or 1:3.",
+          "quote": "And your take-profit is either a 1:2 or a 1:3 risk-to-reward ratio",
+          "t": "00:00:01"
+        },
+        {
+          "kind": "entry",
+          "label": "example",
+          "tag": "I",
+          "text": "His first trade: three bearish candles on the lower band, a bullish engulfing swallowing them.",
+          "quote": "We had three straight bearish candles hugging the lower Ballinger band and then a bullish engulfing candle completely swallowed them up",
+          "t": "00:01:23"
+        }
+      ],
+      "gaps": [
+        "The Bollinger settings (TradingView's default 20, 2 is the plain reading).",
+        "How near is 'near' the band; whether all three or only some must touch.",
+        "What 'engulf all three' measures (bodies or full ranges).",
+        "How far 'just beyond' is.",
+        "Which of 1:2 and 1:3 (he used 1:2 on every trade)."
+      ],
+      "similar_existing": [
+        "MA-03",
+        "YT-14"
+      ],
+      "similar_note": "MA-03 and YT-14 trade a three-line strike with a moving-average fan and RSI filter on 5 minutes; this one needs the three candles at the outer Bollinger band on 1 minute and a 1:2 target - different filter and exits."
+    }
+  ]
+}
