@@ -187,8 +187,10 @@ def _day(t: float) -> str:
 
 
 def _db():
-    from app.api.routes.premium_paper import _database
-    return _database()
+    """The box's local MongoDB that holds the paper desk, through premium_live's own accessor (premium_paper._database):
+    the same database, and the one a test of premium_live puts its fakes in."""
+    from app.services import premium_live
+    return premium_live._db()
 
 
 def _num(v, default: float = 0.0) -> float:
@@ -756,9 +758,10 @@ async def open_count() -> int:
     """Option positions still open on either desk: Main Control's probe (with premium_live's) for its Delta Exchange Live
     Trading switch, STOPPING while any is open. Raises when the database cannot answer (read as "may hold something")."""
     db = _db()
-    if db is None:
+    coll = getattr(db, TRADES, None) if db is not None else None
+    if coll is None:        # not configured, or a test's stand-in database without this desk's collection
         return 0
-    return int(await getattr(db, TRADES).count_documents({"status": "open"}))
+    return int(await coll.count_documents({"status": "open"}))
 
 
 async def _gate_on() -> bool:
