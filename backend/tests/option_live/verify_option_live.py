@@ -259,6 +259,7 @@ NIFTY_TOK, BANK_TOK = "99926000", "99926009"
 
 
 def contracts():
+    # tick_size 5.0 as the box's instrument master holds it: PAISE (Rs 0.05), not rupees (13 Dec 2026)
     docs = []
     n = 1000
     for exp in ("2026-12-15", "2026-12-22", "2026-12-29"):
@@ -266,7 +267,7 @@ def contracts():
             for opt in ("CE", "PE"):
                 n += 1
                 docs.append({"asset_class": "INDEX_OPTION", "underlying_symbol": "NIFTY", "expiry": exp,
-                             "strike": float(k), "option_type": opt, "lot_size": 65, "tick_size": 0.05,
+                             "strike": float(k), "option_type": opt, "lot_size": 65, "tick_size": 5.0,
                              "angel_token": str(n), "angel_exchange": "NFO",
                              "angel_tradingsymbol": OL.angel_symbol("NIFTY", exp, k, opt)})
     for exp in ("2026-12-29", "2027-01-25"):
@@ -274,7 +275,7 @@ def contracts():
             for opt in ("CE", "PE"):
                 n += 1
                 docs.append({"asset_class": "INDEX_OPTION", "underlying_symbol": "BANKNIFTY", "expiry": exp,
-                             "strike": float(k), "option_type": opt, "lot_size": 30, "tick_size": 0.05,
+                             "strike": float(k), "option_type": opt, "lot_size": 30, "tick_size": 5.0,
                              "angel_token": str(n), "angel_exchange": "NFO",
                              "angel_tradingsymbol": OL.angel_symbol("BANKNIFTY", exp, k, opt)})
     return docs
@@ -387,6 +388,16 @@ check("a buy's limit is above the offer, on the tick", OL.order_limit("BUY", {"a
       and OL.order_limit("BUY", {"ask": 100.03}, 0.05, 0.02) == 102.05)
 check("a sale's limit is below the bid, on the tick", OL.order_limit("SELL", {"bid": 100.0}, 0.05, 0.03) == 97.0)
 check("no price, no limit", OL.order_limit("BUY", {}, 0.05, 0.02) is None)
+check("the master's tick is in PAISE: 5.0 is Rs 0.05", OL.tick_rupees(5.0) == 0.05 and OL.tick_rupees("5") == 0.05
+      and OL.tick_rupees(10) == 0.1 and OL.tick_rupees(0.05) == 0.05)
+check("no usable tick on file: Rs 0.05", OL.tick_rupees(None) == 0.05 and OL.tick_rupees(0) == 0.05
+      and OL.tick_rupees("x") == 0.05 and OL.tick_rupees(-5) == 0.05)
+c, _why = run(OL.find_contract("NIFTY", "2026-12-15", 25600, "CE"))
+check("a contract's tick, read from the master, is Rs 0.05", c is not None and c["tick_size"] == 0.05, c)
+check("a sale of an option bid under Rs 5 is still priced below its bid (not on a Rs 5 step)",
+      OL.order_limit("SELL", {"bid": 4.0}, c["tick_size"] if c else 5.0, 0.03) == 3.85)
+check("a Rs 163 offer is bought at most 2% over it (166.30, not 170)",
+      OL.order_limit("BUY", {"ask": 163.0}, c["tick_size"] if c else 5.0, 0.02) == 166.3)
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 section("AN INDEX BOOK: AX-03 SHORT -> BUY THE ATM PUT")

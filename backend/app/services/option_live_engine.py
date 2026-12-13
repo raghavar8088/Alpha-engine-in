@@ -247,6 +247,20 @@ def atm_strike(spot: float, step: int) -> float:
     return float(math.floor(spot / step + 0.5) * step)
 
 
+def tick_rupees(raw) -> float:
+    """A contract's price step in RUPEES. The instrument master keeps it in PAISE (Dhan's SEM_TICK_SIZE: 5.0 is
+    Rs 0.05; stock_options.py and commodity_positions.py read it the same way). Read as rupees, 5.0 put every limit
+    on a Rs 5 step: a sale of an option bid under about Rs 5 was priced above its bid and could never fill (13 Dec
+    2026). A value under 1 is taken as rupees already."""
+    try:
+        t = float(raw)
+    except (TypeError, ValueError):
+        return 0.05
+    if not t > 0:
+        return 0.05
+    return round(t / 100.0, 4) if t >= 1 else t
+
+
 def _tick_round(px: float, tick: float, up: bool) -> float:
     tick = tick if tick and tick > 0 else 0.05
     n = px / tick
@@ -304,7 +318,7 @@ async def find_contract(under: str, expiry: str, strike: float, opt: str) -> tup
     return {"tradingsymbol": want, "token": str(doc["angel_token"]),
             "exchange": doc.get("angel_exchange") or "NFO", "underlying": under, "expiry": expiry,
             "strike": float(strike), "option_type": opt, "lot_size": lot,
-            "tick_size": float(doc.get("tick_size") or 0.05)}, None
+            "tick_size": tick_rupees(doc.get("tick_size"))}, None
 
 
 async def _quotes(nfo_tokens=(), unders=()) -> dict[str, dict]:
