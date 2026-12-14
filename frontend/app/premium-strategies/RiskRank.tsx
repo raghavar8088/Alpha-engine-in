@@ -4,7 +4,7 @@
 // board, and the full breakdown in View all details. The engine is rankEngine.ts; this file feeds it each strategy's
 // day-by-day record (read through dailyStrip.tsx's shared, rate-limited loader) and draws the result. It replaces, on
 // these boards only, the four-factor client rank (rank.ts / components/StrategyRank), which other modules keep.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Account, Summary } from "./PaperDesk";
 import type { DbdTrade } from "./dailyPnl";
 import { loadTrades } from "./dailyStrip";
@@ -129,9 +129,10 @@ export function RiskRankTd({ board, id }: { board: RiskBoard | null; id: string 
 const TIER_KEYS: Tier[] = ["S", "A", "B", "C", "D", "F", "U"];
 
 /** Above a board: progress while it reads, then the tier counts and how the rank works. */
-export function RiskRankNote({ board, loaded, total, failed, scope, ids }: {
+export function RiskRankNote({ board, loaded, total, failed, scope, ids, foot }: {
   board: RiskBoard | null; loaded: number; total: number; failed: number; scope: string;
   ids?: string[];   // the rows shown, when a study filter shows only some: the tier counts are theirs
+  foot?: ReactNode; // another board's own last paragraph of "How the rank works" (its start, its sessions); default Premium's
 }) {
   const counts = useMemo(() => {
     if (!board || !ids) return board?.counts ?? null;
@@ -183,14 +184,14 @@ export function RiskRankNote({ board, loaded, total, failed, scope, ids }: {
           <b>Tiers</b> come from the rules first, the score second: {TIER_KEYS.map((t) => `${t} ${TIERS[t].name} (${TIERS[t].rule})`).join("; ")}.
           The board is ordered S, A, B, C, then U, D and F, by score within each.
         </p>
-        <p className="ps-foot">
+        {foot ?? <p className="ps-foot">
           The daily series has one value per market session since the strategy started (zero on a session with no closed trade), and
           today&apos;s carries its open positions at the last price. Earlier days are realised P&amp;L: the desk does not record a marked-to-market
           equity for each day, so a position held over several days counts on its trade&apos;s date. Recording one is a change on the server.
           The desk started on 9 Nov 2026, so the {QUAL.sessions}-session rule cannot be met before early January 2027 for crypto (which
           trades every day) or February 2027 for the NSE strategies: until then every strategy is U, D or F, and the score ranks the
           research board.
-        </p>
+        </p>}
       </details>
       <style jsx global>{`
         .rrk-note { margin: 4px 0 10px; font-size: 12.5px; color: var(--text-muted); }

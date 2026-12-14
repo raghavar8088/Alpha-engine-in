@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import DeskHistory from "../../components/DeskHistory";
 import PageHeader from "../../components/PageHeader";
@@ -9,8 +9,9 @@ import PaperBook from "./PaperBook";
 import Top10Book from "../../components/Top10Book";
 import PickedAccounts from "./PickedAccounts";
 import ReadyLive from "./ReadyLive";
-import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
-import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
+import { RankTd, useStrategyRanks } from "../../components/StrategyRank";
+import { useStrategyDays } from "../../components/StrategyDays";
+import NsBoard, { firstDay, pfOf, type NsCol, type NsRow } from "./NsBoard";
 import {
   refreshing,
   fetchNiftyScalpSummary,
@@ -101,6 +102,42 @@ export default function NiftyScalpPage() {
   const [signals, setSignals] = useState<NiftyScalpSignal[]>([]);
   const [daily, setDaily] = useState<DailyRoi[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  // The Strategy leaderboard in the Premium Strategies leaderboard's layout (NsBoard.tsx, 14 Dec 2026): each strategy's
+  // record from the days board, its profit factor from the Rank route, its money from this board's own row.
+  const famLabel = (k: string) => FAMILIES.find((f) => f.key === k)?.label ?? k;
+  const lbRows = useMemo<NsRow[]>(() => {
+    const start = sd.ready ? firstDay(sd, board.map((r) => r.strategy_id)) : null;
+    const cap = summary?.per_strategy_capital || 200000;
+    return board.map((r) => {
+      const id = r.strategy_id;
+      const dr = sd.row(id);
+      return {
+        id, tag: id, name: r.name || r.template, sub: `${famLabel(r.family)} · ${r.style}`, tf: r.timeframe, capital: cap, start,
+        closed: r.trades, wins: Math.round(r.win_rate * r.trades), pf: pfOf(ranks, id), realised: r.net_pnl,
+        unrealised: dr?.open_pnl ?? 0, open: dr?.open ?? 0, days: sd.ready ? sd.days(id) : null, enabled: !!summary?.enabled,
+        sd, basis: "its own paper capital on the desk, the ROI column's basis",
+      };
+    });
+  }, [board, sd, ranks, summary?.per_strategy_capital, summary?.enabled]);
+  const lbCols = useMemo<NsCol[]>(() => {
+    const byId = new Map(board.map((r) => [r.strategy_id, r]));
+    const of = (r: NsRow) => byId.get(r.id);
+    return [
+      { key: "tf", at: "front", th: <th>TF</th>, td: (r) => <td><span className="badge">{of(r)?.timeframe}</span></td> },
+      { key: "style", at: "front", th: <th>Style</th>, td: (r) => <td style={{ fontSize: 11 }}>{of(r)?.style}</td> },
+      { key: "family", at: "front", th: <th>Family</th>, td: (r) => <td style={{ fontSize: 11 }}>{famLabel(of(r)?.family ?? "")}</td> },
+      { key: "gross", at: "mid", th: <th>Gross</th>, td: (r) => <td className={cls(of(r)?.gross_pnl)}>₹{inr(of(r)?.gross_pnl)}</td> },
+      { key: "fees", at: "mid", th: <th>Fees</th>, td: (r) => <td className="loss">−₹{inr(of(r)?.fees)}</td> },
+      { key: "roi", at: "mid", th: <th title="Net P&L of its closed trades as a share of its ₹2 lakh, as the desk reports it">ROI</th>,
+        td: (r) => <td className={cls(of(r)?.roi_pct)}>{roiPct(of(r)?.roi_pct, 2)}</td> },
+      { key: "drank", at: "end",
+        th: <th title="The desk's own seven-factor Rank (t-stat, net return per trade, profit factor, drawdown, positive days, last 5 sessions, win rate) - the Rank the picked accounts on this page were chosen by">Desk rank</th>,
+        td: (r) => (ranks ? <RankTd board={ranks} id={r.id} /> : <td>—</td>) },
+    ];
+    // famLabel reads a constant list
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [board, ranks]);
 
   const load = useCallback(async () => {
     try {
@@ -206,35 +243,9 @@ export default function NiftyScalpPage() {
 
       {tab === "leaderboard" && (
         <GlassPanel title={`Strategy leaderboard${tf ? ` · ${tf}` : ` · all ${summary?.strategy_count ?? 504}`}`}>
-          <DayFilterBar sd={sd} ids={board.map((r) => r.strategy_id)} />
-          {ranks && <RankNote board={ranks} />}
-          <div className="table-scroll">
-            <table className="data-table">
-              <thead><tr>{ranks && <RankTh />}<th style={{ textAlign: "left" }}>Strategy</th><th>TF</th><th>Style</th><th>Family</th><th>Trades</th><th>Win %</th><th>Gross</th><th>Fees</th><th>Net P&amp;L</th><th>ROI</th><DayHeads sd={sd} /></tr></thead>
-              <tbody>
-                {sortByRank(board, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
-                  <tr key={r.strategy_id}>
-                    {ranks && <RankTd board={ranks} id={r.strategy_id} />}
-                    <td style={{ textAlign: "left" }}>
-                      {r.template}
-                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name || r.template} market="NIFTY 50 Option Scalping"
-                        capital={summary?.per_strategy_capital} basis="its own paper capital on the desk, the ROI column's basis" />
-                    </td>
-                    <td><span className="badge">{r.timeframe}</span></td>
-                    <td style={{ fontSize: 11 }}>{r.style}</td>
-                    <td style={{ fontSize: 11 }}>{r.family}</td>
-                    <td>{r.trades}</td>
-                    <td>{(r.win_rate * 100).toFixed(1)}%</td>
-                    <td className={cls(r.gross_pnl)}>₹{inr(r.gross_pnl)}</td>
-                    <td className="loss">−₹{inr(r.fees)}</td>
-                    <td className={cls(r.net_pnl)}>{r.net_pnl >= 0 ? "+" : ""}₹{inr(r.net_pnl)}</td>
-                    <td className={cls(r.roi_pct)}>{roiPct(r.roi_pct, 2)}</td>
-                    <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_capital} />
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <NsBoard rows={lbRows} ready={sd.ready} loaded={sd.ready ? lbRows.length : 0} total={board.length}
+            desk={{ enabled: !!summary?.enabled, lastRun: summary?.last_run_at, what: "the desk" }}
+            scope="against the other strategies on this board" cols={lbCols} />
         </GlassPanel>
       )}
 
@@ -354,7 +365,7 @@ export default function NiftyScalpPage() {
 
       {tab === "paper" && <PaperBook board={board} />}
       {BOOK_TABS.includes(tab) && (
-        <Top10Book key={tab} desk="nifty-scalp"
+        <Top10Book key={tab} desk="nifty-scalp" premiumLayout
                    book={tab as "top2L" | "top10L" | "prem2L" | "prem50k" | "prime2L" | "prime10L"} />
       )}
       {tab === "bands" && <PickedAccounts key="bands" group="rank-band" />}

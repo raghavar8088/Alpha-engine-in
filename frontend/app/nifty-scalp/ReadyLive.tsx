@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import Top10Book from "../../components/Top10Book";
+import NsBoard, { accountRow, tagOf, tfOfKey, useBookTrades, versionOf, type NsCol, type NsRow } from "./NsBoard";
 import {
   PickedAccounts as Accounts,
   ReadyBookKey,
@@ -92,6 +93,25 @@ export default function ReadyLive({ initial }: { initial?: Accounts | null }) {
     return m;
   }, [rows]);
 
+  // The fifteen in the Premium Strategies leaderboard's layout (NsBoard.tsx, 14 Dec 2026): each account's days, wins and
+  // profit factor from its own positions, its money from its summary; a click on a name opens it in full below.
+  const books = useMemo(() => rows.map((s) => s.book), [rows]);
+  const bt = useBookTrades("nifty-scalp", books, versionOf(rows));
+  const nsRows = useMemo<NsRow[]>(() => rows.map((s) => accountRow("nifty-scalp", s, bt.data?.get(s.book), {
+    tag: tagOf(s.book), name: s.pick_names?.[0] ?? s.label, sub: s.picked_from ? `from ${s.picked_from}` : undefined,
+    tf: tfOfKey(s.roster?.[0] ?? "") ?? undefined, onPick: () => setSel((cur) => (cur === s.book ? null : s.book)),
+    picked: sel === s.book,
+  })), [rows, bt.data, sel]);
+  const byBook = new Map<string, Top10Summary>(rows.map((s) => [s.book, s]));
+  const rlCols: NsCol[] = [
+    { key: "equity", at: "mid", th: <th title="Its own ₹50,000 now: cash + its open position at the last price">Equity</th>,
+      td: (x) => <td className="eq">{inr(byBook.get(x.id)?.equity)}</td> },
+    { key: "fees", at: "mid", th: <th>Charges</th>,
+      td: (x) => { const f = byBook.get(x.id)?.fees ?? 0; return <td className={f > 0 ? "loss" : ""}>{f > 0 ? `−₹${Math.round(f).toLocaleString("en-IN")}` : "—"}</td>; } },
+    { key: "skipped", at: "end", th: <th title="Signals it could not take, by reason: open the strategy for the breakdown">Skipped</th>,
+      td: (x) => { const s = byBook.get(x.id); const k = s ? skippedOf(s) : 0; return <td className="dim">{k || "—"}</td>; } },
+  ];
+
   if (data === null) {
     return (
       <GlassPanel title="Ready to live strategies">
@@ -107,7 +127,6 @@ export default function ReadyLive({ initial }: { initial?: Accounts | null }) {
     );
   }
 
-  const pick = (book: string) => setSel(sel === book ? null : book);
   const since = rows.map((s) => s.copying_since).filter(Boolean).sort()[0] ?? null;
 
   return (
@@ -149,46 +168,10 @@ export default function ReadyLive({ initial }: { initial?: Accounts | null }) {
         {data === undefined ? (
           <div className="rl-load">Loading the account…</div>
         ) : (
-          <div className="rl-scroll">
-            <table className="rl-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th className="l">Strategy</th>
-                  <th title="Its own ₹50,000 now: cash + its open position at the last price">Equity</th>
-                  <th title="Net P&L on its own ₹50,000">Return</th>
-                  <th>Net P&amp;L</th>
-                  <th>Closed</th>
-                  <th>Win %</th>
-                  <th>Charges</th>
-                  <th>Open</th>
-                  <th title="Signals it could not take, by reason: open the strategy for the breakdown">Skipped</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((s) => {
-                  const net = s.equity - s.desk_capital;
-                  const sk = skippedOf(s);
-                  return (
-                    <tr key={s.book} className={sel === s.book ? "on" : ""}>
-                      <td className="rk">{placeOf(s.book)}</td>
-                      <td className="l nm" title={s.pick_rule ?? ""}>
-                        <button className="nm-btn" onClick={() => pick(s.book)}>{s.pick_names?.[0] ?? s.label}</button>
-                        {s.picked_from && <span className="sub">from {s.picked_from}</span>}
-                      </td>
-                      <td className="eq">{inr(s.equity)}</td>
-                      <td className={tone(s.roi_pct)}>{pct(s.roi_pct)}</td>
-                      <td className={tone(net)}>{signed(net)}</td>
-                      <td>{s.closed_positions}</td>
-                      <td>{s.closed_positions ? `${((s.wins / s.closed_positions) * 100).toFixed(1)}%` : "—"}</td>
-                      <td className={s.fees > 0 ? "loss" : ""}>{s.fees > 0 ? `−₹${Math.round(s.fees).toLocaleString("en-IN")}` : "—"}</td>
-                      <td>{s.open_positions || "—"}</td>
-                      <td className="dim">{sk || "—"}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          <div className="rl-board">
+            <NsBoard rows={nsRows} ready={!!bt.data} loaded={bt.loaded} total={bt.total} failed={bt.failed}
+              desk={{ enabled: rows.some((s) => s.enabled), what: "this strategy's account" }}
+              scope="against the other strategies of this account" cols={rlCols} />
           </div>
         )}
 
@@ -255,13 +238,14 @@ export default function ReadyLive({ initial }: { initial?: Accounts | null }) {
         )}
       </GlassPanel>
 
-      {sel && <Top10Book key={sel} desk="nifty-scalp" book={sel as ReadyBookKey} />}
+      {sel && <Top10Book key={sel} desk="nifty-scalp" book={sel as ReadyBookKey} premiumLayout />}
 
       <style jsx>{`
         .rl-intro { padding: 14px 20px 0; font-size: 12.5px; line-height: 1.6; color: var(--text-muted); }
         .rl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; padding: 14px 20px 0; }
         .rl-load { padding: 18px 20px; font-size: 12px; color: var(--text-faint); }
         .rl-scroll { overflow-x: auto; padding: 12px 20px 4px; }
+        .rl-board { padding: 14px 20px 4px; }
         .rl-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 720px; }
         .rl-table th { padding: 8px 10px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
                        color: var(--text-muted); border-bottom: 1px solid var(--panel-border); text-align: center; white-space: nowrap; }

@@ -2,11 +2,12 @@
 
 // One Top-10 paper book (₹2 lakh or ₹10 lakh) on one desk: the ten strategies frozen at the pick,
 // copied from the desk's own trades into one account. Backend: app/services/top10_books.py.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "./GlassPanel";
 import ErrorBanner from "./ErrorBanner";
 import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "./StrategyRank";
 import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
+import NsBoard, { pfOf, tfOfKey, type NsCol, type NsRow } from "../app/nifty-scalp/NsBoard";
 import {
   AnyBookKey,
   Top10Desk,
@@ -41,7 +42,9 @@ const SKIP_LABEL: Record<string, string> = {
   expiry_day: "entry on the contract's own expiry day",
 };
 
-export default function Top10Book({ desk, book }: { desk: Top10Desk; book: AnyBookKey }) {
+/** `premiumLayout` (14 Dec 2026, NIFTY 50 Option Scalping only): its strategies' table in the Premium Strategies
+ *  leaderboard's layout (app/nifty-scalp/NsBoard.tsx); every other desk's book is as before. */
+export default function Top10Book({ desk, book, premiumLayout = false }: { desk: Top10Desk; book: AnyBookKey; premiumLayout?: boolean }) {
   const [summary, setSummary] = useState<Top10Summary | null>(null);
   const [board, setBoard] = useState<Top10Row[]>([]);
   const [posTab, setPosTab] = useState<"OPEN" | "CLOSED">("OPEN");
@@ -81,6 +84,45 @@ export default function Top10Book({ desk, book }: { desk: Top10Desk; book: AnyBo
   const picked = !!summary?.picked;
   const count = nWord(summary?.strategies ?? 10);
   const one = (summary?.strategies ?? 10) === 1;     // a one-strategy account (e.g. Paper-book top 4)
+
+  // premiumLayout: each strategy's record from the book's days board, its money from the book's own row; a strategy of a
+  // shared account is measured on its slot (the most one position may use), a one-strategy account on the whole account
+  const nsRows = useMemo<NsRow[]>(() => {
+    if (!premiumLayout || !summary) return [];
+    const cap = one ? summary.desk_capital : summary.position_cap || summary.desk_capital / Math.max(1, board.length);
+    return board.map((r) => {
+      const dr = sd.row(r.key);
+      return {
+        id: r.key, tag: r.strategy_id || r.key, name: r.name, tf: tfOfKey(r.strategy_id || r.key) ?? undefined,
+        sub: `#${r.picked_rank} when picked${r.picked_score != null ? ` · score ${r.picked_score.toFixed(1)}` : ""} · ${summary.label}`,
+        capital: cap, start: summary.copying_since ?? summary.picked_at ?? null, closed: r.trades, wins: r.wins,
+        pf: pfOf(ranks, r.key), realised: r.net_pnl, unrealised: dr?.open_pnl ?? 0, open: r.open_positions,
+        days: sd.ready ? sd.days(r.key) : null, enabled: summary.enabled, sd,
+        basis: one ? "its own paper account's capital" : "its slot in this account: the most one of its positions may use",
+      };
+    });
+  }, [premiumLayout, summary, one, board, sd, ranks]);
+  const nsCols = useMemo<NsCol[]>(() => {
+    const byKey = new Map(board.map((r) => [r.key, r]));
+    return [
+      { key: "picked", at: "front", th: <th title="Its Rank and score on the desk's board when this account was created">Picked at</th>,
+        td: (x) => {
+          const r = byKey.get(x.id);
+          return <td className="srank-cell" data-score={r?.picked_score == null ? "" : r.picked_score.toFixed(1)}>{r?.picked_rank ?? "—"}</td>;
+        } },
+      { key: "fees", at: "mid", th: <th>Charges</th>,
+        td: (x) => { const f = byKey.get(x.id)?.fees; return <td className="loss">{f ? `−₹${f.toLocaleString("en-IN", { maximumFractionDigits: 0 })}` : "—"}</td>; } },
+      { key: "share", at: "mid", th: <th title="Net P&L as a share of this book's capital">Share of book</th>,
+        td: (x) => { const r = byKey.get(x.id); return <td className={tone(r?.roi_pct)}>{r?.trades ? `${r.roi_pct >= 0 ? "+" : ""}${r.roi_pct.toFixed(3)}%` : "—"}</td>; } },
+      { key: "drank", at: "end", th: <th title="Its seven-factor Rank on this book's own trades (the desk's Rank method)">Book rank</th>,
+        td: (x) => (ranks ? <RankTd board={ranks} id={x.id} /> : <td>—</td>) },
+      { key: "skipped", at: "end", th: <th title="Signals this book could not take, by reason">Skipped</th>,
+        td: (x) => {
+          const r = byKey.get(x.id);
+          return <td className="dim" title={Object.entries(r?.skipped ?? {}).filter(([, v]) => v).map(([k, v]) => `${SKIP_LABEL[k] ?? k}: ${v}`).join("\n")}>{r?.skipped_total || "—"}</td>;
+        } },
+    ];
+  }, [board, ranks]);
 
   // An older backend answers an unknown book with the ₹2 lakh Top-10 book's numbers: never show them under
   // this book's name (18 Nov 2026, Prime Premium Strategies).
@@ -148,6 +190,13 @@ export default function Top10Book({ desk, book }: { desk: Top10Desk; book: AnyBo
               sub={skippedTotal ? Object.entries(sk).filter(([, v]) => v).map(([k, v]) => `${v} ${k.replace("_", " ")}`).join(" · ") : "none yet"} />
       </div>
 
+      {premiumLayout ? (
+      <GlassPanel title={one ? `The strategy, picked ${pickedOn}` : `The ${count}, picked ${pickedOn}`}>
+        <NsBoard rows={nsRows} ready={sd.ready && !!summary} loaded={sd.ready ? nsRows.length : 0} total={board.length}
+          desk={{ enabled: !!summary?.enabled, what: "this account" }} scope="against the other strategies of this account"
+          cols={nsCols} />
+      </GlassPanel>
+      ) : (
       <GlassPanel title={one ? `The strategy, picked ${pickedOn}` : `The ${count}, picked ${pickedOn}`}>
         {ranks && <RankNote board={ranks} />}
         <DayFilterBar sd={sd} ids={board.map((r) => r.key)} />
@@ -200,6 +249,7 @@ export default function Top10Book({ desk, book }: { desk: Top10Desk; book: AnyBo
           </table>
         </div>
       </GlassPanel>
+      )}
 
       <GlassPanel title="Positions">
         <div className="controls">

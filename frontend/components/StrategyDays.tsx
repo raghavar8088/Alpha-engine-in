@@ -24,6 +24,7 @@ import { DayStrip, WinLossBar, dayCounts, type StripDay } from "../app/premium-s
 import { dollars, inr } from "../app/premium-strategies/format";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../app/premium-strategies/EquitySpark";
 import type { RankParams } from "./StrategyRank";
+import type { RiskRow } from "../app/premium-strategies/rankEngine";
 import { lbAttrs } from "./leaderboard/lbRegistry";
 import type { ExportContext, ExportSource } from "../lib/strategyExport";
 
@@ -200,9 +201,12 @@ export function DayTds({ sd, id, capital }: { sd: StrategyDays; id: string; capi
 /** "View all details" under a strategy's name: its day-by-day record over the page - the equity curve, the day boxes,
  *  the calendar, the figures and every trade (DayByDay). `capital` is the page's own per-strategy capital when it has
  *  one, with `basis` saying what it is; else the strategy's largest position. */
-export function DayDetailsButton({ sd, id, name, market, capital, basis, source, className }: {
+export function DayDetailsButton({ sd, id, name, market, capital, basis, source, className, risk }: {
   sd: StrategyDays; id: string; name?: string; market?: string; capital?: number | null; basis?: string; source?: string;
   className?: string;
+  /** its place on a risk-ranked board (Premium's rankEngine), shown as View all details' "Strategy ranking" section;
+   *  only NIFTY 50 Option Scalping's tables pass it (14 Dec 2026) - without it the panel is as before */
+  risk?: { row: RiskRow; n: number };
 }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
@@ -215,7 +219,7 @@ export function DayDetailsButton({ sd, id, name, market, capital, basis, source,
   const src = useMemo(() => exportSource(sd), [sd]);
   // one object while it is open: the panel reads the trades again only when the strategy or its basis changes
   const target = useMemo(() => ({
-    id, name: name ?? "", capital: cap, market,
+    id, name: name ?? "", capital: cap, market, ...(risk ? { risk } : {}),
     exportCtx: board ? {
       source: src, module: pageTitle(), strategies: [{ id, name, capital: given ? cap : null, market }], only: { id, name },
     } as ExportContext : undefined,
@@ -229,7 +233,7 @@ export function DayDetailsButton({ sd, id, name, market, capital, basis, source,
       source: source ?? "Calculated from this board's own records of the strategy's trades, the same ones its Rank and Daily "
         + "performance count.",
     },
-  }), [id, name, cap, market, board, query, usd, why, source, src, given]);
+  }), [id, name, cap, market, board, query, usd, why, source, src, given, risk]);
   if (!sd.ready) return null;
   return (<>
     {/* its own line under the strategy's name, wherever the page puts it */}

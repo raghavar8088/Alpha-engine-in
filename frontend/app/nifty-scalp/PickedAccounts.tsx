@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import Top10Book from "../../components/Top10Book";
+import NsBoard, { accountRow, tagOf, tfOfKey, useBookTrades, versionOf, type NsCol, type NsRow } from "./NsBoard";
 import {
   PickedAccounts as Accounts,
   PickedBookKey,
@@ -154,6 +155,29 @@ export default function PickedAccounts({ group, initial }: { group: PickedGroup;
     for (const x of out) x.rows.sort((a, b) => a.rank - b.rank);
     return out;
   }, [data, group]);
+
+  // Every account of the group in the Premium Strategies leaderboard's layout (NsBoard.tsx, 14 Dec 2026), below the
+  // overview: each account's days, wins and profit factor from its own positions, its money from its summary.
+  const accts = useMemo(() => data?.accounts ?? [], [data]);
+  const books = useMemo(() => accts.map((s) => s.book), [accts]);
+  const bt = useBookTrades("nifty-scalp", books, versionOf(accts));
+  const nsRows = useMemo<NsRow[]>(() => accts.map((s) => {
+    const one = (s.roster?.length ?? s.strategies ?? 1) === 1;
+    return accountRow("nifty-scalp", s, bt.data?.get(s.book), {
+      tag: tagOf(s.book), name: one ? s.pick_names?.[0] ?? s.label : s.label,
+      sub: one ? s.label : (s.pick_names ?? []).join(" · "), tf: one ? tfOfKey(s.roster?.[0] ?? "") ?? undefined : undefined,
+      onPick: () => setSel((cur) => (cur === s.book ? null : s.book)), picked: sel === s.book,
+    });
+  }), [accts, bt.data, sel]);
+  const byBook = new Map<string, Top10Summary>(accts.map((s) => [s.book, s]));
+  const paCols: NsCol[] = [
+    { key: "equity", at: "mid", th: <th title="The account now: cash + its open positions at the last price">Equity</th>,
+      td: (x) => <td>{inr(byBook.get(x.id)?.equity)}</td> },
+    { key: "fees", at: "mid", th: <th>Charges</th>,
+      td: (x) => { const f = byBook.get(x.id)?.fees ?? 0; return <td className={f > 0 ? "loss" : ""}>{f > 0 ? `-${inr(f)}` : "—"}</td>; } },
+    { key: "skipped", at: "end", th: <th title="Signals it could not take, by reason: open the account for the breakdown">Skipped</th>,
+      td: (x) => { const s = byBook.get(x.id); const k = Object.values(s?.skipped ?? {}).reduce((a, b) => a + b, 0); return <td>{k || "—"}</td>; } },
+  ];
 
   const intro = INTRO[group];
 
@@ -312,7 +336,17 @@ export default function PickedAccounts({ group, initial }: { group: PickedGroup;
         </div>
       </GlassPanel>
 
-      {sel && <Top10Book key={sel} desk="nifty-scalp" book={sel as PickedBookKey} />}
+      {data !== undefined && nsRows.length > 0 && (
+        <GlassPanel title={`Every account · ${nsRows.length}`} note="ranked as on the Premium Strategies leaderboard · click a name to open it">
+          <div className="pa-board">
+            <NsBoard rows={nsRows} ready={!!bt.data} loaded={bt.loaded} total={bt.total} failed={bt.failed}
+              desk={{ enabled: accts.some((s) => s.enabled), what: "this account" }}
+              scope="against the other accounts of this group" cols={paCols} />
+          </div>
+        </GlassPanel>
+      )}
+
+      {sel && <Top10Book key={sel} desk="nifty-scalp" book={sel as PickedBookKey} premiumLayout />}
 
       <style jsx>{`
         .pa-intro { padding: 14px 20px 0; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
@@ -337,6 +371,7 @@ export default function PickedAccounts({ group, initial }: { group: PickedGroup;
         .gain { color: var(--gain) !important; }
         .loss { color: var(--loss) !important; }
         .pa-foot { padding: 10px 20px 16px; font-size: 11px; line-height: 1.5; color: var(--text-faint); }
+        .pa-board { padding: 14px 20px 4px; }
       `}</style>
     </>
   );

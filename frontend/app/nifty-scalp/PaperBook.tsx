@@ -7,11 +7,12 @@
  * call rejected the group and blanked the whole screen even though the rest had answered.
  * A paper book that fails should cost its own tab and nothing else. */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
-import { RankNote, RankTd, RankTh, sortByRank, useStrategyRanks } from "../../components/StrategyRank";
-import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../components/StrategyDays";
+import { RankTd, useStrategyRanks } from "../../components/StrategyRank";
+import { useStrategyDays } from "../../components/StrategyDays";
+import NsBoard, { firstDay, pfOf, type NsCol, type NsRow } from "./NsBoard";
 import {
   fetchNiftyScalpPaperSummary,
   fetchNiftyScalpPaperRoster,
@@ -96,6 +97,37 @@ export default function PaperBook({ board }: { board: NiftyScalpScore[] }) {
     }
     save(ids.filter((x) => x !== sid));
   };
+
+  // The roster in the Premium Strategies leaderboard's layout (NsBoard.tsx, 14 Dec 2026): each strategy's record from
+  // the paper book's days board, measured on its slice of the book.
+  const nsRows = useMemo<NsRow[]>(() => {
+    const start = sd.ready ? firstDay(sd, roster.map((r) => r.strategy_id)) : null;
+    return roster.map((r) => {
+      const id = r.strategy_id;
+      const dr = sd.row(id);
+      return {
+        id, tag: id, name: r.name || r.template, sub: `${r.style} · its slice of the ₹2 lakh book`, tf: r.timeframe,
+        capital: r.slice, start, closed: r.trades, wins: Math.round(r.win_rate * r.trades), pf: pfOf(ranks, id),
+        realised: r.net_pnl, unrealised: dr?.open_pnl ?? 0, open: dr?.open ?? 0, days: sd.ready ? sd.days(id) : null,
+        enabled: !!sum?.enabled, sd, basis: "its slice of the paper book, the ROI on slice column's basis",
+      };
+    });
+  }, [roster, sd, ranks, sum?.enabled]);
+  const byId = new Map(roster.map((r) => [r.strategy_id, r]));
+  const nsCols: NsCol[] = [
+    { key: "tf", at: "front", th: <th>TF</th>, td: (x) => <td><span className="badge">{byId.get(x.id)?.timeframe}</span></td> },
+    { key: "style", at: "front", th: <th>Style</th>, td: (x) => <td style={{ fontSize: 11 }}>{byId.get(x.id)?.style}</td> },
+    { key: "fees", at: "mid", th: <th>Fees</th>, td: (x) => <td className="loss">−₹{inr(byId.get(x.id)?.fees)}</td> },
+    { key: "roi", at: "mid", th: <th>ROI on slice</th>,
+      td: (x) => { const r = byId.get(x.id); return <td className={cls(r?.roi_pct)}>{r?.trades ? roiPct(r.roi_pct, 2) : "—"}</td>; } },
+    // The record that got it picked, kept beside the record it is earning here. The gap between these IS the experiment.
+    { key: "desk", at: "end", th: <th>On the desk</th>,
+      td: (x) => { const r = byId.get(x.id); return <td className="sub">{r?.desk_trades} trades · <span className={cls(r?.desk_roi_pct)}>{roiPct(r?.desk_roi_pct, 1)}</span></td>; } },
+    { key: "brank", at: "end", th: <th title="Its seven-factor Rank on the paper book's own trades (the desk's Rank method)">Book rank</th>,
+      td: (x) => (ranks ? <RankTd board={ranks} id={x.id} /> : <td>—</td>) },
+    { key: "remove", at: "end", th: <th />,
+      td: (x) => <td><button className="chip" disabled={busy} onClick={() => remove(x.id)}>Remove</button></td> },
+  ];
 
   return (
     <>
@@ -197,67 +229,12 @@ export default function PaperBook({ board }: { board: NiftyScalpScore[] }) {
           </span>
         </div>
 
-        <DayFilterBar sd={sd} ids={ids} />
         {!roster.length ? (
           <div className="empty">No strategies on the book.</div>
         ) : (
-          <div className="table-scroll">
-            {ranks && <RankNote board={ranks} />}
-            <table className="data-table">
-              <thead>
-                <tr>
-                  {ranks && <RankTh />}
-                  <th style={{ textAlign: "left" }}>Strategy</th>
-                  <th>TF</th>
-                  <th>Style</th>
-                  <th>Slice</th>
-                  <th>Trades</th>
-                  <th>Win %</th>
-                  <th>Fees</th>
-                  <th>Net P&amp;L</th>
-                  <th>ROI on slice</th>
-                  <th>On the desk</th>
-                  <DayHeads sd={sd} />
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {sortByRank(roster, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
-                  <tr key={r.strategy_id}>
-                    {ranks && <RankTd board={ranks} id={r.strategy_id} />}
-                    <td style={{ textAlign: "left" }}>
-                      {r.template}
-                      <DayDetailsButton sd={sd} id={r.strategy_id} name={r.name || r.template} market="NIFTY 50 Option Scalping · Paper book" />
-                    </td>
-                    <td>
-                      <span className="badge">{r.timeframe}</span>
-                    </td>
-                    <td style={{ fontSize: 11 }}>{r.style}</td>
-                    <td>₹{inr(r.slice)}</td>
-                    <td>{r.trades}</td>
-                    <td>{r.trades ? `${(r.win_rate * 100).toFixed(1)}%` : "—"}</td>
-                    <td className="loss">−₹{inr(r.fees)}</td>
-                    <td className={cls(r.net_pnl)}>
-                      {r.net_pnl >= 0 ? "+" : ""}₹{inr(r.net_pnl)}
-                    </td>
-                    <td className={cls(r.roi_pct)}>{r.trades ? roiPct(r.roi_pct, 2) : "—"}</td>
-                    {/* The record that got it picked, kept beside the record it is earning
-                        here. The gap between these two columns IS the experiment. */}
-                    <td className="sub">
-                      {r.desk_trades} trades ·{" "}
-                      <span className={cls(r.desk_roi_pct)}>{roiPct(r.desk_roi_pct, 1)}</span>
-                    </td>
-                    <DayTds sd={sd} id={r.strategy_id} />
-                    <td>
-                      <button className="chip" disabled={busy} onClick={() => remove(r.strategy_id)}>
-                        Remove
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <NsBoard rows={nsRows} ready={sd.ready} loaded={sd.ready ? nsRows.length : 0} total={roster.length}
+            desk={{ enabled: !!sum?.enabled, what: "the paper book" }} scope="against the other strategies of the paper book"
+            cols={nsCols} />
         )}
       </GlassPanel>
 
