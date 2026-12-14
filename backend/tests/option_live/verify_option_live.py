@@ -310,6 +310,8 @@ def fresh():
     OL.events_coll = FakeCollection()
     OL.instruments_collection = FakeCollection(contracts())
     PAPER.premium_trades = FakeCollection()
+    OL.scalp_positions_coll = FakeCollection()          # the NIFTY 50 Option Scalping desk's positions (14 Dec 2026)
+    OL._name_warned.clear()
     OL._broker_at = -1e9
     OL._waiting.clear()
     OL._expiry_cache.clear()
@@ -333,6 +335,31 @@ def close_paper(_id, reason="target", pnl=500.0):
     for d in PAPER.premium_trades.docs:
         if d["_id"] == _id:
             d.update(open=False, reason=reason, pnl=pnl)
+
+
+def scalp_pos(sid, name, strike, opt, entry, hhmm, day="2026-12-14", sec=0, expiry="2026-12-15", target=0.35,
+              stop=0.20):
+    """A NIFTY 50 Option Scalping desk position as nifty_scalp_engine._open writes it (opened_at comes back from Mongo
+    as naive UTC)."""
+    pid = f"P{len(OL.scalp_positions_coll.docs) + 1:04d}"
+    h, m = map(int, hhmm.split(":"))
+    y, mo, d = map(int, day.split("-"))
+    opened = datetime(y, mo, d, h, m, sec, tzinfo=IST).astimezone(timezone.utc).replace(tzinfo=None)
+    OL.scalp_positions_coll.docs.append({
+        "position_id": pid, "strategy_id": sid, "strategy_name": name, "template": name.split(" · ")[0],
+        "timeframe": sid.split("_")[1], "symbol": f"NIFTY-Dec2026-{strike}-{opt}", "option_type": opt,
+        "strike": float(strike), "expiry": expiry, "angel_token": "x", "angel_exchange": "NFO", "side": "BUY",
+        "direction": "BULLISH" if opt == "CE" else "BEARISH", "lots": 10, "lot_size": 65, "qty": 650,
+        "entry_premium": entry, "target_premium": round(entry * (1 + target), 2),
+        "stop_premium": round(entry * (1 - stop), 2), "status": "OPEN", "exit_reason": None, "realized_pnl": None,
+        "opened_at": opened, "opened_on": day, "closed_on": None})
+    return pid
+
+
+def close_scalp(pid, reason="target", pnl=1000.0):
+    for d in OL.scalp_positions_coll.docs:
+        if d["position_id"] == pid:
+            d.update(status="CLOSED", exit_reason=reason, realized_pnl=pnl, closed_on=d["opened_on"])
 
 
 def run(coro):
@@ -842,6 +869,140 @@ check("the next day: NO order for it (a sale would open a fresh short)", len(ANG
 check("closed in the ledger at the last price seen, marked for the contract note", pos["status"] == "CLOSED"
       and pos["exit_reason"] == "broker_squared_off" and pos["reconcile_status"] == "needs_contract_note"
       and pos["exit_price"] == 120.0, (pos["status"], pos.get("exit_reason"), pos.get("exit_price")))
+
+section("THE NIFTY 50 OPTION SCALPING BOOKS (14 Dec 2026)")
+
+import app.services.nifty_scalp_strategies as NSS  # noqa: E402
+
+SC_MES, SC_RN = "ns_10m_40|NIFTY_SCALP", "ns_1m_46|NIFTY_SCALP"
+check("the owner's two scalping strategies are on the desk", {SC_MES, SC_RN} <= set(OL.PICKS_BY_BOOK))
+MES, RN = OL.PICKS_BY_BOOK[SC_MES].name, OL.PICKS_BY_BOOK[SC_RN].name
+check("their names are the scalping desk's own names for these ids", NSS.CATALOG_BY_ID["ns_10m_40"].name == MES
+      and NSS.CATALOG_BY_ID["ns_1m_46"].name == RN, (MES, RN))
+check("contract books of the scalping desk, with no stop or target of this desk's own",
+      all(OL.PICKS_BY_BOOK[b].kind == "contract" and OL.PICKS_BY_BOOK[b].scalp for b in (SC_MES, SC_RN))
+      and OL.MARKETS["NIFTY_SCALP"]["exit_levels"] is False
+      and not any(OL.PICKS_BY_BOOK[b].scalp for b in want))
+fresh()
+s = run(OL.settings_map())
+check("both start OFF at 1 lot", s[SC_MES] == {"on": False, "lots": 1, "updated_at": None}
+      and s[SC_RN]["on"] is False and s[SC_RN]["lots"] == 1)
+check("the contract as a paper symbol", OL.scalp_symbol({"expiry": "2026-12-15", "strike": 25600.0, "option_type": "CE"})
+      == "NIFTY 15DEC26 25600 CE" and OL.scalp_symbol({"expiry": "x", "strike": 1, "option_type": "CE"}) is None)
+
+pid = scalp_pos("ns_10m_40", MES, 25600, "CE", 100.0, "09:59", sec=50)
+index("NIFTY", 25610.0)
+quote("NIFTY15DEC2625600CE", 101.0, bid=100.5, ask=101.5)
+run(OL.tick())
+check("switched OFF: the scalping desk's position is not copied", ANGEL.sent() == [] and OL.state_coll.docs == [])
+
+on(SC_MES, lots=2)
+run(OL.tick())
+orders = ANGEL.sent()
+o = orders[0] if orders else {}
+check("switched ON: one real BUY of the very contract the scalping desk bought", len(orders) == 1
+      and o.get("tradingsymbol") == "NIFTY15DEC2625600CE" and o.get("transactiontype") == "BUY", orders)
+check("2 lots = 130 at a marketable LIMIT 2% over the offer, INTRADAY", o.get("quantity") == "130"
+      and o.get("price") == "103.55" and o.get("ordertype") == "LIMIT" and o.get("producttype") == "INTRADAY", o)
+claim = OL.state_coll.docs[0] if OL.state_coll.docs else {}
+check("its claim is the scalping desk's position", claim.get("_id") == f"copy|ns:{pid}"
+      and claim.get("decision") == "ordered", claim)
+run(OL.tick())
+pos = positions()[0]
+check("filled: OPEN, 130", pos["status"] == "OPEN" and pos["qty_open"] == 130 and pos["mkt"] == "NIFTY_SCALP",
+      pos["status"])
+run(OL.tick())
+check("the next tick orders nothing more", len(ANGEL.sent()) == 1)
+quote("NIFTY15DEC2625600CE", 160.0, bid=159.5, ask=160.5)           # far above its 135 target
+run(OL.tick())
+check("above the paper target: no sale of its own (it sells when the scalping desk sells)", len(ANGEL.sent()) == 1)
+quote("NIFTY15DEC2625600CE", 60.0, bid=59.5, ask=60.5)              # far below its 80 stop
+run(OL.tick())
+check("below the paper stop: still no sale of its own", len(ANGEL.sent()) == 1)
+quote("NIFTY15DEC2625600CE", 150.0, bid=149.5, ask=150.5)
+close_scalp(pid, "target", 50000.0)
+run(OL.tick())
+sells = [x for x in ANGEL.sent() if x["transactiontype"] == "SELL"]
+check("the scalping desk closed it: SOLD at once, all 130", len(sells) == 1 and sells[0]["quantity"] == "130"
+      and sells[0]["tradingsymbol"] == "NIFTY15DEC2625600CE", sells)
+run(OL.tick())
+pos = positions()[0]
+check("booked closed, with the scalping desk's reason", pos["status"] == "CLOSED"
+      and pos.get("exit_reason") == "paper_target" and pos.get("realized_pnl", 0) > 0,
+      (pos["status"], pos.get("exit_reason"), pos.get("realized_pnl")))
+sm = run(OL.summary())
+row = next(r for r in sm["strategies"] if r["book"] == SC_MES)
+check("the page: its real trade, and whose paper record it shows", row["real"]["trades"] == 1
+      and "Scalping" in (row.get("paper_source") or "") and row["mkt"] == "NIFTY_SCALP"
+      and next(r for r in sm["strategies"] if r["book"] == "AX-03|NIFTY")["paper_source"] == "Premium Strategies paper account",
+      row.get("paper_source"))
+
+fresh()
+on(SC_MES)
+scalp_pos("ns_10m_40", "Doji Reversal · 10 minutes", 25600, "CE", 100.0, "09:59", sec=50)
+quote("NIFTY15DEC2625600CE", 101.0, bid=100.5, ask=101.5)
+run(OL.tick())
+check("a position its id now gives ANOTHER rule's name is never copied", ANGEL.sent() == [] and OL.state_coll.docs == [])
+
+fresh()
+on(SC_RN)
+p_closed = scalp_pos("ns_1m_46", RN, 25600, "PE", 100.0, "09:59", sec=40, target=0.25, stop=0.15)
+close_scalp(p_closed, "stoploss", -500.0)
+scalp_pos("ns_1m_46", RN, 25600, "PE", 100.0, "09:30", target=0.25, stop=0.15)       # 30 minutes old
+quote("NIFTY15DEC2625600PE", 100.0, bid=99.5, ask=100.5)
+run(OL.tick())
+check("not copied: one the scalping desk already closed, or one more than 20 minutes old", ANGEL.sent() == [])
+
+fresh()
+on(SC_RN)
+scalp_pos("ns_1m_46", RN, 25600, "PE", 100.0, "09:59", sec=50, target=0.25, stop=0.15)
+quote("NIFTY15DEC2625600PE", 109.0, bid=108.5, ask=109.5)           # 9 over: more than half its 15-rupee stop distance
+run(OL.tick())
+check("the option ran more than half its stop distance: it waits, no order, no claim", ANGEL.sent() == []
+      and OL.state_coll.docs == [])
+quote("NIFTY15DEC2625600PE", 102.0, bid=101.5, ask=102.5)
+run(OL.tick())
+check("back within half the stop distance: bought", len(ANGEL.sent()) == 1
+      and ANGEL.sent()[0]["tradingsymbol"] == "NIFTY15DEC2625600PE")
+
+fresh()
+on(SC_MES)
+saved_db = OL._paper_db
+OL._paper_db = lambda: None
+scalp_pos("ns_10m_40", MES, 25600, "CE", 100.0, "09:59", sec=50)
+quote("NIFTY15DEC2625600CE", 101.0, bid=100.5, ask=101.5)
+run(OL.tick())
+check("the scalping books do not need the Premium paper desk's database", len(ANGEL.sent()) == 1)
+OL._paper_db = saved_db
+
+fresh()
+at("10:00", day="2026-12-15")                                       # a Nifty expiry day
+on(SC_MES)
+scalp_pos("ns_10m_40", MES, 25600, "CE", 40.0, "09:59", day="2026-12-15", sec=50, expiry="2026-12-15")
+quote("NIFTY15DEC2625600CE", 40.5, bid=40.0, ask=41.0)
+run(OL.tick())
+check("on an expiry day it buys the same expiring contract (no next-expiry swap, unlike the index books)",
+      len(ANGEL.sent()) == 1 and ANGEL.sent()[0]["tradingsymbol"] == "NIFTY15DEC2625600CE", ANGEL.sent())
+index("NIFTY", 25610.0)
+for ts in ("NIFTY15DEC2625600CE", "NIFTY15DEC2625600PE", "NIFTY22DEC2625600CE", "NIFTY22DEC2625600PE"):
+    quote(ts, 50.0)
+lc = run(OL.lot_costs(force=True))
+check("its lot cost reads today's expiry, the index books' the next one", (lc["books"].get(SC_MES) or {}).get("expiry")
+      == "2026-12-15" and (lc["books"].get("AX-03|NIFTY") or {}).get("expiry") == "2026-12-22",
+      {b: (v or {}).get("expiry") for b, v in lc["books"].items()})
+
+fresh()
+a = scalp_pos("ns_10m_40", MES, 25600, "CE", 100.0, "09:20")
+close_scalp(a, "target", 5000.0)
+b = scalp_pos("ns_10m_40", MES, 25600, "PE", 100.0, "11:20")
+close_scalp(b, "stoploss", -2000.0)
+c = scalp_pos("ns_10m_40", "Doji Reversal · 10 minutes", 25600, "PE", 100.0, "12:20")
+close_scalp(c, "target", 99999.0)
+scalp_pos("ns_10m_40", MES, 25600, "CE", 100.0, "13:20")              # still open: not a closed trade
+ps = run(OL.paper_stats(force=True))
+r = ps.get(SC_MES) or {}
+check("its paper record: the scalping desk's own closed positions of that strategy (another name not counted)",
+      r.get("trades") == 2 and r.get("wins") == 1 and r.get("net_pnl") == 3000.0 and r.get("days") == 1, r)
 
 section("THE PAGE")
 

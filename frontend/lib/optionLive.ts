@@ -61,6 +61,7 @@ export interface Strategy {
   setting_updated_at: string | null;
   real: RealRecord;
   paper: PaperRecord | null;
+  paper_source?: string;      // 14 Dec 2026: whose paper record (Premium Strategies, or the NIFTY 50 Option Scalping desk)
   cost: LotCost | null;
 }
 

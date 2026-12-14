@@ -46,7 +46,10 @@ const hm = (iso: string | null | undefined) =>
 const dayTime = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleString("en-IN", { timeZone: IST, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : "—";
 
-const MKT: Record<string, string> = { NIFTY: "NIFTY", BANKNIFTY: "BANKNIFTY", NIFTY_OPT: "NIFTY options", NIFTY_OPTS: "NIFTY options sold" };
+const MKT: Record<string, string> = {
+  NIFTY: "NIFTY", BANKNIFTY: "BANKNIFTY", NIFTY_OPT: "NIFTY options", NIFTY_OPTS: "NIFTY options sold",
+  NIFTY_SCALP: "NIFTY 50 Option Scalping",   // 14 Dec 2026: two strategies of that desk, copied contract for contract
+};
 
 function whyClosed(r: string | null): string {
   if (!r) return "—";
@@ -288,7 +291,8 @@ export default function OptionLiveTradingPage() {
         subtitle={"REAL MONEY on Angel One. Copies Premium Strategies paper trades of the strategies switched on below into real NFO option "
           + "orders, a few minutes after each paper entry: a Nifty or Bank Nifty book's long buys the at-the-money call and its short the "
           + "put; AT2-03 sells the at-the-money straddle. Each position closes when its paper trade closes, at the paper stop or target "
-          + "on Angel's live prices, or at the desk's square-off. Every strategy starts OFF."}
+          + "on Angel's live prices, or at the desk's square-off. The two NIFTY 50 Option Scalping strategies buy the very option that "
+          + "desk buys, seconds after it, and sell it when that desk sells (or at the square-off). Every strategy starts OFF."}
         actions={
           <button type="button" className="ol-stop" disabled={!s || busy !== null} onClick={stopAll}
             title="Switch every strategy OFF and close every open real position">
@@ -413,6 +417,7 @@ export default function OptionLiveTradingPage() {
                       })()}
                       <td className="ol-dim">
                         {x.paper ? `${x.paper.trades} trades · ${pct(x.paper.win_rate)} won · ${sinr(x.paper.net_pnl)} · ${x.paper.days} days` : "—"}
+                        {x.paper && x.paper_source ? <div>{x.paper_source}</div> : null}
                       </td>
                     </tr>
                   ))}

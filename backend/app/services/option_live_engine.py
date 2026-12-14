@@ -16,11 +16,27 @@ like the Delta Exchange desk:
 None of them was tested for real money: the paper records are days to weeks long. Every strategy starts OFF and
 takes a real trade only after the owner switches it on.
 
+On 14 Dec 2026 the owner added two strategies of the NIFTY 50 Option Scalping desk (nifty_scalp_engine), after their
+backtest on the recorded option chain ("add this strategies for the live trading with real money to this module"):
+
+    ns_10m_40  NIFTY_SCALP  Morning / Evening Star · 10 minutes
+    ns_1m_46   NIFTY_SCALP  Round Number Break · 1 minute
+
+Their backtest made money only in some timings, after deep falls, and much of it on expiry-day options; they too
+start OFF.
+
 WHERE THE TRADES COME FROM. The Premium paper desk (premium-paper-service) writes each paper trade to `premium_trades`
 in the box's own MongoDB (premium_paper._database). This desk copies the trades the paper account took (qty > 0) of a
 switched-on book, entered today and still open. Its index group runs every 5 minutes, so a paper entry reaches this
 desk up to about 5 minutes after it was made; COPY_WINDOW_S allows for that, and a trade the price has run away from
 waits (more than MAX_DRIFT_R of its stop distance) or is skipped (beyond its stop, at its target).
+
+The NIFTY_SCALP books read the NIFTY 50 Option Scalping desk instead: its OPEN positions in `nifty_scalp_positions`
+(the backend's own database), of the switched-on strategy, opened inside COPY_WINDOW_S. That desk buys the option
+nearest the money of the nearest expiry, the expiry day included, at its own cycle (every 3-10 minutes), and closes it
+when its cycle sees the premium at its target or stop, at 15:15, or at its time stop. A position is copied only when its
+strategy_name is the pick's own name: the desk's ids are ns_<timeframe>_<template index>, so a template inserted there
+would repoint an id at another rule, and that is never copied.
 
 WHAT IS BOUGHT OR SOLD
   * Index books (NIFTY, BANKNIFTY): the paper trades the index itself. A long buys the at-the-money CALL, a short the
@@ -29,6 +45,10 @@ WHAT IS BOUGHT OR SOLD
   * Contract books (NIFTY_OPT bought, NIFTY_OPTS sold): the same contract as the paper trade, bought or sold, held to
     the paper trade's premium stop and target on Angel's live option price. AT2-03's straddle is two paper trades,
     one per leg; both are checked for margin together and sold together.
+  * NIFTY_SCALP books: the same contract the scalping desk bought, bought, and sold when the scalping desk sells it
+    (no stop or target of this desk's own: MARKETS exit_levels False). That desk checks its premium target and stop only
+    at each cycle, so its paper exits often pass them; following its close keeps the real trade the paper's trade, as
+    the backtest the owner chose them on measured it.
   Every position also closes when its paper trade closes, when the paper trade disappears (MISSING_GRACE_S), at the
   desk's own square-off (SQUARE_OFF_HHMM), or on the owner's Close.
 
@@ -67,7 +87,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from uuid import uuid4
 
-from app.core.db import db, instruments_collection
+from app.core.db import db, instruments_collection, nifty_scalp_positions_collection
 from app.services.angel_client import AngelAPIError, angel_client
 from app.services.angel_fees import option_round_trip
 
@@ -80,6 +100,8 @@ positions_coll = db["option_live_positions"]
 state_coll = db["option_live_state"]
 settings_coll = db["option_live_settings"]
 events_coll = db["option_live_events"]
+scalp_positions_coll = nifty_scalp_positions_collection     # the NIFTY 50 Option Scalping desk's positions (read only)
+SCALP_ID = "ns:"                                            # a scalping-desk position's paper id here: "ns:<position_id>"
 
 
 class OptionLiveError(RuntimeError):
@@ -91,8 +113,8 @@ class OptionLiveError(RuntimeError):
 
 @dataclass(frozen=True)
 class Pick:
-    acct: str            # the paper account (premium_trades.acct)
-    mkt: str             # its paper book's market (premium_trades.mkt)
+    acct: str            # the paper account (premium_trades.acct; for NIFTY_SCALP the scalping desk's strategy_id)
+    mkt: str             # its paper book's market (premium_trades.mkt; NIFTY_SCALP for the scalping desk)
     name: str
     channel: str = ""
     added: str = "2026-12-12"
@@ -109,7 +131,14 @@ class Pick:
     def underlying(self) -> str:
         return MARKETS[self.mkt]["underlying"]
 
+    @property
+    def scalp(self) -> bool:
+        """A book of the NIFTY 50 Option Scalping desk (nifty_scalp_positions), not of the Premium paper desk."""
+        return MARKETS[self.mkt].get("source") == "nifty_scalp"
 
+
+# "exit_levels" (default True): the position also closes at the paper trade's stop and target on Angel's live price.
+# False (NIFTY_SCALP): only when the paper trade closes, at the square-off or on the owner's Close.
 MARKETS: dict[str, dict] = {
     "NIFTY": {"kind": "index", "underlying": "NIFTY",
               "label": "Nifty index signal: buys the ATM call (long) or put (short)"},
@@ -119,6 +148,9 @@ MARKETS: dict[str, dict] = {
                   "label": "Nifty options bought: the paper trade's own contract"},
     "NIFTY_OPTS": {"kind": "contract", "underlying": "NIFTY",
                    "label": "Nifty options sold: the paper trade's own contracts (straddle legs sold together)"},
+    "NIFTY_SCALP": {"kind": "contract", "underlying": "NIFTY", "source": "nifty_scalp", "exit_levels": False,
+                    "label": "NIFTY 50 Option Scalping desk: buys the same option it buys (the one nearest the money, "
+                             "nearest expiry, the expiry day included) and sells it when that desk sells"},
 }
 
 UNDERLYINGS: dict[str, dict] = {
@@ -136,6 +168,12 @@ PICKS: tuple[Pick, ...] = (
          "day's open or a 500-point level, confirmed by the next close; 40 points", "PKR Trading"),
     Pick("UP-01", "NIFTY", "The 9:15 open-price cross, out by 9:30 (options, index proxy)", "Upsurge Club"),
     Pick("TS-02", "NIFTY", "First 1-hour range sweep fade on 1-hour candles", "The Trading School"),
+    # 14 Dec 2026 (the owner): two NIFTY 50 Option Scalping strategies. The name must be the scalping desk's own
+    # strategy_name exactly - a position under another name is never copied (see _paper_entries).
+    Pick("ns_10m_40", "NIFTY_SCALP", "Morning / Evening Star · 10 minutes", "NIFTY 50 Option Scalping",
+         added="2026-12-14"),
+    Pick("ns_1m_46", "NIFTY_SCALP", "Round Number Break · 1 minute", "NIFTY 50 Option Scalping",
+         added="2026-12-14"),
 )
 PICKS_BY_BOOK: dict[str, Pick] = {p.book: p for p in PICKS}
 
@@ -298,6 +336,12 @@ async def pick_expiry(under: str, today: str) -> str | None:
     return ahead[0] if ahead else None
 
 
+async def nearest_expiry(under: str, today: str) -> str | None:
+    """The nearest listed expiry, the expiry day included: the one the NIFTY 50 Option Scalping desk buys."""
+    ahead = [e for e in await _expiries(under) if e >= today]
+    return ahead[0] if ahead else None
+
+
 async def find_contract(under: str, expiry: str, strike: float, opt: str) -> tuple[dict | None, str | None]:
     """The contract record with its Angel token, or (None, why)."""
     doc = await instruments_collection.find_one({
@@ -450,28 +494,94 @@ def _paper_view(t: dict) -> dict:
             "entry_t": int(t.get("entry_t") or 0), "setup": t.get("setup"), "date": t.get("date")}
 
 
+def _epoch(x) -> int:
+    x = _aware(x)
+    return int(x.timestamp()) if isinstance(x, datetime) else 0
+
+
+def scalp_symbol(p: dict) -> str | None:
+    """A scalping-desk position's contract as a paper symbol, 'NIFTY 15DEC26 25600 CE'; None when unreadable."""
+    try:
+        d = date.fromisoformat(str(p.get("expiry") or "")[:10])
+        k = float(p.get("strike"))
+    except (TypeError, ValueError):
+        return None
+    opt = str(p.get("option_type") or "")
+    if opt not in ("CE", "PE") or k <= 0:
+        return None
+    ks = str(int(k)) if k.is_integer() else f"{k:g}"
+    return f"NIFTY {d.day:02d}{_MONTHS[d.month - 1]}{d.year % 100:02d} {ks} {opt}"
+
+
+def _scalp_view(p: dict, pick: Pick) -> dict | None:
+    """A scalping-desk position as this desk's paper trade: a long of its own contract, with its premium stop/target."""
+    sym = scalp_symbol(p)
+    entry = float(p.get("entry_premium") or 0.0)
+    if not sym or entry <= 0 or not p.get("position_id"):
+        return None
+    return {"id": SCALP_ID + str(p["position_id"]), "acct": pick.acct, "mkt": pick.mkt, "sym": sym, "side": 1,
+            "entry": entry, "stop": float(p.get("stop_premium") or 0.0),
+            "target": float(p.get("target_premium") or 0.0) or None, "entry_t": _epoch(p.get("opened_at")),
+            "setup": p.get("template"), "date": p.get("opened_on")}
+
+
+_name_warned: set[str] = set()
+
+
 async def _paper_entries(books: set[str], since_t: int) -> list[dict]:
-    pdb = _paper_db()
-    if pdb is None:
-        raise OptionLiveError("the Premium paper desk's database is not configured (FACTORY_MONGO_URL)")
-    accts = sorted({b.split("|", 1)[0] for b in books})
-    q = {"acct": {"$in": accts}, "date": _today(), "open": True, "qty": {"$gt": 0}, "entry_t": {"$gte": since_t}}
-    out = [_paper_view(t) async for t in pdb.premium_trades.find(q) if f"{t.get('acct')}|{t.get('mkt')}" in books]
+    picks = [PICKS_BY_BOOK[b] for b in books if b in PICKS_BY_BOOK]
+    prem = {p.book for p in picks if not p.scalp}
+    scalp = {p.acct: p for p in picks if p.scalp}
+    out: list[dict] = []
+    if prem:
+        pdb = _paper_db()
+        if pdb is None:
+            raise OptionLiveError("the Premium paper desk's database is not configured (FACTORY_MONGO_URL)")
+        accts = sorted({b.split("|", 1)[0] for b in prem})
+        q = {"acct": {"$in": accts}, "date": _today(), "open": True, "qty": {"$gt": 0}, "entry_t": {"$gte": since_t}}
+        out += [_paper_view(t) async for t in pdb.premium_trades.find(q) if f"{t.get('acct')}|{t.get('mkt')}" in prem]
+    if scalp:
+        q = {"strategy_id": {"$in": sorted(scalp)}, "status": "OPEN", "opened_on": _today()}
+        async for p in scalp_positions_coll.find(q):
+            pick = scalp.get(p.get("strategy_id"))
+            if pick is None:
+                continue
+            if p.get("strategy_name") != pick.name:
+                # the desk's id now names another rule (a template was inserted there): never copied
+                if p.get("position_id") not in _name_warned:
+                    _name_warned.add(p.get("position_id"))
+                    logger.warning("[option_live] %s position %s is '%s', not '%s': not copied", pick.acct,
+                                   p.get("position_id"), p.get("strategy_name"), pick.name)
+                continue
+            v = _scalp_view(p, pick)
+            if v is not None and v["entry_t"] >= since_t:
+                out.append(v)
     out.sort(key=lambda t: (t["entry_t"], t["id"]))
     return out
 
 
 async def _paper_status(ids: list[str]) -> tuple[dict[str, str], set[str]]:
     """(closed paper trades with their reason, every id the paper desk still has). Raises when unreadable."""
-    pdb = _paper_db()
-    if pdb is None:
-        raise OptionLiveError("the Premium paper desk's database is not configured")
     closed: dict[str, str] = {}
     seen: set[str] = set()
-    async for t in pdb.premium_trades.find({"_id": {"$in": list(ids)}}, {"open": 1, "reason": 1}):
-        seen.add(t["_id"])
-        if not t.get("open"):
-            closed[t["_id"]] = t.get("reason") or "closed"
+    prem = [i for i in ids if not str(i).startswith(SCALP_ID)]
+    scalp = [str(i)[len(SCALP_ID):] for i in ids if str(i).startswith(SCALP_ID)]
+    if prem:
+        pdb = _paper_db()
+        if pdb is None:
+            raise OptionLiveError("the Premium paper desk's database is not configured")
+        async for t in pdb.premium_trades.find({"_id": {"$in": list(prem)}}, {"open": 1, "reason": 1}):
+            seen.add(t["_id"])
+            if not t.get("open"):
+                closed[t["_id"]] = t.get("reason") or "closed"
+    if scalp:
+        sids = sorted({p.acct for p in PICKS if p.scalp})           # the (strategy_id, status) index, not a scan
+        async for p in scalp_positions_coll.find({"strategy_id": {"$in": sids}, "position_id": {"$in": scalp}},
+                                                 {"position_id": 1, "status": 1, "exit_reason": 1}):
+            i = SCALP_ID + str(p["position_id"])
+            seen.add(i)
+            if p.get("status") != "OPEN":
+                closed[i] = p.get("exit_reason") or "closed"
     return closed, seen
 
 
@@ -788,6 +898,8 @@ def _exit_reason(p: dict, quotes: dict, closed: dict, seen: set | None, now_ist:
         elif p.get("paper_missing_since"):
             save["paper_missing_since"] = None
     paper = p["paper"]
+    if not MARKETS.get(p.get("mkt"), {}).get("exit_levels", True):
+        return None, save                   # NIFTY_SCALP: it sells when the scalping desk sells (above), not before
     if p["basis"] == "index":
         x = _index_ltp(quotes, p["underlying"])
     else:
@@ -908,7 +1020,7 @@ async def _take_entries() -> dict:
     try:
         papers = await _paper_entries(set(active), since)
     except Exception as exc:  # noqa: BLE001 - nothing copied this tick; the next one reads again
-        return {"opened": 0, "notes": [f"The Premium paper desk could not be read: {str(exc)[:120]}"]}
+        return {"opened": 0, "notes": [f"The paper desk could not be read: {str(exc)[:120]}"]}
     todo = []
     for t in papers:
         if not await state_coll.find_one({"_id": f"copy|{t['id']}"}, {"_id": 1}):
@@ -1205,20 +1317,21 @@ async def lot_costs(force: bool = False) -> dict:
         today = _today()
         unders = sorted({p.underlying for p in PICKS})
         q = await _quotes((), unders)
-        atm: dict[str, dict] = {}
-        for u in unders:
+        atm: dict[tuple[str, bool], dict] = {}
+        # (underlying, scalp): the index books' expiry skips an expiry day; the scalping desk's does not
+        for u, scalp in sorted({(p.underlying, p.scalp) for p in PICKS}):
             spot = _index_ltp(q, u)
-            exp = await pick_expiry(u, today)
+            exp = await (nearest_expiry(u, today) if scalp else pick_expiry(u, today))
             if not spot or not exp:
                 continue
             k = atm_strike(spot, UNDERLYINGS[u]["step"])
             ce, _ = await find_contract(u, exp, k, "CE")
             pe, _ = await find_contract(u, exp, k, "PE")
             if ce and pe:
-                atm[u] = {"spot": spot, "expiry": exp, "strike": k, "ce": ce, "pe": pe}
+                atm[(u, scalp)] = {"spot": spot, "expiry": exp, "strike": k, "ce": ce, "pe": pe}
         oq = await _quotes([c[x]["token"] for c in atm.values() for x in ("ce", "pe")])
         for p in PICKS:
-            a = atm.get(p.underlying)
+            a = atm.get((p.underlying, p.scalp))
             if not a:
                 continue
             lot = a["ce"]["lot_size"]
@@ -1236,7 +1349,9 @@ async def lot_costs(force: bool = False) -> dict:
             else:
                 px = [v for v in (ce_px, pe_px) if v]
                 row["premium_per_lot"] = round(sum(px) / len(px) * lot, 2) if px else None
-                row["what"] = "ATM option bought: about this much premium a lot (the call and put average)"
+                row["what"] = ("the scalping desk's own option (nearest the money, nearest expiry): about this much "
+                               "premium a lot (the call and put average)" if p.scalp else
+                               "ATM option bought: about this much premium a lot (the call and put average)")
             out["books"][p.book] = row
     except Exception as exc:  # noqa: BLE001 - the page shows the error; nothing else depends on this
         out["error"] = str(exc)[:200]
@@ -1250,11 +1365,28 @@ async def paper_stats(force: bool = False) -> dict:
         return _paper_cache["data"]
     out: dict[str, dict] = {}
     try:
+        # the NIFTY 50 Option Scalping books: that desk's own closed positions of the strategy (its Rs 2 lakh account)
+        scalp = {p.acct: p for p in PICKS if p.scalp}
+        if scalp:
+            async for t in scalp_positions_coll.find(
+                    {"strategy_id": {"$in": sorted(scalp)}, "status": {"$ne": "OPEN"}},
+                    {"strategy_id": 1, "strategy_name": 1, "realized_pnl": 1, "closed_on": 1, "opened_on": 1}):
+                pick = scalp.get(t.get("strategy_id"))
+                if pick is None or t.get("strategy_name") != pick.name:
+                    continue
+                r = out.setdefault(pick.book, {"trades": 0, "wins": 0, "net_pnl": 0.0, "days": set()})
+                pnl = float(t.get("realized_pnl") or 0.0)
+                r["trades"] += 1
+                r["wins"] += 1 if pnl > 0 else 0
+                r["net_pnl"] += pnl
+                day = t.get("closed_on") or t.get("opened_on")
+                if day:
+                    r["days"].add(day)
         pdb = _paper_db()
         if pdb is not None:
-            books = {p.book for p in PICKS}
+            books = {p.book for p in PICKS if not p.scalp}
             async for t in pdb.premium_trades.find(
-                    {"acct": {"$in": sorted({p.acct for p in PICKS})}, "open": False, "qty": {"$gt": 0}},
+                    {"acct": {"$in": sorted({p.acct for p in PICKS if not p.scalp})}, "open": False, "qty": {"$gt": 0}},
                     {"acct": 1, "mkt": 1, "pnl": 1, "date": 1}):
                 b = f"{t.get('acct')}|{t.get('mkt')}"
                 if b not in books:
@@ -1400,6 +1532,8 @@ async def summary() -> dict:
             "kind": p.kind, "underlying": p.underlying, "market_label": MARKETS[p.mkt]["label"],
             "on": st[p.book]["on"], "lots": st[p.book]["lots"], "max_lots": MAX_LOTS,
             "setting_updated_at": st[p.book]["updated_at"], "real": r, "paper": paper.get(p.book),
+            "paper_source": ("NIFTY 50 Option Scalping desk, its Rs 2 lakh paper account" if p.scalp
+                             else "Premium Strategies paper account"),
             "cost": (costs.get("books") or {}).get(p.book),
         })
     decisions = []
