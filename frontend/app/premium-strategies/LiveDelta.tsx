@@ -1840,8 +1840,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                             : <span className="ld-dim">{dd.days || dd.state === "error" ? "—" : "…"}</span>}
                         </td>
                         <td className="l ld-eqc" data-sort={ds && ds.length ? ds.reduce((a, d) => a + d.pnl, 0).toFixed(4) : ""}>
-                          {ds && ds.length ? <EquitySpark id={key} label={`${p.acct} ${p.name}`} days={ds} start={dStart} money={dollars}
-                            onOpen={openDetails} />
+                          {ds && ds.length ? <EquitySpark id={key} label={`${p.acct} ${p.name}`} days={ds} start={dStart} capital={dCap}
+                            money={dollars} onOpen={openDetails} />
                             : <span className="ld-dim">{dd.days || dd.state === "error" ? "—" : "…"}</span>}
                         </td>
                         <td className="ld-num gain">{dc && dc.n ? dc.up : "—"}</td>

@@ -12,7 +12,7 @@ import { memo, useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { curvePoints } from "../delta-live/EquityCurve";
 import { DayMonthCell, monthCellKey, type StripDay } from "./dailyStrip";
-import { MONTHS } from "./format";
+import { MONTHS, pct } from "./format";
 import { useRowSeen } from "./rowSeen";
 
 /** The row's own "View all details" button, pressed (13 Dec 2026): an Equity curve cell opens exactly the details its
@@ -37,7 +37,7 @@ export function sparkPoints(days: StripDay[], start?: string | null) {
 
 type Tip = { i: number; x: number; y: number };
 
-export const EquitySpark = memo(function EquitySpark({ id, label, days, start, money, onOpen }: {
+export const EquitySpark = memo(function EquitySpark({ id, label, days, start, capital, money, onOpen }: {
   /** the strategy's key, handed back to onOpen */
   id: string;
   /** its name, for the button's label */
@@ -45,6 +45,9 @@ export const EquitySpark = memo(function EquitySpark({ id, label, days, start, m
   days: StripDay[];
   /** the IST day its first real trade opened: the curve's 0 sits there when it is before its first close day */
   start?: string | null;
+  /** its capital (the row's daily boxes' and calendar's return basis): its total return from its start is the total as a
+   *  % of it, as the full panel's Return card (13 Dec 2026, the owner). Absent or 0: no % */
+  capital?: number;
   money: (n: number, signed?: boolean) => string;
   /** a click: open its full curve; absent, the row's own View all details button is pressed (openRowDetails) */
   onOpen?: (id: string, el: HTMLElement) => void }) {
@@ -73,6 +76,9 @@ export const EquitySpark = memo(function EquitySpark({ id, label, days, start, m
   if (!pts.length) return null;
   const end = pts[pts.length - 1].value;
   const cls = end > 0 ? "up" : end < 0 ? "down" : "flat";
+  const cap = capital && capital > 0 ? capital : null;
+  const ret = (v: number) => (cap ? (100 * v) / cap : null);   // the full panel's Return: 100 × net ÷ its basis
+  const capText = cap ? money(cap).replace(/^\+/, "") : "";      // an amount, not a gain: the tables' formats sign it
   const from = pts[0].date, to = pts[pts.length - 1].date;
   const span = from.slice(0, 4) === to.slice(0, 4) ? `${short(from)} – ${short(to)}`
     : `${short(from)} ${from.slice(0, 4)} – ${short(to)} ${to.slice(0, 4)}`;
@@ -91,10 +97,13 @@ export const EquitySpark = memo(function EquitySpark({ id, label, days, start, m
 
   return (
     <button ref={ref} type="button" className={`eqs ${cls}`}
-      aria-label={`${label}: cumulative closed net P&L ${money(end, true)} from ${full(from)} to ${full(to)}. Open its full equity curve and day-by-day record.`}
-      title="Open its full equity curve and day-by-day record (View all details)"
+      aria-label={`${label}: cumulative closed net P&L ${money(end, true)}${cap ? `, a total return of ${pct(ret(end))} on ${capText}` : ""} from ${full(from)} to ${full(to)}. Open its full equity curve and day-by-day record.`}
+      title={`${cap ? `Total return since ${full(from)}: ${pct(ret(end))}, its ${money(end, true)} on ${capText} of capital (the basis of its daily boxes and calendar).\n` : ""}Open its full equity curve and day-by-day record (View all details)`}
       onClick={(e) => { e.stopPropagation(); setTip(null); (onOpen ?? openRowDetails)(id, e.currentTarget); }}>
-      <span className="eqs-val">{money(end, true)}</span>
+      <span className="eqs-head">
+        <span className="eqs-val">{money(end, true)}</span>
+        {cap ? <span className="eqs-pct">{pct(ret(end))}</span> : null}
+      </span>
       {seen && g ? (
         <svg className="eqs-svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"
           onMouseMove={onMove} onMouseLeave={() => setTip(null)}>
@@ -111,16 +120,19 @@ export const EquitySpark = memo(function EquitySpark({ id, label, days, start, m
           <b className="dst-tip-date">{full(at.date)}</b>
           <span className="dst-tip-seq">{tip.i === 0 ? "its start, before its first closed real trade" : "end of the IST day"}</span>
           <span className="dst-tip-row"><span>Cumulative net P&amp;L</span><b>{money(at.value, true)}</b></span>
+          {cap ? <span className="dst-tip-row"><span>Return so far</span><b>{pct(ret(at.value))}</b></span> : null}
           {dayPnl !== null ? <span className="dst-tip-row"><span>That day</span><b>{money(dayPnl, true)}</b></span> : null}
         </span>, document.body) : null}
       <style jsx global>{`
         .eqs { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 2px 4px; margin: -2px -4px;
           border: 1px solid transparent; border-radius: 7px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
         .eqs:hover, .eqs:focus-visible { border-color: var(--panel-border-hover); background: var(--canvas-soft); }
+        .eqs-head { display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap; }
         .eqs-val { font-family: var(--font-data); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .eqs.up .eqs-val { color: var(--gain); }
-        .eqs.down .eqs-val { color: var(--loss); }
-        .eqs.flat .eqs-val { color: var(--text-muted); }
+        .eqs-pct { font-family: var(--font-data); font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .eqs.up .eqs-val, .eqs.up .eqs-pct { color: var(--gain); }
+        .eqs.down .eqs-val, .eqs.down .eqs-pct { color: var(--loss); }
+        .eqs.flat .eqs-val, .eqs.flat .eqs-pct { color: var(--text-muted); }
         .eqs-svg { display: block; overflow: visible; }
         .eqs-zero { stroke: var(--panel-border); stroke-width: 1; stroke-dasharray: 2 2; }
         .eqs-line { fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
@@ -148,8 +160,9 @@ export const MONTH_HEAD_TITLE = "Its own trading calendar, one month at a time: 
   + "Sorts by the return of the month it shows first.";
 export const EQ_HEAD_TITLE = "The running total of its closed trades' net P&L after costs, one point for each day it closed a "
   + "trade, from 0 before its first: the same curve as its full Equity curve in View all details, whose last value it "
-  + "always equals. Open trades are not in it. Green above zero, red below. Hover the line for a day's total; click it for "
-  + "the full curve and its day-by-day record. Sorts by the total.";
+  + "always equals. Open trades are not in it. Green above zero, red below. Beside the total, its total return from its "
+  + "start: the total as a % of its capital (the basis of its daily boxes and calendar), as the full curve's Return card. "
+  + "Hover the line for a day's total; click it for the full curve and its day-by-day record. Sorts by the total.";
 
 /** A strategy row's Monthly performance and Equity curve cells, from the same days and return basis as its Daily
  *  performance boxes. `days` null: still being read (`state`); `cellProps` go on both cells (e.g. a table's own marker). */
@@ -163,7 +176,7 @@ export function MonthEquityTds({ id, label, days, capital, money, start, state =
       {has ? <DayMonthCell days={days!} capital={capital} money={money} /> : empty}
     </td>
     <td {...cellProps} className="mec-eq" data-sort={has ? days!.reduce((a, d) => a + d.pnl, 0).toFixed(4) : ""}>
-      {has ? <EquitySpark id={id} label={label} days={days!} start={start} money={money} /> : empty}
+      {has ? <EquitySpark id={id} label={label} days={days!} start={start} capital={capital} money={money} /> : empty}
     </td>
     <style jsx global>{`
       .mec-mon, .mec-eq { text-align: left !important; }
