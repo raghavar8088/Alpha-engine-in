@@ -31,8 +31,8 @@ qty > 0, as every real-money desk copies) into real orders, LEG BY LEG:
   on the page) - a missing quote, a contract Delta has in post-only or cancel-only mode, a refused order (tried again
   after RETRY_S), leverage not confirmed, the account not matching the copies on that contract;
 - no leg is opened within NO_OPEN_S of its contract's settlement (BTC 12:00 UTC, XAUT 16:00 UTC): a leg still held then
-  is settled by Delta itself, and booked here at its intrinsic value (Delta's settlement price when it gives one, else
-  the paper leg's own settlement, else the last spot seen);
+  is settled by Delta itself, and booked here at its settlement value (the contract's own settlement price from Delta
+  when it gives one, else the paper leg's own settlement, else its intrinsic value at the last spot seen);
 - LEVERAGE (10x, the owner's) is set on each option contract and read back before its first opening order (Delta's
   default on options is 100x); a contract whose leverage cannot be confirmed takes no new contracts;
 - before any order on a contract, the account's netted position on it must equal the sum of the copies' contracts on it
@@ -545,8 +545,11 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
         px, src = None, None
         try:
             spec = await _product(x["sym"])
+            # an expired OPTION's settlement_price is the option's own value, booked as it is - not the index price.
+            # Fed to intrinsic() it booked P-BTC-46800-151226 (settled 1,400.35) at 46,800 - 1,400.35 = 45,399.65,
+            # a -$44 loss Delta never took, and an in-the-money call at 0 (15 Dec 2026)
             if spec.get("settlement_price"):
-                px, src = intrinsic(x["sym"], spec["settlement_price"]), "Delta's settlement price"
+                px, src = float(spec["settlement_price"]), "Delta's settlement price"
         except DeltaError:
             pass
         if px is None and x.get("paper_exit") is not None:

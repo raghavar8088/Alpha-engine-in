@@ -663,6 +663,44 @@ async def main():
     check("account options listed", isinstance(st["account"], list))
     check("no client id but o5 sent", all(o["cid"].startswith("o5") for o in X.orders))
     check("never a market order, never without IOC (the fake asserts it)", True)
+
+    section("18. Delta's settlement price: an expired option booked at the option's own settlement value")
+    # 15 Dec 2026: P-BTC-46800-151226, settled at 1,400.35 (Delta's ledger: -$1.40 a contract), was booked at
+    # 46,800 - 1,400.35 = 45,399.65 (-$44.38), and the in-the-money C-BTC-44800-151226 (Delta paid +$0.60) at 0
+    await O.set_pick("opt_crypto", "DXB-04|BTC_OPT", lots=1)
+    await go_live("opt_crypto")
+    CLOCK["t"] = datetime(2026, 12, 18, 6, 0, tzinfo=timezone.utc).timestamp()
+    sp, sc = sym("P", "BTC", 46800, 18), sym("C", "BTC", 44800, 18)
+    X.add(sp, 1032.0, 1040.0)
+    X.add(sc, 1590.0, 1600.0)
+    await signal(db, "DXB-04|BTC_OPT")
+    p18 = await paper(db, "DXB-04", "BTC_OPT", [leg(sp, -1, 1036.0), leg(sc, +1, 1595.0)])
+    await O.cycle()
+    c18 = await copy("opt_crypto", p18["_id"])
+    check("the put sold, the call bought", c18 and [x["held"] for x in c18["legs"]] == [-1, 1], c18 and c18["legs"])
+    X.products[sp]["settlement_price"] = "1400.34972222224"
+    X.products[sc]["settlement_price"] = "599.65027777776"
+    O._PRODUCTS.clear()                         # the specs read before expiry carried no settlement price
+    CLOCK["t"] = datetime(2026, 12, 18, 12, 5, tzinfo=timezone.utc).timestamp()
+    await signal(db, "DXB-04|BTC_OPT")
+    n = len(X.orders)
+    await O.cycle()
+    c18 = await copy("opt_crypto", p18["_id"])
+    lp, lc = c18["legs"]
+    check("no order on either settled contract", not any(o["sym"] in (sp, sc) for o in X.orders[n:]), X.orders[n:])
+    check("the put booked at Delta's 1,400.35 (not 45,399.65)", lp["settled"] and lp["held"] == 0
+          and abs(lp["settle_px"] - 1400.34972222224) < 1e-9 and lp["settle_src"] == "Delta's settlement price", lp)
+    check("the in-the-money call booked at Delta's 599.65 (not 0)", lc["settled"] and lc["held"] == 0
+          and abs(lc["settle_px"] - 599.65027777776) < 1e-9 and lc["settle_src"] == "Delta's settlement price", lc)
+    X.pos.pop(X.pid(sp), None)                  # Delta settled both
+    X.pos.pop(X.pid(sc), None)
+    await db.premium_trades.update_one({"_id": p18["_id"]}, {"$set": {"open": False, "reason": "expiry"}})
+    await O.cycle()
+    c18 = await copy("opt_crypto", p18["_id"])
+    want = ((1032.0 - 1400.34972222224) + (599.65027777776 - 1600.0)) * 0.001 - sum(x["fees"] for x in c18["legs"])
+    check("the copy's P&L = what Delta paid and took, less fees (about -$1.37, not -$45)",
+          c18["status"] == "closed" and abs(c18["pnl_usd"] - want) < 1e-6 and -1.5 < c18["pnl_usd"] < -1.3,
+          (c18["pnl_usd"], want))
     finish()
 
 
